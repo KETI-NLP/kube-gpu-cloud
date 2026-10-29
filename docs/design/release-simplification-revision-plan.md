@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 실제 ARM 수용과 전체 소실/물리 증거를 분리
+## v0.829 후속 현재 — 기존 복구 전송의 검사 공백 보정
+
+[원인·계약](allocation-recovery-transport-guard.md) · [검증](../evidence/allocation-recovery-transport-guard-2026-10-29.json). 전체 flush 바깥 검사만 있던 allocation raw 복구에 기존 release의 RPC 전후 guard를 적용했다. 원래 projection/서명/보존 envelope와 existing current·outbox·ACK/중앙 회계만 사용한다. 신규 프로토콜/권위/회계기를 만들지 않았다. 관련242수집/실행/통과(신규25)·새/tmp PG 종료·같은4409 SHA·감사49참조·보존자료 유지다. 초기 제품16재현과 시험 연결/FK2+2실패·예비25는 합산하지 않았다.
+
+개발909/616695aa 미공급·실제 ARM b0b5/중앙317은 이전 이력·이번 실제 재조회/변경/35DB접근/전수0이다. 이 보정은 이미 committed raw의 전송만 보호하며 전체 자식/host 소실·막힌 native IO·실제 allocation/end/fence를 완성하지 않는다. 다음은 그 잔여 구현/실측→같은 실행 P1 source/headACK/current·비영GPU/LWS/지원 다중노드→동일P2/P3/고정RC·최종 전수다. 완료 공급/중지/진단이나 Rancher 이동을 반복하지 않고 새 보정을 후보 공급에 포함한다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 ARM 수용과 전체 소실/물리 증거를 분리
 
 [실제 설치](original-manager-arm-inactive-install.md) · [검증](../evidence/original-manager-arm-inactive-install-2026-10-29.json). 보정 b0b5를 새 prefix에 단회 설치하고 ARM CPU/pidfd17·TEST 복구 정리8·UID 정리 뒤 독립 재개방을 수용했다. 기존 current/Secret/parent guard는 SHA 그대로 재사용했고 새로운 authority·회계기·프로토콜은 없다. 333명령/11driver exit0·기존254 동일 소스 재사용·새pytest/PG/전수/35DB접근0이다.
 

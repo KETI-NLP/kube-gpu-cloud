@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — b0b5 실제 ARM 설치 수용 / 전체 소실 복구·실제 P1 잔여
+## v0.829 후속 현재 — allocation committed raw 전송 보정 / 전체 복구·실제 P1 잔여
+
+[계약](../../design/allocation-recovery-transport-guard.md) · [검증](../../evidence/allocation-recovery-transport-guard-2026-10-29.json). 기존 release 패턴으로 allocation 복구의 각 고정 RPC 전후 원래 S1/prefix/source current를 검사한다. 서명·원래 projection·보존 envelope 대조 뒤 기존 outbox/lookup-before-retry/ACK를 재사용한다. 관련7전체파일242수집/실행/통과(신규25)·실패/오류/skip0·같은4409 SHA·새/tmp PG 종료·감사49참조다. 로컬 제품 API·자기 CPU SIGKILL/CLI·32flush·변조/재시작을 검증했으며 실제 native IO/host loss/GPU·정산 증거가 아니다. 초기16제품 재현/TEST2+2실패·예비25 가산0·전체 회귀/35DB접근0이다.
+
+개발909/616695aa는 agent1모듈 변경·새 공급0이고 실제 ARM b0b5/중앙317은 이전 수용이다. 이번 cluster 재조회/변경0·SQL64/lock/원본11/동결45 유지다. **다음 개발·시험:** 전체 자식/host 소실·막힌 native in-flight의 원래 S1/FD/Raw 내구 보존·복구 잔여와 적격 실제 allocation/end/fence→같은 실행 P1-O2 source/S1/Raw/archive/headACK 장애·재전송/재시작/current·기존 비영GPU/LWS/지원 다중노드 정산→동일P2/P3/고정RC·최종 전수다. 새 보정은 후보 공급에 포함하되 같은 설치·Ollama 중지·Rancher 이동을 반복하지 않는다. 이미 committed Close의 안전한 복사와 전체 장애 복구를 구분하며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — b0b5 실제 ARM 설치 수용 / 전체 소실 복구·실제 P1 잔여
 
 [계약](../../design/original-manager-arm-inactive-install.md) · [검증](../../evidence/original-manager-arm-inactive-install-2026-10-29.json). 승인/현재 신원 대조 후 새 ARM b0b5 prefix 단회 설치·CLI27/909·재개방2/import51·CPU/pidfd 수명17/TEST 복구 정리8·UID 임시2객체 정리/부재 뒤 같은 inode15080971을 수용했다. 기존41 manifest/중앙5 보존·333명령/11driver exit0·4407 SHA·감사433참조다. 기존254 동일 소스 재사용·새pytest/PG/전수/35DB접근0이며 GPU/source/물리·정산 수용은 아니다. 실제 중앙 spec/image317 유지다.
 

@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 수명 감시909/b0b5 실제 ARM 설치 / 실제 P1 잔여
+## v0.829 후속 현재 — allocation 원문 복구 RPC 경계 보정 / 실제 P1 잔여
+
+[최신 상태](../../design/status.md) · [계약](../../design/allocation-recovery-transport-guard.md) · [검증](../../evidence/allocation-recovery-transport-guard-2026-10-29.json). 기존 release 복구 패턴으로 allocation의 각 RPC 전후 원래 S1/prefix/current와 append 서명·보존 envelope를 검사한다. 기존 outbox/lookup-before-retry/ACK·중앙 회계만 재사용한다. 관련7전체파일242수집/실행/통과(신규25)·같은4409 SHA·새/tmp PG 종료·감사49참조·전체 회귀/35DB접근0이다. 초기16제품 재현·TEST2+2실패·예비25는 가산하지 않았다.
+
+개발909/616695aa는 agent1모듈 변경·미공급이며 아래 실제 ARM b0b5/중앙317은 이전 이력이다. 이번 실제 재조회/변경0·보존자료 유지다. 다음은 전체 자식/host 소실·막힌 native in-flight 원래 custody의 내구 복구 잔여·적격 실제 allocation/end/fence→같은 실행 P1 source/headACK/current·기존 비영GPU/LWS/지원 다중노드 정산→동일P2/P3/고정RC·최종 전수다. 새 보정을 후보 공급에 포함하고 완료 설치/서비스 중지·Rancher 이동을 반복하지 않는다. CPU/서명/ACK를 GPU 반환/fence로 올리지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 수명 감시909/b0b5 실제 ARM 설치 / 실제 P1 잔여
 
 [최신 상태](../../design/status.md) · [실제 계약](../../design/original-manager-arm-inactive-install.md) · [검증](../../evidence/original-manager-arm-inactive-install-2026-10-29.json). 새 Spark b0b5 prefix 단회 설치·909/CLI27·재개방2/import51·설치 CPU 수명17/TEST 복구 정리8·UID 정리 뒤 동일 inode를 수용했다. 333명령/11driver exit0·기존41 manifest/중앙317 보존·같은 소스254 재사용/새pytest·PG·전수/35DB접근0이다. 다음은 자식 자체/host 소실·막힌 IO의 원래 S1/FD/Raw 내구 복구·적격 실제 allocation/end/fence→같은 실행 P1/비영GPU/LWS/지원 다중노드→동일P2/P3/고정RC·최종 전수다. 설치/CPU를 물리·정산 권위로 올리거나 완료 작업을 반복하지 않으며 첫 배포판 미완료다.
 

@@ -1,5 +1,11 @@
 # P1-O3/R2-A — 실제 기동 대상의 전체 소스 cohort 정합
 
+## 최신 개발 보정 — allocation 복구909/616695aa / 실제 적용 전
+
+[계약](allocation-recovery-transport-guard.md) · [검증](../evidence/allocation-recovery-transport-guard-2026-10-29.json). 아래 실제 ARM b0b5에서 allocation raw recovery1모듈만 바뀌었다. RPC 전후 원래 S1/prefix/source current·append 서명/보존 envelope를 검사하며 기존 outbox/ACK/중앙 경로는 유지한다. 관련7전체파일242수집/실행/통과(신규25)·같은4409 SHA·새/tmp PG 종료·감사49참조다. 새 공급/실제 재조회·변경/35DB접근/전체 회귀0이므로 아래 node/parent/Secret/inode 정보는 직전 실제 이력이지 이번 현재성 확인이 아니다.
+
+다음은 전체 자식/host 소실·막힌 native in-flight의 원래 custody 내구 복구 잔여와 적격 실제 backend·같은 실행 P1/nonzero 정산/다중노드→동일P2/P3/고정RC·최종 전수다. 새 보정은 후보 공급에 포함하고 CPU pipe/SIGKILL/ACK를 GPU 반환/fence로 올리지 않는다. 첫 배포판 미완료다.
+
 ## 최신 실제 ARM 설치 — 수명 감시909/b0b5 / 중앙317 유지
 
 [계약](original-manager-arm-inactive-install.md) · [검증](../evidence/original-manager-arm-inactive-install-2026-10-29.json). 현재 권한·동일 Spark UID/boot/helper·완료parent26dd5ee0/head6dfaeae9에서 새 b0b5 prefix 단회 설치를 수용했다. pin device66306/inode15080971/root/040700·manifest9d33f71f…·전체909/CLI27·재개방2/import51·설치 CPU/pidfd 수명17/TEST 복구 정리8·FD 복귀다. 자기 Pod/정책 UID 정리·두 부재 뒤 같은 inode를 기존 RO helper에서 재검증했다.

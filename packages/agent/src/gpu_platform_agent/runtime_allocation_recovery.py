@@ -21,6 +21,7 @@ from urllib.parse import quote
 from gpu_platform_contracts.workload_bindings import WorkloadBinding
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence import runtime_dispatch as contract
+from gpu_platform_evidence.allocation_authority import verify
 from gpu_platform_evidence.node_observation import sha
 from gpu_platform_evidence.runtime_allocation import INTENT
 
@@ -239,6 +240,56 @@ class _OriginalRawJournal:
                         os.close(descriptor)
 
 
+class _CommittedRemote:
+    """Same release-recovery pattern: original raw guards around each fixed RPC."""
+
+    def __init__(self, recovery, snapshot):
+        self.recovery, self.snapshot = recovery, snapshot
+
+    def _call(self, method, *args):
+        check(
+            method
+            in {
+                "get_registration",
+                "list_sessions",
+                "get_session",
+                "get_receipt",
+                "append_snapshot",
+            }
+        )
+        r = self.recovery
+        r._guard(self.snapshot)
+        if method == "append_snapshot":
+            snapshot = verify(args[0], r.registered)
+            expected = raw.projected(
+                self.snapshot, r.registered, r.target, r.value["source"]["session_id"]
+            )
+            check(any(snapshot == row["snapshot"] for row in expected))
+            local = r.source.box.c.execute(
+                "SELECT envelope FROM snapshots WHERE session=? AND seq=?",
+                (snapshot["session_id"], snapshot["sequence"]),
+            ).fetchall()
+            check(local == [(canonical(args[0]).decode(),)])
+        result = getattr(r.source.remote, method)(*args)
+        r._guard(self.snapshot)
+        return result
+
+    def get_registration(self):
+        return self._call("get_registration")
+
+    def list_sessions(self):
+        return self._call("list_sessions")
+
+    def get_session(self, session):
+        return self._call("get_session", session)
+
+    def get_receipt(self, session, sequence):
+        return self._call("get_receipt", session, sequence)
+
+    def append_snapshot(self, envelope):
+        return self._call("append_snapshot", envelope)
+
+
 class RuntimeAllocationRawRecovery(_OriginalRawJournal):
     """Copy committed original Close; no owner adoption or missing-end inference."""
 
@@ -327,6 +378,10 @@ class RuntimeAllocationRawRecovery(_OriginalRawJournal):
             "settlement_authorized": False,
         }
 
+    def _guard(self, snapshot):
+        check(self._state() == snapshot)
+        self._prefix(snapshot)
+
     def recover(self):
         try:
             check(self.pid == os.getpid())  # Before an inherited RLock can block.
@@ -344,12 +399,13 @@ class RuntimeAllocationRawRecovery(_OriginalRawJournal):
             with self.mutex:
                 self._recover()
                 self.current()
-                _registered(self.source.remote, self.registered)
-                self.current()
-                result = self.source.box.flush(self.source.remote)
-                self.current()
-                _registered(self.source.remote, self.registered)
-                self.current()
+                snapshot = self._state()
+                remote = _CommittedRemote(self, snapshot)
+                _registered(remote, self.registered)
+                result = self.source.box.flush(remote)
+                self._guard(snapshot)
+                _registered(remote, self.registered)
+                self._guard(snapshot)
                 return self._recover() | {"delivered": result["delivered"]}
         except Exception:
             raise AllocationRecoveryError() from None

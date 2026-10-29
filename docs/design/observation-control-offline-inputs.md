@@ -1,5 +1,11 @@
 # 관측 제어 최신909의 offline 설치 입력
 
+## 최신 개발909/616695aa — allocation 복구 보정 / 아래 공급본 미포함
+
+[계약](allocation-recovery-transport-guard.md) · [검증](../evidence/allocation-recovery-transport-guard-2026-10-29.json). 아래 b0b5에서 `gpu_platform_agent/runtime_allocation_recovery.py` 한 모듈만 변경했다. 개발 payload는 `616695aa60600bb4b402a290c294d75de2c1c43a5c86eefdf5fa7ffe14ab0f85`다. 관련7전체파일242수집/실행/통과(신규25)·같은4409 SHA·새/tmp PG 종료·감사49참조·SQL64/lock/원본11/동결45 유지다. 이번 wheel/캡슐 재빌드·실제 host/중앙 공급·재조회/변경·35DB접근·전수0이며 아래 설치/CPU 증거는 새 guard 설치 증거가 아니다.
+
+새 보정은 다음 후보 공급에 포함한다. 전체 자식/host 소실·막힌 native in-flight의 원래 custody 내구 복구와 적격 실제 allocation/end/fence·같은 실행 P1/비영 정산/지원 다중노드→동일P2/P3/고정RC·최종 전수가 남는다. 완료 b0b5 공급/같은 설치를 반복하거나 로컬 API/CPU/ACK를 실제 GPU 권위로 승격하지 않는다.
+
 ## 현재 실제 ARM 적용 — 수명 감시909/b0b5 단회 설치 완료
 
 [실제 계약](original-manager-arm-inactive-install.md) · [검증](../evidence/original-manager-arm-inactive-install-2026-10-29.json). 아래 공급한 ARM b0b5 V6를 재빌드하지 않고 Spark 새 불변 prefix에 단회 설치했다. CLI27/909·재개방2/import51·설치 CPU 수명17/TEST 정리8·UID 임시2개 정리 뒤 같은 inode15080971을 확인했다. 기존41 manifest/원문·중앙5/317 유지·333명령/11driver exit0·4407 SHA·감사433참조·기존254 재사용/새pytest·PG·전수0이다. 실제 GPU/source/S1/정산은 아니며 AMD64 신규 host 설치0·35DB접근0이다. 아래 실제 적용0/ARM 설치가 다음이라는 표현은 이전 로컬 공급 당시 이력이다.

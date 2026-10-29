@@ -1,0 +1,72 @@
+{
+  "date_KST": "2026-10-29",
+  "baseline": "4e6b50ae",
+  "development": "v0.829 follow-up",
+  "schema": "064",
+  "evidence_level": "LOCAL real private SQLite/flock/process pidfd SIGKILL/CLI and actual product API with fresh /tmp PostgreSQL; native GPU facts and blocked pipe are explicit TEST fixtures; no actual network TLS or cluster acceptance",
+  "implementation": {
+    "agent_modules_changed": 1,
+    "existing_release_recovery_per_RPC_guard_pattern_reused": true,
+    "original_mutex_read_only_native_journal_flock_source_and_transport_pins_preserved": true,
+    "fixed_RPCs": ["get_registration", "list_sessions", "get_session", "get_receipt", "append_snapshot"],
+    "pre_and_post_original_state_prefix_and_current_checks": true,
+    "append_requires_original_projection_signature_and_exact_retained_envelope": true,
+    "existing_outbox_lookup_before_retry_ACK_and_central_accounting_reused": true,
+    "new_authority_protocol_SQL_accountant_or_raw_repair": false,
+    "distributed_atomicity_or_forced_inflight_cancellation_claimed": false
+  },
+  "tests": {
+    "files": 7,
+    "collected": 242,
+    "executed": 242,
+    "passed": 242,
+    "new_cases": 25,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 2,
+    "JUnit_seconds": 575.919,
+    "literal_collection_JUnit_exact_and_no_duplicate_cases": true,
+    "source_files_SHA_verified": 4409,
+    "source_before_after_and_focused_final_equal": true,
+    "fresh_tmp_PostgreSQL_pidfiles_after_teardown": 0,
+    "checked_own_PostgreSQL_process_terminated": true,
+    "new_cases_by_kind": {"four_RPC_four_original_input_drifts": 16, "actual_API_accept_loss_reopen_revoke_no_accounting": 2, "existing_receipt_loss_reopen": 1, "32_concurrent_flushes": 1, "wrong_or_unretained_envelopes": 3, "real_CPU_owner_SIGKILL_committed_or_missing_Close_CLI": 2},
+    "whole_project_regression_executed": 0,
+    "static_lint_format_target_type_diff_design": "passed",
+    "unrelated_product_AST_and_existing_test_functions_unchanged": true
+  },
+  "earlier_attempts_not_summed": {
+    "baseline_collected_executed_failed": 18,
+    "baseline_actual_product_reproductions": 16,
+    "baseline_TEST_opener_pin_fixture_failures": 2,
+    "additional_API_TEST_serving_group_FK_provisioning_failures": 2,
+    "focused_collected_executed_passed": 25,
+    "product_pin_FK_or_current_authority_checks_relaxed": false,
+    "disposable_TEST_original_restoration_is_not_product_repair": true
+  },
+  "supply_and_preservation": {
+    "development_package_files": 909,
+    "development_package_sha256": "616695aa60600bb4b402a290c294d75de2c1c43a5c86eefdf5fa7ffe14ab0f85",
+    "changed_from_actual_ARM_b0b5": ["gpu_platform_agent/runtime_allocation_recovery.py"],
+    "new_wheel_capsule_or_actual_host_central_supply": false,
+    "last_actual_ARM_package_prefix": "b0b5caec",
+    "last_actual_central_package_prefix": "317ef965",
+    "actual_cluster_requeried": false,
+    "actual_cluster_GPU_source_key_Unknown_Credit_slot_changes": false,
+    "SQL64_uv_lock_original11_frozen45_preserved": true,
+    "preserved35DB_access": false
+  },
+  "audit": {
+    "path": "/tmp/gp-allocation-relay-guard.6KmOAoe3/audit-result.json",
+    "sha256": "12880c57c61f2676f7e1c5c2e2ad19add54f41eb6c74356901d93254193ddccc",
+    "references": 49
+  },
+  "not_proven": [
+    "Recovery survives whole frontend child or host loss, or cancels issued native IO",
+    "Qualified actual full GPU allocation/backing end/fence",
+    "Actual same-execution nonzero GPU/LWS/multinode settlement and same-install P2/P3/RC acceptance"
+  ],
+  "next": "Finish remaining whole-child/host-loss or blocked-native-inflight original custody recovery and qualified actual backend; include this fix in candidate supply; same-execution P1 source/raw/headACK/current and nonzero settlement/multinode, same-install P2/P3/fixed RC/final regression",
+  "first_release_complete": false
+}

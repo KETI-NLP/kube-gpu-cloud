@@ -2,11 +2,14 @@
 
 import json
 import os
+import shutil
+import signal
 import sqlite3
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
+from dataclasses import replace
 from pathlib import Path
 from uuid import uuid4
 
@@ -29,8 +32,8 @@ from gpu_platform_evidence import runtime_dispatch as contract
 from runtime_recovery_unwind_helpers import close_failure, construction_interruption
 from test_allocation_outbox import Remote
 from test_runtime_allocation_source import record
+from test_user_serving_metering import metered_user  # noqa: F401
 
-target = fixtures.target
 elf = fixtures.elf
 native_setup = fixtures.native_setup
 native_os = fixtures.native_os
@@ -43,6 +46,19 @@ prepared = fixtures.prepared
 setup = fixtures.setup
 ended = fixtures.ended
 certificates = fixtures.certificates
+
+
+@pytest.fixture
+def target(tmp_path, request):
+    value = fixtures.target.__wrapped__(tmp_path)
+    if request.node.name.startswith("test_transport_guard_actual_API_accept_loss"):
+        group = request.getfixturevalue("metered_user")["group"]
+        value = replace(
+            value,
+            group_id=str(group["id"]),
+            binding=value.binding.model_copy(update={"attempt_id": group["attempt_id"]}),
+        )
+    return value
 
 
 @pytest.mark.parametrize("stage", ["journal", "source", "prefix"])
@@ -469,3 +485,326 @@ def test_bad_closed_config_is_rejected_without_io(monkeypatch):
     monkeypatch.setattr(os, "open", lambda *_a, **_kw: pytest.fail("unexpected IO"))
     with pytest.raises(AllocationRecoveryError):
         recovery_inputs({"profile": PROFILE, "raw": {}, "callback": "module.provider"})
+
+
+def guarded_remote(recovery, monkeypatch, remote=None):
+    from test_runtime_allocation_source_install import current as registration
+
+    remote = remote or Remote(recovery.registered)
+    monkeypatch.setattr(
+        recovery.source.remote, "get_registration", lambda: registration(recovery.registered)
+    )
+    for name in ("list_sessions", "get_session", "get_receipt", "append_snapshot"):
+        monkeypatch.setattr(recovery.source.remote, name, getattr(remote, name))
+    return remote
+
+
+def drift_fixture(value, fault):
+    """Only disposable TEST files; restore originals for independent reopen assertions."""
+    root = Path(value["directory"])
+    if fault == "sidecar":
+        path = root / "boundary.sqlite3-wal"
+        path.touch(mode=0o600)
+        return path.unlink
+    if fault == "database":
+        path, retained = root / "boundary.sqlite3", root / "TEST-original-boundary.sqlite3"
+        path.rename(retained)
+        shutil.copyfile(retained, path)
+        path.chmod(0o600)
+        return lambda: os.replace(retained, path)
+    path = (
+        root / bootstrap.NAME
+        if fault == "bootstrap"
+        else Path(value["source"]["transport"]["token_file"])
+    )
+    original = path.read_bytes()
+    path.write_bytes(b"{}" if fault == "bootstrap" else b"TEST-rotated-secret-not-for-output")
+    return lambda: path.write_bytes(original)
+
+
+@pytest.mark.parametrize(
+    "method", ["list_sessions", "get_session", "get_receipt", "append_snapshot"]
+)
+@pytest.mark.parametrize("fault", ["bootstrap", "database", "sidecar", "token"])
+def test_transport_guard_rechecks_originals_after_every_remote_call(
+    retained, monkeypatch, method, fault
+):
+    _, _, value, _ = retained
+    native = Path(value["directory"], "boundary.sqlite3").read_bytes()
+    recovery = RuntimeAllocationRawRecovery(value)
+    remote = guarded_remote(recovery, monkeypatch)
+    forward = getattr(remote, method)
+    restore = []
+
+    def changed(*args):
+        result = forward(*args)
+        if not restore:
+            restore.append(drift_fixture(value, fault))
+        return result
+
+    monkeypatch.setattr(recovery.source.remote, method, changed)
+    try:
+        with pytest.raises(AllocationRecoveryError, match="^RuntimeAllocationRawRecoveryRejected$"):
+            recovery.flush()
+        assert restore
+        # An already committed POST remains uncertain, never ACKed or followed
+        # by a second POST. Read-side drift must precede ANY remote append.
+        assert len(remote.values) == (1 if method == "append_snapshot" else 0)
+        assert recovery.source.box.status()["acknowledged"] == 0
+        assert recovery.source.box.status()["retained"] == 2
+    finally:
+        recovery.close()
+        for original in restore:
+            original()  # TEST restoration only; product never repairs these inputs.
+    assert Path(value["directory"], "boundary.sqlite3").read_bytes() == native
+
+
+@pytest.mark.parametrize("point", ["sessions", "post"])
+def test_transport_guard_actual_API_accept_loss_then_fresh_recovery_no_duplicate_or_accounting(
+    retained, h, point, monkeypatch
+):
+    from conftest import query
+    from gpu_platform_agent.authority_relay import AuthorityRemote
+    from test_allocation_authority_provider import register
+    from test_runtime_allocation_head_api import APITransport
+
+    _, _, value, _ = retained
+    native = Path(value["directory"], "boundary.sqlite3").read_bytes()
+    before = {
+        name: query(h, f"SELECT count(*) AS n FROM control.{name}")[0]["n"]
+        for name in ("ledger", "usage_intervals")
+    }
+    transport = APITransport(h.client)
+    original_init = AuthorityRemote.__init__
+
+    def reopen():
+        def original_transport(self, *args, **kwargs):
+            original_init(self, *args, **kwargs, opener=transport)
+
+        with monkeypatch.context() as patch:
+            patch.setattr(AuthorityRemote, "__init__", original_transport)
+            return RuntimeAllocationRawRecovery(value)
+
+    recovery = reopen()  # Pin the TEST API transport at construction, never replace _http.
+    register(h, recovery.registered, recovery.source.remote.token)
+    opened = transport.open
+    restore = []
+
+    def changed(request, timeout):
+        result = opened(request, timeout)
+        selected = (
+            request.get_method() == "POST"
+            if point == "post"
+            else request.full_url.endswith("/allocation-authority-sessions")
+        )
+        if selected and not restore:
+            restore.append(drift_fixture(value, "sidecar"))
+        return result
+
+    transport.open = changed
+    try:
+        with pytest.raises(AllocationRecoveryError):
+            recovery.flush()
+        assert restore and recovery.source.box.status()["acknowledged"] == 0
+        posts = sum(method == "POST" for method, _ in transport.calls)
+        assert posts == (1 if point == "post" else 0)
+    finally:
+        recovery.close()
+        for original in restore:
+            original()
+    transport.open = opened
+    recovery = reopen()
+    try:
+        result = recovery.flush()
+        assert result["acknowledged"] == 2 and not result["settlement_authorized"]
+        assert sum(method == "POST" for method, _ in transport.calls) == 2
+        assert recovery.flush()["delivered"] == 0
+        with h.db.uow() as u:
+            u.allocation_authority.revoke(recovery.registered["registration"]["source_id"], 1)
+            u.commit()
+        with pytest.raises(AllocationRecoveryError):
+            recovery.flush()
+        assert {
+            name: query(h, f"SELECT count(*) AS n FROM control.{name}")[0]["n"] for name in before
+        } == before
+        assert Path(value["directory"], "boundary.sqlite3").read_bytes() == native
+    finally:
+        recovery.close()
+
+
+def test_transport_guard_lost_existing_receipt_never_guesses_ACK_and_reopen_looks_up(
+    retained, monkeypatch
+):
+    _, _, value, _ = retained
+    recovery = RuntimeAllocationRawRecovery(value)
+    recovery.recover()
+    envelope = json.loads(
+        recovery.source.box.c.execute("SELECT envelope FROM snapshots WHERE seq=1").fetchone()[0]
+    )
+    remote = guarded_remote(recovery, monkeypatch)
+    remote.append_snapshot(envelope)  # Original remote accepted, local ACK still missing.
+    get = remote.get_receipt
+    restore = []
+
+    def changed(*args):
+        result = get(*args)
+        if not restore:
+            restore.append(drift_fixture(value, "sidecar"))
+        return result
+
+    monkeypatch.setattr(recovery.source.remote, "get_receipt", changed)
+    try:
+        with pytest.raises(AllocationRecoveryError):
+            recovery.flush()
+        assert recovery.source.box.status()["acknowledged"] == 0 and len(remote.values) == 1
+    finally:
+        recovery.close()
+        for original in restore:
+            original()
+    recovery = RuntimeAllocationRawRecovery(value)
+    guarded_remote(recovery, monkeypatch, remote)
+    posts = []
+    append = remote.append_snapshot
+
+    def counted(item):
+        posts.append(item["body"]["snapshot"]["sequence"])
+        return append(item)
+
+    monkeypatch.setattr(recovery.source.remote, "append_snapshot", counted)
+    try:
+        assert recovery.flush()["acknowledged"] == 2
+        assert recovery.flush()["delivered"] == 0 and posts == [2]
+    finally:
+        recovery.close()
+
+
+def test_transport_guard_32_flushes_reuse_existing_mutex_and_exact_ACKs(retained, monkeypatch):
+    _, _, value, _ = retained
+    recovery = RuntimeAllocationRawRecovery(value)
+    remote = guarded_remote(recovery, monkeypatch)
+    posts = []
+    append = remote.append_snapshot
+
+    def counted(item):
+        posts.append(item["body"]["snapshot"]["sequence"])
+        return append(item)
+
+    monkeypatch.setattr(recovery.source.remote, "append_snapshot", counted)
+    try:
+        with ThreadPoolExecutor(max_workers=16) as pool:
+            results = list(pool.map(lambda _: recovery.flush(), range(32)))
+        assert all(row["acknowledged"] == 2 for row in results)
+        assert sum(row["delivered"] for row in results) == 2
+        assert posts == [1, 2] and len(remote.values) == 2
+    finally:
+        recovery.close()
+
+
+@pytest.mark.parametrize("fault", ["signature", "foreign", "not_retained"])
+def test_transport_guard_only_exact_retained_original_signed_envelope_may_send(
+    retained, monkeypatch, fault
+):
+    from gpu_platform_agent import runtime_allocation_recovery as module
+    from gpu_platform_evidence.allocation_authority import signed
+
+    _, _, value, state = retained
+    recovery = RuntimeAllocationRawRecovery(value)
+    if fault != "not_retained":
+        recovery.recover()
+    remote = guarded_remote(recovery, monkeypatch)
+    envelope = json.loads(
+        recovery.source.box.c.execute("SELECT envelope FROM snapshots WHERE seq=1").fetchone()[0]
+    )
+    if fault == "signature":
+        envelope["signature"] = "0" * 128
+    elif fault == "foreign":
+        changed = deepcopy(envelope["body"]["snapshot"])
+        changed["allocation"]["rank"] = 1 - changed["allocation"]["rank"]
+        envelope = signed(recovery.key, recovery.registered, changed)
+    else:
+        # Valid original end, but not yet present in THIS retained outbox prefix.
+        envelope = signed(
+            recovery.key, recovery.registered, state["gpu_allocation_close"]["snapshot"]
+        )
+    try:
+        with pytest.raises(ValueError):
+            module._CommittedRemote(recovery, recovery._state()).append_snapshot(envelope)
+        assert not remote.values and recovery.source.box.status()["acknowledged"] == 0
+    finally:
+        recovery.close()
+
+
+@pytest.mark.parametrize("closed", [False, True])
+def test_transport_guard_real_blocked_storage_owner_SIGKILL_then_original_only_CLI(
+    ended, tmp_path, monkeypatch, closed
+):
+    setup, _ = ended
+    if closed:
+        close_without_transport(setup, monkeypatch)
+    value = declaration(setup, tmp_path)
+    node = setup[1]
+    key = bootstrap.key_at(setup[0][1]["key_file"])
+    binding = node.handler.authority.journal.binding
+    node.handler.authority.close()
+    before = Path(value["directory"], "boundary.sqlite3").read_bytes()
+    ready_read, ready_write = os.pipe()
+    blocked_read, blocked_write = os.pipe()
+    pid = os.fork()
+    if pid == 0:
+        os.close(ready_read)
+        os.close(blocked_write)
+        try:
+            journal = SignedDispatchJournal(value["directory"], binding, key, contract=contract)
+            assert bool(journal.state().get("gpu_allocation_close")) == closed
+            os.write(ready_write, b"owned")
+            os.read(blocked_read, 1)  # CPU stand-in for blocked IO, NOT an actual native call.
+            os._exit(95)
+        except BaseException:
+            os.write(ready_write, b"failed")
+            os._exit(94)
+    os.close(ready_write)
+    os.close(blocked_read)
+    fd = os.pidfd_open(pid)
+    waited = False
+    try:
+        assert os.read(ready_read, 10) == b"owned"
+        with pytest.raises(AllocationRecoveryError):
+            RuntimeAllocationRawRecovery(value)  # Live writer cannot be stolen.
+        signal.pidfd_send_signal(fd, signal.SIGKILL)
+        status = os.waitpid(pid, 0)[1]
+        waited = True
+        assert status == signal.SIGKILL
+    finally:
+        if not waited:
+            try:
+                signal.pidfd_send_signal(fd, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            os.waitpid(pid, 0)
+        for descriptor in (fd, ready_read, blocked_write):
+            os.close(descriptor)
+    Path(bootstrap.receipt(value["directory"], value["bootstrap_sha256"])["key_file"]).unlink()
+    path = tmp_path / "crash-recovery-input.json"
+    path.write_bytes(canonical(value))
+    path.chmod(0o600)
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-B",
+            "-m",
+            "gpu_platform_agent.runtime_allocation_recovery",
+            "--input",
+            str(path),
+        ],
+        capture_output=True,
+        timeout=30,
+    )
+    if closed:
+        assert result.returncode == 0
+        output = json.loads(result.stdout)
+        assert output["retained"] == 2 and not output["settlement_authorized"]
+    else:
+        assert result.returncode == 1 and not result.stdout
+        assert result.stderr == b"RuntimeAllocationRawRecoveryRejected\n"
+        assert setup[0][2].status()["retained"] == 1
+    assert Path(value["directory"], "boundary.sqlite3").read_bytes() == before

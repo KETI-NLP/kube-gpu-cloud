@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — 수명 감시909/b0b5 실제 Spark ARM 설치·CPU 수용
+# v0.829 후속 현재 — allocation 원문 복구의 RPC 경계 보정
+
+[계약·원인·한계](allocation-recovery-transport-guard.md) · [검증](../evidence/allocation-recovery-transport-guard-2026-10-29.json). 기존 allocation raw 복구가 전체 flush 앞뒤에서만 원문을 검사해 조회/POST 중 입력 변경 뒤에도 후속 append/ACK에 도달하던 결함을 보정했다. 기존 release 복구 패턴으로 고정5 RPC 전후의 원래 state/prefix/current를 검사하고 append의 원래 projection·서명·보존 envelope를 대조한다. 기존 mutex/outbox·lookup-before-retry·중앙 회계 경로 유지·새 authority/회계기/SQL0이다.
+
+같은4409 SHA의 관련7전체파일 **242수집/242실행/242통과(신규25)**·실패/오류/skip0·경고2·JUnit575.919초·새/tmp PG 종료·감사49참조다. 초기16제품 재현/TEST 연결2+FK fixture2실패·예비25는 가산0이며 제품 gate는 유지했다. 실제 로컬 API의 수락 응답 뒤 ACK0→재개방 receipt조회/ACK2·중복0·등록 철회 거절·ledger/usage 행 수 불변을 확인했다. 자기 CPU owner SIGKILL/pipe 시험은 실제 native IO·GPU·host loss 증거가 아니다. 전체 프로젝트 회귀0이다.
+
+개발909/616695aa는 실제 ARM b0b5에서 agent1모듈 변경·미공급이다. 실제 중앙317/기존 ARM 수용을 새 보정 수용으로 올리지 않는다. 이번 실제 재조회/변경·35DB접근0·SQL64/lock/원본11/동결45 유지다. **다음 개발·시험:** 전체 자식/host 소실·막힌 native in-flight의 원래 S1/FD/Raw 내구 보존·복구 잔여와 적격 실제 allocation/end/fence→같은 실행 P1-O2 source/S1/Raw/archive/headACK 유실·재전송/재시작/current·기존 비영GPU/LWS/지원 다중노드 정산→동일P2/P3/고정RC·최종 전수다. 새 보정을 후보 공급에 포함하되 완료 설치/서비스 중지·Rancher 이동을 반복하지 않으며 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 수명 감시909/b0b5 실제 Spark ARM 설치·CPU 수용
 
 [실제 계약](original-manager-arm-inactive-install.md) · [검증](../evidence/original-manager-arm-inactive-install-2026-10-29.json). 기존 승인/현재 자격·권한·UID/boot/완료 부모 대조 후 새 b0b5 불변 prefix에 공식 ARM V6를 단회 설치했다. CLI27/전체909·재개방2/각import51·설치된 CPU/pidfd 수명17·TEST 복구 정리8/source AST2·FD 복귀를 확인했다. 새 pin은 device66306/inode15080971/root/040700·manifest9d33f71f…다. 이전26f4 대비 모듈2/artifact2 변경·나머지43 동일이며 기존41 manifest/parent metadata를 보존했다. 이는 실제 ARM 설치/CPU 수용이지 실제 GPU/source/S1/물리·정산 권위가 아니다.
 
