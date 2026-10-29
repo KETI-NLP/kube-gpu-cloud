@@ -1,6 +1,12 @@
 # P1-O3/R2-A — 실제 기동 대상의 전체 소스 cohort 정합
 
-## v0.829 후속 현재 — 미할당 orphan 사본 회수 / 관련485 통과
+## v0.829 후속 현재 — 복구914/87d4 로컬 공급 / 실제 cohort 미전환
+
+[입력·검증·영향 경계](orphan-recovery-offline-cohort.md) · [검증](../evidence/orphan-recovery-offline-cohort-2026-10-29.json). `5184d9e3`의914/87d4182c를 wheel7/native6·양 V6·별도 installer3모듈로 공급했다. 설치 제품93수집/실행/통과·Go최상위117통과·byte staging16사례·같은4473전후 동일이다. b0b5 대비 capsule artifact4만 변경·frontend2만 ELF bytes 동일·containerd/shim4는 새 SHA로 고정했다. 실제 ARM b0b5/중앙317은 이전 이력이며 새 Root/host/GPU 수용0이다.
+
+기존 자격 정적 인증/TLS·product/system namespace·두 노드 UID/boot/Ready와 기존 Spark helper UID/image/container/restart3/mount·RBAC를 확인했다. Secret/DB/GPU·mutation0이다. privileged helper의 host 사전 조회는 자동 검토 거절로 미실행·구체 범위 응답 대기·우회0이다. 높은 kubeconfig 부족 판정이나 새 prefix 부재 확인이 아니다. 다음은 같은914 실제 Root/IO·컨테이너/host 복구·적격 P1→동일P2/P3/RC·최종 전수이며 GPU reset/관리 이동을 반복하지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 미할당 orphan 사본 회수 / 관련485 통과
 
 [계약·복구·실패 경계](unissued-orphan-metadata-retirement.md) · [검증](../evidence/unissued-orphan-metadata-retirement-2026-10-29.json). 기존 전체 Owned 정리·현재 권한·S1/native CAS에 미할당 원래 사본의 명시 회수를 연결했다. 원래 owner/anchor pidfd·cgroup end와 서명 이력을 확인하고, 내구 metadata/ACK 유실·fsync 실패 뒤 같은 보관자 마무리를 처리한다. 정상 cgroup unlink가 사본 close를 막던 pin 결함도 보정했다. 할당 시도/Unknown은 보존하고 물리 반환·fence·정산 권한을 만들지 않는다.
 

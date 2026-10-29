@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 미할당 orphan 사본 회수 / 관련485 통과
+## v0.829 후속 현재 — 복구914/87d4 공급 수용 / 실제 Root·P1 잔여
+
+[고정 입력·실패/복구 경계](../../design/orphan-recovery-offline-cohort.md) · [검증](../../evidence/orphan-recovery-offline-cohort-2026-10-29.json). 최신914/87d4182c의 wheel7/native6·양 V6·별도 설치자3모듈을 공급했다. 설치된 제품 코드의 관련3파일93수집/실행/통과·Go6패키지 최상위117통과·byte staging16사례·감사244참조·같은4473전후 동일이다. 새 TEST/제품 변경0·전체 수집/실행0·이전32,200은 collect-only·보존35DB접근0이다.
+
+**다음 필수:** 같은914 cohort의 실제 Root CLI/진행 중 IO·컨테이너/host 복구, 기존 claim/CAS에 연결한 할당 사본 회수와 적격 실제 allocation/end/fence다. 기존 자격 TLS·두 노드 Ready/helper RBAC는 확인했지만 privileged host 사전 조회는 자동 검토가 실행 전에 거절해 구체 범위 응답 대기·우회0이다. 새 높은 kubeconfig 필요로 판정하지 않는다. 같은P1 비영GPU/LWS/지원 다중노드 정산 → 동일 설치 P2 → 고정P3/RC·최종 전수가 이어진다. 완료 공급/미할당 회수·관리 이동을 반복하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 미할당 orphan 사본 회수 / 관련485 통과
 
 [계약·복구·실패 경계](../../design/unissued-orphan-metadata-retirement.md) · [검증](../../evidence/unissued-orphan-metadata-retirement-2026-10-29.json). 기존 전체 Owned 정리·현재 권한·S1/native CAS에 미할당 원래 사본의 명시 회수를 연결했다. 원래 owner/anchor pidfd·cgroup end와 서명 이력을 확인하고, 내구 metadata/ACK 유실·fsync 실패 뒤 같은 보관자 마무리를 처리한다. 정상 cgroup unlink가 사본 close를 막던 pin 결함도 보정했다. 할당 시도/Unknown은 보존하고 물리 반환·fence·정산 권한을 만들지 않는다.
 

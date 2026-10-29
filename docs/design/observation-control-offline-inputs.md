@@ -1,6 +1,12 @@
 # 관측 제어 offline 설치 입력과 개발·실제 공급 경계
 
-## v0.829 후속 현재 — 미할당 orphan 사본 회수 / 관련485 통과
+## v0.829 후속 현재 — 복구914/87d4 offline 공급 완료 / 실제 적용0
+
+[공급 metadata·계약](orphan-recovery-offline-cohort.md) · [검증](../evidence/orphan-recovery-offline-cohort-2026-10-29.json). `5184d9e3`·914/87d4182c·양 V6 각45artifact+manifest를 고정했다. 공개 capsule2/기존 installer/FIRST/현재 installer3모듈+metadata 총8파일을 `.local/release-orphan-offline-87d4182c04c9`에0700/0600·O_EXCL·fsync로 보존했다. 자격·키·DB 없음·별도 모듈은 capsule artifact나 새 실행 권위가 아니다. 현재 lock export·tool161/upstream1409·고정 공개Go152를 확인하고 버전/원본 mod/sum/uv.lock은 유지했다.
+
+새 offline 제품 관련3파일93수집/실행/통과·Go6패키지 최상위117통과·byte staging16사례·감사244참조다. source4473전후 동일·제품 src bridge0·초기 TEST 도구/긴 socket 경로 실패를 보존·전체 회귀0이다. 실제 Root/host/ARM/GPU 설치 수용0·privileged host 조회 자동 검토 거절/응답 대기·우회0이다. 다음은 같은914의 실제 Root/IO·host 복구·적격 P1→동일P2/P3/고정RC·최종 전수이며 완료 공급을 반복하지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 미할당 orphan 사본 회수 / 관련485 통과
 
 [계약·복구·실패 경계](unissued-orphan-metadata-retirement.md) · [검증](../evidence/unissued-orphan-metadata-retirement-2026-10-29.json). 기존 전체 Owned 정리·현재 권한·S1/native CAS에 미할당 원래 사본의 명시 회수를 연결했다. 원래 owner/anchor pidfd·cgroup end와 서명 이력을 확인하고, 내구 metadata/ACK 유실·fsync 실패 뒤 같은 보관자 마무리를 처리한다. 정상 cgroup unlink가 사본 close를 막던 pin 결함도 보정했다. 할당 시도/Unknown은 보존하고 물리 반환·fence·정산 권한을 만들지 않는다.
 

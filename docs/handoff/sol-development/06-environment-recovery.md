@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 미할당 orphan 사본 회수 / 관련485 통과
+## v0.829 후속 현재 — /tmp 소실 뒤 최신914 공급·설치 코드 수용
+
+[복원 입력·증거 수준·다음 단계](../../design/orphan-recovery-offline-cohort.md) · [검증](../../evidence/orphan-recovery-offline-cohort-2026-10-29.json). 큰 빌드/cache/로그와 공개 전달8파일을 backup의 새0700 경로에 보존했다. 새 `/tmp`의 공개 capsule/TEST fixture만 사용·등록 자료2,023,059,456byte·root guard10GiB/임시 예산4GiB 미만·추가 삭제/이동0이다. 고정 공개 Go152와 보존 capsule의 공개 ARM 입력만 복원했으며, 삭제된 역사적 원문/자격·FD/SQLite를 재구성하지 않았다.
+
+최신914·wheel7/native6·양 V6 각45+manifest·별도 설치자3모듈을 고정했다. 설치 제품 관련3파일93수집/실행/통과·Go최상위117통과·byte staging16사례·감사244참조·동일4473전후 SHA다. 새PG/보존35DB접근/전체 회귀0·제품/script/TEST·SQL64/lock/원본11/동결45 유지다. 기존 자격 TLS/metadata/RBAC 조회만 수행했고 privileged host 조회는 자동 검토가 실행 전에 거절해 구체 범위 응답 대기·우회0이다. 다음은 같은914 실제 Root/IO·컨테이너/host 복구·기존 할당 claim/CAS/적격 P1→동일P2/P3/RC·최종 전수이며 새 GPU reset/관리 이동은 없다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 미할당 orphan 사본 회수 / 관련485 통과
 
 [계약·복구·실패 경계](../../design/unissued-orphan-metadata-retirement.md) · [검증](../../evidence/unissued-orphan-metadata-retirement-2026-10-29.json). 기존 전체 Owned 정리·현재 권한·S1/native CAS에 미할당 원래 사본의 명시 회수를 연결했다. 원래 owner/anchor pidfd·cgroup end와 서명 이력을 확인하고, 내구 metadata/ACK 유실·fsync 실패 뒤 같은 보관자 마무리를 처리한다. 정상 cgroup unlink가 사본 close를 막던 pin 결함도 보정했다. 할당 시도/Unknown은 보존하고 물리 반환·fence·정산 권한을 만들지 않는다.
 

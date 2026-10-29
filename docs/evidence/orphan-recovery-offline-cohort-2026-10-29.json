@@ -1,0 +1,138 @@
+{
+  "contract": "gpu-platform-orphan-recovery-offline-cohort-evidence/v1",
+  "date_KST": "2026-10-29",
+  "package_source_commit": "5184d9e329ee271866f17720be804e4c2f6f675a",
+  "development_version": "0.829-followup",
+  "database_schema": "064",
+  "package_payload": {
+    "files": 914,
+    "sha256": "87d4182c04c9b0557077abfab82459c1458d9011cf98b8afcbd0bd2a0d75a608",
+    "declared_not_host_created_prefix": "/var/lib/gpu-platform/runtime-pilot-87d4182c04c9b0557077abfab82459c1"
+  },
+  "source": {
+    "tracked_nonignored_files": 4473,
+    "build_and_test_before_after_equal": true,
+    "product_scripts_TEST_changed_this_increment": 0,
+    "SQL001_through_064_uv_lock_original11_frozen45_preserved": true
+  },
+  "offline_supply": {
+    "product_wheels_built": 7,
+    "native_binaries_built": 6,
+    "build_tools_verified": 161,
+    "upstream_source_files_verified": 1409,
+    "public_Go_modules_restored_with_fixed_version_h1": 152,
+    "original_Go_manifests_or_dependency_versions_changed": false,
+    "capsules": {
+      "amd64": {
+        "bytes": 144138240,
+        "sha256": "598ee0b90caa9ff0339b066a8e9459503a9337570c68e740c8f79a0f93567594",
+        "manifest_sha256": "fef1917f59941aa2a36f5cf5805a7d486e4c2c649b072e14ecb0e491950d14fc"
+      },
+      "arm64": {
+        "bytes": 138670080,
+        "sha256": "cb4c6494435f59fa168f20e9cc5bdd734ce123b5970321dcd06535d438700798",
+        "manifest_sha256": "baedaa35ff5c2b975f222523d4802588b3099d4c2ba0ff60b67fef6504c194d1"
+      }
+    },
+    "each_capsule_artifacts": 45,
+    "each_capsule_manifests": 1,
+    "each_capsule_changed_artifacts_from_b0b5": 4,
+    "native_frontend_ELF_byte_equal_previous": 2,
+    "native_containerd_shim_ELF_and_text_different_new_SHA_pinned": 4,
+    "metadata_difference_does_not_prove_machine_code_equality": true,
+    "public_delivery_directory": ".local/release-orphan-offline-87d4182c04c9",
+    "delivery_files_including_metadata": 8,
+    "delivery_private_mode_O_EXCL_fsync_verified": true,
+    "FIRST_and_three_trusted_installer_modules_separately_pinned": true,
+    "credentials_keys_database_data_included": false
+  },
+  "official_fresh_offline_install": {
+    "product_wheels": 7,
+    "dependency_wheels": 31,
+    "CLI_entry_points": 27,
+    "runtime_imports": 51,
+    "recovery_help_commands": 3,
+    "current_lock_export_equal": true,
+    "development_dependency_bridge": false
+  },
+  "installed_pytest": {
+    "whole_files": 3,
+    "collected": 93,
+    "executed": 93,
+    "passed": 93,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 6,
+    "JUnit_seconds": 499.182,
+    "new_TEST_cases_added": 0,
+    "fixed_TEST_dependency_files": 463,
+    "product_src_bridge": false,
+    "installed_payload_and_module_origins_checked_each_setup_teardown": true,
+    "actual_CPU_pidfd_SCM_owner_SIGKILL_CLI_ACK": true,
+    "Root_native_authority_cgroup_Empty_positives_are_TEST": true
+  },
+  "native_Go": {
+    "packages_passed": 6,
+    "top_level_executed": 117,
+    "top_level_passed": 117,
+    "all_nested_pass_events_not_added": 547,
+    "failed": 0,
+    "skipped": 0,
+    "version_smoke": 2,
+    "frontend_no_input_exit2_no_output": true,
+    "daemon_started": false,
+    "ARM_execution": false
+  },
+  "byte_staging": {
+    "cases": 16,
+    "child_processes": 18,
+    "race_winners": 2,
+    "expected_rejections": 16,
+    "completed_partial_restart_pin_transport_embedded_tamper_truncation": true,
+    "not_pytest_or_host_installation": true
+  },
+  "diagnostics_not_added_to_final_passes": {
+    "cache_overlay_and_missing_public_pinned_Go_inputs": true,
+    "old_ELF_and_text_equality_assumptions_rejected": true,
+    "shared_runtime_custody_path_rejected": true,
+    "pytest_tool_import_failure_before_collection": 1,
+    "pytest_scripts_path_collection_errors": 3,
+    "initial_Go_top_level_executed": 117,
+    "initial_Go_passed": 90,
+    "initial_Go_failed": 27,
+    "initial_Go_failure_reason": "Long backup TMPDIR exceeded Unix socket path limit; full six-package retry in fresh short private /tmp passed."
+  },
+  "current_environment": {
+    "developer_host": "san-Precision-5820-Tower",
+    "static_kubeconfig_authentication_TLS": true,
+    "existing_namespaces_and_two_node_UID_boot_Ready_checked": true,
+    "workstation1_and_spark_Ready": true,
+    "existing_Spark_helper_UID_image_container_restart_mount_permissions_checked": true,
+    "helper_get_pods_create_pods_exec_RBAC": true,
+    "privileged_host_probe_automated_review_denied_before_execution": true,
+    "scoped_user_reply_pending_no_bypass": true,
+    "higher_kubeconfig_required_diagnosis": false,
+    "Secret_DB_GPU_access_or_cluster_mutation": false
+  },
+  "retention": {
+    "audit_directory": ".local/regression-evidence/root-qualification.Gqztgng3",
+    "audit_file": "audit-result.json",
+    "audit_sha256": "ed2f869e492461e2672b24b1d814bcaaef8e08c110868cc3b0ba4884b34a4355",
+    "audit_references_verified": 244,
+    "own_private_tmp_bytes_at_audit": 2023059456,
+    "root_free_start_approx_TB": 1.5,
+    "backup_free_start_approx_GiB": 549,
+    "deleted_historical_tmp_raw_credentials_or_live_FDs_reconstructed": false,
+    "deleted_or_moved_material_data": false
+  },
+  "full_project_collected_this_increment": 0,
+  "full_project_executed": 0,
+  "previous_full_collection_only": 32200,
+  "fresh_PostgreSQL_used": false,
+  "preserved35DB_access": false,
+  "actual_Root_host_installation_GPU_fence_or_settlement_accepted": false,
+  "GPU_reset_driver_service_node_RBAC_DB_PVC_Unknown_Credit_slot_changes": false,
+  "next_required": "Same 914 cohort actual Root CLI/in-flight IO/container/host recovery, original allocated claim/CAS and qualified allocation/end/fence; same-execution P1 nonzero GPU/LWS/supported multinode settlement, then same-install P2 and fixed P3/RC/full regression.",
+  "first_release_complete": false
+}

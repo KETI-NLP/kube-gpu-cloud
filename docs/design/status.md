@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — 미할당 orphan 사본 회수·보관자 마무리 / 관련485 통과
+# v0.829 후속 현재 — 복구914/87d4 offline 공급 / 설치93·Go117 통과
+
+[공급·복구 경계](orphan-recovery-offline-cohort.md) · [검증](../evidence/orphan-recovery-offline-cohort-2026-10-29.json). 최신 `5184d9e3`의 전체914/87d4182c를 wheel7/native6·양 아키텍처 V6로 고정하고 공개 입력7+metadata1을 backup에 보존했다. 각45artifact+manifest·현재 lock export·dependency31을 확인했다. 기존 b0b5 대비 artifact4만 변경·native frontend2만 이전 bytes 동일이며 containerd/shim4는 새 SHA에 고정했다.
+
+동일4473 SHA 전후·새 offline 설치 제품의 관련3파일 **93수집/93실행/93통과**·경고6·JUnit499.182초·Go6패키지 **최상위117실행/117통과**·nested547 가산0·byte staging16사례/18child·승자2/예상 거절16·감사244참조다. pytest 제품 src bridge0·Root/native/cgroup Empty는 TEST·이번 전체 수집/실행0·이전32,200은 collect-only다. 초기 TEST 도구 수집 전 실패/수집 오류3·긴 Go TMPDIR117중27실패는 보존하고 전부 재시험했다. 새PG/보존35DB접근·제품/script/TEST 변경0·SQL64/lock/원본11/동결45 유지다.
+
+실제 정적 인증/TLS·기존 namespace/두 노드 UID/boot/Ready·helper metadata/RBAC만 조회했다. privileged helper의 host 사전 조회는 자동 검토가 실행 전에 거절해 구체 범위 응답 대기·우회0이며 높은 kubeconfig 부족 판정이 아니다. host 설치/실제Root/GPU·Secret/DB/PVC/Unknown/Credit/slot 변경0이다. **다음 필수:** 같은914의 실제 Root CLI/진행 중 IO·컨테이너/host 복구·기존 할당 claim/CAS/적격 allocation/end/fence → 같은P1 비영GPU/LWS/지원 다중노드 정산 → 동일P2/P3/고정RC·최종 전체 회귀. 공급/미할당 회수·Rancher 이동을 반복하지 않으며 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 미할당 orphan 사본 회수·보관자 마무리 / 관련485 통과
 
 [계약·복구 경계](unissued-orphan-metadata-retirement.md) · [검증](../evidence/unissued-orphan-metadata-retirement-2026-10-29.json). 기존 전체 Owned 정리/현재 권한·원래 S1/native CAS에 미할당 사본 회수를 연결했다. 양성 원래 kernel end·미할당 이력 뒤 단회 close·내구 metadata·ACK/명시 재요청·원래 helper 마무리를 처리하며 cgroup unlink의 정상 stat 변경이 close를 막던 결함도 보정했다. 할당/Unknown·회계는 그대로 보존한다.
 

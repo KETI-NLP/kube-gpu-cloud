@@ -36,6 +36,10 @@ ACK 유실은 자동 재송신하지 않는다. 새 운영자의 명시 재요�
 
 초기37은26통과/11실패였다. tuple/list 영수증 동등성 결함을 canonical bytes로 보정했다. 기존 공용 TEST producer가 이미 app device-allow를 발행하던10실패는 처음부터 해당 이벤트를 발행하지 않는 별도 signed fixture로 분리했다. 이력 삭제/제품 조건 완화는 없다. 예비·보정 전·핵심 시험90실행은 최종485에 가산0이다. 개발 package **914 / 87d4182c04c9b0557077abfab82459c1458d9011cf98b8afcbd0bd2a0d75a608**·기존 agent4+신규1·script0·미공급이다. 비공개 근거는 backup의 `.local/regression-evidence/orphan-retirement/` 0700에 보존한다.
 
+## 후속 공급·설치 코드 검증
+
+[914/87d4 offline 공급](orphan-recovery-offline-cohort.md)에서 이 구현을 새 wheel/양 V6로 고정하고, 설치된 제품의 keeper43/retirement43/reader7 전체93개를 실제 실행·통과했다. 위 미공급 설명은 구현 당시 이력이다. 실제 Root/GPU/host 복구·할당 사본 회수·정산 수용은 여전히 미완료다.
+
 ## 다음 필수 개발·시험
 
 실제 Root CLI/진행 중 IO·컨테이너/host 복구와 이미 할당된 원래 사본의 기존 claim/CAS 연결, 적격 실제 allocation/end/fence를 수용한다. 이어 같은 실행 P1 source/S1/Raw/archive/headACK/current·기존 비영 GPU/LWS/지원 다중노드 정산 → 동일 설치 P2 사용자 여정 → P3 고정 장애/backup/recovery/RC·최종 전체 회귀다. 완료한 미할당 회수·앱 정리/SELF·설치·Rancher 이동을 반복하거나 선택 기능으로 종료 조건을 늘리지 않는다. 첫 배포판은 미완료다.

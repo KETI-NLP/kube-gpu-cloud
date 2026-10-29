@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 미할당 orphan 사본 회수 / 관련485 통과
+## v0.829 후속 현재 — 누적 복구914의 같은 offline cohort 고정
+
+[공급·실패·검증 경계](orphan-recovery-offline-cohort.md) · [검증](../evidence/orphan-recovery-offline-cohort-2026-10-29.json). 완료한 미할당/Owned 구현을 더 확장하지 않고 최신914를 양 아키텍처 V6·현재 설치자3모듈로 고정했다. 기존 공식 offline 설치와 설치 제품의 관련3파일93수집/실행/통과·Go최상위117통과·byte staging16사례를 수행했다. 개인 TEST 도구 경로/긴 socket 임시 경로 실패만 보정하고 제품 gate·회계·Unknown을 유지했다. 이번 제품/script/TEST 변경0·전체 회귀0·감사244참조다.
+
+실제 인증/TLS·metadata/RBAC 조회와 Root/host/GPU 수용을 구분한다. privileged host 조회는 자동 검토 거절로 미실행·구체 범위 응답 대기/우회0이며 높은 kubeconfig 부족 판정이 아니다. 다음은 같은914 실제 Root/진행 중 IO·컨테이너/host 복구·기존 할당 claim/CAS/적격 allocation/end/fence→같은P1 비영GPU/LWS/지원 다중노드→동일P2/P3/고정RC·최종 전수다. 완료 공급/미할당 회수·동일 설치·관리 이동을 반복하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 미할당 orphan 사본 회수 / 관련485 통과
 
 [계약·복구·실패 경계](unissued-orphan-metadata-retirement.md) · [검증](../evidence/unissued-orphan-metadata-retirement-2026-10-29.json). 기존 전체 Owned 정리·현재 권한·S1/native CAS에 미할당 원래 사본의 명시 회수를 연결했다. 원래 owner/anchor pidfd·cgroup end와 서명 이력을 확인하고, 내구 metadata/ACK 유실·fsync 실패 뒤 같은 보관자 마무리를 처리한다. 정상 cgroup unlink가 사본 close를 막던 pin 결함도 보정했다. 할당 시도/Unknown은 보존하고 물리 반환·fence·정산 권한을 만들지 않는다.
 
