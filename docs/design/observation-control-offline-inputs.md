@@ -1,6 +1,10 @@
 # 관측 제어 최신909의 offline 설치 입력
 
-## 현재 공급909/b0b5 — 수명 감시 보정 wheel/양 V6 완료
+## 현재 실제 ARM 적용 — 수명 감시909/b0b5 단회 설치 완료
+
+[실제 계약](original-manager-arm-inactive-install.md) · [검증](../evidence/original-manager-arm-inactive-install-2026-10-29.json). 아래 공급한 ARM b0b5 V6를 재빌드하지 않고 Spark 새 불변 prefix에 단회 설치했다. CLI27/909·재개방2/import51·설치 CPU 수명17/TEST 정리8·UID 임시2개 정리 뒤 같은 inode15080971을 확인했다. 기존41 manifest/원문·중앙5/317 유지·333명령/11driver exit0·4407 SHA·감사433참조·기존254 재사용/새pytest·PG·전수0이다. 실제 GPU/source/S1/정산은 아니며 AMD64 신규 host 설치0·35DB접근0이다. 아래 실제 적용0/ARM 설치가 다음이라는 표현은 이전 로컬 공급 당시 이력이다.
+
+## 현재 공급909/b0b5 — 수명 감시 보정 wheel/양 V6 완료 / 실제 적용은 위 참조
 
 [공급 계약·전체 SHA](original-manager-lifetime-offline.md) · [검증](../evidence/original-manager-lifetime-offline-2026-10-29.json) · [전달 metadata](../../.local/release-manager-offline-b0b5caecaa75/delivery.json). 전체909 payload `b0b5caecaa752ec92ae9923dfdc2b2f9366dee06f91e3b8a119d1e81a1f330e2`를 새 wheel7/양 V6로 공급했다. 변경은 agent2모듈·각 capsule artifact2개(runtime.toml/agent wheel)이며 native6/나머지43/installer/FIRST는 그대로다.
 

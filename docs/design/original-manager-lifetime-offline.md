@@ -2,6 +2,8 @@
 
 기준 `23572fbf` / v0.829 후속 / DB schema064. [구현 계약](original-manager-lifetime.md) · [검증](../evidence/original-manager-lifetime-offline-2026-10-29.json). 원래 process pidfd 감시를 새 release wheel·양 아키텍처 V6에 반영한 **로컬 공급/설치 CPU 수용**이다. 실제 host 설치·ARM 실행·GPU/source/S1·정산 수용은 아니다.
 
+후속 [실제 Spark ARM 비활성 설치·CPU 수명](original-manager-arm-inactive-install.md)은 완료했다. 아래 실제 적용0/ARM 설치가 다음이라는 설명은 이 로컬 공급 당시 이력이며, 실제 GPU/원래 source/S1·정산 수용은 여전히 미완료다.
+
 ## 공식 입력과 변경 범위
 
 현재 전체909 payload SHA는 `b0b5caecaa752ec92ae9923dfdc2b2f9366dee06f91e3b8a119d1e81a1f330e2`다. 이전26f4 공급 대비 `runtime_kubelet_command.py`와 `runtime_kubelet_manager.py`만 바뀌었다. 새 content prefix는 `/var/lib/gpu-platform/runtime-pilot-b0b5caecaa752ec92ae9923dfdc2b2f9`이며 실제 host에는 아직 만들지 않았다. 각 capsule은 기존45artifact+manifest이고 artifact 변경은 runtime.toml의 prefix와 agent wheel, **2개뿐**이다. native6·나머지43artifact·별도 FIRST·stdlib installer·SQL64/uv.lock을 보존했다.

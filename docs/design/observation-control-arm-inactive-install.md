@@ -1,6 +1,10 @@
 # 최신909 관측 제어의 실제 Spark 비활성 설치
 
-## 현재 — 복구 보정 ARM26f4 실제 단회 설치
+## 현재 — 수명 감시 ARMb0b5 실제 단회 설치
+
+2026-10-29 · 기준0e2a214d · [계약](original-manager-arm-inactive-install.md) · [검증](../evidence/original-manager-arm-inactive-install-2026-10-29.json). 새 prefix는 `/var/lib/gpu-platform/runtime-pilot-b0b5caecaa752ec92ae9923dfdc2b2f9`, manifest9d33f71f…·payload909/b0b5caec…·pin device66306/inode15080971/root/040700이다. 기존41 manifest/parent metadata 보존·공식 단회 설치·CLI27/909·재개방2/import51·실제 설치 CPU/pidfd17/TEST 정리8·UID 임시2개 정리/부재 뒤 재개방을 수용했다. 333명령/11driver exit0·4407 SHA·감사433참조·같은 소스254 재사용/새pytest·PG·전수/35DB접근0이다. 실제 중앙317·GPU/source/키/Unknown/Credit를 변경하지 않았다. 다음은 자식 자체/host 소실·막힌 native IO 내구 복구/적격 실제 backend와 같은 실행 P1/비영 정산·다중노드→동일P2/P3/RC이며 같은 설치를 반복하지 않는다.
+
+## 이력 — 복구 보정 ARM26f4 실제 단회 설치
 
 2026-10-28 · 기준164e5456 · [계약](raw-recovery-arm-inactive-install.md) · [검증](../evidence/raw-recovery-arm-inactive-install-2026-10-28.json). 새 prefix는 `/var/lib/gpu-platform/runtime-pilot-26f4c9639c5a518a36d207848ff6977a`, manifest26ddcd67…·payload909/26f4c963…·pin device66306/inode15074305/root/040700이다. 기존40 manifest/원문 보존·공식 installer 단회·CLI27/909·재개방2/각import51·실제 installed TEST cleanup8/source AST2·UID 임시2개 정리/부재 뒤 독립 재개방을 수용했다. 명시333명령/11driver 모두 exit0·4397 SHA·감사434참조·기존331 재사용/새pytest·PG·전수0이다. 실제 중앙317/Unknown/Credit 유지·source/키/daemon/hook/GPU·35DB 접근0이다. 이후 같은 설치를 반복하거나 GPU 정산 수용으로 승격하지 않는다.
 

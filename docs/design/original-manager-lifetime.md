@@ -2,7 +2,7 @@
 
 기준 `a3e62c8b` / v0.829 후속 / DB schema064. [검증](../evidence/original-manager-lifetime-2026-10-29.json). P1-O3/R2에서 **frontend 자식은 살아 있으나 원래 manager 프로세스가 사라진 경우**를 기존 서비스 중지 경로에 연결한다. 전체 host/자식 소실 복구나 실제 GPU 반환/fence 수용은 아니다.
 
-후속 [offline 공급·설치 CPU 검증](original-manager-lifetime-offline.md)은 완료했다. 아래 미공급/공급 다음이라는 설명은 이 구현 증분 당시 이력이며, 현재는 새 ARM 실제 비활성 설치·재개방/CPU 수명 수용이 다음이다.
+후속 [offline 공급·설치 CPU 검증](original-manager-lifetime-offline.md)과 [실제 Spark ARM 비활성 설치·재개방/CPU 수명](original-manager-arm-inactive-install.md)은 완료했다. 아래 미공급/공급 다음이라는 설명은 이 구현 증분 당시 이력이다. 다음은 자식 자체/host 소실·막힌 IO의 원래 S1/FD/Raw 내구 복구와 적격 실제 allocation/end/fence다.
 
 ## 원인과 구현 범위
 

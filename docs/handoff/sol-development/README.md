@@ -1,6 +1,10 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 수명 감시909/b0b5 offline 공급 / 실제 적용 전
+## v0.829 후속 현재 — 수명 감시909/b0b5 실제 ARM 설치 / 실제 P1 잔여
+
+[최신 상태](../../design/status.md) · [실제 계약](../../design/original-manager-arm-inactive-install.md) · [검증](../../evidence/original-manager-arm-inactive-install-2026-10-29.json). 새 Spark b0b5 prefix 단회 설치·909/CLI27·재개방2/import51·설치 CPU 수명17/TEST 복구 정리8·UID 정리 뒤 동일 inode를 수용했다. 333명령/11driver exit0·기존41 manifest/중앙317 보존·같은 소스254 재사용/새pytest·PG·전수/35DB접근0이다. 다음은 자식 자체/host 소실·막힌 IO의 원래 S1/FD/Raw 내구 복구·적격 실제 allocation/end/fence→같은 실행 P1/비영GPU/LWS/지원 다중노드→동일P2/P3/고정RC·최종 전수다. 설치/CPU를 물리·정산 권위로 올리거나 완료 작업을 반복하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 수명 감시909/b0b5 offline 공급 / 실제 적용 전
 
 [최신 상태](../../design/status.md) · [공급 계약](../../design/original-manager-lifetime-offline.md) · [검증](../../evidence/original-manager-lifetime-offline-2026-10-29.json). 보정 agent2모듈을 wheel7/양 V6에 반영하고 설치909 bytes·CPU 수명17/복구 정리8·staging16사례/18child를 확인했다. 기존254는 동일 소스 재사용·새pytest/PG/전수·실제 host/ARM/GPU/Unknown/Credit 변경/35DB접근0이다. 다음은 현재 승인/신원 확인 후 새 ARM 비활성 실제 설치·재개방/CPU 수명→전체 소실/막힌 IO 내구 복구·적격 실제 backend→같은 실행 P1/비영GPU/LWS/지원 다중노드→동일P2/P3/고정RC·최종 전수다. 첫 배포판 미완료이며 완료 공급/진단·Rancher 이동을 반복하지 않는다.
 

@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 수정 소스와 실제 설치의 경계 유지
+## v0.829 후속 현재 — 실제 ARM 수용과 전체 소실/물리 증거를 분리
+
+[실제 설치](original-manager-arm-inactive-install.md) · [검증](../evidence/original-manager-arm-inactive-install-2026-10-29.json). 보정 b0b5를 새 prefix에 단회 설치하고 ARM CPU/pidfd17·TEST 복구 정리8·UID 정리 뒤 독립 재개방을 수용했다. 기존 current/Secret/parent guard는 SHA 그대로 재사용했고 새로운 authority·회계기·프로토콜은 없다. 333명령/11driver exit0·기존254 동일 소스 재사용·새pytest/PG/전수/35DB접근0이다.
+
+완료 공급/같은 설치를 반복하지 않는다. 원래 frontend 자식 자체/host 소실·막힌 IO의 원래 S1/FD/Raw 내구 복구·적격 실제 allocation/end/fence와 같은 실행 P1/비영GPU/LWS/지원 다중노드→동일P2/P3/고정RC·최종 전수를 다음 필수로 유지한다. 이번 ARM CPU/Pod 정리를 물리 반환·과거 Unknown 해제·첫 배포판 완료로 바꾸지 않는다. Rancher 이동·선택 기능 확대도 없다.
+
+## v0.829 후속 이력 — 수정 소스와 실제 설치의 경계 유지
 
 [공급](original-manager-lifetime-offline.md) · [검증](../evidence/original-manager-lifetime-offline-2026-10-29.json). 기존 pidfd/stop/drain/retention 보정을 공식 offline909/b0b5에 반영하고 설치 CPU 수명17·복구 정리8·staging 실패/경쟁/재시작16사례를 확인했다. 새 권위·회계기·프로토콜이나 선택 기능은 없다. 초기 출력 위치 오류는 제품 /tmp-only 검사를 유지해 helper 경로만 바로잡았고 성공한 wheel/native 빌드는 반복하지 않았다.
 

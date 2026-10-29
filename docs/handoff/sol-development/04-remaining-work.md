@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 수명 감시909/b0b5 공급 완료 / 실제 ARM 설치가 다음
+## v0.829 후속 현재 — b0b5 실제 ARM 설치 수용 / 전체 소실 복구·실제 P1 잔여
+
+[계약](../../design/original-manager-arm-inactive-install.md) · [검증](../../evidence/original-manager-arm-inactive-install-2026-10-29.json). 승인/현재 신원 대조 후 새 ARM b0b5 prefix 단회 설치·CLI27/909·재개방2/import51·CPU/pidfd 수명17/TEST 복구 정리8·UID 임시2객체 정리/부재 뒤 같은 inode15080971을 수용했다. 기존41 manifest/중앙5 보존·333명령/11driver exit0·4407 SHA·감사433참조다. 기존254 동일 소스 재사용·새pytest/PG/전수/35DB접근0이며 GPU/source/물리·정산 수용은 아니다. 실제 중앙 spec/image317 유지다.
+
+**다음 개발·시험:** 완료 공급/같은 설치·진단·v620 준비 반복 없이 P1-O3/R2 **원래 frontend 자식 자체/host 소실·막힌 in-flight의 원래 S1/FD/Raw 내구 복구**와 실패/경쟁/재시작 시험·적격 실제 allocation/end/fence→같은 실행 P1-O2 source 신원/S1/Raw/archive/headACK·유실/재전송/재시작/current·기존 중앙 비영GPU/LWS/지원 다중노드 정산→동일P2/P3/고정RC·최종 전수다. CPU 종료/Pod 부재를 GPU 반환이나 Unknown/Credit 해제로 올리지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 수명 감시909/b0b5 공급 완료 / 실제 ARM 설치가 다음
 
 [계약](../../design/original-manager-lifetime-offline.md) · [검증](../../evidence/original-manager-lifetime-offline-2026-10-29.json). 새 wheel7/양 V6·전체909 bytes/CLI27/import51/help3·installed CPU 수명17/복구 정리8·staging16사례/18child를 수용했다. native6 bytes·나머지43artifact·SQL64/lock/원본11/동결45 유지·4405 SHA·감사319참조다. 초기 helper의 /tmp-only 출력 위반2실패를 보존하고 제품 gate 변경 없이 새/tmp에서 재개했다. 기존254는 같은 소스 재사용이며 새pytest/PG/전수·실제 변경/35DB접근0이다.
 

@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — 수명 감시909/b0b5 offline 공급·설치 CPU 수용
+# v0.829 후속 현재 — 수명 감시909/b0b5 실제 Spark ARM 설치·CPU 수용
+
+[실제 계약](original-manager-arm-inactive-install.md) · [검증](../evidence/original-manager-arm-inactive-install-2026-10-29.json). 기존 승인/현재 자격·권한·UID/boot/완료 부모 대조 후 새 b0b5 불변 prefix에 공식 ARM V6를 단회 설치했다. CLI27/전체909·재개방2/각import51·설치된 CPU/pidfd 수명17·TEST 복구 정리8/source AST2·FD 복귀를 확인했다. 새 pin은 device66306/inode15080971/root/040700·manifest9d33f71f…다. 이전26f4 대비 모듈2/artifact2 변경·나머지43 동일이며 기존41 manifest/parent metadata를 보존했다. 이는 실제 ARM 설치/CPU 수용이지 실제 GPU/source/S1/물리·정산 권위가 아니다.
+
+자기 Pod/정책을 현재 권한/nonce/UID precondition으로 정리·두 부재 확인 뒤 RO helper의 독립 프로세스에서 같은 inode/909를 재검증했다. emptyDir 사본만 제거됐고 공개 원본·빈 host stage·새/옛 prefix는 보존했다. 명시333명령/driver11 모두 exit0·4407 SHA·감사433참조·SQL64/lock/원본11/동결45 유지다. 같은 소스254는 재사용·새pytest/PG/전수·35DB접근0이다. 중앙5 UID/spec/Ready/Secret metadata·317 image를 보존했지만 새 DB149/전체 중앙 import 검증은 아니다. GPU/hook/source/키/Unknown/Credit/slot 변경0이다.
+
+**다음 개발·시험:** 완료 공급/같은 설치·v620 준비를 반복하지 않는다. P1-O3/R2 원래 frontend 자식 자체/host 소실·막힌 in-flight의 원래 S1/FD/Raw 내구 보존·복구(실패/경쟁/재시작)와 적격 실제 allocation/end/fence→같은 실행 P1-O2 source/S1/Raw/archive/headACK 장애·재전송/재시작/current·기존 중앙 비영GPU/LWS/지원 다중노드 정산→동일P2/P3/고정RC·최종 전수가 남는다. Rancher 이동·Unknown 강제 해제나 CPU 증거 승격 없이 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 수명 감시909/b0b5 offline 공급·설치 CPU 수용
 
 [공급 계약](original-manager-lifetime-offline.md) · [검증](../evidence/original-manager-lifetime-offline-2026-10-29.json). 직전 agent2모듈을 새 wheel7/양 아키텍처 V6에 반영했다. 설치909 bytes·CLI27/import51/help3·설치된 실제 CPU/pidfd 수명17경우·기존 복구 정리8/source AST2·cold/memory/FIRST를 수용했다. native6 bytes·tool161/upstream1409·SQL64/lock은 유지한다. 각45artifact 중 runtime.toml/agent wheel2개만 변경·43개 동일이다. 이는 로컬 설치 수용이며 실제 ARM/host/GPU/source/S1/정산 수용은 아니다.
 

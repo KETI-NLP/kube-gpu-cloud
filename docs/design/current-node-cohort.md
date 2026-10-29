@@ -1,6 +1,12 @@
 # P1-O3/R2-A — 실제 기동 대상의 전체 소스 cohort 정합
 
-## 최신 로컬 공급 — manager 수명 감시909/b0b5 / 실제 host 적용 전
+## 최신 실제 ARM 설치 — 수명 감시909/b0b5 / 중앙317 유지
+
+[계약](original-manager-arm-inactive-install.md) · [검증](../evidence/original-manager-arm-inactive-install-2026-10-29.json). 현재 권한·동일 Spark UID/boot/helper·완료parent26dd5ee0/head6dfaeae9에서 새 b0b5 prefix 단회 설치를 수용했다. pin device66306/inode15080971/root/040700·manifest9d33f71f…·전체909/CLI27·재개방2/import51·설치 CPU/pidfd 수명17/TEST 복구 정리8·FD 복귀다. 자기 Pod/정책 UID 정리·두 부재 뒤 같은 inode를 기존 RO helper에서 재검증했다.
+
+기존41 manifest/parent metadata·중앙5 UID/spec/Ready/Secret 지문 보존·333명령/11driver exit0·4407 SHA·감사433참조다. 기존254 같은 소스 재사용·새pytest/PG/전수/35DB접근0이다. 실제 중앙 spec/image317은 유지했고 DB149·전체 중앙 설치 bytes를 새로 확인하지 않았다. GPU/source/키/Unknown/Credit 변경0·전체 자식/host 소실 복구·적격 실제 allocation/end/fence/정산은 미해결이다. 다음은 그 P1-O3/R2 내구 복구와 같은 실행 P1-O2/비영GPU/LWS/지원 다중노드→동일P2/P3/고정RC·최종 전수이며, 같은 설치나 진단을 반복하지 않는다.
+
+## 이력 로컬 공급 — manager 수명 감시909/b0b5 / 당시 실제 host 적용 전
 
 [계약](original-manager-lifetime-offline.md) · [검증](../evidence/original-manager-lifetime-offline-2026-10-29.json). 새 wheel7/양 V6·설치909 SHA/CLI27/import51/help3·설치 CPU 수명17/복구 정리8·staging16사례/18child를 확인하고 전달5파일을 보존했다. native6 bytes·기존43artifact는 같고 runtime.toml/agent wheel2개만 달라졌다. 4405 SHA·감사319참조·기존254 같은 소스 재사용·새pytest/PG/전수0이다.
 
