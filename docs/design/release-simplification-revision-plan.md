@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 관측 handoff 시험 신원 보정 / 관련122 통과
+## v0.829 후속 현재 — 공식 실행파일 회귀 환경 보정 / 설치 여정49 통과
+
+[원인·환경·실제 결과](installed-journey-regression-cohort.md) · [검증](../evidence/installed-journey-regression-cohort-2026-10-30.json). 현재 소스의 개발 회귀는 공식 실행파일이 없는 TEST Python 환경 때문에 사용자 여정1건이 실패해 중지했다. 원래159묶음은 모두 종료했고 **exit0 고유4,437통과**·비정상 묶음 부분129통과 제외·새PG pidfile/프로세스0을 감사했다. 제품·시험을 완화하지 않고 기존 환경을 보존한 별도 회귀 환경에 같은 공식7wheel을 설치했다.
+
+정상 offline 설치 환경과 별도 개발 의존성 연결 환경에서 사용자/채워진 복원/복원 후 차단의 **관련3전체파일 고유49수집/49통과**를 각각 검증했다. 검증98실행/98통과 중 중복49를 제외·각 경고2·동일4483 SHA·설치915파일 대조·제품 src bridge0이다. 별도 도구1004파일/자기 pidfd도 확인했다. 제품/script/TEST 변경0·SQL64/lock/원본11/동결45·보존35DB 유지다. 실제 로컬 API/CLI/worker·새PG와 TEST fake GPU/외부 권위를 구분하며 실제 cluster/GPU 작업0이다.
+
+**전체 회귀는 미완료**이며 이전 소스11,311통과를 현재 전체 수용에 가산하지 않는다. 이번 전체 수집0·기존32,240은 수집 이력이다. **다음:** 보정한 회귀 환경의 잔여 개발 검증·종료 감사, 미해결 host 읽기 범위 해결 뒤 실제 Root/IO·컨테이너/host 복구와 적격 allocation/end/fence → 같은 실행 P1 비영GPU/LWS/지원 다중노드 중앙정산 → 동일P2/P3/RC·최종 전수다. host 조회 거절 재시도/우회·과거 Unknown 전체 해제·관리 이동/선택 기능 추가0이며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 관측 handoff 시험 신원 보정 / 관련122 통과
 
 [원인·시험 경계](observation-handoff-keeper-test.md) · [검증](../evidence/observation-handoff-keeper-test-2026-10-30.json). 전체 회귀에서 TEST native ELF의 쓰기 가능한 상위 경로 거절과, 독립 keeper를 관리 child로 함께 세던 오래된 시험 가정을 확인했다. 공개 ELF는 동일 bytes의 새 private `/tmp` 사본으로 검증했고, 제품을 완화하지 않고 시험 함수 하나만 실제 child 신원별 관리6FD/keeper1FD로 보정했다. 기존 단언 표현10개를 유지하고 keeper 종료·FD 격리를 추가 검사했다.
 
