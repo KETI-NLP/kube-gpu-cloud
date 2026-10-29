@@ -1,6 +1,12 @@
 # P1-O3/R2-A — 실제 기동 대상의 전체 소스 cohort 정합
 
-## 최신 개발910/b7aee887 — open 목록 독립 정리 / 실제 cohort 미전환
+## 최신 개발911/8125e3bb — 보존 source 독립 재전송 / 실제 cohort 미전환
+
+[계약](retained-source-independent-replay.md) · [검증](../evidence/retained-source-independent-replay-2026-10-29.json). agent 기존 allocation/release source2모듈과 신규 공통 replay1모듈을 변경했다. 기존 원문/outbox/중앙 relay를 재사용하며 native FD/journal이 없어도 이미 보존된 rows만 전송한다. 새 원문/권위는 없고 미복사 native Close/fact의 strict 조건은 유지한다. 관련10전체파일481수집/실행/통과(신규58)·같은4436 SHA·감사85참조다. 실제 로컬 CPU/CLI/TLS/API·새PG와 TEST native/source 권위 양성을 구분한다.
+
+개발911/8125e3bb 미공급·실제 ARM b0b5/중앙317은 이전 이력·이번 actual 조회/변경/35DB접근0·SQL64/lock/원본11/동결45 유지다. 다음 필요한 후보 공급에 미공급 package/script cohort를 고정한다. 미복사 원문·native FD/전체 생산자 소실·막힌 IO/host 복구 및 실제 적격 backend→같은 실행 P1 비영 정산/다중노드→동일P2/P3/RC·최종 전수는 남는다. 완료 재전송/중지/설치·Rancher 이동 반복 없이 첫 배포판 미완료다.
+
+## 이전 개발910/b7aee887 — open 목록 독립 정리 / 실제 cohort 미전환
 
 [계약](owned-original-inventory-cutoff.md) · [검증](../evidence/owned-original-inventory-cutoff-2026-10-29.json). agent 기존3모듈의 공식 CLI·원래 S1 참조/cutoff에 전체 head CAS·정확 successor replay·쓰기 전 custody 재검사를 연결했다. 관련10전체파일 고유235통과(신규23)·수용 실행237/초기 TEST 준비2실패 후 정확2통과·중복 pass0·감사76참조다. 실제 로컬 metadata writer exit/SIGKILL은 TEST Root/native/GPU 양성과 구분한다.
 

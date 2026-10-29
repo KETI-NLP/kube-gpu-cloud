@@ -1,0 +1,93 @@
+{
+  "baseline": "1d4af00dc5beb4195ecc2e573e9ff1f263c0be91",
+  "development": "v0.829 follow-up",
+  "DB_schema": "064",
+  "contract": "docs/design/retained-source-independent-replay.md",
+  "implementation": {
+    "product_files": 3,
+    "existing_source_modules_changed": 2,
+    "new_delivery_only_helper": 1,
+    "existing_source_outboxes_and_central_relay_reused": true,
+    "exact_concrete_source_type_and_PID_before_mutex_or_caller_callback": true,
+    "fixed_original_signed_rows_envelopes_and_currentness_before_after_each_RPC": true,
+    "allocation_flush_CLI_and_release_flush_hardened": true,
+    "canonical_module_main_preserves_strict_type_check_for_m_execution": true,
+    "same_connection_replay_close_serialized_not_global_native_lease": true,
+    "native_copy_Close_fact_and_original_parent_custody_checks_unchanged": true,
+    "native_journal_FD_creator_reconstruction": false,
+    "new_raw_signing_source_epoch_session_accountant_guardian_SQL": 0,
+    "physical_return_fence_or_settlement_inferred": false
+  },
+  "tests": {
+    "scope": "10 complete related files, two disjoint same-source chunks; not whole-project regression",
+    "whole_files": 10,
+    "collected": 481,
+    "executed": 481,
+    "passed": 481,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 4,
+    "new_cases": 58,
+    "duplicate_passes": 0,
+    "chunks": {"source_outbox": 306, "native_raw_recovery_and_claim": 175},
+    "source_files_SHA_before_after_equal": 4436,
+    "literal_collection_JUnit_exact": true,
+    "JUnit_seconds": 885.518,
+    "JUnit_seconds_is_sum_not_parallel_wall_time": true,
+    "fresh_tmp_PostgreSQL_pidfiles_after_teardown": [],
+    "evidence_level": "Actual local own CPU storage writer/pidfd/SIGKILL, independent official CLI processes, pinned loopback TLS and real API/fresh PostgreSQL. Signed source/native authority positives are TEST; not actual GPU/pilot/allocation/fence/nonzero settlement acceptance.",
+    "coverage": [
+      "All four original source domains, immutable raw/envelope replay, 32 concurrent flushes, close drain and fork-before-mutex denial",
+      "RPC key/token/policy/prefix drift stops later POST/ACK; unretained signed envelopes and other-domain append rejected",
+      "Own live SQLite writer terminated by original pidfd; original production objects closed before independent recovery",
+      "Actual API durable acceptance then TLS socket loss, fresh CLI receipt lookup/ACK without duplicate POST, current source revocation denial",
+      "Original raw rows unchanged; ledger and usage_intervals row counts unchanged, not full Credit/DB content invariance proof",
+      "Existing strict native allocation/release raw recovery and GPU claim release regressions"
+    ],
+    "preliminary_not_added": {
+      "baseline": {"executed": 12, "failed": 12},
+      "focused": {"executed": 143, "passed": 143},
+      "expanded": {"executed": 41, "passed": 37, "failed": 4},
+      "canonical_entry_fixed": {"executed": 12, "passed": 8, "failed": 4},
+      "TLS_diagnostic": {"executed": 1, "failed": 1},
+      "API_group_bound_before_original_signing": {"executed": 4, "passed": 4},
+      "executed_events": 213,
+      "added_to_final_passes": 0,
+      "existing_raw_or_SQL_FK_authorization_guards_weakened": false
+    },
+    "full_project_collection": 0,
+    "full_project_regression": 0,
+    "actual_GPU_tests": 0
+  },
+  "preservation_and_supply": {
+    "SQL001_064_and_uv_lock_unchanged": true,
+    "original11_hashes_and_frozen45_unchanged": true,
+    "all_existing_TEST_bodies_and_other_product_AST_unchanged": true,
+    "preserved35DB_access": false,
+    "development_package_files": 911,
+    "development_package_sha256": "8125e3bb2b4424455f16a640057c873ca43199603d6e0596f3ab095ec7a2479a",
+    "new_wheel_capsule_host_or_central_supply": 0,
+    "actual_ARM_b0b5_and_central317_are_prior_history": true,
+    "actual_cluster_host_GPU_service_DB_source_Unknown_Credit_read_or_change": 0,
+    "completed_TEST_ELFs_retained_on_backup_volume": 2,
+    "bytes_each": 15308675,
+    "retained_bytes_SHA_mode_owner_equal": true,
+    "raw_SQLite_socket_current_fixture_move_or_delete": 0,
+    "retention_mapping": "/tmp/gp-retained-source-replay.Iv040ijq/finished-fixture-retention.json",
+    "inode_or_execution_authority_preservation_claim": false
+  },
+  "static": {"lint": true, "format_files": 4, "type_source_files": 3, "diff": true, "design_and_original11": true},
+  "audit": {
+    "path": "/tmp/gp-retained-source-replay.Iv040ijq/audit-result.json",
+    "sha256": "cbf492fb014c2618cc31ab27d326f6c772e9b980f0b26fd53020aaae9a8a2591",
+    "references": 85
+  },
+  "remaining": [
+    "Native rows not yet copied to source outbox; original FD/producer-wide loss independent preservation/control and blocked native IO/whole-host recovery",
+    "Qualified actual allocation/end/fence and same-execution P1 source/S1/Raw/archive/headACK loss/retry/restart/currentness",
+    "Existing central nonzero GPU/LWS settlement and supported multinode training/inference",
+    "Same-installation official P2 journey and P3 deployment/fault/recovery/RPO/RTO acceptance, fixed RC and final whole regression"
+  ],
+  "first_release_complete": false
+}

@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — open GPU 목록의 독립 정리 / 고유235 통과
+## v0.829 후속 현재 — 보존 source 원문의 독립 재전송 / 관련481 통과
+
+[계약](../../design/retained-source-independent-replay.md) · [검증](../../evidence/retained-source-independent-replay-2026-10-29.json). 원래 outbox에 이미 보존된 signed 원문은 native 사본 없이 공식 allocation/release source CLI로 재전송한다. 원래 source/current·고정 prefix/envelope·RPC 전후 검사와 기존 head/receipt/ACK/quarantine·중앙 경로를 사용한다. 새 원문·source·회계기·물리 권위는 없다. 미복사 native 원문에는 기존 strict native recovery 조건을 유지한다.
+
+같은4436 SHA·관련10전체파일481수집/실행/통과(신규58)·306+175 중복0·실패/오류/skip0·새/tmp PG 종료·감사85참조다. 자기 writer SIGKILL/별도 공식 CLI/로컬 TLS/실제 API·새PG 수락 후 응답 유실·조회 ACK/철회를 검증했으나 GPU·비영 정산 수용은 아니다. 개발911/8125e3bb 미공급·실제 ARM b0b5/중앙317은 이전 이력·보존자료 유지·actual 조회/변경/35DB접근·전체 회귀0이다.
+
+**다음 필수:** 미복사 native 원문과 원래 FD/전체 생산자 소실의 독립 보존/제어·막힌 native IO/host 복구 및 적격 실제 allocation/end/fence→같은 실행 P1 source/S1/Raw/archive/headACK/current·비영 GPU/LWS/지원 다중노드→동일P2/P3/고정RC·최종 전수다. 후보 공급에는 미공급 package/script cohort를 함께 고정한다. 완료 outbox 전송/open 정리/중지/설치·Rancher 이동 반복이나 없는 fact 생성 없이 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — open GPU 목록의 독립 정리 / 고유235 통과
 
 [계약](../../design/owned-original-inventory-cutoff.md) · [검증](../../evidence/owned-original-inventory-cutoff-2026-10-29.json). 기존 공식 Owned CLI에서 원래 signed 목록을 existing-only S1의 전체 head/inventory CAS로 닫고, 정확한 마지막 cutoff 직후 상태만 old 승인 입력의 응답 유실 재개로 인정한다. 현재 Root/파일 custody를 느린 서명 재검사 뒤 쓰기 직전에 확인한다. 새 source/회계기/SQL 없이 기존 native 권한·flock/lease·Unknown을 유지하며 cutoff는 물리 반환/전체 실행 차단이 아니다.
 

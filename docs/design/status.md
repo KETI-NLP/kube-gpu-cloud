@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 원래 open GPU 목록의 독립 Owned 정리 / 고유235 통과
+# v0.829 후속 현재 — 보존 source 원문의 독립 재전송 / 관련481 통과
+
+[계약·경계](retained-source-independent-replay.md) · [검증](../evidence/retained-source-independent-replay-2026-10-29.json). 원래 native 사본 없이 **이미 outbox에 보존된 signed 원문만** 기존 source/중앙 relay로 전송한다. allocation 공식 `--source … --flush`를 연결하고 release의 RPC 도중 key 변경 뒤 POST/ACK 공백을 보정했다. 정확한 source 타입·원래 prefix/envelope·각 RPC 전후 current·기존 registration/head/receipt/ACK/quarantine를 유지한다. replay/close만 직렬화·fork는 mutex 전 거절·`-m`은 정규 main으로 위임한다. 새 raw/source/epoch/session·권위·회계기/SQL은 없다. native journal에서 미복사 원문을 꺼내는 기존 strict Close/fact/custody 조건은 유지한다.
+
+같은4436 SHA의 관련10전체파일 **481수집/481실행/481통과(신규58)**·306+175 중복0·실패/오류/skip0·경고4·JUnit 합885.518초·새/tmp PG 종료/pidfile0·감사85참조다. 실제 자기 writer SIGKILL→별도 공식 CLI→고정 로컬 TLS→실제 API/새PG 수락·socket 응답 유실→새 CLI 조회/ACK·중복 POST0·현재 철회 거절을 검증했다. 원래 rows 동일·ledger/usage_intervals 행 수 불변이며 실제 GPU/fence/비영 정산·전체 DB 내용 불변 수용은 아니다. 진단213실행은 가산0·전체 프로젝트 회귀/실제GPU0이다. 엄격 타입 검사와 SQL059/060 FK를 낮추지 않고 canonical entry와 TEST의 원문 생성 전 API group 결속을 보정했다.
+
+개발 **911/8125e3bb**·agent 기존2+신규1 미공급·실제 ARM b0b5/중앙317은 이전 이력이다. SQL64/lock/원본11/동결45/기존 TEST 유지·actual 조회/변경/35DB접근0이다. 종료된 과거 TEST ELF2개만 보존 볼륨으로 해시/bytes/owner/mode 대조 이동·원문/SQLite/socket/현재 fixture 이동·삭제0이다.
+
+**다음 개발·시험:** 미복사 native 원문·원래 FD/전체 생산자 소실의 독립 보존/제어·막힌 IO/host 복구와 적격 실제 allocation/end/fence→같은 실행 P1 source/S1/Raw/archive/headACK/current·기존 비영 GPU/LWS/지원 다중노드 정산→동일P2/P3·고정RC·최종 전수다. 다음 필요한 후보 공급에 미공급 cohort를 함께 고정한다. 완료 outbox 재전송/open 정리/중지/같은 설치·Rancher 이동을 반복하지 않으며 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 원래 open GPU 목록의 독립 Owned 정리 / 고유235 통과
 
 [원인·계약·경계](owned-original-inventory-cutoff.md) · [검증](../evidence/owned-original-inventory-cutoff-2026-10-29.json). 부모 객체에 묶여 있던 원래 GPU 목록 cutoff를 기존 공식 cleanup CLI와 existing-only S1 writer로 연결했다. 원래 signed 참조·명시 승인 현재 Root·expected snapshot·전체 head/inventory CAS를 검사하고, 정확한 마지막 cutoff 직후 상태만 응답 유실 재개로 인정한다. 느린 서명 검사 중 승인 입력 변경의 쓰기 전 공백도 재현·보정했다. 실제 정리는 기존 closed graph·현재 중앙/native 권한·원래 flock/lease·멱등 journal·Unknown을 유지한다. 새 guardian/source/회계기/SQL·물리/fence 권위는 없다.
 

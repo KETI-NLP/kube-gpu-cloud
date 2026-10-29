@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 원래 open GPU 목록의 독립 Owned 정리
+## v0.829 후속 현재 — 원래 source outbox 독립 재전송 / 관련481 통과
+
+[최신 상태](../../design/status.md) · [계약](../../design/retained-source-independent-replay.md) · [검증](../../evidence/retained-source-independent-replay-2026-10-29.json). 이미 보존된 signed source rows는 공식 allocation/release CLI로 재전송하며 native 사본/부모를 재구성하지 않는다. RPC 전후 current/원문·기존 중앙 등록/head/receipt/ACK를 유지하고 key 변경 뒤 ACK 공백을 보정했다. 미복사 native Close/fact에는 기존 strict copy 조건을 유지한다. 새 source/회계기/권위는 없다.
+
+같은4436 SHA·관련10전체파일481수집/실행/통과(신규58)·306+175 중복0·실패/오류/skip0·새/tmp PG 종료·감사85참조다. 자기 writer SIGKILL/별도 공식 CLI→로컬 TLS→실제 API/새PG 유실·재시작·철회를 검증했으며 실제 GPU/정산·전체 회귀는 아니다. 개발911/8125e3bb·agent3 미공급·실제 ARM b0b5/중앙317은 이전 이력·보존자료 유지·actual 조회/변경/35DB접근0이다.
+
+다음은 미복사 native 원문·원래 FD/생산자 전체 소실의 독립 보존/제어·막힌 IO/host 복구와 적격 실제 allocation/end/fence→같은 P1 비영 GPU/LWS/다중노드→동일P2/P3·고정RC·최종 전수다. 완료 재전송/open 정리/중지/같은 설치·Rancher 이동을 반복하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 원래 open GPU 목록의 독립 Owned 정리
 
 [최신 상태](../../design/status.md) · [계약](../../design/owned-original-inventory-cutoff.md) · [검증](../../evidence/owned-original-inventory-cutoff-2026-10-29.json). 기존 공식 cleanup CLI가 원래 signed 목록을 S1 전체 head/inventory CAS로 닫고 정확한 cutoff 직후 상태만 old 승인 입력으로 재개한다. 현재 Root/파일 custody·기존 중앙/native 권한·flock/lease·Unknown을 유지한다. cutoff는 신규 참조 등록의 deny-only metadata이며 물리/fence/정산 권위가 아니다.
 

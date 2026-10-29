@@ -10,6 +10,7 @@ import json
 import os
 import stat
 import sys
+import threading
 from datetime import timedelta
 from urllib.parse import urlsplit
 
@@ -127,6 +128,7 @@ class RuntimeAllocationSource:
             self.directory, self.pin = value["directory"], DirectoryPin(**value["directory_pin"])
             self._directory_policy = self.directory, self.pin
             self.pid, self.closed = os.getpid(), False
+            self._replay_mutex = threading.RLock()
             self._directory()
             registered = read_registration(value["registration_file"])
             registration(registered)
@@ -262,24 +264,42 @@ class RuntimeAllocationSource:
         except Exception:
             raise AllocationSourceError() from None
 
+    def flush(self):
+        """Original signed outbox ONLY, even if native custody/journal is lost."""
+        from gpu_platform_agent.runtime_source_replay import flush_retained
+
+        try:
+            return flush_retained(self)
+        except Exception:
+            raise AllocationSourceError() from None
+
     def close(self):
         check(self.pid == os.getpid())
-        if not self.closed:
-            self.box.close()
-            self.closed = True
+        with self._replay_mutex:
+            if not self.closed:
+                self.box.close()
+                self.closed = True
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", required=True, metavar="PINNED_PRIVATE_CONFIG")
-    parser.add_argument("--check-registration", action="store_true")
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument("--check-registration", action="store_true")
+    action.add_argument("--flush", action="store_true")
     args = parser.parse_args(argv)
     source = None
     try:
         with opened(args.source, directory=False) as fd:
             value = decode_json(file_bytes(fd, 32768), "existing allocation source")
         source = RuntimeAllocationSource(value)
-        result = source.inspect_current() if args.check_registration else source.box.status()
+        result = (
+            source.flush()
+            if args.flush
+            else source.inspect_current()
+            if args.check_registration
+            else source.box.status()
+        )
         source.current()
     except Exception:
         print("RuntimeAllocationSourceRejected", file=sys.stderr)
@@ -292,4 +312,6 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    from gpu_platform_agent.runtime_allocation_source import main as canonical_main
+
+    raise SystemExit(canonical_main())

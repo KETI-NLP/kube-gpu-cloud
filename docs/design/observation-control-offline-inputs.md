@@ -1,6 +1,12 @@
 # 관측 제어 offline 설치 입력과 최신 개발910의 공급 경계
 
-## 최신 개발910/b7aee887 — open GPU 목록 독립 정리 / 미공급
+## 최신 개발911/8125e3bb — 보존 source 독립 재전송 / 미공급
+
+[계약](retained-source-independent-replay.md) · [검증](../evidence/retained-source-independent-replay-2026-10-29.json). agent 기존2+신규1모듈 변경·package payload **911파일 / 8125e3bb2b4424455f16a640057c873ca43199603d6e0596f3ab095ec7a2479a**다. 기존 source/outbox/relay에 allocation CLI flush·RPC 전후 원래 custody/rows 검사·replay/close mutex·정규 main 위임을 연결했다. 새 script/native/SQL/source/회계기 없이 관련10전체파일481수집/실행/통과(신규58)·같은4436 SHA·감사85참조다.
+
+새 wheel/캡슐/host·중앙 공급0·실제 ARM b0b5/중앙317은 이전 이력·actual 조회/변경/35DB접근0이다. 다음 필요한 후보 공급에는 미공급 package/script cohort를 함께 고정하고 이미 설치한 옛 cohort를 반복 수용하지 않는다. 미복사 native 원문/FD 전체 소실·막힌 IO/host 복구·실제 P1 비영 정산/다중노드→동일P2/P3·고정RC·최종 전수는 남는다.
+
+## 이전 개발910/b7aee887 — open GPU 목록 독립 정리 / 미공급
 
 [계약](owned-original-inventory-cutoff.md) · [검증](../evidence/owned-original-inventory-cutoff-2026-10-29.json). agent3모듈 변경·package payload **910파일 / b7aee88762b78c5af9d30670b2d250eae3e6a19561a65998f898e6862a7e9931**다. 기존 cutoff/공식 CLI/현재 권한과 journal을 사용하며 새 운영 script/native/SQL/source/회계기는 없다. 관련10전체파일 고유235통과(신규23)·수용 실행237/초기 TEST 준비2실패와 정확2재시험 통과 보존·감사76참조다.
 

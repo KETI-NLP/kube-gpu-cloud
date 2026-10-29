@@ -9,6 +9,7 @@ import json
 import os
 import stat
 import sys
+import threading
 from urllib.parse import urlsplit
 
 from gpu_platform_evidence import canonical, digest
@@ -103,6 +104,7 @@ class RuntimeReleaseSource:
             self._value = inputs(value)
             self._policy = canonical(self._value)
             self.pid, self.closed = os.getpid(), False
+            self._replay_mutex = threading.RLock()
             self._pin = DirectoryPin(**self._value["directory_pin"])
             self._directory()
             self._registered = read_registration(self._value["registration_file"])
@@ -180,25 +182,19 @@ class RuntimeReleaseSource:
 
     def flush(self):
         """Reuse authenticated registration and original lookup-before-retry relay."""
-        from gpu_platform_agent.runtime_allocation_source_install import _registered
+        from gpu_platform_agent.runtime_source_replay import flush_retained
 
         try:
-            self.current()
-            _registered(self.remote, self._registered)
-            self.current()
-            result = self.box.flush(self.remote)
-            self.current()
-            _registered(self.remote, self._registered)
-            self.current()
-            return result
+            return flush_retained(self)
         except Exception:
             raise ReleaseSourceError() from None
 
     def close(self):
         check(self.pid == os.getpid())
-        if not self.closed:
-            self.box.close()
-            self.closed = True
+        with self._replay_mutex:
+            if not self.closed:
+                self.box.close()
+                self.closed = True
 
 
 def main(argv=None):
@@ -224,4 +220,6 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    from gpu_platform_agent.runtime_release_source import main as canonical_main
+
+    raise SystemExit(canonical_main())

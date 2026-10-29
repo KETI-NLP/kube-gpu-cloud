@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 기존 cutoff를 독립 Owned 정리에 재사용
+## v0.829 후속 현재 — 원문 전송과 native 증거 생산의 조건 분리
+
+[계약](retained-source-independent-replay.md) · [검증](../evidence/retained-source-independent-replay-2026-10-29.json). 이미 원래 source outbox에 내구화된 signed row의 전송에는 사라진 native FD/journal을 요구하지 않는다. 기존 source·relay/ACK만 쓰며 미복사 native 원문에는 기존 strict copy 조건을 유지한다. RPC 전후 원래 custody/고정 원문·명시 current 등록을 검증하고 현재성 변경 뒤 ACK 공백을 보정했다. 새 source·관측·정산 권위나 회계기는 없다. 엄격 타입 검사는 canonical main 위임으로 유지했다.
+
+관련10전체파일481수집/실행/통과(신규58)·같은4436 SHA·자기 CPU writer/공식 CLI/로컬 TLS/실제 API·새PG 유실/재시작/철회 수용·감사85참조·개발911/8125e3bb 미공급이다. 전체 회귀/실제GPU/35DB접근0이며 ledger/usage 행 수 검사를 실제 비영 정산으로 올리지 않는다. 다음은 미복사 원문·native FD/생산자 전체 소실·막힌 IO/host 복구 잔여와 적격 실제 backend→같은 실행 P1 비영 정산/다중노드→동일P2/P3/RC·최종 전수다. 완료 재전송/중지/설치/관리 이동·선택 기능을 반복하지 않는다.
+
+## v0.829 후속 이력 — 기존 cutoff를 독립 Owned 정리에 재사용
 
 [계약](owned-original-inventory-cutoff.md) · [검증](../evidence/owned-original-inventory-cutoff-2026-10-29.json). 새 복구기 대신 기존 S1 cutoff와 공식 CLI를 연결했다. 원래 signed 목록·현재 명시 Root/파일 custody·expected snapshot·전체 head/inventory CAS, 정확한 마지막 cutoff successor 재개만 허용한다. 실제 정리는 기존 current 중앙/native 권한·flock/lease·Unknown을 유지한다. 참조 등록 닫기를 물리 반환·재실행 차단·정산 권위로 올리지 않는다.
 

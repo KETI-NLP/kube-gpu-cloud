@@ -2,6 +2,12 @@
 
 ## 현재 상태
 
+[최신 상태](docs/design/status.md) · [보존 source 원문의 독립 재전송](docs/design/retained-source-independent-replay.md) · [검증](docs/evidence/retained-source-independent-replay-2026-10-29.json).
+
+개발 v0.829 후속/schema064에서 원래 source outbox에 이미 내구화된 signed 원문을 공식 CLI로 재전송하고 각 RPC 전후 현재성/원문을 검증한다. 새 native 원문·source·권위·회계기는 만들지 않는다. 관련10전체파일481수집/실행/통과(신규58)·같은4436 SHA·실패/오류/skip0이다. 실제 자기 CPU writer/별도 CLI·로컬 TLS·실제 API/새/tmp PG의 유실/재시작·철회를 검증했으며 전체 프로젝트 회귀/실제 GPU0이다. 개발911/8125e3bb·agent3 변경은 미공급이다.
+
+다음은 미복사 native 원문·원래 FD/전체 생산자 소실의 독립 보존·막힌 IO/host 복구와 적격 실제 allocation/end/fence→같은 실행 P1 비영 정산/다중노드→동일P2/P3·고정RC·최종 전수다. **첫 배포판 미완료**이며 완료 outbox 전송/open 정리/중지/같은 설치·Rancher 이동을 반복하지 않는다. 아래는 직전 개발 및 과거 실제 공급 이력이다.
+
 [최신 상태](docs/design/status.md) · [원래 open GPU 목록의 독립 정리](docs/design/owned-original-inventory-cutoff.md) · [검증](docs/evidence/owned-original-inventory-cutoff-2026-10-29.json).
 
 개발 v0.829 후속/schema064에서 부모 객체에 묶여 있던 원래 목록 cutoff를 기존 공식 Owned CLI에 연결했다. 현재 Root/서명/전체 head CAS·기존 중앙/native 권한·잠금·Unknown을 유지하며 물리/fence/정산 권위를 만들지 않는다. 관련10전체파일 고유235수집/235통과(신규23), 수용 실행237(초기 TEST 준비2실패 후 정확2재시험 통과)·중복 pass0이다. 제품/나머지4431 SHA 동일·새/tmp PG 종료이며 전체 프로젝트 회귀/실제 GPU0이다. 개발910/b7aee887·agent3 변경은 미공급이다.
