@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 확정 native 원문 선보존 / 관련489 통과
+## v0.829 후속 현재 — Close 없는 확정 prefix 운반 / 관련329 통과
+
+[최신 상태](../../design/status.md) · [계약](../../design/committed-open-prefix-transport.md) · [검증](../../evidence/committed-open-prefix-transport-2026-10-29.json). 기존 raw 복구기에 명시적 prefix 운반을 연결하고 기본 Close-only·불확실 journal/살아 있는 writer 거절·current/ACK·Unknown을 유지했다. 없는 Close/FD/권위를 만들지 않는다.
+
+관련7전체파일329수집/실행/통과(신규35)·같은4442 SHA·새/tmp PG 종료·감사56참조·기존 TEST 변경0이다. 자기 저장소 lock 자식/새 공식 CLI/로컬TLS/API·새PG 유실·ACK/철회를 TEST GPU 권위와 구분했다. 진단117 가산0·전체 회귀/실제GPU/35DB접근0·개발911/b9dd995a 미공급이다.
+
+다음은 불확실 native transaction·원래 FD/전체 producer 소실의 독립 보존·제어/막힌 IO·host 복구·적격 실제 backend→같은 P1 비영 정산/다중노드→동일P2/P3/고정RC·최종 전수다. 완료 clean prefix 운반/중지/같은 설치·Rancher 이동을 반복하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 확정 native 원문 선보존 / 관련489 통과
 
 [최신 상태](../../design/status.md) · [계약](../../design/native-commit-source-copy-order.md) · [검증](../../evidence/native-commit-source-copy-order-2026-10-29.json). 확정 native Open/Close를 기존 outbox에 먼저 복사해 전송용 mirror 장애 뒤에도 원래 source CLI가 전송할 수 있게 했다. 기존 journal/원문·current/lease/prefix·strict raw recovery·중앙 회계·Unknown은 유지한다.
 

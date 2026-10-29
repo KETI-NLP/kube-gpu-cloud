@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 확정 native 원문 선보존 / 관련489 통과
+## v0.829 후속 현재 — Close 없는 확정 prefix 운반 / 관련329 통과
+
+[계약](../../design/committed-open-prefix-transport.md) · [검증](../../evidence/committed-open-prefix-transport-2026-10-29.json). 기존 raw 복구기의 명시적 `--committed-prefix`가 clean 원래 Open/관측을 같은 source로 복사한다. 기본 Close-only와 불확실 journal/살아 있는 writer 거절·원래 current/서명/prefix/ACK는 유지한다. Close 없는 출력은 false·새 fact/권위/FD·회계기/SQL은 없다.
+
+관련7전체파일329수집/실행/통과(신규35)·같은4442 SHA·154+175 중복0·새/tmp PG 종료·감사56참조다. 자기 writer lock 자식 SIGKILL/별도 공식 CLI/로컬TLS/API·새PG 유실/조회 ACK·철회를 검증하고 TEST 권위와 구분했다. 진단117 가산0·기존 TEST 변경0·개발911/b9dd995a 미공급·보존자료 유지·실제GPU/전체 회귀/실제 환경·35DB접근0이다.
+
+**다음 필수:** 미완료 native transaction·원래 FD/전체 producer 소실의 독립 보존·제어/막힌 IO·host 복구·적격 실제 allocation/end/fence→같은 실행 P1 비영GPU/LWS/지원 다중노드 정산→동일P2/P3/고정RC·최종 전수다. 필요한 후보에 미공급 cohort를 고정한다. 완료 clean prefix 운반·중지·설치·Rancher 이동이나 missing fact 생성으로 우회하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 확정 native 원문 선보존 / 관련489 통과
 
 [계약](../../design/native-commit-source-copy-order.md) · [검증](../../evidence/native-commit-source-copy-order-2026-10-29.json). 기존 allocation publisher에서 확정 native Open/Close를 같은 source outbox에 먼저 복사한 뒤 전송 이력을 기록한다. 일반 관측 commit·기존 prefix/custody/current/회계·Unknown·strict raw recovery는 유지한다. 추가 mirror 실패가 이미 확정된 원문의 전달을 막던 구간을 보정한 것이며 전체 commit 간 원자성/FD/host 복구 완결은 아니다.
 

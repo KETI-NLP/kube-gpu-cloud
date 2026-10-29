@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 확정 native 원문의 outbox 선보존 / 관련489 통과
+# v0.829 후속 현재 — Close 없는 확정 prefix의 명시적 운반 / 관련329 통과
+
+[계약·경계](committed-open-prefix-transport.md) · [검증](../evidence/committed-open-prefix-transport-2026-10-29.json). 기존 raw 복구기에 명시적 `--committed-prefix`를 연결해 source 복사 전에 사라진 producer의 clean native Open/관측 원문만 같은 outbox/relay로 운반한다. 기본 Close-only/출력·release fact·원래 bootstrap/prefix/writer lock·current/RPC/ACK·중앙 회계/Unknown은 유지한다. 없는 Close는 결과false이며 새 timestamp/FD/권위/source/회계기/SQL은 없다. writer lock은 종료/물리 권위가 아니다.
+
+최종 같은4442 SHA·관련7전체파일 **329수집/329실행/329통과(신규35)**·154+175 중복0·실패/오류/skip0·경고4·JUnit 합1041.095초·새/tmp PG 종료/pidfile0·감사56참조다. 실제 자기 writer flock 자식 생존 거절/SIGKILL→native key 없는 새 공식 CLI→고정 로컬TLS/API 로직·새PG 수락 뒤 socket 유실→원래 조회/ACK·중복 POST0·source 철회를 검증했다. native bytes/source 원문 동일·ledger/usage **행 수 불변만** 확인했다. native/GPU/end 권위는 TEST·전체 GPU producer/host/물리·비영 정산 수용은 아니다.
+
+초기2실패·예비80/35통과의117실행은 가산0·기존 TEST 변경0이다. 개발 **911/b9dd995a**·agent1모듈 변경·미공급·실제 ARM b0b5/중앙317은 이전 이력이다. SQL64/lock/원본11/동결45 유지·실제 실행환경 조회/변경/35DB접근·전체 회귀0이다. 완료 과거 TEST ELF8개만 해시/bytes/owner/mode 대조 보존 이동·원문/SQLite/socket/현재 fixture 이동·자료 삭제0이다.
+
+**다음 개발·시험:** 미완료 native transaction·원래 FD/전체 생산자 소실의 독립 보존·제어·막힌 native IO/host 복구·적격 실제 allocation/end/fence→같은 실행 P1 source/S1/Raw/archive/headACK/current·기존 비영 GPU/LWS/지원 다중노드 정산→동일P2/P3·고정RC·최종 전수다. 필요한 후보 공급에 미공급 cohort를 고정한다. 완료 clean prefix 운반/중지/같은 설치·Rancher 이동을 반복하지 않으며 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 확정 native 원문의 outbox 선보존 / 관련489 통과
 
 [원인·계약·경계](native-commit-source-copy-order.md) · [검증](../evidence/native-commit-source-copy-order-2026-10-29.json). 확정된 Open/Close 뒤 전송용 이력 쓰기 실패가 source 복사를 막던4실패를 재현했다. 기존 `raw.projected`의 원래 prefix를 같은 outbox에 먼저 보존한 뒤 기존 mirror를 기록한다. 일반 관측의 원래 journal commit·source/lease/prefix·중앙 current/CAS/회계·Unknown은 유지한다. source-ahead 재개와 독립 CLI 전송을 연결하며 새 raw/source/권위/회계기/SQL은 없다.
 

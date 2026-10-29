@@ -1,5 +1,7 @@
 # v0.444 — owner 유실 뒤 이미 committed된 allocation 종료 원문 복구
 
+후속 v0.829의 [명시적 prefix 운반](committed-open-prefix-transport.md)은 같은 RO 복구기에 `--committed-prefix`를 연결한다. 아래 **기본 Close-only 계약은 유지**하며, 새 flag로 운반한 Open/관측을 missing Close·물리 반환/정산으로 승격하지 않는다. [검증](../evidence/committed-open-prefix-transport-2026-10-29.json).
+
 기준 `df85abbf12935d5924393ea78abf5aaf5f672e2b`/개발444/schema062.
 [status](status.md)/[검증](../evidence/runtime-allocation-raw-recovery-v0444-2026-10-08.json).
 실제 제품435/node capsule436은 보존 이력이며 이 증분에서 actual 환경에 접속하지 않았다.

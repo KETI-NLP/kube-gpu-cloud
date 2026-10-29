@@ -1,6 +1,12 @@
 # 관측 제어 offline 설치 입력과 최신 개발910의 공급 경계
 
-## 최신 개발911/1194879d — 확정 native 원문 선보존 / 미공급
+## 최신 개발911/b9dd995a — 명시적 확정 prefix 운반 / 미공급
+
+[계약](committed-open-prefix-transport.md) · [검증](../evidence/committed-open-prefix-transport-2026-10-29.json). 기존 agent1모듈 변경·package payload **911파일 / b9dd995a93aa9fbe9ad065eca62015af670fbc4159d4e777763b087a053fde6b**다. 기본 Close-only 출력/계약·공통 RO journal/RPC guard를 유지하며 명시적 metadata 운반만 추가했다. 관련7전체파일329수집/실행/통과(신규35)·같은4442 SHA·감사56참조다.
+
+새 wheel/캡슐/host/중앙 공급0·실제 ARM b0b5/중앙317은 이전 이력이다. 필요한 후보에 미공급 cohort를 함께 고정한다. 불확실 native transaction·원래 FD/전체 생산자 소실·독립 제어/막힌 IO·host 복구·실제 적격 backend와 같은 P1 비영 정산/다중노드→동일P2/P3/RC·최종 전수는 남는다. 전체 회귀/실제GPU/35DB접근0이며 완료 공급/운반/중지/설치를 반복하지 않는다.
+
+## 이전 개발911/1194879d — 확정 native 원문 선보존 / 미공급
 
 [계약](native-commit-source-copy-order.md) · [검증](../evidence/native-commit-source-copy-order-2026-10-29.json). 기존 agent1모듈 변경·package payload **911파일 / 1194879d2c04b84ce54fa463582601c1c6f71fe7c845b5616aaacd92c2c45d98**다. 기존 outbox에 확정 원문을 먼저 복사하며 새 script/native/SQL/source/권위를 만들지 않는다. 관련11전체파일489수집/실행/통과(신규20)·같은4439 SHA·감사76참조·미복사 TEST fixture 보정 후 최종 전부 재시험이다.
 

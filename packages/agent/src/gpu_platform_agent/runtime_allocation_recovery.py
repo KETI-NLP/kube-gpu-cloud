@@ -1,4 +1,4 @@
-"""Copy already committed GPU Close raw after owner loss; never adopt custody.
+"""Copy committed original allocation raw after owner loss; never adopt custody.
 
 The original signed bootstrap/hash, journal/public key and existing writer lock
 are required. Native journal is READ ONLY. No private native key, runtime
@@ -308,9 +308,11 @@ class _CommittedRemote:
 
 
 class RuntimeAllocationRawRecovery(_OriginalRawJournal):
-    """Copy committed original Close; no owner adoption or missing-end inference."""
+    """Close-only by default; explicit committed-prefix transport invents no end."""
 
-    def __init__(self, value, *, parent_custody=None):
+    def __init__(self, value, *, parent_custody=None, committed_prefix_only=False):
+        check(type(committed_prefix_only) is bool)
+        self.committed_prefix_only = self._original_prefix_only = committed_prefix_only
         super().__init__(parent_custody=parent_custody)
         try:
             state = self._open_journal(inputs(value))
@@ -320,7 +322,7 @@ class RuntimeAllocationRawRecovery(_OriginalRawJournal):
                 self.body["source_policy"]
                 == {k: declared[k] for k in ("registration_sha256", "session_id", "max_age_us")}
             )
-            check(state.get("gpu_allocation_close") is not None)
+            self._committed(state)
             self.source = RuntimeAllocationSource(declared)
             self._source = self.source
             self.key, self.token = self.source.box.private_key, self.source.remote.token
@@ -338,7 +340,13 @@ class RuntimeAllocationRawRecovery(_OriginalRawJournal):
     def __repr__(self):
         return "RuntimeAllocationRawRecovery()"
 
+    def _committed(self, state):
+        check(self.committed_prefix_only is self._original_prefix_only)
+        check(state.get("gpu_allocation_open") is not None)
+        check(self._original_prefix_only or state.get("gpu_allocation_close") is not None)
+
     def current(self):
+        check(self.committed_prefix_only is self._original_prefix_only)
         self._native_current()
         assert self.source is not None
         check(self.source is self._source)
@@ -363,7 +371,7 @@ class RuntimeAllocationRawRecovery(_OriginalRawJournal):
         expected = raw.projected(
             state, self.registered, self.target, self.value["source"]["session_id"]
         )
-        check(state.get("gpu_allocation_close") is not None)
+        self._committed(state)
         self.source.box.validate()
         local = self.source.box.c.execute(
             "SELECT session,seq,raw FROM snapshots ORDER BY session,seq"
@@ -388,7 +396,8 @@ class RuntimeAllocationRawRecovery(_OriginalRawJournal):
             "contract": PROFILE,
             "target_sha256": self.target.sha256,
             "bootstrap_sha256": self.value["bootstrap_sha256"],
-            "committed_close_raw_recovered": True,
+            "committed_close_raw_recovered": state.get("gpu_allocation_close") is not None,
+            **({"committed_prefix_raw_recovered": True} if self._original_prefix_only else {}),
             **self.source.box.status(),
             "allocation_authority_verified": False,
             "physical_release_verified": False,
@@ -432,12 +441,17 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", required=True, metavar="PINNED_PRIVATE_CONFIG")
     parser.add_argument("--flush", action="store_true")
+    parser.add_argument(
+        "--committed-prefix",
+        action="store_true",
+        help="Copy original committed prefix even without Close; never infer missing raw or end",
+    )
     args = parser.parse_args(argv)
     recovery = None
     try:
         with opened(args.input, directory=False) as fd:
             value = decode_json(file_bytes(fd, 65536), "allocation recovery inputs")
-        recovery = RuntimeAllocationRawRecovery(value)
+        recovery = RuntimeAllocationRawRecovery(value, committed_prefix_only=args.committed_prefix)
         result = recovery.flush() if args.flush else recovery.recover()
     except Exception:
         print("RuntimeAllocationRawRecoveryRejected", file=sys.stderr)

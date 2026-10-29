@@ -2,6 +2,12 @@
 
 ## 현재 상태
 
+[최신 상태](docs/design/status.md) · [Close 없는 확정 prefix의 명시적 운반](docs/design/committed-open-prefix-transport.md) · [검증](docs/evidence/committed-open-prefix-transport-2026-10-29.json).
+
+기존 read-only raw 복구기에 `--committed-prefix`를 연결했다. 기본 Close-only와 원래 source/prefix/writer/current/ACK·Unknown은 유지하며, 없는 Close/FD/권위는 만들지 않는다. 관련7전체파일 **329수집/실행/통과(신규35)**·같은4442 SHA·새/tmp PG 종료다. 개발911/b9dd995a 미공급·전체 프로젝트 회귀/실제GPU0이다.
+
+다음은 불확실 native transaction·원래 FD/전체 producer 소실의 독립 보존·제어/막힌 IO·host 복구와 적격 실제 allocation/end/fence→같은 P1 비영 GPU/LWS/지원 다중노드 정산→동일P2/P3/고정RC·최종 전수다. **첫 배포판 미완료**이며 완료 clean prefix 운반/중지/같은 설치·Rancher 이동을 반복하지 않는다. 아래는 이전 개발 및 실제 공급 이력이다.
+
 [최신 상태](docs/design/status.md) · [확정 native 원문의 outbox 선보존](docs/design/native-commit-source-copy-order.md) · [검증](docs/evidence/native-commit-source-copy-order-2026-10-29.json).
 
 기존 publisher에서 native Open/Close의 확정 원문을 같은 outbox에 먼저 복사한 뒤 전송 이력을 기록하도록 보정했다. 일반 관측 commit·원래 prefix/current/lease·중앙 회계·Unknown은 유지한다. 관련11전체파일 **489수집/실행/통과(신규20)**·같은4439 SHA·새/tmp PG 종료이며 미복사 fixture 보정 후 전부 최종 재시험했다. 개발911/1194879d는 미공급·전체 프로젝트 회귀/실제GPU0이다.

@@ -1,6 +1,12 @@
 # P1-O3/R2-A — 실제 기동 대상의 전체 소스 cohort 정합
 
-## 최신 개발911/1194879d — 확정 native 원문 선보존 / 실제 cohort 미전환
+## 최신 개발911/b9dd995a — 명시적 확정 prefix 운반 / 실제 cohort 미전환
+
+[계약](committed-open-prefix-transport.md) · [검증](../evidence/committed-open-prefix-transport-2026-10-29.json). 기존 agent raw 복구1모듈에 명시적 `--committed-prefix`를 연결했다. 기본 Close-only·공통 RO journal/고정 RPC guard·source/current/ACK·Unknown은 유지하며 새 종료·FD·권위는 없다. 관련7전체파일329수집/실행/통과(신규35)·같은4442 SHA·감사56참조·기존 TEST 변경0이다.
+
+개발911/**b9dd995a93aa9fbe9ad065eca62015af670fbc4159d4e777763b087a053fde6b** 미공급·실제 ARM b0b5/중앙317은 이전 이력·이번 실제 환경/35DB접근0이다. 필요한 후보에 미공급 cohort를 고정한다. 불확실 native transaction·원래 FD/전체 producer 소실/독립 제어·host 복구·적격 실제 backend와 같은P1 비영 정산/다중노드→동일P2/P3/RC·최종 전수가 남으며 첫 배포판 미완료다.
+
+## 이전 개발911/1194879d — 확정 native 원문 선보존 / 실제 cohort 미전환
 
 [계약](native-commit-source-copy-order.md) · [검증](../evidence/native-commit-source-copy-order-2026-10-29.json). 기존 agent의 allocation publisher1모듈에서 원래 native commit→같은 outbox 복사→전송 mirror 순서를 연결했다. 일반 관측 commit/current/lease/prefix·중앙 회계/Unknown은 유지하고 새 권위를 만들지 않았다. 관련11전체파일489수집/실행/통과(신규20)·같은4439 SHA·감사76참조·첫 TEST fixture10실패 보정 뒤 전부 재시험이다.
 
