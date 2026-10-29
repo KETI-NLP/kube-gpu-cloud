@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 보존 source 원문의 독립 재전송 / 관련481 통과
+# v0.829 후속 현재 — 확정 native 원문의 outbox 선보존 / 관련489 통과
+
+[원인·계약·경계](native-commit-source-copy-order.md) · [검증](../evidence/native-commit-source-copy-order-2026-10-29.json). 확정된 Open/Close 뒤 전송용 이력 쓰기 실패가 source 복사를 막던4실패를 재현했다. 기존 `raw.projected`의 원래 prefix를 같은 outbox에 먼저 보존한 뒤 기존 mirror를 기록한다. 일반 관측의 원래 journal commit·source/lease/prefix·중앙 current/CAS/회계·Unknown은 유지한다. source-ahead 재개와 독립 CLI 전송을 연결하며 새 raw/source/권위/회계기/SQL은 없다.
+
+최종 같은4439 SHA·관련11전체파일 **489수집/489실행/489통과(신규20)**·256+233 중복0·실패/오류/skip0·경고4·JUnit 합1397.175초·새/tmp PG 종료/pidfile0·감사76참조다. 실제 자기 native 저장소 writer 대기/SIGKILL·미완료 SQLite journal→별도 공식 CLI·고정 로컬 TLS/API 로직·새PG 수락 뒤 응답 유실→조회/ACK·중복 POST0·철회를 검증했다. 강제 종료 뒤 native DB/journal·source rows 불변 및 ledger/usage **행 수 불변만** 확인했다. native/GPU/end 권위 양성은 TEST·전체 producer/host/GPU/비영 정산 수용은 아니다.
+
+초기4재현실패·예비136/18통과·첫 관련256통과/223통과10fixture실패의647실행은 가산0이다. 기존 미복사 복구 fixture만 source 쓰기 실패로 옮기고 retained Open1 단언을 추가했다. 기존 TEST 함수·제품 guard를 낮추지 않고 관련11전체파일을 새 고정 소스에서 재시험했다. 개발 **911/1194879d**·agent1모듈 변경·미공급·실제 ARM b0b5/중앙317은 이전 이력이다. SQL64/lock/원본11/동결45 유지·actual 조회/변경/35DB접근·전체 회귀0이다. 완료 과거 TEST ELF24개만 해시/bytes/owner/mode 대조 보존 이동·원문/SQLite/socket/현재 fixture 이동·자료 삭제0이다.
+
+**다음 개발·시험:** 남은 native commit→source 복사 장애 구간과 원래 FD/전체 생산자 소실의 독립 보존·제어·막힌 native IO/host 복구·적격 실제 allocation/end/fence→같은 실행 P1 source/S1/Raw/archive/headACK/current·기존 비영 GPU/LWS/지원 다중노드 정산→동일P2/P3·고정RC·최종 전수다. 필요한 후보 공급에 미공급 cohort를 함께 고정한다. 완료 선보존/재전송/중지/같은 설치·Rancher 이동을 반복하지 않으며 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 보존 source 원문의 독립 재전송 / 관련481 통과
 
 [계약·경계](retained-source-independent-replay.md) · [검증](../evidence/retained-source-independent-replay-2026-10-29.json). 원래 native 사본 없이 **이미 outbox에 보존된 signed 원문만** 기존 source/중앙 relay로 전송한다. allocation 공식 `--source … --flush`를 연결하고 release의 RPC 도중 key 변경 뒤 POST/ACK 공백을 보정했다. 정확한 source 타입·원래 prefix/envelope·각 RPC 전후 current·기존 registration/head/receipt/ACK/quarantine를 유지한다. replay/close만 직렬화·fork는 mutex 전 거절·`-m`은 정규 main으로 위임한다. 새 raw/source/epoch/session·권위·회계기/SQL은 없다. native journal에서 미복사 원문을 꺼내는 기존 strict Close/fact/custody 조건은 유지한다.
 

@@ -118,18 +118,20 @@ def declaration(setup, tmp_path):
 
 def close_without_transport(setup, monkeypatch):
     _, node, issuer, *_ = setup
-    original = node.handler.authority.journal.append
+    box = setup[0][2]
+    original = box.append
 
-    def lost(kind, *args):
-        if kind == "AllocationSnapshot":
-            raise OSError("TEST response lost after committed native Close")
-        return original(kind, *args)
+    def lost(value):
+        if value["allocation"]["ended_at"] is not None:
+            raise OSError("TEST source copy unavailable after committed native Close")
+        return original(value)
 
     with monkeypatch.context() as patch:
-        patch.setattr(node.handler.authority.journal, "append", lost)
+        patch.setattr(box, "append", lost)
         with pytest.raises(GPUAllocationError):
             issuer.close_allocation()
     assert node.handler.authority.journal.state()["gpu_allocation_close"]
+    assert box.status()["retained"] == 1  # Keep testing genuinely UNCOPIED original Close.
 
 
 @pytest.fixture

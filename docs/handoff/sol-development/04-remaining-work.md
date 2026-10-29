@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 보존 source 원문의 독립 재전송 / 관련481 통과
+## v0.829 후속 현재 — 확정 native 원문 선보존 / 관련489 통과
+
+[계약](../../design/native-commit-source-copy-order.md) · [검증](../../evidence/native-commit-source-copy-order-2026-10-29.json). 기존 allocation publisher에서 확정 native Open/Close를 같은 source outbox에 먼저 복사한 뒤 전송 이력을 기록한다. 일반 관측 commit·기존 prefix/custody/current/회계·Unknown·strict raw recovery는 유지한다. 추가 mirror 실패가 이미 확정된 원문의 전달을 막던 구간을 보정한 것이며 전체 commit 간 원자성/FD/host 복구 완결은 아니다.
+
+같은4439 SHA·관련11전체파일489수집/실행/통과(신규20)·256+233 중복0·실패/오류/skip0·새/tmp PG 종료·감사76참조다. 실제 자기 저장소 writer 대기/SIGKILL·불확실 native DB 보존/거절·별도 공식 CLI/로컬TLS/API·새PG 응답 유실·ACK/철회를 검증했다. TEST GPU 권위와 구분·전체 회귀/실제GPU0이다. 첫10실패는 기존 미복사 fixture를 source 쓰기 장애로 바로잡고 기존 TEST 단언을 보존해 전부 재시험했다. 진단647실행 가산0·개발911/1194879d 미공급·보존자료 유지·actual/35DB접근0이다.
+
+**다음 필수:** 남은 미복사 구간과 원래 FD/전체 생산자 소실의 독립 보존·제어·막힌 native IO/host 복구·적격 실제 allocation/end/fence→같은 실행 P1 source/S1/Raw/archive/headACK/current·비영GPU/LWS/지원 다중노드→동일P2/P3/고정RC·최종 전수다. 후보에는 미공급 cohort를 고정한다. 완료 선보존/전송/중지/설치·Rancher 이동이나 없는 fact 생성으로 우회하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 보존 source 원문의 독립 재전송 / 관련481 통과
 
 [계약](../../design/retained-source-independent-replay.md) · [검증](../../evidence/retained-source-independent-replay-2026-10-29.json). 원래 outbox에 이미 보존된 signed 원문은 native 사본 없이 공식 allocation/release source CLI로 재전송한다. 원래 source/current·고정 prefix/envelope·RPC 전후 검사와 기존 head/receipt/ACK/quarantine·중앙 경로를 사용한다. 새 원문·source·회계기·물리 권위는 없다. 미복사 native 원문에는 기존 strict native recovery 조건을 유지한다.
 

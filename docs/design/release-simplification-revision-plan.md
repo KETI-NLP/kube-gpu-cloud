@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 원문 전송과 native 증거 생산의 조건 분리
+## v0.829 후속 현재 — 확정 원문 복사를 막던 추가 기록의 순서 보정
+
+[계약](native-commit-source-copy-order.md) · [검증](../evidence/native-commit-source-copy-order-2026-10-29.json). 기존 commit에 있는 원문을 보존하기 전에 전송용 mirror 쓰기를 요구하던 순서를 보정했다. 같은 `raw.projected`/outbox와 기존 publisher 재개·source CLI를 사용하며 새 guardian/권위/회계기는 없다. 일반 관측의 원래 commit·current/lease/prefix·미복사 원문의 strict native recovery·Unknown은 유지한다.
+
+관련11전체파일489수집/실행/통과(신규20)·같은4439 SHA·감사76참조다. 첫 관련10실패로 무효화된 미복사 TEST fixture를 발견해 source 쓰기 장애로 옮기고 기존 단언·제품 조건 변경 없이 전부 새 고정 소스에서 재시험했다. 진단647실행 가산0·개발911/1194879d 미공급·실제GPU/전체 회귀/35DB접근0이다. 다음은 남은 미복사·원래 FD/생산자 전체 소실·막힌 native IO/host 복구와 실제 적격 backend→같은 P1 비영 정산/다중노드→동일P2/P3/RC·최종 전수다. 완료 기록/중지/설치/관리 이동·선택 기능을 반복하지 않는다.
+
+## v0.829 후속 이력 — 원문 전송과 native 증거 생산의 조건 분리
 
 [계약](retained-source-independent-replay.md) · [검증](../evidence/retained-source-independent-replay-2026-10-29.json). 이미 원래 source outbox에 내구화된 signed row의 전송에는 사라진 native FD/journal을 요구하지 않는다. 기존 source·relay/ACK만 쓰며 미복사 native 원문에는 기존 strict copy 조건을 유지한다. RPC 전후 원래 custody/고정 원문·명시 current 등록을 검증하고 현재성 변경 뒤 ACK 공백을 보정했다. 새 source·관측·정산 권위나 회계기는 없다. 엄격 타입 검사는 canonical main 위임으로 유지했다.
 

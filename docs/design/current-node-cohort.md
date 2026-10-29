@@ -1,6 +1,12 @@
 # P1-O3/R2-A — 실제 기동 대상의 전체 소스 cohort 정합
 
-## 최신 개발911/8125e3bb — 보존 source 독립 재전송 / 실제 cohort 미전환
+## 최신 개발911/1194879d — 확정 native 원문 선보존 / 실제 cohort 미전환
+
+[계약](native-commit-source-copy-order.md) · [검증](../evidence/native-commit-source-copy-order-2026-10-29.json). 기존 agent의 allocation publisher1모듈에서 원래 native commit→같은 outbox 복사→전송 mirror 순서를 연결했다. 일반 관측 commit/current/lease/prefix·중앙 회계/Unknown은 유지하고 새 권위를 만들지 않았다. 관련11전체파일489수집/실행/통과(신규20)·같은4439 SHA·감사76참조·첫 TEST fixture10실패 보정 뒤 전부 재시험이다.
+
+개발911/**1194879d2c04b84ce54fa463582601c1c6f71fe7c845b5616aaacd92c2c45d98** 미공급·실제 ARM b0b5/중앙317은 이전 이력·이번 actual 조회/변경/35DB접근0이다. 다음 필요한 후보 공급에 미공급 cohort를 함께 고정한다. 남은 미복사·원래 FD/전체 생산자 소실·막힌 IO/host 복구와 적격 실제 backend→같은P1 비영 정산/다중노드→동일P2/P3/RC·최종 전수가 남으며 첫 배포판 미완료다.
+
+## 이전 개발911/8125e3bb — 보존 source 독립 재전송 / 실제 cohort 미전환
 
 [계약](retained-source-independent-replay.md) · [검증](../evidence/retained-source-independent-replay-2026-10-29.json). agent 기존 allocation/release source2모듈과 신규 공통 replay1모듈을 변경했다. 기존 원문/outbox/중앙 relay를 재사용하며 native FD/journal이 없어도 이미 보존된 rows만 전송한다. 새 원문/권위는 없고 미복사 native Close/fact의 strict 조건은 유지한다. 관련10전체파일481수집/실행/통과(신규58)·같은4436 SHA·감사85참조다. 실제 로컬 CPU/CLI/TLS/API·새PG와 TEST native/source 권위 양성을 구분한다.
 

@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 원래 source outbox 독립 재전송 / 관련481 통과
+## v0.829 후속 현재 — 확정 native 원문 선보존 / 관련489 통과
+
+[최신 상태](../../design/status.md) · [계약](../../design/native-commit-source-copy-order.md) · [검증](../../evidence/native-commit-source-copy-order-2026-10-29.json). 확정 native Open/Close를 기존 outbox에 먼저 복사해 전송용 mirror 장애 뒤에도 원래 source CLI가 전송할 수 있게 했다. 기존 journal/원문·current/lease/prefix·strict raw recovery·중앙 회계·Unknown은 유지한다.
+
+관련11전체파일489수집/실행/통과(신규20)·같은4439 SHA·새/tmp PG 종료·감사76참조다. 실제 로컬 저장소 writer 대기/SIGKILL·공식 CLI/고정TLS/API·새PG 수락 뒤 응답 유실/ACK/철회를 수용했고 native/GPU 권위는 TEST와 구분한다. 기존 미복사 fixture 보정 후 전부 최종 재시험·진단647 가산0·전체 회귀/실제GPU/35DB접근0이다. 개발911/1194879d 미공급·실제 ARM b0b5/중앙317은 이전 이력이다.
+
+다음은 남은 미복사 구간·원래 FD/전체 생산자 소실의 독립 보존·제어/막힌 IO/host 복구·적격 실제 allocation/end/fence→같은 실행P1 비영 GPU/LWS/지원 다중노드 정산→동일P2/P3/고정RC·최종 전수다. 완료 중지/같은 설치·Rancher 이동을 반복하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 원래 source outbox 독립 재전송 / 관련481 통과
 
 [최신 상태](../../design/status.md) · [계약](../../design/retained-source-independent-replay.md) · [검증](../../evidence/retained-source-independent-replay-2026-10-29.json). 이미 보존된 signed source rows는 공식 allocation/release CLI로 재전송하며 native 사본/부모를 재구성하지 않는다. RPC 전후 current/원문·기존 중앙 등록/head/receipt/ACK를 유지하고 key 변경 뒤 ACK 공백을 보정했다. 미복사 native Close/fact에는 기존 strict copy 조건을 유지한다. 새 source/회계기/권위는 없다.
 

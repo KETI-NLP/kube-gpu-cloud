@@ -106,6 +106,17 @@ class RuntimeAllocationPublisher:
 
     def _recover(self):
         rows, retained = self._prefix()
+        # Open/Close already contain committed original raw. Preserve it in
+        # the existing outbox BEFORE the secondary transport journal mirror:
+        # a failed/blocked mirror must not strand the only deliverable copy.
+        # Ordinary observations still require their AllocationSnapshot commit.
+        expected = raw.projected(
+            self.authority.journal.state(), self.box.registered, self.target, self.session_id
+        )
+        for row in expected[retained:]:
+            self._binding()
+            self.box.append(row["snapshot"])
+        self._prefix()
         opened = self.authority.journal.state().get("gpu_allocation_open")
         if opened is not None and not rows:
             # Original allocator committed Open BEFORE publication. Re-copy
@@ -139,9 +150,6 @@ class RuntimeAllocationPublisher:
                 },
             )
             rows, retained = self._prefix()
-        for row in rows[retained:]:
-            self._binding()
-            self.box.append(row["snapshot"])
         return self._status()
 
     def _status(self):

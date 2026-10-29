@@ -1,6 +1,12 @@
 # 관측 제어 offline 설치 입력과 최신 개발910의 공급 경계
 
-## 최신 개발911/8125e3bb — 보존 source 독립 재전송 / 미공급
+## 최신 개발911/1194879d — 확정 native 원문 선보존 / 미공급
+
+[계약](native-commit-source-copy-order.md) · [검증](../evidence/native-commit-source-copy-order-2026-10-29.json). 기존 agent1모듈 변경·package payload **911파일 / 1194879d2c04b84ce54fa463582601c1c6f71fe7c845b5616aaacd92c2c45d98**다. 기존 outbox에 확정 원문을 먼저 복사하며 새 script/native/SQL/source/권위를 만들지 않는다. 관련11전체파일489수집/실행/통과(신규20)·같은4439 SHA·감사76참조·미복사 TEST fixture 보정 후 최종 전부 재시험이다.
+
+새 wheel/캡슐/host/중앙 공급은0·실제 ARM b0b5/중앙317은 이전 이력이다. 다음 필요한 후보 공급에는 미공급 cohort를 함께 고정한다. 남은 미복사·원래 FD/전체 생산자 소실/막힌 IO·host 복구·적격 실제 backend 및 같은 실행 P1 비영 정산/다중노드→동일P2/P3/RC·최종 전수가 남는다. 전체 회귀/실제GPU/35DB접근0이며 완료 공급/설치/중지·Rancher 이동을 반복하지 않는다.
+
+## 이전 개발911/8125e3bb — 보존 source 독립 재전송 / 미공급
 
 [계약](retained-source-independent-replay.md) · [검증](../evidence/retained-source-independent-replay-2026-10-29.json). agent 기존2+신규1모듈 변경·package payload **911파일 / 8125e3bb2b4424455f16a640057c873ca43199603d6e0596f3ab095ec7a2479a**다. 기존 source/outbox/relay에 allocation CLI flush·RPC 전후 원래 custody/rows 검사·replay/close mutex·정규 main 위임을 연결했다. 새 script/native/SQL/source/회계기 없이 관련10전체파일481수집/실행/통과(신규58)·같은4436 SHA·감사85참조다.
 

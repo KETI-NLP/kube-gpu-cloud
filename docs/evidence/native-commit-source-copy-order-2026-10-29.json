@@ -1,0 +1,83 @@
+{
+  "baseline": "bd1c2a13bf30abd679a8e94ca82abc3c7a62fc7e",
+  "development": "v0.829 follow-up",
+  "schema": "064",
+  "change": {
+    "existing_product_method": "RuntimeAllocationPublisher._recover",
+    "order": ["original native commit", "same original source outbox copy", "secondary AllocationSnapshot mirror"],
+    "ordinary_observation_original_AllocationSnapshot_commit_still_required": true,
+    "source_write_failure_prevents_mirror": true,
+    "source_ahead_restart_only_copies_missing_mirror": true,
+    "same_original_raw_key_session_scope_target_prefix_and_lease": true,
+    "new_source_authority_accountant_SQL_or_native_effect": false,
+    "strict_raw_recovery_Close_fact_writer_lock_and_hot_journal_rejection_preserved": true,
+    "original_health_inner_exception_root_cause_newly_proven": false
+  },
+  "tests": {
+    "whole_files": 11,
+    "collected": 489,
+    "executed": 489,
+    "passed": 489,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 4,
+    "new_cases": 20,
+    "disjoint_chunks": [256, 233],
+    "source_files": 4439,
+    "source_before_after_and_across_final_chunks_equal": true,
+    "collection_JUnit_exact_duplicate_ids_zero": true,
+    "JUnit_seconds": 1397.175,
+    "fresh_tmp_PostgreSQL_pidfiles_after_teardown": [],
+    "full_project_collected": 0,
+    "full_project_regression_executed": 0,
+    "actual_GPU": 0
+  },
+  "local_evidence": {
+    "native_Open_Close_and_source_write_commit_response_loss": true,
+    "same_original_raw_after_expiry_and_permission_loss": true,
+    "concurrent_recoveries": 32,
+    "uncommitted_native_or_source_custody_prefix_drift_denied": true,
+    "own_native_storage_writer_spilled_uncommitted_transaction": true,
+    "independent_source_CLI_while_storage_writer_pending_or_after_pidfd_SIGKILL": true,
+    "pinned_local_TLS_to_real_API_TestClient_and_new_PG_accept_then_socket_loss": true,
+    "fresh_CLI_original_receipt_lookup_ACK_no_duplicate_POST_then_current_revocation": true,
+    "native_DB_and_sidecar_unchanged_after_SIGKILL_during_remaining_recovery_transport": true,
+    "original_source_raw_and_envelopes_unchanged": true,
+    "ledger_and_usage_intervals_row_counts_unchanged_only": true,
+    "privileged_native_end_positive_authority": "TEST only",
+    "whole_original_producer_SIGKILL_or_host_recovery_acceptance": false,
+    "physical_return_fence_or_nonzero_settlement_acceptance": false
+  },
+  "preliminary_not_added_to_final": {
+    "executed": 647,
+    "initial_reproduction_failed": 4,
+    "early_related_passed": 136,
+    "expanded_passed": 18,
+    "first_publication_passed": 256,
+    "first_recovery_passed": 223,
+    "first_recovery_failed": 10,
+    "correction": "Only close_without_transport TEST support changed from mirror loss to source-copy loss, with retained Open1 assertion; existing TEST bodies and product guards preserved; all 11 files rerun at final fixed source"
+  },
+  "preservation_and_supply": {
+    "SQL001_064_uv_lock_original11_frozen45_preserved": true,
+    "only_existing_agent_modules_changed": 1,
+    "prior_TEST_bodies_preserved_support_fixture_updated": true,
+    "development_package_files": 911,
+    "development_package_sha256": "1194879d2c04b84ce54fa463582601c1c6f71fe7c845b5616aaacd92c2c45d98",
+    "supplied": false,
+    "actual_ARM_b0b5_and_central317": "previous history only",
+    "actual_cluster_node_GPU_service_existing_pilot_DB_source_Unknown_Credit_reads_writes": 0,
+    "preserved35DB_access": 0,
+    "completed_unused_TEST_ELF_moved_with_fuser_hash_bytes_owner_mode_verified": 24,
+    "completed_TEST_ELF_bytes_preserved": 367408200,
+    "raw_SQLite_socket_current_fixture_moved_or_material_deleted": false
+  },
+  "audit": {
+    "path": "/tmp/gp-committed-copy.Fq6Yaw37/audit-result.json",
+    "sha256": "cbb751e5055ad31769f79a12f31f3d3f97fd15a6f58a09eaa7f24485c1fda13c",
+    "references": 76
+  },
+  "next": "Remaining native-commit/source-copy loss window, original FD/whole-producer independent custody/control and blocked native IO/host recovery; qualified actual allocation/end/fence -> same-execution P1 source/S1/Raw/archive/headACK/current and existing nonzero GPU/LWS/multinode settlement -> same-installation P2 -> P3/fixed RC/final whole-project regression",
+  "first_release_complete": false
+}

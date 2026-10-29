@@ -2,6 +2,12 @@
 
 ## 현재 상태
 
+[최신 상태](docs/design/status.md) · [확정 native 원문의 outbox 선보존](docs/design/native-commit-source-copy-order.md) · [검증](docs/evidence/native-commit-source-copy-order-2026-10-29.json).
+
+기존 publisher에서 native Open/Close의 확정 원문을 같은 outbox에 먼저 복사한 뒤 전송 이력을 기록하도록 보정했다. 일반 관측 commit·원래 prefix/current/lease·중앙 회계·Unknown은 유지한다. 관련11전체파일 **489수집/실행/통과(신규20)**·같은4439 SHA·새/tmp PG 종료이며 미복사 fixture 보정 후 전부 최종 재시험했다. 개발911/1194879d는 미공급·전체 프로젝트 회귀/실제GPU0이다.
+
+다음은 남은 미복사 구간·원래 FD/생산자 전체 소실의 독립 보존·제어/막힌 IO·host 복구와 적격 실제 allocation/end/fence→같은 실행P1 비영 GPU/LWS/지원 다중노드 정산→동일P2/P3/고정RC·최종 전수다. **첫 배포판 미완료**이며 완료 중지/같은 설치·Rancher 이동을 반복하지 않는다. 아래는 이전 개발 및 실제 공급 이력이다.
+
 [최신 상태](docs/design/status.md) · [보존 source 원문의 독립 재전송](docs/design/retained-source-independent-replay.md) · [검증](docs/evidence/retained-source-independent-replay-2026-10-29.json).
 
 개발 v0.829 후속/schema064에서 원래 source outbox에 이미 내구화된 signed 원문을 공식 CLI로 재전송하고 각 RPC 전후 현재성/원문을 검증한다. 새 native 원문·source·권위·회계기는 만들지 않는다. 관련10전체파일481수집/실행/통과(신규58)·같은4436 SHA·실패/오류/skip0이다. 실제 자기 CPU writer/별도 CLI·로컬 TLS·실제 API/새/tmp PG의 유실/재시작·철회를 검증했으며 전체 프로젝트 회귀/실제 GPU0이다. 개발911/8125e3bb·agent3 변경은 미공급이다.
