@@ -939,6 +939,11 @@ def _main(v, stage_fd, stage_pin):
                         else {"operation", "identity"}
                         if op in {"start", "restore", "restore-ready"}
                         else {"operation", "capability", "flush"}
+                        | (
+                            {"committed_prefix_only"}
+                            if "committed_prefix_only" in command
+                            else set()
+                        )
                         if op == "recover-raw"
                         else {"operation"}
                     )
@@ -1063,11 +1068,19 @@ def _main(v, stage_fd, stage_pin):
                         assert driver is not None
                         answer(op, cleanup=driver.cleanup_original())
                     elif op == "recover-raw":
+                        from gpu_platform_agent.runtime_allocation_raw import recovery_options
+
                         assert driver is not None
                         answer(
                             op,
                             recovery=driver.recover_original_raw(
-                                capability=command["capability"], flush=command["flush"]
+                                **recovery_options(
+                                    capability=command["capability"],
+                                    flush=command["flush"],
+                                    committed_prefix_only=command.get(
+                                        "committed_prefix_only", False
+                                    ),
+                                )
                             ),
                         )
                     elif op == "restore":

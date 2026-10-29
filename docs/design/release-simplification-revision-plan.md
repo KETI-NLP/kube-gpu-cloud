@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 기본 Close 복구와 확정 prefix 운반의 조건 분리
+## v0.829 후속 현재 — 기존 운반 mode의 공식 parent 복구 연결
+
+[계약](original-parent-prefix-route.md) · [검증](../evidence/original-parent-prefix-route-2026-10-29.json). 새 keeper/복구기 대신 같은 원래 port/frame/driver/manager/custodian에 이미 구현한 명시 mode를 연결했다. 기본 wire/Close·원래 FD/S1/현재성/양성 종료/effect·release fact는 유지한다. pending options/늦은 응답을 보존하고 권위 marker 승격을 거절한다. Root actor/PID custody를 다른 프로세스의 객체로 채택하는 우회는 없다.
+
+관련11전체파일403수집/실행/통과(신규35)·같은4445 SHA·감사57참조·진단113 가산0·기존 TEST 변경0이다. 개발911/9ac2d48a 미공급·실제GPU/전체 회귀/35DB접근0이다. 다음은 불확실 transaction·원래 FD/전체 producer/frame 소실·독립 제어/막힌 IO·host 복구와 적격 실제 backend→같은 P1 비영 정산/다중노드→동일P2/P3/RC·최종 전수다. 완료 운반/parent 연결/중지/설치·선택 기능을 반복하지 않는다.
+
+## v0.829 후속 이력 — 기본 Close 복구와 확정 prefix 운반의 조건 분리
 
 [계약](committed-open-prefix-transport.md) · [검증](../evidence/committed-open-prefix-transport-2026-10-29.json). 별도 복구기 대신 기존 read-only raw 복구기의 명시적 mode로 clean 원래 Open/관측만 운반한다. 기본 Close-only·release fact·writer/서명/현재성/ACK·Unknown은 유지하며 Close 없는 결과는 false다. 새 상태/종료/FD/권위/source·회계기는 없다.
 

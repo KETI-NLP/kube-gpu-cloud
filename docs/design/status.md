@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — Close 없는 확정 prefix의 명시적 운반 / 관련329 통과
+# v0.829 후속 현재 — 공식 원래 parent의 prefix 운반 / 관련403 통과
+
+[계약·경계](original-parent-prefix-route.md) · [검증](../evidence/original-parent-prefix-route-2026-10-29.json). standalone에만 있던 명시 mode를 같은 installer port→frame→driver→manager→custodian→기존 raw/source 경로에 연결했다. 기본 Close-only/wire·원래 FD/S1/양성 producer-exit/current/effect·release fact 조건은 유지한다. pending options를 timeout 중 보존하고 다른 mode로 덮어쓰기/재송신하지 않으며, prefix marker/Close bool/false 권위 응답을 검사한다. 새 daemon/keeper/actor/권위/source/회계기/SQL은 없다.
+
+최종 같은4445 SHA·관련11전체파일 **403수집/403실행/403통과(신규35)**·181+222 중복0·실패/오류/skip0·경고9·JUnit 합801.614초·새/tmp PG 종료/pidfile0·감사57참조다. 실제 로컬 pipe와 제품 메서드 bodies→서명 native/source→고정TLS/API 로직·새PG 수락 뒤 유실→같은 frame 명시 재요청/조회 ACK·중복 POST0·철회를 검증했다. Root/FD/S1/exit 양성은 TEST·전체 privileged 설치/frame 소실/GPU/비영 정산 수용은 아니다. native bytes·ledger/usage **행 수 불변만** 확인했다.
+
+초기2재현실패·예비77/34통과의113실행은 가산0·기존 TEST 변경0이다. 개발 **911/9ac2d48a**·agent3/script3 변경·미공급·실제 ARM b0b5/중앙317은 이전 이력이다. SQL64/lock/원본11/동결45 유지·실제 환경/35DB접근·전체 회귀0이다. 완료 과거 TEST ELF7개만 해시/bytes/owner/mode 대조 보존 이동·원문/SQLite/socket/현재 fixture 이동·자료 삭제0이다.
+
+**다음 개발·시험:** 미완료 native transaction·원래 FD/전체 producer/frame 소실의 독립 보존·제어·막힌 native IO/host 복구·적격 실제 allocation/end/fence→같은 실행 P1 source/S1/Raw/archive/headACK/current·기존 비영 GPU/LWS/지원 다중노드 정산→동일P2/P3·고정RC·최종 전수다. 원래 Root/PID custody는 단순 fork/복원할 수 있어야 하는 객체가 아니며 이를 낮추지 않았다. 필요한 후보에 미공급 cohort를 고정한다. 완료 parent 운반/중지/설치·Rancher 이동을 반복하지 않으며 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — Close 없는 확정 prefix의 명시적 운반 / 관련329 통과
 
 [계약·경계](committed-open-prefix-transport.md) · [검증](../evidence/committed-open-prefix-transport-2026-10-29.json). 기존 raw 복구기에 명시적 `--committed-prefix`를 연결해 source 복사 전에 사라진 producer의 clean native Open/관측 원문만 같은 outbox/relay로 운반한다. 기본 Close-only/출력·release fact·원래 bootstrap/prefix/writer lock·current/RPC/ACK·중앙 회계/Unknown은 유지한다. 없는 Close는 결과false이며 새 timestamp/FD/권위/source/회계기/SQL은 없다. writer lock은 종료/물리 권위가 아니다.
 

@@ -1,6 +1,12 @@
 # P1-O3/R2-A — 실제 기동 대상의 전체 소스 cohort 정합
 
-## 최신 개발911/b9dd995a — 명시적 확정 prefix 운반 / 실제 cohort 미전환
+## 최신 개발911/9ac2d48a — 공식 원래 parent prefix 운반 / 실제 cohort 미전환
+
+[계약](original-parent-prefix-route.md) · [검증](../evidence/original-parent-prefix-route-2026-10-29.json). 기존 agent3/script3에서 같은 원래 복구 경로의 명시 mode·pending 원래 요청/의미 응답 검사를 연결했다. 기본 Close/wire·원래 FD/S1/current/effect는 유지하며 별도 keeper/권위는 없다. 관련11전체파일403수집/실행/통과(신규35)·같은4445 SHA·감사57참조·기존 TEST 변경0이다.
+
+개발911/**9ac2d48a6e3398575f73d128dcb87f820fed158dae3be22af50909f6b26a1557** 미공급·실제 ARM b0b5/중앙317은 이전 이력·이번 실제 환경/35DB접근0이다. 필요한 후보에 미공급 cohort를 고정한다. 불확실 transaction·원래 FD/전체 producer/frame 소실/독립 제어·host 복구·적격 실제 backend와 같은P1 비영 정산/다중노드→동일P2/P3/RC·최종 전수가 남으며 첫 배포판 미완료다.
+
+## 이전 개발911/b9dd995a — 명시적 확정 prefix 운반 / 실제 cohort 미전환
 
 [계약](committed-open-prefix-transport.md) · [검증](../evidence/committed-open-prefix-transport-2026-10-29.json). 기존 agent raw 복구1모듈에 명시적 `--committed-prefix`를 연결했다. 기본 Close-only·공통 RO journal/고정 RPC guard·source/current/ACK·Unknown은 유지하며 새 종료·FD·권위는 없다. 관련7전체파일329수집/실행/통과(신규35)·같은4442 SHA·감사56참조·기존 TEST 변경0이다.
 

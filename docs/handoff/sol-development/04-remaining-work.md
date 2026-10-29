@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — Close 없는 확정 prefix 운반 / 관련329 통과
+## v0.829 후속 현재 — 공식 원래 parent의 prefix 운반 / 관련403 통과
+
+[계약](../../design/original-parent-prefix-route.md) · [검증](../../evidence/original-parent-prefix-route-2026-10-29.json). 같은 installer/frame/driver/manager/custodian의 원래 복구 경로에 명시적 allocation prefix mode를 전달한다. 기본 wire/Close-only·원래 FD/S1/current/양성 종료/effect·release fact는 유지한다. pending 원래 options/늦은 응답 결속·권위 응답 거절을 연결하며 새 keeper/권위/회계기/SQL은 없다.
+
+관련11전체파일403수집/실행/통과(신규35)·같은4445 SHA·181+222 중복0·새/tmp PG 종료·감사57참조·기존 TEST 변경0이다. 실제 pipe/제품 메서드 bodies/로컬TLS/API·새PG 유실/재요청/ACK·철회를 TEST Root/FD 권위와 구분한다. 진단113 가산0·개발911/9ac2d48a·agent3/script3 미공급·실제GPU/전체 회귀/실제 환경·35DB접근0이다.
+
+**다음 필수:** 불확실 native transaction·원래 FD/전체 producer 및 frame 소실의 독립 보존·제어/막힌 IO·host 복구·적격 실제 backend→같은 P1 비영 GPU/LWS/지원 다중노드 정산→동일P2/P3/고정RC·최종 전수다. 단순 fork/새 actor로 원래 custody를 채택하지 않는다. 필요한 후보에 미공급 cohort를 고정하고 완료 운반/parent 연결/중지/설치·Rancher 이동을 반복하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — Close 없는 확정 prefix 운반 / 관련329 통과
 
 [계약](../../design/committed-open-prefix-transport.md) · [검증](../../evidence/committed-open-prefix-transport-2026-10-29.json). 기존 raw 복구기의 명시적 `--committed-prefix`가 clean 원래 Open/관측을 같은 source로 복사한다. 기본 Close-only와 불확실 journal/살아 있는 writer 거절·원래 current/서명/prefix/ACK는 유지한다. Close 없는 출력은 false·새 fact/권위/FD·회계기/SQL은 없다.
 

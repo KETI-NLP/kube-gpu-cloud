@@ -1,5 +1,7 @@
 # Close 없는 확정 원문의 명시적 prefix 운반
 
+후속 [공식 원래 parent 복구 연결](original-parent-prefix-route.md)에서 같은 installer port/frame/driver/manager/custodian까지 명시 mode를 전달한다. 기본 Close-only와 원래 FD/S1/current/양성 producer 종료 검사는 유지하며, 이는 전체 frame 소실 후의 새 owner/FD 채택이 아니다. [검증](../evidence/original-parent-prefix-route-2026-10-29.json).
+
 기준 `d4853d74` / v0.829 후속 / schema064. [검증](../evidence/committed-open-prefix-transport-2026-10-29.json). outbox에 아직 복사하지 못한 native Open/관측 원문을 **기존 읽기 전용 raw 복구기**에서 운반한다. 기본 Close-only 계약과 release fact 복구는 유지한다. 새 guardian·source/epoch/session·관측·권위·회계기·SQL은 없다.
 
 ## 계약과 필요한 분리

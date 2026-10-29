@@ -765,19 +765,21 @@ class OriginalNativeCustodian:
                 settlement_authorized=False,
             )
 
-    def recover_raw(self, *, capability="allocation", flush=False):
+    def recover_raw(self, *, capability="allocation", flush=False, committed_prefix_only=False):
         """Same original source + already committed raw; no facts/Close creation."""
+        check(self.pid == os.getpid())
+        from gpu_platform_agent.runtime_allocation_raw import recovery_options
         from gpu_platform_agent.runtime_allocation_recovery import PROFILE as ALLOCATION
         from gpu_platform_agent.runtime_allocation_recovery import RuntimeAllocationRawRecovery
         from gpu_platform_agent.runtime_release_recovery import PROFILE as RELEASE
         from gpu_platform_agent.runtime_release_recovery import ROWS, RuntimeReleaseRawRecovery
 
-        check(self.pid == os.getpid())
-        check(type(capability) is str and capability in {"allocation", *ROWS})
-        check(type(flush) is bool)
+        recovery_options(
+            capability=capability, flush=flush, committed_prefix_only=committed_prefix_only
+        )
         with self.lock:
             record, state, _ = self.recovery_original()
-            check(state.get("gpu_allocation_close") is not None)
+            check(committed_prefix_only or state.get("gpu_allocation_close") is not None)
             ref = record["reference"]
             execution = json.loads(self.startup)["execution"]
             value = dict(directory=ref["directory"], bootstrap_sha256=ref["bootstrap_sha256"])
@@ -796,7 +798,12 @@ class OriginalNativeCustodian:
                     source_declaration_sha256=digest(original["source"]),
                 )
                 cls = RuntimeReleaseRawRecovery
-            with closing(cls(value, parent_custody=self)) as recovery:
+            recovery = (
+                RuntimeAllocationRawRecovery(value, parent_custody=self, committed_prefix_only=True)
+                if committed_prefix_only
+                else cls(value, parent_custody=self)
+            )
+            with closing(recovery):
                 self.recovery_original()
                 result = recovery.flush() if flush else recovery.recover()
                 self.recovery_original()

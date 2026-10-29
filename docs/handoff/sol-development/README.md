@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — Close 없는 확정 prefix 운반 / 관련329 통과
+## v0.829 후속 현재 — 공식 원래 parent의 prefix 운반 / 관련403 통과
+
+[최신 상태](../../design/status.md) · [계약](../../design/original-parent-prefix-route.md) · [검증](../../evidence/original-parent-prefix-route-2026-10-29.json). 같은 원래 port/frame/driver/manager/custodian의 복구 경로에 prefix mode를 연결했다. 기본 Close-only/wire와 원래 FD/S1/current/양성 종료·release fact는 유지하며 새 keeper/권위는 없다. timeout 옵션 결속과 의미가 맞지 않는 응답의 거절도 연결했다.
+
+관련11전체파일403수집/실행/통과(신규35)·같은4445 SHA·새/tmp PG 종료·감사57참조·기존 TEST 변경0이다. 실제 로컬 pipe/제품 메서드 bodies/TLS/API·새PG 유실/재요청/ACK·철회를 TEST Root/FD 권위와 구분한다. 진단113 가산0·전체 회귀/실제GPU/35DB접근0·개발911/9ac2d48a 미공급이다.
+
+다음은 불확실 native transaction·원래 FD/전체 producer/frame 소실의 독립 보존·제어/막힌 IO·host 복구·적격 실제 backend→같은 P1 비영 정산/다중노드→동일P2/P3/고정RC·최종 전수다. 완료 운반/parent 연결/중지/같은 설치·Rancher 이동을 반복하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — Close 없는 확정 prefix 운반 / 관련329 통과
 
 [최신 상태](../../design/status.md) · [계약](../../design/committed-open-prefix-transport.md) · [검증](../../evidence/committed-open-prefix-transport-2026-10-29.json). 기존 raw 복구기에 명시적 prefix 운반을 연결하고 기본 Close-only·불확실 journal/살아 있는 writer 거절·current/ACK·Unknown을 유지했다. 없는 Close/FD/권위를 만들지 않는다.
 

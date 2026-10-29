@@ -13,6 +13,23 @@ def check(value):
         raise ValueError("RuntimeOriginalAllocationRawRejected")
 
 
+def recovery_options(*, capability="allocation", flush=False, committed_prefix_only=False):
+    """Pure original raw transport options; no source/authority selection.
+
+    Preserve the old wire shape by omitting the false/default mode. Release
+    facts never use allocation's explicit Open-prefix transport exception.
+    """
+    check(
+        type(capability) is str
+        and capability in {"allocation", "independent_deadline", "launch_fence", "physical_release"}
+    )
+    check(type(flush) is type(committed_prefix_only) is bool)
+    check(not committed_prefix_only or capability == "allocation")
+    return dict(capability=capability, flush=flush) | (
+        {"committed_prefix_only": True} if committed_prefix_only else {}
+    )
+
+
 def original(value, state, registered, target, session):
     snapshot(value, registered)
     check(value["session_id"] == session)

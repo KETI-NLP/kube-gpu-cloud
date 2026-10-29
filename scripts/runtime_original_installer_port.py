@@ -39,6 +39,7 @@ class OriginalInstallerPort:
         self.closed_info = None
         self.transport_rejected = False
         self.pending_observation = None
+        self.pending_recovery = None
 
     def _policy(self):
         return (
@@ -101,6 +102,27 @@ class OriginalInstallerPort:
             else:
                 check("failed" not in answer)
                 self._validate_answer(operation, answer)
+                if operation == "recover-raw":
+                    check(type(self.pending_recovery) is bytes)
+                    assert isinstance(self.pending_recovery, bytes)
+                    options = decode_json(self.pending_recovery, "original raw recovery options")
+                    if options.get("committed_prefix_only") is True:
+                        result = answer["recovery"]
+                        check(result.get("committed_prefix_raw_recovered") is True)
+                        check(type(result.get("committed_close_raw_recovered")) is bool)
+                        check(
+                            all(
+                                result.get(key, False) is False
+                                for key in (
+                                    "allocation_authority_verified",
+                                    "independent_deadline_verified",
+                                    "accounting_eligible",
+                                    "release_verified",
+                                    "execution_enabled",
+                                    "native_invoked",
+                                )
+                            )
+                        )
                 if operation == "observation":
                     from gpu_platform_agent.runtime_control_transport import result_valid
 
@@ -120,6 +142,7 @@ class OriginalInstallerPort:
             raise
         self.pending = None  # only an exact validated response consumes this request
         self.pending_observation = None
+        self.pending_recovery = None
         if answer.get("failed") is True:
             raise ValueError("OriginalInstallerOperationRejected")
         if operation == "close":
@@ -287,15 +310,19 @@ class OriginalInstallerPort:
         """Same surviving frame/parent; current Owned checks run remotely."""
         return self._call("cleanup-original")
 
-    def recover_original_raw(self, *, capability="allocation", flush=False):
+    def recover_original_raw(
+        self, *, capability="allocation", flush=False, committed_prefix_only=False
+    ):
         """Existing source/raw only; pending/lost reply is never a new retry."""
-        check(
-            type(capability) is str
-            and capability
-            in {"allocation", "independent_deadline", "launch_fence", "physical_release"}
-            and type(flush) is bool
+        self._owner()  # Reject fork/thread reuse before even a lazy helper import.
+        from gpu_platform_agent.runtime_allocation_raw import recovery_options
+
+        options = recovery_options(
+            capability=capability, flush=flush, committed_prefix_only=committed_prefix_only
         )
-        return self._call("recover-raw", capability=capability, flush=flush)
+        check(self.pending is None and self.child.poll() is None)
+        self.pending_recovery = canonical(options)
+        return self._call("recover-raw", **options)
 
     def restored_ready(self):
         return self._call("restore-ready", identity=self._fresh())

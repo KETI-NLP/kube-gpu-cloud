@@ -286,11 +286,18 @@ class OriginalFirstKubelet:
         assert self.manager is not None
         return self.manager.cleanup_original()
 
-    def recover_original_raw(self, *, capability="allocation", flush=False):
+    def recover_original_raw(
+        self, *, capability="allocation", flush=False, committed_prefix_only=False
+    ):
         self._owner()
+        from gpu_platform_agent.runtime_allocation_raw import recovery_options
+
+        options = recovery_options(
+            capability=capability, flush=flush, committed_prefix_only=committed_prefix_only
+        )
         check(self.manager is not None)
         assert self.manager is not None
-        return self.manager.recover_original_raw(capability=capability, flush=flush)
+        return self.manager.recover_original_raw(**options)
 
     def restore(self, current_kubelet):
         self._owner()

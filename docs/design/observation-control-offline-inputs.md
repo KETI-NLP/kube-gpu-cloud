@@ -1,6 +1,12 @@
 # 관측 제어 offline 설치 입력과 최신 개발910의 공급 경계
 
-## 최신 개발911/b9dd995a — 명시적 확정 prefix 운반 / 미공급
+## 최신 개발911/9ac2d48a — 공식 원래 parent prefix 운반 / 미공급
+
+[계약](original-parent-prefix-route.md) · [검증](../evidence/original-parent-prefix-route-2026-10-29.json). 기존 agent3/script3 변경·package payload **911파일 / 9ac2d48a6e3398575f73d128dcb87f820fed158dae3be22af50909f6b26a1557**다. 기본 Close/wire·원래 custody/effect를 유지하며 같은 원래 parent 복구와 pending 의미 응답을 연결했다. 관련11전체파일403수집/실행/통과(신규35)·같은4445 SHA·감사57참조다.
+
+새 wheel/캡슐/host/중앙 공급0·실제 ARM b0b5/중앙317은 이전 이력이다. 필요한 후보에 미공급 cohort를 함께 고정한다. 불확실 transaction·원래 FD/전체 producer/frame 소실·독립 제어/막힌 IO·host 복구·실제 적격 backend와 같은 P1 비영 정산/다중노드→동일P2/P3/RC·최종 전수는 남는다. 전체 회귀/실제GPU/35DB접근0이며 완료 공급/운반/parent 연결/중지/설치를 반복하지 않는다.
+
+## 이전 개발911/b9dd995a — 명시적 확정 prefix 운반 / 미공급
 
 [계약](committed-open-prefix-transport.md) · [검증](../evidence/committed-open-prefix-transport-2026-10-29.json). 기존 agent1모듈 변경·package payload **911파일 / b9dd995a93aa9fbe9ad065eca62015af670fbc4159d4e777763b087a053fde6b**다. 기본 Close-only 출력/계약·공통 RO journal/RPC guard를 유지하며 명시적 metadata 운반만 추가했다. 관련7전체파일329수집/실행/통과(신규35)·같은4442 SHA·감사56참조다.
 

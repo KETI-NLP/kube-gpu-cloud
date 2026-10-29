@@ -2,6 +2,12 @@
 
 ## 현재 상태
 
+[최신 상태](docs/design/status.md) · [공식 원래 parent의 prefix 운반](docs/design/original-parent-prefix-route.md) · [검증](docs/evidence/original-parent-prefix-route-2026-10-29.json).
+
+기존 명시 mode를 같은 installer port/frame/driver/manager/custodian의 원래 raw 복구 경로에 연결했다. 기본 Close/wire·원래 FD/S1/current/effect·Unknown을 유지하고 pending 원래 옵션/늦은 응답을 검증한다. 관련11전체파일 **403수집/실행/통과(신규35)**·같은4445 SHA·새/tmp PG 종료다. 개발911/9ac2d48a·agent3/script3 미공급·전체 프로젝트 회귀/실제GPU0이다.
+
+다음은 불확실 transaction·원래 FD/전체 producer/frame 소실의 독립 보존·제어/막힌 IO·host 복구와 적격 실제 allocation/end/fence→같은 P1 비영 GPU/LWS/지원 다중노드 정산→동일P2/P3/고정RC·최종 전수다. **첫 배포판 미완료**이며 완료 운반/parent 연결/중지/같은 설치·Rancher 이동을 반복하지 않는다. 아래는 이전 개발 및 실제 공급 이력이다.
+
 [최신 상태](docs/design/status.md) · [Close 없는 확정 prefix의 명시적 운반](docs/design/committed-open-prefix-transport.md) · [검증](docs/evidence/committed-open-prefix-transport-2026-10-29.json).
 
 기존 read-only raw 복구기에 `--committed-prefix`를 연결했다. 기본 Close-only와 원래 source/prefix/writer/current/ACK·Unknown은 유지하며, 없는 Close/FD/권위는 만들지 않는다. 관련7전체파일 **329수집/실행/통과(신규35)**·같은4442 SHA·새/tmp PG 종료다. 개발911/b9dd995a 미공급·전체 프로젝트 회귀/실제GPU0이다.

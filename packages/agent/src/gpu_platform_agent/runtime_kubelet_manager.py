@@ -579,10 +579,17 @@ class OriginalKubeletManager:
             check(self.native_receiver is not None)
             return execute("--cleanup-owned", None, original_native=self.native_receiver)
 
-    def recover_original_raw(self, *, capability="allocation", flush=False):
+    def recover_original_raw(
+        self, *, capability="allocation", flush=False, committed_prefix_only=False
+    ):
         check(self.pid == os.getpid())
+        from gpu_platform_agent.runtime_allocation_raw import recovery_options
+
+        options = recovery_options(
+            capability=capability, flush=flush, committed_prefix_only=committed_prefix_only
+        )
         with self.lock:
             check(not self.closed and self.child is not None and self.observe())
             check(self.native_receiver is not None)
             assert self.native_receiver is not None
-            return self.native_receiver.recover_raw(capability=capability, flush=flush)
+            return self.native_receiver.recover_raw(**options)
