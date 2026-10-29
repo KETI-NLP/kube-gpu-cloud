@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — root 소유 ELF의 TEST 가정 보정 / 관련289 통과
+## v0.829 후속 현재 — 잔여5,133 통과 / 실제 수용 범위 대기
+
+[종료·이력·실제 수용 경계](development-regression-exploration-closeout.md) · [검증](../evidence/development-regression-exploration-closeout-2026-10-30.json). 같은4489 SHA·고정 도구/native/root 소유 base ELF의 **115묶음·5,133수집/5,133실행/5,133통과**·실패/오류/skip0·runner 종료·새PG0을 감사했다. 제품/script/TEST 변경0·종료 감사1,990참조·중앙 회계/Unknown은 유지다.
+
+6개 종료 감사/plan을 대조해 **여러 소스에 걸친 개발 탐색의 고유32,240 ID**가 이전 전체 목록과 같음을 확인했다. 누적 중복9,692·예비/관련·비정상 부분 통과는 합산0이다. packages/scripts1,192파일 SHA는 같지만 TEST/도구/source cohort가 달라 **최신 단일 소스 전수 수용은 미완료**다. 현재 소스 통과는5,133·이전27,107 가산0·이번 새 전체 수집/전수 실행0이며 최종 전수는 실제 필수 경로 안정화·RC 고정 뒤 수행한다.
+
+별도 실제 API 자기 인증/metadata 읽기는 정상·두 노드 Ready·기존 UID/boot/helper 동일이다. 높은 kubeconfig 부족 판정이 아니며 privileged exec/host 읽기·GPU/지속 리소스/Secret·보존35DB 변경0이다. **다음:** 기존 거절된 같은 Spark helper의 공개 manifest/inode·host Python hash·자기 UID/capability/boot 읽기 범위 해결 → 같은915 실제 Root/IO·복구·적격 allocation/end/fence·같은 실행 GPU/LWS/지원 다중노드 중앙 정산 → 동일P2/P3/RC·고정 전수다. 완료 탐색/공급·관리 이동·선택 기능을 반복하지 않으며 첫 배포판은 미완료다.
+
+## v0.829 후속 이력 — root 소유 ELF의 TEST 가정 보정 / 관련289 통과
 
 [원인·fixture·시험 경계](infrastructure-root-elf-test.md) · [검증](../evidence/infrastructure-root-elf-test-2026-10-30.json). 잔여 개발 회귀에서 사용자 소유 venv Python을 root 소유 ELF로 가정한 실제 로컬 시험2건이 실패했다. 제품 root-owner 검사는 그대로 두고 실제 root 소유 base Python을 원래 사용자 UID의 자기 CPU child로 실행하도록 두 시험/공유 fixture만 보정했다. 기존 단언3개·나머지 AST를 유지하고 소유권/모드/동일 UID 검사3개를 추가했다.
 
