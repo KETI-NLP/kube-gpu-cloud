@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 공식 원래 parent의 prefix 운반 / 관련403 통과
+## v0.829 후속 현재 — manager 소실의 기동·admission 경계 / 관련410 통과
+
+[최신 상태](../../design/status.md) · [원인·계약](../../design/original-manager-effect-boundary.md) · [검증](../../evidence/original-manager-effect-boundary-2026-10-29.json). 원래 manager 소실 뒤 runtime 내부 기동/admission 허용을 실제 CPU/pidfd/Unix peer로 재현·보정했다. 기존 전체 custody·알려진 SELF/spawn 기록·stop/close/Owned·Raw는 유지한다. 새 keeper/권위/회계기는 없다.
+
+관련13전체파일410수집/실행/통과(신규21)·같은4448 SHA·감사77참조·기존 TEST 변경0이다. Root/systemd/cgroup/GPU 양성은 TEST·개발911/fbce56d3/agent2 미공급·실제GPU/전수/새PG/35DB접근0이다. 다음은 불확실 transaction·원래 FD/전체 producer/frame/host 소실의 독립 보존·막힌 IO/적격 backend→같은 P1 비영 정산/다중노드→동일P2/P3/RC·최종 전수다. 완료 중지/감시/설치·Rancher 이동 반복 없이 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 공식 원래 parent의 prefix 운반 / 관련403 통과
 
 [최신 상태](../../design/status.md) · [계약](../../design/original-parent-prefix-route.md) · [검증](../../evidence/original-parent-prefix-route-2026-10-29.json). 같은 원래 port/frame/driver/manager/custodian의 복구 경로에 prefix mode를 연결했다. 기본 Close-only/wire와 원래 FD/S1/current/양성 종료·release fact는 유지하며 새 keeper/권위는 없다. timeout 옵션 결속과 의미가 맞지 않는 응답의 거절도 연결했다.
 

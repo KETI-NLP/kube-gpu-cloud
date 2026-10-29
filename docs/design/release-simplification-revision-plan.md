@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 기존 운반 mode의 공식 parent 복구 연결
+## v0.829 후속 현재 — 새 효과와 이미 발행된 기록·원래 정리의 조건 분리
+
+[계약](original-manager-effect-boundary.md) · [검증](../evidence/original-manager-effect-boundary-2026-10-29.json). 기존 pidfd watcher/출판 연결을 재사용해 manager 소실 뒤 신규 기동/admission만 거절한다. 이미 발생한 SELF 배치의 결속·daemon 응답 기록과 기존 stop/close/Owned·Raw에는 생존 조건을 추가하지 않았다. 전환 중 전체 current를 반복하던 초기 거절은 parent-only 검사를 분리하되 전체 custody/peer guard를 유지해 보정했다. 새 guardian/권위/회계기는 없다.
+
+같은4448 SHA·관련13전체파일410수집/실행/통과(신규21)·감사77참조·예비158 가산0·기존 TEST 변경0이다. 개발911/fbce56d3 미공급·실제GPU/전수/새PG/35DB접근0이다. 전체 producer/frame/host 소실의 독립 보존·막힌 IO/불확실 transaction·적격 실제 backend→같은 P1 비영 정산/다중노드→동일P2/P3/RC·최종 전수는 남는다. 완료 검사/운반/중지/설치·선택 기능을 반복하지 않는다.
+
+## v0.829 후속 이력 — 기존 운반 mode의 공식 parent 복구 연결
 
 [계약](original-parent-prefix-route.md) · [검증](../evidence/original-parent-prefix-route-2026-10-29.json). 새 keeper/복구기 대신 같은 원래 port/frame/driver/manager/custodian에 이미 구현한 명시 mode를 연결했다. 기본 wire/Close·원래 FD/S1/현재성/양성 종료/effect·release fact는 유지한다. pending options/늦은 응답을 보존하고 권위 marker 승격을 거절한다. Root actor/PID custody를 다른 프로세스의 객체로 채택하는 우회는 없다.
 

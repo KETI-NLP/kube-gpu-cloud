@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 공식 원래 parent의 prefix 운반 / 관련403 통과
+## v0.829 후속 현재 — manager 소실의 기동·admission 경계 / 관련410 통과
+
+[계약](../../design/original-manager-effect-boundary.md) · [검증](../../evidence/original-manager-effect-boundary-2026-10-29.json). 원래 manager 종료 뒤에도 후속 기동/admission을 허용하던2실패를 재현·보정했다. 기존 pidfd/peer의 deny-only 검사를 기동6지점과 admission 전후에 연결하고 전체 custody·이미 발행한 SELF/spawn 기록·기존 정리/Raw를 유지했다. 새 keeper/권위/회계기는 없다.
+
+같은4448 SHA·관련13전체파일410수집/실행/통과(신규21)·실패/오류/skip0·감사77참조·기존 TEST 변경0이다. CPU/pidfd/Unix peer/S1 실제·Root/systemd/cgroup/GPU는 TEST다. 개발911/fbce56d3·agent2 미공급·SQL64/lock/원본11/동결45 유지·새PG/실제GPU/전수/35DB접근0이다.
+
+**다음 필수:** 불확실 native transaction·원래 FD/전체 producer/frame/host 소실의 독립 보존·제어·막힌 IO와 적격 실제 allocation/end/fence→같은 실행 P1 비영GPU/LWS/지원 다중노드 정산→동일P2/P3·고정RC·최종 전수다. 원래 Root/PID를 채택하거나 종료/timeout을 반환 권위로 쓰지 않는다. 완료 중지/기동 감시/설치·관리 이동을 반복하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 공식 원래 parent의 prefix 운반 / 관련403 통과
 
 [계약](../../design/original-parent-prefix-route.md) · [검증](../../evidence/original-parent-prefix-route-2026-10-29.json). 같은 installer/frame/driver/manager/custodian의 원래 복구 경로에 명시적 allocation prefix mode를 전달한다. 기본 wire/Close-only·원래 FD/S1/current/양성 종료/effect·release fact는 유지한다. pending 원래 options/늦은 응답 결속·권위 응답 거절을 연결하며 새 keeper/권위/회계기/SQL은 없다.
 

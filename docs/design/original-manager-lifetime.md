@@ -4,6 +4,8 @@
 
 후속 [offline 공급·설치 CPU 검증](original-manager-lifetime-offline.md)과 [실제 Spark ARM 비활성 설치·재개방/CPU 수명](original-manager-arm-inactive-install.md)은 완료했다. 아래 미공급/공급 다음이라는 설명은 이 구현 증분 당시 이력이다. 다음은 자식 자체/host 소실·막힌 IO의 원래 S1/FD/Raw 내구 복구와 적격 실제 allocation/end/fence다.
 
+후속 [기동 내부·admission 경계 보정](original-manager-effect-boundary.md)은 watcher가 있어도 진행 중 `runtime.start()` 내부와 host admission에서 원래 manager를 재검사하지 않던 두 허용을 재현·보정했다. 기존 pidfd/peer를 재사용하고 이미 발행한 SELF/spawn 기록·정리는 유지한다. 관련410은 별도 최신 소스의 로컬 수용이며 아래254/실제 ARM 공급에 소급하지 않는다. 전체 frame/host 장애나 실제 GPU 반환/fence가 완성됐다는 뜻은 아니다.
+
 ## 원인과 구현 범위
 
 [직전 EOF 보정](original-installer-eof-guardian.md)은 살아 있는 원격 프레임이 입력 EOF를 읽었을 때만 원래 frontend stop을 요청한다. 프레임 자체가 종료되거나 명령 루프가 막히면 그 분기에 도달하지 못한다. 기존 frontend 자식의 publication은 원래 manager의 신원/pidfd를 검증하지만, ACK 이후에는 그 handle을 바로 닫아 별도 수명 감시가 없었다. 이것은 코드상 종료 공백이며, 기록되지 않은 과거 실제 health 내부 예외의 원인이라고 소급 확정하지 않는다. 불필요했던 Spark Ollama의 정상 중지는 [별도 실제 이력](unneeded-work-and-stop-2026-10-28.md)이다.

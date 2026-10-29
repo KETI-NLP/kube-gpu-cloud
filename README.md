@@ -2,6 +2,12 @@
 
 ## 현재 상태
 
+[최신 상태](docs/design/status.md) · [원래 manager 소실의 후속 효과 차단](docs/design/original-manager-effect-boundary.md) · [검증](docs/evidence/original-manager-effect-boundary-2026-10-29.json).
+
+원래 manager 종료 뒤에도 허용되던 runtime 내부 기동/admission을 보정했다. 기존 pidfd/peer·전체 custody와 이미 발행한 SELF/spawn 기록·원래 정리를 유지한다. 관련13전체파일 **410수집/실행/통과(신규21)**·같은4448 SHA다. 실제 CPU/Unix peer/S1과 TEST Root/GPU를 구분하며 개발911/fbce56d3·agent2 미공급·전체 회귀/실제GPU/새PG0이다.
+
+다음은 불확실 transaction·원래 FD/전체 producer/frame/host 소실의 독립 보존·막힌 IO·적격 실제 allocation/end/fence→같은 P1 비영GPU/LWS·지원 다중노드 정산→동일P2/P3·고정RC·최종 전수다. **첫 배포판 미완료**이며 완료 중지/감시/같은 설치·Rancher 이동을 반복하지 않는다. 아래는 이전 개발 및 공급 이력이다.
+
 [최신 상태](docs/design/status.md) · [공식 원래 parent의 prefix 운반](docs/design/original-parent-prefix-route.md) · [검증](docs/evidence/original-parent-prefix-route-2026-10-29.json).
 
 기존 명시 mode를 같은 installer port/frame/driver/manager/custodian의 원래 raw 복구 경로에 연결했다. 기본 Close/wire·원래 FD/S1/current/effect·Unknown을 유지하고 pending 원래 옵션/늦은 응답을 검증한다. 관련11전체파일 **403수집/실행/통과(신규35)**·같은4445 SHA·새/tmp PG 종료다. 개발911/9ac2d48a·agent3/script3 미공급·전체 프로젝트 회귀/실제GPU0이다.

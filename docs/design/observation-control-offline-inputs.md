@@ -1,6 +1,12 @@
 # 관측 제어 offline 설치 입력과 최신 개발910의 공급 경계
 
-## 최신 개발911/9ac2d48a — 공식 원래 parent prefix 운반 / 미공급
+## 최신 개발911/fbce56d3 — manager 소실의 후속 효과 차단 / 미공급
+
+[계약](original-manager-effect-boundary.md) · [검증](../evidence/original-manager-effect-boundary-2026-10-29.json). agent2모듈 변경·package payload **911파일 / fbce56d3a7771151bc750b416b6052969a00f958f59ee0081faf28730a8570af**다. 기존 parent pidfd/peer를 기동/admission에 연결하되 전체 custody·이미 발행한 SELF/spawn 기록·기존 정리/Raw는 유지한다. 관련13전체파일410수집/실행/통과(신규21)·같은4448 SHA·감사77참조다.
+
+새 wheel/캡슐/host/중앙 공급0·실제 ARM b0b5/중앙317은 이전 이력이다. 필요한 후보에 미공급 cohort를 함께 고정한다. 전체 producer/frame/host 소실의 독립 보존·막힌 IO/불확실 transaction·적격 backend와 같은P1 비영 정산/다중노드→동일P2/P3/RC·최종 전수는 남는다. 완료 공급/중지/설치를 반복하지 않으며 첫 배포판 미완료다.
+
+## 이전 개발911/9ac2d48a — 공식 원래 parent prefix 운반 / 미공급
 
 [계약](original-parent-prefix-route.md) · [검증](../evidence/original-parent-prefix-route-2026-10-29.json). 기존 agent3/script3 변경·package payload **911파일 / 9ac2d48a6e3398575f73d128dcb87f820fed158dae3be22af50909f6b26a1557**다. 기본 Close/wire·원래 custody/effect를 유지하며 같은 원래 parent 복구와 pending 의미 응답을 연결했다. 관련11전체파일403수집/실행/통과(신규35)·같은4445 SHA·감사57참조다.
 

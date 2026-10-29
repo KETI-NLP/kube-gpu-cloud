@@ -1,0 +1,74 @@
+{
+  "baseline": "469a54ae46e2f980c029c3c4976889271f8434a6",
+  "development": "v0.829 followup",
+  "schema": 64,
+  "scope": "Existing original parent pidfd/peer checks across host startup substeps and admission, preserving already-issued responses and original cleanup",
+  "tests": {
+    "whole_files": 13,
+    "collected": 410,
+    "executed": 410,
+    "passed": 410,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 9,
+    "new_cases": 21,
+    "source_files": 4448,
+    "JUnit_seconds": 218.536,
+    "disjoint_chunks": [351, 59],
+    "duplicate_test_ids": 0,
+    "collection_JUnit_ids_exact": true,
+    "same_source_before_after_each_chunk": true,
+    "preliminary_executed_events_not_added": 158,
+    "preliminary_passed": 155,
+    "preliminary_failed": 3,
+    "missing_filename_collection_failure_executed": 0,
+    "fresh_tmp_PostgreSQL_started": 0,
+    "full_project_collected": 0,
+    "full_project_executed": 0,
+    "actual_GPU": 0
+  },
+  "evidence_level": {
+    "actual_own_CPU_process_SIGKILL_wait_pidfd_Unix_peer_and_signed_SQLite": true,
+    "Root_systemd_cgroup_GPU_positives": "TEST projections, not actual host or GPU authority",
+    "same_manager_loss_at_startup_and_after_slow_admission_reads": true,
+    "concurrent_admission_denials": 32,
+    "known_SELF_binding_and_post_spawn_response_preserved": true,
+    "original_metadata_stop_close_after_manager_loss": true,
+    "reconstructed_partial_runtime_and_fork_rejected": true,
+    "no_publication_standalone_contract_preserved": true,
+    "actual_API_TLS_cluster_or_GPU_acceptance": false
+  },
+  "preservation": {
+    "other_product_AST_and_old_tests_unchanged": true,
+    "full_publisher_actor_input_peer_guard_preserved_and_strengthened": true,
+    "custodian_Owned_source_accounting_AST_unchanged": true,
+    "SQL001_064_and_uv_lock_preserved": true,
+    "original11_and_frozen45_verified": true,
+    "preserved35DB_access": false,
+    "cluster_node_service_GPU_source_Unknown_Credit_changes": false,
+    "new_keeper_daemon_authority_source_journal_accountant": false,
+    "artifact_move_or_deletion": false,
+    "physical_return_fence_or_settlement_authority": false
+  },
+  "supply": {
+    "changed_agent_modules": 2,
+    "package_files": 911,
+    "package_sha256": "fbce56d3a7771151bc750b416b6052969a00f958f59ee0081faf28730a8570af",
+    "new_wheel_capsule_host_central_supply": false,
+    "actual_ARM_b0b5_and_central317": "Historical only; not acceptance of this correction"
+  },
+  "audit": {
+    "path": "/tmp/gp-manager-effect.OXuWmvIF/audit-result.json",
+    "sha256": "af7e4098d8ca26f2daacd1ae0475d6725b6ec41a9c24f1ebd99b8895208ca72b",
+    "references": 77,
+    "review_path": "/tmp/gp-manager-effect.OXuWmvIF/review.json",
+    "postcommit_path": "/tmp/gp-manager-effect.OXuWmvIF/postcommit.json"
+  },
+  "remaining": [
+    "Uncertain native transactions and original FD/raw custody across whole producer/frame/host loss; independent control and blocked native IO recovery",
+    "Qualified actual independent allocation/end/fence and same-execution source/S1/raw/archive/headACK/current with nonzero existing central GPU/LWS settlement and supported multinode",
+    "Same-installation P2 official offline/TLS/DB-role/API/CLI/worker journey and fixed-scope P3 recovery/RC/final full regression"
+  ],
+  "first_release_complete": false
+}

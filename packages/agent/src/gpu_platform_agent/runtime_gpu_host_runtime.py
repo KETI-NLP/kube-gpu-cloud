@@ -250,6 +250,20 @@ class OriginalGPUHostRuntime:
             self.host.plan.record(), self.request, phase, value
         )
 
+    def _publisher_current(self):
+        """Deny new effects after loss of the SAME original parent.
+
+        Reuse publication's held manager pidfd/peer. The original SELF move
+        binds its custody immediately after the creator response, so this is
+        deliberately not the full native publication/admission check. Never
+        require a live publisher for original metadata stop/close or Raw recovery, and
+        never interpret this check or its failure as native/GPU completion.
+        """
+        self._local()
+        if self.native_publisher is not None:
+            check(self.native_publisher.manager_current() is None)
+        self._local()
+
     def start(self, *, self_custody=None, **inputs):
         check(self.pid == os.getpid())  # Before a possibly inherited lock.
         with self.lock:
@@ -263,13 +277,18 @@ class OriginalGPUHostRuntime:
             check(not self.attempted and self._state() is None)
             self.attempted = True  # Same session cannot silently re-compose after a failure.
             self.startup_stage = "parent"
+            self._publisher_current()
             self.host.install("parent")
             self.startup_stage = "creator"
+            self._publisher_current()
             self.host.install("creator")
             if self_custody is not None:
                 self.startup_stage = "self-custody"
+                # Creator may ALREADY have moved this SELF before parent loss.
+                # Bind that known response even then; this performs no new move.
                 self_custody.place_self(self.host)
             self.startup_stage = "creator-handle"
+            self._publisher_current()
             self.creator = self.host.creator_handle(
                 **(
                     {"kernel_handle": self_custody.self_placement[1]}
@@ -278,12 +297,14 @@ class OriginalGPUHostRuntime:
                 )
             )
             self.startup_stage = "daemon-inputs"
+            self._publisher_current()
             self.process = OriginalDaemonProcess(creator=self.creator, **inputs)
             self.request = json.loads(canonical(recorded(self.process)))
             self.process_pin = self.creator, self.process, canonical(self.request)
             self.startup_stage = "daemon-intent"
             if self_custody is not None:
                 self_custody.current()
+            self._publisher_current()
             check(self._event("HostDaemonIntent") == "IntentDurable")
             self.host._current()  # Fresh peer/view after durable intent, before spawn.
             if self.host.bootstrap is not None:
@@ -292,6 +313,7 @@ class OriginalGPUHostRuntime:
             self.startup_stage = "daemon-spawn"
             if self_custody is not None:
                 self_custody.current()
+            self._publisher_current()
             child = self.process.start()
             self.startup_stage = "daemon-response"
             self.host._current()
@@ -332,6 +354,7 @@ class OriginalGPUHostRuntime:
     def _admission(self):
         """Called under SAME metadata/runtime locks, no recursive owner.current."""
         self._local()
+        self._publisher_current()
         state = self._state()
         check(state is not None and state["response"] is not None and not state["stop_requested"])
         check(self.process is not None and self.owner is not None)
@@ -348,6 +371,7 @@ class OriginalGPUHostRuntime:
             self.owner.creator is self.creator
             and self.owner.daemon_handle is self.process.daemon_handle
         )
+        self._publisher_current()  # Earlier live read is not a lease across host/process IO.
 
     def configure_gpu(self, node, creation_lease, policy, *, kernel=None, bootstrap_sha256=None):
         """Same startup pins -> existing journal/kernel installer -> existing issuer.

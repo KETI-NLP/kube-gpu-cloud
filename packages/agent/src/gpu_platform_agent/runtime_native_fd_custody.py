@@ -228,7 +228,7 @@ class OriginalNativePublisher:
         self.record = self.node = None
         self.current()
 
-    def current(self):
+    def _owned(self):
         check(self.pid == os.getpid())
         check(
             self.pin
@@ -241,8 +241,21 @@ class OriginalNativePublisher:
                 file_identity(os.fstat(self.channel.fileno())),
             )
         )
-        self.custody.current()
+
+    def manager_current(self):
+        """Same parent only, including during the known installer SELF move.
+
+        No input/actor/admission grant: full current() remains required for
+        publication and native effects. Do not rediscover a parent by PID.
+        """
+        self._owned()
         authenticated(self.channel, self.manager)
+        self._owned()
+
+    def current(self):
+        self._owned()
+        self.custody.current()
+        self.manager_current()
 
     def _record(self, runtime, node):
         runtime._local()

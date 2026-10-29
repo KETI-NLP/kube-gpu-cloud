@@ -1,6 +1,12 @@
 # P1-O3/R2-A — 실제 기동 대상의 전체 소스 cohort 정합
 
-## 최신 개발911/9ac2d48a — 공식 원래 parent prefix 운반 / 실제 cohort 미전환
+## 최신 개발911/fbce56d3 — manager 소실의 후속 효과 차단 / 실제 cohort 미전환
+
+[계약](original-manager-effect-boundary.md) · [검증](../evidence/original-manager-effect-boundary-2026-10-29.json). agent2모듈에서 기존 원래 manager pidfd/peer 검사를 기동 내부·admission 전후에 연결했다. 이미 발행된 SELF/spawn 기록과 원래 정리·전체 custody는 유지한다. 같은4448 SHA·관련13전체파일410수집/실행/통과(신규21)·감사77참조다.
+
+개발911/**fbce56d3a7771151bc750b416b6052969a00f958f59ee0081faf28730a8570af** 미공급·실제 ARM b0b5/중앙317은 이전 이력·이번 실제 환경/35DB접근0이다. 필요한 후보에 미공급 cohort를 함께 고정한다. 전체 producer/frame/host 소실·막힌 IO/불확실 transaction·적격 backend와 같은P1 비영 정산/다중노드→동일P2/P3/RC·최종 전수는 미완료다.
+
+## 이전 개발911/9ac2d48a — 공식 원래 parent prefix 운반 / 실제 cohort 미전환
 
 [계약](original-parent-prefix-route.md) · [검증](../evidence/original-parent-prefix-route-2026-10-29.json). 기존 agent3/script3에서 같은 원래 복구 경로의 명시 mode·pending 원래 요청/의미 응답 검사를 연결했다. 기본 Close/wire·원래 FD/S1/current/effect는 유지하며 별도 keeper/권위는 없다. 관련11전체파일403수집/실행/통과(신규35)·같은4445 SHA·감사57참조·기존 TEST 변경0이다.
 

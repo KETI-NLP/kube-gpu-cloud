@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — 공식 원래 parent의 prefix 운반 / 관련403 통과
+# v0.829 후속 현재 — manager 소실 뒤 후속 효과 차단 / 관련410 통과
+
+[원인·계약](original-manager-effect-boundary.md) · [검증](../evidence/original-manager-effect-boundary-2026-10-29.json). 실제 자기 CPU manager 종료 뒤에도 runtime 내부 기동/admission이 통과하던2실패를 재현했다. 기존 보존 pidfd/peer 검사를 기동6지점·admission 읽기 전후에 연결했다. 전체 publisher custody/current는 유지하며 알려진 SELF 결속·이미 발행한 spawn 응답과 기존 stop/close/Owned·Raw는 생존 조건과 분리한다. 새 guardian/권위/회계기/SQL은 없다.
+
+같은4448 SHA·관련13전체파일 **410수집/410실행/410통과(신규21)**·351+59 중복0·실패/오류/skip0·경고9·JUnit 합218.536초·감사77참조다. 실제 CPU/pidfd/Unix peer/서명 S1과 TEST Root/systemd/cgroup/GPU를 구분한다. 예비158실행/수집 전 파일명 오류는 가산0·기존 TEST 변경0·전체 프로젝트 수집/회귀·새PG·실제cluster/GPU·35DB접근0이다. SQL64/lock/원본11/동결45 유지·자료 이동/삭제0이다.
+
+개발 **911/fbce56d3**·agent2모듈 변경·미공급이며 실제 ARM b0b5/중앙317은 이전 이력이다. **다음 개발·시험:** 불확실 transaction·원래 FD/전체 producer/frame 소실의 독립 보존·제어·막힌 native IO/host 복구·적격 실제 allocation/end/fence→같은 실행 P1 source/S1/Raw/archive/headACK/current·기존 비영GPU/LWS/지원 다중노드 정산→동일P2/P3·고정RC·최종 전수다. 검사 직후 소실 경쟁이나 전체 frame/host 복구를 완성한 것은 아니다. 완료 중지/감시/같은 설치·Rancher 이동을 반복하지 않으며 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 공식 원래 parent의 prefix 운반 / 관련403 통과
 
 [계약·경계](original-parent-prefix-route.md) · [검증](../evidence/original-parent-prefix-route-2026-10-29.json). standalone에만 있던 명시 mode를 같은 installer port→frame→driver→manager→custodian→기존 raw/source 경로에 연결했다. 기본 Close-only/wire·원래 FD/S1/양성 producer-exit/current/effect·release fact 조건은 유지한다. pending options를 timeout 중 보존하고 다른 mode로 덮어쓰기/재송신하지 않으며, prefix marker/Close bool/false 권위 응답을 검사한다. 새 daemon/keeper/actor/권위/source/회계기/SQL은 없다.
 
