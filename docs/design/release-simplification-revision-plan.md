@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 기존 복구 전송의 검사 공백 보정
+## v0.829 후속 현재 — 필요한 native FD 연결을 위한 최초 사본 보존
+
+[계약](native-deadline-cgroup-fd-custody.md) · [검증](../evidence/native-deadline-cgroup-fd-custody-2026-10-29.json). 불필요한 별도 복구기 대신 기존 CgroupHandle/CPU·GPU anchor 캡처를 보완했다. 최초 열린 cgroup FD의 연속성과 자기 copy 중단 정리를 확보했지만 부모 publication·전체 guardian은 아직 아니다. 관련8전체파일 고유242통과(신규21)·같은4412 SHA다. 최초238통과/Go fixture4오류→같은소스4재실행4통과, 실제 이벤트246/준비오류4 보존·중복 pass0·새/tmp PG 종료·감사94참조다. 제품 gate·원문·중앙 회계는 유지한다.
+
+코드 전 실제 GET8/200·K8s16/exit0에도 Unknown/held180/quota2/2/Ineligible는 그대로다. 개발909/285a7bde 미공급·실제 mutation/host/GPU/35DB접근/전수0이다. 다음은 원래 native anchor/cgroup FD를 원래 S1/member/peer와 대조해 ACK 전 보존·grant 전 연결하고 전체 자식 소실을 시험하는 것이다. 이어 적격 실제 backend·같은 실행 P1/비영GPU/LWS/지원 다중노드→동일P2/P3/고정RC·최종 전수다. v620 준비/완료 공급/서비스 중지나 Rancher 이동을 반복하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 기존 복구 전송의 검사 공백 보정
 
 [원인·계약](allocation-recovery-transport-guard.md) · [검증](../evidence/allocation-recovery-transport-guard-2026-10-29.json). 전체 flush 바깥 검사만 있던 allocation raw 복구에 기존 release의 RPC 전후 guard를 적용했다. 원래 projection/서명/보존 envelope와 existing current·outbox·ACK/중앙 회계만 사용한다. 신규 프로토콜/권위/회계기를 만들지 않았다. 관련242수집/실행/통과(신규25)·새/tmp PG 종료·같은4409 SHA·감사49참조·보존자료 유지다. 초기 제품16재현과 시험 연결/FK2+2실패·예비25는 합산하지 않았다.
 

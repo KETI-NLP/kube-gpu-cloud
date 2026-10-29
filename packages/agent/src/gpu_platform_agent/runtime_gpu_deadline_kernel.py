@@ -83,15 +83,15 @@ class _GPUKernelCustody(_SandboxKernelCustody):
     anchor_kind = GPUAnchorSnapshot
     kernel_kind = GPUKernelSnapshot
 
-    def __init__(self, reader, original):
+    def __init__(self, reader, original, *, group_fd=None):
         check(type(reader) is SystemdDeadlineReader and reader.plan.gpu_managed)
-        super().__init__(reader, original)
+        super().__init__(reader, original, group_fd=group_fd)
 
 
 class GPUDeadlineAnchorCustody(_GPUKernelCustody):
-    def __init__(self, reader, original):
+    def __init__(self, reader, original, *, group_fd=None):
         check(type(original) is GPUAnchorSnapshot)
-        super().__init__(reader, original)
+        super().__init__(reader, original, group_fd=group_fd)
 
     @classmethod
     def capture(cls, reader, invocation):
@@ -102,12 +102,13 @@ class GPUDeadlineAnchorCustody(_GPUKernelCustody):
         check(anchor.cgroup == native["cgroup"] and anchor.boot_id == native["boot_id"])
         with opened("/sys/fs/cgroup" + anchor.cgroup, directory=True) as fd:
             group = CgroupIdentity.read(fd)
-        return cls(
-            reader,
-            GPUAnchorSnapshot(
-                reader.plan.sha256, reader.plan.target.sha256, invocation, anchor, group
-            ),
-        )
+            return cls(
+                reader,
+                GPUAnchorSnapshot(
+                    reader.plan.sha256, reader.plan.target.sha256, invocation, anchor, group
+                ),
+                group_fd=fd,
+            )
 
 
 class GPUDeadlineKernelCustody(_GPUKernelCustody):

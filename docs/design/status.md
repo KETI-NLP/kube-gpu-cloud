@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — allocation 원문 복구의 RPC 경계 보정
+# v0.829 후속 현재 — 최초 deadline cgroup의 원래 FD 보존
+
+[계약·소유 경계·다음 연결](native-deadline-cgroup-fd-custody.md) · [검증](../evidence/native-deadline-cgroup-fd-custody-2026-10-29.json). 기존 CPU/GPU 최초 캡처가 읽은 cgroup FD를 닫고 보유자를 만들던 경계를 수정했다. 원래 FD를 열린 문맥 안에서 전달·검증·복제하고 기존 fresh-path 검사/동일 anchor→timer 이전을 유지한다. 취득 중 중단에는 자기 copy만 정리한다. agent2모듈/기존7메서드 변경·새 authority/wire/S1/SQL/회계기0이며 부모 native publication/전체 guardian 완성은 아니다.
+
+같은4412 SHA의 관련8전체파일 **고유242사례 통과(신규21)**다. 첫242는238통과/Go 준비오류4/제품 assertion 실패0, 기존 locked 모듈 캐시를 지정한 뒤 동일소스의 정확4개만 재실행해4통과했다. 수용 묶음의 실제 수집/JUnit 이벤트246·통과242/준비오류4 보존·중복 pass0·각 경고2·JUnit518.833초·새/tmp PG 종료·감사94참조다. 예비/변경 전·직전 다른7파일242는 가산0·전수0이다. 실제 개발호스트 FD/SCM/자기 CPU SIGKILL와 TEST native/PID1 캡처를 구분한다.
+
+코드 변경 전 UTC01:20:03의 실제 제품 GET8 모두200·명시 K8s16명령 exit0이지만 기존 ExecutionUnknown revision6/held180/exposure blocked·quota6개2/2·ApiAbsent 기지UID·Ineligible는 그대로다. 제품/cluster object/host/GPU/Unknown/Credit 변경·직접DB/35DB접근0이다. 개발909/**285a7bde** 미공급·실제 ARM b0b5는 이전 이력/중앙 API image317 확인이며 새 보정 적용 증거가 아니다. SQL64/lock/원본11/동결45 유지다.
+
+**다음 개발·시험:** 원래 native anchor pidfd+cgroup FD를 원래 S1/member/bootstrap·scope 및 known peer/SELF 전환과 대조해 독립 manager에 전달하고 grant 전 연결한다. ACK 전 보존/응답 유실·경쟁·전체 자식 SIGKILL·원래 Raw 유지와 기존 Owned 복구를 연결하되 native 재실행/owner 채택을 만들지 않는다. 이어 적격 실제 allocation/end/fence→같은 실행 P1 source/S1/Raw/archive/headACK/current·비영GPU/LWS/지원 다중노드 정산→동일P2/P3/고정RC·최종 전수다. v620 준비/완료 설치/서비스 중지·Rancher 이동을 반복하지 않으며 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — allocation 원문 복구의 RPC 경계 보정
 
 [계약·원인·한계](allocation-recovery-transport-guard.md) · [검증](../evidence/allocation-recovery-transport-guard-2026-10-29.json). 기존 allocation raw 복구가 전체 flush 앞뒤에서만 원문을 검사해 조회/POST 중 입력 변경 뒤에도 후속 append/ACK에 도달하던 결함을 보정했다. 기존 release 복구 패턴으로 고정5 RPC 전후의 원래 state/prefix/current를 검사하고 append의 원래 projection·서명·보존 envelope를 대조한다. 기존 mutex/outbox·lookup-before-retry·중앙 회계 경로 유지·새 authority/회계기/SQL0이다.
 

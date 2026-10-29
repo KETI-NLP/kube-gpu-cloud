@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — allocation 원문 복구 RPC 경계 보정 / 실제 P1 잔여
+## v0.829 후속 현재 — 최초 cgroup FD 보존 / native 부모 연결 잔여
+
+[최신 상태](../../design/status.md) · [계약](../../design/native-deadline-cgroup-fd-custody.md) · [검증](../../evidence/native-deadline-cgroup-fd-custody-2026-10-29.json). CPU/GPU 최초 캡처의 원래 cgroup FD를 보유자 생성까지 유지·복제하고 중단에는 자기 copy를 정리한다. 기존 current·signed snapshot·중앙 경로 유지·agent2모듈/7메서드 보완이다. 관련8전체파일 고유242통과(신규21)·같은4412 SHA: 첫238통과/Go 캐시 준비오류4와 같은소스4재실행4통과를 구분한다. 실제 수집/JUnit246·오류4 보존·감사94참조·새/tmp PG 종료·전체 회귀/35DB접근0이다.
+
+코드 전 실제 GET8/200·명시K8s16/exit0에도 원래 Unknown/held180/quota2/2/Ineligible는 유지된다. 개발909/285a7bde 미공급·실제 mutation/host/GPU/source/Unknown/Credit 변경0·보존자료 유지다. 다음은 원래 native anchor pidfd/cgroup FD를 S1/member/bootstrap·known peer/SELF 전환과 대조해 ACK 전 보존·grant 전에 연결하고 전체 자식 SIGKILL/경쟁/원래Raw·Owned 복구를 시험하는 것이다. 적격 실제 backend와 같은 P1 비영GPU/LWS/지원 다중노드→동일P2/P3/고정RC·최종 전수는 남으며 첫 배포판 미완료다. v620 준비/같은 공급·중지/진단·Rancher 이동을 반복하지 않는다.
+
+## v0.829 후속 이력 — allocation 원문 복구 RPC 경계 보정 / 실제 P1 잔여
 
 [최신 상태](../../design/status.md) · [계약](../../design/allocation-recovery-transport-guard.md) · [검증](../../evidence/allocation-recovery-transport-guard-2026-10-29.json). 기존 release 복구 패턴으로 allocation의 각 RPC 전후 원래 S1/prefix/current와 append 서명·보존 envelope를 검사한다. 기존 outbox/lookup-before-retry/ACK·중앙 회계만 재사용한다. 관련7전체파일242수집/실행/통과(신규25)·같은4409 SHA·새/tmp PG 종료·감사49참조·전체 회귀/35DB접근0이다. 초기16제품 재현·TEST2+2실패·예비25는 가산하지 않았다.
 

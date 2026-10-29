@@ -94,6 +94,48 @@ def gate(s, custody):
     )
 
 
+@pytest.mark.parametrize("error_type", [KeyboardInterrupt, SystemExit])
+@pytest.mark.parametrize("borrowed", [False, True])
+def test_original_anchor_copy_is_closed_if_group_capture_is_interrupted(
+    setup, monkeypatch, error_type, borrowed
+):
+    s = setup
+    original = s["original"]
+    snapshot = k.SandboxAnchorSnapshot(
+        original.plan_sha256,
+        original.target_sha256,
+        original.service_invocation,
+        original.anchor,
+        original.cgroup,
+    )
+    opened = []
+    kernel_handle = k.KernelProcessHandle
+
+    def tracked(value):
+        result = kernel_handle(value)
+        opened.append(result)
+        return result
+
+    def interrupted(*_args, **_kwargs):
+        raise error_type("TEST group acquisition interrupted after original anchor copy")
+
+    monkeypatch.setattr(k, "KernelProcessHandle", tracked)
+    monkeypatch.setattr(k, "CgroupHandle", interrupted)
+    descriptor = os.open("/sys/fs/cgroup", os.O_RDONLY | os.O_DIRECTORY | os.O_CLOEXEC)
+    try:
+        with pytest.raises(error_type):
+            k.SandboxDeadlineAnchorCustody(
+                s["reader"], snapshot, **({"group_fd": descriptor} if borrowed else {})
+            )
+        assert len(opened) == 1 and opened[0].closed
+        assert os.fstat(descriptor).st_ino > 0  # Borrowed source is never closed by failure.
+    finally:
+        for held in opened:
+            if not held.closed:
+                held.close()  # TEST teardown also cleans the reproducing baseline.
+        os.close(descriptor)
+
+
 def test_same_original_CPU_kernel_snapshot_roundtrip_gate_restart_without_grant(setup):
     s = setup
     raw = json.dumps(s["original"].record())

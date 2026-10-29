@@ -93,7 +93,13 @@ def setup(target, tmp_path, monkeypatch):
             yield fd  # TEST projection only; real group creation/inode authority is absent.
 
     monkeypatch.setattr(common, "KernelProcessHandle", Held)
-    monkeypatch.setattr(common, "CgroupHandle", lambda path, original: Held(original))
+
+    def held_group(path, original, *, kernel_fd=None):
+        if kernel_fd is not None:
+            assert os.fstat(kernel_fd).st_ino > 0  # TEST projection, not an actual GPU cgroup.
+        return Held(original)
+
+    monkeypatch.setattr(common, "CgroupHandle", held_group)
     monkeypatch.setattr(common.ShimIdentity, "inspect_kernel", identity)
     monkeypatch.setattr(k, "opened", capture_group)
     monkeypatch.setattr(k.CgroupIdentity, "read", lambda fd: state["group"])
@@ -172,6 +178,21 @@ def reopen(s):
 def install(s):
     s["installer"].install("anchor")
     s["installer"].install("timer")
+
+
+def test_first_capture_keeps_original_group_FD_until_custody_owns_duplicate(setup, monkeypatch):
+    s = setup
+    s["installer"].install("anchor")
+
+    def initialize(self, reader, snapshot, *, group_fd):
+        assert os.fstat(group_fd).st_ino > 0  # Still inside ORIGINAL opened context.
+        self.retained_group_fd = group_fd
+
+    monkeypatch.setattr(common._SandboxKernelCustody, "__init__", initialize)
+    held = k.GPUDeadlineAnchorCustody.capture(s["reader"], "01" * 16)
+    assert held.retained_group_fd > 2
+    with pytest.raises(OSError):
+        os.fstat(held.retained_group_fd)  # TEST constructor deliberately skipped duplication.
 
 
 def test_first_original_GPU_capture_transfer_same_journal_then_signed_restart_without_grant(setup):

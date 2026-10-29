@@ -1,5 +1,6 @@
 """First CPU OS capture/journal tests: local PG/ELF, explicit OS/kernel fixtures."""
 
+import os
 from dataclasses import replace
 
 import pytest
@@ -15,6 +16,23 @@ from test_runtime_sandbox_member import sandbox as sandbox
 elf = install.elf
 base = install.base
 setup = install.setup
+
+
+def test_first_capture_keeps_original_group_FD_until_custody_owns_duplicate(setup, monkeypatch):
+    s = setup
+    with install.first.caller(s) as (original, scope):
+        handler, _ = install.create(s, original, scope)
+        handler.install_deadline("anchor")
+
+        def initialize(self, reader, snapshot, *, group_fd):
+            assert os.fstat(group_fd).st_ino > 0  # Still inside ORIGINAL opened context.
+            self.retained_group_fd = group_fd
+
+        monkeypatch.setattr(k._SandboxKernelCustody, "__init__", initialize)
+        held = k.SandboxDeadlineAnchorCustody.capture(s["reader"], "01" * 16)
+        assert held.retained_group_fd > 2
+        with pytest.raises(OSError):
+            os.fstat(held.retained_group_fd)  # Only this TEST constructor skipped duplication.
 
 
 def test_first_capture_signed_before_success_same_handles_transfer_then_restart(h, setup):

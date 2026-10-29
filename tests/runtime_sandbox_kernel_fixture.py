@@ -1,5 +1,6 @@
 """Explicit synthetic CPU kernel adapter for unit fixtures, never an authority."""
 
+import os
 from contextlib import contextmanager
 from dataclasses import replace
 
@@ -56,7 +57,13 @@ def configure_kernel(s, monkeypatch):
             yield fd
 
     monkeypatch.setattr(k, "KernelProcessHandle", Held)
-    monkeypatch.setattr(k, "CgroupHandle", lambda _path, original: Held(original))
+
+    def held_group(_path, original, *, kernel_fd=None):
+        if kernel_fd is not None:
+            assert os.fstat(kernel_fd).st_ino > 0  # TEST projection still held during capture.
+        return Held(original)
+
+    monkeypatch.setattr(k, "CgroupHandle", held_group)
     monkeypatch.setattr(k.ShimIdentity, "inspect_kernel", identity)
     monkeypatch.setattr(k, "opened", capture_group)
     monkeypatch.setattr(k.CgroupIdentity, "read", lambda _fd: state["group"])

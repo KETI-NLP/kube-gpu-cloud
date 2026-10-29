@@ -65,21 +65,36 @@ class CgroupIdentity:
 class CgroupHandle:
     """Held original inode AND fresh exact-path identity; no pathname rebase."""
 
-    def __init__(self, group, original):
+    def __init__(self, group, original, *, kernel_fd=None):
         self.fd = None
         try:
             path_parts(group) if group != "/" else None
             check(type(original) is CgroupIdentity)
             self.group, self.original, self.owner_pid = group, original, os.getpid()
             self.policy = group, original, self.owner_pid
-            with opened("/sys/fs/cgroup" + (group if group != "/" else ""), directory=True) as fd:
-                check(CgroupIdentity.read(fd) == original)
-                self.fd = os.dup(fd)
-                os.set_inheritable(self.fd, False)
+            if kernel_fd is None:
+                with opened(
+                    "/sys/fs/cgroup" + (group if group != "/" else ""), directory=True
+                ) as fd:
+                    check(CgroupIdentity.read(fd) == original)
+                    self.fd = os.dup(fd)
+            else:
+                # Borrow the ORIGINAL held/received kernel object, never replace
+                # it with a fresh path open. Validate before opening ANY path:
+                # a closed descriptor must not alias our own subsequent open.
+                check(type(kernel_fd) is int and kernel_fd > 2)
+                check(CgroupIdentity.read(kernel_fd) == original)
+                self.fd = os.dup(kernel_fd)
+                check(CgroupIdentity.read(self.fd) == original)
+            os.set_inheritable(self.fd, False)  # Own copy only; borrowed OFD unchanged.
             self.inspect()
-        except Exception:
-            self.close()
-            raise SandboxKernelError() from None
+        except BaseException as error:
+            try:
+                self.close()
+            finally:
+                if isinstance(error, Exception):
+                    raise SandboxKernelError() from None
+                raise error
 
     def inspect(self):
         try:
@@ -233,7 +248,7 @@ class _SandboxKernelCustody:
             self.kernel_kind,
         )
 
-    def __init__(self, reader, original):
+    def __init__(self, reader, original, *, group_fd=None):
         self.anchor = self.group = None
         try:
             check(type(reader) is SystemdDeadlineReader)
@@ -247,11 +262,19 @@ class _SandboxKernelCustody:
             self.reader, self.original, self.owner_pid = reader, original, os.getpid()
             self.policy = self._policy()
             self.anchor = KernelProcessHandle(original.anchor)
-            self.group = CgroupHandle(original.anchor.cgroup, original.cgroup)
+            self.group = CgroupHandle(
+                original.anchor.cgroup,
+                original.cgroup,
+                **({} if group_fd is None else {"kernel_fd": group_fd}),
+            )
             self.inspect(reader.plan.target)
-        except Exception:
-            self.close()
-            raise SandboxKernelError() from None
+        except BaseException as error:
+            try:
+                self.close()
+            finally:
+                if isinstance(error, Exception):
+                    raise SandboxKernelError() from None
+                raise error
 
     def inspect(self, target):
         try:
@@ -339,9 +362,9 @@ class SandboxDeadlineKernelCustody(_SandboxKernelCustody):
 
 
 class SandboxDeadlineAnchorCustody(_SandboxKernelCustody):
-    def __init__(self, reader, original):
+    def __init__(self, reader, original, *, group_fd=None):
         check(type(original) is SandboxAnchorSnapshot)
-        super().__init__(reader, original)
+        super().__init__(reader, original, group_fd=group_fd)
 
     @classmethod
     def capture(cls, reader, invocation):
@@ -358,9 +381,9 @@ class SandboxDeadlineAnchorCustody(_SandboxKernelCustody):
             check(anchor.cgroup == native["cgroup"] and anchor.boot_id == native["boot_id"])
             with opened("/sys/fs/cgroup" + anchor.cgroup, directory=True) as fd:
                 group = CgroupIdentity.read(fd)
-            original = SandboxAnchorSnapshot(
-                reader.plan.sha256, reader.plan.target.sha256, invocation, anchor, group
-            )
-            return cls(reader, original)
+                original = SandboxAnchorSnapshot(
+                    reader.plan.sha256, reader.plan.target.sha256, invocation, anchor, group
+                )
+                return cls(reader, original, group_fd=fd)
         except Exception:
             raise SandboxKernelError() from None

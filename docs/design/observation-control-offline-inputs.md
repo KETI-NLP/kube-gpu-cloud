@@ -1,5 +1,11 @@
 # 관측 제어 최신909의 offline 설치 입력
 
+## 최신 개발909/285a7bde — deadline cgroup FD 보존 / 미공급
+
+[계약](native-deadline-cgroup-fd-custody.md) · [검증](../evidence/native-deadline-cgroup-fd-custody-2026-10-29.json). 개발616695aa에서 `runtime_sandbox_kernel.py`, `runtime_gpu_deadline_kernel.py` 두 모듈이 바뀌었다. payload는 `285a7bdea41b299a468662c035afed9f871beebf981b29d1e0128c48077fc0f6`다. 같은4412 SHA의 관련8전체파일 고유242통과(신규21): 첫238통과/Go 준비오류4→기존 locked 캐시를 지정한 같은소스4재실행4통과다. 실제 이벤트246·오류4 보존·감사94참조·새/tmp PG 종료·보존자료 유지다.
+
+TEST Go oracle은 오프라인 빌드했지만 배포용 native6/wheel/캡슐/host·중앙 공급은0이다. 이번 실제 GET8/200·중앙 API image317 확인도 새 코드 설치 수용이 아니다. 다음은 native anchor/cgroup FD의 원래 S1/member/peer 대조·독립 부모 보존을 grant 전에 연결하는 구현/소실 시험이다. 새 변경들을 후보 공급에 함께 포함하며 완료 b0b5 재설치 반복으로 대체하지 않는다. 실제 GPU/end/fence·같은 P1/비영 정산/다중노드→동일P2/P3/고정RC·최종 전수는 남는다.
+
 ## 최신 개발909/616695aa — allocation 복구 보정 / 아래 공급본 미포함
 
 [계약](allocation-recovery-transport-guard.md) · [검증](../evidence/allocation-recovery-transport-guard-2026-10-29.json). 아래 b0b5에서 `gpu_platform_agent/runtime_allocation_recovery.py` 한 모듈만 변경했다. 개발 payload는 `616695aa60600bb4b402a290c294d75de2c1c43a5c86eefdf5fa7ffe14ab0f85`다. 관련7전체파일242수집/실행/통과(신규25)·같은4409 SHA·새/tmp PG 종료·감사49참조·SQL64/lock/원본11/동결45 유지다. 이번 wheel/캡슐 재빌드·실제 host/중앙 공급·재조회/변경·35DB접근·전수0이며 아래 설치/CPU 증거는 새 guard 설치 증거가 아니다.

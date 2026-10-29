@@ -1,5 +1,11 @@
 # P1-O3/R2-A — 실제 기동 대상의 전체 소스 cohort 정합
 
+## 최신 개발909/285a7bde — 원래 cgroup FD 보존 / 실제 API GET만 재확인
+
+[구현·소유 경계](native-deadline-cgroup-fd-custody.md) · [검증](../evidence/native-deadline-cgroup-fd-custody-2026-10-29.json). 개발616695aa에서 CPU/GPU deadline kernel2모듈을 변경했다. 관련8전체파일 고유242통과(21신규), 첫238통과/Go 캐시 준비오류4와 같은소스 재실행4통과를 구분한다. 실제 수집/JUnit246·준비오류4 보존·새/tmp PG 종료·감사94참조다. native 부모 FD publication/실제 GPU 권위 수용은 아니다.
+
+코드 전 UTC01:20:03에 원래 TLS/주체로 제품 GET8/200·명시K8s16/exit0·중앙API image317 및 Spark node UID/boot/Ready를 확인했다. 원래 Unknown rev6/held180/quota6개2/2·ApiAbsent/Ineligible는 그대로다. 모든 node/driver/library/Secret/설치 bytes를 다시 검증한 것은 아니며 아래 b0b5 prefix/parent 기록은 이전 실제 이력이다. 새 공급/실제 mutation/host/GPU/source/Unknown/Credit 변경/직접DB·35DB접근/전수0이다. 다음은 원래 native anchor/cgroup FD의 S1/member/peer 대조·grant 전 부모 보존→적격 실제 backend/같은 P1 정산→동일P2/P3/RC다. 첫 배포판 미완료다.
+
 ## 최신 개발 보정 — allocation 복구909/616695aa / 실제 적용 전
 
 [계약](allocation-recovery-transport-guard.md) · [검증](../evidence/allocation-recovery-transport-guard-2026-10-29.json). 아래 실제 ARM b0b5에서 allocation raw recovery1모듈만 바뀌었다. RPC 전후 원래 S1/prefix/source current·append 서명/보존 envelope를 검사하며 기존 outbox/ACK/중앙 경로는 유지한다. 관련7전체파일242수집/실행/통과(신규25)·같은4409 SHA·새/tmp PG 종료·감사49참조다. 새 공급/실제 재조회·변경/35DB접근/전체 회귀0이므로 아래 node/parent/Secret/inode 정보는 직전 실제 이력이지 이번 현재성 확인이 아니다.

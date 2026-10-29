@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — allocation committed raw 전송 보정 / 전체 복구·실제 P1 잔여
+## v0.829 후속 현재 — 원래 deadline cgroup FD 확보 / native 부모 전달이 다음
+
+[계약·필요 FD 구분](../../design/native-deadline-cgroup-fd-custody.md) · [검증](../../evidence/native-deadline-cgroup-fd-custody-2026-10-29.json). CPU/GPU 최초 캡처가 연 cgroup FD를 그대로 보유자에 전달·복제하고 중단에는 자기 사본을 정리한다. 기존 signed snapshot/anchor→timer/current·중앙 경로는 유지한다. 관련8전체파일 고유242통과(신규21)·같은4412 SHA다. 첫242는238통과/Go 캐시 준비오류4, 제품·TEST 소스 변경 없이 기존 locked cache로 정확4개 재실행4통과다. 실제 수집/JUnit 이벤트246·준비오류4 보존·중복 pass0·새/tmp PG 종료·감사94참조·전체 회귀/35DB접근0이다.
+
+실제 GET8 모두200/명시K8s16 exit0에도 원래 Unknown rev6/held180·quota6개2/2·기지UID ApiAbsent/Ineligible는 유지된다. 개발909/285a7bde는 agent2모듈 변경·미공급이고 실제 ARM b0b5/중앙317을 새 수용으로 올리지 않는다. 실제 mutation/host/GPU/source/Unknown/Credit 변경0·보존자료 유지다.
+
+**다음 개발·시험:** native anchor pidfd+cgroup FD의 원래 S1/member/bootstrap·scope/known peer/SELF 전환 대조→독립 manager의 ACK 전 보존을 grant 전에 연결→ACK 유실/경쟁/전체 자식 SIGKILL·원래 Raw/Owned 복구다. 이번 FD primitive/TEST SCM을 실제 제품 publication/전체 guardian으로 표시하지 않는다. 적격 실제 allocation/end/fence·같은 실행 P1 source/S1/Raw/archive/headACK/current·기존 비영GPU/LWS/지원 다중노드→동일P2/P3/고정RC·최종 전수는 필수 잔여다. v620·같은 공급/중지/진단·Rancher 이동 반복 없이 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — allocation committed raw 전송 보정 / 전체 복구·실제 P1 잔여
 
 [계약](../../design/allocation-recovery-transport-guard.md) · [검증](../../evidence/allocation-recovery-transport-guard-2026-10-29.json). 기존 release 패턴으로 allocation 복구의 각 고정 RPC 전후 원래 S1/prefix/source current를 검사한다. 서명·원래 projection·보존 envelope 대조 뒤 기존 outbox/lookup-before-retry/ACK를 재사용한다. 관련7전체파일242수집/실행/통과(신규25)·실패/오류/skip0·같은4409 SHA·새/tmp PG 종료·감사49참조다. 로컬 제품 API·자기 CPU SIGKILL/CLI·32flush·변조/재시작을 검증했으며 실제 native IO/host loss/GPU·정산 증거가 아니다. 초기16제품 재현/TEST2+2실패·예비25 가산0·전체 회귀/35DB접근0이다.
 
