@@ -1,6 +1,14 @@
 # P1-O3/R2-A — 실제 기동 대상의 전체 소스 cohort 정합
 
-## v0.829 후속 현재 — 정산 완료 orphan 메타데이터 회수 / 관련339 통과
+## v0.829 후속 현재 — 복구915/8863 offline 공급 / 설치339·Go117 통과
+
+[고정 공급물·시험·실패 이력](settled-recovery-offline-cohort.md) · [검증](../evidence/settled-recovery-offline-cohort-2026-10-30.json). 최신 `7eee0867`의915파일을 wheel7/native6·양 아키텍처 V6·별도 설치자3모듈로 고정했다. 이전914 대비 agent wheel/runtime.toml 2artifact만 달라지고 native6 ELF는 실제 재빌드 뒤 모두 이전 bytes와 같았다. 공개 전달8파일은 backup에 보존했다. 실제 host 설치·Root/GPU/정산 수용은 아니다.
+
+설치된 제품의 관련12전체파일 **고유339수집/339실행/339통과**·실패/오류/skip0·경고15·제품 src bridge0·새PG 종료다. TEST 공유 라이브러리3개 누락의42오류를 보존하고 중앙7전체파일181개를 재시험했으며 중복139를 제외했다. 같은4479 소스·단일 TEST 도구 cohort 아님·Go최상위117통과·byte staging16사례·감사197참조다. 이번 전체 수집/실행0·이전32,240은 collect-only·제품/script/TEST 변경0·SQL64/lock/원본11/동결45 유지·보존35DB접근0이다.
+
+현재 정적 인증/TLS·기존 두 노드 UID/boot/Ready/helper metadata·RBAC는 재확인했다. privileged host 조회는 이전 자동 검토 거절로 미실행·구체 읽기 범위 응답 대기·재시도/우회0이며 더 높은 kubeconfig 요청이 아니다. **다음 필수:** 그 범위 해결 뒤 동일915의 실제 Root/IO·컨테이너/host 복구와 선언한 같은 실제 실행의 적격 P1/비영 GPU·LWS/지원 다중노드 정산 → 동일P2/P3/RC·최종 전체 회귀다. 과거 Unknown 전체 해제를 새 완료 조건으로 삼지 않고 원래 권위 없는 claim은 보존한다. 완료 공급/metadata/관리 이동을 반복하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 정산 완료 orphan 메타데이터 회수 / 관련339 통과
 
 [계약·실패·증거 수준](settled-orphan-metadata-retirement.md) · [검증](../evidence/settled-orphan-metadata-retirement-2026-10-29.json). 기존 원래 claim intent/result가 모두 완료된 경우에만 같은 Owned lease/current/CAS·fresh 중앙 정산 읽기·단회 close/내구 ACK를 재사용한다. 새 claim/회계기·Unknown/Credit/slot 해제는 없다. schema 관측 숫자 변화의 불필요한 거절도 재현·보정했다.
 

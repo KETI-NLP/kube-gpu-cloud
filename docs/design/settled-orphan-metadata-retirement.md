@@ -32,6 +32,10 @@
 
 감사180참조는 backup의 [비공개 감사](../../.local/regression-evidence/settled-orphan.kFqVc2zr/audit-result.json)에 보존하며 SHA는 `7fa5fe098804f8c8941569d5e42d3cae7fa1edea12630fab973f86c0684f00e7`다. 이번 루트 여유 약1.5TB·backup 약547GB·추가 삭제/이동0·보존35DB 접근0이다. 삭제된 옛 `/tmp` 원문/자격을 복구했다고 표시하지 않는다. 실제 cluster/host/Secret/DB/PVC/GPU/Unknown/Credit/slot 조회·변경0이며, 이전 privileged host 사전 조회의 자동 검토 거절을 재시도하거나 SSH/다른 Pod로 우회하지 않았다.
 
+## 후속 공급·설치 검증
+
+[915/8863 offline 공급](settled-recovery-offline-cohort.md)에서 같은 구현을 새 wheel/양 V6로 고정하고, 실제 설치된 관련12파일의 고유339개를 수용했다. TEST 공유 라이브러리 누락42오류·중앙181개 재시험·중복139 제외를 보존했다. 위 미공급 설명은 구현 당시 이력이다. 실제 Root/host/GPU·P1/P2/P3 수용은 아직 아니다.
+
 ## 다음 필수 개발·시험
 
 완료된 metadata 회수를 반복하거나 선택 기능을 늘리지 않는다. 진행 중/불확실 원래 claim 복구는 기존 CAS·적격 allocation/end/fence와 현재 권한으로만 처리해야 하며 이번에 수용하지 않았다. 실제 Root CLI/진행 중 IO·컨테이너/host 복구와 필요한 동일 cohort 공급/검증을 마친다. 이어 같은 실행 P1 source/S1/Raw/archive/headACK/current·기존 비영 GPU/LWS/지원 다중노드 정산 → 동일 설치 P2 offline/TLS/분리 DB 역할/API·CLI·worker 사용자 여정 → P3 고정 장애·backup/recovery·운영 runbook/RC·최종 전체 회귀다. 실제 host 조회의 미해결 검토 범위는 이 로컬 시험으로 대체하지 않는다. 첫 배포판은 미완료다.

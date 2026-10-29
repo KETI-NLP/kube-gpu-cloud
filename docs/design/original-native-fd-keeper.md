@@ -1,5 +1,7 @@
 # 전체 부모 프로세스 소실과 원래 native FD의 독립 보관
 
+최신 후속: [정산 완료 사본 정리](settled-orphan-metadata-retirement.md)와 [915/8863 offline 공급·설치 검증](settled-recovery-offline-cohort.md)을 완료했다. 기존 completed intent/result와 fresh 중앙 읽기를 재사용하며, 설치된 관련12파일의 고유339개를 수용했다. 진행 중/불확실 claim의 새 권위나 실제 Root/host/GPU 수용은 아니다. 다음 문단과 본문은 이전 증분 이력이며 완료한 보관/metadata 회수를 반복하지 않는다.
+
 현재 후속: [미할당 orphan 사본 회수·보관자 마무리](unissued-orphan-metadata-retirement.md)·[검증](../evidence/unissued-orphan-metadata-retirement-2026-10-29.json)에서 기존 현재 Owned/S1 CAS·양성 원래 kernel end와 내구 metadata를 연결했다. 기본 보존과 옛 live helper의 교체/FD 채택 거절은 유지한다. 할당 사본·실제 Root/host/GPU 수용은 여전히 남는다. 아래 수치/미완료 표현은 이 문서 기준 증분의 이력이다.
 
 기준 `8c9fbc31f7d3a228f1650eb465c8e96bedff75ad` / v0.829 후속 / schema064. [검증](../evidence/original-native-fd-keeper-2026-10-29.json). 이번 증분은 **프로세스 소실에 대한 원래 FD 보관과 읽기 전용 조회**를 구현했다. 독립적인 권한 있는 orphan 정리·전체 컨테이너/호스트 복구·GPU 반환/정산 수용을 완성한 것은 아니다.

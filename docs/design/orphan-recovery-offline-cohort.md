@@ -51,6 +51,8 @@ native6은 모두 실제 새 빌드다. 같은 compiler/native 소스·변환 �
 
 [정산 완료 원래 사본 정리](settled-orphan-metadata-retirement.md)에서 기존 agent4+신규1을 보정했다. payload915/8863a200은 관련339개 로컬 회귀를 통과했지만 아직 미공급이다. 이 문서의914/87d4 capsule/설치93·Go117·실제 환경 조회는 이전 cohort의 증거이며 새915의 설치/Root/GPU 수용으로 합산하지 않는다.
 
+2026-10-30 후속 [915의 실제 offline 공급·설치 코드 검증](settled-recovery-offline-cohort.md)에서 새 양 V6·설치된 제품의 고유339통과·Go117·byte staging16사례를 완료했다. 앞의 미공급 설명은 그 이전 증분 이력이다. 실제 Root/GPU/정산 수용으로 확대하지 않는다.
+
 ## 다음 필수 개발·시험
 
 같은914 cohort로 현재 권한/UID/boot·추가 helper1/자기 capability 하향·정확한 새 prefix 영향을 대조한 실제 Root CLI/진행 중 IO·컨테이너/host 복구를 수용한다. 이미 할당된 원래 사본은 기존 claim/CAS와 적격 allocation/end/fence 경로가 필요하다. 미할당 회수·CPU 종료·Pod 부재·NRI ACK로 Unknown을 해제하지 않는다.
