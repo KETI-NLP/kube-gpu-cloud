@@ -1,0 +1,86 @@
+{
+  "schema": "gpu-platform.archive-keeper-reference-review.v1",
+  "date": "2026-10-30",
+  "base_commit": "07eac22eaa89614cde4c35343441fd523cb7189c",
+  "development": "v0.829-followup",
+  "database_schema": 64,
+  "product_files": 915,
+  "product_sha256": "8863a200aedca8a7afa67022b4a1bb68ac004d96741045ef4b1575c9e138ecf8",
+  "product_script_changes": 0,
+  "test_changes": {
+    "file": "tests/test_nri_s1_archive_surface.py",
+    "exact_reviewed_reference_added": "runtime_native_fd_keeper.py:import:subprocess",
+    "other_AST_unchanged": true,
+    "old_assertions_preserved": true,
+    "other_source_hashes_unchanged_before_docs": 4484
+  },
+  "stopped_development_tail": {
+    "root": "/home/san/backup/gpu_platform/development-regression-console-tail.wieCkvcR",
+    "source_files": 4485,
+    "source_unchanged": true,
+    "planned_cases": 16492,
+    "terminal_batches": 219,
+    "selected_collected": 8284,
+    "accepted_exit0_cases_history_only": 8028,
+    "nonzero_partial_passes_excluded": 126,
+    "nonzero_batches": 4,
+    "original_call_failures": 1,
+    "failure": "tests/test_nri_s1_archive_surface.py::test_current_first_party_archive_reference_inventory_is_reviewed",
+    "remaining_development_ids": 8464,
+    "all_original_runners_terminal": true,
+    "new_tmp_postmaster_pidfiles": 0,
+    "exact_new_tmp_PostgreSQL_processes": 0,
+    "audit_refs_reverified": 3821,
+    "audit_sha256": "287423dce15d9ca776353508c67558bcaa82b5ce9a75abfdf0b1acc22d1f50b0",
+    "public_TEST_ELF_recoverably_archived": {"files": 41, "bytes": 723763298},
+    "generated_Go_cache_recoverably_archived": {"files": 14470, "bytes": 1142258415},
+    "Raw_DB_keys_canonical_native_moved": false
+  },
+  "related_whole_files": [
+    "tests/test_nri_s1_archive_surface.py",
+    "tests/test_runtime_kubelet_manager.py",
+    "tests/test_runtime_native_fd_keeper.py",
+    "tests/test_runtime_observation_handoff.py",
+    "tests/test_runtime_observation_lifetime.py"
+  ],
+  "related": {
+    "collected": 126, "executed": 126, "passed": 126,
+    "failed": 0, "errors": 0, "skipped": 0, "warnings": 6,
+    "JUnit_seconds": 198.638,
+    "source_files": 4485,
+    "source_before_after_equal": true,
+    "new_tmp_PostgreSQL_pidfiles": 0,
+    "exact_new_tmp_PostgreSQL_processes": 0,
+    "retained_fixture_bytes": 34844672,
+    "Root_GPU_positive_projections": "TEST",
+    "actual_cluster_GPU": false
+  },
+  "full_collection": {
+    "collected": 32240, "executed": 0,
+    "ordered_ids_equal_previous": true,
+    "source_equal_related": true,
+    "full_execution_accepted": false
+  },
+  "fresh_source_probe": {
+    "source_files_hashed": 486,
+    "inactive_direct_references": 11,
+    "active_direct_references": 0,
+    "active_keeper_rejected": true,
+    "dynamic_native_reachability": "unproven",
+    "archive_CVE_acceptance": false,
+    "install_authorized": false,
+    "diagnostic_cases_not_added": 2
+  },
+  "audit": {
+    "root": "/home/san/backup/gpu_platform/platform/.local/regression-evidence/archive-keeper-review.HpFu4xyh",
+    "refs": 30,
+    "sha256": "61b6d6edafacca6ad444d458d4474bc5efb0f944a673322ecaaaf2c4e0885ee2"
+  },
+  "preserved35DB_access": false,
+  "SQL_lock_original11_frozen_changes": 0,
+  "cluster_GPU_Secret_PVC_Unknown_Credit_slot_changes": 0,
+  "previous_privileged_host_query_retried_or_bypassed": false,
+  "whole_project_execution_accepted": false,
+  "actual_P1_P2_P3_RC_accepted": false,
+  "first_release_complete": false
+}
