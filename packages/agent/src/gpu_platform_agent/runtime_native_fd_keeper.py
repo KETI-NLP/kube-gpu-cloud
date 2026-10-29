@@ -1,8 +1,9 @@
 """Pre-ACK original FD mirror in a separate process, never a GPU authority.
 
 The original custodian validates S1/native state BEFORE sending the pair here.
-Only that original private control channel can retire it. After owner loss a
-fixed private socket offers read-only metadata, NOT replacement FDs/ownership,
+The original private control channel can retire it. After owner loss the fixed
+private socket also accepts explicit unissued-only metadata disposal from the
+existing current Root Owned cleanup, NOT replacement FDs/ownership,
 native operations, physical-return facts or accounting. Host loss is not solved.
 """
 
@@ -429,8 +430,9 @@ def inspect_receipt(path):
 
 
 def serve(control_fd):
-    """Fixed private control plus read-only listener; no native/DB/source calls."""
+    """Original control/metadata listener; no native effects or source calls."""
     from gpu_platform_agent.runtime_native_fd_custody import RetainedNativeHandles
+    from gpu_platform_agent.runtime_orphan_retirement import Retirement
     from gpu_platform_agent.runtime_sandbox_kernel import CgroupIdentity
 
     with ExitStack() as stack:
@@ -475,6 +477,7 @@ def serve(control_fd):
                 check(read_at(fd, leaf + ".json") == (receipt_raw, receipt_pin))
 
         held = record = None
+        retirement = Retirement()
         retired = False
         control_live = True
         # A TERM is not permission to discard original native custody. This
@@ -562,6 +565,28 @@ def serve(control_fd):
                             client.settimeout(1)
                             check(peer(client)[1:] == (os.getuid(), os.getgid()))
                             with receive(client, LIMIT) as (request, fds):
+                                if request.get("operation") == "retire-unissued-orphan":
+                                    check(not fds and held is not None and record is not None)
+                                    with opened(directory, directory=True) as directory_fd:
+                                        value = retirement.retire(
+                                            request,
+                                            receipt=receipt,
+                                            record=decode_json(record, "native keeper record"),  # type: ignore[arg-type]
+                                            held=held,
+                                            owner_handle=owner_handle,
+                                            current=store_current,
+                                            directory_fd=directory_fd,
+                                            leaf=leaf,
+                                        )
+                                    retired = True
+                                    # Durable derived metadata precedes ACK and helper exit.
+                                    # It never becomes native/S1/physical authority.
+                                    send(
+                                        client,
+                                        _answer(request, accepted=True, retirement=value),
+                                        LIMIT,
+                                    )
+                                    return
                                 shape(request, "profile nonce operation")
                                 check(
                                     request["profile"] == PROFILE
@@ -569,15 +594,16 @@ def serve(control_fd):
                                     and not fds
                                 )
                                 store_current()
-                                if held is not None and not retired:
+                                disposed = retired or (held is not None and held.closed)
+                                if held is not None and not disposed:
                                     held.pins()
                                 result = dict(
                                     accepted=True,
                                     retained=held is not None,
-                                    retired=retired,
+                                    retired=disposed,
                                     original_owner_exited=_ready(owner_handle.fd),
                                     original_anchor_exited=None
-                                    if held is None or retired
+                                    if held is None or disposed
                                     else _ready(held.anchor.fd),
                                     record=None
                                     if record is None
@@ -586,9 +612,13 @@ def serve(control_fd):
                                 store_current()
                                 send(client, _answer(request, **result), LIMIT)
                         except Exception:
-                            pass  # Read-only caller failure neither mutates nor disposes custody.
+                            # If close succeeded but publication failed, retain cached
+                            # result and accept ONLY an explicit metadata retry. A lost
+                            # ACK after durable publication may exit normally.
+                            if retired:
+                                return
         finally:
-            if held is not None and not retired:
+            if held is not None and not held.closed:
                 # Even unexpected local supervisor errors cannot unwind originals.
                 # Whole helper/host SIGKILL remains outside this fault domain.
                 while True:

@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — 공식 orphan Owned 정리·새 SELF / 관련407 통과
+# v0.829 후속 현재 — 미할당 orphan 사본 회수·보관자 마무리 / 관련485 통과
+
+[계약·복구 경계](unissued-orphan-metadata-retirement.md) · [검증](../evidence/unissued-orphan-metadata-retirement-2026-10-29.json). 기존 전체 Owned 정리/현재 권한·원래 S1/native CAS에 미할당 사본 회수를 연결했다. 양성 원래 kernel end·미할당 이력 뒤 단회 close·내구 metadata·ACK/명시 재요청·원래 helper 마무리를 처리하며 cgroup unlink의 정상 stat 변경이 close를 막던 결함도 보정했다. 할당/Unknown·회계는 그대로 보존한다.
+
+관련17파일 **고유485수집/485실행/485통과(신규50)**·491검증 실행/통과·reader6중복 제외·수용 실패/오류/skip0·반복 포함 경고21·JUnit 합3029.342초·새/tmp PG pidfile0·감사177참조다. 각4471/4473 SHA 전후 동일·내구 경로49전체·추가 reader7 재시험·타입 주석 AST 동일이며 단일 전체 소스 cohort는 아니다. 진단90 가산0·**전체32,200수집은 collect-only/전체 실행0**이다. 실제 자기 CPU/SCM/owner SIGKILL/별도 metadata reader와 TEST Root/native/cgroup Empty를 구분한다. 실제 user cgroup unlink/close/unit 회수는 UID1000 소유권만 TEST 투영한 별도 시험이다.
+
+개발 **914/87d4182c**·agent 기존4+신규1·script0·미공급·이번 cluster/GPU/Secret/DB/PVC/Unknown/Credit 변경0·보존35DB접근/자료 삭제·이동0·SQL64/lock/원본11/동결45 유지다. **다음 개발·시험:** 실제 Root CLI/진행 중 IO·컨테이너/host 복구와 기존 claim/CAS 기반 할당 사본 회수·적격 allocation/end/fence → 같은P1 비영GPU/LWS/지원 다중노드 → 동일P2/P3/RC·최종 전체 회귀다. 완료한 미할당 회수/앱 정리/SELF·같은 설치·관리 이동을 반복하지 않으며 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 공식 orphan Owned 정리·새 SELF / 관련407 통과
 
 [계약·복구 절차](orphan-owned-control.md) · [검증](../evidence/orphan-owned-control-2026-10-29.json). 기존 공식 `--cleanup-owned`에 원래 keeper/S1 결속과 명시적 `current-self`를 연결했다. 옛 PID 선언을 고쳐 쓰지 않고 현재 정리자의 실제 SELF·기존 Root/Owned/current·writer lock·전체 inventory CAS/단계 journal을 사용한다. 보관자에는 권한을 주지 않으며 pair는 정리 뒤에도 유지한다. 새 source/권위/회계기는 없다.
 

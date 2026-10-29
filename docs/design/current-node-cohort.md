@@ -1,6 +1,15 @@
 # P1-O3/R2-A — 실제 기동 대상의 전체 소스 cohort 정합
 
-## 최신 개발913/80090906 — 공식 orphan Owned 정리 / 실제 cohort 미전환
+## v0.829 후속 현재 — 미할당 orphan 사본 회수 / 관련485 통과
+
+[계약·복구·실패 경계](unissued-orphan-metadata-retirement.md) · [검증](../evidence/unissued-orphan-metadata-retirement-2026-10-29.json). 기존 전체 Owned 정리·현재 권한·S1/native CAS에 미할당 원래 사본의 명시 회수를 연결했다. 원래 owner/anchor pidfd·cgroup end와 서명 이력을 확인하고, 내구 metadata/ACK 유실·fsync 실패 뒤 같은 보관자 마무리를 처리한다. 정상 cgroup unlink가 사본 close를 막던 pin 결함도 보정했다. 할당 시도/Unknown은 보존하고 물리 반환·fence·정산 권한을 만들지 않는다.
+
+관련17파일 **고유485수집/485실행/485통과(신규50)**·491검증 실행/6중복 제외·각4471/4473전후 동일·내구 경로49전체·추가 reader7 재시험·keeper 타입 주석 AST 동일·단일 전체 소스 cohort 아님·새/tmp PG pidfile0·감사177참조다. **전체32,200는 수집만/전체 실행0**·개발914/87d4182c 미공급·실제Root/GPU/클러스터 수용0·보존35DB접근0이다. 자기 user cgroup의 실제 unlink/close와 TEST Root 소유권을 구분하며 보존 자료/SQL64/lock/원본11/동결45를 유지했다.
+
+**다음 필수 개발·시험:** 실제 Root CLI/진행 중 IO·컨테이너/host 복구와 기존 claim/CAS에 연결한 할당 사본 회수·적격 실제 allocation/end/fence → 같은P1 비영GPU/LWS/지원 다중노드 정산 → 동일P2/P3/고정RC·최종 전체 회귀다. 완료한 미할당 회수/앱 정리/SELF·설치·Rancher 이동이나 선택 기능을 반복하지 않으며 첫 배포판 미완료다.
+
+
+## 이전 개발913/80090906 — 공식 orphan Owned 정리 / 실제 cohort 미전환
 
 [계약](orphan-owned-control.md) · [검증](../evidence/orphan-owned-control-2026-10-29.json). agent 기존1+신규1에서 원래 keeper/S1 결속·명시적 새 SELF를 기존 정리/현재 권한/CAS에 연결했다. package913/**80090906d33f5322d7c734e4608750a64daad0d74cb6b26fbd0c921af55b582d** 미공급·관련14전체파일 고유407통과(신규25)·감사129참조·전체32,150수집/전체 실행0이다. TEST helper2줄 보정 전후 제품/나머지4465가 같음을 대조했고 영향237은 전부 재시험했다.
 

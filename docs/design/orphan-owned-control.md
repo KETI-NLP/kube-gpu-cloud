@@ -1,5 +1,7 @@
 # 부모 소실 후 공식 Owned 정리와 새 운영자 SELF
 
+후속: [미할당 사본의 명시 회수·내구 저장/보관자 마무리](unissued-orphan-metadata-retirement.md)·[검증](../evidence/unissued-orphan-metadata-retirement-2026-10-29.json). 아래는 기본 사본 보존 경로와 이전 단계 기록이다. 기본 동작은 유지하고 명시 `retire_metadata: true`만 후속 조건을 추가한다. 실제 Root/GPU 수용은 아니다.
+
 기준 `b4c63d9f8f051e8fb7f80157b99db5c70e2cd1ab` / v0.829 후속 / schema064. [검증](../evidence/orphan-owned-control-2026-10-29.json). 기존 공식 정리 명령을 원래 keeper와 결속하고, 옛 PID 선언을 고쳐 쓰지 않는 명시적 새 `current-self`를 연결했다. 이는 로컬 구현·시험이며 실제 Root/GPU/host 복구 수용은 아니다.
 
 ## 원래 보관과 새 정리자의 분리

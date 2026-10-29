@@ -67,6 +67,20 @@ def read_prefix(ref, execution):
     replay the existing signed contract. Caller validates ref in original S1
     BEFORE this function may open its path. Not a recovery owner or end proof.
     """
+    check(execution is not None)  # Retirement-only mode must not weaken the Raw reader.
+    return _read_prefix(ref, execution)
+
+
+def read_retirement_prefix(ref):
+    """Same original signed prefix, ONLY for disposing unissued metadata copies.
+
+    Not a Raw/source reader or execution admission: the caller must already
+    bind this reference to original S1 and hold current whole-graph Owned leases.
+    """
+    return _read_prefix(ref, None)
+
+
+def _read_prefix(ref, execution):
     body = bootstrap.receipt(ref["directory"], ref["bootstrap_sha256"])
     check(body["directory_pin"] == ref["directory_pin"])
     check(body["public_key"] == ref["public_key"])
@@ -77,13 +91,14 @@ def read_prefix(ref, execution):
     target = RuntimeTarget(**fields)
     check(target.record() == body["target"] and target.sha256 == body["target_sha256"])
     check(target.allocation_binding_profile == INTENT)
-    check(target.binding.model_dump(mode="json") == execution["binding"])
-    check(target.start_before == datetime.fromisoformat(execution["start_before"]))
-    check(
-        target.matches_allocation(
-            execution["allocation_plan"] | {"container_id": target.container_id}
+    if execution is not None:
+        check(target.binding.model_dump(mode="json") == execution["binding"])
+        check(target.start_before == datetime.fromisoformat(execution["start_before"]))
+        check(
+            target.matches_allocation(
+                execution["allocation_plan"] | {"container_id": target.container_id}
+            )
         )
-    )
     scope = binding(target, body["custody_sha256"])
     check(scope == ref["binding"])
     with opened(ref["directory"], directory=True) as directory:
@@ -162,8 +177,9 @@ class RetainedNativeHandles:
                 CgroupHandle(anchor.cgroup, group, kernel_fd=fds[1])
             )
             self.pin = self.anchor, self.group, anchor, group, self.pid, self.stack
-            self.fd_pins = tuple(
-                (h.fd, file_identity(os.fstat(h.fd))) for h in (self.anchor, self.group)
+            self.fd_pins = (
+                (self.anchor.fd, file_identity(os.fstat(self.anchor.fd))),
+                (self.group.fd, CgroupIdentity.read(self.group.fd)),
             )
             self.live()
         except BaseException:
@@ -184,7 +200,10 @@ class RetainedNativeHandles:
             )
         )
         check(
-            tuple((h.fd, file_identity(os.fstat(h.fd))) for h in (self.anchor, self.group))
+            (
+                (self.anchor.fd, file_identity(os.fstat(self.anchor.fd))),
+                (self.group.fd, CgroupIdentity.read(self.group.fd)),
+            )
             == self.fd_pins
         )
         with open("/proc/sys/kernel/random/boot_id", encoding="ascii") as stream:

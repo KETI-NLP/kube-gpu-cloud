@@ -503,6 +503,9 @@ def execute(command, path, *, original_native=None):
         )
         if orphan is not None:
             orphan.bind_original(journal, inventory)
+            # Explicit retirement requires the complete ORIGINAL joint graph.
+            # Default CPU/GPU-only cleanup remains unchanged and keeps its pair.
+            check(not orphan.retire_metadata or (inventory is not None and cpu is not None))
             custody.bind_orphan(orphan)
         custody.current()
         summary = dict(
@@ -759,6 +762,9 @@ def execute(command, path, *, original_native=None):
                 )
                 summary["original_app_cleanup_recorded"] = result["original_app_cleanup_recorded"]
                 summary["cleanup"] = result
+                if orphan is not None and orphan.retire_metadata:
+                    summary["orphan_metadata_retirement"] = orphan.retire(owner)
+                    summary["orphan_keeper"] = orphan.summary()
             custody.current()
         check(journal.host_read() == snapshot)
         return summary
