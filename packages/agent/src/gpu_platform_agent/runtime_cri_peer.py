@@ -225,9 +225,13 @@ class ProcessHandle:
             s = os.fstat(fd)
             self.fd_identity = (s.st_dev, s.st_ino, s.st_mode)
             self.inspect()
-        except Exception:
-            self.close()
-            raise CRIPeerError() from None
+        except BaseException as error:
+            try:
+                self.close()
+            finally:
+                if isinstance(error, Exception):
+                    raise CRIPeerError() from None
+                raise error
 
     def inspect(self):
         try:

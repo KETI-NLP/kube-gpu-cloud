@@ -1,6 +1,12 @@
-# 관측 제어 최신909의 offline 설치 입력
+# 관측 제어 offline 설치 입력과 최신 개발910의 공급 경계
 
-## 최신 개발909/285a7bde — deadline cgroup FD 보존 / 미공급
+## 최신 개발910/1f7b7bcf — native 부모 FD publication / 미공급
+
+[계약](native-parent-fd-publication.md) · [검증](../evidence/native-parent-fd-publication-2026-10-29.json). 새 `runtime_native_fd_custody.py`와 기존 agent6모듈을 변경했다. package payload는 **910파일 / 1f7b7bcf6bd60fa08b2d63f9a3039a0fb27989839d4fca8e0604dfa010f9579a**다. 기존 private wire의 native metadata retain/retire·S1/bootstrap/current·원래 FD 보존을 공식 경로에 연결하며 새 authority/source/SQL/회계기는 없다. 관련14전체파일468수집/실행/통과(신규40)·같은4418 SHA·새/tmp PG 종료·감사76참조·전체 회귀0이다.
+
+새 배포 wheel/캡슐·host/중앙 공급0이다. 실제 ARM b0b5/중앙317은 이전 수용이고 이번 재조회/변경0이다. 다음은 Owned 정리·원래 source/raw 복구와 미발행/실패 정리를 안정화한 뒤 필요한 후보 공급에 함께 반영하는 것이다. 매 helper 변경마다 같은 포장/설치를 반복하지 않는다. 적격 실제 GPU/end/fence·같은 실행 P1 비영 정산/지원 다중노드→동일P2/P3·고정RC/최종 전수는 남으며 첫 배포판 미완료다. 보존자료·35DB는 건드리지 않는다.
+
+## 이전 개발909/285a7bde — deadline cgroup FD 보존 / 미공급
 
 [계약](native-deadline-cgroup-fd-custody.md) · [검증](../evidence/native-deadline-cgroup-fd-custody-2026-10-29.json). 개발616695aa에서 `runtime_sandbox_kernel.py`, `runtime_gpu_deadline_kernel.py` 두 모듈이 바뀌었다. payload는 `285a7bdea41b299a468662c035afed9f871beebf981b29d1e0128c48077fc0f6`다. 같은4412 SHA의 관련8전체파일 고유242통과(신규21): 첫238통과/Go 준비오류4→기존 locked 캐시를 지정한 같은소스4재실행4통과다. 실제 이벤트246·오류4 보존·감사94참조·새/tmp PG 종료·보존자료 유지다.
 

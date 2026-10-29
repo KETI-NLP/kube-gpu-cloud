@@ -431,6 +431,7 @@ def run(
     errors = []
     stop = threading.Event()
     manager_lifetime = None
+    native_publisher = None
 
     def manager_current():
         if manager_lifetime is not None:
@@ -637,14 +638,17 @@ def run(
                 from gpu_platform_agent.runtime_kubelet_manager import OriginalManagerLifetime
 
                 check(resources is not None)
-                with publication_channel(publication["fd"]) as channel:
-                    held_manager = stack.enter_context(
-                        KernelProcessHandle(
-                            identity(publication["manager_identity"]),
-                            kernel_fd=publication["manager_fd"],
-                        )
+                from gpu_platform_agent.runtime_native_fd_custody import OriginalNativePublisher
+
+                channel = stack.enter_context(publication_channel(publication["fd"]))
+                held_manager = stack.enter_context(
+                    KernelProcessHandle(
+                        identity(publication["manager_identity"]),
+                        kernel_fd=publication["manager_fd"],
                     )
-                    publish_resources(resources, custody, channel, held_manager)
+                )
+                publish_resources(resources, custody, channel, held_manager)
+                native_publisher = OriginalNativePublisher(custody, channel, held_manager)
                 manager_lifetime = stack.enter_context(OriginalManagerLifetime(held_manager, stop))
             manager_current()
             journal, manager, host, daemon = _configured(
@@ -656,7 +660,11 @@ def run(
                 stack.callback(obj.close)
             for sig in (signal.SIGINT, signal.SIGTERM):
                 previous[sig] = signal.signal(sig, lambda *_: stop.set())
-            runtime = OriginalGPUHostRuntime(host, **options)
+            runtime = OriginalGPUHostRuntime(
+                host,
+                **options,
+                **({} if native_publisher is None else {"native_publisher": native_publisher}),
+            )
             try:
                 manager_current()
                 execution = OriginalGPUHostExecution(runtime, startup["execution"])

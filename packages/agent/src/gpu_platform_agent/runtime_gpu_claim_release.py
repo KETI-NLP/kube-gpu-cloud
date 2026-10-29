@@ -187,6 +187,11 @@ def release(issuer, settlement_id):
 
 
 def _result(issuer, intent):
+    from gpu_platform_agent.runtime_native_fd_custody import publisher_for
+
+    publication = publisher_for(issuer)
+    if publication is not None:
+        publication[0].retire(publication[1], issuer.node)
     return dict(
         profile=contract.PROFILE,
         target_sha256=issuer.target.sha256,

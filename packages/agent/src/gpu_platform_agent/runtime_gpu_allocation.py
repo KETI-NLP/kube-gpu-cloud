@@ -151,6 +151,11 @@ class OriginalGPUAllocationIssuer:
         if capture is not None:
             capture._ready()
         self.custody.inspect(self.node, before_grant=True)
+        from gpu_platform_agent.runtime_native_fd_custody import publisher_for
+
+        publication = publisher_for(self)
+        if publication is not None:
+            publication[0].before_effect(publication[1], self.node)
 
     def _commit_open(self):
         check(self.attempted and self.thread == threading.get_ident())
@@ -262,6 +267,13 @@ class OriginalGPUAllocationIssuer:
                 capture = self._observation_capture()
                 if capture is not None:
                     capture._ready()
+                from gpu_platform_agent.runtime_native_fd_custody import publisher_for
+
+                publication = publisher_for(self)
+                if publication is not None:
+                    # Before claim/attempt/device effects; uncertain ACK never
+                    # retries native publication or grants from metadata alone.
+                    publication[0].retain(publication[1], self.node)
                 self._claimed(first=True)
                 self.attempted = True  # uncertainty never clears this/claim
                 self.thread = threading.get_ident()

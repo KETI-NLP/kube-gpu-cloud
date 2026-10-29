@@ -480,3 +480,36 @@ def test_slow_final_current_callback_expires_central_receipt_after_transport():
     )
     with pytest.raises(RuntimePermissionError):
         remote.settlement_receipt(query["reference"], query["settlement_id"], current=lambda: None)
+
+
+@pytest.mark.parametrize("lost_ACK", [False, True])
+def test_original_parent_FDs_retired_only_after_existing_durable_claim_result(
+    ready, monkeypatch, lost_ACK
+):
+    from gpu_platform_agent import runtime_native_fd_custody as publication
+
+    native, state, _, settlement, _ = ready
+    _, node, issuer, owner, *_ = native
+    calls = []
+
+    class TESTPublisher:
+        def retire(self, runtime, supplied):
+            assert runtime is owner and supplied is node
+            journal = node.handler.authority.journal.state()
+            assert journal.get("gpu_claim_release_intent") and journal.get(
+                "gpu_claim_release_result"
+            )
+            assert not owner.gpu_claims
+            calls.append(journal["gpu_claim_release_result"])
+            if lost_ACK:
+                raise OSError("TEST metadata retirement ACK lost")
+
+    monkeypatch.setattr(publication, "publisher_for", lambda _: (TESTPublisher(), owner))
+    if lost_ACK:
+        with pytest.raises(GPUAllocationError):
+            issuer.release_claim(settlement)
+        assert node.handler.authority.journal.state().get("gpu_claim_release_result")
+    else:
+        issuer.release_claim(settlement)
+        issuer.release_claim(settlement)  # Existing central receipt rechecked, no second CAS.
+    assert len(calls) == (1 if lost_ACK else 2)

@@ -150,7 +150,12 @@ def _startup_inputs(value):
 
 
 class OriginalGPUHostRuntime:
-    def __init__(self, host, *, link_pin_directory=None, link_pin_directory_pin=None):
+    def __init__(
+        self, host, *, link_pin_directory=None, link_pin_directory_pin=None, native_publisher=None
+    ):
+        from gpu_platform_agent.runtime_native_fd_custody import OriginalNativePublisher
+
+        check(native_publisher is None or type(native_publisher) is OriginalNativePublisher)
         check(type(host) is OriginalGPUHostInstaller)
         host._current()
         if host.bootstrap is not None:
@@ -170,6 +175,7 @@ class OriginalGPUHostRuntime:
             link_pin_directory_pin,
         )
         self.host, self.pid, self.lock = host, os.getpid(), threading.RLock()
+        self.native_publisher = native_publisher
         self.creator = self.process = self.owner = self.boundary = None
         self.execution = self.execution_pin = None
         self.admission = None
@@ -185,6 +191,7 @@ class OriginalGPUHostRuntime:
             self.lock,
             link_pin_directory,
             link_pin_directory_pin,
+            native_publisher,
         )
 
     def _local(self):
@@ -199,6 +206,7 @@ class OriginalGPUHostRuntime:
                 self.lock,
                 self.link_pin_directory,
                 self.link_pin_directory_pin,
+                self.native_publisher,
             )
         )
         if self.process_pin is not None:

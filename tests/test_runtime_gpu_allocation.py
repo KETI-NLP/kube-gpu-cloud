@@ -483,3 +483,44 @@ def test_permission_rechecked_after_failed_slow_gpu_proof(setup):
     with node.handler.authority.lease(issuer.target, "state") as lease:
         current = lease.current()
         assert not current.allocation_current and not current.ownership_current
+
+
+@pytest.mark.parametrize("failure", ["retain", "before-effect", None])
+def test_original_parent_FD_gate_before_claim_attempt_and_device_effect(
+    setup, monkeypatch, failure
+):
+    from gpu_platform_agent import runtime_native_fd_custody as publication
+
+    _, node, issuer, owner, _, effects, *_ = setup
+    events = []
+
+    class TESTPublisher:
+        def retain(self, runtime, supplied):
+            assert supplied is node and runtime is owner
+            assert not owner.gpu_claims and not issuer.attempted and not effects
+            assert node.handler.authority.journal.state().get("gpu_allocation_attempt") is None
+            events.append("retain")
+            if failure == "retain":
+                raise OSError("TEST ACK outcome unknown; must not grant")
+
+        def before_effect(self, runtime, supplied):
+            assert supplied is node and runtime is owner and events[0] == "retain"
+            events.append("before-effect")
+            if failure == "before-effect":
+                raise OSError("TEST manager lost")
+
+    monkeypatch.setattr(publication, "publisher_for", lambda supplied: (TESTPublisher(), owner))
+    if failure is None:
+        issuer.allocate()
+        assert events[0] == "retain" and events.count("before-effect") >= 1
+        assert effects and node.handler.authority.journal.state().get("gpu_allocation_open")
+    else:
+        with pytest.raises(issuer_mod.GPUAllocationError):
+            issuer.allocate()
+        assert not effects
+        state = node.handler.authority.journal.state()
+        assert state.get("gpu_allocation_attempt") is state.get("gpu_allocation_open") is None
+        if failure == "retain":
+            assert not owner.gpu_claims and not issuer.attempted
+        else:
+            assert owner.gpu_claims and issuer.attempted  # Existing uncertainty retention.

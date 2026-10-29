@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 필요한 native FD 연결을 위한 최초 사본 보존
+## v0.829 후속 현재 — 원래 FD 전달을 기존 grant/정리에 연결
+
+[계약](native-parent-fd-publication.md) · [검증](../evidence/native-parent-fd-publication-2026-10-29.json). 기존 manager publication wire·S1/bootstrap/dispatch replay·원래 kernel handles를 재사용해 grant 전에 부모 사본 보존을 확인한다. 새 내부 메시지는 metadata retain/retire뿐이며 새 권위/source/회계기/SQL은 없다. 정상 retire는 기존 중앙/native 심사와 claim CAS/result 뒤에만 연결하고 ACK 유실/자식 종료에는 사본을 유지한다. 관련468수집/실행/통과(신규40)·실제 GPU/전체 회귀0·개발910/1f7b7bcf 미공급이다.
+
+다음은 보존 FD의 기존 Owned 정리·원래 source/raw 복구 연결과 미발행/실패 metadata 정리를 최초 생성 조건에서 분리하는 것이다. 현재 권한·불변 이력·원래 scope/FD를 유지하고 missing Close/fact를 만들지 않는다. 실제 적격 backend·같은 실행 P1 비영GPU/LWS/지원 다중노드→동일P2/P3/고정RC·최종 전수는 그대로다. 실제 변경/35DB 접근0·완료 공급/서비스 중지·관리 이동을 반복하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 필요한 native FD 연결을 위한 최초 사본 보존
 
 [계약](native-deadline-cgroup-fd-custody.md) · [검증](../evidence/native-deadline-cgroup-fd-custody-2026-10-29.json). 불필요한 별도 복구기 대신 기존 CgroupHandle/CPU·GPU anchor 캡처를 보완했다. 최초 열린 cgroup FD의 연속성과 자기 copy 중단 정리를 확보했지만 부모 publication·전체 guardian은 아직 아니다. 관련8전체파일 고유242통과(신규21)·같은4412 SHA다. 최초238통과/Go fixture4오류→같은소스4재실행4통과, 실제 이벤트246/준비오류4 보존·중복 pass0·새/tmp PG 종료·감사94참조다. 제품 gate·원문·중앙 회계는 유지한다.
 

@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 원래 deadline cgroup FD 확보 / native 부모 전달이 다음
+## v0.829 후속 현재 — native 부모 FD 연결 / Owned 정리·복구 접속이 다음
+
+[계약](../../design/native-parent-fd-publication.md) · [검증](../../evidence/native-parent-fd-publication-2026-10-29.json). 공식 manager/command/runtime/allocate/claim result에 원래 anchor pidfd+cgroup FD의 S1/member/bootstrap·peer/SELF 대조, ACK 전 부모 보존·grant 전 gate, 정상 정리 후 metadata retire를 연결했다. 관련14전체파일468수집/실행/통과(신규40)·같은4418 SHA·실패/오류/skip0·새/tmp PG 종료·감사76참조다. 초기 fixture12오류/중단 누수2실패/TEST 연결2실패와 예비는 가산0이다. root/SELF/GPU 양성은 TEST이며 실제 CPU FD/SCM/자기 sender SIGKILL와 구분한다.
+
+개발910/1f7b7bcf 미공급·실제 ARM b0b5/중앙317은 이전 이력·이번 actual 재조회/변경·35DB접근/전수0이다. **다음:** 보존 FD를 기존 Owned 정리와 원래 source/raw 복구에 연결하고, 미발행/실패 metadata 정리를 최초 생성 조건과 분리해 현재 권한·경쟁·ACK 유실/전체 자식 종료·재시작을 시험한다. 호스트/부모 전체 소실·막힌 IO와 적격 실제 allocation/end/fence→같은 실행 P1 비영GPU/LWS/지원 다중노드 정산→동일P2/P3/고정RC·최종 전수는 필수 잔여다. 새 owner/source/회계기·Unknown 우회나 완료 공급/중지/Rancher 이동 반복 없이 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 원래 deadline cgroup FD 확보 / native 부모 전달 전
 
 사용자 종료 요청의 [10월29일 실제 재확인](../../evidence/unneeded-work-current-2026-10-29.json): Spark Ollama는 여전히 inactive/dead·PID0, 전체 LWS0이다. 추가 중지/disable/mask·host/GPU/DB 변경0·명시16명령 exit0이다. 불필요 실행 중지 건은 완료 이력이며 다음 native 부모 전달 구현을 대체하거나 같은 진단을 반복하지 않는다.
 

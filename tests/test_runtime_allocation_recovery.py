@@ -808,3 +808,59 @@ def test_transport_guard_real_blocked_storage_owner_SIGKILL_then_original_only_C
         assert result.stderr == b"RuntimeAllocationRawRecoveryRejected\n"
         assert setup[0][2].status()["retained"] == 1
     assert Path(value["directory"], "boundary.sqlite3").read_bytes() == before
+
+
+@pytest.mark.parametrize("fault", [None, "sidecar", "target", "key", "signature", "pin", "managed"])
+def test_parent_read_only_original_prefix_while_writer_remains_held(setup, monkeypatch, fault):
+    from gpu_platform_agent import runtime_native_fd_custody as publication
+
+    prepared, node, *_rest, receipt = setup
+    journal = node.handler.authority.journal
+    directory = str(journal.directory)
+    body = bootstrap.receipt(directory, receipt)
+    # Existing provisioning fixture is not a host GPU/root installation. Only
+    # its managed marker is projected TEST; signatures/schema/raw/writer real.
+    original_receipt = bootstrap.receipt
+    monkeypatch.setattr(
+        bootstrap, "receipt", lambda *args: original_receipt(*args) | {"gpu_managed": True}
+    )
+    ref = dict(
+        directory=directory,
+        directory_pin=body["directory_pin"],
+        bootstrap_sha256=receipt,
+        public_key=body["public_key"],
+        plan_sha256=body["plan_sha256"],
+        binding=journal.binding,
+    )
+    execution = dict(
+        binding=body["target"]["binding"],
+        start_before=body["target"]["start_before"],
+        allocation_plan={k: v for k, v in prepared[6].items() if k != "container_id"},
+    )
+    before = Path(directory, "boundary.sqlite3").read_bytes()
+    state = journal.state()
+    if fault == "sidecar":
+        Path(directory, "boundary.sqlite3-journal").write_bytes(b"TEST uncertain")
+    elif fault == "target":
+        execution["allocation_plan"]["allocation_id"] = str(uuid4())
+    elif fault == "key":
+        ref["public_key"] = "0" * 64
+    elif fault == "signature":
+        ref["bootstrap_sha256"] = "0" * 64
+    elif fault == "pin":
+        ref["directory_pin"] = ref["directory_pin"] | {"inode": body["directory_pin"]["inode"] + 1}
+    elif fault == "managed":
+        monkeypatch.setattr(bootstrap, "receipt", original_receipt)
+    try:
+        if fault is None:
+            # Prove no native/private key load and no lifetime writer adoption.
+            monkeypatch.setattr(bootstrap, "load", lambda *_: pytest.fail("private native restore"))
+            assert publication.read_prefix(ref, execution) == state
+        else:
+            with pytest.raises(ValueError):
+                publication.read_prefix(ref, execution)
+    finally:
+        if fault == "sidecar":
+            Path(directory, "boundary.sqlite3-journal").unlink()  # Own TEST file only.
+    assert Path(directory, "boundary.sqlite3").read_bytes() == before
+    assert journal.state() == state

@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 최초 cgroup FD 보존 / native 부모 연결 잔여
+## v0.829 후속 현재 — native FD 부모 연결 / 관련468 통과
+
+[최신 상태](../../design/status.md) · [계약](../../design/native-parent-fd-publication.md) · [검증](../../evidence/native-parent-fd-publication-2026-10-29.json). 원래 S1/member/bootstrap/head·known peer/SELF와 native FD를 대조해 독립 manager에 ACK 전 보존하고 기존 grant 전에 연결했다. 기존 claim CAS/result 뒤 정상 metadata retire·불확실 사본 보존·생성자 중단 정리를 포함한다. 관련14전체파일468수집/실행/통과(신규40)·실패/오류/skip0·같은4418 SHA·새/tmp PG 종료·감사76참조·전체 회귀0이다. 초기/예비는 가산하지 않으며 root/SELF/GPU 양성 TEST와 실제 CPU/SCM를 구분한다.
+
+개발910/1f7b7bcf 미공급·실제 ARM b0b5/중앙317은 이전 이력·actual 재조회/변경·35DB접근0이다. 다음은 보존 FD의 기존 Owned 정리·원래 source/raw 복구 접속과 미발행/실패 정리의 조건 분리·권한/경쟁/ACK 유실/전체 자식 종료/재시작 시험이다. 전체 host loss/막힌 IO·적격 실제 GPU/end/fence·같은 실행 P1 비영 정산/다중노드→동일P2/P3/고정RC·최종 전수는 남으며 첫 배포판 미완료다. 완료 공급/중지·Rancher 이동을 반복하지 않는다.
+
+## v0.829 후속 이력 — 최초 cgroup FD 보존 / native 부모 연결 전
 
 [최신 상태](../../design/status.md) · [계약](../../design/native-deadline-cgroup-fd-custody.md) · [검증](../../evidence/native-deadline-cgroup-fd-custody-2026-10-29.json). CPU/GPU 최초 캡처의 원래 cgroup FD를 보유자 생성까지 유지·복제하고 중단에는 자기 copy를 정리한다. 기존 current·signed snapshot·중앙 경로 유지·agent2모듈/7메서드 보완이다. 관련8전체파일 고유242통과(신규21)·같은4412 SHA: 첫238통과/Go 캐시 준비오류4와 같은소스4재실행4통과를 구분한다. 실제 수집/JUnit246·오류4 보존·감사94참조·새/tmp PG 종료·전체 회귀/35DB접근0이다.
 

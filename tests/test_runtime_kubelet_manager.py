@@ -130,6 +130,34 @@ def pending_parent(whole, prepared, tmp_path, monkeypatch):
             manager.close()
 
 
+def test_native_receiver_pinned_before_metadata_ACK_and_kept_after_child_exit(managed, monkeypatch):
+    manager = managed["manager"]
+    original = publication.OriginalFrontendCustodian.accept
+    calls = []
+
+    def accept(receiver, channel):
+        assert manager.native_receiver is not None
+        assert manager.native_receiver.thread.ident is None
+        calls.append("before-ACK")
+        return original(receiver, channel)
+
+    monkeypatch.setattr(publication.OriginalFrontendCustodian, "accept", accept)
+    manager.start()
+    assert calls == ["before-ACK"] and manager.native_receiver.thread.ident is not None
+    assert manager.observe(milliseconds=5000)
+    # Actual unprivileged child never reached native startup. TEST marker only
+    # exercises the parent's refusal to discard hypothetical retained handles.
+    manager.native_receiver.held = object()
+    try:
+        with pytest.raises(ValueError):
+            manager.close()
+        assert not manager.closed and not manager.resources.closed
+    finally:
+        manager.native_receiver.held = None
+    manager.close()
+    assert manager.closed and manager.native_receiver.closed
+
+
 def test_pending_member_resolves_once_then_32_starts_use_same_original_child(pending_parent):
     s = pending_parent
     before = module.canonical(s["value"])

@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 최초 deadline cgroup의 원래 FD 보존
+# v0.829 후속 현재 — native FD 부모 보존·grant 전 연결 / 관련468 통과
+
+[계약·소유 경계](native-parent-fd-publication.md) · [검증](../evidence/native-parent-fd-publication-2026-10-29.json). 기존 공식 manager→command→runtime→allocate에 원래 deadline anchor pidfd/cgroup FD 전달을 연결했다. 최초 metadata ACK 전 원래 자식을 pin하고, 원래 S1/member/bootstrap/head·known peer/SELF를 대조해 부모 사본을 ACK 전에 보존한다. ACK 미확인 시 claim/attempt/device 효과 전 거절·단회 불확실성 유지·자식/EOF 소실 후 보존이다. 정상 정리는 기존 fresh 중앙/native 심사·claim CAS/result 후 자기 metadata 사본만 닫는다. 새 authority/source/회계기/SQL0·기존 권한/current 유지다.
+
+같은4418 SHA의 관련14전체파일 **468수집/468실행/468통과(신규40)**·실패/오류/skip0·경고2·JUnit902.500초·collection/JUnit exact·새/tmp PG teardown/pidfile0·감사76참조다. 최초 fixture 경로12오류·실제 pidfd 중단 누수2실패·통합154통과/TEST 연결2실패와 집중 결과는 최종 가산0이다. 생성자 중단의 자기 copy 정리를 보완하고 TEST2곳의 새 publisher port만 명시했으며 제품 인증은 완화하지 않았다. 실제 개발호스트 CPU/SCM와 TEST root/SELF/GPU 양성을 구분한다. 전체 프로젝트 회귀0이다.
+
+개발 payload는 **910 / 1f7b7bcf**이며 agent 기존6+신규1모듈 변경·미공급이다. 실제 ARM b0b5/중앙317은 이전 이력·이번 실제 cluster/GPU/서비스/source/Unknown/Credit 변경·직접DB/35DB접근0이다. SQL64/lock/원본11/동결45 유지다. 전체 guardian·호스트 소실 복구·실제 GPU/정산 수용은 아니다.
+
+**다음 개발·시험:** 보존 FD를 기존 Owned 정리·원래 source/committed raw 복구에 연결하고, 미발행/실패 metadata 정리와 최초 생성 조건을 분리해 현재 권한/경쟁/ACK 유실·전체 자식 종료/재시작을 검증한다. 원래 없는 Close/권위를 새 owner/source로 만들지 않는다. 적격 실제 allocation/end/fence→같은 실행 P1 source/S1/Raw/archive/headACK/current·비영GPU/LWS/지원 다중노드→동일P2/P3/고정RC·최종 전수가 남는다. 완료 공급/중지·Rancher 이동 반복 없이 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 최초 deadline cgroup의 원래 FD 보존
 
 운영 확인(10월29일10:55 KST): 사용자 종료 요청의 기존 대상 Spark Ollama는 현재도 inactive/dead·PID0이고 전체 LWS0/원래 UID 부재다. 명시16명령 exit0·노드/helper 신원 전후 동일·추가 stop/disable/mask·host/GPU/DB 변경0이다. [원인·조치](unneeded-work-and-stop-2026-10-28.md#10월29일-현재-중지-상태-확인) · [실제 재확인](../evidence/unneeded-work-current-2026-10-29.json). 과거 health 내부 예외 미기록·Unknown은 실행 중이라는 뜻이 아니며, 중지 여부 재조사를 새 개발 티켓으로 반복하지 않는다. 아래 구현·시험 결과와 다음 native 부모 전달 작업은 그대로다.
 

@@ -403,6 +403,12 @@ def test_official_successful_publication_precedes_first_writable_S1(
     publication_value(value, prepared)
     events = []
     from gpu_platform_agent import runtime_kubelet_manager as managers
+    from gpu_platform_agent import runtime_native_fd_custody as native
+
+    # This orchestration port already fakes publication/peer and all native
+    # runtime construction. Keep the new native publisher port TEST too;
+    # production peer authentication is exercised by the real-wire tests.
+    monkeypatch.setattr(native, "OriginalNativePublisher", lambda *_: object())
 
     class TESTManagerLifetime:
         """This helper fakes Event/Thread globally; real watcher tests are separate."""
@@ -462,6 +468,9 @@ def test_manager_supervision_must_arm_after_publication_before_first_writable_S1
     whole, prepared, monkeypatch, capfd
 ):
     from gpu_platform_agent import runtime_kubelet_manager as managers
+    from gpu_platform_agent import runtime_native_fd_custody as native
+
+    monkeypatch.setattr(native, "OriginalNativePublisher", lambda *_: object())
 
     value, write, _, _ = whole
     publication_value(value, prepared)

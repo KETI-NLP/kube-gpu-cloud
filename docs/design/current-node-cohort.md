@@ -1,6 +1,12 @@
 # P1-O3/R2-A — 실제 기동 대상의 전체 소스 cohort 정합
 
-## 최신 개발909/285a7bde — 원래 cgroup FD 보존 / 실제 API GET만 재확인
+## 최신 개발910/1f7b7bcf — native 부모 FD 연결 / 실제 cohort 미전환
+
+[계약](native-parent-fd-publication.md) · [검증](../evidence/native-parent-fd-publication-2026-10-29.json). 원래 native anchor pidfd/cgroup FD의 S1/member/bootstrap·peer/SELF 대조·ACK 전 보존·grant 전 연결과 기존 claim result 뒤 metadata retire를 로컬 수용했다. agent 기존6+신규1모듈·payload910/1f7b7bcf 미공급이다. 관련14전체파일468수집/실행/통과(신규40)·같은4418 SHA·새/tmp PG 종료·감사76참조·전체 회귀0이다. root/GPU 양성은 TEST이며 실제 CPU/SCM 보존을 실제 GPU/정산으로 올리지 않는다.
+
+실제 ARM b0b5/중앙317은 이전 이력이며 이번 cluster/node/driver/host 설치·API/Unknown 재조회와 실제 변경·35DB접근0이다. 아래 actual 기록을 새 개발 코드 적용으로 표시하지 않는다. 다음은 보존 FD의 Owned 정리·원래 source/raw 복구 연결/미발행 실패 정리, 이후 적격 실제 allocation/end/fence와 같은 실행 P1→동일P2/P3/RC·최종 전수다. 완료 진단/서비스 중지·Rancher 이동을 반복하지 않는다.
+
+## 이전 개발909/285a7bde — 원래 cgroup FD 보존 / 실제 API GET만 재확인
 
 [구현·소유 경계](native-deadline-cgroup-fd-custody.md) · [검증](../evidence/native-deadline-cgroup-fd-custody-2026-10-29.json). 개발616695aa에서 CPU/GPU deadline kernel2모듈을 변경했다. 관련8전체파일 고유242통과(21신규), 첫238통과/Go 캐시 준비오류4와 같은소스 재실행4통과를 구분한다. 실제 수집/JUnit246·준비오류4 보존·새/tmp PG 종료·감사94참조다. native 부모 FD publication/실제 GPU 권위 수용은 아니다.
 

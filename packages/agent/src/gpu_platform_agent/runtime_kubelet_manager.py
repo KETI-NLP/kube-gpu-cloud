@@ -266,6 +266,7 @@ class OriginalKubeletManager:
         self.attempted = self.closed = self.stop_attempted = False
         self.child = self.raw_pidfd = self.publisher = self.receiver = self.control = None
         self.control_pin = None
+        self.native_receiver = None
         self.origin = primary_pin(primary)
         self.observation = None
         try:
@@ -469,7 +470,15 @@ class OriginalKubeletManager:
                     )
                 )
                 self.current()
+                from gpu_platform_agent.runtime_native_fd_custody import OriginalNativeCustodian
+
+                # Pin original child BEFORE metadata ACK permits Known SELF
+                # placement. Old-cgroup inspection after ACK races that move.
+                self.native_receiver = OriginalNativeCustodian(
+                    self.custody, self.publisher, inputs(self.value)[1], channel
+                )
                 held = self.receiver.accept(channel)
+                self.native_receiver.start()
             self.current()
             return held  # Metadata copies only; child may still fail before S1/native.
 
@@ -529,6 +538,8 @@ class OriginalKubeletManager:
             if self.closed:
                 return
             check(self.child is None or self.observe())
+            if self.native_receiver is not None:
+                self.native_receiver.close()  # Reject discarding unretired originals after child loss.
             if self.child is not None:
                 self.child.stdin.close()
             if self.resources is not None:
