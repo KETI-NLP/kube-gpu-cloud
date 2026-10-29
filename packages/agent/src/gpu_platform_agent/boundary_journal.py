@@ -8,6 +8,7 @@ import stat
 import time
 from pathlib import Path
 from typing import Protocol
+from urllib.parse import quote
 
 from cryptography.exceptions import InvalidSignature
 from gpu_platform_evidence import boundary_events as contract
@@ -47,10 +48,14 @@ class SignedDispatchJournal:
         require(
             stat.S_ISDIR(info.st_mode) and info.st_uid == os.getuid() and not info.st_mode & 0o077
         )
+        self.directory_identity = self._identity(info)
         self.lock = os.fdopen(
             os.open(
                 self.directory / "writer.lock",
-                os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW | os.O_NONBLOCK,
+                os.O_RDWR
+                | os.O_NOFOLLOW
+                | os.O_NONBLOCK
+                | (os.O_CREAT | os.O_EXCL if create else 0),
                 0o600,
             ),
             "w",
@@ -61,15 +66,34 @@ class SignedDispatchJournal:
                 stat.S_ISREG(info.st_mode)
                 and info.st_uid == os.getuid()
                 and not info.st_mode & 0o077
+                and info.st_nlink == 1
             )
+            self.lock_identity = self._identity(info)
             fcntl.flock(self.lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
             path = self.directory / "boundary.sqlite3"
             if create:
                 os.close(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600))
-            else:
+            self.database_identity = self._identity(path.lstat())
+            self._paths_current()
+            if not create:
                 private_read(path, contract.MAX_BYTES + 4 * 1024 * 1024)
-            self.db = sqlite3.connect(path, isolation_level=None, check_same_thread=not threadsafe)
-            require(self.db.execute("PRAGMA journal_mode=DELETE").fetchone()[0] == "delete")
+                self._paths_current()
+            destination = (
+                path if create else "file:" + quote(str(path.absolute()), safe="/") + "?mode=rw"
+            )
+            self.db = sqlite3.connect(
+                destination, uri=not create, isolation_level=None, check_same_thread=not threadsafe
+            )
+            self._paths_current()
+            self.db.execute("PRAGMA trusted_schema=OFF")
+            if not create:
+                # Validate the retained signed scope BEFORE any writable mode
+                # configuration. Never initialize/migrate a replacement store.
+                self.state()
+            require(
+                self.db.execute("PRAGMA journal_mode" + ("=DELETE" if create else "")).fetchone()[0]
+                == "delete"
+            )
             # EXTRA also syncs the directory after rollback-journal unlink; an
             # external effect must not outrun durable evidence of its dispatch.
             self.db.execute("PRAGMA synchronous=EXTRA")
@@ -92,15 +116,52 @@ class SignedDispatchJournal:
                     os.fsync(fd)
                 finally:
                     os.close(fd)
-            self.state()
+            if create:
+                self.state()
+            self._paths_current()
         except BaseException:
-            self.close()
+            try:
+                self.close()
+            except BaseException:
+                pass  # Retain the primary rejection/interruption; owned lock cleanup ran.
             raise
 
     def close(self):
-        if hasattr(self, "db"):
-            self.db.close()
-        self.lock.close()
+        try:
+            if hasattr(self, "db"):
+                self.db.close()
+        finally:
+            self.lock.close()
+
+    @staticmethod
+    def _identity(info):
+        return info.st_dev, info.st_ino, info.st_uid, info.st_gid, info.st_mode
+
+    def _paths_current(self):
+        """Same private cooperating-writer store, never path-based adoption.
+
+        No cached head, replacement lock or native/physical authority. File
+        size/timestamps may change only through the original SQLite writer.
+        This is not an atomic defense against a hostile filesystem owner.
+        """
+        directory = self.directory.lstat()
+        require(
+            stat.S_ISDIR(directory.st_mode) and self._identity(directory) == self.directory_identity
+        )
+        for name, expected in (
+            ("writer.lock", self.lock_identity),
+            ("boundary.sqlite3", self.database_identity),
+        ):
+            info = (self.directory / name).lstat()
+            require(
+                stat.S_ISREG(info.st_mode)
+                and info.st_nlink == 1
+                and self._identity(info) == expected
+            )
+        require(
+            not self.lock.closed
+            and self._identity(os.fstat(self.lock.fileno())) == self.lock_identity
+        )
 
     def __enter__(self):
         return self
@@ -110,6 +171,7 @@ class SignedDispatchJournal:
 
     def _snapshot(self):
         """Fresh complete raw read and replay, never a cached state/authority."""
+        self._paths_current()
         contract = self.contract
         identities = self.db.execute("SELECT body FROM identity").fetchall()
         require(len(identities) == 1)
@@ -125,6 +187,7 @@ class SignedDispatchJournal:
             require(canonical(record).decode() == raw)
             result["records"].append(record)
         state = contract.replay(result, self.binding, public_key(self.key))
+        self._paths_current()
         return result, state
 
     def bundle(self):
@@ -154,10 +217,13 @@ class SignedDispatchJournal:
         result = contract.replay(bundle, self.binding, public_key(self.key))
         self.db.execute("BEGIN IMMEDIATE")
         try:
+            self._paths_current()
             self.db.execute(
                 "INSERT INTO records VALUES (?,?)", (body["sequence"], canonical(record).decode())
             )
+            self._paths_current()
             self.db.execute("COMMIT")
+            self._paths_current()  # Lost commit response/path remains uncertain, never repaired.
         except BaseException:
             if self.db.in_transaction:
                 self.db.execute("ROLLBACK")

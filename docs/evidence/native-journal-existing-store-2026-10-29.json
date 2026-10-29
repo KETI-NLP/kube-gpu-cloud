@@ -1,0 +1,80 @@
+{
+  "baseline": "1dfba07b9dd9998b552c39966e99d93b07fb83ab",
+  "development": "v0.829 followup",
+  "schema": 64,
+  "scope": "Existing native signed journal custody on reopen, snapshot and append; no replacement lock/store, authority or accountant",
+  "tests": {
+    "whole_files": 13,
+    "collected": 589,
+    "executed": 589,
+    "passed": 589,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 6,
+    "new_cases": 21,
+    "source_files": 4451,
+    "JUnit_seconds": 1429.904,
+    "disjoint_chunks": [190, 236, 163],
+    "duplicate_test_ids": 0,
+    "collection_JUnit_ids_exact": true,
+    "source_before_after_each_chunk_equal": true,
+    "new_tmp_PostgreSQL_teardown_pidfiles": 0,
+    "preliminary_executed_events_not_added": 217,
+    "preliminary_passed": 211,
+    "preliminary_failed": 6,
+    "baseline_product_reproductions": 5,
+    "baseline_existing_empty_rejection_pass": 1,
+    "full_project_collected": 0,
+    "full_project_executed": 0,
+    "actual_GPU": 0
+  },
+  "evidence_level": {
+    "actual_local_files_flock_SQLite_signed_replay_CPU_native_fixture": true,
+    "actual_own_storage_writer_pidfd_SIGKILL_spilled_uncommitted_transaction_reopen": true,
+    "original_committed_bundle_preserved_and_known_native_call_not_repeated": true,
+    "insert_failure_rolls_back_commit_response_loss_preserves_unknown": true,
+    "concurrent_existing_writer_attempts": 32,
+    "concurrent_existing_writer_winners": 1,
+    "constructor_interruption_types_with_close_error": 3,
+    "Root_GPU_driver_end_positives": "TEST projections, not actual allocation/fence/physical authority",
+    "existing_local_API_TLS_new_PostgreSQL_transport_regressions": true,
+    "actual_GPU_producer_frame_host_loss_or_nonzero_GPU_settlement": false
+  },
+  "preservation": {
+    "original_record_wire_signing_replay_and_SQL_schema_unchanged": true,
+    "other_product_and_old_tests_unchanged": true,
+    "raw_readonly_hot_sidecar_Close_fact_current_RPC_guards_AST_unchanged": true,
+    "SQL001_064_and_uv_lock_preserved": true,
+    "original11_and_frozen45_verified": true,
+    "preserved35DB_access": false,
+    "actual_cluster_node_service_GPU_source_Unknown_Credit_changes": false,
+    "new_keeper_store_source_authority_journal_accountant": false,
+    "physical_return_fence_settlement_authority": false,
+    "completed_unused_TEST_ELF_preservation_moves": 4,
+    "completed_unused_TEST_ELF_bytes": 61234700,
+    "move_hash_bytes_owner_group_mode_verified": true,
+    "raw_keys_SQLite_socket_current_fixture_move_or_preserved_material_deletion": false
+  },
+  "supply": {
+    "changed_agent_modules": 1,
+    "package_files": 911,
+    "package_sha256": "523b825ce8139167d1876d7c3f745afbe8006af2c22a9d0e093f9c8387f83a21",
+    "new_wheel_capsule_host_central_supply": false,
+    "actual_ARM_b0b5_central317": "Historical, not application/acceptance of this correction"
+  },
+  "audit": {
+    "path": "/tmp/gp-native-existing.XCN7Toff/audit-result.json",
+    "sha256": "8908abd1721c0625aada2ef8e477db9355f45cb55ef8f8bccc7f5ec370b9ff77",
+    "references": 79,
+    "review_path": "/tmp/gp-native-existing.XCN7Toff/review.json",
+    "postcommit_path": "/tmp/gp-native-existing.XCN7Toff/postcommit.json",
+    "fixture_move_map": "/tmp/gp-native-existing.XCN7Toff/finished-fixture-retention.json"
+  },
+  "remaining": [
+    "Independent original pidfd stop on input loss during blocked frame control; original FD custody across whole producer/frame loss, uncertain native transaction/inflight IO and host recovery",
+    "Qualified actual independent allocation/end/fence with same-execution P1 source/S1/raw/archive/headACK/current and nonzero existing central GPU/LWS settlement/supported multinode",
+    "Same-installation P2 official user journey and fixed-scope P3 recovery/RC/final stable full regression"
+  ],
+  "first_release_complete": false
+}

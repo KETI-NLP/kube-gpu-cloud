@@ -2,6 +2,8 @@
 
 기준 `9e1a8988` / v0.829 후속 / schema064. [검증](../evidence/independent-stop-existing-s1-2026-10-29.json). [부분 참조 Owned 정리](partial-original-owned-cleanup.md)의 후속으로, 참조 전 metadata 정리는 기존 `runtime_gpu_host_stop`/`runtime_node_parent_stop`을 재사용했다. 새 guardian·상태 권위·정리기·회계기는 없다.
 
+후속 [native 기존 store 보존](native-journal-existing-store.md)은 별도인 공통 SignedDispatchJournal의 대체 lock/DB 생성·live 경로 교체5실패를 보정했다. 관련589는 최신 소스의 별도 로컬 수용이며 아래441/S1 보정을 다시 실행한 수나 실제 GPU 수용으로 합치지 않는다. 엄격 read-only raw의 hot sidecar 거절과 기존 native writer의 정상 SQLite crash rollback은 서로 다른 경로로 유지한다.
+
 ## 확인한 결함과 최소 보정
 
 기존 `--stop-creator`, `--stop-node-parent`, `--stop-node-parent-host`의 공통 경로는 read-only S1→파일 pin→쓰기용 재개방→pin/header/snapshot 대조였다. 그러나 쓰기용 재개방이 기본 생성 모드여서 **최종 대조에서 거절하더라도** 연결 직전 사라진 파일을 새로 만들거나 빈 대체 파일을 초기화할 수 있었다. 새/tmp fixture의 creator/parent 두 명령 × missing/empty 교체 네 사례가 모두 실패해 이를 재현했다. 기존 실제 클러스터에서 이 결함이 발생했다고 주장하지 않는다.

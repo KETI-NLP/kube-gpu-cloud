@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — manager 소실의 기동·admission 경계 / 관련410 통과
+## v0.829 후속 현재 — native 복구의 기존 store 보존 / 관련589 통과
+
+[최신 상태](../../design/status.md) · [원인·계약](../../design/native-journal-existing-store.md) · [검증](../../evidence/native-journal-existing-store-2026-10-29.json). 기존 native journal 재개방의 대체 lock/DB 생성·live 경로 교체5실패를 보정했다. mode=rw·원래 pin·signed scope/모드 검사와 원래 기록/정리·엄격 raw guard를 유지하고 새 store/권위/회계기는 없다.
+
+관련13전체파일589수집/실행/통과(신규21)·같은4451 SHA·새/tmp PG 종료·감사79참조·기존 TEST 유지다. 실제 자기 저장소 writer SIGKILL/SQLite와 TEST GPU/driver/end를 구분한다. 개발911/523b825c·agent1 미공급·실제GPU/전수/35DB접근0이다. 다음은 막힌 제어의 입력 소실/독립 pidfd stop·원래 FD/전체 frame·host 소실/실제 IO·적격 backend→같은P1 비영 정산/다중노드→동일P2/P3/RC·최종 전수다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — manager 소실의 기동·admission 경계 / 관련410 통과
 
 [최신 상태](../../design/status.md) · [원인·계약](../../design/original-manager-effect-boundary.md) · [검증](../../evidence/original-manager-effect-boundary-2026-10-29.json). 원래 manager 소실 뒤 runtime 내부 기동/admission 허용을 실제 CPU/pidfd/Unix peer로 재현·보정했다. 기존 전체 custody·알려진 SELF/spawn 기록·stop/close/Owned·Raw는 유지한다. 새 keeper/권위/회계기는 없다.
 

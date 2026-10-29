@@ -2,6 +2,12 @@
 
 ## 현재 상태
 
+[최신 상태](docs/design/status.md) · [native 복구의 기존 store 보존](docs/design/native-journal-existing-store.md) · [검증](docs/evidence/native-journal-existing-store-2026-10-29.json).
+
+복구 중 대체 lock/DB를 만들거나 원래 파일 교체를 놓치던 결함을 보정했다. 원래 서명 이력·내구 기록·엄격 raw/current·중앙 회계는 유지한다. 관련13전체파일 **589수집/실행/통과(신규21)**·같은4451 SHA·새/tmp PG 종료다. 실제 CPU/SQLite 재시작과 TEST GPU/end를 구분하며 개발911/523b825c·agent1 미공급·전수/실제GPU0이다.
+
+다음은 막힌 frame의 입력 소실/기존 pidfd 독립 중지·원래 FD/전체 frame·host 소실/실제 IO·적격 실제 backend→같은P1 비영 GPU/LWS·지원 다중노드 정산→동일P2/P3/고정RC·최종 전수다. **첫 배포판 미완료**이며 완료 중지/같은 설치·Rancher 이동을 반복하지 않는다. 아래는 이전 개발 및 공급 이력이다.
+
 [최신 상태](docs/design/status.md) · [원래 manager 소실의 후속 효과 차단](docs/design/original-manager-effect-boundary.md) · [검증](docs/evidence/original-manager-effect-boundary-2026-10-29.json).
 
 원래 manager 종료 뒤에도 허용되던 runtime 내부 기동/admission을 보정했다. 기존 pidfd/peer·전체 custody와 이미 발행한 SELF/spawn 기록·원래 정리를 유지한다. 관련13전체파일 **410수집/실행/통과(신규21)**·같은4448 SHA다. 실제 CPU/Unix peer/S1과 TEST Root/GPU를 구분하며 개발911/fbce56d3·agent2 미공급·전체 회귀/실제GPU/새PG0이다.

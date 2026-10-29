@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — manager 소실의 기동·admission 경계 / 관련410 통과
+## v0.829 후속 현재 — native 복구의 기존 store 보존 / 관련589 통과
+
+[계약](../../design/native-journal-existing-store.md) · [검증](../../evidence/native-journal-existing-store-2026-10-29.json). create=False의 대체 lock/DB 생성과 live 경로 교체5실패를 보정했다. 기존 mode=rw·원래 pin·scope 선검증/모드 조회·읽기/append 전후 대조로 복구가 새 store를 만들지 않게 했다. record/replay/schema·엄격 raw/원래 정리·중앙 회계는 유지한다.
+
+같은4451 SHA·관련13전체파일589수집/실행/통과(신규21)·실패/오류/skip0·새/tmp PG 종료·감사79참조다. 실제 CPU 저장소 writer SIGKILL/SQLite 재시작과 TEST GPU/end를 구분한다. 개발911/523b825c·agent1 미공급·보존자료/기존 TEST 유지·완료 TEST ELF4개 보존 이동·원문/현재 fixture 이동0·전수/실제GPU/35DB접근0이다.
+
+**다음 필수:** 막힌 frame 제어의 입력 소실→기존 원래 pidfd 독립 중지 연결/경쟁·원래 FD/전체 producer/frame 소실 보존·불확실 transaction/실제 IO·host 복구·적격 실제 backend→같은 P1 비영GPU/LWS·지원 다중노드 정산→동일P2/P3/RC·최종 전수다. 사본/timeout/종료를 물리 권위로 쓰거나 완료 중지/설치·관리 이동을 반복하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — manager 소실의 기동·admission 경계 / 관련410 통과
 
 [계약](../../design/original-manager-effect-boundary.md) · [검증](../../evidence/original-manager-effect-boundary-2026-10-29.json). 원래 manager 종료 뒤에도 후속 기동/admission을 허용하던2실패를 재현·보정했다. 기존 pidfd/peer의 deny-only 검사를 기동6지점과 admission 전후에 연결하고 전체 custody·이미 발행한 SELF/spawn 기록·기존 정리/Raw를 유지했다. 새 keeper/권위/회계기는 없다.
 

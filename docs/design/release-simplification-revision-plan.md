@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 새 효과와 이미 발행된 기록·원래 정리의 조건 분리
+## v0.829 후속 현재 — native 생성과 기존 재개방의 조건 분리
+
+[계약](native-journal-existing-store.md) · [검증](../evidence/native-journal-existing-store-2026-10-29.json). S1에서 이미 분리한 생성/복구 원칙을 공통 native 저장소에도 적용했다. 기존 재개방은 lock/DB를 만들거나 모드를 변환하지 않고 원래 pin·signed scope를 검증한다. 이미 commit된 원문과 불확실 응답을 보존하며 새 복구기/권위/회계기를 만들지 않는다. 엄격 raw sidecar/Close/fact/current 및 기존 native 정리는 유지한다.
+
+관련13전체파일589수집/실행/통과(신규21)·같은4451 SHA·감사79참조·예비217 가산0·기존 TEST 변경0이다. 개발911/523b825c 미공급·실제GPU/전수/35DB접근0이다. 다음은 막힌 frame의 입력 소실→기존 pidfd 독립 중지와 원래 FD/전체 frame·host 소실/실제 IO·적격 backend→같은P1 비영 정산/다중노드→동일P2/P3/RC·최종 전수다. 완료 중지/검사/설치·선택 기능을 반복하지 않는다.
+
+## v0.829 후속 이력 — 새 효과와 이미 발행된 기록·원래 정리의 조건 분리
 
 [계약](original-manager-effect-boundary.md) · [검증](../evidence/original-manager-effect-boundary-2026-10-29.json). 기존 pidfd watcher/출판 연결을 재사용해 manager 소실 뒤 신규 기동/admission만 거절한다. 이미 발생한 SELF 배치의 결속·daemon 응답 기록과 기존 stop/close/Owned·Raw에는 생존 조건을 추가하지 않았다. 전환 중 전체 current를 반복하던 초기 거절은 parent-only 검사를 분리하되 전체 custody/peer guard를 유지해 보정했다. 새 guardian/권위/회계기는 없다.
 

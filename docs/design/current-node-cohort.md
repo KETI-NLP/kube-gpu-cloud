@@ -1,6 +1,12 @@
 # P1-O3/R2-A — 실제 기동 대상의 전체 소스 cohort 정합
 
-## 최신 개발911/fbce56d3 — manager 소실의 후속 효과 차단 / 실제 cohort 미전환
+## 최신 개발911/523b825c — native 기존 store 보존 / 실제 cohort 미전환
+
+[계약](native-journal-existing-store.md) · [검증](../evidence/native-journal-existing-store-2026-10-29.json). agent 공통 저장소1모듈에서 기존 재개방의 대체 lock/DB 생성·live 경로 교체를 보정했다. record/replay/schema·엄격 raw guard·중앙 회계는 유지한다. 같은4451 SHA·관련13전체파일589수집/실행/통과(신규21)·감사79참조다.
+
+개발911/**523b825ce8139167d1876d7c3f745afbe8006af2c22a9d0e093f9c8387f83a21** 미공급·실제 ARM b0b5/중앙317은 이전 이력·이번 실제 환경/35DB접근0이다. 필요한 후보에 미공급 cohort를 고정한다. 전체 FD/생산자/frame·막힌 IO·host 복구/적격 backend와 같은P1 비영 정산/다중노드→동일P2/P3/RC·최종 전수는 미완료다.
+
+## 이전 개발911/fbce56d3 — manager 소실의 후속 효과 차단 / 실제 cohort 미전환
 
 [계약](original-manager-effect-boundary.md) · [검증](../evidence/original-manager-effect-boundary-2026-10-29.json). agent2모듈에서 기존 원래 manager pidfd/peer 검사를 기동 내부·admission 전후에 연결했다. 이미 발행된 SELF/spawn 기록과 원래 정리·전체 custody는 유지한다. 같은4448 SHA·관련13전체파일410수집/실행/통과(신규21)·감사77참조다.
 

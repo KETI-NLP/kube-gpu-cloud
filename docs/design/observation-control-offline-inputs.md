@@ -1,6 +1,12 @@
 # 관측 제어 offline 설치 입력과 최신 개발910의 공급 경계
 
-## 최신 개발911/fbce56d3 — manager 소실의 후속 효과 차단 / 미공급
+## 최신 개발911/523b825c — native 기존 store 보존 / 미공급
+
+[계약](native-journal-existing-store.md) · [검증](../evidence/native-journal-existing-store-2026-10-29.json). agent 공통 저장소 모듈1개 변경·package payload **911파일 / 523b825ce8139167d1876d7c3f745afbe8006af2c22a9d0e093f9c8387f83a21**다. 기존 lock/DB만 재개방하고 원래 pin·signed scope·모드를 검사한다. 원래 schema/replay/엄격 raw guard·중앙 회계는 유지한다. 관련13전체파일589수집/실행/통과(신규21)·같은4451 SHA·감사79참조다.
+
+새 wheel/캡슐/host/중앙 공급0·실제 ARM b0b5/중앙317은 이전 이력이다. 필요한 후보에 미공급 cohort를 함께 고정한다. 원래 FD/전체 producer/frame·막힌 IO·host 복구/적격 backend와 같은P1 비영 정산/다중노드→동일P2/P3/RC·최종 전수는 남는다. 완료 공급/중지/설치를 반복하지 않으며 첫 배포판 미완료다.
+
+## 이전 개발911/fbce56d3 — manager 소실의 후속 효과 차단 / 미공급
 
 [계약](original-manager-effect-boundary.md) · [검증](../evidence/original-manager-effect-boundary-2026-10-29.json). agent2모듈 변경·package payload **911파일 / fbce56d3a7771151bc750b416b6052969a00f958f59ee0081faf28730a8570af**다. 기존 parent pidfd/peer를 기동/admission에 연결하되 전체 custody·이미 발행한 SELF/spawn 기록·기존 정리/Raw는 유지한다. 관련13전체파일410수집/실행/통과(신규21)·같은4448 SHA·감사77참조다.
 

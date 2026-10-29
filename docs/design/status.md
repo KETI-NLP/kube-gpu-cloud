@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — manager 소실 뒤 후속 효과 차단 / 관련410 통과
+# v0.829 후속 현재 — native 복구의 기존 store 보존 / 관련589 통과
+
+[원인·계약](native-journal-existing-store.md) · [검증](../evidence/native-journal-existing-store-2026-10-29.json). 기존 native journal의 create=False가 대체 lock/DB를 생성하거나 live 경로 교체를 허용하던5실패를 재현·보정했다. 기존 lock만·SQLite mode=rw·signed scope 선검증/모드 변환 거절·원래 directory/lock/DB pin을 읽기/append 전후에 연결했다. 기존 record/replay/schema·native crash rollback·엄격 raw sidecar/Close/fact/current·중앙 회계는 유지하며 새 store/권위/회계기는 없다.
+
+같은4451 SHA·관련13전체파일 **589수집/589실행/589통과(신규21)**·190+236+163 중복0·실패/오류/skip0·경고6·JUnit 합1429.904초·새/tmp PG 종료/pidfile0·감사79참조다. 실제 자기 저장소 writer SIGKILL/미완료 transaction/확정 이력 재생과 TEST GPU/Root/driver/end를 구분한다. 예비217 가산0·기존 TEST 변경0·전수/실제GPU/35DB접근0·SQL64/lock/원본11/동결45 유지다. 완료 TEST ELF4개만 해시/bytes/owner/mode 대조 보존 이동·원문/SQLite/socket/현재 fixture 이동·보존 자료 삭제0이다.
+
+개발 **911/523b825c**·agent1모듈 변경·미공급·실제 ARM b0b5/중앙317은 이전 이력이다. **다음 개발·시험:** 막힌 frame 제어 중 입력 소실의 독립 원래 pidfd 중지·원래 FD/전체 producer/frame 소실의 독립 보존/제어·불확실 native transaction/실제 IO/host 복구·적격 allocation/end/fence→같은 실행 P1 source/S1/Raw/archive/headACK/current·비영GPU/LWS/지원 다중노드 정산→동일P2/P3/고정RC·최종 전수다. 원래 Root/PID 사본 채택·없는 raw/Close 생성·완료 중지/같은 설치·Rancher 이동 반복 없이 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — manager 소실 뒤 후속 효과 차단 / 관련410 통과
 
 [원인·계약](original-manager-effect-boundary.md) · [검증](../evidence/original-manager-effect-boundary-2026-10-29.json). 실제 자기 CPU manager 종료 뒤에도 runtime 내부 기동/admission이 통과하던2실패를 재현했다. 기존 보존 pidfd/peer 검사를 기동6지점·admission 읽기 전후에 연결했다. 전체 publisher custody/current는 유지하며 알려진 SELF 결속·이미 발행한 spawn 응답과 기존 stop/close/Owned·Raw는 생존 조건과 분리한다. 새 guardian/권위/회계기/SQL은 없다.
 
