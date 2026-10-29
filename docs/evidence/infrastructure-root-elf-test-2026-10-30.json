@@ -1,0 +1,93 @@
+{
+  "schema": "gpu-platform.infrastructure-root-elf-test.v1",
+  "date": "2026-10-30",
+  "base_commit": "0e177ec71058b1cccdf5bfb6ae7038f57b92bc0d",
+  "development": "v0.829-followup",
+  "database_schema": 64,
+  "product_files": 915,
+  "product_sha256": "8863a200aedca8a7afa67022b4a1bb68ac004d96741045ef4b1575c9e138ecf8",
+  "product_script_changes": 0,
+  "test_changes": {
+    "file": "tests/test_runtime_gpu_infrastructure.py",
+    "functions": [
+      "test_actual_local_cached_executable_rejects_FD_identity_drift",
+      "test_actual_local_original_executable_and_pidfd_not_host_GPU_custody"
+    ],
+    "fixture": "root_owned_python_child",
+    "other_AST_unchanged": true,
+    "old_assertion_expressions_preserved": 3,
+    "fixture_guard_assertions_added": 3,
+    "other_source_hashes_unchanged_before_docs": 4486,
+    "new_TEST_cases": 0,
+    "root_owner_guard_weakened": false,
+    "root_permissions_granted": false
+  },
+  "stopped_development_tail": {
+    "root": "/home/san/backup/gpu_platform/development-regression-archive-tail.0ecffgkn",
+    "source_files": 4487,
+    "source_unchanged": true,
+    "planned_cases": 8464,
+    "terminal_batches": 56,
+    "selected_collected": 3459,
+    "accepted_exit0_cases_history_only": 3331,
+    "nonzero_partial_passes_excluded": 74,
+    "nonzero_batches": 2,
+    "original_call_failures": 2,
+    "remaining_development_ids": 5133,
+    "all_original_runners_terminal": true,
+    "new_tmp_postmaster_pidfiles": 0,
+    "exact_new_tmp_PostgreSQL_processes": 0,
+    "audit_refs_reverified": 971,
+    "audit_sha256": "df3e93b28e053042191c9de8e879c9a1e05cb90e0d1f46bf3ef7017efb08fafc",
+    "public_TEST_ELF_recoverably_archived": {"files": 1, "bytes": 15318811},
+    "Raw_DB_keys_canonical_native_moved": false
+  },
+  "related_whole_files": [
+    "tests/test_runtime_gpu_infrastructure.py",
+    "tests/test_runtime_gpu_allocation_end.py",
+    "tests/test_runtime_cri_peer.py",
+    "tests/test_scoped_runtime_guard.py"
+  ],
+  "related": {
+    "collected": 289, "executed": 289, "passed": 289,
+    "failed": 0, "errors": 0, "skipped": 0, "warnings": 2,
+    "JUnit_seconds": 28.465,
+    "source_files": 4487,
+    "source_before_after_equal": true,
+    "new_tmp_PostgreSQL_pidfiles": 0,
+    "exact_new_tmp_PostgreSQL_processes": 0,
+    "retained_fixture_bytes": 4177920,
+    "Root_GPU_positive_projections": "TEST",
+    "actual_cluster_GPU": false
+  },
+  "full_collection": {
+    "collected": 32240, "executed": 0,
+    "ordered_ids_equal_previous": true,
+    "source_equal_related": true,
+    "full_execution_accepted": false
+  },
+  "actual_owner_probe": {
+    "uid": 1000,
+    "host_pid_namespace": 4026531836,
+    "venv_ELF_owner": 1000,
+    "base_ELF_owner": 0,
+    "ELF_bytes_equal": true,
+    "ELF_sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+    "user_owned_original_executable_rejected": true,
+    "FD_count_unchanged": true,
+    "root_owner_projection": false,
+    "diagnostic_cases_not_added": 1
+  },
+  "audit": {
+    "root": "/home/san/backup/gpu_platform/platform/.local/regression-evidence/infrastructure-root-elf.Y8AGVE6n",
+    "refs": 30,
+    "sha256": "1ad473be7d6692155038425f02088b6915b8baaa7e222cb6de6b2ceba1577ae2"
+  },
+  "preserved35DB_access": false,
+  "SQL_lock_original11_frozen_changes": 0,
+  "cluster_GPU_Secret_PVC_Unknown_Credit_slot_changes": 0,
+  "previous_privileged_host_query_retried_or_bypassed": false,
+  "whole_project_execution_accepted": false,
+  "actual_P1_P2_P3_RC_accepted": false,
+  "first_release_complete": false
+}

@@ -1,6 +1,14 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-## v0.829 후속 현재 — archive 참조 검토 누락 보정 / 관련126 통과
+## v0.829 후속 현재 — root 소유 ELF의 TEST 가정 보정 / 관련289 통과
+
+[원인·fixture·시험 경계](docs/design/infrastructure-root-elf-test.md) · [검증](docs/evidence/infrastructure-root-elf-test-2026-10-30.json). 잔여 개발 회귀에서 사용자 소유 venv Python을 root 소유 ELF로 가정한 실제 로컬 시험2건이 실패했다. 제품 root-owner 검사는 그대로 두고 실제 root 소유 base Python을 원래 사용자 UID의 자기 CPU child로 실행하도록 두 시험/공유 fixture만 보정했다. 기존 단언3개·나머지 AST를 유지하고 소유권/모드/동일 UID 검사3개를 추가했다.
+
+관련4전체파일 **289수집/289실행/289통과**·실패/오류/skip0·경고2·동일4487 SHA·JUnit28.465초·새PG0이다. **전체32,240은 수집만/전수 실행0**이며 ordered ID는 이전과 같다. 실제 사용자 소유 ELF 거절·FD 불변 진단과 TEST Root/GPU 양성을 구분한다. 이전56묶음 종료·exit0 고유3,331통과·비정상 부분74통과 제외·감사971참조 재대조·새 감사30참조다. 제품915/8863·SQL64/lock/원본11/동결45·보존35DB 유지·실제 cluster/GPU 작업0이다.
+
+**다음:** 명시적 잔여 개발5,133 검증·발견 결함 보정, 미해결 host 읽기 범위 해결 뒤 같은915 실제 Root/IO·컨테이너/host 복구·적격 allocation/end/fence → 같은 실행 비영GPU/LWS/지원 다중노드 중앙 정산 → 동일P2/P3/RC·고정 최종 전수다. 이전 privileged 조회 재시도/우회·과거 Unknown 전체 해제·완료 공급/관리 이동·선택 기능 추가0이며 첫 배포판은 미완료다.
+
+## v0.829 후속 이력 — archive 참조 검토 누락 보정 / 관련126 통과
 
 [원인·검토·시험 경계](docs/design/archive-keeper-reference-review.md) · [검증](docs/evidence/archive-keeper-reference-review-2026-10-30.json). 잔여 개발 회귀에서 기존 FD 보관자의 subprocess import가 명시적 검토 목록에서 빠진 1실패를 확인했다. 제품/probe를 바꾸지 않고 정확한 경로 항목 하나만 추가했으며 나머지 AST·기존 단언을 유지했다. 원래219묶음 종료·exit0 고유8,028통과·비정상 부분126통과 제외·새PG0·동일4485 SHA를 감사했다.
 

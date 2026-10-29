@@ -6,6 +6,7 @@ only the separate local executable/pidfd test uses original real OS handles.
 
 import json
 import os
+import stat
 import struct
 import subprocess
 import sys
@@ -13,6 +14,7 @@ import threading
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 from dataclasses import asdict, replace
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -700,11 +702,48 @@ def test_original_fixed_service_reader_closes_on_readback_or_namespace_loss(
     assert ("manager", 1) in s.state["closed"]
 
 
-def test_actual_local_cached_executable_rejects_FD_identity_drift(monkeypatch):
-    identity = ShimIdentity.inspect_kernel(os.getpid())
+@pytest.fixture
+def root_owned_python_child():
+    """Root-owned ELF, not a root process, host participant or GPU authority.
+
+    A --copies venv owns its Python ELF as the test user. Use the real base
+    runtime instead; never project st_uid or weaken the product's root check.
+    """
+    executable = Path(sys.base_prefix) / "bin" / (
+        f"python{sys.version_info.major}.{sys.version_info.minor}"
+    )
+    info = executable.stat()
+    assert stat.S_ISREG(info.st_mode) and info.st_uid == 0
+    assert info.st_mode & 0o111 and not info.st_mode & 0o6022
+    child = subprocess.Popen(
+        [
+            str(executable),
+            "-I",
+            "-B",
+            "-c",
+            "import sys;print('ready',flush=True);sys.stdin.buffer.read()",
+        ],
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+    )
+    try:
+        assert child.stdout.readline() == b"ready\n"
+        assert ShimIdentity.inspect_kernel(child.pid).uid == os.getuid()
+        yield child
+    finally:
+        if not child.stdin.closed:
+            child.stdin.close()
+        child.wait(timeout=5)
+        child.stdout.close()
+
+
+def test_actual_local_cached_executable_rejects_FD_identity_drift(
+    monkeypatch, root_owned_python_child
+):
+    identity = ShimIdentity.inspect_kernel(root_owned_python_child.pid)
     pinned = module._InfrastructureExecutable(identity)
     try:
-        fd = os.open(f"/proc/{os.getpid()}/exe", os.O_RDONLY | os.O_CLOEXEC)
+        fd = os.open(f"/proc/{root_owned_python_child.pid}/exe", os.O_RDONLY | os.O_CLOEXEC)
         try:
             assert pinned.current(fd, identity.pid) == identity.executable_sha256
             original_fstat = os.fstat
@@ -761,21 +800,12 @@ def test_explicit_v2_host_inputs_same_scope_and_no_legacy_silent_exception(decla
         inputs(v)
 
 
-def test_actual_local_original_executable_and_pidfd_not_host_GPU_custody():
-    child = subprocess.Popen(
-        [
-            sys.executable,
-            "-I",
-            "-B",
-            "-c",
-            "import sys;print('ready',flush=True);sys.stdin.buffer.read()",
-        ],
-        stdin=subprocess.PIPE,
-        stdout=subprocess.PIPE,
-    )
+def test_actual_local_original_executable_and_pidfd_not_host_GPU_custody(
+    root_owned_python_child,
+):
+    child = root_owned_python_child
     held = None
     try:
-        assert child.stdout.readline() == b"ready\n"
         identity = ShimIdentity.inspect_kernel(child.pid)
         held = module.InfrastructureKernelProcessHandle(identity)
         for _ in range(5):
@@ -793,7 +823,3 @@ def test_actual_local_original_executable_and_pidfd_not_host_GPU_custody():
     finally:
         if held is not None:
             held.close()
-        if child.stdin and not child.stdin.closed:
-            child.stdin.close()
-        child.wait(timeout=5)
-        child.stdout.close()
