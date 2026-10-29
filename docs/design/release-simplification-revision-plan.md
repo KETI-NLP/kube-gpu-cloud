@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 원래 pidfd·기존 중지/보존 경로 재사용
+## v0.829 후속 현재 — 수정 소스와 실제 설치의 경계 유지
+
+[공급](original-manager-lifetime-offline.md) · [검증](../evidence/original-manager-lifetime-offline-2026-10-29.json). 기존 pidfd/stop/drain/retention 보정을 공식 offline909/b0b5에 반영하고 설치 CPU 수명17·복구 정리8·staging 실패/경쟁/재시작16사례를 확인했다. 새 권위·회계기·프로토콜이나 선택 기능은 없다. 초기 출력 위치 오류는 제품 /tmp-only 검사를 유지해 helper 경로만 바로잡았고 성공한 wheel/native 빌드는 반복하지 않았다.
+
+직전254는 동일 소스 재사용·이번 새pytest/PG/전체 회귀0이다. 다음은 기존 승인/현재 신원 대조 후 새 ARM 실제 비활성 설치·재개방/CPU 수명이며, 실제 전체 소실/막힌 IO 내구 복구·적격 allocation/end/fence→같은 실행 P1/비영GPU/LWS/지원 다중노드→동일P2/P3/고정RC·최종 전수는 여전히 필수다. 현재 공급을 GPU/정산 수용으로 올리거나 과거26f4 설치를 새b0b5 수용으로 표시하지 않는다. 실제 변경·35DB접근0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 원래 pidfd·기존 중지/보존 경로 재사용
 
 [계약](original-manager-lifetime.md) · [검증](../evidence/original-manager-lifetime-2026-10-29.json). 별도 owner 채택/회계기/프로토콜 대신 이미 전달된 manager process pidfd와 서비스 stop Event를 재사용한다. ACK 뒤 감시 준비를 S1 쓰기 전에 확인하고 기존 drain/실패 retention으로 연결했다. 빈 poll·부분 스레드 종료·감시 오류를 물리 반환/fence로 올리지 않는다. 자식 자체/host 상실·진행 중 native IO의 강제 취소는 미해결이다.
 

@@ -1,0 +1,91 @@
+{
+  "date_KST": "2026-10-29",
+  "baseline": "23572fbf15db569b49bfc42780ee7d85bd7ccc94",
+  "development": "v0.829 follow-up",
+  "schema": "064",
+  "evidence_level": "LOCAL offline wheels/capsules and real installed CPU/process pidfd; fault injection is TEST; no actual host/ARM/GPU/source acceptance",
+  "payload": {
+    "files": 909,
+    "sha256": "b0b5caecaa752ec92ae9923dfdc2b2f9366dee06f91e3b8a119d1e81a1f330e2",
+    "changed_from_previous_26f4_supply": ["gpu_platform_agent/runtime_kubelet_command.py", "gpu_platform_agent/runtime_kubelet_manager.py"],
+    "capsule_artifacts_each": 45,
+    "changed_artifacts_each": ["runtime.toml", "wheelhouse/product/gpu_platform_agent-0.1.0-py3-none-any.whl"],
+    "unchanged_artifacts_each": 43,
+    "credential_key_or_database_data_included": false
+  },
+  "installed_checks": {
+    "product_wheels": 7,
+    "dependency_wheels": 31,
+    "CLI_entry_points": 27,
+    "runtime_imports": 51,
+    "recovery_help_commands": 3,
+    "entire_installed_payload_files": 909,
+    "installed_CPU_manager_lifetime_cases_passed": 17,
+    "concurrent_close_callers": 32,
+    "actual_disposable_CPU_process_exit_and_thread_only_exit_distinguished": true,
+    "TEST_poll_and_Thread_start_fault_injection": true,
+    "installed_recovery_cleanup_cases_passed": 8,
+    "source_constructor_AST_checked": 2,
+    "required_memory_output_contract_cases": 4,
+    "cold_storage_tamper_rejected_and_original_bytes_restored": true,
+    "standalone_FIRST_AST_and_SHA_checked": true,
+    "development_dependency_or_source_import_bridge_used": false
+  },
+  "capsules": {
+    "amd64": {"bytes": 144107520, "sha256": "bf3ad4124c6f791a0303b60111ab9da8b0c798fbc68bf3893e9e5e1a0af7ef1a", "manifest_sha256": "a8540fcc0dcd9276a50ac1943390513b304a4dc46c5308a62f33958b1e55f133"},
+    "arm64": {"bytes": 138639360, "sha256": "d36b273f0cf8045387661bb1d9bfaf5fd689a10b707b5ce8ff8920e7013bc5bc", "manifest_sha256": "9d33f71ff2f72b2c82d141a4d0e0b7b6a21b3abc981d90bb473a162f45752fce"},
+    "native_ELF6_bytes_unchanged": true,
+    "build_tools161_upstream1409_preserved": true,
+    "files_SHA_bytes_modes_verified_each": 46,
+    "staging_failure_race_restart_cases": 16,
+    "staging_child_processes": 18,
+    "race_winners": 2,
+    "expected_rejections": 16,
+    "completed_or_partial_outputs_adopted": false,
+    "ARM_executed": false
+  },
+  "initial_failure_and_corrected_resume": {
+    "initial_pipeline_exit": 1,
+    "initial_pipeline_seconds": 135.781,
+    "initial_capsule_stage_failures": 2,
+    "cause": "Local helper placed capsule outputs under backup build volume, but official generator requires private /tmp output",
+    "failed_capsule_output_leaves_created": false,
+    "successful_wheel_native_or_install_builds_repeated": false,
+    "corrected_resume_exit": 0,
+    "corrected_resume_seconds": 35.079,
+    "product_output_permission_or_identity_checks_relaxed": false,
+    "completed_own_synthetic_fixtures_moved_to_preservation_volume_with_mode_bytes_SHA_verified": true,
+    "actual_raw_DB_or_previous_installation_removed_or_moved": false
+  },
+  "delivery": {
+    "metadata": ".local/release-manager-offline-b0b5caecaa75/delivery.json",
+    "files": 5,
+    "directory_mode": "0700",
+    "file_mode": "0600",
+    "exclusive_creation_SHA_and_fsync_verified": true,
+    "previous_inputs_overwritten": false,
+    "actual_host_installation": false
+  },
+  "regression_and_preservation": {
+    "previous_related_collected_executed_passed": 254,
+    "previous_related_new_cases": 18,
+    "same_product_scripts_TEST_bytes_reverified_and_result_reused": true,
+    "new_pytest_collected_executed_passed": 0,
+    "new_PostgreSQL_fixture": 0,
+    "whole_project_regression_executed": 0,
+    "source_files_SHA_before_after_verified": 4405,
+    "prior_supply_references_verified": 203,
+    "prior_related_references_verified": 67,
+    "SQL64_uv_lock_original11_frozen45_preserved": true,
+    "preserved35DB_access": false,
+    "actual_cluster_requeried_or_changed": false,
+    "GPU_hook_source_key_Unknown_Credit_or_slot_changes": false
+  },
+  "audit": {
+    "path": "/home/san/backup/gpu_platform/platform/.local/gp-manager-offline.pk9fojaY/audit-result.json",
+    "sha256": "f3e895df4a7499a5794f78b7c69aae1085e7758ec9550c8efc60c6252daf8d84",
+    "references": 319
+  },
+  "next": "Fresh approved ARM inactive b0b5 install/reopen/CPU lifetime; durable child/host loss and blocked IO recovery plus qualified actual allocation/end/fence; same-execution P1/nonzero GPU/LWS/multinode settlement, same-install P2/P3/fixed RC/final regression",
+  "first_release_complete": false
+}

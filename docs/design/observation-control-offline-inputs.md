@@ -1,6 +1,12 @@
 # 관측 제어 최신909의 offline 설치 입력
 
-## 현재 개발909/b0b5 — manager 수명 감시2모듈 / 새 공급 필요
+## 현재 공급909/b0b5 — 수명 감시 보정 wheel/양 V6 완료
+
+[공급 계약·전체 SHA](original-manager-lifetime-offline.md) · [검증](../evidence/original-manager-lifetime-offline-2026-10-29.json) · [전달 metadata](../../.local/release-manager-offline-b0b5caecaa75/delivery.json). 전체909 payload `b0b5caecaa752ec92ae9923dfdc2b2f9366dee06f91e3b8a119d1e81a1f330e2`를 새 wheel7/양 V6로 공급했다. 변경은 agent2모듈·각 capsule artifact2개(runtime.toml/agent wheel)이며 native6/나머지43/installer/FIRST는 그대로다.
+
+amd64 tar144107520/SHA `bf3ad4124c6f791a0303b60111ab9da8b0c798fbc68bf3893e9e5e1a0af7ef1a`, arm64 tar138639360/SHA `d36b273f0cf8045387661bb1d9bfaf5fd689a10b707b5ce8ff8920e7013bc5bc`다. 설치909/CLI27/import51/help3·installed CPU 수명17/복구 정리8·staging16사례/18child를 로컬 수용했다. 초기 출력 위치 거절은 보존하고 공식 /tmp-only gate를 그대로 지켜 재개했다. 직전254 같은 소스 재사용·새pytest/PG/전수0·실제 host/ARM/GPU/source 수용0이다. 다음은 새 ARM의 승인/현재 신원 확인→비활성 실제 설치·재개방/CPU 수명이다. 옛26f4 입력과 실제 중앙317·원문/35DB는 유지한다.
+
+## 이력 개발909/b0b5 — manager 수명 감시2모듈 / 당시 공급 필요
 
 [계약](original-manager-lifetime.md) · [검증](../evidence/original-manager-lifetime-2026-10-29.json). 원래 process pidfd 감시를 기존 서비스 stop 경로에 연결한 `runtime_kubelet_command.py`·`runtime_kubelet_manager.py`가 직전26f4 공급과 다르다. 개발909 SHA `b0b5caecaa752ec92ae9923dfdc2b2f9366dee06f91e3b8a119d1e81a1f330e2`이며 **새 wheel/양 아키텍처 캡슐·설치 CPU 수명 검증이 다음**이다. 이번 빌드/실제 공급0·관련254수집/실행/통과(신규18)·전체 회귀0이다. 아래 “package 불변/재빌드 안 함”은 이전 EOF-only 증분 당시 이력이다.
 

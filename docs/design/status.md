@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — 원래 manager 프로세스 소실을 기존 중지 경로에 연결
+# v0.829 후속 현재 — 수명 감시909/b0b5 offline 공급·설치 CPU 수용
+
+[공급 계약](original-manager-lifetime-offline.md) · [검증](../evidence/original-manager-lifetime-offline-2026-10-29.json). 직전 agent2모듈을 새 wheel7/양 아키텍처 V6에 반영했다. 설치909 bytes·CLI27/import51/help3·설치된 실제 CPU/pidfd 수명17경우·기존 복구 정리8/source AST2·cold/memory/FIRST를 수용했다. native6 bytes·tool161/upstream1409·SQL64/lock은 유지한다. 각45artifact 중 runtime.toml/agent wheel2개만 변경·43개 동일이다. 이는 로컬 설치 수용이며 실제 ARM/host/GPU/source/S1/정산 수용은 아니다.
+
+양쪽 staging 실패·경쟁·재시작16사례/18child·성공2/예상 거절16·새0700/0600 전달5파일·4405 SHA·감사319참조를 확인했다. 초기 pipeline1/캡슐2실패는 helper가 공식 /tmp-only 출력 조건을 어긴 원인이며, 제품 gate 변경 없이 새/tmp에서 재개 exit0/35.079초다. 통과 wheel/native 재빌드0·초기 실패 보존·합성 fixture만 검증 후 보존 볼륨 이동이다. 같은 소스254수집/실행/통과는 재사용·**이번 새 pytest/새PG/전체 회귀0**·35DB 접근/실제 변경0이다.
+
+**다음 개발·시험:** 기존 승인·현재 권한/UID/boot 대조→새b0b5 ARM의 실제 비활성 설치·독립 재개방·설치 CPU 수명→자식 자체/host 소실·막힌 in-flight 내구 복구 및 적격 실제 allocation/end/fence→같은 실행 P1 source/S1/Raw/archive/headACK/current·기존 비영GPU/LWS/지원 다중노드→동일P2/P3/고정RC·최종 전수다. 실제 ARM26f4/중앙317은 이전 이력이며 이번 재조회0이다. 완료 공급/EOF/v620 준비·Rancher 이동을 반복하지 않고 첫 배포판 미완료를 유지한다.
+
+# v0.829 후속 이력 — 원래 manager 프로세스 소실을 기존 중지 경로에 연결
 
 [계약·한계](original-manager-lifetime.md) · [검증](../evidence/original-manager-lifetime-2026-10-29.json). 기존 publication ACK 후 원래 manager pidfd를 유지·복제해 별도 스레드로 감시하고 실제 종료/감시 실패에 기존 서비스 stop Event를 설정한다. 첫 writable S1 전 준비/current·요청/기동/current를 확인한다. 빈 poll/일부 스레드 종료는 전체 프로세스 종료가 아니며, 자기 duplicate만 정리하고 기존 drain/미확정 custody retention을 재사용한다. 새 PID 탐색/신호·강제 native IO 취소·물리 반환/fence·중앙 환급 권위는 없다. 자식 자체/host 소실을 견디는 별도 fault domain은 아니다.
 

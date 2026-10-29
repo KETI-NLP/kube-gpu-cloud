@@ -1,6 +1,12 @@
 # P1-O3/R2-A — 실제 기동 대상의 전체 소스 cohort 정합
 
-## 최신 개발 소스 — manager 수명 감시909/b0b5 / 실제 공급 전
+## 최신 로컬 공급 — manager 수명 감시909/b0b5 / 실제 host 적용 전
+
+[계약](original-manager-lifetime-offline.md) · [검증](../evidence/original-manager-lifetime-offline-2026-10-29.json). 새 wheel7/양 V6·설치909 SHA/CLI27/import51/help3·설치 CPU 수명17/복구 정리8·staging16사례/18child를 확인하고 전달5파일을 보존했다. native6 bytes·기존43artifact는 같고 runtime.toml/agent wheel2개만 달라졌다. 4405 SHA·감사319참조·기존254 같은 소스 재사용·새pytest/PG/전수0이다.
+
+이번 실제 cluster 재조회/host 설치/ARM 실행/GPU/source/Unknown/Credit 변경·35DB접근0이다. **실제 설치 이력은 여전히 ARM26f4/중앙317**이며 새b0b5 수용이 아니다. 다음은 현재 승인·권한/UID/boot 대조 후 새 ARM 비활성 설치·독립 재개방·CPU 수명, 이어 자식 자체/host 소실·막힌 IO 내구 복구/적격 실제 backend와 같은 실행 P1/비영GPU/LWS/지원 다중노드→동일P2/P3/고정RC·최종 전수다.
+
+## 이력 개발 소스 — manager 수명 감시909/b0b5 / 당시 공급 전
 
 [계약](original-manager-lifetime.md) · [검증](../evidence/original-manager-lifetime-2026-10-29.json). agent2모듈의 manager process pidfd 감시를 기존 stop Event·drain/retention에 연결했다. 개발909 SHA는 `b0b5caecaa752ec92ae9923dfdc2b2f9366dee06f91e3b8a119d1e81a1f330e2`이며 새 wheel/캡슐/host/중앙 공급은 아직0이다. 아래 실제 ARM26f4/중앙317 이력에는 이 감시자가 없다. 이번 실제 환경 재조회·GPU/source/Unknown/Credit 변경·35DB접근0이다.
 

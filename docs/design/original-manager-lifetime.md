@@ -2,6 +2,8 @@
 
 기준 `a3e62c8b` / v0.829 후속 / DB schema064. [검증](../evidence/original-manager-lifetime-2026-10-29.json). P1-O3/R2에서 **frontend 자식은 살아 있으나 원래 manager 프로세스가 사라진 경우**를 기존 서비스 중지 경로에 연결한다. 전체 host/자식 소실 복구나 실제 GPU 반환/fence 수용은 아니다.
 
+후속 [offline 공급·설치 CPU 검증](original-manager-lifetime-offline.md)은 완료했다. 아래 미공급/공급 다음이라는 설명은 이 구현 증분 당시 이력이며, 현재는 새 ARM 실제 비활성 설치·재개방/CPU 수명 수용이 다음이다.
+
 ## 원인과 구현 범위
 
 [직전 EOF 보정](original-installer-eof-guardian.md)은 살아 있는 원격 프레임이 입력 EOF를 읽었을 때만 원래 frontend stop을 요청한다. 프레임 자체가 종료되거나 명령 루프가 막히면 그 분기에 도달하지 못한다. 기존 frontend 자식의 publication은 원래 manager의 신원/pidfd를 검증하지만, ACK 이후에는 그 handle을 바로 닫아 별도 수명 감시가 없었다. 이것은 코드상 종료 공백이며, 기록되지 않은 과거 실제 health 내부 예외의 원인이라고 소급 확정하지 않는다. 불필요했던 Spark Ollama의 정상 중지는 [별도 실제 이력](unneeded-work-and-stop-2026-10-28.md)이다.

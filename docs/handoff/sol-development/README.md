@@ -1,6 +1,10 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 원래 manager 수명 감시 / 개발909/b0b5 미공급
+## v0.829 후속 현재 — 수명 감시909/b0b5 offline 공급 / 실제 적용 전
+
+[최신 상태](../../design/status.md) · [공급 계약](../../design/original-manager-lifetime-offline.md) · [검증](../../evidence/original-manager-lifetime-offline-2026-10-29.json). 보정 agent2모듈을 wheel7/양 V6에 반영하고 설치909 bytes·CPU 수명17/복구 정리8·staging16사례/18child를 확인했다. 기존254는 동일 소스 재사용·새pytest/PG/전수·실제 host/ARM/GPU/Unknown/Credit 변경/35DB접근0이다. 다음은 현재 승인/신원 확인 후 새 ARM 비활성 실제 설치·재개방/CPU 수명→전체 소실/막힌 IO 내구 복구·적격 실제 backend→같은 실행 P1/비영GPU/LWS/지원 다중노드→동일P2/P3/고정RC·최종 전수다. 첫 배포판 미완료이며 완료 공급/진단·Rancher 이동을 반복하지 않는다.
+
+## v0.829 후속 이력 — 원래 manager 수명 감시 / 개발909/b0b5 미공급
 
 [최신 상태](../../design/status.md) · [계약](../../design/original-manager-lifetime.md) · [검증](../../evidence/original-manager-lifetime-2026-10-29.json). 원래 manager process pidfd 종료를 기존 서비스 stop Event·drain/미확정 custody 보존에 연결했다. 관련254수집/실행/통과(신규18)·실제 cluster/GPU/Unknown/Credit 변경/35DB접근0이다. 개발909/b0b5의 agent2모듈은 실제 ARM26f4/중앙317과 달라 새 공식 offline 공급·설치 CPU 수명이 다음이다. 자식 자체/host 소실·막힌 IO 내구 복구·적격 실제 allocation/end/fence→같은 실행 P1/비영GPU/LWS/지원 다중노드→동일P2/P3/고정RC·최종 전수는 남으며 첫 배포판 미완료다. Rancher 이동·완료 진단/서비스 중지를 반복하지 않는다.
 

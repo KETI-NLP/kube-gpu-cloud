@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 원래 manager 수명 감시 / 실제 공급과 전체 소실 복구 잔여
+## v0.829 후속 현재 — 수명 감시909/b0b5 공급 완료 / 실제 ARM 설치가 다음
+
+[계약](../../design/original-manager-lifetime-offline.md) · [검증](../../evidence/original-manager-lifetime-offline-2026-10-29.json). 새 wheel7/양 V6·전체909 bytes/CLI27/import51/help3·installed CPU 수명17/복구 정리8·staging16사례/18child를 수용했다. native6 bytes·나머지43artifact·SQL64/lock/원본11/동결45 유지·4405 SHA·감사319참조다. 초기 helper의 /tmp-only 출력 위반2실패를 보존하고 제품 gate 변경 없이 새/tmp에서 재개했다. 기존254는 같은 소스 재사용이며 새pytest/PG/전수·실제 변경/35DB접근0이다.
+
+**다음 개발·시험:** 기존 승인·현재 환경/권한/UID/boot→새b0b5 ARM 실제 비활성 설치·독립 재개방·설치 CPU 수명→P1-O3/R2 자식 자체/host 소실·막힌 native IO 내구 복구·적격 실제 allocation/end/fence→같은 실행 P1-O2 source/S1/Raw/headACK 유실·재전송/재시작/current·기존 비영GPU/LWS/지원 다중노드 정산→동일P2/P3/고정RC·최종 전수다. 이번 CPU/바이트 수용을 실제 source/물리 권위로 올리거나 완료 공급을 반복하지 않는다. 실제 ARM26f4/중앙317 유지 이력·이번 재조회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 원래 manager 수명 감시 / 실제 공급과 전체 소실 복구 잔여
 
 [계약](../../design/original-manager-lifetime.md) · [검증](../../evidence/original-manager-lifetime-2026-10-29.json). publication ACK 뒤 이미 검증된 원래 process pidfd를 유지·감시해 기존 서비스 stop Event에 연결했다. S1 쓰기 전 감시 준비·current 실패를 거절하며 빈 poll/부분 스레드 종료는 전체 소실로 올리지 않는다. 자기 FD만 정리하고 기존 drain/retention·중앙 회계 경로는 유지한다. 자식 자체/host 소실·막힌 native IO 강제 취소·GPU 반환/fence 수용은 아니다.
 
