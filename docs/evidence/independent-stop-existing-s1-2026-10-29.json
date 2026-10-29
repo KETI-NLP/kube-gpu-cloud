@@ -1,0 +1,82 @@
+{
+  "baseline": "9e1a8988402998d80cbac8d8404f34f3e1cc205c",
+  "development": "v0.829 follow-up",
+  "DB_schema": "064",
+  "contract": "docs/design/independent-stop-existing-s1.md",
+  "implementation": {
+    "product_files": 1,
+    "product_AST_only_existing_only_true_keyword": true,
+    "existing_original_S1_rw_mode_no_create_DDL_init_repair_or_migrate": true,
+    "pin_header_snapshot_and_current_Root_PID1_job_empty_parent_CAS_unchanged": true,
+    "new_guardian_authority_source_accountant_or_SQL": 0,
+    "new_operating_script_or_native_artifact": 0
+  },
+  "tests": {
+    "scope": "9 complete related files, two disjoint same-source chunks; not whole-project regression",
+    "whole_files": 9,
+    "collected": 441,
+    "executed": 441,
+    "passed": 441,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 4,
+    "new_cases": 16,
+    "new_cases_file": "tests/test_runtime_independent_stop_recovery.py",
+    "chunks": {"independent_control_and_S1": 259, "lifetime_EOF_and_Raw_recovery": 182},
+    "source_files_SHA_before_after_equal": 4429,
+    "literal_collection_JUnit_exact": true,
+    "duplicate_passes": 0,
+    "JUnit_seconds": 644.076,
+    "JUnit_seconds_is_sum_not_parallel_wall_time": true,
+    "fresh_tmp_PostgreSQL_pidfiles_after_teardown": [],
+    "evidence_level": "Actual local CPU processes/pidfds/SIGKILL/EOF/cooperative TERM, original lifetime/EOF helpers, SQLite locks and official CLI decoder/classes. Root/PID1/unit/cgroup/JobRemoved positives are TEST; pipe/SQLite wait is a CPU stand-in, not native GPU IO.",
+    "coverage": [
+      "Four connect-race missing/empty replacement cases preserve original bytes and never create/initialize replacements",
+      "Original CPU controller SIGKILL or EOF leaves accepted blocked writer intact, with no second signal/cancel/cleanup on observation delay",
+      "Fresh independent CLI denied by live SQLite writer, then reopens same original S1 after explicit TEST drain and positive worker exit",
+      "Known Result followed by lost stdout replays without second control effect; lost JobRemoved remains Unknown and cannot be adopted from unit absence",
+      "Two independent CLI processes CAS one creator stop and one current empty-parent stop",
+      "Pre-existing daemon Unknown and current populated1 deny parent cleanup; no fabricated original daemon exit",
+      "Existing signed allocation/release Raw, original writer, current permission, retransmission and ACK loss regressions"
+    ],
+    "preliminary_not_added": {
+      "baseline": {"collected": 4, "executed": 4, "failed": 4, "passed": 0},
+      "focused": {"collected": 10, "passed": 10},
+      "competition_Unknown_and_nonempty": {"collected": 6, "passed": 6},
+      "added_to_final_passes": 0,
+      "TEST_static_and_rejected_patch_context_errors_corrected_before_final_freeze": true
+    },
+    "full_project_collection": 0,
+    "full_project_regression": 0,
+    "actual_GPU_tests": 0
+  },
+  "preservation_and_supply": {
+    "SQL001_064_and_uv_lock_unchanged": true,
+    "original11_hashes_and_frozen45_unchanged": true,
+    "all_existing_TEST_bodies_and_other_product_AST_unchanged": true,
+    "historical_signed_raw_Unknown_Credit_slots_preserved": true,
+    "preserved35DB_access": false,
+    "development_package_files": 910,
+    "development_package_sha256": "6b17861a76f1b0438006ceeeb11de5aa8ffde40ec0c61174d01f0ea300ef2257",
+    "new_wheel_capsule_host_or_central_supply": 0,
+    "actual_ARM_b0b5_and_central317_are_prior_history": true,
+    "actual_cluster_host_GPU_service_DB_source_Unknown_Credit_read_or_change": 0,
+    "new_host_privilege_or_setting": 0
+  },
+  "static": {"lint": true, "format_files": 3, "type_source_files": 1, "diff": true, "design_and_original11": true},
+  "audit": {
+    "path": "/tmp/gp-independent-stop.dXCy9wBe/audit-result.json",
+    "sha256": "9bfe857b406de4b209b1abab11b23ba5b66a87dace0a14e205761380e9772d9e",
+    "references": 57,
+    "product_AST_only_existing_only_keyword": true
+  },
+  "remaining": [
+    "Original GPU open inventory and native FD/Raw producer-wide loss preservation/independent control; no missing pair/Close/fact creation",
+    "Actual privileged frame/native in-flight and whole-host recovery qualification, not inferred from local CPU faults",
+    "Qualified actual allocation/end/fence and same-execution P1 source/S1/Raw/archive/headACK loss/retry/currentness",
+    "Existing central nonzero GPU/LWS settlement and supported multinode training/inference",
+    "Same-installation official P2 user/recovery journey, P3 fault/deployment/RPO/RTO acceptance, fixed RC and final whole regression"
+  ],
+  "first_release_complete": false
+}

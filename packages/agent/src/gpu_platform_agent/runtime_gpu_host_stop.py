@@ -258,7 +258,10 @@ def main(argv=None):
         pin = custody()
         journal.close()
         check(custody() == pin)
-        journal = S1InstallJournal(**_journal_inputs(value))
+        # Recorded recovery may append only to the original store. A loss or
+        # replacement between pin/readback and connect must not create, repair
+        # or initialize a new journal before the final custody check rejects it.
+        journal = S1InstallJournal(**_journal_inputs(value), existing_only=True)
         check(custody() == pin and journal.header == header and journal.host_status() == snapshot)
         original = from_record(record)
         plan = GPUHostRecoveryPlan(original, ShimIdentity.inspect_kernel(os.getpid()))

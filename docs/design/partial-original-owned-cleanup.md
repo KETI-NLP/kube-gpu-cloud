@@ -1,5 +1,7 @@
 # 부분 생성 실패의 원래 Owned 정리와 공식 CLI
 
+후속: [독립 정리의 원래 S1 보존](independent-stop-existing-s1.md)·[441건 검증](../evidence/independent-stop-existing-s1-2026-10-29.json)이 기존 참조 전 creator/empty-parent CLI의 재개방 결함과 로컬 CPU 부모 소실/EOF·writer 대기·독립 재개를 검증했다. 아래633은 당시 소스 이력이며 실제 GPU/전체 host·native FD/Raw 생산자 소실 수용은 여전히 아니다.
+
 기준 `e2e66410` / v0.829 후속 / schema064. [검증](../evidence/partial-original-owned-cleanup-2026-10-29.json). [직전 연결](native-parent-owned-recovery.md)을 확장하며 새 allocation/fence·source·회계기는 만들지 않는다.
 
 ## 원인과 범위

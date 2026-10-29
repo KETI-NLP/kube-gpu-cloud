@@ -1,6 +1,12 @@
 # P1-O3/R2-A — 실제 기동 대상의 전체 소스 cohort 정합
 
-## 최신 개발910/077cff58 — 부분 실패 Owned 정리 / 실제 cohort 미전환
+## 최신 개발910/6b17861a — 독립 정리 S1 보존 / 실제 cohort 미전환
+
+[계약](independent-stop-existing-s1.md) · [검증](../evidence/independent-stop-existing-s1-2026-10-29.json). agent `runtime_gpu_host_stop.py`의 기존 재개방에 existing-only keyword 하나를 연결했다. 새 운영 script/native/권위는 없으며 기존 current/CAS/job/empty 조건은 유지한다. 관련9전체파일441수집/실행/통과(신규16)·같은4429 SHA·새/tmp PG 종료·감사57참조·개발910/6b17861a 미공급이다. 실제 CPU fault/TEST PID1 metadata 복구와 실제 GPU/whole-host 수용을 구분한다.
+
+실제 ARM b0b5/중앙317은 이전 이력·이번 actual 조회/변경/35DB접근0·보존자료/기존 TEST 유지다. 다음은 원래 GPU graph/open inventory·native FD/Raw 전체 생산자 소실의 독립 보존/제어·적격 실제 backend→같은 실행 P1 비영GPU/LWS/다중노드→동일P2/P3/RC·최종 전수다. 완료 metadata 정리/같은 설치/중지·Rancher 이동을 반복하지 않는다.
+
+## 이전 개발910/077cff58 — 부분 실패 Owned 정리 / 실제 cohort 미전환
 
 [계약](partial-original-owned-cleanup.md) · [검증](../evidence/partial-original-owned-cleanup-2026-10-29.json). agent4모듈·별도 FirstKubelet/frame2개를 변경했다. pre-effect 원래 RO S1의 ACK 전 전달과 누락 pair·CPU만/closed GPU만의 기존 Owned/공식 CLI 정리, 마지막 S1 이후 권한 재검사를 포함한다. 관련20전체파일633수집/실행/통과(신규45)·같은4425 SHA·새/tmp PG 종료·감사106참조·개발910/077cff58 미공급이다.
 

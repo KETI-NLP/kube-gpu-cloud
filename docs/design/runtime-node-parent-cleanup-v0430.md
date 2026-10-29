@@ -1,5 +1,7 @@
 # v0.430 metadata-only node parent 종료와 닫힌 기동 진단
 
+후속: [독립 정리의 existing-only S1](independent-stop-existing-s1.md)·[441건 검증](../evidence/independent-stop-existing-s1-2026-10-29.json)이 기존 CLI를 그대로 재사용하며 대체 store 생성/초기화를 막고 실제 로컬 CPU 부모 소실/EOF·writer 대기·두 CLI 경쟁·Job 유실/Unknown 보존을 검증했다. Root/PID1/unit/cgroup/JobRemoved 양성은 TEST이며 실제 GPU/whole-host 수용이 아니다. 아래는 당시 이력·최신 [status](status.md)를 우선한다.
+
 기준 `76821cee7696fc8d2f941410726248cac7cd4032`/schema062.
 최종 결과는 [검증](../evidence/runtime-node-parent-cleanup-v0430-2026-10-08.json)을 따른다.
 

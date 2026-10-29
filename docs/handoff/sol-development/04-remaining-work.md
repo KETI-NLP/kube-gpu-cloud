@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 부분 참조 정리의 공식 CLI 연결 / 관련633 통과
+## v0.829 후속 현재 — 독립 metadata 정리·원래 S1 보존 / 관련441 통과
+
+[계약·경계](../../design/independent-stop-existing-s1.md) · [검증](../../evidence/independent-stop-existing-s1-2026-10-29.json). 기존 CLI의 생성 모드 재개방이 거절 전 대체 S1을 초기화하던4실패를 보정했다. 제품 AST는 existing-only keyword 한 곳뿐이며 기존 pin/header/snapshot·현재 Root/PID1/JobRemoved/empty/CAS·Unknown을 유지한다. 실제 로컬 CPU 부모 SIGKILL/EOF·기존 감시/EOF helper·SQLite writer 대기·새 CLI 재개·출력/Job 유실·독립 프로세스 경쟁과 원래 daemon Unknown/현재 populated1 거절을 검증했다. Root/native 양성은 TEST·실제 GPU/host 장애 수용이 아니다.
+
+같은4429 SHA·관련9전체파일441수집/실행/통과(신규16)·259+182 중복0·실패/오류/skip0·새/tmp PG 종료·감사57참조·전체 회귀/실제GPU/35DB접근0이다. baseline4·예비10+6·직전633은 가산0이다. 개발910/6b17861a·agent1 미공급·실제 ARM b0b5/중앙317은 이전 이력·SQL64/lock/원본11/동결45/기존 TEST 유지다.
+
+**다음 필수:** 원래 GPU open inventory·native FD/Raw 생산자 전체 소실의 독립 보존/제어와 실제 적격 allocation/end/fence→같은 실행 P1 source/S1/Raw/archive/headACK/current·비영GPU/LWS/지원 다중노드 정산→동일P2/P3/고정RC·최종 전수다. 실제 native in-flight/전체 host qualification은 남으며 없는 pair/Close/fact나 새 source로 우회하지 않는다. 완료 metadata 정리/같은 설치/중지/관리 이동을 반복하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 부분 참조 정리의 공식 CLI 연결 / 관련633 통과
 
 [계약·경계](../../design/partial-original-owned-cleanup.md) · [검증](../../evidence/partial-original-owned-cleanup-2026-10-29.json). 원래 pre-effect RO S1을 frame→FirstKubelet→manager에 ACK 전 보존하고, 누락 native pair·CPU만/closed GPU만 있는 실패 정리를 기존 Owned에 연결했다. 공식 CLI는 S1에서 scope를 유도하며 새 선택 flag·손상 참조 fallback·빈 inventory·새 owner/source/회계기 없이 현재 권한/lease·원래 journal·Unknown과 GPU 먼저→CPU 순서를 유지한다. 마지막 S1 이후 권한도 재검사한다.
 

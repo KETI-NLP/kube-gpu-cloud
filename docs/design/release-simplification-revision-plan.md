@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 부분 생성 실패를 기존 정리 조건으로 분리
+## v0.829 후속 현재 — 기존 독립 정리기의 원래 store만 사용
+
+[계약](independent-stop-existing-s1.md) · [검증](../evidence/independent-stop-existing-s1-2026-10-29.json). 새 guardian/정리기 대신 기존 creator/empty-parent CLI를 재사용하고 S1 writer에 existing-only keyword 하나만 연결했다. 거절 전 missing/empty 대체파일을 생성/초기화하던4실패를 보정했으며 현재 Root/PID1·원래 job·empty·pin/snapshot/CAS·Unknown 검사는 유지한다. 실제 CPU 부모 SIGKILL/EOF와 writer 대기·독립 CLI/경쟁/유실을 기존 감시/EOF helper에 연결해 검증했다. Root/native 양성 TEST와 실제 GPU 수용은 구분한다.
+
+관련9전체파일441수집/실행/통과(신규16)·같은4429 SHA·새/tmp PG 종료·감사57참조·개발910/6b17861a 미공급이다. 예비/직전633 가산0·actual GPU/전체 회귀/35DB접근0이다. 다음은 원래 GPU open inventory·native FD/Raw 전체 생산자 소실의 독립 보존/제어·적격 실제 backend·같은 실행 P1 비영 정산/다중노드→동일P2/P3/RC·최종 전수다. 완료 metadata 정리/같은 설치/중지/관리 이동이나 선택 기능을 반복하지 않는다.
+
+## v0.829 후속 이력 — 부분 생성 실패를 기존 정리 조건으로 분리
 
 [계약](partial-original-owned-cleanup.md) · [검증](../evidence/partial-original-owned-cleanup-2026-10-29.json). 새 정리기 대신 기존 joint CPU loop를 공통화하고 원래 S1의 실제 참조에서 CPU만/closed GPU만/공동 정리를 유도한다. 공식 CLI의 명시 승인 현재 actor·권한/lease·서명 journal을 유지하며 새 flag·손상 참조 무시·빈 inventory·없는 pair/end/fact·source/회계기를 만들지 않는다. 원래 frame의 pre-effect RO reader는 ACK 전에 빌려 전달한다. 마지막 느린 S1 이후 권한 공백도 재현·보정했다.
 

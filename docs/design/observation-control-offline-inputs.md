@@ -1,6 +1,12 @@
 # 관측 제어 offline 설치 입력과 최신 개발910의 공급 경계
 
-## 최신 개발910/077cff58 — 부분 생성 실패 Owned 정리 / 미공급
+## 최신 개발910/6b17861a — 독립 정리 원래 S1 보존 / 미공급
+
+[계약](independent-stop-existing-s1.md) · [검증](../evidence/independent-stop-existing-s1-2026-10-29.json). 기존 agent1모듈의 S1 재개방에 existing-only만 연결했다. package payload는 **910파일 / 6b17861a76f1b0438006ceeeb11de5aa8ffde40ec0c61174d01f0ea300ef2257**다. 관련9전체파일441수집/실행/통과(신규16)·같은4429 SHA·새/tmp PG 종료·감사57참조·전체 회귀0이다. 실제 CPU process fault와 TEST native 양성을 실제 GPU/host 복구로 올리지 않는다.
+
+새 wheel/캡슐/운영 script/native·host·중앙 공급0이다. 기존 미공급 보정과 다음 필요한 후보 cohort에 함께 포함하며 실제 ARM b0b5/중앙317은 이전 이력·이번 actual 조회/변경/35DB접근0이다. 다음은 GPU graph/open inventory·native FD/Raw 생산자 전체 소실의 독립 보존/제어·적격 실제 backend·같은 실행 P1→동일P2/P3/고정RC·최종 전수다. 완료 metadata 정리/매 helper 포장·같은 설치/중지/관리 이동 반복은 하지 않는다.
+
+## 이전 개발910/077cff58 — 부분 생성 실패 Owned 정리 / 미공급
 
 [계약](partial-original-owned-cleanup.md) · [검증](../evidence/partial-original-owned-cleanup-2026-10-29.json). agent4모듈과 별도 FirstKubelet/frame2개를 변경했다. package payload는 **910파일 / 077cff585c26123995cce1515dfc812e3ccc603edd96afe9e268985d16b01af9**다. 원래 pre-effect RO S1 전달·누락 pair/부분 참조의 기존 Owned 정리·공식 CLI·최종 fresh 권한 검사를 포함한다. 관련20전체파일633수집/실행/통과(신규45)·같은4425 SHA·새/tmp PG 종료·감사106참조·전체 회귀0이다.
 

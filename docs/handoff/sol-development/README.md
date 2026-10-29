@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 부분 생성 실패의 공식 Owned 정리 / 관련633 통과
+## v0.829 후속 현재 — 독립 정리 CLI의 원래 S1 보존 / 관련441 통과
+
+[최신 상태](../../design/status.md) · [계약](../../design/independent-stop-existing-s1.md) · [검증](../../evidence/independent-stop-existing-s1-2026-10-29.json). 기존 creator/empty-parent CLI의 재개방에 existing-only를 연결해 대체 S1 생성/초기화4재현을 보정했다. 실제 로컬 CPU 부모 SIGKILL/EOF·기존 감시/EOF helper·SQLite writer 보존·새 프로세스 CLI/경쟁/유실·원래 Unknown/nonempty 거절을 수용했지만 Root/PID1/native 양성은 TEST이며 실제 GPU/whole-host 수용은 아니다.
+
+관련9전체파일441수집/실행/통과(신규16)·같은4429 SHA·중복0·새/tmp PG 종료·감사57참조·SQL64/lock/원본11/동결45/기존 TEST 유지다. 예비/이전633 가산0·전체 회귀/실제GPU/35DB접근0이다. 개발910/6b17861a·agent1 미공급·실제 ARM b0b5/중앙317은 이전 이력이다. 다음은 원래 GPU graph/open inventory·native FD/Raw 생산자 전체 소실의 독립 보존/제어 및 실제 적격 backend·같은 실행 P1 비영GPU/LWS/다중노드→동일P2/P3/RC·최종 전수다. 완료 metadata 정리/같은 설치/중지·Rancher 이동은 반복하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 부분 생성 실패의 공식 Owned 정리 / 관련633 통과
 
 [최신 상태](../../design/status.md) · [계약](../../design/partial-original-owned-cleanup.md) · [검증](../../evidence/partial-original-owned-cleanup-2026-10-29.json). 원래 pre-effect RO S1을 ACK 전 보존하고 누락 pair·CPU만/closed GPU만/공동 참조의 앱 정리를 기존 Owned/공식 CLI에 연결했다. 현재 명시 승인 actor·중앙/native 권한·기존 lease/journal·Unknown을 유지하며 scope flag/손상 참조 fallback·없는 원문/권위/새 회계기는 없다.
 

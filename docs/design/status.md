@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — 부분 생성 실패의 기존 Owned 정리·공식 CLI / 관련633 통과
+# v0.829 후속 현재 — 독립 정리 CLI의 원래 S1 보존 / 관련441 통과
+
+[원인·계약·증거 경계](independent-stop-existing-s1.md) · [검증](../evidence/independent-stop-existing-s1-2026-10-29.json). 기존 creator/empty-parent 정리 CLI의 쓰기 재개방이 거절 전에 대체 S1을 생성/초기화하던 결함을 새/tmp4실패로 재현했다. 제품 AST는 기존 `existing_only=True` keyword 한 곳만 보정했다. pin/header/snapshot·현재 Root/PID1/원래 JobRemoved·empty/CAS·Unknown은 그대로다. 새 guardian/권위/source/정리기/회계기/SQL은 없다.
+
+실제 로컬 CPU controller SIGKILL/EOF·기존 수명 감시/EOF helper·진행 중 SQLite writer 보존→독립 공식 CLI·응답 유실·두 프로세스 경쟁·원래 daemon Unknown/현재 nonempty 거절을 검증했다. Root/PID1/unit/cgroup/JobRemoved 양성은 TEST이고 대기는 CPU I/O stand-in이므로 실제 native/GPU/전체 host 복구 수용이 아니다. 같은4429 SHA의 관련9전체파일 **441수집/441실행/441통과(신규16)**·259+182 중복0·실패/오류/skip0·경고4·JUnit 합644.076초(병렬 wall time 아님)·각 새/tmp PG 종료/pidfile0·감사57참조다. baseline4실패/예비10+6/이전633은 가산0·전체 프로젝트 회귀/실제 GPU0이다.
+
+개발910/**6b17861a**·agent1모듈 변경·미공급이며 실제 ARM b0b5/중앙317은 이전 이력이다. SQL64/lock/원본11/동결45·기존 TEST 유지·정적 검증 통과·이번 actual 조회/변경/35DB접근0이다. **다음 개발·시험:** 원래 GPU graph의 open inventory·native FD/Raw 생산자 전체 소실을 견디는 독립 보존/제어를 기존 journal/Owned로 연결·검증하고 적격 실제 allocation/end/fence를 수용한다. 이번 완료 metadata 정리/같은 설치/중지·Rancher 이동은 반복하지 않는다. 같은 실행 P1 비영GPU/LWS/지원 다중노드 정산→동일P2/P3/고정RC·최종 전수가 남으며 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 부분 생성 실패의 기존 Owned 정리·공식 CLI / 관련633 통과
 
 [계약·원인·한계](partial-original-owned-cleanup.md) · [검증](../evidence/partial-original-owned-cleanup-2026-10-29.json). 공식 frame의 원래 pre-effect RO S1을 ACK 전에 빌려 보존하고, native pair가 없거나 CPU/GPU 참조 중 하나만 생성된 실패도 기존 Owned로 정리한다. 공식 `--cleanup-owned`는 원래 S1의 CPU만/closed GPU만/공동 참조에서 scope를 유도하며 현재 명시 승인 actor·권한·lease·서명 journal을 재사용한다. 존재하는 손상 참조/임의 scope flag는 거절한다. 공동 GPU 먼저→CPU 순서·Unknown은 유지하고 CPU 정리 loop만 공통화했다. 마지막 S1 읽기 뒤 fresh 권한을 재검사하며 없는 pair/end/Close/fact·빈 inventory·새 source/회계기는 만들지 않는다.
 

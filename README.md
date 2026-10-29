@@ -2,6 +2,12 @@
 
 ## 현재 상태
 
+[최신 상태](docs/design/status.md) · [독립 정리 S1 보존](docs/design/independent-stop-existing-s1.md) · [검증](docs/evidence/independent-stop-existing-s1-2026-10-29.json).
+
+개발 v0.829 후속/schema064에서 기존 독립 정리 CLI가 거절 전 대체 S1을 생성/초기화하던 결함을 existing-only 연결 한 곳으로 보정했다. 관련9전체파일441수집/실행/통과(신규16)·같은4429 SHA·새/tmp PG 종료다. 실제 로컬 CPU 부모 소실/EOF·SQLite writer 보존과 TEST PID1 metadata 복구를 검증했으며 전체 프로젝트 회귀/실제 GPU0이다. 개발910/6b17861a·agent1 변경은 미공급·실제 ARM b0b5/중앙317은 이전 이력이다.
+
+다음은 원래 GPU graph/open inventory·native FD/Raw 생산자 전체 소실의 독립 보존/제어·적격 실제 allocation/end/fence·같은 실행 P1 비영 정산/지원 다중노드→동일P2/P3/고정RC·최종 전수다. **첫 배포판 미완료**이며 완료 metadata 정리/같은 설치/중지·Rancher 이동은 반복하지 않는다. 아래는 직전 개발 및 과거 실제 공급 이력이다.
+
 [최신 개발·미완료 조건](docs/design/status.md) · [부분 생성 실패 정리 계약](docs/design/partial-original-owned-cleanup.md) · [검증](docs/evidence/partial-original-owned-cleanup-2026-10-29.json).
 
 개발 v0.829 후속/schema064에서 누락 native pair·CPU만/closed GPU만/공동 참조의 앱 정리를 기존 Owned와 공식 CLI에 연결했다. 관련20전체파일633수집/실행/통과(신규45)·같은4425 SHA·새/tmp PG 종료이며 전체 프로젝트 회귀/실제 GPU 시험은0이다. 개발 payload910/077cff58·agent4/script2 변경은 미공급이고 실제 ARM b0b5/중앙317은 이전 수용 이력이다. 물리 반환/fence·Unknown/Credit 해제 권위를 만들지 않았다.
