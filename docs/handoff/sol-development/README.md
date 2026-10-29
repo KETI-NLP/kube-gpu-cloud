@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 공식 start의 FD/JSON 경계 / 관련421 통과
+## v0.829 후속 현재 — 원래 FD 독립 보관 / 관련437 통과
+
+[최신 상태](../../design/status.md) · [계약·한계](../../design/original-native-fd-keeper.md) · [검증](../../evidence/original-native-fd-keeper-2026-10-29.json). 별도 keeper의 원래 FD 선보관/자기 capability 하향 뒤 native v2 ACK와 후속 deny-only check를 연결했다. 부모 전체 소실 뒤 불변 영수증의 새 읽기 전용 CLI만 허용하고 FD/Root 권위를 채택하지 않는다. 기존 S1/current/회계·Unknown을 유지한다.
+
+관련15전체파일437수집/실행/통과(신규47)·동일4462 SHA·전체32,125수집/전체 실행0·새/tmp PG 종료·감사92참조·개발912/8e062188 미공급이다. 실제 CPU/SCM/부모 SIGKILL/새 CLI와 TEST Root/native/GPU를 구분한다. 증거/환경은 backup·옛/tmp 원문/자격 복구0·실제GPU/35DB접근0이다. 다음은 원래 orphan 제어·실제 IO/컨테이너/host 복구·적격 backend→같은P1 비영 정산/지원 다중노드→동일P2/P3/RC·최종 전체 회귀이며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 공식 start의 FD/JSON 경계 / 관련421 통과
 
 [최신 상태](../../design/status.md) · [계약](../../design/runtime-frontend-metadata-wire.md) · [검증](../../evidence/runtime-frontend-metadata-wire-2026-10-29.json). 원래 FD 객체 대신 전후 current를 검사한 비권위 요약만 JSON 응답·검증한다. 원래 FD/manager/driver/Owned/Raw·회계는 유지하며 actual CPU/SCM/제품 writer/pipe와 TEST Root/native/GPU를 구분한다. 관련13전체파일421수집/실행/통과(신규32)·같은4458 SHA·감사67참조·개발911/08157f73 미공급이다.
 

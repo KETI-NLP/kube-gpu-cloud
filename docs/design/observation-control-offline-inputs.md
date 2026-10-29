@@ -1,6 +1,12 @@
 # 관측 제어 offline 설치 입력과 최신 개발910의 공급 경계
 
-## 최신 개발911/08157f73 — 공식 start의 FD/JSON 경계 / 미공급
+## 최신 개발912/8e062188 — 원래 FD 독립 보관 / 미공급
+
+[계약·추가 helper 영향](original-native-fd-keeper.md) · [검증](../evidence/original-native-fd-keeper-2026-10-29.json). agent 기존2+신규1/script1 변경·package **912 / 8e06218830ec3725153193bfc311e11b5272dd4871fdd4d2f18801508b20a0d6**다. 내부 native publication v2 양쪽·선보관 ACK/후속 check를 같은 cohort로 고정하며 v1 fallback은 없다. frame의 planned receipt 경로는 Ready/권위가 아니다.
+
+관련15전체파일437통과(신규47)·전체32,125수집/전체 실행0·감사92참조다. 새 wheel/캡슐·host/중앙 공급0·실제 ARM b0b5/중앙317은 이전 이력이다. 실제 Root 하향/host/GPU 수용 없이 보관을 배포 완료로 올리지 않는다. 필요한 후보에 누적 보정을 고정하고 다음 원래 orphan 제어/실제 IO·적격 P1→동일P2/P3/RC·최종 전체 회귀를 수용한다. 첫 배포판 미완료다.
+
+## 이전 개발911/08157f73 — 공식 start의 FD/JSON 경계 / 미공급
 
 [계약](runtime-frontend-metadata-wire.md) · [검증](../evidence/runtime-frontend-metadata-wire-2026-10-29.json). agent1/script2 변경·package **911 / 08157f734ff66677af7085ceb2c3bccbd563871a148688750f93e068c19af4fc**다. 원래 FD는 보존하고 비권위 요약만 출력·검증한다. 관련13전체파일421수집/실행/통과(신규32)·같은4458 SHA·감사67참조다.
 

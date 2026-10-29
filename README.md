@@ -2,11 +2,11 @@
 
 ## 현재 상태
 
-[최신 상태](docs/design/status.md) · [공식 start의 FD/JSON 경계](docs/design/runtime-frontend-metadata-wire.md) · [검증](docs/evidence/runtime-frontend-metadata-wire-2026-10-29.json).
+[최신 상태](docs/design/status.md) · [원래 FD 독립 보관](docs/design/original-native-fd-keeper.md) · [검증](docs/evidence/original-native-fd-keeper-2026-10-29.json).
 
-실제 보존 FD 객체가 JSON 응답을 깨뜨리던 결함을 보정했다. FD는 원래 부모에 두고 전후 current를 검사한 비권위 해시 요약만 출력·검증한다. 관련13전체파일 **421수집/실행/통과(신규32)**·같은4458 SHA·새/tmp PG 종료·개발911/08157f73 미공급이다. 실제 CPU/SCM/제품 writer와 TEST Root/native/GPU를 구분한다.
+별도 보관자가 원래 FD 사본을 유지한 뒤 native ACK하도록 연결하고, 부모 소실 후 새 CLI에서 불변 영수증의 metadata만 조회하게 했다. 기존 권한/회계·Unknown은 유지하며 FD/Root 권위를 채택하지 않는다. 관련15전체파일 **437수집/실행/통과(신규47)**·동일4462 SHA·새/tmp PG 종료·개발912/8e062188 미공급이다. **전체32,125개는 수집만 했으며 전체 실행0**이다. 실제 CPU/SCM/부모 SIGKILL/CLI와 TEST Root/native/GPU를 구분한다.
 
-/tmp 삭제 뒤 이번 증거·시험 Python/Go cache는 backup에 보존하고 새 실행의 용량 예산을 검사한다. 과거 삭제된 비공개 원문을 복구했다고 표시하지 않는다. 다음은 전체 frame/원래 FD 독립 보존·실제 backend→같은P1 비영 정산/지원 다중노드→동일P2/P3/RC·최종 전수다. keeper와 **첫 배포판은 미완료**이며 완료 JSON/중지/설치·관리 이동은 반복하지 않는다. 아래는 이전 이력이다.
+/tmp 삭제 뒤 이번 증거·도구/cache는 backup·새 용량 guard로 보존하며 과거 원문/자격을 복구했다고 표시하지 않는다. 다음은 원래 orphan 제어·실제 IO/컨테이너/host 복구·적격 backend→같은P1 비영 정산/지원 다중노드→동일P2/P3/RC·최종 전체 회귀다. 프로세스 보관은 로컬 구현했지만 실제 Root/host/GPU 수용과 **첫 배포판은 미완료**다. 완료 보관/JSON/중지/설치·관리 이동은 반복하지 않는다. 아래는 이전 이력이다.
 
 [최신 상태](docs/design/status.md) · [입력 소실과 원래 pidfd 중지](docs/design/original-input-loss-stop.md) · [검증](docs/evidence/original-input-loss-stop-2026-10-29.json).
 

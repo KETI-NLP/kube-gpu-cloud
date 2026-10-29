@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 공식 start의 FD 객체/JSON 경계 / 관련421 통과
+## v0.829 후속 현재 — 원래 FD 독립 보관 / 관련437 통과
+
+[계약·미완료 조건](../../design/original-native-fd-keeper.md) · [검증](../../evidence/original-native-fd-keeper-2026-10-29.json). 공식 manager→별도 keeper의 원래 사본/자기 capability 하향 확인 뒤 native v2 ACK·후속 deny-only check를 연결했다. 불변 부트스트랩 영수증/새 읽기 전용 CLI는 부모 소실 후 metadata만 조회한다. 기존 S1/current·원래 정리/회계·Unknown은 유지한다.
+
+동일4462 SHA·관련15전체파일437수집/실행/통과(신규47)·새/tmp PG 종료·감사92참조·전체32,125는 수집만/전체 실행0이다. 실제 CPU/SCM/부모 SIGKILL/새 CLI와 TEST Root/native/GPU를 구분한다. 개발912/8e062188·agent 기존2+신규1/script1 미공급·보존 자료 유지·실제GPU/35DB접근0이다.
+
+**다음 필수:** 원래 orphan 제어·현재 권한/기존 cleanup CAS·불확실 transaction/실제 IO·컨테이너/host 복구·적격 실제 allocation/end/fence→같은 실행 P1 비영GPU/LWS/지원 다중노드 정산→동일P2/P3/RC·최종 전체 회귀다. 프로세스 보관 구현을 실제 Root/host/GPU 수용이나 독립 폐기로 확대하지 않는다. 완료 보관/JSON/중지/설치·관리 이동은 반복하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 공식 start의 FD 객체/JSON 경계 / 관련421 통과
 
 [계약](../../design/runtime-frontend-metadata-wire.md) · [검증](../../evidence/runtime-frontend-metadata-wire-2026-10-29.json). 실제 보존 객체의 JSON 직렬화 실패를 재현·보정했다. FD는 원래 부모에 유지하고 전후 current를 확인한 해시/비권위 요약만 출력한다. 같은 installer 계약·pending 늦은 수신/재송신0·기존 Owned/Raw/회계를 유지한다.
 

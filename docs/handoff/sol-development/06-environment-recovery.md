@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — /tmp 전체 삭제 뒤 새 로컬 시험 환경·증거
+## v0.829 후속 현재 — 독립 보관자의 복구 조회와 영향 경계
+
+[계약·복구 CLI·한계](../../design/original-native-fd-keeper.md) · [검증](../../evidence/original-native-fd-keeper-2026-10-29.json). 같은 원래 부모가 선기동한 keeper는 pair/자기 capability 하향 ACK 뒤 사본을 보존하고, 첫 ACK 전에 남긴 원래 private 영수증으로 부모 소실 후 metadata만 조회한다. 조회를 Root/FD 채택이나 GPU 반환·정산·새 정리 ACK로 쓰지 않는다. 원래 orphan 제어와 전체 컨테이너/host 복구는 미완료이며 Unknown·예약·Credit·slot을 해제하지 않는다.
+
+이번 원문/실행기·소스 전후/전체 수집/JUnit·감사92참조는 backup의 `.local/regression-evidence/native-fd-keeper/`에 보존한다. 기존 고정 `native-frame-wire/run.py` SHA를 검증한 wrapper로 새 용량 guard·safe Python/Go cache·자기/tmp fixture를 재사용한다. 관련15전체파일437통과·전체32,125수집/전체 실행0·새PG pidfile0이다. 추가 삭제/이동·옛/tmp 원문/자격 복구·보존35DB 접근0이다. 실제 공급은 추가 프로세스/private 파일·Root capability 하향 영향과 현재 환경/자격/UID/boot를 먼저 대조하며 GPU reset을 반복하지 않는다.
+
+## v0.829 후속 이력 — /tmp 전체 삭제 뒤 새 로컬 시험 환경·증거
 
 [현재 계약](../../design/runtime-frontend-metadata-wire.md) · [새 검증](../../evidence/runtime-frontend-metadata-wire-2026-10-29.json). 사용자 정리 뒤 루트는 약1.5TiB 여유/14%였다. 기존 `/tmp/gp374…/devsafe`, `/tmp/gp313.SOURCE/go-mod`, 비공개 감사/fixture·자격 경로는 더 이상 전제로 삼지 않는다. 옛 증거 요약이 Git에 남아도 소실된 원문/credentials를 복구하거나 재대조했다고 표시하지 않는다. 보존35DB를 찾거나 시작/migrate하지 않았다.
 

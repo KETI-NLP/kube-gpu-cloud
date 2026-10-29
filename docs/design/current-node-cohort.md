@@ -1,6 +1,12 @@
 # P1-O3/R2-A — 실제 기동 대상의 전체 소스 cohort 정합
 
-## 최신 개발911/08157f73 — 공식 start의 FD/JSON 경계 / 실제 cohort 미전환
+## 최신 개발912/8e062188 — 원래 FD 독립 보관 / 실제 cohort 미전환
+
+[계약·실제 영향](original-native-fd-keeper.md) · [검증](../evidence/original-native-fd-keeper-2026-10-29.json). agent 기존2+신규1/script1에서 별도 보관자·native v2 선보관 ACK/후속 check·불변 영수증/조회 CLI를 연결했다. 개발 package912/**8e06218830ec3725153193bfc311e11b5272dd4871fdd4d2f18801508b20a0d6**·미공급이다. 같은4462 SHA·관련15전체파일437통과(신규47)·전체32,125수집/전체 실행0·감사92참조다.
+
+실제 ARM b0b5/중앙317은 이전 이력이며 이번 cluster/node/service/GPU/DB/source/Unknown/Credit 조회·변경0이다. actual Root 하향·설치·전체 컨테이너/host 복구는 미수용이다. 실제 공급 전 현재 자격/UID/boot와 추가 프로세스1·private socket/영수증·상속 후 자기 capability 하향 영향을 기존 승인에 대조한다. 옛/tmp 자격을 재사용하지 않으며 GPU reset/Rancher 이동은 하지 않는다. 다음은 원래 orphan 제어/실제 IO·적격 backend→같은P1→동일P2/P3/RC·최종 전수다. 첫 배포판 미완료다.
+
+## 이전 개발911/08157f73 — 공식 start의 FD/JSON 경계 / 실제 cohort 미전환
 
 [계약](runtime-frontend-metadata-wire.md) · [검증](../evidence/runtime-frontend-metadata-wire-2026-10-29.json). agent FD custody1/script2에서 실제 객체 대신 current 확인 비권위 요약만 응답·검증한다. 원래 FD/manager/driver·회계는 유지한다. 같은4458 SHA·관련13전체파일421수집/실행/통과(신규32)·감사67참조다. 실제 CPU/SCM/writer/pipe와 TEST privileged route/native/GPU를 구분한다.
 

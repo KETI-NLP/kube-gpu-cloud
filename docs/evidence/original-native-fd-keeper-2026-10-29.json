@@ -1,0 +1,89 @@
+{
+  "baseline": "8c9fbc31f7d3a228f1650eb465c8e96bedff75ad",
+  "development": "v0.829 followup",
+  "schema": 64,
+  "scope": "Original native FD separate-process keeper before native v2 ACK, deny-only live pre-effect checks, immutable bootstrap receipt and fresh read-only CLI after whole original CPU owner loss",
+  "tests": {
+    "whole_files": 15,
+    "collected": 437,
+    "executed": 437,
+    "passed": 437,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 17,
+    "new_cases": 47,
+    "source_files": 4462,
+    "JUnit_seconds": 588.724,
+    "disjoint_chunks": [173, 264],
+    "duplicate_test_ids": 0,
+    "source_before_after_equal": true,
+    "collection_JUnit_ids_exact": true,
+    "new_tmp_PostgreSQL_pidfiles_after_teardown": 0,
+    "preliminary_executed_excluded": 251,
+    "preliminary_passed_excluded": 250,
+    "preliminary_TEST_tuple_list_comparison_failure": 1,
+    "preliminary_results_added": 0,
+    "full_project_collected": 32125,
+    "full_project_executed": 0,
+    "actual_GPU": 0
+  },
+  "evidence_level": {
+    "actual_own_CPU_pidfd_cgroup2_SCM_and_separate_keeper": true,
+    "immutable_private_receipt_before_initialize_ACK": true,
+    "actual_original_CPU_owner_SIGKILL_then_fresh_official_readonly_CLI": true,
+    "positive_anchor_exit_and_TERM_do_not_dispose_or_grant_authority": true,
+    "capability0_NNP_after_retain_in_unprivileged_CPU_process": true,
+    "actual_Root_capability_transition_accepted": false,
+    "lost_retain_and_retire_ACK_no_retry": true,
+    "store_pin_mode_socket_drift_and_fork_before_mutex_rejection": true,
+    "actual_keeper_parent_ACK_order_and_dead_keeper_later_check_denial": true,
+    "parent_GPU_kernel_grammar_Root_native_and_end_positives": "Explicit TEST projections, not GPU authority",
+    "known_retire_ACK_then_current_Owned_revocation_rejects_parent_disposal": true,
+    "existing_frame_installer_Raw_local_TLS_API_new_PG_regressions": true,
+    "whole_privileged_frame_container_host_GPU_acceptance": false
+  },
+  "preservation": {
+    "original_S1_native_pregrant_current_peer_gates": true,
+    "internal_publication_v2_both_peers_required_no_legacy_fallback": true,
+    "original_private_control_only_no_recovery_FD_export_or_actor_adoption": true,
+    "unknown_ACK_keeps_uncertainty_no_metadata_query_as_control_ACK": true,
+    "native_authority_Raw_source_and_central_paths_unchanged": true,
+    "existing_TEST_functions_preserved_except_one_v2_check_peer_protocol": true,
+    "SQL001_064_uv_lock_original11_frozen45_verified": true,
+    "preserved35DB_access": false,
+    "actual_cluster_node_service_GPU_DB_source_Unknown_Credit_changes": false,
+    "physical_return_fence_settlement_authority": false,
+    "additional_material_deletion_or_move": false
+  },
+  "environment": {
+    "prior_tmp_originals_or_credentials_reconstructed": false,
+    "current_evidence_Python_Go_cache_on_backup": true,
+    "fresh_short_tmp_fixtures_only": true,
+    "minimum_free_tmp_bytes_before_new_run": 10737418240,
+    "maximum_registered_retention_bytes_before_new_run": 4294967296,
+    "new_helper_supplied_to_actual_host": false
+  },
+  "supply": {
+    "changed_existing_agent_modules": 2,
+    "new_agent_modules": 1,
+    "changed_scripts": 1,
+    "package_files": 912,
+    "package_sha256": "8e06218830ec3725153193bfc311e11b5272dd4871fdd4d2f18801508b20a0d6",
+    "new_wheel_capsule_host_central_supply": false,
+    "actual_ARM_b0b5_central317": "Historical, not supply or acceptance of this keeper"
+  },
+  "audit": {
+    "path": "/home/san/backup/gpu_platform/platform/.local/regression-evidence/native-fd-keeper/audit-result.json",
+    "sha256": "241ba75891728cbefa199edfc0d12f1180bdf03250c96a116f820f55373db58d",
+    "references": 92,
+    "review_path": "/home/san/backup/gpu_platform/platform/.local/regression-evidence/native-fd-keeper/review.json",
+    "postcommit_path": "/home/san/backup/gpu_platform/platform/.local/regression-evidence/native-fd-keeper/postcommit.json"
+  },
+  "remaining": [
+    "Authorized original orphan control/disposal with fresh current and existing cleanup CAS, uncertain native transactions, actual inflight IO and whole-container/host recovery",
+    "Qualified actual allocation/end/fence, same-execution P1 source/S1/raw/archive/headACK/current and existing central nonzero GPU/LWS settlement with supported multinode",
+    "Same-installation P2 official user journey and fixed-scope P3 deployment/recovery/RC/final full regression"
+  ],
+  "first_release_complete": false
+}

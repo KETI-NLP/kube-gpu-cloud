@@ -41,12 +41,13 @@ from gpu_platform_agent.runtime_kubelet_fd_custody import (
     check,
     publication_channel,
 )
+from gpu_platform_agent.runtime_native_fd_keeper import OriginalNativeFDKeeper
 from gpu_platform_agent.runtime_sandbox_kernel import CgroupHandle, CgroupIdentity
 from gpu_platform_agent.scoped_runc import DirectoryPin, file_identity, opened
 from gpu_platform_agent.scoped_runtime_guard import RuntimeTarget
 from gpu_platform_agent.strict_json import decode_json
 
-PROFILE = "gpu-platform-original-native-kernel-custody/v1"
+PROFILE = "gpu-platform-original-native-kernel-custody/v2"
 
 
 def _private(info):
@@ -205,7 +206,12 @@ class RetainedNativeHandles:
 
 
 def _ack(query):
-    return dict(profile=PROFILE, query_sha256=digest(query), metadata_only=True)
+    return dict(
+        profile=PROFILE,
+        query_sha256=digest(query),
+        metadata_only=True,
+        independent_keeper_retained=True,
+    )
 
 
 class OriginalNativePublisher:
@@ -301,11 +307,16 @@ class OriginalNativePublisher:
             self.record, self.node = canonical(record), node
 
     def before_effect(self, runtime, node):
-        check(self.pid == os.getpid() and self.node is node and self.record is not None)
-        check(
-            not self.retire_attempted and canonical(self._record(runtime, node)[0]) == self.record
-        )
-        self.current()  # Deny-only; existing original native/current checks still run.
+        check(self.pid == os.getpid())
+        with self.lock:
+            check(self.node is node and self.record is not None and not self.retire_attempted)
+            record, state, _ = self._record(runtime, node)
+            check(canonical(record) == self.record)
+            self._exchange(
+                "check", record, state
+            )  # Deny-only live mirror, NOT a fence/current grant.
+            after_record, after_state, _ = self._record(runtime, node)
+            check(after_record == record and after_state == state)
 
     def retire(self, runtime, node):
         check(self.pid == os.getpid())
@@ -347,7 +358,7 @@ def original_s1_pin(journal, startup):
 class OriginalNativeCustodian:
     """Parent of the known original child; original S1 constrains SELF and refs."""
 
-    def __init__(self, custody, publisher, startup, channel, *, original_s1=None):
+    def __init__(self, custody, publisher, startup, channel, *, original_s1=None, keeper_path=None):
         check(type(custody) is _Custody and type(publisher) is KernelProcessHandle)
         custody.current()
         publisher.inspect()
@@ -366,6 +377,13 @@ class OriginalNativeCustodian:
         self.s1_pin = self.initial_s1_pin
         self.attempted = self.retired = self.failed = self.closed = False
         self.channel = publication_channel(channel.fileno())
+        self.keeper = None
+        try:
+            if keeper_path is not None:
+                self.keeper = OriginalNativeFDKeeper(keeper_path)
+        except BaseException:
+            self.channel.close()  # No native pair/effect yet, own duplicate only.
+            raise
         self.policy = self._policy()
 
     def _policy(self):
@@ -384,6 +402,7 @@ class OriginalNativeCustodian:
             self.thread,
             self.original_s1,
             self.initial_s1_pin,
+            self.keeper,
         )
 
     def _owned(self):
@@ -401,7 +420,7 @@ class OriginalNativeCustodian:
         self._owned()
         check(not self.failed)
         shape(query, "profile nonce action reference kernel head")
-        check(query["profile"] == PROFILE and query["action"] in {"retain", "retire"})
+        check(query["profile"] == PROFILE and query["action"] in {"retain", "check", "retire"})
         uuid(query["nonce"])
         sha(query["head"])
         self.custody.current()
@@ -430,6 +449,8 @@ class OriginalNativeCustodian:
                 check(kernel.plan_sha256 == ref["plan_sha256"] and state["head"] == query["head"])
                 record = canonical(dict(reference=ref, kernel=kernel.record()))
                 if query["action"] == "retain":
+                    check(type(self.keeper) is OriginalNativeFDKeeper)
+                    assert self.keeper is not None
                     check(not self.attempted and self.held is None and len(fds) == 2)
                     self.attempted = True
                     check(
@@ -442,6 +463,9 @@ class OriginalNativeCustodian:
                     self.record = record  # Retain BEFORE ACK/current rechecks.
                     self.native_pin = self.held, self.record
                     self.held.live()
+                    self.keeper.retain(
+                        json.loads(record), fds
+                    )  # Independent copies BEFORE native ACK.
                 else:
                     check(
                         not fds
@@ -449,7 +473,12 @@ class OriginalNativeCustodian:
                         and self.record == record
                         and not self.retired
                     )
-                    check(state.get("gpu_claim_release_result") is not None)
+                    check(type(self.keeper) is OriginalNativeFDKeeper)
+                    assert self.keeper is not None
+                    if query["action"] == "retire":
+                        check(state.get("gpu_claim_release_result") is not None)
+                    else:
+                        self.keeper.check_current(json.loads(record))
                     assert self.held is not None
                     self.held.pins()
                 check(journal.host_read() == host)
@@ -459,6 +488,11 @@ class OriginalNativeCustodian:
                     # Only discard our metadata copies AFTER existing normal
                     # central/native settlement and durable claim CAS result.
                     assert self.held is not None
+                    assert self.keeper is not None
+                    self.keeper.retire(json.loads(record))
+                    check(journal.host_read() == host)
+                    self.custody.current()
+                    authenticated(self.channel, peer)
                     self.held.close()
                     self.retired = True
                 send(self.channel, _ack(query), LIMIT)
@@ -488,6 +522,8 @@ class OriginalNativeCustodian:
         if self.thread.ident is not None:
             self.thread.join(timeout=2)
         check(not self.thread.is_alive())
+        if self.keeper is not None:
+            self.keeper.close()
         self.channel.close()
         self.closed = True
 
@@ -708,6 +744,12 @@ class OriginalNativeCustodian:
                     and "device-allow" not in state["operations"]
                 )
                 if unissued:
+                    check(type(self.keeper) is OriginalNativeFDKeeper)
+                    assert self.keeper is not None and self.record is not None
+                    self.keeper.retire(json.loads(self.record))
+                    owner._permissions()
+                    _, current_state, current_host = self.recovery_original()
+                    check(current_state == state and current_host == snapshot)
                     self.cleanup_receipt = canonical(dict(head=state["head"], end=end))
                     self.held.close()
                     self.retired = True

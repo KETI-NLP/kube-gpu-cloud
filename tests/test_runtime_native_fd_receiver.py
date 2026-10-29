@@ -25,6 +25,34 @@ from test_runtime_gpu_host_references import ref
 
 @pytest.fixture
 def receiver(tmp_path, monkeypatch):
+    class TESTIndependentKeeper:
+        """Explicit GPU projection only; real keeper/SCM tested separately."""
+
+        def __init__(self, path):
+            self.record = None
+            self.retired = self.closed = False
+            self.calls = []
+
+        def retain(self, record, fds):
+            assert self.record is None and len(fds) == 2
+            self.record = module.canonical(record)
+            self.calls.append("retain")
+
+        def check_current(self, record):
+            assert self.record == module.canonical(record) and not self.retired
+            self.calls.append("check")
+
+        def retire(self, record):
+            assert self.record == module.canonical(record)
+            if not self.retired:
+                self.calls.append("retire")
+                self.retired = True
+
+        def close(self):
+            assert self.record is None or self.retired
+            self.closed = True
+
+    monkeypatch.setattr(module, "OriginalNativeFDKeeper", TESTIndependentKeeper)
     before = ShimIdentity.inspect_kernel(os.getpid())
     with ExitStack() as stack:
         custody = _Custody(stack)
@@ -45,7 +73,9 @@ def receiver(tmp_path, monkeypatch):
         stack.enter_context(left)
         stack.enter_context(right)
         startup = dict(journal=journal.read_view_args, execution={"TEST": True})
-        receiver = module.OriginalNativeCustodian(custody, publisher, startup, left)
+        receiver = module.OriginalNativeCustodian(
+            custody, publisher, startup, left, keeper_path=str(tmp_path / "TEST-keeper.sock")
+        )
         stack.callback(receiver.channel.close)
         kernel = module.GPUKernelSnapshot(
             reference["plan_sha256"],

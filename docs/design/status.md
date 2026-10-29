@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — 공식 start의 FD 객체/JSON 경계 / 관련421 통과
+# v0.829 후속 현재 — 전체 부모 소실의 원래 FD 독립 보관 / 관련437 통과
+
+[계약·한계](original-native-fd-keeper.md) · [검증](../evidence/original-native-fd-keeper-2026-10-29.json). 별도 keeper가 원래 pidfd/cgroup 사본을 받은 뒤 자기 capability를 낮추고 ACK해야 native v2 ACK가 나간다. 기존 S1/native/current·회계는 유지하며 후속 effect에 live keeper check를 연결했다. 첫 ACK 전 불변 영수증과 새 읽기 전용 CLI로 부모 전체 소실 후 같은 사본 상태를 조회한다. FD 내보내기/Root 채택/새 권위·회계기는 없다.
+
+같은4462 SHA·관련15전체파일 **437수집/437실행/437통과(신규47)**·173+264 중복0·실패/오류/skip0·경고17·JUnit 합588.724초·새/tmp PG 종료/pidfile0·감사92참조다. **전체32,125수집은 collect-only·전체 실행0**이다. 실제 자기 CPU/SCM·부모 SIGKILL→새 CLI·ACK 유실·권한 철회와 TEST Root/native/GPU 양성을 구분한다. 예비251실행은 가산0·SQL64/lock/원본11/동결45 유지·전수/실제GPU/35DB접근0이다.
+
+개발 **912/8e062188**·agent 기존2+신규1/script1 미공급·실제 ARM b0b5/중앙317은 이전 이력이다. 추가 helper/파일 영향·Root 하향/실제 공급 미수용을 계약에 명시했다. 이번 증거/환경은 backup·새/tmp만 사용·추가 삭제/이동0·옛/tmp 원문/자격 복구0이다. **다음 개발·시험:** 현재 권한/기존 CAS를 가진 원래 orphan 제어·불확실 transaction/실제 IO·컨테이너/host 복구·적격 allocation/end/fence→같은P1 비영GPU/LWS/지원 다중노드 정산→동일P2/P3/RC·최종 전체 회귀다. keeper 프로세스 보존은 로컬 구현했지만 독립 정리/host/GPU 수용은 아직 아니며 첫 배포판 미완료다. 완료 보관/JSON/중지/설치·관리 이동은 반복하지 않는다.
+
+# v0.829 후속 이력 — 공식 start의 FD 객체/JSON 경계 / 관련421 통과
 
 [원인·계약](runtime-frontend-metadata-wire.md) · [검증](../evidence/runtime-frontend-metadata-wire-2026-10-29.json). 전체 frame 복구 연결 중 실제 보존 객체를 그대로 JSON에 넣던 TypeError1실패를 확인했다. 원래 FD는 부모에 두고 전후 current를 검사한 해시·비권위 요약만 출력하며 installer도 같은 엄격 계약으로 검사한다. 빈/위조 metadata는 pending/transport 거절을 유지하고 재송신·채택·정산은 없다. 기존 FD/manager/driver/Owned/Raw·회계 본문은 유지한다.
 

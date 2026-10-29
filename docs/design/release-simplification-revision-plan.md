@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 원래 FD 보존과 출력용 JSON 분리
+## v0.829 후속 현재 — 보관과 실행·정산 권한의 분리
+
+[계약](original-native-fd-keeper.md) · [검증](../evidence/original-native-fd-keeper-2026-10-29.json). 원래 부모의 FD만 별도 프로세스에 선보관하고, 현재 권한·native 실행·중앙 회계는 기존 경로에 남겼다. 새 보관자는 첫 pair ACK 전 capability를 낮추며 원문/키·source·GPU 호출을 취급하지 않는다. 부모 소실 뒤 새 CLI는 불변 영수증의 원래 보관자 metadata만 읽고 FD나 Root 권위를 채택하지 않는다. 정리 ACK 뒤에도 기존 current/CAS를 재검사한다.
+
+관련15전체파일437통과(신규47)·전체32,125수집/전체 실행0·개발912/8e062188 미공급이다. 현재 권한을 갖춘 원래 orphan 제어·실제 IO/컨테이너/host 복구·적격 backend와 같은P1→동일P2/P3/RC·최종 전수는 남는다. 프로세스 보관을 실제 GPU 수용으로 승격하거나 완료 보관/JSON/중지·선택 기능을 반복하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 원래 FD 보존과 출력용 JSON 분리
 
 [계약](runtime-frontend-metadata-wire.md) · [검증](../evidence/runtime-frontend-metadata-wire-2026-10-29.json). 전체 frame 복구 연결 중 확인한 선행 start 응답 실패를 먼저 고쳤다. live 객체를 문자열 변환/채택하지 않고 전후 current·비권위 요약만 출력하며 원래 FD/Owned/Raw/회계는 유지한다. 관련13전체파일421수집/실행/통과(신규32)·개발911/08157f73 미공급이다. 삭제된 /tmp 원문은 소급 복구하지 않고 이번 환경/증거를 backup·새 실행 용량 예산으로 관리한다.
 

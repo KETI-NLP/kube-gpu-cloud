@@ -148,6 +148,9 @@ def test_one_publication_32_competitors_no_retry_and_exact_ACK(publisher):
             assert len(fds) == 2 and query["action"] == "retain"
             calls.append(query)
             send(server, module._ack(query), module.LIMIT)
+        with receive(server, module.LIMIT) as (query, fds):
+            assert not fds and query["action"] == "check"
+            send(server, module._ack(query), module.LIMIT)
 
     thread = threading.Thread(target=serve)
     thread.start()
@@ -161,10 +164,11 @@ def test_one_publication_32_competitors_no_retry_and_exact_ACK(publisher):
 
     with ThreadPoolExecutor(max_workers=8) as pool:
         results = list(pool.map(attempt, range(32)))
-    thread.join(timeout=5)
-    assert not thread.is_alive() and sum(results) == len(calls) == 1
+    assert sum(results) == len(calls) == 1
     assert p.record == module.canonical(record) and p.node is node
     p.before_effect(runtime, node)
+    thread.join(timeout=5)
+    assert not thread.is_alive()
 
 
 @pytest.mark.parametrize("fault", ["lost", "foreign", "extra_right"])
@@ -222,6 +226,33 @@ def test_completed_retirement_is_metadata_idempotent_not_second_RPC(publisher):
     assert p.retirement_acknowledged and len(calls) == 1
     with pytest.raises(ValueError):
         p.before_effect(runtime, node)
+
+
+@pytest.mark.parametrize("fault", ["state-drift", "record-drift", "legacy-ACK", "keeper-false"])
+def test_effect_rechecks_state_after_independent_check_and_rejects_legacy_ACK(publisher, fault):
+    p, node, runtime, server, record, state, _ = publisher
+    p.node, p.record = node, module.canonical(record)
+
+    def serve():
+        with receive(server, module.LIMIT) as (query, fds):
+            assert not fds and query["action"] == "check"
+            answer = module._ack(query)
+            if fault == "state-drift":
+                state["head"] = "b" * 64
+            elif fault == "record-drift":
+                record["kernel"]["TEST_changed"] = True
+            elif fault == "legacy-ACK":
+                answer["profile"] = "gpu-platform-original-native-kernel-custody/v1"
+            else:
+                answer["independent_keeper_retained"] = False
+            send(server, answer, module.LIMIT)
+
+    thread = threading.Thread(target=serve)
+    thread.start()
+    with pytest.raises(ValueError):
+        p.before_effect(runtime, node)
+    thread.join(timeout=5)
+    assert not thread.is_alive()
 
 
 @pytest.mark.parametrize("error_type", [KeyboardInterrupt, SystemExit])

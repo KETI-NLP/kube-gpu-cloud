@@ -667,6 +667,7 @@ class OriginalKubeletManager:
                 )
                 self.current()
                 from gpu_platform_agent.runtime_native_fd_custody import OriginalNativeCustodian
+                from gpu_platform_agent.runtime_native_fd_keeper import keeper_paths
 
                 # Pin original child BEFORE metadata ACK permits Known SELF
                 # placement. Old-cgroup inspection after ACK races that move.
@@ -675,6 +676,7 @@ class OriginalKubeletManager:
                     self.publisher,
                     inputs(self.value)[1],
                     channel,
+                    keeper_path=keeper_paths(self.publication_path)[0],
                     **({} if self.original_s1 is None else {"original_s1": self.original_s1}),
                 )
                 held = self.receiver.accept(channel)

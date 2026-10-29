@@ -913,6 +913,10 @@ def _main(v, stage_fd, stage_pin):
         originals["route_directory"] = str(route_directory)
         originals["listener_path"] = listener
         originals["original_route_prepared_before_reserve"] = True
+        from gpu_platform_agent.runtime_native_fd_keeper import keeper_paths
+
+        publication_path = str(prefix / "state" / ("p-" + UUID(v["attempt_id"]).hex[:16] + ".sock"))
+        originals["planned_native_keeper_receipt_path"] = keeper_paths(publication_path)[1]
 
         def answer(operation, **result):
             # Even a successful normal Ready/closed frame is not GPU return/settlement.
@@ -1010,9 +1014,7 @@ def _main(v, stage_fd, stage_pin):
                             activation_file=str(
                                 prefix / "state" / ("a-" + UUID(v["attempt_id"]).hex[:16] + ".json")
                             ),
-                            publication_path=str(
-                                prefix / "state" / ("p-" + UUID(v["attempt_id"]).hex[:16] + ".sock")
-                            ),
+                            publication_path=publication_path,
                             child_inputs_file=str(
                                 prefix / "state" / ("c-" + UUID(v["attempt_id"]).hex[:16] + ".json")
                             ),
