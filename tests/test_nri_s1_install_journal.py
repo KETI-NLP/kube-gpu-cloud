@@ -179,6 +179,41 @@ def test_read_only_open_never_creates_or_writes_install_journal(tmp_path):
     assert database.read_bytes() == before
 
 
+@pytest.mark.parametrize("state", ["absent", "empty", "wrong-scope"])
+def test_existing_only_recovery_never_initializes_or_repairs_S1(tmp_path, state):
+    directory, registered, items, attempt = fixture(tmp_path)
+    path = directory / "s1-install.sqlite"
+    if state == "empty":
+        path.touch(mode=0o600)
+    elif state == "wrong-scope":
+        with_journal = S1InstallJournal(directory, registered, items, attempt)
+        with_journal.close()
+        attempt = str(uuid4())
+    before = path.read_bytes() if path.exists() else None
+    with pytest.raises((FileNotFoundError, sqlite3.DatabaseError, ValueError)):
+        S1InstallJournal(directory, registered, items, attempt, existing_only=True)
+    assert (path.read_bytes() if path.exists() else None) == before
+    assert not path.with_name(path.name + "-journal").exists()
+
+
+def test_existing_only_open_cannot_recreate_deleted_path_in_connect_race(tmp_path, monkeypatch):
+    directory, registered, items, attempt = fixture(tmp_path)
+    journal = S1InstallJournal(directory, registered, items, attempt)
+    journal.close()
+    path = directory / "s1-install.sqlite"
+    connect = sqlite3.connect
+
+    def removed(database, **kwargs):
+        assert kwargs["uri"] and str(database).endswith("?mode=rw")
+        path.rename(directory / "retained-original-TEST.sqlite")
+        return connect(database, **kwargs)
+
+    monkeypatch.setattr(sqlite3, "connect", removed)
+    with pytest.raises(sqlite3.OperationalError):
+        S1InstallJournal(directory, registered, items, attempt, existing_only=True)
+    assert not path.exists()  # No O_CREAT, DDL, replacement or silent recovery store.
+
+
 def test_immutable_rows_and_hash_chain_detect_inserted_corruption(tmp_path):
     directory, registered, items, attempt = fixture(tmp_path)
     journal = S1InstallJournal(directory, registered, items, attempt)

@@ -1,6 +1,12 @@
 # P1-O3/R2-A — 실제 기동 대상의 전체 소스 cohort 정합
 
-## 최신 개발910/1f7b7bcf — native 부모 FD 연결 / 실제 cohort 미전환
+## 최신 개발910/9cc074f6 — 원래 부모 Owned/Raw 복구 연결 / 실제 cohort 미전환
+
+[계약](native-parent-owned-recovery.md) · [검증](../evidence/native-parent-owned-recovery-2026-10-29.json). agent6모듈과 별도 FirstKubelet/frame/installer port3개를 변경했다. 원래 producer pidfd exit·원래 S1 cutoff CAS·현재 Owned 정리·보존 native FD end/head 재대조·기존 원문/relay 복구를 연결했고 관련15전체파일516수집/실행/통과(신규64)·같은4421 SHA·새/tmp PG 종료·감사97참조다. 개발 payload910/9cc074f6은 미공급이다.
+
+실제 ARM b0b5/중앙317은 이전 이력이며 이번 cluster/host/GPU/서비스/DB/source/Unknown/Credit 실제 재조회·변경과 35DB접근0이다. 아래 장비/설치 수용을 새 코드 적용으로 바꾸지 않는다. 현재 같은 살아 있는 원래 부모/control·완전한 CPU/GPU reference만 지원하며 부분 실패/부모·호스트 전체 소실/막힌 IO와 적격 실제 allocation/end/fence가 남는다. 같은 실행 P1 비영 정산/지원 다중노드→동일P2/P3/RC·최종 전수까지 필요하며 완료 중지/설치·Rancher 이동을 반복하지 않는다.
+
+## 이전 개발910/1f7b7bcf — native 부모 FD 연결 / 실제 cohort 미전환
 
 [계약](native-parent-fd-publication.md) · [검증](../evidence/native-parent-fd-publication-2026-10-29.json). 원래 native anchor pidfd/cgroup FD의 S1/member/bootstrap·peer/SELF 대조·ACK 전 보존·grant 전 연결과 기존 claim result 뒤 metadata retire를 로컬 수용했다. agent 기존6+신규1모듈·payload910/1f7b7bcf 미공급이다. 관련14전체파일468수집/실행/통과(신규40)·같은4418 SHA·새/tmp PG 종료·감사76참조·전체 회귀0이다. root/GPU 양성은 TEST이며 실제 CPU/SCM 보존을 실제 GPU/정산으로 올리지 않는다.
 

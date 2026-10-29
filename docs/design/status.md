@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — native FD 부모 보존·grant 전 연결 / 관련468 통과
+# v0.829 후속 현재 — 원래 부모의 Owned 정리·원문 복구 연결 / 관련516 통과
+
+[계약·원인·한계](native-parent-owned-recovery.md) · [검증](../evidence/native-parent-owned-recovery-2026-10-29.json). 보존한 원래 FD를 기존 joint Owned 정리와 allocation/release Raw 복구에 연결했다. 원래 producer의 positive pidfd exit·S1/member/bootstrap/native pin을 재검사하고, 기존 S1 inventory cutoff CAS를 기존 store 전용 writer로 수행한다. 새 journal 초기화/DDL·owner/source 신원·권위·회계기/SQL은 없다. 실제 정리는 현재 중앙/native 권한·기존 lease와 journal을 그대로 사용한다. 정리 뒤 원래 end와 동일 native head/S1을 대조하며 미발행 사본만 닫고 할당/불확실 사본은 유지한다. 같은 설치자 pipe의 명시적 정리·원문 복구도 연결했다.
+
+같은4421 SHA의 관련15전체파일 **516수집/516실행/516통과(신규64)**·중복 없는82+434·실패/오류/skip0·경고9·JUnit 합1465.812초(병렬 wall time 아님)·새/tmp PG 종료/pidfile0·감사97참조다. end read 도중 head 변경을 놓치는 TEST1실패→같은 재현1통과를 보존한다. 예비·변경 전515수집 중단/부분JUnit104·초기 static/helper 오류는 최종 가산0이다. Root/SELF/Owned/end/native 양성 TEST를 실제 CPU/SCM/서명/SQLite·로컬 API와 구분하며 전체 프로젝트 회귀·실제 GPU 시험0이다.
+
+개발910/**9cc074f6**·agent6/script3 변경·미공급이다. 실제 ARM b0b5/중앙317은 이전 이력·이번 실제 cluster/host/GPU/서비스/source/Unknown/Credit 변경·기존pilot DB/35DB접근0이다. SQL64/lock/원본11/동결45 유지·lint/format/type9/diff/design 통과다. Ollama 중지는 완료 이력이며 마지막10:55 KST 확인은 PID0/enabled 유지다. 당시 health 내부 예외는 미기록이므로 서비스나 AMD/Rancher를 원인으로 단정하지 않는다.
+
+**다음 개발·시험:** 원래 pair/CPU reference 확보 전 부분 실패와 부모/호스트 전체 소실·EOF로 control이 닫힌 뒤 독립 복구·막힌 native IO의 P1-O3/R2 경계를 완결한다. 이번은 같은 살아 있는 원래 부모/control 및 완전한 reference에 한정된다. 이어 적격 실제 allocation/end/fence→같은 실행 P1 source/S1/Raw/archive/headACK·유실/재전송/재시작/current·중앙 비영GPU/LWS/지원 다중노드 정산→동일P2/P3/고정RC·최종 전수가 남는다. 없는 Close/fact·새 owner/source·Unknown 우회로 대체하지 않으며 첫 배포판 미완료다. 완료 중지/같은 설치·Rancher 이동을 반복하지 않는다.
+
+# v0.829 후속 이력 — native FD 부모 보존·grant 전 연결 / 관련468 통과
 
 [계약·소유 경계](native-parent-fd-publication.md) · [검증](../evidence/native-parent-fd-publication-2026-10-29.json). 기존 공식 manager→command→runtime→allocate에 원래 deadline anchor pidfd/cgroup FD 전달을 연결했다. 최초 metadata ACK 전 원래 자식을 pin하고, 원래 S1/member/bootstrap/head·known peer/SELF를 대조해 부모 사본을 ACK 전에 보존한다. ACK 미확인 시 claim/attempt/device 효과 전 거절·단회 불확실성 유지·자식/EOF 소실 후 보존이다. 정상 정리는 기존 fresh 중앙/native 심사·claim CAS/result 후 자기 metadata 사본만 닫는다. 새 authority/source/회계기/SQL0·기존 권한/current 유지다.
 

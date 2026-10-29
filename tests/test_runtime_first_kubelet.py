@@ -50,6 +50,28 @@ from test_runtime_kubelet_resources import custody
 from scripts import runtime_first_kubelet as module
 
 
+@pytest.mark.parametrize("operation", ["cleanup_original", "recover_original_raw"])
+def test_original_recovery_delegation_has_no_new_admission_or_creation_gate(
+    driver, monkeypatch, operation
+):
+    from types import SimpleNamespace
+
+    owner, _, _ = driver
+    calls = []
+    owner.manager = SimpleNamespace(
+        cleanup_original=lambda: calls.append("Owned") or {"physical_release_verified": False},
+        recover_original_raw=lambda **kw: calls.append(kw) or {"physical_release_verified": False},
+    )
+    monkeypatch.setattr(owner, "_activation_owner", lambda: pytest.fail("new admission"))
+    if operation == "recover_original_raw":
+        result = owner.recover_original_raw(capability="physical_release", flush=False)
+        assert calls == [dict(capability="physical_release", flush=False)]
+    else:
+        result = owner.cleanup_original()
+        assert calls == ["Owned"]
+    assert not result["physical_release_verified"]
+
+
 @pytest.fixture
 def driver(pending_parent, first, prepared, whole, tmp_path):
     s = pending_parent

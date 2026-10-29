@@ -158,6 +158,48 @@ def test_native_receiver_pinned_before_metadata_ACK_and_kept_after_child_exit(ma
     assert manager.closed and manager.native_receiver.closed
 
 
+@pytest.mark.parametrize("operation", ["cleanup_original", "recover_original_raw"])
+def test_missing_original_native_custody_after_actual_child_exit_never_opens_source_or_Owned(
+    managed, monkeypatch, operation
+):
+    from gpu_platform_agent import runtime_host_owned_command as owned
+
+    manager = managed["manager"]
+    manager.start()
+    assert manager.observe(milliseconds=5000) and manager.child.returncode == 1
+    monkeypatch.setattr(owned, "_configured", lambda *_a, **_k: pytest.fail("Owned/source IO"))
+    with pytest.raises(ValueError):
+        getattr(manager, operation)()
+    assert manager.native_receiver.held is None
+
+
+def test_original_Owned_declaration_is_derived_from_validated_startup_not_caller_paths(managed):
+    import threading
+
+    from gpu_platform_agent.runtime_native_fd_custody import OriginalNativeCustodian
+
+    manager = managed["manager"]
+    startup = command.inputs(manager.value)[1]
+    parent = object.__new__(OriginalNativeCustodian)
+    parent.pid, parent.lock = os.getpid(), threading.RLock()
+    parent.startup, parent.custody = module.canonical(startup), managed["guard"]
+    snapshot = {"TEST_original_S1_replay": True}
+    parent.recovery_original = lambda: (
+        {},
+        {},
+        snapshot,
+    )  # Origin proof TEST, full wire decoder real.
+    parent.seal_original_inventory = lambda: "TEST metadata cutoff port"
+    value = parent.owned_declaration()
+    assert value["startup"] == startup and value["expected_snapshot_sha256"] == publication.digest(
+        snapshot
+    )
+    policy = value["permissions"]
+    assert policy["origin"] == startup["execution"]["permission"]["server"].rstrip("/")
+    assert policy["token_file"] == startup["execution"]["permission"]["token_file"]
+    assert policy["kind"] == "allocation"
+
+
 def test_pending_member_resolves_once_then_32_starts_use_same_original_child(pending_parent):
     s = pending_parent
     before = module.canonical(s["value"])

@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — native 부모 FD 연결 / Owned 정리·복구 접속이 다음
+## v0.829 후속 현재 — 원래 부모의 기존 Owned/Raw 연결 완료 / 독립 복구·실제 P1 잔여
+
+[계약·경계](../../design/native-parent-owned-recovery.md) · [검증](../../evidence/native-parent-owned-recovery-2026-10-29.json). 원래 pidfd exit와 보존 FD/S1/member/prefix를 기존 Owned 정리·원래 source의 committed Raw 복구 및 설치자 pipe에 연결했다. 기존 inventory cutoff CAS·existing-only S1 writer·현재 중앙/native 심사·공동 lease/멱등 journal을 사용하며 새 authority/source/회계기/SQL은 없다. head 변경 재현1실패를 보정해 정리 후 같은 head/S1 확인을 추가했다. 미발행 metadata 사본만 정리하며 할당/불확실·Unknown은 유지한다.
+
+같은4421 SHA·관련15전체파일516수집/실행/통과(신규64)·82+434 중복0·실패/오류/skip0·새/tmp PG 종료·감사97참조다. 예비/변경 전515중단·부분104/재현1은 가산0이다. 개발910/9cc074f6 및 script3 미공급·실제 ARM b0b5/중앙317은 이전 이력·이번 actual 변경/전수/35DB접근0이다. Root/Owned/native 양성 TEST를 실제 GPU 수용으로 올리지 않는다.
+
+**다음 필수:** 같은 원래 부모와 완전한 CPU/GPU reference가 없는 부분 실패, 부모/호스트 전체 소실·EOF 후 독립 control·막힌 IO 복구를 기존 계약으로 검증한다. 적격 실제 allocation/end/fence·같은 실행 P1 source/S1/Raw/archive/headACK/current·비영GPU/LWS/지원 다중노드 정산→동일P2/P3/고정RC·최종 전수는 남는다. 원래 없는 Close/fact 생성·새 owner/source 채택·Unknown 강제 해제로 대체하지 않는다. 완료 서비스 중지·공급/설치·Rancher 이동 반복 없이 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — native 부모 FD 연결 / Owned 정리·복구 접속 전
 
 [계약](../../design/native-parent-fd-publication.md) · [검증](../../evidence/native-parent-fd-publication-2026-10-29.json). 공식 manager/command/runtime/allocate/claim result에 원래 anchor pidfd+cgroup FD의 S1/member/bootstrap·peer/SELF 대조, ACK 전 부모 보존·grant 전 gate, 정상 정리 후 metadata retire를 연결했다. 관련14전체파일468수집/실행/통과(신규40)·같은4418 SHA·실패/오류/skip0·새/tmp PG 종료·감사76참조다. 초기 fixture12오류/중단 누수2실패/TEST 연결2실패와 예비는 가산0이다. root/SELF/GPU 양성은 TEST이며 실제 CPU FD/SCM/자기 sender SIGKILL와 구분한다.
 

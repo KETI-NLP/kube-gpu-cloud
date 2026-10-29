@@ -65,9 +65,11 @@ class S1InstallJournal:
         admission_receipt_sha256=None,
         admission_expected_subject=None,
         read_only=False,
+        existing_only=False,
         host_bootstrap=None,
     ):
         check(type(read_only) is bool, "S1InstallReadOnlyInvalid")
+        check(type(existing_only) is bool and not (read_only and existing_only))
         if host_bootstrap is not None:
             from gpu_platform_agent.runtime_gpu_host_bootstrap import declaration
 
@@ -134,7 +136,7 @@ class S1InstallJournal:
         self.directory = Path(directory)
         _private_directory(self.directory)
         path = self.directory / "s1-install.sqlite"
-        if not read_only:
+        if not read_only and not existing_only:
             try:
                 fd = os.open(
                     path,
@@ -164,12 +166,24 @@ class S1InstallJournal:
         if host_bootstrap is not None:
             self.read_view_args.update(items=None, host_bootstrap=host_bootstrap)
         self.read_view_pin = (digest(self.read_view_args), digest(self.header), self._file_pin())
-        database = path.as_uri() + "?mode=ro" if read_only else path
-        self.c = sqlite3.connect(database, timeout=5, isolation_level=None, uri=read_only)
+        uri = read_only or existing_only
+        database = path.as_uri() + ("?mode=ro" if read_only else "?mode=rw") if uri else path
+        self.c = sqlite3.connect(database, timeout=5, isolation_level=None, uri=uri)
         try:
             if read_only:
                 self.c.execute("PRAGMA query_only=ON")
                 self._validate()
+                return
+            if existing_only:
+                # Original recovery may append to this same store, but cannot
+                # create/initialize/migrate a replacement after producer loss.
+                self.c.execute("PRAGMA synchronous=EXTRA")
+                self._validate()
+                check(
+                    self.read_view_pin
+                    == (digest(self.read_view_args), digest(self.header), self._file_pin()),
+                    "S1InstallReadViewChanged",
+                )
                 return
             self.c.execute("PRAGMA journal_mode=DELETE")
             self.c.execute("PRAGMA synchronous=EXTRA")

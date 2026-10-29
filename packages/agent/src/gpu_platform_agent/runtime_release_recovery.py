@@ -116,8 +116,8 @@ class RuntimeReleaseRawRecovery(_OriginalRawJournal):
     The original member writer lock excludes live owners and other recoverers.
     """
 
-    def __init__(self, value):
-        super().__init__()
+    def __init__(self, value, *, parent_custody=None):
+        super().__init__(parent_custody=parent_custody)
         try:
             state = self._open_journal(inputs(value))
             self.capability = self.value["capability"]

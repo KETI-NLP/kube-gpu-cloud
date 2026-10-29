@@ -1,6 +1,12 @@
 # 관측 제어 offline 설치 입력과 최신 개발910의 공급 경계
 
-## 최신 개발910/1f7b7bcf — native 부모 FD publication / 미공급
+## 최신 개발910/9cc074f6 — 원래 부모의 Owned/Raw 복구 / 미공급
+
+[계약](native-parent-owned-recovery.md) · [검증](../evidence/native-parent-owned-recovery-2026-10-29.json). agent6모듈의 원래 부모 복구·existing-only S1 writer·기존 Owned/Raw 접속과 별도 FirstKubelet/frame/installer port3개를 변경했다. package payload는 **910파일 / 9cc074f6eace37b6df106417702003c866650b2eee5645c14557808db33cff60**다. 관련15전체파일516수집/실행/통과(신규64)·같은4421 SHA·새/tmp PG 종료·감사97참조·전체 회귀0이다. 예비/변경 전 중단·TEST 재현은 가산하지 않는다.
+
+새 wheel/양 V6·host·중앙 공급0이며 별도 script3개도 다음 필요한 후보의 package/script cohort와 함께 고정해야 한다. 기존 실제 ARM b0b5/중앙317은 이전 수용·이번 actual 재조회/변경/35DB접근0이다. 원래 pair/CPU reference 전 부분 실패·전체 부모/host 소실·막힌 IO 독립 복구와 적격 실제 backend·같은 실행 P1→동일P2/P3/고정RC·최종 전수는 남는다. 매 helper 변경의 포장/설치나 완료 서비스 중지·Rancher 이동을 반복하지 않는다.
+
+## 이전 개발910/1f7b7bcf — native 부모 FD publication / 미공급
 
 [계약](native-parent-fd-publication.md) · [검증](../evidence/native-parent-fd-publication-2026-10-29.json). 새 `runtime_native_fd_custody.py`와 기존 agent6모듈을 변경했다. package payload는 **910파일 / 1f7b7bcf6bd60fa08b2d63f9a3039a0fb27989839d4fca8e0604dfa010f9579a**다. 기존 private wire의 native metadata retain/retire·S1/bootstrap/current·원래 FD 보존을 공식 경로에 연결하며 새 authority/source/SQL/회계기는 없다. 관련14전체파일468수집/실행/통과(신규40)·같은4418 SHA·새/tmp PG 종료·감사76참조·전체 회귀0이다.
 

@@ -90,14 +90,30 @@ class _OriginalRawJournal:
     before opening any source credentials. This core never produces facts.
     """
 
-    def __init__(self):
+    def __init__(self, *, parent_custody=None):
+        if parent_custody is not None:
+            from gpu_platform_agent.runtime_native_fd_custody import OriginalNativeCustodian
+
+            check(type(parent_custody) is OriginalNativeCustodian)
+        self.parent_custody = self.original_parent_custody = parent_custody
         self.source, self.lock_fd = None, None
         self.pid, self.closed = os.getpid(), False
         self.mutex = threading.RLock()
 
+    def _parent_current(self):
+        check(self.parent_custody is self.original_parent_custody)
+        if self.parent_custody is not None:
+            # Concrete original parent, not an injected permission callback.
+            # Existing RPC guards bracket this check too, including ACK loss.
+            record, _, _ = self.parent_custody.recovery_original()
+            ref = record["reference"]
+            check(ref["directory"] == self.value["directory"])
+            check(ref["bootstrap_sha256"] == self.value["bootstrap_sha256"])
+
     def _open_journal(self, value):
         self.value = value
         self._policy = canonical(value)
+        self._parent_current()  # Before bootstrap or source credential reads.
         self.body = bootstrap.receipt(value["directory"], value["bootstrap_sha256"])
         self.pin = DirectoryPin(**self.body["directory_pin"])
         target = self.body["target"].copy()
@@ -132,6 +148,7 @@ class _OriginalRawJournal:
 
     def _native(self, fd):
         check(self.pid == os.getpid() and not self.closed)
+        self._parent_current()
         assert self.lock_fd is not None
         check(canonical(self.value) == self._policy)
         self.pin.matches(fd)
@@ -293,8 +310,8 @@ class _CommittedRemote:
 class RuntimeAllocationRawRecovery(_OriginalRawJournal):
     """Copy committed original Close; no owner adoption or missing-end inference."""
 
-    def __init__(self, value):
-        super().__init__()
+    def __init__(self, value, *, parent_custody=None):
+        super().__init__(parent_custody=parent_custody)
         try:
             state = self._open_journal(inputs(value))
             bootstrap.validate_policy(self.body["source_policy"])

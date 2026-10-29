@@ -119,6 +119,76 @@ def call(d, action, capfd):
     return code, out, err
 
 
+@pytest.mark.parametrize("allowed", [True, False])
+def test_original_parent_cleanup_reuses_existing_joint_Owned_without_new_input_file(
+    declared, monkeypatch, allowed
+):
+    from gpu_platform_agent.runtime_native_fd_custody import OriginalNativeCustodian
+
+    d = declared
+    Path(d["path"]).unlink()  # Own TEST declaration only; original metadata remains.
+    parent = object.__new__(OriginalNativeCustodian)
+    parent.owned_declaration = lambda: d["value"]  # Privileged parent/S1 origin TEST port.
+    calls = []
+
+    def cleanup(owner):
+        calls.append(owner)
+        result = owner.cleanup()  # Real original graph/locks/central masks; OS effects TEST.
+        return result | dict(native_metadata_retired=False)
+
+    parent.cleanup_owned = cleanup
+    d["port"]["permission"] = allowed
+    if allowed:
+        result = command.execute("--cleanup-owned", None, original_native=parent)
+        assert result["original_app_cleanup_recorded"] and calls
+        assert not result["physical_release_verified"] and not result["settlement_authorized"]
+    else:
+        with pytest.raises(ValueError):
+            command.execute("--cleanup-owned", None, original_native=parent)
+        assert not calls
+    assert d["port"]["calls"] and all(q["phase"] == "Owned" for q in d["port"]["calls"])
+
+
+@pytest.mark.parametrize("invalid", [True, {}, object()])
+def test_parent_cleanup_rejects_caller_provider_before_any_input_read(monkeypatch, invalid):
+    monkeypatch.setattr(
+        command._Custody, "retain", lambda *_a, **_k: pytest.fail("input/credentials")
+    )
+    with pytest.raises(ValueError):
+        command.execute("--cleanup-owned", None, original_native=invalid)
+
+
+@pytest.mark.parametrize("corrupt", [False, True])
+def test_parent_inventory_cutoff_checks_actual_original_signed_members(retained, corrupt):
+    import os
+    import threading
+
+    from gpu_platform_agent.runtime_native_fd_custody import OriginalNativeCustodian
+
+    s = retained
+    journal, plan = s["s"]["s1"], s["s"]["host_plan"]
+    ref = original.gpu.original_reference(s["directory"], s["receipt"])
+    journal.host_gpu_reference(plan.record(), ref)
+    before = journal.host_read()
+    parent = object.__new__(OriginalNativeCustodian)
+    parent.pid, parent.lock = os.getpid(), threading.RLock()
+    parent.startup = canonical(dict(journal=journal.read_view_args))
+    parent.s1_pin = journal.read_view_pin
+    # Original dead producer/retained native FD are TEST here; complete signed
+    # member/bootstrap/key/native pins, SQLite and closure CAS remain actual.
+    parent.recovery_original = lambda: ({}, {}, journal.host_read())
+    raw = Path(s["directory"]) / "runtime-bootstrap.json"
+    if corrupt:
+        raw.write_bytes(raw.read_bytes() + b" ")  # Own signed fixture only.
+        with pytest.raises(ValueError):
+            parent.seal_original_inventory()
+        assert journal.host_read() == before
+    else:
+        assert parent.seal_original_inventory() == "AdmissionClosed"
+        assert parent.seal_original_inventory() == "AlreadyRecorded"
+        assert journal.host_read()["operations"]["gpu_references"]["response"]["closed"]
+
+
 def test_official_owned_inspection_no_actor_token_native_or_mutation(declared, capfd, monkeypatch):
     d = declared
     before = d["s"]["s"]["s1"].host_read()

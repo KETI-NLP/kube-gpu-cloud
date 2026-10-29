@@ -864,3 +864,69 @@ def test_parent_read_only_original_prefix_while_writer_remains_held(setup, monke
             Path(directory, "boundary.sqlite3-journal").unlink()  # Own TEST file only.
     assert Path(directory, "boundary.sqlite3").read_bytes() == before
     assert journal.state() == state
+
+
+@pytest.mark.parametrize("point", ["before", "during", None])
+def test_retained_parent_current_guard_brackets_original_transport(retained, monkeypatch, point):
+    import threading
+
+    from gpu_platform_agent.runtime_allocation_recovery import _CommittedRemote
+    from gpu_platform_agent.runtime_native_fd_custody import OriginalNativeCustodian
+
+    _, _, value, state = retained
+    parent = object.__new__(OriginalNativeCustodian)
+    flags = dict(current=True, checks=0, remote=0)
+
+    def original():
+        flags["checks"] += 1
+        if not flags["current"]:
+            raise ValueError("TEST original parent/S1 replaced")
+        return dict(reference={k: value[k] for k in ("directory", "bootstrap_sha256")}), state, {}
+
+    parent.recovery_original = original  # TEST privileged parent; native raw/locks/outbox real.
+    parent.lock = threading.RLock()
+    recovery = RuntimeAllocationRawRecovery(value, parent_custody=parent)
+    try:
+        before = recovery.source.box.status()
+
+        def remote():
+            flags["remote"] += 1
+            if point == "during":
+                flags["current"] = False
+            return {"TEST": True}
+
+        monkeypatch.setattr(recovery.source.remote, "get_registration", remote)
+        if point == "before":
+            flags["current"] = False
+        if point is None:
+            assert _CommittedRemote(recovery, state).get_registration() == {"TEST": True}
+        else:
+            with pytest.raises(ValueError):
+                _CommittedRemote(recovery, state).get_registration()
+        assert flags["remote"] == (0 if point == "before" else 1)
+        assert recovery.source.box.status() == before
+    finally:
+        recovery.close()
+
+
+def test_original_parent_port_copies_committed_allocation_and_reopens_same_source(retained):
+    import threading
+
+    from gpu_platform_agent.runtime_native_fd_custody import OriginalNativeCustodian
+
+    _, _, value, state = retained
+    parent = object.__new__(OriginalNativeCustodian)
+    parent.lock = threading.RLock()
+    parent.pid = os.getpid()
+    parent.startup = canonical(dict(execution=dict(source=value["source"])))
+    parent.recovery_original = lambda: (
+        dict(reference={k: value[k] for k in ("directory", "bootstrap_sha256")}),
+        state,
+        {},
+    )
+    before = Path(value["directory"], "boundary.sqlite3").read_bytes()
+    assert parent.recover_raw()["retained"] == 2
+    result = parent.recover_raw()
+    assert result["retained"] == 2 and not result["physical_release_verified"]
+    assert result["original_parent_custody_retained"]
+    assert Path(value["directory"], "boundary.sqlite3").read_bytes() == before

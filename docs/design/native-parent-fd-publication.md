@@ -1,5 +1,7 @@
 # 원래 native deadline FD의 부모 보존과 grant 전 연결
 
+후속 [기존 Owned/Raw 복구 연결](native-parent-owned-recovery.md)에서 아래의 당시 잔여 중 같은 살아 있는 원래 부모의 정리·원문 복구를 구현했다. 현재 범위·미완료 조건은 그 문서와 최신 status를 우선하며 아래 시험/공급 수치는 당시 이력이다.
+
 기준 `5bdd19cf` / v0.829 후속 / schema064. [검증](../evidence/native-parent-fd-publication-2026-10-29.json). 직전 [최초 FD 보존](native-deadline-cgroup-fd-custody.md)을 기존 공식 manager→command→runtime→allocate에 연결했다. 단순 미사용 helper가 아니라 새 manager 실행의 grant 전 필수 경로다. 기존 standalone/legacy 실행 계약은 유지하며, 모든 과거 실행에 보호가 적용됐거나 전체 guardian/Owned 복구가 완성됐다고 주장하지 않는다.
 
 ## 계약과 실제 연결

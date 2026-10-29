@@ -269,6 +269,18 @@ class OriginalFirstKubelet:
         assert self.manager is not None
         return self.manager.observe(milliseconds=milliseconds)
 
+    def cleanup_original(self):
+        self._owner()  # No Ready/new admission gate on original cleanup.
+        check(self.manager is not None)
+        assert self.manager is not None
+        return self.manager.cleanup_original()
+
+    def recover_original_raw(self, *, capability="allocation", flush=False):
+        self._owner()
+        check(self.manager is not None)
+        assert self.manager is not None
+        return self.manager.recover_original_raw(capability=capability, flush=flush)
+
     def restore(self, current_kubelet):
         self._owner()
         check(self.activation_attempted)

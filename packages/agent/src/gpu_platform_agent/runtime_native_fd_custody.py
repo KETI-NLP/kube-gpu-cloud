@@ -327,6 +327,7 @@ class OriginalNativeCustodian:
             target=self._run, name="original-native-custody", daemon=True
         )
         self.held = self.record = None
+        self.native_pin = self.cleanup_receipt = None
         self.s1_pin = None
         self.attempted = self.retired = self.failed = self.closed = False
         self.channel = publication_channel(channel.fileno())
@@ -402,6 +403,7 @@ class OriginalNativeCustodian:
                         check(state["operations"]["deadline-" + role]["exit_code"] == 0)
                     self.held = RetainedNativeHandles(kernel.anchor, kernel.cgroup, fds)
                     self.record = record  # Retain BEFORE ACK/current rechecks.
+                    self.native_pin = self.held, self.record
                     self.held.live()
                 else:
                     check(
@@ -451,6 +453,225 @@ class OriginalNativeCustodian:
         check(not self.thread.is_alive())
         self.channel.close()
         self.closed = True
+
+    def recovery_original(self):
+        check(self.pid == os.getpid())  # Before any fork-inherited mutex.
+        with self.lock:
+            return self._recovery_original()
+
+    def _recovery_original(self):
+        """Original dead producer + same S1/FD/raw, never a replacement owner.
+
+        Caller holds this receiver's lock. No live producer, publication wire,
+        startup Ready/current admission or timeout-based death prerequisite.
+        Missing originals fail before source credentials or Owned effects.
+        """
+        from gpu_platform_agent.runtime_gpu_host_runtime import _journal_inputs
+        from gpu_platform_agent.runtime_kernel_end import pidfd_exit
+
+        self._owned()
+        check(self.record is not None and self.held is not None and self.s1_pin is not None)
+        assert self.record is not None and self.held is not None
+        check(self.native_pin == (self.held, self.record))
+        self.custody.current()
+        pidfd_exit(self.publisher)  # Same original PID object, including after wait/reap.
+        if not self.retired:
+            self.held.pins()  # Does not rediscover/live-inspect the exited anchor.
+        record = decode_json(self.record, "original native custody")
+        shape(record, "reference kernel")
+        startup = json.loads(self.startup)
+        with closing(S1InstallJournal(**_journal_inputs(startup), read_only=True)) as journal:
+            check(journal.read_view_pin == self.s1_pin)
+            host = journal.host_read()
+            creator = host["operations"]["creator"]
+            check(from_record(creator["plan"]).controller == self.original)
+            response(creator["plan"], "creator", creator["response"])
+            ref = reference(record["reference"], journal.header)
+            graph = host["operations"]["gpu_references"]
+            check(graph["plan"] == creator["plan"] and ref in graph["response"]["members"])
+            state = read_prefix(ref, startup["execution"])
+            kernel = GPUKernelSnapshot.from_record(record["kernel"])
+            check(kernel.record() == state.get("deadline_kernel"))
+            check(kernel.target_sha256 == ref["binding"]["target_sha256"])
+            check(kernel.plan_sha256 == ref["plan_sha256"])
+            check(journal.host_read() == host)
+        self.custody.current()
+        pidfd_exit(self.publisher)
+        self._owned()
+        return record, state, host
+
+    def seal_original_inventory(self):
+        """Positive producer exit -> existing S1 CAS admission cutoff only.
+
+        No native cleanup, replacement owner, physical fence or settlement.
+        Verify every original signed member before closing the complete list;
+        the later Owned command must independently obtain current rights.
+        """
+        from gpu_platform_agent.runtime_gpu_host_references import verify_inventory
+        from gpu_platform_agent.runtime_gpu_host_runtime import _journal_inputs
+
+        check(self.pid == os.getpid())
+        with self.lock:
+            _, _, host = self.recovery_original()
+            startup = json.loads(self.startup)
+            with closing(
+                S1InstallJournal(**_journal_inputs(startup), existing_only=True)
+            ) as journal:
+                check(journal.read_view_pin == self.s1_pin and journal.host_read() == host)
+                plan = host["operations"]["creator"]["plan"]
+                inventory = verify_inventory(journal, from_record(plan))
+                self.recovery_original()
+                result = journal.host_gpu_reference(
+                    plan, expected_inventory_sha256=digest(inventory | {"closed": False})
+                )
+                _, _, after = self.recovery_original()
+                expected = json.loads(canonical(host))
+                expected["operations"]["gpu_references"]["response"]["closed"] = True
+                if result == "AdmissionClosed":
+                    expected["event_head"] = digest(
+                        dict(
+                            previous_hash=host["event_head"],
+                            body=dict(
+                                phase="HostGPUReferencesClosed",
+                                plan=plan,
+                                reference=None,
+                                inventory_sha256=digest(inventory),
+                            ),
+                        )
+                    )
+                else:
+                    check(result == "AlreadyRecorded" and inventory["closed"])
+                check(after == expected and journal.host_read() == after)
+                return result
+
+    def owned_declaration(self):
+        """Derive existing Owned input from original startup, not caller paths."""
+        from gpu_platform_agent.runtime_host_owned_command import PROFILE as OWNED_PROFILE
+        from gpu_platform_agent.runtime_host_owned_command import inputs
+
+        check(self.pid == os.getpid())
+        with self.lock:
+            self.seal_original_inventory()
+            _, _, host = self.recovery_original()
+            startup = json.loads(self.startup)
+            policy = startup["execution"]["permission"]
+            return inputs(
+                dict(
+                    profile=OWNED_PROFILE,
+                    startup=startup,
+                    actor=json.loads(canonical(self.custody.actor.__dict__)),
+                    expected_snapshot_sha256=digest(host),
+                    permissions=dict(
+                        origin=policy["server"].rstrip("/"),
+                        kind="allocation",
+                        token_file=policy["token_file"],
+                        ca_file=policy["ca_file"],
+                        ca_sha256=policy["ca_sha256"],
+                        connect_address=policy.get("connect_address"),
+                    ),
+                )
+            )
+
+    def cleanup_owned(self, owner):
+        """Existing joint Owned cleanup, then positive ORIGINAL FD end metadata.
+
+        Cleanup/receipt/end is never GPU physical release or settlement. Only a
+        never-attempted grant can retire these metadata copies without the
+        normal claim result. Allocated/uncertain histories retain their copies.
+        """
+        from gpu_platform_agent.runtime_host_owned import OwnedHostRecovery
+        from gpu_platform_agent.runtime_kernel_end import cgroup_end, pidfd_exit
+
+        check(type(owner) is OwnedHostRecovery)
+        check(self.pid == os.getpid())
+        with self.lock:
+            record, _, snapshot = self.recovery_original()
+            check(owner.gpu.actor == owner.sandbox.actor == self.custody.actor)
+            check(owner.gpu.journal.read_view_pin == self.s1_pin)
+            check(owner.gpu.snapshot == snapshot and owner.sandbox.snapshot == snapshot)
+            check(owner.gpu.plan.record() == snapshot["operations"]["creator"]["plan"])
+            target = record["reference"]["binding"]["target_sha256"]
+            check(owner.gpu.refs.get(target) == record["reference"])
+            owner.current()
+            owner._permissions()
+            result = owner.cleanup()  # Original central/native/leases/CAS/journals only.
+            owner._permissions()
+            check(result["original_app_cleanup_recorded"] is True)
+            _, state, after = self.recovery_original()
+            check(after == snapshot)
+            if self.cleanup_receipt is not None:
+                retained = decode_json(self.cleanup_receipt, "original metadata cleanup")
+                check(self.retired and retained["head"] == state["head"])
+                end = retained["end"]
+            elif self.retired:
+                check(state.get("gpu_claim_release_result") is not None)
+                end = None  # Original normal retirement; no new end measurement.
+            else:
+                check(not self.retired and self.held is not None)
+                assert self.held is not None
+                end = dict(anchor=pidfd_exit(self.held.anchor), group=cgroup_end(self.held.group))
+                owner._permissions()  # Revocation during end read cannot authorize disposal.
+                _, current_state, current_host = self.recovery_original()
+                check(current_state == state and current_host == snapshot)
+                # Not a physical-return conclusion: discard our own metadata
+                # copies only after original cleanup/end and NO grant dispatch.
+                unissued = (
+                    state.get("gpu_allocation_attempt") is None
+                    and state.get("gpu_allocation_open") is None
+                    and "device-allow" not in state["operations"]
+                )
+                if unissued:
+                    self.cleanup_receipt = canonical(dict(head=state["head"], end=end))
+                    self.held.close()
+                    self.retired = True
+            owner._permissions()
+            return result | dict(
+                retained_native_end=json.loads(canonical(end)),
+                native_metadata_retired=self.retired,
+                physical_release_verified=False,
+                settlement_authorized=False,
+            )
+
+    def recover_raw(self, *, capability="allocation", flush=False):
+        """Same original source + already committed raw; no facts/Close creation."""
+        from gpu_platform_agent.runtime_allocation_recovery import PROFILE as ALLOCATION
+        from gpu_platform_agent.runtime_allocation_recovery import RuntimeAllocationRawRecovery
+        from gpu_platform_agent.runtime_release_recovery import PROFILE as RELEASE
+        from gpu_platform_agent.runtime_release_recovery import ROWS, RuntimeReleaseRawRecovery
+
+        check(self.pid == os.getpid())
+        check(type(capability) is str and capability in {"allocation", *ROWS})
+        check(type(flush) is bool)
+        with self.lock:
+            record, state, _ = self.recovery_original()
+            check(state.get("gpu_allocation_close") is not None)
+            ref = record["reference"]
+            execution = json.loads(self.startup)["execution"]
+            value = dict(directory=ref["directory"], bootstrap_sha256=ref["bootstrap_sha256"])
+            cls: type[RuntimeAllocationRawRecovery] | type[RuntimeReleaseRawRecovery]
+            if capability == "allocation":
+                value.update(profile=ALLOCATION, source=execution["source"])
+                cls = RuntimeAllocationRawRecovery
+            else:
+                check(state.get(ROWS[capability]))
+                original = execution["release_sources"][capability]
+                value.update(
+                    profile=RELEASE,
+                    capability=capability,
+                    source=original["source"],
+                    session_id=original["session_id"],
+                    source_declaration_sha256=digest(original["source"]),
+                )
+                cls = RuntimeReleaseRawRecovery
+            with closing(cls(value, parent_custody=self)) as recovery:
+                self.recovery_original()
+                result = recovery.flush() if flush else recovery.recover()
+                self.recovery_original()
+            return result | dict(
+                original_parent_custody_retained=True,
+                physical_release_verified=False,
+                settlement_authorized=False,
+            )
 
 
 def publisher_for(issuer):

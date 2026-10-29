@@ -43,6 +43,11 @@ for line in sys.stdin:
   if mode=='observation-reference-extra':result['source_path']='/TEST/not-a-selector'
   if mode=='observation-reference-native':result['native_invoked']=True
  if op in {'observe-frontend','stop'}:answer.update(original_child_exited=True)
+ if op in {'cleanup-original','recover-raw'}:
+  result=dict(physical_release_verified=False,settlement_authorized=False)
+  result['original_app_cleanup_recorded' if op=='cleanup-original' else 'original_parent_custody_retained']=True
+  if mode=='recovery-authority':result['physical_release_verified']=True
+  answer['cleanup' if op=='cleanup-original' else 'recovery']=result
  if op in {'restore','restore-ready'}:answer.update(transition={})
  if op=='close':answer.update(original_frame_closed=True,no_runtime_attempt=True,restored_ready_checked=False)
  if mode=='failed':answer=dict(event='OriginalFirstInstaller',operation=op,authority=False,failed=True,same_originals_retained=True)
@@ -115,6 +120,32 @@ def factory():
             for stream in (child.stdout, child.stderr):
                 if stream is not None:
                     stream.close()
+
+
+@pytest.mark.parametrize("operation", ["cleanup_original", "recover_original_raw"])
+def test_recovery_uses_same_pipe_without_new_creation_identity_and_rejects_authority(
+    factory, operation
+):
+    port, _ = factory()
+    port.fresh_identity = lambda: pytest.fail("new creation identity")
+    port.policy = port._policy()  # Explicit TEST creation port; original pipe/process remains.
+    for _ in range(2):
+        answer = getattr(port, operation)()
+        result = answer["cleanup" if operation == "cleanup_original" else "recovery"]
+        assert not result["physical_release_verified"] and not result["settlement_authorized"]
+    bad, _ = factory("recovery-authority")
+    with pytest.raises(ValueError):
+        getattr(bad, operation)()
+    assert bad.transport_rejected and bad.pending is not None
+
+
+@pytest.mark.parametrize("value", [("foreign", False), (True, False), ("allocation", 1)])
+def test_raw_recovery_invalid_request_never_writes_original_pipe(factory, value):
+    port, _ = factory()
+    with pytest.raises(ValueError):
+        port.recover_original_raw(capability=value[0], flush=value[1])
+    assert port.pending is None and not port.transport_rejected
+    assert port.current()["activation_attempted"] is False
 
 
 def test_same_original_pipe_sequence_retains_followup_and_caller_owns_terminal(factory):

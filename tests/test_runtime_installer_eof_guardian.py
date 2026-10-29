@@ -21,6 +21,40 @@ class Retained(BaseException):
     pass
 
 
+@pytest.mark.parametrize("operation", ["cleanup-original", "recover-raw"])
+def test_actual_frame_recovery_branch_delegates_to_original_driver_only(operation):
+    tree = ast.parse(inspect.getsource(frame._main))
+    nodes = [
+        n
+        for n in ast.walk(tree)
+        if isinstance(n, ast.If) and ast.unparse(n.test) == f"op == '{operation}'"
+    ]
+    assert len(nodes) == 1
+    calls = []
+    driver = SimpleNamespace(
+        cleanup_original=lambda: calls.append("Owned") or {"physical_release_verified": False},
+        recover_original_raw=lambda **kw: calls.append(kw) or {"physical_release_verified": False},
+    )
+    namespace = dict(
+        driver=driver,
+        op=operation,
+        command=dict(capability="allocation", flush=False),
+        answer=lambda op, **result: calls.append((op, result)),
+    )
+    exec(
+        compile(
+            ast.Module(body=nodes[0].body, type_ignores=[]),
+            "<actual-original-recovery-branch>",
+            "exec",
+        ),
+        namespace,
+    )
+    assert calls[0] == (
+        "Owned" if operation == "cleanup-original" else dict(capability="allocation", flush=False)
+    )
+    assert calls[1][0] == operation
+
+
 def eof_branch():
     tree = ast.parse(inspect.getsource(frame._main))
     nodes = [

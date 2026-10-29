@@ -105,6 +105,7 @@ class OriginalInstallerPort:
                     from gpu_platform_agent.runtime_control_transport import result_valid
 
                     check(type(self.pending_observation) is bytes)
+                    assert isinstance(self.pending_observation, bytes)
                     request = decode_json(
                         self.pending_observation, "original observation reference"
                     )
@@ -157,6 +158,19 @@ class OriginalInstallerPort:
             check(type(answer.get("request_sha256")) is str and type(answer.get("result")) is dict)
         elif operation == "stop":
             check(answer.get("original_child_exited") is True)
+        elif operation in {"cleanup-original", "recover-raw"}:
+            result = answer.get("cleanup" if operation == "cleanup-original" else "recovery")
+            check(type(result) is dict)
+            check(result.get("physical_release_verified") is False)
+            check(result.get("settlement_authorized") is False)
+            check(
+                result.get(
+                    "original_app_cleanup_recorded"
+                    if operation == "cleanup-original"
+                    else "original_parent_custody_retained"
+                )
+                is True
+            )
         elif operation in {"restore", "restore-ready"}:
             check(type(answer.get("transition")) is dict)
         elif operation == "close":
@@ -268,6 +282,20 @@ class OriginalInstallerPort:
 
     def restore(self):
         return self._once("restore", identity=self._fresh())
+
+    def cleanup_original(self):
+        """Same surviving frame/parent; current Owned checks run remotely."""
+        return self._call("cleanup-original")
+
+    def recover_original_raw(self, *, capability="allocation", flush=False):
+        """Existing source/raw only; pending/lost reply is never a new retry."""
+        check(
+            type(capability) is str
+            and capability
+            in {"allocation", "independent_deadline", "launch_fence", "physical_release"}
+            and type(flush) is bool
+        )
+        return self._call("recover-raw", capability=capability, flush=flush)
 
     def restored_ready(self):
         return self._call("restore-ready", identity=self._fresh())

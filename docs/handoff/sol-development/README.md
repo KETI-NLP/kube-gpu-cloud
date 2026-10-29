@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — native FD 부모 연결 / 관련468 통과
+## v0.829 후속 현재 — 원래 부모 Owned/Raw 복구 연결 / 관련516 통과
+
+[최신 상태](../../design/status.md) · [계약·원인·한계](../../design/native-parent-owned-recovery.md) · [검증](../../evidence/native-parent-owned-recovery-2026-10-29.json). 보존 FD를 기존 Owned 정리·원래 source의 committed Raw 복구와 설치자 pipe에 연결했다. 원래 producer pidfd exit·기존 S1 cutoff CAS·현재 권한/lease·end 후 동일 head/S1 재대조가 필수이며 미발행 metadata만 닫고 불확실 이력은 유지한다. 새 owner/source/권위/회계기/SQL은 없다.
+
+관련15전체파일516수집/실행/통과(신규64)·중복 없는82+434·같은4421 SHA·실패/오류/skip0·새/tmp PG 종료·감사97참조다. TEST head 경쟁1실패→같은 재현1통과·예비/515중단·부분104는 가산0이다. 실제 CPU/SCM/서명/로컬 API와 Root/Owned/native 양성 TEST를 구분하며 전체 회귀/실제GPU 시험0이다. 개발910/9cc074f6+별도script3 미공급·실제 ARM b0b5/중앙317은 이전 이력·actual 변경/35DB접근0이다.
+
+다음 필수는 원래 pair/CPU reference 확보 전 부분 실패 및 전체 부모/host 소실·EOF 후 독립 control·막힌 IO 복구, 적격 실제 allocation/end/fence→같은 실행 P1 비영GPU/LWS/지원 다중노드 정산→동일P2/P3/RC·최종 전수다. 같은 살아 있는 원래 부모/control·완전한 reference의 이번 수용을 전체 소실 복구로 올리지 않는다. 완료 서비스 중지/같은 설치·Rancher 이동을 반복하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — native FD 부모 연결 / 관련468 통과
 
 [최신 상태](../../design/status.md) · [계약](../../design/native-parent-fd-publication.md) · [검증](../../evidence/native-parent-fd-publication-2026-10-29.json). 원래 S1/member/bootstrap/head·known peer/SELF와 native FD를 대조해 독립 manager에 ACK 전 보존하고 기존 grant 전에 연결했다. 기존 claim CAS/result 뒤 정상 metadata retire·불확실 사본 보존·생성자 중단 정리를 포함한다. 관련14전체파일468수집/실행/통과(신규40)·실패/오류/skip0·같은4418 SHA·새/tmp PG 종료·감사76참조·전체 회귀0이다. 초기/예비는 가산하지 않으며 root/SELF/GPU 양성 TEST와 실제 CPU/SCM를 구분한다.
 

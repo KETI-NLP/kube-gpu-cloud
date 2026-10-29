@@ -938,6 +938,8 @@ def _main(v, stage_fd, stage_pin):
                         if op == "observation"
                         else {"operation", "identity"}
                         if op in {"start", "restore", "restore-ready"}
+                        else {"operation", "capability", "flush"}
+                        if op == "recover-raw"
                         else {"operation"}
                     )
                     if op == "poll":
@@ -1056,6 +1058,17 @@ def _main(v, stage_fd, stage_pin):
                     elif op == "stop":
                         assert driver is not None
                         answer(op, original_child_exited=driver.stop_frontend())
+                    elif op == "cleanup-original":
+                        assert driver is not None
+                        answer(op, cleanup=driver.cleanup_original())
+                    elif op == "recover-raw":
+                        assert driver is not None
+                        answer(
+                            op,
+                            recovery=driver.recover_original_raw(
+                                capability=command["capability"], flush=command["flush"]
+                            ),
+                        )
                     elif op == "restore":
                         assert driver is not None
                         held = stack.enter_context(

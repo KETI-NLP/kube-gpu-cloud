@@ -414,11 +414,18 @@ def _serve_owned_frontend(stack, custody, journal, plan, recovery, value, summar
     return summary
 
 
-def execute(command, path):
+def execute(command, path, *, original_native=None):
     check(command in COMMANDS)
     with ExitStack() as stack:
         custody = _Custody(stack)
-        value = inputs(decode_json(custody.retain(path, 2 * 1024**2), PROFILE))
+        if original_native is None:
+            value = inputs(decode_json(custody.retain(path, 2 * 1024**2), PROFILE))
+        else:
+            from gpu_platform_agent.runtime_native_fd_custody import OriginalNativeCustodian
+
+            check(type(original_native) is OriginalNativeCustodian)
+            check(command == "--cleanup-owned" and path is None)
+            value = original_native.owned_declaration()
         check((command == "--invoke-owned-cri") == ("cri_rpc" in value))
         check((command == "--serve-owned-native-cri") == ("native_cri" in value))
         check((command == "--serve-owned-kubelet") == ("owned_frontend" in value))
@@ -602,7 +609,11 @@ def execute(command, path):
                     settlement_authorized=False,
                 )
             if command == "--cleanup-owned":
-                result = owner.cleanup()
+                result = (
+                    owner.cleanup()
+                    if original_native is None
+                    else original_native.cleanup_owned(owner)
+                )
                 summary["original_app_cleanup_recorded"] = result["original_app_cleanup_recorded"]
                 summary["cleanup"] = result
             custody.current()

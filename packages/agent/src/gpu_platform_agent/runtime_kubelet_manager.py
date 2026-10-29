@@ -548,3 +548,21 @@ class OriginalKubeletManager:
             if self.raw_pidfd is not None:
                 os.close(self.raw_pidfd)
             self.closed = True  # Metadata leaves preserved, no borrowed FD close.
+
+    def cleanup_original(self):
+        """Known terminal child only; existing Owned command, never new startup."""
+        from gpu_platform_agent.runtime_host_owned_command import execute
+
+        check(self.pid == os.getpid())
+        with self.lock:
+            check(not self.closed and self.child is not None and self.observe())
+            check(self.native_receiver is not None)
+            return execute("--cleanup-owned", None, original_native=self.native_receiver)
+
+    def recover_original_raw(self, *, capability="allocation", flush=False):
+        check(self.pid == os.getpid())
+        with self.lock:
+            check(not self.closed and self.child is not None and self.observe())
+            check(self.native_receiver is not None)
+            assert self.native_receiver is not None
+            return self.native_receiver.recover_raw(capability=capability, flush=flush)

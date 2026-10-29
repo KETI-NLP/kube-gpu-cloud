@@ -1,0 +1,113 @@
+{
+  "baseline": "9c24d5a8023f4a38ce39680f6c15d33955a78140",
+  "development": "v0.829 follow-up",
+  "schema": "064",
+  "implementation": {
+    "agent_modules_changed": 6,
+    "scripts_changed": 3,
+    "same_surviving_original_parent_and_control_pipe_required": true,
+    "positive_original_producer_pidfd_exit_required": true,
+    "original_S1_member_bootstrap_native_FD_scope_revalidated": true,
+    "original_signed_complete_inventory_CAS_cutoff_connected": true,
+    "existing_only_S1_writer_no_create_init_DDL_migrate": true,
+    "inventory_cutoff_is_physical_GPU_fence": false,
+    "existing_joint_Owned_current_native_leases_and_journals_reused": true,
+    "post_end_native_head_and_S1_equality_checked": true,
+    "unissued_metadata_retirement_only_after_cleanup_and_positive_original_end": true,
+    "allocated_or_uncertain_metadata_retained": true,
+    "canonical_memory_receipt_is_not_new_durable_authority": true,
+    "committed_original_raw_recovery_and_per_RPC_parent_guards_connected": true,
+    "missing_Close_or_fact_generated": false,
+    "new_owner_source_identity_accountant_SQL": false,
+    "whole_parent_host_loss_or_blocked_IO_recovery_completed": false
+  },
+  "tests": {
+    "scope": "15 complete related files in two disjoint same-source chunks; not whole-project regression",
+    "collected": 516,
+    "executed": 516,
+    "passed": 516,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 9,
+    "new_cases": 64,
+    "new_cases_by_file": {
+      "tests/test_nri_s1_install_journal.py": 4,
+      "tests/test_runtime_allocation_recovery.py": 4,
+      "tests/test_runtime_first_kubelet.py": 2,
+      "tests/test_runtime_host_owned_command.py": 7,
+      "tests/test_runtime_installer_eof_guardian.py": 2,
+      "tests/test_runtime_kubelet_manager.py": 3,
+      "tests/test_runtime_original_installer_port.py": 5,
+      "tests/test_runtime_release_recovery.py": 5,
+      "tests/test_runtime_native_owned_recovery.py": 32
+    },
+    "chunks": {
+      "owned": 82,
+      "other_related": 434
+    },
+    "source_files_SHA_before_after_equal": 4421,
+    "literal_collection_JUnit_exact": true,
+    "JUnit_seconds": 1465.812,
+    "JUnit_seconds_is_sum_not_parallel_wall_time": true,
+    "fresh_tmp_PostgreSQL_pidfiles_after_teardown": [],
+    "full_project_collection_or_regression_executed": false,
+    "actual_pilot_or_GPU_tests": 0,
+    "Root_SELF_Owned_end_and_native_prefix_positive_TEST_projection": true,
+    "actual_CPU_SCM_SQLite_signatures_locks_and_local_API_are_not_actual_GPU_authority": true,
+    "preliminary_not_added": {
+      "focused_passed": [
+        23,
+        12,
+        28,
+        38,
+        57
+      ],
+      "head_drift_TEST_baseline_failed": 1,
+      "same_reproducer_fixed_passed": 1,
+      "obsolete_suite_collected": 515,
+      "obsolete_suite_intentionally_interrupted": true,
+      "obsolete_partial_JUnit_cases": 104,
+      "obsolete_accepted_passes": 0,
+      "partial_collection_JUnit_mismatch_rejected": true,
+      "interruption_teardown_trace_preserved": true,
+      "initial_static_configuration_narrowing_and_audit_helper_import_errors_recorded": true
+    },
+    "existing_TEST_function_bodies_preserved": true,
+    "product_authentication_not_relaxed": true
+  },
+  "preservation_and_supply": {
+    "SQL001_064_uv_lock_original11_frozen45_preserved": true,
+    "preserved35DB_access": false,
+    "local_DB_tests_only_new_tmp_PostgreSQL": true,
+    "development_package_files": 910,
+    "development_package_sha256": "9cc074f6eace37b6df106417702003c866650b2eee5645c14557808db33cff60",
+    "new_wheel_capsule_host_or_central_supply": false,
+    "actual_ARM_b0b5_and_central_317_are_previous_evidence": true,
+    "cluster_host_GPU_service_source_Unknown_Credit_changes": false,
+    "existing_pilot_DB_direct_access": false,
+    "actual_cluster_reread_this_increment": false
+  },
+  "service_and_cause": {
+    "unnecessary_Spark_Ollama_stop_already_recorded": true,
+    "last_actual_confirmation": "2026-10-29 10:55:46 Asia/Seoul; inactive/dead MainPID0; enabled retained",
+    "new_service_stop_or_disable": false,
+    "past_health_internal_exception_not_recorded": true,
+    "Ollama_AMD_Rancher_not_asserted_as_cause": true,
+    "Unknown_is_not_running_state": true,
+    "original_recovery_code_connection_gaps_not_claimed_as_reproduced_past_health_exception": true
+  },
+  "audit": {
+    "path": "/tmp/gp-native-owned.cFnLHLUR/audit-result.json",
+    "sha256": "34df682a16453d6f49a23a4b036da56808a45257e78a2b665831b61dc2aba1ac",
+    "references": 97
+  },
+  "remaining": [
+    "Partial failure before original native pair/complete CPU reference; same original contracts only",
+    "Whole parent/host loss, EOF-inaccessible control and blocked native IO independent recovery",
+    "Qualified actual allocation/end/fence with original raw and current central review",
+    "Same-execution P1 archive/headACK failure/retransmit/restart/current and nonzero GPU/LWS/supported multinode settlement",
+    "Same-installation P2 journey; P3 deployment/recovery fixed RC and final whole-project regression"
+  ],
+  "first_release_complete": false
+}

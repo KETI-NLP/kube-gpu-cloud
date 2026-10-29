@@ -176,6 +176,76 @@ def retained(request, monkeypatch):
 @pytest.mark.parametrize(
     "retained", ["independent_deadline", "launch_fence", "physical_release"], indirect=True
 )
+def test_original_parent_port_recovers_only_same_committed_release_source(retained):
+    import threading
+
+    from gpu_platform_agent.runtime_native_fd_custody import OriginalNativeCustodian
+
+    f = retained
+    value, state = f["value"], f["state"]
+    capability = value["capability"]
+    parent = object.__new__(OriginalNativeCustodian)
+    parent.lock = threading.RLock()
+    parent.pid = os.getpid()
+    parent.startup = canonical(
+        dict(
+            execution=dict(
+                release_sources={
+                    capability: dict(source=value["source"], session_id=value["session_id"])
+                }
+            )
+        )
+    )
+    parent.recovery_original = lambda: (
+        dict(reference={k: value[k] for k in ("directory", "bootstrap_sha256")}),
+        state,
+        {},
+    )
+    first = parent.recover_raw(capability=capability)
+    second = parent.recover_raw(capability=capability)
+    assert first["retained"] == second["retained"] == len(f["rows"])
+    assert second["original_parent_custody_retained"] and not second["physical_release_verified"]
+    assert Path(value["directory"], "boundary.sqlite3").read_bytes() == f["native_before"]
+
+
+@pytest.mark.parametrize("point", ["before", "during"])
+def test_original_parent_current_brackets_release_RPC_without_ACK(retained, monkeypatch, point):
+    from gpu_platform_agent.runtime_native_fd_custody import OriginalNativeCustodian
+
+    f = retained
+    value, state = f["value"], f["state"]
+    flags = dict(current=True, remote=0)
+    parent = object.__new__(OriginalNativeCustodian)
+
+    def original():
+        if not flags["current"]:
+            raise ValueError("TEST original parent/S1 drift")
+        return dict(reference={k: value[k] for k in ("directory", "bootstrap_sha256")}), state, {}
+
+    parent.recovery_original = original  # Privileged parent TEST; real native/raw/source contracts.
+    recovery = m.RuntimeReleaseRawRecovery(value, parent_custody=parent)
+    try:
+        before = recovery.source.box.status()
+
+        def remote():
+            flags["remote"] += 1
+            flags["current"] = False
+            return {"TEST": True}
+
+        monkeypatch.setattr(recovery.source.remote, "get_registration", remote)
+        if point == "before":
+            flags["current"] = False
+        with pytest.raises(ValueError):
+            m._CommittedRemote(recovery, state).get_registration()
+        assert flags["remote"] == (0 if point == "before" else 1)
+        assert recovery.source.box.status() == before
+    finally:
+        recovery.close()
+
+
+@pytest.mark.parametrize(
+    "retained", ["independent_deadline", "launch_fence", "physical_release"], indirect=True
+)
 def test_owner_gone_copies_only_original_fact_without_native_key_binary_or_new_clock(
     retained, monkeypatch
 ):

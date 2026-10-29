@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 원래 FD 전달을 기존 grant/정리에 연결
+## v0.829 후속 현재 — 생성 조건과 원래 부모의 정리/복구 조건 분리
+
+[계약](native-parent-owned-recovery.md) · [검증](../evidence/native-parent-owned-recovery-2026-10-29.json). 새 Ready/admission을 요구하지 않고 원래 producer의 positive pidfd exit와 기존 S1/FD/서명 자료로 같은 부모의 Owned 정리·원래 source Raw 복구를 연결했다. inventory는 기존 cutoff CAS로만 닫고 actual cleanup에는 기존 현재 권한/native/공동 lease를 유지한다. SQLite existing-only writer는 없는 store를 만들거나 초기화/DDL/migrate하지 않는다. end read 뒤 같은 native head/S1 재대조와 미발행 metadata 정리를 추가했으며 물리 반환·Credit 해제는 아니다.
+
+관련15전체파일516수집/실행/통과(신규64)·같은4421 SHA·새/tmp PG 종료·감사97참조·개발910/9cc074f6+script3 미공급이다. 변경 전 중단/예비·재현은 가산0·actual GPU/전체 회귀/35DB접근0이다. 다음은 원래 pair/CPU reference 전 부분 실패와 전체 부모/host/막힌 IO 독립 복구·적격 실제 backend·같은 실행 P1 비영 정산/다중노드→동일P2/P3/RC·최종 전수다. 새 상태 권위·owner/source·회계기로 단순화하지 않고 완료 중지/설치/관리 이동을 반복하지 않는다.
+
+## v0.829 후속 이력 — 원래 FD 전달을 기존 grant/정리에 연결
 
 [계약](native-parent-fd-publication.md) · [검증](../evidence/native-parent-fd-publication-2026-10-29.json). 기존 manager publication wire·S1/bootstrap/dispatch replay·원래 kernel handles를 재사용해 grant 전에 부모 사본 보존을 확인한다. 새 내부 메시지는 metadata retain/retire뿐이며 새 권위/source/회계기/SQL은 없다. 정상 retire는 기존 중앙/native 심사와 claim CAS/result 뒤에만 연결하고 ACK 유실/자식 종료에는 사본을 유지한다. 관련468수집/실행/통과(신규40)·실제 GPU/전체 회귀0·개발910/1f7b7bcf 미공급이다.
 
