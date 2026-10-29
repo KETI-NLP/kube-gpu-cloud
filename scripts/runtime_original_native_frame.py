@@ -36,6 +36,7 @@ from gpu_platform_agent.runtime_gpu_host_environment import inputs as environmen
 from gpu_platform_agent.runtime_gpu_host_plan import GPUHostPlan, identity
 from gpu_platform_agent.runtime_gpu_host_runtime import BOOTSTRAP_STARTUP_PROFILE, _startup_inputs
 from gpu_platform_agent.runtime_host_owned_command import _Custody
+from gpu_platform_agent.runtime_kubelet_fd_custody import metadata_summary
 from gpu_platform_agent.runtime_kubelet_frontend import envelope, primary_pin
 from gpu_platform_agent.runtime_member_compile import (
     prepare_kubelet_template,
@@ -1038,7 +1039,11 @@ def _main(v, stage_fd, stage_pin):
                         held = stack.enter_context(
                             KernelProcessHandle(identity(command["identity"]))
                         )
-                        answer(op, original_FD_metadata=driver.start(held), native_ready=False)
+                        answer(
+                            op,
+                            original_FD_metadata=metadata_summary(driver.start(held)),
+                            native_ready=False,
+                        )
                     elif op == "observe-frontend":
                         assert driver is not None
                         answer(op, original_child_exited=driver.observe_frontend())

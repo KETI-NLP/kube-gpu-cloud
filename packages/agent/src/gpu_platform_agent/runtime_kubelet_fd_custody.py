@@ -16,7 +16,7 @@ from dataclasses import asdict
 from uuid import uuid4
 
 from gpu_platform_evidence import canonical, digest
-from gpu_platform_evidence.node_observation import shape, uuid
+from gpu_platform_evidence.node_observation import sha, shape, uuid
 
 from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle, socket_peer_handle
 from gpu_platform_agent.runtime_cri_transport import receive, send
@@ -27,12 +27,50 @@ from gpu_platform_agent.runtime_sandbox_rpc import DaemonGRPCSocketPin
 from gpu_platform_agent.scoped_runc import DirectoryPin, opened, path_parts
 
 PROFILE = "gpu-platform-original-frontend-resource-custody/v1"
+METADATA_PROFILE = "gpu-platform-original-frontend-metadata/v1"
 LIMIT = 16384
 
 
 def check(value):
     if not value:
         raise ValueError("RuntimeOriginalFrontendCustodyRejected")
+
+
+def metadata_summary_valid(value):
+    """Only detached transport metadata; no FD/PID/path adoption or authority."""
+    shape(
+        value,
+        "profile resources_sha256 metadata_only native_ready physical_release_verified settlement_authorized",
+    )
+    check(value["profile"] == METADATA_PROFILE and value["metadata_only"] is True)
+    sha(value["resources_sha256"])
+    check(
+        value["native_ready"]
+        is value["physical_release_verified"]
+        is value["settlement_authorized"]
+        is False
+    )
+
+
+def metadata_summary(resources):
+    """Project a SAME retained bundle for JSON, never serialize its live handles.
+
+    Keep the resources in their original manager. Both current checks finish
+    before the caller may write a response, including on a post-read mutation.
+    """
+    check(type(resources) is RetainedFrontendResources)
+    resources.current()
+    value = dict(
+        profile=METADATA_PROFILE,
+        resources_sha256=digest(resources.record),
+        metadata_only=True,
+        native_ready=False,
+        physical_release_verified=False,
+        settlement_authorized=False,
+    )
+    resources.current()
+    metadata_summary_valid(value)
+    return value
 
 
 def publication_channel(fd):

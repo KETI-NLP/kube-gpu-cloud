@@ -1,6 +1,12 @@
 # 관측 제어 offline 설치 입력과 최신 개발910의 공급 경계
 
-## 최신 개발911/75ad2b7c — 입력 소실 중지 분리 / 미공급
+## 최신 개발911/08157f73 — 공식 start의 FD/JSON 경계 / 미공급
+
+[계약](runtime-frontend-metadata-wire.md) · [검증](../evidence/runtime-frontend-metadata-wire-2026-10-29.json). agent1/script2 변경·package **911 / 08157f734ff66677af7085ceb2c3bccbd563871a148688750f93e068c19af4fc**다. 원래 FD는 보존하고 비권위 요약만 출력·검증한다. 관련13전체파일421수집/실행/통과(신규32)·같은4458 SHA·감사67참조다.
+
+새 wheel/캡슐·host/중앙 공급0·실제 ARM b0b5/중앙317은 이전 이력이다. 이번 환경/증거는 backup이며 삭제된 /tmp의 옛 도구/원문/자격을 재구성했다고 표시하지 않는다. 다음 필요한 후보에 누적 보정을 고정하되 같은 설치를 반복하지 않는다. 다음 필수는 전체 frame/FD 독립 보존·실제 IO/적격 같은P1→동일P2/P3/RC·최종 전수이며 keeper/첫 배포판은 미완료다.
+
+## 이전 개발911/75ad2b7c — 입력 소실 중지 분리 / 미공급
 
 [계약](original-input-loss-stop.md) · [검증](../evidence/original-input-loss-stop-2026-10-29.json). agent1/script2 변경·package payload **911파일 / 75ad2b7c973eb0ac020effc17859ac19cdd8a5c462ee33b358f9eb019fbfc988**다. 같은 입력 FD의 HUP·기존 원래 단회 TERM·pending gate를 연결하며 원래 FD/Unknown·Owned/Raw/restore·회계를 보존한다. 관련12전체파일389수집/실행/통과(신규52)·같은4455 SHA·감사82참조다.
 

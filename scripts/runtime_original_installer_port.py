@@ -12,6 +12,7 @@ import threading
 import time
 
 from gpu_platform_agent.runtime_gpu_host_plan import identity
+from gpu_platform_agent.runtime_kubelet_fd_custody import metadata_summary_valid
 from gpu_platform_agent.strict_json import decode_json
 from gpu_platform_evidence import canonical, digest
 
@@ -175,6 +176,7 @@ class OriginalInstallerPort:
                 answer.get("native_ready") is False
                 and type(answer.get("original_FD_metadata")) is dict
             )
+            metadata_summary_valid(answer["original_FD_metadata"])
         elif operation == "observe-frontend":
             check(type(answer.get("original_child_exited")) is bool)
         elif operation == "observation":

@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 입력 소실의 원래 pidfd 중지 / 관련389 통과
+## v0.829 후속 현재 — 공식 start의 FD 객체/JSON 경계 / 관련421 통과
+
+[계약](../../design/runtime-frontend-metadata-wire.md) · [검증](../../evidence/runtime-frontend-metadata-wire-2026-10-29.json). 실제 보존 객체의 JSON 직렬화 실패를 재현·보정했다. FD는 원래 부모에 유지하고 전후 current를 확인한 해시/비권위 요약만 출력한다. 같은 installer 계약·pending 늦은 수신/재송신0·기존 Owned/Raw/회계를 유지한다.
+
+같은4458 SHA·관련13전체파일421수집/실행/통과(신규32)·새/tmp PG 종료·감사67참조·개발911/08157f73·agent1/script2 미공급이다. 실제 CPU/SCM/제품 writer/pipe와 TEST Root/native/GPU를 구분한다. /tmp 삭제 뒤 과거 비공개 원문은 재대조 불가이며 이번 증거/환경은 backup·루트/등록 fixture 예산 검사로 보존한다. 전수/실제GPU/35DB접근0이다.
+
+**다음 필수:** 원래 FD/전체 frame 소실 독립 보존·제어·실제 IO/host 복구·적격 실제 allocation/end/fence→같은 실행 P1 비영GPU/LWS/지원 다중노드 정산→동일P2/P3/RC·최종 전수다. keeper는 아직 제품 연결/실제 수용하지 않았다. 완료 JSON/입력 중지/설치·관리 이동을 반복하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 입력 소실의 원래 pidfd 중지 / 관련389 통과
 
 [계약](../../design/original-input-loss-stop.md) · [검증](../../evidence/original-input-loss-stop-2026-10-29.json). metadata 잠금을 기다리던 stop을 별도 직렬화하고 같은 입력 FD의 HUP를 읽기 없이 감시한다. 기존 단회 원래 TERM·pending child gate·원래 FD/Unknown·Owned/Raw/restore·회계를 유지한다. 전체 frame/host 생존이나 물리 fence는 아니다.
 

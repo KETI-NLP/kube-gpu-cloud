@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 입력 소실의 원래 pidfd 중지 / 관련389 통과
+## v0.829 후속 현재 — 공식 start의 FD/JSON 경계 / 관련421 통과
+
+[최신 상태](../../design/status.md) · [계약](../../design/runtime-frontend-metadata-wire.md) · [검증](../../evidence/runtime-frontend-metadata-wire-2026-10-29.json). 원래 FD 객체 대신 전후 current를 검사한 비권위 요약만 JSON 응답·검증한다. 원래 FD/manager/driver/Owned/Raw·회계는 유지하며 actual CPU/SCM/제품 writer/pipe와 TEST Root/native/GPU를 구분한다. 관련13전체파일421수집/실행/통과(신규32)·같은4458 SHA·감사67참조·개발911/08157f73 미공급이다.
+
+사용자 /tmp 삭제로 과거 비공개 원문/자격 경로는 재대조 불가다. 이번 환경/증거는 backup·새 실행 용량 예산으로 보존한다. 전수/실제GPU/35DB접근0·첫 배포판 미완료다. 다음은 원래 FD/전체 frame 독립 보존·실제 IO/적격 backend→같은P1 비영 정산/지원 다중노드→동일P2/P3/RC·최종 전수이며 keeper 연결/수용은 아직 없다. 완료 JSON/중지/같은 설치·관리 이동을 반복하지 않는다.
+
+## v0.829 후속 이력 — 입력 소실의 원래 pidfd 중지 / 관련389 통과
 
 [최신 상태](../../design/status.md) · [원인·계약](../../design/original-input-loss-stop.md) · [검증](../../evidence/original-input-loss-stop-2026-10-29.json). 같은 입력 HUP 감시와 기존 단회 TERM을 metadata 잠금에서 분리했다. 원래 FD·pending gate·Unknown·Owned/Raw/restore·회계를 유지하며 새 keeper/권위/회계기는 없다.
 

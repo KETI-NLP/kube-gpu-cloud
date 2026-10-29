@@ -29,7 +29,7 @@ for line in sys.stdin:
  if op=='bind':answer.update(actual_member_current_resolved=True,host_effect_attempted=False)
  if op=='activate':answer.update(exit_code=0)
  if op=='observe-activation':answer.update(transition=dict(original_process_exited=True))
- if op=='start':answer.update(native_ready=False,original_FD_metadata={})
+ if op=='start':answer.update(native_ready=False,original_FD_metadata=dict(profile='gpu-platform-original-frontend-metadata/v1',resources_sha256='a'*64,metadata_only=True,native_ready=False,physical_release_verified=False,settlement_authorized=False))
  if op=='observation':
   request=packet['request']
   result=dict(target_sha256=request.get('target_sha256','a'*64),operation=request['operation'],native_invoked=False,sessions=1,retained=2,delivered=2)

@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 종료 요청과 막힌 metadata 작업의 잠금 분리
+## v0.829 후속 현재 — 원래 FD 보존과 출력용 JSON 분리
+
+[계약](runtime-frontend-metadata-wire.md) · [검증](../evidence/runtime-frontend-metadata-wire-2026-10-29.json). 전체 frame 복구 연결 중 확인한 선행 start 응답 실패를 먼저 고쳤다. live 객체를 문자열 변환/채택하지 않고 전후 current·비권위 요약만 출력하며 원래 FD/Owned/Raw/회계는 유지한다. 관련13전체파일421수집/실행/통과(신규32)·개발911/08157f73 미공급이다. 삭제된 /tmp 원문은 소급 복구하지 않고 이번 환경/증거를 backup·새 실행 용량 예산으로 관리한다.
+
+다음 필수는 원래 FD/전체 producer/frame 소실 독립 보존·제어·실제 IO/host 복구·적격 backend→같은P1 비영 정산/지원 다중노드→동일P2/P3/RC·최종 전수다. 별도 keeper는 아직 제품 연결/수용하지 않았으며 완료 JSON/중지/설치·관리 이동을 반복하지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 종료 요청과 막힌 metadata 작업의 잠금 분리
 
 [계약](original-input-loss-stop.md) · [검증](../evidence/original-input-loss-stop-2026-10-29.json). 같은 입력 FD의 HUP를 읽기 없이 감시하고 기존 원래 pidfd 단회 TERM만 별도 직렬화한다. 새 시작은 차단하되 원래 FD/Unknown·명시 restore·Owned/Raw/회계는 보존한다. 새 keeper/권위/회계기나 강제 native 취소는 없다. 같은4455 SHA·관련12전체파일389수집/실행/통과(신규52)·개발911/75ad2b7c·agent1/script2 미공급이다.
 

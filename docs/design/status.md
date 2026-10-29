@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — 입력 소실의 원래 pidfd 중지 분리 / 관련389 통과
+# v0.829 후속 현재 — 공식 start의 FD 객체/JSON 경계 / 관련421 통과
+
+[원인·계약](runtime-frontend-metadata-wire.md) · [검증](../evidence/runtime-frontend-metadata-wire-2026-10-29.json). 전체 frame 복구 연결 중 실제 보존 객체를 그대로 JSON에 넣던 TypeError1실패를 확인했다. 원래 FD는 부모에 두고 전후 current를 검사한 해시·비권위 요약만 출력하며 installer도 같은 엄격 계약으로 검사한다. 빈/위조 metadata는 pending/transport 거절을 유지하고 재송신·채택·정산은 없다. 기존 FD/manager/driver/Owned/Raw·회계 본문은 유지한다.
+
+같은4458 SHA·관련13전체파일 **421수집/421실행/421통과(신규32)**·282+139 중복0·실패/오류/skip0·경고6·JUnit 합418.311초·새/tmp PG 종료/pidfile0·감사67참조다. 실제 CPU/SCM·제품 응답 문장/writer·pipe와 TEST privileged route/native/GPU를 구분한다. 환경1실패/제품1실패/예비89 가산0·기존 TEST 함수 보존/peer start fixture1줄 보정·전수/실제GPU/35DB접근0·SQL64/lock/원본11/동결45 유지다.
+
+사용자 /tmp 삭제로 과거 비공개 원문·도구/자격 경로는 소실·복구했다고 표시하지 않는다. 이번 증거/Python/Go cache는 backup에 보존하며 새 실행 전 루트10GiB·등록 fixture4GiB 미만을 검사한다. 개발 **911/08157f73**·agent1/script2 미공급·실제 ARM b0b5/중앙317은 이전 이력이다. **다음 개발·시험:** 원래 FD/전체 producer/frame 소실의 독립 보존·제어·불확실 transaction/실제 IO/host 복구·적격 backend→같은P1 비영GPU/LWS/지원 다중노드 정산→동일P2/P3/RC·최종 전수다. keeper는 아직 연결·수용하지 않았으며 완료 JSON/중지/같은 설치·관리 이동을 반복하지 않는다. 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 입력 소실의 원래 pidfd 중지 분리 / 관련389 통과
 
 [원인·계약](original-input-loss-stop.md) · [검증](../evidence/original-input-loss-stop-2026-10-29.json). 원래 stop이 metadata 잠금을 기다리던1실패를 재현했다. 같은 stdin pipe/socket의 HUP를 읽기 없이 감시하고 기존 단회 원래 pidfd TERM을 별도 잠금으로 요청한다. pending spawn/진입 gate도 직렬화하며 원래 FD·불확실 TERM·기존 Owned/Raw·restore·중앙 회계를 보존한다. 같은 frame thread이지 전체 frame/host keeper나 GPU fence는 아니다.
 

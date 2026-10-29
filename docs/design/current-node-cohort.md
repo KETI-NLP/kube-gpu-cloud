@@ -1,6 +1,12 @@
 # P1-O3/R2-A — 실제 기동 대상의 전체 소스 cohort 정합
 
-## 최신 개발911/75ad2b7c — 입력 소실 중지 분리 / 실제 cohort 미전환
+## 최신 개발911/08157f73 — 공식 start의 FD/JSON 경계 / 실제 cohort 미전환
+
+[계약](runtime-frontend-metadata-wire.md) · [검증](../evidence/runtime-frontend-metadata-wire-2026-10-29.json). agent FD custody1/script2에서 실제 객체 대신 current 확인 비권위 요약만 응답·검증한다. 원래 FD/manager/driver·회계는 유지한다. 같은4458 SHA·관련13전체파일421수집/실행/통과(신규32)·감사67참조다. 실제 CPU/SCM/writer/pipe와 TEST privileged route/native/GPU를 구분한다.
+
+개발 package911/**08157f734ff66677af7085ceb2c3bccbd563871a148688750f93e068c19af4fc**·미공급이다. 실제 ARM b0b5/중앙317은 이전 이력·이번 실제 환경/서비스/GPU/DB/source/Unknown/Credit 조회·변경0이다. /tmp 삭제로 옛 자격/감사 경로를 재사용하지 않으며 실제 작업 재개 전 현재 환경/자격을 다시 확인한다. 이번 증거/환경은 backup이다. 다음은 전체 frame/FD 독립 보존·실제 IO/적격 backend→같은P1→동일P2/P3/RC·최종 전수이며 keeper/첫 배포판은 미완료다.
+
+## 이전 개발911/75ad2b7c — 입력 소실 중지 분리 / 실제 cohort 미전환
 
 [계약](original-input-loss-stop.md) · [검증](../evidence/original-input-loss-stop-2026-10-29.json). agent manager1/script2에서 같은 입력 HUP·기존 단회 원래 pidfd TERM·pending gate를 연결했다. 원래 FD/Unknown·기존 회계는 유지한다. 같은4455 SHA·관련12전체파일389수집/실행/통과(신규52)·감사82참조다. 실제 자기 CPU/metadata와 TEST native/GPU를 구분한다.
 

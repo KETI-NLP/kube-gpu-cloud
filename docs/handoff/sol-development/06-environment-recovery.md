@@ -1,6 +1,18 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 로컬 전수 종료·자원 복구 / 실제 인증은 미복구
+## v0.829 후속 현재 — /tmp 전체 삭제 뒤 새 로컬 시험 환경·증거
+
+[현재 계약](../../design/runtime-frontend-metadata-wire.md) · [새 검증](../../evidence/runtime-frontend-metadata-wire-2026-10-29.json). 사용자 정리 뒤 루트는 약1.5TiB 여유/14%였다. 기존 `/tmp/gp374…/devsafe`, `/tmp/gp313.SOURCE/go-mod`, 비공개 감사/fixture·자격 경로는 더 이상 전제로 삼지 않는다. 옛 증거 요약이 Git에 남아도 소실된 원문/credentials를 복구하거나 재대조했다고 표시하지 않는다. 보존35DB를 찾거나 시작/migrate하지 않았다.
+
+새 시험용 interpreter는 `/usr/bin/python3.12 -m venv --copies --without-pip .local/regression-python-system`으로 만든 별도0755 사본이다. 기존 `.venv`/원본 executable 모드는 바꾸지 않았다. 그 site-packages의 `project-tests.pth`는 기존 저장소 `.venv/lib/python3.12/site-packages`를 `site.addsitedir`로 연결한다. 단순 Miniforge 사본은 `os.pidfd_open`이 없어 예비1실패였으며 제품 fallback으로 우회하지 않았다. 정상 환경에서 원래 CPU/pidfd·실제 자식/SCM·공식 start 응답 실패를 다시 재현했다.
+
+Go는 보존 `.local/serving-v045/research/go/bin/go`를 쓰고 기존 go.mod/go.sum readonly·공개 프록시 checksum으로 모듈을 재확보했다. `GPU_PLATFORM_NATIVE_GO_MODCACHE=.local/regression-cache/go-mod`, `GPU_PLATFORM_NATIVE_GO_BUILD_CACHE=.local/gp-native-fd-go-cache.e3T0skCz/cache`, `GOTMPDIR=.local/regression-cache/go-work`의 **실제 환경 값은 절대 경로**다. 시험은 GOPROXY/GOSUMDB off·GOENV off·GOTOOLCHAIN local·GOMAXPROCS2로 수행했다.
+
+새 실행기와 원문 증거는 `.local/regression-evidence/native-frame-wire/`에 보존한다. 해당 실행기 `run.py`를 저장소 cwd에서 phase명과 전체 TEST 파일 인자로 호출한다. phase별 runner 소스/Python 해시·전체 소스 전후·정확 수집/JUnit·stdout/stderr·새PG teardown을 기록한다. 짧은 Unix socket 경로와 새PG만 자기 무작위0700 `/tmp/gp-rg.*`를 쓰며, 새 실행 전 루트10GiB 여유·등록 fixture 누적4GiB 미만을 요구한다. 다른 `/tmp` 자료를 삭제/채택하지 않는다. 관련13전체파일421수집/실행/통과(신규32)·같은4458 SHA·새PG pidfile0·감사67참조다.
+
+이는 로컬 개발 환경/증거 복구이지 새 완전 offline 제품 설치·Root frame/GPU·실제 cluster 자격 수용이 아니다. 실제 작업은 현재 kubeconfig/권한/UID/boot/영향 범위를 다시 확인한다. 다음은 전체 frame/원래 FD 독립 보존·실제 IO/적격 backend와 같은P1→동일P2/P3/RC·최종 전수이며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 로컬 전수 종료·자원 복구 / 실제 인증은 미복구
 
 [현재 결과](../../design/status.md) · [전수 검증](../../evidence/full-development-regression-2026-10-28.json) · [실제 선행](../../design/current-node-cohort.md).
 

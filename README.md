@@ -2,6 +2,12 @@
 
 ## 현재 상태
 
+[최신 상태](docs/design/status.md) · [공식 start의 FD/JSON 경계](docs/design/runtime-frontend-metadata-wire.md) · [검증](docs/evidence/runtime-frontend-metadata-wire-2026-10-29.json).
+
+실제 보존 FD 객체가 JSON 응답을 깨뜨리던 결함을 보정했다. FD는 원래 부모에 두고 전후 current를 검사한 비권위 해시 요약만 출력·검증한다. 관련13전체파일 **421수집/실행/통과(신규32)**·같은4458 SHA·새/tmp PG 종료·개발911/08157f73 미공급이다. 실제 CPU/SCM/제품 writer와 TEST Root/native/GPU를 구분한다.
+
+/tmp 삭제 뒤 이번 증거·시험 Python/Go cache는 backup에 보존하고 새 실행의 용량 예산을 검사한다. 과거 삭제된 비공개 원문을 복구했다고 표시하지 않는다. 다음은 전체 frame/원래 FD 독립 보존·실제 backend→같은P1 비영 정산/지원 다중노드→동일P2/P3/RC·최종 전수다. keeper와 **첫 배포판은 미완료**이며 완료 JSON/중지/설치·관리 이동은 반복하지 않는다. 아래는 이전 이력이다.
+
 [최신 상태](docs/design/status.md) · [입력 소실과 원래 pidfd 중지](docs/design/original-input-loss-stop.md) · [검증](docs/evidence/original-input-loss-stop-2026-10-29.json).
 
 막힌 metadata 작업이 종료 요청을 지연하던 결함을 보정했다. 같은 pipe/socket HUP·기존 단회 원래 TERM·pending 진입 gate를 연결하며 원래 FD/불확실성·회계는 유지한다. 관련12전체파일 **389수집/실행/통과(신규52)**·같은4455 SHA·새/tmp PG 종료다. 실제 자기 CPU와 TEST native/GPU를 구분하며 개발911/75ad2b7c·agent1/script2 미공급·전수/실제GPU0이다.
