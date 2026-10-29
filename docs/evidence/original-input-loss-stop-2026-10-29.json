@@ -1,0 +1,76 @@
+{
+  "baseline": "2711ad77aafc20625bc30704a413e188bca91504",
+  "development": "v0.829 followup",
+  "schema": 64,
+  "scope": "Same original input HUP monitoring and one original pidfd TERM independent of blocked metadata IO; no custody disposal or physical authority",
+  "tests": {
+    "whole_files": 12,
+    "collected": 389,
+    "executed": 389,
+    "passed": 389,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 6,
+    "new_cases": 52,
+    "source_files": 4455,
+    "JUnit_seconds": 406.034,
+    "disjoint_chunks": [250, 139],
+    "duplicate_test_ids": 0,
+    "collection_JUnit_ids_exact": true,
+    "source_before_after_each_chunk_equal": true,
+    "new_tmp_PostgreSQL_teardown_pidfiles": 0,
+    "preliminary_results_added": 0,
+    "baseline_metadata_lock_failure": 1,
+    "preliminary_TEST_poll_injector_failures": 2,
+    "preliminary_TEST_closed_manager_teardown_errors": 2,
+    "full_project_collected": 0,
+    "full_project_executed": 0,
+    "actual_GPU": 0
+  },
+  "evidence_level": {
+    "actual_own_CPU_pidfd_pipe_socket_HUP_unread_packets_blocked_IO": true,
+    "actual_separate_CPU_controller_blocked_read_and_writer_exit": true,
+    "actual_original_manager_construction_CPU_child_and_metadata_copies": true,
+    "pending_Popen_and_private_inputs_loss_deny_before_existing_entry_gate": true,
+    "same_original_stop_competitors": 32,
+    "same_original_close_competitors": 32,
+    "fork_thread_poll_FD_failure_and_unknown_TERM_no_retry": true,
+    "first_driver_input_loss_does_not_block_original_restore_delegation": true,
+    "Root_native_GPU_positives": "TEST; real unprivileged native preflight still rejects",
+    "existing_local_API_TLS_new_PostgreSQL_transport_regressions": true,
+    "whole_privileged_frame_loss_host_loss_native_IO_cancellation_or_actual_GPU_acceptance": false
+  },
+  "preservation": {
+    "original_observe_Owned_Raw_methods_AST_unchanged": true,
+    "frame_existing_wire_and_retention_AST_unchanged": true,
+    "old_TEST_functions_unchanged_helper_only_new_stop_fields": true,
+    "SQL001_064_uv_lock_original11_frozen45_verified": true,
+    "preserved35DB_access": false,
+    "actual_cluster_node_service_GPU_DB_source_Unknown_Credit_changes": false,
+    "new_keeper_source_authority_journal_accountant": false,
+    "physical_return_fence_settlement_authority": false,
+    "material_moves_or_deletion": false
+  },
+  "supply": {
+    "changed_agent_modules": 1,
+    "changed_scripts": 2,
+    "package_files": 911,
+    "package_sha256": "75ad2b7c973eb0ac020effc17859ac19cdd8a5c462ee33b358f9eb019fbfc988",
+    "new_wheel_capsule_host_central_supply": false,
+    "actual_ARM_b0b5_central317": "Historical, not application or acceptance of this correction"
+  },
+  "audit": {
+    "path": "/tmp/gp-input-stop.hNDiaiyl/audit-result.json",
+    "sha256": "af7f31aa5471bb50869709865b5fe06c255914be150e79377328ed2fa6071945",
+    "references": 82,
+    "review_path": "/tmp/gp-input-stop.hNDiaiyl/review.json",
+    "postcommit_path": "/tmp/gp-input-stop.hNDiaiyl/postcommit.json"
+  },
+  "remaining": [
+    "Original FD custody and control across whole producer/frame loss, uncertain native transaction, real inflight IO and host recovery",
+    "Qualified actual independent allocation/end/fence, same-execution P1 source/S1/raw/archive/headACK/current and existing central nonzero GPU/LWS settlement with supported multinode",
+    "Same-installation P2 official user journey and fixed P3 deployment/recovery/RC/final whole regression"
+  ],
+  "first_release_complete": false
+}

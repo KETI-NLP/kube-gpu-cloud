@@ -23,7 +23,10 @@ from gpu_platform_agent.runtime_kubelet_command import (
     run,
 )
 from gpu_platform_agent.runtime_kubelet_frontend import primary_pin
-from gpu_platform_agent.runtime_kubelet_manager import OriginalKubeletManager
+from gpu_platform_agent.runtime_kubelet_manager import (
+    OriginalInstallerInputLifetime,
+    OriginalKubeletManager,
+)
 from gpu_platform_agent.runtime_kubelet_route import save_at
 from gpu_platform_agent.runtime_kubelet_transition import (
     OriginalKubeletRouteHandoff,
@@ -125,7 +128,11 @@ class OriginalFirstKubelet:
         publication_path,
         child_inputs_file,
         original_s1=None,
+        input_lifetime=None,
     ):
+        check(input_lifetime is None or type(input_lifetime) is OriginalInstallerInputLifetime)
+        if input_lifetime is not None:
+            input_lifetime.current()
         check(type(custody) is _Custody and type(kubelet) is KernelProcessHandle)
         value = json.loads(canonical(value))
         check(value["profile"] == WHOLE_BOUND_PROFILE and "resource_publication" not in value)
@@ -167,6 +174,7 @@ class OriginalFirstKubelet:
         self.manager = self.fresh = None
         self.closed = False
         self.original_s1 = original_s1
+        self.input_lifetime = input_lifetime
         self.original_s1_pin = None
         if original_s1 is not None:
             from gpu_platform_agent.runtime_native_fd_custody import original_s1_pin
@@ -194,6 +202,7 @@ class OriginalFirstKubelet:
             self.old_pin,
             self.original_s1,
             self.original_s1_pin,
+            self.input_lifetime,
         )
 
     def _owner(self):
@@ -206,8 +215,14 @@ class OriginalFirstKubelet:
             self.kubelet.fd == self.old_fd and file_identity(os.fstat(self.old_fd)) == self.old_pin
         )
 
+    def _input_current(self):
+        self._owner()
+        if self.input_lifetime is not None:
+            self.input_lifetime.current()  # Deny-only; NOT a cleanup/restore prerequisite.
+
     def activate(self):
         self._activation_owner()
+        self._input_current()
         check(not self.activation_attempted)
         self.custody.current()
         check(self.custody.actor == identity(self.value["actor"]))
@@ -238,6 +253,7 @@ class OriginalFirstKubelet:
 
     def start(self, fresh):
         self._activation_owner()
+        self._input_current()
         check(self.activation_attempted and not self.start_attempted)
         check(type(fresh) is KernelProcessHandle)
         self.custody.current()
@@ -265,6 +281,7 @@ class OriginalFirstKubelet:
             child_inputs_file=self.child_inputs_file,
             route_directory=self.route_directory,
             **({} if self.original_s1 is None else {"original_s1": self.original_s1}),
+            **({} if self.input_lifetime is None else {"input_lifetime": self.input_lifetime}),
         )
         return self.manager.start()  # FD metadata copies, NOT native Ready/GPU authority.
 

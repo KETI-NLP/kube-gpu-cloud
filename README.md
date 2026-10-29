@@ -2,6 +2,12 @@
 
 ## 현재 상태
 
+[최신 상태](docs/design/status.md) · [입력 소실과 원래 pidfd 중지](docs/design/original-input-loss-stop.md) · [검증](docs/evidence/original-input-loss-stop-2026-10-29.json).
+
+막힌 metadata 작업이 종료 요청을 지연하던 결함을 보정했다. 같은 pipe/socket HUP·기존 단회 원래 TERM·pending 진입 gate를 연결하며 원래 FD/불확실성·회계는 유지한다. 관련12전체파일 **389수집/실행/통과(신규52)**·같은4455 SHA·새/tmp PG 종료다. 실제 자기 CPU와 TEST native/GPU를 구분하며 개발911/75ad2b7c·agent1/script2 미공급·전수/실제GPU0이다.
+
+다음은 원래 FD/전체 frame·host 소실 보존/실제 IO·적격 실제 backend→같은P1 비영 GPU/LWS·지원 다중노드 정산→동일P2/P3/고정RC·최종 전수다. **첫 배포판 미완료**이며 완료 중지/입력 감시/같은 설치·Rancher 이동을 반복하지 않는다. 아래는 이전 개발 및 공급 이력이다.
+
 [최신 상태](docs/design/status.md) · [native 복구의 기존 store 보존](docs/design/native-journal-existing-store.md) · [검증](docs/evidence/native-journal-existing-store-2026-10-29.json).
 
 복구 중 대체 lock/DB를 만들거나 원래 파일 교체를 놓치던 결함을 보정했다. 원래 서명 이력·내구 기록·엄격 raw/current·중앙 회계는 유지한다. 관련13전체파일 **589수집/실행/통과(신규21)**·같은4451 SHA·새/tmp PG 종료다. 실제 CPU/SQLite 재시작과 TEST GPU/end를 구분하며 개발911/523b825c·agent1 미공급·전수/실제GPU0이다.

@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — native 복구의 기존 store 보존 / 관련589 통과
+## v0.829 후속 현재 — 입력 소실의 원래 pidfd 중지 / 관련389 통과
+
+[계약](../../design/original-input-loss-stop.md) · [검증](../../evidence/original-input-loss-stop-2026-10-29.json). metadata 잠금을 기다리던 stop을 별도 직렬화하고 같은 입력 FD의 HUP를 읽기 없이 감시한다. 기존 단회 원래 TERM·pending child gate·원래 FD/Unknown·Owned/Raw/restore·회계를 유지한다. 전체 frame/host 생존이나 물리 fence는 아니다.
+
+같은4455 SHA·관련12전체파일389수집/실행/통과(신규52)·실패/오류/skip0·새/tmp PG 종료·감사82참조다. 실제 자기 CPU/단절/metadata와 TEST Root/native/GPU를 구분한다. 개발911/75ad2b7c·agent1/script2 미공급·기존 TEST 함수/보존자료 유지·자료 이동/삭제·전수/실제GPU/35DB접근0이다.
+
+**다음 필수:** 원래 FD/전체 producer/frame 소실 독립 보존·제어·불확실 transaction/실제 native IO·host 복구·적격 실제 backend→같은 실행 P1 비영GPU/LWS·지원 다중노드 정산→동일P2/P3/RC·최종 전수다. 완료 입력 감시/중지/설치·관리 이동을 반복하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — native 복구의 기존 store 보존 / 관련589 통과
 
 [계약](../../design/native-journal-existing-store.md) · [검증](../../evidence/native-journal-existing-store-2026-10-29.json). create=False의 대체 lock/DB 생성과 live 경로 교체5실패를 보정했다. 기존 mode=rw·원래 pin·scope 선검증/모드 조회·읽기/append 전후 대조로 복구가 새 store를 만들지 않게 했다. record/replay/schema·엄격 raw/원래 정리·중앙 회계는 유지한다.
 

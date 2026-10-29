@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — native 생성과 기존 재개방의 조건 분리
+## v0.829 후속 현재 — 종료 요청과 막힌 metadata 작업의 잠금 분리
+
+[계약](original-input-loss-stop.md) · [검증](../evidence/original-input-loss-stop-2026-10-29.json). 같은 입력 FD의 HUP를 읽기 없이 감시하고 기존 원래 pidfd 단회 TERM만 별도 직렬화한다. 새 시작은 차단하되 원래 FD/Unknown·명시 restore·Owned/Raw/회계는 보존한다. 새 keeper/권위/회계기나 강제 native 취소는 없다. 같은4455 SHA·관련12전체파일389수집/실행/통과(신규52)·개발911/75ad2b7c·agent1/script2 미공급이다.
+
+다음은 원래 FD/전체 producer/frame·host 소실의 독립 보존/실제 IO·적격 실제 allocation/end/fence→같은P1 비영 정산/지원 다중노드→동일P2/P3/RC·최종 전수다. 완료 입력 감시/중지·같은 설치·관리 이동을 반복하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — native 생성과 기존 재개방의 조건 분리
 
 [계약](native-journal-existing-store.md) · [검증](../evidence/native-journal-existing-store-2026-10-29.json). S1에서 이미 분리한 생성/복구 원칙을 공통 native 저장소에도 적용했다. 기존 재개방은 lock/DB를 만들거나 모드를 변환하지 않고 원래 pin·signed scope를 검증한다. 이미 commit된 원문과 불확실 응답을 보존하며 새 복구기/권위/회계기를 만들지 않는다. 엄격 raw sidecar/Close/fact/current 및 기존 native 정리는 유지한다.
 

@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — native 복구의 기존 store 보존 / 관련589 통과
+# v0.829 후속 현재 — 입력 소실의 원래 pidfd 중지 분리 / 관련389 통과
+
+[원인·계약](original-input-loss-stop.md) · [검증](../evidence/original-input-loss-stop-2026-10-29.json). 원래 stop이 metadata 잠금을 기다리던1실패를 재현했다. 같은 stdin pipe/socket의 HUP를 읽기 없이 감시하고 기존 단회 원래 pidfd TERM을 별도 잠금으로 요청한다. pending spawn/진입 gate도 직렬화하며 원래 FD·불확실 TERM·기존 Owned/Raw·restore·중앙 회계를 보존한다. 같은 frame thread이지 전체 frame/host keeper나 GPU fence는 아니다.
+
+같은4455 SHA·관련12전체파일 **389수집/389실행/389통과(신규52)**·250+139 중복0·실패/오류/skip0·경고6·JUnit 합406.034초·새/tmp PG 종료/pidfile0·감사82참조다. 실제 자기 CPU/pidfd/단절/막힌 read/metadata와 TEST Root/native/GPU를 구분한다. 예비·TEST poll2실패/teardown2오류 가산0·기존 TEST 함수 보존/수동 helper 초기화2줄·전수/실제GPU/35DB접근0·SQL64/lock/원본11/동결45 유지다.
+
+개발 **911/75ad2b7c**·agent1/script2 변경·미공급이며 실제 ARM b0b5/중앙317은 이전 이력이다. **다음 개발·시험:** 원래 FD/전체 producer/frame 소실의 독립 보존·제어·불확실 native transaction/실제 IO/host 복구·적격 allocation/end/fence→같은 실행 P1 source/S1/Raw/archive/headACK/current·기존 비영GPU/LWS/지원 다중노드 정산→동일P2/P3/고정RC·최종 전수다. 과거 실제 health 내부 예외는 미기록이며 완료 Ollama 중지/입력 감시/같은 설치·Rancher 이동을 반복하지 않는다. 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — native 복구의 기존 store 보존 / 관련589 통과
 
 [원인·계약](native-journal-existing-store.md) · [검증](../evidence/native-journal-existing-store-2026-10-29.json). 기존 native journal의 create=False가 대체 lock/DB를 생성하거나 live 경로 교체를 허용하던5실패를 재현·보정했다. 기존 lock만·SQLite mode=rw·signed scope 선검증/모드 변환 거절·원래 directory/lock/DB pin을 읽기/append 전후에 연결했다. 기존 record/replay/schema·native crash rollback·엄격 raw sidecar/Close/fact/current·중앙 회계는 유지하며 새 store/권위/회계기는 없다.
 

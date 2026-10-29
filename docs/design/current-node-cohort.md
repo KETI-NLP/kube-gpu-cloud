@@ -1,6 +1,12 @@
 # P1-O3/R2-A — 실제 기동 대상의 전체 소스 cohort 정합
 
-## 최신 개발911/523b825c — native 기존 store 보존 / 실제 cohort 미전환
+## 최신 개발911/75ad2b7c — 입력 소실 중지 분리 / 실제 cohort 미전환
+
+[계약](original-input-loss-stop.md) · [검증](../evidence/original-input-loss-stop-2026-10-29.json). agent manager1/script2에서 같은 입력 HUP·기존 단회 원래 pidfd TERM·pending gate를 연결했다. 원래 FD/Unknown·기존 회계는 유지한다. 같은4455 SHA·관련12전체파일389수집/실행/통과(신규52)·감사82참조다. 실제 자기 CPU/metadata와 TEST native/GPU를 구분한다.
+
+개발 package911/**75ad2b7c973eb0ac020effc17859ac19cdd8a5c462ee33b358f9eb019fbfc988**·미공급이다. 실제 ARM b0b5/중앙317은 이전 이력·이번 cluster/node/GPU/서비스/DB/source/Unknown/Credit 조회·변경0이다. 다음 필요한 후보에 누적 미공급 보정을 함께 고정하되 같은 설치를 반복하지 않는다. 다음 필수는 전체 frame/host 독립 FD 보존·실제 IO/적격 backend와 같은P1 비영 정산/지원 다중노드→동일P2/P3/RC·최종 전수다. 첫 배포판 미완료다.
+
+## 이전 개발911/523b825c — native 기존 store 보존 / 실제 cohort 미전환
 
 [계약](native-journal-existing-store.md) · [검증](../evidence/native-journal-existing-store-2026-10-29.json). agent 공통 저장소1모듈에서 기존 재개방의 대체 lock/DB 생성·live 경로 교체를 보정했다. record/replay/schema·엄격 raw guard·중앙 회계는 유지한다. 같은4451 SHA·관련13전체파일589수집/실행/통과(신규21)·감사79참조다.
 

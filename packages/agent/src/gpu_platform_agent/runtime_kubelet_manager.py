@@ -5,11 +5,13 @@ Original independent kubelet/primary handles and approved private custody stay
 in the parent. Existing signed Owned recovery consumes retained copies only.
 """
 
+import fcntl
 import json
 import os
 import select
 import signal
 import socket
+import stat
 import subprocess
 import sys
 import threading
@@ -207,6 +209,163 @@ def serve_original_child(path, control_path, control_pin, kubelet_fd, route_dire
         return run("--serve-kubelet", path, original_kubelet=kubelet)
 
 
+class OriginalInstallerInputLifetime:
+    """Deny-only HUP monitor on the SAME borrowed control input.
+
+    Never read packets, change OFD flags, infer owner/GPU exit or discard
+    custody. May request only the bound original manager's existing TERM.
+    The thread shares this frame, not a separate host/process fault domain.
+    """
+
+    def __init__(self, fd):
+        check(type(fd) is int and fd >= 0)
+        self.pid, self.borrowed = os.getpid(), fd
+        self.lock, self.finished = threading.RLock(), threading.Event()
+        self.fd = self.thread = self.manager = None
+        self.original_manager = None
+        self.closed = self.failed = self.input_lost = False
+        try:
+            before = os.fstat(fd)
+            check(stat.S_ISFIFO(before.st_mode) or stat.S_ISSOCK(before.st_mode))
+            self.flags = fcntl.fcntl(fd, fcntl.F_GETFL)
+            check(self.flags & os.O_ACCMODE != os.O_WRONLY)
+            self.fd = os.dup(fd)
+            os.set_inheritable(self.fd, False)
+            self.fd_pin = self._identity(before)
+            check(self._identity(os.fstat(self.fd)) == self.fd_pin)
+            self.thread = threading.Thread(
+                target=self._watch, name="original-installer-input", daemon=True
+            )
+            self.policy = self._policy()
+            self.thread.start()
+            self.current()
+        except BaseException:
+            try:
+                self.close()
+            except BaseException:
+                pass
+            raise
+
+    @staticmethod
+    def _identity(info):
+        return info.st_dev, info.st_ino, info.st_uid, info.st_gid, info.st_mode
+
+    def _policy(self):
+        return (
+            self.pid,
+            self.borrowed,
+            self.fd,
+            self.fd_pin,
+            self.flags,
+            self.lock,
+            self.finished,
+            self.thread,
+        )
+
+    def _owned(self):
+        check(self.pid == os.getpid() and not self.closed and self.policy == self._policy())
+        check(self.manager is self.original_manager)
+        check(self.fd is not None and self._identity(os.fstat(self.fd)) == self.fd_pin)
+        assert self.fd is not None
+        check(self._identity(os.fstat(self.borrowed)) == self.fd_pin)
+        check(fcntl.fcntl(self.fd, fcntl.F_GETFL) == self.flags)
+        check(fcntl.fcntl(self.borrowed, fcntl.F_GETFL) == self.flags)
+
+    def _lost(self, *, failed):
+        with self.lock:
+            if self.finished.is_set():
+                return
+            self.failed = self.failed or failed
+            self.input_lost = self.input_lost or not failed
+            check(self.manager is self.original_manager)
+            manager = self.manager
+        # Never hold input.lock while waiting for the independent stop lock.
+        if manager is not None:
+            try:
+                manager.request_stop()
+            except BaseException:
+                self.failed = True  # Unknown TERM is retained by manager; no second request here.
+
+    def _poll(self, milliseconds):
+        self._owned()
+        assert self.fd is not None
+        poll = select.poll()
+        mask = select.POLLHUP | select.POLLRDHUP | select.POLLERR | select.POLLNVAL
+        poll.register(self.fd, mask)  # NOT POLLIN: buffered packets are not consumed/spun on.
+        events = poll.poll(milliseconds)
+        self._owned()
+        if events:
+            check(len(events) == 1 and events[0][0] == self.fd)
+            flags = events[0][1]
+            check(
+                flags & (select.POLLHUP | select.POLLRDHUP)
+                and not flags & ~(select.POLLHUP | select.POLLRDHUP)
+            )
+            self._lost(failed=False)
+
+    def _watch(self):
+        try:
+            while not self.finished.is_set():
+                self._poll(100)
+                if self.input_lost:
+                    return
+        except BaseException:
+            try:
+                self._lost(failed=True)
+            except BaseException:
+                self.failed = True  # No retry/error text/second signal after uncertain stop.
+
+    def current(self):
+        self._owned()
+        self._poll(0)  # Deny known HUP even before the watcher gets scheduled.
+        with self.lock:
+            self._owned()
+            check(not self.failed and not self.input_lost and not self.finished.is_set())
+            check(self.thread is not None and self.thread.is_alive())
+
+    def bind(self, manager):
+        self.current()
+        check(type(manager) is OriginalKubeletManager)
+        check(manager.pid == self.pid and not manager.closed and not manager.attempted)
+        check(manager.input_lifetime is self)
+        with self.lock:
+            check(
+                self.manager is self.original_manager is None
+                and not self.failed
+                and not self.input_lost
+            )
+            self.manager = self.original_manager = manager  # Once, before spawn.
+        self.current()
+
+    def close(self):
+        check(self.pid == os.getpid())
+        with self.lock:
+            if self.closed:
+                return
+            if hasattr(self, "policy"):
+                check(self.policy == self._policy())
+            self.finished.set()
+            thread = self.thread
+        if thread is not None and thread.ident is not None:
+            thread.join(timeout=2)  # No input.lock inversion with the finishing watcher.
+            check(not thread.is_alive())
+        with self.lock:
+            if self.closed:
+                return
+            if self.fd is not None:
+                if hasattr(self, "fd_pin"):
+                    check(self._identity(os.fstat(self.fd)) == self.fd_pin)
+                os.close(self.fd)  # Only own duplicate; borrowed FD/flags/packets stay untouched.
+                self.fd = None
+            self.closed = True
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        self.close()
+
+
 class OriginalKubeletManager:
     """Already approved installer SELF; first attempt never becomes a restart.
 
@@ -227,7 +386,11 @@ class OriginalKubeletManager:
         child_inputs_file,
         route_directory=None,
         original_s1=None,
+        input_lifetime=None,
     ):
+        check(input_lifetime is None or type(input_lifetime) is OriginalInstallerInputLifetime)
+        if input_lifetime is not None:
+            input_lifetime.current()
         check(type(custody) is _Custody and type(kubelet) is KernelProcessHandle)
         # The trusted parent has ALREADY entered its approved host view and
         # approved its full SELF identity. Resolve a current member through the
@@ -263,6 +426,9 @@ class OriginalKubeletManager:
         self.value, self.custody, self.kubelet, self.primary = value, custody, kubelet, primary
         self.publication_path, self.child_inputs_file = publication_path, child_inputs_file
         self.pid, self.lock, self.stack = os.getpid(), threading.RLock(), ExitStack()
+        self.input_lifetime = input_lifetime
+        self.stop_lock, self.stop_requested = threading.RLock(), threading.Event()
+        self.stop_policy = self.pid, self.stop_lock, self.stop_requested
         self.record = canonical(value)
         self.attempted = self.closed = self.stop_attempted = False
         self.child = self.raw_pidfd = self.publisher = self.receiver = self.control = None
@@ -282,6 +448,8 @@ class OriginalKubeletManager:
             self.observation = retain_installation(self.stack, startup["execution"], custody)
             self.policy = self._policy()
             self.current()
+            if self.input_lifetime is not None:
+                self.input_lifetime.bind(self)
         except Exception:
             self.stack.close()  # No child/effect yet; owned duplicates only.
             raise
@@ -304,6 +472,8 @@ class OriginalKubeletManager:
             self.observation,
             self.original_s1,
             self.original_s1_pin,
+            self.input_lifetime,
+            self.stop_policy,
         )
 
     @property
@@ -313,6 +483,9 @@ class OriginalKubeletManager:
     def current(self):
         check(not self.closed and self.pid == os.getpid())
         check(self.policy == self._policy() and canonical(self.value) == self.record)
+        self._stop_owned()
+        if self.input_lifetime is not None:
+            self.input_lifetime.current()
         self.custody.current()
         if self.original_s1 is not None:
             from gpu_platform_agent.runtime_native_fd_custody import original_s1_pin
@@ -371,6 +544,7 @@ class OriginalKubeletManager:
         check(self.pid == os.getpid())  # Before inherited lock.
         with self.lock:
             self.current()
+            check(not self.stop_requested.is_set())
             check(not self.attempted)
             self.attempted = True  # BEFORE first metadata bind/spawn; no retries.
             self.control = self.stack.enter_context(
@@ -385,6 +559,7 @@ class OriginalKubeletManager:
             check(self.bounding[b"CapInh"] == self.bounding[b"CapAmb"] == 0)
             with socket.socket(socket.AF_UNIX, socket.SOCK_SEQPACKET) as endpoint:
                 self.current()
+                check(not self.stop_requested.is_set())
                 self.child = subprocess.Popen(
                     [
                         sys.executable,
@@ -414,9 +589,12 @@ class OriginalKubeletManager:
                 )
                 self.spawned_child = self.child
                 # Explicit own Popen child only; never identify the first client.
-                self.raw_pidfd = os.pidfd_open(self.child.pid, 0)
-                info = os.fstat(self.raw_pidfd)
-                self.child_pin = self.child, self.raw_pidfd, file_identity(info)
+                with self.stop_lock:
+                    self.raw_pidfd = os.pidfd_open(self.child.pid, 0)
+                    info = os.fstat(self.raw_pidfd)
+                    self.child_pin = self.child, self.raw_pidfd, file_identity(info)
+                self.current()  # Input loss while Popen/pidfd was pending never opens the gate.
+                check(not self.stop_requested.is_set())
                 original = ShimIdentity.inspect_kernel(self.child.pid)
                 manager = self.custody.actor
                 check(original.parent_pid == self.pid)
@@ -465,9 +643,11 @@ class OriginalKubeletManager:
                 self._private_inputs(inputs(value)[0])
                 self.current()
                 assert self.child.stdin is not None
-                self.child.stdin.write(b"1")
-                self.child.stdin.flush()
-                self.child.stdin.close()
+                with self.stop_lock:
+                    check(not self.stop_requested.is_set())
+                    self.child.stdin.write(b"1")
+                    self.child.stdin.flush()
+                    self.child.stdin.close()
             channel, _ = self.control.accept()
             with channel:
                 self.publisher.inspect()
@@ -537,10 +717,22 @@ class OriginalKubeletManager:
             self.child.wait(timeout=1)
         return bool(ready)  # Same kernel exit only, NOT native/GPU return.
 
-    def stop(self):
+    def _stop_owned(self):
         check(self.pid == os.getpid())
-        with self.lock:
-            check(not self.closed and self.child is not None)
+        check(self.stop_policy == (self.pid, self.stop_lock, self.stop_requested))
+
+    def request_stop(self):
+        """Deny before spawn or TERM the same pinned child, no metadata IO lock.
+
+        A pending spawn has no signal target yet; its existing stdin gate must
+        remain closed. No PID lookup, forced IO cancellation or custody release.
+        """
+        self._stop_owned()
+        self.stop_requested.set()  # Before waiting for pin publication/another stop.
+        with self.stop_lock:
+            self._stop_owned()
+            if self.closed or self.child is None or self.raw_pidfd is None:
+                return False
             if self.observe() or self.stop_attempted:
                 return self.observe()
             self.stop_attempted = True  # Before syscall; unknown signal is not retried.
@@ -549,12 +741,17 @@ class OriginalKubeletManager:
             signal.pidfd_send_signal(self.raw_pidfd, signal.SIGTERM)
             return self.observe()
 
+    def stop(self):
+        self._stop_owned()
+        check(not self.closed and self.child is not None)
+        return self.request_stop()
+
     def close(self):
         check(self.pid == os.getpid())
         # Serialize with the EXISTING start/stop lock, including the interval
         # before Popen has published self.child. No credential/Ready gate is
         # added to cleanup; a live/uncertain child still keeps original custody.
-        with self.lock:
+        with self.lock, self.stop_lock:
             if self.closed:
                 return
             check(self.child is None or self.observe())

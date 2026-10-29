@@ -902,6 +902,11 @@ def _main(v, stage_fd, stage_pin):
         normal.current()
         current()
         driver = None
+        from gpu_platform_agent.runtime_kubelet_manager import OriginalInstallerInputLifetime
+
+        input_lifetime = stack.enter_context(
+            OriginalInstallerInputLifetime(sys.stdin.buffer.fileno())
+        )  # Same borrowed pipe/socket, no packet read, before bind/activation/frontend.
         bind_attempted = False
         restored = False
         originals["route_directory"] = str(route_directory)
@@ -1011,6 +1016,7 @@ def _main(v, stage_fd, stage_pin):
                                 prefix / "state" / ("c-" + UUID(v["attempt_id"]).hex[:16] + ".json")
                             ),
                             original_s1=bootstrap_journal.reader,
+                            input_lifetime=input_lifetime,
                         )
                         answer(op, actual_member_current_resolved=True, host_effect_attempted=False)
                     elif op == "activate":

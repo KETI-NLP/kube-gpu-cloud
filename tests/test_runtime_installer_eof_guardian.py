@@ -154,6 +154,8 @@ frontend=subprocess.Popen([sys.executable,'-I','-B','-u','-c',
 assert frontend.stdout.readline()==b'CPUFrontendReady\n'
 manager=object.__new__(OriginalKubeletManager)
 manager.pid=os.getpid();manager.lock=threading.RLock();manager.closed=False
+manager.stop_lock=threading.RLock();manager.stop_requested=threading.Event()
+manager.stop_policy=(manager.pid,manager.stop_lock,manager.stop_requested)
 manager.child=manager.spawned_child=frontend;manager.stop_attempted=False
 manager.raw_pidfd=os.pidfd_open(frontend.pid)
 manager.child_pin=(frontend,manager.raw_pidfd,file_identity(os.fstat(manager.raw_pidfd)))

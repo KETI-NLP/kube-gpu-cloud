@@ -1,5 +1,7 @@
 # 독립 정리 CLI의 원래 S1 보존과 부모 소실 검증
 
+현재 후속: [입력 소실과 원래 pidfd 중지](original-input-loss-stop.md)는 같은 stdin HUP를 읽기 없이 감시하고 단회 TERM을 metadata 잠금에서 분리했다. 관련12전체파일389수집/실행/통과(신규52)·개발911/75ad2b7c·미공급이다. 아래 기존 S1/정리 조건·불확실 worker/FD 보존은 그대로이며, 감시 thread는 전체 frame/host 소실·실제 native IO 취소·GPU 반환을 증명하지 않는다. 다음 필수는 그 독립 FD/실제 backend 경계와 같은P1→동일P2/P3/RC·최종 전수다.
+
 기준 `9e1a8988` / v0.829 후속 / schema064. [검증](../evidence/independent-stop-existing-s1-2026-10-29.json). [부분 참조 Owned 정리](partial-original-owned-cleanup.md)의 후속으로, 참조 전 metadata 정리는 기존 `runtime_gpu_host_stop`/`runtime_node_parent_stop`을 재사용했다. 새 guardian·상태 권위·정리기·회계기는 없다.
 
 후속 [native 기존 store 보존](native-journal-existing-store.md)은 별도인 공통 SignedDispatchJournal의 대체 lock/DB 생성·live 경로 교체5실패를 보정했다. 관련589는 최신 소스의 별도 로컬 수용이며 아래441/S1 보정을 다시 실행한 수나 실제 GPU 수용으로 합치지 않는다. 엄격 read-only raw의 hot sidecar 거절과 기존 native writer의 정상 SQLite crash rollback은 서로 다른 경로로 유지한다.
