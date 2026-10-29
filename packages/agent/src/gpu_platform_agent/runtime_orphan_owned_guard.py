@@ -3,8 +3,9 @@
 No native effects, source, FD export, new recovery actor/permission provider or
 accountant. A separate approved current actor still uses the existing signed
 S1/native graph, locks, central Owned leases and cleanup journals. By default
-the keeper keeps its pair after application cleanup. Explicit unissued-only
-metadata disposal additionally requires original kernel end and durable metadata.
+the keeper keeps its pair after application cleanup. Explicit disposal requires
+original kernel end and durable metadata; allocated histories additionally need
+the existing completed claim result and fresh central settlement reauthorization.
 """
 
 import os
@@ -122,7 +123,7 @@ class OriginalOrphanOwnedGuard:
         self.bound = journal, digest(inventory)
 
     def retire(self, owner):
-        """Existing joint Owned leases/current/CAS; unissued metadata only."""
+        """Existing joint Owned leases/current/CAS; never a new claim release."""
         from gpu_platform_agent.runtime_gpu_app_cleanup import app_receipts, prerequisite
         from gpu_platform_agent.runtime_host_owned import OwnedHostRecovery
         from gpu_platform_agent.runtime_orphan_retirement import eligible, request_retirement
@@ -139,7 +140,13 @@ class OriginalOrphanOwnedGuard:
             check(ref in owner.gpu.refs.values())
             node = owner.gpu.nodes[ref["binding"]["target_sha256"]]
             state = node.handler.authority.journal.state()
-            eligible(state, record)
+            settled = state.get("gpu_claim_release_result") is not None
+            if settled:
+                from gpu_platform_agent.runtime_settled_orphan import current_settlement
+
+                claim_release_sha256 = current_settlement(owner, node, state, record)
+            else:
+                eligible(state, record)
             gpu = app_receipts(owner.gpu)
             cpu = prerequisite(owner.sandbox.runtime.handler.authority.journal.state())
             check(
@@ -158,6 +165,7 @@ class OriginalOrphanOwnedGuard:
                 snapshot_sha256=snapshot,
                 cleanup_sha256=cleanup,
                 completed=completed,
+                **({"claim_release_sha256": claim_release_sha256} if settled else {}),
             )
             check(self._adopt_result() == value)
             self.helper_exit_observed = exited
@@ -177,6 +185,8 @@ class OriginalOrphanOwnedGuard:
                 )
                 == cleanup
             )
+            if settled:
+                check(current_settlement(owner, node, state, record) == claim_release_sha256)
             self.current()
             return value
 

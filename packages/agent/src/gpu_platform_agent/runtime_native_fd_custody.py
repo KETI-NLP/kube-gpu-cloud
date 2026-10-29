@@ -72,10 +72,12 @@ def read_prefix(ref, execution):
 
 
 def read_retirement_prefix(ref):
-    """Same original signed prefix, ONLY for disposing unissued metadata copies.
+    """Same original signed prefix, ONLY for disposing original metadata copies.
 
     Not a Raw/source reader or execution admission: the caller must already
     bind this reference to original S1 and hold current whole-graph Owned leases.
+    Allocated histories additionally require the existing completed claim result
+    and fresh central settlement read; this reader grants neither.
     """
     return _read_prefix(ref, None)
 

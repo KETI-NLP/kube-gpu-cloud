@@ -565,7 +565,10 @@ def serve(control_fd):
                             client.settimeout(1)
                             check(peer(client)[1:] == (os.getuid(), os.getgid()))
                             with receive(client, LIMIT) as (request, fds):
-                                if request.get("operation") == "retire-unissued-orphan":
+                                if request.get("operation") in {
+                                    "retire-unissued-orphan",
+                                    "retire-settled-orphan",
+                                }:
                                     check(not fds and held is not None and record is not None)
                                     with opened(directory, directory=True) as directory_fd:
                                         value = retirement.retire(

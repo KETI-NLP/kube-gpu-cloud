@@ -47,6 +47,10 @@ native6은 모두 실제 새 빌드다. 같은 compiler/native 소스·변환 �
 
 감사244참조·4473 source SHA 전후 동일·SQL001..064/lock/원본11/동결45를 확인했다. [비공개 감사](../../.local/regression-evidence/root-qualification.Gqztgng3/audit-result.json) SHA는 `ed2f869e492461e2672b24b1d814bcaaef8e08c110868cc3b0ba4884b34a4355`이며 backup0700에 보존한다.
 
+## 후속 개발915와 공급 경계
+
+[정산 완료 원래 사본 정리](settled-orphan-metadata-retirement.md)에서 기존 agent4+신규1을 보정했다. payload915/8863a200은 관련339개 로컬 회귀를 통과했지만 아직 미공급이다. 이 문서의914/87d4 capsule/설치93·Go117·실제 환경 조회는 이전 cohort의 증거이며 새915의 설치/Root/GPU 수용으로 합산하지 않는다.
+
 ## 다음 필수 개발·시험
 
 같은914 cohort로 현재 권한/UID/boot·추가 helper1/자기 capability 하향·정확한 새 prefix 영향을 대조한 실제 Root CLI/진행 중 IO·컨테이너/host 복구를 수용한다. 이미 할당된 원래 사본은 기존 claim/CAS와 적격 allocation/end/fence 경로가 필요하다. 미할당 회수·CPU 종료·Pod 부재·NRI ACK로 Unknown을 해제하지 않는다.

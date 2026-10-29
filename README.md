@@ -1,6 +1,14 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-## v0.829 후속 현재 — 복구914/87d4 offline 공급 / 설치93·Go117 통과
+## v0.829 후속 현재 — 정산 완료 orphan 메타데이터 회수 / 관련339 통과
+
+[계약·실패·증거 수준](docs/design/settled-orphan-metadata-retirement.md) · [검증](docs/evidence/settled-orphan-metadata-retirement-2026-10-29.json). 기존 원래 claim intent/result가 모두 완료된 경우에만 같은 Owned lease/current/CAS·fresh 중앙 정산 읽기·단회 close/내구 ACK를 재사용한다. 새 claim/회계기·Unknown/Credit/slot 해제는 없다. schema 관측 숫자 변화의 불필요한 거절도 재현·보정했다.
+
+최종 같은4477 SHA·관련12전체파일 **339수집/339실행/339통과(신규40)**·중복/실패/오류/skip0·경고15·새/tmp PG 종료·감사180참조다. **전체32,240은 수집만·전체 실행0**이며 진단383은 가산하지 않는다. 개발915/8863a200은 미공급·기존 TEST/SQL64/lock/원본11/동결45 유지·보존35DB접근0이다. 실제 자기 CPU/SCM/서명 이력·기존 API/새PG와 TEST Root/GPU/graph/중앙 승인 양성을 구분한다.
+
+**다음 필수:** 진행 중/불확실 원래 claim은 기존 CAS·적격 allocation/end/fence로만 복구하고, 실제 Root CLI/IO·컨테이너/host 복구와 필요한 동일 cohort 검증 → 같은P1 비영GPU/LWS/지원 다중노드 정산 → 동일P2/P3/RC·최종 전체 회귀를 수행한다. 이전 privileged host 조회의 자동 검토 거절은 미해결·이번 재시도/우회0이며 높은 kubeconfig 부족 판정이 아니다. 완료 metadata 정리/같은 설치·관리 이동을 반복하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 복구914/87d4 offline 공급 / 설치93·Go117 통과
 
 [공급·시험·미완료 조건](docs/design/orphan-recovery-offline-cohort.md) · [검증](docs/evidence/orphan-recovery-offline-cohort-2026-10-29.json). 최신914파일을 wheel7/native6·양 아키텍처 V6와 별도 설치자3모듈로 고정해 backup에 보존했다. 새 offline 설치 제품의 관련3파일 **93수집/93실행/93통과**·Go6패키지 최상위117통과·byte staging16사례를 검증했다. 동일4473 SHA·제품 src bridge0·감사244참조·이번 전체 수집/실행0·SQL64/lock/원본11/동결45 유지다.
 

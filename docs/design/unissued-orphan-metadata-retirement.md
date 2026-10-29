@@ -40,6 +40,10 @@ ACK 유실은 자동 재송신하지 않는다. 새 운영자의 명시 재요�
 
 [914/87d4 offline 공급](orphan-recovery-offline-cohort.md)에서 이 구현을 새 wheel/양 V6로 고정하고, 설치된 제품의 keeper43/retirement43/reader7 전체93개를 실제 실행·통과했다. 위 미공급 설명은 구현 당시 이력이다. 실제 Root/GPU/host 복구·할당 사본 회수·정산 수용은 여전히 미완료다.
 
+## 후속 완료 claim metadata 분기
+
+[정산 완료 사본 정리](settled-orphan-metadata-retirement.md)에서 기존 intent/result가 모두 완료된 경우만 fresh 중앙 읽기와 같은 단회 내구 엔진에 연결했다. 관련12파일339수집/실행/통과·신규40·915/8863a200 미공급이다. 위의 미할당 조건과 과거 시험 기록은 유지한다. 진행 중/불확실 claim·실제 Root/GPU 수용은 여전히 미완료이며 이를 timeout/metadata로 해제하지 않는다.
+
 ## 다음 필수 개발·시험
 
 실제 Root CLI/진행 중 IO·컨테이너/host 복구와 이미 할당된 원래 사본의 기존 claim/CAS 연결, 적격 실제 allocation/end/fence를 수용한다. 이어 같은 실행 P1 source/S1/Raw/archive/headACK/current·기존 비영 GPU/LWS/지원 다중노드 정산 → 동일 설치 P2 사용자 여정 → P3 고정 장애/backup/recovery/RC·최종 전체 회귀다. 완료한 미할당 회수·앱 정리/SELF·설치·Rancher 이동을 반복하거나 선택 기능으로 종료 조건을 늘리지 않는다. 첫 배포판은 미완료다.

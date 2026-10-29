@@ -1,9 +1,9 @@
-"""Unissued ORIGINAL orphan metadata disposal, never GPU release authority.
+"""Unissued or already-settled ORIGINAL metadata disposal, never GPU authority.
 
 The existing Root Owned caller supplies current whole-graph rights/locks/CAS.
 The same-UID private keeper additionally replays its ORIGINAL public journal
 and checks positive original kernel end. No key, native effect, FD export,
-source, ledger or permission provider. Allocated/uncertain GPU pairs stay held.
+source, ledger or permission provider. Incomplete/uncertain GPU pairs stay held.
 """
 
 import os
@@ -22,6 +22,7 @@ from gpu_platform_agent.scoped_runc import DirectoryPin, opened
 from gpu_platform_agent.strict_json import decode_json
 
 PROFILE = "gpu-platform-unissued-orphan-metadata-retirement/v1"
+SETTLED_PROFILE = "gpu-platform-settled-orphan-metadata-retirement/v1"
 FALSE_FIELDS = (
     "execution_enabled physical_release_verified settlement_authorized "
     "allocation_authority_verified independent_deadline_verified accounting_eligible native_invoked"
@@ -36,11 +37,38 @@ def check(value):
 def query_valid(value):
     from gpu_platform_agent.runtime_native_fd_keeper import PROFILE as KEEPER
 
-    shape(value, "profile nonce operation record_sha256 native_head snapshot_sha256 cleanup_sha256")
+    check(type(value) is dict)
+    settled = value.get("operation") == "retire-settled-orphan"
+    shape(
+        value,
+        "profile nonce operation record_sha256 native_head snapshot_sha256 cleanup_sha256"
+        + (" claim_release_sha256" if settled else ""),
+    )
     uuid(value["nonce"])
-    check(value["profile"] == KEEPER and value["operation"] == "retire-unissued-orphan")
+    check(
+        value["profile"] == KEEPER
+        and value["operation"] in {"retire-unissued-orphan", "retire-settled-orphan"}
+    )
     for key in ("record_sha256", "native_head", "snapshot_sha256", "cleanup_sha256"):
         sha(value[key])
+    if settled:
+        sha(value["claim_release_sha256"])
+
+
+def _keys(query):
+    return ("record_sha256", "native_head", "snapshot_sha256", "cleanup_sha256") + (
+        ("claim_release_sha256",) if "claim_release_sha256" in query else ()
+    )
+
+
+def _basis(query, state, record):
+    if query["operation"] == "retire-settled-orphan":
+        from gpu_platform_agent.runtime_settled_orphan import claim_digest
+
+        check(claim_digest(state, record) == query["claim_release_sha256"])
+        return "SettledOriginal"
+    eligible(state, record)
+    return "UnissuedOriginal"
 
 
 def eligible(state, record):
@@ -51,12 +79,19 @@ def eligible(state, record):
 
 
 def result_valid(value, receipt, record):
+    check(type(value) is dict)
+    settled = value.get("profile") == SETTLED_PROFILE
     shape(
         value,
         "profile receipt_sha256 record record_sha256 native_head snapshot_sha256 cleanup_sha256 "
-        "end metadata_only native_metadata_retired basis " + " ".join(FALSE_FIELDS),
+        "end metadata_only native_metadata_retired basis "
+        + " ".join(FALSE_FIELDS)
+        + (" claim_release_sha256" if settled else ""),
     )
-    check(value["profile"] == PROFILE and value["basis"] == "UnissuedOriginal")
+    check(value["profile"] == (SETTLED_PROFILE if settled else PROFILE))
+    check(value["basis"] == ("SettledOriginal" if settled else "UnissuedOriginal"))
+    if settled:
+        sha(value["claim_release_sha256"])
     check(value["receipt_sha256"] == digest(receipt))
     check(
         canonical(value["record"]) == canonical(record) and value["record_sha256"] == digest(record)
@@ -118,7 +153,14 @@ def _sync_result(directory_fd, leaf, receipt, expected):
 
 
 def request_retirement(
-    receipt, record, *, native_head, snapshot_sha256, cleanup_sha256, completed=None
+    receipt,
+    record,
+    *,
+    native_head,
+    snapshot_sha256,
+    cleanup_sha256,
+    completed=None,
+    claim_release_sha256=None,
 ):
     """One explicit RPC. Unknown send/ACK is NOT automatically resent."""
     from gpu_platform_agent.runtime_cri_peer import (
@@ -143,12 +185,16 @@ def request_retirement(
     query = dict(
         profile=KEEPER,
         nonce=str(uuid4()),
-        operation="retire-unissued-orphan",
+        operation="retire-unissued-orphan"
+        if claim_release_sha256 is None
+        else "retire-settled-orphan",
         record_sha256=digest(record),
         native_head=native_head,
         snapshot_sha256=snapshot_sha256,
         cleanup_sha256=cleanup_sha256,
     )
+    if claim_release_sha256 is not None:
+        query["claim_release_sha256"] = claim_release_sha256
     query_valid(query)
     directory, leaf = receipt["path"].rsplit("/", 1)
     parent = DirectoryPin(**receipt["parent"])
@@ -160,11 +206,10 @@ def request_retirement(
         )
         if completed is not None:
             result_valid(completed, receipt, record)
+            check(all(completed[key] == query[key] for key in _keys(query)))
             check(
-                all(
-                    completed[key] == query[key]
-                    for key in ("native_head", "snapshot_sha256", "cleanup_sha256")
-                )
+                completed["basis"]
+                == ("UnissuedOriginal" if claim_release_sha256 is None else "SettledOriginal")
             )
             _sync_result(directory_fd, leaf, receipt, completed)
         with socket.socket(socket.AF_UNIX, socket.SOCK_SEQPACKET) as channel:
@@ -189,13 +234,16 @@ def request_retirement(
                         check(not fds)
                         value = answer.get("retirement")
                         result_valid(value, receipt, record)
-                        _response_valid(answer, _answer(query, accepted=True, retirement=value))
                         check(
-                            all(
-                                value[key] == query[key]
-                                for key in ("native_head", "snapshot_sha256", "cleanup_sha256")
+                            value["basis"]
+                            == (
+                                "UnissuedOriginal"
+                                if claim_release_sha256 is None
+                                else "SettledOriginal"
                             )
                         )
+                        _response_valid(answer, _answer(query, accepted=True, retirement=value))
+                        check(all(value[key] == query[key] for key in _keys(query)))
                     poll = select.poll()
                     poll.register(held.fd, select.POLLIN)
                     exited = bool(poll.poll(5000))
@@ -221,25 +269,20 @@ class Retirement:
         current()
         pidfd_exit(owner_handle)  # Positive ORIGINAL owner death, not EOF/absence.
         state = read_retirement_prefix(record["reference"])
-        eligible(state, record)
+        basis = _basis(query, state, record)
         check(state["head"] == query["native_head"])
         if self.attempted:
             check(self.result is not None)  # Partial/unknown close is not retryable.
             assert self.result is not None
             value = decode_json(self.result, "cached orphan metadata retirement")
-            check(
-                all(
-                    value[key] == query[key]
-                    for key in ("record_sha256", "native_head", "snapshot_sha256", "cleanup_sha256")
-                )
-            )
+            check(all(value[key] == query[key] for key in _keys(query)))
         else:
             held.pins()
             end = dict(anchor=pidfd_exit(held.anchor), group=cgroup_end(held.group))
             current()
             check(read_retirement_prefix(record["reference"]) == state)
             value = dict(
-                profile=PROFILE,
+                profile=PROFILE if basis == "UnissuedOriginal" else SETTLED_PROFILE,
                 receipt_sha256=digest(receipt),
                 record=record,
                 record_sha256=digest(record),
@@ -249,9 +292,11 @@ class Retirement:
                 end=end,
                 metadata_only=True,
                 native_metadata_retired=True,
-                basis="UnissuedOriginal",
+                basis=basis,
                 **dict.fromkeys(FALSE_FIELDS, False),
             )
+            if basis == "SettledOriginal":
+                value["claim_release_sha256"] = query["claim_release_sha256"]
             value = decode_json(canonical(value), "orphan metadata retirement")
             result_valid(value, receipt, record)
             self.attempted = True  # Before close; never repeat an uncertain disposal.
