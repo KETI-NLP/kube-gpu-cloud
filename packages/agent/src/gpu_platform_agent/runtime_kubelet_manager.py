@@ -226,6 +226,7 @@ class OriginalKubeletManager:
         publication_path,
         child_inputs_file,
         route_directory=None,
+        original_s1=None,
     ):
         check(type(custody) is _Custody and type(kubelet) is KernelProcessHandle)
         # The trusted parent has ALREADY entered its approved host view and
@@ -267,6 +268,13 @@ class OriginalKubeletManager:
         self.child = self.raw_pidfd = self.publisher = self.receiver = self.control = None
         self.control_pin = None
         self.native_receiver = None
+        self.original_s1 = original_s1
+        self.original_s1_pin = None
+        if original_s1 is not None:
+            from gpu_platform_agent.runtime_native_fd_custody import original_s1_pin
+
+            self.original_s1_pin = original_s1_pin(original_s1, inputs(value)[1])
+            check(original_s1.host_read()["operations"] == {})
         self.origin = primary_pin(primary)
         self.observation = None
         try:
@@ -294,6 +302,8 @@ class OriginalKubeletManager:
             self.lock,
             self.stack,
             self.observation,
+            self.original_s1,
+            self.original_s1_pin,
         )
 
     @property
@@ -304,6 +314,12 @@ class OriginalKubeletManager:
         check(not self.closed and self.pid == os.getpid())
         check(self.policy == self._policy() and canonical(self.value) == self.record)
         self.custody.current()
+        if self.original_s1 is not None:
+            from gpu_platform_agent.runtime_native_fd_custody import original_s1_pin
+
+            check(original_s1_pin(self.original_s1, inputs(self.value)[1]) == self.original_s1_pin)
+            if not self.attempted:
+                check(self.original_s1.host_read()["operations"] == {})
         check(self.kubelet.inspect() == identity(self.value["kubelet"]["identity"]))
         check(primary_pin(self.primary) == self.origin)
         if self.observation is not None:
@@ -475,7 +491,11 @@ class OriginalKubeletManager:
                 # Pin original child BEFORE metadata ACK permits Known SELF
                 # placement. Old-cgroup inspection after ACK races that move.
                 self.native_receiver = OriginalNativeCustodian(
-                    self.custody, self.publisher, inputs(self.value)[1], channel
+                    self.custody,
+                    self.publisher,
+                    inputs(self.value)[1],
+                    channel,
+                    **({} if self.original_s1 is None else {"original_s1": self.original_s1}),
                 )
                 held = self.receiver.accept(channel)
                 self.native_receiver.start()

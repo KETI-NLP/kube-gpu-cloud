@@ -311,10 +311,30 @@ class OriginalNativePublisher:
             self.retirement_acknowledged = True
 
 
+def original_s1_pin(journal, startup):
+    """Borrow the caller's ORIGINAL pre-effect RO S1, never adopt by filename.
+
+    Header/file custody only: concurrent original appends need not have the
+    same head. Neither this reader nor the check creates/initializes a store.
+    """
+    from gpu_platform_agent.runtime_gpu_host_runtime import _journal_inputs
+
+    check(type(journal) is S1InstallJournal and journal.read_only)
+    check(journal.origin_pid == os.getpid())
+    with closing(S1InstallJournal(**_journal_inputs(startup), read_only=True)) as view:
+        check(view.read_view_pin == journal.read_view_pin)
+        journal.host_read()
+        check(
+            journal.read_view_pin
+            == (digest(journal.read_view_args), digest(journal.header), journal._file_pin())
+        )
+        return journal.read_view_pin
+
+
 class OriginalNativeCustodian:
     """Parent of the known original child; original S1 constrains SELF and refs."""
 
-    def __init__(self, custody, publisher, startup, channel):
+    def __init__(self, custody, publisher, startup, channel, *, original_s1=None):
         check(type(custody) is _Custody and type(publisher) is KernelProcessHandle)
         custody.current()
         publisher.inspect()
@@ -328,7 +348,9 @@ class OriginalNativeCustodian:
         )
         self.held = self.record = None
         self.native_pin = self.cleanup_receipt = None
-        self.s1_pin = None
+        self.original_s1 = original_s1
+        self.initial_s1_pin = None if original_s1 is None else original_s1_pin(original_s1, startup)
+        self.s1_pin = self.initial_s1_pin
         self.attempted = self.retired = self.failed = self.closed = False
         self.channel = publication_channel(channel.fileno())
         self.policy = self._policy()
@@ -347,6 +369,8 @@ class OriginalNativeCustodian:
             self.lock,
             self.finished,
             self.thread,
+            self.original_s1,
+            self.initial_s1_pin,
         )
 
     def _owned(self):
@@ -459,6 +483,35 @@ class OriginalNativeCustodian:
         with self.lock:
             return self._recovery_original()
 
+    def cleanup_snapshot(self):
+        """Cleanup needs original S1/rights, not a missing allocation FD pair.
+
+        No pair -> only the pre-effect caller-held S1 is accepted. Existing
+        complete-pair recovery remains stricter and still owns Raw/end checks.
+        """
+        from gpu_platform_agent.runtime_kernel_end import pidfd_exit
+
+        check(self.pid == os.getpid())
+        with self.lock:
+            self._owned()
+            if self.held is not None or self.record is not None:
+                return self.recovery_original()[2]
+            check(self.native_pin is None and self.original_s1 is not None)
+            check(self.s1_pin == self.initial_s1_pin and self.initial_s1_pin is not None)
+            self.custody.current()
+            pidfd_exit(self.publisher)
+            startup = json.loads(self.startup)
+            check(original_s1_pin(self.original_s1, startup) == self.initial_s1_pin)
+            host = self.original_s1.host_read()
+            creator = host["operations"]["creator"]
+            check(from_record(creator["plan"]).controller == self.original)
+            response(creator["plan"], "creator", creator["response"])
+            self.custody.current()
+            pidfd_exit(self.publisher)
+            check(self.original_s1.host_read() == host)
+            self._owned()
+            return host
+
     def _recovery_original(self):
         """Original dead producer + same S1/FD/raw, never a replacement owner.
 
@@ -512,7 +565,11 @@ class OriginalNativeCustodian:
 
         check(self.pid == os.getpid())
         with self.lock:
-            _, _, host = self.recovery_original()
+            host = self.cleanup_snapshot()
+            if "gpu_references" not in host["operations"]:
+                # CPU-only is not an empty GPU inventory or physical absence.
+                check("sandbox_reference" in host["operations"])
+                return "NoOriginalGPUInventory"
             startup = json.loads(self.startup)
             with closing(
                 S1InstallJournal(**_journal_inputs(startup), existing_only=True)
@@ -520,11 +577,11 @@ class OriginalNativeCustodian:
                 check(journal.read_view_pin == self.s1_pin and journal.host_read() == host)
                 plan = host["operations"]["creator"]["plan"]
                 inventory = verify_inventory(journal, from_record(plan))
-                self.recovery_original()
+                check(self.cleanup_snapshot() == host)
                 result = journal.host_gpu_reference(
                     plan, expected_inventory_sha256=digest(inventory | {"closed": False})
                 )
-                _, _, after = self.recovery_original()
+                after = self.cleanup_snapshot()
                 expected = json.loads(canonical(host))
                 expected["operations"]["gpu_references"]["response"]["closed"] = True
                 if result == "AdmissionClosed":
@@ -552,7 +609,7 @@ class OriginalNativeCustodian:
         check(self.pid == os.getpid())
         with self.lock:
             self.seal_original_inventory()
-            _, _, host = self.recovery_original()
+            host = self.cleanup_snapshot()
             startup = json.loads(self.startup)
             policy = startup["execution"]["permission"]
             return inputs(
@@ -585,18 +642,35 @@ class OriginalNativeCustodian:
         check(type(owner) is OwnedHostRecovery)
         check(self.pid == os.getpid())
         with self.lock:
-            record, _, snapshot = self.recovery_original()
+            snapshot = self.cleanup_snapshot()
             check(owner.gpu.actor == owner.sandbox.actor == self.custody.actor)
             check(owner.gpu.journal.read_view_pin == self.s1_pin)
             check(owner.gpu.snapshot == snapshot and owner.sandbox.snapshot == snapshot)
             check(owner.gpu.plan.record() == snapshot["operations"]["creator"]["plan"])
-            target = record["reference"]["binding"]["target_sha256"]
-            check(owner.gpu.refs.get(target) == record["reference"])
+            inventory = snapshot["operations"]["gpu_references"]["response"]
+            check(
+                dict(owner.gpu.refs)
+                == {ref["binding"]["target_sha256"]: ref for ref in inventory["members"]}
+            )
             owner.current()
             owner._permissions()
             result = owner.cleanup()  # Original central/native/leases/CAS/journals only.
             owner._permissions()
             check(result["original_app_cleanup_recorded"] is True)
+            check(self.cleanup_snapshot() == snapshot)
+            if self.held is None:
+                check(
+                    self.record is self.native_pin is self.cleanup_receipt is None
+                    and not self.retired
+                )
+                owner._permissions()  # Last S1 IO cannot carry cached Owned rights.
+                return result | dict(
+                    retained_native_end=None,
+                    native_metadata_retired=False,
+                    original_native_pair_available=False,
+                    physical_release_verified=False,
+                    settlement_authorized=False,
+                )
             _, state, after = self.recovery_original()
             check(after == snapshot)
             if self.cleanup_receipt is not None:
@@ -628,6 +702,65 @@ class OriginalNativeCustodian:
             return result | dict(
                 retained_native_end=json.loads(canonical(end)),
                 native_metadata_retired=self.retired,
+                physical_release_verified=False,
+                settlement_authorized=False,
+            )
+
+    def cleanup_gpu_owned(self, graph):
+        """No original CPU reference: existing GPU-only app cleanup, not CPU end.
+
+        Never choose this if CPU custody is present or unknown/corrupt. This
+        creates no missing reference/pair/fact and never disposes native FDs.
+        """
+        from gpu_platform_agent.runtime_gpu_app_cleanup import cleanup_apps
+        from gpu_platform_agent.runtime_gpu_owned_graph import OwnedGPUHostGraph
+
+        check(type(graph) is OwnedGPUHostGraph and self.pid == os.getpid())
+        with self.lock:
+            snapshot = self.cleanup_snapshot()
+            check("sandbox_reference" not in snapshot["operations"])
+            check(graph.actor == self.custody.actor and graph.journal.read_view_pin == self.s1_pin)
+            check(
+                graph.snapshot == snapshot
+                and graph.plan.record() == snapshot["operations"]["creator"]["plan"]
+            )
+            graph.current()
+            graph._permissions("state")
+            result = cleanup_apps(graph)
+            graph._permissions("state")
+            check(result["original_app_cleanup_recorded"] is True)
+            check(self.cleanup_snapshot() == snapshot)
+            graph._permissions("state")
+            return result | dict(
+                cleanup_scope="OriginalGPUOnly",
+                original_cpu_reference_present=False,
+                retained_native_end=None,
+                native_metadata_retired=False,
+                physical_release_verified=False,
+                settlement_authorized=False,
+            )
+
+    def cleanup_sandbox_owned(self, sandbox):
+        """Original CPU-only reference; no fabricated GPU inventory/FD/fact."""
+        from gpu_platform_agent.runtime_host_owned import _sandbox_permissions, cleanup_sandbox
+        from gpu_platform_agent.runtime_sandbox_host_recovery import OwnedSandboxHost
+
+        check(type(sandbox) is OwnedSandboxHost and self.pid == os.getpid())
+        with self.lock:
+            snapshot = self.cleanup_snapshot()
+            check("gpu_references" not in snapshot["operations"])
+            check(sandbox.snapshot == snapshot and sandbox.actor == self.custody.actor)
+            check(sandbox.journal.read_view_pin == self.s1_pin)
+            check(sandbox.plan.record() == snapshot["operations"]["creator"]["plan"])
+            result = cleanup_sandbox(sandbox)
+            check(result["original_app_cleanup_recorded"] is True)
+            check(self.cleanup_snapshot() == snapshot)
+            _sandbox_permissions(sandbox)  # Recheck only, never dispatch cleanup twice.
+            return result | dict(
+                cleanup_scope="OriginalCPUOnly",
+                original_gpu_inventory_present=False,
+                retained_native_end=None,
+                native_metadata_retired=False,
                 physical_release_verified=False,
                 settlement_authorized=False,
             )

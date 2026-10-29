@@ -1,5 +1,7 @@
 # v0.468 — 원래 공동 Owned 복구의 공식 운영 명령
 
+후속 계약: [부분 생성 실패 정리](partial-original-owned-cleanup.md)·[633건 검증](../evidence/partial-original-owned-cleanup-2026-10-29.json). `--cleanup-owned`만 원래 S1에서 CPU만/closed GPU만/공동 scope를 유도한다. 새 선택 입력은 없고 손상된 기존 참조는 거절하며 현재 승인 actor·권한/lease·원래 journal·Unknown을 유지한다. inspect/check/CRI/serve의 완전 참조 요구는 그대로다. 아래는 당시 v0.468 이력이며 최신 [status](status.md)를 우선한다.
+
 기준 `d1e3affa925dbc89f7ea003ca35fdeb868f762c6`/schema062.
 기존 pilot 보존·독립 설치457·P1→동일 설치 P2→P3 기준을 유지한다.
 이번은 로컬 운영 진입점 구현이며 actual image/node455에 재배포하지 않았다.

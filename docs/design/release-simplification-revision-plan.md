@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 생성 조건과 원래 부모의 정리/복구 조건 분리
+## v0.829 후속 현재 — 부분 생성 실패를 기존 정리 조건으로 분리
+
+[계약](partial-original-owned-cleanup.md) · [검증](../evidence/partial-original-owned-cleanup-2026-10-29.json). 새 정리기 대신 기존 joint CPU loop를 공통화하고 원래 S1의 실제 참조에서 CPU만/closed GPU만/공동 정리를 유도한다. 공식 CLI의 명시 승인 현재 actor·권한/lease·서명 journal을 유지하며 새 flag·손상 참조 무시·빈 inventory·없는 pair/end/fact·source/회계기를 만들지 않는다. 원래 frame의 pre-effect RO reader는 ACK 전에 빌려 전달한다. 마지막 느린 S1 이후 권한 공백도 재현·보정했다.
+
+관련20전체파일633수집/실행/통과(신규45)·같은4425 SHA·새/tmp PG 종료·감사106참조·개발910/077cff58+script2 미공급이다. 예비/초기 실패는 가산0·actual GPU/전체 회귀/35DB접근0이다. 다음은 전체 frame/EOF에서 기존 독립 Owned·recorded creator/empty-parent stop·Raw 보존과 막힌 IO 내구 제어를 검증/보완하는 것이며 기존 metadata 정리기를 재구현하지 않는다. 적격 실제 backend·같은 실행 P1 비영 정산/다중노드→동일P2/P3/RC·최종 전수는 유지한다. 완료 중지/설치/관리 이동·선택 기능으로 종료 조건을 늘리지 않는다.
+
+## v0.829 후속 이력 — 생성 조건과 원래 부모의 정리/복구 조건 분리
 
 [계약](native-parent-owned-recovery.md) · [검증](../evidence/native-parent-owned-recovery-2026-10-29.json). 새 Ready/admission을 요구하지 않고 원래 producer의 positive pidfd exit와 기존 S1/FD/서명 자료로 같은 부모의 Owned 정리·원래 source Raw 복구를 연결했다. inventory는 기존 cutoff CAS로만 닫고 actual cleanup에는 기존 현재 권한/native/공동 lease를 유지한다. SQLite existing-only writer는 없는 store를 만들거나 초기화/DDL/migrate하지 않는다. end read 뒤 같은 native head/S1 재대조와 미발행 metadata 정리를 추가했으며 물리 반환·Credit 해제는 아니다.
 

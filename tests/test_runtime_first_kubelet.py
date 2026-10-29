@@ -111,6 +111,52 @@ def test_constructor_preserves_pending_inputs_and_retains_originals(driver):
     value.primary[1].inspect()
 
 
+def test_prepared_original_reader_is_forwarded_to_same_manager(driver, monkeypatch):
+    from gpu_platform_agent.nri_s1_install_journal import S1InstallJournal
+    from gpu_platform_agent.runtime_gpu_host_runtime import _journal_inputs
+
+    old, _, construct = driver
+    args = _journal_inputs(module.inputs(old.value)[1])
+    writer, reader = S1InstallJournal(**args), None
+    try:
+        reader = S1InstallJournal(**args, read_only=True)
+        owner = construct(original_s1=reader)
+        monkeypatch.setattr(module, "run", lambda *_a, **_k: 0)  # TEST route/native transport only.
+        owner.activate()
+        calls = []
+
+        class Handoff:
+            def __init__(self, *_):
+                pass
+
+            def bind(self, *_):
+                pass
+
+            def current(self):
+                pass
+
+            def close(self):
+                pass
+
+        class Manager:
+            def __init__(self, value, custody, **kwargs):
+                assert kwargs["original_s1"] is reader
+                assert kwargs["original_s1"].read_view_pin == owner.original_s1_pin
+                calls.append("original-reader")
+
+            def start(self):
+                return dict(TEST=True)
+
+        monkeypatch.setattr(module, "OriginalKubeletRouteHandoff", Handoff)
+        monkeypatch.setattr(module, "OriginalKubeletManager", Manager)
+        assert owner.start(owner.kubelet) == dict(TEST=True)
+        assert calls == ["original-reader"] and reader.host_read()["operations"] == {}
+    finally:
+        if reader is not None:
+            reader.close()
+        writer.close()
+
+
 @pytest.mark.parametrize(
     "method",
     ["restore", "restored_ready", "observe_activation", "stop_frontend", "observe_frontend"],

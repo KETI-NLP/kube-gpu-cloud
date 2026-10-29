@@ -30,6 +30,20 @@ def case(tmp_path):
     return value, parent, DirectoryPin.capture(str(parent))
 
 
+def test_actual_frame_passes_original_prepared_reader_not_a_serialized_pin():
+    tree = ast.parse(inspect.getsource(native._main))
+    calls = [
+        node
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "Driver"
+    ]
+    assert len(calls) == 1
+    values = [kw.value for kw in calls[0].keywords if kw.arg == "original_s1"]
+    assert len(values) == 1 and ast.unparse(values[0]) == "bootstrap_journal.reader"
+
+
 @pytest.mark.parametrize("flags", [None, (False, False), (True, False), (True, True)])
 def test_native_closure_keeps_prepared_S1_distinct_from_runtime_attempts(tmp_path, flags):
     # Execute the actual terminal emitter, not the privileged native frame.

@@ -277,18 +277,32 @@ def inputs(value):
     return value
 
 
-def _originals(journal, value):
+def _originals(journal, value, *, original_native=None, cleanup_only=False):
     before = journal.host_read()
     record = before["operations"].get("creator", {}).get("plan")
     check(record is not None)
     plan = from_record(record)
-    inventory = verify_inventory(journal, plan)
-    check(inventory["closed"] and inventory["members"])
-    cpu = verify_reference(journal, plan)
+    if original_native is not None:
+        from gpu_platform_agent.runtime_native_fd_custody import OriginalNativeCustodian
+
+        check(type(original_native) is OriginalNativeCustodian)
+        check(original_native.cleanup_snapshot() == before)
+    inventory = (
+        None
+        if cleanup_only and "gpu_references" not in before["operations"]
+        else verify_inventory(journal, plan)
+    )
+    check(inventory is None or (inventory["closed"] and inventory["members"]))
+    cpu = (
+        None
+        if cleanup_only and "sandbox_reference" not in before["operations"]
+        else verify_reference(journal, plan)
+    )
+    check(cpu is not None or inventory is not None)
     origins = []
     for ref, field in [
-        (cpu, "sandbox_permissions"),
-        *[(r, "gpu_permissions") for r in inventory["members"]],
+        *([] if cpu is None else [(cpu, "sandbox_permissions")]),
+        *[(r, "gpu_permissions") for r in ([] if inventory is None else inventory["members"])],
     ]:
         body = bootstrap.load(ref["directory"], ref["bootstrap_sha256"])[0]
         p = body[field]
@@ -435,15 +449,20 @@ def execute(command, path, *, original_native=None):
             custody.approve(actor)  # Before S1, native or credentials I/O.
         journal, _, _, _ = _configured(value["startup"], readonly=True)
         stack.callback(journal.close)
-        plan, inventory, cpu, snapshot = _originals(journal, value)
+        plan, inventory, cpu, snapshot = _originals(
+            journal,
+            value,
+            original_native=original_native,
+            cleanup_only=command == "--cleanup-owned",
+        )
         custody.current()
         summary = dict(
             profile=PROFILE,
             command=command,
             snapshot_sha256=digest(snapshot),
-            original_gpu_members=len(inventory["members"]),
-            sandbox_reference_sha256=digest(cpu),
-            inventory_sha256=digest(inventory),
+            original_gpu_members=0 if inventory is None else len(inventory["members"]),
+            sandbox_reference_sha256=None if cpu is None else digest(cpu),
+            inventory_sha256=None if inventory is None else digest(inventory),
             current_owned_verified=False,
             original_app_cleanup_recorded=False,
             execution_enabled=False,
@@ -456,7 +475,7 @@ def execute(command, path, *, original_native=None):
             return summary
         check(digest(snapshot) == value["expected_snapshot_sha256"])
         GPUHostRecoveryPlan(plan, actor)
-        link = _link_port(inventory)
+        link = None if inventory is None else _link_port(inventory)
         p = value["permissions"]
         token = custody.retain(p["token_file"], 16384).decode().strip()
         check(token and not any(c.isspace() for c in token))
@@ -478,12 +497,59 @@ def execute(command, path, *, original_native=None):
         recovery = dict(
             actor=actor,
             permission_remotes={
-                r["binding"]["target_sha256"]: remote for r in inventory["members"]
+                r["binding"]["target_sha256"]: remote
+                for r in ([] if inventory is None else inventory["members"])
             },
             sandbox_permission_remote=remote,
             clock=custody.clock,
             link_pin_port=link,
         )
+        if inventory is None:
+            from gpu_platform_agent.runtime_host_owned import _sandbox_permissions, cleanup_sandbox
+            from gpu_platform_agent.runtime_sandbox_host_recovery import restore_owned_sandbox
+
+            check(command == "--cleanup-owned")
+            with restore_owned_sandbox(
+                journal, plan, actor, permission_remote=remote, clock=custody.clock
+            ) as sandbox:
+                custody.current()
+                result = (
+                    cleanup_sandbox(sandbox)
+                    if original_native is None
+                    else original_native.cleanup_sandbox_owned(sandbox)
+                )
+                summary["current_owned_verified"] = True
+                summary["original_app_cleanup_recorded"] = result["original_app_cleanup_recorded"]
+                summary["cleanup"] = result
+                summary["cleanup_scope"] = "OriginalCPUOnly"
+                custody.current()
+                check(journal.host_read() == snapshot)
+                _sandbox_permissions(sandbox)
+            return summary
+        if cpu is None:
+            from gpu_platform_agent.runtime_gpu_app_cleanup import cleanup_apps
+            from gpu_platform_agent.runtime_gpu_owned_graph import restore_owned_graph
+
+            check(command == "--cleanup-owned")
+            with restore_owned_graph(
+                journal,
+                plan,
+                **{k: v for k, v in recovery.items() if k != "sandbox_permission_remote"},
+            ) as graph:
+                custody.current()
+                result = (
+                    cleanup_apps(graph)
+                    if original_native is None
+                    else original_native.cleanup_gpu_owned(graph)
+                )
+                summary["current_owned_verified"] = True
+                summary["original_app_cleanup_recorded"] = result["original_app_cleanup_recorded"]
+                summary["cleanup"] = result
+                summary["cleanup_scope"] = "OriginalGPUOnly"
+                custody.current()
+                check(journal.host_read() == snapshot)
+                graph._permissions("state")
+            return summary
         if command == "--serve-owned-kubelet":
             return _serve_owned_frontend(stack, custody, journal, plan, recovery, value, summary)
         if command == "--serve-owned-native-cri":

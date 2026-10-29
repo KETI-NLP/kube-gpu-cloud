@@ -190,6 +190,7 @@ def test_original_Owned_declaration_is_derived_from_validated_startup_not_caller
         snapshot,
     )  # Origin proof TEST, full wire decoder real.
     parent.seal_original_inventory = lambda: "TEST metadata cutoff port"
+    parent.cleanup_snapshot = lambda: snapshot  # Same origin-proof TEST port as above.
     value = parent.owned_declaration()
     assert value["startup"] == startup and value["expected_snapshot_sha256"] == publication.digest(
         snapshot
@@ -198,6 +199,87 @@ def test_original_Owned_declaration_is_derived_from_validated_startup_not_caller
     assert policy["origin"] == startup["execution"]["permission"]["server"].rstrip("/")
     assert policy["token_file"] == startup["execution"]["permission"]["token_file"]
     assert policy["kind"] == "allocation"
+
+
+@pytest.fixture
+def pinned_manager(managed):
+    from gpu_platform_agent.nri_s1_install_journal import S1InstallJournal
+    from gpu_platform_agent.runtime_gpu_host_runtime import _journal_inputs
+
+    old = managed["manager"]
+    args = _journal_inputs(command.inputs(old.value)[1])
+    writer = S1InstallJournal(**args)  # Own fresh TEST S1, equivalent to prepared FIRST metadata.
+    reader = S1InstallJournal(**args, read_only=True)
+    manager = module.OriginalKubeletManager(
+        old.value,
+        managed["guard"],
+        kubelet=managed["kubelet"],
+        primary=managed["primary"],
+        publication_path=old.publication_path,
+        child_inputs_file=old.child_inputs_file,
+        original_s1=reader,
+    )
+    try:
+        yield manager, reader, writer
+    finally:
+        if manager.child is not None and not manager.closed and not manager.observe():
+            signal.pidfd_send_signal(manager.raw_pidfd, signal.SIGTERM)  # Own disposable TEST only.
+            manager.child.wait(10)
+        manager.close()
+        reader.close()
+        writer.close()
+
+
+def test_original_S1_is_borrowed_before_ACK_and_survives_child_exit(pinned_manager, monkeypatch):
+    manager, reader, _ = pinned_manager
+    pin, before = reader.read_view_pin, reader.host_read()
+    accept = publication.OriginalFrontendCustodian.accept
+
+    def checked(receiver, channel):
+        assert manager.native_receiver.original_s1 is reader
+        assert manager.native_receiver.initial_s1_pin == manager.native_receiver.s1_pin == pin
+        assert reader.host_read() == before
+        return accept(receiver, channel)
+
+    monkeypatch.setattr(publication.OriginalFrontendCustodian, "accept", checked)
+    manager.start()
+    assert manager.observe(milliseconds=5000) and manager.child.returncode == 1
+    # Actual unprivileged producer never created native units or a member.
+    assert reader.host_read() == before
+    with pytest.raises(KeyError):
+        manager.native_receiver.cleanup_snapshot()  # Missing Known creator is not fabricated.
+    manager.close()
+    assert reader.host_read() == before  # Borrowed S1 remains alive in the original frame.
+
+
+@pytest.mark.parametrize("fault", ["same-bytes-replacement", "closed", "history-before-start"])
+def test_prepared_original_S1_drift_denies_before_child_spawn(pinned_manager, monkeypatch, fault):
+    manager, reader, writer = pinned_manager
+    if fault == "same-bytes-replacement":
+        path = reader.directory / "s1-install.sqlite"
+        copy = path.with_suffix(".TEST-copy")
+        copy.write_bytes(path.read_bytes())
+        copy.chmod(0o600)
+        os.replace(copy, path)  # Only disposable fixture bytes; never production DB.
+    elif fault == "closed":
+        reader.close()
+    else:
+        from test_nri_s1_install_journal import response
+        from test_runtime_gpu_host_bootstrap import plan
+
+        # This fixture is legacy observer-backed S1, unlike the production
+        # node bootstrap. Its existing K8s metadata prerequisites remain strict.
+        for row in writer.items:
+            writer.begin_create(row)
+            writer.record_response(row, response(row))
+        writer.begin_host_install(plan(writer).record(), "parent")  # TEST metadata only.
+    monkeypatch.setattr(module.subprocess, "Popen", lambda *_a, **_k: pytest.fail("new child"))
+    import sqlite3
+
+    with pytest.raises((ValueError, sqlite3.ProgrammingError)):
+        manager.start()
+    assert manager.child is None and not manager.attempted
+    assert not Path(manager.publication_path).exists()
 
 
 def test_pending_member_resolves_once_then_32_starts_use_same_original_child(pending_parent):

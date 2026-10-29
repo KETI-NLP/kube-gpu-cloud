@@ -1005,6 +1005,7 @@ def _main(v, stage_fd, stage_pin):
                             child_inputs_file=str(
                                 prefix / "state" / ("c-" + UUID(v["attempt_id"]).hex[:16] + ".json")
                             ),
+                            original_s1=bootstrap_journal.reader,
                         )
                         answer(op, actual_member_current_resolved=True, host_effect_attempted=False)
                     elif op == "activate":

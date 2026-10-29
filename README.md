@@ -2,6 +2,12 @@
 
 ## 현재 상태
 
+[최신 개발·미완료 조건](docs/design/status.md) · [부분 생성 실패 정리 계약](docs/design/partial-original-owned-cleanup.md) · [검증](docs/evidence/partial-original-owned-cleanup-2026-10-29.json).
+
+개발 v0.829 후속/schema064에서 누락 native pair·CPU만/closed GPU만/공동 참조의 앱 정리를 기존 Owned와 공식 CLI에 연결했다. 관련20전체파일633수집/실행/통과(신규45)·같은4425 SHA·새/tmp PG 종료이며 전체 프로젝트 회귀/실제 GPU 시험은0이다. 개발 payload910/077cff58·agent4/script2 변경은 미공급이고 실제 ARM b0b5/중앙317은 이전 수용 이력이다. 물리 반환/fence·Unknown/Credit 해제 권위를 만들지 않았다.
+
+다음은 전체 frame 소실/EOF의 기존 독립 Owned·recorded creator/empty-parent stop·Raw 보존과 막힌 IO 내구 제어 검증이다. 적격 실제 allocation/end/fence·같은 실행 P1 비영GPU/LWS/지원 다중노드 정산→동일P2/P3/고정RC·최종 전수가 남으며 **첫 배포판 미완료**다. 완료 중지/같은 설치·Rancher 이동을 반복하지 않는다. 아래는 과거 실제 중앙 전환 및 공급 이력이다.
+
 [최신 실제 전환·보존·다음 개발/시험](docs/design/mapping-ancestry-central-runtime-rollout.md) · [검증](docs/evidence/mapping-ancestry-central-runtime-rollout-2026-10-24.json).
 
 공식 dry-run5 뒤 Secret1+중앙4개 CAS5를 적용했고 새Pod4개·실행7/init7컨테이너의 정확image3912a4e0/Ready/restart0을 수용했다. API pinned TLS health2·자기역할/ACL/PID1 4개·설치15모듈 SHA/계보·DB149객체/원장/Credit/Unknown 전후fingerprint 동일·비release/reader/옛parent 보존이다. 같은4198 SHA의 **5전체파일324수집/324실행/324통과**·972phase·원래exit0/JUnit83.822초·새/tmpPG1 정리/잔여0이며 전체전수/이전결과합산0이다. 초기Ready대기/CAS0·보존보조잠금/로그충돌은 보존했고 최종직렬검사 통과·추가CAS0이다. 새BPF/source-S1/실제GPU정산 수용0이다.

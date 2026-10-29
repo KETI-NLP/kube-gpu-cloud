@@ -129,6 +129,7 @@ def test_original_parent_cleanup_reuses_existing_joint_Owned_without_new_input_f
     Path(d["path"]).unlink()  # Own TEST declaration only; original metadata remains.
     parent = object.__new__(OriginalNativeCustodian)
     parent.owned_declaration = lambda: d["value"]  # Privileged parent/S1 origin TEST port.
+    parent.cleanup_snapshot = lambda: d["s"]["s"]["s1"].host_read()
     calls = []
 
     def cleanup(owner):
@@ -176,7 +177,7 @@ def test_parent_inventory_cutoff_checks_actual_original_signed_members(retained,
     parent.s1_pin = journal.read_view_pin
     # Original dead producer/retained native FD are TEST here; complete signed
     # member/bootstrap/key/native pins, SQLite and closure CAS remain actual.
-    parent.recovery_original = lambda: ({}, {}, journal.host_read())
+    parent.cleanup_snapshot = lambda: journal.host_read()
     raw = Path(s["directory"]) / "runtime-bootstrap.json"
     if corrupt:
         raw.write_bytes(raw.read_bytes() + b" ")  # Own signed fixture only.
@@ -187,6 +188,136 @@ def test_parent_inventory_cutoff_checks_actual_original_signed_members(retained,
         assert parent.seal_original_inventory() == "AdmissionClosed"
         assert parent.seal_original_inventory() == "AlreadyRecorded"
         assert journal.host_read()["operations"]["gpu_references"]["response"]["closed"]
+
+
+@pytest.mark.parametrize("allowed", [True, False])
+def test_missing_pair_still_uses_actual_joint_Owned_cleanup_and_no_end_claim(declared, allowed):
+    import os
+    import threading
+    from types import SimpleNamespace
+
+    from gpu_platform_agent.runtime_native_fd_custody import OriginalNativeCustodian
+
+    d = declared
+    parent = object.__new__(OriginalNativeCustodian)
+    parent.pid, parent.lock = os.getpid(), threading.RLock()
+    parent.custody = SimpleNamespace(actor=command.identity(d["value"]["actor"]))
+    parent.s1_pin = d["s"]["s"]["s1"].read_view_pin
+    parent.held = parent.record = parent.native_pin = parent.cleanup_receipt = None
+    parent.retired = False
+    # Original producer exit/pre-effect custody is TEST here; actual complete
+    # signed CPU/GPU graph/rights/leases/journals and cleanup method remain real.
+    parent.owned_declaration = lambda: d["value"]
+    parent.cleanup_snapshot = lambda: d["s"]["s"]["s1"].host_read()
+    d["port"]["permission"] = allowed
+    Path(d["path"]).unlink()  # No replacement Owned input file.
+    if allowed:
+        answer = command.execute("--cleanup-owned", None, original_native=parent)
+        assert answer["original_app_cleanup_recorded"]
+        assert answer["cleanup"]["original_native_pair_available"] is False
+        assert answer["cleanup"]["retained_native_end"] is None
+        assert not answer["cleanup"]["native_metadata_retired"]
+        assert command.execute("--cleanup-owned", None, original_native=parent)[
+            "original_app_cleanup_recorded"
+        ]
+    else:
+        with pytest.raises(ValueError):
+            command.execute("--cleanup-owned", None, original_native=parent)
+    assert parent.held is None and parent.cleanup_receipt is None and not parent.retired
+    assert d["port"]["calls"] and all(q["phase"] == "Owned" for q in d["port"]["calls"])
+
+
+@pytest.mark.parametrize("allowed", [True, False])
+@pytest.mark.parametrize("parent_retained", [True, False])
+def test_no_CPU_reference_uses_original_GPU_cleanup_not_missing_CPU_adoption(
+    retained, tmp_path, monkeypatch, allowed, parent_retained
+):
+    import os
+    import threading
+    from types import SimpleNamespace
+
+    from gpu_platform_agent.runtime_native_fd_custody import OriginalNativeCustodian
+
+    s = retained
+    original.gpu.close_inventory(s, [original.gpu.original_reference(s["directory"], s["receipt"])])
+    d = declared.__wrapped__(s, tmp_path, monkeypatch)
+    monkeypatch.setattr(command, "KernelProcessHandle", original.gpu.o.owned.KernelProcessHandle)
+    monkeypatch.setattr(
+        command, "restore_owned_host", lambda *_a, **_k: pytest.fail("missing CPU adopted")
+    )
+    parent = object.__new__(OriginalNativeCustodian)
+    parent.pid, parent.lock = os.getpid(), threading.RLock()
+    parent.custody = SimpleNamespace(actor=command.identity(d["value"]["actor"]))
+    parent.s1_pin = s["s"]["s1"].read_view_pin
+    parent.held = parent.record = parent.cleanup_receipt = None
+    parent.retired = False
+    parent.owned_declaration = lambda: d["value"]  # Privileged origin/exit TEST port.
+    parent.cleanup_snapshot = lambda: s["s"]["s1"].host_read()
+    d["port"]["permission"] = allowed
+    before = s["s"]["s1"].host_read()
+    assert "sandbox_reference" not in before["operations"]
+
+    def execute():
+        return (
+            command.execute("--cleanup-owned", None, original_native=parent)
+            if parent_retained
+            else command.execute("--cleanup-owned", d["path"])
+        )
+
+    if allowed:
+        answer = execute()
+        assert answer["current_owned_verified"] and answer["original_app_cleanup_recorded"]
+        assert answer["sandbox_reference_sha256"] is None
+        assert answer["cleanup_scope"] == "OriginalGPUOnly"
+        assert not answer["physical_release_verified"] and not answer["settlement_authorized"]
+        if parent_retained:
+            assert answer["cleanup"]["cleanup_scope"] == "OriginalGPUOnly"
+            assert not answer["cleanup"]["native_metadata_retired"]
+        assert execute()["original_app_cleanup_recorded"]
+    else:
+        with pytest.raises(ValueError):
+            execute()
+    assert s["s"]["s1"].host_read() == before
+    assert all(
+        q["profile"] == runtime_permissions.PROFILE and q["phase"] == "Owned"
+        for q in d["port"]["calls"]
+    )
+
+
+def test_no_CPU_fallback_is_not_a_new_private_CLI_input_option(retained, tmp_path, monkeypatch):
+    s = retained
+    original.gpu.close_inventory(s, [original.gpu.original_reference(s["directory"], s["receipt"])])
+    d = declared.__wrapped__(s, tmp_path, monkeypatch)
+    d["value"]["cleanup_scope"] = "OriginalGPUOnly"
+    d["write"]()
+    with pytest.raises(ValueError):
+        command.execute("--cleanup-owned", d["path"])
+    assert not d["port"]["calls"]  # No caller-selected omission flag.
+
+
+@pytest.mark.parametrize("field", ["CPU", "GPU"])
+@pytest.mark.parametrize("parent_retained", [True, False])
+def test_present_but_invalid_reference_is_not_treated_as_absent(
+    declared, monkeypatch, field, parent_retained
+):
+    from gpu_platform_agent.runtime_native_fd_custody import OriginalNativeCustodian
+
+    d = declared
+    parent = object.__new__(OriginalNativeCustodian)
+    parent.owned_declaration = lambda: d["value"]
+    parent.cleanup_snapshot = lambda: d["s"]["s"]["s1"].host_read()
+    parent.cleanup_gpu_owned = lambda *_: pytest.fail("invalid CPU downgraded to GPU-only")
+    monkeypatch.setattr(
+        command,
+        "verify_reference" if field == "CPU" else "verify_inventory",
+        lambda *_: (_ for _ in ()).throw(ValueError("TEST original CPU corrupt")),
+    )
+    with pytest.raises(ValueError):
+        if parent_retained:
+            command.execute("--cleanup-owned", None, original_native=parent)
+        else:
+            command.execute("--cleanup-owned", d["path"])
+    assert not d["port"]["calls"]
 
 
 def test_official_owned_inspection_no_actor_token_native_or_mutation(declared, capfd, monkeypatch):

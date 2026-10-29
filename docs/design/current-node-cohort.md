@@ -1,6 +1,12 @@
 # P1-O3/R2-A — 실제 기동 대상의 전체 소스 cohort 정합
 
-## 최신 개발910/9cc074f6 — 원래 부모 Owned/Raw 복구 연결 / 실제 cohort 미전환
+## 최신 개발910/077cff58 — 부분 실패 Owned 정리 / 실제 cohort 미전환
+
+[계약](partial-original-owned-cleanup.md) · [검증](../evidence/partial-original-owned-cleanup-2026-10-29.json). agent4모듈·별도 FirstKubelet/frame2개를 변경했다. pre-effect 원래 RO S1의 ACK 전 전달과 누락 pair·CPU만/closed GPU만의 기존 Owned/공식 CLI 정리, 마지막 S1 이후 권한 재검사를 포함한다. 관련20전체파일633수집/실행/통과(신규45)·같은4425 SHA·새/tmp PG 종료·감사106참조·개발910/077cff58 미공급이다.
+
+실제 ARM b0b5/중앙317은 이전 이력·이번 실제 cluster/host/GPU/서비스/DB/source/Unknown/Credit 재조회·변경/35DB접근0이다. SQL64/lock/원본11/동결45 유지다. 다음은 전체 frame 소실/EOF에서 기존 독립 Owned·creator/empty-parent stop·Raw 보존과 막힌 IO 내구 복구 검증이다. 기존 metadata 정리기를 재구현하지 않는다. 적격 실제 backend·같은 실행 P1 비영 정산/지원 다중노드→동일P2/P3/RC·최종 전수는 남으며 완료 중지/설치/관리 이동을 반복하지 않는다.
+
+## 이전 개발910/9cc074f6 — 원래 부모 Owned/Raw 복구 연결 / 실제 cohort 미전환
 
 [계약](native-parent-owned-recovery.md) · [검증](../evidence/native-parent-owned-recovery-2026-10-29.json). agent6모듈과 별도 FirstKubelet/frame/installer port3개를 변경했다. 원래 producer pidfd exit·원래 S1 cutoff CAS·현재 Owned 정리·보존 native FD end/head 재대조·기존 원문/relay 복구를 연결했고 관련15전체파일516수집/실행/통과(신규64)·같은4421 SHA·새/tmp PG 종료·감사97참조다. 개발 payload910/9cc074f6은 미공급이다.
 

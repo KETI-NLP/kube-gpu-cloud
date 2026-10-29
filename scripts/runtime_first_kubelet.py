@@ -124,6 +124,7 @@ class OriginalFirstKubelet:
         activation_file,
         publication_path,
         child_inputs_file,
+        original_s1=None,
     ):
         check(type(custody) is _Custody and type(kubelet) is KernelProcessHandle)
         value = json.loads(canonical(value))
@@ -165,6 +166,13 @@ class OriginalFirstKubelet:
         self.restoration_checked = False
         self.manager = self.fresh = None
         self.closed = False
+        self.original_s1 = original_s1
+        self.original_s1_pin = None
+        if original_s1 is not None:
+            from gpu_platform_agent.runtime_native_fd_custody import original_s1_pin
+
+            self.original_s1_pin = original_s1_pin(original_s1, startup)
+            check(original_s1.host_read()["operations"] == {})
         self.policy = self._policy()
 
     def _policy(self):
@@ -184,6 +192,8 @@ class OriginalFirstKubelet:
             self.tid,
             self.old_fd,
             self.old_pin,
+            self.original_s1,
+            self.original_s1_pin,
         )
 
     def _owner(self):
@@ -254,6 +264,7 @@ class OriginalFirstKubelet:
             publication_path=self.publication_path,
             child_inputs_file=self.child_inputs_file,
             route_directory=self.route_directory,
+            **({} if self.original_s1 is None else {"original_s1": self.original_s1}),
         )
         return self.manager.start()  # FD metadata copies, NOT native Ready/GPU authority.
 

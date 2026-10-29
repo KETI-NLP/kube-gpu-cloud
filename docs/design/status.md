@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — 원래 부모의 Owned 정리·원문 복구 연결 / 관련516 통과
+# v0.829 후속 현재 — 부분 생성 실패의 기존 Owned 정리·공식 CLI / 관련633 통과
+
+[계약·원인·한계](partial-original-owned-cleanup.md) · [검증](../evidence/partial-original-owned-cleanup-2026-10-29.json). 공식 frame의 원래 pre-effect RO S1을 ACK 전에 빌려 보존하고, native pair가 없거나 CPU/GPU 참조 중 하나만 생성된 실패도 기존 Owned로 정리한다. 공식 `--cleanup-owned`는 원래 S1의 CPU만/closed GPU만/공동 참조에서 scope를 유도하며 현재 명시 승인 actor·권한·lease·서명 journal을 재사용한다. 존재하는 손상 참조/임의 scope flag는 거절한다. 공동 GPU 먼저→CPU 순서·Unknown은 유지하고 CPU 정리 loop만 공통화했다. 마지막 S1 읽기 뒤 fresh 권한을 재검사하며 없는 pair/end/Close/fact·빈 inventory·새 source/회계기는 만들지 않는다.
+
+같은4425 SHA의 관련20전체파일 **633수집/633실행/633통과(신규45)**·102+77+454 중복0·실패/오류/skip0·경고13·JUnit 합2070.915초(병렬 wall time 아님)·각 새/tmp PG 종료/pidfile0·감사106참조다. 초기 철회 재현/TEST 연결/CPU fixture·GPU 최종 state 인자 누락2실패와 예비 결과는 가산0이다. 실제 로컬 CPU/서명/PG/API와 Root/native/GPU/end TEST 양성을 구분하며 전체 프로젝트 회귀·실제 GPU0이다. SQL64/lock/원본11/동결45·정적 검증을 유지했다.
+
+개발910/**077cff58**·agent4/script2 변경·미공급이다. 실제 ARM b0b5/중앙317은 이전 이력·이번 실제 cluster/host/GPU/서비스/DB/source/Unknown/Credit 재조회·변경/35DB접근0이다. 과거 완료 TEST 빌드 ELF2개만 보존 볼륨으로 해시 유지 이동·socket/서명/SQLite/현재 fixture 유지·자료 삭제0이다. **다음 개발·시험:** 전체 frame 소실/EOF에서 기존 독립 Owned·recorded creator/empty-parent stop 및 원래 Raw 보존을 검증하고 막힌 IO의 독립 내구 제어 공백을 보완한다. 참조 전 metadata 정리는 기존 CLI와 대조하며 새 정리기를 만들지 않는다. 적격 실제 allocation/end/fence→같은 실행 P1 비영GPU/LWS/지원 다중노드 정산→동일P2/P3/고정RC·최종 전수가 남으며 첫 배포판 미완료다. 완료 Ollama 중지/같은 설치·Rancher 이동은 반복하지 않는다.
+
+# v0.829 후속 이력 — 원래 부모의 Owned 정리·원문 복구 연결 / 관련516 통과
 
 [계약·원인·한계](native-parent-owned-recovery.md) · [검증](../evidence/native-parent-owned-recovery-2026-10-29.json). 보존한 원래 FD를 기존 joint Owned 정리와 allocation/release Raw 복구에 연결했다. 원래 producer의 positive pidfd exit·S1/member/bootstrap/native pin을 재검사하고, 기존 S1 inventory cutoff CAS를 기존 store 전용 writer로 수행한다. 새 journal 초기화/DDL·owner/source 신원·권위·회계기/SQL은 없다. 실제 정리는 현재 중앙/native 권한·기존 lease와 journal을 그대로 사용한다. 정리 뒤 원래 end와 동일 native head/S1을 대조하며 미발행 사본만 닫고 할당/불확실 사본은 유지한다. 같은 설치자 pipe의 명시적 정리·원문 복구도 연결했다.
 

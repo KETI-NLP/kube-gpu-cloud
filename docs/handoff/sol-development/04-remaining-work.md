@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 원래 부모의 기존 Owned/Raw 연결 완료 / 독립 복구·실제 P1 잔여
+## v0.829 후속 현재 — 부분 참조 정리의 공식 CLI 연결 / 관련633 통과
+
+[계약·경계](../../design/partial-original-owned-cleanup.md) · [검증](../../evidence/partial-original-owned-cleanup-2026-10-29.json). 원래 pre-effect RO S1을 frame→FirstKubelet→manager에 ACK 전 보존하고, 누락 native pair·CPU만/closed GPU만 있는 실패 정리를 기존 Owned에 연결했다. 공식 CLI는 S1에서 scope를 유도하며 새 선택 flag·손상 참조 fallback·빈 inventory·새 owner/source/회계기 없이 현재 권한/lease·원래 journal·Unknown과 GPU 먼저→CPU 순서를 유지한다. 마지막 S1 이후 권한도 재검사한다.
+
+같은4425 SHA·관련20전체파일633수집/실행/통과(신규45)·102+77+454 중복0·실패/오류/skip0·새/tmp PG 종료·감사106참조다. 예비 실패/오류·GPU 최종 state 인자 누락 보정은 가산0·전체 회귀/실제 GPU/35DB접근0이다. 개발910/077cff58·agent4/script2 미공급·실제 ARM b0b5/중앙317은 이전 이력이다. 보존자료 유지·완료 TEST ELF2개만 보존 볼륨 이동·원문/SQLite/실행 fixture 불변이다.
+
+**다음 필수:** 전체 frame 소실/EOF의 기존 독립 Owned·recorded creator/empty-parent stop 및 Raw 보존·막힌 IO 독립 내구 제어를 검증/보완한다. 참조 전 metadata 정리의 기존 CLI를 재구현하지 않는다. open inventory/전체 host 장애 수용은 아직 아니며 적격 실제 allocation/end/fence→같은 실행 P1 source/S1/Raw/archive/headACK/current·비영GPU/LWS/지원 다중노드 정산→동일P2/P3/고정RC·최종 전수가 남는다. 완료 중지/설치/관리 이동 반복·Unknown 강제 해제 없이 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 원래 부모의 기존 Owned/Raw 연결 완료 / 독립 복구·실제 P1 잔여
 
 [계약·경계](../../design/native-parent-owned-recovery.md) · [검증](../../evidence/native-parent-owned-recovery-2026-10-29.json). 원래 pidfd exit와 보존 FD/S1/member/prefix를 기존 Owned 정리·원래 source의 committed Raw 복구 및 설치자 pipe에 연결했다. 기존 inventory cutoff CAS·existing-only S1 writer·현재 중앙/native 심사·공동 lease/멱등 journal을 사용하며 새 authority/source/회계기/SQL은 없다. head 변경 재현1실패를 보정해 정리 후 같은 head/S1 확인을 추가했다. 미발행 metadata 사본만 정리하며 할당/불확실·Unknown은 유지한다.
 

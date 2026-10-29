@@ -1,5 +1,7 @@
 # 원래 부모의 native FD를 기존 Owned 정리·원문 복구에 연결
 
+후속: [부분 생성 실패의 공식 Owned 정리](partial-original-owned-cleanup.md)와 [633건 검증](../evidence/partial-original-owned-cleanup-2026-10-29.json)이 누락 pair/CPU 또는 GPU 참조의 앱 정리 조건을 확장했다. 아래516과 완전 참조/같은 부모 한계는 당시 이력이며, Raw의 원래 pair·committed Close/fact 요구는 그대로다. 현재 상태는 [status](status.md)를 우선한다.
+
 기준 `9c24d5a8` / v0.829 후속 / schema064. [검증](../evidence/native-parent-owned-recovery-2026-10-29.json). [직전 FD 보존](native-parent-fd-publication.md)을 같은 살아 있는 원래 부모의 정리·복구에 연결했다. 새 owner/source/회계기·물리 권위가 아니며 부모/호스트 전체 소실을 해결했다고 주장하지 않는다.
 
 ## 원인과 이번 범위

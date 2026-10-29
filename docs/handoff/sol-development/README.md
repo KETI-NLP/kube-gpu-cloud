@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 원래 부모 Owned/Raw 복구 연결 / 관련516 통과
+## v0.829 후속 현재 — 부분 생성 실패의 공식 Owned 정리 / 관련633 통과
+
+[최신 상태](../../design/status.md) · [계약](../../design/partial-original-owned-cleanup.md) · [검증](../../evidence/partial-original-owned-cleanup-2026-10-29.json). 원래 pre-effect RO S1을 ACK 전 보존하고 누락 pair·CPU만/closed GPU만/공동 참조의 앱 정리를 기존 Owned/공식 CLI에 연결했다. 현재 명시 승인 actor·중앙/native 권한·기존 lease/journal·Unknown을 유지하며 scope flag/손상 참조 fallback·없는 원문/권위/새 회계기는 없다.
+
+관련20전체파일633수집/실행/통과(신규45)·같은4425 SHA·102+77+454 중복0·새/tmp PG 종료·감사106참조·SQL64/lock/원본11/동결45 유지다. 예비 실패/보정은 합산0·전체 회귀/실제 GPU/35DB접근0이다. 개발910/077cff58·agent4/script2 미공급·실제 ARM b0b5/중앙317은 이전 이력이다. 다음은 전체 frame 소실/EOF에서 기존 독립 Owned·recorded creator/empty-parent stop·Raw 보존과 막힌 IO 내구 복구 검증이며 새 metadata 정리기를 만들지 않는다. 적격 실제 backend·같은 실행 P1 비영GPU/LWS/다중노드→동일P2/P3/RC·최종 전수는 남으며 첫 배포판 미완료다. 완료 중지/같은 설치·Rancher 이동은 반복하지 않는다.
+
+## v0.829 후속 이력 — 원래 부모 Owned/Raw 복구 연결 / 관련516 통과
 
 [최신 상태](../../design/status.md) · [계약·원인·한계](../../design/native-parent-owned-recovery.md) · [검증](../../evidence/native-parent-owned-recovery-2026-10-29.json). 보존 FD를 기존 Owned 정리·원래 source의 committed Raw 복구와 설치자 pipe에 연결했다. 원래 producer pidfd exit·기존 S1 cutoff CAS·현재 권한/lease·end 후 동일 head/S1 재대조가 필수이며 미발행 metadata만 닫고 불확실 이력은 유지한다. 새 owner/source/권위/회계기/SQL은 없다.
 

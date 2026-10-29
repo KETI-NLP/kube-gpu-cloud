@@ -1,6 +1,12 @@
 # 관측 제어 offline 설치 입력과 최신 개발910의 공급 경계
 
-## 최신 개발910/9cc074f6 — 원래 부모의 Owned/Raw 복구 / 미공급
+## 최신 개발910/077cff58 — 부분 생성 실패 Owned 정리 / 미공급
+
+[계약](partial-original-owned-cleanup.md) · [검증](../evidence/partial-original-owned-cleanup-2026-10-29.json). agent4모듈과 별도 FirstKubelet/frame2개를 변경했다. package payload는 **910파일 / 077cff585c26123995cce1515dfc812e3ccc603edd96afe9e268985d16b01af9**다. 원래 pre-effect RO S1 전달·누락 pair/부분 참조의 기존 Owned 정리·공식 CLI·최종 fresh 권한 검사를 포함한다. 관련20전체파일633수집/실행/통과(신규45)·같은4425 SHA·새/tmp PG 종료·감사106참조·전체 회귀0이다.
+
+새 wheel/양 V6/host·중앙 공급0이며 이전 미공급 보정과 package/script cohort를 다음 필요한 후보에서 함께 고정한다. 실제 ARM b0b5/중앙317은 이전 수용·이번 actual 재조회/변경/35DB접근0이다. 전체 frame/EOF·막힌 IO의 독립 내구 복구와 적격 실제 backend·같은 실행 P1→동일P2/P3/고정RC·최종 전수가 남는다. 기존 metadata 정리 CLI를 재구현하거나 매 helper 변경의 포장/같은 설치·중지/관리 이동을 반복하지 않는다.
+
+## 이전 개발910/9cc074f6 — 원래 부모의 Owned/Raw 복구 / 미공급
 
 [계약](native-parent-owned-recovery.md) · [검증](../evidence/native-parent-owned-recovery-2026-10-29.json). agent6모듈의 원래 부모 복구·existing-only S1 writer·기존 Owned/Raw 접속과 별도 FirstKubelet/frame/installer port3개를 변경했다. package payload는 **910파일 / 9cc074f6eace37b6df106417702003c866650b2eee5645c14557808db33cff60**다. 관련15전체파일516수집/실행/통과(신규64)·같은4421 SHA·새/tmp PG 종료·감사97참조·전체 회귀0이다. 예비/변경 전 중단·TEST 재현은 가산하지 않는다.
 

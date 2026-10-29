@@ -41,6 +41,67 @@ def _member(target):
     )
 
 
+def _sandbox_permissions(sandbox, operation="state"):
+    check(type(sandbox) is OwnedSandboxHost)
+    sandbox.current()
+    h = sandbox.runtime.handler
+    with h.authority.lease(h.native.target, operation) as lease:
+        h._binding()
+        validate_current(lease.current(), h.native.target, launch=False, now=aware(h.clock()))
+    sandbox.current()
+
+
+def cleanup_sandbox(sandbox, *, _owner=None):
+    """Existing CPU stages, shared by joint cleanup and original CPU-only S1.
+
+    CPU-only callers must have NO recorded GPU inventory, not a failed GPU
+    verification. The original handler retains all effects/Unknown semantics.
+    """
+    check(type(sandbox) is OwnedSandboxHost)
+    if _owner is not None:
+        check(type(_owner) is OwnedHostRecovery and _owner.sandbox is sandbox)
+
+    def permissions(operation="state"):
+        sandbox.current()
+        if _owner is not None:
+            _owner._permissions(sandbox_operation=operation)
+        else:
+            check("gpu_references" not in sandbox.snapshot["operations"])
+            _sandbox_permissions(sandbox, operation)
+        sandbox.current()
+
+    h = sandbox.runtime.handler
+    with h.authority.lease(h.native.target, "state"):
+        permissions()
+        results = []
+        for operation in STAGES:
+            status = prerequisite(h.authority.journal.state())
+            check("device-deny" not in status["required_operations"])
+            if operation not in status["pending_operations"]:
+                continue
+            permissions(operation)
+            answer = (
+                sandbox.stop_deadline(operation.removeprefix("deadline-stop-"))
+                if operation.startswith("deadline-stop-")
+                else sandbox.invoke(operation)
+            )
+            results.append(answer)
+            permissions(operation)
+            check(h.authority.journal.state()["operations"][operation]["exit_code"] == 0)
+        permissions()
+        receipt = prerequisite(h.authority.journal.state())
+        return dict(
+            sandbox_reference_sha256=digest(sandbox.reference),
+            sandbox_receipt=receipt,
+            sandbox_results=results,
+            original_app_cleanup_recorded=receipt["original_app_cleanup_recorded"],
+            parent_stopped=False,
+            root_detached=False,
+            physical_release_verified=False,
+            settlement_authorized=False,
+        )
+
+
 class OwnedHostRecovery:
     def __init__(self, gpu, sandbox, *, clock):
         check(type(gpu) is OwnedGPUHostGraph and type(sandbox) is OwnedSandboxHost)
@@ -123,36 +184,11 @@ class OwnedHostRecovery:
                 self._permissions()
                 gpu = cleanup_apps(self.gpu, _owner=self)
                 check(gpu["original_app_cleanup_recorded"])
-                h = self.sandbox.runtime.handler
-                results = []
-                for operation in STAGES:
-                    status = prerequisite(h.authority.journal.state())
-                    check("device-deny" not in status["required_operations"])
-                    if operation not in status["pending_operations"]:
-                        continue
-                    self._permissions(sandbox_operation=operation)
-                    if operation.startswith("deadline-stop-"):
-                        answer = self.sandbox.stop_deadline(
-                            operation.removeprefix("deadline-stop-")
-                        )
-                    else:
-                        answer = self.sandbox.invoke(operation)
-                    results.append(answer)
-                    self._permissions(sandbox_operation=operation)
-                    check(h.authority.journal.state()["operations"][operation]["exit_code"] == 0)
+                cpu = cleanup_sandbox(self.sandbox, _owner=self)
                 self._permissions()
-                cpu = prerequisite(h.authority.journal.state())
-                return dict(
+                return cpu | dict(
                     inventory_sha256=gpu["inventory_sha256"],
-                    sandbox_reference_sha256=digest(self.sandbox.reference),
                     gpu=gpu,
-                    sandbox_receipt=cpu,
-                    sandbox_results=results,
-                    original_app_cleanup_recorded=cpu["original_app_cleanup_recorded"],
-                    parent_stopped=False,
-                    root_detached=False,
-                    physical_release_verified=False,
-                    settlement_authorized=False,
                 )
         except Exception:
             raise HostOwnedRecoveryError() from None
