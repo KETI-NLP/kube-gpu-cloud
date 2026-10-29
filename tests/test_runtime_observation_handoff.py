@@ -160,26 +160,41 @@ def test_inspection_is_pure_and_never_opens_missing_observation_FD_or_TLS(
 def test_real_gated_child_receives_only_owned_duplicate_and_same_TLS_before_native_denial(
     installation, monkeypatch
 ):
+    from gpu_platform_agent import runtime_native_fd_keeper as keeper_module
+
     s = installation
     original = canonical(s["value"])
     manager = s["construct"]()
     listener = manager.observation.listener
     descriptor_pin = os.fstat(listener.fileno())
     assert listener.fileno() != s["listener"].fileno()
-    popen, forwarded = manager_module.subprocess.Popen, []
+    popen, spawned = manager_module.subprocess.Popen, []
 
     def spawn(*args, **kwargs):
-        forwarded.append(kwargs["pass_fds"])
-        return popen(*args, **kwargs)
+        assert kwargs["close_fds"] is True
+        child = popen(*args, **kwargs)
+        spawned.append((child, args[0], kwargs["pass_fds"]))
+        return child
 
     monkeypatch.setattr(manager_module.subprocess, "Popen", spawn)
     s["listener"].close()  # Prove no later adoption of the original numeric FD.
     held = manager.start()
     assert held is manager.resources and manager.observe(milliseconds=5000)
     assert manager.child.returncode == 1  # Real rootful/native preflight STILL denies.
+    # subprocess is shared by the original manager and its independent keeper.
+    # Bind each observation to the actual returned child, not a global spawn count.
+    assert len(spawned) == 2
+    forwarded = [fds for child, _, fds in spawned if child is manager.child]
     assert len(forwarded) == 1 and len(forwarded[0]) == 6
     assert listener.fileno() in forwarded[0]
     assert not {row[1] for row in s["guard"].files} & set(forwarded[0])
+    keeper = manager.native_receiver.keeper
+    kept = [(argv, fds) for child, argv, fds in spawned if child is keeper.child]
+    assert len(kept) == 1 and kept[0][0][4] == keeper_module._BOOTSTRAP
+    assert len(kept[0][1]) == 1 and kept[0][0][-1] == str(kept[0][1][0])
+    assert listener.fileno() not in kept[0][1]
+    assert not {row[1] for row in s["guard"].files} & set(kept[0][1])
+    assert not keeper.retained  # Native preflight denial never hands off a GPU pair.
     first = json.loads(Path(manager.child_inputs_file).read_bytes())
     changed = json.loads(manager.record)["startup"]
     changed["execution"]["observation_control"]["listener"]["fd"] = listener.fileno()
@@ -191,7 +206,7 @@ def test_real_gated_child_receives_only_owned_duplicate_and_same_TLS_before_nati
     )
     held.current()
     manager.close()
-    assert listener.fileno() == -1
+    assert listener.fileno() == -1 and keeper.closed and keeper.child.returncode == 0
     no_native(s)
 
 

@@ -1,0 +1,129 @@
+{
+  "schema": "gpu-platform.observation-handoff-keeper-test.v1",
+  "date": "2026-10-30",
+  "base_commit": "907eb8acd1526f36d13eaeaf1fbaf095e3d817ea",
+  "version": "v0.829-followup",
+  "database_schema": 64,
+  "product": {
+    "files": 915,
+    "sha256": "8863a200aedca8a7afa67022b4a1bb68ac004d96741045ef4b1575c9e138ecf8",
+    "changed": false,
+    "scripts_changed": 0,
+    "resupply_performed": false
+  },
+  "test_change": {
+    "file": "tests/test_runtime_observation_handoff.py",
+    "function": "test_real_gated_child_receives_only_owned_duplicate_and_same_TLS_before_native_denial",
+    "functions_changed": 1,
+    "old_assertion_expressions_preserved": 10,
+    "other_top_level_AST_unchanged": true,
+    "management_pass_fds": 6,
+    "keeper_control_pass_fds": 1,
+    "unknown_extra_child_rejected": true,
+    "product_permission_relaxation": false
+  },
+  "original_full_attempt": {
+    "root": "/home/san/backup/gpu_platform/full-regression-915.AnF2O56x",
+    "source_files": 4481,
+    "full_collection_runs": 2,
+    "full_collection_count_each": 32240,
+    "selected_in_terminal_batches": 9884,
+    "terminal_batches": 314,
+    "accepted_exit0_cases": 9692,
+    "nonzero_partial_passes_excluded": 92,
+    "original_path_setup_errors": 2,
+    "shutdown_setup_errors": 16,
+    "all_original_runners_terminal": true,
+    "new_tmp_postmaster_pidfiles": 0,
+    "whole_project_execution_accepted": false,
+    "audit_sha256": "fced14688336694680671fd32f38b16fd2cd5c90db7da66c9fc94f3c0bf61782"
+  },
+  "native_path_correction": {
+    "public_bytes_changed": false,
+    "product_path_check_relaxed": false,
+    "private_tmp_public_pair_manifest_sha256": "bae7b9588e2ede3ee8b564c12c3ebc5c0ec3ec466911d8208203e90eeea3f6e7",
+    "uninstrumented_preflight_passed": 39,
+    "preflight_passes_added_to_full": 0
+  },
+  "explicit_remaining_resume": {
+    "root": "/home/san/backup/gpu_platform/full-regression-915-resume.6CSQn5JU",
+    "planned_cases": 22548,
+    "planned_batches": 570,
+    "selected_in_terminal_batches": 1875,
+    "terminal_batches": 35,
+    "accepted_exit0_cases": 1619,
+    "nonzero_partial_passes_excluded": 112,
+    "original_call_failures": 1,
+    "cause": "Shared subprocess spy counted independent keeper as management child",
+    "all_original_runners_terminal": true,
+    "new_tmp_postmaster_pidfiles": 0,
+    "whole_project_execution_accepted": false,
+    "audit_sha256": "13dafa857f773ab42a2572e35964d9fda0150ca4819e94926dbb6521ffee2a16"
+  },
+  "historical_development_exploration": {
+    "accepted_exit0_unique_cases": 11311,
+    "nonzero_partial_passes_excluded": 204,
+    "remaining_original_ids": 20929,
+    "passes_added_to_current_full_acceptance": 0,
+    "single_entire_input_cohort": false
+  },
+  "baseline_reproduction": {
+    "collected": 1,
+    "executed": 1,
+    "failed": 1,
+    "passed": 0,
+    "preserved": true
+  },
+  "corrected_related": {
+    "files": [
+      "tests/test_runtime_observation_handoff.py",
+      "tests/test_runtime_kubelet_manager.py",
+      "tests/test_runtime_native_fd_keeper.py",
+      "tests/test_runtime_observation_lifetime.py"
+    ],
+    "collected": 122,
+    "executed": 122,
+    "passed": 122,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 6,
+    "JUnit_seconds": 181.676,
+    "collection_JUnit_ids_exact": true,
+    "source_files": 4481,
+    "source_before_after_equal": true,
+    "new_tmp_postmaster_pidfiles": 0,
+    "audit_refs": 28,
+    "audit_path": "/home/san/backup/gpu_platform/platform/.local/regression-evidence/observation-handoff-keeper.j8SwfW7y/audit-result.json",
+    "audit_sha256": "3276755e45d85ce077b25faa3ace508c5c74e4cdfd586b0eb16fbc7fa01fa04a"
+  },
+  "current_full_collection": {
+    "collected": 32240,
+    "executed": 0,
+    "exit": 0,
+    "wall_seconds": 20.438265005126595,
+    "ordered_ids_equal_original": true,
+    "source_files": 4481,
+    "source_before_after_equal": true,
+    "source_equal_related": true,
+    "audit_refs": 10,
+    "audit_path": "/home/san/backup/gpu_platform/platform/.local/regression-evidence/observation-handoff-keeper.j8SwfW7y/collection-audit.json",
+    "audit_sha256": "88b8c2ee4e6690ef91c9db2db5a436488220623ae384c577565729a81ea2f0d4",
+    "full_execution_accepted": false
+  },
+  "actual_cpu_process_pidfd_SCM_local_TLS": true,
+  "positive_Root_GPU_central_authority": "TEST only",
+  "actual_cluster_GPU_operations": 0,
+  "preserved35DB_access": 0,
+  "SQL001_to_064_uv_lock_original11_frozen45_modified": false,
+  "privileged_host_read": "Previous pre-launch auto-review denial; scoped response pending; no retry or bypass",
+  "P1_P2_P3_RC_acceptance_added": false,
+  "current_full_execution_accepted": false,
+  "first_release_complete": false,
+  "next": [
+    "Remaining regression diagnosis and final entire stable-source execution",
+    "Same-product actual Root, in-flight IO and container/host recovery with qualified allocation/end/fence",
+    "Same-execution P1 source/S1/raw/archive/headACK/current and nonzero GPU/LWS/supported multinode central settlement",
+    "Same-installation P2 offline TLS, split DB roles and user journey; P3 recovery, operations and RC acceptance"
+  ]
+}

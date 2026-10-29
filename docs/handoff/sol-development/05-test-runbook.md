@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 복구915/8863 offline 공급 / 설치339·Go117 통과
+## v0.829 후속 현재 — 관측 handoff 시험 신원 보정 / 관련122 통과
+
+[원인·시험 경계](../../design/observation-handoff-keeper-test.md) · [검증](../../evidence/observation-handoff-keeper-test-2026-10-30.json). 전체 회귀에서 TEST native ELF의 쓰기 가능한 상위 경로 거절과, 독립 keeper를 관리 child로 함께 세던 오래된 시험 가정을 확인했다. 공개 ELF는 동일 bytes의 새 private `/tmp` 사본으로 검증했고, 제품을 완화하지 않고 시험 함수 하나만 실제 child 신원별 관리6FD/keeper1FD로 보정했다. 기존 단언 표현10개를 유지하고 keeper 종료·FD 격리를 추가 검사했다.
+
+관련4전체파일 **122수집/122실행/122통과**·실패/오류/skip0·경고6·같은4481파일 SHA 전후 동일이다. 보정 전 단독1실패와 전수 중단2회를 보존했다. 이전 소스의 exit0 batch 고유11,311통과는 개발 탐색 이력이며 비정상 batch의 부분204통과는 제외했다. **현재 전체32,240은 수집만·현재 소스 전체 회귀 미완료**다. 제품915/8863·SQL64/lock/원본11/동결45·중앙 회계 경로는 변경하지 않았고 보존35DB접근/실제 cluster·GPU 작업0이다.
+
+**다음 필수:** 남은 회귀의 원인 확인·현재 소스 최종 전수, 구체 host 읽기 범위 해결 뒤 동일915의 실제 Root/IO·컨테이너/host 복구와 적격 allocation/end/fence → 같은 실제 실행 P1 비영GPU/LWS/지원 다중노드 정산 → 동일 설치 P2/P3/RC 수용이다. 이전 privileged 조회 거절을 우회하지 않으며 더 높은 kubeconfig 요청이 아니다. 과거 Unknown 전체 해제·관리 이동·선택 기능을 새 종료 조건으로 추가하지 않는다. 첫 배포판은 미완료다.
+
+## v0.829 후속 이력 — 복구915/8863 offline 공급 / 설치339·Go117 통과
 
 [고정 공급물·시험·실패 이력](../../design/settled-recovery-offline-cohort.md) · [검증](../../evidence/settled-recovery-offline-cohort-2026-10-30.json). 최신 `7eee0867`의915파일을 wheel7/native6·양 아키텍처 V6·별도 설치자3모듈로 고정했다. 이전914 대비 agent wheel/runtime.toml 2artifact만 달라지고 native6 ELF는 실제 재빌드 뒤 모두 이전 bytes와 같았다. 공개 전달8파일은 backup에 보존했다. 실제 host 설치·Root/GPU/정산 수용은 아니다.
 
