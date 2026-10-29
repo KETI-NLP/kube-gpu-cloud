@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — 전체 부모 소실의 원래 FD 독립 보관 / 관련437 통과
+# v0.829 후속 현재 — 공식 orphan Owned 정리·새 SELF / 관련407 통과
+
+[계약·복구 절차](orphan-owned-control.md) · [검증](../evidence/orphan-owned-control-2026-10-29.json). 기존 공식 `--cleanup-owned`에 원래 keeper/S1 결속과 명시적 `current-self`를 연결했다. 옛 PID 선언을 고쳐 쓰지 않고 현재 정리자의 실제 SELF·기존 Root/Owned/current·writer lock·전체 inventory CAS/단계 journal을 사용한다. 보관자에는 권한을 주지 않으며 pair는 정리 뒤에도 유지한다. 새 source/권위/회계기는 없다.
+
+관련14전체파일 **고유407수집/407실행/407통과(신규25)**·25+145+237 중복0·수용 실패/오류/skip0·경고19·JUnit 합1824.851초·새/tmp PG 종료/pidfile0·감사129참조다. 각4466 SHA 전후 동일·제품/나머지4465동일이며 기존 EOF TEST helper 초기화2줄만 보정해 영향237개 전부 재시험했다. 단일 전체 소스 cohort로 표시하지 않는다. 초기EOF6실패/TEST 준비/대조 등 진단269 가산0·**전체32,150수집은 collect-only/전체 실행0**이다. 실제 CPU/keeper/부모 SIGKILL/writer flock과 TEST Root/native/GPU 양성을 구분한다.
+
+개발 **913/80090906**·agent 기존1+신규1·미공급·보존35DB접근/추가 삭제·이동0·SQL64/lock/원본11/동결45 유지다. 원래 첨부의 TLS 정적 인증과 기존 namespace/두 노드 UID·boot·Ready를 읽기 전용 확인했다. Secret/DB/GPU·실제 mutation0이며 Root/GPU/설치 cohort 수용은 아니다. **다음 개발·시험:** 원래 pair의 kernel end·기존 claim/cleanup CAS·현재 권한을 갖춘 독립 metadata retirement/keeper 회수·실제 Root CLI/IO·컨테이너/host 복구·적격 backend→같은P1 비영GPU/LWS/지원 다중노드 정산→동일P2/P3/RC·최종 전체 회귀다. 완료 SELF/앱 정리·동일 설치·Rancher 이동은 반복하지 않으며 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 전체 부모 소실의 원래 FD 독립 보관 / 관련437 통과
 
 [계약·한계](original-native-fd-keeper.md) · [검증](../evidence/original-native-fd-keeper-2026-10-29.json). 별도 keeper가 원래 pidfd/cgroup 사본을 받은 뒤 자기 capability를 낮추고 ACK해야 native v2 ACK가 나간다. 기존 S1/native/current·회계는 유지하며 후속 effect에 live keeper check를 연결했다. 첫 ACK 전 불변 영수증과 새 읽기 전용 CLI로 부모 전체 소실 후 같은 사본 상태를 조회한다. FD 내보내기/Root 채택/새 권위·회계기는 없다.
 

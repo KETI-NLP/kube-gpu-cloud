@@ -1,5 +1,7 @@
 # 전체 부모 프로세스 소실과 원래 native FD의 독립 보관
 
+현재 후속: [공식 orphan Owned 정리·새 SELF](orphan-owned-control.md)에서 원래 keeper 결속과 기존 애플리케이션 정리 경로를 로컬 연결했다. pair의 독립 retirement/keeper 수명·실제 Root/host/GPU 수용은 여전히 남는다. 아래 수치/미완료 표현은 이 문서 기준 증분의 이력이다.
+
 기준 `8c9fbc31f7d3a228f1650eb465c8e96bedff75ad` / v0.829 후속 / schema064. [검증](../evidence/original-native-fd-keeper-2026-10-29.json). 이번 증분은 **프로세스 소실에 대한 원래 FD 보관과 읽기 전용 조회**를 구현했다. 독립적인 권한 있는 orphan 정리·전체 컨테이너/호스트 복구·GPU 반환/정산 수용을 완성한 것은 아니다.
 
 ## 계약과 공식 경로

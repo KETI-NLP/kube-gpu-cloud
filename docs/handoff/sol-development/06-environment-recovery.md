@@ -1,6 +1,14 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 독립 보관자의 복구 조회와 영향 경계
+## v0.829 후속 현재 — 새 SELF의 공식 앱 정리·현재 자격 확인
+
+[공식 입력/순서·실패/잔여](../../design/orphan-owned-control.md) · [검증](../../evidence/orphan-owned-control-2026-10-29.json). 원래 private recovery 선언에 keeper receipt/승인 record SHA와 명시적 `current-self`를 넣고 기존 cleanup을 호출한다. 원래 actor/FD를 채택하거나 입력을 고치지 않는다. writer가 살아 있으면 원래 flock이 거절하고, 필요한 creator 중지는 기존 signed S1/unit/JobRemoved 절차로만 수행한다. 앱 정리 성공도 keeper pair/Unknown·Credit·slot을 자동 해제하지 않는다.
+
+이번 증거/runner·각 source 전후·수집/JUnit·감사129참조는 backup의 `.local/regression-evidence/orphan-owned-control/`에 있다. 관련14전체파일 고유407통과·전체32,150수집/전체 실행0·새PG pidfile0이다. EOF TEST helper2줄만 보정한 차이를 기록하고 영향237 전체를 재시험했다. 추가 삭제/이동·보존35DB 접근0·옛/tmp 원문 재구성0이다.
+
+원래 첨부 kubeconfig는 현재 정적 인증/TLS 검증으로 인증과 기존 namespace·두 노드 UID/boot·Ready 조회에 성공한다. 자격 값을 새 파일에 보관하거나 출력/커밋하지 않았다. Secret/DB/GPU·노드 mutation0이며 추가 Root/native 실행 권한은 실제 작업 전 별도로 구체 검사한다. 선택 YAML 의존성을 추가하지 않았다. 다음은 독립 metadata retirement/keeper 회수·실제 Root/IO·컨테이너/host 복구·적격 P1→동일P2/P3/RC·최종 전체 회귀다.
+
+## v0.829 후속 이력 — 독립 보관자의 복구 조회와 영향 경계
 
 [계약·복구 CLI·한계](../../design/original-native-fd-keeper.md) · [검증](../../evidence/original-native-fd-keeper-2026-10-29.json). 같은 원래 부모가 선기동한 keeper는 pair/자기 capability 하향 ACK 뒤 사본을 보존하고, 첫 ACK 전에 남긴 원래 private 영수증으로 부모 소실 후 metadata만 조회한다. 조회를 Root/FD 채택이나 GPU 반환·정산·새 정리 ACK로 쓰지 않는다. 원래 orphan 제어와 전체 컨테이너/host 복구는 미완료이며 Unknown·예약·Credit·slot을 해제하지 않는다.
 

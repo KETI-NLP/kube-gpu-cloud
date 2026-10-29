@@ -1,6 +1,12 @@
-# 관측 제어 offline 설치 입력과 최신 개발910의 공급 경계
+# 관측 제어 offline 설치 입력과 개발·실제 공급 경계
 
-## 최신 개발912/8e062188 — 원래 FD 독립 보관 / 미공급
+## 최신 개발913/80090906 — 공식 orphan Owned 정리 / 미공급
+
+[계약·공식 입력](orphan-owned-control.md) · [검증](../evidence/orphan-owned-control-2026-10-29.json). agent 기존1+신규1·package **913 / 80090906d33f5322d7c734e4608750a64daad0d74cb6b26fbd0c921af55b582d**다. 기존 private recovery 선언의 orphan 옵션과 명시적 새 SELF를 기존 cleanup에만 연결한다. 원래 actor/파일을 수정하거나 FD를 내보내지 않고 같은 권한/회계 경로를 사용한다.
+
+관련14전체파일 고유407통과(신규25)·감사129참조·전체32,150수집/전체 실행0이다. 새 wheel/캡슐·host/중앙 공급0·실제 ARM b0b5/중앙317은 이전 이력이다. TLS 인증/namespace·node 식별의 읽기 전용 확인은 실제 Root/GPU·같은 설치 수용이 아니다. 필요한 후보에 누적 보정을 고정하고 metadata retirement/keeper 수명·실제 Root/IO/host 복구·적격 P1→동일P2/P3/RC·최종 전체 회귀로 진행한다. 첫 배포판 미완료다.
+
+## 이전 개발912/8e062188 — 원래 FD 독립 보관 / 미공급
 
 [계약·추가 helper 영향](original-native-fd-keeper.md) · [검증](../evidence/original-native-fd-keeper-2026-10-29.json). agent 기존2+신규1/script1 변경·package **912 / 8e06218830ec3725153193bfc311e11b5272dd4871fdd4d2f18801508b20a0d6**다. 내부 native publication v2 양쪽·선보관 ACK/후속 check를 같은 cohort로 고정하며 v1 fallback은 없다. frame의 planned receipt 경로는 Ready/권위가 아니다.
 

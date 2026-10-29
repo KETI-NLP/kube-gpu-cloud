@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 보관과 실행·정산 권한의 분리
+## v0.829 후속 현재 — 새 운영자 SELF와 기존 정리 경로 재사용
+
+[계약](orphan-owned-control.md) · [검증](../evidence/orphan-owned-control-2026-10-29.json). 재시작 운영자의 PID를 임시 driver로 고쳐 넣지 않도록 명시적 `current-self`를 기존 공식 cleanup에 연결했다. 원래 keeper 결속은 거절 전용이며 새 권한 제공자/회계기/정리 journal을 만들지 않는다. 기존 Root/권한·S1/전체 CAS·writer lock·단계별 기록은 유지하고 FD 사본은 정리 성공 뒤에도 보존한다.
+
+관련14전체파일 고유407통과(신규25)·각4466전후 동일/제품·나머지4465동일·기존EOF TEST helper 초기화2줄만 보정하고 영향237 전부 재시험했다. 전체32,150수집/전체 실행0·개발913/80090906 미공급이다. 실제 인증/노드 식별의 읽기 전용 확인을 Root/GPU·배포 수용으로 올리지 않는다. 다음은 독립 metadata retirement/keeper 수명·실제 Root/IO·host 복구·적격 P1→동일P2/P3/RC·최종 전수다. 완료 앱 정리/SELF·선택 기능을 반복하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 보관과 실행·정산 권한의 분리
 
 [계약](original-native-fd-keeper.md) · [검증](../evidence/original-native-fd-keeper-2026-10-29.json). 원래 부모의 FD만 별도 프로세스에 선보관하고, 현재 권한·native 실행·중앙 회계는 기존 경로에 남겼다. 새 보관자는 첫 pair ACK 전 capability를 낮추며 원문/키·source·GPU 호출을 취급하지 않는다. 부모 소실 뒤 새 CLI는 불변 영수증의 원래 보관자 metadata만 읽고 FD나 Root 권위를 채택하지 않는다. 정리 ACK 뒤에도 기존 current/CAS를 재검사한다.
 

@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 원래 FD 독립 보관 / 관련437 통과
+## v0.829 후속 현재 — 공식 orphan 앱 정리·새 SELF / 관련407 통과
+
+[계약·공식 절차·한계](../../design/orphan-owned-control.md) · [검증](../../evidence/orphan-owned-control-2026-10-29.json). 옛 actor/PID를 고치거나 채택하지 않고 명시적 새 SELF로 기존 `--cleanup-owned`를 호출한다. 원래 keeper/S1/record 결속은 거절 전용이며 기존 현재 권한·전체 CAS·writer lock·멱등 journal을 유지한다. 정리 뒤 원래 pair는 계속 보존한다.
+
+관련14전체파일 고유407수집/실행/통과(신규25)·각4466전후 동일·제품/나머지4465동일·기존EOF helper2줄 보정 후 영향237 재시험·단일 전체 cohort 아님·새/tmp PG 종료·감사129참조다. 전체32,150수집/전체 실행0·개발913/80090906 미공급·실제Root/GPU 수용0·보존35DB접근0이다. 원래 자격의 현재 TLS 인증/namespace·노드 UID/boot·Ready만 읽기 전용 확인했으며 mutation은 없다.
+
+**다음 필수:** 원래 kernel end·기존 claim/cleanup CAS·현재 권한을 연결한 독립 metadata retirement와 keeper 수명 회수·실제 Root CLI/IO·컨테이너/host 복구·적격 allocation/end/fence→같은P1 비영GPU/LWS/지원 다중노드→동일P2/P3/RC·최종 전체 회귀다. 완료 SELF/애플리케이션 정리 연결이나 같은 설치/관리 이동을 반복하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 원래 FD 독립 보관 / 관련437 통과
 
 [계약·미완료 조건](../../design/original-native-fd-keeper.md) · [검증](../../evidence/original-native-fd-keeper-2026-10-29.json). 공식 manager→별도 keeper의 원래 사본/자기 capability 하향 확인 뒤 native v2 ACK·후속 deny-only check를 연결했다. 불변 부트스트랩 영수증/새 읽기 전용 CLI는 부모 소실 후 metadata만 조회한다. 기존 S1/current·원래 정리/회계·Unknown은 유지한다.
 

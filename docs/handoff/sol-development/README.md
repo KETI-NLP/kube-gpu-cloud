@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 원래 FD 독립 보관 / 관련437 통과
+## v0.829 후속 현재 — 공식 orphan Owned 정리·새 SELF / 관련407 통과
+
+[최신 상태](../../design/status.md) · [계약·공식 복구 절차](../../design/orphan-owned-control.md) · [검증](../../evidence/orphan-owned-control-2026-10-29.json). 옛 actor/PID를 고치거나 채택하지 않고 명시적 새 SELF로 기존 cleanup을 호출한다. 원래 keeper/S1 결속은 거절 전용이며 현재 권한·원래 lock/CAS/journal·회계는 유지하고 pair는 보존한다.
+
+관련14전체파일 고유407수집/실행/통과(신규25)·각4466전후 동일/제품·나머지4465동일·EOF TEST helper2줄 보정 후 영향237 재시험·새/tmp PG 종료·감사129참조다. 전체32,150수집/전체 실행0·개발913/80090906 미공급·실제Root/GPU수용/보존35DB접근0이다. 실제 자격 TLS 인증/기존 namespace·두 node UID/boot·Ready만 읽기 전용 확인했다. 다음은 독립 metadata retirement/keeper 회수·실제 Root CLI/IO·host 복구·적격 P1→동일P2/P3/RC·최종 전체 회귀이며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 원래 FD 독립 보관 / 관련437 통과
 
 [최신 상태](../../design/status.md) · [계약·한계](../../design/original-native-fd-keeper.md) · [검증](../../evidence/original-native-fd-keeper-2026-10-29.json). 별도 keeper의 원래 FD 선보관/자기 capability 하향 뒤 native v2 ACK와 후속 deny-only check를 연결했다. 부모 전체 소실 뒤 불변 영수증의 새 읽기 전용 CLI만 허용하고 FD/Root 권위를 채택하지 않는다. 기존 S1/current/회계·Unknown을 유지한다.
 

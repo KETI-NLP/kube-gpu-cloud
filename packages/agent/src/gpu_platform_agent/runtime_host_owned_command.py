@@ -16,6 +16,7 @@ import threading
 from contextlib import ExitStack
 from datetime import UTC, datetime
 from threading import Event, RLock
+from typing import TYPE_CHECKING
 
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.node_observation import sha, shape
@@ -42,6 +43,9 @@ from gpu_platform_agent.runtime_permission_reader import RuntimePermissionRemote
 from gpu_platform_agent.runtime_sandbox_host_reference import verify_reference
 from gpu_platform_agent.scoped_runc import DirectoryPin, file_identity, opened, path_parts
 from gpu_platform_agent.strict_json import decode_json
+
+if TYPE_CHECKING:
+    from gpu_platform_agent.runtime_orphan_owned_guard import OriginalOrphanOwnedGuard
 
 PROFILE = "gpu-platform-original-host-owned-command/v1"
 COMMANDS = frozenset(
@@ -73,6 +77,16 @@ class _Custody:
         self.actor_pin = None
         self.self_placement = self.self_pin = None
         self.self_lock = RLock()
+        self.orphan_guard: OriginalOrphanOwnedGuard | None = None
+        self.orphan_pin: OriginalOrphanOwnedGuard | None = None
+
+    def bind_orphan(self, guard):
+        from gpu_platform_agent.runtime_orphan_owned_guard import OriginalOrphanOwnedGuard
+
+        check(type(guard) is OriginalOrphanOwnedGuard)
+        check(self.pid == os.getpid() and self.orphan_guard is self.orphan_pin is None)
+        self.orphan_guard = self.orphan_pin = guard
+        self.current()
 
     def retain(self, path, limit, *, private=True):
         path_parts(path)
@@ -174,6 +188,13 @@ class _Custody:
 
     def current(self):
         self._files_current()
+        check(self.orphan_guard is self.orphan_pin)
+        if self.orphan_guard is not None:
+            from gpu_platform_agent.runtime_orphan_owned_guard import OriginalOrphanOwnedGuard
+
+            check(type(self.orphan_guard) is OriginalOrphanOwnedGuard)
+            self.orphan_guard.current()
+            self._files_current()  # Receipt/declaration changes during the query still deny.
         if self.self_placement is not None:
             check(self.pid == os.getpid())
             # Immutable one-time binding: do NOT hold custody mutex across
@@ -215,8 +236,13 @@ def inputs(value):
         + (" cri_execution_sha256" if "cri_execution_sha256" in value else "")
         + (" cri_rpc" if "cri_rpc" in value else "")
         + (" native_cri" if "native_cri" in value else "")
-        + (" owned_frontend" if "owned_frontend" in value else ""),
+        + (" owned_frontend" if "owned_frontend" in value else "")
+        + (" orphan_keeper" if "orphan_keeper" in value else ""),
     )
+    if "orphan_keeper" in value:
+        from gpu_platform_agent.runtime_orphan_owned_guard import options
+
+        options(value["orphan_keeper"])
     if "cri_execution_sha256" in value:
         sha(value["cri_execution_sha256"])
     if "owned_frontend" in value:
@@ -257,7 +283,10 @@ def inputs(value):
         check(type(n["workers"]) is int and 1 <= n["workers"] <= 32)
     check(value["profile"] == PROFILE)
     value["startup"] = _startup_inputs(value["startup"])[0]
-    identity(value["actor"])
+    if value["actor"] == "current-self":
+        check("orphan_keeper" in value)  # Explicit new cleanup SELF, never adopt old Root.
+    else:
+        identity(value["actor"])
     sha(value["expected_snapshot_sha256"])
     p = value["permissions"]
     shape(p, "origin kind token_file ca_file ca_sha256 connect_address")
@@ -446,10 +475,23 @@ def execute(command, path, *, original_native=None):
         check((command == "--invoke-owned-cri") == ("cri_rpc" in value))
         check((command == "--serve-owned-native-cri") == ("native_cri" in value))
         check((command == "--serve-owned-kubelet") == ("owned_frontend" in value))
-        actor = identity(value["actor"])
+        check(
+            "orphan_keeper" not in value
+            or (command == "--cleanup-owned" and original_native is None)
+        )
+        actor = (
+            ShimIdentity.inspect_kernel(os.getpid())
+            if value["actor"] == "current-self"
+            else identity(value["actor"])
+        )
         inspect = command == "--inspect-owned"
         if not inspect:
             custody.approve(actor)  # Before S1, native or credentials I/O.
+        orphan = None
+        if "orphan_keeper" in value:
+            from gpu_platform_agent.runtime_orphan_owned_guard import OriginalOrphanOwnedGuard
+
+            orphan = OriginalOrphanOwnedGuard(custody, value["orphan_keeper"])
         journal, _, _, _ = _configured(value["startup"], readonly=True)
         stack.callback(journal.close)
         plan, inventory, cpu, snapshot = _originals(
@@ -459,6 +501,9 @@ def execute(command, path, *, original_native=None):
             cleanup_only=command == "--cleanup-owned",
             allow_open=inspect or command == "--cleanup-owned",
         )
+        if orphan is not None:
+            orphan.bind_original(journal, inventory)
+            custody.bind_orphan(orphan)
         custody.current()
         summary = dict(
             profile=PROFILE,
@@ -476,6 +521,8 @@ def execute(command, path, *, original_native=None):
             parent_stopped=False,
             root_detached=False,
         )
+        if orphan is not None:
+            summary["orphan_keeper"] = orphan.summary()
         if inspect:
             return summary
         GPUHostRecoveryPlan(plan, actor)

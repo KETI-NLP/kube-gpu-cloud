@@ -137,6 +137,8 @@ def controller(value):
     manager = object.__new__(OriginalKubeletManager)
     manager.pid = os.getpid()
     manager.lock = threading.RLock()
+    manager.stop_lock, manager.stop_requested = threading.RLock(), threading.Event()
+    manager.stop_policy = manager.pid, manager.stop_lock, manager.stop_requested
     manager.closed = False
     manager.child = manager.spawned_child = child
     manager.stop_attempted = False

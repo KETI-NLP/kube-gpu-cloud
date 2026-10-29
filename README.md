@@ -2,11 +2,11 @@
 
 ## 현재 상태
 
-[최신 상태](docs/design/status.md) · [원래 FD 독립 보관](docs/design/original-native-fd-keeper.md) · [검증](docs/evidence/original-native-fd-keeper-2026-10-29.json).
+[최신 상태](docs/design/status.md) · [공식 orphan Owned 정리·새 SELF](docs/design/orphan-owned-control.md) · [검증](docs/evidence/orphan-owned-control-2026-10-29.json).
 
-별도 보관자가 원래 FD 사본을 유지한 뒤 native ACK하도록 연결하고, 부모 소실 후 새 CLI에서 불변 영수증의 metadata만 조회하게 했다. 기존 권한/회계·Unknown은 유지하며 FD/Root 권위를 채택하지 않는다. 관련15전체파일 **437수집/실행/통과(신규47)**·동일4462 SHA·새/tmp PG 종료·개발912/8e062188 미공급이다. **전체32,125개는 수집만 했으며 전체 실행0**이다. 실제 CPU/SCM/부모 SIGKILL/CLI와 TEST Root/native/GPU를 구분한다.
+부모 소실 뒤 옛 PID 선언을 고쳐 쓰지 않고 명시적 새 SELF로 기존 공식 정리를 호출하도록 연결했다. 원래 keeper/S1 결속은 거절 전용이며 현재 권한·lock/CAS/journal·회계를 유지하고 FD pair는 보존한다. 관련14전체파일 **고유407수집/실행/통과(신규25)**·새/tmp PG 종료·개발913/80090906 미공급이다. **전체32,150개는 수집만 했으며 전체 실행0**이다. 제품/나머지4465는 동일하며 EOF TEST helper 초기화2줄 보정 후 영향237을 전부 재시험한 차이를 기록했다.
 
-/tmp 삭제 뒤 이번 증거·도구/cache는 backup·새 용량 guard로 보존하며 과거 원문/자격을 복구했다고 표시하지 않는다. 다음은 원래 orphan 제어·실제 IO/컨테이너/host 복구·적격 backend→같은P1 비영 정산/지원 다중노드→동일P2/P3/RC·최종 전체 회귀다. 프로세스 보관은 로컬 구현했지만 실제 Root/host/GPU 수용과 **첫 배포판은 미완료**다. 완료 보관/JSON/중지/설치·관리 이동은 반복하지 않는다. 아래는 이전 이력이다.
+/tmp 삭제 뒤 증거/도구는 backup·새 용량 guard로 보존한다. 원래 첨부 자격의 현재 TLS 인증과 두 노드 UID/boot·Ready만 읽기 전용 확인했으며 Secret/DB/GPU·실제 변경은 없다. 다음은 독립 FD retirement/keeper 회수·실제 Root/IO/host 복구·적격 P1 비영 정산/지원 다중노드→동일P2/P3/RC·최종 전체 회귀다. 실제 Root/GPU 수용과 **첫 배포판은 미완료**이며 완료 앱 정리/SELF·동일 설치·관리 이동은 반복하지 않는다. 아래는 이전 이력이다.
 
 [최신 상태](docs/design/status.md) · [입력 소실과 원래 pidfd 중지](docs/design/original-input-loss-stop.md) · [검증](docs/evidence/original-input-loss-stop-2026-10-29.json).
 

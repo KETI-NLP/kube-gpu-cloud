@@ -1,6 +1,12 @@
 # P1-O3/R2-A — 실제 기동 대상의 전체 소스 cohort 정합
 
-## 최신 개발912/8e062188 — 원래 FD 독립 보관 / 실제 cohort 미전환
+## 최신 개발913/80090906 — 공식 orphan Owned 정리 / 실제 cohort 미전환
+
+[계약](orphan-owned-control.md) · [검증](../evidence/orphan-owned-control-2026-10-29.json). agent 기존1+신규1에서 원래 keeper/S1 결속·명시적 새 SELF를 기존 정리/현재 권한/CAS에 연결했다. package913/**80090906d33f5322d7c734e4608750a64daad0d74cb6b26fbd0c921af55b582d** 미공급·관련14전체파일 고유407통과(신규25)·감사129참조·전체32,150수집/전체 실행0이다. TEST helper2줄 보정 전후 제품/나머지4465가 같음을 대조했고 영향237은 전부 재시험했다.
+
+원래 첨부 자격의 TLS 정적 인증은 현재 정상이다. 기존 pilot/system namespace와 workstation1/spark-6bd6의 UID·boot가 기존 대상과 같고 Kubernetes Ready=true다. Secret/DB/GPU 조회·배포/RBAC/노드 변경0이며 mutation 권한·Root/driver/GPU·서비스·설치 cohort를 확인한 것은 아니다. 실제 ARM b0b5/중앙317은 이전 이력이다. 다음은 독립 FD retirement/keeper 회수·실제 Root CLI/IO·host 복구·적격 같은P1→동일P2/P3/RC·최종 전수다. GPU reset/Rancher 이동을 반복하지 않으며 첫 배포판 미완료다.
+
+## 이전 개발912/8e062188 — 원래 FD 독립 보관 / 실제 cohort 미전환
 
 [계약·실제 영향](original-native-fd-keeper.md) · [검증](../evidence/original-native-fd-keeper-2026-10-29.json). agent 기존2+신규1/script1에서 별도 보관자·native v2 선보관 ACK/후속 check·불변 영수증/조회 CLI를 연결했다. 개발 package912/**8e06218830ec3725153193bfc311e11b5272dd4871fdd4d2f18801508b20a0d6**·미공급이다. 같은4462 SHA·관련15전체파일437통과(신규47)·전체32,125수집/전체 실행0·감사92참조다.
 
