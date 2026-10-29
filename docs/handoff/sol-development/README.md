@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 독립 정리 CLI의 원래 S1 보존 / 관련441 통과
+## v0.829 후속 현재 — 원래 open GPU 목록의 독립 Owned 정리
+
+[최신 상태](../../design/status.md) · [계약](../../design/owned-original-inventory-cutoff.md) · [검증](../../evidence/owned-original-inventory-cutoff-2026-10-29.json). 기존 공식 cleanup CLI가 원래 signed 목록을 S1 전체 head/inventory CAS로 닫고 정확한 cutoff 직후 상태만 old 승인 입력으로 재개한다. 현재 Root/파일 custody·기존 중앙/native 권한·flock/lease·Unknown을 유지한다. cutoff는 신규 참조 등록의 deny-only metadata이며 물리/fence/정산 권위가 아니다.
+
+관련10전체파일 고유235수집/235통과(신규23)·수용 수집/실행237·초기 TEST 준비2실패→정확2재시험 통과/중복 pass0·감사76참조다. 각4432 SHA 전후 동일·제품/나머지4431 동일·TEST child wrapper 두 줄만 보정했다. 개발910/b7aee887·agent3 미공급·실제 ARM b0b5/중앙317은 이전 이력·새/tmp PG 종료·보존자료 유지·실제GPU/전체 회귀/35DB접근0이다.
+
+다음은 원래 native FD/Raw 생산자 전체 소실의 독립 보존·막힌 IO/host 복구와 적격 실제 allocation/end/fence→같은 실행 P1 비영 정산/지원 다중노드→동일P2/P3·고정RC·최종 전수다. 완료 open 목록 정리·중지/같은 설치·Rancher 이동은 반복하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 독립 정리 CLI의 원래 S1 보존 / 관련441 통과
 
 [최신 상태](../../design/status.md) · [계약](../../design/independent-stop-existing-s1.md) · [검증](../../evidence/independent-stop-existing-s1-2026-10-29.json). 기존 creator/empty-parent CLI의 재개방에 existing-only를 연결해 대체 S1 생성/초기화4재현을 보정했다. 실제 로컬 CPU 부모 SIGKILL/EOF·기존 감시/EOF helper·SQLite writer 보존·새 프로세스 CLI/경쟁/유실·원래 Unknown/nonempty 거절을 수용했지만 Root/PID1/native 양성은 TEST이며 실제 GPU/whole-host 수용은 아니다.
 

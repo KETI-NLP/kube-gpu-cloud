@@ -1,5 +1,7 @@
 # 부분 생성 실패의 원래 Owned 정리와 공식 CLI
 
+최신 후속: [원래 open 목록의 독립 cutoff](owned-original-inventory-cutoff.md)·[고유235 검증](../evidence/owned-original-inventory-cutoff-2026-10-29.json)이 아래 당시의 독립 CLI closed-only 제약을 보완했다. 원래 signed 목록·현재 명시 Root·전체 head/inventory CAS와 정확한 cutoff successor만 사용하며 native 현재 권한/잠금·Unknown은 유지한다. 아래633과 closed-only 설명은 당시 소스의 이력이다. 물리 반환·전체 host/FD/Raw 생산자 소실 수용은 여전히 아니다.
+
 후속: [독립 정리의 원래 S1 보존](independent-stop-existing-s1.md)·[441건 검증](../evidence/independent-stop-existing-s1-2026-10-29.json)이 기존 참조 전 creator/empty-parent CLI의 재개방 결함과 로컬 CPU 부모 소실/EOF·writer 대기·독립 재개를 검증했다. 아래633은 당시 소스 이력이며 실제 GPU/전체 host·native FD/Raw 생산자 소실 수용은 여전히 아니다.
 
 기준 `e2e66410` / v0.829 후속 / schema064. [검증](../evidence/partial-original-owned-cleanup-2026-10-29.json). [직전 연결](native-parent-owned-recovery.md)을 확장하며 새 allocation/fence·source·회계기는 만들지 않는다.

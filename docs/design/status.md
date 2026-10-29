@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 독립 정리 CLI의 원래 S1 보존 / 관련441 통과
+# v0.829 후속 현재 — 원래 open GPU 목록의 독립 Owned 정리 / 고유235 통과
+
+[원인·계약·경계](owned-original-inventory-cutoff.md) · [검증](../evidence/owned-original-inventory-cutoff-2026-10-29.json). 부모 객체에 묶여 있던 원래 GPU 목록 cutoff를 기존 공식 cleanup CLI와 existing-only S1 writer로 연결했다. 원래 signed 참조·명시 승인 현재 Root·expected snapshot·전체 head/inventory CAS를 검사하고, 정확한 마지막 cutoff 직후 상태만 응답 유실 재개로 인정한다. 느린 서명 검사 중 승인 입력 변경의 쓰기 전 공백도 재현·보정했다. 실제 정리는 기존 closed graph·현재 중앙/native 권한·원래 flock/lease·멱등 journal·Unknown을 유지한다. 새 guardian/source/회계기/SQL·물리/fence 권위는 없다.
+
+관련10전체파일 **고유235수집/235통과(신규23)**·수용 수집/실행 이벤트237이다. 처음233통과/새 TEST context 준비2실패→제품 변경 없이 정확2재시험2통과·중복 pass0·미해결 실패/오류/skip0·경고13·JUnit 합1385.893초다. 각4432 SHA 전후 동일·제품/나머지4431 동일, 새 TEST 자식 wrapper 두 줄만 보정한 것을 SHA/AST로 대조했다. DB 시험은 새/tmp PG만 사용·teardown pidfile0·감사76참조다. 진단55실행은 가산0·전체 프로젝트 회귀/실제 GPU0이다. 실제 로컬 metadata writer exit/SIGKILL·서명/SQLite/잠금과 TEST Root/native 양성을 구분한다.
+
+개발910/**b7aee887**·agent3 미공급·실제 ARM b0b5/중앙317은 이전 이력이다. SQL64/lock/원본11/동결45/기존 TEST 유지·실제 조회/변경/35DB접근0이다. 종료된 과거 TEST ELF5개만 SHA/bytes/mode/owner 대조 후 보존 볼륨 이동·원문/SQLite/socket/현재 fixture 변경·삭제0이다. Ollama 중지는 완료 이력이며 과거 health 내부 원인을 새로 확정하지 않았다.
+
+**다음 개발·시험:** 원래 native FD·Raw 생산자 전체 소실의 독립 보존/제어·막힌 native IO/전체 host 복구와 적격 실제 allocation/end/fence→같은 실행 P1 source/S1/Raw/archive/headACK/current·비영 GPU/LWS/지원 다중노드 정산→동일P2/P3·고정RC/최종 전수다. 이번 open 목록 정리·완료 중지/같은 설치/관리 이동을 반복하지 않는다. 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 독립 정리 CLI의 원래 S1 보존 / 관련441 통과
 
 [원인·계약·증거 경계](independent-stop-existing-s1.md) · [검증](../evidence/independent-stop-existing-s1-2026-10-29.json). 기존 creator/empty-parent 정리 CLI의 쓰기 재개방이 거절 전에 대체 S1을 생성/초기화하던 결함을 새/tmp4실패로 재현했다. 제품 AST는 기존 `existing_only=True` keyword 한 곳만 보정했다. pin/header/snapshot·현재 Root/PID1/원래 JobRemoved·empty/CAS·Unknown은 그대로다. 새 guardian/권위/source/정리기/회계기/SQL은 없다.
 

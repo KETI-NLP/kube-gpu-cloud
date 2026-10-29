@@ -70,6 +70,39 @@ def record(g, value):
     return g[0].host_gpu_reference(g[1].record(), value)
 
 
+@pytest.mark.parametrize("threaded", [False, True])
+def test_cutoff_full_head_CAS_before_effect_even_if_inventory_unchanged(graph, threaded):
+    j, plan = graph
+    record(graph, ref(graph))
+    old = j.host_read()["event_head"]
+    request = j.host_read()["operations"]["daemon"]["request"]
+    j.host_daemon_event(plan.record(), request, "HostDaemonStopIntent")
+    current = j.host_read()
+
+    def stale():
+        return j.host_gpu_reference(
+            plan.record(),
+            expected_inventory_sha256=digest(inventory(graph)),
+            expected_head=old,
+        )
+
+    with pytest.raises(ValueError, match="S1GPUReferenceHeadChanged"):
+        if threaded:
+            with ThreadPoolExecutor(max_workers=1) as pool:
+                pool.submit(stale).result()
+        else:
+            stale()
+    assert j.host_read() == current
+    assert (
+        j.host_gpu_reference(
+            plan.record(),
+            expected_inventory_sha256=digest(inventory(graph)),
+            expected_head=current["event_head"],
+        )
+        == "AdmissionClosed"
+    )
+
+
 def inventory(g):
     return g[0].host_read()["operations"]["gpu_references"]["response"]
 

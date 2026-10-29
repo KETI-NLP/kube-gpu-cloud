@@ -32,7 +32,10 @@ from gpu_platform_agent.runtime_gpu_host_plan import (
     from_record,
     identity,
 )
-from gpu_platform_agent.runtime_gpu_host_references import verify_inventory
+from gpu_platform_agent.runtime_gpu_host_references import (
+    close_original_inventory,
+    verify_inventory,
+)
 from gpu_platform_agent.runtime_gpu_host_runtime import _configured, _startup_inputs
 from gpu_platform_agent.runtime_host_owned import restore_owned_host
 from gpu_platform_agent.runtime_permission_reader import RuntimePermissionRemote, permission_origin
@@ -277,7 +280,7 @@ def inputs(value):
     return value
 
 
-def _originals(journal, value, *, original_native=None, cleanup_only=False):
+def _originals(journal, value, *, original_native=None, cleanup_only=False, allow_open=False):
     before = journal.host_read()
     record = before["operations"].get("creator", {}).get("plan")
     check(record is not None)
@@ -292,7 +295,7 @@ def _originals(journal, value, *, original_native=None, cleanup_only=False):
         if cleanup_only and "gpu_references" not in before["operations"]
         else verify_inventory(journal, plan)
     )
-    check(inventory is None or (inventory["closed"] and inventory["members"]))
+    check(inventory is None or ((allow_open or inventory["closed"]) and inventory["members"]))
     cpu = (
         None
         if cleanup_only and "sandbox_reference" not in before["operations"]
@@ -454,6 +457,7 @@ def execute(command, path, *, original_native=None):
             value,
             original_native=original_native,
             cleanup_only=command == "--cleanup-owned",
+            allow_open=inspect or command == "--cleanup-owned",
         )
         custody.current()
         summary = dict(
@@ -463,6 +467,7 @@ def execute(command, path, *, original_native=None):
             original_gpu_members=0 if inventory is None else len(inventory["members"]),
             sandbox_reference_sha256=None if cpu is None else digest(cpu),
             inventory_sha256=None if inventory is None else digest(inventory),
+            inventory_closed=None if inventory is None else inventory["closed"],
             current_owned_verified=False,
             original_app_cleanup_recorded=False,
             execution_enabled=False,
@@ -473,8 +478,33 @@ def execute(command, path, *, original_native=None):
         )
         if inspect:
             return summary
-        check(digest(snapshot) == value["expected_snapshot_sha256"])
         GPUHostRecoveryPlan(plan, actor)
+        if (
+            command == "--cleanup-owned"
+            and inventory is not None
+            and (not inventory["closed"] or digest(snapshot) != value["expected_snapshot_sha256"])
+        ):
+            # Root approval + complete signed references/origins precede this
+            # deny-only metadata CAS. Native effects still require the original
+            # closed graph, current central/native rights, locks and leases.
+            custody.current()
+            snapshot, result = close_original_inventory(
+                journal, plan, snapshot, value["expected_snapshot_sha256"], current=custody.current
+            )
+            custody.current()
+            inventory = verify_inventory(journal, plan)
+            check(journal.host_read() == snapshot and inventory["closed"])
+            summary.update(
+                snapshot_sha256=digest(snapshot),
+                inventory_sha256=digest(inventory),
+                inventory_closed=True,
+                inventory_cutoff=dict(
+                    status=result,
+                    previous_snapshot_sha256=value["expected_snapshot_sha256"],
+                ),
+            )
+        else:
+            check(digest(snapshot) == value["expected_snapshot_sha256"])
         link = None if inventory is None else _link_port(inventory)
         p = value["permissions"]
         token = custody.retain(p["token_file"], 16384).decode().strip()

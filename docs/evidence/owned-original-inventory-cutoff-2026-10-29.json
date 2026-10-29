@@ -1,0 +1,96 @@
+{
+  "baseline": "3b0c263d2852ebcda54cafb00d3a3fc932e42571",
+  "development": "v0.829 follow-up",
+  "DB_schema": "064",
+  "contract": "docs/design/owned-original-inventory-cutoff.md",
+  "implementation": {
+    "product_files": 3,
+    "existing_official_Owned_CLI_and_existing_only_S1_writer": true,
+    "original_signed_references_and_approved_current_Root_required": true,
+    "inventory_and_full_event_head_CAS": true,
+    "custody_rechecked_after_slow_signature_IO_before_write": true,
+    "only_exact_last_cutoff_successor_replay_without_input_rewrite": true,
+    "native_graph_closed_current_central_native_rights_flocks_leases_Unknown_unchanged": true,
+    "new_guardian_owner_source_accountant_SQL_or_event_fields": 0,
+    "physical_release_fence_or_settlement_inferred": false
+  },
+  "tests": {
+    "scope": "10 complete related files plus exact two repaired TEST cases; not whole-project regression",
+    "whole_files": 10,
+    "collected": 235,
+    "collected_events": 237,
+    "executed": 237,
+    "passed": 235,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 13,
+    "new_cases": 23,
+    "duplicate_passes": 0,
+    "initial_TEST_preparation_failures": 2,
+    "initial_failure_events_are_preserved_not_zero": true,
+    "chunks": {
+      "final_command": {"collected": 120, "executed": 120, "passed": 118, "TEST_child_context_failures": 2},
+      "final_storage": {"collected": 115, "executed": 115, "passed": 115},
+      "exact_corrected_child_cases": {"collected": 2, "executed": 2, "passed": 2}
+    },
+    "each_run_4432_source_SHA_before_after_equal": true,
+    "all_product_and_other4431_files_identical_across_runs": true,
+    "only_new_TEST_child_context_wrapper_changed_two_lines": true,
+    "literal_collection_JUnit_exact_and_failed_IDs_equal_retried_IDs": true,
+    "JUnit_seconds": 1385.893,
+    "JUnit_seconds_is_sum_not_parallel_wall_time": true,
+    "fresh_tmp_PostgreSQL_pidfiles_after_teardown": [],
+    "evidence_level": "Actual local SQLite/hash/CAS, signatures/flocks, official CLI reopening and own metadata writer commit followed by exit/SIGKILL. Root/PID1/native/GPU/current permission positives are TEST, not actual GPU/whole-host recovery acceptance.",
+    "coverage": [
+      "Open original signed root/borrower inventory inspection and independent existing Owned cleanup",
+      "Exact committed-cutoff successor replay after reply or metadata writer process loss, without private expected hash rewrite",
+      "Competing CLI cleanup, original signed writer lock denial and fresh central permission/ownership denial",
+      "Invalid signed bootstrap, actor, origin, hash and private input rejected; custody change during writer verification causes no cutoff",
+      "Same-inventory unrelated S1 head race denied before cutoff; extra history after cutoff never adopts an old approval",
+      "Native create Unknown remains Unknown after existing app cleanup; no physical/settlement authority"
+    ],
+    "preliminary_not_added": {
+      "baseline": {"executed": 2, "failed": 2},
+      "focused": {"executed": 45, "passed": 43, "TEST_fixture_member_fields_missing": 2},
+      "expanded": {"executed": 7, "passed": 7},
+      "custody_before_write_reproduction": {"executed": 1, "failed": 1},
+      "executed_events": 55,
+      "added_to_final_passes": 0
+    },
+    "full_project_collection": 0,
+    "full_project_regression": 0,
+    "actual_GPU_tests": 0
+  },
+  "preservation_and_supply": {
+    "SQL001_064_and_uv_lock_unchanged": true,
+    "original11_hashes_and_frozen45_unchanged": true,
+    "existing_TEST_bodies_and_other_product_AST_unchanged": true,
+    "historical_signed_raw_Unknown_Credit_slots_preserved": true,
+    "preserved35DB_access": false,
+    "development_package_files": 910,
+    "development_package_sha256": "b7aee88762b78c5af9d30670b2d250eae3e6a19561a65998f898e6862a7e9931",
+    "new_wheel_capsule_host_or_central_supply": 0,
+    "actual_ARM_b0b5_and_central317_are_prior_history": true,
+    "actual_cluster_host_GPU_service_DB_source_Unknown_Credit_read_or_change": 0,
+    "completed_TEST_ELFs_retained_on_backup_volume": 5,
+    "bytes_each": 15308675,
+    "retained_bytes_SHA_mode_owner_equal": true,
+    "raw_SQLite_socket_current_fixture_move_or_delete": 0,
+    "retention_mapping": "/tmp/gp-owned-cutoff.kV0R9zP6/finished-fixture-retention.json",
+    "inode_or_execution_authority_preservation_claim": false
+  },
+  "static": {"lint": true, "format_files": 5, "type_source_files": 3, "diff": true, "design_and_original11": true},
+  "audit": {
+    "path": "/tmp/gp-owned-cutoff.kV0R9zP6/audit-result.json",
+    "sha256": "edd1e379bbcf4573d448f7cc211ec7014711cb0edaf0bff290415654f29a075f",
+    "references": 76
+  },
+  "remaining": [
+    "Original native FD/Raw producer-wide loss independent preservation/control and blocked native in-flight or whole-host recovery",
+    "Qualified actual allocation/end/fence and same-execution source/S1/Raw/archive/headACK loss/retry/restart/currentness",
+    "Existing central nonzero GPU/LWS settlement and supported multinode training/inference",
+    "Same-installation official P2 journey/recovery and P3 deployment/fault/RPO/RTO acceptance, fixed RC and final whole regression"
+  ],
+  "first_release_complete": false
+}

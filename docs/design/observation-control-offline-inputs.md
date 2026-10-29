@@ -1,6 +1,12 @@
 # 관측 제어 offline 설치 입력과 최신 개발910의 공급 경계
 
-## 최신 개발910/6b17861a — 독립 정리 원래 S1 보존 / 미공급
+## 최신 개발910/b7aee887 — open GPU 목록 독립 정리 / 미공급
+
+[계약](owned-original-inventory-cutoff.md) · [검증](../evidence/owned-original-inventory-cutoff-2026-10-29.json). agent3모듈 변경·package payload **910파일 / b7aee88762b78c5af9d30670b2d250eae3e6a19561a65998f898e6862a7e9931**다. 기존 cutoff/공식 CLI/현재 권한과 journal을 사용하며 새 운영 script/native/SQL/source/회계기는 없다. 관련10전체파일 고유235통과(신규23)·수용 실행237/초기 TEST 준비2실패와 정확2재시험 통과 보존·감사76참조다.
+
+새 wheel/캡슐/host·중앙 공급0이며 실제 ARM b0b5/중앙317은 이전 이력이다. source4432 각 전후 동일·제품/나머지4431 동일·TEST child wrapper만 두 줄 보정·새/tmp PG 종료·35DB접근0이다. 다음 필수 FD/Raw 전체 생산자 소실 보존/제어와 실제 P1→동일P2/P3·고정RC 수용에 후보 보정을 함께 포함한다. 같은 설치/중지·Rancher 이동을 반복하지 않는다.
+
+## 이전 개발910/6b17861a — 독립 정리 원래 S1 보존 / 미공급
 
 [계약](independent-stop-existing-s1.md) · [검증](../evidence/independent-stop-existing-s1-2026-10-29.json). 기존 agent1모듈의 S1 재개방에 existing-only만 연결했다. package payload는 **910파일 / 6b17861a76f1b0438006ceeeb11de5aa8ffde40ec0c61174d01f0ea300ef2257**다. 관련9전체파일441수집/실행/통과(신규16)·같은4429 SHA·새/tmp PG 종료·감사57참조·전체 회귀0이다. 실제 CPU process fault와 TEST native 양성을 실제 GPU/host 복구로 올리지 않는다.
 

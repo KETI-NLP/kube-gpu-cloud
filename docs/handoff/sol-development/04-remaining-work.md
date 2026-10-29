@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 독립 metadata 정리·원래 S1 보존 / 관련441 통과
+## v0.829 후속 현재 — open GPU 목록의 독립 정리 / 고유235 통과
+
+[계약](../../design/owned-original-inventory-cutoff.md) · [검증](../../evidence/owned-original-inventory-cutoff-2026-10-29.json). 기존 공식 Owned CLI에서 원래 signed 목록을 existing-only S1의 전체 head/inventory CAS로 닫고, 정확한 마지막 cutoff 직후 상태만 old 승인 입력의 응답 유실 재개로 인정한다. 현재 Root/파일 custody를 느린 서명 재검사 뒤 쓰기 직전에 확인한다. 새 source/회계기/SQL 없이 기존 native 권한·flock/lease·Unknown을 유지하며 cutoff는 물리 반환/전체 실행 차단이 아니다.
+
+관련10전체파일 고유235수집/235통과(신규23)·실제 수용 수집/실행237·초기 TEST context 준비2실패/정확2재시험 통과 보존·중복 pass0·미해결 실패/오류/skip0·새/tmp PG 종료·감사76참조다. 제품/나머지4431 SHA 동일·각4432 전후 동일·TEST wrapper 두 줄만 보정했다. 개발910/b7aee887·agent3 미공급·실제 ARM b0b5/중앙317은 이전 이력·전체 회귀/실제GPU/35DB접근0·보존자료 유지다.
+
+**다음 필수:** 원래 native FD·Raw 생산자 전체 소실의 독립 보존/제어·막힌 IO/전체 host 복구와 적격 실제 allocation/end/fence→같은 실행 P1 source/S1/Raw/archive/headACK/current·기존 비영 GPU/LWS/지원 다중노드 정산→동일P2/P3·고정RC·최종 전수다. open inventory 정리·완료 중지/설치·Rancher 이동을 반복하거나 없는 Close/fact·새 source로 우회하지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 독립 metadata 정리·원래 S1 보존 / 관련441 통과
 
 [계약·경계](../../design/independent-stop-existing-s1.md) · [검증](../../evidence/independent-stop-existing-s1-2026-10-29.json). 기존 CLI의 생성 모드 재개방이 거절 전 대체 S1을 초기화하던4실패를 보정했다. 제품 AST는 existing-only keyword 한 곳뿐이며 기존 pin/header/snapshot·현재 Root/PID1/JobRemoved/empty/CAS·Unknown을 유지한다. 실제 로컬 CPU 부모 SIGKILL/EOF·기존 감시/EOF helper·SQLite writer 대기·새 CLI 재개·출력/Job 유실·독립 프로세스 경쟁과 원래 daemon Unknown/현재 populated1 거절을 검증했다. Root/native 양성은 TEST·실제 GPU/host 장애 수용이 아니다.
 

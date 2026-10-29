@@ -6,6 +6,8 @@ The signed bootstrap/key and native pins must still validate independently.
 """
 
 import copy
+import json
+from contextlib import closing
 
 from gpu_platform_evidence import digest
 from gpu_platform_evidence.node_observation import sha, shape
@@ -135,3 +137,58 @@ def verify_inventory(journal, plan):
         check(retained_plan.sha256 == ref["plan_sha256"])
     check(journal.host_read() == before)  # No cached positive across slow IO.
     return copy.deepcopy(inventory)
+
+
+def close_original_inventory(journal, plan, snapshot, expected_snapshot_sha256, *, current):
+    """Existing S1 admission cutoff only; caller approves the current Root actor.
+
+    No native effect/permission, source, owner, physical fence or accounting.
+    A lost response accepts ONLY the exact last cutoff successor of the approved
+    snapshot, never a refreshed hash or an arbitrary historical ancestor.
+    current is a deny-only custody guard; its return value grants no authority.
+    """
+    from gpu_platform_agent.nri_s1_install_journal import S1InstallJournal
+
+    current()
+    check(journal.host_read() == snapshot)
+    inventory = verify_inventory(journal, plan)
+    check(inventory["members"])
+    opened_inventory = inventory | {"closed": False}
+    body = dict(
+        phase="HostGPUReferencesClosed",
+        plan=plan.record(),
+        reference=None,
+        inventory_sha256=digest(opened_inventory),
+    )
+    previous = copy.deepcopy(snapshot)
+    if inventory["closed"]:
+        # _validate_full in host_read has already checked the entire immutable
+        # history. Still bind this replay to its LAST exact body/hash and head.
+        row = journal.c.execute(
+            "SELECT body,previous_hash,event_hash FROM events ORDER BY seq DESC LIMIT 1"
+        ).fetchone()
+        check(row is not None and json.loads(row[0]) == body and row[2] == snapshot["event_head"])
+        previous["operations"]["gpu_references"]["response"]["closed"] = False
+        previous["event_head"] = row[1]
+    check(digest(previous) == expected_snapshot_sha256)
+    expected = copy.deepcopy(previous)
+    expected["operations"]["gpu_references"]["response"]["closed"] = True
+    expected["event_head"] = digest(dict(previous_hash=previous["event_head"], body=body))
+    if inventory["closed"]:
+        check(expected == snapshot and journal.host_read() == snapshot)
+        current()
+        return snapshot, "AlreadyRecorded"
+    # Open only the SAME existing file. Never create/init a replacement S1.
+    with closing(S1InstallJournal(**journal.read_view_args, existing_only=True)) as writer:
+        check(writer.read_view_pin == journal.read_view_pin and writer.host_read() == snapshot)
+        check(verify_inventory(writer, plan) == inventory)
+        current()  # After slow signature/file IO, BEFORE the metadata CAS.
+        result = writer.host_gpu_reference(
+            plan.record(),
+            expected_inventory_sha256=digest(inventory),
+            expected_head=snapshot["event_head"],
+        )
+        check(result == "AdmissionClosed")
+        check(writer.host_read() == expected and journal.host_read() == expected)
+        current()
+    return expected, result

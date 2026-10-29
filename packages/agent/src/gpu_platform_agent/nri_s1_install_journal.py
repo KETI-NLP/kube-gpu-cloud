@@ -602,7 +602,9 @@ class S1InstallJournal:
             self.c.rollback()
             raise
 
-    def host_gpu_reference(self, plan, reference=None, *, expected_inventory_sha256=None):
+    def host_gpu_reference(
+        self, plan, reference=None, *, expected_inventory_sha256=None, expected_head=None
+    ):
         """Pre-effect reference/closed cutoff in SAME store; no schema/init/key.
 
         Native workers use their own rw connection to the already pinned file.
@@ -610,6 +612,10 @@ class S1InstallJournal:
         BEGIN IMMEDIATE serializes admission and closure across connections.
         """
         check(not self.read_only, "S1InstallJournalReadOnly")
+        if expected_head is not None:
+            from gpu_platform_evidence.node_observation import sha
+
+            sha(expected_head)
         check(os.getpid() == self.origin_pid, "S1InstallReadViewForked")
         check(
             self.read_view_pin
@@ -630,7 +636,10 @@ class S1InstallJournal:
                     "S1InstallReadViewChanged",
                 )
                 result = view.host_gpu_reference(
-                    plan, reference, expected_inventory_sha256=expected_inventory_sha256
+                    plan,
+                    reference,
+                    expected_inventory_sha256=expected_inventory_sha256,
+                    expected_head=expected_head,
                 )
             finally:
                 view.close()
@@ -656,6 +665,7 @@ class S1InstallJournal:
         self.c.execute("BEGIN IMMEDIATE")
         try:
             _, host, head = self._validate_full()
+            check(expected_head is None or head == expected_head, "S1GPUReferenceHeadChanged")
             old = host.get("gpu_references")
             result = None
             if old is not None:

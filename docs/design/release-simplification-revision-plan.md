@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 기존 독립 정리기의 원래 store만 사용
+## v0.829 후속 현재 — 기존 cutoff를 독립 Owned 정리에 재사용
+
+[계약](owned-original-inventory-cutoff.md) · [검증](../evidence/owned-original-inventory-cutoff-2026-10-29.json). 새 복구기 대신 기존 S1 cutoff와 공식 CLI를 연결했다. 원래 signed 목록·현재 명시 Root/파일 custody·expected snapshot·전체 head/inventory CAS, 정확한 마지막 cutoff successor 재개만 허용한다. 실제 정리는 기존 current 중앙/native 권한·flock/lease·Unknown을 유지한다. 참조 등록 닫기를 물리 반환·재실행 차단·정산 권위로 올리지 않는다.
+
+관련10전체파일 고유235통과(신규23)·수용 실행237(초기 TEST 준비2실패/정확2재시험 통과 보존)·중복 pass0·감사76참조·개발910/b7aee887 미공급이다. 제품/나머지4431 SHA 동일·새/tmp PG 종료·실제 변경/35DB접근/전수0이다. 다음은 native FD/Raw 전체 생산자 소실·막힌 IO/host 복구 잔여와 적격 실제 backend·같은 실행 P1 비영 정산/다중노드→동일P2/P3/RC·최종 전수다. 완료 open 목록 정리/중지/설치/관리 이동·선택 기능을 반복하지 않는다.
+
+## v0.829 후속 이력 — 기존 독립 정리기의 원래 store만 사용
 
 [계약](independent-stop-existing-s1.md) · [검증](../evidence/independent-stop-existing-s1-2026-10-29.json). 새 guardian/정리기 대신 기존 creator/empty-parent CLI를 재사용하고 S1 writer에 existing-only keyword 하나만 연결했다. 거절 전 missing/empty 대체파일을 생성/초기화하던4실패를 보정했으며 현재 Root/PID1·원래 job·empty·pin/snapshot/CAS·Unknown 검사는 유지한다. 실제 CPU 부모 SIGKILL/EOF와 writer 대기·독립 CLI/경쟁/유실을 기존 감시/EOF helper에 연결해 검증했다. Root/native 양성 TEST와 실제 GPU 수용은 구분한다.
 
