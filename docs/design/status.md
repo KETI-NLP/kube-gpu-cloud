@@ -1,5 +1,7 @@
 # v0.829 후속 현재 — 최초 deadline cgroup의 원래 FD 보존
 
+운영 확인(10월29일10:55 KST): 사용자 종료 요청의 기존 대상 Spark Ollama는 현재도 inactive/dead·PID0이고 전체 LWS0/원래 UID 부재다. 명시16명령 exit0·노드/helper 신원 전후 동일·추가 stop/disable/mask·host/GPU/DB 변경0이다. [원인·조치](unneeded-work-and-stop-2026-10-28.md#10월29일-현재-중지-상태-확인) · [실제 재확인](../evidence/unneeded-work-current-2026-10-29.json). 과거 health 내부 예외 미기록·Unknown은 실행 중이라는 뜻이 아니며, 중지 여부 재조사를 새 개발 티켓으로 반복하지 않는다. 아래 구현·시험 결과와 다음 native 부모 전달 작업은 그대로다.
+
 [계약·소유 경계·다음 연결](native-deadline-cgroup-fd-custody.md) · [검증](../evidence/native-deadline-cgroup-fd-custody-2026-10-29.json). 기존 CPU/GPU 최초 캡처가 읽은 cgroup FD를 닫고 보유자를 만들던 경계를 수정했다. 원래 FD를 열린 문맥 안에서 전달·검증·복제하고 기존 fresh-path 검사/동일 anchor→timer 이전을 유지한다. 취득 중 중단에는 자기 copy만 정리한다. agent2모듈/기존7메서드 변경·새 authority/wire/S1/SQL/회계기0이며 부모 native publication/전체 guardian 완성은 아니다.
 
 같은4412 SHA의 관련8전체파일 **고유242사례 통과(신규21)**다. 첫242는238통과/Go 준비오류4/제품 assertion 실패0, 기존 locked 모듈 캐시를 지정한 뒤 동일소스의 정확4개만 재실행해4통과했다. 수용 묶음의 실제 수집/JUnit 이벤트246·통과242/준비오류4 보존·중복 pass0·각 경고2·JUnit518.833초·새/tmp PG 종료·감사94참조다. 예비/변경 전·직전 다른7파일242는 가산0·전수0이다. 실제 개발호스트 FD/SCM/자기 CPU SIGKILL와 TEST native/PID1 캡처를 구분한다.

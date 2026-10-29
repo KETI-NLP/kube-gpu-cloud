@@ -23,3 +23,13 @@ gdm·nvidia-persistenced·RKE2 agent·Docker·containerd의 active 상태/MainPI
 명시 Kubernetes metadata/exec 명령은 조사18+중지15=**33개/exit0 33개**다. discovery 내부 HTTP 수는 이 숫자로 주장하지 않는다. 입력4395파일 SHA가 실제 조치 뒤에도 같다. SQL001..064·uv.lock·원본11/동결자료 유지·제품/scripts/TEST 변경0·새 pytest 수집/실행/통과0·전체 회귀0·새PG/보존35DB 접근0·감사48참조다. 과거331/173/전체 회귀를 이번 통과로 합산하지 않는다.
 
 다음 필수는 **P1-O3/R2 발행 전 내구 guardian/복구 입력과 적격 실제 allocation/end/fence 생산 경로**다. 같은 서비스 정지·원문 탐색·관리 이동의 반복으로 대체하지 않는다. 같은 실행의 P1-O2 source/S1/Raw/archive/headACK·유실/재전송/재시작/current·중앙 비영 GPU/LWS 정산·지원 다중노드→동일P2/P3·고정RC·최종 전수는 남는다. 이번 정상 중지는 GPU 수용·첫 배포판 완료가 아니다.
+
+## 10월29일 현재 중지 상태 확인
+
+기준 `7be3eab4`에서 사용자가 불필요 실행 종료·원인 파악을 다시 요청해, 기존 대상을 Spark Ollama로 해석하고 [현재 상태](../evidence/unneeded-work-current-2026-10-29.json)만 확인했다. UTC01:55:46(한국10:55:46)에 Ollama는 여전히 inactive/dead·MainPID0이고 RequiredBy/RequisiteOf/BoundBy/TriggeredBy는 비어 있다. 제품/packages/scripts/deploy/tests/pyproject 검색의 Ollama 참조0과 기존 판단을 대조했다. enabled는 그대로이므로 재부팅 후 재기동 가능성은 남으며 disable/mask 승인이나 실행으로 확대하지 않았다.
+
+전체 LWS0/기지 원래 UID 부재를 확인했다. gdm·persistenced·RKE2·Docker·containerd는 active/running이다. 현재 principal/exec 권한·kube-system UID·두 노드 UID/boot·기존 helper UID/image/container/restart/RO host mount를 전후 대조해 동일함을 확인했다. Kubernetes 명시16명령 모두 exit0이며 추가 stop0·GPU 조회/호출0·cluster object/host 설정 변경0·직접DB/35DB 접근0이다. 이번 현재성 확인은 과거 health 오류의 새 원인 증명이나 물리 반환·회계 해제가 아니다.
+
+정확한 내부 health 예외는 여전히 미기록이다. 중앙 외부 발행 뒤 S1/runtime 준비 전 실패한 구간과 원래 owner 소실 시 복구 입력 보존 문제를 구분한다. v620 사전 내구 metadata와 이후 수명 감시·FD 보존 보정은 이미 구현된 이력이며 반복하지 않는다. 다음 개발·시험은 최신 status의 원래 native anchor pidfd/cgroup FD를 S1/member/bootstrap 및 known peer/SELF와 대조해 독립 manager에 ACK 전 보존·grant 전 연결하고, ACK 유실/경쟁/자식 전체 종료를 검증하는 것이다. 실제 적격 GPU/end/fence·같은 실행 비영 정산/P1→P2→P3는 미완료다.
+
+제품 코드·시험 변경0이므로 새 pytest 수집/실행/통과0·전체 회귀0이다. 문서·JSON·링크 검사와 git diff를 검토하며, 과거 통과 수를 이번 시험으로 가산하지 않는다. 원문과 모델 파일은 삭제하지 않았다.

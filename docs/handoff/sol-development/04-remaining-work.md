@@ -2,6 +2,8 @@
 
 ## v0.829 후속 현재 — 원래 deadline cgroup FD 확보 / native 부모 전달이 다음
 
+사용자 종료 요청의 [10월29일 실제 재확인](../../evidence/unneeded-work-current-2026-10-29.json): Spark Ollama는 여전히 inactive/dead·PID0, 전체 LWS0이다. 추가 중지/disable/mask·host/GPU/DB 변경0·명시16명령 exit0이다. 불필요 실행 중지 건은 완료 이력이며 다음 native 부모 전달 구현을 대체하거나 같은 진단을 반복하지 않는다.
+
 [계약·필요 FD 구분](../../design/native-deadline-cgroup-fd-custody.md) · [검증](../../evidence/native-deadline-cgroup-fd-custody-2026-10-29.json). CPU/GPU 최초 캡처가 연 cgroup FD를 그대로 보유자에 전달·복제하고 중단에는 자기 사본을 정리한다. 기존 signed snapshot/anchor→timer/current·중앙 경로는 유지한다. 관련8전체파일 고유242통과(신규21)·같은4412 SHA다. 첫242는238통과/Go 캐시 준비오류4, 제품·TEST 소스 변경 없이 기존 locked cache로 정확4개 재실행4통과다. 실제 수집/JUnit 이벤트246·준비오류4 보존·중복 pass0·새/tmp PG 종료·감사94참조·전체 회귀/35DB접근0이다.
 
 실제 GET8 모두200/명시K8s16 exit0에도 원래 Unknown rev6/held180·quota6개2/2·기지UID ApiAbsent/Ineligible는 유지된다. 개발909/285a7bde는 agent2모듈 변경·미공급이고 실제 ARM b0b5/중앙317을 새 수용으로 올리지 않는다. 실제 mutation/host/GPU/source/Unknown/Credit 변경0·보존자료 유지다.

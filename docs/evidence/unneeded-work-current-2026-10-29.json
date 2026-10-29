@@ -1,0 +1,43 @@
+{
+  "baseline": "7be3eab482869d79f6bab6913dec8d7ea1e95f73",
+  "as_of_UTC": "2026-10-29T01:55:46.981087+00:00",
+  "interpretation": "Existing unnecessary service identified as Spark Ollama; not a request to stop platform or cluster services",
+  "actual": {
+    "node": "spark-6bd6",
+    "unit": "ollama.service",
+    "ActiveState": "inactive",
+    "SubState": "dead",
+    "MainPID": 0,
+    "UnitFileState": "enabled",
+    "automatic_start_after_boot_prevented": false,
+    "systemd_required_requisite_bound_trigger_reverse_dependencies_empty": true,
+    "cluster_LWS_count": 0,
+    "original_LWS_UID_present": false,
+    "protected_units_active_running": ["gdm.service", "nvidia-persistenced.service", "rke2-agent.service", "docker.service", "containerd.service"],
+    "principal_RBAC_namespace_node_boot_helper_identity_checked_before_after": true,
+    "identity_unchanged": true,
+    "explicit_Kubernetes_commands": 16,
+    "explicit_Kubernetes_commands_exit0": 16
+  },
+  "boundaries": {
+    "additional_stop_disable_mask_kill_reset_reboot": false,
+    "GPU_query_or_call": false,
+    "cluster_object_or_host_setting_change": false,
+    "direct_DB_or_preserved35_access": false,
+    "Unknown_Credit_quota_source_change": false,
+    "models_or_raw_deleted": false,
+    "physical_return_or_fence_authority": false,
+    "original_inner_health_error_still_not_recorded": true,
+    "Ollama_as_original_failure_root_cause_proven": false
+  },
+  "new_tests": {"collected": 0, "executed": 0, "passed": 0, "full_regression": false},
+  "private_references": [
+    {"path": "/tmp/gp-stop-current.w7H99cnJ/read.py", "sha256": "4d199f6af337d0357d8f23fe414537461005dc89ecc0f10b602b8374997b803a"},
+    {"path": "/tmp/gp-stop-current.w7H99cnJ/result.json", "sha256": "ede5265eac61663d4a5e8b05555b631888f9bb939119caa1654ab5e897c90d80"},
+    {"path": "/tmp/gp-stop-current.w7H99cnJ/units.json", "sha256": "7456925327420ba82914c12f0e984a6bb7becbd1a8e5dc3212579e7c90de4f16"},
+    {"path": "/tmp/gp-stop-current.w7H99cnJ/identity-before.json", "sha256": "e72cac125682e0498fe60635f0991c46fc249d5821a57c900125f0cd4711629f"},
+    {"path": "/tmp/gp-stop-current.w7H99cnJ/identity-after.json", "sha256": "e72cac125682e0498fe60635f0991c46fc249d5821a57c900125f0cd4711629f"}
+  ],
+  "next": "Native original anchor pidfd/cgroup FD publication to independent manager before grant; ACK loss/concurrency/whole-child loss tests, then qualified actual P1 and same-installation P2/P3",
+  "first_release_complete": false
+}
