@@ -1,0 +1,83 @@
+{
+  "date_KST": "2026-10-29",
+  "baseline": "a3e62c8b",
+  "development": "v0.829 follow-up",
+  "schema": "064",
+  "evidence_level": "LOCAL real CPU/Popen/process pidfd and fresh /tmp PG; service/publication/native positives include explicit TEST doubles",
+  "implementation": {
+    "agent_modules_changed": 2,
+    "existing_verified_process_pidfd_duplicated_no_PID_reopen": true,
+    "existing_service_stop_Event_reused": true,
+    "publication_ACK_then_watch_before_first_writable_S1": true,
+    "empty_poll_or_timeout_promoted_to_owner_death": false,
+    "watch_failure_promoted_to_owner_exit": false,
+    "creating_or_worker_thread_exit_promoted_to_whole_process_exit": false,
+    "existing_drain_and_uncertain_original_custody_retention_reused": true,
+    "close_only_own_duplicate_after_watcher_thread_ends": true,
+    "external_signal_native_IO_forced_cancellation_or_automatic_restart": false,
+    "central_cancel_refund_new_accounting_or_return_authority": false,
+    "existing_manager_serve_bootstrap_and_command_AST_outside_run_unchanged": true
+  },
+  "tests": {
+    "files": 10,
+    "cohorts": [238, 16],
+    "collected": 254,
+    "executed": 254,
+    "passed": 254,
+    "new_cases": 18,
+    "new_process_lifetime_cases": 17,
+    "new_startup_denial_order_case": 1,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings_each_cohort": 2,
+    "JUnit_seconds_each_cohort": [380.655, 8.719],
+    "JUnit_seconds_total": 389.374,
+    "literal_collection_JUnit_exact_and_no_duplicate_cases": true,
+    "source_files_SHA_verified": 4403,
+    "same_source_between_cohorts_and_before_after": true,
+    "fresh_tmp_PostgreSQL_pidfiles_after_teardown": 0,
+    "whole_project_regression_executed": 0,
+    "static_lint_format_target_type_diff_design": "passed"
+  },
+  "earlier_attempts_not_summed": {
+    "first_related_collected_and_executed": 238,
+    "first_related_passed": 237,
+    "first_related_failed": 1,
+    "first_related_errors_and_skipped": 0,
+    "cause": "Existing positive orchestration fixture globally replaced Event/Thread; isolated explicit TEST watcher in that test only",
+    "focused_passed": 17,
+    "fixture_order_comparison_passed": 2,
+    "previous_source_EOF_passed": 16,
+    "product_identity_or_supervision_checks_relaxed": false,
+    "initial_audit_system_Python_missing_dependency_corrected_with_repository_venv": true
+  },
+  "supply_and_preservation": {
+    "development_package_files": 909,
+    "development_package_sha256": "b0b5caecaa752ec92ae9923dfdc2b2f9366dee06f91e3b8a119d1e81a1f330e2",
+    "changed_from_supplied_26f4": [
+      "gpu_platform_agent/runtime_kubelet_command.py",
+      "gpu_platform_agent/runtime_kubelet_manager.py"
+    ],
+    "new_wheel_capsule_build_or_actual_host_central_supply": false,
+    "last_actual_ARM_package_prefix": "26f4c963",
+    "last_actual_central_package_prefix": "317ef965",
+    "actual_cluster_requeried": false,
+    "actual_cluster_GPU_source_key_Unknown_Credit_changes": false,
+    "SQL64_uv_lock_original11_frozen45_preserved": true,
+    "preserved35DB_access": false
+  },
+  "audit": {
+    "path": "/tmp/gp-manager-watch.kX8CZQ9H/audit-result.json",
+    "sha256": "b05cbcd5c1b028f28b94a5b93309d53dd37f633f6f79c14ed6ee528bf3b22c3f",
+    "references": 67
+  },
+  "not_proven": [
+    "Watcher survives loss of its own frontend child interpreter or host",
+    "Forced cancellation or race-free instant stop of issued native IO",
+    "Qualified actual full GPU allocation/backing end/fence",
+    "Actual nonzero GPU/LWS/multinode settlement and same-install P2/P3/RC acceptance"
+  ],
+  "next": "Supply changed909/b0b5 through official offline path and installed CPU lifetime tests; durable recovery for child/host loss or blocked native IO and actual qualified allocation/end/fence; same-execution P1/nonzero settlement/multinode, same-install P2/P3/fixed RC/final regression",
+  "first_release_complete": false
+}

@@ -402,6 +402,30 @@ def test_official_successful_publication_precedes_first_writable_S1(
     )  # Explicit private TEST primary, same real pin policy.
     publication_value(value, prepared)
     events = []
+    from gpu_platform_agent import runtime_kubelet_manager as managers
+
+    class TESTManagerLifetime:
+        """This helper fakes Event/Thread globally; real watcher tests are separate."""
+
+        def __init__(self, manager, stop):
+            manager.inspect()
+            self.manager = manager
+            self.closed = False
+            events.append("watch")
+
+        def current(self):
+            assert not self.closed
+            self.manager.inspect()
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_):
+            self.current()
+            self.closed = True
+            events.append("watch.close")
+
+    monkeypatch.setattr(managers, "OriginalManagerLifetime", TESTManagerLifetime)
     a, b = socket.socketpair(socket.AF_UNIX, socket.SOCK_SEQPACKET)
     with a, b:
         value["resource_publication"].update(
@@ -423,15 +447,47 @@ def test_official_successful_publication_precedes_first_writable_S1(
                     original_port = port
 
                     def port(*args, **kwargs):
-                        assert events == ["publish"]
+                        assert events == ["publish", "watch"]
                         events.append("configured")
                         return original_port(*args, **kwargs)
 
                 monkeypatch.setattr(target, name, port)
 
         fixtures.supervise((value, write), prepared, Ports(), capfd, None)
-        assert events == ["publish", "configured"]
+        assert events == ["publish", "watch", "configured", "watch.close"]
         os.fstat(a.fileno())
+
+
+def test_manager_supervision_must_arm_after_publication_before_first_writable_S1(
+    whole, prepared, monkeypatch, capfd
+):
+    from gpu_platform_agent import runtime_kubelet_manager as managers
+
+    value, write, _, _ = whole
+    publication_value(value, prepared)
+    calls = []
+    a, b = socket.socketpair(socket.AF_UNIX, socket.SOCK_SEQPACKET)
+    with a, b:
+        value["resource_publication"].update(
+            fd=a.fileno(), manager_fd=prepared["values"]["kubelet"].fd
+        )
+
+        def published(resources, guard, channel, manager):
+            manager.inspect()
+            calls.append("publish")
+
+        def rejected(manager, stop):
+            manager.inspect()
+            calls.append("watch")
+            raise OSError("TEST private supervision failure")
+
+        monkeypatch.setattr(module, "publish_resources", published)
+        monkeypatch.setattr(managers, "OriginalManagerLifetime", rejected)
+        monkeypatch.setattr(command, "_configured", lambda *a, **k: pytest.fail("writable S1"))
+        assert command.run("--serve-kubelet", write(value)) == 1
+        assert calls == ["publish", "watch"]
+        assert capfd.readouterr().err == "RuntimeOriginalKubeletStartupRejected\n"
+        prepared["values"]["kubelet"].inspect()
 
 
 PRODUCER = r"""import json,os,socket,sys

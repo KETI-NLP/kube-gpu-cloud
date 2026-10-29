@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — 설치 제어 EOF의 원래 frontend 중지 누락 보정
+# v0.829 후속 현재 — 원래 manager 프로세스 소실을 기존 중지 경로에 연결
+
+[계약·한계](original-manager-lifetime.md) · [검증](../evidence/original-manager-lifetime-2026-10-29.json). 기존 publication ACK 후 원래 manager pidfd를 유지·복제해 별도 스레드로 감시하고 실제 종료/감시 실패에 기존 서비스 stop Event를 설정한다. 첫 writable S1 전 준비/current·요청/기동/current를 확인한다. 빈 poll/일부 스레드 종료는 전체 프로세스 종료가 아니며, 자기 duplicate만 정리하고 기존 drain/미확정 custody retention을 재사용한다. 새 PID 탐색/신호·강제 native IO 취소·물리 반환/fence·중앙 환급 권위는 없다. 자식 자체/host 소실을 견디는 별도 fault domain은 아니다.
+
+같은4403 SHA의 관련9파일238 + EOF1파일16 = **중복 없는254수집/254실행/254통과(신규18)**·실패/오류/skip0·각 경고2·JUnit389.374초·collection/JUnit exact·새/tmp PG teardown/pidfile0·정적 검증·감사67참조다. 초기237통과/1실패는 전역 Thread/Event TEST 대역 충돌로 해당 positive 시험 안에서만 분리했고, 예비17/2/옛EOF16은 가산0이다. 제품 gate·SQL64/lock/원본11/동결45/35DB는 유지한다. 새 전체 프로젝트 회귀0이다.
+
+개발909/**b0b5caec…**는 agent2모듈 변경이며 새 wheel/캡슐/실제 host·중앙 공급은 아직0이다. 실제 ARM26f4/중앙317은 이전 수용이며 이번 cluster 재조회/GPU/source/키/Unknown/Credit 변경0이다. **다음 개발·시험:** 새 보정의 공식 offline 공급·설치 CPU 수명 검증→자식 자체/host 소실·막힌 in-flight 내구 복구 및 적격 실제 allocation/end/fence→같은 실행 P1 source/S1/Raw/archive/headACK 장애·재전송/재시작/current·기존 비영GPU/LWS/지원 다중노드→동일P2/P3/고정RC·최종 전수다. 이미 중지한 Ollama/완료 EOF·v620 준비·Rancher 이동을 반복하지 않는다. 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 설치 제어 EOF의 원래 frontend 중지 누락 보정
 
 [구현·한계](original-installer-eof-guardian.md) · [검증](../evidence/original-installer-eof-guardian-2026-10-28.json). 원래 프레임이 살아 있어도 입력 EOF에서 frontend stop 없이 custody만 보존하던 공백을 로컬9실패로 재현했다. 설치자1파일/helper1·기존 EOF 호출1곳에서 기존 소유 pidfd/단회 stop을 요청한 뒤 결과/중단과 무관하게 같은 FD/stack을 기존 retention에 보존한다. timeout/관측 누락은 EOF가 아니며 자동 restart/close/restore·중앙 취소/환급·새 권위는 없다. helper/단일 호출/typing import 외 AST는 같다.
 

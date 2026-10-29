@@ -1,6 +1,10 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 복구 보정 offline909/26f4c963 공급
+## v0.829 후속 현재 — 원래 manager 수명 감시 / 개발909/b0b5 미공급
+
+[최신 상태](../../design/status.md) · [계약](../../design/original-manager-lifetime.md) · [검증](../../evidence/original-manager-lifetime-2026-10-29.json). 원래 manager process pidfd 종료를 기존 서비스 stop Event·drain/미확정 custody 보존에 연결했다. 관련254수집/실행/통과(신규18)·실제 cluster/GPU/Unknown/Credit 변경/35DB접근0이다. 개발909/b0b5의 agent2모듈은 실제 ARM26f4/중앙317과 달라 새 공식 offline 공급·설치 CPU 수명이 다음이다. 자식 자체/host 소실·막힌 IO 내구 복구·적격 실제 allocation/end/fence→같은 실행 P1/비영GPU/LWS/지원 다중노드→동일P2/P3/고정RC·최종 전수는 남으며 첫 배포판 미완료다. Rancher 이동·완료 진단/서비스 중지를 반복하지 않는다.
+
+## v0.829 후속 이력 — 복구 보정 offline909/26f4c963 공급
 
 [최신 상태](../../design/status.md) · [입력·전달본](../../design/observation-control-offline-inputs.md) · [검증](../../evidence/raw-recovery-offline-inputs-2026-10-28.json). 새 wheel7/양 아키텍처 V6·FIRST/installer 공급과 설치909/보정 TEST8·staging16사례/child18을 확인했다. 실제 host/ARM/GPU/source 수용이 아니며 직전331은 같은 소스 재사용·새 pytest/새PG/전체 회귀0이다. 다음은 적격 실제 backend/원래 복구·위험 격리 조건과 같은 실행 P1/비영GPU/LWS/다중노드→동일P2/P3/RC·최종 전수다. 실제 변경·35DB 접근·Rancher 이동0·첫 배포판 미완료다.
 

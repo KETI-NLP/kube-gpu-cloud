@@ -45,6 +45,121 @@ raise SystemExit(serve_original_child(*sys.argv[1:]))
 """
 
 
+class OriginalManagerLifetime:
+    """Deny-only supervision of an already-held original process pidfd.
+
+    Stop only the existing service Event, never signal/discover another PID,
+    cancel a native operation, release custody or manufacture a return fact.
+    A blocked service retains this watcher in its existing ExitStack.
+    """
+
+    def __init__(self, manager, stop):
+        check(type(manager) is KernelProcessHandle and type(stop) is threading.Event)
+        self.manager, self.stop = manager, stop
+        self.original = manager.inspect()
+        self.pid = os.getpid()
+        check(self.original.pid != self.pid)
+        self.fd = self.thread = None
+        self.closed = self.failed = self.owner_exited = False
+        self.finished = threading.Event()
+        self.lock = threading.RLock()
+        try:
+            self.fd = os.dup(manager.fd)
+            os.set_inheritable(self.fd, False)
+            self.fd_pin = file_identity(os.fstat(self.fd))
+            check(self.fd_pin == file_identity(os.fstat(manager.fd)))
+            check(os.readlink(f"/proc/self/fd/{self.fd}") == "anon_inode:[pidfd]")
+            check(manager.inspect() == self.original)
+            self.thread = threading.Thread(
+                target=self._watch, name="original-manager-lifetime", daemon=True
+            )
+            self.policy = self._policy()
+            self.thread.start()
+            self.current()
+        except BaseException:
+            try:
+                self.close()
+            except BaseException:
+                pass  # Preserve the original interruption; never publish this failed watcher.
+            raise
+
+    def _policy(self):
+        return (
+            self.manager,
+            self.original,
+            self.fd,
+            self.fd_pin,
+            self.stop,
+            self.finished,
+            self.thread,
+            self.pid,
+            self.lock,
+        )
+
+    def _owned(self):
+        check(os.getpid() == self.pid and not self.closed and self.policy == self._policy())
+        check(self.fd is not None and file_identity(os.fstat(self.fd)) == self.fd_pin)
+
+    def _watch(self):
+        try:
+            self._owned()
+            assert self.fd is not None
+            poll = select.poll()
+            poll.register(self.fd, select.POLLIN)
+            while not self.finished.is_set():
+                self._owned()
+                events = poll.poll(100)  # Empty poll is NOT owner death or release.
+                self._owned()
+                if self.finished.is_set():
+                    return
+                if events:
+                    check(
+                        len(events) == 1
+                        and events[0][0] == self.fd
+                        and events[0][1] & (select.POLLIN | select.POLLHUP)
+                        and not events[0][1] & ~(select.POLLIN | select.POLLHUP)
+                    )
+                    self.owner_exited = True  # Kernel process exit only, not GPU return.
+                    self.stop.set()
+                    return
+        except BaseException:
+            self.failed = True
+            self.stop.set()  # Failed supervision denies service; no inferred death fact.
+
+    def current(self):
+        with self.lock:
+            self._owned()
+            check(not self.failed and not self.owner_exited and not self.finished.is_set())
+            check(self.thread is not None and self.thread.is_alive())
+            check(self.manager.inspect() == self.original)
+            self._owned()
+            check(not self.failed and not self.owner_exited)
+
+    def close(self):
+        check(os.getpid() == self.pid)
+        with self.lock:
+            if self.closed:
+                return
+            if hasattr(self, "policy"):
+                check(self.policy == self._policy())
+            self.finished.set()
+            if self.thread is not None and self.thread.ident is not None:
+                self.thread.join(timeout=2)
+                check(not self.thread.is_alive())  # Never close/reuse a polled FD early.
+            if self.fd is not None:
+                if hasattr(self, "fd_pin"):
+                    check(file_identity(os.fstat(self.fd)) == self.fd_pin)
+                os.close(self.fd)
+                self.fd = None
+            self.closed = True  # Only our duplicate; no live-manager/creation prerequisite.
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        self.close()
+
+
 def serve_original_child(path, control_path, control_pin, kubelet_fd, route_directory):
     """Product entry only; fixed argv/data, never a caller selected callable."""
     from gpu_platform_agent.runtime_kubelet_command import run

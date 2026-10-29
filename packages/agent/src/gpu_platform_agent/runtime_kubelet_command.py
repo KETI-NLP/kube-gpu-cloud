@@ -430,6 +430,13 @@ def run(
     previous = {}
     errors = []
     stop = threading.Event()
+    manager_lifetime = None
+
+    def manager_current():
+        if manager_lifetime is not None:
+            manager_lifetime.current()
+            check(not stop.is_set())
+
     try:
         check(command in COMMANDS or command == ACTIVATE_CHECKED)
         handoff_args = (route_directory, kubelet_fd, kubelet_identity)
@@ -627,14 +634,19 @@ def run(
                     publication_channel,
                     publish_resources,
                 )
+                from gpu_platform_agent.runtime_kubelet_manager import OriginalManagerLifetime
 
                 check(resources is not None)
                 with publication_channel(publication["fd"]) as channel:
-                    with KernelProcessHandle(
-                        identity(publication["manager_identity"]),
-                        kernel_fd=publication["manager_fd"],
-                    ) as held_manager:
-                        publish_resources(resources, custody, channel, held_manager)
+                    held_manager = stack.enter_context(
+                        KernelProcessHandle(
+                            identity(publication["manager_identity"]),
+                            kernel_fd=publication["manager_fd"],
+                        )
+                    )
+                    publish_resources(resources, custody, channel, held_manager)
+                manager_lifetime = stack.enter_context(OriginalManagerLifetime(held_manager, stop))
+            manager_current()
             journal, manager, host, daemon = _configured(
                 startup,
                 readonly=False,
@@ -646,13 +658,16 @@ def run(
                 previous[sig] = signal.signal(sig, lambda *_: stop.set())
             runtime = OriginalGPUHostRuntime(host, **options)
             try:
+                manager_current()
                 execution = OriginalGPUHostExecution(runtime, startup["execution"])
+                manager_current()
                 runtime.start(self_custody=custody, **daemon)
                 custody.current()
                 if handoff is not None:
                     handoff.current()
                 if view is not None:
                     view.current()
+                manager_current()
                 execution.prepare()  # NEVER eagerly Run/Create/Start on behalf of kubelet.
                 if handoff is not None:
                     handoff.current()
@@ -668,6 +683,7 @@ def run(
                     **value["frontend"],
                     **({} if primary is None else {"primary": primary}),
                 )
+                manager_current()
                 ingress = owner.start()
                 custody.current()
                 if handoff is not None:
@@ -676,6 +692,7 @@ def run(
                 def serve():
                     try:
                         while not stop.is_set():
+                            manager_current()
                             if handoff is not None:
                                 handoff.current()
                             owner.current()
@@ -706,6 +723,7 @@ def run(
                     flush=True,
                 )
                 while not stop.wait(0.2):
+                    manager_current()
                     custody.current()
                     if handoff is not None:
                         handoff.current()
@@ -715,6 +733,8 @@ def run(
                     if view is not None:
                         view.current()
                 check(not errors)
+                if manager_lifetime is not None:
+                    manager_lifetime.current()  # Owner loss is not a successful normal shutdown.
                 return 0
             finally:
                 stop.set()

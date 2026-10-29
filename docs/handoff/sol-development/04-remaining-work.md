@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — EOF의 원래 frontend 중지 보정 / 전체 프레임 소실 복구 잔여
+## v0.829 후속 현재 — 원래 manager 수명 감시 / 실제 공급과 전체 소실 복구 잔여
+
+[계약](../../design/original-manager-lifetime.md) · [검증](../../evidence/original-manager-lifetime-2026-10-29.json). publication ACK 뒤 이미 검증된 원래 process pidfd를 유지·감시해 기존 서비스 stop Event에 연결했다. S1 쓰기 전 감시 준비·current 실패를 거절하며 빈 poll/부분 스레드 종료는 전체 소실로 올리지 않는다. 자기 FD만 정리하고 기존 drain/retention·중앙 회계 경로는 유지한다. 자식 자체/host 소실·막힌 native IO 강제 취소·GPU 반환/fence 수용은 아니다.
+
+관련10파일254수집/실행/통과(238+16·신규18)·실패/오류/skip0·같은4403 SHA·새/tmp PG 종료·감사67참조다. 초기237통과/TEST 충돌1실패와 예비17/2/옛EOF16은 가산0이며 제품 gate를 완화하지 않았다. 개발909/b0b5는 agent2모듈 변경·미공급이다. 실제 ARM26f4/중앙317·SQL64/lock/원본11/동결45 유지·실제 변경/35DB접근/전체 회귀0이다.
+
+**다음 개발·시험:** 새909/b0b5 공식 offline 공급·설치 CPU 수명 검증→P1-O3/R2 자식 자체/host 소실·막힌 in-flight 내구 복구·적격 실제 allocation/end/fence→같은 실행 P1-O2 source/S1/Raw/headACK 유실·재전송/재시작/current·기존 비영GPU/LWS/지원 다중노드 정산→동일P2/P3/고정RC·최종 전수다. 완료한 EOF·v620 준비·Ollama 중지·같은 진단을 반복하거나 Rancher 이동을 필수로 만들지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — EOF의 원래 frontend 중지 보정 / 전체 프레임 소실 복구 잔여
 
 [계약](../../design/original-installer-eof-guardian.md) · [검증](../../evidence/original-installer-eof-guardian-2026-10-28.json). 활성화된 원래 프레임의 제어 입력 EOF에서 기존 단회 frontend stop을 요청하고 성공/실패 모두 원래 custody를 보존하도록 설치자1파일을 보정했다. 신규16 포함 관련14파일389수집/실행/통과·실패/오류/skip0·4400 SHA·새/tmpPG 종료·감사59참조다. 긴 socket 경로의 초기328통과/22실패/39오류는 보존하고 소스/389목록 동일·짧은 새/tmp에서 재실행했다. 새 전체 회귀·실제 pilot/GPU/source/Unknown/Credit/35DB 접근·변경0이다. package909/26f4 불변으로 재빌드0이다.
 

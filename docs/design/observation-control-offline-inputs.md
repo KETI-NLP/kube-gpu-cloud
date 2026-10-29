@@ -1,6 +1,12 @@
 # 관측 제어 최신909의 offline 설치 입력
 
-## 최신 설치자 보정과 공급 구분 — EOF guardian은 embedded 프레임
+## 현재 개발909/b0b5 — manager 수명 감시2모듈 / 새 공급 필요
+
+[계약](original-manager-lifetime.md) · [검증](../evidence/original-manager-lifetime-2026-10-29.json). 원래 process pidfd 감시를 기존 서비스 stop 경로에 연결한 `runtime_kubelet_command.py`·`runtime_kubelet_manager.py`가 직전26f4 공급과 다르다. 개발909 SHA `b0b5caecaa752ec92ae9923dfdc2b2f9366dee06f91e3b8a119d1e81a1f330e2`이며 **새 wheel/양 아키텍처 캡슐·설치 CPU 수명 검증이 다음**이다. 이번 빌드/실제 공급0·관련254수집/실행/통과(신규18)·전체 회귀0이다. 아래 “package 불변/재빌드 안 함”은 이전 EOF-only 증분 당시 이력이다.
+
+기존 실제 ARM26f4 비활성 설치와 중앙317은 이번 감시자를 포함하지 않는다. 옛 입력/원문·SQL64/lock/원본11/동결45를 보존하고 기존 공식 공급 경로를 사용해야 한다. 새 공급/CPU 시험도 GPU/source/S1/실제 물리 반환·fence·정산 수용은 아니다. 이번 actual cluster 재조회/변경·35DB접근0이다.
+
+## 이력 설치자 보정과 공급 구분 — EOF guardian은 embedded 프레임
 
 [EOF 계약](original-installer-eof-guardian.md) · [검증](../evidence/original-installer-eof-guardian-2026-10-28.json). 설치자 `runtime_original_native_frame`의 EOF stop 연결만 바뀌었고 package909/26f4·native·별도 FIRST probe·uv.lock은 그대로다. wheel/캡슐을 재빌드하지 않는다. 공식 packet이 현재 프레임 소스를 내장하지만 이번 실제 전송/host 기동0이다. 아래 ARM 실제 설치와 중앙317의 이력을 이 guardian의 실제 GPU/복구 수용으로 올리지 않는다. 관련389수집/실행/통과는 로컬 CPU/새/tmp PG·신규16이며 전체 회귀/35DB 접근0이다.
 

@@ -1,6 +1,12 @@
 # P1-O3/R2-A — 실제 기동 대상의 전체 소스 cohort 정합
 
-## 최신 로컬 복구 보정 — 입력 EOF의 원래 frontend 단회 stop
+## 최신 개발 소스 — manager 수명 감시909/b0b5 / 실제 공급 전
+
+[계약](original-manager-lifetime.md) · [검증](../evidence/original-manager-lifetime-2026-10-29.json). agent2모듈의 manager process pidfd 감시를 기존 stop Event·drain/retention에 연결했다. 개발909 SHA는 `b0b5caecaa752ec92ae9923dfdc2b2f9366dee06f91e3b8a119d1e81a1f330e2`이며 새 wheel/캡슐/host/중앙 공급은 아직0이다. 아래 실제 ARM26f4/중앙317 이력에는 이 감시자가 없다. 이번 실제 환경 재조회·GPU/source/Unknown/Credit 변경·35DB접근0이다.
+
+관련254수집/실행/통과(신규18)·동일4403 SHA·새/tmp PG 종료·감사67참조는 로컬 CPU/TEST 수용이다. 자식 자체/host 소실·막힌 native IO·실제 full allocation/end/fence는 미해결이다. 다음은 새 보정 공식 공급/설치 CPU 수명→그 실제 P1 조건·같은 실행 source/S1/Raw/headACK/current·비영GPU/LWS/지원 다중노드 정산→동일P2/P3/고정RC·최종 전수다. 완료 설치나 진단을 반복하지 않는다.
+
+## 이력 로컬 복구 보정 — 입력 EOF의 원래 frontend 단회 stop
 
 [계약](original-installer-eof-guardian.md) · [검증](../evidence/original-installer-eof-guardian-2026-10-28.json). 설치자 프레임이 살아 있는 EOF 경로에 기존 frontend stop을 연결하고 결과와 무관하게 같은 FD/custody를 보존한다. 관련389수집/실행/통과(신규16)·4400 SHA·새/tmpPG 종료·감사59참조다. 첫 관련328/22실패/39오류는 길이 초과 fixture 경로를 짧은 새/tmp로 바로잡아 소스/389목록 동일 재실행했다. source/권한/회계 gate는 완화하지 않는다.
 

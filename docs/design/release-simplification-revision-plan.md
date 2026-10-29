@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — EOF 중지와 미확정 원래 custody 보존을 분리
+## v0.829 후속 현재 — 원래 pidfd·기존 중지/보존 경로 재사용
+
+[계약](original-manager-lifetime.md) · [검증](../evidence/original-manager-lifetime-2026-10-29.json). 별도 owner 채택/회계기/프로토콜 대신 이미 전달된 manager process pidfd와 서비스 stop Event를 재사용한다. ACK 뒤 감시 준비를 S1 쓰기 전에 확인하고 기존 drain/실패 retention으로 연결했다. 빈 poll·부분 스레드 종료·감시 오류를 물리 반환/fence로 올리지 않는다. 자식 자체/host 상실·진행 중 native IO의 강제 취소는 미해결이다.
+
+관련254수집/실행/통과(신규18)·초기/예비 가산0·실제 변경/35DB접근/전체 회귀0이다. 개발909/b0b5는 agent2모듈 변경으로 **새 공식 공급이 필요**하며 이전26f4 설치/중앙317 수용과 다르다. 다음은 그 공급·설치 CPU 수명→전체 소실/막힌 IO 내구 복구·적격 실제 backend→같은 실행 P1/비영GPU/LWS/다중노드→동일P2/P3/고정RC·최종 전수다. 완료 EOF·v620 준비·Ollama 중지·Rancher 이동/선택 기능으로 종료 조건을 늘리지 않는다.
+
+## v0.829 후속 이력 — EOF 중지와 미확정 원래 custody 보존을 분리
 
 [계약](original-installer-eof-guardian.md) · [검증](../evidence/original-installer-eof-guardian-2026-10-28.json). 기존 EOF retention은 유지하면서 원래 frontend 단회 stop 요청만 먼저 연결했다. 중지 성공도 GPU 반환/정산이 아니며 실패/중단에는 같은 원래 FD/stack을 보존한다. 기존 stop의 현재 소유/pidfd/단회 검사와 중앙 회계 경로를 재사용하고 새 authority·저널·회계기를 만들지 않는다. 설치자1파일·신규16·관련389수집/실행/통과·초기/예비 가산0·실제 변경/35DB 접근0이다.
 
