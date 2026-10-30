@@ -1,6 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 같은927의 독립 중앙066 설치·기본 TLS/CLI 완료
+## v0.829 후속 현재 — 두 노드927·같은 중앙 source4 연결 완료
+
+[실제 범위·다음](operating-host-source-connection.md) · [검증](../evidence/operating-host-source-connection-2026-10-30.json).
+AMD 같은927 공식 설치·ARM 기존927 유지·같은 v0829에 allocation/운영 source4 등록/replay/FIRST·정상CLI16exit0이다.
+원래 키/epoch 보존·별도 helper current/hash 대조·임시4객체 UID 정리·quota 사용0·관련407수집/실행/통과다.
+실제 raw/S1·GPU계산/정산은0이며 전체32,469은 직전 수집만·이번 전수0·제품/script/TEST·SQL66/보호 자료 유지다.
+
+다음은 **같은 설치와 네 source를 재사용**하는 원래 host bootstrap·grant 전 운영 policy/pin·NRI/live custody,
+실제 비영GPU/LWS의 원문/headACK/current·유실/재전송/재시작·기존 독립 심사/원자 정산/정산 후 claim·지원 다중노드다.
+이어 동일P2/P3/RC·고정 전수이며 FIRST pending을 양성 head로 올리거나 완료 설치/등록·backing 연구·반복 승인을 새 gate로 만들지 않는다.
+
+## v0.829 후속 이력 — 같은927의 독립 중앙066 설치·기본 TLS/CLI 완료
 
 [실제 수용·경계](operating-central-independent-install.md) · [검증](../evidence/operating-central-independent-install-2026-10-30.json).
 같은 이미지로 새 v0829 제품/trial32객체를 공식 경로에 설치·원래3Job/schema066/5DB역할·4Pod Ready/restart0·

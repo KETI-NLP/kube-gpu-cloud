@@ -1,6 +1,29 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-30 현재 — 실제 독립 중앙066의 공식 설치·TLS·기본 CLI
+## 2026-10-30 현재 — 같은927 두 노드·독립 중앙 source4 연결
+
+[실제 계약·다음](../../design/operating-host-source-connection.md) · [검증](../../evidence/operating-host-source-connection-2026-10-30.json).
+같은 v0829·현재 주체/UID/boot/helper/정확 API 목적지를 확인하고 기존 승인 범위에서 순차 실행했다.
+AMD 공식 단회 설치/CLI27/제품927/45artifact·ARM927 유지 뒤 각 allocation/운영 material prepare→등록→정확 replay→FIRST로
+정상16CLI를 확인했다. 키/source token은 원래 host에만 보존했다. 별도 입력 거절2건은 통과 수에서 제외했다.
+AMD 잘못된 FIRST leaf는 mkdir 전·Spark own emptyDir0777는 키 생성 전 거절을 확인하고 원래 키/계획을 보존해 입력만 고쳤다.
+quota dry-run 거절은 AMD 원래 UID 정리 후 Spark 순차 실행으로 처리·quota/제품 guard 확장0이다.
+자기 Pod/정책4객체 UID 정리 뒤 별도 helper가 원래42/43 source파일 SHA·옛31/45 manifest·등록4 현재성을 실제TLS로 대조했다.
+session/retained/ACK0·FIRST pending은 실제 양성 head/GPU 반환·정산 근거가 아니다.
+
+같은4543 SHA에서 관련6전체파일 `test_runtime_pilot_inputs.py`, `test_runtime_allocation_material.py`,
+`test_runtime_release_material.py`, `test_runtime_allocation_source_install.py`,
+`test_runtime_allocation_source.py`, `test_runtime_release_source.py`를 **407수집/407실행/407통과**했다.
+신규/실패/오류/skip0·경고2·최종 pytest/runner exit0·새TMP PG pidfile0·보존35DB 미접촉이다.
+외부 양성 fixture는 TEST·실제 설치/등록CLI와 합산0·전체32,469은 직전 수집만·이번 전수0이다.
+제품/script/TEST·SQL001..066/lock/원본11/동결45 보존·감사124참조는 비공개
+`.local/regression-evidence/operating-host-sources-20261030/audit.json`에 고정했다.
+
+다음은 같은 v0829/927/네 source의 원래 host bootstrap·grant 전 운영 policy/pin·NRI/live custody→실제 비영GPU/LWS의
+두 원래 S1/raw/archive/headACK·유실/재전송/재시작/current·기존 독립 심사/원자 정산/정산 후 claim·지원 다중노드다.
+이어 동일P2 전체 사용자/제한 자격/복구→P3 배포/운영/복구/RPO-RTO/RC·고정 전수다. 완료한 설치/등록은 반복하지 않는다.
+
+## 2026-10-30 이력 — 실제 독립 중앙066의 공식 설치·TLS·기본 CLI
 
 [실제 계약·다음](../../design/operating-central-independent-install.md) · [검증](../../evidence/operating-central-independent-install-2026-10-30.json).
 기존 승인/환경·8개 보존 namespace UID·native CA/Service/단일 ready EndpointSlice/Longhorn을 대조했다.

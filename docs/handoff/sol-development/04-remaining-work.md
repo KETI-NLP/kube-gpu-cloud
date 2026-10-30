@@ -1,6 +1,24 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 같은927의 독립 중앙066 설치·실제 TLS/기본 CLI 완료
+## v0.829 후속 현재 — 같은927 두 노드·새 중앙 source4 연결 완료
+
+[실제 연결·경계](../../design/operating-host-source-connection.md) · [검증](../../evidence/operating-host-source-connection-2026-10-30.json).
+같은 v0829 중앙에 두 노드의 allocation/운영 반환 source4를 공식 등록·정확 replay·FIRST 초기화했다.
+AMD만 같은927 새 설치·CLI27/45artifact·ARM927 유지·정상 source CLI16exit0이다.
+별도 helper의 현재 등록4·원래42/43파일 SHA·옛31/45 manifest·임시4객체 UID 정리·quota 사용0을 확인했다.
+등록 DB/감사 쓰기는 새 중앙 정상 경로이며 기존 키/Unknown/Credit·중앙 각4 metadata는 유지다.
+네 source session/retained/ACK0·FIRST pending은 양성 head/실행·정산 권한이 아니다.
+
+관련6전체파일407수집/실행/통과·같은4543 SHA·신규/실패/오류/skip0·새PG pidfile0·전체32,469은 직전 수집만·이번 전수0이다.
+제품/script/TEST·SQL66/lock/원본11/동결45·보존35DB 유지·실제 GPU계산/reset/hook/native grant0이다.
+입력 거절2건은 원래 키/계획을 보존해 고쳤고 제품 guard·quota는 완화하지 않았다.
+
+**다음 필수 P1-O3/R2:** 같은 v0829·927 설치·네 source/epoch/키를 재사용해 원래 host bootstrap·grant 전 운영 policy/pin·NRI/live custody를 연결한다.
+이어 같은 실제 비영GPU/LWS의 두 S1/raw/archive/headACK·유실/재전송/재시작/current·독립 심사·기존 원자 정산/정산 후 claim·지원 다중노드를 수용한다.
+동일P2 전체 사용자 API/CLI/worker·제한 자격·복구→P3 배포/복구/운영/RPO-RTO/RC·최종 고정 전수로 진행한다.
+완료 설치/등록·내부 backing 연구·반복 승인을 다시 gate로 늘리지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 같은927의 독립 중앙066 설치·실제 TLS/기본 CLI 완료
 
 [실제 계약·경계](../../design/operating-central-independent-install.md) · [검증](../../evidence/operating-central-independent-install-2026-10-30.json). 새 제품/trial v0829의32객체를 공식 create-only 경로로 설치했다. 원래 migrate/DB-owner bootstrap/check3Job 성공·schema066/DB5역할·제품4Pod Ready/restart0·별도DB5Gi/archive1Gi·실제TLS/live/ready·설치gpuctl 운영자/사용자 인증을 수용했다. 기존 pilot/Unknown은 보존했다.
 
