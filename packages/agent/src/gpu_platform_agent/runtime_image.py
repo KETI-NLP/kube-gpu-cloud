@@ -193,6 +193,50 @@ def erase(tree, path, *, children=False):
             del tree[name]
 
 
+class _LayerTreeIndex:
+    """Index only virtual names; preserve exact nodes and hardlink identity.
+
+    Building once per layer avoids a full-tree scan for every new regular file.
+    Include implicit ancestors too, so deletion retains prefix semantics even
+    when a caller supplies a sparse lower tree. Never access a host pathname.
+    """
+
+    def __init__(self, tree):
+        self.tree = tree
+        self.children: dict[str, set[str]] = {}
+        for path in tree:
+            self._add(path)
+
+    def _add(self, path):
+        while path:
+            parent = path.rpartition("/")[0]
+            children = self.children.setdefault(parent, set())
+            if path in children:
+                break
+            children.add(path)
+            path = parent
+
+    def put(self, path, node):
+        self.tree[path] = node
+        self._add(path)
+
+    def erase(self, path, *, children=False):
+        # erase("", children=False) historically removes only the empty key.
+        if not path and not children:
+            self.tree.pop("", None)
+            return
+        pending = list(self.children.get(path, ())) if children else [path]
+        if children and not path:
+            self.tree.pop("", None)
+        while pending:
+            at = pending.pop()
+            pending.extend(self.children.pop(at, ()))
+            siblings = self.children.get(at.rpartition("/")[0])
+            if siblings is not None:
+                siblings.discard(at)
+            self.tree.pop(at, None)
+
+
 def layer_tree(source, tree):
     """Lower-layer-only whiteouts, exact metadata and real hardlink relations."""
     entries: list[tuple[str, dict[str, Any]]] = []
@@ -237,6 +281,7 @@ def layer_tree(source, tree):
                 entries.append((path, attrs | {"type": "file", "size": size, "sha256": content}))
     # Whiteouts apply before all new entries, independent of tar entry order.
     lower = tree.copy()
+    indexed = _LayerTreeIndex(tree)
     for path, node in entries:
         if node["type"] == "whiteout":
             basename = path.rsplit("/", 1)[-1]
@@ -244,10 +289,10 @@ def layer_tree(source, tree):
             if parent:
                 parent = parent_path(lower, parent + "/placeholder").rsplit("/", 1)[0]
             if basename == ".wh..wh..opq":
-                erase(tree, parent, children=True)
+                indexed.erase(parent, children=True)
             else:
                 check(basename[4:])
-                erase(tree, (parent + "/" if parent else "") + basename[4:])
+                indexed.erase((parent + "/" if parent else "") + basename[4:])
     pending = []
     for path, node in entries:
         if node["type"] == "whiteout":
@@ -255,7 +300,7 @@ def layer_tree(source, tree):
         path = parent_path(tree, path)
         old = tree.get(path)
         if node["type"] != "directory" or old is None or old["type"] != "directory":
-            erase(tree, path)
+            indexed.erase(path)
         if node["type"] == "hardlink":
             target = parent_path(tree, node["target"])
             other = tree.get(target)
@@ -264,9 +309,9 @@ def layer_tree(source, tree):
                 continue
             check(other["type"] == "file")
             check(all(node[k] == other[k] for k in ("mode", "uid", "gid", "xattrs")))
-            tree[path] = other
+            indexed.put(path, other)
         else:
-            tree[path] = node
+            indexed.put(path, node)
         check(len(tree) <= MAX_ENTRIES)
     while pending:
         rest = []
@@ -277,7 +322,7 @@ def layer_tree(source, tree):
             else:
                 check(other["type"] == "file")
                 check(all(node[k] == other[k] for k in ("mode", "uid", "gid", "xattrs")))
-                tree[path] = other
+                indexed.put(path, other)
         check(len(rest) < len(pending))
         pending = rest
 

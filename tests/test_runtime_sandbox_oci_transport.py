@@ -49,7 +49,7 @@ def producer_binary(tmp_path_factory):
         GOMODCACHE=os.environ.get(
             "GPU_PLATFORM_NATIVE_GO_MODCACHE", str(repo / ".local/runtime-native-go-mod")
         ),
-        GOCACHE=str(root / "cache"),
+        GOCACHE=os.environ.get("GPU_PLATFORM_NATIVE_GO_BUILD_CACHE", str(root / "cache")),
     )
     result = subprocess.run(
         [

@@ -1,4 +1,21 @@
-# v0.829 후속 현재 — 실제 FIRST 환경·기존 정책·manager 입력 연결
+# v0.829 후속 현재 — 실제 GPU 이미지 전송 복구·검증 병목 보정
+
+[구현·실제 범위·실패/다음](operating-gpu-image-supply.md) · [검증](../evidence/operating-gpu-image-supply-2026-10-31.json).
+같은 공개 캐시 GPU 이미지2를 확인·ARM exit0 잘림/4GiB 초과 tail 거절을 보존하고 원래 파일의54응답·잔여3,514,368바이트만 복구했다.
+완전 원문은 backup에 보존·기존 prefix의 공개 archive1추가·임시 CPU 설치객체2UID 정리·node/helper/단일 worker 유지다.
+가상 tree index로 새3,000파일의4,498,500회 전체 탐색을 보정·원래 hash/diffID/whiteout/hardlink/현재성 규칙을 유지했다.
+공식 offline 원문2/복사본2 완전 검증·마지막 `OfflineImagesVerifiedNotAdmitted` marker 생성·실행/예약/현재 권한 승인은 false다.
+
+관련10전체파일 **404수집/404실행/404통과(신규93)**·새928/c6b6a34b offline7wheel/31의존성 설치404재검증·실패/오류/skip0다.
+전체 **32,856은 수집만/전수0**·기존32,763 ID 유지·새TMP/잔여 PG pidfile0·보존35DB 미접촉이다.
+private audit194참조·기존123/215/247참조·SQL66/lock/원본11/동결45를 대조·보존했다.
+보정 제품은 개발 설치물이며 실제 host18c/중앙41b8353f/gateway fa36542f는 유지다. 실제 GPU/native/LWS/정산0·source/권한/서비스/DB 변경0이다.
+
+**다음 P1-O3/R2:** 이번 검증 이미지의 실제 디스크 여유/필요량·필요한 보정 제품 공급→완전 operating-v4 template·현재 제한 executor GET·
+원래 startup/live FD·grant 전 policy/pin/NRI/실제 Group 권한→같은 실제GPU/LWS/TLS/원문/headACK/유실·재전송·재시작/current·
+기존 독립심사/원자 usage·원장·Credit 정산/정산후claim·지원다중노드→동일P2/P3/RC·최종 고정전수다. 준비/전송을 실행 권위로 올리지 않는다. 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 실제 FIRST 환경·기존 정책·manager 입력 연결
 
 [구현·실제 범위·실패/다음](operating-first-environment-inputs.md) · [검증](../evidence/operating-first-environment-inputs-2026-10-30.json).
 양 노드의 현재 kubelet/boot·GPU inventory·원래 hugepage 순서·swap/thermal/DNS를 독립 수집해 기존 자원/보안/opaque 작성기에 연결했다.

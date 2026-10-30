@@ -1,6 +1,19 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 실제 FIRST 환경·정책·manager 입력 연결 완료
+## v0.829 후속 현재 — 실제 GPU 이미지 복구·가상 tree 검증 병목 보정
+
+[구현·실제 범위·다음](../../design/operating-gpu-image-supply.md) · [검증](../../evidence/operating-gpu-image-supply-2026-10-31.json).
+공개 캐시 GPU 원문2 확인·ARM 잘림/32비트 tail 실패를 보존·원래 prefix SHA 후54응답으로 잔여3,514,368바이트 복구·backup 보존이다.
+검증 규칙은 유지하고 가상 tree index의 반복 탐색을 보정·관련404통과/신규93·새7wheel/31의존성 설치404재검증·전체32,856 수집만이다.
+공식 offline 원문2/복사본2 완전 검증·마지막 미승인 marker를 생성했다. host18c/중앙41b8353f/gateway fa36542f는 새928/c6b6a34b가 설치된 상태가 아니다.
+
+**다음 필수 P1-O3/R2:** 같은 TLS Draft `b82a1639-bccb-4102-9bce-333ed9d4e718`/profile `83d2085f-c479-40ee-8ce8-98271fdade66` generation2를 사용한다.
+이번 검증 이미지의 실제 디스크 필요량/여유·필요한 보정 제품 공급→완전 operating-v4 template·제한 executor 현재 GET·
+원래 bootstrap/live FD·grant 전 operating policy/pin/NRI/실제 Group 권한→같은 실제GPU/LWS/TLS/완전정책·raw/archive/headACK/current/유실·재전송·재시작·
+기존 독립심사/원자정산/정산후claim·지원다중노드→동일P2/P3/RC·최종 고정전수다. 실행 Pod/LWS/GPU 계산·정산은0이다.
+옛 prefix 덮기·완료 worker 전환·무관한 설치/회전 반복·전송 영수증의 실행 권위 승격은 하지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 FIRST 환경·정책·manager 입력 연결 완료
 
 [구현·실제 범위·다음](../../design/operating-first-environment-inputs.md) · [검증](../../evidence/operating-first-environment-inputs-2026-10-30.json).
 같은 양 노드의 실측 자원/DNS/GPU mapping을 기존 작성기에 연결·고정 kubelet DNS 해석2실패 보정·원래 manager/운영3종 입력을 검증했다.

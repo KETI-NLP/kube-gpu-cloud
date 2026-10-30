@@ -1,6 +1,19 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 실측 환경을 기존 정책/manager에 연결
+## v0.829 후속 현재 — 실제 이미지 전송 결함과 검증 반복 비용 보정
+
+[구현·실제 범위·다음](operating-gpu-image-supply.md) · [검증](../evidence/operating-gpu-image-supply-2026-10-31.json).
+추가 관측기/회계기 대신 기존 공식 offline 이미지 경로를 연결했다. stdout exit0 잘림·helper tail의4GiB 초과 거절을 실제 확인했다.
+원래 파일/partial SHA를 결속하고64KiB·명시 세션 종료·최종 전체 SHA로 필요한 tail만 복구했다. 무조건 재수출/덮기·timeout 성공 추정은 없다.
+검증 중 새 파일마다 전체 tree를 훑던 결함을 index로 보정했다. hash/diffID/whiteout/hardlink·FD 현재성·크기 상한은 유지했다.
+공용 backup 조상0775를 chmod하지 않고 자기0700 staging을 사용했다. 공식 원문2/복사본2 완전 검증·마지막 미승인 marker를 수용했다.
+관련404/신규93·새928/c6b6a34b 설치404재검증·전체32,856 수집만·실제 GPU/native/LWS/정산0이다.
+
+다음은 이번 검증 이미지의 실제 용량과 필요한 보정 제품 공급·완전 template/원래 startup FD·제한 현재 권한/사전policy/pin/NRI→
+같은 실제GPU/LWS/TLS/원문/기존정산/claim·지원다중노드→동일P2/P3/RC·고정전수다.
+새 빌드를 옛 host18c에 설치된 것으로 보고하지 않는다. 완료 소비자 전환·무관한 설치/회전 반복·선택 기능 확대 없이 필수 잔여만 연결한다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실측 환경을 기존 정책/manager에 연결
 
 [구현·실제 범위·다음](operating-first-environment-inputs.md) · [검증](../evidence/operating-first-environment-inputs-2026-10-30.json).
 추가 설치/회전 대신 같은 노드의 kubelet/커널/GPU 값을 기존 자원/보안 작성기에 넣었다.

@@ -1,6 +1,25 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-30 현재 — 실제 FIRST 독립 입력·기존 정책 연결
+## 2026-10-31 현재 — 공개 GPU 이미지 복구·가상 tree 검증
+
+[구현·실패/실제 범위·다음](../../design/operating-gpu-image-supply.md) · [검증](../../evidence/operating-gpu-image-supply-2026-10-31.json).
+고정4,586 SHA의 `test_user_serving_offline_images.py`, `test_runtime_image.py`, `test_runtime_image_native.py`,
+`test_runtime_sandbox_image.py`, `test_runtime_installer_transport.py`, `test_runtime_original_installer_startup.py`,
+`test_runtime_member_prepare.py`, `test_runtime_archive_slices.py`, `test_runtime_image_index.py`, `test_runtime_sandbox_oci_transport.py`
+10전체파일 **404수집/404실행/404통과(신규93)**·새928/c6b6a34b offline7wheel/31의존성 설치에서도404재검증·가산0이다.
+실패/오류/skip0·경고2·새TMP·잔여 PG pidfile0·보존35DB 미접촉·Ruff/format5·프로젝트 mypy2·diff 통과다.
+전체 **32,856은 수집만/전수0**·직전32,763 ID 유지+신규93이다. TEST의 native/Go 명칭은 실제 GPU/클러스터 시험이 아니다.
+
+4GiB 초과 sparse 파일·정확 prefix hash·오염/재생 응답·짧은 read/EOF·manifest/원문/boot 경쟁·새 세션의 교체 파일 거절,
+원래 전체 순회와 whiteout/opaque/symlink/forward hardlink 비교·layer 격리·탐색량 상한을 포함한다.
+잘못된 비영 whiteout TEST7실패·sandbox peer/systemd 거절33건·Go cold timeout1건을 보존했다.
+fixture의 empty whiteout·기존 backup Go cache·허용된 자기 process 뷰를 사용했고 제품 gate/180초 상한은 유지했다.
+실제 ARM TAR exit0 잘림·`kubectl cp` tail 오버플로는 원래 partial을 보존·원본 SHA 후54응답으로 복구했다.
+큰 공개 코드/데이터 전송은 익명 vendor 객체 대조 후 같은 승인 목적지에서 수행했고 자격 원문은 전송·출력하지 않았다.
+공식 offline 원문2/복사본2 완전 검증·마지막 미승인 marker 생성·936.78초다. 실제 user Pod/LWS/GPU 계산·정산0이다.
+다음은 이번 검증 이미지의 필요량/여유·필요한 보정 제품 공급→완전 template/현재권한/원래FD·사전policy/pin/NRI→같은 실제GPU/LWS/원문/기존정산/claim→동일P2/P3/RC다.
+
+## 2026-10-30 이력 — 실제 FIRST 독립 입력·기존 정책 연결
 
 [구현·실패/실제 범위·다음](../../design/operating-first-environment-inputs.md) · [검증](../../evidence/operating-first-environment-inputs-2026-10-30.json).
 같은4581 SHA의 `test_runtime_first_environment.py`, `test_runtime_member_resources.py`, `test_runtime_member_kubelet_inputs.py`,
