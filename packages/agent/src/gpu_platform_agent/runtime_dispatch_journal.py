@@ -168,6 +168,7 @@ class RuntimeDispatchAuthority:
         self.gpu_deadline_fact_issuer = None
         self.gpu_fence_fact_issuer = None
         self.gpu_physical_fact_issuer = None
+        self.gpu_operational_fact_issuer = None
         self.gpu_host_admission = self.gpu_host_admission_pin = None
         self.journal = SignedDispatchJournal(
             directory,

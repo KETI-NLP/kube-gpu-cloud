@@ -372,7 +372,27 @@ class OriginalGPUKernelCustody:
         Original owner/root/link/claim remain held. Missing/replaced handles or
         caller-supplied successful bits cannot reconstruct this custody.
         """
-        from gpu_platform_agent.runtime_gpu_allocation_end import census
+        check(
+            getattr(self._inspect_retired_end, "__func__", None)
+            is OriginalGPUKernelCustody._inspect_retired_end
+        )
+        return self._inspect_retired_end(node, operating=False)
+
+    def inspect_operating_retired_end(self, node):
+        """Original member lifetime + grant end, NOT global backing inventory.
+
+        Positive SAME pidfd/cgroup/root/BPF/creator custody is retained. An
+        operating policy must have been selected before the original grant.
+        No caller chooses a weakened physical witness; the legacy method
+        above still performs the complete host census and returns its old shape.
+        """
+        check(
+            getattr(self._inspect_retired_end, "__func__", None)
+            is OriginalGPUKernelCustody._inspect_retired_end
+        )
+        return self._inspect_retired_end(node, operating=True)
+
+    def _inspect_retired_end(self, node, *, operating):
         from gpu_platform_agent.runtime_gpu_deadline_kernel import (
             GPUAnchorSnapshot,
             GPUDeadlineAnchorCustody,
@@ -382,10 +402,13 @@ class OriginalGPUKernelCustody:
         from gpu_platform_agent.runtime_kernel_end import cgroup_end, pidfd_exit
 
         try:
+            check(type(operating) is bool)
             self._original()
             target, authority = node.handler.native.target, node.handler.authority
             self.lease._target(target)
             state = authority.journal.state()
+            if operating:
+                check(state.get("gpu_operating_policy") is not None)
             held = authority.gpu_deadline_kernel_custody or authority.gpu_deadline_anchor_custody
             check(type(held) in {GPUDeadlineKernelCustody, GPUDeadlineAnchorCustody})
             key = "deadline_kernel" if type(held) is GPUDeadlineKernelCustody else "deadline_anchor"
@@ -439,12 +462,17 @@ class OriginalGPUKernelCustody:
                 return exited, member, deny_program
 
             before = current()
-            result = census(
-                set(self.policy.protected_majors),
-                original.anchor.cgroup,
-                None,
-                infrastructure=original_infrastructure(self.lease.owner, self.policy),
-            )
+            if operating:
+                result = {}
+            else:
+                from gpu_platform_agent.runtime_gpu_allocation_end import census
+
+                result = census(
+                    set(self.policy.protected_majors),
+                    original.anchor.cgroup,
+                    None,
+                    infrastructure=original_infrastructure(self.lease.owner, self.policy),
+                )
             check(current() == before)
             exited, member, deny_program = before
             return result | {

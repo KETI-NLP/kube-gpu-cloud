@@ -116,7 +116,6 @@ def close_prerequisites(operations, *, retired=False):
 
 
 def validate_close(value, binding, operations, opened, previous):
-    from datetime import datetime
 
     from gpu_platform_evidence.runtime_dispatch import device_program
 
@@ -149,6 +148,13 @@ def validate_close(value, binding, operations, opened, previous):
     sha(proof["census_sha256"])
     require(type(proof["tasks_examined"]) is int and 1 <= proof["tasks_examined"] <= 65536)
     require(type(proof["fds_examined"]) is int and 0 <= proof["fds_examined"] <= 1048576)
+    close_snapshot(value, opened, previous)
+
+
+def close_snapshot(value, opened, previous):
+    """Unchanged original allocation stream; no end/return inference here."""
+    from datetime import datetime
+
     require(value["registered"] == opened["registered"])
     snapshot(value["snapshot"], value["registered"])
     raw = value["snapshot"]

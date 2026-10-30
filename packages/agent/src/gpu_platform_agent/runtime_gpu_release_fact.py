@@ -39,6 +39,7 @@ def _mode(issuer):
     from gpu_platform_evidence import (
         runtime_gpu_fence_fact as fence,
     )
+    from gpu_platform_evidence import runtime_gpu_operational_fact as operating
     from gpu_platform_evidence import runtime_gpu_physical_fact as physical
 
     from gpu_platform_agent.runtime_gpu_deadline_fact import (
@@ -49,12 +50,24 @@ def _mode(issuer):
         GPUFenceFactError,
         OriginalGPULaunchFenceFactIssuer,
     )
+    from gpu_platform_agent.runtime_gpu_operational_fact import (
+        GPUOperationalFactError,
+        OriginalGPUOperationalReleaseFactIssuer,
+    )
     from gpu_platform_agent.runtime_gpu_physical_fact import (
         GPUPhysicalFactError,
         OriginalGPUPhysicalReleaseFactIssuer,
     )
 
     modes = {
+        OriginalGPUOperationalReleaseFactIssuer: (
+            operating,
+            "GPUOperationalReleaseFact",
+            "gpu_operational_fact_issuer",
+            "gpu_operational_facts",
+            "operational_release",
+            GPUOperationalFactError,
+        ),
         OriginalGPUDeadlineFactIssuer: (
             deadline,
             "GPUDeadlineFact",
@@ -264,6 +277,8 @@ class _OriginalGPUReleaseFactIssuer:
         return result
 
     def _same(self, first, second):
+        if self.capability == "operational_release":
+            return first == second
         if self.capability == "independent_deadline":
             return first == second
         if self.capability == "physical_release":
@@ -289,6 +304,10 @@ class _OriginalGPUReleaseFactIssuer:
         }
 
     def _evidence(self, readback, now, state):
+        if self.capability == "operational_release":
+            return self.contract.evidence(
+                state["gpu_allocation_close"], readback["receipts"], now.isoformat()
+            )
         if self.capability == "physical_release":
             return {
                 "released_at": state["gpu_allocation_close"]["snapshot"]["allocation"]["ended_at"],
@@ -395,8 +414,10 @@ class _OriginalGPUReleaseFactIssuer:
                     "fact": raw,
                     "kernel_sha256": digest(state["deadline_kernel"]),
                 }
-                if self.capability == "physical_release":
+                if self.capability in {"physical_release", "operational_release"}:
                     payload.update(last)
+                    if self.capability == "operational_release":
+                        payload["operating_policy_sha256"] = digest(state["gpu_operating_policy"])
                 else:
                     payload["readback"] = (
                         last if self.capability == "independent_deadline" else last["readback"]
@@ -411,6 +432,11 @@ class _OriginalGPUReleaseFactIssuer:
                     closed,
                     state["deadline_kernel"],
                     rows[-1] if rows else None,
+                    **(
+                        {"operating_policy": state["gpu_operating_policy"]}
+                        if self.capability == "operational_release"
+                        else {}
+                    ),
                 )
                 self.authority.journal.append(
                     self.kind,

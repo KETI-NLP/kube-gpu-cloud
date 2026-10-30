@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-30 현재 — 운영 기준의 기동 전 고정 / schema065 유지
+## 2026-10-30 현재 — 운영 생산자·v4·원문 복구 / schema065 유지
+
+[계약·실제 결과](../../design/operating-return-producer.md) · [증거](../../evidence/operating-return-producer-2026-10-30.json).
+동일4517 SHA·관련23전체파일836수집/실행/통과(신규39), 실패/오류/skip0·새TMP PG pidfile0이다.
+최종 focus39/allocation237/release298/host262의 JUnit·source manifest·exit0·감사90참조를 대조한다.
+예비2통과/8실패/4실패/이전39통과는 합산하지 않는다. GPU/root/current 양성은 TEST·실제 cluster/GPU 수용0이다.
+새923의7wheel·31의존성 공식fresh offline 설치/CLI27/import51·설치 bytes와 별도 `-I` 키 없는 원문 복구 CLI를 확인했다.
+일반적인 context manager가 없는 기존 recovery API는 명시적 close를 사용하고, 신원 재검사와 새 종료 관측을 구분한다.
+전체32,389은 수집만이며 전수 회귀는 미완료다. SQL65/lock/원본11/동결45·보존35DB는 유지한다.
+
+## 2026-10-30 후속 이력 — 운영 기준의 기동 전 고정 / schema065 유지
 
 [계약·결과](../../design/operating-policy-before-grant.md) · [증거](../../evidence/operating-policy-before-grant-2026-10-30.json).
 관련13전체파일497수집/실행/통과(신규42), 실패/오류/skip0·동일4509 SHA다. 전체32,350은 수집만이며

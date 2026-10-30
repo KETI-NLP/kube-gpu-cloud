@@ -156,6 +156,7 @@ class GPUNode:
                     "allocation-observe",
                     "allocation-close",
                     "allocation-close-retired",
+                    "allocation-close-operational",
                     "rm-history-finish-exited",
                     "observation-flush",
                     "claim-release",
@@ -165,6 +166,8 @@ class GPUNode:
                     "release-fence-recover",
                     "release-physical",
                     "release-physical-recover",
+                    "release-operational",
+                    "release-operational-recover",
                     "create",
                     "start",
                     "terminate",
@@ -207,6 +210,18 @@ class GPUNode:
                     issuer = h.authority.gpu_allocation_issuer
                     check(type(issuer) is OriginalGPUAllocationIssuer and issuer.node is self)
                     return issuer.release_claim(request["settlement_id"]) | {"operation": op}
+                if op in {"release-operational", "release-operational-recover"}:
+                    from gpu_platform_agent.runtime_gpu_operational_fact import (
+                        OriginalGPUOperationalReleaseFactIssuer,
+                    )
+
+                    issuer = h.authority.gpu_operational_fact_issuer
+                    check(
+                        type(issuer) is OriginalGPUOperationalReleaseFactIssuer
+                        and issuer.node is self
+                    )
+                    result = issuer.observe() if op == "release-operational" else issuer.recover()
+                    return result | {"operation": op, "native_invoked": False}
                 if op in {"release-physical", "release-physical-recover"}:
                     from gpu_platform_agent.runtime_gpu_physical_fact import (
                         OriginalGPUPhysicalReleaseFactIssuer,
@@ -236,7 +251,12 @@ class GPUNode:
                     check(type(issuer) is OriginalGPUDeadlineFactIssuer and issuer.node is self)
                     result = issuer.observe() if op == "release-deadline" else issuer.recover()
                     return result | {"operation": op, "native_invoked": False}
-                if op in {"allocation-observe", "allocation-close", "allocation-close-retired"}:
+                if op in {
+                    "allocation-observe",
+                    "allocation-close",
+                    "allocation-close-retired",
+                    "allocation-close-operational",
+                }:
                     from gpu_platform_agent.runtime_gpu_allocation import (
                         OriginalGPUAllocationIssuer,
                     )
@@ -266,6 +286,8 @@ class GPUNode:
                         if op == "allocation-observe"
                         else issuer.close_allocation()
                         if op == "allocation-close"
+                        else issuer.close_operational_allocation()
+                        if op == "allocation-close-operational"
                         else issuer.close_retired_allocation()
                     )
                     observation = {}

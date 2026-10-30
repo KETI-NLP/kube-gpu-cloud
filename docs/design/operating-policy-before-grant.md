@@ -3,6 +3,9 @@
 2026-10-30 · 기준 `f5d56b78` · 개발 v0.829 후속 / schema065 유지.
 [운영 계약](first-release-operating-contract.md) · [검증](../evidence/operating-policy-before-grant-2026-10-30.json).
 
+후속으로 [운영 생산자·v4 host·키 없는 원문 복구](operating-return-producer.md)를 구현하고 관련836개를 검증했다.
+아래는 사전 고정 증분의 범위/시험 이력이며, 최신 다음 작업은 중앙 운영 심사와 기존 원자 정산 연결이다.
+
 ## 완료한 구현
 
 원래 `OriginalGPUAllocationIssuer.select_operational_release(source, session_id=...)`가

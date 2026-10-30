@@ -568,15 +568,22 @@ class OriginalGPUHostRuntime:
                 node, creation_lease, policy, bootstrap_sha256=bootstrap_sha256
             )
             capture = self._prepare_driver_lifecycle(node, issuer)
+            from gpu_platform_agent.runtime_gpu_operating_sources import OriginalGPUOperatingSources
+            from gpu_platform_agent.runtime_gpu_release_sources import OriginalGPUReleaseSources
+
+            sources = self.owner.gpu_release_sources
+            if sources is not None:
+                check(type(sources) in {OriginalGPUReleaseSources, OriginalGPUOperatingSources})
+                check(sources.owner is self.owner)
+                if type(sources) is OriginalGPUOperatingSources:
+                    check(capture is None)
+                    sources.select(node, bootstrap_sha256)
             issuer.allocate()
             if capture is not None:
                 self._prepare_gsp_origin(capture, bootstrap_sha256=bootstrap_sha256)
                 capture.retain()
-            sources = self.owner.gpu_release_sources
             if sources is not None:
-                from gpu_platform_agent.runtime_gpu_release_sources import OriginalGPUReleaseSources
-
-                check(type(sources) is OriginalGPUReleaseSources and sources.owner is self.owner)
+                check(sources is self.owner.gpu_release_sources)
                 sources.bind(node, bootstrap_sha256)
             caller_scope()
             self.current()

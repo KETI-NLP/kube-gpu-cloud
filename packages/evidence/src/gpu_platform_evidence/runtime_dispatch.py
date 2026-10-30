@@ -122,6 +122,7 @@ def replay(bundle, binding, journal_key, expected_head=None):
     gpu_deadline_facts: list = []
     gpu_fence_facts: list = []
     gpu_physical_facts: list = []
+    gpu_operational_facts: list = []
     gpu_driver_observations: list = []
     gsp_diagnostics: dict = {}
     gsp_relay_binding = None
@@ -336,13 +337,27 @@ def replay(bundle, binding, journal_key, expected_head=None):
             require(gpu_allocation_open is not None and gpu_allocation_close is None)
             require(bool(allocation_snapshots))
             assert gpu_allocation_open is not None
-            validate_close(
-                payload,
-                binding,
-                operations,
-                gpu_allocation_open,
-                allocation_snapshots[-1]["snapshot"],
-            )
+            from gpu_platform_evidence import runtime_gpu_operating_close as operating_close
+
+            if payload["profile"] == operating_close.PROFILE:
+                operating_close.validate(
+                    payload,
+                    binding,
+                    operations,
+                    gpu_allocation_open,
+                    allocation_snapshots[-1]["snapshot"],
+                    gpu_operating_policy,
+                    deadline_kernel,
+                )
+            else:
+                require(gpu_operating_policy is None)
+                validate_close(
+                    payload,
+                    binding,
+                    operations,
+                    gpu_allocation_open,
+                    allocation_snapshots[-1]["snapshot"],
+                )
             original_end = payload["proof"].get("original_anchor")
             if original_end is not None and (deadline_kernel or deadline_anchor) is not None:
                 require(original_end == (deadline_kernel or deadline_anchor))
@@ -534,6 +549,21 @@ def replay(bundle, binding, journal_key, expected_head=None):
             )
             require(op == fence_fact.record_id(binding, payload))
             gpu_fence_facts.append(payload)
+        elif body["kind"] == "GPUOperationalReleaseFact":
+            from gpu_platform_evidence import runtime_gpu_operational_fact as operating_fact
+
+            operating_fact.validate(
+                payload,
+                binding,
+                operations,
+                gpu_allocation_open,
+                gpu_allocation_close,
+                deadline_kernel,
+                gpu_operational_facts[-1] if gpu_operational_facts else None,
+                operating_policy=gpu_operating_policy,
+            )
+            require(op == operating_fact.record_id(binding, payload))
+            gpu_operational_facts.append(payload)
         elif body["kind"] == "GPUPhysicalReleaseFact":
             from gpu_platform_evidence import runtime_gpu_physical_fact as physical_fact
 
@@ -949,6 +979,8 @@ def replay(bundle, binding, journal_key, expected_head=None):
         result["gpu_fence_facts"] = gpu_fence_facts
     if gpu_physical_facts:
         result["gpu_physical_facts"] = gpu_physical_facts
+    if gpu_operational_facts:
+        result["gpu_operational_facts"] = gpu_operational_facts
     if gpu_driver_observations:
         result["gpu_driver_observations"] = gpu_driver_observations
     if gpu_driver_capture_start is not None:

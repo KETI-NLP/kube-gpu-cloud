@@ -5,7 +5,8 @@
 
 후속 구현: [기동 전 운영 기준 고정](operating-policy-before-grant.md) ·
 [497개 관련 시험 증거](../evidence/operating-policy-before-grant-2026-10-30.json).
-내구 수집에 이어 원래 issuer/journal의 사전 선택까지 구현했다. 운영 반환 생산자·중앙 심사와 실제 수용은 아직 미완료다.
+이후 [운영 생산자·v4 host·원문 복구](operating-return-producer.md)와
+[관련836 시험](../evidence/operating-return-producer-2026-10-30.json)을 완료했다. 중앙 운영 심사·정산과 실제 수용은 아직 미완료다.
 
 ## 사용자가 승인한 범위
 
@@ -88,10 +89,10 @@ migrate→DB-owner bootstrap→check·재실행 멱등·로컬 TLS34연결/다�
 
 ## 다음 개발·시험
 
-현재 완료 범위는 **운영 반환 계약·중앙 내구 수집·원래 journal의 기동 전 기준 고정**이다.
-원래 운영 반환 생산자와 정산 심사는 아직 연결하지 않았다. 기동 전 고정을 다음 작업으로 반복하지 않는다.
-다음 P1-O3/R2는 host 운영 모드 연결→기존 원래 runtime/end/fence/native 장치 grant CAS 영수증 생산→
-해당 영수증 내용·source/current를 대조하는 명시적 운영 심사→기존 중앙 원자 정산 연결이다.
+현재 완료 범위는 **운영 반환 계약·중앙 내구 수집·기동 전 기준 고정·v4 host 운영 생산자·원문 복구**다.
+중앙 운영 정산 심사는 아직 연결하지 않았다. 사전 고정/생산자를 다음 작업으로 반복하지 않는다.
+다음 P1-O3/R2는 선행 policy·원래 영수증 본문/scope/source/head/current를 대조하는 명시적 운영 심사→
+기존 중앙 원자 정산→정산 확인 뒤 기존 claim CAS 운영 연결이다.
 실패·경쟁·재시작/권한 철회·옛 Unknown 소급 거절을 검증하고 같은 실제 GPU/LWS 비영 정산·지원 다중노드로 진행한다.
 이후 동일 설치 P2 실제 여정/복구→P3/RC·최종 고정 전수다. 첫 배포판은 아직 미완료이며
 선택 진단/BPF hook·내부 backing 연구·반복 승인/설치를 새 필수 티켓으로 만들지 않는다.

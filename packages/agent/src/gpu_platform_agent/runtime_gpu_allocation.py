@@ -405,6 +405,15 @@ class OriginalGPUAllocationIssuer:
         """Explicit original pidfd-exit recovery; never live-read failure fallback."""
         return self._close(retired=True)
 
+    def close_operational_allocation(self):
+        """Explicit full original member end; not a failed physical fallback.
+
+        The operating workflow stops the original anchor as well as workload.
+        Same retained pidfd/cgroup/grant end is positive evidence, not absence.
+        Claim reservations remain held until independent central settlement.
+        """
+        return self._close(retired=True, operating=True)
+
     def _observation_capture(self):
         from gpu_platform_evidence.runtime_target_driver import PROFILES
 
@@ -425,7 +434,7 @@ class OriginalGPUAllocationIssuer:
             check(not capture.closed and not capture.failed)
         return capture
 
-    def _close(self, *, retired):
+    def _close(self, *, retired, operating=False):
         try:
             check(os.getpid() == self.pid)
             with (
@@ -437,6 +446,9 @@ class OriginalGPUAllocationIssuer:
                 state = self.authority.journal.state()
                 if state.get("gpu_allocation_close") is not None:
                     return publisher._recover()
+                check(type(operating) is bool)
+                check((state.get("gpu_operating_policy") is not None) == operating)
+                check(not operating or retired)
                 opened = state.get("gpu_allocation_open")
                 check(opened is not None)
                 rows, retained = publisher._prefix()
@@ -448,7 +460,18 @@ class OriginalGPUAllocationIssuer:
                 capture = self._observation_capture()
                 before = aware(self.node.handler.clock())
                 validate_current(lease.current(), self.target, launch=False, now=before)
-                inspect = self.custody.inspect_retired_end if retired else self.custody.inspect_end
+                if operating:
+                    check(
+                        capture is None and self.creation_lease.owner.gpu_driver_inventory is None
+                    )
+                    inspect = self.custody.inspect_operating_retired_end
+                    check(
+                        inspect.__func__ is OriginalGPUKernelCustody.inspect_operating_retired_end
+                    )
+                else:
+                    inspect = (
+                        self.custody.inspect_retired_end if retired else self.custody.inspect_end
+                    )
                 proof = inspect(self.node)
                 current = lease.current()  # Permissions again after whole-host reads.
                 now = aware(self.node.handler.clock())
@@ -468,7 +491,9 @@ class OriginalGPUAllocationIssuer:
                         # Keep original Open/time/claim/actor. A later completed
                         # sample must PRECEDE a fresh immutable Close timestamp.
                         return publisher._status() | {"driver_observation_pending": True}
-                driver, witness = self._preclose_driver_witness(opened)
+                driver, witness = (
+                    (None, None) if operating else self._preclose_driver_witness(opened)
+                )
                 if witness is not None:
                     proof = inspect(self.node)  # Whole-host end after driver session cleanup.
                 current = lease.current()
@@ -496,6 +521,11 @@ class OriginalGPUAllocationIssuer:
                     "registered": self.reader.box.registered,
                     "snapshot": value,
                 }
+                if operating:
+                    from gpu_platform_evidence.runtime_gpu_operating_close import PROFILE
+
+                    payload["profile"] = PROFILE
+                    payload["operating_policy_sha256"] = digest(state["gpu_operating_policy"])
                 if witness is not None:
                     payload["driver_witness"] = witness
                 self.authority.journal.append(

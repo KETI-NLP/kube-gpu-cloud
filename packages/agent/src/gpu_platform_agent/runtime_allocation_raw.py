@@ -21,7 +21,14 @@ def recovery_options(*, capability="allocation", flush=False, committed_prefix_o
     """
     check(
         type(capability) is str
-        and capability in {"allocation", "independent_deadline", "launch_fence", "physical_release"}
+        and capability
+        in {
+            "allocation",
+            "independent_deadline",
+            "launch_fence",
+            "physical_release",
+            "operational_release",
+        }
     )
     check(type(flush) is type(committed_prefix_only) is bool)
     check(not committed_prefix_only or capability == "allocation")

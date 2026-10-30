@@ -865,7 +865,11 @@ class OriginalNativeCustodian:
                 cls = RuntimeAllocationRawRecovery
             else:
                 check(state.get(ROWS[capability]))
-                original = execution["release_sources"][capability]
+                original = (
+                    execution["operating_release"]
+                    if capability == "operational_release"
+                    else execution["release_sources"][capability]
+                )
                 value.update(
                     profile=RELEASE,
                     capability=capability,

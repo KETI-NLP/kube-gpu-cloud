@@ -24,7 +24,10 @@ def source_policy(source, binding, opened, *, capability="independent_deadline")
     for k in ("bootstrap_sha256", "native_installation_sha256"):
         sha(source[k])
     r = source["registered"]["registration"]
-    require(capability in {"independent_deadline", "launch_fence", "physical_release"})
+    require(
+        capability
+        in {"independent_deadline", "launch_fence", "physical_release", "operational_release"}
+    )
     require(r["capabilities"] == [capability])
     require(r["scope"] == {k: binding[k] for k in ("cluster_uid", "node_uid", "boot_id")})
     require(opened is not None)

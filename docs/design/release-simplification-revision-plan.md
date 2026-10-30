@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 운영 기준의 기동 전 고정 구현
+## v0.829 후속 현재 — 운영 반환 생산자와 공식 host 모드 연결
+
+[구현·검증](operating-return-producer.md) · [증거](../evidence/operating-return-producer-2026-10-30.json). 별도 v4 host 모드가 기동 전 원래 source 선택과 운영 Close/영수증 생산을 연결한다. global ALL/backing 연구를 운영 backend로 붙이지 않고, 원래 pidfd/member/grant의 긍정적 종료와 현재 권한·원문 이력을 유지한다. 기존 물리 경로는 보존했다.
+
+동일4517 SHA·관련23전체파일836수집/실행/통과·신규39·전체32,389은 수집만이다. 새923 offline 설치·키 없는 설치 CLI 원문 복구를 확인했으나 실제 GPU/pilot 수용은 아니다. 다음은 명시적 중앙 운영 심사·기존 원자 정산과 정산 뒤 claim CAS 연결→실제 GPU/LWS/지원 다중노드→동일P2/P3/RC·고정 전수다. 새 회계기·Unknown 소급 해제·기존 생산자 반복을 만들지 않는다.
+
+## v0.829 후속 이력 — 운영 기준의 기동 전 고정 구현
 
 [구현·검증·다음](operating-policy-before-grant.md) · [증거](../evidence/operating-policy-before-grant-2026-10-30.json). 기존 원래 journal/creator lease에 운영 basis·독립 source/session을 Attempt 전에 고정하고 재시작·철회·사후 변경/legacy 우회·물리 혼합을 검증했다. 같은4509 SHA의 관련13전체파일497수집/실행/통과·신규42, 전체32,350은 수집만이다. 새919 offline 설치는 통과했으나 실제 반환·정산·pilot 수용은 아니다.
 

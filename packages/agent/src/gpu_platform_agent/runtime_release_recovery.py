@@ -33,6 +33,7 @@ ROWS = {
     "independent_deadline": "gpu_deadline_facts",
     "launch_fence": "gpu_fence_facts",
     "physical_release": "gpu_physical_facts",
+    "operational_release": "gpu_operational_facts",
 }
 
 
@@ -141,6 +142,13 @@ class RuntimeReleaseRawRecovery(_OriginalRawJournal):
             check(registered["registration"]["public_key"] != self.body["public_key"])
             check(digest(registered) == self.value["source"]["registration_sha256"])
             check(all(row["source"] == policy for row in rows))
+            if self.capability == "operational_release":
+                # The prospective S1 policy also pins the original credential
+                # destination. Never re-select it from recovery caller JSON.
+                check(
+                    digest(self.value["source"])
+                    == state["gpu_operating_policy"]["release_source_policy_sha256"]
+                )
             self.declaration_identity = None
             self._declaration()  # Original declaration/destination, BEFORE key/token/CA reads.
             self.source = RuntimeReleaseSource(self.value["source"], threadsafe=True)

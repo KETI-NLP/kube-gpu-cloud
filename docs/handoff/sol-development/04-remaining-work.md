@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 기동 전 운영 기준 고정 완료 / 관련497 통과
+## v0.829 후속 현재 — 운영 생산자·v4 host·키 없는 원문 복구 완료 / 중앙 심사 미완료
+
+[계약·결과](../../design/operating-return-producer.md) · [증거](../../evidence/operating-return-producer-2026-10-30.json). 원래 host가 grant 전에 운영 source를 선택하고 긍정적인 원래 pidfd/member 종료·grant 세대 대조로 Close/영수증을 생산한다. 기존 journal/outbox/API·인증된 내부 제어·keyless 원문 복구를 재사용했다. device-deny/group 은퇴와 정산 뒤 예약 해제를 구분하며 물리 경로의 전체 census·Unknown/Credit은 유지다.
+
+**완료:** 같은4517 SHA·관련23전체파일836수집/실행/통과·신규39·실패/오류/skip0·새PG 종료. 전체32,389은 수집만이며 새923 offline 설치/CLI27/import51·별도 설치 CLI 원문 복구도 통과했다. 실제 GPU/35DB 변경0·새 ARM/V6/배포 수용0이다.
+
+**다음 필수 P1-O3/R2:** 선행 policy와 원래 영수증 본문/scope/source/head/current를 대조하는 명시적 중앙 운영 심사를 기존 원자 정산에 연결하고, 정산 확인 뒤 기존 claim CAS 운영 경로를 구현한다. ACK/서명만으로 hold를 풀거나 옛 Unknown을 바꾸지 않는다. 이어 같은 실제 GPU/LWS 비영 정산·지원 다중노드→동일P2/P3/RC·최종 고정 전수다. 완료한 생산자/내부 backing 연구를 다시 착수점으로 삼지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 기동 전 운영 기준 고정 완료 / 관련497 통과
 
 [구현·수용 경계](../../design/operating-policy-before-grant.md) · [검증](../../evidence/operating-policy-before-grant-2026-10-30.json). 기존 원래 creator/runtime journal에 운영 basis·intent·독립 source/session을 Attempt·DeviceAllow·사용자 기동보다 먼저 고정했다. 같은 원문만 복구하며 옛 Unknown의 사후 선택·source 철회/교체·legacy installer 우회·물리 fact 혼합을 거절한다. 실제 반환/정산 권위로 승격하지 않았다.
 

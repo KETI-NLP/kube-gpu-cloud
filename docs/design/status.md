@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — 운영 반환 기준의 기동 전 고정 / 관련497 통과
+# v0.829 후속 현재 — 운영 반환 생산자·v4 host·원문 복구 / 관련836 통과
+
+[구현·수용 경계](operating-return-producer.md) · [검증](../evidence/operating-return-producer-2026-10-30.json). 원래 host의 v4 운영 모드가 기존 독립 source를 기동 전에 선택하고, 동일 pidfd/cgroup의 긍정적 종료와 원래 grant 세대를 대조해 운영 Close·세 영수증을 기존 journal/outbox/API에 연결한다. native 키 없는 설치 CLI 원문 복구와 원래 목적지 hash도 검증했다. 기존 물리 census는 유지·새 회계기/예약·Credit 해제는 없다.
+
+같은4517 SHA·관련23전체파일 **836수집/836실행/836통과(신규39)**·실패/오류/skip0·새TMP PG 종료다. 전체 **32,389은 수집만/전수 미실행**이다. 새923/6879fbe8의7wheel·31의존성 공식offline 설치/CLI27/import51·설치 bytes를 검증했다. 실제 ARM915/8863·중앙317·보존35DB 유지·실제 cluster/GPU 작업0이다. TEST GPU/root 양성과 실제 로컬 API/새PG/설치CLI를 구분한다.
+
+**다음 P1-O3/R2:** 이번 선행 policy·영수증 본문·scope/source/head/current를 대조하는 명시적 중앙 운영 심사→기존 usage/release·원장·Credit 원자 정산→정산 확인 뒤 기존 claim CAS 운영 연결이다. 서명/ACK만으로 정산하거나 과거 Unknown을 소급 해제하지 않는다. 이어 같은 실제 GPU/LWS 비영 정산·지원 다중노드→동일P2/P3/RC·최종 고정 전수다. 운영 생산자/원문 복구는 로컬 완료·중앙 운영 정산과 실제 수용·첫 배포판은 미완료다.
+
+# v0.829 후속 이력 — 운영 반환 기준의 기동 전 고정 / 관련497 통과
 
 [계약·구현·미완료](operating-policy-before-grant.md) · [검증](../evidence/operating-policy-before-grant-2026-10-30.json). 원래 allocator의 기존 creator/runtime lease·signed journal에 운영 basis·intent·독립 source/session을 기동 전에 고정했다. Attempt 이후 변경·source 철회/교체·원래 발행자 소실의 legacy 장치 installer 우회·운영→물리 fact 혼합을 막는다. 새 allocator/회계기·DB schema/Unknown/Credit 해제는 없다.
 

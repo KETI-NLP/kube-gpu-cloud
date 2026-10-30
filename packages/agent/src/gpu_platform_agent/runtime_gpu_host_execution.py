@@ -70,6 +70,7 @@ from gpu_platform_agent.strict_json import decode_json
 PROFILE = "gpu-platform-original-gpu-host-execution/v1"
 INFRASTRUCTURE_PROFILE = "gpu-platform-original-gpu-host-execution/v2"
 RELEASE_PROFILE = "gpu-platform-original-gpu-host-execution/v3"
+OPERATING_PROFILE = "gpu-platform-original-gpu-host-execution/v4"
 DEFERRED_CREATE = "current-member-and-approved-opaque-v1"
 DEFERRED_RUN = "current-member-and-approved-sandbox-opaque-v1"
 
@@ -395,13 +396,19 @@ def inputs(value):
         raw = canonical(value)
         check(len(raw) <= 1048576)
         value = json.loads(raw)
-        infrastructure = value.get("profile") in {INFRASTRUCTURE_PROFILE, RELEASE_PROFILE}
+        infrastructure = value.get("profile") in {
+            INFRASTRUCTURE_PROFILE,
+            RELEASE_PROFILE,
+            OPERATING_PROFILE,
+        }
         releases = value.get("profile") == RELEASE_PROFILE
+        operating = value.get("profile") == OPERATING_PROFILE
         shape(
             value,
             "profile binding allocation_plan start_before source permission kubernetes native sandbox gpu network caller rpc protected_majors"
             + (" infrastructure" if infrastructure else "")
             + (" driver release_sources" if releases else "")
+            + (" operating_release" if operating else "")
             + (" target_driver_observation" if "target_driver_observation" in value else "")
             + (" gsp_origin_observation" if "gsp_origin_observation" in value else "")
             + (" rm_history_observation" if "rm_history_observation" in value else "")
@@ -409,7 +416,26 @@ def inputs(value):
             + (" observation_control" if "observation_control" in value else ""),
             # Driver and source identities are trusted startup inputs, never RPC facts.
         )
-        check(value["profile"] in {PROFILE, INFRASTRUCTURE_PROFILE, RELEASE_PROFILE})
+        check(
+            value["profile"]
+            in {PROFILE, INFRASTRUCTURE_PROFILE, RELEASE_PROFILE, OPERATING_PROFILE}
+        )
+        if operating:
+            from gpu_platform_agent.runtime_gpu_operating_sources import inputs as operating_inputs
+
+            operating_inputs(value["operating_release"])
+            check(
+                not any(
+                    k in value
+                    for k in (
+                        "target_driver_observation",
+                        "gsp_origin_observation",
+                        "rm_history_observation",
+                        "gsp_observer",
+                        "observation_control",
+                    )
+                )
+            )
         if "target_driver_observation" in value:
             from gpu_platform_evidence.runtime_target_driver import PROFILES as TARGET_DRIVERS
 
@@ -955,7 +981,7 @@ class OriginalGPUHostExecution:
         )
         self._retain("gpu_lease", self.gpu_lease)
         ancestor = self.runtime.host.groups["parent"].inspect().inode
-        if v["profile"] in {INFRASTRUCTURE_PROFILE, RELEASE_PROFILE}:
+        if v["profile"] in {INFRASTRUCTURE_PROFILE, RELEASE_PROFILE, OPERATING_PROFILE}:
             self.infrastructure = OriginalGPUInfrastructure(
                 owner,
                 v["infrastructure"],
@@ -981,6 +1007,11 @@ class OriginalGPUHostExecution:
             self.release_sources = OriginalGPUReleaseSources(
                 owner, self.driver, v["release_sources"]
             )
+            self._retain("release_sources", self.release_sources)
+        elif v["profile"] == OPERATING_PROFILE:
+            from gpu_platform_agent.runtime_gpu_operating_sources import OriginalGPUOperatingSources
+
+            self.release_sources = OriginalGPUOperatingSources(owner, v["operating_release"])
             self._retain("release_sources", self.release_sources)
         self.native_inputs = OriginalGPUHostNativeInputs(
             self.runtime,
