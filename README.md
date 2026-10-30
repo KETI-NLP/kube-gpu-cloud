@@ -1,6 +1,12 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-## v0.829 후속 현재 — 잔여5,133 통과 / 실제 수용 범위 대기
+## v0.829 후속 현재 — 실제 Spark915 설치·Root CPU 4통과
+
+[실제 설치·실패 원인·수용 경계](docs/design/settled-recovery-arm-root-cpu.md) · [검증](docs/evidence/settled-recovery-arm-root-cpu-2026-10-30.json). 사용자 승인 뒤 같은 helper/boot의 공개 읽기를 완료했다. helper의 Python 부재와 자기 emptyDir0777 거절을 보정하되 제품 조건은 유지했다. 기존43 manifest를 보존하고 최신915/8863을 새 prefix에 실제 offline 설치·CLI27/전체 bytes 검증했다. 설치된 코드의 실제 ARM/UID0 CPU 시험 **4수집/4실행/4통과**, 실패/오류/skip0이다. 32경쟁·자기 부모 SIGKILL·새 읽기 CLI·실제 capability 하향을 확인했으며 임시 Pod/정책은 UID 조건부 정리했다.
+
+GPU 호출·source/키/DB/Unknown/Credit 변경0·제품/script/TEST 변경0이다. CPU metadata는 TEST이며 실제 GPU/Root native 권위·P1/P2/P3 수용이 아니다. **다음:** 같은915의 원래 Root/native 진행 중 IO·복구와 적격 allocation/end/fence → 같은 실행 source/ACK/current·비영GPU/LWS/지원 다중노드 중앙 정산 → 동일P2/P3/RC·최종 고정 전수다. 이번 전체 프로젝트 수집/실행0·과거 회귀 합산0이며 첫 배포판 미완료다. 완료한 설치/CPU 보관·승인 질문을 반복하지 않는다.
+
+## v0.829 후속 이력 — 잔여5,133 통과 / 실제 수용 범위 대기
 
 [종료·이력·실제 수용 경계](docs/design/development-regression-exploration-closeout.md) · [검증](docs/evidence/development-regression-exploration-closeout-2026-10-30.json). 같은4489 SHA·고정 도구/native/root 소유 base ELF의 **115묶음·5,133수집/5,133실행/5,133통과**·실패/오류/skip0·runner 종료·새PG0을 감사했다. 제품/script/TEST 변경0·종료 감사1,990참조·중앙 회계/Unknown은 유지다.
 

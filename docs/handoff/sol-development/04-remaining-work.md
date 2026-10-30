@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 잔여5,133 통과 / 실제 수용 범위 대기
+## v0.829 후속 현재 — 실제 Spark915 설치·Root CPU 4통과
+
+[실제 설치·실패 원인·수용 경계](../../design/settled-recovery-arm-root-cpu.md) · [검증](../../evidence/settled-recovery-arm-root-cpu-2026-10-30.json). 기존 읽기 승인 대기는 사용자 응답으로 해소됐다. 같은 helper 공개 읽기·격리 새915/8863 offline 설치·CLI27/전체 bytes 대조·실제 ARM/UID0 CPU 시험 **4수집/4실행/4통과**·임시 Pod/정책 UID 조건부 정리를 완료했다. helper Python 부재/자기 emptyDir0777 오류는 운영 driver 준비 문제이며 제품 guard를 낮추지 않았다. 옛43 manifest를 보존했다.
+
+**남은 P1-O3/R2:** 같은915 원래 Root/native의 진행 중 IO·컨테이너/host 복구·적격 allocation/end/fence. 실제 CPU 보관/capability/경쟁/부모 소실을 전체 Root/host 복구·GPU 수용으로 승격하지 않는다. 이어 같은 실행 P1-O2 source/S1/Raw/archive/headACK/현재성·비영GPU/LWS/지원 다중노드 중앙 정산→동일P2/P3/고정RC·최종 전수다. GPU/source/키/DB/Unknown/Credit 변경0·전체 프로젝트 수집/실행0·이전 회귀 합산0이다. 완료 설치/CPU 보관·같은 승인 질문을 반복하지 않고 첫 배포판 미완료를 유지한다.
+
+## v0.829 후속 이력 — 잔여5,133 통과 / 실제 수용 범위 대기
 
 [종료·이력·실제 수용 경계](../../design/development-regression-exploration-closeout.md) · [검증](../../evidence/development-regression-exploration-closeout-2026-10-30.json). 같은4489 SHA·고정 도구/native/root 소유 base ELF의 **115묶음·5,133수집/5,133실행/5,133통과**·실패/오류/skip0·runner 종료·새PG0을 감사했다. 제품/script/TEST 변경0·종료 감사1,990참조·중앙 회계/Unknown은 유지다.
 

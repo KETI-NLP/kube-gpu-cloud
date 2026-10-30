@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 잔여5,133 통과 / 실제 수용 범위 대기
+## v0.829 후속 현재 — 실제 Spark915 설치·Root CPU 4통과
+
+[실제 설치·실패 원인·수용 경계](../../design/settled-recovery-arm-root-cpu.md) · [검증](../../evidence/settled-recovery-arm-root-cpu-2026-10-30.json). 기존 승인 범위의 실제 ARM915 offline 설치·CLI27/전체 payload 대조·Root CPU unittest **4수집/4실행/4통과**·실패/오류/skip0·1.779초다. pytest 수집/실행0·전체 회귀0·과거 통과 합산0이며 32경쟁/읽기 채널4거절은 별도 case로 가산하지 않는다. 제품/src bridge0·실제 UID0/capability 하향·원래 pidfd/자기 부모 SIGKILL/새 CLI와 TEST CPU metadata를 구분한다.
+
+helper에는 Python이 없으므로 기존 RO host chroot의 고정 Python을 썼다. 자기 Pod emptyDir의 기본0777은 정상 거절됐고 prefix 부재 확인 후 자기 emptyDir만1777로 보정했다. 첫 거절은 보존·기존/부분 prefix 채택0·공식 installer 변경0이다. 임시 Pod/정책 UID 조건부 정리 후 기존 helper에서915 bytes/45artifact/옛43 manifest를 다시 대조했다. 감사28참조·입력4491 SHA·보존35DB/GPU/source/키/DB/Unknown/Credit 변경0이다. 다음은 같은915의 원래 Root/IO·복구·적격 P1→동일P2/P3/RC·최종 고정 전수이며 CPU 보관 시험을 실제 GPU 수용으로 표시하지 않는다.
+
+## v0.829 후속 이력 — 잔여5,133 통과 / 실제 수용 범위 대기
 
 [종료·이력·실제 수용 경계](../../design/development-regression-exploration-closeout.md) · [검증](../../evidence/development-regression-exploration-closeout-2026-10-30.json). 같은4489 SHA·고정 도구/native/root 소유 base ELF의 **115묶음·5,133수집/5,133실행/5,133통과**·실패/오류/skip0·runner 종료·새PG0을 감사했다. 제품/script/TEST 변경0·종료 감사1,990참조·중앙 회계/Unknown은 유지다.
 

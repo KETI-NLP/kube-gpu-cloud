@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 잔여5,133 통과 / 실제 수용 범위 대기
+## v0.829 후속 현재 — 실제 Spark915 설치·Root CPU 4통과
+
+[실제 설치·실패 원인·수용 경계](settled-recovery-arm-root-cpu.md) · [검증](../evidence/settled-recovery-arm-root-cpu-2026-10-30.json). 같은 승인 범위를 재질문하지 않고 기존 helper의 공개 읽기, 격리 Pod의 새915/8863 offline 설치, 설치된 코드의 실제 ARM/UID0 CPU 시험 **4수집/4실행/4통과**를 완료했다. helper Python 부재/자기 emptyDir0777 거절만 보정하고 제품 guard·회계는 유지했다. 기존43 manifest/전체915 bytes 불변·임시 Pod/정책 UID 조건부 정리·GPU/source/키/DB 변경0이다.
+
+이 수용은 CPU FD 보관·capability 하향·경쟁·자기 부모 소실/새 읽기 CLI에 한정된다. 전체 Root/native·물리 반환·비영 정산/P2/P3를 완료 처리하지 않는다. 다음은 같은915 원래 Root/IO·복구·적격 allocation/end/fence→같은 실행 P1 GPU/LWS/지원 다중노드 중앙 정산→동일P2/P3/RC·최종 고정 전수다. 완료한 설치/CPU 보관·로컬 탐색·선택 기능을 반복하지 않고 첫 배포판 미완료를 유지한다.
+
+## v0.829 후속 이력 — 잔여5,133 통과 / 실제 수용 범위 대기
 
 [종료·이력·실제 수용 경계](development-regression-exploration-closeout.md) · [검증](../evidence/development-regression-exploration-closeout-2026-10-30.json). 같은4489 SHA·고정 도구/native/root 소유 base ELF의 **115묶음·5,133수집/5,133실행/5,133통과**·실패/오류/skip0·runner 종료·새PG0을 감사했다. 제품/script/TEST 변경0·종료 감사1,990참조·중앙 회계/Unknown은 유지다.
 
