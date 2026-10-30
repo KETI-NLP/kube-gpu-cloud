@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 완료 store 명시적 연결 구현·별도 설치 회귀 완료
+## v0.829 후속 현재 — AMD 설치 수용·기존 cache 연결의 View 수명 문제 확인
+
+최신 [status](../../design/status.md), [남은 티켓](04-remaining-work.md), [실제 설치·거절·복구·다음](../../design/operating-image-store-actual-rejection.md), [검증](../../evidence/operating-image-store-actual-rejection-2026-10-31.json)을 우선한다.
+새931/ac45 AMD45입력/931payload/CLI27을 수용했으나 기존store inventory는1회 거절·연결 미수용이다. Spark 새 설치0·같은 실패 반복0이다.
+실제 ReadOnly 진단에서 native View2 잔존·공식 API 로컬 race1에서 논리 Remove/native 수명 차이를 확인했다. View의 원래 귀속은 추가 대조·임의 정리0이다.
+임시2UID 정리·기존 cache/pilot/DB·보존 자료 유지·audit92다. 직전 동일 구현의2,727/별도2,727·전체33,291수집은 이력이다.
+다음은 cache View 수명/복구 계약·실패/경쟁/재시작 보정 → 필요한 공급·실제 store/전체 startup → 실제GPU/LWS/raw/기존정산·다중노드 → 동일P2/P3/RC다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 완료 store 명시적 연결 구현·별도 설치 회귀 완료
 
 최신 [status](../../design/status.md), [남은 티켓](04-remaining-work.md), [계약·실패·미완료](../../design/operating-explicit-image-store.md), [검증](../../evidence/operating-explicit-image-store-2026-10-31.json)을 우선한다.
 원래 설정·S1·권한·회계를 보존하면서 버전별 실행 코드와 완료 cache root를 명시적으로 연결했다. inventory/flock은 GPU 권위가 아니다.

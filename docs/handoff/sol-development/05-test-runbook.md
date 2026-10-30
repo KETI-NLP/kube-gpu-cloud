@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-31 현재 — 명시적 store 연결·양 환경75전체파일 회귀
+## 2026-10-31 현재 — 실제 AMD 설치·inventory 거절·공식 API 읽기 전용 진단
+
+[실제 시험·실패·미완료·다음](../../design/operating-image-store-actual-rejection.md) · [검증](../../evidence/operating-image-store-actual-rejection-2026-10-31.json).
+AMD 새931/ac45 설치45입력/931payload/CLI27·옛35 manifest 수용·Spark 새 설치0·원래 자기2UID 정리다.
+제품inventory1회 exit1/수용0/재발행0이다. 첫 raw stderr 대신 길이/SHA만 남은 한계를 기록·후속 앞단 읽기 전용 검사 정상이다.
+고정 공식 API ELF/sealed memfd·두 Bolt ReadOnly·전후 DB SHA 동일인 진단에서 logical Committed2/native Committed2+View2를 확인했다.
+첫 진단의 Stat adapter 누락 실패는 별도 보존·v2에서 보정했다. 새/tmp fixture의 공식 metadata Remove→native View 잔존을 별도 race1run/1pass로 재현했다. 제품/실제GPU 수용 수에 더하지 않는다.
+이번 pytest/제품Go 회귀0·직전 동일 구현의 관련/별도 설치각2,727·Go311/137·전체33,291수집만은 이력이다. View2 귀속/복구·store/Go daemon/전체GPU startup/정산은 아직 미수용이다.
+audit92·직전276 SHA·SQL66/lock/원본11/동결45·보존35DB 경계 유지·GC/다운로드 cache 정리/권한·노드 변경0이다.
+
+## 2026-10-31 이력 — 명시적 store 연결·양 환경75전체파일 회귀
 
 [계약·시험·실패·다음](../../design/operating-explicit-image-store.md) · [검증](../../evidence/operating-explicit-image-store-2026-10-31.json).
 관련75전체파일 **2,727수집/2,727실행/2,727통과**·별도 오프라인 새931/ac45 환경도2,727통과·환경별4개 disjoint 전체파일 묶음·합산/제외/skip0이다.

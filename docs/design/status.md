@@ -1,4 +1,19 @@
-# v0.829 후속 현재 — 완료 이미지 store의 명시적 연결 구현·양 환경 각각2,727통과
+# v0.829 후속 현재 — AMD 새931 설치 수용·cache 연결 거절과 View 수명 차이 확인
+
+[실제 결과·실패·복구·다음](operating-image-store-actual-rejection.md) · [검증](../evidence/operating-image-store-actual-rejection-2026-10-31.json).
+구현f9efc2f1의 새931/ac45를 workstation1에 설치·45입력/931payload/CLI27·옛35 manifest를 검증했다. Spark 새 설치는0이다.
+설치 제품의 기존930 store inventory는1회 거절·재발행0·연결 미수용이다. 앞단 설정/pin/helper 읽기 검사는 정상·첫 실패 stderr는 길이/SHA만 남아 최초 분기를 독점 단정하지 않는다.
+공식 ReadOnly 진단에서 논리 Committed2와 native Committed2/View2를 확인·전후 두 cache DB SHA 동일이다. container/sandbox/lease0은 GPU 반환 증거가 아니다.
+공식 metadata Remove가 native View를 즉시 없애지 않는 차이를 새/tmp 로컬 race1시험으로 재현했다. 실제 View2의 원래 요청/ACK/parent 귀속은 추가 대조가 필요·임의 GC/채택/삭제0이다.
+자기 임시2UID 정리·최종 node/helper/boot/pilot·AMD35/ARM48 옛 manifest/AMD931 유지·현재 AMD active 포함 계획 약526.6MB 부족·download cache 정리0이다.
+이번 pytest/제품Go 회귀0·같은 구현 직전 관련/별도 설치 각각2,727통과·Go311/137·전체33,291수집만은 이력이다. audit92·직전276 SHA·보존 경계 유지·GPU/중앙DB/권한/노드 변경0이다.
+
+**다음 필수 P1-O3/R2:** cache 검사 producer의 metadata/native View 수명·원래 key/parent/완료 ACK·현재 pin·유실/경쟁/재시작을 먼저 보정하고 기존 View2의 명시적 복구 계약을 대조한다.
+알려진 거절을 Spark에서 반복하거나 무조건 GC·조건 완화로 덮지 않는다. cache-artifact 관리를 allocation/fence 권위로 만들지 않는다.
+그 뒤 필요한 공급/실제 store 연결·현재 공간·원래 Go FD/store/native active/전체 startup → 같은 실제GPU/LWS/TLS/raw/headACK/기존 원자정산·다중노드 → 동일P2/P3/RC·최신 고정 전수다.
+5% floor·30초/60초·Unknown/원문 보존 유지·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 완료 이미지 store의 명시적 연결 구현·양 환경 각각2,727통과
 
 [계약·실패·실제/로컬 구분·다음](operating-explicit-image-store.md) · [검증](../evidence/operating-explicit-image-store-2026-10-31.json).
 새 실행 코드와 보존한 이미지 root를 분리했다. 닫힌 root/pin/helper SHA·원래 설정의 root만 sealed 파생·같은 root FD/flock·기존 S1/권한/CAS/Owned/회계 유지다.

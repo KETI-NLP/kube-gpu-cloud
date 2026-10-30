@@ -1,6 +1,19 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 명시적 store 연결 구현 완료, 다음은 설치본 실제 연결·전체 실행
+## v0.829 후속 현재 — AMD 설치 완료·연결 거절, 다음은 cache View 수명 보정
+
+[실제 결과·원인 대조·미완료](../../design/operating-image-store-actual-rejection.md) · [검증](../../evidence/operating-image-store-actual-rejection-2026-10-31.json).
+새931/ac45 AMD45입력/931payload/CLI27·옛35 manifest 수용·Spark 새 설치0이다. 기존 store inventory1회 거절·재발행0·연결 미수용이다.
+ReadOnly 실제 진단에서 논리 Committed2/native Committed2+View2·두 DB SHA 동일을 확인했다. 논리 Remove 성공≠native View 즉시 제거를 공식API 로컬 race1시험으로 재현했다.
+View2의 원래 요청/ACK/parent 귀속은 추가 대조 필요·채택/GC/삭제0이다. 임시2UID 정리·AMD35/ARM48/기존pilot/DB 보존·현재 AMD active 계획526.6MB 부족·cache 정리0이다.
+직전 같은 구현의2,727/별도설치2,727·Go311/137·전체33,291 collect-only는 이력이며 이번 pytest/제품Go 회귀는0이다. audit92·직전276 SHA·보존 경계 유지다.
+
+**다음 개발·시험 P1-O3/R2:** cache 검사 producer의 metadata/native View 수명·원래 key/parent/완료 ACK·현재 pin·유실/경쟁/재시작을 보정하고 이미 남은 View2의 명시적 복구 계약을 대조한다.
+같은 실패를 Spark에서 반복하거나 무조건 GC·Unknown lease 삭제·관측 부재를 native/GPU 반환으로 승격하지 않는다.
+이후 필요한 공급·store 실제 연결·현재 공간/필요 최소 재생성 cache 정리·원래 Go FD/store·native active/전체 startup → 실제GPU/LWS/TLS/raw/headACK/current/기존 원자정산·지원 다중노드 → 동일P2/P3/RC·최신 고정 전수다.
+5% floor·30초/60초·Unknown/원문 보존 유지·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 명시적 store 연결 구현 완료, 다음은 설치본 실제 연결·전체 실행
 
 [현재 계약·실패·검증 경계](../../design/operating-explicit-image-store.md) · [검증](../../evidence/operating-explicit-image-store-2026-10-31.json).
 P1-O3/R2의 새 프로그램 prefix와 기존 완료 cache root를 분리·pin/helper SHA/같은 FD·flock/원래 설정 root만 sealed 파생을 구현했다.

@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 큰 base 재작성 없이 명시적 store 연결 구현
+## v0.829 후속 현재 — 실제 cache 연결에서 확인한 View 수명 보정이 먼저
+
+[현재 실제 결과·원인 대조·다음](operating-image-store-actual-rejection.md) · [검증](../evidence/operating-image-store-actual-rejection-2026-10-31.json).
+구현f9efc2f1의 새931/ac45 AMD 설치45/931/CLI27을 수용했으나 기존store inventory는1회 거절·연결 미수용이다. Spark 새 설치/실패 반복0이다.
+공식 ReadOnly 조회에서 logical Committed2/native Committed2+View2를 확인·두 DB SHA 동일·공식 API 로컬 race1에서 metadata Remove/native 수명 차이를 재현했다.
+완료 API 응답과 backend 잔존의 차이를 먼저 보정한다. View2 귀속/완료 ACK 없이 자기 객체로 채택하거나 무조건 GC·조건 삭제로 통과시키지 않는다.
+임시2UID 정리·원본/cache/기존pilot/DB 유지·현재 AMD active 계획526.6MB 부족·cache 정리0·audit92다. 같은 제품의 직전2,727/별도2,727·Go311/137·전체33,291수집만은 이력이다.
+다음은 명시적 View 수명/복구·실패/경쟁/재시작 → 필요한 공급·현재 공간·store/원래 Go FD/native active/전체 startup → 실제GPU/LWS/raw/headACK/기존정산·다중노드 → 동일P2/P3/RC다.
+5% floor·30초/60초·현재 권한/CAS/Owned/중앙 회계·Unknown 보존 유지·첫 배포판 미완료다. 새 권한/driver/Rancher 이동·선택 기능을 해법으로 추가하지 않는다.
+
+## v0.829 후속 이력 — 큰 base 재작성 없이 명시적 store 연결 구현
 
 [현재 계약·실패·미완료](operating-explicit-image-store.md) · [검증](../evidence/operating-explicit-image-store-2026-10-31.json).
 버전별 프로그램/state와 보존 cache root를 분리·닫힌 pin/helper SHA·원래 설정의 root만 sealed 파생·같은 root FD/flock·기존 S1/권한/CAS/회계를 유지했다.

@@ -1,6 +1,17 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 새 명시적 store 공급물 보존·기존 노드와 cache 미변경
+## v0.829 후속 현재 — AMD 새 설치본 보존·View2 미채택·자기 임시2UID 정리
+
+[실제 상태·실패·복구 경계](../../design/operating-image-store-actual-rejection.md) · [검증](../../evidence/operating-image-store-actual-rejection-2026-10-31.json).
+AMD의 새ac45 prefix/931·45입력·CLI27을 보존한다. Spark에는 새ac45가 없다. 기존930/cbf/bd4/18c·중앙41b/gateway fa365/worker/source/DB는 유지다.
+기존store 연결은1회 거절·재발행0이다. logical Committed2/native Committed2+View2를 ReadOnly로 확인했지만 원래 key/ACK/parent 귀속 없이 채택·GC·삭제하지 않는다.
+container/lease0·metadata Remove·API 객체 부재를 native 정리나 GPU 반환으로 해석하지 않는다. 캐시와 실제 실행 권위의 복구 조건은 구분한다.
+자기 Pod e277caf6-28ad-4544-9ac8-706855e2c0ef/정책 d3f2fe76-d75f-4e41-b60c-1e6d0a377a98는 원래 UID 조건으로 정리·부재 확인했다.
+최종AMD35/ARM48 옛 manifest·AMD931·node/helper/boot/pilot 재대조·현재 AMD active 포함 계획526.6MB 부족·cache 정리0이다.
+다음은 producer View 수명·응답 유실/경쟁/재시작/기존 잔존 항목의 명시적 복구 보정이다. 새 공급/큰 복사 전 공간을 다시 검사하며 Unknown은 SQL/timeout으로 해제하지 않는다.
+audit92·직전276 SHA·SQL66/lock/원본11/동결45·보존35DB 유지·실제 store/Go daemon/GPU/정산과 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 새 명시적 store 공급물 보존·기존 노드와 cache 미변경
 
 [계약·복구 경계·다음](../../design/operating-explicit-image-store.md) · [검증](../../evidence/operating-explicit-image-store-2026-10-31.json).
 새931/ac45 공개9artifact/manifest는 `.local/release-image-store-offline-ac45d4910a75/`에 보존했다. 예정ac45 prefix는 실제 노드에 아직 없다.
