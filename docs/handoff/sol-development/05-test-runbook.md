@@ -1,6 +1,24 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-30 현재 — 실제 사용자 LWS 정책·초안·실행영역 계획
+## 2026-10-30 현재 — 같은 scope 실제 생성·제한 worker 재확인
+
+[계약·복구·다음](../../design/operating-user-scope-acceptance.md) · [검증](../../evidence/operating-user-scope-acceptance-2026-10-30.json).
+원래 idle scope worker를 UID/RV CAS로 잠시0·공식 scope-apply/owner prepare→execute→verify로11객체 Ready3·원래 spec/1로 복구했다.
+기존 worker-access/reconcile-access 도구로 named GET/DELETE RBAC4·자기 projected SSR1/최종 SSAR4허용6거절을 확인했다.
+공식 scope-reconcile을 실제 상시 worker가 처리해 Ready5·각 create_attempts1·별도15UID/기존 계약 일치·Draft/Credit/quota 동일이다.
+owner/RBAC 도구 직접DELETE0·설치gpuctl12exit0/owner5exit0·token2/DSN8 정리·GPU/정산/claim/Unknown 해제0이다.
+
+같은4556 SHA의 `test_serving_scope_provisioning.py`, `test_serving_scope_resource_contract.py`, `test_serving_scope_operator.py`
+전체3파일 **64수집/64실행/64통과**·신규/실패/오류/skip0·경고2·새TMP PG 종료·보존35DB 미접촉이다.
+실제CLI·예비 입력/검증 오류는 pytest에 가산하지 않는다. 전체32,529는 직전 수집 이력·이번 전체 수집/전수0이다.
+제품/script/TEST·SQL66/lock/원본11/동결45 유지·감사153참조는 `.local/regression-evidence/operating-user-scope-20261030/audit.json`이다.
+
+재개 시 worker Deployment의 원래 UID/복구된 generation3·Ready1과 새 Pod pin을 `restore-current.json`/`worker-own-final-Pod.json`으로 대조한다.
+원래 owner 디렉터리는 절대 경로를 사용한다. replica0은 Scale JSON에서 생략될 수 있어 UID/RV/전체 spec CAS로 확인하며 응답 오류만으로 PATCH를 반복하지 않는다.
+다음은 같은 Ready5 scope/Draft1/정책2/source4의 canonical route/placement·제한 executor·원래 bootstrap/FD/사전policy/pin/NRI→
+실제 GPU/LWS 원문/재전송/재시작/current/기존 심사/정산/claim·다중노드→동일P2/P3/RC·고정전수다.
+
+## 2026-10-30 이력 — 실제 사용자 LWS 정책·초안·실행영역 계획
 
 [계약·다음](../../design/operating-user-lws-foundation.md) · [검증](../../evidence/operating-user-lws-foundation-2026-10-30.json).
 설치CLI/정확TLS·현재 권한/UID/boot로 정책 CAS1→2·사용자 Draft1·v2 scope11객체 계획1을 기록·원래 body/key replay3/owner GET을 확인했다.

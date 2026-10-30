@@ -1,4 +1,19 @@
-# v0.829 후속 현재 — 같은 설치의 실제 사용자 LWS 정책·Draft·scope 계획
+# v0.829 후속 현재 — 원래 실행영역11 실제 생성·제한 worker 재확인 Ready5
+
+[실제 범위·복구·다음](operating-user-scope-acceptance.md) · [검증](../evidence/operating-user-scope-acceptance-2026-10-30.json).
+같은 scope 계획을 기존 공식 owner로 생성·POST11/Ready3·named GET/DELETE RBAC4·실제 worker 재확인 Ready5를 수용했다.
+현재15UID/기존 계약·원래 각 create_attempts1·실제 자기 projected SSR1/최종SSAR4허용6거절을 확인했다.
+이 새 설치의 idle scope worker 하나만 UID/RV CAS로0→원래 spec/1/Ready1 복구·generation3·다른API/worker/node/helper 유지다.
+설치gpuctl12exit0/owner5exit0·Draft1/정책2/quota/Credit 불변·임시 token2/DSN8 정리·예약/GPU/정산/claim0이다.
+
+같은4556 SHA·관련3전체파일 **64수집/64실행/64통과**·신규/실패/오류/skip0·새PG 종료다.
+전체32,529는 직전 수집 이력·이번 전수0·제품/script/TEST/SQL66/보호 자료 유지·보존35DB 미접촉이다.
+Ready/SSAR/metadata는 실제 GPU 실행/반환 근거가 아니다. 유지보수 Scale의0 생략/입력 거절은 원래 응답을 보존해 효과를 확인·보정했으며 실행을 재전송하지 않았다.
+
+**다음 P1-O3/R2:** 같은 Ready5 scope/Draft1/정책2/source4 revision2·복구된 generation3 metadata로 canonical route RBAC/placement·제한 executor를 연결한다.
+원래 host bootstrap/FD custody·사전 운영 policy/pin/NRI→실제GPU/LWS 두 S1/raw/headACK/current·유실/재전송/재시작·기존 심사/정산/claim·지원다중노드→동일P2/P3/RC·고정전수다. 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 같은 설치의 실제 사용자 LWS 정책·Draft·scope 계획
 
 [변경·시험·다음](operating-user-lws-foundation.md) · [검증](../evidence/operating-user-lws-foundation-2026-10-30.json).
 같은 v0829 프로젝트에 실제 캐시 이미지용 정책2·두 노드 각1GPU/60초 사용자 Draft1·제한 scope11객체 계획1을 공식 API로 기록했다.

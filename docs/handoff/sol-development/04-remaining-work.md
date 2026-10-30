@@ -1,6 +1,19 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 같은 설치의 실제 사용자 정책·Draft·실행영역 계획 완료
+## v0.829 후속 현재 — 같은 실행영역 실제11객체·제한 worker Ready5 수용
+
+[실제 범위·다음](../../design/operating-user-scope-acceptance.md) · [검증](../../evidence/operating-user-scope-acceptance-2026-10-30.json).
+원래 scope를 공식 owner로 생성·Ready3/POST11·named GET/DELETE RBAC4·실제 제한 worker 재확인 Ready5를 확인했다.
+자기 projected SSR1/최종SSAR4허용6거절·별도15UID/기존 계약·각 create_attempts1·설치CLI12exit0이다.
+idle scope worker 하나의 원래 spec/replica1 복구·generation3·다른 API/worker/node/helper 유지·임시 token/DSN10 정리다.
+관련3전체파일64수집/실행/통과·같은4556 SHA·전체32,529는 직전 수집만·SQL66/보호 자료/보존35DB 유지·GPU/정산0이다.
+
+**다음 필수 P1-O3/R2:** 같은 Ready5 scope/Draft1/정책2/source4 revision2를 유지·현재 generation3 metadata를 기준으로
+기존 canonical route RBAC·placement·제한 executor를 연결하고 원래 host bootstrap/FD/사전 운영policy/pin/NRI를 준비한다.
+같은 실제GPU/LWS 두 S1/raw/headACK/current·유실/재전송/재시작·기존 독립심사/정산/claim·지원다중노드→동일P2/P3/RC·고정전수다.
+완료 설치/회전/계획/생성을 반복하지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 같은 설치의 실제 사용자 정책·Draft·실행영역 계획 완료
 
 [실제 범위·다음](../../design/operating-user-lws-foundation.md) · [검증](../../evidence/operating-user-lws-foundation-2026-10-30.json).
 같은 v0829 정책2·각1GPU/두 노드/60초 Draft1·scope11객체 계획1을 공식 경로로 기록·원래 replay3/owner GET/비구속 preview를 확인했다.

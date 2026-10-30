@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 같은 설치의 사용자 LWS 정책·초안·scope 계획
+## v0.829 후속 현재 — 원래 scope 실제 생성·제한 worker 연결
+
+[실제 수용·복구](operating-user-scope-acceptance.md) · [검증](../evidence/operating-user-scope-acceptance-2026-10-30.json).
+기존 owner/journal로11객체·GET/DELETE 전용4RBAC·실제 worker 재확인 Ready5를 수용했다. 새 권위/회계기/SQL 우회0이다.
+idle scope worker 한 개만 임시 중지·원래 spec/1/Ready1 복구·자기 자격 SSR/SSAR·15UID를 확인했다.
+관련64수집/실행/통과·전체32,529는 직전 수집 이력·예약/GPU/정산0이다.
+
+다음은 같은 Ready5 scope/Draft1/정책2/source4의 canonical route/placement·제한 executor·원래 bootstrap/FD/사전 policy/pin/NRI다.
+같은 실제GPU/LWS 원문/심사/기존정산/claim·다중노드→동일P2/P3/RC·고정전수이며 완료 생성을 반복하거나 안전 경계를 낮추지 않는다.
+
+## v0.829 후속 이력 — 같은 설치의 사용자 LWS 정책·초안·scope 계획
 
 [실제 범위·경계](operating-user-lws-foundation.md) · [검증](../evidence/operating-user-lws-foundation-2026-10-30.json).
 실제 캐시 이미지로 정책2/사용자 Draft1/scope11객체 계획1·정확 replay3을 같은 프로젝트의 공식 경로에 기록했다.
