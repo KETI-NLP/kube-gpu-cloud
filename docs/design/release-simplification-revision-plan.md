@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 실제 cache 연결에서 확인한 View 수명 보정이 먼저
+## v0.829 후속 현재 — 검사 자체가 남기던 View 쓰기 제거·보존과 권위 분리
+
+[현재 구현·실제/로컬 경계·다음](operating-viewless-cache.md) · [검증](../evidence/operating-viewless-cache-2026-10-31.json).
+캐시 확인을 위해 만들던 임시 View/lease와 fs-verity probe 쓰기를 제거했다. 별도 cleanup/GC 상태기계나 새 권한 대신 공식 committed ReadOnly 조회를 쓴다.
+기존 View는 엄격히 분류해 그대로 보존·보고하며 원래 ACK/소유권을 소급 증명하지 않는다. Unknown/Active/작업·미완료 ingest 거절과 현재 권한/CAS/Owned/중앙 회계는 유지다.
+관련/새 오프라인 설치 환경 각각2,731통과·Go334/137·전체33,295수집만이다. 실제 두 노드의 새 paired shim RAM 검사에서 각4이미지/2Committed/2View 보존·두 DB/root 주요 metadata 불변을 확인했다.
+새 host6bf 설치·설치 Python 연결·native active/GPU/LWS/정산은 아직0이다. 초기 driver/fixture/sandbox 실패와 최종 결과·audit188·보존 경계는 구분 보존했다.
+다음은 필요한 실제 공급·설치본 store 연결·현재 공간/native active/전체 startup → 같은 실제GPU/LWS/raw/headACK/기존정산·다중노드 → 동일P2/P3/RC·최종 고정 전수다.
+5% floor·30초/60초·원문/Unknown 보존 유지·AMD active 공간 부족을 숨기지 않는다. 새 driver/GPU/Rancher 이동·선택 기능으로 범위를 늘리지 않는다. 첫 배포판은 미완료다.
+
+## v0.829 후속 이력 — 실제 cache 연결에서 확인한 View 수명 보정이 먼저
 
 [현재 실제 결과·원인 대조·다음](operating-image-store-actual-rejection.md) · [검증](../evidence/operating-image-store-actual-rejection-2026-10-31.json).
 구현f9efc2f1의 새931/ac45 AMD 설치45/931/CLI27을 수용했으나 기존store inventory는1회 거절·연결 미수용이다. Spark 새 설치/실패 반복0이다.

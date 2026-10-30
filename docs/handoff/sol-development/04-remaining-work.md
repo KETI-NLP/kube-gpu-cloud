@@ -1,6 +1,19 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — AMD 설치 완료·연결 거절, 다음은 cache View 수명 보정
+## v0.829 후속 현재 — View 수명 보정 완료·실제 양 노드 cache inventory 수용
+
+[현재 계약·실패·미완료](../../design/operating-viewless-cache.md) · [검증](../../evidence/operating-viewless-cache-2026-10-31.json).
+P1-O3/R2의 완료 cache 검사에서 임시 View/lease를 없애고 공식 committed 조회와 두 Bolt ReadOnly를 사용한다. 원래 inode/OCI/full rootfs/current·기존 seed ACK 불명확성은 유지다.
+inventory/v2는 미참조 canonical read-only View를 보존·보고할 뿐 원래 요청/ACK 귀속을 소급 증명하거나 채택/GC하지 않는다. logical View·Active·Unknown lease·미완료 ingest는 거절한다.
+관련75전체파일/별도 새931 설치 환경은 각각2,731통과·같은4,623 SHA·Go334/137·전체33,295는 수집만이다. 초기 실패와 최종 통과를 구분·audit188로 보존했다.
+실제 workstation1/Spark의 새 paired shim RAM 검사에서 각 이미지4/Committed2/View2 보존·두 DB SHA와 root 주요 metadata 전후 동일을 확인했다. 새6bf host 설치·Go daemon/GPU/정산0이다.
+
+**다음 개발·시험 P1-O3/R2:** 필요한 새 공급물 실제 설치·설치 Python/shim의 기존 cache 연결 → 현재 총량/필요 최소 재생성 cache 정리 대조·원래 Go FD/store/native active/전체 startup 검증이다.
+5% floor·30초/60초 유지·AMD active 포함 공간 부족은 해결해야 한다. 완료 cache/이번 RAM 검사 반복·큰 base 중복·무조건 삭제·Unknown SQL 해제는 하지 않는다.
+이후 같은 실제GPU/LWS/TLS/raw/headACK/current·유실/재전송/재시작·기존 usage/release·원장·Credit 원자정산·지원 다중노드 → 동일P2 설치/사용자 여정 → P3/RC·최종 고정 전수다.
+SQL66/lock/원본11/동결45·직전92/276/95/174·보존35DB 유지·첫 배포판은 미완료다.
+
+## v0.829 후속 이력 — AMD 설치 완료·연결 거절, 다음은 cache View 수명 보정
 
 [실제 결과·원인 대조·미완료](../../design/operating-image-store-actual-rejection.md) · [검증](../../evidence/operating-image-store-actual-rejection-2026-10-31.json).
 새931/ac45 AMD45입력/931payload/CLI27·옛35 manifest 수용·Spark 새 설치0이다. 기존 store inventory1회 거절·재발행0·연결 미수용이다.

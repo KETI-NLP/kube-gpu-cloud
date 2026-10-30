@@ -81,8 +81,8 @@ def image_store_config(raw, prefix, root):
 
 
 def image_store_inventory(value, prefix, root_fd):
-    """Fixed original helper: reject existing workloads/Unknown, never adopt."""
-    profile = "gpu-platform-offline-image-store-inventory/v1"
+    """Read-only artifact inspection; no View adoption/cleanup or GPU grant."""
+    profile = "gpu-platform-offline-image-store-inventory/v2"
     info = os.fstat(root_fd)
     plan = dict(
         profile=profile,
@@ -120,6 +120,7 @@ def image_store_inventory(value, prefix, root_fd):
             "namespace",
             "images",
             "committed_snapshots",
+            "retained_readonly_views",
             "native_authority",
         }
     )
@@ -131,6 +132,10 @@ def image_store_inventory(value, prefix, root_fd):
     )
     check(type(reply["committed_snapshots"]) is int and 0 < reply["committed_snapshots"] <= 16)
     check(type(reply["images"]) is int and reply["images"] == 2 * reply["committed_snapshots"])
+    check(
+        type(reply["retained_readonly_views"]) is int
+        and 0 <= reply["retained_readonly_views"] <= 256
+    )
 
 
 def runtime_handler_options(raw, prefix, handler):

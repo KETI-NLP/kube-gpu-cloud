@@ -322,9 +322,9 @@ def prepare_cache(
 def verify_cache(record, *, helper, helper_sha256):
     """Explicit completed-cache recheck after restart; not daemon/native adoption.
 
-    Official temporary native views are metadata writes, not a GET-only query.
-    Only their exact own keys are removed after the same full rootfs check.
-    No implicit migration, cache repair, partial resume or workload cleanup.
+    Official committed snapshot inspection is read-only: no temporary View,
+    lease, migration, cache repair, partial resume or workload cleanup. The
+    original OCI/full rootfs and current pins still hold through the ACK.
     """
     try:
         check(type(record) is dict and record["profile"] == PROFILE)

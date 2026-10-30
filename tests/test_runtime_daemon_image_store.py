@@ -281,6 +281,10 @@ def test_unknown_inventory_never_spawns_adopts_or_retries(installed, store, monk
         "exit",
         "oversize",
         "duplicate",
+        "legacy-profile",
+        "view-bool",
+        "view-negative",
+        "view-overflow",
     ],
 )
 def test_inventory_wire_is_deny_only_and_bound_to_same_original_plan(
@@ -293,12 +297,13 @@ def test_inventory_wire_is_deny_only_and_bound_to_same_original_plan(
 
     def result(*args, input, **kwargs):
         reply = dict(
-            profile="gpu-platform-offline-image-store-inventory/v1",
+            profile="gpu-platform-offline-image-store-inventory/v2",
             plan_sha256=hashlib.sha256(input).hexdigest(),
             cache_only=True,
             namespace="k8s.io",
             images=2,
             committed_snapshots=1,
+            retained_readonly_views=2,
             native_authority=False,
         )
         if fault == "authority":
@@ -313,6 +318,14 @@ def test_inventory_wire_is_deny_only_and_bound_to_same_original_plan(
             reply["images"] = 3
         elif fault == "extra":
             reply["settlement_authorized"] = True
+        elif fault == "legacy-profile":
+            reply["profile"] = "gpu-platform-offline-image-store-inventory/v1"
+        elif fault == "view-bool":
+            reply["retained_readonly_views"] = True
+        elif fault == "view-negative":
+            reply["retained_readonly_views"] = -1
+        elif fault == "view-overflow":
+            reply["retained_readonly_views"] = 257
         raw = json.dumps(reply).encode()
         if fault == "oversize":
             raw += b" " * 4096

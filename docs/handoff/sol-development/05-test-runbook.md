@@ -1,6 +1,19 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-31 현재 — 실제 AMD 설치·inventory 거절·공식 API 읽기 전용 진단
+## 2026-10-31 현재 — viewless cache 로컬 회귀·실제 2노드 ReadOnly 검사
+
+[시험·실패·미완료](../../design/operating-viewless-cache.md) · [검증](../../evidence/operating-viewless-cache-2026-10-31.json).
+관련75전체파일 **2,731수집/2,731실행/2,731통과**, 별도 새931/6bf 오프라인 설치 환경도2,731통과다. 각4개 disjoint 전체파일 묶음·제외/합산0이다.
+고정4,623 SHA·실패/오류/skip0·잔여TMP PG pidfile0·신규 Python4·전체 **33,295는 수집만/전수0**·직전33,291 ID 유지다.
+Go race334/일반 daemonport137 run/pass이며 parent/subtest를 포함·Python에 가산0이다. Ruff/format4·scoped mypy3·diff 검증이다.
+새 검사는 ACK 유실/반복/재시작에도 bytes/inode/mode/owner/mtime를 바꾸지 않고 View/lease/임시 파일을 만들지 않는다. 기존 View 보존·Unknown/foreign/자체 rootfs·한도·ingest·symlink/hardlink/오염·쓰기 메서드 거절을 포함했다.
+개발 중 fixture chmod 누락·sandbox SO_PASSCRED 제한(334run/215pass/119실패 run-entry·package3)을 보존했다. 정상 커널의 자기/tmp에서 같은 코드 전체를 재실행했고 단언/권한 조건은 낮추지 않았다.
+초기 native closure 경로 거절은 기존 cache_linux.go에 구현을 유지해 보정했다. 초기 실제 전송 driver의 문법/120초 timeout·로컬 NUL 인자 실패도 기록했다. 수정 driver는 전송 전 compile·압축 후 원래 ELF SHA·잔여 원래 프로세스0을 확인했다.
+실제 두 노드의 새 paired shim sealed RAM inventory/v2 각1회 성공·각4이미지/2Committed/2View 보존·두 cache DB SHA/root 주요 metadata 동일이다. 이 검사에서 전체 rootfs 파일을 모두 해시한 것으로 확대하지 않는다.
+새 host6bf 설치·설치 Python 연결/Go daemon/native active/GPU/LWS/정산0·audit188·SQL66/lock/원본11/동결45·직전92/276/95/174·보존35DB 유지다.
+다음 시험은 필요한 설치/설치본 store 연결·현재 공간/native active/전체 startup → 실제GPU/LWS/raw/headACK/current·유실/재전송/재시작/기존정산·다중노드 → 동일P2/P3/RC·최종 고정 전수다.
+
+## 2026-10-31 이력 — 실제 AMD 설치·inventory 거절·공식 API 읽기 전용 진단
 
 [실제 시험·실패·미완료·다음](../../design/operating-image-store-actual-rejection.md) · [검증](../../evidence/operating-image-store-actual-rejection-2026-10-31.json).
 AMD 새931/ac45 설치45입력/931payload/CLI27·옛35 manifest 수용·Spark 새 설치0·원래 자기2UID 정리다.

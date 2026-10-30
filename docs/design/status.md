@@ -1,4 +1,19 @@
-# v0.829 후속 현재 — AMD 새931 설치 수용·cache 연결 거절과 View 수명 차이 확인
+# v0.829 후속 현재 — 캐시 재검사 읽기 전용 보정·실제 두 노드 inventory 통과
+
+[계약·실패·수용 경계·다음](operating-viewless-cache.md) · [검증](../evidence/operating-viewless-cache-2026-10-31.json).
+완료 cache check/recover를 공식 committed Stat/GetInfo·두 Bolt ReadOnly로 전환했다. 임시 View/lease·fs-verity 생성자 쓰기를 없앴고, 기존 seed의 불명확 ACK/비기한 lease는 보존한다.
+inventory/v2는 엄격히 구분한 미참조 read-only cache View만 보존·보고한다. 원래 ACK/소유권 소급 증명·채택/삭제/GC·native/GPU 권위가 아니다. logical View·Active·Unknown lease/ingest는 계속 거절한다.
+관련75전체파일 **2,731수집/2,731실행/2,731통과**, 별도 새931/6bf 오프라인 설치 환경도2,731통과·합산0이다. 같은4,623 SHA·실패/오류/skip0·Go race334/일반137통과다.
+전체 **33,295는 수집만/전수0**·직전33,291 ID 유지·신규 Python4/Go race run-entry23이다. Go는 parent/subtest 포함·Python에 가산0이다.
+실제 workstation1/Spark의 새 paired shim sealed RAM inventory/v2를 각1회 수용했다. 각 이미지4/Committed2/보존 View2·두 cache DB SHA/root 주요 metadata 전후 동일·AMD35+ac45/ARM48 manifest 보존이다.
+새 host6bf 설치·설치 Python 연결/Go daemon/native active/GPU/LWS/정산은0이다. 초기 전송 driver 문법/timeout·로컬 NUL·fixture/sandbox 실패와 보정 이력도 보존했다.
+새7wheel/31의존성/TEST packaging29/native6/capsule각45입력/공개9artifact·audit188·직전92/276/95/174·SQL66/lock/원본11/동결45·보존35DB 경계를 유지했다.
+
+**다음 필수 P1-O3/R2:** 같은 검증 공급물의 필요한 실제 설치·설치 Python/shim의 기존 store 연결 → 현재 공간/필요 최소 재생성 cache 정리 대조 → 원래 Go FD/store·native active/전체 startup 검증이다.
+AMD active 포함 계획은 여전히 부족하다. 5% floor·30초/60초를 유지하며 큰 base 중복 작성·무조건 prefix/원문 삭제·Unknown 강제 회수로 우회하지 않는다.
+그 뒤 같은 실제GPU/LWS/TLS/raw/headACK/current·유실/재전송/재시작·기존 원자정산·지원 다중노드 → 동일P2/P3/RC·최종 고정 전수다. 첫 배포판은 미완료다.
+
+# v0.829 후속 이력 — AMD 새931 설치 수용·cache 연결 거절과 View 수명 차이 확인
 
 [실제 결과·실패·복구·다음](operating-image-store-actual-rejection.md) · [검증](../evidence/operating-image-store-actual-rejection-2026-10-31.json).
 구현f9efc2f1의 새931/ac45를 workstation1에 설치·45입력/931payload/CLI27·옛35 manifest를 검증했다. Spark 새 설치는0이다.

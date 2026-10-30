@@ -19,6 +19,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"runtime"
+	"strconv"
 	"strings"
 	"time"
 
@@ -29,6 +30,7 @@ import (
 	"github.com/containerd/containerd/v2/core/metadata"
 	"github.com/containerd/containerd/v2/core/mount"
 	"github.com/containerd/containerd/v2/core/snapshots"
+	"github.com/containerd/containerd/v2/core/snapshots/storage"
 	"github.com/containerd/containerd/v2/pkg/namespaces"
 	"github.com/containerd/containerd/v2/plugins/content/local"
 	"github.com/containerd/containerd/v2/plugins/snapshots/native"
@@ -43,7 +45,7 @@ import (
 
 const Profile = "gpu-platform-offline-final-image-cache/v1"
 const Namespace = "k8s.io"
-const InventoryProfile = "gpu-platform-offline-image-store-inventory/v1"
+const InventoryProfile = "gpu-platform-offline-image-store-inventory/v2"
 
 var Rejected = errors.New("RuntimeOfflineImageCacheRejected")
 var hashPattern = regexp.MustCompile(`^sha256:[0-9a-f]{64}$`)
@@ -450,15 +452,19 @@ func checkImage(ctx context.Context, s *stores, v validated) error {
 }
 
 // Execute holds both official stores until Python re-verifies the moved rootfs.
-// A missing/bad ACK retains the unknown cache preparation and its non-expiring
-// containerd GC lease; it does NOT release any workload/Unknown/Credit.
+// A missing/bad seed ACK retains its unknown preparation and non-expiring
+// cache lease. Completed-cache checks are strictly read-only: no View/lease,
+// cleanup, workload/Unknown/Credit release, even on ACK loss.
 func Execute(p Plan, planSHA string, checkOnly bool, ack func(Message) error) (Message, error) {
 	out := Message{Profile: Profile, Phase: "prepared", PlanSHA256: planSHA}
 	vv, e := validatePlan(p)
 	if e != nil {
 		return out, e
 	}
-	s, e := openStores(p, !checkOnly)
+	if checkOnly {
+		return inspectCompleted(p, planSHA, vv, ack)
+	}
+	s, e := openStores(p, true)
 	if e != nil {
 		return out, e
 	}
@@ -477,39 +483,18 @@ func Execute(p Plan, planSHA string, checkOnly bool, ack func(Message) error) (M
 		}
 		key := fmt.Sprintf("gpu-platform-image-%s-%d", planSHA, i)
 		keys = append(keys, key)
-		var mounts []mount.Mount
-		if checkOnly {
-			if checkImage(ctx, s, v) != nil {
-				return out, Rejected
-			}
-			mounts, e = s.sn.View(ctx, key, v.ChainID)
-		} else {
-			mounts, e = s.sn.Prepare(ctx, key, "")
-		}
+		mounts, e := s.sn.Prepare(ctx, key, "")
 		if e != nil {
 			return out, Rejected
 		}
-		path, e := mountPath(p, mounts, checkOnly)
+		path, e := mountPath(p, mounts, false)
 		if e != nil {
 			return out, e
 		}
-		if !checkOnly {
-			if move(p, v, path) != nil {
-				return out, Rejected
-			}
+		if move(p, v, path) != nil {
+			return out, Rejected
 		}
 		actual := v.RootPin
-		if checkOnly && actual.Inode == 0 {
-			fd, e := unix.Open(path, unix.O_RDONLY|unix.O_DIRECTORY|unix.O_NOFOLLOW|unix.O_CLOEXEC, 0)
-			if e != nil {
-				return out, Rejected
-			}
-			actual, e = fdPin(fd)
-			unix.Close(fd)
-			if e != nil || actual.Device != p.RootPin.Device || actual.Owner != uint32(os.Geteuid()) || actual.Mode != unix.S_IFDIR|0755 {
-				return out, Rejected
-			}
-		}
 		if named(path, actual) != nil {
 			return out, Rejected
 		}
@@ -521,17 +506,6 @@ func Execute(p Plan, planSHA string, checkOnly bool, ack func(Message) error) (M
 	for i, v := range vv {
 		if named(p.Root, p.RootPin) != nil || named(out.Images[i].Root, out.Images[i].Pin) != nil {
 			return out, Rejected
-		}
-		if checkOnly {
-			// Only this original view key; never a workload snapshot/parent.
-			info, e := s.sn.Stat(ctx, keys[i])
-			if e != nil || info.Kind != snapshots.KindView || info.Parent != v.ChainID {
-				return out, Rejected
-			}
-			if s.sn.Remove(ctx, keys[i]) != nil {
-				return out, Rejected
-			}
-			continue
 		}
 		if s.sn.Commit(ctx, v.ChainID, keys[i]) != nil {
 			return out, Rejected
@@ -642,15 +616,17 @@ func Main(checkOnly bool) (status int) {
 
 // Inventory is a DENY-only check before opening an explicitly selected old
 // image store with a new daemon. Never recover/adopt its containers, tasks,
-// active/view snapshots or unresolved leases. No cleanup, GC or native calls.
+// active snapshots or unresolved leases. Classified, unreferenced read-only
+// cache aliases are retained, not adopted. No cleanup, GC or native execution.
 type InventoryMessage struct {
-	Profile            string `json:"profile"`
-	PlanSHA256         string `json:"plan_sha256"`
-	CacheOnly          bool   `json:"cache_only"`
-	Namespace          string `json:"namespace"`
-	Images             int    `json:"images"`
-	CommittedSnapshots int    `json:"committed_snapshots"`
-	NativeAuthority    bool   `json:"native_authority"`
+	Profile               string `json:"profile"`
+	PlanSHA256            string `json:"plan_sha256"`
+	CacheOnly             bool   `json:"cache_only"`
+	Namespace             string `json:"namespace"`
+	Images                int    `json:"images"`
+	CommittedSnapshots    int    `json:"committed_snapshots"`
+	RetainedReadonlyViews int    `json:"retained_readonly_views"`
+	NativeAuthority       bool   `json:"native_authority"`
 }
 
 func Inventory(p Plan, planSHA string) (InventoryMessage, error) {
@@ -658,74 +634,16 @@ func Inventory(p Plan, planSHA string) (InventoryMessage, error) {
 	if p.Profile != InventoryProfile || len(p.Images) != 0 || same(p.RootFD, p.RootPin) != nil || named(p.Root, p.RootPin) != nil {
 		return out, Rejected
 	}
-	names, e := os.ReadDir(p.Root)
-	if e != nil || len(names) != 3 {
-		return out, Rejected
-	}
-	want := map[string]bool{"io.containerd.content.v1.content": true, "io.containerd.snapshotter.v1.native": true, "io.containerd.metadata.v1.bolt": true}
-	for _, n := range names {
-		if !want[n.Name()] {
-			return out, Rejected
-		}
-	}
-	s, e := openStores(p, false)
+	s, e := inspectStores(p)
 	if e != nil {
 		return out, Rejected
 	}
 	defer s.close()
-	ctx := namespaces.WithNamespace(context.Background(), Namespace)
-	var ns []string
-	if e := s.bolt.View(func(tx *bolt.Tx) error { var err error; ns, err = metadata.NewNamespaceStore(tx).List(ctx); return err }); e != nil || len(ns) != 1 || ns[0] != Namespace {
+	committed, images, retained, e := imageArtifacts(namespacedContext(), s)
+	if e != nil || same(p.RootFD, p.RootPin) != nil || named(p.Root, p.RootPin) != nil {
 		return out, Rejected
 	}
-	containers, e := metadata.NewContainerStore(s.db).List(ctx)
-	if e != nil || len(containers) != 0 {
-		return out, Rejected
-	}
-	sandboxes, e := metadata.NewSandboxStore(s.db).List(ctx)
-	if e != nil || len(sandboxes) != 0 {
-		return out, Rejected
-	}
-	unknown, e := metadata.NewLeaseManager(s.db).List(ctx)
-	if e != nil || len(unknown) != 0 {
-		return out, Rejected
-	}
-	if e := s.sn.Walk(ctx, func(_ context.Context, i snapshots.Info) error {
-		if i.Kind != snapshots.KindCommitted || i.Parent != "" {
-			return Rejected
-		}
-		out.CommittedSnapshots++
-		return nil
-	}); e != nil || out.CommittedSnapshots == 0 {
-		return out, Rejected
-	}
-	physical := 0
-	if e := s.native.Walk(ctx, func(_ context.Context, i snapshots.Info) error {
-		if i.Kind != snapshots.KindCommitted || i.Parent != "" {
-			return Rejected
-		}
-		physical++
-		return nil
-	}); e != nil || physical != out.CommittedSnapshots {
-		return out, Rejected
-	}
-	images, e := metadata.NewImageStore(s.db).List(ctx)
-	if e != nil || len(images) != 2*out.CommittedSnapshots {
-		return out, Rejected
-	}
-	for _, i := range images {
-		if i.Labels["io.cri-containerd.image"] != "managed" {
-			return out, Rejected
-		}
-	}
-	statuses, e := s.db.ContentStore().ListStatuses(ctx)
-	if e != nil || len(statuses) != 0 {
-		return out, Rejected
-	}
-	if same(p.RootFD, p.RootPin) != nil || named(p.Root, p.RootPin) != nil {
-		return out, Rejected
-	}
-	out.Images = len(images)
+	out.Images, out.CommittedSnapshots, out.RetainedReadonlyViews = images, committed, retained
 	out.CacheOnly = true
 	return out, nil
 }
@@ -762,4 +680,371 @@ func MainInventory() (status int) {
 		return 1
 	}
 	return 0
+}
+
+// Offline inspection adapter, NEVER a runtime snapshotter. Every mutation is
+// rejected; both official Bolt handles are read-only. In particular a cache
+// recheck must not create a temporary View/lease just to locate committed data.
+type snapshotInspection struct {
+	store           *storage.MetaStore
+	lastID, lastKey string
+}
+
+func (s *snapshotInspection) Stat(ctx context.Context, key string) (out snapshots.Info, err error) {
+	err = s.store.WithTransaction(ctx, false, func(c context.Context) error {
+		id, info, _, e := storage.GetInfo(c, key)
+		if e == nil {
+			s.lastID, s.lastKey, out = id, key, info
+		}
+		return e
+	})
+	return
+}
+func (s *snapshotInspection) Usage(ctx context.Context, key string) (out snapshots.Usage, err error) {
+	err = s.store.WithTransaction(ctx, false, func(c context.Context) error { _, _, u, e := storage.GetInfo(c, key); out = u; return e })
+	return
+}
+func (s *snapshotInspection) Walk(ctx context.Context, fn snapshots.WalkFunc, filters ...string) error {
+	return s.store.WithTransaction(ctx, false, func(c context.Context) error { return storage.WalkInfo(c, fn, filters...) })
+}
+func (s *snapshotInspection) Close() error { return s.store.Close() }
+func (*snapshotInspection) Update(context.Context, snapshots.Info, ...string) (snapshots.Info, error) {
+	return snapshots.Info{}, Rejected
+}
+func (*snapshotInspection) Mounts(context.Context, string) ([]mount.Mount, error) {
+	return nil, Rejected
+}
+func (*snapshotInspection) Prepare(context.Context, string, string, ...snapshots.Opt) ([]mount.Mount, error) {
+	return nil, Rejected
+}
+func (*snapshotInspection) View(context.Context, string, string, ...snapshots.Opt) ([]mount.Mount, error) {
+	return nil, Rejected
+}
+func (*snapshotInspection) Commit(context.Context, string, string, ...snapshots.Opt) error {
+	return Rejected
+}
+func (*snapshotInspection) Remove(context.Context, string) error { return Rejected }
+
+type inspection struct {
+	*stores
+	reader *snapshotInspection
+	root   string
+}
+
+var positiveID = regexp.MustCompile(`^[1-9][0-9]*$`)
+
+// A name is only an artifact classification, NEVER custody or authority.
+var cacheViewName = regexp.MustCompile(`^k8s[.]io/[1-9][0-9]*/gpu-platform-image-[0-9a-f]{64}-([0-9]|1[0-5])$`)
+
+func namespacedContext() context.Context {
+	return namespaces.WithNamespace(context.Background(), Namespace)
+}
+func quiescent(ctx context.Context, s *stores) error {
+	var ns []string
+	if e := s.bolt.View(func(tx *bolt.Tx) error { var err error; ns, err = metadata.NewNamespaceStore(tx).List(ctx); return err }); e != nil || len(ns) != 1 || ns[0] != Namespace {
+		return Rejected
+	}
+	if c, e := metadata.NewContainerStore(s.db).List(ctx); e != nil || len(c) != 0 {
+		return Rejected
+	}
+	if c, e := metadata.NewSandboxStore(s.db).List(ctx); e != nil || len(c) != 0 {
+		return Rejected
+	}
+	if c, e := metadata.NewLeaseManager(s.db).List(ctx); e != nil || len(c) != 0 {
+		return Rejected
+	}
+	return nil
+}
+
+func imageArtifacts(ctx context.Context, s *inspection) (int, int, int, error) {
+	if quiescent(ctx, s.stores) != nil {
+		return 0, 0, 0, Rejected
+	}
+	committed := map[string]bool{}
+	if e := s.sn.Walk(ctx, func(c context.Context, i snapshots.Info) error {
+		if i.Kind != snapshots.KindCommitted || i.Parent != "" || !hashPattern.MatchString(i.Name) {
+			return Rejected
+		}
+		_, key, e := s.committed(c, i.Name)
+		if e != nil || committed[key] {
+			return Rejected
+		}
+		committed[key] = true
+		return nil
+	}); e != nil || len(committed) == 0 || len(committed) > 16 {
+		return 0, 0, 0, Rejected
+	}
+	views, e := s.backendArtifacts(ctx, committed)
+	if e != nil {
+		return 0, 0, 0, Rejected
+	}
+	images, e := metadata.NewImageStore(s.db).List(ctx)
+	if e != nil || len(images) != 2*len(committed) {
+		return 0, 0, 0, Rejected
+	}
+	for _, i := range images {
+		if i.Labels["io.cri-containerd.image"] != "managed" {
+			return 0, 0, 0, Rejected
+		}
+	}
+	if statuses, e := s.db.ContentStore().ListStatuses(ctx); e != nil || len(statuses) != 0 {
+		return 0, 0, 0, Rejected
+	}
+	// Logical metadata alone cannot exclude an interrupted backend ingest.
+	if _, e := (&contentInspection{root: filepath.Join(s.root, "io.containerd.content.v1.content")}).ListStatuses(ctx); e != nil {
+		return 0, 0, 0, Rejected
+	}
+	return len(committed), len(images), views, nil
+}
+
+func inspectStores(p Plan) (*inspection, error) {
+	if same(p.RootFD, p.RootPin) != nil || named(p.Root, p.RootPin) != nil || p.RootPin.Owner != uint32(os.Geteuid()) || p.RootPin.Mode != unix.S_IFDIR|0700 {
+		return nil, Rejected
+	}
+	if unix.Flock(p.RootFD, unix.LOCK_EX|unix.LOCK_NB) != nil {
+		return nil, Rejected
+	}
+	names, e := os.ReadDir(p.Root)
+	if e != nil || len(names) != 3 {
+		return nil, Rejected
+	}
+	want := map[string]bool{"io.containerd.content.v1.content": true, "io.containerd.snapshotter.v1.native": true, "io.containerd.metadata.v1.bolt": true}
+	for _, n := range names {
+		if !want[n.Name()] {
+			return nil, Rejected
+		}
+	}
+	for n := range want {
+		fd, e := unix.Openat(p.RootFD, n, unix.O_RDONLY|unix.O_DIRECTORY|unix.O_NOFOLLOW|unix.O_CLOEXEC, 0)
+		if e != nil {
+			return nil, Rejected
+		}
+		q, e := fdPin(fd)
+		unix.Close(fd)
+		if e != nil || q.Owner != p.RootPin.Owner || q.Mode&0077 != 0 {
+			return nil, Rejected
+		}
+	}
+	for _, path := range []string{"io.containerd.snapshotter.v1.native/snapshots", "io.containerd.snapshotter.v1.native/metadata.db", "io.containerd.metadata.v1.bolt/meta.db"} {
+		fd, e := unix.Openat(p.RootFD, path, unix.O_RDONLY|unix.O_NOFOLLOW|unix.O_CLOEXEC, 0)
+		if e != nil {
+			return nil, Rejected
+		}
+		var q unix.Stat_t
+		e = unix.Fstat(fd, &q)
+		unix.Close(fd)
+		if e != nil || q.Uid != p.RootPin.Owner || q.Mode&0077 != 0 {
+			return nil, Rejected
+		}
+		if path == "io.containerd.snapshotter.v1.native/snapshots" {
+			if q.Mode != unix.S_IFDIR|0700 {
+				return nil, Rejected
+			}
+		} else if q.Mode&unix.S_IFMT != unix.S_IFREG || q.Nlink != 1 {
+			return nil, Rejected
+		}
+	}
+	cs := &contentInspection{root: filepath.Join(p.Root, "io.containerd.content.v1.content")}
+	b, e := bolt.Open(filepath.Join(p.Root, "io.containerd.metadata.v1.bolt/meta.db"), 0600, &bolt.Options{ReadOnly: true, Timeout: time.Millisecond})
+	if e != nil {
+		return nil, Rejected
+	}
+	ms, e := storage.NewMetaStore(filepath.Join(p.Root, "io.containerd.snapshotter.v1.native/metadata.db"), func(o *bolt.Options) error { o.ReadOnly = true; o.Timeout = time.Millisecond; return nil })
+	if e != nil {
+		b.Close()
+		return nil, Rejected
+	}
+	r := &snapshotInspection{store: ms}
+	db := metadata.NewDB(b, cs, map[string]snapshots.Snapshotter{"native": r})
+	return &inspection{stores: &stores{db: db, bolt: b, native: r, sn: db.Snapshotter("native")}, reader: r, root: p.Root}, nil
+}
+
+// The official metadata wrapper resolves its own backing key and calls the
+// read-only Stat adapter. GetInfo supplies the original native ID; no alias
+// scan, caller-selected backend key, temporary View, adoption or path rebase.
+func (s *inspection) committed(ctx context.Context, chain string) (string, string, error) {
+	s.reader.lastID, s.reader.lastKey = "", ""
+	i, e := s.sn.Stat(ctx, chain)
+	if e != nil || i.Kind != snapshots.KindCommitted || i.Parent != "" || !positiveID.MatchString(s.reader.lastID) || s.reader.lastKey == "" {
+		return "", "", Rejected
+	}
+	return filepath.Join(s.root, "io.containerd.snapshotter.v1.native/snapshots", s.reader.lastID), s.reader.lastKey, nil
+}
+
+// Retain ONLY bounded, unreferenced, canonical read-only cache aliases whose
+// parent is one of the original committed image backends and which have NO
+// own rootfs directory. No View is adopted/removed, even if its producer ACK
+// is unavailable. These facts never attest native cleanup or GPU return.
+func (s *inspection) backendArtifacts(ctx context.Context, committed map[string]bool) (int, error) {
+	actual := map[string]bool{}
+	views := 0
+	e := s.reader.Walk(ctx, func(c context.Context, i snapshots.Info) error {
+		switch i.Kind {
+		case snapshots.KindCommitted:
+			if i.Parent != "" || !committed[i.Name] {
+				return Rejected
+			}
+			actual[i.Name] = true
+		case snapshots.KindView:
+			if !cacheViewName.MatchString(i.Name) || !committed[i.Parent] {
+				return Rejected
+			}
+			if _, e := s.reader.Stat(c, i.Name); e != nil || !positiveID.MatchString(s.reader.lastID) {
+				return Rejected
+			}
+			path := filepath.Join(s.root, "io.containerd.snapshotter.v1.native/snapshots", s.reader.lastID)
+			if _, e := os.Lstat(path); !os.IsNotExist(e) {
+				return Rejected
+			}
+			views++
+			if views > 256 {
+				return Rejected
+			}
+		default:
+			return Rejected
+		}
+		return nil
+	})
+	if e != nil || len(actual) != len(committed) {
+		return 0, Rejected
+	}
+	return views, nil
+}
+
+func inspectCompleted(p Plan, planSHA string, vv []validated, ack func(Message) error) (Message, error) {
+	out := Message{Profile: Profile, Phase: "prepared", PlanSHA256: planSHA}
+	s, e := inspectStores(p)
+	if e != nil {
+		return out, e
+	}
+	defer s.close()
+	ctx := namespacedContext()
+	if _, _, _, e := imageArtifacts(ctx, s); e != nil {
+		return out, Rejected
+	}
+	for _, v := range vv {
+		if checkImage(ctx, s.stores, v) != nil {
+			return out, Rejected
+		}
+		path, _, e := s.committed(ctx, v.ChainID)
+		if e != nil {
+			return out, e
+		}
+		actual := v.RootPin
+		fd, e := unix.Open(path, unix.O_RDONLY|unix.O_DIRECTORY|unix.O_NOFOLLOW|unix.O_CLOEXEC, 0)
+		if e != nil {
+			return out, Rejected
+		}
+		q, e := fdPin(fd)
+		unix.Close(fd)
+		if e != nil {
+			return out, Rejected
+		}
+		if actual.Inode == 0 {
+			actual = q
+		}
+		if q != actual || q.Device != p.RootPin.Device || q.Owner != p.RootPin.Owner || q.Mode != unix.S_IFDIR|0755 || named(path, actual) != nil {
+			return out, Rejected
+		}
+		out.Images = append(out.Images, Moved{v.Reference, path, actual, v.ChainID})
+	}
+	if same(p.RootFD, p.RootPin) != nil || named(p.Root, p.RootPin) != nil || ack(out) != nil {
+		return out, Rejected
+	}
+	for _, r := range out.Images {
+		if named(r.Root, r.Pin) != nil {
+			return out, Rejected
+		}
+	}
+	if quiescent(ctx, s.stores) != nil || same(p.RootFD, p.RootPin) != nil || named(p.Root, p.RootPin) != nil {
+		return out, Rejected
+	}
+	out.Phase = "complete"
+	return out, nil
+}
+
+// local.NewStore probes fs-verity by creating/removing files. Offline GET-only
+// inspection must not call that constructor, even with read-only Bolt handles.
+// Use the official local.OpenReader on an original O_RDONLY/no-follow FD.
+// This adapter is not a new content writer/store or an execution authority.
+type contentInspection struct{ root string }
+
+func (s *contentInspection) directory(name string) (int, error) {
+	fd, e := unix.Open(s.root, unix.O_RDONLY|unix.O_DIRECTORY|unix.O_NOFOLLOW|unix.O_CLOEXEC, 0)
+	if e != nil {
+		return -1, Rejected
+	}
+	if name == "" {
+		return fd, nil
+	}
+	for _, part := range []string{"blobs", "sha256"} {
+		n, e := unix.Openat(fd, part, unix.O_RDONLY|unix.O_DIRECTORY|unix.O_NOFOLLOW|unix.O_CLOEXEC, 0)
+		unix.Close(fd)
+		if e != nil {
+			return -1, Rejected
+		}
+		fd = n
+	}
+	return fd, nil
+}
+func (s *contentInspection) ReaderAt(_ context.Context, d specs.Descriptor) (content.ReaderAt, error) {
+	if !hashPattern.MatchString(d.Digest.String()) {
+		return nil, Rejected
+	}
+	parent, e := s.directory("blob")
+	if e != nil {
+		return nil, e
+	}
+	defer unix.Close(parent)
+	fd, e := unix.Openat(parent, d.Digest.Encoded(), unix.O_RDONLY|unix.O_NOFOLLOW|unix.O_CLOEXEC, 0)
+	if e != nil {
+		return nil, Rejected
+	}
+	defer unix.Close(fd)
+	var q unix.Stat_t
+	if unix.Fstat(fd, &q) != nil || q.Mode&unix.S_IFMT != unix.S_IFREG || q.Uid != uint32(os.Geteuid()) || q.Nlink != 1 {
+		return nil, Rejected
+	}
+	return local.OpenReader("/proc/self/fd/" + strconv.Itoa(fd))
+}
+func (s *contentInspection) Info(ctx context.Context, d digest.Digest) (content.Info, error) {
+	r, e := s.ReaderAt(ctx, specs.Descriptor{Digest: d})
+	if e != nil {
+		return content.Info{}, e
+	}
+	defer r.Close()
+	return content.Info{Digest: d, Size: r.Size()}, nil
+}
+func (s *contentInspection) ListStatuses(context.Context, ...string) ([]content.Status, error) {
+	parent, e := s.directory("")
+	if e != nil {
+		return nil, e
+	}
+	defer unix.Close(parent)
+	fd, e := unix.Openat(parent, "ingest", unix.O_RDONLY|unix.O_DIRECTORY|unix.O_NOFOLLOW|unix.O_CLOEXEC, 0)
+	if os.IsNotExist(e) {
+		return nil, nil
+	}
+	if e != nil {
+		return nil, Rejected
+	}
+	f := os.NewFile(uintptr(fd), filepath.Join(s.root, "ingest"))
+	defer f.Close()
+	rows, e := f.ReadDir(1)
+	if len(rows) != 0 || (e != nil && e != io.EOF) {
+		return nil, Rejected
+	}
+	return nil, nil
+}
+func (*contentInspection) Status(context.Context, string) (content.Status, error) {
+	return content.Status{}, Rejected
+}
+func (*contentInspection) Update(context.Context, content.Info, ...string) (content.Info, error) {
+	return content.Info{}, Rejected
+}
+func (*contentInspection) Walk(context.Context, content.WalkFunc, ...string) error { return Rejected }
+func (*contentInspection) Delete(context.Context, digest.Digest) error             { return Rejected }
+func (*contentInspection) Abort(context.Context, string) error                     { return Rejected }
+func (*contentInspection) Writer(context.Context, ...content.WriterOpt) (content.Writer, error) {
+	return nil, Rejected
 }

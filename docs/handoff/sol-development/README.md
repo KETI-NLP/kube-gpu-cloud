@@ -1,6 +1,15 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — AMD 설치 수용·기존 cache 연결의 View 수명 문제 확인
+## v0.829 후속 현재 — 완료 cache 읽기 전용 보정·양 실제 노드 검사 통과
+
+최신 [status](../../design/status.md), [남은 티켓](04-remaining-work.md), [계약·실패·수용 경계](../../design/operating-viewless-cache.md), [검증](../../evidence/operating-viewless-cache-2026-10-31.json)을 우선한다.
+완료 cache 재검사가 임시 View/lease를 더 만들지 않게 보정했다. 기존 View는 보존·분류할 뿐 채택/GC하거나 GPU/정산 권위로 쓰지 않는다.
+관련75전체파일과 새 오프라인 설치 환경 각각2,731통과·Go334/137·전체33,295수집만·audit188이다.
+실제 workstation1/Spark의 새 paired shim RAM inventory/v2에서 각4이미지/2Committed/2View 보존·두 DB SHA/root 주요 metadata 불변을 확인했다. 새6bf host 설치·전체 GPU/LWS/정산은 미수용이다.
+다음은 필요한 설치·설치본 cache 연결·현재 공간/native active/전체 startup → 실제GPU/LWS/raw/기존정산·다중노드 → 동일P2/P3/RC·최종 고정 전수다.
+기존 cache/pilot/DB·SQL66/lock/원본11/동결45·이전 감사 원문은 보존한다. 아래 과거의 다음 작업을 반복하지 않는다. 첫 배포판은 미완료다.
+
+## v0.829 후속 이력 — AMD 설치 수용·기존 cache 연결의 View 수명 문제 확인
 
 최신 [status](../../design/status.md), [남은 티켓](04-remaining-work.md), [실제 설치·거절·복구·다음](../../design/operating-image-store-actual-rejection.md), [검증](../../evidence/operating-image-store-actual-rejection-2026-10-31.json)을 우선한다.
 새931/ac45 AMD45입력/931payload/CLI27을 수용했으나 기존store inventory는1회 거절·연결 미수용이다. Spark 새 설치0·같은 실패 반복0이다.

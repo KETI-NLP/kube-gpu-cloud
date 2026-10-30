@@ -1,6 +1,19 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — AMD 새 설치본 보존·View2 미채택·자기 임시2UID 정리
+## v0.829 후속 현재 — View 보존한 ReadOnly 검사·새 공급물 보관
+
+[현재 복구 계약·실제 경계](../../design/operating-viewless-cache.md) · [검증](../../evidence/operating-viewless-cache-2026-10-31.json).
+새931/6bf 공개9artifact/manifest는 `.local/release-image-store-offline-6bf3564ec55d/`에 있다. 제품 SHA는6bf3564ec55daf7713cfc13298860d2de80d4666a5d72e66bfd59978400f3a53·새 host prefix 설치는 아직0이다.
+기존930/cbf cache·bd4/18c·AMD ac45·중앙41b/gateway fa365/worker/source/DB는 보존한다. 새 paired shim의 실제 두 노드 RAM inventory만 수행했고 새 Kubernetes 리소스/host 파일/권한/서비스/GPU 변경0이다.
+각 기존 View2는 보존·미채택·미삭제·GC0이다. canonical key/기존 committed parent/자체 rootfs 부재 등은 읽기 전용 캐시 분류일 뿐 원래 요청/ACK·GPU 반환 권위가 아니다.
+완료 cache check/recover는 이제 ReadOnly다. 첫 seed의 ACK 유실·partial/비기한 lease는 기존대로 보존하며 timeout/SQL로 해제하지 않는다. cache ACK와 관측 source headACK는 다르다.
+초기 전송 driver 문법/timeout은 성공으로 세지 않았다. 로컬 compile 검증·원래 코드 SHA의 잔여 프로세스0·현재 UID/boot/권한을 대조하고 수정된 새 읽기 전용 질의만 수용했다.
+실제 두 DB SHA/root 주요 metadata·AMD35+ac45/ARM48 manifest와 pilot은 전후 같다. 실제 native active/GPU/LWS/정산·물리 반환은 미수용이다.
+다음 큰 쓰기 전 현재 available·5% floor와 전체 계획을 다시 대조한다. AMD active 포함 공간 부족은 남았고 이번 cache/download 정리·설치/원문 삭제는0이다.
+관련/별도 설치 각각2,731통과·Go334/137·전체33,295수집만·audit188 SHA765002c66d637c691e46e3a957329654c01edb5d4e95dc2e1b992bef820bcae0·직전92/276/95/174·SQL66/lock/원본11/동결45·보존35DB 유지다.
+다음은 필요한 실제 설치/설치본 store 연결·원래 Go FD/store/native active/전체 startup → 실제GPU/LWS/raw/기존정산·다중노드 → 동일P2/P3/RC·최종 고정 전수다. 첫 배포판은 미완료다.
+
+## v0.829 후속 이력 — AMD 새 설치본 보존·View2 미채택·자기 임시2UID 정리
 
 [실제 상태·실패·복구 경계](../../design/operating-image-store-actual-rejection.md) · [검증](../../evidence/operating-image-store-actual-rejection-2026-10-31.json).
 AMD의 새ac45 prefix/931·45입력·CLI27을 보존한다. Spark에는 새ac45가 없다. 기존930/cbf/bd4/18c·중앙41b/gateway fa365/worker/source/DB는 유지다.

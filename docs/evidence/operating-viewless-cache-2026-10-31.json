@@ -1,0 +1,164 @@
+{
+  "profile": "gpu-platform-operating-viewless-cache-evidence/v1",
+  "date": "2026-10-31",
+  "base_commit": "7d43f73ca05f45b81b0094d9b75b814c8dd37b42",
+  "development": "v0.829-followup",
+  "schema": 66,
+  "ticket": "P1-O3/R2",
+  "contract": {
+    "completed_cache_check": "official committed Stat/GetInfo, ReadOnly Bolt handles, no temporary View/lease/fs-verity constructor probe",
+    "inventory_profile": "gpu-platform-offline-image-store-inventory/v2",
+    "retained_readonly_views_bound": 256,
+    "legacy_View_origin_or_ACK_not_retroactively_proven": true,
+    "logical_View_Active_workloads_unknown_leases_or_ingests": "preserve and reject",
+    "View_adoption_removal_or_GC": 0,
+    "native_authority": false,
+    "existing_seed_missing_ACK_nonexpiring_lease_preserved": true,
+    "central_usage_release_ledger_Credit_reused_unchanged": true
+  },
+  "tests": {
+    "related": {
+      "whole_files": 75,
+      "collected": 2731,
+      "executed": 2731,
+      "passed": 2731,
+      "failure": 0,
+      "error": 0,
+      "skipped": 0
+    },
+    "installed_separately": {
+      "whole_files": 75,
+      "collected": 2731,
+      "executed": 2731,
+      "passed": 2731,
+      "failure": 0,
+      "error": 0,
+      "skipped": 0,
+      "Python_product_source_bridge": false
+    },
+    "environments_not_added_together": true,
+    "same_source_files": 4623,
+    "same_source_across_all_eight_shards": true,
+    "new_Python_cases": 4,
+    "previous33291_IDs_preserved": true,
+    "full_project": {
+      "collected": 33295,
+      "executed": 0,
+      "passed": 0
+    },
+    "Go_race": {
+      "run_entries": 334,
+      "passed_entries": 334,
+      "failed": 0,
+      "skipped": 0
+    },
+    "Go_daemonport": {
+      "run_entries": 137,
+      "passed_entries": 137,
+      "failed": 0,
+      "skipped": 0
+    },
+    "Go_counts_include_parent_and_subtests": true,
+    "Go_new_race_entries": 23,
+    "scoped_ruff_files": 4,
+    "scoped_mypy_files": 3,
+    "whole_project_mypy": false,
+    "tmp_PG_pidfiles_after_each_shard": 0
+  },
+  "supply": {
+    "payload_files": 931,
+    "payload_sha256": "6bf3564ec55daf7713cfc13298860d2de80d4666a5d72e66bfd59978400f3a53",
+    "product_wheels": 7,
+    "runtime_dependency_wheels": 31,
+    "fixed_TEST_packaging_files": 29,
+    "paired_native_ELFs": 6,
+    "independent_capsule_input_checks_each": 45,
+    "public_artifacts": 9,
+    "public_delivery_directory": ".local/release-image-store-offline-6bf3564ec55d",
+    "public_delivery_manifest_sha256": "c262857af8cad2b5de5d07bd9705acd9cea6ef0cc28a1309a86098213aedfc01",
+    "capsules": {
+      "amd64": {
+        "sha256": "2f836ba512bf9ea3fedaf07d9ded871c3a21e53bd7a8445d6997989471b17a21",
+        "additional_plan_bytes": 520152852
+      },
+      "arm64": {
+        "sha256": "5632f947a4d3f0ea104d37c3758d9352fb84ccb453c23e93afa59271215e4977",
+        "additional_plan_bytes": 511532633
+      }
+    },
+    "actual_new_prefix_installations": 0
+  },
+  "actual": {
+    "method": "current paired product shim in sealed RAM, inventory only; not installed Python/daemon/GPU acceptance",
+    "current_exec_authorization_node_helper_UID_boot_and_pilot_rechecked": true,
+    "nodes": {
+      "workstation1": {
+        "images": 4,
+        "committed_snapshots": 2,
+        "retained_readonly_views": 2,
+        "inventory_exit": 0,
+        "cache_DB_SHA_and_root_metadata_unchanged": true,
+        "old_manifests_preserved": 35,
+        "ac45_manifest_preserved": true,
+        "available_bytes_observed": 29160157184
+      },
+      "spark-6bd6": {
+        "images": 4,
+        "committed_snapshots": 2,
+        "retained_readonly_views": 2,
+        "inventory_exit": 0,
+        "cache_DB_SHA_and_root_metadata_unchanged": true,
+        "old_manifests_preserved": 48,
+        "available_bytes_observed": 3624707391488
+      }
+    },
+    "all_rootfs_files_rehashed_by_actual_inventory": false,
+    "View_removed_adopted_or_GC": 0,
+    "host_file_writes": 0,
+    "new_Kubernetes_resources": 0,
+    "GPU_calls_daemon_Group_source_central_DB_worker_RBAC_or_node_changes": 0,
+    "GPU_LWS_or_settlement_accepted": false
+  },
+  "failure_history": {
+    "private_record": ".local/regression-evidence/operating-viewless-cache-final-20261031/development-history.json",
+    "readonly_blob_negative_fixture_permission_error_preserved": true,
+    "restricted_sandbox_run": 334,
+    "restricted_sandbox_passed": 215,
+    "restricted_sandbox_failed_test_entries": 119,
+    "restricted_sandbox_failed_package_entries": 3,
+    "normal_kernel_final_rerun_passed": 334,
+    "initial_pair_closed_native_input_rejection_preserved": true,
+    "initial_generated_driver_SyntaxError_and_120s_timeout_preserved": true,
+    "initial_health_driver_NUL_rejected_before_remote_attempt": true,
+    "original_probe_processes_after_timeout": 0,
+    "corrected_driver_precompiled_compressed_transport_and_ELF_SHA_verified": true,
+    "initial_delivery_context_corrected_without_changing_nine_artifact_bytes": true
+  },
+  "preservation": {
+    "SQL001_through066": 66,
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+    "original_handoff_documents": 11,
+    "frozen_local_artifacts": 45,
+    "previous_audit_reference_counts": [
+      92,
+      276,
+      95,
+      174
+    ],
+    "previous_all_references_SHA_rechecked": true,
+    "preserved35DB_access": false
+  },
+  "audit": {
+    "path": ".local/regression-evidence/operating-viewless-cache-final-20261031/audit.json",
+    "references": 188,
+    "sha256": "765002c66d637c691e46e3a957329654c01edb5d4e95dc2e1b992bef820bcae0"
+  },
+  "remaining": [
+    "Fresh verified product installation and installed Python/shim store binding with current environment/space recheck",
+    "Original Go FD/store, native active copy and complete startup within existing 5% floor and 30s/60s limits; AMD active budget still short",
+    "Same actual GPU/LWS/TLS/raw/headACK/current/retransmission/restart and central atomic settlement, supported multinode",
+    "Same-install P2 official journey, P3/RC and final frozen full regression"
+  ],
+  "physical_backing_verified": false,
+  "first_release_complete": false
+}
