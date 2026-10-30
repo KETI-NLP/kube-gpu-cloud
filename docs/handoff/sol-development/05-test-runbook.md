@@ -1,6 +1,32 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-30 현재 — 실제 중앙927 반입·CPU 실행·원래 UID 정리
+## 2026-10-30 현재 — 실제 독립 중앙066의 공식 설치·TLS·기본 CLI
+
+[실제 계약·다음](../../design/operating-central-independent-install.md) · [검증](../../evidence/operating-central-independent-install-2026-10-30.json).
+기존 승인/환경·8개 보존 namespace UID·native CA/Service/단일 ready EndpointSlice/Longhorn을 대조했다.
+공식 renderer의 새 private `/tmp` 출력→원래 bytes/receipt의 private backup 보존→공식 create-only CLI로
+00-namespace→10-database/원래DB Pod Ready→15-identity→20-migrate→30-bootstrap→40-check의 원래3Job terminal0→
+45-observation-archive→50-runtime 순서로 실행했다. 제품30+trial2객체·공식CLI11exit0·4Pod Ready/restart0다.
+실제 CA/정확 leaf/SNI/live/ready200과 원래 API Pod의 설치 gpuctl 운영자·사용자 whoami2개/임시 자격 정리를 확인했다.
+새5Gi DB와1Gi archive는 Bound·기존DB/Unknown 미접촉·source/GPU/RBAC/host 변경0이다.
+
+관련 전체파일 `test_install_release_pilot_bundle.py`, `test_release_pilot_kubernetes_bundle.py`,
+`test_release_pilot_database_journey.py`, `test_release_pilot_upgrade_journey.py`를 같은4541 SHA에서
+**112수집/112실행/112통과**, 신규/실패/오류/skip0·경고2·최종 pytest/runner exit0으로 검증했다.
+CREATE 응답 유실·현재 권한/UID/spec·unknown no-retry·single writer·불변 이력·Job 순서·실제 새PG 분리 역할/
+upgrade 보존을 포함한다. pytest Kubernetes 양성은 TEST·실제 설치/Job/CLI와 합산0이다.
+새 `/tmp` PG pidfile0·보존35DB 미기동·SQL001..066/lock/원본11/동결45 보존이다.
+전체32,469은 직전 수집 이력·이번 전체 수집/실행0·최신 고정 전수 수용은 미완료다.
+
+비공개 `.local/regression-evidence/operating-central-install-20261030/audit.json`의110참조가
+원래 install/trial journal/head·backup bundle·3Job 로그/UID/image/terminal·11CLI·4Pod·TLS/인증·고정 소스/JUnit을 결속한다.
+backup 직접 렌더 거절은 product CREATE 전·guard 완화 없이 공식TMP staging을 사용했다.
+기존 native CA serial deprecation 경고를 기록하고 CA/신뢰 설정은 변경하지 않았다.
+원래 Job의 TTL3600초 유지·원래 성공 자료를 먼저 보존하며 미확정/실패 Job을 재발급하지 않는다.
+다음은 **같은 v0829 설치**의 source/policy/pin/S1/current·실제GPU/LWS/지원 다중노드 정산→동일P2/P3/RC·고정 전수다.
+기본 인증/cache 설치를 전체 사용자 여정이나 완전 disconnected/managedDB 수용으로 해석하지 않는다.
+
+## 2026-10-30 이력 — 실제 중앙927 반입·CPU 실행·원래 UID 정리
 
 [실제 계약·경계](../../design/operating-central-node-import.md) · [검증](../../evidence/operating-central-node-import-2026-10-30.json).
 공식 전송 자격 생성기/renderer→서버 dry-run4→원래 lifecycle CREATE→단회 exact TLS 서버 ACK/exit0→

@@ -1,6 +1,18 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 같은 중앙927의 실제 반입·CPU 실행 완료
+## v0.829 후속 현재 — 같은927의 독립 중앙066 설치·기본 TLS/CLI 완료
+
+[실제 수용·경계](operating-central-independent-install.md) · [검증](../evidence/operating-central-independent-install-2026-10-30.json).
+같은 이미지로 새 v0829 제품/trial32객체를 공식 경로에 설치·원래3Job/schema066/5DB역할·4Pod Ready/restart0·
+실제 TLS/live/ready·설치 gpuctl 운영자/사용자 인증을 검증했다. 기존7namespace/중앙4 metadata와 기존DB/Unknown을 보존했다.
+관련4전체파일112수집/실행/통과·같은4541 SHA·실패/오류/skip0·제품/script/TEST 변경0이다.
+전체32,469은 직전 수집 이력·이번 전수0·실제GPU/LWS/정산과 전체P2/P3는 미완료다.
+
+다음은 **이 같은 v0829 설치**와 최신927 host의 사전 source/policy/pin·원래 S1/raw/headACK/current,
+실제GPU/LWS 비영 원자 정산/claim·지원 다중노드→동일P2/P3/RC·최종 고정 전수다.
+완료한 설치/반입을 반복하거나 내부 backing 연구·반복 승인을 새 gate로 늘리지 않는다.
+
+## v0.829 후속 이력 — 같은 중앙927의 실제 반입·CPU 실행 완료
 
 [실제 수용·경계](operating-central-node-import.md) · [검증](../evidence/operating-central-node-import-2026-10-30.json).
 준비한 이미지의 workstation1 단회 TLS-ACK 반입·별도 ref/content·정확 config ID의 CPU smoke를 통과했다.

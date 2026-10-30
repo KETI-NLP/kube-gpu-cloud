@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — 중앙927 실제 노드 반입·CPU 실행·UID 정리 수용
+# v0.829 후속 현재 — 실제 독립 중앙927/schema066 설치·TLS·기본 CLI 수용
+
+[같은 설치·다음](operating-central-independent-install.md) · [검증](../evidence/operating-central-independent-install-2026-10-30.json). 반입한 같은 이미지로 새 v0829 제품/trial을 공식 create-only 경로에 설치했다. 제품30+trial2객체·8phase/3terminal 공식CLI11exit0·원래 migrate→DB-owner bootstrap→check3Job exit0/schema066/5DB역할·제품4Pod Ready/restart0·DB5Gi/archive1Gi PVC Bound다. 실제 CA/정확 leaf/SNI·live/ready200·설치 gpuctl 운영자/사용자 whoami2개를 검증·자기 임시 자격을 정리했다.
+
+같은4541 SHA·관련4전체파일 **112수집/112실행/112통과**·신규/실패/오류/skip0·새PG pidfile0이다. 전체32,469은 직전 수집 이력·이번 전수0·최신 전수 미완료다. 제품/script/TEST·SQL001..066/lock/원본11/동결45 보존·보존35DB 미기동·기존7namespace/중앙4 metadata 동일·기존Secret/DB/source/키/Unknown/Credit·새RBAC/host/GPU 변경0이다. 새 bootstrap CPU agent를 실제 GPU 근거로 쓰지 않는다.
+
+**다음 P1-O3/R2:** 이 **같은 v0829 설치**와 최신927 host를 연결해 grant 전 source/policy/pin·원래 두 S1/raw/archive/headACK·유실/재전송/재시작/current·실제 비영GPU/LWS의 독립 심사·기존 원자 정산/정산 후 claim·지원 다중노드를 수용한다. 이어 동일P2 전체 사용자/제한 자격/복구→P3 배포/운영/복구/RC·최종 고정 전수다. cache 기반 설치·기본 인증은 완전 disconnected/managedDB·전체P2/P3 수용이 아니며 완료 빌드/반입/설치·내부 backing 연구·반복 승인을 다시 gate로 세우지 않는다. 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 중앙927 실제 노드 반입·CPU 실행·UID 정리 수용
 
 [실제 범위·다음](operating-central-node-import.md) · [검증](../evidence/operating-central-node-import-2026-10-30.json). 준비한 같은 이미지를 승인된 TLS-ACK로 workstation1에 단회 반입했다. 원래 Pod 성공·별도 helper의 ref/content·정확 config ID의 비루트/read-only CPU smoke(exit0/restart0)를 실제 검증하고 자기5객체만 원래 UID 조건으로 정리했다. 서버 exit0·새 이미지는 보존·기존 API/worker4의 UID/generation/이미지/Ready1 전후 동일이다.
 
