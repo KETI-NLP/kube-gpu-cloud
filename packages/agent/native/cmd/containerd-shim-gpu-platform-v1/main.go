@@ -40,6 +40,9 @@ func original(ic *plugin.InitContext) (*crihook.Group, error) {
 }
 
 func main() {
+	if len(os.Args) == 2 && os.Args[1] == "--gpu-platform-image-store-inventory" {
+		os.Exit(imagecache.MainInventory())
+	}
 	// Explicit installer-only offline mode. No running-daemon discovery or
 	// native task dispatch; inherited private FDs and full Python image checks.
 	if len(os.Args) == 2 && (os.Args[1] == "--gpu-platform-image-cache" || os.Args[1] == "--gpu-platform-image-cache-check") {

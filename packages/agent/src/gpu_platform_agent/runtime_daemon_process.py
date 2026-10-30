@@ -11,6 +11,7 @@ import fcntl
 import hashlib
 import json
 import os
+import re
 import select
 import signal
 import subprocess
@@ -30,6 +31,7 @@ from gpu_platform_agent.scoped_runc import (
     path_parts,
     sealed_binary,
 )
+from gpu_platform_agent.strict_json import decode_json
 from gpu_platform_agent.systemd_private_manager import thread_namespaces
 
 
@@ -41,6 +43,94 @@ class DaemonProcessError(ValueError):
 def check(value):
     if not value:
         raise DaemonProcessError()
+
+
+def image_store_request(value):
+    """Installer-selected storage location, NEVER an image/native approval."""
+    check(type(value) is dict and set(value) == {"root", "root_pin", "helper_sha256"})
+    sha(value["helper_sha256"])
+    path_parts(value["root"])
+    pin = value["root_pin"]
+    check(type(pin) is dict and set(pin) == {"device", "inode", "owner", "mode"})
+    check(all(type(v) is int for v in pin.values()))
+    check(pin["device"] >= 0 and pin["inode"] > 0 and pin["owner"] == 0)
+    check(pin["mode"] == 0o40700)
+    DirectoryPin(**pin)
+    return json.loads(json.dumps(value, sort_keys=True, allow_nan=False))
+
+
+def image_store_config(raw, prefix, root):
+    """Derive a sealed config with ONLY the explicit store root changed.
+
+    Original installed config/hash/handler/CNI/state are still independently
+    checked. This does not admit the cache's images, containers or owners.
+    """
+    original = tomllib.loads(raw.decode())
+    check(original["root"] == prefix + "/root")
+    path_parts(root)
+    # Current installer format only; ambiguous/quoted/duplicate root keys fail.
+    pattern = rb'(?m)^root[ \t]*=[ \t]*"' + re.escape((prefix + "/root").encode()) + rb'"[ \t]*$'
+    changed, count = re.subn(pattern, lambda _: b"root = " + json.dumps(root).encode(), raw)
+    check(count == 1)
+    expected = original | {"root": root}
+    check(
+        json.dumps(tomllib.loads(changed.decode()), sort_keys=True, allow_nan=False)
+        == json.dumps(expected, sort_keys=True, allow_nan=False)
+    )
+    return changed
+
+
+def image_store_inventory(value, prefix, root_fd):
+    """Fixed original helper: reject existing workloads/Unknown, never adopt."""
+    profile = "gpu-platform-offline-image-store-inventory/v1"
+    info = os.fstat(root_fd)
+    plan = dict(
+        profile=profile,
+        root=value["root"],
+        root_fd=root_fd,
+        root_pin=dict(
+            device=info.st_dev,
+            inode=info.st_ino,
+            owner=info.st_uid,
+            group=info.st_gid,
+            mode=info.st_mode,
+        ),
+    )
+    raw = json.dumps(plan, sort_keys=True, separators=(",", ":"), allow_nan=False).encode() + b"\n"
+    with sealed_binary(
+        prefix + "/bin/containerd-shim-gpu-platform-v1", value["helper_sha256"]
+    ) as binary:
+        result = subprocess.run(
+            ["/proc/self/fd/" + str(binary), "--gpu-platform-image-store-inventory"],
+            input=raw,
+            capture_output=True,
+            timeout=20,
+            pass_fds=(binary, root_fd),
+            env={"PATH": "/usr/bin:/bin", "LANG": "C"},
+        )
+    check(result.returncode == 0 and len(result.stdout) <= 4096)
+    reply = decode_json(result.stdout, "original image store inventory")
+    check(
+        type(reply) is dict
+        and set(reply)
+        == {
+            "profile",
+            "plan_sha256",
+            "cache_only",
+            "namespace",
+            "images",
+            "committed_snapshots",
+            "native_authority",
+        }
+    )
+    check(reply["profile"] == profile and reply["plan_sha256"] == hashlib.sha256(raw).hexdigest())
+    check(
+        reply["cache_only"] is True
+        and reply["native_authority"] is False
+        and reply["namespace"] == "k8s.io"
+    )
+    check(type(reply["committed_snapshots"]) is int and 0 < reply["committed_snapshots"] <= 16)
+    check(type(reply["images"]) is int and reply["images"] == 2 * reply["committed_snapshots"])
 
 
 def runtime_handler_options(raw, prefix, handler):
@@ -218,10 +308,12 @@ class OriginalDaemonProcess:
         prefix_pin,
         timeout=20,
         execution_profile=METADATA_ONLY,
+        image_store=None,
     ):
         self.pid, self.closed, self.attempted = os.getpid(), False, False
         self.lock = threading.RLock()
         self.child = self.raw_pidfd = self.daemon_handle = None
+        self.store_fd = self.store_fd_pin = None
         try:
             check(type(creator) is KernelProcessHandle)
             check(type(prefix_pin) is DirectoryPin)
@@ -236,9 +328,12 @@ class OriginalDaemonProcess:
                 and execution_profile in {METADATA_ONLY, *CNI_PROFILES}
             )
             self.execution_profile = execution_profile
+            self.image_store = None if image_store is None else image_store_request(image_store)
+            self.image_store_policy = json.dumps(self.image_store, sort_keys=True)
             self.creator, self.binary, self.binary_sha256 = creator, binary, binary_sha256
             self.config, self.config_sha256 = config, config_sha256
             self.prefix, self.prefix_pin, self.timeout = prefix, prefix_pin, timeout
+            self.default_store_pin = DirectoryPin.capture(prefix + "/root")
             self.original = creator.inspect()
             check(self.original.pid == self.pid)
             check((self.original.uid, self.original.gid) == (os.getuid(), os.getgid()))
@@ -264,11 +359,24 @@ class OriginalDaemonProcess:
             self.original,
             self.pid,
             self.lock,
+            self.image_store_policy,
+            self.default_store_pin,
         )
 
     def _creator(self):
         check(self.pid == os.getpid() and not self.closed and self.policy == self._policy())
         check(self.creator.inspect() == self.original)
+        check(json.dumps(self.image_store, sort_keys=True) == self.image_store_policy)
+        check((self.store_fd is None) == (self.store_fd_pin is None))
+        if self.attempted or self.child is not None:
+            check(self.store_fd is not None)
+        root, expected = self._store()
+        with opened(root, directory=True) as fd:
+            expected.matches(fd)
+        if self.store_fd is not None:
+            info = os.fstat(self.store_fd)
+            check(self.store_fd_pin == (self.store_fd, info.st_dev, info.st_ino))
+            expected.matches(self.store_fd)
         # Reuse the original native caller-view rule BEFORE any daemon effects.
         # A process identity alone does not pin a different worker's namespace.
         check(thread_namespaces() == self.original.namespaces)
@@ -300,7 +408,33 @@ class OriginalDaemonProcess:
             check(runtime["cni"]["conf_dir"] == self.prefix + "/cni/conf")
             check(runtime["cni"]["bin_dirs"] == [self.prefix + "/cni/bin"])
         self._creator()
-        return raw
+        return (
+            raw
+            if self.image_store is None
+            else image_store_config(raw, self.prefix, self.image_store["root"])
+        )
+
+    def _store(self):
+        if self.image_store is None:
+            return self.prefix + "/root", self.default_store_pin
+        return self.image_store["root"], DirectoryPin(**self.image_store["root_pin"])
+
+    def _hold_image_store(self):
+        check(self.store_fd is None and self.store_fd_pin is None)
+        root, expected = self._store()
+        with opened(root, directory=True) as fd:
+            expected.matches(fd)
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            held = os.dup(fd)
+            try:
+                os.set_inheritable(held, False)
+                info = os.fstat(held)
+            except BaseException:
+                os.close(held)
+                raise
+            self.store_fd = held
+            self.store_fd_pin = held, info.st_dev, info.st_ino
+        self._creator()
 
     def start(self):
         check(self.pid == os.getpid())  # Before any inherited lock.
@@ -308,12 +442,19 @@ class OriginalDaemonProcess:
             with self.lock:
                 check(not self.attempted)
                 raw = self._inputs()
+                # Preserve the final pre-effect creator/envelope recheck.
+                # Lock/helper uncertainty consumes an attempt, early denial does not.
+                self._creator()
+                self.attempted = True  # Before lock/helper IO; no uncertain replay.
+                self._hold_image_store()
+                if self.image_store is not None:
+                    image_store_inventory(self.image_store, self.prefix, self.store_fd)
+                    self._creator()
                 with (
                     sealed_binary(self.binary, self.binary_sha256) as binary,
                     _sealed_config(raw) as config,
                 ):
                     self._creator()
-                    self.attempted = True  # Before log/spawn IO. No uncertain replay.
                     with opened(self.prefix, directory=True) as directory:
                         self.prefix_pin.matches(directory)
                         log = os.open(
@@ -330,6 +471,8 @@ class OriginalDaemonProcess:
                             "TMPDIR": self.prefix + "/tmp",
                             "GPU_PLATFORM_ORIGINAL_CREATOR_PIDFD": str(self.creator.fd),
                         }
+                        if self.store_fd is not None:
+                            env["GPU_PLATFORM_ORIGINAL_IMAGE_STORE_FD"] = str(self.store_fd)
                         self.child = subprocess.Popen(
                             [
                                 "/proc/self/exe",
@@ -347,7 +490,8 @@ class OriginalDaemonProcess:
                             stdout=log,
                             stderr=log,
                             env=env,
-                            pass_fds=(binary, config, self.creator.fd),
+                            pass_fds=(binary, config, self.creator.fd)
+                            + (() if self.store_fd is None else (self.store_fd,)),
                             close_fds=True,
                         )
                         # The unreaped child PID cannot be reused. Hold its kernel object
@@ -475,4 +619,9 @@ class OriginalDaemonProcess:
             if self.raw_pidfd is not None:
                 os.close(self.raw_pidfd)
                 self.raw_pidfd = None
+            if self.store_fd is not None:
+                info = os.fstat(self.store_fd)
+                check(self.store_fd_pin == (self.store_fd, info.st_dev, info.st_ino))
+                os.close(self.store_fd)
+                self.store_fd = None
             self.closed = True

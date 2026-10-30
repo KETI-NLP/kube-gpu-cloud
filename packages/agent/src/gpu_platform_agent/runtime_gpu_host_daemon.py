@@ -5,15 +5,21 @@ from dataclasses import asdict
 
 from gpu_platform_evidence.node_observation import sha, shape
 
-from gpu_platform_agent.runtime_daemon_process import CNI_PROFILES, METADATA_ONLY
+from gpu_platform_agent.runtime_daemon_process import (
+    CNI_PROFILES,
+    METADATA_ONLY,
+    image_store_request,
+)
 from gpu_platform_agent.runtime_gpu_host_plan import check, identity
 from gpu_platform_agent.scoped_runc import DirectoryPin, path_parts
 
 
 def request(value):
+    check(type(value) is dict)
     shape(
         value,
-        "binary binary_sha256 config config_sha256 prefix prefix_pin timeout execution_profile",
+        "binary binary_sha256 config config_sha256 prefix prefix_pin timeout execution_profile"
+        + (" image_store" if "image_store" in value else ""),
     )
     for name in ("binary", "config", "prefix"):
         path_parts(value[name])
@@ -29,6 +35,8 @@ def request(value):
     DirectoryPin(**value["prefix_pin"])
     check(type(value["timeout"]) in {int, float} and 0 < value["timeout"] <= 60)
     check(value["execution_profile"] in {METADATA_ONLY, *CNI_PROFILES})
+    if "image_store" in value:
+        image_store_request(value["image_store"])
     return value
 
 
@@ -58,6 +66,8 @@ def recorded(process):
         )
     }
     value["prefix_pin"] = asdict(process.prefix_pin)
+    if process.image_store is not None:
+        value["image_store"] = image_store_request(process.image_store)
     return request(value)
 
 

@@ -1,6 +1,17 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 새931 양 노드 보존·자기 임시4UID 정리
+## v0.829 후속 현재 — 새 명시적 store 공급물 보존·기존 노드와 cache 미변경
+
+[계약·복구 경계·다음](../../design/operating-explicit-image-store.md) · [검증](../../evidence/operating-explicit-image-store-2026-10-31.json).
+새931/ac45 공개9artifact/manifest는 `.local/release-image-store-offline-ac45d4910a75/`에 보존했다. 예정ac45 prefix는 실제 노드에 아직 없다.
+기존bd4 설치·930/cbf cache·18c·중앙41b/gateway fa365/worker/source/DB 유지·실제 두 노드 UID/boot·old store pin/manifest를 읽기 전용 재확인했다.
+AMD의 향후 active 포함 계획은 약196.7MB 부족·cache7곳 regular 약589.7MB는 조회만/삭제0이다. 기존27 정리를 재실행하거나 원본/설치를 무조건 삭제하지 않는다.
+store 선택은 기존 S1 불변 header에 묶는다. lock/helper 시도·응답 불명확은 재발행/다른 store 채택하지 않고 원래 상태·FD를 보존한다.
+root pin/flock·metadata inventory는 native/물리 반환 권위가 아니다. stop/known-terminal close는 원래 owned 객체로 처리하고 Unknown은 SQL/timeout으로 해제하지 않는다.
+다음 effect 전에 환경/범위·공간을 다시 확인한다. 실제 Go FD/store·전체 startup/GPU/LWS/정산과 첫 배포판은 미완료다.
+audit276·직전95/174 SHA·SQL66/lock/원본11/동결45·보존35DB 경계 유지다. 아래 실제bd4 설치 수용은 이력이며 ac45 수용으로 읽지 않는다.
+
+## v0.829 후속 이력 — 새931 양 노드 보존·자기 임시4UID 정리
 
 [현재 설치·복구 경계·다음](../../design/operating-pre-reserve-install-actual.md) · [검증](../../evidence/operating-pre-reserve-install-actual-2026-10-31.json).
 `/var/lib/gpu-platform/runtime-pilot-bd4e70b77a63112cbad41de97dcda2ec`에 같은931/각45입력/CLI27을 양 노드 보존한다.

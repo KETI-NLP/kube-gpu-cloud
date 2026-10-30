@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 구현75c29700을 양 노드 설치·원래 child 준비까지 실제 수용
+## v0.829 후속 현재 — 큰 base 재작성 없이 명시적 store 연결 구현
+
+[현재 계약·실패·미완료](operating-explicit-image-store.md) · [검증](../evidence/operating-explicit-image-store-2026-10-31.json).
+버전별 프로그램/state와 보존 cache root를 분리·닫힌 pin/helper SHA·원래 설정의 root만 sealed 파생·같은 root FD/flock·기존 S1/권한/CAS/회계를 유지했다.
+공식 containerd inventory는 외부/미해결 metadata를 보존·거절하는 deny-only 검사이며 실제 image/native/GPU 권위가 아니다.
+관련75전체파일2,727통과·별도 새931/ac45 설치 환경2,727통과·전체33,291수집만·같은4,618 SHA·Go race311/일반137·초기 실패/보정 이력과 audit276을 보존했다.
+공개9artifact/capsule각45입력 준비·실제 양 노드는 읽기 전용 확인만 했다. 새 host 설치/GPU/LWS/정산0이다.
+다음은 현재 범위/공간 → 새 설치본의 두 노드 공급·보존930 cache inventory/설정 연결 → 필요 최소 재생성 cache 공식 정리 → 원래 Go FD/store·native active/전체 startup 검증이다.
+5% floor·30초/60초를 유지하고 완료 base/준비시험을 반복하지 않는다. 그 뒤 같은 실제GPU/LWS/raw/headACK/기존정산·지원 다중노드 → 동일P2/P3/RC·고정 최신 전수다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 구현75c29700을 양 노드 설치·원래 child 준비까지 실제 수용
 
 [현재 실제 범위·다음](operating-pre-reserve-install-actual.md) · [검증](../evidence/operating-pre-reserve-install-actual-2026-10-31.json).
 새931을 양 노드 전용 경로에 설치·각45입력/931payload/CLI27을 확인했다. 원래image-only child의 OCI각2개·32current·자기 종료 수용·임시4UID 정리다.

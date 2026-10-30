@@ -3,6 +3,7 @@
 package imagecache
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"os"
@@ -11,14 +12,150 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/containerd/containerd/v2/core/containers"
+	"github.com/containerd/containerd/v2/core/content"
+	"github.com/containerd/containerd/v2/core/leases"
 	"github.com/containerd/containerd/v2/core/metadata"
+	api "github.com/containerd/containerd/v2/core/sandbox"
 	"github.com/containerd/containerd/v2/core/snapshots"
 	"github.com/containerd/containerd/v2/pkg/namespaces"
+	"github.com/containerd/containerd/v2/pkg/protobuf/types"
 	digest "github.com/opencontainers/go-digest"
 	specsgo "github.com/opencontainers/image-spec/specs-go"
 	specs "github.com/opencontainers/image-spec/specs-go/v1"
+	bolt "go.etcd.io/bbolt"
 	"golang.org/x/sys/unix"
 )
+
+func cachedInventory(t *testing.T) (Plan, validated) {
+	t.Helper()
+	p, v, _ := fixture(t)
+	if _, e := Execute(p, strings.Repeat("7", 64), false, func(Message) error { return nil }); e != nil {
+		t.Fatal(e)
+	}
+	p.Profile = InventoryProfile
+	p.Images = nil
+	return p, v
+}
+
+func TestInventoryOnlyCompletedImageArtifactsAndNoNativeAuthority(t *testing.T) {
+	p, _ := cachedInventory(t)
+	for i := 0; i < 2; i++ {
+		out, e := Inventory(p, strings.Repeat("8", 64))
+		if e != nil || !out.CacheOnly || out.NativeAuthority || out.CommittedSnapshots != 1 || out.Images != 2 {
+			t.Fatalf("inventory: %+v %v", out, e)
+		}
+	}
+	s, e := openStores(p, false)
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer s.close()
+	ctx := namespaces.WithNamespace(context.Background(), Namespace)
+	ll, e := metadata.NewLeaseManager(s.db).List(ctx)
+	if e != nil || len(ll) != 0 {
+		t.Fatal("inventory must not create unknown lease", e)
+	}
+}
+
+func TestInventoryRejectsUnresolvedOrWorkloadStateWithoutCleanup(t *testing.T) {
+	for _, kind := range []string{"container", "sandbox", "lease", "view", "active", "physical-orphan", "namespace", "extra-root", "missing-alias", "ingest"} {
+		t.Run(kind, func(t *testing.T) {
+			p, v := cachedInventory(t)
+			s, e := openStores(p, false)
+			if e != nil {
+				t.Fatal(e)
+			}
+			ctx := namespaces.WithNamespace(context.Background(), Namespace)
+			switch kind {
+			case "container":
+				_, e = metadata.NewContainerStore(s.db).Create(ctx, containers.Container{ID: "foreign", Spec: &types.Any{TypeUrl: "TEST", Value: []byte{1}}, Runtime: containers.RuntimeInfo{Name: "TEST"}})
+			case "sandbox":
+				_, e = metadata.NewSandboxStore(s.db).Create(ctx, api.Sandbox{ID: "foreign", Runtime: api.RuntimeOpts{Name: "TEST"}})
+			case "lease":
+				_, e = metadata.NewLeaseManager(s.db).Create(ctx, leases.WithID("foreign"))
+			case "view":
+				_, e = s.sn.View(ctx, "foreign-view", v.ChainID)
+			case "active":
+				_, e = s.sn.Prepare(ctx, "foreign-active", v.ChainID)
+			case "physical-orphan":
+				_, e = s.native.Prepare(ctx, "orphan-active", "")
+			case "namespace":
+				e = s.bolt.Update(func(tx *bolt.Tx) error { return metadata.NewNamespaceStore(tx).Create(ctx, "foreign", nil) })
+			case "extra-root":
+				e = os.Mkdir(filepath.Join(p.Root, "foreign"), 0700)
+			case "missing-alias":
+				e = metadata.NewImageStore(s.db).Delete(ctx, v.Reference)
+			case "ingest":
+				var w content.Writer
+				w, e = s.db.ContentStore().Writer(ctx, content.WithRef("foreign"))
+				if e == nil {
+					e = w.Close()
+				}
+			}
+			if e != nil {
+				s.close()
+				t.Fatal("fixture", e)
+			}
+			s.close()
+			if out, e := Inventory(p, strings.Repeat("9", 64)); e == nil || out.CacheOnly {
+				t.Fatal("accepted foreign/unknown state", kind)
+			}
+			// Reopening still sees the unknown state. Inventory never removes it.
+			if kind == "lease" {
+				s, e := openStores(p, false)
+				if e != nil {
+					t.Fatal(e)
+				}
+				defer s.close()
+				ll, e := metadata.NewLeaseManager(s.db).List(ctx)
+				if e != nil || len(ll) != 1 || ll[0].ID != "foreign" {
+					t.Fatal("unknown lease changed")
+				}
+			}
+		})
+	}
+}
+
+func TestInventoryWireBoundToExactOriginalPlanAndClosedFields(t *testing.T) {
+	p, _ := cachedInventory(t)
+	raw, _ := json.Marshal(map[string]any{"profile": InventoryProfile, "root": p.Root, "root_fd": p.RootFD, "root_pin": p.RootPin})
+	raw = append(raw, '\n')
+	var out bytes.Buffer
+	if e := ServeInventory(bytes.NewReader(raw), &out); e != nil {
+		t.Fatal(e)
+	}
+	var m InventoryMessage
+	if json.Unmarshal(out.Bytes(), &m) != nil || !m.CacheOnly || m.NativeAuthority {
+		t.Fatal("wire")
+	}
+	bad := append([]byte("{\"authority\":true,"), raw[1:]...)
+	if ServeInventory(bytes.NewReader(bad), &bytes.Buffer{}) == nil {
+		t.Fatal("unknown field")
+	}
+	p.Profile = Profile
+	if _, e := Inventory(p, "old"); e == nil {
+		t.Fatal("legacy wire not inventory")
+	}
+}
+
+func TestInventoryRejectsLockedOrReplacedOriginalRoot(t *testing.T) {
+	p, _ := cachedInventory(t)
+	f, e := unix.Open(p.Root, unix.O_RDONLY|unix.O_DIRECTORY|unix.O_CLOEXEC, 0)
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer unix.Close(f)
+	q := p
+	q.RootFD = f
+	if _, e := Inventory(q, "busy"); e == nil {
+		t.Fatal("concurrent store lock")
+	}
+	p.RootPin.Inode++
+	if _, e := Inventory(p, "replaced"); e == nil {
+		t.Fatal("root pin drift")
+	}
+}
 
 // Go tests exercise the REAL cache API, not a full OCI filesystem verifier or
 // native/GPU fixture authority. Python integration verifies the original OCI.

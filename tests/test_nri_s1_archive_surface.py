@@ -30,7 +30,13 @@ def test_current_first_party_archive_reference_inventory_is_reviewed():
         (prefix + "runtime_daemon_process.py", "import", "subprocess"),
         (prefix + "runtime_image.py", "import", "gzip"),
         (prefix + "runtime_image.py", "import", "tarfile"),
+        # Fixed sealed shim/FD exchange; no command selected by an archive.
+        (prefix + "runtime_image_cache.py", "import", "subprocess"),
+        # Bounded original gzip layer parsing; no external extraction command.
+        (prefix + "runtime_image_prepare.py", "import", "gzip"),
         (prefix + "runtime_kubelet_frontend.py", "import", "subprocess"),
+        # Fixed isolated same-future-child bootstrap; original OCI verifier.
+        (prefix + "runtime_kubelet_images.py", "import", "subprocess"),
         (prefix + "runtime_kubelet_manager.py", "import", "subprocess"),
         # Fixed isolated Python bootstrap/control FD; no archive extraction.
         (prefix + "runtime_native_fd_keeper.py", "import", "subprocess"),

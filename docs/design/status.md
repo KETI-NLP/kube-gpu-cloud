@@ -1,4 +1,19 @@
-# v0.829 후속 현재 — 새931 양 노드 설치·예약 전 원래 child 준비 실제 수용
+# v0.829 후속 현재 — 완료 이미지 store의 명시적 연결 구현·양 환경 각각2,727통과
+
+[계약·실패·실제/로컬 구분·다음](operating-explicit-image-store.md) · [검증](../evidence/operating-explicit-image-store-2026-10-31.json).
+새 실행 코드와 보존한 이미지 root를 분리했다. 닫힌 root/pin/helper SHA·원래 설정의 root만 sealed 파생·같은 root FD/flock·기존 S1/권한/CAS/Owned/회계 유지다.
+고정 shim의 공식 containerd cache-only inventory는 외부 workload/미해결 lease/active 등을 보존·거절하며 이미지·native/GPU 권위가 아니다.
+관련75전체파일 **2,727수집/2,727실행/2,727통과**, 별도 새931/ac45 오프라인 설치 환경도2,727통과·합산0이다.
+같은4,618 SHA·신규42·실패/오류/skip0·전체 **33,291은 수집만/전수0**·Go race311/일반137 실제 통과·초기 각2,687/40실패 보정 이력 보존이다.
+7wheel/31의존성·TEST packaging29·양 아키텍처 native6/capsule각45입력·공개9artifact·audit276·직전95/174 SHA와 SQL66/lock/원본11/동결45/보존35DB 경계 유지다.
+실제 양 노드는 읽기 전용 재확인만 했다. 새 ac45 prefix 미설치·실제 store inventory/Go daemon/native active/GPU/LWS/정산0이다.
+설치만의 공간은 들어가나 AMD active 포함 계획은 현재 약196.7MB 부족·재생성 cache7곳 약589.7MB는 조회만/삭제0이다.
+
+**다음 필수 P1-O3/R2:** 현재 환경/승인·공간 → 새 설치본 두 노드 공급·설치 제품의 기존930 store inventory/설정 연결 → 필요 최소 다운로드 cache 공식 정리·원본 재대조 → 실제 원래 Go FD/store·native active/전체 startup 검증이다.
+5% floor·30초/60초 유지·큰 base 중복/가짜 Group/새 회계기/Unknown 강제 회수0이다.
+그 뒤 완전 operating-v4/제한 GET·원래 live FD/현재 Group의 실제GPU/LWS/TLS·raw/headACK/current·유실/재전송/재시작·기존 원자정산/claim·지원 다중노드 → 동일P2/P3/RC·고정 최신 전수다. 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 새931 양 노드 설치·예약 전 원래 child 준비 실제 수용
 
 [실제 범위·복구·미완료·다음](operating-pre-reserve-install-actual.md) · [검증](../evidence/operating-pre-reserve-install-actual-2026-10-31.json).
 직전 구현75c29700의 같은931/bd4 제품을 workstation1/Spark 전용 경로에 설치·각45입력/931payload/CLI27과 옛 manifest를 검증했다.

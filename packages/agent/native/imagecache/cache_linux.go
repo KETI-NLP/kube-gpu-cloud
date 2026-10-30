@@ -43,6 +43,7 @@ import (
 
 const Profile = "gpu-platform-offline-final-image-cache/v1"
 const Namespace = "k8s.io"
+const InventoryProfile = "gpu-platform-offline-image-store-inventory/v1"
 
 var Rejected = errors.New("RuntimeOfflineImageCacheRejected")
 var hashPattern = regexp.MustCompile(`^sha256:[0-9a-f]{64}$`)
@@ -634,6 +635,130 @@ func Main(checkOnly bool) (status int) {
 		}
 	}()
 	if Serve(os.Stdin, os.Stdout, checkOnly) != nil {
+		return 1
+	}
+	return 0
+}
+
+// Inventory is a DENY-only check before opening an explicitly selected old
+// image store with a new daemon. Never recover/adopt its containers, tasks,
+// active/view snapshots or unresolved leases. No cleanup, GC or native calls.
+type InventoryMessage struct {
+	Profile            string `json:"profile"`
+	PlanSHA256         string `json:"plan_sha256"`
+	CacheOnly          bool   `json:"cache_only"`
+	Namespace          string `json:"namespace"`
+	Images             int    `json:"images"`
+	CommittedSnapshots int    `json:"committed_snapshots"`
+	NativeAuthority    bool   `json:"native_authority"`
+}
+
+func Inventory(p Plan, planSHA string) (InventoryMessage, error) {
+	out := InventoryMessage{Profile: InventoryProfile, PlanSHA256: planSHA, Namespace: Namespace}
+	if p.Profile != InventoryProfile || len(p.Images) != 0 || same(p.RootFD, p.RootPin) != nil || named(p.Root, p.RootPin) != nil {
+		return out, Rejected
+	}
+	names, e := os.ReadDir(p.Root)
+	if e != nil || len(names) != 3 {
+		return out, Rejected
+	}
+	want := map[string]bool{"io.containerd.content.v1.content": true, "io.containerd.snapshotter.v1.native": true, "io.containerd.metadata.v1.bolt": true}
+	for _, n := range names {
+		if !want[n.Name()] {
+			return out, Rejected
+		}
+	}
+	s, e := openStores(p, false)
+	if e != nil {
+		return out, Rejected
+	}
+	defer s.close()
+	ctx := namespaces.WithNamespace(context.Background(), Namespace)
+	var ns []string
+	if e := s.bolt.View(func(tx *bolt.Tx) error { var err error; ns, err = metadata.NewNamespaceStore(tx).List(ctx); return err }); e != nil || len(ns) != 1 || ns[0] != Namespace {
+		return out, Rejected
+	}
+	containers, e := metadata.NewContainerStore(s.db).List(ctx)
+	if e != nil || len(containers) != 0 {
+		return out, Rejected
+	}
+	sandboxes, e := metadata.NewSandboxStore(s.db).List(ctx)
+	if e != nil || len(sandboxes) != 0 {
+		return out, Rejected
+	}
+	unknown, e := metadata.NewLeaseManager(s.db).List(ctx)
+	if e != nil || len(unknown) != 0 {
+		return out, Rejected
+	}
+	if e := s.sn.Walk(ctx, func(_ context.Context, i snapshots.Info) error {
+		if i.Kind != snapshots.KindCommitted || i.Parent != "" {
+			return Rejected
+		}
+		out.CommittedSnapshots++
+		return nil
+	}); e != nil || out.CommittedSnapshots == 0 {
+		return out, Rejected
+	}
+	physical := 0
+	if e := s.native.Walk(ctx, func(_ context.Context, i snapshots.Info) error {
+		if i.Kind != snapshots.KindCommitted || i.Parent != "" {
+			return Rejected
+		}
+		physical++
+		return nil
+	}); e != nil || physical != out.CommittedSnapshots {
+		return out, Rejected
+	}
+	images, e := metadata.NewImageStore(s.db).List(ctx)
+	if e != nil || len(images) != 2*out.CommittedSnapshots {
+		return out, Rejected
+	}
+	for _, i := range images {
+		if i.Labels["io.cri-containerd.image"] != "managed" {
+			return out, Rejected
+		}
+	}
+	statuses, e := s.db.ContentStore().ListStatuses(ctx)
+	if e != nil || len(statuses) != 0 {
+		return out, Rejected
+	}
+	if same(p.RootFD, p.RootPin) != nil || named(p.Root, p.RootPin) != nil {
+		return out, Rejected
+	}
+	out.Images = len(images)
+	out.CacheOnly = true
+	return out, nil
+}
+
+func ServeInventory(input io.Reader, output io.Writer) error {
+	var p struct {
+		Profile string `json:"profile"`
+		Root    string `json:"root"`
+		RootFD  int    `json:"root_fd"`
+		RootPin Pin    `json:"root_pin"`
+	}
+	raw, e := message(bufio.NewReaderSize(input, 65536), 16384, &p)
+	if e != nil {
+		return Rejected
+	}
+	h := sha256.Sum256(raw)
+	out, e := Inventory(Plan{Profile: p.Profile, Root: p.Root, RootFD: p.RootFD, RootPin: p.RootPin}, hex.EncodeToString(h[:]))
+	if e != nil {
+		return Rejected
+	}
+	return json.NewEncoder(output).Encode(out)
+}
+
+func MainInventory() (status int) {
+	log.L.Logger.SetOutput(io.Discard)
+	status = 1
+	defer func() {
+		if recover() != nil || status != 0 {
+			fmt.Fprintln(os.Stderr, Rejected.Error())
+			status = 1
+		}
+	}()
+	if ServeInventory(os.Stdin, os.Stdout) != nil {
 		return 1
 	}
 	return 0

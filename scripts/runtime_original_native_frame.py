@@ -556,6 +556,16 @@ def _main(v, stage_fd, stage_pin):
         timeout=10,
         execution_profile=NATIVE_IMAGES,
     )
+    if "image_store" in v:
+        from gpu_platform_agent.runtime_daemon_process import image_store_request
+
+        # Explicit independent installer location, not a template rebase or
+        # a serialized cache/image/native permission. Existing S1 records it.
+        daemon["image_store"] = image_store_request(v["image_store"])
+        assert (
+            daemon["image_store"]["helper_sha256"]
+            == manifest["files"]["bin/containerd-shim-gpu-platform-v1"]["sha256"]
+        )
     decl = declaration(
         dict(
             profile=BOOTSTRAP,

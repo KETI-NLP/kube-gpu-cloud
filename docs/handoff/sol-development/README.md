@@ -1,6 +1,15 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 실제 두 노드 설치·원본 이미지 native cache 수용
+## v0.829 후속 현재 — 완료 store 명시적 연결 구현·별도 설치 회귀 완료
+
+최신 [status](../../design/status.md), [남은 티켓](04-remaining-work.md), [계약·실패·미완료](../../design/operating-explicit-image-store.md), [검증](../../evidence/operating-explicit-image-store-2026-10-31.json)을 우선한다.
+원래 설정·S1·권한·회계를 보존하면서 버전별 실행 코드와 완료 cache root를 명시적으로 연결했다. inventory/flock은 GPU 권위가 아니다.
+관련75전체파일2,727통과·별도 새931/ac45 설치 환경2,727통과·합산0·전체33,291수집만·Go race311/일반137·audit276이다.
+실제 양 노드는 읽기 전용 확인만 했다. 새 ac45 설치/Go daemon/GPU/LWS/정산은 미수용이며 보존 자료·기존930 cache/pilot/중앙DB는 유지다.
+다음은 새 설치본 공급·설치 제품의 기존 store 연결/공간 → native active/전체 startup → 같은 실제GPU/LWS/raw/headACK/기존정산·다중노드 → 동일P2/P3/RC·고정 전수다.
+아래 과거의 다음 작업·권한 차단·수집/통과 수를 현재 상태로 반복하지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 두 노드 설치·원본 이미지 native cache 수용
 
 최신 상태는 [status](../../design/status.md), [남은 티켓](04-remaining-work.md),
 [이번 실제 설치·복구·다음 구현](../../design/operating-native-cache-actual.md)과 [검증](../../evidence/operating-native-cache-actual-2026-10-31.json)을 우선한다.

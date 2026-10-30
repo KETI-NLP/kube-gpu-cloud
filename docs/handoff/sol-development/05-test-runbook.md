@@ -1,6 +1,17 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-31 현재 — 두 실제 노드931 설치·같은 원래 child 이미지 준비
+## 2026-10-31 현재 — 명시적 store 연결·양 환경75전체파일 회귀
+
+[계약·시험·실패·다음](../../design/operating-explicit-image-store.md) · [검증](../../evidence/operating-explicit-image-store-2026-10-31.json).
+관련75전체파일 **2,727수집/2,727실행/2,727통과**·별도 오프라인 새931/ac45 환경도2,727통과·환경별4개 disjoint 전체파일 묶음·합산/제외/skip0이다.
+같은4,618 SHA·신규42·전체33,291 collect-only/전수0·잔여TMP PG pidfile0·보존35DB 미접촉이다.
+root 양성은 별도 TEST user namespace 자기 interpreter/creator·C-ELF/pidfd/FD/flock이며 inventory 성공은 TEST seam이다. 실제 Go/GPU 권위가 아니다.
+공식 store의 foreign/container/sandbox/lease/active/ingest/FD/wire 거절은 같은 Go 소스 standalone race311·일반137 실제 run/pass로 별도 검증했다. parent/subtest 항목을 포함·Python 가산0이다.
+초기 양 환경각2,687/40실패(도구38·보안 참조목록1·pre-effect 순서1)와 보정 확인117은 최종 수에 더하지 않는다. 기존 순서 단언·시간 제한 유지다.
+Ruff/format5·scoped mypy3·7wheel/31의존성·TEST packaging29·native6·capsule각45입력·공개9artifact·audit276·직전95/174 SHA 유지다.
+실제 단계는 읽기 전용 node/helper/boot·기존store pin/manifest·공간 확인만 했다. 새 host 설치/inventory/Go daemon/GPU/정산 시험은 다음이다.
+
+## 2026-10-31 이력 — 두 실제 노드931 설치·같은 원래 child 이미지 준비
 
 [실제 시험·범위·다음](../../design/operating-pre-reserve-install-actual.md) · [검증](../../evidence/operating-pre-reserve-install-actual-2026-10-31.json).
 각 노드45입력/931payload/CLI27 검증·기존 manifest AMD34/ARM47 유지·node/helper UID/boot/pilot 유지·임시4UID 정리다.

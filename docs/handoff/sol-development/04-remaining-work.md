@@ -1,6 +1,19 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 새931 설치·image-only 준비 실제 수용, 다음은 cache/전체 실행 연결
+## v0.829 후속 현재 — 명시적 store 연결 구현 완료, 다음은 설치본 실제 연결·전체 실행
+
+[현재 계약·실패·검증 경계](../../design/operating-explicit-image-store.md) · [검증](../../evidence/operating-explicit-image-store-2026-10-31.json).
+P1-O3/R2의 새 프로그램 prefix와 기존 완료 cache root를 분리·pin/helper SHA/같은 FD·flock/원래 설정 root만 sealed 파생을 구현했다.
+공식 inventory는 cache metadata의 deny-only 검사다. 기존 S1/Unknown/권한/CAS/Owned/중앙 회계와 full OCI·실제 Group 검사는 유지다.
+관련75전체파일2,727통과·별도 새931/ac45 설치 환경2,727통과·신규42·같은4,618 SHA·전체33,291 collect-only다. Go race311/일반137·초기 실패/보정 이력은 구분 보존했다.
+양 capsule45입력/공개9artifact/audit276 준비·SQL66/lock/원본11/동결45 유지·실제 양 노드는 읽기 전용 재확인만 했다. 새 host 설치/GPU/정산0이다.
+
+**다음 개발·시험:** 현재 환경/범위·공간 재대조 → 새 설치본 순차 공급·설치 제품의 보존930 store inventory/설정 연결 → 필요 최소 재생성 cache 공식 정리·원본 재대조 → 실제 원래 Go FD/store·native active/전체 startup 시간 검증이다.
+AMD active 포함 계획의 약196.7MB 부족을 설치만의 여유로 덮지 않는다. cache7곳 약589.7MB는 조회치이며 삭제0·공간 예약이 아니다.
+5% floor·30초/60초 유지·완료 base 중복 작성/종료 probe 채택/권위 JSON/새 회계기/Unknown 강제해제0이다.
+이후 완전 operating-v4/제한 GET·현재 권한·원래 live FD/실제 Group의 GPU/LWS/TLS·raw/headACK/current·유실/재전송/재시작·기존 원자정산/claim·지원 다중노드 → 동일P2/P3/RC·고정 최신 전수다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 새931 설치·image-only 준비 실제 수용, 다음은 cache/전체 실행 연결
 
 [현재 실제 범위·미완료·다음](../../design/operating-pre-reserve-install-actual.md) · [검증](../../evidence/operating-pre-reserve-install-actual-2026-10-31.json).
 새931/bd4를 양 노드에 설치·각45입력/931payload/CLI27·기존 manifest를 검증했고 자기 임시4UID를 정리했다.
