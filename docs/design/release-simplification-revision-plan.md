@@ -1,6 +1,18 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 실제 pilot 인증에 필요한 gateway 연결 보정
+## v0.829 후속 현재 — 같은 DB/회계의 전용 gateway 실제 연결
+
+[구현·실제 범위·다음](operating-pilot-gateway-install.md) · [검증](../evidence/operating-pilot-gateway-install-2026-10-30.json).
+공식 create-only journal을 재사용해 새 gateway API/worker와 UID 봉인 입력을 실제 설치했다.
+같은 scope의 다른 소비자가 기존 RBAC 이름에 충돌하는 결함은 이름만 분리·기존 권한/UID/rules는 보존했다.
+광역 권한 대신 자기 namespace GET·지정 TLS Secret GET만 추가했고 실제 자기 신원/거절·외부 TLS/OIDC/DB 사용자 조회를 검증했다.
+관련231통과/신규37·offline36재검증·전체32,700은 수집만이다. 기존 중앙/archive/source4/host·Unknown/Credit을 우회하지 않았다.
+
+다음은 같은 TLS Draft의 v2 placement·원래 중앙 호환성/단일 소비자·bootstrap/live FD/사전policy/pin/NRI를 연결하는 것이다.
+실제GPU/LWS raw/기존정산/claim·실제 group runtime 정책/다중노드→동일P2/P3/RC·고정전수다.
+gateway 설치·초안/회전은 완료 범위로 넘기고 반복하지 않는다. bootstrap CNI나 Ready를 GPU/정산 수용으로 대체하지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 pilot 인증에 필요한 gateway 연결 보정
 
 [구현·실제 범위](operating-pilot-gateway-tls.md) · [검증](../evidence/operating-pilot-gateway-tls-2026-10-30.json).
 로컬 전용 설정과 pilot 분리 역할/TLS의 단절, CPU 정책의 필수 OIDC egress 누락을 보정했다.

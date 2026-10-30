@@ -1,6 +1,29 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-30 현재 — pilot gateway 역할·OIDC v2 연결
+## 2026-10-30 현재 — 전용 gateway 실제 설치·자격/권한·CNI
+
+[설치 계약·단계/복구 경계·실제 범위](../../design/operating-pilot-gateway-install.md) · [검증](../../evidence/operating-pilot-gateway-install-2026-10-30.json).
+같은4572 SHA에서 `test_pilot_gateway_bundle.py`, `test_install_release_pilot_bundle.py`,
+`test_release_pilot_kubernetes_bundle.py`, `test_pilot_serving_gateway.py`, `test_pilot_oidc_gateway.py`,
+`test_serving_catalog_scope_access.py`, `test_release_pilot_route_rbac.py`, `test_cleanup_release_pilot_route_rbac.py`
+전체8파일 **231수집/231실행/231통과(신규37)**·실패/오류/skip0·경고2·새TMP PG 종료다.
+UID/spec/파일 변조·부족/철회 권한·응답 유실/재시작/경쟁·기존 owner/회계 snapshot·소비자별 이름/정확 replay를 포함한다.
+offline7wheel/31의존성·928/fa36542f의 신규 파일36재검증은 가산0·제품 source bridge0이다.
+전체 **32,700은 이전32,663 ID 유지+신규37 수집만/전수0**·Ruff/format6·mypy4·diff·SQL66/lock/원본11/동결45 검증이다.
+
+실제 승인된 TLS 경로 image import/ref/content·CPU smoke exit0/재시작0·임시5UID 정리,
+원래 journal의 gateway22객체+소비자 route10·정확 replay POST0·원래 route10 UID/rules 보존을 확인했다.
+API/worker2 같은 UID·Ready/재시작0·일반 child·자기 DSN·worker API 개인키 없음·원자 token 파일 교체를 확인했다.
+실제 installed CLI10회는7성공3거절이다. CLI는 새 Pod의 기존 loopback 옵션을 사용하며 비loopback 옵션을 넓히지 않았다.
+별도 외부 NodePort의 실제 고정 DNS/SNI/CA 요청200/401/401·다른 CA/이름 TLS 거절·worker→live API CNI 차단이다.
+SSR2/SSAR4허용8거절·임시 자격 정리·기존 중앙/archive/DB/host/source 보존이다.
+
+비공개 `.local/regression-evidence/operating-gateway-deploy-20261030/audit.json`의397참조를 결속했다.
+예비 local 준비/래퍼 단언·실제 이름 충돌·자기 namespace GET 부족의 실패는 원래 기록으로 보존·성공한 CREATE/smoke를 재전송하지 않았다.
+실제 group runtime 정책/JWT 만료/갱신·Pod 복구/GPU 추론/반환/정산은 수용하지 않았다. 원래 실행영역 Pod0/LWS0·보존35DB 미접촉이다.
+다음은 같은 TLS Draft v2 placement·원래 중앙 호환성/단일 소비자·bootstrap/FD/사전policy/pin/NRI·실제GPU/정산/claim·다중노드→동일P2/P3/RC·고정전수다.
+
+## 2026-10-30 이력 — pilot gateway 역할·OIDC v2 연결
 
 [구현·실제 범위·다음](../../design/operating-pilot-gateway-tls.md) · [검증](../../evidence/operating-pilot-gateway-tls-2026-10-30.json).
 같은4567 SHA의 `test_pilot_serving_gateway.py`, `test_pilot_oidc_gateway.py`, `test_pilot_deployment.py`,

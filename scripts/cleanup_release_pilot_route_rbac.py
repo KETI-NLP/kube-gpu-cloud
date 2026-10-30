@@ -85,6 +85,7 @@ def _rendered(directory):
         )
         values.output_directory = str(Path(root) / "render")
         values.resource_budget_reads = receipt.get("resource_budget_reads", False)
+        values.consumer_identity_names = receipt.get("consumer_identity_names", False)
         values.member_graph_only = receipt.get("member_graph_only", False)
         values.node = [pin(x) for x in receipt["nodes"]]
         values.controller = [pin(x, True) for x in receipt["controllers"]]

@@ -88,6 +88,7 @@ def _member_reads(args) -> dict:
         and str(UUID(args.product_namespace_uid)) == namespace_uid
         and args.route_service_account == "agent-execution"
         and getattr(args, "resource_budget_reads", False) is False
+        and getattr(args, "consumer_identity_names", False) is False
         and not getattr(args, "node", [])
         and not getattr(args, "controller", [])
         and not getattr(args, "webhook", [])
@@ -233,6 +234,14 @@ def render(args) -> dict:
         runtime_class = pinned([runtime_input])[0]
         check("." not in runtime_class["name"], "scoped runtime class name required")
         runtime_class["uid"] = str(UUID(runtime_class["uid"]))
+    resource_reads = getattr(args, "resource_budget_reads", False)
+    consumer_names = getattr(args, "consumer_identity_names", False)
+    check(type(resource_reads) is bool, "explicit resource budget read selection required")
+    check(type(consumer_names) is bool, "explicit consumer name isolation required")
+    check(
+        not consumer_names or runtime_class is not None and resource_reads,
+        "consumer name isolation requires a bounded v2 route",
+    )
     check(
         bool(nodes)
         and len(controllers) == 4
@@ -245,6 +254,13 @@ def render(args) -> dict:
         # Explicit GPU route owns separate objects, never overwrites a retained
         # legacy route in the SAME namespace or adopts another RuntimeClass UID.
         seed += f"\0runtime-class-v2\0{runtime_class['name']}\0{runtime_class['uid']}"
+    if consumer_names:
+        # A second consumer must not overwrite or adopt the first consumer's
+        # bindings for the SAME execution scope. Legacy names remain byte-stable.
+        seed += (
+            f"\0consumer-v1\0{product_namespace}\0{product_namespace_uid}"
+            f"\0{route_service_account}\0{route_service_account_uid}"
+        )
     suffix = hashlib.sha256(seed.encode()).hexdigest()[:12]
     role_name = "gpu-platform-user-lws-route" + ("-" + suffix if runtime_class is not None else "")
     identity_name = "gpu-platform-user-lws-read-" + suffix
@@ -287,8 +303,6 @@ def render(args) -> dict:
             },
         ],
     }
-    resource_reads = getattr(args, "resource_budget_reads", False)
-    check(type(resource_reads) is bool, "explicit resource budget read selection required")
     if resource_reads:
         role["rules"].append(
             {
@@ -503,6 +517,8 @@ def render(args) -> dict:
     }
     if resource_reads:
         receipt["resource_budget_reads"] = True
+    if consumer_names:
+        receipt["consumer_identity_names"] = True
     if runtime_class is not None:
         receipt["runtime_class"] = runtime_class
         receipt["runtime_class_get_only"] = True
@@ -523,6 +539,7 @@ def main() -> None:
     parser.add_argument("--execution-namespace-uid", required=True)
     parser.add_argument("--queue", required=True)
     parser.add_argument("--resource-budget-reads", action="store_true")
+    parser.add_argument("--consumer-identity-names", action="store_true")
     parser.add_argument("--runtime-class", metavar="NAME=UID")
     parser.add_argument("--member-graph-only", action="store_true")
     parser.add_argument("--node", action="append", default=[], metavar="NAME=UID")

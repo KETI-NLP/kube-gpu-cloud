@@ -23,7 +23,7 @@ from scripts import serving_catalog_scope_access as access
 
 
 @pytest.fixture
-def env(ready, monkeypatch):
+def env(ready, monkeypatch, request):
     args = SimpleNamespace(**vars(ready.args))
     args.owner_directory = args.directory
     args.directory = args.directory.parent / "catalog-install"
@@ -42,6 +42,7 @@ def env(ready, monkeypatch):
     render.queue = core["queue"]
     render.runtime_class = "gpu-platform-scoped=" + str(uuid4())
     render.resource_budget_reads = True
+    render.consumer_identity_names = getattr(request, "param", False)
     target = renderer.render(render)
     args.api_deployment_uid, args.user_worker_deployment_uid = uuid4(), uuid4()
     paths = access.dependency_pins(target) + [
@@ -66,6 +67,16 @@ def env(ready, monkeypatch):
 def prepared(env):
     assert access.prepare(env.args)["cluster_mutation_performed"] is False
     return access.read_plan(env.args.directory)
+
+
+@pytest.mark.parametrize("env", [True], indirect=True)
+def test_consumer_isolated_names_use_same_owner_history_and_exact_replay(h, env):
+    before = scope_snapshot(h, env.ready)
+    plan = prepared(env)
+    assert plan["target"]["consumer_identity_names"] is True
+    assert access.execute(env.args)["POST"] == 10
+    assert access.execute(env.args)["POST"] == 0
+    assert scope_snapshot(h, env.ready) == before
 
 
 def test_install_reopen_historical_verify_preserve_scope_owner_and_accounting(h, env):

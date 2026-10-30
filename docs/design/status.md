@@ -1,4 +1,22 @@
-# v0.829 후속 현재 — pilot gateway 분리 역할·OIDC 고정 TLS 연결
+# v0.829 후속 현재 — 전용 gateway 실제 설치·인증·제한 접근 수용
+
+[구현·설치/복구 경계·다음](operating-pilot-gateway-install.md) · [검증](../evidence/operating-pilot-gateway-install-2026-10-30.json).
+기존 v0829 DB/역할·중앙 API/archive를 보존해 전용 namespace에 새 API/worker를 실제 설치했다.
+UID/spec/TLS에 봉인한 설정·단일 container·자기 DSN·원자 자격 파일 갱신·같은 Pod2/Ready/재시작0을 확인했다.
+소비자 RBAC 이름 충돌을 실제 재현·권한 내용은 유지해 분리·새 route10/replay POST0·원래 route10 UID/rules를 보존했다.
+자기 namespace 이름 한정 GET2·실제 SSR2/SSAR4허용8거절·worker→살아있는 API 통신 차단을 확인했다.
+
+실제 설치 CLI10회는7성공/인증·권한3거절·별도 실제 NodePort는200/401/401·다른 CA/이름 TLS 거절이다.
+이는 bootstrap CNI/인증 수용이며 실제 group runtime 정책·GPU 추론/반환·정산 수용은 아니다.
+같은4572 SHA·관련8전체파일 **231수집/231실행/231통과(신규37)**·실패/오류/skip0·새PG 종료다.
+928/fa36542f offline 설치36재검증·전체 **32,700는 수집만/전수0**·SQL66/lock/원본11/동결45/보존35DB 유지다.
+원래 중앙41b8353f·host 재설치/회전0·실행영역 Pod0/LWS0·같은 TLS Draft revision1/미예약·임시 자격 정리다.
+
+**다음 P1-O3/R2:** 같은 TLS Draft의 실제 v2 placement→원래 중앙 v2 호환성/단일 소비자·필요한 UID/CAS rollout→
+원래 bootstrap/live FD/사전 운영policy/pin/NRI→같은 실제GPU/LWS raw/archive/headACK/current/유실/재전송/재시작·기존심사/정산/claim·
+실제 group runtime 정책/지원다중노드→동일P2/P3/RC·고정전수다. 완료 gateway/route/초안 생성·회전은 반복하지 않는다. 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — pilot gateway 분리 역할·OIDC 고정 TLS 연결
 
 [구현·실제 범위·다음](operating-pilot-gateway-tls.md) · [검증](../evidence/operating-pilot-gateway-tls-2026-10-30.json).
 로컬 전용 control 설정을 pilot의 기존 API TLS/분리 DB 역할과 연결·worker의 API 개인키 요구를 제거했다.

@@ -4,6 +4,9 @@
 [검증](../evidence/operating-pilot-gateway-tls-2026-10-30.json) ·
 [사용자 TLS 초안](operating-user-program-tls.md) · [현재 상태](status.md).
 
+후속 실제 설치/사용자 인증·제한 접근은 [전용 gateway 설치 수용](operating-pilot-gateway-install.md)에 기록했다.
+아래의 설치 미완료/다음 단계는 이 문서 작성 당시 이력이며 최신 작업 목록은 status를 우선한다.
+
 ## 실제 배포를 막는 구현 공백 보정
 
 기존 control gateway는 로컬 DB 비밀번호 파일로 DSN/리스너를 별도 구성했다.

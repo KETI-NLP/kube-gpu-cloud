@@ -1,6 +1,20 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — pilot gateway 분리 역할·OIDC 고정 목적지
+## v0.829 후속 현재 — 전용 gateway 실제 설치·인증·제한 접근
+
+[실제 범위·설치/복구 경계](../../design/operating-pilot-gateway-install.md) · [검증](../../evidence/operating-pilot-gateway-install-2026-10-30.json).
+기존 DB/중앙 API/archive를 유지해 전용 API/worker2·UID 봉인 설정·자기 namespace GET2와 새 소비자 route10을 실제 설치했다.
+원래 route10 UID/rules 보존·정확 replay POST0·자기 자격 검사/갱신·CLI7성공3거절·외부NodePort200/401/401·TLS/CNI 거절을 확인했다.
+관련231수집/실행/통과(신규37)·offline 설치36재검증·전체32,700은 수집만·실제 실행 Pod/LWS0·GPU/정산0이다.
+
+**다음 필수 P1-O3/R2:** 같은 TLS Draft `b82a1639-bccb-4102-9bce-333ed9d4e718`에 이번 실제 v2 gateway placement를 공식 API/CAS로 연결한다.
+실제 GroupAttempt 전에 원래 중앙 v2 호환성과 단일 소비자 소유권·필요한 원래 UID/CAS rollout을 확인한다.
+원래 host bootstrap/live FD custody·grant 전 운영policy/pin/NRI→같은 실제GPU/LWS raw/archive/headACK/current/유실/재전송/재시작·
+독립심사/기존정산/claim·실제 groupID 완전 runtime 정책/지원다중노드→동일P2/P3/RC·고정전수다.
+이번 bootstrap 정책/자격 파일 교체를 실제 추론·JWT 만료/갱신·Pod 복구 수용으로 올리지 않는다.
+완료 gateway/route/scope/초안 생성·source 회전·선택 기능을 반복 gate로 만들지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — pilot gateway 분리 역할·OIDC 고정 목적지
 
 [구현·실제 범위](../../design/operating-pilot-gateway-tls.md) · [검증](../../evidence/operating-pilot-gateway-tls-2026-10-30.json).
 기존 API TLS/선택 DB 역할에 gateway를 연결하고 필수 OIDC egress를 v2의 정확 IP·port·CA/Host/SNI로 제한했다.
