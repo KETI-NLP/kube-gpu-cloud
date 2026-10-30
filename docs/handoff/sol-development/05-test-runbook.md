@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-31 현재 — 예약 전 원래 child 준비·FD 연결과 설치본 회귀
+## 2026-10-31 현재 — 두 실제 노드931 설치·같은 원래 child 이미지 준비
+
+[실제 시험·범위·다음](../../design/operating-pre-reserve-install-actual.md) · [검증](../../evidence/operating-pre-reserve-install-actual-2026-10-31.json).
+각 노드45입력/931payload/CLI27 검증·기존 manifest AMD34/ARM47 유지·node/helper UID/boot/pilot 유지·임시4UID 정리다.
+설치된 제품의 자기 image-only child/pidfd로 원래 OCI각2개·32회 current·자기 종료를 실제 확인했다. 준비224.958초/94.247초는 GPU startup 시간이 아니다.
+설치Pod hostPID=false/8cap과 probe의 기존hostPID helper는 구분한다. 실제 daemon7/GPUparent14/native active·GPU/LWS/정산 수용은 아니다.
+실제 설치/probe 실패·재시도0·제품/script/TEST 변경·이번pytest수집/실행0·직전 관련/별도 설치 각각1,569통과와 전체33,249 collect-only는 이력이다.
+audit95·직전174 SHA·SQL66/lock/원본11/동결45·보존35DB 유지다. 초기 공개 metadata 재확인의 로컬 pydantic 부재는 설치된 의존성 환경에서 해결·실제 설치 실패로 세지 않는다.
+다음은 완료cold cache/931 계약·총량/native active·전체startup 검증→실제GPU/LWS/raw/기존정산·다중노드→동일P2/P3/RC·고정 전수다. 완료 설치/준비를 반복하지 않는다.
+
+## 2026-10-31 이력 — 예약 전 원래 child 준비·FD 연결과 설치본 회귀
 
 [계약·시험·실패·다음](../../design/operating-pre-reserve-original-images.md) · [검증](../../evidence/operating-pre-reserve-original-images-2026-10-31.json).
 관련43전체파일 **1,569수집/1,569실행/1,569통과**, 별도 오프라인 설치 환경도1,569통과다. 환경별4개 disjoint 전체파일 묶음·제외0·합산0이다.

@@ -1,6 +1,14 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-## v0.829 후속 현재 — GPU 예약 전 같은 실행 child의 이미지 준비 구현
+## v0.829 후속 현재 — 새931 양 노드 설치·예약 전 이미지 준비 실제 검증
+
+[최신 실제 범위·미완료·다음](docs/design/operating-pre-reserve-install-actual.md) · [검증](docs/evidence/operating-pre-reserve-install-actual-2026-10-31.json) · [현재 상태](docs/design/status.md).
+workstation1/Spark에 같은931 제품을 전용 경로로 설치·파일을 검증하고 임시4UID를 정리했다. 기존 캐시/pilot·DB는 보존했다.
+각 설치본의 같은 원래 child/pidfd로 이미지2개 준비·32회 current·자기 종료를 실제 확인했다. 준비는 약225초/94초이며 예약 전 처리한다.
+이는 실제GPU/LWS/중앙정산 완료가 아니다. 직전 관련1,569와 별도 설치1,569통과는 합산하지 않고 전체33,249는 수집만이다.
+다음은 완료cold cache의931 실행 연결·총량/전체startup 검증→실제GPU/LWS/raw/기존정산·다중노드→동일P2/P3/RC·고정 전수다. 완료 설치/준비를 반복하지 않으며 첫 배포판은 미완료다.
+
+## v0.829 후속 이력 — GPU 예약 전 같은 실행 child의 이미지 준비 구현
 
 [최신 계약·실패·미완료·다음](docs/design/operating-pre-reserve-original-images.md) · [검증](docs/evidence/operating-pre-reserve-original-images-2026-10-31.json) · [현재 상태](docs/design/status.md).
 나중에 실제 실행할 같은 child에서 원래 이미지 전체 검사를 먼저 끝내고, 실제 member/원래 FD를 뒤에 연결한다.

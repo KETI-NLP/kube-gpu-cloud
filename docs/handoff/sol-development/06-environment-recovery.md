@@ -1,6 +1,16 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 새931 로컬 공급물·원래 child의 불명확 상태 보존
+## v0.829 후속 현재 — 새931 양 노드 보존·자기 임시4UID 정리
+
+[현재 설치·복구 경계·다음](../../design/operating-pre-reserve-install-actual.md) · [검증](../../evidence/operating-pre-reserve-install-actual-2026-10-31.json).
+`/var/lib/gpu-platform/runtime-pilot-bd4e70b77a63112cbad41de97dcda2ec`에 같은931/각45입력/CLI27을 양 노드 보존한다.
+옛 manifest AMD34/ARM47·930 cold cache·18c·중앙41b/gateway fa365/worker/source/DB는 유지했다. 설치/검사 명령을 자동 재실행하지 않는다.
+순차 설치Pod2/정책2는 자기 UID 조건으로 정리·부재 확인했다. image-only probe는 같은child/pidfd32회 current 후 자기 종료를 확인했고 다음 Group에 채택하지 않는다.
+GPU/native owner·물리 반환·fence/정산 권위는 얻지 않았다. 새 cache/GPU/서비스/권한/Unknown 변경0·SQL66/lock/원본11/동결45·보존35DB 유지다.
+공개9artifact와 audit95참조는 backup 보존이다. 다음 effect 전 현재 총량/여유와930 cache/931 실행 계약을 다시 대조·큰 base를 무조건 중복 작성하지 않는다.
+전체 startup/GPU/LWS/정산·첫 배포판은 미완료다. 아래 로컬 미설치 표시는 과거 이력이다.
+
+## v0.829 후속 이력 — 새931 로컬 공급물·원래 child의 불명확 상태 보존
 
 [준비/복구 계약·시험·미완료](../../design/operating-pre-reserve-original-images.md) · [검증](../../evidence/operating-pre-reserve-original-images-2026-10-31.json).
 새931/bd4e70b7 공개9artifact/manifest1개는 `.local/release-pre-reserve-images-bd4e70b77a63/`에 보존했다. 자격/키/DB dump는 없다.

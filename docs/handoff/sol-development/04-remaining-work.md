@@ -1,6 +1,17 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 예약 전 같은 child 준비 구현 완료, 다음은 실제 공급·실행 연결
+## v0.829 후속 현재 — 새931 설치·image-only 준비 실제 수용, 다음은 cache/전체 실행 연결
+
+[현재 실제 범위·미완료·다음](../../design/operating-pre-reserve-install-actual.md) · [검증](../../evidence/operating-pre-reserve-install-actual-2026-10-31.json).
+새931/bd4를 양 노드에 설치·각45입력/931payload/CLI27·기존 manifest를 검증했고 자기 임시4UID를 정리했다.
+각 설치본의 같은 image-only child/pidfd로 원래 OCI2개·32회 current·자기 종료를 실제 수용했다. 준비 AMD224.958초/ARM94.247초·GPU/LWS/정산은0이다.
+제품 변경/이번pytest0·직전 관련/별도 설치1,569통과·전체33,249수집 이력·audit95·보존 경계 유지다. 새931 설치/준비 시험은 반복하지 않는다.
+
+**다음 개발·시험 P1-O3/R2:** 보존930 cold cache를 같은931 실행 계약에 안전 연결하는지 대조·필요 보정하고 현재 총량·native active/전체 startup 제한을 검증한다.
+큰 base 중복 작성·5% floor/30초 시작 창/60초 실행 제한 완화로 우회하지 않는다. 닫은 probe를 실제 Group에 채택하지 않는다.
+그 뒤 완전 operating-v4/제한 GET/현재 권한·원래 FD/실제 Group→같은 실제GPU/LWS/TLS·raw/headACK/current·유실/재전송/재시작·기존 원자 usage/release·원장·Credit 정산/claim·지원 다중노드→동일P2/P3/RC·최신 고정 전수다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 예약 전 같은 child 준비 구현 완료, 다음은 실제 공급·실행 연결
 
 [현재 계약·실패·미완료](../../design/operating-pre-reserve-original-images.md) · [검증](../../evidence/operating-pre-reserve-original-images-2026-10-31.json).
 P1-O3/R2의 원래 실행 child full-image 준비를 reserve 앞으로 연결했다. 같은 객체를 유지하고 실제 member/FD는 뒤에 SCM으로 전달한다.

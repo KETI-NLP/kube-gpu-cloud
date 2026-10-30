@@ -1,6 +1,15 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 예약 전 원래 실행 프로세스의 준비 연결 완료
+## v0.829 후속 현재 — 구현75c29700을 양 노드 설치·원래 child 준비까지 실제 수용
+
+[현재 실제 범위·다음](operating-pre-reserve-install-actual.md) · [검증](../evidence/operating-pre-reserve-install-actual-2026-10-31.json).
+새931을 양 노드 전용 경로에 설치·각45입력/931payload/CLI27을 확인했다. 원래image-only child의 OCI각2개·32current·자기 종료 수용·임시4UID 정리다.
+준비224.958초/94.247초는 reserve 전 비용이다. 실제 전체GPU startup/정산 수용으로 바꾸지 않는다. 제품 변경/이번pytest0·기존 cache/pilot/DB 보존이다.
+직전 관련/별도 설치 각각1,569통과·전체33,249수집은 이력이며 실제 증거를 대신하지 않는다.
+다음은 완료930 cache의 같은931 실행 연결·현재 총량/native active/전체startup 시간 검증이다. 완료한 새931 설치/이미지 준비를 반복하지 않는다.
+5% floor·30초/60초 제한 유지·큰 base 중복 작성/가짜 Group/새 회계기 없이 실제GPU/LWS/raw/기존정산·다중노드→동일P2/P3/RC·고정 전수로 닫는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 예약 전 원래 실행 프로세스의 준비 연결 완료
 
 [최신 구현·실패·실제 수용 경계](operating-pre-reserve-original-images.md) · [검증](../evidence/operating-pre-reserve-original-images-2026-10-31.json).
 실제 예약 뒤 큰 이미지 full scan을 하던 경로를 같은 미래 child의 예약 전 준비로 옮겼다. 원래 객체는 유지하고 실제 member/FD만 뒤에 연결한다.

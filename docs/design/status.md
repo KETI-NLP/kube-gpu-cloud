@@ -1,4 +1,18 @@
-# v0.829 후속 현재 — 같은 실행 child의 예약 전 이미지 준비 구현·양 환경 1,569통과
+# v0.829 후속 현재 — 새931 양 노드 설치·예약 전 원래 child 준비 실제 수용
+
+[실제 범위·복구·미완료·다음](operating-pre-reserve-install-actual.md) · [검증](../evidence/operating-pre-reserve-install-actual-2026-10-31.json).
+직전 구현75c29700의 같은931/bd4 제품을 workstation1/Spark 전용 경로에 설치·각45입력/931payload/CLI27과 옛 manifest를 검증했다.
+설치된 제품의 자기 image-only child에서 원래 OCI각2개·같은 child/pidfd32회 현재성·자기 종료를 실제 확인했다.
+예약 전 준비는 AMD224.958초/ARM94.247초였다. 실제 GPU startup 시간이나 GPU/LWS/정산 수용 수치가 아니다.
+기존 승인 범위·quota 유지·순차 설치·자기 임시4UID 정리·기존930 cache/18c/중앙41b/gateway fa365/worker/source/DB 보존이다.
+제품/script/TEST 변경·이번 pytest0·직전 관련/별도 설치 각각1,569통과·전체33,249 collect-only는 이력·audit95참조다.
+SQL66/lock/원본11/동결45·직전174 SHA·보존35DB 경계를 유지했다. 닫은 probe는 실제 Group에 채택하지 않는다.
+
+**다음 필수 P1-O3/R2:** 완료930 cold cache의 같은931 실행 연결·현재 총량/여유·native active/전체 startup 제한을 대조·필요 보정한다.
+새931 설치/준비 시험을 반복하거나 큰 base를 무조건 다시 만들지 않는다. 5% floor·30초 시작 창·60초 제한은 유지한다.
+이후 완전 operating-v4/제한 GET·원래 live FD/현재 Group→같은 실제GPU/LWS/TLS·raw/headACK/current·유실/재전송/재시작·기존 원자정산/claim·지원 다중노드→동일P2/P3/RC·고정 전수다. 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 같은 실행 child의 예약 전 이미지 준비 구현·양 환경 1,569통과
 
 [계약·실패·미완료·다음](operating-pre-reserve-original-images.md) · [검증](../evidence/operating-pre-reserve-original-images-2026-10-31.json).
 실제 예약 전에 나중에 실행을 담당할 같은 child가 원래 OCI 전체를 검증하고 원래 객체를 유지한다.
