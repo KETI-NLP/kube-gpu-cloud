@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — 실제 GPU 수용의 backend 선행 조건 정정
+# v0.829 후속 현재 — NVIDIA 수출 참조의 종료 누락 보정 / 관련610 통과
+
+[계약·실패·수용 경계](exported-reference-end-guard.md) · [검증](../evidence/exported-reference-end-guard-2026-10-30.json). 문자 장치 rdev만 보던 종료 census가 합성 `nv_dmabuf` 일반 FD를 누락하는1실패를 재현·보정했다. 종료/observer_idle에만 bounded fdinfo·inode/current 거절 검사를 더하고 live admission·wire·중앙 회계는 유지했다. 새 물리 backend/권위는 아니다. 기존 TEST2fixture의 각2줄만 보충·나머지 AST/단언 보존이다.
+
+같은4496 SHA·관련14전체파일 **610수집/610실행/610통과(신규30)**·실패/오류/skip0·경고3·JUnit283.398초다. 첫 fixture 중단의 부분376·예비26은 합산0이다. **전체32,270은 수집만/전수 실행0**·새/tmp PG pidfile0·38참조 감사·실제 cluster/GPU/35DB 작업0이다. 개발915/e78670c9는 미공급·실제 ARM915/8863/중앙317·SQL64/lock/원본11/동결45 유지다.
+
+**다음:** 현재 두 GPU용 긍정적 적격 backend의 원래 target/자원 세대/source/current·공유/위임·닫힌 FD/VMA·kernel/대기·지연/GSP 완전성 계약/생산자를 구현·검증한다. 이번 거절 힌트/부재를 반환으로 올리지 않는다. 이후 같은 후보 실제 Root/native IO·복구·P1 비영GPU/LWS/지원 다중노드 중앙 정산→동일P2/P3/RC·최종 고정 전수다. 설치/CPU 보관·선택 진단 반복 없이 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 실제 GPU 수용의 backend 선행 조건 정정
 
 [현재 두 노드·코드 의존성](first-release-backend-applicability-915.md) · [검증](../evidence/first-release-backend-applicability-915-2026-10-30.json). 같은 UID/boot/helper에서 새 공개 읽기로 Spark580/WS1-610 NVML SHA 불변을 확인했다. NVIDIA 공식 Spark 권장판은580.178.04·process-detail의 Hopper 이후 조건도 그대로다. 현 source5파일/AST·계약10대조에서 실제 release는 NVML ALL3/정확9·10만 허용하며 RM/v2 진단·Root CPU는 대체가 아님을 확인했다. 옛 삭제된 `/tmp` Raw 재감사·새 ALL 호출/architecture 조회는0이다.
 

@@ -1,0 +1,80 @@
+{
+  "schema": "gpu-platform.exported-reference-end-guard.v1",
+  "date": "2026-10-30",
+  "base_commit_short": "57144d64",
+  "development": "v0.829-followup",
+  "database_schema": 64,
+  "development_payload_files": 915,
+  "development_payload_sha256": "e78670c99ecba9c0b1428865918725bf8455d866d96876f3c200eae58b73b7e7",
+  "changed_product_files": [
+    "gpu_platform_agent/runtime_gpu_allocation_end.py",
+    "gpu_platform_agent/runtime_gpu_mappings.py"
+  ],
+  "new_product_modules_or_SQL": 0,
+  "actual_ARM915_8863_and_central317_changed": false,
+  "new_wheel_native_capsule_built_or_installed": false,
+  "contract": {
+    "known_nv_dmabuf_reference_denies_end_and_observer_idle": true,
+    "exporter_name_is_denial_hint_not_ownership_authority": true,
+    "live_admission_character_FD_selector_unchanged": true,
+    "infrastructure_rdev_allowance_is_not_opaque_reference_permission": true,
+    "ordinary_file_other_exporter_or_user_name_is_not_GPU_evidence": true,
+    "inode_and_bounded_fdinfo_before_after_checked": true,
+    "metadata_errors_do_not_become_absence": true,
+    "existing_census_output_shape_and_central_accounting_unchanged": true,
+    "closed_FD_VMA_kernel_queued_firmware_completeness_proven": false,
+    "physical_release_fence_settlement_authority_created": false
+  },
+  "preserved_failures": {
+    "before_fix_selected_collected": 1,
+    "before_fix_selected_executed": 1,
+    "before_fix_selected_failed": 1,
+    "before_fix_failure": "Synthetic nv_dmabuf regular FD was omitted by rdev-only End census; expected rejection did not occur",
+    "first_related_collected": 610,
+    "first_related_exit": 1,
+    "first_related_call_passed_excluded": 376,
+    "first_related_complete_JUnit": false,
+    "first_related_cause": "Observer TEST fixture lacked fdinfo response; global os.stat TEST mock also broke pytest exception formatting",
+    "focused26_passes_added": 0,
+    "partial376_passes_added": 0
+  },
+  "existing_TEST_fixtures": {
+    "files": 2,
+    "added_fdinfo_branch_lines_per_file": 2,
+    "other_AST_and_existing_test_assertions_unchanged": true
+  },
+  "final_related": {
+    "whole_files": 14,
+    "collected": 610,
+    "executed": 610,
+    "passed": 610,
+    "new_cases": 30,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 3,
+    "setup_call_teardown_reports": 1830,
+    "collection_execution_JUnit_IDs_equal": true,
+    "source_files": 4496,
+    "source_before_after_SHA_equal": true,
+    "JUnit_seconds": 283.398,
+    "wall_seconds": 290.00636675953865,
+    "actual_local_CPU_fdinfo_API_PG_and_TEST_GPU_Root_separated": true,
+    "actual_DMA_BUF_GPU_or_pilot_return_acceptance": false
+  },
+  "whole_project": {"collected": 32270, "executed": 0, "passed": 0},
+  "previous_source_or_actual_CPU_passes_added": 0,
+  "statics": {"ruff_check_files": 5, "ruff_format_files": 5, "mypy_nonincremental_modules": 2, "diff_check_passed": true},
+  "new_tmp_PostgreSQL_pidfiles_after_test": 0,
+  "preserved35DB_access": false,
+  "SQL64_uv_lock_original11_frozen45_changes": 0,
+  "actual_cluster_GPU_source_keys_DB_Unknown_Credit_slot_operations": 0,
+  "audit": {
+    "path": "/home/san/backup/gpu_platform/platform/.local/regression-evidence/exported-reference-final.FJlVV0oM/audit-result.json",
+    "sha256": "aaa719caee0a2056dbd91aa81f497434c90178eb436f6d833cf1511b6958e6c6",
+    "references": 38
+  },
+  "new_qualified_physical_backend": false,
+  "next": "Qualify a positive current-device backend linking original target/native generations/source/current to sharing/delegation, closed-FD/VMA, kernel/queued refs and deferred/GSP completion. Then same-candidate Root/native IO/recovery, same-execution P1 source/headACK/current and nonzero GPU/LWS/multinode central settlement, same-install P2/P3/RC/final fixed regression. Do not promote this denial hint to authority.",
+  "first_release_complete": false
+}

@@ -94,6 +94,8 @@ def idle(monkeypatch):
         )
 
     def read(path):
+        if "/fdinfo/" in path:
+            return b"pos:\t0\nflags:\t02000002\nmnt_id:\t1\nino:\t2\n"
         if path.endswith("/cgroup"):
             group = "/foreign" if state["fault"] == "cgroup" else original.cgroup
             return ("0::" + group + "\n").encode()

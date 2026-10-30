@@ -12,9 +12,11 @@ from gpu_platform_evidence import digest
 
 from gpu_platform_agent.oci_deadline import bounded_read, host_start_ticks
 from gpu_platform_agent.runtime_gpu_mappings import (
-    device_descriptors,
     device_mappings,
     host_task_inventory,
+)
+from gpu_platform_agent.runtime_gpu_mappings import (
+    end_device_descriptors as device_descriptors,
 )
 
 

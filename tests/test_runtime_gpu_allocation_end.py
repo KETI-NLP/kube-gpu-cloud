@@ -52,6 +52,8 @@ def proc(monkeypatch):
         parts = path.split("/")
         pid, tid = int(parts[2]), int(parts[4])
         key = pid, tid
+        if "/fdinfo/" in path:
+            return b"pos:\t0\nflags:\t02000002\nmnt_id:\t1\nino:\t2\n"
         if path.endswith("/cgroup"):
             group = tasks[key]["group"]
             if controls["moving"] and stats.get(key, 0) > 1:

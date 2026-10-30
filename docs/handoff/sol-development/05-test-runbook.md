@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 실제 GPU 수용의 backend 선행 조건 정정
+## v0.829 후속 현재 — NVIDIA 수출 참조의 종료 누락 보정 / 관련610 통과
+
+[계약·재현·증거 수준](../../design/exported-reference-end-guard.md) · [검증](../../evidence/exported-reference-end-guard-2026-10-30.json). 수정 전1수집/1실행/1실패를 보존하고, fixture 보정 뒤 같은4496 SHA의 관련14전체파일 **610/610/610(신규30)**·1830phase·JUnit ID 동일·실패/오류/skip0·경고3·283.398초를 수용했다. 기존 두 fixture의 각2줄 외 AST/단언 동일·Ruff/format5/mypy2·38참조 감사다.
+
+첫 관련 실행은 observer TEST의 fdinfo 누락과 광역 stat mock의 오류 표시 실패로 중단·완성 JUnit 없음·부분376/예비26은 가산0이다. **전체32,270은 수집만/전수0**·과거32,240/Root CPU4 가산0이다. 실제 로컬 regular FD/기존 API·새/tmp PG와 TEST NVIDIA/Root/GPU 양성을 구분하며 actual cluster/GPU/35DB 작업0·시험 후 postmaster.pid0이다. 개발915/e786 미공급·원래 wire/회계 유지·새 물리 backend0이며 다음은 긍정적 target/공유/위임/닫힌 FD-VMA/kernel/대기/GSP 완료 계약·생산자→실제P1→동일P2/P3/RC·최종 고정 전수다.
+
+## v0.829 후속 이력 — 실제 GPU 수용의 backend 선행 조건 정정
 
 [현재 코드·새 공개 읽기·근거 구분](../../design/first-release-backend-applicability-915.md) · [검증](../../evidence/first-release-backend-applicability-915-2026-10-30.json). 입력4493 SHA·현 source5파일/AST·계약10대조·실제 두 노드/helper 전후 metadata/지정 공개 NVML SHA·module version을 확인했다. **10대조는 pytest10건이 아니다.** 새 pytest 수집/실행/통과0·전체 회귀0·NVML 로드/ALL/architecture API 재호출0·지속 변경/DB/35DB 접근0이다. 옛 삭제 `/tmp` Raw/disassembly를 복구/재감사했다고 표시하지 않는다.
 

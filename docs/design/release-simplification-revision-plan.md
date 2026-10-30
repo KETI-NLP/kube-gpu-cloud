@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 실제 GPU 수용의 backend 선행 조건 정정
+## v0.829 후속 현재 — NVIDIA 수출 참조의 종료 누락 보정 / 관련610 통과
+
+[계약·실패·미완료](exported-reference-end-guard.md) · [검증](../evidence/exported-reference-end-guard-2026-10-30.json). 문자 장치 목록과 다른 알려진 수출 참조의 누락을 보정했다. 새 authority/회계기·global queue/heap0 조건이 아니라 종료 관측의 거절 검사이며 live admission/wire는 유지한다. source4496·관련14전체파일610수집/실행/통과·신규30·전체32,270은 수집만이다. 첫 부분376/예비26은 가산0·개발915/e786 미공급·실제 GPU/35DB 작업0이다.
+
+거절 검사 통과를 긍정적인 반환 backend의 완성으로 바꾸지 않는다. 다음은 원래 target/자원 세대/source/current·공유/위임/닫힌 FD/VMA·kernel/대기/지연/GSP 완전성 계약과 독립 생산자→같은 실행 P1 GPU/LWS/지원 다중노드 중앙 정산→동일P2/P3/RC·최종 고정 전수다. 완료 설치/CPU 보관/선택 진단을 늘리지 않고 첫 배포판 미완료를 유지한다.
+
+## v0.829 후속 이력 — 실제 GPU 수용의 backend 선행 조건 정정
 
 [판단·수행·정정](first-release-backend-applicability-915.md) · [검증](../evidence/first-release-backend-applicability-915-2026-10-30.json). 직전 실제915 설치/Root CPU4통과를 다음 실제 GPU 실행의 준비 완료로 취급하지 않는다. 새 현재 공개 SHA·공식 문서·현 코드 대조에서 기존 backend의 Spark ALL3/WS1 architecture 적용 공백이 그대로임을 확인했다. 새 GPU 발행보다 현재 두 GPU에 대한 적격 반환 backend 계약·구현·실제 검증이 먼저다. 새 backend는 아직0이며 임의 연구 양성/승인/단순 컴포넌트 통과로 대체하지 않는다.
 

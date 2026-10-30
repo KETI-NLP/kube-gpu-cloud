@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 실제 GPU 수용의 backend 선행 조건 정정
+## v0.829 후속 현재 — NVIDIA 수출 참조의 종료 누락 보정 / 관련610 통과
+
+[계약·실패·미완료](../../design/exported-reference-end-guard.md) · [검증](../../evidence/exported-reference-end-guard-2026-10-30.json). 종료/observer_idle이 알려진 `nv_dmabuf` 수출 FD를 조용히 누락하지 않도록 보정했다. live admission/wire/회계·Unknown은 유지하고 기존 TEST2fixture의 각2줄만 추가·단언은 그대로다. 같은4496 SHA·관련14전체파일 **610/610/610(신규30)**·실패/오류/skip0·경고3·전체32,270은 수집만/전수0이다. 첫 부분376/예비26 가산0·개발915/e786 미공급·실제 GPU/35DB 작업0이다.
+
+**남은 P1-O3/R2:** 긍정적 반환 backend의 target/native 자원 세대·source/current·공유/위임·닫힌 FD/VMA·kernel/대기 참조·지연/GSP 완료를 닫는 계약/생산자/실제 검증. 이번 이름·메타데이터는 거절 힌트뿐이며 완전한 backing/반환 권위가 아니다. 기존 Spark ALL3/TITAN 적용 공백도 미해결이다. 이어 같은 후보 실제 Root/IO·복구·P1-O2 source/Raw/headACK/current·비영GPU/LWS/지원 다중노드 중앙 정산→동일P2/P3/RC·최종 고정 전수다. 완료 설치/CPU 보관/선택 진단을 반복하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 GPU 수용의 backend 선행 조건 정정
 
 [현재 두 노드·코드 의존성](../../design/first-release-backend-applicability-915.md) · [검증](../../evidence/first-release-backend-applicability-915-2026-10-30.json). **P1-O3/R2 착수점은 현재 driver/device용 적격 반환 backend 확정·구현**이다. 현 실제 release는 NVML ALL3/정확 architecture9·10만 받는다. Spark는 같은580 library 입력 거절 이력과 동일 SHA이고 TITAN은 기존 Turing6 적용 범위 밖이다. 새 공개 읽기/공식 문서/현 코드 대조를 완료했으나 새 backend 구현·실제 GPU 수용은0이다. Root CPU/설치 완료를 그 선행 조건의 해결로 해석하지 않는다.
 

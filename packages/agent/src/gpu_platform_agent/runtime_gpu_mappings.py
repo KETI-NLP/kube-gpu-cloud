@@ -86,6 +86,37 @@ def device_descriptors(pid, tid, protected, *, remaining):
     NOT open-file-description identity, alias birth, or absence of queued SCM
     references. Original process/cgroup/current brackets remain mandatory.
     """
+    return _device_descriptors(pid, tid, protected, remaining=remaining, deny_exports=False)
+
+
+def end_device_descriptors(pid, tid, protected, *, remaining):
+    """Same bounded FD cut, denying a known unresolved NVIDIA export reference.
+
+    nv_dmabuf is not a protected character device: its rdev is zero. Its
+    exporter label is only a denial hint, NEVER backing/GPU identity or a
+    permission. An infrastructure rdev allowance cannot authorize this opaque
+    reference. Other exporters/regular files are not declared GPU resources.
+    This does NOT cover closed-FD mappings, kernel/queued refs or firmware.
+    The original independent driver/end/fence proof remains mandatory.
+    """
+    return _device_descriptors(pid, tid, protected, remaining=remaining, deny_exports=True)
+
+
+def _deny_known_export(path, info):
+    raw = bounded_read(path)
+    check(type(raw) is bytes and 0 < len(raw) <= 65536 and b"\x00" not in raw)
+    rows = [line.partition(b":") for line in raw.splitlines()]
+    inodes = [value.strip() for key, separator, value in rows if key == b"ino" and separator]
+    check(len(inodes) == 1 and re.fullmatch(rb"[0-9]{1,20}", inodes[0]))
+    check(int(inodes[0]) == info.st_ino)
+    exporters = [
+        value.strip() for key, separator, value in rows if key == b"exp_name" and separator
+    ]
+    check(len(exporters) <= 1 and all(exporters))
+    check(exporters != [b"nv_dmabuf"])
+
+
+def _device_descriptors(pid, tid, protected, *, remaining, deny_exports):
     try:
         check(all(type(v) is int and 0 < v < 2**31 for v in (pid, tid)))
         check(type(protected) is set and protected)
@@ -100,7 +131,13 @@ def device_descriptors(pid, tid, protected, *, remaining):
                     name = entry.name
                     check(type(name) is str and re.fullmatch(r"0|[1-9][0-9]{0,9}", name))
                     check(int(name) < 2**31 and name not in rows and len(rows) < remaining)
-                    rows[name] = _file_identity(os.stat(base + "/" + name))
+                    path = base + "/" + name
+                    info = os.stat(path)
+                    original = _file_identity(info)
+                    if deny_exports and stat.S_ISREG(info.st_mode):
+                        _deny_known_export(f"/proc/{pid}/task/{tid}/fdinfo/{name}", info)
+                        check(_file_identity(os.stat(path)) == original)
+                    rows[name] = original
             return rows
 
         before = read()
@@ -190,7 +227,9 @@ def observer_idle(original, protected):
                 check(birth == original.start_ticks)
             group = ("0::" + original.cgroup + "\n").encode("ascii")
             check(bounded_read(task + "/cgroup") == group)
-            held, count = device_descriptors(original.pid, tid, protected, remaining=1048576 - fds)
+            held, count = end_device_descriptors(
+                original.pid, tid, protected, remaining=1048576 - fds
+            )
             fds += count
             check(not held)
             rows, count = device_mappings(

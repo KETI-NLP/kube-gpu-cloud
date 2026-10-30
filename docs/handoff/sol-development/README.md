@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 실제 GPU 수용의 backend 선행 조건 정정
+## v0.829 후속 현재 — NVIDIA 수출 참조의 종료 누락 보정 / 관련610 통과
+
+[계약·실패·미완료](../../design/exported-reference-end-guard.md) · [검증](../../evidence/exported-reference-end-guard-2026-10-30.json). 종료 census/observer_idle이 알려진 `nv_dmabuf` 참조를 누락하던 합성1실패를 보정했다. live admission/wire/회계는 유지·기존 TEST2fixture 각2줄만 보충·나머지 AST/단언 동일이다. 같은4496 SHA·관련14전체파일 **610수집/610실행/610통과(신규30)**·전체32,270은 수집만·부분376/예비26 가산0이다. 개발915/e786 미공급·실제 GPU/35DB 작업0이다.
+
+거절 힌트는 물리 반환 권위가 아니다. 다음은 현재 두 GPU용 긍정적인 backend의 원래 target/자원 세대/source/current·공유/위임·닫힌 FD/VMA·kernel/대기·지연/GSP 완료 계약/생산자/실제 검증→같은 실행 P1 비영GPU/LWS/지원 다중노드 중앙 정산→동일P2/P3/RC·최종 고정 전수다. 완료 설치/CPU 보관·선택 진단을 반복하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 GPU 수용의 backend 선행 조건 정정
 
 [현재 두 노드·코드 의존성](../../design/first-release-backend-applicability-915.md) · [검증](../../evidence/first-release-backend-applicability-915-2026-10-30.json). 실제915 설치/Root CPU4통과 뒤 현재 공개 library SHA/공식 지원 문서/코드를 대조했다. 현재 release의 Spark ALL3/WS1 architecture 적용 공백은 그대로이며, 다음 GPU 발행보다 현재 두 GPU용 적격 반환 backend 확정·구현·실제 검증이 먼저다. 더 높은 kubeconfig/동일 승인·설치 반복은 해결책이 아니다. 새 backend 구현/수용은0이다.
 

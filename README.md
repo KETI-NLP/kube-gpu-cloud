@@ -1,6 +1,12 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-## v0.829 후속 현재 — 실제 GPU 수용의 backend 선행 조건 정정
+## v0.829 후속 현재 — NVIDIA 수출 참조의 종료 누락 보정 / 관련610 통과
+
+[계약·실패·미완료](docs/design/exported-reference-end-guard.md) · [검증](docs/evidence/exported-reference-end-guard-2026-10-30.json). 종료 census/observer_idle의 알려진 `nv_dmabuf` 일반 FD 누락을 보정했다. live admission·출력·중앙 회계는 유지하고 같은4496 SHA·관련14전체파일 **610수집/610실행/610통과(신규30)**·실패/오류/skip0이다. **전체32,270은 수집만/전수0**·부분376/예비26 가산0·개발915/e786 미공급·실제 cluster/GPU/35DB 작업0이다.
+
+새 물리 backend/권위는 아니며 원래 target/native 자원 세대·공유/위임·닫힌 FD/VMA·kernel/대기·지연/GSP 완료의 긍정적 계약/생산자가 다음이다. 이어 같은 후보 실제 P1 GPU/LWS/다중노드 중앙 정산→동일P2/P3/RC·최종 고정 전수다. 완료 설치/CPU 보관·선택 진단 반복 없이 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 GPU 수용의 backend 선행 조건 정정
 
 [현재 두 노드·코드 의존성](docs/design/first-release-backend-applicability-915.md) · [검증](docs/evidence/first-release-backend-applicability-915-2026-10-30.json). 실제915 설치/Root CPU4통과는 완료했지만, 다음 GPU 발행보다 현재 driver/device용 적격 반환 backend의 계약·구현·실제 검증이 먼저다. 새 공개 읽기로 기존 Spark580/WS1-610 library SHA 불변을 확인했고 현 release의 NVML ALL3/architecture 적용 공백도 유지된다. 새 backend 구현/수용은 아직0이다.
 
