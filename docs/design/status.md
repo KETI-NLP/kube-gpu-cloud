@@ -1,4 +1,20 @@
-# v0.829 후속 현재 — 실제 단일 worker 전환·양 노드 FIRST 파일 준비
+# v0.829 후속 현재 — 실제 FIRST 환경·기존 정책·manager 입력 연결
+
+[구현·실제 범위·실패/다음](operating-first-environment-inputs.md) · [검증](../evidence/operating-first-environment-inputs-2026-10-30.json).
+양 노드의 현재 kubelet/boot·GPU inventory·원래 hugepage 순서·swap/thermal/DNS를 독립 수집해 기존 자원/보안/opaque 작성기에 연결했다.
+DNS parser를 고정 kubelet 구현과 맞춰2실패를 보정·원래 PID1 private stream과 노드별 운영3종 process/cgroup/열린장치 FD 입력을 검증했다.
+자기 조회 FD/view는 정리·원복했으며 host/RBAC/서비스/설치/source 회전·GPU 계산/reset·native/CNI/BPF·정산 변경0이다.
+같은 pause OCI2는 검증·옛 CPU archive를 현재 GPU 이미지로 대체하지 않았다. 완전 member template/원래 native lifetime FD는 아직 없다.
+
+같은4581 SHA·관련11전체파일 **510수집/510실행/510통과(신규52)**·같은928/fa36542f 설치510재검증·실패/오류/skip0·잔여TMP PG pidfile0이다.
+전체 **32,763은 수집만/전수0**·기존32,711 ID 유지다. CLI10성공1예상거절·Draft1/Ready5/정책2/profile2/quota/Credit 유지·임시JWT2 정리다.
+private audit123참조·기존215/247참조·SQL66/lock/원본11/동결45 보존·보존35DB 미접촉·실제 user Pod/LWS0다.
+
+**다음 P1-O3/R2:** 같은 캐시 GPU 이미지2개의 OCI 원문 검증/공급→이번 실측 입력의 완전 operating-v4 template·제한 executor 현재 GET·
+원래 bootstrap/live FD·grant 전 policy/pin/NRI/실제 Group 권한→같은 실제GPU/LWS 사용자TLS/완전정책·원문/headACK/유실/재전송/재시작/current·
+기존 독립심사/원자정산/정산후claim·지원다중노드→동일P2/P3/RC·최종 고정전수다. 완료 설치/회전/파일 준비·환경 조회는 반복하지 않는다. 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 실제 단일 worker 전환·양 노드 FIRST 파일 준비
 
 [실제 범위·공식 순서·복구/다음](operating-single-consumer-first-inputs.md) · [검증](../evidence/operating-single-consumer-first-inputs-2026-10-30.json).
 구 idle user worker 하나를 원래 UID/RV/replica CAS로1→0·generation2 전환·spec 보존·새 gateway worker1을 유지했다.

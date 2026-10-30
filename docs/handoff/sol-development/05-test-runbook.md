@@ -1,6 +1,24 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-30 현재 — 실제 단일 user-worker·양 노드 FIRST 파일 수용
+## 2026-10-30 현재 — 실제 FIRST 독립 입력·기존 정책 연결
+
+[구현·실패/실제 범위·다음](../../design/operating-first-environment-inputs.md) · [검증](../../evidence/operating-first-environment-inputs-2026-10-30.json).
+같은4581 SHA의 `test_runtime_first_environment.py`, `test_runtime_member_resources.py`, `test_runtime_member_kubelet_inputs.py`,
+`test_runtime_cri_policy.py`, `test_runtime_cgroup_view.py`, `test_gpu_device_spec.py`, `test_runtime_pre_reservation_inputs.py`,
+`test_runtime_pre_reservation_transport.py`, `test_pre_reservation_runtime_class.py`, `test_runtime_operating_member_path.py`, `test_runtime_first_driver_probe.py`
+11전체파일 **510수집/510실행/510통과(신규52)**·실패/오류/skip0·경고2·새TMP/잔여PG pidfile0이다.
+같은928/fa36542f offline7wheel/31의존성에서도510재검증·제품 source bridge0·가산0이다.
+전체 **32,763은 수집만/전수0**·기존32,711 ID 보존+신규52·Ruff/format2·mypy1 통과다.
+
+새 시험은 닫힌 입력·파일/경로/내용 경합·병렬·bounded read·fresh-process 거절·고정 kubelet DNS/hugepage/자원 작성기 연결을 포함한다.
+실제 두 노드의 보정된 환경 수집·기존 정책 작성기·원래 manager/운영3종 입력·pause OCI2를 검증했다.
+DNS2실패·초기PYTHONPATH 수집 오류·조회 래퍼 shape/후보 상한·상속LD_LIBRARY_PATH 거절 원문은 보존한다.
+기존 gate를 낮추지 않았고 성공한 host 생성·source 회전·native attempt를 재발행하지 않았다.
+CLI10성공1예상거절·같은 원래 상태·own JWT2 정리·실행 Pod/LWS0·host/서비스/GPU 계산/reset/회계 변경0이다.
+private audit123참조·직전215/247 SHA·SQL66/lock/원본11/동결45 유지·보존35DB 미접촉이다.
+다음은 같은 GPU 이미지 OCI 공급→완전 template/현재 제한 권한/원래 native FD·사전policy/pin/NRI→실제GPU/LWS/원문/기존정산/claim·다중노드→동일P2/P3/RC·고정전수다.
+
+## 2026-10-30 이력 — 실제 단일 user-worker·양 노드 FIRST 파일 수용
 
 [공식 순서·실제 범위·복구/다음](../../design/operating-single-consumer-first-inputs.md) · [검증](../../evidence/operating-single-consumer-first-inputs-2026-10-30.json).
 같은4577 SHA의 `test_prepare_runtime_native_root.py`, `test_runtime_original_installer_startup.py`,

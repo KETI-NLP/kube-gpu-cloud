@@ -1,6 +1,18 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 기존 공식 준비 절차의 실제 연결·단일 소비자
+## v0.829 후속 현재 — 실측 환경을 기존 정책/manager에 연결
+
+[구현·실제 범위·다음](operating-first-environment-inputs.md) · [검증](../evidence/operating-first-environment-inputs-2026-10-30.json).
+추가 설치/회전 대신 같은 노드의 kubelet/커널/GPU 값을 기존 자원/보안 작성기에 넣었다.
+고정 kubelet과 DNS 해석을 일치시켰고, 원래 PID1/운영3종 입력은 기존 readonly manager/infrastructure 계약으로 검증했다.
+상속된 helper loader 환경만 자기 child에서 제거했다. 기존 공식 transport가 이미 제공하는 처리이며 새 권한/서비스 변경을 추가하지 않았다.
+관련510통과/신규52·설치510재검증·전체32,763 수집만·실행 Pod/LWS/GPU 계산/정산0이다.
+
+다음은 원래 캐시 GPU 이미지의 OCI 공급·완전 template/원래 startup FD·제한 현재 권한/사전policy/pin/NRI 연결이다.
+이어 같은 실제GPU/LWS/TLS/완전정책·원문/기존정산/claim·지원다중노드→동일P2/P3/RC·고정전수다.
+독립 snapshot을 owner 권위로 올리거나, 완료 파일 준비·환경 조회·설치/회전을 반복 gate로 만들지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 기존 공식 준비 절차의 실제 연결·단일 소비자
 
 [실제 범위·공식 순서·다음](operating-single-consumer-first-inputs.md) · [검증](../evidence/operating-single-consumer-first-inputs-2026-10-30.json).
 다른 catalog의 구 worker를 유휴 상태의 원래 CAS로 중지·새 gateway 소비자1을 유지했다. 새 분산 owner/HA·회계기를 만들지 않았다.

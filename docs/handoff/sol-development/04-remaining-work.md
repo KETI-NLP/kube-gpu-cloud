@@ -1,6 +1,20 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 단일 소비자·양 노드 공식 FIRST 파일 준비 완료
+## v0.829 후속 현재 — 실제 FIRST 환경·정책·manager 입력 연결 완료
+
+[구현·실제 범위·다음](../../design/operating-first-environment-inputs.md) · [검증](../../evidence/operating-first-environment-inputs-2026-10-30.json).
+같은 양 노드의 실측 자원/DNS/GPU mapping을 기존 작성기에 연결·고정 kubelet DNS 해석2실패 보정·원래 manager/운영3종 입력을 검증했다.
+관련510수집/실행/통과(신규52)·설치510재검증·전체32,763은 수집만·source/설치/host/서비스/회계 변경0이다.
+원래 pause OCI2 검증·옛 CPU archive 대체 거절·실행 Pod/LWS0·완전 template/원래 native FD custody는 미완료다.
+
+**다음 필수 P1-O3/R2:** 같은 TLS Draft `b82a1639-bccb-4102-9bce-333ed9d4e718`/profile `83d2085f-c479-40ee-8ce8-98271fdade66` generation2를 유지한다.
+같은 캐시 GPU 이미지2개의 OCI 원문 검증·공급과 이번 independent-input index로 완전 operating-v4 template를 준비한다.
+제한 executor 현재 GET·원래 bootstrap/live FD·grant 전 operating policy/pin/NRI·실제 Group 권한→
+같은 실제GPU/LWS/TLS/완전정책·raw/archive/headACK/current/유실·재전송·재시작·기존 독립심사/원자정산/정산후claim·
+지원다중노드→동일P2/P3/RC·최종 고정전수다. snapshot/닫힌 조회 FD를 원래 실행 owner로 채택하지 않는다.
+완료 worker 전환/layout/root/keys/CNI·설치/회전/환경 조회를 반복하거나 선택 기능을 추가하지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 단일 소비자·양 노드 공식 FIRST 파일 준비 완료
 
 [실제 범위·복구·다음](../../design/operating-single-consumer-first-inputs.md) · [검증](../../evidence/operating-single-consumer-first-inputs-2026-10-30.json).
 구 idle user-worker 하나만 원래 UID/RV/CAS1→0·generation2·새 gateway worker1로 전환·다른 중앙/DB/host 서비스 유지다.
