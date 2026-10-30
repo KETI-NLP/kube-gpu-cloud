@@ -1,4 +1,22 @@
-# v0.829 후속 현재 — 실제 v2 위치 승인·격리 handler 사전검사 연결
+# v0.829 후속 현재 — 실제 단일 worker 전환·양 노드 FIRST 파일 준비
+
+[실제 범위·공식 순서·복구/다음](operating-single-consumer-first-inputs.md) · [검증](../evidence/operating-single-consumer-first-inputs-2026-10-30.json).
+구 idle user worker 하나를 원래 UID/RV/replica CAS로1→0·generation2 전환·spec 보존·새 gateway worker1을 유지했다.
+잘못된 UID/RV/replica 서버 dry-run3거절·정상1성공·현재 후보0·원래 중앙 권한 관련8모듈 SHA 동일을 확인했다.
+같은18c 설치의 양 노드에 기존 공식 layout29/빈 native root/native seed2/CNI6파일을 최초 준비했다.
+별도 RO helper로 원래45artifact·새8파일/노드와 source 이력83/84 SHA를 확인·임시8객체 UID 정리다.
+hostPID false/SYS_CHROOT만/deny-all·RW 축소·자격 원문 비전송·source 회전/daemon/CNI/GPU/서비스 실행0이다.
+
+같은4577 SHA·관련9전체파일 **255수집/255실행/255통과**·같은928/fa36542f 설치환경255재검증·실패/오류/skip0·잔여TMP PG pidfile0이다.
+신규 제품/script/TEST/SQL0·이번 전수 수집/실행0·직전32,711은 collect-only다. SQL66/lock/원본11/동결45/보존35DB 유지다.
+설치CLI10성공1예상거절·같은 Draft1/Ready5/정책2/profile2/quota/Credit 유지·임시JWT2 정리·실행 Pod/LWS0·정산0이다.
+
+**다음 P1-O3/R2:** 같은 TLS Draft/profile generation2와 준비 입력으로 원래 trusted bootstrap/template·현재 manager/GPU·자원 mapping/
+live FD custody·grant 전 운영policy/pin/NRI를 연결한다. 실제 Group 권한 검증은 이번8모듈 SHA 읽기로 대체하지 않는다.
+같은 실제GPU/LWS·사용자TLS/완전 runtime 정책·raw/archive/headACK/current/유실/재전송/재시작·기존심사/원자정산/정산후claim·
+지원다중노드→동일P2/P3/RC·최종 고정전수다. 완료 worker전환/layout/root/keys/CNI 공급·설치/회전을 반복하지 않는다. 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 실제 v2 위치 승인·격리 handler 사전검사 연결
 
 [구현·실제 범위·다음](operating-gateway-scoped-placement.md) · [검증](../evidence/operating-gateway-scoped-placement-2026-10-30.json).
 같은 TLS Draft를 실제 v2 gateway에 연결·기존 위치 승인 CAS generation2/정확 replay를 수용했다.

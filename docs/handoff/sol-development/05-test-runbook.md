@@ -1,6 +1,27 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-30 현재 — 실제 scoped 위치 승인·선택 handler 사전검사
+## 2026-10-30 현재 — 실제 단일 user-worker·양 노드 FIRST 파일 수용
+
+[공식 순서·실제 범위·복구/다음](../../design/operating-single-consumer-first-inputs.md) · [검증](../../evidence/operating-single-consumer-first-inputs-2026-10-30.json).
+같은4577 SHA의 `test_prepare_runtime_native_root.py`, `test_runtime_original_installer_startup.py`,
+`test_runtime_first_pilot_driver.py`, `test_runtime_first_serving.py`, `test_runtime_first_bootstrap_journal.py`,
+`test_runtime_observation_tls_preflight.py`, `test_runtime_pilot_layout.py`, `test_runtime_pilot_native_keys.py`, `test_runtime_pilot_cni_supply.py`
+전체9파일 **255수집/255실행/255통과**·신규0·실패/오류/skip0·경고2·새TMP PG pidfile0이다.
+같은928/fa36542f offline 설치7wheel/31의존성에서도 같은255개를 제품 source bridge 없이 재검증했다.
+관련/설치/중간172·202를 더하지 않는다. 이번 전체 수집/전수 실행0·직전32,711은 collect-only다.
+
+실제 구 idle worker의 잘못된 UID/RV/replica 서버 dry-run3거절/정상1성공→원래 Scale CAS1→0/gen2·새 worker Ready1을 확인했다.
+기존 공식 prepare-layout→독립 state pin→prepare-native-root→native keys/CNI 공급을 양 노드에 연결했다.
+원래8권한모듈 SHA/45artifact·새8파일씩·기존/현재 source83/84 보존·임시8객체 UID 정리·CLI10성공1예상거절·JWT2 정리다.
+자격/키 raw를 내보내지 않았고 CNI/daemon/서비스/GPU·실행 Pod/LWS·정산/claim0이다.
+예비 runner 문법·state 부재·reader 상한256MiB 거절은 보존·제품 gate를 낮추지 않고 허용128MiB로 읽기만 보정했다.
+성공한 생성/Scale은 재발행하지 않았다. 감사215참조·SQL66/lock/원본11/동결45/직전 audit247·보존35DB 유지다.
+
+다음은 같은 입력/단일 worker를 유지해 원래 trusted bootstrap/template·live FD/현재 GPU·자원 mapping·pre-grant policy/pin/NRI·실제Group권한→
+같은 실제GPU/LWS/TLS/완전정책·원문/기존정산/claim·지원다중노드→동일P2/P3/RC·최종 고정전수다.
+준비 파일 영수증·합성 fixtures·모듈 SHA를 allocation/fence/Group 권한/실제 추론 수용으로 대체하지 않는다.
+
+## 2026-10-30 이력 — 실제 scoped 위치 승인·선택 handler 사전검사
 
 [계약·실제 범위·다음](../../design/operating-gateway-scoped-placement.md) · [검증](../../evidence/operating-gateway-scoped-placement-2026-10-30.json).
 같은4575 SHA에서 `test_pre_reservation_runtime_class.py`, `test_runtime_pre_reservation_inputs.py`,

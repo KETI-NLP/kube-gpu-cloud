@@ -1,6 +1,18 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 설치물과 실제 선택 경로의 불일치 보정
+## v0.829 후속 현재 — 기존 공식 준비 절차의 실제 연결·단일 소비자
+
+[실제 범위·공식 순서·다음](operating-single-consumer-first-inputs.md) · [검증](../evidence/operating-single-consumer-first-inputs-2026-10-30.json).
+다른 catalog의 구 worker를 유휴 상태의 원래 CAS로 중지·새 gateway 소비자1을 유지했다. 새 분산 owner/HA·회계기를 만들지 않았다.
+미실행 layout 단계를 재설치 문제로 해석하지 않고 기존 공식 CLI의 layout/root/native seed/CNI 공급을 양 노드에서 수용했다.
+권한은 hostPID false/SYS_CHROOT만·RW prefix 축소·deny-all이며 자격 복사·source 회전·driver/서비스/GPU 변경0이다.
+관련255통과/설치255재검증·원래45artifact·source83/84/회계 유지·이번 전수0·직전32,711은 collect-only다.
+
+다음은 준비 입력을 원래 bootstrap/live FD·현재 trusted template/GPU·자원 mapping/사전policy/pin/NRI에 연결하고 같은 실제Group/GPU/LWS·
+원문/기존정산/claim·완전정책/다중노드→동일P2/P3/RC·고정전수를 수용하는 것이다.
+완료 소비자 전환/입력 공급/설치/회전을 반복하거나 파일 영수증을 열린 FD/권위로 올리지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 설치물과 실제 선택 경로의 불일치 보정
 
 [구현·실제 범위·다음](operating-gateway-scoped-placement.md) · [검증](../evidence/operating-gateway-scoped-placement-2026-10-30.json).
 일반 nvidia 선택과 이미 설치된 scoped handler의 불일치를 기존 RuntimeClass/제한 RBAC·placement CAS로 해결했다.

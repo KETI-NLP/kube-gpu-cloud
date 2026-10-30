@@ -1,6 +1,19 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — v2 위치 승인·실제 격리 RuntimeClass 연결
+## v0.829 후속 현재 — 단일 소비자·양 노드 공식 FIRST 파일 준비 완료
+
+[실제 범위·복구·다음](../../design/operating-single-consumer-first-inputs.md) · [검증](../../evidence/operating-single-consumer-first-inputs-2026-10-30.json).
+구 idle user-worker 하나만 원래 UID/RV/CAS1→0·generation2·새 gateway worker1로 전환·다른 중앙/DB/host 서비스 유지다.
+양 노드 공식 layout29/빈 native root/native seed2/CNI6 공급·독립45artifact/새8파일·source83/84 보존·임시8UID 정리다.
+관련255수집/실행/통과·설치255재검증·신규 제품/script/TEST0·이번 전수0·직전32,711은 수집 이력·GPU/정산0이다.
+
+**다음 필수 P1-O3/R2:** 같은 TLS Draft `b82a1639-bccb-4102-9bce-333ed9d4e718`/profile `83d2085f-c479-40ee-8ce8-98271fdade66` generation2를 재사용한다.
+현재 구 user-worker는 replica0/gen2다. 예전 Ready1 검사에 맞추기 위해 켜지 않는다. 완료 FIRST 생성 명령도 다시 실행하지 않는다.
+원래 trusted bootstrap/template·현재 manager/GPU·자원 mapping/CNI·live FD custody·pre-grant 운영policy/pin/NRI와 실제 Group 현재 권한을 연결한다.
+같은 실제GPU/LWS 사용자TLS/완전 runtime 정책·raw/archive/headACK/current/유실/재전송/재시작·독립심사/기존 원자정산/정산후claim·
+지원다중노드→동일P2/P3/RC·최종 고정전수다. 빈 root·준비 seed·8모듈 SHA는 allocation/fence/Group 승인 증거가 아니다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — v2 위치 승인·실제 격리 RuntimeClass 연결
 
 [구현·실제 범위](../../design/operating-gateway-scoped-placement.md) · [검증](../../evidence/operating-gateway-scoped-placement-2026-10-30.json).
 같은 TLS Draft의 실제 v2 gateway placement generation2·정확 replay·scoped route10/member GET4·옛 route20 보존을 수용했다.
