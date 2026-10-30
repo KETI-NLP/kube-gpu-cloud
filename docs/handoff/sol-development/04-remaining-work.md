@@ -1,6 +1,18 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 같은source4의 실제 새build epoch/revision2 연결 완료
+## v0.829 후속 현재 — 같은 설치의 실제 사용자 정책·Draft·실행영역 계획 완료
+
+[실제 범위·다음](../../design/operating-user-lws-foundation.md) · [검증](../../evidence/operating-user-lws-foundation-2026-10-30.json).
+같은 v0829 정책2·각1GPU/두 노드/60초 Draft1·scope11객체 계획1을 공식 경로로 기록·원래 replay3/owner GET/비구속 preview를 확인했다.
+공식CLI25호출/24exit0·입력 오류1제외·quota/Credit 불변·임시 자격 정리·host/RBAC/예약/GPU/정산 변경0이다.
+두-rank 선형모델 검증 workload 구현·관련7전체파일230수집/실행/통과(신규17)·전체32,529는 수집만·SQL66/보호 자료/보존35DB 유지다.
+
+**다음 필수 P1-O3/R2:** 같은 Draft1/scope 계획1/정책2·source4 revision2를 재사용해 기존 owner 실행영역 실제 생성·제한 route/executor를 연결한다.
+원래 두 host bootstrap/FD custody·grant 전 운영 policy/pin/NRI 준비 후 실제 GPU/LWS를 실행·같은 두 S1/raw/headACK/current·
+유실/재전송/재시작·독립 심사·기존 원자 정산/정산 후 claim·지원 다중노드→동일P2/P3/RC·고정 최종 전수다.
+정책/기간은 실행 직전 재검사·만료 시 기존 CAS로 갱신한다. 완료 설치/회전/초안을 다시 만들지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 같은source4의 실제 새build epoch/revision2 연결 완료
 
 [실제 범위·다음](../../design/operating-source-epoch-connection.md) · [검증](../../evidence/operating-source-epoch-connection-2026-10-30.json).
 기존 v2/CAS1→2로 같은ID4의 새epoch/키·18c45577 설치 binding을 연결·공식CLI16/정확replay4·옛token401·독립current/hash·임시4객체 UID정리를 확인했다.

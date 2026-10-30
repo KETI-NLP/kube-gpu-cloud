@@ -1,6 +1,21 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-30 현재 — 같은source4의 새build epoch/revision2 실제 CAS
+## 2026-10-30 현재 — 실제 사용자 LWS 정책·초안·실행영역 계획
+
+[계약·다음](../../design/operating-user-lws-foundation.md) · [검증](../../evidence/operating-user-lws-foundation-2026-10-30.json).
+설치CLI/정확TLS·현재 권한/UID/boot로 정책 CAS1→2·사용자 Draft1·v2 scope11객체 계획1을 기록·원래 body/key replay3/owner GET을 확인했다.
+CLI25호출/24exit0·인자 오류1제외·quota/Credit 동일·임시 자격 정리·예약/GPU/정산/native/host/RBAC 효과0이다.
+같은4554 SHA에서 `test_pilot_user_lws_program.py`, `test_user_serving.py`, `test_user_submissions.py`, `test_user_workloads.py` 전체4파일166,
+`test_serving_scope_provisioning.py`, `test_serving_scope_resource_contract.py`, `test_serving_scope_operator.py` 전체3파일64를 실행했다.
+서로 겹치지 않는 **230수집/230실행/230통과(신규17)**·실패/오류/skip0·각 경고2·새TMP PG 종료·보존35DB 미접촉이다.
+신규17은 Torch/CUDA 없이 검증 workload의 요청/부분값/응답 경계만 검사한다. 외부 양성 TEST·실제CLI·예비 수집 오류1은 가산0이다.
+전체32,529는 기존32,512+신규17의 수집만·전수실행0·Ruff check/format2파일/diff 통과·보호 자료 유지다.
+감사95참조는 `.local/regression-evidence/operating-lws-foundation-20261030/audit.json`에 보존했다.
+
+다음은 같은 Draft1/scope 계획1/정책2/source4 revision2의 owner 실제 실행영역·원래 bootstrap/FD/사전policy/pin/NRI,
+실제 GPU/LWS S1/raw/headACK/재전송/재시작/current·기존 심사/정산/claim·지원다중노드→동일P2/P3/RC·고정전수다.
+
+## 2026-10-30 이력 — 같은source4의 새build epoch/revision2 실제 CAS
 
 [실제 계약·다음](../../design/operating-source-epoch-connection.md) · [검증](../../evidence/operating-source-epoch-connection-2026-10-30.json).
 현재 subject/UID/boot/설치927/manifest·원래 source/session0와 파일SHA를 확인·기존 승인 범위에서 순차 실행했다.

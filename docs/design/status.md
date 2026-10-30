@@ -1,4 +1,19 @@
-# v0.829 후속 현재 — 같은source4의 새build epoch/revision2 실제 CAS 연결
+# v0.829 후속 현재 — 같은 설치의 실제 사용자 LWS 정책·Draft·scope 계획
+
+[변경·시험·다음](operating-user-lws-foundation.md) · [검증](../evidence/operating-user-lws-foundation-2026-10-30.json).
+같은 v0829 프로젝트에 실제 캐시 이미지용 정책2·두 노드 각1GPU/60초 사용자 Draft1·제한 scope11객체 계획1을 공식 API로 기록했다.
+CLI25호출/24exit0·입력 오류1제외·원래 body/key 정확 replay3·owner GET/현재성·quota/Credit 불변·임시 자격 정리를 확인했다.
+작은 두-rank GPU 선형모델 검증 workload를 구현했지만 아직 실제 CUDA/GPU를 실행하지 않았다. Draft/계획·비구속 preview는 실제 실행/반환 권위가 아니다.
+
+같은4554 SHA·관련7전체파일 **230수집/230실행/230통과(신규17)**·실패/오류/skip0·새PG 종료다.
+전체 **32,529는 수집만/전수 실행0**·제품927/18c45577·SQL001..066/lock/원본11/동결45 유지·보존35DB 미접촉이다.
+정상 정책/초안/계획·감사DB쓰기 외 예약/hold/GPU/NRI/정산/claim·host/RBAC 변경은0이다.
+
+**다음 P1-O3/R2:** 같은 Draft1/scope 계획1/정책2·source4 revision2를 재사용해 원래 owner 실행영역/제한 route·executor,
+원래 host bootstrap/FD custody·grant 전 운영 policy/pin·NRI를 연결한 뒤 실제 GPU/LWS를 실행한다.
+같은 두 S1/raw/headACK/current·유실/재전송/재시작·독립심사/기존 원자 정산/정산 후 claim·지원다중노드→동일P2/P3/RC·고정 전수다. 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 같은source4의 새build epoch/revision2 실제 CAS 연결
 
 [실제 연결·보존·다음](operating-source-epoch-connection.md) · [검증](../evidence/operating-source-epoch-connection-2026-10-30.json).
 같은 v0829/18c45577에서 원래 source ID4를 유지·기존 material v2/CAS1→2로 새 epoch/키·실제 설치 binding에 연결했다.

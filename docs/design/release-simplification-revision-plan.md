@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — source ID4 유지·새build용 epoch/revision2 실제 연결
+## v0.829 후속 현재 — 같은 설치의 사용자 LWS 정책·초안·scope 계획
+
+[실제 범위·경계](operating-user-lws-foundation.md) · [검증](../evidence/operating-user-lws-foundation-2026-10-30.json).
+실제 캐시 이미지로 정책2/사용자 Draft1/scope11객체 계획1·정확 replay3을 같은 프로젝트의 공식 경로에 기록했다.
+quota/Credit/기존 source/host 불변·예약/GPU/정산0·관련230수집/실행/통과·전체32,529는 수집만이다.
+작은 GPU 선형모델 검증 workload는 사용자 argv이며 플랫폼/회계 기능이나 LLM 엔진을 추가하지 않는다.
+
+다음은 같은 Draft/scope/정책/source로 기존 owner 실제 실행영역/제한 자격·원래 host bootstrap/사전 운영policy/pin/NRI를 연결하는 것이다.
+같은 실제GPU/LWS 원문/독립심사/기존정산/claim·지원다중노드→동일P2/P3/RC·고정전수다. 완료 설치/회전/초안·선택 기능/반복 승인을 새 gate로 세우지 않는다.
+
+## v0.829 후속 이력 — source ID4 유지·새build용 epoch/revision2 실제 연결
 
 [실제 범위·경계](operating-source-epoch-connection.md) · [검증](../evidence/operating-source-epoch-connection-2026-10-30.json).
 기존 v2 material/CAS1→2·같은source ID4·새epoch/키/18c45577 binding·공식CLI16/정확replay4·옛token401을 실제 확인했다.
