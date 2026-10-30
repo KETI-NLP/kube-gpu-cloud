@@ -16,6 +16,11 @@
 원래 서명 S1/보관/current 검사는 별도 실제 로컬 서명·새PG 시험으로 검증했지만,
 이를 두 rank 원래 S1→중앙→claim의 단일 실제 실행 수용으로 합산하지 않는다.
 
+후속 [두 원래 S1 통합](operating-original-pair-integration.md)에서 이 로컬 TEST 대체 공백을 닫았다.
+중앙 이력/receipt를 교체하지 않는 서로 다른 원래 owner·실제 로컬 HTTP/새PG·원자 정산·claim CAS의
+정상/응답 유실·API 재시작/source 철회 3개와 관련52개를 통과했다. native GPU/root/NRI 양성은 여전히 TEST다.
+실제 GPU/pilot·동일P2/P3/RC·최종 전수 수용은 별도로 남는다.
+
 ## 기존 경로를 잇는 순서
 
 ```text

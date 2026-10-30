@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 운영 중앙 정산·정산 후 claim CAS 로컬 연결 완료
+## v0.829 후속 현재 — 두 원래 S1·실제 로컬 중앙·claim 통합 / schema066
+
+[계약·경계](../../design/operating-original-pair-integration.md) · [검증](../../evidence/operating-original-pair-integration-2026-10-30.json). 같은 두 원래 owner 프로세스·서명 S1이 실제 로컬 HTTP/새PG의 선행 pin·raw/headACK·독립 심사·기존 원자 정산·실제 중앙 receipt→원래 claim CAS로 이어진다. 중앙 이력/receipt 양성 TEST 대체를 제거했다. native GPU/root/systemd/BPF/NRI 양성은 TEST·실제 GPU 수용은 아니다.
+
+**완료:** 고정4533 SHA·관련3전체파일55수집/실행/통과·신규 parent3·별도 자식6통과·실패/오류/skip0·새PG 종료. 전체32,453은 수집만이다. export3실패/중단 진단101부분/이전754는 가산0·제품927과SQL66/lock/원본11/동결45·보존35DB 보존이다. 실제 인증/metadata만 읽었고 cluster 변경/새 실제GPU 시험0이다.
+
+최신927 AMD64/ARM64 V6 capsule의 로컬 준비·각46파일 bytes/mode 대조·backup 보존도 완료했다. 기존7wheel 재사용·native6 새 빌드/옛915와 bytes 동일·lock/dependency31 대조이며 실제 설치는0이다.
+
+**다음 필수 P1-O3/R2:** 준비한 같은 실행물의 실제 전달·설치와 같은 비영GPU/LWS의 두 원래 S1→중앙 정산→claim 및 지원 다중노드 수용. 이어 동일P2 설치/사용자 API·CLI·worker 여정→P3 복구/운영/RC·최종 고정 전수다. 로컬 통합/공급 준비를 반복하거나 내부 backing 연구/추가 권한 질문을 새 gate로 늘리지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 운영 중앙 정산·정산 후 claim CAS 로컬 연결 완료
 
 [계약·결과·한계](../../design/operating-central-settlement.md) · [증거](../../evidence/operating-central-settlement-2026-10-30.json). 기존 독립 심사·원자 usage/원장/Credit·감사를 재사용하고, 명시적 운영 body/후보/receipt와 원래 claim CAS·응답 유실 복구를 연결했다. 기존 물리 profile·SQL001..066·옛 Unknown은 유지하며 새 회계기는 없다.
 

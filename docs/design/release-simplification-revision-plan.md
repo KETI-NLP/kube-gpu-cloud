@@ -1,6 +1,19 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 운영 중앙 심사·정산·정산 후 claim CAS 연결
+## v0.829 후속 현재 — 원래 두 S1과 실제 로컬 중앙 정산·claim 통합
+
+[구현·경계](operating-original-pair-integration.md) · [증거](../evidence/operating-original-pair-integration-2026-10-30.json).
+중앙 이력/receipt 양성 대체 없이 서로 다른 두 원래 owner가 실제 로컬 HTTP·새PG의
+source/pin/raw/headACK·독립 심사·기존 원자 정산·정산 후 claim CAS를 통과했다.
+정상/응답 유실·API 재시작/승인 전 source 철회를 검증했으며 제품·script·회계·SQL 변경0이다.
+같은4533 SHA의 관련55수집/실행/통과·별도 자식6통과·전체32,453은 수집만이다.
+GPU/root/systemd/BPF/NRI 양성은 TEST·실제 pilot 수용은 아니다.
+
+최신927 AMD64/ARM64 V6의 로컬 공급 준비와 각46파일 bytes/mode 검증·backup 보존도 완료했다.
+다음은 준비한 같은 실행물의 실제 전달·설치 뒤 GPU/LWS 비영 정산·지원 다중노드→동일P2/P3/RC·고정 전수다.
+완료한 로컬 통합/내부 backing 연구/반복 승인을 새 gate로 늘리지 않으며 첫 배포판은 미완료다.
+
+## v0.829 후속 이력 — 운영 중앙 심사·정산·정산 후 claim CAS 연결
 
 [구현·검증·한계](operating-central-settlement.md) · [증거](../evidence/operating-central-settlement-2026-10-30.json).
 승인한 운영 계약을 기존 독립 심사·원자 회계·Credit·감사와 원래 claim CAS에 연결했다.

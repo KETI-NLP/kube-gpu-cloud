@@ -13,10 +13,16 @@
 schema066의 불변 원문 보관·공식 offline/TLS DB 여정을 로컬 완료했으며, 당시 운영 정산·정산 뒤 claim CAS·실제 pilot은 미완료였다.
 보관 ACK는 승인한 운영 반환 계약의 심사 입력이며 그 자체로 reservation/Credit/slot을 해제하지 않는다.
 
-최신 후속은 [중앙 운영 독립 심사·기존 원자 정산·정산 후 claim CAS](operating-central-settlement.md)와
+직전 후속은 [중앙 운영 독립 심사·기존 원자 정산·정산 후 claim CAS](operating-central-settlement.md)와
 [관련754 통과](../evidence/operating-central-settlement-2026-10-30.json)다. 로컬 연결과 실패/경쟁/응답 유실 복구를 검증했고
 새927 offline/TLS/분리5DB역할 여정도 통과했다. 중앙/native 양성의 서로 다른 TEST 포트를 같은 실제 실행으로 합산하지 않는다.
-같은 두 rank 원래 S1 통합과 실제 GPU/LWS·지원 다중노드·동일P2/P3/RC·최종 고정 전수는 여전히 필수이며 첫 배포판은 미완료다.
+당시 같은 두 rank 원래 S1 통합과 실제 수용은 미완료였다.
+
+최신 [두 원래 S1·실제 로컬 중앙·claim 통합](operating-original-pair-integration.md)과
+[관련55 통과](../evidence/operating-original-pair-integration-2026-10-30.json)에서 중앙 이력/receipt TEST 대체를 제거했다.
+서로 다른 두 원래 owner·같은 서명 S1과 실제 로컬 HTTP/새PG의 원자 정산·claim CAS가 이어진다.
+별도 자식6통과는 parent에 더하지 않는다. native GPU/root/systemd/BPF/NRI 양성은 TEST다.
+실제 GPU/LWS·지원 다중노드·동일P2/P3/RC·최종 고정 전수는 여전히 필수이며 첫 배포판은 미완료다.
 
 ## 사용자가 승인한 범위
 

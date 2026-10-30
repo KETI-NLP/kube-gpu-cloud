@@ -1,6 +1,30 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-30 현재 — 운영 독립 심사·원자 정산·원래 claim CAS / schema066 유지
+## 2026-10-30 현재 — 두 원래 S1·실제 로컬 HTTP/PG·정산 후 claim 통합
+
+[계약·경계](../../design/operating-original-pair-integration.md) · [검증](../../evidence/operating-original-pair-integration-2026-10-30.json).
+관련 전체파일 `test_operating_pair_integration.py`3·`test_runtime_image_native.py`10·
+`test_runtime_gpu_operating_policy.py`42, 같은4533 SHA의55수집/실행/통과·실패/오류/skip0·경고4다.
+별도 선택한 `operating_pair_actor.py::test_actor`의 자기 프로세스6통과는 parent 수에 더하지 않는다.
+원래 S1·중앙 pin/return·해당 attempt 정산·claim 이력을 실제 로컬 HTTP/새PG로 대조한다.
+GPU/root/systemd/BPF/NRI/native creator 양성은 TEST이며 실제 GPU/pilot 수용은 아니다.
+
+비공개 `.local/regression-evidence/operating-pair-20261030/audit.json`의75참조에
+명령/PID/start tick·JUnit·source manifest·자식 원래 S1/transcript·중앙 TEST 기록을 보존했다.
+`final-pair2.5affso9v`3/3과 `final-fixture.rsykihtm`52/52만 최종 수에 포함한다.
+bytea export 첫3실패·수정 전 진단101부분·직전754는 가산0이다.
+오래된 진단은 자기 PID/전체 명령/시작 tick/UID/가짜 KUBECONFIG 대조 뒤 SIGINT·새PG 종료를 확인했다.
+전체32,453은 collect-only·최신 전수 미완료·보존35DB 미기동이다.
+
+새 `/tmp` PG만 사용하고 TEST 자격/자기 loopback API 이외의 클러스터/DB 설정을 상속하지 않는다.
+기존 설치927 bytes·SQL001..066/lock/원본11/동결45와 기존 rank TEST 나머지 AST/단언도 보존한다.
+별도 supply 감사 `.local/regression-evidence/operating-pair-20261030/supply-audit.json`의54참조는
+현재927·재사용7wheel/dependency31·native6 새 빌드와 양 아키텍처 V6 capsule 각46파일 bytes/mode를 대조한다.
+packaging cache/staging/중복 metadata 키 오류는 private 기록에 보존·제품 설치 guard 변경0이다.
+공급물 준비를 host 설치/새 CLI·P2/실제 GPU 시험으로 합산하지 않는다.
+다음은 준비한 같은 실행물의 실제 전달·설치·GPU/LWS·지원 다중노드→동일P2/P3/RC·최종 고정 전수다.
+
+## 2026-10-30 이력 — 운영 독립 심사·원자 정산·원래 claim CAS / schema066 유지
 
 [계약·경계](../../design/operating-central-settlement.md) · [검증](../../evidence/operating-central-settlement-2026-10-30.json).
 신규 `test_serving_operating_settlement.py`15·`test_operating_claim_release.py`13·

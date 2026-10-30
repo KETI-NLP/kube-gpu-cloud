@@ -72,7 +72,7 @@ def image_native(gpu_setup, tmp_path, monkeypatch):
         draft,
         options_sha256=digest(draft.options.model_dump(mode="json")),
         runtime_environment={
-            "LWS_WORKER_INDEX": "0",
+            "LWS_WORKER_INDEX": str(target.rank),
             "LWS_GROUP_SIZE": "2",
             "PATH": "/usr/bin:/bin",
         },
