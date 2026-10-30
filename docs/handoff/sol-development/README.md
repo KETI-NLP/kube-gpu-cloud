@@ -1,6 +1,16 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 완료 cache 읽기 전용 보정·양 실제 노드 검사 통과
+## v0.829 후속 현재 — 실제 양 노드 설치·캐시 연결과 실행 공간 수용
+
+최신 [status](../../design/status.md), [남은 티켓](04-remaining-work.md), [실제 설치·복구·다음](../../design/operating-viewless-install-actual.md), [검증](../../evidence/operating-viewless-install-actual-2026-10-31.json)을 우선한다.
+같은931/6bf를 양 노드 설치·각45입력/931payload/CLI27·설치 Python/shim의 원래2이미지 full cache 검사와 DB/committed inode 보존을 수용했다. 실제 GPU/LWS/정산은 아직 아니다.
+미기동 자기 ac45 후보1개는 원본 capsule/동일 manifest를 남겨 retirement·필요한 다운로드 cache7곳만 공식 정리했다. 다른35/ARM48 설치·현재제품·원본/cache/DB/Unknown은 보존했다.
+현재 양 노드 active 포함 공간 계획이5%floor/headroom과 함께 들어가며 예약/미래 보장은 아니다. 자기 임시6UID 정리·audit111·보존 자료 유지다.
+제품/TEST 수정·이번pytest0·local파일 fixture5통과다. 같은 코드 직전2,731/별도2,731·Go334/137·전체33,295수집만은 이력이다.
+다음은 첫 실제 operating-v4/사용자 LWS 경로에서 원래 creator/Go daemon/FD를 유지한 native active/전체 startup → 실제GPU/LWS/raw/기존정산·다중노드 → 동일P2/P3/RC다.
+첫 layout/키/daemon 시도는 아직 미소비다. 완료 설치/캐시/공간 정리·닫은 probe 시험을 반복하지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 완료 cache 읽기 전용 보정·양 실제 노드 검사 통과
 
 최신 [status](../../design/status.md), [남은 티켓](04-remaining-work.md), [계약·실패·수용 경계](../../design/operating-viewless-cache.md), [검증](../../evidence/operating-viewless-cache-2026-10-31.json)을 우선한다.
 완료 cache 재검사가 임시 View/lease를 더 만들지 않게 보정했다. 기존 View는 보존·분류할 뿐 채택/GC하거나 GPU/정산 권위로 쓰지 않는다.

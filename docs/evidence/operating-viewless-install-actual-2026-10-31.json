@@ -1,0 +1,173 @@
+{
+  "profile": "gpu-platform-operating-viewless-install-actual-evidence/v1",
+  "date": "2026-10-31",
+  "base_commit": "deab525c",
+  "development": "v0.829-followup",
+  "schema": 66,
+  "ticket": "P1-O3/R2",
+  "product": {
+    "payload_files": 931,
+    "payload_sha256": "6bf3564ec55daf7713cfc13298860d2de80d4666a5d72e66bfd59978400f3a53",
+    "installation_prefix": "/var/lib/gpu-platform/runtime-pilot-6bf3564ec55daf7713cfc13298860d2d",
+    "reused_existing_verified_delivery": ".local/release-image-store-offline-6bf3564ec55d",
+    "new_source_or_TEST_changes": 0,
+    "new_builds": 0
+  },
+  "actual": {
+    "installations": 2,
+    "independently_verified_inputs_each": 45,
+    "verified_payload_files_each": 931,
+    "verified_console_entry_points_each": 27,
+    "installed_Python_and_same_manifest_shim": true,
+    "installed_inventory_v2_passes": 2,
+    "full_original_OCI_and_rootfs_checks": 2,
+    "original_images_checked_each": 2,
+    "original_committed_inodes_preserved": true,
+    "cache_Bolt_DB_SHA_and_root_metadata_unchanged": true,
+    "installed_config_unchanged": true,
+    "nodes": {
+      "workstation1": {
+        "architecture": "amd64",
+        "manifest_sha256": "8fd15f94d21e4e0a107bb5134fc66339be12af89901e8947448c25339813fb85",
+        "full_cache_check_seconds": 445.66634368291125,
+        "old_manifests_preserved_after_retirement": 35,
+        "available_bytes_observed": 29759234048,
+        "active_floor_headroom_operator_required_bytes": 29678870938
+      },
+      "spark-6bd6": {
+        "architecture": "arm64",
+        "manifest_sha256": "5a1807bfc022b69aa482e3d8f4a7456a9042219bd6b3d8af05623cc2a5cec60b",
+        "full_cache_check_seconds": 199.13084852299653,
+        "old_manifests_preserved": 48,
+        "available_bytes_observed": 3624370126848,
+        "active_floor_headroom_operator_required_bytes": 222043594957
+      }
+    },
+    "status": "OfflineImageCacheVerifiedNotAdmitted",
+    "full_cache_check_times_are_not_GPU_startup_times": true,
+    "current_identity_helper_UID_boot_pilot_and_authorization_rechecked": true,
+    "original_gap_history_not_retroactively_proven": true
+  },
+  "scope": {
+    "same_approved_isolated_pilot": true,
+    "serial_installation_Pods": {
+      "hostPID": false,
+      "host_root_RO": true,
+      "platform_parent_RW_only": true,
+      "capabilities": [
+        "SYS_CHROOT",
+        "SYS_ADMIN",
+        "NET_ADMIN",
+        "NET_RAW",
+        "CHOWN",
+        "DAC_OVERRIDE",
+        "FOWNER",
+        "FSETID"
+      ],
+      "no_SA_token": true,
+      "deny_all_network": true,
+      "temporary_emptyDir_bytes": 1073741824
+    },
+    "full_cache_read_checks": {
+      "existing_hostPID_helpers": true,
+      "new_installed_product_APIs": true,
+      "new_View_lease_or_GC": false
+    },
+    "maintenance_Pod": {
+      "hostPID": false,
+      "capabilities": [
+        "SYS_CHROOT"
+      ],
+      "host_root_RO": true,
+      "platform_parent_RW_only": true,
+      "no_SA_token": true,
+      "deny_all_network": true
+    },
+    "known_own_temporary_UIDs_conditionally_cleaned": 6,
+    "RBAC_quota_node_driver_service_or_central_DB_changes_by_this_work": 0,
+    "source_keys_journals_GPU_calls_Group_or_Unknown_changes_by_this_work": 0
+  },
+  "space": {
+    "kubelet_nodefs_and_imagefs_eviction_floor": "5%",
+    "extra_headroom_bytes": 536870912,
+    "future_operator_bytes": 134217728,
+    "current_budget_fits_both": true,
+    "capacity_reserved": false,
+    "revalidate_before_actual_effect": true,
+    "unused_candidate_retired": {
+      "prefix": "/var/lib/gpu-platform/runtime-pilot-ac45d4910a757d8c74794abcd12baaca",
+      "original_manifest_sha256": "c2fd62aa501f809f03e92bf3fbe67d523f09d5d9c095223171c7ce5f8c8e2658",
+      "original_public_capsule_retained": ".local/release-image-store-offline-ac45d4910a75/amd64-inputs.tar",
+      "identical_original_manifest_verified_in_backup": true,
+      "regular_files_removed": 6056,
+      "symlinks_unlinked": 42,
+      "allocated_regular_bytes_planned": 334635008,
+      "available_before_bytes": 28819320832,
+      "available_after_bytes": 29156569088,
+      "private_runtime_state_or_keys_present": false,
+      "installer_tmp_empty": true,
+      "process_file_references_observed": 0,
+      "atomic_rename_no_replace": true,
+      "fd_relative_symlink_safe_cleanup": true,
+      "other35_old_installations_current_product_and_cache_DB_preserved": true,
+      "restore_is_new_offline_install_and_pin_verification_not_adoption_of_old_live_authority": true
+    },
+    "download_caches": {
+      "exact_revalidated_candidates_before_retirement": 9,
+      "regular_allocated_bytes_before_retirement": 763506688,
+      "retired_candidate_cache_excluded_from_clean": true,
+      "remaining_candidates": 8,
+      "minimum_official_uv_cleaned": 7,
+      "prior27_cleanup_not_replayed": true,
+      "available_before_bytes": 29156425728,
+      "available_after_bytes": 29759660032,
+      "original_images_wheelhouses_installed_files_keys_journals_and_DB_preserved": true,
+      "recoverable_from_retained_offline_wheelhouses": true
+    }
+  },
+  "tests": {
+    "pytest_collected_this_increment": 0,
+    "pytest_executed_this_increment": 0,
+    "product_and_TEST_code_unchanged": true,
+    "local_maintenance_filesystem_selftests": {
+      "run": 5,
+      "passed": 5,
+      "failures": 0,
+      "errors": 0,
+      "disposable_local_fixtures_only": true,
+      "not_GPU_or_cluster_authority": true
+    },
+    "previous_same_code": {
+      "related_passed": 2731,
+      "installed_separately_passed": 2731,
+      "Go_race_run_pass": 334,
+      "Go_daemonport_run_pass": 137,
+      "full_collected_only": 33295,
+      "full_executed": 0,
+      "not_rerun_or_added_to_current_increment": true
+    }
+  },
+  "preservation": {
+    "SQL001_through066": 66,
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+    "original_handoff_documents": 11,
+    "frozen_local_artifacts": 45,
+    "prior_audit188_and_all_references_SHA_rechecked": true,
+    "retired_candidate_original_public_delivery9_SHA_rechecked": true,
+    "current_public_delivery9_SHA_rechecked": true,
+    "preserved35DB_access": false
+  },
+  "audit": {
+    "path": ".local/regression-evidence/operating-viewless-install-20261031/audit.json",
+    "references": 111,
+    "sha256": "00a134cedc7c05f767d5c6a15050d9bd37c79bd5986dcbcd2e81caf329a98983"
+  },
+  "remaining": {
+    "first_actual_runtime_layout_keys_and_daemon_attempt_unconsumed": true,
+    "original_Go_daemon_FD_store_native_active_full_startup_not_yet_accepted": true,
+    "next": "Use the same installed product and explicit preserved image store in the actual operating-v4/user LWS path, retaining the original creator/process/FD rather than closing another diagnostic probe; recheck current permissions/space and validate native active/full startup within unchanged 30s/60s",
+    "then": "Same actual GPU/LWS/TLS/raw/headACK/current/loss-replay-restart and central atomic usage/release ledger/Credit, supported multinode, same-install P2 and P3/RC/frozen full regression"
+  },
+  "physical_backing_verified": false,
+  "first_release_complete": false
+}

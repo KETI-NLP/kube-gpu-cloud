@@ -1,6 +1,19 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — View 수명 보정 완료·실제 양 노드 cache inventory 수용
+## v0.829 후속 현재 — 설치본 양 노드 cache 연결 완료·실제 원래 runtime 경로가 다음
+
+[실제 설치·공간·복구·미완료](../../design/operating-viewless-install-actual.md) · [검증](../../evidence/operating-viewless-install-actual-2026-10-31.json).
+검증931/6bf를 양 노드에 설치·각45입력/931payload/CLI27·설치 Python/shim inventory와 원래2이미지 전체 재검사를 수용했다. cache DB/root metadata/committed inode·설정은 유지다.
+AMD의 미기동 자기 ac45 후보1개만 원본 capsule/동일 manifest backup을 보존해 retirement하고 필요한 다운로드 cache7곳만 공식 정리했다. 다른35/ARM48 설치·현재제품/원문/DB/Unknown은 보존했다.
+현재 두 노드 active 포함 계획이5%floor/512MiB/operator128MiB와 함께 들어간다. 공간 예약은 아니며 새 효과 전 재검사한다. 자기 임시6UID 정리·audit111/직전188·보존 경계 유지다.
+제품/TEST 수정·이번pytest0·local파일동작 fixture5통과다. 직전 같은 코드2,731/별도2,731·Go334/137·전체33,295수집만은 이력이다.
+
+**다음 개발·시험 P1-O3/R2:** 새6bf 첫 layout/키/daemon 시도를 진단용 기동·종료에 쓰지 않는다. 새 prefix/보존 image_store를 같은 실제 operating-v4·사용자 LWS 경로에 연결하고 원래 creator/Go daemon/FD를 유지해 native active/전체 startup을 검증한다.
+실제 member/Group·현재 제한 권한·source/pin·공간을 재검사하고30초/60초를 유지한다. 닫은 probe 채택·가짜 Group·완료 설치/캐시/정리 반복·Unknown 강제 해제0이다.
+이후 같은 실제GPU/LWS/TLS/raw/headACK/current·유실/재전송/재시작·기존 usage/release·원장·Credit 원자정산·지원 다중노드 → 동일P2 설치/공식 사용자 여정 → P3/RC·최종 고정 전수다.
+첫 배포판·실제 native authority/GPU/정산은 미완료다. SQL66/lock/원본11/동결45·보존35DB와 기존 Gap을 유지한다.
+
+## v0.829 후속 이력 — View 수명 보정 완료·실제 양 노드 cache inventory 수용
 
 [현재 계약·실패·미완료](../../design/operating-viewless-cache.md) · [검증](../../evidence/operating-viewless-cache-2026-10-31.json).
 P1-O3/R2의 완료 cache 검사에서 임시 View/lease를 없애고 공식 committed 조회와 두 Bolt ReadOnly를 사용한다. 원래 inode/OCI/full rootfs/current·기존 seed ACK 불명확성은 유지다.

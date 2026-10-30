@@ -1,4 +1,20 @@
-# v0.829 후속 현재 — 캐시 재검사 읽기 전용 보정·실제 두 노드 inventory 통과
+# v0.829 후속 현재 — 새931 양 노드 설치·실제 캐시 연결 수용·AMD 실행 공간 확보
+
+[실제 설치·복구·수용 경계·다음](operating-viewless-install-actual.md) · [검증](../evidence/operating-viewless-install-actual-2026-10-31.json).
+deab525c의 검증 공급물931/6bf를 workstation1/Spark에 설치·각45입력/931payload/CLI27·원래 manifest/pin을 확인했다. 재빌드·제품/TEST 수정0이다.
+설치된 Python과 같은 manifest shim의 inventory/v2 및 원래 OCI/실제 rootfs 전체를 각2이미지 재검사했다. cache 두 DB SHA/root 주요 metadata·원래 committed inode/archive pin·설정 bytes는 유지다.
+재검사445.666초/199.131초는 cache 비용이며 GPU startup 시간이 아니다. 상태는 OfflineImageCacheVerifiedNotAdmitted·실제 native authority/GPU/LWS/정산은 미수용이다.
+AMD는 재생성 cache9곳763.5MB만으로 부족해, 키/state/원래 runtime 시도가 없던 자기 ac45 후보1개만 원래 pin·manifest/파일/참조를 재확인해 retirement했다. 동일 원본 capsule/manifest는 backup 보존·다른35 설치/현재6bf/930 cache는 유지다.
+SYS_CHROOT1cap 파일 전용 Pod에서 후보를 NOREPLACE rename/fd-relative 정리하고, 나머지8cache 중 필요한7곳만 공식 uv로 정리했다. 원본 이미지/wheelhouse·키/journal·DB·Unknown은 미삭제·기존27 정리 재실행0이다.
+최종AMD available29,759,234,048B 대 active+5%floor+512MiB+operator128MiB 계획29,678,870,938B로 들어간다. Spark도 들어감·예약/미래 보장은 아니며 effect 직전 재검사한다.
+자기 임시6UID 조건부 정리·기존 node/helper/boot/pilot·SQL66/lock/원본11/동결45·보존35DB 경계 유지·audit111/직전188이다.
+이번 pytest 수집/실행0·파일 유지보수 local fixture5통과다. 직전 같은 코드의 관련/별도 설치 각각2,731·Go334/137·전체33,295수집만은 이력이며 가산/재실행하지 않는다.
+
+**다음 필수 P1-O3/R2:** 새6bf 첫 runtime layout/키/daemon 시도는 아직 소비하지 않았다. 진단용으로 기동·종료한 뒤 재채택하지 말고, 같은 실제 operating-v4/사용자 LWS 경로의 원래 creator/Go daemon/FD를 유지해 native active/전체 startup을 검증한다.
+현재 제한 권한·실제 member/Group·source/pin·공간을 다시 확인·30초/60초 유지다. 완료 설치/캐시 검증·공간 정리 반복이나 큰 base 중복 작성·가짜 Group·Unknown SQL 해제는 하지 않는다.
+그 뒤 같은 실제GPU/LWS/TLS/raw/headACK/current·유실/재전송/재시작·기존 원자정산·지원 다중노드 → 동일P2/P3/RC·최종 고정 전수다. 첫 배포판 미완료·physical_backing_verified=false다.
+
+# v0.829 후속 이력 — 캐시 재검사 읽기 전용 보정·실제 두 노드 inventory 통과
 
 [계약·실패·수용 경계·다음](operating-viewless-cache.md) · [검증](../evidence/operating-viewless-cache-2026-10-31.json).
 완료 cache check/recover를 공식 committed Stat/GetInfo·두 Bolt ReadOnly로 전환했다. 임시 View/lease·fs-verity 생성자 쓰기를 없앴고, 기존 seed의 불명확 ACK/비기한 lease는 보존한다.

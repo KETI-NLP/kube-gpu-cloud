@@ -1,6 +1,20 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — View 보존한 ReadOnly 검사·새 공급물 보관
+## v0.829 후속 현재 — 양 노드6bf 보존·자기 ac45 후보만 retirement·실행 공간 확보
+
+[현재 설치·복구 계약·실제 경계](../../design/operating-viewless-install-actual.md) · [검증](../../evidence/operating-viewless-install-actual-2026-10-31.json).
+양 노드 `/var/lib/gpu-platform/runtime-pilot-6bf3564ec55daf7713cfc13298860d2d`의45입력/931payload/CLI27을 설치·재검증했다. 설치 Python/shim의2이미지 full cache 검사는 통과·설정/원래 committed inode/archive pin·두 cache DB/root metadata 보존이다.
+AMD manifest SHA8fd15f94d21e4e0a107bb5134fc66339be12af89901e8947448c25339813fb85·ARM5a1807bfc022b69aa482e3d8f4a7456a9042219bd6b3d8af05623cc2a5cec60b다.
+첫 runtime layout/키/daemon 시도는 아직 소비하지 않았다. 진단용으로 기동했다 닫고 그 probe를 실제 Group에 채택하지 않는다. 다음 실제 경로에서 같은 원래 프로세스/FD를 유지해야 한다.
+대체된 자기 미기동 ac45 후보1개만 원래 pin/manifest·상태/키 없음·empty tmp·파일/참조를 다시 확인하고 NOREPLACE rename/fd-relative 정리했다. 다른35개 기존 설치·ARM48·현재6bf·930/cbf cache·bd4/18c·중앙/pilot/DB/Unknown은 보존했다.
+ac45 원본 capsule은 `.local/release-image-store-offline-ac45d4910a75/amd64-inputs.tar`에 보존·내부 manifest SHA는 원래 설치c2fd62aa501f809f03e92bf3fbe67d523f09d5d9c095223171c7ce5f8c8e2658와 같다. 복구는 offline 새 설치/pin 검증이며 옛 live 권위 재채택이 아니다.
+검증된 다운로드 cache8곳 중 필요한7곳만 공식 uv로 비웠다. 원본 image/wheelhouse/설치 파일·키/journal·DB는 미삭제·과거27 재실행0이다. cache는 보존 wheelhouse에서 재생성 가능하다.
+최종AMD available29,759,234,048B 대 active/floor/headroom 계획29,678,870,938B·Spark도 현재 들어간다. 5%floor·512MiB·operator128MiB·30초/60초 유지·예약/미래 보장0·새 효과 전 재검사한다.
+설치/파일정리 자기 Pod3·정책3은 원래6UID로 정리·부재 확인했다. driver/노드/서비스·RBAC/quota·source/키·중앙 DB/Unknown/GPU 변경0이며 종료를 물리 반환으로 보지 않는다.
+제품/TEST 수정·이번pytest0·local파일 fixture5통과·직전 같은 코드2,731/별도2,731·Go334/137·전체33,295수집만은 이력이다.
+audit111 SHA00a134cedc7c05f767d5c6a15050d9bd37c79bd5986dcbcd2e81caf329a98983·직전188·SQL66/lock/원본11/동결45·보존35DB 유지다. 다음은 첫 실제 operating-v4/LWS·원래 Go FD/native active/전체 startup → 실제GPU/raw/기존정산·다중노드 → 동일P2/P3/RC·최종 전수다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — View 보존한 ReadOnly 검사·새 공급물 보관
 
 [현재 복구 계약·실제 경계](../../design/operating-viewless-cache.md) · [검증](../../evidence/operating-viewless-cache-2026-10-31.json).
 새931/6bf 공개9artifact/manifest는 `.local/release-image-store-offline-6bf3564ec55d/`에 있다. 제품 SHA는6bf3564ec55daf7713cfc13298860d2de80d4666a5d72e66bfd59978400f3a53·새 host prefix 설치는 아직0이다.

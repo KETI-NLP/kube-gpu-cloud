@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 검사 자체가 남기던 View 쓰기 제거·보존과 권위 분리
+## v0.829 후속 현재 — 검증 공급물 실제 설치·캐시 연결·필요 최소 공간 정리 완료
+
+[현재 실제 수용·복구·다음](operating-viewless-install-actual.md) · [검증](../evidence/operating-viewless-install-actual-2026-10-31.json).
+같은931/6bf 공급물을 재사용해 양 노드 설치45/931/CLI27·설치 Python/shim의 원래2이미지 full cache 검사를 수용했다. 제품/TEST 수정·재빌드·이번pytest0이다.
+프로그램 보존과 모든 임시 후보의 영구 보존은 구분했다. runtime/키/상태가 없는 자기 ac45 후보1개만 동일 원본 capsule/manifest를 남겨 retirement하고, 검증된 다운로드 cache8곳 중 필요한7곳만 공식 uv로 정리했다.
+다른35/ARM48 설치·현재6bf·원본930 cache·이미지/wheelhouse·키/journal/DB/Unknown은 보존했다. SYS_CHROOT1cap 파일 정리·NOREPLACE/fd-relative·local fixture5통과·원래6UID 정리다.
+두 노드 현재 active+5%floor+headroom 계획은 들어간다. 공간 예약이나 native/GPU 권위는 아니며 새 효과 전 검사한다. audit111/직전188·SQL66/lock/원본11/동결45·보존35DB 유지다.
+다음은 새6bf의 첫 실제 operating-v4/LWS 실행에서 원래 creator/Go daemon/FD를 유지한 native active/전체 startup 검증이다. 진단용 기동·종료로 첫 lifetime을 쓰거나 완료 설치/준비를 반복하지 않는다.
+그 뒤 같은 실제GPU/LWS/raw/headACK/current·기존정산/지원 다중노드 → 동일P2/P3/RC·최종 고정 전수다. 현재 권한/CAS/Owned·30초/60초·Gap/Unknown 보존·첫 배포판 미완료를 유지한다.
+
+## v0.829 후속 이력 — 검사 자체가 남기던 View 쓰기 제거·보존과 권위 분리
 
 [현재 구현·실제/로컬 경계·다음](operating-viewless-cache.md) · [검증](../evidence/operating-viewless-cache-2026-10-31.json).
 캐시 확인을 위해 만들던 임시 View/lease와 fs-verity probe 쓰기를 제거했다. 별도 cleanup/GC 상태기계나 새 권한 대신 공식 committed ReadOnly 조회를 쓴다.

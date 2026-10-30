@@ -1,6 +1,20 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-31 현재 — viewless cache 로컬 회귀·실제 2노드 ReadOnly 검사
+## 2026-10-31 현재 — 설치본 원래 캐시 실제 수용·파일 정리/보존 최종 검증
+
+[실제 시험·복구·미완료](../../design/operating-viewless-install-actual.md) · [검증](../../evidence/operating-viewless-install-actual-2026-10-31.json).
+양 노드 새931/6bf·각45입력/931payload/CLI27·설치된 Python/manifest shim inventory/v2와 원래2이미지 OCI/rootfs 전체 재검사를 수용했다.
+full cache 검사 AMD445.666초/ARM199.131초는 GPU startup 시간이 아니다. 같은 committed inode/두 DB SHA/root metadata·설정 bytes·archive pin 보존이다.
+새 source/TEST 수정·재빌드·**이번 pytest 수집/실행0**이다. 직전 동일 코드 관련/별도 설치 각2,731통과·Go334/137·전체33,295 collect-only는 이력·재실행/합산0이다.
+local/tmp 파일 fixture5개에서 NOREPLACE 원래 inode·기존 대상 비덮어쓰기·하위/상위 symlink 안전·형제 보존을 실제 시험해5통과했다. GPU/클러스터 권위나 전체 회귀가 아니다.
+동일 원본 capsule/manifest가 backup에 있는 자기 미기동 ac45 후보만 retired·원래 pin/45입력/931payload·empty tmp·키/상태 부재·참조를 effect 전에 검사했다. SYS_CHROOT1cap·NOREPLACE rename/fd-relative 정리다.
+그 뒤 필요한8cache 중7곳만 pinned 공식 uv --offline cache clean·원래 입력/설치 파일 분리와 전체 계획을 재검사했다. 기존27 정리는 재실행하지 않았다.
+자기 임시6UID 조건부 정리·다른35/ARM48·현재제품/원문/cache/DB 보존·현재 두 노드5%floor/headroom/active 계획 수용·예약0이다.
+최종45/931·원래cache DB/root metadata·archive/rootfs pin·현재 공간/boot/pilot 재검증·audit111/직전188·SQL66/lock/원본11/동결45·보존35DB 유지다.
+다음 시험은 아직 소비하지 않은 첫 runtime layout/키/daemon을 실제 operating-v4/LWS 원래 creator/Go daemon/FD에 연결한 native active/전체 startup·30초/60초 검증이다.
+이후 같은 실제GPU/LWS/raw/headACK/current·유실/재전송/재시작/기존정산·다중노드 → 동일P2/P3/RC·최종 고정 전수다. native authority/물리 반환/첫 배포판은 아직 미수용이다.
+
+## 2026-10-31 이력 — viewless cache 로컬 회귀·실제 2노드 ReadOnly 검사
 
 [시험·실패·미완료](../../design/operating-viewless-cache.md) · [검증](../../evidence/operating-viewless-cache-2026-10-31.json).
 관련75전체파일 **2,731수집/2,731실행/2,731통과**, 별도 새931/6bf 오프라인 설치 환경도2,731통과다. 각4개 disjoint 전체파일 묶음·제외/합산0이다.
