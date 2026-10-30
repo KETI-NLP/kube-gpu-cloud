@@ -1,6 +1,12 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-## v0.829 후속 현재 — 실제 Spark915 설치·Root CPU 4통과
+## v0.829 후속 현재 — 실제 GPU 수용의 backend 선행 조건 정정
+
+[현재 두 노드·코드 의존성](docs/design/first-release-backend-applicability-915.md) · [검증](docs/evidence/first-release-backend-applicability-915-2026-10-30.json). 실제915 설치/Root CPU4통과는 완료했지만, 다음 GPU 발행보다 현재 driver/device용 적격 반환 backend의 계약·구현·실제 검증이 먼저다. 새 공개 읽기로 기존 Spark580/WS1-610 library SHA 불변을 확인했고 현 release의 NVML ALL3/architecture 적용 공백도 유지된다. 새 backend 구현/수용은 아직0이다.
+
+이후 같은915 Root/native IO·복구·같은 실행 P1 source/ACK/current·비영GPU/LWS/지원 다중노드 중앙 정산→동일P2/P3/RC·최종 고정 전수다. 완료 설치/CPU 보관을 반복하지 않는다. 이번 제품/script/TEST 변경0·pytest/전체 회귀/GPU/DB0이며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 Spark915 설치·Root CPU 4통과
 
 [실제 설치·실패 원인·수용 경계](docs/design/settled-recovery-arm-root-cpu.md) · [검증](docs/evidence/settled-recovery-arm-root-cpu-2026-10-30.json). 사용자 승인 뒤 같은 helper/boot의 공개 읽기를 완료했다. helper의 Python 부재와 자기 emptyDir0777 거절을 보정하되 제품 조건은 유지했다. 기존43 manifest를 보존하고 최신915/8863을 새 prefix에 실제 offline 설치·CLI27/전체 bytes 검증했다. 설치된 코드의 실제 ARM/UID0 CPU 시험 **4수집/4실행/4통과**, 실패/오류/skip0이다. 32경쟁·자기 부모 SIGKILL·새 읽기 CLI·실제 capability 하향을 확인했으며 임시 Pod/정책은 UID 조건부 정리했다.
 

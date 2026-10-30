@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 실제 Spark915 설치·Root CPU 4통과
+## v0.829 후속 현재 — 실제 GPU 수용의 backend 선행 조건 정정
+
+[현재 두 노드·코드 의존성](../../design/first-release-backend-applicability-915.md) · [검증](../../evidence/first-release-backend-applicability-915-2026-10-30.json). 실제915 설치/Root CPU4통과 뒤 현재 공개 library SHA/공식 지원 문서/코드를 대조했다. 현재 release의 Spark ALL3/WS1 architecture 적용 공백은 그대로이며, 다음 GPU 발행보다 현재 두 GPU용 적격 반환 backend 확정·구현·실제 검증이 먼저다. 더 높은 kubeconfig/동일 승인·설치 반복은 해결책이 아니다. 새 backend 구현/수용은0이다.
+
+이후 같은915 실제 Root/native IO·복구·같은 실행 P1-O2 source/Raw/headACK/current·비영GPU/LWS/지원 다중노드 중앙 정산→동일P2/P3/RC·최종 고정 전수다. 이번 제품/script/TEST/회계 변경0·pytest/전체 회귀/GPU/DB0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 Spark915 설치·Root CPU 4통과
 
 [실제 설치·실패 원인·수용 경계](../../design/settled-recovery-arm-root-cpu.md) · [검증](../../evidence/settled-recovery-arm-root-cpu-2026-10-30.json). 사용자 승인 뒤 같은 helper/boot의 공개 읽기와 최신915/8863의 새 경로 offline 설치를 완료했다. helper Python 부재와 자기 emptyDir0777 거절만 보정하고 제품 조건은 유지했다. 기존43 manifest·전체915 bytes/CLI27을 검증하고 실제 ARM/UID0 CPU 시험 **4수집/4실행/4통과**, 실패/오류/skip0이다. 임시 Pod/정책은 UID 조건부 정리했다.
 

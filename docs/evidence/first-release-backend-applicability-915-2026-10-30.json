@@ -1,0 +1,82 @@
+{
+  "schema": "gpu-platform.first-release-backend-applicability.v1",
+  "date": "2026-10-30",
+  "base_commit_short": "b76c2134",
+  "development": "v0.829-followup",
+  "database_schema": 64,
+  "product_files": 915,
+  "product_sha256": "8863a200aedca8a7afa67022b4a1bb68ac004d96741045ef4b1575c9e138ecf8",
+  "product_script_TEST_changes": 0,
+  "fresh_actual_public_reads": {
+    "pre_post_node_boot_helper_metadata_equal": true,
+    "spark": {
+      "node_uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+      "boot": "1c87abbf-9d3a-4f78-b1d1-1a8e79b0b525",
+      "helper_uid": "5a209c69-1b17-49fe-bf2c-6e3d564e8750",
+      "helper_restart_count": 3,
+      "module_version": "580.178.04",
+      "library_bytes": 2205200,
+      "library_sha256": "7370807084c21b4a71a8a3b8a4877547975800c1ef1a933b31b3e0ed9e01c53b"
+    },
+    "workstation1": {
+      "node_uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+      "boot": "b75565e4-29cf-4559-a17b-90371d0f177d",
+      "helper_uid": "96d9acc1-4813-4108-8875-46c7c01d40a1",
+      "helper_restart_count": 1,
+      "module_version": "610.43.02",
+      "library_bytes": 2654168,
+      "library_sha256": "2dc828b3f5027f98e05c7607c1d8129d11bd28de4c2091c5cd7e32dbc21ec172"
+    },
+    "NVML_loaded": false,
+    "GPU_API_calls": 0,
+    "Secret_keys_source_Raw_DB_read": false,
+    "cluster_host_mutations": 0
+  },
+  "code_dependency_review": {
+    "source_files_checked": 5,
+    "closed_AST_contract_checks": 10,
+    "physical_profile": "gpu-platform-original-nvml-all-processes/v1",
+    "candidate_architecture_ids": [9, 10],
+    "inventory_mode": 3,
+    "RM_diagnostic_is_not_physical_declaration": true,
+    "release_execution_uses_physical_declaration": true,
+    "fresh_fact_requires_same_driver_quiescent_and_preclose_witness": true,
+    "actual_frame_probes_before_bootstrap_journal": true,
+    "observation_v2_is_not_release_execution": true,
+    "new_backend_implemented_or_accepted": false
+  },
+  "historical_evidence_boundary": {
+    "same_R580_library_input_rejection_from_committed_history": true,
+    "old_deleted_tmp_disassembly_Raw_reaudited_or_recovered": false,
+    "new_dynamic_ALL_execution": false,
+    "new_hardware_architecture_API_execution": false,
+    "prior_Turing6_applicability_decision_retained": true,
+    "all_possible_580_alternatives_proven_impossible": false
+  },
+  "official_web_review": {
+    "retrieved_date": "2026-10-30",
+    "Spark_OS": "7.6.0",
+    "Spark_driver": "580.178.04",
+    "release_notes_url": "https://docs.nvidia.com/dgx/dgx-spark/release-notes.html",
+    "process_detail_url": "https://docs.nvidia.com/deploy/nvml-api/latest/api/group__nvmlDeviceQueries.html#nvmlDeviceGetRunningProcessDetailList",
+    "documented_architecture_scope": "Hopper or newer fully supported devices",
+    "version_table_is_not_backend_qualification": true
+  },
+  "new_pytest_collected": 0,
+  "new_pytest_executed": 0,
+  "new_pytest_passed": 0,
+  "new_whole_project_collection_or_execution": 0,
+  "prior_passes_added": 0,
+  "new_GPU_source_or_claim_issued": false,
+  "new_PG_or_preserved35DB_access": false,
+  "SQL64_uv_lock_original11_frozen45_changes": 0,
+  "Unknown_Credit_slot_changes": 0,
+  "audit": {
+    "path": "/home/san/backup/gpu_platform/platform/.local/regression-evidence/physical-backend-boundary.eqRM3LZD/audit-result.json",
+    "sha256": "bedbffa38642bcb465c16ddd6a9041f99a7355217d5664c15b0508c18632c374",
+    "input_source_files": 4493
+  },
+  "next": "Qualify and implement a current-driver physical backend with target allocation/end/fence, sharing/delegation, host FD/VMA and deferred/GSP completion before fresh native GPU issuance; then same915 Root/native IO/recovery, same-execution P1 source/headACK/current and nonzero GPU/LWS/multinode central settlement, same-install P2/P3/RC/final fixed regression.",
+  "actual_P1_P2_P3_RC_accepted": false,
+  "first_release_complete": false
+}

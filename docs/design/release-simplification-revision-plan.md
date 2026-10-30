@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 실제 Spark915 설치·Root CPU 4통과
+## v0.829 후속 현재 — 실제 GPU 수용의 backend 선행 조건 정정
+
+[판단·수행·정정](first-release-backend-applicability-915.md) · [검증](../evidence/first-release-backend-applicability-915-2026-10-30.json). 직전 실제915 설치/Root CPU4통과를 다음 실제 GPU 실행의 준비 완료로 취급하지 않는다. 새 현재 공개 SHA·공식 문서·현 코드 대조에서 기존 backend의 Spark ALL3/WS1 architecture 적용 공백이 그대로임을 확인했다. 새 GPU 발행보다 현재 두 GPU에 대한 적격 반환 backend 계약·구현·실제 검증이 먼저다. 새 backend는 아직0이며 임의 연구 양성/승인/단순 컴포넌트 통과로 대체하지 않는다.
+
+이 정정은 목표 축소나 새 전역 queue/heap/장비 조건 추가가 아니다. 기존 중앙/원래 source/current·allocation/end/fence/FD-VMA·공유/지연/GSP 경계를 유지하며 같은915 실제 P1→동일P2/P3/RC·최종 고정 전수로 간다. 완료 설치·CPU 보관/ALL 재시도·OS/reset·선택 기능은 반복하지 않는다. 이번은 진단/문서 증분·제품/script/TEST 변경0·새 pytest/전수/GPU/DB0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 Spark915 설치·Root CPU 4통과
 
 [실제 설치·실패 원인·수용 경계](settled-recovery-arm-root-cpu.md) · [검증](../evidence/settled-recovery-arm-root-cpu-2026-10-30.json). 같은 승인 범위를 재질문하지 않고 기존 helper의 공개 읽기, 격리 Pod의 새915/8863 offline 설치, 설치된 코드의 실제 ARM/UID0 CPU 시험 **4수집/4실행/4통과**를 완료했다. helper Python 부재/자기 emptyDir0777 거절만 보정하고 제품 guard·회계는 유지했다. 기존43 manifest/전체915 bytes 불변·임시 Pod/정책 UID 조건부 정리·GPU/source/키/DB 변경0이다.
 

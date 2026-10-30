@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 실제 Spark915 설치·Root CPU 4통과
+## v0.829 후속 현재 — 실제 GPU 수용의 backend 선행 조건 정정
+
+[현재 코드·새 공개 읽기·근거 구분](../../design/first-release-backend-applicability-915.md) · [검증](../../evidence/first-release-backend-applicability-915-2026-10-30.json). 입력4493 SHA·현 source5파일/AST·계약10대조·실제 두 노드/helper 전후 metadata/지정 공개 NVML SHA·module version을 확인했다. **10대조는 pytest10건이 아니다.** 새 pytest 수집/실행/통과0·전체 회귀0·NVML 로드/ALL/architecture API 재호출0·지속 변경/DB/35DB 접근0이다. 옛 삭제 `/tmp` Raw/disassembly를 복구/재감사했다고 표시하지 않는다.
+
+직전 설치/Root CPU4통과는 보존·이번 가산0이다. 현재 code의 실제 release backend와 두 GPU의 적용 공백이 선행하므로, 새 GPU 발행 전에 적격 backend 계약·구현·실패/경쟁/재시작/실제 검증을 수용한다. 이후 같은915 Root/native IO·복구→같은 실행 P1 비영GPU/LWS/지원 다중노드 중앙 정산→동일P2/P3/RC·최종 고정 전수다. CPU/진단을 실제 물리 권위로 올리지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 Spark915 설치·Root CPU 4통과
 
 [실제 설치·실패 원인·수용 경계](../../design/settled-recovery-arm-root-cpu.md) · [검증](../../evidence/settled-recovery-arm-root-cpu-2026-10-30.json). 기존 승인 범위의 실제 ARM915 offline 설치·CLI27/전체 payload 대조·Root CPU unittest **4수집/4실행/4통과**·실패/오류/skip0·1.779초다. pytest 수집/실행0·전체 회귀0·과거 통과 합산0이며 32경쟁/읽기 채널4거절은 별도 case로 가산하지 않는다. 제품/src bridge0·실제 UID0/capability 하향·원래 pidfd/자기 부모 SIGKILL/새 CLI와 TEST CPU metadata를 구분한다.
 

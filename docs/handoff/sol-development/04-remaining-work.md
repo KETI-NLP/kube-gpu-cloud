@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 실제 Spark915 설치·Root CPU 4통과
+## v0.829 후속 현재 — 실제 GPU 수용의 backend 선행 조건 정정
+
+[현재 두 노드·코드 의존성](../../design/first-release-backend-applicability-915.md) · [검증](../../evidence/first-release-backend-applicability-915-2026-10-30.json). **P1-O3/R2 착수점은 현재 driver/device용 적격 반환 backend 확정·구현**이다. 현 실제 release는 NVML ALL3/정확 architecture9·10만 받는다. Spark는 같은580 library 입력 거절 이력과 동일 SHA이고 TITAN은 기존 Turing6 적용 범위 밖이다. 새 공개 읽기/공식 문서/현 코드 대조를 완료했으나 새 backend 구현·실제 GPU 수용은0이다. Root CPU/설치 완료를 그 선행 조건의 해결로 해석하지 않는다.
+
+해당 실행의 allocation/end/fence·context-less/공유/복제/import/위임·preexisting/pool·FD/VMA·지연/GSP·실패/포화/PID 재사용을 닫는 공급자 경로나 동등한 생산자가 필요하다. RM USER/counter/Free0·close/ACK·부분 목록/합성 양성으로 승격하거나 다른 GPU/H200을 새 필수 장비로 정하지 않는다. 이후 같은915 Root/native IO·복구→같은 실행 P1-O2 source/Raw/headACK/current·비영GPU/LWS/지원 다중노드 중앙 정산→동일P2/P3/RC·최종 고정 전수다. 이번 제품/TEST/회계 변경0·pytest/전체 회귀0이며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 Spark915 설치·Root CPU 4통과
 
 [실제 설치·실패 원인·수용 경계](../../design/settled-recovery-arm-root-cpu.md) · [검증](../../evidence/settled-recovery-arm-root-cpu-2026-10-30.json). 기존 읽기 승인 대기는 사용자 응답으로 해소됐다. 같은 helper 공개 읽기·격리 새915/8863 offline 설치·CLI27/전체 bytes 대조·실제 ARM/UID0 CPU 시험 **4수집/4실행/4통과**·임시 Pod/정책 UID 조건부 정리를 완료했다. helper Python 부재/자기 emptyDir0777 오류는 운영 driver 준비 문제이며 제품 guard를 낮추지 않았다. 옛43 manifest를 보존했다.
 
