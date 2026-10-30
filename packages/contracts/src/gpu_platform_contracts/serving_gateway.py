@@ -99,8 +99,24 @@ class ServingControlGatewayBinding(ServingGatewayBinding):
     control_plane: ServingControlPlane
 
 
+class IdentityTLSPeer(ControlTLSPeer):
+    # HTTPS identity providers commonly listen on privileged destination port443.
+    port: int = Field(strict=True, ge=1, le=65535)
+
+
+class ServingControlPlaneV2(ServingControlPlane):
+    contract: Literal["user-serving-control-plane-v2"]  # type: ignore[assignment]
+    identity: IdentityTLSPeer
+
+
+class ServingControlGatewayBindingV2(ServingControlGatewayBinding):
+    contract: Literal["user-serving-control-gateway-binding-v2"]  # type: ignore[assignment]
+    control_plane: ServingControlPlaneV2
+
+
 GatewayBinding = Annotated[
-    ServingGatewayBinding | ServingControlGatewayBinding, Field(discriminator="contract")
+    ServingGatewayBinding | ServingControlGatewayBinding | ServingControlGatewayBindingV2,
+    Field(discriminator="contract"),
 ]
 
 

@@ -10,6 +10,7 @@ import stat
 import threading
 import time
 from dataclasses import dataclass
+from ipaddress import ip_address
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -82,6 +83,7 @@ class OidcConfig:
     max_lifetime_seconds: int = 3600
     ca_file: str | None = None
     ca_sha256: str | None = None
+    connect_address: str | None = None
 
     def __post_init__(self):
         https_url(self.issuer)
@@ -97,6 +99,18 @@ class OidcConfig:
             if ca_sha256 is None:
                 raise ValueError("OIDC CA file and SHA-256 must be configured together")
             _pinned_ca_context(self.ca_file, ca_sha256)
+        if self.connect_address is not None:
+            if not isinstance(self.connect_address, str) or self.ca_file is None:
+                raise ValueError("fixed OIDC address requires a pinned CA")
+            address = ip_address(self.connect_address)
+            if (
+                str(address) != self.connect_address
+                or address.is_unspecified
+                or address.is_multicast
+                or address.is_loopback
+                or address.is_link_local
+            ):
+                raise ValueError("explicit unicast OIDC connect address required")
 
 
 def unavailable():
@@ -127,6 +141,13 @@ class OidcVerifier:
                 verify = _pinned_ca_context(self.config.ca_file, ca_sha256)
             else:
                 verify = True
+            url = httpx.URL(self.config.jwks_url)
+            headers = {}
+            extensions = {}
+            if self.config.connect_address is not None:
+                headers["Host"] = url.netloc.decode("ascii")
+                extensions["sni_hostname"] = url.host
+                url = url.copy_with(host=self.config.connect_address)
             with (
                 httpx.Client(
                     timeout=3,
@@ -135,7 +156,7 @@ class OidcVerifier:
                     transport=self.transport,
                     verify=verify,
                 ) as client,
-                client.stream("GET", self.config.jwks_url) as response,
+                client.stream("GET", url, headers=headers, extensions=extensions) as response,
             ):
                 response.raise_for_status()
                 body = bytearray()

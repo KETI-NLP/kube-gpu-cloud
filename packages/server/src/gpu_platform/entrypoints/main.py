@@ -20,6 +20,7 @@ from gpu_platform.adapters.object_provider import (
 )
 from gpu_platform.adapters.observation_archive_store import LocalObservationArchive
 from gpu_platform.adapters.oidc import OidcConfig, OidcVerifier
+from gpu_platform.adapters.pilot_serving_gateway import PilotServingGateway
 from gpu_platform.adapters.pod_logs import PodLogs
 from gpu_platform.adapters.postgres.allocation_authority import (
     PostgresAllocationSnapshotProvider,
@@ -148,13 +149,31 @@ def build(config, enable_access_issuer=True):
         else None
     )
     control = None
+    pilot_control = None
     try:
+        if "serving_control_gateway" in config:
+            if config["profile"] != "pilot" or any(
+                k in config for k in ("serving_control_tls", "gateway_tls")
+            ):
+                raise ValueError("pilot control gateway requires its existing pilot listener/DB")
+            pilot_control = PilotServingGateway.load(
+                config["serving_control_gateway"],
+                user_catalog,
+                database_url=config["database_url"],
+                database_ca_file=config["database_ca_file"],
+                oidc=config["oidc"],
+                api_tls=config["api_tls"],
+            )
         if config.get("serving_control_tls"):
             if config.get("gateway_tls") or config.get("database_url"):
                 raise ValueError("control TLS derives its own database URL and API listener")
             control = ServingControlTLS.load(config["serving_control_tls"], user_catalog)
         db = Database(
-            control.database_url if control else config["database_url"],
+            control.database_url
+            if control
+            else pilot_control.database_url
+            if pilot_control
+            else config["database_url"],
             archive_store=archive,
             identity_verifier=verifier,
         )
@@ -164,7 +183,10 @@ def build(config, enable_access_issuer=True):
         raise
     if user_catalog:
         user_catalog.uow = db.uow
-        user_catalog.control_binding = control.binding.model_dump(mode="json") if control else None
+        selected_control = control or pilot_control
+        user_catalog.control_binding = (
+            selected_control.binding.model_dump(mode="json") if selected_control else None
+        )
     usage_candidates, release_candidates = serving_authority_adapters(db.uow, authority)
     app = create_app(
         Service(db.uow),
@@ -197,6 +219,27 @@ def build(config, enable_access_issuer=True):
 def _user_serving_worker_context(config):
     if not config.get("user_serving_catalog"):
         raise ValueError("user_serving_catalog configuration required")
+    if "serving_control_gateway" in config:
+        if config.get("profile") != "pilot" or any(
+            k in config for k in ("serving_control_tls", "gateway_tls")
+        ):
+            raise ValueError("pilot control gateway requires the selected pilot worker role")
+        catalog = UserServingCatalog.load(config["user_serving_catalog"])
+        try:
+            gateway = PilotServingGateway.load(
+                config["serving_control_gateway"],
+                catalog,
+                database_url=config["database_url"],
+                database_ca_file=config["database_ca_file"],
+                oidc=config["oidc"],
+            )
+            db = Database(gateway.database_url, max_size=4)
+        except Exception:
+            catalog.close()
+            raise
+        catalog.uow = db.uow
+        catalog.control_binding = gateway.binding.model_dump(mode="json")
+        return db, catalog
     if "serving_control_tls" in config:
         if config.get("gateway_tls") or config.get("database_url"):
             raise ValueError("control TLS derives its own database URL")

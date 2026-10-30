@@ -92,7 +92,10 @@ class UserServingCatalog:
                 "UserServingCatalogUnavailable", 503, "고정 cluster transport가 없습니다."
             )
         gateway = profile.get("gateway")
-        if gateway and gateway["contract"] == "user-serving-control-gateway-binding-v1":
+        if gateway and gateway["contract"] in {
+            "user-serving-control-gateway-binding-v1",
+            "user-serving-control-gateway-binding-v2",
+        }:
             if gateway != self.control_binding:
                 raise Problem(
                     "UserServingPlacementCatalogChanged",
@@ -158,7 +161,10 @@ class UserServingCatalog:
         from gpu_platform.adapters.user_lws_runtime import digest
 
         gateway = group["binding"].get("user_gateway")
-        if gateway and gateway["contract"] == "user-serving-control-gateway-binding-v1":
+        if gateway and gateway["contract"] in {
+            "user-serving-control-gateway-binding-v1",
+            "user-serving-control-gateway-binding-v2",
+        }:
             if self.control_binding != gateway:
                 raise ValueError("engine gateway differs from locally approved control binding")
         record = None

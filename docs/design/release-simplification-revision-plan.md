@@ -1,6 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 사용자 프로그램 TLS·원문을 보존한 새 초안
+## v0.829 후속 현재 — 실제 pilot 인증에 필요한 gateway 연결 보정
+
+[구현·실제 범위](operating-pilot-gateway-tls.md) · [검증](../evidence/operating-pilot-gateway-tls-2026-10-30.json).
+로컬 전용 설정과 pilot 분리 역할/TLS의 단절, CPU 정책의 필수 OIDC egress 누락을 보정했다.
+DB/회계 재사용·worker API 개인키0·v2 고정 identity peer/Host/SNI/CA·완전정책 검사이며 v1을 느슨하게 확장하지 않았다.
+관련327통과/신규76·offline설치76재검증·전체32,663는 수집만이다. 실제 공개 JWKS GET1은 새 gateway 배포 수용이 아니다.
+
+다음은 같은 TLS Draft/scope/route/source4를 유지해 공식 단계별 gateway 설치·제한 자격 materialize/refresh·지정 Secret GET과 실제 CLI/거절을 연결하는 것이다.
+원래 bootstrap/FD/사전policy/pin/NRI→실제GPU/LWS/원문/기존정산/claim·다중노드→동일P2/P3/RC·고정전수다.
+완료 설치·회전·초안 생성을 되풀이하거나 새 회계기를 만들지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 사용자 프로그램 TLS·원문을 보존한 새 초안
 
 [구현·실제 범위](operating-user-program-tls.md) · [검증](../evidence/operating-user-program-tls-2026-10-30.json).
 기존 gateway compiler의 leader 전용 TLS 입력을 실제 프로그램 수신에 연결·내부 등록 포트만 분리했다.

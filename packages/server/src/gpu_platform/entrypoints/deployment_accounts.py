@@ -162,6 +162,7 @@ class _Projection:
                 "cluster_issuer",
                 "gateway_tls",
                 "user_serving_catalog",
+                "serving_control_gateway",
             }
             self.value["cursor_secret_file"] = self.external(
                 "cursor-secret", self.value["cursor_secret_file"], 4096
@@ -184,7 +185,7 @@ class _Projection:
                 "unavailable-api-private-key"
             )
             if role == "user-serving-worker":
-                allowed = {"user_serving_catalog"}
+                allowed = {"user_serving_catalog", "serving_control_gateway"}
                 self.serving_catalog()
             elif role == "serving-scope-worker":
                 allowed = {"serving_scope_provisioner"}
@@ -197,6 +198,7 @@ class _Projection:
             "gateway_tls",
             "user_serving_catalog",
             "serving_scope_provisioner",
+            "serving_control_gateway",
         ):
             if kind not in allowed:
                 self.value.pop(kind, None)

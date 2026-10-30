@@ -9,6 +9,7 @@ from types import SimpleNamespace
 from gpu_platform_contracts.serving_gateway import (
     GATEWAY_LABEL,
     ServingControlGatewayBinding,
+    ServingControlGatewayBindingV2,
     serving_gateway_binding,
 )
 
@@ -89,6 +90,11 @@ def policies(group, binding, *, gateway_name, client_name, dns_pod_labels):
                 for p in (c.database, c.kubernetes)
             ]
         )
+        if isinstance(b, ServingControlGatewayBindingV2):
+            p = b.control_plane.identity
+            client_policy["spec"]["egress"].append(
+                {"to": [host(p.address)], "ports": [{"protocol": "TCP", "port": p.port}]}
+            )
     return engine_policy, client_policy
 
 

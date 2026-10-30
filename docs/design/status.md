@@ -1,4 +1,21 @@
-# v0.829 후속 현재 — 사용자 프로그램 TLS·같은 설치의 불변 TLS 초안
+# v0.829 후속 현재 — pilot gateway 분리 역할·OIDC 고정 TLS 연결
+
+[구현·실제 범위·다음](operating-pilot-gateway-tls.md) · [검증](../evidence/operating-pilot-gateway-tls-2026-10-30.json).
+로컬 전용 control 설정을 pilot의 기존 API TLS/분리 DB 역할과 연결·worker의 API 개인키 요구를 제거했다.
+CPU 정책에 없던 필수 OIDC 목적지를 v2 binding/정확 IP·port·CA로 추가·Host/SNI/issuer/서명과 현재 gateway/catalog 검사를 유지했다.
+기존 v1/회계/SQL/Unknown은 유지·schema065 fixture1실패를 재현해 버전 기댓값만066에 연결·OpenAPI 지연분도 갱신했다.
+
+같은4567 SHA·관련12전체파일 **327수집/327실행/327통과(신규76)**·실패/오류/skip0·새PG 종료다.
+새928/fa36542f의 offline7wheel/31의존성 설치에서 신규76재검증·제품 source bridge0이다.
+전체 **32,663는 수집만/전수0**·SQL66/lock/원본11/동결45/보존35DB 유지다.
+실제 원래 API 메모리의 새 공개 verifier로 고정 IP/CA/Host/SNI의 JWKS GET1·서명 키1을 읽었다.
+이는 새 gateway CNI/사용자 token 여정/GPU 수용이 아니다. 실제 중앙41b8353f/host18c45577·source4 유지·설치/DB/GPU 변경0이다.
+
+**다음 P1-O3/R2:** 새 설치물을 공식 단계별 전용 gateway bundle/materialize·refresh/지정 TLS Secret GET에 연결·실제 설치/UID/정책/OIDC/사용자 CLI·거절을 검증한다.
+같은 TLS Draft의 v2 gateway/placement→원래 bootstrap/FD/사전policy/pin/NRI→실제GPU/LWS 원문/기존정산/claim·다중노드→동일P2/P3/RC·고정전수다.
+완료 scope/route/source 회전·초안 생성을 반복하지 않는다. 실제 gateway 배포와 첫 배포판은 미완료다.
+
+# v0.829 후속 이력 — 사용자 프로그램 TLS·같은 설치의 불변 TLS 초안
 
 [구현·실제 범위·다음](operating-user-program-tls.md) · [검증](../evidence/operating-user-program-tls-2026-10-30.json).
 검증 프로그램의 leader HTTPS8080·내부 등록8081을 분리하고 TLS 누락/오류·평문·잘못된 신뢰/DNS·경쟁·재시작을 시험했다.

@@ -210,7 +210,10 @@ class UserLwsRuntime(LwsRuntime):
             expected_route = (
                 "user-serving-control-route-v1"
                 if group["binding"]["user_gateway"]["contract"]
-                == "user-serving-control-gateway-binding-v1"
+                in {
+                    "user-serving-control-gateway-binding-v1",
+                    "user-serving-control-gateway-binding-v2",
+                }
                 else "user-serving-gateway-route-v1"
             )
             require(r.contract == expected_route, "UserServingGatewayRouteRequired")

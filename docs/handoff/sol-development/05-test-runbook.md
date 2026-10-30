@@ -1,6 +1,24 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-30 현재 — 검증 프로그램 TLS·실제 불변 사용자 초안
+## 2026-10-30 현재 — pilot gateway 역할·OIDC v2 연결
+
+[구현·실제 범위·다음](../../design/operating-pilot-gateway-tls.md) · [검증](../../evidence/operating-pilot-gateway-tls-2026-10-30.json).
+같은4567 SHA의 `test_pilot_serving_gateway.py`, `test_pilot_oidc_gateway.py`, `test_pilot_deployment.py`,
+`test_pilot_service_accounts.py`, `test_user_serving_worker_config.py`, `test_serving_control_network.py`,
+`test_serving_gateway_network.py`, `test_serving_placement_registry.py`, `test_user_serving_placement_resolver.py`,
+`test_oidc_verifier.py`, `test_user_lws_runtime.py`, `test_user_gateway_https.py` 전체12파일 **327수집/327실행/327통과(신규76)**다.
+실패/오류/skip0·경고2·새TMP PG 종료·보존35DB 미접촉·키 없는 worker/경쟁/재시작/CA·정책 drift·OIDC TLS/이름 검증을 포함한다.
+새928/fa36542f·7wheel/31의존성 offline 설치의 신규76재검증은 가산0·제품 source bridge0이다.
+전체32,663는 기존32,587 유지+신규76 수집만/전수0·Ruff/format12/mypy9/OpenAPI/diff를 통과했다.
+
+schema065 fixture1실패의 버전 literal만 현재066에 연결·기존 함수/단언 AST 유지·예비 형식 단언 오류는 보존하고 최종 수에 합치지 않는다.
+공식 OpenAPI 생성 때 이미 구현된 운영 심사/receipt의 지연 snapshot도 현재 source와 맞췄다.
+실제 IP/CA의 Kube TLS와 원래 API 메모리에서 새 verifier의 OIDC 고정 JWKS GET1/지원 키1을 읽었다.
+이 읽기는 새 gateway CNI/사용자 인증/GPU 수용이 아니다. 실제 설치·DB/host/GPU 변경0·원래 keys/source4 보존이다.
+비공개 `.local/regression-evidence/operating-pilot-gateway-20261030/audit.json`의116참조를 결속했다.
+다음은 공식 단계별 gateway 설치·v2 placement·원래 bootstrap/FD/사전policy/pin/NRI·실제GPU/정산/claim·다중노드→동일P2/P3/RC·고정전수다.
+
+## 2026-10-30 이력 — 검증 프로그램 TLS·실제 불변 사용자 초안
 
 [구현·경계·다음](../../design/operating-user-program-tls.md) · [검증](../../evidence/operating-user-program-tls-2026-10-30.json).
 같은4562 SHA의 `test_pilot_user_lws_program.py`, `test_pilot_user_lws_tls.py`, `test_user_lws_compiler.py`,

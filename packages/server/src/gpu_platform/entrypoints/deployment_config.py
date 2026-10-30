@@ -468,8 +468,19 @@ def load(path: Path, process: str):
         "user_serving_catalog",
         "serving_scope_provisioner",
         "serving_authority",
+        "serving_control_gateway",
     }
     _exact(value, required, optional)
+    if "serving_control_gateway" in value:
+        from gpu_platform_contracts.serving_gateway import ServingControlGatewayBindingV2
+
+        gateway = value["serving_control_gateway"]
+        _exact(gateway, {"binding", "ca_file"})
+        binding = ServingControlGatewayBindingV2.model_validate(gateway["binding"])
+        if "gateway_tls" in value:
+            raise ValueError("pilot control gateway cannot mix gateway listener contracts")
+        if process in {"api", "openapi", "check", "user-serving-worker"}:
+            _pinned(_absolute(gateway["ca_file"]), binding.control_plane.ca_sha256, 65536)
     if (
         value["contract"] != PILOT_CONTRACT
         or value["profile"] != "pilot"
@@ -545,6 +556,8 @@ def load(path: Path, process: str):
     result = {key: item for key, item in value.items() if key not in {"database", "release"}}
     if process not in {"api", "openapi", "check"}:
         result.pop("gateway_tls", None)
+    if process not in {"api", "openapi", "check", "user-serving-worker"}:
+        result.pop("serving_control_gateway", None)
     for kind in (
         "access_issuer",
         "reader_provider",
@@ -572,4 +585,20 @@ def load(path: Path, process: str):
         result["cursor_secret"] = cursor
     if api_tls is not None:
         result["api_tls"] = api_tls
+    if "serving_control_gateway" in result:
+        from gpu_platform.adapters.pilot_serving_gateway import PilotServingGateway
+        from gpu_platform.adapters.user_serving_catalog import UserServingCatalog
+
+        catalog = UserServingCatalog.load(result["user_serving_catalog"])
+        try:
+            PilotServingGateway.load(
+                result["serving_control_gateway"],
+                catalog,
+                database_url=result["database_url"],
+                database_ca_file=result["database_ca_file"],
+                oidc=result["oidc"],
+                api_tls=api_tls,
+            )
+        finally:
+            catalog.close()
     return result

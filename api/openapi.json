@@ -4280,6 +4280,49 @@
         "title": "HTTPValidationError",
         "type": "object"
       },
+      "IdentityTLSPeer": {
+        "additionalProperties": false,
+        "properties": {
+          "address": {
+            "format": "ipvanyaddress",
+            "title": "Address",
+            "type": "string"
+          },
+          "ca_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Ca Sha256",
+            "type": "string"
+          },
+          "port": {
+            "maximum": 65535.0,
+            "minimum": 1.0,
+            "title": "Port",
+            "type": "integer"
+          },
+          "server_name": {
+            "anyOf": [
+              {
+                "maxLength": 253,
+                "pattern": "^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$",
+                "type": "string"
+              },
+              {
+                "format": "ipvanyaddress",
+                "type": "string"
+              }
+            ],
+            "title": "Server Name"
+          }
+        },
+        "required": [
+          "address",
+          "port",
+          "server_name",
+          "ca_sha256"
+        ],
+        "title": "IdentityTLSPeer",
+        "type": "object"
+      },
       "Image": {
         "additionalProperties": false,
         "properties": {
@@ -10294,6 +10337,56 @@
         "title": "RuntimeMemberPreparationInput",
         "type": "object"
       },
+      "RuntimeOperatingReviewInput": {
+        "additionalProperties": false,
+        "properties": {
+          "journal": {
+            "additionalProperties": true,
+            "title": "Journal",
+            "type": "object"
+          },
+          "mode": {
+            "enum": [
+              "pin",
+              "return"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "nonce": {
+            "title": "Nonce",
+            "type": "string"
+          },
+          "phase": {
+            "enum": [
+              "NewAdmission",
+              "Owned"
+            ],
+            "title": "Phase",
+            "type": "string"
+          },
+          "profile": {
+            "const": "gpu-platform-runtime-operating-review/v1",
+            "title": "Profile",
+            "type": "string"
+          },
+          "reference": {
+            "additionalProperties": true,
+            "title": "Reference",
+            "type": "object"
+          }
+        },
+        "required": [
+          "profile",
+          "nonce",
+          "reference",
+          "mode",
+          "phase",
+          "journal"
+        ],
+        "title": "RuntimeOperatingReviewInput",
+        "type": "object"
+      },
       "RuntimePermissionInput": {
         "additionalProperties": false,
         "properties": {
@@ -10383,7 +10476,10 @@
             "type": "string"
           },
           "profile": {
-            "const": "gpu-platform-runtime-settlement-receipt/v1",
+            "enum": [
+              "gpu-platform-runtime-settlement-receipt/v1",
+              "gpu-platform-runtime-settlement-receipt/operating-v1"
+            ],
             "title": "Profile",
             "type": "string"
           },
@@ -10884,6 +10980,80 @@
         "title": "ServingControlGatewayBinding",
         "type": "object"
       },
+      "ServingControlGatewayBindingV2": {
+        "additionalProperties": false,
+        "properties": {
+          "ca_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Ca Sha256",
+            "type": "string"
+          },
+          "contract": {
+            "const": "user-serving-control-gateway-binding-v2",
+            "title": "Contract",
+            "type": "string"
+          },
+          "control_plane": {
+            "$ref": "#/components/schemas/ServingControlPlaneV2"
+          },
+          "gateway_id": {
+            "format": "uuid",
+            "title": "Gateway Id",
+            "type": "string"
+          },
+          "namespace": {
+            "$ref": "#/components/schemas/ObjectRef"
+          },
+          "pod": {
+            "$ref": "#/components/schemas/ObjectRef"
+          },
+          "pod_spec_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Pod Spec Sha256",
+            "type": "string"
+          },
+          "port": {
+            "maximum": 65535.0,
+            "minimum": 1024.0,
+            "title": "Port",
+            "type": "integer"
+          },
+          "service_account": {
+            "$ref": "#/components/schemas/ObjectRef"
+          },
+          "tls_resource_version": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Tls Resource Version",
+            "type": "string"
+          },
+          "tls_secret": {
+            "$ref": "#/components/schemas/ObjectRef"
+          },
+          "tls_server_name": {
+            "maxLength": 253,
+            "pattern": "^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$",
+            "title": "Tls Server Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "contract",
+          "gateway_id",
+          "namespace",
+          "service_account",
+          "pod",
+          "pod_spec_sha256",
+          "tls_secret",
+          "tls_resource_version",
+          "tls_server_name",
+          "ca_sha256",
+          "port",
+          "control_plane"
+        ],
+        "title": "ServingControlGatewayBindingV2",
+        "type": "object"
+      },
       "ServingControlPlane": {
         "additionalProperties": false,
         "properties": {
@@ -10942,6 +11112,70 @@
           "kubernetes"
         ],
         "title": "ServingControlPlane",
+        "type": "object"
+      },
+      "ServingControlPlaneV2": {
+        "additionalProperties": false,
+        "properties": {
+          "ca_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Ca Sha256",
+            "type": "string"
+          },
+          "contract": {
+            "const": "user-serving-control-plane-v2",
+            "title": "Contract",
+            "type": "string"
+          },
+          "database": {
+            "$ref": "#/components/schemas/ControlTLSPeer"
+          },
+          "frontend_address": {
+            "format": "ipvanyaddress",
+            "title": "Frontend Address",
+            "type": "string"
+          },
+          "identity": {
+            "$ref": "#/components/schemas/IdentityTLSPeer"
+          },
+          "kubernetes": {
+            "$ref": "#/components/schemas/ControlTLSPeer"
+          },
+          "listen_port": {
+            "maximum": 65535.0,
+            "minimum": 1024.0,
+            "title": "Listen Port",
+            "type": "integer"
+          },
+          "server_name": {
+            "maxLength": 253,
+            "pattern": "^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$",
+            "title": "Server Name",
+            "type": "string"
+          },
+          "tls_resource_version": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Tls Resource Version",
+            "type": "string"
+          },
+          "tls_secret": {
+            "$ref": "#/components/schemas/ObjectRef"
+          }
+        },
+        "required": [
+          "contract",
+          "frontend_address",
+          "listen_port",
+          "server_name",
+          "ca_sha256",
+          "tls_secret",
+          "tls_resource_version",
+          "database",
+          "kubernetes",
+          "identity"
+        ],
+        "title": "ServingControlPlaneV2",
         "type": "object"
       },
       "ServingDraftPage": {
@@ -12136,6 +12370,7 @@
                 "discriminator": {
                   "mapping": {
                     "user-serving-control-gateway-binding-v1": "#/components/schemas/ServingControlGatewayBinding",
+                    "user-serving-control-gateway-binding-v2": "#/components/schemas/ServingControlGatewayBindingV2",
                     "user-serving-gateway-binding-v1": "#/components/schemas/ServingGatewayBinding"
                   },
                   "propertyName": "contract"
@@ -12146,6 +12381,9 @@
                   },
                   {
                     "$ref": "#/components/schemas/ServingControlGatewayBinding"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ServingControlGatewayBindingV2"
                   }
                 ]
               },
@@ -33015,6 +33253,60 @@
           }
         },
         "summary": "Prepare Member"
+      }
+    },
+    "/internal/v1/runtime-operating-review:retain": {
+      "post": {
+        "operationId": "retain_operating_internal_v1_runtime_operating_review_retain_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RuntimeOperatingReviewInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Retain Operating"
       }
     },
     "/internal/v1/runtime-permissions:check": {

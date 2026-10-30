@@ -1,6 +1,19 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 검증 프로그램 TLS·불변 사용자 초안 연결
+## v0.829 후속 현재 — pilot gateway 분리 역할·OIDC 고정 목적지
+
+[구현·실제 범위](../../design/operating-pilot-gateway-tls.md) · [검증](../../evidence/operating-pilot-gateway-tls-2026-10-30.json).
+기존 API TLS/선택 DB 역할에 gateway를 연결하고 필수 OIDC egress를 v2의 정확 IP·port·CA/Host/SNI로 제한했다.
+worker의 API 개인키 요구0·v1/회계/SQL/Unknown 유지·관련327통과(신규76)·새offline설치76재검증·전체32,663는 수집만이다.
+실제 원래 API 메모리에서 새 verifier의 고정 JWKS GET1을 확인했지만 새 gateway CNI/사용자 인증 여정은 아니다.
+실제 중앙/host/source4 유지·gateway 설치/예약/GPU/정산0이다.
+
+**다음 필수 P1-O3/R2:** 이번 설치물을 공식 단계별 전용 gateway bundle·materialize/refresh·지정 TLS Secret GET과 연결하고,
+현재 범위 대조→실제 설치/UID/spec/Secret/완전정책/OIDC/사용자 CLI·거절→같은 TLS Draft의 v2 placement를 수용한다.
+원래 bootstrap/FD custody·grant 전 운영policy/pin/NRI→실제GPU/LWS raw/headACK/current/유실/재전송/재시작·기존심사/정산/claim·
+지원다중노드→동일P2/P3/RC·고정전수다. 완료 scope/route/회전·초안 생성·선택 기능을 반복 gate로 만들지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 검증 프로그램 TLS·불변 사용자 초안 연결
 
 [구현·실제 범위](../../design/operating-user-program-tls.md) · [검증](../../evidence/operating-user-program-tls-2026-10-30.json).
 HTTPS8080/내부 등록8081 분리·TLS 실패/경쟁/재시작·기존 HTTPS backend 연결을 로컬에서 수용했다.
