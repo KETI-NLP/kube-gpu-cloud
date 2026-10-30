@@ -16,7 +16,7 @@ from gpu_platform_agent import runtime_allocation_material as core
 from gpu_platform_agent.authority_relay import AuthorityRemote
 from gpu_platform_agent.runtime_sandbox_service import BundleParentPin
 from gpu_platform_evidence import canonical
-from gpu_platform_evidence.release_authority import PROFILES
+from gpu_platform_evidence.release_authority import REGISTRATION_PROFILES as PROFILES
 from test_allocation_authority_provider import source_registration
 from test_runtime_allocation_material import APIOpener, files
 

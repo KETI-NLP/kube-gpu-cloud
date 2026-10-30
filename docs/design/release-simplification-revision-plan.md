@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — member 보정본18c45577 두 노드 실제 공급
+## v0.829 후속 현재 — source ID4 유지·새build용 epoch/revision2 실제 연결
+
+[실제 범위·경계](operating-source-epoch-connection.md) · [검증](../evidence/operating-source-epoch-connection-2026-10-30.json).
+기존 v2 material/CAS1→2·같은source ID4·새epoch/키/18c45577 binding·공식CLI16/정확replay4·옛token401을 실제 확인했다.
+옛/새파일 SHA와 current를 독립 대조·임시4객체 UID정리·quota0·원래이력/Unknown 유지·실제GPU/NRI/정산0이다.
+TEST import1줄로 운영반환15사례를 추가·같은4550 SHA·관련333수집/실행/통과·전체32,512은 수집만이다.
+
+다음은 같은 v0829/18c45577·이번source/epoch/키로 원래bootstrap/사전운영policy/pin/NRI/live custody를 실제사용자LWS와 연결하는 것이다.
+같은 실제GPU/LWS 원문/독립심사/기존정산/claim·지원다중노드→동일P2/P3/RC·고정전수이며 완료 공급/회전·backing연구·반복승인을 다시 gate로 세우지 않는다.
+
+## v0.829 후속 이력 — member 보정본18c45577 두 노드 실제 공급
 
 [실제 수용·경계](operating-member-host-supply.md) · [검증](../evidence/operating-member-host-supply-2026-10-30.json).
 같은 중앙을 유지·새927/18c45577을 양 노드에 공식 비활성 설치·각CLI27/45artifact/전체bytes·공개script4개와 원래 UID 정리를 확인했다.

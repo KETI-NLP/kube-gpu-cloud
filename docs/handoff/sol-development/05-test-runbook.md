@@ -1,6 +1,29 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-30 현재 — member 보정927의 두 노드 실제 공급 검증
+## 2026-10-30 현재 — 같은source4의 새build epoch/revision2 실제 CAS
+
+[실제 계약·다음](../../design/operating-source-epoch-connection.md) · [검증](../../evidence/operating-source-epoch-connection-2026-10-30.json).
+현재 subject/UID/boot/설치927/manifest·원래 source/session0와 파일SHA를 확인·기존 승인 범위에서 순차 실행했다.
+공식 material v2 prepare→CAS expected1 register→같은요청 replay→새canonical outbox FIRST를 source4에 적용·16CLIexit0이다.
+같은ID/principal/project/profile/capability/scope/device·새epoch/key/revision2/18c45577 binding·옛token4의401을 대조했다.
+자기임시자격/Pod/정책4객체 UID정리 뒤 별도helper가 옛42/43·새각41파일 SHA와 current4/빈session/ACK를 독립 확인했다.
+원래키/epoch/previous_registration은 보존·정상source/감사DB쓰기·직접SQL/Unknown/Credit/GPU/NRI/native변경0이다.
+FIRST pending·등록replay를 양성head·실제raw재전송·실행/반환/정산 근거로 쓰지 않는다.
+
+`test_runtime_material_rotation.py`의 import1줄만 REGISTRATION_PROFILES로 확장·기존함수/단언 AST를 유지했다.
+운영반환15사례의 유실/정확replay/staleCAS/철회·경쟁·process loss·세번째epoch/원래두키 보존을 같은시험으로 확인했다.
+같은4550 SHA에서 위파일과 `test_runtime_allocation_material.py`, `test_runtime_release_material.py`,
+`test_runtime_allocation_source_install.py`, `test_runtime_gpu_operating_sources.py` 전체5파일 **333수집/333실행/333통과(신규15)**다.
+실패/오류/skip0·경고2·최종pytest/runner exit0·새TMP PG pidfile0·외부양성은TEST·실제CLI/이전통과 가산0이다.
+전체32,512 ID는 기존32,497 유지+신규15·수집만/전수실행0·Ruff1/format1/diff 통과·추가mypy0이다.
+제품/script/927/18c45577·SQL001..066/lock/원본11/동결45·보존35DB 유지·이번재빌드/설치/rollout0이다.
+감사69참조는 비공개 `.local/regression-evidence/operating-source-epoch-20261030/audit.json`에 고정했다.
+
+다음은 같은 v0829/18c45577·이번revision2 source/epoch/키/outbox의 원래bootstrap·grant 전 운영policy/pin·NRI/live custody→
+실제GPU/LWS S1/raw/headACK/유실·재전송·재시작/current·기존독립심사/원자정산/정산후claim·지원다중노드→동일P2/P3/RC·고정전수다.
+완료 공급/회전·같은승인질문을 반복하지 않는다.
+
+## 2026-10-30 이력 — member 보정927의 두 노드 실제 공급 검증
 
 [실제 범위·다음](../../design/operating-member-host-supply.md) · [검증](../../evidence/operating-member-host-supply-2026-10-30.json).
 검증된 새7wheel 재사용·고정 Go/upstream1409의 native6 새 빌드/직전 bytes 동일·양 capsule46파일 전체bytes/mode·lock export/31의존성을 대조했다.

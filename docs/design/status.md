@@ -1,4 +1,19 @@
-# v0.829 후속 현재 — member 보정927/18c45577 두 노드 실제 설치·독립 대조
+# v0.829 후속 현재 — 같은source4의 새build epoch/revision2 실제 CAS 연결
+
+[실제 연결·보존·다음](operating-source-epoch-connection.md) · [검증](../evidence/operating-source-epoch-connection-2026-10-30.json).
+같은 v0829/18c45577에서 원래 source ID4를 유지·기존 material v2/CAS1→2로 새 epoch/키·실제 설치 binding에 연결했다.
+공식CLI16exit0/정확 replay4·옛token4의401·별도helper의 현재등록4와 옛42/43·새각41파일 SHA 보존·임시4객체 UID 정리를 확인했다.
+정상 source/감사 DB 쓰기는 발생·직접SQL/Unknown/Credit/GPU/native/NRI 변경0이다. session/retained/ACK0·FIRST pending은 양성head/실행·정산 권위가 아니다.
+
+운영 반환도 기존 회전 fixture에 포함하도록 TEST import1줄만 확장·기존 함수/단언 AST를 유지했다.
+같은4550 SHA·관련5전체파일 **333수집/333실행/333통과(신규15)**·실패/오류/skip0·새PG0이다.
+전체32,512은 수집만·전수 실행0·제품/script/927/18c45577·SQL001..066/lock/원본11/동결45·보존35DB 유지다.
+
+**다음 P1-O3/R2:** 같은 중앙/host와 이번 revision2 source/epoch/키/outbox를 사용·원래 bootstrap·grant 전 운영 policy/pin·NRI/live custody를 실제 사용자LWS에 연결한다.
+같은 실제 비영GPU/LWS의 두 S1/raw/headACK/current·유실/재전송/재시작·기존 독립 심사/원자 정산/정산 뒤 claim·지원 다중노드→동일P2/P3/RC·최종 고정 전수다.
+완료 공급/source회전·내부backing 연구·반복 승인을 되풀이하지 않으며 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — member 보정927/18c45577 두 노드 실제 설치·독립 대조
 
 [실제 공급·source 결합·다음](operating-member-host-supply.md) · [검증](../evidence/operating-member-host-supply-2026-10-30.json).
 새18c45577을 양 노드의 새 prefix에 공식 단회 설치·각 CLI27/45artifact/제품927·공개 script4개 보존을 확인했다.
