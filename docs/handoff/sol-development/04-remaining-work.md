@@ -1,6 +1,19 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 완료 scope 조회 보정·실제 route/placement 연결
+## v0.829 후속 현재 — 검증 프로그램 TLS·불변 사용자 초안 연결
+
+[구현·실제 범위](../../design/operating-user-program-tls.md) · [검증](../../evidence/operating-user-program-tls-2026-10-30.json).
+HTTPS8080/내부 등록8081 분리·TLS 실패/경쟁/재시작·기존 HTTPS backend 연결을 로컬에서 수용했다.
+실제 installed CLI16exit0로 같은 프로젝트의 TLS Draft1/정확 replay/비구속 preflight를 확인·옛 HTTP Draft/profile1은 보존했다.
+관련8전체파일211수집/실행/통과(신규42)·전체32,587 수집만/전수0·예약/GPU/NRI/S1/정산/claim0이다.
+
+**다음 필수 P1-O3/R2:** 완료 scope/route/source4를 유지하고 TLS Draft `b82a1639-bccb-4102-9bce-333ed9d4e718`을 사용한다.
+공식 pilot의 전용 gateway/TLS 실제 배포·새 placement 연결이 남았다. 중앙 API를 label만 바꿔 gateway로 대체하지 않는다.
+원래 bootstrap/FD custody·grant 전 운영policy/pin/NRI→같은 실제GPU/LWS raw/archive/headACK/current·유실/재전송/재시작·
+독립 심사/기존 원자 정산/정산 후 claim·지원다중노드→동일P2 사용자/복구→P3/RC·고정전수다.
+완료 초안 생성·scope/route/회전·선택 기능/반복 승인을 새 gate로 늘리지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 완료 scope 조회 보정·실제 route/placement 연결
 
 [구현·실제 범위·다음](../../design/operating-user-route-placement.md) · [검증](../../evidence/operating-user-route-placement-2026-10-30.json).
 정상 재확인 뒤 기존 owner 접근 조회가 막히는 결함을 보정·실행 supersession/현재 승인/TTL/UID·Failed 이력을 유지했다.

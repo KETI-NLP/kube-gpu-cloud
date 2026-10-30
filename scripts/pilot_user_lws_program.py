@@ -1,13 +1,12 @@
-"""Two-rank GPU inference acceptance workload, not platform authority.
+"""Bounded two-rank GPU validation, not platform authority. Import needs no PyTorch.
 
-Run inside the operator-approved PyTorch images through the normal user-LWS
-path. Rank0 obtains rank1's GPU partial before returning a tiny sharded linear
-model result. This is a bounded validation model, not an LLM engine, allocator,
-observer, fence, release producer or accountant. Importing needs no PyTorch.
+Rank0 serves HTTPS only; same-group HTTP peers use a separate internal port.
+No allocator, observer, fence, release producer or accountant is provided.
 """
 
 import json
 import os
+import ssl
 import threading
 import time
 import urllib.request
@@ -15,6 +14,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 MAX_BODY = 4096
 PORT = 8080
+PEER_PORT = 8081
 
 
 def request_body(raw):
@@ -67,10 +67,10 @@ def gpu_partial(rank):
     return result
 
 
-def post(address, path, value):
+def post(address, path, value, *, port=PORT):
     # This is the user workload's peer protocol, not a platform/control client.
     request = urllib.request.Request(
-        "http://" + address + ":8080" + path,
+        "http://" + address + ":" + str(port) + path,
         data=json.dumps(value, separators=(",", ":")).encode(),
         headers={"Content-Type": "application/json"},
     )
@@ -83,16 +83,45 @@ def post(address, path, value):
         return json.loads(raw)
 
 
-def main():
-    rank = int(os.environ["LWS_WORKER_INDEX"])
+def leader_tls(environ):
+    names = ("CERT", "KEY", "CA", "SERVER_NAME")
+    values = [environ.get("GPU_PLATFORM_TLS_" + name) for name in names]
+    if any(type(v) is not str or not v.strip() for v in values):
+        raise ValueError("CompleteLeaderTLSRequired")
+    context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+    context.minimum_version = ssl.TLSVersion.TLSv1_2
+    context.load_cert_chain(values[0], values[1])
+    context.load_verify_locations(cafile=values[2])
+    return context
+
+
+class TLSServer(ThreadingHTTPServer):
+    def __init__(self, address, handler, context):
+        self.context = context
+        super().__init__(address, handler)
+
+    def get_request(self):
+        client, address = super().get_request()
+        client.settimeout(3)
+        try:
+            return self.context.wrap_socket(client, server_side=True), address
+        except BaseException:
+            client.close()
+            raise
+
+
+def servers(rank, *, address="0.0.0.0", port=PORT, peer_port=PEER_PORT, environ=None):
     if rank not in (0, 1):
         raise ValueError("TwoRanksRequired")
-    # Startup failure does not emit Ready, forge a GPU result, or restart itself.
-    gpu_partial(rank)
+    context = leader_tls(os.environ if environ is None else environ) if rank == 0 else None
     worker = None
     mutex = threading.Lock()
 
     class Handler(BaseHTTPRequestHandler):
+        def setup(self):
+            self.request.settimeout(3)
+            super().setup()
+
         def log_message(self, *_):
             pass  # Never print caller prompts/headers or pretend they are usage.
 
@@ -105,6 +134,9 @@ def main():
             self.wfile.write(raw)
 
         def do_GET(self):
+            if self.server is peer_server or self.path not in ("/", "/health/ready"):
+                self.reply(404, {"error": "unsupported"})
+                return
             with mutex:
                 ready = rank == 1 or worker is not None
             self.reply(200 if ready else 503, {"ready": ready, "rank": rank})
@@ -116,13 +148,17 @@ def main():
                 if not 0 <= count <= MAX_BODY:
                     raise ValueError("BoundedRequestRequired")
                 raw = self.rfile.read(count)
-                if self.path == "/register" and rank == 0 and json.loads(raw) == {"rank": 1}:
+                if (
+                    self.server is peer_server
+                    and self.path == "/register"
+                    and json.loads(raw) == {"rank": 1}
+                ):
                     with mutex:
                         worker = self.client_address[0]
                     self.reply(200, {"registered": True})
                 elif self.path == "/partial" and rank == 1 and json.loads(raw) == {}:
                     self.reply(200, {"partial": gpu_partial(rank)})
-                elif self.path == "/v1/completions" and rank == 0:
+                elif self.path == "/v1/completions" and rank == 0 and self.server is server:
                     value = request_body(raw)
                     with mutex:
                         peer = worker
@@ -137,22 +173,53 @@ def main():
             except (ValueError, OSError):
                 self.reply(503, {"error": "inference_unavailable"})
 
-    server = ThreadingHTTPServer(("0.0.0.0", PORT), Handler)
+    peer_server = None
+    server = (
+        TLSServer((address, port), Handler, context)
+        if rank == 0
+        else ThreadingHTTPServer((address, port), Handler)
+    )
+    try:
+        if rank == 0:
+            peer_server = ThreadingHTTPServer((address, peer_port), Handler)
+    except BaseException:
+        server.server_close()
+        raise
+    return server, peer_server
+
+
+def main():
+    rank = int(os.environ["LWS_WORKER_INDEX"])
+    if rank not in (0, 1):
+        raise ValueError("TwoRanksRequired")
+    if rank == 0:
+        leader_tls(os.environ)
+    # No listening socket before real CUDA startup succeeds.
+    gpu_partial(rank)
+    server, peer_server = servers(rank)
+    if peer_server:
+        threading.Thread(target=peer_server.serve_forever, daemon=True).start()
     if rank == 1:
 
         def register():
             for _ in range(40):
                 try:
-                    if post(os.environ["LWS_LEADER_ADDRESS"], "/register", {"rank": 1}) == {
-                        "registered": True
-                    }:
+                    if post(
+                        os.environ["LWS_LEADER_ADDRESS"], "/register", {"rank": 1}, port=PEER_PORT
+                    ) == {"registered": True}:
                         return
                 except OSError:
                     pass
                 time.sleep(0.5)
 
         threading.Thread(target=register, daemon=True).start()
-    server.serve_forever(poll_interval=0.2)
+    try:
+        server.serve_forever(poll_interval=0.2)
+    finally:
+        server.server_close()
+        if peer_server:
+            peer_server.shutdown()
+            peer_server.server_close()
 
 
 if __name__ == "__main__":

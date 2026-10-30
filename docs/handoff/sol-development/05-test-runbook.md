@@ -1,6 +1,23 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-30 현재 — 완료 scope 조회 보정·route/profile 실제 연결
+## 2026-10-30 현재 — 검증 프로그램 TLS·실제 불변 사용자 초안
+
+[구현·경계·다음](../../design/operating-user-program-tls.md) · [검증](../../evidence/operating-user-program-tls-2026-10-30.json).
+같은4562 SHA의 `test_pilot_user_lws_program.py`, `test_pilot_user_lws_tls.py`, `test_user_lws_compiler.py`,
+`test_user_lws_runtime.py`, `test_serving_gateway_network.py`, `test_serving_control_network.py`,
+`test_user_gateway_https.py`, `test_gateway_live_harness.py` 전체8파일 **211수집/211실행/211통과(신규42)**다.
+실패/오류/skip0·경고2·pytest/runner exit0·새TMP PG 종료·보존35DB 미접촉이다.
+실제 loopback TLS/HTTP·합성 rank partial·평문/신뢰/DNS 거절·경쟁8호출/재시작/유실/기존 backend를 검증했다.
+예비49/중간211/실제CLI16 가산0·전체32,587는 이전32,545 유지+신규42 수집만/전수0이다.
+Ruff/format2·mypy1·diff·SQL66/lock/원본11/동결45 검증·제품927과 실제 설치 불변이다.
+
+실제 installed CLI16exit0의 같은 프로젝트 TLS Draft1/정확 replay/비구속 preflight·원래 상태 유지·자기 token2 정리를 확인했다.
+로컬 helper의 wire형식 오류는 원래 결과로 보정·성공한 Draft 생성을 오류 때문에 재전송하지 않았다.
+비공개 `.local/regression-evidence/operating-user-tls-20261030/audit.json`의82참조를 결속했다.
+다음은 새 TLS Draft의 공식 pilot gateway/placement·원래 bootstrap/FD/사전policy/pin/NRI·실제GPU/LWS/정산/claim·다중노드→동일P2/P3/RC·고정전수다.
+이 시험과 새 초안은 실제 GPU/사용자 API 추론/반환 수용이 아니다.
+
+## 2026-10-30 이력 — 완료 scope 조회 보정·route/profile 실제 연결
 
 [계약·구현·다음](../../design/operating-user-route-placement.md) · [검증](../../evidence/operating-user-route-placement-2026-10-30.json).
 실제 원래 역할 읽기/로컬1실패의 Superseded를 접근 snapshot 전용으로 보정·기존 실행 재생/현재성/Failed 이력을 유지했다.

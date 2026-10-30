@@ -1,6 +1,18 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 완료 재확인의 접근 조회 분리·실제 route/profile 연결
+## v0.829 후속 현재 — 사용자 프로그램 TLS·원문을 보존한 새 초안
+
+[구현·실제 범위](operating-user-program-tls.md) · [검증](../evidence/operating-user-program-tls-2026-10-30.json).
+기존 gateway compiler의 leader 전용 TLS 입력을 실제 프로그램 수신에 연결·내부 등록 포트만 분리했다.
+계약 상한/권한을 넓히지 않았고 새 회계기/SQL/Unknown 우회0이다. 관련211통과/신규42·전체32,587는 수집만이다.
+같은 프로젝트에 공식 TLS Draft1/정확 replay·CLI16exit0를 기록·원래 Draft/scope/정책/profile/quota/Credit을 보존했다.
+
+다음은 완료 scope/route/source4를 유지해 공식 pilot gateway/TLS·새 TLS Draft placement를 연결하는 것이다.
+현재 중앙 API의 init/두 container를 기존 전용 gateway 계약으로 재표시하지 않는다.
+원래 bootstrap/FD/사전policy/pin/NRI→같은 실제GPU/LWS/원문/기존정산/claim·다중노드→동일P2/P3/RC·고정전수다.
+로컬 TLS·합성 partial·미예약 초안은 실제 사용자 API 추론/반환 수용이 아니다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 완료 재확인의 접근 조회 분리·실제 route/profile 연결
 
 [구현·실제 범위](operating-user-route-placement.md) · [검증](../evidence/operating-user-route-placement-2026-10-30.json).
 완료 Reconcile을 실행 재생 방지와 같이 취급해 권한 연결 조회까지 막던 결함을 분리했다.

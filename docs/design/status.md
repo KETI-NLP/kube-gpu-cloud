@@ -1,4 +1,20 @@
-# v0.829 후속 현재 — 완료 재확인 조회 보정·실제 route10/profile1 연결
+# v0.829 후속 현재 — 사용자 프로그램 TLS·같은 설치의 불변 TLS 초안
+
+[구현·실제 범위·다음](operating-user-program-tls.md) · [검증](../evidence/operating-user-program-tls-2026-10-30.json).
+검증 프로그램의 leader HTTPS8080·내부 등록8081을 분리하고 TLS 누락/오류·평문·잘못된 신뢰/DNS·경쟁·재시작을 시험했다.
+기존 제품 HTTPS backend와 실제 loopback으로 연결했으나 partial은 합성·CUDA/실제 추론 수용은 아니다.
+같은 프로젝트/정책2·Ready5 scope/source4/route를 유지·기존 HTTP Draft/profile1 보존·새 TLS Draft1을 공식 API에 기록했다.
+설치CLI16exit0/정확 replay·비구속 preflight·원래 상태/UID/boot 유지·자기 token2 정리·예약/GPU/정산0이다.
+
+같은4562 SHA·관련8전체파일 **211수집/211실행/211통과(신규42)**·실패/오류/skip0·새PG 종료다.
+전체 **32,587는 수집만/전수0**·SQL66/lock/원본11/동결45/보존35DB 유지·제품927/실제 host·중앙 설치 불변이다.
+
+**다음 P1-O3/R2:** TLS 초안 `b82a1639-bccb-4102-9bce-333ed9d4e718`을 다음 미예약 실행 의향으로 사용한다.
+공식 pilot gateway/TLS 실제 배포·새 placement→원래 host bootstrap/FD custody·grant 전 policy/pin/NRI→
+같은 실제GPU/LWS 원문/headACK/유실/재전송/재시작/current·기존 심사/정산/claim·지원다중노드→동일P2/P3/RC·고정전수다.
+완료 scope/route/회전·초안 생성은 반복하지 않는다. 실제 gateway/API 추론과 첫 배포판은 미완료다.
+
+# v0.829 후속 이력 — 완료 재확인 조회 보정·실제 route10/profile1 연결
 
 [보정·실제 범위·다음](operating-user-route-placement.md) · [검증](../evidence/operating-user-route-placement-2026-10-30.json).
 실제 Ready5의 정상 재확인 뒤 owner 접근 조회까지 막던 Superseded를 실제 읽기/로컬1실패로 재현·접근용 snapshot만 보정했다.
