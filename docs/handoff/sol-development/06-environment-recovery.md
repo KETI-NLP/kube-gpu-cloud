@@ -1,6 +1,19 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 복구915/8863 offline 공급 / 설치339·Go117 통과
+## v0.829 후속 현재 — 새930 설치/cache 보존과 UID 정리 완료
+
+[현재 설치·보존·복구 계약](../../design/operating-native-cache-actual.md) · [검증](../../evidence/operating-native-cache-actual-2026-10-31.json).
+양 노드 새 prefix `/var/lib/gpu-platform/runtime-pilot-cbf579f8ba4fe8bfe5d614d05907b328`에 45입력/930payload/CLI27과 vendor+pause cache를 보존한다.
+옛18c 설치·중앙41b/gateway fa365·worker·source/DB는 유지했다. 캐시 검증은 GPU/정산·살아 있는 owner 복구 권위가 아니다.
+설치 Pod/NetworkPolicy 총4UID는 조건부 정리·부재 확인했다. 완료 명령을 재생성/재실행하지 않는다.
+공개 8artifact/2manifest와 private 증거는 backup에 보존했다. `/tmp`에만 의존하지 않는다. 전달물에는 자격/키/DB dump가 없다.
+AMD 원본과 무관한 옛 uv 다운로드 cache 27개만 공식 명령으로 비웠다. 보존 wheelhouse로 재생성 가능하며 원본·키·journal은 삭제하지 않았다.
+실제 kubelet 5% floor·향후 active 사본/512MiB/128MiB를 포함한 계획이 마지막 조회에서 들어갔다. 다음 효과 전 available을 다시 확인한다.
+공간/권한/종료를 추정하지 말고 원래 manifest·archive identity·공식 `check`/`recover` 계약을 확인한다. 자동 prefix 삭제나 Unknown 해제는 하지 않는다.
+제품/script/TEST 변경·이번 pytest/새 PostgreSQL0·보존35DB 미접촉·SQL001..066/lock/원본11/동결45 유지다.
+다음은 reserve 전 같은 child의 준비 연결·실패/경쟁/재시작 시험이며, 아래915/권한 대기 항목은 과거 이력이다.
+
+## v0.829 후속 이력 — 복구915/8863 offline 공급 / 설치339·Go117 통과
 
 [고정 공급물·시험·실패 이력](../../design/settled-recovery-offline-cohort.md) · [검증](../../evidence/settled-recovery-offline-cohort-2026-10-30.json). 최신 `7eee0867`의915파일을 wheel7/native6·양 아키텍처 V6·별도 설치자3모듈로 고정했다. 이전914 대비 agent wheel/runtime.toml 2artifact만 달라지고 native6 ELF는 실제 재빌드 뒤 모두 이전 bytes와 같았다. 공개 전달8파일은 backup에 보존했다. 실제 host 설치·Root/GPU/정산 수용은 아니다.
 

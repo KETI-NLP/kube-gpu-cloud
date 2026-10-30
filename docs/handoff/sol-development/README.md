@@ -1,6 +1,17 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — NVIDIA 수출 참조의 종료 누락 보정 / 관련610 통과
+## v0.829 후속 현재 — 실제 두 노드 설치·원본 이미지 native cache 수용
+
+최신 상태는 [status](../../design/status.md), [남은 티켓](04-remaining-work.md),
+[이번 실제 설치·복구·다음 구현](../../design/operating-native-cache-actual.md)과 [검증](../../evidence/operating-native-cache-actual-2026-10-31.json)을 우선한다.
+양 노드 새 경로에 930파일을 설치하고 각 vendor+pause cache 준비·재검사를 완료했다. 기존 pilot/worker·원문·DB는 유지했다.
+캐시는 `OfflineImageCacheVerifiedNotAdmitted`이며 실제 GPU/LWS/정산이나 첫 배포판 완료는 아니다.
+이번 pytest 실행 0이다. 직전 관련/설치 각각 1,624통과와 전체 33,209수집은 이력이다.
+다음 필수는 실제 child의 full image 준비를 reserve 앞으로 연결하는 구현·실패/경쟁/재시작 시험이다.
+이후 같은 실제 GPU/LWS·raw/headACK/current·기존 원자정산/지원 다중노드 → 동일 P2/P3/RC·최종 전수다.
+아래 과거 버전의 다음 작업·권한 차단·개발915 상태를 현재 작업으로 반복하지 않는다.
+
+## v0.829 후속 이력 — NVIDIA 수출 참조의 종료 누락 보정 / 관련610 통과
 
 [계약·실패·미완료](../../design/exported-reference-end-guard.md) · [검증](../../evidence/exported-reference-end-guard-2026-10-30.json). 종료 census/observer_idle이 알려진 `nv_dmabuf` 참조를 누락하던 합성1실패를 보정했다. live admission/wire/회계는 유지·기존 TEST2fixture 각2줄만 보충·나머지 AST/단언 동일이다. 같은4496 SHA·관련14전체파일 **610수집/610실행/610통과(신규30)**·전체32,270은 수집만·부분376/예비26 가산0이다. 개발915/e786 미공급·실제 GPU/35DB 작업0이다.
 

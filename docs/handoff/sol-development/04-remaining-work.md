@@ -1,6 +1,21 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — native 메타데이터/총량 구현·실제 RAM 확인·새 capsule 준비 완료
+## v0.829 후속 현재 — 실제 두 노드 설치·native cache 수용, 다음은 예약 전 준비 연결
+
+[현재 수용·복구·다음 계약](../../design/operating-native-cache-actual.md) · [검증](../../evidence/operating-native-cache-actual-2026-10-31.json).
+같은 930파일 제품을 양 노드 새 경로에 설치했다. 각 vendor+pause의 원래 OCI/native cache 준비·새 프로세스 재검사가 끝났다.
+캐시는 미승인 상태이며 실제 GPU/LWS/정산 수용이 아니다. 기존 pilot·worker·source/DB 유지, 임시 4UID 정리다.
+재생성 가능한 AMD uv 다운로드 cache 27개만 공식 명령으로 정리했다. 원본 입력/설치/SQL66/lock/원본11/동결45/보존35DB 유지다.
+제품/script/TEST 변경·이번 pytest 실행 0, 직전 관련/별도 설치 각각 1,624통과와 전체 33,209수집은 이력이다.
+
+**다음 구현·시험 P1-O3/R2:** 이미 있는 observer preflight와 reserve 전 route/bootstrap barrier는 반복하지 않는다.
+실제 child의 full image/static 준비를 reserve 앞으로 연결하고, 원래 객체/live FD를 유지한 채 실제 member binding·현재 권한·이미지 pin을 다시 확인한다.
+예약 전 실패·완료 응답 유실·원문 변경·권한 철회·경쟁·child 재시작을 시험한다. 직렬화한 긍정 판정이나 가짜 Group으로 대체하지 않는다.
+30초 시작 창/60초 실행 제한은 유지한다. 이 위험은 코드 조사 결과이며 실제 GPU timeout 발생 기록은 아니다.
+그 다음 완전 operating-v4 template/제한 GET·사전policy/NRI/현재 Group → 같은 실제 GPU/LWS/TLS·raw/headACK/current·유실/재전송/재시작·
+기존 usage/release·원장·Credit 원자정산/claim·지원 다중노드 → 동일 P2/P3/RC·최종 고정 전수다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — native 메타데이터/총량 구현·실제 RAM 확인·새 capsule 준비 완료
 
 [구현·검증 범위·다음](../../design/operating-image-native-preflight.md) · [검증](../../evidence/operating-image-native-preflight-2026-10-31.json).
 기존 CNI3/metadata를 보존한7cap·원래 parent14·소유권/set-ID/xattr/총량 사전검사를 연결했다. 전체 batch/ELF 거절을 큰 쓰기 전으로 앞당겼다.

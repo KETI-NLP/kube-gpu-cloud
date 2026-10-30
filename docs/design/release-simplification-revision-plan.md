@@ -1,6 +1,20 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 큰 작성 전 파일 메타데이터·전체 총량 실패를 먼저 검출
+## v0.829 후속 현재 — 설치·캐시 실제 수용, 남은 실행 순서 보정
+
+[실제 범위·실패·다음](operating-native-cache-actual.md) · [검증](../evidence/operating-native-cache-actual-2026-10-31.json).
+완료한 메타데이터/총량 구현을 두 노드 새930 설치와 vendor+pause native cache 준비·새 프로세스 재검사로 닫았다.
+quota 확장 대신 순차 실행했고, 실제 5% 디스크 floor를 유지하며 재생성 가능한 다운로드 cache 27개만 공식 명령으로 비웠다.
+원본 입력/기존 설치/pilot·중앙 DB/source·보존 경계는 유지했다. 공개 전달물은 backup 보존·임시4UID 정리다.
+이번 제품/script/TEST 변경·pytest 실행0이다. 캐시 검증은 GPU/LWS/정산 수용이 아니다.
+
+다음은 기존 preflight/route barrier를 다시 만드는 일이 아니라, 실제 child의 무거운 full image 준비가 예약 뒤에 남은 순서를 보정하는 구현이다.
+원래 프로세스·객체/live FD를 유지하고 실제 member binding 뒤 현재 권한·pin을 재검사한다. 실패/경쟁/재시작 시험을 함께 완료한다.
+시작 창/실행 시간을 늘리거나 직렬화한 긍정 판정으로 대체하지 않는다. 실제 GPU timeout 발생으로 추정하지도 않는다.
+이후 같은 실제 GPU/LWS/raw/headACK/기존정산·지원 다중노드 → 동일 P2/P3/RC·최종 전수로 종료한다.
+완료 설치/캐시 seed 반복·선택 UI·새 GPU/driver/Rancher 이동·새 회계기·Unknown 강제 회수는 추가하지 않는다.
+
+## v0.829 후속 이력 — 큰 작성 전 파일 메타데이터·전체 총량 실패를 먼저 검출
 
 [구현·범위·다음](operating-image-native-preflight.md) · [검증](../evidence/operating-image-native-preflight-2026-10-31.json).
 CNI3의 누락된 이미지 복사 권한은 기존 프로필을 바꾸지 않고 명시적7cap/원래 parent14로 분리했다. 원래 UID/GID/set-ID/xattr를 버리거나 새 회계기를 만들지 않았다.

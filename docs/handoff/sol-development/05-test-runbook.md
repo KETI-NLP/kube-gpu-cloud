@@ -1,6 +1,18 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-31 현재 — 파일 메타데이터·총량·7cap 실행/현재성·기존 복구 재검증
+## 2026-10-31 현재 — 실제 설치 2노드·각 원본 이미지 2개 캐시 준비/재검사
+
+[실제 범위·실패·다음](../../design/operating-native-cache-actual.md) · [검증](../../evidence/operating-native-cache-actual-2026-10-31.json).
+각 노드에서 원래 45입력 bytes/mode·설치 payload930·CLI27을 확인하고 vendor+pause cache를 만들었다.
+AMD는 기존 제품 API, ARM은 수정하지 않은 기존 CLI `check`로 새 프로세스에서 원본 OCI·실제 파일·공식 metadata를 재검사했다.
+이는 실제 cache 시험이지만 native active 복사·daemon7cap/GPUparent14cap·GPU/LWS·중앙 정산 시험은 아니다.
+설치 Pod 요청은 SYS_CHROOT+native7cap·hostPID=false였다. quota 거절은 증거를 보존하고 순차 실행으로 처리·quota/RBAC 변경0이다.
+원래 UID/boot/pilot 유지·알려진 임시 4UID 정리·원문/설치/cache 보존·SQL66/lock/원본11/동결45 재대조·보존35DB 접근0이다.
+제품/script/TEST 코드 변경과 **이번 pytest 수집/실행은 0**이다. 직전 동일 코드의 관련 1,624와 별도 설치 1,624통과를 더하지 않는다.
+직전 Go race297/일반137·전체 33,209 collect-only도 이번 재실행이 아니다. 최신 단일 RC의 전체 회귀는 남았다.
+다음 시험은 reserve 전 같은 child 이미지 준비·권한 철회/원문 변경/경쟁/재시작 → 같은 실제 GPU/LWS/원문·기존정산 → 동일 P2/P3/RC다.
+
+## 2026-10-31 이력 — 파일 메타데이터·총량·7cap 실행/현재성·기존 복구 재검증
 
 [계약·실제/합성 구분·다음](../../design/operating-image-native-preflight.md) · [검증](../../evidence/operating-image-native-preflight-2026-10-31.json).
 관련36전체파일 **1,624수집/1,624실행/1,624통과(신규190)**·같은4,607 SHA·새930/cbf579f8 설치1,624재검증이다.

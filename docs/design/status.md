@@ -1,4 +1,20 @@
-# v0.829 후속 현재 — 원래 이미지 메타데이터·총량 보정과 실제 RAM 확인 완료
+# v0.829 후속 현재 — 두 실제 노드 설치·원본 이미지 캐시 준비와 재검증
+
+[실제 수용·복구·다음 구현](operating-native-cache-actual.md) · [검증](../evidence/operating-native-cache-actual-2026-10-31.json).
+workstation1과 Spark에 같은 930파일 제품을 새 경로로 설치하고, 각 vendor+pause 이미지의 native cache 준비·새 프로세스 재검사를 완료했다.
+상태는 `OfflineImageCacheVerifiedNotAdmitted`다. GPU 실행·사용자 LWS·중앙 정산·물리 반환 수용은 아직 아니다.
+기존 pilot/worker·node/helper UID와 boot·중앙 DB/source는 유지했다. 임시 Pod/정책 4개는 알려진 UID로 정리했다.
+AMD의 재생성 가능한 옛 uv 다운로드 cache 27개만 공식 명령으로 비웠다. 원본 입력·기존 설치·DB는 보존했다.
+실제 kubelet 5% 여유 기준을 유지한 최종 용량 계획은 두 노드 모두 들어갔다. 공간 예약이나 미래 보장은 아니다.
+공개 전달 8artifact/2manifest는 backup에 보존했다. 제품/script/TEST 변경과 이번 pytest 실행은 0이다.
+직전 동일 코드의 관련 1,624통과·별도 설치 1,624통과·Go race297/일반137은 이력이다. 전체 33,209는 수집만이다.
+
+**다음 필수 P1-O3/R2:** 실제 child의 무거운 이미지 준비를 reserve 전으로 연결하고, 실제 member binding 뒤 현재 권한·원래 live FD·이미지 pin을 재검사한다.
+기존 preflight/route barrier를 다시 만들거나 30초 시작 창·60초 실행 제한을 늘리지 않는다. 실패/경쟁/재시작 시험을 함께 닫는다.
+이후 같은 실제 GPU/LWS/TLS·raw/headACK/current·유실/재전송/재시작·기존 원자정산/claim·지원 다중노드 → 동일 P2/P3/RC·최종 고정 전수다.
+설치/캐시 준비를 반복하거나 선택 기능을 추가하지 않는다. 첫 배포판은 미완료다.
+
+# v0.829 후속 이력 — 원래 이미지 메타데이터·총량 보정과 실제 RAM 확인 완료
 
 [구현·실제/로컬 범위·다음](operating-image-native-preflight.md) · [검증](../evidence/operating-image-native-preflight-2026-10-31.json).
 기존 metadata/CNI3을 보존한 명시적 native-image7cap과 원래 GPU parent14(FSETID1추가)를 연결·현재/FD/CAS/Owned 복구를 유지했다.
