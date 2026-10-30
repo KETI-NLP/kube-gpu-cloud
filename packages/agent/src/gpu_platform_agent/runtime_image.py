@@ -14,6 +14,7 @@ import re
 import stat
 import tarfile
 from dataclasses import asdict, dataclass
+from decimal import Decimal
 from typing import Any
 
 from gpu_platform_evidence import digest
@@ -237,9 +238,10 @@ class _LayerTreeIndex:
             self.tree.pop(at, None)
 
 
-def layer_tree(source, tree):
+def layer_tree(source, tree, *, locations=None, timestamps=None):
     """Lower-layer-only whiteouts, exact metadata and real hardlink relations."""
     entries: list[tuple[str, dict[str, Any]]] = []
+    times: dict[str, int] = {}
     seen = set()
     with tarfile.open(fileobj=BoundedReads(source), mode="r:") as archive:
         for member in archive:
@@ -252,6 +254,10 @@ def layer_tree(source, tree):
             if not path:
                 check(member.isdir())
                 continue  # OCI initial root attributes are not part of this profile.
+            if timestamps is not None:
+                value = Decimal(str(member.pax_headers.get("mtime", member.mtime))) * 1000000000
+                check(value.is_finite() and -(2**63) < value < 2**63)
+                times[path] = int(value)
             basename = path.rsplit("/", 1)[-1]
             if basename.startswith(".wh."):
                 check(member.isfile() and member.size == 0)
@@ -278,7 +284,12 @@ def layer_tree(source, tree):
                 check(payload is not None)
                 content, size = hashed(payload, maximum=MAX_BYTES)
                 check(size == member.size)
-                entries.append((path, attrs | {"type": "file", "size": size, "sha256": content}))
+                node = attrs | {"type": "file", "size": size, "sha256": content}
+                entries.append((path, node))
+                if locations is not None:
+                    # Retain the original object too: overwritten nodes must
+                    # not have their Python id reused for another file origin.
+                    locations[id(node)] = (node, member.offset_data)
     # Whiteouts apply before all new entries, independent of tar entry order.
     lower = tree.copy()
     indexed = _LayerTreeIndex(tree)
@@ -294,9 +305,15 @@ def layer_tree(source, tree):
                 check(basename[4:])
                 indexed.erase((parent + "/" if parent else "") + basename[4:])
     pending = []
+
+    def remember(node, at):
+        if timestamps is not None:
+            timestamps[id(node)] = (node, at)
+
     for path, node in entries:
         if node["type"] == "whiteout":
             continue
+        stamp = times.get(path)
         path = parent_path(tree, path)
         old = tree.get(path)
         if node["type"] != "directory" or old is None or old["type"] != "directory":
@@ -305,24 +322,27 @@ def layer_tree(source, tree):
             target = parent_path(tree, node["target"])
             other = tree.get(target)
             if other is None:
-                pending.append((path, target, node))
+                pending.append((path, target, node, stamp))
                 continue
             check(other["type"] == "file")
             check(all(node[k] == other[k] for k in ("mode", "uid", "gid", "xattrs")))
             indexed.put(path, other)
+            remember(other, stamp)
         else:
             indexed.put(path, node)
+            remember(node, stamp)
         check(len(tree) <= MAX_ENTRIES)
     while pending:
         rest = []
-        for path, target, node in pending:
+        for path, target, node, stamp in pending:
             other = tree.get(target)
             if other is None:
-                rest.append((path, target, node))
+                rest.append((path, target, node, stamp))
             else:
                 check(other["type"] == "file")
                 check(all(node[k] == other[k] for k in ("mode", "uid", "gid", "xattrs")))
                 indexed.put(path, other)
+                remember(other, stamp)
         check(len(rest) < len(pending))
         pending = rest
 
@@ -389,8 +409,9 @@ def archive_storage(path, reference, architecture, *, block_size):
         raise RuntimeImageError() from None
 
 
-def _archive_tree(path, reference, architecture, *, storage_block_size=None):
+def _archive_tree(path, reference, architecture, *, storage_block_size=None, preparation=False):
     try:
+        check(type(preparation) is bool and not (preparation and storage_block_size is not None))
         check(
             storage_block_size is None
             or type(storage_block_size) is int
@@ -507,6 +528,8 @@ def _archive_tree(path, reference, architecture, *, storage_block_size=None):
                 tree: dict[str, Any] = {}
                 expanded = 0
                 storage = []
+                locations: dict[int, tuple] = {}
+                timestamps: dict[int, tuple] = {}
                 for d, expected in zip(layers, ids, strict=True):
                     f = blob(d, LAYERS)
                     decoded = gzip.GzipFile(fileobj=f) if LAYERS[d["mediaType"]] else f
@@ -524,7 +547,32 @@ def _archive_tree(path, reference, architecture, *, storage_block_size=None):
                     check("sha256:" + h.hexdigest() == expected)
                     check(identity(before) == identity(os.fstat(fd)))
                     decoded.seek(0)
-                    layer_tree(decoded, tree)
+                    if preparation:
+                        local: dict[int, tuple] = {}
+                        layer_tree(decoded, tree, locations=local, timestamps=timestamps)
+                        member = members[descriptor(d, LAYERS)]
+                        locations.update(
+                            {
+                                key: (
+                                    node,
+                                    member.offset_data,
+                                    member.size,
+                                    LAYERS[d["mediaType"]],
+                                    at,
+                                )
+                                for key, (node, at) in local.items()
+                            }
+                        )
+                        live = {id(n) for n in tree.values() if n["type"] == "file"}
+                        locations = {key: value for key, value in locations.items() if key in live}
+                        check(live == locations.keys())
+                        all_live = {id(n) for n in tree.values()}
+                        timestamps = {
+                            key: value for key, value in timestamps.items() if key in all_live
+                        }
+                        check(all_live == timestamps.keys())
+                    else:
+                        layer_tree(decoded, tree)
                     check(identity(before) == identity(os.fstat(fd)))
                     if storage_block_size is not None:
                         storage.append(_storage_tree(tree, storage_block_size))
@@ -535,6 +583,16 @@ def _archive_tree(path, reference, architecture, *, storage_block_size=None):
                     tree_digest(tree, {p: id(n) for p, n in tree.items() if n["type"] == "file"}),
                     original_config,
                 )
+                if preparation:
+                    return (
+                        *result,
+                        dict(
+                            tree=tree,
+                            locations=locations,
+                            timestamps=timestamps,
+                            archive_pin=identity(before),
+                        ),
+                    )
                 if storage_block_size is None:
                     return result
                 report = {

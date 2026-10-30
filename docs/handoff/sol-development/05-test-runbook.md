@@ -1,6 +1,18 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-31 현재 — 기존 full verifier의 저장량 보고·실제 FS 사전검사
+## 2026-10-31 현재 — 최종 rootfs 작성·실패/경쟁/재시작·설치 검증
+
+[계약·실제/합성 구분·다음](../../design/operating-final-image-preparation.md) · [검증](../../evidence/operating-final-image-preparation-2026-10-31.json).
+직전11전체파일에 `test_runtime_image_prepare.py`를 더한12전체파일 **523수집/523실행/523통과(신규70)**다.
+고정4,595 SHA·최종929/1e1e42f7 offline7wheel/31의존성 설치523재검증·제품 source bridge0·실패/오류/skip0·경고2·TMP PG pidfile0이다.
+전체 **32,975는 수집만/전수0**·기존32,905 ID 유지+70·Ruff/format4·mypy3·diff 통과다. 중간 소스517/522·집중70/226·두 실행은 가산하지 않는다.
+합성76-layer 최종 inode만 기록·whiteout/opaque/forward link·같은 내용 별도 inode·mtime ns·parent0700/root0755·hardlink inode 단위·ENOSPC·원문/경로/내용 경합·병렬·프로세스 종료/재시작을 시험했다.
+초기516통과/1실패의 예전 설치 Python 모듈 부재를 보존·이번 설치 Python으로 실행기만 보정했고 최종 소스 안정화 후 전부 재검증했다.
+실제 vendor2의 최종 origin/mtime는 같은 verifier SHA로 조회·기존 manifest/config/tree 일치다. 실제 host 전개·native 등록·GPU 실행·60초 여정 수용으로 표시하지 않는다.
+private audit164·직전73 SHA·SQL66/lock/원본11/동결45/보존35DB 유지·실제 host/DB/Unknown/Credit 변경0이다.
+다음 시험은 추가 전체 복사 없는 native-cache 등록·총용량/caller/current/FD·실패/경쟁/재시작·reserve 전 준비/60초 실행 연결→실제FIRST/GPU/LWS/기존정산→동일P2/P3/RC다.
+
+## 2026-10-31 이력 — 기존 full verifier의 저장량 보고·실제 FS 사전검사
 
 [구현·실패/실제 범위·다음](../../design/operating-image-storage-preflight.md) · [검증](../../evidence/operating-image-storage-preflight-2026-10-31.json).
 직전10전체파일에 `test_runtime_image_storage.py`를 추가한11전체파일 **453수집/453실행/453통과(신규49)**다.

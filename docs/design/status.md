@@ -1,4 +1,18 @@
-# v0.829 후속 현재 — 실제 이미지 저장량 사전검사·기본 native 전개 용량 문제 확인
+# v0.829 후속 현재 — 최종 이미지 파일만 준비하는 로컬 구현 완료
+
+[계약·구현·실제/합성 구분·다음](operating-final-image-preparation.md) · [검증](../evidence/operating-final-image-preparation-2026-10-31.json).
+같은 full verifier의 최종 원문 위치/mtime로 새 전용 child만 작성하고 기존 실제 rootfs 검증을 재사용한다.
+중간 layer 복사/새 이미지·회계기0·원문/current pin·부분 결과 보존·경쟁/재시작 거절·비root root 탐색/진짜 inode 단위를 검증했다.
+관련12전체파일 **523수집/523실행/523통과(신규70)**·새929/1e1e42f7 offline7wheel/31의존성 설치523재검증이다.
+전체 **32,975는 수집만/전수0**·고정4,595 SHA·실패/오류/skip0·잔여TMP PG0·SQL66/lock/원본11/동결45/보존35DB 유지다.
+실제 vendor2 원문의 최종 origin/mtime와 기존 tree가 일치했다. 조회 verifier SHA는 최종 코드와 같지만 전체 조회 v2를 최종 v4로 표시하지 않는다.
+전체 GPU rootfs host 작성·containerd 등록·GPU/native/LWS/정산은0이다. 기존 host18c/중앙41b8353f/gateway fa36542f·단일 worker/UID/boot/Ready 유지다.
+
+**다음 P1-O3/R2:** 이번 rootfs의 추가 전체 복사 없는 원래 image/config/ChainID native-cache 등록·총용량/caller 권한/current/FD·실패/경쟁/재시작·reserve 전 준비/60초 실행 연결→
+필요한 보정 공급·완전 operating-v4 template/제한 executor GET·원래 FD·사전policy/pin/NRI/실제 Group→같은 실제GPU/LWS/TLS·raw/headACK/current/유실·재전송·재시작·
+기존 원자정산/claim·지원다중노드→동일P2/P3/RC·최종 고정전수다. bounded 준비 전체/805GB 문제의 실제 해결은 아직 미수용이며 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 실제 이미지 저장량 사전검사·기본 native 전개 용량 문제 확인
 
 [구현·실측/계산 구분·실패/다음](operating-image-storage-preflight.md) · [검증](../evidence/operating-image-storage-preflight-2026-10-31.json).
 같은 full OCI verifier에 read-only layer별 저장량 보고를 연결·양 노드 실제 ext4/4096-byte geometry·여유를 조회했다.

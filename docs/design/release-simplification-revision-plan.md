@@ -1,6 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — native 이미지 전개의 불필요한 전체 복사 비용 확인
+## v0.829 후속 현재 — 불필요한 중간 이미지 복사 제거 구현
+
+[구현·범위·다음](operating-final-image-preparation.md) · [검증](../evidence/operating-final-image-preparation-2026-10-31.json).
+같은 검증기의 최종 원문 위치/mtime로 최종 파일만 새 child에 쓴다. 새로운 이미지·snapshotter·회계기 없이 원래 full rootfs/current 검사를 유지했다.
+부족한 실제 inode와 hardlink 경로 수를 구분했고, 비공개 host parent 안의 container root0755·mtime 보존으로 사용자 실행 동작을 준비했다.
+관련523/신규70·최종1e1e42f7 설치523재검증·전체32,975 수집만·실제 vendor2의 같은 verifier origin/mtime 조회다. host/native/GPU/DB/Unknown 변경0이다.
+
+아직 containerd/native에 연결하지 않았다. 다음은 추가 전체 복사 없는 원래 image/config/ChainID cache 등록·총용량/caller/current/FD·실패/경쟁/재시작·reserve 전 준비/60초 실행 연결이다.
+필요한 보정 공급·완전 template/현재 권한/원래 FD·사전policy/pin/NRI→같은 실제GPU/LWS/원문/기존정산/claim·다중노드→동일P2/P3/RC·고정전수를 유지한다.
+실제805GB 문제 해결·첫 배포판 완료로 확대하지 않고, 완료 회전/worker 전환 반복이나 새 GPU/driver/Rancher 이동을 조건으로 늘리지 않는다.
+
+## v0.829 후속 이력 — native 이미지 전개의 불필요한 전체 복사 비용 확인
 
 [실측/계산·구현·다음](operating-image-storage-preflight.md) · [검증](../evidence/operating-image-storage-preflight-2026-10-31.json).
 기존 full verifier에 저장량 보고를 추가해 실제 FS geometry와 대조했다. 작은 TAR를 근거로 큰 native unpack을 바로 실행하지 않았다.

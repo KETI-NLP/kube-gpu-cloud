@@ -1,6 +1,19 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 실제 저장 geometry·native cold 전개의 필수 용량 보정
+## v0.829 후속 현재 — bounded 최종 rootfs 작성 구현·native 연결 잔여
+
+[구현·검증 범위·다음](../../design/operating-final-image-preparation.md) · [검증](../../evidence/operating-final-image-preparation-2026-10-31.json).
+같은 full OCI/tree verifier에서 최종 파일 위치/mtime를 유도해 중간 복사 없이 새 child만 작성한다. 실패/경쟁/재시작·hardlink·현재 pin·mtime·root 탐색을 수용했다.
+관련523통과/신규70·최종929/1e1e42f7 offline설치523재검증·전체32,975 수집만이다. 실제 vendor2의 원문 origin/mtime 조회는 host 전개가 아니다.
+host18c/중앙41b8353f/gateway fa36542f·원래 단일 worker/UID/boot/Ready·DB/Unknown/Credit을 유지했다.
+
+**다음 필수 P1-O3/R2:** 같은 TLS Draft/profile generation2를 유지하고 필요한 시점에 현재 권한/만료를 재검사한다.
+이번 최종 rootfs를 다시 전체 복사하지 않는 원래 image/config/ChainID native-cache 등록·전체 저장량/caller 권한/current/FD·실패/경쟁/재시작을 구현·시험한다.
+reserve 전 준비와60초 실행 한도의 실제 연결·필요한 보정 공급·완전 operating-v4 template/제한 executor GET·원래 FD·사전policy/pin/NRI/현재 Group→
+같은 실제GPU/LWS/TLS/원문/headACK/current/유실·재전송·재시작·기존 독립심사/원자 usage·원장·Credit 정산/정산후claim·지원다중노드→동일P2/P3/RC다.
+bounded 준비 전체·실제 GPU rootfs 전개/등록/정산은 미완료다. 완료 준비/worker 전환·무관한 회전·새 GPU/driver/Rancher 이동·Unknown 강제 회수는 반복/추가하지 않는다.
+
+## v0.829 후속 이력 — 실제 저장 geometry·native cold 전개의 필수 용량 보정
 
 [구현·실측/추정·실패/다음](../../design/operating-image-storage-preflight.md) · [검증](../../evidence/operating-image-storage-preflight-2026-10-31.json).
 같은 full verifier의 layer별 저장량 보고·실제 FS 조회를 구현했다. workstation1의 기본 native 전개 계산805.06GB/10,933,813inode는
