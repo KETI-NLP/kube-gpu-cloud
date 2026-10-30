@@ -1,0 +1,57 @@
+{
+  "date": "2026-10-30",
+  "source_commit": "706bbe7a",
+  "schema": "064",
+  "kind": "Public-source feasibility decision and existing local regressions, not implementation or actual GPU acceptance",
+  "root": "/home/san/backup/gpu_platform/platform/.local/backend-completion-review-20261030",
+  "public_archive_sha256": "f30d4c20feda9f570a69084573a72423067e1e2d46c50ca58c391664872a9e01",
+  "public_source_assertions": 8,
+  "public_source_assertions_are_pytest_cases": false,
+  "related": {
+    "collected": 131,
+    "executed": 131,
+    "passed": 131,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 2,
+    "junit_seconds": 46.104,
+    "wall_seconds": 47.51158297993243,
+    "exit": 0,
+    "files": {
+      "tests/test_first_release_required_boundaries.py": 5,
+      "tests/test_runtime_gpu_driver.py": 74,
+      "tests/test_rm_backing_obligations.py": 34,
+      "tests/test_rm_root_free_decode.py": 18
+    },
+    "GPU_and_Root_positive_inputs": "synthetic fixtures, not actual pilot authority"
+  },
+  "tracked_source_before_and_after": {
+    "files": 4498,
+    "same": true,
+    "manifest_sha256": "4fa03cc643fe91d962c95deb47291e90213bb2f0b6323ee56de25d1750642886"
+  },
+  "artifacts": {
+    "verify.py": "0b9b72790c342a7f796265041aedb53f79e446989094336f666810823afa861c",
+    "public-source.json": "c88cbd4fd96178a29fd635f3ad31019b7e6d72fd0a17cfb6606f6ceac599ea4c",
+    "result.json": "572506e0f3ae3d746590a50c85182f2650ee59f89beca0e6baf69c4bb70d790e",
+    "source-before.json": "4fa03cc643fe91d962c95deb47291e90213bb2f0b6323ee56de25d1750642886",
+    "source-after.json": "4fa03cc643fe91d962c95deb47291e90213bb2f0b6323ee56de25d1750642886",
+    "junit.xml": "794f26615eec40d6eae431723518749377e37eb443ceaa4b70c4f806ea7d0a9a",
+    "pytest.log": "aca33d6ebf77f2a23e37a1aab1a1331429b9403b8c3e956b5d5c065716e01223",
+    "command.json": "c1c3089a11826231ab8fcb590a72459f9e1168db93522178ce43f7ecd08152c4",
+    "process.json": "477c5e181e2e618829e5ef24306a1a20143e50ab556ffa40f1e32fb8d5ca4e4a"
+  },
+  "whole_project_collected_this_increment": 0,
+  "whole_project_executed_this_increment": 0,
+  "new_product_script_or_TEST_implementation": false,
+  "actual_cluster_or_GPU_operations": 0,
+  "new_tmp_PG_pidfiles": 0,
+  "historical_private_raw_recovered": false,
+  "all_NVIDIA_backends_impossible_proved": false,
+  "higher_kubeconfig_required": false,
+  "physical_backend_qualified": false,
+  "goal_change_applied": false,
+  "release_complete": false,
+  "next": "Obtain a supported production completion contract for current devices, or obtain a user decision redefining first-release operating acceptance; no automatic guard/diagnostic expansion."
+}

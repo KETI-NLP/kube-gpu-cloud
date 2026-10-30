@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — NVIDIA 수출 참조의 종료 누락 보정 / 관련610 통과
+## v0.829 후속 현재 — P1-O3/R2 반환 계약 미확보 / 목표 결정 대기
+
+[판단·근거·다음 결정](../../design/release-backend-feasibility-decision.md) · [검증](../../evidence/release-backend-feasibility-decision-2026-10-30.json). 더 높은 kubeconfig가 필요한 차단이 아니다. 기존 유일 backend의 현재 두 GPU 적용 공백과 Root-Free/최종 backing 해제의 차이를 구분한다. 새 공개580 archive의 지연 해제 분기를 확인했지만 긍정적인 전체 target 완료 계약은 미확보다. 이번 새 제품/script/TEST 구현0·관련4전체파일131수집/실행/통과·전체 수집/전수0·cluster/GPU/35DB 작업0이다.
+
+**먼저 필요한 결정:** 현 장비용 생산 완료 계약을 확보해 현재 목표대로 구현할지, 독립 물리 backing 증명 연구를 첫 배포 운영 수용 계약과 분리할지 결정한다. 사용자 결정 전 목표/정산 기준을 바꾸지 않는다. 반복 선택 진단/거절 guard·설치/승인 재요청을 다음 티켓으로 생성하지 않는다. 계약 확정 뒤 backend 구현/관련 시험→같은 실제P1/source/Raw/headACK/current·비영GPU/LWS/지원 다중노드 중앙 정산→동일P2/P3/RC·최종 고정 전수다. 첫 배포판은 미완료다.
+
+## v0.829 후속 이력 — NVIDIA 수출 참조의 종료 누락 보정 / 관련610 통과
 
 [계약·실패·미완료](../../design/exported-reference-end-guard.md) · [검증](../../evidence/exported-reference-end-guard-2026-10-30.json). 종료/observer_idle이 알려진 `nv_dmabuf` 수출 FD를 조용히 누락하지 않도록 보정했다. live admission/wire/회계·Unknown은 유지하고 기존 TEST2fixture의 각2줄만 추가·단언은 그대로다. 같은4496 SHA·관련14전체파일 **610/610/610(신규30)**·실패/오류/skip0·경고3·전체32,270은 수집만/전수0이다. 첫 부분376/예비26 가산0·개발915/e786 미공급·실제 GPU/35DB 작업0이다.
 

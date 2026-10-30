@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — NVIDIA 수출 참조의 종료 누락 보정 / 관련610 통과
+## v0.829 후속 현재 — 반환 계약의 미해결을 목표 결정으로 명시
+
+[차단 판단·선택지](release-backend-feasibility-decision.md) · [검증](../evidence/release-backend-feasibility-decision-2026-10-30.json). 반복 승인이 아니라 현 GPU/driver용 생산 반환 계약이 미확보다. 새 공개580의 descriptor 지연 해제 분기로 Root-Free 성공만을 전체 반환으로 구현할 수 없음을 확인했다. 관련4전체파일131수집/실행/통과·제품/script/TEST 변경0·실제GPU/전수0이다.
+
+지원 완료 계약을 확보하거나 독립 물리 backing 증명 연구와 첫 배포 운영 수용의 분리를 사용자와 결정해야 한다. 이번에 후자를 승인받거나 목표/정산 조건을 바꾼 것은 아니다. 선택 진단/거절 검사 증분의 자동 반복을 중단하고, 계약 확정 뒤 같은 실제P1→동일P2/P3/RC·고정 전수로 재개한다. 기존 Unknown/Credit·물리 반환/fence의 추정 금지·보존 자료는 유지하며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — NVIDIA 수출 참조의 종료 누락 보정 / 관련610 통과
 
 [계약·실패·미완료](exported-reference-end-guard.md) · [검증](../evidence/exported-reference-end-guard-2026-10-30.json). 문자 장치 목록과 다른 알려진 수출 참조의 누락을 보정했다. 새 authority/회계기·global queue/heap0 조건이 아니라 종료 관측의 거절 검사이며 live admission/wire는 유지한다. source4496·관련14전체파일610수집/실행/통과·신규30·전체32,270은 수집만이다. 첫 부분376/예비26은 가산0·개발915/e786 미공급·실제 GPU/35DB 작업0이다.
 

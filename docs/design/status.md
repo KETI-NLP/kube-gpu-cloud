@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — NVIDIA 수출 참조의 종료 누락 보정 / 관련610 통과
+# v0.829 후속 현재 — 반환 backend 계약 미확보 / 목표 결정 대기
+
+[차단 원인·근거·선택지](release-backend-feasibility-decision.md) · [검증](../evidence/release-backend-feasibility-decision-2026-10-30.json). 차단은 추가 Kubernetes 권한/설치 승인이 아니다. 새 공식580 archive에서 Free RPC 대기와 공유 descriptor의 지연 해제 분기를 확인했지만 해당 실행의 backing 전체 반환 계약은 확보하지 못했다. Root-Free 성공만으로 새 physical 권위를 만들지 않는다. 모든 대안 불가능/H200 필요라는 결론도 아니다.
+
+제품/script/TEST 변경0·관련4전체파일 **131수집/131실행/131통과**·실패/오류/skip0·경고2·같은 tracked4498 SHA·JUnit46.104초다. 공개 소스 assertion8은 pytest 수에 더하지 않는다. 전체 프로젝트 수집/전수0·실제 cluster/GPU/35DB 작업0·옛 `/tmp` 원문 복구0이다. 개발915/e786·실제 ARM915/8863·중앙317 유지·첫 배포판 미완료다.
+
+**다음:** 현 장비용 생산 완료 계약/외부 근거를 확보하거나, 독립 물리 backing 증명 연구와 첫 배포 운영 수용 계약을 분리할지 사용자가 결정해야 한다. 목표/정산 기준은 아직 변경하지 않았다. 같은 차단이 반복된 상태에서 선택 진단/거절 검사를 더하는 자동 진행을 중단한다. 계약 확정 뒤 구현·실패/공유/경쟁/재시작→같은 실제 P1 비영GPU/LWS/지원 다중노드 중앙 정산→동일P2/P3/RC·최종 고정 전수로 재개한다. 근거 없는 완료 날짜는 제시하지 않는다.
+
+# v0.829 후속 이력 — NVIDIA 수출 참조의 종료 누락 보정 / 관련610 통과
 
 [계약·실패·수용 경계](exported-reference-end-guard.md) · [검증](../evidence/exported-reference-end-guard-2026-10-30.json). 문자 장치 rdev만 보던 종료 census가 합성 `nv_dmabuf` 일반 FD를 누락하는1실패를 재현·보정했다. 종료/observer_idle에만 bounded fdinfo·inode/current 거절 검사를 더하고 live admission·wire·중앙 회계는 유지했다. 새 물리 backend/권위는 아니다. 기존 TEST2fixture의 각2줄만 보충·나머지 AST/단언 보존이다.
 
