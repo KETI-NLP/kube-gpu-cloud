@@ -1,0 +1,103 @@
+{
+  "date": "2026-10-30",
+  "base_commit": "8575d1a9ac5d22d47e05384e1698642dd4f3b513",
+  "version": "v0.829-followup",
+  "schema": 66,
+  "implementation": {
+    "explicit_v4_member_prepare_complete_and_current_bound_resolution": true,
+    "original_frame_preserves_supplied_operating_source_and_session": true,
+    "explicit_v4_whole_template_declaration_preflight_without_driver_or_source_IO": true,
+    "v2_observation_and_v3_mandatory_ALL_preserved": true,
+    "mode_fallback_or_mixed_physical_observation_inputs_allowed": false,
+    "preflight_is_source_head_pin_execution_release_or_accounting_authority": false,
+    "new_source_key_epoch_or_session_minted": false,
+    "central_API_accounting_journal_claim_or_SQL_changed": false,
+    "new_accountant": false,
+    "old_TEST_files_changed": false
+  },
+  "related_tests": {
+    "whole_files": 12,
+    "same_source_files_before_after": 4546,
+    "collected": 499,
+    "executed": 499,
+    "passed": 499,
+    "new_cases": 28,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 2,
+    "pytest_and_runner_exit": 0,
+    "fresh_TMP_PG_pidfiles_after_exit": 0,
+    "remote_Pod_root_native_positive_ports_are_TEST": true,
+    "template_reopen_is_actual_original_host_restart_recovery_acceptance": false
+  },
+  "installed_new_tests_repeat": {
+    "collected": 28,
+    "executed": 28,
+    "passed": 28,
+    "failures_errors_skips": 0,
+    "product_imported_from_fresh_wheel_installation": true,
+    "development_test_dependency_bridge": true,
+    "product_src_bridge": false,
+    "duplicate_cases_added_to_related_unique_count": false
+  },
+  "diagnostic_runs_excluded_from_final_counts": {
+    "initial_installed_baseline_reproduction_failed": 1,
+    "fixed_source_before_change_reproduction_failed": 1,
+    "preliminary_new_source_focused_passed": 28,
+    "optional_installed_test_attempt_missing_pytest_collected": 0,
+    "missing_pytest_attempt_ended_and_original_material_retained": true
+  },
+  "full_project": {
+    "collected": 32497,
+    "previous_IDs_retained": 32469,
+    "new_IDs": 28,
+    "executed": 0,
+    "passed": 0,
+    "latest_fixed_full_regression_complete": false
+  },
+  "new_local_release_artifacts": {
+    "product_payload_files": 927,
+    "product_payload_sha256": "18c45577445c77bdb2f030af379985ca6d525938e4f4149148458a09e4bab2e8",
+    "payload_changed_files": ["gpu_platform_agent/runtime_member_resolution.py"],
+    "original_build_tool_SHA_files_preserved": 161,
+    "new_product_wheels": 7,
+    "fixed_dependency_wheels": 31,
+    "official_offline_CLI_executed": 27,
+    "official_runtime_imports": 54,
+    "official_recovery_help": 3,
+    "official_install_development_dependency_bridge": false,
+    "local_TLS_connections_observed": 34,
+    "separated_DB_roles": 5,
+    "migrate_bootstrap_check_schema": 66,
+    "migrate_bootstrap_check_replay_stable": true,
+    "fresh_TMP_PG_pidfiles_after_exit": 0,
+    "managed_DB_or_live_pilot_acceptance": false
+  },
+  "actual_cluster": {
+    "same_product_namespace": "gpu-platform-pilot-release-v0829",
+    "current_subject_node_namespace_helper_UID_boot_and_API_workers_metadata_same": true,
+    "API_and_workers_Ready": 4,
+    "actual_host_and_central_payload_sha256_unchanged": "41b8353f65ed000dc1aaf2169417b9e384c71ee5308a18f6509f301be65f39b9",
+    "new_development_payload_or_scripts_deployed": false,
+    "original_four_sources_keys_epochs_outboxes_changed": false,
+    "host_exec_Secret_DB_source_GPU_or_NRI_access_this_turn": false,
+    "actual_GPU_LWS_nonzero_settlement_claim_or_multinode_acceptance": false
+  },
+  "static_and_preservation": {
+    "ruff_check_and_format_files": 4,
+    "mypy_product_modules": 1,
+    "static_commands_exit0": 4,
+    "SQL001_through066_uv_lock_original11_frozen45_preserved": true,
+    "preserved35DB_access": false
+  },
+  "private_audit": ".local/regression-evidence/operating-member-path-20261030/audit.json",
+  "private_audit_sha256": "37c70137dd96e257e1e6ef2d0106730a5d3df697cf2cdd8b6b14ca13aa1ec803",
+  "private_audit_references": 76,
+  "next": [
+    "Keep same v0829 central: supply corrected agent and two installer scripts, reconcile original source/key/epoch and prospective installation/build binding without rewriting old evidence",
+    "Original bootstrap, pre-grant operating policy/pin and NRI/live custody; same actual nonzero GPU/LWS two S1/raw/archive/headACK, loss/retransmission/restart/current, independent review, existing atomic settlement and post-settlement claim; supported multinode",
+    "Same-install P2 full official user/limited-credential/recovery journey, P3 deployment/operations/restore/RPO-RTO/RC and final fixed full regression"
+  ],
+  "first_release_complete": false
+}

@@ -1,6 +1,18 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 두 노드927·같은 중앙 source4 연결 완료
+## v0.829 후속 현재 — 운영 v4의 공식 사용자 실행 템플릿 연결 보정
+
+[구현·실제 구분](operating-member-execution-path.md) · [검증](../evidence/operating-member-execution-path-2026-10-30.json).
+member prepare/현재 결합·원래 frame·whole-template 사전검사의 v4 누락을 보정했다.
+v3 필수 ALL·v2 관측과 원래 권한/native/graph를 보존·새 회계기/SQL/모드 fallback0이다.
+관련499수집/실행/통과(신규28)·같은4546 SHA·새927/18c45577 공식offline 설치/로컬TLS 여정 통과다.
+전체32,497은 수집만·실제 중앙/host927/41b8353f·원래 source4/키/epoch 유지·이번 실제GPU/NRI/정산0이다.
+
+다음은 같은 v0829 중앙을 보존한 수정 실행물/설치 script 공급·원래 source/설치 build binding 대조,
+원래 bootstrap·기동 전 운영 policy/pin·NRI/live custody→같은 실제GPU/LWS 원문/독립 심사/기존 정산/claim·지원 다중노드다.
+이어 동일P2/P3/RC·고정 전수이며 선언 검사 통과를 실제 권위로 올리거나 완료 중앙 설치·backing 연구·반복 승인을 되풀이하지 않는다.
+
+## v0.829 후속 이력 — 두 노드927·같은 중앙 source4 연결 완료
 
 [실제 범위·다음](operating-host-source-connection.md) · [검증](../evidence/operating-host-source-connection-2026-10-30.json).
 AMD 같은927 공식 설치·ARM 기존927 유지·같은 v0829에 allocation/운영 source4 등록/replay/FIRST·정상CLI16exit0이다.

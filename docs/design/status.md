@@ -1,4 +1,21 @@
-# v0.829 후속 현재 — 같은927 두 노드·새 중앙 source4 연결
+# v0.829 후속 현재 — 운영 v4의 공식 member/template 연결 공백 보정
+
+[구현·실제 배포 구분·다음](operating-member-execution-path.md) · [검증](../evidence/operating-member-execution-path-2026-10-30.json).
+실행 엔진의 운영v4를 받지 못하던 공식 member 준비/현재 결합·원래 frame source 결합·whole-template 사전검사를 연결했다.
+물리v3 ALL·v2 관측·원래 권한/graph/native 검사는 유지·모드 혼합/fallback 거절·기존 source/session만 결합한다.
+선언 검사는 source/head/pin·실행/반환·정산 권위가 아니며 중앙 회계/SQL/claim 변경0이다.
+
+같은4546 SHA·관련12전체파일 **499수집/499실행/499통과(신규28)**·실패/오류/skip0·새PG pidfile0이다.
+새 wheel에서28개 재검증(중복 가산0·시험 의존성 bridge만 사용)·별도 공식offline7wheel/31의존성·CLI27/import54·로컬TLS34/5DB역할/schema066 여정도 통과했다.
+새 개발927/`18c45577`·실제 중앙/host는 기존927/`41b8353f` 그대로·원래 source4/키/epoch 변경0이다.
+전체32,497은 수집만·전수 실행0·SQL001..066/lock/원본11/동결45·보존35DB 유지·실제GPU/NRI/DB 변경0이다.
+
+**다음 P1-O3/R2:** 같은 v0829 중앙을 유지·수정 agent/두 설치 script 공급과 원래 source/설치 build binding 대조→
+원래 host bootstrap·grant 전 운영 policy/pin·NRI/live custody→같은 실제 비영GPU/LWS의 두 S1/raw/headACK/current·유실/재전송/재시작·
+독립 심사/기존 원자 정산/정산 뒤 claim·지원 다중노드→동일P2/P3/RC·최종 고정 전수다.
+기존 source를 소급 변경하거나 완료 중앙 설치·내부 backing 연구·반복 승인을 다시 gate로 늘리지 않는다. 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 같은927 두 노드·새 중앙 source4 연결
 
 [실제 연결·다음](operating-host-source-connection.md) · [검증](../evidence/operating-host-source-connection-2026-10-30.json).
 workstation1의 같은927 공식 설치/CLI27/45artifact·Spark927 유지·각 allocation/운영 반환 source2개씩 총4개의 실제 등록/정확 replay/FIRST 초기화를 마쳤다.

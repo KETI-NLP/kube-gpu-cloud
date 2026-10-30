@@ -282,10 +282,13 @@ def bind_original_release_sources(execution, sources):
 
     Observation v2 has no release producers. Explicit v3 still requires the
     original driver and all three independently declared sources; failure never
-    switches modes. Full template/current/native checks remain subsequent.
+    switches modes. Explicit v4 uses only the supplied original operating
+    source/session; no new session, key or producer is minted here. Full
+    template/current/native checks remain subsequent.
     """
     from gpu_platform_agent.runtime_gpu_host_execution import (
         INFRASTRUCTURE_PROFILE,
+        OPERATING_PROFILE,
         RELEASE_PROFILE,
     )
     from gpu_platform_agent.runtime_gpu_release_sources import CLASSES
@@ -293,6 +296,29 @@ def bind_original_release_sources(execution, sources):
     from gpu_platform_evidence.runtime_gpu_driver import declaration as driver_declaration
 
     value = json.loads(canonical(execution))
+    if value["bound_profile"] == OPERATING_PROFILE:
+        from gpu_platform_agent.runtime_gpu_operating_sources import PROFILE as OPERATING_SOURCE
+        from gpu_platform_agent.runtime_gpu_operating_sources import inputs as operating_inputs
+
+        if any(
+            k in value
+            for k in (
+                "driver",
+                "release_sources",
+                "target_driver_observation",
+                "gsp_origin_observation",
+                "rm_history_observation",
+                "gsp_observer",
+                "observation_control",
+            )
+        ):
+            raise ValueError("OriginalNativeSourceBindingRejected")
+        operating_inputs(value["operating_release"])
+        supplied = json.loads(canonical(sources["operational_release"]))
+        if set(supplied) != {"session_id", "source"}:
+            raise ValueError("OriginalNativeSourceBindingRejected")
+        value["operating_release"] = operating_inputs(dict(profile=OPERATING_SOURCE, **supplied))
+        return value
     if value["bound_profile"] == INFRASTRUCTURE_PROFILE:
         if "driver" in value or "release_sources" in value:
             raise ValueError("OriginalNativeSourceBindingRejected")

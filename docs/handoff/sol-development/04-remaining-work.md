@@ -1,6 +1,24 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 같은927 두 노드·새 중앙 source4 연결 완료
+## v0.829 후속 현재 — 운영 v4의 공식 member/template 연결 보정 완료
+
+[구현·경계](../../design/operating-member-execution-path.md) · [검증](../../evidence/operating-member-execution-path-2026-10-30.json).
+v4 실행 엔진과 단절됐던 member 예약 전 준비/현재 결합·원래 frame source/session 결합·whole-template 사전검사를 보정했다.
+기존 v3 ALL·v2 관측·권한/native/graph 유지·모드 혼합/자동 fallback·새 source/session 발급0·중앙 회계/SQL 변경0이다.
+선언 사전검사는 실제 source/head/pin·GPU 반환/정산 수용이 아니다.
+
+같은4546 SHA·관련12전체파일499수집/실행/통과·신규28·실패/오류/skip0·새PG0·전체32,497은 수집만·전수 실행0이다.
+새 개발927/18c45577의7wheel/31의존성 공식 offline/CLI27/import54·로컬TLS34/분리5역할/schema066 여정과 별도 설치 신규28재검증을 마쳤다.
+실제 v0829 중앙/두host는927/41b8353f·원래 source4/키/epoch 그대로이며 새 공급/실제GPU/NRI/정산은0이다.
+SQL66/lock/원본11/동결45·보존35DB는 유지했다.
+
+**다음 필수 P1-O3/R2:** 같은 v0829 중앙을 유지·수정 agent/두 설치 script 실제 공급과 원래 source/설치 build binding 대조→
+원래 host bootstrap·grant 전 운영 policy/pin·NRI/live custody·같은 실제 비영GPU/LWS의 두 S1/raw/archive/headACK/current·
+유실/재전송/재시작·독립 심사/기존 원자 정산/정산 후 claim·지원 다중노드다.
+동일P2 전체 사용자/제한 자격/복구→P3 배포/운영/복구/RPO-RTO/RC·고정 전수로 이어간다.
+옛 source의 소급 변경·완료 중앙 설치 반복·내부 backing 연구/반복 승인/선택 기능을 새 gate로 추가하지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 같은927 두 노드·새 중앙 source4 연결 완료
 
 [실제 연결·경계](../../design/operating-host-source-connection.md) · [검증](../../evidence/operating-host-source-connection-2026-10-30.json).
 같은 v0829 중앙에 두 노드의 allocation/운영 반환 source4를 공식 등록·정확 replay·FIRST 초기화했다.

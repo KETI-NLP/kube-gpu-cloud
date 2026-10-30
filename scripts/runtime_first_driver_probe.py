@@ -24,6 +24,7 @@ from gpu_platform_evidence.runtime_gpu_driver import physical_declaration as dec
 
 PROFILE = "gpu-platform-first-nvml-all-readability/v1"
 OBSERVATION_PROFILE = "gpu-platform-first-observation-readability/v1"
+OPERATING_PROFILE = "gpu-platform-first-operating-declaration/v1"
 NVML_CALLS = frozenset(
     {
         "nvmlInit_v2",
@@ -122,11 +123,16 @@ def probe_template(document, expected_scope, current):
 
     v2 observation has no driver/release-source inputs or physical producer.
     v3 still requires its exact ALL query: never fallback after a failed query.
-    This is read-only compatibility, not Begin/Ready, admission or release.
+    Explicit v4 validates only its operating declaration, with no driver query,
+    source opening or native effects. It is not a pinned policy/Begin/Ready,
+    admission, current source/head proof or release authority.
     """
     from gpu_platform_agent.runtime_gpu_host_execution import (
         INFRASTRUCTURE_PROFILE,
         RELEASE_PROFILE,
+    )
+    from gpu_platform_agent.runtime_gpu_host_execution import (
+        OPERATING_PROFILE as OPERATING_EXECUTION,
     )
     from gpu_platform_agent.runtime_member_compile import prepare_template
     from gpu_platform_agent.runtime_rm_history_capture import (
@@ -148,6 +154,21 @@ def probe_template(document, expected_scope, current):
     # identity yet. Its original GPUMap carries the checked host scope here;
     # normal post-reservation member binding still supplies node/boot later.
     check(current() is None)
+    if execution["bound_profile"] == OPERATING_EXECUTION:
+        check(current() is None)
+        return dict(
+            profile=OPERATING_PROFILE,
+            bound_profile=OPERATING_EXECUTION,
+            scope=json.loads(canonical(expected_scope)),
+            template_sha256=digest(document),
+            operating_release_sha256=digest(execution["operating_release"]),
+            driver_query_required=False,
+            capture_started=False,
+            source_authenticated=False,
+            native_invoked=False,
+            quiescence_verified=False,
+            physical_or_execution_or_accounting_authority=False,
+        )
     if execution["bound_profile"] == RELEASE_PROFILE:
         return probe_execution(execution, expected_scope, current)
     check(execution["bound_profile"] == INFRASTRUCTURE_PROFILE)

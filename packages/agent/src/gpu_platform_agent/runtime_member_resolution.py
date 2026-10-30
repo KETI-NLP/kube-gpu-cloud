@@ -20,6 +20,7 @@ from gpu_platform_agent.runtime_gpu_host_execution import (
     DEFERRED_CREATE,
     DEFERRED_RUN,
     INFRASTRUCTURE_PROFILE,
+    OPERATING_PROFILE,
     RELEASE_PROFILE,
     _independent_inputs,
     check,
@@ -54,13 +55,18 @@ def _declaration(value, *, identity_pending):
     check(type(value) is dict and len(canonical(value)) <= 1048576)
     check(value.get("profile") == PROFILE)
     bound = value["bound_profile"]
-    check(bound in {EXECUTION_PROFILE, INFRASTRUCTURE_PROFILE, RELEASE_PROFILE})
+    check(bound in {EXECUTION_PROFILE, INFRASTRUCTURE_PROFILE, RELEASE_PROFILE, OPERATING_PROFILE})
     shape(
         value,
         "profile bound_profile allocation_plan source permission kubernetes native sandbox gpu network caller rpc protected_majors"
         + ("" if identity_pending else " member_selector")
-        + (" infrastructure" if bound in {INFRASTRUCTURE_PROFILE, RELEASE_PROFILE} else "")
+        + (
+            " infrastructure"
+            if bound in {INFRASTRUCTURE_PROFILE, RELEASE_PROFILE, OPERATING_PROFILE}
+            else ""
+        )
         + (" driver release_sources" if bound == RELEASE_PROFILE else "")
+        + (" operating_release" if bound == OPERATING_PROFILE else "")
         + (" sandbox_member_fields" if "sandbox_member_fields" in value else "")
         + (" create_member_fields" if "create_member_fields" in value else "")
         + (" target_driver_observation" if "target_driver_observation" in value else "")
@@ -71,6 +77,24 @@ def _declaration(value, *, identity_pending):
         # The only optional authoring recipe resolves before writable startup.
         # Full bound execution never accepts this field.
     )
+    if bound == OPERATING_PROFILE:
+        from gpu_platform_agent.runtime_gpu_operating_sources import inputs as operating_inputs
+
+        operating_inputs(value["operating_release"])
+        # Same closed v4 declaration as bound execution; no physical-mode
+        # fallback or optional observation hooks during independent authoring.
+        check(
+            not any(
+                k in value
+                for k in (
+                    "target_driver_observation",
+                    "gsp_origin_observation",
+                    "rm_history_observation",
+                    "gsp_observer",
+                    "observation_control",
+                )
+            )
+        )
     if "target_driver_observation" in value:
         from gpu_platform_evidence.runtime_target_driver import PROFILES as TARGET_DRIVERS
 
@@ -121,7 +145,7 @@ def _declaration(value, *, identity_pending):
         selector = value["member_selector"]
         check(scope == {key: selector[key] for key in scope})
     check(value["kubernetes"]["cluster_uid"] == scope["cluster_uid"])
-    if bound in {INFRASTRUCTURE_PROFILE, RELEASE_PROFILE}:
+    if bound in {INFRASTRUCTURE_PROFILE, RELEASE_PROFILE, OPERATING_PROFILE}:
         from gpu_platform_evidence.runtime_gpu_infrastructure import declaration as participants
 
         participants(value["infrastructure"])

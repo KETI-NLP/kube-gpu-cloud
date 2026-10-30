@@ -1,6 +1,32 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-30 현재 — 같은927 두 노드·독립 중앙 source4 연결
+## 2026-10-30 현재 — 운영 v4 공식 member/template 경로 검증
+
+[계약·실제 배포 구분](../../design/operating-member-execution-path.md) · [검증](../../evidence/operating-member-execution-path-2026-10-30.json).
+member의 prepare→실제 selector→현재 중앙/Pod graph→bound v4와 원래 frame source/session 결합,
+whole-template의 운영 선언 검사를 연결했다. v3 ALL·v2 관측·원래 native/current 검사는 유지한다.
+신규 `test_runtime_operating_member_path.py`의28개는 mode 혼합·scope/session/key 거절·각 현재성 확인의 철회·
+16경쟁/템플릿 다시 읽기·IO 없는 선언 검사·같은 source/session 보존을 확인한다. 실제 host 재시작 수용은 아니다.
+
+같은4546 SHA·관련12전체파일 **499수집/499실행/499통과(신규28)**·실패/오류/skip0·경고2·pytest/runner exit0이다.
+관련 파일은 새 파일과 `test_runtime_member_{prepare,compile,resolution}.py`, `test_runtime_first_driver_probe.py`,
+`test_runtime_first_observation_preflight.py`, `test_runtime_original_{source_binding,observation_frame,installer_startup}.py`,
+`test_runtime_gpu_{operating_sources,host_execution,release_sources}.py`다. 기존 TEST 수정0·source/native 양성은 TEST다.
+새 wheel의 설치 모듈에서도 신규28개를 재실행·통과했다. 이때 개발 시험 의존성만 bridge·제품 src bridge0·중복 가산0이다.
+초기 installed 기준/고정소스 각1실패·예비28통과·pytest 없는 제품 환경의 시도(수집0)는 최종499에 합산하지 않는다.
+
+별도 공식7wheel/31의존성 offline fresh install에는 개발 bridge0·CLI27/import54/recovery help3·
+실제 로컬TLS34/5DB역할/schema066 migrate→owner bootstrap→check/replay를 확인했다.
+새TMP PG pidfile0·보존35DB 접근0·SQL001..066/lock/원본11/동결45 유지·Ruff4/mypy1/diff 통과다.
+전체32,497 ID는 직전32,469+신규28·수집만/전수 실행0이다.
+감사76참조는 비공개 `.local/regression-evidence/operating-member-path-20261030/audit.json`에 고정했다.
+
+실제 cluster metadata/UID/boot는 직전과 같다. 실제 중앙/host927/41b8353f와 source4/키/epoch 유지·새18c45577 공급/GPU/NRI0이다.
+다음은 같은 v0829에서 수정 agent/설치 script 공급·원래 source/설치 binding 대조→원래 bootstrap/사전 운영 policy/pin/NRI/live custody→
+같은 실제GPU/LWS 원문/재전송/재시작/current·기존 독립 심사/원자 정산/정산 후 claim·지원 다중노드→동일P2/P3/RC·고정 전수다.
+선언 검사를 양성 source/head·실행/반환 권위로 올리지 않는다.
+
+## 2026-10-30 이력 — 같은927 두 노드·독립 중앙 source4 연결
 
 [실제 계약·다음](../../design/operating-host-source-connection.md) · [검증](../../evidence/operating-host-source-connection-2026-10-30.json).
 같은 v0829·현재 주체/UID/boot/helper/정확 API 목적지를 확인하고 기존 승인 범위에서 순차 실행했다.
