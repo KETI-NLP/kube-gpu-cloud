@@ -1,6 +1,21 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-31 현재 — 공개 GPU 이미지 복구·가상 tree 검증
+## 2026-10-31 현재 — 기존 full verifier의 저장량 보고·실제 FS 사전검사
+
+[구현·실패/실제 범위·다음](../../design/operating-image-storage-preflight.md) · [검증](../../evidence/operating-image-storage-preflight-2026-10-31.json).
+직전10전체파일에 `test_runtime_image_storage.py`를 추가한11전체파일 **453수집/453실행/453통과(신규49)**다.
+고정4,590 SHA·실패/오류/skip0·경고2·새TMP/잔여 PG pidfile0·보존35DB 미접촉이다.
+새928/5e3887df offline7wheel/31의존성에서도453재검증·제품 source bridge0·집중157/두 회귀 실행 합산0이다.
+전체 **32,905는 수집만/전수0**·기존32,856 ID 유지+신규49·Ruff/format3·mypy2·diff 통과다.
+
+동일4항목 기존 반환·모든 hash/diffID/footer/metadata/경로 거절·block geometry·hardlink의 동일 inode만 dedup·whiteout layer 누적·
+원래 FD와 최종 이름 경합·병렬·fresh-process 재계산·임의 provider/추출 거절·CLI 비밀 비출력을 시험했다.
+실제 두 OCI의 full verifier 결과와 직전 tree SHA가 같다. 개발 Python의 ARM 조사-11 실패는 보존·새 설치물 system Python으로 교차 확인했다.
+원래 AMD handle은 재시작하지 않았다. 스택 덤프 시점의 실패 원인을 확정하거나 ARM/노드/GPU 장애로 확대하지 않는다.
+실제 available vs cold copy/inode 계획량을 구분했다. helper RO flag는 host 본래 RO가 아니며 공간 관측은 예약/승인이 아니다.
+workstation1에서 위험한 기본 전개를 실행하지 않았다. 다음 시험은 bounded 이미지 준비기·동시/실패/재시작·전체 verifier/current 유지→실제FIRST/GPU/LWS/원문/기존정산→동일P2/P3/RC다.
+
+## 2026-10-31 이력 — 공개 GPU 이미지 복구·가상 tree 검증
 
 [구현·실패/실제 범위·다음](../../design/operating-gpu-image-supply.md) · [검증](../../evidence/operating-gpu-image-supply-2026-10-31.json).
 고정4,586 SHA의 `test_user_serving_offline_images.py`, `test_runtime_image.py`, `test_runtime_image_native.py`,

@@ -1,4 +1,22 @@
-# v0.829 후속 현재 — 실제 GPU 이미지 전송 복구·검증 병목 보정
+# v0.829 후속 현재 — 실제 이미지 저장량 사전검사·기본 native 전개 용량 문제 확인
+
+[구현·실측/계산 구분·실패/다음](operating-image-storage-preflight.md) · [검증](../evidence/operating-image-storage-preflight-2026-10-31.json).
+같은 full OCI verifier에 read-only layer별 저장량 보고를 연결·양 노드 실제 ext4/4096-byte geometry·여유를 조회했다.
+workstation1 available56.33GB 대 기본 cold native+한 active regular copy 계산805.06GB·inode10,933,813 대8,465,611이다.
+실제 사용량/예약이 아니며 metadata/content/archive·동시 변화는 별도다. 위험한 import/unpack은 시작하지 않았다.
+ARM 조사1회의 개발 Python SIGSEGV를 보존·새 설치물 system Python에서 원래 같은 이미지/tree 재검증·실제 GPU/driver 장애로 추정하지 않았다.
+
+관련11전체파일 **453수집/453실행/453통과(신규49)**·새928/5e3887df offline7wheel/31의존성 설치453재검증·실패/오류/skip0다.
+전체 **32,905는 수집만/전수0**·기존32,856 ID 유지·새TMP/잔여 PG pidfile0·보존35DB 미접촉이다.
+private audit73참조·직전194참조(소형191 SHA/대형3 exact pin)·SQL66/lock/원본11/동결45를 대조·보존했다.
+같은 host18c/중앙41b8353f/gateway fa36542f·단일 worker/UID/boot/Ready 유지·host/설정/권한/source/DB/GPU/native/LWS/정산 변경0이다.
+
+**다음 P1-O3/R2:** 같은 digest/config/tree·기존 native/현재 권한 검사를 보존하는 bounded 이미지 준비기 구현·실패/경쟁/재시작/용량 시험→
+필요한 보정 공급·완전 operating-v4 template/제한 executor GET·원래 startup/live FD·grant 전 policy/pin/NRI/실제 Group 권한→
+같은 실제GPU/LWS/TLS/원문/headACK/유실·재전송·재시작/current·기존 원자정산/정산후claim·지원다중노드→동일P2/P3/RC·고정전수다.
+bounded 준비기는 아직 제안/미구현이며 여유/계산을 실제 실행·GPU 반환 권위로 올리지 않는다. 완료 검증/worker 전환·무관한 회전은 반복하지 않는다. 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 실제 GPU 이미지 전송 복구·검증 병목 보정
 
 [구현·실제 범위·실패/다음](operating-gpu-image-supply.md) · [검증](../evidence/operating-gpu-image-supply-2026-10-31.json).
 같은 공개 캐시 GPU 이미지2를 확인·ARM exit0 잘림/4GiB 초과 tail 거절을 보존하고 원래 파일의54응답·잔여3,514,368바이트만 복구했다.

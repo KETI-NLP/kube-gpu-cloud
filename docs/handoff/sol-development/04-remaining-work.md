@@ -1,6 +1,19 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 실제 GPU 이미지 복구·가상 tree 검증 병목 보정
+## v0.829 후속 현재 — 실제 저장 geometry·native cold 전개의 필수 용량 보정
+
+[구현·실측/추정·실패/다음](../../design/operating-image-storage-preflight.md) · [검증](../../evidence/operating-image-storage-preflight-2026-10-31.json).
+같은 full verifier의 layer별 저장량 보고·실제 FS 조회를 구현했다. workstation1의 기본 native 전개 계산805.06GB/10,933,813inode는
+관측 available56.33GB/8,465,611inode를 넘는다. host import/unpack/추가 파일·GPU 실행은0이다.
+관련453통과/신규49·새5e3887df offline설치453재검증·전체32,905 수집만·host18c/중앙41b8353f/gateway fa36542f·source4/단일 worker 유지다.
+
+**다음 필수 P1-O3/R2:** 같은 TLS Draft `b82a1639-bccb-4102-9bce-333ed9d4e718`/profile `83d2085f-c479-40ee-8ce8-98271fdade66` generation2를 유지한다.
+같은 immutable 이미지·원래 full rootfs/native/current 검사를 유지하되 중간 전체 복사를 제한하는 준비기를 구현·실패/경쟁/재시작/용량·reserve 전 준비/실행시간 시험으로 닫는다.
+이는 다음 구현안이며 아직 구현/설치/수용한 것은 아니다. higher kubeconfig/새 GPU/driver/Rancher 이동·강제 공간/Unknown 회수는 해법으로 추가하지 않았다.
+필요한 보정 공급·완전 operating-v4 template·제한 executor GET·원래 FD/사전policy/pin/NRI·현재 Group→같은 실제GPU/LWS/TLS·raw/headACK/current/재전송/재시작·
+기존 독립심사/원자 usage·원장·Credit 정산/정산후claim·지원다중노드→동일P2/P3/RC·최종 전수다. 완료 검증/worker 전환·무관한 설치/회전을 반복하지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 GPU 이미지 복구·가상 tree 검증 병목 보정
 
 [구현·실제 범위·다음](../../design/operating-gpu-image-supply.md) · [검증](../../evidence/operating-gpu-image-supply-2026-10-31.json).
 공개 캐시 GPU 원문2 확인·ARM 잘림/32비트 tail 실패를 보존·원래 prefix SHA 후54응답으로 잔여3,514,368바이트 복구·backup 보존이다.

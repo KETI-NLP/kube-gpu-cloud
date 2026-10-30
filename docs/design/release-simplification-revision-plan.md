@@ -1,6 +1,19 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 실제 이미지 전송 결함과 검증 반복 비용 보정
+## v0.829 후속 현재 — native 이미지 전개의 불필요한 전체 복사 비용 확인
+
+[실측/계산·구현·다음](operating-image-storage-preflight.md) · [검증](../evidence/operating-image-storage-preflight-2026-10-31.json).
+기존 full verifier에 저장량 보고를 추가해 실제 FS geometry와 대조했다. 작은 TAR를 근거로 큰 native unpack을 바로 실행하지 않았다.
+workstation1의 cold regular copy805.06GB/inode10,933,813은 available56.33GB/8,465,611을 넘는다. host 쓰기·GPU/DB/Unknown 변경0이다.
+더 높은 kubeconfig·새 GPU·driver 교체·Rancher 이동·강제 삭제를 새 조건으로 늘리지 않았다.
+관련453/신규49·새5e3887df 설치453재검증·전체32,905 수집만·개발 interpreter -11 실패와 system Python 정상 재검증을 구분했다.
+
+다음 구현은 같은 승인 이미지/reference/config/tree·원래 native/current/회계 검사를 보존한 bounded 이미지 준비다.
+불필요한 중간 full-copy 저장 비용을 줄이는 필수 설치 보정이며, 아직 구현/수용된 기능이나 다른 snapshotter 지원 확대가 아니다.
+구현/실패·경쟁·재시작/용량/실행시간 시험→필요한 보정 공급·완전 template/원래 FD/제한 현재 권한·사전policy/pin/NRI→
+같은 실제GPU/LWS/원문/기존정산/claim·다중노드→동일P2/P3/RC·고정전수다. 기존자료/tenant/Unknown 경계를 유지하고 완료 단계 반복 없이 이어간다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 이미지 전송 결함과 검증 반복 비용 보정
 
 [구현·실제 범위·다음](operating-gpu-image-supply.md) · [검증](../evidence/operating-gpu-image-supply-2026-10-31.json).
 추가 관측기/회계기 대신 기존 공식 offline 이미지 경로를 연결했다. stdout exit0 잘림·helper tail의4GiB 초과 거절을 실제 확인했다.

@@ -352,8 +352,51 @@ def archive_config(path, reference, architecture):
     return _archive_tree(path, reference, architecture)[3]
 
 
-def _archive_tree(path, reference, architecture):
+def _storage_tree(tree, block_size):
+    """Full regular-file copies, hardlinks once; NOT measured disk usage.
+
+    No sparse/reflink sharing, inode/directory/xattr/journal overhead, cache
+    reuse or concurrent space reservation is assumed. Paths never leave here.
+    """
+    files = {id(node): node for node in tree.values() if node["type"] == "file"}
+    sizes = [node["size"] for node in files.values()]
+    return {
+        "entries": len(tree),
+        "directories": sum(node["type"] == "directory" for node in tree.values()),
+        "symlinks": sum(node["type"] == "symlink" for node in tree.values()),
+        "regular_paths": sum(node["type"] == "file" for node in tree.values()),
+        "regular_inodes": len(files),
+        "regular_payload_bytes": sum(sizes),
+        "regular_copy_bytes": sum(
+            (size + block_size - 1) // block_size * block_size for size in sizes
+        ),
+    }
+
+
+def archive_storage(path, reference, architecture, *, block_size):
+    """Read-only planning numbers from the SAME complete OCI verifier.
+
+    No extraction/import, snapshotter selection, grant, quota or accountant.
+    This report cannot attest existing physical allocation or reserve space.
+    """
     try:
+        check(type(block_size) is int)
+        report = _archive_tree(path, reference, architecture, storage_block_size=block_size)[4]
+        with opened(path, directory=False) as fd:
+            check(list(identity(os.fstat(fd))) == report["archive_pin"])
+        return report
+    except Exception:
+        raise RuntimeImageError() from None
+
+
+def _archive_tree(path, reference, architecture, *, storage_block_size=None):
+    try:
+        check(
+            storage_block_size is None
+            or type(storage_block_size) is int
+            and 512 <= storage_block_size <= 1048576
+            and storage_block_size & (storage_block_size - 1) == 0
+        )
         check(type(reference) is str and re.fullmatch(r"[^\s@]+@sha256:[0-9a-f]{64}", reference))
         check(architecture in {"amd64", "arm64"})
         with opened(path, directory=False) as fd, os.fdopen(os.dup(fd), "rb") as raw:
@@ -463,6 +506,7 @@ def _archive_tree(path, reference, architecture):
                 check(type(ids) is list and len(ids) == len(layers))
                 tree: dict[str, Any] = {}
                 expanded = 0
+                storage = []
                 for d, expected in zip(layers, ids, strict=True):
                     f = blob(d, LAYERS)
                     decoded = gzip.GzipFile(fileobj=f) if LAYERS[d["mediaType"]] else f
@@ -482,13 +526,39 @@ def _archive_tree(path, reference, architecture):
                     decoded.seek(0)
                     layer_tree(decoded, tree)
                     check(identity(before) == identity(os.fstat(fd)))
+                    if storage_block_size is not None:
+                        storage.append(_storage_tree(tree, storage_block_size))
                 check(identity(before) == identity(os.fstat(fd)))
-                return (
+                result = (
                     selected["digest"][7:],
                     content["config"]["digest"][7:],
                     tree_digest(tree, {p: id(n) for p, n in tree.items() if n["type"] == "file"}),
                     original_config,
                 )
+                if storage_block_size is None:
+                    return result
+                report = {
+                    "profile": "runtime-image-storage-plan/v1",
+                    "reference": reference,
+                    "architecture": architecture,
+                    "manifest_sha256": result[0],
+                    "config_sha256": result[1],
+                    "tree_sha256": result[2],
+                    "archive_pin": list(identity(before)),
+                    "archive_bytes": before.st_size,
+                    "block_size": storage_block_size,
+                    "decoded_layer_bytes": expanded,
+                    "layers": storage,
+                    "final_tree": storage[-1],
+                    "native_committed_regular_copy_bytes": sum(
+                        s["regular_copy_bytes"] for s in storage
+                    ),
+                    "native_one_active_regular_copy_bytes": storage[-1]["regular_copy_bytes"],
+                    "physical_usage_measured": False,
+                    "space_reserved": False,
+                    "allocation_fence_release_accounting_authority": False,
+                }
+                return (*result, report)
     except Exception:
         raise RuntimeImageError() from None
 
