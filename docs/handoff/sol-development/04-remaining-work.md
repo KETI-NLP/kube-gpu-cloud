@@ -1,6 +1,19 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 같은 실행영역 실제11객체·제한 worker Ready5 수용
+## v0.829 후속 현재 — 완료 scope 조회 보정·실제 route/placement 연결
+
+[구현·실제 범위·다음](../../design/operating-user-route-placement.md) · [검증](../../evidence/operating-user-route-placement-2026-10-30.json).
+정상 재확인 뒤 기존 owner 접근 조회가 막히는 결함을 보정·실행 supersession/현재 승인/TTL/UID·Failed 이력을 유지했다.
+같은 Ready5 scope에 route10·consumer2 자기 GET/SSR/SSAR·profile1/정확replay·운영자 placement-check를 수용했다.
+관련11전체파일197수집/실행/통과(신규16)·전체32,545는 수집만·예약/GPU/NRI/정산0·SQL66/보호 자료/보존35DB 유지다.
+개발927/a6199cec·실제 host18c45577/중앙41b8353f 유지·재빌드/설치/rollout0·직접SQL/새 회계기0이다.
+
+**다음 필수 P1-O3/R2:** 완료 scope/route/조회 검증을 반복하지 않는다. 현 profile의 gateway=null·프로그램 plain HTTP를 실제 사용자 추론 수용으로 올리지 않는다.
+기존 공식 gateway/TLS와 사용자 프로그램 TLS 수신을 연결한다. 필요한 미예약 명세 변경은 원문을 보존한 불변 새 버전으로 추적한다.
+원래 host bootstrap/FD·사전 운영 policy/pin/NRI 뒤 같은 실제GPU/LWS 두 S1/raw/headACK/current·
+유실/재전송/재시작·기존 독립심사/정산/claim·지원다중노드→동일P2/P3/RC·고정전수다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 같은 실행영역 실제11객체·제한 worker Ready5 수용
 
 [실제 범위·다음](../../design/operating-user-scope-acceptance.md) · [검증](../../evidence/operating-user-scope-acceptance-2026-10-30.json).
 원래 scope를 공식 owner로 생성·Ready3/POST11·named GET/DELETE RBAC4·실제 제한 worker 재확인 Ready5를 확인했다.

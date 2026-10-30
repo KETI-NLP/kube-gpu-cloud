@@ -193,6 +193,24 @@ class ServingScopes:
             (scope_id, command["id"], command["created_at"]),
         ).fetchone()["found"]
 
+    def access_successor_conflict(self, scope_id, command):
+        """Read access may follow explicit reconciliation, never a new creation/deletion.
+
+        Keep failed read history, but require a later completed full reconciliation.
+        This does not claim, revive, complete or otherwise change any command.
+        """
+        return self.c.execute(
+            """WITH successors AS (
+              SELECT * FROM control.user_serving_scope_commands
+              WHERE scope_id=%s AND id<>%s AND created_at>=%s
+            ) SELECT EXISTS(SELECT 1 FROM successors
+              WHERE goal<>'Apply' OR action<>'Reconcile' OR automatic
+              OR state NOT IN ('Done','Failed'))
+            OR COALESCE((SELECT state<>'Done' FROM successors
+              ORDER BY created_at DESC,id DESC LIMIT 1),false) AS found""",
+            (scope_id, command["id"], command["created_at"]),
+        ).fetchone()["found"]
+
     def event_head(self, scope_id):
         return self.c.execute(
             "SELECT COALESCE(max(position),0) AS position FROM control.user_serving_scope_events WHERE scope_id=%s",

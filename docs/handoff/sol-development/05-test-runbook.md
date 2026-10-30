@@ -1,6 +1,25 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-30 현재 — 같은 scope 실제 생성·제한 worker 재확인
+## 2026-10-30 현재 — 완료 scope 조회 보정·route/profile 실제 연결
+
+[계약·구현·다음](../../design/operating-user-route-placement.md) · [검증](../../evidence/operating-user-route-placement-2026-10-30.json).
+실제 원래 역할 읽기/로컬1실패의 Superseded를 접근 snapshot 전용으로 보정·기존 실행 재생/현재성/Failed 이력을 유지했다.
+canonical v2 route10/정확replay POST0·실제 consumer2 각 GET16 UID/LIST1/SSR1/SSAR5허용5거절·profile1/운영자 placement-check를 확인했다.
+설치gpuctl21호출/20exit0·일반 사용자 운영자-tool Forbidden1제외·임시 token2/DSN5/자기 forward 정리·GPU/정산/claim0이다.
+
+같은4559 SHA의 `test_completed_scope_access.py`, `test_serving_scope_operator.py`, `test_scope_worker_access.py`,
+`test_scope_worker_reconcile_access.py`, `test_serving_catalog_scope_access.py`, `test_release_pilot_route_rbac.py`,
+`test_cleanup_release_pilot_route_rbac.py`, `test_serving_placement_check.py`, `test_serving_placement_registry.py`,
+`test_serving_placement_registry_cli.py`, `test_user_serving_placement_resolver.py` 전체11파일 **197수집/197실행/197통과(신규16)**다.
+실패/오류/skip0·경고2·pytest/runner exit0·새TMP PG 종료·보존35DB 미접촉·예비16/재현1실패/실제CLI 가산0이다.
+전체32,545는 기존32,529 유지+신규16 수집만·전수0·Ruff/format4/mypy2/diff/historical receipt 통과다.
+개발927/a6199cec·실제 host18c45577/중앙41b8353f 유지·SQL66/lock/원본11/동결45 보존·감사172참조를 비공개 audit.json에 결속했다.
+
+다음은 같은 프로젝트/scope/source4의 필수 공식 gateway/TLS와 사용자 프로그램 TLS 수신·원래 bootstrap/FD/사전 policy/pin/NRI다.
+현재 gateway=null/plain HTTP를 API 추론 수용으로 쓰지 않는다. 필요한 미예약 사용자 명세 변경은 원문을 보존한 새 불변 버전으로 추적한다.
+실제 GPU/LWS 원문/재전송/재시작/current/기존심사/정산/claim·다중노드→동일P2/P3/RC·최종 고정 전수로 이어간다.
+
+## 2026-10-30 이력 — 같은 scope 실제 생성·제한 worker 재확인
 
 [계약·복구·다음](../../design/operating-user-scope-acceptance.md) · [검증](../../evidence/operating-user-scope-acceptance-2026-10-30.json).
 원래 idle scope worker를 UID/RV CAS로 잠시0·공식 scope-apply/owner prepare→execute→verify로11객체 Ready3·원래 spec/1로 복구했다.

@@ -617,7 +617,12 @@ def worker_access_objects(descriptor, worker_namespace):
 
 def _worker_access_snapshot(db, core):
     operator = ServingScopeOneShotOperator(db.uow, None)
-    scope, command, current = operator._snapshot(UUID(core["scope_id"]), UUID(core["command_id"]))
+    # A completed current read must not invalidate the original creation receipt.
+    # Execution/prepare keep their strict supersession checks; only this access
+    # snapshot accepts a fully reconciled same-plan chain and rechecks every UID.
+    scope, command, current = operator._snapshot(
+        UUID(core["scope_id"]), UUID(core["command_id"]), for_completed_access=True
+    )
     operator._require_descriptor(current, core)
     _check(
         scope["state"] == "Ready" and command["goal"] == "Apply" and command["state"] == "Done",

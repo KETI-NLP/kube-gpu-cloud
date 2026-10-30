@@ -1,6 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 원래 scope 실제 생성·제한 worker 연결
+## v0.829 후속 현재 — 완료 재확인의 접근 조회 분리·실제 route/profile 연결
+
+[구현·실제 범위](operating-user-route-placement.md) · [검증](../evidence/operating-user-route-placement-2026-10-30.json).
+완료 Reconcile을 실행 재생 방지와 같이 취급해 권한 연결 조회까지 막던 결함을 분리했다.
+기존 실행/prepare supersession·원래 계획/UID·현재 승인/TTL 유지·Failed 이력 보존·마지막 Done/현재 Ready가 필요하다.
+같은 scope route10/profile1·실제 consumer 자격/placement-check·관련197수집/실행/통과(신규16)·전체32,545는 수집만이다.
+새 authority/회계기/schema·SQL/Unknown 우회0·실제 GPU/정산은 미완료다.
+
+다음은 완료 scope/route를 반복하지 않고 필수 공식 gateway/TLS/사용자 프로그램 TLS·원래 bootstrap/FD/사전policy/pin/NRI를 연결하는 것이다.
+같은 실제GPU/LWS 원문/심사/기존정산/claim·다중노드→동일P2/P3/RC·고정전수이며 위치 승인/metadata를 실행 수용으로 대체하지 않는다.
+
+## v0.829 후속 이력 — 원래 scope 실제 생성·제한 worker 연결
 
 [실제 수용·복구](operating-user-scope-acceptance.md) · [검증](../evidence/operating-user-scope-acceptance-2026-10-30.json).
 기존 owner/journal로11객체·GET/DELETE 전용4RBAC·실제 worker 재확인 Ready5를 수용했다. 새 권위/회계기/SQL 우회0이다.

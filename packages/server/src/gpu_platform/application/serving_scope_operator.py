@@ -45,7 +45,9 @@ class ServingScopeOneShotOperator:
     def __init__(self, uow, runtime):
         self.uow, self.runtime = uow, runtime
 
-    def _snapshot(self, scope_id, command_id=None, *, require_ready=False):
+    def _snapshot(
+        self, scope_id, command_id=None, *, require_ready=False, for_completed_access=False
+    ):
         with self.uow() as u:
             scope = u.serving_scopes.any(scope_id)
             if scope is None:
@@ -73,7 +75,15 @@ class ServingScopeOneShotOperator:
                 raise Problem(
                     "ServingScopeCommandNotReady", 409, "Ready command만 준비할 수 있습니다."
                 )
-            if u.serving_scopes.superseding_command(scope_id, command):
+            superseded = u.serving_scopes.superseding_command(scope_id, command)
+            completed_read_chain = (
+                for_completed_access is True
+                and scope["state"] == "Ready"
+                and command["goal"] == "Apply"
+                and command["state"] == "Done"
+                and not u.serving_scopes.access_successor_conflict(scope_id, command)
+            )
+            if superseded and not completed_read_chain:
                 raise Problem(
                     "ServingScopeOperatorSuperseded",
                     409,

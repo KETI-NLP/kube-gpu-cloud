@@ -1,4 +1,20 @@
-# v0.829 후속 현재 — 원래 실행영역11 실제 생성·제한 worker 재확인 Ready5
+# v0.829 후속 현재 — 완료 재확인 조회 보정·실제 route10/profile1 연결
+
+[보정·실제 범위·다음](operating-user-route-placement.md) · [검증](../evidence/operating-user-route-placement-2026-10-30.json).
+실제 Ready5의 정상 재확인 뒤 owner 접근 조회까지 막던 Superseded를 실제 읽기/로컬1실패로 재현·접근용 snapshot만 보정했다.
+기존 실행/prepare supersession·현재 승인자/TTL/원래 계획/UID 검사는 유지·Failed 이력 보존·마지막 완료 재확인과 현재 Ready가 필요하다.
+같은 scope/Draft1/정책2에 canonical route10·실제 consumer2의 GET16+LIST1/SSR·SSAR10허용10거절·profile1/정확replay/운영자 placement-check를 수용했다.
+설치gpuctl21호출/20exit0·일반 사용자의 운영자 전용 check403은 제외·quota/Credit/초안/scope/현재 metadata 불변·임시 token/DSN7 정리다.
+
+같은4559 SHA·관련11전체파일 **197수집/197실행/197통과(신규16)**·실패/오류/skip0·새PG 종료다.
+전체 **32,545는 수집만/전수0**·SQL66/lock/원본11/동결45/보존35DB 유지·예약/GPU/정산/claim0이다.
+개발927/a6199cec·실제 host927/18c45577·중앙927/41b8353f를 구분·이번 재빌드/설치/rollout0이다.
+
+**다음 P1-O3/R2:** 완료 scope/route/조회 검증은 반복하지 않는다. 현재 profile은 gateway=null·검증 프로그램 plain HTTP다.
+필수 공식 gateway/TLS와 프로그램 TLS 수신을 연결하고 원래 host bootstrap/FD custody·사전 운영 policy/pin/NRI를 준비한다.
+같은 실제 GPU/LWS 두 S1/raw/headACK/current·유실/재전송/재시작·기존 심사/정산/claim·다중노드→동일P2/P3/RC·고정전수다. 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 원래 실행영역11 실제 생성·제한 worker 재확인 Ready5
 
 [실제 범위·복구·다음](operating-user-scope-acceptance.md) · [검증](../evidence/operating-user-scope-acceptance-2026-10-30.json).
 같은 scope 계획을 기존 공식 owner로 생성·POST11/Ready3·named GET/DELETE RBAC4·실제 worker 재확인 Ready5를 수용했다.
