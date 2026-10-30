@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 반환 계약의 미해결을 목표 결정으로 명시
+## v0.829 후속 현재 — 운영 수용과 독립 backing 연구 분리 승인·구현 착수
+
+[승인한 기준과 구현](first-release-operating-contract.md) · [검증](../evidence/operational-release-intake-2026-10-30.json). 사용자가 운영 수용을 첫 배포 기준으로 삼고 독립 물리 backing 연구를 분리하는 방향을 승인했다. 목표 결정 대기는 해소됐고 `operational_release`의 계약·기존 내구 수집/API·SQL065를 구현했다. 물리 증명 이름만 바꾸거나 옛 Unknown/정산을 소급 변경한 것이 아니다.
+
+관련646수집/643실행·통과/직접TLS도구 fixture3skip·신규38 통과·전체32,308은 수집만이다. 새917/7wheel·31의존성 공식offline 설치와 로컬TLS/schema065/5DB역할 여정도 검증했다. 다음은 원래 운영 반환 생산자·명시 중앙 심사의 기존 원자 정산 연결→같은 실제 GPU/LWS/지원 다중노드→동일P2/P3/RC·최종 고정 전수다. 실제 GPU/pilot 수용은 아직 아니며 선택 진단/내부 backing 연구·동일 승인 재요청을 반복하지 않는다.
+
+## v0.829 후속 이력 — 반환 계약의 미해결을 목표 결정으로 명시
 
 [차단 판단·선택지](release-backend-feasibility-decision.md) · [검증](../evidence/release-backend-feasibility-decision-2026-10-30.json). 반복 승인이 아니라 현 GPU/driver용 생산 반환 계약이 미확보다. 새 공개580의 descriptor 지연 해제 분기로 Root-Free 성공만을 전체 반환으로 구현할 수 없음을 확인했다. 관련4전체파일131수집/실행/통과·제품/script/TEST 변경0·실제GPU/전수0이다.
 

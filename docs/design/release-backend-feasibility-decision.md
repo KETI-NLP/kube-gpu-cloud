@@ -1,5 +1,8 @@
 # 첫 배포판 차단 원인과 반환 계약 결정
 
+후속 사용자 승인으로 [첫 배포 운영 계약](first-release-operating-contract.md)을 적용해 개발을 재개했다.
+아래의 결정 대기/blocked는 그 승인 전 이력이다. 기존 물리 backend의 한계를 지우거나 그 검사를 완화한 것은 아니다.
+
 2026-10-30 · 기준 `706bbe7a` · 개발 v0.829 후속 / schema064.
 [검증](../evidence/release-backend-feasibility-decision-2026-10-30.json) ·
 [기존 적용 범위](first-release-backend-applicability-915.md).

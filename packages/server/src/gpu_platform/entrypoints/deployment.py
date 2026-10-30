@@ -715,7 +715,7 @@ def main():
     capture_parser.add_argument("--pg-bin", type=Path, required=True)
     capture_parser.add_argument("--output", type=Path, required=True)
     capture_parser.add_argument(
-        "--source-schema-version", type=int, choices=(62, 64), required=True
+        "--source-schema-version", type=int, choices=(62, 65), required=True
     )
     capture_parser.add_argument("--profile", choices=("pilot", "local"), default="pilot")
     capture_parser.add_argument("--max-dump-bytes", type=int, default=1024**3)

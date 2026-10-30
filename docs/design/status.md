@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — 반환 backend 계약 미확보 / 목표 결정 대기
+# v0.829 후속 현재 — 운영 계약 승인 / 운영 반환 내구 수집·SQL065 구현
+
+[승인한 운영 계약·구현·다음 작업](first-release-operating-contract.md) · [검증](../evidence/operational-release-intake-2026-10-30.json). 사용자가 독립 물리 backing 연구와 첫 배포 운영 수용의 분리를 승인했다. 목표 결정 대기는 해소됐으며, 별도 `operational_release` 계약을 기존 signed source/outbox/API/history/headACK에 구현했다. SQL065는 capability CHECK만 확장·옛 이력/Unknown/Credit과 기존 물리 심사/중앙 회계는 유지다.
+
+같은4504 SHA·관련17전체파일 **646수집 / 643실행·통과 / 3skip(신규38 모두 통과)**·실패/오류0이다. 3skip은 직접 TLS PG 도구 fixture 부재·pytest3개 exit0·schema metadata wrapper는 skip 정책으로 exit1이며 모두 기록했다. 전체 **32,308은 수집만/전수0**이다. 새917/2cb16a2a 7wheel·의존성31의 공식 offline 설치에서 CLI27·로컬TLS34·분리5역할·schema065 migrate→owner bootstrap→check를 검증했다. 실제 pilot/managedDB/GPU 수용은 아니며 새 fixture PG 종료·보존35DB 접근0이다.
+
+**다음 P1-O3/R2:** 새 실행의 기동 전 운영 기준 고정→원래 runtime/end/fence/device-owner CAS 영수증 생산과 현재성 대조→명시적 운영 심사를 기존 중앙 원자 정산에 연결한다. 수집 ACK만으로 정산하거나 과거 Unknown을 소급 해제하지 않는다. 이어 같은 실제 GPU/LWS 비영 정산·지원 다중노드→동일P2/P3/RC·고정 전수다. 실제 ARM915/8863·중앙317은 변경하지 않았고 첫 배포판은 미완료다. 내부 backing 연구/선택 진단을 새 출시 gate로 반복하지 않는다.
+
+# v0.829 후속 이력 — 반환 backend 계약 미확보 / 목표 결정 대기
 
 [차단 원인·근거·선택지](release-backend-feasibility-decision.md) · [검증](../evidence/release-backend-feasibility-decision-2026-10-30.json). 차단은 추가 Kubernetes 권한/설치 승인이 아니다. 새 공식580 archive에서 Free RPC 대기와 공유 descriptor의 지연 해제 분기를 확인했지만 해당 실행의 backing 전체 반환 계약은 확보하지 못했다. Root-Free 성공만으로 새 physical 권위를 만들지 않는다. 모든 대안 불가능/H200 필요라는 결론도 아니다.
 

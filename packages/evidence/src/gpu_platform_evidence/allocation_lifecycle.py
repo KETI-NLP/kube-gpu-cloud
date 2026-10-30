@@ -26,6 +26,7 @@ class Capability(StrEnum):
     FENCE = "launch_fence"
     DEADLINE = "independent_deadline"
     RELEASE = "physical_release"
+    OPERATIONAL_RELEASE = "operational_release"
     PUBLISH = "accounting_publish"
 
 
@@ -35,6 +36,7 @@ PROFILE_CAPS = {
     "launch-fence-v1": frozenset({Capability.FENCE}),
     "independent-deadline-v1": frozenset({Capability.DEADLINE}),
     "physical-release-v1": frozenset({Capability.RELEASE}),
+    "operational-release-v1": frozenset({Capability.OPERATIONAL_RELEASE}),
     "fixture-authority-v2": frozenset({Capability.ALLOCATE}),
     "fixture-observer-v2": frozenset({Capability.OBSERVE}),
     "fixture-fence-v2": frozenset({Capability.FENCE, Capability.DEADLINE}),

@@ -30,8 +30,8 @@ def previous_profile():
 def preservation():
     return {
         "source_schema_version": 62,
-        "target_schema_version": 64,
-        "migrations_appended": 2,
+        "target_schema_version": 65,
+        "migrations_appended": 3,
         "new_empty_table_count": 0,
         **dict.fromkeys(
             (

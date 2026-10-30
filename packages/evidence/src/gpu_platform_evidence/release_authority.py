@@ -20,6 +20,9 @@ PROFILES = {
     "independent_deadline": "independent-deadline-v1",
     "physical_release": "physical-release-v1",
 }
+# Keep the legacy physical review policy unchanged. Intake support is NOT an
+# automatic addition to any accepted settlement profile or producer registry.
+REGISTRATION_PROFILES = {**PROFILES, "operational_release": "operational-release-v1"}
 
 
 def check(value, reason="InvalidReleaseAuthority"):
@@ -37,7 +40,7 @@ def registration(value):
     shape(r["scope"], "cluster_uid node_uid boot_id")
     check(type(r["capabilities"]) is list and len(r["capabilities"]) == 1)
     capability = r["capabilities"][0]
-    check(PROFILES.get(capability) == r["profile"] and r["revoked"] is False)
+    check(REGISTRATION_PROFILES.get(capability) == r["profile"] and r["revoked"] is False)
     SourceRegistration(
         **{
             **r,
@@ -117,6 +120,10 @@ def fact(value, registered):
                 )
             )
         )
+    elif capability == "operational_release":
+        from gpu_platform_evidence.operational_release import evidence
+
+        evidence(e, a, value["observed_at"])
     else:
         check(False)
     check(len(canonical(value)) <= MAX_BYTES)

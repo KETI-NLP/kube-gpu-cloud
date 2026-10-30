@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — P1-O3/R2 반환 계약 미확보 / 목표 결정 대기
+## v0.829 후속 현재 — 승인한 운영 반환 계약의 내구 수집 구현 / schema065
+
+[승인·구현 범위](../../design/first-release-operating-contract.md) · [검증](../../evidence/operational-release-intake-2026-10-30.json). 독립 물리 backing 연구와 첫 배포 운영 수용 분리를 사용자가 승인했다. 더 이상 같은 목표 결정/권한 승인을 기다리지 않는다. 운영 반환 capability/profile을 별도로 만들고 기존 signed source/outbox/API/history/headACK에 연결했다. 새 SQL065만 추가·기존64/lock/원본11/동결45·Unknown/Credit/기존 물리 심사와 회계는 유지다.
+
+**완료:** 관련17전체파일646수집/643실행·통과/직접TLS도구 fixture3skip·신규38 통과, 같은4504 SHA·전체32,308은 수집만이다. 새917/7wheel+31의존성 공식offline 설치·CLI27·로컬TLS/5DB역할/schema065 여정을 검증했다. 실제 GPU/pilot 수용은 아니며 schema wrapper의 skip 정책 exit1/pytest0도 보존했다.
+
+**다음 필수 P1-O3/R2:** 기동 전 운영 기준 고정·원래 runtime 종료/fence/device-owner CAS 영수증 생산→source/current·원문 내용 대조의 명시적 운영 심사를 기존 중앙 원자 정산에 연결한다. 단순 ACK·Pod 부재·timeout을 반환으로 쓰거나 과거 Unknown을 새 계약으로 해제하지 않는다. 실제 GPU/LWS 비영 정산·지원 다중노드→동일P2/P3/RC·최종 고정 전수 순서다. 내부 backing 연구·선택 진단·반복 승인을 새 필수 티켓으로 만들지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — P1-O3/R2 반환 계약 미확보 / 목표 결정 대기
 
 [판단·근거·다음 결정](../../design/release-backend-feasibility-decision.md) · [검증](../../evidence/release-backend-feasibility-decision-2026-10-30.json). 더 높은 kubeconfig가 필요한 차단이 아니다. 기존 유일 backend의 현재 두 GPU 적용 공백과 Root-Free/최종 backing 해제의 차이를 구분한다. 새 공개580 archive의 지연 해제 분기를 확인했지만 긍정적인 전체 target 완료 계약은 미확보다. 이번 새 제품/script/TEST 구현0·관련4전체파일131수집/실행/통과·전체 수집/전수0·cluster/GPU/35DB 작업0이다.
 

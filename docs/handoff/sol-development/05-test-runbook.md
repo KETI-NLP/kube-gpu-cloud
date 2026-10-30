@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — NVIDIA 수출 참조의 종료 누락 보정 / 관련610 통과
+## 2026-10-30 현재 — 운영 반환 수집/schema065
+
+[현재 계약·결과](../../design/first-release-operating-contract.md) · [증거](../../evidence/operational-release-intake-2026-10-30.json).
+현재 개발 fixture는 SQL065까지 적용한다. 실제 pilot/보존35DB는 이번에 migrate하지 않았다.
+아래 과거 schema/설치 결과를 새 현재 수용으로 반복하지 않는다. 새 wheel 설치가 필요한 격리 subprocess 시험에
+옛064 설치 TEST Python을 쓰지 않는다. 운영 수집의38신규·관련17전체파일646수집 중643실행/통과·3직접TLS도구
+fixture skip, 전체32,308수집/전수0을 구분한다. 공식 offline 새917/7wheel·31의존성·로컬TLS/5역할/065 여정은
+실행했지만 실제 managedDB/GPU 수용은 아니다. source4504 전후·917설치 bytes·새TMP PG 종료·감사76참조와
+schema metadata wrapper의 skip 정책 exit1/pytest exit0 기록을 함께 대조한다.
+
+## v0.829 후속 이력 — NVIDIA 수출 참조의 종료 누락 보정 / 관련610 통과
 
 [계약·재현·증거 수준](../../design/exported-reference-end-guard.md) · [검증](../../evidence/exported-reference-end-guard-2026-10-30.json). 수정 전1수집/1실행/1실패를 보존하고, fixture 보정 뒤 같은4496 SHA의 관련14전체파일 **610/610/610(신규30)**·1830phase·JUnit ID 동일·실패/오류/skip0·경고3·283.398초를 수용했다. 기존 두 fixture의 각2줄 외 AST/단언 동일·Ruff/format5/mypy2·38참조 감사다.
 

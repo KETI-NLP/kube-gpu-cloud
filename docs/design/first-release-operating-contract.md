@@ -1,0 +1,88 @@
+# 첫 배포 운영 반환 계약 — 승인과 구현 착수
+
+2026-10-30 · 기준 `5fe163c0` · 개발 v0.829 후속 / schema065.
+[검증](../evidence/operational-release-intake-2026-10-30.json) · [현재 상태](status.md).
+
+## 사용자가 승인한 범위
+
+사용자는 드라이버 내부의 독립 물리 backing 반환 증명 연구를 첫 배포 운영 수용과 분리하고,
+실제 작업 실행·확실한 중지·안전한 재배정·중앙 정산을 완성하는 방향을 승인했다.
+추가 권한 승인을 기다리는 차단은 해소됐으며 이 계약을 기준으로 개발을 재개한다.
+기존 독립 물리 증명 경로와 그 엄격한 판정은 보존하되, 그 연구 완료를 새 운영 경로의 출시 gate로 삼지 않는다.
+
+운영 반환은 드라이버의 정상적인 자원 관리에 의존하는 **해당 실행의 장치 소유권 반환**이다.
+GPU 내부 공유·지연 backing의 독립적인 전칭 증명과 같은 뜻이 아니다.
+`API404`, Pod 종료나 관측 부재 하나를 물리 반환/fence로 바꾸는 것도 아니다.
+새 모드는 기존 물리 backend의 실패 뒤 자동 fallback이 아니라 **기동 전 명시적으로 선택할 별도 계약**이다.
+
+## 새 운영 경로의 수용 기준
+
+기존 원래 실행의 source·scope·boot·allocation/generation·device UUID·runtime 신원과
+그 실행 전 선택한 반환 기준을 불변 이력에 고정해야 한다.
+운영 반환의 긍정 기록은 다음 같은 실행의 원래 영수증에 연결한다.
+
+| 기록 | 운영상 의미 | 대신 사용할 수 없는 것 |
+| --- | --- | --- |
+| allocation Close | 원래 allocation 세대의 확정 종료 이력 | API 객체 삭제/임의 종료 시각 |
+| runtime end | 원래 커널 수명/관리 runtime의 확정 종료 | 임의 PID 채택/단순 관측 누락 |
+| launch fence | 현재 권한 아래 원래 실행의 재실행 차단 | timer 만료 추측/Pod 부재 |
+| ownership release | 같은 장치 lease의 원자 CAS 반환 | timeout/강제 SQL/원문 없는 성공 선언 |
+
+현재 권한·독립 source·원래 이력·CAS/멱등성·양성 종료/차단과 소유권 반환의 대조는 유지한다.
+driver/runtime 오류나 원래 기록·현재성의 불확실성이 있으면 Unknown/격리를 보존한다.
+운영 반환에 global GPU 메모리0·NVML ALL3·전체 firmware/backing 증명 연구를 새 전제로 붙이지 않는다.
+이는 GPU 내부 물리 반환을 검증했다고 주장하는 계약이 아니다.
+
+중앙 심사는 기존 usage/release·원장·Credit의 원자 경로를 재사용한다.
+서명/내구 ACK는 정산 허가가 아니며, 호출 slot·예약·Credit의 timeout/SQL 해제는 계속 금지한다.
+이 기준을 기동 전에 선택하지 않은 **과거 Unknown은 새 source/새 계약으로 소급 해제하지 않는다.**
+
+## 이번에 구현한 범위 — 운영 반환의 내구 수집
+
+새 `operational_release` capability / `operational-release-v1` profile /
+`exclusive-device-ownership/v1` basis를 도입했다. 물리 capability/profile은 별개로 유지한다.
+기존 signed fact envelope·SourceRegistration·ReleaseOutbox·relay·API·release history/head/ACK를 재사용했다.
+새 회계기·별도 수집 DB·일반 provider 주입은 만들지 않았다.
+
+계약은 같은 allocation의 네 영수증 SHA, 종료/검사 시각과 양성 운영 주장을 검증하고
+`physical_backing_verified=False` 및 기존 네 자기 인가 flag=False를 강제한다.
+이 parser가 SHA의 원래 내용/실제 수명을 증명하지는 않는다. 그 대조는 원래 생산자와 중앙 심사의 책임이다.
+기존 물리 심사의 accepted profile 목록은 그대로이며 운영 기록을 물리 기록으로 수용하지 않는다.
+같은 source ID를 새 epoch/key로 운영↔물리 의미 전환하는 것도 거절한다.
+
+SQL065는 기존 세 release table의 capability CHECK만 확장한다. 새 table·이력 수정·잔액/hold 변경은 없다.
+SQL001..064는 그대로 두었으며 실제 pilot/보존35DB에 migrate하지 않았다.
+설치/복구 도구와 TEST의 현재 schema 기대를065로 맞췄다. 기존 TEST9파일은 schema/증분 수 상수35곳만 바뀌고
+나머지 AST·단언은 유지했다.
+
+## 실제 시험 결과와 한계
+
+같은4504 source SHA의 관련17전체파일 **646수집 / 643실행·통과 / 3skip**, 실패/오류0이다.
+신규38은 모두 실행·통과했다. 관련 세 pytest exit0·경고 각2이며 JUnit 합454.032초다.
+3skip은 직접 TLS PostgreSQL 도구 fixture 부재로 미실행했다. 이를 통과나 실제 managed DB 수용으로 표시하지 않는다.
+metadata wrapper는 skip도 비정상 종료로 분류해 schema 묶음에서 exit1이었다.
+원래 JUnit/pytest exit0·3skip·wrapper exit1을 모두 보존했으며 시험/fixture를 바꿔 숨기지 않았다.
+
+전체 **32,308은 수집만 / 전수 실행0**이다. 합성 GPU/Root 영수증과 실제 로컬 API/SQLite/새 `/tmp` PG를 구분한다.
+새 installed TEST 환경에서도 원래 ACK 유실/조회 복구·키 없는 재시작·8중복/4worker 경쟁·순서 역전·Gap/충돌 보존·
+불변 원문·권한 철회·운영↔물리 전환 거절·예약/Credit 불변을 확인했다.
+Gap이 메워져도 옛 Gap 영수증을 Accepted로 고치지 않으며 새 정상 head만 현재 후보가 될 수 있다.
+
+새917파일/`2cb16a2a`의7wheel과 고정 의존성31개를 offline 빌드/설치했다.
+별도 공식 fresh install은 개발 dependency bridge 없이 CLI27·runtime import51·5개 DB 역할·schema065
+migrate→DB-owner bootstrap→check·재실행 멱등·로컬 TLS34연결/다운그레이드 거절을 통과했다.
+이 TLS는 TEST terminator이며 새 fixture의 초기 Credit bootstrap은 정상 수행했다. 실제 managed DB/pilot 수용은 아니다.
+새 환경에서 관련 회귀를 다시 수행했고, 이전 설치064의 여정1실패/411통과·예비 결과는 최종643에 합산하지 않았다.
+
+감사76참조 SHA `ea38cdbf3b062be3c6895310b1b96259e513b34f59a043c68b1ae583dce0afd7`,
+별도 wrapper 종료 기록, source/collection/JUnit·917 bytes·SQL64·lock·원본11/동결45를 대조했다.
+실제 cluster/GPU/보존35DB 작업0·등록한 새 fixture PG pidfile0이다. 새 ARM/V6/image/중앙 rollout은 하지 않았다.
+
+## 다음 개발·시험
+
+이번 완료 범위는 **운영 반환 계약·중앙 내구 수집**이다. 원래 운영 반환 생산자와 정산 심사는 아직 연결하지 않았다.
+다음 P1-O3/R2는 기동 전 운영 기준 고정→기존 원래 runtime/end/fence/device-lease CAS 영수증 생산→
+해당 영수증 내용·source/current를 대조하는 명시적 운영 심사→기존 중앙 원자 정산 연결이다.
+실패·경쟁·재시작/권한 철회·옛 Unknown 소급 거절을 검증하고 같은 실제 GPU/LWS 비영 정산·지원 다중노드로 진행한다.
+이후 동일 설치 P2 실제 여정/복구→P3/RC·최종 고정 전수다. 첫 배포판은 아직 미완료이며
+선택 진단/BPF hook·내부 backing 연구·반복 승인/설치를 새 필수 티켓으로 만들지 않는다.

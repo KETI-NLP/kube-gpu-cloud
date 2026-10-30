@@ -38,7 +38,7 @@ def use_private_pg_tools(private_pg_tools, monkeypatch):
 
 def capture(credential, output, **kwargs):
     return backup.capture_database_backup(
-        credential, pg_bin(), output, source_schema_version=64, profile="local", **kwargs
+        credential, pg_bin(), output, source_schema_version=65, profile="local", **kwargs
     )
 
 
@@ -189,7 +189,7 @@ def test_pilot_default_rejects_plaintext_and_implicit_sources(h, tmp_path):
     source = private(tmp_path / "source.dsn", h.dsn)
     with pytest.raises(ValueError, match="TLSRequired"):
         backup.capture_database_backup(
-            source, pg_bin(), tmp_path / "output", source_schema_version=64
+            source, pg_bin(), tmp_path / "output", source_schema_version=65
         )
     assert not (tmp_path / "output").exists()
     for i, dsn in enumerate(
@@ -281,7 +281,7 @@ def test_official_CLI_capture_verify_restart_is_redacted(h, tmp_path):
             "--output",
             str(output),
             "--source-schema-version",
-            "64",
+            "65",
             "--profile",
             "local",
         ],
@@ -314,7 +314,7 @@ def test_official_CLI_capture_verify_restart_is_redacted(h, tmp_path):
             "--output",
             str(output),
             "--source-schema-version",
-            "64",
+            "65",
             "--profile",
             "local",
         ],
@@ -371,12 +371,12 @@ def test_pilot_profile_uses_verified_TLS_for_exporter_and_pg_dump(h, tmp_path, m
         if fault != "none":
             with pytest.raises(ValueError, match="TrustChanged|CredentialChanged"):
                 backup.capture_database_backup(
-                    source, Path(configured), tmp_path / "capture", source_schema_version=64
+                    source, Path(configured), tmp_path / "capture", source_schema_version=65
                 )
             assert not (tmp_path / "capture" / "bundle.json").exists()
             return
         result = backup.capture_database_backup(
-            source, Path(configured), tmp_path / "capture", source_schema_version=64
+            source, Path(configured), tmp_path / "capture", source_schema_version=65
         )
         assert result["exported_MVCC_snapshot_used"]
         assert len(proxy.events) == 2 and all(
@@ -397,7 +397,7 @@ def interrupted(path,raw,mode):
     if path.name=='bundle.json':os._exit(73)
     return write(path,raw,mode)
 b._write_new=interrupted
-b.capture_database_backup(Path(sys.argv[1]),Path(sys.argv[2]),Path(sys.argv[3]),source_schema_version=64,profile='local')
+b.capture_database_backup(Path(sys.argv[1]),Path(sys.argv[2]),Path(sys.argv[3]),source_schema_version=65,profile='local')
 """
     first = subprocess.run(
         [sys.executable, "-c", code, str(source), str(pg_bin()), str(output)],

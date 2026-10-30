@@ -36,6 +36,14 @@ class ReleaseAuthority:
                 _problem("SourceCustodyMismatch", 404)
         if (old["revision"] if old else 0) != expected or r["revision"] != expected + 1:
             _problem("RevisionMismatch", 412)
+        if (
+            old
+            and "operational_release" in {old["capability"], capability}
+            and old["capability"] != capability
+        ):
+            # A new epoch/key must not relabel the same source's old physical
+            # history as operational return (or promote it in the other direction).
+            _problem("ReleaseCapabilityChanged")
         if old and (
             str(old["epoch"]) == r["epoch"]
             or old["token_hash"] == token_hash
