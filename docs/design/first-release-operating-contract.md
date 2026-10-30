@@ -6,12 +6,17 @@
 후속 구현: [기동 전 운영 기준 고정](operating-policy-before-grant.md) ·
 [497개 관련 시험 증거](../evidence/operating-policy-before-grant-2026-10-30.json).
 이후 [운영 생산자·v4 host·원문 복구](operating-return-producer.md)와
-[관련836 시험](../evidence/operating-return-producer-2026-10-30.json)을 완료했다. 중앙 운영 심사·정산과 실제 수용은 아직 미완료다.
+[관련836 시험](../evidence/operating-return-producer-2026-10-30.json)을 완료했다. 당시 중앙 운영 심사·정산과 실제 수용은 미완료였다.
 
-최신 후속은 [중앙 사전 pin·원문 대조](operating-central-history.md)와
+직전 후속은 [중앙 사전 pin·원문 대조](operating-central-history.md)와
 [관련937통과·3skip](../evidence/operating-central-history-2026-10-30.json)이다.
-schema066의 불변 원문 보관·공식 offline/TLS DB 여정은 로컬 완료했지만, 운영 정산 승인과 정산 뒤 claim CAS·실제 pilot은 미완료다.
+schema066의 불변 원문 보관·공식 offline/TLS DB 여정을 로컬 완료했으며, 당시 운영 정산·정산 뒤 claim CAS·실제 pilot은 미완료였다.
 보관 ACK는 승인한 운영 반환 계약의 심사 입력이며 그 자체로 reservation/Credit/slot을 해제하지 않는다.
+
+최신 후속은 [중앙 운영 독립 심사·기존 원자 정산·정산 후 claim CAS](operating-central-settlement.md)와
+[관련754 통과](../evidence/operating-central-settlement-2026-10-30.json)다. 로컬 연결과 실패/경쟁/응답 유실 복구를 검증했고
+새927 offline/TLS/분리5DB역할 여정도 통과했다. 중앙/native 양성의 서로 다른 TEST 포트를 같은 실제 실행으로 합산하지 않는다.
+같은 두 rank 원래 S1 통합과 실제 GPU/LWS·지원 다중노드·동일P2/P3/RC·최종 고정 전수는 여전히 필수이며 첫 배포판은 미완료다.
 
 ## 사용자가 승인한 범위
 

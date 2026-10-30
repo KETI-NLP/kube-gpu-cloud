@@ -40,7 +40,10 @@ class RuntimeMemberPreparationInput(Input):
 
 
 class RuntimeSettlementReceiptInput(Input):
-    profile: Literal["gpu-platform-runtime-settlement-receipt/v1"]
+    profile: Literal[
+        "gpu-platform-runtime-settlement-receipt/v1",
+        "gpu-platform-runtime-settlement-receipt/operating-v1",
+    ]
     nonce: str
     reference: dict
     settlement_id: str

@@ -289,7 +289,15 @@ class ServingMeteringService(CreditService):
             self.active(u, actor, s)
         source = u.serving_metering.source(group["id"], row["release_source_id"], lock=True)
         self.signature(source, "release", body, signature)
-        release(body, row, source, now)
+        from gpu_platform.domain.serving_operating_release import KIND
+        from gpu_platform.domain.serving_operating_release import release as operating_release
+
+        if body.get("kind") == KIND:
+            # No permissive legacy/test-mode bypass for an operating settlement.
+            require(self.release_candidates is not None, "OperatingCurrentReviewRequired")
+            operating_release(body, row, source, now)
+        else:
+            release(body, row, source, now)
         if self.release_candidates is not None:
             deployment = u.serving.get(actor, group["deployment_id"])
             assessment = self.release_candidates.assess(
@@ -325,7 +333,12 @@ class ServingMeteringService(CreditService):
             w["generation"],
             "Cancel",
             True,
-            "signed-serving-release-v1",
+            (
+                "signed-serving-operating-release-v1"
+                if u.serving_metering.evidence(row)["body"].get("kind")
+                == "serving-operating-release"
+                else "signed-serving-release-v1"
+            ),
             allocations,
             timestamp(latest["body"]["observed_at"]),
         )

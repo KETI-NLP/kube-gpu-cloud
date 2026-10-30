@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — 중앙 사전 pin·운영 원문 대조 / schema066
+# v0.829 후속 현재 — 운영 독립 심사·원자 정산·정산 후 claim CAS / schema066
+
+[구현·수용 경계·다음](operating-central-settlement.md) · [검증](../evidence/operating-central-settlement-2026-10-30.json). 원래 pin/S1/영수증과 현재 NRI/source/head/raw를 기존 독립 attest/decide·원자 usage/원장/Credit 정산에 연결했다. 운영 receipt·claim profile을 물리 경로와 구분하고, 정산 뒤 원래 native/current·두 번의 새 중앙 확인을 거친 기존 claim CAS와 intent/result 복구를 구현했다. 새 회계기·옛 Unknown 소급 해제는 없다.
+
+같은4529 SHA·관련29전체파일 **754수집/754실행/754통과(신규38)**·실패/오류/skip0·새TMP PG 종료다. 전체 **32,450은 수집만·최신 전수 미완료**다. 새927/`41b8353f`의7wheel·31의존성 공식 offline 설치/CLI27/import54·로컬TLS/5DB역할/schema066 여정을 검증했다. Ruff22/mypy17·SQL001..066/lock/원본11/동결45를 보존했다. 실제 cluster/GPU/새 ARM 공급0·보존35DB 미기동이다.
+
+중앙 양성의 원래 이력 projection과 native CAS 양성의 중앙 receipt는 각각 **TEST 포트**다. 별도 원래 서명 S1/새PG 검사를 두 rank 단일 실제 실행 수용으로 합산하지 않는다. **다음 필수 P1-O3/R2:** 같은 두 rank 원래 S1→중앙→claim 통합 검증·현재 환경/승인 범위 재확인·최신 cohort 공급→같은 실제 비영 GPU/LWS 정산·지원 다중노드→동일P2/P3/RC·최종 고정 전수다. 중앙 연결을 다시 구현하거나 내부 backing 연구를 새 gate로 반복하지 않는다. 첫 배포판은 미완료다.
+
+# v0.829 후속 이력 — 중앙 사전 pin·운영 원문 대조 / schema066
 
 [구현·한계·다음](operating-central-history.md) · [검증](../evidence/operating-central-history-2026-10-30.json). 원래 host가 GPU grant 전에 서명 prefix/source를 중앙에 고정하고, 같은 prefix를 연장하는 운영 Close·영수증 본문을 현재 allocation/release 원문·head와 대조해 불변 보관한다. pin/보관 ACK는 정산·물리 반환 권한이 아니다. 기존 회계·물리 심사·claim CAS는 변경하지 않았다.
 

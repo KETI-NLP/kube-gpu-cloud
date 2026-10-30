@@ -6,6 +6,7 @@ from gpu_platform_evidence.node_observation import sha, uuid
 from gpu_platform_evidence.runtime_allocation import INTENT, binding_sha256, snapshot_intent
 
 PROFILE = "gpu-platform-runtime-settlement-receipt/v1"
+OPERATING_PROFILE = "gpu-platform-runtime-settlement-receipt/operating-v1"
 PATH = "/internal/v1/runtime-settlement:read"
 # Existing Credit integer/numeric(38) domain, not native machine-word IDs.
 CREDIT_MAX = 10**38 - 1
@@ -43,7 +44,7 @@ def request(value):
     permission.check(
         type(value) is dict and set(value) == {"profile", "nonce", "reference", "settlement_id"}
     )
-    permission.check(value["profile"] == PROFILE)
+    permission.check(value["profile"] in {PROFILE, OPERATING_PROFILE})
     uuid(value["nonce"])
     uuid(value["settlement_id"])
     permission.reference(value["reference"])
@@ -73,7 +74,9 @@ def response(value, query):
         }
     )
     ref = query["reference"]
-    permission.check(value["profile"] == PROFILE and value["request_sha256"] == digest(query))
+    permission.check(
+        value["profile"] == query["profile"] and value["request_sha256"] == digest(query)
+    )
     permission.check(
         value["target_sha256"] == ref["target_sha256"]
         and value["custody_sha256"] == ref["custody_sha256"]
@@ -89,9 +92,21 @@ def response(value, query):
     snapshot = value["snapshot"]
     permission.check(
         type(snapshot) is dict
-        and set(snapshot) == SNAPSHOT
+        and set(snapshot)
+        == (
+            SNAPSHOT | {"basis", "physical_backing_verified", "operating_history_sha256"}
+            if query["profile"] == OPERATING_PROFILE
+            else SNAPSHOT
+        )
         and digest(snapshot) == value["snapshot_sha256"]
     )
+    if query["profile"] == OPERATING_PROFILE:
+        from gpu_platform_evidence.operational_release import BASIS
+
+        permission.check(
+            snapshot["basis"] == BASIS and snapshot["physical_backing_verified"] is False
+        )
+        sha(snapshot["operating_history_sha256"])
     for k in ("tenant_id", "project_id", "group_id", "attempt_id", "settlement_id", "lws_uid"):
         uuid(snapshot[k])
     permission.check(

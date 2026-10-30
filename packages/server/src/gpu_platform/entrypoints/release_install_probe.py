@@ -79,6 +79,7 @@ RUNTIME_MODULES = SCHEMA062_RUNTIME_MODULES + (
     "gpu_platform_evidence.runtime_task_process_window",
     "gpu_platform_evidence.runtime_operating_review",
     "gpu_platform.adapters.postgres.runtime_operating_review",
+    "gpu_platform.domain.serving_operating_release",
 )
 
 # Current release only. Historical schema062 wheels do not contain these APIs.

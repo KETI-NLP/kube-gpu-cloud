@@ -29,6 +29,7 @@ def claim_digest(state, record):
         state.get("gpu_deadline_facts"),
         state.get("gpu_fence_facts"),
         state.get("gpu_physical_facts"),
+        state.get("gpu_operational_facts"),
     )
     claim.validate_result(result, intent)
     check(prerequisite(state)["original_app_cleanup_recorded"] is True)
@@ -75,8 +76,9 @@ def current_settlement(owner, node, state, record):
         check(claim_digest(state, record) == expected)
 
     current()
+    kwargs = {"operating": True} if intent["profile"] == claim.OPERATING_PROFILE else {}
     fresh = central.remote.settlement_receipt(
-        central.ref, intent["query"]["settlement_id"], current=current
+        central.ref, intent["query"]["settlement_id"], current=current, **kwargs
     )
     check(fresh["allocation"] == intent["receipt"]["allocation"])
     observed = {"database_snapshot_at", "schema_version", "migration_count"}

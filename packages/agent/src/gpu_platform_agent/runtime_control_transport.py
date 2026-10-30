@@ -178,7 +178,10 @@ def result_valid(result, request):
         check(result["history_closed"] is result["observation_copied"] is True)
         sha(result["raw_payload_sha256"])
     if request["operation"] == "claim-release":
-        check(result.get("profile") == "runtime-gpu-claim-release/v1")
+        check(
+            result.get("profile")
+            in {"runtime-gpu-claim-release/v1", "runtime-gpu-claim-release/operating-v1"}
+        )
         check(result.get("settlement_id") == request["settlement_id"])
         check(result.get("claim_release_recorded") is True and result["native_invoked"] is False)
         sha(result.get("intent_sha256"))

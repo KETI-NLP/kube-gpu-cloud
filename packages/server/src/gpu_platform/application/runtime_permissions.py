@@ -247,11 +247,14 @@ class RuntimePermissionService:
             if settlement_read:
                 assert receipt_query is not None
                 try:
-                    snapshot, allocation = u.serving_metering.current_receipt(
-                        group, UUID(receipt_query["settlement_id"]), ref
+                    args = (group, UUID(receipt_query["settlement_id"]), ref)
+                    snapshot, allocation = (
+                        u.serving_metering.current_receipt(*args, operating=True)
+                        if receipt_query["profile"] == settlement_receipt.OPERATING_PROFILE
+                        else u.serving_metering.current_receipt(*args)
                     )
                     result = {
-                        "profile": settlement_receipt.PROFILE,
+                        "profile": receipt_query["profile"],
                         "request_sha256": digest(receipt_query),
                         "target_sha256": ref["target_sha256"],
                         "custody_sha256": ref["custody_sha256"],

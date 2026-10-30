@@ -211,3 +211,68 @@ def retain(unit, actor, group, query):
             },
         )
     return state
+
+
+def current(connection, group):
+    """Recheck ORIGINAL retained bytes and current raw heads in the caller's UoW.
+
+    Group/policy locks are owned by the existing settlement service. Immutable
+    rows cannot be rewritten and source/head SHARE locks survive through commit.
+    This projection is not, by itself, settlement or native claim authority.
+    """
+    from gpu_platform.domain.serving_metering import timestamp
+
+    result = []
+    for rank in (0, 1):
+        pin = connection.execute(
+            "SELECT * FROM control.runtime_operating_pins WHERE group_id=%s AND rank=%s",
+            (group["id"], rank),
+        ).fetchone()
+        returned = connection.execute(
+            "SELECT * FROM control.runtime_operating_returns WHERE group_id=%s AND rank=%s "
+            "ORDER BY journal_sequence DESC LIMIT 1",
+            (group["id"], rank),
+        ).fetchone()
+        require(pin is not None and returned is not None, "OperatingOriginalHistoryRequired")
+        before, after = _body(pin), _body(returned)
+        # Nonce is internal replay framing, not a newly authenticated request.
+        framing = dict(profile=contract.PROFILE, nonce=str(group["id"]))
+        contract.replay(dict(**framing, **before, mode="pin", phase="NewAdmission"))
+        query = dict(**framing, **after, mode="return", phase="Owned")
+        state = contract.replay(query)
+        contract.extends(before, query)
+        require(
+            pin["body_hash"] == digest(before)
+            and pin["target_sha256"] == after["reference"]["target_sha256"]
+            and returned["journal_sha256"] == digest(after["journal"])
+            and returned["journal_sequence"] == state["sequence"]
+            and returned["fact_hash"] == digest(state["gpu_operational_facts"][-1]["fact"]),
+            "OperatingHistoryChanged",
+        )
+        allocation = state["gpu_allocation_close"]["snapshot"]["allocation"]
+        ref = after["reference"]
+        require(
+            ref["group_id"] == str(group["id"])
+            and ref["attempt_id"] == str(group["attempt_id"])
+            and ref["rank"] == rank
+            and pin["created_at"] <= timestamp(allocation["started_at"]),
+            "OperatingProspectivePinRequired",
+        )
+        _sources(connection, group, state["gpu_operating_policy"])
+        _current(connection, group, query, state)
+        original = state["gpu_operational_facts"][-1]
+        result.append(
+            {
+                "rank": rank,
+                "reference": ref,
+                "allocation": allocation,
+                "fact": original["fact"],
+                "journal_key": after["journal"]["journal_key"],
+                "target_sha256": ref["target_sha256"],
+                "pin_sha256": pin["body_hash"],
+                "operating_policy_sha256": digest(state["gpu_operating_policy"]),
+                "operating_journal_sha256": returned["journal_sha256"],
+            }
+        )
+    require(result[0]["target_sha256"] != result[1]["target_sha256"], "OperatingTargetDuplicate")
+    return result

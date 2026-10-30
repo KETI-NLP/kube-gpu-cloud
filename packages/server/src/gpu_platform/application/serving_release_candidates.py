@@ -2,6 +2,7 @@
 
 import copy
 
+from gpu_platform.domain.serving_operating_release import KIND as OPERATING_KIND
 from gpu_platform.domain.serving_release_candidates import release_candidate_assessment
 
 
@@ -46,6 +47,28 @@ class ServingReleaseCandidateAdapter:
             "current": not publisher["disabled"],
             "created_at": publisher["created_at"].isoformat(),
         }
+        if body.get("kind") == OPERATING_KIND:
+            from gpu_platform.adapters.postgres.runtime_operating_review import current
+            from gpu_platform.domain.models import Problem
+            from gpu_platform.domain.serving_release_candidates import (
+                operating_candidate_assessment,
+            )
+
+            try:
+                histories = current(u.conn, group)
+            except (Problem, ValueError, KeyError, TypeError):
+                histories = []
+            return operating_candidate_assessment(
+                group,
+                settlement,
+                publisher_view,
+                body,
+                usage,
+                allocations,
+                facts,
+                histories,
+                now=now,
+            )
         return release_candidate_assessment(
             group,
             settlement,

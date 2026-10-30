@@ -366,6 +366,27 @@ def test_original_return_raw_prefix_receipts_current_heads_and_race(h, metered_u
         c.execute("UPDATE control.runtime_operating_returns SET fact_hash=%s", ("a" * 64,))
 
 
+def test_current_review_replays_original_retained_rank_before_requiring_both(
+    h, metered_user, operating, monkeypatch
+):
+    from gpu_platform.adapters.postgres import runtime_operating_review as repository_module
+
+    value, _ = finished(h, metered_user, operating)
+    repository(h, metered_user["group"], value)
+    before = accounts(h)
+    original, checked = repository_module._current, []
+
+    def current(*args):
+        original(*args)
+        checked.append(args[2]["reference"]["rank"])
+
+    monkeypatch.setattr(repository_module, "_current", current)
+    with h.db.uow() as u, pytest.raises(Problem, match="OperatingOriginalHistoryRequired"):
+        repository_module.current(u.conn, metered_user["group"])
+    assert checked == [0]  # Signed pin/prefix/Close/raw/head accepted for original rank 0.
+    assert accounts(h) == before and operating.setup[3].gpu_claims
+
+
 def test_original_return_without_prior_central_pin_rejected(h, metered_user, operating):
     value, _ = finished(h, metered_user, operating)
     assert not query(h, "SELECT * FROM control.runtime_operating_pins")

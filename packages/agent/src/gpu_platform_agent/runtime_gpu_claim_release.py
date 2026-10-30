@@ -16,7 +16,9 @@ from gpu_platform_agent.runtime_gpu_allocation import GPUAllocationError, check
 from gpu_platform_agent.runtime_gpu_current import InstalledGPUCurrent
 from gpu_platform_agent.runtime_gpu_deadline_fact import OriginalGPUDeadlineFactIssuer
 from gpu_platform_agent.runtime_gpu_fence_fact import OriginalGPULaunchFenceFactIssuer
+from gpu_platform_agent.runtime_gpu_operational_fact import OriginalGPUOperationalReleaseFactIssuer
 from gpu_platform_agent.runtime_gpu_physical_fact import OriginalGPUPhysicalReleaseFactIssuer
+from gpu_platform_agent.runtime_gpu_release_fact import _OriginalGPUReleaseFactIssuer
 from gpu_platform_agent.runtime_permission_reader import CentralRuntimePermissions, reference
 from gpu_platform_agent.runtime_sandbox_process import OriginalNativeCurrentReader
 
@@ -30,6 +32,8 @@ def release(issuer, settlement_id):
             issuer._binding()
             issuer.creation_lease.current()
             state = authority.journal.state()
+            operating = state.get("gpu_operating_policy") is not None
+            profile = contract.OPERATING_PROFILE if operating else contract.PROFILE
             central = authority.current_reader
             check(type(central) is CentralRuntimePermissions)
             # Match the installed bootstrap chain. Do not remove the original
@@ -68,16 +72,22 @@ def release(issuer, settlement_id):
 
             old = state.get("gpu_claim_release_intent")
             if old is not None:
-                check(old["query"]["settlement_id"] == settlement_id)
+                check(old["query"]["settlement_id"] == settlement_id and old["profile"] == profile)
+
+            def central_receipt(**kwargs):
+                if operating:
+                    kwargs["operating"] = True
+                return central.remote.settlement_receipt(central.ref, settlement_id, **kwargs)
+
             completed = state.get("gpu_claim_release_result")
             if completed is not None:
                 # A durable result is idempotent history, NOT a new claim CAS.
                 # Still recheck current central authorization; never erase a
                 # new/foreign claim or require a stopped driver to reread history.
-                central.remote.settlement_receipt(central.ref, settlement_id, current=bound)
+                central_receipt(current=bound)
                 return _result(issuer, old)
             check(state.get("gpu_allocation_close") is not None)
-            slots = (
+            slots: tuple[tuple[str, type[_OriginalGPUReleaseFactIssuer], str], ...] = (
                 ("gpu_deadline_fact_issuer", OriginalGPUDeadlineFactIssuer, "gpu_deadline_facts"),
                 ("gpu_fence_fact_issuer", OriginalGPULaunchFenceFactIssuer, "gpu_fence_facts"),
                 (
@@ -86,6 +96,20 @@ def release(issuer, settlement_id):
                     "gpu_physical_facts",
                 ),
             )
+            if operating:
+                check(
+                    not any(
+                        state.get(k)
+                        for k in ("gpu_deadline_facts", "gpu_fence_facts", "gpu_physical_facts")
+                    )
+                )
+                slots = (
+                    (
+                        "gpu_operational_fact_issuer",
+                        OriginalGPUOperationalReleaseFactIssuer,
+                        "gpu_operational_facts",
+                    ),
+                )
             sources = []
             for slot, cls, rows in slots:
                 producer = getattr(authority, slot)
@@ -108,16 +132,16 @@ def release(issuer, settlement_id):
                     issuer._claimed()
                     for producer in sources:
                         producer._binding()
-                    sources[-1]._native()  # Genuine ALL driver + original end/root readback.
+                    # Physical retains ALL census; operating retains original
+                    # positive member/anchor end + device grant generation.
+                    sources[-1]._native()
 
-                query, receipt = central.remote.settlement_receipt(
-                    central.ref, settlement_id, current=current, with_request=True
-                )
+                query, receipt = central_receipt(current=current, with_request=True)
                 check(
                     receipt["allocation"] == state["gpu_allocation_close"]["snapshot"]["allocation"]
                 )
                 value = dict(
-                    profile=contract.PROFILE,
+                    profile=profile,
                     target_sha256=target.sha256,
                     creator_sha256=owner.creator_identity.sha256,
                     close_sha256=digest(state["gpu_allocation_close"]),
@@ -162,9 +186,7 @@ def release(issuer, settlement_id):
                     )
                     check(old["receipt"]["allocation"] == receipt["allocation"])
                 current()  # After durable intent, immediately BEFORE index CAS.
-                fresh = central.remote.settlement_receipt(
-                    central.ref, settlement_id, current=current
-                )
+                fresh = central_receipt(current=current)
                 check(
                     {k: v for k, v in receipt["snapshot"].items() if k != "database_snapshot_at"}
                     == {k: v for k, v in fresh["snapshot"].items() if k != "database_snapshot_at"}
@@ -173,7 +195,7 @@ def release(issuer, settlement_id):
                 # Fresh original proof, not index absence, authorizes interrupted
                 # batch repair. Validate ALL devices before touching ANY entry.
                 _cas_remove(owner.gpu_claims, devices, issuer.claim)
-                result = dict(profile=contract.PROFILE, intent_sha256=digest(old))
+                result = dict(profile=profile, intent_sha256=digest(old))
                 authority.journal.append(
                     "GPUClaimReleaseResult",
                     contract.record_id(authority.journal.binding, "GPUClaimReleaseResult", result),
@@ -193,7 +215,7 @@ def _result(issuer, intent):
     if publication is not None:
         publication[0].retire(publication[1], issuer.node)
     return dict(
-        profile=contract.PROFILE,
+        profile=intent["profile"],
         target_sha256=issuer.target.sha256,
         settlement_id=intent["query"]["settlement_id"],
         intent_sha256=digest(intent),

@@ -50,11 +50,103 @@ def release_candidate_assessment(
     now,
     accepted_profiles,
 ):
+    return _assessment(
+        group,
+        settlement,
+        publisher,
+        body,
+        usage_assessment,
+        allocations,
+        facts,
+        now=now,
+        accepted_profiles=accepted_profiles,
+        capabilities=CAPABILITIES,
+        histories=None,
+    )
+
+
+def operating_candidate_assessment(
+    group, settlement, publisher, body, usage_assessment, allocations, facts, histories, *, now
+):
+    from gpu_platform.domain.serving_operating_release import release
+
+    try:
+        release(
+            body, settlement, {"id": publisher["source_id"], "revision": publisher["revision"]}, now
+        )
+    except (Problem, KeyError, TypeError, ValueError):
+        return _ineligible(group, settlement, ["OperatingReleaseBodyInvalid"])
+    return _assessment(
+        group,
+        settlement,
+        publisher,
+        body,
+        usage_assessment,
+        allocations,
+        facts,
+        now=now,
+        accepted_profiles={"operational_release": frozenset({"operational-release-v1"})},
+        capabilities=("operational_release",),
+        histories=histories,
+    )
+
+
+def _operating_reasons(history, row, release_rank, allocation):
+    from gpu_platform_evidence.operational_release import evidence
+
+    from gpu_platform.domain.serving_operating_release import HASHES
+
+    try:
+        evidence(row["evidence"], allocation, row["observed_at"])
+        expected = {
+            **row["evidence"],
+            **{k: history[k] for k in HASHES if k not in row["evidence"]},
+        }
+        if (
+            history["allocation"] != allocation
+            or history["fact"]["allocation"] != allocation
+            or history["fact"]["evidence"] != row["evidence"]
+            or digest(history["fact"]) != row["raw"]["raw_hash"]
+            or any(release_rank[k] != expected[k] for k in HASHES)
+            or any(
+                release_rank[k] != row["evidence"][k]
+                for k in (
+                    "released_at",
+                    "checked_at",
+                    "execution_ended",
+                    "future_launch_fenced",
+                    "device_ownership_released",
+                )
+            )
+            or release_rank["journal_epoch"] != row["raw"]["session_id"]
+            or release_rank["journal_sequence"] != row["raw"]["sequence"]
+            or release_rank["journal_sha256"] != row["raw"]["raw_hash"]
+        ):
+            return ["OperatingOriginalHistoryMismatch"]
+    except (KeyError, ValueError, TypeError):
+        return ["OperatingOriginalHistoryMismatch"]
+    return []
+
+
+def _assessment(
+    group,
+    settlement,
+    publisher,
+    body,
+    usage_assessment,
+    allocations,
+    facts,
+    *,
+    now,
+    accepted_profiles,
+    capabilities,
+    histories,
+):
     reasons = []
     provenance = []
     if (
         type(accepted_profiles) is not dict
-        or set(accepted_profiles) != set(CAPABILITIES)
+        or set(accepted_profiles) != set(capabilities)
         or any(type(value) is not frozenset or not value for value in accepted_profiles.values())
     ):
         return _ineligible(group, settlement, ["AcceptedProfilePolicyInvalid"])
@@ -103,13 +195,13 @@ def release_candidate_assessment(
             reasons.append("ReleaseFactShapeInvalid")
             continue
         key = capability, rank
-        if capability not in CAPABILITIES or rank not in {0, 1}:
+        if capability not in capabilities or rank not in {0, 1}:
             reasons.append("ReleaseFactScopeInvalid")
         elif key in fact_by_key:
             reasons.append(f"ReleaseFactDuplicate:{capability}:{rank}")
         else:
             fact_by_key[key] = row
-    expected_keys = {(capability, rank) for capability in CAPABILITIES for rank in (0, 1)}
+    expected_keys = {(capability, rank) for capability in capabilities for rank in (0, 1)}
     if set(fact_by_key) != expected_keys:
         reasons.append("ReleaseFactCoverageIncomplete")
 
@@ -148,6 +240,16 @@ def release_candidate_assessment(
         else []
     )
     identities = [publisher_identity]
+    history_by_rank = {}
+    if histories is not None:
+        for history in histories:
+            rank = history.get("rank")
+            if type(rank) is not int or rank not in {0, 1} or rank in history_by_rank:
+                reasons.append("OperatingHistoryCoverageIncomplete")
+            else:
+                history_by_rank[rank] = history
+        if set(history_by_rank) != {0, 1}:
+            reasons.append("OperatingHistoryCoverageIncomplete")
     bindings = set()
     native_bindings: dict[int, set[str]] = {0: set(), 1: set()}
     if len(runtime_sources) != 2 or {row.get("rank") for row in runtime_sources} != {0, 1}:
@@ -177,7 +279,7 @@ def release_candidate_assessment(
         expected_allocation = {
             key: value for key, value in allocation.items() if key not in {"source", "raw"}
         }
-        for capability in CAPABILITIES:
+        for capability in capabilities:
             row = fact_by_key.get((capability, rank))
             if row is None:
                 continue
@@ -257,6 +359,12 @@ def release_candidate_assessment(
                     or evidence.get("deadline_verified") is not True
                 ):
                     reasons.append(f"IndependentDeadlineMismatch:{rank}")
+            elif capability == "operational_release":
+                reasons.extend(
+                    _operating_reasons(
+                        history_by_rank.get(rank, {}), row, release_rank, expected_allocation
+                    )
+                )
             else:
                 if (
                     type(evidence) is not dict
@@ -311,11 +419,44 @@ def release_candidate_assessment(
         len({identity[index] for identity in identities}) != len(identities) for index in range(3)
     ):
         reasons.append("IndependentSourceIdentityMissing")
+    if histories is not None:
+        keys = [row.get("journal_key") for row in histories]
+        targets = [row.get("target_sha256") for row in histories]
+        if (
+            len(keys) != 2
+            or len(set(keys)) != 2
+            or not all(_sha(k) for k in keys)
+            or any(k in {identity[2] for identity in identities} for k in keys)
+            or len(set(targets)) != 2
+        ):
+            reasons.append("IndependentOperatingHistoryMissing")
     if reasons:
         return _ineligible(group, settlement, reasons, provenance)
     projection = {"body": body, "body_hash": digest(body)}
     return {
         "contract": "user-serving-release-bridge-v1",
+        **(
+            {
+                "basis": body["basis"],
+                "physical_backing_verified": False,
+                "operating_history": [
+                    {
+                        k: h[k]
+                        for k in (
+                            "rank",
+                            "target_sha256",
+                            "pin_sha256",
+                            "operating_policy_sha256",
+                            "operating_journal_sha256",
+                            "journal_key",
+                        )
+                    }
+                    for h in sorted(histories, key=lambda r: r["rank"])
+                ],
+            }
+            if histories is not None
+            else {}
+        ),
         "group_id": str(group["id"]),
         "settlement_id": str(settlement["id"]),
         "state": "EligibleForSettlementReview",

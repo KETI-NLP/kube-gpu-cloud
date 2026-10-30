@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 중앙 사전 pin·원문 대조 완료 / schema066·운영 정산 미완료
+## v0.829 후속 현재 — 운영 중앙 정산·정산 후 claim CAS 로컬 연결 완료
+
+[계약·결과·한계](../../design/operating-central-settlement.md) · [증거](../../evidence/operating-central-settlement-2026-10-30.json). 기존 독립 심사·원자 usage/원장/Credit·감사를 재사용하고, 명시적 운영 body/후보/receipt와 원래 claim CAS·응답 유실 복구를 연결했다. 기존 물리 profile·SQL001..066·옛 Unknown은 유지하며 새 회계기는 없다.
+
+**완료:** 같은4529 SHA·관련29전체파일754수집/실행/통과·신규38·실패/오류/skip0·새PG 종료. 전체32,450은 수집만이다. 새927 offline7wheel/31의존성·CLI27/import54·로컬TLS/분리5DB역할 여정과 보존 검사를 통과했다. 실제 GPU/pilot/35DB 변경0이다.
+
+**다음 필수 P1-O3/R2:** 같은 두 rank 원래 S1→중앙 독립 심사·정산→claim 통합 검증과 최신 cohort 실제 공급/수용이다. 중앙 시험의 원래 이력 projection과 native 시험의 중앙 receipt는 각각 TEST이므로 단일 실제 실행 증거가 아니다. 현재 환경/권한/UID/boot·기존 승인 영향을 확인하고 같은 실제 비영 GPU/LWS·지원 다중노드를 검증한다. 이후 동일P2 설치/사용자 여정→P3 복구/운영/RC·최종 고정 전수다. 완료한 중앙 연결을 다시 개발하거나 backing 연구·선택 기능·반복 승인을 추가하지 않는다. 첫 배포판은 미완료다.
+
+## v0.829 후속 이력 — 중앙 사전 pin·원문 대조 완료 / schema066·운영 정산 미완료
 
 [현재 계약·결과](../../design/operating-central-history.md) · [증거](../../evidence/operating-central-history-2026-10-30.json). 원래 GPU grant 전 중앙에 signer/policy prefix를 고정하고, 같은 원래 S1의 Close/영수증 본문을 현재 source/head/raw와 대조해 불변 보관한다. 원문 유실/재요청·경쟁·서명 fork·철회/gap·head 갱신을 다루며 회계/hold/claim은 그대로다. SQL066만 추가·기존65와 보존 자료를 보존했다.
 

@@ -591,6 +591,7 @@ def replay(bundle, binding, journal_key, expected_head=None):
                 gpu_deadline_facts,
                 gpu_fence_facts,
                 gpu_physical_facts,
+                gpu_operational_facts,
             )
             require(op == claim.record_id(binding, body["kind"], payload))
             gpu_claim_release_intent = payload

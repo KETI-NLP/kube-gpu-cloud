@@ -193,7 +193,9 @@ class RuntimePermissionRemote:
         except Exception:
             raise RuntimePermissionError() from None
 
-    def settlement_receipt(self, ref, settlement_id, *, current, with_request=False):
+    def settlement_receipt(
+        self, ref, settlement_id, *, current, with_request=False, operating=False
+    ):
         """Fresh original central review, NOT claim release or a native fact.
 
         Keep the same original custody around this I/O; no cache/retry, new
@@ -202,7 +204,9 @@ class RuntimePermissionRemote:
         try:
             check(callable(current))
             query = {
-                "profile": settlement_receipt.PROFILE,
+                "profile": settlement_receipt.OPERATING_PROFILE
+                if operating
+                else settlement_receipt.PROFILE,
                 "nonce": str(uuid4()),
                 "reference": ref,
                 "settlement_id": settlement_id,

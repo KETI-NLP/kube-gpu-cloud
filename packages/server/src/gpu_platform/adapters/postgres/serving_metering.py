@@ -13,11 +13,15 @@ class ServingMetering:
     def __init__(self, conn):
         self.c = conn
 
-    def current_receipt(self, group, settlement_id, reference):
+    def current_receipt(self, group, settlement_id, reference, *, operating=False):
         """Reuse reconciliation on the SAME caller-owned UoW connection."""
         from gpu_platform.adapters.postgres.runtime_settlement_receipt import current_receipt
 
-        return current_receipt(self.c, group, settlement_id, reference)
+        return (
+            current_receipt(self.c, group, settlement_id, reference, operating=operating)
+            if operating
+            else current_receipt(self.c, group, settlement_id, reference)
+        )
 
     def sources(self, group_id):
         return self.c.execute(

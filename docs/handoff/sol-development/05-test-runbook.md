@@ -1,6 +1,27 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-30 현재 — 중앙 운영 원문 pin/대조·schema066
+## 2026-10-30 현재 — 운영 독립 심사·원자 정산·원래 claim CAS / schema066 유지
+
+[계약·경계](../../design/operating-central-settlement.md) · [검증](../../evidence/operating-central-settlement-2026-10-30.json).
+신규 `test_serving_operating_settlement.py`15·`test_operating_claim_release.py`13·
+`test_operating_settlement_contract.py`9와 기존 원문 current reader 추가1을 검증했다.
+고정한 관련29전체파일은 focus60/central236/agent308/guards150, 고유754수집/실행/통과·신규38이다.
+실패/오류/skip0·경고 합8·모든 pytest/runner exit0·새PG pidfile0·같은4529 SHA 전후 동일이다.
+전체32,450은 collect-only이며 예비/부분·다른 소스 결과를 더하지 않는다.
+
+실제 명령/PID/start tick/JUnit·원문/source manifest·진단·설치 결과는 비공개
+`.local/regression-evidence/operating-settlement-20261030/audit.json`의87참조를 대조한다.
+새927의7wheel/31의존성 공식 fresh offline CLI27/import54/recovery help3·로컬TLS34·분리5DB역할·
+schema066 migrate→owner bootstrap→check·멱등/PG 종료와 설치 bytes를 확인했다.
+공식 fresh 여정에는 개발 의존성 bridge가 없고 pytest 전용 환경만 고정 개발 도구를 append한다.
+Ruff22/mypy17/diff·SQL001..066/lock/원본11/동결45 보존도 통과했다.
+
+중앙 양성의 원래 이력 projection과 native 양성의 중앙 receipt는 각각 TEST이며,
+원래 서명 S1/현재성 검사는 별도 새PG 시험이다. 실제 GPU/pilot/35DB 작업0이다.
+다음은 같은 두 rank 원래 S1→중앙→claim 통합·실제 GPU/LWS 비영 정산·지원 다중노드·동일P2/P3/RC·최종 고정 전수다.
+API 부재/ACK/합성 fixture를 실제 반환·수용으로 바꾸지 않는다.
+
+## 2026-10-30 이력 — 중앙 운영 원문 pin/대조·schema066
 
 [계약·수용 경계](../../design/operating-central-history.md) · [검증](../../evidence/operating-central-history-2026-10-30.json).
 새 `tests/test_runtime_operating_review.py` 22개와 배포 선행 schema065 보존1개를 추가했다.

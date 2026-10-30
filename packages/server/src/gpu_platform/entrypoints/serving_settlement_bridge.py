@@ -188,14 +188,16 @@ def _source_current(connection, source, spec, authority):
     return sessions
 
 
-def _authority_provenance(authority, release_snapshot):
+def _authority_provenance(authority, release_snapshot, *, operating=False):
+    capabilities = ("operational_release",) if operating else RELEASE_CAPABILITIES
+    count = 4 if operating else 8
     rows = [
         row
         for row in release_snapshot.get("provenance", ())
-        if type(row) is dict and row.get("kind") in {"allocation", *RELEASE_CAPABILITIES}
+        if type(row) is dict and row.get("kind") in {"allocation", *capabilities}
     ]
     _require(
-        len(rows) == 8 and len({row.get("source_id") for row in rows}) == 8,
+        len(rows) == count and len({row.get("source_id") for row in rows}) == count,
         "ExactAuthorityProvenanceRequired",
     )
     expected = {source["source_id"]: source for source in authority["sources"]}
@@ -325,7 +327,7 @@ def _snapshot(dsn, spec, authority):
         return snapshot_connection(connection, spec, authority)
 
 
-def snapshot_connection(connection, spec, authority):
+def snapshot_connection(connection, spec, authority, *, operating=False):
     """Same existing reconciliation on a caller-owned snapshot; never commits."""
     snapshot_at = _one(
         connection, "SELECT clock_timestamp() AS now", (), "DatabaseClockUnavailable"
@@ -375,7 +377,42 @@ def snapshot_connection(connection, spec, authority):
         and usage_candidate["body_hash"] == settlement["body"]["report_hash"],
         "ServingCandidateChainChanged",
     )
-    authority_rows = _authority_provenance(authority, release_snapshot)
+    body = release_snapshot["release_projection"]["body"]
+    if operating:
+        from gpu_platform_evidence.operational_release import BASIS
+
+        from gpu_platform.adapters.postgres.runtime_operating_review import current
+        from gpu_platform.domain.serving_operating_release import KIND
+
+        _require(
+            body["kind"] == KIND
+            and release_snapshot.get("basis") == body["basis"] == BASIS
+            and release_snapshot.get("physical_backing_verified")
+            is body["physical_backing_verified"]
+            is False,
+            "OperatingBasisChanged",
+        )
+        histories = current(connection, group)
+        pinned_histories = [
+            {
+                k: h[k]
+                for k in (
+                    "rank",
+                    "target_sha256",
+                    "pin_sha256",
+                    "operating_policy_sha256",
+                    "operating_journal_sha256",
+                    "journal_key",
+                )
+            }
+            for h in histories
+        ]
+        _require(
+            pinned_histories == release_snapshot.get("operating_history"), "OperatingHistoryChanged"
+        )
+    else:
+        _require(body.get("kind") == "serving-release", "ServingReleaseBasisMismatch")
+    authority_rows = _authority_provenance(authority, release_snapshot, operating=operating)
     for source in authority["sources"]:
         _source_current(connection, source, spec, authority)
     runtime = ServingObservations(connection).release_candidate_sources_current(
@@ -437,6 +474,15 @@ def snapshot_connection(connection, spec, authority):
         "ServingSettlementAuditMissing",
     )
     return {
+        **(
+            {
+                "basis": BASIS,
+                "physical_backing_verified": False,
+                "operating_history_sha256": digest(pinned_histories),
+            }
+            if operating
+            else {}
+        ),
         "schema_version": SCHEMA_VERSION,
         "migration_count": migrations,
         "database_snapshot_at": snapshot_at.isoformat(),

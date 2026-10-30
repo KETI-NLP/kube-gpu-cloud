@@ -1,6 +1,18 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 중앙 원문 연결·schema066 / 정산 경로는 다음 필수
+## v0.829 후속 현재 — 운영 중앙 심사·정산·정산 후 claim CAS 연결
+
+[구현·검증·한계](operating-central-settlement.md) · [증거](../evidence/operating-central-settlement-2026-10-30.json).
+승인한 운영 계약을 기존 독립 심사·원자 회계·Credit·감사와 원래 claim CAS에 연결했다.
+물리/운영 body와 receipt/profile을 구분하며, 새 회계기·Unknown 소급 변경·SQL 변경은 없다.
+같은4529 SHA·관련29전체파일754수집/실행/통과·신규38·전체32,450은 수집만이다.
+새927 offline 설치·로컬TLS/5DB역할 여정은 통과했으나 실제 pilot 수용은 아니다.
+
+다음은 같은 두 rank 원래 S1→중앙→claim의 통합 검증과 현재 환경·승인 범위 확인 후 최신 공급/실제 GPU/LWS·지원 다중노드 수용이다.
+중앙/native 양성의 서로 다른 TEST 포트를 실제 단일 실행 증거로 합산하지 않는다.
+이후 동일P2/P3/RC·고정 전수로 종료하며 완료한 중앙 연결·내부 backing 연구·반복 승인을 새 gate로 늘리지 않는다.
+
+## v0.829 후속 이력 — 중앙 원문 연결·schema066 / 정산 경로는 다음 필수
 
 [구현·결과](operating-central-history.md) · [증거](../evidence/operating-central-history-2026-10-30.json).
 원래 grant 전에 중앙에 source/signer prefix를 고정하고, 운영 영수증 본문·현재 raw/head를 같은 원래 이력으로 대조한다.
