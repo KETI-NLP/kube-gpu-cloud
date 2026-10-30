@@ -1,6 +1,31 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-30 현재 — 운영 v4 공식 member/template 경로 검증
+## 2026-10-30 현재 — member 보정927의 두 노드 실제 공급 검증
+
+[실제 범위·다음](../../design/operating-member-host-supply.md) · [검증](../../evidence/operating-member-host-supply-2026-10-30.json).
+검증된 새7wheel 재사용·고정 Go/upstream1409의 native6 새 빌드/직전 bytes 동일·양 capsule46파일 전체bytes/mode·lock export/31의존성을 대조했다.
+같은 중앙·현재 주체/UID/boot/helper·정확 API 목적지·기존 승인 범위/영향을 확인하고 bounded quota 안에서 순차 설치했다.
+공식 installer로 새18c45577 prefix를 각1회 배타 설치·각 CLI27/45artifact/제품927을 확인·공개script4개씩은 별도0700 경로에 보존만 했다.
+원래4객체 UID 조건부 정리 뒤 별도helper가 설치/옛32·45manifest/source42·43파일 SHA·현재등록4/session0을 확인했다.
+GPU/daemon/NRI 기동·등록/키/epoch 회전·직접DB/회계 쓰기0·quota 사용0이다.
+옛41b8353f source binding과 새 설치 binding 차이를 기록했다. 현재 등록을 새build·실행/반환 권위로 재표시하지 않는다.
+
+최초 수기 prefix 읽기의 한 글자 차이는 효과0·실제 설치는 delivery의 정확prefix를 사용했다.
+Spark private driver의 AMD UID 잔존은 dry-run/CREATE 전에 거절·원래 실패자료 보존·실제 UID/대상부재 확인 후 입력만 고쳤다.
+제품 guard/권한·host `/tmp` 변경0·자기 emptyDir만 같은 inode1777로 준비했다.
+
+같은4548 SHA의 `test_runtime_pilot_inputs.py`, `test_runtime_operating_member_path.py`,
+`test_runtime_member_compile.py`, `test_runtime_original_source_binding.py` 전체4파일을
+**134수집/134실행/134통과**·신규/실패/오류/skip0·경고2·최종pytest/runner exit0·새TMP PG pidfile0으로 확인했다.
+외부 양성은 TEST·실제CLI54·직전499/28은 가산0·전체32,497은 직전 수집만/이번 전체 수집·전수 실행0이다.
+제품/script/TEST 변경0·SQL001..066/lock/원본11/동결45·보존35DB 유지·감사258참조는 비공개
+`.local/regression-evidence/operating-member-supply-20261030/audit.json`에 고정했다.
+
+다음은 같은 v0829/새18c45577에서 기존 material v2 CAS 사전 epoch/build 연결·원래 bootstrap/운영policy/pin/NRI/live custody·
+같은 실제GPU/LWS 원문/재전송/재시작/current·기존 독립 심사/원자 정산/정산 후 claim·지원 다중노드→동일P2/P3/RC·고정 전수다.
+원래 키/epoch/이력은 보존·완료 설치/공급과 같은 승인 질문은 반복하지 않는다.
+
+## 2026-10-30 이력 — 운영 v4 공식 member/template 경로 검증
 
 [계약·실제 배포 구분](../../design/operating-member-execution-path.md) · [검증](../../evidence/operating-member-execution-path-2026-10-30.json).
 member의 prepare→실제 selector→현재 중앙/Pod graph→bound v4와 원래 frame source/session 결합,

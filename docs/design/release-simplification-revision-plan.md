@@ -1,6 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 운영 v4의 공식 사용자 실행 템플릿 연결 보정
+## v0.829 후속 현재 — member 보정본18c45577 두 노드 실제 공급
+
+[실제 수용·경계](operating-member-host-supply.md) · [검증](../evidence/operating-member-host-supply-2026-10-30.json).
+같은 중앙을 유지·새927/18c45577을 양 노드에 공식 비활성 설치·각CLI27/45artifact/전체bytes·공개script4개와 원래 UID 정리를 확인했다.
+별도 helper의 옛32/45 manifest/source42/43 SHA·현재 등록4/session0·quota0·관련134수집/실행/통과다.
+원래source는 옛41b8353f binding 그대로·새build 권위로 바꾸어 쓰지 않았다. 실제GPU/NRI/정산0·전체32,497은 직전 수집만이다.
+
+다음은 같은 v0829/새host의 기존 v2 CAS 사전 epoch/build 연결→원래 bootstrap/사전 운영policy/pin/NRI/live custody·전체 공식 입장 모드 대조다.
+이어 같은 실제GPU/LWS 원문/독립 심사/기존 정산/claim·지원 다중노드→동일P2/P3/RC·고정 전수다.
+옛 키/epoch/Gap·Unknown을 보존하며 완료 중앙 설치/노드 공급·backing 연구·반복 승인을 되풀이하지 않는다.
+
+## v0.829 후속 이력 — 운영 v4의 공식 사용자 실행 템플릿 연결 보정
 
 [구현·실제 구분](operating-member-execution-path.md) · [검증](../evidence/operating-member-execution-path-2026-10-30.json).
 member prepare/현재 결합·원래 frame·whole-template 사전검사의 v4 누락을 보정했다.

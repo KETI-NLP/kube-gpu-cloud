@@ -1,6 +1,21 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 운영 v4의 공식 member/template 연결 보정 완료
+## v0.829 후속 현재 — member 보정927/18c45577 두 노드 실제 공급 완료
+
+[실제 범위·다음](../../design/operating-member-host-supply.md) · [검증](../../evidence/operating-member-host-supply-2026-10-30.json).
+같은 v0829 중앙을 유지·양 노드에 새18c45577 prefix를 공식 단회 비활성 설치했다.
+각 CLI27/45artifact/제품927·공개 script4개·임시4객체 UID 정리·별도 helper의 옛32/45 manifest/source42/43 SHA·현재 등록4/session0을 확인했다.
+기존 source/키/epoch는 옛41b8353f binding 그대로다. 새 설치 binding을 계산·비교했지만 등록/권위로 승격하지 않았다.
+관련4전체파일134수집/실행/통과·같은4548 SHA·신규/실패/오류/skip0·새PG0·전체32,497은 직전 수집만/이번 전수0이다.
+제품/script/TEST·SQL66/lock/원본11/동결45·보존35DB 유지·이번 daemon/GPU/NRI/직접DB/회계 변경0이다.
+
+**다음 필수 P1-O3/R2:** 같은 v0829/새18c45577을 유지해 기존 material v2 expected-revision CAS로 동일source의 사전 epoch/build 연결을 수행한다.
+원래 키/epoch/원문/Gap은 보존·새 source ID/프로젝트로 과거 Unknown을 우회하지 않는다.
+원래 bootstrap·grant 전 운영 policy/pin·NRI/live custody와 전체 공식 입장의 운영/물리 모드 구분을 연결하고,
+같은 실제 비영GPU/LWS의 두 S1/raw/archive/headACK/current·유실/재전송/재시작·기존 독립 심사/원자 정산/정산 후 claim·지원 다중노드를 수용한다.
+동일P2 사용자/제한 자격/복구→P3 배포/운영/복구/RPO-RTO/RC·고정 전수다. 완료 설치/공급·backing 연구·반복 승인을 되풀이하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 운영 v4의 공식 member/template 연결 보정 완료
 
 [구현·경계](../../design/operating-member-execution-path.md) · [검증](../../evidence/operating-member-execution-path-2026-10-30.json).
 v4 실행 엔진과 단절됐던 member 예약 전 준비/현재 결합·원래 frame source/session 결합·whole-template 사전검사를 보정했다.
