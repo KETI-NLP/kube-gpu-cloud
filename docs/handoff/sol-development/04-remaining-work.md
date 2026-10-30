@@ -1,6 +1,17 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — FIRST 파일·실제 제한 계정 검증 완료, 완전 실제 frame 연결이 다음
+## v0.829 후속 현재 — 독립 image 선택 수정 수용, 실제 TLS/member 연결 계약 미완료
+
+[현재 구현·실제 입력·실패](../../design/operating-first-image-selection.md) · [검증](../../evidence/operating-first-image-selection-2026-10-31.json).
+금지 CRI image 필드 조회 오류를 명시적 application_image로 수정·원래 child/full OCI·현재 중앙 ref/권한 재검증 유지다. 같은931/6bf와 준비 파일/캐시는 재생성하지 않았다.
+관련79전체파일과 별도931/6bf offline 설치가 각각2,904수집/실행/통과·합산0·같은4,630 SHA·신규32·전체33,327은 수집만/전수0이다. audit178·직전187/111/188·SQL66/lock/원본11/동결45·보존35DB 유지다.
+**다음 개발·시험 P1-O3/R2:** 서버 compiler는 leader TLS4env/readonly Secret volume을 만들지만 현재 agent ServingProgram은 그 env를 거절한다. 이는 로컬 합성 재현이며 실제 GPU 실패가 아니다.
+기존 중앙 prepared member/실제 Pod graph를 재사용해 LWS env·leader만 고정 TLS 경로/서버명·해당 Pod UID의 RO mount와 독립 base/driver mount 정책을 연결한다. 부분/다른rank/경로/UID·현재성 유실/경쟁/재시작·Secret 미출력 시험을 묶는다.
+무조건 whitelist 확대·incoming CRI 정책 채택·가짜 Group/Pod/FD·빈 mounts를 완전 template라고 하지 않는다. 더 높은 kubeconfig나 새 RBAC를 해법으로 요구하지 않는다.
+이후 같은 원래 installer/Go child/FD native active/전체startup·30초/60초·실패원복 → 같은 실제GPU/LWS/TLS/raw/headACK/current/유실·재전송·재시작/기존 원자정산·다중노드 → 동일P2/P3/RC·최종 전수다.
+첫 배포판 미완료·physical_backing_verified=false다. 아래 과거의 다음 작업/완료한 설치·준비를 반복하지 않는다.
+
+## v0.829 후속 이력 — FIRST 파일·실제 제한 계정 검증 완료, 완전 실제 frame 연결이 다음
 
 [실제 준비·권한·복구·다음](../../design/operating-first-runtime-inputs-actual.md) · [검증](../../evidence/operating-first-runtime-inputs-actual-2026-10-31.json).
 같은6bf 양 노드 공식 layout29/native root1/독립 seed2/CNI6파일 준비·각45artifact/새8파일·source83/84파일 보존 수용·자기4UID 정리다.

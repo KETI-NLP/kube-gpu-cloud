@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 새 FIRST 준비 수용·실제 계정 검증, 불필요한 권한 확대 없음
+## v0.829 후속 현재 — 독립 이미지 선택 보정·기존 TLS 실행 계약 연결이 다음
+
+[구현·실패·다음](operating-first-image-selection.md) · [검증](../evidence/operating-first-image-selection-2026-10-31.json).
+금지 CRI image 필드 조회를 명시적 원래 image selection으로 대체·같은 원래 child/full OCI/current/중앙 회계 유지다. 제품931/6bf 재빌드/재설치·완료 준비 반복0이다.
+관련79전체파일과 별도931/6bf offline 설치가 각각2,904수집/실행/통과·합산0·같은4,630 SHA·신규32·전체33,327은 수집만/전수0이다. audit178·직전187/111/188·SQL66/lock/원본11/동결45·보존35DB 유지다.
+실제 두 노드 읽기 검사는 native/GPU/LWS/정산 수용이 아니다. 다음은 기존 compiler/agent의 leader TLS·실제 LWS member/env/mount 계약 보정과 실패/경쟁/재시작 시험이다.
+새 권한/회계기/상태 권위를 만들지 않고 기존 중앙 prepared template·actual Pod graph를 재사용한다. 이후 실제 원래 native lifetime/startup·같은 GPU/원문/기존정산·다중노드 → 동일P2/P3/RC다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 새 FIRST 준비 수용·실제 계정 검증, 불필요한 권한 확대 없음
 
 [실제 준비·실패·권한·다음](operating-first-runtime-inputs-actual.md) · [검증](../evidence/operating-first-runtime-inputs-actual-2026-10-31.json).
 검증931/6bf와 기존 공식 FIRST 작성기를 재사용·새 설치본 양 노드 layout29/native root/seed2/CNI6 준비·45artifact/새8파일/source83·84파일 독립검증·원래4UID 정리다.

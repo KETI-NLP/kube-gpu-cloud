@@ -1,6 +1,13 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 양 노드 FIRST 파일과 실제 executor 검증 수용
+## v0.829 후속 현재 — 첫 image 선택 보정 완료·TLS/member 실행 연결이 다음
+
+최신 [status](../../design/status.md), [남은 티켓](04-remaining-work.md), [구현·실패·실제 경계](../../design/operating-first-image-selection.md), [검증](../../evidence/operating-first-image-selection-2026-10-31.json)을 우선한다.
+금지 CRI image 조회를 명시적 application_image로 보정·같은 원래 child/검증 유지·제품931/6bf·설치/준비 반복0이다. 실제 두 노드 환경/각3participant/원래pin·설치 호환성은 읽기 검증이며 GPU/LWS/정산은 아니다.
+관련79전체파일과 별도931/6bf offline 설치가 각각2,904수집/실행/통과·합산0·같은4,630 SHA·신규32·전체33,327은 수집만/전수0이다. audit178·직전187/111/188·SQL66/lock/원본11/동결45·보존35DB 유지다.
+다음은 기존 compiler/agent의 leader TLS4env·실제 member LWS env/Pod TLS mount·독립 native mount 연결의 계약/구현/실패·경쟁·재시작 시험이다. 그 뒤 원래 Go child/FD 실제startup/GPU/기존정산·다중노드 → 동일P2/P3/RC다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 양 노드 FIRST 파일과 실제 executor 검증 수용
 
 최신 [status](../../design/status.md), [남은 티켓](04-remaining-work.md), [실제 준비·권한·복구·다음](../../design/operating-first-runtime-inputs-actual.md), [검증](../../evidence/operating-first-runtime-inputs-actual-2026-10-31.json)을 우선한다.
 같은6bf에 양 노드 공식 layout29/native root1/독립 seed2/CNI6 준비·각45artifact/새8파일/source83·84 보존 검증·자기4UID 정리다. 첫 layout/키는 완료·첫 daemon 미시도다.

@@ -1,4 +1,17 @@
-# v0.829 후속 현재 — 새6bf FIRST 파일 양 노드 준비·실제 실행 계정 GET/거절 검증
+# v0.829 후속 현재 — 첫 실행 이미지 선택 오류 수정·실제 입력 확인, TLS 연결 보정이 다음
+
+[구현·실제/로컬 경계·실패·다음](operating-first-image-selection.md) · [검증](../evidence/operating-first-image-selection-2026-10-31.json).
+유효한 독립 CRI template가 금지하는 image 필드를 native frame이 읽던 오류를 제거했다. 명시적 application_image를 원래 node/archive/ref에 묶고 첫 쓰기 전에 검사·같은 원래 child/OCI/pidfd/중앙 재검증을 유지한다.
+양 노드 원래 환경·각3 infrastructure participant·RKE2 runc/Pod root·원래 archive pin과 설치 package의 새 pure helper 호환성을 읽기 전용 확인했다. 같은 TLS Draft/program/image도 공식 user-spec으로 대조했다.
+제품931/6bf·기존 FIRST/캐시/source/DB 유지·재빌드/재설치/준비 반복0·GPU 계산/reset/daemon/LWS/정산 시도0이다.
+관련79전체파일과 별도931/6bf offline 설치가 각각2,904수집/실행/통과·합산0·같은4,630 SHA·신규32·전체33,327은 수집만/전수0이다. audit178·직전187/111/188·SQL66/lock/원본11/동결45·보존35DB 유지다.
+초기 TEST/interpreter 실패와32중1 canonical 비교 오류·의도적8묶음 중단/자기TMP PG4정리·최종 새8묶음을 분리 보존했다. gate/chmod/시간 완화0이다.
+
+**다음 필수 P1-O3/R2:** 서버 compiler의 leader TLS4env를 agent가 거절하는 계약 공백을 보정하고, 현재 중앙 prepared member/실제 Pod graph에 실제 LWS env·leader TLS/Pod mount·독립 native base/driver mount를 연결·실패/경쟁/재시작 시험한다.
+더 높은 kubeconfig/새 RBAC·가짜 Group/Pod/FD·빈 mount로 우회하지 않는다. 이후 같은 원래 installer/Go child/FD의 실제 native startup/GPU/LWS/raw/headACK/current/기존 원자정산·다중노드 → 동일P2/P3/RC·최종 전수다.
+완전 actual template·native lifetime·GPU/정산 미수용·physical_backing_verified=false·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 새6bf FIRST 파일 양 노드 준비·실제 실행 계정 GET/거절 검증
 
 [실제 준비·권한·실패·복구·다음](operating-first-runtime-inputs-actual.md) · [검증](../evidence/operating-first-runtime-inputs-actual-2026-10-31.json).
 기존931/6bf를 재설치하지 않고 양 노드의 공식 layout29·별도 빈 native root1·native journal seed2·CNI6파일을 최초 준비했다.

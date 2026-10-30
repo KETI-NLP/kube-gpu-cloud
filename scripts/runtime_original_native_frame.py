@@ -234,6 +234,45 @@ def dispatch_original_observation(client, request, current):
     return dict(request_sha256=digest(request), result=result)
 
 
+def first_image_inputs(value):
+    """Independent pre-reserve image selection, never CRI residue or a grant.
+
+    The approved CRI residue intentionally excludes the application image until
+    actual member binding. The caller explicitly supplies that image here;
+    the SAME original child's full OCI verification and later central/member
+    comparison still own acceptance. No fallback, file IO or minted identity.
+    """
+    from gpu_platform_agent.runtime_kubelet_images import image_inputs
+    from gpu_platform_evidence.node_observation import sha, shape
+
+    value = json.loads(canonical(value))
+    selected = value["application_image"]
+    shape(selected, "archive reference architecture")
+    nodes = [n for n in value["user_runtime"]["nodes"] if n["uid"] == value["target"]["node_uid"]]
+    stage_check(len(nodes) == 1)
+    architecture = nodes[0]["architecture"]
+    stage_check(selected["architecture"] == architecture)
+    assets = value["source_inputs"]
+    stage_check(selected["archive"] == assets["user_archive"]["destination"])
+    result = image_inputs(
+        dict(
+            sandbox=dict(
+                archive=assets["pause"]["archive"],
+                reference=assets["pause"]["reference"],
+                architecture=architecture,
+            ),
+            application=selected,
+        )
+    )
+    for row in result.values():
+        reference = row["reference"]
+        stage_check(reference.count("@sha256:") == 1)
+        name, digest = reference.split("@sha256:")
+        stage_check(bool(name) and "@" not in name and not any(c.isspace() for c in reference))
+        sha(digest)
+    return result
+
+
 def bind_original_assets(execution, selected):
     """Bind explicit independent asset selection, not template-prefix guesses.
 
@@ -515,6 +554,7 @@ def _main(v, stage_fd, stage_pin):
         == v["bootstrap_journal_sha256"]
     )
     assert hashlib.sha256(v["driver_probe_code"].encode()).hexdigest() == v["driver_probe_sha256"]
+    prepared_image_inputs = first_image_inputs(v)  # Before private writes or host effects.
     prefix = Path(v["prefix"])
     stage = Path(v["stage"])
     assert sys.prefix == str(prefix / "python") and os.getuid() == os.getgid() == 0
@@ -955,23 +995,12 @@ def _main(v, stage_fd, stage_pin):
         originals["planned_native_keeper_receipt_path"] = keeper_paths(publication_path)[1]
         from gpu_platform_agent.runtime_kubelet_images import PreparedKubeletChild
 
-        nodes = [n for n in runtime["nodes"] if n["uid"] == v["target"]["node_uid"]]
-        assert len(nodes) == 1
-        architecture = nodes[0]["architecture"]
-        image_child = PreparedKubeletChild(
-            dict(
-                sandbox=dict(
-                    archive=execution["sandbox"]["archive"],
-                    reference=execution["sandbox"]["reference"],
-                    architecture=architecture,
-                ),
-                application=dict(
-                    archive=execution["gpu"]["archive"],
-                    reference=document["create_config"]["image"]["image"],
-                    architecture=architecture,
-                ),
-            )
+        assert (
+            prepared_image_inputs["sandbox"]["archive"] == execution["sandbox"]["archive"]
+            and prepared_image_inputs["sandbox"]["reference"] == execution["sandbox"]["reference"]
+            and prepared_image_inputs["application"]["archive"] == execution["gpu"]["archive"]
         )
+        image_child = PreparedKubeletChild(prepared_image_inputs)
         stack.callback(image_child.close)  # Retain BEFORE spawn/image IO/ready loss.
         input_lifetime.bind_preparation(image_child)
         image_child.prepare()  # SAME future frontend process, before report/reserve.

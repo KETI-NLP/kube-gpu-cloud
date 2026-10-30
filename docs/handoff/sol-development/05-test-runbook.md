@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-31 현재 — 실제 FIRST 파일·원래 source·직접 executor 검증
+## 2026-10-31 현재 — 명시적 first image 선택 회귀·실제 입력 읽기 검증
+
+[계약·시험·실패·다음](../../design/operating-first-image-selection.md) · [검증](../../evidence/operating-first-image-selection-2026-10-31.json).
+관련79전체파일과 별도931/6bf offline 설치가 각각2,904수집/실행/통과·합산0·같은4,630 SHA·신규32·전체33,327은 수집만/전수0이다. audit178·직전187/111/188·SQL66/lock/원본11/동결45·보존35DB 유지다.
+환경별4개 disjoint 전체파일·최종 실패/오류/skip/잔여TMP PG0·정상 자기 kernel pidfd/SCM·새/tmp DB만 사용했다. 별도 설치 제품 src bridge0·Ruff/format3·scoped mypy2통과·이번 standalone Go0이다.
+필드/ref/archive/architecture 변조·쓰기 전 거절·동시/재개방·같은 실제 자기 child/작은OCI/pidfd·후속ref거절과 기존 준비/관측/응답유실·경쟁·재시작 경계를 검증했다. GPU authority는 아니다.
+초기30중28/2실패·추가32중31/1 TEST비교 오류·의도적8묶음 중단/정확한 자기TMP PG4종료·최종 새8묶음을 분리 보존했다. group-writable 개발 Python은 chmod하지 않고 기존 root-owned offline Python을 사용했다. 제품 gate·시간 한도 유지다.
+실제 양 노드 환경·각3participant·원래 RKE2 runc/Pod root/archive pin·설치된 pure helper 호환성과 공식 user-spec만 읽었다. daemon/GPU 계산/reset/LWS/정산0이다.
+다음은 compiler/agent leader TLS·실제 LWS member/env/RO mount와 독립 native policy 연결의 실패/경쟁/재시작 → 원래 live FD 실제startup/GPU/기존정산·다중노드 → 동일P2/P3/RC·최종 고정 전수다. 첫 배포판 미완료다.
+
+## 2026-10-31 이력 — 실제 FIRST 파일·원래 source·직접 executor 검증
 
 [실제 시험·실패·복구·다음](../../design/operating-first-runtime-inputs-actual.md) · [검증](../../evidence/operating-first-runtime-inputs-actual-2026-10-31.json).
 관련9전체파일 **258수집/258실행/258통과**, 별도 새931/6bf offline 설치도258/258/258·합산0·같은4,627 SHA·실패/오류/skip/잔여TMP PG0이다.

@@ -1,6 +1,17 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 새6bf FIRST 준비 보존·실제 executor의 직접 API 확인
+## v0.829 후속 현재 — 기존6bf 보존·첫 image 선택 보정·실제 환경 조회
+
+[현재 구현·복구·다음](../../design/operating-first-image-selection.md) · [검증](../../evidence/operating-first-image-selection-2026-10-31.json).
+양 노드 원래6bf prefix/manifest·FIRST layout29/root/seed2/CNI6·930cache·source/epoch·기존 DB/worker 유지다. 제품 package/SQL/lock 변경·재빌드/재설치/준비 반복0이다.
+실제 원래 환경·각3participant·RKE2 runc/Pod root/archive pin과 새 pure helper의 설치package 호환성만 확인했다. 자기 cgroup view 복원/FD 종료·native lifetime/daemon/GPU 계산/reset/LWS/정산0이다.
+관련79전체파일과 별도931/6bf offline 설치가 각각2,904수집/실행/통과·합산0·같은4,630 SHA·신규32·전체33,327은 수집만/전수0이다. audit178·직전187/111/188·SQL66/lock/원본11/동결45·보존35DB 유지다.
+full frame에는 명시적 application_image archive/ref/architecture가 필수·누락은 첫 쓰기 전에 거절한다. metadata-only packet 호환은 full startup 승인이나 image 권위가 아니다.
+부분 로그/실패·의도적8묶음 중단 이력은 보존했다. 원래 시험PID 종료를 확인하고 정확한 자기 /tmp PG4개만 fast stop·데이터는 보존·보존35DB 접근0이다. 최종 새8묶음의 TMP PG잔여0이다.
+공식 user-spec 자기 gateway tmpfs 자격 파일은 정리·bytes 출력/커밋0이다. 조회 FD나 정리 사실을 GPU 반환·토큰 철회·native 권위로 채택하지 않는다.
+다음은 기존 compiler/agent TLS/member/env/mount 연결 보정과 실패/경쟁/재시작 → effect-time 현재 자격/source/policy/NRI/pin/공간 재검사·원래 Go child/FD의 실제 startup/GPU/기존정산·다중노드 → 동일P2/P3/RC다. 30초/60초·Unknown 보존·첫 배포판 미완료 유지다.
+
+## v0.829 후속 이력 — 새6bf FIRST 준비 보존·실제 executor의 직접 API 확인
 
 [현재 준비·권한·복구·다음](../../design/operating-first-runtime-inputs-actual.md) · [검증](../../evidence/operating-first-runtime-inputs-actual-2026-10-31.json).
 양 노드 기존6bf prefix/manifest는 유지·공식 layout29/native-runc root/독립 journal seed2/CNI6파일 최초 준비 완료다. 별도 RO helper의45artifact/새8파일·source83/84 해시 검증·기존source키/epoch 유지다.
