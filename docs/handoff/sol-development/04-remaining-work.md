@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 승인한 운영 반환 계약의 내구 수집 구현 / schema065
+## v0.829 후속 현재 — 기동 전 운영 기준 고정 완료 / 관련497 통과
+
+[구현·수용 경계](../../design/operating-policy-before-grant.md) · [검증](../../evidence/operating-policy-before-grant-2026-10-30.json). 기존 원래 creator/runtime journal에 운영 basis·intent·독립 source/session을 Attempt·DeviceAllow·사용자 기동보다 먼저 고정했다. 같은 원문만 복구하며 옛 Unknown의 사후 선택·source 철회/교체·legacy installer 우회·물리 fact 혼합을 거절한다. 실제 반환/정산 권위로 승격하지 않았다.
+
+**완료:** 같은4509 SHA·관련13전체파일497수집/실행/통과·신규42·실패/오류/skip0, 새TMP PG 종료·SQL65/lock/원본11/동결45 보존. 전체32,350은 수집만이다. 새919/7wheel·31의존성 공식offline 설치와 CLI27/import51/bytes 확인·실제 GPU/35DB 변경0이다.
+
+**다음 필수 P1-O3/R2:** host 운영 모드→원래 runtime end/fence/native 장치 grant 세대 CAS 영수증 생산→이번 선행 선택·원문/source/current를 대조하는 중앙 운영 심사를 기존 원자 정산에 연결한다. grant 회수와 정산 뒤 claim/예약 해제를 혼동하지 않는다. 그 뒤 같은 실제 GPU/LWS 비영 정산·지원 다중노드→동일P2/P3/RC·최종 고정 전수다. 기준 사전 고정은 반복하지 않으며 운영 생산자/중앙 정산·첫 배포판은 미완료다.
+
+## v0.829 후속 이력 — 승인한 운영 반환 계약의 내구 수집 구현 / schema065
 
 [승인·구현 범위](../../design/first-release-operating-contract.md) · [검증](../../evidence/operational-release-intake-2026-10-30.json). 독립 물리 backing 연구와 첫 배포 운영 수용 분리를 사용자가 승인했다. 더 이상 같은 목표 결정/권한 승인을 기다리지 않는다. 운영 반환 capability/profile을 별도로 만들고 기존 signed source/outbox/API/history/headACK에 연결했다. 새 SQL065만 추가·기존64/lock/원본11/동결45·Unknown/Credit/기존 물리 심사와 회계는 유지다.
 

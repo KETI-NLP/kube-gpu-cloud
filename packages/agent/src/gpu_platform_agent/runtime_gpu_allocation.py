@@ -81,6 +81,7 @@ class OriginalGPUAllocationIssuer:
             self.thread = None
             self.claim_release_thread = None
             self.driver_lifecycle = None  # Deny-only original capture, never cleared/re-adopted.
+            self.operating_policy = self._operating_policy_pin = None
             with self.creation_lease.owner.metadata, self.authority.lease(self.target, "state"):
                 check(self.authority.gpu_allocation_issuer is None)
                 self.authority.gpu_allocation_issuer = self
@@ -143,10 +144,25 @@ class OriginalGPUAllocationIssuer:
 
         return release(self, settlement_id)
 
+    def select_operational_release(self, source, *, session_id):
+        """Prospective selection only; not operational return or settlement."""
+        from gpu_platform_agent.runtime_gpu_operating_policy import select
+
+        try:
+            return select(self, source, session_id=session_id)
+        except Exception:
+            raise GPUAllocationError() from None
+
+    def _operating_current(self):
+        from gpu_platform_agent.runtime_gpu_operating_policy import current
+
+        current(self)
+
     def _before_effect(self):
         check(self.attempted and self.thread == threading.get_ident())
         self._binding()
         self._claimed()
+        self._operating_current()
         capture = self._observation_capture()
         if capture is not None:
             capture._ready()
@@ -162,6 +178,7 @@ class OriginalGPUAllocationIssuer:
         check(self.authority.journal.state().get("gpu_allocation_open") is None)
         self._binding()
         self._claimed()
+        self._operating_current()
         capture = self._observation_capture()
         if capture is not None:
             capture._ready()
@@ -255,6 +272,7 @@ class OriginalGPUAllocationIssuer:
                 state = self.authority.journal.state()
                 if state.get("gpu_allocation_open") is not None:
                     return RuntimeAllocationPublisher(self.authority, self.target).recover()
+                self._operating_current()
                 check(not self.attempted and "device-allow" not in state["operations"])
                 check(state.get("gpu_allocation_attempt") is None)
                 check(
@@ -365,6 +383,7 @@ class OriginalGPUAllocationIssuer:
             or "device-deny" in state["operations"]
         ):
             return False
+        self._operating_current()
         self._claimed()
         check(raw["boundary"] == self.custody.inspect(self.node))
         self._device_live()

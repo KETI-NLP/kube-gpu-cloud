@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-30 현재 — 운영 반환 수집/schema065
+## 2026-10-30 현재 — 운영 기준의 기동 전 고정 / schema065 유지
+
+[계약·결과](../../design/operating-policy-before-grant.md) · [증거](../../evidence/operating-policy-before-grant-2026-10-30.json).
+관련13전체파일497수집/실행/통과(신규42), 실패/오류/skip0·동일4509 SHA다. 전체32,350은 수집만이며
+GPU/root/BPF/현재 remote 양성은 TEST fixture·실제 pilot 수용0이다. 새 `/tmp` PG만 사용하고 종료를 확인했다.
+비공개 `operating-policy-20261030`의 allocation/release 두 최종 결과·JUnit·source manifest와 감사74참조를 대조한다.
+예비 오류32·새 TEST 기대1실패·이전38통과·중단66부분 통과를 최종497에 더하지 않는다.
+새919/7wheel·31의존성 공식offline 설치/CLI27/import51·전체 bytes는 검증했으나 새TLS DB/ARM/V6/실제 배포 시험은0이다.
+운영 선택은 반환 영수증이 아니며 Unknown/Credit/claim 해제를 시험 편의로 수행하지 않는다.
+
+## 2026-10-30 후속 이력 — 운영 반환 수집/schema065
 
 [현재 계약·결과](../../design/first-release-operating-contract.md) · [증거](../../evidence/operational-release-intake-2026-10-30.json).
 현재 개발 fixture는 SQL065까지 적용한다. 실제 pilot/보존35DB는 이번에 migrate하지 않았다.

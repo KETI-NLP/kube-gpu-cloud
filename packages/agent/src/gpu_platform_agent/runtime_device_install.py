@@ -103,6 +103,7 @@ class RuntimeDeviceInstaller:
                     self.reader.plan.gpu_managed
                     or self.authority.gpu_allocation_issuer is not None
                     or self.authority.journal.state().get("gpu_allocation_attempt") is not None
+                    or self.authority.journal.state().get("gpu_operating_policy") is not None
                 ):
                     check(allocation_issuer is not None)
                 began = self._current(lease, admission=False)

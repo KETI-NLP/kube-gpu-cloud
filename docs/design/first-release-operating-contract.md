@@ -3,6 +3,10 @@
 2026-10-30 · 기준 `5fe163c0` · 개발 v0.829 후속 / schema065.
 [검증](../evidence/operational-release-intake-2026-10-30.json) · [현재 상태](status.md).
 
+후속 구현: [기동 전 운영 기준 고정](operating-policy-before-grant.md) ·
+[497개 관련 시험 증거](../evidence/operating-policy-before-grant-2026-10-30.json).
+내구 수집에 이어 원래 issuer/journal의 사전 선택까지 구현했다. 운영 반환 생산자·중앙 심사와 실제 수용은 아직 미완료다.
+
 ## 사용자가 승인한 범위
 
 사용자는 드라이버 내부의 독립 물리 backing 반환 증명 연구를 첫 배포 운영 수용과 분리하고,
@@ -26,7 +30,11 @@ GPU 내부 공유·지연 backing의 독립적인 전칭 증명과 같은 뜻이
 | allocation Close | 원래 allocation 세대의 확정 종료 이력 | API 객체 삭제/임의 종료 시각 |
 | runtime end | 원래 커널 수명/관리 runtime의 확정 종료 | 임의 PID 채택/단순 관측 누락 |
 | launch fence | 현재 권한 아래 원래 실행의 재실행 차단 | timer 만료 추측/Pod 부재 |
-| ownership release | 같은 장치 lease의 원자 CAS 반환 | timeout/강제 SQL/원문 없는 성공 선언 |
+| ownership release | 같은 native 장치 grant 세대의 권한 회수/CAS | 예약 index 삭제·timeout/강제 SQL/원문 없는 성공 선언 |
+
+여기서 장치 사용 권한 회수와 정산 뒤 creator `gpu_claims`/예약·Credit hold 해제는 다른 동작이다.
+종료·차단·grant 회수 영수증의 대조→기존 중앙 원자 정산→원래 claim CAS 반환 순서를 유지한다.
+정산을 먼저 요구해야만 반환 영수증을 만들 수 있는 순환은 만들지 않는다. 이번 후속 선택 고정이 그 회수를 구현한 것은 아니다.
 
 현재 권한·독립 source·원래 이력·CAS/멱등성·양성 종료/차단과 소유권 반환의 대조는 유지한다.
 driver/runtime 오류나 원래 기록·현재성의 불확실성이 있으면 Unknown/격리를 보존한다.
@@ -80,8 +88,9 @@ migrate→DB-owner bootstrap→check·재실행 멱등·로컬 TLS34연결/다�
 
 ## 다음 개발·시험
 
-이번 완료 범위는 **운영 반환 계약·중앙 내구 수집**이다. 원래 운영 반환 생산자와 정산 심사는 아직 연결하지 않았다.
-다음 P1-O3/R2는 기동 전 운영 기준 고정→기존 원래 runtime/end/fence/device-lease CAS 영수증 생산→
+현재 완료 범위는 **운영 반환 계약·중앙 내구 수집·원래 journal의 기동 전 기준 고정**이다.
+원래 운영 반환 생산자와 정산 심사는 아직 연결하지 않았다. 기동 전 고정을 다음 작업으로 반복하지 않는다.
+다음 P1-O3/R2는 host 운영 모드 연결→기존 원래 runtime/end/fence/native 장치 grant CAS 영수증 생산→
 해당 영수증 내용·source/current를 대조하는 명시적 운영 심사→기존 중앙 원자 정산 연결이다.
 실패·경쟁·재시작/권한 철회·옛 Unknown 소급 거절을 검증하고 같은 실제 GPU/LWS 비영 정산·지원 다중노드로 진행한다.
 이후 동일 설치 P2 실제 여정/복구→P3/RC·최종 고정 전수다. 첫 배포판은 아직 미완료이며

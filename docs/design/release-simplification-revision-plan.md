@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 운영 수용과 독립 backing 연구 분리 승인·구현 착수
+## v0.829 후속 현재 — 운영 기준의 기동 전 고정 구현
+
+[구현·검증·다음](operating-policy-before-grant.md) · [증거](../evidence/operating-policy-before-grant-2026-10-30.json). 기존 원래 journal/creator lease에 운영 basis·독립 source/session을 Attempt 전에 고정하고 재시작·철회·사후 변경/legacy 우회·물리 혼합을 검증했다. 같은4509 SHA의 관련13전체파일497수집/실행/통과·신규42, 전체32,350은 수집만이다. 새919 offline 설치는 통과했으나 실제 반환·정산·pilot 수용은 아니다.
+
+다음은 원래 운영 end/fence/장치 grant CAS 영수증 생산과 중앙 원자 정산 연결이다. grant 권한 회수와 정산 뒤 예약/Credit 해제를 분리해 순환을 만들지 않는다. 이전 Unknown 소급 해제·새 회계기·추가 내부 backing 연구를 만들지 않고, 실제 GPU/LWS/지원 다중노드→동일P2/P3/RC·최종 고정 전수를 따른다.
+
+## v0.829 후속 이력 — 운영 수용과 독립 backing 연구 분리 승인·구현 착수
 
 [승인한 기준과 구현](first-release-operating-contract.md) · [검증](../evidence/operational-release-intake-2026-10-30.json). 사용자가 운영 수용을 첫 배포 기준으로 삼고 독립 물리 backing 연구를 분리하는 방향을 승인했다. 목표 결정 대기는 해소됐고 `operational_release`의 계약·기존 내구 수집/API·SQL065를 구현했다. 물리 증명 이름만 바꾸거나 옛 Unknown/정산을 소급 변경한 것이 아니다.
 

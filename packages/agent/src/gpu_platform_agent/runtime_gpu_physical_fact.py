@@ -34,6 +34,7 @@ class OriginalGPUPhysicalReleaseFactIssuer(_OriginalGPUReleaseFactIssuer):
 
     def _binding(self):
         super()._binding()
+        check(self.authority.journal.state().get("gpu_operating_policy") is None)
         check(self.driver is self.driver_pin is self.creation_lease.owner.gpu_driver_inventory)
         check(
             type(self.driver) is OriginalGPUDriverInventory
