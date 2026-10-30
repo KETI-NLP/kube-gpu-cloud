@@ -16,6 +16,7 @@
 #include <unistd.h>
 
 static void finish(int value) { (void)value; _exit(0); }
+static unsigned long expected_caps = 0x203000UL;
 
 static int envelope(void) {
     FILE *status = fopen("/proc/self/status", "r");
@@ -25,7 +26,7 @@ static int envelope(void) {
         if (sscanf(line, "CapEff: %lx", &value) == 1 ||
             sscanf(line, "CapPrm: %lx", &value) == 1 ||
             sscanf(line, "CapBnd: %lx", &value) == 1) {
-            if (value != 0x203000UL) { fclose(status); return 0; }
+            if (value != expected_caps) { fclose(status); return 0; }
             fields++;
         } else if (sscanf(line, "CapInh: %lx", &value) == 1 ||
                    sscanf(line, "CapAmb: %lx", &value) == 1) {
@@ -57,6 +58,10 @@ static int isolated_network(void) {
 }
 
 int main(int argc, char **argv) {
+    if (argc == 2 && !strcmp(argv[1], "--TEST-isolated-native-image-network")) {
+        expected_caps |= 0x1bUL;
+        return isolated_network();
+    }
     if (argc == 2 && !strcmp(argv[1], "--TEST-isolated-network"))
         return isolated_network();
     if (argc != 3 || strcmp(argv[1], "--config")) return 11;
@@ -66,6 +71,8 @@ int main(int argc, char **argv) {
     if (size <= 0) return 12;
     config[size] = 0;
     close(file);
+    int native_images = strstr(config, "test_native_images_probe = true") != NULL;
+    if (native_images) expected_caps |= 0x1bUL;
     const char *creator = getenv("GPU_PLATFORM_ORIGINAL_CREATOR_PIDFD");
     if (!creator) return 13;
     char path[128], info[4096];
@@ -87,7 +94,7 @@ int main(int argc, char **argv) {
         pid_t child = fork();
         if (child < 0) return 18;
         if (!child) {
-            execl("/proc/self/exe", "TEST-daemon", "--TEST-isolated-network", (char *)NULL);
+            execl("/proc/self/exe", "TEST-daemon", native_images ? "--TEST-isolated-native-image-network" : "--TEST-isolated-network", (char *)NULL);
             _exit(19);
         }
         if (waitpid(child, &result, 0) != child || !WIFEXITED(result) || WEXITSTATUS(result)) return 20;

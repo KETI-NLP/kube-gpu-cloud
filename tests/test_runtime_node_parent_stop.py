@@ -22,7 +22,7 @@ from test_runtime_gpu_host_bootstrap import inputs, journal_args, plan
 @pytest.fixture(
     params=[
         (profile, termination)
-        for profile in ("metadata-only-v1", "rootful-cni-v1")
+        for profile in ("metadata-only-v1", "rootful-cni-v1", "rootful-native-images-v1")
         for termination in ("original-exit0", "recorded-creator-stop")
     ]
 )

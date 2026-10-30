@@ -1,4 +1,21 @@
-# v0.829 후속 현재 — 추가 전체 복사 없는 원래 native-cache 연결 완료
+# v0.829 후속 현재 — 원래 이미지 메타데이터·총량 보정과 실제 RAM 확인 완료
+
+[구현·실제/로컬 범위·다음](operating-image-native-preflight.md) · [검증](../evidence/operating-image-native-preflight-2026-10-31.json).
+기존 metadata/CNI3을 보존한 명시적 native-image7cap과 원래 GPU parent14(FSETID1추가)를 연결·현재/FD/CAS/Owned 복구를 유지했다.
+원래 UID/GID/mode/xattr 필요 bit·batch base/active/archive/metadata/여유 총량·ELF를 큰 작성 전에 검사한다. remap/strip·중복 회계·SETFCAP 자동 허용0이다.
+관련36전체파일 **1,624수집/1,624실행/1,624통과(신규190)**·새930/cbf579f8 offline7wheel/31의존성 설치1,624재검증·고정4,607 SHA다.
+Go race297/297·일반137/137·양 아키텍처 paired3 ELF·새 v6 capsule각45입력+manifest 검증이다. 전체 **33,209는 수집만/전수0**이다.
+양 실제 노드의 기존 helper 자기 child/RAM inode에서UID42/GID43·SGID/xattr/mtime ns/재읽기를 확인·host파일/GPU/서비스/DB/권한설정 변경0이다.
+pause 원문 반출은 자동 검토 거절로 중단·숫자만 조회했다. capsule은 기존 개발 호스트 공개 입력을 재사용했다.
+GPU+pause base/active·예정 archive·추가1GiB/여유512MiB 계산은 AMD52.19GB 대 available56.33GB·ARM41.17GB다. 공간 예약/물리 상한은 아니다.
+capsule 별도 byte 계획520MB/511MB는1GiB 이내·host 미설치·기존 host18c/중앙41b8353f/gateway fa36542f/단일 worker/Ready 유지다.
+private audit163·직전211 SHA·SQL66/lock/원본11/동결45/보존35DB 보존·실제 full native clone/GPU/LWS/정산0이다.
+
+**다음 필수 P1-O3/R2:** 이번 capsule/원래 이미지의 필요한 공급·effect 직전 현재 환경/승인/available 대조→실제 cache seed·reserve 전 준비/60초 실행 연결→
+완전 operating-v4 template/제한 executor GET·원래 live FD·사전policy/pin/NRI/현재 Group→같은 실제GPU/LWS/TLS/raw/headACK/current/유실·재전송·재시작·기존 원자정산/claim·다중노드→동일P2/P3/RC·최종 고정전수다.
+완료한 메타데이터/총량 보정·worker 전환을 반복하지 않는다. 실제 종단과 첫 배포판은 미완료다.
+
+# v0.829 후속 이력 — 추가 전체 복사 없는 원래 native-cache 연결 완료
 
 [계약·실제/로컬 구분·다음](operating-image-native-cache.md) · [검증](../evidence/operating-image-native-cache-2026-10-31.json).
 검증한 최종 inode를 기존 shim/공식 containerd2.2.3 native/metadata/content API로 이동·원래 ref/config/ChainID 등록을 구현했다.

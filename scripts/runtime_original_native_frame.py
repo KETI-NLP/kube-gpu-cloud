@@ -23,8 +23,8 @@ from uuid import UUID, uuid4
 from gpu_platform_agent.kubernetes_http import KubernetesHTTPS
 from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle, ShimIdentity
 from gpu_platform_agent.runtime_daemon_process import (
-    CNI_CAPS,
-    ROOTFUL_CNI,
+    NATIVE_IMAGES,
+    execution_capabilities,
     validate_execution_envelope,
 )
 from gpu_platform_agent.runtime_gpu_current import GPU_ADMISSION_CAPS
@@ -554,7 +554,7 @@ def _main(v, stage_fd, stage_pin):
         prefix=str(prefix),
         prefix_pin=pin(prefix),
         timeout=10,
-        execution_profile="rootful-cni-v1",
+        execution_profile=NATIVE_IMAGES,
     )
     decl = declaration(
         dict(
@@ -615,8 +615,8 @@ def _main(v, stage_fd, stage_pin):
         custody.approve(actor)
         kubelet = stack.enter_context(KernelProcessHandle(identity(v["original_kubelet"])))
         kubelet.inspect()
-        validate_execution_envelope(ROOTFUL_CNI)
-        required = GPU_ADMISSION_CAPS | CNI_CAPS
+        validate_execution_envelope(NATIVE_IMAGES)
+        required = GPU_ADMISSION_CAPS | execution_capabilities(NATIVE_IMAGES)
         assert all(mask & required == required for mask in capabilities())
         caps = envelope(os.getpid())
         assert (

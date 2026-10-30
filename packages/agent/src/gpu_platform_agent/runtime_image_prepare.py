@@ -37,6 +37,153 @@ def check(value):
         raise ImagePreparationError()
 
 
+def metadata_requirements(tree):
+    """Necessary invoking-thread access, NOT kernel/LSM or admission proof.
+
+    Derive only from this full verifier's original nodes. No caller mask,
+    chmod/chown remap, xattr stripping or cached privilege grant.
+    """
+    uid, gid = os.getuid(), os.getgid()
+    groups = {gid, *os.getgroups()}
+    required = 0
+    for node in tree.values():
+        foreign = node["uid"] != uid
+        if foreign or node["gid"] not in groups:
+            required |= 1 << 0  # CHOWN
+        if foreign:
+            required |= (1 << 1) | (1 << 3)  # DAC_OVERRIDE, FOWNER after chown
+        mode = node["mode"]
+        if node["type"] == "directory" and mode & 0o500 != 0o500:
+            required |= 1 << 1
+        if node["type"] == "file" and mode & 0o400 == 0:
+            required |= 1 << 1
+        if mode & 0o2000 and node["gid"] not in groups:
+            required |= 1 << 4  # FSETID: chmod must not silently strip SGID
+        for name in node["xattrs"]:
+            if name == "security.capability":
+                required |= 1 << 31  # Never silently discard file capabilities
+            elif name.startswith(("security.", "trusted.")):
+                required |= 1 << 21
+    return required
+
+
+def validate_metadata_access(tree):
+    required = metadata_requirements(tree)
+    if required:
+        from gpu_platform_agent.runtime_sandbox_current import capabilities
+
+        check(all(value & required == required for value in capabilities()))
+    return required
+
+
+def cache_storage_policy(policy, count):
+    """Operator installation budget, never workload quota/credit or reservation."""
+    if policy is None:
+        policy = dict(
+            active_copies=[1] * count,
+            archive_copies_to_write=[0] * count,
+            additional_bytes=0,
+            additional_inodes=0,
+            headroom_bytes=16 * 1024**2,
+            headroom_inodes=1024,
+        )
+    check(
+        type(policy) is dict
+        and set(policy)
+        == {
+            "active_copies",
+            "archive_copies_to_write",
+            "additional_bytes",
+            "additional_inodes",
+            "headroom_bytes",
+            "headroom_inodes",
+        }
+    )
+    policy = {k: list(v) if type(v) is list else v for k, v in policy.items()}
+    for key, minimum, maximum in (("active_copies", 1, 32), ("archive_copies_to_write", 0, 1)):
+        values = policy[key]
+        check(type(values) is list and len(values) == count)
+        check(all(type(v) is int and minimum <= v <= maximum for v in values))
+    for key in ("additional_bytes", "additional_inodes", "headroom_bytes", "headroom_inodes"):
+        check(type(policy[key]) is int and 0 <= policy[key] <= MAX_EXPANDED)
+    check(policy["headroom_bytes"] >= 16 * 1024**2 and policy["headroom_inodes"] >= 1024)
+    return policy
+
+
+def cache_storage_preflight(layouts, fs, policy, *, prepared=0):
+    """Aggregate base+active+new archives+operator extras BEFORE any rootfs write.
+
+    One block/path for directory entries plus directory/symlink/xattr allowance;
+    journal/extents/other filesystem costs require explicit extra/headroom.
+    This is a conservative plan, NOT a measured upper bound or space lock.
+    Already present archive/capsule bytes are in f_bavail, not charged twice.
+    """
+    block = fs.f_frsize
+    check(type(block) is int and block > 0)
+    policy = cache_storage_policy(policy, len(layouts))
+    check(type(prepared) is int and 0 <= prepared <= len(layouts))
+    rows, total_bytes, total_inodes = [], 0, 0
+    for index, (layout, active, archive_copies) in enumerate(
+        zip(layouts, policy["active_copies"], policy["archive_copies_to_write"], strict=True)
+    ):
+        tree = layout["tree"]
+        stats = _storage_tree(tree, block)
+        count = stats["directories"] + stats["regular_inodes"] + stats["symlinks"] + 1
+        # Same original hardlink object once for inode xattrs, paths separately.
+        nodes = {id(n): n for n in tree.values()}.values()
+        symlink_bytes = sum(
+            ((len(n["target"].encode()) + block - 1) // block) * block
+            for n in nodes
+            if n["type"] == "symlink"
+        )
+        xattrs = sum(
+            (
+                (
+                    sum(len(k.encode()) + len(bytes.fromhex(v)) for k, v in n["xattrs"].items())
+                    + block
+                    - 1
+                )
+                // block
+                + 1
+            )
+            * block
+            for n in nodes
+            if n["xattrs"]
+        )
+        allowance = (stats["entries"] + stats["directories"] + 1) * block + symlink_bytes + xattrs
+        archive_bytes = ((layout["archive_pin"][5] + block - 1) // block) * block * archive_copies
+        copies_remaining = active + int(index >= prepared)
+        needed = (stats["regular_copy_bytes"] + allowance) * copies_remaining + archive_bytes
+        inodes = count * copies_remaining + archive_copies
+        total_bytes += needed
+        total_inodes += inodes
+        rows.append(
+            dict(
+                base_regular_bytes=stats["regular_copy_bytes"],
+                base_metadata_allowance=allowance,
+                active_copies=active,
+                copies_remaining=copies_remaining,
+                new_archive_bytes=archive_bytes,
+                bytes=needed,
+                inodes=inodes,
+            )
+        )
+    total_bytes += policy["additional_bytes"] + policy["headroom_bytes"]
+    total_inodes += policy["additional_inodes"] + policy["headroom_inodes"]
+    check(total_bytes <= fs.f_bavail * block and total_inodes <= fs.f_favail)
+    return dict(
+        policy=policy,
+        images=rows,
+        planned_bytes=total_bytes,
+        planned_inodes=total_inodes,
+        observed_available_bytes=fs.f_bavail * block,
+        observed_available_inodes=fs.f_favail,
+        physical_usage_measured=False,
+        capacity_reserved=False,
+        admission_or_accounting_authority=False,
+    )
+
+
 class _Slice(io.RawIOBase):
     """Read only an already verified blob range from the original held FD."""
 
@@ -220,7 +367,15 @@ def _materialize(fd, destination, layout):
 
 
 def _prepare_image(
-    archive, *, reference, architecture, parent, name, max_regular_bytes, max_entries
+    archive,
+    *,
+    reference,
+    architecture,
+    parent,
+    name,
+    max_regular_bytes,
+    max_entries,
+    _verified=None,
 ):
     """Create-only final rootfs. Return existing ImageRootfs, NOT native authority.
 
@@ -244,10 +399,13 @@ def _prepare_image(
             check(pinfo.st_uid == os.getuid() and not pinfo.st_mode & 0o077)
             fcntl.flock(pfd, fcntl.LOCK_EX | fcntl.LOCK_NB)
             before = identity(os.fstat(source))
-            manifest, config, expected, _, layout = _archive_tree(
-                archive, reference, architecture, preparation=True
+            manifest, config, expected, _, layout = (
+                _verified
+                if _verified is not None
+                else _archive_tree(archive, reference, architecture, preparation=True)
             )
             check(before == layout["archive_pin"] == identity(os.fstat(source)))
+            validate_metadata_access(layout["tree"])
             fs = os.fstatvfs(pfd)
             needed = _storage_tree(layout["tree"], fs.f_frsize)
             check(needed["regular_copy_bytes"] <= min(max_regular_bytes, fs.f_bavail * fs.f_frsize))

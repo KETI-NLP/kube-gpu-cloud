@@ -1,6 +1,18 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 같은 최종 파일을 기존 native 저장소에 연결
+## v0.829 후속 현재 — 큰 작성 전 파일 메타데이터·전체 총량 실패를 먼저 검출
+
+[구현·범위·다음](operating-image-native-preflight.md) · [검증](../evidence/operating-image-native-preflight-2026-10-31.json).
+CNI3의 누락된 이미지 복사 권한은 기존 프로필을 바꾸지 않고 명시적7cap/원래 parent14로 분리했다. 원래 UID/GID/set-ID/xattr를 버리거나 새 회계기를 만들지 않았다.
+batch 전체 base/active/archive/metadata/여유와 ELF를 큰 staging 작성 전에 검사·작성 중 free 감소도 재검사한다. 공간 조회를 예약/권위로 올리지 않는다.
+관련1,624/신규190·새930/cbf579f8 설치1,624재검증·Go race297/일반137·전체33,209 수집만이다. 실제 양 노드 자기 RAM 메타데이터 동작만 추가 확인했다.
+불필요한 pause 원문 반출은 자동거절 후 중단·집계 숫자만 조회했다. offline capsule은 기존 개발 공개 입력으로 준비·검증했다.
+총량 AMD52.19GB/ARM41.17GB 계획·새 capsule 별도520MB/511MB 계획을 기록했다. 실제 host 전개/새 권한설정/GPU/정산0·보존 경계 유지다.
+
+다음은 이번 capsule/원래 이미지의 필요한 공급·현재 환경/승인/용량 재검사→실제 cache seed·reserve 전 준비/60초 실행·완전 template/원래 FD/현재 권한/사전policy/pin/NRI→
+같은 실제GPU/LWS/원문/기존정산/claim·다중노드→동일P2/P3/RC·최종 고정전수다. 완료 보정/전환·무관한 회전을 반복하지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 같은 최종 파일을 기존 native 저장소에 연결
 
 [구현·범위·다음](operating-image-native-cache.md) · [검증](../evidence/operating-image-native-cache-2026-10-31.json).
 최종 inode를 다시 통째로 복사하지 않고 기존 shim/공식 containerd2.2.3 API에 연결했다. compressed layer 재복사0·원래 이미지/ref/config/ChainID/full verifier를 유지한다.

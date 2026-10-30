@@ -1,6 +1,19 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 원래 native-cache 로컬 연결 완료·실제 종단 잔여
+## v0.829 후속 현재 — native 메타데이터/총량 구현·실제 RAM 확인·새 capsule 준비 완료
+
+[구현·검증 범위·다음](../../design/operating-image-native-preflight.md) · [검증](../../evidence/operating-image-native-preflight-2026-10-31.json).
+기존 CNI3/metadata를 보존한7cap·원래 parent14·소유권/set-ID/xattr/총량 사전검사를 연결했다. 전체 batch/ELF 거절을 큰 쓰기 전으로 앞당겼다.
+관련1,624/신규190·새930/cbf579f8 설치1,624재검증·Go race297/일반137통과·전체33,209 수집만이다.
+실제 양 노드의 자기 RAM inode 메타데이터 보존·숫자-only pause 조회/총량 계산을 수용했다. 원문 반출 거절은 중단·새 host 전개/GPU/정산은0이다.
+새 양 아키텍처 v6 capsule각45입력+manifest 검증·추가 byte계획520MB/511MB로1GiB 이내다. 실제 설치와 공간 예약으로 확대하지 않는다.
+
+**다음 필수 P1-O3/R2:** 같은 TLS Draft/profile generation2를 유지하되 effect 직전 현재 권한/만료·helper UID/boot·available·영향/기존 승인을 대조한다.
+이번 준비 capsule의 새 prefix와 원래 GPU 이미지 공급→실제 cache seed→reserve 전 준비/60초 실행 연결·완전 operating-v4/제한 GET·원래 live FD·사전policy/pin/NRI/현재 Group→
+같은 실제GPU/LWS/TLS·raw/headACK/current/유실·재전송·재시작·기존 독립심사/원자정산/정산후claim·다중노드→동일P2/P3/RC·최종 전수다.
+이번7cap/총량 보정을 다시 설계하거나 완료 worker 전환/무관한 회전을 반복하지 않는다. 실제 종단/첫 배포판 미완료·Unknown 강제 회수0이다.
+
+## v0.829 후속 이력 — 원래 native-cache 로컬 연결 완료·실제 종단 잔여
 
 [구현·검증 범위·다음](../../design/operating-image-native-cache.md) · [검증](../../evidence/operating-image-native-cache-2026-10-31.json).
 같은 최종 inode를 추가 전체 복사 없이 공식 containerd2.2.3 native/cache에 연결했다. 원래 ref/config/diffID/ChainID·full rootfs/current 검사를 유지한다.

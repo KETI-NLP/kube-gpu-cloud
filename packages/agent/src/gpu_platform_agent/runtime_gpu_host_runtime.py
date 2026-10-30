@@ -20,6 +20,7 @@ from gpu_platform_agent.cgroup_device_link_pin import OriginalLinkPinPort
 from gpu_platform_agent.cgroup_devices import BpfDeviceKernel
 from gpu_platform_agent.runtime_creator_lease import OriginalDaemonCreator
 from gpu_platform_agent.runtime_daemon_process import (
+    CNI_PROFILES,
     OriginalDaemonProcess,
     validate_execution_envelope,
 )
@@ -130,7 +131,7 @@ def _startup_inputs(value):
             check(
                 all(scope[k] == bootstrap_target[k] for k in ("cluster_uid", "node_uid", "boot_id"))
             )
-        check(value["daemon"]["execution_profile"] == "rootful-cni-v1")
+        check(value["daemon"]["execution_profile"] in CNI_PROFILES)
         check(
             value["execution"]["rpc"]["path"]
             == value["daemon"]["prefix"] + "/state/containerd.sock"
@@ -827,7 +828,7 @@ def _validate_launch_envelope(value):
     admission mask. Checking only the child's profile would consume FIRST
     before the predictable native rejection. Existing launch checks remain.
     """
-    from gpu_platform_agent.runtime_daemon_process import CNI_CAPS
+    from gpu_platform_agent.runtime_daemon_process import execution_capabilities
 
     validate_execution_envelope(value["daemon"]["execution_profile"])
     if value.get("execution") is not None:
@@ -835,7 +836,7 @@ def _validate_launch_envelope(value):
         from gpu_platform_agent.runtime_gpu_current import GPU_ADMISSION_CAPS
         from gpu_platform_agent.runtime_sandbox_current import capabilities
 
-        required = GPU_ADMISSION_CAPS | CNI_CAPS
+        required = GPU_ADMISSION_CAPS | execution_capabilities(value["daemon"]["execution_profile"])
         check(os.getuid() == os.getgid() == 0)
         check(all(mask & required == required for mask in capabilities()))
 

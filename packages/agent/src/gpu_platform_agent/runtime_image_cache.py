@@ -15,8 +15,19 @@ import subprocess
 from contextlib import ExitStack
 from dataclasses import replace
 
-from gpu_platform_agent.runtime_image import ImageRootfs, _archive_tree, identity
-from gpu_platform_agent.runtime_image_prepare import prepare_cache_image
+from gpu_platform_agent.runtime_image import (
+    MAX_ENTRIES,
+    MAX_EXPANDED,
+    ImageRootfs,
+    _archive_tree,
+    identity,
+)
+from gpu_platform_agent.runtime_image_prepare import (
+    _prepare_image,
+    cache_storage_policy,
+    cache_storage_preflight,
+    validate_metadata_access,
+)
 from gpu_platform_agent.scoped_runc import opened, sealed_binary
 from gpu_platform_agent.strict_json import decode_json
 
@@ -210,13 +221,25 @@ def _exchange(
 
 
 def prepare_cache(
-    images, *, root, expected_root_pin, stage, helper, helper_sha256, max_regular_bytes, max_entries
+    images,
+    *,
+    root,
+    expected_root_pin,
+    stage,
+    helper,
+    helper_sha256,
+    max_regular_bytes,
+    max_entries,
+    storage_policy=None,
 ):
     """Fresh empty root only; keep partial roots/GC leases on any uncertainty."""
     try:
         check(type(images) is list and 0 < len(images) <= 16)
         check(all(type(s) is dict and set(s) == INPUT_FIELDS for s in images))
+        check(type(max_regular_bytes) is int and 0 <= max_regular_bytes <= MAX_EXPANDED)
+        check(type(max_entries) is int and 0 < max_entries <= MAX_ENTRIES)
         sources = json.loads(json.dumps(images))
+        storage_policy = cache_storage_policy(storage_policy, len(sources))
         with ExitStack() as stack:
             root_fd = stack.enter_context(opened(root, directory=True))
             current_root(root, expected_root_pin, root_fd)
@@ -226,12 +249,37 @@ def prepare_cache(
             parent_pin = pin(parent)
             check(parent_pin["owner"] == os.getuid() and parent_pin["mode"] == 0o40700)
             check(parent_pin["device"] == expected_root_pin["device"])
-            prepared, archives, requests = [], [], []
-            remaining_bytes, remaining_entries = max_regular_bytes, max_entries
+            # Reject a missing/wrong ELF before expensive image writes. The
+            # original sealed binary is independently rechecked at execution.
+            with sealed_binary(helper, helper_sha256):
+                pass
+            verified = []
             for source in sources:
+                value = _archive_tree(
+                    source["archive"], source["reference"], source["architecture"], preparation=True
+                )
+                validate_metadata_access(value[4]["tree"])
+                verified.append(value)
+                check(sum(len(v[4]["tree"]) for v in verified) <= max_entries)
+            storage = cache_storage_preflight(
+                [v[4] for v in verified], os.fstatvfs(parent), storage_policy
+            )
+            check(sum(row["base_regular_bytes"] for row in storage["images"]) <= max_regular_bytes)
+            prepared: list[ImageRootfs] = []
+            archives, requests = [], []
+            remaining_bytes, remaining_entries = max_regular_bytes, max_entries
+            for source, verified_image in zip(sources, verified, strict=True):
                 current_root(root, expected_root_pin, root_fd)
                 name = "image-" + secrets.token_hex(16)
-                image, documents, counts = prepare_cache_image(
+                # Recheck the entire batch's still-required capacity, not only
+                # this one rootfs. Already written bases are in current free.
+                cache_storage_preflight(
+                    [v[4] for v in verified],
+                    os.fstatvfs(parent),
+                    storage_policy,
+                    prepared=len(prepared),
+                )
+                image, documents, counts = _prepare_image(
                     source["archive"],
                     reference=source["reference"],
                     architecture=source["architecture"],
@@ -239,6 +287,7 @@ def prepare_cache(
                     name=name,
                     max_regular_bytes=remaining_bytes,
                     max_entries=remaining_entries,
+                    _verified=verified_image,
                 )
                 remaining_bytes -= counts["regular_copy_bytes"]
                 remaining_entries -= counts["entries"]
@@ -246,7 +295,13 @@ def prepare_cache(
                 archives.append(counts["archive_pin"])
                 requests.append(request(source, image, documents, parent, name))
             check(pin(parent) == parent_pin and os.listdir(root_fd) == [])
-            return _exchange(
+            cache_storage_preflight(
+                [v[4] for v in verified],
+                os.fstatvfs(parent),
+                storage_policy,
+                prepared=len(prepared),
+            )
+            result = _exchange(
                 root,
                 expected_root_pin,
                 root_fd,
@@ -259,6 +314,7 @@ def prepare_cache(
                 pass_fds=(parent,),
                 check_only=False,
             )
+            return result | {"storage_preflight": storage}
     except Exception:
         raise ImageCacheError() from None
 

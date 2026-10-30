@@ -103,7 +103,19 @@ def runtime_handler_config(raw, prefix, handler):
 METADATA_ONLY = "metadata-only-v1"
 ROOTFUL_CNI = "rootful-cni-v1"
 CNI_CAPS = (1 << 21) | (1 << 12) | (1 << 13)
+NATIVE_IMAGES = "rootful-native-images-v1"
+# Original UID/GID, access, chmod/utime and foreign-group set-ID preservation.
+# No SETFCAP, arbitrary mask or tenant-selected profile. Existing CNI is intact.
+NATIVE_IMAGE_CAPS = CNI_CAPS | sum(1 << bit for bit in (0, 1, 3, 4))
+CNI_PROFILES = frozenset({ROOTFUL_CNI, NATIVE_IMAGES})
 _SETPCAP = 1 << 8  # Bootstrap bounding-set reduction only, NOT daemon authority.
+
+
+def execution_capabilities(profile):
+    check(type(profile) is str and profile in {METADATA_ONLY, *CNI_PROFILES})
+    return (
+        NATIVE_IMAGE_CAPS if profile == NATIVE_IMAGES else CNI_CAPS if profile == ROOTFUL_CNI else 0
+    )
 
 
 def validate_execution_envelope(profile):
@@ -114,12 +126,12 @@ def validate_execution_envelope(profile):
     launch; the early check must not become a cached capability grant.
     Metadata inspection and Owned cleanup must not call this preflight.
     """
-    check(type(profile) is str and profile in {METADATA_ONLY, ROOTFUL_CNI})
-    if profile == ROOTFUL_CNI:
+    mask = execution_capabilities(profile)
+    if mask:
         from gpu_platform_agent.runtime_sandbox_current import capabilities
 
         check(os.getuid() == os.getgid() == 0)
-        required = CNI_CAPS | _SETPCAP
+        required = mask | _SETPCAP
         check(all(value & required == required for value in capabilities()))
 
 
@@ -138,8 +150,9 @@ lib=ctypes.CDLL(None,use_errno=True)
 if lib.prctl(38,1,0,0,0)!=0: raise RuntimeError('OriginalDaemonBootstrapRejected')
 binary,config,creator,profile=sys.argv[1:]
 mask=0
-if profile=='rootful-cni-v1':
+if profile in ('rootful-cni-v1','rootful-native-images-v1'):
  mask=(1<<21)|(1<<12)|(1<<13)
+ if profile=='rootful-native-images-v1': mask|=(1<<0)|(1<<1)|(1<<3)|(1<<4)
  if os.getuid()!=0 or os.getgid()!=0: raise RuntimeError('OriginalDaemonBootstrapRejected')
  if lib.prctl(47,4,0,0,0)!=0: raise RuntimeError('OriginalDaemonBootstrapRejected')
  for bit in range(64):
@@ -185,7 +198,9 @@ class OriginalDaemonProcess:
     pair. A digest is integrity, NOT semantic approval or proof of that build.
     Default start proves only approved ELF, CapE/P/I=0 and NNP=1. Explicit
     rootful-cni-v1 retains ONLY SYS_ADMIN/NET_ADMIN/NET_RAW in E/P/bounding,
-    inheritable/ambient=0 and NNP=1, with private installed CNI paths;
+    inheritable/ambient=0 and NNP=1, with private installed CNI paths.
+    rootful-native-images-v1 additionally retains CHOWN/DAC_OVERRIDE/FOWNER/
+    FSETID for original native image metadata; no allocation/fence authority;
     it does not attest a gRPC wire, readiness, member or native execution.
     Borrowed creator stays open. Stop is explicit original-child SIGTERM only;
     no retry/replacement, native cancellation, fence or reservation release.
@@ -217,7 +232,8 @@ class OriginalDaemonProcess:
             check(binary == prefix + "/bin/containerd" and config == prefix + "/runtime.toml")
             check(type(timeout) in {int, float} and 0 < timeout <= 60)
             check(
-                type(execution_profile) is str and execution_profile in {METADATA_ONLY, ROOTFUL_CNI}
+                type(execution_profile) is str
+                and execution_profile in {METADATA_ONLY, *CNI_PROFILES}
             )
             self.execution_profile = execution_profile
             self.creator, self.binary, self.binary_sha256 = creator, binary, binary_sha256
@@ -278,7 +294,7 @@ class OriginalDaemonProcess:
         check(not config["grpc"].get("tcp_address"))
         check(not config.get("debug", {}).get("address"))
         check(not config.get("metrics", {}).get("address"))
-        if self.execution_profile == ROOTFUL_CNI:
+        if self.execution_profile in CNI_PROFILES:
             runtime = config["plugins"]["io.containerd.cri.v1.runtime"]
             check(runtime["netns_mounts_under_state_dir"] is True)
             check(runtime["cni"]["conf_dir"] == self.prefix + "/cni/conf")
@@ -403,7 +419,7 @@ class OriginalDaemonProcess:
                     }:
                         check(key not in fields)
                         fields[key] = int(value.strip(), 10 if key == b"NoNewPrivs" else 16)
-                mask = CNI_CAPS if self.execution_profile == ROOTFUL_CNI else 0
+                mask = execution_capabilities(self.execution_profile)
                 check(
                     fields.keys()
                     == {b"CapEff", b"CapPrm", b"CapInh", b"CapBnd", b"CapAmb", b"NoNewPrivs"}
@@ -413,7 +429,7 @@ class OriginalDaemonProcess:
                     and fields[b"CapInh"] == fields[b"CapAmb"] == 0
                     and fields[b"NoNewPrivs"] == 1
                 )
-                if self.execution_profile == ROOTFUL_CNI:
+                if self.execution_profile in CNI_PROFILES:
                     check(fields[b"CapBnd"] == mask)
                 self.daemon_handle.inspect()
                 self._creator()

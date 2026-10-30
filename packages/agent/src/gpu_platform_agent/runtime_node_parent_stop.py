@@ -32,13 +32,13 @@ KEY = "node_parent_stop"
 
 def prerequisites(host, header):
     check("host_bootstrap" in header)
-    # The daemon launch envelope is not evidence that a member ran. Both
+    # The daemon launch envelope is not evidence that a member ran. All
     # concrete profiles can stop before any sandbox/GPU execution. Keep the
     # exact host operation set, original Known request and effect-time empty
     # parent checks; never use this path for a member/creator/root drain.
     check(
         header["host_bootstrap"]["daemon"]["execution_profile"]
-        in {"metadata-only-v1", "rootful-cni-v1"}
+        in {"metadata-only-v1", "rootful-cni-v1", "rootful-native-images-v1"}
     )
     base = {"parent", "creator", "daemon"}
     check(set(host) - {KEY} in (base, base | {"creator_stop"}))

@@ -876,7 +876,9 @@ class OriginalGPUHostExecution:
 
             self.cri_capture = OriginalHostCRICapture(self)
             self._retain("cri_capture", self.cri_capture)
-        check(self.runtime.process.execution_profile == "rootful-cni-v1")
+        from gpu_platform_agent.runtime_daemon_process import CNI_PROFILES
+
+        check(self.runtime.process.execution_profile in CNI_PROFILES)
         check(rpc["path"] == self.runtime.process.prefix + "/state/containerd.sock")
         check(v["network"]["directory"] == self.runtime.process.prefix + "/state/netns")
         native, s, g, caller = v["native"], v["sandbox"], v["gpu"], v["caller"]

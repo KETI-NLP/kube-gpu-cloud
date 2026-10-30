@@ -1,6 +1,21 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-31 현재 — 원래 native-cache·GC/실패/경쟁/재시작·설치 검증
+## 2026-10-31 현재 — 파일 메타데이터·총량·7cap 실행/현재성·기존 복구 재검증
+
+[계약·실제/합성 구분·다음](../../design/operating-image-native-preflight.md) · [검증](../../evidence/operating-image-native-preflight-2026-10-31.json).
+관련36전체파일 **1,624수집/1,624실행/1,624통과(신규190)**·같은4,607 SHA·새930/cbf579f8 설치1,624재검증이다.
+7wheel/31 runtime 의존성+고정 TEST packaging·Python 제품 source bridge0·실패/오류/skip0·경고2·잔여 TMP PG pidfile0·두 실행 합산0이다.
+전체 **33,209는 수집만/전수0**·기존33,019 ID 유지다. Go race297/297·일반137/137·Ruff/format12·mypy8·C fixture Werror·diff 통과다.
+신규190은 image preflight42·native profile62·기존 parent-stop의 새 profile86이다. 자기 user/net namespace에서 실제7cap ELF/현재성/32경쟁/종료를 검증했다.
+E/P/B 각 bit 유실·rootfs 전 무쓰기·batch 총예산/active/archive/metadata·공간 감소 후 첫 partial 보존·helper 오류 선거절·기존/새 Owned 복구를 시험했다.
+초기 Conda kernel-owner setup 오류·소스 변경 중279통과는 최종 소스로 표시하지 않는다. 기존 peer gate/시간 한도는 완화하지 않았다.
+실제 양 노드는 기존 helper의 자기 child/익명 RAM만 사용해 UID42/GID43/SGID/xattr/mtime/reopen을 확인했다. full native clone·GPU/LWS/정산0이다.
+pause 원문 반출 자동거절은 중단·숫자-only 집계의 proxy414는 보존·bounded stdin으로 같은 조회를 완료했다. 원문/config/환경 반출0이다.
+새 양 아키텍처 v6 capsule각45입력+manifest의 SHA/mode/payload를 검증·기존 개발 공개 입력/lock export를 보존·host 미설치다.
+private audit163·직전211 SHA·SQL66/lock/원본11/동결45/보존35DB·기존 UID/boot/단일 worker/Ready 유지다.
+다음 시험은 이번 capsule/원래 이미지의 실제 공급·cache seed·reserve 전 준비/60초 연결→같은 실제GPU/LWS/원문/기존정산→동일P2/P3/RC다.
+
+## 2026-10-31 이력 — 원래 native-cache·GC/실패/경쟁/재시작·설치 검증
 
 [계약·실제/합성 구분·다음](../../design/operating-image-native-cache.md) · [검증](../../evidence/operating-image-native-cache-2026-10-31.json).
 직전12전체파일에 cache/closure/daemon overlay/supply/whole/kubelet artifacts6파일을 더한18전체파일 **731수집/731실행/731통과(신규 Python44)**다.

@@ -175,7 +175,7 @@ def test_budget_is_combined_not_reset_for_each_image(tmp_path, binary):
     with pytest.raises(cache.ImageCacheError):
         cache.prepare_cache([first, second], **options, **binary)
     assert list(Path(options["root"]).iterdir()) == []
-    assert len(list(Path(options["stage"]).iterdir())) == 1
+    assert list(Path(options["stage"]).iterdir()) == []
 
 
 @pytest.mark.parametrize("field", ["device", "inode", "owner", "group", "mode"])
@@ -353,11 +353,17 @@ print(json.dumps(verify_cache(json.loads(sys.argv[1]),helper=sys.argv[2],helper_
 
 def test_wrong_helper_hash_is_not_executed_and_partial_staging_is_preserved(tmp_path, binary):
     source, options = setup(tmp_path)
+    partial = Path(options["stage"]) / "original-unverified"
+    partial.mkdir(mode=0o700)
+    (partial / "retained").write_bytes(b"original partial")
+    original_inode = partial.stat().st_ino
     wrong = dict(binary, helper_sha256="0" * 64)
     with pytest.raises(cache.ImageCacheError):
         cache.prepare_cache([source], **options, **wrong)
     assert list(Path(options["root"]).iterdir()) == []
-    assert len(list(Path(options["stage"]).iterdir())) == 1
+    assert list(Path(options["stage"]).iterdir()) == [partial]
+    assert partial.stat().st_ino == original_inode
+    assert (partial / "retained").read_bytes() == b"original partial"
 
 
 def test_parallel_seed_is_rejected_before_second_preparation(tmp_path, binary, monkeypatch):

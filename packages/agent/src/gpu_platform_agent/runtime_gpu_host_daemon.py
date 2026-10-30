@@ -5,7 +5,7 @@ from dataclasses import asdict
 
 from gpu_platform_evidence.node_observation import sha, shape
 
-from gpu_platform_agent.runtime_daemon_process import METADATA_ONLY, ROOTFUL_CNI
+from gpu_platform_agent.runtime_daemon_process import CNI_PROFILES, METADATA_ONLY
 from gpu_platform_agent.runtime_gpu_host_plan import check, identity
 from gpu_platform_agent.scoped_runc import DirectoryPin, path_parts
 
@@ -28,7 +28,7 @@ def request(value):
     check(stat.S_ISDIR(pin["mode"]) and not pin["mode"] & 0o077)
     DirectoryPin(**value["prefix_pin"])
     check(type(value["timeout"]) in {int, float} and 0 < value["timeout"] <= 60)
-    check(value["execution_profile"] in {METADATA_ONLY, ROOTFUL_CNI})
+    check(value["execution_profile"] in {METADATA_ONLY, *CNI_PROFILES})
     return value
 
 
