@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 중앙927 이미지와066 접근 설정 결합 / 실제 반입 전
+## v0.829 후속 현재 — 실제 중앙927 반입·CPU 실행 수용 / 신규 중앙 설치 전
+
+[실제 수용·경계](../../design/operating-central-node-import.md) · [검증](../../evidence/operating-central-node-import-2026-10-30.json). 같은 공개 이미지를 workstation1에 단회 TLS-ACK 반입·별도 ref/content와 정확 config ID의 CPU smoke(exit0/restart0)로 검증했다. 자기5객체만 원래 UID 조건으로 정리·서버 정상 종료·이미지 보존·기존 중앙4 metadata 전후 동일이다.
+
+관련7전체파일135수집/실행/통과·같은4539 SHA·신규/실패/오류/skip0·새PG pidfile0이다. 전체32,469은 직전 수집 이력·이번 전체 수집/실행0이다. 제품/script/TEST·SQL66/lock/원본11/동결45·보존35DB 유지·실제GPU/DB/기존Secret/source/키/Unknown/Credit 변경0이다. GPU/LWS·정산·신규 중앙 설치·첫 배포판은 미완료다.
+
+**다음 필수 P1-O3/R2:** 반입한 같은 이미지로 현재066 공식 독립 신규 중앙 설치·TLS/분리 DB 역할·migrate→owner bootstrap→check, 같은 실제 비영GPU/LWS의 사전 source/policy/pin·두 S1/raw/archive/headACK/current·독립 심사·기존 원자 정산/정산 후 claim·지원 다중노드를 수용한다. 이어 동일P2 사용자 API/CLI/worker·제한 자격·복구→P3 배포/복구/운영/RC·고정 최종 전수다. 기존 pilot/Unknown 보존·완료 반입/설치 반복·내부 backing 연구·선택 기능/반복 승인을 새 gate로 추가하지 않는다.
+
+## v0.829 후속 이력 — 중앙927 이미지와066 접근 설정 결합 / 실제 반입 전
 
 [계약·검증 경계](../../design/operating-central-image-and-access.md) · [검증](../../evidence/operating-central-image-and-access-2026-10-30.json). 현재927의 중앙 이미지를 공식 recipe로 offline 빌드·CLI27/import54/전체 bytes·dependency31 검증·backup 전달본으로 보존했다. base14 layer/기존123태그·전송 한도 유지·노드 반입/중앙 rollout/GPU0이다.
 

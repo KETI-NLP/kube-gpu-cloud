@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — 중앙927 이미지·066 접근 설정 결합 수용 / 실제 반입 전
+# v0.829 후속 현재 — 중앙927 실제 노드 반입·CPU 실행·UID 정리 수용
+
+[실제 범위·다음](operating-central-node-import.md) · [검증](../evidence/operating-central-node-import-2026-10-30.json). 준비한 같은 이미지를 승인된 TLS-ACK로 workstation1에 단회 반입했다. 원래 Pod 성공·별도 helper의 ref/content·정확 config ID의 비루트/read-only CPU smoke(exit0/restart0)를 실제 검증하고 자기5객체만 원래 UID 조건으로 정리했다. 서버 exit0·새 이미지는 보존·기존 API/worker4의 UID/generation/이미지/Ready1 전후 동일이다.
+
+같은4539 SHA·관련7전체파일 **135수집/135실행/135통과**·신규/실패/오류/skip0·새PG pidfile0이다. 전체32,469은 직전 수집 이력·이번 전체 수집/실행0·최신 전수 미완료다. 제품/script/TEST 변경0·SQL001..066/lock/원본11/동결45·보존35DB 유지다. GPU·기존 Secret/DB·source/키·Unknown/Credit 변경0이며 실제 중앙 설치/정산 완료는 아니다.
+
+**다음 P1-O3/R2:** 반입한 같은 이미지의 현재066 공식 독립 신규 중앙 설치·TLS/분리 DB 역할/migrate→owner bootstrap→check→같은 실제 비영GPU/LWS의 사전 source/policy/pin·두 S1/raw/archive/headACK/current·독립 심사·기존 원자 정산/claim·지원 다중노드→동일P2/P3/RC·고정 최종 전수다. 완료한 빌드/반입/ARM 설치·내부 backing 연구·반복 승인을 다시 gate로 세우지 않으며 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 중앙927 이미지·066 접근 설정 결합 수용 / 실제 반입 전
 
 [이미지·공식 경로·다음](operating-central-image-and-access.md) · [검증](../evidence/operating-central-image-and-access-2026-10-30.json). 공식 cached base/Containerfile로 현재927 중앙 이미지를 새 태그로 offline 빌드·CLI27/import54/전체927·dependency31·비루트 read-only/network-none 검증했다. tar/gzip SHA 왕복·기존 전송 한도·base14 layer/기존123태그를 보존했고 backup에 전달본을 고정했다. 노드 반입·중앙 rollout·GPU 수용은 아니다.
 

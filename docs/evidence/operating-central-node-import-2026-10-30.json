@@ -1,0 +1,109 @@
+{
+  "date": "2026-10-30",
+  "base_commit": "046df29f58450021118bd5bc246c7454306419b3",
+  "version": "v0.829-followup",
+  "schema": 66,
+  "product_payload_files": 927,
+  "product_payload_sha256": "41b8353f65ed000dc1aaf2169417b9e384c71ee5308a18f6509f301be65f39b9",
+  "image": {
+    "reference": "gpu-platform-pilot-runtime:local-v0829-operating-41b8353f65ed",
+    "config_ID": "sha256:7fc9151732b52c6f7645a3c42508b005792f61b7154f233f2dd45b82066a1f6a",
+    "actual_node_OCI_index_digest": "sha256:77ebe1e6b843bfc94f2f824d41c507049ac5968ebf514ac67f74e6bea37117c3",
+    "gzip_bytes": 124529214,
+    "gzip_sha256": "765681d31f6f2ad64376a4aca7741c8558c59f9895c63581286078de6c7cee79",
+    "rebuilt_this_turn": false,
+    "image_pruned_or_removed": false
+  },
+  "actual_target": {
+    "node": "workstation1",
+    "architecture": "amd64",
+    "node_uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+    "boot_id": "b75565e4-29cf-4559-a17b-90371d0f177d",
+    "current_authentication_namespace_UID_node_runtime_Ready_pressure_rechecked": true,
+    "existing_approved_system_trial_namespace_and_TLS_scope_reused": true,
+    "new_RBAC_host_observer_driver_or_node_settings": false
+  },
+  "actual_transfer": {
+    "official_server_dryruns_accepted": 4,
+    "endpoint": "10.1.92.1:18766",
+    "allowed_client": "10.1.92.11/32",
+    "original_import_attempt": "6dcc60bc-407f-4e10-bd3f-9e3c54cdf839",
+    "original_import_pod_uid": "575f4576-5acc-46e6-ad36-d58cc315597b",
+    "original_server_started_once": true,
+    "server_timeout_seconds": 420,
+    "server_exit": 0,
+    "server_original_process_ended": true,
+    "receiver_ack_durable": true,
+    "transfer_receipt_client_received_ACK_response_verified": false,
+    "transfer_receipt_node_import_performed": false,
+    "independent_original_Pod_success_marker_and_node_ref_content_verified": true,
+    "helper_uid": "96d9acc1-4813-4108-8875-46c7c01d40a1",
+    "read_only_helper_ctr_images_list_check": true,
+    "Kubernetes_token_forwarded_to_Pod": false
+  },
+  "actual_CPU_smoke": {
+    "attempt_id": "4deb90d7-4e3c-4b4d-9c4f-d1e683903244",
+    "pod_uid": "3173f8a5-8996-4997-a6db-670f799d3adc",
+    "phase": "Succeeded",
+    "exit_code": 0,
+    "restart_count": 0,
+    "exact_image_name_config_ID_and_marker_verified": true,
+    "nonroot10001_readonly_capdropALL": true,
+    "hostPath_GPU_service_account_token": false,
+    "deadline_seconds": 60,
+    "actual_GPU_LWS_or_user_journey_acceptance": false
+  },
+  "cleanup": {
+    "own_original_UID_objects": 5,
+    "import_ConfigMap_Secret_NetworkPolicy_Pod_and_CPU_Pod_absent": true,
+    "original_head_CAS_UID_precondition_current_authority_rechecked": true,
+    "original_journals_reopened_and_receipts_verified": true,
+    "unknown_create_or_delete_outcomes": 0,
+    "old_API_workers4_UID_generation_images_Ready1_unchanged": true,
+    "physical_or_GPU_release_authority": false
+  },
+  "related_tests": {
+    "whole_files": 7,
+    "same_source_files_before_after": 4539,
+    "collected": 135,
+    "executed": 135,
+    "passed": 135,
+    "new_cases": 0,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 2,
+    "pytest_and_runner_exit": 0,
+    "fresh_TMP_PG_pidfiles_after_exit": 0,
+    "Kubernetes_positives_in_pytest_are_TEST": true,
+    "actual_cluster_runs_not_added_to_pytest_count": true
+  },
+  "full_project": {
+    "previous_collection": 32469,
+    "this_turn_collection": 0,
+    "this_turn_execution": 0,
+    "latest_fixed_full_regression_complete": false
+  },
+  "driver_setup_errors_before_actual_CREATE_not_product_failures": [
+    "Existing same-image sidecars: compare original metadata arrays instead of assuming one container",
+    "Attachment not owner-private: use local0600 copy without altering original",
+    "Missing local lifecycle directory: initialize exact0700 directory before official journal"
+  ],
+  "private_audit": ".local/regression-evidence/operating-node-import-20261030/audit.json",
+  "private_audit_sha256": "71c794d1db2f6c32d40e49bfbcf4f9066f9d28a8f9d70ac45bef882bd47ac118",
+  "private_audit_references": 78,
+  "preservation": {"SQL001_through066": true, "uv_lock": true, "original11": true, "frozen45": true},
+  "product_script_TEST_changes": 0,
+  "existing_Secrets_DB_reads": false,
+  "preserved35DB_access": false,
+  "GPU_calls_reset_source_keys_Unknown_Credit_mutations": false,
+  "new_accountant_or_authority": false,
+  "new_central_install_or_schema_migration_performed": false,
+  "next": [
+    "Same imported image: official current066 independent central install preserving old pilot and Unknown",
+    "Pilot TLS and separated DB roles: migrate -> DB-owner bootstrap -> check",
+    "Same actual nonzero GPU/LWS original source/policy/pin/S1/raw/headACK/current independent atomic settlement and post-settlement claim; supported multinode",
+    "Same-install P2 user journey, P3 recovery/operations/RC and final fixed full regression"
+  ],
+  "first_release_complete": false
+}

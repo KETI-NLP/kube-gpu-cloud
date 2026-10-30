@@ -1,6 +1,30 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-30 현재 — 중앙927 이미지·066 접근 설정 결합
+## 2026-10-30 현재 — 실제 중앙927 반입·CPU 실행·원래 UID 정리
+
+[실제 계약·경계](../../design/operating-central-node-import.md) · [검증](../../evidence/operating-central-node-import-2026-10-30.json).
+공식 전송 자격 생성기/renderer→서버 dry-run4→원래 lifecycle CREATE→단회 exact TLS 서버 ACK/exit0→
+원래 import Pod 성공/로그→별도 helper ref/content→no-hostPath CPU smoke→원래 UID5개 정리를 실행했다.
+CPU smoke는 정확 이미지명/config ID·marker·Succeeded/exit0/restart0이며 실제 GPU/LWS 수용이 아니다.
+전송 ACK receipt를 노드 반입/물리 권위로 수정하지 않고 별도 receipt/journal을 결속했다.
+
+관련 전체파일 `test_render_nri_s1_secure_import.py`, `test_nri_s1_secure_import_dryrun.py`,
+`test_nri_s1_secure_import_lifecycle.py`, `test_verify_nri_s1_node_import.py`,
+`test_render_nri_s1_no_hostpath_smoke.py`, `test_nri_s1_no_hostpath_smoke_lifecycle.py`,
+`test_serve_exact_artifact.py`를 같은4539 SHA에서 **135수집/135실행/135통과**로 검증했다.
+신규/실패/오류/skip0·경고2·pytest/runner exit0·새TMP PG pidfile0·보존35DB 미기동이다.
+ACK 보관 실패·timeout·같은 출력 경쟁·응답 유실/재시작·불확실 CREATE 재발급 차단·
+현재 권한/UID/boot 변경·교체 UID 삭제 거절을 포함한다. pytest의 Kubernetes 양성은 TEST다.
+전체32,469은 직전 수집 이력·이번 전체 수집/실행0이며 실제 Pod 실행 수를 pytest에 더하지 않는다.
+
+비공개 `.local/regression-evidence/operating-node-import-20261030/audit.json`의78참조가
+전후 metadata·서버 원래 PID/start tick/exit·원래 두 journal/정리 receipt·반입/CPU/고정 소스/JUnit을 결속한다.
+SQL001..066/lock/원본11/동결45를 대조했다. 제품/script/TEST와 기존 pilot/DB/Unknown은 변경하지 않았다.
+실제 후속은 반입한 같은 이미지의 현재066 공식 독립 신규 중앙 설치·같은 실행 GPU/LWS·지원 다중노드
+비영 정산→동일P2/P3/RC·고정 전수다. 기존 bundle/journal/receipt를 다른 실행에 복사하거나
+미확정 CREATE를 새 attempt로 재발급하지 않는다. private driver는 배포 제품/새 필수 gate가 아니다.
+
+## 2026-10-30 이력 — 중앙927 이미지·066 접근 설정 결합
 
 [계약·수용 경계](../../design/operating-central-image-and-access.md) · [검증](../../evidence/operating-central-image-and-access-2026-10-30.json).
 `test_pilot_api_access_inputs.py`, `test_pilot_serving_access_inputs.py`, `test_install_release_pilot_bundle.py`,

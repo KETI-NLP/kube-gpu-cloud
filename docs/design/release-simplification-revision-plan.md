@@ -1,6 +1,18 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 중앙 이미지927·066 접근 결합 경로 연결
+## v0.829 후속 현재 — 같은 중앙927의 실제 반입·CPU 실행 완료
+
+[실제 수용·경계](operating-central-node-import.md) · [검증](../evidence/operating-central-node-import-2026-10-30.json).
+준비한 이미지의 workstation1 단회 TLS-ACK 반입·별도 ref/content·정확 config ID의 CPU smoke를 통과했다.
+원래 UID의 임시5객체 정리·서버 종료·기존 중앙4 metadata/이미지 보존을 확인했다.
+관련7전체파일135수집/실행/통과·같은4539 SHA·실패/오류/skip0·제품/script/TEST 변경0이다.
+전체32,469은 직전 수집 이력·이번 전수0·실제GPU/LWS/정산·신규 중앙 설치는 미완료다.
+
+다음은 반입한 같은 이미지로 현재066 공식 독립 신규 중앙 설치·TLS/분리 DB 역할/migrate→owner bootstrap→check,
+같은 실제GPU/LWS의 원래 source/pin/S1/current·비영 원자 정산/claim·지원 다중노드→동일P2/P3/RC·고정 전수다.
+기존 pilot/Unknown을 보존하고 완료 빌드/반입/ARM 설치·내부 backing 연구·반복 승인을 새 gate로 늘리지 않는다.
+
+## v0.829 후속 이력 — 중앙 이미지927·066 접근 결합 경로 연결
 
 [실행물·계약·경계](operating-central-image-and-access.md) · [검증](../evidence/operating-central-image-and-access-2026-10-30.json).
 공식 offline recipe로 현재927 중앙 이미지·CLI27/import54/전체 bytes·dependency31·기존 전송 한도와 원래 base/태그를 검증했다.
