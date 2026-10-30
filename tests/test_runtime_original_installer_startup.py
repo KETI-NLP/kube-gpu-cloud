@@ -84,6 +84,7 @@ def factory():
             kubelet=process(121),
             primary=process(122),
             original_route_prepared_before_reserve=True,
+            original_child_images_prepared_before_reserve=True,
             startup=dict(
                 journal=dict(
                     directory="/TEST/private/" + expected["attempt_id"],
@@ -138,6 +139,11 @@ def factory():
             report.pop("no_runtime_attempt")
             report["no_S1_or_runtime_attempt"] = True
             originals.pop("bootstrap_journal")
+            originals.pop("original_child_images_prepared_before_reserve")
+        if fault == "images-missing":
+            originals.pop("original_child_images_prepared_before_reserve")
+        elif fault == "images-false":
+            originals["original_child_images_prepared_before_reserve"] = False
         if fault in {
             "journal-contract",
             "journal-path",
@@ -511,6 +517,25 @@ def test_opt_in_compatibility_and_ALL_preflight_precede_bootstrap_and_ready():
     ready = code.index('report("NativeExecutionBootstrapRetained")')
     assert compatibility < bootstrap < ready
     assert "\n            document,\n" in code[compatibility:bootstrap]
+
+
+@pytest.mark.parametrize("fault", ["images-missing", "images-false"])
+def test_current_first_ready_requires_same_original_child_image_preparation(factory, fault):
+    value = factory(fault=fault)
+    value.start.send(module.packet(value.inputs))
+    with pytest.raises(ValueError):
+        value.start.receive_ready()
+    assert value.start.ready is None
+
+
+def test_same_future_child_image_preparation_and_fresh_bootstrap_precede_ready():
+    code = inspect.getsource(native)
+    prepare = code.index("image_child.prepare()")
+    ready = code.index('report("NativeExecutionBootstrapRetained")')
+    assert code.index('journal_namespace["FirstBootstrapJournal"](') < prepare < ready
+    assert "normal.current()" in code[prepare:ready]
+    assert "image_child=image_child" in code[ready:]
+    assert "image_child.check_images()" in code[ready:]
 
 
 def test_legacy_ready_is_readable_but_not_new_bootstrap_checkpoint(factory):

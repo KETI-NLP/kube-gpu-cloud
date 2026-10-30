@@ -1,6 +1,20 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 새930 설치/cache 보존과 UID 정리 완료
+## v0.829 후속 현재 — 새931 로컬 공급물·원래 child의 불명확 상태 보존
+
+[준비/복구 계약·시험·미완료](../../design/operating-pre-reserve-original-images.md) · [검증](../../evidence/operating-pre-reserve-original-images-2026-10-31.json).
+새931/bd4e70b7 공개9artifact/manifest1개는 `.local/release-pre-reserve-images-bd4e70b77a63/`에 보존했다. 자격/키/DB dump는 없다.
+양 capsule각45입력·7wheel/31의존성·native6/931 closure 검증·별도 설치1,569통과다. 예정bd4 prefix는 실제 노드에 아직 없다.
+실제 양 helper hostPID/자기proc PID·node/helper UID/boot·old manifest/vendor archive identity·설치만의 여유를 읽기 전용 확인했다.
+기존930/cbf cache·18c·중앙41b/gateway fa365/worker/source/DB 유지·새 host 쓰기/RBAC/서비스/GPU0·옛 다운로드 cache 정리 반복0이다.
+준비/descriptor ACK 유실은 원래 child/state/FD를 보존하며 재발행하지 않는다. 준비 중 HUP는 자기 원래 pidfd의 image-only child만 중지한다.
+run 시도 뒤에는 임의 image-only 종료/폐기 대신 기존 manager/Owned 경로를 따른다. timeout/프로세스 종료를 GPU 물리 반환으로 보지 않는다.
+probe child를 닫았다면 다음 실제 Group에 채택하지 않는다. 새 Group은 실제로 보존한 같은 준비 child를 사용해야 한다.
+private audit174·이전128/163 SHA·SQL66/lock/원본11/동결45 유지·보존35DB 미접촉이다. 무조건 prefix/원문/cache 삭제나 Unknown SQL 해제는 없다.
+다음 공급 전 공간을 다시 검사하고 완료 cold cache를 안전 보존/재사용한다. 큰 base 중복 복사·시작 제한 연장으로 우회하지 않는다.
+아래930 설치·27cache 정리 기록은 완료 이력이며 재실행 지시가 아니다. 전체 startup/GPU/LWS/정산·첫 배포판은 미완료다.
+
+## v0.829 후속 이력 — 새930 설치/cache 보존과 UID 정리 완료
 
 [현재 설치·보존·복구 계약](../../design/operating-native-cache-actual.md) · [검증](../../evidence/operating-native-cache-actual-2026-10-31.json).
 양 노드 새 prefix `/var/lib/gpu-platform/runtime-pilot-cbf579f8ba4fe8bfe5d614d05907b328`에 45입력/930payload/CLI27과 vendor+pause cache를 보존한다.

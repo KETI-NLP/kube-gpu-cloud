@@ -162,7 +162,9 @@ class OriginalManagerLifetime:
         self.close()
 
 
-def serve_original_child(path, control_path, control_pin, kubelet_fd, route_directory):
+def serve_original_child(
+    path, control_path, control_pin, kubelet_fd, route_directory, *, prepared_images=None
+):
     """Product entry only; fixed argv/data, never a caller selected callable."""
     from gpu_platform_agent.runtime_kubelet_command import run
     from gpu_platform_agent.runtime_kubelet_fd_custody import authenticated
@@ -181,7 +183,7 @@ def serve_original_child(path, control_path, control_pin, kubelet_fd, route_dire
         kubelet = stack.enter_context(
             KernelProcessHandle(identity(value["kubelet"]["identity"]), kernel_fd=int(kubelet_fd))
         )
-        channel = stack.enter_context(socket.socket(fileno=publication["fd"]))
+        channel = stack.enter_context(socket.socket(fileno=os.dup(publication["fd"])))
         parent = DirectoryPin(**value["listener"]["parent_pin"])
         leaf = DaemonGRPCSocketPin(**decode_json(control_pin.encode(), "control socket pin"))
 
@@ -205,8 +207,14 @@ def serve_original_child(path, control_path, control_pin, kubelet_fd, route_dire
                 route_directory=route_directory,
                 kubelet_fd=kubelet.fd,
                 kubelet_identity=value["kubelet"]["identity"],
+                **({} if prepared_images is None else {"prepared_images": prepared_images}),
             )
-        return run("--serve-kubelet", path, original_kubelet=kubelet)
+        return run(
+            "--serve-kubelet",
+            path,
+            original_kubelet=kubelet,
+            **({} if prepared_images is None else {"prepared_images": prepared_images}),
+        )
 
 
 class OriginalInstallerInputLifetime:
@@ -223,6 +231,7 @@ class OriginalInstallerInputLifetime:
         self.lock, self.finished = threading.RLock(), threading.Event()
         self.fd = self.thread = self.manager = None
         self.original_manager = None
+        self.preparation = self.original_preparation = None
         self.closed = self.failed = self.input_lost = False
         try:
             before = os.fstat(fd)
@@ -265,6 +274,7 @@ class OriginalInstallerInputLifetime:
     def _owned(self):
         check(self.pid == os.getpid() and not self.closed and self.policy == self._policy())
         check(self.manager is self.original_manager)
+        check(self.preparation is self.original_preparation)
         check(self.fd is not None and self._identity(os.fstat(self.fd)) == self.fd_pin)
         assert self.fd is not None
         check(self._identity(os.fstat(self.borrowed)) == self.fd_pin)
@@ -278,7 +288,8 @@ class OriginalInstallerInputLifetime:
             self.failed = self.failed or failed
             self.input_lost = self.input_lost or not failed
             check(self.manager is self.original_manager)
-            manager = self.manager
+            check(self.preparation is self.original_preparation)
+            manager = self.manager if self.manager is not None else self.preparation
         # Never hold input.lock while waiting for the independent stop lock.
         if manager is not None:
             try:
@@ -328,6 +339,7 @@ class OriginalInstallerInputLifetime:
         check(type(manager) is OriginalKubeletManager)
         check(manager.pid == self.pid and not manager.closed and not manager.attempted)
         check(manager.input_lifetime is self)
+        check(self.preparation is None or manager.image_child is self.preparation)
         with self.lock:
             check(
                 self.manager is self.original_manager is None
@@ -335,6 +347,18 @@ class OriginalInstallerInputLifetime:
                 and not self.input_lost
             )
             self.manager = self.original_manager = manager  # Once, before spawn.
+        self.current()
+
+    def bind_preparation(self, preparation):
+        from gpu_platform_agent.runtime_kubelet_images import PreparedKubeletChild
+
+        self.current()
+        check(type(preparation) is PreparedKubeletChild)
+        check(preparation.pid == self.pid and not preparation.closed and preparation.state == "new")
+        with self.lock:
+            self._owned()
+            check(self.manager is None and self.preparation is None)
+            self.preparation = self.original_preparation = preparation
         self.current()
 
     def close(self):
@@ -387,6 +411,7 @@ class OriginalKubeletManager:
         route_directory=None,
         original_s1=None,
         input_lifetime=None,
+        image_child=None,
     ):
         check(input_lifetime is None or type(input_lifetime) is OriginalInstallerInputLifetime)
         if input_lifetime is not None:
@@ -430,6 +455,13 @@ class OriginalKubeletManager:
         self.stop_lock, self.stop_requested = threading.RLock(), threading.Event()
         self.stop_policy = self.pid, self.stop_lock, self.stop_requested
         self.record = canonical(value)
+        self.image_child = image_child
+        if image_child is not None:
+            from gpu_platform_agent.runtime_kubelet_images import PreparedKubeletChild
+
+            check(type(image_child) is PreparedKubeletChild)
+            image_child.current()
+            check(image_child.state == "ready" and image_child.parent_identity == custody.actor)
         self.attempted = self.closed = self.stop_attempted = False
         self.child = self.raw_pidfd = self.publisher = self.receiver = self.control = None
         self.control_pin = None
@@ -474,6 +506,7 @@ class OriginalKubeletManager:
             self.original_s1_pin,
             self.input_lifetime,
             self.stop_policy,
+            self.image_child,
         )
 
     @property
@@ -560,37 +593,49 @@ class OriginalKubeletManager:
             with socket.socket(socket.AF_UNIX, socket.SOCK_SEQPACKET) as endpoint:
                 self.current()
                 check(not self.stop_requested.is_set())
-                self.child = subprocess.Popen(
-                    [
-                        sys.executable,
-                        "-I",
-                        "-B",
-                        "-c",
-                        _BOOTSTRAP,
-                        self.child_inputs_file,
-                        self.publication_path,
-                        canonical(asdict(self.control_pin)).decode(),
-                        str(self.kubelet.fd),
-                        self.route_directory or "",
-                    ],
-                    stdin=subprocess.PIPE,
-                    stdout=subprocess.DEVNULL,
-                    stderr=subprocess.DEVNULL,
-                    env={"LANG": "C", "GOMAXPROCS": "2"},
-                    pass_fds=(
-                        endpoint.fileno(),
-                        self.custody.handle.fd,
-                        self.kubelet.fd,
-                        self.primary[0].fileno(),
-                        self.primary[1].fd,
+                self.child = (
+                    self.image_child.child
+                    if self.image_child is not None
+                    else subprocess.Popen(
+                        [
+                            sys.executable,
+                            "-I",
+                            "-B",
+                            "-c",
+                            _BOOTSTRAP,
+                            self.child_inputs_file,
+                            self.publication_path,
+                            canonical(asdict(self.control_pin)).decode(),
+                            str(self.kubelet.fd),
+                            self.route_directory or "",
+                        ],
+                        stdin=subprocess.PIPE,
+                        stdout=subprocess.DEVNULL,
+                        stderr=subprocess.DEVNULL,
+                        env={"LANG": "C", "GOMAXPROCS": "2"},
+                        pass_fds=(
+                            endpoint.fileno(),
+                            self.custody.handle.fd,
+                            self.kubelet.fd,
+                            self.primary[0].fileno(),
+                            self.primary[1].fd,
+                        )
+                        + (
+                            ()
+                            if self.observation is None
+                            else (self.observation.listener.fileno(),)
+                        ),
+                        close_fds=True,
                     )
-                    + (() if self.observation is None else (self.observation.listener.fileno(),)),
-                    close_fds=True,
                 )
                 self.spawned_child = self.child
                 # Explicit own Popen child only; never identify the first client.
                 with self.stop_lock:
-                    self.raw_pidfd = os.pidfd_open(self.child.pid, 0)
+                    self.raw_pidfd = (
+                        os.pidfd_open(self.child.pid, 0)
+                        if self.image_child is None
+                        else self.image_child.duplicate_handle()
+                    )
                     info = os.fstat(self.raw_pidfd)
                     self.child_pin = self.child, self.raw_pidfd, file_identity(info)
                 self.current()  # Input loss while Popen/pidfd was pending never opens the gate.
@@ -626,9 +671,27 @@ class OriginalKubeletManager:
                 value["actor"] = asdict(
                     original
                 )  # FIRST child declaration only, not signed history.
+                relocated = None
+                if self.image_child is not None:
+                    self.image_child.current()
+                    check(self.image_child.child is self.child)
+                    descriptors = dict(
+                        publication=endpoint.fileno(),
+                        manager=self.custody.handle.fd,
+                        kubelet=self.kubelet.fd,
+                        primary=self.primary[0].fileno(),
+                        primary_peer=self.primary[1].fd,
+                    )
+                    if self.observation is not None:
+                        descriptors["observation"] = self.observation.listener.fileno()
+                    relocated = self.image_child.stage(descriptors)
+                    value["primary"]["fd"] = relocated["primary"]
+                    value["primary"]["peer_fd"] = relocated["primary_peer"]
                 value["resource_publication"] = dict(
-                    fd=endpoint.fileno(),
-                    manager_fd=self.custody.handle.fd,
+                    fd=endpoint.fileno() if relocated is None else relocated["publication"],
+                    manager_fd=self.custody.handle.fd
+                    if relocated is None
+                    else relocated["manager"],
                     manager_identity=asdict(manager),
                 )
                 if self.observation is not None:
@@ -639,15 +702,27 @@ class OriginalKubeletManager:
                         startup = startup["startup"]
                     control = startup["execution"]["observation_control"]
                     check(canonical(control) == self.observation.raw)
-                    control["listener"]["fd"] = self.observation.listener.fileno()
+                    control["listener"]["fd"] = (
+                        self.observation.listener.fileno()
+                        if relocated is None
+                        else relocated["observation"]
+                    )
                 self._private_inputs(inputs(value)[0])
                 self.current()
-                assert self.child.stdin is not None
                 with self.stop_lock:
                     check(not self.stop_requested.is_set())
-                    self.child.stdin.write(b"1")
-                    self.child.stdin.flush()
-                    self.child.stdin.close()
+                    if self.image_child is None:
+                        assert self.child.stdin is not None
+                        self.child.stdin.write(b"1")
+                        self.child.stdin.flush()
+                        self.child.stdin.close()
+                    else:
+                        self.image_child.run(
+                            self.child_inputs_file,
+                            self.publication_path,
+                            canonical(asdict(self.control_pin)).decode(),
+                            self.route_directory,
+                        )
             channel, _ = self.control.accept()
             with channel:
                 self.publisher.inspect()
@@ -759,8 +834,10 @@ class OriginalKubeletManager:
             check(self.child is None or self.observe())
             if self.native_receiver is not None:
                 self.native_receiver.close()  # Reject discarding unretired originals after child loss.
-            if self.child is not None:
+            if self.child is not None and self.child.stdin is not None:
                 self.child.stdin.close()
+            if self.image_child is not None and self.child is not None:
+                self.image_child.close()
             if self.resources is not None:
                 self.resources.close()
             self.stack.close()

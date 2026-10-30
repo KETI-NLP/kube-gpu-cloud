@@ -1,6 +1,21 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-31 현재 — 실제 설치 2노드·각 원본 이미지 2개 캐시 준비/재검사
+## 2026-10-31 현재 — 예약 전 원래 child 준비·FD 연결과 설치본 회귀
+
+[계약·시험·실패·다음](../../design/operating-pre-reserve-original-images.md) · [검증](../../evidence/operating-pre-reserve-original-images-2026-10-31.json).
+관련43전체파일 **1,569수집/1,569실행/1,569통과**, 별도 오프라인 설치 환경도1,569통과다. 환경별4개 disjoint 전체파일 묶음·제외0·합산0이다.
+같은4,613 SHA·실패/오류/skip0·잔여TMP PG pidfile0·신규 image-child37/startup3이다. 전체 **33,249는 수집만/전수0**, 이전33,209 ID 모두 유지다.
+OCI 전체/동일 객체·원문 변경·실제 kernel pidfd/SCM·fork·32경쟁/재시작 거절·ACK/응답 유실·run 불명확·준비 중 HUP를 시험했다.
+manager 긍정 metadata는 기존 TEST seam이며 native 쓰기는 거절된다. 실제 GPU 권위로 확대하지 않는다. 기존 권한/CAS/Owned 시험도 포함했다.
+초기 양 환경1,566/3실패는 TEST 도구1·수동 fixture 기본필드2였다. 도구29파일 별도 보충·기존 단언 유지다.
+중간 source1,566/3실패에는 기존 unary DEADLINE_EXCEEDED1회도 있었다. installed1,567/2실패·소스 변경 중 결과는 최종 통과에 합산하지 않는다.
+최종 고정8묶음에서43파일 전부를 재검증·제품 시간 한도/단언을 늘리지 않았다. 원인 미확정의 중간 실패·개발 중 실패와 부분 통과도 보존한다.
+새931/bd4e70b7·7wheel/31의존성·고정 TEST29·제품 src bridge0·native6 재빌드/capsule각45입력·공개9artifact·audit174다.
+Ruff/format10·scoped mypy7·diff 통과이며 전체 mypy는 아니다. Go race297/일반137은 직전 이력·이번 standalone Go0이다.
+실제 양 노드 읽기 전용 preflight만 했다. 새931 설치/native active/GPU/LWS/정산0·보존35DB 미접촉·SQL66/lock/원본11/동결45 유지다.
+다음은 같은931 실제 공급/child 준비→완료 cache 재사용·전체 startup 시간→실제 GPU/LWS/raw/중앙정산·다중노드→동일P2/P3/RC·고정 전수다.
+
+## 2026-10-31 이력 — 실제 설치 2노드·각 원본 이미지 2개 캐시 준비/재검사
 
 [실제 범위·실패·다음](../../design/operating-native-cache-actual.md) · [검증](../../evidence/operating-native-cache-actual-2026-10-31.json).
 각 노드에서 원래 45입력 bytes/mode·설치 payload930·CLI27을 확인하고 vendor+pause cache를 만들었다.

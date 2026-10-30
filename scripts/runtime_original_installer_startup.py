@@ -234,6 +234,8 @@ class OriginalInstallerStartup:
             originals = report["originals"]
             check(type(originals) is dict and digest(originals) == report["originals_sha256"])
             check(originals["original_route_prepared_before_reserve"] is True)
+            if report["event"] == "NativeExecutionBootstrapRetained":
+                check(originals.get("original_child_images_prepared_before_reserve") is True)
             expected = self.expected
             journal = originals["startup"]["journal"]
             check(journal["attempt_id"] == expected["attempt_id"])

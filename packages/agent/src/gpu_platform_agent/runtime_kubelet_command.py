@@ -425,6 +425,7 @@ def run(
     kubelet_fd=None,
     kubelet_identity=None,
     original_kubelet=None,
+    prepared_images=None,
 ):
     runtime = execution = owner = thread = view = None
     previous = {}
@@ -440,6 +441,11 @@ def run(
 
     try:
         check(command in COMMANDS or command == ACTIVATE_CHECKED)
+        if prepared_images is not None:
+            from gpu_platform_agent.runtime_kubelet_images import PreparedExecutionImages
+
+            check(command == "--serve-kubelet" and type(prepared_images) is PreparedExecutionImages)
+            prepared_images.current()
         handoff_args = (route_directory, kubelet_fd, kubelet_identity)
         check(all(v is None for v in handoff_args) or all(v is not None for v in handoff_args))
         check(command != ACTIVATE_CHECKED or route_directory is not None)
@@ -667,7 +673,11 @@ def run(
             )
             try:
                 manager_current()
-                execution = OriginalGPUHostExecution(runtime, startup["execution"])
+                execution = OriginalGPUHostExecution(
+                    runtime,
+                    startup["execution"],
+                    **({} if prepared_images is None else {"prepared_images": prepared_images}),
+                )
                 manager_current()
                 runtime.start(self_custody=custody, **daemon)
                 custody.current()

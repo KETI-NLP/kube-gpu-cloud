@@ -943,6 +943,32 @@ def _main(v, stage_fd, stage_pin):
 
         publication_path = str(prefix / "state" / ("p-" + UUID(v["attempt_id"]).hex[:16] + ".sock"))
         originals["planned_native_keeper_receipt_path"] = keeper_paths(publication_path)[1]
+        from gpu_platform_agent.runtime_kubelet_images import PreparedKubeletChild
+
+        nodes = [n for n in runtime["nodes"] if n["uid"] == v["target"]["node_uid"]]
+        assert len(nodes) == 1
+        architecture = nodes[0]["architecture"]
+        image_child = PreparedKubeletChild(
+            dict(
+                sandbox=dict(
+                    archive=execution["sandbox"]["archive"],
+                    reference=execution["sandbox"]["reference"],
+                    architecture=architecture,
+                ),
+                application=dict(
+                    archive=execution["gpu"]["archive"],
+                    reference=document["create_config"]["image"]["image"],
+                    architecture=architecture,
+                ),
+            )
+        )
+        stack.callback(image_child.close)  # Retain BEFORE spawn/image IO/ready loss.
+        input_lifetime.bind_preparation(image_child)
+        image_child.prepare()  # SAME future frontend process, before report/reserve.
+        normal.current()  # Full image IO may outlast the original bootstrap check.
+        current()
+        input_lifetime.current()
+        originals["original_child_images_prepared_before_reserve"] = True
 
         def answer(operation, **result):
             # Even a successful normal Ready/closed frame is not GPU return/settlement.
@@ -984,6 +1010,8 @@ def _main(v, stage_fd, stage_pin):
                         else {"operation"}
                     )
                     if op == "poll":
+                        if not image_child.run_attempted:
+                            image_child.check_images()
                         if driver is None or not driver.activation_attempted:
                             normal.current()
                         review_native_access(upstream, v["executor_subject"], checks, gets)
@@ -1046,6 +1074,7 @@ def _main(v, stage_fd, stage_pin):
                             ),
                             original_s1=bootstrap_journal.reader,
                             input_lifetime=input_lifetime,
+                            image_child=image_child,
                         )
                         answer(op, actual_member_current_resolved=True, host_effect_attempted=False)
                     elif op == "activate":

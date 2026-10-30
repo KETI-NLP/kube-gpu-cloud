@@ -1,6 +1,19 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 설치·캐시 실제 수용, 남은 실행 순서 보정
+## v0.829 후속 현재 — 예약 전 원래 실행 프로세스의 준비 연결 완료
+
+[최신 구현·실패·실제 수용 경계](operating-pre-reserve-original-images.md) · [검증](../evidence/operating-pre-reserve-original-images-2026-10-31.json).
+실제 예약 뒤 큰 이미지 full scan을 하던 경로를 같은 미래 child의 예약 전 준비로 옮겼다. 원래 객체는 유지하고 실제 member/FD만 뒤에 연결한다.
+다른 프로세스의 JSON 성공·가짜 Group·cache ACK를 권위로 삼지 않는다. 기존 현재 권한/CAS/Owned/회계와30초/60초 제한은 그대로다.
+관련/별도 설치 각각1,569통과·같은4,613 SHA·신규40·전체33,249 collect-only·중간 실패는 따로 보존했다.
+새931/bd4·7wheel/31의존성/native6/capsule각45입력·공개9artifact는 backup에 있고 host 미설치다. 실제 양 노드는 읽기 전용 재확인만 했다.
+
+다음은 기존 승인/환경·공간 대조→새931 공급·같은 실제 child 준비→기존 cold cache 안전 재사용·native active/전체 startup 시간 수용이다.
+이미 완료한 두 노드930 설치/seed·이번 순서 보정을 다시 만들지 않는다. 큰 base 중복 복사나 시간 연장으로 문제를 숨기지 않는다.
+그 뒤 실제 operating-v4/제한 GET/live FD·같은GPU/LWS/raw/headACK/중앙정산·지원 다중노드→동일P2/P3/RC·고정 전수로 닫는다.
+전체 실제 startup/GPU/정산·첫 배포판은 미완료다. 선택UI·새GPU/driver/Rancher 이동·새회계기·Unknown 강제해제는 추가하지 않는다.
+
+## v0.829 후속 이력 — 설치·캐시 실제 수용, 남은 실행 순서 보정
 
 [실제 범위·실패·다음](operating-native-cache-actual.md) · [검증](../evidence/operating-native-cache-actual-2026-10-31.json).
 완료한 메타데이터/총량 구현을 두 노드 새930 설치와 vendor+pause native cache 준비·새 프로세스 재검사로 닫았다.

@@ -1,4 +1,20 @@
-# v0.829 후속 현재 — 두 실제 노드 설치·원본 이미지 캐시 준비와 재검증
+# v0.829 후속 현재 — 같은 실행 child의 예약 전 이미지 준비 구현·양 환경 1,569통과
+
+[계약·실패·미완료·다음](operating-pre-reserve-original-images.md) · [검증](../evidence/operating-pre-reserve-original-images-2026-10-31.json).
+실제 예약 전에 나중에 실행을 담당할 같은 child가 원래 OCI 전체를 검증하고 원래 객체를 유지한다.
+실제 member/원래 FD는 뒤에 SCM으로 연결·원래 pidfd를 dup한다. JSON 성공 판정·가짜 Group·새 회계기·시간 제한 완화는 없다.
+준비/descriptor ACK 유실·run 불명확·HUP·원문 변경·fork/재시작·경쟁 시험을 포함했다. 기존 현재 권한/CAS/Owned/중앙 회계는 유지다.
+관련43전체파일 **1,569수집/1,569실행/1,569통과**, 별도 새931/bd4e70b7 오프라인 설치 환경도1,569통과다. 합산하지 않는다.
+같은4,613 SHA·최종 실패/오류/skip0·신규40·전체 **33,249는 수집만/전수0**·중간 실패/도구/fixture 보정 이력은 보존했다.
+7wheel/31의존성·고정 TEST29·양 아키텍처 native6/capsule각45입력·backup 공개9artifact·audit174참조다.
+실제 양 노드는 읽기 전용으로 UID/boot·기존 archive identity·설치만의 공간·새 prefix 부재를 확인했다. 새931 host 설치/GPU/LWS/정산은0이다.
+기존930 cache·18c/중앙41b/gateway fa365/worker/source·SQL66/lock/원본11/동결45·보존35DB 유지다.
+
+**다음 필수 P1-O3/R2:** 현재 환경/공간·기존 승인 대조→새931 공급·같은 실제 child 준비 검증→완료 cold cache 안전 보존/재사용·native active/전체 startup 시간 검증→
+완전 operating-v4 template/제한 GET·원래 live FD/현재 Group→같은 실제 GPU/LWS/TLS·raw/headACK/current·유실/재전송/재시작·기존 원자정산/claim·지원 다중노드→동일P2/P3/RC·고정 전수다.
+30초 시작 창·60초 실행 제한 유지·전체 실제 startup 수용은 아직 아니다. 완료한 준비 구현/캐시 seed 반복이나 선택 기능 없이 첫 배포판은 미완료다.
+
+# v0.829 후속 이력 — 두 실제 노드 설치·원본 이미지 캐시 준비와 재검증
 
 [실제 수용·복구·다음 구현](operating-native-cache-actual.md) · [검증](../evidence/operating-native-cache-actual-2026-10-31.json).
 workstation1과 Spark에 같은 930파일 제품을 새 경로로 설치하고, 각 vendor+pause 이미지의 native cache 준비·새 프로세스 재검사를 완료했다.

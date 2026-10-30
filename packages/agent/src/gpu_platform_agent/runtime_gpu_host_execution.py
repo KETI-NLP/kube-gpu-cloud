@@ -519,7 +519,7 @@ class OriginalGPUHostExecution:
     Whole-owner recovery uses existing signed custody, not this first path.
     """
 
-    def __init__(self, runtime, value):
+    def __init__(self, runtime, value, *, prepared_images=None):
         self.source = self.upstream = self.network = self.sandbox_image = None
         self.application_image = None
         self.gpu_producer = None
@@ -544,6 +544,13 @@ class OriginalGPUHostExecution:
         self.attempted_pin = self.failed_pin = self.closed_pin = False
         self.resources = {}
         self.resources_pin: tuple[tuple[str, object], ...] = ()
+        self.prepared_images = prepared_images
+        if prepared_images is not None:
+            from gpu_platform_agent.runtime_kubelet_images import PreparedExecutionImages
+
+            check(type(prepared_images) is PreparedExecutionImages)
+            prepared_images.current()
+            self._retain("prepared_images", prepared_images)
         with self.lock:
             self._initialize(runtime, value)
 
@@ -581,7 +588,8 @@ class OriginalGPUHostExecution:
             self.upstream = KubernetesHTTPS(self.value["kubernetes"])
             self._retain("upstream", self.upstream)
             s = self.value["sandbox"]
-            self.sandbox_image = SandboxImageApproval.from_archive(
+            self.sandbox_image = self._image(
+                "sandbox",
                 s["archive"],
                 s["reference"],
                 self.target.binding.nodes[self.target.rank].architecture,
@@ -613,6 +621,14 @@ class OriginalGPUHostExecution:
 
     def __repr__(self):
         return "OriginalGPUHostExecution()"
+
+    def _image(self, role, archive, reference, architecture):
+        self._resources_current()
+        if self.prepared_images is None:
+            check("prepared_images" not in self.resources)
+            return SandboxImageApproval.from_archive(archive, reference, architecture)
+        check(self.resources.get("prepared_images") is self.prepared_images)
+        return self.prepared_images.image(role, archive, reference, architecture)
 
     def _local(self):
         check(self.pid == os.getpid() and not self.closed)
@@ -899,8 +915,11 @@ class OriginalGPUHostExecution:
         if self.deferred_run():
             self._pending_identity(initial_pod)
         reference = self.preparation.prepared.record()["template"]["spec"]["containers"][0]["image"]
-        self.application_image = SandboxImageApproval.from_archive(
-            g["archive"], reference, self.target.binding.nodes[self.target.rank].architecture
+        self.application_image = self._image(
+            "application",
+            g["archive"],
+            reference,
+            self.target.binding.nodes[self.target.rank].architecture,
         )
         self._retain("application_image", self.application_image)
         self.preparation.before_store(rpc["pod_name"])

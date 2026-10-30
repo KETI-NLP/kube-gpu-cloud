@@ -1,6 +1,16 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-## v0.829 후속 현재 — NVIDIA 수출 참조의 종료 누락 보정 / 관련610 통과
+## v0.829 후속 현재 — GPU 예약 전 같은 실행 child의 이미지 준비 구현
+
+[최신 계약·실패·미완료·다음](docs/design/operating-pre-reserve-original-images.md) · [검증](docs/evidence/operating-pre-reserve-original-images-2026-10-31.json) · [현재 상태](docs/design/status.md).
+나중에 실제 실행할 같은 child에서 원래 이미지 전체 검사를 먼저 끝내고, 실제 member/원래 FD를 뒤에 연결한다.
+원래 객체/pidfd·현재 권한/CAS/Owned/중앙 회계·30초 시작 창/60초 제한은 유지한다. 가짜 Group·JSON 긍정 권위·새 회계기는 없다.
+관련43전체파일1,569통과·별도 새931/bd4 설치1,569통과(합산0)·신규40·같은4,613 SHA다. 전체33,249는 수집만/전수0이다.
+실제 양 노드는 읽기 전용 preflight만 했으며 기존930 cache/pilot/worker/source/DB를 보존했다. 새931 host 설치/GPU/LWS/정산은 아직 아니다.
+다음은 새931 실제 공급·같은 child 준비→완료 cache 안전 재사용/전체 startup 시간→실제 GPU/LWS/원문·기존정산/다중노드→동일P2/P3/RC·고정 전수다.
+선택 기능이나 완료 설치/캐시 준비를 반복하지 않으며 첫 배포판은 미완료다. 세부 개발 기준은 최신 status와 남은 티켓을 우선한다.
+
+## v0.829 후속 이력 — NVIDIA 수출 참조의 종료 누락 보정 / 관련610 통과
 
 [계약·실패·미완료](docs/design/exported-reference-end-guard.md) · [검증](docs/evidence/exported-reference-end-guard-2026-10-30.json). 종료 census/observer_idle의 알려진 `nv_dmabuf` 일반 FD 누락을 보정했다. live admission·출력·중앙 회계는 유지하고 같은4496 SHA·관련14전체파일 **610수집/610실행/610통과(신규30)**·실패/오류/skip0이다. **전체32,270은 수집만/전수0**·부분376/예비26 가산0·개발915/e786 미공급·실제 cluster/GPU/35DB 작업0이다.
 

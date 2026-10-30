@@ -129,6 +129,7 @@ class OriginalFirstKubelet:
         child_inputs_file,
         original_s1=None,
         input_lifetime=None,
+        image_child=None,
     ):
         check(input_lifetime is None or type(input_lifetime) is OriginalInstallerInputLifetime)
         if input_lifetime is not None:
@@ -175,6 +176,13 @@ class OriginalFirstKubelet:
         self.closed = False
         self.original_s1 = original_s1
         self.input_lifetime = input_lifetime
+        self.image_child = image_child
+        if image_child is not None:
+            from gpu_platform_agent.runtime_kubelet_images import PreparedKubeletChild
+
+            check(type(image_child) is PreparedKubeletChild)
+            image_child.current()
+            check(image_child.state == "ready" and image_child.parent_identity == custody.actor)
         self.original_s1_pin = None
         if original_s1 is not None:
             from gpu_platform_agent.runtime_native_fd_custody import original_s1_pin
@@ -203,6 +211,7 @@ class OriginalFirstKubelet:
             self.original_s1,
             self.original_s1_pin,
             self.input_lifetime,
+            self.image_child,
         )
 
     def _owner(self):
@@ -282,6 +291,7 @@ class OriginalFirstKubelet:
             route_directory=self.route_directory,
             **({} if self.original_s1 is None else {"original_s1": self.original_s1}),
             **({} if self.input_lifetime is None else {"input_lifetime": self.input_lifetime}),
+            **({} if self.image_child is None else {"image_child": self.image_child}),
         )
         return self.manager.start()  # FD metadata copies, NOT native Ready/GPU authority.
 

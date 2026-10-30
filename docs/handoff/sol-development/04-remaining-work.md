@@ -1,6 +1,20 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 실제 두 노드 설치·native cache 수용, 다음은 예약 전 준비 연결
+## v0.829 후속 현재 — 예약 전 같은 child 준비 구현 완료, 다음은 실제 공급·실행 연결
+
+[현재 계약·실패·미완료](../../design/operating-pre-reserve-original-images.md) · [검증](../../evidence/operating-pre-reserve-original-images-2026-10-31.json).
+P1-O3/R2의 원래 실행 child full-image 준비를 reserve 앞으로 연결했다. 같은 객체를 유지하고 실제 member/FD는 뒤에 SCM으로 전달한다.
+원래 pidfd dup·현재 pin/권한·기존 CAS/Owned/중앙 회계·30초 시작 창/60초 제한 유지·가짜 Group/JSON 긍정 권위0이다.
+관련43전체파일1,569통과·새931/bd4e70b7 별도 설치1,569통과·신규40·같은4,613 SHA·전체33,249 collect-only다. 중간 실패 이력은 별도 보존했다.
+새7wheel/31의존성/native6/capsule각45입력·공개9artifact backup 보존이며 새931 host 미설치다.
+실제 양 노드 UID/boot·기존 archive identity·설치만의 여유를 읽기 전용 확인했다. 기존930 cache/18c/pilot/worker/source/DB는 유지다.
+
+**다음 개발·시험:** 현재 범위/공간 재대조→새931 전용 설치·같은 실제 child 준비/현재성→기존 cold cache 안전 보존/재사용·native active/전체 startup 제한 검증이다.
+그 뒤 완전 operating-v4 template/제한 GET·원래 FD·사전policy/NRI/현재 Group→같은 실제 GPU/LWS/TLS·raw/headACK/current·유실/재전송/재시작·
+기존 usage/release·원장·Credit 원자정산/claim·지원 다중노드→동일P2/P3/RC·최신 고정 전수다. 실제 전체 startup/GPU/정산과 첫 배포판은 미완료다.
+큰 base를 무조건 재작성하거나 완료한 준비 구현/seed를 반복하지 않는다. SQL66/lock/원본11/동결45·보존35DB와 Unknown 경계를 유지한다.
+
+## v0.829 후속 이력 — 실제 두 노드 설치·native cache 수용, 다음은 예약 전 준비 연결
 
 [현재 수용·복구·다음 계약](../../design/operating-native-cache-actual.md) · [검증](../../evidence/operating-native-cache-actual-2026-10-31.json).
 같은 930파일 제품을 양 노드 새 경로에 설치했다. 각 vendor+pause의 원래 OCI/native cache 준비·새 프로세스 재검사가 끝났다.

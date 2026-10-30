@@ -46,6 +46,7 @@ def original():
     manager.native_receiver = manager.receiver = None
     manager.stack = ExitStack()
     manager.input_lifetime = None
+    manager.image_child = None
     manager.attempted = False  # TEST manager fields only; CPU child is never a native grant.
     try:
         yield SimpleNamespace(manager=manager, child=child, fd=fd)
