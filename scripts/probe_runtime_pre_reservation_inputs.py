@@ -20,10 +20,12 @@ from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle, ShimIdentit
 from gpu_platform_agent.runtime_daemon_process import runtime_handler_options
 from gpu_platform_agent.scoped_runc import directory_identity, file_identity, opened, path_parts
 from gpu_platform_agent.strict_json import decode_json
+from gpu_platform_contracts.workload_bindings import ServingRuntimeClassBinding
 from gpu_platform_evidence import canonical
 from gpu_platform_evidence.node_observation import sha, uuid
 
 MAX_PACKET = 2 * 1024**2
+RUNTIME_CLASS_PROFILE = "gpu-platform-pre-reservation-runtime-class/v1"
 
 
 def _source():
@@ -32,7 +34,15 @@ def _source():
 
 def inputs(value):
     """Detached read-only declaration, no file/process/credential effects."""
-    check(type(value) is dict and set(value) == {"prefix", "manifest_sha256", "boot_id"})
+    check(type(value) is dict)
+    legacy = {"prefix", "manifest_sha256", "boot_id"}
+    explicit = "profile" in value or "runtime_class" in value
+    check(set(value) == (legacy | {"profile", "runtime_class"} if explicit else legacy))
+    value = json.loads(canonical(value))
+    if explicit:
+        check(value["profile"] == RUNTIME_CLASS_PROFILE)
+        selected = ServingRuntimeClassBinding.model_validate(value["runtime_class"])
+        check(selected.model_dump(mode="json") == value["runtime_class"])
     check(type(value["prefix"]) is str)
     path_parts(value["prefix"])
     sha(value["manifest_sha256"])
@@ -41,6 +51,29 @@ def inputs(value):
     check(prefix.parent == Path("/var/lib/gpu-platform"))
     check(prefix.name.startswith("runtime-pilot-") and len(prefix.name) <= 128)
     return dict(value)
+
+
+def handler_preflight(raw, declaration):
+    """Match the independently selected handler before reserve; never add an alias.
+
+    Legacy input keeps its original fixed scoped-handler check. The explicit
+    profile carries the actual placement RuntimeClass, not a guessed default.
+    This proves config compatibility only; no Kubernetes/source/native authority.
+    """
+    value = inputs(declaration)
+    selected = value.get("runtime_class")
+    runtime_handler_options(
+        raw, value["prefix"], selected["handler"] if selected else "gpu-platform-scoped"
+    )
+    if selected is None:
+        return None
+    return dict(
+        profile=RUNTIME_CLASS_PROFILE,
+        runtime_class=selected,
+        runtime_config_sha256=hashlib.sha256(raw).hexdigest(),
+        runtime_handler_verified=True,
+        allocation_fence_release_accounting_authority=False,
+    )
 
 
 def packet(value):
@@ -236,9 +269,7 @@ def capture(value):
     info = Path(endpoint).lstat()
     check(stat.S_ISSOCK(info.st_mode) and info.st_uid == info.st_gid == 0)
     check(info.st_nlink == 1 and stat.S_IMODE(info.st_mode) in {0o600, 0o660})
-    runtime_handler_options(
-        (prefix / "runtime.toml").read_bytes(), str(prefix), "gpu-platform-scoped"
-    )
+    handler = handler_preflight((prefix / "runtime.toml").read_bytes(), value)
     native_root = directory(prefix / "state/native-runc")
     if native_root["exists"]:
         check(native_root["empty"] and native_root["pin"]["mode"] == 0o40700)
@@ -265,6 +296,7 @@ def capture(value):
         original_native_lifetime_FDs_obtained=False,
         native_authority=False,
         host_writes=0,
+        **({"runtime_handler_preflight": handler} if handler is not None else {}),
     )
 
 

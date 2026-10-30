@@ -1,6 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 같은 DB/회계의 전용 gateway 실제 연결
+## v0.829 후속 현재 — 설치물과 실제 선택 경로의 불일치 보정
+
+[구현·실제 범위·다음](operating-gateway-scoped-placement.md) · [검증](../evidence/operating-gateway-scoped-placement-2026-10-30.json).
+일반 nvidia 선택과 이미 설치된 scoped handler의 불일치를 기존 RuntimeClass/제한 RBAC·placement CAS로 해결했다.
+collector도 선택한 handler를 검사하도록 연결·옛 계약/이력/회계 유지·드라이버/host 수정·재설치/회전0이다.
+실제 양 노드 선택 검증·관련194통과/신규11·설치11재검증·전체32,711 수집만·GPU/정산0이다.
+
+다음은 같은 generation2/TLS Draft의 단일 소비자 인계·원래 중앙 runtime 권한 v2 호환성과 bootstrap/live FD/사전policy/pin/NRI다.
+같은 실제GPU/LWS 원문/기존정산/claim·완전 runtime 정책/다중노드→동일P2/P3/RC·고정전수다.
+별도 gateway/HA·새 회계기·추가 host alias를 만들지 않고 완료 placement/설치/회전을 반복하지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 같은 DB/회계의 전용 gateway 실제 연결
 
 [구현·실제 범위·다음](operating-pilot-gateway-install.md) · [검증](../evidence/operating-pilot-gateway-install-2026-10-30.json).
 공식 create-only journal을 재사용해 새 gateway API/worker와 UID 봉인 입력을 실제 설치했다.

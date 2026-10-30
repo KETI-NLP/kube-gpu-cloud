@@ -1,6 +1,19 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 전용 gateway 실제 설치·인증·제한 접근
+## v0.829 후속 현재 — v2 위치 승인·실제 격리 RuntimeClass 연결
+
+[구현·실제 범위](../../design/operating-gateway-scoped-placement.md) · [검증](../../evidence/operating-gateway-scoped-placement-2026-10-30.json).
+같은 TLS Draft의 실제 v2 gateway placement generation2·정확 replay·scoped route10/member GET4·옛 route20 보존을 수용했다.
+collector가 선택과 무관한 handler를 검사하던 결함을 보정·양 노드 올바른 선택 통과/다른 선택 거절·원래 FD/GPU 권위0이다.
+관련194수집/실행/통과(신규11)·설치11재검증·전체32,711은 수집만·CLI42성공2예상거절·Draft/scope/정책/quota/Credit 유지다.
+
+**다음 필수 P1-O3/R2:** 같은 TLS Draft `b82a1639-bccb-4102-9bce-333ed9d4e718`와 profile `83d2085f-c479-40ee-8ce8-98271fdade66` generation2를 사용한다.
+구/신 worker 모두 같은 DB를 보므로 실제 GroupAttempt 전 원래 idle 구 user-worker 하나만 현재 UID/RV/replica CAS 인계·적합한 단일 소비자를 확보한다.
+원래 중앙 runtime 권한 v2 호환성·bootstrap/live FD custody·grant 전 운영policy/pin/NRI→같은 실제GPU/LWS 사용자TLS/완전 runtime 정책·
+raw/archive/headACK/current/유실/재전송/재시작·독립심사/기존 원자정산/정산후claim·지원다중노드→동일P2/P3/RC·최종 고정전수다.
+현재 active 후보0은 미래 경쟁 방지 증거가 아니다. 완료 위치 승인/설치/초안/회전을 반복하거나 읽기 pin을 live FD로 대체하지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 전용 gateway 실제 설치·인증·제한 접근
 
 [실제 범위·설치/복구 경계](../../design/operating-pilot-gateway-install.md) · [검증](../../evidence/operating-pilot-gateway-install-2026-10-30.json).
 기존 DB/중앙 API/archive를 유지해 전용 API/worker2·UID 봉인 설정·자기 namespace GET2와 새 소비자 route10을 실제 설치했다.

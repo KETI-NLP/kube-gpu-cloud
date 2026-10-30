@@ -1,4 +1,22 @@
-# v0.829 후속 현재 — 전용 gateway 실제 설치·인증·제한 접근 수용
+# v0.829 후속 현재 — 실제 v2 위치 승인·격리 handler 사전검사 연결
+
+[구현·실제 범위·다음](operating-gateway-scoped-placement.md) · [검증](../evidence/operating-gateway-scoped-placement-2026-10-30.json).
+같은 TLS Draft를 실제 v2 gateway에 연결·기존 위치 승인 CAS generation2/정확 replay를 수용했다.
+일반 nvidia 선택과 설치된 scoped handler의 불일치를 찾고 기존 RuntimeClass에 연결·collector도 실제 선택을 검사하도록 보정했다.
+새 alias/노드 설정/드라이버·재설치/회전0·원래 owner/journal의 scoped route10+member GET4·정확 replay POST0·옛 route20 UID/rules 보존이다.
+실제 자기 신원 SSR2/SSAR2허용6거절·양 노드 올바른 선택 통과/잘못된 선택 거절·host쓰기/원래 FD custody/GPU0이다.
+설치CLI44회 중42exit0·사용자 운영자 호출2거절·Draft1/Ready5/정책2/quota/Credit 유지·임시 자격 정리다.
+
+같은4575 SHA·관련8전체파일 **194수집/194실행/194통과(신규11)**·실패/오류/skip0·새PG 종료다.
+같은928/fa36542f 설치환경 신규11재검증·전체 **32,711은 수집만/전수0**·SQL66/lock/원본11/동결45/보존35DB 유지다.
+원래 중앙/host/gateway 유지·실행영역 Pod0/LWS0·미예약이다. 읽기/위치 승인은 실제 GPU/정산 수용이 아니다.
+
+**다음 P1-O3/R2:** 같은 generation2/TLS Draft에서 원래 idle user-worker 하나의 UID/RV/CAS 인계로 단일 소비자를 확보·
+원래 중앙 runtime 권한 경로 v2 호환성·bootstrap/live FD/사전 운영policy/pin/NRI→같은 실제GPU/LWS 사용자TLS/완전 runtime 정책·
+raw/archive/headACK/current/유실/재전송/재시작·기존 심사/원자정산/정산후claim·지원다중노드→동일P2/P3/RC·고정전수다.
+현재 구/신 worker 모두 실행 중·active 후보0이며 실제 GroupAttempt 전에 인계한다. 완료 placement/설치/회전은 반복하지 않는다. 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 전용 gateway 실제 설치·인증·제한 접근 수용
 
 [구현·설치/복구 경계·다음](operating-pilot-gateway-install.md) · [검증](../evidence/operating-pilot-gateway-install-2026-10-30.json).
 기존 v0829 DB/역할·중앙 API/archive를 보존해 전용 namespace에 새 API/worker를 실제 설치했다.

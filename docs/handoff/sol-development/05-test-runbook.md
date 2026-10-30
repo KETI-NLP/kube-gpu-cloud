@@ -1,6 +1,30 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-30 현재 — 전용 gateway 실제 설치·자격/권한·CNI
+## 2026-10-30 현재 — 실제 scoped 위치 승인·선택 handler 사전검사
+
+[계약·실제 범위·다음](../../design/operating-gateway-scoped-placement.md) · [검증](../../evidence/operating-gateway-scoped-placement-2026-10-30.json).
+같은4575 SHA에서 `test_pre_reservation_runtime_class.py`, `test_runtime_pre_reservation_inputs.py`,
+`test_runtime_pre_reservation_transport.py`, `test_runtime_serving_handler_config.py`, `test_runtime_operating_member_path.py`,
+`test_serving_placement_registry.py`, `test_user_serving_placement_resolver.py`, `test_serving_catalog_scope_access.py`
+전체8파일 **194수집/194실행/194통과(신규11)**·실패/오류/skip0·경고2·새TMP PG pidfile0이다.
+기존 handler/운영 member·명시/legacy 선언·carrier/변조·현재 권한/CAS/멱등·경쟁/registry 재시작/owner·회계 보존을 포함한다.
+같은928/fa36542f 설치 환경 신규11재검증은 가산0·제품 source bridge0·Ruff/format2·mypy1·diff 통과다.
+전체 **32,711은 이전32,700 ID 유지+신규11 수집만/전수0**·SQL66/lock/원본11/동결45·직전 audit397참조 SHA 보존이다.
+
+예비 TEST prefix9통과2실패·옛/tmp Go cache188통과6오류·sandbox 자기 process/Unix socket126통과68오류를 원문 보존했다.
+제품 gate를 낮추지 않고 [현재 복구 환경](06-environment-recovery.md)의 backup Go module/build/work 경로를 절대 경로 환경으로 지정한다.
+GOPROXY/GOSUMDB/GOENV off·GOTOOLCHAIN local·GOMAXPROCS2·umask022·허용된 자기 process/Unix socket·새TMP PG로 최종 전체194를 실행했다.
+보존35DB·실제 cluster/GPU는 fixture에 연결하지 않는다. 고정 시험 중 제품/시험 source는 변경하지 않고 전후 SHA를 대조한다.
+
+실제 installed CLI44회는42성공/사용자 운영자-tool2거절·동일 generation2/정확replay·scope/정책/quota/Credit 유지다.
+scoped route10/member GET4·replay POST0·옛 route20 UID/rules, 자기 SSR2/SSAR2허용6거절을 확인했다.
+양 노드의 read-only collector는 올바른 선택 exit0/잘못된 실제 nvidia 선택 exit1·host쓰기/FD custody/GPU0이다.
+비공개 `.local/regression-evidence/operating-gateway-placement-20261030/audit.json`에247참조를 결속·own token2/DSN/forward 정리다.
+구/신 worker의 실제 후보0 읽기는 claim/reconcile이 아니며 미래 단일 소비자 보장도 아니다.
+다음은 실제 GroupAttempt 전 원래 idle 구 worker CAS 인계·runtime 권한 v2 호환성·bootstrap/FD/사전policy/pin/NRI→
+같은 실제GPU/LWS/TLS/완전정책·원문/기존정산/claim·다중노드→동일P2/P3/RC·최종 고정전수다.
+
+## 2026-10-30 이력 — 전용 gateway 실제 설치·자격/권한·CNI
 
 [설치 계약·단계/복구 경계·실제 범위](../../design/operating-pilot-gateway-install.md) · [검증](../../evidence/operating-pilot-gateway-install-2026-10-30.json).
 같은4572 SHA에서 `test_pilot_gateway_bundle.py`, `test_install_release_pilot_bundle.py`,
