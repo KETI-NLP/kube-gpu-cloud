@@ -1,6 +1,22 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-31 현재 — 최종 rootfs 작성·실패/경쟁/재시작·설치 검증
+## 2026-10-31 현재 — 원래 native-cache·GC/실패/경쟁/재시작·설치 검증
+
+[계약·실제/합성 구분·다음](../../design/operating-image-native-cache.md) · [검증](../../evidence/operating-image-native-cache-2026-10-31.json).
+직전12전체파일에 cache/closure/daemon overlay/supply/whole/kubelet artifacts6파일을 더한18전체파일 **731수집/731실행/731통과(신규 Python44)**다.
+같은4,603 SHA·새930/68ecce3a offline7wheel/31 runtime 의존성 설치731재검증·Python 제품 source bridge0·실패/오류/skip0·경고2·TMP PG pidfile0이다.
+`-I` CLI child의 TEST packaging 누락으로 양 환경 각각730통과/1실패를 보존·기존161고정 도구 중29파일만 TEST 보충·같은18전체파일 재통과했다. 제품/lock 변경0이다.
+Go5package race297실행/297통과·daemonport 일반137실행/137통과(신규4 포함)·최종 native 소스 SHA 전후 동일이다. 전체 daemonport race 통과로 표시하지 않는다.
+양 아키텍처 paired3 ELF를 빌드·캐시 통합은 이번 AMD paired shim을 사용했다. ARM ELF 실행이나 실제 GPU 수용으로 확대하지 않는다.
+전체 **33,019는 수집만/전수0**·기존32,975 ID 유지+44·Ruff/format7·mypy4·gofmt3·diff 통과다. 초기/집중/중복 실행은 가산하지 않는다.
+
+full OCI/native metadata·76층 base 하나·GC 후 보존/active 복사·batch 총예산·현재 pin·archive/root/JSON 오염·ACK 유실/오염·병렬·프로세스 종료·완료 응답 유실 복구/partial 거절을 시험했다.
+whole v6 legacy/current exact closure9시험으로 동결/누락/혼합/추가를 구분했다. 첫 누락 inventory·GOMODCACHE overlay 경로 실패는 보존하고 원본 upstream은 유지했다.
+현재 설치 verifier로 실제 vendor2를 read-only 검증·기존 manifest/config/tree/origin/mtime 일치·각 non-root UID6/GID20항목이다. 실제 rootfs 전개/native/GPU/LWS/정산0이다.
+실제 FS read-only 재조회와 node/helper UID·boot·단일 worker·Ready를 대조했다. private audit211·직전164 SHA·SQL66/lock/원본11/동결45·보존35DB 유지다.
+다음 시험은 총량/원래 파일 소유권·mode/set-ID/xattr caller→필요한 보정 공급/예약 전 준비·60초 연결→실제FIRST/GPU/LWS/원문/기존정산→동일P2/P3/RC다.
+
+## 2026-10-31 이력 — 최종 rootfs 작성·실패/경쟁/재시작·설치 검증
 
 [계약·실제/합성 구분·다음](../../design/operating-final-image-preparation.md) · [검증](../../evidence/operating-final-image-preparation-2026-10-31.json).
 직전11전체파일에 `test_runtime_image_prepare.py`를 더한12전체파일 **523수집/523실행/523통과(신규70)**다.

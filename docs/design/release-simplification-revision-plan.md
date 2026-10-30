@@ -1,6 +1,20 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 불필요한 중간 이미지 복사 제거 구현
+## v0.829 후속 현재 — 같은 최종 파일을 기존 native 저장소에 연결
+
+[구현·범위·다음](operating-image-native-cache.md) · [검증](../evidence/operating-image-native-cache-2026-10-31.json).
+최종 inode를 다시 통째로 복사하지 않고 기존 shim/공식 containerd2.2.3 API에 연결했다. compressed layer 재복사0·원래 이미지/ref/config/ChainID/full verifier를 유지한다.
+새 observer·snapshotter·회계기 없이 GC/active 복사·실패/경쟁/재시작·완료 cache 재검증을 구현했다. cache ACK·복구를 source/current/native 권위로 올리지 않는다.
+관련731/신규 Python44·새930/68ecce3a 설치731재검증·Go race297/일반137통과·양 아키텍처 paired3종·전체33,019 수집만이다.
+시험 도구 누락은 TEST packaging만 보충·실패를 보존·18전체파일을 다시 통과시켰다. 제품 의존성/lock 변경0이다.
+현재 설치 verifier로 실제 vendor2의 같은 tree/origin/mtime를 확인했다. host/RBAC/서비스/source/DB/Unknown/GPU 변경0이며 실제 종단 수용은 아니다.
+
+다음은 archive/base/active/pause/capsule/metadata 총량과 원래 UID/GID/mode/set-ID/xattr caller를 확인하는 필수 보정이다.
+실제 vendor 각 non-root UID6/GID20항목에 대해 현재3cap CNI 수용을 그대로 native 복사 수용으로 해석하지 않고, 기존 승인 범위와 영향을 대조한다. 이번 권한 확대0이다.
+필요한 보정 공급·reserve 전 준비/60초 실행·완전 template/원래 FD/현재 권한/사전policy/pin/NRI→같은 실제GPU/LWS/원문/기존정산/claim·다중노드→동일P2/P3/RC·최종 고정전수를 유지한다.
+완료 worker 전환/준비나 무관한 회전을 반복하지 않고 선택 기능·새 GPU/driver/Rancher 이동으로 종료 조건을 늘리지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 불필요한 중간 이미지 복사 제거 구현
 
 [구현·범위·다음](operating-final-image-preparation.md) · [검증](../evidence/operating-final-image-preparation-2026-10-31.json).
 같은 검증기의 최종 원문 위치/mtime로 최종 파일만 새 child에 쓴다. 새로운 이미지·snapshotter·회계기 없이 원래 full rootfs/current 검사를 유지했다.

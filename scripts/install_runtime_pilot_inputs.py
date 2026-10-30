@@ -43,7 +43,7 @@ PACKAGE_MODULES = (
     "gpu_platform",
     "gpu_platform_sdk",
 )
-WHOLE_NATIVE_INPUTS = tuple(
+LEGACY_WHOLE_NATIVE_INPUTS = tuple(
     "packages/agent/native/" + name
     for name in (
         "internal/kubeletbridge/main.go",
@@ -86,7 +86,10 @@ WHOLE_NATIVE_INPUTS = tuple(
         "crihook/message.go",
     )
 )
-WHOLE_REQUIRED_PAYLOAD = tuple(
+WHOLE_NATIVE_INPUTS = LEGACY_WHOLE_NATIVE_INPUTS + (
+    "packages/agent/native/imagecache/cache_linux.go",
+)
+LEGACY_WHOLE_REQUIRED_PAYLOAD = tuple(
     "gpu_platform_agent/" + name + ".py"
     for name in (
         "runtime_kubelet_frontend",
@@ -112,6 +115,10 @@ WHOLE_REQUIRED_PAYLOAD = tuple(
         "runtime_cri_events.py",
         "proto/cri/api.pb",
     )
+)
+WHOLE_REQUIRED_PAYLOAD = LEGACY_WHOLE_REQUIRED_PAYLOAD + tuple(
+    "gpu_platform_agent/" + name + ".py"
+    for name in ("runtime_image", "runtime_image_prepare", "runtime_image_cache")
 )
 FRONTEND_MODULES = tuple(
     "gpu_platform_agent/" + name + ".py"
@@ -172,8 +179,15 @@ def whole_frontend_inputs(inputs):
     """Closed v6 same-release inputs; metadata only, never runtime permission."""
     check(type(inputs) is dict and set(inputs) == {"native_sha256", "package_payload_sha256"})
     native, payload = inputs["native_sha256"], inputs["package_payload_sha256"]
-    check(type(native) is dict and set(native) == set(WHOLE_NATIVE_INPUTS))
-    check(type(payload) is dict and set(WHOLE_REQUIRED_PAYLOAD) <= set(payload))
+    check(type(payload) is dict)
+    # Same v6 wire layout, TWO exact release source closures. Preserve old
+    # capsules; never accept a current cache entrypoint with its native/Python
+    # implementation omitted, or an arbitrary extra native file.
+    cache = "gpu_platform_agent/runtime_image_cache.py" in payload
+    expected = WHOLE_NATIVE_INPUTS if cache else LEGACY_WHOLE_NATIVE_INPUTS
+    required = WHOLE_REQUIRED_PAYLOAD if cache else LEGACY_WHOLE_REQUIRED_PAYLOAD
+    check(type(native) is dict and set(native) == set(expected))
+    check(set(required) <= set(payload))
     check({n.split("/", 1)[0] for n in payload} == set(PACKAGE_MODULES))
     for mapping in (native, payload):
         for name, digest in mapping.items():

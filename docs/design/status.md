@@ -1,4 +1,22 @@
-# v0.829 후속 현재 — 최종 이미지 파일만 준비하는 로컬 구현 완료
+# v0.829 후속 현재 — 추가 전체 복사 없는 원래 native-cache 연결 완료
+
+[계약·실제/로컬 구분·다음](operating-image-native-cache.md) · [검증](../evidence/operating-image-native-cache-2026-10-31.json).
+검증한 최종 inode를 기존 shim/공식 containerd2.2.3 native/metadata/content API로 이동·원래 ref/config/ChainID 등록을 구현했다.
+compressed layer 재복사0·76층 base 하나·GC/active 복사·준비 ACK 유실/오염·경쟁/재시작·완료 응답 유실 복구를 로컬 검증했다.
+partial/비기한 cache GC lease는 보존하며 native owner·관측 headACK·GPU/회계 권위로 승격하지 않는다. 기존 중앙 경로 변경0이다.
+
+관련18전체파일 **731수집/731실행/731통과(신규 Python44)**·새930/68ecce3a offline7wheel/31 runtime 의존성 설치731재검증이다.
+고정 TEST packaging29파일을 보충·초기 양 환경730통과/1실패와 build 경로 실패를 보존·전체18파일 재통과·Python 제품 source bridge0다.
+Go 고정 소스 race297/297·daemonport 일반137/137(신규 Go4 포함)·양 아키텍처 paired ELF 각3개다. 전체 **33,019는 수집만/전수0**이다.
+현재 설치 verifier로 실제 vendor2 원문/최종 origin/mtime·같은 manifest/config/tree를 확인했다. 각 non-root UID6/GID20항목이며 host 전개는0이다.
+실제 FS read-only 재조회·같은 host18c/중앙41b8353f/gateway fa36542f·UID/boot/단일 worker/Ready 유지·private audit211/직전164 SHA·SQL66/lock/원본11/동결45/보존35DB 유지다.
+
+**다음 필수 P1-O3/R2:** 총 저장량과 원래 UID/GID/mode/set-ID/xattr 보존 caller를 먼저 검증·현재3cap CNI를 native 복사 권한 수용으로 확대하지 않는다.
+필요한 보정 공급·reserve 전 준비/60초 실행 연결·완전 operating-v4 template/제한 executor GET·원래 FD·사전policy/pin/NRI/현재 Group→
+같은 실제GPU/LWS/TLS·raw/headACK/current/유실·재전송·재시작·기존 원자정산/claim·지원다중노드→동일P2/P3/RC·최종 고정전수다.
+실제 vendor cache 등록·GPU/LWS/정산·bounded 준비 종단 수용과 첫 배포판은 미완료다. 완료 준비/전환·무관한 회전을 반복하지 않는다.
+
+# v0.829 후속 이력 — 최종 이미지 파일만 준비하는 로컬 구현 완료
 
 [계약·구현·실제/합성 구분·다음](operating-final-image-preparation.md) · [검증](../evidence/operating-final-image-preparation-2026-10-31.json).
 같은 full verifier의 최종 원문 위치/mtime로 새 전용 child만 작성하고 기존 실제 rootfs 검증을 재사용한다.

@@ -429,6 +429,7 @@ def _archive_tree(path, reference, architecture, *, storage_block_size=None, pre
             )
             with tarfile.open(fileobj=BoundedReads(raw), mode="r:") as archive:
                 original_config = None
+                documents = {}
                 members: dict[str, tarfile.TarInfo] = {}
                 for m in archive:
                     check(len(members) < MAX_ENTRIES)
@@ -451,6 +452,10 @@ def _archive_tree(path, reference, architecture, *, storage_block_size=None, pre
                     if json:
                         assert f is not None
                         document = f.read(CHUNK + 1)
+                        if preparation:
+                            documents[d["digest"]] = dict(
+                                media_type=d["mediaType"], digest=d["digest"], data=document
+                            )
                         if media is CONFIGS:
                             original_config = document
                         return decode_json(document, PROFILE)
@@ -591,6 +596,7 @@ def _archive_tree(path, reference, architecture, *, storage_block_size=None, pre
                             locations=locations,
                             timestamps=timestamps,
                             archive_pin=identity(before),
+                            documents=documents,
                         ),
                     )
                 if storage_block_size is None:

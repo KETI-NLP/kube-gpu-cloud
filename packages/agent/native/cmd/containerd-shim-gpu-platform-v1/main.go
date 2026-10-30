@@ -12,6 +12,7 @@ import (
 	"github.com/containerd/containerd/v2/plugins"
 	"github.com/containerd/plugin"
 	"gpu-platform-runtime-native/crihook"
+	"gpu-platform-runtime-native/imagecache"
 	"gpu-platform-runtime-native/installed"
 	"gpu-platform-runtime-native/scopedshim"
 )
@@ -39,6 +40,11 @@ func original(ic *plugin.InitContext) (*crihook.Group, error) {
 }
 
 func main() {
+	// Explicit installer-only offline mode. No running-daemon discovery or
+	// native task dispatch; inherited private FDs and full Python image checks.
+	if len(os.Args) == 2 && (os.Args[1] == "--gpu-platform-image-cache" || os.Args[1] == "--gpu-platform-image-cache-check") {
+		os.Exit(imagecache.Main(os.Args[1] == "--gpu-platform-image-cache-check"))
+	}
 	// Upstream original grouping/bootstrap/Task service remain unchanged. No
 	// runtime default, env provider, user-supplied root or first-request enrollment.
 	if err := scopedshim.RunGroup(context.Background(), manager.NewShimManager("io.containerd.gpu-platform.v1"), original); err != nil {

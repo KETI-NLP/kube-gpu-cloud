@@ -1,6 +1,20 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — bounded 최종 rootfs 작성 구현·native 연결 잔여
+## v0.829 후속 현재 — 원래 native-cache 로컬 연결 완료·실제 종단 잔여
+
+[구현·검증 범위·다음](../../design/operating-image-native-cache.md) · [검증](../../evidence/operating-image-native-cache-2026-10-31.json).
+같은 최종 inode를 추가 전체 복사 없이 공식 containerd2.2.3 native/cache에 연결했다. 원래 ref/config/diffID/ChainID·full rootfs/current 검사를 유지한다.
+관련731통과/신규 Python44·새930/68ecce3a offline설치731재검증·Go race297/일반137통과(신규4)·양 아키텍처 paired3종이다.
+전체33,019는 수집만이다. 새 설치 verifier로 실제 vendor2 원문/같은 tree·origin/mtime·non-root UID6/GID20항목을 확인했으며 노드 전개/GPU/정산0이다.
+partial/ACK 불확실성을 보존·완료 cache만 원래 OCI/committed view/full rootfs에서 재검증한다. cache 준비 ACK는 source head/ACK나 native owner가 아니다.
+
+**다음 필수 P1-O3/R2:** 같은 TLS Draft/profile generation2를 유지하되 실제 단계 직전 현재 권한/만료를 다시 검사한다.
+archive+base+active+pause+capsule/metadata/여유의 총량과 preparer/active-copy caller의 UID/GID/mode/set-ID/xattr 보존을 로컬/현재 승인 범위와 대조한다.
+현재3cap CNI profile을 소유권 복사 권한 수용으로 표시하지 않는다. 필요한 보정 공급·reserve 전 준비/60초 연결·완전 operating-v4/제한 GET·원래 live FD·사전policy/pin/NRI/현재 Group→
+같은 실제GPU/LWS/TLS·raw/headACK/current/유실·재전송·재시작·기존 독립심사/원자정산/정산후claim·지원다중노드→동일P2/P3/RC·최종 전수다.
+bounded 준비의 실제 종단/첫 배포판은 미완료다. 완료 worker 전환·무관한 설치/회전·새 GPU/driver/Rancher 이동·Unknown 강제 회수는 추가하지 않는다.
+
+## v0.829 후속 이력 — bounded 최종 rootfs 작성 구현·native 연결 잔여
 
 [구현·검증 범위·다음](../../design/operating-final-image-preparation.md) · [검증](../../evidence/operating-final-image-preparation-2026-10-31.json).
 같은 full OCI/tree verifier에서 최종 파일 위치/mtime를 유도해 중간 복사 없이 새 child만 작성한다. 실패/경쟁/재시작·hardlink·현재 pin·mtime·root 탐색을 수용했다.

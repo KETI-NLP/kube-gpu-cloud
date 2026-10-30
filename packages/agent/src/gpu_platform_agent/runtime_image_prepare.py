@@ -219,7 +219,7 @@ def _materialize(fd, destination, layout):
     os.fsync(destination.root)
 
 
-def prepare_image(
+def _prepare_image(
     archive, *, reference, architecture, parent, name, max_regular_bytes, max_entries
 ):
     """Create-only final rootfs. Return existing ImageRootfs, NOT native authority.
@@ -293,8 +293,46 @@ def prepare_image(
                 with opened(archive, directory=False) as current:
                     check(before == identity(os.fstat(current)))
                 os.fsync(pfd)
-                return result
+                return (
+                    result,
+                    layout["documents"],
+                    dict(
+                        regular_copy_bytes=needed["regular_copy_bytes"],
+                        entries=needed["entries"],
+                        archive_pin=layout["archive_pin"],
+                    ),
+                )
             finally:
                 os.close(root)
     except Exception:
         raise ImagePreparationError() from None
+
+
+def prepare_image(
+    archive, *, reference, architecture, parent, name, max_regular_bytes, max_entries
+):
+    """Existing rootfs-only API; cache metadata never becomes a native grant."""
+    return _prepare_image(
+        archive,
+        reference=reference,
+        architecture=architecture,
+        parent=parent,
+        name=name,
+        max_regular_bytes=max_regular_bytes,
+        max_entries=max_entries,
+    )[0]
+
+
+def prepare_cache_image(
+    archive, *, reference, architecture, parent, name, max_regular_bytes, max_entries
+):
+    """Same single full pass plus original JSON blobs, NOT rewritten metadata."""
+    return _prepare_image(
+        archive,
+        reference=reference,
+        architecture=architecture,
+        parent=parent,
+        name=name,
+        max_regular_bytes=max_regular_bytes,
+        max_entries=max_entries,
+    )
