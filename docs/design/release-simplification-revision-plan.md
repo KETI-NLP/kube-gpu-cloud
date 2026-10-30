@@ -1,6 +1,18 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 실제927 설치와 공식 설치 schema 연결 결함 해소
+## v0.829 후속 현재 — 중앙 이미지927·066 접근 결합 경로 연결
+
+[실행물·계약·경계](operating-central-image-and-access.md) · [검증](../evidence/operating-central-image-and-access-2026-10-30.json).
+공식 offline recipe로 현재927 중앙 이미지·CLI27/import54/전체 bytes·dependency31·기존 전송 한도와 원래 base/태그를 검증했다.
+추가064 고정은 기존 API/LWS 2실패로 재현해 같은066 상수/정확 int/원래 receipt 일치로 보정했다.
+관련150수집/실행/통과·신규8·전체32,469은 수집만이다. 기존 TLS/DB/OIDC/키/역할 원문·원자 회계는 유지했다.
+실제 노드 반입·중앙 rollout·GPU/P2/P3 수용으로 확대하지 않는다.
+
+다음은 같은 이미지의 승인된 TLS-ACK 반입·원래 ref/content·CPU smoke/UID 정리와 현재066 공식 신규 설치다.
+이어 같은 실제 GPU/LWS의 원래 source/S1·비영 정산/claim·지원 다중노드→동일P2/P3/RC·고정 전수로 종료한다.
+완료 이미지/ARM 설치·내부 backing 연구·반복 승인을 새 gate로 늘리지 않는다.
+
+## v0.829 후속 이력 — 실제927 설치와 공식 설치 schema 연결 결함 해소
 
 [실제 증거·보정](operating-pilot-install-and-schema.md) · [검증](../evidence/operating-pilot-install-and-schema-2026-10-30.json).
 동일 승인 범위에서 실제 Spark 새927를 배타 설치·offline CLI27/전체 bytes·옛44 manifest 보존·UID 정리를 완료했다.

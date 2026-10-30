@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — 실제 Spark927 설치·공식 중앙 설치 schema 불일치 보정
+# v0.829 후속 현재 — 중앙927 이미지·066 접근 설정 결합 수용 / 실제 반입 전
+
+[이미지·공식 경로·다음](operating-central-image-and-access.md) · [검증](../evidence/operating-central-image-and-access-2026-10-30.json). 공식 cached base/Containerfile로 현재927 중앙 이미지를 새 태그로 offline 빌드·CLI27/import54/전체927·dependency31·비루트 read-only/network-none 검증했다. tar/gzip SHA 왕복·기존 전송 한도·base14 layer/기존123태그를 보존했고 backup에 전달본을 고정했다. 노드 반입·중앙 rollout·GPU 수용은 아니다.
+
+접근 설정 결합 도구의064 고정도 기존 API/LWS 2실패로 재현·현재066 상수/정확 int/원래 receipt 일치로 보정했다. 같은4537 SHA·관련4전체파일 **150수집/150실행/150통과(신규8)**·실패/오류/skip0·새PG 종료다. 전체 **32,469은 수집만·최신 전수 미완료**다. 제품927/SQL001..066/lock/원본11/동결45·보존35DB 유지·실제 인증/UID/boot 정상·중앙4은317/Ready1·실제 Secret/DB 읽기·변경0이다.
+
+**다음 P1-O3/R2:** 같은 공개 이미지의 승인된 TLS-ACK 노드 반입/ref-content·CPU smoke/UID 정리→기존 pilot·Unknown을 보존하는 현재066 공식 신규 설치/중앙 연결→같은 원래 runtime의 사전 source/policy/pin·실제 비영GPU/LWS·두 S1/raw/archive/headACK/current·원자 정산/claim·지원 다중노드→동일P2/P3/RC·고정 전수다. 완료 이미지/ARM 설치·내부 backing 연구·반복 승인을 새 gate로 늘리지 않으며 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 실제 Spark927 설치·공식 중앙 설치 schema 불일치 보정
 
 [실제 설치·결함·다음](operating-pilot-install-and-schema.md) · [검증](../evidence/operating-pilot-install-and-schema-2026-10-30.json). 기존 승인/UID/boot 범위에서 새927 prefix를 한 번 배타 설치·실제 ARM offline CLI27/전체927 bytes를 검증했다. 정리 전후 독립 helper로45artifact·옛44 manifest/pin을 대조하고 자기 Pod/정책만 UID 조건부 정상 삭제했다. daemon/source/키/GPU/DB/기존 pilot 변경0이다.
 

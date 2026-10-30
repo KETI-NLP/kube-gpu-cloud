@@ -1,6 +1,25 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-30 현재 — 실제 ARM927 설치·공식 신규 설치 schema066 회귀
+## 2026-10-30 현재 — 중앙927 이미지·066 접근 설정 결합
+
+[계약·수용 경계](../../design/operating-central-image-and-access.md) · [검증](../../evidence/operating-central-image-and-access-2026-10-30.json).
+`test_pilot_api_access_inputs.py`, `test_pilot_serving_access_inputs.py`, `test_install_release_pilot_bundle.py`,
+`test_release_runtime_image.py` 4전체파일·같은4537 SHA의150수집/실행/통과·신규8·실패/오류/skip0·경고2다.
+API/LWS 양성의 보정 전2실패는 보존·가산0이다. 실제 로컬 TLS/새PG/API와 합성 LWS graph를 구분한다.
+전체32,469은 수집만·최신 전수 미완료·새PG pidfile0·보존35DB 미기동이다.
+
+공식 recipe의 새 Docker 이미지927은 별도 실제 CLI27/import54/help3·전체 bytes·dependency31/pip check를
+network-none/read-only/비루트/cap-drop/NNP/hostmount0에서 검증했다. Docker/CLI 수는 pytest에 더하지 않는다.
+원래 성공 빌드를 재실행하지 않고 기록 wrapper의 실행 전 중복 인자 오류만 보정해 verifier/export를 이어갔다.
+raw driver 번호137을 실제 명령 수로 쓰지 않고 terminal42/exit0·probe32개를 대조했다.
+
+비공개 `.local/regression-evidence/operating-central-20261030/audit.json`의216참조가
+고정 source/JUnit·진단·Docker 명령/터미널·같은 config ID/manifest·전달 tar/gzip·Ruff2/mypy1/보존을 결속한다.
+실제 인증/UID/boot/중앙 metadata는 읽기 전용·노드 반입/cluster/DB/GPU 변경0이다.
+다음은 같은 이미지의 승인된 node import/ref-content/CPU smoke/UID 정리와 현재066 공식 신규 중앙 설치,
+같은 실제GPU/LWS/지원 다중노드 정산→동일P2/P3/RC·최종 고정 전수다.
+
+## 2026-10-30 이력 — 실제 ARM927 설치·공식 신규 설치 schema066 회귀
 
 [계약·실제 경계](../../design/operating-pilot-install-and-schema.md) · [증거](../../evidence/operating-pilot-install-and-schema-2026-10-30.json).
 실제 Spark의 공식 offline CLI27/전체927 bytes·45artifact/mode/hash·옛44 manifest pin을 검증했다.

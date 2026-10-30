@@ -23,6 +23,7 @@ if __package__ in (None, ""):
 from scripts.install_release_pilot_bundle import load_bundle, read_private  # noqa: E402
 from scripts.pilot_api_access_inputs import prepare  # noqa: E402
 from scripts.release_pilot_kubernetes_bundle import (  # noqa: E402
+    SCHEMA_VERSION,
     _private_output_directory,
     _runtime_secret_projection,
     _write_new,
@@ -80,7 +81,9 @@ def attach(directory, expected_sha256, access_inputs, output_directory):
     # In particular, this operation does not create an agent for a central LWS.
     if (
         config["profile"] != "pilot"
-        or config["schema_version"] != 64
+        or type(config.get("schema_version")) is not int
+        or config["schema_version"] != SCHEMA_VERSION
+        or config["schema_version"] != original["schema_version"]
         or config["api_tls"]["listen_port"] != 8443
         or hashlib.sha256(decode("api.crt")).hexdigest() != config["api_tls"]["certificate_sha256"]
     ):

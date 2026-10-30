@@ -70,6 +70,41 @@ def secret(root):
     return load(root / "20-migrate.json")["items"][0]["data"]
 
 
+def test_current_schema_is_preserved_through_attachment_and_official_loader(prepared, tmp_path):
+    root, original_sha, path, _, _ = prepared
+    before = source_hashes(root)
+    output = tmp_path / "current-schema"
+    result = staging.attach(root, original_sha, path, output)
+    receipt, _ = load_bundle(output, result["receipt_sha256"])
+    config = json.loads(base64.b64decode(secret(output)["config.json"]))
+    assert type(config["schema_version"]) is int
+    assert config["schema_version"] == receipt["schema_version"] == bundle.SCHEMA_VERSION == 66
+    assert source_hashes(root) == before and not result["actual_apply_or_activation"]
+
+
+@pytest.mark.parametrize("schema", [64, 65, 67, 66.0, "66", True, None])
+def test_resealed_bundle_with_noncurrent_config_schema_preserves_original_and_denies_output(
+    prepared, tmp_path, schema
+):
+    root, _, path, _, _ = prepared
+    phase = "20-migrate.json"
+    document = load(root / phase)
+    data = document["items"][0]["data"]
+    config = json.loads(base64.b64decode(data["config.json"]))
+    config["schema_version"] = schema
+    data["config.json"] = base64.b64encode(json.dumps(config).encode()).decode()
+    private(root / phase, document)
+    receipt = load(root / "receipt.json")
+    receipt["phases"][phase] = hashlib.sha256((root / phase).read_bytes()).hexdigest()
+    private(root / "receipt.json", receipt)
+    expected = hashlib.sha256((root / "receipt.json").read_bytes()).hexdigest()
+    before = source_hashes(root)
+    output = tmp_path / "invalid-schema"
+    with pytest.raises(ValueError, match="original pilot API TLS binding changed"):
+        staging.attach(root, expected, path, output)
+    assert not output.exists() and source_hashes(root) == before
+
+
 @pytest.mark.parametrize("probe", [False, True])
 def test_copy_preserves_all_original_identities_and_projects_mounts(prepared, tmp_path, probe):
     root, digest, path, _, _ = prepared
