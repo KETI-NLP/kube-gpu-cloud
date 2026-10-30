@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 두 원래 S1·실제 로컬 중앙·claim 통합 / schema066
+## v0.829 후속 현재 — 실제 Spark927 설치·공식 중앙 설치 schema 계약 보정
+
+[설치·결함·경계](../../design/operating-pilot-install-and-schema.md) · [검증](../../evidence/operating-pilot-install-and-schema-2026-10-30.json). 새927 prefix의 실제 ARM offline 설치/CLI27·45artifact/전체927 bytes·옛44 manifest pin 보존·자기 Pod/정책 UID 정리를 완료했다. source/키/daemon/GPU/DB는 변경하지 않았다. 현재 중앙은317이며 실제 GPU/정산·같은 설치P2/P3는 미완료다.
+
+공식 생성기066/설치 도구064 불일치를 기존1실패로 재현·같은 schema 상수/정확 int 검사로 보정했다. 관련4전체파일112수집/실행/통과·신규8·같은4535 SHA·실패/오류/skip0·새PG 종료다. 전체32,461은 수집만이며 예비109통과/1실패/2오류와 재현1실패는 가산0이다. SQL001..066/lock/원본11/동결45·보존35DB 유지다.
+
+**다음 필수 P1-O3/R2:** 현재 중앙 cohort/공식 신규 설치 연결→같은 원래 runtime에서 사전 source/policy/pin과 실제 비영GPU/LWS·두 S1/raw/archive/headACK/current·독립 심사·원자 정산/claim 및 지원 다중노드 수용. 이어 동일P2 사용자·제한 자격·복구→P3 배포/복구/운영/RC·최종 전수다. 완료 설치/CPU 보관을 반복하거나 과거 Unknown을 새 프로젝트/SQL로 우회하지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 두 원래 S1·실제 로컬 중앙·claim 통합 / schema066
 
 [계약·경계](../../design/operating-original-pair-integration.md) · [검증](../../evidence/operating-original-pair-integration-2026-10-30.json). 같은 두 원래 owner 프로세스·서명 S1이 실제 로컬 HTTP/새PG의 선행 pin·raw/headACK·독립 심사·기존 원자 정산·실제 중앙 receipt→원래 claim CAS로 이어진다. 중앙 이력/receipt 양성 TEST 대체를 제거했다. native GPU/root/systemd/BPF/NRI 양성은 TEST·실제 GPU 수용은 아니다.
 

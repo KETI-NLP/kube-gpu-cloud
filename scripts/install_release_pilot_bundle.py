@@ -26,7 +26,11 @@ from gpu_platform_evidence import canonical, digest  # noqa: E402
 from scripts.exact_artifact_files import read_private  # noqa: E402
 from scripts.private_lifecycle_history import append_event, open_history  # noqa: E402
 from scripts.probe_nri_s1_pilot_target import _config_match, _private_regular, _target  # noqa: E402
-from scripts.release_pilot_kubernetes_bundle import CONTRACT, _write_new  # noqa: E402
+from scripts.release_pilot_kubernetes_bundle import (  # noqa: E402
+    CONTRACT,
+    SCHEMA_VERSION,
+    _write_new,
+)
 from scripts.verify_nri_s1_node_import import (  # noqa: E402
     _access,
     _base,
@@ -82,7 +86,10 @@ def load_bundle(directory, expected_sha256):
     require(hashlib.sha256(raw).hexdigest() == expected_sha256, "BundleChanged")
     receipt = unique_json(raw)
     require(
-        receipt.get("contract") == CONTRACT and receipt.get("schema_version") == 64, "BundleInvalid"
+        receipt.get("contract") == CONTRACT
+        and type(receipt.get("schema_version")) is int
+        and receipt["schema_version"] == SCHEMA_VERSION,
+        "BundleInvalid",
     )
     namespace = receipt.get("namespace")
     require(

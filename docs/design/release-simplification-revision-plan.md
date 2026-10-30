@@ -1,6 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 원래 두 S1과 실제 로컬 중앙 정산·claim 통합
+## v0.829 후속 현재 — 실제927 설치와 공식 설치 schema 연결 결함 해소
+
+[실제 증거·보정](operating-pilot-install-and-schema.md) · [검증](../evidence/operating-pilot-install-and-schema-2026-10-30.json).
+동일 승인 범위에서 실제 Spark 새927를 배타 설치·offline CLI27/전체 bytes·옛44 manifest 보존·UID 정리를 완료했다.
+중앙 생성기066/설치 도구064 불일치를 기존1실패로 재현해 상수 일치와 정확 int 검사로 고쳤다.
+관련4전체파일112수집/실행/통과·신규8·전체32,461은 수집만이다. 제품/회계/SQL 변경0·script1개 변경이다.
+실제 GPU·중앙 rollout/DB migration·P2/P3 수용으로 확대하지 않는다.
+
+다음은 현재 중앙 cohort/공식 신규 설치 연결과 같은 실제 GPU/LWS 비영 정산·원래 source/S1·claim/지원 다중노드→동일P2/P3/RC·고정 전수다.
+완료 설치/CPU 보관·선택 기능·내부 backing 연구·반복 승인을 새 gate로 늘리지 않는다.
+
+## v0.829 후속 이력 — 원래 두 S1과 실제 로컬 중앙 정산·claim 통합
 
 [구현·경계](operating-original-pair-integration.md) · [증거](../evidence/operating-original-pair-integration-2026-10-30.json).
 중앙 이력/receipt 양성 대체 없이 서로 다른 두 원래 owner가 실제 로컬 HTTP·새PG의

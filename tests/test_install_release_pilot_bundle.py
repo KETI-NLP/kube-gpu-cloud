@@ -19,7 +19,7 @@ from scripts.install_release_pilot_bundle import (
     load_bundle,
     object_key,
 )
-from scripts.release_pilot_kubernetes_bundle import render
+from scripts.release_pilot_kubernetes_bundle import SCHEMA_VERSION, render
 
 
 class Remote:
@@ -191,6 +191,32 @@ def test_single_local_writer_scope_pin_and_immutable_history(tmp_path):
         i.close()
     with pytest.raises(ValueError, match="ScopeChanged"):
         Installer(root, {**header, "bundle_sha256": "b" * 64})
+
+
+def test_current_schema_matches_official_renderer_without_remote_apply(tmp_path, manifest):
+    args = arguments(tmp_path, manifest)
+    result = render(args)
+    loaded, _ = load_bundle(args.output_directory, result["receipt_sha256"])
+    assert type(loaded["schema_version"]) is int
+    assert loaded["schema_version"] == SCHEMA_VERSION == 66
+    assert loaded["actual_apply_performed"] is False
+
+
+@pytest.mark.parametrize("schema", [64, 65, 67, 66.0, "66", True, None])
+def test_noncurrent_or_untyped_schema_denied_without_rewriting_retained_bundle(
+    tmp_path, manifest, schema
+):
+    args = arguments(tmp_path, manifest)
+    render(args)
+    root = tmp_path / "bundle"
+    receipt = json.loads((root / "receipt.json").read_bytes())
+    receipt["schema_version"] = schema
+    raw = canonical(receipt)
+    (root / "receipt.json").write_bytes(raw)
+    before = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in root.iterdir()}
+    with pytest.raises(ValueError, match="BundleInvalid"):
+        load_bundle(root, hashlib.sha256(raw).hexdigest())
+    assert {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in root.iterdir()} == before
 
 
 def test_official_renderer_bundle_all_phase_bytes_pinned(tmp_path, manifest):

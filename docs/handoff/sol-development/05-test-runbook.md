@@ -1,6 +1,25 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-30 현재 — 두 원래 S1·실제 로컬 HTTP/PG·정산 후 claim 통합
+## 2026-10-30 현재 — 실제 ARM927 설치·공식 신규 설치 schema066 회귀
+
+[계약·실제 경계](../../design/operating-pilot-install-and-schema.md) · [증거](../../evidence/operating-pilot-install-and-schema-2026-10-30.json).
+실제 Spark의 공식 offline CLI27/전체927 bytes·45artifact/mode/hash·옛44 manifest pin을 검증했다.
+설치1회/배타 생성1회·자기 Pod/정책 UID 정상 정리·정리 후 독립 helper 재검사이며 GPU/DB/source/키 변경0이다.
+CLI 수를 pytest 수에 더하지 않으며 새 CPU keeper/GPU 시험0이다.
+
+`test_install_release_pilot_bundle.py`, `test_release_pilot_kubernetes_bundle.py`,
+`test_release_pilot_database_journey.py`, `test_release_pilot_upgrade_journey.py` 4전체파일을
+같은4535 SHA에서112수집/실행/통과·신규8·실패/오류/skip0·경고2·최종 pytest/runner exit0으로 검증했다.
+새 `/tmp` PG만 사용·종료 pidfile0·보존35DB 미기동이다. 생성기066/loader064의 기존1실패 재현과
+초기 sandbox109통과/1실패/2setup오류는 보존·가산0이다. 최종은 같은 UID 승인 환경의 새TMP/TLS/역할 fixture다.
+Kubernetes 양성은 TEST이며 실제 중앙 설치는 아니다. 전체32,461은 수집만·최신 전수 미완료다.
+
+비공개 `.local/regression-evidence/operating-pilot-20261030/audit.json`의117참조가
+실제 명령/PID/start tick/UID/pin·설치/정리 영수증과 고정 소스/JUnit/진단·Ruff2/mypy1/보존 검사를 결속한다.
+기존 TEST 단언과 `load_bundle` 외 설치 함수/클래스 AST를 보존했다. 현재 schema int만 허용하며 과거 bundle은 소급 수정하지 않는다.
+다음은 현재 중앙 cohort의 공식 신규 설치 연결→같은 실제GPU/LWS/다중노드 정산→동일P2/P3/RC·고정 전수다.
+
+## 2026-10-30 이력 — 두 원래 S1·실제 로컬 HTTP/PG·정산 후 claim 통합
 
 [계약·경계](../../design/operating-original-pair-integration.md) · [검증](../../evidence/operating-original-pair-integration-2026-10-30.json).
 관련 전체파일 `test_operating_pair_integration.py`3·`test_runtime_image_native.py`10·
