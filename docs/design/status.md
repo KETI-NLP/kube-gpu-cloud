@@ -1,4 +1,21 @@
-# v0.829 후속 현재 — 새931 양 노드 설치·실제 캐시 연결 수용·AMD 실행 공간 확보
+# v0.829 후속 현재 — 새6bf FIRST 파일 양 노드 준비·실제 실행 계정 GET/거절 검증
+
+[실제 준비·권한·실패·복구·다음](operating-first-runtime-inputs-actual.md) · [검증](../evidence/operating-first-runtime-inputs-actual-2026-10-31.json).
+기존931/6bf를 재설치하지 않고 양 노드의 공식 layout29·별도 빈 native root1·native journal seed2·CNI6파일을 최초 준비했다.
+별도 RO helper에서 각 원래45artifact/새8파일·layout/root pin·기존/현재 source83/84파일 보존을 검증했다. source 키/epoch·중앙 DB·GPU 변경0이다.
+SYS_CHROOT1cap·hostPID=false·hostrootRO/새prefix만RW·deny-all·기존quota 순차·자기 임시4UID 정리다. 첫 layout/키는 준비 완료·첫 Go daemon 시도는 미소비다.
+관리 proxy의 impersonation 리뷰는 실제 subject가 user-25cp2라 executor 증거에서 제외했다. 기존 실행 계정600초 token의 직접 API TLS/실제 subject·허용8/거절14·GET UID5는 최종 모두 통과·RBAC 변경0이다.
+TokenRequest2회 중 첫 wrapper 의존성 누락 실패·자기 tmpfs 정리/최종v2 통과를 구분 보존했다. 토큰 bytes 출력/디스크기록/커밋0·실행 시 현재 자격/자기 권한 재검사는 계속 필요하다.
+관련9전체파일 **258수집/258실행/258통과**, 별도 offline 설치 환경도258통과·합산0·같은4,627 SHA·실패/오류/skip/잔여TMP PG0이다.
+이번 전체 수집/전수/Go0·직전 전체33,295 collect-only와2,731/별도2,731·Go334/137은 이력이다. 설치 CLI11회=10성공/사용자 예상거절1·같은 Draft/Ready5/정책2/profile2/quota/Credit 유지다.
+파일 준비 비용을 기존operator128MiB에서 한 번 차감·5%floor/512MiB 유지·현재 양 노드 계획 들어감/예약0이다. audit187/직전111·188·SQL66/lock/원본11/동결45·보존35DB 유지다.
+
+**다음 필수 P1-O3/R2:** 새6bf의 실제 환경/source/운영 session·layout/key/CNI/native-root pin으로 완전 operating-v4 template를 연결하고 실제 LWS member와 같은 원래 installer/Go child/FD를 유지해 native active/전체 startup·실패 원복을 검증한다.
+현재 executor TLS 권한·source/policy/NRI/공간·30초/60초는 effect-time 재검사한다. 완료 설치/캐시/파일 준비·닫은 probe·가짜 Group·Unknown SQL 해제를 반복/채택하지 않는다.
+이후 같은 실제GPU/LWS/TLS/raw/headACK/current·유실/재전송/재시작·기존 원자정산·지원 다중노드 → 동일P2/P3/RC·최종 고정 전수다.
+완전 template·원래 native lifetime FD·daemon/GPU/LWS/정산은 아직 미수용·physical_backing_verified=false·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 새931 양 노드 설치·실제 캐시 연결 수용·AMD 실행 공간 확보
 
 [실제 설치·복구·수용 경계·다음](operating-viewless-install-actual.md) · [검증](../evidence/operating-viewless-install-actual-2026-10-31.json).
 deab525c의 검증 공급물931/6bf를 workstation1/Spark에 설치·각45입력/931payload/CLI27·원래 manifest/pin을 확인했다. 재빌드·제품/TEST 수정0이다.

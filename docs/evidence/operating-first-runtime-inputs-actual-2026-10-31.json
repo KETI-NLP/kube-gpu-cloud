@@ -1,0 +1,92 @@
+{
+  "base_commit": "acf2a672",
+  "development": "v0.829-followup",
+  "schema": 66,
+  "product_payload_files": 931,
+  "product_payload_sha256": "6bf3564ec55daf7713cfc13298860d2de80d4666a5d72e66bfd59978400f3a53",
+  "product_public_script_TEST_changes": 0,
+  "actual": {
+    "nodes": 2,
+    "official_layout_directories_each": 29,
+    "exclusive_empty_native_root_each": 1,
+    "native_journal_seeds_each": 2,
+    "CNI_config_and_binary_files_each": 6,
+    "independently_rechecked_original_artifacts_each": 45,
+    "independently_rechecked_supplied_files_each": 8,
+    "source_history_files_preserved": {"workstation1": 83, "spark-6bd6": 84},
+    "source_credentials_or_epoch_changes": 0,
+    "official_CLI_calls": 11,
+    "CLI_exit0": 10,
+    "expected_user_Forbidden": 1,
+    "own_product_JWT_files_cleaned": 2,
+    "known_own_temporary_UIDs_cleaned": 4,
+    "manifest_SHA_unchanged": true,
+    "first_layout_keys_CNI_prepared": true,
+    "first_daemon_attempt_not_consumed": true,
+    "full_template_prepared": false,
+    "original_native_lifetime_FDs_obtained": false,
+    "full_native_active_startup_GPU_LWS_or_settlement_accepted": false
+  },
+  "access": {
+    "management_proxy_impersonation_requested_executor_identity_honored": false,
+    "management_proxy_actual_subject": "user-25cp2",
+    "management_proxy_reviews_excluded_from_executor_evidence": true,
+    "direct_TLS_real_executor_selfsubject_verified": true,
+    "positive_GET_checks_passed": 8,
+    "negative_checks_passed": 14,
+    "GET_UID_checks_passed": 5,
+    "RBAC_changes": 0,
+    "TokenRequests": 2,
+    "token_expiration_seconds_requested": 600,
+    "token_values_recorded_or_committed": false,
+    "own_gateway_tmpfs_credential_files_removed": true,
+    "file_cleanup_claimed_as_token_revocation": false,
+    "native_effect_time_self_reviews_still_required": true
+  },
+  "space": {
+    "workstation1": {"available_bytes": 29669576704, "remaining_required_bytes": 29590753690},
+    "spark-6bd6": {"available_bytes": 3624287797248, "remaining_required_bytes": 221961461965},
+    "prepared_files_charged_once_to_prior_operator_allowance": true,
+    "kubelet_floor_5percent_and_512MiB_headroom_retained": true,
+    "capacity_reserved": false
+  },
+  "tests": {
+    "whole_related_files": 9,
+    "related": {"collected": 258, "executed": 258, "passed": 258, "failures": 0, "errors": 0, "skipped": 0},
+    "separate_offline_install": {"collected": 258, "executed": 258, "passed": 258, "failures": 0, "errors": 0, "skipped": 0},
+    "same_source_SHA_files": 4627,
+    "source_and_install_counts_summed": false,
+    "new_test_cases_this_increment": 0,
+    "full_project_collected_this_increment": 0,
+    "full_project_executed_this_increment": 0,
+    "Go_regression_executed_this_increment": 0,
+    "previous_full33295_collect_only_not_rerun": true,
+    "remaining_TMP_PostgreSQL_pidfiles": 0,
+    "local_and_synthetic_positives_claimed_as_actual_GPU_authority": false
+  },
+  "failures_retained": {
+    "local_verifier_Path_import_and_release_receipt_session_assumption": 2,
+    "local_verifier_failures_before_remote_intent_or_call": true,
+    "initial_direct_review_wrapper_missing_canonical_dependency": 1,
+    "initial_direct_review_own_tmpfs_cleanup_in_finally": true,
+    "successful_host_preparation_replayed": false,
+    "original_explicit_operating_session_reused_not_minted": true
+  },
+  "audit": {
+    "private_directory": ".local/regression-evidence/operating-first-runtime-inputs-20261031",
+    "references": 187,
+    "sha256": "b4660ef451236d71d79d0863534e4c459f981dd71b5c63c6048cb5716775f499",
+    "prior111_and188_all_reference_SHA_preserved": true
+  },
+  "preservation": {
+    "SQL001_through066": true,
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+    "original11_and_frozen45_SHA": true,
+    "preserved35DB_access": false,
+    "central_DB_Unknown_Credit_node_service_or_GPU_changes": 0,
+    "new_accounting_path": false
+  },
+  "next_ticket": "P1-O3/R2: complete actual operating-v4 template and preserve original installer/Go child/FD for real member/native active/startup; GPU/LWS/TLS/raw/headACK/current/loss/replay/restart/atomic settlement/multinode, then P2/P3/RC",
+  "physical_backing_verified": false,
+  "first_release_complete": false
+}

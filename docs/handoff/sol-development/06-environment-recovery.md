@@ -1,6 +1,20 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 양 노드6bf 보존·자기 ac45 후보만 retirement·실행 공간 확보
+## v0.829 후속 현재 — 새6bf FIRST 준비 보존·실제 executor의 직접 API 확인
+
+[현재 준비·권한·복구·다음](../../design/operating-first-runtime-inputs-actual.md) · [검증](../../evidence/operating-first-runtime-inputs-actual-2026-10-31.json).
+양 노드 기존6bf prefix/manifest는 유지·공식 layout29/native-runc root/독립 journal seed2/CNI6파일 최초 준비 완료다. 별도 RO helper의45artifact/새8파일·source83/84 해시 검증·기존source키/epoch 유지다.
+첫 Go daemon 시도는 여전히 미소비·실제 native lifetime FD 없음·완전 operating-v4 template 미완료다. layout/키/CNI는 재발행/삭제하지 말고 원래 pin/intent를 재검사·부분 결과도 보존한다.
+다음 실제 installer frame은 같은 원래 creator/Go child/FD를 유지해야 한다. 닫은 진단 probe·이전18c FD/키를 새 실행 권위로 채택하지 않는다.
+임시 Pod2/deny-all 정책2는 원래4UID 정리·부재 확인·SYS_CHROOT1cap/hostPID=false/hostrootRO/새prefix만RW·기존quota 유지였다. CNI실행/서비스/노드/driver/GPU/DB/Unknown/RBAC 변경0이다.
+관리 proxy의 --as 리뷰는 실제관리 subject였으므로 실행 계정 증거에서 제외했다. 기존 agent-execution600초 token으로 직접 Kubernetes service TLS/실제 SSR·허용8/거절14/UID5가 최종 통과·추가 권한 필요 없음이다.
+TokenRequest2회·첫 wrapper 실패/자기 tmpfs 정리/최종v2 통과·만료시각을 private 영수증에 보존했다. bytes는 메모리/stdin·자기 gateway tmpfs에만 전달·파일 정리를 토큰 철회라고 하지 않는다. 실제 frame은 자기 자격/현재 권한을 재검사한다.
+파일 준비는 기존operator128MiB에서 한 번 차감·5%floor/512MiB 유지·AMD available29,669,576,704B/남은계획29,590,753,690B·Spark3,624,287,797,248B/221,961,461,965B·예약0이다.
+원래 source/운영 session·930 cache/원본 이미지·bd4/18c/기존설치·central/gateway/worker/DB 보존·관련/별도설치 각각258통과·이번 전체/Go0다.
+audit187 SHAb4660ef451236d71d79d0863534e4c459f981dd71b5c63c6048cb5716775f499·직전111·188/SQL66/lock/원본11/동결45 재검증·보존35DB 미접촉이다.
+다음은 완전 template·실제 LWS/원래 FD/native active/전체 startup·실패 원복 → 같은 실제GPU/raw/기존정산·다중노드 → 동일P2/P3/RC·최종 전수다. 30초/60초·Unknown 보존·첫 배포판 미완료 유지다.
+
+## v0.829 후속 이력 — 양 노드6bf 보존·자기 ac45 후보만 retirement·실행 공간 확보
 
 [현재 설치·복구 계약·실제 경계](../../design/operating-viewless-install-actual.md) · [검증](../../evidence/operating-viewless-install-actual-2026-10-31.json).
 양 노드 `/var/lib/gpu-platform/runtime-pilot-6bf3564ec55daf7713cfc13298860d2d`의45입력/931payload/CLI27을 설치·재검증했다. 설치 Python/shim의2이미지 full cache 검사는 통과·설정/원래 committed inode/archive pin·두 cache DB/root metadata 보존이다.

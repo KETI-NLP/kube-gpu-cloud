@@ -1,6 +1,15 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 실제 양 노드 설치·캐시 연결과 실행 공간 수용
+## v0.829 후속 현재 — 양 노드 FIRST 파일과 실제 executor 검증 수용
+
+최신 [status](../../design/status.md), [남은 티켓](04-remaining-work.md), [실제 준비·권한·복구·다음](../../design/operating-first-runtime-inputs-actual.md), [검증](../../evidence/operating-first-runtime-inputs-actual-2026-10-31.json)을 우선한다.
+같은6bf에 양 노드 공식 layout29/native root1/독립 seed2/CNI6 준비·각45artifact/새8파일/source83·84 보존 검증·자기4UID 정리다. 첫 layout/키는 완료·첫 daemon 미시도다.
+실제 executor 직접 API TLS·SelfSubjectReview·허용8/거절14/UID5 통과·RBAC 변경0이다. 관리 proxy impersonation의 관리subject 결과는 executor 증거에서 제외했다.
+관련9전체파일/별도 offline 설치 각각258수집·실행·통과·합산0·같은4,627 SHA·이번 전체/Go0·audit187/직전111·188다. 제품/TEST·source/중앙DB/노드/GPU 변경0·보존 경계 유지다.
+다음은 완전 operating-v4 template의 실제LWS member와 같은 원래 installer/Go child/FD를 유지한 native active/전체 startup·실패 원복 → 실제GPU/LWS/raw/기존정산·다중노드 → 동일P2/P3/RC다.
+완료 공급/캐시/FIRST 준비·닫은 probe를 반복/채택하지 않는다. 실제 권한/source/공간 effect-time 재검사·30초/60초 유지·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 양 노드 설치·캐시 연결과 실행 공간 수용
 
 최신 [status](../../design/status.md), [남은 티켓](04-remaining-work.md), [실제 설치·복구·다음](../../design/operating-viewless-install-actual.md), [검증](../../evidence/operating-viewless-install-actual-2026-10-31.json)을 우선한다.
 같은931/6bf를 양 노드 설치·각45입력/931payload/CLI27·설치 Python/shim의 원래2이미지 full cache 검사와 DB/committed inode 보존을 수용했다. 실제 GPU/LWS/정산은 아직 아니다.

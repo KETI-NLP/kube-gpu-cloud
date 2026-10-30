@@ -1,6 +1,19 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 설치본 양 노드 cache 연결 완료·실제 원래 runtime 경로가 다음
+## v0.829 후속 현재 — FIRST 파일·실제 제한 계정 검증 완료, 완전 실제 frame 연결이 다음
+
+[실제 준비·권한·복구·다음](../../design/operating-first-runtime-inputs-actual.md) · [검증](../../evidence/operating-first-runtime-inputs-actual-2026-10-31.json).
+같은6bf 양 노드 공식 layout29/native root1/독립 seed2/CNI6파일 준비·각45artifact/새8파일·source83/84파일 보존 수용·자기4UID 정리다.
+관리 proxy impersonation은 실제관리 subject라 실행 계정 증거에서 제외·원래 executor 단기 token의 직접 TLS SelfSubjectReview/허용8/거절14/GET UID5는 통과·RBAC 변경0이다.
+관련9전체파일/별도 설치 각각258수집·실행·통과·같은4,627 SHA·실패/오류/skip0다. 이번 전체/Go0·직전33,295수집만은 이력·audit187/직전111·188·보존 경계 유지다.
+같은 Draft/Ready5/정책2/profile2/quota/Credit·원래source/중앙DB 유지·첫 layout/키 완료·첫 Go daemon 미시도다. 파일/current metadata를 live FD나 GPU 권위로 올리지 않는다.
+
+**다음 개발·시험 P1-O3/R2:** 새6bf 실제 환경/source/운영 session·layout/key/CNI/native-root pin의 완전 operating-v4 template → 실제LWS member와 같은 원래 installer/Go child/FD를 유지한 native active/전체 startup·실패 원복이다.
+현재 executor TLS 자격/자기 권한·정책/NRI/source/공간·30초/60초를 유지한다. 완료 설치/캐시/FIRST 파일 준비·닫은 probe 채택·가짜 Group·Unknown 강제해제0이다.
+이후 같은 실제GPU/LWS/TLS/raw/headACK/current·유실/재전송/재시작·기존 usage/release/원장/Credit 원자정산·지원 다중노드 → 동일P2 설치/공식 사용자 여정 → P3/RC·최종 고정 전수다.
+완전 template·원래 lifetime FD/native/GPU/정산과 첫 배포판은 미완료·physical_backing_verified=false다.
+
+## v0.829 후속 이력 — 설치본 양 노드 cache 연결 완료·실제 원래 runtime 경로가 다음
 
 [실제 설치·공간·복구·미완료](../../design/operating-viewless-install-actual.md) · [검증](../../evidence/operating-viewless-install-actual-2026-10-31.json).
 검증931/6bf를 양 노드에 설치·각45입력/931payload/CLI27·설치 Python/shim inventory와 원래2이미지 전체 재검사를 수용했다. cache DB/root metadata/committed inode·설정은 유지다.

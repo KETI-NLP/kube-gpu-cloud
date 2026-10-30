@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 검증 공급물 실제 설치·캐시 연결·필요 최소 공간 정리 완료
+## v0.829 후속 현재 — 새 FIRST 준비 수용·실제 계정 검증, 불필요한 권한 확대 없음
+
+[실제 준비·실패·권한·다음](operating-first-runtime-inputs-actual.md) · [검증](../evidence/operating-first-runtime-inputs-actual-2026-10-31.json).
+검증931/6bf와 기존 공식 FIRST 작성기를 재사용·새 설치본 양 노드 layout29/native root/seed2/CNI6 준비·45artifact/새8파일/source83·84파일 독립검증·원래4UID 정리다.
+관리 proxy의 다른계정 요청은 실제 subject가 관리 계정이었다. 전 항목 허용 응답을 이유로 더 높은 kubeconfig나 RBAC 변경을 요구하지 않았다.
+기존 executor 단기 token으로 원래 직접 API TLS/실제 subject·허용8/거절14·UID5 통과·RBAC 변경0·자기 tmpfs 정리다. 첫 wrapper 실패/최종 통과와 실행 시 자격 재검사 경계를 보존했다.
+관련/별도 설치 각각258통과·전체/Go 이번0·audit187/직전111·188·제품/TEST 변경0·SQL66/lock/원본11/동결45·보존35DB 유지다.
+다음은 완전 실제 operating-v4 template/actual LWS member와 같은 원래 installer/Go child/FD·native active/전체 startup·실패 원복이다. 완료 파일 준비나 진단용 daemon 기동·종료를 반복하지 않는다.
+같은 현재권한/CAS/Owned·5%floor/512MiB/30초/60초·Unknown/기존 중앙회계 유지 → 실제GPU/LWS/raw/headACK/정산·다중노드 → 동일P2/P3/RC·최종 전수다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 검증 공급물 실제 설치·캐시 연결·필요 최소 공간 정리 완료
 
 [현재 실제 수용·복구·다음](operating-viewless-install-actual.md) · [검증](../evidence/operating-viewless-install-actual-2026-10-31.json).
 같은931/6bf 공급물을 재사용해 양 노드 설치45/931/CLI27·설치 Python/shim의 원래2이미지 full cache 검사를 수용했다. 제품/TEST 수정·재빌드·이번pytest0이다.

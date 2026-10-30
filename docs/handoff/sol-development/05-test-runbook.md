@@ -1,6 +1,19 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-31 현재 — 설치본 원래 캐시 실제 수용·파일 정리/보존 최종 검증
+## 2026-10-31 현재 — 실제 FIRST 파일·원래 source·직접 executor 검증
+
+[실제 시험·실패·복구·다음](../../design/operating-first-runtime-inputs-actual.md) · [검증](../../evidence/operating-first-runtime-inputs-actual-2026-10-31.json).
+관련9전체파일 **258수집/258실행/258통과**, 별도 새931/6bf offline 설치도258/258/258·합산0·같은4,627 SHA·실패/오류/skip/잔여TMP PG0이다.
+layout/root/keys/CNI 변조·경쟁·partial·ACK유실/재시작 거절과 원래 bootstrap/driver/serving/TLS 순서 포함·정상 커널의 자기 자식/새/tmp만 사용·보존35DB 미접촉이다.
+이번 전체 수집/전수/Go0·직전33,295 collect-only/2,731·별도2,731/Go334·137은 이력이다. 제품/script/TEST 변경0이다.
+실제 두 노드 새prefix layout29/root1/seed2/CNI6 작성 후 RO helper에서 각45artifact/새8파일과 source83·84파일을 독립 검증·자기4UID 조건 정리했다. CNI/daemon/GPU 실행0이다.
+관리 proxy impersonation22전부허용은 SSR 실제subject가 관리 계정이라 제외·진짜 executor600초 token의 직접 API TLS/SSR·허용8/거절14/UID5는 최종 통과·RBAC 변경0이다.
+TokenRequest2회/첫 wrapper canonical 의존성 실패·tmpfs 정리·최종v2 통과를 구분한다. verifier Path/session 가정 실패2회는 원격 호출 전·성공 준비 재발행0·원래 운영 session 재사용이다.
+설치 CLI11회=10성공/일반사용자 예상 Forbidden1·자기JWT2파일 정리·같은 Draft/scope/policy/profile/quota/Credit 유지·audit187/직전111·188·SQL66/lock/원본11/동결45 유지다.
+다음 시험은 완전 operating-v4 template/현재 실제 자격/source/policy/NRI/pin·실제LWS member와 원래 installer/Go child/FD·native active/전체 startup·실패 원복/30초·60초다.
+그 뒤 실제GPU/LWS/raw/headACK/current·유실/재전송/재시작·기존 원자정산·다중노드 → 동일P2/P3/RC·최종 전수다. 완전 template/native lifetime/GPU/첫 배포판 미수용이다.
+
+## 2026-10-31 이력 — 설치본 원래 캐시 실제 수용·파일 정리/보존 최종 검증
 
 [실제 시험·복구·미완료](../../design/operating-viewless-install-actual.md) · [검증](../../evidence/operating-viewless-install-actual-2026-10-31.json).
 양 노드 새931/6bf·각45입력/931payload/CLI27·설치된 Python/manifest shim inventory/v2와 원래2이미지 OCI/rootfs 전체 재검사를 수용했다.
