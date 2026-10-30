@@ -8,6 +8,7 @@ from uuid import uuid4
 from gpu_platform_evidence import digest
 from gpu_platform_evidence import runtime_member_preparation as member_preparation
 from gpu_platform_evidence import runtime_member_resolution as resolution
+from gpu_platform_evidence import runtime_operating_review as operating_review
 from gpu_platform_evidence import runtime_permissions as contract
 from gpu_platform_evidence import runtime_program_preparation as preparation
 from gpu_platform_evidence import runtime_sandbox_preparation as sandbox_preparation
@@ -216,6 +217,34 @@ class RuntimePermissionRemote:
             current()
             self._timely(before, self.clock(), result)  # Include slow final native readback.
             return (query, result) if with_request else result
+        except Exception:
+            raise RuntimePermissionError() from None
+
+    def retain_operating(self, ref, journal, mode, *, phase, current):
+        """Pin/retain original bytes via existing fixed origin and current operator.
+
+        A retention response is never a grant, return verdict or settlement.
+        Same original custody is checked around bounded I/O, including retries.
+        """
+        try:
+            query = dict(
+                profile=operating_review.PROFILE,
+                nonce=str(uuid4()),
+                reference=ref,
+                journal=journal,
+                mode=mode,
+                phase=phase,
+            )
+            operating_review.request(query)
+            current()
+            before = self.clock()
+            result = self.transport.request(operating_review.PATH, query)
+            after = self.clock()
+            operating_review.response(result, query)
+            self._timely(before, after, result)
+            current()
+            self._timely(before, self.clock(), result)
+            return result
         except Exception:
             raise RuntimePermissionError() from None
 

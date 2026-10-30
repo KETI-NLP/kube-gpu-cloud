@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 운영 생산자·v4 host·키 없는 원문 복구 완료 / 중앙 심사 미완료
+## v0.829 후속 현재 — 중앙 사전 pin·원문 대조 완료 / schema066·운영 정산 미완료
+
+[현재 계약·결과](../../design/operating-central-history.md) · [증거](../../evidence/operating-central-history-2026-10-30.json). 원래 GPU grant 전 중앙에 signer/policy prefix를 고정하고, 같은 원래 S1의 Close/영수증 본문을 현재 source/head/raw와 대조해 불변 보관한다. 원문 유실/재요청·경쟁·서명 fork·철회/gap·head 갱신을 다루며 회계/hold/claim은 그대로다. SQL066만 추가·기존65와 보존 자료를 보존했다.
+
+**완료:** 관련28전체파일940수집/937실행·통과/도구 조건3skip·신규23, 두 고정 source 묶음의 제품926 SHA 동일·새PG 종료. 전체32,412은 수집만이다. 공식 offline7wheel/31의존성·CLI27/import53와 새TMP TLS/5역할/migrate→bootstrap→check를 검증했다. 실제 GPU/pilot/35DB 변경0이다.
+
+**다음 필수 P1-O3/R2:** 중앙에 보관한 pin·원래 영수증·현재 source/head/NRI의 운영 심사 body/후보/receipt를 기존 원자 정산에 연결하고 정산 뒤 기존 claim CAS 운영 분기를 구현한다. legacy 물리 flag를 꾸미거나 옛 Unknown을 해제하지 않는다. 이어 같은 실제 GPU/LWS 비영 정산·지원 다중노드→동일P2/P3/RC·최종 고정 전수다. 완료한 생산자·사전 pin·내부 backing 연구를 반복하지 않으며 첫 배포판은 미완료다.
+
+## v0.829 후속 이력 — 운영 생산자·v4 host·키 없는 원문 복구 완료 / 중앙 심사 미완료
 
 [계약·결과](../../design/operating-return-producer.md) · [증거](../../evidence/operating-return-producer-2026-10-30.json). 원래 host가 grant 전에 운영 source를 선택하고 긍정적인 원래 pidfd/member 종료·grant 세대 대조로 Close/영수증을 생산한다. 기존 journal/outbox/API·인증된 내부 제어·keyless 원문 복구를 재사용했다. device-deny/group 은퇴와 정산 뒤 예약 해제를 구분하며 물리 경로의 전체 census·Unknown/Credit은 유지다.
 

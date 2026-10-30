@@ -19,6 +19,35 @@ class GPUOperationalFactError(ValueError):
 
 
 class OriginalGPUOperationalReleaseFactIssuer(_OriginalGPUReleaseFactIssuer):
+    def retain_review(self):
+        """Retain original signed bodies after ordinary allocation/release ACK.
+
+        Does not observe a new fact, replay a native effect, settle, or CAS claims.
+        Missing pin/head/raw/current is an error, not automatic repair/adoption.
+        """
+        from gpu_platform_agent.runtime_permission_reader import CentralRuntimePermissions
+
+        try:
+            with self.creation_lease.owner.metadata, self.authority.lease(self.target, "state"):
+                central = self.authority.current_reader
+                check(type(central) is CentralRuntimePermissions)
+
+                def current():
+                    check(self.authority.current_reader is central)
+                    self._native()
+                    central.check_gpu_binding()
+
+                current()
+                return central.remote.retain_operating(
+                    central.ref,
+                    self.authority.journal.bundle(),
+                    "return",
+                    phase="Owned",
+                    current=current,
+                )
+        except Exception:
+            raise GPUOperationalFactError() from None
+
     def _binding(self):
         super()._binding()
         policy = self.authority.journal.state().get("gpu_operating_policy")

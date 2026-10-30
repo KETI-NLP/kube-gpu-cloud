@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — 운영 반환 생산자·v4 host·원문 복구 / 관련836 통과
+# v0.829 후속 현재 — 중앙 사전 pin·운영 원문 대조 / schema066
+
+[구현·한계·다음](operating-central-history.md) · [검증](../evidence/operating-central-history-2026-10-30.json). 원래 host가 GPU grant 전에 서명 prefix/source를 중앙에 고정하고, 같은 prefix를 연장하는 운영 Close·영수증 본문을 현재 allocation/release 원문·head와 대조해 불변 보관한다. pin/보관 ACK는 정산·물리 반환 권한이 아니다. 기존 회계·물리 심사·claim CAS는 변경하지 않았다.
+
+관련28전체파일 **940수집 / 937실행·통과 / native TLS 도구 조건3skip**, 신규23·실패/오류0·새TMP PG 종료다. 구현650/647과 후속 배포290/290은 각각 고정 소스 묶음이며 제품926/`86066c34`는 동일하다. 전체 **32,412은 수집만·최신 단일 소스 전수 미완료**다. 새7wheel/31의존성 offline 설치·CLI27/import53·로컬 TLS/분리5DB역할/migrate→bootstrap→check를 검증했다. 실제 cluster/GPU/새 ARM 공급0·보존35DB 미기동이다.
+
+**다음 필수 P1-O3/R2:** 이번 pin/영수증/현재 source·head·NRI를 소비하는 명시적 운영 body/후보/정산 receipt→기존 독립 심사·원자 usage/원장/Credit 정산→정산 뒤 기존 claim CAS 운영 분기다. 이어 같은 실제 GPU/LWS 비영 정산·지원 다중노드→동일P2/P3/RC·고정 전수다. 과거 Unknown을 소급 해제하거나 보관 완료를 첫 배포판 완료로 해석하지 않는다.
+
+# v0.829 후속 이력 — 운영 반환 생산자·v4 host·원문 복구 / 관련836 통과
 
 [구현·수용 경계](operating-return-producer.md) · [검증](../evidence/operating-return-producer-2026-10-30.json). 원래 host의 v4 운영 모드가 기존 독립 source를 기동 전에 선택하고, 동일 pidfd/cgroup의 긍정적 종료와 원래 grant 세대를 대조해 운영 Close·세 영수증을 기존 journal/outbox/API에 연결한다. native 키 없는 설치 CLI 원문 복구와 원래 목적지 hash도 검증했다. 기존 물리 census는 유지·새 회계기/예약·Credit 해제는 없다.
 

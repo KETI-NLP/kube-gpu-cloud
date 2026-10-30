@@ -53,6 +53,7 @@ OPERATIONS = frozenset(
         "release-physical-recover",
         "release-operational",
         "release-operational-recover",
+        "release-operational-review",
         "create",
         "start",
         "terminate",

@@ -188,7 +188,7 @@ def test_omitted_default_ACL_is_rejected_even_when_existing_table_grants_still_p
                 "ALTER DEFAULT PRIVILEGES IN SCHEMA control REVOKE INSERT ON TABLES FROM {}"
             ).format(sql.Identifier(names["api"]))
         )
-    assert restore.verify_pilot_role(owner + " user=" + names["api"], names, "api") == 64
+    assert restore.verify_pilot_role(owner + " user=" + names["api"], names, "api") == 66
     values = inputs(tmp_path, pilot_role_database, private_pg_tools)
     owned = track_owned_fixtures(monkeypatch)
     with pytest.raises(ValueError, match="object privileges differ"):

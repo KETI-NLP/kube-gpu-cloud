@@ -1,4 +1,4 @@
-"""Fail-closed schema 053 or 062 to 065 restore-upgrade reconciliation."""
+"""Fail-closed schema 053 or 062 to 066 restore-upgrade reconciliation."""
 
 from pathlib import Path
 
@@ -20,7 +20,7 @@ from gpu_platform.entrypoints.restore_quarantine import _canonical, _file, _json
 
 SOURCE_SCHEMA_VERSION = 53
 SOURCE_SCHEMA_VERSIONS = frozenset({53, 62})
-TARGET_SCHEMA_VERSION = 65
+TARGET_SCHEMA_VERSION = 66
 UPGRADE_SNAPSHOT_CONTRACT = "gpu-platform-restore-database-upgrade-snapshot/v1"
 NEW_EMPTY_TABLES = frozenset(
     {
@@ -45,6 +45,8 @@ NEW_EMPTY_TABLES = frozenset(
         "control.release_authority_facts",
         "control.release_authority_conflicts",
         "control.serving_release_candidate_provenance",
+        "control.runtime_operating_pins",
+        "control.runtime_operating_returns",
     }
 )
 NEW_SEQUENCES = frozenset({"sequence:control.user_serving_scope_events_position_seq"})
@@ -63,7 +65,14 @@ def _source_version(version):
 
 def _added_objects(version):
     _source_version(version)
-    return (NEW_EMPTY_TABLES, NEW_SEQUENCES) if version == 53 else (frozenset(), frozenset())
+    return (
+        (NEW_EMPTY_TABLES, NEW_SEQUENCES)
+        if version == 53
+        else (
+            frozenset({"control.runtime_operating_pins", "control.runtime_operating_returns"}),
+            frozenset(),
+        )
+    )
 
 
 def _source_migrations(source_schema_version=SOURCE_SCHEMA_VERSION):

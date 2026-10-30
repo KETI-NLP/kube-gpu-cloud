@@ -1,6 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 운영 반환 생산자와 공식 host 모드 연결
+## v0.829 후속 현재 — 중앙 원문 연결·schema066 / 정산 경로는 다음 필수
+
+[구현·결과](operating-central-history.md) · [증거](../evidence/operating-central-history-2026-10-30.json).
+원래 grant 전에 중앙에 source/signer prefix를 고정하고, 운영 영수증 본문·현재 raw/head를 같은 원래 이력으로 대조한다.
+이를 물리 권한이나 새 회계기로 바꾸지 않았으며 기존 Unknown/hold/claim을 보존한다.
+관련28전체파일940수집/937실행·통과/3skip·신규23·같은 제품926의 두 source 묶음과 전체32,412 수집만을 구분한다.
+offline 설치·새TMP TLS/5DB역할 여정은 로컬 시험이며 실제 GPU/pilot 수용이 아니다.
+
+다음은 이번 보관 원문을 기존 독립 심사/원자 정산과 정산 후 claim CAS의 명시적 운영 분기에 연결하는 것이다.
+그 뒤 실제 GPU/LWS/지원 다중노드·동일P2/P3/RC·고정 전수다. 내부 backing 연구나 선택 기능·반복 승인을 새 종료 조건으로 늘리지 않는다.
+
+## v0.829 후속 이력 — 운영 반환 생산자와 공식 host 모드 연결
 
 [구현·검증](operating-return-producer.md) · [증거](../evidence/operating-return-producer-2026-10-30.json). 별도 v4 host 모드가 기동 전 원래 source 선택과 운영 Close/영수증 생산을 연결한다. global ALL/backing 연구를 운영 backend로 붙이지 않고, 원래 pidfd/member/grant의 긍정적 종료와 현재 권한·원문 이력을 유지한다. 기존 물리 경로는 보존했다.
 

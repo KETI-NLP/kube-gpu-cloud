@@ -1,4 +1,7 @@
-"""Read-only current operator/user/group policy; NOT a native execution grant."""
+"""Current policy reads and explicit immutable operating history retention.
+
+No native execution grant or settlement decision is issued by these endpoints.
+"""
 
 from copy import deepcopy
 from uuid import UUID
@@ -8,6 +11,7 @@ from gpu_platform_contracts.workload_bindings import WorkloadBinding
 from gpu_platform_evidence import digest
 from gpu_platform_evidence import runtime_member_preparation as member_preparation
 from gpu_platform_evidence import runtime_member_resolution as resolution
+from gpu_platform_evidence import runtime_operating_review as operating_review
 from gpu_platform_evidence import runtime_permissions as contract
 from gpu_platform_evidence import runtime_program_preparation as preparation
 from gpu_platform_evidence import runtime_sandbox_preparation as sandbox_preparation
@@ -39,9 +43,34 @@ class RuntimePermissionService:
     def settlement_receipt(self, credential, values):
         return self._inspect(credential, values, program_read=False, settlement_read=True)
 
+    def retain_operating(self, credential, values):
+        return self._inspect(credential, values, program_read=False, operating_read=True)
+
     def _inspect(
-        self, credential, values, *, program_read, member_read=False, settlement_read=False
+        self,
+        credential,
+        values,
+        *,
+        program_read,
+        member_read=False,
+        settlement_read=False,
+        operating_read=False,
     ):
+        operating_query = values if operating_read else None
+        if operating_read:
+            try:
+                operating_review.request(values)
+            except (ValueError, TypeError, KeyError):
+                raise Problem(
+                    "OperatingReviewInvalid", 422, "원래 운영 기록 계약과 다릅니다."
+                ) from None
+            values = {
+                "profile": contract.PROFILE,
+                "nonce": values["nonce"],
+                "reference": values["reference"],
+                "operation": "device-allow" if values["phase"] == "NewAdmission" else "state",
+                "phase": values["phase"],
+            }
         receipt_query = values if settlement_read else None
         if settlement_read:
             try:
@@ -255,6 +284,34 @@ class RuntimePermissionService:
                 reservation = u.policy.lock_reservation(group["attempt_id"])
                 check(reservation is not None and reservation["state"] != "Released")
                 check(w["credit_enforced"] and u.credit_execution.mode(actor.tenant_id)["enabled"])
+            if operating_read:
+                from gpu_platform.adapters.postgres.runtime_operating_review import retain
+
+                assert operating_query is not None
+                try:
+                    state = retain(u, actor, group, operating_query)
+                    result = {
+                        "profile": operating_review.PROFILE,
+                        "request_sha256": digest(operating_query),
+                        "target_sha256": ref["target_sha256"],
+                        "custody_sha256": ref["custody_sha256"],
+                        "observed_at": now.isoformat(),
+                        "mode": operating_query["mode"],
+                        "journal_sha256": digest(operating_query["journal"]),
+                        "head_hash": state["head"],
+                        "sequence": state["sequence"],
+                        "original_history_retained": True,
+                        "permission_current": True,
+                        "ownership_current": True,
+                        **contract.CEILING,
+                    }
+                    operating_review.response(result, operating_query)
+                except (ValueError, TypeError, KeyError, IndexError):
+                    raise Problem(
+                        "OperatingReviewInvalid", 409, "원래 운영 기록을 검증할 수 없습니다."
+                    ) from None
+                u.commit()
+                return result  # Immutable retention only; no settlement/reservation/claim change.
             if member_read:
                 # Original approved LWS UID/rank template exists before task
                 # Create. Requiring Ready/containerID here would be circular.

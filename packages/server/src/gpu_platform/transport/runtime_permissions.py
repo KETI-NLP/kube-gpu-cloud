@@ -46,8 +46,25 @@ class RuntimeSettlementReceiptInput(Input):
     settlement_id: str
 
 
+class RuntimeOperatingReviewInput(Input):
+    profile: Literal["gpu-platform-runtime-operating-review/v1"]
+    nonce: str
+    reference: dict
+    mode: Literal["pin", "return"]
+    phase: Literal["NewAdmission", "Owned"]
+    journal: dict
+
+
 def register_runtime_permissions(app, service, run, token):
     manager = RuntimePermissionService(service.uow)
+
+    @app.post("/internal/v1/runtime-operating-review:retain")
+    def retain_operating(
+        body: RuntimeOperatingReviewInput, authorization: str | None = Header(default=None)
+    ):
+        return run(
+            lambda: manager.retain_operating(token(authorization), body.model_dump(mode="json"))
+        )
 
     @app.post("/internal/v1/runtime-settlement:read")
     def settlement_receipt(

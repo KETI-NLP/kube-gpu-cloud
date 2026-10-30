@@ -8,6 +8,11 @@
 이후 [운영 생산자·v4 host·원문 복구](operating-return-producer.md)와
 [관련836 시험](../evidence/operating-return-producer-2026-10-30.json)을 완료했다. 중앙 운영 심사·정산과 실제 수용은 아직 미완료다.
 
+최신 후속은 [중앙 사전 pin·원문 대조](operating-central-history.md)와
+[관련937통과·3skip](../evidence/operating-central-history-2026-10-30.json)이다.
+schema066의 불변 원문 보관·공식 offline/TLS DB 여정은 로컬 완료했지만, 운영 정산 승인과 정산 뒤 claim CAS·실제 pilot은 미완료다.
+보관 ACK는 승인한 운영 반환 계약의 심사 입력이며 그 자체로 reservation/Credit/slot을 해제하지 않는다.
+
 ## 사용자가 승인한 범위
 
 사용자는 드라이버 내부의 독립 물리 backing 반환 증명 연구를 첫 배포 운영 수용과 분리하고,

@@ -1,4 +1,4 @@
-"""Exact schema053 dump/restore and resumable migration to schema065."""
+"""Exact schema053 dump/restore and resumable migration to schema066."""
 
 # ruff: noqa: F811
 import hashlib
@@ -77,6 +77,18 @@ def copy_pre_054_data(source_dsn, target_dsn, dump, *, exclude_post_053=True):
             else []
         ),
     ]
+    if not exclude_post_053:
+        # Construct schema062 TEST data from current fixtures. New 066-only
+        # histories must be empty; do not silently discard retained originals.
+        with psycopg.connect(source_dsn) as source:
+            for table in ("runtime_operating_pins", "runtime_operating_returns"):
+                assert (
+                    source.execute(
+                        sql.SQL("SELECT count(*) FROM control.{}").format(sql.Identifier(table))
+                    ).fetchone()[0]
+                    == 0
+                )
+                excluded.append("control." + table)
     command = [
         str(pg_bin() / "pg_dump"),
         "--format=custom",
@@ -188,7 +200,7 @@ def test_actual_historical_restore_resume_concurrency_and_idempotency(
     snapshot = tmp_path / "historical.json"
     before = historical_database_snapshot(source_credential, snapshot)
     assert before["contract"] == UPGRADE_SNAPSHOT_CONTRACT
-    assert before["source_schema_version"] == 53 and before["target_schema_version"] == 65
+    assert before["source_schema_version"] == 53 and before["target_schema_version"] == 66
     assert before["ledger_recomputed"] and before["credit_recomputed"]
     assert before["balance_recomputed"] and before["risk_blocker_count"] >= 6
     assert not before["normal_process_start_allowed"]
@@ -229,8 +241,8 @@ def test_actual_historical_restore_resume_concurrency_and_idempotency(
             restored_credential, snapshot, before["snapshot_sha256"]
         )
         assert verified["historical_state_preserved"]
-        assert verified["migrations_appended"] == 12
-        assert verified["new_empty_table_count"] == 21
+        assert verified["migrations_appended"] == 13
+        assert verified["new_empty_table_count"] == 23
         assert verified["ledger_recomputed"] and verified["credit_recomputed"]
         assert verified["balance_recomputed"] and verified["risk_blocker_count"] >= 6
         assert verified["restore_quarantined"]

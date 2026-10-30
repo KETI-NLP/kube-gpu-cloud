@@ -51,8 +51,42 @@ class PermissionFixture:
 
     def __init__(self, clock):
         self.clock, self.calls, self.hook = clock, [], lambda *_: None
+        self.operating_calls, self.operating_pins = [], {}
+        self.operating_hook = lambda *_: None
 
     def open(self, request, timeout):
+        if request.full_url == "http://127.0.0.1/internal/v1/runtime-operating-review:retain":
+            # Explicit TEST-only central pin transport, not native authority or
+            # a settlement positive. Actual PG/API/current-head tests are separate.
+            from gpu_platform_evidence import runtime_operating_review as operating
+
+            value = json.loads(request.data)
+            self.operating_hook(value)
+            state = operating.replay(value)
+            assert value["mode"] == "pin"  # Never fabricate return-review success.
+            identity = value["reference"]["target_sha256"]
+            body = {k: value[k] for k in ("reference", "journal")}
+            old = self.operating_pins.get(identity)
+            assert old == body or (old is None and value["phase"] == "NewAdmission")
+            self.operating_pins[identity] = body
+            self.operating_calls.append(value)
+            result = dict(
+                profile=operating.PROFILE,
+                request_sha256=digest(value),
+                target_sha256=identity,
+                custody_sha256=value["reference"]["custody_sha256"],
+                observed_at=self.clock().isoformat(),
+                mode="pin",
+                journal_sha256=digest(value["journal"]),
+                head_hash=state["head"],
+                sequence=state["sequence"],
+                original_history_retained=True,
+                permission_current=True,
+                ownership_current=True,
+                **runtime_permissions.CEILING,
+            )
+            operating.response(result, value)
+            return io.BytesIO(canonical(result))
         assert request.full_url == "http://127.0.0.1/internal/v1/runtime-permissions:check"
         query = json.loads(request.data)
         runtime_permissions.request(query)

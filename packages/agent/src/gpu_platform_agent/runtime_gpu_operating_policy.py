@@ -91,6 +91,42 @@ def select(issuer, source, *, session_id):
         check(digest(source._value) == value["release_source_policy_sha256"])
         if retained is None:
             journal.append(contract.KIND, contract.record_id(journal.binding, value), value)
+        # Real installed hosts use the existing authenticated central reader.
+        # Pin exactly the prefix ending at selection before any grant. If I/O
+        # fails the local policy remains immutable, but no in-memory binding is
+        # installed: allocate/current cannot silently continue after failed pin.
+        from gpu_platform_agent.runtime_permission_reader import CentralRuntimePermissions
+
+        central = issuer.authority.current_reader
+        if type(central) is CentralRuntimePermissions:
+            bundle = journal.bundle()
+            end = next(
+                i + 1 for i, r in enumerate(bundle["records"]) if r["body"]["kind"] == contract.KIND
+            )
+            bundle["records"] = bundle["records"][:end]
+
+            def checked():
+                check(issuer.authority.current_reader is central)
+                issuer._binding()
+                # This is immutable metadata pin/rebind, not native admission.
+                # Reuse selection's original custody/current-policy checks.
+                # A lost native preparation stays lost and allocate() still
+                # rejects it; metadata recovery must not revive or require it.
+                source.current()
+                validate_current(
+                    lease.current(),
+                    issuer.target,
+                    launch=False,
+                    now=aware(issuer.node.handler.clock()),
+                )
+
+            central.remote.retain_operating(
+                central.ref,
+                bundle,
+                "pin",
+                phase="Owned" if state.get("gpu_allocation_attempt") else "NewAdmission",
+                current=checked,
+            )
         binding = issuer.operating_policy or _Binding(source, source.box, source.remote, raw)
         issuer.operating_policy = issuer._operating_policy_pin = binding
         current(issuer)

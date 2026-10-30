@@ -1,6 +1,6 @@
 """CAS-roll the four pilot product deployments to one offline-imported image.
 
-Only the release manifest and schema061..064→065 (or unchanged065) config fields in the existing Secret
+Only the release manifest and schema061..065→current config fields in the existing Secret
 are changed. Database, OIDC, API TLS, cursor, catalog and scope material is preserved
 byte-for-byte. Every Deployment keeps its UID and is replaced with its current
 resourceVersion. A rerun reconciles an already-applied Secret or Deployment after
@@ -25,7 +25,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from uuid import UUID
 
-from gpu_platform.entrypoints.deployment_config import RELEASE_PACKAGES
+from gpu_platform.entrypoints.deployment_config import RELEASE_PACKAGES, SCHEMA_VERSION
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -132,7 +132,7 @@ def prepare_secret(
     release = config.get("release")
     check(
         config.get("contract") == "gpu-platform-pilot-deployment/v1"
-        and config.get("schema_version") in {61, 62, 63, 64, 65}
+        and config.get("schema_version") in {61, 62, 63, 64, 65, SCHEMA_VERSION}
         and isinstance(release, dict)
         and release.get("manifest_file") == "/runtime/release.json"
         and release.get("manifest_sha256") == hashlib.sha256(current_manifest_raw).hexdigest()
@@ -145,15 +145,15 @@ def prepare_secret(
         "desired"
         if current_sha256 == candidate_sha256
         and current_manifest == candidate
-        and config["schema_version"] == 65
+        and config["schema_version"] == SCHEMA_VERSION
         else "original"
         if current_sha256 == expected_current_release_sha256
-        and config["schema_version"] in {61, 62, 63, 64, 65}
+        and config["schema_version"] in {61, 62, 63, 64, 65, SCHEMA_VERSION}
         else None
     )
     check(state is not None, "PilotSecretReleaseDrift")
     merged_config = copy.deepcopy(config)
-    merged_config["schema_version"] = 65
+    merged_config["schema_version"] = SCHEMA_VERSION
     merged_config["release"].update(
         {
             "manifest_sha256": candidate_sha256,
@@ -179,7 +179,7 @@ def prepare_secret(
     }
     return request, {
         "state": state,
-        "schema_upgrade_required": config["schema_version"] != 65,
+        "schema_upgrade_required": config["schema_version"] != SCHEMA_VERSION,
         "database_migration_performed": False,
         "secret_uid": secret_uid,
         "resource_version": metadata["resourceVersion"],
@@ -424,6 +424,7 @@ def _database_role_projection(spec: dict, name: str) -> dict:
             and re.fullmatch(
                 r"gpu-platform-api-access-(?:inputs|[a-f0-9]{24})", secret["secretName"]
             )
+            is not None
             and type(secret["defaultMode"]) is int
             and secret["defaultMode"] == 0o440
             and secret["items"]

@@ -1,6 +1,24 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-30 현재 — 운영 생산자·v4·원문 복구 / schema065 유지
+## 2026-10-30 현재 — 중앙 운영 원문 pin/대조·schema066
+
+[계약·수용 경계](../../design/operating-central-history.md) · [검증](../../evidence/operating-central-history-2026-10-30.json).
+새 `tests/test_runtime_operating_review.py` 22개와 배포 선행 schema065 보존1개를 추가했다.
+구현24전체파일650수집/647실행·통과/3skip과 후속 배포4전체파일290/290을 분리한다.
+각 묶음 전후4523 SHA 동일·공통 제품926 SHA `86066c34`·고유 합계940/937/3skip이다.
+전체32,412은 수집만이며 최신 단일 소스 전수 성공이 아니다. 예비·중단·다른 소스의 통과는 가산하지 않는다.
+
+실제 명령/PID/start tick·JUnit·전후 source manifest·진단 이력은 비공개
+`.local/regression-evidence/operating-central-history-20261030/audit.json`의176참조를 대조한다.
+schema pytest는 exit0이나 native TLS PG 도구 조건3skip 때문에 wrapper는 exit1이다.
+별도7wheel/31의존성 공식 fresh offline TLS/5DB역할 여정은 exit0·새PG pidfile0이며 3skip을 대체하지 않는다.
+GPU/root 양성은 TEST·실제 cluster/GPU0·보존35DB 미기동이다. 재실행도 기존 이 문서의 새 private TMP/PG 절차만 사용한다.
+Ruff27파일/mypy7모듈/diff·SQL001..065/lock/원본11/동결45 보존을 확인했다.
+
+다음 시험은 운영 후보/receipt의 독립 attest→decide→기존 원자 정산과 정산 후 claim CAS의
+실패/경쟁/철회/재시작이다. pin/보관 ACK나 합성 양성만으로 hold/slot을 풀지 않는다.
+
+## 2026-10-30 이력 — 운영 생산자·v4·원문 복구 / schema065 유지
 
 [계약·실제 결과](../../design/operating-return-producer.md) · [증거](../../evidence/operating-return-producer-2026-10-30.json).
 동일4517 SHA·관련23전체파일836수집/실행/통과(신규39), 실패/오류/skip0·새TMP PG pidfile0이다.

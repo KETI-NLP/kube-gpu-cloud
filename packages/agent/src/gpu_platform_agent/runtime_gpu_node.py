@@ -168,6 +168,7 @@ class GPUNode:
                     "release-physical-recover",
                     "release-operational",
                     "release-operational-recover",
+                    "release-operational-review",
                     "create",
                     "start",
                     "terminate",
@@ -210,7 +211,11 @@ class GPUNode:
                     issuer = h.authority.gpu_allocation_issuer
                     check(type(issuer) is OriginalGPUAllocationIssuer and issuer.node is self)
                     return issuer.release_claim(request["settlement_id"]) | {"operation": op}
-                if op in {"release-operational", "release-operational-recover"}:
+                if op in {
+                    "release-operational",
+                    "release-operational-recover",
+                    "release-operational-review",
+                }:
                     from gpu_platform_agent.runtime_gpu_operational_fact import (
                         OriginalGPUOperationalReleaseFactIssuer,
                     )
@@ -220,7 +225,13 @@ class GPUNode:
                         type(issuer) is OriginalGPUOperationalReleaseFactIssuer
                         and issuer.node is self
                     )
-                    result = issuer.observe() if op == "release-operational" else issuer.recover()
+                    result = (
+                        issuer.observe()
+                        if op == "release-operational"
+                        else issuer.retain_review()
+                        if op == "release-operational-review"
+                        else issuer.recover()
+                    )
                     return result | {"operation": op, "native_invoked": False}
                 if op in {"release-physical", "release-physical-recover"}:
                     from gpu_platform_agent.runtime_gpu_physical_fact import (
