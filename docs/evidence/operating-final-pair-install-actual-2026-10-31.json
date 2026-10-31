@@ -1,0 +1,129 @@
+{
+  "date": "2026-10-31",
+  "base_commit": "2b0b027d",
+  "development_version": "0.829-follow-up",
+  "schema": 66,
+  "design": "docs/design/operating-final-pair-install-actual.md",
+  "same_approved_development_cluster_current_environment_and_scope_checked": true,
+  "product_operator_or_TEST_source_changes": 0,
+  "product_rebuilds": 0,
+  "product_payload_files": 933,
+  "product_payload_sha256": "ceaac8780d3a9c93520617076f2ebb5e4a2fad3537e750c4b8313c7ed869d7a9",
+  "initial_workstation1_space": {
+    "available_bytes": 29655646208,
+    "active_and_install_required_bytes": 30199079245,
+    "deficit_bytes": 543433037
+  },
+  "minimal_owned_cleanup": {
+    "exact_code_copies_retired": [
+      "runtime-pilot-41b8353f65ed000dc1aaf2169417b9e3",
+      "runtime-pilot-bd4e70b77a63112cbad41de97dcda2ec"
+    ],
+    "original_capsules_and_delivery_manifests_verified_and_preserved": true,
+    "old_prefix_restore_execution_test_this_increment": 0,
+    "runtime_state_keys_native_roots_and_journals_absent_in_candidates": true,
+    "configured_exact_hostPath_or_descendant_consumers": 0,
+    "fresh_process_references_before_each_retirement": 0,
+    "uncertain_process_reads": 0,
+    "full_manifest_payload_modes_owner_nlink_and_counts_rechecked": true,
+    "original_inode_FD_flock_NOREPLACE_rename_and_fd_relative_cleanup": true,
+    "regular_files_removed": 6972,
+    "symlinks_unlinked": 8,
+    "official_pinned_offline_uv_download_cache_cleaned": 1,
+    "cache_path": "/var/lib/gpu-platform/runtime-pilot/uv-cache",
+    "cache_links_confined_nlink1_and_installed_files_disjoint": true,
+    "code_copies_and_cache_planned_regular_allocated_bytes": 574771200,
+    "container_image_GC_or_runtime_state_source_key_DB_GPU_Unknown_removal": false,
+    "central41b_container_image_API_and_workers_preserved": true
+  },
+  "ready_workstation1_space": {
+    "available_bytes": 30233739264,
+    "active_and_install_required_bytes": 30199079245,
+    "same_full_plan_fits_then": true,
+    "capacity_reserved": false
+  },
+  "actual_workstation1_install": {
+    "canonical32hex_prefix_from_original_delivery": true,
+    "exclusive_installer_attempts": 1,
+    "exit": 0,
+    "stderr_bytes": 0,
+    "installed_manifest_sha256": "93f1c1f09142663d71a3564a0d37fc06773e97f0d0d47e6475c96db52199f38e",
+    "artifacts_SHA_bytes_mode_owner_nlink_verified": 45,
+    "payload_files_SHA_verified": 933,
+    "installed_console_help_passed": 27,
+    "remaining_old_manifests_preserved": 34,
+    "original_pause_archive_verified_by_installed_product": true,
+    "daemon_started": false,
+    "inode_number_reuse_observed_not_old_owner_FD_or_rights_adoption": true
+  },
+  "actual_workstation1_FIRST": {
+    "layout_directories": 29,
+    "empty_native_root": 1,
+    "native_journal_seeds": 2,
+    "CNI_files": 6,
+    "independently_verified_new_files": 8,
+    "original_source_history_files_preserved": 83,
+    "CNI_credential_unchanged_and_not_copied": true,
+    "current_caller_PID1_kubelet_RuntimeClass_metadata_verified": true,
+    "first_Go_daemon_or_native_or_GPU_attempt_consumed": false,
+    "live_native_lifetime_FDs_obtained": false
+  },
+  "final_workstation1_space": {
+    "available_bytes": 29807652864,
+    "remaining_active_floor_headroom_operator_required_bytes": 29590753690,
+    "actual_prepared_file_cost_deducted_only_once": true,
+    "kubelet_5percent_floor_and_512MiB_remaining_operator_allowance_preserved": true,
+    "advisory_plan_fits_now": true,
+    "capacity_reserved_or_future_admission_guaranteed": false
+  },
+  "actual_scope": {
+    "file_only_capabilities": ["SYS_CHROOT"],
+    "hostPID": false,
+    "host_root_read_only": true,
+    "FIRST_only_exact_new_prefix_read_write": true,
+    "service_account_token_mounted": false,
+    "deny_all_network": true,
+    "known_own_temporary_UIDs_conditionally_cleaned": 4,
+    "original_pilot_nodes_helpers_boot_and_quota_preserved": true,
+    "private_credentials_or_key_bytes_exported": false,
+    "new_RBAC_driver_reset_service_node_or_source_epoch_changes": false,
+    "observer_kubectl_request_timeout_zero_with_original_install500s_outer540s": true,
+    "original_GPU_startup30s_and_user60s_unchanged": true
+  },
+  "previous_Spark_same933_install_and_FIRST_evidence": {
+    "source": "docs/evidence/operating-first-store-config-2026-10-31.json",
+    "retained_not_reexecuted_this_increment": true,
+    "same_product_payload": true
+  },
+  "tests_this_increment": {
+    "local_disposable_filesystem_tests_run": 5,
+    "local_disposable_filesystem_tests_passed": 5,
+    "product_pytest_run": 0,
+    "full_project_collected": 0,
+    "full_project_executed": 0,
+    "standalone_Go_tests": 0,
+    "initial_runner_import_path_failure_before_fixture_or_cluster_effect": true,
+    "previous_identical_code_related913_installed913_and33497_collect_only_are_history": true,
+    "previous_counts_added_to_current": false
+  },
+  "preservation": {
+    "SQL001_through066": 66,
+    "uv_lock_unchanged": true,
+    "original_handoff_files": 11,
+    "frozen_files": 45,
+    "previous_public_capsules_and_artifacts_preserved": true,
+    "original_image_cache_DB_and_root_metadata_preserved": true,
+    "preserved35DB_started_or_migrated": false,
+    "Unknown_Credit_slots_or_accounting_changed": false
+  },
+  "private_audit": {
+    "directory": ".local/regression-evidence/operating-final-pair-install-20261031",
+    "references": 781,
+    "sha256": "178110a960b0efce5419e9114987b7f967ffb3a8168bb5a46be020327d17facf",
+    "previous615_all_references_preserved": true
+  },
+  "actual_native_GPU_LWS_TLS_or_settlement_accepted": false,
+  "physical_backing_verified": false,
+  "first_release_complete": false,
+  "next_ticket": "P1-O3/R2: same933 actual full template; same original installer/Go child/live FD startup/GPU/LWS/TLS/raw/headACK/current/retry/restart/atomic settlement and supported multinode; then same P2/P3/RC and final full regression"
+}

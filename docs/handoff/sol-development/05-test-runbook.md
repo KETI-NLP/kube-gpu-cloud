@@ -1,6 +1,18 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-31 현재 — 설정 연결27파일 양 환경 회귀·Spark 파일 검증
+## 2026-10-31 현재 — 실제 W1 설치/FIRST/보존·파일 fixture5·기존 회귀 분리
+
+[실제 설치·정리·복구 경계·다음](../../design/operating-final-pair-install-actual.md) · [검증](../../evidence/operating-final-pair-install-actual-2026-10-31.json).
+이번에는 workstation1을 직전 Spark와 같은933/ceaac로 최초 설치·FIRST 준비했다. 제품/operator/TEST 소스·SQL·lock·공급물 변경/재빌드0이다.
+현재 process/설정 소비자 참조0·빈 runtime 상태와 동일 원본 capsule을 확인한 자기 code-only 사본41b/bd4 두 개만 원래 inode/NOREPLACE/fd-relative 정리하고, 남은 자기 uv-cache 한 곳만 공식 offline uv로 정리했다. 원본 capsule·이미지/cache·키/journal·source·DB는 보존했다.
+새 설치1회 exit0·45입력/933파일/CLI27·남은34 manifest·공식 layout29/root1/seed2/CNI6·독립 새8파일/source 이력83파일/현재 caller/PID1/kubelet/RuntimeClass를 검증했다. SYS_CHROOT1cap·자기 임시4UID 정리·기존 pilot/worker/quota 유지다.
+현재 설치 후 실행 공간 계획도 들어가며5% floor/512MiB/남은operator allowance를 유지했다. 예약/미래 admission 보장은 아니다. 첫 Go daemon/native/GPU 시도는 미소비다.
+이번 local 파일동작 fixture5실행/5통과·제품pytest/전체수집·전수/Go0이다. 직전 동일코드913/별도913·33,497 collect-only는 이력·미가산이다. SQL66/lock/원본11/동결45·직전615 전체참조·보존35DB 경계 유지다.
+
+다음 P1-O3/R2: 완료 설치/FIRST를 반복하지 말고 완전 actual template·독립 compute/member LWS/TLS/Pod recipe/같은 store 설정 → 현재 실행 자격/source/pin/공간 → 같은 원래 installer/Go child/live FD의 실제 startup/GPU/LWS/TLS·raw/headACK/current·유실/재전송/재시작·기존 원자정산/지원 다중노드 → 동일P2/P3/RC·최종 전수다.
+파일 부재·fixture·CLI·빈 root·ACK를 allocation/fence/물리 반환 권위로 올리지 않는다. 첫 배포판 미완료·physical_backing_verified=false다.
+
+## 2026-10-31 이력 — 설정 연결27파일 양 환경 회귀·Spark 파일 검증
 
 [설계·실패·경계·다음](../../design/operating-first-store-config.md) · [검증](../../evidence/operating-first-store-config-2026-10-31.json).
 첫 native frame과 원래 daemon이 같은 명시적 image_store 파생 설정을 사용하도록 수정했다. Pod recipe의 독립 root/pin은 검사만 하며 바꿔 맞추지 않는다. 제품933/ceaac·중앙 회계·SQL·lock 불변이다.
