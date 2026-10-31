@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-31 현재 — R2 실제 gateway·관련5전체파일125
+## 2026-10-31 현재 — offline gateway 입력 준비 CLI·관련7전체파일202
+
+[사용법·시험범위·실패구분](../../design/operating-gateway-preparation-cli.md) · [검증](../../evidence/operating-gateway-preparation-cli-2026-10-31.json).
+신규 test_pilot_gateway_preparation29개와 기존 bundle/프로세스/network/catalog/route생성/정리 전체7파일202수집/실행/통과·실패/오류/skip/잔여TMP PG0이다. 실제 Python 자식 CLI·부분작성/재시도·경쟁·입력/출력 inode교체·비밀비출력을 검증했다. 전체33,788은수집만/전수0·직전33,759ID유지+새29·동일4,683파일snapshot이다. Ruff check/format3·mypy operator1(import추적제외)·AST기존경로동일·제품933/3ab보존을확인했다.
+초기25개13통과/12실패는공유checkout664거절조건을보정·후속25통과미가산이다. 첫관련115통과/87준비오류는sandbox소켓금지였고허용환경에서같은7파일재실행·최종202만보고한다. TLS/HTTP는로컬·PG는새/tmp·Kubernetes는TEST다. 실제cluster/DB/RBAC/host/GPU변경0·scoped교체차단은미해결이다. 다음실제P1→동일P2/P3/RC·최종전수다.
+
+## 2026-10-31 이력 — R2 실제 gateway·관련5전체파일125
 
 [검증수준·실패구분·차단범위·다음](../../design/operating-r2-gateway-acceptance.md) · [검증](../../evidence/operating-r2-gateway-acceptance-2026-10-31.json).
 `test_pilot_serving_gateway`·`test_serving_gateway_network`·`test_serving_catalog_scope_access`·`test_release_pilot_route_rbac`·`test_cleanup_release_pilot_route_rbac` 전체5파일 **125수집/125실행/125통과**·동일4,680SHA·실패/오류/skip/잔여TMP PG0·신규TEST/제품/도구수정0이다. TEST Kubernetes/로컬PG의권한·CAS/멱등·유실/재시작·UID정리를검증했다. 최신전체33,759는직전수집이력·이번전체수집/전수0·동일non-doc source와관련125ID를대조했다.

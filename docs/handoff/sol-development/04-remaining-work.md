@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — R2 gateway 실수용, scoped 권한 정합성·실제 P1 잔여
+## v0.829 후속 현재 — P2 로컬 gateway 준비 CLI 완료·실제 P1 잔여
+
+[완료 구현·사용법·시험·다음](../../design/operating-gateway-preparation-cli.md) · [검증](../../evidence/operating-gateway-preparation-cli-2026-10-31.json).
+기존 operator의 offline prepare/verify-prepared·원래 분리 역할 재사용·부분 작성/경쟁/원본 교체 거절을 구현했다. 관련7전체파일202통과/신규29·전체33,788수집만/전수0·제품933/3ab/SQL66 보존·실제 cluster/DB/RBAC/host/GPU 변경0이다. 중간 실패/소켓제한 오류는 최종 통과 수에 합산하지 않는다.
+**다음필수 P1-O3/R2:** 앞선 scoped10/이번미사용 generic10 원래UID 철회 범위 확인 후 기존 렌더로 권한 정합성·현재성/정확replay → 같은Draft/scope/gateway의member읽기/placement/catalog·예약전원래소비자handoff → 실제NRI/raw/headACK/current/유실·재시작/GPU/LWS·심사·기존비영정산/다중노드 → 동일P2 실제여정 → P3/RC·최종전수다. 완료 gateway 재설치·선택 기능 추가0·첫배포판미완료다.
+
+## v0.829 후속 이력 — R2 gateway 실수용, scoped 권한 정합성·실제 P1 잔여
 
 [완료32객체·실제검증·차단범위·다음](../../design/operating-r2-gateway-acceptance.md) · [검증](../../evidence/operating-r2-gateway-acceptance-2026-10-31.json).
 같은R2 DB/역할·image3ab로gateway22/기존nvidia GET용canonical10·Pod2 Ready/restart0·실제TLS/OIDC/CLI7정상3예상거절·SSR2/SSAR4허용8거절·격리검증을 수용했다. 기존scopeReady15/Draft1/정책2·예약0·Unknown180/6quotaGPU2/2·DB/node/native보존이다. 관련5전체파일125통과/소스변경0·직전전체33,759수집만/이번전수0·audit186다.

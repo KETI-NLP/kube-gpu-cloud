@@ -126,6 +126,8 @@ def prepared(tmp_path, monkeypatch):
         engine_tls=engine_tls,
         source=source,
         objects=objects,
+        original_data={k: base64.b64encode(v).decode() for k, v in original.items()},
+        release_raw=release_raw,
         runtime=runtime,
         tmp=tmp_path,
     )

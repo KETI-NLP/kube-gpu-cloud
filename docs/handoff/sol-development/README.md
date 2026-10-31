@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 같은 R2 실제 gateway TLS/인증·native 권한 정합성 잔여
+## v0.829 후속 현재 — 공식 offline gateway 입력 준비·검증 CLI
+
+[구현·명령·시험·다음](../../design/operating-gateway-preparation-cli.md) · [검증](../../evidence/operating-gateway-preparation-cli-2026-10-31.json).
+기존 operator의 prepare/verify-prepared·원래 역할/TLS/manifest 재사용·중단/경쟁/파일교체 거절을 완료했다. 관련7전체파일202통과/신규29·전체33,788은수집만/전수0·제품933/3ab·SQL66/lock/원본11/동결45/보존35DB유지·이번실제cluster/DB/RBAC/GPU변경0이다. 초기실패/소켓제한오류는보존·최종미가산이다.
+다음 P1-O3/R2는 앞선 scoped 권한교체 범위확인 후 기존렌더/UID 연결·현재성/replay → 같은Draft/scope/gateway의placement/member읽기·원래소비자handoff → 실제source/GPU/raw/current/정산/다중노드 → 동일P2/P3/RC·최종전수다. 이번은P2로컬준비·첫배포판미완료다.
+
+## v0.829 후속 이력 — 같은 R2 실제 gateway TLS/인증·native 권한 정합성 잔여
 
 [현재32객체·실제/로컬 검증·차단 범위·다음](../../design/operating-r2-gateway-acceptance.md) · [검증](../../evidence/operating-r2-gateway-acceptance-2026-10-31.json).
 gateway `gpu-platform-serving-gateway-v0829-r2` UID0a999940/Pod2 Ready·기존933/3ab·공식4phase22+기존canonical10·실제NodePort31444 TLS/정상200·만료aud401·설치CLI7정상3예상거절·SSR2/SSAR4허용8거절·worker→API차단을 수용했다. 기존R2 scopeReady15/Draft1/정책2/예약0·Unknown180/DB/PVC/node/native보존·GPU/source/정산0이다. 관련5파일125통과/새TEST0·전체33,759는직전수집만·audit186다.

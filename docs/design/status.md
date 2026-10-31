@@ -1,4 +1,10 @@
-# v0.829 후속 현재 — 같은 R2 gateway 실제 TLS/인증 수용·native 권한 정합성 잔여
+# v0.829 후속 현재 — gateway 입력 준비 CLI·실패/경쟁 시험 완료
+
+[구현·사용법·검증 수준·다음](operating-gateway-preparation-cli.md) · [검증](../evidence/operating-gateway-preparation-cli-2026-10-31.json).
+기존 operator에 네트워크 없는 `prepare`/`verify-prepared`를 추가해 임시 스크립트 없이 원래 분리 역할·TLS·manifest로 입력을 준비한다. 원래 설치/권한/UID 경로는 유지하고 중단·경쟁·파일 교체 시 덮어쓰지 않는다. 관련7전체파일 **202수집/실행/통과**·신규29·전체 **33,788은 수집만/전수0**다. 초기25개13통과/12실패와 소켓 제한115통과/87준비오류는 보존·최종에 미가산이다. 제품933/3ab·SQL66/lock/원본11/동결45·보존35DB 유지·이번 실제 cluster/DB/RBAC/host/GPU 변경0이다.
+다음 **P1-O3/R2**는 앞선 scoped 권한 교체 차단범위 확인 뒤 기존 렌더/UID로 연결·현재성/정확replay → 같은Draft/scope/gateway의member읽기/placement/catalog·원래소비자handoff → 실제source/GPU/raw/current/정산/다중노드 → 동일P2/P3/RC·최종전수다. 이번은 P2 로컬 입력 준비이며 실제GPU나 첫배포판 완료가 아니다.
+
+# v0.829 후속 이력 — 같은 R2 gateway 실제 TLS/인증 수용·native 권한 정합성 잔여
 
 [실제 설치·제한 접근·차단 범위·시험·다음](operating-r2-gateway-acceptance.md) · [검증](../evidence/operating-r2-gateway-acceptance-2026-10-31.json).
 같은 R2에 전용 **gpu-platform-serving-gateway-v0829-r2 / UID0a999940**를 공식4phase로 설치했다. 기존933/3ab image/DB역할 재사용·gateway22/기존nvidia GET용canonical10 총32UID/body·원래Pod2 Ready/restart0·역할별 자기DSN/worker개인키없음·일반child각1을 확인했다. 실제NodePort31444 TLS·HTTP200/401/401·잘못된CA/이름거절·설치CLI10(정상7/예상거절3)·SSR2/SSAR4허용8거절·worker→API차단·원자파일갱신2를 수용했다. JWT실제재발급/GPU/Group/예약/source/정산 수용은 아니다.

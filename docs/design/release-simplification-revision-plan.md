@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 같은 R2 실제 gateway 수용·scoped 권한 교체 범위 확인
+## v0.829 후속 현재 — 임시 gateway 입력 준비를 공식 offline 명령으로 통합
+
+[구현·사용법·실패/경쟁·다음](operating-gateway-preparation-cli.md) · [검증](../evidence/operating-gateway-preparation-cli-2026-10-31.json).
+원래 operator에 prepare/verify-prepared를 추가했다. 기존 projection·역할·설치/current/UID 경로를 재사용하며 새 회계기·자격·DB·이미지를 만들지 않는다. 부분 출력은 보존/덮어쓰기 금지·경쟁/파일교체 거절·실제 Python CLI를 검증했다. 관련7파일202통과/신규29·전체33,788수집만·이번 실제 cluster/DB/RBAC/host/GPU 변경0이다.
+P2 로컬 준비만 완료했다. 다음 P1-O3/R2는 앞선 scoped 권한 교체 범위 확인 후 기존렌더/UID 연결 → 같은Draft/scope/gateway의placement/member읽기·원래소비자handoff → 실제 source/GPU/raw/current/비영정산/다중노드 → 동일P2/P3/RC·전수다. 완료 gateway/image/host 준비 반복·선택기능 gate 추가0·첫배포판미완료다.
+
+## v0.829 후속 이력 — 같은 R2 실제 gateway 수용·scoped 권한 교체 범위 확인
 
 [실제 진척·실패 구분·권한 차이·다음](operating-r2-gateway-acceptance.md) · [검증](../evidence/operating-r2-gateway-acceptance-2026-10-31.json).
 기존image/DB역할로gateway22/기존canonical10·실제TLS/OIDC/설치CLI·제한신원/격리를 수용했다. 새image/host/DB/원장경로를 만들지 않았다. 처음연결한nvidia 조회권한과 현재native의gpu-platform-scoped 간 차이는 GET대상1rule이며 scoped10설치·이번미사용10UID철회는 자동안전검토의범위차단으로 미실행·명시확인을요청했다. 상위kubeconfig/노드교체나별도backing연구가 새gate는아니다. 차단우회0·제안10부재다.

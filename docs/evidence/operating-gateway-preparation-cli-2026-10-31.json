@@ -1,0 +1,83 @@
+{
+  "date": "2026-10-31",
+  "base_commit": "e92157f7cec36de1390f5ee9b468fca4c492a1f8",
+  "schema_version": 66,
+  "scope": "P2 offline gateway input preparation and verification CLI; not actual cluster acceptance",
+  "implementation": {
+    "operator": "scripts/release_pilot_serving_gateway.py",
+    "commands": ["prepare", "verify-prepared"],
+    "preparation_contract": "gpu-platform-pilot-serving-gateway-preparation/v1",
+    "existing_prepare_inputs_initial_load_bundle_reused": true,
+    "existing_install_current_authorization_UID_functions_AST_unchanged": true,
+    "legacy_main_after_offline_dispatch_AST_unchanged": true,
+    "new_credentials_database_or_accounting_path": false,
+    "private_files_owner_only_nofollow_single_link": true,
+    "input_inode_bytes_rechecked_at_write_boundaries": true,
+    "exclusive_output_and_original_directory_FD_fsync": true,
+    "partial_output_preserved_no_overwrite_or_automatic_resume": true,
+    "secret_or_exception_text_in_CLI_errors": false,
+    "receipt_is_current_authorization_or_reservation_or_accounting_authority": false
+  },
+  "tests": {
+    "whole_files": [
+      "tests/test_pilot_gateway_preparation.py",
+      "tests/test_pilot_gateway_bundle.py",
+      "tests/test_pilot_serving_gateway.py",
+      "tests/test_serving_gateway_network.py",
+      "tests/test_serving_catalog_scope_access.py",
+      "tests/test_release_pilot_route_rbac.py",
+      "tests/test_cleanup_release_pilot_route_rbac.py"
+    ],
+    "collected": 202,
+    "executed": 202,
+    "passed": 202,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "remaining_tmp_PostgreSQL_pidfiles": 0,
+    "new_tests": 29,
+    "source_snapshot_files": 4683,
+    "source_same_before_and_after": true,
+    "actual_python_subprocess_prepare_verify_help_and_redacted_error": true,
+    "malformed_inputs_partial_write_retry_concurrency_inode_directory_replacement": true,
+    "local_TLS_HTTP_and_fresh_tmp_PostgreSQL_only": true,
+    "synthetic_Kubernetes_not_actual_authority": true,
+    "latest_whole_repository_collection": 33788,
+    "prior_33759_IDs_retained_plus_exact_new_29": true,
+    "full_suite_executed": 0,
+    "full_suite_passed": 0,
+    "intermediate_attempts_not_added_to_final_passed": [
+      {"collected": 25, "passed": 13, "failed": 12, "cause": "normal shared-checkout mode 664 incorrectly rejected; public-code condition corrected, private input restrictions retained"},
+      {"collected": 25, "passed": 25, "failed": 0, "note": "before final four additional race tests"},
+      {"collected": 202, "executed": 115, "passed": 115, "setup_errors": 87, "cause": "sandbox socket creation Operation not permitted; same seven files rerun with local sockets allowed"}
+    ],
+    "ruff_check_and_format_files": 3,
+    "mypy_operator_files_follow_imports_skip": 1,
+    "git_diff_check": true
+  },
+  "preservation": {
+    "product_payload_files": 933,
+    "product_payload_sha256": "3ab4e1747590dbb9fe8a0d2a55ca9aab2b5dce4323ea042ebd18a4920c4b4657",
+    "SQL001_through066_unchanged": true,
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+    "original11_frozen45_hashes_preserved": true,
+    "preserved35DB_not_started_or_migrated": true,
+    "actual_cluster_DB_RBAC_host_GPU_changes_this_increment": false,
+    "new_build_import_native_install_driver_reset_reboot": false,
+    "Unknown_Credit_or_reservations_changed": false,
+    "prior_actual_gateway_audit_references_verified": 186,
+    "prior_actual_gateway_audit_sha256": "6e383ee91668e27833c045628ac7ce2dd688d34aebd805aeb2eddc991e3cb51b"
+  },
+  "private_evidence_directory": ".local/regression-evidence/operating-gateway-preparation-cli-20261031",
+  "private_audit_references": 38,
+  "private_audit_sha256": "8989cae7ff93e74d0a015f232885e18bbcb6cc7f912258ffd3cd186f969e466b",
+  "remaining": [
+    "P1-O3/R2: preceding scoped canonical10 and original-unused generic10 UID-conditional revocation approval boundary; not bypassed or retried here",
+    "same Draft/scope/gateway member reads, placement/catalog and original idle consumer handoff before reservation",
+    "actual source/NRI/raw/archive/headACK/current/loss-replay/restart/GPU/LWS/TLS and independent operational review",
+    "existing nonzero atomic usage/release/ledger/Credit settlement and supported multinode acceptance",
+    "same-install official P2 journeys, P3 deployment/failure/recovery/RC and final full regression"
+  ],
+  "actual_cluster_state_remeasured_this_increment": false,
+  "first_release_complete": false
+}

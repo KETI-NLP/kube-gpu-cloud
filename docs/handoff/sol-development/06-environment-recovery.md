@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — R2 gateway 보존·scoped 보안 변경 승인 경계
+## v0.829 후속 현재 — 입력 준비 중단 복구·기존 R2 gateway 보존
+
+[명령·보존·검증수준·다음](../../design/operating-gateway-preparation-cli.md) · [검증](../../evidence/operating-gateway-preparation-cli-2026-10-31.json).
+prepare/verify-prepared는네트워크/DB접속없는공식입력준비명령이다. owner0700/0600·원래파일inode/바이트·exclusive출력을검사한다. 중단한부분출력은삭제/덮어쓰기/자동재개하지않고보존하며성공receipt SHA로만로컬검증한다. 기존R2 gateway22·bundle/key/journal/DB/PVC·Unknown180·node/native는이번작업으로재생성/재설치하지않는다. receipt는현재권한/물리반환/정산권위가아니다.
+관련202통과/새29·전체33,788수집만/전수0·원래933/3ab·SQL66/lock/원본11/동결45/보존35DB유지·이번실제cluster/DB/RBAC/host/GPU변경0이다. 증거는private `.local/regression-evidence/operating-gateway-preparation-cli-20261031/`에보존한다. scoped 권한교체차단범위확인은잔여다. 이후같은렌더/UID와Draft/scope/gateway를연결해실제P1→동일P2/P3/RC·전수로진행한다. /tmp전체삭제·과거Unknown/FD소급·완료준비반복0·첫배포판미완료다.
+
+## v0.829 후속 이력 — R2 gateway 보존·scoped 보안 변경 승인 경계
 
 [실제32객체·현재신원·보존·차단범위](../../design/operating-r2-gateway-acceptance.md) · [검증](../../evidence/operating-r2-gateway-acceptance-2026-10-31.json).
 현재gateway `gpu-platform-serving-gateway-v0829-r2` UID **0a999940-1b9c-474c-9320-e09984a6a8dc**, API Pod7efe7917/worker Poda11db62e·원래UID Ready/restart0/단일container·무init·자기DSN만이다. 기존image3ab/933·공식gateway22와generic nvidia GET용canonical10을보존한다. 실제frontend10.1.92.1→10.1.92.11:31444·CA/SNI 고정TLS/인증·제한자격/격리를수용했다. R2중앙/API/worker원래UID·scopeReady15/Draft1/정책2/예약0·DB/PVC/기존Unknown180·node/helper/boot/native는보존했다. 중앙user worker는아직유휴replica1이며단일소비자handoff완료아니다.

@@ -10,6 +10,8 @@ import copy
 import hashlib
 import json
 import os
+import ssl
+import stat
 import sys
 from pathlib import Path
 from uuid import UUID
@@ -27,7 +29,7 @@ from gpu_platform_evidence import canonical, digest  # noqa: E402
 from psycopg.conninfo import conninfo_to_dict, make_conninfo  # noqa: E402
 
 from scripts import install_release_pilot_bundle as install  # noqa: E402
-from scripts.exact_artifact_files import read_private  # noqa: E402
+from scripts.exact_artifact_files import private_fd, read_private  # noqa: E402
 from scripts.pilot_serving_gateway_process import CONTRACT as STARTUP  # noqa: E402
 from scripts.pilot_serving_gateway_process import files
 from scripts.probe_nri_s1_pilot_target import _private_regular, _target  # noqa: E402
@@ -40,6 +42,7 @@ from scripts.render_release_pilot_route_rbac import name  # noqa: E402
 from scripts.verify_nri_s1_node_import import _access  # noqa: E402
 
 CONTRACT = "gpu-platform-pilot-serving-gateway-bundle/v1"
+PREPARATION = "gpu-platform-pilot-serving-gateway-preparation/v1"
 RUNTIME = "/runtime/private"
 CONTROL_LABEL = "gpu-platform.dev/gateway-control"
 RESOURCES = {
@@ -946,7 +949,309 @@ def write_once(path, value):
         write(path, value)
 
 
+def _preparation_stamp(info):
+    return (
+        info.st_dev,
+        info.st_ino,
+        info.st_uid,
+        info.st_gid,
+        info.st_mode,
+        info.st_nlink,
+        info.st_size,
+        info.st_mtime_ns,
+        info.st_ctime_ns,
+    )
+
+
+def _preparation_read(path, maximum, *, private=True):
+    path = Path(path)
+    if private:
+        fd, before = private_fd(path, maximum=maximum)
+    else:
+        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC)
+        before = os.fstat(fd)
+    try:
+        require(
+            stat.S_ISREG(before.st_mode)
+            and before.st_nlink == 1
+            # Repository code is already trusted by this operator process and
+            # may be group-writable (normal shared checkout). Private inputs
+            # still require owner-only access through private_fd above.
+            and before.st_uid == os.geteuid()
+            and not before.st_mode & 0o002
+            and 0 < before.st_size <= maximum
+        )
+        chunks, size = [], 0
+        while chunk := os.read(fd, min(4096, maximum + 1 - size)):
+            size += len(chunk)
+            require(size <= maximum)
+            chunks.append(chunk)
+        require(
+            size == before.st_size
+            and _preparation_stamp(os.fstat(fd)) == _preparation_stamp(before)
+        )
+        require(_preparation_stamp(os.lstat(path)) == _preparation_stamp(before))
+        return b"".join(chunks), _preparation_stamp(before)
+    finally:
+        os.close(fd)
+
+
+def _preparation_write(fd, name, raw):
+    """Anchor exclusive writes to the original directory, not a replaced path."""
+    output = os.open(
+        name,
+        os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC,
+        0o600,
+        dir_fd=fd,
+    )
+    try:
+        view = memoryview(raw)
+        while view:
+            written = os.write(output, view)
+            require(written > 0)
+            view = view[written:]
+        os.fsync(output)
+    finally:
+        os.close(output)
+    os.fsync(fd)
+
+
+def prepare_bundle(plan_file, original_bundle, release_manifest, api_tls, engine_tls, output):
+    """Offline role projection only; never creates credentials, UIDs or authority.
+
+    Keep partial output on failure. An existing directory is never overwritten,
+    resumed or adopted; successful artifacts can be checked by verify-prepared.
+    """
+    from gpu_platform.entrypoints.deployment_config import PILOT_CONTRACT, SCHEMA_VERSION
+
+    paths = {
+        "plan": (Path(plan_file), 1048576),
+        "original-bundle": (Path(original_bundle), 16 * 1048576),
+        "release": (Path(release_manifest), 1048576),
+        **{
+            role + "-" + name: (Path(directory) / name, 65536)
+            for role, directory in (("api", api_tls), ("engine", engine_tls))
+            for name in ("ca.crt", "tls.crt", "tls.key")
+        },
+    }
+    inputs = {name: _preparation_read(path, maximum) for name, (path, maximum) in paths.items()}
+    source = Path(__file__).with_name("pilot_serving_gateway_process.py")
+    source_raw, source_pin = _preparation_read(source, 1048576, private=False)
+    plan = validate(install.unique_json(inputs["plan"][0]))
+    original = install.unique_json(inputs["original-bundle"][0])
+    rows = original.get("items", []) if original.get("kind") == "List" else [original]
+    require(type(rows) is list)
+    secrets = [
+        row
+        for row in rows
+        if row.get("kind") == "Secret"
+        and row.get("metadata", {}).get("name") == "gpu-platform-private-inputs"
+    ]
+    require(len(secrets) == 1)
+    secret = secrets[0]
+    require(
+        secret.get("apiVersion") == "v1"
+        and secret.get("type") == "Opaque"
+        and secret["metadata"].get("namespace") == plan["product_namespace"]["name"]
+    )
+    old_config = install.unique_json(base64.b64decode(secret["data"]["config.json"], validate=True))
+    require(
+        old_config.get("contract") == PILOT_CONTRACT
+        and old_config.get("profile") == "pilot"
+        and old_config.get("schema_version") == SCHEMA_VERSION
+    )
+    material = {
+        role: {name: inputs[role + "-" + name][0] for name in ("ca.crt", "tls.crt", "tls.key")}
+        for role in ("api", "engine")
+    }
+    for role, directory in (("api", api_tls), ("engine", engine_tls)):
+        # Existing TLS machinery checks PEM/key pairing without a listener or
+        # stricter provider-specific CA/name policy. Encrypted keys never prompt.
+        context = ssl.create_default_context(cadata=material[role]["ca.crt"].decode("ascii"))
+        context.load_cert_chain(
+            str(Path(directory) / "tls.crt"),
+            str(Path(directory) / "tls.key"),
+            password=lambda: b"",
+        )
+    config, roles = prepare_inputs(
+        secret["data"], inputs["release"][0], material["api"], material["engine"]["ca.crt"], plan
+    )
+    startup_source = source_raw.decode("utf-8")
+    value = {
+        "plan": plan,
+        "configuration": config,
+        "role_inputs": {
+            role: {name: _b64(raw) for name, raw in files.items()} for role, files in roles.items()
+        },
+        "api_tls": {name: _b64(raw) for name, raw in material["api"].items()},
+        "engine_tls": {name: _b64(raw) for name, raw in material["engine"].items()},
+        "startup_source": startup_source,
+        "initial": initial(plan, roles, material["api"], material["engine"], startup_source),
+    }
+    raw = canonical(value) + b"\n"
+    require(len(raw) <= 16 * 1048576)
+    receipt = {
+        "contract": PREPARATION,
+        "bundle_sha256": hashlib.sha256(raw).hexdigest(),
+        "gateway_id": plan["gateway_id"],
+        "namespace": plan["namespace"],
+        "inputs": {
+            name: {"sha256": hashlib.sha256(data[0]).hexdigest(), "bytes": len(data[0])}
+            for name, data in inputs.items()
+        },
+        "startup_sha256": hashlib.sha256(source_raw).hexdigest(),
+        "cluster_mutation_performed": False,
+        "current_authorization_verified": False,
+        "reservation_or_accounting_authority": False,
+    }
+
+    def unchanged():
+        for input_name, (path, maximum) in paths.items():
+            require(_preparation_read(path, maximum) == inputs[input_name])
+        require(_preparation_read(source, 1048576, private=False) == (source_raw, source_pin))
+
+    unchanged()
+    output = Path(output)
+    require(
+        output.is_absolute() and ".." not in output.parts and output.name not in {"", ".", ".."}
+    )
+    parent = os.open(output.parent, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
+    root = None
+    try:
+        parent_pin = os.fstat(parent)
+        require(parent_pin.st_uid == os.geteuid() and stat.S_IMODE(parent_pin.st_mode) == 0o700)
+        os.mkdir(output.name, 0o700, dir_fd=parent)
+        root = os.open(
+            output.name, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC, dir_fd=parent
+        )
+        root_pin = os.fstat(root)
+        require(root_pin.st_uid == os.geteuid() and stat.S_IMODE(root_pin.st_mode) == 0o700)
+
+        def current():
+            unchanged()
+            for path, pin in ((output.parent, parent_pin), (output, root_pin)):
+                info = os.lstat(path)
+                require(
+                    stat.S_ISDIR(info.st_mode)
+                    and (info.st_dev, info.st_ino, info.st_uid, stat.S_IMODE(info.st_mode))
+                    == (pin.st_dev, pin.st_ino, os.geteuid(), 0o700)
+                )
+
+        current()
+        _preparation_write(root, "bundle.json", raw)
+        current()
+        load_bundle(output, receipt["bundle_sha256"])
+        receipt_raw = canonical(receipt) + b"\n"
+        _preparation_write(root, "preparation.json", receipt_raw)
+        current()
+        os.fsync(parent)
+        return verify_prepared(output, hashlib.sha256(receipt_raw).hexdigest())
+    finally:
+        if root is not None:
+            os.close(root)
+        os.close(parent)
+
+
+def verify_prepared(directory, preparation_sha256):
+    directory = Path(directory)
+    raw, pin = _preparation_read(directory / "preparation.json", 1048576)
+    require(hashlib.sha256(raw).hexdigest() == preparation_sha256)
+    receipt = install.unique_json(raw)
+    require(
+        set(receipt)
+        == {
+            "contract",
+            "bundle_sha256",
+            "gateway_id",
+            "namespace",
+            "inputs",
+            "startup_sha256",
+            "cluster_mutation_performed",
+            "current_authorization_verified",
+            "reservation_or_accounting_authority",
+        }
+    )
+    require(
+        receipt["contract"] == PREPARATION
+        and all(
+            receipt[key] is False
+            for key in (
+                "cluster_mutation_performed",
+                "current_authorization_verified",
+                "reservation_or_accounting_authority",
+            )
+        )
+    )
+    bundle_raw, bundle_pin = _preparation_read(directory / "bundle.json", 16 * 1048576)
+    value = load_bundle(directory, receipt["bundle_sha256"])
+    require(hashlib.sha256(bundle_raw).hexdigest() == receipt["bundle_sha256"])
+    require(
+        receipt["gateway_id"] == value["plan"]["gateway_id"]
+        and receipt["namespace"] == value["plan"]["namespace"]
+    )
+    require(
+        receipt["startup_sha256"] == hashlib.sha256(value["startup_source"].encode()).hexdigest()
+    )
+    require(
+        _preparation_read(directory / "preparation.json", 1048576) == (raw, pin)
+        and _preparation_read(directory / "bundle.json", 16 * 1048576) == (bundle_raw, bundle_pin)
+    )
+    return {
+        "contract": PREPARATION,
+        "bundle_sha256": receipt["bundle_sha256"],
+        "preparation_sha256": preparation_sha256,
+        "namespace": receipt["namespace"],
+        "cluster_mutation_performed": False,
+        "current_authorization_verified": False,
+        "reservation_or_accounting_authority": False,
+    }
+
+
+def preparation_main(argv):
+    parser = argparse.ArgumentParser(
+        description="Offline gateway input preparation/check only; no cluster or DB access."
+    )
+    commands = parser.add_subparsers(dest="action", required=True)
+    prepare = commands.add_parser("prepare")
+    for option in (
+        "plan",
+        "original-bundle",
+        "release-manifest",
+        "api-tls-directory",
+        "engine-tls-directory",
+        "output-directory",
+    ):
+        prepare.add_argument("--" + option, type=Path, required=True)
+    verify = commands.add_parser("verify-prepared")
+    verify.add_argument("--bundle", type=Path, required=True)
+    verify.add_argument("--preparation-sha256", required=True)
+    args = parser.parse_args(argv)
+    try:
+        result = (
+            prepare_bundle(
+                args.plan,
+                args.original_bundle,
+                args.release_manifest,
+                args.api_tls_directory,
+                args.engine_tls_directory,
+                args.output_directory,
+            )
+            if args.action == "prepare"
+            else verify_prepared(args.bundle, args.preparation_sha256)
+        )
+        print(json.dumps(result, sort_keys=True), flush=True)
+    except Exception:
+        print(
+            "pilot gateway preparation/check failed; preserve original private output",
+            file=sys.stderr,
+        )
+        raise SystemExit(1) from None
+
+
 def main():
+    if sys.argv[1:2] in (["prepare"], ["verify-prepared"]):
+        preparation_main(sys.argv[1:])
+        return
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bundle", required=True)
     parser.add_argument("--bundle-sha256", required=True)
