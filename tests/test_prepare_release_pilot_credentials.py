@@ -23,6 +23,7 @@ from cryptography.hazmat.primitives.asymmetric import rsa
 from cryptography.x509.oid import NameOID
 from gpu_platform.adapters.postgres.bootstrap import seed
 from gpu_platform.adapters.postgres.database import migrate, provision_pilot_roles
+from gpu_platform.entrypoints.deployment_config import SCHEMA_VERSION
 from gpu_platform.entrypoints.restore_database_audit import _table_state
 from psycopg import sql
 from psycopg.conninfo import conninfo_to_dict, make_conninfo
@@ -92,7 +93,7 @@ def fixture_secret(tls):
     config = {
         "contract": "gpu-platform-pilot-deployment/v1",
         "profile": "pilot",
-        "schema_version": 64,
+        "schema_version": SCHEMA_VERSION,
         "release": {"manifest_sha256": "a" * 64},
         "database": {
             "ca_sha256": hashlib.sha256(b"fixture-db-ca").hexdigest(),
@@ -186,6 +187,36 @@ def make_plan(tls, *, database=None):
         compromised_api_key=False,
     )
     return secret, plan
+
+
+@pytest.mark.parametrize(
+    "schema_version", [*range(SCHEMA_VERSION - 5, SCHEMA_VERSION), SCHEMA_VERSION + 1]
+)
+def test_noncurrent_schema_rejected_before_key_parsing_or_generation(
+    tls, monkeypatch, schema_version
+):
+    secret, ca_key = fixture_secret(tls)
+    config = json.loads(base64.b64decode(secret["data"]["config.json"]))
+    config["schema_version"] = schema_version
+    secret["data"]["config.json"] = encoded(json.dumps(config))
+    before = copy.deepcopy(secret)
+
+    def unexpected(*args, **kwargs):
+        pytest.fail("noncurrent schema must be rejected before key parsing or generation")
+
+    monkeypatch.setattr(rotation.x509, "load_pem_x509_certificate", unexpected)
+    with pytest.raises(ValueError, match="^PilotCredentialConfigInvalid$"):
+        rotation.prepare(
+            secret,
+            {},
+            ca_key,
+            namespace="pilot",
+            secret_uid=secret["metadata"]["uid"],
+            database_pod_uid=str(uuid4()),
+            now=NOW,
+            compromised_api_key=False,
+        )
+    assert secret == before
 
 
 def test_offline_rotation_changes_only_exact_credentials_and_preserves_ca_tls_scope(tls):

@@ -1,0 +1,81 @@
+{
+  "date": "2026-10-31",
+  "base_commit": "9c0fb8a8f95d4097ef2a6dc36adfa9cc0b9746c5",
+  "schema_version": 66,
+  "scope": "P2/P3 current-schema maintenance preparation and migration-owner regression; local only",
+  "implementation": {
+    "operators": ["scripts/prepare_release_pilot_credentials.py", "scripts/prepare_release_pilot_archive.py"],
+    "only_current_schema_comparison_and_existing_constant_import_changed_AST": true,
+    "all_other_operator_current_identity_UID_CAS_private_inputs_history_and_role_or_storage_guards_retained": true,
+    "new_migration_accountant_credentials_source_or_physical_authority": false,
+    "migration_test_uses_current_role_version_and_four_exact_journal_checksum_comparisons": true,
+    "historical062_and_interruption_before_SQL064_at_prefix063_preserved": true,
+    "child_test_only_preserves_inherited_PYTHONPATH": true,
+    "child_exit77_same_plan_intent_and_single_API_replay_body_unchanged": true
+  },
+  "tests": {
+    "whole_files": 11,
+    "collected": 408,
+    "executed": 408,
+    "passed": 408,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "remaining_tmp_PostgreSQL_pidfiles": 0,
+    "source_snapshot_files": 4689,
+    "source_same_before_after": true,
+    "new_cases": 14,
+    "new_cases_detail": "migration prefix065/066 two cases; credential/archive each reject61..65 and67 before downstream preparation",
+    "whole_repository_collected_only": 33818,
+    "prior33804_IDs_retained_plus_exact_new14": true,
+    "latest_source_whole_execution_or_passed_at_record_time": 0,
+    "local_TLS_HTTP_fresh_tmp_PG_and_TEST_Kubernetes_effects_only": true,
+    "ruff_check_format_files": 6,
+    "mypy_operator_files_follow_imports_skip": 2,
+    "git_diff_check": true
+  },
+  "previous_results_not_added_to_latest_passes": {
+    "9c_full_collected": 33804,
+    "9c_full_actual_call_executed": 3982,
+    "9c_full_all_three_phase_passed": 3981,
+    "9c_full_failed": 1,
+    "9c_full_failure": "migration-owner test expected64 while exact installed migration correctly returned66",
+    "9c_full_errors": 0,
+    "9c_full_skipped": 0,
+    "9c_full_workers_terminal": 16,
+    "9c_full_remaining_tmp_PostgreSQL_pidfiles": 0,
+    "9c_full_source_same": true,
+    "9c_terminal_audit_references": 105,
+    "9c_terminal_audit_sha256": "b04e6d9a8a76ec1649ca28b0b861dee76747d68d405fb4c1b9823e23a41ac922",
+    "first_related": {"collected": 408, "executed": 408, "passed": 407, "failure": 1, "missing_pytest_after_child_PYTHONPATH_overwrite": true, "remaining_tmp_PostgreSQL_pidfiles": 0}
+  },
+  "next_full_regression_scope": {
+    "all_current_IDs": 33818,
+    "excluded_IDs": 0,
+    "prior_source_passes_added": 0,
+    "prior_history_only_orders_unverified_whole_files_first": true,
+    "within_file_case_order_unchanged": true,
+    "not_executed_as_full_acceptance_at_record_time": true
+  },
+  "preservation": {
+    "product_payload_files": 933,
+    "product_payload_sha256": "3ab4e1747590dbb9fe8a0d2a55ca9aab2b5dce4323ea042ebd18a4920c4b4657",
+    "SQL001_through066_lock_original11_frozen45_preserved": true,
+    "preserved35DB_not_started_or_migrated": true,
+    "actual_cluster_credentials_PVC_DB_RBAC_host_GPU_Unknown_changes": false,
+    "image_build_import_native_install_reset_reboot": false,
+    "new_actual_metadata_checks": 0,
+    "prior_scoped_security_rejection_not_retried_or_bypassed": true
+  },
+  "private_evidence_directory": ".local/regression-evidence/operating-migration-owner-expectations-20261031",
+  "private_audit_references": 34,
+  "private_audit_sha256": "0cf4f93fc550bd9c0eef03e4a538779ba893c3252ac1f3f4f1f078ee8b9d460c",
+  "next": [
+    "review commit and freeze new source then all33818 IDs with no previous-source pass carry",
+    "P1-O3/R2 preceding scoped boundary and existing original UID/current/replay connection",
+    "same Draft/scope/gateway member reads placement/catalog and original consumer handoff",
+    "actual NRI/source/raw/archive/headACK/current/loss-replay/restart/GPU/LWS/TLS independent review and existing nonzero atomic settlement/multinode",
+    "same-install P2 official journeys then P3 deployment/failure/recovery/RC"
+  ],
+  "first_release_complete": false
+}

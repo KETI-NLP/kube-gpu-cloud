@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 현재 schema 보정·실패한 회귀 원래 이력 보존
+## v0.829 후속 현재 — 유지보수 보정·원래 실패/복구 이력 보존
+
+[원인·보존·검증·다음](../../design/operating-maintenance-current-schema.md) · [검증](../../evidence/operating-maintenance-current-schema-2026-10-31.json).
+제품migration066/SQL은유지하고시험의완료064기대만정확journal/현재역할로보강했다. 자격/archive준비의064조건을공통066에연결·과거plan/Unknown재기준화0이다. TEST자식PYTHONPATH상속보존·exit77/같은intent복구유지·최종408통과/새14·전체33,818수집만/새소스전수0이다.
+원래9c전수33,804수집/3,982call/3,981통과/실패1·16worker terminal/PG0·source동일/105참조와첫관련408/407통과/자식경로실패1을보존/최종미가산이다. private `.local/regression-evidence/operating-migration-owner-expectations-20261031/` audit34참조·933/3ab·SQL66/lock/원본11/동결45·보존35DB유지·실제cluster/자격/PVC/DB/RBAC/host/GPU변경0이다. 다음고정소스전수와앞선scoped범위확인후실제P1→동일P2/P3/RC잔여·완료설치반복0·첫배포판미완료다.
+
+## v0.829 후속 이력 — 현재 schema 보정·실패한 회귀 원래 이력 보존
 
 [원인·보존·검증·다음](../../design/operating-access-supply-current-schema.md) · [검증](../../evidence/operating-access-supply-current-schema-2026-10-31.json).
 초기 공급/전환의옛064고정을공통066에연결했으며과거plan/journal·Secret·DB를다시쓰지않는다. 관련400통과/신규13·전체33,804수집만/새소스전수0·초기363/31오류보존/미가산이다. 직전f90 전체/재개의phase log·정확한합집합4,986·마지막schema준비오류1·8worker모두terminal/PG0·source동일근거를보존했다. /tmp전체삭제나관측timeout으로같은시험을재시작하지않는다.

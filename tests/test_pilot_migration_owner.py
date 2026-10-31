@@ -20,7 +20,7 @@ from gpu_platform.adapters.postgres.database import (
     verify_pilot_role,
 )
 from gpu_platform.entrypoints import main as entrypoint
-from gpu_platform.entrypoints.deployment_config import PROCESS_ROLES
+from gpu_platform.entrypoints.deployment_config import PROCESS_ROLES, SCHEMA_VERSION
 from gpu_platform.entrypoints.restore_database_upgrade import (
     historical_database_snapshot,
     verify_upgraded_database,
@@ -79,7 +79,7 @@ def test_cli_wrong_owner_rejected_before_any_ddl(pilot062, monkeypatch, capsys):
         database_url=pilot062.admin,
         database_principals=pilot062.principals,
         deployment_id=str(uuid4()),
-        schema_version=64,
+        schema_version=SCHEMA_VERSION,
     )
     monkeypatch.setattr(entrypoint, "load", lambda *args: config)
     monkeypatch.setattr(sys, "argv", ["gpu-platform-server", "migrate"])
@@ -169,7 +169,7 @@ def roles_ready(pilot):
     for role, principal in pilot.principals.items():
         assert (
             verify_pilot_role(make_conninfo(pilot.admin, user=principal), pilot.principals, role)
-            == 64
+            == SCHEMA_VERSION
         )
 
 
@@ -246,7 +246,7 @@ def test_invalid_journal_rejected_before_later_ddl(pilot062, fault):
     lock_available(pilot062.admin)
 
 
-@pytest.mark.parametrize("pilot062", [0, 62, 63, 64], indirect=True)
+@pytest.mark.parametrize("pilot062", [0, *range(62, SCHEMA_VERSION + 1)], indirect=True)
 def test_fresh_valid_prefix_upgrade_replay_and_concurrency(pilot062):
     with ThreadPoolExecutor(max_workers=3) as pool:
         futures = [
@@ -256,7 +256,7 @@ def test_fresh_valid_prefix_upgrade_replay_and_concurrency(pilot062):
             assert future.result(timeout=20) is None
     roles_ready(pilot062)
     after = journal(pilot062.admin)
-    assert len(after) == 64
+    assert dict(after) == database.expected_migrations()
     migrate_pilot(pilot062.owner, pilot062.principals)
     assert journal(pilot062.admin) == after
     lock_available(pilot062.admin)
@@ -285,7 +285,7 @@ def test_same_session_lock_covers_ddl_and_grants(pilot062, monkeypatch):
             assert entered.wait(timeout=10)
             # DDL is committed, but the SAME session's existing advisory lock
             # must still exclude standalone GRANT/REVOKE provisioning.
-            assert len(journal(pilot062.admin)) == 64
+            assert dict(journal(pilot062.admin)) == database.expected_migrations()
             second = pool.submit(
                 provision_pilot_roles,
                 make_conninfo(pilot062.owner, application_name=second_name),
@@ -363,7 +363,7 @@ def test_owner_rechecked_before_grants_and_explicit_resume(pilot062, monkeypatch
         patch.setattr(database, "_migrate_connection", owner_changed)
         with pytest.raises(ValueError, match="current database owner"):
             migrate_pilot(pilot062.owner, pilot062.principals)
-    assert len(journal(pilot062.admin)) == 64
+    assert dict(journal(pilot062.admin)) == database.expected_migrations()
     lock_available(pilot062.admin)
     with psycopg.connect(pilot062.admin, autocommit=True) as admin:
         admin.execute(
@@ -419,7 +419,7 @@ database.migrate_pilot(Path(sys.argv[1]).read_text(),json.loads(Path(sys.argv[2]
         timeout=30,
     )
     assert child.returncode == 73 and child.stdout == b"" and child.stderr == b""
-    assert len(journal(pilot062.admin)) == 64
+    assert dict(journal(pilot062.admin)) == database.expected_migrations()
     lock_available(pilot062.admin)
     restarted_code = """import json,sys
 from pathlib import Path

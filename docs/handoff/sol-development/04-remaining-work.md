@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 초기 공급·전환 현재 schema 보정 완료
+## v0.829 후속 현재 — 유지보수 준비 정합성·실제 P1/전수 잔여
+
+[구현·시험·미완료·다음](../../design/operating-maintenance-current-schema.md) · [검증](../../evidence/operating-maintenance-current-schema-2026-10-31.json).
+자격/archive 준비의현재schema066연결·migration시험정확journal/역할확인·TEST자식경로보존을완료했다. 관련11전체파일408수집/실행/통과·신규14·전체33,818은수집만/새소스전수0이다. 직전9c전수3,982call/3,981통과/옛기대실패1·16worker terminal/PG0와첫관련407/실패1은보존/최신미가산·933/3ab/SQL66/lock/원본11/동결45/보존35DB유지·실제변경0이다.
+**다음필수:** 고정소스전체회귀(미검증파일먼저/전체ID·파일내순서유지/과거통과이월0), **P1-O3/R2** 앞선scoped범위확인 후 원래렌더/UID/current/replay·같은Draft/scope/gateway의member읽기/placement/catalog·예약전원래소비자handoff → 실제NRI/source/raw/archive/headACK/current/유실·재시작/GPU/LWS/TLS·독립심사/기존 비영정산/다중노드 → 동일P2공식여정 → P3배포/장애/복구/RC다. 완료준비반복·Unknown해제/소급·선택기능확대0·첫배포판미완료다.
+
+## v0.829 후속 이력 — 초기 공급·전환 현재 schema 보정 완료
 
 [구현·시험·미완료·다음](../../design/operating-access-supply-current-schema.md) · [검증](../../evidence/operating-access-supply-current-schema-2026-10-31.json).
 초기 접근 공급/직접 런타임 전환의 옛064 조건을 공통066에 연결했다. 관련11전체파일400수집/실행/통과·신규13·전체33,804는수집만/새소스전수0이다. 초기363/31오류·직전f90의정확한4,986합집합과마지막준비오류1은보존/최신에미가산이다. 실제metadata26확인·쓰기0·933/3ab/SQL66/lock/원본11/동결45/보존35DB유지다.

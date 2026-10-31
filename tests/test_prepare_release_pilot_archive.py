@@ -9,9 +9,11 @@ from pathlib import Path
 from uuid import uuid4
 
 import pytest
+from gpu_platform.entrypoints.deployment_config import SCHEMA_VERSION
 from gpu_platform_evidence import canonical, digest
 from test_release_pilot_kubernetes_bundle import arguments, load, manifest  # noqa: F401
 
+from scripts import prepare_release_pilot_archive as archive
 from scripts.prepare_release_pilot_archive import prepare
 from scripts.release_pilot_kubernetes_bundle import ARCHIVE_MOUNT, observation_archive_pvc, render
 
@@ -57,6 +59,27 @@ def apply_patch_to_snapshot(value, operations):
             assert op["op"] == "replace"
             target[path[-1]] = op["value"]
     return value
+
+
+@pytest.mark.parametrize(
+    "schema_version", [*range(SCHEMA_VERSION - 5, SCHEMA_VERSION), SCHEMA_VERSION + 1]
+)
+def test_noncurrent_schema_rejected_before_private_CAS_generation(
+    snapshots, monkeypatch, schema_version
+):
+    values, kwargs = snapshots
+    config = json.loads(base64.b64decode(values[0]["data"]["config.json"]))
+    config["schema_version"] = schema_version
+    values[0]["data"]["config.json"] = base64.b64encode(canonical(config)).decode()
+    before = digest(values)
+
+    def unexpected(*args, **kwargs):
+        pytest.fail("noncurrent schema must be rejected before private CAS generation")
+
+    monkeypatch.setattr(archive, "canonical", unexpected)
+    with pytest.raises(ValueError, match="^ArchiveConfigDrift$"):
+        prepare(*values, **kwargs)
+    assert digest(values) == before
 
 
 def test_exact_prepare_replay_and_concurrent_generation_preserve_other_material(snapshots):

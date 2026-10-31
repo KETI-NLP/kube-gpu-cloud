@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 현재 schema를 공통 기준에 연결
+## v0.829 후속 현재 — 유지보수 schema 고정 제거·정확한 migration 기대
+
+[구현·실패·검증·다음](operating-maintenance-current-schema.md) · [검증](../evidence/operating-maintenance-current-schema-2026-10-31.json).
+제품migration066은유지·시험완료064기대만현재역할/정확journal로보강했다. 자격/archive 준비의옛064도공통066에연결·나머지operator AST/current/UID/CAS/이력/분리역할/회계는유지다. TEST자식경로는상속보존만추가·관련11파일408통과/새14·전체33,818수집만/새소스전수0이다. 직전전수3,981/실패1과첫관련407/실패1은보존/미가산·933/3ab/SQL66/lock/원본11/동결45/보존35DB유지·실제변경0이다.
+다음전수는미검증파일을먼저보되전체ID선택/파일내순서는유지하고이전소스통과를이월하지않는다. P1-O3/R2 앞선scoped범위확인·원래UID/current/replay/같은scope·gateway연결/소비자handoff → 실제GPU/관측/기존 비영정산/다중노드 → 동일P2/P3/RC잔여다. 완료설치반복·선택기능gate추가0·첫배포판미완료다.
+
+## v0.829 후속 이력 — 현재 schema를 공통 기준에 연결
 
 [구현·회귀·실패/수용 구분·다음](operating-access-supply-current-schema.md) · [검증](../evidence/operating-access-supply-current-schema-2026-10-31.json).
 초기 공급/직접 런타임 전환의 오래된064 조건만 공통066에 연결해 정상 설치 입력 거절을 고쳤다. CAS/current/원래 이력·분리 역할·회계/안전 조건은 유지한다. 관련11파일400통과/새13·전체33,804수집만/새소스전수0·초기363/31오류 및 이전f90 합집합4,986은보존/최신에미가산이다. 제품933/3ab·SQL66/lock/원본11/동결45/보존35DB 유지·실제26metadata확인/변경0이다.

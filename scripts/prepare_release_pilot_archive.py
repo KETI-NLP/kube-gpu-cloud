@@ -16,6 +16,7 @@ from uuid import UUID
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from gpu_platform.entrypoints.deployment_config import SCHEMA_VERSION  # noqa: E402
 from gpu_platform_evidence import canonical, digest  # noqa: E402
 
 from scripts.exact_artifact_files import read_private  # noqa: E402
@@ -116,7 +117,7 @@ def prepare(
     check(
         config.get("contract") == "gpu-platform-pilot-deployment/v1"
         and config.get("profile") == "pilot"
-        and config.get("schema_version") == 64
+        and config.get("schema_version") == SCHEMA_VERSION
         and config.get("observation_archive") in (None, archive),
         "ArchiveConfigDrift",
     )

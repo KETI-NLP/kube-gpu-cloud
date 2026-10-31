@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-31 현재 — 현재 schema 공급/전환·관련11전체파일400
+## 2026-10-31 현재 — 유지보수 현재 schema·관련11전체파일408
+
+[계약·시험·중간실패·다음](../../design/operating-maintenance-current-schema.md) · [검증](../../evidence/operating-maintenance-current-schema-2026-10-31.json).
+최종11파일408수집/실행/통과·새14·실패/오류/skip/잔여TMP PG0·같은4,689SHA다. prefix065/066·owner/lock/중단복구·자격/archive현재입력/61..65·67거절·CAS/자식exit77재개·복원/권한catalog를 로컬 TLS/새 /tmp PG/TEST효과로검증했다. 전체33,818은수집만/새소스전수0·직전33,804ID+14를대조했다. 직전9c3,981/실패1과첫관련407/pytest경로실패1은보존/미가산이다.
+다음전수는원래16개terminal/PG0를확인한뒤현재전체ID를새로선택·이전통과이월0·미검증파일먼저/파일내순서유지다. 기존TLS도구5·자식fixture bridge/로컬kubectl을재사용·설치/다운로드/실제GPU·DB·자격·PVC변경0이다. P1실제연결→동일P2/P3/RC잔여·첫배포판미완료다.
+
+## 2026-10-31 이력 — 현재 schema 공급/전환·관련11전체파일400
 
 [계약·실패/정확한 집계·다음](../../design/operating-access-supply-current-schema.md) · [검증](../../evidence/operating-access-supply-current-schema-2026-10-31.json).
 최종11파일400수집/실행/통과·신규13·실패/오류/skip/잔여TMP PG0·같은4,687SHA다. 현재066수용·양쪽61..65/67조기거절·원래 입력/이력·CAS/응답유실/경쟁/자식재시작·worker/DB/철회를로컬검증했다. 전체33,804는수집만/새소스전수0·직전33,791 ID+13을대조했다. 초기394수집/363통과/31전환준비오류와직전f90 합집합4,986·마지막schema준비오류1은보존/최종미가산이다.

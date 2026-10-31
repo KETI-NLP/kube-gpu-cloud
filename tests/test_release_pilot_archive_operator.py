@@ -397,7 +397,13 @@ operator.execute(directory, value['plan_sha256'], kubeconfig, 'install', runner=
 """
     env = {
         **os.environ,
-        "PYTHONPATH": os.pathsep.join((str(Path.cwd()), str(Path.cwd() / "tests"))),
+        "PYTHONPATH": os.pathsep.join(
+            (
+                str(Path.cwd()),
+                str(Path.cwd() / "tests"),
+                *(path for path in os.environ.get("PYTHONPATH", "").split(os.pathsep) if path),
+            )
+        ),
     }
     result = subprocess.run(
         [sys.executable, "-c", child, str(p.directory), str(p.kubeconfig), str(state_path)],

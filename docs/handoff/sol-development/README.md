@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 초기 접근 공급/전환의 현재 schema 수용
+## v0.829 후속 현재 — 유지보수 준비/시험의 현재 schema 정합성
+
+[변경·실제 시험·실패/다음](../../design/operating-maintenance-current-schema.md) · [검증](../../evidence/operating-maintenance-current-schema-2026-10-31.json).
+자격/archive 준비의옛064조건을공통066에연결·운영migration066은변경하지않고시험기대값을현재역할/정확journal로보강했다. 기존062/SQL064복구·current/UID/CAS/이력/회계유지·TEST자식경로상속보존이다. 관련11파일408통과/신규14·전체33,818수집만/새소스전수0·직전9c3,981/실패1과첫관련407/실패1은보존/최신미가산이다. 제품933/3ab/SQL66/lock/원본11/동결45/보존35DB유지·실제cluster/DB/PVC/자격/GPU변경0이다.
+다음은고정소스전수(미검증파일먼저/전체ID유지/이월0)와P1-O3/R2 앞선scoped범위확인후원래렌더/UID/current/replay·같은Draft/scope/gateway연결/소비자handoff → 실제source/GPU/raw/비영정산/다중노드 → 동일P2/P3/RC다. 첫배포판미완료다.
+
+## v0.829 후속 이력 — 초기 접근 공급/전환의 현재 schema 수용
 
 [구현·중간실패·검증수준·다음](../../design/operating-access-supply-current-schema.md) · [검증](../../evidence/operating-access-supply-current-schema-2026-10-31.json).
 초기 공급/직접 전환의 옛064 고정을 공통066 상수로 연결·나머지operator/current/UID/CAS/이력은유지다. 관련11전체파일400통과/신규13·전체33,804수집만/새소스전수0이다. 초기363/31오류 및 직전f90 합집합4,986통과/마지막 준비오류1은보존·최신에미가산이다. 실제인증/metadata26확인·변경0·제품933/3ab/SQL66/lock/원본11/동결45/보존35DB유지다.
