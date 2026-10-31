@@ -1,6 +1,14 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 초기 bootstrap 두 원래 exit1 보존·자기4UID 정리 완료
+## v0.829 후속 현재 — Spark 원래 정상 close·S1 준비 이력 보존·자기8UID 정리
+
+[실제 수명·정리·경계·다음](../../design/operating-native-parent-envelope.md) · [검증](../../evidence/operating-native-parent-envelope-2026-10-31.json).
+13cap 첫 시도는 두 실제 exit1 뒤 정리했다. 새14cap 명시적 시도의 Spark는 원래 bootstrap/S1 metadata/미래 Go child 이미지 준비/current 양성·W1은 리더 TLS template 재작성 실패 exit1이었다. Spark만 준비됐으므로 중앙 admission/activation/GPU 사용자/LWS/예약/정산0이다.
+Spark는 같은 원래 port close1회와 followup의 FD 종료/namespace 원복/자격 제거·exec exit0을 확인했다. no_runtime_attempt=true지만 no_S1_or_GPU_effects=false·normal_route_restoration_checked=false다. 원래 S1 journal은 readonly header/head/operations0을 대조해 보존했다. 이를 S1 이력 부재·실행 후 route 복구·물리 반환으로 표시하지 않는다.
+두 시도의 holder4/정책4만 원래 UID/RV로 정리·node metadata에서 해당 Pod mount 부재/빈 stage를 확인했다. 기존3정책/quota spec used0/pilot/중앙 Draft rev1 미예약·source/key/epoch/원문·DB/PVC/Unknown/Credit 유지다. 비공개 증거는 operating-network-bootstrap-20261031와 operating-native14-bootstrap-20261031에 보존·audit330이다. 자격/키/Memory/private packet은 복사·커밋하지 않았다.
+관련27전체파일 양 환경 각902통과·전체33,662 수집만/전수0·SQL66/lock/원본11/동결45/보존35DB 유지다. 다음은 리더 TLS_ROOT 재작성 보존/실패 시험 → 새 명시적 원래 양쪽 실제 GPU/LWS/TLS·독립 증거·기존 비영 정산/다중노드 → 동일P2/P3/RC·최종 전수다. 종료 child/과거 S1 채택이나 완료 설치/이미지 반복 없이 진행한다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 초기 bootstrap 두 원래 exit1 보존·자기4UID 정리 완료
 
 [실제 실패/수정·복구·경계·다음](../../design/operating-holder-network-current.md) · [검증](../../evidence/operating-holder-network-current-2026-10-31.json).
 실제 holder UID Spark `70114c06-e22b-49f1-9794-7c8b70d0b02b`/W1 `e4efe78a-ace3-4103-924e-3329af28b385`에서 원래 packet2를 전송했으나 첫 HTTPS bootstrap 신원 확인에서 timeout·원래 exec2 실제 exit1이었다. S1/namespace/Go 진입 전 trace를 보존했다. 관찰 timeout이나 API404로 종료/반환을 추정하지 않았고 정상 native close/restore receipt를 만들지 않았다.

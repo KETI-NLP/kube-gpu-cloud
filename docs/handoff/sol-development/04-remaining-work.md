@@ -1,6 +1,13 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 실제 초기 프레임 실패 원인 보정·GPU/정산 수용 잔여
+## v0.829 후속 현재 — Spark 실제 bootstrap 준비 수용·리더 TLS 재작성 보정이 다음
+
+[구현·실제 수용/실패·시험·정리](../../design/operating-native-parent-envelope.md) · [검증](../../evidence/operating-native-parent-envelope-2026-10-31.json).
+native-image/GPU parent14와 holder13의 FSETID 불일치를 보정·정확14 선언을 Popen/intent/자격 전에 검사한다. 실제 새14cap 양쪽 envelope 통과·Spark 원래 bootstrap/S1 metadata/Go child 이미지 준비/current/정상 close·exit0을 수용했다. W1은 TLS mount를 template 재작성에서 잃어 중단됐고 paired admission/GPU 사용자 실행/LWS/예약/정산은 미수용이다.
+관련27전체파일 양 환경 각902수집/실행/통과·새20·전체33,662 수집만/전수0·audit330/직전291 SHA다. 자기8UID 정리·Spark 원래 S1 header/head/operations0 보존·기존3정책/quota used0/pilot/Draft 미예약·SQL66/lock/원본11/동결45/보존35DB 유지다.
+**다음 필수 P1-O3/R2:** 독립 리더 TLS_ROOT mount를 kubelet template 재작성에도 정확히 보존한다. 리더 TLS/worker 비TLS·누락/중복/외부 host_path/변조·원본 비변경·전체 재작성 시험 → 새 명시적 실제 원래 양쪽 bootstrap/member/GPU/LWS/사용자 TLS·독립 allocation/반환·raw/headACK/current/유실·재전송·재시작/기존 비영 정산/지원 다중노드다. 그 뒤 동일P2 공식 여정 → P3 배포/장애/복구/RC·최종 전수다. 완료 설치/이미지·종료 child/과거 S1을 반복/채택하지 않는다. 첫 배포판 미완료·physical_backing_verified=false다.
+
+## v0.829 후속 이력 — 실제 초기 프레임 실패 원인 보정·GPU/정산 수용 잔여
 
 [구현·실제 실패/수정·시험·복구](../../design/operating-holder-network-current.md) · [검증](../../evidence/operating-holder-network-current-2026-10-31.json).
 실제 holder2와 원래 transport/capacity/관측 preflight를 연결했다. CNI 상태3개를 현재 PodStatus와 검증·고정하되 기존 선언 metadata/UID/spec/권한을 보존한다. 원래 pair packet2 전송 후 bootstrap 통신 timeout으로 두 실제 exec exit1을 확인했다. S1·Go activation·GPU/LWS·중앙 예약/정산은 미수용이다.

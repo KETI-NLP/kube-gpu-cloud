@@ -1,4 +1,13 @@
-# v0.829 후속 현재 — 실제 holder/CNI 수용·초기 통신 실패 보정과 TLS 검증
+# v0.829 후속 현재 — native14 선언 보정·Spark 실제 bootstrap 준비/정상 종료 수용
+
+[계약·실제 실패/수용·시험·보존·다음](operating-native-parent-envelope.md) · [검증](../evidence/operating-native-parent-envelope-2026-10-31.json).
+현재 egress/TLS를 적용한 실제13cap 시도에서 누락 FSETID를 확인했다. 기존 이미지/GPU parent 합집합14로 선언을 보정하고3cap/옛13cap/과도·중복은 Popen/intent/자격 전 거절한다. native mask·현재 권한·원래 FD 검사는 유지다.
+새 명시적14cap 시도에서 양 노드 envelope 통과·Spark 원래 bootstrap/S1 metadata/미래 Go child 이미지 준비/current poll을 실제 수용했다. workstation1은 리더 TLS mount를 kubelet template 재작성에서 지워 다음 계약에 거절됐다. paired admission·activation/GPU 사용자 실행/LWS/예약/정산은0이다.
+Spark는 원래 close1회·namespace/FD/자격 정상 정리·exit0을 확인하고 S1 원래 header/head/operations0을 readonly 검증·보존했다. 두 시도의 자기8UID 정리·기존3정책/quota used0/pilot/중앙 Draft rev1 미예약 유지다. 관련27전체파일 소스/별도933 각각 **902수집/실행/통과**·같은4,662 SHA·새20·합산0·전체 **33,662는 수집만/전수0**·audit330/직전291 SHA다.
+
+다음 P1-O3/R2: 독립 리더 TLS_ROOT mount를 재작성에도 정확히 보존하고 리더/worker·누락/중복/외부 경로/변조·전체 재작성 시험을 추가한다. 완료 설치/이미지·과거 S1/종료 child를 재생성/채택하지 않고 새 명시적 실제 원래 양쪽 bootstrap/member/GPU/LWS/TLS·독립 증거/raw/headACK/current/유실·재전송·재시작/기존 비영 정산·다중노드 → 동일P2/P3/RC·최종 전수다. 첫 배포판 미완료·physical_backing_verified=false다.
+
+# v0.829 후속 이력 — 실제 holder/CNI 수용·초기 통신 실패 보정과 TLS 검증
 
 [구현·실제 실패/수정·시험·정리·다음](operating-holder-network-current.md) · [검증](../evidence/operating-holder-network-current-2026-10-31.json).
 실제 원래 holder2/현재 transport·capacity/observer preflight를 연결했다. CREATE 뒤 Calico 상태3개만 현재 PodStatus와 검증·고정하도록 보정하고 나머지 선언 metadata/UID/spec/권한 검사는 유지했다. pair packet2는 실제 전송했으나 두 원래 exec가 bootstrap 신원 확인 통신 timeout으로 실제 exit1이었다. S1/Go activation·GPU/LWS·중앙 예약/정산은0이다.

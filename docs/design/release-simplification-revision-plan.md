@@ -1,6 +1,13 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 정상 CNI 상태와 선언 권한 분리·현재 주소만 egress 연결
+## v0.829 후속 현재 — 실제 필요한14cap과 관찰3cap 분리·생성 전 선언 거절
+
+[구현·실제 수용/다음 결함·시험](operating-native-parent-envelope.md) · [검증](../evidence/operating-native-parent-envelope-2026-10-31.json).
+기존 native-image/GPU parent14 계약과 holder13 선언 불일치를 FSETID1개로 보정했다. 장치 관찰3cap은 유지하되 native 생성에 쓰지 않으며 정확한14 이외는 Popen/intent/자격 전 거절한다. native/현재 권한 검사를 풀거나 옛 Pod/FD를 다시 쓰지 않는다.
+실제 새14cap 시도에서 Spark 원래 bootstrap/S1 metadata/Go child 이미지 준비/current/정상 close·exit0을 수용했다. W1의 다음 TLS mount 재작성 결함은 별도 잔여이며 사용자 GPU/LWS/정산 수용으로 올리지 않는다. 자기8UID 정리·Spark 원래 S1 이력 보존·기존 pilot/회계 유지다.
+관련27전체파일 양 환경 각902수집/실행/통과·새20·전체33,662는 수집만/전수0·audit330이다. 다음은 리더 TLS 독립 선언 보존/전체 재작성 시험 → 실제 원래 양쪽 member/GPU/LWS/TLS/독립 증거·기존 비영 정산/다중노드 → 동일P2/P3/RC·최종 전수다. 완료 설치/이미지 반복·선택 기능 추가 없이 첫 배포판 목표를 유지한다.
+
+## v0.829 후속 이력 — 정상 CNI 상태와 선언 권한 분리·현재 주소만 egress 연결
 
 [실제 원인·보정·시험·정리·다음](operating-holder-network-current.md) · [검증](../evidence/operating-holder-network-current-2026-10-31.json).
 실제 CREATE 뒤 CNI가 쓰는 상태3개까지 선언 metadata와 무조건 동일해야 했던 거절을 보정했다. 현재 PodStatus와 검증·첫 snapshot을 고정하며 선언 label/보안 annotation·UID/spec/권한·원래 FD 경계는 유지한다. 기존3정책/전체 namespace를 열지 않고 현재 Service/Endpoint/Pod UID·exact holder selector의 TCP만 계획한다. 새 권위/회계기·높은 kubeconfig·driver/reset이 해법이 아니다.

@@ -1,6 +1,13 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 실제 holder와 초기 실패 검증·현재 API 경로 보정 수용
+## v0.829 후속 현재 — native14 보정·Spark 원래 준비/정상 종료 수용·리더 TLS 잔여
+
+[계약·실제/로컬·정리·다음](../../design/operating-native-parent-envelope.md) · [검증](../../evidence/operating-native-parent-envelope-2026-10-31.json).
+실제13cap 실패에서 FSETID 누락을 확인·기존14cap 계약에 맞추고 생성 전 정확한 native 선언을 검사한다. 새14cap 실제 시도에서 Spark 원래 bootstrap/S1 metadata/Go child 이미지 준비/current/정상 close·exit0을 수용했다. W1은 TLS mount 재작성 결함에 중단·양쪽 admission/activation/GPU 사용자/LWS/예약/정산0이다.
+관련27전체파일 소스/별도933 각902수집/실행/통과·같은4,662 SHA·새20·전체33,662 수집만/전수0·audit330/직전291 SHA다. 자기8UID 정리·Spark S1 원래 header/head/operations0 readonly 보존·기존3정책/quota used0/pilot/Draft 미예약·SQL66/lock/원본11/동결45/보존35DB 유지다.
+다음은 독립 리더 TLS_ROOT의 재작성 보존·리더/worker/실패·전체 재작성 시험 → 실제 원래 양쪽 member/GPU/LWS/TLS/독립 증거/raw/headACK/current/유실·재전송·재시작/기존 비영 정산/다중노드 → 동일P2/P3/RC·최종 전수다. 완료 설치/이미지·종료 child/과거 S1을 재생성/채택하지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 holder와 초기 실패 검증·현재 API 경로 보정 수용
 
 [계약·실제 실패/수정·시험·복구·다음](../../design/operating-holder-network-current.md) · [검증](../../evidence/operating-holder-network-current-2026-10-31.json).
 실제 holder2/원래 transport·capacity·관측 preflight·pair packet2까지 연결했다. CNI 상태3개를 현재 PodStatus와 검증·고정하도록 보정했다. 두 실제 exec는 namespace/S1/Go 진입 전 API 통신 timeout으로 exit1이었다. 옛 holder selector/API 주소에 묶인 egress를 현재 exact endpoint 정책2로 보정해 같은 두 holder 각각 TLS3peer를 통과했다. token 전송/packet 재전송0·자기4UID 정리·노드 Memory mount 부재/빈 stage·기존 pilot/정책/quota/Draft 미예약 유지다.

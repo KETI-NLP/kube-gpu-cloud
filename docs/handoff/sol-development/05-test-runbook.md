@@ -1,6 +1,13 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-31 현재 — 관련27파일 양 환경882·실제 holder 실패/egress 수정/TLS 수용
+## 2026-10-31 현재 — 관련27파일 양 환경902·Spark 실제 준비/정상 종료 수용
+
+[시험·실제 증거 수준·정리·다음](../../design/operating-native-parent-envelope.md) · [검증](../../evidence/operating-native-parent-envelope-2026-10-31.json).
+안정화한4,662 SHA의27전체파일 소스/별도933 각902수집/실행/통과·JUnit 일치·실패/오류/skip/잔여 TMP PG0·합산0이다. 신규20은 정확14cap/기존 mask 합집합1·각 누락14·관찰/native 분리1·Popen/intent 전 거절4다. 전체33,662는 수집만/전수0·기존33,642 ID 유지다. Ruff/format3·scoped mypy2·diff 통과·예비114 미가산·잘못된 직접 pytest import 수집오류2/실행0은 별도다.
+실제13cap 시도2exit1 뒤 새14cap 시도에서 양쪽 envelope 통과·Spark 원래 bootstrap/S1 metadata/Go child 이미지 준비/current/정상 close·namespace/자격 정리·exit0을 수용했다. W1 리더 TLS template 재작성 실패 exit1·activation/GPU 사용자/LWS/예약/정산0이다. 자기8UID 정리·Spark 원래 S1 header/head/operations0 readonly 보존을 검증했다. metadata/Ready/Go 이미지 준비/종료를 물리 반환으로 올리지 않는다.
+다음은 리더 TLS/worker 비TLS·누락/중복/외부 경로/변조·비변경/전체 재작성 시험 후 새 명시적 원래 양쪽 실제 bootstrap/member/GPU/LWS/TLS·독립 증거/raw/headACK/유실·재전송·재시작/기존 비영 정산/다중노드 → 동일P2/P3/RC·최종 고정 전수다. 완료 설치/이미지는 반복하지 않는다.
+
+## 2026-10-31 이력 — 관련27파일 양 환경882·실제 holder 실패/egress 수정/TLS 수용
 
 [시험·실제 실패/수정·정리·다음](../../design/operating-holder-network-current.md) · [검증](../../evidence/operating-holder-network-current-2026-10-31.json).
 최종27전체파일은 같은4,660 SHA에서 소스/별도 기존933 설치 각각882수집/실행/통과·JUnit 사례 일치·실패/오류/skip/잔여TMP PG0·합산0이다. 새50(CNI25/egress25)·전체33,642는 수집만/전수0·기존33,592 ID 유지다. 예비94중93/1 TEST fixture 실패·그 뒤94통과·중간26파일 각857·egress25·초기33,617 수집은 별도 보존·미가산이다.

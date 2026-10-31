@@ -21,6 +21,7 @@ NATIVE_CAPS = CAPS | {
     "CHOWN",
     "DAC_OVERRIDE",
     "FOWNER",
+    "FSETID",
     "KILL",
     "SETGID",
     "SETUID",
@@ -107,6 +108,20 @@ def readback(pod, row):
                 name="NVIDIA_DRIVER_CAPABILITIES", value="compute,utility"
             ),
         }
+    )
+
+
+def native_readback(pod, row):
+    """The native-frame parent needs the exact declared 14-cap union.
+
+    Device-view planning may use the original three inspection capabilities,
+    but those cannot start the native image/GPU bootstrap. FSETID preserves
+    foreign-group set-ID metadata; it is not SETFCAP or allocation authority.
+    Never rewrite a live or old Pod, add capabilities, or relax the native mask.
+    """
+    readback(pod, row)
+    check(
+        set(pod["spec"]["containers"][0]["securityContext"]["capabilities"]["add"]) == NATIVE_CAPS
     )
 
 

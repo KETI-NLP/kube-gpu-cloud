@@ -256,10 +256,63 @@ def test_unreviewed_vendor_controls_cannot_activate_with_the_selected_runtime(na
         m.readback(selected, row)
 
 
+def test_native_parent_names_exactly_match_existing_GPU_and_image_envelope():
+    from gpu_platform_agent.runtime_daemon_process import NATIVE_IMAGES, execution_capabilities
+    from gpu_platform_agent.runtime_gpu_current import GPU_ADMISSION_CAPS
+
+    bits = {
+        "CHOWN": 0,
+        "DAC_OVERRIDE": 1,
+        "FOWNER": 3,
+        "FSETID": 4,
+        "KILL": 5,
+        "SETGID": 6,
+        "SETUID": 7,
+        "SETPCAP": 8,
+        "NET_ADMIN": 12,
+        "NET_RAW": 13,
+        "SYS_CHROOT": 18,
+        "SYS_PTRACE": 19,
+        "SYS_ADMIN": 21,
+        "MKNOD": 27,
+    }
+    assert len(m.NATIVE_CAPS) == 14 and m.NATIVE_CAPS == bits.keys()
+    assert sum(1 << bits[n] for n in m.NATIVE_CAPS) == (
+        GPU_ADMISSION_CAPS | execution_capabilities(NATIVE_IMAGES)
+    )
+    assert "SETFCAP" not in m.NATIVE_CAPS and "BPF" not in m.NATIVE_CAPS
+
+
+@pytest.mark.parametrize("missing", sorted(m.NATIVE_CAPS))
+def test_native_missing_capability_is_not_a_declaration_or_automatic_plan_rewrite(missing):
+    original = pod()
+    original["spec"]["containers"][0]["securityContext"]["capabilities"]["add"] = sorted(
+        m.NATIVE_CAPS - {missing}
+    )
+    before = copy.deepcopy(original)
+    with pytest.raises(ValueError):
+        m.plan(original, klass(), GPU)
+    assert original == before
+
+
+def test_inspection_only_device_plan_is_valid_but_not_native_bootstrap_permission():
+    row = klass()
+    value = m.plan(pod(), row, GPU)
+    before = copy.deepcopy(value)
+    m.readback(value, row)
+    with pytest.raises(ValueError):
+        m.native_readback(value, row)
+    assert value == before
+
+
 def transport(factory):
     old, row, events, expected = factory()
     rc = klass()
-    planned = m.plan(pod(), rc, GPU)
+    native = pod()
+    native["spec"]["containers"][0]["securityContext"]["capabilities"]["add"] = sorted(
+        m.NATIVE_CAPS
+    )
+    planned = m.plan(native, rc, GPU)
     row["spec"] = copy.deepcopy(planned["spec"])
     row["metadata"].update(planned["metadata"])
     holder = dict(old.holder, object=planned)
@@ -278,6 +331,30 @@ def transport(factory):
         old.directory.parent / str(uuid4()),
     )
     return old, row, events, expected, rc, args, current_class
+
+
+@pytest.mark.parametrize("fault", ["inspection-only", "old13", "extra", "duplicate"])
+def test_native_transport_rejects_incomplete_or_broader_declared_caps_before_any_child(
+    factory, fault
+):
+    _, row, events, expected, _, args, reader = transport(factory)
+    selected = args[2]["object"]
+    caps = selected["spec"]["containers"][0]["securityContext"]["capabilities"]
+    if fault == "inspection-only":
+        caps["add"] = sorted(m.CAPS)
+    elif fault == "old13":
+        caps["add"].remove("FSETID")
+    elif fault == "extra":
+        caps["add"].append("SETFCAP")
+    else:
+        caps["add"].append("FSETID")
+    row["spec"] = copy.deepcopy(selected["spec"])
+    value = OriginalInstallerTransport(*args, read_gpu_runtime_class=reader)
+    with pytest.raises(ValueError):
+        value.launch_once(lambda: None, expected)
+    assert value.child is value.startup is None and not value.attempted
+    assert not (value.directory / "launch-intent.json").exists()
+    assert events == ["GET", "RuntimeClassGET"]
 
 
 def test_planned_transport_requires_explicit_current_class_reader_before_any_effect(factory):

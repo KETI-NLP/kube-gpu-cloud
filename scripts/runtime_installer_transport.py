@@ -197,9 +197,9 @@ class OriginalInstallerTransport:
         check(set(container["state"]) == {"running"} and bool(container["state"]["running"]))
         check(container["imageID"] == self.holder["image_id"])
         if self.read_gpu_runtime_class is not None:
-            from scripts.runtime_installer_gpu_access import readback
+            from scripts.runtime_installer_gpu_access import native_readback
 
-            readback(row, self.read_gpu_runtime_class())
+            native_readback(row, self.read_gpu_runtime_class())
             self._owner()
         # Only a fully checked Running/Ready holder can establish this pin.
         # A failed access/current read never relaxes declared metadata or spec.
