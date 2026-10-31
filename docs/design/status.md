@@ -1,4 +1,13 @@
-# v0.829 후속 현재 — 보조6Pod 최소 예산 구현·실제 quota 부족 해소
+# v0.829 후속 현재 — 양 노드 시작 대기 보정·Spark 관측 이미지 실제 갱신 수용
+
+[구현·실제/로컬 결과·실패·복구·다음](operating-original-pair-bootstrap.md) · [검증](../evidence/operating-original-pair-bootstrap-2026-10-31.json).
+원래 startup2의 불변 입력을 모두 검증·같은 capacity preflight/정책 재검사 후 ready 대기 없이 양쪽에 전송하도록 구현했다. 부분 실패/timeout은 같은 원래 handle을 보존하며 자동 재전송·닫기·회계 변경이 없다. 이는 로컬 수용이며 실제 native 시작은 아직이다.
+Spark 옛 관측 이미지32모듈 중4불일치를 확인하고 같은933 wheel/동결 의존성/같은 digest base로 관측 이미지만 갱신했다. 실제 TLS import1·공식 ref/content 검증·CPU smoke exit0/restart0·새32/32일치·자기 임시5UID 정리까지 완료했다. W1 기존32/32 이미지는 재사용·기존 이미지/제품/DB/Unknown/quota 보존이다.
+관련25전체파일 소스/별도 기존933 설치 환경 각각 **777수집/777실행/777통과**·같은4,656 SHA·JUnit 일치·합산0·새28이다. 전체 **33,592는 수집만/전수0**·기존33,564 ID 유지다. audit198/직전184/이전288·781 SHA·SQL66/lock/원본11/동결45/보존35DB 유지다.
+
+다음 필수 P1-O3/R2: 완료 quota/설치/FIRST/mount/이미지 import는 반복하지 않고 현재 자격/source/pin/공간 → 같은 실제 원래 holder/installer→Go child/live FD에 capacity·pair 전송·검증 이미지2를 명시 연결한다. 실제 GPU/LWS/사용자 TLS·독립 증거·raw/headACK/current·유실/재전송/재시작·기존 비영 원자 정산/다중노드 → 동일P2 공식 사용자 여정 → P3 배포/복구/RC·최종 전수다. 첫 배포판 미완료·physical_backing_verified=false다.
+
+# v0.829 후속 이력 — 보조6Pod 최소 예산 구현·실제 quota 부족 해소
 
 [계약·실제/로컬 결과·복구·다음](operating-support-capacity.md) · [검증](../evidence/operating-support-capacity-2026-10-31.json).
 실제 holder2와 기존 NRI/publisher renderer의 자원·상주 init·16phase를 연결했다. 같은 system namespace/quota UID에 현재 권한·UID/RV/full-spec CAS·server dry-run 후 PATCH1회로 pods2→6/limits2→5CPU·2Gi→3584Mi만 증가했다. requests1CPU·1Gi/tenant quota·DB·Unknown·Credit은 그대로다.

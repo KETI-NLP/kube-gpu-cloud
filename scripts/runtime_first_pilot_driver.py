@@ -47,6 +47,7 @@ class FirstPilotDriver:
         self.pin = self._policy()
         self.sequence = None
         self.admission_attempted = False
+        self.pair_bootstrap_attempted = False
         self.closed = False
         self.index = 0
         self._save(
@@ -96,10 +97,13 @@ class FirstPilotDriver:
 
     def bootstrap_once(self, uid, inputs):
         self._owner()
+        self._bootstrap_raw_once(uid, packet(inputs))
+
+    def _bootstrap_raw_once(self, uid, raw):
+        self._owner()
         check(not self.admission_attempted and uid in self.startups)
         startup = self.startups[uid]
         check(not startup.write_attempted)
-        raw = packet(inputs)
         self._save(
             "bootstrap-intent",
             dict(
@@ -111,6 +115,30 @@ class FirstPilotDriver:
         )
         startup.send(raw)
         self._owner()
+
+    def bootstrap_pair_once(self, inputs):
+        """Validate both, recheck prerequisites, then send BOTH before any wait.
+
+        Original image preparation can be slow; do not serialize one node's
+        cache wait ahead of the other's original request. A pending reply keeps
+        its same startup/pipe. Partial sends keep all original objects and may
+        never replay this pair; observation/rollback/closure stay explicit.
+        """
+        self._owner()
+        check(not self.pair_bootstrap_attempted and not self.admission_attempted)
+        check(type(inputs) is dict and set(inputs) == set(self.startups))
+        check(all(not s.write_attempted for s in self.startups.values()))
+        packets = {uid: packet(inputs[uid]) for uid in self.startups}
+        for uid, raw in packets.items():
+            self.startups[uid].validate_packet(raw)
+        self.preflight()  # SAME observer/capacity before any private wire write.
+        self._owner()
+        for uid, raw in packets.items():
+            self.startups[uid].validate_packet(raw)  # Catch drift across prerequisite reads.
+        self.pair_bootstrap_attempted = True  # BEFORE the first intent/send.
+        self._save("pair-bootstrap-intent", dict(node_uids=sorted(packets), automatic_retry=False))
+        for uid, raw in packets.items():
+            self._bootstrap_raw_once(uid, raw)
 
     def observe_bootstrap(self, uid):
         self._owner()
@@ -154,6 +182,7 @@ class FirstPilotDriver:
     def observe_members_once(self, owner, read_pods):
         self._owner()
         check(self.sequence is not None)
+        assert self.sequence is not None
         return self.sequence.observe_members_once(owner, read_pods)
 
     def advance_observer_once(self, uid):
@@ -167,26 +196,31 @@ class FirstPilotDriver:
     def launch_once(self):
         self._owner()
         check(self.sequence is not None)
+        assert self.sequence is not None
         return self.sequence.launch_once()
 
     def rollback(self):
         self._owner()
         check(self.sequence is not None)
+        assert self.sequence is not None
         return self.sequence.rollback()
 
     def observe_originals_once(self):
         self._owner()
         check(self.sequence is not None)
+        assert self.sequence is not None
         return self.sequence.observe_originals_once()
 
     def stop_group_once(self, owner, revision, key):
         self._owner()
         check(self.sequence is not None)
+        assert self.sequence is not None
         return self.sequence.stop_group_once(owner, revision, key)
 
     def observe_stop_once(self, owner):
         self._owner()
         check(self.sequence is not None)
+        assert self.sequence is not None
         return self.sequence.observe_stop_once(owner)
 
     def close(self):

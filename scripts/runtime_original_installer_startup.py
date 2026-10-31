@@ -106,7 +106,12 @@ class OriginalInstallerStartup:
         self.ready = None
         self.ready_pin = None
 
-    def send(self, raw):
+    def validate_packet(self, raw):
+        """Check the SAME private packet without writes, callbacks or consumption.
+
+        A pair can validate both original declarations before sending either.
+        This is not a scope/permission check; send still performs current checks.
+        """
         self.port._owner()
         check(not self.write_attempted and type(raw) is bytes and 0 < len(raw) <= 2 * 1024**2)
         check(canonical(self.expected) == self.pin)
@@ -161,6 +166,10 @@ class OriginalInstallerStartup:
         check(self.stage_policy == (self.credential_stage, id(self.before_send)))
         if self.before_send is not None:
             check(value["stage"] == self.credential_stage)
+
+    def send(self, raw):
+        self.validate_packet(raw)
+        if self.before_send is not None:
             self.before_send()
             self.port._owner()
             check(self.stage_policy == (self.credential_stage, id(self.before_send)))

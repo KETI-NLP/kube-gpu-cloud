@@ -17,6 +17,7 @@ import re
 import stat
 import subprocess
 import tarfile
+import tempfile
 import zipfile
 from pathlib import Path
 
@@ -306,10 +307,127 @@ def append_oci(base, reference, stage, destination, image_tag):
 
 def prepare(*, base, wheels, dependencies, uv, output, image_tag, runner=subprocess.run):
     base = Path(base)
+    check(base.stat().st_size == BASE_BYTES and sha(base) == BASE_SHA256)
+    return _prepare(
+        base=base,
+        wheels=wheels,
+        dependencies=dependencies,
+        uv=uv,
+        output=output,
+        image_tag=image_tag,
+        runner=runner,
+    )
+
+
+def materialize_frozen_base(layout, destination):
+    """The SAME immutable base as a closed OCI layout, not historical tar bytes.
+
+    No registry, extraction, arbitrary base selection, ARM execution or grant.
+    Each content byte stays pinned by BASE_REFERENCE and the full rootfs verifier.
+    Legacy prepare retains its original exact archive SHA/size check.
+    """
+    layout, destination = Path(layout), Path(destination)
+    with opened(str(layout), directory=True) as fd:
+        before = identity(os.fstat(fd))
+
+        def read(name):
+            with opened(str(layout / name), directory=False) as source:
+                info = os.fstat(source)
+                check(
+                    stat.S_ISREG(info.st_mode) and info.st_nlink == 1 and info.st_size <= MAX_FILE
+                )
+                with os.fdopen(os.dup(source), "rb") as stream:
+                    raw = stream.read(MAX_FILE + 1)
+                check(len(raw) == info.st_size and identity(os.fstat(source)) == identity(info))
+                return raw
+
+        check(json.loads(read("oci-layout")) == {"imageLayoutVersion": "1.0.0"})
+        index = json.loads(read("index.json"))
+        check(index.get("schemaVersion") == 2 and len(index.get("manifests", [])) == 1)
+        root = index["manifests"][0]
+        check(root["digest"] == BASE_REFERENCE.rsplit("@", 1)[1])
+        root = {key: root[key] for key in ("mediaType", "size", "digest")}
+        contents: dict[str, bytes] = {}
+
+        def blob(d):
+            digest = d["digest"]
+            check(type(digest) is str and re.fullmatch(r"sha256:[a-f0-9]{64}", digest))
+            name = "blobs/sha256/" + digest[7:]
+            raw = read(name)
+            check(type(d["size"]) is int and len(raw) == d["size"])
+            check(hashlib.sha256(raw).hexdigest() == digest[7:])
+            check(name not in contents or contents[name] == raw)
+            contents[name] = raw
+            return raw
+
+        manifest = json.loads(blob(root))
+        check(manifest.get("schemaVersion") == 2 and manifest.get("mediaType") == MANIFEST_MEDIA)
+        check(root["mediaType"] == MANIFEST_MEDIA and 0 < len(manifest["layers"]) <= 32)
+        blob(manifest["config"])
+        for layer in manifest["layers"]:
+            blob(layer)
+        expected = {*contents, "oci-layout", "index.json"}
+        files = set()
+        for p in layout.rglob("*"):
+            info = p.lstat()
+            check(stat.S_ISREG(info.st_mode) or stat.S_ISDIR(info.st_mode))
+            name = str(p.relative_to(layout))
+            check(name in expected or name in {"blobs", "blobs/sha256"})
+            if stat.S_ISREG(info.st_mode):
+                files.add(name)
+        check(files == expected and identity(os.fstat(fd)) == before)
+        contents["oci-layout"] = canonical(dict(imageLayoutVersion="1.0.0"))
+        contents["index.json"] = canonical(dict(schemaVersion=2, manifests=[root]))
+        with opened(str(destination.parent), directory=True):
+            out_fd = os.open(
+                destination, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600
+            )
+        with os.fdopen(out_fd, "wb") as stream:
+            with tarfile.open(fileobj=stream, mode="w", format=tarfile.PAX_FORMAT) as out:
+                for name, raw in sorted(contents.items()):
+                    entry = tarfile.TarInfo(name)
+                    entry.size, entry.mode = len(raw), 0o644
+                    out.addfile(entry, io.BytesIO(raw))
+            stream.flush()
+            os.fsync(stream.fileno())
+        check(identity(os.fstat(fd)) == before)
+    verified = _archive_tree(str(destination), BASE_REFERENCE, "arm64")
+    return dict(
+        reference=BASE_REFERENCE,
+        manifest_sha256=verified[0],
+        config_sha256=verified[1],
+        tree_sha256=verified[2],
+        archive_sha256=sha(destination),
+        archive_bytes=destination.stat().st_size,
+        execution_or_authority=False,
+    )
+
+
+def prepare_from_layout(
+    *, base, wheels, dependencies, uv, output, image_tag, runner=subprocess.run
+):
+    """Explicit offline encoding, never fallback after failed legacy preparation."""
+    with tempfile.TemporaryDirectory(prefix="gpu-arm-frozen-base.", dir="/tmp") as temporary:
+        archive = Path(temporary) / "base.tar"
+        receipt = materialize_frozen_base(base, archive)
+        return _prepare(
+            base=archive,
+            wheels=wheels,
+            dependencies=dependencies,
+            uv=uv,
+            output=output,
+            image_tag=image_tag,
+            runner=runner,
+            base_layout=receipt,
+        )
+
+
+def _prepare(*, base, wheels, dependencies, uv, output, image_tag, runner, base_layout=None):
+    base = Path(base)
     wheels = Path(wheels)
     dependencies = Path(dependencies)
     output = Path(output)
-    check(base.stat().st_size == BASE_BYTES and sha(base) == BASE_SHA256)
+    base_sha256 = sha(base)
     _archive_tree(str(base), BASE_REFERENCE, "arm64")
     payload = _runtime_payload(wheels, REPO)
     before_lock = sha(REPO / "uv.lock")
@@ -405,7 +523,7 @@ def prepare(*, base, wheels, dependencies, uv, output, image_tag, runner=subproc
     result.update(
         contract="gpu-platform-nri-arm64-offline-image/v1",
         architecture="arm64",
-        base_archive_sha256=BASE_SHA256,
+        base_archive_sha256=base_sha256,
         python_version="3.12.15",
         lock_sha256=before_lock,
         product_wheels={p.name: inputs[str(p)] for p in products},
@@ -418,6 +536,12 @@ def prepare(*, base, wheels, dependencies, uv, output, image_tag, runner=subproc
         registry_push_pull_or_Docker=False,
         security_scan_or_cluster_acceptance=False,
     )
+    if base_layout is not None:
+        check(
+            base_layout["reference"] == BASE_REFERENCE
+            and base_layout["archive_sha256"] == base_sha256
+        )
+        result["frozen_base_layout"] = base_layout
     _write_new(output / "provenance.json", (json.dumps(result, indent=2) + "\n").encode(), 0o600)
     return result
 
@@ -490,24 +614,34 @@ def main(argv=None):
     parser.add_argument(
         "--verify", help="Read-only verification of an already completed output directory"
     )
+    parser.add_argument("--base-layout", help="The same frozen base as a closed OCI directory")
     for name in ("base", "wheels", "dependencies", "uv", "output", "image-tag"):
         parser.add_argument("--" + name)
     args = parser.parse_args(argv)
     if args.verify:
         if any(
             getattr(args, key) is not None
-            for key in ("base", "wheels", "dependencies", "uv", "output", "image_tag")
+            for key in (
+                "base",
+                "base_layout",
+                "wheels",
+                "dependencies",
+                "uv",
+                "output",
+                "image_tag",
+            )
         ):
             parser.error("--verify cannot be combined with preparation inputs")
         result = verify_prepared(args.verify)
     else:
-        if any(
+        if (args.base is None) == (args.base_layout is None) or any(
             getattr(args, key) is None
-            for key in ("base", "wheels", "dependencies", "uv", "output", "image_tag")
+            for key in ("wheels", "dependencies", "uv", "output", "image_tag")
         ):
-            parser.error("preparation requires all six inputs")
-        result = prepare(
-            base=args.base,
+            parser.error("preparation requires exactly one base encoding and all five other inputs")
+        builder = prepare_from_layout if args.base_layout is not None else prepare
+        result = builder(
+            base=args.base_layout if args.base_layout is not None else args.base,
             wheels=args.wheels,
             dependencies=args.dependencies,
             uv=args.uv,

@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — system quota 수용·P1-O3/R2 원래 실제 실행 연결이 다음
+## v0.829 후속 현재 — pair 전송·현재 관측 이미지 수용·실제 원래 실행 잔여
+
+[구현·실제/로컬 결과·실패·복구](../../design/operating-original-pair-bootstrap.md) · [검증](../../evidence/operating-original-pair-bootstrap-2026-10-31.json).
+양 노드 입력 선검증/현재 preflight 뒤 두 전송을 ready 대기 전에 수행하도록 구현했다. 부분 실패·지연/분할 응답은 같은 원래 handle로 관찰·pair 재전송/timeout close0이다. Spark 옛 이미지4불일치를 같은933/동결 입력의 새 관측 이미지로 실제 보정해 TLS import1·CPU smoke1·32/32내용·자기5UID 정리를 수용했다. W1 기존32/32 이미지·제품/DB/Unknown/quota는 유지다.
+관련25전체파일 소스/별도 기존933 설치 각각 **777수집/실행/통과**·같은4,656 SHA·새28·합산0이다. 전체 **33,592는 수집만/전수0**·기존33,564 ID 보존·audit198/직전184/이전288·781 SHA 확인이다.
+**다음 필수 P1-O3/R2:** 현재 자격/source/pin/공간 → 같은 실제 CREATE UID의 원래 holder/installer→Go child/live FD controller에 예약 전 capacity·pair 전송·W1 기존/Spark 새 검증 config를 명시 연결한다. 실제 startup/GPU/LWS/사용자 TLS·독립 allocation/반환·raw/headACK/current·유실/재전송/재시작·기존 비영 원자 정산·지원 다중노드를 수용한다. 그 뒤 동일P2 공식 사용자 여정 → P3 배포/장애/복구/RC·최종 전수다.
+완료 quota/설치/FIRST/mount/이번 import·CPU smoke를 반복하지 않는다. CPU fixture/전송 ACK/이미지 내용/임시 객체 부재는 native·GPU 반환·정산 권위가 아니다. SQL66/lock/원본11/동결45/보존35DB 유지·첫 배포판 미완료·physical_backing_verified=false다.
+
+## v0.829 후속 이력 — system quota 수용·P1-O3/R2 원래 실제 실행 연결이 다음
 
 [계약·실제/로컬 결과·복구·다음](../../design/operating-support-capacity.md) · [검증](../../evidence/operating-support-capacity-2026-10-31.json).
 실제 holder2/NRI2/publisher2의 자원·상주 init·16phase 및 예약 전 원래 transport capacity guard를 구현했다. 실제 같은 namespace/quota UID를 CAS·dry-run 후 PATCH1회해 pods6/limits5CPU·3584Mi로 최소 증가·requests1CPU·1Gi 보존이다. holder server dry-run2 성공·실제 생성/exec/GPU/LWS/정산0·원래 Failed Pod와 기존 제품/중앙 경로는 유지다.

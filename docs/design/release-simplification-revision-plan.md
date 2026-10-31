@@ -1,6 +1,13 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 실제 부족한 system 예산만 최소 보정·기존 회계 유지
+## v0.829 후속 현재 — 같은 원래 수명으로 병렬 준비·필요한 관측 이미지만 갱신
+
+[구현·실제/로컬 결과·복구·다음](operating-original-pair-bootstrap.md) · [검증](../evidence/operating-original-pair-bootstrap-2026-10-31.json).
+두 노드의 느린 cache 대기가 누적되는 위험을 입력 선검증·동일 preflight/정책 재검사·두 전송 후 ready 관찰로 줄였다. 자격 시간 연장·권한/증거 완화·새 child/회계기는 없다. 부분 전송/timeout은 원래 handle을 보존한다.
+내용이 현재와 다른 Spark 관측 이미지만 기존933/동결 wheel·같은 base digest로 보정해 실제 TLS import·CPU smoke·32/32내용·임시5UID 정리했다. W1 현재32/32 이미지와 기존 제품 설치/quota/원문/DB/Unknown은 재사용·보존했다. 명시적 OCI layout 인코딩은 옛 tar SHA guard를 대체하거나 자동 fallback하지 않는다.
+관련25전체파일 소스/별도933 설치 각각777수집/실행/통과·새28·전체33,592는 수집만/전수0이다. 다음은 실제 원래 controller의 GPU/LWS/사용자 TLS/독립 증거·기존 비영 정산/다중노드 → 동일P2/P3/RC·최종 전수다. 완료 준비를 반복하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 부족한 system 예산만 최소 보정·기존 회계 유지
 
 [구현·실제 결과·실패·복구·다음](operating-support-capacity.md) · [검증](../evidence/operating-support-capacity-2026-10-31.json).
 보조6Pod의 실제 renderer/상주 init/16phase를 연결하고 같은 namespace/quota UID에 현재 CAS·dry-run·실제 PATCH1회로 pods6/limits5CPU·3584Mi만 수용했다. requests1CPU·1Gi·tenant/중앙 회계·Unknown은 유지하며 새로운 예약/카운터/회계기는 없다. holder dry-run2·전체 spec 동일·실제 생성/exec/GPU/정산0이다.

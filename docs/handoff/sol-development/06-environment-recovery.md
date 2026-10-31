@@ -1,6 +1,14 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 최소 system quota 보존·원래 실행/회계는 변경하지 않음
+## v0.829 후속 현재 — 새 Spark 관측 이미지 보존·임시5UID 정리 완료
+
+[실제 수용·실패·복구·다음](../../design/operating-original-pair-bootstrap.md) · [검증](../../evidence/operating-original-pair-bootstrap-2026-10-31.json).
+Spark 새 ref `docker.io/library/gpu-platform-nri-observer:local-v0829-933-ceaac8780d3a-arm64`/config `sha256:2c01aa3117bc0e260d91e3fff2f9d612b60e4ac5d8e8530e07a4265e53ad23f8`를 보존한다. 실제 TLS import·공식 ref/content·CPU smoke·32/32내용 수용 후 임시4객체+smoke1Pod를 원래 UID로 정리했다. 기존 Spark/W1 이미지·933 설치·source/키/원문·DB/PVC·Unknown/Credit·quota·원래 Failed Pod는 유지했다. node/helper/boot·pilot 동일·현재 quota used0다.
+기존 credential 파일은 복사하지 않았고 artifact 전송 Secret만 원래 승인 system namespace에서 사용·정리했다. 새 RBAC/driver/reset/reboot/Rancher/Go/native/GPU 효과0이다. import 응답 유실이면 원래 journal/UID로 읽어 판단하며 새 CREATE/import를 자동 반복하지 않는다. 이미지 존재·ACK·CPU smoke·임시 부재는 GPU 반환/fence 권위가 아니다.
+같은 digest OCI layout은 private /tmp에서 기존 guard로 검증·빌드했다. backup의 group-writable 상위 경로를 chmod하거나 `opened`를 완화하지 않았다. 옛 tar SHA 검사는 유지·새 인코딩 SHA와 구분한다. 자격/Secret 원문은 커밋·선택 audit에서 제외했다.
+관련25전체파일 소스/별도933 설치 각각777수집/실행/통과·새28·전체33,592는 수집만/전수0이다. SQL66/lock/원본11/동결45/보존35DB 유지다. 다음은 현재 자격/source/pin/공간·같은 원래 controller의 capacity/pair 시작/검증 이미지2 연결 → 실제 GPU/LWS/TLS/독립 증거·기존 비영 정산/다중노드 → 동일P2/P3/RC·최종 전수다. 완료 quota/설치/FIRST/mount/import를 반복하지 않는다. 첫 배포판 미완료·physical_backing_verified=false다.
+
+## v0.829 후속 이력 — 최소 system quota 보존·원래 실행/회계는 변경하지 않음
 
 [실제 변경·복구·경계·다음](../../design/operating-support-capacity.md) · [검증](../../evidence/operating-support-capacity-2026-10-31.json).
 같은 gpu-platform-pilot-system-v0201/bounded UID에서 CAS·dry-run 후 PATCH1회한 pods6/limits5CPU·3584Mi를 보존한다. requests1CPU·1Gi/tenant quota·DB·Unknown·Credit 유지·현재 used0/계획 fits 확인이다. 원래 Failed Pod UID도 보존했고 holder dry-run2/전체 spec 동일·실제 생성/exec/host/GPU/정산0이다.

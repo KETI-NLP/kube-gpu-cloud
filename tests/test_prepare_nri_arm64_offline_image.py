@@ -18,6 +18,180 @@ from test_runtime_image import make_archive
 from scripts import prepare_nri_arm64_offline_image as arm
 
 
+def frozen_layout(tmp_path, monkeypatch, *, architecture="arm64"):
+    base, reference, *_ = make_archive(tmp_path, architecture=architecture)
+    monkeypatch.setattr(arm, "BASE_REFERENCE", reference)
+    layout = tmp_path / "layout"
+    layout.mkdir(mode=0o700)
+    with tarfile.open(base) as archive:
+        for entry in archive:
+            if entry.isfile():
+                path = layout / entry.name
+                path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+                path.write_bytes(archive.extractfile(entry).read())
+                path.chmod(0o600)
+    return layout, base, reference
+
+
+def test_same_frozen_layout_canonical_encoding_preserves_full_content(tmp_path, monkeypatch):
+    layout, base, reference = frozen_layout(tmp_path, monkeypatch)
+    before = {str(p.relative_to(layout)): p.read_bytes() for p in layout.rglob("*") if p.is_file()}
+    target = tmp_path / "base.tar"
+    result = arm.materialize_frozen_base(layout, target)
+    assert (
+        _archive_tree(str(target), reference, "arm64")[:3]
+        == _archive_tree(base, reference, "arm64")[:3]
+    )
+    assert not result["execution_or_authority"] and result["reference"] == reference
+    assert before == {
+        str(p.relative_to(layout)): p.read_bytes() for p in layout.rglob("*") if p.is_file()
+    }
+    again = tmp_path / "again.tar"
+    arm.materialize_frozen_base(layout, again)
+    assert target.read_bytes() == again.read_bytes()
+    with pytest.raises(FileExistsError):
+        arm.materialize_frozen_base(layout, target)
+
+
+@pytest.mark.parametrize(
+    "fault",
+    [
+        "reference",
+        "blob",
+        "size",
+        "missing",
+        "extra",
+        "symlink",
+        "hardlink",
+        "directory-mode",
+        "architecture",
+    ],
+)
+def test_layout_recovery_never_substitutes_content_or_enters_preparation(
+    tmp_path, monkeypatch, fault
+):
+    layout, base, reference = frozen_layout(
+        tmp_path, monkeypatch, architecture="amd64" if fault == "architecture" else "arm64"
+    )
+    index_path = layout / "index.json"
+    index = json.loads(index_path.read_bytes())
+    root = index["manifests"][0]
+    blob = layout / "blobs/sha256" / root["digest"][7:]
+    if fault == "reference":
+        monkeypatch.setattr(
+            arm, "BASE_REFERENCE", reference.rsplit("@", 1)[0] + "@sha256:" + "a" * 64
+        )
+    elif fault == "blob":
+        blob.write_bytes(blob.read_bytes() + b"TEST-drift")
+    elif fault == "size":
+        root["size"] += 1
+        index_path.write_text(json.dumps(index))
+    elif fault == "missing":
+        blob.unlink()
+    elif fault == "extra":
+        (layout / "unexpected").write_bytes(b"TEST-not-base")
+    elif fault == "symlink":
+        original = blob.read_bytes()
+        blob.unlink()
+        other = tmp_path / "other"
+        other.write_bytes(original)
+        blob.symlink_to(other)
+    elif fault == "hardlink":
+        os.link(blob, tmp_path / "alias")
+    elif fault == "directory-mode":
+        layout.chmod(0o777)
+    monkeypatch.setattr(
+        arm, "_prepare", lambda **kw: pytest.fail("unverified base entered prepare")
+    )
+    output = tmp_path / "not-created"
+    with pytest.raises((ValueError, OSError)):
+        arm.prepare_from_layout(
+            base=layout,
+            wheels="TEST",
+            dependencies="TEST",
+            uv="TEST",
+            output=output,
+            image_tag="test:local",
+        )
+    assert not output.exists()
+
+
+def test_layout_metadata_annotations_are_not_copied_to_artifact(tmp_path, monkeypatch):
+    layout, _, _ = frozen_layout(tmp_path, monkeypatch)
+    path = layout / "index.json"
+    index = json.loads(path.read_bytes())
+    index["manifests"][0]["annotations"] = {"test": "TEST-outer-data-not-image"}
+    path.write_text(json.dumps(index))
+    target = tmp_path / "base.tar"
+    arm.materialize_frozen_base(layout, target)
+    assert b"TEST-outer-data-not-image" not in target.read_bytes()
+
+
+def test_layout_concurrent_creators_publish_one_complete_same_base(tmp_path, monkeypatch):
+    layout, original, reference = frozen_layout(tmp_path, monkeypatch)
+    target = tmp_path / "raced.tar"
+
+    def create():
+        try:
+            return arm.materialize_frozen_base(layout, target)
+        except FileExistsError:
+            return None
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        results = list(pool.map(lambda _: create(), range(2)))
+    assert len([r for r in results if r is not None]) == 1
+    assert (
+        _archive_tree(str(target), reference, "arm64")[:3]
+        == _archive_tree(original, reference, "arm64")[:3]
+    )
+
+
+def test_explicit_layout_and_legacy_prepare_do_not_fallback_into_each_other(tmp_path, monkeypatch):
+    layout, base, _ = frozen_layout(tmp_path, monkeypatch)
+    calls = []
+
+    def prepared(**kwargs):
+        assert Path(kwargs["base"]).is_file()
+        assert kwargs["base_layout"]["archive_sha256"] == arm.sha(kwargs["base"])
+        calls.append(Path(kwargs["base"]))
+        return "TEST-prepared"
+
+    monkeypatch.setattr(arm, "_prepare", prepared)
+    assert (
+        arm.prepare_from_layout(
+            base=layout,
+            wheels="TEST",
+            dependencies="TEST",
+            uv="TEST",
+            output="TEST",
+            image_tag="test:local",
+        )
+        == "TEST-prepared"
+    )
+    assert len(calls) == 1 and not calls[0].exists()  # Only own generated /tmp base removed.
+    with pytest.raises(ValueError):
+        arm.prepare(
+            base=base,
+            wheels="TEST",
+            dependencies="TEST",
+            uv="TEST",
+            output="TEST",
+            image_tag="test:local",
+        )
+    assert len(calls) == 1
+
+
+def test_layout_cli_rejects_mixed_or_incomplete_modes_before_effects():
+    for argv in (
+        ["--base-layout", "TEST"],
+        ["--verify", "TEST", "--base-layout", "TEST"],
+        ["--base", "TEST", "--base-layout", "TEST"],
+    ):
+        with pytest.raises(SystemExit) as e:
+            arm.main(argv)
+        assert e.value.code == 2
+
+
 def stage(root):
     result = root / "stage"
     result.mkdir(mode=0o700)

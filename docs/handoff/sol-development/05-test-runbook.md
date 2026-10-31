@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-31 현재 — 관련14파일 양 환경435·실제 quota/CAS·dry-run 수용
+## 2026-10-31 현재 — 관련25파일 양 환경777·실제 Spark import/CPU smoke 수용
+
+[시험·실패·복구·다음](../../design/operating-original-pair-bootstrap.md) · [검증](../../evidence/operating-original-pair-bootstrap-2026-10-31.json).
+최종25전체파일은 같은4,656 SHA에서 소스/별도 기존933 설치 각각777수집/실행/통과·JUnit 사례 일치·실패/오류/skip/잔여TMP PG0·합산0이다. 새28·전체33,592는 수집만/전수0·기존33,564 ID 유지다. 예비88중87/1 TEST glob 실패·그 뒤88통과·builder53통과·초기 mypy6곳은 별도 보존·최종 미가산이다.
+최종 묶음은 first driver/startup/transport/stage/port/bootstrap journal·pair/capacity/owner/first serving/kubelet/recovery/input stop·asset/source/prefix·ARM builder/image·secure import/dry-run/lifecycle/renderer/node verifier·CPU smoke lifecycle/renderer25파일이다. Ruff/format6·scoped mypy3·diff 통과다.
+실제는 기존32모듈 비교 → Spark 새552payload 관측 이미지 offline 빌드/전체검증 → dry-run4 → TLS import1·원래 server exit0/ACK·node ref/content 검증 → CPU smoke exact config/marker/exit0/restart0 → 새32/32내용 → 자기5UID 정리·pilot/quota 유지다. GPU/native/LWS/사용자 TLS/정산은 이번에 시도하지 않았다. 소스/이미지 fixture나 임시 부재를 물리 반환 권위로 올리지 않는다.
+다음은 같은 원래 controller에 capacity·pair 전송·검증 이미지2를 명시 연결한 실제 startup/GPU/LWS/TLS·독립 증거/raw/headACK/유실·재전송·재시작/기존 비영 정산·다중노드 → 동일P2/P3/RC·최종 전수다. 완료 설치/준비/import를 반복하지 않는다.
+
+## 2026-10-31 이력 — 관련14파일 양 환경435·실제 quota/CAS·dry-run 수용
 
 [계약·실패·복구·다음](../../design/operating-support-capacity.md) · [검증](../../evidence/operating-support-capacity-2026-10-31.json).
 최종14전체파일은 같은4,654 SHA에서 소스/별도 기존933 설치 각각435수집/실행/통과·JUnit 사례 일치·실패/오류/skip/잔여TMP PG0·합산0이다. 새48·전체33,564는 수집만/전수0·기존33,516 ID 유지다. 예비41·65중64/1실패·타입 보완 전 각435와 초기 mypy1누락은 별도 보존·최종 미가산이다.

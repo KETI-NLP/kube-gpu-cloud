@@ -264,6 +264,19 @@ def test_exact_packet_without_input_mutation_or_private_input_retention(factory)
         s.start.send(wire)
 
 
+def test_validation_only_does_not_consume_original_packet_or_write_private_wire(factory):
+    s = factory()
+    raw = module.packet(s.inputs)
+    for _ in range(2):
+        assert s.start.validate_packet(raw) is None
+        assert not s.start.sent and not s.start.write_attempted and s.start.ready is None
+        assert s.start.port.pending == "startup" and not s.start.port.buffer
+        assert s.child.poll() is None
+        assert "TEST-private-only-input" not in repr(vars(s.start))
+    s.start.send(raw)
+    assert s.start.receive_ready() is s.start.port
+
+
 @pytest.mark.parametrize("mode", ["delay", "fragment"])
 def test_startup_timeout_keeps_same_pipe_partial_reply_and_never_resends(factory, mode):
     s = factory(mode)

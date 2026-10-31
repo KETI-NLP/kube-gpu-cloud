@@ -1,6 +1,13 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 실제 보조 quota 부족 해소·원래 실행 연결이 잔여
+## v0.829 후속 현재 — pair 시작 구현·Spark 현재 관측 이미지 실제 수용
+
+[현재 계약·실제/로컬 결과·실패·복구·다음](../../design/operating-original-pair-bootstrap.md) · [검증](../../evidence/operating-original-pair-bootstrap-2026-10-31.json).
+원래 startup2 입력 선검증·현재 preflight/정책 재검사·두 전송 후 ready 대기를 구현했다. 부분 실패/timeout에 같은 handle을 보존한다. Spark 옛 이미지4불일치를 보정해 실제 TLS import1·CPU smoke1·32/32내용·자기5UID 정리를 수용했다. W1 기존32/32 이미지는 재사용·제품/DB/Unknown/quota 유지다.
+관련25전체파일 소스/별도 기존933 설치 각각777수집/실행/통과·같은4,656 SHA·새28·합산0·전체33,592는 수집만/전수0이다. audit198/직전184/이전288·781 SHA·SQL66/lock/원본11/동결45/보존35DB 유지다.
+다음 P1-O3/R2: 현재 자격/source/pin/공간 → 같은 실제 원래 holder/installer→Go child/live FD controller에 capacity·pair 전송·검증 이미지2를 명시 연결·실제 GPU/LWS/사용자 TLS/raw/headACK/current/유실·재전송·재시작/독립 증거·기존 비영 정산/다중노드 → 동일P2/P3/RC·최종 전수다. 완료 quota/설치/FIRST/mount/import·CPU smoke는 반복하지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 보조 quota 부족 해소·원래 실행 연결이 잔여
 
 [현재 계약·실제/로컬 결과·복구·다음](../../design/operating-support-capacity.md) · [검증](../../evidence/operating-support-capacity-2026-10-31.json).
 같은 namespace/quota UID에 최소6Pod/limits5CPU·3584Mi를 CAS·dry-run·PATCH1회로 수용하고 requests1CPU·1Gi는 유지했다. actual holder2/NRI2/publisher2·상주 init·16phase 및 예약 전 원래 transport guard를 연결했다. holder server dry-run2 성공·실제 생성/exec/GPU/LWS/정산0이다.
