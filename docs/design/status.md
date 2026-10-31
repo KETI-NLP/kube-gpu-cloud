@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — 현재54/과거39 import 경계 시험 보정
+# v0.829 후속 현재 — 격리 디코더·로컬 제어 시험의 실패 정리
+
+[변경·실패 구분·미완료·다음](operating-cold-decoder-isolation.md) · [검증](../evidence/operating-cold-decoder-isolation-2026-10-31.json).
+격리 자식의 TEST/pytest import를 제거하고 같은 원문 해석·요약·권위 false 검사를 유지했다. Go 시험 실패 시 원래 Finish를 finally에서 시도하고, 부분 상태의 거절은 최초 예외에 보존한다. 정상 경로·제품/운영 도구·기한·회계 변경0이다.
+관련9전체파일 **318수집/실행/통과**·새8·실패/오류/skip/잔여 TMP PG0·전체 **33,847은 수집 확인/완주 미수용**이다. 직전499 전수33,839수집/10,258 call/10,256통과/실패2·자기 worker8 pidfd SIGINT1·원래16개 terminal/PG0·106참조, 첫 관련316/실패2와 별도3/5통과를 보존·최신에 미가산이다. Go 관찰10초 실패 원인은 미확정이며 단독 재현되지 않았다.
+제품933/3ab·SQL66/lock/원본11/동결45/보존35DB 유지·실제 cluster/DB/RBAC/host/GPU/Unknown 변경0이다. 다음은 고정 소스 전체33,847 ID의 로컬8개 묶음 회귀(제외/기한 완화/통과 이월0)와 **P1-O3/R2**의 앞선 scoped 범위 확인 후 원래 UID/current/replay·같은 Draft/scope/gateway 연결/소비자 handoff → 실제 관측/GPU/기존 비영 정산/다중노드 → 동일P2/P3/RC다. 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 현재54/과거39 import 경계 시험 보정
 
 [원인·검증 수준·다음](operating-current-import-closure.md) · [검증](../evidence/operating-current-import-closure-2026-10-31.json).
 생산 목록은이미54개인데 TEST 기대51/현재전용목록12개가오래됐다. TEST에기존운영심사/정산3개를명시·현재54/과거062의39닫힌경계는제품변경없이유지했다. 관련7전체파일 **443수집/실행/통과**·신규21·실패/오류/skip/잔여TMP PG0·전체 **33,839는수집만/새소스전수0**이다. 직전33d8 전수33,818수집/1,966call/1,965통과/기대실패1·16worker terminal/PG0·106참조는보존/최신미가산이다.

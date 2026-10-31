@@ -297,11 +297,11 @@ def summary(value):
     ]
 
 
-def test_cold_parser_reuses_same_synthetic_bytes_without_keys_checkpoint_or_authority(tmp_path):
-    s, raw, original, (source, mh, mr) = material("child")
+def cold_parser(tmp_path, case):
+    s, raw, original, (source, mh, mr) = material(case)
     expected = json.loads(json.dumps(summary(decode(s, raw, original))))
     repo = Path(__file__).resolve().parents[1]
-    paths = [str(repo / "tests"), *map(str, sorted((repo / "packages").glob("*/src")))]
+    paths = list(map(str, sorted((repo / "packages").glob("*/src"))))
     code = """
 import json,sys
 sys.path[:0]=json.loads(sys.argv[1])
@@ -309,13 +309,17 @@ from gpu_platform_agent.rm_dispatch_completion import Scope
 from gpu_platform_agent.rm_unix_file_decode import decode
 from gpu_platform_agent.rm_vma_mmap_decode import tables as mmaps
 from gpu_platform_agent.rm_vma_joint_decode import tables
-from test_rm_vma_joint_decode import summary
 p=json.load(sys.stdin);s=Scope(**p['scope']);r=p['files'];r['frames']=tuple(bytes.fromhex(f)for f in r['frames'])
 fs=decode(r,s,current=lambda:s).files
 mm=mmaps(bytes.fromhex(p['mh']),bytes.fromhex(p['mr']),fs,s,current=lambda:s)
 v=tables(*(bytes.fromhex(f)for f in p['joint']),mm,s,current=lambda:s)
 assert not v.physical_authority and not v.accounting_eligible
-print(json.dumps(summary(v)),flush=True)
+assert sys.flags.isolated and sys.flags.ignore_environment
+assert 'pytest' not in sys.modules and 'conftest' not in sys.modules
+assert not any(name.startswith('test_') for name in sys.modules)
+print(json.dumps([v.mmap_unresolved,v.joint_unresolved,
+ [c.generation for c in v.callbacks],[d.generation for d in v.duplications],
+ [r.generation for r in v.retirements]]),flush=True)
 """
     payload = dict(
         scope=asdict(s),
@@ -331,6 +335,18 @@ print(json.dumps(summary(v)),flush=True)
         capture_output=True,
         cwd=tmp_path,
         env={"PATH": os.defpath},
+        timeout=30,
     )
     assert child.returncode == 0, child.stderr
     assert json.loads(child.stdout) == expected and not list(tmp_path.iterdir())
+
+
+def test_cold_parser_reuses_same_synthetic_bytes_without_keys_checkpoint_or_authority(tmp_path):
+    cold_parser(tmp_path, "child")
+
+
+@pytest.mark.parametrize(
+    "case", ["initial", "null", "pending-dup", "grandchild", "reuse", "unopened"]
+)
+def test_cold_parser_variants_do_not_import_test_dependencies(tmp_path, case):
+    cold_parser(tmp_path, case)

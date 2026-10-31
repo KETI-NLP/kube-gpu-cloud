@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-31 현재 — 현재54/과거39 import·관련7전체파일443
+## 2026-10-31 현재 — 격리 디코더·실패 정리 관련9파일318
+
+[계약·시험 파일·실패 구분·다음](../../design/operating-cold-decoder-isolation.md) · [검증](../../evidence/operating-cold-decoder-isolation-2026-10-31.json).
+최종9전체파일318수집/실행/통과·새8·실패/오류/skip/잔여 TMP PG0·같은4,693 SHA다. Python3.12.3의 기존 분리 시험 환경·offline Go·자기 Unix socket·합성 원문을 사용했다. cold 자식의 TEST 미사용6변형·기존 malformed/current/경쟁·Go 정상/replay와 dispatch 전/후 실패2의 원래 프로세스 종료/pipe 정리를 검증했다. 제품/native/TEST10초 한도는 유지한다.
+전체33,847은 수집 확인/완주 미수용·기존33,839 ID 유지+새8이다. 직전 전체10,258 call/10,256통과/실패2·16개 terminal/PG0·106참조, 첫 관련316/실패2 및 별도3/5통과는 보존/미가산이다. Go10초 원인은 미확정이다. 다음 전수는 소스 고정·전체ID·로컬8개 묶음·기한 유지/이월0이며 같은 job을 관찰 만료만으로 재시작하지 않는다. 실제 GPU/정산 수용 아님·P1→동일P2/P3/RC 잔여다.
+
+## 2026-10-31 이력 — 현재54/과거39 import·관련7전체파일443
 
 [검증·정확한 집계·다음](../../design/operating-current-import-closure.md) · [검증](../../evidence/operating-current-import-closure-2026-10-31.json).
 최종 관련7파일443수집/실행/통과·새21·실패/오류/skip/잔여TMP PG0·같은4,691SHA다. 격리Python자식/TEST배포물에서기존심사3개의누락/의존/외부경로9·변경후재시작3·wheel해시/중복/링크9를시험했다. 현재54/과거39·기존검증기/제품코드는유지·전체33,839수집만/새소스전수0·직전33,818ID+21이다. 직전전수1,965/기대실패1·16worker terminal/PG0는보존/최종미가산이다.

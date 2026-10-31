@@ -1,0 +1,101 @@
+{
+  "date": "2026-10-31",
+  "base_commit": "499bcf6ce92f65c01f7de0bdf3eb88cb0d75f97b",
+  "schema_version": 66,
+  "scope": "TEST-only cold decoder isolation and original local Go control cleanup on observation failure",
+  "implementation": {
+    "product_or_operator_changes": false,
+    "cold_child_uses_only_product_and_stdlib_not_TEST_imports": true,
+    "same_raw_summary_no_authority_and_no_files_assertions_preserved": true,
+    "cold_child_30_second_cap_is_TEST_only": true,
+    "original_Finish_in_finally_before_pool_join": true,
+    "cleanup_rejection_notes_primary_exception_only_otherwise_raises": true,
+    "Go_TEST10_second_observation_and_all_native_ACK_deadlines_unchanged": true,
+    "Go10_second_failure_root_cause": "unconfirmed; not reproduced separately; full regression pending"
+  },
+  "tests": {
+    "whole_files": 9,
+    "files": [
+      "tests/test_rm_vma_joint_decode.py",
+      "tests/test_rm_vma_joint_program.py",
+      "tests/test_rm_vma_mmap_decode.py",
+      "tests/test_rm_vma_callback_decode.py",
+      "tests/test_rm_vma_joint_custody.py",
+      "tests/test_vma_joint_decode_scope.py",
+      "tests/test_rm_client_retirement_decode.py",
+      "tests/test_runtime_cri_mount_inputs.py",
+      "tests/test_runtime_cri_control.py"
+    ],
+    "collected": 318,
+    "executed": 318,
+    "passed": 318,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 3,
+    "remaining_tmp_PostgreSQL_pidfiles": 0,
+    "source_snapshot_files": 4693,
+    "source_same_before_after": true,
+    "new_cases": 8,
+    "new_cases_detail": "six cold synthetic variants and dispatch-before/after observation failure cleanup",
+    "whole_repository_collected_only": 33847,
+    "prior33839_IDs_retained_plus_exact_new8": true,
+    "latest_source_whole_execution_or_passed_at_record_time": 0,
+    "local_Python_Go_IPC_synthetic_inputs_not_actual_GPU_acceptance": true,
+    "ruff_check_format_files": 2,
+    "git_diff_check": true,
+    "existing_TEST_AST_unchanged_except_declared_isolation_and_failure_finally": true
+  },
+  "previous_results_not_added_to_latest_passes": {
+    "499_full_collected": 33839,
+    "499_full_actual_call_executed": 10258,
+    "499_full_all_three_phase_passed": 10256,
+    "499_full_failed": 2,
+    "499_full_failed_IDs": [
+      "tests/test_rm_vma_joint_decode.py::test_cold_parser_reuses_same_synthetic_bytes_without_keys_checkpoint_or_authority",
+      "tests/test_runtime_cri_mount_inputs.py::test_Go_precreate_returns_before_root_then_same_owner_materializes_after_mount[False]"
+    ],
+    "499_full_errors": 0,
+    "499_full_skipped": 0,
+    "499_full_workers_terminal": 16,
+    "499_full_source_same": true,
+    "499_full_remaining_tmp_PostgreSQL_pidfiles": 0,
+    "owned_worker8_pidfd_SIGINT_count": 1,
+    "first_default_Python_pidfd_missing_attempt_sent_no_signal": true,
+    "499_terminal_audit_references": 106,
+    "499_terminal_audit_sha256": "295d85f9a390b1237c43de0a9f928fa3f26c96a60757ccfc68cd3928699285bb",
+    "first_related_collected_and_executed": 318,
+    "first_related_passed": 316,
+    "first_related_failed": 2,
+    "separate_diagnostic3_and5_not_added": true
+  },
+  "next_full_regression_scope": {
+    "all_current_IDs": 33847,
+    "local_process_groups": 8,
+    "excluded_IDs": 0,
+    "prior_source_passes_added": 0,
+    "history_for_file_order_only": true,
+    "within_file_case_order_unchanged": true,
+    "TEST_and_native_deadlines_unchanged": true
+  },
+  "preservation": {
+    "product_payload_files": 933,
+    "product_payload_sha256": "3ab4e1747590dbb9fe8a0d2a55ca9aab2b5dce4323ea042ebd18a4920c4b4657",
+    "SQL001_through066_lock_original11_frozen45_preserved": true,
+    "preserved35DB_not_started_or_migrated": true,
+    "actual_cluster_DB_credentials_PVC_RBAC_host_GPU_Unknown_changes": false,
+    "metadata_queries_image_build_import_native_install_reset_reboot": false,
+    "prior_scoped_security_rejection_not_retried_or_bypassed": true
+  },
+  "private_evidence_directory": ".local/regression-evidence/operating-cold-decoder-isolation-20261031",
+  "private_audit_references": 52,
+  "private_audit_sha256": "718b1cb34eb5d9fc5727b160d7574cf453db4535e4fcff54c8a822e93fb88d57",
+  "next": [
+    "review commit freeze and all33847 current IDs in eight local groups without previous-source pass carry",
+    "P1-O3/R2 preceding scoped boundary then original UID/current/replay connection",
+    "same Draft/scope/gateway member reads placement/catalog and consumer handoff",
+    "actual NRI/source/raw/archive/headACK/current/loss-replay/restart/GPU/LWS/TLS independent review existing nonzero atomic settlement and multinode",
+    "same-install P2 official journeys then P3 deployment/failure/recovery/RC"
+  ],
+  "first_release_complete": false
+}

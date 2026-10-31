@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 현재 import TEST 보정·실제 P1/전수 잔여
+## v0.829 후속 현재 — 시험 격리/실패 정리 보정·실제 P1/전수 잔여
+
+[변경·실패·검증 수준·다음](../../design/operating-cold-decoder-isolation.md) · [검증](../../evidence/operating-cold-decoder-isolation-2026-10-31.json).
+제품 변경 없이 격리 디코더의 TEST import를 제거하고 원래 Go 제어의 실패 정리를 finally로 보강했다. 부분 Finish 거절은 최초 예외에 남기며 정상 실패를 무시하지 않는다. 관련9파일318통과/새8·전체33,847수집 확인/완주 미수용이다. 직전 전수10,258 call/10,256통과/실패2·16개 terminal/PG0·106참조 및 첫 관련316/실패2는 보존/미가산이다. Go10초 원인은 미확정이다.
+**다음 필수:** 고정 소스 전수는 전체ID·파일 내 순서를 유지하고 로컬8개 묶음으로 실행·제외/기한 완화/과거 통과 이월0이다. **P1-O3/R2** 앞선 scoped 범위 확인 뒤 원래 렌더/UID/current/replay·같은 Draft/scope/gateway의 member 읽기/placement/catalog·예약 전 소비자 handoff → 실제 NRI/source/raw/archive/headACK/current/유실·재전송·재시작/GPU/LWS/TLS·독립 심사/기존 비영 정산/다중노드 → 동일P2 공식 여정 → P3 배포/장애/복구/RC다. 933/3ab/SQL66/lock/원본11/동결45/보존35DB 유지·실제 변경0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 현재 import TEST 보정·실제 P1/전수 잔여
 
 [시험·원인·미완료·다음](../../design/operating-current-import-closure.md) · [검증](../../evidence/operating-current-import-closure-2026-10-31.json).
 제품54/과거39는변경하지않고TEST51기대와현재전용목록만이미존재하는3개에맞췄다. 관련7파일443통과/신규21·전체33,839는수집만/새소스전수0·직전33d8 전수1,965/실패1·16worker terminal/PG0는보존/미가산이다. 933/3ab/SQL66/lock/원본11/동결45/보존35DB유지·실제cluster/DB/권한/GPU변경0이다.

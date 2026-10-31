@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 현재54/과거39 import 경계 시험 수용
+## v0.829 후속 현재 — 격리 디코더·실패 정리 시험 수용
+
+[구현·검증·미완료·다음](../../design/operating-cold-decoder-isolation.md) · [검증](../../evidence/operating-cold-decoder-isolation-2026-10-31.json).
+TEST 자식은 제품/표준 라이브러리만 사용하고 원래 원문/권위 false 검사를 유지한다. Go 관찰 실패도 원래 제어를 정리하며 부분 Finish 거절은 최초 예외에 보존한다. 제품/기한/회계 변경0·관련9파일318통과/새8·전체33,847수집 확인/완주 미수용이다. 직전 전수10,256통과/실패2·16개 terminal/PG0·첫 관련316/실패2는 보존/미가산·Go10초 원인 미확정이다.
+다음은 소스 고정 후 전체ID의 로컬8개 묶음 회귀(제외/완화/이월0), 같은R2의 앞선 scoped 범위 확인·원래 UID/current/replay/소비자 handoff → 실제 source/GPU/raw/비영 정산/다중노드 → 동일P2/P3/RC다. 933/3ab/SQL66/lock/원본11/동결45/보존35DB 유지·실제 cluster/DB/RBAC/GPU 변경0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 현재54/과거39 import 경계 시험 수용
 
 [수정·실패·검증수준·다음](../../design/operating-current-import-closure.md) · [검증](../../evidence/operating-current-import-closure-2026-10-31.json).
 TEST의옛51기대/현재전용12목록을현재54/15에맞추고기존운영심사3개고장거절21경우를추가했다. 생산54/과거062의39/validator/wheel·회계변경0·관련7파일443수집/실행/통과·전체33,839수집만/새소스전수0이다. 직전33d8 전수1,966call/1,965통과/기대실패1·16worker terminal/PG0·106참조는보존/최신미가산이다. 933/3ab/SQL66/lock/원본11/동결45/보존35DB유지·실제변경0이다.

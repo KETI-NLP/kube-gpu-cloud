@@ -5,6 +5,7 @@ import io
 import json
 import os
 import select
+import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
@@ -526,20 +527,36 @@ def test_Go_precreate_returns_before_root_then_same_owner_materializes_after_mou
                     channel, _ = listener.accept()
                     with channel:
                         task = pool.submit(server.handle, channel)
-                        control_f.state(genesis[4], "prepared")
-                        assert not root.exists() and not server.first.started
-                        assert server.first.node is None and len(source.calls) == 1
-                        mount(values)
-                        control_f.dispatch(genesis, receipt)
-                        until = time.monotonic() + 10
-                        while server.owner.completed < 1:
-                            assert time.monotonic() < until
-                            select.select([], [], [], 0.005)
-                        assert server.first.node is not None and server.owner.rejected == 1
-                        assert len(source.calls) == 3
-                        control_f.command(genesis[4], operation="finish")
-                        task.result(timeout=10)
-                        control_f.state(genesis[4], "finished")
+                        try:
+                            control_f.state(genesis[4], "prepared")
+                            assert not root.exists() and not server.first.started
+                            assert server.first.node is None and len(source.calls) == 1
+                            mount(values)
+                            control_f.dispatch(genesis, receipt)
+                            until = time.monotonic() + 10
+                            while server.owner.completed < 1:
+                                assert time.monotonic() < until
+                                select.select([], [], [], 0.005)
+                            assert server.first.node is not None and server.owner.rejected == 1
+                            assert len(source.calls) == 3
+                        finally:
+                            # A failed TEST observation must still finish this
+                            # original control before ThreadPoolExecutor joins.
+                            # No deadline extension, native cancellation or
+                            # inference of physical return/accounting authority.
+                            observation_failure = sys.exception()
+                            control_f.command(genesis[4], operation="finish")
+                            try:
+                                task.result(timeout=10)
+                            except control_f.control.CRIControlError:
+                                if observation_failure is None:
+                                    raise
+                                observation_failure.add_note(
+                                    "TEST cleanup: original control rejected Finish; "
+                                    "no successful native or physical return inferred"
+                                )
+                            else:
+                                control_f.state(genesis[4], "finished")
                     original = server.first
                     history = original.node.handler.authority.journal.bundle()
                     if replay:
@@ -557,3 +574,41 @@ def test_Go_precreate_returns_before_root_then_same_owner_materializes_after_mou
                     assert len(source.calls) == 3
         finally:
             manager.close()
+
+
+@pytest.mark.parametrize("after_dispatch", [False, True])
+def test_Go_precreate_failed_observation_finishes_original_control(
+    incoming, image_native, tmp_path, monkeypatch, oracle, after_dispatch
+):
+    class ObservationFailure(Exception):
+        pass
+
+    dispatched, finished = [], []
+    original_dispatch, original_command = control_f.dispatch, control_f.command
+
+    def dispatch(*args):
+        if after_dispatch:
+            original_dispatch(*args)
+            dispatched.append(True)
+        raise ObservationFailure("TEST observation failed")
+
+    def command(process, **value):
+        result = original_command(process, **value)
+        if value["operation"] == "finish":
+            finished.append(process)
+        return result
+
+    monkeypatch.setattr(control_f, "dispatch", dispatch)
+    monkeypatch.setattr(control_f, "command", command)
+    with pytest.raises(ObservationFailure, match="TEST observation failed") as failure:
+        test_Go_precreate_returns_before_root_then_same_owner_materializes_after_mount(
+            incoming, image_native, tmp_path, monkeypatch, oracle, False
+        )
+    assert dispatched == ([True] if after_dispatch else [])
+    assert len(finished) == 1 and finished[0].returncode == 0
+    assert finished[0].stdin.closed and finished[0].stdout.closed
+    assert all(
+        note == "TEST cleanup: original control rejected Finish; "
+        "no successful native or physical return inferred"
+        for note in getattr(failure.value, "__notes__", ())
+    )

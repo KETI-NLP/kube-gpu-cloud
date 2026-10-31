@@ -1,6 +1,13 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — import 기대값 보정·원래 전수 실패 보존
+## v0.829 후속 현재 — 원래 회귀 실패/정리 이력 보존
+
+[변경·실패·검증·다음](../../design/operating-cold-decoder-isolation.md) · [검증](../../evidence/operating-cold-decoder-isolation-2026-10-31.json).
+직전499 전체33,839수집/10,258 call/10,256통과/실패2를 보존했다. Go10초 단언 뒤 자기 시험 정리가 대기해 worker8의 UID/PID/시작 시각/명령을 대조한 pidfd SIGINT1회로 종료했다. 기본 Python의 pidfd API 부재로 신호 전 실패한 시도·KeyboardInterrupt/CRIControlRejected도 보존한다. 원래16개 terminal·TMP PG0·source 동일·106참조다. 임의 프로세스/클러스터/서비스 중단0이다.
+TEST 격리/원래 Finish 정리를 보정·최종318통과/새8·전체33,847수집 확인/완주 미수용이다. 첫 관련316/실패2·별도3/5통과를 최종에 더하지 않는다. 부분 Finish 거절은 최초 예외의 note이며 반환/정산 권위가 아니다. 비공개 근거 `.local/regression-evidence/operating-cold-decoder-isolation-20261031/`의52참조를 보존한다.
+933/3ab·SQL66/lock/원본11/동결45/보존35DB 유지·실제 DB/자격/PVC/RBAC/host/GPU/Unknown 변경0이다. 다음 고정 소스 전수는 로컬8개 묶음/전체ID·기한 유지/이월0이며, 실제 P1 연결→동일P2/P3/RC는 별도 미완료다. 완료 설치를 반복하지 않는다.
+
+## v0.829 후속 이력 — import 기대값 보정·원래 전수 실패 보존
 
 [원인·보존·검증·다음](../../design/operating-current-import-closure.md) · [검증](../../evidence/operating-current-import-closure-2026-10-31.json).
 생산54개/과거062의39개는그대로두고옛TEST51기대/현재전용목록만보정·관련443통과/새21·전체33,839수집만/새소스전수0이다. 원래33d8 전수33,818수집/1,966call/1,965통과/실패1·16worker terminal/PG0·source동일/106참조를보존하고최신통과로이월하지않는다. setup-only/JUnit수로대체0·private `.local/regression-evidence/operating-current-import-closure-20261031/` audit19참조를보존한다.
