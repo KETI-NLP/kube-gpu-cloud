@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 독립 R2 설치 실제 수용·회귀 경계 결함 보정
+## v0.829 후속 현재 — 같은 R2 수정본 반영 완료·사용자/관측 연결이 다음
+
+[실제 결과·시험·보존·다음](operating-r2-current-rollout.md) · [검증](../evidence/operating-r2-current-rollout-2026-10-31.json).
+기존 R2의 Secret release-only/4Deployment image·marker만 현재 UID/RV CAS로 반영했다. 실제933/3ab·b573/설치4모듈 SHA/manifest·TLS/CLI/4새Pod Ready/restart0·DB/PVC/OIDC/자격 보존을 확인했다. 서버4파일만 달라 node native/agent/contracts/evidence 설치는 반복하지 않았다. 기존 Unknown180·6 quota GPU2/2 유지다.
+제품 허용 기준은 그대로 두고 오래된 schema064 정상 fixture를 현재066으로 정정·구버전/미래 거절6건을 보강했다. 최종6파일 양 환경 각362통과·33,757수집만·audit295다. 다음은 같은 R2의 gateway/사용자 scope/source/current 연결과 실제 GPU/LWS/raw/독립 심사·비영 정산/다중노드 → 동일P2/P3/RC·최종 전수다. 공급/설치/준비 반복·Unknown 소급·선택 연구로 종료 지연0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 독립 R2 설치 실제 수용·회귀 경계 결함 보정
 
 [실제 수용·변경·시험·다음](operating-independent-r2-acceptance.md) · [검증](../evidence/operating-independent-r2-acceptance-2026-10-31.json).
 후속 승인을 적용해 기존 pilot/Unknown을 보존한 **gpu-platform-pilot-release-v0829-r2**를 공식 create-only로 설치했다. migrate→owner bootstrap→check/schema066/DB5역할·API/worker3·TLS/설치 CLI 실제 수용, 기존 GET5의 quota6개 GPU2/2·Unknown180은 보존이다. 독립 기준 전환이며 기존 예산/SQL/새 project 우회가 아니다.

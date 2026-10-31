@@ -1,6 +1,13 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 독립 R2 설치 보존·기존 Unknown 보존/수정본 반영 잔여
+## v0.829 후속 현재 — 같은 R2 수정본 반영·원래 자격/DB/Unknown 보존
+
+[현재 설치·실제 검증·다음](../../design/operating-r2-current-rollout.md) · [검증](../../evidence/operating-r2-current-rollout-2026-10-31.json).
+현재 R2 UID **d3729620-5208-4260-83f1-9a830a6b6174**에933/3ab·b573 config를 공식 CAS반영했다. 원래4Deployment UID/spec(이미지·marker 제외)·Secret UID/비 release 데이터/config·DB Pod/PVC/volume/OIDC/TLS/cursor/archive/catalog/scope/자격을 보존했다. 새4Pod Ready/restart0·실제 설치4모듈 SHA/manifest·API단독DSN·TLS/CLI2/자기 tmpfs 정리를 확인했다. receipt SHA82f3fe2c, private `.local/regression-evidence/operating-r2-rollout-20261031/`의 원래 import/rollout 증거를 보존한다.
+node933/ceaac native 설치/FIRST/cache·두 helper/boot·기존 v0829 Unknown180/6 quota GPU2/2는 보존했다. 원래 bundle/key는 이전 독립 설치의 소유자 전용 backup에 그대로 있고 현재 Secret에서 release 부분만 달라졌다. 이전 install Job은 역사적 d87 수용이며 새 b573 Job으로 재실행한 것이 아니다. 새 DB migration·자격 회전·source/GPU/원래 FD 변경0이다.
+최종6파일 소스/설치 각362통과·33,757수집만·audit295다. 다음은 같은 R2 gateway/사용자 scope/source/current 연결과 실제 GPU/LWS/관측/비영 정산/다중노드 → 동일P2/P3/RC다. 완료 공급/설치 반복·옛 Unknown/S1/FD의 소급0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 독립 R2 설치 보존·기존 Unknown 보존/수정본 반영 잔여
 
 [현재 실제 설치·보존·시험·다음](../../design/operating-independent-r2-acceptance.md) · [검증](../../evidence/operating-independent-r2-acceptance-2026-10-31.json).
 새 수용 기준은 **gpu-platform-pilot-release-v0829-r2 / UID d3729620-5208-4260-83f1-9a830a6b6174**다. trial UID97ba89c3·공식 create-only journal/원래 Job3의exit0/schema066/DB5역할·별도5Gi/1Gi PVC·API/worker3 Ready·실제 TLS/CLI를 수용했다. 기존14namespace와 새 trial UID 보존을 검사했다. 새 bundle/key/receipt/history는 소유자 전용 `.local/regression-evidence/operating-independent-r2-20261031/install/`에 보존·비밀 출력/커밋0이다. `/tmp` 삭제로 새 key/bootstrap을 재생성하거나 외래 객체를 채택하지 않는다.

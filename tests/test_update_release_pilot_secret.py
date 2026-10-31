@@ -3,6 +3,7 @@ import json
 from uuid import uuid4
 
 import pytest
+from gpu_platform.entrypoints.deployment_config import SCHEMA_VERSION
 
 from scripts.update_release_pilot_secret import prepare
 
@@ -13,7 +14,7 @@ def encoded(value):
     return base64.b64encode(value).decode()
 
 
-def config(*, release="old", oidc="old", api="old", schema_version=64):
+def config(*, release="old", oidc="old", api="old", schema_version=SCHEMA_VERSION):
     return {
         "contract": "gpu-platform-pilot-deployment/v1",
         "schema_version": schema_version,
@@ -29,7 +30,7 @@ def objects():
     namespace = "pilot"
     uid = str(uuid4())
     old = config()
-    new = config(release="new", oidc="new", api="new", schema_version=64)
+    new = config(release="new", oidc="new", api="new")
     current = {
         "apiVersion": "v1",
         "kind": "Secret",
@@ -81,7 +82,7 @@ def test_prepare_replaces_only_auth_release_tls_and_removes_static_route_token()
     assert data["db-ca.pem"] == current["data"]["db-ca.pem"]
     assert data["migration.dsn"] == current["data"]["migration.dsn"]
     assert data["cursor.secret"] == current["data"]["cursor.secret"]
-    assert merged["schema_version"] == 64
+    assert merged["schema_version"] == SCHEMA_VERSION
     assert "route.token" not in data
     assert summary["database_ca_preserved"] is True
     assert summary["dsn_values_preserved"] is True
@@ -101,3 +102,14 @@ def test_prepare_rejects_secret_uid_change_and_implicit_schema_upgrade():
             obj["data"]["config.json"] = encoded(json.dumps(value))
         with pytest.raises(ValueError, match="config contract changed"):
             prepare(current, candidate, namespace, uid)
+
+
+@pytest.mark.parametrize("schema_version", [61, 62, 63, 64, 65, SCHEMA_VERSION + 1])
+def test_prepare_rejects_matching_noncurrent_schema_without_migration(schema_version):
+    current, candidate, namespace, uid = objects()
+    for obj in (current, candidate):
+        value = json.loads(base64.b64decode(obj["data"]["config.json"]))
+        value["schema_version"] = schema_version
+        obj["data"]["config.json"] = encoded(json.dumps(value))
+    with pytest.raises(ValueError, match="config contract changed"):
+        prepare(current, candidate, namespace, uid)

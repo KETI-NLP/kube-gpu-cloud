@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 독립 R2 실제 설치·저장소 경계 수정/최종 관련 수용
+## v0.829 후속 현재 — 같은 R2 수정본 실제 반영·설치 모듈/TLS/CLI 수용
+
+[실제 현재·시험·미완료·다음](../../design/operating-r2-current-rollout.md) · [검증](../../evidence/operating-r2-current-rollout-2026-10-31.json).
+같은 R2에933/3ab·b573를 공식 CAS 반영·4원래 Deployment UID/새Pod Ready/restart0·실제4모듈 SHA/manifest/TLS/CLI2를 확인했다. DB/PVC/OIDC/비 release 자격과 기존 Unknown180/6 quota GPU2/2·node/helper/boot/native 설치는 보존했다. 새 설치/DB migration/host 준비 반복0이다.
+Secret TEST의 옛064 정상 fixture를 현재066에 맞추고 구버전61..65/미래67 거절6개를 추가했다. 제품/도구 변경0·최종6전체파일 소스/설치 각362통과·같은4,676 SHA/JUnit·33,757수집만·audit295다. 다음 P1-O3/R2는 같은 R2 gateway/사용자 scope/source/current 연결·실제 GPU/LWS/raw/유실·재시작/심사·비영 정산/다중노드 → 동일P2/P3/RC·최종 전수다. 옛 S1/Unknown/FD 채택·선택 backing 연구 gate 추가0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 독립 R2 실제 설치·저장소 경계 수정/최종 관련 수용
 
 [설치·수정·검증 수준·다음](../../design/operating-independent-r2-acceptance.md) · [검증](../../evidence/operating-independent-r2-acceptance-2026-10-31.json).
 사용자 후속 승인으로 **gpu-platform-pilot-release-v0829-r2**를 새 독립 수용 기준으로 설치했다. 공식11명령exit0·schema066/DB5역할·별도 DB/archive·API/worker3 Ready·실제 TLS/운영자·사용자 CLI 수용이다. 기존 pilot/원래 S1·부분 source 키·Unknown180/6 quota GPU2/2는 보존했고 해제/채택하지 않았다.

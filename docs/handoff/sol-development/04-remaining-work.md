@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 독립 R2 실제 설치 수용, 같은 설치의 실제 P1 잔여
+## v0.829 후속 현재 — 수정본 실제 반영 완료, 같은 R2의 사용자/관측 P1 잔여
+
+[실제 수용·시험·다음](../../design/operating-r2-current-rollout.md) · [검증](../../evidence/operating-r2-current-rollout-2026-10-31.json).
+수정933/3ab·b573의 실제 반입/ref/content/CPU smoke/임시5UID 정리·R2 공식 Secret/4Deployment CAS·설치4모듈 SHA/manifest/TLS/CLI/Ready를 수용했다. 기존 UID/spec/DB/PVC/OIDC/자격·Unknown180/6 quota GPU2/2·node native 설치 보존이다. 최종6전체파일 양 환경 각362통과·새 음성6포함·전체33,757수집만·audit295다. 오래된064 정상 TEST fixture만 수정·제품/도구/SQL 허용 변경0이다.
+**다음 필수 P1-O3/R2:** 완료 image 공급/rollout·node933/FIRST/cache를 반복하지 말고 같은 R2 gateway/사용자 scope·source/pin/자격 목적지를 연결한다. 실제 NRI/raw/headACK/current/유실·재전송·재시작·원래 GPU/LWS/TLS·운영 종료/독립 심사·기존 비영 정산/다중노드 → 동일P2 공식 여정 → P3 배포/장애/복구/RC·최종 전수다. 기존 Unknown/옛 source/닫힌 FD 소급·새 기준 반복·권한/backing 연구 gate 추가0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 독립 R2 실제 설치 수용, 같은 설치의 실제 P1 잔여
 
 [실제 설치·회귀 결함 수정·다음](../../design/operating-independent-r2-acceptance.md) · [검증](../../evidence/operating-independent-r2-acceptance-2026-10-31.json).
 진행 기준 전환의 후속 승인을 적용해 **gpu-platform-pilot-release-v0829-r2** 공식 설치/분리5DB역할/schema066·TLS/설치 CLI·API/worker3 수용을 완료했다. 기존 pilot/Unknown180·6 quota GPU2/2·원문/부분 source는 보존이다. 승인 대기나 기존 Unknown 해제를 다음 gate로 반복하지 않는다.

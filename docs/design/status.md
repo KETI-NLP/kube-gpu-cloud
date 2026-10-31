@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — 승인된 독립 R2 실제 설치 수용·운영 원문 저장소 경계 수정
+# v0.829 후속 현재 — 같은 R2에 수정본 실제 CAS 반영·설치 코드/TLS 검증
+
+[실제 rollout·보존·시험·다음](operating-r2-current-rollout.md) · [검증](../evidence/operating-r2-current-rollout-2026-10-31.json).
+같은 **gpu-platform-pilot-release-v0829-r2**에 수정933/3ab·b573 config를 실제 반입/ref/content/CPU smoke·공식 dry-run/apply로 반영했다. 원래 Secret UID/비 release 값과4 Deployment UID/그 외 spec·DB/PVC/OIDC/인증서·자격은 보존했고4새Pod Ready/restart0이다. API의 실제 설치4모듈 SHA/manifest·자기 api.dsn만 존재·기존 TLS/설치 CLI2를 확인했다. 새 설치/DB bootstrap/migration·node native 재설치/GPU/source 변경0이다.
+기존 pilot GET5의 ExecutionUnknown rev6/ApiAbsent·예약 active/미반환 검증·Unknown180/정산0·6 quota GPU2/2를 보존했다. 제품/도구 변경0·정상 Secret TEST의 옛 schema064를 현재066 fixture로 맞추고 구버전61..65/미래67 거절6개를 추가했다. 최종6전체파일 소스/설치 각 **362수집/실행/통과**·같은4,676 SHA/JUnit·전체 **33,757은 수집만/전수0**·초기355통과/1실패 미가산·audit295/직전488 SHA다.
+다음 필수 **P1-O3/R2**: 완료한 공급/rollout/node933/FIRST/cache를 반복하지 말고 **같은 R2** gateway/사용자 scope/source/pin·자격 목적지를 연결한다. 실제 NRI/raw/headACK/current/유실·재전송·재시작/GPU/LWS/TLS·운영 종료/독립 심사·기존 비영 정산/다중노드 → 동일P2 공식 여정 → P3 배포/장애/복구/RC·최종 전수다. 기존 Unknown/옛 S1/닫힌 FD 소급0·더 높은 권한/backing 연구 gate 추가0·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 승인된 독립 R2 실제 설치 수용·운영 원문 저장소 경계 수정
 
 [실제 설치·수정·시험·다음](operating-independent-r2-acceptance.md) · [검증](../evidence/operating-independent-r2-acceptance-2026-10-31.json).
 사용자 후속 승인에 따라 기존 pilot/Unknown/원문을 보존한 독립 신규 설치 수용으로 전환했다. 새 **gpu-platform-pilot-release-v0829-r2**에서 공식8phase/원래 Job3검사 총11exit0·별도 DB5Gi/archive1Gi·schema066/DB5역할·API/worker3 Ready/restart0·실제 TLS/운영자·사용자 CLI를 수용했다. 기존 pilot GET5로6 quota GPU2/2·Unknown180/정산0·ExecutionUnknown rev6 보존이다. SQL/timeout 해제·과거 source 채택0이다.

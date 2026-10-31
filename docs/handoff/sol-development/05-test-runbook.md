@@ -1,6 +1,13 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-31 현재 — 독립 R2 실제 설치·경계 수정8파일 양 환경112/설치·반입247
+## 2026-10-31 현재 — R2 공식 rollout 실제 수용·6전체파일 양 환경362
+
+[실행·실패 구분·보존·다음](../../design/operating-r2-current-rollout.md) · [검증](../../evidence/operating-r2-current-rollout-2026-10-31.json).
+`test_update_release_pilot_runtime`·`test_update_release_pilot_secret`·`test_pilot_runtime_database_projection_rollout`·`test_pilot_runtime_database_projection`·`test_pilot_runtime_database_projection_workflow`·`test_release_runtime_image` 전체6파일이 소스/기존 수정3ab 설치 각362수집/실행/통과·같은4,676 SHA/JUnit·실패/오류/skip/잔여 TMP PG0이다. CAS/응답 유실·재시작·foreign 마지막 대상/현재 권한 변경·비 release 값 경쟁·역할 projection·offline image를 확인했다. Kubernetes 양성은 TEST다.
+초기356실행/355통과/1실패는 오래된 schema064 정상 fixture였으며 분리 보존·최종 미가산이다. 정상 fixture를 현재066에 맞추고 구버전61..65/미래67 거절6건을 추가했다. 최신 전체33,757은 수집만/전수0·기존33,751 ID 보존이다. Ruff/format1·diff 통과·제품 type 변경0/새 제품 mypy0이다.
+별도 실제3ab 반입/ref/content/CPU smoke·원래5UID 정리·공식R2 dry-run/apply 각exit0·4새Pod Ready·실제4모듈SHA/manifest/TLS/CLI2는 pytest 수가 아니다. audit295/직전488 SHA·SQL66/lock/원본11/동결45/보존35DB 유지다. 다음은 같은 R2 gateway/사용자·관측 연결 → 실제 P1 → 동일P2/P3/RC·최종 고정 전수다.
+
+## 2026-10-31 이력 — 독립 R2 실제 설치·경계 수정8파일 양 환경112/설치·반입247
 
 [실행 결과·실패·구분·다음](../../design/operating-independent-r2-acceptance.md) · [검증](../../evidence/operating-independent-r2-acceptance-2026-10-31.json).
 최종8전체파일은 `test_boundaries_protocol`·`test_serving_operating_history_port`·`test_serving_release_candidate_adapter`·`test_serving_operating_settlement`·`test_runtime_operating_review`·`test_operating_pair_integration`·`test_serving_settlement_bridge`·`test_pilot_serving_authority_default`다. 소스/새 offline 설치 각112수집/실행/통과·새12포함·별도 actor6각/미가산·같은4,674 SHA/JUnit/잔여 TMP PG0이다. 정상/응답 유실·API 재시작/source 철회·같은 signed S1→실제 로컬 HTTP/새PG/원자 정산·claim을 검증했다. GPU/native/NRI 양성은 TEST다.
