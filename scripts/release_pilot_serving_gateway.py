@@ -974,10 +974,9 @@ def _preparation_read(path, maximum, *, private=True):
         require(
             stat.S_ISREG(before.st_mode)
             and before.st_nlink == 1
-            # Repository code is already trusted by this operator process and
-            # may be group-writable (normal shared checkout). Private inputs
-            # still require owner-only access through private_fd above.
-            and before.st_uid == os.geteuid()
+            # This fixed public module was already imported by the operator;
+            # a system/package install may have a different owner. Private
+            # inputs still require the operator's ownership via private_fd.
             and not before.st_mode & 0o002
             and 0 < before.st_size <= maximum
         )

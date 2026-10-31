@@ -1,0 +1,95 @@
+{
+  "date": "2026-10-31",
+  "base_commit": "f1b7343c0139ec48d0df7fa22ea48ab7667762de",
+  "schema_version": 66,
+  "scope": "P2 offline preparation public-code ownership boundary; local acceptance only",
+  "implementation": {
+    "operator": "scripts/release_pilot_serving_gateway.py",
+    "only_removed_condition": "_preparation_read(private=False) required public file owner to equal operator UID",
+    "fixed_public_module_path_not_caller_selected": true,
+    "public_regular_single_link_NOFOLLOW_size_world_write_and_inode_bytes_pins_retained": true,
+    "public_owner_still_pinned_for_change_detection": true,
+    "private_fd_operator_owner_directory0700_owner_only_files_unchanged": true,
+    "AST_all_functions_classes_unchanged_except_one_Boolean_operand": true,
+    "existing_install_current_authorization_UID_CAS_and_CLI_paths_unchanged": true,
+    "new_authority_credentials_database_or_accounting_path": false
+  },
+  "reproduction": {
+    "same_already_imported_public_Python_module": true,
+    "source_inode_bytes_owner_mode_unchanged": true,
+    "original_f1_helper_rejected_fixed_helper_accepted": true,
+    "local_development_host_only_not_actual_cluster_installation": true,
+    "original_operator_sha256": "725be378c7284b42cbff858b47b94241a87ccfa3043428b6edbe6dbc23bd8002"
+  },
+  "tests": {
+    "whole_files": 7,
+    "collected": 205,
+    "executed": 205,
+    "passed": 205,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "remaining_tmp_PostgreSQL_pidfiles": 0,
+    "new_tests": 3,
+    "new_metadata_policy_cases_not_OS_identity_escalation": true,
+    "source_snapshot_files": 4685,
+    "source_same_before_after": true,
+    "local_TLS_HTTP_fresh_tmp_PG_and_TEST_Kubernetes_only": true,
+    "current_whole_repository_collected_only": 33791,
+    "prior33788_IDs_retained_plus_exact_new3": true,
+    "latest_corrected_source_full_execution_at_record_time": 0,
+    "latest_corrected_source_full_passed_at_record_time": 0,
+    "ruff_check_format_files": 2,
+    "mypy_operator_files_follow_imports_skip": 1,
+    "git_diff_check": true
+  },
+  "prior_f1_full_attempts_not_added_to_current_source_results": {
+    "serial": {"collected": 33788, "actual_call_passed": 93, "exit": 2, "reason": "one verified pidfd SIGINT to switch to exact-ID disjoint whole-file groups"},
+    "first_parallel": {"collected": 33788, "executed": 113, "passed": 112, "harness_failure": 1, "cause": "private worker lacked __main__ spawn guard; child reentered progress file creation"},
+    "spawn_safe_parallel": {
+      "collected": 33788,
+      "actual_call_executed": 1005,
+      "actual_call_passed": 1005,
+      "failed_reports": 0,
+      "JUnit_entries": 1010,
+      "setup_only_entries_not_counted_as_executed_or_passed": 5,
+      "reason_for_stop": "separately reproduced operator public-code ownership defect requires new fixed source; not observation timeout",
+      "exact_own_workers_pidfd_SIGINT_each": 8,
+      "exit2_groups": 7,
+      "exit1_group7": "pytest tmp_path StashKey exception during SIGINT shutdown",
+      "all_workers_terminal_remaining_tmp_PG_pidfiles": 0,
+      "source_snapshot_unchanged_until_stop": true,
+      "twenty_process_callback_race_all_three_phases_passed_after_guard": true
+    }
+  },
+  "actual_prior_GET_only_revalidation": {
+    "calls": 26,
+    "original_namespace_UIDs": 3,
+    "original_gateway_Pods_Ready_restart0": 2,
+    "original_RuntimeClass_UID_preserved": true,
+    "proposed_scoped_grants_absent": 10,
+    "original_generic_grants_UIDs_preserved": 10,
+    "higher_Kubernetes_privilege_required": false,
+    "mutations": 0,
+    "no_retry_or_bypass_of_prior_security_rejection": true
+  },
+  "preservation": {
+    "product_payload_files": 933,
+    "product_payload_sha256": "3ab4e1747590dbb9fe8a0d2a55ca9aab2b5dce4323ea042ebd18a4920c4b4657",
+    "SQL001_through066_lock_original11_frozen45_preserved": true,
+    "preserved35DB_not_started_or_migrated": true,
+    "actual_cluster_DB_RBAC_host_GPU_Unknown_Credit_changes": false,
+    "image_build_import_native_install_driver_reset_reboot": false
+  },
+  "private_evidence_directory": ".local/regression-evidence/operating-gateway-public-code-owner-20261031",
+  "private_audit_references": 153,
+  "private_audit_sha256": "7cb7dc1c048a8fbef51583d2ad7a6a34aea38d072ebab43a9001f189efcbe77c",
+  "next": [
+    "resume whole regression on the committed corrected source with all current IDs and independent TMP fixtures",
+    "P1-O3/R2: preceding scoped canonical10 and original-unused generic10 UID revocation approval boundary, unchanged",
+    "same Draft/scope/gateway member reads, placement/catalog, original consumer handoff before reservation",
+    "actual source/NRI/raw/archive/headACK/current/loss-replay/restart/GPU/LWS/TLS, operational review and existing nonzero atomic settlement/multinode",
+    "same-install P2 official journeys and P3 deployment/failure/recovery/RC acceptance"
+  ],
+  "first_release_complete": false
+}

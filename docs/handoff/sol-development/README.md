@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 공식 offline gateway 입력 준비·검증 CLI
+## v0.829 후속 현재 — 공개 코드 소유자 장벽 보정·205 관련검증
+
+[수정·회귀 수준·다음](../../design/operating-gateway-public-code-owner.md) · [검증](../../evidence/operating-gateway-public-code-owner-2026-10-31.json).
+공개 startup코드의 동일소유자 조건만 제거·비밀입력 owner0700/0600/current와 원래 설치/권한/UID 유지다. 관련7파일205통과/새3·전체33,791수집만/보정소스전수0·제품933/3ab/SQL66/lock/원본11/동결45/보존35DB유지다. 직전f1 실제call1005와 JUnit1010(시작만한5개포함)을구분·원래8개terminal/PG0·중간실패/정리예외보존·미가산이다. 이번실제cluster/DB/RBAC/GPU변경0이다.
+다음은 고정 보정소스 전체회귀 재개와 P1-O3/R2 앞선scoped범위확인 후 기존렌더/UID 연결·현재성/replay → 같은Draft/scope/gateway의placement/member읽기·원래소비자handoff → 실제source/GPU/raw/current/정산/다중노드 → 동일P2/P3/RC다. 첫배포판미완료다.
+
+## v0.829 후속 이력 — 공식 offline gateway 입력 준비·검증 CLI
 
 [구현·명령·시험·다음](../../design/operating-gateway-preparation-cli.md) · [검증](../../evidence/operating-gateway-preparation-cli-2026-10-31.json).
 기존 operator의 prepare/verify-prepared·원래 역할/TLS/manifest 재사용·중단/경쟁/파일교체 거절을 완료했다. 관련7전체파일202통과/신규29·전체33,788은수집만/전수0·제품933/3ab·SQL66/lock/원본11/동결45/보존35DB유지·이번실제cluster/DB/RBAC/GPU변경0이다. 초기실패/소켓제한오류는보존·최종미가산이다.

@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 임시 gateway 입력 준비를 공식 offline 명령으로 통합
+## v0.829 후속 현재 — 공개 코드와 비밀 입력의 소유자 조건 분리
+
+[보정·검증·중간실패 구분·다음](operating-gateway-public-code-owner.md) · [검증](../evidence/operating-gateway-public-code-owner-2026-10-31.json).
+이미신뢰한 공개코드까지 운영자소유를 요구하던 불필요한 장벽을 제거했다. 비밀입력 owner0700/0600/current/NOFOLLOW·기존 설치/권한/UID 경로는 유지·새회계기/자격/DB/이미지0이다. 관련7파일205통과/신규3·전체33,791수집만/보정소스전수0이다. 직전f1 회귀실제call1005와 JUnit1010을 구분·소스수정용 원래8개terminal/PG0·중간실패/정리예외보존·최종미가산이다.
+다음은 고정소스 전수재개와 P1-O3/R2 scoped범위확인 후 기존렌더/UID 연결·현재성/replay → 같은Draft/scope/gateway의member읽기/placement·원래소비자handoff → 실제GPU/원문/정산/다중노드 → 동일P2/P3/RC다. 실제cluster/DB/RBAC/host/GPU변경0·첫배포판미완료다.
+
+## v0.829 후속 이력 — 임시 gateway 입력 준비를 공식 offline 명령으로 통합
 
 [구현·사용법·실패/경쟁·다음](operating-gateway-preparation-cli.md) · [검증](../evidence/operating-gateway-preparation-cli-2026-10-31.json).
 원래 operator에 prepare/verify-prepared를 추가했다. 기존 projection·역할·설치/current/UID 경로를 재사용하며 새 회계기·자격·DB·이미지를 만들지 않는다. 부분 출력은 보존/덮어쓰기 금지·경쟁/파일교체 거절·실제 Python CLI를 검증했다. 관련7파일202통과/신규29·전체33,788수집만·이번 실제 cluster/DB/RBAC/host/GPU 변경0이다.

@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — P2 로컬 gateway 준비 CLI 완료·실제 P1 잔여
+## v0.829 후속 현재 — 공개 코드 소유자 장벽 보정·실제 P1/최종회귀 잔여
+
+[보정·시험·중간회귀 구분·다음](../../design/operating-gateway-public-code-owner.md) · [검증](../../evidence/operating-gateway-public-code-owner-2026-10-31.json).
+공개 startup 코드의 동일소유자 조건만 제거·비밀 입력 owner/current/권한과 원래 설치/권한/UID 경로 유지다. 관련7파일205통과/신규3·전체33,791수집만/보정소스전수0이다. 직전f1 실제call1005통과는 별도 소스결함 수정용 종료·JUnit1010 중 시작만 한5개 미가산·8개terminal/PG0·정리예외보존이다. 제품933/3ab/SQL66보존·실제cluster/DB/RBAC/GPU변경0이다.
+**다음필수:** 고정 보정 소스 전체회귀 재개, **P1-O3/R2** 앞선scoped 권한교체범위확인 후 기존렌더/UID 연결·현재성/replay → 같은Draft/scope/gateway의member읽기/placement/catalog·예약전원래소비자handoff → 실제source/NRI/raw/current/GPU/LWS/심사·기존비영정산/다중노드 → 동일P2/P3/RC다. 완료준비반복·선택기능추가0·첫배포판미완료다.
+
+## v0.829 후속 이력 — P2 로컬 gateway 준비 CLI 완료·실제 P1 잔여
 
 [완료 구현·사용법·시험·다음](../../design/operating-gateway-preparation-cli.md) · [검증](../../evidence/operating-gateway-preparation-cli-2026-10-31.json).
 기존 operator의 offline prepare/verify-prepared·원래 분리 역할 재사용·부분 작성/경쟁/원본 교체 거절을 구현했다. 관련7전체파일202통과/신규29·전체33,788수집만/전수0·제품933/3ab/SQL66 보존·실제 cluster/DB/RBAC/host/GPU 변경0이다. 중간 실패/소켓제한 오류는 최종 통과 수에 합산하지 않는다.

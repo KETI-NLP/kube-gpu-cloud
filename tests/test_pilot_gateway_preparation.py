@@ -209,6 +209,32 @@ def test_two_preparers_have_one_original_exclusive_output(inputs):
     )
 
 
+@pytest.mark.parametrize("private", [False, True])
+def test_only_private_inputs_require_operator_ownership(tmp_path, monkeypatch, private):
+    directory = tmp_path / "operator-inputs"
+    directory.mkdir(mode=0o700)
+    path = directory / "input"
+    path.write_bytes(b"already trusted public module or private input")
+    path.chmod(0o600)
+    owner = path.stat().st_uid
+    # Metadata-policy model, not an OS identity/permission escalation.
+    monkeypatch.setattr(gateway.os, "geteuid", lambda: owner + 1)
+    if private:
+        with pytest.raises(ValueError):
+            gateway._preparation_read(path, 1024)
+    else:
+        raw, stamp = gateway._preparation_read(path, 1024, private=False)
+        assert raw == path.read_bytes() and stamp[2] == owner
+
+
+def test_public_code_still_rejects_world_writable_bytes(tmp_path):
+    path = tmp_path / "startup.py"
+    path.write_bytes(b"untrusted world-writable code")
+    path.chmod(0o666)
+    with pytest.raises(ValueError):
+        gateway._preparation_read(path, 1024, private=False)
+
+
 @pytest.mark.parametrize("fault", ["output-directory", "input-file", "receipt-symlink"])
 def test_write_boundary_rechecks_original_paths_and_never_follows_replacement(
     inputs, monkeypatch, fault

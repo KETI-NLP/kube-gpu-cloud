@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 입력 준비 중단 복구·기존 R2 gateway 보존
+## v0.829 후속 현재 — 공개 코드 소유자 보정·원래 회귀/클러스터 보존
+
+[보정·중단근거·검증수준·다음](../../design/operating-gateway-public-code-owner.md) · [검증](../../evidence/operating-gateway-public-code-owner-2026-10-31.json).
+공개코드 소유자가 달라도 OS읽기/고정경로/NOFOLLOW/current pin을 유지해 읽는다. 비밀입력 owner0700/0600·운영자소유는그대로다. 관련205통과/새3·전체33,791수집만/보정소스전수0·원래933/3ab·SQL66/lock/원본11/동결45/보존35DB유지·이번실제cluster/DB/RBAC/host/GPU변경0이다.
+직전f1 병렬회귀는 소스결함 재현 뒤 자기8pytest만 pidfd SIGINT각1회로 종료·모두terminal/PG0이다. 실제call1005와 JUnit1010의setup-only5개를구분하고 group7 pytest StashKey정리예외도보존했다. 원래결과/키/원문/Unknown을삭제하거나통과수합산하지않는다. private `.local/regression-evidence/operating-gateway-public-code-owner-20261031/`에근거를보존한다. 다음은고정소스전수재개와 앞선scoped범위확인 후 실제P1→동일P2/P3/RC다. 완료gateway/image/host재설치0·첫배포판미완료다.
+
+## v0.829 후속 이력 — 입력 준비 중단 복구·기존 R2 gateway 보존
 
 [명령·보존·검증수준·다음](../../design/operating-gateway-preparation-cli.md) · [검증](../../evidence/operating-gateway-preparation-cli-2026-10-31.json).
 prepare/verify-prepared는네트워크/DB접속없는공식입력준비명령이다. owner0700/0600·원래파일inode/바이트·exclusive출력을검사한다. 중단한부분출력은삭제/덮어쓰기/자동재개하지않고보존하며성공receipt SHA로만로컬검증한다. 기존R2 gateway22·bundle/key/journal/DB/PVC·Unknown180·node/native는이번작업으로재생성/재설치하지않는다. receipt는현재권한/물리반환/정산권위가아니다.

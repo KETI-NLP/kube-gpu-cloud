@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-31 현재 — offline gateway 입력 준비 CLI·관련7전체파일202
+## 2026-10-31 현재 — 공개 코드 소유자 보정·관련7전체파일205
+
+[시험·정확한 중간집계·다음](../../design/operating-gateway-public-code-owner.md) · [검증](../../evidence/operating-gateway-public-code-owner-2026-10-31.json).
+관련7파일205수집/실행/통과·신규3·실패/오류/skip/잔여TMP PG0·전체33,791수집만/보정소스전수0이다. 공개코드 다른소유자 허용/비밀입력 거절·공개world-write거절·기존CLI/경쟁/current/설치회귀를검증했다. 실제로 이미import한 공개모듈의 같은바이트/inode에서 원래helper거절/보정성공을대조했다. Ruff/format2·mypy operator1(import추적제외)·AST한조건외동일·제품933/3ab보존이다.
+직전f1 전체중간결과는 직렬93·첫병렬113실행112통과/실행기spawn실패1·guard뒤 실제call1005통과/실패보고0이다. JUnit1010중5개는setup만시작해 실제통과로세지않는다. 소스결함수정용 원래8개pidfd SIGINT각1회·모두terminal/PG0·group7 pytest StashKey정리예외exit1/나머지exit2를보존했다. timeout재시작0·모든중간결과최종미가산이다. 다음은고정소스전수재개와실제P1→동일P2/P3/RC다.
+
+## 2026-10-31 이력 — offline gateway 입력 준비 CLI·관련7전체파일202
 
 [사용법·시험범위·실패구분](../../design/operating-gateway-preparation-cli.md) · [검증](../../evidence/operating-gateway-preparation-cli-2026-10-31.json).
 신규 test_pilot_gateway_preparation29개와 기존 bundle/프로세스/network/catalog/route생성/정리 전체7파일202수집/실행/통과·실패/오류/skip/잔여TMP PG0이다. 실제 Python 자식 CLI·부분작성/재시도·경쟁·입력/출력 inode교체·비밀비출력을 검증했다. 전체33,788은수집만/전수0·직전33,759ID유지+새29·동일4,683파일snapshot이다. Ruff check/format3·mypy operator1(import추적제외)·AST기존경로동일·제품933/3ab보존을확인했다.
