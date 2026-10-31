@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 공개 코드 소유자 보정·원래 회귀/클러스터 보존
+## v0.829 후속 현재 — 현재 schema 보정·실패한 회귀 원래 이력 보존
+
+[원인·보존·검증·다음](../../design/operating-access-supply-current-schema.md) · [검증](../../evidence/operating-access-supply-current-schema-2026-10-31.json).
+초기 공급/전환의옛064고정을공통066에연결했으며과거plan/journal·Secret·DB를다시쓰지않는다. 관련400통과/신규13·전체33,804수집만/새소스전수0·초기363/31오류보존/미가산이다. 직전f90 전체/재개의phase log·정확한합집합4,986·마지막schema준비오류1·8worker모두terminal/PG0·source동일근거를보존했다. /tmp전체삭제나관측timeout으로같은시험을재시작하지않는다.
+이번실제인증/metadata26으로원래3namespace/2gateway Pod Ready·restart0/RuntimeClass UID·scoped10부재/generic10 UID보존을확인·Secret/exec/쓰기0이다. 앞선scoped범위차단재시도/우회0·933/3ab·SQL66/lock/원본11/동결45·보존35DB유지다. 비공개근거 `.local/regression-evidence/operating-access-supply-schema-20261031/`·audit26참조를보존한다. 다음고정소스전수와같은R2의P1→동일P2/P3/RC잔여·완료설치반복0·첫배포판미완료다.
+
+## v0.829 후속 이력 — 공개 코드 소유자 보정·원래 회귀/클러스터 보존
 
 [보정·중단근거·검증수준·다음](../../design/operating-gateway-public-code-owner.md) · [검증](../../evidence/operating-gateway-public-code-owner-2026-10-31.json).
 공개코드 소유자가 달라도 OS읽기/고정경로/NOFOLLOW/current pin을 유지해 읽는다. 비밀입력 owner0700/0600·운영자소유는그대로다. 관련205통과/새3·전체33,791수집만/보정소스전수0·원래933/3ab·SQL66/lock/원본11/동결45/보존35DB유지·이번실제cluster/DB/RBAC/host/GPU변경0이다.

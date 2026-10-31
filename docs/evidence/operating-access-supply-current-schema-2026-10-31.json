@@ -1,0 +1,77 @@
+{
+  "date": "2026-10-31",
+  "base_commit": "f90a96c14dd7a709cf0dad06977554419e561017",
+  "schema_version": 66,
+  "scope": "P2 current-schema initial access supply and direct runtime-transition consumer; local regression",
+  "implementation": {
+    "operators": ["scripts/run_pilot_access_supply.py", "scripts/pilot_access_runtime_transition.py"],
+    "literal064_replaced_by_existing_deployment_config_SCHEMA_VERSION": true,
+    "initial_error": "AccessSupplyInitialCurrentSchemaRequired",
+    "all_other_operator_AST_and_existing_test_function_class_bodies_unchanged": true,
+    "current_authorization_UID_CAS_idempotency_immutable_history_original_intent_recovery_retained": true,
+    "new_migration_credentials_authority_or_accounting_path": false
+  },
+  "tests": {
+    "whole_files": 11,
+    "collected": 400,
+    "executed": 400,
+    "passed": 400,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "remaining_tmp_PostgreSQL_pidfiles": 0,
+    "source_snapshot_files": 4687,
+    "source_same_before_after": true,
+    "new_cases": 13,
+    "new_cases_detail": "current version and original-input preservation1; initial supply and transition each reject61..65 and67 before downstream processing",
+    "local_TLS_HTTP_fresh_tmp_PG_TEST_cluster_effects_only": true,
+    "whole_repository_collected_only": 33804,
+    "prior33791_IDs_retained_plus_exact_new13": true,
+    "new_source_whole_execution_or_passed_at_record_time": 0,
+    "ruff_check_format_files": 4,
+    "mypy_operator_files_follow_imports_skip": 2,
+    "git_diff_check": true
+  },
+  "prior_results_not_added_to_current_source_passes": {
+    "f90_first_full": {"collected": 33791, "call_executed": 2686, "three_phase_passed": 2685, "restore_cli_failure": 1, "TLS_skipped": 3},
+    "f90_first_resume": {"collected": 31096, "call_executed": 956, "three_phase_passed": 955, "kubectl_PATH_failure": 1},
+    "f90_last_resume": {"collected": 30119, "call_executed": 1314, "three_phase_passed": 1314, "schema_setup_error": 1, "all_workers_terminal": 8, "remaining_tmp_PostgreSQL_pidfiles": 0, "source_same": true},
+    "f90_same_source_unique_three_phase_passed": 4986,
+    "TLS31_restore7_gateway35_overlap_not_double_counted": true,
+    "first_partial_fix_related": {"collected": 394, "executed": 363, "passed": 363, "transition_setup_errors": 31, "remaining_tmp_PostgreSQL_pidfiles": 0},
+    "preceding_terminal_audit_references": 60,
+    "preceding_terminal_audit_sha256": "8a29b6512a24e9e42ba734782bee4a7b6b8a58aeb80bb38f5a17b5d92a750619"
+  },
+  "actual_current_metadata_only": {
+    "identity_and_metadata_calls": 26,
+    "original_namespace_UIDs": 3,
+    "original_gateway_Pods_Ready_restart0": 2,
+    "native_RuntimeClass_UID_preserved": true,
+    "proposed_scoped_grants_absent": 10,
+    "original_generic_grants_UIDs_preserved": 10,
+    "Secret_or_exec_access": 0,
+    "mutations": 0,
+    "higher_Kubernetes_privilege_required": false,
+    "no_retry_or_bypass_of_prior_scoped_security_rejection": true,
+    "actual_GPU_source_or_settlement_acceptance": false
+  },
+  "preservation": {
+    "product_payload_files": 933,
+    "product_payload_sha256": "3ab4e1747590dbb9fe8a0d2a55ca9aab2b5dce4323ea042ebd18a4920c4b4657",
+    "SQL001_through066_lock_original11_frozen45_preserved": true,
+    "preserved35DB_not_started_or_migrated": true,
+    "actual_cluster_DB_RBAC_host_GPU_Unknown_Credit_changes": false,
+    "image_build_import_native_install_driver_reset_reboot": false
+  },
+  "private_evidence_directory": ".local/regression-evidence/operating-access-supply-schema-20261031",
+  "private_audit_references": 26,
+  "private_audit_sha256": "26a41e15ea1b2c4924646f49f9102348f1d364b65a60b5feca34f7ecd8e372c7",
+  "next": [
+    "review and commit fixed source then run all33804 current IDs without previous-source passes",
+    "P1-O3/R2 scoped boundary, existing rendered objects and original UID connection, current checks and exact replay",
+    "same Draft/scope/gateway member reads placement/catalog and original consumer handoff before reservation",
+    "actual source/NRI/raw/archive/headACK/current/loss-replay/restart/GPU/LWS/TLS independent review existing nonzero atomic settlement/multinode",
+    "same-install P2 official journeys and P3 deployment/failure/recovery/RC"
+  ],
+  "first_release_complete": false
+}

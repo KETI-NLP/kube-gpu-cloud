@@ -13,6 +13,7 @@ from uuid import uuid4
 import pytest
 from gpu_platform.adapters.cluster_signer import LocalClusterSigner
 from gpu_platform.adapters.object_provider import load_reader_provider
+from gpu_platform.entrypoints.deployment_config import SCHEMA_VERSION
 from test_pilot_api_access_inputs import private
 from test_pilot_runtime_database_projection_rollout import original
 from test_pilot_serving_access_inputs import prepared as prepared
@@ -225,6 +226,37 @@ def args(c, action="apply"):
         access_inputs=c.path,
         kubeconfig=c.kube,
     )
+
+
+def test_prepare_uses_current_schema_without_rewriting_original_inputs(case):
+    c = case
+    before = copy.deepcopy((c.source, c.deployments))
+    config = json.loads(base64.b64decode(c.source["data"]["config.json"]))
+    assert config["schema_version"] == SCHEMA_VERSION
+    assert supply.prepare_plan(c.source, c.deployments, c.target, c.path) == c.plan
+    assert (c.source, c.deployments) == before
+
+
+@pytest.mark.parametrize(
+    "schema_version", [*range(SCHEMA_VERSION - 5, SCHEMA_VERSION), SCHEMA_VERSION + 1]
+)
+def test_prepare_rejects_noncurrent_schema_before_access_input_loading(
+    case, monkeypatch, schema_version
+):
+    c = case
+    before = copy.deepcopy((c.source, c.deployments))
+    source = copy.deepcopy(c.source)
+    config = json.loads(base64.b64decode(source["data"]["config.json"]))
+    config["schema_version"] = schema_version
+    source["data"]["config.json"] = base64.b64encode(json.dumps(config).encode()).decode()
+
+    def unexpected(*args, **kwargs):
+        pytest.fail("noncurrent schema must be rejected before loading access inputs")
+
+    monkeypatch.setattr(supply, "prepare", unexpected)
+    with pytest.raises(ValueError, match="^AccessSupplyInitialCurrentSchemaRequired$"):
+        supply.prepare_plan(source, c.deployments, c.target, c.path)
+    assert (c.source, c.deployments) == before
 
 
 def test_native_adapter_single_create_single_CAS_replay_and_worker_source_preservation(case):

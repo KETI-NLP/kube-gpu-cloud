@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 공개 코드 소유자 장벽 보정·205 관련검증
+## v0.829 후속 현재 — 초기 접근 공급/전환의 현재 schema 수용
+
+[구현·중간실패·검증수준·다음](../../design/operating-access-supply-current-schema.md) · [검증](../../evidence/operating-access-supply-current-schema-2026-10-31.json).
+초기 공급/직접 전환의 옛064 고정을 공통066 상수로 연결·나머지operator/current/UID/CAS/이력은유지다. 관련11전체파일400통과/신규13·전체33,804수집만/새소스전수0이다. 초기363/31오류 및 직전f90 합집합4,986통과/마지막 준비오류1은보존·최신에미가산이다. 실제인증/metadata26확인·변경0·제품933/3ab/SQL66/lock/원본11/동결45/보존35DB유지다.
+다음은고정소스전수와 P1-O3/R2 앞선scoped범위확인 후 원래렌더/UID·현재성/replay·같은Draft/scope/gateway의placement/member읽기/원래소비자handoff → 실제source/GPU/raw/비영정산/다중노드 → 동일P2/P3/RC다. 첫배포판미완료다.
+
+## v0.829 후속 이력 — 공개 코드 소유자 장벽 보정·205 관련검증
 
 [수정·회귀 수준·다음](../../design/operating-gateway-public-code-owner.md) · [검증](../../evidence/operating-gateway-public-code-owner-2026-10-31.json).
 공개 startup코드의 동일소유자 조건만 제거·비밀입력 owner0700/0600/current와 원래 설치/권한/UID 유지다. 관련7파일205통과/새3·전체33,791수집만/보정소스전수0·제품933/3ab/SQL66/lock/원본11/동결45/보존35DB유지다. 직전f1 실제call1005와 JUnit1010(시작만한5개포함)을구분·원래8개terminal/PG0·중간실패/정리예외보존·미가산이다. 이번실제cluster/DB/RBAC/GPU변경0이다.

@@ -21,6 +21,7 @@ from uuid import UUID
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from gpu_platform.entrypoints.deployment_config import SCHEMA_VERSION  # noqa: E402
 from gpu_platform_evidence import canonical, digest  # noqa: E402
 
 from scripts import update_release_pilot_runtime as runtime  # noqa: E402
@@ -108,13 +109,13 @@ def prepare_plan(source, deployments, target, access_inputs):
     check(
         config.get("contract") == "gpu-platform-pilot-deployment/v1"
         and config.get("profile") == "pilot"
-        and config.get("schema_version") == 64
+        and config.get("schema_version") == SCHEMA_VERSION
         and not ACCESS_CONFIG.intersection(config)
         and not any(k.startswith("access-") for k in source["data"])
         and config.get("api_tls", {}).get("listen_port") == 8443
         and config["api_tls"]["certificate_sha256"]
         == hashlib.sha256(decoded(source["data"], "api.crt")).hexdigest(),
-        "AccessSupplyInitialCurrent064Required",
+        "AccessSupplyInitialCurrentSchemaRequired",
     )
     additions, files, summary = prepare(
         access_inputs,

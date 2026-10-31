@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-31 현재 — 공개 코드 소유자 보정·관련7전체파일205
+## 2026-10-31 현재 — 현재 schema 공급/전환·관련11전체파일400
+
+[계약·실패/정확한 집계·다음](../../design/operating-access-supply-current-schema.md) · [검증](../../evidence/operating-access-supply-current-schema-2026-10-31.json).
+최종11파일400수집/실행/통과·신규13·실패/오류/skip/잔여TMP PG0·같은4,687SHA다. 현재066수용·양쪽61..65/67조기거절·원래 입력/이력·CAS/응답유실/경쟁/자식재시작·worker/DB/철회를로컬검증했다. 전체33,804는수집만/새소스전수0·직전33,791 ID+13을대조했다. 초기394수집/363통과/31전환준비오류와직전f90 합집합4,986·마지막schema준비오류1은보존/최종미가산이다.
+기존자식개발의존 bridge·기존TLS 도구5·로컬kubectl SHA/fixture를재사용·다운로드/설치/실제효과0이다. 실제인증/metadata26은별도이며GPU/정산수용아니다. 다음고정소스전수는이전소스통과를이월하지않는다. P1 실제권한정합성/관측/GPU/기존 비영정산→동일P2/P3/RC잔여·첫배포판미완료다.
+
+## 2026-10-31 이력 — 공개 코드 소유자 보정·관련7전체파일205
 
 [시험·정확한 중간집계·다음](../../design/operating-gateway-public-code-owner.md) · [검증](../../evidence/operating-gateway-public-code-owner-2026-10-31.json).
 관련7파일205수집/실행/통과·신규3·실패/오류/skip/잔여TMP PG0·전체33,791수집만/보정소스전수0이다. 공개코드 다른소유자 허용/비밀입력 거절·공개world-write거절·기존CLI/경쟁/current/설치회귀를검증했다. 실제로 이미import한 공개모듈의 같은바이트/inode에서 원래helper거절/보정성공을대조했다. Ruff/format2·mypy operator1(import추적제외)·AST한조건외동일·제품933/3ab보존이다.

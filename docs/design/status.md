@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — 공개 코드 소유자 장벽 보정·관련205 검증
+# v0.829 후속 현재 — 초기 접근 공급·전환의 현재 schema 연결
+
+[결함·구현·실패 구분·다음](operating-access-supply-current-schema.md) · [검증](../evidence/operating-access-supply-current-schema-2026-10-31.json).
+초기 공급과 직접 소비자인 런타임 전환의 옛 `schema==64`를 기존 공통066 상수로 연결했다. 다른 operator AST·현재 권한/UID/CAS·불변 이력·원래 Secret/worker·기존 회계는 그대로다. 관련11전체파일 **400수집/실행/통과**·신규13·실패/오류/skip/잔여TMP PG0·전체 **33,804는 수집만/새소스전수0**이다. 초기 보정363통과/전환 준비오류31 및 직전f90의 정확한 합집합4,986통과/마지막 schema 준비오류1은 보존·최신통과로 이월0이다.
+실제 인증/metadata26호출로 원래3namespace/2gateway Pod Ready·restart0/RuntimeClass UID와 scoped10부재·generic10 UID보존을 재확인·쓰기/Secret/exec0이다. 제품933/3ab·SQL66/lock/원본11/동결45·보존35DB 유지다.
+다음은 보정 소스 검토·커밋·고정 후 전체 회귀와 **P1-O3/R2**의 앞선 scoped범위확인 후 기존렌더/UID 연결·현재성/replay → 같은Draft/scope/gateway의member읽기/placement·원래소비자handoff → 실제source/GPU/raw/current/비영정산/다중노드 → 동일P2/P3/RC다. 더높은kubeconfig/완료설치 반복·선택 기능 추가0·첫배포판미완료다.
+
+# v0.829 후속 이력 — 공개 코드 소유자 장벽 보정·관련205 검증
 
 [보정·정확한 회귀 집계·다음](operating-gateway-public-code-owner.md) · [검증](../evidence/operating-gateway-public-code-owner-2026-10-31.json).
 이미 신뢰해 import한 공개 코드까지 운영자 소유여야 한다는 CLI 조건 하나를 제거했다. 비밀 입력의 owner0700/0600·소유자/current/NOFOLLOW 경계와 원래 설치/권한/UID 경로는 유지한다. 관련7전체파일 **205수집/실행/통과**·신규3·전체 **33,791수집만/보정소스 전수0**이다. 직전 f1 전체는 직렬93, 실행기 spawn실패113/112, guard 보정 뒤 실제call1005통과에서 소스 결함 수정용 정상 종료했다. JUnit1010은 시작만 한5개를 포함해 실제 통과 수가 아니다. 원래8개 terminal/PG잔여0·정리 StashKey 예외와 중간 결과 보존·최종 미가산이다.

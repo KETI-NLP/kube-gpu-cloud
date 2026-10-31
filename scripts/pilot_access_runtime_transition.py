@@ -23,6 +23,7 @@ from uuid import UUID
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from gpu_platform.entrypoints.deployment_config import SCHEMA_VERSION  # noqa: E402
 from gpu_platform_evidence import canonical, digest  # noqa: E402
 
 from scripts import rotate_pilot_access_supply as generation  # noqa: E402
@@ -109,7 +110,7 @@ def build(old, expected_secret, pin, source, deployments, manifest_raw, image, i
         and supply._unique_json(
             decoded(source["data"], "config.json"), "RuntimeTransitionConfigInvalid"
         ).get("schema_version")
-        == 64,
+        == SCHEMA_VERSION,
         "RuntimeTransitionSourceChanged",
     )
     manifest = runtime._manifest(manifest_raw)

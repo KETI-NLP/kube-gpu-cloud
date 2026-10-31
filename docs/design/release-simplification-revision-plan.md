@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 공개 코드와 비밀 입력의 소유자 조건 분리
+## v0.829 후속 현재 — 현재 schema를 공통 기준에 연결
+
+[구현·회귀·실패/수용 구분·다음](operating-access-supply-current-schema.md) · [검증](../evidence/operating-access-supply-current-schema-2026-10-31.json).
+초기 공급/직접 런타임 전환의 오래된064 조건만 공통066에 연결해 정상 설치 입력 거절을 고쳤다. CAS/current/원래 이력·분리 역할·회계/안전 조건은 유지한다. 관련11파일400통과/새13·전체33,804수집만/새소스전수0·초기363/31오류 및 이전f90 합집합4,986은보존/최신에미가산이다. 제품933/3ab·SQL66/lock/원본11/동결45/보존35DB 유지·실제26metadata확인/변경0이다.
+다음은 고정소스 전체 회귀와 P1-O3/R2 앞선scoped범위확인 후 원래렌더/UID·현재성/replay·같은scope/gateway의placement/member읽기/원래소비자handoff → 실제GPU/관측/기존 비영정산/다중노드 → 동일P2/P3/RC다. 완료설치 반복·선택기능 gate 추가0·첫배포판미완료다.
+
+## v0.829 후속 이력 — 공개 코드와 비밀 입력의 소유자 조건 분리
 
 [보정·검증·중간실패 구분·다음](operating-gateway-public-code-owner.md) · [검증](../evidence/operating-gateway-public-code-owner-2026-10-31.json).
 이미신뢰한 공개코드까지 운영자소유를 요구하던 불필요한 장벽을 제거했다. 비밀입력 owner0700/0600/current/NOFOLLOW·기존 설치/권한/UID 경로는 유지·새회계기/자격/DB/이미지0이다. 관련7파일205통과/신규3·전체33,791수집만/보정소스전수0이다. 직전f1 회귀실제call1005와 JUnit1010을 구분·소스수정용 원래8개terminal/PG0·중간실패/정리예외보존·최종미가산이다.

@@ -11,6 +11,7 @@ from types import SimpleNamespace
 from uuid import uuid4
 
 import pytest
+from gpu_platform.entrypoints.deployment_config import SCHEMA_VERSION
 from gpu_platform_evidence import digest
 from test_pilot_access_supply import Native, args, private
 from test_pilot_access_supply import case as case
@@ -122,6 +123,29 @@ def fake_ready(native):
         )
 
     return ready
+
+
+@pytest.mark.parametrize(
+    "schema_version", [*range(SCHEMA_VERSION - 5, SCHEMA_VERSION), SCHEMA_VERSION + 1]
+)
+def test_build_rejects_noncurrent_schema_before_release_or_runtime_IO(
+    case, monkeypatch, schema_version
+):
+    c = case
+    before = copy.deepcopy((c.plan, c.source))
+    source, old = copy.deepcopy(c.source), copy.deepcopy(c.plan)
+    config = json.loads(base64.b64decode(source["data"]["config.json"]))
+    config["schema_version"] = schema_version
+    source["data"]["config.json"] = base64.b64encode(json.dumps(config).encode()).decode()
+    old["source_data_sha256"] = digest(source["data"])
+
+    def unexpected(*args, **kwargs):
+        pytest.fail("noncurrent schema must be rejected before release or runtime IO")
+
+    monkeypatch.setattr(transition.runtime, "_manifest", unexpected)
+    with pytest.raises(ValueError, match="^RuntimeTransitionSourceChanged$"):
+        transition.build(old, {}, {}, source, [], b"not-consumed", "unused", "unused", "unused")
+    assert (c.plan, c.source) == before
 
 
 @pytest.fixture

@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 공개 코드 소유자 장벽 보정·실제 P1/최종회귀 잔여
+## v0.829 후속 현재 — 초기 공급·전환 현재 schema 보정 완료
+
+[구현·시험·미완료·다음](../../design/operating-access-supply-current-schema.md) · [검증](../../evidence/operating-access-supply-current-schema-2026-10-31.json).
+초기 접근 공급/직접 런타임 전환의 옛064 조건을 공통066에 연결했다. 관련11전체파일400수집/실행/통과·신규13·전체33,804는수집만/새소스전수0이다. 초기363/31오류·직전f90의정확한4,986합집합과마지막준비오류1은보존/최신에미가산이다. 실제metadata26확인·쓰기0·933/3ab/SQL66/lock/원본11/동결45/보존35DB유지다.
+**다음 필수 P1-O3/R2:** 보정소스검토·커밋·고정 후 전체회귀와 앞선scoped10/미사용generic10원래UID철회범위확인 → 기존렌더/UID·현재성/replay·같은Draft/scope/gateway의member읽기/placement/catalog·예약전원래소비자handoff → 실제source/NRI/raw/archive/headACK/current/유실·재시작/GPU/LWS/TLS·독립심사/기존 비영 원자정산/다중노드 → 동일P2공식여정 → P3배포/장애/복구/RC다. 완료설치 반복·Unknown소급/SQL해제·선택기능확대0·첫배포판미완료다.
+
+## v0.829 후속 이력 — 공개 코드 소유자 장벽 보정·실제 P1/최종회귀 잔여
 
 [보정·시험·중간회귀 구분·다음](../../design/operating-gateway-public-code-owner.md) · [검증](../../evidence/operating-gateway-public-code-owner-2026-10-31.json).
 공개 startup 코드의 동일소유자 조건만 제거·비밀 입력 owner/current/권한과 원래 설치/권한/UID 경로 유지다. 관련7파일205통과/신규3·전체33,791수집만/보정소스전수0이다. 직전f1 실제call1005통과는 별도 소스결함 수정용 종료·JUnit1010 중 시작만 한5개 미가산·8개terminal/PG0·정리예외보존이다. 제품933/3ab/SQL66보존·실제cluster/DB/RBAC/GPU변경0이다.
