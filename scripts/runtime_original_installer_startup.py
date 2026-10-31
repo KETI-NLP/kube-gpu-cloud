@@ -48,6 +48,8 @@ def packet(inputs):
         native.observation_tls_inputs(value["observation_tls"])
     if "application_image" in value:
         native.first_image_inputs(value)
+    if "static" in value:
+        native.first_runtime_config(value)
     code = inspect.getsource(native)
     value["first_driver_code"] = inspect.getsource(driver)
     value["first_driver_sha256"] = hashlib.sha256(value["first_driver_code"].encode()).hexdigest()

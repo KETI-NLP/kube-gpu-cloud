@@ -1,0 +1,142 @@
+{
+  "date": "2026-10-31",
+  "base_commit": "341c8baa",
+  "development_version": "0.829-follow-up",
+  "schema": 66,
+  "design": "docs/design/operating-first-store-config.md",
+  "implementation": {
+    "operator_scripts_changed": 2,
+    "same_original_daemon_image_store_derivation": true,
+    "independent_Pod_recipe_root_and_pin_checked_not_retargeted": true,
+    "same_validated_config_bytes_consumed_before_first_private_write": true,
+    "product_package_or_central_accounting_changes": false
+  },
+  "related": {
+    "whole_files": 27,
+    "collected": 913,
+    "executed": 913,
+    "passed": 913,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "source_SHA_files": 4645,
+    "remaining_own_TMP_PostgreSQL": 0
+  },
+  "installed": {
+    "whole_files": 27,
+    "collected": 913,
+    "executed": 913,
+    "passed": 913,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "product_source_bridge": false,
+    "operator_scripts_from_repository": true,
+    "same_source_SHA_as_related": true,
+    "counts_summed_with_related": false
+  },
+  "full_collection": {
+    "collected": 33497,
+    "executed": 0,
+    "passed": 0,
+    "new_config_cases": 22,
+    "additional_post_Run_scenario": 1,
+    "net_added_cases": 23,
+    "previous_post_activation_ID_split_into_two_cases": true,
+    "all_other_previous33474_IDs_preserved": true
+  },
+  "static": {
+    "ruff_and_format_files": 5,
+    "scoped_mypy_files": 2,
+    "all_commands_exit_zero": true,
+    "standalone_Go_tests_this_increment": 0,
+    "product_or_capsule_rebuilds": 0
+  },
+  "development_failures": {
+    "initial_cohort_each_environment": {
+      "executed": 912,
+      "passed": 906,
+      "failed": 6
+    },
+    "initial_cohorts_excluded_from_final_success_counts": true,
+    "stale_TEST_poll_fixture_missing_original_image_child": 4,
+    "TEST_child_tooling_path_not_inherited": 2,
+    "original_product_poll_AST_unchanged": true,
+    "no_product_source_bridge_or_gate_relaxation": true,
+    "initial_FIRST_wrapper_missing_local_plan_failed_before_cluster_creation": true,
+    "regression_tests_interrupted": false
+  },
+  "offline_product": {
+    "payload_files": 933,
+    "payload_sha256": "ceaac8780d3a9c93520617076f2ebb5e4a2fad3537e750c4b8313c7ed869d7a9",
+    "previous_public_artifacts_preserved": 9,
+    "previous_capsule_artifacts_each_architecture": 45
+  },
+  "actual_Spark": {
+    "same_approved_development_cluster_current_scope_checked": true,
+    "installer_attempts": 1,
+    "original_wrapper_exit": 1,
+    "original_wrapper_stderr_bytes": 413,
+    "original_wrapper_stderr_sha256": "db42196c8ac6ddf06eb44371dd0a9541e8cd5e674d7b820e01ea06b059149770",
+    "wrapper_requested33hex_but_manifest_declares32hex_prefix": true,
+    "verification_prefix_now_derived_from_original_delivery": true,
+    "original_installer_child_exit_code_recovered": false,
+    "original_response_relabelled_success": false,
+    "installer_reissued": false,
+    "independent_actual_installed_file_verification": {
+      "artifacts_bytes_SHA_mode_owner_nlink": 45,
+      "product_files_SHA": 933,
+      "installed_CLI_help_passed": 27,
+      "old_manifests_preserved": 49,
+      "original_cache_DB_and_root_metadata_preserved": true
+    },
+    "official_exclusive_FIRST_preparation": {
+      "layout_directories": 29,
+      "empty_native_root": 1,
+      "native_journal_seeds": 2,
+      "CNI_files": 6,
+      "independently_verified_new_files": 8,
+      "original_source_history_files_preserved": 84,
+      "CNI_credential_unchanged_and_not_copied": true,
+      "current_caller_PID1_kubelet_RuntimeClass_metadata_checked": true,
+      "first_Go_daemon_attempt_consumed": false,
+      "live_native_lifetime_FDs_obtained": false
+    },
+    "file_only_capabilities": ["SYS_CHROOT"],
+    "hostPID": false,
+    "host_root_read_only": true,
+    "preparation_only_exact_new_prefix_read_write": true,
+    "service_account_token_mounted": false,
+    "deny_all_network": true,
+    "known_own_temporary_UIDs_conditionally_cleaned": 4,
+    "original_pilot_workers_and_quota_preserved": true,
+    "private_key_or_token_bytes_exported": false
+  },
+  "workstation1": {
+    "new_install_this_increment": false,
+    "files_removed_this_increment": 0,
+    "last_observed_active_plus_install_plan_deficit_bytes": 532472141,
+    "floor_5percent_and_runtime_headroom_preserved": true,
+    "space_reserved_or_future_admission_guaranteed": false
+  },
+  "preservation": {
+    "SQL001_through066": 66,
+    "uv_lock_unchanged": true,
+    "original_handoff_files": 11,
+    "frozen_files": 45,
+    "preserved35DB_started_or_migrated": false,
+    "original_Unknown_Credit_slots_or_source_epoch_changed": false,
+    "new_accountant_or_RBAC_driver_reset_service_node_changes": false
+  },
+  "private_audit": {
+    "directory": ".local/regression-evidence/operating-pod-startup-20261031",
+    "references": 615,
+    "sha256": "ebbdf2cbbdc5942b769a1f301dd7b05bfa0a4268f84a9410a99921fa83f029ce",
+    "previous329_all_references_preserved": true,
+    "separate_initial_failure_and_final_regression_and_actual_records": true
+  },
+  "actual_native_GPU_LWS_TLS_or_settlement_attempted": false,
+  "physical_backing_verified": false,
+  "first_release_complete": false,
+  "next_ticket": "P1-O3/R2: actual full template and same original lifetime startup/GPU/LWS/TLS; current scoped authority/source/pins/space; raw/headACK/current/retry/restart/atomic settlement and supported multinode; then same P2/P3/RC and final full regression"
+}

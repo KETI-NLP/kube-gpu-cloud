@@ -161,7 +161,7 @@ def branch(operation):
     )
 
 
-def poll_environment(fault=None, *, activated=False):
+def poll_environment(fault=None, *, activated=False, run_attempted=False):
     calls = []
     port = TLSFixture(fault)
 
@@ -169,6 +169,7 @@ def poll_environment(fault=None, *, activated=False):
         return lambda *a, **k: calls.append((label, a, k))
 
     env = dict(
+        image_child=SimpleNamespace(run_attempted=run_attempted, check_images=note("images")),
         driver=SimpleNamespace(activation_attempted=True, start_attempted=False)
         if activated
         else None,
@@ -196,6 +197,7 @@ def test_actual_poll_rechecks_but_close_never_needs_fresh_creation_permission():
     port, env, calls = poll_environment()
     exec(branch("poll"), env)
     assert [c[0] for c in calls] == [
+        "images",
         "normal",
         "custody",
         "view",
@@ -210,7 +212,7 @@ def test_actual_poll_rechecks_but_close_never_needs_fresh_creation_permission():
     calls.clear()
     with pytest.raises(ValueError):
         exec(branch("poll"), env)
-    assert [c[0] for c in calls] == ["normal"]
+    assert [c[0] for c in calls] == ["images", "normal"]
     # Actual close branch ends in break, so compile it in a one-iteration loop.
     tree = ast.parse(inspect.getsource(native._main))
     close = next(
@@ -235,11 +237,20 @@ def test_actual_poll_rechecks_but_close_never_needs_fresh_creation_permission():
     assert env["closed"] and len(port.calls) == before and [c[0] for c in calls] == ["answer"]
 
 
-def test_post_activation_poll_keeps_original_handoff_guards_without_requiring_old_kubelet():
-    port, env, calls = poll_environment(activated=True)
+@pytest.mark.parametrize("run_attempted", [False, True])
+def test_post_activation_poll_keeps_original_handoff_guards_without_requiring_old_kubelet(
+    run_attempted,
+):
+    port, env, calls = poll_environment(activated=True, run_attempted=run_attempted)
     exec(branch("poll"), env)
     assert len(port.calls) == 7
-    assert [c[0] for c in calls] == ["custody", "view", "manager", "journal", "answer"]
+    assert [c[0] for c in calls] == ([] if run_attempted else ["images"]) + [
+        "custody",
+        "view",
+        "manager",
+        "journal",
+        "answer",
+    ]
     assert calls[-2][2] == dict(require_empty=False)
 
 

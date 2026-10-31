@@ -320,14 +320,26 @@ def test_actual_pipe_frame_driver_manager_custodian_TLS_API_loss_retry_and_revok
     config.write_bytes(canonical(dict(value=value, state=state)))
     config.chmod(0o600)
     child = subprocess.Popen(
-        [sys.executable, "-B", "-c", ROUTE_PEER, str(config)],
+        [
+            sys.executable,
+            "-B",
+            "-c",
+            # The isolated installed interpreter intentionally has no pytest.
+            # Append only parent test tooling; do not bridge product sources.
+            "import sys;sys.path.append("
+            + repr(str(Path(pytest.__file__).resolve().parents[1]))
+            + ");"
+            + ROUTE_PEER,
+            str(config),
+        ],
         stdin=subprocess.PIPE,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
     )
     try:
         assert select.select([child.stdout.fileno()], [], [], 30)[0]
-        assert child.stdout.readline() == b"TEST-PipeReady\n"
+        line = child.stdout.readline()
+        assert line == b"TEST-PipeReady\n", child.stderr.read() if not line else line
         port = OriginalInstallerPort(child, lambda: pytest.fail("new creation identity"))
         with pytest.raises(ValueError):
             port.recover_original_raw(flush=True)  # Default Close gate, no source RPC.

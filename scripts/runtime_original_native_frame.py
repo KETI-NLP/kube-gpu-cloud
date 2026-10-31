@@ -5,6 +5,7 @@ first driver own effects. No previous owner/FD adoption, restart, accounting,
 fixture authority or automatic release. Importing this module has no effects.
 """
 
+import base64
 import ctypes
 import hashlib
 import json
@@ -14,6 +15,7 @@ import ssl
 import stat
 import struct
 import sys
+import tomllib
 from contextlib import ExitStack, contextmanager
 from dataclasses import asdict
 from pathlib import Path
@@ -271,6 +273,35 @@ def first_image_inputs(value):
         stage_check(bool(name) and "@" not in name and not any(c.isspace() for c in reference))
         sha(digest)
     return result
+
+
+def first_runtime_config(value):
+    """Use the SAME explicit store derivation as the original daemon.
+
+    Independent Pod mount policy is checked, never retargeted or inferred.
+    Only config bytes are derived; no file IO, cache/native approval or grant.
+    """
+    from gpu_platform_agent.runtime_daemon_process import image_store_config, image_store_request
+    from gpu_platform_agent.runtime_pod_mounts import declaration as pod_mounts
+    from gpu_platform_agent.scoped_runc import path_parts
+
+    path_parts(value["prefix"])
+    encoded = value["static"]["runtime_config_base64"]
+    stage_check(type(encoded) is str and len(encoded) <= 2 * 1048576)
+    raw = base64.b64decode(encoded, validate=True)
+    stage_check(0 < len(raw) <= 1048576 and base64.b64encode(raw).decode() == encoded)
+    stage_check(tomllib.loads(raw.decode())["root"] == value["prefix"] + "/root")
+    selected = None
+    if "image_store" in value:
+        selected = image_store_request(value["image_store"])
+        raw = image_store_config(raw, value["prefix"], selected["root"])
+    rpc = value["template"]["execution"]["rpc"]
+    if "native_pod_mounts" in rpc:
+        policy = pod_mounts(rpc["native_pod_mounts"])
+        stage_check(tomllib.loads(raw.decode())["root"] == policy["daemon_root"])
+        if selected is not None:
+            stage_check(policy["daemon_root_pin"] == selected["root_pin"])
+    return raw
 
 
 def bind_original_assets(execution, selected):
@@ -555,6 +586,7 @@ def _main(v, stage_fd, stage_pin):
     )
     assert hashlib.sha256(v["driver_probe_code"].encode()).hexdigest() == v["driver_probe_sha256"]
     prepared_image_inputs = first_image_inputs(v)  # Before private writes or host effects.
+    prepared_runtime_config = first_runtime_config(v)
     prefix = Path(v["prefix"])
     stage = Path(v["stage"])
     assert sys.prefix == str(prefix / "python") and os.getuid() == os.getgid() == 0
@@ -794,7 +826,7 @@ def _main(v, stage_fd, stage_pin):
             .replace(str(old), str(prefix))
             .replace(v["template_stage"], str(stage))
         )
-        document["runtime_config_base64"] = v["static"]["runtime_config_base64"]
+        document["runtime_config_base64"] = base64.b64encode(prepared_runtime_config).decode()
         execution = document["execution"]
         x = v["source_inputs"]
         execution["source"] = x["source_inputs"]["allocation"]["source"]

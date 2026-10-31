@@ -1,6 +1,18 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 생성/정리 분리·원래 Pod FD로 writable 연결
+## v0.829 후속 현재 — 같은 store 설정 재사용·불명확 응답은 독립 파일 검증
+
+[설계·실패·경계·다음](operating-first-store-config.md) · [검증](../evidence/operating-first-store-config-2026-10-31.json).
+첫 native frame과 원래 daemon이 같은 명시적 image_store 파생 설정을 사용하도록 수정했다. Pod recipe의 독립 root/pin은 검사만 하며 바꿔 맞추지 않는다. 제품933/ceaac·중앙 회계·SQL·lock 불변이다.
+관련27전체파일은 소스/별도 기존933 설치 환경에서 각각 **913수집/913실행/913통과**·같은4,645 SHA·합산0이다. 전체 **33,497는 수집만/전수0**·신규22와 Run 경계1경우 추가·기존1 ID만 두 경우로 분리했다.
+Spark 새933 설치를1회 수행한 뒤 wrapper의33자리 경로 오류를 확인했다. 재설치 없이 실제 manifest32자리 경로의45입력/933파일/CLI27·기존49 manifest/cache 보존을 독립 검증했다. 원래 실패 응답을 성공으로 바꾸거나 native owner로 채택하지 않았다.
+같은 Spark933의 공식 FIRST layout29/빈 root1/seed2/CNI6 최초 준비·별도45입력/새8파일/source 이력84파일·현재 caller/PID1/kubelet/RuntimeClass를 검증했다. SYS_CHROOT1cap·정확한 새prefix만RW·자기 임시 총4UID 정리·첫 Go daemon/native/GPU 시도는 미소비다.
+초기 두 환경 각912실행/906통과/6실패는 TEST 이미지 객체/child pytest 경로 누락으로 분리 보존·최종 미가산이다. Ruff/format5·scoped mypy2 통과·새 build/Go 시험0·SQL66/원본11/동결45/보존35DB 경계 유지다.
+
+다음 P1-O3/R2: 완전 actual template·현재 자격/source/pin/공간 → 같은 원래 installer/Go child/live FD의 실제 startup/GPU/LWS/TLS·raw/headACK/current·유실/재전송/재시작·기존 원자정산/지원 다중노드 → 동일P2/P3/RC·최종 전수다.
+workstation1은 마지막 측정에서 새 설치와 active 포함 계획보다 약532.5MB 부족·이번 삭제0이다. 완료한 설치/캐시를 무조건 반복하거나 floor/30초/60초·Unknown 경계를 완화하지 않는다. 실제 GPU/LWS/정산 및 첫 배포판 미완료·physical_backing_verified=false다.
+
+## v0.829 후속 이력 — 생성/정리 분리·원래 Pod FD로 writable 연결
 
 [계약·실패·시험·다음](operating-pod-native-mounts.md) · [검증](../evidence/operating-pod-native-mounts-2026-10-31.json).
 일반 writable source 거절은 유지하고 해당 원래 Pod 객체만 연결했다. 기존 종료 로그 FD를 빌리고 기존 OCI/GPUSpec/인계를 재사용한다. 새 회계기·source·journal·hook/RBAC 권한은 없다.
