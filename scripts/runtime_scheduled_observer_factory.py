@@ -232,6 +232,11 @@ class ScheduledObserverFactory:
 
     def preflight(self):
         self._current()
+        # These exact destinations become NetworkPolicy ipBlocks in the NRI
+        # renderer. Reject an incompatible endpoint on EITHER node before any
+        # prerequisite IO, central reserve, or FIRST-only source/key creation.
+        for cfg in self.nodes.values():
+            renderer._api_endpoint(cfg["api_server"])
         if self.support_capacity is not None:
             self.support_capacity.preflight()
         for uid, cfg in self.nodes.items():

@@ -128,6 +128,49 @@ def prepare(p):
     p.value.prepare(p.s.group, p.s.pods, p.s.boots)
 
 
+@pytest.mark.parametrize("index", [0, 1])
+@pytest.mark.parametrize(
+    "endpoint",
+    [
+        "https://kubernetes.default.svc:443",
+        "https://10.0.0.1:443/k8s/clusters/local",
+        "http://10.0.0.1:443",
+        "https://8.8.8.8:443",
+        "https://10.0.0.1",
+        "https://10.0.0.1:443?query=forbidden",
+        "https://user:TEST-only@10.0.0.1:443",
+    ],
+)
+def test_future_observer_endpoint_rejected_before_provider_io_or_source_keys(
+    prepared, tmp_path, monkeypatch, index, endpoint
+):
+    p = prepared
+    configs = {uid: dict(cfg) for uid, cfg in p.nodes.items()}
+    configs[list(configs)[index]]["api_server"] = endpoint
+    original = p.factory
+    value = factory_module.ScheduledObserverFactory(
+        tmp_path / "bad-endpoint",
+        original.owner,
+        original.read_pods,
+        original.read_lws,
+        original.registration_api.client,
+        original.kubernetes,
+        configs,
+        p.admission,
+        original.product,
+        original.ca,
+        original.ca_sha256,
+    )
+    monkeypatch.setattr(
+        factory_module.renderer, "load_target", lambda *a: pytest.fail("provider IO")
+    )
+    with pytest.raises(ValueError, match="LiveSessionAPIServerInvalid"):
+        value.preflight()
+    assert not value.built and not value.retained and not list(value.directory.iterdir())
+    assert not p.calls and not query(p.h, "SELECT * FROM control.observation_sources")
+    assert not query(p.h, "SELECT * FROM control.ledger")
+
+
 def capacity_factory(p, tmp_path, *, fault=None):
     from test_runtime_support_capacity import make_original, resources
 

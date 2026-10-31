@@ -1,6 +1,13 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 중앙 준비·경로 보완 수용, 새 실제 사용자 실행이 다음
+## v0.829 후속 현재 — 실제 LWS/member 수용·관측 입력 보완, 독립 증거/GPU 정산 잔여
+
+[구현·실제 수용/잔여·시험·복구](../../design/operating-observer-independent-advance.md) · [검증](../../evidence/operating-observer-independent-advance-2026-10-31.json).
+실제 route/start·LWS/서로 다른 노드 member2까지 수용했다. 관측 prepare의 hostname/고정 IPv4 계약 불일치로 source 등록/NRI/native GPU/비영 정산0이다. 양 노드 정적 API 주소의 provider IO/키/예약 전 검사·독립 metadata advance의 중복 native poll 분리를 구현·원래 current/권한/CAS/시간/회계 유지·보정 IP TLS 두 노드 수용이다. 최종4전체파일 양 환경 각133통과·새26·전체33,737 수집만/전수0·audit276다.
+현재 a3c6ce13은 **rev6 ExecutionUnknown**, Group91ab869c/ApiAbsent·release_verified=false·예약 active·Unknown hold180/정산0이다. 정상 stop/두 원래 close exit0·자기4UID 정리·route3복원·기존 pilot/정책/RBAC/quota used0·S1/부분 로컬 source 키 보존이다. 과거 미예약 Draft/이전 미전송 Stopped와 구분한다.
+**다음 필수 P1-O3/R2:** 이 issued Unknown의 현재 상태와 기존 독립 allocation/fence·중앙 적격 증거·정상 예산을 대조한다. ApiAbsent/빈 S1/닫힌 FD·새 source로 과거를 소급 증명하거나 SQL/timeout/새 project로 우회하지 않는다. 보정된 **https://10.43.0.1:443/기존 native CA**의 새 명시적 원래 실행에서 source/NRI/raw/headACK/current·유실/재전송/재시작·native GPU/TLS·기존 비영 정산/다중노드를 검증한다. 그 뒤 동일P2 공식 여정 → P3 배포/장애/복구/RC·최종 전수다. 완료 설치/이미지/준비 반복·선택 기능 추가0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 중앙 준비·경로 보완 수용, 새 실제 사용자 실행이 다음
 
 [구현·실제 수용/잔여·시험·복구](../../design/operating-route-admission-current.md) · [검증](../../evidence/operating-route-admission-current-2026-10-31.json).
 실제 reserve/prepare·Group 정책 CAS3을 수용했으나 gateway 자기 LIST권한 누락으로 route503·start/LWS/GPU/NRI/비영 정산0이었다. 원래 수명 두 정상 close/exit0/S1 보존·자기4UID 정리·중앙 unissued Stopped/hold Released/finalized0을 확인했다. 이는 물리 반환이나 Unknown 환불이 아니다.

@@ -1,6 +1,14 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 미전송 Group 이력·두 정상 종료·보정 route/읽기 권한 보존
+## v0.829 후속 현재 — 실제 issued LWS의 Unknown 보존·두 원래 정상 종료/부분 source 보존
+
+[실제 실패·복구·구현·시험·다음](../../design/operating-observer-independent-advance.md) · [검증](../../evidence/operating-observer-independent-advance-2026-10-31.json).
+실제 deployment a3c6ce13/Group91ab869c는 route/start·LWS9c06149c/member2가 발행됐다. 관측 prepare가 hostname/IP 계약에 거절돼 source 등록/원격 NRI/publisher/native bind·activate·start/Run/GPU/비영 정산0이다. 정상 stop1 후 LWS/member API는 부재지만 현재 **rev6 ExecutionUnknown·Group ApiAbsent·예약 active·미반환 검증·Unknown hold180/정산0**이다. 이전 미전송 Stopped/Released와 구분하며 SQL/timeout/404/빈 S1/close로 해제하지 않는다.
+두 원래 close 후 namespace/FD/단기 자격 정리·exec exit0을 확인했다. 자기 holder2/egress2만 UID/RV 정리·해당 Pod mount 부재/빈 stage·S1 원래 header/head/operations0 readonly 보존이다. user정책2+원래 bootstrap client1의 spec만 UID/RV/full-spec test·dry-run·CAS로 복원했다. 기존3 system 정책·Failed Pod·RBAC·pilot·node/helper/boot·quota spec/used0 유지다. system 지원 quota0은 tenant Unknown 예약0을 뜻하지 않는다.
+부분 source key/token은 **원래 비공개 /tmp**에만 남겼다. 위치는 `.local/regression-evidence/operating-user-start-20261031/retained-local-source-material.json`에 있다. 원래 /tmp를 임의 삭제하지 않는다. source 등록 intent/응답·NRI/publisher journal/원격 전송0이며 복사/삭제/새 owner 채택0이다. 자격 없는 operator receipt만 별도 보존했다. 원래 caller/proxy는 종료했고 설치된 공식 CLI GET5회로 Unknown/이전 Stopped·tmpfs 자격 제거를 확인했다.
+실패 뒤 양 노드 NRI API 주소를 예약 전 검사하도록 보완했고 다음 입력은 기존 승인10.43.0.1:443/기존 native CA다. 같은 두 helper의 TLS SAN/CA 검증만 수행·새 자격/source/실행/권한/host 변경0이다. 최종4파일 양 환경 각133통과·전체33,737 수집만·audit276/직전351 SHA다. 다음은 P1-O3/R2 독립 증거/중앙 수용·예산 대조와 보정 주소의 실제 관측/GPU/비영 정산/다중노드 → 동일P2/P3/RC·최종 전수다. 보존35DB는 계속 금지다.
+
+## v0.829 후속 이력 — 미전송 Group 이력·두 정상 종료·보정 route/읽기 권한 보존
 
 [실제 수명·중앙 복구·보존·다음](../../design/operating-route-admission-current.md) · [검증](../../evidence/operating-route-admission-current-2026-10-31.json).
 이전 배포 b82a1639/Group7aedd0cd는 실제 중앙 unissued 경로의 Stopped rev4·hold Released/finalized0·release_verified=false다. reserve/prepare/route503/TimedOut 이력은 보존·수동 stop1회 AlreadyStopped/409·재전송/SQL/Unknown 환불0이다. start/LWS/native GPU/NRI 생성은 없었다.

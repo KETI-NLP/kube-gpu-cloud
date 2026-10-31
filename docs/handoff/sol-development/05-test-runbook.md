@@ -1,6 +1,13 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-31 현재 — 관련10파일 최신 양 환경362·중앙 준비/권한 보완 실제 검증
+## 2026-10-31 현재 — 최종4파일 양 환경133·실제 LWS/member·Unknown 보존
+
+[시험·실제 증거 수준·정리·다음](../../design/operating-observer-independent-advance.md) · [검증](../../evidence/operating-observer-independent-advance-2026-10-31.json).
+`test_runtime_first_pilot_driver`·`test_runtime_first_serving`·`test_runtime_paired_observation_prepare`·`test_runtime_observer_process_owner` 전체4파일을 소스/별도 기존933 설치환경에서 각각133수집/실행/통과했다. 같은4,671 SHA/JUnit·실패/오류/skip/잔여 TMP PG0·합산0이다. 신규26은 독립 advance/실패3·owner6·실제 로컬 fork1·예약 전 native current 거절2·양 노드 주소7종 거절14다. 기존 graph/만료/source철회/응답 유실/부분 생성/원래 journal·재시작/native 순서도 포함한다.
+전체33,737은 수집만/전수 실행·통과0·직전33,711 ID 보존이다. 주소 보완 전/형식 정리 전 각119 및33,723 수집은 별도 이력·최종 미가산이다. Ruff/format4·scoped mypy2·diff 통과·제품933/ceaac·SQL66/lock/원본11/동결45/보존35DB 유지다. audit276/직전351 및 이전285/330/291/198/184/288/781 참조 SHA를 확인했다.
+실제 중앙 reserve/prepare/route/start·LWS/member2와 정상 stop·두 원래 close/exit0·자기4UID 정리·정책3복원을 수용했다. NRI hostname 입력 오류로 실제 관측/native GPU/비영 정산은0이다. 보완 후 실제 확인은 기존 IP의 두 노드 TLS까지이며 전체 재실행 성공은 아니다. 현 Unknown180/예약 active·ApiAbsent/미검증을 보존한다. 다음은 독립 증거/예산·보정 주소의 실제 raw/headACK/current/유실·재전송·재시작/GPU/TLS/기존 비영 정산/다중노드 → 동일P2/P3/RC·최종 고정 전수다.
+
+## 2026-10-31 이력 — 관련10파일 최신 양 환경362·중앙 준비/권한 보완 실제 검증
 
 [시험·실제 수준·실패·복구·다음](../../design/operating-route-admission-current.md) · [검증](../../evidence/operating-route-admission-current-2026-10-31.json).
 최종 같은4,667 SHA의10전체파일은 소스/별도933 각362수집/실행/통과·JUnit 일치·실패/오류/skip/잔여TMP PG0·합산0이다. 4파일189+원래 driver/복구3파일81+gateway/catalog/RBAC3파일92다. 새25·전체33,711은 수집만/전수0·기존33,686 ID 유지다. Ruff/format4·scoped mypy2·diff 통과·Go0이다.

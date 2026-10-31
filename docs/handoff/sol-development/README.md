@@ -1,6 +1,13 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 실제 중앙 준비·경로 누락 보완·후속 사용자 입력 준비
+## v0.829 후속 현재 — 실제 LWS/member 수용·관측 주소 보완·Unknown 보존
+
+[실제 결과·구현·시험·보존·다음](../../design/operating-observer-independent-advance.md) · [검증](../../evidence/operating-observer-independent-advance-2026-10-31.json).
+실제 원래 양쪽 bootstrap과 중앙 reserve/prepare/정책 CAS3/route/start·LWS/서로 다른 노드 member2를 수용했다. NRI 고정 IPv4 계약에 hostname을 전달해 관측 준비가 거절됐다. source/NRI/publisher/raw/headACK/native bind·activate·Run/사용자 GPU/TLS/비영 정산0이다. metadata advance의 중복 native poll 분리와 양쪽 주소의 예약 전 거절을 구현·원래 권한/current/CAS/회계/시간 계약 유지·기존 IP의 실제 TLS 두 노드 확인이다.
+정상 stop·두 원래 close/exit0/S1 보존·자기4UID 정리·정책3spec 복원·기존 pilot/RBAC/quota 유지다. 현재 **a3c6ce13은 Draft가 아니라 rev6/ExecutionUnknown**, Group91ab869c/ApiAbsent·예약 active·release_verified=false·**Unknown hold180/정산0**이다. 부분 로컬 source key/token은 원래 비공개 /tmp에만 보존·등록/복사/채택0이다. 원래 /tmp를 임의 삭제하지 않는다.
+최종4전체파일 소스/별도933 각133통과·새26·전체33,737 수집만/전수0·audit276/직전351 SHA다. 다음 P1-O3/R2: 현재 issued Unknown의 독립 증거/중앙 수용·예산을 확인하고 보정 NRI IP/CA의 실제 관측·GPU·기존 비영 정산/다중노드 → 동일P2 공식 여정 → P3/RC·최종 전수다. ApiAbsent/빈 S1/닫힌 FD·새 source로 과거를 소급 증명하거나 Unknown/새 project 우회하지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 중앙 준비·경로 누락 보완·후속 사용자 입력 준비
 
 [실제 결과·구현·시험·보존·다음](../../design/operating-route-admission-current.md) · [검증](../../evidence/operating-route-admission-current-2026-10-31.json).
 실제 reserve/prepare·Group 정책 CAS3 뒤 gateway LIST권한 누락으로 route503·start/GPU/LWS/NRI/비영 정산0이다. 기존 중앙 unissued 검사로 미전송 Group Stopped rev4/hold Released/finalized0·release_verified=false이며 Unknown/SQL 해제0이다. 원래 두 close/exit0/S1 보존·자기4UID 정리·기존 정책3/quota used0/pilot 유지다.

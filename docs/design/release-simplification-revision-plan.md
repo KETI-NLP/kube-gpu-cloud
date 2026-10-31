@@ -1,6 +1,13 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 실제 누락 읽기만 보완·잘못된 정책 집합은 예약 전에 거절
+## v0.829 후속 현재 — 독립 관측과 native 효과 검사 분리·정적 주소 오류의 조기 거절
+
+[실제 원인·구현·시험·정리·다음](operating-observer-independent-advance.md) · [검증](../evidence/operating-observer-independent-advance-2026-10-31.json).
+metadata 한 단계마다 양 native pipe를 반복 poll하던 결합만 제거했다. 같은 owner·관측 Group/source/권한·예약 및 각 native bind/activate/start 전 current/Ready는 유지한다. 실제 속도 개선은 아직 측정하지 않았다. 정적 NRI IPv4 주소 계약도 양 노드 provider IO/키/예약 전에 검사해 구성 오류를 늦게 발견하지 않도록 했다. DNS/시간/CAS/회계/권한 예외는 추가하지 않았다.
+실제 중앙 route/start·LWS/member2까지 수용했으나 hostname 입력 오류로 관측 준비가 거절됐다. 정상 stop/원래 두 exit0·자기4UID 정리·route3복원 뒤 issued 배포는 ExecutionUnknown/Group ApiAbsent·Unknown hold180/정산0으로 보존한다. API 부재를 환불 권위로 올리지 않았다. source/NRI/native GPU/비영 정산0·기존 IP의 양 노드 실제 TLS만 보완 확인이다.
+최종4전체파일 양 환경 각133통과·신규26·전체33,737 수집만/전수0·audit276다. 다음 P1-O3/R2는 독립 증거/현재 예산 확인과 보정 주소의 실제 관측/GPU/기존 정산·다중노드 → 동일P2/P3/RC·최종 전수다. Unknown 강제 해제·새 project 우회·완료 설치 반복 없이 첫 배포판 종료 조건을 유지한다.
+
+## v0.829 후속 이력 — 실제 누락 읽기만 보완·잘못된 정책 집합은 예약 전에 거절
 
 [실제 원인·구현·시험·복구·다음](operating-route-admission-current.md) · [검증](../evidence/operating-route-admission-current-2026-10-31.json).
 실제 중앙 reserve/prepare/정책 CAS 뒤 gateway 자체 LIST403으로 route가 거절됐다. 자기 namespace NetworkPolicy get/list만 별도 Role/Binding2로 보완·실제 GET25/허용2·거절6을 확인했다. 중복 client를 추가 허용하지 않고 원래 bootstrap client를 CAS 대상으로 사용한다. exact inventory를 첫 reserve 전에 검사하되 기존 서버/current/CAS/회계·시간 계약은 유지한다.

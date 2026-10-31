@@ -1,4 +1,13 @@
-# v0.829 후속 현재 — 실제 중앙 준비·경로 권한/정책 구성 보완·후속 Draft 준비
+# v0.829 후속 현재 — 실제 LWS/멤버 생성·관측 주소 조기 검사·issued Unknown 보존
+
+[구현·실제 결과·정리·다음](operating-observer-independent-advance.md) · [검증](../evidence/operating-observer-independent-advance-2026-10-31.json).
+같은 실제 원래 두 bootstrap에서 중앙 reserve/prepare·정책 CAS3·route/start·LWS/서로 다른 노드의 scheduled member2까지 수용했다. 관측 준비가 NRI 고정 IPv4 계약에 hostname을 전달해 거절됐다. source 등록/NRI/publisher/raw/headACK·native bind/activate/start/Run·사용자 GPU/TLS·비영 정산0이다. 추가 권한/드라이버 문제가 아니다.
+관측 metadata advance의 중복 native poll만 분리·원래 owner/관측 현재 권한과 예약/실제 native 효과 전 current/Ready 유지다. 양 노드 API 주소를 provider IO/키/예약 전에 검사하도록 보완·기존 승인10.43.0.1:443의 실제 TLS SAN/CA를 두 노드에서 확인했다. 보완 후 전체 재실행 성공으로 표시하지 않는다.
+정상 stop1·LWS/member API 부재·두 원래 close/exit0/S1 보존·자기4UID 정리·정책3spec 복원을 확인했다. 현재 **a3c6ce13/rev6 ExecutionUnknown**, Group **91ab869c/ApiAbsent**, 예약 active·release_verified=false·**Credit hold Unknown180/정산0**이다. system 보조 quota used0과 사용자 Unknown 예약은 다르다. 부분 source 키는 원래 비공개 /tmp에 보존·등록/복사/채택0·임의 해제/SQL0이다.
+최종 관련4전체파일 소스/별도933 각각 **133수집/실행/통과**·신규26·같은4,671 SHA/JUnit·합산0이다. 전체 **33,737은 수집만/전수0**·audit276/직전351 SHA·SQL66/lock/원본11/동결45/보존35DB·제품933/ceaac 유지·재빌드/import/host 설치0이다.
+다음 필수 **P1-O3/R2**: issued Unknown의 기존 독립 allocation/fence·중앙 적격 증거 경로와 현재 예산을 대조한다. ApiAbsent/빈 S1/닫힌 FD·새 source의 과거 소급 증명/새 project 우회 없이 보정 주소의 새 명시적 원래 실행에서 NRI/raw/headACK/current/유실·재전송·재시작·native GPU/TLS·기존 비영 정산/다중노드 → 동일P2 공식 여정 → P3 배포/장애/복구/RC·최종 전수다. 완료 설치/준비 반복·시간 완화0·첫 배포판 미완료·physical_backing_verified=false다.
+
+# v0.829 후속 이력 — 실제 중앙 준비·경로 권한/정책 구성 보완·후속 Draft 준비
 
 [실제 결과·구현·시험·복구·다음](operating-route-admission-current.md) · [검증](../evidence/operating-route-admission-current-2026-10-31.json).
 두 원래 준비 수명에서 실제 reserve/prepare·Group 정책 CAS3개까지 진행했다. route 등록은 gateway 자체 계정의 자기 NetworkPolicy LIST403으로503·start/LWS/native activation/GPU/NRI/비영 정산0이다. 기존 중앙 unissued 검사로 미전송 Group은 Stopped rev4·hold Released/finalized0이며 release_verified=false다. 수동 stop1회는 AlreadyStopped/409·재전송/SQL/Unknown 해제0이다.

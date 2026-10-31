@@ -291,6 +291,86 @@ def test_observer_pump_uses_only_original_prepared_sequence(pilot, monkeypatch):
     assert p.events[-1] == ("advance", uid)
 
 
+@pytest.mark.parametrize("failure", [None, "TEST-source-revoked", "TEST-current-graph-drift"])
+def test_independent_observer_does_not_poll_or_signal_native_ports(pilot, monkeypatch, failure):
+    p = pilot
+    bootstrap(p)
+    # TEST prepared phase only. Actual graph/source checks belong to the
+    # PairedObservationPreparation tests, not this synthetic observer adapter.
+    p.driver.sequence = SimpleNamespace(phase="awaiting-observer")
+    calls = []
+
+    def advance(uid):
+        calls.append(uid)
+        if failure:
+            raise ValueError(failure)
+        return "TEST-independent-metadata-only"
+
+    p.driver.observer.advance_once = advance
+    for n in p.nodes:
+        for name in ("current", "bind", "activate", "start", "close"):
+            monkeypatch.setattr(n.start.port, name, lambda *a: pytest.fail("native IO"))
+        monkeypatch.setattr(n.start, "current_bootstrap", lambda: pytest.fail("native poll"))
+    uid = p.nodes[0].expected["node_uid"]
+    if failure:
+        with pytest.raises(ValueError, match=failure):
+            p.driver.advance_observer_once(uid)
+    else:
+        assert p.driver.advance_observer_once(uid) == "TEST-independent-metadata-only"
+    assert calls == [uid] and all(n.child.poll() is None for n in p.nodes)
+    assert not p.driver.admission_attempted and not p.driver.closed
+    assert p.driver.sequence.phase == "awaiting-observer"
+
+
+@pytest.mark.parametrize("fault", ["pid", "thread", "observer", "boot", "startup", "closed"])
+def test_observer_pump_rejects_changed_owner_before_observer_io(pilot, monkeypatch, fault):
+    p = pilot
+    p.driver.sequence = SimpleNamespace(phase="awaiting-observer")
+    p.driver.observer.advance_once = lambda _: pytest.fail("changed owner reached observer")
+    if fault == "pid":
+        monkeypatch.setattr(module.os, "getpid", lambda: p.driver.pid + 1)
+    elif fault == "thread":
+        monkeypatch.setattr(module.threading, "get_native_id", lambda: p.driver.tid + 1)
+    elif fault == "observer":
+        p.driver.observer = copy.copy(p.driver.observer)
+    elif fault == "boot":
+        p.driver.boots[next(iter(p.driver.boots))] = str(uuid4())
+    elif fault == "startup":
+        p.driver.startups[next(iter(p.driver.startups))] = p.nodes[1].start
+    else:
+        p.driver.closed = True
+    with pytest.raises(ValueError, match="FirstPilotDriverRejected"):
+        p.driver.advance_observer_once(p.nodes[0].expected["node_uid"])
+    assert not p.events
+
+
+def test_observer_pump_rejects_actual_fork_without_inherited_io(pilot):
+    from test_runtime_observer_process_owner import reject_in_child
+
+    pilot.driver.sequence = SimpleNamespace(phase="awaiting-observer")
+    reject_in_child(
+        lambda: pilot.driver.advance_observer_once(pilot.nodes[0].expected["node_uid"]),
+        "FirstPilotDriverRejected",
+    )
+    assert not pilot.events
+
+
+@pytest.mark.parametrize("index", [0, 1])
+def test_native_current_failure_still_blocks_admission_before_any_effect(pilot, monkeypatch, index):
+    p = pilot
+    bootstrap(p)
+    monkeypatch.setattr(sequence, "admit", lambda *a, **kw: pytest.fail("admission IO"))
+
+    def fail():
+        raise OSError("TEST-original-current-unverified")
+
+    monkeypatch.setattr(p.nodes[index].start, "current_bootstrap", fail)
+    with pytest.raises(OSError, match="TEST-original-current-unverified"):
+        p.driver.request_admission()
+    assert not p.driver.admission_attempted and p.driver.sequence is None
+    assert all(n.child.poll() is None for n in p.nodes)
+
+
 def test_driver_cannot_borrow_one_child_as_two_node_owners(factory, tmp_path):
     value = factory()
     observer = SimpleNamespace(

@@ -186,9 +186,15 @@ class FirstPilotDriver:
         return self.sequence.observe_members_once(owner, read_pods)
 
     def advance_observer_once(self, uid):
+        """Advance independent evidence under its own fresh authority checks.
+
+        The observer rechecks the current Group/member graph, deadline, source
+        and Kubernetes authority. Do not serialize both native pipe polls ahead
+        of each metadata step. Admission and every native launch step retain
+        their original-current barriers; observation grants no native authority.
+        """
         self._owner()
         check(self.sequence is not None and self.sequence.phase == "awaiting-observer")
-        self._current()
         result = self.observer.advance_once(uid)
         self._owner()
         return result
