@@ -1,4 +1,13 @@
-# v0.829 후속 현재 — native14 선언 보정·Spark 실제 bootstrap 준비/정상 종료 수용
+# v0.829 후속 현재 — 리더 TLS 수정·양 노드 실제 준비/정상 종료 수용
+
+[구현·실제 결과·시험·보존·다음](operating-leader-tls-template.md) · [검증](../evidence/operating-leader-tls-template-2026-10-31.json).
+원래 완전 template를 검증한 뒤 kubelet 생성 mount3개만 교체하고 독립 TLS/기존 mount를 정확히 보존하도록 수정했다. 양 노드 모두 원래 bootstrap/S1 metadata/미래 Go child 이미지 준비/current·정상 close/exec exit0을 실제 확인했다. GPU 사용자 실행·LWS·중앙 예약/정산은0이다.
+예약 전 LWS webhook namespace 선택 누락을 발견·기존 설치 CAS로 전용 namespace 라벨1개를 보완했다. 비활성 deny-only route 슬롯3개도 준비·보존했다. webhook/PSA/RBAC·회계 변경0이다. 제한 자격600초 만료 무렵이라 admission 없이 양쪽 원래 close 후 자기 holder/egress4UID만 정리했다. S1 두 이력·원래 정책3/quota used0/pilot/Draft rev1 미예약 유지다.
+관련33전체파일 소스/별도933 각각 **1,248수집/실행/통과**·같은4,665 SHA·새24·합산0·전체 **33,686은 수집만/전수0**·audit285/직전330 SHA다. SQL66/lock/원본11/동결45/보존35DB·제품933 유지·재빌드/import/재설치0이다.
+
+다음 P1-O3/R2: 보존 route3의 현재 UID/spec·webhook coverage/기존 입력을 자격 발급 전에 확인하고 새 명시적 원래 양쪽 startup → 기존 중앙 reserve/prepare/실제 route CAS/start/LWS/member/native activation/Run·GPU/TLS·독립 증거/raw/headACK/current/유실·재전송·재시작/비영 정산·다중노드를 수용한다. 닫힌 FD/만료 packet/옛 S1 채택·완료 설치 반복 없이 동일P2 → P3/RC·최종 전수다. 첫 배포판 미완료·physical_backing_verified=false다.
+
+# v0.829 후속 이력 — native14 선언 보정·Spark 실제 bootstrap 준비/정상 종료 수용
 
 [계약·실제 실패/수용·시험·보존·다음](operating-native-parent-envelope.md) · [검증](../evidence/operating-native-parent-envelope-2026-10-31.json).
 현재 egress/TLS를 적용한 실제13cap 시도에서 누락 FSETID를 확인했다. 기존 이미지/GPU parent 합집합14로 선언을 보정하고3cap/옛13cap/과도·중복은 Popen/intent/자격 전 거절한다. native mask·현재 권한·원래 FD 검사는 유지다.

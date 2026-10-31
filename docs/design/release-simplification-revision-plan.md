@@ -1,6 +1,13 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 실제 필요한14cap과 관찰3cap 분리·생성 전 선언 거절
+## v0.829 후속 현재 — 독립 TLS 선언 보존·설치 준비는 자격 발급 전에 완료
+
+[구현·실제/로컬 경계·다음](operating-leader-tls-template.md) · [검증](../evidence/operating-leader-tls-template-2026-10-31.json).
+전체 mount를 지우던 재작성 결함을 고쳤다. 원래 완전 계약 전후 검사·생성 mount3개만 교체·독립 TLS와 승인 mount 정확 보존으로 새 허용/권위를 만들지 않는다. 실제 양쪽 원래 bootstrap/이미지 준비/current/정상 exit0을 확인했다. 사용자 GPU/LWS/예약/정산은 아직이다.
+기존 LWS webhook의 전용 namespace 선택 누락을 기존 CAS 라벨1개로 보완하고 비활성 deny-only route 슬롯3개를 보존했다. 준비 중 제한 자격600초가 만료 시점에 도달해 admission하지 않았다. 다음에는 이 설치 입력의 현재 검증을 자격 발급 전에 완료·같은 원래 수명에서 실행한다. 시간 계약 완화나 자격 교체·닫힌 FD 채택으로 우회하지 않는다.
+관련33전체파일 양 환경 각1,248통과·새24·전체33,686 수집만/전수0·audit285다. 자기4UID 정리·양쪽 S1 이력/기존 회계 보존·완료 설치/이미지 반복0이다. 다음 P1 실제 중앙/원래 member/GPU/LWS/관측·독립 증거/비영 정산/다중노드 → 동일P2/P3/RC·최종 전수이며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 필요한14cap과 관찰3cap 분리·생성 전 선언 거절
 
 [구현·실제 수용/다음 결함·시험](operating-native-parent-envelope.md) · [검증](../evidence/operating-native-parent-envelope-2026-10-31.json).
 기존 native-image/GPU parent14 계약과 holder13 선언 불일치를 FSETID1개로 보정했다. 장치 관찰3cap은 유지하되 native 생성에 쓰지 않으며 정확한14 이외는 Popen/intent/자격 전 거절한다. native/현재 권한 검사를 풀거나 옛 Pod/FD를 다시 쓰지 않는다.

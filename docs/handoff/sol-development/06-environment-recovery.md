@@ -1,6 +1,14 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — Spark 원래 정상 close·S1 준비 이력 보존·자기8UID 정리
+## v0.829 후속 현재 — 양쪽 정상 close·S1 보존·route3/namespace 라벨 보존
+
+[실제 수명·정리·경계·다음](../../design/operating-leader-tls-template.md) · [검증](../../evidence/operating-leader-tls-template-2026-10-31.json).
+이번 실제 holder는 Spark332e8abf-91f9-4df4-8ae6-c59a33c5b053/W1f825a293-981f-4a02-bc87-ae4ea10b0132다. 양 노드 원래 bootstrap/이미지 준비/current 뒤 같은 원래 port close각1회·자격 제거/namespace 복원/FD 종료·exec exit0을 확인했다. no_runtime_attempt=true·no_S1_or_GPU_effects=false·normal_route_restoration_checked=false다. 두 S1 원래 header/head/operations0은 readonly 대조·보존했다. GPU 실행 후 복구/반환 증거는 아니다.
+자기 holder2/egress2만 UID/RV 정리·해당 Pod Memory mount 부재/빈 stage를 확인했다. **비활성 deny-only route 정책3개와 전용 사용자 namespace의 gpu-platform.dev/serving-test=true 라벨은 의도적으로 보존**했다. 원래 UID/spec은 비공개 retained-installation-route-inputs.json에 있다. 다음 연결 전 현재 UID/spec/coverage를 검사하고 다른 객체/중앙 Group에 무조건 채택하지 않는다. 기존 system 정책3/quota used0/Failed Pod/pilot/Draft rev1 미예약·source/key/epoch/원문·DB/PVC/Unknown/Credit 유지다.
+제한 자격600초 만료 무렵이라 admission0·자격 연장/교체/재전송0이다. 다음은 설치 입력 검증을 발급 전에 끝낸 새 명시적 원래 실행이다. 비공개 operating-leader-tls-20261031/audit285·원래 operator transcript/기록된/tmp 위치를 보존하고 자격/키/Memory/private packet은 복사·커밋하지 않는다.
+관련33전체파일 양 환경 각1,248통과·전체33,686 수집만/전수0·SQL66/lock/원본11/동결45/보존35DB 유지다. 이후 P1 실제 중앙/member/GPU/LWS/관측/독립 증거/비영 정산·다중노드 → 동일P2/P3/RC·최종 전수다. 완료 설치/이미지·만료 자격/종료 child/과거 S1을 반복/채택하지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — Spark 원래 정상 close·S1 준비 이력 보존·자기8UID 정리
 
 [실제 수명·정리·경계·다음](../../design/operating-native-parent-envelope.md) · [검증](../../evidence/operating-native-parent-envelope-2026-10-31.json).
 13cap 첫 시도는 두 실제 exit1 뒤 정리했다. 새14cap 명시적 시도의 Spark는 원래 bootstrap/S1 metadata/미래 Go child 이미지 준비/current 양성·W1은 리더 TLS template 재작성 실패 exit1이었다. Spark만 준비됐으므로 중앙 admission/activation/GPU 사용자/LWS/예약/정산0이다.

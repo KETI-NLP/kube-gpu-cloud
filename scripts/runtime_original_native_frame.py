@@ -41,7 +41,6 @@ from gpu_platform_agent.runtime_host_owned_command import _Custody
 from gpu_platform_agent.runtime_kubelet_fd_custody import metadata_summary
 from gpu_platform_agent.runtime_kubelet_frontend import envelope, primary_pin
 from gpu_platform_agent.runtime_member_compile import (
-    prepare_kubelet_template,
     prepare_resource_template,
     prepare_template,
 )
@@ -302,6 +301,33 @@ def first_runtime_config(value):
         if selected is not None:
             stage_check(policy["daemon_root_pin"] == selected["root_pin"])
     return raw
+
+
+def rebuild_original_kubelet_template(document, facts):
+    """Reauthor generated fields without erasing independent mount policy.
+
+    Validate the complete original template FIRST, detach it, and replace only
+    the three mounts authored by user_kubelet_fields. Keep every other approved
+    mount byte-exact (including the leader's readonly, unbound TLS_ROOT slot).
+    Validate the complete result again; never infer a missing TLS declaration,
+    host path, Secret/Pod identity, permission or native positive from facts.
+    """
+    from gpu_platform_evidence.runtime_cri_policy import user_kubelet_fields
+
+    value = prepare_template(document)
+    fields = user_kubelet_fields(facts)
+    stage_check(facts["namespace"] == value["execution"]["kubernetes"]["namespace"])
+    generated = {mount["container_path"] for mount in fields["mounts"]}
+    retained = [
+        mount
+        for mount in value["create_config"]["mounts"]
+        if mount["container_path"] not in generated
+    ]
+    value["sandbox_config"]["linux"]["security_context"] = fields["sandbox_security"]
+    value["create_config"]["linux"]["security_context"] = fields["create_security"]
+    value["sandbox_config"]["dns_config"] = fields["dns_config"]
+    value["create_config"]["mounts"] = fields["mounts"] + retained
+    return prepare_template(value)
 
 
 def bind_original_assets(execution, selected):
@@ -910,16 +936,12 @@ def _main(v, stage_fd, stage_pin):
         for name in ["sandbox_config", "create_config"]:
             document[name]["linux"]["resources"] = {}
         document = prepare_resource_template(document, v["resources"]["independent_facts"])
-        for name in ["sandbox_config", "create_config"]:
-            document[name]["linux"]["security_context"] = {}
-        document["sandbox_config"]["dns_config"] = {}
-        document["create_config"]["mounts"] = []
         facts = v["kubelet_facts"] | dict(
             run_as_user=runtime["run_as_user"],
             run_as_group=runtime["run_as_group"],
             namespace=runtime["namespace"]["name"],
         )
-        document = prepare_kubelet_template(document, facts)
+        document = rebuild_original_kubelet_template(document, facts)
         assert (
             prepare_template(document) == document
             and "member_selector" not in document["execution"]

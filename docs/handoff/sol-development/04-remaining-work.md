@@ -1,6 +1,13 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — Spark 실제 bootstrap 준비 수용·리더 TLS 재작성 보정이 다음
+## v0.829 후속 현재 — TLS 재작성/양쪽 준비 완료·실제 중앙 실행 연결이 다음
+
+[구현·실제 수용/잔여·시험·정리](../../design/operating-leader-tls-template.md) · [검증](../../evidence/operating-leader-tls-template-2026-10-31.json).
+독립 리더 TLS mount 재작성 소실을 수정·양 노드 원래 bootstrap/S1 metadata/미래 Go 이미지 준비/current/정상 close·exit0을 실제 수용했다. 이를 다음 수정으로 반복하지 않는다. LWS webhook namespace 선택을 기존 라벨1개 CAS로 보완·비활성 deny-only route 슬롯3개를 준비/보존했다. 사용자 GPU/LWS/예약/정산은 미수용이다.
+관련33전체파일 양 환경 각1,248수집/실행/통과·새24·전체33,686 수집만/전수0·audit285/직전330 SHA다. 자기4UID 정리·양쪽 원래 S1 이력/정책3/quota used0/pilot/Draft 미예약·SQL66/lock/원본11/동결45/보존35DB 유지다.
+**다음 필수 P1-O3/R2:** 보존 route3의 현재 UID/spec·webhook coverage/기존 입력·권한/source/pin/공간을 새600초 자격 발급 전에 검사한다. 새 명시적 원래 양쪽 startup에서 기존 중앙 reserve/prepare/실제 Group/route CAS/start/LWS/member/native bind/activation/Run·GPU/사용자 TLS·독립 allocation/반환·raw/headACK/current/유실·재전송·재시작·기존 비영 정산/다중노드를 수용한다. 그 뒤 동일P2 공식 여정 → P3 배포/장애/복구/RC·최종 전수다. 완료 설치 반복·만료 packet/닫힌 FD/옛 S1 채택·시간 완화/Unknown 강제 해제는 없다. 첫 배포판 미완료·physical_backing_verified=false다.
+
+## v0.829 후속 이력 — Spark 실제 bootstrap 준비 수용·리더 TLS 재작성 보정이 다음
 
 [구현·실제 수용/실패·시험·정리](../../design/operating-native-parent-envelope.md) · [검증](../../evidence/operating-native-parent-envelope-2026-10-31.json).
 native-image/GPU parent14와 holder13의 FSETID 불일치를 보정·정확14 선언을 Popen/intent/자격 전에 검사한다. 실제 새14cap 양쪽 envelope 통과·Spark 원래 bootstrap/S1 metadata/Go child 이미지 준비/current/정상 close·exit0을 수용했다. W1은 TLS mount를 template 재작성에서 잃어 중단됐고 paired admission/GPU 사용자 실행/LWS/예약/정산은 미수용이다.

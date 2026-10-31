@@ -1,6 +1,13 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — native14 보정·Spark 원래 준비/정상 종료 수용·리더 TLS 잔여
+## v0.829 후속 현재 — 리더 TLS 재작성 수정·양 노드 원래 준비/정상 종료 수용
+
+[구현·실제 결과·시험·보존·다음](../../design/operating-leader-tls-template.md) · [검증](../../evidence/operating-leader-tls-template-2026-10-31.json).
+독립 TLS/승인 mount를 지우지 않고 생성 mount3개만 교체·전체 template 전후 검증하도록 수정했다. 실제 양 노드 bootstrap/S1 metadata/미래 Go child 이미지 준비/current/원래 close·exit0을 수용했다. 사용자 GPU/LWS/예약/정산은0이다.
+기존 설치 CAS로 LWS webhook namespace 선택 라벨1개를 보완·비활성 deny-only route 슬롯3개를 보존했다. 제한 자격 만료 무렵이라 admission하지 않고 자기 holder/egress4UID 정리·양쪽 S1 이력/기존 정책3/quota used0/pilot/Draft 미예약을 유지했다. 관련33전체파일 양 환경 각1,248수집/실행/통과·새24·전체33,686 수집만/전수0·audit285/직전330 SHA다.
+다음 P1-O3/R2는 route3 현재 UID/spec·namespace coverage/기존 입력을 자격 발급 전에 검증 → 새 원래 양쪽 startup·기존 중앙 reserve/prepare/실제 route CAS/start/LWS/member/native GPU/TLS·독립 증거/raw/headACK/current/유실·재전송·재시작/비영 정산·다중노드 → 동일P2/P3/RC·최종 전수다. 완료 설치 반복·닫힌 FD/만료 packet/옛 S1 채택 없이 진행한다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — native14 보정·Spark 원래 준비/정상 종료 수용·리더 TLS 잔여
 
 [계약·실제/로컬·정리·다음](../../design/operating-native-parent-envelope.md) · [검증](../../evidence/operating-native-parent-envelope-2026-10-31.json).
 실제13cap 실패에서 FSETID 누락을 확인·기존14cap 계약에 맞추고 생성 전 정확한 native 선언을 검사한다. 새14cap 실제 시도에서 Spark 원래 bootstrap/S1 metadata/Go child 이미지 준비/current/정상 close·exit0을 수용했다. W1은 TLS mount 재작성 결함에 중단·양쪽 admission/activation/GPU 사용자/LWS/예약/정산0이다.

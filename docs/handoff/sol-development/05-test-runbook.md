@@ -1,6 +1,13 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-31 현재 — 관련27파일 양 환경902·Spark 실제 준비/정상 종료 수용
+## 2026-10-31 현재 — 관련33파일 양 환경1,248·양쪽 실제 준비/정상 종료 수용
+
+[시험·실제 증거 수준·정리·다음](../../design/operating-leader-tls-template.md) · [검증](../../evidence/operating-leader-tls-template-2026-10-31.json).
+같은4,665 SHA의33전체파일 소스/별도933 각1,248수집/실행/통과·JUnit 일치·실패/오류/skip/잔여TMP PG0·합산0이다. 새24는 리더/worker×SELinux4·옛 재작성 실패1·변조/facts 거절16·flags 분리1·반복/동시1·실제 호출1이다. 예비 두212실행/208통과/4 TEST실패와 수정 뒤212통과는 분리·미가산이다. 전체33,686은 수집만/전수0·기존33,662 ID 유지다. Ruff/format2·scoped mypy1·diff 통과·Go 시험0이다.
+실제 양 노드 원래 bootstrap/S1 metadata/미래 Go child 이미지 준비/current/정상 close·exit0을 확인했다. 예약 전 webhook namespace 선택 거절 뒤 기존 설치 CAS로 라벨1개·deny-only route 슬롯3개를 준비했다. 제한 자격 만료 무렵이라 중앙 admission/activation/GPU 사용자/LWS/예약/정산0이다. 자기4UID 정리·두 원래 S1 header/head/operations0 readonly 보존·audit285다.
+다음 시험은 보존 route3 UID/spec·namespace coverage/기존 입력을 자격 발급 전에 확인한 새 원래 양쪽 startup → 기존 중앙/실제 member/GPU/LWS/TLS·독립 증거/raw/headACK/current/응답 유실·재전송·재시작/비영 정산·다중노드 → 동일P2/P3/RC·최종 고정 전수다. 준비·종료·fixture·TLS를 GPU 반환 권위로 올리지 않는다.
+
+## 2026-10-31 이력 — 관련27파일 양 환경902·Spark 실제 준비/정상 종료 수용
 
 [시험·실제 증거 수준·정리·다음](../../design/operating-native-parent-envelope.md) · [검증](../../evidence/operating-native-parent-envelope-2026-10-31.json).
 안정화한4,662 SHA의27전체파일 소스/별도933 각902수집/실행/통과·JUnit 일치·실패/오류/skip/잔여 TMP PG0·합산0이다. 신규20은 정확14cap/기존 mask 합집합1·각 누락14·관찰/native 분리1·Popen/intent 전 거절4다. 전체33,662는 수집만/전수0·기존33,642 ID 유지다. Ruff/format3·scoped mypy2·diff 통과·예비114 미가산·잘못된 직접 pytest import 수집오류2/실행0은 별도다.
