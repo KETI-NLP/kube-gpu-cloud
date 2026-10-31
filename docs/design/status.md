@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — 같은 R2 사용자 초안·실행영역11/제한 worker 실제 수용
+# v0.829 후속 현재 — 같은 R2 gateway 실제 TLS/인증 수용·native 권한 정합성 잔여
+
+[실제 설치·제한 접근·차단 범위·시험·다음](operating-r2-gateway-acceptance.md) · [검증](../evidence/operating-r2-gateway-acceptance-2026-10-31.json).
+같은 R2에 전용 **gpu-platform-serving-gateway-v0829-r2 / UID0a999940**를 공식4phase로 설치했다. 기존933/3ab image/DB역할 재사용·gateway22/기존nvidia GET용canonical10 총32UID/body·원래Pod2 Ready/restart0·역할별 자기DSN/worker개인키없음·일반child각1을 확인했다. 실제NodePort31444 TLS·HTTP200/401/401·잘못된CA/이름거절·설치CLI10(정상7/예상거절3)·SSR2/SSAR4허용8거절·worker→API차단·원자파일갱신2를 수용했다. JWT실제재발급/GPU/Group/예약/source/정산 수용은 아니다.
+현재 native용 **gpu-platform-scoped**와 처음연결한 **nvidia GET-only** 권한의 정합성이 남았다. scoped canonical10은 로컬렌더/정책차이1rule만 확인·실제10부재다. 새10설치/이번미사용기존10 UID철회는 **자동안전검토가 추가persistent RBAC변경으로 차단**해 미실행·명시범위 확인을 요청했다. 더높은kubeconfig가 필요한 것이 아니며 우회0이다. 기존scopeReady15/Draft1/정책2·R2예약0·Unknown180/기존6quotaGPU2/2·DB/PVC/node/native 보존이다.
+관련5전체파일 **125수집/실행/통과**·제품/도구/TEST변경0·동일4,680SHA·최신전체33,759는 **직전수집이력/이번수집·전수0**·audit186다. 다음 **P1-O3/R2**는 요청범위 확인 후 이미렌더한scoped10/원래미사용10 UID철회 → 같은Draft/scope/gateway의member읽기/placement/catalog·예약전원래소비자handoff → 실제NRI/raw/current/유실·재시작/GPU/LWS/운영심사·기존비영정산/다중노드 → 동일P2/P3/RC·최종전수다. 완료gateway/image/host준비 반복·옛Unknown/S1/FD소급0·첫배포판 미완료다.
+
+# v0.829 후속 이력 — 같은 R2 사용자 초안·실행영역11/제한 worker 실제 수용
 
 [실제 변경·최초 실패/복구·시험·다음](operating-r2-user-foundation.md) · [검증](../evidence/operating-r2-user-foundation-2026-10-31.json).
 기존 R2의 같은 project/pool에서 정책CAS1→2·TLS Draft **63059bb3/rev1 미예약**·scope **c8829f0a/Ready15**를 구성했다. 공식 owner가 원래11객체를 생성·GET14/POST11/DELETE0·Ready13, 원래 scope worker UID/spec/replica1 복구/gen4·named RBAC4·자기 SSR1/SSAR4허용6거절·실제 상시 재확인 Ready15와 독립15UID/projection을 수용했다. 실행 Pod/LWS/예약/hold/source/NRI/GPU/정산0이다. 기존 Unknown180/6quota GPU2/2·DB/PVC/다른worker/node/helper/boot/native는 보존했다.

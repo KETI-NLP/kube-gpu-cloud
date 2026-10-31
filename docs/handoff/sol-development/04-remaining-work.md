@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 같은 R2 scope/제한 worker 수용, gateway·실제 관측/실행 잔여
+## v0.829 후속 현재 — R2 gateway 실수용, scoped 권한 정합성·실제 P1 잔여
+
+[완료32객체·실제검증·차단범위·다음](../../design/operating-r2-gateway-acceptance.md) · [검증](../../evidence/operating-r2-gateway-acceptance-2026-10-31.json).
+같은R2 DB/역할·image3ab로gateway22/기존nvidia GET용canonical10·Pod2 Ready/restart0·실제TLS/OIDC/CLI7정상3예상거절·SSR2/SSAR4허용8거절·격리검증을 수용했다. 기존scopeReady15/Draft1/정책2·예약0·Unknown180/6quotaGPU2/2·DB/node/native보존이다. 관련5전체파일125통과/소스변경0·직전전체33,759수집만/이번전수0·audit186다.
+**다음필수 P1-O3/R2:** native용gpu-platform-scoped와generic nvidia GET권한 정합성을 맞춘다. 제안canonical scoped10의렌더/1rule차이검토는완료했고 **설치/이번미사용기존10 UID철회는자동안전검토차단·명시범위확인요청/미실행**이다. 응답뒤재승인반복없이기존렌더의prepare→execute→현재권한/UID·정확replay→원래generic UID/RV조건철회다. 응답없이우회하지않는다. 이후같은Draft1/Ready15 scope/정책2/gateway의member읽기/placement/catalog·예약전원래중앙소비자handoff → 실제source/NRI/raw/headACK/current/유실·재전송·재시작/GPU/LWS/TLS/운영심사·기존비영정산/다중노드 → 동일P2/P3/RC·최종전수다. 완료gateway/image/host준비반복0·첫배포판미완료다.
+
+## v0.829 후속 이력 — 같은 R2 scope/제한 worker 수용, gateway·실제 관측/실행 잔여
 
 [실제 결과·실패/복구·시험·다음](../../design/operating-r2-user-foundation.md) · [검증](../../evidence/operating-r2-user-foundation-2026-10-31.json).
 같은 R2 project의 정책2/TLS Draft63059bb3/rev1 미예약·scope c8829f0a/Ready15다. 원래11객체·named RBAC4·worker UID/spec/replica1 복구/gen4·SSR1/SSAR4허용6거절·독립15UID·실제 제한 worker 재확인을 수용했다. 초기 생성 전 command 소진/Unknown11은 원래 이력 보존·같은 scope 명시적 CAS reconcile로 복구했다. 기존 Unknown180·quota/DB/node/native 보존·GPU/LWS/예약/정산0이다. 관련7전체파일146통과/새TEST2·전체33,759수집만·audit255다.

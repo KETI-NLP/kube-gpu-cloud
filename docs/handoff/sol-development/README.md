@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 같은 R2 TLS Draft·실행영역11/제한 worker 실제 수용
+## v0.829 후속 현재 — 같은 R2 실제 gateway TLS/인증·native 권한 정합성 잔여
+
+[현재32객체·실제/로컬 검증·차단 범위·다음](../../design/operating-r2-gateway-acceptance.md) · [검증](../../evidence/operating-r2-gateway-acceptance-2026-10-31.json).
+gateway `gpu-platform-serving-gateway-v0829-r2` UID0a999940/Pod2 Ready·기존933/3ab·공식4phase22+기존canonical10·실제NodePort31444 TLS/정상200·만료aud401·설치CLI7정상3예상거절·SSR2/SSAR4허용8거절·worker→API차단을 수용했다. 기존R2 scopeReady15/Draft1/정책2/예약0·Unknown180/DB/PVC/node/native보존·GPU/source/정산0이다. 관련5파일125통과/새TEST0·전체33,759는직전수집만·audit186다.
+처음연결한nvidia GET용route와native용gpu-platform-scoped의정합성이남았다. 제안scoped10은렌더만/현재10부재·새설치및이번미사용10UID철회는자동안전검토차단/명시범위확인요청·우회0이다. 다음P1-O3/R2는해당범위확인후이미렌더한정책교체 → 같은Draft/scope/gateway의placement/member읽기·원래소비자handoff → 실제GPU/NRI/raw/current/정산/다중노드 → 동일P2/P3/RC·최종전수다. 첫배포판미완료다.
+
+## v0.829 후속 이력 — 같은 R2 TLS Draft·실행영역11/제한 worker 실제 수용
 
 [실제 상태·실패/복구·시험·다음](../../design/operating-r2-user-foundation.md) · [검증](../../evidence/operating-r2-user-foundation-2026-10-31.json).
 같은 R2의 정책2·Draft63059bb3/rev1 미예약·scope c8829f0a/**Ready15**다. 공식 owner11객체·named RBAC4·원래 worker UID/spec/replica1복구/gen4·SSR1/SSAR4허용6거절·독립15UID를 수용했다. 초기 생성 전 Unknown11은 같은 scope 공식 CAS reconcile로 복구·실패 이력 보존·SQL/Apply재전송0이다. 기존 Unknown180/6quota GPU2/2와 DB/node/native 보존·GPU/LWS/예약/source/정산0이다.

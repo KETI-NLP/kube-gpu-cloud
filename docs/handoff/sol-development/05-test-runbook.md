@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-31 현재 — 같은 R2 scope 실제 수용·관련7전체파일146
+## 2026-10-31 현재 — R2 실제 gateway·관련5전체파일125
+
+[검증수준·실패구분·차단범위·다음](../../design/operating-r2-gateway-acceptance.md) · [검증](../../evidence/operating-r2-gateway-acceptance-2026-10-31.json).
+`test_pilot_serving_gateway`·`test_serving_gateway_network`·`test_serving_catalog_scope_access`·`test_release_pilot_route_rbac`·`test_cleanup_release_pilot_route_rbac` 전체5파일 **125수집/125실행/125통과**·동일4,680SHA·실패/오류/skip/잔여TMP PG0·신규TEST/제품/도구수정0이다. TEST Kubernetes/로컬PG의권한·CAS/멱등·유실/재시작·UID정리를검증했다. 최신전체33,759는직전수집이력·이번전체수집/전수0·동일non-doc source와관련125ID를대조했다.
+실제gateway공식4phase22객체·generic canonical10/정확replayPOST0·독립32UID·설치CLI10(정상7/거절3의현재exit3/오류code확인), 중앙R2 GET10·기존pilot GET5·NodePort TLS/HTTP200·401·음성CA/이름·SSR2/SSAR4허용8거절·worker→API차단은pytest수가아니다. 옛exit1을기대한검증단언은원래10응답으로보정/CLI재실행0·/tmp렌더준비거절보존이다. scoped10은읽기/렌더만·추가보안변경자동검토차단/명시범위확인요청/미실행이다. audit186·SQL66/lock/원본11/동결45보존·제품type변경0/새mypy·ruff0이다. 다음은권한정합성후실제P1→동일P2/P3/RC·최종전수다.
+
+## 2026-10-31 이력 — 같은 R2 scope 실제 수용·관련7전체파일146
 
 [실제/로컬 구분·실패/복구·다음](../../design/operating-r2-user-foundation.md) · [검증](../../evidence/operating-r2-user-foundation-2026-10-31.json).
 `test_user_serving`·`test_user_serving_prepare_cli`·`test_pilot_user_lws_program`·`test_pilot_user_lws_tls`·`test_serving_scope_provisioning`·`test_serving_scope_resource_contract`·`test_serving_scope_operator` 전체7파일 **146수집/146실행/146통과**·동일4,678 SHA·실패/오류/skip/잔여 TMP PG0이다. 새TEST2는 생성 전 identity실패9/command소진·옛 Apply/prepare/권한/CAS 거절·같은 scope 명시적 reconcile/멱등성·descriptor재시작·생성응답유실·각1회생성·불변이력·원장/예약0을 검증했다. Kubernetes 양성은 TEST다. 최초144통과를 더하지 않는다.

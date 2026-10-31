@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 같은 R2 scope 실수용·종료 장벽 실패의 원래 명령 복구
+## v0.829 후속 현재 — 같은 R2 실제 gateway 수용·scoped 권한 교체 범위 확인
+
+[실제 진척·실패 구분·권한 차이·다음](operating-r2-gateway-acceptance.md) · [검증](../evidence/operating-r2-gateway-acceptance-2026-10-31.json).
+기존image/DB역할로gateway22/기존canonical10·실제TLS/OIDC/설치CLI·제한신원/격리를 수용했다. 새image/host/DB/원장경로를 만들지 않았다. 처음연결한nvidia 조회권한과 현재native의gpu-platform-scoped 간 차이는 GET대상1rule이며 scoped10설치·이번미사용10UID철회는 자동안전검토의범위차단으로 미실행·명시확인을요청했다. 상위kubeconfig/노드교체나별도backing연구가 새gate는아니다. 차단우회0·제안10부재다.
+관련5파일125통과/소스변경0·전체33,759는직전수집만·audit186·기존Unknown180/현재R2예약0보존이다. 다음은 해당권한정합성 → 같은Draft/scope/gateway의placement/실행자읽기·원래소비자handoff → 실제P1 source/GPU/raw/정산/다중노드 → 동일P2/P3/RC다. 완료준비반복·선택기능추가0·첫배포판미완료다.
+
+## v0.829 후속 이력 — 같은 R2 scope 실수용·종료 장벽 실패의 원래 명령 복구
 
 [실제 진척·복구·시험·다음](operating-r2-user-foundation.md) · [검증](../evidence/operating-r2-user-foundation-2026-10-31.json).
 같은 R2 project의 정책2/TLS Draft1·scope11/named RBAC4·제한 worker Ready15를 수용했다. replica0만으로 중지 완료로 판단한 초기 유지보수 장벽은 부족했다. 생성 전 identity 실패9/Unknown11을 이력 그대로 두고 worker Pod/DB 소비 연결 부재 확인 후 **같은 scope의 공식 CAS reconcile**로 복구했다. 새 scope/SQL/회계기/Unknown 예산 해제는 없으며 상시 worker는 원래 UID/spec/replica1로 복구했다.

@@ -1,6 +1,13 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 같은 R2 scope Ready15·worker 원복/제한 권한 수용
+## v0.829 후속 현재 — R2 gateway 보존·scoped 보안 변경 승인 경계
+
+[실제32객체·현재신원·보존·차단범위](../../design/operating-r2-gateway-acceptance.md) · [검증](../../evidence/operating-r2-gateway-acceptance-2026-10-31.json).
+현재gateway `gpu-platform-serving-gateway-v0829-r2` UID **0a999940-1b9c-474c-9320-e09984a6a8dc**, API Pod7efe7917/worker Poda11db62e·원래UID Ready/restart0/단일container·무init·자기DSN만이다. 기존image3ab/933·공식gateway22와generic nvidia GET용canonical10을보존한다. 실제frontend10.1.92.1→10.1.92.11:31444·CA/SNI 고정TLS/인증·제한자격/격리를수용했다. R2중앙/API/worker원래UID·scopeReady15/Draft1/정책2/예약0·DB/PVC/기존Unknown180·node/helper/boot/native는보존했다. 중앙user worker는아직유휴replica1이며단일소비자handoff완료아니다.
+native용RuntimeClass **gpu-platform-scoped UID9aba8580**는기존설치그대로다. 제안scoped10은private렌더만/현재모두부재이며새설치·이번미사용generic10 UID철회는자동안전검토가차단·명시범위확인을요청했다. 다른도구우회·새kubeconfig요구·노드/handler변경0이다. 응답뒤같은렌더/원래receipt/UID로연결하며gateway나기존scope를새로만들지않는다.
+private `.local/regression-evidence/operating-r2-gateway-20261031/`에bundle/key/불변journal·catalogreceipt·실제검증·차단기록을보존했다. 자기DBforward3은terminal·/tmp DSN/CA6개inode정리·제품token메모리/stdin/자기tmpfs정리·관리자token반출0이다. 관련125통과/직전33,759수집만·audit186·SQL66/lock/원본11/동결45/보존35DB유지다. 다음은권한정합성/소비자handoff후실제P1GPU/관측/정산/다중노드→동일P2/P3/RC다. 첫배포판미완료다.
+
+## v0.829 후속 이력 — 같은 R2 scope Ready15·worker 원복/제한 권한 수용
 
 [실제 상태·실패/복구·시험·다음](../../design/operating-r2-user-foundation.md) · [검증](../../evidence/operating-r2-user-foundation-2026-10-31.json).
 현재 R2는 원래UID d3729620의 같은 설치이며 policy2/Draft63059bb3 rev1 미예약·scope c8829f0a **Ready15**다. 실행 namespace `gpu-platform-p-13be347a-c8829f0a56fe` UID **bef57105-0173-4fe6-b595-2c02867a0148**·scope11/named worker RBAC4를 보존한다. gateway `gpu-platform-serving-gateway-v0829-r2`는 계획명일 뿐 아직 생성하지 않았다.
