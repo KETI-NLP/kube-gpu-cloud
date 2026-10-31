@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 같은 R2 수정본 실제 반영·설치 모듈/TLS/CLI 수용
+## v0.829 후속 현재 — 같은 R2 TLS Draft·실행영역11/제한 worker 실제 수용
+
+[실제 상태·실패/복구·시험·다음](../../design/operating-r2-user-foundation.md) · [검증](../../evidence/operating-r2-user-foundation-2026-10-31.json).
+같은 R2의 정책2·Draft63059bb3/rev1 미예약·scope c8829f0a/**Ready15**다. 공식 owner11객체·named RBAC4·원래 worker UID/spec/replica1복구/gen4·SSR1/SSAR4허용6거절·독립15UID를 수용했다. 초기 생성 전 Unknown11은 같은 scope 공식 CAS reconcile로 복구·실패 이력 보존·SQL/Apply재전송0이다. 기존 Unknown180/6quota GPU2/2와 DB/node/native 보존·GPU/LWS/예약/source/정산0이다.
+관련7전체파일146통과/새TEST2·첫144미가산·33,759수집만·audit255다. 다음 P1-O3/R2는 **같은 Ready15 scope/Draft1/정책2** gateway/route/catalog/placement/source/current 연결 → 실제 GPU/LWS/raw/유실·재시작/심사·기존 비영 정산/다중노드 → 동일P2/P3/RC·최종 전수다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 같은 R2 수정본 실제 반영·설치 모듈/TLS/CLI 수용
 
 [실제 현재·시험·미완료·다음](../../design/operating-r2-current-rollout.md) · [검증](../../evidence/operating-r2-current-rollout-2026-10-31.json).
 같은 R2에933/3ab·b573를 공식 CAS 반영·4원래 Deployment UID/새Pod Ready/restart0·실제4모듈 SHA/manifest/TLS/CLI2를 확인했다. DB/PVC/OIDC/비 release 자격과 기존 Unknown180/6 quota GPU2/2·node/helper/boot/native 설치는 보존했다. 새 설치/DB migration/host 준비 반복0이다.

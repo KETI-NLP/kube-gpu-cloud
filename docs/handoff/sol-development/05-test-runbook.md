@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-31 현재 — R2 공식 rollout 실제 수용·6전체파일 양 환경362
+## 2026-10-31 현재 — 같은 R2 scope 실제 수용·관련7전체파일146
+
+[실제/로컬 구분·실패/복구·다음](../../design/operating-r2-user-foundation.md) · [검증](../../evidence/operating-r2-user-foundation-2026-10-31.json).
+`test_user_serving`·`test_user_serving_prepare_cli`·`test_pilot_user_lws_program`·`test_pilot_user_lws_tls`·`test_serving_scope_provisioning`·`test_serving_scope_resource_contract`·`test_serving_scope_operator` 전체7파일 **146수집/146실행/146통과**·동일4,678 SHA·실패/오류/skip/잔여 TMP PG0이다. 새TEST2는 생성 전 identity실패9/command소진·옛 Apply/prepare/권한/CAS 거절·같은 scope 명시적 reconcile/멱등성·descriptor재시작·생성응답유실·각1회생성·불변이력·원장/예약0을 검증했다. Kubernetes 양성은 TEST다. 최초144통과를 더하지 않는다.
+최신 전체 **33,759는 수집만/전수 실행·통과0**, 직전33,757 ID 유지·새2다. 실제 R2 CLI20/기존pilot GET5/공식owner CLI7exit0·scope11/RBAC4 생성·실제 제한worker Ready15·SSR1/SSAR4허용6거절·독립15UID는 pytest 수와 별도다. 첫 prepare exit2/Unknown11·진단래퍼 실패를 보존했다. Ruff/format1/diff 확인·제품 type 변경0/새 제품 mypy0·audit255다. 다음은 같은 scope/Draft/정책의 gateway/source 연결 → 실제 P1 → 동일P2/P3/RC·최종 고정 전수다.
+
+## 2026-10-31 이력 — R2 공식 rollout 실제 수용·6전체파일 양 환경362
 
 [실행·실패 구분·보존·다음](../../design/operating-r2-current-rollout.md) · [검증](../../evidence/operating-r2-current-rollout-2026-10-31.json).
 `test_update_release_pilot_runtime`·`test_update_release_pilot_secret`·`test_pilot_runtime_database_projection_rollout`·`test_pilot_runtime_database_projection`·`test_pilot_runtime_database_projection_workflow`·`test_release_runtime_image` 전체6파일이 소스/기존 수정3ab 설치 각362수집/실행/통과·같은4,676 SHA/JUnit·실패/오류/skip/잔여 TMP PG0이다. CAS/응답 유실·재시작·foreign 마지막 대상/현재 권한 변경·비 release 값 경쟁·역할 projection·offline image를 확인했다. Kubernetes 양성은 TEST다.

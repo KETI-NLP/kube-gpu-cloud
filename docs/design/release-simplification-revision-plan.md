@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 같은 R2 수정본 반영 완료·사용자/관측 연결이 다음
+## v0.829 후속 현재 — 같은 R2 scope 실수용·종료 장벽 실패의 원래 명령 복구
+
+[실제 진척·복구·시험·다음](operating-r2-user-foundation.md) · [검증](../evidence/operating-r2-user-foundation-2026-10-31.json).
+같은 R2 project의 정책2/TLS Draft1·scope11/named RBAC4·제한 worker Ready15를 수용했다. replica0만으로 중지 완료로 판단한 초기 유지보수 장벽은 부족했다. 생성 전 identity 실패9/Unknown11을 이력 그대로 두고 worker Pod/DB 소비 연결 부재 확인 후 **같은 scope의 공식 CAS reconcile**로 복구했다. 새 scope/SQL/회계기/Unknown 예산 해제는 없으며 상시 worker는 원래 UID/spec/replica1로 복구했다.
+실제 SSR1/SSAR4허용6거절·15UID/projection·기존 Unknown180 보존·관련7파일146통과/새TEST2·33,759수집만이다. 다음은 이미 만든 Ready15 scope/Draft1/정책2에 gateway/route/catalog/placement/source/current를 연결해 실제 P1 GPU/원문/정산/다중노드 → 동일P2/P3/RC·최종 전수다. 준비 반복·선택 연구 gate 추가0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 같은 R2 수정본 반영 완료·사용자/관측 연결이 다음
 
 [실제 결과·시험·보존·다음](operating-r2-current-rollout.md) · [검증](../evidence/operating-r2-current-rollout-2026-10-31.json).
 기존 R2의 Secret release-only/4Deployment image·marker만 현재 UID/RV CAS로 반영했다. 실제933/3ab·b573/설치4모듈 SHA/manifest·TLS/CLI/4새Pod Ready/restart0·DB/PVC/OIDC/자격 보존을 확인했다. 서버4파일만 달라 node native/agent/contracts/evidence 설치는 반복하지 않았다. 기존 Unknown180·6 quota GPU2/2 유지다.

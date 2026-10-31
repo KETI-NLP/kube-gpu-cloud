@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — 같은 R2에 수정본 실제 CAS 반영·설치 코드/TLS 검증
+# v0.829 후속 현재 — 같은 R2 사용자 초안·실행영역11/제한 worker 실제 수용
+
+[실제 변경·최초 실패/복구·시험·다음](operating-r2-user-foundation.md) · [검증](../evidence/operating-r2-user-foundation-2026-10-31.json).
+기존 R2의 같은 project/pool에서 정책CAS1→2·TLS Draft **63059bb3/rev1 미예약**·scope **c8829f0a/Ready15**를 구성했다. 공식 owner가 원래11객체를 생성·GET14/POST11/DELETE0·Ready13, 원래 scope worker UID/spec/replica1 복구/gen4·named RBAC4·자기 SSR1/SSAR4허용6거절·실제 상시 재확인 Ready15와 독립15UID/projection을 수용했다. 실행 Pod/LWS/예약/hold/source/NRI/GPU/정산0이다. 기존 Unknown180/6quota GPU2/2·DB/PVC/다른worker/node/helper/boot/native는 보존했다.
+최초 replica0 직후 종료유예30초 안에 Apply가 등록돼 생성0인 채 identity Problem9/Unknown11·owner prepare exit2가 발생했다. 정확한 소비PID는 미기록·초기 장벽은 불충분했다. worker Pod/소비연결/activecommand 부재 확인 후 **같은 scope 명시적 reconcile CAS11→12**로 복구·최초 이력 보존·Apply 재전송/SQL 해제0이다. 회귀TEST2 추가·관련7전체파일 **146수집/실행/통과**·첫144 미가산·전체 **33,759는 수집만/전수0**·audit255다.
+다음 필수 **P1-O3/R2**: 같은 Ready15 scope/Draft1/정책2의 TTL/현재 의존성을 확인해 **전용 gateway·canonical route/catalog/placement·source/pin/자격 목적지**를 연결한다. 실제 NRI/raw/headACK/current/유실·재전송·재시작/GPU/LWS/TLS·운영 심사·기존 비영 정산/다중노드 → 동일P2 → P3/RC·최종 전수다. 완료 설치/초안/실행영역 반복·옛 Unknown/S1/닫힌FD 소급·선택 backing 연구 gate 추가0·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 같은 R2에 수정본 실제 CAS 반영·설치 코드/TLS 검증
 
 [실제 rollout·보존·시험·다음](operating-r2-current-rollout.md) · [검증](../evidence/operating-r2-current-rollout-2026-10-31.json).
 같은 **gpu-platform-pilot-release-v0829-r2**에 수정933/3ab·b573 config를 실제 반입/ref/content/CPU smoke·공식 dry-run/apply로 반영했다. 원래 Secret UID/비 release 값과4 Deployment UID/그 외 spec·DB/PVC/OIDC/인증서·자격은 보존했고4새Pod Ready/restart0이다. API의 실제 설치4모듈 SHA/manifest·자기 api.dsn만 존재·기존 TLS/설치 CLI2를 확인했다. 새 설치/DB bootstrap/migration·node native 재설치/GPU/source 변경0이다.

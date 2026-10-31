@@ -1,6 +1,13 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 같은 R2 수정본 반영·원래 자격/DB/Unknown 보존
+## v0.829 후속 현재 — 같은 R2 scope Ready15·worker 원복/제한 권한 수용
+
+[실제 상태·실패/복구·시험·다음](../../design/operating-r2-user-foundation.md) · [검증](../../evidence/operating-r2-user-foundation-2026-10-31.json).
+현재 R2는 원래UID d3729620의 같은 설치이며 policy2/Draft63059bb3 rev1 미예약·scope c8829f0a **Ready15**다. 실행 namespace `gpu-platform-p-13be347a-c8829f0a56fe` UID **bef57105-0173-4fe6-b595-2c02867a0148**·scope11/named worker RBAC4를 보존한다. gateway `gpu-platform-serving-gateway-v0829-r2`는 계획명일 뿐 아직 생성하지 않았다.
+scope worker Deployment UID45b124f8/spec/replica1은 복구됐고 generation4다. 새 Pod be08f7be Ready/restart0·다른worker/API/DB/PVC/OIDC/node/helper/boot/native는 보존됐다. 최초 replica0의 controller 상태만으로 종료를 판단한 장벽이 부족했으며, Apply가30초 종료유예 안에 들어갔다. 최초 command9실패/Unknown11을 SQL로 고치거나 Apply재전송하지 않고 원래 worker Pod/DB 소비 연결 부재 확인 뒤 같은 scope 공식 CAS reconcile로 복구했다. 정확한 소비PID는 미기록이다. 앞으로 owner 최초 생성 handoff 전 두 종료 조건을 확인하되 GPU 반환으로 해석하지 않는다.
+자기 local forward는 모두 원래 handle terminal 확인·DSN/CA는 inode 확인 후 정리했다. 원래 bundle/키·과거 S1/부분source키·기존 Unknown180/6quota GPU2/2·SQL66/lock/원본11/동결45/보존35DB 보존이다. private `.local/regression-evidence/operating-r2-user-foundation-20261031/` audit255참조·146통과/33,759수집만이다. 다음은 같은 Ready15 scope/Draft1/정책2의 gateway/route/source/current 연결 → 실제 P1 GPU/정산/다중노드 → 동일P2/P3/RC다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 같은 R2 수정본 반영·원래 자격/DB/Unknown 보존
 
 [현재 설치·실제 검증·다음](../../design/operating-r2-current-rollout.md) · [검증](../../evidence/operating-r2-current-rollout-2026-10-31.json).
 현재 R2 UID **d3729620-5208-4260-83f1-9a830a6b6174**에933/3ab·b573 config를 공식 CAS반영했다. 원래4Deployment UID/spec(이미지·marker 제외)·Secret UID/비 release 데이터/config·DB Pod/PVC/volume/OIDC/TLS/cursor/archive/catalog/scope/자격을 보존했다. 새4Pod Ready/restart0·실제 설치4모듈 SHA/manifest·API단독DSN·TLS/CLI2/자기 tmpfs 정리를 확인했다. receipt SHA82f3fe2c, private `.local/regression-evidence/operating-r2-rollout-20261031/`의 원래 import/rollout 증거를 보존한다.

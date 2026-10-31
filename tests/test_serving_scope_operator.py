@@ -114,6 +114,75 @@ def test_live_competing_lease_is_busy_then_expired_lease_reconciles(h):
     assert len([call for call in runtime.calls if call[0] == "POST"]) == 11
 
 
+@pytest.mark.parametrize("lose_create_response", [False, True])
+def test_exhausted_precreate_command_recovers_same_scope_by_explicit_reconcile(
+    h, lose_create_response
+):
+    """Fresh PG and TEST Kubernetes; not GPU/physical-return authority."""
+    scope_id, values = plan(h)
+
+    class UnavailableIdentity(FakeKubernetes):
+        def assert_cluster(self, scope):
+            raise Problem("ClusterIdentityUnavailable", 503, "TEST identity unavailable")
+
+    unavailable = UnavailableIdentity(values["cluster_uid"])
+    apply(h, scope_id, values["revision"])
+    assert drain(ServingScopeWorker(h.db.uow, unavailable)) == 9
+    service = ServingScopeService(h.db.uow)
+    unknown = service.get(h.operator, PROJECT, scope_id)
+    assert unknown["state"] == "Unknown"
+    assert all(obj["create_attempts"] == 0 for obj in unknown["objects"])
+    assert not unavailable.calls
+    history = query(
+        h,
+        "SELECT position,kind,body FROM control.user_serving_scope_events "
+        "WHERE scope_id=%s ORDER BY position",
+        (scope_id,),
+    )
+    assert history[-1]["kind"] == "ReconcileExhausted"
+    runtime = FakeKubernetes(values["cluster_uid"])
+    with pytest.raises(Problem, match="ServingScopeCommandAmbiguous"):
+        prepare(h, runtime, scope_id, unknown)
+    with pytest.raises(Problem, match="ServingScopeStateInvalid"):
+        apply(h, scope_id, unknown["revision"], key="no-create-replay")
+    with pytest.raises(Problem, match="RevisionMismatch"):
+        change(h, scope_id, unknown["revision"] - 1, "Reconcile", key="stale-recovery")
+    with pytest.raises(Problem, match="Forbidden"):
+        service.action(h.bob, PROJECT, scope_id, unknown["revision"], "denied", "Reconcile", "TEST")
+    assert service.get(h.operator, PROJECT, scope_id) == unknown
+    recovering = change(h, scope_id, unknown["revision"], "Reconcile", key="recover-same")
+    assert change(h, scope_id, unknown["revision"], "Reconcile", key="recover-same") == recovering
+    descriptor = prepare(h, runtime, scope_id, recovering)
+    if lose_create_response:
+        runtime.lose_create = {1}
+    # The successor must first read; restart the same descriptor after that turn.
+    with pytest.raises(Problem, match="ServingScopeOperatorTurnLimit"):
+        operator(h, runtime).execute(descriptor, max_turns=1)
+    assert runtime.calls == [("GET", unknown["objects"][0]["object_path"])]
+    result = operator(h, runtime).execute(descriptor)
+    assert result["accepted"] and result["scope_state"] == "Ready"
+    ready = service.get(h.operator, PROJECT, scope_id)
+    assert ready["scope_id"] == str(scope_id) and ready["plan_sha256"] == values["plan_sha256"]
+    assert all(obj["create_attempts"] == 1 and obj["observed_uid"] for obj in ready["objects"])
+    assert len([call for call in runtime.calls if call[0] == "POST"]) == 11
+    assert not [call for call in runtime.calls if call[0] == "DELETE"]
+    after = query(
+        h,
+        "SELECT position,kind,body FROM control.user_serving_scope_events "
+        "WHERE scope_id=%s ORDER BY position",
+        (scope_id,),
+    )
+    assert after[: len(history)] == history
+    assert query(
+        h,
+        "SELECT state,uncertain_attempts FROM control.user_serving_scope_commands "
+        "WHERE scope_id=%s ORDER BY created_at,id",
+        (scope_id,),
+    ) == [{"state": "Failed", "uncertain_attempts": 9}, {"state": "Done", "uncertain_attempts": 0}]
+    assert not query(h, "SELECT * FROM control.ledger")
+    assert not query(h, "SELECT * FROM control.reservations")
+
+
 def test_plan_row_injection_is_rejected_before_external_or_worker_effect(h):
     scope_id, value = plan(h)
     runtime = FakeKubernetes(value["cluster_uid"])

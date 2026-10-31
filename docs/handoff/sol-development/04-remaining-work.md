@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 수정본 실제 반영 완료, 같은 R2의 사용자/관측 P1 잔여
+## v0.829 후속 현재 — 같은 R2 scope/제한 worker 수용, gateway·실제 관측/실행 잔여
+
+[실제 결과·실패/복구·시험·다음](../../design/operating-r2-user-foundation.md) · [검증](../../evidence/operating-r2-user-foundation-2026-10-31.json).
+같은 R2 project의 정책2/TLS Draft63059bb3/rev1 미예약·scope c8829f0a/Ready15다. 원래11객체·named RBAC4·worker UID/spec/replica1 복구/gen4·SSR1/SSAR4허용6거절·독립15UID·실제 제한 worker 재확인을 수용했다. 초기 생성 전 command 소진/Unknown11은 원래 이력 보존·같은 scope 명시적 CAS reconcile로 복구했다. 기존 Unknown180·quota/DB/node/native 보존·GPU/LWS/예약/정산0이다. 관련7전체파일146통과/새TEST2·전체33,759수집만·audit255다.
+**다음 필수 P1-O3/R2:** 이미 만든 **같은 Ready15 scope/Draft1/정책2**의 TTL/현재 의존성을 대조해 전용 gateway·canonical route/catalog/placement·제한 executor 및 source/pin/자격 목적지를 연결한다. 실제 양 노드 NRI/raw/archive/headACK/current/유실·재전송·재시작/GPU/LWS/TLS·운영 종료/독립 심사·기존 비영 정산/다중노드 → 동일P2 공식 사용자/자격/복구 → P3 배포/장애/복구/RC·최종 전수다. 완료 설치/초안/scope 반복·옛 Unknown/S1/닫힌 FD 소급·선택 연구 gate 추가0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 수정본 실제 반영 완료, 같은 R2의 사용자/관측 P1 잔여
 
 [실제 수용·시험·다음](../../design/operating-r2-current-rollout.md) · [검증](../../evidence/operating-r2-current-rollout-2026-10-31.json).
 수정933/3ab·b573의 실제 반입/ref/content/CPU smoke/임시5UID 정리·R2 공식 Secret/4Deployment CAS·설치4모듈 SHA/manifest/TLS/CLI/Ready를 수용했다. 기존 UID/spec/DB/PVC/OIDC/자격·Unknown180/6 quota GPU2/2·node native 설치 보존이다. 최종6전체파일 양 환경 각362통과·새 음성6포함·전체33,757수집만·audit295다. 오래된064 정상 TEST fixture만 수정·제품/도구/SQL 허용 변경0이다.
