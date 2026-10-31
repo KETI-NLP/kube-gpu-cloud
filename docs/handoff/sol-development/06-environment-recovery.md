@@ -1,6 +1,15 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 기존6bf 보존·첫 image 선택 보정·실제 환경 조회
+## v0.829 후속 현재 — 새932/a1c offline 보존·실제 host 미설치
+
+[현재 구현·복구·수용 경계](../../design/operating-member-program-fields.md) · [검증](../../evidence/operating-member-program-fields-2026-10-31.json).
+새932/a1c 공급물7wheel/31의존성·paired native6·capsule각45입력·공개9artifact는 backup 보존·키/자격/DB 자료0이다. 예비560a/4ca와 중단 로그도 보존하되 최종/실제 설치로 세지 않는다.
+이 작업의 실제 클러스터 동작은 LWS Deployment 버전metadata GET1뿐이다. 기존6bf FIRST/930cache/source/epoch·원래DB/worker·Unknown은 변경하지 않았다. 시험 종료 확인 뒤 자기TMP PG6만 fast stop·데이터/로그 보존·최종잔여0이다.
+관련55전체파일과 별도 새932/a1c offline 설치가 각각2,186수집/실행/통과·합산0·같은4,634 SHA·신규60·전체33,387은 수집만/전수0이다. audit232·직전178/SQL66/lock/원본11/동결45·보존35DB 유지다.
+새 공급물은 로컬 검증만 완료·host 설치/실제 workload/GPU/정산0이다. 완료한 기존 공급/캐시/FIRST 준비를 진단용으로 반복하지 않는다.
+다음 P1-O3/R2는 독립 native base/driver mount 정책을 포함한 완전 actual template → 필요한 최종 공급/현재 권한·source·pin·공간 → 같은 원래 installer/Go child/live FD의 실제 startup/GPU/LWS/TLS·원문/headACK/current/유실·재전송·재시작/기존 원자정산·다중노드 → 동일P2/P3/RC·최종 전수다. 첫 배포판 미완료·physical_backing_verified=false다.
+
+## v0.829 후속 이력 — 기존6bf 보존·첫 image 선택 보정·실제 환경 조회
 
 [현재 구현·복구·다음](../../design/operating-first-image-selection.md) · [검증](../../evidence/operating-first-image-selection-2026-10-31.json).
 양 노드 원래6bf prefix/manifest·FIRST layout29/root/seed2/CNI6·930cache·source/epoch·기존 DB/worker 유지다. 제품 package/SQL/lock 변경·재빌드/재설치/준비 반복0이다.

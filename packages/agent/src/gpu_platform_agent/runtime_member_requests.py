@@ -199,6 +199,11 @@ def validate_requests(
         for key in ("LWS_LEADER_ADDRESS", "LWS_WORKER_INDEX", "LWS_GROUP_SIZE"):
             check(key in env and env[key] == runtime_environment[key])
         check(env["LWS_WORKER_INDEX"] == str(target.rank) and env["LWS_GROUP_SIZE"] == "2")
+        from gpu_platform_agent.runtime_program import tls_environment
+
+        check(
+            tls_environment(env, target.rank) == tls_environment(runtime_environment, target.rank)
+        )
         # Exact trusted manager inputs also enter ServingProgram/OCI. Never
         # infer controls from this request or overwrite centrally approved env.
         declared_controls = controls(runtime_environment)

@@ -16,18 +16,27 @@ from gpu_platform_contracts.serving_command import (
     watchdog_argv,
     watchdog_source,
 )
+from gpu_platform_contracts.serving_gateway import TLS_ROOT, DNSName
 from gpu_platform_contracts.user_serving import UserServingDraft
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.node_observation import sha
+from pydantic import TypeAdapter
 
 from gpu_platform_agent.runtime_device_plugin_environment import CONTROLS, controls
 from gpu_platform_agent.scoped_runtime_guard import RuntimeTarget
 from gpu_platform_agent.strict_json import decode_json
 
 PROFILE = "runtime-user-lws-program/v1"
+TLS_PATHS = {
+    "GPU_PLATFORM_TLS_CERT": TLS_ROOT + "/tls.crt",
+    "GPU_PLATFORM_TLS_KEY": TLS_ROOT + "/tls.key",
+    "GPU_PLATFORM_TLS_CA": TLS_ROOT + "/ca.crt",
+}
+TLS_NAMES = frozenset(TLS_PATHS) | {"GPU_PLATFORM_TLS_SERVER_NAME"}
 RUNTIME_ENV = (
     frozenset({"PATH", "HOME", "LANG", "LWS_LEADER_ADDRESS", "LWS_WORKER_INDEX", "LWS_GROUP_SIZE"})
     | CONTROLS
+    | TLS_NAMES
 )
 
 
@@ -39,6 +48,54 @@ class RuntimeProgramError(ValueError):
 def check(value):
     if not value:
         raise RuntimeProgramError()
+
+
+def leader_tls_environment(server_name):
+    """Closed compiler-compatible literals only; no Secret values or authority."""
+    return TLS_PATHS | {
+        "GPU_PLATFORM_TLS_SERVER_NAME": TypeAdapter(DNSName).validate_python(server_name)
+    }
+
+
+def tls_environment(environment, rank):
+    """All four fixed leader literals or none; worker/partial/path drift denied."""
+    selected = {k: v for k, v in environment.items() if k in TLS_NAMES}
+    if selected:
+        check(type(rank) is int and rank == 0 and selected.keys() == TLS_NAMES)
+        check(selected == leader_tls_environment(selected["GPU_PLATFORM_TLS_SERVER_NAME"]))
+    return selected
+
+
+def leader_tls_mount(pod_uid):
+    """Deterministic same-Pod volume path, not a file/content/native approval."""
+    from gpu_platform_evidence.node_observation import uuid
+
+    uuid(pod_uid)
+    return dict(
+        destination=TLS_ROOT,
+        type="bind",
+        source="/var/lib/kubelet/pods/" + pod_uid + "/volumes/kubernetes.io~secret/serving-tls",
+        options=["bind", "nosuid", "nodev", "ro"],
+    )
+
+
+def tls_mounts(mounts, target, enabled):
+    expected = leader_tls_mount(target.pod_uid)
+    selected = []
+    for mount in mounts:
+        # Unrelated mount source completeness belongs to the existing GPUSpec
+        # gate. This layer checks only reserved TLS paths; an incomplete TLS
+        # mount still cannot equal the exact same-Pod read-only declaration.
+        destination, source = mount["destination"], mount.get("source", "")
+        if (
+            destination == TLS_ROOT
+            or destination.startswith(TLS_ROOT + "/")
+            or source == expected["source"]
+            or source.startswith(expected["source"] + "/")
+        ):
+            check(enabled and mount == expected)
+            selected.append(mount)
+    check(len(selected) == int(enabled))
 
 
 @dataclass(frozen=True)
@@ -69,6 +126,7 @@ class ServingProgram:
             env = decode_json(self.runtime_environment_json.encode(), PROFILE)
             check(type(env) is dict and canonical(env).decode() == self.runtime_environment_json)
             check(env.keys() <= RUNTIME_ENV)
+            tls_environment(env, self.rank)
             controls(env)  # Trusted pre-request manager literals, not incoming injection.
             check(
                 all(
@@ -214,6 +272,8 @@ class ServingProgram:
                 and memory["limit"] == s.resources.memory_bytes_per_node
             )
             mounts = {m["destination"]: m for m in body["mounts"]}
+            check(len(mounts) == len(body["mounts"]))
+            tls_mounts(body["mounts"], target, bool(tls_environment(literals, self.rank)))
             for ref in s.storage_refs:
                 m = mounts[ref.mount_path]
                 check(m["type"] == "bind" and "nodev" in m["options"] and "nosuid" in m["options"])

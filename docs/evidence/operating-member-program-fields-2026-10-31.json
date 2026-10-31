@@ -1,0 +1,137 @@
+{
+  "base_commit": "4266956e",
+  "development": "v0.829-followup",
+  "schema": 66,
+  "implementation": {
+    "agent_modules_changed": 5,
+    "explicit_opt_in_recipe": "runtime-actual-member-program-fields/v1",
+    "existing_member_resolution_and_central_response_reused": true,
+    "new_endpoint_RBAC_or_accounting_path": false,
+    "current_central_preparation_and_actual_Pod_graph_before_and_after": true,
+    "LWS_environment_from_actual_group0_two_rank_identity": true,
+    "leader_only_complete_fixed_path_TLS_environment": true,
+    "same_Pod_TLS_mount_exact_bind_nosuid_nodev_ro": true,
+    "no_prepopulated_future_fields_or_policy_overwrite": true,
+    "unrelated_full_mount_source_gate_still_original_GPUSpec": true,
+    "actual_CRI_vs_native_TLS_literals_compared": true
+  },
+  "tests": {
+    "whole_related_files": 55,
+    "selection": "All directly importing test files plus concrete native/provision/compiler/TLS/installer consumers; no per-test filters",
+    "related": {
+      "collected": 2186,
+      "error": 0,
+      "executed": 2186,
+      "failure": 0,
+      "passed": 2186,
+      "shards": 4,
+      "skipped": 0,
+      "source_files": 4634,
+      "source_same": true,
+      "tmp_PG_pidfiles": 0,
+      "whole_files": 55
+    },
+    "separate_offline_install": {
+      "collected": 2186,
+      "error": 0,
+      "executed": 2186,
+      "failure": 0,
+      "passed": 2186,
+      "shards": 4,
+      "skipped": 0,
+      "source_files": 4634,
+      "source_same": true,
+      "tmp_PG_pidfiles": 0,
+      "whole_files": 55
+    },
+    "installed_environment": "amd64-development-host",
+    "source_installed_counts_summed": false,
+    "same_source_SHA_files": 4634,
+    "new_tests": 60,
+    "full_project": {
+      "collected": 33387,
+      "executed": 0,
+      "passed": 0,
+      "previous33327_IDs_preserved": true
+    },
+    "static": {
+      "ruff_format_files": 6,
+      "scoped_mypy_files": 5,
+      "whole_project_mypy": false
+    },
+    "actual_GPU_authority_claimed_from_synthetic_targets_or_Pods": false,
+    "remaining_TMP_PostgreSQL_pidfiles": 0,
+    "standalone_Go_tests_this_increment": 0
+  },
+  "artifacts": {
+    "product_payload_files": 932,
+    "product_payload_sha256": "a1c031977f8af59107ee905e5c96f6f2b0d49a9d5c33858197bc13e9f1f05607",
+    "product_wheels": 7,
+    "dependency_wheels": 31,
+    "TEST_only_fixed_packaging_files": 29,
+    "product_source_bridge": false,
+    "native_paired_binaries": 6,
+    "capsules": 2,
+    "independently_verified_inputs_each": 45,
+    "public_artifacts": 9,
+    "delivery_directory": "/home/san/backup/gpu_platform/platform/.local/release-member-program-a1c031977f8a",
+    "ARM_capsule_ELF_checks_claimed_as_ARM_runtime_execution": false,
+    "actual_host_installation": false
+  },
+  "actual": {
+    "LWS_deployment_metadata_GETs": 1,
+    "declared_LWS_image": "registry.k8s.io/lws/lws:v0.10.0",
+    "metadata_tag_claimed_as_binary_provenance": false,
+    "Secret_values_or_credentials_exported": false,
+    "node_RBAC_source_epoch_existing_DB_or_service_mutations": 0,
+    "GPU_or_LWS_workload_attempts": 0,
+    "native_active_or_full_startup_or_settlement_accepted": false
+  },
+  "failures_retained": {
+    "initial_new54": {
+      "passed": 42,
+      "failed": 12
+    },
+    "fixture_Kubernetes_defaults_and_normalized_options_corrected": true,
+    "preliminary_corrected54_passed": 54,
+    "development_sandbox_related271": {
+      "passed": 263,
+      "failed_existing_SELF_kernel_tests": 8
+    },
+    "normal_uid1000_root_owned_Python_used_without_chmod": true,
+    "first_kernel_cohorts_interrupted": 8,
+    "not_observation_timeout": true,
+    "observed_common_failures_per_environment": 6,
+    "direct_KeyError_source_cause_confirmed": true,
+    "TLS_layer_scope_corrected_existing_tests_unchanged": true,
+    "original_pytest_PIDs_exited": true,
+    "exact_own_TMP_PG_stopped": 6,
+    "logs_and_data_preserved": true,
+    "corrected66_precheck_passed": 66,
+    "partial_and_preliminary_counts_added_to_final": false,
+    "superseded560a_and4ca_artifacts_not_final_or_host_installed": true
+  },
+  "boundaries": {
+    "recipe_not_Secret_UID_resourceVersion_or_certificate_bytes_proof": true,
+    "synthetic_graph_transport_and_targets_not_actual_native_authority": true,
+    "independent_native_base_driver_mount_policy_and_complete_actual_template_still_required": true,
+    "current_permissions_CAS_idempotency_immutable_history_atomic_accounting_retained": true,
+    "startup30seconds_runtime60seconds_retained": true
+  },
+  "audit": {
+    "private_directory": ".local/regression-evidence/operating-member-program-final-20261031",
+    "references": 232,
+    "sha256": "fe8cead008c352428bfc80dda129c7df1b8b41954c22dc7449449a2d3b9d1ba0",
+    "prior178_all_reference_SHA_preserved": true
+  },
+  "preservation": {
+    "SQL001_through066": true,
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+    "original11_and_frozen45_SHA": true,
+    "preserved35DB_access": false,
+    "existing_usage_release_ledger_Credit_path_unchanged": true
+  },
+  "next_ticket": "P1-O3/R2: complete independent native base/driver mount policy and actual operating-v4 inputs; necessary final supply with current scope/source/pin/space, same original installer/Go child/live FDs actual startup/GPU/LWS/TLS/raw/headACK/replay/restart/atomic settlement/multinode, then P2/P3/RC",
+  "physical_backing_verified": false,
+  "first_release_complete": false
+}

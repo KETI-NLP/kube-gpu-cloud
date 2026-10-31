@@ -1,6 +1,15 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 독립 이미지 선택 보정·기존 TLS 실행 계약 연결이 다음
+## v0.829 후속 현재 — 기존 멤버 연결에 TLS 통합·불필요한 다른 계층 조건 제거
+
+[계약·실패·다음](operating-member-program-fields.md) · [검증](../evidence/operating-member-program-fields-2026-10-31.json).
+새 endpoint/RBAC/상태 권위/회계기 없이 기존 중앙 member 준비와 actual Pod graph를 재사용했다. 미래 값을 만들거나 전체 env whitelist를 풀지 않았다.
+TLS 검사에 다른 저장소의 부분 source 조건을 섞던 오류를 기존6시험으로 확인해 바로잡았다. 실제 전체 mount source 검증은 원래 GPUSpec가 유지·시간 한도/기존 단언 완화0이다.
+관련55전체파일과 별도 새932/a1c offline 설치가 각각2,186수집/실행/통과·합산0·같은4,634 SHA·신규60·전체33,387은 수집만/전수0이다. audit232·직전178/SQL66/lock/원본11/동결45·보존35DB 유지다.
+새 공급물은 로컬 검증만 완료·host 설치/실제 workload/GPU/정산0이다. 완료한 기존 공급/캐시/FIRST 준비를 진단용으로 반복하지 않는다.
+다음 P1-O3/R2는 독립 native base/driver mount 정책을 포함한 완전 actual template → 필요한 최종 공급/현재 권한·source·pin·공간 → 같은 원래 installer/Go child/live FD의 실제 startup/GPU/LWS/TLS·원문/headACK/current/유실·재전송·재시작/기존 원자정산·다중노드 → 동일P2/P3/RC·최종 전수다. 첫 배포판 미완료·physical_backing_verified=false다.
+
+## v0.829 후속 이력 — 독립 이미지 선택 보정·기존 TLS 실행 계약 연결이 다음
 
 [구현·실패·다음](operating-first-image-selection.md) · [검증](../evidence/operating-first-image-selection-2026-10-31.json).
 금지 CRI image 필드 조회를 명시적 원래 image selection으로 대체·같은 원래 child/full OCI/current/중앙 회계 유지다. 제품931/6bf 재빌드/재설치·완료 준비 반복0이다.

@@ -1,6 +1,15 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 독립 image 선택 수정 수용, 실제 TLS/member 연결 계약 미완료
+## v0.829 후속 현재 — TLS/member 로컬 연결 완료, 독립 native mount·actual template가 다음
+
+[현재 구현·시험·실패](../../design/operating-member-program-fields.md) · [검증](../../evidence/operating-member-program-fields-2026-10-31.json).
+서버 compiler와 agent의 TLS 불일치를 기존 실제-member 경로에서 보정했다. 중앙 template/actual Pod graph·정확한 LWS literal·leader 전용 고정 TLS/같은 Pod RO mount·현재 재검사와 Secret 미출력 시험을 완료했다.
+단, Secret UID/resourceVersion/cert bytes·native lifetime·물리 반환·실제 GPU/LWS/정산은 이번 local recipe의 증거가 아니다. 기본/driver mount를 빈 목록이나 incoming CRI에서 채택하지 않는다.
+관련55전체파일과 별도 새932/a1c offline 설치가 각각2,186수집/실행/통과·합산0·같은4,634 SHA·신규60·전체33,387은 수집만/전수0이다. audit232·직전178/SQL66/lock/원본11/동결45·보존35DB 유지다.
+새 공급물은 로컬 검증만 완료·host 설치/실제 workload/GPU/정산0이다. 완료한 기존 공급/캐시/FIRST 준비를 진단용으로 반복하지 않는다.
+다음 P1-O3/R2는 독립 native base/driver mount 정책을 포함한 완전 actual template → 필요한 최종 공급/현재 권한·source·pin·공간 → 같은 원래 installer/Go child/live FD의 실제 startup/GPU/LWS/TLS·원문/headACK/current/유실·재전송·재시작/기존 원자정산·다중노드 → 동일P2/P3/RC·최종 전수다. 첫 배포판 미완료·physical_backing_verified=false다.
+
+## v0.829 후속 이력 — 독립 image 선택 수정 수용, 실제 TLS/member 연결 계약 미완료
 
 [현재 구현·실제 입력·실패](../../design/operating-first-image-selection.md) · [검증](../../evidence/operating-first-image-selection-2026-10-31.json).
 금지 CRI image 필드 조회 오류를 명시적 application_image로 수정·원래 child/full OCI·현재 중앙 ref/권한 재검증 유지다. 같은931/6bf와 준비 파일/캐시는 재생성하지 않았다.

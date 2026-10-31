@@ -31,7 +31,8 @@ def recipe(value, raw, termination):
     shape(
         value,
         "pods_directory"
-        + (" container_metadata" if type(value) is dict and "container_metadata" in value else ""),
+        + (" container_metadata" if type(value) is dict and "container_metadata" in value else "")
+        + (" program_fields" if type(value) is dict and "program_fields" in value else ""),
     )
     check(value["pods_directory"] == "/var/lib/kubelet/pods")
     if "container_metadata" in value:
@@ -47,6 +48,17 @@ def recipe(value, raw, termination):
     # The compiler provides writable scratch and kubelet's writable hosts file.
     # Other flags remain byte-exact policy, not reset from the current Pod.
     check(all(not mounts[path].readonly for path in PATHS))
+    if "program_fields" in value:
+        from gpu_platform_agent.runtime_member_program_fields import recipe as program_recipe
+        from gpu_platform_agent.runtime_program import TLS_ROOT
+
+        program = program_recipe(value["program_fields"])
+        selected = [m for p, m in mounts.items() if p == TLS_ROOT or p.startswith(TLS_ROOT + "/")]
+        if program["tls_server_name"] is None:
+            check(not selected)
+        else:
+            check(len(selected) == 1 and selected[0].container_path == TLS_ROOT)
+            check(selected[0].readonly and not selected[0].host_path)
     return request
 
 
@@ -86,4 +98,16 @@ def compile_opaque(value, raw, termination, *, target, prepared, pod, pod_name):
             mount.host_path = (
                 value["pods_directory"] + "/" + target.pod_uid + PATHS[mount.container_path]
             )
+    if "program_fields" in value:
+        from gpu_platform_agent.runtime_member_program_fields import materialize
+
+        fields = materialize(
+            value["program_fields"], target=target, prepared=prepared, pod=pod, pod_name=pod_name
+        )
+        for approved in fields["mounts"]:
+            selected = next(
+                m for m in request.config.mounts if m.container_path == approved["destination"]
+            )
+            check(selected.readonly and not selected.host_path)
+            selected.host_path = approved["source"]
     return create_opaque_policy(request.SerializeToString(deterministic=True))

@@ -1,4 +1,13 @@
-# v0.829 후속 현재 — 첫 실행 이미지 선택 오류 수정·실제 입력 확인, TLS 연결 보정이 다음
+# v0.829 후속 현재 — 실제 멤버 LWS/TLS 연결 로컬 수용·새932/a1c 공급물 검증
+
+[구현·실패·수용 경계·다음](operating-member-program-fields.md) · [검증](../evidence/operating-member-program-fields-2026-10-31.json).
+기존 member resolution/중앙 prepared template/실제 Pod graph 경로에 opt-in program_fields를 연결했다. LWS3값·leader TLS4값·같은 Pod RO TLS mount만 생성·중앙/Pod 재검사·CRI/native literal 비교·원래 GPUSpec/권한/회계 유지다.
+서버 compiler의 실제 leader/worker 출력을 사용하는 TEST 양성으로 검증했다. 실제 LWS/GPU/정산 수용은 아니다.
+관련55전체파일과 별도 새932/a1c offline 설치가 각각2,186수집/실행/통과·합산0·같은4,634 SHA·신규60·전체33,387은 수집만/전수0이다. audit232·직전178/SQL66/lock/원본11/동결45·보존35DB 유지다.
+새 공급물은 로컬 검증만 완료·host 설치/실제 workload/GPU/정산0이다. 완료한 기존 공급/캐시/FIRST 준비를 진단용으로 반복하지 않는다.
+다음 P1-O3/R2는 독립 native base/driver mount 정책을 포함한 완전 actual template → 필요한 최종 공급/현재 권한·source·pin·공간 → 같은 원래 installer/Go child/live FD의 실제 startup/GPU/LWS/TLS·원문/headACK/current/유실·재전송·재시작/기존 원자정산·다중노드 → 동일P2/P3/RC·최종 전수다. 첫 배포판 미완료·physical_backing_verified=false다.
+
+# v0.829 후속 이력 — 첫 실행 이미지 선택 오류 수정·실제 입력 확인, TLS 연결 보정이 다음
 
 [구현·실제/로컬 경계·실패·다음](operating-first-image-selection.md) · [검증](../evidence/operating-first-image-selection-2026-10-31.json).
 유효한 독립 CRI template가 금지하는 image 필드를 native frame이 읽던 오류를 제거했다. 명시적 application_image를 원래 node/archive/ref에 묶고 첫 쓰기 전에 검사·같은 원래 child/OCI/pidfd/중앙 재검증을 유지한다.

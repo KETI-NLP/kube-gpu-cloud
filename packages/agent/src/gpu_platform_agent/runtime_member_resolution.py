@@ -140,6 +140,10 @@ def _declaration(value, *, identity_pending):
             base64.b64decode(rpc["create_opaque_base64"]),
             rpc.get("termination_mount"),
         )
+        if "program_fields" in value["create_member_fields"]:
+            from gpu_platform_agent.runtime_member_program_fields import independent
+
+            independent(value)
     scope = asdict(mapping.scope)
     if not identity_pending:
         selector = value["member_selector"]
@@ -239,6 +243,13 @@ def bind_execution(value, remote, *, current):
         member_fields = dict(
             target=target, prepared=fresh, pod=pod, pod_name=result["rpc"]["pod_name"]
         )
+        program_fields = value.get("create_member_fields", {}).get("program_fields")
+        if program_fields is not None:
+            from gpu_platform_agent.runtime_member_program_fields import materialize
+
+            fields = materialize(program_fields, **member_fields)
+            result["gpu"]["runtime_environment"].update(fields["environment"])
+            result["gpu"]["mounts"].extend(fields["mounts"])
         if "sandbox_member_fields" in value:
             from gpu_platform_agent.runtime_member_sandbox_policy import compile_opaque
 
@@ -262,6 +273,12 @@ def bind_execution(value, remote, *, current):
             result["rpc"]["create_opaque_base64"] = base64.b64encode(raw).decode()
         current()
         result = inputs(result)
+        if program_fields is not None:
+            check(remote.prepare_member(target, current=current) == fresh)
+            check(
+                pod_view(pod) == pod_view(json.loads(graph.before_store(result["rpc"]["pod_name"])))
+            )
+            current()
     return result
 
 

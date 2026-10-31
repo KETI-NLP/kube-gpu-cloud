@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 첫 image 선택 보정 완료·TLS/member 실행 연결이 다음
+## v0.829 후속 현재 — 실제 멤버 TLS 연결 구현·55전체파일 양 환경 수용
+
+최신 [status](../../design/status.md), [남은 티켓](04-remaining-work.md), [구현·실패·경계](../../design/operating-member-program-fields.md), [검증](../../evidence/operating-member-program-fields-2026-10-31.json)을 우선한다.
+기존 member resolution에서 실제 LWS3env·leader만 TLS4env/같은 Pod RO mount를 연결·현재 중앙/Pod 재검사·원래 권한/FD/회계 유지다. Synthetic graph/Pod/target을 실제 native 권위로 승격하지 않는다.
+관련55전체파일과 별도 새932/a1c offline 설치가 각각2,186수집/실행/통과·합산0·같은4,634 SHA·신규60·전체33,387은 수집만/전수0이다. audit232·직전178/SQL66/lock/원본11/동결45·보존35DB 유지다.
+새 공급물은 로컬 검증만 완료·host 설치/실제 workload/GPU/정산0이다. 완료한 기존 공급/캐시/FIRST 준비를 진단용으로 반복하지 않는다.
+다음 P1-O3/R2는 독립 native base/driver mount 정책을 포함한 완전 actual template → 필요한 최종 공급/현재 권한·source·pin·공간 → 같은 원래 installer/Go child/live FD의 실제 startup/GPU/LWS/TLS·원문/headACK/current/유실·재전송·재시작/기존 원자정산·다중노드 → 동일P2/P3/RC·최종 전수다. 첫 배포판 미완료·physical_backing_verified=false다.
+
+## v0.829 후속 이력 — 첫 image 선택 보정 완료·TLS/member 실행 연결이 다음
 
 최신 [status](../../design/status.md), [남은 티켓](04-remaining-work.md), [구현·실패·실제 경계](../../design/operating-first-image-selection.md), [검증](../../evidence/operating-first-image-selection-2026-10-31.json)을 우선한다.
 금지 CRI image 조회를 명시적 application_image로 보정·같은 원래 child/검증 유지·제품931/6bf·설치/준비 반복0이다. 실제 두 노드 환경/각3participant/원래pin·설치 호환성은 읽기 검증이며 GPU/LWS/정산은 아니다.
