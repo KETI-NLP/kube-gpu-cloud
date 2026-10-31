@@ -1,6 +1,13 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — TLS 재작성/양쪽 준비 완료·실제 중앙 실행 연결이 다음
+## v0.829 후속 현재 — 중앙 준비·경로 보완 수용, 새 실제 사용자 실행이 다음
+
+[구현·실제 수용/잔여·시험·복구](../../design/operating-route-admission-current.md) · [검증](../../evidence/operating-route-admission-current-2026-10-31.json).
+실제 reserve/prepare·Group 정책 CAS3을 수용했으나 gateway 자기 LIST권한 누락으로 route503·start/LWS/GPU/NRI/비영 정산0이었다. 원래 수명 두 정상 close/exit0/S1 보존·자기4UID 정리·중앙 unissued Stopped/hold Released/finalized0을 확인했다. 이는 물리 반환이나 Unknown 환불이 아니다.
+get/list만 Role/Binding2로 보완·실제 의존 GET25/SSAR2허용6거절·정책 슬롯2복원/중복 자기 client1UID정리·원래 bootstrap client UID/spec 보존이다. 첫 reserve 전 exact inventory 구현·최종10전체파일 양 환경 각362수집/실행/통과·새25·전체33,711 수집만/전수0·audit351다.
+**다음 필수 P1-O3/R2:** 같은 project의 실제 새 Draft **a3c6ce13-a3e9-49f3-8658-818b6a7e3561/rev1 미예약**·placement **83711072-4625-47f2-8499-ab4a5233eba1/gen1**과 보정 route pin을 사용한다. 현재 정책 inventory3/1·읽기 권한/namespace coverage/source/pin/공간을 자격 전 검사 → 새 원래 양쪽 startup·기존 reserve/prepare/원래 client CAS/route/start/LWS/member·NRI raw/headACK/current/유실·재전송·재시작·native bind/activation/Run/GPU/TLS·독립 allocation/반환·기존 비영 정산·다중노드다. 이후 동일P2 공식 여정 → P3 배포/장애/복구/RC·최종 전수다. Stopped/닫힌 FD/옛 S1 채택·완료 설치/권한 반복·시간 완화/Unknown 강제 해제0·첫 배포판 미완료·physical_backing_verified=false다.
+
+## v0.829 후속 이력 — TLS 재작성/양쪽 준비 완료·실제 중앙 실행 연결이 다음
 
 [구현·실제 수용/잔여·시험·정리](../../design/operating-leader-tls-template.md) · [검증](../../evidence/operating-leader-tls-template-2026-10-31.json).
 독립 리더 TLS mount 재작성 소실을 수정·양 노드 원래 bootstrap/S1 metadata/미래 Go 이미지 준비/current/정상 close·exit0을 실제 수용했다. 이를 다음 수정으로 반복하지 않는다. LWS webhook namespace 선택을 기존 라벨1개 CAS로 보완·비활성 deny-only route 슬롯3개를 준비/보존했다. 사용자 GPU/LWS/예약/정산은 미수용이다.

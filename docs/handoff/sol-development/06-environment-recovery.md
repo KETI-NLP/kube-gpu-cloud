@@ -1,6 +1,15 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 양쪽 정상 close·S1 보존·route3/namespace 라벨 보존
+## v0.829 후속 현재 — 미전송 Group 이력·두 정상 종료·보정 route/읽기 권한 보존
+
+[실제 수명·중앙 복구·보존·다음](../../design/operating-route-admission-current.md) · [검증](../../evidence/operating-route-admission-current-2026-10-31.json).
+이전 배포 b82a1639/Group7aedd0cd는 실제 중앙 unissued 경로의 Stopped rev4·hold Released/finalized0·release_verified=false다. reserve/prepare/route503/TimedOut 이력은 보존·수동 stop1회 AlreadyStopped/409·재전송/SQL/Unknown 환불0이다. start/LWS/native GPU/NRI 생성은 없었다.
+원래 두 port close각1회/exec exit0·FD 종료/namespace 복원/자격 제거·두 S1 header/head/operations0 readonly 보존·자기 holder2/egress2 UID정리를 확인했다. no_S1_or_GPU_effects=false·normal_route_restoration_checked=false이며 반환/fence 증거가 아니다. 잘못 추가한 자기 client1UID만 정리·사용자 슬롯2만 CAS복원했다. **기존 gateway-client UID/spec·baseline·system 정책3·Failed Pod·quota used0·pilot·source/key/원문·과거 Unknown은 보존**했다.
+추가 get/list Role/Binding2·namespace 라벨·사용자 deny-only 슬롯2·원래 bootstrap client를 보존한다. 다음 pin/hash는 private operating-central-pair-20261031/next-independent-route-pins.json 및 next-route-policy-before-hashes.json이다. 원래 installer replay로 active route의 합법적 CAS를 옛 bootstrap spec으로 덮지 않는다. 과거 receipt는 이력이며 새 native owner가 아니다.
+후속 실제 Draft a3c6ce13/rev1 미예약·placement83711072/gen1은 같은 project/프로그램/60초이며 current-check 통과다. 이전 Stopped를 부활시키거나 Unknown을 새 project로 우회하지 않았다. private audit351·원래 operator transcript/기록된/tmp·S1 이력을 보존한다. 자격/Secret 내용·키·node Memory/private packet은 출력·개발 호스트로 반출·커밋하지 않았다.
+관련10파일 양 환경 각362통과·전체33,711 수집만/전수0·SQL66/lock/원본11/동결45/보존35DB 유지다. 다음은 새 원래 실제 member/GPU/LWS/NRI/독립 증거/비영 정산·다중노드 → 동일P2/P3/RC·최종 전수다. 완료 준비/권한 보완 반복 없이 진행한다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 양쪽 정상 close·S1 보존·route3/namespace 라벨 보존
 
 [실제 수명·정리·경계·다음](../../design/operating-leader-tls-template.md) · [검증](../../evidence/operating-leader-tls-template-2026-10-31.json).
 이번 실제 holder는 Spark332e8abf-91f9-4df4-8ae6-c59a33c5b053/W1f825a293-981f-4a02-bc87-ae4ea10b0132다. 양 노드 원래 bootstrap/이미지 준비/current 뒤 같은 원래 port close각1회·자격 제거/namespace 복원/FD 종료·exec exit0을 확인했다. no_runtime_attempt=true·no_S1_or_GPU_effects=false·normal_route_restoration_checked=false다. 두 S1 원래 header/head/operations0은 readonly 대조·보존했다. GPU 실행 후 복구/반환 증거는 아니다.

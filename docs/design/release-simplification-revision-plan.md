@@ -1,6 +1,13 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 독립 TLS 선언 보존·설치 준비는 자격 발급 전에 완료
+## v0.829 후속 현재 — 실제 누락 읽기만 보완·잘못된 정책 집합은 예약 전에 거절
+
+[실제 원인·구현·시험·복구·다음](operating-route-admission-current.md) · [검증](../evidence/operating-route-admission-current-2026-10-31.json).
+실제 중앙 reserve/prepare/정책 CAS 뒤 gateway 자체 LIST403으로 route가 거절됐다. 자기 namespace NetworkPolicy get/list만 별도 Role/Binding2로 보완·실제 GET25/허용2·거절6을 확인했다. 중복 client를 추가 허용하지 않고 원래 bootstrap client를 CAS 대상으로 사용한다. exact inventory를 첫 reserve 전에 검사하되 기존 서버/current/CAS/회계·시간 계약은 유지한다.
+미전송 Group은 기존 중앙 unissued 경로로 Stopped·hold Released/finalized0이며 물리 반환 증거가 아니다. 원래 두 close/exit0/S1보존·자기4UID 정리·슬롯2복원·중복자기1UID정리·기존 baseline/Role/회계 이력 보존이다. 같은 project의 후속 Draft a3c6ce13/placement83711072만 준비·미예약이며 Unknown 우회가 아니다.
+관련10전체파일 최신 양 환경 각362통과·새25·전체33,711 수집만/전수0·audit351다. 다음은 새 원래 실제 member/GPU/LWS/NRI/독립 증거/기존 비영 정산·다중노드 → 동일P2/P3/RC·최종 전수다. 완료 설치/권한 보완을 반복하거나 선택 기능을 추가하지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 독립 TLS 선언 보존·설치 준비는 자격 발급 전에 완료
 
 [구현·실제/로컬 경계·다음](operating-leader-tls-template.md) · [검증](../evidence/operating-leader-tls-template-2026-10-31.json).
 전체 mount를 지우던 재작성 결함을 고쳤다. 원래 완전 계약 전후 검사·생성 mount3개만 교체·독립 TLS와 승인 mount 정확 보존으로 새 허용/권위를 만들지 않는다. 실제 양쪽 원래 bootstrap/이미지 준비/current/정상 exit0을 확인했다. 사용자 GPU/LWS/예약/정산은 아직이다.

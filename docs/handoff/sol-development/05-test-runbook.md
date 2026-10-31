@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-31 현재 — 관련33파일 양 환경1,248·양쪽 실제 준비/정상 종료 수용
+## 2026-10-31 현재 — 관련10파일 최신 양 환경362·중앙 준비/권한 보완 실제 검증
+
+[시험·실제 수준·실패·복구·다음](../../design/operating-route-admission-current.md) · [검증](../../evidence/operating-route-admission-current-2026-10-31.json).
+최종 같은4,667 SHA의10전체파일은 소스/별도933 각362수집/실행/통과·JUnit 일치·실패/오류/skip/잔여TMP PG0·합산0이다. 4파일189+원래 driver/복구3파일81+gateway/catalog/RBAC3파일92다. 새25·전체33,711은 수집만/전수0·기존33,686 ID 유지다. Ruff/format4·scoped mypy2·diff 통과·Go0이다.
+예비85통과·이후4파일 양 환경189실행/188통과/1 TEST 기대값 실패와 혼합 SHA 실행은 별도 보존/미가산이다. 더 이른 hash 거절을 반영·타입 명시 후 최신 전체10파일을 다시 실행했다. 원래 검사를 풀거나 실패 사례를 제외하지 않았다.
+실제는 paired bootstrap→중앙 reserve/prepare→정책 CAS3→route503·미전송 중앙 unissued Stopped/hold Released/finalized0→두 원래 close/exit0/S1 보존·자기4UID 정리다. 이후 get/list Role/Binding2·자기자격 GET25/SSAR2허용6거절·슬롯2복원/중복client1UID정리·현재 정책3/1과 webhook 수용·같은 project 새 Draft/placement 준비/미예약을 확인했다. start/LWS/native GPU/NRI/비영 정산 수용은 아니다.
+다음은 새 Draft a3c6ce13/placement83711072·현재 입력으로 새 원래 실제 route/start/LWS/member/NRI/raw/headACK/유실·재전송·재시작/native GPU/TLS·독립 증거/비영 정산·다중노드 → 동일P2/P3/RC·최종 고정 전수다.
+
+## 2026-10-31 이력 — 관련33파일 양 환경1,248·양쪽 실제 준비/정상 종료 수용
 
 [시험·실제 증거 수준·정리·다음](../../design/operating-leader-tls-template.md) · [검증](../../evidence/operating-leader-tls-template-2026-10-31.json).
 같은4,665 SHA의33전체파일 소스/별도933 각1,248수집/실행/통과·JUnit 일치·실패/오류/skip/잔여TMP PG0·합산0이다. 새24는 리더/worker×SELinux4·옛 재작성 실패1·변조/facts 거절16·flags 분리1·반복/동시1·실제 호출1이다. 예비 두212실행/208통과/4 TEST실패와 수정 뒤212통과는 분리·미가산이다. 전체33,686은 수집만/전수0·기존33,662 ID 유지다. Ruff/format2·scoped mypy1·diff 통과·Go 시험0이다.

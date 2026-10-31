@@ -1,4 +1,13 @@
-# v0.829 후속 현재 — 리더 TLS 수정·양 노드 실제 준비/정상 종료 수용
+# v0.829 후속 현재 — 실제 중앙 준비·경로 권한/정책 구성 보완·후속 Draft 준비
+
+[실제 결과·구현·시험·복구·다음](operating-route-admission-current.md) · [검증](../evidence/operating-route-admission-current-2026-10-31.json).
+두 원래 준비 수명에서 실제 reserve/prepare·Group 정책 CAS3개까지 진행했다. route 등록은 gateway 자체 계정의 자기 NetworkPolicy LIST403으로503·start/LWS/native activation/GPU/NRI/비영 정산0이다. 기존 중앙 unissued 검사로 미전송 Group은 Stopped rev4·hold Released/finalized0이며 release_verified=false다. 수동 stop1회는 AlreadyStopped/409·재전송/SQL/Unknown 해제0이다.
+새 설치 Role와 기존 설치용 별도 Role/Binding2에 자기 namespace get/list만 보완·실제 의존 GET25=200/SSAR2허용·6거절을 확인했다. 자기 사용자 슬롯2 CAS복원·중복 자기 client1 UID정리·기존 bootstrap client UID/spec 보존·정책 inventory3/1 검증이다. 첫 reserve 전 exact inventory 검사를 구현했고 서버/원래 current/CAS는 유지한다.
+원래 두 close/exit0·S1 이력 보존·자기 holder/egress4UID 정리·원래 정책3/quota used0/pilot 유지다. 같은 project/프로그램/60초의 새 실제 Draft **a3c6ce13/rev1 미예약**, placement **83711072/gen1/current-check 통과**를 준비하고 이전 Stopped 이력을 보존했다.
+최종10전체파일 소스/별도933 각 **362수집/실행/통과**·같은4,667 SHA·새25·합산0·전체 **33,711은 수집만/전수0**·audit351/직전285 SHA다. SQL66/lock/원본11/동결45/보존35DB·933 payload 유지·새 build/import/제품 설치0이다.
+다음 P1-O3/R2: 새 Draft/placement·보정 client UID/현재 읽기 권한·정확한 정책 집합·source/pin/공간을 자격 전 확인 → 새 원래 양쪽 startup·기존 중앙 route/start/LWS/member·NRI/raw/headACK/current/유실·재전송·재시작/native GPU/TLS·독립 증거/비영 정산·다중노드 → 동일P2/P3/RC·최종 전수다. 완료 준비 반복·닫힌 FD/옛 S1/Stopped 재채택·시간 완화0·첫 배포판 미완료·physical_backing_verified=false다.
+
+# v0.829 후속 이력 — 리더 TLS 수정·양 노드 실제 준비/정상 종료 수용
 
 [구현·실제 결과·시험·보존·다음](operating-leader-tls-template.md) · [검증](../evidence/operating-leader-tls-template-2026-10-31.json).
 원래 완전 template를 검증한 뒤 kubelet 생성 mount3개만 교체하고 독립 TLS/기존 mount를 정확히 보존하도록 수정했다. 양 노드 모두 원래 bootstrap/S1 metadata/미래 Go child 이미지 준비/current·정상 close/exec exit0을 실제 확인했다. GPU 사용자 실행·LWS·중앙 예약/정산은0이다.

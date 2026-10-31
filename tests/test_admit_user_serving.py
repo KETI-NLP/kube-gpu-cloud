@@ -30,6 +30,7 @@ from scripts.admit_user_serving import (
     LATE,
     admit,
     bind_route,
+    check_policy_slots,
     main,
     pins,
     prepare_network,
@@ -498,6 +499,135 @@ def test_catalog_own_dependency_unavailable_stops_before_reservation(h, journey,
     assert journey.calls == calls and protected(h) == before
 
 
+@pytest.mark.parametrize("fault", ("extra", "uid", "spec"))
+def test_policy_slot_drift_is_rejected_before_reserve_and_is_not_restarted(h, journey, fault):
+    from test_user_serving_unknown_recovery_audit import protected
+
+    before = protected(h)
+    path = "/apis/networking.k8s.io/v1/namespaces/gp-serving-fixture/networkpolicies"
+    original = journey.network_request
+
+    def changed(request):
+        response = original(request)
+        if request.method == "GET" and request.url.path == path:
+            value = response.json()
+            if fault == "extra":
+                extra = copy.deepcopy(value["items"][0])
+                extra["metadata"].update(name="unreviewed-extra", uid=str(uuid4()))
+                value["items"].append(extra)
+            elif fault == "uid":
+                value["items"][0]["metadata"]["uid"] = str(uuid4())
+            else:
+                value["items"][0]["spec"] = {"podSelector": {}, "policyTypes": ["Ingress"]}
+            return httpx.Response(200, json=value)
+        return response
+
+    journey.network.close()
+    journey.network = Client(
+        "https://kubernetes.fixture.invalid",
+        "test-network-operator",
+        transport=httpx.MockTransport(changed),
+        strict_response_limit=1_048_576,
+    )
+    with pytest.raises(ValueError, match="UserServingAdmissionRejected"):
+        journey.run()
+    assert protected(h) == before and not posts(journey)
+    assert all(method == "GET" for method, _ in journey.network_calls)
+    stopped = json.loads((journey.output / "stopped.json").read_bytes())
+    assert stopped["stage"] == "policy-slot-preflight"
+    assert not stopped["automatic_retry"] and not stopped["automatic_release"]
+    calls = list(journey.calls)
+    with pytest.raises(FileExistsError):
+        journey.run()
+    assert journey.calls == calls and protected(h) == before
+
+
+@pytest.mark.parametrize(
+    "fault",
+    (
+        None,
+        "gateway-extra",
+        "user-extra",
+        "missing",
+        "uid",
+        "spec",
+        "page",
+        "namespace",
+        "deleting",
+        "duplicate",
+    ),
+)
+def test_gateway_slot_inventory_is_exact_without_future_group_or_policy_writes(fault):
+    from test_serving_control_network import control_case
+
+    group, api, route = control_case()
+    runtime = group["binding"]["user_runtime"]
+    gateway = group["binding"]["user_gateway"]
+    user_path = (
+        "/apis/networking.k8s.io/v1/namespaces/" + runtime["namespace"]["name"] + "/networkpolicies"
+    )
+    gateway_path = (
+        "/apis/networking.k8s.io/v1/namespaces/" + gateway["namespace"]["name"] + "/networkpolicies"
+    )
+    values = {k: v for k, v in route.items() if k not in LATE}
+    hashes = {}
+    for role, path in (
+        ("network_policy", user_path),
+        ("gateway_policy", user_path),
+        ("client_policy", gateway_path),
+    ):
+        obj = next(
+            o for o in api.objects[path]["items"] if o["metadata"]["name"] == route[role]["name"]
+        )
+        hashes[role] = hashlib.sha256(canonical(obj["spec"])).hexdigest()
+    if fault in {"gateway-extra", "user-extra"}:
+        path = gateway_path if fault == "gateway-extra" else user_path
+        extra = copy.deepcopy(api.objects[path]["items"][0])
+        extra["metadata"].update(name="old-bootstrap-policy", uid=str(uuid4()))
+        api.objects[path]["items"].append(extra)
+    elif fault == "missing":
+        api.objects[user_path]["items"].pop()
+    elif fault == "uid":
+        api.objects[gateway_path]["items"][0]["metadata"]["uid"] = str(uuid4())
+    elif fault == "spec":
+        hashes["client_policy"] = "0" * 64
+    elif fault == "page":
+        api.objects[gateway_path]["metadata"] = {"continue": "next-page"}
+    elif fault == "namespace":
+        api.objects["/api/v1/namespaces/" + gateway["namespace"]["name"]]["metadata"]["uid"] = str(
+            uuid4()
+        )
+    elif fault == "deleting":
+        api.objects[gateway_path]["items"][0]["metadata"]["deletionTimestamp"] = (
+            "2026-01-01T00:00:00Z"
+        )
+    elif fault == "duplicate":
+        api.objects[user_path]["items"][1] = copy.deepcopy(api.objects[user_path]["items"][0])
+    before = copy.deepcopy(api.objects)
+
+    class ReadOnly:
+        def request(self, method, path):
+            assert method == "GET"
+            status, value = api.request(method, path)
+            assert status == 200
+            return value
+
+    observed = {}
+
+    def call():
+        return check_policy_slots(
+            ReadOnly(), runtime, gateway, values, hashes, observed.__setitem__
+        )
+
+    if fault is None:
+        call()
+        assert len(observed) == 2
+    else:
+        with pytest.raises(ValueError, match="UserServingAdmissionRejected"):
+            call()
+    assert api.objects == before and all(m == "GET" for m, *_ in api.calls)
+
+
 @pytest.mark.parametrize(
     "fault",
     [
@@ -806,11 +936,12 @@ def test_network_policy_scope_cas_and_uncertainty(h, journey, fault):
     changes = {"policy_hashes": {"network_policy": "f" * 64}} if fault == "hash" else {}
     with pytest.raises((ValueError, ApiError, httpx.ReadError)):
         journey.run(**changes)
-    assert len(posts(journey)) == (0 if fault == "namespace" else 2)
+    before_reserve = fault in {"namespace", "hash"}
+    assert len(posts(journey)) == (0 if before_reserve else 2)
     patches = [p for m, p in journey.network_calls if m == "PATCH"]
     assert len(patches) == (1 if fault in {"race", "lost"} else 0)
     assert bool(query(h, "SELECT * FROM control.credit_holds WHERE state='Held'")) is (
-        fault != "namespace"
+        not before_reserve
     )
     assert not query(h, "SELECT * FROM control.user_serving_starts")
     assert not query(h, "SELECT * FROM control.usage_intervals")

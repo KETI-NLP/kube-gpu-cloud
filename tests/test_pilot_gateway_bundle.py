@@ -383,6 +383,131 @@ def test_gateway_namespace_GET_is_exact_and_uses_original_create_replay(prepared
         installer.close()
 
 
+def test_fresh_gateway_grants_only_own_policy_GET_LIST_before_consumers(prepared):
+    role = next(
+        o
+        for o in prepared.objects
+        if o["kind"] == "Role" and o["metadata"]["name"] == gateway.names(prepared.plan)["reads"]
+    )
+    expected = {
+        "apiGroups": ["networking.k8s.io"],
+        "resources": ["networkpolicies"],
+        "verbs": ["get", "list"],
+    }
+    assert [r for r in role["rules"] if r["apiGroups"] == ["networking.k8s.io"]] == [expected]
+    assert role["metadata"]["namespace"] == prepared.plan["namespace"]
+    assert prepared.objects.index(role) < next(
+        i for i, o in enumerate(prepared.objects) if o["kind"] == "Deployment"
+    )
+
+
+def test_additive_policy_reads_reuse_original_UID_journal_and_preserve_old_roles(prepared):
+    installer, remote = install_fixture(prepared)
+    try:
+        before_plan = canonical(prepared.plan)
+        previous = copy.deepcopy(remote.objects)
+        objects = gateway.network_policy_reads(prepared.plan)
+        assert [o["kind"] for o in objects] == ["Role", "RoleBinding"]
+        role, binding = objects
+        assert role["rules"] == [gateway.network_policy_read_rule()]
+        assert {o["metadata"]["namespace"] for o in objects} == {prepared.plan["namespace"]}
+        assert binding["subjects"] == [
+            {
+                "kind": "ServiceAccount",
+                "name": "gpu-platform-route",
+                "namespace": prepared.plan["namespace"],
+            }
+        ]
+        assert binding["roleRef"] == {
+            "apiGroup": "rbac.authorization.k8s.io",
+            "kind": "Role",
+            "name": role["metadata"]["name"],
+        }
+        posts = remote.posts
+        for body in objects:
+            installer.create(body, remote)
+        original_uids = [remote.objects[tuple(object_key(o))]["metadata"]["uid"] for o in objects]
+        for body in objects:
+            installer.create(body, remote)
+        assert remote.posts == posts + 2
+        assert [
+            remote.objects[tuple(object_key(o))]["metadata"]["uid"] for o in objects
+        ] == original_uids
+        assert all(remote.objects[k] == v for k, v in previous.items())
+        assert canonical(prepared.plan) == before_plan
+    finally:
+        installer.close()
+
+
+@pytest.mark.parametrize("fault", ("uid", "rules"))
+def test_policy_read_upgrade_replay_rejects_drift_without_recreate(prepared, fault):
+    installer, remote = install_fixture(prepared)
+    try:
+        role = gateway.network_policy_reads(prepared.plan)[0]
+        installer.create(role, remote)
+        live = remote.objects[tuple(object_key(role))]
+        if fault == "uid":
+            live["metadata"]["uid"] = str(uuid4())
+        else:
+            live["rules"][0]["verbs"].append("patch")
+        posts = remote.posts
+        with pytest.raises(ValueError):
+            installer.create(role, remote)
+        assert remote.posts == posts
+    finally:
+        installer.close()
+
+
+@pytest.mark.parametrize(
+    "verb", ("create", "update", "patch", "delete", "deletecollection", "watch")
+)
+def test_policy_read_rule_never_grants_mutating_or_watch_verbs(verb):
+    rule = gateway.network_policy_read_rule()
+    assert rule["apiGroups"] == ["networking.k8s.io"]
+    assert rule["resources"] == ["networkpolicies"]
+    assert rule["verbs"] == ["get", "list"] and verb not in rule["verbs"]
+    assert "*" not in canonical(rule).decode()
+
+
+@pytest.mark.parametrize("extra_policy", (False, True))
+def test_existing_runtime_requires_gateway_LIST_but_still_rejects_extra_policies(
+    prepared, extra_policy
+):
+    from gpu_platform.adapters.user_lws_runtime import UserLwsRuntime
+    from gpu_platform.domain.models import Problem
+    from test_serving_control_network import control_case
+    from test_workload_compiler import NOW
+
+    group, api, route = control_case()
+    namespace = group["binding"]["user_gateway"]["namespace"]["name"]
+    path = "/apis/networking.k8s.io/v1/namespaces/" + namespace + "/networkpolicies"
+    original = api.request
+    rules = []  # Reproduce the old missing own-namespace rule, not actual RBAC.
+
+    def request(method, target, body=None):
+        if target == path and not any(r == gateway.network_policy_read_rule() for r in rules):
+            return 403, {}
+        return original(method, target, body)
+
+    api.request = request
+    runtime = UserLwsRuntime(api, route, clock=lambda: NOW)
+    with pytest.raises(Problem) as error:
+        runtime.check(group)
+    assert error.value.code == "ServingScopeUnavailable"
+    rules.extend(gateway.network_policy_reads(prepared.plan)[0]["rules"])
+    if extra_policy:
+        extra = copy.deepcopy(api.objects[path]["items"][0])
+        extra["metadata"]["name"] = "old-bootstrap-policy"
+        extra["metadata"]["uid"] = str(uuid4())
+        api.objects[path]["items"].append(extra)
+        with pytest.raises(Problem) as error:
+            runtime.check(group)
+        assert error.value.code == "UserServingNetworkChanged"
+    else:
+        assert runtime.check(group)["live_verified"]
+    assert not any(m == "POST" for m, *_ in api.calls)
+
+
 @pytest.mark.parametrize("fault", ("uid", "namespace", "role", "sha", "escape"))
 def test_bad_manifest_or_projection_cannot_copy_credentials(prepared, fault):
     role = "api"

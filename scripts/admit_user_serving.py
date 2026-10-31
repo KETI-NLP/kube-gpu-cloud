@@ -47,7 +47,7 @@ from scripts.release_pilot_kubernetes_bundle import (  # noqa: E402
 )
 
 LATE = {"group_id", "attempt_id", "runtime_sha256", "manifest_sha256", "issued_at", "expires_at"}
-MODELS = {
+MODELS: dict[str, type[Contract]] = {
     "user-serving-isolated-route-v1": UserServingRoute,
     "user-serving-gateway-route-v1": UserServingGatewayRoute,
     "user-serving-control-route-v1": UserServingControlRoute,
@@ -188,6 +188,60 @@ def check_webhook_namespace(api, runtime, route_pins, save):
                     for w in row["webhooks"]
                 )
             )
+
+
+def check_policy_slots(api, runtime, gateway, route_pins, policy_hashes, save):
+    """GET-only exact existing inventory BEFORE reserve, not an admission grant.
+
+    A gateway's bootstrap client policy must be the original CAS target, not an
+    additional allow policy beside a new slot. The server still rechecks the
+    complete actual-group policies; races cannot turn this preview into a lease.
+    """
+    namespace = runtime["namespace"]
+    roles = {"network_policy": namespace}
+    if route_pins["contract"] != "user-serving-isolated-route-v1":
+        check(type(gateway) is dict)
+        check(gateway["namespace"]["name"] != namespace["name"])
+        roles.update(gateway_policy=namespace, client_policy=gateway["namespace"])
+    check(set(policy_hashes) == set(roles))
+    expected: dict[str, dict[str, tuple[str, str | None]]] = {}
+    for role, ref in roles.items():
+        pin = route_pins[role]
+        check(all(type(pin[k]) is str and pin[k] for k in ("name", "uid")))
+        values = expected.setdefault(ref["name"], {})
+        check(pin["name"] not in values)
+        values[pin["name"]] = (pin["uid"], policy_hashes[role])
+    baseline = runtime.get("scope_baseline_policy")
+    if baseline is not None:
+        values = expected[namespace["name"]]
+        check(baseline["name"] not in values)
+        values[baseline["name"]] = (baseline["uid"], None)
+    for ref in {r["name"]: r for r in roles.values()}.values():
+        ns = api.request("GET", "/api/v1/namespaces/" + ref["name"])
+        check(ns["metadata"]["uid"] == ref["uid"] and not ns["metadata"].get("deletionTimestamp"))
+        check(ns["status"]["phase"] == "Active")
+        path = "/apis/networking.k8s.io/v1/namespaces/" + ref["name"] + "/networkpolicies"
+        row = api.request("GET", path)
+        check(
+            row.get("apiVersion") == "networking.k8s.io/v1"
+            and row.get("kind") == "NetworkPolicyList"
+        )
+        check(not row.get("metadata", {}).get("continue"))
+        check(row.get("metadata", {}).get("remainingItemCount", 0) == 0)
+        check(type(row.get("items")) is list)
+        wanted = expected[ref["name"]]
+        check(len(row["items"]) == len(wanted))
+        names = set()
+        for obj in row["items"]:
+            meta = obj["metadata"]
+            check(meta["name"] in wanted and meta["name"] not in names)
+            names.add(meta["name"])
+            uid, spec_hash = wanted[meta["name"]]
+            check(meta["uid"] == uid and not meta.get("deletionTimestamp"))
+            check(meta.get("namespace", ref["name"]) == ref["name"])
+            if spec_hash is not None:
+                check(hashlib.sha256(canonical(obj["spec"])).hexdigest() == spec_hash)
+        save("policy-slots-" + ref["name"], row)
 
 
 def prepare_network(api, group, route_pins, policy_hashes, save, clock, *, before_effect=None):
@@ -381,6 +435,15 @@ def admit(
         check_placement(operator, deployment_id, profile_id, revision, placement, save)
         stage = "webhook-preflight"
         check_webhook_namespace(network, placement["profile"]["runtime"], route_pins, save)
+        stage = "policy-slot-preflight"
+        check_policy_slots(
+            network,
+            placement["profile"]["runtime"],
+            placement["profile"].get("gateway"),
+            route_pins,
+            policy_hashes,
+            save,
+        )
         save(
             "preflight",
             {

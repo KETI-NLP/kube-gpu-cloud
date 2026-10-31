@@ -327,6 +327,52 @@ def tls_secret(plan, resource_name, namespace, material):
     )
 
 
+def network_policy_read_rule():
+    """Required by the existing exact gateway policy-set verifier, not writes."""
+    return {
+        "apiGroups": ["networking.k8s.io"],
+        "resources": ["networkpolicies"],
+        "verbs": ["get", "list"],
+    }
+
+
+def network_policy_reads(plan):
+    """Additive current-pilot upgrade; preserve original Role/install history.
+
+    Same gateway namespace and route service account only. Existing create-only
+    Installer supplies actual UID/replay/cleanup custody; these bodies are not
+    permissions, an execution receipt, or authority to adopt another install.
+    """
+    validate(plan)
+    resource_name = "gateway-policy-reads-" + UUID(plan["gateway_id"]).hex[:12]
+    namespace = plan["namespace"]
+    return [
+        object_(
+            plan,
+            "rbac.authorization.k8s.io/v1",
+            "Role",
+            resource_name,
+            namespace,
+            rules=[network_policy_read_rule()],
+        ),
+        object_(
+            plan,
+            "rbac.authorization.k8s.io/v1",
+            "RoleBinding",
+            resource_name,
+            namespace,
+            subjects=[
+                {"kind": "ServiceAccount", "name": "gpu-platform-route", "namespace": namespace}
+            ],
+            roleRef={
+                "apiGroup": "rbac.authorization.k8s.io",
+                "kind": "Role",
+                "name": resource_name,
+            },
+        ),
+    ]
+
+
 def initial(plan, role_inputs, api_tls, engine_tls, startup_source):
     validate(plan)
     ns, chosen = plan["namespace"], names(plan)
@@ -462,6 +508,7 @@ def initial(plan, role_inputs, api_tls, engine_tls, startup_source):
             chosen["reads"],
             [
                 {"apiGroups": [""], "resources": ["pods"], "verbs": ["get", "list"]},
+                network_policy_read_rule(),
                 {
                     "apiGroups": [""],
                     "resources": ["serviceaccounts"],
