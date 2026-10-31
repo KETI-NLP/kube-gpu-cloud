@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 격리 디코더·실패 정리 시험 수용
+## v0.829 후속 현재 — 전체 로컬 회귀 수용·실제 P1/P2/P3 잔여
+
+[전체 결과·보존·다음](../../design/operating-full-regression-acceptance.md) · [검증](../../evidence/operating-full-regression-acceptance-2026-10-31.json).
+6ead2f77의 전체33,847개 수집/실제 실행/세 단계 통과·실패/오류/skip/중복·누락0·8개 정상 종료/임시 PG0·4,695 SHA 동일·audit58을 수용했다. 과거 통과와 관련318을 더하지 않았고 이전 실패/Go10초 원인 미확정은 보존한다. 제품/도구/TEST/실제 GPU·회계 변경0·933/3ab/SQL66/lock/원본11/동결45/보존35DB 유지다.
+다음 P1-O3/R2는 앞선 scoped 범위 확인·현재 UID/replay·같은 Draft/scope/gateway/예약 전 소비자 handoff → 실제 NRI/raw/headACK/current/유실·재전송·재시작/GPU/LWS/독립 심사·기존 비영 정산/다중노드 → 동일P2 공식 여정 → P3 배포/장애/복구/RC다. 전수 통과만으로 실제 수용·첫 배포판 완료를 선언하지 않는다.
+
+## v0.829 후속 이력 — 격리 디코더·실패 정리 시험 수용
 
 [구현·검증·미완료·다음](../../design/operating-cold-decoder-isolation.md) · [검증](../../evidence/operating-cold-decoder-isolation-2026-10-31.json).
 TEST 자식은 제품/표준 라이브러리만 사용하고 원래 원문/권위 false 검사를 유지한다. Go 관찰 실패도 원래 제어를 정리하며 부분 Finish 거절은 최초 예외에 보존한다. 제품/기한/회계 변경0·관련9파일318통과/새8·전체33,847수집 확인/완주 미수용이다. 직전 전수10,256통과/실패2·16개 terminal/PG0·첫 관련316/실패2는 보존/미가산·Go10초 원인 미확정이다.

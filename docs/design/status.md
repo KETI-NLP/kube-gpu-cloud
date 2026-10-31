@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — 격리 디코더·로컬 제어 시험의 실패 정리
+# v0.829 후속 현재 — 전체 로컬 회귀 33,847개 수용·실제 P1 잔여
+
+[검증 수준·보존·미완료·다음](operating-full-regression-acceptance.md) · [검증](../evidence/operating-full-regression-acceptance-2026-10-31.json).
+고정 commit **6ead2f77**의 전체 **33,847개 수집/실제 실행/세 단계 통과**를 수용했다. 실패/오류/skip/중복·누락0·원래8개 worker 정상 종료·임시 PG PID 파일0·4,695 SHA 전후 동일·독립 audit58참조다. 제외/기한 완화/과거 통과 이월0이며 관련318을 더하지 않았다. 과거 실패2도 이번 전체 실행에서 통과했지만 당시 Go10초 실패 원인은 미확정이다.
+제품933/3ab·SQL66/lock/원본11/동결45/보존35DB·기존 중앙 회계 유지·제품/도구/TEST 및 실제 cluster/DB/RBAC/host/GPU/Unknown 변경0이다. 전수 관찰 중 인증/metadata26회는 별도 읽기 전용 확인이며 실제 GPU·정산 수용이 아니다.
+다음 필수 **P1-O3/R2**는 앞선 scoped 범위 확인 → 원래 UID/current/정확 replay·같은 Draft/scope/gateway·예약 전 단일 소비자 handoff → 실제 NRI/raw/headACK/current/유실·재전송·재시작/GPU/LWS/독립 심사·기존 비영 정산/다중노드 → 동일P2 공식 여정 → P3 배포/장애/복구/RC다. 차단 우회·완료 준비 반복·선택 기능 확대0·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 격리 디코더·로컬 제어 시험의 실패 정리
 
 [변경·실패 구분·미완료·다음](operating-cold-decoder-isolation.md) · [검증](../evidence/operating-cold-decoder-isolation-2026-10-31.json).
 격리 자식의 TEST/pytest import를 제거하고 같은 원문 해석·요약·권위 false 검사를 유지했다. Go 시험 실패 시 원래 Finish를 finally에서 시도하고, 부분 상태의 거절은 최초 예외에 보존한다. 정상 경로·제품/운영 도구·기한·회계 변경0이다.

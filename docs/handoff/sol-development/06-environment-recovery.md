@@ -1,6 +1,13 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 원래 회귀 실패/정리 이력 보존
+## v0.829 후속 현재 — 전체 회귀 정상 종료·원래 실패 이력 보존
+
+[정확한 결과·보존·미완료·다음](../../design/operating-full-regression-acceptance.md) · [검증](../../evidence/operating-full-regression-acceptance-2026-10-31.json).
+6ead2f77의 원래 로컬8개 묶음이 모두 exit0·전체33,847개 수집/실제 실행/세 단계 통과·실패/오류/skip0·4,695 SHA 동일·임시 PG PID 파일0으로 종료됐다. 관찰 대기 때문에 재시작하거나 새 신호를 보내지 않았다. 비공개 `operating-full-cold-decoder-20261031/`의58참조와 직전 관련52/실패106참조를 보존·검증했다.
+이전 자기 worker8 pidfd SIGINT1/최초 무신호 실패·이전 전수10,256통과/실패2 및 첫 관련316/실패2를 지우거나 이번 통과에 더하지 않는다. 이번 원래 실패 ID는 모두 통과했지만 당시 Go10초 원인은 미확정이다. 제품933/3ab/SQL66/lock/원본11/동결45/보존35DB·기존 Unknown·원장/Credit 경계는 유지한다.
+전수 관찰 중 실제 인증/metadata26회만 확인·Secret/exec/실제 변경0이다. 앞선 scoped10/미사용generic10 UID 철회 차단은 재시도/우회하지 않았다. 다음은 해당 범위 확인 후 같은 R2 현재성/원래 UID/소비자 handoff·실제 source/GPU/독립 심사/기존 비영 정산/다중노드 → 동일P2/P3/RC다. 전체 로컬 회귀는 수용했으나 첫 배포판은 미완료다.
+
+## v0.829 후속 이력 — 원래 회귀 실패/정리 이력 보존
 
 [변경·실패·검증·다음](../../design/operating-cold-decoder-isolation.md) · [검증](../../evidence/operating-cold-decoder-isolation-2026-10-31.json).
 직전499 전체33,839수집/10,258 call/10,256통과/실패2를 보존했다. Go10초 단언 뒤 자기 시험 정리가 대기해 worker8의 UID/PID/시작 시각/명령을 대조한 pidfd SIGINT1회로 종료했다. 기본 Python의 pidfd API 부재로 신호 전 실패한 시도·KeyboardInterrupt/CRIControlRejected도 보존한다. 원래16개 terminal·TMP PG0·source 동일·106참조다. 임의 프로세스/클러스터/서비스 중단0이다.

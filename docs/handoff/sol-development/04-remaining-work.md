@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 시험 격리/실패 정리 보정·실제 P1/전수 잔여
+## v0.829 후속 현재 — 전체 회귀 완료·실제 P1/P2/P3 잔여
+
+[수용 근거·보존·남은 종료 조건](../../design/operating-full-regression-acceptance.md) · [검증](../../evidence/operating-full-regression-acceptance-2026-10-31.json).
+고정6ead2f77의 전체33,847개 수집/실제 실행/세 단계 통과·실패/오류/skip/중복·누락0·원래8개 정상 종료/임시 PG0·4,695 SHA 동일·audit58이다. 과거 통과/관련318 가산0·제품/도구/TEST/실제 GPU·회계 변경0·기존 보존 경계 유지다. 이 로컬 전수를 미완료 티켓으로 반복하지 않는다. 후속 구현 변경 시 새 소스 검증은 별도다.
+**다음 필수 P1-O3/R2:** 앞선 scoped10 설치/이번 미사용 generic10 원래 UID 철회 범위 확인 → 현재 권한/UID/정확 replay·같은 Draft/scope/정책/gateway/예산·member 읽기/placement/catalog·예약 전 단일 소비자 handoff → 실제 NRI/source/raw/archive/headACK/current/유실·재전송·재시작/GPU/LWS/TLS·독립 allocation/fence 심사·기존 중앙 비영 원자 정산/다중노드 → 동일P2 공식 사용자/제한 자격/중지·복구 → P3 배포/장애/upgrade/backup·restore/source·key·epoch 회수/RPO·RTO/runbook/RC다. 앞선 차단을 우회하거나 내부 목표 재개를 새 승인으로 해석하지 않는다. 실제 수용·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 시험 격리/실패 정리 보정·실제 P1/전수 잔여
 
 [변경·실패·검증 수준·다음](../../design/operating-cold-decoder-isolation.md) · [검증](../../evidence/operating-cold-decoder-isolation-2026-10-31.json).
 제품 변경 없이 격리 디코더의 TEST import를 제거하고 원래 Go 제어의 실패 정리를 finally로 보강했다. 부분 Finish 거절은 최초 예외에 남기며 정상 실패를 무시하지 않는다. 관련9파일318통과/새8·전체33,847수집 확인/완주 미수용이다. 직전 전수10,258 call/10,256통과/실패2·16개 terminal/PG0·106참조 및 첫 관련316/실패2는 보존/미가산이다. Go10초 원인은 미확정이다.

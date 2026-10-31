@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-31 현재 — 격리 디코더·실패 정리 관련9파일318
+## 2026-10-31 현재 — 고정 소스 전체33,847개 실제 통과
+
+[시험 범위·집계·보존·다음](../../design/operating-full-regression-acceptance.md) · [검증](../../evidence/operating-full-regression-acceptance-2026-10-31.json).
+6ead2f77/4,695 SHA 고정·Python3.12.3/기존 offline Go·자기 Unix socket/TLS·합성 관측·새 `/tmp` PostgreSQL의 전체33,847개 수집/실제 실행/세 단계 통과다. 실패/오류/skip/중복·누락0·원래8개 exit0/임시 PG0·source 전후 동일이다. 7묶음 각4,231/나머지4,230을 원래 ID와 setup/call/teardown 로그로 독립 대조했다. JUnit/수집 수만으로 통과를 추정하지 않았다.
+비공개 `operating-full-cold-decoder-20261031/`의 audit58 SHA `797c8103893bec6327dde842c0d26532cdc8c14eb4a8f5001023d4b13e9cdfd8`을 보존한다. 관련318/과거 통과 가산0·제외/기한 완화/관찰 만료 재시작0이다. 보존35DB/SQL66/lock/원본11/동결45/933 payload 유지·실제 GPU/정산 수용 아님·P1 실제 연결→동일P2/P3/RC 잔여다. 후속 코드가 바뀌면 이 통과를 새 소스의 전수로 표시하지 않는다.
+
+## 2026-10-31 이력 — 격리 디코더·실패 정리 관련9파일318
 
 [계약·시험 파일·실패 구분·다음](../../design/operating-cold-decoder-isolation.md) · [검증](../../evidence/operating-cold-decoder-isolation-2026-10-31.json).
 최종9전체파일318수집/실행/통과·새8·실패/오류/skip/잔여 TMP PG0·같은4,693 SHA다. Python3.12.3의 기존 분리 시험 환경·offline Go·자기 Unix socket·합성 원문을 사용했다. cold 자식의 TEST 미사용6변형·기존 malformed/current/경쟁·Go 정상/replay와 dispatch 전/후 실패2의 원래 프로세스 종료/pipe 정리를 검증했다. 제품/native/TEST10초 한도는 유지한다.

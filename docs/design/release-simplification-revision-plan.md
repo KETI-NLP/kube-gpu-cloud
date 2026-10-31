@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — TEST 의존성과 실패 정리를 제품 권위에서 분리
+## v0.829 후속 현재 — 고정 소스 전체 회귀 수용·실제 종료 조건 유지
+
+[검증·보존·미완료·다음](operating-full-regression-acceptance.md) · [검증](../evidence/operating-full-regression-acceptance-2026-10-31.json).
+6ead2f77/4,695 SHA의 전체33,847개 수집/실제 실행/세 단계 통과·실패/오류/skip/누락0·8개 정상 종료/임시 PG0·audit58이다. 현재 전체 ID·기한·파일 내 순서를 유지했고 과거 통과/관련318을 더하지 않았다. 이전 실패 이력은 보존하며 Go10초 원인 확정으로 확대하지 않는다.
+제품/도구/TEST·회계·실제 cluster/GPU 변경0·933/3ab/SQL66/lock/원본11/동결45/보존35DB 유지다. 전수 수용은 실제 GPU/정산·첫 배포판/RC 완료가 아니다. 다음은 P1-O3/R2 앞선 scoped 범위 확인·현재 UID/replay·같은 실행영역/소비자 handoff → 실제 source/GPU/기존 비영 정산/다중노드 → 동일P2/P3/RC다. 완료 준비 반복·선택 기능 확대·차단 우회0이다.
+
+## v0.829 후속 이력 — TEST 의존성과 실패 정리를 제품 권위에서 분리
 
 [변경·실패 구분·검증·다음](operating-cold-decoder-isolation.md) · [검증](../evidence/operating-cold-decoder-isolation-2026-10-31.json).
 격리 디코더는 TEST 모듈을 가져오지 않고 같은 원문 요약을 직접 대조한다. 실패한 로컬 Go 관찰도 원래 Finish를 시도하되 부분 상태 거절은 최초 예외에 보존·정상 실패는 유지한다. 안전 조건/제품/운영 도구/기한/회계를 바꾸지 않는다.
