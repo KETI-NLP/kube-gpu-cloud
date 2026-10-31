@@ -1,0 +1,75 @@
+{
+  "date": "2026-10-31",
+  "base_commit": "33d8e62b64ff3c089fa3b787b4b71844341f4ed4",
+  "schema_version": 66,
+  "scope": "Current54/historical06239 closed-import TEST correction and mandatory current-review module regression",
+  "implementation": {
+    "product_or_operator_changes": false,
+    "product_current54_and_historical39_closed_profiles_unchanged": true,
+    "production_probe_validator_and_wheel_checks_unchanged": true,
+    "TEST_current_only_list_explicitly_includes_existing_review3_and_counts54": true,
+    "three_existing_current_review_modules": [
+      "gpu_platform_evidence.runtime_operating_review",
+      "gpu_platform.adapters.postgres.runtime_operating_review",
+      "gpu_platform.domain.serving_operating_release"
+    ],
+    "existing_test_AST_unchanged_except_declared_TEST_lists_counts_and_added_assertions_cases": true,
+    "new_function_authority_accountant_credentials_or_plugin_discovery": false
+  },
+  "tests": {
+    "whole_files": 7,
+    "collected": 443,
+    "executed": 443,
+    "passed": 443,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "remaining_tmp_PostgreSQL_pidfiles": 0,
+    "source_snapshot_files": 4691,
+    "source_same_before_after": true,
+    "new_cases": 21,
+    "new_cases_detail": "review3 modules each: missing/dependency/shadowed9, changed-and-fresh-process3, imported-hash/duplicate/symlink9",
+    "whole_repository_collected_only": 33839,
+    "prior33818_IDs_retained_plus_exact_new21": true,
+    "latest_source_whole_execution_or_passed_at_record_time": 0,
+    "local_isolated_Python_TEST_distributions_paths_hashes_and_wheels_only": true,
+    "actual_product_installation_GPU_or_settlement_acceptance": false,
+    "ruff_check_format_files": 3,
+    "git_diff_check": true
+  },
+  "previous_results_not_added_to_latest_passes": {
+    "33d8_full_collected": 33818,
+    "33d8_full_actual_call_executed": 1966,
+    "33d8_full_all_three_phase_passed": 1965,
+    "33d8_full_failed": 1,
+    "33d8_full_failure": "TEST expected51 while unchanged current production profile contains54",
+    "33d8_full_errors": 0,
+    "33d8_full_skipped": 0,
+    "33d8_full_workers_terminal": 16,
+    "33d8_full_remaining_tmp_PostgreSQL_pidfiles": 0,
+    "33d8_full_source_same": true,
+    "33d8_terminal_audit_references": 106,
+    "33d8_terminal_audit_sha256": "942822c01fb55efe5f6040de7c6bc22cc41f7a8f03cd69f8324dcfbdb11642cb"
+  },
+  "next_full_regression_scope": {"all_current_IDs": 33839, "excluded_IDs": 0, "prior_source_passes_added": 0, "history_for_file_order_only": true, "within_file_case_order_unchanged": true},
+  "preservation": {
+    "product_payload_files": 933,
+    "product_payload_sha256": "3ab4e1747590dbb9fe8a0d2a55ca9aab2b5dce4323ea042ebd18a4920c4b4657",
+    "SQL001_through066_lock_original11_frozen45_preserved": true,
+    "preserved35DB_not_started_or_migrated": true,
+    "actual_cluster_DB_credentials_PVC_RBAC_host_GPU_Unknown_changes": false,
+    "metadata_queries_image_build_import_native_install_reset_reboot": false,
+    "prior_scoped_security_rejection_not_retried_or_bypassed": true
+  },
+  "private_evidence_directory": ".local/regression-evidence/operating-current-import-closure-20261031",
+  "private_audit_references": 19,
+  "private_audit_sha256": "c2baccb8690bbb0e95b43d2b849418088f72de40db807080feaa5a3ad6c5100d",
+  "next": [
+    "review commit freeze then all33839 current IDs with no previous-source pass carry",
+    "P1-O3/R2 preceding scoped boundary then original UID/current/replay connection",
+    "same Draft/scope/gateway member reads placement/catalog and consumer handoff",
+    "actual NRI/source/raw/archive/headACK/current/loss-replay/restart/GPU/LWS/TLS independent review and existing nonzero atomic settlement/multinode",
+    "same-install P2 official journeys then P3 deployment/failure/recovery/RC"
+  ],
+  "first_release_complete": false
+}

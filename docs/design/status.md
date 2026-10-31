@@ -1,4 +1,10 @@
-# v0.829 후속 현재 — 유지보수 준비의 현재 schema·migration 시험 보정
+# v0.829 후속 현재 — 현재54/과거39 import 경계 시험 보정
+
+[원인·검증 수준·다음](operating-current-import-closure.md) · [검증](../evidence/operating-current-import-closure-2026-10-31.json).
+생산 목록은이미54개인데 TEST 기대51/현재전용목록12개가오래됐다. TEST에기존운영심사/정산3개를명시·현재54/과거062의39닫힌경계는제품변경없이유지했다. 관련7전체파일 **443수집/실행/통과**·신규21·실패/오류/skip/잔여TMP PG0·전체 **33,839는수집만/새소스전수0**이다. 직전33d8 전수33,818수집/1,966call/1,965통과/기대실패1·16worker terminal/PG0·106참조는보존/최신미가산이다.
+제품/운영도구변경0·933/3ab·SQL66/lock/원본11/동결45/보존35DB유지·실제cluster/자격/PVC/DB/RBAC/host/GPU/Unknown변경0이다. 다음은고정소스전수(전체ID/과거통과이월0/이력은파일순서만)와 **P1-O3/R2** 앞선scoped범위확인 후 원래렌더/UID/current/replay·같은Draft/scope/gateway연결/소비자handoff → 실제source/GPU/raw/비영정산/다중노드 → 동일P2/P3/RC다. 첫배포판미완료다.
+
+# v0.829 후속 이력 — 유지보수 준비의 현재 schema·migration 시험 보정
 
 [원인·구현·실패 구분·다음](operating-maintenance-current-schema.md) · [검증](../evidence/operating-maintenance-current-schema-2026-10-31.json).
 운영 migration은066이 맞고 시험의 완료 기대064가 오래됐다. 역할 확인은 현재 상수·완료 journal 네 곳은 이름/checksum 전체 비교로 보강·기존062/SQL064 중단 복구는 유지했다. 자격/archive 준비 도구의 옛064 조건 두 곳도 공통066으로 연결했다. TEST 자식은 기존 PYTHONPATH만 보존·원래 exit77/intent 재개는 그대로다.

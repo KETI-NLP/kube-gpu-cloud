@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-31 현재 — 유지보수 현재 schema·관련11전체파일408
+## 2026-10-31 현재 — 현재54/과거39 import·관련7전체파일443
+
+[검증·정확한 집계·다음](../../design/operating-current-import-closure.md) · [검증](../../evidence/operating-current-import-closure-2026-10-31.json).
+최종 관련7파일443수집/실행/통과·새21·실패/오류/skip/잔여TMP PG0·같은4,691SHA다. 격리Python자식/TEST배포물에서기존심사3개의누락/의존/외부경로9·변경후재시작3·wheel해시/중복/링크9를시험했다. 현재54/과거39·기존검증기/제품코드는유지·전체33,839수집만/새소스전수0·직전33,818ID+21이다. 직전전수1,965/기대실패1·16worker terminal/PG0는보존/최종미가산이다.
+다음전수는현재전체ID선택·파일내순서유지·과거이력은파일정렬만/통과이월0이다. 실제클러스터·GPU·정산수용은아니며실제변경0·P1실제연결→동일P2/P3/RC잔여·첫배포판미완료다.
+
+## 2026-10-31 이력 — 유지보수 현재 schema·관련11전체파일408
 
 [계약·시험·중간실패·다음](../../design/operating-maintenance-current-schema.md) · [검증](../../evidence/operating-maintenance-current-schema-2026-10-31.json).
 최종11파일408수집/실행/통과·새14·실패/오류/skip/잔여TMP PG0·같은4,689SHA다. prefix065/066·owner/lock/중단복구·자격/archive현재입력/61..65·67거절·CAS/자식exit77재개·복원/권한catalog를 로컬 TLS/새 /tmp PG/TEST효과로검증했다. 전체33,818은수집만/새소스전수0·직전33,804ID+14를대조했다. 직전9c3,981/실패1과첫관련407/pytest경로실패1은보존/미가산이다.

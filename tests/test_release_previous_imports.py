@@ -27,6 +27,9 @@ CURRENT_ONLY = (
     "gpu_platform_agent.runtime_rm_user_tasks",
     "gpu_platform_evidence.runtime_gsp_diagnostic",
     "gpu_platform_evidence.runtime_task_process_window",
+    "gpu_platform_evidence.runtime_operating_review",
+    "gpu_platform.adapters.postgres.runtime_operating_review",
+    "gpu_platform.domain.serving_operating_release",
 )
 
 
@@ -40,7 +43,7 @@ def previous():
 
 def test_closed_old_profile_does_not_relax_current_imports():
     result, manifest = previous()
-    assert len(p.RUNTIME_MODULES) == 51 and len(p.SCHEMA062_RUNTIME_MODULES) == 39
+    assert len(p.RUNTIME_MODULES) == 54 and len(p.SCHEMA062_RUNTIME_MODULES) == 39
     assert p.RUNTIME_MODULES == p.SCHEMA062_RUNTIME_MODULES + CURRENT_ONLY
     assert len(p._validate_probe(result, manifest, source_schema_version=62)) == 27
     with pytest.raises(ValueError, match="invalid release install probe"):

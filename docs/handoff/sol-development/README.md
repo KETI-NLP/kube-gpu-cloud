@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 유지보수 준비/시험의 현재 schema 정합성
+## v0.829 후속 현재 — 현재54/과거39 import 경계 시험 수용
+
+[수정·실패·검증수준·다음](../../design/operating-current-import-closure.md) · [검증](../../evidence/operating-current-import-closure-2026-10-31.json).
+TEST의옛51기대/현재전용12목록을현재54/15에맞추고기존운영심사3개고장거절21경우를추가했다. 생산54/과거062의39/validator/wheel·회계변경0·관련7파일443수집/실행/통과·전체33,839수집만/새소스전수0이다. 직전33d8 전수1,966call/1,965통과/기대실패1·16worker terminal/PG0·106참조는보존/최신미가산이다. 933/3ab/SQL66/lock/원본11/동결45/보존35DB유지·실제변경0이다.
+다음은고정소스전수(현재전체ID유지/과거통과이월0)와P1-O3/R2 앞선scoped범위확인 후 원래렌더/UID/current/replay·같은Draft/scope/gateway연결/소비자handoff → 실제source/GPU/raw/비영정산/다중노드 → 동일P2/P3/RC다. 첫배포판미완료다.
+
+## v0.829 후속 이력 — 유지보수 준비/시험의 현재 schema 정합성
 
 [변경·실제 시험·실패/다음](../../design/operating-maintenance-current-schema.md) · [검증](../../evidence/operating-maintenance-current-schema-2026-10-31.json).
 자격/archive 준비의옛064조건을공통066에연결·운영migration066은변경하지않고시험기대값을현재역할/정확journal로보강했다. 기존062/SQL064복구·current/UID/CAS/이력/회계유지·TEST자식경로상속보존이다. 관련11파일408통과/신규14·전체33,818수집만/새소스전수0·직전9c3,981/실패1과첫관련407/실패1은보존/최신미가산이다. 제품933/3ab/SQL66/lock/원본11/동결45/보존35DB유지·실제cluster/DB/PVC/자격/GPU변경0이다.

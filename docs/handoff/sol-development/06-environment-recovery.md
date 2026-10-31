@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 유지보수 보정·원래 실패/복구 이력 보존
+## v0.829 후속 현재 — import 기대값 보정·원래 전수 실패 보존
+
+[원인·보존·검증·다음](../../design/operating-current-import-closure.md) · [검증](../../evidence/operating-current-import-closure-2026-10-31.json).
+생산54개/과거062의39개는그대로두고옛TEST51기대/현재전용목록만보정·관련443통과/새21·전체33,839수집만/새소스전수0이다. 원래33d8 전수33,818수집/1,966call/1,965통과/실패1·16worker terminal/PG0·source동일/106참조를보존하고최신통과로이월하지않는다. setup-only/JUnit수로대체0·private `.local/regression-evidence/operating-current-import-closure-20261031/` audit19참조를보존한다.
+제품/운영도구0변경·933/3ab·SQL66/lock/원본11/동결45·보존35DB유지·실제cluster/자격/PVC/DB/RBAC/host/GPU변경0이다. 다음고정소스전수와앞선scoped범위확인후실제P1→동일P2/P3/RC잔여·완료설치반복0·첫배포판미완료다.
+
+## v0.829 후속 이력 — 유지보수 보정·원래 실패/복구 이력 보존
 
 [원인·보존·검증·다음](../../design/operating-maintenance-current-schema.md) · [검증](../../evidence/operating-maintenance-current-schema-2026-10-31.json).
 제품migration066/SQL은유지하고시험의완료064기대만정확journal/현재역할로보강했다. 자격/archive준비의064조건을공통066에연결·과거plan/Unknown재기준화0이다. TEST자식PYTHONPATH상속보존·exit77/같은intent복구유지·최종408통과/새14·전체33,818수집만/새소스전수0이다.
