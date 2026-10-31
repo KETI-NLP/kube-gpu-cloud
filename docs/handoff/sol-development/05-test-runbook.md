@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-31 현재 — 실제 compiler/member/TLS 로컬 통합·새 설치본 회귀
+## 2026-10-31 현재 — native compute mount13파일 회귀·actual ELF 읽기 구분
+
+[구현·시험·실제/로컬 경계·다음](../../design/operating-native-compute-mounts.md) · [검증](../../evidence/operating-native-compute-mounts-2026-10-31.json).
+신규48은 작성→기존 compiler/member→원래 managed OCI/full GPUSpec(TEST)·ELF/경로/중간변경·current11지점 유실·32경쟁/재개방 거절이다. 초기44/4 fixture 오류와 보정48 예비 통과, yaml/414 실제 읽기 실패를 최종과 분리 보존했다.
+관련13전체파일과 별도 기존932/a1c 설치 환경이 각각636수집/실행/통과·합산0·같은4,638 SHA·신규48이다. 전체33,435는 수집만/전수0·기존33,387 ID 유지다. audit107·직전232 전체참조/SQL66/lock/원본11/동결45·보존35DB 유지다.
+제품932/a1c 불변·새 build/host 설치0·operator 코드는 저장소에서 검증했다.
+다음 P1-O3/R2는 실제 Pod scratch/hosts/종료 로그의 native 연결이다. 기존 current graph·OriginalTerminationMount의 원래 FD를 재사용하고 일반 writable source 허용으로 우회하지 않는다. 완전 actual template·현재 라이브러리/source/권한·필요한 공급 → 같은 원래 installer/Go child/live FD의 실제 startup/GPU/LWS/TLS·raw/headACK/current·유실/재전송/재시작·기존 원자정산/다중노드 → 동일P2/P3/RC·최종 전수다. 첫 배포판 미완료·physical_backing_verified=false다.
+
+## 2026-10-31 이력 — 실제 compiler/member/TLS 로컬 통합·새 설치본 회귀
 
 [계약·시험·실패](../../design/operating-member-program-fields.md) · [검증](../../evidence/operating-member-program-fields-2026-10-31.json).
 새60시험은 실제 server TLS leader/worker template→기존 member/graph(TEST transport)→CRI 정책/ServingProgram 통합·partial/rank/path/UID/readonly/current loss/중간변경/32경쟁/재개방 거절이다.

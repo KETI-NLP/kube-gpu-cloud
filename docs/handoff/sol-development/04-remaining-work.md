@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — TLS/member 로컬 연결 완료, 독립 native mount·actual template가 다음
+## v0.829 후속 현재 — base/driver 입력 작성 완료, 실제 Pod writable volume 연결이 다음
+
+[구현·시험·실제/로컬 경계·다음](../../design/operating-native-compute-mounts.md) · [검증](../../evidence/operating-native-compute-mounts-2026-10-31.json).
+독립 base8·BASE6·계산 RO14와 실제 두 노드 ELF각5 입력을 확인했다. 전체 실제 template는 미완료다. 현재 writable 종료 로그와 일반 source_pin 불일치를 로컬 재현했으므로 원래 보유 FD/current graph로 연결해야 한다.
+관련13전체파일과 별도 기존932/a1c 설치 환경이 각각636수집/실행/통과·합산0·같은4,638 SHA·신규48이다. 전체33,435는 수집만/전수0·기존33,387 ID 유지다. audit107·직전232 전체참조/SQL66/lock/원본11/동결45·보존35DB 유지다.
+제품932/a1c 불변·새 build/host 설치0·operator 코드는 저장소에서 검증했다.
+다음 P1-O3/R2는 실제 Pod scratch/hosts/종료 로그의 native 연결이다. 기존 current graph·OriginalTerminationMount의 원래 FD를 재사용하고 일반 writable source 허용으로 우회하지 않는다. 완전 actual template·현재 라이브러리/source/권한·필요한 공급 → 같은 원래 installer/Go child/live FD의 실제 startup/GPU/LWS/TLS·raw/headACK/current·유실/재전송/재시작·기존 원자정산/다중노드 → 동일P2/P3/RC·최종 전수다. 첫 배포판 미완료·physical_backing_verified=false다.
+
+## v0.829 후속 이력 — TLS/member 로컬 연결 완료, 독립 native mount·actual template가 다음
 
 [현재 구현·시험·실패](../../design/operating-member-program-fields.md) · [검증](../../evidence/operating-member-program-fields-2026-10-31.json).
 서버 compiler와 agent의 TLS 불일치를 기존 실제-member 경로에서 보정했다. 중앙 template/actual Pod graph·정확한 LWS literal·leader 전용 고정 TLS/같은 Pod RO mount·현재 재검사와 Secret 미출력 시험을 완료했다.

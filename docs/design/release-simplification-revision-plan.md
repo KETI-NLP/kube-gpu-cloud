@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 기존 멤버 연결에 TLS 통합·불필요한 다른 계층 조건 제거
+## v0.829 후속 현재 — 기존 OCI 작성기 재사용·불필요한 CDI/hook 권한 확대0
+
+[구현·시험·실제/로컬 경계·다음](operating-native-compute-mounts.md) · [검증](../evidence/operating-native-compute-mounts-2026-10-31.json).
+원래 전용 overlay가 CDI/defaults를 생략함을 대조했다. 새 hook·MPS/persistence socket·그래픽/RDMA·loader env를 열지 않고 계산용 원래 입력만 명시했다. 새 회계기/상태 권위는 없다.
+관련13전체파일과 별도 기존932/a1c 설치 환경이 각각636수집/실행/통과·합산0·같은4,638 SHA·신규48이다. 전체33,435는 수집만/전수0·기존33,387 ID 유지다. audit107·직전232 전체참조/SQL66/lock/원본11/동결45·보존35DB 유지다.
+제품932/a1c 불변·새 build/host 설치0·operator 코드는 저장소에서 검증했다.
+다음 P1-O3/R2는 실제 Pod scratch/hosts/종료 로그의 native 연결이다. 기존 current graph·OriginalTerminationMount의 원래 FD를 재사용하고 일반 writable source 허용으로 우회하지 않는다. 완전 actual template·현재 라이브러리/source/권한·필요한 공급 → 같은 원래 installer/Go child/live FD의 실제 startup/GPU/LWS/TLS·raw/headACK/current·유실/재전송/재시작·기존 원자정산/다중노드 → 동일P2/P3/RC·최종 전수다. 첫 배포판 미완료·physical_backing_verified=false다.
+
+## v0.829 후속 이력 — 기존 멤버 연결에 TLS 통합·불필요한 다른 계층 조건 제거
 
 [계약·실패·다음](operating-member-program-fields.md) · [검증](../evidence/operating-member-program-fields-2026-10-31.json).
 새 endpoint/RBAC/상태 권위/회계기 없이 기존 중앙 member 준비와 actual Pod graph를 재사용했다. 미래 값을 만들거나 전체 env whitelist를 풀지 않았다.

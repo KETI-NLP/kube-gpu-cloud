@@ -1,6 +1,14 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 새932/a1c offline 보존·실제 host 미설치
+## v0.829 후속 현재 — 기존932/a1c·FIRST/cache 보존, 실제 공개 입력만 읽기
+
+[구현·시험·실제/로컬 경계·다음](../../design/operating-native-compute-mounts.md) · [검증](../../evidence/operating-native-compute-mounts-2026-10-31.json).
+같은 helper/boot/권한에서 CDI/runtime 공개 구조와 ELF각5개만 읽었다. dependency 설치·driver/host/RBAC/source/DB/service/GPU 변경0이다. 원래 stdin carrier로 URL414만 보정했다. 제품 package/paired/capsule/기존 FIRST·cache 재작성0이다.
+관련13전체파일과 별도 기존932/a1c 설치 환경이 각각636수집/실행/통과·합산0·같은4,638 SHA·신규48이다. 전체33,435는 수집만/전수0·기존33,387 ID 유지다. audit107·직전232 전체참조/SQL66/lock/원본11/동결45·보존35DB 유지다.
+제품932/a1c 불변·새 build/host 설치0·operator 코드는 저장소에서 검증했다.
+다음 P1-O3/R2는 실제 Pod scratch/hosts/종료 로그의 native 연결이다. 기존 current graph·OriginalTerminationMount의 원래 FD를 재사용하고 일반 writable source 허용으로 우회하지 않는다. 완전 actual template·현재 라이브러리/source/권한·필요한 공급 → 같은 원래 installer/Go child/live FD의 실제 startup/GPU/LWS/TLS·raw/headACK/current·유실/재전송/재시작·기존 원자정산/다중노드 → 동일P2/P3/RC·최종 전수다. 첫 배포판 미완료·physical_backing_verified=false다.
+
+## v0.829 후속 이력 — 새932/a1c offline 보존·실제 host 미설치
 
 [현재 구현·복구·수용 경계](../../design/operating-member-program-fields.md) · [검증](../../evidence/operating-member-program-fields-2026-10-31.json).
 새932/a1c 공급물7wheel/31의존성·paired native6·capsule각45입력·공개9artifact는 backup 보존·키/자격/DB 자료0이다. 예비560a/4ca와 중단 로그도 보존하되 최종/실제 설치로 세지 않는다.
