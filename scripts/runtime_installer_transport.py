@@ -6,6 +6,7 @@ The caller retains this object and its original child through checked closure.
 """
 
 import copy
+import ipaddress
 import os
 import re
 import subprocess
@@ -22,6 +23,61 @@ from scripts.runtime_original_installer_startup import LAUNCHER, OriginalInstall
 def check(value):
     if not value:
         raise ValueError("OriginalInstallerTransportRejected")
+
+
+CALICO = "cni.projectcalico.org/"
+CALICO_STATUS = frozenset(CALICO + name for name in ("containerID", "podIP", "podIPs"))
+
+
+def holder_metadata(expected, current):
+    """Declared metadata stays exact; only Calico's three status fields may arrive.
+
+    These are NOT CNI input/permission, native identity, or allocation authority.
+    Validate against current PodStatus. The transport retains their first full
+    Running snapshot and rejects disappearance/change thereafter. No wildcard
+    annotation allowance, metadata rewrite, process or owner adoption.
+    """
+    check(current["metadata"].get("labels", {}) == expected["metadata"].get("labels", {}))
+    before = expected["metadata"].get("annotations", {})
+    after = current["metadata"].get("annotations", {})
+    check(type(before) is dict and type(after) is dict)
+    check(all(type(k) is str and type(v) is str for a in (before, after) for k, v in a.items()))
+    check(all(after.get(k) == v for k, v in before.items()))
+    check(set(after) - set(before) <= CALICO_STATUS)
+    network = {k: v for k, v in after.items() if k in CALICO_STATUS}
+    if not network:
+        return None
+    check(set(network) == CALICO_STATUS)
+    check(re.fullmatch(r"[a-f0-9]{64}", network[CALICO + "containerID"]) is not None)
+    raw = network[CALICO + "podIPs"]
+    check(0 < len(raw) <= 128)
+    values = raw.split(",")
+    check(1 <= len(values) <= 2 and network[CALICO + "podIP"] == values[0])
+    addresses = []
+    for value in values:
+        try:
+            address = ipaddress.ip_interface(value)
+        except ValueError:
+            raise ValueError("OriginalInstallerTransportRejected") from None
+        check(
+            str(address) == value
+            and address.network.prefixlen == address.max_prefixlen
+            and (address.version == 4 or address.ip.scope_id is None)
+            and not any(
+                (
+                    address.ip.is_unspecified,
+                    address.ip.is_multicast,
+                    address.ip.is_loopback,
+                    address.ip.is_link_local,
+                )
+            )
+        )
+        addresses.append(address)
+    check(len({a.version for a in addresses}) == len(addresses))
+    ips = [str(a.ip) for a in addresses]
+    status = current["status"]
+    check(status.get("podIP") == ips[0] and status.get("podIPs") == [{"ip": ip} for ip in ips])
+    return canonical(dict(annotations=network, pod_ips=ips))
 
 
 def credential_stage_path(pod, *, _planning=False):
@@ -103,6 +159,7 @@ class OriginalInstallerTransport:
         self.directory = _private_output_directory(Path(directory))
         self.child = self.startup = None
         self.attempted = False
+        self.network_pin: bytes | None = None
         self.pin = self._policy()
         _write_new(self.directory / "holder.json", canonical(self.holder), 0o600)
 
@@ -129,12 +186,8 @@ class OriginalInstallerTransport:
         meta = row["metadata"]
         check(meta["uid"] == self.holder["uid"] and not meta.get("deletionTimestamp"))
         check(all(meta[k] == expected["metadata"][k] for k in ("name", "namespace")))
-        check(
-            all(
-                meta.get(k, {}) == expected["metadata"].get(k, {})
-                for k in ("labels", "annotations")
-            )
-        )
+        network = holder_metadata(expected, row)
+        check(self.network_pin is None or network == self.network_pin)
         check(row["spec"] == expected["spec"])
         status = row["status"]
         check(status["phase"] == "Running" and len(status["containerStatuses"]) == 1)
@@ -148,6 +201,10 @@ class OriginalInstallerTransport:
 
             readback(row, self.read_gpu_runtime_class())
             self._owner()
+        # Only a fully checked Running/Ready holder can establish this pin.
+        # A failed access/current read never relaxes declared metadata or spec.
+        if network is not None:
+            self.network_pin = network
         return row
 
     def launch_once(self, fresh_identity, expected, *, timeout=30):

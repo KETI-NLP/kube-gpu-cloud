@@ -1,6 +1,13 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — pair 시작 구현·Spark 현재 관측 이미지 실제 수용
+## v0.829 후속 현재 — 실제 holder와 초기 실패 검증·현재 API 경로 보정 수용
+
+[계약·실제 실패/수정·시험·복구·다음](../../design/operating-holder-network-current.md) · [검증](../../evidence/operating-holder-network-current-2026-10-31.json).
+실제 holder2/원래 transport·capacity·관측 preflight·pair packet2까지 연결했다. CNI 상태3개를 현재 PodStatus와 검증·고정하도록 보정했다. 두 실제 exec는 namespace/S1/Go 진입 전 API 통신 timeout으로 exit1이었다. 옛 holder selector/API 주소에 묶인 egress를 현재 exact endpoint 정책2로 보정해 같은 두 holder 각각 TLS3peer를 통과했다. token 전송/packet 재전송0·자기4UID 정리·노드 Memory mount 부재/빈 stage·기존 pilot/정책/quota/Draft 미예약 유지다.
+관련27전체파일 소스/별도933 설치 각각882수집/실행/통과·같은4,660 SHA·새50·합산0·전체33,642는 수집만/전수0이다. audit291/직전198/이전184·288·781 SHA·SQL66/lock/원본11/동결45/보존35DB 유지·제품 재빌드/import/재설치0이다.
+다음 P1-O3/R2: 완료933 설치/FIRST/cache/mount/quota/관측 이미지 반복 없이 현재 CNI/endpoint 정책의 새 명시적 installer attempt/실제 CREATE UID·현재 자격/source/pin/공간 → 같은 원래 부모/Go child/live FD로 실제 bootstrap/GPU/LWS/TLS/독립 증거·raw/headACK/current/유실·재전송·재시작/기존 비영 정산·다중노드 → 동일P2/P3/RC·최종 전수다. 종료한 옛 child/packet을 재사용하지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — pair 시작 구현·Spark 현재 관측 이미지 실제 수용
 
 [현재 계약·실제/로컬 결과·실패·복구·다음](../../design/operating-original-pair-bootstrap.md) · [검증](../../evidence/operating-original-pair-bootstrap-2026-10-31.json).
 원래 startup2 입력 선검증·현재 preflight/정책 재검사·두 전송 후 ready 대기를 구현했다. 부분 실패/timeout에 같은 handle을 보존한다. Spark 옛 이미지4불일치를 보정해 실제 TLS import1·CPU smoke1·32/32내용·자기5UID 정리를 수용했다. W1 기존32/32 이미지는 재사용·제품/DB/Unknown/quota 유지다.

@@ -1,6 +1,14 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 새 Spark 관측 이미지 보존·임시5UID 정리 완료
+## v0.829 후속 현재 — 초기 bootstrap 두 원래 exit1 보존·자기4UID 정리 완료
+
+[실제 실패/수정·복구·경계·다음](../../design/operating-holder-network-current.md) · [검증](../../evidence/operating-holder-network-current-2026-10-31.json).
+실제 holder UID Spark `70114c06-e22b-49f1-9794-7c8b70d0b02b`/W1 `e4efe78a-ace3-4103-924e-3329af28b385`에서 원래 packet2를 전송했으나 첫 HTTPS bootstrap 신원 확인에서 timeout·원래 exec2 실제 exit1이었다. S1/namespace/Go 진입 전 trace를 보존했다. 관찰 timeout이나 API404로 종료/반환을 추정하지 않았고 정상 native close/restore receipt를 만들지 않았다.
+현재 CNI 상태3개 수용·현재 Service/Endpoint/Pod UID의 exact egress 정책2를 수용하고 같은 holder 각각 TLS3peer를 확인했다. token은 읽거나 보내지 않았다. 원래 child terminal 확인 후 local pipe와 자기 tunnel만 닫고 holder2/정책2를 UID/RV로 정리했다. 노드에서 해당 Pod kubelet 디렉터리/Memory mount 부재·빈 stage·해당 초기 host journal 부재를 metadata만 확인했다. 이는 GPU 반환/fence/정산 권위가 아니다.
+원래3정책 UID/spec·최소 quota/used0·pilot·중앙 Draft rev1/미예약·source/key/epoch/원문·DB/PVC·Unknown/Credit은 유지다. 비공개 transcript는 `.local/regression-evidence/operating-live-controller-20261031/`에 보존·자격/키/Memory stage/private packet은 복사·커밋하지 않았다. `/tmp`의 operator transcript도 원래 위치 그대로 보존했다.
+관련27전체파일 소스/별도933 설치 각각882수집/실행/통과·새50·전체33,642는 수집만/전수0·SQL66/lock/원본11/동결45/보존35DB 유지다. 다음은 완료933 설치/FIRST/cache/mount/quota/이미지 반복 없이 현재 CNI/endpoint·새 명시적 installer attempt/실제 CREATE UID·현재 자격/source/pin/공간 → 같은 원래 부모/Go FD의 실제 GPU/LWS/TLS/독립 증거·기존 비영 정산/다중노드 → 동일P2/P3/RC·최종 전수다. 종료한 옛 child/packet은 재사용하지 않는다. 첫 배포판 미완료·physical_backing_verified=false다.
+
+## v0.829 후속 이력 — 새 Spark 관측 이미지 보존·임시5UID 정리 완료
 
 [실제 수용·실패·복구·다음](../../design/operating-original-pair-bootstrap.md) · [검증](../../evidence/operating-original-pair-bootstrap-2026-10-31.json).
 Spark 새 ref `docker.io/library/gpu-platform-nri-observer:local-v0829-933-ceaac8780d3a-arm64`/config `sha256:2c01aa3117bc0e260d91e3fff2f9d612b60e4ac5d8e8530e07a4265e53ad23f8`를 보존한다. 실제 TLS import·공식 ref/content·CPU smoke·32/32내용 수용 후 임시4객체+smoke1Pod를 원래 UID로 정리했다. 기존 Spark/W1 이미지·933 설치·source/키/원문·DB/PVC·Unknown/Credit·quota·원래 Failed Pod는 유지했다. node/helper/boot·pilot 동일·현재 quota used0다.

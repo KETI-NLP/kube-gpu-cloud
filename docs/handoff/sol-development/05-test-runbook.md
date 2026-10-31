@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-31 현재 — 관련25파일 양 환경777·실제 Spark import/CPU smoke 수용
+## 2026-10-31 현재 — 관련27파일 양 환경882·실제 holder 실패/egress 수정/TLS 수용
+
+[시험·실제 실패/수정·정리·다음](../../design/operating-holder-network-current.md) · [검증](../../evidence/operating-holder-network-current-2026-10-31.json).
+최종27전체파일은 같은4,660 SHA에서 소스/별도 기존933 설치 각각882수집/실행/통과·JUnit 사례 일치·실패/오류/skip/잔여TMP PG0·합산0이다. 새50(CNI25/egress25)·전체33,642는 수집만/전수0·기존33,592 ID 유지다. 예비94중93/1 TEST fixture 실패·그 뒤94통과·중간26파일 각857·egress25·초기33,617 수집은 별도 보존·미가산이다.
+직전25파일 전체에 GPU runtime-class 연결과 exact installer egress 두 전체 파일을 추가했다. CNI 상태/현재 IP·변조/부분/경합·원래 Popen1회·selector/UID·unicast host CIDR/정확 TCP·잘못된/광범위 목적지 거절을 포함한다. Ruff/format4·scoped mypy2·diff 통과다.
+실제는 holder CREATE2·원래 current/capacity/preflight 양성·pair packet2·첫 신원 확인 통신 실패/원래 exec exit1·현재 endpoint pin과 정책 dry-run2/CREATE2·같은 두 holder의 TLS3peer 각각 통과·자기4UID 정리·노드 tmpfs metadata 확인이다. TLS probe token read/send0·실패 packet 재전송0·S1/Go activation/GPU/LWS/중앙 예약/정산0이다. API 부재·빈 stage·fixture·TLS를 물리 반환 권위로 올리지 않는다.
+다음은 완료 준비 재생성 없이 새 명시적 attempt/현재 CNI·egress·자격/source/pin/공간 → 같은 원래 부모/Go FD의 실제 bootstrap/GPU/LWS/TLS·독립 증거/raw/headACK/유실·재전송·재시작/기존 비영 정산·다중노드 → 동일P2/P3/RC·최종 전수다.
+
+## 2026-10-31 이력 — 관련25파일 양 환경777·실제 Spark import/CPU smoke 수용
 
 [시험·실패·복구·다음](../../design/operating-original-pair-bootstrap.md) · [검증](../../evidence/operating-original-pair-bootstrap-2026-10-31.json).
 최종25전체파일은 같은4,656 SHA에서 소스/별도 기존933 설치 각각777수집/실행/통과·JUnit 사례 일치·실패/오류/skip/잔여TMP PG0·합산0이다. 새28·전체33,592는 수집만/전수0·기존33,564 ID 유지다. 예비88중87/1 TEST glob 실패·그 뒤88통과·builder53통과·초기 mypy6곳은 별도 보존·최종 미가산이다.

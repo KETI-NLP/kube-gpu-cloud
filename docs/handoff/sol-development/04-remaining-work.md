@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — pair 전송·현재 관측 이미지 수용·실제 원래 실행 잔여
+## v0.829 후속 현재 — 실제 초기 프레임 실패 원인 보정·GPU/정산 수용 잔여
+
+[구현·실제 실패/수정·시험·복구](../../design/operating-holder-network-current.md) · [검증](../../evidence/operating-holder-network-current-2026-10-31.json).
+실제 holder2와 원래 transport/capacity/관측 preflight를 연결했다. CNI 상태3개를 현재 PodStatus와 검증·고정하되 기존 선언 metadata/UID/spec/권한을 보존한다. 원래 pair packet2 전송 후 bootstrap 통신 timeout으로 두 실제 exec exit1을 확인했다. S1·Go activation·GPU/LWS·중앙 예약/정산은 미수용이다.
+옛 selector/API 주소에 묶인 egress를 현재 Service/Endpoint/Pod UID 기반의 exact holder 정책2로 보정·dry-run/CREATE 후 같은 두 holder 각각 TLS3peer를 통과했다. token 전송/실패 packet 재전송0·자기4UID 정리·노드 Memory mount 부재/빈 stage·기존3정책/quota used0/pilot/중앙 Draft 미예약 유지다.
+관련27전체파일 소스/별도933 설치 각각 **882수집/실행/통과**·같은4,660 SHA·새50·합산0이다. 전체 **33,642는 수집만/전수0**·기존33,592 ID 유지·audit291/직전198/이전184·288·781 SHA 확인이다.
+**다음 필수 P1-O3/R2:** 현재 CNI·endpoint 정책을 적용한 새 명시적 installer attempt/실제 CREATE UID·현재 권한/source/pin/공간 → 같은 원래 부모/Go child/live FD의 bootstrap·GPU/LWS/사용자 TLS·독립 allocation/반환·raw/headACK/current/유실·재전송·재시작·기존 비영 원자 정산·지원 다중노드다. 이후 동일P2 공식 여정 → P3 배포/장애/복구/RC·최종 전수다. 완료933 설치/FIRST/cache/mount/quota/관측 이미지와 종료한 옛 child/packet을 반복/채택하지 않는다. SQL66/lock/원본11/동결45/보존35DB 유지·첫 배포판 미완료·physical_backing_verified=false다.
+
+## v0.829 후속 이력 — pair 전송·현재 관측 이미지 수용·실제 원래 실행 잔여
 
 [구현·실제/로컬 결과·실패·복구](../../design/operating-original-pair-bootstrap.md) · [검증](../../evidence/operating-original-pair-bootstrap-2026-10-31.json).
 양 노드 입력 선검증/현재 preflight 뒤 두 전송을 ready 대기 전에 수행하도록 구현했다. 부분 실패·지연/분할 응답은 같은 원래 handle로 관찰·pair 재전송/timeout close0이다. Spark 옛 이미지4불일치를 같은933/동결 입력의 새 관측 이미지로 실제 보정해 TLS import1·CPU smoke1·32/32내용·자기5UID 정리를 수용했다. W1 기존32/32 이미지·제품/DB/Unknown/quota는 유지다.

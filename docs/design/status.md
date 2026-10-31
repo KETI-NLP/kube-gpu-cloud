@@ -1,4 +1,13 @@
-# v0.829 후속 현재 — 양 노드 시작 대기 보정·Spark 관측 이미지 실제 갱신 수용
+# v0.829 후속 현재 — 실제 holder/CNI 수용·초기 통신 실패 보정과 TLS 검증
+
+[구현·실제 실패/수정·시험·정리·다음](operating-holder-network-current.md) · [검증](../evidence/operating-holder-network-current-2026-10-31.json).
+실제 원래 holder2/현재 transport·capacity/observer preflight를 연결했다. CREATE 뒤 Calico 상태3개만 현재 PodStatus와 검증·고정하도록 보정하고 나머지 선언 metadata/UID/spec/권한 검사는 유지했다. pair packet2는 실제 전송했으나 두 원래 exec가 bootstrap 신원 확인 통신 timeout으로 실제 exit1이었다. S1/Go activation·GPU/LWS·중앙 예약/정산은0이다.
+원인은 옛 holder label/옛 API 주소에 묶인 egress였다. 현재 Service/Endpoint/Pod UID를 확인한 exact holder 정책2를 dry-run 후 생성해 같은 holder 각각에서 Rancher/Kubernetes/제품 API TLS3개 모두 통과했다. token 전송/실패 packet 재전송은0이다. 자기 holder2/정책2를 UID/RV로 정리·노드의 해당 Pod Memory mount 부재/빈 stage 확인·기존3정책/pilot/quota used0/중앙 Draft rev1 미예약 유지다.
+관련27전체파일 소스/별도 기존933 설치 각각 **882수집/882실행/882통과**·같은4,660 SHA·JUnit 일치·합산0·새50이다. 전체 **33,642는 수집만/전수0**·기존33,592 ID 유지다. audit291/직전198/이전184·288·781 SHA·SQL66/lock/원본11/동결45/보존35DB 유지·재빌드/import/재설치0이다.
+
+다음 필수 P1-O3/R2: 완료 설치/FIRST/cache/mount/quota/관측 이미지는 반복하지 않는다. 보정 CNI·현재 endpoint 정책으로 새 명시적 installer attempt/실제 CREATE UID·현재 자격/source/pin/공간을 확인하고 같은 원래 부모/Go child/live FD로 실제 bootstrap/GPU/LWS/사용자 TLS·독립 증거/raw/headACK/current/유실·재전송·재시작/기존 비영 정산·다중노드를 수용한다. 실패한 옛 child/packet은 재사용하지 않는다. 이후 동일P2 → P3/RC·최종 전수다. 첫 배포판 미완료·physical_backing_verified=false다.
+
+# v0.829 후속 이력 — 양 노드 시작 대기 보정·Spark 관측 이미지 실제 갱신 수용
 
 [구현·실제/로컬 결과·실패·복구·다음](operating-original-pair-bootstrap.md) · [검증](../evidence/operating-original-pair-bootstrap-2026-10-31.json).
 원래 startup2의 불변 입력을 모두 검증·같은 capacity preflight/정책 재검사 후 ready 대기 없이 양쪽에 전송하도록 구현했다. 부분 실패/timeout은 같은 원래 handle을 보존하며 자동 재전송·닫기·회계 변경이 없다. 이는 로컬 수용이며 실제 native 시작은 아직이다.

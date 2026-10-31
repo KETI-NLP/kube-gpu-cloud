@@ -1,6 +1,13 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 같은 원래 수명으로 병렬 준비·필요한 관측 이미지만 갱신
+## v0.829 후속 현재 — 정상 CNI 상태와 선언 권한 분리·현재 주소만 egress 연결
+
+[실제 원인·보정·시험·정리·다음](operating-holder-network-current.md) · [검증](../evidence/operating-holder-network-current-2026-10-31.json).
+실제 CREATE 뒤 CNI가 쓰는 상태3개까지 선언 metadata와 무조건 동일해야 했던 거절을 보정했다. 현재 PodStatus와 검증·첫 snapshot을 고정하며 선언 label/보안 annotation·UID/spec/권한·원래 FD 경계는 유지한다. 기존3정책/전체 namespace를 열지 않고 현재 Service/Endpoint/Pod UID·exact holder selector의 TCP만 계획한다. 새 권위/회계기·높은 kubeconfig·driver/reset이 해법이 아니다.
+실제 holder/capacity/preflight·pair packet2까지 진행했고 초기 API 통신 실패로 두 원래 exec exit1을 확인했다. 현재 egress 보정 뒤 같은 두 holder의 TLS3peer 각각 통과·자기4UID 정리·기존 pilot/정책/quota/중앙 Draft 유지다. 이 TLS 결과를 S1/Go/GPU/반환/정산 수용으로 올리지 않는다.
+관련27전체파일 소스/별도933 설치 각각882수집/실행/통과·새50·전체33,642는 수집만/전수0이다. 다음은 완료 준비 재생성 없이 현재 endpoint/CNI 기반 새 명시적 원래 installer/Go lifetime의 실제 GPU/LWS/독립 증거·기존 비영 정산/다중노드 → 동일P2/P3/RC·최종 전수다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 같은 원래 수명으로 병렬 준비·필요한 관측 이미지만 갱신
 
 [구현·실제/로컬 결과·복구·다음](operating-original-pair-bootstrap.md) · [검증](../evidence/operating-original-pair-bootstrap-2026-10-31.json).
 두 노드의 느린 cache 대기가 누적되는 위험을 입력 선검증·동일 preflight/정책 재검사·두 전송 후 ready 관찰로 줄였다. 자격 시간 연장·권한/증거 완화·새 child/회계기는 없다. 부분 전송/timeout은 원래 handle을 보존한다.
