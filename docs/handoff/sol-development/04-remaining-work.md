@@ -1,6 +1,13 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 실제 LWS/member 수용·관측 입력 보완, 독립 증거/GPU 정산 잔여
+## v0.829 후속 현재 — 동일 pilot 재입장 차단, 진행 기준 결정 뒤 실제 P1 잔여
+
+[실제 예산·원문 공백·최신 통합 시험·다음](../../design/operating-pair-installed-readiness.md) · [검증](../../evidence/operating-pair-installed-readiness-2026-10-31.json).
+6개 quota bucket 모두 GPU2/2·tenant Credit exposure차단/자기 Unknown180이다. 원래 두 S1 operations0/current header/head 유지·원래 allocation/종료/반환 fact 부재를 확인했다. v4 운영 계약 유지·과거 Unknown의 새 source/닫힌 FD/빈 S1/SQL/timeout/새 project 우회0이다. source/raw 복구는 이미 존재하는 원문만 전달할 수 있다.
+최신4전체파일 소스/기존933 설치 각56통과·별도 actor 자식6각통과/미가산·정상/응답 유실·재시작/source철회·같은 signed S1→로컬 HTTP/새PG→독립 심사·기존 비영 정산·claim을 검증했다. 제품/회계 변경0·TEST 자식 import환경/5제품 경로·SHA 검증만 보완했다. 전체33,739 수집만·신규 CPU2·audit138다. TEST GPU/native를 실제 수용으로 표시하지 않는다.
+**다음 필수 P1-O3/R2:** 기존 pilot/Unknown/원문을 보존한 독립 신규 설치 수용으로 진행 기준을 전환할지 사용자 답변이 먼저다. 답변 전 새 설치/tenant/project/예약/source/실행0이다. 승인되면 정확한 namespace/DB/역할·자격 목적지/host 영향을 대조하고 보정 NRI endpoint의 실제 raw/headACK/current/유실·재전송·재시작/GPU/TLS/운영 종료·심사·기존 비영 정산/다중노드 → 그 같은 설치의 P2 공식 여정 → P3 배포/장애/복구/RC·최종 고정 전수다. 권한/H200/내부 backing 연구를 새 gate로 붙이거나 완료 준비/선택 기능을 반복하지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 LWS/member 수용·관측 입력 보완, 독립 증거/GPU 정산 잔여
 
 [구현·실제 수용/잔여·시험·복구](../../design/operating-observer-independent-advance.md) · [검증](../../evidence/operating-observer-independent-advance-2026-10-31.json).
 실제 route/start·LWS/서로 다른 노드 member2까지 수용했다. 관측 prepare의 hostname/고정 IPv4 계약 불일치로 source 등록/NRI/native GPU/비영 정산0이다. 양 노드 정적 API 주소의 provider IO/키/예약 전 검사·독립 metadata advance의 중복 native poll 분리를 구현·원래 current/권한/CAS/시간/회계 유지·보정 IP TLS 두 노드 수용이다. 최종4전체파일 양 환경 각133통과·새26·전체33,737 수집만/전수0·audit276다.

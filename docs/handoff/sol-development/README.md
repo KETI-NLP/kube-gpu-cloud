@@ -1,6 +1,13 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 실제 LWS/member 수용·관측 주소 보완·Unknown 보존
+## v0.829 후속 현재 — 현재 예산 차단 확인·설치본 운영 정산 통합/시험 도구 보완
+
+[구현·실제 현재성·시험·다음](../../design/operating-pair-installed-readiness.md) · [검증](../../evidence/operating-pair-installed-readiness-2026-10-31.json).
+실제6 quota GPU cap2/reserved2·tenant exposure차단/자기 Unknown180을 확인했다. a3c6ce13은 rev6 ExecutionUnknown·Group91ab869c/ApiAbsent·예약 active·미반환 검증·정산0이다. 양 원래 S1 readonly/header/head 유지/operations0·기존 부분 source키/원문 보존이다. v4 운영 설정과 실제 종료/반환 원문은 다르며 새 source/빈 S1로 소급 정산하지 않는다. 더 높은 권한/물리 backing 연구가 새 gate는 아니다.
+설치 Python 자식의 pytest 경로 누락을 부모와 같은 실제 import 순서·5제품 파일 경로/SHA 대조로 수정했다. 기존 통합/actor 본문 AST·제품/중앙 회계 유지·4전체파일 양 환경 각56통과·별도 자식6각통과/부모 미가산·같은4,671 SHA/JUnit·전체33,739 수집만·audit138/직전276 SHA다. 로컬 signed S1/HTTP/새PG/심사/기존 비영 정산/claim 검증이며 GPU/NRI/native 양성은 TEST다.
+**다음:** 기존 pilot/Unknown/원문을 보존한 독립 신규 설치 수용 기준 전환 여부의 사용자 답변을 확인한다. 답변 전 새 설치/project/tenant/예약/source/실행0·Unknown/SQL/예산 우회0이다. 승인된 정확한 대상/자격 목적지/host 범위를 대조해 P1 실제 관측/GPU/운영 정산/다중노드 → 그 같은 설치의 P2 공식 여정 → P3 복구/RC·최종 전수다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 LWS/member 수용·관측 주소 보완·Unknown 보존
 
 [실제 결과·구현·시험·보존·다음](../../design/operating-observer-independent-advance.md) · [검증](../../evidence/operating-observer-independent-advance-2026-10-31.json).
 실제 원래 양쪽 bootstrap과 중앙 reserve/prepare/정책 CAS3/route/start·LWS/서로 다른 노드 member2를 수용했다. NRI 고정 IPv4 계약에 hostname을 전달해 관측 준비가 거절됐다. source/NRI/publisher/raw/headACK/native bind·activate·Run/사용자 GPU/TLS/비영 정산0이다. metadata advance의 중복 native poll 분리와 양쪽 주소의 예약 전 거절을 구현·원래 권한/current/CAS/회계/시간 계약 유지·기존 IP의 실제 TLS 두 노드 확인이다.

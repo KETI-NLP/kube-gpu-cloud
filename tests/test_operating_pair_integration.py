@@ -7,6 +7,8 @@ No replacement history provider, central receipt, accountant or SQL mutation.
 
 # ruff: noqa: F811
 
+import hashlib
+import importlib.util
 import json
 import os
 import shutil
@@ -50,6 +52,57 @@ from test_user_serving_metering import metered_user  # noqa: F401
 from test_user_serving_observations import observed  # noqa: F401
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def product_imports():
+    """Pin the parent's actual product files, not a guessed source checkout."""
+    result = {}
+    for name in (
+        "gpu_platform",
+        "gpu_platform_agent",
+        "gpu_platform_client",
+        "gpu_platform_contracts",
+        "gpu_platform_evidence",
+    ):
+        spec = importlib.util.find_spec(name)
+        assert spec is not None and spec.origin is not None
+        path = Path(spec.origin).resolve()
+        result[name] = dict(path=str(path), sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+    return result
+
+
+def child_environment():
+    # The isolated installed Python intentionally has no pytest dependency.
+    # Inherit the SAME effective parent import order, including its explicitly
+    # appended test dependency path. Do not prepend a development product root.
+    env = os.environ.copy()
+    env["PYTHONPATH"] = os.pathsep.join(
+        dict.fromkeys(str(Path(p or ROOT).resolve()) for p in sys.path)
+    )
+    return env
+
+
+@pytest.mark.parametrize("inherited", ["", "TEST-wrong-inherited-path"])
+def test_CPU_child_uses_parent_product_files_and_pytest_without_environment_mutation(
+    monkeypatch, inherited
+):
+    monkeypatch.setenv("PYTHONPATH", inherited)
+    before = dict(os.environ)
+    env = child_environment()
+    assert dict(os.environ) == before
+    code = (
+        "import json,pytest;from test_operating_pair_integration import product_imports;"
+        "print(json.dumps(product_imports(),sort_keys=True))"
+    )
+    child = subprocess.run(
+        [sys.executable, "-B", "-c", code],
+        cwd=ROOT,
+        env=env,
+        capture_output=True,
+        timeout=20,
+        check=True,
+    )
+    assert json.loads(child.stdout) == product_imports()
 
 
 def retained_json(rows):
@@ -129,6 +182,7 @@ def actor(api, f, draft, rank, directory, evidence):
     socket_path = directory / f"{rank}.sock"
     value = dict(
         TEST_only=True,
+        product_imports=product_imports(),
         url=api.url,
         operator=api.h.operator,
         project_id=api.h.project,
@@ -148,7 +202,7 @@ def actor(api, f, draft, rank, directory, evidence):
         str(socket_path), family="AF_UNIX", authkey=b"TEST-only-operating-pair"
     ) as listener:
         listener._listener._socket.settimeout(1)  # TEST observation only; no release authority.
-        env = os.environ.copy()
+        env = child_environment()
         env["GPU_PLATFORM_TEST_OPERATING_ACTOR"] = str(context)
         args = [
             sys.executable,

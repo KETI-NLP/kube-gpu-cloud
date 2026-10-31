@@ -57,6 +57,11 @@ def scenario():
     assert path.stat().st_uid == os.getuid() and path.stat().st_mode & 0o077 == 0
     value = json.loads(path.read_bytes())
     assert value["TEST_only"] is True and value["url"].startswith("http://127.0.0.1:")
+    # Both real child processes must use the parent's exact current source OR
+    # exact installed product, never an accidental development-source bridge.
+    from test_operating_pair_integration import product_imports
+
+    assert product_imports() == value["product_imports"]
     return value
 
 

@@ -1,6 +1,13 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-31 현재 — 최종4파일 양 환경133·실제 LWS/member·Unknown 보존
+## 2026-10-31 현재 — 최신 설치본 운영 정산4파일 양 환경56·별도 자식6각/미가산
+
+[시험·현재 실제 차단·보존·다음](../../design/operating-pair-installed-readiness.md) · [검증](../../evidence/operating-pair-installed-readiness-2026-10-31.json).
+`test_operating_pair_integration`·`test_serving_operating_settlement`·`test_runtime_operating_review`·`test_operating_claim_release` 전체4파일 소스/별도933 각56수집/실행/통과·실패/오류/skip/잔여 TMP PG0·같은4,671 SHA/JUnit이다. 별도 pytest actor6각통과는 부모56에 더하지 않는다. 부모/자식5제품 실제경로/SHA·신규 CPU2의 import경로/부모 환경 비변경을 확인했다. 원래 integration/actor 본문 AST·제품/회계 유지다.
+실제 로컬 signed S1/HTTP/새PG/독립 심사·비영 정산/claim CAS·중앙 응답 유실/API 재시작/source 철회를 검증했다. GPU/root/NRI/native 양성은 TEST다. 전체33,739는 수집만/전수0·직전33,737 ID 보존·audit138/직전276 SHA다. 초기 설치본 진단21수집/18실행·통과/fixture오류3·exit2는 자기 TEST만 PID/start/UID/명령/가짜 KUBECONFIG 대조 후 SIGINT/PG 정리·최종 미가산이다. export current symlink 별칭 거절도 실제 시험 실패와 구분한다.
+실제는 공식 GET5회로6 quota GPU2/2·Unknown180/tenant차단·기존Group/예약 보존, 양 원래 S1 readonly operations0 재확인이다. 새 GPU/정산/등록0이다. 다음 실제 단계는 독립 신규 설치 수용 기준 전환에 대한 사용자 답변 뒤 P1 실제 관측/GPU/운영 정산/다중노드 → 동일P2/P3/RC·최종 전수다. 기존 Unknown을 소급 정산하거나 시험 정상값을 실제 권위로 쓰지 않는다.
+
+## 2026-10-31 이력 — 최종4파일 양 환경133·실제 LWS/member·Unknown 보존
 
 [시험·실제 증거 수준·정리·다음](../../design/operating-observer-independent-advance.md) · [검증](../../evidence/operating-observer-independent-advance-2026-10-31.json).
 `test_runtime_first_pilot_driver`·`test_runtime_first_serving`·`test_runtime_paired_observation_prepare`·`test_runtime_observer_process_owner` 전체4파일을 소스/별도 기존933 설치환경에서 각각133수집/실행/통과했다. 같은4,671 SHA/JUnit·실패/오류/skip/잔여 TMP PG0·합산0이다. 신규26은 독립 advance/실패3·owner6·실제 로컬 fork1·예약 전 native current 거절2·양 노드 주소7종 거절14다. 기존 graph/만료/source철회/응답 유실/부분 생성/원래 journal·재시작/native 순서도 포함한다.

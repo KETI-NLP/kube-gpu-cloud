@@ -1,6 +1,13 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 독립 관측과 native 효과 검사 분리·정적 주소 오류의 조기 거절
+## v0.829 후속 현재 — 예산 차단의 실제 원인 확인·현재 설치본의 원래 S1 정산 통합
+
+[구현·실제 진단·시험·다음](operating-pair-installed-readiness.md) · [검증](../evidence/operating-pair-installed-readiness-2026-10-31.json).
+같은 pilot의6 quota GPU2/2와 tenant Unknown180 집행 차단을 실제 조회했다. 더 높은 권한/재설치 반복으로 해결하지 않는다. 원래 두 S1 operations0·종료/반환 원문 부재를 다시 확인했다. 승인한 v4 운영 기준은 유지하며 내부 backing 연구를 되돌려 gate로 만들지 않는다. 과거 Unknown의 새 source/빈 S1/timeout/SQL 정산·예산/새 project 우회0이다.
+최신 별도 설치본의 자식 pytest 경로 누락은 TEST 부모와 같은 import 순서·5제품 경로/SHA 대조로 수정했다. 원래 통합/actor 시험 본문 AST·제품/회계 유지·4전체파일 소스/설치 각56통과·별도 자식6각통과/미가산·전체33,739 수집만이다. 로컬 S1/HTTP/PG/심사/정산·claim과 TEST GPU/native를 실제 수용으로 혼동하지 않는다.
+기존 pilot/Unknown/원문을 보존한 독립 신규 설치 수용으로 기준을 전환할지 사용자 답변이 필요하다. 답변 전 새 설치/tenant/project/예약/source/실행0이다. 승인 뒤 같은 실제 P1 관측/GPU/운영 정산/다중노드 → 동일P2/P3/RC·최종 전수 범위를 유지하며 선택 기능으로 종료를 미루지 않는다.
+
+## v0.829 후속 이력 — 독립 관측과 native 효과 검사 분리·정적 주소 오류의 조기 거절
 
 [실제 원인·구현·시험·정리·다음](operating-observer-independent-advance.md) · [검증](../evidence/operating-observer-independent-advance-2026-10-31.json).
 metadata 한 단계마다 양 native pipe를 반복 poll하던 결합만 제거했다. 같은 owner·관측 Group/source/권한·예약 및 각 native bind/activate/start 전 current/Ready는 유지한다. 실제 속도 개선은 아직 측정하지 않았다. 정적 NRI IPv4 주소 계약도 양 노드 provider IO/키/예약 전에 검사해 구성 오류를 늦게 발견하지 않도록 했다. DNS/시간/CAS/회계/권한 예외는 추가하지 않았다.

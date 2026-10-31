@@ -1,4 +1,13 @@
-# v0.829 후속 현재 — 실제 LWS/멤버 생성·관측 주소 조기 검사·issued Unknown 보존
+# v0.829 후속 현재 — 동일 pilot 입장 차단 확인·최신 설치본 운영 정산 통합 검증
+
+[구현·실제 진단·로컬 검증·다음](operating-pair-installed-readiness.md) · [검증](../evidence/operating-pair-installed-readiness-2026-10-31.json).
+현재 중앙6개 quota bucket 모두 GPU cap2/reserved2·tenant Credit exposure_blocked=true/자기 Unknown hold180을 확인했다. a3c6ce13/rev6 ExecutionUnknown·Group91ab869c/ApiAbsent·예약 active/미반환 검증·정산0/source0/latest_report없음 유지다. 이는 논리 예산이며 GPU 물리 사용 중이라는 증거가 아니다. 권한/드라이버 문제가 아니며 새 Draft/예약/tenant/project로 재시험하지 않았다.
+원래 두 S1을 현재 helper/boot에서 readonly 재확인·header/head 유지/operations0이다. v4 운영 계약은 유지하되 원래 allocation/종료·반환 fact가 없으면 기존 raw 복구도 만들 수 없다. 새 source/빈 S1/닫힌 FD로 소급 정산하지 않는다. 기존 Unknown/DB/원문을 보존한 **독립 신규 설치 수용의 검증 기준 전환 여부를 질문했으며 답변 전 새 설치/실행0**이다. 내부 backing 연구/H200/더 높은 kubeconfig를 새 gate로 붙이지 않는다.
+설치본 자식의 pytest 경로 누락을 TEST 도구에서 수정·부모/자식5제품 실제경로/SHA 대조를 추가했다. 기존 통합/actor 본문 AST·제품/회계/SQL은 유지다. 최신4전체파일 소스/별도933 각 **56수집/실행/통과**·별도 actor 자식6각통과/부모에 미가산·정상/응답 유실·API 재시작/source 철회·같은 signed S1/로컬 HTTP/새PG/심사/기존 비영 정산·claim을 검증했다. GPU/root/NRI/native 양성은 TEST이며 실제 GPU 수용이 아니다.
+전체 **33,739는 수집만/전수0**·신규 CPU2·같은4,671 SHA/JUnit·audit138/직전276 SHA다. 초기 진단18통과/fixture오류3·exit2는 자기 TEST만 확인 후 SIGINT/PG정리·최종 미가산이다. 보존35DB/SQL66/lock/원본11/동결45/제품933·기존 pilot/Unknown 유지·실제 새 source/GPU/정산0이다.
+다음 필수 P1-O3/R2는 **진행 기준의 사용자 답변** 뒤 승인된 정확한 신규 수용 범위를 대조해 실제 NRI/raw/headACK/current/유실·재전송·재시작·GPU/TLS·운영 종료/독립 심사/기존 비영 정산·다중노드 → 그 같은 설치의 P2 공식 여정 → P3 배포/장애/복구/RC·최종 전수다. 승인 없는 기준 변경·Unknown/SQL/예산 우회·완료 준비 반복0·첫 배포판 미완료·physical_backing_verified=false다.
+
+# v0.829 후속 이력 — 실제 LWS/멤버 생성·관측 주소 조기 검사·issued Unknown 보존
 
 [구현·실제 결과·정리·다음](operating-observer-independent-advance.md) · [검증](../evidence/operating-observer-independent-advance-2026-10-31.json).
 같은 실제 원래 두 bootstrap에서 중앙 reserve/prepare·정책 CAS3·route/start·LWS/서로 다른 노드의 scheduled member2까지 수용했다. 관측 준비가 NRI 고정 IPv4 계약에 hostname을 전달해 거절됐다. source 등록/NRI/publisher/raw/headACK·native bind/activate/start/Run·사용자 GPU/TLS·비영 정산0이다. 추가 권한/드라이버 문제가 아니다.

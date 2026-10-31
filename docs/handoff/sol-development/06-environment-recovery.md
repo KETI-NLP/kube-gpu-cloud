@@ -1,6 +1,14 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 실제 issued LWS의 Unknown 보존·두 원래 정상 종료/부분 source 보존
+## v0.829 후속 현재 — 실제 예산 잠금/원문 부재 재확인·기존 Unknown과 pilot 보존
+
+[실제 진단·로컬 검증·보존·다음](../../design/operating-pair-installed-readiness.md) · [검증](../../evidence/operating-pair-installed-readiness-2026-10-31.json).
+원래 cluster/node/helper/boot/pilot·system quota spec/used0·기존3정책·자기4UID 부재·원래 부분 source키 보존을 확인했다. 공식 CLI의 명시 pool GET5회로6 quota GPU2/2, 자기 Credit Unknown180/exposure차단, a3c6ce13/rev6 ExecutionUnknown·Group91ab869c/ApiAbsent·예약 active/미반환 검증/정산0/source0을 확인했다. 최초 기본pool생략 UnsupportedPool은 보존했으며 권한 문제로 확대하지 않았다.
+양 노드의 같은 원래 S1을 readonly로 다시 읽어 header/head/operations0·알려진 Pod mount 부재/빈 stage를 확인했다. 기존 v4 운영 설정은 유지하되 이미 기록된 fact/AllocationClose 없는 raw복구로 종료·반환을 만들어내지 않는다. 부분 source key/token은 직전 비공개 /tmp에 그대로 있다. 삭제/복사/등록/새 owner 채택0이며 원래 /tmp를 임의 삭제하지 않는다. API 부재/빈 S1/닫힌 FD는 반환·예산 해제 권위가 아니다.
+설치본 TEST 자식의 pytest 경로 누락을 수정한 뒤 최신4파일 양 환경 각56통과·별도 자식6각/미가산·전체33,739 수집만·audit138/직전276 SHA다. 초기 자기 TEST만 검증 후 SIGINT·새PG 모두 정리했으며 실제 사용자/native 프로세스는 종료하지 않았다. 실제 설치/DB/PVC/RBAC/host/driver/reset/reboot·새예약/source/GPU 작업0이다. SQL66/lock/원본11/동결45/보존35DB 유지다.
+다음 실제 진행에는 기존 pilot/Unknown/원문을 보존한 **독립 신규 설치 수용의 기준 전환 여부**에 대한 사용자 답변이 필요하다. 승인 전 새 project/tenant/설치나 예산/Unknown 우회를 하지 않는다. 승인 뒤 정확한 대상·역할·source/자격 목적지·host 범위를 대조해 P1 실제 관측/GPU/운영 반환·정산/다중노드 → 그 같은 설치의 P2 공식 여정 → P3 복구/RC·최종 전수다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 issued LWS의 Unknown 보존·두 원래 정상 종료/부분 source 보존
 
 [실제 실패·복구·구현·시험·다음](../../design/operating-observer-independent-advance.md) · [검증](../../evidence/operating-observer-independent-advance-2026-10-31.json).
 실제 deployment a3c6ce13/Group91ab869c는 route/start·LWS9c06149c/member2가 발행됐다. 관측 prepare가 hostname/IP 계약에 거절돼 source 등록/원격 NRI/publisher/native bind·activate·start/Run/GPU/비영 정산0이다. 정상 stop1 후 LWS/member API는 부재지만 현재 **rev6 ExecutionUnknown·Group ApiAbsent·예약 active·미반환 검증·Unknown hold180/정산0**이다. 이전 미전송 Stopped/Released와 구분하며 SQL/timeout/404/빈 S1/close로 해제하지 않는다.
