@@ -1,6 +1,13 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 현재 예산 차단 확인·설치본 운영 정산 통합/시험 도구 보완
+## v0.829 후속 현재 — 독립 R2 실제 설치·저장소 경계 수정/최종 관련 수용
+
+[설치·수정·검증 수준·다음](../../design/operating-independent-r2-acceptance.md) · [검증](../../evidence/operating-independent-r2-acceptance-2026-10-31.json).
+사용자 후속 승인으로 **gpu-platform-pilot-release-v0829-r2**를 새 독립 수용 기준으로 설치했다. 공식11명령exit0·schema066/DB5역할·별도 DB/archive·API/worker3 Ready·실제 TLS/운영자·사용자 CLI 수용이다. 기존 pilot/원래 S1·부분 source 키·Unknown180/6 quota GPU2/2는 보존했고 해제/채택하지 않았다.
+전수33,739수집/387실행/386통과/1경계실패에서 PG직접 import2곳을 기존 serving_metering port로 옮겼다. 같은 UoW/현재성/원자 회계·감사 유지다. 최종8파일 소스/새 설치 각112통과·별도 자식6각/미가산·새12포함, 설치/반입11파일247통과·전체33,751수집만·audit488이다.
+실제933/ceaac와 수정본 로컬933/3ab를 구분한다. 다음 P1-O3/R2는 같은 R2의 수정본 CAS반영·gateway/사용자 scope/source 연결·실제 GPU/LWS/raw/current/유실·재전송·재시작/운영 심사·기존 비영 정산/다중노드 → 동일P2/P3/RC·최종 전수다. 새 설치/host 준비 반복·과거 Unknown 소급0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 현재 예산 차단 확인·설치본 운영 정산 통합/시험 도구 보완
 
 [구현·실제 현재성·시험·다음](../../design/operating-pair-installed-readiness.md) · [검증](../../evidence/operating-pair-installed-readiness-2026-10-31.json).
 실제6 quota GPU cap2/reserved2·tenant exposure차단/자기 Unknown180을 확인했다. a3c6ce13은 rev6 ExecutionUnknown·Group91ab869c/ApiAbsent·예약 active·미반환 검증·정산0이다. 양 원래 S1 readonly/header/head 유지/operations0·기존 부분 source키/원문 보존이다. v4 운영 설정과 실제 종료/반환 원문은 다르며 새 source/빈 S1로 소급 정산하지 않는다. 더 높은 권한/물리 backing 연구가 새 gate는 아니다.

@@ -288,11 +288,11 @@ class RuntimePermissionService:
                 check(reservation is not None and reservation["state"] != "Released")
                 check(w["credit_enforced"] and u.credit_execution.mode(actor.tenant_id)["enabled"])
             if operating_read:
-                from gpu_platform.adapters.postgres.runtime_operating_review import retain
-
                 assert operating_query is not None
                 try:
-                    state = retain(u, actor, group, operating_query)
+                    state = u.serving_metering.retain_operating_history(
+                        u, actor, group, operating_query
+                    )
                     result = {
                         "profile": operating_review.PROFILE,
                         "request_sha256": digest(operating_query),

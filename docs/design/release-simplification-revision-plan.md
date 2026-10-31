@@ -1,6 +1,13 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 예산 차단의 실제 원인 확인·현재 설치본의 원래 S1 정산 통합
+## v0.829 후속 현재 — 독립 R2 설치 실제 수용·회귀 경계 결함 보정
+
+[실제 수용·변경·시험·다음](operating-independent-r2-acceptance.md) · [검증](../evidence/operating-independent-r2-acceptance-2026-10-31.json).
+후속 승인을 적용해 기존 pilot/Unknown을 보존한 **gpu-platform-pilot-release-v0829-r2**를 공식 create-only로 설치했다. migrate→owner bootstrap→check/schema066/DB5역할·API/worker3·TLS/설치 CLI 실제 수용, 기존 GET5의 quota6개 GPU2/2·Unknown180은 보존이다. 독립 기준 전환이며 기존 예산/SQL/새 project 우회가 아니다.
+전수 시도의33,739수집/387실행/386통과/1실패에서 application→PG 직접 import2개를 발견·기존 저장소 port로 보정했다. 중앙 current/retain·같은 UoW/lock·원자 회계/감사는 유지한다. 최종 소스/설치8전체파일 각112통과/별도 자식6미가산·새12포함, 설치/반입11파일247통과·33,751수집만이다.
+실제 새 설치933/ceaac와 수정 후 로컬933/3ab를 구분한다. 다음은 같은 R2의 수정본 CAS반영·실제 source/GPU/LWS/raw/심사·비영 정산/다중노드 → 동일P2/P3/RC·최종 전수다. 완료 node 설치/FIRST/cache·새 기준 반복·선택 backing 연구를 새 gate로 만들지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 예산 차단의 실제 원인 확인·현재 설치본의 원래 S1 정산 통합
 
 [구현·실제 진단·시험·다음](operating-pair-installed-readiness.md) · [검증](../evidence/operating-pair-installed-readiness-2026-10-31.json).
 같은 pilot의6 quota GPU2/2와 tenant Unknown180 집행 차단을 실제 조회했다. 더 높은 권한/재설치 반복으로 해결하지 않는다. 원래 두 S1 operations0·종료/반환 원문 부재를 다시 확인했다. 승인한 v4 운영 기준은 유지하며 내부 backing 연구를 되돌려 gate로 만들지 않는다. 과거 Unknown의 새 source/빈 S1/timeout/SQL 정산·예산/새 project 우회0이다.

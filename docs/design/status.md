@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — 동일 pilot 입장 차단 확인·최신 설치본 운영 정산 통합 검증
+# v0.829 후속 현재 — 승인된 독립 R2 실제 설치 수용·운영 원문 저장소 경계 수정
+
+[실제 설치·수정·시험·다음](operating-independent-r2-acceptance.md) · [검증](../evidence/operating-independent-r2-acceptance-2026-10-31.json).
+사용자 후속 승인에 따라 기존 pilot/Unknown/원문을 보존한 독립 신규 설치 수용으로 전환했다. 새 **gpu-platform-pilot-release-v0829-r2**에서 공식8phase/원래 Job3검사 총11exit0·별도 DB5Gi/archive1Gi·schema066/DB5역할·API/worker3 Ready/restart0·실제 TLS/운영자·사용자 CLI를 수용했다. 기존 pilot GET5로6 quota GPU2/2·Unknown180/정산0·ExecutionUnknown rev6 보존이다. SQL/timeout 해제·과거 source 채택0이다.
+실제 새 이미지는933/ceaac·d87 config로 offline 빌드/반입/ref/content/CPU smoke·자기5UID 정리를 수용했다. 이후 전체 회귀 **33,739수집/387실행/386통과/1경계실패**를 확인하고 application의 PostgreSQL 직접 import2곳을 기존 serving_metering port로 옮겼다. 같은 UoW/현재 source/head/raw lock·원자 회계/감사는 유지한다.
+수정 후8전체파일 소스/별도 offline 설치 **각112수집/실행/통과**·새 CPU12포함·별도 actor6각/미가산·같은4,674 SHA/JUnit, 설치/반입11전체파일 **247통과**다. 최신 전체 **33,751은 수집만/전수0**·중간실패 미가산·audit488/직전138 SHA다. 수정본933/3ab는 로컬 설치만 검증했고 실제 R2에는 아직 반영하지 않았다. 실제 GPU/NRI/raw/비영 정산/다중노드 수용이 아니다.
+다음 필수 **P1-O3/R2**: 수정본 중앙 image를 **같은 R2**에 현재 UID/CAS로 반영·gateway/사용자 scope/source·자격 목적지 연결 → 실제 raw/headACK/current/유실·재전송·재시작/GPU/LWS/TLS/운영 종료·독립 심사·기존 비영 정산/다중노드 → 그 같은 설치의 P2 공식 여정 → P3 배포/장애/복구/RC·최종 전수다. 기존 node933/FIRST/cache 재설치·새 기준 반복·내부 backing/H200/더 높은 권한 gate 추가0·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 동일 pilot 입장 차단 확인·최신 설치본 운영 정산 통합 검증
 
 [구현·실제 진단·로컬 검증·다음](operating-pair-installed-readiness.md) · [검증](../evidence/operating-pair-installed-readiness-2026-10-31.json).
 현재 중앙6개 quota bucket 모두 GPU cap2/reserved2·tenant Credit exposure_blocked=true/자기 Unknown hold180을 확인했다. a3c6ce13/rev6 ExecutionUnknown·Group91ab869c/ApiAbsent·예약 active/미반환 검증·정산0/source0/latest_report없음 유지다. 이는 논리 예산이며 GPU 물리 사용 중이라는 증거가 아니다. 권한/드라이버 문제가 아니며 새 Draft/예약/tenant/project로 재시험하지 않았다.

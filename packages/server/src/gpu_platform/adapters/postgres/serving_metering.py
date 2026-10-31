@@ -13,6 +13,22 @@ class ServingMetering:
     def __init__(self, conn):
         self.c = conn
 
+    def operating_histories_current(self, group):
+        """Recheck original history using this repository's caller-owned transaction."""
+        from gpu_platform.adapters.postgres.runtime_operating_review import current
+
+        return current(self.c, group)
+
+    def retain_operating_history(self, unit, actor, group, query):
+        """Keep retention, audit and current-head locks in the SAME original UoW."""
+        from gpu_platform.adapters.postgres.runtime_operating_review import retain
+
+        require(
+            unit.conn is self.c and unit.serving_metering is self,
+            "OperatingHistoryTransactionMismatch",
+        )
+        return retain(unit, actor, group, query)
+
     def current_receipt(self, group, settlement_id, reference, *, operating=False):
         """Reuse reconciliation on the SAME caller-owned UoW connection."""
         from gpu_platform.adapters.postgres.runtime_settlement_receipt import current_receipt

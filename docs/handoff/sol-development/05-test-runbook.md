@@ -1,6 +1,13 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-31 현재 — 최신 설치본 운영 정산4파일 양 환경56·별도 자식6각/미가산
+## 2026-10-31 현재 — 독립 R2 실제 설치·경계 수정8파일 양 환경112/설치·반입247
+
+[실행 결과·실패·구분·다음](../../design/operating-independent-r2-acceptance.md) · [검증](../../evidence/operating-independent-r2-acceptance-2026-10-31.json).
+최종8전체파일은 `test_boundaries_protocol`·`test_serving_operating_history_port`·`test_serving_release_candidate_adapter`·`test_serving_operating_settlement`·`test_runtime_operating_review`·`test_operating_pair_integration`·`test_serving_settlement_bridge`·`test_pilot_serving_authority_default`다. 소스/새 offline 설치 각112수집/실행/통과·새12포함·별도 actor6각/미가산·같은4,674 SHA/JUnit/잔여 TMP PG0이다. 정상/응답 유실·API 재시작/source 철회·같은 signed S1→실제 로컬 HTTP/새PG/원자 정산·claim을 검증했다. GPU/native/NRI 양성은 TEST다.
+공식 설치/반입11전체파일은 최신 소스247수집/실행/통과다. 새 R2 실제11설치명령exit0·DB5역할/TLS/CLI·원래5임시UID 정리는 pytest 수가 아니다. 실제933/ceaac와 로컬 수정본933/3ab를 구분한다.
+전수 실패는33,739수집/387실행/386통과/1경계실패다. 중간105/104/1 및 TEST 의존 경로 누락의0수집/0실행은 분리 보존·최종 미가산이다. 최신 전체33,751은 수집만/전수0이다. Ruff/format5·mypy4·diff·audit488 통과, SQL66/lock/원본11/동결45/보존35DB 유지다. 다음은 같은 R2 수정본 CAS반영·실제 P1→동일P2/P3/RC·최종 고정 전수다.
+
+## 2026-10-31 이력 — 최신 설치본 운영 정산4파일 양 환경56·별도 자식6각/미가산
 
 [시험·현재 실제 차단·보존·다음](../../design/operating-pair-installed-readiness.md) · [검증](../../evidence/operating-pair-installed-readiness-2026-10-31.json).
 `test_operating_pair_integration`·`test_serving_operating_settlement`·`test_runtime_operating_review`·`test_operating_claim_release` 전체4파일 소스/별도933 각56수집/실행/통과·실패/오류/skip/잔여 TMP PG0·같은4,671 SHA/JUnit이다. 별도 pytest actor6각통과는 부모56에 더하지 않는다. 부모/자식5제품 실제경로/SHA·신규 CPU2의 import경로/부모 환경 비변경을 확인했다. 원래 integration/actor 본문 AST·제품/회계 유지다.

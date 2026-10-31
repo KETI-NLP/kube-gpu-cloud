@@ -1,6 +1,13 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 동일 pilot 재입장 차단, 진행 기준 결정 뒤 실제 P1 잔여
+## v0.829 후속 현재 — 독립 R2 실제 설치 수용, 같은 설치의 실제 P1 잔여
+
+[실제 설치·회귀 결함 수정·다음](../../design/operating-independent-r2-acceptance.md) · [검증](../../evidence/operating-independent-r2-acceptance-2026-10-31.json).
+진행 기준 전환의 후속 승인을 적용해 **gpu-platform-pilot-release-v0829-r2** 공식 설치/분리5DB역할/schema066·TLS/설치 CLI·API/worker3 수용을 완료했다. 기존 pilot/Unknown180·6 quota GPU2/2·원문/부분 source는 보존이다. 승인 대기나 기존 Unknown 해제를 다음 gate로 반복하지 않는다.
+전체 시도33,739수집/387실행/386통과/1실패에서 application→PG import2곳을 기존 저장소 port로 보정했다. 소스/별도 설치8전체파일 각112통과·새12포함·별도 자식6미가산, 설치/반입11파일247통과다. 전체33,751은 수집만·actual933/ceaac와 로컬 수정본933/3ab 구분·audit488이다.
+**다음 필수 P1-O3/R2:** 수정본 중앙 image를 같은 R2에 현재 UID/CAS로 반영하고 gateway/사용자 scope·source/pin/자격 목적지를 이 설치에 연결한다. 기존 node933/FIRST/cache·닫힌 원래 FD/옛 S1을 반복/채택하지 않는다. 실제 NRI/raw/headACK/current/유실·재전송·재시작/GPU/LWS/TLS·운영 종료/독립 심사·기존 비영 정산/다중노드 → 그 같은 설치의 P2 공식 여정 → P3 배포/장애/복구/RC·최종 전수다. 새 기준 반복·권한/H200/backing 연구 gate 추가0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 동일 pilot 재입장 차단, 진행 기준 결정 뒤 실제 P1 잔여
 
 [실제 예산·원문 공백·최신 통합 시험·다음](../../design/operating-pair-installed-readiness.md) · [검증](../../evidence/operating-pair-installed-readiness-2026-10-31.json).
 6개 quota bucket 모두 GPU2/2·tenant Credit exposure차단/자기 Unknown180이다. 원래 두 S1 operations0/current header/head 유지·원래 allocation/종료/반환 fact 부재를 확인했다. v4 운영 계약 유지·과거 Unknown의 새 source/닫힌 FD/빈 S1/SQL/timeout/새 project 우회0이다. source/raw 복구는 이미 존재하는 원문만 전달할 수 있다.

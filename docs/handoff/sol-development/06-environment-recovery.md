@@ -1,6 +1,13 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 실제 예산 잠금/원문 부재 재확인·기존 Unknown과 pilot 보존
+## v0.829 후속 현재 — 독립 R2 설치 보존·기존 Unknown 보존/수정본 반영 잔여
+
+[현재 실제 설치·보존·시험·다음](../../design/operating-independent-r2-acceptance.md) · [검증](../../evidence/operating-independent-r2-acceptance-2026-10-31.json).
+새 수용 기준은 **gpu-platform-pilot-release-v0829-r2 / UID d3729620-5208-4260-83f1-9a830a6b6174**다. trial UID97ba89c3·공식 create-only journal/원래 Job3의exit0/schema066/DB5역할·별도5Gi/1Gi PVC·API/worker3 Ready·실제 TLS/CLI를 수용했다. 기존14namespace와 새 trial UID 보존을 검사했다. 새 bundle/key/receipt/history는 소유자 전용 `.local/regression-evidence/operating-independent-r2-20261031/install/`에 보존·비밀 출력/커밋0이다. `/tmp` 삭제로 새 key/bootstrap을 재생성하거나 외래 객체를 채택하지 않는다.
+실제 image933/ceaac·d87 config의 기존 승인 TLS 반입/ref/content/CPU smoke·원래 자기5UID 정리 완료다. node/helper/boot/host933/FIRST/cache는 보존했다. 기존 v0829의 GET5로 ExecutionUnknown rev6/ApiAbsent·예약 active/미반환 검증·Unknown180/정산0·6 quota GPU2/2를 다시 확인했다. 부분 source키/과거 S1 채택·소급 정산·SQL/timeout 해제0이다.
+전체 회귀의 import경계 실패를 기존 repository port로 수정했고 소스/별도 설치 각112통과·설치/반입247통과·별도 자식6미가산이다. 최신 수정본933/3ab는 로컬 설치만 검증·실제 R2 rollout은 아직0이다. 다음은 같은 R2의 수정본 UID/CAS 반영 및 실제 source/GPU/LWS/비영 정산/다중노드 → 동일P2/P3/RC다. 새 설치 반복·과거 native FD 채택·더 높은 권한/backing 연구 gate 추가0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 예산 잠금/원문 부재 재확인·기존 Unknown과 pilot 보존
 
 [실제 진단·로컬 검증·보존·다음](../../design/operating-pair-installed-readiness.md) · [검증](../../evidence/operating-pair-installed-readiness-2026-10-31.json).
 원래 cluster/node/helper/boot/pilot·system quota spec/used0·기존3정책·자기4UID 부재·원래 부분 source키 보존을 확인했다. 공식 CLI의 명시 pool GET5회로6 quota GPU2/2, 자기 Credit Unknown180/exposure차단, a3c6ce13/rev6 ExecutionUnknown·Group91ab869c/ApiAbsent·예약 active/미반환 검증/정산0/source0을 확인했다. 최초 기본pool생략 UnsupportedPool은 보존했으며 권한 문제로 확대하지 않았다.

@@ -48,14 +48,13 @@ class ServingReleaseCandidateAdapter:
             "created_at": publisher["created_at"].isoformat(),
         }
         if body.get("kind") == OPERATING_KIND:
-            from gpu_platform.adapters.postgres.runtime_operating_review import current
             from gpu_platform.domain.models import Problem
             from gpu_platform.domain.serving_release_candidates import (
                 operating_candidate_assessment,
             )
 
             try:
-                histories = current(u.conn, group)
+                histories = u.serving_metering.operating_histories_current(group)
             except (Problem, ValueError, KeyError, TypeError):
                 histories = []
             return operating_candidate_assessment(
