@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-31 현재 — native compute mount13파일 회귀·actual ELF 읽기 구분
+## 2026-10-31 현재 — Pod mount63파일 양 환경 회귀·실제 GPU 미수용
+
+[계약·실패·시험·다음](../../design/operating-pod-native-mounts.md) · [검증](../../evidence/operating-pod-native-mounts-2026-10-31.json).
+신규39는 real local FD/O_PATH·원래 OCI/전체 인계·소실/변조/32 동시 조회/fork/재채택 거절이다. Pod·중앙·장치·CNI/lease/TMPFS/group은 TEST다. 초기 fixture/Start 정적 오류·중단8묶음·자기 TMP PG1정리를 분리 보존하고 최종에 가산하지 않는다. Ruff/format9·scoped mypy7 통과·standalone Go0이다.
+관련63전체파일과 별도 새933/ceaac offline 설치본이 각각2,514수집/실행/통과·합산0·같은4,642 SHA·신규39다. 전체33,474는 수집만/전수0·직전33,435 ID 유지다.
+고정7wheel/31의존성·paired6·v6 capsule각45입력/공개9공급물·audit329/직전107 전체참조·SQL66/lock/원본11/동결45·보존35DB 경계를 유지했다.
+실제 현재 cluster/node/helper/boot/권한은 metadata로 확인했다. 이번 host 설치·native/GPU/LWS/TLS/정산0·첫 배포판 미완료·physical_backing_verified=false다.
+
+다음 P1-O3/R2: 완전 actual template에 독립 compute·member LWS/TLS·Pod recipe를 연결하고 필요한 최종 공급/현재 공간·권한·source/pin을 확인한다. 같은 원래 installer/Go child/live FD의 실제 startup/GPU/LWS/TLS·raw/headACK/current·유실/재전송/재시작·기존 원자정산/지원 다중노드 → 동일P2/P3/RC·최종 전수다. 완료 준비를 무조건 반복하거나 가짜 Group/FD·Unknown 강제 해제로 우회하지 않는다.
+
+## 2026-10-31 이력 — native compute mount13파일 회귀·actual ELF 읽기 구분
 
 [구현·시험·실제/로컬 경계·다음](../../design/operating-native-compute-mounts.md) · [검증](../../evidence/operating-native-compute-mounts-2026-10-31.json).
 신규48은 작성→기존 compiler/member→원래 managed OCI/full GPUSpec(TEST)·ELF/경로/중간변경·current11지점 유실·32경쟁/재개방 거절이다. 초기44/4 fixture 오류와 보정48 예비 통과, yaml/414 실제 읽기 실패를 최종과 분리 보존했다.

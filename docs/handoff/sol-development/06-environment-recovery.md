@@ -1,6 +1,16 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 기존932/a1c·FIRST/cache 보존, 실제 공개 입력만 읽기
+## v0.829 후속 현재 — 새933/ceaac offline 보존·기존 host/FIRST/cache 불변
+
+[계약·실패·시험·다음](../../design/operating-pod-native-mounts.md) · [검증](../../evidence/operating-pod-native-mounts-2026-10-31.json).
+공급물은 backup의 .local/release-pod-mounts-ceaac8780d3a에 보존했다. 새 노드 설치는0이다. 결함 소스 중간8묶음은 미집계·TEST catch가 SIGINT를 삼킨1개는 원래 PID 확인 후 종료/그 새 TMP PG만 정상 중지·파일 보존이다. 기존35DB·Unknown/Credit·source·host 권한은 변경하지 않았다. /tmp 전체 삭제나 닫은 native probe 재채택은 하지 않는다.
+관련63전체파일과 별도 새933/ceaac offline 설치본이 각각2,514수집/실행/통과·합산0·같은4,642 SHA·신규39다. 전체33,474는 수집만/전수0·직전33,435 ID 유지다.
+고정7wheel/31의존성·paired6·v6 capsule각45입력/공개9공급물·audit329/직전107 전체참조·SQL66/lock/원본11/동결45·보존35DB 경계를 유지했다.
+실제 현재 cluster/node/helper/boot/권한은 metadata로 확인했다. 이번 host 설치·native/GPU/LWS/TLS/정산0·첫 배포판 미완료·physical_backing_verified=false다.
+
+다음 P1-O3/R2: 완전 actual template에 독립 compute·member LWS/TLS·Pod recipe를 연결하고 필요한 최종 공급/현재 공간·권한·source/pin을 확인한다. 같은 원래 installer/Go child/live FD의 실제 startup/GPU/LWS/TLS·raw/headACK/current·유실/재전송/재시작·기존 원자정산/지원 다중노드 → 동일P2/P3/RC·최종 전수다. 완료 준비를 무조건 반복하거나 가짜 Group/FD·Unknown 강제 해제로 우회하지 않는다.
+
+## v0.829 후속 이력 — 기존932/a1c·FIRST/cache 보존, 실제 공개 입력만 읽기
 
 [구현·시험·실제/로컬 경계·다음](../../design/operating-native-compute-mounts.md) · [검증](../../evidence/operating-native-compute-mounts-2026-10-31.json).
 같은 helper/boot/권한에서 CDI/runtime 공개 구조와 ELF각5개만 읽었다. dependency 설치·driver/host/RBAC/source/DB/service/GPU 변경0이다. 원래 stdin carrier로 URL414만 보정했다. 제품 package/paired/capsule/기존 FIRST·cache 재작성0이다.

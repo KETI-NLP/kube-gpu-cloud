@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 기존 OCI 작성기 재사용·불필요한 CDI/hook 권한 확대0
+## v0.829 후속 현재 — 생성/정리 분리·원래 Pod FD로 writable 연결
+
+[계약·실패·시험·다음](operating-pod-native-mounts.md) · [검증](../evidence/operating-pod-native-mounts-2026-10-31.json).
+일반 writable source 거절은 유지하고 해당 원래 Pod 객체만 연결했다. 기존 종료 로그 FD를 빌리고 기존 OCI/GPUSpec/인계를 재사용한다. 새 회계기·source·journal·hook/RBAC 권한은 없다.
+관련63전체파일과 별도 새933/ceaac offline 설치본이 각각2,514수집/실행/통과·합산0·같은4,642 SHA·신규39다. 전체33,474는 수집만/전수0·직전33,435 ID 유지다.
+고정7wheel/31의존성·paired6·v6 capsule각45입력/공개9공급물·audit329/직전107 전체참조·SQL66/lock/원본11/동결45·보존35DB 경계를 유지했다.
+실제 현재 cluster/node/helper/boot/권한은 metadata로 확인했다. 이번 host 설치·native/GPU/LWS/TLS/정산0·첫 배포판 미완료·physical_backing_verified=false다.
+
+다음 P1-O3/R2: 완전 actual template에 독립 compute·member LWS/TLS·Pod recipe를 연결하고 필요한 최종 공급/현재 공간·권한·source/pin을 확인한다. 같은 원래 installer/Go child/live FD의 실제 startup/GPU/LWS/TLS·raw/headACK/current·유실/재전송/재시작·기존 원자정산/지원 다중노드 → 동일P2/P3/RC·최종 전수다. 완료 준비를 무조건 반복하거나 가짜 Group/FD·Unknown 강제 해제로 우회하지 않는다.
+
+## v0.829 후속 이력 — 기존 OCI 작성기 재사용·불필요한 CDI/hook 권한 확대0
 
 [구현·시험·실제/로컬 경계·다음](operating-native-compute-mounts.md) · [검증](../evidence/operating-native-compute-mounts-2026-10-31.json).
 원래 전용 overlay가 CDI/defaults를 생략함을 대조했다. 새 hook·MPS/persistence socket·그래픽/RDMA·loader env를 열지 않고 계산용 원래 입력만 명시했다. 새 회계기/상태 권위는 없다.

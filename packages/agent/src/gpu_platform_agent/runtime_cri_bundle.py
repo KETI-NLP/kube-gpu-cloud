@@ -22,6 +22,7 @@ from gpu_platform_agent.runtime_provision import (
     InitialBundle,
     ProvisionError,
     check,
+    mount_source_pin,
     network_pin,
     resolved_environment,
     source_pin,
@@ -147,6 +148,7 @@ def handoff_bundle(
     anchor_sha256,
     gpu_managed=False,
     network_membership=None,
+    pod_mounts=None,
 ):
     """Input from the installed sole creator, NOT a shim argv-selected provider.
 
@@ -170,6 +172,14 @@ def handoff_bundle(
         check(target.binding.runtime_class is not None and callable(creation_lease))
         check(type(program) is ServingProgram and program.watchdog_sha256 == WATCHDOG_SHA256)
         check(type(image) is ImageRootfs and type(directory_pin) is DirectoryPin)
+        if pod_mounts is not None:
+            from gpu_platform_agent.runtime_pod_mounts import OriginalPodMounts
+
+            check(gpu_managed and type(pod_mounts) is OriginalPodMounts)
+            check(pod_mounts.execution.gpu_lease is creation_lease)
+            check(pod_mounts.execution.network is network_namespace)
+            check(pod_mounts.execution.upstream is api)
+            pod_mounts.check(target, mounts)
         if expected_spec_sha256 is None:
             from gpu_platform_agent.runtime_creator_lease import (
                 OriginalGPUCreationLease,
@@ -225,6 +235,8 @@ def handoff_bundle(
                     check(observed_spec_sha256 == expected_spec_sha256)
                 final = replace(target, spec_sha256=observed_spec_sha256)
                 body = decode_json(raw, "original shim OCI")
+                if pod_mounts is not None:
+                    check(body["hostname"] == pod_mounts.hostname)
                 root = body["root"]["path"]
                 check(root == image.root or root == "rootfs")
                 approval = GPUSpec.prepare(
@@ -239,7 +251,12 @@ def handoff_bundle(
                 )
                 plan = DeadlinePlan(final, anchor_sha256, gpu_managed=gpu_managed)
                 pins = tuple(
-                    (m["source"], source_pin(m["source"]))
+                    (
+                        m["source"],
+                        source_pin(m["source"])
+                        if pod_mounts is None
+                        else mount_source_pin(m["source"], pod_mounts),
+                    )
                     for m in decode_json(approval.mounts_json.encode(), "managed mounts")
                     if m["type"] == "bind"
                 )
@@ -276,7 +293,9 @@ def handoff_bundle(
                 )
             finally:
                 os.close(leaf)
-            result = InitialBundle(final, plan, approval, directory, directory_pin, pins, net, api)
+            result = InitialBundle(
+                final, plan, approval, directory, directory_pin, pins, net, api, pod_mounts
+            )
             result.current()
             if network is not None:
                 check(network.application_path(final, network_membership) == network_namespace)

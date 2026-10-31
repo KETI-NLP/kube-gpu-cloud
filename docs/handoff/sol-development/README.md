@@ -1,6 +1,16 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 계산용 native mount 입력·실제 ELF 읽기 대조 완료
+## v0.829 후속 현재 — Pod mount 로컬 연결·새933 공급물 검증
+
+[계약·실패·시험·다음](../../design/operating-pod-native-mounts.md) · [검증](../../evidence/operating-pod-native-mounts-2026-10-31.json).
+최신 status/remaining과 이번 Pod mount 설계·증거를 우선한다. real local FD/원래 renderer·bundle 양성, 명시적 TEST 포트와 미수용 actual GPU를 구분한다.
+관련63전체파일과 별도 새933/ceaac offline 설치본이 각각2,514수집/실행/통과·합산0·같은4,642 SHA·신규39다. 전체33,474는 수집만/전수0·직전33,435 ID 유지다.
+고정7wheel/31의존성·paired6·v6 capsule각45입력/공개9공급물·audit329/직전107 전체참조·SQL66/lock/원본11/동결45·보존35DB 경계를 유지했다.
+실제 현재 cluster/node/helper/boot/권한은 metadata로 확인했다. 이번 host 설치·native/GPU/LWS/TLS/정산0·첫 배포판 미완료·physical_backing_verified=false다.
+
+다음 P1-O3/R2: 완전 actual template에 독립 compute·member LWS/TLS·Pod recipe를 연결하고 필요한 최종 공급/현재 공간·권한·source/pin을 확인한다. 같은 원래 installer/Go child/live FD의 실제 startup/GPU/LWS/TLS·raw/headACK/current·유실/재전송/재시작·기존 원자정산/지원 다중노드 → 동일P2/P3/RC·최종 전수다. 완료 준비를 무조건 반복하거나 가짜 Group/FD·Unknown 강제 해제로 우회하지 않는다.
+
+## v0.829 후속 이력 — 계산용 native mount 입력·실제 ELF 읽기 대조 완료
 
 [구현·시험·실제/로컬 경계·다음](../../design/operating-native-compute-mounts.md) · [검증](../../evidence/operating-native-compute-mounts-2026-10-31.json).
 최신 status/remaining과 이번 원래 compute mount 설계/증거를 우선한다. 실제 읽기 양성과 local TEST renderer/native 양성 및 미완료 전체 실행을 구분한다.

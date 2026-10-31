@@ -92,7 +92,10 @@ class OriginalGPUHostMemberAssembly:
         check(native_inputs.runtime is runtime and native_inputs.lease is creation_lease)
         check(type(factory) is type(handoff) is dict)
         check(factory.get("creation_lease") is handoff.get("creation_lease") is creation_lease)
-        check(not handoff.keys() & {"directory", "directory_pin", "allocation", "program", "image"})
+        check(
+            not handoff.keys()
+            & {"directory", "directory_pin", "allocation", "program", "image", "pod_mounts"}
+        )
         check(handoff.get("gpu_managed") is True)
         check("network_membership" not in handoff)  # Only SAME graph below may supply it.
         check(not factory.keys() & {"gpu_host_runtime", "gpu_kernel_policy", "gpu_native_inputs"})
@@ -245,6 +248,7 @@ class OriginalGPUHostMemberAssembly:
                         plan, target, handoff.get("expected_spec_sha256")
                     )
                 }
+                handoff = handoff | self.producer.mount_inputs(target, self.handoff["mounts"])
             if type(handoff.get("network_namespace")) is OriginalSandboxCNI:
                 handoff = handoff | {"network_membership": self.graph}
             bundle = self.bundle_root + "/" + target.container_id

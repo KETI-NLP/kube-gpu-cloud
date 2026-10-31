@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — base/driver 입력 작성 완료, 실제 Pod writable volume 연결이 다음
+## v0.829 후속 현재 — Pod native mount 로컬 연결 완료, 실제 종단 수용 잔여
+
+[계약·실패·시험·다음](../../design/operating-pod-native-mounts.md) · [검증](../../evidence/operating-pod-native-mounts-2026-10-31.json).
+P1-O3/R2의 scratch/hosts/종료 로그/DNS/hostname 로컬 연결은 완료했다. 이를 또 다음 구현으로 반복하지 않는다. 현재 실제 member·권한·source/native 생애·GPU/정산 수용은 남아 있다.
+관련63전체파일과 별도 새933/ceaac offline 설치본이 각각2,514수집/실행/통과·합산0·같은4,642 SHA·신규39다. 전체33,474는 수집만/전수0·직전33,435 ID 유지다.
+고정7wheel/31의존성·paired6·v6 capsule각45입력/공개9공급물·audit329/직전107 전체참조·SQL66/lock/원본11/동결45·보존35DB 경계를 유지했다.
+실제 현재 cluster/node/helper/boot/권한은 metadata로 확인했다. 이번 host 설치·native/GPU/LWS/TLS/정산0·첫 배포판 미완료·physical_backing_verified=false다.
+
+다음 P1-O3/R2: 완전 actual template에 독립 compute·member LWS/TLS·Pod recipe를 연결하고 필요한 최종 공급/현재 공간·권한·source/pin을 확인한다. 같은 원래 installer/Go child/live FD의 실제 startup/GPU/LWS/TLS·raw/headACK/current·유실/재전송/재시작·기존 원자정산/지원 다중노드 → 동일P2/P3/RC·최종 전수다. 완료 준비를 무조건 반복하거나 가짜 Group/FD·Unknown 강제 해제로 우회하지 않는다.
+
+## v0.829 후속 이력 — base/driver 입력 작성 완료, 실제 Pod writable volume 연결이 다음
 
 [구현·시험·실제/로컬 경계·다음](../../design/operating-native-compute-mounts.md) · [검증](../../evidence/operating-native-compute-mounts-2026-10-31.json).
 독립 base8·BASE6·계산 RO14와 실제 두 노드 ELF각5 입력을 확인했다. 전체 실제 template는 미완료다. 현재 writable 종료 로그와 일반 source_pin 불일치를 로컬 재현했으므로 원래 보유 FD/current graph로 연결해야 한다.

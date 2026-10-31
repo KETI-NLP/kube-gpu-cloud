@@ -85,7 +85,10 @@ def source(inputs, image_native, tmp_path, monkeypatch, request):
     )
     e.raw = b"explicit TEST installation"
     e.value = dict(
-        gpu=dict(runtime_environment=json.loads(kw["program"].runtime_environment_json)),
+        gpu=dict(
+            runtime_environment=json.loads(kw["program"].runtime_environment_json),
+            mounts=kw["mounts"],
+        ),
         native=dict(anchor_sha256=kw["anchor_sha256"]),
         rpc=dict(pod_name="original-pod"),
     )

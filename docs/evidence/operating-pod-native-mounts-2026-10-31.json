@@ -1,0 +1,112 @@
+{
+  "base_commit": "71690a4d3b33917d6a39840f1dd47df795067866",
+  "development": {
+    "initial_fixture_errors_and_static_Start_bug_preserved": true,
+    "interrupted_cohorts_excluded_from_final": 8,
+    "SIGINT_swallowed_by_TEST_catch_then_exact_PID_SIGTERM": 1,
+    "own_new_TMP_PostgreSQL_stopped": 1,
+    "final_cohorts_interrupted": false,
+    "initial_packaging_and_wrapper_import_failures_preserved": true,
+    "first_recovery_guard_failure_preserved": true
+  },
+  "schema": 66,
+  "date": "2026-10-31",
+  "implementation": {
+    "recipe_profile": "runtime-original-pod-native-mounts/v1",
+    "same_original_execution_and_Run_Create_CNI_FDs": true,
+    "borrowed_original_termination_O_PATH": true,
+    "qualified_native_bind_destinations": [
+      "/tmp",
+      "/etc/hosts",
+      "/dev/termination-log",
+      "/etc/resolv.conf",
+      "/etc/hostname"
+    ],
+    "default_generic_writable_source_rejection_unchanged": true,
+    "same_original_renderer_GPUSpec_handoff_InitialBundle": true,
+    "new_accountant_source_journal_or_authority": false,
+    "creation_Start_current_checks_separate_from_own_metadata_close": true
+  },
+  "related": {
+    "whole_files": 63,
+    "collected": 2514,
+    "executed": 2514,
+    "passed": 2514,
+    "failure": 0,
+    "error": 0,
+    "skipped": 0,
+    "tmp_PG_pidfiles": 0
+  },
+  "installed": {
+    "whole_files": 63,
+    "collected": 2514,
+    "executed": 2514,
+    "passed": 2514,
+    "failure": 0,
+    "error": 0,
+    "skipped": 0,
+    "tmp_PG_pidfiles": 0,
+    "product_source_bridge": false
+  },
+  "source_SHA_files": 4642,
+  "environments_not_summed": true,
+  "new_tests": 39,
+  "full_collection": {
+    "collected": 33474,
+    "executed": 0,
+    "passed": 0,
+    "previous33435_IDs_preserved": true
+  },
+  "evidence_level": {
+    "real_local_FD_inode_O_PATH_fork_and_original_producer_bundle": true,
+    "Pod_central_CNI_devices_lease_TMPFS_and_scratch_group_TEST_ports": true,
+    "actual_ARM_GPU_acceptance": false
+  },
+  "static": {
+    "Ruff_and_format_files": 9,
+    "scoped_mypy_files": 7,
+    "all_exit_zero": true,
+    "standalone_Go_tests": 0
+  },
+  "offline": {
+    "product_files": 933,
+    "payload_sha256": "ceaac8780d3a9c93520617076f2ebb5e4a2fad3537e750c4b8313c7ed869d7a9",
+    "product_wheels": 7,
+    "dependency_wheels": 31,
+    "fixed_build_tool_SHA_files": 161,
+    "TEST_packaging_files": 29,
+    "native_paired_binaries_built": 6,
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "capsule_original_artifacts_each": 45,
+    "public_delivery_artifacts": 9,
+    "directory": ".local/release-pod-mounts-ceaac8780d3a",
+    "host_installation": false
+  },
+  "actual_cluster": {
+    "same_original_cluster_subject_node_helper_UIDs_boots_and_current_permission": true,
+    "nodes": [
+      "workstation1",
+      "spark-6bd6"
+    ],
+    "metadata_GET_whoami_can_i_only": true,
+    "host_exec_native_daemon_GPU_LWS_TLS_or_settlement": false
+  },
+  "preservation": {
+    "SQL001_through066": true,
+    "uv_lock_original11_frozen45": true,
+    "prior_audit107_all_references": true,
+    "preserved35DB_access_start_or_migrate": false,
+    "existing_FIRST_cache_DB_worker_source_Unknown_Credit_unchanged": true
+  },
+  "private_audit": {
+    "directory": ".local/regression-evidence/operating-pod-mounts-final-20261031",
+    "references": 329,
+    "sha256": "ccca94b338fa0d17f2867734624d18b3e6ffd78c81fdaebabb7b6a776639e16e"
+  },
+  "next_ticket": "P1-O3/R2: full actual template + necessary final supply/current environment/space/source/pins -> same original installer/Go child/live FD actual startup/GPU/LWS/TLS/raw/headACK/current/loss-retry-restart/atomic settlement/multinode -> same P2/P3/RC/full regression",
+  "physical_backing_verified": false,
+  "first_release_complete": false
+}

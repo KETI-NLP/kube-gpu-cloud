@@ -83,6 +83,20 @@ class OriginalGPUOCIApproval:
         check(e.gpu_lease.sha256 == self.member_sha256)
         check(self.pin == self.identity())
 
+    def mount_inputs(self, target, base):
+        """Same retained original Pod FDs, never mutate installer mount policy."""
+        self.current()
+        e = self.execution
+        if "native_pod_mounts" not in e.value["rpc"]:
+            return dict(mounts=base)
+        from gpu_platform_agent.runtime_pod_mounts import OriginalPodMounts
+
+        check(type(e.pod_mounts) is OriginalPodMounts)
+        check(e.pod_mounts.execution is e)
+        mounts = e.pod_mounts.compose(base)
+        e.pod_mounts.check(target, mounts)
+        return dict(mounts=mounts, pod_mounts=e.pod_mounts)
+
     def original(self, plan, target, intent, network, image, user, create):
         """Only the currently active original Create RPC may ask for these bytes.
 
@@ -157,12 +171,13 @@ class OriginalGPUOCIApproval:
             )
             handoff = e.gpu.assembly.handoff
             check(handoff["api"] is e.upstream and handoff["network_namespace"] is e.network)
+            mount_inputs = self.mount_inputs(target, handoff["mounts"])
             policy = GPUSpec.prepare(
                 target,
                 intent,
                 handoff["mapping"],
                 root="rootfs",
-                mounts=handoff["mounts"],
+                mounts=mount_inputs["mounts"],
                 network_namespace=path,
                 program=program,
             )
@@ -171,6 +186,7 @@ class OriginalGPUOCIApproval:
                 policy,
                 DeadlinePlan(target, handoff["anchor_sha256"], gpu_managed=True),
                 resolved_environment(e.upstream, target, program),
+                **({"hostname": e.pod_mounts.hostname} if "pod_mounts" in mount_inputs else {}),
             )
             after = decode_json(e.preparation.observed_pod(name), "original GPU Create Pod")
             check(pod_view(before) == pod_view(after))

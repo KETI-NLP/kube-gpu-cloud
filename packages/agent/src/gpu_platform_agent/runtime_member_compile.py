@@ -9,6 +9,7 @@ import base64
 import hashlib
 import json
 import os
+import tomllib
 from contextlib import ExitStack
 
 from gpu_platform_evidence import canonical
@@ -55,6 +56,11 @@ def _compile_policies(value, *, sandbox_config, create_config, runtime_config, p
     check(len(raw) <= 1048576)
     value = json.loads(raw)
     check(type(value) is dict and value.get("profile") == PROFILE)
+    if "native_pod_mounts" in value["rpc"]:
+        from gpu_platform_agent.runtime_pod_mounts import declaration as pod_mounts
+
+        policy = pod_mounts(value["rpc"]["native_pod_mounts"])
+        check(tomllib.loads(runtime_config.decode())["root"] == policy["daemon_root"])
     slots = (
         (value["sandbox"], "options_base64"),
         (value["gpu"], "options_base64"),

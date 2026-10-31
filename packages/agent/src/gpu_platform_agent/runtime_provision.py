@@ -13,6 +13,7 @@ import hashlib
 import os
 import stat
 from dataclasses import dataclass, field, replace
+from typing import TYPE_CHECKING
 
 from gpu_platform_contracts.workload_bindings import SecretBinding
 from gpu_platform_evidence import canonical
@@ -32,6 +33,10 @@ from gpu_platform_agent.runtime_permission_reader import (
     reference,
 )
 from gpu_platform_agent.runtime_program import ServingProgram
+
+if TYPE_CHECKING:
+    from gpu_platform_agent.runtime_pod_mounts import OriginalPodMounts
+
 from gpu_platform_agent.scoped_runc import (
     DirectoryPin,
     ScopedRunc,
@@ -219,6 +224,15 @@ def source_pin(path):
         return (s.st_dev, s.st_ino, s.st_uid, s.st_gid, s.st_mode, s.st_rdev)
 
 
+def mount_source_pin(path, pod_mounts=None):
+    if pod_mounts is None:
+        return source_pin(path)
+    from gpu_platform_agent.runtime_pod_mounts import OriginalPodMounts
+
+    check(type(pod_mounts) is OriginalPodMounts)
+    return pod_mounts.source_pin(path)
+
+
 def network_pin(path):
     with opened(path, directory=False) as fd:
         # NS_GET_NSTYPE; a regular file/symlink/other namespace is not a netns.
@@ -237,6 +251,7 @@ class InitialBundle:
     mount_pins: tuple
     net_pin: tuple
     api: object = field(repr=False, compare=False)
+    pod_mounts: "OriginalPodMounts | None" = field(default=None, repr=False, compare=False)
 
     def current(self):
         """Initial provisioning only; restore must use original signed bootstrap.
@@ -245,6 +260,13 @@ class InitialBundle:
         current provider. Pins do not prove immutable contents or sole ownership.
         """
         try:
+            if self.pod_mounts is not None:
+                from gpu_platform_agent.runtime_pod_mounts import OriginalPodMounts
+
+                check(type(self.pod_mounts) is OriginalPodMounts)
+                self.pod_mounts.check(
+                    self.target, decode_json(self.gpu_spec.mounts_json.encode(), "mounts")
+                )
             with opened(self.directory, directory=True) as fd:
                 self.directory_pin.matches(fd)
                 leaf = os.open(
@@ -254,9 +276,14 @@ class InitialBundle:
                     raw = file_bytes(leaf, 1048576)
                 finally:
                     os.close(leaf)
+            if self.pod_mounts is not None:
+                check(decode_json(raw, "original Pod OCI")["hostname"] == self.pod_mounts.hostname)
             self.gpu_spec.spec(raw, self.target, bundle=self.directory)
             self.plan_check(raw)
-            check(tuple((p, source_pin(p)) for p, _ in self.mount_pins) == self.mount_pins)
+            check(
+                tuple((p, mount_source_pin(p, self.pod_mounts)) for p, _ in self.mount_pins)
+                == self.mount_pins
+            )
             check(network_pin(self.gpu_spec.network_namespace) == self.net_pin)
             storage_current(self.api, self.target)
             check(
@@ -282,7 +309,7 @@ class InitialBundle:
             )
 
 
-def render_original_gpu_oci(target, approval, plan, environment):
+def render_original_gpu_oci(target, approval, plan, environment, *, hostname=None):
     """Pure original producer bytes from independent policy, before publication.
 
     No incoming OCI/CDI template, host read/write, image unpack, current reader
@@ -375,6 +402,12 @@ def render_original_gpu_oci(target, approval, plan, environment):
             body["linux"]["seccomp"] = fd_export_policy(
                 target.binding.nodes[target.rank].architecture
             )
+        if hostname is not None:
+            from gpu_platform_agent.runtime_member_graph import name
+
+            name(hostname)
+            check(len(hostname) <= 63)
+            body["hostname"] = hostname
         program.spec(body, target)  # No arbitrary CDI env/argv/resource adoption.
         raw = canonical(body)
         check(len(raw) <= 1048576)

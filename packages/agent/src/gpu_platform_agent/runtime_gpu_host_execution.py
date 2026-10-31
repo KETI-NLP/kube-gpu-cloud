@@ -188,6 +188,7 @@ def _rpc_inputs(rpc, *, pod_uid, device_uuids=None, identity_pending=False):
             )
             + (" request_custody" if "request_custody" in rpc else "")
             + (" termination_mount" if "termination_mount" in rpc else "")
+            + (" native_pod_mounts" if "native_pod_mounts" in rpc else "")
             + (" cdi_annotations" if "cdi_annotations" in rpc else "")
             + (" kubelet_annotations" if "kubelet_annotations" in rpc else ""),
         )
@@ -236,6 +237,11 @@ def _rpc_inputs(rpc, *, pod_uid, device_uuids=None, identity_pending=False):
                 else residue(approved, rpc["termination_mount"], pod_uid, approved=True)
             )
             check(normalized == approved)
+        if "native_pod_mounts" in rpc:
+            from gpu_platform_agent.runtime_pod_mounts import declaration as pod_mounts
+
+            check(deferred_run and deferred and "termination_mount" in rpc)
+            pod_mounts(rpc["native_pod_mounts"])
         if "cdi_annotations" in rpc:
             from gpu_platform_agent.runtime_cdi_annotations import declaration as cdi_policy
             from gpu_platform_agent.runtime_host_cri_custody import PROFILE as CRI_CUSTODY
@@ -536,6 +542,7 @@ class OriginalGPUHostExecution:
         self.cri_capture = None
         self.observation = None
         self.termination_mount = None
+        self.pod_mounts = None
         self.stage = self.stage_pin = "new"
         self.kubelet_ingress = None
         self.pid, self.lock = os.getpid(), threading.Lock()
@@ -868,6 +875,11 @@ class OriginalGPUHostExecution:
         self.materialized_request, self.materialized_template = request, template
         self._retain("materialized_request", request)
         self._retain("materialized_template", template)
+        if "native_pod_mounts" in rpc:
+            from gpu_platform_agent.runtime_pod_mounts import OriginalPodMounts
+
+            self.pod_mounts = OriginalPodMounts(self)
+            self._retain("pod_mounts", self.pod_mounts)
 
     def bind_kubelet_ingress(self, ingress):
         """Bind once before ingress IO; concurrent constructors cannot replace it."""
@@ -1245,9 +1257,15 @@ class OriginalGPUHostExecution:
                     self._materialize_create(request, template)
                 if self.termination_mount is not None:
                     self.termination_mount.current()
+                if "native_pod_mounts" in rpc:
+                    assert self.pod_mounts is not None
+                    self.pod_mounts.current()
                 result = self._create_container(received_request)
                 if self.termination_mount is not None:
                     self.termination_mount.current()
+                if "native_pod_mounts" in rpc:
+                    assert self.pod_mounts is not None
+                    self.pod_mounts.current()
                 return result
             except Exception:
                 self.failed = self.failed_pin = True
@@ -1268,6 +1286,9 @@ class OriginalGPUHostExecution:
                 self.current()
                 if self.termination_mount is not None:
                     self.termination_mount.current()
+                if "native_pod_mounts" in self.value["rpc"]:
+                    assert self.pod_mounts is not None
+                    self.pod_mounts.current()
                 return self._start_container(received_request)
             except Exception:
                 self.failed = self.failed_pin = True
@@ -1361,6 +1382,9 @@ class OriginalGPUHostExecution:
             for rpc in (self.start_rpc, self.create_rpc, self.sandbox_rpc):
                 if rpc is not None:
                     rpc.close()
+            if getattr(self, "pod_mounts", None) is not None:
+                assert self.pod_mounts is not None
+                self.pod_mounts.close()
             if self.termination_mount is not None:
                 self.termination_mount.close()
             if self.network is not None:

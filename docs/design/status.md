@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 원래 compute mount28 작성·실제 양 노드 ELF 읽기 검증
+# v0.829 후속 현재 — 원래 Pod native mount5 연결·새933 설치본 로컬 수용
+
+[계약·실패·시험·다음](operating-pod-native-mounts.md) · [검증](../evidence/operating-pod-native-mounts-2026-10-31.json).
+원래 current graph/Run/Create/CNI·종료 로그 FD에 scratch/hosts/DNS/hostname을 연결했다. 일반 writable 허용이나 새 권위를 만들지 않고 생성/Start와 자기 metadata 정리를 분리했다.
+관련63전체파일과 별도 새933/ceaac offline 설치본이 각각2,514수집/실행/통과·합산0·같은4,642 SHA·신규39다. 전체33,474는 수집만/전수0·직전33,435 ID 유지다.
+고정7wheel/31의존성·paired6·v6 capsule각45입력/공개9공급물·audit329/직전107 전체참조·SQL66/lock/원본11/동결45·보존35DB 경계를 유지했다.
+실제 현재 cluster/node/helper/boot/권한은 metadata로 확인했다. 이번 host 설치·native/GPU/LWS/TLS/정산0·첫 배포판 미완료·physical_backing_verified=false다.
+
+다음 P1-O3/R2: 완전 actual template에 독립 compute·member LWS/TLS·Pod recipe를 연결하고 필요한 최종 공급/현재 공간·권한·source/pin을 확인한다. 같은 원래 installer/Go child/live FD의 실제 startup/GPU/LWS/TLS·raw/headACK/current·유실/재전송/재시작·기존 원자정산/지원 다중노드 → 동일P2/P3/RC·최종 전수다. 완료 준비를 무조건 반복하거나 가짜 Group/FD·Unknown 강제 해제로 우회하지 않는다.
+
+# v0.829 후속 이력 — 원래 compute mount28 작성·실제 양 노드 ELF 읽기 검증
 
 [구현·시험·실제/로컬 경계·다음](operating-native-compute-mounts.md) · [검증](../evidence/operating-native-compute-mounts-2026-10-31.json).
 기본 filesystem8·기존 BASE 장치6·계산 library RO14를 원래 compiler/OCI 경로에 연결하는 공개 operator API를 추가했다. 현재 두 helper·boot·권한에서 실제 ELF각5개를 읽어 대조했으며 GPU/native/LWS/정산 시도0이다.
