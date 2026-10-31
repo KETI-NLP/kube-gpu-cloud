@@ -1,6 +1,14 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 양 노드933/원문 보존·정확한 미사용2코드 사본만 정리
+## v0.829 후속 현재 — Spark 현 boot mount 보존·옛 receipt/원래 owner와 구분
+
+[설치·복구 경계·실패·다음](../../design/operating-actual-first-inputs.md) · [검증](../../evidence/operating-actual-first-inputs-2026-10-31.json).
+Spark 현 boot의 고정 boot UUID 경로를 공식 v3로1회 설치했다. mount8389/device1048716/private inode52339964/root0700·install/check exit0·임시2UID 조건부 정리 뒤 원래 helper readback 완료다. 과거 경로는 보존·같은 boot 재설치/채택/자동 unmount0이다.
+W1 원래 mount4635/private170930924는 그대로다. 과거 전체 receipt verify는 현재 PID1 SHA가 달라 거절됐고 고쳐 쓰지 않았다. 원래 mount metadata와 현재 FIRST PID1을 따로 대조한 것만 수용한다. kernel 객체/닫힌 FD·물리 반환 권위가 아니다.
+관련34전체파일 소스/별도933 설치 각각1,113통과·전체33,516는 수집만/전수0·새19다. 원문/source/key/SQL66/lock/원본11/동결45/보존35DB 유지·실제 native/GPU/정산 미시도다.
+다음 P1-O3/R2는 원래 holder/NRI/publisher 최소6동시 Pod 대 현재 system quota2의 실제 자원/peak·승인 영향·최소 bounded 예산/현재 CAS/dry-run capacity → 같은 원래 FD의 사용자 실행/관측/정산·다중노드 → 동일P2/P3/RC·최종 전수다. 완료 설치/FIRST/mount/입력 연결을 반복하지 않는다.
+
+## v0.829 후속 이력 — 양 노드933/원문 보존·정확한 미사용2코드 사본만 정리
 
 [실제 설치·정리·복구 경계·다음](../../design/operating-final-pair-install-actual.md) · [검증](../../evidence/operating-final-pair-install-actual-2026-10-31.json).
 이번에는 workstation1을 직전 Spark와 같은933/ceaac로 최초 설치·FIRST 준비했다. 제품/operator/TEST 소스·SQL·lock·공급물 변경/재빌드0이다.

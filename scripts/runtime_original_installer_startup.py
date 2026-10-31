@@ -46,6 +46,8 @@ def packet(inputs):
     )
     if "observation_tls" in value:
         native.observation_tls_inputs(value["observation_tls"])
+    if "bootstrap_connect_address" in value:
+        native.first_bootstrap_transport_inputs(value)
     if "application_image" in value:
         native.first_image_inputs(value)
     if "static" in value:

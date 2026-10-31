@@ -1,6 +1,13 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-31 현재 — 실제 W1 설치/FIRST/보존·파일 fixture5·기존 회귀 분리
+## 2026-10-31 현재 — 관련34파일 양 환경1,113·실제 입력과 native 수용 분리
+
+[실행 절차·실패·경계·다음](../../design/operating-actual-first-inputs.md) · [검증](../../evidence/operating-actual-first-inputs-2026-10-31.json).
+관련34전체파일은 동일4,650 SHA에서 소스/별도 기존933 설치 각각1,113수집/실행/통과·JUnit ID 일치·실패/오류/skip/잔여TMP PG0·합산0이다. 새19·전체33,516는 수집만/전수0·기존33,497 ID 유지다. 예비275/19 및 초기 각256중255통과/1실패는 최종 미가산이다.
+실제 증거는 두 UID0 설치본의 완전 template/선언/최종 TLS 사전검사와 Spark 현 boot mount의 단회 install/check/원래2UID 정리/helper readback이다. BPF fixture/옛 receipt·source 설정·빈 root·ACK는 native/GPU/반환/정산 권위가 아니다. 제품933·SQL66/lock/원본11/동결45/보존35DB 유지다.
+다음 시험은 원래6동시 Pod의 actual 자원/peak 대 현재 system quota2와 현재 CAS/dry-run capacity → 같은 원래 FD를 유지한 실제 사용자 실행/관측/정산·다중노드 → 동일P2/P3/RC·최종 전수다. 완료 준비는 반복하지 않는다.
+
+## 2026-10-31 이력 — 실제 W1 설치/FIRST/보존·파일 fixture5·기존 회귀 분리
 
 [실제 설치·정리·복구 경계·다음](../../design/operating-final-pair-install-actual.md) · [검증](../../evidence/operating-final-pair-install-actual-2026-10-31.json).
 이번에는 workstation1을 직전 Spark와 같은933/ceaac로 최초 설치·FIRST 준비했다. 제품/operator/TEST 소스·SQL·lock·공급물 변경/재빌드0이다.

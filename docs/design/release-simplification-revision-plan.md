@@ -1,6 +1,13 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 완료한933 설치/준비는 재사용·실제 종단 경로로 진행
+## v0.829 후속 현재 — 실제 입력 재사용·잘못된 시작 목적지는 효과 전에 거절
+
+[설계·실패·수용 경계·다음](operating-actual-first-inputs.md) · [검증](../evidence/operating-actual-first-inputs-2026-10-31.json).
+기존933 양 노드 actual template/시작 선언을 설치 UID0에서 연결·검증하고, 기존 TLS 정책으로 hostname/None을 private 쓰기 전에 거절했다. Spark 새 boot mount만 공식 단회 복구·임시2UID 정리했고 닫힌 owner/옛 receipt를 실행 권위로 채택하지 않았다.
+관련34전체파일은 소스/별도 설치본 각각1,113통과·전체33,516는 수집만/전수0·새19다. 제품/SQL66/lock/원본11/동결45/보존35DB 유지·실제 native/GPU/정산은 미수용이다.
+다음 P1-O3/R2는 원래 holder/NRI/publisher 최소6동시 Pod와 현재 system quota2의 예산 정합성·실제 manifest peak/현재 CAS/dry-run preflight다. 완료 설치/FIRST/mount/입력 연결 반복·권한 완화·새 회계기 없이 같은 원래 FD의 실제 사용자 실행/정산 → 동일P2/P3/RC·최종 전수로 진행한다.
+
+## v0.829 후속 이력 — 완료한933 설치/준비는 재사용·실제 종단 경로로 진행
 
 [실제 설치·정리·복구 경계·다음](operating-final-pair-install-actual.md) · [검증](../evidence/operating-final-pair-install-actual-2026-10-31.json).
 이번에는 workstation1을 직전 Spark와 같은933/ceaac로 최초 설치·FIRST 준비했다. 제품/operator/TEST 소스·SQL·lock·공급물 변경/재빌드0이다.

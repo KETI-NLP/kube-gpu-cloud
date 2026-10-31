@@ -1,6 +1,13 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 설치/공간 장애 해소·P1-O3/R2 실제 종단 수용 잔여
+## v0.829 후속 현재 — 첫 입력 연결 완료·P1-O3/R2 동시 수용 예산이 다음
+
+[계약·실제/로컬 검증·실패·다음](../../design/operating-actual-first-inputs.md) · [검증](../../evidence/operating-actual-first-inputs-2026-10-31.json).
+기존933 양 노드 actual template/시작 선언·원래 source/session 설정 연결을 실제 설치 UID0에서 검증했다. TLS 목적지를 효과 전에 검사하고 Spark 현 boot mount1을 단회 복구·임시2UID 정리했다. 관련34전체파일 소스/별도 설치 각각1,113통과·새19·전체33,516는 수집만/전수0이다.
+**다음 필수 P1-O3/R2:** 원래 holder2/NRI2/publisher2 최소6동시 Pod 대 현재 system quota2(2CPU/2Gi)의 actual manifest requests/limits/peak를 계산·승인 영향과 대조하고 최소 bounded 예산·현재 quota/CAS/server dry-run/capacity preflight를 연결한다. 이번 quota 변경0이며 예약/입장 권위는 아니다.
+그 뒤 현재 executor/source/pin/공간 → 같은 원래 installer/Go child/live FD 실제 startup·GPU/LWS/TLS·raw/headACK/current·유실/재전송/재시작·기존 원자 정산/지원 다중노드 → 동일P2/P3/RC·최종 전수다. 완료 설치/FIRST/mount/입력 연결을 반복하지 않는다. SQL66/lock/원본11/동결45/보존35DB 유지·첫 배포판 미완료·physical_backing_verified=false다.
+
+## v0.829 후속 이력 — 설치/공간 장애 해소·P1-O3/R2 실제 종단 수용 잔여
 
 [실제 설치·정리·복구 경계·다음](../../design/operating-final-pair-install-actual.md) · [검증](../../evidence/operating-final-pair-install-actual-2026-10-31.json).
 이번에는 workstation1을 직전 Spark와 같은933/ceaac로 최초 설치·FIRST 준비했다. 제품/operator/TEST 소스·SQL·lock·공급물 변경/재빌드0이다.

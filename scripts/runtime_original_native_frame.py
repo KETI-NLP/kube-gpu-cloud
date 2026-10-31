@@ -412,6 +412,29 @@ def stage_check(value):
         raise ValueError("OriginalCredentialStageRejected")
 
 
+def first_bootstrap_transport_inputs(value):
+    """Check the original TLS destination before private writes or host effects.
+
+    SNI/server and CA remain the independent target; connect_address is a
+    separately pinned IP literal, never a hostname resolved by this helper.
+    Reuse the real transport's pure policy, without credentials or network IO.
+    """
+    from gpu_platform_agent.runtime_gpu_host_bootstrap import transport_inputs
+    from gpu_platform_agent.scoped_runc import path_parts
+
+    value = json.loads(canonical(value))
+    path_parts(value["stage"])
+    stage_check(type(value["bootstrap_connect_address"]) is str)
+    return transport_inputs(
+        dict(
+            ca_file=value["stage"] + "/bootstrap-ca.pem",
+            token_file=value["stage"] + "/bootstrap.token",
+            connect_address=value["bootstrap_connect_address"],
+        ),
+        dict(target=value["target"]),
+    )
+
+
 def stage_filesystem(fd):
     """Kernel fstatfs on the SAME held directory; request medium is not proof."""
     raw = ctypes.create_string_buffer(256)
@@ -585,8 +608,9 @@ def _main(v, stage_fd, stage_pin):
         == v["bootstrap_journal_sha256"]
     )
     assert hashlib.sha256(v["driver_probe_code"].encode()).hexdigest() == v["driver_probe_sha256"]
-    prepared_image_inputs = first_image_inputs(v)  # Before private writes or host effects.
+    prepared_image_inputs = first_image_inputs(v)  # Preserve the original first-image rejection.
     prepared_runtime_config = first_runtime_config(v)
+    first_bootstrap_transport_inputs(v)  # Still before private writes or host effects.
     prefix = Path(v["prefix"])
     stage = Path(v["stage"])
     assert sys.prefix == str(prefix / "python") and os.getuid() == os.getgid() == 0

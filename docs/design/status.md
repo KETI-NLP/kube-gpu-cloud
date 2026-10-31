@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 양 노드933 파일 준비 맞춤·workstation1 공간 정리 수용
+# v0.829 후속 현재 — 실제 첫 입력2 연결·TLS 조기 거절·동시 수용 예산이 다음
+
+[설계·실제/로컬 경계·실패·다음](operating-actual-first-inputs.md) · [검증](../evidence/operating-actual-first-inputs-2026-10-31.json).
+기존933/ceaac 양 노드에서 독립 compute mount28·LWS/TLS/Pod recipe·같은 store·원래 source/session과 완전 template/시작 선언을 실제 설치 UID0로 검증했다. hostname/None 등 잘못된 bootstrap 목적지는 기존 TLS 정책으로 packet/자격 쓰기 전에 거절하며 image→config 순서는 유지한다.
+Spark 현재 boot 전용 bpffs1/디렉터리2를 기존 승인 범위에서 공식 단회 설치·check·임시2UID 정리·원래 helper readback했다. W1 옛 전체 receipt의 PID1 SHA 거절은 보존하고 원래 mount metadata만 별도 대조했다. native/GPU/LWS/사용자 TLS/정산 시도0이다.
+관련34전체파일은 소스/별도 기존933 설치본 각각 **1,113 수집/실행/통과**·같은4,650 SHA·신규19·합산0이다. 전체 **33,516는 수집만/전수0**·기존33,497 ID 유지다. audit288/직전781 SHA·SQL66/lock/원본11/동결45/보존35DB·제품/공급물은 유지다.
+
+다음 P1-O3/R2: 현재 system quota는 pods2/limits2CPU·2Gi인데 원래 holder2/NRI2/publisher2 최소6동시 Pod가 필요하다. 실제 manifest 자원/peak·기존 승인 영향과 최소 bounded 예산·현재 quota/CAS/dry-run/capacity preflight를 연결한다(이번 quota 변경0). 완료 설치/FIRST/mount/입력 연결은 반복하지 않는다.
+이후 현재 실행 자격/source/pin/공간 → 같은 원래 installer/Go child/live FD 실제 startup·GPU/LWS/TLS·raw/headACK/current·유실/재전송/재시작·기존 원자 정산/지원 다중노드 → 동일P2/P3/RC·최종 전수다. 첫 배포판 미완료·physical_backing_verified=false다.
+
+# v0.829 후속 이력 — 양 노드933 파일 준비 맞춤·workstation1 공간 정리 수용
 
 [실제 설치·정리·복구 경계·다음](operating-final-pair-install-actual.md) · [검증](../evidence/operating-final-pair-install-actual-2026-10-31.json).
 이번에는 workstation1을 직전 Spark와 같은933/ceaac로 최초 설치·FIRST 준비했다. 제품/operator/TEST 소스·SQL·lock·공급물 변경/재빌드0이다.

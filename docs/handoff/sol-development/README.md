@@ -1,6 +1,13 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 양 노드933 파일 준비 완료·실제 GPU/정산 잔여
+## v0.829 후속 현재 — actual 첫 입력2 수용·같은 원래 수명 실행이 잔여
+
+[현재 계약·실제/로컬 결과·다음](../../design/operating-actual-first-inputs.md) · [검증](../../evidence/operating-actual-first-inputs-2026-10-31.json).
+기존933 actual template/시작 선언을 두 설치 UID0에서 검증했고 TLS 목적지 조기 거절을 보정했다. Spark 현 boot mount1의 공식 단회 설치/check/임시2UID 정리·helper readback 완료다. W1 옛 receipt의 PID1 SHA 거절은 그대로 보존했다.
+관련34전체파일 소스/별도 설치 각각1,113통과·신규19·전체33,516는 수집만/전수0이다. SQL66/lock/원본11/동결45/보존35DB·제품 유지·native/GPU/LWS/사용자 TLS/정산 미시도다.
+다음 P1-O3/R2: 원래 holder/NRI/publisher 최소6동시 Pod 대 현재 system quota2의 최소 자원/peak·승인 영향·현재 CAS/dry-run preflight → 현재 자격/source/pin/공간 → 같은 원래 installer/Go child/FD 실제 실행·관측·기존 원자 정산/다중노드 → 동일P2/P3/RC·최종 전수다. 완료한 설치/FIRST/mount/입력 연결을 반복하지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 양 노드933 파일 준비 완료·실제 GPU/정산 잔여
 
 [실제 설치·정리·복구 경계·다음](../../design/operating-final-pair-install-actual.md) · [검증](../../evidence/operating-final-pair-install-actual-2026-10-31.json).
 이번에는 workstation1을 직전 Spark와 같은933/ceaac로 최초 설치·FIRST 준비했다. 제품/operator/TEST 소스·SQL·lock·공급물 변경/재빌드0이다.
