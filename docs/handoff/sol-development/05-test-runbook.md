@@ -1,6 +1,13 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-31 현재 — 관련34파일 양 환경1,113·실제 입력과 native 수용 분리
+## 2026-10-31 현재 — 관련14파일 양 환경435·실제 quota/CAS·dry-run 수용
+
+[계약·실패·복구·다음](../../design/operating-support-capacity.md) · [검증](../../evidence/operating-support-capacity-2026-10-31.json).
+최종14전체파일은 같은4,654 SHA에서 소스/별도 기존933 설치 각각435수집/실행/통과·JUnit 사례 일치·실패/오류/skip/잔여TMP PG0·합산0이다. 새48·전체33,564는 수집만/전수0·기존33,516 ID 유지다. 예비41·65중64/1실패·타입 보완 전 각435와 초기 mypy1누락은 별도 보존·최종 미가산이다.
+실제 검증은 최소6Pod/limits5CPU·3584Mi 예산을 같은 namespace/quota UID의 CAS·server dry-run 후 PATCH1회·현재 fits/used0와 대조한 것이다. requests1CPU·1Gi 유지·holder 별도 server dry-run2/전체 spec 동일·실제 생성/exec/native/GPU/LWS/정산0이다. dry-run UID/로컬 owner 양성은 실제 권위가 아니다. 제품933/SQL66/lock/원본11/동결45/보존35DB 유지다.
+최종 묶음은 capacity·두 renderer/lifecycle·node identity·paired preparation/process owner·first serving/driver·installer transport/GPU/stage·기존 tenant resource 계약14파일이다. 다음은 실제 원래 controller에 예약 전 guard 명시 연결·현재 자격/source/pin/공간·같은 원래 FD로 GPU/LWS/TLS/raw/headACK/current/유실·재전송·재시작/독립 증거·기존 비영 정산/다중노드 → 동일P2/P3/RC·최종 전수다.
+
+## 2026-10-31 이력 — 관련34파일 양 환경1,113·실제 입력과 native 수용 분리
 
 [실행 절차·실패·경계·다음](../../design/operating-actual-first-inputs.md) · [검증](../../evidence/operating-actual-first-inputs-2026-10-31.json).
 관련34전체파일은 동일4,650 SHA에서 소스/별도 기존933 설치 각각1,113수집/실행/통과·JUnit ID 일치·실패/오류/skip/잔여TMP PG0·합산0이다. 새19·전체33,516는 수집만/전수0·기존33,497 ID 유지다. 예비275/19 및 초기 각256중255통과/1실패는 최종 미가산이다.

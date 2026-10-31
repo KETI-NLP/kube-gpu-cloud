@@ -1,6 +1,13 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — actual 첫 입력2 수용·같은 원래 수명 실행이 잔여
+## v0.829 후속 현재 — 실제 보조 quota 부족 해소·원래 실행 연결이 잔여
+
+[현재 계약·실제/로컬 결과·복구·다음](../../design/operating-support-capacity.md) · [검증](../../evidence/operating-support-capacity-2026-10-31.json).
+같은 namespace/quota UID에 최소6Pod/limits5CPU·3584Mi를 CAS·dry-run·PATCH1회로 수용하고 requests1CPU·1Gi는 유지했다. actual holder2/NRI2/publisher2·상주 init·16phase 및 예약 전 원래 transport guard를 연결했다. holder server dry-run2 성공·실제 생성/exec/GPU/LWS/정산0이다.
+관련14전체파일 소스/별도933 설치 각각435수집/실행/통과·같은4,654 SHA·새48·합산0·전체33,564는 수집만/전수0이다. audit184/직전288/이전781 SHA·SQL66/lock/원본11/동결45/보존35DB와 기존 Failed Pod/제품은 유지다.
+다음 P1-O3/R2: 현재 자격/source/pin/공간 → 같은 원래 실제 holder/installer→Go child/live FD controller에 guard 명시 연결·실제 GPU/LWS/TLS/raw/headACK/current/유실·재전송·재시작/독립 증거·기존 비영 원자 정산·다중노드 → 동일P2/P3/RC·최종 전수다. 완료 quota/설치/FIRST/mount/입력 준비를 반복하지 않는다. live-owner guard 양성은 로컬뿐·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — actual 첫 입력2 수용·같은 원래 수명 실행이 잔여
 
 [현재 계약·실제/로컬 결과·다음](../../design/operating-actual-first-inputs.md) · [검증](../../evidence/operating-actual-first-inputs-2026-10-31.json).
 기존933 actual template/시작 선언을 두 설치 UID0에서 검증했고 TLS 목적지 조기 거절을 보정했다. Spark 현 boot mount1의 공식 단회 설치/check/임시2UID 정리·helper readback 완료다. W1 옛 receipt의 PID1 SHA 거절은 그대로 보존했다.

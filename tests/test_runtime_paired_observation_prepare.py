@@ -128,6 +128,86 @@ def prepare(p):
     p.value.prepare(p.s.group, p.s.pods, p.s.boots)
 
 
+def capacity_factory(p, tmp_path, *, fault=None):
+    from test_runtime_support_capacity import make_original, resources
+
+    from scripts import runtime_support_capacity as capacity
+
+    holders = {}
+    targets = [row[0] for row in p.s.rows]
+    for i, target in enumerate(targets):
+        holders[target["node_uid"]] = dict(
+            apiVersion="v1",
+            kind="Pod",
+            metadata=dict(name="test-held-" + str(i), namespace=target["system_namespace"]),
+            spec=dict(
+                nodeName=target["node"], containers=[dict(name="installer", resources=resources())]
+            ),
+        )
+    if fault == "node":
+        next(iter(holders.values()))["spec"]["nodeName"] = "test-other-node"
+    guard = make_original(capacity.portfolio(holders), tmp_path, targets[0]["system_namespace_uid"])
+    if fault == "late-quota":
+        read = guard.port.read_state
+
+        def late():
+            if len(guard.calls) == 2:
+                for kind in ("spec", "status"):
+                    guard.state["quota"][kind]["hard"]["limits.cpu"] = "2"
+            return read()
+
+        guard.port.read_state = late
+        guard.port.pin = guard.port._policy()  # Explicit TEST provider setup only.
+    elif fault == "namespace":
+        guard.port.namespace_uid = guard.state["namespace"]["metadata"]["uid"] = str(uuid4())
+        guard.port.pin = guard.port._policy()
+    original = p.factory
+    factory = factory_module.ScheduledObserverFactory(
+        tmp_path / "capacity-factory",
+        p.s.owner,
+        p.s.read_pods,
+        p.s.read_lws,
+        original.registration_api.client,
+        original.kubernetes,
+        p.nodes,
+        p.admission,
+        original.product,
+        original.ca,
+        original.ca_sha256,
+        support_capacity=SimpleNamespace() if fault == "fake-port" else guard.port,
+    )
+    return factory, guard
+
+
+def test_capacity_preflight_uses_original_holders_before_registration_or_reservation(
+    prepared, tmp_path
+):
+    p = prepared
+    factory, guard = capacity_factory(p, tmp_path)
+    value = controller.PairedObservationPreparation(
+        p.s.owner, p.s.read_pods, p.s.read_lws, factory, p.s.boots
+    )
+    value.preflight()
+    assert guard.calls == ["GET"] * 4 and not p.calls and not factory.retained
+    assert not query(p.h, "SELECT * FROM control.observation_sources")
+    assert not query(p.h, "SELECT * FROM control.ledger")
+    assert all(t.child is None for t in guard.ports.values())
+
+
+@pytest.mark.parametrize("fault", ["late-quota", "namespace", "node", "fake-port", "changed-port"])
+def test_capacity_late_change_wrong_scope_or_owner_cannot_reach_existing_central_effects(
+    prepared, tmp_path, fault
+):
+    p = prepared
+    with pytest.raises(ValueError):
+        factory, guard = capacity_factory(p, tmp_path, fault=fault)
+        if fault == "changed-port":
+            factory.support_capacity = None
+        factory.preflight()
+    assert not p.calls and not query(p.h, "SELECT * FROM control.observation_sources")
+    assert not query(p.h, "SELECT * FROM control.ledger")
+
+
 def test_existing_actual_registration_first_before_stage_and_no_accounting(prepared):
     from test_runtime_observer_process_owner import reject_in_child
 

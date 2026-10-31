@@ -1,4 +1,13 @@
-# v0.829 후속 현재 — 실제 첫 입력2 연결·TLS 조기 거절·동시 수용 예산이 다음
+# v0.829 후속 현재 — 보조6Pod 최소 예산 구현·실제 quota 부족 해소
+
+[계약·실제/로컬 결과·복구·다음](operating-support-capacity.md) · [검증](../evidence/operating-support-capacity-2026-10-31.json).
+실제 holder2와 기존 NRI/publisher renderer의 자원·상주 init·16phase를 연결했다. 같은 system namespace/quota UID에 현재 권한·UID/RV/full-spec CAS·server dry-run 후 PATCH1회로 pods2→6/limits2→5CPU·2Gi→3584Mi만 증가했다. requests1CPU·1Gi/tenant quota·DB·Unknown·Credit은 그대로다.
+두 미래 holder의 별도 server dry-run도 성공·전체 spec 변경0·실제 Pod/exec/GPU/LWS/정산0이다. 원래 Failed Pod·CAP13/고정 mount·제품933/ceaac·SQL66/lock/원본11/동결45/보존35DB 유지다. 같은 원래 transport를 읽는 예약 전 capacity guard는 로컬 연결 수용이며 실제 live-owner 양성은 아직 아니다.
+관련14전체파일 소스/별도 기존933 설치 환경 각각 **435수집/435실행/435통과**·같은4,654 SHA·합산0·새48이다. 전체 **33,564는 수집만/전수0**·기존33,516 ID 유지다. audit184/직전288/이전781 SHA를 확인했다.
+
+다음 필수 P1-O3/R2: 현재 자격/source/pin/공간 → 원래 실제 holder/installer→Go child/live FD controller에 같은 guard 명시 연결·startup/GPU/LWS/TLS·독립 증거·raw/headACK/current·유실/재전송/재시작·기존 비영 원자 정산/지원 다중노드다. 이후 동일P2 공식 사용자 여정 → P3 배포/복구/RC·최종 전수다. 완료 quota/설치/FIRST/mount/입력 준비를 반복하지 않는다. 첫 배포판 미완료·physical_backing_verified=false다.
+
+# v0.829 후속 이력 — 실제 첫 입력2 연결·TLS 조기 거절·동시 수용 예산이 다음
 
 [설계·실제/로컬 경계·실패·다음](operating-actual-first-inputs.md) · [검증](../evidence/operating-actual-first-inputs-2026-10-31.json).
 기존933/ceaac 양 노드에서 독립 compute mount28·LWS/TLS/Pod recipe·같은 store·원래 source/session과 완전 template/시작 선언을 실제 설치 UID0로 검증했다. hostname/None 등 잘못된 bootstrap 목적지는 기존 TLS 정책으로 packet/자격 쓰기 전에 거절하며 image→config 순서는 유지한다.

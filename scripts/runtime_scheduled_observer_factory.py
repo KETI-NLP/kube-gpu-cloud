@@ -178,8 +178,15 @@ class ScheduledObserverFactory:
         product,
         ca,
         ca_sha256,
+        *,
+        support_capacity=None,
     ):
+        from scripts.runtime_support_capacity import OriginalSupportCapacity
+
+        check(support_capacity is None or type(support_capacity) is OriginalSupportCapacity)
         check(type(nodes) is dict and len(nodes) == 2)
+        if support_capacity is not None:
+            check(set(nodes) == set(support_capacity.plan["holders"]))
         check(type(ca) is bytes and hashlib.sha256(ca).hexdigest() == ca_sha256)
         self.directory = _private_output_directory(Path(directory))
         self.owner, self.read_pods, self.read_lws = owner, read_pods, read_lws
@@ -189,6 +196,7 @@ class ScheduledObserverFactory:
         self.admission_directory = Path(admission_directory)
         self.product = copy.deepcopy(product)
         self.ca, self.ca_sha256 = ca, ca_sha256
+        self.support_capacity = support_capacity
         self.pid = os.getpid()
         self.built = set()
         self.retained = {}
@@ -209,6 +217,7 @@ class ScheduledObserverFactory:
             id(self.read_lws),
             id(self.registration_api),
             id(self.kubernetes),
+            id(self.support_capacity),
             canonical(cfg),
             canonical(self.product),
             hashlib.sha256(self.ca).hexdigest(),
@@ -223,9 +232,18 @@ class ScheduledObserverFactory:
 
     def preflight(self):
         self._current()
+        if self.support_capacity is not None:
+            self.support_capacity.preflight()
         for uid, cfg in self.nodes.items():
             target = renderer.load_target(cfg["target_file"])
             check(target["node_uid"] == uid)
+            if self.support_capacity is not None:
+                check(
+                    target["system_namespace"] == self.support_capacity.plan["namespace"]
+                    and target["system_namespace_uid"] == self.support_capacity.namespace_uid
+                    and self.support_capacity.plan["holders"][uid]["spec"]["nodeName"]
+                    == target["node"]
+                )
             renderer.verify_host_impact_receipt(
                 cfg["host_impact_file"], target_file=cfg["target_file"]
             )
@@ -236,6 +254,9 @@ class ScheduledObserverFactory:
                 nri.verify_transport_target(cfg["api"], target, cfg["runtime"])
             check(cfg["helper"]["node"] == target["node"])
             check(cfg["helper"]["host_root_mount_read_only"] is True)
+        if self.support_capacity is not None:
+            self.support_capacity.preflight()
+        self._current()
 
     def build(self, uid, group, pods, boots):
         self._current()

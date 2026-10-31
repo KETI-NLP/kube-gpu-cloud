@@ -1,6 +1,13 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 실제 입력 재사용·잘못된 시작 목적지는 효과 전에 거절
+## v0.829 후속 현재 — 실제 부족한 system 예산만 최소 보정·기존 회계 유지
+
+[구현·실제 결과·실패·복구·다음](operating-support-capacity.md) · [검증](../evidence/operating-support-capacity-2026-10-31.json).
+보조6Pod의 실제 renderer/상주 init/16phase를 연결하고 같은 namespace/quota UID에 현재 CAS·dry-run·실제 PATCH1회로 pods6/limits5CPU·3584Mi만 수용했다. requests1CPU·1Gi·tenant/중앙 회계·Unknown은 유지하며 새로운 예약/카운터/회계기는 없다. holder dry-run2·전체 spec 동일·실제 생성/exec/GPU/정산0이다.
+관련14전체파일 소스/별도933 설치 각각435수집/실행/통과·같은4,654 SHA·합산0·새48·전체33,564는 수집만/전수0이다. 제품933/SQL66/lock/원본11/동결45/보존35DB 유지다.
+원래 transport guard는 실제 관측 생성 전/예약 전 deny-only 검사다. 후속 실제 controller에 명시 연결하되 이를 상주 회계·미래 admission/물리 반환 권위로 확장하지 않는다. 완료 quota/설치/준비 반복 없이 같은 원래 FD의 실제 사용자 실행/관측/비영 정산·다중노드 → 동일P2/P3/RC·최종 전수로 진행한다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 입력 재사용·잘못된 시작 목적지는 효과 전에 거절
 
 [설계·실패·수용 경계·다음](operating-actual-first-inputs.md) · [검증](../evidence/operating-actual-first-inputs-2026-10-31.json).
 기존933 양 노드 actual template/시작 선언을 설치 UID0에서 연결·검증하고, 기존 TLS 정책으로 hostname/None을 private 쓰기 전에 거절했다. Spark 새 boot mount만 공식 단회 복구·임시2UID 정리했고 닫힌 owner/옛 receipt를 실행 권위로 채택하지 않았다.

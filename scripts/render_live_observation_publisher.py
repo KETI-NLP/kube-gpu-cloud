@@ -24,6 +24,22 @@ def check(value):
         raise ValueError("LivePublisherPlanRejected")
 
 
+def _resources():
+    return dict(requests=dict(cpu="100m", memory="128Mi"), limits=dict(cpu="500m", memory="256Mi"))
+
+
+def capacity_spec():
+    """No source/secret/Group placeholder; bound to actual rendered resources."""
+    from scripts.runtime_support_capacity import projection
+
+    return projection(
+        dict(
+            initContainers=[dict(name="private-input", resources=_resources())],
+            containers=[dict(name="publisher", resources=_resources())],
+        )
+    )
+
+
 def render(
     target, registered, token, ca, ca_sha256, attempt_id, image_ref, *, duration_seconds=120
 ):
@@ -195,9 +211,7 @@ for name,sha in expected.items():
         image=image_ref,
         imagePullPolicy="Never",
         securityContext=security,
-        resources=dict(
-            requests=dict(cpu="100m", memory="128Mi"), limits=dict(cpu="500m", memory="256Mi")
-        ),
+        resources=_resources(),
     )
     private = dict(name="private", mountPath="/private")
     source_id = registered["registration"]["source_id"]
@@ -273,6 +287,9 @@ for name,sha in expected.items():
             ],
         ),
     )
+    from scripts.runtime_support_capacity import projection
+
+    check(projection(pod["spec"]) == capacity_spec())
     return dict(
         contract="gpu-platform-live-observation-publisher-plan/v1",
         target=target,

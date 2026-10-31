@@ -1,6 +1,14 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — Spark 현 boot mount 보존·옛 receipt/원래 owner와 구분
+## v0.829 후속 현재 — 최소 system quota 보존·원래 실행/회계는 변경하지 않음
+
+[실제 변경·복구·경계·다음](../../design/operating-support-capacity.md) · [검증](../../evidence/operating-support-capacity-2026-10-31.json).
+같은 gpu-platform-pilot-system-v0201/bounded UID에서 CAS·dry-run 후 PATCH1회한 pods6/limits5CPU·3584Mi를 보존한다. requests1CPU·1Gi/tenant quota·DB·Unknown·Credit 유지·현재 used0/계획 fits 확인이다. 원래 Failed Pod UID도 보존했고 holder dry-run2/전체 spec 동일·실제 생성/exec/host/GPU/정산0이다.
+응답 유실이면 원래 intent/UID/spec/RV를 GET-only 대조한 뒤 판단하고 자동 PATCH를 반복하지 않는다. 원복도 현재 권한·사용량·필요 예산을 확인한 별도 명시 CAS로만 한다. used/Unknown SQL 수정·사용 중 한도 축소·dry-run UID 채택0이다. Spark mount8389·W1 원래 mount와 옛 전체 receipt PID1 SHA 거절·원문/key/cache는 직전 기록 그대로다.
+관련14전체파일 소스/별도933 설치 각각435수집/실행/통과·같은4,654 SHA·새48·합산0·전체33,564는 수집만/전수0이다. SQL66/lock/원본11/동결45/보존35DB 유지다.
+다음 P1-O3/R2: 현재 자격/source/pin/공간 → 같은 원래 실제 holder/installer→Go child/live FD controller에 예약 전 guard 명시 연결·GPU/LWS/TLS/raw/headACK/current/유실·재전송·재시작/독립 증거·기존 비영 원자 정산/다중노드 → 동일P2/P3/RC·최종 전수다. 완료 quota/설치/FIRST/mount/입력 준비를 반복하지 않는다. 첫 배포판 미완료·physical_backing_verified=false다.
+
+## v0.829 후속 이력 — Spark 현 boot mount 보존·옛 receipt/원래 owner와 구분
 
 [설치·복구 경계·실패·다음](../../design/operating-actual-first-inputs.md) · [검증](../../evidence/operating-actual-first-inputs-2026-10-31.json).
 Spark 현 boot의 고정 boot UUID 경로를 공식 v3로1회 설치했다. mount8389/device1048716/private inode52339964/root0700·install/check exit0·임시2UID 조건부 정리 뒤 원래 helper readback 완료다. 과거 경로는 보존·같은 boot 재설치/채택/자동 unmount0이다.

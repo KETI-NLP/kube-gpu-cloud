@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 첫 입력 연결 완료·P1-O3/R2 동시 수용 예산이 다음
+## v0.829 후속 현재 — system quota 수용·P1-O3/R2 원래 실제 실행 연결이 다음
+
+[계약·실제/로컬 결과·복구·다음](../../design/operating-support-capacity.md) · [검증](../../evidence/operating-support-capacity-2026-10-31.json).
+실제 holder2/NRI2/publisher2의 자원·상주 init·16phase 및 예약 전 원래 transport capacity guard를 구현했다. 실제 같은 namespace/quota UID를 CAS·dry-run 후 PATCH1회해 pods6/limits5CPU·3584Mi로 최소 증가·requests1CPU·1Gi 보존이다. holder server dry-run2 성공·실제 생성/exec/GPU/LWS/정산0·원래 Failed Pod와 기존 제품/중앙 경로는 유지다.
+관련14전체파일 소스/별도933 설치 각각 **435수집/실행/통과**·같은4,654 SHA·새48·합산0이다. 전체 **33,564는 수집만/전수0**·기존33,516 ID 보존·audit184/직전288/이전781 SHA 확인이다.
+**다음 필수 P1-O3/R2:** 현재 자격/source/pin/공간과 실제 CREATE 신원으로 만든 원래 holder/installer→Go child/live FD controller에 같은 guard를 명시 연결한다. 실제 startup/GPU/LWS/TLS·독립 allocation/반환 증거·raw/headACK/current·유실/재전송/재시작·기존 비영 원자 정산·지원 다중노드를 수용한다. 그 뒤 동일P2 설치/공식 사용자 여정 → P3 배포/장애/복구/RC·최종 전수다.
+완료 quota/설치/FIRST/mount/입력 준비를 반복하지 않는다. guard live-owner 양성은 로컬 TEST뿐·dry-run UID는 실행 신원이 아니다. SQL66/lock/원본11/동결45/보존35DB 유지·첫 배포판 미완료·physical_backing_verified=false다.
+
+## v0.829 후속 이력 — 첫 입력 연결 완료·P1-O3/R2 동시 수용 예산이 다음
 
 [계약·실제/로컬 검증·실패·다음](../../design/operating-actual-first-inputs.md) · [검증](../../evidence/operating-actual-first-inputs-2026-10-31.json).
 기존933 양 노드 actual template/시작 선언·원래 source/session 설정 연결을 실제 설치 UID0에서 검증했다. TLS 목적지를 효과 전에 검사하고 Spark 현 boot mount1을 단회 복구·임시2UID 정리했다. 관련34전체파일 소스/별도 설치 각각1,113통과·새19·전체33,516는 수집만/전수0이다.

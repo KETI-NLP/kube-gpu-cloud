@@ -236,6 +236,24 @@ def _resources():
     }
 
 
+def capacity_specs():
+    """Exact resource projections checked against every real rendered plan."""
+    from scripts.runtime_support_capacity import projection
+
+    return dict(
+        stage=projection(dict(containers=[dict(name="source-stage", resources=_resources())])),
+        session=projection(
+            dict(
+                initContainers=[
+                    dict(name="identity-stage", resources=_resources()),
+                    dict(name="socket-coordinator", restartPolicy="Always", resources=_resources()),
+                ],
+                containers=[dict(name="observer", resources=_resources())],
+            )
+        ),
+    )
+
+
 def _root_security():
     return {
         "privileged": False,
@@ -588,6 +606,14 @@ def _build(
         session["spec"]["containers"][0]["args"].extend(
             ["--identity-profile", NODE_SCOPED_IDENTITY]
         )
+    from scripts.runtime_support_capacity import projection
+
+    expected_capacity = capacity_specs()
+    check(
+        projection(stage["spec"]["template"]["spec"]) == expected_capacity["stage"]
+        and projection(session["spec"]) == expected_capacity["session"],
+        "LiveSessionCapacityProjectionChanged",
+    )
     return [service_account, secret, role, binding, policy, stage, session]
 
 
