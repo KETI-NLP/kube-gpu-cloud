@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-10-31 현재 — 고정 소스 전체33,847개 실제 통과
+## 2026-11-01 현재 — 로컬 정책 검증과 실제 연결 장애 구분
+
+[정확한 결과·미완료·다음](../../design/operating-r2-node-outage.md) · [검증](../../evidence/operating-r2-node-outage-2026-11-01.json).
+최초 인증/metadata6 성공 뒤 gateway Pod 집합 현재성 실패·변경0을 보존했다. 추가 GET28 모두 성공·새 scoped10 부재/기존 generic10 UID 보존·Secret/exec0이다. 기존/새10 렌더를 공식 해석기로 비교·이름/roleRef 대응 외 모든 필드 동일/RuntimeClass GET 대상1곳만 변경을 검증했다. 이를 pytest나 실제 RBAC/GPU 수용 수로 세지 않는다.
+workstation1의 SSH22/API6443 errno113·ARP FAILED와 W2 TCP6443 성공/두 다른 노드 Ready·Lease를 대조했다. 근본 원인/전원/DB 내부 현재 값은 미확정이다. 이번 pytest 수집/실행0·문서/증거 검증이며 기존6ead2f77 전체33,847 수집/실제 실행/통과는 이미 완료한 이력으로 유지한다. 다음 연결/DB·UID 복구 후 승인된 RBAC 정확 replay/UID 철회와 실제P1→동일P2/P3/RC를 시험한다.
+
+## 2026-10-31 이력 — 고정 소스 전체33,847개 실제 통과
 
 [시험 범위·집계·보존·다음](../../design/operating-full-regression-acceptance.md) · [검증](../../evidence/operating-full-regression-acceptance-2026-10-31.json).
 6ead2f77/4,695 SHA 고정·Python3.12.3/기존 offline Go·자기 Unix socket/TLS·합성 관측·새 `/tmp` PostgreSQL의 전체33,847개 수집/실제 실행/세 단계 통과다. 실패/오류/skip/중복·누락0·원래8개 exit0/임시 PG0·source 전후 동일이다. 7묶음 각4,231/나머지4,230을 원래 ID와 setup/call/teardown 로그로 독립 대조했다. JUnit/수집 수만으로 통과를 추정하지 않았다.

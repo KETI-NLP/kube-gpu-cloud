@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 전체 회귀 완료·실제 P1/P2/P3 잔여
+## v0.829 후속 현재 — RBAC 승인 완료·연결 장애 복구 후 실제 P1
+
+[진단·보존·다음](../../design/operating-r2-node-outage.md) · [검증](../../evidence/operating-r2-node-outage-2026-11-01.json).
+명시 승인된 같은 scoped10 설치/검증→이번 미사용 generic10 UID 철회를 반복 승인 대상으로 되돌리지 않는다. 변경 전 검사에서 workstation1 Ready Unknown/ARP FAILED·SSH/API 연결 불가·R2 DB/gateway Ready 상실을 확인·생성/철회0이다. 로컬 정책 차이1곳 검증/추가 실제GET28 성공/새10 부재/기존10 UID 보존·제품/TEST 변경0·완료 전수33,847 재실행0이다.
+**다음 필수 P1-O3/R2:** 노드 연결/같은 DB·PVC 복구 → 교체 Pod의 공식 UID/current 복구·같은 scope 만료/예산 재검사 → 이미 승인된 RBAC 교체/정확 replay → 예약 전 원래 소비자 종료/단일 gateway 소비자 → 실제 NRI/source/raw/archive/headACK/current/유실·재전송·재시작/GPU/LWS/TLS·독립 심사/기존 비영 정산/다중노드 → 동일P2/P3/RC다. 강제 삭제/detach/이주·Unknown 해제·TTL 임의 연장0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 전체 회귀 완료·실제 P1/P2/P3 잔여
 
 [수용 근거·보존·남은 종료 조건](../../design/operating-full-regression-acceptance.md) · [검증](../../evidence/operating-full-regression-acceptance-2026-10-31.json).
 고정6ead2f77의 전체33,847개 수집/실제 실행/세 단계 통과·실패/오류/skip/중복·누락0·원래8개 정상 종료/임시 PG0·4,695 SHA 동일·audit58이다. 과거 통과/관련318 가산0·제품/도구/TEST/실제 GPU·회계 변경0·기존 보존 경계 유지다. 이 로컬 전수를 미완료 티켓으로 반복하지 않는다. 후속 구현 변경 시 새 소스 검증은 별도다.

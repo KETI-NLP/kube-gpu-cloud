@@ -1,6 +1,13 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 전체 회귀 정상 종료·원래 실패 이력 보존
+## v0.829 후속 현재 — workstation1 연결 장애·원래 DB/신원 보존
+
+[현재 장애·복구 경계·다음](../../design/operating-r2-node-outage.md) · [검증](../../evidence/operating-r2-node-outage-2026-11-01.json).
+11월1일 관찰에서 workstation1 Ready Unknown/ARP FAILED·SSH22/API6443 No route to host다. 마지막 기록된 Lease는 한국시간04:13:28·unreachable taint 기록은13:30:19로 구분한다. 다른 두 노드는 Ready/Lease 갱신·W2 TCP6443 성공이다. R2 DB/API/worker/gateway는 원래 Pod 삭제 중/Ready False·대체 Pod 같은 nodeName Pending·DB/archive PVC Bound이며 데이터 정상/프로세스 종료/물리 반환은 미확정이다.
+같은 RBAC10 교체/기존 미사용10 UID 철회는 승인됐지만 쓰기 전 현재성 실패로 실제 생성/철회0이다. 사용자에게 전원·화면·랜 상태 확인을 요청·자동 reset/reboot/강제 Pod 삭제/taint 제거/이주/PVC detach/Unknown 해제0이다. 보존35DB 시작/migrate0·제품933/3ab/SQL66/lock/원본11/동결45 유지·개발 호스트 루트14% 사용이다.
+연결 복구 후 원래 DB/PVC와 실제 소비자 상태·새 Pod 공식 UID/current·scope 만료/예산을 확인한다. 원래 receipt 덮어쓰기/과거 UID 채택/TTL 임의 연장 없이 이미 승인된 RBAC 교체/replay→P1 실제 증거·정산→동일P2/P3/RC를 잇는다. 전수33,847 통과 이력은 보존·이번 재실행0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 전체 회귀 정상 종료·원래 실패 이력 보존
 
 [정확한 결과·보존·미완료·다음](../../design/operating-full-regression-acceptance.md) · [검증](../../evidence/operating-full-regression-acceptance-2026-10-31.json).
 6ead2f77의 원래 로컬8개 묶음이 모두 exit0·전체33,847개 수집/실제 실행/세 단계 통과·실패/오류/skip0·4,695 SHA 동일·임시 PG PID 파일0으로 종료됐다. 관찰 대기 때문에 재시작하거나 새 신호를 보내지 않았다. 비공개 `operating-full-cold-decoder-20261031/`의58참조와 직전 관련52/실패106참조를 보존·검증했다.

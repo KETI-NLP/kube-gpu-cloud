@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 고정 소스 전체 회귀 수용·실제 종료 조건 유지
+## v0.829 후속 현재 — 승인 재요청 없이 연결 장애와 권한 교체 분리
+
+[진단·보존·다음](operating-r2-node-outage.md) · [검증](../evidence/operating-r2-node-outage-2026-11-01.json).
+같은 scoped10 설치/검증→이번 미사용 generic10 UID 철회는 명시 승인됐다. 더 높은 자격/반복 승인이 다음 조건이 아니다. 실제 현재성 확인에서 workstation1 연결 불가와 R2 DB/gateway Ready 상실을 발견·새10/철회0이다. 독립 로컬 정책 비교는 통과·구현 변경 없이 실제 GET28/새10 부재/기존10 UID 보존을 기록했다.
+노드 연결·원래 DB/PVC 복구 후 교체 Pod 공식 신원/current·scope 만료/예산을 재검사하고 승인된 공식 RBAC 교체를 잇는다. stale Running/Bound를 현재 실행/안전한 detach/물리 반환으로 해석하거나 임의 이주/강제 삭제/Unknown 해제0이다. 완료한 전체 로컬33,847을 반복하지 않고 실제 P1→동일P2/P3/RC를 마친다.
+
+## v0.829 후속 이력 — 고정 소스 전체 회귀 수용·실제 종료 조건 유지
 
 [검증·보존·미완료·다음](operating-full-regression-acceptance.md) · [검증](../evidence/operating-full-regression-acceptance-2026-10-31.json).
 6ead2f77/4,695 SHA의 전체33,847개 수집/실제 실행/세 단계 통과·실패/오류/skip/누락0·8개 정상 종료/임시 PG0·audit58이다. 현재 전체 ID·기한·파일 내 순서를 유지했고 과거 통과/관련318을 더하지 않았다. 이전 실패 이력은 보존하며 Go10초 원인 확정으로 확대하지 않는다.

@@ -1,0 +1,76 @@
+{
+  "date": "2026-11-01",
+  "date_basis": "UTC",
+  "implementation_commit": "3de9084ed966efa7494754db770a34fc0d748a35",
+  "schema_version": 66,
+  "direct_user_approval": {
+    "canonical_scoped10_install_verify_then_original_unused_generic10_UID_revocation": true,
+    "same_scope_approval_not_requested_again": true,
+    "prior_rejection_history_preserved": true
+  },
+  "actual": {
+    "initial_readonly_calls": 6,
+    "initial_current_gateway_Pod_set_check": "failed before any write",
+    "additional_readonly_calls": 28,
+    "additional_calls_successful": 28,
+    "observed_at": "2026-11-01T05:24:31.687500+00:00",
+    "workstation1_ready": "Unknown",
+    "workstation1_last_recorded_lease_renewal": "2026-10-31T19:13:28.070733Z",
+    "workstation1_unreachable_taint_recorded": "2026-11-01T04:30:19Z",
+    "workstation1_neighbor": "FAILED",
+    "workstation1_TCP22_and6443": "errno113 No route to host",
+    "workstation2_TCP6443_connected": true,
+    "spark_and_workstation2_ready_and_renewing_leases": true,
+    "original_R2_DB_API_workers_and_gateway_Pods": "workstation1 Ready False and terminating; replacements Pending on same node",
+    "R2_DB_and_archive_PVC_metadata": "Bound, not data integrity or detach authority",
+    "new_scoped_grants_absent": 10,
+    "original_generic_grants_UIDs_preserved": 10,
+    "RBAC_created": 0,
+    "RBAC_revoked": 0,
+    "Secret_or_exec_access": 0,
+    "cluster_mutations": 0,
+    "automatic_reset_reboot_force_delete_detach_or_migration": false,
+    "host_power_state_or_failure_root_cause_confirmed": false,
+    "current_DB_budget_Unknown_values_rechecked": false
+  },
+  "local": {
+    "existing_and_scoped_render_objects_each": 10,
+    "same_namespace_and_ServiceAccount_UIDs": true,
+    "all_other_fields_identical_after_name_roleRef_mapping": true,
+    "policy_difference": "one GET RuntimeClass resourceName: nvidia to gpu-platform-scoped",
+    "policy_comparison_passed": true,
+    "new_pytest_collection_execution_or_pass_claims": 0,
+    "previous_full_regression": {
+      "tested_commit": "6ead2f776f83be92fce5a5887418cded7cfe7255",
+      "collected": 33847,
+      "actual_executed": 33847,
+      "all_three_phase_passed": 33847,
+      "rerun_this_increment": false,
+      "actual_cluster_acceptance": false
+    }
+  },
+  "preservation": {
+    "product_operator_TEST_SQL_changes": false,
+    "product933_3ab_SQL66_lock_original11_frozen45_preserved": true,
+    "preserved35DB_not_started_or_migrated": true,
+    "DB_PVC_GPU_Unknown_Credit_mutations": false,
+    "new_accountant_or_timeout_release": false
+  },
+  "private_evidence_directory": ".local/regression-evidence/operating-r2-scoped-20261101",
+  "private_receipts_sha256": {
+    "approval.json": "fa53e60dc04a0c39ee10bf39452ab25ca9872f741a684dfb163a922454d2845d",
+    "current-before.json": "f9257328d702132c34e8ea38163922754a1081db3f7356dbabb9dc35831f8145",
+    "offline-policy.json": "0ec0847c4213b2379bd499d7491dad48bfa94e0a765014e57e31684e260479e5",
+    "outage.json": "4ebd1e1bb98a15ab361cba1ecab67e578bd23e90749e457e383e58d3cc10e045",
+    "preflight.py": "a1cb973f47ae0d26d42c2721c74044a9c7281591e4206a546dad1e049940aed5",
+    "diagnose.py": "c3a39adc12b7ca120bad977372e0775ef6275bfe4d332142843a17fddcb01c7c"
+  },
+  "next": [
+    "restore workstation1 connectivity; check current node boot Lease and original DB PVC recovery without force deletion or implicit fencing",
+    "official recovery for replacement Pod UIDs and current same Draft scope gateway budget expiry",
+    "already approved canonical scoped10 prepare execute replay verify then original unused generic10 UID RV revocation",
+    "P1-O3 R2 actual source GPU independent authority nonzero central settlement multinode; same-install P2; P3 recovery runbooks RC"
+  ],
+  "physical_backing_verified": false,
+  "first_release_complete": false
+}

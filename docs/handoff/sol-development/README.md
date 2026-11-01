@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 전체 로컬 회귀 수용·실제 P1/P2/P3 잔여
+## v0.829 후속 현재 — RBAC 명시 승인·실제 노드 연결 복구가 먼저
+
+[원인 확인·미완료·다음](../../design/operating-r2-node-outage.md) · [검증](../../evidence/operating-r2-node-outage-2026-11-01.json).
+scoped10 설치/검증→이번 미사용 generic10 원래 UID 철회 승인 완료·같은 범위 반복 승인0이다. 현재성 검사에서 workstation1 Ready Unknown/ARP FAILED·SSH22/API6443 연결 불가·R2 DB/API/worker/gateway Ready 상실을 확인했다. 로컬 정책 비교 통과·추가 실제 GET28 성공/새10 부재/기존10 UID 보존·생성/철회0·Secret/exec/DB/PVC/GPU/Unknown 변경0이다.
+다음은 연결/같은 DB·PVC 복구→교체 Pod 공식 UID/current·scope 만료/예산→이미 승인된 RBAC 교체/replay·단일 소비자 전환→P1-O3/R2 실제 source/GPU/독립 증거/기존 비영 정산/다중노드→동일P2/P3/RC다. 제품/TEST 변경0·전체 로컬33,847 통과 이력 유지/이번 재실행0·보존35DB 등 유지·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 전체 로컬 회귀 수용·실제 P1/P2/P3 잔여
 
 [전체 결과·보존·다음](../../design/operating-full-regression-acceptance.md) · [검증](../../evidence/operating-full-regression-acceptance-2026-10-31.json).
 6ead2f77의 전체33,847개 수집/실제 실행/세 단계 통과·실패/오류/skip/중복·누락0·8개 정상 종료/임시 PG0·4,695 SHA 동일·audit58을 수용했다. 과거 통과와 관련318을 더하지 않았고 이전 실패/Go10초 원인 미확정은 보존한다. 제품/도구/TEST/실제 GPU·회계 변경0·933/3ab/SQL66/lock/원본11/동결45/보존35DB 유지다.

@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — 전체 로컬 회귀 33,847개 수용·실제 P1 잔여
+# v0.829 후속 현재 — RBAC 교체 승인·workstation1 연결 장애
+
+[실제 진단·보존·복구 후 다음](operating-r2-node-outage.md) · [검증](../evidence/operating-r2-node-outage-2026-11-01.json).
+scoped10 설치·검증 후 이번 미사용 generic10 원래 UID 철회는 사용자 명시 승인 완료다. 같은 범위 승인이나 상위 kubeconfig를 다시 요구하지 않는다. 변경 전 현재 gateway Pod 집합 검사가 실패·새 생성/철회0이며 로컬 정책은 이름/roleRef 대응 외 GET RuntimeClass 대상1곳만 다름을 검증했다.
+추가 실제 읽기28회 모두 성공·새10 부재/기존10 UID 보존이다. workstation1 Ready Unknown/ARP FAILED·SSH22/API6443 No route to host·R2 DB/API/worker와 gateway 원래 Pod Ready False/삭제 중·같은 노드 대체 Pod Pending이다. Spark/W2 Ready/Lease 갱신·W2 TCP6443 성공·개발 호스트 루트14% 사용이다. 전원/근본 원인·DB 내부 현재 값은 미확정·강제 삭제/이주/reboot/reset/DB/Unknown 변경0이다.
+다음은 노드 연결·같은 DB/PVC 복구 → 교체 Pod의 공식 UID/current 복구·같은 scope/만료/예산 재검사 → 이미 승인된 RBAC 교체/정확 replay·예약 전 단일 소비자 전환 → **P1-O3/R2** 실제 source/GPU/독립 심사/기존 비영 정산/다중노드 → 동일P2/P3/RC다. 구현/TEST 변경0·전체 로컬33,847 통과 이력 유지/이번 재실행0·제품933/3ab/SQL66/lock/원본11/동결45/보존35DB 유지·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 전체 로컬 회귀 33,847개 수용·실제 P1 잔여
 
 [검증 수준·보존·미완료·다음](operating-full-regression-acceptance.md) · [검증](../evidence/operating-full-regression-acceptance-2026-10-31.json).
 고정 commit **6ead2f77**의 전체 **33,847개 수집/실제 실행/세 단계 통과**를 수용했다. 실패/오류/skip/중복·누락0·원래8개 worker 정상 종료·임시 PG PID 파일0·4,695 SHA 전후 동일·독립 audit58참조다. 제외/기한 완화/과거 통과 이월0이며 관련318을 더하지 않았다. 과거 실패2도 이번 전체 실행에서 통과했지만 당시 Go10초 실패 원인은 미확정이다.
