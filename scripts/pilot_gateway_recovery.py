@@ -39,7 +39,7 @@ def check(condition, code):
         raise ValueError("GatewayRecovery" + code)
 
 
-def build(parent, current_plan, originals, retired_uids, generation):
+def build(parent, current_plan, originals, retired_uids, generation, *, scope_handoff=None):
     """Declared, offline transition only; actual authorization belongs to adapter.
 
     originals are live objects independently matched to the original CREATE
@@ -58,6 +58,13 @@ def build(parent, current_plan, originals, retired_uids, generation):
     for peer in ("database", "identity"):
         allowed[peer]["address"] = current_plan[peer]["address"]
         allowed["peer_pods"][peer] = current_plan["peer_pods"][peer]
+    desired_initial = parent["initial"]
+    if scope_handoff is not None:
+        from scripts import pilot_gateway_scope_handoff as handoff
+
+        handoff.validate(parent, scope_handoff)
+        allowed["execution_namespace"] = scope_handoff["execution_namespace"]
+        desired_initial = handoff.initial_objects(parent, scope_handoff)
     check(allowed == current_plan, "PeerRefreshDrift")
     check(
         len(retired_uids) == 2
@@ -71,7 +78,7 @@ def build(parent, current_plan, originals, retired_uids, generation):
         "AnchorCoverageInvalid",
     )
     anchors = {tuple(object_key(o)): o for o in originals}
-    for desired in parent["initial"]:
+    for desired in desired_initial:
         live = anchors[tuple(object_key(desired))]
         check(
             live["metadata"].get("uid")
@@ -148,6 +155,8 @@ def build(parent, current_plan, originals, retired_uids, generation):
         config_names=names,
         changes=changes,
     )
+    if scope_handoff is not None:
+        value["scope_handoff"] = copy.deepcopy(scope_handoff)
     value["plan_sha256"] = digest(value)
     return value
 
@@ -162,6 +171,7 @@ def validate(value):
             value["originals"],
             value["retired_uids"],
             value["generation"],
+            scope_handoff=value.get("scope_handoff"),
         ),
         "PlanChanged",
     )
@@ -238,6 +248,10 @@ def cas_step(api, directory, value, step):
         def current():
             directory_current()
             api.guard(value)
+            if "scope_handoff" in value:
+                # A generic old recovery adapter must not silently authorize a
+                # new destination from saved JSON alone.
+                api.guard_scope_handoff(value)
             directory_current()
 
         for prior in ORDER[: ORDER.index(step)]:

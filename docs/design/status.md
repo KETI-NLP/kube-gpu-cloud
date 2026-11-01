@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — 복구 준비 CLI·실행영역 부재 거절·관련257 검증
+# v0.829 후속 현재 — 후속 scope 연결 코어·실제 회수/예산/정책·관련266 검증
+
+[구현·실제 결과·다음](operating-scope-handoff-core.md) · [검증](../evidence/operating-scope-handoff-core-2026-11-01.json).
+같은 tenant/project/cluster·기존 실행 정책을 유지한 후속 Ready scope의 engine TLS Secret/Role/Binding3개만 옮기는 계약을 기존 복구 코어에 연결했다. 원래 domain 재렌더/owner11/새 UID·추가 current guard 필수·기존 CAS/권한/소비자 종료/no resend AST 유지다. 실제 생성/활성화 어댑터와 반복 후속 세대 복구는 아직 미완료다.
+관련8전체파일 **266수집/실행/통과**·신규38·실패/오류/skip/중복/임시PG0·같은4,711SHA/exit0·audit94·Ruff3/mypy2(import 추적 제외)다. 초기25미가산·수정 소스 전체 수집/전수0·옛33,847은6ead 이력·933/3ab/SQL66/lock/원본11/동결45/보존35DB·직전26참조 유지다.
+실제 공식 CLI27중25성공/잘못된 limit200 GET2실패 보존·원래 scope **Absent134/11Absent·이벤트238 전체/원래 plan 재렌더**·같은 Draft1/6quota예약0이다. self-null은 계정 부재가 아님을 관리자 조회로 정정했다. 정상 내부 grant CAS1→2로11월 부여/가용1,000,000/held0·tenant/project 한도/enforcement 유지, 정상 정책 CAS2→3/다른 허용 범위 그대로/만료11-02 07:29:46Z다. 원래 scope TTL/이력·Unknown은 미변경·Kube/host/GPU 변경0이다. 예산 공급을 비영 사용량 정산으로 해석하지 않는다.
+다음 **P1-O3/R2**는 실제 scope worker runtime/DB 소비자 종료·정상 owner의 같은 프로젝트 후속 scope 생성·Ready/현재 승인/정책3/예산·named 권한/route/catalog 목적지/engine3개의 CREATE 계보를 연결한다. 이어 보존본·완료 CAS/후속 세대/catalog consumer current·실제 gateway 새 UID 활성화/유실/replay→실제 source/GPU/독립 증거/기존 비영 정산/다중노드→동일P2/P3/고정RC전수다. CPU 복구에 가용 Credit 양성 gate를 추가하지 않으며 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 복구 준비 CLI·실행영역 부재 거절·관련257 검증
 
 [구현·실제 거절·남은 연결](operating-gateway-recovery-preparation.md) · [검증](../evidence/operating-gateway-recovery-preparation-2026-11-01.json).
 원래 gateway/제품 두 CREATE 원장을 읽기 전용 SHA/header/schema/chain/shared lock으로 고정하고 현재 node/peer owner/PVC·retired Pod를 대조하는 GET 전용 `prepare`와 오프라인 `verify-plan` CLI를 구현했다. 원래 코어/신원 도구 재사용·private 계획의 FD/inode/exclusive/fsync/부분 기록/replay를 검증·실제 pause/CAS/활성화·소비자 종료 양성·후속 세대 연결은 아직 미완료다.

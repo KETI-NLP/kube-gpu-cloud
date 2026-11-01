@@ -1,6 +1,13 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 준비 조회 CLI와 실제 실행영역 수명주기 구분
+## v0.829 후속 현재 — 후속 scope 연결 코어·정상 운영 API 적용
+
+[구현·검증·다음](operating-scope-handoff-core.md) · [검증](../evidence/operating-scope-handoff-core-2026-11-01.json).
+원래 scopeAbsent134/11Absent와238이벤트를 실제 API로 확인하고 같은 tenant/project/cluster·기존 정책의 후속 Ready scope engine 설정3개만 옮기는 코어를 기존 복구에 통합했다. 추가 current guard 필수·기존 CAS/권한/종료/no resend 유지·관련8파일266통과/신규38·4,711SHA/임시PG0·audit94·제품/보존 경계 유지다. 초기25는 미가산·전체 전수0이다.
+실제 CLI27중25성공/입력실패2 보존·정상grant CAS1→2(11월가용1M/held0/tenant한도/enforcement 유지)·정상정책CAS2→3(허용 범위/원래 scope TTL 유지)을 수용했다. self-null을 계정 부재로 단정하지 않는다. 새scope/gateway/GPU/비영 사용량 정산은 아직 미수용이다.
+다음 P1-O3/R2는 실제 scope worker runtime/DB 종료·정상 owner 후속scope·현재승인/정책3/예산·named route/catalog/engine3 목적지/CREATE와 live CLI 연결이다. 보존본/완료 CAS/후속 세대/catalog current·새 UID 활성화/유실/replay→실제P1→동일P2/P3/RC다. CPU 제어면 복구에 가용 Credit 양성 gate 추가0·scope TTL/SQL/Unknown 우회0·첫 배포판 종료 조건 축소0이다.
+
+## v0.829 후속 이력 — 준비 조회 CLI와 실제 실행영역 수명주기 구분
 
 [구현·실제 거절·다음](operating-gateway-recovery-preparation.md) · [검증](../evidence/operating-gateway-recovery-preparation-2026-11-01.json).
 기존 신원/원장/복구 코어를 재사용해 GET 전용 prepare/오프라인 verify-plan을 구현·두 원래 read-only journal/current owner/PVC·비공개 출력 FD/중단/replay를 검증했다. 관련6파일257수집/실행/통과·신규44·동일4,707SHA/임시PG0·audit26·제품/보존 경계 유지·실제 변경0이다. 전체33,847은 옛6ead 이력이며 이번 전수0이다.

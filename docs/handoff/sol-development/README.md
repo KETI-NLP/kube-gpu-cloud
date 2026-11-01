@@ -1,6 +1,13 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 두 원장 복구 준비 CLI·실행영역 부재 거절
+## v0.829 후속 현재 — 후속 scope 연결·현재 회수/정상 예산/정책 확인
+
+[구현·검증 수준·다음](../../design/operating-scope-handoff-core.md) · [검증](../../evidence/operating-scope-handoff-core-2026-11-01.json).
+같은 tenant/project/cluster·원래 정책·old Absent11/new Ready11의 engine TLS/읽기 Role/Binding3개만 새 목적지로 연결하는 코어를 기존 복구에 통합했다. 추가 current guard 필수·원래 CAS/소비자 종료/no resend 유지·관련8파일266수집/실행/통과·신규38·4,711SHA/임시PG0·audit94·전체 수집/전수0·933/3ab/보존 경계 유지다.
+실제 CLI27중25성공/잘못된 페이지 크기2실패는 보존·원래 scopeAbsent134/238이벤트·같은 Draft1/6quota예약0이다. 관리자 balance로 self-null 해석을 정정·정상grant CAS1→2(11월가용1M/held0/tenant한도 유지)·정상정책CAS2→3(허용 범위/원래 scope TTL 그대로)을 수용했다. 새 scope/실제 gateway/GPU/비영 사용량 정산은 미완료다.
+다음 P1-O3/R2는 실제 scope worker runtime/DB 종료·정상 owner의 후속 scope/Ready/승인/정책3/예산·현재 named 권한/route/catalog/engine3 CREATE와 live CLI를 연결한다. 보존본/완료 CAS/후속 세대/catalog current·새 UID 활성화/유실/replay→실제source/GPU/기존 비영 정산/다중노드→동일P2/P3/RC다. CPU 복구에 Credit 양성 gate 추가0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 두 원장 복구 준비 CLI·실행영역 부재 거절
 
 [구현·검증 수준·다음](../../design/operating-gateway-recovery-preparation.md) · [검증](../../evidence/operating-gateway-recovery-preparation-2026-11-01.json).
 원래 두 CREATE 원장의 읽기 전용 custody·현재 peer/PVC/Pod 소유 관계를 기존 복구 코어에 연결한 GET 전용 prepare/오프라인 verify-plan과 비공개 출력 FD/부분 기록/replay를 구현했다. 관련6파일257수집/실행/통과·신규44·동일4,707SHA/임시PG0·audit26·실제 변경0·제품/보존 경계 유지다. 옛33,847 전수는6ead 이력·이번 전체 수집/전수0이다.

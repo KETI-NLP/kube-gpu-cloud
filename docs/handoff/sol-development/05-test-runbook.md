@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-01 현재 — 복구 준비 관련6전체파일257 검증
+## 2026-11-01 현재 — scope handoff 관련8전체파일266 검증
+
+[계약·시험·실제 결과](../../design/operating-scope-handoff-core.md) · [검증](../../evidence/operating-scope-handoff-core-2026-11-01.json).
+최종8파일266수집/266실행/266통과·신규38·중복/실패/오류/skip/임시PG0·4,711SHA 동일·원래 실행 exit0다. 같은 정책/프로젝트·old/new owner/UID/body·유효한 다른 정책 거절·TEST create-only3→기존CAS5/replay0→새 TLS UID·추가guard 부재/철회·소비자 잔존·전후유실/no resend를 검증했다. 초기25는 미가산·Ruff3/mypy2(import 추적 제외)·audit94·직전26참조·제품/보존 경계 유지다. 옛33,847 전수는6ead 이력·이번 전체 수집/전수0이다.
+실제 공식 CLI27실행/25성공/잘못된 limit200 GET2실패·첫 wrapper exec전 CLI0실패를 구분했다. oldscopeAbsent134/11Absent/이벤트238·정상grant1/정책CAS1을 수용했으며 Kube/host/GPU 변경0·수동SQL0이다. 예산 공급·논리 회수를 GPU/비영 사용량 정산으로 표시하지 않는다. 다음은 live owner/새scope/목적지와 실제 소비자 종료/활성화·유실/replay→실제P1→동일P2/P3/RC전수다.
+
+## 2026-11-01 이력 — 복구 준비 관련6전체파일257 검증
 
 [명령·시험·실제 거절·다음](../../design/operating-gateway-recovery-preparation.md) · [검증](../../evidence/operating-gateway-recovery-preparation-2026-11-01.json).
 최종6파일257수집/257실행/257통과·준비 신규44·중복/실패/오류/skip/임시PG0·4,707SHA 전후 동일·원래 실행 exit0다. 원장/namespace/PVC/current 거절·공유 잠금/조회 경쟁·출력 FD/한도/부분 기록/정확 replay·쓰기/exec 거절을 검증했다. 초기0/exit4·193통과/2실패·보강 전255는 보존/최종에 미가산이다. Ruff2/mypy1(import 추적 제외)·audit26·직전19참조·933/3ab/SQL66/lock/원본11/동결45/보존35DB 유지다.

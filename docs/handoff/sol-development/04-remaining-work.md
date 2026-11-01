@@ -1,6 +1,13 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 준비 조회 CLI 수용·정상 실행영역 전환/활성화 잔여
+## v0.829 후속 현재 — scope handoff 코어·정상 owner 생성/실제 활성화 연결
+
+[구현·실제 결과·다음](../../design/operating-scope-handoff-core.md) · [검증](../../evidence/operating-scope-handoff-core-2026-11-01.json).
+후속 scope는 같은 tenant/project/cluster·기존 정책·원래 Absent11/새 Ready11/새 UID를 검증·engine 설정3개만 옮기며 기존 복구 코어에 연결했다. 추가 current guard 없이는 CAS 전 거절·원래 CAS/권한/종료/no resend 유지·관련8파일266통과/신규38·4,711SHA/임시PG0·audit94·제품/보존 경계 유지다.
+실제 원래 scopeAbsent134/238이벤트·같은 Draft1/6quota예약0·정상 내부grant1(가용1M/held0/tenant 한도 유지)·정책CAS1(2→3/허용 범위 유지)·공식 CLI27중25성공/초기입력실패2 보존이다. 새 scope/gateway/GPU/비영 정산은 미수용이다.
+**다음 필수 P1-O3/R2:** 원래 scope worker의 실제 runtime/DB 종료와 CAS를 확인하고 정상 owner로 같은 프로젝트의 후속 scope를 생성·Ready/승인/정책3/예산·named 권한/route/catalog/engine3의 현재 목적지·CREATE 계보를 연결한다. 실제 변경 어댑터/공식 CLI·보존본/완료 CAS/후속 세대/catalog consumer current·새 UID 활성화/유실/replay가 필요하다. 정상 정책 갱신을 원래 scope TTL 편집으로 대체하지 않고 CPU 복구에 가용 Credit gate를 추가하지 않는다. 이후 실제 source/GPU/독립 심사/기존 비영 정산/다중노드→동일P2/P3/RC전수·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 준비 조회 CLI 수용·정상 실행영역 전환/활성화 잔여
 
 [구현·실제 거절·다음](../../design/operating-gateway-recovery-preparation.md) · [검증](../../evidence/operating-gateway-recovery-preparation-2026-11-01.json).
 두 원래 CREATE 원장의 read-only SHA/header/schema/chain/shared lock·current peer/PVC/Pod 소유 관계·두 조회 대조를 기존 코어에 연결한 GET 전용 prepare/오프라인 verify-plan을 구현했다. 비공개 출력 FD/부분 기록/replay·관련6파일257수집/실행/통과·신규44·같은4,707SHA/임시PG0·audit26·실제 변경0·보존 경계 유지다.

@@ -1,6 +1,13 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 준비 조회 CLI·원래 실행영역 부재
+## v0.829 후속 현재 — 정상 회수 확인·후속 실행영역 연결 코어
+
+[구현·실제 상태·보존](../../design/operating-scope-handoff-core.md) · [검증](../../evidence/operating-scope-handoff-core-2026-11-01.json).
+현재 같은 R2 원래 scope는 Absent134/11Absent다. 공식 CLI로 원래 plan 재렌더·이벤트1..238/TTL 회수→Absent를 확인·과거 ObjectUnknown/실패 보존이다. 이는 GPU 반환/소비자 종료 권위가 아니다. self-null 계정 부재 추정은 관리자 조회로 정정했다. 같은 project 정상grant CAS1→2로11월가용1M/held0·tenant/project 한도/enforcement 유지, 정상정책CAS2→3/허용 범위 그대로/만료11-02 07:29:46Z다. 원래 scope TTL/Unknown·Kube/RBAC/host/GPU는 변경0이다.
+old Absent11→같은 정책의 new Ready11/현재owner·engine 설정3개만 이동하는 코어를 기존 복구에 연결·관련266통과/신규38·audit94·4,711SHA/임시PG0·933/3ab/SQL66/lock/원본11/동결45/보존35DB 유지다. 실제 새scope 생성/활성화·후속 세대/소비자 종료 어댑터는 미완료다.
+다음은 원래 scope worker 실제 runtime/DB 종료/CAS·정상 owner의 같은 project 후속 scope·현재 승인/정책/예산·named route/catalog/engine3의 새 목적지와 원래/새 CREATE 계보다. 보존본·완료 CAS/후속 세대/catalog current·실제 새 UID 활성화/유실/replay를 수용한다. Credit 부족을 CPU 복구 차단으로 확대하거나 original TTL/SQL/Unknown을 우회하지 않는다.
+
+## v0.829 후속 이력 — 준비 조회 CLI·원래 실행영역 부재
 
 [구현·보존·실제 거절](../../design/operating-gateway-recovery-preparation.md) · [검증](../../evidence/operating-gateway-recovery-preparation-2026-11-01.json).
 실제07:10:45 UTC `user-25cp2` 인증 정상·원래 `gpu-platform-p-13be347a-c8829f0a56fe` GET0/부재를 확인했다. 마지막 scope 만료06:52:24 UTC는 경과했지만 현재 DB 상태/삭제 원인은 미조회다. 준비 CLI는 명시적 부재로 거절·원래 두 설치 원장 SHA 유지·Secret GET/exec/DB/자원 변경/계획 발행0이다. 부재를 GPU 반환이나 더 높은 kubeconfig 필요로 해석하지 않는다.
