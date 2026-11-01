@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 실제 준비/LWS 배치 완료·동일 Unknown 적격 회수와 시간 경로 잔여
+## v0.829 후속 현재 — 연속 진행 로컬 구현 완료·원래 이력 없는 Unknown/실제 기한 수용 잔여
+
+[구현·실제 진단·다음](../../design/operating-r2-bounded-progress.md) · [검증](../../evidence/operating-r2-bounded-progress-2026-11-01.json).
+기존 driver의 단일 admission 이후 member→두 관측 journal→기존 fresh launch를 제한된 연속 호출로 연결·관련7파일290통과/새33/Ruff2/mypy1/audit23이다. 실제 준비 시간 초과 해결·P2 공식 CLI 전체 경로 완료로 표시하지 않는다. 실제 같은 a910의 운영 pin/return·allocation snapshot/release fact 각각0·Create/Delete Done·ApiAbsent를 RO 확인·GET4/4/Unknown6·보류180/각 quota GPU2 유지·이번 cluster 변경0이다.
+**다음 필수 P1-O3/R2:** 기존 복구 계약에서 사전 pin/원래 allocation·반환 이력이 없는 동일 attempt의 안전 처리 가능성을 검토한다. 현재 근거만으로 운영 정산/환불 불가이며 새 pin/source 소급·SQL·새 프로젝트/예약 우회0이다. 준비/원격 검사/왕복을 분리 계측하고 `progress_prepared`의 실제 기한 내 수용 조건을 확인한다. 이후 실제 GPU/LWS/NRI/raw/archive/headACK/current·유실/재전송/재시작·독립 권위/기존 비영 원자 정산/claim·다중노드→동일P2 API/CLI/worker 여정→P3 장애/복구/RPO·RTO/runbook/고정RC전수다. 완료 설치/member4/source4를 반복하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 준비/LWS 배치 완료·동일 Unknown 적격 회수와 시간 경로 잔여
 
 [실제 진행·수정·다음](../../design/operating-r2-deadline-recovery.md) · [검증](../../evidence/operating-r2-deadline-recovery-2026-11-01.json).
 원래 bootstrap2의 계정 검사·이미지/current 준비와 기존 중앙 admission/route/start·LWS1/두 노드 Pod2 배치·NRI source2 등록까지 실제 진행했다. 90초 시험 창에서 관측기 부분5/4객체 후 deadline 거절·native/GPU 프로그램·socket/raw/ACK/정산 미수용이다. 원래 exit0/자기13UID/Memory 자격 정리·NRI source2 철회·빈 S1 이력 보존·관련9파일368통과/새5·audit152다. 준비 시간을 반영하는 실행 경로 자체는 아직 해결하지 않았다.

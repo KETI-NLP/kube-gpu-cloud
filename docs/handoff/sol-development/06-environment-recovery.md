@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 연결 복구·원래 exit0/임시13UID 정리·Unknown 보존
+## v0.829 후속 현재 — 원래 live 수명만 연속 진행·실제 관측 없는 회수 거절 유지
+
+[환경·사용 경계·다음](../../design/operating-r2-bounded-progress.md) · [검증](../../evidence/operating-r2-bounded-progress-2026-11-01.json).
+새 경로는 같은 caller/PID/thread·원래 sequence/두 Startup/pipe를 유지해야 한다. `progress_prepared`의 횟수 소진/Pending은 종료가 아니며 같은 살아 있는 객체에서만 명시 재개한다. 저장된 진행 기록·이전 exit0·Pod 부재를 새 소유권/권한으로 채택하지 않는다. 예외·부분 결과에서 자동 생성 재전송/rollback/close/환불0·기존 journal의 별도 복구만 허용한다.
+이번 실제 작업은 기존 API 역할의 verify-full·SET TRANSACTION READ ONLY 조회와 공식 GET4/4뿐이다. same boot/helper/API·원래 central replica0 유지, 운영 pin/return·allocation/release fact 각각0/Unknown6·보류180/GPU2 보존·cluster/host/DB/PVC/RBAC/GPU 쓰기0다. 새/tmp PG 시험290통과/새33·audit23/직전152참조·933/SQL66/lock/원본11/동결45/보존35DB 유지다. 기존 실제13UID 정리/Memory 부재·S1 빈 이력 증거도 보존한다. 다음은 기존 복구 계약의 원래 이력 부재 처리·시간 계측/실제P1→동일P2/P3/RC·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 연결 복구·원래 exit0/임시13UID 정리·Unknown 보존
 
 [환경·수명·남은 조건](../../design/operating-r2-deadline-recovery.md) · [검증](../../evidence/operating-r2-deadline-recovery-2026-11-01.json).
 W1 SSH 연결·세 노드 Ready/같은 boot·현재 W2 API backend를 확인했다. 같은 승인 native14/hostPID/AppArmor·고정 mount/Memory256Mi·기존 quota를 사용했다. 자기 webhook 라벨1·route 슬롯2/기존 gateway-client를 기존 CAS 경로에 연결했다. 원래 bootstrap2/이미지/current 준비·LWS 배치2 후 기한 만료·GPU 활성화/사용자 프로그램 실행 미수용이다. reset/driver/재부팅/Rancher/DB/PVC 변경0이다.

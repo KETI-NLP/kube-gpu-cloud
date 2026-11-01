@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 실제 실행 준비의 기한 실패·Unknown 보존과 구체적 진단
+## v0.829 후속 현재 — 기존 단계의 제한된 연속 호출·권위/회계 조건 유지
+
+[구현·사용·남은 조건](operating-r2-bounded-progress.md) · [검증](../evidence/operating-r2-bounded-progress-2026-11-01.json).
+기존 driver/sequence/observer journal을 재사용해 member→관측기 두 노드→기존 fresh launch를 명시 횟수 안에서 연속 진행한다. 별도 명령 왕복을 줄이는 연결이며 Ready/권한/current/deadline 생략·새 worker/회계기·재시작/자동 환불0이다. 관련7전체파일290통과/새33·Ruff2/mypy1·audit23·현재 전수0·실제 기한 내 성능 수용은 아직0이다.
+실제 같은 Unknown에는 운영 pin/return·allocation/release fact가 각각0이었다. 기존 회수 근거가 없음을 확인한 것이며 이를 새 source/pin으로 소급하거나 API 부재로 대신하지 않는다. 실제 GET4/4/보류180·GPU2 유지·이번 cluster 쓰기0이다. 다음은 기존 복구 계약의 안전 경로·계측과 새 연속 호출의 실제P1 수용→동일P2/P3/RC다. 첫 배포판 종료 조건을 축소하지 않는다.
+
+## v0.829 후속 이력 — 실제 실행 준비의 기한 실패·Unknown 보존과 구체적 진단
 
 [실제 결과·수정·다음](operating-r2-deadline-recovery.md) · [검증](../evidence/operating-r2-deadline-recovery-2026-11-01.json).
 기존 경로로 실제 bootstrap 준비2·LWS1/배치2·NRI source2를 연결했으나 90초 시험 창 안에서 관측기 준비가 끝나지 않았다. 더 높은 kubeconfig 문제가 아니며 기한·회계 조건을 완화하지 않았다. 구체적 deadline 예외와 부분5/4객체의 정확 UID 정리/상대 보존 TEST5만 추가·관련9파일368통과/Ruff2/mypy1·audit152다. 초기 TEST/중단/래퍼 오류는 숨기거나 최종에 더하지 않는다.

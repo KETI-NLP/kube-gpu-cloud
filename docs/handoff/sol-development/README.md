@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 실제 준비2/LWS 배치·기한 만료·현재 Unknown 보존
+## v0.829 후속 현재 — 제한된 연속 준비/launch 연결·실제 Unknown 원래 근거 부재
+
+[구현·사용법·다음](../../design/operating-r2-bounded-progress.md) · [검증](../../evidence/operating-r2-bounded-progress-2026-11-01.json).
+`FirstPilotDriver.progress_prepared(owner, read_pods, max_rounds=...)`가 기존 단일 admission 뒤 같은 원래 객체로 member→양 노드 관측 journal→기존 launch를 연속 진행한다. 횟수1..64/Pending 보존·owner/sequence·fresh Ready/current/deadline 유지·자동 재시도/종료/환불0이다. 관련7전체파일290수집/실행/통과·새33·Ruff2/mypy1·audit23/직전152참조·현재 전수0다. 로컬 CPU/HTTP/새 PG와 TEST GPU 양성이며 실제 새 GPU/정산 수용은 아니다.
+실제 같은 a910 attempt의 운영 pin/return·allocation/release fact 각각0·Create/Delete Done·ApiAbsent를 읽기 전용으로 확인했다. 공식GET4/4·Unknown6/보류180·청구0/각 quota GPU2 유지·cluster/DB/RBAC/host 변경0이다. 소급 증거/직접 회수 요청0·보존 경계 유지다. 다음은 이 원래 근거 부재의 안전 복구 경로·준비 비용 계측/연속 호출 실제P1→동일P2/P3/RC다. 새 프로젝트/예약 우회·완료 준비 반복0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 준비2/LWS 배치·기한 만료·현재 Unknown 보존
 
 [실제 결과·수정·남은 조건](../../design/operating-r2-deadline-recovery.md) · [검증](../../evidence/operating-r2-deadline-recovery-2026-11-01.json).
 W1 연결/같은 boot·세 노드 Ready 확인→자기 webhook 라벨1/route 슬롯2·기존 client→원래 bootstrap2의 SSR/SSAR·이미지/current 성공→중앙 예약/route/start·LWS1/노드별 Pod1·NRI source2 등록이다. 관측기5/4객체 준비 중 90초 시험 deadline에 도달했다. 원래 exit0·임시13UID/Memory 자격 정리·미사용 NRI source2 CAS 철회/이력 보존·별도 mount/S1 빈 이력 확인이다. GPU/native 활성화·raw/ACK·정산 미수용이다.

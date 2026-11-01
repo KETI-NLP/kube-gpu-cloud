@@ -5,11 +5,13 @@ import copy
 import hashlib
 import json
 import time
+from datetime import UTC, datetime, timedelta
 from types import SimpleNamespace
 from uuid import uuid4
 
 import pytest
 from test_runtime_original_installer_startup import factory  # noqa: F401
+from test_runtime_submitted_members import submitted  # noqa: F401
 
 from scripts import runtime_first_pilot_driver as module
 from scripts import runtime_first_serving as sequence
@@ -353,6 +355,333 @@ def test_observer_pump_rejects_actual_fork_without_inherited_io(pilot):
         "FirstPilotDriverRejected",
     )
     assert not pilot.events
+
+
+def admitted_progress(p, monkeypatch):
+    """Real original CPU pipes; TEST admission/observer scheduling only."""
+    bootstrap(p)
+    monkeypatch.setattr(
+        sequence,
+        "admit",
+        lambda *a, **kw: dict(
+            deployment_id=a[2],
+            group_id=str(uuid4()),
+            start_requested=True,
+            dispatch_confirmed=False,
+        ),
+    )
+    p.driver.request_admission(
+        None,
+        None,
+        str(uuid4()),
+        str(uuid4()),
+        1,
+        {},
+        None,
+        None,
+        None,
+        network=None,
+        policy_hashes={},
+    )
+    p.driver.sequence.phase = "awaiting-observer"  # TEST phase, not a native/graph proof.
+
+
+@pytest.mark.parametrize("rounds", [0, -1, 65, True, 1.5, None])
+def test_bounded_progress_invalid_budget_never_reaches_provider(pilot, monkeypatch, rounds):
+    p = pilot
+    admitted_progress(p, monkeypatch)
+    p.driver.observer.advance_once = lambda _: pytest.fail("invalid budget reached provider")
+    before = list(p.root.glob("*.json"))
+    with pytest.raises(ValueError, match="FirstPilotDriverRejected"):
+        p.driver.progress_prepared(None, lambda _: [], max_rounds=rounds)
+    assert list(p.root.glob("*.json")) == before and not p.driver.progressing
+
+
+def test_bounded_progress_pending_resumes_same_sequence_without_native_poll_or_admission(
+    pilot, monkeypatch
+):
+    p = pilot
+    admitted_progress(p, monkeypatch)
+    original = p.driver.sequence
+    calls = []
+    p.driver.observer.advance_once = lambda uid: calls.append(uid) or "StagePending"
+    for startup in p.driver.startups.values():
+        monkeypatch.setattr(startup.port, "current", lambda: pytest.fail("premature native poll"))
+    monkeypatch.setattr(sequence, "admit", lambda *a, **kw: pytest.fail("admission replay"))
+    for rounds in (2, 1):
+        result = p.driver.progress_prepared(None, lambda _: [], max_rounds=rounds)
+        assert result["rounds"] == rounds and result["observation_pending"]
+        assert not result["frontend_requested"] and not result["physical_or_accounting_authority"]
+        assert result["elapsed_ms"] >= 0
+    assert calls == list(p.driver.startups) * 3
+    assert p.driver.sequence is original and not p.driver.progressing
+    assert all(n.child.poll() is None for n in p.nodes)
+
+
+@pytest.mark.parametrize("index", [0, 1])
+@pytest.mark.parametrize("error", [OSError, TimeoutError, ValueError])
+def test_bounded_progress_provider_error_never_replays_or_launches(
+    pilot, monkeypatch, index, error
+):
+    p = pilot
+    admitted_progress(p, monkeypatch)
+    calls, uids = [], list(p.driver.startups)
+
+    def advance(uid):
+        calls.append(uid)
+        if uid == uids[index]:
+            raise error("TEST-provider-detail-not-for-transcript")
+        return "PublisherObjectsCurrent"
+
+    p.driver.observer.advance_once = advance
+    monkeypatch.setattr(p.driver, "launch_once", lambda: pytest.fail("partial round launch"))
+    with pytest.raises(error):
+        p.driver.progress_prepared(None, lambda _: [], max_rounds=64)
+    assert calls == uids[: index + 1] and not p.driver.progressing
+    assert all(n.child.poll() is None for n in p.nodes)
+    assert b"TEST-provider-detail-not-for-transcript" not in b"".join(
+        path.read_bytes() for path in p.root.glob("*.json")
+    )
+
+
+def test_bounded_progress_labels_only_trigger_existing_fresh_launch_check(pilot, monkeypatch):
+    p = pilot
+    admitted_progress(p, monkeypatch)
+    calls, available = [], [False]
+    p.driver.observer.advance_once = lambda uid: (
+        calls.append(("metadata", uid)) or "PublisherObjectsCurrent"
+    )
+
+    def launch():
+        calls.append(("fresh-launch-check", None))
+        if available[0]:
+            p.driver.sequence.phase = "frontend-started"
+        return available[0]
+
+    monkeypatch.setattr(p.driver, "launch_once", launch)
+    assert p.driver.progress_prepared(None, lambda _: [], max_rounds=1)["observation_pending"]
+    available[0] = True
+    result = p.driver.progress_prepared(None, lambda _: [], max_rounds=1)
+    assert result["frontend_requested"] and not result["physical_or_accounting_authority"]
+    assert calls == [("metadata", u) for u in p.driver.startups] + [
+        ("fresh-launch-check", None)
+    ] + [("metadata", u) for u in p.driver.startups] + [("fresh-launch-check", None)]
+    with pytest.raises(ValueError):
+        p.driver.progress_prepared(None, lambda _: [], max_rounds=1)
+
+
+@pytest.mark.parametrize("phase", ["prepared", "uncertain", "frontend-started", "restored"])
+def test_bounded_progress_terminal_or_uncertain_phase_never_creates(pilot, monkeypatch, phase):
+    p = pilot
+    admitted_progress(p, monkeypatch)
+    p.driver.sequence.phase = phase
+    p.driver.observer.advance_once = lambda _: pytest.fail("invalid phase reached provider")
+    with pytest.raises(ValueError):
+        p.driver.progress_prepared(None, lambda _: [], max_rounds=1)
+    assert not p.driver.progressing
+
+
+def test_bounded_progress_no_admission_and_reentrancy_are_rejected(pilot, monkeypatch):
+    p = pilot
+    with pytest.raises(ValueError):
+        p.driver.progress_prepared(None, lambda _: [], max_rounds=1)
+    admitted_progress(p, monkeypatch)
+    calls = []
+
+    def advance(uid):
+        calls.append(uid)
+        with pytest.raises(ValueError):
+            p.driver.progress_prepared(None, lambda _: [], max_rounds=1)
+        return "ObserverPending"
+
+    p.driver.observer.advance_once = advance
+    assert p.driver.progress_prepared(None, lambda _: [], max_rounds=1)["observation_pending"]
+    assert calls == list(p.driver.startups) and not p.driver.progressing
+
+
+@pytest.mark.parametrize("label", ["TEST-secret-not-allowed", None, True])
+def test_bounded_progress_unexpected_provider_label_is_not_retained(pilot, monkeypatch, label):
+    p = pilot
+    admitted_progress(p, monkeypatch)
+    calls = []
+    p.driver.observer.advance_once = lambda uid: calls.append(uid) or label
+    with pytest.raises(ValueError):
+        p.driver.progress_prepared(None, lambda _: [], max_rounds=1)
+    assert len(calls) == 1 and not p.driver.progressing
+    assert b"TEST-secret-not-allowed" not in b"".join(
+        path.read_bytes() for path in p.root.glob("*.json")
+    )
+
+
+def test_bounded_progress_sequence_replacement_during_provider_blocks_peer_and_launch(
+    pilot, monkeypatch
+):
+    p = pilot
+    admitted_progress(p, monkeypatch)
+    old, calls = p.driver.sequence, []
+
+    def advance(uid):
+        calls.append(uid)
+        p.driver.sequence = copy.copy(old)
+        return "PublisherObjectsCurrent"
+
+    p.driver.observer.advance_once = advance
+    monkeypatch.setattr(p.driver, "launch_once", lambda: pytest.fail("replaced sequence launch"))
+    with pytest.raises(ValueError, match="FirstPilotDriverRejected"):
+        p.driver.progress_prepared(None, lambda _: [], max_rounds=1)
+    assert len(calls) == 1 and not p.driver.progressing
+    p.driver.sequence = old  # TEST cleanup only, no resumed/reconstructed native actor.
+
+
+def test_bounded_progress_native_failure_stops_rounds_and_cannot_relaunch(pilot, monkeypatch):
+    p = pilot
+    admitted_progress(p, monkeypatch)
+    calls = []
+    p.driver.observer.advance_once = lambda uid: calls.append(uid) or "PublisherObjectsCurrent"
+
+    def fail():
+        p.driver.sequence.phase = "uncertain"
+        raise TimeoutError("TEST-native-reply-pending")
+
+    monkeypatch.setattr(p.driver, "launch_once", fail)
+    with pytest.raises(TimeoutError):
+        p.driver.progress_prepared(None, lambda _: [], max_rounds=64)
+    with pytest.raises(ValueError):
+        p.driver.progress_prepared(None, lambda _: [], max_rounds=1)
+    assert calls == list(p.driver.startups) and not p.driver.progressing
+
+
+@pytest.mark.parametrize("fault", ["pid", "thread", "observer", "boot", "startup", "closed"])
+def test_bounded_progress_wrong_owner_rejected_before_any_provider(pilot, monkeypatch, fault):
+    p = pilot
+    p.driver.observer.advance_once = lambda _: pytest.fail("wrong owner provider IO")
+    if fault == "pid":
+        monkeypatch.setattr(module.os, "getpid", lambda: p.driver.pid + 1)
+    elif fault == "thread":
+        monkeypatch.setattr(module.threading, "get_native_id", lambda: p.driver.tid + 1)
+    elif fault == "observer":
+        p.driver.observer = copy.copy(p.driver.observer)
+    elif fault == "boot":
+        p.driver.boots[next(iter(p.driver.boots))] = str(uuid4())
+    elif fault == "startup":
+        p.driver.startups[next(iter(p.driver.startups))] = p.nodes[1].start
+    else:
+        p.driver.closed = True
+    with pytest.raises(ValueError, match="FirstPilotDriverRejected"):
+        p.driver.progress_prepared(None, lambda _: [], max_rounds=1)
+    assert not p.events
+
+
+def test_bounded_progress_actual_fork_never_uses_inherited_originals(pilot):
+    from test_runtime_observer_process_owner import reject_in_child
+
+    reject_in_child(
+        lambda: pilot.driver.progress_prepared(None, lambda _: [], max_rounds=1),
+        "FirstPilotDriverRejected",
+    )
+    assert not pilot.events
+
+
+@pytest.mark.parametrize("initially_ready", [True, False])
+def test_bounded_progress_real_sequence_graph_and_cpu_pipes_keep_all_ready_barriers(
+    factory, submitted, tmp_path, monkeypatch, initially_ready
+):
+    """Real sequence/CPU transport, TEST cluster/observer/native effects only."""
+    group, pods, old_boots = submitted
+    nodes = [factory(), factory()]
+    raw = json.dumps((group, pods))
+    for old_uid, node in zip(old_boots, nodes, strict=True):
+        raw = raw.replace(old_uid, node.expected["node_uid"])
+    group, pods = json.loads(raw)
+    group.update(
+        deployment_id=str(uuid4()), deadline=(datetime.now(UTC) + timedelta(seconds=60)).isoformat()
+    )
+    events, rounds = [], {}
+
+    class Observer:
+        available = initially_ready
+
+        def preflight(self):
+            events.append("preflight")
+
+        def prepare(self, value, actual_pods, boots):
+            assert value == group and actual_pods == pods
+            assert set(boots) == set(driver.startups)
+            events.append("prepare")
+
+        def advance_once(self, uid):
+            rounds[uid] = rounds.get(uid, 0) + 1
+            events.append(("metadata", uid))
+            return "RegistrationConfirmed" if rounds[uid] == 1 else "PublisherObjectsCurrent"
+
+        def ready(self, *args):
+            events.append("fresh-ready")
+            return self.available
+
+    observer = Observer()
+    starts = {n.expected["node_uid"]: n.start for n in nodes}
+    boots = {n.expected["node_uid"]: n.expected["boot_id"] for n in nodes}
+    driver = module.FirstPilotDriver(starts, observer, boots, tmp_path / "integrated")
+    bootstrap(SimpleNamespace(driver=driver, nodes=nodes))
+    monkeypatch.setattr(
+        sequence,
+        "admit",
+        lambda *a, **kw: dict(
+            deployment_id=group["deployment_id"],
+            group_id=group["id"],
+            start_requested=True,
+            dispatch_confirmed=False,
+        ),
+    )
+    driver.request_admission(
+        None,
+        None,
+        group["deployment_id"],
+        str(uuid4()),
+        1,
+        {},
+        None,
+        None,
+        None,
+        network=None,
+        policy_hashes={},
+    )
+    # These explicit TEST callbacks do not claim native/GPU permission. Current
+    # polls and the real sequence's repeated Ready/graph/deadline checks stay live.
+    for uid, startup in starts.items():
+        for operation in (
+            "bind",
+            "activate",
+            "observe_activation",
+            "start",
+            "stop",
+            "restore",
+            "restored_ready",
+        ):
+            monkeypatch.setattr(
+                startup.port, operation, lambda *a, u=uid, op=operation: events.append((op, u))
+            )
+    owner = SimpleNamespace(serving_group=lambda _: copy.deepcopy(group))
+
+    def read_pods(_):
+        return copy.deepcopy(pods)
+
+    first = driver.progress_prepared(owner, read_pods, max_rounds=2)
+    if not initially_ready:
+        assert first["observation_pending"] and driver.sequence.phase == "awaiting-observer"
+        assert not driver.sequence.activated and not driver.sequence.started
+        observer.available = True
+        first = driver.progress_prepared(owner, read_pods, max_rounds=1)
+    assert first["frontend_requested"] and not first["physical_or_accounting_authority"]
+    assert driver.sequence.phase == "frontend-started"
+    assert events.count("prepare") == 1
+    assert events.count("fresh-ready") >= 7  # Before bind2/activate2/start2, not labels alone.
+    assert driver.sequence.activated == driver.sequence.started == set(starts)
+    driver.rollback()
+    driver.close()
+    for node in nodes:
+        node.child.wait(timeout=5)
+    assert all(v["terminal_exit_code"] == 0 for v in driver.observe_closed().values())
 
 
 @pytest.mark.parametrize("index", [0, 1])

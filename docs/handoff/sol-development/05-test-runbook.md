@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-01 현재 — 기한/부분 정리 관련9파일368·실제 준비/만료 구분
+## 2026-11-01 현재 — 제한된 연속 진행 관련7파일290·실제 RO 근거 확인
+
+[계약·시험·다음](../../design/operating-r2-bounded-progress.md) · [검증](../../evidence/operating-r2-bounded-progress-2026-11-01.json).
+고정4,739SHA·관련7전체파일 **290수집/실행/통과**·새33·실패/오류/skip/중복/임시PG0·Ruff check/format2·mypy1·audit23다. 실제 로컬 CPU Popen/pipe·원래 sequence 결합/Ready 반복·owner/fork/재진입/부분 오류·기한·로컬 HTTP/새/tmp PG 정산/claim 통합을 포함한다. GPU/cluster 양성은 TEST다. 초기26 선택 통과/직전368/옛33,847 미가산·현재 전체 수집/전수0이다.
+별도 실제 RO: 같은 attempt의 운영 pin/return·allocation/release fact 각각0·Create/Delete Done·ApiAbsent·공식GET4/4/Unknown 보류180/GPU2 유지다. 새 native/GPU/NRI 실행·실제 정산/변경0이다. 초기 readonly 정렬 열 오류·정적 검사/format 보정·정상 pytest 종료와 PID 조회가 겹친 상태 진단 오류는 보존·재실행/프로세스 재시작으로 바꾸지 않았다. 다음은 기존 안전 복구 경로·계측/연속 진행 실제 수용·기존P1→P2/P3/고정RC전수다.
+
+## 2026-11-01 이력 — 기한/부분 정리 관련9파일368·실제 준비/만료 구분
 
 [시험·실패·다음](../../design/operating-r2-deadline-recovery.md) · [검증](../../evidence/operating-r2-deadline-recovery-2026-11-01.json).
 고정4,737SHA의 관련9전체파일 **368수집/실행/통과**·새5·실패/오류/skip/중복/임시PG0·Ruff check/format2·mypy1 통과다. 새/tmp PG·로컬 원래 CPU pipe/pidfd·합성 Kubernetes/source/경쟁/유실/기한·재시작 경로 시험이다. 새5 단독 통과는 포함 관계라 합산0이다. 초기42실행/40통과/TEST assertion 실패2와 자기 pytest SIGINT2의 부분 JUnit28/6·중간 타입 오류4는 보존·최종 미가산이다. 부분 JUnit 수를 전체 수집 수로 쓰지 않는다. 현재 프로젝트 전체 수집/전수0·과거501/33,847 합산0이다.

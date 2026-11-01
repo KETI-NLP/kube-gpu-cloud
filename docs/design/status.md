@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — 실제 R2 준비·LWS 배치·기한 만료와 원래 수명 정리
+# v0.829 후속 현재 — 원래 driver의 제한된 연속 진행·실제 회수 근거 부재 확인
+
+[구현·사용법·미완료](operating-r2-bounded-progress.md) · [검증](../evidence/operating-r2-bounded-progress-2026-11-01.json).
+기존 `FirstPilotDriver.progress_prepared`에 같은 caller/sequence의 member 대기→두 관측기 journal 한 단계씩→기존 launch 검증을 연결했다. 명시1..64회 예산·원래 owner/boot/sequence·재진입 방지·불변 진행 기록을 유지한다. 양쪽 PublisherObjectsCurrent는 launch 검사를 요청하는 힌트일 뿐 기존 fresh Ready/current/deadline/권한 검사를 대체하지 않는다. Pending은 같은 객체를 보존하며 예외 재시도·재예약·자동 종료/환불·새 회계0이다. 실제90초 수용/공식 CLI 전체 여정 완료는 아니다.
+실제 R2의 같은 a910 attempt를 verify-full/읽기 전용 DB로 확인한 결과 운영 pin/반환·allocation snapshot/release fact 각각0·Create/Delete Done·ApiAbsent다. 원래 증거를 소급 생성하거나 직접 운영 정산을 요청하지 않았다. 공식 GET4/4는 ExecutionUnknown6·예약 활성/보류180/청구0/각 quota GPU2 보존을 확인했다. 이번 cluster/host/DB/RBAC 변경0·새 actual GPU/정산0이다.
+고정4,739SHA의 관련7전체파일 **290수집/실행/통과**·새33·실패/오류/skip/중복/임시PG0·Ruff2/mypy1·audit23/직전152참조·933/SQL66/lock/원본11/동결45/보존35DB 유지·현재 전수0다. 실제 CPU pipe/원래 sequence 및 로컬 HTTP/PG 정산 결합이고 GPU/cluster 양성은 TEST다. 초기26 선택 통과는 미가산이다.
+다음 **P1-O3/R2**는 사전 원래 이력이 없는 동일 Unknown의 기존 안전 복구 경로를 검토하고 준비/원격 검사 비용을 분리 계측한다. 신규 연속 진행의 실제 기한 내 수용·GPU/NRI/raw/headACK/재전송·재시작/독립 권위·기존 비영 정산/claim·다중노드→동일P2 API/CLI 여정/P3/RC가 남았다. 새 pin·프로젝트/예약·임의 기한/회계 우회·완료 설치 반복0·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 실제 R2 준비·LWS 배치·기한 만료와 원래 수명 정리
 
 [실제 결과·수정·남은 조건](operating-r2-deadline-recovery.md) · [검증](../evidence/operating-r2-deadline-recovery-2026-11-01.json).
 workstation1 SSH/세 노드 Ready·같은 boot를 확인했다. 기존 member4/source4/설치를 반복하지 않고 자기 webhook 라벨1·route 슬롯2/기존 client를 연결했다. 실제 원래 bootstrap2의 계정 SSR/SSAR·이미지 준비/current 성공→기존 중앙 예약/route/start→LWS1/양 노드 Pod2 배치·member-bound NRI source2 등록까지 진행했다. 관측기 부분 객체5/4개 준비 중 기존 30초 시작 창+60초 시험 예산의 deadline에 도달해 차단됐다. native 활성화/사용자 GPU 프로그램·NRI socket/raw/ACK/정산은 미수용이다.

@@ -8,6 +8,7 @@ This transcript records installer operations, never reconstructible FD custody.
 import hashlib
 import os
 import threading
+import time
 from pathlib import Path
 
 from gpu_platform_evidence import canonical
@@ -20,6 +21,20 @@ from scripts.runtime_original_installer_startup import OriginalInstallerStartup,
 def check(value):
     if not value:
         raise ValueError("FirstPilotDriverRejected")
+
+
+OBSERVER_PROGRESS = frozenset(
+    {
+        "RegistrationConfirmed",
+        "NRIObjectCreated",
+        "StageAccepted",
+        "StagePending",
+        "ObserverCreated",
+        "ObserverPending",
+        "PublisherObjectCreated",
+        "PublisherObjectsCurrent",
+    }
+)
 
 
 class FirstPilotDriver:
@@ -49,6 +64,7 @@ class FirstPilotDriver:
         self.admission_attempted = False
         self.pair_bootstrap_attempted = False
         self.closed = False
+        self.progressing = False
         self.index = 0
         self._save(
             "prepared",
@@ -204,6 +220,82 @@ class FirstPilotDriver:
         check(self.sequence is not None)
         assert self.sequence is not None
         return self.sequence.launch_once()
+
+    def progress_prepared(self, owner, read_pods, *, max_rounds):
+        """Bounded SAME-caller progress after the ONE existing admission.
+
+        Remove command round trips, not authority/Ready/deadline checks. Each
+        node advances one original journal operation per round. Only both
+        PublisherObjectsCurrent results permit *asking* the existing launch
+        path, which still independently checks both observers and originals
+        before every native effect. Pending preserves these SAME objects.
+
+        No admission/restart, cached permission, exception retry, background
+        worker, automatic stop/close/refund or reconstruction from a receipt.
+        A provider error propagates immediately with its partial journal kept.
+        """
+        self._owner()
+        check(type(max_rounds) is int and 1 <= max_rounds <= 64)
+        check(
+            self.admission_attempted
+            and self.sequence is not None
+            and callable(read_pods)
+            and not self.progressing
+        )
+        assert self.sequence is not None
+        check(self.sequence.phase in {"awaiting-members", "awaiting-observer"})
+        prepared = self.sequence
+        self.progressing = True
+        began = time.monotonic()
+
+        def original():
+            self._owner()
+            check(self.sequence is prepared)
+            prepared._owner()
+
+        def receipt(rounds, *, launched=False):
+            original()
+            return dict(
+                phase=prepared.phase,
+                rounds=rounds,
+                elapsed_ms=max(0, int((time.monotonic() - began) * 1000)),
+                frontend_requested=launched,
+                observation_pending=not launched,
+                physical_or_accounting_authority=False,
+                automatic_admission_restart_or_refund=False,
+            )
+
+        try:
+            for step in range(1, max_rounds + 1):
+                original()
+                check(prepared.phase in {"awaiting-members", "awaiting-observer"})
+                self._save("progress-round-intent", receipt(step))
+                if prepared.phase == "awaiting-members":
+                    if not self.observe_members_once(owner, read_pods):
+                        self._save("progress-members-pending", receipt(step))
+                        continue
+                progress = {}
+                for uid in self.startups:
+                    result = self.advance_observer_once(uid)
+                    original()
+                    check(result in OBSERVER_PROGRESS)
+                    progress[uid] = result
+                self._save("progress-observer-round", dict(nodes=progress, **receipt(step)))
+                if all(value == "PublisherObjectsCurrent" for value in progress.values()):
+                    # Status labels are only a scheduling hint. No label,
+                    # receipt, Pod state or elapsed time substitutes for Ready.
+                    launched = self.launch_once()
+                    original()
+                    check(type(launched) is bool)
+                    if launched:
+                        answer = receipt(step, launched=True)
+                        self._save("progress-frontend-returned", answer)
+                        return answer
+            answer = receipt(max_rounds)
+            self._save("progress-budget-returned", answer)
+            return answer
+        finally:
+            self.progressing = False
 
     def rollback(self):
         self._owner()
