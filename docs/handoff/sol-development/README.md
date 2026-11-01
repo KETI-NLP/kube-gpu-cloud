@@ -1,6 +1,13 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 중앙 user-worker 종료·단일 소비자 실제 인계
+## v0.829 후속 현재 — R2의 현재 source4 연결 수용
+
+[실제 결과·보존·다음](../../design/operating-r2-source-connection.md) · [검증](../../evidence/operating-r2-source-connection-2026-11-01.json).
+R2 source0을 읽기 전용 확인한 뒤 기존 material/FIRST로 현재 node/boot·설치933/ceaac·중앙 deployment에 결속된 새 source4를 같은 프로젝트에 등록했다. 공식16CLI exit0·정확 등록 replay·독립 현재 등록4/session·retained·ACK0·새40파일씩/옛83·84파일 보존·임시4UID 정리다. 옛 source 회전/소급·GPU/native/정산0·키/token 반출0이다.
+관련6전체파일409수집/실행/통과·신규0·같은4,731SHA/임시PG0·audit64/직전113참조 유지·제품/공개 script/TEST/SQL 변경0·현재 전수0이다. 진단 속성/네트워크 sandbox/false 필드 생략 오류를 보존·source 실행 전 같은 원래 UID에서 재개·추가CREATE0이다.
+다음 P1-O3/R2는 새 source4를 현재 R2/boot의 완전 operating-v4 template에 연결하고 같은 원래 child/FD의 실제 GPU/LWS/NRI/raw/headACK/current·유실/재시작·독립 심사/기존 비영 정산/claim·다중노드→동일P2/P3/RC다. 완료 설치/중앙 인계/source 등록 반복0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 중앙 user-worker 종료·단일 소비자 실제 인계
 
 [구현·실제 결과·다음](../../design/operating-user-worker-handoff.md) · [검증](../../evidence/operating-user-worker-handoff-2026-11-01.json).
 공개 prepare/pause/verify와 기존 CREATE/정상 rollout/current·CPU 관측·내구 CAS를 연결했다. 실제 중앙 user-worker만 CAS1/replica0·pidfd2 종료/완전 census 잔존0/자기 역할 옛 Pod DB1→0·활성 명령0·gateway 연결1과 기존 UID 유지·정확 replay 추가CAS0이다. 공식CLI GET5/5·자체 SSR2/SSAR4허용8거절·TLS 허용/거절을 독립 확인·GPU/정산 권위 false다.

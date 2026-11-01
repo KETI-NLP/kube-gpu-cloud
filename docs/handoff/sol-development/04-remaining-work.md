@@ -1,6 +1,13 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 중앙 소비자 인계 완료·실제 source/GPU/정산 잔여
+## v0.829 후속 현재 — R2 source4 연결 완료·실제 원문/GPU/정산 잔여
+
+[실제 수용·미완료](../../design/operating-r2-source-connection.md) · [검증](../../evidence/operating-r2-source-connection-2026-11-01.json).
+기존 source는 이전 중앙용임을 구분했다. 현재 R2 source 각각0·실제 설치933/옛 source bytes를 대조한 뒤 기존 material/FIRST로 같은 프로젝트에 현재 R2/node/boot/설치 manifest의 source4를 등록했다. 공식16CLI·정확 등록 replay/독립 TLS 현재4/session·retained·ACK0·새40파일씩/옛83·84 보존·원래 임시4UID 정리·관련6파일409통과/새0·audit64/직전113참조 유지다. 제품/SQL/공개도구/TEST 변경0·GPU/native/정산/소급0·현재 전수0·첫 배포판 미완료다.
+**다음 필수 P1-O3/R2:** 새 source4·현재 R2/boot와 같은 image_store/compute/LWS/TLS를 완전 operating-v4 template에 연결한다. 현재 권한/승인/TTL/예산·원래 source/pin/공간을 재검사하고 같은 원래 installer/Go child/live FD를 유지한 예약 전 이미지 준비와 실제 사용자 LWS/GPU/NRI/raw/archive/headACK/current·유실/재전송/재시작을 수용한다. 독립 allocation/운영 반환 심사로 같은 실행만 기존 중앙 비영 원자 정산/claim·다중노드에 연결한다.
+이후 동일P2 공식 설치/사용자 여정→P3 활성 세대 반복 복구·장애/backup·restore/RPO·RTO/runbook/고정RC전수다. 완료 중앙 인계/설치/FIRST 파일/source4 등록을 반복하지 않는다. 등록·빈 outbox/ACK는 head·실행/반환 권위가 아니며 과거 Unknown을 새 source로 해제하지 않는다.
+
+## v0.829 후속 이력 — 중앙 소비자 인계 완료·실제 source/GPU/정산 잔여
 
 [구현·실제 수용·미완료](../../design/operating-user-worker-handoff.md) · [검증](../../evidence/operating-user-worker-handoff-2026-11-01.json).
 중앙 user-worker 한 개의 원래 CREATE/정상 rollout·현재 권한/범위·gateway child를 연결한 공개 CLI를 구현했다. 실제 CAS1/replica1→0·kernel pidfd2 종료·전체 CPU census 잔존0·옛 Pod 자기 역할 DB1→0/활성 명령0·gateway DB 연결1 보존·verify/정확 replay 추가 CAS0·새 watcher0을 수용했다. 실제 GET5/5·SSR2/SSAR4허용8거절·TLS 허용/거절·관련8전체파일506수집/실행/통과/새60·audit113/직전293참조 유지다. 초기 오류와 마지막 출력 경로 실패는 보존·개별 검사 성공과 전체 wrapper 실패를 구분했다. GPU/정산0·현재 전수0·첫 배포판 미완료다.

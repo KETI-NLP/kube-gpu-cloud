@@ -1,6 +1,13 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 중앙 user-worker 퇴역·gateway 단일 소비자 유지
+## v0.829 후속 현재 — R2 source4·옛 host 자료·단일 gateway 보존
+
+[환경·실제 결과·다음](../../design/operating-r2-source-connection.md) · [검증](../../evidence/operating-r2-source-connection-2026-11-01.json).
+같은 개발 클러스터/세 노드 Ready·현재 W1/Spark UID·boot/helper·R2 API/중앙 user-worker replica0를 대조했다. 기존 system namespace의 빈 quota 안에서 노드별 Pod1/정책1을 직렬 사용·hostPID=false/CHROOT1cap·SA token 없음·host root RO/platform-parent RW·API8443 전용이다. R2 source4의 키/token은 각 노드 새 root0700 parent에서만 생성·보존했다. 단기 원래 R2 운영자 JWT는 보호 stdin/자기 emptyDir에서만 사용·정리했고 Kube token 반출0이다.
+새 source40파일씩·원래83/84파일은 별도 RO helper 검증 전후 같은 SHA다. 예전 중앙/boot source를 새 실행에 채택하거나 회전/소급하지 않았다. source parent와 FIRST outbox는 보존·원래 임시4UID만 조건 삭제·부재 확인했다. default false 생략 wrapper 실패 뒤에도 같은 두 UID를 유지해 생성 재전송0이다. 노드 설치933/ceaac·중앙933/3ab·SQL66/lock/원본11/동결45/보존35DB·직전113참조 보존이다.
+다음은 이번 source4와 현재 R2/boot의 완전 operating-v4 template·원래 installer/Go child/live FD·실제 NRI/GPU/LWS/raw/headACK/current·기존 비영 정산/claim/다중노드→동일P2/P3/RC다. 새 파일/등록·빈 ACK를 GPU 반환/fence로 쓰지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 중앙 user-worker 퇴역·gateway 단일 소비자 유지
 
 [환경·운영 복구·다음](../../design/operating-user-worker-handoff.md) · [검증](../../evidence/operating-user-worker-handoff-2026-11-01.json).
 세 노드 Ready/W1 같은 UID·boot를 확인했다. 기존 승인 hostPID/RO toolkit helper에서 공개 코드만 메모리 실행해 원래 CPU 컨테이너2의 pidfd 종료·완전 census 잔존0과 자기 역할 옛 Pod DB 연결1→0을 확인했다. 중앙 user-worker Deployment efee8455는 같은 UID/원래 spec의 replica만0·gateway 두 UID/restart0·DB 연결1·API/범위 worker/DB/PVC는 유지다. GPU/reset/reboot/host 설정/RBAC/DB 데이터/Unknown/Credit 변경0이다.

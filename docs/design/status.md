@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — 중앙 user-worker 실제 종료·단일 gateway 소비자 인계 수용
+# v0.829 후속 현재 — 현재 R2·node boot·설치본의 source4 실제 연결
+
+[실제 연결·보존·다음](operating-r2-source-connection.md) · [검증](../evidence/operating-r2-source-connection-2026-11-01.json).
+읽기 전용 진단에서 R2 allocation/release source 각각0·양 노드 설치933파일/옛 source bytes 보존을 확인했다. 기존 공식 material/FIRST로 같은 R2 프로젝트에 현재 node/boot·node933/ceaac manifest·중앙 deployment를 결속한 새 source4를 등록했다. 준비/등록/정확 등록 replay/FIRST 총16CLI exit0·별도 RO helper의 현재 TLS 등록4·source별 session/retained/ACK0·새40파일씩/옛83·84파일 SHA 동일·원래 임시4UID 정리다. 키/token host 내 보존·기존 source/epoch/원문 회전·소급/Unknown 해제0·GPU/native/정산0이다.
+같은4,731SHA의 기존 관련6전체파일 **409수집/실행/통과**·신규0·실패/오류/skip/중복/임시PG0·audit64/직전113참조 보존이다. 제품/공개 script/TEST/SQL/lock 변경0·중앙933/3ab·node933/ceaac 재설치0·원본11/동결45/보존35DB 유지·현재 전수0이다. SSL 진단 속성/계획 sandbox 거절·false hostPID 생략 wrapper 실패는 보존했다. 같은 두 원래 UID에서 source 실행 전 재개했고 추가 CREATE0이다.
+다음 **P1-O3/R2**는 이번 새 source4와 현재 boot/R2·같은 image_store/compute/LWS/TLS를 완전 operating-v4 template에 연결하고 원래 installer/Go child/live FD를 유지해 실제 사용자 GPU/LWS/NRI/raw/archive/headACK/current/유실·재전송·재시작을 검증한다. 독립 심사·기존 비영 원자 정산/claim·다중노드→동일P2/P3 활성 세대 반복 복구/runbook/고정RC전수다. 완료 중앙 인계/설치/source 등록 반복0·등록/빈 ACK를 물리 권위로 쓰지 않으며 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 중앙 user-worker 실제 종료·단일 gateway 소비자 인계 수용
 
 [계약·실제 결과·미완료](operating-user-worker-handoff.md) · [검증](../evidence/operating-user-worker-handoff-2026-11-01.json).
 기존 CPU 관측/내구 CAS 코어를 재사용한 공개 인계 CLI를 구현했다. 원래 CREATE/정상 rollout·현재 scope/catalog/승인·gateway child를 대조하고 중앙 user-worker 한 개만 UID/RV CAS1로 replica1→0 전환했다. kernel pidfd 두 컨테이너 종료·완전 CPU census 두 번 잔존0·원래 Pod IP의 자기 역할 DB 연결1→0·활성 명령0을 확인했다. gateway DB 연결1/기존 두 Pod UID·restart0 유지·verify와 정확 replay 추가 CAS0·새 watcher0이다. API/DB/PVC/RBAC/GPU/원장/Credit 변경0·GPU 반환/정산 권위 false다.

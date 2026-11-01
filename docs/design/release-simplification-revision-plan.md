@@ -1,6 +1,13 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 기존 CPU/내구 CAS 재사용·중앙 소비자 인계 수용
+## v0.829 후속 현재 — 기존 material/FIRST로 현재 R2 source4 연결
+
+[실제 결과·보존·다음](operating-r2-source-connection.md) · [검증](../evidence/operating-r2-source-connection-2026-11-01.json).
+새 회계/권위·공개 도구를 추가하지 않았다. 읽기 전용 진단으로 R2 source0/설치933/옛 source SHA를 확인하고 기존 material/FIRST의 revision0 CAS·정확 등록 replay로 현재 R2/node/boot/설치 manifest의 새 source4를 같은 프로젝트에 연결했다. 실제16CLI·독립 TLS 현재4/session·retained·ACK0·임시4UID 정리·옛 source/키/원문 보존이다. 관련6파일409통과/새0·같은4,731SHA/임시PG0·audit64/직전113참조·제품/보존 경계 유지·현재 전수0이다.
+source-only 작업은 hostPID 없음/CHROOT1cap·API 전용 통신으로 기존 승인보다 축소했다. 진단 속성/sandbox/false 생략 wrapper 오류는 보존·같은 원래 UID에서 자격 전달 전 재개·추가CREATE0이다. source 등록을 GPU·원문/head·정산 성공으로 바꾸지 않는다.
+다음은 새 source4/R2/현재 boot를 완전 template·원래 child/FD에 연결한 실제 GPU/LWS/NRI/raw/ACK/current·독립 심사·기존 비영 정산/claim·다중노드→동일P2/P3/RC다. 완료 설치/중앙 인계/source 등록 반복·선택 기능 확대0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 기존 CPU/내구 CAS 재사용·중앙 소비자 인계 수용
 
 [구현·실제 결과·미완료](operating-user-worker-handoff.md) · [검증](../evidence/operating-user-worker-handoff-2026-11-01.json).
 새 상태 권위/회계기 없이 기존 CPU capture/pidfd·전체 census·원래 CREATE/정상 rollout·현재 scope/catalog·내구 CAS를 재사용했다. 공개 prepare/pause/verify로 중앙 user-worker 한 개만 실제 CAS1/replica0·CPU2 종료/옛 Pod 자기 역할 DB1→0을 수용하고 공유 역할의 정상 gateway 연결1은 보존했다. 정확 replay 추가CAS0/새watcher0·기존 gateway UID/키/DB/PVC/RBAC 유지·GPU/정산 권위 false다.

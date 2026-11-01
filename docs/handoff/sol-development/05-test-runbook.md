@@ -1,6 +1,13 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-01 현재 — 중앙 worker 인계 관련8파일506·별도 실제 수용
+## 2026-11-01 현재 — R2 source 연결 관련6파일409·별도 실제 수용
+
+[실제 연결·실패 구분·다음](../../design/operating-r2-source-connection.md) · [검증](../../evidence/operating-r2-source-connection-2026-11-01.json).
+고정4,731SHA에서 기존 관련6전체파일409수집/실행/통과·신규0·실패/오류/skip/중복/임시PG0이다. 새/tmp PG·material/FIRST/current/replay/철회·부분 실패·경쟁·원문 보존 시험이다. 현재 전체 수집/전수·새 Go/제품 type 검사0·옛33,847은6ead 이력·직전506과 합산0이다.
+별도 실제 양 노드 공식 material prepare/register/같은 register replay/FIRST 총16CLI exit0·R2 source0→4·독립 현재 등록4/session·retained·ACK0·새40파일씩/옛83·84 SHA 보존·임시4UID 정리를 확인했다. 새로운 head/실제 raw 재전송·native/GPU/LWS/정산은0이다. 초기 SSL 진단 속성 오류·sandbox 네트워크 거절·hostPID false 생략에 대한 wrapper 실패는 보존했다. source 실행 전 같은 원래 두 UID에서 재개해 추가CREATE0·제품 gate 완화0이다.
+다음 시험은 새 source/R2/boot의 완전 template·원래 child/FD→실제 GPU/LWS/NRI/raw/archive/headACK/current/유실·재전송·재시작/독립 심사/기존 비영 정산·claim/다중노드→동일P2/P3/RC다. 등록 replay를 원문 재전송 수용으로 가산하지 않는다.
+
+## 2026-11-01 이력 — 중앙 worker 인계 관련8파일506·별도 실제 수용
 
 [계약·실패 구분·다음](../../design/operating-user-worker-handoff.md) · [검증](../../evidence/operating-user-worker-handoff-2026-11-01.json).
 최종 관련8전체파일 **506수집/506실행/506통과**·새60·실패/오류/skip/중복/임시PG0·같은4,729SHA/exit0·Ruff4/mypy3·audit113이다. 새/tmp PG의 실제 TLS/역할·자기 로컬 프로세스 pidfd와 합성 Kubernetes CAS/유실/현재 권한·UID/원본·경쟁/재개 시험을 구분한다. 초기126통과14준비오류 두 번(DNS 이름/누락 import)·초기126/중간140/선택14는 최종에 더하지 않는다. 독립 pytest 호출의 모듈 경로 오류와 운영 wrapper import/인터프리터 오류도 보존한다.
