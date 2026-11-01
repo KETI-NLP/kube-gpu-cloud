@@ -1,6 +1,13 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 현재 member GET4 완료·새 원래 실행/실제 정산 잔여
+## v0.829 후속 현재 — 실제 준비/LWS 배치 완료·동일 Unknown 적격 회수와 시간 경로 잔여
+
+[실제 진행·수정·다음](../../design/operating-r2-deadline-recovery.md) · [검증](../../evidence/operating-r2-deadline-recovery-2026-11-01.json).
+원래 bootstrap2의 계정 검사·이미지/current 준비와 기존 중앙 admission/route/start·LWS1/두 노드 Pod2 배치·NRI source2 등록까지 실제 진행했다. 90초 시험 창에서 관측기 부분5/4객체 후 deadline 거절·native/GPU 프로그램·socket/raw/ACK/정산 미수용이다. 원래 exit0/자기13UID/Memory 자격 정리·NRI source2 철회·빈 S1 이력 보존·관련9파일368통과/새5·audit152다. 준비 시간을 반영하는 실행 경로 자체는 아직 해결하지 않았다.
+**다음 필수 P1-O3/R2:** 같은 `a910529b` attempt의 독립 allocation/운영 차단 출처·기존 중앙 심사로 적격 정산/정당한 회수를 검증한다. 현재 R2 ExecutionUnknown6·Credit 보류180·청구0·6개 quota별 GPU2를 임의 해제하거나 새 예약/프로젝트로 우회하지 않는다. 기존30초 시작 창/60초 시험 예산·admission45.123초/후속 준비·원격 검사·사람 왕복을 분리 계측하고 공식 연속 실행 경로를 개선한다. 무근거 deadline 연장·소급 증명·종료 FD 채택0이다.
+그 뒤 실제 GPU/LWS/NRI/raw/archive/headACK/current·유실/재전송/재시작·동일 실행의 비영 원자 정산/claim·다중노드→동일P2 공식 여정→P3 복구/장애/RPO·RTO/runbook/고정RC전수다. 완료 member4/source4/설치/이미지 준비를 반복 gate로 만들지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 현재 member GET4 완료·새 원래 실행/실제 정산 잔여
 
 [실제 거절·원인 해결·다음](../../design/operating-r2-native-access.md) · [검증](../../evidence/operating-r2-native-access-2026-11-01.json).
 원래 현재 native14 보조/egress/TLS/이미지32/합산 용량을 검증하고 실제 packet2를 전송했으나 executor 권한 검사에서 두 child exit1/ready0이었다. 부족한 StatefulSet/단일 scoped RuntimeClass GET2를 기존 member-only4 renderer/현재 owner/scope catalog로 연결·POST4/정확 replay0·같은4UID·후속 SAR22 허용8/거절14/불일치0다. 임시4UID·Memory 자격/mount 정리·S1/Go/native/GPU/LWS/예약/정산0·최종GET4/4/Draft1/held0·관련12파일501통과/새0·audit182/직전175참조다. 실패를 성공으로 소급하지 않는다.

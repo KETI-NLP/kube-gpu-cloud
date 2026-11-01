@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — 실제 bootstrap 권한 거절 진단·member GET4 연결
+# v0.829 후속 현재 — 실제 R2 준비·LWS 배치·기한 만료와 원래 수명 정리
+
+[실제 결과·수정·남은 조건](operating-r2-deadline-recovery.md) · [검증](../evidence/operating-r2-deadline-recovery-2026-11-01.json).
+workstation1 SSH/세 노드 Ready·같은 boot를 확인했다. 기존 member4/source4/설치를 반복하지 않고 자기 webhook 라벨1·route 슬롯2/기존 client를 연결했다. 실제 원래 bootstrap2의 계정 SSR/SSAR·이미지 준비/current 성공→기존 중앙 예약/route/start→LWS1/양 노드 Pod2 배치·member-bound NRI source2 등록까지 진행했다. 관측기 부분 객체5/4개 준비 중 기존 30초 시작 창+60초 시험 예산의 deadline에 도달해 차단됐다. native 활성화/사용자 GPU 프로그램·NRI socket/raw/ACK/정산은 미수용이다.
+원래 close/자격 정리/exit0 두 개·자기 observer9UID/holder·egress4UID 정리·미사용 NRI source2 CAS 철회·별도 mount 부재/S1 빈 이력 보존을 확인했다. 기존 worker가 LWS를 ApiAbsent로 처리했으나 현재 R2는 **ExecutionUnknown6/예약 활성·Credit 보류180/청구0·각 quota GPU2**로 보존한다. API 부재나 로컬 미활성화를 반환 권위로 쓰지 않았다. 중지 요청의 자동 안전 검토 거절 뒤 우회/중지 재시도/SQL 해제0이다.
+기한 오류를 구체화하고 경계/부분 생성·상대 UID 보존/기한 뒤 정리 TEST5를 추가했다. 고정4,737SHA·관련9전체파일 **368수집/실행/통과**·실패/오류/skip/중복/임시PG0·Ruff2/mypy1 통과·audit152/직전182참조·933/SQL66/lock/원본11/동결45/보존35DB 유지·현재 전수0다. 실제 시험은 보정 전 코드이며 초기 TEST40통과2실패/중단2회와 래퍼 오류는 보존·최종 미가산이다.
+다음 **P1-O3/R2**는 이번 동일 attempt의 독립 allocation/운영 차단·기존 중앙 적격 심사/정산·정당한 회수와 준비 시간 계측/연속 실행 경로를 해결한다. Unknown을 둔 새 예약/프로젝트 우회·임의 deadline 연장·권한/설치 반복0이다. 이어 실제 GPU/LWS/NRI/raw/headACK/재전송·재시작/비영 정산·claim·다중노드→동일P2/P3/RC다. 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 실제 bootstrap 권한 거절 진단·member GET4 연결
 
 [실제 결과·실패·다음](operating-r2-native-access.md) · [검증](../evidence/operating-r2-native-access-2026-11-01.json).
 현재 R2 입력으로 원래 native14 보조2/정확 egress2·TLS4개씩/관측 이미지32모듈씩·합산6Pod 용량을 검증하고 packet2를 실제 전송했다. 두 원래 child는 현재 권한 검사에서 exit1/ready0·S1/Go/GPU/LWS/예약/정산0이었다. 같은 실행 계정의 정확 SAR22에서 StatefulSet/단일 scoped RuntimeClass GET 두 항목만 부족했다. 기존 member-only renderer/catalog·원래 scope owner/현재 snapshot으로 POST4→verify→정확 replay POST0/같은4UID를 수용했다. 후속 SAR22는 허용8/거절14·불일치0·새 Secret/list/watch/변경 권한0이다. 더 높은 kubeconfig를 요구한 것이 아니다.

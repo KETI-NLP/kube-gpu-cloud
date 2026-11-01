@@ -1,6 +1,13 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 실제 bootstrap 거절 원인 해결·member GET4 수용
+## v0.829 후속 현재 — 실제 준비2/LWS 배치·기한 만료·현재 Unknown 보존
+
+[실제 결과·수정·남은 조건](../../design/operating-r2-deadline-recovery.md) · [검증](../../evidence/operating-r2-deadline-recovery-2026-11-01.json).
+W1 연결/같은 boot·세 노드 Ready 확인→자기 webhook 라벨1/route 슬롯2·기존 client→원래 bootstrap2의 SSR/SSAR·이미지/current 성공→중앙 예약/route/start·LWS1/노드별 Pod1·NRI source2 등록이다. 관측기5/4객체 준비 중 90초 시험 deadline에 도달했다. 원래 exit0·임시13UID/Memory 자격 정리·미사용 NRI source2 CAS 철회/이력 보존·별도 mount/S1 빈 이력 확인이다. GPU/native 활성화·raw/ACK·정산 미수용이다.
+현재 R2는 ApiAbsent/ExecutionUnknown6·예약 활성/Credit 보류180·청구0/각 quota GPU2다. 자동 안전 검토 거절 뒤 중지 요청 전송/재시도·수동 해제0이다. 관련9전체파일368수집/실행/통과·새5·Ruff2/mypy1·audit152/직전182참조·제품933/SQL66/lock/원본11/동결45/보존35DB 유지·현재 전수0다. 초기 오류/부분 결과 미가산이다.
+다음 P1-O3/R2는 이번 동일 attempt의 독립 권위·기존 중앙 적격 심사/정산·정당한 회수와 준비 시간/연속 실행 경로를 해결한다. 새 예약/프로젝트·임의 기한 연장·완료 설치/member4/source4 반복0이다. 이후 실제 GPU/NRI/raw/headACK/재전송·재시작/비영 정산·다중노드→동일P2/P3/RC·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 bootstrap 거절 원인 해결·member GET4 수용
 
 [실제 결과·보존·다음](../../design/operating-r2-native-access.md) · [검증](../../evidence/operating-r2-native-access-2026-11-01.json).
 원래 native14 보조2/현재 egress2·각TLS4/관측 이미지32·합산 용량을 검증하고 실제 packet2를 보냈다. 두 child는 executor 권한 검사에서 exit1/ready0·S1/Go/GPU/예약0이었다. SAR22의 부족 GET2를 기존 member-only4 renderer/catalog로 연결·POST4/정확 replay0·같은UID·후속8허용14거절을 수용했다. 원래 임시4UID/Memory 자격·mount 정리·Source/DB/PVC/Unknown 보존·최종GET4/4/Draft1/held0다.

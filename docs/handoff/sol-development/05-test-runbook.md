@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-01 현재 — 원래 실행·member 연결 관련12파일501·실제 거절과 수용 구분
+## 2026-11-01 현재 — 기한/부분 정리 관련9파일368·실제 준비/만료 구분
+
+[시험·실패·다음](../../design/operating-r2-deadline-recovery.md) · [검증](../../evidence/operating-r2-deadline-recovery-2026-11-01.json).
+고정4,737SHA의 관련9전체파일 **368수집/실행/통과**·새5·실패/오류/skip/중복/임시PG0·Ruff check/format2·mypy1 통과다. 새/tmp PG·로컬 원래 CPU pipe/pidfd·합성 Kubernetes/source/경쟁/유실/기한·재시작 경로 시험이다. 새5 단독 통과는 포함 관계라 합산0이다. 초기42실행/40통과/TEST assertion 실패2와 자기 pytest SIGINT2의 부분 JUnit28/6·중간 타입 오류4는 보존·최종 미가산이다. 부분 JUnit 수를 전체 수집 수로 쓰지 않는다. 현재 프로젝트 전체 수집/전수0·과거501/33,847 합산0이다.
+별도 실제: 원래 계정 SSR/SSAR·이미지 준비/current2·webhook 라벨/route·중앙 예약/start·LWS1/배치2·NRI source2→90초 deadline 거절이다. 원래 close/exit0·자기13UID 정리/source2 철회·독립 mount/S1 이력 검사·공식GET5/5·Unknown/보류180/GPU2 보존이다. 실제 시험은 보정 전 코드이며 보정 후 실제 재실행·GPU/raw/ACK/정산 성공은0이다. 다음은 동일 Unknown의 적격 회수와 계측 기반 준비 시간 경로·관련 실패 시험 후 기존P1/P2/P3/고정RC전수다.
+
+## 2026-11-01 이력 — 원래 실행·member 연결 관련12파일501·실제 거절과 수용 구분
 
 [실제 결과·실패 구분·다음](../../design/operating-r2-native-access.md) · [검증](../../evidence/operating-r2-native-access-2026-11-01.json).
 같은4,735SHA에서 겹치지 않는7파일273/3파일168/2파일60 합집합 **501수집/실행/통과**·새0·실패/오류/skip/중복/임시PG0다. 실제 로컬 pidfd/ELF·새/tmp PG와 합성 Kubernetes/owner/경쟁·유실·재시작 시험이다. 첫 잘못된 파일명은0수집/exit4·최종 미가산·직전584/옛33,847 합산0·현재 프로젝트 전수·새 제품 type/Go0다.

@@ -1,6 +1,13 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 실제 거절 수명 정리·현재 member4/원래 자료 보존
+## v0.829 후속 현재 — 연결 복구·원래 exit0/임시13UID 정리·Unknown 보존
+
+[환경·수명·남은 조건](../../design/operating-r2-deadline-recovery.md) · [검증](../../evidence/operating-r2-deadline-recovery-2026-11-01.json).
+W1 SSH 연결·세 노드 Ready/같은 boot·현재 W2 API backend를 확인했다. 같은 승인 native14/hostPID/AppArmor·고정 mount/Memory256Mi·기존 quota를 사용했다. 자기 webhook 라벨1·route 슬롯2/기존 gateway-client를 기존 CAS 경로에 연결했다. 원래 bootstrap2/이미지/current 준비·LWS 배치2 후 기한 만료·GPU 활성화/사용자 프로그램 실행 미수용이다. reset/driver/재부팅/Rancher/DB/PVC 변경0이다.
+두 원래 frame의 close/namespace 복원/임시 자격 정리·exit0를 확인하고 관측기 부분9UID·holder/egress4UID만 원래 UID/RV/원장으로 정리했다. 실제 NRI stage/observer/publisher/socket 연결0이다. 그 실행 전용 NRI source2만 revision1→2 CAS 철회·키/등록 이력/원래 private/tmp 기록은 보존·키 사본0이다. 기존 allocation/release source4·member4·단일 gateway·중앙 replica0 유지다. 별도 RO helper가 mount/Memory 부재·native root 빈 상태/S1 원래 빈 header/head를 검증했다. 자기 route2/기존 client의 실제 route 반영 상태와 namespace selector 라벨은 보존한다.
+현재 R2 group ApiAbsent/배포 ExecutionUnknown6·예약 활성/보류180/청구0/각 quota GPU2다. 중앙 중지 요청은 안전 검토 거절 뒤 미전송·정상 worker의 만료 삭제만 관찰했다. Pod/FD 종료를 물리 반환으로 확대하지 않는다. 관련368통과/새5·audit152/직전182참조·933/SQL66/lock/원본11/동결45/보존35DB 유지·현재 전수0다. 다음은 동일 attempt의 독립 적격 회수와 준비 시간 경로→실제P1/동일P2/P3/RC이며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 거절 수명 정리·현재 member4/원래 자료 보존
 
 [환경·실제 결과·다음](../../design/operating-r2-native-access.md) · [검증](../../evidence/operating-r2-native-access-2026-11-01.json).
 기존 승인 native14/두 노드·hostPID/AppArmor·고정 mount/Memory256Mi·기존6Pod quota를 유지했다. 원래 holder/egress4UID와 각TLS4·NRI 이미지32/현재 socket stat3씩을 확인·packet2 실제 전송 뒤 원래 권한 검사 exit1을 확인했다. 더 높은 관리자 자격이 아니라 새 executor의 누락 GET2였고 기존 owner/current catalog로 member4만 연결했다. 현재4UID/replay추가0·SAR22 기대 일치·새 Secret/목록/변경 권한0다.

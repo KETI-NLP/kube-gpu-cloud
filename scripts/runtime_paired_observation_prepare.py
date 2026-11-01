@@ -21,6 +21,14 @@ def check(value):
         raise ValueError("PairedObservationPreparationRejected")
 
 
+class PreparationDeadlineExceeded(ValueError):
+    """A failed current-time check, never permission to retry, close or refund."""
+
+    def __init__(self, deadline, observed_at):
+        super().__init__("PairedObservationPreparationDeadlineExceeded")
+        self.deadline, self.observed_at = deadline, observed_at
+
+
 class PairedObservationPreparation:
     def __init__(self, owner, read_pods, read_lws, factory, boot_ids, *, clock=None):
         check(type(boot_ids) is dict and len(boot_ids) == 2)
@@ -70,6 +78,7 @@ class PairedObservationPreparation:
     def _current_graph(self):
         self._owner()
         check(self.group is not None and not self.cleanup_started)
+        assert self.group is not None  # Already enforced above; narrow for static checking.
         current = self.owner.serving_group(self.group["deployment_id"])
         pods = self.read_pods(self.group["binding"]["namespace"])
         check(_graph(current, pods, self.boots) == self.graph)
@@ -77,7 +86,9 @@ class PairedObservationPreparation:
             current["project_id"] == self.group["project_id"]
             and current.get("tenant_id") == self.group.get("tenant_id")
         )
-        check(datetime.fromisoformat(current["deadline"]) > self.clock())
+        deadline, observed_at = datetime.fromisoformat(current["deadline"]), self.clock()
+        if deadline <= observed_at:
+            raise PreparationDeadlineExceeded(deadline, observed_at)
         self._owner()
 
     def prepare(self, group, pods, boots):

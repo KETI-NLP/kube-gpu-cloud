@@ -4,6 +4,7 @@
 import copy
 import hashlib
 import json
+from datetime import datetime, timedelta
 from types import SimpleNamespace
 from uuid import uuid4
 
@@ -425,6 +426,83 @@ def test_unknown_member_or_expired_group_cannot_advance_or_refund(prepared):
     with pytest.raises(ValueError):
         p.value.advance_once(uid)
     assert not p.calls
+
+
+@pytest.mark.parametrize("offset_ms", [0, 1, 1000])
+def test_current_deadline_has_specific_diagnosis_without_renewal_or_effects(prepared, offset_ms):
+    p = prepared
+    deadline = datetime.fromisoformat(p.s.group["deadline"])
+    now = [deadline - timedelta(milliseconds=1)]
+    p.value = controller.PairedObservationPreparation(
+        p.s.owner, p.s.read_pods, p.s.read_lws, p.factory, p.s.boots, clock=lambda: now[0]
+    )
+    prepare(p)
+    uid = next(iter(p.value.nodes))
+    now[0] = deadline + timedelta(milliseconds=offset_ms)
+    with pytest.raises(controller.PreparationDeadlineExceeded) as caught:
+        p.value.advance_once(uid)
+    assert caught.value.deadline == deadline and caught.value.observed_at == now[0]
+    assert str(caught.value) == "PairedObservationPreparationDeadlineExceeded"
+    assert not p.calls and not query(p.h, "SELECT * FROM control.observation_sources")
+    assert all(n.journal.snapshot()["created_count"] == 0 for n in p.value.nodes.values())
+    assert p.value.phase == "prepared" and not p.value.cleanup_started
+
+
+@pytest.mark.parametrize("counts", [(5, 4), (4, 5)])
+def test_expiry_after_partial_two_node_create_retains_history_and_allows_exact_cleanup(
+    prepared, counts
+):
+    p = prepared
+    deadline = datetime.fromisoformat(p.s.group["deadline"])
+    now = [deadline - timedelta(seconds=1)]
+    p.value = controller.PairedObservationPreparation(
+        p.s.owner, p.s.read_pods, p.s.read_lws, p.factory, p.s.boots, clock=lambda: now[0]
+    )
+    prepare(p)
+    for (uid, node), count in zip(p.value.nodes.items(), counts, strict=True):
+        assert p.value.advance_once(uid) == "RegistrationConfirmed"
+        for _ in range(count):
+            assert p.value.advance_once(uid) == "NRIObjectCreated"
+        assert not node.journal.snapshot()["stage_accepted"]
+    retained = {u: n.journal.snapshot() for u, n in p.value.nodes.items()}
+    central_calls = copy.deepcopy(p.calls)
+    node_calls = {u: copy.deepcopy(n.api.calls) for u, n in p.value.nodes.items()}
+    now[0] = deadline
+    for uid in p.value.nodes:
+        with pytest.raises(controller.PreparationDeadlineExceeded):
+            p.value.advance_once(uid)
+    assert {u: n.journal.snapshot() for u, n in p.value.nodes.items()} == retained
+    assert p.calls == central_calls
+    assert {u: n.api.calls for u, n in p.value.nodes.items()} == node_calls
+    # Real failure may be followed by central ApiAbsent/member disappearance.
+    # Cleanup uses original known UID journals, never a healthy execution graph.
+    p.s.live[0]["state"] = "ApiAbsent"
+    p.s.live[1].clear()
+    for uid, node in p.value.nodes.items():
+        # The TEST API inventory is shared by both nodes. Preserve the peer's
+        # objects while deleting only this journal's exact known paths/UIDs.
+        own_uids = {obj["uid"] for obj in retained[uid]["created"]}
+        expected_objects = {
+            path: copy.deepcopy(obj)
+            for path, obj in node.api.objects.items()
+            if obj["metadata"]["uid"] not in own_uids
+        }
+        assert len(node.api.objects) - len(expected_objects) == len(own_uids)
+        for _ in range(2 * retained[uid]["created_count"]):
+            if node.journal.snapshot()["api_objects_cleanup_complete"]:
+                break
+            p.value.cleanup_once(uid)
+        final = node.journal.snapshot()
+        assert final["api_objects_cleanup_complete"] and node.api.objects == expected_objects
+        assert final["created_count"] == retained[uid]["created_count"]
+        assert final["event_head"] != retained[uid]["event_head"]
+        assert all(o["absent"] for o in final["created"])
+        assert not final["physical_or_gpu_release_verified"]
+        assert not final["accounting_or_credit_authority"]
+    assert p.calls == central_calls  # No refund, central stop or implicit source revoke.
+    assert len(query(p.h, "SELECT * FROM control.observation_sources")) == 2
+    assert not query(p.h, "SELECT * FROM control.ledger")
+    assert not query(p.h, "SELECT * FROM control.usage_intervals")
 
 
 def test_prepare_is_first_only_and_partial_material_is_retained(prepared):

@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 현재 실행 계정의 누락 GET만 기존 member4로 연결
+## v0.829 후속 현재 — 실제 실행 준비의 기한 실패·Unknown 보존과 구체적 진단
+
+[실제 결과·수정·다음](operating-r2-deadline-recovery.md) · [검증](../evidence/operating-r2-deadline-recovery-2026-11-01.json).
+기존 경로로 실제 bootstrap 준비2·LWS1/배치2·NRI source2를 연결했으나 90초 시험 창 안에서 관측기 준비가 끝나지 않았다. 더 높은 kubeconfig 문제가 아니며 기한·회계 조건을 완화하지 않았다. 구체적 deadline 예외와 부분5/4객체의 정확 UID 정리/상대 보존 TEST5만 추가·관련9파일368통과/Ruff2/mypy1·audit152다. 초기 TEST/중단/래퍼 오류는 숨기거나 최종에 더하지 않는다.
+자기 임시13UID 정리·source2 철회/이력 보존·원래 exit0/Memory 자격 정리·기존 worker의 ApiAbsent를 확인했다. R2 Unknown 예약/보류180·GPU2는 유지하며 중앙 중지 요청은 안전 검토 거절 뒤 미전송이다. 실제 보정 재실행·GPU/원문/정산 성공 주장은0이다. 다음은 동일 attempt의 적격 회수와 계측에 근거한 준비/실행 경로 개선부터다. 새 프로젝트/예약·무근거 기한 연장·선택 기능 추가로 우회하지 않는다. 이후 기존 P1→동일P2/P3/RC 종료 조건을 유지한다.
+
+## v0.829 후속 이력 — 현재 실행 계정의 누락 GET만 기존 member4로 연결
 
 [실제 결과·경계·다음](operating-r2-native-access.md) · [검증](../evidence/operating-r2-native-access-2026-11-01.json).
 실제 원래 packet2는 현재 executor 권한 검사에서 exit1/ready0이었다. 정확22요청 대조로 부족한 GET2를 분리했고 기존 member-only4 renderer·owner/scope-current catalog를 재사용해 POST4/정확 replay0·같은UID·후속 SAR22의 허용8/거절14를 확인했다. 관리자 kubeconfig 확대·native/회계 gate 완화·새 권위/제품 코드0이다. 원래 임시4UID/메모리 자격 정리·기존 source/DB/PVC/Unknown 유지·관련12파일501통과/새0·audit182/직전175참조·현재 전수0다.
