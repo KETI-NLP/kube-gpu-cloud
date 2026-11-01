@@ -1,6 +1,13 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — R2의 현재 source4 연결 수용
+## v0.829 후속 현재 — R2 배치 정책·현재 전체 실행 입력 수용
+
+[실제 결과·보존·다음](../../design/operating-r2-template-acceptance.md) · [검증](../../evidence/operating-r2-template-acceptance-2026-11-01.json).
+복구된 두 노드의 현재 boot/source4를 같은 R2 operating-v4 전체 template/packet에 연결했다. 실제 placement 등록1/정확 replay·현재 의존성/사용자 거절·인프라6/layout29씩/compute28씩·설치 UID0 검사2·이번 boot 빈 bpffs2/독립 영수증2/원래 임시4UID 정리를 수용했다. 최종GET4/4·Draft1/quota예약0/Credit held0·원래 child/native/GPU/정산0다.
+관련15전체파일584수집/실행/통과·새0·같은4,733SHA/임시PG0·audit175/직전64참조·제품/공개도구/TEST/SQL 변경0·현재 전수0다. 최초 sandbox 소유권 매핑 거절(367통과/실패1/오류2)과 stdin/restart0/오류 경로/CLI 인자 실패는 보존·미가산이다.
+다음 P1-O3/R2는 현재 observer capacity/목적지·원래 installer/Go child/live FD의 예약 전 이미지 준비→실제 GPU/LWS/NRI/raw/headACK/current·재전송/재시작·독립 심사/기존 비영 정산/claim·다중노드→동일P2/P3/RC다. 완료 입력 조립/source 등록/설치 반복0·저장된 packet은 live custody가 아니며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — R2의 현재 source4 연결 수용
 
 [실제 결과·보존·다음](../../design/operating-r2-source-connection.md) · [검증](../../evidence/operating-r2-source-connection-2026-11-01.json).
 R2 source0을 읽기 전용 확인한 뒤 기존 material/FIRST로 현재 node/boot·설치933/ceaac·중앙 deployment에 결속된 새 source4를 같은 프로젝트에 등록했다. 공식16CLI exit0·정확 등록 replay·독립 현재 등록4/session·retained·ACK0·새40파일씩/옛83·84파일 보존·임시4UID 정리다. 옛 source 회전/소급·GPU/native/정산0·키/token 반출0이다.

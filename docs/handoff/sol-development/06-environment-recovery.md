@@ -1,6 +1,13 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — R2 source4·옛 host 자료·단일 gateway 보존
+## v0.829 후속 현재 — 현재 boot의 빈 mount2·전체 R2 실행 입력 보존
+
+[환경·실제 결과·다음](../../design/operating-r2-template-acceptance.md) · [검증](../../evidence/operating-r2-template-acceptance-2026-11-01.json).
+현재 같은 W1/Spark UID·boot/helper·R2 API·중앙 user-worker replica0를 확인했다. 기존 승인 hostPID/AppArmor Unconfined/CHROOT·PTRACE·ADMIN/host root RO/platform-parent RW·같은 cached digest·system namespace에서 새 boot용 빈 bpffs1개/두 디렉터리씩만 설치했다. SA token/egress 없음·기존 quota/RBAC·DB/PVC·driver/서비스 변경0·BPF 객체0다. 원래 임시Pod/정책4UID만 조건 삭제·부재 확인·mount/source/원문/과거 자료는 보존했다.
+두 원래 영수증을 별도 RO helper로 mount ID/inode/BPF_FS_MAGIC/현재PID1/빈 디렉터리까지 확인했다. 현재 전체 template/packet2의 설치 UID0 검사·기존 native key는 노드 내 hash만 대조/원문 반출0·같은 image_store 유지다. 저장된 영수증·nonce는 live FD/실행 권위를 대체하지 않는다. 부팅 변경·부분 결과는 자동 채택/unmount/재전송하지 않는다. 중앙933/3ab·node933/ceaac·SQL66/lock/원본11/동결45/보존35DB·직전64참조 유지·관련584통과/audit175다.
+다음은 현재 observer capacity/목적지와 같은 원래 installer/Go child/live FD의 실제 이미지 준비→사용자 GPU/LWS/NRI/raw/headACK/current·재전송/재시작·기존 비영 정산/claim·다중노드→동일P2/P3/RC다. 완료 전체 입력/source/설치 반복0·GPU/native/정산은 아직 미수용·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — R2 source4·옛 host 자료·단일 gateway 보존
 
 [환경·실제 결과·다음](../../design/operating-r2-source-connection.md) · [검증](../../evidence/operating-r2-source-connection-2026-11-01.json).
 같은 개발 클러스터/세 노드 Ready·현재 W1/Spark UID·boot/helper·R2 API/중앙 user-worker replica0를 대조했다. 기존 system namespace의 빈 quota 안에서 노드별 Pod1/정책1을 직렬 사용·hostPID=false/CHROOT1cap·SA token 없음·host root RO/platform-parent RW·API8443 전용이다. R2 source4의 키/token은 각 노드 새 root0700 parent에서만 생성·보존했다. 단기 원래 R2 운영자 JWT는 보호 stdin/자기 emptyDir에서만 사용·정리했고 Kube token 반출0이다.

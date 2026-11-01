@@ -1,6 +1,13 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-01 현재 — R2 source 연결 관련6파일409·별도 실제 수용
+## 2026-11-01 현재 — R2 전체 입력 관련15파일584·별도 실제 수용
+
+[실제 결과·실패 구분·다음](../../design/operating-r2-template-acceptance.md) · [검증](../../evidence/operating-r2-template-acceptance-2026-11-01.json).
+동일4,733SHA의 겹치지 않는7파일123/2파일91/6파일370 합집합 **584수집/실행/통과**·새0·실패/오류/skip/중복/임시PG0다. 첫6파일370수집/368실행/367통과/실패1/준비오류2는 sandbox의 root ELF uid65534 매핑/원래 커널 신원 거절로 보존했다. 같은6전체파일을 실제 개발 호스트에서 조건/코드 그대로370통과·없는/tmp Kube/Docker 자격으로 격리했다. 첫367·직전409/옛33,847을 가산하지 않는다. 현재 프로젝트 전체 수집/전수·새 제품 mypy/Go0다.
+별도 실제: placement 등록/replay·현재 의존성/Forbidden·인프라6/현재 boot/source4 전체 packet2의 설치 UID0 검사·빈 bpffs2/install-check4/독립 영수증2·원래 임시4UID 정리·최종GET4/4·예약0/held0다. module/독립검사 stdin 중복·과거 restart0·중첩 오류 assertion·잘못된 GET 인자3개의 실패를 보존했다. 순수 template와 실제 GPU/native 수용을 구분한다.
+다음 시험은 현재 observer capacity/목적지·원래 child/FD 이미지 준비→실제 GPU/LWS/NRI/raw/archive/headACK/current/유실·재전송·재시작·독립 심사·기존 비영 정산/claim·다중노드→동일P2/P3/고정RC전수다. 등록·빈 mount·합성 양성을 GPU 반환/fence로 가산하지 않는다.
+
+## 2026-11-01 이력 — R2 source 연결 관련6파일409·별도 실제 수용
 
 [실제 연결·실패 구분·다음](../../design/operating-r2-source-connection.md) · [검증](../../evidence/operating-r2-source-connection-2026-11-01.json).
 고정4,731SHA에서 기존 관련6전체파일409수집/실행/통과·신규0·실패/오류/skip/중복/임시PG0이다. 새/tmp PG·material/FIRST/current/replay/철회·부분 실패·경쟁·원문 보존 시험이다. 현재 전체 수집/전수·새 Go/제품 type 검사0·옛33,847은6ead 이력·직전506과 합산0이다.

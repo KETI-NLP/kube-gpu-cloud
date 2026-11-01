@@ -1,6 +1,13 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — R2 source4 연결 완료·실제 원문/GPU/정산 잔여
+## v0.829 후속 현재 — 현재 R2 전체 입력 완료·원래 실행/관측·정산 잔여
+
+[실제 수용·미완료](../../design/operating-r2-template-acceptance.md) · [검증](../../evidence/operating-r2-template-acceptance-2026-11-01.json).
+현재 R2의 빈 placement를 공식 CAS 등록·정확 replay/이력1·현재 의존성/사용자 거절로 수용했다. 현재 boot/source4·실제 인프라6/layout29씩/compute28씩·같은 image_store/LWS/TLS의 전체 operating-v4 template/packet2를 설치 UID0에서 검사했다. 이번 boot 빈 bpffs2/독립 영수증2·임시4UID 정리·최종GET4/4·Draft1/quota예약0/Credit held0·GPU/native/정산0다. 관련15파일584통과/새0·audit175/직전64참조·제품/보존 경계 유지·현재 전수0다. 초기 sandbox/준비 wrapper 실패는 기록·미가산이다.
+**다음 필수 P1-O3/R2:** 완료 전체 입력 조립/source 등록을 반복하지 않는다. 실행 직전 권한/승인/TTL/예산·source/node/boot·공간/합산 support capacity를 재검사하고 현재 paired observer 목적지/용량을 연결한다. 같은 원래 installer/Go child/live FD를 유지한 예약 전 이미지 준비→실제 사용자 GPU/LWS/NRI/raw/archive/headACK/current·유실/재전송/재시작→독립 allocation/운영 반환 심사→기존 중앙 비영 원자 정산/claim·다중노드다.
+이후 동일P2 공식 설치/사용자 여정→P3 활성 세대 반복 복구·장애/backup·restore/RPO·RTO/runbook/고정RC전수다. 저장된 packet/빈 mount·등록은 live custody/물리 반환 권위가 아니다. 완료 중앙 인계/설치 반복·과거 Unknown 강제 해제·새 회계0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — R2 source4 연결 완료·실제 원문/GPU/정산 잔여
 
 [실제 수용·미완료](../../design/operating-r2-source-connection.md) · [검증](../../evidence/operating-r2-source-connection-2026-11-01.json).
 기존 source는 이전 중앙용임을 구분했다. 현재 R2 source 각각0·실제 설치933/옛 source bytes를 대조한 뒤 기존 material/FIRST로 같은 프로젝트에 현재 R2/node/boot/설치 manifest의 source4를 등록했다. 공식16CLI·정확 등록 replay/독립 TLS 현재4/session·retained·ACK0·새40파일씩/옛83·84 보존·원래 임시4UID 정리·관련6파일409통과/새0·audit64/직전113참조 유지다. 제품/SQL/공개도구/TEST 변경0·GPU/native/정산/소급0·현재 전수0·첫 배포판 미완료다.

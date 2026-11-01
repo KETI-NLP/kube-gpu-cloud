@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — 현재 R2·node boot·설치본의 source4 실제 연결
+# v0.829 후속 현재 — R2 배치 정책·현재 부팅의 전체 실행 입력 수용
+
+[실제 결과·실패·다음](operating-r2-template-acceptance.md) · [검증](../evidence/operating-r2-template-acceptance-2026-11-01.json).
+복구된 두 노드의 현재 신원을 확인했다. 같은 R2 Draft의 빈 placement를 공식 API로 등록·정확 replay/이력1·현재 의존성/일반 사용자 거절을 확인했다. 새 source4·현재 PID1/kubelet/인프라6·layout29씩/compute28씩·같은 image_store/LWS/TLS를 operating-v4 전체 template에 연결·설치된 UID0의 두 전체 packet 검사를 통과했다. 이번 boot의 빈 bpffs2/install·check4/독립 영수증2·원래 임시4UID 정리다. BPF 객체/원래 child·native/GPU 실행/정산0·최종 공식GET4/4·Draft1/quota예약0/Credit held0다.
+같은4,733SHA의 관련15전체파일 **584수집/실행/통과**·신규0·실패/오류/skip/중복/임시PG0·audit175/직전64참조 유지다. 최초370수집/367통과/실패1/오류2는 sandbox 소유권 매핑 거절로 보존·기존 조건 그대로 실제 개발 호스트에서6파일370통과했다. stdin/과거 restart0/중첩 오류 경로/CLI 인자 wrapper 실패도 기록·미가산이다. 제품/공개 script/TEST/SQL/lock 변경0·933/3ab·node933/ceaac 재설치0·원본11/동결45/보존35DB 유지·현재 전수0다.
+다음 **P1-O3/R2**는 완료 입력 조립/source 등록 반복 없이 실행 직전 현재 권한/TTL/예산·source/boot·공간/합산 observer capacity·목적지를 연결한다. 같은 원래 installer/Go child/live FD의 예약 전 이미지 준비→실제 사용자 GPU/LWS/NRI/raw/archive/headACK/current·유실/재전송/재시작→독립 심사·기존 비영 원자 정산/claim·다중노드→동일P2/P3/고정RC전수다. 입력·빈 mount·등록을 물리 권위로 쓰지 않으며 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 현재 R2·node boot·설치본의 source4 실제 연결
 
 [실제 연결·보존·다음](operating-r2-source-connection.md) · [검증](../evidence/operating-r2-source-connection-2026-11-01.json).
 읽기 전용 진단에서 R2 allocation/release source 각각0·양 노드 설치933파일/옛 source bytes 보존을 확인했다. 기존 공식 material/FIRST로 같은 R2 프로젝트에 현재 node/boot·node933/ceaac manifest·중앙 deployment를 결속한 새 source4를 등록했다. 준비/등록/정확 등록 replay/FIRST 총16CLI exit0·별도 RO helper의 현재 TLS 등록4·source별 session/retained/ACK0·새40파일씩/옛83·84파일 SHA 동일·원래 임시4UID 정리다. 키/token host 내 보존·기존 source/epoch/원문 회전·소급/Unknown 해제0·GPU/native/정산0이다.
