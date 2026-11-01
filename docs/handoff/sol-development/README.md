@@ -1,6 +1,13 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 새 범위 engine3 CREATE·gateway 복구 준비 실제 수용
+## v0.829 후속 현재 — gateway 새 UID 실제 복구·제한 접근 수용
+
+[구현·실제 결과·다음](../../design/operating-live-gateway-recovery.md) · [검증](../../evidence/operating-live-gateway-recovery-2026-11-01.json).
+공개 live CLI·기존 원장/코어로 실제 CPU/원래 역할 DB 종료0·CAS5·후속 scoped10/replay0·새 UID 설정2/replay0·옛8철회/2이미부재/재실행0을 수용했다. 철회 후 서버child2/restart0·SSR2/SSAR4허용8거절·공식GET5/5·TLS/인증200·401/잘못된 CA·이름 거절·완료 CAS재검증추가0이다. 중앙 원래 user-worker replica1·quota예약0/Credit held0 유지·GPU/정산0이다.
+관련8파일292수집/실행/통과·새55·같은4,725SHA/임시PG0·audit293·원래/tmp/backup18·제품/보존 경계/직전113참조 유지·현재 전수0이다. 초기/중간 오류·소스 변경·TLS 전송 종료·미발행 후보/Pod 교체·worker Ready와 실제 child 차이·wrapper 출력 오류를 보존/미가산이다.
+다음 P1-O3/R2는 중앙 user-worker 실제 종료/UID CAS handoff·단일 소비자→실제 source/NRI/GPU/LWS/기존 비영 정산/다중노드→동일P2/P3 활성 세대 반복 복구/고정RC전수다. 완료 범위 반복·Unknown 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 새 범위 engine3 CREATE·gateway 복구 준비 실제 수용
 
 [구현·검증·남은 작업](../../design/operating-scope-destinations.md) · [검증](../../evidence/operating-scope-destinations-2026-11-01.json).
 공개 목적지 CLI는 기존 canonical TLS/읽기 Role/Binding3개·Installer 원장/유실/no resend와 현재 owner/승인/UID·분리 DB read-only/verify-full을 재사용한다. 실제 CREATE3/정확 replay추가0·같은 UID·기존 두 원장+새3 원장 기반 GET-only 복구 준비/오프라인 검증 성공이다. 원래 worker/DB/PVC·Ready3/oldAbsent134/정책3/quota예약0/Credit1M/held0 유지·gateway CAS/활성화·GPU/정산0이다.

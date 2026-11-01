@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-01",
+  "base_commit": "940d7956943cbe931dfe74438e6da0db8ddc9533",
+  "evidence_root": ".local/regression-evidence/operating-live-gateway-20261101",
+  "audit_sha256": "05bc2d9735f17d081ef81004560c8ade011ec400a3cde7d0a45a2a1a3a2b45e1",
+  "audit_references": 293,
+  "final_related": {
+    "whole_files": 8, "collected": 292, "executed": 292, "passed": 292, "new_tests": 55,
+    "failure": 0, "error": 0, "skipped": 0, "duplicate": 0, "temporary_postgres_remaining": 0,
+    "source_files": 4725, "source_same": true, "exit": 0,
+    "Kubernetes_is_synthetic": true, "local_database_is_fresh_tmp_PostgreSQL_TLS": true
+  },
+  "actual_pilot": {
+    "nodes_ready": 3, "CAS": 5, "completed_CAS_replays": 5, "replay_additional_CAS": 0,
+    "complete_CPU_censuses_required": 2, "own_role_read_only_DB_consumers": 0,
+    "scoped_RBAC_CREATE": 10, "scoped_RBAC_replay_CREATE": 0,
+    "old_RBAC_DELETE": 8, "old_scope_RBAC_already_absent": 2, "old_RBAC_replay_DELETE": 0,
+    "immutable_configuration_CREATE": 2, "configuration_replay_CREATE": 0, "same_UIDs": true,
+    "replaced_unactivated_CPU_Pods": 2, "new_gateway_Pods": 2, "restart_count": 0,
+    "actual_server_children": 2, "after_old_cleanup_own_SSR": 2,
+    "after_old_cleanup_own_SSAR_allowed": 4, "after_old_cleanup_own_SSAR_denied": 8,
+    "official_CLI_GET_executed": 5, "official_CLI_GET_passed": 5,
+    "external_HTTP": [200, 401, 200], "TLS_wrong_CA_and_name_denied": 2,
+    "quota_reserved": 0, "Credit_held": "0", "original_central_user_worker_still_replica1": true,
+    "GPU_or_accounting_mutation": false
+  },
+  "preserved_failures": {
+    "initial_TEST_subject_missing": 5, "two_sandbox_PG_setup_error_runs": true,
+    "intermediate45_and_fast10_and9_not_added": true,
+    "intermediate282_and283_source_changed_not_accepted_as_fixed_source": true,
+    "policy_TLS_forward_close_failure_before_intent": true,
+    "first_seal_TLS_forward_close_failure_before_CREATE_intent": true,
+    "first_unissued_frame_and_Session_only_history_retained": true,
+    "worker_Ready_is_not_actual_config_or_child_proof": true,
+    "offline_verify_CLI_argument_error": true,
+    "wrapper_final_print_path_error_after_all_checks_saved": true,
+    "independent_actual_checks_and_current_UID_confirmation": true
+  },
+  "preservation": {
+    "runtime_files": 933,
+    "runtime_sha256": "3ab4e1747590dbb9fe8a0d2a55ca9aab2b5dce4323ea042ebd18a4920c4b4657",
+    "SQL001_to_066_and_uv_lock_unchanged": true, "original11_and_frozen45_unchanged": true,
+    "legacy35DB_not_started_or_migrated": true, "original_CREATE_histories_unchanged": 3,
+    "prior113_references_verified": true, "private_backup_files": 18,
+    "backup_not_current_authority": true, "credential_output_or_commit": false
+  },
+  "full_current_source_regression": false,
+  "historical_full_regression": {"commit": "6ead2f776f83be92fce5a5887418cded7cfe7255", "passed": 33847},
+  "active_generation_repeated_recovery_fully_accepted": false,
+  "GPU_physical_release_fence_or_nonzero_settlement_accepted": false,
+  "first_release_complete": false,
+  "next": "P1-O3/R2 단일 소비자 handoff → 실제 source/NRI/GPU/LWS/기존 비영 정산/다중노드 → 동일P2 → P3 활성 세대 복구/고정RC전수"
+}

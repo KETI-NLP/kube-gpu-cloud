@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — engine3 CREATE·복구 준비 완료, live CAS/활성화 잔여
+## v0.829 후속 현재 — 첫 gateway 복구 수용·단일 소비자/실제 GPU 잔여
+
+[구현·실제 수용·미완료](../../design/operating-live-gateway-recovery.md) · [검증](../../evidence/operating-live-gateway-recovery-2026-11-01.json).
+공개 live CLI·실제 CPU/원래 역할 DB 종료0·CAS5·최종 spec scoped10/replay0·새 UID 설정2/replay0·옛8철회/2이미부재/재실행0을 수용했다. 철회 후 child2/restart0·SSR2/SSAR4허용8거절·공식GET5/5·외부TLS/인증·완료 CAS5재검증추가0이다. 관련8파일292통과/새55·audit293·원래/tmp/backup18·933/3ab/SQL66/보존 경계/직전113참조 유지·현재 전수0이다. 초기/중간 오류·소스 변경·전송 종료·미발행 후보/Pod 교체·Ready/child 차이는 기록했다.
+**다음 필수 P1-O3/R2:** 현재 승인/TTL/예산/source/boot → 아직 replica1인 중앙 user-worker의 실제 runtime/DB 종료·UID/RV CAS handoff/단일 소비자 → 실제 NRI/raw/archive/headACK/current/유실·재전송·재시작/GPU/LWS·독립 allocation/fence·기존 비영 원자 정산/다중노드다. 완료 scope/engine3/권한·첫 복구 세대 반복0·GPU/사용자 명령 선발행0이다. 이어 동일P2 설치물/여정·P3 활성 세대 반복 복구/runbook/고정RC전수·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — engine3 CREATE·복구 준비 완료, live CAS/활성화 잔여
 
 [구현·수용·다음](../../design/operating-scope-destinations.md) · [검증](../../evidence/operating-scope-destinations-2026-11-01.json).
 공개 목적지 CLI의 실제 CREATE3→replay추가0/같은 UID와 원래 두 설치 원장+새3 원장·현재 DB owner/승인/11UID 기반 GET-only 복구 준비/오프라인 검증을 수용했다. 같은 TLS bytes·읽기 Role/Binding·분리 역할 read-only/verify-full·기존 Installer 경로다. 관련7파일270통과/새31·audit113·933/3ab/SQL66/보존 경계/직전164참조 유지·현재 전수0이다. 초기 부분110통과/fixture오류5·중단 정리 예외는 미가산이다.

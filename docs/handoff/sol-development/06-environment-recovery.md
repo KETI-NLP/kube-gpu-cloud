@@ -1,6 +1,13 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — engine3 CREATE 원장·후속 범위 복구 계획 보존
+## v0.829 후속 현재 — gateway 새 UID 복구·원래/미발행 이력 보존
+
+[환경·운영 복구·다음](../../design/operating-live-gateway-recovery.md) · [검증](../../evidence/operating-live-gateway-recovery-2026-11-01.json).
+현재 자격/세 노드 Ready/W1 같은 UID·boot/SSH 정상·원래 R2 DB/PVC/worker 유지다. 승인된 기존 hostPID/RO helper에 공개 CPU 코드만 메모리 실행·host/GPU/reset/reboot/Unknown 수동 변경0이다. 실제 CPU/자기 역할 TLS DB 종료0→CAS5→같은 정책 새 scoped10→새 UID 설정2·child2/restart0/실제 TLS/제한 접근/정확 replay를 수용했다. 중앙 user-worker replica1이므로 다음은 실제 종료/단일 소비자 handoff이며 GPU 명령은 아직 발행하지 않는다.
+첫 미발행 후보는 설정2 부재/원장 Session1·CREATE intent/Created0 확인 후 원래 잠금/SHA/체인 아래 별도 보존했다. 대기 CPU Pod2만 정확UID로 교체·실제 CPU/DB 종료0 후 새 UID에 발행·발행 이력 덮어쓰기0이다. 원래/tmp와 backup18파일0700/0600·같은SHA 보존·사본은 현재 권위가 아니다. 자기 DSN/CA/forward 정리·보존35DB 시작/migrate0·933/3ab/SQL66/lock/원본11/동결45/원장3개·직전113참조 유지·관련292통과/audit293다.
+TLS 진단 연결/별도 catalog pool 종료가 공유 port-forward를 끊은 실패는 같은 읽기 전용 연결 재사용으로 보정·현재 권한/기한/역할 완화0이다. worker Ready는 config/child보다 먼저 true일 수 있어 실제 config/child1을 따로 확인했다. 활성 세대 반복 복구는 P3 잔여이며 이번 첫 세대 수용으로 대체하지 않는다. 다음은 단일 소비자→실제P1→동일P2/P3/RC다.
+
+## v0.829 후속 이력 — engine3 CREATE 원장·후속 범위 복구 계획 보존
 
 [현재 상태·보존·다음](../../design/operating-scope-destinations.md) · [검증](../../evidence/operating-scope-destinations-2026-11-01.json).
 현재 인증/세 노드 Ready·같은 R2·새 namespace a5e8e020를 확인했다. scope3a782eca/Ready3·옛Absent134·정책3/quota예약0/Credit1M/held0·원래 worker 전체 spec/DB Pod UID/PVC/boot는 전후 동일하다. 새 engine immutable Secret/GET Role/Binding3개 CREATE와 같은 UID 재실행추가0·원래 키 bytes 보존을 수용했다. host/GPU/Unknown 변경0이다.

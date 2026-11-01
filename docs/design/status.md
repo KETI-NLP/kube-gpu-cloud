@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — engine3 실제 CREATE/replay0·새 scope 복구 준비 수용
+# v0.829 후속 현재 — gateway 실제 복구·새 UID/TLS/제한 접근 수용
+
+[구현·실패 기록·미완료](operating-live-gateway-recovery.md) · [검증](../evidence/operating-live-gateway-recovery-2026-11-01.json).
+공개 live CLI·기존 코어/Installer로 실제 CPU/원래 역할 DB 종료0→CAS5→최종 spec scoped10/replay0→새 UID 설정2/replay0를 수용했다. 옛 미사용10 중8 UID 철회/2이미부재/재실행삭제0·철회 후 SSR2/SSAR4허용8거절·서버child2/restart0·공식CLI GET5/5·TLS/HTTP200·401/잘못된 CA·이름 거절·완료CAS5재검증추가0이다. 같은 Draft1/Ready scope/quota예약0/Credit held0·중앙 원래 user-worker replica1 유지·GPU/정산0이다.
+관련8전체파일 **292수집/실행/통과**·신규55·실패/오류/skip/중복/임시PG0·같은4,725SHA/exit0·audit293·Ruff4/mypy2다. 초기 TEST/PG 오류·소스 변경 중간282/283·TLS forward 종료·미발행 후보 보존/CPU Pod2 교체·worker Ready 오인·wrapper 출력경로 오류를 보존/미가산이다. 원래/tmp+backup18·933/3ab/SQL66/lock/원본11/동결45/보존35DB/원장3개·직전113참조 유지·현재 프로젝트 전수0·옛33,847은6ead 이력이다.
+다음 **P1-O3/R2**는 현재 승인/TTL/예산/source/boot→원래 중앙 user-worker 실제 종료/UID CAS handoff·단일 소비자→실제 NRI/raw/archive/headACK/current/유실·재전송·재시작/GPU/LWS·독립 권위/기존 비영 원자 정산/다중노드다. 이후 동일P2/P3 활성 세대 반복 복구/고정RC전수·첫 배포판 미완료다. 완료 scope/engine3/권한·첫 복구 세대는 반복하지 않는다.
+
+# v0.829 후속 이력 — engine3 실제 CREATE/replay0·새 scope 복구 준비 수용
 
 [구현·실제 결과·미완료](operating-scope-destinations.md) · [검증](../evidence/operating-scope-destinations-2026-11-01.json).
 기존 renderer/Installer 원장·현재 owner/승인/만료/UID·분리 역할 verify-full 읽기 전용 DB 경로로 새 scope에 같은 engine TLS Secret/GET Role/Binding3개만 생성하는 공개 CLI를 구현했다. 실제 prepare→CREATE3→replay추가0/같은3UID·공식 전후 GET10중10성공·Ready3/oldAbsent134/정책3/quota예약0/Credit1M·held0/원래 worker 유지다. 원래 두 설치 원장+새3 원장을 연결한 GET-only 복구 준비/오프라인 검증도 성공·현재 peer/새 범위 반영 계획 cff642f7이다. gateway CAS/활성화·소비자 종료/GPU/정산은 아직 미수용이다.

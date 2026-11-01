@@ -1,6 +1,13 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-01 현재 — 목적지 CLI/복구 준비 관련7파일270 검증
+## 2026-11-01 현재 — live 복구 관련8파일292·별도 실제 수용
+
+[계약·실패 구분·다음](../../design/operating-live-gateway-recovery.md) · [검증](../../evidence/operating-live-gateway-recovery-2026-11-01.json).
+최종 관련8전체파일292수집/실행/통과·새55·실패/오류/skip/중복/임시PG0·같은4,725SHA/exit0·Ruff4/mypy2·audit293다. 초기30통과5실패(TEST subject)·sandbox30/40통과·각PG준비오류5·중간45·실행 중 소스 변경으로 고정 수용하지 않은282/283·빠른10/9는 최종에 더하지 않는다. 로컬 새/tmpPG/TLS·합성 Kubernetes와 실제 pilot 증거를 구분·현재 프로젝트 전수0·옛33,847은6ead 이력이다.
+실제 별도 증거는 CPU/원래 역할 DB 종료0·CAS5/완료재검증추가0·scopedPOST10/replay0·새 UID 설정CREATE2/replay0·옛UID DELETE8/2이미부재/재실행0·철회 후 SSR2/SSAR4허용8거절/서버child2/restart0·공식CLI GET5/5·외부 HTTP200/401/200·잘못된 CA/이름 TLS거절2다. 첫 policy/첫 seal 전송 종료·verify 인자 오류·worker projection 대기·마지막 출력경로 오류를 보존하고 저장된 결과/current UID를 독립 확인했다.
+다음 시험은 중앙 user-worker 실제 종료/단일 소비자 handoff→실제 source/NRI/GPU/LWS/독립 권위/기존 비영 정산/다중노드→동일P2/P3 활성 세대 반복 복구/고정RC전수다. worker Ready만 실제 child/실행 준비나 GPU 반환 증거로 쓰지 않는다.
+
+## 2026-11-01 이력 — 목적지 CLI/복구 준비 관련7파일270 검증
 
 [계약·실제 결과·실패 구분](../../design/operating-scope-destinations.md) · [검증](../../evidence/operating-scope-destinations-2026-11-01.json).
 최종7전체파일 **270수집/실행/통과**·신규26목적지/5복구·중복/실패/오류/skip/임시PG0·같은4,719SHA/exit0·Ruff4/mypy2·audit113이다. 실제 로컬 새 `/tmp` PG/TLS read-only와 합성 Kubernetes/owner를 구분한다. 첫18통과1실패는 TEST target 변조 수정·첫 관련은 fixture 동일 원장 경로 충돌 오류5로 자기 pidfd SIGINT1 중단/실제110통과·부분JUnit115/정리 StashKey 예외·PG0다. 부분JUnit을 전체 수집 수로 표시하거나 중간26/5·옛33,847을 가산하지 않는다. 최종 fixture 경로 분리 후7전체파일 완주·현재 소스 전체 수집/전수0이다.

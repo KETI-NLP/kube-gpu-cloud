@@ -1,6 +1,13 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 원래 원장 재사용·engine3 연결과 복구 준비 수용
+## v0.829 후속 현재 — 기존 current/원장 재사용으로 첫 실제 복구 수용
+
+[구현·실제 결과·미완료](operating-live-gateway-recovery.md) · [검증](../evidence/operating-live-gateway-recovery-2026-11-01.json).
+기존 코어 CAS/Installer·원래 CREATE·분리 DB read-only/current owner·catalog current/UID를 재사용한 live CLI를 구현했다. 소비자 hash를 완화하지 않고 최종 CAS spec을 정상 catalog로 pin·실제 CPU/DB 종료0·CAS5·scoped10·새 UID 설정2/replay0·옛8철회/2부재·실제 child/TLS/CLI/제한 접근을 수용했다. 독립 회계·새 host observer·GPU reset/기한 완화0이다.
+관련8파일292통과/새55·audit293·원래/tmp/backup18·제품/보존 경계/직전113참조 유지·현재 전수0이다. 중간 소스 변경/오류·TLS forward 종료·미발행 후보/대기 CPU Pod 교체·Ready/child 차이·wrapper 출력 오류는 숨기지 않는다. 발행된 설정의 반복 세대 복구는 P3 잔여다.
+다음은 중앙 user-worker 실제 종료/단일 소비자 handoff→실제P1 source/GPU/LWS/기존 비영 정산/다중노드→동일P2/P3/고정RC전수다. 완료 scope/engine3/권한·첫 복구를 반복하지 않고 첫 배포판 종료 조건은 유지한다.
+
+## v0.829 후속 이력 — 원래 원장 재사용·engine3 연결과 복구 준비 수용
 
 [구현·실제 결과·미완료](operating-scope-destinations.md) · [검증](../evidence/operating-scope-destinations-2026-11-01.json).
 새 회계/권위 대신 기존 renderer/Installer·owner snapshot/현재 승인·분리 DB read-only/verify-full로 canonical3개만 연결하는 공개 CLI를 구현했다. 실제 CREATE3/replay추가0·같은 UID와 원래 두 원장+새3 원장으로 후속 scope 복구 준비를 수용·과거 namespace/설정을 덮어쓰지 않는다. 관련7파일270통과/새31·audit113·제품/보존 경계/직전164참조 유지·현재 전수0이다. 초기TEST/fixture 경로 충돌·부분110통과/오류5·중단 정리 예외를 숨기거나 최종에 가산하지 않는다.
