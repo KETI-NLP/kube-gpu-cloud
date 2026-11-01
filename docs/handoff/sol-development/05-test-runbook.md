@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-01 현재 — 제한된 연속 진행 관련7파일290·실제 RO 근거 확인
+## 2026-11-01 현재 — SSAR 전송·Unknown 보호 관련9파일357
+
+[계약·실제 계측·다음](../../design/operating-r2-publisher-transport.md) · [검증](../../evidence/operating-r2-publisher-transport-2026-11-01.json).
+고정4,741SHA의 겹치지 않는9전체파일 **357수집/실행/통과**·새8·실패/오류/skip/중복/임시PG0·Ruff check/format2·mypy1·audit26다. 성공 뒤 권한 철회/응답 유실/잘못된 kind/중복 JSON 각각 creation true/false8개·기존 journal/UID-CAS/부분 정리·재시작과 새/tmp PG Unknown 보호4개를 포함한다. 이전290/368/33,847은 합산하지 않으며 현재 전체 수집/전수0이다.
+별도 실제 A/B: 같은 대상 GET 권한/current 검사 각6회·중앙값1,665.67→482.27ms·digest 동일·SSAR 외 영속 객체/host/DB 변경0다. 공식GET4/4/Unknown 보류180/GPU2 유지·새 GPU/정산0·전체 준비 시간 수용 아님이다. 최초 계측 출력 잘림은 저장된 성공 artifact로 확인했고 읽기 전용 조회 경로/배열 필터 오류는 시험 성공 수에 넣지 않았다. 다음은 동일 Unknown 정식 복구 계약·구현/검증→실제P1→동일P2/P3/RC다.
+
+## 2026-11-01 이력 — 제한된 연속 진행 관련7파일290·실제 RO 근거 확인
 
 [계약·시험·다음](../../design/operating-r2-bounded-progress.md) · [검증](../../evidence/operating-r2-bounded-progress-2026-11-01.json).
 고정4,739SHA·관련7전체파일 **290수집/실행/통과**·새33·실패/오류/skip/중복/임시PG0·Ruff check/format2·mypy1·audit23다. 실제 로컬 CPU Popen/pipe·원래 sequence 결합/Ready 반복·owner/fork/재진입/부분 오류·기한·로컬 HTTP/새/tmp PG 정산/claim 통합을 포함한다. GPU/cluster 양성은 TEST다. 초기26 선택 통과/직전368/옛33,847 미가산·현재 전체 수집/전수0이다.

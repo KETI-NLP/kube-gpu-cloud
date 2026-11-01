@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 연속 진행 로컬 구현 완료·원래 이력 없는 Unknown/실제 기한 수용 잔여
+## v0.829 후속 현재 — 실제 SSAR 비용 개선·동일 Unknown 정식 복구 잔여
+
+[구현·실제 계측·미완료](../../design/operating-r2-publisher-transport.md) · [검증](../../evidence/operating-r2-publisher-transport-2026-11-01.json).
+현재성/권한 검사 생략 없이 고정 SSAR 주소로 부가 조회를 줄였다. 실제 A/B 각6회 current 중앙값1,665.67→482.27ms·관련9전체파일357통과/새8·audit26다. 기존 Unknown 경쟁/worker 재시작·batch 거절4개도 포함하며 실제 GET4/4/Unknown6·보류180·GPU2 유지·영속 객체 변경0·전체 준비/GPU 성공으로 해석하지 않는다.
+**다음 필수 P1-O3/R2:** 동일 attempt의 원래 allocation/운영 차단 이력 부재를 다룰 정식 복구 계약과 구현을 실패/경쟁/재시작 시험과 묶는다. 기존 batch 복구는 coordinator mismatch이며 조사 의견만으로 해제 불가다. 사후 prospective pin·임의 SQL/timeout·새 프로젝트/예약 우회0이다. 합법적 근거가 확보되기 전 실제 새 예약은 하지 않는다. 이어 개선한 연속 경로의 기한 내 실제 GPU/LWS/NRI/raw/archive/headACK/current·유실/재전송/재시작·독립 권위/기존 비영 원자 정산/claim·다중노드→동일P2 API/CLI/worker→P3 장애/복구/RPO·RTO/runbook/고정RC전수다. 완료 설치/member4/source4 반복0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 연속 진행 로컬 구현 완료·원래 이력 없는 Unknown/실제 기한 수용 잔여
 
 [구현·실제 진단·다음](../../design/operating-r2-bounded-progress.md) · [검증](../../evidence/operating-r2-bounded-progress-2026-11-01.json).
 기존 driver의 단일 admission 이후 member→두 관측 journal→기존 fresh launch를 제한된 연속 호출로 연결·관련7파일290통과/새33/Ruff2/mypy1/audit23이다. 실제 준비 시간 초과 해결·P2 공식 CLI 전체 경로 완료로 표시하지 않는다. 실제 같은 a910의 운영 pin/return·allocation snapshot/release fact 각각0·Create/Delete Done·ApiAbsent를 RO 확인·GET4/4/Unknown6·보류180/각 quota GPU2 유지·이번 cluster 변경0이다.

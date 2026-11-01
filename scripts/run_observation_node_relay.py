@@ -479,7 +479,20 @@ class RelayKubernetes(Kubernetes):
         if logs:
             review["spec"]["resourceAttributes"]["subresource"] = "log"
         allowed = _unique_json(
-            self._run(["create", "-f", "-", "-o", "json"], body=canonical(review)),
+            # This built-in review has a fixed API endpoint. Raw POST uses the
+            # same pinned kubeconfig/transport without kubectl discovery and
+            # schema lookups on every current-authority check. Never cache or
+            # retry the review: every operation still obtains a fresh answer.
+            self._run(
+                [
+                    "create",
+                    "--raw",
+                    "/apis/authorization.k8s.io/v1/selfsubjectaccessreviews",
+                    "-f",
+                    "-",
+                ],
+                body=canonical(review),
+            ),
             PREFIX + "AuthorityInvalid",
         )
         check(

@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 기존 단계의 제한된 연속 호출·권위/회계 조건 유지
+## v0.829 후속 현재 — 검사 생략 없이 실제 왕복 비용 축소
+
+[변경·실제 비교·남은 조건](operating-r2-publisher-transport.md) · [검증](../evidence/operating-r2-publisher-transport-2026-11-01.json).
+기존 SSAR를 같은 transport의 고정 API 주소로 호출한다. 매번 권한/신원/current 검사는 유지하고 generic create의 부가 조회만 제거했다. 실제 A/B 각6회 current 중앙값1,665.67→482.27ms·새 캐시/재시도/권한/회계기0·관련9전체파일357통과/새8·audit26다. 전체 준비 기한/GPU 수용은 아직 아니다.
+기존 batch 복구는 LWS를 거절하며 조사 의견은 예약을 해제하지 않는다. 새/tmp PG의 경쟁/worker 재시작 보호4개를 재검증·실제 GET4/4/보류180·GPU2 유지·영속 객체 변경0이다. 다음은 동일 Unknown의 원래 근거 부재를 다룰 정식 복구 계약·구현/검증→실제P1→동일P2/P3/RC다. 사후 pin/새 프로젝트·예약 우회나 종료 조건 축소0이다.
+
+## v0.829 후속 이력 — 기존 단계의 제한된 연속 호출·권위/회계 조건 유지
 
 [구현·사용·남은 조건](operating-r2-bounded-progress.md) · [검증](../evidence/operating-r2-bounded-progress-2026-11-01.json).
 기존 driver/sequence/observer journal을 재사용해 member→관측기 두 노드→기존 fresh launch를 명시 횟수 안에서 연속 진행한다. 별도 명령 왕복을 줄이는 연결이며 Ready/권한/current/deadline 생략·새 worker/회계기·재시작/자동 환불0이다. 관련7전체파일290통과/새33·Ruff2/mypy1·audit23·현재 전수0·실제 기한 내 성능 수용은 아직0이다.

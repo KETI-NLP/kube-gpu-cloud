@@ -699,6 +699,13 @@ def native_client(target, fault=None):
             elif fault == "subject-kind":
                 value["kind"] = "Status"
         elif args[0] == "create":
+            assert args == [
+                "create",
+                "--raw",
+                "/apis/authorization.k8s.io/v1/selfsubjectaccessreviews",
+                "-f",
+                "-",
+            ]
             request = json.loads(body)
             assert request["kind"] == "SelfSubjectAccessReview"
             value = {
@@ -804,6 +811,46 @@ def test_native_pod_log_permission_is_subresource_and_cleanup_skips_unhealthy_no
     request = next(json.loads(body) for args, body in calls if args[0] == "create")
     assert request["spec"]["resourceAttributes"]["subresource"] == "log"
     assert not any(args[-1].startswith("/api/v1/nodes/") for args, _ in calls)
+
+
+@pytest.mark.parametrize("creation", [False, True])
+@pytest.mark.parametrize("failure", ["denied", "lost", "malformed", "duplicate"])
+def test_native_raw_review_fresh_after_success_no_cache_retry_or_fallback(
+    prepared, creation, failure
+):
+    target, item = prepared[1]["target"], prepared[1]["objects"][3]
+    client, calls = native_client(target)
+    client.current(target, item, "get", creation=creation)
+    original, attempts = client._run, []
+
+    def revoked(args, *, body=None):
+        if args[0] != "create":
+            return original(args, body=body)
+        attempts.append((args, body))
+        if failure == "lost":
+            raise ValueError("PilotOidcKubernetesUnavailable")
+        if failure == "malformed":
+            return b'{"kind":"Status","status":{"allowed":true}}'
+        if failure == "duplicate":
+            return (
+                b'{"apiVersion":"authorization.k8s.io/v1",'
+                b'"kind":"SelfSubjectAccessReview",'
+                b'"status":{"allowed":false,"allowed":true}}'
+            )
+        return canonical(
+            {
+                "apiVersion": "authorization.k8s.io/v1",
+                "kind": "SelfSubjectAccessReview",
+                "status": {"allowed": False},
+            }
+        )
+
+    client._run = revoked
+    with pytest.raises(ValueError):
+        client.current(target, item, "get", creation=creation)
+    assert len(attempts) == 1
+    first = next((args, body) for args, body in calls if args[0] == "create")
+    assert attempts[0] == first
 
 
 def test_native_optional_forbidden_is_not_404_and_delete_body_is_uid_precondition(prepared):

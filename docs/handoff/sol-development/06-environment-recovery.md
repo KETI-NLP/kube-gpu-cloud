@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 원래 live 수명만 연속 진행·실제 관측 없는 회수 거절 유지
+## v0.829 후속 현재 — 연결 복구 확인·같은 transport 계측·Unknown 보존
+
+[환경·실제 결과·다음](../../design/operating-r2-publisher-transport.md) · [검증](../../evidence/operating-r2-publisher-transport-2026-11-01.json).
+workstation1 SSH·세 노드 Ready/같은 UID/boot·기존 API/helper·central replica0를 확인했다. 같은 개발 호스트→기존 Rancher API/기존 kubeconfig로 SSR/SSAR·현재 UID/Ready만 A/B 비교했다. 고정 SSAR 주소 외 자격/목적지/권한 변경0·Secret/Pod/source 재생성·GPU/host 변경0·새/tmp PG만 사용·보존35DB 미기동이다.
+실제 GET4/4·Unknown6/예약 활성·보류180/청구0/각 quota GPU2 유지·system quota 사용0·원래 원문/빈 S1/정리/자격 보존 이력 유지다. 관련9파일357통과/새8·audit26/직전23참조·933/SQL66/lock/원본11/동결45 보존·현재 전수0이다. batch 복구·조사 의견·원래 이력 없는 사후 pin으로 회수하지 않는다. 다음은 정식 동일 Unknown 복구 계약·구현/검증→개선 경로 실제P1→동일P2/P3/RC·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 원래 live 수명만 연속 진행·실제 관측 없는 회수 거절 유지
 
 [환경·사용 경계·다음](../../design/operating-r2-bounded-progress.md) · [검증](../../evidence/operating-r2-bounded-progress-2026-11-01.json).
 새 경로는 같은 caller/PID/thread·원래 sequence/두 Startup/pipe를 유지해야 한다. `progress_prepared`의 횟수 소진/Pending은 종료가 아니며 같은 살아 있는 객체에서만 명시 재개한다. 저장된 진행 기록·이전 exit0·Pod 부재를 새 소유권/권한으로 채택하지 않는다. 예외·부분 결과에서 자동 생성 재전송/rollback/close/환불0·기존 journal의 별도 복구만 허용한다.

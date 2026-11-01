@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 제한된 연속 준비/launch 연결·실제 Unknown 원래 근거 부재
+## v0.829 후속 현재 — 실제 권한 검사 비용 개선·Unknown 회귀 보존
+
+[구현·실제 계측·다음](../../design/operating-r2-publisher-transport.md) · [검증](../../evidence/operating-r2-publisher-transport-2026-11-01.json).
+기존 relay/publisher가 매번 SSAR를 고정 주소로 POST하도록 보정했다. 같은 FD/kubeconfig/TLS·SSR/namespace/node/boot/Ready·CAS/journal·실패 차단을 유지한다. 실제 읽기 전용 A/B 각6회 current 중앙값1,665.67→482.27ms·전체 준비/GPU 수용은 아님·관련9파일357수집/실행/통과/새8·audit26/직전23참조·현재 전수0이다.
+workstation1 SSH/세 노드 Ready·같은 UID/boot·공식GET4/4·Unknown6/예약 활성·보류180/청구0/각 quota GPU2 유지·영속 객체/host/DB/RBAC 변경0·933/SQL66/lock/원본11/동결45/보존35DB 보존이다. 다음은 원래 증거가 없는 동일 Unknown의 정식 복구 계약·구현/실패·경쟁 시험→개선 경로 실제P1→동일P2/P3/RC다. batch 복구/조사 의견/사후 pin/새 프로젝트·예약 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 제한된 연속 준비/launch 연결·실제 Unknown 원래 근거 부재
 
 [구현·사용법·다음](../../design/operating-r2-bounded-progress.md) · [검증](../../evidence/operating-r2-bounded-progress-2026-11-01.json).
 `FirstPilotDriver.progress_prepared(owner, read_pods, max_rounds=...)`가 기존 단일 admission 뒤 같은 원래 객체로 member→양 노드 관측 journal→기존 launch를 연속 진행한다. 횟수1..64/Pending 보존·owner/sequence·fresh Ready/current/deadline 유지·자동 재시도/종료/환불0이다. 관련7전체파일290수집/실행/통과·새33·Ruff2/mypy1·audit23/직전152참조·현재 전수0다. 로컬 CPU/HTTP/새 PG와 TEST GPU 양성이며 실제 새 GPU/정산 수용은 아니다.
