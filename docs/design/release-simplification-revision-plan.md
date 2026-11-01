@@ -1,6 +1,13 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 기존 정책 재사용·현재 R2 전체 실행 입력 수용
+## v0.829 후속 현재 — 현재 실행 계정의 누락 GET만 기존 member4로 연결
+
+[실제 결과·경계·다음](operating-r2-native-access.md) · [검증](../evidence/operating-r2-native-access-2026-11-01.json).
+실제 원래 packet2는 현재 executor 권한 검사에서 exit1/ready0이었다. 정확22요청 대조로 부족한 GET2를 분리했고 기존 member-only4 renderer·owner/scope-current catalog를 재사용해 POST4/정확 replay0·같은UID·후속 SAR22의 허용8/거절14를 확인했다. 관리자 kubeconfig 확대·native/회계 gate 완화·새 권위/제품 코드0이다. 원래 임시4UID/메모리 자격 정리·기존 source/DB/PVC/Unknown 유지·관련12파일501통과/새0·audit182/직전175참조·현재 전수0다.
+실패한 packet을 재전송하거나 권한 추가만으로 native 준비 성공을 선언하지 않는다. 최초 replay 도구 거절은 공개 verify와 완료 GET-only 분기 증명 뒤 같은 명령을 재검토받아 해결했다. 조건/도구 우회0·나머지 초기 래퍼 오류도 보존했다.
+다음은 현재 권한과 새 명시적 원래 수명·자기 namespace webhook 라벨1/route 슬롯2/기존 client의 정확 inventory→실제 이미지/GPU/LWS/NRI/raw·독립 심사·기존 비영 정산/claim·다중노드→동일P2/P3/RC다. 완료 설치/member4/source4 반복·선택 기능 확대0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 기존 정책 재사용·현재 R2 전체 실행 입력 수용
 
 [실제 결과·실패 구분·다음](operating-r2-template-acceptance.md) · [검증](../evidence/operating-r2-template-acceptance-2026-11-01.json).
 기존 API/CLI placement CAS·현재 의존성·원래 template/compiler/packet·closed mount v3를 재사용했다. 현재 R2에 비어 있던 placement1/정확 replay·현재 boot/source4/인프라6·같은 cache/compute/LWS/TLS의 전체 입력2·설치 UID0 검사를 수용했다. 빈 bpffs2·독립 영수증2·임시4UID 정리·GPU/native/정산0다. 새 권위/회계기·제품/TEST 코드 추가0·관련15파일584통과/신규0·audit175/직전64참조·제품/보존 경계 유지·현재 전수0다.

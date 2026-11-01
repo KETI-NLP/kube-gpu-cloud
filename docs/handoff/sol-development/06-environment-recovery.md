@@ -1,6 +1,13 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 현재 boot의 빈 mount2·전체 R2 실행 입력 보존
+## v0.829 후속 현재 — 실제 거절 수명 정리·현재 member4/원래 자료 보존
+
+[환경·실제 결과·다음](../../design/operating-r2-native-access.md) · [검증](../../evidence/operating-r2-native-access-2026-11-01.json).
+기존 승인 native14/두 노드·hostPID/AppArmor·고정 mount/Memory256Mi·기존6Pod quota를 유지했다. 원래 holder/egress4UID와 각TLS4·NRI 이미지32/현재 socket stat3씩을 확인·packet2 실제 전송 뒤 원래 권한 검사 exit1을 확인했다. 더 높은 관리자 자격이 아니라 새 executor의 누락 GET2였고 기존 owner/current catalog로 member4만 연결했다. 현재4UID/replay추가0·SAR22 기대 일치·새 Secret/목록/변경 권한0다.
+원래 child2 terminal1/자기 pipe/forward 종료·자기4UID 조건 정리·별도 helper의 해당 Pod mount/Memory 자격 부재·underlying stage 빈 상태/S1 attempt 부재/native root 빈 상태를 검증했다. bootstrap에서 임시 자격5개씩은 실제 작성됐으나 삭제된 자기 Memory volume에만 있었고 자격 파일 사본/토큰 철회 주장은0이다. 원래/tmp 기록과 backup의 같은 SHA 사본·member 공용 render3파일 보존·사본의 권위 대체0다. member4는 현재 scope용 보존·만료/종료 시 원래 catalog UID revoke를 사용한다.
+source/키/epoch/원문·DB/PVC·Unknown·중앙 replica0·933/3ab·node933/ceaac·SQL66/lock/원본11/동결45/보존35DB·직전175참조 유지·관련501통과/audit182다. 다음은 새 명시적 원래 수명/현재 자체 SSAR·자기 webhook/정확 route inventory→실제P1→동일P2/P3/RC다. 실패 packet 재전송·종료 child 채택·물리 반환/정산 추정0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 현재 boot의 빈 mount2·전체 R2 실행 입력 보존
 
 [환경·실제 결과·다음](../../design/operating-r2-template-acceptance.md) · [검증](../../evidence/operating-r2-template-acceptance-2026-11-01.json).
 현재 같은 W1/Spark UID·boot/helper·R2 API·중앙 user-worker replica0를 확인했다. 기존 승인 hostPID/AppArmor Unconfined/CHROOT·PTRACE·ADMIN/host root RO/platform-parent RW·같은 cached digest·system namespace에서 새 boot용 빈 bpffs1개/두 디렉터리씩만 설치했다. SA token/egress 없음·기존 quota/RBAC·DB/PVC·driver/서비스 변경0·BPF 객체0다. 원래 임시Pod/정책4UID만 조건 삭제·부재 확인·mount/source/원문/과거 자료는 보존했다.

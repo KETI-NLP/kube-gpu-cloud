@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — R2 배치 정책·현재 부팅의 전체 실행 입력 수용
+# v0.829 후속 현재 — 실제 bootstrap 권한 거절 진단·member GET4 연결
+
+[실제 결과·실패·다음](operating-r2-native-access.md) · [검증](../evidence/operating-r2-native-access-2026-11-01.json).
+현재 R2 입력으로 원래 native14 보조2/정확 egress2·TLS4개씩/관측 이미지32모듈씩·합산6Pod 용량을 검증하고 packet2를 실제 전송했다. 두 원래 child는 현재 권한 검사에서 exit1/ready0·S1/Go/GPU/LWS/예약/정산0이었다. 같은 실행 계정의 정확 SAR22에서 StatefulSet/단일 scoped RuntimeClass GET 두 항목만 부족했다. 기존 member-only renderer/catalog·원래 scope owner/현재 snapshot으로 POST4→verify→정확 replay POST0/같은4UID를 수용했다. 후속 SAR22는 허용8/거절14·불일치0·새 Secret/list/watch/변경 권한0이다. 더 높은 kubeconfig를 요구한 것이 아니다.
+원래 exit1/pipe 종료·임시4UID 조건 정리·별도 host mount/Memory 자격 부재와 빈 stage/S1 attempt 부재/native root를 확인했다. 최종GET4/4·Draft1/quota예약0/Credit held0·원래 source/단일 gateway 유지다. 같은4,735SHA의 관련12전체파일 **501수집/실행/통과**·신규0·실패/오류/skip/중복/임시PG0·audit182/직전175참조·933/SQL66/lock/원본11/동결45/보존35DB 유지·현재 전수0다. 초기 파일명/래퍼/backend 가정과 replay 안전 검토 거절·완료 GET-only 분기 입증 후 재검토도 기록했다. 제품/공개 script/TEST 변경0·실제 native 준비 성공으로 바꾸지 않는다.
+다음 **P1-O3/R2**는 현재 권한/TTL/예산·source/boot를 확인하고 실패 packet/닫힌 child가 아닌 새 명시적 원래 수명을 시작한다. 기존 도구로 자기 namespace webhook 라벨1·deny route 슬롯2와 기존 gateway-client를 연결·정확 inventory를 예약 전에 확인한다. 실제 이미지 준비/새 계정 SSAR→기존 admission/route/start→사용자 GPU/LWS/NRI/raw/headACK/current·유실/재전송/재시작·독립 심사/기존 비영 정산/claim·다중노드→동일P2/P3/RC다. 완료 member4/source4/입력/설치 반복0·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — R2 배치 정책·현재 부팅의 전체 실행 입력 수용
 
 [실제 결과·실패·다음](operating-r2-template-acceptance.md) · [검증](../evidence/operating-r2-template-acceptance-2026-11-01.json).
 복구된 두 노드의 현재 신원을 확인했다. 같은 R2 Draft의 빈 placement를 공식 API로 등록·정확 replay/이력1·현재 의존성/일반 사용자 거절을 확인했다. 새 source4·현재 PID1/kubelet/인프라6·layout29씩/compute28씩·같은 image_store/LWS/TLS를 operating-v4 전체 template에 연결·설치된 UID0의 두 전체 packet 검사를 통과했다. 이번 boot의 빈 bpffs2/install·check4/독립 영수증2·원래 임시4UID 정리다. BPF 객체/원래 child·native/GPU 실행/정산0·최종 공식GET4/4·Draft1/quota예약0/Credit held0다.

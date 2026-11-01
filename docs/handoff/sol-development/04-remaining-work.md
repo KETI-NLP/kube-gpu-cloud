@@ -1,6 +1,13 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 현재 R2 전체 입력 완료·원래 실행/관측·정산 잔여
+## v0.829 후속 현재 — 현재 member GET4 완료·새 원래 실행/실제 정산 잔여
+
+[실제 거절·원인 해결·다음](../../design/operating-r2-native-access.md) · [검증](../../evidence/operating-r2-native-access-2026-11-01.json).
+원래 현재 native14 보조/egress/TLS/이미지32/합산 용량을 검증하고 실제 packet2를 전송했으나 executor 권한 검사에서 두 child exit1/ready0이었다. 부족한 StatefulSet/단일 scoped RuntimeClass GET2를 기존 member-only4 renderer/현재 owner/scope catalog로 연결·POST4/정확 replay0·같은4UID·후속 SAR22 허용8/거절14/불일치0다. 임시4UID·Memory 자격/mount 정리·S1/Go/native/GPU/LWS/예약/정산0·최종GET4/4/Draft1/held0·관련12파일501통과/새0·audit182/직전175참조다. 실패를 성공으로 소급하지 않는다.
+**다음 필수 P1-O3/R2:** 완료 member4/source4/입력/설치 반복0. 현재 권한/승인/TTL/예산·source/boot/공간/용량을 확인한 새 명시적 attempt/Memory stage·원래 caller/child/FD를 사용한다. 자기 namespace webhook selector 라벨1과 deny route 슬롯2·기존 gateway-client의 정확 inventory를 예약 전에 연결한다. 라벨/슬롯은 이번 실제 변경0이다. 새 계정 자체 SSAR/실제 이미지 준비→기존 중앙 admission/route/start→실제 GPU/LWS/NRI/raw/archive/headACK/current·유실/재전송/재시작→독립 allocation/운영 반환 심사→기존 비영 원자 정산/claim·다중노드다.
+이후 동일P2 공식 설치/사용자 여정→P3 활성 세대 반복 복구·장애/backup·restore/RPO·RTO/runbook/고정RC전수다. 과거 Unknown 강제 해제·새 회계/권위0·보존 경계 유지·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 현재 R2 전체 입력 완료·원래 실행/관측·정산 잔여
 
 [실제 수용·미완료](../../design/operating-r2-template-acceptance.md) · [검증](../../evidence/operating-r2-template-acceptance-2026-11-01.json).
 현재 R2의 빈 placement를 공식 CAS 등록·정확 replay/이력1·현재 의존성/사용자 거절로 수용했다. 현재 boot/source4·실제 인프라6/layout29씩/compute28씩·같은 image_store/LWS/TLS의 전체 operating-v4 template/packet2를 설치 UID0에서 검사했다. 이번 boot 빈 bpffs2/독립 영수증2·임시4UID 정리·최종GET4/4·Draft1/quota예약0/Credit held0·GPU/native/정산0다. 관련15파일584통과/새0·audit175/직전64참조·제품/보존 경계 유지·현재 전수0다. 초기 sandbox/준비 wrapper 실패는 기록·미가산이다.

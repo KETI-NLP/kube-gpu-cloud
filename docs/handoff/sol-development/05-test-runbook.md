@@ -1,6 +1,13 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-01 현재 — R2 전체 입력 관련15파일584·별도 실제 수용
+## 2026-11-01 현재 — 원래 실행·member 연결 관련12파일501·실제 거절과 수용 구분
+
+[실제 결과·실패 구분·다음](../../design/operating-r2-native-access.md) · [검증](../../evidence/operating-r2-native-access-2026-11-01.json).
+같은4,735SHA에서 겹치지 않는7파일273/3파일168/2파일60 합집합 **501수집/실행/통과**·새0·실패/오류/skip/중복/임시PG0다. 실제 로컬 pidfd/ELF·새/tmp PG와 합성 Kubernetes/owner/경쟁·유실·재시작 시험이다. 첫 잘못된 파일명은0수집/exit4·최종 미가산·직전584/옛33,847 합산0·현재 프로젝트 전수·새 제품 type/Go0다.
+별도 실제 증거: 원래 holder2/egress2·TLS4씩/관측 이미지32모듈씩·packet2 전송/권한 거절 exit1·S1/Go/GPU0→SAR22의 부족 GET2→기존 member4 POST4/verify/정확 replay POST0·후속 SAR8허용14거절·독립 원래4UID/mount/Memory 자격 정리·최종GET4/4/미예약이다. 자체 SSAR 성공/실제 native 준비·정산 수용으로 표시하지 않는다. 첫 replay 도구 거절/분기 입증 후 재검토와 래퍼 별칭·backend 가정 오류는 보존했다.
+다음 시험은 현재 권한의 새 원래 수명/계정 SSAR·webhook/정확 route inventory→이미지/GPU/LWS/NRI/raw/headACK/current/유실·재전송·재시작·독립 심사/기존 비영 정산/claim·다중노드→동일P2/P3/RC다. 닫힌 child/실패 packet·저장된 영수증으로 live custody를 대체하지 않는다.
+
+## 2026-11-01 이력 — R2 전체 입력 관련15파일584·별도 실제 수용
 
 [실제 결과·실패 구분·다음](../../design/operating-r2-template-acceptance.md) · [검증](../../evidence/operating-r2-template-acceptance-2026-11-01.json).
 동일4,733SHA의 겹치지 않는7파일123/2파일91/6파일370 합집합 **584수집/실행/통과**·새0·실패/오류/skip/중복/임시PG0다. 첫6파일370수집/368실행/367통과/실패1/준비오류2는 sandbox의 root ELF uid65534 매핑/원래 커널 신원 거절로 보존했다. 같은6전체파일을 실제 개발 호스트에서 조건/코드 그대로370통과·없는/tmp Kube/Docker 자격으로 격리했다. 첫367·직전409/옛33,847을 가산하지 않는다. 현재 프로젝트 전체 수집/전수·새 제품 mypy/Go0다.
