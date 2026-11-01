@@ -1,6 +1,13 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 정상 회수 확인·후속 실행영역 연결 코어
+## v0.829 후속 현재 — CPU 양성 종료 후 같은 프로젝트 후속 실행영역 복구
+
+[현재 환경·증거·다음](../../design/operating-scope-owner-successor.md) · [검증](../../evidence/operating-scope-owner-successor-2026-11-01.json).
+현재 인증/세 노드 Ready·W1 같은 UID/boot를 확인했다. 기존 승인 hostPID helper·host Python만 사용·설치/권한/host/GPU 변경0이다. 원래 scope-worker만 CAS1→0/두 kernel pidfd 종료/원래 역할 verify-full 읽기 전용 DB 연결1→0·명령0→정상 owner 후속3a782eca/Ready3·11객체/named4→CAS0→1로 복구했다. 원래 Deployment UID/전체 spec·새 Pod4b185f59 Ready/restart0·자체4허용6거절이다.
+새 namespace gpu-platform-p-13be347a-3a782eca9c7a/UIDa5e8e020·만료11-02 07:29:46Z·oldAbsent134·Draft1/정책3/6quota예약0·Credit가용1M/held0/charged0 유지다. 원래 두 설치 원장 SHA·933/3ab/SQL66/lock/원본11/동결45/보존35DB·직전94참조 보존·관련175통과/임시PG0·audit164다. gateway/engine3/GPU/정산 미수용이다.
+실제 intent는 fsync 후 backup 마운트에도 보존·유실 자동 재전송0이다. 새 scope 생성/권한 설치를 다시 하지 않고 현재 승인/TTL을 재확인해 route/catalog/engine3 CREATE·gateway 복구/종료/새 UID 활성화/유실/replay를 잇는다. 비공개 bundle 전체 조회 진단 실수·잘린 대화 출력 키/DSN10후보 일치0/백엔드 보존 미검증은 배포 자격/로그 점검에 포함한다. 비밀 값은 재출력/커밋하지 않는다. 이후 실제P1→동일P2/P3/RC·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 정상 회수 확인·후속 실행영역 연결 코어
 
 [구현·실제 상태·보존](../../design/operating-scope-handoff-core.md) · [검증](../../evidence/operating-scope-handoff-core-2026-11-01.json).
 현재 같은 R2 원래 scope는 Absent134/11Absent다. 공식 CLI로 원래 plan 재렌더·이벤트1..238/TTL 회수→Absent를 확인·과거 ObjectUnknown/실패 보존이다. 이는 GPU 반환/소비자 종료 권위가 아니다. self-null 계정 부재 추정은 관리자 조회로 정정했다. 같은 project 정상grant CAS1→2로11월가용1M/held0·tenant/project 한도/enforcement 유지, 정상정책CAS2→3/허용 범위 그대로/만료11-02 07:29:46Z다. 원래 scope TTL/Unknown·Kube/RBAC/host/GPU는 변경0이다.

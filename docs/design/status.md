@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — 후속 scope 연결 코어·실제 회수/예산/정책·관련266 검증
+# v0.829 후속 현재 — CPU 종료 양성·같은 프로젝트 후속 scope 실제 Ready
+
+[구현·실제 결과·남은 조건](operating-scope-owner-successor.md) · [검증](../evidence/operating-scope-owner-successor-2026-11-01.json).
+기존 CPU scope-worker 두 CRI/PID의 kernel pidfd 종료·원래 역할 TLS 읽기 전용 DB 연결1→0/명령0을 확인한 뒤 정상 API/공식 owner로 같은 프로젝트 후속 **3a782eca/Ready3·11Ready**를 생성했다. named 권한4 POST/current replay0·원래 worker 전체 spec/UID CAS 복구·새 Pod Ready/restart0·자체 SSR1/SSAR4허용6거절이다. 원래 scopeAbsent134·Draft1/정책3/6quota예약0·가용1M/held0/charged0 유지·gateway/engine3/GPU/정산 변경0이다.
+관련6전체파일 **175수집/실행/통과**·신규36·실패/오류/skip/중복/임시PG0·같은4,715SHA/exit0·audit164·Ruff2/mypy1이다. 초기23·옛33,847 미가산·현재 전체 수집/전수0·제품933/3ab/SQL66/lock/원본11/동결45/보존35DB·직전94참조 보존이다. 최초 URI414/읽기 전용 진단2실패와 비공개 bundle 전체 조회 실수도 기록·저장된 잘린 출력의 키/DSN10후보 전체/앞80문자 일치0·백엔드 원출력 보존 미검증·자격 커밋0이다.
+다음 **P1-O3/R2**는 새 scope 현재 승인/만료/예산·route/catalog/engine3 CREATE 계보·공식 live 복구 어댑터/CLI·완료 CAS/후속 세대/catalog 소비자 현재성·실제 gateway CPU/DB 종료·새 UID 활성화/유실/replay다. 완료 scope/권한 설치 반복0·이후 실제 source/GPU/독립 심사/기존 비영 정산/다중노드→동일P2/P3/고정RC전수·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 후속 scope 연결 코어·실제 회수/예산/정책·관련266 검증
 
 [구현·실제 결과·다음](operating-scope-handoff-core.md) · [검증](../evidence/operating-scope-handoff-core-2026-11-01.json).
 같은 tenant/project/cluster·기존 실행 정책을 유지한 후속 Ready scope의 engine TLS Secret/Role/Binding3개만 옮기는 계약을 기존 복구 코어에 연결했다. 원래 domain 재렌더/owner11/새 UID·추가 current guard 필수·기존 CAS/권한/소비자 종료/no resend AST 유지다. 실제 생성/활성화 어댑터와 반복 후속 세대 복구는 아직 미완료다.

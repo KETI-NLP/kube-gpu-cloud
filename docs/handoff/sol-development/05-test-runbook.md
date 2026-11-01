@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-01 현재 — scope handoff 관련8전체파일266 검증
+## 2026-11-01 현재 — CPU 종료·공식 후속 scope 관련6파일175 검증
+
+[계약·실제 결과·다음](../../design/operating-scope-owner-successor.md) · [검증](../../evidence/operating-scope-owner-successor-2026-11-01.json).
+`test_pilot_cpu_consumer.py`36·`test_serving_scope_operator.py`10·`test_release_pilot_scope_operator.py`15·`test_scope_worker_access.py`26·`test_pilot_database_restart.py`50·`test_pilot_gateway_scope_handoff.py`38의 **175수집/실행/통과**다. 실제 로컬 pidfd/새 `/tmp` PG/TLS·합성 CRI·실패/오류/skip/중복/잔여 PG0·같은4,715SHA/exit0·Ruff2/mypy1·audit164다. 초기23은 미가산·옛33,847은6ead 이력·이번 전체 수집/전수0이다.
+실제 별도 증거: CPU kernel 종료2/DB 연결1→0/명령0·CAS pause/restore2·정상 API2/설치 CLI9중9성공·공식 owner/접근8명령·scope POST11/named POST4/replay0/DELETE0·새 worker Ready/restart0·SSR1/SSAR4허용6거절·독립15UID/body다. oldAbsent134/Draft1/정책3/quota예약0/가용1M/held0/charged0 유지·GPU/fence/정산/gateway 전환 수용0이다.
+URI414와 독립 조회의 검사기/디렉터리 인자 오류2를 보존·변경0이다. 비공개 bundle 전체 조회 실수는 저장된 잘린 출력 키/DSN10후보 전체/앞80문자 일치0·백엔드 원출력 보존 미검증으로 기록했다. 앞으로 bundle/Secret/DSN은 전체 출력하지 않고 필요한 메타데이터만 메모리에서 추출한다.
+다음은 현재 새 scope·route/catalog/engine3 CREATE·공식 gateway 복구의 소비자 종료/새 UID 활성화·실패/유실/replay→실제P1→동일P2/P3/고정RC전수다. 완료 scope/권한 설치를 반복하지 않는다.
+
+## 2026-11-01 이력 — scope handoff 관련8전체파일266 검증
 
 [계약·시험·실제 결과](../../design/operating-scope-handoff-core.md) · [검증](../../evidence/operating-scope-handoff-core-2026-11-01.json).
 최종8파일266수집/266실행/266통과·신규38·중복/실패/오류/skip/임시PG0·4,711SHA 동일·원래 실행 exit0다. 같은 정책/프로젝트·old/new owner/UID/body·유효한 다른 정책 거절·TEST create-only3→기존CAS5/replay0→새 TLS UID·추가guard 부재/철회·소비자 잔존·전후유실/no resend를 검증했다. 초기25는 미가산·Ruff3/mypy2(import 추적 제외)·audit94·직전26참조·제품/보존 경계 유지다. 옛33,847 전수는6ead 이력·이번 전체 수집/전수0이다.

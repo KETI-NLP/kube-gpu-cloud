@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — scope handoff 코어·정상 owner 생성/실제 활성화 연결
+## v0.829 후속 현재 — 후속 scope 실제 Ready·gateway 목적지/활성화 잔여
+
+[구현·검증·다음](../../design/operating-scope-owner-successor.md) · [검증](../../evidence/operating-scope-owner-successor-2026-11-01.json).
+scope-worker CAS pause→CPU pidfd2 종료·원래 역할 TLS DB 연결1→0/명령0→정상 API/공식 owner 후속3a782eca/Ready3·11객체·named4/replay0→원래 worker 복구/새 Pod Ready/restart0·자체 제한 접근을 수용했다. oldAbsent134·같은 Draft1/정책3/6quota예약0·Credit1M/held0 유지다. 관련6파일175통과/신규36·임시PG0·audit164·제품/보존 경계 유지·현재 전수0이다. 진단 입력 실패와 비공개 bundle 조회/로그 확인 한계도 기록했다.
+**다음 필수 P1-O3/R2:** 새 scope 승인/만료/예산 재검사→route/catalog의 현재 목적지/engine3 CREATE 계보→공식 live 복구 어댑터/CLI·완료 CAS/후속 세대/catalog 소비자 현재성·실제 gateway CPU/DB 종료·새 UID 활성화/유실/no resend/replay다. 새 scope/권한 생성은 완료 항목이며 반복하지 않는다. 이후 실제 source/GPU/독립 심사/기존 비영 정산/다중노드→동일P2/P3/RC전수다. GPU 반환·fence·정산과 CPU 종료를 혼동하지 않고 첫 배포판 종료 조건을 축소하지 않는다.
+
+## v0.829 후속 이력 — scope handoff 코어·정상 owner 생성/실제 활성화 연결
 
 [구현·실제 결과·다음](../../design/operating-scope-handoff-core.md) · [검증](../../evidence/operating-scope-handoff-core-2026-11-01.json).
 후속 scope는 같은 tenant/project/cluster·기존 정책·원래 Absent11/새 Ready11/새 UID를 검증·engine 설정3개만 옮기며 기존 복구 코어에 연결했다. 추가 current guard 없이는 CAS 전 거절·원래 CAS/권한/종료/no resend 유지·관련8파일266통과/신규38·4,711SHA/임시PG0·audit94·제품/보존 경계 유지다.

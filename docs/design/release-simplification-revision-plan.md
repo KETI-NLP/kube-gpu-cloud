@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 후속 scope 연결 코어·정상 운영 API 적용
+## v0.829 후속 현재 — CPU 종료 양성·정상 후속 scope 실제 Ready
+
+[변경·실제 결과·미완료](operating-scope-owner-successor.md) · [검증](../evidence/operating-scope-owner-successor-2026-11-01.json).
+API 부재 대신 실제 CPU pidfd2 종료와 원래 역할 TLS DB 소비 연결1→0/명령0을 확인해 앞선 종료유예 경쟁을 막았다. 같은 프로젝트 정상 API/공식 owner 후속3a782eca/Ready3·11객체·named4/current replay0·원래 worker UID/전체 spec 복구/새 Pod Ready/restart0·자체4허용6거절이다. oldAbsent134·Draft1/정책3/예약0/가용1M/held0 유지·GPU/회계/gateway 변경0이다. 관련6파일175통과/새36·audit164·제품/보존 경계/직전94참조 유지·현재 전수0이다.
+다음은 현재 새 scope의 route/catalog/engine3 CREATE·공식 live 복구/완료 CAS/후속 세대·gateway 실제 소비자 종료/새 UID 활성화/유실/replay다. 완료 scope/권한 설치를 되풀이하지 않으며 CPU 제어면에 Credit 양성이나 GPU 물리 반환 gate를 추가하지 않는다. 진단 입력2실패/URI414·비공개 bundle 조회 실수와 잘린 출력 키/DSN10후보 일치0/백엔드 미검증도 보존한다. 실제P1→동일P2/P3/RC의 종료 조건은 그대로다.
+
+## v0.829 후속 이력 — 후속 scope 연결 코어·정상 운영 API 적용
 
 [구현·검증·다음](operating-scope-handoff-core.md) · [검증](../evidence/operating-scope-handoff-core-2026-11-01.json).
 원래 scopeAbsent134/11Absent와238이벤트를 실제 API로 확인하고 같은 tenant/project/cluster·기존 정책의 후속 Ready scope engine 설정3개만 옮기는 코어를 기존 복구에 통합했다. 추가 current guard 필수·기존 CAS/권한/종료/no resend 유지·관련8파일266통과/신규38·4,711SHA/임시PG0·audit94·제품/보존 경계 유지다. 초기25는 미가산·전체 전수0이다.

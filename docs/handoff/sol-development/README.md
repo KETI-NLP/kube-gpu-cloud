@@ -1,6 +1,13 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 후속 scope 연결·현재 회수/정상 예산/정책 확인
+## v0.829 후속 현재 — CPU 종료·같은 프로젝트 후속 scope 실제 수용
+
+[구현·실제 결과·다음](../../design/operating-scope-owner-successor.md) · [검증](../../evidence/operating-scope-owner-successor-2026-11-01.json).
+두 CPU PID의 실제 pidfd 종료와 원래 역할 TLS DB 소비 연결1→0/명령0을 확인했다. 정상 API/공식 owner로 같은 프로젝트 후속3a782eca/Ready3·11객체를 생성·named 권한4/current replay0·원래 worker UID/전체 spec 복구·새 Pod Ready/restart0·자체 SSR1/SSAR4허용6거절이다. oldAbsent134·Draft1/정책3/quota예약0/가용1M/held0 유지·GPU/정산/gateway 변경0이다.
+관련6파일175수집/실행/통과·새36·같은4,715SHA/임시PG0·audit164·초기23/옛33,847 미가산·현재 전수0·제품/보존 경계/직전94참조 유지다. 진단 입력2/URI414 실패와 비공개 bundle 조회 실수·잘린 대화 출력 키/DSN10후보 일치0/백엔드 미검증도 기록했다.
+다음 P1-O3/R2는 현재 새 scope의 route/catalog/engine3 CREATE·공식 live 복구/완료 CAS/후속 세대·gateway 소비자 종료/새 UID 활성화/유실/replay→실제 source/GPU/기존 비영 정산/다중노드→동일P2/P3/RC다. 완료 scope/권한 설치를 반복하지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 후속 scope 연결·현재 회수/정상 예산/정책 확인
 
 [구현·검증 수준·다음](../../design/operating-scope-handoff-core.md) · [검증](../../evidence/operating-scope-handoff-core-2026-11-01.json).
 같은 tenant/project/cluster·원래 정책·old Absent11/new Ready11의 engine TLS/읽기 Role/Binding3개만 새 목적지로 연결하는 코어를 기존 복구에 통합했다. 추가 current guard 필수·원래 CAS/소비자 종료/no resend 유지·관련8파일266수집/실행/통과·신규38·4,711SHA/임시PG0·audit94·전체 수집/전수0·933/3ab/보존 경계 유지다.
