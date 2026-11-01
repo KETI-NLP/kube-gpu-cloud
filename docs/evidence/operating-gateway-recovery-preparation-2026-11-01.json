@@ -1,0 +1,73 @@
+{
+  "date": "2026-11-01",
+  "date_basis": "UTC",
+  "base_commit": "fc8bf1d5d229eeaab33f04a3d6c992f4e9752cb5",
+  "schema_version": 66,
+  "scope": "read-only live gateway recovery preparation CLI, original two-journal custody and local failure/restart/race tests; not mutation or recovery acceptance",
+  "implementation": {
+    "prepare_and_offline_verify_plan_CLI": true,
+    "original_two_journals_read_only_SHA_header_schema_chain_shared_lock": true,
+    "original_created_UID_body_and_current_peer_owner_graph": true,
+    "same_node_UID_current_boot_and_two_matching_snapshots": true,
+    "private_output_original_directory_FD_exclusive_fsync_exact_replay": true,
+    "old_inputs_TLS_roles_and_accounting_unchanged": true,
+    "live_pause_CAS_or_activation_adapter_complete": false,
+    "successor_generation_and_execution_scope_handoff_complete": false,
+    "positive_runtime_DB_quiescence_implemented": false
+  },
+  "tests": {
+    "whole_files": 6,
+    "collected": 257,
+    "actual_executed": 257,
+    "passed": 257,
+    "new_preparation_tests": 44,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duplicate_IDs": 0,
+    "original_run_exit": 0,
+    "source_files_same_before_after": 4707,
+    "remaining_tmp_PostgreSQL_pidfiles": 0,
+    "initial_exit4_collected0_and_193pass2fail_not_credited": true,
+    "intermediate255pass_not_added": true,
+    "Ruff_check_and_format_files": 2,
+    "mypy_files_import_following_skipped": 1,
+    "full_collection_or_execution_this_increment": 0,
+    "previous_full33847_is_historical6ead_not_current_source_execution": true,
+    "positive_Kubernetes_graph_is_TEST_not_actual_authority": true
+  },
+  "actual_preflight": {
+    "at": "2026-11-01T07:10:45.475410+00:00",
+    "authenticated_subject": "user-25cp2",
+    "original_execution_namespace": "gpu-platform-p-13be347a-c8829f0a56fe",
+    "namespace_GET_exit": 0,
+    "namespace_absent": true,
+    "last_recorded_scope_expiry": "2026-11-01T06:52:24.897611Z",
+    "current_scope_DB_state_or_deletion_cause_verified": false,
+    "official_preparation_refusal": "GatewayRecoveryPreservedNamespaceChanged",
+    "original_two_journals_unchanged": true,
+    "resource_writes": 0,
+    "Secret_GETs": 0,
+    "exec": 0,
+    "DB_connections": 0,
+    "new_plan_published": false,
+    "actual_TLS_quiescence_GPU_fence_or_settlement_acceptance": false
+  },
+  "preservation": {
+    "product933_3ab_SQL66_lock_original11_frozen45_preserved": true,
+    "preserved35DB_started_or_migrated": false,
+    "actual_cluster_DB_RBAC_Secret_host_GPU_Unknown_Credit_changes": 0,
+    "new_accountant_credentials_or_Unknown_release": false,
+    "previous_core19_reference_proof_unchanged": true
+  },
+  "private_evidence_directory": ".local/regression-evidence/operating-gateway-recovery-preparation-20261101",
+  "private_audit_references": 26,
+  "private_audit_sha256": "9a65b4f403c7e33d03b716b6e04580b2812033baa7e10e6fe6612f50787f22c3",
+  "next": [
+    "P1-O3/R2 original scope current DB owner approval expiry budget; legitimate same-project execution-scope handoff and gateway binding; no arbitrary TTL namespace SQL or project bypass",
+    "original CREATE completed CAS successor generations and catalog current lineage; positive retired runtime DB consumers; durable private custody and create-only activation/replay",
+    "actual source GPU independent review nonzero central settlement multinode; same-install P2; P3 failure recovery runbooks fixed-source full regression RC"
+  ],
+  "physical_backing_verified": false,
+  "first_release_complete": false
+}

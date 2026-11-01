@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — gateway 새 설정 세대의 로컬 복구 코어
+## v0.829 후속 현재 — 두 원장 복구 준비 CLI·실행영역 부재 거절
+
+[구현·검증 수준·다음](../../design/operating-gateway-recovery-preparation.md) · [검증](../../evidence/operating-gateway-recovery-preparation-2026-11-01.json).
+원래 두 CREATE 원장의 읽기 전용 custody·현재 peer/PVC/Pod 소유 관계를 기존 복구 코어에 연결한 GET 전용 prepare/오프라인 verify-plan과 비공개 출력 FD/부분 기록/replay를 구현했다. 관련6파일257수집/실행/통과·신규44·동일4,707SHA/임시PG0·audit26·실제 변경0·제품/보존 경계 유지다. 옛33,847 전수는6ead 이력·이번 전체 수집/전수0이다.
+실제 인증 정상·원래 실행 namespace 부재로 최종 CLI가 준비를 거절·원래 두 원장 SHA 불변이다. 마지막 scope 만료는 지났지만 DB 상태/삭제 원인은 미조회다. 다음 P1-O3/R2는 정상 owner 수명주기/예산 확인·같은 프로젝트의 합법적 실행영역 전환과 gateway 연결·CREATE/CAS/후속 세대/catalog current·실제 소비자 종료·새 설정 활성화/replay다. 임의 TTL/namespace/SQL/새project 우회0·이후 실제 source/GPU/기존 비영 정산/다중노드→동일P2/P3/RC·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — gateway 새 설정 세대의 로컬 복구 코어
 
 [구현·시험·실제 연결 잔여](../../design/operating-gateway-recovery-core.md) · [검증](../../evidence/operating-gateway-recovery-core-2026-11-01.json).
 계획/다섯 단계 내구 UID/RV CAS·유실 재전송 금지·권한/경쟁/디렉터리 검사·새 Pod binding/역할 설정을 구현·원래 신원 검사/설치 AST와 TLS/역할/회계를 유지했다. 관련8파일249수집/실행/통과·새44·실패/오류/skip/중복/임시PG0·같은4,703SHA/exit0·audit19다. 초기76/3미가산·Ruff3/mypy2 통과·제품933/3ab/보존 경계·직전 실제113참조 유지·실제 변경0·수정 소스 전수0이다.

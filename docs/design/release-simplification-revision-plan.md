@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 원래 신원 검사 재사용·새 설정 세대의 복구 코어
+## v0.829 후속 현재 — 준비 조회 CLI와 실제 실행영역 수명주기 구분
+
+[구현·실제 거절·다음](operating-gateway-recovery-preparation.md) · [검증](../evidence/operating-gateway-recovery-preparation-2026-11-01.json).
+기존 신원/원장/복구 코어를 재사용해 GET 전용 prepare/오프라인 verify-plan을 구현·두 원래 read-only journal/current owner/PVC·비공개 출력 FD/중단/replay를 검증했다. 관련6파일257수집/실행/통과·신규44·동일4,707SHA/임시PG0·audit26·제품/보존 경계 유지·실제 변경0이다. 전체33,847은 옛6ead 이력이며 이번 전수0이다.
+실제 인증 정상·원래 실행 namespace 부재로 명시적 준비 거절·원래 두 원장 SHA 불변이다. 마지막 scope 만료 시각은 지났지만 DB 상태/삭제 원인은 미조회다. 이를 상위 kubeconfig 요구나 GPU 반환으로 바꾸지 않는다. 다음 P1-O3/R2는 정상 owner 수명주기/예산·같은 프로젝트의 합법적 실행영역 전환/gateway 연결과 실제 CREATE/CAS/후속 세대/catalog current·소비자 종료/새 설정 활성화다. TTL/namespace/SQL/새project 우회0·이후 실제P1→동일P2/P3/RC·첫 배포판 종료 조건 축소0이다.
+
+## v0.829 후속 이력 — 원래 신원 검사 재사용·새 설정 세대의 복구 코어
 
 [구현·수용 수준·다음](operating-gateway-recovery-core.md) · [검증](../evidence/operating-gateway-recovery-core-2026-11-01.json).
 기존 current-binding 검사 본문을 그대로 공유하고, 최초 설치 이력을 덮어쓰지 않는 새 설정 이름·다섯 단계 CAS/내구 intent·응답 유실 재전송 금지·현재 권한/디렉터리/경쟁 검사를 구현했다. 원래 TLS/역할·정상 최초 설치 경로/회계는 유지한다. 관련249통과/새44·actual0·933/3ab/보존 경계 유지·수정 소스 전수0이다.

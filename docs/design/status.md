@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — gateway 로컬 복구 코어·관련249 검증
+# v0.829 후속 현재 — 복구 준비 CLI·실행영역 부재 거절·관련257 검증
+
+[구현·실제 거절·남은 연결](operating-gateway-recovery-preparation.md) · [검증](../evidence/operating-gateway-recovery-preparation-2026-11-01.json).
+원래 gateway/제품 두 CREATE 원장을 읽기 전용 SHA/header/schema/chain/shared lock으로 고정하고 현재 node/peer owner/PVC·retired Pod를 대조하는 GET 전용 `prepare`와 오프라인 `verify-plan` CLI를 구현했다. 원래 코어/신원 도구 재사용·private 계획의 FD/inode/exclusive/fsync/부분 기록/replay를 검증·실제 pause/CAS/활성화·소비자 종료 양성·후속 세대 연결은 아직 미완료다.
+관련6전체파일 **257수집/실행/통과**·신규44·실패/오류/skip/중복/임시PG0·같은4,707SHA/exit0·audit26다. 초기0/exit4·193통과/2실패·중간255는 보존/미가산·Ruff2/mypy1(import 추적 제외) 통과·수정 소스 전체 수집/전수0·옛33,847은6ead 이력이다. 933/3ab/SQL66/lock/원본11/동결45/보존35DB·직전 코어19참조 유지·실제 변경0이다.
+실제07:10:45 UTC 인증 주체 정상·원래 실행 namespace GET0/부재를 확인해 최종 CLI가 명시적으로 준비를 거절했다. 마지막 scope 만료06:52:24 UTC와 부합하지만 DB 현재 상태/삭제 원인은 미조회·원래 두 원장 SHA 불변·Secret GET/exec/DB 접속/계획 발행0이다. 더 높은 kubeconfig나 GPU 반환 증거가 아니다.
+다음 **P1-O3/R2**는 원래 scope의 현재 DB/owner 수명주기·승인/만료/예산을 정상 확인하고 같은 프로젝트의 합법적 실행영역 전환/gateway 연결을 구현한다. 임의 TTL/namespace 복제/SQL/새project 우회0이다. 이어 실제 변경 어댑터/CREATE·CAS·후속 세대/catalog current·runtime/DB 소비자 종료·새 설정 활성화/유실/replay→실제 source/GPU/독립 심사/기존 비영 정산/다중노드→동일P2/P3/고정RC전수다. 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — gateway 로컬 복구 코어·관련249 검증
 
 [구현·검증 수준·남은 실제 연결](operating-gateway-recovery-core.md) · [검증](../evidence/operating-gateway-recovery-core-2026-11-01.json).
 새 설정 세대 계획·pause2/policy/resume2의 내구 UID/RV CAS·응답 유실 시 재전송 금지·현재 권한/디렉터리/경쟁 검사·새 Pod binding/역할 설정 생성을 구현했다. 원래 설정/TLS/역할/회계를 보존·기존 신원 검사 본문/나머지 설치 AST 동일·restart0/owner/template/image 검사는 유지한다. 현재는 로컬 코어이며 실제 어댑터/CLI·새 Secret 생성/활성화·후속 세대 parent 연결은 미구현이다.

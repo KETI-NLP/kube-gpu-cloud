@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-01 현재 — 복구 코어 관련8전체파일249 검증
+## 2026-11-01 현재 — 복구 준비 관련6전체파일257 검증
+
+[명령·시험·실제 거절·다음](../../design/operating-gateway-recovery-preparation.md) · [검증](../../evidence/operating-gateway-recovery-preparation-2026-11-01.json).
+최종6파일257수집/257실행/257통과·준비 신규44·중복/실패/오류/skip/임시PG0·4,707SHA 전후 동일·원래 실행 exit0다. 원장/namespace/PVC/current 거절·공유 잠금/조회 경쟁·출력 FD/한도/부분 기록/정확 replay·쓰기/exec 거절을 검증했다. 초기0/exit4·193통과/2실패·보강 전255는 보존/최종에 미가산이다. Ruff2/mypy1(import 추적 제외)·audit26·직전19참조·933/3ab/SQL66/lock/원본11/동결45/보존35DB 유지다.
+실제 현재 인증/원래 namespace 부재·공개 CLI/조회 함수 거절·원장 불변을 확인했다. Secret GET/exec/DB 접속/자원 쓰기/계획 발행0·TLS handshake/소비자 종료/GPU 수용이 아니다. 전체33,847은6ead 이력이며 이번 전체 수집/전수0이다. 다음은 정상 scope 전환/gateway 연결·실제 변경 어댑터/소비자 종료/새 설정 활성화·유실/replay→실제 P1→동일P2/P3/RC전수다.
+
+## 2026-11-01 이력 — 복구 코어 관련8전체파일249 검증
 
 [범위·집계·보존·다음](../../design/operating-gateway-recovery-core.md) · [검증](../../evidence/operating-gateway-recovery-core-2026-11-01.json).
 같은4,703SHA에서7파일217+최초 설치 준비1파일32의 JUnit ID 합집합249수집/실제 실행/통과·중복/실패/오류/skip/잔여TMP PG0·원래2실행 exit0이다. 새44는계획 제한·다섯 CAS/정확 replay·응답 전/후 유실·권한 철회/소비자 잔존·RV/디렉터리 경쟁·동시 잠금·이력 변조·새 UID/역할 로딩·retired/restart/image/template/owner 거절이다. 초기76/별도3는 보존/미가산이다.

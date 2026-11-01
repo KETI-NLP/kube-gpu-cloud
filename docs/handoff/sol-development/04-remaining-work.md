@@ -1,6 +1,13 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 로컬 복구 코어 수용·실제 어댑터/CLI 연결
+## v0.829 후속 현재 — 준비 조회 CLI 수용·정상 실행영역 전환/활성화 잔여
+
+[구현·실제 거절·다음](../../design/operating-gateway-recovery-preparation.md) · [검증](../../evidence/operating-gateway-recovery-preparation-2026-11-01.json).
+두 원래 CREATE 원장의 read-only SHA/header/schema/chain/shared lock·current peer/PVC/Pod 소유 관계·두 조회 대조를 기존 코어에 연결한 GET 전용 prepare/오프라인 verify-plan을 구현했다. 비공개 출력 FD/부분 기록/replay·관련6파일257수집/실행/통과·신규44·같은4,707SHA/임시PG0·audit26·실제 변경0·보존 경계 유지다.
+실제 현재 인증은 정상이며 원래 실행 namespace가 없어서 최종 CLI가 명시적으로 거절했다. 마지막 scope 만료는 이미 지났지만 DB 현재 상태/삭제 원인은 미조회다. 더 높은 권한·GPU 반환으로 해석하지 않는다.
+**다음 필수 P1-O3/R2:** 원래 scope 현재 DB/owner 수명주기·승인/만료/예산을 정상 확인하고 같은 프로젝트의 합법적 실행영역 전환/gateway 연결을 구현·시험한다. 원래 CREATE/완료 CAS/후속 세대/catalog current·실제 runtime/DB 종료 양성·보존본·create-only 새 설정 활성화/유실/replay가 이어져야 한다. 임의 TTL/namespace 복제/SQL/새project/Unknown 우회0이다. 이후 실제 source/GPU/독립 심사/기존 비영 정산/다중노드→동일P2/P3/RC전수·첫 배포판 미완료다. 준비 양성을 실제 변경 어댑터 완료로 보고하지 않는다.
+
+## v0.829 후속 이력 — 로컬 복구 코어 수용·실제 어댑터/CLI 연결
 
 [구현·미완료 경계·다음](../../design/operating-gateway-recovery-core.md) · [검증](../../evidence/operating-gateway-recovery-core-2026-11-01.json).
 새 설정 세대 계획·다섯 CAS/내구 intent/replay0·유실 재전송 금지·현재 권한/경쟁·fresh UID binding/역할 설정 코어를 구현했다. 원래 신원 검사·restart0/owner/template/image·TLS/역할/회계는 유지한다. 관련8파일249통과/새44·audit19·source4,703 동일/임시PG0·실제 변경0·933/3ab/보존 경계 유지·수정 소스 전수0이다.

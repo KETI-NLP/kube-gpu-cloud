@@ -1,6 +1,13 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 원래 설정 보존·새 세대 로컬 복구 코어
+## v0.829 후속 현재 — 준비 조회 CLI·원래 실행영역 부재
+
+[구현·보존·실제 거절](../../design/operating-gateway-recovery-preparation.md) · [검증](../../evidence/operating-gateway-recovery-preparation-2026-11-01.json).
+실제07:10:45 UTC `user-25cp2` 인증 정상·원래 `gpu-platform-p-13be347a-c8829f0a56fe` GET0/부재를 확인했다. 마지막 scope 만료06:52:24 UTC는 경과했지만 현재 DB 상태/삭제 원인은 미조회다. 준비 CLI는 명시적 부재로 거절·원래 두 설치 원장 SHA 유지·Secret GET/exec/DB/자원 변경/계획 발행0이다. 부재를 GPU 반환이나 더 높은 kubeconfig 필요로 해석하지 않는다.
+GET 전용 준비/오프라인 검증·원래 read-only journal/shared lock·current owner/PVC·비공개 출력 FD/부분 기록/replay를 구현·관련257통과/신규44·audit26·동일4,707SHA/임시PG0·제품933/3ab/SQL66/lock/원본11/동결45/보존35DB 유지다. 실제 pause/CAS/활성화·runtime/DB 종료 양성은 미구현이다.
+다음은 정상 scope DB/owner 수명주기·승인/예산과 같은 프로젝트의 합법적 실행영역 전환/gateway 연결·원래 CREATE/완료 CAS/후속 세대/catalog current·소비자 종료/새 설정 활성화다. TTL 임의 연장/namespace 수동 복제/SQL/Unknown 우회·완료 RBAC 반복0이다. `/tmp` 계획만 실제 효과의 보존본/종료 증거로 사용하지 않는다.
+
+## v0.829 후속 이력 — 원래 설정 보존·새 세대 로컬 복구 코어
 
 [코어·안전 경계·실제 적용 잔여](../../design/operating-gateway-recovery-core.md) · [검증](../../evidence/operating-gateway-recovery-core-2026-11-01.json).
 원래 projection/receipt/TLS/역할은 보존하고 새 설정 이름·다섯 단계 내구 UID/RV CAS·유실 재전송 금지·권한/이력/경쟁/디렉터리 검사·fresh Pod 설정 코어를 구현했다. 기존 owner0700 /tmp staging+원래 디렉터리 FD를 사용하며 실제 어댑터는 별도 보존본/원래 이력 계보를 연결해야 한다. 임의 /tmp 삭제·동명 디렉터리 재채택0이다.
