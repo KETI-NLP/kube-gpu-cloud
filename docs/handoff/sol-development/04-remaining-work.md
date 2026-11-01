@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — RBAC 교체 수용·같은 gateway의 명시적 복구 구현
+## v0.829 후속 현재 — 로컬 복구 코어 수용·실제 어댑터/CLI 연결
+
+[구현·미완료 경계·다음](../../design/operating-gateway-recovery-core.md) · [검증](../../evidence/operating-gateway-recovery-core-2026-11-01.json).
+새 설정 세대 계획·다섯 CAS/내구 intent/replay0·유실 재전송 금지·현재 권한/경쟁·fresh UID binding/역할 설정 코어를 구현했다. 원래 신원 검사·restart0/owner/template/image·TLS/역할/회계는 유지한다. 관련8파일249통과/새44·audit19·source4,703 동일/임시PG0·실제 변경0·933/3ab/보존 경계 유지·수정 소스 전수0이다.
+**다음 필수 P1-O3/R2:** 실제 어댑터/공식 CLI·원래 CREATE/완료 CAS/후속 세대 parent·현재 node/peer/TLS/권한·실제 runtime/DB 소비자 종료 확인을 연결하고, create-only 새 설정 생성/활성화·부분 적용/유실/재개/복구 replay를 시험한다. 새 소비자 spec/catalog current·scope 만료/승인/예산은 정상 절차로 재검사·임의 TTL/SQL/새project 우회0이다. 이후 같은 gateway 실제 복구/단일 소비자→실제 NRI/raw/current/GPU/LWS/독립 심사·기존 비영 정산/다중노드→동일P2/P3/고정RC전수다. 코어 TEST를 실제 종료/반환 권위로 삼지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — RBAC 교체 수용·같은 gateway의 명시적 복구 구현
 
 [수용·남은 결함·다음](../../design/operating-r2-scoped-access-acceptance.md) · [검증](../../evidence/operating-r2-scoped-access-acceptance-2026-11-01.json).
 승인된 scoped10 설치/current replay0/verify·이번 미사용 generic10 원래UID/RV 철회/replay0·새10 UID/옛10 부재·명시 SAR8허용8거절을 완료했다. R2 DB/중앙6Pod Ready 관찰·관련5파일125통과·audit113·제품/공식도구/TEST 변경0·전체33,847 재실행0이다. 이 승인·권한 교체 티켓을 다음 작업으로 반복하지 않는다.

@@ -1,0 +1,58 @@
+{
+  "date": "2026-11-01",
+  "date_basis": "UTC",
+  "base_commit": "863871bd003c10d5f5d6cf977c275410800bc50e",
+  "schema_version": 66,
+  "scope": "local same-gateway recovery planning, durable CAS core and fresh UID configuration; not live adapter or recovery acceptance",
+  "implementation": {
+    "same_gateway_new_projection_generation": true,
+    "five_step_UID_RV_CAS_with_existing_lock_intent_private_fsync": true,
+    "current_authorization_rechecked_before_effect": true,
+    "positive_retired_runtime_and_DB_consumer_quiescence_adapter_required": true,
+    "lost_response_never_automatically_resends": true,
+    "old_projections_role_material_TLS_and_accounting_preserved": true,
+    "shared_first_install_binding_body_AST_identical": true,
+    "first_install_other_AST_unchanged": true,
+    "live_adapter_CLI_or_new_Secret_activation_implemented": false,
+    "successor_generation_parent_custody_integration_complete": false
+  },
+  "tests": {
+    "whole_files": 8,
+    "collected": 249,
+    "actual_executed": 249,
+    "passed": 249,
+    "new_tests": 44,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duplicate_IDs": 0,
+    "group_counts": [217, 32],
+    "original_runs_exit0": 2,
+    "source_files_same_before_after": 4703,
+    "remaining_tmp_PostgreSQL_pidfiles": 0,
+    "local_TEST_not_actual_Kubernetes_runtime_quiescence_or_GPU_authority": true,
+    "initial76_and_targeted3_not_added": true,
+    "Ruff_check_and_format_files": 3,
+    "mypy_files_import_following_skipped": 2,
+    "full_collection_or_execution_this_increment": 0,
+    "previous_full33847_is_historical6ead_not_current_source_execution": true
+  },
+  "preservation": {
+    "product933_3ab_SQL66_lock_original11_frozen45_preserved": true,
+    "preserved35DB_started_or_migrated": false,
+    "actual_cluster_DB_RBAC_Secret_host_GPU_Unknown_Credit_changes": 0,
+    "new_accountant_credential_rotation_or_Unknown_release": false,
+    "previous_actual113_reference_proof_unchanged": true
+  },
+  "private_evidence_directory": ".local/regression-evidence/operating-gateway-recovery-core-20261101",
+  "private_audit_references": 19,
+  "private_audit_sha256": "c031625647469c9940c81af45a5201f589324ab7806397c5b655272b509c2e79",
+  "next": [
+    "P1-O3/R2 actual recovery adapter and official CLI with original CREATE/CAS custody, successor generations, current peers TLS permissions and retained private history",
+    "positive retired runtime and DB-consumer checks; original create-only new-Secret activation/replay; current catalog consumer spec connected to legal CAS lineage",
+    "fresh scope expiry approval budget and impact review before actual same-gateway recovery; no arbitrary TTL SQL project bypass",
+    "actual source GPU independent review nonzero central settlement multinode; same-install P2; P3 failure recovery runbooks fixed-source full regression RC"
+  ],
+  "physical_backing_verified": false,
+  "first_release_complete": false
+}

@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 승인된 RBAC 교체 완료·최초 기동과 복구 분리가 다음
+## v0.829 후속 현재 — 원래 신원 검사 재사용·새 설정 세대의 복구 코어
+
+[구현·수용 수준·다음](operating-gateway-recovery-core.md) · [검증](../evidence/operating-gateway-recovery-core-2026-11-01.json).
+기존 current-binding 검사 본문을 그대로 공유하고, 최초 설치 이력을 덮어쓰지 않는 새 설정 이름·다섯 단계 CAS/내구 intent·응답 유실 재전송 금지·현재 권한/디렉터리/경쟁 검사를 구현했다. 원래 TLS/역할·정상 최초 설치 경로/회계는 유지한다. 관련249통과/새44·actual0·933/3ab/보존 경계 유지·수정 소스 전수0이다.
+로컬 코어만 수용했다. 다음은 원래 CREATE/CAS 및 후속 세대 계보·현재 peer/TLS/권한·실제 runtime/DB 소비자 종료를 검증하는 어댑터/CLI·create-only 새 설정 활성화/복구 replay다. 새 소비자 spec/catalog current·scope 만료/예산을 정상 경로로 연결하며 기존 검사 완화/임의 연장/Unknown 해제0이다. 실제 P1→동일P2/P3/RC의 종료 조건은 그대로다.
+
+## v0.829 후속 이력 — 승인된 RBAC 교체 완료·최초 기동과 복구 분리가 다음
 
 [수용·실패 구분·다음](operating-r2-scoped-access-acceptance.md) · [검증](../evidence/operating-r2-scoped-access-acceptance-2026-11-01.json).
 같은 R2의 원래 StatefulSet/PVC에서 DB·중앙6Pod Ready를 관찰하고 공식 scoped10 POST/기존 미사용10 UID/RV DELETE·양쪽 replay0을 완료했다. 어제의 incidental Pod/boot 전체 일치를 RBAC 권위로 만들지 않고 현재 scope/승인/만료/SA/Deployment UID/spec을 그대로 재검사했다. 명시 SAR8허용8거절·Rancher --as 관리자 신원 첫9개는 미가산·관련125통과/전수 재실행0·제품 변경0이다.

@@ -1,0 +1,366 @@
+"""Local same-gateway recovery plan and durable CAS core, not a live CLI.
+
+The live adapter MUST verify original CREATE/CAS custody, current identity and
+permissions, peer ownership/TLS, and positive retired runtime/DB-consumer
+quiescence. A saved plan, API404 or TEST adapter is not that authority. This
+module never rotates credentials, deletes projections or performs accounting.
+"""
+
+from __future__ import annotations
+
+import base64
+import copy
+import os
+from contextlib import contextmanager
+from uuid import UUID
+
+from gpu_platform_evidence import canonical, digest
+
+from scripts import release_pilot_serving_gateway as gateway
+from scripts.exact_artifact_files import read_private
+from scripts.install_release_pilot_bundle import accepted, object_key, unique_json
+from scripts.release_pilot_kubernetes_bundle import _write_new
+from scripts.run_release_pilot_credential_operator import (
+    _directory,
+    _fsync_directory,
+    _intent,
+    _lock,
+)
+
+CONTRACT = "gpu-platform-pilot-gateway-recovery-core/v1"
+MARKER = "gpu-platform.dev/gateway-recovery"
+ROLES = ("api", "user-serving-worker")
+ORDER = ("pause-api", "pause-worker", "policy", "resume-api", "resume-worker")
+MAX_PRIVATE = 16 * 1048576
+
+
+def check(condition, code):
+    if not condition:
+        raise ValueError("GatewayRecovery" + code)
+
+
+def build(parent, current_plan, originals, retired_uids, generation):
+    """Declared, offline transition only; actual authorization belongs to adapter.
+
+    originals are live objects independently matched to the original CREATE
+    journal by the future adapter, not operator-supplied ownership assertions.
+    New settings retain role inputs, TLS, gateway identity and old projections.
+    """
+    original = parent["plan"]
+    gateway.validate(original)
+    gateway.validate(current_plan)
+    check(str(UUID(generation)) == generation, "GenerationInvalid")
+    check(
+        str(UUID(current_plan["node"]["boot_id"])) == current_plan["node"]["boot_id"], "BootInvalid"
+    )
+    allowed = copy.deepcopy(original)
+    allowed["node"]["boot_id"] = current_plan["node"]["boot_id"]
+    for peer in ("database", "identity"):
+        allowed[peer]["address"] = current_plan[peer]["address"]
+        allowed["peer_pods"][peer] = current_plan["peer_pods"][peer]
+    check(allowed == current_plan, "PeerRefreshDrift")
+    check(
+        len(retired_uids) == 2
+        and len(set(retired_uids)) == 2
+        and all(str(UUID(uid)) == uid for uid in retired_uids),
+        "RetiredIdentityInvalid",
+    )
+    check(
+        len(originals) == len(parent["initial"])
+        and len({tuple(object_key(o)) for o in originals}) == len(originals),
+        "AnchorCoverageInvalid",
+    )
+    anchors = {tuple(object_key(o)): o for o in originals}
+    for desired in parent["initial"]:
+        live = anchors[tuple(object_key(desired))]
+        check(
+            live["metadata"].get("uid")
+            and live["metadata"].get("resourceVersion")
+            and not live["metadata"].get("deletionTimestamp")
+            and accepted(live, desired),
+            "AnchorChanged",
+        )
+    check(
+        parent["initial"]
+        == gateway.initial(
+            original,
+            {
+                r: {k: base64.b64decode(v, validate=True) for k, v in files.items()}
+                for r, files in parent["role_inputs"].items()
+            },
+            {k: base64.b64decode(v, validate=True) for k, v in parent["api_tls"].items()},
+            {k: base64.b64decode(v, validate=True) for k, v in parent["engine_tls"].items()},
+            parent["startup_source"],
+        ),
+        "ParentInvalid",
+    )
+    ns = original["namespace"]
+    names = {
+        key: gateway.names(original)[key + "-config"] + "-" + UUID(generation).hex[:12]
+        for key in ("api", "worker")
+    }
+    changes = {}
+    for role in ROLES:
+        key = "api" if role == "api" else "worker"
+        obj_key = ("Deployment", ns, "gpu-platform-" + role)
+        source = anchors[obj_key]
+        check(source["spec"].get("replicas") == 1, "ReplicaChanged")
+        staged = copy.deepcopy(source["spec"])
+        staged["replicas"] = 0
+        spec = staged["template"]["spec"]
+        sources = [
+            s["secret"]
+            for v in spec["volumes"]
+            for s in v.get("projected", {}).get("sources", [])
+            if s.get("secret", {}).get("name") == gateway.names(original)[key + "-config"]
+        ]
+        check(len(sources) == 1 and sources[0].get("optional") is True, "ProjectionChanged")
+        sources[0]["name"] = names[key]
+        staged["template"]["metadata"].setdefault("annotations", {})[MARKER] = generation
+        resumed = copy.deepcopy(staged)
+        resumed["replicas"] = 1
+        for step, before, after in (
+            ("pause-" + key, source["spec"], staged),
+            ("resume-" + key, staged, resumed),
+        ):
+            changes[step] = dict(
+                key=list(obj_key),
+                uid=source["metadata"]["uid"],
+                original=copy.deepcopy(before),
+                desired=copy.deepcopy(after),
+            )
+    policy_key = ("NetworkPolicy", ns, gateway.names(original)["policy"])
+    policy = anchors[policy_key]
+    check(policy["spec"] == gateway.bootstrap_policy(original)["spec"], "PolicyChanged")
+    changes["policy"] = dict(
+        key=list(policy_key),
+        uid=policy["metadata"]["uid"],
+        original=copy.deepcopy(policy["spec"]),
+        desired=gateway.bootstrap_policy(current_plan)["spec"],
+    )
+    value = dict(
+        contract=CONTRACT,
+        parent=copy.deepcopy(parent),
+        current_plan=copy.deepcopy(current_plan),
+        originals=copy.deepcopy(originals),
+        retired_uids=list(retired_uids),
+        generation=generation,
+        config_names=names,
+        changes=changes,
+    )
+    value["plan_sha256"] = digest(value)
+    return value
+
+
+def validate(value):
+    check(
+        value.get("contract") == CONTRACT
+        and value
+        == build(
+            value["parent"],
+            value["current_plan"],
+            value["originals"],
+            value["retired_uids"],
+            value["generation"],
+        ),
+        "PlanChanged",
+    )
+    return value
+
+
+def save_once(directory, name, value):
+    path = directory / name
+    if os.path.lexists(path):
+        check(unique_json(read_private(path, maximum=MAX_PRIVATE)) == value, "HistoryChanged")
+    else:
+        _write_new(path, canonical(value), 0o600)
+    _fsync_directory(directory)
+
+
+def _done(directory, value, step):
+    path = directory / ("done-" + step + ".json")
+    if not os.path.lexists(path):
+        return False
+    expected = dict(
+        contract=CONTRACT,
+        plan_sha256=value["plan_sha256"],
+        step=step,
+        change_sha256=digest(value["changes"][step]),
+    )
+    check(unique_json(read_private(path, maximum=65536)) == expected, "HistoryChanged")
+    return True
+
+
+def _is_desired(row, value, change):
+    return (
+        row["metadata"].get("uid") == change["uid"]
+        and not row["metadata"].get("deletionTimestamp")
+        and row.get("spec") == change["desired"]
+        and row["metadata"].get("annotations", {}).get(MARKER) == value["generation"]
+    )
+
+
+@contextmanager
+def journal_guard(directory):
+    """Keep the original directory inode through every external-effect boundary."""
+    descriptor = os.open(directory, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
+    try:
+        original = os.fstat(descriptor)
+
+        def current():
+            live = os.lstat(directory)
+            check(
+                (live.st_dev, live.st_ino) == (original.st_dev, original.st_ino)
+                and live.st_uid == original.st_uid
+                and live.st_mode == original.st_mode,
+                "JournalDirectoryChanged",
+            )
+
+        current()
+        yield current
+    finally:
+        os.close(descriptor)
+
+
+def cas_step(api, directory, value, step):
+    """One durable CAS; a lost response never permits reissuing the old request.
+
+    api.guard validates live original custody/current permissions/peer identity.
+    api.require_quiescence MUST raise unless retired runtime AND DB consumers
+    are positively gone; an API-zero sample alone cannot implement that method.
+    There is intentionally no live adapter or automatic retry hidden here.
+    """
+    validate(value)
+    check(step in ORDER, "StepInvalid")
+    directory = _directory(directory)
+    with journal_guard(directory) as directory_current, _lock(directory):
+
+        def current():
+            directory_current()
+            api.guard(value)
+            directory_current()
+
+        for prior in ORDER[: ORDER.index(step)]:
+            check(_done(directory, value, prior), "PreviousStepIncomplete")
+        current()
+        change = value["changes"][step]
+        row = api.get(change["key"])
+        directory_current()
+        check(
+            row
+            and row["metadata"].get("uid") == change["uid"]
+            and not row["metadata"].get("deletionTimestamp"),
+            "TargetChanged",
+        )
+        if _done(directory, value, step):
+            later = [
+                value["changes"][s]
+                for s in ORDER[ORDER.index(step) + 1 :]
+                if value["changes"][s]["key"] == change["key"] and _done(directory, value, s)
+            ]
+            check(
+                any(_is_desired(row, value, c) for c in [change, *later]), "CompletedStateChanged"
+            )
+            return dict(
+                step=step, CAS=0, completed_replay=True, accounting_or_fence_authority=False
+            )
+        if step in ("policy", "resume-api", "resume-worker"):
+            api.require_quiescence(value)
+        intent_path = directory / ("intent-" + step + ".json")
+        if os.path.lexists(intent_path):
+            intent = unique_json(read_private(intent_path, maximum=MAX_PRIVATE))
+            request = intent.get("body")
+            check(
+                intent
+                == dict(
+                    contract=CONTRACT,
+                    operator_plan_sha256=value["plan_sha256"],
+                    step=step,
+                    body=request,
+                )
+                and isinstance(request, dict)
+                and object_key(request) == change["key"]
+                and request.get("spec") == change["desired"]
+                and request["metadata"].get("uid") == change["uid"]
+                and request["metadata"].get("resourceVersion")
+                and request["metadata"].get("annotations", {}).get(MARKER) == value["generation"],
+                "IntentChanged",
+            )
+            check(_is_desired(row, value, change), "OutcomeUnknownNoResend")
+            count = 0
+        else:
+            check(row.get("spec") == change["original"], "SpecChanged")
+            request = copy.deepcopy(row)
+            request.pop("status", None)
+            request["metadata"].pop("managedFields", None)
+            request["metadata"].setdefault("annotations", {})[MARKER] = value["generation"]
+            request["spec"] = copy.deepcopy(change["desired"])
+            check(request["metadata"].get("resourceVersion"), "VersionMissing")
+            current()
+            api.dry_run(request)
+            directory_current()
+            _intent(directory, value, step, request, contract=CONTRACT)
+            current()
+            if step in ("policy", "resume-api", "resume-worker"):
+                api.require_quiescence(value)
+            before = api.get(change["key"])
+            check(
+                before
+                and before["metadata"].get("uid") == change["uid"]
+                and before["metadata"].get("resourceVersion")
+                == request["metadata"]["resourceVersion"]
+                and not before["metadata"].get("deletionTimestamp")
+                and before.get("spec") == change["original"],
+                "CASChanged",
+            )
+            current()
+            api.replace(request)
+            count = 1
+        current()
+        after = api.get(change["key"])
+        directory_current()
+        check(after and _is_desired(after, value, change), "ReadbackChanged")
+        save_once(
+            directory,
+            "done-" + step + ".json",
+            dict(
+                contract=CONTRACT,
+                plan_sha256=value["plan_sha256"],
+                step=step,
+                change_sha256=digest(change),
+            ),
+        )
+        directory_current()
+        return dict(
+            step=step, CAS=count, completed_replay=False, accounting_or_fence_authority=False
+        )
+
+
+def fresh_activation(value, selected, sets):
+    """Pure new-generation binding/config; no cluster, credential or DB effects."""
+    validate(value)
+    check(len(selected) == 2, "PodCoverageChanged")
+    check(all(p["metadata"]["uid"] not in value["retired_uids"] for p in selected), "RetiredPod")
+    originals = {tuple(object_key(o)): copy.deepcopy(o) for o in value["originals"]}
+    for key in ("api", "worker"):
+        change = value["changes"]["resume-" + key]
+        originals[tuple(change["key"])]["spec"] = copy.deepcopy(change["desired"])
+    bound, pods = gateway.bind_current_pods(value["current_plan"], originals, selected, sets)
+    config = copy.deepcopy(value["parent"]["configuration"])
+    config["oidc"]["connect_address"] = value["current_plan"]["identity"]["address"]
+    roles = {
+        r: {k: base64.b64decode(raw, validate=True) for k, raw in files.items()}
+        for r, files in value["parent"]["role_inputs"].items()
+    }
+    documents = gateway.activate(value["current_plan"], config, roles, bound, pods)
+    for obj, key in zip(documents, ("api", "worker"), strict=True):
+        obj["metadata"]["name"] = value["config_names"][key]
+        obj["metadata"].setdefault("annotations", {})[MARKER] = value["generation"]
+    return dict(
+        contract=CONTRACT,
+        plan_sha256=value["plan_sha256"],
+        binding=bound,
+        documents=documents,
+        Pod_UIDs={r: p["metadata"]["uid"] for r, p in pods.items()},
+        execution_or_release_or_accounting_authority=False,
+    )

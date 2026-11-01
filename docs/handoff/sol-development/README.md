@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — scoped10 설치/검증·기존 미사용10 철회 완료
+## v0.829 후속 현재 — gateway 새 설정 세대의 로컬 복구 코어
+
+[구현·시험·실제 연결 잔여](../../design/operating-gateway-recovery-core.md) · [검증](../../evidence/operating-gateway-recovery-core-2026-11-01.json).
+계획/다섯 단계 내구 UID/RV CAS·유실 재전송 금지·권한/경쟁/디렉터리 검사·새 Pod binding/역할 설정을 구현·원래 신원 검사/설치 AST와 TLS/역할/회계를 유지했다. 관련8파일249수집/실행/통과·새44·실패/오류/skip/중복/임시PG0·같은4,703SHA/exit0·audit19다. 초기76/3미가산·Ruff3/mypy2 통과·제품933/3ab/보존 경계·직전 실제113참조 유지·실제 변경0·수정 소스 전수0이다.
+다음 P1-O3/R2는 실제 어댑터/공식 CLI·원래 CREATE/완료 CAS/후속 세대 계보·현재 peer/TLS/권한·runtime/DB 소비자 종료·create-only 새 설정 활성화/복구 replay다. 새 spec/catalog current와 scope 만료/승인/예산을 재검사하고 임의 TTL/SQL/새project 우회0이다. 이후 실제 gateway/단일 소비자→실제 source/GPU/독립 심사/기존 비영 정산/다중노드→동일P2/P3/RC·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — scoped10 설치/검증·기존 미사용10 철회 완료
 
 [실제 결과·미완료·다음 구현](../../design/operating-r2-scoped-access-acceptance.md) · [검증](../../evidence/operating-r2-scoped-access-acceptance-2026-11-01.json).
 세 노드 Ready/현재 boot·같은 R2 DB/PVC/6Pod Ready를 관찰했다. 공식 scopedPOST10/replay0/verify→원래 미사용10 UID/RV DELETE10/replay0·명시 SAR8허용8거절·새10 UID/옛10 부재다. --as 관리자 신원 첫9개는 실패 보존/미가산·같은 범위 반복 승인0이다. 관련125수집/실행/통과·4,699SHA 동일/임시 PG0·audit113·구현/TEST 변경0·전체33,847 이력 유지/이번 재실행0이다.

@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-01 현재 — 관련125 통과·실제 scoped 권한 교체/철회 검증
+## 2026-11-01 현재 — 복구 코어 관련8전체파일249 검증
+
+[범위·집계·보존·다음](../../design/operating-gateway-recovery-core.md) · [검증](../../evidence/operating-gateway-recovery-core-2026-11-01.json).
+같은4,703SHA에서7파일217+최초 설치 준비1파일32의 JUnit ID 합집합249수집/실제 실행/통과·중복/실패/오류/skip/잔여TMP PG0·원래2실행 exit0이다. 새44는계획 제한·다섯 CAS/정확 replay·응답 전/후 유실·권한 철회/소비자 잔존·RV/디렉터리 경쟁·동시 잠금·이력 변조·새 UID/역할 로딩·retired/restart/image/template/owner 거절이다. 초기76/별도3는 보존/미가산이다.
+기존 신원 검사 본문·나머지 최초 설치 AST 동일·Ruff3/format3·mypy2(import 추적 제외)·diff 통과다. DB는새/tmp만·Kubernetes/종료 양성은 TEST·실제 변경0·보존35DB/SQL66/lock/원본11/동결45/933 payload 유지·audit19/직전113검증이다. 전체33,847은 옛6ead 이력·수정 소스 전체 수집/전수0이다. 다음 실제 어댑터/CLI·CREATE/CAS/후속 세대·현재 종료 확인/활성화·scope/예산·실제P1→동일P2/P3/RC 시험이 남았다.
+
+## 2026-11-01 이력 — 관련125 통과·실제 scoped 권한 교체/철회 검증
 
 [정확한 시험·실패 구분·다음](../../design/operating-r2-scoped-access-acceptance.md) · [검증](../../evidence/operating-r2-scoped-access-acceptance-2026-11-01.json).
 관련 gateway/network/catalog/route 생성·정리5전체파일125수집/실제 실행/통과·실패/오류/skip0·동일4,699SHA/exit0·새/tmpPG 잔여0이다. 현재 권한/만료/UID·경쟁/유실/재시작/정확 replay·회계 보존은 로컬 fixture이며 실제 GPU/정산과 구분한다. 완료 전체6ead2f77/33,847은 보존·이번 재실행/125가산0이다.

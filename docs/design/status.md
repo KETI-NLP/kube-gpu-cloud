@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — scoped10 교체·기존 미사용10 철회 수용
+# v0.829 후속 현재 — gateway 로컬 복구 코어·관련249 검증
+
+[구현·검증 수준·남은 실제 연결](operating-gateway-recovery-core.md) · [검증](../evidence/operating-gateway-recovery-core-2026-11-01.json).
+새 설정 세대 계획·pause2/policy/resume2의 내구 UID/RV CAS·응답 유실 시 재전송 금지·현재 권한/디렉터리/경쟁 검사·새 Pod binding/역할 설정 생성을 구현했다. 원래 설정/TLS/역할/회계를 보존·기존 신원 검사 본문/나머지 설치 AST 동일·restart0/owner/template/image 검사는 유지한다. 현재는 로컬 코어이며 실제 어댑터/CLI·새 Secret 생성/활성화·후속 세대 parent 연결은 미구현이다.
+관련8전체파일 **249수집/실행/통과**·새44·중복/실패/오류/skip/임시PG0·동일4,703SHA/원래2실행 exit0·audit19다. 초기76/별도3은 미가산·Ruff3/mypy2(import 추적 제외) 통과다. 제품933/3ab/SQL66/lock/원본11/동결45/보존35DB·직전 실제113참조 유지·이번 실제 cluster/DB/RBAC/Secret/host/GPU/Unknown 변경0이다. 전체33,847은 옛6ead 이력이며 이번 수정 소스 전체 수집/전수0이다.
+다음 **P1-O3/R2**는 실제 어댑터/공식 CLI·원래 CREATE/완료 CAS/후속 세대 계보·현재 peer/TLS/권한·runtime/DB 소비자 종료 확인·create-only 새 설정 활성화/정확 replay를 연결한다. 새 spec의 catalog 현재성·scope 만료/승인/예산을 재검사하고 임의 TTL/SQL/새 project 우회0이다. 이후 실제 gateway 복구/단일 소비자→실제 source/GPU/독립 심사/기존 비영 정산/다중노드→동일P2/P3/고정RC전수다. 합성 코어를 실제 복구로 해석하지 않으며 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — scoped10 교체·기존 미사용10 철회 수용
 
 [실제 결과·실패 구분·다음 구현](operating-r2-scoped-access-acceptance.md) · [검증](../evidence/operating-r2-scoped-access-acceptance-2026-11-01.json).
 노드 재접속/새 boot·같은 R2 StatefulSet/PVC의 새 DB Pod·마지막 R2 6Pod Ready를 확인했다. 승인된 같은 SA의 공식 scoped **POST10 → current replay POST0 → verify → 기존 미사용10 원래 UID/RV DELETE10 → revoke replay DELETE0**을 완료했다. 현재 scope/승인/만료/객체·Deployment UID/spec 검사는 유지·새10 UID/옛10 부재·명시 SubjectAccessReview8허용8거절이다. Rancher `--as`가 관리자 자신으로 평가된 첫9개는 실패로 보존/미가산이다.

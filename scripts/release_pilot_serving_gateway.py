@@ -855,11 +855,23 @@ def current_binding(installer, remote, value):
         tuple(install.object_key(obj)): owned(installer, remote, obj) for obj in value["initial"]
     }
     ns = plan["namespace"]
-    chosen = names(plan)
     selected = remote.call(
         ["get", "pods", "-n", ns, "-l", CONTROL_LABEL + "=" + plan["gateway_id"], "-o", "json"]
     )["items"]
     sets = remote.call(["get", "replicasets", "-n", ns, "-o", "json"])["items"]
+    result = bind_current_pods(plan, originals, selected, sets)
+    remote.guard(installer.events)
+    return result
+
+
+def bind_current_pods(plan, originals, selected, sets):
+    """Pure UID/template checks; callers must establish live ownership/currentness.
+
+    Fresh recovery generations reuse these checks, including restart0, rather
+    than turning an old activation receipt into authority for replacement Pods.
+    """
+    ns = plan["namespace"]
+    chosen = names(plan)
     pods = {}
     for role in ("api", "user-serving-worker"):
         component = "gateway-" + ("api" if role == "api" else "worker")
@@ -930,7 +942,6 @@ def current_binding(installer, remote, value):
         originals[("Secret", ns, chosen["tls"])],
         originals[("Secret", plan["execution_namespace"]["name"], chosen["engine-tls"])],
     )
-    remote.guard(installer.events)
     return bound, pods
 
 

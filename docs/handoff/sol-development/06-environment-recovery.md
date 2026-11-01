@@ -1,6 +1,13 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 노드/중앙 R2 재기동 관찰·gateway 신원 복구 잔여
+## v0.829 후속 현재 — 원래 설정 보존·새 세대 로컬 복구 코어
+
+[코어·안전 경계·실제 적용 잔여](../../design/operating-gateway-recovery-core.md) · [검증](../../evidence/operating-gateway-recovery-core-2026-11-01.json).
+원래 projection/receipt/TLS/역할은 보존하고 새 설정 이름·다섯 단계 내구 UID/RV CAS·유실 재전송 금지·권한/이력/경쟁/디렉터리 검사·fresh Pod 설정 코어를 구현했다. 기존 owner0700 /tmp staging+원래 디렉터리 FD를 사용하며 실제 어댑터는 별도 보존본/원래 이력 계보를 연결해야 한다. 임의 /tmp 삭제·동명 디렉터리 재채택0이다.
+실제 어댑터/CLI·원래 runtime/DB 소비자 종료 확인·후속 세대 CREATE/CAS 계보·새 설정 생성/활성화는 미구현이다. 따라서 이번 실제 cluster/DB/RBAC/Secret/host/GPU/Unknown 변경0이며 gateway 복구 완료를 주장하지 않는다. API-zero/TEST/옛 S1/FD는 물리 반환/회계 권위가 아니다. 관련249통과/새44·원래2실행 exit0/임시PG0·audit19·933/3ab/SQL66/lock/원본11/동결45/보존35DB·직전113참조 유지·수정 소스 전수0이다.
+다음 실제 current/peer/TLS/권한·종료 확인·catalog 소비자 spec·scope 만료/승인/예산을 정상 절차로 연결한 뒤 같은 gateway 실제 복구/단일 소비자→P1 source/GPU/독립 심사/기존 비영 정산→동일P2/P3/RC를 수용한다. 최초 bind 강제 재실행/임의 TTL/SQL/새project 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 노드/중앙 R2 재기동 관찰·gateway 신원 복구 잔여
 
 [복구 관찰·실제 변경·다음](../../design/operating-r2-scoped-access-acceptance.md) · [검증](../../evidence/operating-r2-scoped-access-acceptance-2026-11-01.json).
 workstation1 접속·세 노드 Ready/Lease와 현재boot50813e25를 확인했다. Kubernetes가 같은 StatefulSet/PVC에서 postgres새UID054774fe를 생성했고 최종 R2 API/worker3/OIDC/DB 6Pod Ready다. worker 재시작 이력·관찰 중 Longhorn attached/degraded는 남아 있으며 데이터 무결성/전체 복제/지속 안정성/RPO/RTO·GPU 반환 수용이 아니다. 이번 수동 reboot/reset/강제 Pod 삭제/PVC detach/이주/DB/Unknown 변경0이다.
