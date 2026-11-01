@@ -1,0 +1,78 @@
+{
+  "date": "2026-11-01",
+  "date_basis": "UTC",
+  "base_commit": "7b6f9b5d0d9c220040ad4bcf54952b8fdb9e2b41",
+  "schema_version": 66,
+  "actual": {
+    "direct_same_scope_user_approval": true,
+    "all_three_nodes_Ready_and_renewing_leases": true,
+    "workstation1_current_boot_id": "50813e25-b22c-40a5-b9ec-5e6c9d4fc38f",
+    "R2_namespace_UID": "d3729620-5208-4260-83f1-9a830a6b6174",
+    "R2_new_DB_Pod_UID": "054774fe-27a4-45eb-9665-d5ff3e97faf2",
+    "original_StatefulSet_template_DB_archive_PVCs_preserved": true,
+    "R2_Pods_Ready_at_final_observation": 6,
+    "clean_first_startup_continuous_stability_data_integrity_RPO_RTO_claim": false,
+    "canonical_scoped_POST": 10,
+    "execute_replay_POST": 0,
+    "old_unused_original_UID_RV_DELETE": 10,
+    "revoke_replay_DELETE": 0,
+    "new_original_UIDs_preserved": 10,
+    "old_grants_absent": 10,
+    "scoped_install_receipt_sha256": "38f4e390e8415850595d1f2ff800dd615ae07b4f61368733686f07f644d7d4df",
+    "explicit_SubjectAccessReview_allowed": 8,
+    "explicit_SubjectAccessReview_denied": 8,
+    "requested_subject_and_groups_checked_in_response": true,
+    "wrong_Rancher_impersonation_checks": {
+      "matrix_cases_before_stop": 9,
+      "observed_whoami": "user-25cp2 rather than requested ServiceAccount",
+      "preserved_and_not_counted_as_SA_acceptance": true
+    },
+    "gateway_recovery": {
+      "Ready": false,
+      "immutable_original_config_Secrets_preserved": 2,
+      "replacement_Pod_UID_mismatches": 2,
+      "actual_startup_log": "ValueError: gateway startup failed; not an internal stage trace",
+      "explicit_new_generation_recovery_operator_implemented": false,
+      "old_projection_or_receipt_overwritten": false
+    },
+    "runtime_token_GPU_allocation_fence_or_nonzero_settlement_acceptance": false
+  },
+  "tests": {
+    "whole_files": 5,
+    "collected": 125,
+    "actual_executed": 125,
+    "passed": 125,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "source_files_same_before_after": 4699,
+    "original_exit": 0,
+    "remaining_tmp_PostgreSQL_pidfiles": 0,
+    "actual_GPU_or_cluster": false,
+    "prior_full_tested_commit": "6ead2f776f83be92fce5a5887418cded7cfe7255",
+    "prior_full_collected_executed_passed": 33847,
+    "full_rerun_this_increment": false,
+    "prior_and_related_passes_added_together": false
+  },
+  "preservation": {
+    "product_operator_TEST_SQL_changes": 0,
+    "non_document_source_same_as_tested_6ead": true,
+    "product933_3ab_SQL66_lock_original11_frozen45_preserved": true,
+    "preserved35DB_started_or_migrated": false,
+    "manual_DB_PVC_Unknown_Credit_changes": 0,
+    "build_import_host_install_reset_reboot_force_delete_by_this_work": 0,
+    "original186_and_full58_reference_proofs_unchanged": true,
+    "original_local_forward_processes_terminal_and_own_private_leaves_cleaned": true
+  },
+  "private_evidence_directory": ".local/regression-evidence/operating-r2-reconnect-20261101",
+  "private_audit_references": 113,
+  "private_audit_sha256": "16d5c26e8d7a4ae8330d1c3cdf79c54578b3b8de10994a39f79969813959d468",
+  "next": [
+    "P1-O3/R2 same-gateway explicit new-generation restart recovery implementation and failure race lost-response resume tests; preserve old UID-bound projections and journals",
+    "same Draft scope expiry budget member placement and single-consumer handoff before reservation",
+    "actual NRI source raw archive headACK current loss replay restart GPU LWS TLS independent review nonzero central settlement multinode",
+    "same-install P2 official user journey; P3 failure recovery runbooks RC"
+  ],
+  "physical_backing_verified": false,
+  "first_release_complete": false
+}

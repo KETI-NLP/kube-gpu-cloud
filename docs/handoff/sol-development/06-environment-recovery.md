@@ -1,6 +1,13 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — workstation1 연결 장애·원래 DB/신원 보존
+## v0.829 후속 현재 — 노드/중앙 R2 재기동 관찰·gateway 신원 복구 잔여
+
+[복구 관찰·실제 변경·다음](../../design/operating-r2-scoped-access-acceptance.md) · [검증](../../evidence/operating-r2-scoped-access-acceptance-2026-11-01.json).
+workstation1 접속·세 노드 Ready/Lease와 현재boot50813e25를 확인했다. Kubernetes가 같은 StatefulSet/PVC에서 postgres새UID054774fe를 생성했고 최종 R2 API/worker3/OIDC/DB 6Pod Ready다. worker 재시작 이력·관찰 중 Longhorn attached/degraded는 남아 있으며 데이터 무결성/전체 복제/지속 안정성/RPO/RTO·GPU 반환 수용이 아니다. 이번 수동 reboot/reset/강제 Pod 삭제/PVC detach/이주/DB/Unknown 변경0이다.
+승인된 scoped10 POST/replay0/verify→기존 미사용10 UID/RV DELETE/replay0·명시 SAR8허용8거절을 완료했다. 원래 설정 Secret2 UID/본문은 보존됐지만 gateway 새Pod2 UID와 옛 manifest가 불일치해 Ready가 아니다. 다음은 최초 설치와 구분한 명시적 새 설정 세대/재기동 복구 구현·CAS/불변 이력·소비자 종료·실패/경쟁/유실·재개 시험이다. 원래 projection/receipt·TLS/분리 역할·옛 source/S1/FD를 덮어쓰기/새 부팅 실행으로 채택하지 않는다.
+관련125통과/임시PG0·audit113·제품/도구/TEST 변경0·전체33,847 이력 유지/이번 재실행0·933/3ab/SQL66/lock/원본11/동결45/보존35DB 유지다. 이후 현재 scope/만료/예산/단일 소비자→실제P1→동일P2/P3/RC·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — workstation1 연결 장애·원래 DB/신원 보존
 
 [현재 장애·복구 경계·다음](../../design/operating-r2-node-outage.md) · [검증](../../evidence/operating-r2-node-outage-2026-11-01.json).
 11월1일 관찰에서 workstation1 Ready Unknown/ARP FAILED·SSH22/API6443 No route to host다. 마지막 기록된 Lease는 한국시간04:13:28·unreachable taint 기록은13:30:19로 구분한다. 다른 두 노드는 Ready/Lease 갱신·W2 TCP6443 성공이다. R2 DB/API/worker/gateway는 원래 Pod 삭제 중/Ready False·대체 Pod 같은 nodeName Pending·DB/archive PVC Bound이며 데이터 정상/프로세스 종료/물리 반환은 미확정이다.

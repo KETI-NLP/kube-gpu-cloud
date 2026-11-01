@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 승인 재요청 없이 연결 장애와 권한 교체 분리
+## v0.829 후속 현재 — 승인된 RBAC 교체 완료·최초 기동과 복구 분리가 다음
+
+[수용·실패 구분·다음](operating-r2-scoped-access-acceptance.md) · [검증](../evidence/operating-r2-scoped-access-acceptance-2026-11-01.json).
+같은 R2의 원래 StatefulSet/PVC에서 DB·중앙6Pod Ready를 관찰하고 공식 scoped10 POST/기존 미사용10 UID/RV DELETE·양쪽 replay0을 완료했다. 어제의 incidental Pod/boot 전체 일치를 RBAC 권위로 만들지 않고 현재 scope/승인/만료/SA/Deployment UID/spec을 그대로 재검사했다. 명시 SAR8허용8거절·Rancher --as 관리자 신원 첫9개는 미가산·관련125통과/전수 재실행0·제품 변경0이다.
+gateway는 새Pod와 옛 immutable manifest UID가 달라 안전하게 시작 거절 중이다. 다음 필수 구현은 같은 gateway의 새 설정 세대/현재 peer·Pod 신원·원래 역할/TLS·소비자 종료·CAS/불변 복구 이력·실패/경쟁/유실·재개 경로다. 옛 설정 덮어쓰기/최초 bind 강제 재실행/신원 완화·Unknown 해제0이며 이후 실제P1→동일P2/P3/RC를 수용한다.
+
+## v0.829 후속 이력 — 승인 재요청 없이 연결 장애와 권한 교체 분리
 
 [진단·보존·다음](operating-r2-node-outage.md) · [검증](../evidence/operating-r2-node-outage-2026-11-01.json).
 같은 scoped10 설치/검증→이번 미사용 generic10 UID 철회는 명시 승인됐다. 더 높은 자격/반복 승인이 다음 조건이 아니다. 실제 현재성 확인에서 workstation1 연결 불가와 R2 DB/gateway Ready 상실을 발견·새10/철회0이다. 독립 로컬 정책 비교는 통과·구현 변경 없이 실제 GET28/새10 부재/기존10 UID 보존을 기록했다.

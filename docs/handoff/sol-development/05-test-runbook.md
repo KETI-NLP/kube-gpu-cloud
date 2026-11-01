@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-01 현재 — 로컬 정책 검증과 실제 연결 장애 구분
+## 2026-11-01 현재 — 관련125 통과·실제 scoped 권한 교체/철회 검증
+
+[정확한 시험·실패 구분·다음](../../design/operating-r2-scoped-access-acceptance.md) · [검증](../../evidence/operating-r2-scoped-access-acceptance-2026-11-01.json).
+관련 gateway/network/catalog/route 생성·정리5전체파일125수집/실제 실행/통과·실패/오류/skip0·동일4,699SHA/exit0·새/tmpPG 잔여0이다. 현재 권한/만료/UID·경쟁/유실/재시작/정확 replay·회계 보존은 로컬 fixture이며 실제 GPU/정산과 구분한다. 완료 전체6ead2f77/33,847은 보존·이번 재실행/125가산0이다.
+실제 scopedPOST10/replay0/verify→원래 미사용10 UID/RV DELETE10/replay0·새10 UID/옛10 부재·명시 SAR8허용8거절이다. --as가 관리자 자신으로 처리된 첫9개는 실패 보존/SA검증에 미가산이다. R2 6Pod Ready는 복구 관찰일 뿐 최초restart0/지속 안정성/RPO/RTO 수용이 아니다. 다음은 같은 gateway의 새 설정 세대/재기동 복구 코드·실패/경쟁/유실·재개/정확 replay와 실제P1→동일P2/P3/RC 시험이다.
+
+## 2026-11-01 이력 — 로컬 정책 검증과 실제 연결 장애 구분
 
 [정확한 결과·미완료·다음](../../design/operating-r2-node-outage.md) · [검증](../../evidence/operating-r2-node-outage-2026-11-01.json).
 최초 인증/metadata6 성공 뒤 gateway Pod 집합 현재성 실패·변경0을 보존했다. 추가 GET28 모두 성공·새 scoped10 부재/기존 generic10 UID 보존·Secret/exec0이다. 기존/새10 렌더를 공식 해석기로 비교·이름/roleRef 대응 외 모든 필드 동일/RuntimeClass GET 대상1곳만 변경을 검증했다. 이를 pytest나 실제 RBAC/GPU 수용 수로 세지 않는다.

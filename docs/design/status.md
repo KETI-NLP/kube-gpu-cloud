@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — RBAC 교체 승인·workstation1 연결 장애
+# v0.829 후속 현재 — scoped10 교체·기존 미사용10 철회 수용
+
+[실제 결과·실패 구분·다음 구현](operating-r2-scoped-access-acceptance.md) · [검증](../evidence/operating-r2-scoped-access-acceptance-2026-11-01.json).
+노드 재접속/새 boot·같은 R2 StatefulSet/PVC의 새 DB Pod·마지막 R2 6Pod Ready를 확인했다. 승인된 같은 SA의 공식 scoped **POST10 → current replay POST0 → verify → 기존 미사용10 원래 UID/RV DELETE10 → revoke replay DELETE0**을 완료했다. 현재 scope/승인/만료/객체·Deployment UID/spec 검사는 유지·새10 UID/옛10 부재·명시 SubjectAccessReview8허용8거절이다. Rancher `--as`가 관리자 자신으로 평가된 첫9개는 실패로 보존/미가산이다.
+관련5전체파일 **125수집/실행/통과**·실패/오류/skip/임시 PG0·동일4,699SHA/exit0·audit113이다. 제품/공식도구/TEST 변경0·전체 로컬33,847 이력 유지/이번 재실행·125가산0·933/3ab/SQL66/lock/원본11/동결45/보존35DB·기존 회계 보존이다. 수동 DB/PVC/Unknown 변경0·재기동 후 데이터 무결성/지속 안정성·실제 GPU/정산 수용은 아니다.
+gateway 새2Pod는 옛 immutable manifest UID와 불일치해 아직 Ready가 아니다. **다음 P1-O3/R2는 같은 gateway의 명시적 새 설정 세대/재기동 복구 구현·실패/경쟁/유실·재개 시험**이다. 원래 projection/receipt·TLS/역할을 보존하고 현재 DB/OIDC 주소·UID/RV CAS·실제 소비자 종료를 연결한다. 그 뒤 같은 scope/만료/예산·단일 소비자 전환→실제 source/GPU/독립 심사/기존 비영 정산/다중노드→동일P2/P3/RC다. 최초 설치 bind의 강제 재실행·신원 검사 완화0·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — RBAC 교체 승인·workstation1 연결 장애
 
 [실제 진단·보존·복구 후 다음](operating-r2-node-outage.md) · [검증](../evidence/operating-r2-node-outage-2026-11-01.json).
 scoped10 설치·검증 후 이번 미사용 generic10 원래 UID 철회는 사용자 명시 승인 완료다. 같은 범위 승인이나 상위 kubeconfig를 다시 요구하지 않는다. 변경 전 현재 gateway Pod 집합 검사가 실패·새 생성/철회0이며 로컬 정책은 이름/roleRef 대응 외 GET RuntimeClass 대상1곳만 다름을 검증했다.

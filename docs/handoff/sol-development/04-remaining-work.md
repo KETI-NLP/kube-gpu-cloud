@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — RBAC 승인 완료·연결 장애 복구 후 실제 P1
+## v0.829 후속 현재 — RBAC 교체 수용·같은 gateway의 명시적 복구 구현
+
+[수용·남은 결함·다음](../../design/operating-r2-scoped-access-acceptance.md) · [검증](../../evidence/operating-r2-scoped-access-acceptance-2026-11-01.json).
+승인된 scoped10 설치/current replay0/verify·이번 미사용 generic10 원래UID/RV 철회/replay0·새10 UID/옛10 부재·명시 SAR8허용8거절을 완료했다. R2 DB/중앙6Pod Ready 관찰·관련5파일125통과·audit113·제품/공식도구/TEST 변경0·전체33,847 재실행0이다. 이 승인·권한 교체 티켓을 다음 작업으로 반복하지 않는다.
+**다음 필수 P1-O3/R2:** 새 gateway2Pod와 옛 immutable manifest UID 불일치를 위한 명시적 새 설정 세대/재기동 복구를 구현한다. 같은 namespace/SA/Deployment·현재 node/boot·DB/OIDC UID/주소·원래 TLS/역할·실제 소비자 종료·UID/RV CAS/불변 이력·실패/경쟁/응답 유실/재개/정확 replay를 묶어 시험한다. 옛 설정/receipt 덮어쓰기·최초 bind 강제 재실행·신원 완화0이다. 이후 같은 Draft/scope/만료/예산·단일 소비자→실제 NRI/raw/current/GPU/LWS/독립 심사·기존 비영 정산/다중노드→동일P2/P3/RC다. 보존 경계 유지·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — RBAC 승인 완료·연결 장애 복구 후 실제 P1
 
 [진단·보존·다음](../../design/operating-r2-node-outage.md) · [검증](../../evidence/operating-r2-node-outage-2026-11-01.json).
 명시 승인된 같은 scoped10 설치/검증→이번 미사용 generic10 UID 철회를 반복 승인 대상으로 되돌리지 않는다. 변경 전 검사에서 workstation1 Ready Unknown/ARP FAILED·SSH/API 연결 불가·R2 DB/gateway Ready 상실을 확인·생성/철회0이다. 로컬 정책 차이1곳 검증/추가 실제GET28 성공/새10 부재/기존10 UID 보존·제품/TEST 변경0·완료 전수33,847 재실행0이다.

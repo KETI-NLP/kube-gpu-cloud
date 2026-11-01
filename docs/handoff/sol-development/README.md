@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — RBAC 명시 승인·실제 노드 연결 복구가 먼저
+## v0.829 후속 현재 — scoped10 설치/검증·기존 미사용10 철회 완료
+
+[실제 결과·미완료·다음 구현](../../design/operating-r2-scoped-access-acceptance.md) · [검증](../../evidence/operating-r2-scoped-access-acceptance-2026-11-01.json).
+세 노드 Ready/현재 boot·같은 R2 DB/PVC/6Pod Ready를 관찰했다. 공식 scopedPOST10/replay0/verify→원래 미사용10 UID/RV DELETE10/replay0·명시 SAR8허용8거절·새10 UID/옛10 부재다. --as 관리자 신원 첫9개는 실패 보존/미가산·같은 범위 반복 승인0이다. 관련125수집/실행/통과·4,699SHA 동일/임시 PG0·audit113·구현/TEST 변경0·전체33,847 이력 유지/이번 재실행0이다.
+다음 P1-O3/R2는 옛 immutable projection의 Pod UID와 다른 새 gateway2Pod를 위한 명시적 새 설정 세대/재기동 복구 구현·실패/경쟁/유실·재개 시험이다. 원래 설정/이력·TLS/분리 역할·DB/PVC/Unknown을 보존하고 실제 소비자 종료/현재 peer/UID/CAS를 검증한다. 이후 같은 scope/만료/예산·단일 소비자→실제 source/GPU/독립 심사/기존 비영 정산/다중노드→동일P2/P3/RC다. 최초 bind 재실행/신원 완화0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — RBAC 명시 승인·실제 노드 연결 복구가 먼저
 
 [원인 확인·미완료·다음](../../design/operating-r2-node-outage.md) · [검증](../../evidence/operating-r2-node-outage-2026-11-01.json).
 scoped10 설치/검증→이번 미사용 generic10 원래 UID 철회 승인 완료·같은 범위 반복 승인0이다. 현재성 검사에서 workstation1 Ready Unknown/ARP FAILED·SSH22/API6443 연결 불가·R2 DB/API/worker/gateway Ready 상실을 확인했다. 로컬 정책 비교 통과·추가 실제 GET28 성공/새10 부재/기존10 UID 보존·생성/철회0·Secret/exec/DB/PVC/GPU/Unknown 변경0이다.
