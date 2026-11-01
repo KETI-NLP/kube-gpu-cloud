@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — 권한 재검사 왕복 비용 개선·Unknown 보호 회귀
+# v0.829 후속 현재 — 기존 복구 계약 수용·원문 없는 동일 Unknown 실제 차단 확정
+
+[계약 대조·실제 재검증·다음](operating-r2-recovery-closure.md) · [검증](../evidence/operating-r2-recovery-closure-2026-11-01.json).
+기존 LWS 정산 경로는 원래 사용량/독립 반환·현재 심사 후 공통 accounting/원장/Credit을 사용한다. 별도 강제 복구 API가 빠진 문제가 아니며 새 회계기/API를 추가하지 않았다. 기존 양성·누락/철회/유실/경쟁·재시작 계약6전체파일 **110수집/실행/통과**·신규/실패/오류/skip/중복/임시PG0·고정4743SHA·audit20/직전26참조·현재 전수0다. GPU/커널 양성은 TEST이며 실제 정산 수용은 아니다.
+실제 verify-full/READ ONLY 조회는 같은 attempt의 운영 pin/return·allocation/release fact·사용량 report/settlement 각각0이다. 별도 기존 helper에서 원래 source4의 session/retained/ACK0·새 source40파일씩/옛 source 해시 동일·원래 보관92파일/close2 기록 보존을 확인했다. 공식GET4/4·Unknown6/예약 활성·보류180/청구0/6quota GPU2 유지다. 특히 공유 physical quota도 cap2/reserved2/tenant null이라 다른 팀만 선택해도 막힌다. 앞선 별도 팀 대상 질문은 이 확인으로 철회했다. 영속 객체/host/GPU/DB/RBAC 변경0·933/SQL66/lock/원본11/동결45/보존35DB 유지다.
+**P1 실제 진행 차단:** 원래 이력이 없는 이 건을 현재 허용 계약으로 회수할 수 없으며 사후 pin·서명/원문 생성·timeout/SQL·새 tenant/project/physical ID·quota 증액/새 DB로 우회하지 않는다. 같은 차단은6114a681→78ee3058→이번 확인에 이어진다. 안전한 독립 로컬 복구 계약 검증은 완료했고 실제 계속에는 원래 적격 자료 또는 실제로 독립된 GPU 수용 대상과 정상 quota/Credit/권한 확인이 필요하다. 단순 새 팀·같은 GPU의 명칭/DB 교체는 해법이 아니다. 전체P1→동일P2/P3/RC 목표와 첫 배포판 미완료는 유지한다.
+
+# v0.829 후속 이력 — 권한 재검사 왕복 비용 개선·Unknown 보호 회귀
 
 [구현·실제 계측·다음](operating-r2-publisher-transport.md) · [검증](../evidence/operating-r2-publisher-transport-2026-11-01.json).
 workstation1 SSH·세 노드 Ready/같은 UID·boot를 확인했다. 기존 relay/publisher의 SSAR만 고정 API 주소로 POST해 kubectl 부가 조회를 줄였다. 같은 kubeconfig/FD/TLS·매번 SSR/SSAR·namespace/node/boot/Ready·journal/CAS·응답 유실 시 재전송 금지는 그대로다. 실제 읽기 전용 A/B 각6회에서 전체 current 검사 중앙값 1,665.67→482.27ms·같은 요청 결과 digest를 확인했다. 전체 준비 시간/GPU 실행 수용 수치는 아니다.

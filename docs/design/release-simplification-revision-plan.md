@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 검사 생략 없이 실제 왕복 비용 축소
+## v0.829 후속 현재 — 중복 복구 API가 아닌 실제 원문/공유 물리 예약 차단
+
+[계약·실제 결과·필요 조건](operating-r2-recovery-closure.md) · [검증](../evidence/operating-r2-recovery-closure-2026-11-01.json).
+직전의 새 정식 복구 구현 필요 여부를 기존 코드/양성·실패 시험과 대조했다. 기존 LWS metering→독립 review→공통 accounting 경로가 이미 있고, 원래 이력이 없는 경우를 무조건 해제하는 API는 추가하지 않았다. 관련6전체파일110수집/실행/통과·신규0/audit20·제품/시험 소스 변경0다.
+실제 같은 attempt의 증거6종0·원래 source4 session/retained/ACK0·공유 physical GPU quota2/2다. 다른 팀 선택만으로 해결되지 않으며 그 질문은 철회했다. 실제 기존 보류180/GPU2·원문/역사/보존 경계를 유지한다. 현재P1 실제 차단을 조건 생략·새 DB/tenant/physical ID/동일 GPU 별칭·quota 증액으로 우회하지 않는다. 다음은 원래 적격 자료 또는 실제 독립 수용 자원/정상 admission 대상 확인→실제P1→동일P2/P3/RC이며 종료 조건을 축소하지 않는다.
+
+## v0.829 후속 이력 — 검사 생략 없이 실제 왕복 비용 축소
 
 [변경·실제 비교·남은 조건](operating-r2-publisher-transport.md) · [검증](../evidence/operating-r2-publisher-transport-2026-11-01.json).
 기존 SSAR를 같은 transport의 고정 API 주소로 호출한다. 매번 권한/신원/current 검사는 유지하고 generic create의 부가 조회만 제거했다. 실제 A/B 각6회 current 중앙값1,665.67→482.27ms·새 캐시/재시도/권한/회계기0·관련9전체파일357통과/새8·audit26다. 전체 준비 기한/GPU 수용은 아직 아니다.

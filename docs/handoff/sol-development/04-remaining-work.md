@@ -1,6 +1,13 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 실제 SSAR 비용 개선·동일 Unknown 정식 복구 잔여
+## v0.829 후속 현재 — 기존 정식 복구 경로 검증·실제 원문/공유 물리 quota 차단
+
+[대조·실제 자료·다음](../../design/operating-r2-recovery-closure.md) · [검증](../../evidence/operating-r2-recovery-closure-2026-11-01.json).
+기존 조건부 LWS 정산/복구 경로를 검증했다. 관련6전체파일110통과/신규0·현재 전수0·제품/시험 변경0/audit20다. 원래 이력 없이 해제하는 새 API를 추가하지 않았다. 실제 증거6종0·원래 source4 session/retained/ACK0·원래92파일/노드 source SHA 동일·GET4/4/Unknown6·보류180/GPU2 유지다. 공유 physical quota cap2/reserved2이므로 별도 팀 선택만으로도 진행 불가이며 앞선 질문을 철회했다.
+**현재 필수 P1-O3/R2는 실제 진행 차단:**6114a681→78ee3058→이번 확인에 걸쳐 같은 원래 자료 부재/Unknown이 지속됐다. 기존 적격 양성/실패·경쟁·재시작 로컬 경로는 확인했고 이 검사를 새 구현으로 반복하지 않는다. 재개에는 원래 적격 이력 또는 실제로 독립된 GPU 수용 자원과 정상 quota/Credit/현재 권한 확인이 필요하다. 새 tenant/project/DB·physical ID/같은 GPU 별칭·quota 증액·사후 pin/서명 원문·SQL/timeout 해제는 우회이므로 수행하지 않는다. 원문 부재를 GPU 사용0/반환으로 바꾸지 않는다.
+이후 실제 기한 내 GPU/LWS/NRI/raw/archive/headACK/current·유실/재전송/재시작·독립 권위/기존 비영 원자 정산/claim·다중노드→동일P2 API/CLI/worker→P3 장애/복구/RPO·RTO/runbook/고정RC전수다. 모든 과거 Unknown 강제 해제는 종료 조건이 아니지만, 그것을 보존하면서 같은 물리 자원을 중복 사용하지도 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 SSAR 비용 개선·동일 Unknown 정식 복구 잔여
 
 [구현·실제 계측·미완료](../../design/operating-r2-publisher-transport.md) · [검증](../../evidence/operating-r2-publisher-transport-2026-11-01.json).
 현재성/권한 검사 생략 없이 고정 SSAR 주소로 부가 조회를 줄였다. 실제 A/B 각6회 current 중앙값1,665.67→482.27ms·관련9전체파일357통과/새8·audit26다. 기존 Unknown 경쟁/worker 재시작·batch 거절4개도 포함하며 실제 GET4/4/Unknown6·보류180·GPU2 유지·영속 객체 변경0·전체 준비/GPU 성공으로 해석하지 않는다.

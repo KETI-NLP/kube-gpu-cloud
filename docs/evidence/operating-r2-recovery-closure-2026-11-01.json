@@ -1,0 +1,105 @@
+{
+  "contract": "gpu-platform-operating-r2-recovery-closure-evidence/v1",
+  "date": "2026-11-01",
+  "development_version": "0.829",
+  "database_schema": 66,
+  "base_commit": "78ee305811f70df15926c67e7b261c20983a6bf7",
+  "final_related": {
+    "actual_GPU_or_cluster": false,
+    "collected": 110,
+    "duplicate": 0,
+    "error": 0,
+    "executed": 110,
+    "exit": 0,
+    "failure": 0,
+    "new_tests": 0,
+    "passed": 110,
+    "run": "/home/san/backup/gpu_platform/platform/.local/regression-evidence/operating-r2-recovery-contract-20261101/related.z9gx_78f",
+    "skipped": 0,
+    "source_files": 4743,
+    "source_same": true,
+    "tmp_PG_pidfiles": 0,
+    "wall_seconds": 566.9759231770004,
+    "whole_files": 6
+  },
+  "actual": {
+    "commands": [
+      {
+        "action": "Create",
+        "state": "Done"
+      },
+      {
+        "action": "Delete",
+        "state": "Done"
+      }
+    ],
+    "counts": {
+      "allocation_authority_snapshots": 0,
+      "release_authority_facts": 0,
+      "runtime_operating_pins": 0,
+      "runtime_operating_returns": 0,
+      "serving_settlements": 0,
+      "serving_usage_reports": 0
+    },
+    "group": {
+      "attempt_id": "5d59a906-979d-485c-b6a7-e7c61682f26e",
+      "deadline": "2026-11-01 10:43:10.802000+00:00",
+      "deployment_id": "63059bb3-4799-4db3-a885-647352aa2fb1",
+      "id": "a910529b-8f6e-45d2-9236-fde6222006e5",
+      "lws_uid": "c805c755-948e-400c-8eaf-280934e6e721",
+      "start_before": "2026-11-01 10:42:10.802000+00:00",
+      "state": "ApiAbsent"
+    },
+    "read_only": true,
+    "release_or_refund": false,
+    "role": "gp_api",
+    "verify_full": true
+  },
+  "original_source_count": 4,
+  "original_source_retained_ACK_sessions_zero": true,
+  "original_files_verified": 92,
+  "actual_mutations": 0,
+  "Unknown_released": false,
+  "physical_GPU_quota": {
+    "another_tenant_alone_unblocks": false,
+    "cap": 2,
+    "reserved": 2,
+    "shared_across_tenants": true
+  },
+  "final_CLI_GETs": 4,
+  "prior_references_verified": 26,
+  "central_runtime_files": 933,
+  "central_runtime_sha256": "3ab4e1747590dbb9fe8a0d2a55ca9aab2b5dce4323ea042ebd18a4920c4b4657",
+  "SQL_files": 66,
+  "original_documents": 11,
+  "frozen_files": 45,
+  "legacy35DB_started_or_migrated": false,
+  "product_code_changed": false,
+  "contract_files": {
+    "packages/evidence/src/gpu_platform_evidence/runtime_operating_review.py": "0ca00e5267b09dff5f7ae20e456160f6d9faf19aa2603b38bcd89f13f8775493",
+    "packages/server/src/gpu_platform/adapters/postgres/runtime_operating_review.py": "2cfeba215a9e43d1509102f625065d7f719bba34e033917c88e0b45b8057b0f0",
+    "packages/server/src/gpu_platform/adapters/postgres/serving_metering.py": "2d16ba46b4b28ba4d70374377bd4eaa4afe3f0eed007ce2aa243675ba68586eb",
+    "packages/server/src/gpu_platform/application/investigations.py": "bc7bc47f5dcaade1773363b734d9bbbd626e81e568c417623f3f6758d57cfffb",
+    "packages/server/src/gpu_platform/application/recovery.py": "20c2e8e030d6a059f7e7c1f351047433bfcd37f6a4ee05e80d69d0c65d6d74bf",
+    "packages/server/src/gpu_platform/application/runtime_permissions.py": "df25bfdb3448faa0cef9943b4bf97b4d3e2efa1cd736b8d047bf3b960eaa40b2",
+    "packages/server/src/gpu_platform/application/serving_metering.py": "0856060287813fc76ebc4c0127de1fa55530bb94ae9a08c3eb43ba56a1917166"
+  },
+  "current_full_project_regression": false,
+  "first_release_complete": false,
+  "audit_references": 20,
+  "audit_sha256": "a7be54d0ebee64abc6cc419c122dae5f6f513149c5ffa95a887ebe8779385e97",
+  "blocked_audit": {
+    "consecutive_goal_turns": 3,
+    "turn_bases": [
+      "6114a681",
+      "78ee3058",
+      "current"
+    ],
+    "condition": "Same attempt lacks original independent usage/allocation/return evidence, source4 has no retained bytes, shared physical GPU quota is reserved 2 of 2.",
+    "not_a_Kubernetes_permission_failure": true,
+    "previous_team_only_question_withdrawn": true,
+    "scope_or_safety_reduced": false,
+    "required_external_change": "Original eligible independent evidence if it actually exists, or a genuinely physically independent GPU acceptance target with valid normal quota/Credit/authority. Never alias current GPUs or reset accounting."
+  },
+  "next_ticket": "P1-O3/R2 actual acceptance blocked; preserve full P1 -> same-install P2 -> P3/RC goal and all existing Unknown reservations."
+}

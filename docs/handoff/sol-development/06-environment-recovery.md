@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 연결 복구 확인·같은 transport 계측·Unknown 보존
+## v0.829 후속 현재 — 노드/권한 정상·원래 이력0/공유 physical quota2/2 차단
+
+[환경·기존 복구 조건·다음](../../design/operating-r2-recovery-closure.md) · [검증](../../evidence/operating-r2-recovery-closure-2026-11-01.json).
+같은 node UID/boot/helper/API·central replica0·member4를 유지했다. 기존 API 역할 verify-full/READ ONLY·공식GET4/4와 같은 helper/설치 prefix의 source4 원문 존재 여부만 확인·source/key/session 등록/flush·host/BPF/GPU/DB/RBAC 변경0이다. 원래 source40파일씩/옛 source·보관92파일/close2 이력 SHA 동일·session/retained/ACK0·Unknown6/보류180/청구0/6quota GPU2 유지다. 공유 physical bucket도 tenant null/cap2/reserved2라 다른 팀만으로 해결되지 않는다. 앞선 별도 팀 질문은 철회됐다.
+관련6파일110수집/실행/통과·새/tmp PG만/잔존0·신규0·audit20·933/SQL66/lock/원본11/동결45/보존35DB 보존·현재 전수0다. 현재P1 실제 차단은 더 높은 kubeconfig나 꺼진 노드 문제가 아니다. 재개 전 원래 적격 자료 또는 실제 독립 GPU 수용 자원/정상 quota·Credit·권한을 확인해야 한다. 같은 GPU의 새 namespace/DB/tenant/physical ID·임의 증액/환불은 복구가 아니다. 전체P1→동일P2/P3/RC 목표와 첫 배포판 미완료를 유지한다.
+
+## v0.829 후속 이력 — 연결 복구 확인·같은 transport 계측·Unknown 보존
 
 [환경·실제 결과·다음](../../design/operating-r2-publisher-transport.md) · [검증](../../evidence/operating-r2-publisher-transport-2026-11-01.json).
 workstation1 SSH·세 노드 Ready/같은 UID/boot·기존 API/helper·central replica0를 확인했다. 같은 개발 호스트→기존 Rancher API/기존 kubeconfig로 SSR/SSAR·현재 UID/Ready만 A/B 비교했다. 고정 SSAR 주소 외 자격/목적지/권한 변경0·Secret/Pod/source 재생성·GPU/host 변경0·새/tmp PG만 사용·보존35DB 미기동이다.

@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-01 현재 — SSAR 전송·Unknown 보호 관련9파일357
+## 2026-11-01 현재 — 기존 복구·정산 계약6파일110와 실제 자료 부재 재검증
+
+[시험·실제 증거·차단](../../design/operating-r2-recovery-closure.md) · [검증](../../evidence/operating-r2-recovery-closure-2026-11-01.json).
+고정4743SHA·겹치지 않는 관련6전체파일 **110수집/실행/통과**·신규/실패/오류/skip/중복/잔존 임시PG0·audit20/직전26참조다. 기존 runtime operating review/serving operating settlement/user metering/Unknown recovery audit/operating pair integration/runtime permission API 전체다. 실제 새/tmp PG/CPU/HTTP·원래 pin/raw/review/원장·Credit/claim 결합이며 GPU/커널 양성은 TEST다. 신규 Ruff/mypy/전체 수집/전수0·직전357/옛33,847 합산0이다. 제품·시험 소스 변경0·문서/JSON/링크·비밀/보존 해시 검증을 수행한다.
+별도 실제: API 역할 verify-full READ ONLY의 증거6종0·기존 helper에서 원래 source4 session/retained/ACK0/원래 파일 동일·공식GET4/4/Unknown6·보류180/청구0/공유 physical quota2/2 유지다. 실제 GPU/정산·영속 객체/host/DB 변경0이다. 이 부재를 사용0/반환/새 source 권위로 해석하지 않는다. 현재P1 실제 차단·독립 실제 수용 대상과 정상 admission 조건 또는 원래 적격 자료가 필요하다.
+
+## 2026-11-01 이력 — SSAR 전송·Unknown 보호 관련9파일357
 
 [계약·실제 계측·다음](../../design/operating-r2-publisher-transport.md) · [검증](../../evidence/operating-r2-publisher-transport-2026-11-01.json).
 고정4,741SHA의 겹치지 않는9전체파일 **357수집/실행/통과**·새8·실패/오류/skip/중복/임시PG0·Ruff check/format2·mypy1·audit26다. 성공 뒤 권한 철회/응답 유실/잘못된 kind/중복 JSON 각각 creation true/false8개·기존 journal/UID-CAS/부분 정리·재시작과 새/tmp PG Unknown 보호4개를 포함한다. 이전290/368/33,847은 합산하지 않으며 현재 전체 수집/전수0이다.

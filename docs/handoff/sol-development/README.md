@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 실제 권한 검사 비용 개선·Unknown 회귀 보존
+## v0.829 후속 현재 — 원래 복구 계약 검증 완료·동일 Unknown의 실제 진행 차단
+
+[실제 원인·계약·다음](../../design/operating-r2-recovery-closure.md) · [검증](../../evidence/operating-r2-recovery-closure-2026-11-01.json).
+기존 LWS 정산/복구는 원래 사용량·독립 반환/current와 공통 원장/Credit을 이미 사용한다. 관련6전체파일110수집/실행/통과·신규0/임시PG0·고정4743SHA/audit20·현재 전수0다. 로컬 CPU/HTTP/PG 양성이며 GPU/커널 양성은 TEST다. 제품/공개 script/TEST 변경0·중복 강제 복구 API0이다.
+실제 같은 group의 증거6종0·기존 node source4 session/retained/ACK0·원래92파일/close2·node source/933/SQL66/lock/원본11/동결45/보존35DB 유지·공식GET4/4/Unknown6·보류180/청구0/GPU2 보존이다. 공유 physical quota도2/2라 새 팀만으로 해결되지 않는다. 현재P1 실제 차단이며 원래 적격 자료 또는 실제 독립 GPU 수용 대상/정상 quota·Credit·권한 확인이 필요하다. 사후 원문/pin·새 tenant/DB/physical ID·같은 GPU 별칭/임의 증액 우회0·전체P1→동일P2/P3/RC 목표와 첫 배포판 미완료 유지다.
+
+## v0.829 후속 이력 — 실제 권한 검사 비용 개선·Unknown 회귀 보존
 
 [구현·실제 계측·다음](../../design/operating-r2-publisher-transport.md) · [검증](../../evidence/operating-r2-publisher-transport-2026-11-01.json).
 기존 relay/publisher가 매번 SSAR를 고정 주소로 POST하도록 보정했다. 같은 FD/kubeconfig/TLS·SSR/namespace/node/boot/Ready·CAS/journal·실패 차단을 유지한다. 실제 읽기 전용 A/B 각6회 current 중앙값1,665.67→482.27ms·전체 준비/GPU 수용은 아님·관련9파일357수집/실행/통과/새8·audit26/직전23참조·현재 전수0이다.
