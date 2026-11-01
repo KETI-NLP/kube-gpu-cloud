@@ -1,6 +1,13 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 첫 gateway 복구 수용·단일 소비자/실제 GPU 잔여
+## v0.829 후속 현재 — 중앙 소비자 인계 완료·실제 source/GPU/정산 잔여
+
+[구현·실제 수용·미완료](../../design/operating-user-worker-handoff.md) · [검증](../../evidence/operating-user-worker-handoff-2026-11-01.json).
+중앙 user-worker 한 개의 원래 CREATE/정상 rollout·현재 권한/범위·gateway child를 연결한 공개 CLI를 구현했다. 실제 CAS1/replica1→0·kernel pidfd2 종료·전체 CPU census 잔존0·옛 Pod 자기 역할 DB1→0/활성 명령0·gateway DB 연결1 보존·verify/정확 replay 추가 CAS0·새 watcher0을 수용했다. 실제 GET5/5·SSR2/SSAR4허용8거절·TLS 허용/거절·관련8전체파일506수집/실행/통과/새60·audit113/직전293참조 유지다. 초기 오류와 마지막 출력 경로 실패는 보존·개별 검사 성공과 전체 wrapper 실패를 구분했다. GPU/정산0·현재 전수0·첫 배포판 미완료다.
+**다음 필수 P1-O3/R2:** 단일 gateway를 유지하고 현재 source 신원/boot·승인/TTL/예산을 확인한 뒤 실제 사용자 LWS/GPU 실행의 NRI/raw/archive/headACK/current·유실/재전송/재시작과 독립 allocation/fence 심사를 연결한다. 적격인 동일 실행만 기존 중앙 usage/release·원장·Credit의 비영 원자 정산으로 수용하고 다중노드 결과/진척·ETA/중지·drain을 검증한다. 합성/CPU 종료를 물리 권위로 쓰지 않는다.
+이후 동일P2 공식 설치/사용자 여정 → P3 활성 세대 반복 복구·장애/backup·restore/runbook/고정RC전수다. 완료 중앙 handoff/scope/engine3/RBAC를 다시 만들지 않으며 obsolete 중앙 replica1을 자동 재가동하지 않는다. 과거 Unknown 강제 해제·새 회계·선택 기능 확대0·933/3ab/SQL66/lock/원본11/동결45/보존35DB 유지다.
+
+## v0.829 후속 이력 — 첫 gateway 복구 수용·단일 소비자/실제 GPU 잔여
 
 [구현·실제 수용·미완료](../../design/operating-live-gateway-recovery.md) · [검증](../../evidence/operating-live-gateway-recovery-2026-11-01.json).
 공개 live CLI·실제 CPU/원래 역할 DB 종료0·CAS5·최종 spec scoped10/replay0·새 UID 설정2/replay0·옛8철회/2이미부재/재실행0을 수용했다. 철회 후 child2/restart0·SSR2/SSAR4허용8거절·공식GET5/5·외부TLS/인증·완료 CAS5재검증추가0이다. 관련8파일292통과/새55·audit293·원래/tmp/backup18·933/3ab/SQL66/보존 경계/직전113참조 유지·현재 전수0이다. 초기/중간 오류·소스 변경·전송 종료·미발행 후보/Pod 교체·Ready/child 차이는 기록했다.

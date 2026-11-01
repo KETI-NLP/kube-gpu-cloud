@@ -188,11 +188,15 @@ def save_once(directory, name, value):
 
 
 def _done(directory, value, step):
+    return cas_done(directory, value, step, contract=CONTRACT)
+
+
+def cas_done(directory, value, step, *, contract):
     path = directory / ("done-" + step + ".json")
     if not os.path.lexists(path):
         return False
     expected = dict(
-        contract=CONTRACT,
+        contract=contract,
         plan_sha256=value["plan_sha256"],
         step=step,
         change_sha256=digest(value["changes"][step]),
@@ -202,11 +206,15 @@ def _done(directory, value, step):
 
 
 def _is_desired(row, value, change):
+    return cas_desired(row, value, change, marker=MARKER)
+
+
+def cas_desired(row, value, change, *, marker):
     return (
         row["metadata"].get("uid") == change["uid"]
         and not row["metadata"].get("deletionTimestamp")
         and row.get("spec") == change["desired"]
-        and row["metadata"].get("annotations", {}).get(MARKER) == value["generation"]
+        and row["metadata"].get("annotations", {}).get(marker) == value["generation"]
     )
 
 
@@ -241,7 +249,36 @@ def cas_step(api, directory, value, step):
     There is intentionally no live adapter or automatic retry hidden here.
     """
     validate(value)
-    check(step in ORDER, "StepInvalid")
+    return guarded_cas_step(
+        api,
+        directory,
+        value,
+        step,
+        order=ORDER,
+        contract=CONTRACT,
+        marker=MARKER,
+        quiescence_steps=("policy", "resume-api", "resume-worker"),
+    )
+
+
+def guarded_cas_step(
+    api,
+    directory,
+    value,
+    step,
+    *,
+    order,
+    contract,
+    marker,
+    quiescence_steps=(),
+    before_intent=None,
+):
+    """Shared journal/CAS mechanics; callers validate their own bounded contract.
+
+    This is not a plan validator or an authority. The original gateway entry
+    point still validates its exact contract before reaching this function.
+    """
+    check(step in order, "StepInvalid")
     directory = _directory(directory)
     with journal_guard(directory) as directory_current, _lock(directory):
 
@@ -254,8 +291,14 @@ def cas_step(api, directory, value, step):
                 api.guard_scope_handoff(value)
             directory_current()
 
-        for prior in ORDER[: ORDER.index(step)]:
-            check(_done(directory, value, prior), "PreviousStepIncomplete")
+        def done(name):
+            return cas_done(directory, value, name, contract=contract)
+
+        def desired(row, change):
+            return cas_desired(row, value, change, marker=marker)
+
+        for prior in order[: order.index(step)]:
+            check(done(prior), "PreviousStepIncomplete")
         current()
         change = value["changes"][step]
         row = api.get(change["key"])
@@ -266,19 +309,17 @@ def cas_step(api, directory, value, step):
             and not row["metadata"].get("deletionTimestamp"),
             "TargetChanged",
         )
-        if _done(directory, value, step):
+        if done(step):
             later = [
                 value["changes"][s]
-                for s in ORDER[ORDER.index(step) + 1 :]
-                if value["changes"][s]["key"] == change["key"] and _done(directory, value, s)
+                for s in order[order.index(step) + 1 :]
+                if value["changes"][s]["key"] == change["key"] and done(s)
             ]
-            check(
-                any(_is_desired(row, value, c) for c in [change, *later]), "CompletedStateChanged"
-            )
+            check(any(desired(row, c) for c in [change, *later]), "CompletedStateChanged")
             return dict(
                 step=step, CAS=0, completed_replay=True, accounting_or_fence_authority=False
             )
-        if step in ("policy", "resume-api", "resume-worker"):
+        if step in quiescence_steps:
             api.require_quiescence(value)
         intent_path = directory / ("intent-" + step + ".json")
         if os.path.lexists(intent_path):
@@ -287,7 +328,7 @@ def cas_step(api, directory, value, step):
             check(
                 intent
                 == dict(
-                    contract=CONTRACT,
+                    contract=contract,
                     operator_plan_sha256=value["plan_sha256"],
                     step=step,
                     body=request,
@@ -297,25 +338,28 @@ def cas_step(api, directory, value, step):
                 and request.get("spec") == change["desired"]
                 and request["metadata"].get("uid") == change["uid"]
                 and request["metadata"].get("resourceVersion")
-                and request["metadata"].get("annotations", {}).get(MARKER) == value["generation"],
+                and request["metadata"].get("annotations", {}).get(marker) == value["generation"],
                 "IntentChanged",
             )
-            check(_is_desired(row, value, change), "OutcomeUnknownNoResend")
+            check(desired(row, change), "OutcomeUnknownNoResend")
             count = 0
         else:
             check(row.get("spec") == change["original"], "SpecChanged")
             request = copy.deepcopy(row)
             request.pop("status", None)
             request["metadata"].pop("managedFields", None)
-            request["metadata"].setdefault("annotations", {})[MARKER] = value["generation"]
+            request["metadata"].setdefault("annotations", {})[marker] = value["generation"]
             request["spec"] = copy.deepcopy(change["desired"])
             check(request["metadata"].get("resourceVersion"), "VersionMissing")
             current()
             api.dry_run(request)
             directory_current()
-            _intent(directory, value, step, request, contract=CONTRACT)
+            if before_intent is not None:
+                before_intent()
+                current()
+            _intent(directory, value, step, request, contract=contract)
             current()
-            if step in ("policy", "resume-api", "resume-worker"):
+            if step in quiescence_steps:
                 api.require_quiescence(value)
             before = api.get(change["key"])
             check(
@@ -333,12 +377,12 @@ def cas_step(api, directory, value, step):
         current()
         after = api.get(change["key"])
         directory_current()
-        check(after and _is_desired(after, value, change), "ReadbackChanged")
+        check(after and desired(after, change), "ReadbackChanged")
         save_once(
             directory,
             "done-" + step + ".json",
             dict(
-                contract=CONTRACT,
+                contract=contract,
                 plan_sha256=value["plan_sha256"],
                 step=step,
                 change_sha256=digest(change),

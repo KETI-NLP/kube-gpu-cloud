@@ -1,6 +1,13 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — gateway 새 UID 복구·원래/미발행 이력 보존
+## v0.829 후속 현재 — 중앙 user-worker 퇴역·gateway 단일 소비자 유지
+
+[환경·운영 복구·다음](../../design/operating-user-worker-handoff.md) · [검증](../../evidence/operating-user-worker-handoff-2026-11-01.json).
+세 노드 Ready/W1 같은 UID·boot를 확인했다. 기존 승인 hostPID/RO toolkit helper에서 공개 코드만 메모리 실행해 원래 CPU 컨테이너2의 pidfd 종료·완전 census 잔존0과 자기 역할 옛 Pod DB 연결1→0을 확인했다. 중앙 user-worker Deployment efee8455는 같은 UID/원래 spec의 replica만0·gateway 두 UID/restart0·DB 연결1·API/범위 worker/DB/PVC는 유지다. GPU/reset/reboot/host 설정/RBAC/DB 데이터/Unknown/Credit 변경0이다.
+원래 handoff /tmp0700·계획0600과 backup 마운트의 같은 SHA 사본1·원래 내구 intent/done·CPU/DB 증거를 보존했다. 사본은 원래 디렉터리/현재 권위를 대체하지 않는다. verify/정확 replay 추가CAS0·새 watcher0이다. 효과가 불명확하면 원래 intent/현재 UID/spec를 확인하며 자동 재전송하거나 옛 중앙 replica1을 복구하지 않는다. 모든 자기 TLS forward/임시 DSN/CA 정리·시험 PG 잔여0·933/3ab/SQL66/원본11/동결45/보존35DB/직전293참조 유지다.
+다음은 동일 gateway의 실제 source/NRI/GPU/LWS/독립 권위·기존 비영 정산/다중노드→동일P2/P3 활성 세대 반복 복구/고정RC전수다. CPU 종료를 GPU 물리 반환·fence로 확대하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — gateway 새 UID 복구·원래/미발행 이력 보존
 
 [환경·운영 복구·다음](../../design/operating-live-gateway-recovery.md) · [검증](../../evidence/operating-live-gateway-recovery-2026-11-01.json).
 현재 자격/세 노드 Ready/W1 같은 UID·boot/SSH 정상·원래 R2 DB/PVC/worker 유지다. 승인된 기존 hostPID/RO helper에 공개 CPU 코드만 메모리 실행·host/GPU/reset/reboot/Unknown 수동 변경0이다. 실제 CPU/자기 역할 TLS DB 종료0→CAS5→같은 정책 새 scoped10→새 UID 설정2·child2/restart0/실제 TLS/제한 접근/정확 replay를 수용했다. 중앙 user-worker replica1이므로 다음은 실제 종료/단일 소비자 handoff이며 GPU 명령은 아직 발행하지 않는다.

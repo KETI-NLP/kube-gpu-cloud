@@ -1,6 +1,13 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-01 현재 — live 복구 관련8파일292·별도 실제 수용
+## 2026-11-01 현재 — 중앙 worker 인계 관련8파일506·별도 실제 수용
+
+[계약·실패 구분·다음](../../design/operating-user-worker-handoff.md) · [검증](../../evidence/operating-user-worker-handoff-2026-11-01.json).
+최종 관련8전체파일 **506수집/506실행/506통과**·새60·실패/오류/skip/중복/임시PG0·같은4,729SHA/exit0·Ruff4/mypy3·audit113이다. 새/tmp PG의 실제 TLS/역할·자기 로컬 프로세스 pidfd와 합성 Kubernetes CAS/유실/현재 권한·UID/원본·경쟁/재개 시험을 구분한다. 초기126통과14준비오류 두 번(DNS 이름/누락 import)·초기126/중간140/선택14는 최종에 더하지 않는다. 독립 pytest 호출의 모듈 경로 오류와 운영 wrapper import/인터프리터 오류도 보존한다.
+실제 별도 증거는 중앙 replica1→0 CAS1·원래 kernel pidfd2 종료·완전 census 두 번 각각595개 조회/잔존0·옛 Pod 자기 역할 DB1→0/활성 명령0·gateway 연결1 보존이다. verify/정확 replay를 포함한 세 번의 CPU/DB 재검증·추가CAS0/새watcher0·공식CLI GET5/5·SSR2/SSAR4허용8거절·HTTP200/401/200/잘못된 CA·이름 TLS거절을 확인했다. wrapper 마지막 출력 오류는 전체 실패로 보존하고 저장된 개별 결과와 현재 UID를 독립 확인했다.
+프로젝트 전체 수집/전수는 이번에 실행하지 않았다. 옛33,847은6ead 이력이다. 다음은 실제 source/NRI/GPU/LWS/독립 권위/기존 비영 정산/다중노드→동일P2/P3 활성 세대 반복 복구/고정RC전수다. CPU/합성 증거를 GPU 반환이나 정산 수용으로 가산하지 않는다.
+
+## 2026-11-01 이력 — live 복구 관련8파일292·별도 실제 수용
 
 [계약·실패 구분·다음](../../design/operating-live-gateway-recovery.md) · [검증](../../evidence/operating-live-gateway-recovery-2026-11-01.json).
 최종 관련8전체파일292수집/실행/통과·새55·실패/오류/skip/중복/임시PG0·같은4,725SHA/exit0·Ruff4/mypy2·audit293다. 초기30통과5실패(TEST subject)·sandbox30/40통과·각PG준비오류5·중간45·실행 중 소스 변경으로 고정 수용하지 않은282/283·빠른10/9는 최종에 더하지 않는다. 로컬 새/tmpPG/TLS·합성 Kubernetes와 실제 pilot 증거를 구분·현재 프로젝트 전수0·옛33,847은6ead 이력이다.

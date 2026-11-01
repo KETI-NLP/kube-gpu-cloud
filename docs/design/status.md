@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — gateway 실제 복구·새 UID/TLS/제한 접근 수용
+# v0.829 후속 현재 — 중앙 user-worker 실제 종료·단일 gateway 소비자 인계 수용
+
+[계약·실제 결과·미완료](operating-user-worker-handoff.md) · [검증](../evidence/operating-user-worker-handoff-2026-11-01.json).
+기존 CPU 관측/내구 CAS 코어를 재사용한 공개 인계 CLI를 구현했다. 원래 CREATE/정상 rollout·현재 scope/catalog/승인·gateway child를 대조하고 중앙 user-worker 한 개만 UID/RV CAS1로 replica1→0 전환했다. kernel pidfd 두 컨테이너 종료·완전 CPU census 두 번 잔존0·원래 Pod IP의 자기 역할 DB 연결1→0·활성 명령0을 확인했다. gateway DB 연결1/기존 두 Pod UID·restart0 유지·verify와 정확 replay 추가 CAS0·새 watcher0이다. API/DB/PVC/RBAC/GPU/원장/Credit 변경0·GPU 반환/정산 권위 false다.
+관련8전체파일 **506수집/실행/통과**·신규60·실패/오류/skip/중복/임시PG0·같은4,729SHA/exit0·Ruff4/mypy3·audit113/직전293참조 유지다. 실제 공식CLI GET5/5·SSR2/SSAR4허용8거절·TLS200/401/200/잘못된 CA·이름 거절을 독립 확인했다. 초기 fixture 오류14씩 두 번·wrapper import/인터프리터 오류·검사 결과 저장 후 마지막 출력 경로 오류는 보존/미가산이다. 933/3ab/SQL66/lock/원본11/동결45/보존35DB 유지·현재 프로젝트 전수0·옛33,847은6ead 이력이다.
+다음 **P1-O3/R2**는 현재 source/boot/승인/TTL/예산 아래 실제 NRI/raw/archive/headACK/current/유실·재전송·재시작을 사용자 GPU/LWS에 연결하고, 독립 allocation/fence·기존 비영 원자 정산/다중노드를 수용한다. 이후 동일P2 공식 여정·P3 활성 세대 반복 복구/runbook/고정RC전수다. 완료된 중앙 소비자 인계/권한 설치를 반복하거나 옛 replica1을 자동 복구하지 않는다. 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — gateway 실제 복구·새 UID/TLS/제한 접근 수용
 
 [구현·실패 기록·미완료](operating-live-gateway-recovery.md) · [검증](../evidence/operating-live-gateway-recovery-2026-11-01.json).
 공개 live CLI·기존 코어/Installer로 실제 CPU/원래 역할 DB 종료0→CAS5→최종 spec scoped10/replay0→새 UID 설정2/replay0를 수용했다. 옛 미사용10 중8 UID 철회/2이미부재/재실행삭제0·철회 후 SSR2/SSAR4허용8거절·서버child2/restart0·공식CLI GET5/5·TLS/HTTP200·401/잘못된 CA·이름 거절·완료CAS5재검증추가0이다. 같은 Draft1/Ready scope/quota예약0/Credit held0·중앙 원래 user-worker replica1 유지·GPU/정산0이다.

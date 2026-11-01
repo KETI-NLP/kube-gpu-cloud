@@ -1,4 +1,4 @@
-"""CPU scope-worker exit observation, never GPU return or fencing authority.
+"""Managed CPU worker exit observation, never GPU return or fencing authority.
 
 The bounded watcher runs only in the already-approved host-PID helper. It pins
 each CRI-running container's host process with a kernel pidfd before a caller's
@@ -21,6 +21,10 @@ from uuid import UUID
 CONTRACT = "gpu-platform-pilot-cpu-consumer-exit/v1"
 NAME = "gpu-platform-serving-scope-worker"
 CONTAINERS = {"product", "refresh-route-token"}
+PROFILES = {
+    NAME: "gpu-platform-scope-provisioner",
+    "gpu-platform-user-serving-worker": "gpu-platform-route",
+}
 HEX = re.compile(r"[a-f0-9]{64}\Z")
 
 
@@ -47,7 +51,7 @@ def validate(target):
         and target["contract"] == CONTRACT
         and target["namespace"].startswith("gpu-platform-pilot-release-")
         and re.fullmatch(r"[a-z0-9-]{1,63}", target["namespace"])
-        and target["pod_name"].startswith(NAME + "-")
+        and any(target["pod_name"].startswith(name + "-") for name in PROFILES)
         and re.fullmatch(r"[a-z0-9-]{1,253}", target["pod_name"])
         and re.fullmatch(r"[a-z0-9-]{1,63}", target["node"])
         and HEX.fullmatch(target["pod_spec_sha256"])
@@ -72,7 +76,12 @@ def capture(pod, node, image_id):
         not pod["metadata"].get("deletionTimestamp")
         and status.get("phase") == "Running"
         and spec["nodeName"] == node["metadata"]["name"]
-        and spec.get("serviceAccountName") == "gpu-platform-scope-provisioner"
+        and spec.get("serviceAccountName")
+        in {
+            account
+            for name, account in PROFILES.items()
+            if pod["metadata"]["name"].startswith(name + "-")
+        }
         and not any(
             spec.get(k) for k in ("hostPID", "hostNetwork", "hostIPC", "ephemeralContainers")
         )
@@ -266,23 +275,9 @@ def verify_exit(target, armed, exited):
 
 
 def database_sample(connection, role, server_name, ca_file, ca_sha256):
-    import hashlib
-
-    from psycopg.pq import TransactionStatus
     from psycopg.rows import dict_row
 
-    check(re.fullmatch(r"[a-z_][a-z0-9_]{0,62}", role), "DatabaseRoleInvalid")
-    values = connection.info.get_parameters()
-    check(
-        connection.info.transaction_status == TransactionStatus.IDLE
-        and values["user"] == role
-        and values["host"] == server_name
-        and values["sslmode"] == "verify-full"
-        and values["sslrootcert"] == str(ca_file)
-        and connection.pgconn.ssl_in_use
-        and hashlib.sha256(Path(ca_file).read_bytes()).hexdigest() == ca_sha256,
-        "DatabaseIdentityChanged",
-    )
+    database_identity(connection, role, server_name, ca_file, ca_sha256)
     with connection.transaction():
         with connection.cursor(row_factory=dict_row) as cursor:
             cursor.execute("SET TRANSACTION READ ONLY")
@@ -310,6 +305,95 @@ def database_sample(connection, role, server_name, ca_file, ca_sha256):
         read_only_transaction=True,
         physical_release_or_fence_authority=False,
     )
+
+
+def database_identity(connection, role, server_name, ca_file, ca_sha256):
+    import hashlib
+
+    from psycopg.pq import TransactionStatus
+
+    check(re.fullmatch(r"[a-z_][a-z0-9_]{0,62}", role), "DatabaseRoleInvalid")
+    values = connection.info.get_parameters()
+    check(
+        connection.info.transaction_status == TransactionStatus.IDLE
+        and values["user"] == role
+        and values["host"] == server_name
+        and values["sslmode"] == "verify-full"
+        and values["sslrootcert"] == str(ca_file)
+        and connection.pgconn.ssl_in_use
+        and hashlib.sha256(Path(ca_file).read_bytes()).hexdigest() == ca_sha256,
+        "DatabaseIdentityChanged",
+    )
+
+
+def serving_sample(connection, role, server_name, ca_file, ca_sha256, retired_address):
+    """Own-role old-Pod sessions only; gateway sessions and Unknown stay intact."""
+    import ipaddress
+
+    from psycopg.rows import dict_row
+
+    check(str(ipaddress.IPv4Address(retired_address)) == retired_address, "AddressInvalid")
+    database_identity(connection, role, server_name, ca_file, ca_sha256)
+    with connection.transaction():
+        with connection.cursor(row_factory=dict_row) as cursor:
+            cursor.execute("SET TRANSACTION READ ONLY")
+            check(
+                cursor.execute("SHOW transaction_read_only").fetchone()["transaction_read_only"]
+                == "on",
+                "DatabaseReadOnlyRequired",
+            )
+            me = cursor.execute(
+                "SELECT current_user AS role,pg_backend_pid() AS pid,clock_timestamp() AS at"
+            ).fetchone()
+            check(me["role"] == role, "DatabaseRoleChanged")
+            peers = cursor.execute(
+                "SELECT pid,backend_start,client_addr::text AS client_addr,state FROM pg_catalog.pg_stat_activity WHERE usename=current_user AND pid<>pg_backend_pid() AND client_addr=%s::inet ORDER BY pid",
+                (retired_address,),
+            ).fetchall()
+            active = cursor.execute(
+                "SELECT count(*) AS count FROM control.serving_commands WHERE state IN ('Ready','Issued')"
+            ).fetchone()["count"]
+            retained = cursor.execute(
+                "SELECT pid,client_addr::text AS client_addr FROM pg_catalog.pg_stat_activity WHERE usename=current_user AND pid<>pg_backend_pid() AND client_addr IS DISTINCT FROM %s::inet ORDER BY pid",
+                (retired_address,),
+            ).fetchall()
+    return dict(
+        role=role,
+        at=me["at"].isoformat(),
+        other_sessions=[dict(r, backend_start=r["backend_start"].isoformat()) for r in peers],
+        active_serving_commands=active,
+        retired_address=retired_address,
+        same_role_other_sessions=[dict(r) for r in retained],
+        verify_full_TLS=True,
+        read_only_transaction=True,
+        physical_release_or_fence_authority=False,
+    )
+
+
+def retired_census(
+    target, *, visibility, ready, census, boot, clock=time.monotonic, pause=time.sleep, seconds=60
+):
+    """Complete post-exit CPU view, also usable after a lost watcher response."""
+    validate(target)
+    check(type(seconds) is int and 1 <= seconds <= 120, "WatchBoundInvalid")
+    visibility()
+    started = clock()
+    samples: list[dict] = []
+    while True:
+        check(boot() == target["boot_id"], "BootChanged")
+        ready()
+        row = census([target["pod_uid"]])
+        check(boot() == target["boot_id"] and row["scanned"] > 0, "CensusChanged")
+        samples = [] if row["matching_CPU_processes"] else [*samples, row]
+        if len(samples) == 2:
+            return dict(
+                contract=CONTRACT,
+                target=target,
+                complete_censuses=samples,
+                physical_release_or_fence_authority=False,
+            )
+        check(clock() - started < seconds, "ConsumersRemain")
+        pause(1)
 
 
 def verify_quiet(target, armed, exited, database):

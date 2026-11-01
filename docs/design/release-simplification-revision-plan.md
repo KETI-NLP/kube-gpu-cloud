@@ -1,6 +1,13 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 기존 current/원장 재사용으로 첫 실제 복구 수용
+## v0.829 후속 현재 — 기존 CPU/내구 CAS 재사용·중앙 소비자 인계 수용
+
+[구현·실제 결과·미완료](operating-user-worker-handoff.md) · [검증](../evidence/operating-user-worker-handoff-2026-11-01.json).
+새 상태 권위/회계기 없이 기존 CPU capture/pidfd·전체 census·원래 CREATE/정상 rollout·현재 scope/catalog·내구 CAS를 재사용했다. 공개 prepare/pause/verify로 중앙 user-worker 한 개만 실제 CAS1/replica0·CPU2 종료/옛 Pod 자기 역할 DB1→0을 수용하고 공유 역할의 정상 gateway 연결1은 보존했다. 정확 replay 추가CAS0/새watcher0·기존 gateway UID/키/DB/PVC/RBAC 유지·GPU/정산 권위 false다.
+관련8전체파일506통과/새60·같은4,729SHA/임시PG0·audit113/직전293참조·제품/보존 경계 유지·현재 전수0이다. 초기 fixture 오류14씩 두 번·운영 wrapper/인터프리터 오류·마지막 출력 경로 오류를 보존하고 개별 검사 성공을 전체 wrapper 성공으로 바꾸지 않았다.
+다음은 단일 gateway에서 실제 source/NRI/GPU/LWS/독립 심사·기존 비영 정산/다중노드→동일P2/P3 활성 세대 반복 복구/고정RC전수다. 완료 중앙 인계·권한 설치 반복/obsolete replica1 자동 복구·선택 기능 확대0·첫 배포판 종료 조건은 유지한다.
+
+## v0.829 후속 이력 — 기존 current/원장 재사용으로 첫 실제 복구 수용
 
 [구현·실제 결과·미완료](operating-live-gateway-recovery.md) · [검증](../evidence/operating-live-gateway-recovery-2026-11-01.json).
 기존 코어 CAS/Installer·원래 CREATE·분리 DB read-only/current owner·catalog current/UID를 재사용한 live CLI를 구현했다. 소비자 hash를 완화하지 않고 최종 CAS spec을 정상 catalog로 pin·실제 CPU/DB 종료0·CAS5·scoped10·새 UID 설정2/replay0·옛8철회/2부재·실제 child/TLS/CLI/제한 접근을 수용했다. 독립 회계·새 host observer·GPU reset/기한 완화0이다.

@@ -1,6 +1,13 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — gateway 새 UID 실제 복구·제한 접근 수용
+## v0.829 후속 현재 — 중앙 user-worker 종료·단일 소비자 실제 인계
+
+[구현·실제 결과·다음](../../design/operating-user-worker-handoff.md) · [검증](../../evidence/operating-user-worker-handoff-2026-11-01.json).
+공개 prepare/pause/verify와 기존 CREATE/정상 rollout/current·CPU 관측·내구 CAS를 연결했다. 실제 중앙 user-worker만 CAS1/replica0·pidfd2 종료/완전 census 잔존0/자기 역할 옛 Pod DB1→0·활성 명령0·gateway 연결1과 기존 UID 유지·정확 replay 추가CAS0이다. 공식CLI GET5/5·자체 SSR2/SSAR4허용8거절·TLS 허용/거절을 독립 확인·GPU/정산 권위 false다.
+관련8전체파일506수집/실행/통과·신규60·같은4,729SHA·실패/오류/skip/중복/임시PG0·Ruff4/mypy3·audit113/직전293참조 보존이다. fixture 준비 오류14씩 두 번·wrapper/인터프리터/마지막 출력 경로 오류는 보존/미가산·제품933/3ab/SQL66/보존 경계 유지·현재 전수0이다.
+다음 P1-O3/R2는 같은 단일 gateway에서 실제 source/NRI/raw/archive/headACK/current/유실·재시작/GPU/LWS·독립 allocation/fence·기존 비영 정산/다중노드다. 이어 동일P2/P3/고정RC전수·첫 배포판 미완료다. 완료 인계나 권한 생성 반복0·옛 중앙 replica1 자동 복구0이다.
+
+## v0.829 후속 이력 — gateway 새 UID 실제 복구·제한 접근 수용
 
 [구현·실제 결과·다음](../../design/operating-live-gateway-recovery.md) · [검증](../../evidence/operating-live-gateway-recovery-2026-11-01.json).
 공개 live CLI·기존 원장/코어로 실제 CPU/원래 역할 DB 종료0·CAS5·후속 scoped10/replay0·새 UID 설정2/replay0·옛8철회/2이미부재/재실행0을 수용했다. 철회 후 서버child2/restart0·SSR2/SSAR4허용8거절·공식GET5/5·TLS/인증200·401/잘못된 CA·이름 거절·완료 CAS재검증추가0이다. 중앙 원래 user-worker replica1·quota예약0/Credit held0 유지·GPU/정산0이다.
