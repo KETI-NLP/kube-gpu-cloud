@@ -14,6 +14,7 @@ from test_pilot_database_restart import admitted as admitted
 from test_pilot_gateway_bundle import GraphRemote, install_fixture
 from test_pilot_gateway_bundle import prepared as prepared
 from test_pilot_gateway_bundle import value as bundle_value
+from test_pilot_gateway_scope_handoff import case as case
 
 from scripts import install_release_pilot_bundle as install
 from scripts import pilot_gateway_recovery as core
@@ -30,6 +31,121 @@ def put(path, value):
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+@pytest.fixture
+def successor_case(case):
+    # Both original fixtures create their own journal named history. Keep the
+    # independently rendered scope case and recovery graph in separate roots.
+    original = case.prepared.tmp
+    separate = original / "successor-recovery-inputs"
+    separate.mkdir(mode=0o700)
+    case.prepared.tmp = separate
+    try:
+        yield case
+    finally:
+        case.prepared.tmp = original
+
+
+@pytest.fixture
+def successor(successor_case, live, monkeypatch):
+    from contextlib import contextmanager
+
+    from scripts import pilot_gateway_scope_destinations as destinations
+
+    case = successor_case
+    assert case.parent == live.parent
+    directory = case.prepared.tmp / "engine-destinations"
+    directory.mkdir(mode=0o700)
+    descriptor = dict(
+        contract=destinations.CONTRACT,
+        bundle=str(live.args.bundle),
+        bundle_sha256=live.args.bundle_sha256,
+        history=str(live.args.history),
+        history_sha256=live.args.history_sha256,
+        target=live.args.target,
+        target_sha256=live.args.target_sha256,
+        subject=live.args.expected_subject,
+        handoff=case.value,
+        objects_sha256=[digest(o) for o in destinations.selected(case.parent, case.value)],
+    )
+    descriptor["sha256"] = digest(descriptor)
+    put(directory / destinations.PLAN, descriptor)
+    monkeypatch.setattr(
+        destinations, "_target", lambda _: dict(cluster_uid=case.parent["plan"]["cluster_uid"])
+    )
+    history = install.Installer(
+        directory,
+        dict(
+            contract=destinations.CONTRACT,
+            plan_sha256=descriptor["sha256"],
+            namespace=case.parent["plan"]["namespace"],
+        ),
+    )
+    for obj in destinations.selected(case.parent, case.value):
+        history.create(obj, live.graph)
+    history.close()
+    old = case.parent["plan"]["execution_namespace"]["name"]
+    for key in list(live.graph.objects):
+        if key[1] == old or key == ("Namespace", "", old):
+            live.graph.objects.pop(key)
+    pin = case.value["execution_namespace"]
+    live.graph.objects[("Namespace", "", pin["name"])] = dict(
+        metadata=dict(name=pin["name"], uid=pin["uid"])
+    )
+    state = dict(guards=0, allowed=True)
+
+    def guard(_):
+        state["guards"] += 1
+        preparation.check(state["allowed"], "TESTCurrentScopeRevoked")
+
+    @contextmanager
+    def current(*_):
+        guard([])
+        yield case.parent, SimpleNamespace(current_handoff=case.value, guard=guard)
+
+    monkeypatch.setattr(destinations, "live", current)
+    live.args.destinations_directory = directory
+    live.args.destinations_history_sha256 = sha(directory / "install-history.sqlite")
+    live.args.database_url_file = "TEST role path never a SQL writer"
+    return SimpleNamespace(live=live, case=case, state=state, descriptor=descriptor)
+
+
+def test_successor_recovery_preparation_uses_three_new_CREATE_proofs_and_never_old_namespace(
+    successor,
+):
+    live = successor.live
+    proof = preparation.prepare(live.args, remote_class=live.remote)
+    value = core.validate(gateway.read(live.args.directory / "recovery-plan.json"))
+    assert (
+        value["current_plan"]["execution_namespace"] == successor.case.value["execution_namespace"]
+    )
+    assert (
+        value["scope_handoff"] == successor.case.value
+        and proof["current_scope_owner_and_approval_verified"]
+    )
+    assert proof["resource_writes"] == 0 and not proof["runtime_or_DB_quiescence"]
+    assert successor.state["guards"] >= 4
+
+
+@pytest.mark.parametrize("fault", ["missing-argument", "history-bytes", "UID", "current-approval"])
+def test_successor_preparation_refuses_incomplete_or_stale_destination_authority(successor, fault):
+    live = successor.live
+    if fault == "missing-argument":
+        live.args.database_url_file = None
+    elif fault == "history-bytes":
+        with (live.args.destinations_directory / "install-history.sqlite").open("ab") as stream:
+            stream.write(b"changed")
+    elif fault == "UID":
+        from scripts import pilot_gateway_scope_destinations as destinations
+
+        obj = destinations.selected(successor.case.parent, successor.case.value)[0]
+        live.graph.objects[tuple(install.object_key(obj))]["metadata"]["uid"] = str(uuid4())
+    else:
+        successor.state["allowed"] = False
+    with pytest.raises(ValueError):
+        preparation.prepare(live.args, remote_class=live.remote)
+    assert not (live.args.directory / "recovery-plan.json").exists()
 
 
 @pytest.fixture

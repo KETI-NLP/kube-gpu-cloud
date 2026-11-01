@@ -1,6 +1,13 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — CPU 양성 종료 후 같은 프로젝트 후속 실행영역 복구
+## v0.829 후속 현재 — engine3 CREATE 원장·후속 범위 복구 계획 보존
+
+[현재 상태·보존·다음](../../design/operating-scope-destinations.md) · [검증](../../evidence/operating-scope-destinations-2026-11-01.json).
+현재 인증/세 노드 Ready·같은 R2·새 namespace a5e8e020를 확인했다. scope3a782eca/Ready3·옛Absent134·정책3/quota예약0/Credit1M/held0·원래 worker 전체 spec/DB Pod UID/PVC/boot는 전후 동일하다. 새 engine immutable Secret/GET Role/Binding3개 CREATE와 같은 UID 재실행추가0·원래 키 bytes 보존을 수용했다. host/GPU/Unknown 변경0이다.
+공식 GET-only 복구 준비는 두 원래 설치 원장 SHA와 새3 원장46bf2446을 고정·현재 DB 승인/11UID·peer를 검증했다. 계획cff642f7의 원래 `/tmp`0700/0600 출력과 backup 마운트의 같은 SHA 사본을 보존했다. 사본/저장된 계획은 현재 권위나 원래 디렉터리 대체물이 아니다. 모든 자기 TLS-forward/임시 DSN/CA는 정리·로컬 PG 잔여0이다. gateway CAS/새 설정 활성화/소비자 종료·GPU/정산 미수용이다.
+관련270통과/새31·audit113·933/3ab/SQL66/lock/원본11/동결45/보존35DB·직전164참조·두 원래 원장 유지다. 초기fixture오류5/부분110통과와 자기중단 정리 예외는 보존/미가산이다. 다음은 route/catalog consumer CAS 계보·공식 live 복구/CPU·DB 종료/새 UID 활성화·유실/replay→실제P1→동일P2/P3/RC다. 완료3개를 재생성하거나 과거 Unknown을 우회하지 않는다.
+
+## v0.829 후속 이력 — CPU 양성 종료 후 같은 프로젝트 후속 실행영역 복구
 
 [현재 환경·증거·다음](../../design/operating-scope-owner-successor.md) · [검증](../../evidence/operating-scope-owner-successor-2026-11-01.json).
 현재 인증/세 노드 Ready·W1 같은 UID/boot를 확인했다. 기존 승인 hostPID helper·host Python만 사용·설치/권한/host/GPU 변경0이다. 원래 scope-worker만 CAS1→0/두 kernel pidfd 종료/원래 역할 verify-full 읽기 전용 DB 연결1→0·명령0→정상 owner 후속3a782eca/Ready3·11객체/named4→CAS0→1로 복구했다. 원래 Deployment UID/전체 spec·새 Pod4b185f59 Ready/restart0·자체4허용6거절이다.

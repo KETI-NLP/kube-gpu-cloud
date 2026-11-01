@@ -286,8 +286,25 @@ def peer_objects(remote, parent, product_history, documents):
     return result
 
 
-def snapshot(remote, parent, gateway_history, product_history, documents):
+def snapshot(
+    remote,
+    parent,
+    gateway_history,
+    product_history,
+    documents,
+    *,
+    scope_handoff=None,
+    destination_history=None,
+):
     plan = copy.deepcopy(parent["plan"])
+    desired_initial = parent["initial"]
+    if scope_handoff is not None:
+        from scripts import pilot_gateway_scope_handoff as handoff
+
+        check(destination_history is not None, "DestinationHistoryRequired")
+        handoff.validate(parent, scope_handoff)
+        plan["execution_namespace"] = scope_handoff["execution_namespace"]
+        desired_initial = handoff.initial_objects(parent, scope_handoff)
     for pin in (plan["product_namespace"], plan["execution_namespace"]):
         row = remote.get(["Namespace", "", pin["name"]])
         check(
@@ -297,7 +314,17 @@ def snapshot(remote, parent, gateway_history, product_history, documents):
             "PreservedNamespaceChanged",
         )
     install.Kubernetes.guard(remote, gateway_history.events)
-    originals = [gateway.owned(gateway_history, remote, obj) for obj in parent["initial"]]
+    originals = [
+        gateway.owned(
+            destination_history
+            if scope_handoff is not None
+            and obj["metadata"].get("namespace") == plan["execution_namespace"]["name"]
+            else gateway_history,
+            remote,
+            obj,
+        )
+        for obj in desired_initial
+    ]
     check(all(not o["metadata"].get("deletionTimestamp") for o in originals), "AnchorDeleting")
     node = remote.get(["Node", "", plan["node"]["name"]])
     check(
@@ -360,6 +387,53 @@ def snapshot(remote, parent, gateway_history, product_history, documents):
     return plan, originals, retired
 
 
+def successor_inputs(stack, args, parent):
+    names = ("destinations_directory", "destinations_history_sha256", "database_url_file")
+    values = [getattr(args, name, None) for name in names]
+    if not any(values):
+        return None, None, lambda: None
+    check(all(values), "DestinationInputsIncomplete")
+    from scripts import pilot_gateway_scope_destinations as destinations
+
+    directory = Path(args.destinations_directory)
+    descriptor = install.unique_json(
+        read_private(directory / destinations.PLAN, maximum=recovery.MAX_PRIVATE)
+    )
+    check(destinations.validate(descriptor) == parent, "DestinationParentChanged")
+    check(
+        Path(descriptor["history"]) == Path(args.history).resolve()
+        and descriptor["history_sha256"] == args.history_sha256
+        and descriptor["target_sha256"] == args.target_sha256
+        and descriptor["subject"] == args.expected_subject,
+        "DestinationContextChanged",
+    )
+    history, history_current = stack.enter_context(
+        original_history(directory, args.destinations_history_sha256)
+    )
+    check(
+        history.header
+        == dict(
+            contract=destinations.CONTRACT,
+            plan_sha256=descriptor["sha256"],
+            namespace=parent["plan"]["namespace"],
+        ),
+        "DestinationHistoryChanged",
+    )
+    _, remote = stack.enter_context(
+        destinations.live(descriptor, args.kubeconfig, args.database_url_file)
+    )
+    proposal = copy.deepcopy(remote.current_handoff)
+
+    def current():
+        history_current()
+        remote.guard([])
+        destinations.compatible(proposal, remote.current_handoff)
+        history_current()
+
+    current()
+    return proposal, history, current
+
+
 def prepare(args, *, remote_class=ReadOnlyRemote):
     parent = gateway.load_bundle(args.bundle, args.bundle_sha256)
     target = _target(args.target)
@@ -411,6 +485,14 @@ def prepare(args, *, remote_class=ReadOnlyRemote):
             )
 
         output_current()
+        proposal, destination_history, destination_current = successor_inputs(stack, args, parent)
+        execution = (
+            proposal["execution_namespace"]
+            if proposal is not None
+            else parent["plan"]["execution_namespace"]
+        )
+        remote_plan = copy.deepcopy(parent["plan"])
+        remote_plan["execution_namespace"] = execution
         fd = _private_regular(args.kubeconfig)
         stack.callback(os.close, fd)
         remote = remote_class(
@@ -422,18 +504,36 @@ def prepare(args, *, remote_class=ReadOnlyRemote):
                 p["name"]: p["uid"]
                 for p in (
                     parent["plan"]["product_namespace"],
-                    parent["plan"]["execution_namespace"],
+                    execution,
                 )
             },
-            plan=parent["plan"],
+            plan=remote_plan,
             allowed=[],
         )
-        first = snapshot(remote, parent, gh, ph, documents)
+        first = snapshot(
+            remote,
+            parent,
+            gh,
+            ph,
+            documents,
+            scope_handoff=proposal,
+            destination_history=destination_history,
+        )
+        destination_current()
         gcurrent()
         pcurrent()
-        second = snapshot(remote, parent, gh, ph, documents)
+        second = snapshot(
+            remote,
+            parent,
+            gh,
+            ph,
+            documents,
+            scope_handoff=proposal,
+            destination_history=destination_history,
+        )
+        destination_current()
         check(first == second, "PreparationRace")
-        value = recovery.build(parent, *first, args.generation)
+        value = recovery.build(parent, *first, args.generation, scope_handoff=proposal)
         proof = dict(
             contract=CONTRACT,
             plan_sha256=value["plan_sha256"],
@@ -446,9 +546,19 @@ def prepare(args, *, remote_class=ReadOnlyRemote):
             TLS_handshake=False,
             admission_or_GPU_or_accounting_authority=False,
         )
+        if proposal is not None:
+            proof.update(
+                scope_handoff_sha256=proposal["sha256"],
+                destination_history_sha256=args.destinations_history_sha256,
+                destination_history_head=destination_history.head,
+                current_scope_owner_and_approval_verified=True,
+                DB_verify_full_scope_reads=True,
+                gateway_TLS_handshake=False,
+            )
         output_current()
         gcurrent()
         pcurrent()
+        destination_current()
         save_plan_file(output_fd, "recovery-plan.json", value)
         output_current()
         save_plan_file(output_fd, "preparation.json", proof)
@@ -477,6 +587,8 @@ def main(argv=None):
         "generation",
     ):
         command.add_argument("--" + name, required=True)
+    for name in ("destinations-directory", "destinations-history-sha256", "database-url-file"):
+        command.add_argument("--" + name)
     verify = commands.add_parser("verify-plan")
     verify.add_argument("--plan", required=True)
     verify.add_argument("--plan-file-sha256", required=True)

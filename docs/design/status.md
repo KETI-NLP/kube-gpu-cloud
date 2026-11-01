@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — CPU 종료 양성·같은 프로젝트 후속 scope 실제 Ready
+# v0.829 후속 현재 — engine3 실제 CREATE/replay0·새 scope 복구 준비 수용
+
+[구현·실제 결과·미완료](operating-scope-destinations.md) · [검증](../evidence/operating-scope-destinations-2026-11-01.json).
+기존 renderer/Installer 원장·현재 owner/승인/만료/UID·분리 역할 verify-full 읽기 전용 DB 경로로 새 scope에 같은 engine TLS Secret/GET Role/Binding3개만 생성하는 공개 CLI를 구현했다. 실제 prepare→CREATE3→replay추가0/같은3UID·공식 전후 GET10중10성공·Ready3/oldAbsent134/정책3/quota예약0/Credit1M·held0/원래 worker 유지다. 원래 두 설치 원장+새3 원장을 연결한 GET-only 복구 준비/오프라인 검증도 성공·현재 peer/새 범위 반영 계획 cff642f7이다. gateway CAS/활성화·소비자 종료/GPU/정산은 아직 미수용이다.
+관련7전체파일 **270수집/실행/통과**·신규31·실패/오류/skip/중복/임시PG0·같은4,719SHA/exit0·audit113·Ruff4/mypy2다. 초기18통과1실패/중간26·5와 첫 관련의 부분JUnit115(실제110통과/fixture오류5)/자기SIGINT1·StashKey 정리 예외를 보존·미가산이다. fixture 원장 경로를 분리해 최종 완주·현재 전체 수집/전수0·옛33,847은6ead 이력·933/3ab/SQL66/lock/원본11/동결45/보존35DB·직전164참조 유지다.
+다음 **P1-O3/R2**는 현재 scope/TTL/예산→route/catalog 새 목적지·consumer CAS 계보→공식 live 복구 어댑터/CLI·실제 gateway CPU/DB 종료·pause/policy/resume·완료 CAS/후속 세대·새 UID 활성화/유실/no resend/replay다. 완료 engine3/scope/권한 생성 반복0·이후 실제 source/GPU/독립 심사/기존 비영 정산/다중노드→동일P2/P3/고정RC전수·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — CPU 종료 양성·같은 프로젝트 후속 scope 실제 Ready
 
 [구현·실제 결과·남은 조건](operating-scope-owner-successor.md) · [검증](../evidence/operating-scope-owner-successor-2026-11-01.json).
 기존 CPU scope-worker 두 CRI/PID의 kernel pidfd 종료·원래 역할 TLS 읽기 전용 DB 연결1→0/명령0을 확인한 뒤 정상 API/공식 owner로 같은 프로젝트 후속 **3a782eca/Ready3·11Ready**를 생성했다. named 권한4 POST/current replay0·원래 worker 전체 spec/UID CAS 복구·새 Pod Ready/restart0·자체 SSR1/SSAR4허용6거절이다. 원래 scopeAbsent134·Draft1/정책3/6quota예약0·가용1M/held0/charged0 유지·gateway/engine3/GPU/정산 변경0이다.

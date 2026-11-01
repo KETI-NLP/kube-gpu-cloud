@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 후속 scope 실제 Ready·gateway 목적지/활성화 잔여
+## v0.829 후속 현재 — engine3 CREATE·복구 준비 완료, live CAS/활성화 잔여
+
+[구현·수용·다음](../../design/operating-scope-destinations.md) · [검증](../../evidence/operating-scope-destinations-2026-11-01.json).
+공개 목적지 CLI의 실제 CREATE3→replay추가0/같은 UID와 원래 두 설치 원장+새3 원장·현재 DB owner/승인/11UID 기반 GET-only 복구 준비/오프라인 검증을 수용했다. 같은 TLS bytes·읽기 Role/Binding·분리 역할 read-only/verify-full·기존 Installer 경로다. 관련7파일270통과/새31·audit113·933/3ab/SQL66/보존 경계/직전164참조 유지·현재 전수0이다. 초기 부분110통과/fixture오류5·중단 정리 예외는 미가산이다.
+**다음 필수 P1-O3/R2:** 새 Ready3 scope/TTL/승인/예산 재검사→route/catalog 새 목적지와 실제 consumer spec의 합법적 CAS 계보→공식 live 복구 어댑터/CLI·gateway CPU/DB 소비자 종료·보존본·pause/policy/resume·완료 CAS/후속 세대·새 UID 활성화/유실/no resend/정확 replay다. 완료 engine3/scope/권한 생성·준비를 반복하지 않는다. 이후 실제 source/GPU/독립 심사/기존 비영 정산/다중노드→동일P2/P3/RC전수·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 후속 scope 실제 Ready·gateway 목적지/활성화 잔여
 
 [구현·검증·다음](../../design/operating-scope-owner-successor.md) · [검증](../../evidence/operating-scope-owner-successor-2026-11-01.json).
 scope-worker CAS pause→CPU pidfd2 종료·원래 역할 TLS DB 연결1→0/명령0→정상 API/공식 owner 후속3a782eca/Ready3·11객체·named4/replay0→원래 worker 복구/새 Pod Ready/restart0·자체 제한 접근을 수용했다. oldAbsent134·같은 Draft1/정책3/6quota예약0·Credit1M/held0 유지다. 관련6파일175통과/신규36·임시PG0·audit164·제품/보존 경계 유지·현재 전수0이다. 진단 입력 실패와 비공개 bundle 조회/로그 확인 한계도 기록했다.

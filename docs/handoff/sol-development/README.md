@@ -1,6 +1,13 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — CPU 종료·같은 프로젝트 후속 scope 실제 수용
+## v0.829 후속 현재 — 새 범위 engine3 CREATE·gateway 복구 준비 실제 수용
+
+[구현·검증·남은 작업](../../design/operating-scope-destinations.md) · [검증](../../evidence/operating-scope-destinations-2026-11-01.json).
+공개 목적지 CLI는 기존 canonical TLS/읽기 Role/Binding3개·Installer 원장/유실/no resend와 현재 owner/승인/UID·분리 DB read-only/verify-full을 재사용한다. 실제 CREATE3/정확 replay추가0·같은 UID·기존 두 원장+새3 원장 기반 GET-only 복구 준비/오프라인 검증 성공이다. 원래 worker/DB/PVC·Ready3/oldAbsent134/정책3/quota예약0/Credit1M/held0 유지·gateway CAS/활성화·GPU/정산0이다.
+관련7파일270수집/실행/통과·새31·같은4,719SHA/임시PG0·audit113·제품/보존 경계/직전164참조 유지·현재 전수0이다. 초기TEST/fixture 충돌·부분110통과/오류5/자기 중단의 정리 예외를 보존하며 최종에 가산하지 않는다.
+다음 P1-O3/R2는 route/catalog의 새 목적지/consumer CAS 계보·공식 live 복구·실제 gateway CPU/DB 종료/새 UID 활성화·유실/replay→실제 source/GPU/기존 비영 정산/다중노드→동일P2/P3/RC다. engine3/scope/권한 생성은 반복하지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — CPU 종료·같은 프로젝트 후속 scope 실제 수용
 
 [구현·실제 결과·다음](../../design/operating-scope-owner-successor.md) · [검증](../../evidence/operating-scope-owner-successor-2026-11-01.json).
 두 CPU PID의 실제 pidfd 종료와 원래 역할 TLS DB 소비 연결1→0/명령0을 확인했다. 정상 API/공식 owner로 같은 프로젝트 후속3a782eca/Ready3·11객체를 생성·named 권한4/current replay0·원래 worker UID/전체 spec 복구·새 Pod Ready/restart0·자체 SSR1/SSAR4허용6거절이다. oldAbsent134·Draft1/정책3/quota예약0/가용1M/held0 유지·GPU/정산/gateway 변경0이다.

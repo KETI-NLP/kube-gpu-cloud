@@ -1,6 +1,13 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-01 현재 — CPU 종료·공식 후속 scope 관련6파일175 검증
+## 2026-11-01 현재 — 목적지 CLI/복구 준비 관련7파일270 검증
+
+[계약·실제 결과·실패 구분](../../design/operating-scope-destinations.md) · [검증](../../evidence/operating-scope-destinations-2026-11-01.json).
+최종7전체파일 **270수집/실행/통과**·신규26목적지/5복구·중복/실패/오류/skip/임시PG0·같은4,719SHA/exit0·Ruff4/mypy2·audit113이다. 실제 로컬 새 `/tmp` PG/TLS read-only와 합성 Kubernetes/owner를 구분한다. 첫18통과1실패는 TEST target 변조 수정·첫 관련은 fixture 동일 원장 경로 충돌 오류5로 자기 pidfd SIGINT1 중단/실제110통과·부분JUnit115/정리 StashKey 예외·PG0다. 부분JUnit을 전체 수집 수로 표시하거나 중간26/5·옛33,847을 가산하지 않는다. 최종 fixture 경로 분리 후7전체파일 완주·현재 소스 전체 수집/전수0이다.
+실제 별도 증거는 공식 GET10/10·목적지 CLI3명령/CREATE3/정확 replay추가0/같은3UID·두 원래 원장+새3 CREATE 원장의 GET-only 복구 준비/오프라인 검증 각1성공이다. 현재 scope Ready3/oldAbsent134·정책3/quota예약0/Credit1M/held0·원래 worker/DB/PVC 유지·새 키/DELETE/CAS/활성화/GPU/정산0이다. 준비의 DB TLS 승인 조회를 gateway TLS/소비자 종료로 해석하지 않는다.
+다음 시험은 route/catalog consumer CAS 계보·공식 live 복구의 실제 CPU/DB 종료/새 UID 활성화·경쟁/유실/no resend/replay→실제P1→동일P2/P3/고정RC전수다.
+
+## 2026-11-01 이력 — CPU 종료·공식 후속 scope 관련6파일175 검증
 
 [계약·실제 결과·다음](../../design/operating-scope-owner-successor.md) · [검증](../../evidence/operating-scope-owner-successor-2026-11-01.json).
 `test_pilot_cpu_consumer.py`36·`test_serving_scope_operator.py`10·`test_release_pilot_scope_operator.py`15·`test_scope_worker_access.py`26·`test_pilot_database_restart.py`50·`test_pilot_gateway_scope_handoff.py`38의 **175수집/실행/통과**다. 실제 로컬 pidfd/새 `/tmp` PG/TLS·합성 CRI·실패/오류/skip/중복/잔여 PG0·같은4,715SHA/exit0·Ruff2/mypy1·audit164다. 초기23은 미가산·옛33,847은6ead 이력·이번 전체 수집/전수0이다.

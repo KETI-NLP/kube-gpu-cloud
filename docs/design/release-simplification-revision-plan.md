@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — CPU 종료 양성·정상 후속 scope 실제 Ready
+## v0.829 후속 현재 — 원래 원장 재사용·engine3 연결과 복구 준비 수용
+
+[구현·실제 결과·미완료](operating-scope-destinations.md) · [검증](../evidence/operating-scope-destinations-2026-11-01.json).
+새 회계/권위 대신 기존 renderer/Installer·owner snapshot/현재 승인·분리 DB read-only/verify-full로 canonical3개만 연결하는 공개 CLI를 구현했다. 실제 CREATE3/replay추가0·같은 UID와 원래 두 원장+새3 원장으로 후속 scope 복구 준비를 수용·과거 namespace/설정을 덮어쓰지 않는다. 관련7파일270통과/새31·audit113·제품/보존 경계/직전164참조 유지·현재 전수0이다. 초기TEST/fixture 경로 충돌·부분110통과/오류5·중단 정리 예외를 숨기거나 최종에 가산하지 않는다.
+다음은 route/catalog 새 목적지와 consumer CAS 계보·공식 live 복구·실제 gateway CPU/DB 종료·새 UID 활성화/유실/no resend/replay다. 완료 scope/engine3 생성·준비 반복0·CPU 제어 연결을 GPU 반환/정산으로 확대하지 않는다. 실제P1→동일P2/P3/고정RC전수의 첫 배포판 종료 조건은 그대로다.
+
+## v0.829 후속 이력 — CPU 종료 양성·정상 후속 scope 실제 Ready
 
 [변경·실제 결과·미완료](operating-scope-owner-successor.md) · [검증](../evidence/operating-scope-owner-successor-2026-11-01.json).
 API 부재 대신 실제 CPU pidfd2 종료와 원래 역할 TLS DB 소비 연결1→0/명령0을 확인해 앞선 종료유예 경쟁을 막았다. 같은 프로젝트 정상 API/공식 owner 후속3a782eca/Ready3·11객체·named4/current replay0·원래 worker UID/전체 spec 복구/새 Pod Ready/restart0·자체4허용6거절이다. oldAbsent134·Draft1/정책3/예약0/가용1M/held0 유지·GPU/회계/gateway 변경0이다. 관련6파일175통과/새36·audit164·제품/보존 경계/직전94참조 유지·현재 전수0이다.
