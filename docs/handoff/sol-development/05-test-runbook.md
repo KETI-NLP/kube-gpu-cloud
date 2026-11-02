@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-02 현재 — 현재 packet/전체 준비·관련10파일380·실제 두 노드 수명
+## 2026-11-02 현재 — 원래 owner/인프라4수명·관련8파일629·정상/오류 복구 구분
+
+[실제·로컬·오류 구분](../../design/operating-infrastructure-control.md) · [검증](../../evidence/operating-infrastructure-control-2026-11-02.json).
+최종8전체파일629수집/629실행/629통과·신규0·별도 collect-only629/실행0·실패/오류/skip/중복/잔여PG0·경고2·source15 SHA 유지·audit189·현재 전수0다. 새/tmp PG만 사용·제품/script/TEST 변경0·Ruff/mypy 이번 미실행·이전380/375 합산0이다. 로컬 권한/원래 신원 교체·유실/no resend·동시 읽기·worker 재시작/정리를 포함하되 TEST PID1/GPU 응답을 실제 권위로 바꾸지 않는다.
+실제는 원래 API owner/인프라3개씩·두 노드 각2수명 Ready/current4·daemon exit0/parent 정리4·runner 정상3/오류1·공식 Owned 복구1·독립 readback4·닫힌 current 거절3/같은 owner 재결합 거절1·총12UID 정리다. 초기 입력 파이프·leaf·import 및 늦은 private 변수 누락을 별도 기록·실패를 정상4건으로 가산하지 않는다. 늦은 runner의 stderr 원문은 회수하지 못했으며 전달 코드 SHA/실제 exit1·S1 daemon exit0·공식 복구를 근거로 구분한다. GPU/물리 권위/정산0·Unknown180/GPU2/원문 유지·다음 native/물리 인계·실제 실패/경쟁/재시작→실제P1→동일P2/P3/RC다.
+
+## 2026-11-02 이력 — 현재 packet/전체 준비·관련10파일380·실제 두 노드 수명
 
 [실제·로컬·권한 구분](../../design/operating-current-native-packet.md) · [검증](../../evidence/operating-current-native-packet-2026-11-02.json).
 최종10전체파일380수집/380실행/380통과·신규0·별도 collect-only380/실행0·실패/오류/skip/중복/잔여PG0·경고2·source17 SHA 유지·audit142·현재 전수0다. 새/tmp PG만 사용·제품/script/TEST 변경0·Ruff/mypy 이번 미실행이다. 실제 두 노드 전체 원래 프레임 Ready/current/close/exit0·원래 핸들 정리/자격 제거/4UID 정리와 독립 S1 작업0/Memory mount0/기존 route·빈 native root/source3 설정을 대조했다. 초기 Ready 응답 대기는 같은 살아 있는 요청 관찰이며 재전송/새 owner0이다.

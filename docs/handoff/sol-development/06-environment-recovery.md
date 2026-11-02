@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 전체 준비 정상 종료·원문/현재 설치 보존
+## v0.829 후속 현재 — 실제 원래 owner/인프라·오류 후 공식 Owned 정리 수용
+
+[실제 영향·복구·다음](../../design/operating-infrastructure-control.md) · [검증](../../evidence/operating-infrastructure-control-2026-11-02.json).
+같은933/5dc8 prefix·기존 승인 native14/system namespace에서 실제 metadata parent/creator/containerd와 인프라 읽기 전용 검사를 각 노드2수명 연결했다. daemon4/parent4 종료·runner 정상3/오류1·오류 후 자격 제거/기존 공식 Owned parent 정리1·독립 S1/이전 로그/종료·Memory0/기존 route·빈 native root 대조4다. 원래 namespace Pod/NetworkPolicy는 정상8+daemon 전 실패4=총12UID/RV 정리·system quota0·S1/로그/실패 이력 보존이다. 이전 owner/FD 복구·설치 파일 patch·서비스/GPU/BPF/reset/driver/DB 변경0이다.
+기존 source4 revision3/옛401×4·92파일/GET 권한4/API/DB/PVC/중지0/가드2·Unknown6/보류180/청구0/GPU2·SQL66/lock/원본11/동결45/보존35DB 유지·관련629통과/새0·audit189·현재 전수0다. 시험용 API 조합이며 공식 사용자 CLI/물리 fence/비영 정산 수용이 아니다. 다음 원래 native/전향적 물리 제어 인계·실제 실패/경쟁/재시작→실제P1→동일P2/P3/RC·완료 관리 연결 반복0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 전체 준비 정상 종료·원문/현재 설치 보존
 
 [실제 영향·정리·다음](../../design/operating-current-native-packet.md) · [검증](../../evidence/operating-current-native-packet-2026-11-02.json).
 같은 W1/Spark933/5dc8/source3 전체 원래 프레임을 새 요청으로 시작·Ready/current 후 원래 close1회씩/exit0·자격 제거했다. 임시 Pod/NetworkPolicy4개는 원래 UID/RV로 정리·system quota0다. S1 header/route 계획과 원래 transport 원문은 비공개 보존·S1 작업0/새 runtime owner0·별도 RO helper의 원래 프로세스 종료/Memory mount0/기존 route·빈 native root 확인이다. 비장착 stage 자리표시자는 root0755/빈 host 디렉터리로 보존했다.

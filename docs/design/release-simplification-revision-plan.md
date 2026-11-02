@@ -1,6 +1,11 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 현재 입력 연결·전체 CPU 준비 수명 수용
+## v0.829 후속 현재 — 기존 원래 owner/인프라 실제 연결·공식 오류 정리
+
+[실제 수용·남은 경계](operating-infrastructure-control.md) · [검증](../evidence/operating-infrastructure-control-2026-11-02.json).
+기존 API로 실제 원래 owner/인프라를 두 노드 각2수명 연결했다. Ready/current4·daemon exit0/원래 parent 정리4·runner 정상3/오류1·오류 후 기존 공식 Owned 복구1·독립 readback4/총12UID 정리다. private 실패를 제품 성공이나 물리 권위로 바꾸지 않았고, 현재 관리 owner 연결을 다시 다음 작업으로 반복하지 않는다. 관련629수집/실행/통과·새0·audit189·현재 전수0·제품/script/TEST/GPU/회계 변경0·Unknown180/GPU2/원문 보존이다. 다음 원래 native/전향적 물리 제어 인계·실제 실패/경쟁/재시작→실제P1→동일P2/P3/RC·반복 승인/별칭 우회/선택 확대0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 현재 입력 연결·전체 CPU 준비 수명 수용
 
 [실제 수용·권한 구분·다음](operating-current-native-packet.md) · [검증](../evidence/operating-current-native-packet-2026-11-02.json).
 현재5dc8/source3를 기존 author/packet으로 연결·두 노드 전체 원래 프레임 Ready/current/close/exit0·자격 제거/4UID 정리·독립 S1 작업0/기존 route·빈 native root를 수용했다. 만료 사용자 선언을 실행 허가로 쓰지 않고 현재 운영자 CPU bootstrap 권한과 분리·공개 만료 gate 변경0이다. 관련380수집/실행/통과·새0·audit142·현재 전수0·GPU/member/정산0·Unknown180/GPU2/원문 보존이다. 다음은 원래 관리 daemon/creator와 native/인프라 제어 인계·실제 실패/경쟁/재시작→실제P1→동일P2/P3/RC다. 완료 입력/설치 반복·반복 승인·별칭 우회/선택 확대0·첫 배포판 미완료다.

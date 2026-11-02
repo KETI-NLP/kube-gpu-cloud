@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 현재 packet/전체 준비 수용·원래 실행 제어 인계 잔여
+## v0.829 후속 현재 — 관리 owner/인프라 실제 연결·native/물리 제어 잔여
+
+[실제 수용·미완료 구분](../../design/operating-infrastructure-control.md) · [검증](../../evidence/operating-infrastructure-control-2026-11-02.json).
+원래 관리 daemon/creator와 인프라 검사의 실제 연결을 두 노드 각2수명 수용했다. Ready/current4·원래 daemon exit0/parent 정리4·runner 정상3/오류1·기존 공식 Owned 복구1·독립 readback4/총12UID 정리·관련629수집/실행/통과·새0·audit189·현재 전수0다. 사용자 admission/실제GPU/물리 권위/정산0·Unknown180/GPU2/원문 보존이다. 이 관리 연결과 끝난 packet/설치/FIRST/source CAS/중앙 정렬을 반복하지 않는다.
+**다음 필수 P1-O3/R2:** 같은 원래 native/전향적 물리 제어 인계와 실제 실패·경쟁·재시작을 연결한다. 현재 유효한 사용자 실행 범위·현재 권한·정상 quota/예산·적격 독립 제어 증거를 확보한 후 같은 개발 GPU의 실제 사용자 LWS/NRI/raw/archive/headACK·독립 allocation/반환 심사·기존 비영 정산·다중노드→동일P2 공식 API/CLI/worker→P3 배포/복구/RC다. metadata owner/프로세스 종료로 물리 반환을 추정하거나 옛 Unknown 강제 해제/새 DB·quota·별칭 우회0·추가 GPU 필수/반복 승인/선택 확대0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 현재 packet/전체 준비 수용·원래 실행 제어 인계 잔여
 
 [실제 수용·권한 경계·다음](../../design/operating-current-native-packet.md) · [검증](../../evidence/operating-current-native-packet-2026-11-02.json).
 현재5dc8/source3 기존 author/packet 연결과 두 노드 전체 원래 프레임 Ready/current/close/exit0·4UID 정리를 완료했다. 관련380수집/실행/통과·새0·audit142·현재 전수0·실제 사용자 admission/GPU/정산0·Unknown180/GPU2/원문 보존이다. 오래된 사용자 선언은 갱신하지 않았고 CPU 준비는 독립된 현재 운영자 권한이며 정상 사용자 실행에는 유효한 일반 실행 범위가 필요하다.

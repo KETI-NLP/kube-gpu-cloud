@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — 현재 packet 연결·두 노드 전체 시작 준비 수명 수용
+# v0.829 후속 현재 — 실제 원래 owner/인프라4수명·오류 후 공식 Owned 복구
+
+[실제 범위·오류 구분·다음](operating-infrastructure-control.md) · [검증](../evidence/operating-infrastructure-control-2026-11-02.json).
+같은 W1/Spark 설치의 기존 API가 실제 만든 원래 creator/daemon owner와 인프라3개씩의 PID1/Pod/DaemonSet·핸들 검사를 연결했다. 두 노드 각 새2수명 Ready/current·원래 daemon exit0/parent JobRemoved(done)4·닫힌 current 거절3/같은 owner 재결합 거절1·별도 RO readback4다. **시험 runner exit0=3/exit1=1**이며 늦은 private 변수 누락이 있는 W1 두 번째는 원래 daemon exit0 뒤 자격 제거/기존 공식 Owned parent 정리로 복구했다. 정상 통과4나 공식 사용자 CLI 수용으로 승격하지 않는다. daemon 전 private 실패2건도 원문·빈 S1 보존/자격 제거·원래 UID 정리했다. 총12UID/RV 정리/system quota0·기존 로그/원문/route·빈 native root 유지·GPU/BPF/NRI/물리 권위/회계0이다.
+관련8전체파일 **629수집/629실행/629통과·신규0**·별도 수집629/실행0·실패/오류/skip/중복/잔여PG0·source15 SHA·audit189·현재 전수0다. 제품/script/TEST 변경0·이번 Ruff/mypy 미실행·공식GET4/source3/옛401×4/92파일·Unknown6/보류180/청구0/GPU2·제품/중지0/가드2 보존이다.
+다음 필수 **P1-O3/R2 원래 native/전향적 물리 제어 인계와 실제 실패/경쟁/재시작**→현재 적격 범위/권한/예산에서 같은 개발 GPU의 실제 LWS/NRI/raw/headACK·독립 심사/기존 비영 정산·다중노드→동일P2/P3/RC다. 이번 metadata 연결이나 종료를 물리 fence/반환으로 삼지 않는다. 완료 관리 owner/packet/설치/FIRST/source CAS/중앙 정렬 반복·Unknown 강제 해제/별칭 우회·추가 GPU 필수/반복 승인/선택 확대0·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 현재 packet 연결·두 노드 전체 시작 준비 수명 수용
 
 [실제 범위·잔여·다음](operating-current-native-packet.md) · [검증](../evidence/operating-current-native-packet-2026-11-02.json).
 기존 author/packet에 현재933/5dc8·source4 revision3 입력을 연결했다. 같은 W1/Spark에서 새 원래 프레임의 인프라 핸들 보유·이미지 child 준비·Ready/current/close·원래 exit0 두 개와 자격 제거를 실제 수용했다. 임시 Pod/NetworkPolicy4개 원래 UID/RV 정리·system quota0·별도 helper의 S1 작업0/Memory mount0/기존 route·빈 native root를 대조했다. S1 header/route 계획은 실제 작성·보존했다. 사용자 admission/bind/activation·새 runtime owner·GPU/NRI·물리 반환/비영 정산0이다.

@@ -1,6 +1,11 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 현재 packet·두 노드 전체 시작 준비 수용
+## v0.829 후속 현재 — 실제 원래 owner/인프라4수명·오류 후 Owned 복구
+
+[실제 구분·다음](../../design/operating-infrastructure-control.md) · [검증](../../evidence/operating-infrastructure-control-2026-11-02.json).
+동일 W1/Spark 기존 API의 실제 owner와 인프라3개씩을 각2수명 연결·Ready/current4·원래 daemon exit0/parent 정리4를 확인했다. runner 정상3/오류1은 구분·오류1은 자격 제거 뒤 기존 공식 Owned 복구·독립 readback4/총12UID 정리다. 닫힌 current 거절3/같은 owner 재결합 거절1·기존 로그/S1/원문/route 유지다. 관련8전체파일629수집/실행/통과·새0·audit189·현재 전수0·제품/script/TEST/GPU/회계 변경0·Unknown180/GPU2 보존이다. 다음 P1-O3/R2 원래 native/전향적 물리 제어 인계·실제 실패/경쟁/재시작→실제P1→동일P2/P3/RC다. 완료 owner/준비/설치 반복0·이번 조합은 공식 사용자 CLI/물리 수용이 아님·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 현재 packet·두 노드 전체 시작 준비 수용
 
 [실제 범위·다음](../../design/operating-current-native-packet.md) · [검증](../../evidence/operating-current-native-packet-2026-11-02.json).
 현재933/5dc8/source3를 기존 author/packet에 연결·두 노드 원래 프레임 Ready/current/close/exit0·자격 제거·4UID 정리·독립 S1 작업0/Memory mount0/기존 route·빈 native root를 수용했다. 관련10전체파일380수집/실행/통과·새0·audit142·현재 전수0·제품/script/TEST 변경0다. S1 header/route 계획은 실제 보존·GPU/member/물리 권위/정산0·Unknown180/GPU2/원문/제품 유지다. 사용자 TTL을 바꾸거나 만료 선언으로 admission하지 않았으며 CPU 준비는 현재 운영자 bootstrap 권한이다. 다음 P1-O3/R2 원래 관리 daemon/creator·native/인프라 인계/실제 실패·경쟁·재시작→실제P1→동일P2/P3/RC·완료 packet/설치 반복0·첫 배포판 미완료다.
