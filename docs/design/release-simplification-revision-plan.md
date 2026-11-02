@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — FD 보정본 실제 배포·source6/중앙 일치 완료
+## v0.829 후속 현재 — 권한 추가가 아닌 실제 관측 경쟁 조건 보정
+
+[실제 원인·제품 진단·다음](admission-census-failure.md) · [검증](../evidence/admission-census-failure-2026-11-02.json).
+현재2611/source6 실제 원래 검사2회는 W1 stat 경로 소실·Spark 전후 task 집합 불일치로 거절했다. 같은 개발 승인 안에서 정상 서비스 원복/원래4UID 정리·독립 대조를 완료했다. 제품2모듈에 bounded 실패 종류를 연결·관련1,007수집/실행/통과·새 제품23·Ruff4/mypy2·audit121·현재 전수0·새 진단 미배포다. Unknown180/GPU2/원문92 보존·물리 권위/정산0이다.
+다음은 경쟁 자체를 다루는 관측 보정이며, 이번 진단만 공급/설치·source 회전/중앙 rollout한 뒤 동일 거절을 재현하는 반복 gate를 만들지 않는다. 커널 보유 참조 기반 후보의 실제 host 영향·coverage·실패/경쟁/재시작을 기존 승인과 대조해 검증한다. PID/FD 소실 무시·retry-until-green·RKE2 중지/whitelist·Unknown 우회는 하지 않는다. 이후 원래 native/독립 반환→실제P1→동일P2/P3/RC·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — FD 보정본 실제 배포·source6/중앙 일치 완료
 
 [실제 수용·잔여](admission-fd-deployment.md) · [검증](../evidence/admission-fd-deployment-2026-11-02.json).
 직전 admission 보정933/2611을 같은 개발 W1/Spark에 실제 설치·독립 전체 대조/FIRST·원래 source4 ID CAS5→6/replay/16CLI·중앙 동일 payload/TLS import/CPU exit0/5대상 CAS/Ready3/user-worker0/replay 추가replace0까지 연결했다. 임시17UID 정리·기존 manifest93/source575/새82/원문92/Unknown180/GPU2/DB/PVC 보존·관련895수집/실행/통과·새0/audit519·현재 전수0·제품 추가 변경0이다. 이 완료 단계들을 다시 다음 gate로 반복하지 않는다.

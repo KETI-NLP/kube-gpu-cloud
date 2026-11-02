@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — FD 보정본 두 노드/source6·중앙 실제 적용 완료
+# v0.829 후속 현재 — 실제 census 경쟁 실패 분리·제품 진단 보정
+
+[실제 원인·구현·다음](admission-census-failure.md) · [검증](../evidence/admission-census-failure-2026-11-02.json).
+현재2611/source6 원래 owner 사전 검사 각1회는 W1 두 번째 FD cut의 stat 경로 소실·Spark 최종 task inventory 불일치로 거절했다. 권한 부족이나 추가 GPU 필요가 아니다. journal 불변/slot·claim0·원래 daemon exit0/parent done2·4UID 정리/독립 readback2·Spark 정상 서비스2개 원복을 확인했다. GPU/물리 반환/비영 정산 수용은0이며 원문92/Unknown6·보류180·청구0/GPU예약2·중앙/DB/PVC를 보존했다.
+제품2모듈의 기존 오류 경로에 값·경로·예외 문구 없는 bounded census 실패 종류를 추가했다. 관련17파일 **1,007수집/1,007실행/1,007통과·새 제품23**(제품 TEST999/운영자 진단8)·별도collect1,007/실행0·동일 JUnit ID·실패/오류/skip/중복/잔여PG0·경고2·24 SHA·Ruff4/mypy2·audit121이다. 이전 소스969/초기 선택은 미가산·현재 프로젝트 전체 수집/전수0·새 진단 실제 미배포다.
+다음 **P1-O3/R2 관측 경쟁 조건 보정**: 커널 보유 file/task 참조·완전 coverage와 원래 신원 검증을 결합해 FD 소실·정상 task 변동을 누락 무시 없이 다룬다. 진단만 별도 재배포하거나 완료 설치/FIRST/source CAS/중앙 정렬을 반복하지 않는다. 이어 원래 native/독립 반환·실제 실패/경쟁/재시작→실제 GPU/LWS/기존 비영 정산/다중노드→동일P2/P3/RC다. 기존 개발 승인 안에서 계속하며 Unknown 강제 해제/새 회계기/선택 확대0·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — FD 보정본 두 노드/source6·중앙 실제 적용 완료
 
 [실제 적용·남은 조건](admission-fd-deployment.md) · [검증](../evidence/admission-fd-deployment-2026-11-02.json).
 고정4,800소스의 보정933/2611을 같은 개발 W1/Spark에 각1회 비활성 설치·별도45자료/933파일·FIRST로 대조했다. 기존 source4 ID의 CAS5→6/replay/16CLI·옛401×4·중앙 offline 검증/TLS 반입/ref·content/CPU exit0·원래 Secret1/Deployment4 CAS·Ready3/user-worker0/replay 추가replace0을 실제 수용했다. 기존 manifest93/source575·새82파일/원문92·DB/PVC/GET4/가드2/Unknown6·보류180/청구0/GPU예약2를 보존하고 임시17UID를 조건부 정리했다.

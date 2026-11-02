@@ -100,7 +100,9 @@ def test_equal_but_distinct_code_object_is_not_product_provenance():
         assert failure_locations(error) == []
 
 
-@pytest.mark.parametrize("delivery", ["fault", "introspection-error", "stderr-error"])
+@pytest.mark.parametrize(
+    "delivery", ["fault", "introspection-error", "census-error", "census", "stderr-error"]
+)
 def test_CLI_diagnostic_failure_never_prevents_original_owned_abort(delivery, monkeypatch, capfd):
     from gpu_platform_agent import nri_s1_pilot_admission
     from gpu_platform_agent import runtime_gpu_host_runtime as runtime
@@ -132,6 +134,13 @@ def test_CLI_diagnostic_failure_never_prevents_original_owned_abort(delivery, mo
             raise RuntimeError("TEST private diagnostic problem")
         return [{"component": "runtime:_admission", "line": 1}]
 
+    census = [{"component": "census:FD-cut", "line": 1, "error_kind": "missing-entry"}]
+
+    def census_locations(_):
+        if delivery == "census-error":
+            raise RuntimeError("TEST private census diagnostic problem")
+        return census if delivery == "census" else []
+
     original_write = runtime.os.write
     writes = []
 
@@ -143,15 +152,17 @@ def test_CLI_diagnostic_failure_never_prevents_original_owned_abort(delivery, mo
 
     monkeypatch.setattr(runtime, "OriginalGPUHostRuntime", TESTRejectedRuntime)
     monkeypatch.setattr(diagnostic, "failure_locations", locations)
+    monkeypatch.setattr(diagnostic, "census_failure_locations", census_locations)
     monkeypatch.setattr(runtime.os, "write", write)
     assert runtime.main(["--serve-bootstrap", "/TEST/private-startup.json"]) == 1
     assert stopped == ["original_owned_abort"]
     rows = capfd.readouterr()
     assert not rows.out and "token/password" not in rows.err and "private" not in rows.err
-    if delivery == "fault":
+    if delivery in {"fault", "census"}:
         row = json.loads(rows.err.splitlines()[0])
         assert row["fault_locations"] == [{"component": "runtime:_admission", "line": 1}]
         assert row["authority"] is False and row["stage"] == "admission"
+        assert row.get("census_failure_locations", []) == (census if delivery == "census" else [])
     assert rows.err.endswith("RuntimeGPUHostStartupUnavailable\n")
 
 

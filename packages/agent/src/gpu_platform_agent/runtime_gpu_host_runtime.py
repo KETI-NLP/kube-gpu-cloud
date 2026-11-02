@@ -1055,12 +1055,18 @@ def main(argv=None):
             stage = getattr(runtime, "startup_stage", None)
             if type(stage) is str and stage in STARTUP_STAGES:
                 try:
-                    from gpu_platform_agent.runtime_startup_diagnostic import failure_locations
+                    from gpu_platform_agent.runtime_startup_diagnostic import (
+                        census_failure_locations,
+                        failure_locations,
+                    )
 
                     diagnostic = startup_diagnostic(stage)
                     locations = failure_locations(error)
                     if locations:
                         diagnostic["fault_locations"] = locations
+                    census = census_failure_locations(error)
+                    if census:
+                        diagnostic["census_failure_locations"] = census
                     os.write(2, canonical(diagnostic) + b"\n")
                 except Exception:
                     pass  # Diagnostic delivery must never prevent Owned abort.

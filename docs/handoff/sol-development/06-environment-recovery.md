@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 새2611/source6·중앙 일치/원래17UID 정리
+## v0.829 후속 현재 — 현재2611/source6 원래 검사 종료·서비스 원복
+
+[실제 영향·진단·다음](../../design/admission-census-failure.md) · [검증](../../evidence/admission-census-failure-2026-11-02.json).
+기존 개발 승인 native14/정확 prefix·원래 helper/boot/권한 아래 원래 두 수명을 새로 검사했다. W1 FD stat 소실·Spark 전후 task 집합 불일치로 root slot/claim/커널 장착 전 거절했다. 원래 daemon exit0/parent JobRemoved(done)2·4UID/RV 정리/system quota0·Memory 자격0·별도 S1/원래 프로세스·unit/cgroup 종료/로그1씩/route·빈 native root를 확인했다. Spark gdm/Ollama만 정상 stop/start·원래 파일/enable과 RKE2 등4unit 보존·이전 GUI 세션 내용 복원은 아니다. reset/driver/reboot/RBAC/DB/PVC 변경0이다.
+공식GET4/source6/옛401×4·원문92·Unknown6/보류180/청구0/GPU예약2·중앙 Ready3/user-worker0·DB/PVC/가드 보존이다. 제품 오류 진단2모듈만 로컬 보정·관련1,007통과/새23·audit121·현재 전수0·새 실제 배포0다. 다음 관측 경쟁 조건 보정을 동일 원래 인계/독립 반환에 연결하며, 소실 무시·새 예약/별칭/quota·Unknown SQL/timeout 해제·추가 GPU 필수/완료 설치 반복0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 새2611/source6·중앙 일치/원래17UID 정리
 
 [실제 영향·복구 경계](../../design/admission-fd-deployment.md) · [검증](../../evidence/admission-fd-deployment-2026-11-02.json).
 같은 개발 노드/원래 boot/helper에서 새 `/var/lib/gpu-platform/runtime-pilot-2611b96e14fc3ae529e89bd31e0d6f55`에 공식 V6를 각1회 비활성 설치했다. 기존 manifest39/54개·source287/288파일/옛 키/epoch/Gap을 보존·FIRST layout29/native 빈root/seed2/CNI6/도구8과 원래4 source ID CAS5→6/새82파일/16CLI/옛401×4를 독립 대조했다. source 등록·감사 DB쓰기 외 회계/Unknown 변경0이다.

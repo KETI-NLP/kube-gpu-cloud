@@ -1,6 +1,11 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — FD 보정본 두 노드/source6·중앙 실제 일치 완료
+## v0.829 후속 현재 — 실제 census 경쟁 실패 분리·제품 진단 보정
+
+[실제·구현·다음](../../design/admission-census-failure.md) · [검증](../../evidence/admission-census-failure-2026-11-02.json).
+현재2611/source6 원래 검사2회는 W1 FD stat 경로 소실·Spark 최종 task 집합 불일치로 거절·권한 부족이 아니다. 원래 종료/Owned parent done2·4UID 정리·독립 readback2·Spark gdm/Ollama 원복·원문92/Unknown180/GPU2/중앙/DB/PVC 보존이다. 제품2모듈의 비밀 없는 오류 종류·관련17파일1,007수집/실행/통과·새 제품23·별도collect1,007/실행0/JUnit 동일 ID·Ruff4/mypy2·audit121·현재 전수0·새 진단 미배포다. 다음 P1-O3/R2 관측 경쟁 조건 보정/완전 coverage→원래 native/독립 반환·실제P1/기존 비영 정산/다중노드→동일P2/P3/RC다. 진단만 별도 재설치/완료 연결 반복·Unknown 우회·추가 GPU 필수0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — FD 보정본 두 노드/source6·중앙 실제 일치 완료
 
 [실제 범위·다음](../../design/admission-fd-deployment.md) · [검증](../../evidence/admission-fd-deployment-2026-11-02.json).
 보정933/2611의 같은 W1/Spark 설치/독립45자료·933파일/FIRST·원래 source4 ID CAS5→6/replay/16CLI/옛401×4·중앙 offline/TLS 반입/CPU smoke·원래5대상 CAS/Ready3/user-worker0/replay 추가replace0을 실제 수용했다. 임시17UID 정리·기존 manifest93/source575·새82/원문92/Unknown180/GPU2/DB/PVC 보존·관련18파일895수집/실행/통과·신규0/audit519·현재 전수0다. 제품 추가 변경0·직전 구현1,082/새39 미가산·실제 새 GPU/물리 권위/정산0이다. 다음 P1-O3/R2 현재2611/source6 원래 owner FD 검사/실패 분리·native/독립 반환→적격 GPU/LWS/기존 비영 정산/다중노드→동일P2/P3/RC다. 완료 설치/연결 반복·Unknown 우회·추가 GPU 필수0·첫 배포판 미완료다.

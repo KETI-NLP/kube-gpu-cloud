@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-02 현재 — 2611 실제 적용·관련18파일895/신규0
+## 2026-11-02 현재 — census 오류 진단·관련17파일1,007/새 제품23
+
+[시험·실제 구분](../../design/admission-census-failure.md) · [검증](../../evidence/admission-census-failure-2026-11-02.json).
+최종17전체파일1,007수집/실행/통과·새 제품23(제품 TEST999/운영자8)·별도collect1,007/실행0/JUnit 동일 ID·362.07초·실패/오류/skip/중복/잔여PG0·경고2·관련24 SHA·Ruff check/format4/mypy2·audit121다. 구현 전969와 private 초기7실패/1통과·제품 선택67통과/1실패는 별도 보존·미가산이다. 초기 제품 선택 실패는 복제 함수의 keyword-only 인자 누락을 TEST에서 수정했다. 현재 프로젝트 전체 수집/전수0·보존35DB 접근0·새/tmp fixture만 사용했다.
+실제는 기존2611/source6 원래 owner 사전 검사2회/거절2: W1 두 번째 FD cut stat 소실·Spark 전후 task 집합 불일치다. 원래 daemon/parent 정상 종료2·4UID 정리/독립 readback2·Spark 정상 서비스2개 원복·원문92/Unknown180/GPU2 보존이다. 새 제품 진단 미배포·실제 GPU/물리 반환/정산0이다. 다음 관측 경쟁 조건 구현과 완전 coverage·실패/경쟁/재시작을 같은 두 노드에서 검증한다.
+
+## 2026-11-02 이력 — 2611 실제 적용·관련18파일895/신규0
 
 [시험·실제 구분](../../design/admission-fd-deployment.md) · [검증](../../evidence/admission-fd-deployment-2026-11-02.json).
 같은 고정 소스의18전체파일 **895수집/895실행/895통과·신규0**(설치84/FIRST122/source333/중앙356)·별도 중앙collect356/실행0/JUnit 동일 ID·실패/오류/skip/중복/잔여PG0·source4800/중앙6 SHA·audit519다. source 시험은 새/tmp PostgreSQL만·보존35DB 접근0·경고8회/2종이며 직전 구현1,082/새39를 합산하지 않는다. 이번 제품/script/TEST 변경0·Ruff/mypy 재실행0·현재 프로젝트 전체 수집/전수0다.

@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 2611/source6·중앙 실제 수용 완료·native 인계 잔여
+## v0.829 후속 현재 — 실제 census 경쟁 조건 보정부터 진행
+
+[실제 원인·구현·후속 계약](../../design/admission-census-failure.md) · [검증](../../evidence/admission-census-failure-2026-11-02.json).
+현재2611/source6의 실제 원래 owner 검사2회는 W1 FD stat 경로 소실·Spark 최종 task 집합 불일치다. 두 daemon/parent 정상 종료·4UID 정리/독립 readback·Spark 정상 서비스 원복·Unknown180/GPU2/원문92 보존이다. 제품 오류 진단2모듈 보정·관련1,007수집/실행/통과·새 제품23/Ruff4/mypy2·audit121·현재 전수0·보정 진단 미배포다. 실제 GPU/물리 반환/비영 정산0이다.
+**다음 P1-O3/R2:** FD 이름 열거→stat 경쟁을 커널 보유 참조 기반으로 다루고 task 변동도 완전 coverage/원래 신원 검증 아래 처리한다. partial/권한 오류·PID/FD 재사용·thread-private table·잘림/중단/재시작·상한을 검증하며 누락 무시/임의 허용·retry-until-green은 금지한다. 새로운 host 관측 영향은 기존 승인과 대조하되 같은 개발 권한 재질문/진단만 별도 재설치·완료 FIRST/source CAS/중앙 정렬 반복은 하지 않는다. 이어 원래 native/독립 반환·실제 실패/경쟁/재시작→적격 GPU/LWS/NRI/raw/archive/headACK/current·기존 중앙 비영 정산/다중노드→동일P2→P3/RC와 최종 전수다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 2611/source6·중앙 실제 수용 완료·native 인계 잔여
 
 [실제 완료·남은 조건](../../design/admission-fd-deployment.md) · [검증](../../evidence/admission-fd-deployment-2026-11-02.json).
 같은 개발 W1/Spark 보정933/2611 설치/독립45자료·933파일/FIRST·기존 source4 ID CAS5→6/replay/16CLI/옛401×4·중앙 TLS 반입/CPU exit0/원래5대상 CAS/Ready3/user-worker0/replay 교체0을 완료했다. 원래17UID 정리·기존 manifest93/source575·새82/원문92/Unknown180/GPU2/DB/PVC 보존·관련18파일895수집/실행/통과·새0/audit519·현재 전수0다. 직전 구현1,082/새39는 이번 시험 수에 더하지 않는다.
