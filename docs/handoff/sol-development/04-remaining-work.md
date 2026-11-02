@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 중앙 이미지 갱신의 중지 유지 구현 완료
+## v0.829 후속 현재 — 중앙 정렬 실제 수용 완료·원래 native 인계 잔여
+
+[실제 수용·남은 조건](../../design/operating-central-diagnostics-acceptance.md) · [검증](../../evidence/operating-central-diagnostics-acceptance-2026-11-02.json).
+같은933/5dc8 중앙 offline검사/import/CPU smoke/5UID 정리·원래5대상 CAS·Ready3/중지0·replay replace0·독립 source3/공식GET4/Unknown180/GPU2/92파일 보존을 수용했다. audit168·관련356 동일 코드/이번 재실행0·현재 전수0·GPU/관측/비영 정산0이다.
+**다음 필수 P1-O3/R2:** 원래 native/인프라 제어 인계·실패/경쟁/재시작→같은 개발 GPU의 실제 LWS/NRI/raw/headACK·독립 allocation/반환 심사·기존 비영 정산·다중노드→동일P2/P3/RC다. 완료 중앙 image/import·설치/FIRST/source CAS/metadata 반복·Unknown 강제 해제/별칭 우회·반복 승인/선택 확대0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 중앙 이미지 갱신의 중지 유지 구현 완료
 
 [구현·남은 조건](../../design/operating-paused-runtime-rollout.md) · [검증](../../evidence/operating-paused-runtime-rollout-2026-11-02.json).
 이미지 갱신에서 중지 worker 재개를 강제하던 제약을 명시 preserve-paused로 보정·현재0/UID·RV CAS/역할·Secret/current 유지·관련356수집/실행/통과·신규32·실제 적용0다.

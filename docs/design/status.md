@@ -1,4 +1,10 @@
-# v0.829 후속 현재 — 중앙 이미지 갱신과 중지 worker 재가동 조건 분리
+# v0.829 후속 현재 — 중앙933/5dc8 실제 정렬·user-worker0 유지 수용
+
+[실제 결과·영향·다음](operating-central-diagnostics-acceptance.md) · [검증](../evidence/operating-central-diagnostics-acceptance-2026-11-02.json).
+같은 보정7wheel offline 중앙 image의933파일/CLI27/복구help3/모듈54·의존31을 검증했다. 승인된 TLS18766→W1 import/ref·content/CPU exit0·원래5UID 정리와 원래 Secret1/Deployment4의 설치 이력 UID·server dry-run/CAS를 수용했다. 새 image Ready3·user-worker0/분리 DB 역할·Secret 비-release 자료 유지·새 CLI replay replace0·독립 readback/공식GET4·source3/옛401×4/원래92파일·Unknown180/GPU2·gateway0/catalog10부재/가드2 보존이다. 노드와 중앙 제품 payload는933/5dc8로 일치한다. 코드 추가 변경0·동일 f667c937 관련5파일356수집/실행/통과·새32의 SHA 유지(이번 재실행0)·audit168·현재 전수0·GPU/NRI/물리 권위/비영 정산0이다.
+다음 필수 **P1-O3/R2 원래 native/인프라 제어 인계·실패/경쟁/재시작**→같은 개발 GPU의 실제 LWS/NRI/raw/headACK·독립 심사/기존 비영 정산·다중노드→동일P2/P3/RC다. 완료 중앙 image/import·설치/FIRST/source CAS/metadata 시험 반복·반복 승인·Unknown 강제 해제/별칭 우회0·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 중앙 이미지 갱신과 중지 worker 재가동 조건 분리
 
 [구현·시험·다음](operating-paused-runtime-rollout.md) · [검증](../evidence/operating-paused-runtime-rollout-2026-11-02.json).
 기존 갱신 도구가 replicas=0을 명시 resume→1로만 처리하던 제약을 보정했다. 새 `--preserve-paused-deployment`는 현재0/원래 UID·RV CAS·같은 spec/현재 권한·분리 DB 역할을 유지해 이미지 설정만 갱신한다. resume 충돌·목록 누락/미완결·종료 중 Pod·동시 변경은 거절하며 실제 Ready와 중지 설정 수용을 분리한다. 관련5파일 **356수집/356실행/356통과·신규32**·별도 수집356/실행0·실패/오류/skip/중복/임시PG0·Ruff3/mypy1·현재 전수0다. 실제 이미지 빌드/import/rollout·host/GPU/DB/Unknown 변경0·노드933/5dc8/중앙933/3ab·Unknown180/GPU2/원문 보존이다.

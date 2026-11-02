@@ -1,6 +1,11 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-02 현재 — 중앙 갱신/중지 유지·관련5파일356
+## 2026-11-02 현재 — 중앙933/5dc8 실제 수용·기존356 코드 불변
+
+[실제·로컬 구분·다음](../../design/operating-central-diagnostics-acceptance.md) · [검증](../../evidence/operating-central-diagnostics-acceptance-2026-11-02.json).
+실제 offline933/CLI27/help3/모듈54·의존31·TLS import/ref-content·CPU exit0/5UID 정리·원래 Secret/Deployment5대상 server dry-run/CAS·Ready3/중지0/replay replace0·독립 readback·GET4/source3·Unknown/원문 보존을 수용했다. audit168·제품/script/TEST 추가 변경0·f667c937 관련5파일356수집/실행/통과·신규32의 SHA 유지(이번 재실행0)·현재 전수0이다. 실제 GPU/NRI/물리 권위/정산·응답 유실/worker crash 주입0·로컬 GET carrier 경로 오류1건은 API exec 전 실패/원래 증거 보존 후 GET-only 완료다. 다음 시험은 원래 native/인프라 인계·실패/경쟁/재시작→실제P1→동일P2/P3/RC다.
+
+## 2026-11-02 이력 — 중앙 갱신/중지 유지·관련5파일356
 
 [계약·시험·다음](../../design/operating-paused-runtime-rollout.md) · [검증](../../evidence/operating-paused-runtime-rollout-2026-11-02.json).
 갱신/Secret/DB projection3종의5전체파일 **356수집/356실행/356통과·신규32**·별도 collect-only356/실행0·실패/오류/skip/중복/임시PG0·경고2·Ruff3/mypy1·현재 전수0다. 초기245통과는 미가산이며 pytest 경로 오류는 수집 전 실패다. 명시0 유지/replay·동시 resume CAS 거절·응답 유실/Secret 보존·역할 projection·목록 미완결/종료 중 Pod·spec/generation 교체를 검사했다. 합성 응답이며 실제 image/GPU/정산 수용0이다. 다음 offline 같은 payload 이미지 검사/import/CAS·원래 native/인프라 인계→실제P1→동일P2/P3/RC다.

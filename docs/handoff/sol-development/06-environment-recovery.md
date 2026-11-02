@@ -1,6 +1,11 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — user-worker0 유지한 중앙 image 갱신 경로
+## v0.829 후속 현재 — 중앙/node933/5dc8 일치·user-worker0 실제 유지
+
+[환경·영향·다음](../../design/operating-central-diagnostics-acceptance.md) · [검증](../../evidence/operating-central-diagnostics-acceptance-2026-11-02.json).
+제품 중앙 image는 `gpu-platform-pilot-runtime:local-v0829-operating-5dc8eb4f902a`/config ID `sha256:94b19cd2f3e2fea1aa8da5c7d138a45e31ffade8ee84160b8bd2a9e500029196`로 실제 갱신됐다. 원래4 Deployment UID/Secret 비-release 자료·분리 역할 유지·Ready3/user-worker0·replay replace0·노드 source3/옛401×4/92파일·Unknown180/GPU2/gateway0/가드2 보존이다. import/CPU smoke 원래5UID는 정리·새 image/원문은 보존했다. API 등 CPU Pod가 교체됐으므로 과거 Pod UID를 현재 대상으로 채택하지 않는다. DB/PVC·RBAC·GPU/driver/reset/reboot 변경0·audit168·관련356 동일 코드/이번 재실행0·현재 전수0다. 다음 원래 native/인프라 인계→실제P1→동일P2/P3/RC·완료 중앙 정렬 반복0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — user-worker0 유지한 중앙 image 갱신 경로
 
 [구현·환경·다음](../../design/operating-paused-runtime-rollout.md) · [검증](../../evidence/operating-paused-runtime-rollout-2026-11-02.json).
 실제 노드933/5dc8/source3·중앙933/3ab·user-worker0/gateway0/가드2·Unknown6/보류180/청구0/GPU2/원문은 그대로다. 중앙 갱신 CLI의 명시 `--preserve-paused-deployment gpu-platform-user-serving-worker`가 이미지 설정을 바꾸더라도0을 유지한다. 중지 대상은 실행 image ID 수용으로 표시하지 않는다. 이번은 로컬 구현/관련356통과·새32·실제 rollout/host/GPU/DB 변경0·현재 전수0이다. 다음 기존 보정7wheel offline 이미지 빌드/검사/import·현재 대상 CAS와 원래 native/인프라 인계→실제P1→동일P2/P3/RC다. 정상 기존 절차와 원문/SQL66/lock/보존35DB는 보존하며 자동 재가동·Unknown 강제 해제·GPU reset0이다.

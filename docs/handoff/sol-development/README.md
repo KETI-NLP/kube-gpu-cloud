@@ -1,6 +1,11 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 중지 유지 중앙 이미지 갱신 구현·실제 적용 잔여
+## v0.829 후속 현재 — 중앙933/5dc8 실제 정렬·중지0/원문 보존 수용
+
+[실제 결과·다음](../../design/operating-central-diagnostics-acceptance.md) · [검증](../../evidence/operating-central-diagnostics-acceptance-2026-11-02.json).
+보정 중앙 offline933/CLI27/help3·TLS import/ref-content·CPU smoke/5UID 정리·원래5대상 UID/CAS·Ready3/user-worker0·Secret/분리 DB 역할·replay replace0을 수용했다. 공식GET4/source3/옛401×4/92파일·Unknown180/GPU2/gateway0/가드2 보존·audit168·관련356 동일 코드/이번 재실행0·현재 전수0·GPU/정산0이다. 다음 P1-O3/R2 원래 native/인프라 제어 인계·실패/경쟁/재시작→실제P1→동일P2/P3/RC다. 완료 중앙 정렬/설치/FIRST/source CAS/metadata 반복0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 중지 유지 중앙 이미지 갱신 구현·실제 적용 잔여
 
 [구현·시험·다음](../../design/operating-paused-runtime-rollout.md) · [검증](../../evidence/operating-paused-runtime-rollout-2026-11-02.json).
 갱신 도구의 명시 preserve-paused 옵션으로 중지 worker0을 유지한다. 기존 current/UID·RV CAS/Secret·분리 DB 역할은 유지하고 실제 Ready와 중지 설정을 구분한다. 관련5파일356수집/실행/통과·신규32·Ruff3/mypy1·실제 rollout/host/DB/Unknown 변경0·현재 전수0다. 다음 offline 중앙933/5dc8 빌드/검사/import/CAS(user-worker0 유지)·원래 native/인프라 인계→실제P1→동일P2/P3/RC다. 완료 설치/FIRST/source CAS/metadata 반복0·Unknown180/GPU2/원문 보존·첫 배포판 미완료다.

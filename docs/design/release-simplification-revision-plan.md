@@ -1,6 +1,11 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 갱신과 재가동 분리·중지 소비자 보존
+## v0.829 후속 현재 — 중지 유지 갱신 실제 수용·중앙 정렬 완료
+
+[실제 수용·다음](operating-central-diagnostics-acceptance.md) · [검증](../evidence/operating-central-diagnostics-acceptance-2026-11-02.json).
+보정933/5dc8 중앙 offline 빌드/공식검사/기존 TLS import·CPU smoke/5UID 정리와 실제4 Deployment/Secret 기존 CAS·Ready3/중지0·정확 replay replace0을 수용했다. 새 회계/권한·Unknown180/GPU2/원문 변경0·audit168·관련356 동일 코드/이번 재실행0·현재 전수0이다. 완료 중앙 정렬을 다시 gate로 삼지 않고 원래 native/인프라 인계→실제P1 GPU/관측/기존 비영 정산→동일P2/P3/RC로 진행한다. 같은 개발 두 노드·반복 승인/선택 확대0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 갱신과 재가동 분리·중지 소비자 보존
 
 [구현·다음](operating-paused-runtime-rollout.md) · [검증](../evidence/operating-paused-runtime-rollout-2026-11-02.json).
 이미지 갱신 때문에 중지 worker 재가동이 필수가 되던 독립 제약을 명시 preserve-paused 옵션으로 제거했다. 현재 정수0·UID/RV CAS·Secret/DB 역할·권한/대상 검사는 유지하며 실제 Ready와 중지 설정 영수증을 구분한다. 관련5파일356수집/실행/통과·신규32·실제 rollout0·현재 전수0다. 다음 offline 중앙933/5dc8 정렬과 원래 native/인프라 인계→실제P1→동일P2/P3/RC·Unknown180/GPU2/원문 보존·같은 개발 두 노드 사용·반복 승인/선택 기능 확대0·첫 배포판 미완료다.
