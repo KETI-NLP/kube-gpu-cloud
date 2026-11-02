@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 기존 catalog 권한10 철회·자기 계정 실제 거절 수용
+## v0.829 후속 현재 — 실제 Spark native 태그 호환성 수정·새 capsule 준비
+
+[구현·실제 증거 수준·다음](../../design/operating-native-program-tags.md) · [검증](../../evidence/operating-native-program-tags-2026-11-02.json).
+같은 개발 전용 두 노드의 원래 비장착 FD에서 W1 SHA-1/Spark SHA-256을 확인해 정상 Spark 정책을 거절하던 agent4파일/6비교를 보정했다. 닫힌 compiler3종과 기존 ID/owner/시각·원래 FD/link·journal·현재 권한을 유지한다. 최종 정책3개씩/FD6개 일치·FD 종료/namespace 복원이며 초기 namespace 거절2건은 실패 원문 그대로다. tag 일치가 물리 fence/반환 권위나 과거 Unknown 복구는 아니다.
+관련12전체파일516수집/실행/통과·새37·고정4756SHA·audit93/직전76참조·현재 프로젝트 전수0다. 새933/45e866c0의 wheel7+31·양 아키텍처 native3씩/V6 capsule 각45자료·공개9자료 backup 보존 완료·새 node 설치0/중앙 image 배포0/GPU 실행·정산0이다. 원래 node933/ceaac/중앙933/3ab·gateway0/가드2·공식GET4/4/92파일/Unknown180/GPU2·SQL66/lock/원본11/동결45/보존35DB 유지다. 다음 P1-O3/R2는 같은 두 노드의 새 정식 capsule 설치/현재 검증·원래 native prospective 인계→실제P1→동일P2/P3/RC다. 추가 GPU 필수 아님·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 기존 catalog 권한10 철회·자기 계정 실제 거절 수용
 
 [구현·현재 영향·복구·다음](../../design/operating-maintenance-revocation.md) · [검증](../../evidence/operating-maintenance-revocation-2026-11-02.json).
 기존 개발 전용 승인으로 같은 원장/원래 UID의 실행 RBAC10을 공개 CLI DELETE10/POST0·새 CLI replay0으로 철회했다. 같은 SA의 메모리 단기 검사 자격 SSR2/SSAR12·전 허용3→후 거절6·Pod list200→403이다. 기존 철회에 request/result digest·유실 no resend·확정409 재검사/legacy 대조를 보정했다. gateway replica0/Pod0·가드2·제품 API/DB/PVC/정책·catalog23/원래92파일·Unknown6/보류180/청구0/GPU2 유지·GPU/host/업무DB 변경0다.

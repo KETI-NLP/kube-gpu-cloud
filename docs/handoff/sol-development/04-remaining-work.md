@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 실행 권한10 철회 완료·실제 native/물리 인계 잔여
+## v0.829 후속 현재 — native 태그 결함 수정·공급 완료/실제 설치 잔여
+
+[실제 원인·구현·남은 조건](../../design/operating-native-program-tags.md) · [검증](../../evidence/operating-native-program-tags-2026-11-02.json).
+실제 같은 두 노드의 비장착 검사에서 Spark SHA-256 태그/기존 SHA-1 비교 불일치를 재현했다. agent4파일/6비교 보정·관련12파일516수집/실행/통과·신규37·최종 실제 원래 FD6개 일치·offline 양 아키텍처 새933/45e866c0 capsule 각45자료·공개9자료 backup 보존까지 완료다. 원래 ID/FD/link/현재 권한·namespace guard 유지·초기 거절2건 보존이다. 새 node 설치/중앙 image 배포·실제 GPU/fence/정산0·원래 설치/Unknown180/GPU2/92파일/가드2 보존·audit93·현재 프로젝트 전수0다.
+**다음 필수 P1-O3/R2:** 준비된 capsule을 같은 W1/Spark의 새 prefix에 정식 설치하고 원래 설치 보존·전체 bytes/현재 신원을 독립 readback한다. 원래 native/인프라 prospective 제어 인계와 실패·경쟁·재시작을 검증한 뒤 실제 GPU/LWS/NRI/raw/archive/headACK/current·유실/재전송/재시작·독립 allocation/반환 심사·기존 비영 원자 usage/release/원장/Credit/claim·다중노드를 수용한다. 중앙 image도 새 payload에 일치시키고 **동일 설치** P2 공식 여정→P3 장애/복구/RPO·RTO/runbook/고정RC전수로 끝낸다. 완료 catalog 철회 반복/추가 GPU 필수 요구·옛 Unknown 임의 환불/별칭 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실행 권한10 철회 완료·실제 native/물리 인계 잔여
 
 [구현·실제 수용·다음](../../design/operating-maintenance-revocation.md) · [검증](../../evidence/operating-maintenance-revocation-2026-11-02.json).
 기존 공개 catalog revoke의 유실 재삭제 결함을 보정하고 원래 UID10을 DELETE10·새 CLI replay0으로 철회했다. 자기 SA 정상 인증 SSR2/SSAR12·후 거절6·실제 Pod list403·완전 장치 FD census2/보유3·6을 확인했다. gateway replica0/Pod0·가드2·제품 API/DB/PVC/정책·원래 catalog23/92파일·Unknown6/보류180/청구0/GPU2 보존·GPU/host/업무DB 변경0·관련5파일114통과/새12·audit76/직전116참조다.

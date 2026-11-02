@@ -7,7 +7,6 @@ lend its retained root journal read-only; never discover or copy root history.
 No root detach, parent stop, grant, source adoption, Unknown retry or accounting.
 """
 
-import hashlib
 import os
 from dataclasses import asdict
 from threading import RLock
@@ -17,7 +16,7 @@ from gpu_platform_evidence import digest
 from gpu_platform_agent.cgroup_device_infrastructure import boundary_from_record
 from gpu_platform_agent.cgroup_device_link import LinkPin
 from gpu_platform_agent.cgroup_device_link_pin import LinkFilePin
-from gpu_platform_agent.cgroup_devices import BpfDeviceKernel, ProgramPin
+from gpu_platform_agent.cgroup_devices import BpfDeviceKernel, ProgramPin, matches_policy_tag
 from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle, ShimIdentity
 from gpu_platform_agent.runtime_gpu_current import (
     GPUCurrentError,
@@ -216,7 +215,7 @@ class OwnedGPUCurrent(InstalledGPUCurrent):
             )
             self.program = ProgramPin(**original_program)
             check(self.program.owner == 0)
-            check(self.program.tag == hashlib.sha1(self.policy.instructions).hexdigest()[:16])
+            check(matches_policy_tag(self.program, self.policy))
             check(not self.root_control_only or pinned)
             if self.root_control_only and not entry["ready"]:
                 check(not authority.journal.state()["operations"])

@@ -7,7 +7,6 @@ link mode retains its SAME object FD; no legacy retrofit, link discovery, retry,
 new ownership store/key, or replacement creator can resolve an uncertain effect.
 """
 
-import hashlib
 import os
 from dataclasses import asdict
 
@@ -22,7 +21,7 @@ from gpu_platform_agent.cgroup_device_infrastructure import (
 )
 from gpu_platform_agent.cgroup_device_link import BpfCgroupDeviceLink, LinkPin
 from gpu_platform_agent.cgroup_device_link_pin import LinkFilePin, OriginalLinkPinPort
-from gpu_platform_agent.cgroup_devices import BpfDeviceKernel, ProgramPin
+from gpu_platform_agent.cgroup_devices import BpfDeviceKernel, ProgramPin, matches_policy_tag
 from gpu_platform_agent.runtime_creator_lease import (
     OriginalGPUCreationLease,
     OriginalGPUPlanCreationLease,
@@ -315,7 +314,7 @@ class OriginalGPUKernelInstaller:
                 self.link_pin_port.current(self.link_file_pin)
         else:
             check("link" not in entry)
-        check(pin.owner == 0 and pin.tag == hashlib.sha1(self.policy.instructions).hexdigest()[:16])
+        check(pin.owner == 0 and matches_policy_tag(pin, self.policy))
         self.kernel.current(self.root.fd, pin)
         self._identities()
         return pin
@@ -352,10 +351,7 @@ class OriginalGPUKernelInstaller:
 
                 before_effect()
                 with self.kernel.loaded(self.policy) as (fd, pin):
-                    check(
-                        pin.owner == 0
-                        and pin.tag == hashlib.sha1(self.policy.instructions).hexdigest()[:16]
-                    )
+                    check(pin.owner == 0 and matches_policy_tag(pin, self.policy))
                     if self.link_kernel is None:
                         self.kernel.attach(self.root.fd, fd, before_effect=before_effect)
                     else:

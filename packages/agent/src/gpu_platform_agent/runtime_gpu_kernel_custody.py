@@ -7,7 +7,6 @@ Foreign GPU FDs fail admission. Explicit original infrastructure is not a root
 whitelist, allocation, driver-context absence or physical-return witness.
 """
 
-import hashlib
 import os
 from dataclasses import asdict
 
@@ -16,7 +15,12 @@ from gpu_platform_evidence import digest
 from gpu_platform_agent.cgroup_device_boundary import DeviceBoundaryPolicy
 from gpu_platform_agent.cgroup_device_infrastructure import InfrastructureDeviceBoundaryPolicy
 from gpu_platform_agent.cgroup_device_link import OriginalCgroupDeviceLink
-from gpu_platform_agent.cgroup_devices import BpfDeviceKernel, DevicePolicy, ProgramPin
+from gpu_platform_agent.cgroup_devices import (
+    BpfDeviceKernel,
+    DevicePolicy,
+    ProgramPin,
+    matches_policy_tag,
+)
 from gpu_platform_agent.oci_deadline import bounded_read, host_start_ticks
 from gpu_platform_agent.runtime_creator_lease import (
     OriginalGPUCreationLease,
@@ -162,7 +166,7 @@ class OriginalGPUKernelCustody:
         # Immutable kernel ID/time/owner AND compiler tag. A tag alone is NOT
         # provenance/authority; the installer supplies the original loaded pin.
         check(self.program.owner == 0)
-        check(self.program.tag == hashlib.sha1(self.policy.instructions).hexdigest()[:16])
+        check(matches_policy_tag(self.program, self.policy))
         self._link_current()
         self.kernel.current(self.root.fd, self.program)
         self._link_current()
@@ -298,10 +302,7 @@ class OriginalGPUKernelCustody:
             deny = state["operations"]["device-deny"]
             check(deny["exit_code"] == 0 and deny["policy_sha256"] == DevicePolicy(()).sha256)
             check(deny["program"]["owner"] == 0)
-            check(
-                deny["program"]["tag"]
-                == hashlib.sha1(DevicePolicy(()).instructions).hexdigest()[:16]
-            )
+            check(matches_policy_tag(ProgramPin(**deny["program"]), DevicePolicy(())))
             check(deny["plan_sha256"] == node.device.plan_sha256)
             check(deny["cgroup"] == state["gpu_allocation_open"]["cgroup"])
             held = authority.gpu_deadline_kernel_custody or authority.gpu_deadline_anchor_custody
@@ -452,10 +453,7 @@ class OriginalGPUKernelCustody:
                     check(deny["cgroup"] == state["gpu_allocation_open"]["cgroup"])
                     deny_program = deny["program"]
                     check(deny_program["owner"] == 0)
-                    check(
-                        deny_program["tag"]
-                        == hashlib.sha1(DevicePolicy(()).instructions).hexdigest()[:16]
-                    )
+                    check(matches_policy_tag(ProgramPin(**deny_program), DevicePolicy(())))
                     self.kernel.current_effective(self.root.fd, held.group.fd, self.program)
                     node.device.kernel.current(held.group.fd, ProgramPin(**deny_program))
                 self._original()

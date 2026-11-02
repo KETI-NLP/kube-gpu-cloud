@@ -44,9 +44,12 @@ def retained(setup, tmp_path, monkeypatch, request):
     node, receipt = f.create(s)
     h = node.handler
     journal = h.authority.journal
+    history = getattr(request, "param", "ready")
+    algorithm = hashlib.sha256 if history.startswith("sha256-") else hashlib.sha1
+    history = history.removeprefix("sha256-")
     policy = DeviceBoundaryPolicy(s.get("root_majors", (195,)), 2, 222)
     pin = ProgramPin(
-        701, hashlib.sha1(policy.instructions).hexdigest()[:16], 91, 0, len(policy.instructions)
+        701, algorithm(policy.instructions).hexdigest()[:16], 91, 0, len(policy.instructions)
     )
     attempt = dict(
         profile=boundary.PROFILE,
@@ -63,7 +66,6 @@ def retained(setup, tmp_path, monkeypatch, request):
         root=dict(device=17, inode=1, owner=0, mode=0o40755),
         parent=dict(device=17, inode=222, owner=0, mode=0o40755),
     )
-    history = getattr(request, "param", "ready")
     pin_fixture = None
     pinned_history = history in {"pin-ready", "pin-known", "pin-program-only", "pin-unknown"}
     if pinned_history:
@@ -351,6 +353,7 @@ def test_link_created_root_not_downgraded_to_legacy_program_only_restore(retaine
     assert s["flags"]["bpf_effects"] == []
 
 
+@pytest.mark.parametrize("retained", ["ready", "sha256-ready"], indirect=True)
 def test_dead_original_owner_executes_existing_owned_native_and_deny_not_new_creator(retained):
     s = retained
     with restore(s) as node:
@@ -404,6 +407,7 @@ def test_owned_mode_hard_rejects_outside_closed_operations_with_positive_central
         assert not Path(node.handler.native.root, "calls").exists()
 
 
+@pytest.mark.parametrize("retained", ["ready", "sha256-ready"], indirect=True)
 def test_multiple_cleanup_contenders_and_restart_keep_same_native_outcome(retained):
     s = retained
     with restore(s) as node:

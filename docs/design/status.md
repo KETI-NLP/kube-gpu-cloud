@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — 기존 gateway 실행 권한10 실제 철회·자기 계정 거절 수용
+# v0.829 후속 현재 — Spark native 태그 실제 결함 수정·두 아키텍처 설치물 준비
+
+[구현·실제 실패/성공·다음](operating-native-program-tags.md) · [검증](../evidence/operating-native-program-tags-2026-11-02.json).
+같은 개발 전용 두 노드의 비장착 정책 검사에서 W1은 SHA-1, Spark는 SHA-256 프로그램 태그를 반환해 기존 SHA-1 단독 비교가 Spark를 거절함을 재현했다. 닫힌 map-free compiler3종만 지원하는 공통 검사로 agent4파일/6비교를 보정했다. 원래 ID/시각/owner/FD/link·journal·현재 권한은 유지하고 tag를 소유권으로 쓰지 않는다. 실제 최종 원래 FD6개/정책3개씩 일치·FD 종료/namespace 복원이며 초기 namespace 거절2건은 실패 원문으로 보존했다. 과거 R2 Unknown 원인을 확정하거나 물리 반환/차단으로 승격하지 않는다.
+고정4756SHA·관련12전체파일 **516수집/516실행/516통과·신규37**·별도 수집516/실행0·실패/오류/skip/중복/임시PG0·Ruff7/mypy4·audit93/직전76참조다. 새 payload933/45e866c0의 wheel7+기존 의존31·고정 도구161·amd64/arm64 native3씩·V6 capsule 각45자료 검증/공개9자료 backup 보존을 완료했다. **새 node 설치0/중앙 image 배포0·GPU 실행/정산0**이며 기존 node933/ceaac·중앙933/3ab를 보존한다. 공식GET4/4·원래92파일·gateway0/가드2·Unknown6/보류180/청구0/GPU예약2·SQL66/lock/원본11/동결45/보존35DB 유지·현재 전체 수집/전수0다.
+다음 **P1-O3/R2**는 준비된 새 capsule의 같은 두 노드 정식 설치/현재 readback·원래 native prospective 제어 인계와 실패/경쟁/재시작→실제 GPU/LWS/NRI/raw/headACK/기존 비영 정산·다중노드→동일P2/P3/고정RC전수다. 추가 GPU/H200/더 높은 kubeconfig 필수 아님·옛 Unknown 임의 해제/별칭 우회/선택 기능 추가0·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 기존 gateway 실행 권한10 실제 철회·자기 계정 거절 수용
 
 [구현·실제 영향·복구·다음](operating-maintenance-revocation.md) · [검증](../evidence/operating-maintenance-revocation-2026-11-02.json).
 개발 전용 동일 노드 승인으로 기존 catalog 철회 도구를 재사용했다. DELETE 요청/응답 digest의 불변 연결·유실 no resend·확정409 재검사·legacy 부재 대조를 보정했다. 실제 원래 UID10을 binding 우선 DELETE10/POST0·새 CLI 재실행 DELETE0으로 철회했다. 같은 SA의 검사 전용 단기 메모리 자격으로 SSR2/SSAR12·전 허용3→후 거절6·실제 Pod list200→403을 확인했다. 새 grant/Pod/GPU/host/업무DB 변경0이며 옛 gateway는 계속 replica0/Pod0·가드2 유지다. 제품 원래 API/DB/PVC·정책·원래 catalog23파일과92파일·Unknown6/보류180/청구0/GPU예약2를 보존했다.

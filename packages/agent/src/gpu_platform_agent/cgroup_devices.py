@@ -123,6 +123,26 @@ class ProgramPin:
         check(type(self.translated_bytes) is int and 0 < self.translated_bytes <= 65536)
 
 
+def matches_policy_tag(program, policy):
+    """Closed map-free compiler tag on SHA-1 and SHA-256 Linux kernels.
+
+    Linux changed the digest behind the same eight-byte UAPI tag. Neither
+    digest is ownership: callers must still verify the SAME ID/load-time/owner,
+    original FD/link, scope, journal and current permissions. No kernel-version
+    guess, foreign compiler, tag-only lookup or additional kernel effect here.
+    """
+    from gpu_platform_agent.cgroup_device_boundary import DeviceBoundaryPolicy
+    from gpu_platform_agent.cgroup_device_infrastructure import InfrastructureDeviceBoundaryPolicy
+
+    check(type(program) is ProgramPin)
+    check(type(policy) in {DevicePolicy, DeviceBoundaryPolicy, InfrastructureDeviceBoundaryPolicy})
+    raw = policy.instructions
+    return program.tag in {
+        hashlib.sha1(raw).hexdigest()[:16],
+        hashlib.sha256(raw).hexdigest()[:16],
+    }
+
+
 class BpfDeviceKernel:
     """Linux UAPI only; no shell, bpftool, network, key or accounting dependency."""
 

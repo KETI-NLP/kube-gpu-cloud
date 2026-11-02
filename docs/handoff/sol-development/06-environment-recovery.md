@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — gateway replica0·catalog 실행 권한10 부재·가드2 유지
+## v0.829 후속 현재 — 실제 설치본 보존·새 양 아키텍처 capsule 공급 완료
+
+[환경·실제 영향·실패·다음](../../design/operating-native-program-tags.md) · [검증](../../evidence/operating-native-program-tags-2026-11-02.json).
+같은 현재 node UID/boot/helper에서 설치933/ceaac 전체 bytes를 검증했다. 공개 공통 검사 함수906바이트만 기존 helper 검사 프로세스 메모리에 전달해 비장착 LOAD/원래 FD 정책3개씩을 대조했다. W1 SHA-1/Spark SHA-256의6개 일치·FD 종료/namespace 복원이며 guard는 그대로다. 초기 Spark namespace 거절2건은 미확정 실패로 보존했다. LOAD는 실제 kernel 효과지만 장착/pin/새 unit·GPU/reset/driver/서비스/업무DB 변경0이고 물리 권위는 아니다.
+새 소스933/45e866c0의 정식 wheel·native binary pair·V6 capsule2/각45자료·공개9자료는 `.local/release-native-tags-45e866c02fae`에 보존했다. 새 prefix는 `/var/lib/gpu-platform/runtime-pilot-45e866c02fae97e62b37179c5f3256af`이며 **아직 설치하지 않았다**. 원래 node933/ceaac/중앙933/3ab·source/키/Unknown180/GPU2·제품 API/DB/PVC·gateway0/catalog10부재/가드2·공식GET4/4/원래92파일 유지다. 지워진/tmp upstream은 보존 원본1409파일 SHA 일치의 새/tmp 사본으로만 복구·기존 cache/manifest 검사 우회0다. 관련516통과/새37·audit93·SQL66/lock/원본11/동결45/보존35DB 유지·현재 전수0다. 다음은 새 정식 capsule 실제 설치/readback·원래 native 인계→실제P1→동일P2/P3/RC이며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — gateway replica0·catalog 실행 권한10 부재·가드2 유지
 
 [현재 영향·원장·복구·다음](../../design/operating-maintenance-revocation.md) · [검증](../../evidence/operating-maintenance-revocation-2026-11-02.json).
 동일 개발 클러스터의 gateway API/worker는 replica0/Pod0이며 기존 scoped catalog RBAC10도 원래 UID/RV로 철회했다. 원래 catalog23파일은 보존하고 delete intent10/result10/철회 영수증1만 추가했다. 같은 공개 CLI replay DELETE0·원래 SA 정상 인증/거절6·Pod list403이다. 옛 UID로 원복하거나 과거 영수증으로 자동 생성하지 않는다. 재설치가 필요하면 기존 renderer/현재 권한/새 명시 catalog 세대·새 UID가 필요하며 지금 재개하지 않는다. 검사 전용600초 token1은 메모리에서만 사용했다.

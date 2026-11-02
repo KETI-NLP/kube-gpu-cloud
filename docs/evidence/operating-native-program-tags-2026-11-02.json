@@ -1,0 +1,51 @@
+{
+  "base_commit": "32acbccd2c31a045d3edbf4ba4b149864294294e",
+  "date": "2026-11-02", "schema_version": 66,
+  "scope": "actual-map-free-cgroup-program-tag-compatibility-and-offline-supply",
+  "audit_directory": ".local/regression-evidence/operating-native-maintenance-20261102",
+  "audit_sha256": "65f5bb8a99b729fe87b5965e968ae3628e90293d7fc014656da065e4606ed7cd",
+  "audit_references": 93, "previous_audit_references_verified": 76,
+  "final_related": {
+    "whole_files": 12, "source_files": 4756, "collected": 516,
+    "executed": 516, "passed": 516, "new_tests": 37,
+    "failure": 0, "error": 0, "skipped": 0, "duplicate": 0,
+    "temporary_PG_pidfiles": 0, "warnings": 2, "fixed_source": true
+  },
+  "separate_collection": {"collected": 516, "actually_executed": 0},
+  "static": {"ruff_check_files": 7, "ruff_format_files": 7, "mypy_files": 4, "mypy_follow_imports": "skip"},
+  "actual": {
+    "nodes": 2, "accepted_nonattached_policy_matches": 6, "programs_per_node": 3,
+    "workstation1_SHA1_matches": 3, "Spark_SHA256_matches": 3,
+    "old_SHA1_check_rejects_Spark_policies": 3,
+    "initial_namespace_rejections_preserved": 2,
+    "strict_namespace_guards_unchanged": true,
+    "original_program_FDs_closed": true, "invoking_cgroup_namespace_restored": true,
+    "attachments": 0, "pins_created": 0, "new_units_or_daemons": 0,
+    "old_node_payload_files_verified_each": 933,
+    "old_node_payload_sha256": "ceaac8780d3a9c93520617076f2ebb5e4a2fad3537e750c4b8313c7ed869d7a9",
+    "function_only_in_probe_memory": true, "node_installations": 0,
+    "new_central_image_deployments": 0, "GPU_calls": 0,
+    "host_files_driver_services_or_business_DB_changed": false,
+    "official_CLI_GETs": 4, "original_files_verified": 92,
+    "gateway_Pods": 0, "admission_guard_objects_retained": 2,
+    "Unknown_released": false, "held_microcredits": "180", "charged_microcredits": "0",
+    "quota_GPU_reserved_each_bucket": 2,
+    "physical_fence_or_release_or_settlement_authority": false
+  },
+  "offline": {
+    "payload_files": 933,
+    "payload_sha256": "45e866c02fae97e62b37179c5f3256afc19eade1539b2cbae57b670467c21f4d",
+    "changed_package_files": 4, "product_wheels": 7, "dependency_wheels": 31,
+    "pinned_build_tools": 161, "fresh_installed_bytes_verified": true,
+    "architectures": 2, "native_binaries_each": 3, "fresh_whole_payload_pair": true,
+    "upstream_original_files_verified": 1409, "artifacts_independently_verified_each": 45,
+    "public_delivery_artifacts": 9,
+    "delivery_directory": ".local/release-native-tags-45e866c02fae",
+    "credentials_keys_or_DB_data": false,
+    "actual_host_installation": false
+  },
+  "preservation": {"SQL_files": 66, "uv_lock_unchanged": true, "original_documents": 11, "frozen_files": 45, "legacy35DB_started_or_migrated": false},
+  "current_full_project_collection_or_regression": false,
+  "first_release_complete": false,
+  "next_ticket": "P1-O3/R2 normal new-capsule node installation, original native prospective control handoff and actual GPU/LWS evidence/settlement; same-install P2/P3/RC"
+}

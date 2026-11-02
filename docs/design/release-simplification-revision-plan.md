@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 같은 개발 승인으로 기존 실행 권한 철회·중복 삭제 보정
+## v0.829 후속 현재 — 버전 추정 대신 실제 native 태그 결함 보정·공급 완료
+
+[실제 재현·구현·다음](operating-native-program-tags.md) · [검증](../evidence/operating-native-program-tags-2026-11-02.json).
+같은 개발 전용 W1/Spark로 계속 진행했다. 실제 비장착 FD 검사에서 SHA-1/SHA-256 차이를 확인해 정상 Spark 프로그램까지 거절하던6비교를 공통 함수로 보정했다. 허용 compiler3종/원래 ID·owner·시각·FD/link/불변 이력/현재 권한을 유지하고 새 회계·driver/reset·다른 GPU를 요구하지 않는다. 초기 namespace 거절2건은 미확정 실패로 보존·최종 새 검사6FD 일치는 비장착 호환성 수용뿐이다.
+관련516수집/실행/통과·신규37·audit93·새933/45e866c0의 offline wheel/양 아키텍처 capsule 각45자료와 공개9자료 backup 보존 완료다. 실제 새 node 설치/중앙 image 배포/GPU 실행/정산0·원래 Unknown180/GPU2/92파일·기존 설치·gateway0/가드2·SQL/lock/보존 자료 유지다. 다음은 같은 두 노드의 새 정식 capsule 설치/현재 readback·native prospective 인계→실제P1→동일P2/P3/RC이며 종료 조건을 늘리지 않는다. 현재 프로젝트 전수0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 같은 개발 승인으로 기존 실행 권한 철회·중복 삭제 보정
 
 [계약·실제 수용·다음](operating-maintenance-revocation.md) · [검증](../evidence/operating-maintenance-revocation-2026-11-02.json).
 추가 승인/다른 GPU를 개발 재개 조건으로 두지 않았다. 기존 catalog의 같은 원장/원래 UID로 실제 DELETE10·재실행0·자기 계정 정상 인증/거절6·Pod list403을 수용했다. 유실 DELETE의 재전송 결함만 보정하고 기존 현재 권한·UID/RV·binding 우선·불변 이력·중앙 회계를 유지한다. 원래 설치23파일·92파일·Unknown180/GPU2·제품 API/DB/PVC·가드2 보존·GPU/host/업무DB 변경0·관련5파일114통과/새12·audit76/직전116참조다.

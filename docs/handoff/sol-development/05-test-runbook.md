@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-02 현재 — catalog 철회 관련5파일114·실제 자기 계정 거절
+## 2026-11-02 현재 — native 태그 관련12파일516·별도 실제 비장착6FD
+
+[시험·실패 구분·다음](../../design/operating-native-program-tags.md) · [검증](../../evidence/operating-native-program-tags-2026-11-02.json).
+고정4756SHA·관련12전체파일 **516수집/516실행/516통과·신규37**·실패/오류/skip/중복/잔여 임시PG0·경고2·Ruff check/format7·mypy4(import 추적 제외)다. 별도 collect-only516/실행0·audit93/직전76참조·현재 프로젝트 전체 수집/전수0다. compiler3종×digest2·foreign/type/subclass/다른 bytes 거절과 일치 tag의 다른 ID/시각/owner/크기 채택 거절27개·SHA-256 설치32경쟁/불변 이력 전후 유실/no reattach·Owned 종료/경쟁/재시작10증분을 검증했다. 새/tmp PG만 사용·보존35DB 미기동이다.
+별도 실제 성공은 같은 W1/Spark의 비장착3정책씩/원래 FD6개·W1 SHA-1/Spark SHA-256·FD 종료/namespace 복원이다. Spark 초기 namespace 거절2건/래퍼 오류·offline 전체 payload 결속 거절/Go overlay·basename 오류는 보존·최종 미가산이다. 새 wheel7+31/933bytes·양 아키텍처 native3씩/V6 capsule 각45자료 검증·공개9자료 backup 보존은 로컬 공급이며 새 node 설치/중앙 image 배포/GPU/정산0이다. 공식GET4/4/92파일/Unknown180/GPU2/가드2 유지다. 다음 시험은 새 정식 capsule 실제 설치/readback·원래 native prospective 인계/실패·경쟁·재시작→실제P1→동일P2/P3/RC다.
+
+## 2026-11-02 이력 — catalog 철회 관련5파일114·실제 자기 계정 거절
 
 [시험·실제 영향·다음](../../design/operating-maintenance-revocation.md) · [검증](../../evidence/operating-maintenance-revocation-2026-11-02.json).
 고정4753SHA·관련5전체파일114수집/실행/통과·신규12·실패/오류/skip/중복/임시PG0·경고2·Ruff2/mypy1다. 별도 collect-only114/실행0·audit76/직전116참조·현재 전체 수집/전수0다. 응답 유실 전/후·수락 후 잔존·503·확정409·UID 교체·이력 변조·legacy 부재·동시 writer·중간 인증 상실/재시작을 검증했다. 최초112통과는 소스 변경 중 실행이라 최종 미가산이며 초기 mypy2진단/감사 wrapper import 오류도 보정 전 실패다. 새/tmp PG만 사용·보존35DB 접촉0다.

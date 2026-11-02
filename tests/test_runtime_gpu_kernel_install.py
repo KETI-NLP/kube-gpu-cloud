@@ -58,7 +58,8 @@ def setup(prepared, tmp_path, monkeypatch, request):
             )
         )
         policy = DeviceBoundaryPolicy(majors, 2, 222)
-        infrastructure = getattr(request, "param", "legacy") == "infrastructure"
+        profile = getattr(request, "param", "legacy")
+        infrastructure = "infrastructure" in profile
         if infrastructure:
             from gpu_platform_agent.cgroup_device_infrastructure import (
                 InfrastructureDeviceBoundaryPolicy,
@@ -101,7 +102,9 @@ def setup(prepared, tmp_path, monkeypatch, request):
         def loaded(rule):
             pin = ProgramPin(
                 101 + len(programs),
-                hashlib.sha1(rule.instructions).hexdigest()[:16],
+                (hashlib.sha256 if "sha256" in profile else hashlib.sha1)(
+                    rule.instructions
+                ).hexdigest()[:16],
                 11 + len(programs),
                 0,
                 len(rule.instructions),
@@ -172,7 +175,9 @@ def history(s):
     return s.node.handler.authority.journal.bundle()
 
 
-@pytest.mark.parametrize("setup", ["legacy", "infrastructure"], indirect=True)
+@pytest.mark.parametrize(
+    "setup", ["legacy", "infrastructure", "sha256", "sha256-infrastructure"], indirect=True
+)
 def test_attempt_program_ready_same_journal_and_32_competitors(setup):
     s = setup
     before = history(s)
@@ -208,6 +213,7 @@ def test_attempt_program_ready_same_journal_and_32_competitors(setup):
 
 @pytest.mark.parametrize("kind", ["GPUKernelAttempt", "GPUKernelProgram", "GPUKernelReady"])
 @pytest.mark.parametrize("committed", [False, True])
+@pytest.mark.parametrize("setup", ["legacy", "sha256"], indirect=True)
 def test_journal_loss_never_reloads_or_reattaches(setup, kind, committed):
     s = setup
     journal = s.node.handler.authority.journal
