@@ -322,6 +322,13 @@ class FirstPilotDriver:
         return self.sequence.observe_stop_once(owner)
 
     def close(self):
+        """Close prepared originals; a later call only observes a pending close.
+
+        Before admission, a timeout on the first node must not make the second
+        node permanently unclosable. Keep the same port/partial reply, never
+        resend its close, and proceed only after that original reply validates.
+        Post-admission restoration remains the existing sequence's contract.
+        """
         self._owner()
         if self.sequence is not None:
             self.sequence.close()  # existing actual native restore/child safety checks
@@ -329,7 +336,20 @@ class FirstPilotDriver:
             for startup in self.startups.values():
                 check(startup.ready is not None)  # unknown startup cannot be adopted/closed
             for startup in self.startups.values():
-                startup.port.close()
+                port = startup.port
+                port._owner(allow_closed=True)
+                if port.closed:
+                    check(port.close_attempted)
+                elif port.close_attempted:
+                    check(port.pending == "close")
+                    port.receive_pending()  # SAME original request; no transport write.
+                else:
+                    self._save(
+                        "preparation-close-intent",
+                        dict(node_uid=startup.expected["node_uid"], automatic_retry=False),
+                    )
+                    port.close()
+                self._owner()
         self._save(
             "close-requested", dict(same_originals=True, physical_return_or_accounting=False)
         )

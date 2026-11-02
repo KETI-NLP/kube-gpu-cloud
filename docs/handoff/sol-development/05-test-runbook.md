@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-02 현재 — FIRST/CAS 관련10파일455·별도 실제 두 노드 입력/source 수용
+## 2026-11-02 현재 — bootstrap/close 관련8파일370·실제 두 노드 준비/종료
+
+[계약·시험·실제 결과](../../design/operating-native-bootstrap-acceptance.md) · [검증](../../evidence/operating-native-bootstrap-acceptance-2026-11-02.json).
+고정4762SHA의 관련8전체파일 **370수집/370실행/370통과·신규9**·실패/오류/skip/중복/잔여 임시PG0다. 원래 CPU pipe의 양 노드 위치별 close 지연/부분 응답·EOF/재전송 금지·PID/thread/port 변경 거절과 기존 bootstrap/source/권한/실제 Go·Unix RPC·SCM/이미지 child 수명을 포함한다. 별도 collect-only370/실행0·Ruff check/format3/mypy1(import 추적 제외)·audit174/직전157참조다. 옛 구현 메모리 재현4실패와 초기369통과/Go fixture 오류1은 최종 미가산이다. 사라진/tmp module 기본 경로 대신 기존 backup offline Go cache를 명시했으며 fixture skip/다운로드/guard 완화0다. 현재 프로젝트 전체 수집/전수0·이전455 가산0이다.
+별도 실제는 원래 startup/이미지 child/FD Ready2·각 SSAR22(8허용14거절)/GET5·current/close/exit0/자격 제거·4UID/RV 정리·독립 S1 operations0/route 보존/source4/옛401×4/247·82·92파일 보존이다. 사용자 GPU/activation/Go frontend/NRI/headACK/정산0이며 준비를 물리 권위로 쓰지 않는다. 초기 private 경로/배열/빈 host mountpoint 모형 오류·중복 RO cache 180초 timeout은 보존했다. 후자의 잔존 자기 조회1개만 pidfd 신원 대조 후 SIGTERM·native/GPU/서비스 신호0이다. 다음 시험은 native prospective 인계/실제P1·중앙 image 일치→동일P2/P3/RC다.
+
+## 2026-11-02 이력 — FIRST/CAS 관련10파일455·별도 실제 두 노드 입력/source 수용
 
 [시험·실제 결과·다음](../../design/operating-native-first-source-cas.md) · [검증](../../evidence/operating-native-first-source-cas-2026-11-02.json).
 고정4760SHA의 겹치지 않는5파일122 +5파일333 합집합 **455수집/455실행/455통과·신규0**·실패/오류/skip/중복/임시PG0다. layout/root/seed/CNI의 변조·경쟁·partial·유실/재시작 거절·material v2/CAS·원래 source binding/FIRST/인증을 검증했다. 별도 collect-only455/실행0·Ruff check/format12/mypy2(import 추적 제외)·audit157/직전86참조·새/tmp만/보존35DB 미기동·현재 전체 수집/전수0·직전84/516 합산0다.

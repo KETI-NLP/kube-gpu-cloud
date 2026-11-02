@@ -39,7 +39,13 @@ for line in sys.stdin.buffer:
  result=dict(event='OriginalFirstInstaller',operation=op,authority=False)
  if op=='poll':result.update(activation_attempted=False,frontend_attempted=False)
  if op=='close':result.update(original_frame_closed=True,restored_ready_checked=False,no_runtime_attempt=True)
- print(json.dumps(result),flush=True)
+ if op=='close' and mode=='close-EOF':sys.exit(0)
+ if op=='close' and mode=='close-delay':time.sleep(.2)
+ if op=='close' and mode=='close-fragment':
+  closing=json.dumps(result).encode()+b'\\n'
+  sys.stdout.buffer.write(closing[:24]);sys.stdout.buffer.flush();time.sleep(.2)
+  sys.stdout.buffer.write(closing[24:]);sys.stdout.buffer.flush()
+ else:print(json.dumps(result),flush=True)
  if op=='close':
   print(json.dumps(dict(event='NativeExecutionCredentialsClosed',original_FDs_closed=True,original_namespace_restored=True,private_credentials_removed=True,authority=False)),flush=True)
   break

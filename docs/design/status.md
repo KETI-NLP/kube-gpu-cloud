@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — FIRST 실제 준비·원래 source4 새 build CAS 수용
+# v0.829 후속 현재 — 두 노드 실제 bootstrap·이미지 child 수용·종료 지연 복구 보정
+
+[구현·실제 결과·다음](operating-native-bootstrap-acceptance.md) · [검증](../evidence/operating-native-bootstrap-acceptance-2026-11-02.json).
+같은 개발 전용 W1/Spark의 설치933/45e866c0·source revision2를 실제 원래 bootstrap에 연결했다. 각 실제 계정 SSAR22(허용8/거절14)/GET5·이미지 준비 child·원래 FD 유지/Ready→현재 재검사→close/exit0·자격 제거를 수용했다. 임시4객체 원래 UID/RV 정리/system quota0·별도 RO helper의 원래 actor 종료/S1 operations0/기존 route·빈 native root·source4/옛401×4/247·82파일 보존을 확인했다. S1 header2/route plan2는 실제 host 쓰기이며 보존한다. 빈0755 host mountpoint는 남지만 Memory mount·자격은 없다.
+예약 전 pair close의 첫 응답 지연으로 후속 노드 종료까지 막히던 결함을 원래 port/버퍼의 관찰 재개로 보정했다. close 재전송/새 owner·프로세스/권한/회계0·예약 이후 복구 계약 변경0이다. 고정4762SHA·관련8전체파일 **370수집/370실행/370통과·신규9**·별도 수집370/실행0·실패/오류/skip/중복/임시PG0·Ruff3/mypy1·audit174/직전157참조다. 초기 재현4실패/Go fixture 오류는 최종에 가산하지 않았다. SQL66/lock/원본11/동결45/보존35DB·원래92파일·제품 API/DB/PVC/gateway0/가드2·Unknown6/보류180/청구0/GPU예약2 유지·현재 전수0다.
+다음 **P1-O3/R2**는 완료 설치/source CAS/입력 조립을 반복하지 않고, 같은 노드의 원래 native·인프라 prospective 제어 인계와 실제 activation/Go frontend/GPU/LWS/NRI/raw/headACK·독립 심사·기존 비영 정산/다중노드다. 중앙 image933/3ab→같은45e payload 일치도 남았다. 이번 준비·종료는 물리 fence/반환·정산이 아니며 옛 Unknown 임의 해제/별칭 우회0·추가 GPU 필수 아님·이후 동일P2/P3/RC·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — FIRST 실제 준비·원래 source4 새 build CAS 수용
 
 [실제 준비·CAS·남은 조건](operating-native-first-source-cas.md) · [검증](../evidence/operating-native-first-source-cas-2026-11-02.json).
 설치를 반복하지 않고 같은 W1/Spark933/45e866c0 prefix에 각 layout29/빈 native root·journal seed2/CNI6/공개도구8을 정식 준비·별도 RO helper로 검증했다. 원래 source4 ID를 유지해 같은 새 build의 epoch/key/binding을 기존 v2 CAS1→2·정확 replay/FIRST16CLI로 연결했다. 정리 뒤 독립 현재 등록4/옛 자격401×4·새82파일·중앙 verify-full READ ONLY 본문/revision2/명령0을 대조했다. 옛 source247파일/키/epoch/Gap·원래92파일/제품 API/DB/PVC·gateway0/가드2·Unknown6/보류180/청구0/GPU예약2 유지다.

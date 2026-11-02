@@ -178,6 +178,107 @@ def test_legacy_ready_never_begins_new_admission(factory, tmp_path, monkeypatch)
     assert not driver.admission_attempted and driver.sequence is None
 
 
+def closing_pair(factory, tmp_path, modes):
+    nodes = [factory(mode) for mode in modes]
+    observer = SimpleNamespace(
+        preflight=lambda: None,
+        prepare=lambda *a: pytest.fail("preparation close reached admission"),
+        ready=lambda *a: pytest.fail("preparation close reached readiness"),
+        advance_once=lambda *a: pytest.fail("preparation close reached observer"),
+    )
+    driver = module.FirstPilotDriver(
+        {n.expected["node_uid"]: n.start for n in nodes},
+        observer,
+        {n.expected["node_uid"]: n.expected["boot_id"] for n in nodes},
+        tmp_path / "closing-pair",
+    )
+    driver.bootstrap_pair_once({n.expected["node_uid"]: n.inputs for n in nodes})
+    for n in nodes:
+        driver.observe_bootstrap(n.expected["node_uid"])
+    return driver, nodes
+
+
+@pytest.mark.parametrize("mode", ["close-delay", "close-fragment"])
+@pytest.mark.parametrize("index", [0, 1])
+def test_preparation_close_timeout_observes_same_reply_then_closes_unsent_node(
+    factory, tmp_path, monkeypatch, mode, index
+):
+    modes = ["normal", "normal"]
+    modes[index] = mode
+    driver, nodes = closing_pair(factory, tmp_path, modes)
+    sends = []
+    for i, n in enumerate(nodes):
+        original = n.start.port._once
+
+        def once(operation, *, i=i, original=original, **value):
+            sends.append((i, operation))
+            return original(operation, **value)
+
+        monkeypatch.setattr(n.start.port, "_once", once)
+    nodes[index].start.port.timeout = 0.02
+    with pytest.raises(TimeoutError):
+        driver.close()
+    pending = nodes[index].start.port
+    assert not driver.closed and pending.pending == "close" and pending.close_attempted
+    assert sends == [(i, "close") for i in range(index + 1)]
+    assert not driver.admission_attempted and driver.sequence is None
+    # No current source/gateway/grant refresh is needed to close image-only
+    # originals. Their SAME original port policy and native close still apply.
+    driver.observer.preflight = lambda: pytest.fail("cleanup required new permission")
+    monkeypatch.setattr(pending, "close", lambda: pytest.fail("duplicate close write"))
+    pending.timeout = 2
+    driver.close()
+    assert driver.closed and sends == [(0, "close"), (1, "close")]
+    for n in nodes:
+        n.child.wait(timeout=5)
+    result = driver.observe_closed()
+    assert all(r["terminal_exit_code"] == 0 for r in result.values())
+    assert all(not r["GPU_return_or_settlement"] for r in result.values())
+    intents = list(driver.directory.glob("*-preparation-close-intent.json"))
+    assert len(intents) == 2
+
+
+@pytest.mark.parametrize("index", [0, 1])
+def test_preparation_close_lost_transport_never_resends_or_claims_closed(
+    factory, tmp_path, monkeypatch, index
+):
+    modes = ["normal", "normal"]
+    modes[index] = "close-EOF"
+    driver, nodes = closing_pair(factory, tmp_path, modes)
+    with pytest.raises(EOFError):
+        driver.close()
+    assert nodes[index].start.port.transport_rejected and not driver.closed
+    for n in nodes:
+        monkeypatch.setattr(n.start.port, "close", lambda: pytest.fail("close resend"))
+    with pytest.raises(ValueError):
+        driver.close()
+    assert not driver.closed and not driver.admission_attempted
+    if index == 0:
+        assert not nodes[1].start.port.close_attempted and nodes[1].child.poll() is None
+
+
+@pytest.mark.parametrize("fault", ["pid", "thread", "port"])
+def test_pending_preparation_close_rejects_changed_owner_without_io(
+    factory, tmp_path, monkeypatch, fault
+):
+    driver, nodes = closing_pair(factory, tmp_path, ["close-delay", "normal"])
+    nodes[0].start.port.timeout = 0.02
+    with pytest.raises(TimeoutError):
+        driver.close()
+    if fault == "pid":
+        monkeypatch.setattr(module.os, "getpid", lambda: driver.pid + 1)
+    elif fault == "thread":
+        monkeypatch.setattr(module.threading, "get_native_id", lambda: driver.tid + 1)
+    else:
+        nodes[0].start.port = nodes[1].start.port
+    monkeypatch.setattr(
+        nodes[0].start.port, "receive_pending", lambda: pytest.fail("changed owner read reply")
+    )
+    with pytest.raises(ValueError):
+        driver.close()
+    assert not driver.closed and not nodes[1].start.port.close_attempted
+
+
 def test_same_parent_bootstrap_all_originals_before_existing_admission_and_close(
     pilot, monkeypatch
 ):

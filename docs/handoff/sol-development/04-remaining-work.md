@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — FIRST/native 입력·원래 source4 CAS 완료/실제 제어 인계 잔여
+## v0.829 후속 현재 — 실제 bootstrap/이미지 child 완료·native 제어 인계 잔여
+
+[구현·실제 결과·남은 조건](../../design/operating-native-bootstrap-acceptance.md) · [검증](../../evidence/operating-native-bootstrap-acceptance-2026-11-02.json).
+같은 W1/Spark933/45e866c0·source revision2에서 실제 원래 startup/이미지 child/FD Ready2·각 계정 SSAR22/GET5·현재 재검사/close/exit0/자격 제거2·4UID/RV 정리를 수용했다. 종료 지연 시 같은 port/버퍼를 관찰해 후속 노드를 닫는 보정과 관련8파일370수집/실행/통과·신규9·audit174다. S1/route 준비 이력·247/82/92파일·Unknown180/GPU2·gateway0/가드2 보존·실제 GPU/반환/정산 및 현재 전수0이다.
+**다음 필수 P1-O3/R2:** 완료 공급/설치/FIRST/source CAS/전체 입력 조립은 반복하지 않는다. 준비 전용 수명은 원래 close로 종료했으므로 과거 Ready/FD를 채택하지 않는다. 같은 두 노드의 원래 native/인프라 prospective 제어 인계와 실패·경쟁·재시작을 실제 activation/Go frontend에 연결하고, 적격 GPU/LWS/NRI/raw/archive/headACK/current·유실/재전송/재시작·독립 allocation/반환 심사·기존 비영 원자 usage/release/원장/Credit/claim·다중노드를 수용한다. 중앙 image도 같은45e payload에 일치시킨다. 이후 동일P2 공식 여정→P3 장애/upgrade/backup·restore/RPO·RTO/runbook/고정RC전수다. 추가 GPU 필수 요구·옛 Unknown 임의 해제/별칭 우회·새 회계0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — FIRST/native 입력·원래 source4 CAS 완료/실제 제어 인계 잔여
 
 [실제 수용·남은 조건](../../design/operating-native-first-source-cas.md) · [검증](../../evidence/operating-native-first-source-cas-2026-11-02.json).
 같은 두 노드933/45e866c0의 layout29/빈root/seed2/CNI6/tools8씩·같은 source ID4의 새 build CAS1→2/replay/FIRST16CLI·독립 현재4/옛401×4·중앙 RO 본문 검증을 완료했다. 옛 source247파일/키/epoch/Gap·92파일/제품 API/DB/PVC/gateway0/가드2·Unknown180/GPU2 유지·임시8UID/RV 정리·관련455수집/실행/통과·새0·audit157·현재 전수0다. 정상 source 등록/감사 DB쓰기 외 회계/GPU/BPF/CNI/daemon0·새 세션/retained/ACK0이다.

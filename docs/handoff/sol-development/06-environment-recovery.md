@@ -1,6 +1,13 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 새45e866c0 FIRST 준비·원래 source4 revision2 유지
+## v0.829 후속 현재 — 원래 bootstrap/이미지 child 종료·자격 제거·준비 이력 보존
+
+[환경·영향·복구·다음](../../design/operating-native-bootstrap-acceptance.md) · [검증](../../evidence/operating-native-bootstrap-acceptance-2026-11-02.json).
+같은 W1/Spark/UID/boot·설치933/45e866c0·source revision2로 실제 startup2/이미지 준비 child/원래 FD를 검증하고 같은 caller에서 current/close/exit0·자격 제거를 완료했다. 승인된 native14·hostPID/Unconfined·ROhostroot/RWplatform-parent·고정 kubelet drop-in/Memory256Mi·한정 API egress만 사용·새 RBAC/driver/reset/서비스 변경0이다. 임시4UID/RV 정리/system quota0·Memory mount/자격0·원래 actor 종료·빈 native root·기존 kubelet route를 별도 RO helper로 확인했다. 빈0755 host mountpoint는 잔류 디렉터리이지 활성 stage나 자격이 아니다. live Memory stage0700 계약은 그대로다.
+각 새 `state/journal/host/<attempt>`의 빈 S1 이력과 `state/journal/route-<attempt>` 계획을 보존한다. host 쓰기0이나 물리 fence/반환으로 기록하지 않는다. 원래 private/tmp transport 메타데이터는 backup의 같은 SHA 보존본으로 복사했으나 과거 FD/Ready의 재구성·owner 채택은 불가다. 예약 전 close timeout은 같은 caller/port로 명시 재호출해 원래 pending close 응답만 관찰·미전송 노드만 종료한다. EOF/다른 pending/owner 변경은 거절·재전송0·예약 이후 복구는 기존 계약 그대로다.
+source4/옛401×4/247·82·92파일·Unknown6/보류180/청구0/GPU예약2·제품 API/DB/PVC/gateway0/가드2·SQL66/lock/원본11/동결45/보존35DB 유지·관련370통과/새9·audit174·현재 전수0다. 다음은 같은 노드 prospective native 인계·실제P1/중앙 image 일치→동일P2/P3/RC·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 새45e866c0 FIRST 준비·원래 source4 revision2 유지
 
 [환경·실제 영향·복구·다음](../../design/operating-native-first-source-cas.md) · [검증](../../evidence/operating-native-first-source-cas-2026-11-02.json).
 같은 node/helper UID·boot의 W1/Spark 새45e866c0 prefix에 layout29/빈state/native-runc·keys의 native journal seed2/CNI6/tools8씩을 배타 준비했다. 새 source parent는 각 prefix의 `prospective-sources`다. 같은 원래 ID4를 material v2 CAS1→2로 새 build에 연결·replay/FIRST16CLI/정리 뒤 독립 현재등록4/옛 자격401×4/새82파일·중앙 TLS READ ONLY 본문/revision2/명령0을 확인했다. 이전 source 키/epoch/Gap·247파일/옛 설치와 중앙933/3ab·92파일은 보존한다. 옛 토큰은 더 이상 현재 자격이 아니며 옛 파일을 새 권위로 채택하거나 회전을 재발행하지 않는다.

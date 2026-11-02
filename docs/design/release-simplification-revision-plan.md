@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 정식 FIRST 준비와 같은 source ID의 build CAS 완료
+## v0.829 후속 현재 — 실제 준비와 admission 분리·중복 검사 제거·종료 지연 보정
+
+[구현·실제 수용·다음](operating-native-bootstrap-acceptance.md) · [검증](../evidence/operating-native-bootstrap-acceptance-2026-11-02.json).
+개발 전용 동일 두 노드의 이미 승인된 native14 범위로 원래 bootstrap/이미지 child/FD Ready2→current/close/exit0/자격 제거·4UID 정리를 수용했다. 중지 gateway에 의존하는 과거 Draft 시험 조합을 재사용하지 않고 원래 불변 사용자 명세를 준비 선언으로만 사용했다. Unknown/admission/현재 권한 검사를 우회하지 않았다. 실제 child가 수행하는 전체 이미지 검증은 유지하고 앞단의 중복 전체 캐시 스캔만 제거했다.
+예약 전 close 응답 지연에서 같은 원래 응답 관찰과 후속 노드 종료가 막히던 결함을 기존 port/버퍼/불변 intent로 보정했다. 새로운 owner/권한/회계기·close 재전송·예약 이후 복구 계약 변경0이다. 관련8파일370수집/실행/통과·새9·audit174·별도 실제 S1 operations0/route 보존/source4/247·82·92파일·Unknown180/GPU2 유지·현재 전수0다. 다음은 native prospective 인계·실제 GPU/관측/기존 비영 정산/중앙 image 일치→동일P2/P3/RC이며 완료 준비·설치·source CAS를 반복 gate로 삼거나 선택 기능을 추가하지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 정식 FIRST 준비와 같은 source ID의 build CAS 완료
 
 [실제 수용·경계·다음](operating-native-first-source-cas.md) · [검증](../evidence/operating-native-first-source-cas-2026-11-02.json).
 완료 설치를 반복하지 않고 같은 두 노드45e866c0의 FIRST layout/root/seed/CNI/도구를 정식 준비했다. source ID4를 유지한 v2 CAS1→2/정확 replay/FIRST16CLI·독립 현재4/옛 자격401×4·중앙 RO 본문 검증까지 이어갔다. 옛 키/epoch/Gap/source247파일·Unknown180/GPU2/원래92파일·제품 API/DB/PVC/gateway0/가드2 유지다. 정상 source 등록/감사쓰기 외 회계·GPU/BPF/CNI/daemon0·임시8UID/RV 정리·관련455수집/실행/통과·새0·audit157·제품/script/TEST 변경0다.

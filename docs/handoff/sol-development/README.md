@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 같은 설치 FIRST 입력·source4 CAS 실제 연결 완료
+## v0.829 후속 현재 — 같은 두 노드 실제 bootstrap/child·정상 종료 완료
+
+[구현·실제 수용·다음](../../design/operating-native-bootstrap-acceptance.md) · [검증](../../evidence/operating-native-bootstrap-acceptance-2026-11-02.json).
+새 설치/source revision2의 원래 startup2·각 SSAR22/GET5·실제 이미지 준비 child/FD 유지·Ready/current/close/exit0·자격 제거와 임시4UID/RV 정리/system quota0을 수용했다. 별도 RO helper에서 S1 operations0·기존 route/빈 native root·현재 source4/옛401×4·247/82파일 보존을 대조했다. S1 header2/route plan2와 빈0755 host mountpoint는 보존·Memory mount/자격0·GPU 실행/반환/정산0이다.
+예약 전 close 지연 시 같은 원래 응답만 관찰해 남은 노드 종료로 진행하도록 보정·관련8파일370수집/실행/통과·신규9·Ruff3/mypy1·audit174/직전157참조·현재 전수0다. 원래92파일/Unknown180/GPU2·제품/보존 경계를 유지한다. 다음 P1-O3/R2는 완료 입력/CAS 반복 없이 native prospective 인계·activation/Go frontend/실제 GPU·관측/기존 비영 정산·중앙 image 일치→동일P2/P3/RC다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 같은 설치 FIRST 입력·source4 CAS 실제 연결 완료
 
 [실제 수용·경계·다음](../../design/operating-native-first-source-cas.md) · [검증](../../evidence/operating-native-first-source-cas-2026-11-02.json).
 같은 W1/Spark933/45e866c0에 각 layout29/빈 native root·seed2/CNI6/공개도구8 정식 준비와 독립 검증을 완료했다. 원래 source ID4를 유지해 새 build용 v2 CAS1→2·replay/FIRST16CLI·독립 현재 등록4/옛 자격401×4/새82파일·중앙 TLS READ ONLY 본문/revision2/명령0을 수용했다. 옛 source247파일/키/epoch/Gap·92파일/제품 API/DB/PVC/gateway0/가드2·Unknown180/GPU2 유지다. 임시8UID/RV 정리/system quota0·source 등록/감사 DB쓰기 외 회계/GPU/BPF/CNI/daemon0이다.
