@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — 진입 FD 관측 보정·Spark 정상 원복·관련1,082통과
+# v0.829 후속 현재 — FD 보정본 두 노드/source6·중앙 실제 적용 완료
+
+[실제 적용·남은 조건](admission-fd-deployment.md) · [검증](../evidence/admission-fd-deployment-2026-11-02.json).
+고정4,800소스의 보정933/2611을 같은 개발 W1/Spark에 각1회 비활성 설치·별도45자료/933파일·FIRST로 대조했다. 기존 source4 ID의 CAS5→6/replay/16CLI·옛401×4·중앙 offline 검증/TLS 반입/ref·content/CPU exit0·원래 Secret1/Deployment4 CAS·Ready3/user-worker0/replay 추가replace0을 실제 수용했다. 기존 manifest93/source575·새82파일/원문92·DB/PVC/GET4/가드2/Unknown6·보류180/청구0/GPU예약2를 보존하고 임시17UID를 조건부 정리했다.
+이번 관련18전체파일 **895수집/895실행/895통과·신규0**·별도 중앙collect356/실행0/동일 JUnit ID·실패/오류/skip/중복/잔여PG0·소스4800/중앙6 SHA·audit519다. 경고8회/2종·직전 구현1,082/새39 미가산·제품/script/TEST 추가 변경0·Ruff/mypy 이번 미실행·현재 프로젝트 전체 수집/전수0다. source 등록·감사 DB쓰기/중앙 rollout 외 회계·Unknown/GPU/BPF·서비스/reset/driver/reboot 변경0이다.
+다음 **P1-O3/R2 현재2611/source6의 실제 원래 owner/lease FD 검사·실패 분리와 native/독립 allocation/반환 인계·실제 실패/경쟁/재시작→적격 GPU/LWS/관측·기존 중앙 비영 정산/다중노드→동일P2/P3/RC**다. 완료 설치/FIRST/source CAS/중앙 정렬을 반복하지 않는다. 이번 설치·현재 등록/빈 ACK를 GPU·물리 권위·정산 성공으로 확대하지 않으며 Unknown 강제 해제/별칭·quota 우회/추가 GPU 필수0·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 진입 FD 관측 보정·Spark 정상 원복·관련1,082통과
 
 [구현·실제 결과·다음](admission-fd-observation.md) · [검증](../evidence/admission-fd-observation-2026-11-02.json).
 전용 개발 클러스터의 기존 승인 안에서 Spark gdm/Ollama 정상 stop/start 각1회를 완료·원래 설정/enable과 RKE2 등4unit을 보존했다. 설치0e14/source5의 새 원래 owner 사전 검사2회는 두 노드 모두 RKE2 containerd의 FD reader에서 거절·정확한 내부 cut/entry 분기는 미확정이다. journal 불변·slot/claim0·daemon exit0/Owned parent done2·원래4UID 정리·독립 readback2를 확인했다. 실행 함수 시간 계측은 중첩/자체 비용을 포함하며 물리 권위가 아니다.

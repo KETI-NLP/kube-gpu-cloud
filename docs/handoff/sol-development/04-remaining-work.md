@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — admission FD 보정 완료·실제 수용/native 인계 잔여
+## v0.829 후속 현재 — 2611/source6·중앙 실제 수용 완료·native 인계 잔여
+
+[실제 완료·남은 조건](../../design/admission-fd-deployment.md) · [검증](../../evidence/admission-fd-deployment-2026-11-02.json).
+같은 개발 W1/Spark 보정933/2611 설치/독립45자료·933파일/FIRST·기존 source4 ID CAS5→6/replay/16CLI/옛401×4·중앙 TLS 반입/CPU exit0/원래5대상 CAS/Ready3/user-worker0/replay 교체0을 완료했다. 원래17UID 정리·기존 manifest93/source575·새82/원문92/Unknown180/GPU2/DB/PVC 보존·관련18파일895수집/실행/통과·새0/audit519·현재 전수0다. 직전 구현1,082/새39는 이번 시험 수에 더하지 않는다.
+**다음 P1-O3/R2:** 현재2611/source6에서 실제 새 원래 owner/lease의 장착 전 검사·FD 내부 실패 분리와 원래 native/전향적 독립 allocation/반환 제어 인계·실제 실패/경쟁/재시작을 수용한다. 이어 적격 GPU/LWS/NRI/raw/archive/headACK/current·기존 중앙 비영 정산/다중노드→같은 설치P2 공식 API/CLI/worker→P3 장애/복구/배포/RC 및 고정 소스 전체 회귀다. 완료 설치/FIRST/source CAS/중앙 일치를 다시 다음 티켓으로 만들지 않는다. 새 code가 실제 FD 실패를 해결했다고 선보고·빈 ACK/등록을 물리 권위로 승격·Unknown SQL/timeout/별칭/quota 우회·추가 GPU 필수0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — admission FD 보정 완료·실제 수용/native 인계 잔여
 
 [제품 계약·실제 수준](../../design/admission-fd-observation.md) · [검증](../../evidence/admission-fd-observation-2026-11-02.json).
 기존 승인으로 Spark gdm/Ollama 정상 중지·원복/보호4unit 유지·두 노드 새 원래 owner 검사/종료·4UID 정리를 완료했다. 실제 설치0e14/source5는 두 노드 RKE2 containerd의 불완전 FD 관측으로 거절2/허용0·GPU/물리 권위/정산0이다. 제품2모듈의 admission 전용 보정은 완전히 해석한 비보호 FD 변동만 허용·보호/미해석 FD 거절과 반환 strict 경로를 유지한다. 관련17파일1,082수집/실행/통과·새39·audit120·현재 전수0·새 실제 배포0·원문/Unknown180/GPU2 보존이다.

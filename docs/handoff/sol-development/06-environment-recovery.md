@@ -1,6 +1,13 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — Spark 승인2unit 정상 원복·원래2수명/4UID 정리
+## v0.829 후속 현재 — 새2611/source6·중앙 일치/원래17UID 정리
+
+[실제 영향·복구 경계](../../design/admission-fd-deployment.md) · [검증](../../evidence/admission-fd-deployment-2026-11-02.json).
+같은 개발 노드/원래 boot/helper에서 새 `/var/lib/gpu-platform/runtime-pilot-2611b96e14fc3ae529e89bd31e0d6f55`에 공식 V6를 각1회 비활성 설치했다. 기존 manifest39/54개·source287/288파일/옛 키/epoch/Gap을 보존·FIRST layout29/native 빈root/seed2/CNI6/도구8과 원래4 source ID CAS5→6/새82파일/16CLI/옛401×4를 독립 대조했다. source 등록·감사 DB쓰기 외 회계/Unknown 변경0이다.
+중앙 `gpu-platform-pilot-runtime:local-v0829-operating-2611b96e14fc`의 TLS 반입/CPU smoke 뒤 원래 Secret1/Deployment4만 CAS·Ready3/user-worker0·replay replace0이다. 비release Secret/route/분리 DB 역할·원래 DB UID Ready/PVC2 Bound/GET4·gateway0/가드2/원문92·Unknown6/보류180/청구0/GPU예약2를 유지한다. 설치4/FIRST4/source4/import·smoke5의 총17UID 조건 정리/system quota0·offline 공개9자료 backup 보존·관련895/신규0/audit519·현재 전수0다. 보존35DB·SQL66/lock/원본11/동결45 불변·서비스 중지/reset/driver/reboot·GPU/BPF/daemon 실행0이다.
+다음은 완료 설치/준비/source CAS/중앙 정렬 반복이 아니라 현재2611/source6의 실제 원래 owner/FD 검사·원래 native/독립 반환 인계/실패·경쟁·재시작→실제P1·동일P2/P3/RC다. 등록/빈 ACK나 Pod 정리를 물리 반환으로 취급하지 않으며 Unknown 강제 해제/별칭/quota 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — Spark 승인2unit 정상 원복·원래2수명/4UID 정리
 
 [영향·복구 경계·다음](../../design/admission-fd-observation.md) · [검증](../../evidence/admission-fd-observation-2026-11-02.json).
 현재 boot/helper/unit 파일·enable·greeter를 대조해 기존 승인한 gdm/Ollama만 정상 stop1/start1씩 수행·active/running 원복·원래 helper exit0을 확인했다. GUI 세션 내용 복구까지 주장하지 않는다. RKE2-agent/docker/containerd/persistenced4unit의 원래 PID/InvocationID·파일/enable은 그대로다. 새 reset/driver/reboot·해당4unit 중지·host 설정 변경0이다.

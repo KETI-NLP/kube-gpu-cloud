@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-02 현재 — admission 보정·관련17파일1,082/신규39
+## 2026-11-02 현재 — 2611 실제 적용·관련18파일895/신규0
+
+[시험·실제 구분](../../design/admission-fd-deployment.md) · [검증](../../evidence/admission-fd-deployment-2026-11-02.json).
+같은 고정 소스의18전체파일 **895수집/895실행/895통과·신규0**(설치84/FIRST122/source333/중앙356)·별도 중앙collect356/실행0/JUnit 동일 ID·실패/오류/skip/중복/잔여PG0·source4800/중앙6 SHA·audit519다. source 시험은 새/tmp PostgreSQL만·보존35DB 접근0·경고8회/2종이며 직전 구현1,082/새39를 합산하지 않는다. 이번 제품/script/TEST 변경0·Ruff/mypy 재실행0·현재 프로젝트 전체 수집/전수0다.
+실제 두 노드 각45자료/933파일/FIRST·source5→6/16CLI/replay/옛401×4·중앙 CLI27/복구help3/모듈54·TLS import/ref/content·CPU exit0/restart0·5대상 UID/RV CAS/Ready3/user-worker0/replay replace0·17UID 정리·독립 DB/PVC/GET4/원문92/Unknown180/GPU2를 수용했다. 이는 새 원래 owner의 FD 검사·native/BPF/GPU/물리 반환/비영 정산 시험이 아니다. 다음 해당 실제 실패 분리/인계·경쟁/재시작→실제P1→동일P2/P3/RC다.
+
+## 2026-11-02 이력 — admission 보정·관련17파일1,082/신규39
 
 [시험 계약·실제 수준](../../design/admission-fd-observation.md) · [검증](../../evidence/admission-fd-observation-2026-11-02.json).
 최종 관련17전체파일 **1,082수집/1,082실행/1,082통과·새39**·652.94초·별도collect1,082/실행0/JUnit 동일 ID·실패/오류/skip/중복/잔여PG0·경고3·관련26 SHA·Ruff check/format3/mypy2·audit120이다. 이전 소스의922와 선택39는 합산하지 않는다. 기반 추적4797 SHA/변경 대조이며 현재 프로젝트 전체 수집/전수0다. 새39는 합성 완전 cut·실제 CPU child/일반 파일/TEST major1을 사용·GPU 권위가 아니다. 기존 유실/32경쟁/재시작·claim/release/physical-fact와 strict end/observer 검사를 함께 실행했다. 로컬 DB는 새/tmp만·보존35DB 접근0이다.

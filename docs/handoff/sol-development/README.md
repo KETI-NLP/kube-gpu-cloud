@@ -1,6 +1,11 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 진입 FD 관측 보정·기존 승인 실제 원복/정리 완료
+## v0.829 후속 현재 — FD 보정본 두 노드/source6·중앙 실제 일치 완료
+
+[실제 범위·다음](../../design/admission-fd-deployment.md) · [검증](../../evidence/admission-fd-deployment-2026-11-02.json).
+보정933/2611의 같은 W1/Spark 설치/독립45자료·933파일/FIRST·원래 source4 ID CAS5→6/replay/16CLI/옛401×4·중앙 offline/TLS 반입/CPU smoke·원래5대상 CAS/Ready3/user-worker0/replay 추가replace0을 실제 수용했다. 임시17UID 정리·기존 manifest93/source575·새82/원문92/Unknown180/GPU2/DB/PVC 보존·관련18파일895수집/실행/통과·신규0/audit519·현재 전수0다. 제품 추가 변경0·직전 구현1,082/새39 미가산·실제 새 GPU/물리 권위/정산0이다. 다음 P1-O3/R2 현재2611/source6 원래 owner FD 검사/실패 분리·native/독립 반환→적격 GPU/LWS/기존 비영 정산/다중노드→동일P2/P3/RC다. 완료 설치/연결 반복·Unknown 우회·추가 GPU 필수0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 진입 FD 관측 보정·기존 승인 실제 원복/정리 완료
 
 [구현·실제 구분·다음](../../design/admission-fd-observation.md) · [검증](../../evidence/admission-fd-observation-2026-11-02.json).
 Spark gdm/Ollama 정상 stop/start·원래 설정/보호4unit 유지와 두 노드 원래 daemon/parent 종료·4UID/자격 정리를 완료했다. 실제0e14/source5의 검사2회는 모두 RKE2 containerd FD reader에서 거절·GPU/반환/정산0이다. admission만 완전 해석된 비보호 FD 변동을 허용하도록 제품2모듈을 보정·보호/미해석 FD 및 반환 strict 검사는 유지했다. 최종 관련17파일1,082수집/실행/통과·새39·별도collect1,082/실행0·Ruff3/mypy2·audit120·현재 전수0다. 보정본 실제 미배포·기존 원문92/Unknown180/GPU2/제품 보존이다. 다음 P1-O3/R2 변경 offline 공급/같은 범위 실제 수용·FD 실패 분리→원래 native/독립 반환→실제P1/기존 비영 정산/다중노드→동일P2/P3/RC다. 완료 quiesce/계측 반복·추가 GPU 필수·Unknown 우회0·첫 배포판 미완료다.

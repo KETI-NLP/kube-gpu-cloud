@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 불필요한 비보호 FD 동일성만 admission에서 분리
+## v0.829 후속 현재 — FD 보정본 실제 배포·source6/중앙 일치 완료
+
+[실제 수용·잔여](admission-fd-deployment.md) · [검증](../evidence/admission-fd-deployment-2026-11-02.json).
+직전 admission 보정933/2611을 같은 개발 W1/Spark에 실제 설치·독립 전체 대조/FIRST·원래 source4 ID CAS5→6/replay/16CLI·중앙 동일 payload/TLS import/CPU exit0/5대상 CAS/Ready3/user-worker0/replay 추가replace0까지 연결했다. 임시17UID 정리·기존 manifest93/source575/새82/원문92/Unknown180/GPU2/DB/PVC 보존·관련895수집/실행/통과·새0/audit519·현재 전수0·제품 추가 변경0이다. 이 완료 단계들을 다시 다음 gate로 반복하지 않는다.
+다음은 현재2611/source6의 실제 원래 owner/lease 검사·FD 내부 실패 분리와 원래 native/독립 allocation/반환 인계·실제 실패/경쟁/재시작→적격 GPU/LWS/관측/기존 비영 정산/다중노드→같은 설치P2/P3/RC다. 현재 등록/빈 ACK/CPU smoke를 물리 권위로 승격하지 않고, 불완전 관측 거절·반환 strict 경로·현재 권한/CAS/불변 이력/중앙 회계는 유지한다. 새 gate/회계기·Unknown 우회·추가 GPU 필수·선택 확대0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 불필요한 비보호 FD 동일성만 admission에서 분리
 
 [구현·실제 수준·다음](admission-fd-observation.md) · [검증](../evidence/admission-fd-observation-2026-11-02.json).
 같은 전용 개발 클러스터/기존 승인으로 Spark gdm/Ollama 정상 중지·원복과 원래 두 수명 종료·4UID 정리를 수행했다. 실제 설치0e14/source5는 두 노드 RKE2 containerd FD reader에서 거절2·정확한 내부 분기 미확정이다. 코드 검토에서 GPU와 무관한 완전 관측 FD까지 동일해야 하는 조건을 admission 전용으로 좁혔다. 모든 FD 해석·보호 identity·현재 권한/원래 owner/task/VMA·반환 strict 경로는 유지했다. 중첩 비용 계측을 근거로 current/ELF 검사를 삭제하거나 캐시하지 않았다.
