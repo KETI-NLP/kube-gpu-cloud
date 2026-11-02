@@ -15,7 +15,7 @@ import pytest
 import test_runtime_daemon_process as daemon_fixture
 from gpu_platform_agent import runtime_daemon_process as process_module
 from gpu_platform_agent import runtime_gpu_host_runtime as runtime
-from gpu_platform_agent.runtime_cri_peer import ShimIdentity
+from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle, ShimIdentity
 from gpu_platform_agent.runtime_gpu_host_plan import identity
 from gpu_platform_agent.scoped_runc import DirectoryPin
 from gpu_platform_evidence import digest
@@ -164,11 +164,8 @@ def startup(host, daemon_elf, tmp_path, monkeypatch):
     host_inspect = ShimIdentity.inspect_kernel
     interpreter_sha = REAL_INSPECT(os.getpid()).executable_sha256
 
-    def inspect(pid):
-        if pid in {1, os.getpid()}:
-            return host_inspect(pid)
+    def projected(actual):
         # TEST Root placement ONLY. Original child PID/start/ELF/parent and pidfd are real.
-        actual = REAL_INSPECT(pid)
         return replace(
             actual,
             boot_id=h.plan.scope.boot_id,
@@ -183,6 +180,20 @@ def startup(host, daemon_elf, tmp_path, monkeypatch):
             ),
         )
 
+    def inspect(pid):
+        if pid in {1, os.getpid()}:
+            return host_inspect(pid)
+        return projected(REAL_INSPECT(pid))
+
+    kernel_read = KernelProcessHandle._read_identity
+
+    def read_identity(handle):
+        # The new sealed-ELF path still performs its real hash/seals/inode and
+        # live pidfd checks. Project ONLY the same TEST root placement fields
+        # as the legacy standalone inspector, after those checks have run.
+        actual = kernel_read(handle)
+        return actual if handle.original.pid in {1, os.getpid()} else projected(actual)
+
     read = process_module.bounded_read
 
     def cgroup(path):
@@ -191,6 +202,7 @@ def startup(host, daemon_elf, tmp_path, monkeypatch):
         return read(path)
 
     monkeypatch.setattr(ShimIdentity, "inspect_kernel", inspect)
+    monkeypatch.setattr(KernelProcessHandle, "_read_identity", read_identity)
     monkeypatch.setattr(process_module, "thread_namespaces", lambda: h.plan.controller.namespaces)
     monkeypatch.setattr(process_module, "bounded_read", cgroup)
     inputs = dict(

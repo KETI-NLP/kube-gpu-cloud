@@ -6,6 +6,7 @@ Interpreter identity/argv is NOT Python code provenance or GPU ownership.
 """
 
 import ctypes
+import fcntl
 import os
 import select
 import socket
@@ -18,7 +19,12 @@ from gpu_platform_evidence.node_observation import sha, uuid
 from gpu_platform_agent.oci_deadline import bounded_read, start_ticks
 from gpu_platform_agent.runtime_cri import CRIInvocation
 from gpu_platform_agent.runtime_permission_reader import CentralRuntimePermissions
-from gpu_platform_agent.scoped_runc import executable_sha256, path_parts
+from gpu_platform_agent.scoped_runc import (
+    _validated_file,
+    executable_sha256,
+    file_identity,
+    path_parts,
+)
 from gpu_platform_agent.systemd_deadline import local_boot
 
 
@@ -179,12 +185,15 @@ class ShimIdentity:
                 if executable_pin is None:
                     executable = executable_sha256(fd, maximum_executable)
                 else:
-                    from gpu_platform_agent.runtime_gpu_infrastructure import (
-                        _InfrastructureExecutable,
-                    )
+                    if type(executable_pin) is _SealedKernelExecutable:
+                        executable = executable_pin.current(fd, pid, maximum_executable)
+                    else:
+                        from gpu_platform_agent.runtime_gpu_infrastructure import (
+                            _InfrastructureExecutable,
+                        )
 
-                    check(type(executable_pin) is _InfrastructureExecutable)
-                    executable = executable_pin.current(fd, pid)
+                        check(type(executable_pin) is _InfrastructureExecutable)
+                        executable = executable_pin.current(fd, pid)
             finally:
                 os.close(fd)
             check(start_ticks(bounded_read(f"/proc/{pid}/stat"), pid) == ticks)
@@ -202,6 +211,64 @@ class ShimIdentity:
             )
         except Exception:
             raise CRIPeerError() from None
+
+
+class _SealedKernelExecutable:
+    """One original held, fully sealed ELF; immutable bytes, NOT permission.
+
+    No global cache or PID lookup on reuse. A held descriptor prevents inode
+    reuse; WRITE/GROW/SHRINK/SEAL are rechecked by the existing file validator.
+    Ordinary linked executables never enter this optimization.
+    """
+
+    original: ShimIdentity
+    owner_pid: int
+    fd: int | None
+    identity: tuple
+    sha256: str
+    pin: tuple
+
+    @classmethod
+    def capture(cls, original):
+        check(cls is _SealedKernelExecutable and type(original) is ShimIdentity)
+        fd: int | None = os.open(f"/proc/{original.pid}/exe", os.O_RDONLY | os.O_CLOEXEC)
+        try:
+            assert fd is not None
+            before = os.fstat(fd)
+            if before.st_nlink != 0:
+                return None  # Keep the existing fresh whole-ELF hash path.
+            sha256 = executable_sha256(fd, 128 * 1024 * 1024)
+            check(sha256 == original.executable_sha256)
+            check(file_identity(before) == file_identity(os.fstat(fd)))
+            value = cls()
+            value.original, value.owner_pid = original, os.getpid()
+            value.fd = fd
+            value.identity, value.sha256 = file_identity(before), sha256
+            value.pin = original, value.owner_pid, fd, value.identity, sha256
+            value.current(fd, original.pid, 128 * 1024 * 1024)
+            fd = None
+            return value
+        finally:
+            if fd is not None:
+                os.close(fd)
+
+    def current(self, fd, pid, maximum):
+        check(type(self) is _SealedKernelExecutable and self.fd is not None)
+        assert self.fd is not None
+        check(self.owner_pid == os.getpid() and pid == self.original.pid)
+        check(self.pin == (self.original, self.owner_pid, self.fd, self.identity, self.sha256))
+        check(maximum in {64 * 1024 * 1024, 128 * 1024 * 1024})
+        for descriptor in (self.fd, fd):
+            check(not os.get_inheritable(descriptor))
+            check(fcntl.fcntl(descriptor, fcntl.F_GETFL) & os.O_ACCMODE == os.O_RDONLY)
+            info = _validated_file(descriptor, maximum, executable=True, sealed_executable=True)
+            check(info.st_nlink == 0 and file_identity(info) == self.identity)
+        return self.sha256
+
+    def close(self):
+        if self.fd is not None:
+            fd, self.fd = self.fd, None
+            os.close(fd)
 
 
 class ProcessHandle:
@@ -275,7 +342,27 @@ class KernelProcessHandle(ProcessHandle):
     """
 
     def _read_identity(self):
-        return ShimIdentity.inspect_kernel(self.original.pid)
+        if not hasattr(self, "_sealed_executable"):
+            self._sealed_executable = _SealedKernelExecutable.capture(self.original)
+            self._sealed_executable_pin = self._sealed_executable
+        check(self._sealed_executable is self._sealed_executable_pin)
+        if self._sealed_executable is None:
+            return ShimIdentity.inspect_kernel(self.original.pid)
+        check(type(self._sealed_executable) is _SealedKernelExecutable)
+        return ShimIdentity._inspect(
+            self.original.pid,
+            lambda: bounded_read("/proc/sys/kernel/random/boot_id").decode("ascii").strip(),
+            maximum_executable=128 * 1024 * 1024,
+            executable_pin=self._sealed_executable,
+        )
+
+    def close(self):
+        try:
+            sealed = getattr(self, "_sealed_executable", None)
+            if sealed is not None:
+                sealed.close()
+        finally:
+            super().close()
 
 
 def _caller_policy(executable_sha256, argv_prefix):

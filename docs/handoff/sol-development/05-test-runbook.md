@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-03 현재 — 설치940의135시험·실제 원래 owner 분기/비용 확인
+## 2026-11-03 현재 — 봉인 ELF pin·최종592/신규36·실제 GET-only 분리
+
+[시험 계약·실제 구분](../../design/sealed-executable-pin.md) · [검증](../../evidence/sealed-executable-pin-2026-11-03.json).
+최종 관련17전체파일592수집/실행/통과·신규36·별도collect592/실행0/JUnit 동일 ID·20 SHA·실패/오류/skip/중복/잔여PG0·398.81초·경고6회/3종·Ruff check/format3파일/mypy 제품1파일이다. 실제 로컬 CPU의 memfd/seal/pidfd/exec/fork·32경쟁·현재 신원8종·종료/FD 정리 및 기존 original lease/권한/응답 유실/재시작을 검증했다. root/배치 투영은 명시 TEST이며 실제 GPU/물리 권위가 아니다. PG 시작0/보존35DB 미접근·현재 프로젝트 전체 수집/전수0·직전 통과 미가산이다.
+초기 신규33 중32통과/1실패(TEST O_RDWR 재개방)를 보정·33통과 후 확대했다. 초기 관련589수집/JUnit589행은 실제504실행=483통과+21실패·85준비오류다. Go offline 캐시 미지정/새 핸들 TEST root 투영 누락을 보정·진단48통과 후 안정 소스의 최종592를 전부 실행했다. 옛 driver executed589 필드는 실제 실행 수가 아님을 정정 기록·예비 수 미가산이다. 이번 실제는 인증/노드/Pod/PVC/quota GET-only이며 새 owner 성능·GPU/정산 미측정이다. 다음 task 수명/완전 coverage·실패/경쟁/재시작 및 필요한 전체 owner/native 실제 인계에 pin/진단도 포함한다.
+
+## 2026-11-03 이력 — 설치940의135시험·실제 원래 owner 분기/비용 확인
 
 [시험/실제 구분](../../design/complete-owner-handoff.md) · [검증](../../evidence/complete-owner-handoff-2026-11-03.json).
 새 설치940 환경 관련4전체파일135수집/실행/통과=기존 제품115+새 운영자20·별도collect135/실행0/동일 JUnit ID·실패/오류/skip/중복/잔여PG0·3.90초/경고2종이다. 의존 파일·소유권·누락/변조/혼합/기존 import/압축 SHA의 TEST 포트이며 실제 root/GPU 권위가 아니다. 별도 로컬 cold import1 확인·초기 변경 수9 가정/argv E2BIG는 실제 효과 전 오류로 분리·최종 수 미가산이다. 이번 제품/script/저장소 TEST 변경0·Ruff/mypy 재실행0·직전1,327 재실행0/38 SHA 불변·현재 프로젝트 전체 수집/전수0다.

@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 완전 Python940 실행 검증·원래 종료/이전 로그2 보존
+## v0.829 후속 현재 — 봉인 ELF pin 로컬 검증·기존 클러스터 GET-only 확인
+
+[영향·미완료 조건](../../design/sealed-executable-pin.md) · [검증](../../evidence/sealed-executable-pin-2026-11-03.json).
+이번 변경은 원래 kernel pidfd의 완전 봉인 CPU ELF 읽기 전용 pin이며 추가 FD는 해당 핸들과 함께 닫는다. 부모 pin을 fork 자식/재시작한 다른 프로세스로 인계·재결속하지 않는다. exe close 오류에서도 자기 pidfd 정리를 수행하고 GPU FD·hook/서비스/host 설정·권한·DB/Unknown/Credit는 변경하지 않는다. 실제 로컬 CPU 실패/경쟁/exec/fork/종료/FD 복구와 기존 응답 유실·재시작 관련592통과/신규36·현재 전수0다.
+실제 인증/노드3 Ready·원래 W1/Spark boot/API·DB UID·제품5 Pod Ready/PVC2 Bound·system quota Pod0만 GET-only로 확인했다. owner/BPF/GPU 기동·새 설치/source/중앙 전환0·실제933/2611/source6/기존940-add2 공급물 유지다. 이전150 private 참조·SQL66/lock/원본11/동결45/보존35DB를 보존했고 이번에 민감 DB/원문을 새로 검증한 것으로 표시하지 않는다. 다음 task 수명/완전 coverage 보정과 필요한 전체 owner/native 실제 인계·실제P1→동일P2/P3/RC이며 전체 owner 성능/GPU 수용은 잔여다.
+
+## v0.829 후속 이력 — 완전 Python940 실행 검증·원래 종료/이전 로그2 보존
 
 [정확한 영향·다음](../../design/complete-owner-handoff.md) · [검증](../../evidence/complete-owner-handoff-2026-11-03.json).
 같은 W1 boot/helper/권한·system namespace/native14·2611 prefix에서 원래 owner1수명을 검사했다. 불변930 root 소유/mode/SHA와 새 wheel의 변경10모듈을 자기 메모리에서 확인·전체940 Python 의존만 수용했다. 공개269917바이트/SHA를 argv 한도 때문에103356바이트로 압축·원문 길이/해시 검사·자격은 기존 Memory stage 분리다. 새 파일 설치/전체 node 공급 적용·GPU/root boundary 장착·서비스/reset/driver/reboot·노드/RBAC/DB/Unknown 변경0이다.

@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 실제 task-row 결합 실패·반복 ELF 비용을 근거로 보정
+## v0.829 후속 현재 — 불변 바이트의 중복 해시만 제거·현재 검사는 유지
+
+[구현·시험·실제 구분](sealed-executable-pin.md) · [검증](../evidence/sealed-executable-pin-2026-11-03.json).
+원래 pidfd 아래 완전 봉인 ELF의 읽기 전용 inode pin을 구현했다. 최초 전체 hash1회 후에도 seal/file identity와 현재 프로세스·허가 검사를 유지하고 linked ELF/독립 inspector는 매번 hash한다. 같은 PID/birth/bytes의 실제 exec 교체·fork·32경쟁/종료/정리 오류를 거절·정리한 관련592통과/신규36이다. TEST root 투영은 실제 검사 뒤 명시 연결했으며 제품 fallback/기존 회계 변경0이다.
+이번 실제 작업은 GET-only 환경 확인뿐이며 전체 owner 성능 개선·GPU/정산 수용으로 보고하지 않는다. 다음 task 수명/완전 coverage·실패/경쟁/재시작을 보정해 필요한 전체 owner/native 실제 인계에 pin/진단을 함께 싣는다. 관측 누락 무시·whitelist·Unknown 해제나 완료 공급/단독 CPU 반복 gate를 만들지 않고 실제P1→동일P2/P3/RC·첫 배포판 종료 조건을 유지한다.
+
+## v0.829 후속 이력 — 실제 task-row 결합 실패·반복 ELF 비용을 근거로 보정
 
 [전체 의존·실제 비용·다음](complete-owner-handoff.md) · [검증](../evidence/complete-owner-handoff-2026-11-03.json).
 940 전체 Python 의존(변경10/불변930)을 실제 원래 owner에서 검사해 첫 file/VMA 쌍의 task-row/coverage 신원·birth 조건 거절을 확인했다. 78.342초 중 ELF hash5,276회/누적62.144초·owner current58회/71.536초이며 inclusive 값은 합산하지 않는다. 완전940 offline 공급과 정상 종료/2UID 정리·135관련 시험·기존 제품/Unknown 보존을 수용했다. GPU/반환/정산·새 전체 배포는 아니다.

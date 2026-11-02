@@ -1,6 +1,11 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 완전940 의존/공급·실제 거절 분기와 비용 확인
+## v0.829 후속 현재 — 봉인 ELF pin 구현·관련592통과·task 수명 결합 잔여
+
+[현재 구현·실제 경계·다음](../../design/sealed-executable-pin.md) · [검증](../../evidence/sealed-executable-pin-2026-11-03.json).
+원래 kernel pidfd 아래 완전 봉인 ELF의 읽기 전용 FD/identity·hash1회를 결속·후속 현재 신원/권한 검사를 유지했다. 실제 로컬 exec/fork/32경쟁/종료/정리·기존 lease/응답 유실·재시작 관련17전체파일592수집/실행/통과·신규36·별도collect 동일/20 SHA/Ruff3/mypy1·현재 전수0다. 중간 오류는 분리·직전1,327/135 미가산이다. 실제 GET-only 인증/노드3 Ready/원래 boot·API/DB/PVC/quota 확인·새 배포/owner/GPU/정산/DB 변경0·SQL66/lock/원본11/동결45/이전150자료 보존이다. 다음 P1-O3/R2 전역 task 수명·완전 coverage·실패/경쟁/재시작→필요한 전체 owner/native 실제 인계에 이번 pin/진단 포함→독립 반환/실제P1/비영 정산/다중노드→동일P2/P3/RC다. 첫 table 쌍 task-row 경쟁·전체 owner 성능/GPU 수용은 아직 미완료이며 단독 CPU/공급 반복 gate0다.
+
+## v0.829 후속 이력 — 완전940 의존/공급·실제 거절 분기와 비용 확인
 
 [현재 실제 근거·다음](../../design/complete-owner-handoff.md) · [검증](../../evidence/complete-owner-handoff-2026-11-03.json).
 새 offline940 공급/V6 각45자료·실제 W1 원래 owner의 변경10/불변930 Python 의존을 확인했다. 사전 검사78,342ms 거절은 첫 file/VMA 쌍의 task-row/coverage 신원·birth 조건·finish/허용 심사 미도달이다. ELF hash5,276회/62.144초·owner current58회/71.536초(inclusive)·global collect0.473초로 원인을 분리했다. 원래 종료/2UID 정리·독립 readback/이전 로그2·제품/Unknown180/GPU2/원문92 보존·관련135통과/새 운영자20·직전1,327 미가산/38 SHA 유지·현재 전수0다. 새 전체 설치/GPU/반환/정산0이다. 다음 task 수명 결합과 완전 봉인 ELF 원래 pin 후보의 구현·실패/경쟁/재시작→필요한 변경본 실제 인계/독립 반환/실제P1→동일P2/P3/RC·첫 배포판 미완료다.

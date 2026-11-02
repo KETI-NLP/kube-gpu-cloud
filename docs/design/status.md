@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — 완전940 의존/공급·실제 task-row 거절과 ELF 반복 비용 확인
+# v0.829 후속 현재 — 봉인 ELF 원래 FD pin 구현·관련592통과
+
+[구현·실제 경계·다음](sealed-executable-pin.md) · [검증](../evidence/sealed-executable-pin-2026-11-03.json).
+원래 KernelProcessHandle의 완전 봉인 ELF만 읽기 전용 FD/전체 identity에 결속해 최초 해시를 재사용한다. pidfd/현재 PID·birth·parent·UID/GID·cgroup·namespace·boot·seal/mode 검사는 계속하며 linked ELF/독립 inspector·권한·strict 반환/기존 회계는 유지한다. 실제 로컬 exec 교체/fork/32경쟁 읽기·실패/종료/정리와 기존 lease·응답 유실/재시작을 포함한 관련17전체파일 **592수집/실행/통과·신규36**·별도collect592/실행0/동일 JUnit ID·20 SHA·Ruff3/mypy1·현재 프로젝트 전수0다. 중간 실패/준비오류는 분리·이전 통과 미가산이다.
+실제 GET-only로 인증/노드3 Ready·원래 W1/Spark boot·API/DB UID·제품5 Pod Ready/PVC2 Bound·system 임시 Pod0을 확인했다. 새 공급/배포·owner/BPF/GPU/서비스/DB/Unknown 변경0·직전150 private 참조와 SQL66/lock/원본11/동결45 보존이다. 새 전체 owner 속도/GPU 수용은 미측정·기존933/2611/source6와940/add2 공급물 유지다.
+다음 **P1-O3/R2 전역 stream task 수명·완전 coverage 결합**·생성/종료/재사용/공유 table·실패/경쟁/재시작이다. 이전 첫 table 쌍 task-row 거절은 아직 해결하지 않았다. 필요한 전체 변경의 실제 owner/native 인계에 이번 pin/진단을 묶고 단독 CPU/공급 반복 gate 없이 독립 반환→실제 GPU/LWS/기존 비영 정산/다중노드→동일P2/P3/RC로 진행한다. 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 완전940 의존/공급·실제 task-row 거절과 ELF 반복 비용 확인
 
 [실제 원인·구현 후보·다음](complete-owner-handoff.md) · [검증](../evidence/complete-owner-handoff-2026-11-03.json).
 새 offline7 wheel/31의존·native 양 아키텍처3개씩·V6 각45자료/940파일·backup 공개9자료를 검증했다. 기존933→940의 변경은10모듈/불변930파일이며 실제 W1 원래 owner에서 이 전체 Python 의존/SHA를 확인했다. 새 전체 설치/source 회전/중앙 rollout0·실제933/2611/source6 유지다.
