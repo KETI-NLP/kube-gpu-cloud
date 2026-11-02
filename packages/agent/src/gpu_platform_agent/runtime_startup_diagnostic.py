@@ -98,6 +98,8 @@ def census_failure_locations(error):
 
         from gpu_platform_agent import runtime_gpu_kernel_custody as custody
         from gpu_platform_agent import runtime_gpu_mappings as mappings
+        from gpu_platform_agent import runtime_task_file_census as tables
+        from gpu_platform_agent import runtime_task_observation as tasks
 
         selected = (
             (custody.preflight_host_fds, "census:preflight"),
@@ -105,6 +107,11 @@ def census_failure_locations(error):
             (mappings.host_task_inventory, "census:task-inventory"),
             (mappings._device_descriptors, "census:FD-reader"),
             (mappings.device_mappings, "census:VMA-reader"),
+            (tables.process_descriptors, "census:process-tables"),
+            (tables._process_descriptors, "census:table-cuts"),
+            (tables._tables, "census:table-sharing"),
+            (tables._original_threads, "census:original-threads"),
+            (tasks.decode_tasks, "census:kernel-tasks"),
         )
         codes = {}
         for fn, label in selected:

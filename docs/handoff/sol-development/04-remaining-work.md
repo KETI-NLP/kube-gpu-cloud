@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 원래 task/FD-table coverage와 admission 연결
+## v0.829 후속 현재 — task/FD-table 연결 완료·원래 인프라 실제 수용 잔여
+
+[구현·실제 구분·다음](../../design/task-file-census.md) · [검증](../../evidence/task-file-census-2026-11-02.json).
+원래 인프라 pidfd의 task birth·공유/비공유/양성 빈 테이블 검사를 admission/pre-grant에 연결했다. 최종 current/전체 host task·VMA/strict 반환 유지·관련21파일1,159수집/실행/통과·신규61·Ruff11/mypy6/audit29·현재 전수0다. 같은 W1/Spark 자기 CPU4수집/4 TID·공유/비공유/빈 테이블·FD 복구/exit0·churn 중첩2회를 실제 수용했다. 전체 인프라/host admission·GPU/물리 반환/정산0·보정본 실제 미배포·기존2611/source6/원문92/Unknown180/GPU2 보존이다.
+**다음 P1-O3/R2:** 연결된 전체 보정의 원래 owner/인프라·host census와 native 인계 실제 실패/경쟁/재시작을 수용한다. 전체 task 집합 변동 거절은 남아 있다. 기본 CPU/관측 구성요소만 별도 설치/FIRST/source CAS 반복 없이 필요한 고정 전체 공급/실제 적용→독립 allocation/fence/반환·적격 GPU/LWS/NRI/raw/archive/headACK/current·기존 비영 정산/다중노드→동일P2→P3/RC와 최종 전수다. Unknown SQL/timeout/별칭·quota 우회/선택 확대0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 원래 task/FD-table coverage와 admission 연결
 
 [커널 관측 구현·실제 수용·잔여](../../design/task-file-observation.md) · [검증](../../evidence/task-file-observation-2026-11-02.json).
 공개 BTF 검증/원래 pidfd의 커널 file 참조 관측2모듈을 구현·W1/Spark 자기 CPU 수집4회/FD 복구/원래 자식 exit0을 실제 수용했다. 관련323수집/실행/통과·새91/Ruff4/mypy2/audit35·현재 전수0·원문92/Unknown180/GPU2/실제2611/source6 유지다. 전체 host/private table coverage·admission·GPU/물리 반환/정산0이다.

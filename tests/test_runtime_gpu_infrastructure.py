@@ -720,10 +720,25 @@ def test_member_device_FD_never_exempt_even_with_infrastructure(original, proc):
 
 def test_new_admission_also_checks_thread_private_foreign_FD(original, proc, monkeypatch):
     from gpu_platform_agent import runtime_gpu_kernel_custody as custody
+    from gpu_platform_agent import runtime_task_file_census as metadata
     from gpu_platform_agent.runtime_gpu_kernel_custody import OriginalGPUKernelCustody
 
     s = original
     monkeypatch.setattr(custody, "bounded_read", end.bounded_read)  # SAME synthetic /proc
+    seen = []
+
+    def TEST_process_cut(process, inventory, protected, *, remaining):
+        # Explicit synthetic metadata port; never load a real observer for
+        # this fixture's fake process/cgroup/manager/Kubernetes declarations.
+        pid = process.original.pid
+        seen.append(pid)
+        return {
+            tid: custody.device_descriptors(p, tid, protected, remaining=remaining)
+            for p, tid in inventory
+            if p == pid
+        }
+
+    monkeypatch.setattr(metadata, "process_descriptors", TEST_process_cut)
     tasks, _ = proc
     m = s.raw["participants"][0]
     tasks[(200, 200)] = {"group": m["process"]["cgroup"], "fds": {}}
@@ -732,10 +747,63 @@ def test_new_admission_also_checks_thread_private_foreign_FD(original, proc, mon
     held.lease = SimpleNamespace(owner=s.owner)
     held.policy = s.held.policy((195, 235, 238), 2**40 + 7)
     assert held._foreign_fds({195, 235, 238}, None) is None
+    assert seen == [200]
     tasks[(999, 999)] = {"group": "/foreign", "fds": {}}
     tasks[(999, 998)] = {"group": "/foreign", "fds": {"8": 195}}
     with pytest.raises(ValueError):
         held._foreign_fds({195, 235, 238}, None)
+
+
+@pytest.mark.parametrize("failure", [None, "final-current", "count-overflow"])
+def test_one_census_alias_dedup_keeps_final_current_and_global_descriptor_bound(
+    original, proc, monkeypatch, failure
+):
+    from gpu_platform_agent import runtime_gpu_kernel_custody as custody
+    from gpu_platform_agent import runtime_task_file_census as metadata
+
+    s = original
+    tasks, _ = proc
+    participant = s.raw["participants"][0]
+    for tid in (200, 201, 202):
+        tasks[(200, tid)] = {"group": participant["process"]["cgroup"], "fds": {"4": 195, "5": 195}}
+    monkeypatch.setattr(custody, "bounded_read", end.bounded_read)
+    old = module.OriginalGPUInfrastructure.permits_FD
+    checks = []
+    currents = []
+
+    def permits(self, *args):
+        checks.append(args)
+        return old(self, *args)
+
+    monkeypatch.setattr(module.OriginalGPUInfrastructure, "permits_FD", permits)
+    current = custody.original_infrastructure
+
+    def original_current(*args):
+        currents.append(1)
+        if failure == "final-current" and len(currents) == 2:
+            raise ValueError("TEST revoked")
+        return current(*args)
+
+    monkeypatch.setattr(custody, "original_infrastructure", original_current)
+
+    def cut(process, inventory, protected, *, remaining):
+        return {
+            tid: (
+                custody.device_descriptors(p, tid, protected, remaining=remaining)[0],
+                1048576 if failure == "count-overflow" else 2,
+            )
+            for p, tid in inventory
+            if p == process.original.pid
+        }
+
+    monkeypatch.setattr(metadata, "process_descriptors", cut)
+    policy = s.held.policy((195, 235, 238), 2**40 + 7)
+    if failure:
+        with pytest.raises(ValueError):
+            custody._foreign_fds(s.owner, policy, {195, 235, 238}, None)
+    else:
+        custody._foreign_fds(s.owner, policy, {195, 235, 238}, None)
+        assert len(checks) == 1 and len(currents) == 2
 
 
 @pytest.mark.parametrize("point", ["final", "namespace", "unit-path"])

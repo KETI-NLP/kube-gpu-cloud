@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — 커널 file 참조 관측 구현·두 노드 실제 CPU 수집 수용
+# v0.829 후속 현재 — task/FD-table 관측·admission 연결 구현·두 노드 실제 검증
+
+[구현·실제 수준·다음](task-file-census.md) · [검증](../evidence/task-file-census-2026-11-02.json).
+원래 보유 인프라 pidfd에 task birth cut·공유 테이블 비교·file 두 cut·양성 빈 테이블 검사를 결합해 admission/pre-grant에 연결했다. 같은 census의 동일 인프라 alias만 중복 제거하고 최종 권한/current·전체 task/FD/VMA·strict 반환은 유지한다. W1/Spark 자기 CPU 자식2개/4 TID·총4수집에서 공유/비공유/빈 테이블·FD 집합 복구/exit0·churn 중첩2회를 실제 수용했다. 전체 host/실제 인프라 pre-grant·GPU/물리 반환/정산 수용은0이며 새 실제 배포0다.
+관련21파일 **1,159수집/1,159실행/1,159통과·신규61**·별도collect1,159/실행0/JUnit 동일 ID·실패/오류/skip/중복/잔여PG0·30 SHA·Ruff11/mypy6·audit29다. 신규61=새2 TEST파일58+기존 인프라3·예비/직전 시험 미가산·현재 프로젝트 전체 수집/전수0다. 실제933/2611/source6·공식GET4/옛401×4/원문92·Unknown6/보류180/청구0/GPU예약2·원래 중앙/DB/PVC 보존이다.
+다음 **P1-O3/R2 연결된 보정 전체의 원래 인프라/host census·native 인계 실제 수용/실패·경쟁·재시작**이다. 전체 task 변동은 여전히 거절하므로 이전 Spark 실패 해결을 선보고하지 않는다. 기본 CPU/관측 구성요소만 별도 설치를 반복하지 않고 필요한 고정 전체 공급·실제 적용과 독립 반환→적격 GPU/LWS/기존 비영 정산/다중노드→동일P2/P3/RC로 연결한다. Unknown 우회/새 회계/선택 확대0·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 커널 file 참조 관측 구현·두 노드 실제 CPU 수집 수용
 
 [구현·실제 수준·다음](task-file-observation.md) · [검증](../evidence/task-file-observation-2026-11-02.json).
 새 제품2모듈은 공개 BTF 타입/필드 검증과 원래 pidfd의 map-free `task_file` 관측을 구현한다. W1/Spark의 서로 다른 ABI·864byte 프로그램을 실제 검증하고 자기 CPU 자식2개에서 총4회 수집·각 metadata4행/`dev/null` 일치·자기 FD 집합 복구/자식 exit0을 확인했다. 총 program4/익명 link4·map/pin/상시 hook/GPU·서비스·host파일/DB 변경0이다. FD 변동은 요청했지만 수집과 중첩 미계측·private table/전체 host coverage·admission 연결·GPU/물리 반환/정산 수용은0이다.

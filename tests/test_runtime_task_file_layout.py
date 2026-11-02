@@ -10,7 +10,7 @@ from gpu_platform_agent.runtime_task_file_layout import (
 )
 
 
-def declarations(*, anonymous=False, change=None):
+def declarations(*, anonymous=False, change=None, task_change=None):
     strings, records = bytearray(b"\0"), []
 
     def name(value):
@@ -129,6 +129,22 @@ def declarations(*, anonymous=False, change=None):
             at = member * 12 + 8
             struct.pack_into("<I", data, at, struct.unpack_from("<I", data, at)[0] + delta)
             row[3] = bytes(data)
+    task_ctx = aggregate("bpf_iter__task", 16, [("meta", pm, 0), ("task", pt, 64)])
+    task_proto = add("", 13, i32, struct.pack("<IIII", name("meta"), pm, name("task"), pt), 2)
+    task_function = add("bpf_iter_task", 12, task_proto, count=1)
+    if task_change == "ctx-size":
+        records[task_ctx - 1][2] = 24
+    elif task_change == "arity":
+        records[task_proto - 1][1] = 13 << 24 | 1
+        records[task_proto - 1][3] = records[task_proto - 1][3][:8]
+    elif task_change == "return":
+        records[task_proto - 1][2] = u32
+    elif task_change == "pointer":
+        records[task_ctx - 1][3] = (
+            struct.pack("<III", name("meta"), pf, 0) + records[task_ctx - 1][3][12:]
+        )
+    elif task_change == "duplicate":
+        records.append(list(records[task_function - 1]))
     raw_types = b"".join(struct.pack("<III", *r[:3]) + r[3] for r in records)
     raw = (
         struct.pack("<HBBIIIII", 0xEB9F, 1, 0, 24, 0, len(raw_types), len(raw_types), len(strings))

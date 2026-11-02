@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-02 현재 — task_file 관측·관련8파일323/새91·실제 CPU 수집4회
+## 2026-11-02 현재 — task/FD-table census·관련21파일1,159/새61
+
+[시험·실제 경계](../../design/task-file-census.md) · [검증](../../evidence/task-file-census-2026-11-02.json).
+최종21전체파일1,159수집/실행/통과(제품 TEST1,151/운영자8)·신규61=새파일58+기존 인프라3·373.99초·별도collect1,159/실행0/동일 JUnit ID·실패/오류/skip/중복/잔여PG0·경고2·관련30 SHA·Ruff check/format11/mypy6·audit29다. raw detector58은 새 파일만 세며 불변 보존·실제 신규 ID 차집합61 별도 기록·예비325/직전323·1,007 미가산·현재 프로젝트 전체 수집/전수0·새/tmp fixture만/보존35DB 접근0이다.
+task BTF/VM·session/잘림·birth/cgroup/alias/보호 inode·양성 빈 table·current/BTF/load/read/close 오류·모든 자기 FD 정리·최종 권한 철회/전체 상한·기존 경쟁/strict 반환을 시험했다. 실제 별도 W1/Spark 자기 CPU4수집/4 TID·공유/비공유/빈 table·FD 복구/자식 exit0·churn counter 중첩2회다. map/pin/GPU/서비스/host파일/DB 변경0·전체 host/인프라 실제 admission·물리 권위/정산0·새 배포0다. 다음 연결된 원래 인프라/host census·native 인계의 실제 실패/경쟁/재시작과 필요한 고정 전체 공급/적용이다.
+
+## 2026-11-02 이력 — task_file 관측·관련8파일323/새91·실제 CPU 수집4회
 
 [시험·실제 구분](../../design/task-file-observation.md) · [검증](../../evidence/task-file-observation-2026-11-02.json).
 최종8전체파일323수집/실행/통과·새91·별도collect323/실행0/JUnit 동일 ID·2.52초·실패/오류/skip/중복/잔여PG0·경고2·14 SHA·Ruff check/format4/mypy2·audit35다. 초기26/70·이전1,007 미가산·현재 프로젝트 전체 수집/전수0·fixture 새/tmp만·보존35DB 접근0이다. 합성 BTF·forward-only bytecode VM·UAPI/원래 process TEST ports·실제 CPU FD의 load/read/decode/current/close 실패 정리를 검증했고 strict end/기존 진단도 유지했다.

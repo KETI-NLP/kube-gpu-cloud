@@ -21,8 +21,10 @@ from dataclasses import astuple, dataclass
 from gpu_platform_agent.runtime_task_file_layout import (
     TaskFileLayout,
     TaskFileObservationError,
+    TaskLayout,
     check,
     task_file_layout,
+    task_layout,
 )
 
 MAGIC = 0x3144464B5047  # GPKFD1, scalar only, little-endian supported ABIs.
@@ -173,7 +175,8 @@ def _instructions(layout):
     )
 
 
-def _kernel_layout():
+def _kernel_layout(kind="task_file"):
+    check(kind in {"task_file", "task"})
     fd = os.open("/sys/kernel/btf/vmlinux", os.O_RDONLY | os.O_CLOEXEC | os.O_NOFOLLOW)
     try:
         info = os.fstat(fd)
@@ -185,7 +188,8 @@ def _kernel_layout():
                 break
             raw.extend(part)
             check(len(raw) <= 64 * 1024**2)
-        return task_file_layout(bytes(raw)), hashlib.sha256(raw).hexdigest()
+        layout = task_file_layout(bytes(raw)) if kind == "task_file" else task_layout(bytes(raw))
+        return layout, hashlib.sha256(raw).hexdigest()
     finally:
         os.close(fd)
 
@@ -211,6 +215,7 @@ class _Kernel:
         return result
 
     def load(self, instructions, layout):
+        check(type(layout) in {TaskFileLayout, TaskLayout})
         code = ctypes.create_string_buffer(instructions)
         license = ctypes.create_string_buffer(b"GPL\0")
         raw = bytearray(128)
@@ -223,7 +228,8 @@ class _Kernel:
             ctypes.addressof(code),
             ctypes.addressof(license),
         )
-        raw[48:64] = b"gp_task_file\0".ljust(16, b"\0")
+        name = b"gp_task_file" if type(layout) is TaskFileLayout else b"gp_task"
+        raw[48:64] = name.ljust(16, b"\0")
         struct.pack_into("<I", raw, 68, 28)
         struct.pack_into("<I", raw, 108, layout.attach_btf_id)
         return self.call(5, bytes(raw))
@@ -250,13 +256,14 @@ class _Kernel:
         info = ctypes.create_string_buffer(struct.pack("<III", 0, 0, pidfd))
         return self.call(28, struct.pack("<IIIIQI", program, 0, 28, 0, ctypes.addressof(info), 12))
 
-    def link_identity(self, fd, program_id, pid):
+    def link_identity(self, fd, program_id, pid, *, target="task_file"):
+        check(target in {"task_file", "task"})
         info, name = ctypes.create_string_buffer(64), ctypes.create_string_buffer(32)
         struct.pack_into("<QI", info, 16, ctypes.addressof(name), 32)
         self.call(15, struct.pack("<IIQ", fd, 64, ctypes.addressof(info)))
         kind, identifier, program = struct.unpack_from("<III", info)
         check(kind == 4 and identifier > 0 and program == program_id)
-        check(name.value == b"task_file" and struct.unpack_from("<II", info, 32) == (0, pid))
+        check(name.value == target.encode() and struct.unpack_from("<II", info, 32) == (0, pid))
         return identifier, program
 
     def iterator(self, link):

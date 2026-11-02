@@ -28,7 +28,19 @@ class TaskFileLayout:
     superblock_device: int
 
 
-def task_file_layout(raw):
+@dataclass(frozen=True)
+class TaskLayout:
+    attach_btf_id: int
+    task_pid: int
+    task_tgid: int
+    task_birth: int
+
+
+def task_layout(raw):
+    return task_file_layout(raw, _task=True)
+
+
+def task_file_layout(raw, *, _task=False):
     """Resolve typed public fields, never version/architecture offset guesses.
 
     Both supported ABIs are little-endian with eight-byte pointers. Parse all
@@ -37,6 +49,7 @@ def task_file_layout(raw):
     Anonymous context unions are resolved explicitly, not flattened by offset.
     """
     try:
+        check(type(_task) is bool)
         check(type(raw) is bytes and 24 <= len(raw) <= 64 * 1024**2)
         magic, version, flags, header, offset, size, strings, string_size = struct.unpack_from(
             "<HBBIIIII", raw
@@ -142,7 +155,7 @@ def task_file_layout(raw):
         ctx, meta, task, file, inode, sb = (
             named(n, 4)
             for n in (
-                b"bpf_iter__task_file",
+                b"bpf_iter__task" if _task else b"bpf_iter__task_file",
                 b"bpf_iter_meta",
                 b"task_struct",
                 b"file",
@@ -151,18 +164,22 @@ def task_file_layout(raw):
             )
         )
         seq = named(b"seq_file", 4)
-        for owner, label, target, expected in (
+        context_fields = [
             (ctx, b"meta", meta, 0),
             (ctx, b"task", task, 8),
-            (ctx, b"file", file, 24),
             (meta, b"seq", seq, 0),
-        ):
+        ]
+        if not _task:
+            context_fields.append((ctx, b"file", file, 24))
+        for owner, label, target, expected in context_fields:
             typ, byte = field(owner, label, 8)
             pointer(typ, target)
             check(byte == expected)
-        typ, byte = field(ctx, b"fd", 4)
-        scalar(typ, 4)
-        check(byte == 16 and types[ctx][1] == 32)
+        if not _task:
+            typ, byte = field(ctx, b"fd", 4)
+            scalar(typ, 4)
+            check(byte == 16)
+        check(types[ctx][1] == (16 if _task else 32))
         for label, expected in ((b"session_id", 8), (b"seq_num", 16)):
             typ, byte = field(meta, label, 8)
             scalar(typ, 8)
@@ -185,15 +202,20 @@ def task_file_layout(raw):
             typ, byte = field(owner, label, 8)
             pointer(typ, target)
             pointers.append(byte)
-        function = named(b"bpf_iter_task_file", 12)
+        function = named(b"bpf_iter_task" if _task else b"bpf_iter_task_file", 12)
         prototype = types[types[function][1]]
-        check(prototype[0] == 13 and prototype[3] == 4)
+        arity = 2 if _task else 4
+        check(prototype[0] == 13 and prototype[3] == arity)
         scalar(prototype[1], 4, signed=True)
-        args = [struct.unpack_from("<II", prototype[5], i * 8)[1] for i in range(4)]
-        for typ, target in zip((args[0], args[1], args[3]), (meta, task, file), strict=True):
+        args = [struct.unpack_from("<II", prototype[5], i * 8)[1] for i in range(arity)]
+        for typ, target in zip(args[:2], (meta, task), strict=True):
             pointer(typ, target)
-        scalar(args[2], 4)
+        if not _task:
+            pointer(args[3], file)
+            scalar(args[2], 4)
         pid, tgid, birth, number, mode, rdev, device = offsets
+        if _task:
+            return TaskLayout(function, pid, tgid, birth)
         return TaskFileLayout(
             function, pid, tgid, birth, pointers[0], number, mode, rdev, pointers[1], device
         )

@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 커널 file 참조 관측의 두 노드 실제 수용
+## v0.829 후속 현재 — task/table 관측 연결·한 census의 중복 검사 축소
+
+[구현·실제 경계·다음](task-file-census.md) · [검증](../evidence/task-file-census-2026-11-02.json).
+원래 보유 인프라만 task birth/file cut·공유/비공유/양성 빈 테이블 관측으로 연결했다. 한 census의 동일 PID/cgroup/device 허용 검사를 중복 제거하되 최종 current·TID/cgroup/전체 host/VMA·strict 반환은 유지한다. 별도 whitelist/회계기/새 승인 gate0·관련1,159통과/새61·Ruff11/mypy6/audit29·실제 자기 CPU4수집/빈·private/shared/churn 중첩2회다. 전체 host/인프라 admission·GPU/반환/정산0·새 실제 배포0·현재 전수0·Unknown180/GPU2/원문92 보존이다.
+다음은 연결된 전체의 원래 인프라/host census·native 인계 실제 수용이다. 전체 task 변동 거절은 아직 남아 있어 해결됐다고 보고하지 않는다. 필요한 고정 전체 공급/실제 적용은 이 인계와 한 묶음으로 수행하며 기본 CPU/구성요소만 별도 설치·완료 FIRST/source CAS 반복 gate는 만들지 않는다. 이후 독립 반환/실제P1/기존 비영 정산/다중노드→동일P2/P3/RC·Unknown 우회/선택 확대0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 커널 file 참조 관측의 두 노드 실제 수용
 
 [구현·실제 경계·다음](task-file-observation.md) · [검증](../evidence/task-file-observation-2026-11-02.json).
 이름 열거/stat 소실을 건너뛰지 않고 커널 보유 file 참조를 읽는 제품2모듈을 구현했다. 서로 다른 W1/Spark 공개 BTF·원래 pidfd의 자기 CPU 수집4회/FD 복구/자식 exit0을 실제 수용·관련323수집/실행/통과·새91·Ruff4/mypy2·audit35·현재 전수0다. 전체 host/private table coverage·admission/물리 권위·GPU/정산0·Unknown180/GPU2/원문92 보존이다.

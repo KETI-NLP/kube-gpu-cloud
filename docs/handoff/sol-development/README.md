@@ -1,6 +1,11 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 커널 file 참조 관측 구현·실제 두 노드 CPU 수집
+## v0.829 후속 현재 — task/FD-table admission 연결·실제 두 노드 CPU 검증
+
+[구현·실제 수준·다음](../../design/task-file-census.md) · [검증](../../evidence/task-file-census-2026-11-02.json).
+원래 인프라 pidfd에 task birth·공유/비공유/양성 빈 table 관측을 결합해 admission/pre-grant에 연결·strict 반환/전체 host current 유지다. W1/Spark 자기 CPU4수집/4 TID·FD 복구/exit0·churn 중첩2회 실제 수용·관련21파일1,159수집/실행/통과·신규61·Ruff11/mypy6/audit29·현재 전수0다. 전체 host/인프라 admission·GPU/물리 반환/정산0·새 실제 배포0·기존2611/source6/원문92/Unknown180/GPU2/제품 보존이다. 다음 P1-O3/R2 연결된 전체의 원래 인프라/host census·native 인계 실제 실패/경쟁/재시작→필요한 고정 전체 공급/적용·독립 반환·실제P1/비영 정산/다중노드→동일P2/P3/RC다. 기본 CPU/구성요소만 별도 설치 반복·Unknown 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 커널 file 참조 관측 구현·실제 두 노드 CPU 수집
 
 [구현·실제 수준·다음](../../design/task-file-observation.md) · [검증](../../evidence/task-file-observation-2026-11-02.json).
 제품2모듈의 공개 BTF/원래 pidfd 관측을 구현·같은 W1/Spark의 다른 ABI와 자기 CPU 자식2개/수집4회·metadata/FD 복구·exit0을 실제 확인했다. map/pin/상시 hook/GPU·서비스·host파일/DB 변경0·전체 host/private table coverage와 admission 연결0이다. 관련8파일323수집/실행/통과·새91·별도collect323/실행0/JUnit 동일 ID·Ruff4/mypy2·audit35·현재 전수0다. 실제933/2611/source6·원문92/Unknown180/GPU2/중앙/DB/PVC 보존·전체 새 설치0다. 다음 P1-O3/R2 task·공유/비공유/빈 table coverage 및 admission/pre-grant 연결→원래 native/독립 반환→실제P1/기존 비영 정산/다중노드→동일P2/P3/RC다. 기본 CPU 시험/구성요소 별도 설치 반복·Unknown 우회0·첫 배포판 미완료다.

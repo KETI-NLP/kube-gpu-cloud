@@ -165,8 +165,12 @@ class VM:
     def raw(self, addr, width):
         return bytes(self.memory[addr + i] for i in range(width))
 
-    def run(self):
-        code = list(struct.iter_unpack("<BBhi", m._instructions(self.layout)))
+    def run(self, instructions=None):
+        code = list(
+            struct.iter_unpack(
+                "<BBhi", m._instructions(self.layout) if instructions is None else instructions
+            )
+        )
         reg, pc, steps = [0] * 11, 0, 0
         reg[1], reg[10] = 0x1000, 0x100000
         while pc < len(code):

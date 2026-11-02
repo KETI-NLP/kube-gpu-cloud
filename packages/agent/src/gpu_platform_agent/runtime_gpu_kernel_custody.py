@@ -2,7 +2,7 @@
 
 Requires independently approved ORIGINAL host init, root/parent cgroup handles,
 root program pin/policy and same creator lease. Never discovers an installation
-from an incoming request, attaches a program or treats an absent FD as release.
+from an incoming request, attaches a device policy from it or treats an absent FD as release.
 Foreign GPU FDs fail admission. Explicit original infrastructure is not a root
 whitelist, allocation, driver-context absence or physical-return witness.
 """
@@ -85,6 +85,28 @@ def _foreign_fds(owner, policy, protected, owned_group):
     infrastructure = original_infrastructure(owner, policy)
     inventory = host_task_inventory()
     trusted = {owner.creator_identity.pid, owner.daemon_identity.pid}
+    # Only already-held, explicitly declared infrastructure processes use the
+    # kernel-ref reader. No PID/name discovery, request-supplied handle or
+    # broad root allowance. Other host tasks keep their existing strict scan.
+    originals = (
+        {}
+        if infrastructure is None
+        else {process.original.pid: process for _, process, _ in infrastructure.handles}
+    )
+    descriptor_cuts, infrastructure_checks = {}, set()
+
+    def permitted(pid, tid, group, major, minor):
+        if infrastructure is None:
+            return False
+        key = pid, group, major, minor
+        if key not in infrastructure_checks:
+            check(infrastructure.permits_FD(pid, tid, group, major, minor))
+            infrastructure_checks.add(key)
+        # This deduplicates identical aliases in ONE complete census only.
+        # Whole current/held infrastructure is rechecked after the census;
+        # nothing is granted or persisted between the metadata checks.
+        return True
+
     examined, tasks, mappings = 0, 0, 0
     for (pid, tid), identity in inventory.items():
         tasks += 1
@@ -100,15 +122,25 @@ def _foreign_fds(owner, policy, protected, owned_group):
                 and raw_group.endswith(b"\n")
             )
             group = raw_group[3:-1].decode("ascii")
-            held, count = device_descriptors(pid, tid, protected, remaining=1048576 - examined)
+            if pid in originals:
+                from gpu_platform_agent.runtime_task_file_census import process_descriptors
+
+                if pid not in descriptor_cuts:
+                    descriptor_cuts[pid] = process_descriptors(
+                        originals[pid], inventory, protected, remaining=1048576 - examined
+                    )
+                held, count = descriptor_cuts[pid][tid]
+            else:
+                held, count = device_descriptors(pid, tid, protected, remaining=1048576 - examined)
             examined += count
+            check(examined <= 1048576)
             for _name, _device, _inode, major, minor in held:
                 check(
                     pid in trusted
                     or owned_group is not None
                     and (group == owned_group or group.startswith(owned_group + "/"))
                     or infrastructure is not None
-                    and infrastructure.permits_FD(pid, tid, group, major, minor)
+                    and permitted(pid, tid, group, major, minor)
                 )
             mapped, count = device_mappings(pid, tid, protected, remaining=1048576 - mappings)
             mappings += count
@@ -118,7 +150,7 @@ def _foreign_fds(owner, policy, protected, owned_group):
                     or owned_group is not None
                     and (group == owned_group or group.startswith(owned_group + "/"))
                     or infrastructure is not None
-                    and infrastructure.permits_FD(pid, tid, group, major, minor)
+                    and permitted(pid, tid, group, major, minor)
                 )
             after = bounded_read(base + "/stat")
             check(before.rpartition(b") ")[2].split()[19] == after.rpartition(b") ")[2].split()[19])
@@ -132,7 +164,8 @@ def _foreign_fds(owner, policy, protected, owned_group):
 def preflight_host_fds(lease, host_init, root, parent, policy):
     """Same original host census BEFORE claiming/installing a root boundary.
 
-    No program load/attach, slot, journal write, receipt or cached positive.
+    No boundary program load/attach, slot, journal write or receipt. Explicit
+    infrastructure may use short-lived read-only metadata iterators, not gates.
     Installed custody still repeats the full census before an actual GPU grant.
     """
     try:

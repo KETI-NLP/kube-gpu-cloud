@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 같은 helper의 익명 task_file CPU 관측 종료
+## v0.829 후속 현재 — 원래 helper의 task/table CPU 검증·자기 수명 정리
+
+[실제 영향·잔여](../../design/task-file-census.md) · [검증](../../evidence/task-file-census-2026-11-02.json).
+원래 W1/Spark boot/helper/계정/exec 권한을 전후 확인·제품4모듈을 자기 메모리에서 실행했다. 자기 CPU 자식1개씩/4 TID·자기 thread2개 CLONE_FILES unshare·안정/FD 변동4수집·원래 child exit0/자기 FD 집합 복구·churn 중첩2회다. 총 program8/익명 link8/iterator16·map/pin/상시 hook0·GPU/host파일/서비스/노드/RBAC/DB 변경0·새 설치/source 회전/중앙 rollout0이다. file callback의 일시 참조가 실제 GPU의 마지막 fput을 늦출 수 있음을 다음 실제 영향 범위에 포함하며 이번에는 자기 CPU FD만 사용했다.
+공식GET4/source6/옛401×4/원문92·Unknown6/보류180/청구0/GPU예약2·중앙 Ready3/user-worker0·원래 API/DB/PVC/가드·실제933/2611 보존이다. 관련1,159통과/신규61·audit29·현재 전수0·SQL66/lock/원본11/동결45/보존35DB 유지다. 로컬 admission 연결은 완료했지만 실제 전체 host/인프라/native·GPU/반환/정산은 미수용·전체 task 변동 거절은 남는다. 다음 이 실제 인계·실패/경쟁/재시작과 필요한 고정 전체 공급/적용→실제P1→동일P2/P3/RC·Unknown 강제 해제/기본 CPU 반복0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 같은 helper의 익명 task_file CPU 관측 종료
 
 [실제 영향·정리·다음](../../design/task-file-observation.md) · [검증](../../evidence/task-file-observation-2026-11-02.json).
 현재 W1/Spark boot/helper/계정/exec 권한을 재검사·공개 제품2모듈을 자기 메모리에만 전달했다. 공개 BTF를 읽고 원래 pidfd CPU 자식1개씩에서 각2회 수집했다. 실제 program4/익명 link4·자기 FD 집합 복구4/원래 자식 exit0·map/pin/상시 hook0이다. GPU·host파일/서비스/노드/RBAC/DB 변경0·설치/FIRST/source 회전/중앙 rollout0이다. 빈 transport를 coverage나 반환으로 삼지 않았고 실제 admission은 여전히 기존 backend다.
