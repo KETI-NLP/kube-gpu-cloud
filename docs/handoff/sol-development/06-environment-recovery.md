@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 실제 원래 owner/인프라·오류 후 공식 Owned 정리 수용
+## v0.829 후속 현재 — 보정 d51aa 공급·실제5dc8/source3 유지
+
+[환경·정리 경계·다음](../../design/operating-early-infrastructure.md) · [검증](../../evidence/operating-early-infrastructure-2026-11-02.json).
+로컬 보정본은933/d51aa019bdbf이며 기존 공개 V6 도구로 새7wheel+31의존·양 아키텍처 native3씩/각45자료를 검증·공개9자료를 backup에 보존했다. 아직 설치/중앙 image/source build 변경0이다. 실제 두 노드·중앙은933/5dc8/source4 revision3·옛401×4/원래92파일·API/DB/PVC/지정 GET4·중지0/가드2·Unknown6/보류180/청구0/GPU2 그대로다. SQL66/lock/원본11/동결45/보존35DB 유지·host/GPU/BPF/reset/driver/서비스/업무DB 변경0이다.
+보정은 기존 owner의 인프라 검사 선행과 자기 읽기 전용 close 실패 시 나머지 metadata 정리이며, 정리에 새로운 생성 권한 검사를 붙이거나 owner slot/claim을 해제하지 않는다. 관련577통과/새23·audit156·현재 전수0·이전5dc8 실제 수명4는 이번 코드의 actual 증거가 아니다. 다음 보정본 실제 설치/독립 readback·원래 source build CAS·중앙 일치→native/전향적 물리 인계→실제P1→동일P2/P3/RC·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 원래 owner/인프라·오류 후 공식 Owned 정리 수용
 
 [실제 영향·복구·다음](../../design/operating-infrastructure-control.md) · [검증](../../evidence/operating-infrastructure-control-2026-11-02.json).
 같은933/5dc8 prefix·기존 승인 native14/system namespace에서 실제 metadata parent/creator/containerd와 인프라 읽기 전용 검사를 각 노드2수명 연결했다. daemon4/parent4 종료·runner 정상3/오류1·오류 후 자격 제거/기존 공식 Owned parent 정리1·독립 S1/이전 로그/종료·Memory0/기존 route·빈 native root 대조4다. 원래 namespace Pod/NetworkPolicy는 정상8+daemon 전 실패4=총12UID/RV 정리·system quota0·S1/로그/실패 이력 보존이다. 이전 owner/FD 복구·설치 파일 patch·서비스/GPU/BPF/reset/driver/DB 변경0이다.

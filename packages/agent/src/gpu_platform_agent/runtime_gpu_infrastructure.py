@@ -171,8 +171,10 @@ class OriginalGPUInfrastructure:
                 self.bound = True
             self.current()
         except Exception:
-            self.close()
-            raise GPUInfrastructureError() from None
+            try:
+                self.close()
+            finally:
+                raise GPUInfrastructureError() from None
 
     def __repr__(self):
         return "OriginalGPUInfrastructure()"
@@ -351,10 +353,17 @@ class OriginalGPUInfrastructure:
         if self.closed:
             return
         self.closed = True
+        failure: BaseException | None = None
         for _, process, group in self.handles:
-            if group is not None:
-                group.close()
-            process.close()
+            for held in (group, process):
+                if held is not None:
+                    try:
+                        held.close()
+                    except BaseException as error:
+                        if failure is None:
+                            failure = error
+        if failure is not None:
+            raise failure  # No retry, owner rebinding, service stop or GPU return.
 
 
 def original_infrastructure(owner, policy):

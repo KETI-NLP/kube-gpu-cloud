@@ -898,6 +898,23 @@ class OriginalGPUHostExecution:
         assert self.source is not None and self.sandbox_image is not None
         v, owner = self.value, self.runtime.owner
         check(owner is not None)
+        # Fail predictable original-infrastructure loss BEFORE creating any
+        # sandbox/member lease, CNI/service or application image side effects.
+        # This is still the SAME real runtime owner, not the earlier read-only
+        # preparation object or an adopted process. Later policy/native checks
+        # continue to recheck these retained original handles independently.
+        if v["profile"] in {INFRASTRUCTURE_PROFILE, RELEASE_PROFILE, OPERATING_PROFILE}:
+            self.infrastructure = OriginalGPUInfrastructure(
+                owner,
+                v["infrastructure"],
+                kubernetes=self.upstream,
+                manager=self.runtime.host.manager,
+                node_name=self.target.binding.nodes[self.target.rank].name,
+            )
+            self._retain("infrastructure", self.infrastructure)
+            self.current()
+        else:
+            check(owner.gpu_infrastructure is None)
         rpc = v["rpc"]
         if "request_custody" in rpc:
             from gpu_platform_agent.runtime_host_cri_custody import OriginalHostCRICapture
@@ -1014,18 +1031,9 @@ class OriginalGPUHostExecution:
         )
         self._retain("gpu_lease", self.gpu_lease)
         ancestor = self.runtime.host.groups["parent"].inspect().inode
-        if v["profile"] in {INFRASTRUCTURE_PROFILE, RELEASE_PROFILE, OPERATING_PROFILE}:
-            self.infrastructure = OriginalGPUInfrastructure(
-                owner,
-                v["infrastructure"],
-                kubernetes=self.upstream,
-                manager=self.runtime.host.manager,
-                node_name=self.target.binding.nodes[self.target.rank].name,
-            )
-            self._retain("infrastructure", self.infrastructure)
+        if self.infrastructure is not None:
             policy = self.infrastructure.policy(tuple(v["protected_majors"]), ancestor)
         else:
-            check(owner.gpu_infrastructure is None)
             policy = DeviceBoundaryPolicy(tuple(v["protected_majors"]), 2, ancestor)
         if v["profile"] == RELEASE_PROFILE:
             from gpu_platform_agent.runtime_gpu_driver import OriginalGPUDriverInventory
@@ -1389,8 +1397,16 @@ class OriginalGPUHostExecution:
                 self.termination_mount.close()
             if self.network is not None:
                 self.network.close()
+            infrastructure_failure: BaseException | None = None
             if self.infrastructure is not None:
-                self.infrastructure.close()
+                try:
+                    self.infrastructure.close()
+                except BaseException as error:
+                    # Its own read-only handles were all attempted exactly
+                    # once. Existing workers are already drained above: do
+                    # not strand the remaining source/driver metadata solely
+                    # because one of those handle closes reported a failure.
+                    infrastructure_failure = error
             if self.release_sources is not None:
                 self.release_sources.close()
             if self.driver is not None:
@@ -1398,3 +1414,5 @@ class OriginalGPUHostExecution:
             if self.source is not None:
                 self.source.close()
             self.closed = self.closed_pin = True
+            if infrastructure_failure is not None:
+                raise infrastructure_failure

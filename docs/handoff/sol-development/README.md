@@ -1,6 +1,11 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 실제 원래 owner/인프라4수명·오류 후 Owned 복구
+## v0.829 후속 현재 — lease 전 인프라 검사·보정 offline 공급 완료
+
+[구현·시험·배포 구분](../../design/operating-early-infrastructure.md) · [검증](../../evidence/operating-early-infrastructure-2026-11-02.json).
+같은 실제 owner의 인프라 검사를 lease/CNI/서비스 준비 앞으로 이동·후속 검사는 유지했다. close 오류 시 자기 핸들6개와 이미 drain한 source/driver metadata 정리를 이어간다. 제품2모듈/TEST3파일·관련577수집/실행/통과·새23·Ruff5/mypy2·audit156·현재 전수0다. 새933/d51aa wheel7+31/각 native3/V6 각45자료/공개9자료 backup 보존 완료·새 node/중앙 배포/GPU/정산0·현재933/5dc8/source3·Unknown180/GPU2/원문 유지다. 다음 보정본 실제 설치/source build CAS/중앙 일치→P1-O3/R2 native/전향적 물리 제어 인계→실제P1→동일P2/P3/RC·이전 수용의 소급 승격0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 원래 owner/인프라4수명·오류 후 Owned 복구
 
 [실제 구분·다음](../../design/operating-infrastructure-control.md) · [검증](../../evidence/operating-infrastructure-control-2026-11-02.json).
 동일 W1/Spark 기존 API의 실제 owner와 인프라3개씩을 각2수명 연결·Ready/current4·원래 daemon exit0/parent 정리4를 확인했다. runner 정상3/오류1은 구분·오류1은 자격 제거 뒤 기존 공식 Owned 복구·독립 readback4/총12UID 정리다. 닫힌 current 거절3/같은 owner 재결합 거절1·기존 로그/S1/원문/route 유지다. 관련8전체파일629수집/실행/통과·새0·audit189·현재 전수0·제품/script/TEST/GPU/회계 변경0·Unknown180/GPU2 보존이다. 다음 P1-O3/R2 원래 native/전향적 물리 제어 인계·실제 실패/경쟁/재시작→실제P1→동일P2/P3/RC다. 완료 owner/준비/설치 반복0·이번 조합은 공식 사용자 CLI/물리 수용이 아님·첫 배포판 미완료다.

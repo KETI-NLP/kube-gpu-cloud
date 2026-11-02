@@ -270,11 +270,27 @@ def rootfs(tmp_path):
     root = tmp_path / "rootfs"
     root.mkdir(mode=0o755)
     (root / "bin").mkdir(mode=0o755)
+    (root / "bin").chmod(0o755)  # Exact OCI entry, independent of the caller's private umask.
     (root / "bin/program").write_bytes(b"original program\n")
     (root / "bin/program").chmod(0o644)
     os.link(root / "bin/program", root / "bin/alias")
     (root / "command").symlink_to("/bin/program")
     return root
+
+
+@pytest.mark.parametrize("mask", [0o022, 0o077])
+def test_rootfs_fixture_matches_OCI_modes_under_caller_umask(tmp_path, mask):
+    previous = os.umask(mask)
+    try:
+        archive, reference, *_ = make_archive(tmp_path)
+        root = rootfs(tmp_path)
+        pin = ImageRootfs.prepare(
+            archive, reference=reference, architecture="amd64", root=str(root)
+        )
+        pin.current()
+        assert (root / "bin").stat().st_mode & 0o777 == 0o755
+    finally:
+        os.umask(previous)
 
 
 @pytest.fixture
@@ -463,6 +479,7 @@ def test_whiteouts_hide_only_lower_layers_independent_of_tar_order(tmp_path, opa
     root = tmp_path / "rootfs"
     root.mkdir(mode=0o755)
     (root / "bin").mkdir(mode=0o755)
+    (root / "bin").chmod(0o755)
     (root / "bin/old").write_bytes(b"new same-layer file")
     (root / "bin/old").chmod(0o644)
     if not opaque:
@@ -496,6 +513,7 @@ def test_forward_hardlink_virtual_parent_symlink_and_xattrs(tmp_path):
     (root / "usr/bin").mkdir(parents=True, mode=0o755)
     root.chmod(0o755)
     (root / "usr").chmod(0o755)
+    (root / "usr/bin").chmod(0o755)
     (root / "bin").symlink_to("usr/bin")
     (root / "usr/bin/program").write_bytes(b"original program\n")
     (root / "usr/bin/program").chmod(0o644)

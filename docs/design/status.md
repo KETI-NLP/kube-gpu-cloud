@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — 실제 원래 owner/인프라4수명·오류 후 공식 Owned 복구
+# v0.829 후속 현재 — 실행 인프라 검사 선행·정리 실패 보정·offline 공급 완료
+
+[구현·시험·실제 구분](operating-early-infrastructure.md) · [검증](../evidence/operating-early-infrastructure-2026-11-02.json).
+기존 실제 owner의 인프라 검사를 sandbox/GPU lease·CNI/서비스 준비보다 앞으로 옮겼다. 같은 객체의 policy/native/current 검사는 유지한다. 읽기 전용 핸들 close 하나가 실패해도 자기6개 핸들을 모두1회 정리하고, 실행 worker drain 뒤 source/driver metadata 정리도 이어간 후 오류를 전달한다. owner slot/원래 이력·claim은 지우지 않는다. 기존 TEST 이미지의 umask 의존0755 모드를 명시·022/077 회귀를 추가했다.
+최종 관련11전체파일 **577수집/577실행/577통과·신규23**·별도 수집577/실행0·실패/오류/skip/중복/잔여PG0·source14 SHA·Ruff5/mypy2·audit156·현재 전수0다. 제품2모듈/TEST3파일 변경·7wheel+31의존/고정161도구·새933/d51aa019bdbf payload·양 아키텍처 native3씩/V6 각45artifact·공개9자료 backup 보존을 완료했다. **새 node/중앙 배포·GPU/물리 권위/정산0**이며 실제는933/5dc8/source3 유지다. 공식GET4/옛401×4/92파일·Unknown6/보류180/청구0/GPU2·제품/중지0/가드2를 보존했다. 중간415통과/73fixture오류·572통과/5fixture실패는 최종에 합산하지 않는다.
+다음 필수 **P1-O3/R2 보정 V6의 실제 설치/독립 readback·원래 source build CAS·중앙 payload 일치**→원래 native/전향적 물리 제어 인계·실제 실패/경쟁/재시작→현재 적격 범위/예산의 실제 GPU/LWS/NRI/raw/headACK·독립 심사/기존 비영 정산·다중노드→동일P2/P3/RC다. 이전5dc8의 완료 metadata 수명을 새 코드의 실제 수용으로 승격하지 않는다. Unknown 강제 해제/새 DB·quota·별칭 우회/추가 GPU 필수·반복 승인·선택 확대0·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 실제 원래 owner/인프라4수명·오류 후 공식 Owned 복구
 
 [실제 범위·오류 구분·다음](operating-infrastructure-control.md) · [검증](../evidence/operating-infrastructure-control-2026-11-02.json).
 같은 W1/Spark 설치의 기존 API가 실제 만든 원래 creator/daemon owner와 인프라3개씩의 PID1/Pod/DaemonSet·핸들 검사를 연결했다. 두 노드 각 새2수명 Ready/current·원래 daemon exit0/parent JobRemoved(done)4·닫힌 current 거절3/같은 owner 재결합 거절1·별도 RO readback4다. **시험 runner exit0=3/exit1=1**이며 늦은 private 변수 누락이 있는 W1 두 번째는 원래 daemon exit0 뒤 자격 제거/기존 공식 Owned parent 정리로 복구했다. 정상 통과4나 공식 사용자 CLI 수용으로 승격하지 않는다. daemon 전 private 실패2건도 원문·빈 S1 보존/자격 제거·원래 UID 정리했다. 총12UID/RV 정리/system quota0·기존 로그/원문/route·빈 native root 유지·GPU/BPF/NRI/물리 권위/회계0이다.

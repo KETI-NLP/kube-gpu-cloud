@@ -616,6 +616,60 @@ def test_closed_original_handles_latch_owner_and_do_not_stop_services(original):
         )
 
 
+@pytest.mark.parametrize("failed_handle", range(6))
+@pytest.mark.parametrize("failure_type", [OSError, KeyboardInterrupt])
+def test_one_close_failure_attempts_all_original_readonly_handles_once(
+    original, failed_handle, failure_type
+):
+    s = original
+    handles = [held for _, process, group in s.held.handles for held in (group, process)]
+    attempted = []
+    failure = failure_type("TEST read-only FD close rejected")
+    for index, held in enumerate(handles):
+
+        def close(index=index):
+            attempted.append(index)
+            if index == failed_handle:
+                raise failure
+
+        held.close = close
+    calls = len(s.state["calls"])
+    with pytest.raises(failure_type) as error:
+        s.held.close()
+    assert error.value is failure and attempted == list(range(6))
+    assert s.held.closed and s.owner.gpu_infrastructure is s.held
+    assert len(s.state["calls"]) == calls
+    s.held.close()
+    assert attempted == list(range(6))
+    with pytest.raises(module.GPUInfrastructureError):
+        s.held.current()
+
+
+def test_constructor_failure_with_handle_close_failure_keeps_domain_rejection(original):
+    s = original
+    s.held.close()
+    s.owner.gpu_infrastructure = None  # TEST fresh constructor, not production rebinding.
+    process_close = module.InfrastructureKernelProcessHandle.close
+    attempted = []
+
+    def close(self):
+        attempted.append(self.original.pid)
+        process_close(self)
+        if len(attempted) == 1:
+            raise OSError("TEST partial cleanup failed")
+
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(module.InfrastructureKernelProcessHandle, "close", close)
+        s.state["hook"] = lambda: s.state.update(owner=False)
+        with pytest.raises(
+            module.GPUInfrastructureError, match="^OriginalGPUInfrastructureRejected$"
+        ):
+            module.OriginalGPUInfrastructure(
+                s.owner, s.raw, kubernetes=s.kube, manager=s.manager, node_name="original"
+            )
+    assert len(attempted) == 3
+
+
 @pytest.mark.parametrize("change", ["pid", "group", "major", "minor", "birth", "inode"])
 def test_exact_FD_disposition_not_PID_name_or_root_whitelist(original, change):
     s = original
@@ -709,8 +763,8 @@ def root_owned_python_child():
     A --copies venv owns its Python ELF as the test user. Use the real base
     runtime instead; never project st_uid or weaken the product's root check.
     """
-    executable = Path(sys.base_prefix) / "bin" / (
-        f"python{sys.version_info.major}.{sys.version_info.minor}"
+    executable = (
+        Path(sys.base_prefix) / "bin" / (f"python{sys.version_info.major}.{sys.version_info.minor}")
     )
     info = executable.stat()
     assert stat.S_ISREG(info.st_mode) and info.st_uid == 0

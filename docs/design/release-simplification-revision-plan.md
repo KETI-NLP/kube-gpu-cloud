@@ -1,6 +1,11 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 기존 원래 owner/인프라 실제 연결·공식 오류 정리
+## v0.829 후속 현재 — 늦은 인프라 실패 선행·자기 정리 오류 분리
+
+[구현·수준·다음](operating-early-infrastructure.md) · [검증](../evidence/operating-early-infrastructure-2026-11-02.json).
+같은 기존 owner의 전체 인프라 검사를 lease/CNI/서비스 준비 전에 수행하고 후속 current/native 검사는 유지했다. 읽기 전용 close 실패가 다른 자기 핸들·이미 drain한 source/driver 정리를 막지 않게 했다. 새 권위/회계·Unknown 해제0다. 관련577수집/실행/통과·새23·audit156·현재 전수0·새933/d51aa 양 아키텍처 offline 공급 완료·실제 배포/GPU/정산0·현재5dc8/source3/Unknown180/GPU2/원문 보존이다. 다음은 이 보정본 실제 설치/source build CAS/중앙 일치→native/전향적 물리 인계→실제P1→동일P2/P3/RC다. 이전 버전 수용 반복·반복 승인/별칭 우회·선택 확대0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 기존 원래 owner/인프라 실제 연결·공식 오류 정리
 
 [실제 수용·남은 경계](operating-infrastructure-control.md) · [검증](../evidence/operating-infrastructure-control-2026-11-02.json).
 기존 API로 실제 원래 owner/인프라를 두 노드 각2수명 연결했다. Ready/current4·daemon exit0/원래 parent 정리4·runner 정상3/오류1·오류 후 기존 공식 Owned 복구1·독립 readback4/총12UID 정리다. private 실패를 제품 성공이나 물리 권위로 바꾸지 않았고, 현재 관리 owner 연결을 다시 다음 작업으로 반복하지 않는다. 관련629수집/실행/통과·새0·audit189·현재 전수0·제품/script/TEST/GPU/회계 변경0·Unknown180/GPU2/원문 보존이다. 다음 원래 native/전향적 물리 제어 인계·실제 실패/경쟁/재시작→실제P1→동일P2/P3/RC·반복 승인/별칭 우회/선택 확대0·첫 배포판 미완료다.

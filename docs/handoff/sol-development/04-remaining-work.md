@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 관리 owner/인프라 실제 연결·native/물리 제어 잔여
+## v0.829 후속 현재 — 인프라 검사 선행·보정본 실제 수용 잔여
+
+[구현·공급·실제 잔여](../../design/operating-early-infrastructure.md) · [검증](../../evidence/operating-early-infrastructure-2026-11-02.json).
+기존 실제 owner의 인프라 검사를 lease/CNI/서비스 전에 옮기고, 자기 close 실패 뒤 다른 핸들·source/driver metadata가 남는 경로를 보정했다. 원래 policy/native/current·멱등/단일 시도·owner slot/이력 유지다. 관련577수집/실행/통과·새23·audit156·현재 전수0·새933/d51aa 양 아키텍처 V6/각45자료/공개9자료 backup 보존 완료·실제 배포/GPU/정산0·현재5dc8/source3/Unknown180/GPU2 유지다.
+**다음 필수 P1-O3/R2:** 변경된 보정 V6를 같은 승인 범위에서 실제 설치/독립 readback·원래 source ID의 build CAS·중앙 동일 payload로 수용한다. 이후 원래 native/전향적 물리 제어 인계·실제 실패/경쟁/재시작→현재 적격 사용자 범위/정상 quota·예산의 실제 GPU/LWS/NRI/raw/archive/headACK·독립 allocation/반환 심사/기존 비영 정산·다중노드→동일P2 공식 사용자 여정→P3 배포/복구/RC다. 끝난5dc8 metadata 시험을 새 코드 수용으로 삼지 않으며 Unknown 강제 해제/새 DB·quota·별칭 우회/추가 GPU 필수·반복 승인·선택 확대0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 관리 owner/인프라 실제 연결·native/물리 제어 잔여
 
 [실제 수용·미완료 구분](../../design/operating-infrastructure-control.md) · [검증](../../evidence/operating-infrastructure-control-2026-11-02.json).
 원래 관리 daemon/creator와 인프라 검사의 실제 연결을 두 노드 각2수명 수용했다. Ready/current4·원래 daemon exit0/parent 정리4·runner 정상3/오류1·기존 공식 Owned 복구1·독립 readback4/총12UID 정리·관련629수집/실행/통과·새0·audit189·현재 전수0다. 사용자 admission/실제GPU/물리 권위/정산0·Unknown180/GPU2/원문 보존이다. 이 관리 연결과 끝난 packet/설치/FIRST/source CAS/중앙 정렬을 반복하지 않는다.

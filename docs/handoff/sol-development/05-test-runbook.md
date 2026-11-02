@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-02 현재 — 원래 owner/인프라4수명·관련8파일629·정상/오류 복구 구분
+## 2026-11-02 현재 — 인프라 검사 선행/close 실패·관련11파일577
+
+[실패·경쟁·재시작·수준 구분](../../design/operating-early-infrastructure.md) · [검증](../../evidence/operating-early-infrastructure-2026-11-02.json).
+최종11전체파일577수집/577실행/577통과·신규23·별도 collect-only577/실행0·실패/오류/skip/중복/잔여PG0·경고2·source14 SHA·Ruff5/mypy2·audit156·현재 전수0다. 검사 실패 시 lease/CNI/서비스/RPC0·32 prepare 경쟁 단일 객체·동일 worker 재시작/호출 재전송0·준비 후 손실 거절·close6위치×OSError/중단·source/driver 정리·022/077 OCI 모드 회귀를 포함한다. PID1/BPF/GPU 양성은 TEST이며 실제 권위가 아니다.
+초기124통과/9오류는 새 TEST 비교의 JSON 정규화와 sandbox UID 뷰 오류다. 중간415통과/73준비오류·572통과/5실패는 private umask077이 TEST의0755 디렉터리를0700으로 만든 원인·같은 archive/명시0755의 기존 제품 검사 통과로 재현했다. fixture3지점의 모드를 명시했으며 제품 ImageRootfs 검사를 완화하지 않았다. 중간133/과거629는 최종에 미가산이다. 새933/d51aa offline 공급/각45 독립 검증·실제 새 배포/GPU/정산0·현재5dc8/source3/Unknown180/GPU2/원문 유지다. 다음 보정본 실제 설치·source build CAS·중앙 일치와 native/물리 인계→실제P1→동일P2/P3/RC다.
+
+## 2026-11-02 이력 — 원래 owner/인프라4수명·관련8파일629·정상/오류 복구 구분
 
 [실제·로컬·오류 구분](../../design/operating-infrastructure-control.md) · [검증](../../evidence/operating-infrastructure-control-2026-11-02.json).
 최종8전체파일629수집/629실행/629통과·신규0·별도 collect-only629/실행0·실패/오류/skip/중복/잔여PG0·경고2·source15 SHA 유지·audit189·현재 전수0다. 새/tmp PG만 사용·제품/script/TEST 변경0·Ruff/mypy 이번 미실행·이전380/375 합산0이다. 로컬 권한/원래 신원 교체·유실/no resend·동시 읽기·worker 재시작/정리를 포함하되 TEST PID1/GPU 응답을 실제 권위로 바꾸지 않는다.
