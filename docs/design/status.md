@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — 새 grant 기동 창·예산·LWS/보고자 연결, 로컬2,034통과
+# v0.829 후속 현재 — 중앙946/schema067 실제 배포·원래 DB 보존·426회귀 통과
+
+[실제 적용·실패 처리·잔여](funded-start-deployment.md) · [검증](../evidence/funded-start-deployment-2026-11-03.json).
+기동 창 보정946(`195ab52af379`)의7wheel/31의존을 network=none 빌드·TLS 반입/ref·content·CPU smoke로 실제 공급했다. 원래 DB READ ONLY backup1,429,063바이트→새 `/tmp` 격리 복원/067 이행·150기존객체/5역할·bootstrap/migration replay/재시작을 수용했다. 기존 세 프로세스 UID/RV CAS 일시 정지→원래 owner 공식 migrate→bootstrap 무변경 replay→check→원래 Secret1/Deployment4 CAS5·Ready3/사용자 worker0·replay 추가replace0을 완료했다. 독립 actual TLS READ ONLY 대조에서 원장/Credit/Unknown/source를 보존했다.
+**실제 중앙946/schema067·노드944/source8**이다. agent 변경 없는 이번 노드 재설치/FIRST/source 회전0·새 API `gpu-platform-api-67d6fbbb5c-72nlh`/`gp_api`/verify-full·기본 시작 창30초/새 binding·grant0이다. 임시8UID 정리·system quota0·원래 DB/PVC2/두 node·boot·helper/GET10/가드2/gateway0을 확인했다. 새 GPU/LWS/독립 운영 반환/비영 정산은 미완료다.
+배포 도구의066 허용 목록 누락2곳을 보정·변경 전066 거절을 재현했다. 최종 관련 **6전체파일426수집/426실행/426통과**·별도collect/JUnit ID 동일·실패/오류/skip/중복/잔여PG0·Ruff/format2/mypy1이다. **전체35,029수집/전수 실행0**·직전2,034 미가산이다. RKE2 공유 전달 종료·private runner/출력 경로 실패는 보존하고 실제 성공 bundle/Job/Pod를 독립 검증했다. 안전 검토가 거절한 snapshot 재전송은 실행하지 않고 비교 해시만 사용했다. SQL001..066/067·lock·원본11/동결 자료·보존35DB를 보존했다.
+다음 **P1-O3/R2 원래 native/독립 제어·적격 운영 반환 실제 수용→현재 사용자 binding/정상 quota·예산/필요한 시작 창의 GPU/LWS·관측·기존 중앙 비영 정산/다중노드**다. 완료 중앙 공급/DB 이행을 반복 gate로 만들지 않으며 과거 Unknown 소급·별칭 우회·global backing 연구 필수화0이다. 같은 설치 P2 공식 여정→P3 복구/운영/RC·고정 전수로 종료한다. 첫 배포판은 미완료다.
+
+# v0.829 후속 이력 — 새 grant 기동 창·예산·LWS/보고자 연결, 로컬2,034통과
 
 [계약·설치/복구·잔여](funded-cold-start-window.md) · [검증](../evidence/funded-cold-start-window-2026-11-03.json).
 중앙30초 시작 창과 실제 읽기 전용 사전 검사118,553ms의 불일치, 시작 여유를 빠뜨린 최대 Credit 예약을 보정했다. 운영자 binding의 새 `start_window_ms`(기본30초/최대600초)를 기존 중앙 quota/Credit 예약·quote/preflight·발행 grant와 연결했다. 사용자 LWS 컴파일러와 보고자도 그 원래 grant 기한을 따르며 LWS 합계900초·현재 권한/CAS/멱등·원자 감사·기존 저장 만료/이력은 유지한다. 과거 grant 연장·Unknown/보류액 해제·새 회계기는 없다.

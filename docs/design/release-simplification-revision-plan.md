@@ -1,6 +1,13 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 실제 기동 비용에 맞춘 새 grant 계약·로컬2,034통과
+## v0.829 후속 현재 — 기동 창 중앙 실제 적용·066 업그레이드 누락 제거
+
+[실제 완료·다음](funded-start-deployment.md) · [검증](../evidence/funded-start-deployment-2026-11-03.json).
+검증된946을 기존 설치에 실제 적용했고 원래 DB backup→새 `/tmp` 격리 복원/5역할/재시작→owner migrate/bootstrap/check→원래5UID CAS/Ready3·사용자worker0·replay 추가교체0을 완료했다. 기존066을 허용하지 않던 배포 도구2조건만 보정·426관련 전체통과/전체35,029수집만이다. 원장/Credit/Unknown/source150객체를 독립 실제 READ ONLY로 대조했다. 중앙946/schema067·노드944/source8 구분·새 grant/GPU/비영 정산0·기존 예약/보호 자료 유지다.
+새 GPU·상향 kubeconfig·routine 승인을 요구하지 않고, agent 변경 없는 증분의 노드 설치/FIRST/source 회전을 다시 gate로 붙이지 않았다. 상세 snapshot 재전송 계획은 안전 검토 거절 뒤 실행하지 않았고 해시만 전달했다. RKE2 연결 종료·검증 어댑터 실패는 원문을 남겨 실제 성공과 분리했다. 임시8UID 정리·system quota0다.
+다음 원래 native/독립 제어·적격 운영 반환→정식 사용자 binding/정상 quota·예산/시작 창의 GPU/LWS·관측/기존 비영 정산·다중노드→같은 P2/P3/RC·최종 고정 전수다. 완료한 중앙 공급/DB 이행 반복·global backing 연구 필수화·Unknown 별칭/SQL 해제·선택 기능 확대0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 기동 비용에 맞춘 새 grant 계약·로컬2,034통과
 
 [변경·실제/로컬 구분·다음](funded-cold-start-window.md) · [검증](../evidence/funded-cold-start-window-2026-11-03.json).
 118,553ms 사전 검사와 고정30초 기동 창, 시작 여유가 빠진 Credit 최대 예약을 구체적 결함으로 보정했다. 기존 중앙 경로와 원래 grant의 `start_before`를 재사용해 운영자 창·LWS 컴파일·SDK 보고자까지 연결했다. 새 권위/회계기·타임아웃 해제·과거 grant 연장은 만들지 않았다. 기존 기본30초/이력/replay를 보존하고 새 opt-in 창도600초·LWS 합계900초 안에서만 수용한다.

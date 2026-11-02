@@ -1,6 +1,13 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 새 기동 창/예산·LWS/보고자 연결 로컬 완결
+## v0.829 후속 현재 — 중앙946/schema067 실제 적용·다음은 원래 운영 반환
+
+[실제 배포·보존·실패/수용 구분](../../design/funded-start-deployment.md) · [검증](../../evidence/funded-start-deployment-2026-11-03.json).
+기동 창 보정의 중앙946/067 실제 offline/TLS 공급·원래 DB backup/새 `/tmp` 격리 복원/150기존객체/5역할/재시작·owner migrate→bootstrap 무변경 replay→check·원래5UID CAS·Ready3/사용자worker0·replay 추가replace0을 완료했다. 독립 실제 READ ONLY로 원장/Credit/Unknown/source를 재검증했다. 노드944/source8은 그대로이며 node 설치/FIRST/source 회전0·새 API `gpu-platform-api-67d6fbbb5c-72nlh`다.
+배포 도구의 schema066 누락을 보정·426수집/실행/통과(6전체파일)·별도collect/JUnit 일치·Ruff2/mypy1·실패/오류/skip/잔여PG0이다. 전체35,029는 수집만이며 직전2,034 미가산이다. 임시8UID 정리/system quota0·기존 DB/PVC/노드/원문/보호 자료를 보존했다. 기본30초 binding/과거 Unknown/보류180·청구0/GPU예약2 유지·새 binding/grant/GPU/LWS/비영 정산 수용0이다.
+**다음 P1-O3/R2:** 원래 native/독립 제어·적격 운영 반환 실제 수용과 현재 사용자 binding/정상 quota·예산·필요한 시작 창의 실제 GPU/LWS·관측/기존 중앙 비영 정산/다중노드다. 끝난 중앙946/067 공급·DB 이행·CPU smoke를 반복 티켓으로 삼지 않는다. 과거 누락을 소급 증명하거나 별칭/SQL/timeout으로 Unknown을 우회하지 않는다. 같은 설치 P2 공식 사용자 여정→P3 복구/운영/RC·고정 전수까지 첫 배포판 필수를 마친다. global backing 연구/선택 기능/반복 승인0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 새 기동 창/예산·LWS/보고자 연결 로컬 완결
 
 [계약·066 복구·실제 구분](../../design/funded-cold-start-window.md) · [검증](../../evidence/funded-cold-start-window-2026-11-03.json).
 새 grant의 운영자 시작 창을 중앙 Credit/quote/preflight·사용자 LWS 컴파일러·보고자 등록 기한까지 연결했다. 기본30초·최대600초·LWS 시작/실행 합계900초와 기존 현재 권한/CAS/불변 이력·원자 회계를 유지한다. 시작 여유까지 가격 예약하며 기존 grant/hold/producer 만료·bootstrap/admin replay를 연장하거나 소급 재가격하지 않는다.

@@ -158,10 +158,11 @@ def test_secret_rejects_foreign_release_instead_of_overwriting_it():
         )
 
 
-def test_predecessor_schema065_requires_migration_without_database_work():
+@pytest.mark.parametrize("schema", [65, 66])
+def test_predecessor_schema_requires_migration_without_database_work(schema):
     current, original = secret("a")
     config = json.loads(base64.b64decode(current["data"]["config.json"]))
-    config["schema_version"] = 65
+    config["schema_version"] = schema
     current["data"]["config.json"] = encoded(json.dumps(config))
     before = copy.deepcopy(current)
     request, summary = runtime.prepare_secret(
@@ -175,6 +176,37 @@ def test_predecessor_schema065_requires_migration_without_database_work():
     assert summary["database_migration_performed"] is False
     assert summary["all_other_secret_values_preserved"] is True
     assert json.loads(base64.b64decode(request["data"]["config.json"]))["schema_version"] == 67
+    assert runtime.non_release_material_sha256(request) == runtime.non_release_material_sha256(
+        current
+    )
+    _, replay = runtime.prepare_secret(
+        request,
+        release_manifest("b"),
+        namespace="pilot",
+        secret_uid=current["metadata"]["uid"],
+        expected_current_release_sha256=hashlib.sha256(original).hexdigest(),
+    )
+    assert replay["state"] == "desired"
+    assert replay["schema_upgrade_required"] is False
+    assert replay["database_migration_performed"] is False
+
+
+@pytest.mark.parametrize("schema", [60, 68, "66", False])
+def test_secret_rejects_unsupported_schema_without_mutating_input(schema):
+    current, original = secret("a")
+    config = json.loads(base64.b64decode(current["data"]["config.json"]))
+    config["schema_version"] = schema
+    current["data"]["config.json"] = encoded(json.dumps(config))
+    before = copy.deepcopy(current)
+    with pytest.raises(ValueError, match="PilotSecretChanged"):
+        runtime.prepare_secret(
+            current,
+            release_manifest("b"),
+            namespace="pilot",
+            secret_uid=current["metadata"]["uid"],
+            expected_current_release_sha256=hashlib.sha256(original).hexdigest(),
+        )
+    assert current == before
 
 
 def test_deployment_cas_transition_and_response_loss_rerun():
