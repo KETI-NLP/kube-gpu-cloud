@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 실제 보정본 설치/source3/다음 수명 완료·native 인계 잔여
+## v0.829 후속 현재 — 중앙 이미지 갱신의 중지 유지 구현 완료
+
+[구현·남은 조건](../../design/operating-paused-runtime-rollout.md) · [검증](../../evidence/operating-paused-runtime-rollout-2026-11-02.json).
+이미지 갱신에서 중지 worker 재개를 강제하던 제약을 명시 preserve-paused로 보정·현재0/UID·RV CAS/역할·Secret/current 유지·관련356수집/실행/통과·신규32·실제 적용0다.
+**다음 필수 P1-O3/R2:** 보정7wheel의 offline 중앙933/5dc8 빌드·검사·import와 같은 대상 CAS(user-worker0 유지), 원래 native/인프라 제어 인계·실패/경쟁/재시작→실제 GPU/LWS/NRI/raw/headACK·독립 allocation/반환 심사·기존 비영 정산·다중노드→동일P2/P3/RC다. 같은 개발 두 노드로 진행하고 완료 설치/FIRST/source CAS/metadata 반복·Unknown180/GPU2/원문 강제 해제·반복 승인·선택 확대0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 보정본 설치/source3/다음 수명 완료·native 인계 잔여
 
 [실제 결과·남은 조건](../../design/operating-native-diagnostics-acceptance.md) · [검증](../../evidence/operating-native-diagnostics-acceptance-2026-11-02.json).
 같은 W1/Spark 새933/5dc8 정식 설치·각45자료/933파일·FIRST·원래4ID CAS2→3/replay/FIRST16CLI/옛401×4·중앙 RO 본문을 수용했다. 같은 설치의 새 creator 두 번씩/daemon·CLI exit0/parent done·원래 로그4개 보존/Memory0/기존 route·옛45e 이력과329·82·92파일 유지·20UID 정리·관련20파일1,055수집/실행/통과·새0·audit351·현재 전수0다. GPU/관측/물리 권위/정산0·Unknown180/GPU2 보존·중앙 image933/3ab 미전환이다.

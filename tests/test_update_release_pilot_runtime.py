@@ -228,6 +228,74 @@ def test_paused_worker_resume_requires_explicit_intent_and_preserves_uid_cas():
     assert request["metadata"]["resourceVersion"] == current["metadata"]["resourceVersion"]
 
 
+@pytest.mark.parametrize("name", runtime.DEPLOYMENTS)
+def test_preserved_paused_image_update_and_replay_never_resumes(name):
+    current = deployment()
+    current["metadata"]["name"] = name
+    current["spec"]["replicas"] = 0
+    original = copy.deepcopy(current)
+    kwargs = dict(
+        namespace="pilot",
+        name=name,
+        deployment_uid=current["metadata"]["uid"],
+        expected_current_image="runtime:old",
+        desired_image="runtime:new",
+        desired_image_id="sha256:" + "a" * 64,
+        release="v0.829",
+        manifest_sha256="b" * 64,
+        preserve_paused_deployment=True,
+    )
+    request, summary = runtime.prepare_deployment(current, **kwargs)
+    assert current == original and summary["state"] == "original"
+    assert summary["preserved_paused"] and request["spec"]["replicas"] == 0
+    assert request["metadata"]["resourceVersion"] == "91"
+    assert request["metadata"]["uid"] == current["metadata"]["uid"]
+    assert {row[2] for row in runtime._image_rows(request["spec"])} == {"runtime:new"}
+    _, replay = runtime.prepare_deployment(request, **kwargs)
+    assert replay["state"] == "desired" and replay["preserved_paused"]
+    request["spec"]["replicas"] = 1
+    with pytest.raises(ValueError, match="PilotDeploymentReplicasChanged"):
+        runtime.prepare_deployment(request, **kwargs)
+
+
+@pytest.mark.parametrize("replicas", [1, 2, False, None])
+def test_preserve_paused_refuses_active_or_invalid_replica_state(replicas):
+    value = deployment()
+    value["spec"]["replicas"] = replicas
+    with pytest.raises(ValueError, match="PilotDeploymentReplicasChanged"):
+        runtime.prepare_deployment(
+            value,
+            namespace="pilot",
+            name="gpu-platform-api",
+            deployment_uid=value["metadata"]["uid"],
+            expected_current_image="runtime:old",
+            desired_image="runtime:new",
+            desired_image_id="sha256:" + "a" * 64,
+            release="v0.829",
+            manifest_sha256="b" * 64,
+            preserve_paused_deployment=True,
+        )
+
+
+@pytest.mark.parametrize("resume,preserve", [(True, True), (1, False), (False, 1)])
+def test_prepare_rejects_conflicting_or_untyped_pause_intent(resume, preserve):
+    value = deployment()
+    with pytest.raises(ValueError, match="PilotDeploymentPauseIntentInvalid"):
+        runtime.prepare_deployment(
+            value,
+            namespace="pilot",
+            name="gpu-platform-api",
+            deployment_uid=value["metadata"]["uid"],
+            expected_current_image="runtime:old",
+            desired_image="runtime:new",
+            desired_image_id="sha256:" + "a" * 64,
+            release="v0.829",
+            manifest_sha256="b" * 64,
+            resume_paused_deployment=resume,
+            preserve_paused_deployment=preserve,
+        )
+
+
 @pytest.mark.parametrize(
     "image,release,digest",
     [
@@ -358,6 +426,167 @@ def rollout_fixture(tmp_path, monkeypatch):
 
     monkeypatch.setattr(runtime, "_ready_evidence", lambda *a, **kw: {"fixture_only": True})
     return args, state, runner
+
+
+@pytest.mark.parametrize(
+    "preserve,resume",
+    [
+        (["foreign"], []),
+        (["gpu-platform-worker"] * 2, []),
+        (["gpu-platform-worker"], ["gpu-platform-worker"]),
+        ("gpu-platform-worker", []),
+        ([None], []),
+    ],
+)
+def test_invalid_pause_intent_refused_before_cluster_io(tmp_path, monkeypatch, preserve, resume):
+    args, state, _ = rollout_fixture(tmp_path, monkeypatch)
+    args.preserve_paused_deployment, args.resume_deployment = preserve, resume
+
+    def forbidden(*a, **kw):
+        pytest.fail("invalid explicit pause intent must not contact the cluster")
+
+    with pytest.raises(ValueError, match="PilotDeploymentPauseIntentInvalid"):
+        runtime.run(args, runner=forbidden)
+    assert not state.writes
+
+
+def paused_rollout_fixture(tmp_path, monkeypatch):
+    args, state, runner = rollout_fixture(tmp_path, monkeypatch)
+    name = "gpu-platform-user-serving-worker"
+    path = f"/apis/apps/v1/namespaces/pilot/deployments/{name}"
+    dep = state.objects[path]
+    dep["spec"]["replicas"] = 0
+    dep["metadata"]["generation"] = 1
+    args.preserve_paused_deployment = [name]
+    selector = runtime.urllib.parse.quote(
+        "app.kubernetes.io/component=user-serving-worker", safe=""
+    )
+    pods_path = f"/api/v1/namespaces/pilot/pods?labelSelector={selector}"
+    state.objects[pods_path] = {"items": []}
+    original_runner = runner
+
+    def observed(command, **kw):
+        if "--raw" in command and command[-1] == path:
+            current = state.objects[path]
+            current["metadata"].setdefault("generation", 2)
+            current["status"] = {"observedGeneration": current["metadata"]["generation"]}
+        return original_runner(command, **kw)
+
+    return args, state, observed, path, pods_path
+
+
+@pytest.mark.parametrize("dry_run", [True, False])
+def test_rollout_preserves_stopped_worker_and_reports_only_three_running_images(
+    tmp_path,
+    monkeypatch,
+    dry_run,
+):
+    args, state, runner, path, _ = paused_rollout_fixture(tmp_path, monkeypatch)
+    args.dry_run = dry_run
+    result = runtime.run(args, runner=runner)
+    assert state.objects[path]["spec"]["replicas"] == 0
+    if dry_run:
+        assert not state.writes
+        assert [row for row in result["deployments"] if row.get("preserved_paused")]
+        return
+    assert result["deployments_ready"] == 3 and result["deployments_preserved_paused"] == 1
+    receipt = json.loads(Path(args.receipt_output).read_bytes())
+    paused = [row for row in receipt["deployments"] if row.get("preserved_paused")]
+    assert len(paused) == 1 and paused[0]["replicas"] == 0
+    assert not paused[0]["running_image_id_verified"]
+    assert not paused[0]["physical_or_settlement_authority"]
+    assert "image_id" not in paused[0]
+    args.receipt_output = str(tmp_path / "paused-replay.json")
+    assert runtime.run(args, runner=runner)["deployments_ready"] == 3
+    assert state.writes == ["Secret"] + ["Deployment"] * 4
+
+
+def test_preserved_pause_response_loss_reconciles_without_duplicate_replace(tmp_path, monkeypatch):
+    args, state, runner, path, _ = paused_rollout_fixture(tmp_path, monkeypatch)
+
+    def lose_after_worker_write():
+        if (
+            state.objects[path]["spec"]["template"]["spec"]["containers"][0]["image"]
+            == "runtime:new"
+        ):
+            state.lose_response = True
+
+    state.post_write = lose_after_worker_write
+    with pytest.raises(ValueError, match="PilotReplaceOutcomeUnknown"):
+        runtime.run(args, runner=runner)
+    assert state.objects[path]["spec"]["replicas"] == 0
+    assert not Path(args.receipt_output).exists()
+    state.post_write = None
+    assert runtime.run(args, runner=runner)["deployments_preserved_paused"] == 1
+    assert state.writes == ["Secret"] + ["Deployment"] * 4
+
+
+def test_preserved_pause_concurrent_resume_after_secret_refuses_worker_cas(tmp_path, monkeypatch):
+    args, state, runner, path, _ = paused_rollout_fixture(tmp_path, monkeypatch)
+
+    def resume():
+        state.objects[path]["spec"]["replicas"] = 1
+        state.objects[path]["metadata"]["resourceVersion"] = "concurrent-resume"
+
+    state.post_write = resume
+    with pytest.raises(AssertionError):  # API CAS fails; no worker overwrite or receipt.
+        runtime.run(args, runner=runner)
+    assert state.objects[path]["spec"]["replicas"] == 1
+    assert not Path(args.receipt_output).exists()
+
+
+@pytest.mark.parametrize(
+    "drift", ["pods", "terminating", "status", "generation", "continue", "missing", "spec", "after"]
+)
+def test_paused_evidence_rejects_live_incomplete_or_concurrent_state(monkeypatch, drift):
+    dep = deployment("runtime:new", release="v0.829", manifest_sha256="b" * 64)
+    dep["spec"]["replicas"] = 0
+    dep["metadata"]["generation"] = 2
+    dep["status"] = {"observedGeneration": 2}
+    pin = runtime._digest(dep["spec"])
+    listing = {"items": []}
+    if drift in {"pods", "terminating"}:
+        listing["items"] = [
+            {"metadata": {"deletionTimestamp": "TEST"} if drift == "terminating" else {}}
+        ]
+    elif drift == "status":
+        dep["status"]["replicas"] = 1
+    elif drift == "generation":
+        dep["status"]["observedGeneration"] = 1
+    elif drift == "continue":
+        listing["metadata"] = {"continue": "more"}
+    elif drift == "missing":
+        listing = {}
+    elif drift == "spec":
+        dep["spec"]["template"]["spec"]["containers"][0]["command"] = ["foreign"]
+    after = copy.deepcopy(dep)
+    if drift == "after":
+        after["spec"]["replicas"] = 1
+    rows = iter([dep, listing, after])
+    monkeypatch.setattr(runtime, "object_get", lambda *a, **kw: next(rows))
+    kwargs = dict(runner=None, expected_spec_sha256=pin)
+
+    def invoke():
+        return runtime._paused_evidence(
+            [],
+            "pilot",
+            "gpu-platform-api",
+            dep["metadata"]["uid"],
+            "runtime:new",
+            "sha256:" + "a" * 64,
+            "v0.829",
+            "b" * 64,
+            **kwargs,
+        )
+
+    if drift in {"continue", "missing", "spec", "after"}:
+        with pytest.raises(
+            ValueError,
+            match="Pilot(PausedPodListIncomplete|DeploymentSpecDrift|PausedDeploymentChanged)",
+        ):
+            invoke()
+    else:
+        assert invoke() is None
 
 
 @pytest.mark.parametrize(

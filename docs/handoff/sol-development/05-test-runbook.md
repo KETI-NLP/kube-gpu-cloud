@@ -1,6 +1,11 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-02 현재 — 실제 설치/source3/다음 daemon·관련20파일1,055
+## 2026-11-02 현재 — 중앙 갱신/중지 유지·관련5파일356
+
+[계약·시험·다음](../../design/operating-paused-runtime-rollout.md) · [검증](../../evidence/operating-paused-runtime-rollout-2026-11-02.json).
+갱신/Secret/DB projection3종의5전체파일 **356수집/356실행/356통과·신규32**·별도 collect-only356/실행0·실패/오류/skip/중복/임시PG0·경고2·Ruff3/mypy1·현재 전수0다. 초기245통과는 미가산이며 pytest 경로 오류는 수집 전 실패다. 명시0 유지/replay·동시 resume CAS 거절·응답 유실/Secret 보존·역할 projection·목록 미완결/종료 중 Pod·spec/generation 교체를 검사했다. 합성 응답이며 실제 image/GPU/정산 수용0이다. 다음 offline 같은 payload 이미지 검사/import/CAS·원래 native/인프라 인계→실제P1→동일P2/P3/RC다.
+
+## 2026-11-02 이력 — 실제 설치/source3/다음 daemon·관련20파일1,055
 
 [시험·실제 증거·다음](../../design/operating-native-diagnostics-acceptance.md) · [검증](../../evidence/operating-native-diagnostics-acceptance-2026-11-02.json).
 고정4768SHA·서로 겹치지 않는20전체파일 **1,055수집/1,055실행/1,055통과·신규0**다. 설치84/FIRST122/material333/daemon516을 같은 snapshot에서 실행·실패/오류/skip/중복/임시PG0·경고8회(2종)·별도 collect-only1,055/실행0·audit351/직전77·제품/script/TEST 변경0·이번 Ruff/mypy 미실행·현재 전체 수집/전수0다. 이전669/500을 합산하지 않는다.

@@ -1,6 +1,11 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 실제5dc8/source3·정상 수명 종료/원래 이력 보존
+## v0.829 후속 현재 — user-worker0 유지한 중앙 image 갱신 경로
+
+[구현·환경·다음](../../design/operating-paused-runtime-rollout.md) · [검증](../../evidence/operating-paused-runtime-rollout-2026-11-02.json).
+실제 노드933/5dc8/source3·중앙933/3ab·user-worker0/gateway0/가드2·Unknown6/보류180/청구0/GPU2/원문은 그대로다. 중앙 갱신 CLI의 명시 `--preserve-paused-deployment gpu-platform-user-serving-worker`가 이미지 설정을 바꾸더라도0을 유지한다. 중지 대상은 실행 image ID 수용으로 표시하지 않는다. 이번은 로컬 구현/관련356통과·새32·실제 rollout/host/GPU/DB 변경0·현재 전수0이다. 다음 기존 보정7wheel offline 이미지 빌드/검사/import·현재 대상 CAS와 원래 native/인프라 인계→실제P1→동일P2/P3/RC다. 정상 기존 절차와 원문/SQL66/lock/보존35DB는 보존하며 자동 재가동·Unknown 강제 해제·GPU reset0이다.
+
+## v0.829 후속 이력 — 실제5dc8/source3·정상 수명 종료/원래 이력 보존
 
 [환경·영향·다음](../../design/operating-native-diagnostics-acceptance.md) · [검증](../../evidence/operating-native-diagnostics-acceptance-2026-11-02.json).
 같은 W1/Spark에 `/var/lib/gpu-platform/runtime-pilot-5dc8eb4f902a52090ca2eaead01fc6aa`를 정식 설치·FIRST/layout29/root/seed2/CNI6/tools8·원래 source ID4의 새 build CAS2→3을 완료했다. source parent는 새 prefix의 `prospective-sources`다. 옛 source329/새82파일·키/epoch/Gap과 옛45e S1/로그·metadata, 이전 설치 manifests를 보존한다. 현재 등록3/직전 자격401×4·중앙 TLS READ ONLY 본문/명령0이며 session/retained/ACK0을 권위로 쓰지 않는다. 중앙 image933/3ab는 아직 미전환이다.

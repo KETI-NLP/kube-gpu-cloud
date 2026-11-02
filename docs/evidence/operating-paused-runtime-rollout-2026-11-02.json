@@ -1,0 +1,58 @@
+{
+  "date": "2026-11-02",
+  "base_commit": "bae50353b021168fd84be9c2a2fcb0d7265a4cbc",
+  "scope": "P1-O3/R2 central image alignment without resuming maintenance-paused consumers",
+  "implementation": {
+    "script": "scripts/update_release_pilot_runtime.py",
+    "option": "--preserve-paused-deployment",
+    "explicit_zero_only": true,
+    "conflicting_resume_rejected": true,
+    "original_UID_resourceVersion_CAS_preserved": true,
+    "current_authority_and_target_rechecks_preserved": true,
+    "all_targets_prevalidated_before_any_mutation": true,
+    "separate_running_and_preserved_paused_receipts": true,
+    "stopped_image_claimed_running": false,
+    "physical_or_settlement_authority": false
+  },
+  "final_related": {
+    "whole_files": 5,
+    "collected": 356,
+    "executed": 356,
+    "passed": 356,
+    "new_tests": 32,
+    "failure": 0,
+    "error": 0,
+    "skipped": 0,
+    "duplicate": 0,
+    "warnings": 2,
+    "tmp_PostgreSQL": 0,
+    "separate_collect_only": {"collected": 356, "executed": 0}
+  },
+  "quality": {"ruff_check_files": 3, "ruff_format_files": 3, "mypy_files": 1},
+  "private_evidence_root": ".local/regression-evidence/operating-paused-rollout-20261102",
+  "actual": {
+    "previous_actual_acceptance_committed_and_postcommit_verified": true,
+    "local_existing_base_image_and_space_readonly_checked": true,
+    "new_central_image_built": false,
+    "node_imported": false,
+    "central_rollout_performed": false,
+    "cluster_host_DB_Unknown_mutation": false,
+    "user_GPU_NRI_or_nonzero_settlement_accepted": false
+  },
+  "preserved": {
+    "SQL001_066_and_uv_lock": true,
+    "original11_and_frozen45": true,
+    "legacy35DB_started_or_migrated": false,
+    "wheel933_and_existing_capsules_changed": false,
+    "central_image_still_previous_payload": true,
+    "old_Unknown_forcibly_released": false
+  },
+  "next": [
+    "same corrected offline central image build verification import and CAS with user worker kept at zero",
+    "original native and infrastructure control handoff on the same development GPU nodes",
+    "actual P1 GPU observation independent review existing nonzero settlement and multi-node acceptance",
+    "same-install P2 journey P3 deployment recovery and fixed RC regression"
+  ],
+  "current_full_project_collection_or_regression": false,
+  "first_release_complete": false
+}

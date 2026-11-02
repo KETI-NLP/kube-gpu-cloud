@@ -1,6 +1,11 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 보정본 설치/source3·실제 다음 daemon 수명 완료
+## v0.829 후속 현재 — 중지 유지 중앙 이미지 갱신 구현·실제 적용 잔여
+
+[구현·시험·다음](../../design/operating-paused-runtime-rollout.md) · [검증](../../evidence/operating-paused-runtime-rollout-2026-11-02.json).
+갱신 도구의 명시 preserve-paused 옵션으로 중지 worker0을 유지한다. 기존 current/UID·RV CAS/Secret·분리 DB 역할은 유지하고 실제 Ready와 중지 설정을 구분한다. 관련5파일356수집/실행/통과·신규32·Ruff3/mypy1·실제 rollout/host/DB/Unknown 변경0·현재 전수0다. 다음 offline 중앙933/5dc8 빌드/검사/import/CAS(user-worker0 유지)·원래 native/인프라 인계→실제P1→동일P2/P3/RC다. 완료 설치/FIRST/source CAS/metadata 반복0·Unknown180/GPU2/원문 보존·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 보정본 설치/source3·실제 다음 daemon 수명 완료
 
 [실제 수용·다음](../../design/operating-native-diagnostics-acceptance.md) · [검증](../../evidence/operating-native-diagnostics-acceptance-2026-11-02.json).
 같은 W1/Spark933/5dc8를 정식 설치/독립45자료·933bytes/FIRST 준비·원래 source4 CAS2→3/16CLI·현재3/옛401×4/329·82파일·중앙 RO 본문을 확인했다. 같은 설치의 새 creator 두 번씩 총4수명 Ready/exit0/원래 parent done·로그2개씩/Memory0·기존 route/옛45e 이력 보존·20UID 정리다. 관련20전체파일1,055수집/실행/통과·새0·audit351/직전77·제품/script/TEST 변경0·현재 전수0다. GPU/물리 권위/회계0·Unknown180/GPU2/원문 유지·중앙 image는 아직933/3ab다.

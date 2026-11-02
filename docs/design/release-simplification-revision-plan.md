@@ -1,6 +1,11 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 보정본 실제 다음 실행 수용·완료 gate 반복 금지
+## v0.829 후속 현재 — 갱신과 재가동 분리·중지 소비자 보존
+
+[구현·다음](operating-paused-runtime-rollout.md) · [검증](../evidence/operating-paused-runtime-rollout-2026-11-02.json).
+이미지 갱신 때문에 중지 worker 재가동이 필수가 되던 독립 제약을 명시 preserve-paused 옵션으로 제거했다. 현재 정수0·UID/RV CAS·Secret/DB 역할·권한/대상 검사는 유지하며 실제 Ready와 중지 설정 영수증을 구분한다. 관련5파일356수집/실행/통과·신규32·실제 rollout0·현재 전수0다. 다음 offline 중앙933/5dc8 정렬과 원래 native/인프라 인계→실제P1→동일P2/P3/RC·Unknown180/GPU2/원문 보존·같은 개발 두 노드 사용·반복 승인/선택 기능 확대0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 보정본 실제 다음 실행 수용·완료 gate 반복 금지
 
 [실제 수용·남은 조건](operating-native-diagnostics-acceptance.md) · [검증](../evidence/operating-native-diagnostics-acceptance-2026-11-02.json).
 같은 두 노드에 보정933/5dc8를 설치하고 원래 source4의 CAS2→3·같은 설치의 새 creator 수명 두 번씩을 실제 수용했다. 첫 로그를 지우거나 과거 Ready/owner를 채택하지 않았다. 각 daemon/CLI exit0·원래 parent done·로그/자격 제거 독립 확인과20UID 정리·1,055수집/실행/통과·새0·audit351이다. 제품/script/TEST 변경0·현재 전수0·GPU/물리 권위/회계0·Unknown180/GPU2/원문 유지다.

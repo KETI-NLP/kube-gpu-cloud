@@ -57,6 +57,21 @@ def options(current):
 
 
 @pytest.mark.parametrize("name", runtime.DEPLOYMENTS)
+def test_explicit_pause_preserves_zero_during_role_projection_and_replay(prepared, name):
+    current = original(prepared, name)
+    current["spec"]["replicas"] = 0
+    kwargs = options(current) | {"preserve_paused_deployment": True}
+    request, summary = runtime.prepare_deployment(current, **kwargs)
+    assert request["spec"]["replicas"] == 0 and summary["preserved_paused"]
+    assert summary["runtime_database_role_isolated"]
+    assert request["spec"]["template"]["spec"]["initContainers"][0] == bundle._volume_materializer(
+        "runtime:new", runtime.SECRET, database_role=runtime.DEPLOYMENTS[name]
+    )
+    _, replay = runtime.prepare_deployment(request, **kwargs)
+    assert replay["state"] == "desired" and replay["preserved_paused"]
+
+
+@pytest.mark.parametrize("name", runtime.DEPLOYMENTS)
 @pytest.mark.parametrize("variant", ["legacy", "mode-safe", "isolated"])
 def test_existing_runtime_projection_CAS_preserves_other_fields_and_response_loss(
     prepared, name, variant

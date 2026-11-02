@@ -1,5 +1,7 @@
 """CAS-roll the four pilot product deployments to one offline-imported image.
 
+An explicitly preserved stopped Deployment stays at replicas=0; its configured
+image is not reported as an image observed in a running container.
 Only the release manifest and schema061..065→current config fields in the existing Secret
 are changed. Database, OIDC, API TLS, cursor, catalog and scope material is preserved
 byte-for-byte. Every Deployment keeps its UID and is replaced with its current
@@ -236,8 +238,14 @@ def prepare_deployment(
     release: str,
     manifest_sha256: str,
     resume_paused_deployment: bool = False,
+    preserve_paused_deployment: bool = False,
     isolate_runtime_database_role: bool = False,
 ) -> tuple[dict, dict]:
+    check(
+        type(resume_paused_deployment) is type(preserve_paused_deployment) is bool
+        and not (resume_paused_deployment and preserve_paused_deployment),
+        "PilotDeploymentPauseIntentInvalid",
+    )
     metadata = current.get("metadata", {})
     spec = current.get("spec")
     if not isinstance(spec, dict):
@@ -268,23 +276,26 @@ def prepare_deployment(
             not (images == {desired_image} and desired_marker) or projection["already_isolated"],
             "PilotDeploymentProjectionDrift",
         )
+    replicas = 0 if preserve_paused_deployment else 1
     check(
-        spec.get("replicas") == 1
-        or (
-            resume_paused_deployment and name in PAUSABLE_DEPLOYMENTS and spec.get("replicas") == 0
+        type(spec.get("replicas")) is int
+        and (spec["replicas"] == replicas or resume_paused_deployment and spec["replicas"] == 0)
+        and (
+            not (resume_paused_deployment or preserve_paused_deployment)
+            or name in PAUSABLE_DEPLOYMENTS
         ),
         "PilotDeploymentReplicasChanged",
     )
     state = (
         "desired"
-        if images == {desired_image} and desired_marker and spec.get("replicas") == 1
+        if images == {desired_image} and desired_marker and spec.get("replicas") == replicas
         else "original"
         if images == {expected_current_image} and not desired_marker
         else None
     )
     check(state is not None, "PilotDeploymentImageDrift")
     desired_spec = copy.deepcopy(spec)
-    desired_spec["replicas"] = 1
+    desired_spec["replicas"] = replicas
     for field, index, _image in rows:
         desired_spec["template"]["spec"][field][index]["image"] = desired_image
     if projection is not None:
@@ -328,6 +339,8 @@ def prepare_deployment(
     }
     if projection is not None:
         summary["runtime_database_role_isolated"] = True
+    if preserve_paused_deployment:
+        summary["preserved_paused"] = True
     return request, summary
 
 
@@ -634,6 +647,79 @@ def _ready_evidence(
     return evidence
 
 
+def _paused_evidence(
+    base,
+    namespace,
+    name,
+    uid,
+    image,
+    image_id,
+    release,
+    manifest_sha256,
+    *,
+    runner,
+    expected_spec_sha256,
+):
+    """Configuration readback only, NOT CPU/GPU termination or return authority."""
+    path = f"/apis/apps/v1/namespaces/{namespace}/deployments/{name}"
+    deployment = object_get(base, path, runner=runner)
+    _, summary = prepare_deployment(
+        deployment,
+        namespace=namespace,
+        name=name,
+        deployment_uid=uid,
+        expected_current_image=image,
+        desired_image=image,
+        desired_image_id=image_id,
+        release=release,
+        manifest_sha256=manifest_sha256,
+        preserve_paused_deployment=True,
+    )
+    check(summary["desired_spec_sha256"] == expected_spec_sha256, "PilotDeploymentSpecDrift")
+    status = deployment.get("status", {})
+    generation = deployment["metadata"].get("generation")
+    if not (
+        summary["state"] == "desired"
+        and type(generation) is int
+        and generation > 0
+        and type(status.get("observedGeneration")) is int
+        and status["observedGeneration"] == generation
+        and all(
+            status.get(field) in (None, 0) and type(status.get(field)) in {type(None), int}
+            for field in (
+                "replicas",
+                "updatedReplicas",
+                "readyReplicas",
+                "availableReplicas",
+                "unavailableReplicas",
+                "terminatingReplicas",
+            )
+        )
+    ):
+        return None
+    selector = urllib.parse.quote(f"app.kubernetes.io/component={DEPLOYMENTS[name]}", safe="")
+    listing = object_get(
+        base, f"/api/v1/namespaces/{namespace}/pods?labelSelector={selector}", runner=runner
+    )
+    check(
+        type(listing.get("items")) is list and not listing.get("metadata", {}).get("continue"),
+        "PilotPausedPodListIncomplete",
+    )
+    if listing["items"]:  # Include terminating Pods; absence is not physical return.
+        return None
+    after = object_get(base, path, runner=runner)
+    check(after == deployment, "PilotPausedDeploymentChanged")
+    return dict(
+        deployment_uid=uid,
+        preserved_paused=True,
+        replicas=0,
+        configured_image=image,
+        running_image_id_verified=False,
+        observed_matching_Pods=0,
+        physical_or_settlement_authority=False,
+    )
+
+
 def _write_receipt(path: Path, value: dict) -> None:
     check(path.is_absolute() and path.is_relative_to(Path("/tmp")), "PilotReceiptPathInvalid")
     raw = json.dumps(value, sort_keys=True, separators=(",", ":")).encode() + b"\n"
@@ -731,9 +817,18 @@ def run(args, *, runner=subprocess.run, sleeper=time.sleep) -> dict:
         UUID(value)
     deployments = _deployment_map(args.deployment)
     resume = getattr(args, "resume_deployment", [])
+    preserve = getattr(args, "preserve_paused_deployment", [])
     check(
         len(resume) == len(set(resume)) and set(resume) <= PAUSABLE_DEPLOYMENTS,
         "PilotDeploymentResumeInvalid",
+    )
+    check(
+        type(preserve) is list
+        and all(type(name) is str for name in preserve)
+        and len(preserve) == len(set(preserve))
+        and set(preserve) <= PAUSABLE_DEPLOYMENTS
+        and not set(preserve) & set(resume),
+        "PilotDeploymentPauseIntentInvalid",
     )
     check(
         args.release
@@ -816,6 +911,7 @@ def run(args, *, runner=subprocess.run, sleeper=time.sleep) -> dict:
             release=args.release,
             manifest_sha256=manifest_sha256,
             resume_paused_deployment=name in resume,
+            preserve_paused_deployment=name in preserve,
             isolate_runtime_database_role=isolate,
         )
         summaries.append(summary)
@@ -849,6 +945,27 @@ def run(args, *, runner=subprocess.run, sleeper=time.sleep) -> dict:
         rows = []
         try:
             for name, uid in deployments.items():
+                if name in preserve:
+                    row = _paused_evidence(
+                        base,
+                        args.namespace,
+                        name,
+                        uid,
+                        args.desired_image,
+                        args.desired_image_id,
+                        args.release,
+                        manifest_sha256,
+                        runner=runner,
+                        expected_spec_sha256=next(
+                            summary["desired_spec_sha256"]
+                            for summary in summaries
+                            if summary["name"] == name
+                        ),
+                    )
+                    if row is None:
+                        break
+                    rows.append({"name": name, **row})
+                    continue
                 row = _ready_evidence(
                     base,
                     args.namespace,
@@ -916,7 +1033,8 @@ def run(args, *, runner=subprocess.run, sleeper=time.sleep) -> dict:
         "accepted": True,
         "release_manifest_sha256": manifest_sha256,
         "image_id": args.desired_image_id,
-        "deployments_ready": len(evidence),
+        "deployments_ready": len(evidence) - len(preserve),
+        "deployments_preserved_paused": len(preserve),
         "receipt_sha256": receipt["receipt_sha256"],
     }
 
@@ -935,6 +1053,12 @@ def main():
     parser.add_argument("--secret-uid", required=True)
     parser.add_argument("--deployment", action="append", required=True)
     parser.add_argument("--resume-deployment", action="append", default=[])
+    parser.add_argument(
+        "--preserve-paused-deployment",
+        action="append",
+        default=[],
+        help="Update this explicitly stopped Deployment without resuming it",
+    )
     parser.add_argument("--isolate-runtime-database-role", action="store_true")
     parser.add_argument("--release-manifest", required=True)
     parser.add_argument("--expected-current-release-sha256", required=True)

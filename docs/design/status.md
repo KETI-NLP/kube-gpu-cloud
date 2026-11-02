@@ -1,4 +1,10 @@
-# v0.829 후속 현재 — 보정본 실제 설치/source3·같은 설치의 다음 daemon 수용 완료
+# v0.829 후속 현재 — 중앙 이미지 갱신과 중지 worker 재가동 조건 분리
+
+[구현·시험·다음](operating-paused-runtime-rollout.md) · [검증](../evidence/operating-paused-runtime-rollout-2026-11-02.json).
+기존 갱신 도구가 replicas=0을 명시 resume→1로만 처리하던 제약을 보정했다. 새 `--preserve-paused-deployment`는 현재0/원래 UID·RV CAS·같은 spec/현재 권한·분리 DB 역할을 유지해 이미지 설정만 갱신한다. resume 충돌·목록 누락/미완결·종료 중 Pod·동시 변경은 거절하며 실제 Ready와 중지 설정 수용을 분리한다. 관련5파일 **356수집/356실행/356통과·신규32**·별도 수집356/실행0·실패/오류/skip/중복/임시PG0·Ruff3/mypy1·현재 전수0다. 실제 이미지 빌드/import/rollout·host/GPU/DB/Unknown 변경0·노드933/5dc8/중앙933/3ab·Unknown180/GPU2/원문 보존이다.
+다음 P1-O3/R2는 기존 보정7wheel의 offline 중앙 이미지 검사/import·현재 대상의 CAS(중지 user-worker0 유지)와 원래 native/인프라 제어 인계→실제 GPU/LWS/NRI/raw/headACK·독립 심사/기존 비영 정산·다중노드→동일P2/P3/RC다. 개발 전용 같은 두 노드에서 반복 승인·완료 설치/FIRST/source CAS/metadata 시험 반복 없이 진행한다. 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 보정본 실제 설치/source3·같은 설치의 다음 daemon 수용 완료
 
 [실제 결과·영향·다음](operating-native-diagnostics-acceptance.md) · [검증](../evidence/operating-native-diagnostics-acceptance-2026-11-02.json).
 같은 개발 전용 W1/Spark에933/5dc8eb4f를 정식 설치·각 CLI27/독립45자료·933bytes를 확인했다. FIRST layout29/root/seed2/CNI6/tools8과 원래 source ID4의 기존 v2 CAS2→3/replay/FIRST16CLI·독립 현재3/옛401×4/329·82파일·중앙 TLS READ ONLY 본문/명령0을 수용했다. 각 노드의 같은 설치에서 원래 새 creator 두 번씩 Ready/current→daemon/CLI exit0→자격 제거/원래 parent JobRemoved(done)4다. 독립 S1/원래 프로세스/cgroup 종료·로그2개씩/첫 inode·SHA 보존·Memory0/기존 route·빈 native root·옛45e S1/로그 보존과 총20UID/RV 정리/system quota0을 대조했다.
