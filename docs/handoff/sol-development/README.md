@@ -1,6 +1,11 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 실제 인프라6/RKE2 관측·일반 host 연결 결함 확인
+## v0.829 후속 현재 — 일반 host metadata 연결·Spark 전체 관측 수용
+
+[구현·실제 수준·다음](../../design/host-task-census.md) · [검증](../../evidence/host-task-census-2026-11-03.json).
+metadata-only 원래 pidfd/일반 host 커널 FD reader와 PID별 cut 재사용·권한/zombie 관측 분리를 구현했다. 기존 GPU 허용·strict 반환/중앙 회계 유지·관련24파일1,259수집/실행/통과·신규32/기존 추가68·Ruff11/mypy5/audit51·현재 전수0다. 실제 두 CPU zombie/양성 빈 table/exit0·Spark554 process/2,873 task 전체 metadata 수용·W1은516 process/2,893 task 뒤 pidfd_open 거절/own FD 정리다. 실제 원래 owner/native/GPU/반환/정산0·새 실제 배포0·기존2611/source6/원문92/Unknown180/GPU2 보존이다. 다음 P1-O3/R2 원래 host task 수명/coverage·취득 경쟁 보정·실패/경쟁/재시작·owner/native 실제 인계→필요한 전체 공급/적용·실제P1/비영 정산/다중노드→동일P2/P3/RC다. 일반 reader/CPU 반복 gate·Unknown 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 인프라6/RKE2 관측·일반 host 연결 결함 확인
 
 [실제 검증·다음](../../design/task-file-infrastructure.md) · [검증](../../evidence/task-file-infrastructure-2026-11-02.json).
 같은 승인 두 노드 인프라6개/RKE2 1개 원래 핸들의 metadata7관측/FD 복구를 수용했다. 전체 host inventory6컷은3완료/3거절·실제 전체 owner admission/GPU/반환/정산0이다. 제품/TEST 변경0·이번 pytest0/직전1,159 미가산·30 SHA/audit21·현재 전수0·실제2611/source6/원문92/Unknown180/GPU2 보존이다. 다음 P1-O3/R2 허용 목록과 별개인 일반 host 원래 metadata 핸들/커널 reader 연결 + 전체 task membership 경쟁 보정·실패/경쟁/재시작·원래 owner/native 실제 수용→필요한 전체 공급/적용·실제P1/비영 정산/다중노드→동일P2/P3/RC다. 현 한정 연결 재배포/Unknown 우회0·첫 배포판 미완료다.

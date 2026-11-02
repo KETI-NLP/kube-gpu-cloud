@@ -17,6 +17,7 @@ import struct
 import time
 from contextlib import ExitStack
 from dataclasses import astuple, dataclass
+from functools import lru_cache
 
 from gpu_platform_agent.runtime_task_file_layout import (
     TaskFileLayout,
@@ -175,6 +176,13 @@ def _instructions(layout):
     )
 
 
+@lru_cache(maxsize=2)
+def _parsed_layout(raw, kind):
+    # Pure immutable ABI decoding keyed by ALL bytes, never cached observation
+    # or authority. Each caller still reads/hashes current BTF before/after.
+    return task_file_layout(raw) if kind == "task_file" else task_layout(raw)
+
+
 def _kernel_layout(kind="task_file"):
     check(kind in {"task_file", "task"})
     fd = os.open("/sys/kernel/btf/vmlinux", os.O_RDONLY | os.O_CLOEXEC | os.O_NOFOLLOW)
@@ -188,7 +196,7 @@ def _kernel_layout(kind="task_file"):
                 break
             raw.extend(part)
             check(len(raw) <= 64 * 1024**2)
-        layout = task_file_layout(bytes(raw)) if kind == "task_file" else task_layout(bytes(raw))
+        layout = _parsed_layout(bytes(raw), kind)
         return layout, hashlib.sha256(raw).hexdigest()
     finally:
         os.close(fd)

@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-02 현재 — 실제 인프라/RKE2 7관측·membership 실패와 별도 기록
+## 2026-11-03 현재 — 일반 host 핸들/reader·최종1,259/신규32·실제 Spark metadata 수용
+
+[시험·실제 구분](../../design/host-task-census.md) · [검증](../../evidence/host-task-census-2026-11-03.json).
+최종24전체파일1,259수집/실행/통과=core1,223(374.68초)+중복 없는 strict 반환36(0.55초)·신규32/기존 추가범위68·제품 TEST1,251/운영자8·별도collect1,259/실행0/동일 JUnit ID·실패/오류/skip/중복/잔여PG0·경고4회/2종·35 SHA·Ruff check/format11/mypy5·audit51·현재 프로젝트 전체 수집/전수0다. raw 이전 관련 ID 차집합100은 신규32가 아니며 그대로 보존했다. 초기 선택29실패/341통과·nullable FD mypy3 보정·중간1,220/선택373·이전1,159는 미가산이다.
+일반 사용자/새/tmp fixture만·보존35DB 접근0·로컬 CPU pidfd의 root/PIDns는 명시 TEST 포트다. 실제 두 노드 별도 원래 CPU zombie/양성 빈 table/exit0·Spark 전체554 process/2,873 task/FD69,795/VMA114,802/마지막 inventory 일치·W1 516 process 뒤 pidfd_open 거절/own FD 정리를 구분했다. 원래 owner/native/GPU/물리 반환/정산0·새 실제 배포0다. 다음 전체 host task 수명/coverage·취득 경쟁의 실패/경쟁/재시작과 원래 owner/native 실제 인계다.
+
+## 2026-11-02 이력 — 실제 인프라/RKE2 7관측·membership 실패와 별도 기록
 
 [실제/이전 pytest 구분](../../design/task-file-infrastructure.md) · [검증](../../evidence/task-file-infrastructure-2026-11-02.json).
 실제 원래 인프라6/RKE2 1의 table 관측7회 수용·task alias139·RKE2 49 TID/FD alias33,614·자기 FD 복구7·program/link14/iterator28/map/pin0이다. 전체 membership은6호출/3완료/3거절·누락이나 실패를 양성으로 바꾸지 않았다. owner 전체 FD/VMA/admission/GPU/물리 반환/정산 수용0이다.

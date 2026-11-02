@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 실제 실패 경로까지 관측 reader 연결 범위 보정
+## v0.829 후속 현재 — 관측 핸들과 실행 권한 분리·일반 host reader 연결 완료
+
+[구현·실제 범위·다음](host-task-census.md) · [검증](../evidence/host-task-census-2026-11-03.json).
+일반 host metadata-only pidfd를 커널 reader에 연결하고 PID별 한 번 수집한다. 살아 있어야 하는 권한 핸들과 달리 직접 고정한 원래 zombie도 완전 관측할 수 있지만 HUP/reap/전환/누락은 거절·빈 table 자동 추정0·기존 GPU 허용/strict 반환/중앙 회계 유지다. BTF 캐시는 전체 bytes의 불변 decode뿐이며 관측/권한 cache가 아니다. 관련1,259통과/신규32·실제 CPU zombie2/Spark 전체 metadata 수용/W1 취득 거절·audit51·기존 제품/Unknown180/GPU2/원문92 보존이다.
+다음은 전체 host 관측 세션의 원래 task 수명/coverage와 enumerate→pidfd 경쟁 보정이다. 일반 reader·CPU/zombie·부분 수용을 다시 독립 gate로 반복하거나 현 한계 그대로 설치/source 회전/중앙 rollout하지 않는다. 실제 실패/경쟁/재시작·원래 owner/native 인계와 필요한 전체 공급/적용→실제P1/독립 반환/기존 비영 정산/다중노드→동일P2/P3/RC를 묶는다. 누락 무시/반복 통과·허용 목록/Unknown 우회·새 회계기/선택 확대0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 실패 경로까지 관측 reader 연결 범위 보정
 
 [실제 원인·후속](task-file-infrastructure.md) · [검증](../evidence/task-file-infrastructure-2026-11-02.json).
 새 reader의 실제 인프라6/RKE2 1 관측은 모두 수용됐지만 현재 제품 연결은 인프라3개 한정이라 이전 실패 RKE2는 기존 reader를 쓴다. 전체 membership도 W1에서 별도 경쟁 거절이다. 따라서 한정 연결을 그대로 설치/source 회전/중앙 정렬한 뒤 같은 실패를 재현하는 gate를 만들지 않는다.

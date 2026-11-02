@@ -30,9 +30,7 @@ from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle
 from gpu_platform_agent.runtime_gpu_fd_policy import inspect as inspect_fd_policy
 from gpu_platform_agent.runtime_gpu_infrastructure import original_infrastructure
 from gpu_platform_agent.runtime_gpu_mappings import (
-    admission_device_descriptors as device_descriptors,
-)
-from gpu_platform_agent.runtime_gpu_mappings import (
+    admission_device_descriptors,
     device_mappings,
     host_task_inventory,
 )
@@ -40,6 +38,10 @@ from gpu_platform_agent.runtime_gpu_slice import managed_parent
 from gpu_platform_agent.runtime_sandbox_kernel import CgroupHandle
 from gpu_platform_agent.scoped_runc import file_bytes, opened
 from gpu_platform_agent.strict_json import decode_json
+
+# Existing diagnostic/proc-contract export. The production admission census
+# below uses complete per-process kernel cuts, not this legacy task reader.
+device_descriptors = admission_device_descriptors
 
 
 class GPUKernelCustodyError(ValueError):
@@ -85,9 +87,8 @@ def _foreign_fds(owner, policy, protected, owned_group):
     infrastructure = original_infrastructure(owner, policy)
     inventory = host_task_inventory()
     trusted = {owner.creator_identity.pid, owner.daemon_identity.pid}
-    # Only already-held, explicitly declared infrastructure processes use the
-    # kernel-ref reader. No PID/name discovery, request-supplied handle or
-    # broad root allowance. Other host tasks keep their existing strict scan.
+    # Already-held infrastructure keeps its exact handles. Other enumerated
+    # processes acquire metadata-only pidfds, NOT infrastructure/GPU allowance.
     originals = (
         {}
         if infrastructure is None
@@ -122,16 +123,21 @@ def _foreign_fds(owner, policy, protected, owned_group):
                 and raw_group.endswith(b"\n")
             )
             group = raw_group[3:-1].decode("ascii")
-            if pid in originals:
-                from gpu_platform_agent.runtime_task_file_census import process_descriptors
+            if pid not in descriptor_cuts:
+                from gpu_platform_agent.runtime_task_file_census import (
+                    host_process_descriptors,
+                    process_descriptors,
+                )
 
-                if pid not in descriptor_cuts:
+                if pid in originals:
                     descriptor_cuts[pid] = process_descriptors(
                         originals[pid], inventory, protected, remaining=1048576 - examined
                     )
-                held, count = descriptor_cuts[pid][tid]
-            else:
-                held, count = device_descriptors(pid, tid, protected, remaining=1048576 - examined)
+                else:
+                    descriptor_cuts[pid] = host_process_descriptors(
+                        pid, inventory, protected, remaining=1048576 - examined
+                    )
+            held, count = descriptor_cuts[pid][tid]
             examined += count
             check(examined <= 1048576)
             for _name, _device, _inode, major, minor in held:

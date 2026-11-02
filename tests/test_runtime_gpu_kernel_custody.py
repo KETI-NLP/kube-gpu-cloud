@@ -15,6 +15,7 @@ from gpu_platform_agent.cgroup_device_boundary import DeviceBoundaryPolicy
 from gpu_platform_agent.cgroup_devices import BpfDeviceKernel, DevicePolicyError, ProgramPin
 from gpu_platform_agent.runtime_gpu_fd_policy import DENIED, fd_export_policy, inspect
 from gpu_platform_evidence.allocation_lifecycle import NodeScope
+from runtime_host_census_fixture import synthetic_host_tables
 
 
 @pytest.mark.parametrize("architecture", ["amd64", "arm64"])
@@ -67,6 +68,7 @@ def test_profile_widening_or_unknown_input_not_accepted(field):
 
 @pytest.fixture
 def census(monkeypatch):
+    synthetic_host_tables(monkeypatch)
     custody = object.__new__(custody_mod.OriginalGPUKernelCustody)
     custody.lease = SimpleNamespace(
         owner=SimpleNamespace(
@@ -184,6 +186,60 @@ def test_fd_closed_before_listing_is_no_return_or_settlement_result(census):
     custody, data = census
     data["closed"] = True
     assert custody._foreign_fds({195}, None) is None
+
+
+@pytest.mark.parametrize("pid,allowed", [(700001, True), (700002, True), (700003, False)])
+def test_metadata_reader_does_not_add_any_foreign_GPU_allowance(census, monkeypatch, pid, allowed):
+    from gpu_platform_agent import runtime_task_file_census as metadata
+
+    held, data = census
+    data.update(pid=pid, closed=True)
+    calls = []
+
+    def observed(p, inventory, protected, *, remaining):
+        assert p == pid and (pid, pid) in inventory and protected == {195}
+        assert remaining == 1048576
+        calls.append(p)
+        # Synthetic kernel row differs from fake proc's closed FD table.
+        return {pid: ([("8", 1, 2, 195, 255)], 1)}
+
+    monkeypatch.setattr(metadata, "host_process_descriptors", observed)
+    if allowed:
+        assert held._foreign_fds({195}, None) is None
+    else:
+        with pytest.raises(custody_mod.GPUKernelCustodyError):
+            held._foreign_fds({195}, None)
+    assert calls == [pid]
+
+
+def test_one_original_process_table_cut_reused_for_all_its_TIDs(monkeypatch):
+    from gpu_platform_agent import runtime_task_file_census as metadata
+
+    inventory = {(100, 100): (1, b"0::/TEST\n"), (100, 101): (1, b"0::/TEST\n")}
+    monkeypatch.setattr(custody_mod, "host_task_inventory", lambda: inventory)
+    monkeypatch.setattr(custody_mod, "original_infrastructure", lambda *_: None)
+    monkeypatch.setattr(custody_mod, "device_mappings", lambda *_, **__: ([], 0))
+
+    def read(path):
+        if path.endswith("cgroup"):
+            return b"0::/TEST\n"
+        tid = int(path.split("/")[4])
+        return str(tid).encode() + b" (TEST) " + b" ".join([b"0"] * 19 + [b"1"])
+
+    monkeypatch.setattr(custody_mod, "bounded_read", read)
+    calls = []
+
+    def observed(pid, expected, protected, *, remaining):
+        assert pid == 100 and expected is inventory and protected == {195}
+        calls.append(pid)
+        return {100: ([], 2), 101: ([], 2)}
+
+    monkeypatch.setattr(metadata, "host_process_descriptors", observed)
+    owner = SimpleNamespace(
+        creator_identity=SimpleNamespace(pid=200), daemon_identity=SimpleNamespace(pid=201)
+    )
+    assert custody_mod._foreign_fds(owner, object(), {195}, None) is None
+    assert calls == [100]
 
 
 def test_constructor_does_not_adopt_incoming_paths_or_fixture_handles():

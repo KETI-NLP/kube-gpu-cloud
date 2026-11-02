@@ -15,6 +15,25 @@ from gpu_platform_agent.runtime_task_file_layout import TaskFileObservationError
 from test_runtime_task_file_layout import declarations
 
 
+def test_BTF_decode_cache_is_exact_bytes_not_observation_or_permission(monkeypatch):
+    calls = []
+
+    def decode(raw):
+        calls.append(raw)
+        return ("TEST-immutable-layout", raw)
+
+    m._parsed_layout.cache_clear()
+    monkeypatch.setattr(m, "task_file_layout", decode)
+    try:
+        assert m._parsed_layout(b"first", "task_file") == ("TEST-immutable-layout", b"first")
+        assert m._parsed_layout(b"first", "task_file") == ("TEST-immutable-layout", b"first")
+        assert m._parsed_layout(b"changed", "task_file") == ("TEST-immutable-layout", b"changed")
+        assert calls == [b"first", b"changed"]
+        assert m._parsed_layout.cache_info().maxsize == 2
+    finally:
+        m._parsed_layout.cache_clear()
+
+
 def record(
     kind=1,
     session=7,

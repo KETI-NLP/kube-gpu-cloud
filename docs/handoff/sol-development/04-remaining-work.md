@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 인프라6/RKE2 관측 수용·일반 host reader 연결부터 보정
+## v0.829 후속 현재 — 일반 host 연결 완료·전체 task 수명/coverage 보정 잔여
+
+[구현·실제 구분·다음](../../design/host-task-census.md) · [검증](../../evidence/host-task-census-2026-11-03.json).
+metadata-only pidfd/일반 host 커널 reader 연결·권한/zombie 관측 분리·PID별 cut 재사용을 구현했다. 관련24파일1,259수집/실행/통과·신규32/기존 추가범위68·별도collect1,259/실행0·Ruff11/mypy5/audit51·현재 전수0다. 실제 자기 CPU zombie2·Spark 전체554 process/2,873 task/마지막 inventory 수용·W1은516 process/2,893 task 뒤 다음 pidfd_open 거절/own FD 정리다. GPU 허용·strict 반환/회계 유지·원래 owner/native/GPU/정산0·새 실제 배포0·2611/source6/원문92/Unknown180/GPU2 보존이다.
+**다음 P1-O3/R2:** 전체 host 관측 세션의 원래 task 수명/완전 coverage를 연결해 enumerate→pidfd 취득 경쟁을 처리한다. 전역 커널 task/file cut 결합은 제안이며 아직 구현/수용이 아니다. 일반 reader/CPU/zombie 재검증을 반복 gate로 만들지 않고 실패/경쟁/재시작·원래 owner/전체 FD/VMA/current/native 인계/필요한 전체 공급·실제 적용→독립 반환/실제 GPU/LWS/비영 정산/다중노드→동일P2/P3/RC다. 누락 무시/허용 목록/Unknown 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 인프라6/RKE2 관측 수용·일반 host reader 연결부터 보정
 
 [실제 수준·남은 연결](../../design/task-file-infrastructure.md) · [검증](../../evidence/task-file-infrastructure-2026-11-02.json).
 같은 승인 두 노드 인프라6/RKE2 1의 원래 pidfd metadata7관측 수용·자기 FD 복구7·host inventory6컷 중3완료/3거절이다. GPU/whole-host 원래 owner admission/물리 반환/정산0·제품/TEST 변경0·이번 pytest0/직전1,159 미가산·30 SHA/audit21·현재 전수0·기존2611/source6/원문92/Unknown180/GPU2 보존이다.

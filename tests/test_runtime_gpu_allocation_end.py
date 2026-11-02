@@ -23,10 +23,12 @@ from gpu_platform_agent.runtime_gpu_deadline_kernel import (
 )
 from gpu_platform_agent.runtime_sandbox_kernel import CgroupHandle, CgroupIdentity
 from gpu_platform_evidence import digest
+from runtime_host_census_fixture import synthetic_host_tables
 
 
 @pytest.fixture
 def proc(monkeypatch):
+    synthetic_host_tables(monkeypatch)
     tasks = {
         (100, 100): {"group": "/managed/member", "fds": {}},
         (200, 200): {"group": "/foreign", "fds": {"4": None}},

@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — 실제 인프라6/RKE2 관측 수용·일반 host 경로 연결 잔여
+# v0.829 후속 현재 — 일반 host metadata 연결·Spark 전체 관측 통과/W1 수명 경쟁 잔여
+
+[구현·실제 수준·다음](host-task-census.md) · [검증](../evidence/host-task-census-2026-11-03.json).
+일반 host의 원래 metadata-only pidfd를 커널 FD reader에 연결·PID별 cut 재사용·권한과 zombie 관측을 분리했다. 생성 때 직접 확인한 원래 Z/POLLIN만 관측하며 HUP/reap/전환/누락 거절·양성 빈 table/전체 task·VMA/current·기존 GPU 허용/strict 반환/중앙 회계는 유지한다. 두 노드 자기 CPU zombie2/양성 빈 cut/원래 child exit0·Spark 전체554 process/2,873 task·FD69,795/VMA114,802/마지막 inventory 일치를 실제 수용했다. W1은516 process/2,893 task 뒤 다음 pidfd_open에서 거절·정확 errno 미수집·모든 own FD 정리다. 원래 owner admission/GPU/반환/정산0·새 실제 배포0이다.
+관련24파일 **1,259수집/1,259실행/1,259통과·신규32**(core1,223+strict 반환36/중복0)·별도collect1,259/실행0/JUnit 동일 ID·실패/오류/skip/잔여PG0·35 SHA·Ruff11/mypy5·audit51·현재 프로젝트 전수0다. 기존 추가범위68은 신규가 아니며 이전/중간 통과 미가산이다. 실제933/2611/source6·GET4/옛401×4/원문92·Unknown6/보류180/청구0/GPU예약2·원래 중앙/DB/PVC 보존이다.
+다음 **P1-O3/R2 전체 host 관측 세션의 원래 task 수명/coverage 연결**로 enumerate→pidfd 취득 경쟁을 보정하고 실제 실패/경쟁/재시작·원래 owner/native 인계와 필요한 전체 공급/실제 적용을 묶는다. 일반 reader/CPU/zombie 수집을 반복 gate로 만들거나 누락 무시·반복 통과/허용 목록·Unknown 우회를 하지 않는다. 이후 독립 반환·실제 GPU/LWS/기존 비영 정산/다중노드→동일P2/P3/RC·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 실제 인프라6/RKE2 관측 수용·일반 host 경로 연결 잔여
 
 [실제 검증·정확한 잔여](task-file-infrastructure.md) · [검증](../evidence/task-file-infrastructure-2026-11-02.json).
 같은 승인 두 노드의 원래 인프라6개와 W1 이전 FD 실패 RKE2 PID의 현재 보유 핸들에서 새 커널 reader를 단회 검증했다. 7관측 수용·task alias139/RKE2 49 TID·FD alias33,614·자기 FD 집합 복구7·program/link14/iterator28·map/pin/서비스/GPU/host파일/DB 변경0이다. 전체 host membership cut6회는3완료/3거절·Spark2,874 일치/W1 PID 열거·집합 경쟁 거절이다. 실제 원래 owner admission/GPU/물리 반환/정산 수용은0이다.

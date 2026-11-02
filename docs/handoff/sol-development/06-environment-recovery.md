@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 실제 인프라/RKE2 관측 종료·원래 서비스/제품 보존
+## v0.829 후속 현재 — 일반 host metadata 수명 정리·Spark 전체/W1 부분 구분
+
+[영향·정리·잔여](../../design/host-task-census.md) · [검증](../../evidence/host-task-census-2026-11-03.json).
+원래 두 노드 boot/helper/계정/exec 권한을 전후 대조·공개5모듈을 자기 메모리에서 실행했다. 최종 소스의 자기 CPU zombie2/양성 빈 table/원래 child.wait exit0·Spark554 process/2,873 task 전체 metadata·W1 516 process/2,893 task 뒤 pidfd_open 거절/own FD 정리다. 최종 순차program/link2,144/iterator4,288·최대동시2/map/pin0·일시 file 참조 영향과 총량을 기존 승인과 대조했다. GPU호출/FD복제/reset/driver/reboot·서비스/host파일/노드/RBAC/DB 변경0·새 설치/source 회전/중앙 rollout0이다. 이전 소스 RKE2/부분 sweep은 최종 수용에 합산하지 않는다.
+공식GET4/source6/옛401×4/원문92·Unknown6/보류180/청구0/GPU예약2·원래 API/DB/PVC/Ready3/user-worker0/가드·933/2611·SQL66/lock/원본11/동결45/보존35DB 보존·관련1,259통과/신규32/audit51·현재 전수0다. metadata 핸들은 권한 핸들이 아니며 zombie/POLLIN도 GPU 반환이 아니다. 다음 전체 task 수명/coverage와 취득 경쟁 보정·실제 owner/native 인계→실제P1→동일P2/P3/RC·Unknown 우회/반복 reader gate0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 인프라/RKE2 관측 종료·원래 서비스/제품 보존
 
 [영향·잔여](../../design/task-file-infrastructure.md) · [검증](../../evidence/task-file-infrastructure-2026-11-02.json).
 현재 W1/Spark 원래 boot/helper/계정/exec 권한 아래 공개4모듈을 메모리 실행·원래 인프라6/RKE2 1의 보유 pidfd metadata7관측/자기 FD 복구7을 확인했다. 총 program/link14/iterator28·map/pin/상시 hook0·일시 file 참조 영향을 기존 승인과 대조했다. GPU 호출/FD복제/reset/driver/reboot·서비스/host파일/노드/RBAC/DB 변경0·새 설치/source 회전/중앙 rollout0다.

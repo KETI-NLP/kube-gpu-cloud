@@ -104,8 +104,9 @@ def process_descriptors(process, inventory, protected, *, remaining):
 def _process_descriptors(process, inventory, protected, *, remaining):
     from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle
     from gpu_platform_agent.runtime_gpu_infrastructure import InfrastructureKernelProcessHandle
+    from gpu_platform_agent.runtime_host_task_handle import HostTaskHandle
 
-    check(type(process) in {KernelProcessHandle, InfrastructureKernelProcessHandle})
+    check(type(process) in {KernelProcessHandle, InfrastructureKernelProcessHandle, HostTaskHandle})
     check(os.getuid() == os.getgid() == 0)
     check(type(remaining) is int and 0 <= remaining <= MAX_ROWS)
     check(type(inventory) is dict and 0 < len(inventory) <= MAX_TASKS)
@@ -215,3 +216,15 @@ def _process_descriptors(process, inventory, protected, *, remaining):
         check(_kernel_layout() == (file_layout, file_sha))
         check(process.inspect() == original and os.getpid() == own)
         return result
+
+
+def host_process_descriptors(pid, inventory, protected, *, remaining):
+    """Census observation only; this does NOT add a trusted infrastructure role."""
+    from gpu_platform_agent.runtime_host_task_handle import HostTaskHandle
+
+    try:
+        check(type(inventory) is dict and (pid, pid) in inventory)
+        with HostTaskHandle(pid, inventory[pid, pid]) as process:
+            return process_descriptors(process, inventory, protected, remaining=remaining)
+    except Exception:
+        raise TaskFileObservationError() from None

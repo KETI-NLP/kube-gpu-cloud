@@ -8,6 +8,7 @@ import pytest
 from gpu_platform_agent import runtime_gpu_kernel_custody as custody
 from gpu_platform_agent import runtime_gpu_mappings as mappings
 from gpu_platform_agent.runtime_startup_diagnostic import census_failure_locations
+from runtime_host_census_fixture import synthetic_host_tables
 from test_runtime_gpu_admission_descriptors import cuts as cuts
 from test_runtime_gpu_admission_descriptors import info
 
@@ -55,6 +56,7 @@ def test_protected_identity_mismatch_is_not_an_unresolved_FD(cuts):
 
 @pytest.mark.parametrize("drift", ["add", "remove", "birth", "cgroup"])
 def test_completed_task_sweep_membership_drift_has_no_stale_FD_explanation(monkeypatch, drift):
+    synthetic_host_tables(monkeypatch)
     initial = {(100, 101): (1, b"0::/TEST\n")}
     final = dict(initial)
     if drift == "add":
