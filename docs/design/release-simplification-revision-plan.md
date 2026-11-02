@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 불변 바이트의 중복 해시만 제거·현재 검사는 유지
+## v0.829 후속 현재 — 전체 task 동결 대신 두 완전 cut·실제 mm/VMA 잔여
+
+[변경 계약·실제 구분](host-cut-join.md) · [검증](../evidence/host-cut-join-2026-11-03.json).
+모든 행을 읽고 두 task cut/양성 FD·VMA와 결합해 관련 없는 task 집합 동결을 제거했다. 권한 검사 뒤에도 전체 file/VMA를 재관측해 GPU 보유자·identity·birth 변경을 거절하며 단회 finish 실패 재시도0·기존 권한/strict 반환/회계 유지다. 관련1,399통과/신규36·실제 W1은 이전 opening membership 조건을 지났지만 첫 cut의 mm/VMA coverage에서59.308초 거절했다. 정확 원인 미확정·전체 owner/GPU/정산 완료가 아니다.
+다음 원래 수명/NULL·개별·공유 mm와 iterator coverage를 대조한 양성 수집 보정·실패/경쟁/재시작을 필요한 전체 owner/native 인계와 묶는다. 빈 VMA 허용/누락 무시·임의 PID fallback·비GPU whitelist·Unknown 우회나 완료 공급/단독 CPU 반복 gate는 만들지 않는다. 실제P1→동일P2/P3/RC·첫 배포판 종료 조건을 유지한다.
+
+## v0.829 후속 이력 — 불변 바이트의 중복 해시만 제거·현재 검사는 유지
 
 [구현·시험·실제 구분](sealed-executable-pin.md) · [검증](../evidence/sealed-executable-pin-2026-11-03.json).
 원래 pidfd 아래 완전 봉인 ELF의 읽기 전용 inode pin을 구현했다. 최초 전체 hash1회 후에도 seal/file identity와 현재 프로세스·허가 검사를 유지하고 linked ELF/독립 inspector는 매번 hash한다. 같은 PID/birth/bytes의 실제 exec 교체·fork·32경쟁/종료/정리 오류를 거절·정리한 관련592통과/신규36이다. TEST root 투영은 실제 검사 뒤 명시 연결했으며 제품 fallback/기존 회계 변경0이다.

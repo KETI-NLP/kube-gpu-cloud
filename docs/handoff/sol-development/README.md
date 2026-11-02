@@ -1,6 +1,11 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 봉인 ELF pin 구현·관련592통과·task 수명 결합 잔여
+## v0.829 후속 현재 — 두 완전 cut 구현·관련1,399통과·실제 mm/VMA 잔여
+
+[현재 계약·실제 수준·다음](../../design/host-cut-join.md) · [검증](../../evidence/host-cut-join-2026-11-03.json).
+권한 전후 task/file/VMA/task 각 완전 cut·모든 행의 ns-birth/표 결합·비GPU 집합 변화 허용·보호 holder 변경 거절·finish 단회 소비를 구현했다. 관련27파일1,399수집/실행/통과·신규36/기존 pin36 재실행·별도collect 동일/41 SHA/Ruff5/mypy2·현재 전수0다. 실제 W1 유효940/변경11/불변929 단회59.308초 거절은 첫 cut의 mm flags/VMA count coverage이며 이전 opening membership 조건은 통과·정확 원인은 미확정이다. 원래 종료/parent done/2UID 정리/Memory0·별도 readback/이전 로그3·GET/source6/원문92/Unknown180/GPU2/DB/PVC/SQL66/lock/원본11/동결45/이전173자료 보존·새 설치/GPU/정산0이다. 다음 P1-O3/R2 mm/VMA coverage의 원래 수명·NULL/개별/공유 대조·양성 수집 보정/실패·경쟁·재시작→필요한 전체 owner/native 인계·독립 반환/실제P1→동일P2/P3/RC·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 봉인 ELF pin 구현·관련592통과·task 수명 결합 잔여
 
 [현재 구현·실제 경계·다음](../../design/sealed-executable-pin.md) · [검증](../../evidence/sealed-executable-pin-2026-11-03.json).
 원래 kernel pidfd 아래 완전 봉인 ELF의 읽기 전용 FD/identity·hash1회를 결속·후속 현재 신원/권한 검사를 유지했다. 실제 로컬 exec/fork/32경쟁/종료/정리·기존 lease/응답 유실·재시작 관련17전체파일592수집/실행/통과·신규36·별도collect 동일/20 SHA/Ruff3/mypy1·현재 전수0다. 중간 오류는 분리·직전1,327/135 미가산이다. 실제 GET-only 인증/노드3 Ready/원래 boot·API/DB/PVC/quota 확인·새 배포/owner/GPU/정산/DB 변경0·SQL66/lock/원본11/동결45/이전150자료 보존이다. 다음 P1-O3/R2 전역 task 수명·완전 coverage·실패/경쟁/재시작→필요한 전체 owner/native 실제 인계에 이번 pin/진단 포함→독립 반환/실제P1/비영 정산/다중노드→동일P2/P3/RC다. 첫 table 쌍 task-row 경쟁·전체 owner 성능/GPU 수용은 아직 미완료이며 단독 CPU/공급 반복 gate0다.

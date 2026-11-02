@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-03 현재 — 봉인 ELF pin·최종592/신규36·실제 GET-only 분리
+## 2026-11-03 현재 — 두 cut join·최종1,399/신규36·실제 단회 거절 분리
+
+[시험/실제 경계](../../design/host-cut-join.md) · [검증](../../evidence/host-cut-join-2026-11-03.json).
+최종27전체파일1,399수집/실행/통과·신규36·이전 pin36 재실행·별도collect1,399/실행0/JUnit 동일 ID·41 SHA·실패/오류/skip/중복/잔여PG0·369.57초/경고2종·Ruff check/format5/mypy 제품2다. opening/closing/direct-only 양성 표·공유/생성/종료/두 cut 사이 변화·GPU 보유자 변경·birth·부분/빈 표·8 capture 및 단회 finish 실패를 검증했다. root/BTF/커널 스트림은 명시 TEST이며 물리 권위가 아니다. 초기119 중115통과/4실패(합성 클래스 진단 _cut 포트 누락)→보정120/확대123은 최종에 합산하지 않는다. 보존35DB 미시작·현재 프로젝트 전체 수집/전수0다.
+실제 W1 원래 owner의 완전 유효940/변경11/불변929·단회59.308초 거절은 첫 cut의 mm/VMA coverage 조건이다. 이전 membership decoding은 통과했지만 finish/FD 허용 미도달·정확 수명/공유 원인은 미확정이다. 고정 code/line·자기 스레드 inclusive 시간만 기록·ELF5,044회/42.587초·identity2,814회/4.765초·global collect0.607초·합산/통제된 개선율 주장 금지다. 원래 종료/2UID 정리/독립 readback·GET/source/원문/Unknown 보존은 별도 수용했다. 다음 mm/VMA 양성 coverage 보정/실패·경쟁·재시작과 필요한 전체 owner/native 인계다.
+
+## 2026-11-03 이력 — 봉인 ELF pin·최종592/신규36·실제 GET-only 분리
 
 [시험 계약·실제 구분](../../design/sealed-executable-pin.md) · [검증](../../evidence/sealed-executable-pin-2026-11-03.json).
 최종 관련17전체파일592수집/실행/통과·신규36·별도collect592/실행0/JUnit 동일 ID·20 SHA·실패/오류/skip/중복/잔여PG0·398.81초·경고6회/3종·Ruff check/format3파일/mypy 제품1파일이다. 실제 로컬 CPU의 memfd/seal/pidfd/exec/fork·32경쟁·현재 신원8종·종료/FD 정리 및 기존 original lease/권한/응답 유실/재시작을 검증했다. root/배치 투영은 명시 TEST이며 실제 GPU/물리 권위가 아니다. PG 시작0/보존35DB 미접근·현재 프로젝트 전체 수집/전수0·직전 통과 미가산이다.

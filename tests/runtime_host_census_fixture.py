@@ -53,6 +53,9 @@ def synthetic_host_tables(monkeypatch):
         def _capture(self, _kind):
             raise AssertionError("TEST adapter must not access a kernel iterator")
 
+        def _cut(self):
+            raise AssertionError("TEST adapter must not access a kernel table cut")
+
         def __enter__(self):
             return self
 

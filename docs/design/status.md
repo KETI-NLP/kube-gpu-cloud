@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — 봉인 ELF 원래 FD pin 구현·관련592통과
+# v0.829 후속 현재 — 두 완전 cut 결합·관련1,399통과·실제 mm/VMA coverage 잔여
+
+[구현·실제 한계·다음](host-cut-join.md) · [검증](../evidence/host-cut-join-2026-11-03.json).
+권한 검사 전후 각각 task/file/VMA/task의 완전 cut을 결합한다. 모든 deferred 행을 ns-birth/양성 표에 결속·비GPU task 집합 변화만 허용하고 GPU 보유자/FD/VMA/birth·공유 변경·빈/불완전 수집은 계속 거절한다. finish 실패는 단회 소비한다. program/link3·같은 CPU 버퍼·task-only2회 추가/총8 session·strict 반환/현재 권한/기존 회계 유지다. 관련27전체파일 **1,399수집/실행/통과·신규36**(기존 pin36 재실행)·별도collect 동일/41 SHA/Ruff5/mypy2·현재 프로젝트 전수0다.
+실제 W1 유효940(변경11/불변929) 원래 owner 단회는59,308ms 뒤 첫 cut의 Task.mm flags/VMA count coverage 조건 거절·이전 opening membership decoding은 통과했다. 정확 생성/종료/개별·공유 mm 원인은 미확정·finish/FD 허용 심사 미도달·GPU/반환/정산0이다. 원래 daemon exit0/parent done/2UID 정리/Memory0·별도 readback/이전 로그3·GET/source6/원문92/Unknown180/GPU2/DB/PVC·SQL66/lock/원본11/동결45/이전173참조 보존·새 설치/source/중앙 전환0다.
+다음 **P1-O3/R2 mm flags–VMA coverage 조건의 원래 수명/NULL·개별·공유 표 대조와 양성 완전 수집 보정·실패/경쟁/재시작**이다. 빈 VMA/누락/Unknown 우회·관측/공급 반복 gate 없이 필요한 전체 owner/native 인계→독립 반환/실제 GPU/LWS/기존 비영 정산/다중노드→동일P2/P3/RC·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 봉인 ELF 원래 FD pin 구현·관련592통과
 
 [구현·실제 경계·다음](sealed-executable-pin.md) · [검증](../evidence/sealed-executable-pin-2026-11-03.json).
 원래 KernelProcessHandle의 완전 봉인 ELF만 읽기 전용 FD/전체 identity에 결속해 최초 해시를 재사용한다. pidfd/현재 PID·birth·parent·UID/GID·cgroup·namespace·boot·seal/mode 검사는 계속하며 linked ELF/독립 inspector·권한·strict 반환/기존 회계는 유지한다. 실제 로컬 exec 교체/fork/32경쟁 읽기·실패/종료/정리와 기존 lease·응답 유실/재시작을 포함한 관련17전체파일 **592수집/실행/통과·신규36**·별도collect592/실행0/동일 JUnit ID·20 SHA·Ruff3/mypy1·현재 프로젝트 전수0다. 중간 실패/준비오류는 분리·이전 통과 미가산이다.

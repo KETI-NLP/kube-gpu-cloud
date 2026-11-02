@@ -304,7 +304,7 @@ def session(monkeypatch):
         m,
         "_stamp",
         lambda: (
-            2 if state["fault"] == "scope" and state["captures"] == 6 else 1,
+            2 if state["fault"] == "scope" and state["captures"] == 8 else 1,
             b"TEST-boot",
             7,
             8,
@@ -321,7 +321,7 @@ def session(monkeypatch):
         }[kind]
         return decoder(raw), "changed" if state["fault"] == "BTF" and state[
             "captures"
-        ] == 6 else "TEST-BTF"
+        ] == 8 else "TEST-BTF"
 
     monkeypatch.setattr(m, "_kernel_layout", layout)
 
@@ -383,14 +383,14 @@ def session(monkeypatch):
         def iterator(self, link):
             state["captures"] += 1
             n = state["captures"]
-            sid = 2 if state["fault"] == "session" and n == 4 else n
-            if n in {1, 6}:
+            sid = 2 if state["fault"] == "session" and n == 6 else n
+            if n in {1, 4, 5, 8}:
                 wire = (
                     tasks_raw()[:-96]
                     + task(
                         100,
                         103,
-                        24 if state["fault"] == "birth" and n == 6 else 23,
+                        24 if state["fault"] == "birth" and n == 8 else 23,
                         1,
                         0,
                         1,
@@ -402,13 +402,13 @@ def session(monkeypatch):
                 rows = [list(r) for r in code.TASK_RECORD.iter_unpack(wire)]
                 for row in rows:
                     row[2] = sid
-                if state["fault"] == "task-exit" and n == 6:
+                if state["fault"] == "task-exit" and n == 8:
                     rows.pop(-2)
                     rows[-1][3] -= 1
                 wire = b"".join(code.TASK_RECORD.pack(*r) for r in rows)
-            elif n in {2, 4}:
+            elif n in {2, 6}:
                 wire = (
-                    fd(sid=sid, ino=8 if state["fault"] == "protected-FD" and n == 4 else 7)
+                    fd(sid=sid, ino=8 if state["fault"] == "protected-FD" and n == 6 else 7)
                     + fd(tid=102, birth=22, number=7, sid=sid, seq=1)
                     + end(m.RECORD, m.MAGIC, sid=sid, count=2)
                 )
@@ -435,6 +435,7 @@ def session(monkeypatch):
             return len(value)
 
     kernel = Kernel()
+    state["kernel"] = kernel
     monkeypatch.setattr(m, "_Kernel", lambda: kernel)
     monkeypatch.setattr(m.os, "readv", kernel.readv)
     yield state
@@ -457,12 +458,12 @@ def test_global_session_combines_positive_NULL_shared_private_empty_and_full_VMA
         assert result[100, 100] == result[100, 101]
         assert result[100, 103].fds == () and result[100, 103].fd_count == 0
         assert result[100, 103].vma_count == 1
-        assert len(held.sessions) == 6 and held.finished
+        assert len(held.sessions) == 8 and held.finished
         with pytest.raises(TaskFileObservationError):
             held.collect()
         with pytest.raises(TaskFileObservationError):
             held.finish()
-    assert len(session["opened"]) == 12  # 3 programs + 3 links + 6 iterators.
+    assert len(session["opened"]) == 14  # 3 programs + 3 links + 8 iterators.
     with pytest.raises(TaskFileObservationError):
         held.current()
 
@@ -492,7 +493,7 @@ def test_global_partial_changed_replayed_or_closed_session_never_retries_or_leak
         with m.HostMetadataObservation({195}) as held:
             held.collect()
             held.finish()
-    assert session["captures"] <= 6
+    assert session["captures"] <= 8
 
 
 def test_ALL_selector_is_explicit_zeroed_UAPI_not_failed_pidfd_fallback():

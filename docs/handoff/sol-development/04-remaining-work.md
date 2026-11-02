@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 봉인 ELF pin 완료·전역 task 수명 결합부터
+## v0.829 후속 현재 — 두 완전 cut 결합 완료·실제 mm/VMA coverage 보정부터
+
+[구현·실제 구분](../../design/host-cut-join.md) · [검증](../../evidence/host-cut-join-2026-11-03.json).
+권한 전후 두 완전 task/file/VMA cut과 deferred 행의 양성 신원/표 결합을 구현·관련27파일1,399수집/실행/통과·신규36·기존 pin36 재실행/41 SHA/Ruff5/mypy2·현재 전수0다. 실제 W1 유효940의 원래 owner 단회59.308초는 이전 membership decoding 뒤 첫 cut의 mm flags/VMA count coverage에서 거절·정확 생성/종료/공유 원인 미확정이다. 원래 종료/2UID 정리/독립 readback/이전 로그3·GET/source6/원문92/Unknown180/GPU2/DB/PVC/보호 자료 유지·새 설치/실제 GPU/정산0다.
+**다음 P1-O3/R2:** mm flags와 VMA row/count coverage의 원래 task 수명/NULL·개별·공유 표를 대조하고 필요한 양성 완전 수집·실패/경쟁/재시작을 보정한다. 이전 거절 위치를 지났다는 사실을 실제 owner admission 완료로 표시하지 않는다. 빈 VMA/누락 무시·임의 PID fallback/비GPU whitelist·Unknown 우회·단독 CPU/공급 반복 gate0→필요한 전체 owner/native 인계/독립 allocation/fence/반환→실제 GPU/LWS/기존 비영 정산/다중노드→동일P2/P3/RC/최종 전수·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 봉인 ELF pin 완료·전역 task 수명 결합부터
 
 [완료 계약·실제 수준](../../design/sealed-executable-pin.md) · [검증](../../evidence/sealed-executable-pin-2026-11-03.json).
 원래 kernel pidfd/읽기 전용 완전 봉인 ELF pin을 구현·현재 신원/권한 검사와 linked ELF fresh hash를 유지했다. 관련17파일592수집/실행/통과·신규36·별도collect592/실행0/동일 ID·20 SHA/Ruff3/mypy1·현재 전수0다. 실제 GET-only 환경 확인 외 새 공급/배포/owner/BPF/GPU/정산/DB 변경0·기존 설치/150자료/SQL66/lock/원본11/동결45 보존이다. 전체 owner 속도 개선을 실제 수용한 것이 아니다.

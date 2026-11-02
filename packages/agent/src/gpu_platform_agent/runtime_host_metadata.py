@@ -1,7 +1,8 @@
 """One bounded global task/file/VMA metadata session, NEVER GPU authority.
 
 No enumerate->pidfd reopen. Kernel-held task/file/mm references; complete
-framing, table coverage and birth bookends. Kernel/queued/driver backing and
+framing, independently complete cuts and protected birth bookends. Unrelated
+tasks need not remain alive across permission I/O. Kernel/queued/driver backing and
 physical return still require their independent original authorities.
 """
 
@@ -113,16 +114,21 @@ def decode_tables(raw, tasks, protected, *, vma=False):
     seen: set = set()
     previous: dict = {}
     totals: dict = {}
+    births: dict = {}
     session = None
     for observed_session, row in _rows(raw, record, magic, MAX_ROWS):
         session = observed_session
         if row is None:
             continue
         pid, tid, birth = row[4:7]
-        task = tasks.get((pid, tid))
-        check(task is not None and task.birth_ns == birth)
-        assert task is not None
-        check(task.mm if vma else task.files)
+        check(0 < pid < 2**31 and 0 < tid < 2**31)
+        check((pid, tid) not in births or births[pid, tid] == birth)
+        births[pid, tid] = birth
+        if tasks is not None:
+            task = tasks.get((pid, tid))
+            check(task is not None and task.birth_ns == birth)
+            assert task is not None
+            check(task.mm if vma else task.files)
         if vma:
             start, end, dev, ino, mode, rdev, total = row[7:]
             check(0 <= start < end < 2**64 and 0 < total <= MAX_ROWS)
@@ -147,7 +153,76 @@ def decode_tables(raw, tasks, protected, *, vma=False):
             )
     if vma:
         check(dict(counts) == totals)  # Detect early termination/lock failure.
-    return session, counts, relevant
+    # None is used ONLY by the closed global cut below, which binds EVERY
+    # deferred row after both task cuts. Never discard an unmatched row.
+    return (session, counts, relevant, births) if tasks is None else (session, counts, relevant)
+
+
+def assemble_cut(before, after, files, vmas, protected):
+    """Join all observed incarnations, not a frozen unrelated host PID set.
+
+    A row absent from both task cuts must have its own positive file AND full
+    VMA table. Such direct-only data never invents NULL/sharing or a GPU grant.
+    Protected holders additionally require closing positive task coverage.
+    """
+    tasks = dict(before)
+    for key, task in after.items():
+        check(key not in tasks or tasks[key] == task)
+        tasks[key] = task
+    births = {key: task.birth_ns for key, task in tasks.items()}
+    for stream in (files, vmas):
+        for key, birth in stream[3].items():
+            check(key not in births or births[key] == birth)
+            births[key] = birth
+    check(0 < len(births) <= MAX_TASKS)
+    check(len({tid for _, tid in births}) == len(births))
+    result, holders, empty_checked, fds, mapped = {}, {}, set(), 0, 0
+
+    def legacy(rows):
+        return tuple(
+            (name, dev, ino, os.major(rdev), os.minor(rdev))
+            for name, (dev, ino, _mode, rdev) in rows.items()
+        )
+
+    for key, birth in births.items():
+        task = tasks.get(key)
+        if task is None:
+            # Two independently held kernel object kinds, same exact ns-birth.
+            # No alias, empty-table or exited-process inference from absence.
+            check(files[1][key] > 0 and vmas[1][key] > 0)
+            file_source = vma_source = key
+        else:
+            leader = task.pid, task.pid
+            file_source = leader if task.shared_files else key
+            vma_source = leader if task.shared_mm else key
+        fd_count, vma_count = files[1][file_source], vmas[1][vma_source]
+        if task is not None:
+            check(task.files or fd_count == 0)
+            check((task.mm and vma_count > 0) or (not task.mm and vma_count == 0))
+            if task.files and fd_count == 0 and file_source not in empty_checked:
+                empty, count = device_descriptors(
+                    file_source[0], file_source[1], set(protected), remaining=MAX_ROWS
+                )
+                check(empty == [] and count == 0)
+                empty_checked.add(file_source)
+        fd_rows, vma_rows = files[2].get(file_source, {}), vmas[2].get(vma_source, {})
+        if task is not None:
+            for stream, shared, rows in (
+                (files, task.shared_files, fd_rows),
+                (vmas, task.shared_mm, vma_rows),
+            ):
+                if key in stream[3]:
+                    check(task.mm if stream is vmas else task.files)
+                if shared and key in stream[1]:
+                    check(stream[2].get(key, {}) == rows)
+        value = Metadata(legacy(fd_rows), legacy(vma_rows), fd_count, vma_count)
+        result[key] = value
+        if value.fds or value.vmas:
+            check(key in after and after[key] == task)
+            holders[key] = birth, value.fds, value.vmas, task
+        fds, mapped = fds + fd_count, mapped + vma_count
+        check(fds <= MAX_ROWS and mapped <= MAX_ROWS)
+    return result, holders, births, tasks, (len(result), fds, mapped)
 
 
 def _stamp():
@@ -160,6 +235,7 @@ def _stamp():
 class HostMetadataObservation:
     def __init__(self, protected):
         self.stack, self.closed, self.collected, self.finished = ExitStack(), False, False, False
+        self.finish_attempted = False
         try:
             check(type(protected) is set and protected)
             check(all(type(v) is int and 0 < v < 2**32 for v in protected))
@@ -243,7 +319,7 @@ class HostMetadataObservation:
                     result = (
                         decode_tasks(raw)
                         if kind == "task_cover"
-                        else decode_tables(raw, self.tasks, self.protected, vma=kind == "task_vma")
+                        else decode_tables(raw, None, self.protected, vma=kind == "task_vma")
                     )
             check(result[0] not in self.sessions)
             self.sessions.add(result[0])
@@ -252,57 +328,32 @@ class HostMetadataObservation:
         finally:
             os.close(fd)
 
+    def _cut(self):
+        _, before = self._capture("task_cover")
+        files, vmas = self._capture("task_file"), self._capture("task_vma")
+        _, after = self._capture("task_cover")
+        return assemble_cut(before, after, files, vmas, self.protected)
+
     def collect(self):
         try:
             check(not self.collected)
             self.collected = True
-            _, self.tasks = self._capture("task_cover")
-            files_a, vmas_a = self._capture("task_file"), self._capture("task_vma")
-            files_b, vmas_b = self._capture("task_file"), self._capture("task_vma")
-            check(files_a[2] == files_b[2] and vmas_a[2] == vmas_b[2])
-            result, checked_empty, fds, vmas = {}, set(), 0, 0
-            for key, task in self.tasks.items():
-                leader = task.pid, task.pid
-                file_source = leader if task.shared_files else key
-                # Positive pointer equality permits aliases, never guessed
-                # iterator duplicate-skipping behavior for private mm.
-                vma_source = leader if task.shared_mm else key
-                fd_count = max(files_a[1][file_source], files_b[1][file_source])
-                vma_count = max(vmas_a[1][vma_source], vmas_b[1][vma_source])
-                check(task.files or fd_count == 0)
-                check((task.mm and vma_count > 0) or (not task.mm and vma_count == 0))
-                if task.files and fd_count == 0 and file_source not in checked_empty:
-                    empty, count = device_descriptors(
-                        file_source[0], file_source[1], set(self.protected), remaining=MAX_ROWS
-                    )
-                    check(empty == [] and count == 0)
-                    checked_empty.add(file_source)
-                fd_rows = files_a[2].get(file_source, {})
-                vma_rows = vmas_a[2].get(vma_source, {})
-                if task.shared_files and key in files_a[1]:
-                    check(files_a[2].get(key, {}) == fd_rows)
-                if task.shared_mm and key in vmas_a[1]:
-                    check(vmas_a[2].get(key, {}) == vma_rows)
-                fds, vmas = fds + fd_count, vmas + vma_count
-                check(fds <= MAX_ROWS and vmas <= MAX_ROWS)
-
-                def legacy(rows):
-                    return tuple(
-                        (name, dev, ino, os.major(rdev), os.minor(rdev))
-                        for name, (dev, ino, _mode, rdev) in rows.items()
-                    )
-
-                result[key] = Metadata(legacy(fd_rows), legacy(vma_rows), fd_count, vma_count)
-            self.counts = len(self.tasks), fds, vmas
+            result, self.holders, self.births, self.tasks, self.counts = self._cut()
             return result
         except Exception:
             raise TaskFileObservationError() from None
 
     def finish(self):
         try:
-            check(self.collected and not self.finished)
-            _, after = self._capture("task_cover")
-            check(after == self.tasks)
+            check(self.collected and not self.finish_attempted)
+            self.finish_attempted = True
+            # Repeat the COMPLETE cut after permission I/O. Only unrelated
+            # fully observed non-GPU incarnations may differ. New/lost/changed
+            # protected aliases, file/mapping identity or birth always deny.
+            _, holders, births, _, self.final_counts = self._cut()
+            check(holders == self.holders)
+            for key in self.births.keys() & births.keys():
+                check(self.births[key] == births[key])
             for kind, (_target, layout, sha, *_rest) in self.targets.items():
                 check(_kernel_layout(kind) == (layout, sha))
             self.current()

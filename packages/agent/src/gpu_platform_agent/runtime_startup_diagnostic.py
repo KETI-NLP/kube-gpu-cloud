@@ -121,6 +121,8 @@ def census_failure_locations(error):
             (host.HostMetadataObservation.finish, "census:global-bookend"),
             (host.HostMetadataObservation.current, "census:global-current"),
             (host.HostMetadataObservation._capture, "census:global-capture"),
+            (host.HostMetadataObservation._cut, "census:global-cut"),
+            (host.assemble_cut, "census:global-coverage-join"),
             (host._rows, "census:global-framing"),
             (host.decode_tasks, "census:global-tasks"),
             (host.decode_tables, "census:global-decode"),

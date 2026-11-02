@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 봉인 ELF pin 로컬 검증·기존 클러스터 GET-only 확인
+## v0.829 후속 현재 — 두 완전 cut 원래 owner 단회·종료/2UID 정리 수용
+
+[영향·잔여 조건](../../design/host-cut-join.md) · [검증](../../evidence/host-cut-join-2026-11-03.json).
+같은 W1 boot/helper/system namespace/native14/Memory stage/2611 prefix에서 불변929 root/mode/SHA·변경11 원문/SHA의 유효940을 원래 새 owner 메모리에 결속했다. metadata program/link 각3·map/pin0·같은112MiB CPU 버퍼·순차8 iterator(기존 대비 task-only2 추가) 외 host hook/권한/서비스·GPU 호출·source/DB/Unknown 변경0이다. 첫 cut mm/VMA coverage59.308초 거절·root slot/claim0/journal 불변·원래 daemon exit0/parent done·2UID/RV 정리/Memory0·제어 세션 exit0을 확인했다. 별도 helper의 S1/process/unit/cgroup/route/빈 native root·이전 로그3개 inode/bytes/SHA도 보존됐다.
+공식GET4/source6/옛401×4/원문92·Unknown 보류180/청구0/GPU예약2·원래 API/DB/PVC/Ready3/user-worker0/가드·SQL66/lock/원본11/동결45/보존35DB/직전173참조를 보존·검증했다. 관련1,399통과/새36·현재 전수0·새 전체 설치/중앙 전환/GPU/반환/정산0다. 다음 원래 task/mm 수명과VMA coverage의 NULL·개별·공유 구분/양성 수집 보정·실패/경쟁/재시작→필요한 전체 owner/native 인계·실제P1→동일P2/P3/RC·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 봉인 ELF pin 로컬 검증·기존 클러스터 GET-only 확인
 
 [영향·미완료 조건](../../design/sealed-executable-pin.md) · [검증](../../evidence/sealed-executable-pin-2026-11-03.json).
 이번 변경은 원래 kernel pidfd의 완전 봉인 CPU ELF 읽기 전용 pin이며 추가 FD는 해당 핸들과 함께 닫는다. 부모 pin을 fork 자식/재시작한 다른 프로세스로 인계·재결속하지 않는다. exe close 오류에서도 자기 pidfd 정리를 수행하고 GPU FD·hook/서비스/host 설정·권한·DB/Unknown/Credit는 변경하지 않는다. 실제 로컬 CPU 실패/경쟁/exec/fork/종료/FD 복구와 기존 응답 유실·재시작 관련592통과/신규36·현재 전수0다.
