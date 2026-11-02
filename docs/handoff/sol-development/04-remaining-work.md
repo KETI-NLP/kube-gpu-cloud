@@ -1,6 +1,13 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 중앙946/schema067 실제 적용·다음은 원래 운영 반환
+## v0.829 후속 현재 — 배치 기동 예산 TEST 정렬·347통과·전수 재실행
+
+[수정·검증 수준·잔여](../../design/batch-funded-start-regression.md) · [검증](../../evidence/batch-funded-start-regression-2026-11-03.json).
+전체35,029수집/547실행/546통과/1실패·공유 fail-fast 종료/잔여PG0를 보존했다. 기존 기동 예산 기대 불일치11사례 재현 뒤 TEST7파일만 보정했다. 기본/300초 시작 창 예약·최종 실제 사용 청구 불변·checkpoint 새 시작 창·정확 한 건 예산의 동시 admission을 검증했다. 기존35,029 ID 유지/신규6·관련 **14전체파일347수집/실행/통과**·별도collect/JUnit 동일·실패/오류/skip/중복/잔여PG0·Ruff/format7·현재 전체35,035수집/전수실행0이다. 실패한 전체546/직전 통과는 미가산했다.
+제품/공개script/SQL/이미지 변경0·실제 중앙946/schema067·노드944/source8 유지/GET-only 재확인·새 실제 DB조회/변경·GPU/LWS/반환/비영 정산 수용0다. 보존35DB/SQL001..067/lock/원본11/동결 자료를 보존했다.
+**다음:** 새 고정 commit에서35,035 전수를 모두 실행하고 **P1-O3/R2 원래 native/독립 제어·적격 운영 반환→현재 사용자 binding/정상 quota·예산의 GPU/LWS·관측/기존 중앙 비영 정산/다중노드→같은 설치 P2 API/CLI/worker→P3 복구/운영/RC**를 수용한다. 이미 끝난 공급/DB 이행 반복·Unknown 소급/SQL/timeout/별칭 우회·global backing 연구 필수화·routine 재승인·선택 확대0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 중앙946/schema067 실제 적용·다음은 원래 운영 반환
 
 [실제 배포·보존·실패/수용 구분](../../design/funded-start-deployment.md) · [검증](../../evidence/funded-start-deployment-2026-11-03.json).
 기동 창 보정의 중앙946/067 실제 offline/TLS 공급·원래 DB backup/새 `/tmp` 격리 복원/150기존객체/5역할/재시작·owner migrate→bootstrap 무변경 replay→check·원래5UID CAS·Ready3/사용자worker0·replay 추가replace0을 완료했다. 독립 실제 READ ONLY로 원장/Credit/Unknown/source를 재검증했다. 노드944/source8은 그대로이며 node 설치/FIRST/source 회전0·새 API `gpu-platform-api-67d6fbbb5c-72nlh`다.

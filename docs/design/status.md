@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — 중앙946/schema067 실제 배포·원래 DB 보존·426회귀 통과
+# v0.829 후속 현재 — 배치 기동 예산 회귀 보정·관련347통과·전수 재실행 필요
+
+[수정·실패 원인·잔여](batch-funded-start-regression.md) · [검증](../evidence/batch-funded-start-regression-2026-11-03.json).
+고정 전체35,029시도는547실행/546통과/1실패로 공유 fail-fast 종료했다. 나머지7묶음은 다음 setup에서 정상 종료·강제 signal/재전송/잔여PG0·전후4,872추적파일 동일이며 전체 수용이 아니다. 기존 배치 TEST의 시작 창 누락11사례를 재현해 제품 가격을 낮추지 않고 TEST7파일을 보정했다. 기본30초 두 GPU 예약240,000·명시300초780,000·재시작59초238,000과 원래 grant 기한을 확인하며 실제 사용 청구 DDP4,000/Volcano2,000은 불변이다. 성공/실패/취소 신규6·기존 ID/경쟁·재시작·격리/퇴역·중앙 회계 경계 유지다.
+최종 **14전체파일347수집/347실행/347통과**·별도collect/JUnit 동일·실패/오류/skip/중복/잔여PG0·Ruff/format7이다. 현재 전체 **35,035수집/전수실행0**(기존35,029전부+6)이며 실패한 전체의546·직전426/2,034를 더하지 않는다. 제품/공개script/API/SQL/이미지 변경0·재빌드/재공급0다. 실제 중앙946/schema067·노드944/source8은 GET-only 원래 환경 대조로 유지·새 실제 DB조회/쓰기·GPU/LWS/반환/비영 정산 수용0다. SQL001..067/lock/원본11/동결 자료/보존35DB 보존이다.
+다음 **새 고정 commit의35,035 전수 회귀→P1-O3/R2 원래 native/독립 제어·적격 운영 반환 실제 수용과 정상 quota·예산의 사용자 GPU/LWS/관측·기존 중앙 비영 정산/다중노드→동일P2/P3/RC**다. 완료 공급/DB 이행 반복 gate·Unknown SQL/timeout/별칭 우회·global backing 연구 필수화·routine 재승인·선택 확대0·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 중앙946/schema067 실제 배포·원래 DB 보존·426회귀 통과
 
 [실제 적용·실패 처리·잔여](funded-start-deployment.md) · [검증](../evidence/funded-start-deployment-2026-11-03.json).
 기동 창 보정946(`195ab52af379`)의7wheel/31의존을 network=none 빌드·TLS 반입/ref·content·CPU smoke로 실제 공급했다. 원래 DB READ ONLY backup1,429,063바이트→새 `/tmp` 격리 복원/067 이행·150기존객체/5역할·bootstrap/migration replay/재시작을 수용했다. 기존 세 프로세스 UID/RV CAS 일시 정지→원래 owner 공식 migrate→bootstrap 무변경 replay→check→원래 Secret1/Deployment4 CAS5·Ready3/사용자 worker0·replay 추가replace0을 완료했다. 독립 actual TLS READ ONLY 대조에서 원장/Credit/Unknown/source를 보존했다.

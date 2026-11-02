@@ -136,7 +136,7 @@ def test_profile_authorization_restart_failure_and_settlement(h, probe, submit, 
         assert view["outcome"] == "Failed" and view["release_state"] == "ReleaseVerified"
         assert len(posts(api, "/jobs")) == 2
         hold = query(h, "SELECT * FROM control.credit_holds")[0]
-        assert hold["state"] == "Released" and hold["initial_microcredits"] == 180000
+        assert hold["state"] == "Released" and hold["initial_microcredits"] == 240000
         ledger = query(h, "SELECT * FROM control.ledger ORDER BY id")
         journal.reconcile(str(view["attempt_id"]))
         from gpu_platform_agent.main import cycle

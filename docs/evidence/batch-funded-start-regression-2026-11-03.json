@@ -1,0 +1,80 @@
+{
+  "contract": "gpu-platform-development-increment-evidence/v1",
+  "base_commit": "d8fa20f28cf38b15bd849766c045e7232218ffb9",
+  "date": "2026-11-03",
+  "scope": "P1 batch funded startup contract regression; TEST-only alignment and longer startup lifecycle coverage",
+  "changed_test_files": 7,
+  "production_or_public_script_changes": 0,
+  "interrupted_full_attempt": {
+    "collected": 35029,
+    "executed": 547,
+    "passed": 546,
+    "failures": 1,
+    "errors": 0,
+    "skips": 0,
+    "remaining_fixture_PostgreSQL": 0,
+    "shared_failfast": true,
+    "other_group_failfast_exits": 7,
+    "source_files_unchanged": 4872,
+    "manual_signals_or_restarts": 0,
+    "full_acceptance": false
+  },
+  "original_contract_failures_reproduced": 11,
+  "related_tests": {
+    "whole_files": 14,
+    "collected": 347,
+    "executed": 347,
+    "passed": 347,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "duplicates": 0,
+    "remaining_fixture_PostgreSQL": 0,
+    "new_long_start_window_cases": 6,
+    "separate_collection_matches_JUnit_IDs": true,
+    "previous_source_passes_added": false,
+    "actual_GPU_or_cluster_tests": false
+  },
+  "full_current_collection": {
+    "collected": 35035,
+    "executed": 0,
+    "passed": 0,
+    "original35029_IDs_preserved": true
+  },
+  "funded_contract": {
+    "fixture_GPUs": 2,
+    "fixture_rate_microcredits_per_GPU_second": 1000,
+    "runtime_ms": 60000,
+    "cleanup_margin_ms": 30000,
+    "default_start_window_ms": 30000,
+    "default_hold_microcredits": 240000,
+    "long_start_window_ms": 300000,
+    "long_hold_microcredits": 780000,
+    "resume_runtime_ms": 59000,
+    "resume_hold_microcredits": 238000,
+    "DDP_actual_usage_charge_unchanged_microcredits": 4000,
+    "Volcano_actual_usage_charge_unchanged_microcredits": 2000
+  },
+  "static": {"ruff_and_format_files": 7, "git_diff_check": true, "mypy_not_repeated_for_TEST_only_change": true},
+  "actual_preservation": {
+    "central_payload_files": 946,
+    "central_payload_sha256": "195ab52af379d992456eb371f00a256dd8666bcc935b2751aaf53e1241f6838a",
+    "previously_accepted_schema": 67,
+    "node_payload_files": 944,
+    "original_source_revision": 8,
+    "current_GET_metadata_matches_previous": true,
+    "new_actual_DB_query_or_change": false,
+    "cluster_GPU_host_or_business_mutations": 0,
+    "new_GPU_LWS_or_nonzero_settlement_acceptance": false
+  },
+  "preservation": {
+    "SQL001_through_067_unchanged": true,
+    "uv_lock_unchanged": true,
+    "original11_and_frozen_materials_preserved": true,
+    "legacy35_database_not_started": true,
+    "secrets_committed_or_printed": false
+  },
+  "private_evidence_directories": [".local/regression-evidence/batch-funded-contract-20261103", ".local/regression-evidence/full-schema067-20261103"],
+  "next": "New fixed-commit full35035 regression; original P1 native/control and eligible operational return, current-user normal-budget GPU/LWS observations and nonzero central settlement/multinode; same-install P2/P3/RC",
+  "first_release_complete": false
+}

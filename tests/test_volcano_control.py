@@ -97,7 +97,7 @@ def test_atomic_admission_denial_no_hold_or_gpu_effects(h, volcano, submit, fail
 
 
 def test_concurrent_admission_and_duplicate_retries_share_physical_budget(h, volcano, submit):
-    credit(h, amount="180000")
+    credit(h, amount="240000")  # Exactly one startup + runtime + cleanup reservation.
     http = enroll(h, volcano)
     worker = Worker(h.db.uow, RoutedRuntime(h.db.uow, h.runtime))
     directory, _, _, now, api, backend = volcano

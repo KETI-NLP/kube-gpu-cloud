@@ -1,6 +1,7 @@
 """Volcano lifecycle fault fixtures; not a live cluster/gang acceptance claim."""
 
 import copy
+from datetime import timedelta
 from uuid import UUID, uuid4
 
 import pytest
@@ -151,6 +152,17 @@ def test_unexpected_or_missing_evidence_finalizer_still_rejected(volcano, bad):
 
 @pytest.mark.parametrize("outcome", ["Succeeded", "Failed", "Cancelled"])
 def test_api_worker_credit_all_rank_and_cleanup(h, volcano, submit, outcome):
+    _exercise_funded_volcano_lifecycle(h, volcano, submit, outcome, start_window_ms=30000)
+
+
+@pytest.mark.parametrize("outcome", ["Succeeded", "Failed", "Cancelled"])
+def test_cold_start_window_funds_all_ranks_without_charging_the_allowance(
+    h, volcano, submit, outcome
+):
+    _exercise_funded_volcano_lifecycle(h, volcano, submit, outcome, start_window_ms=300000)
+
+
+def _exercise_funded_volcano_lifecycle(h, volcano, submit, outcome, *, start_window_ms):
     from test_credit_execution import balance, hold, setup
     from test_credit_management import headers
 
@@ -163,11 +175,13 @@ def test_api_worker_credit_all_rank_and_cleanup(h, volcano, submit, outcome):
             "tier": "test",
             "classes": {"gpu": "gpu", "cpu": "cpu", "memory": "memory"},
             "cleanup_margin_ms": 30000,
+            **({"start_window_ms": start_window_ms} if start_window_ms != 30000 else {}),
             "reason": "Volcano fixture",
         },
         headers=headers(h, "volcano-rate"),
     )
     assert r.status_code == 200, r.text
+    assert r.json()["start_window_ms"] == start_window_ms
     http = enroll(h, volcano)
     response = submit(body=spec(h))
     assert response.status_code == 202, response.text
@@ -177,7 +191,12 @@ def test_api_worker_credit_all_rank_and_cleanup(h, volcano, submit, outcome):
     directory, _, _, now, api, backend = volcano
     with CpuJournal(directory, backend, clock=lambda: now[0]) as journal:
         view = drive(h, worker, journal, http, w, "Running")
-        assert hold(h)["initial_microcredits"] == 180000
+        assert hold(h)["initial_microcredits"] == {30000: 240000, 300000: 780000}[start_window_ms]
+        grant = query(h, "SELECT * FROM control.grants")[0]
+        assert grant["remaining_ms"] == 60000
+        assert hold(h)["valid_until"] == grant["start_before"] + timedelta(
+            milliseconds=grant["remaining_ms"] + 30000
+        )
         assert h.service.usage(h.token, UUID(h.project))["reserved_gpu_units"] == 2
         assert len(posts(api, "/podgroups")) == 1 and len(posts(api, "/jobs")) == 2
         assert all(

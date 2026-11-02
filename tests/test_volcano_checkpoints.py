@@ -167,7 +167,8 @@ def test_report_ack_restart_and_restore_new_grant(h, checkpoint_run):
         "SELECT attempt_id,state,initial_microcredits,finalized_microcredits FROM control.credit_holds ORDER BY initial_microcredits DESC",
     )
     assert len(holds) == 2 and all(row["state"] == "Released" for row in holds)
-    assert [row["initial_microcredits"] for row in holds] == [180000, 178000]
+    # Each new grant funds a fresh 30s start window; resume only reduces runtime.
+    assert [row["initial_microcredits"] for row in holds] == [240000, 238000]
     for row in holds:
         billed = query(
             h,

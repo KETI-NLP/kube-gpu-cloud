@@ -689,7 +689,7 @@ def test_managed_ddp_quarantine_and_review_preserve_live_credit(h, ddp, submit):
     extra = inventory_api(api)
     with CpuJournal(directory, backend, clock=lambda: now[0], inventory=True) as journal:
         drive(h, worker, journal, http, item["workload_id"], "Running")
-        assert hold(h)["initial_microcredits"] == 180000
+        assert hold(h)["initial_microcredits"] == 240000  # Two GPUs: startup + runtime + cleanup.
         before = unchanged(h)
         credit_before = balance(h)
         journal.inventory_control.enable()

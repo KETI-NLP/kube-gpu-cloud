@@ -1,6 +1,13 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 기동 창 중앙 실제 적용·066 업그레이드 누락 제거
+## v0.829 후속 현재 — 전수에서 드러난 옛 TEST 계약 보정·관련347통과
+
+[수정·실패/최종 구분·다음](batch-funded-start-regression.md) · [검증](../evidence/batch-funded-start-regression-2026-11-03.json).
+전체35,029수집/547실행/546통과/1실패로 실제 전수를 시작했고, 시작 창까지 예약하는 제품과 옛 배치 TEST의 불일치11사례를 재현했다. 제품 회계를 완화하지 않고 TEST7파일만 정렬·300초 시작 창의 성공/실패/취소6사례와 실제 사용 정산 불변을 검증했다. 14전체파일347수집/실행/통과·별도collect/JUnit 동일·실패/오류/skip/중복/잔여PG0·Ruff/format7이다. 현재 전체35,035수집/전수실행0·이전546/426/2,034 미가산이다. 원래 full8프로세스는 공유 fail-fast로 정상 종료/강제 signal·자동재시작0·전후4,872소스 동일이다.
+제품/공개script/SQL/설치물 변경0이므로 공급/DB 이행·노드 설치/source 회전을 반복하지 않았다. 실제 중앙946/schema067·노드944/source8과 원래 환경을 GET-only로 재확인·새 실제 DB조회/쓰기·GPU/LWS/반환/정산 수용0다. 기존 Unknown/보류180/GPU2와 보호 자료 유지·합성 수용을 실제 권위로 승격하지 않는다.
+다음 새 고정35,035 전수와 원래 P1 native/독립 제어·적격 운영 반환/사용자 GPU/LWS/기존 비영 정산·다중노드→동일P2/P3/RC다. 개발 전용 클러스터의 기존 승인 범위 재질문·선택 확대·Unknown/별칭 우회·global backing 연구 필수화0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 기동 창 중앙 실제 적용·066 업그레이드 누락 제거
 
 [실제 완료·다음](funded-start-deployment.md) · [검증](../evidence/funded-start-deployment-2026-11-03.json).
 검증된946을 기존 설치에 실제 적용했고 원래 DB backup→새 `/tmp` 격리 복원/5역할/재시작→owner migrate/bootstrap/check→원래5UID CAS/Ready3·사용자worker0·replay 추가교체0을 완료했다. 기존066을 허용하지 않던 배포 도구2조건만 보정·426관련 전체통과/전체35,029수집만이다. 원장/Credit/Unknown/source150객체를 독립 실제 READ ONLY로 대조했다. 중앙946/schema067·노드944/source8 구분·새 grant/GPU/비영 정산0·기존 예약/보호 자료 유지다.

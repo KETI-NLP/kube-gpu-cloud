@@ -720,7 +720,7 @@ def test_retirement_preserves_live_credit_hold_and_quota(h, funded_podrun, monke
 
     before = unchanged(h)
     credit_before = balance(h)
-    assert hold(h)["initial_microcredits"] == 180000 and hold(h)["state"] != "Released"
+    assert hold(h)["initial_microcredits"] == 240000 and hold(h)["state"] != "Released"
     assert sum(r["gpu"] for r in before["reservations"] if r["released_at"] is None) == 2
     collector, row, control = prepared(h, funded_podrun)
     with collector:

@@ -2,6 +2,7 @@
 
 import copy
 import json
+from datetime import timedelta
 from uuid import UUID, uuid4
 
 import pytest
@@ -130,6 +131,15 @@ def saved(journal):
 
 @pytest.mark.parametrize("outcome", ["Succeeded", "Failed", "Cancelled"])
 def test_all_rank_release_credit_and_gpu_time_sum(h, ddp, submit, outcome):
+    _exercise_funded_rank_lifecycle(h, ddp, submit, outcome, start_window_ms=30000)
+
+
+@pytest.mark.parametrize("outcome", ["Succeeded", "Failed", "Cancelled"])
+def test_cold_start_window_funds_all_ranks_without_charging_the_allowance(h, ddp, submit, outcome):
+    _exercise_funded_rank_lifecycle(h, ddp, submit, outcome, start_window_ms=300000)
+
+
+def _exercise_funded_rank_lifecycle(h, ddp, submit, outcome, *, start_window_ms):
     from test_credit_execution import balance, hold, setup
     from test_credit_management import headers
 
@@ -142,11 +152,13 @@ def test_all_rank_release_credit_and_gpu_time_sum(h, ddp, submit, outcome):
             "tier": "test",
             "classes": {"gpu": "gpu", "cpu": "cpu", "memory": "memory"},
             "cleanup_margin_ms": 30000,
+            **({"start_window_ms": start_window_ms} if start_window_ms != 30000 else {}),
             "reason": "DDP fixture",
         },
         headers=headers(h, "ddp-binding"),
     )
     assert response.status_code == 200, response.text
+    assert response.json()["start_window_ms"] == start_window_ms
     http = enroll(h, ddp)
     response = submit(body=ddp_spec(h))
     assert response.status_code == 202, response.text
@@ -156,7 +168,14 @@ def test_all_rank_release_credit_and_gpu_time_sum(h, ddp, submit, outcome):
     with CpuJournal(directory, backend, clock=lambda: now[0]) as journal:
         drive(h, worker, journal, http, w, "Running")
         assert h.service.usage(h.token, UUID(h.project))["reserved_gpu_units"] == 2
-        assert hold(h)["initial_microcredits"] == 180000
+        # Two GPUs at 1,000 microcredits/s: startup + 60s runtime + 30s cleanup.
+        reserved = hold(h)
+        assert reserved["initial_microcredits"] == {30000: 240000, 300000: 780000}[start_window_ms]
+        grant = query(h, "SELECT * FROM control.grants")[0]
+        assert grant["remaining_ms"] == 60000
+        assert reserved["valid_until"] == grant["start_before"] + timedelta(
+            milliseconds=grant["remaining_ms"] + 30000
+        )
         if outcome == "Cancelled":
             h.service.cancel(h.token, UUID(w), "stop both", 1, "cancel-ddp")
             drive(h, worker, journal, http, w, "Stopping")
