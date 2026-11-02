@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 새45e866c0 두 노드 비활성 설치·원래 이력 보존
+## v0.829 후속 현재 — 새45e866c0 FIRST 준비·원래 source4 revision2 유지
+
+[환경·실제 영향·복구·다음](../../design/operating-native-first-source-cas.md) · [검증](../../evidence/operating-native-first-source-cas-2026-11-02.json).
+같은 node/helper UID·boot의 W1/Spark 새45e866c0 prefix에 layout29/빈state/native-runc·keys의 native journal seed2/CNI6/tools8씩을 배타 준비했다. 새 source parent는 각 prefix의 `prospective-sources`다. 같은 원래 ID4를 material v2 CAS1→2로 새 build에 연결·replay/FIRST16CLI/정리 뒤 독립 현재등록4/옛 자격401×4/새82파일·중앙 TLS READ ONLY 본문/revision2/명령0을 확인했다. 이전 source 키/epoch/Gap·247파일/옛 설치와 중앙933/3ab·92파일은 보존한다. 옛 토큰은 더 이상 현재 자격이 아니며 옛 파일을 새 권위로 채택하거나 회전을 재발행하지 않는다.
+임시8객체는 hostPIDfalse/SYS_CHROOT만/ROhostroot·정확 새prefixRW·GPU/SAToken0 범위다. FIRST는 egress0/source CAS는 같은 API8443만·원래8UID/RV 정리/system quota0다. operator600초 자격은 자기 job 메모리/emptyDir 후 제거·source rawkey/token/native seed와 CNI credential 반출0이다. 정상 source 등록/감사 DB쓰기 외 회계/Unknown·GPU/BPF/CNI/driver/reset/서비스 변경0·공식GET4/4/제품 API/DB/PVC/gateway0/가드2/Unknown180/GPU2 유지다. 관련455통과/새0·audit157·SQL66/lock/원본11/동결45/보존35DB 유지·현재 전수0다. 다음은 완료 준비/CAS 반복 없이 원래 live FD/bootstrap·prospective native 인계→실제P1/중앙 image 일치→동일P2/P3/RC·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 새45e866c0 두 노드 비활성 설치·원래 이력 보존
 
 [실제 환경·정리·복구·다음](../../design/operating-native-capsule-install.md) · [검증](../../evidence/operating-native-capsule-install-2026-11-02.json).
 현재 같은 node/helper UID·boot의 W1/Spark 양 host에 `/var/lib/gpu-platform/runtime-pilot-45e866c02fae97e62b37179c5f3256af`를 각1회 배타 설치했다. 정식 CLI27/제품933파일씩·정리 뒤 별도 기존 RO helper45artifact/933bytes/원래 pin·manifest SHA를 대조했다. 옛 manifest35/50·node933/ceaac·원래 source123/124파일/키/epoch·중앙933/3ab·92파일 보존이다. 새 prefix는 비활성이며 실행 설정/source build binding·중앙 image를 전환하지 않았다. 원래 prefix·설치물을 자동 삭제/재설치하거나 보존 영수증으로 native custody를 재구성하지 않는다.

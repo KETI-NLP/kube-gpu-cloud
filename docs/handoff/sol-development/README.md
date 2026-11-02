@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 보정본 두 노드 실제 설치·별도 helper 검증 완료
+## v0.829 후속 현재 — 같은 설치 FIRST 입력·source4 CAS 실제 연결 완료
+
+[실제 수용·경계·다음](../../design/operating-native-first-source-cas.md) · [검증](../../evidence/operating-native-first-source-cas-2026-11-02.json).
+같은 W1/Spark933/45e866c0에 각 layout29/빈 native root·seed2/CNI6/공개도구8 정식 준비와 독립 검증을 완료했다. 원래 source ID4를 유지해 새 build용 v2 CAS1→2·replay/FIRST16CLI·독립 현재 등록4/옛 자격401×4/새82파일·중앙 TLS READ ONLY 본문/revision2/명령0을 수용했다. 옛 source247파일/키/epoch/Gap·92파일/제품 API/DB/PVC/gateway0/가드2·Unknown180/GPU2 유지다. 임시8UID/RV 정리/system quota0·source 등록/감사 DB쓰기 외 회계/GPU/BPF/CNI/daemon0이다.
+고정4760SHA·관련10전체파일455수집/실행/통과·새0·Ruff12/mypy2·audit157/직전86참조·제품/script/TEST 변경0·SQL66/lock/원본11/동결45/보존35DB 유지·현재 전수0다. source session/retained/ACK0은 양성 head가 아니다. 다음 P1-O3/R2는 완료 준비/CAS 반복 없이 같은 prefix/revision2의 원래 bootstrap/Go child/live FD·native prospective 인계→실제P1→동일P2/P3/RC·중앙 image 일치다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 보정본 두 노드 실제 설치·별도 helper 검증 완료
 
 [실제 결과·영향·다음](../../design/operating-native-capsule-install.md) · [검증](../../evidence/operating-native-capsule-install-2026-11-02.json).
 같은 W1/Spark에 준비된 V6 capsule을 새45e866c0 prefix로 각1회 배타 설치했다. 정식 CLI27/933파일씩·별도 기존 RO helper의 원래 pin/manifest/45artifact/933bytes를 대조했다. 옛 manifest35/50·옛 node933/ceaac·source123/124파일·중앙933/3ab·92파일 유지·임시4UID/RV 정리/system quota0·공식GET4/4·Unknown180/GPU2/gateway0/가드2 보존이다. 비활성 설치이며 새 중앙 image/실행 설정/source binding·BPF/GPU/daemon/정산0이다.

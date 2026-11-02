@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 같은 두 노드 보정본 정식 설치·기존 이력 보존
+## v0.829 후속 현재 — 정식 FIRST 준비와 같은 source ID의 build CAS 완료
+
+[실제 수용·경계·다음](operating-native-first-source-cas.md) · [검증](../evidence/operating-native-first-source-cas-2026-11-02.json).
+완료 설치를 반복하지 않고 같은 두 노드45e866c0의 FIRST layout/root/seed/CNI/도구를 정식 준비했다. source ID4를 유지한 v2 CAS1→2/정확 replay/FIRST16CLI·독립 현재4/옛 자격401×4·중앙 RO 본문 검증까지 이어갔다. 옛 키/epoch/Gap/source247파일·Unknown180/GPU2/원래92파일·제품 API/DB/PVC/gateway0/가드2 유지다. 정상 source 등록/감사쓰기 외 회계·GPU/BPF/CNI/daemon0·임시8UID/RV 정리·관련455수집/실행/통과·새0·audit157·제품/script/TEST 변경0다.
+새 등록/빈 ACK·키를 live custody/물리 반환으로 승격하지 않는다. 다음은 같은 준비본/revision2의 원래 bootstrap/live FD와 prospective native 인계→실제P1→동일P2/P3/RC다. 중앙 image 일치도 잔여·추가 GPU/새 회계/강제 환불/선택 기능 확대0·현재 전수0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 같은 두 노드 보정본 정식 설치·기존 이력 보존
 
 [실제 수용·다음](operating-native-capsule-install.md) · [검증](../evidence/operating-native-capsule-install-2026-11-02.json).
 추가 승인/다른 GPU를 요구하지 않고 준비된 capsule을 같은 W1/Spark 새45e866c0 prefix에 각1회 배타 설치했다. 정식 CLI27/933파일씩·별도 RO helper의45artifact/933bytes·옛 설치와 source247파일 보존·임시4UID/RV 정리/system quota0을 수용했다. 제품/공개 script/TEST 변경0·관련84수집/실행/통과·audit86다. 이는 비활성 설치이며 중앙 image·실행 설정/source binding·BPF/GPU·회계 전환은 하지 않았다. Unknown180/GPU2·제품 API/DB/PVC·gateway0/가드2 유지다.

@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-02 현재 — 정식 설치 관련3파일84·별도 실제 두 노드 설치
+## 2026-11-02 현재 — FIRST/CAS 관련10파일455·별도 실제 두 노드 입력/source 수용
+
+[시험·실제 결과·다음](../../design/operating-native-first-source-cas.md) · [검증](../../evidence/operating-native-first-source-cas-2026-11-02.json).
+고정4760SHA의 겹치지 않는5파일122 +5파일333 합집합 **455수집/455실행/455통과·신규0**·실패/오류/skip/중복/임시PG0다. layout/root/seed/CNI의 변조·경쟁·partial·유실/재시작 거절·material v2/CAS·원래 source binding/FIRST/인증을 검증했다. 별도 collect-only455/실행0·Ruff check/format12/mypy2(import 추적 제외)·audit157/직전86참조·새/tmp만/보존35DB 미기동·현재 전체 수집/전수0·직전84/516 합산0다.
+별도 실제 증거는 두 노드 각29디렉터리/빈root/seed2/CNI6/tools8·같은 source ID4의 CAS1→2/replay/FIRST16CLI·독립 현재4/옛 자격401×4/새82파일·중앙 TLS READ ONLY 대조·옛247파일/92파일/Unknown180/GPU2 유지·임시8UID/RV 정리다. 첫 wrapper 인자 누락은 RO 읽기 단계/효과0·보정 qualified 조회 수용·제품 guard 변경0이다. session/retained/ACK0·GPU/BPF/CNI/daemon/실제 정산0이다. 다음은 같은 준비본/revision2의 원래 live FD/native prospective 인계·실패/경쟁/재시작→실제P1→동일P2/P3/RC다.
+
+## 2026-11-02 이력 — 정식 설치 관련3파일84·별도 실제 두 노드 설치
 
 [시험·실제 결과·다음](../../design/operating-native-capsule-install.md) · [검증](../../evidence/operating-native-capsule-install-2026-11-02.json).
 고정4758SHA·관련3전체파일 **84수집/84실행/84통과·신규0**·실패/오류/skip/중복/잔여 임시PG0다. V6 정식 capsule·배타/부분 설치·content prefix·닫힌 tag 검사를 포함한다. 별도 collect-only84/실행0·Ruff check/format4·mypy1(import 추적 제외)·audit86/직전93참조다. 새/tmp fixture만/보존35DB 미기동·현재 프로젝트 전체 수집/전수0·직전516 합산0이다.

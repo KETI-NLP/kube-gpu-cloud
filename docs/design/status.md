@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — 보정933 두 노드 실제 설치·독립 전체 readback 완료
+# v0.829 후속 현재 — FIRST 실제 준비·원래 source4 새 build CAS 수용
+
+[실제 준비·CAS·남은 조건](operating-native-first-source-cas.md) · [검증](../evidence/operating-native-first-source-cas-2026-11-02.json).
+설치를 반복하지 않고 같은 W1/Spark933/45e866c0 prefix에 각 layout29/빈 native root·journal seed2/CNI6/공개도구8을 정식 준비·별도 RO helper로 검증했다. 원래 source4 ID를 유지해 같은 새 build의 epoch/key/binding을 기존 v2 CAS1→2·정확 replay/FIRST16CLI로 연결했다. 정리 뒤 독립 현재 등록4/옛 자격401×4·새82파일·중앙 verify-full READ ONLY 본문/revision2/명령0을 대조했다. 옛 source247파일/키/epoch/Gap·원래92파일/제품 API/DB/PVC·gateway0/가드2·Unknown6/보류180/청구0/GPU예약2 유지다.
+관련10전체파일 **455수집/455실행/455통과·신규0**·고정4760SHA·별도 수집455/실행0·실패/오류/skip/중복/임시PG0·Ruff12/mypy2·audit157/직전86참조다. 제품/공개 script/TEST 변경0·임시8UID/RV 정리/system quota0·SQL66/lock/원본11/동결45/보존35DB 유지·현재 전수0다. 정상 source 등록/감사 DB쓰기는 발생했으나 회계/Unknown 변경·GPU/BPF/CNI/daemon0이다. 새 source session/retained/ACK0은 양성 head·반환 권위가 아니다.
+다음 **P1-O3/R2**는 완료 설치/FIRST/source CAS 반복 없이 같은 새 prefix/revision2를 원래 bootstrap/Go child/live FD 수명과 native/인프라 prospective 제어 인계·실패/경쟁/재시작에 연결→실제 GPU/LWS/NRI/raw/headACK/독립 심사·기존 비영 정산/다중노드→동일P2/P3/RC다. 중앙 image933/3ab는 아직 미전환·새 payload 일치 필요·옛 Unknown 임의 해제/별칭 우회0·추가 GPU 필수 아님·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 보정933 두 노드 실제 설치·독립 전체 readback 완료
 
 [실제 설치·영향·다음](operating-native-capsule-install.md) · [검증](../evidence/operating-native-capsule-install-2026-11-02.json).
 같은 개발 전용 W1/Spark의 새45e866c0 prefix에 정식 V6 capsule을 각1회 배타 설치·각 CLI27/제품933파일을 검증했다. 임시 installer 정리 뒤 별도 기존 RO helper가 각45artifact·933파일/원래 pin/manifest를 독립 대조했다. 옛 manifest35/50·옛 node933/ceaac·원래 source123/124파일·중앙933/3ab와 원래92파일 보존이다. 임시4객체 원래 UID/RV 정리·system quota 사용0·공식GET4/4·gateway0/가드2·Unknown6/보류180/청구0/GPU예약2 유지다. **비활성 설치 수용**이며 실행 설정/source build binding 전환·BPF/GPU/daemon/정산0이다.
