@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-02 현재 — bootstrap/close 관련8파일370·실제 두 노드 준비/종료
+## 2026-11-02 현재 — 관리 수명 관련7파일500·실제 두 노드 시작/종료/정리
+
+[시험·실제 결과·다음](../../design/operating-native-control-acceptance.md) · [검증](../../evidence/operating-native-control-acceptance-2026-11-02.json).
+고정4764SHA·기존 관련7전체파일 **500수집/500실행/500통과·신규0**·실패/오류/skip/중복/잔여 임시PG0·경고2다. 별도 collect-only500/실행0·제품/script/TEST 변경0·이번 Ruff/mypy 미실행·audit108/직전174·현재 전체 수집/전수0다. 기존 로그 충돌/no retry·권한/원래 pidfd·정리 자격 분리·유실/경쟁/재시작·불변 S1 계약의 로컬/mock 양성을 실제 GPU 검증으로 집계하지 않는다.
+별도 실제는 공식 daemon Ready/current/exit0·자격 제거 후 parent StopUnit/JobRemoved(done)·독립 S1/종료/Memory/route 각2와 총6UID 정리다. 실제 유실/재시작 주입·GPU/관측/정산0이다. 초기 wrapper/S1 준비 누락·효과 전 연결 유실·보존 로컬 경로 오류는 별도 실패로 보존·최종 통과 가산0이다. 다음 시험은 정상 종료 이력과 다음 daemon 진단 경로·원래 prospective 인계/실패·경쟁·재시작→실제P1→동일P2/P3/RC다.
+
+## 2026-11-02 이력 — bootstrap/close 관련8파일370·실제 두 노드 준비/종료
 
 [계약·시험·실제 결과](../../design/operating-native-bootstrap-acceptance.md) · [검증](../../evidence/operating-native-bootstrap-acceptance-2026-11-02.json).
 고정4762SHA의 관련8전체파일 **370수집/370실행/370통과·신규9**·실패/오류/skip/중복/잔여 임시PG0다. 원래 CPU pipe의 양 노드 위치별 close 지연/부분 응답·EOF/재전송 금지·PID/thread/port 변경 거절과 기존 bootstrap/source/권한/실제 Go·Unix RPC·SCM/이미지 child 수명을 포함한다. 별도 collect-only370/실행0·Ruff check/format3/mypy1(import 추적 제외)·audit174/직전157참조다. 옛 구현 메모리 재현4실패와 초기369통과/Go fixture 오류1은 최종 미가산이다. 사라진/tmp module 기본 경로 대신 기존 backup offline Go cache를 명시했으며 fixture skip/다운로드/guard 완화0다. 현재 프로젝트 전체 수집/전수0·이전455 가산0이다.

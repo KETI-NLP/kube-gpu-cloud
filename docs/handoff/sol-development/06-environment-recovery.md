@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 원래 bootstrap/이미지 child 종료·자격 제거·준비 이력 보존
+## v0.829 후속 현재 — 원래 관리 daemon 종료·parent 정리·진단 이력 보존
+
+[환경·실제 영향·다음](../../design/operating-native-control-acceptance.md) · [검증](../../evidence/operating-native-control-acceptance-2026-11-02.json).
+같은 W1/Spark/UID/boot·설치933/45e866c0에서 공식 CLI의 실제 자기 containerd·parent/creator를 정상 종료·원래 S1/InvocationID·빈 cgroup의 StopUnit/JobRemoved(done)2로 정리했다. 현재 원래 프로세스/cgroup 부재·Memory mount/자격0·기존 kubelet route·빈 native root·system quota0이다. 성공4객체와 초기 실패2객체를 원래 UID/RV로 정리했다. 기존 native14/Memory256Mi 범위·한정 API egress만 사용·새 RBAC/기존 서비스/driver/reset/재부팅/GPU/회계 변경0이다.
+각 `state/journal/host/<attempt>` 최종4종 응답·원래 daemon log/containerd 자체 metadata·빈0755 stage mountpoint를 보존한다. 고정 `original-daemon.private.log`의 O_EXCL 때문에 같은 prefix의 다음 시작은 현재 거절된다. 로그를 삭제/덮어쓰거나 종료 영수증으로 새 owner를 구성하지 말고, 다음 P1 구현에서 원래 정상 종료/S1과 다음 진단 경로를 연결한다. 이 제약은 GPU 반환/옛 Unknown 해제 권위가 아니다. source4/옛401×4/247·82·92파일·Unknown180/GPU2·제품 API/DB/PVC/gateway0/가드2·SQL66/lock/원본11/동결45/보존35DB 유지다. 관련500통과/새0·audit108·현재 전수0·다음 prospective 인계/실제P1/중앙 image 일치→동일P2/P3/RC·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 원래 bootstrap/이미지 child 종료·자격 제거·준비 이력 보존
 
 [환경·영향·복구·다음](../../design/operating-native-bootstrap-acceptance.md) · [검증](../../evidence/operating-native-bootstrap-acceptance-2026-11-02.json).
 같은 W1/Spark/UID/boot·설치933/45e866c0·source revision2로 실제 startup2/이미지 준비 child/원래 FD를 검증하고 같은 caller에서 current/close/exit0·자격 제거를 완료했다. 승인된 native14·hostPID/Unconfined·ROhostroot/RWplatform-parent·고정 kubelet drop-in/Memory256Mi·한정 API egress만 사용·새 RBAC/driver/reset/서비스 변경0이다. 임시4UID/RV 정리/system quota0·Memory mount/자격0·원래 actor 종료·빈 native root·기존 kubelet route를 별도 RO helper로 확인했다. 빈0755 host mountpoint는 잔류 디렉터리이지 활성 stage나 자격이 아니다. live Memory stage0700 계약은 그대로다.

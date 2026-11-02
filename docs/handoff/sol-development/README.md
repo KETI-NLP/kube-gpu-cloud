@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 같은 두 노드 실제 bootstrap/child·정상 종료 완료
+## v0.829 후속 현재 — 같은 두 노드 실제 관리 daemon·Owned parent 정리 완료
+
+[실제 수용·남은 조건](../../design/operating-native-control-acceptance.md) · [검증](../../evidence/operating-native-control-acceptance-2026-11-02.json).
+공식 CLI로 parent/creator·자기 containerd Ready2/current/정상 exit0·CA/token 제거 후 원래 S1/InvocationID의 StopUnit/JobRemoved(done)2를 실제 수용했다. 독립 RO readback·Memory0/기존 route·빈 native root·성공4+실패2UID/RV 정리/system quota0이다. 관련7전체파일500수집/실행/통과·새0·audit108/직전174·제품/script/TEST 변경0·현재 전수0·GPU/물리 반환/회계0·Unknown180/GPU2/원문 유지다.
+다음 P1-O3/R2는 원래 정상 종료 이력과 연결된 다음 daemon 진단 경로·native/인프라 prospective 인계→실제 GPU/관측/기존 비영 정산·중앙 image 일치→동일P2/P3/RC다. 고정 O_EXCL 로그 삭제/과거 owner 채택·새 설치 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 같은 두 노드 실제 bootstrap/child·정상 종료 완료
 
 [구현·실제 수용·다음](../../design/operating-native-bootstrap-acceptance.md) · [검증](../../evidence/operating-native-bootstrap-acceptance-2026-11-02.json).
 새 설치/source revision2의 원래 startup2·각 SSAR22/GET5·실제 이미지 준비 child/FD 유지·Ready/current/close/exit0·자격 제거와 임시4UID/RV 정리/system quota0을 수용했다. 별도 RO helper에서 S1 operations0·기존 route/빈 native root·현재 source4/옛401×4·247/82파일 보존을 대조했다. S1 header2/route plan2와 빈0755 host mountpoint는 보존·Memory mount/자격0·GPU 실행/반환/정산0이다.

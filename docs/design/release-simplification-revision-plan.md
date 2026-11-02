@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 실제 준비와 admission 분리·중복 검사 제거·종료 지연 보정
+## v0.829 후속 현재 — 기존 공식 관리 수명 수용·다음 실행 제약 명시
+
+[실제 수용·실패·다음](operating-native-control-acceptance.md) · [검증](../evidence/operating-native-control-acceptance-2026-11-02.json).
+개발 전용 같은 두 노드·이미 승인된 native14 범위에서 기존 공식 CLI를 실제 실행했다. parent/creator·자기 containerd Ready/current/정상 종료와 자격 제거 후 원래 S1/InvocationID의 StopUnit/JobRemoved(done)2·독립 readback·임시 성공4/실패2UID 정리를 수용했다. 새 제품 기능/권한/회계0·관련7전체파일500수집/실행/통과·새0·audit108·현재 전수0다. 초기 wrapper 실패는 별도 기록·기존 Unknown180/GPU2와 원문/설치 이력을 보존한다.
+다음은 완료 bootstrap 시험을 반복하지 않고 정상 종료 이력에 연결된 다음 daemon 진단 경로와 native/인프라 prospective 인계→실제P1/중앙 image 일치→동일P2/P3/RC다. 고정 O_EXCL 로그가 다음 실행을 막는 제약을 숨기거나 로그 삭제/새 prefix·회계 우회로 해결하지 않는다. 추가 클러스터·반복 승인·선택 기능을 종료 조건에 추가하지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 준비와 admission 분리·중복 검사 제거·종료 지연 보정
 
 [구현·실제 수용·다음](operating-native-bootstrap-acceptance.md) · [검증](../evidence/operating-native-bootstrap-acceptance-2026-11-02.json).
 개발 전용 동일 두 노드의 이미 승인된 native14 범위로 원래 bootstrap/이미지 child/FD Ready2→current/close/exit0/자격 제거·4UID 정리를 수용했다. 중지 gateway에 의존하는 과거 Draft 시험 조합을 재사용하지 않고 원래 불변 사용자 명세를 준비 선언으로만 사용했다. Unknown/admission/현재 권한 검사를 우회하지 않았다. 실제 child가 수행하는 전체 이미지 검증은 유지하고 앞단의 중복 전체 캐시 스캔만 제거했다.

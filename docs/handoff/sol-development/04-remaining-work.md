@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 실제 bootstrap/이미지 child 완료·native 제어 인계 잔여
+## v0.829 후속 현재 — 실제 관리 daemon 정상 수명 완료·다음 실행/인계 잔여
+
+[실제 수용·남은 조건](../../design/operating-native-control-acceptance.md) · [검증](../../evidence/operating-native-control-acceptance-2026-11-02.json).
+같은 W1/Spark의 공식 CLI·S1로 실제 parent/creator·자기 containerd Ready2/current/daemon·CLI exit0을 수용했다. bootstrap 자격 제거 후 원래 parent StopUnit/JobRemoved(done)2·독립 최종 S1/프로세스/cgroup/Memory/route 대조·성공4/초기 실패2UID 정리다. 관련7전체파일500수집/실행/통과·새0·audit108·제품/script/TEST 변경0·현재 전수0·GPU/관측/물리 권위/정산0·Unknown180/GPU2/원문 유지다.
+**다음 필수 P1-O3/R2:** 이번 정상 종료 이력·S1/로그를 보존하는 다음 daemon 진단 경로를 계약·구현·실패/경쟁/재시작 시험으로 연결한다. 현재 고정 O_EXCL 로그 때문에 같은 prefix 단순 재실행은 거절되며 로그 삭제/새 prefix 설치로 우회하지 않는다. 이어 원래 native/인프라 prospective 인계·실제 activation/Go frontend/GPU/LWS/NRI/raw/archive/headACK/current/재전송·독립 allocation/반환 심사·기존 비영 원자 usage/release/원장/Credit/claim·다중노드와 같은 payload 중앙 image 일치→동일P2 공식 API/CLI/worker 여정→P3 배포/복구/고정RC 전수다. 완료 입력/CAS/준비 시험 반복·새 회계/Unknown 임의 해제·추가 GPU 필수 요구0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 bootstrap/이미지 child 완료·native 제어 인계 잔여
 
 [구현·실제 결과·남은 조건](../../design/operating-native-bootstrap-acceptance.md) · [검증](../../evidence/operating-native-bootstrap-acceptance-2026-11-02.json).
 같은 W1/Spark933/45e866c0·source revision2에서 실제 원래 startup/이미지 child/FD Ready2·각 계정 SSAR22/GET5·현재 재검사/close/exit0/자격 제거2·4UID/RV 정리를 수용했다. 종료 지연 시 같은 port/버퍼를 관찰해 후속 노드를 닫는 보정과 관련8파일370수집/실행/통과·신규9·audit174다. S1/route 준비 이력·247/82/92파일·Unknown180/GPU2·gateway0/가드2 보존·실제 GPU/반환/정산 및 현재 전수0이다.
