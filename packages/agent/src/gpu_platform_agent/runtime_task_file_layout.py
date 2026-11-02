@@ -36,11 +36,35 @@ class TaskLayout:
     task_birth: int
 
 
+@dataclass(frozen=True)
+class TaskCoverageLayout(TaskLayout):
+    task_files: int
+    task_mm: int
+    task_leader: int
+
+
+@dataclass(frozen=True)
+class TaskVMALayout(TaskFileLayout):
+    vma_file: int
+    vma_start: int
+    vma_end: int
+    vma_mm: int
+    mm_count: int
+
+
 def task_layout(raw):
     return task_file_layout(raw, _task=True)
 
 
-def task_file_layout(raw, *, _task=False):
+def task_coverage_layout(raw):
+    return task_file_layout(raw, _task=True, _coverage=True)
+
+
+def task_vma_layout(raw):
+    return task_file_layout(raw, _vma=True)
+
+
+def task_file_layout(raw, *, _task=False, _coverage=False, _vma=False):
     """Resolve typed public fields, never version/architecture offset guesses.
 
     Both supported ABIs are little-endian with eight-byte pointers. Parse all
@@ -49,7 +73,8 @@ def task_file_layout(raw, *, _task=False):
     Anonymous context unions are resolved explicitly, not flattened by offset.
     """
     try:
-        check(type(_task) is bool)
+        check(all(type(v) is bool for v in (_task, _coverage, _vma)))
+        check(not (_task and _vma) and (not _coverage or _task))
         check(type(raw) is bytes and 24 <= len(raw) <= 64 * 1024**2)
         magic, version, flags, header, offset, size, strings, string_size = struct.unpack_from(
             "<HBBIIIII", raw
@@ -155,7 +180,11 @@ def task_file_layout(raw, *, _task=False):
         ctx, meta, task, file, inode, sb = (
             named(n, 4)
             for n in (
-                b"bpf_iter__task" if _task else b"bpf_iter__task_file",
+                b"bpf_iter__task_vma"
+                if _vma
+                else b"bpf_iter__task"
+                if _task
+                else b"bpf_iter__task_file",
                 b"bpf_iter_meta",
                 b"task_struct",
                 b"file",
@@ -169,17 +198,20 @@ def task_file_layout(raw, *, _task=False):
             (ctx, b"task", task, 8),
             (meta, b"seq", seq, 0),
         ]
-        if not _task:
+        vma = named(b"vm_area_struct", 4) if _vma else None
+        if _vma:
+            context_fields.append((ctx, b"vma", vma, 16))
+        elif not _task:
             context_fields.append((ctx, b"file", file, 24))
         for owner, label, target, expected in context_fields:
             typ, byte = field(owner, label, 8)
             pointer(typ, target)
             check(byte == expected)
-        if not _task:
+        if not _task and not _vma:
             typ, byte = field(ctx, b"fd", 4)
             scalar(typ, 4)
             check(byte == 16)
-        check(types[ctx][1] == (16 if _task else 32))
+        check(types[ctx][1] == (24 if _vma else 16 if _task else 32))
         for label, expected in ((b"session_id", 8), (b"seq_num", 16)):
             typ, byte = field(meta, label, 8)
             scalar(typ, 8)
@@ -202,20 +234,75 @@ def task_file_layout(raw, *, _task=False):
             typ, byte = field(owner, label, 8)
             pointer(typ, target)
             pointers.append(byte)
-        function = named(b"bpf_iter_task" if _task else b"bpf_iter_task_file", 12)
+        function = named(
+            b"bpf_iter_task_vma" if _vma else b"bpf_iter_task" if _task else b"bpf_iter_task_file",
+            12,
+        )
         prototype = types[types[function][1]]
-        arity = 2 if _task else 4
+        arity = 3 if _vma else 2 if _task else 4
         check(prototype[0] == 13 and prototype[3] == arity)
         scalar(prototype[1], 4, signed=True)
         args = [struct.unpack_from("<II", prototype[5], i * 8)[1] for i in range(arity)]
         for typ, target in zip(args[:2], (meta, task), strict=True):
             pointer(typ, target)
-        if not _task:
+        if _vma:
+            pointer(args[2], vma)
+        elif not _task:
             pointer(args[3], file)
             scalar(args[2], 4)
         pid, tgid, birth, number, mode, rdev, device = offsets
         if _task:
+            if _coverage:
+                coverage_offsets = []
+                for label, target in (
+                    (b"files", named(b"files_struct", 4)),
+                    (b"mm", named(b"mm_struct", 4)),
+                    (b"group_leader", task),
+                ):
+                    typ, byte = field(task, label, 8)
+                    pointer(typ, target)
+                    coverage_offsets.append(byte)
+                return TaskCoverageLayout(
+                    function,
+                    pid,
+                    tgid,
+                    birth,
+                    coverage_offsets[0],
+                    coverage_offsets[1],
+                    coverage_offsets[2],
+                )
             return TaskLayout(function, pid, tgid, birth)
+        if _vma:
+            mm = named(b"mm_struct", 4)
+            vma_pointers = []
+            for label, target in ((b"vm_file", file), (b"vm_mm", mm)):
+                typ, byte = field(vma, label, 8)
+                pointer(typ, target)
+                vma_pointers.append(byte)
+            ranges = []
+            for label in (b"vm_start", b"vm_end"):
+                typ, byte = field(vma, label, 8)
+                scalar(typ, 8)
+                ranges.append(byte)
+            typ, count = field(mm, b"map_count", 4)
+            scalar(typ, 4, signed=True)
+            return TaskVMALayout(
+                function,
+                pid,
+                tgid,
+                birth,
+                pointers[0],
+                number,
+                mode,
+                rdev,
+                pointers[1],
+                device,
+                vma_pointers[0],
+                ranges[0],
+                ranges[1],
+                vma_pointers[1],
+                count,
+            )
         return TaskFileLayout(
             function, pid, tgid, birth, pointers[0], number, mode, rdev, pointers[1], device
         )

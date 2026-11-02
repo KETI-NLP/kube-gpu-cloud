@@ -157,6 +157,7 @@ class VM:
     """The emitted instruction subset; helper calls clobber R1..R5."""
 
     def __init__(self, *, terminal=False, fault=None):
+        self.output_size = 96
         self.layout = declarations()[1]
         self.memory, self.writes, self.reads, self.calls = {}, [], [], []
         self.fault = fault
@@ -218,6 +219,9 @@ class VM:
             elif op in {0x15, 0x55, 0x05}:
                 if op == 0x05 or (reg[dst] == imm) == (op == 0x15):
                     pc += off
+            elif op == 0x5D:
+                if reg[dst] != reg[src]:
+                    pc += off
             elif op == 0x85:
                 self.calls.append(imm)
                 if imm == 113:
@@ -230,7 +234,7 @@ class VM:
                             self.memory[reg[1] + i] = b
                         reg[0] = 0
                 else:
-                    assert imm == 127 and reg[1] == 0x7000 and reg[3] == 96
+                    assert imm == 127 and reg[1] == 0x7000 and reg[3] == self.output_size
                     self.writes.append(self.raw(reg[2], reg[3]))
                     reg[0] = 0
                 reg[1:6] = [0] * 5

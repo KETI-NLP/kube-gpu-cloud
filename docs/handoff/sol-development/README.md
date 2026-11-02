@@ -1,6 +1,11 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 일반 host metadata 연결·Spark 전체 관측 수용
+## v0.829 후속 현재 — 전역 host 관측 연결·관련1,327통과·원래 owner 인계 잔여
+
+[현재 계약·실제 수준·다음](../../design/global-host-census.md) · [검증](../../evidence/global-host-census-2026-11-03.json).
+PID별 재개방 없이 전역 task/file/VMA·완전 coverage를 admission에 연결·관련25파일1,327수집/실행/통과·새68/38 SHA/Ruff14/mypy6·별도collect 동일·현재 전수0다. 실제 W1/Spark 전체 metadata2,958/2,871 task·각 FD 복구 수용이다. 실제 W1 원래 owner1회는90,922ms 뒤 거절·진단 closure 누락으로 정확 분기 미수집·slot/claim0·원래 종료/parent done/2UID 정리·독립 readback이다. 실제 GPU/반환/정산·새 전체 배포0·933/2611/source6·Unknown180/GPU2/원문92 보존이다. 다음 완전940/add2 의존·진단 closure/필요한 공급·적용을 같은 원래 owner/current/native 실패 분리·비용·경쟁/재시작 인계에 묶는다. 기본 CPU/관측 반복 없이 독립 반환/실제P1/비영 정산/다중노드→동일P2/P3/RC·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 일반 host metadata 연결·Spark 전체 관측 수용
 
 [구현·실제 수준·다음](../../design/host-task-census.md) · [검증](../../evidence/host-task-census-2026-11-03.json).
 metadata-only 원래 pidfd/일반 host 커널 FD reader와 PID별 cut 재사용·권한/zombie 관측 분리를 구현했다. 기존 GPU 허용·strict 반환/중앙 회계 유지·관련24파일1,259수집/실행/통과·신규32/기존 추가68·Ruff11/mypy5/audit51·현재 전수0다. 실제 두 CPU zombie/양성 빈 table/exit0·Spark554 process/2,873 task 전체 metadata 수용·W1은516 process/2,893 task 뒤 pidfd_open 거절/own FD 정리다. 실제 원래 owner/native/GPU/반환/정산0·새 실제 배포0·기존2611/source6/원문92/Unknown180/GPU2 보존이다. 다음 P1-O3/R2 원래 host task 수명/coverage·취득 경쟁 보정·실패/경쟁/재시작·owner/native 실제 인계→필요한 전체 공급/적용·실제P1/비영 정산/다중노드→동일P2/P3/RC다. 일반 reader/CPU 반복 gate·Unknown 우회0·첫 배포판 미완료다.

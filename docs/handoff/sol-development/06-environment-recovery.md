@@ -1,6 +1,13 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 일반 host metadata 수명 정리·Spark 전체/W1 부분 구분
+## v0.829 후속 현재 — 전역 관측·원래 owner 종료/2UID 정리·기존 설치 보존
+
+[영향·검증 수준·잔여](../../design/global-host-census.md) · [검증](../../evidence/global-host-census-2026-11-03.json).
+기존 승인 helper/boot/계정 아래 전체 전역 관측 각1회·program3/link3/iterator6씩/동시1/map·pin0·CPU buffer117,440,624바이트·일시 file/mm 참조와 mmap read lock 영향을 대조했다. W1/Spark 모두 전체 metadata와 자기 FD 복구 수용·GPU 호출/FD복제·서비스/reset/driver/reboot·RBAC/노드/DB 변경0이다.
+같은 승인 system namespace/native14에서 W1 원래 owner1수명의 CPU daemon/parent와 임시 Pod·NetworkPolicy2개를 사용했다. 새 공개6모듈은 메모리만·설치933은 불변이다. preflight90,922ms 거절·slot/claim0·journal 불변·원래 daemon exit0/parent JobRemoved done·Memory 자격0·2UID/RV 정리/system quota0·별도 process/unit/cgroup/S1/이전 로그/route/빈 native root를 확인했다. 세부 진단은 미수집이며 기존 설치의 legacy3모듈 부재를 확인·거절 원인과 구분했다. 기존 report의 kernel load/attach false 필드는 root boundary 한정으로 정정 해석하며 읽기 전용 metadata BPF까지0이었다고 주장하지 않는다.
+초기 로컬 제어는 stdin 닫힘으로 dry-run3자료만/실제 생성0·자기 SIGINT exit130·새 retained-stdin 수명으로만 실제 수행했다. 종료 뒤 추가 receive의 EOF 거절1은 로컬 진단에 보존·효과 재시도0이다. 공식GET4/source6/옛401×4/원문92·Unknown6/보류180/청구0/GPU예약2·원래 API/DB/PVC/Ready3/user-worker0/가드·933/2611·SQL66/lock/원본11/동결45/보존35DB를 보존한다. 다음 완전940/add2 의존·진단 closure의 원래 owner/current/native 인계와 필요한 공급/적용·실제P1→동일P2/P3/RC·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 일반 host metadata 수명 정리·Spark 전체/W1 부분 구분
 
 [영향·정리·잔여](../../design/host-task-census.md) · [검증](../../evidence/host-task-census-2026-11-03.json).
 원래 두 노드 boot/helper/계정/exec 권한을 전후 대조·공개5모듈을 자기 메모리에서 실행했다. 최종 소스의 자기 CPU zombie2/양성 빈 table/원래 child.wait exit0·Spark554 process/2,873 task 전체 metadata·W1 516 process/2,893 task 뒤 pidfd_open 거절/own FD 정리다. 최종 순차program/link2,144/iterator4,288·최대동시2/map/pin0·일시 file 참조 영향과 총량을 기존 승인과 대조했다. GPU호출/FD복제/reset/driver/reboot·서비스/host파일/노드/RBAC/DB 변경0·새 설치/source 회전/중앙 rollout0이다. 이전 소스 RKE2/부분 sweep은 최종 수용에 합산하지 않는다.

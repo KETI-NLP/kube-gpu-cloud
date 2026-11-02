@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 일반 host 연결 완료·전체 task 수명/coverage 보정 잔여
+## v0.829 후속 현재 — 전역 관측 구현·두 노드 수용·완전 owner/native 인계 잔여
+
+[계약·실제/로컬 구분](../../design/global-host-census.md) · [검증](../../evidence/global-host-census-2026-11-03.json).
+전역 task/file/VMA·공유/비공유/양성 빈 table·map_count coverage를 admission에 연결했다. 관련25파일1,327수집/실행/통과·새68·별도collect1,327/실행0/JUnit 동일·Ruff14/mypy6·38 SHA·현재 전수0다. 실제 W1/Spark 전체 metadata는2,958/2,871 task 수용·각 자기 FD 복구다. 실제 W1 원래 owner preflight1회는90,922ms 뒤 거절·정확 분기 미수집(메모리 진단 closure 누락)·slot/claim0·정상 종료/parent done/2UID 정리·독립 readback이다. 실제 GPU/물리 반환/정산·새 전체 배포0·933/2611/source6/Unknown180/GPU2/원문92 보존이다.
+**다음 P1-O3/R2:** 완전940/add2 payload의 원래 owner/current/native 인계다. 실제에 쓸 전체 의존·진단 closure를 결속한 공급/필요한 적용과 같은 owner의 실패 분기·관측/권한 검사 비용·경쟁/재시작을 묶는다. 원인 미확정을 권한 부족/물리 상태/단일 membership 원인으로 단정하지 않는다. 독립 allocation/fence/반환→적격 실제 GPU/LWS/NRI/raw/archive/headACK/current·기존 비영 원자 정산/다중노드→동일P2 공식 여정→P3 배포/복구/RC·고정 전체 회귀가 필수 잔여다. 기본 관측/완료 연결 반복·Unknown 임의 해제/허용 목록/선택 확대0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 일반 host 연결 완료·전체 task 수명/coverage 보정 잔여
 
 [구현·실제 구분·다음](../../design/host-task-census.md) · [검증](../../evidence/host-task-census-2026-11-03.json).
 metadata-only pidfd/일반 host 커널 reader 연결·권한/zombie 관측 분리·PID별 cut 재사용을 구현했다. 관련24파일1,259수집/실행/통과·신규32/기존 추가범위68·별도collect1,259/실행0·Ruff11/mypy5/audit51·현재 전수0다. 실제 자기 CPU zombie2·Spark 전체554 process/2,873 task/마지막 inventory 수용·W1은516 process/2,893 task 뒤 다음 pidfd_open 거절/own FD 정리다. GPU 허용·strict 반환/회계 유지·원래 owner/native/GPU/정산0·새 실제 배포0·2611/source6/원문92/Unknown180/GPU2 보존이다.

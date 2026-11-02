@@ -720,25 +720,22 @@ def test_member_device_FD_never_exempt_even_with_infrastructure(original, proc):
 
 def test_new_admission_also_checks_thread_private_foreign_FD(original, proc, monkeypatch):
     from gpu_platform_agent import runtime_gpu_kernel_custody as custody
-    from gpu_platform_agent import runtime_task_file_census as metadata
+    from gpu_platform_agent import runtime_host_metadata as metadata
     from gpu_platform_agent.runtime_gpu_kernel_custody import OriginalGPUKernelCustody
 
     s = original
     monkeypatch.setattr(custody, "bounded_read", end.bounded_read)  # SAME synthetic /proc
     seen = []
 
-    def TEST_process_cut(process, inventory, protected, *, remaining):
+    collect = metadata.HostMetadataObservation.collect
+
+    def TEST_process_cut(self):
         # Explicit synthetic metadata port; never load a real observer for
         # this fixture's fake process/cgroup/manager/Kubernetes declarations.
-        pid = process.original.pid
-        seen.append(pid)
-        return {
-            tid: custody.device_descriptors(p, tid, protected, remaining=remaining)
-            for p, tid in inventory
-            if p == pid
-        }
+        seen.append(200)
+        return collect(self)
 
-    monkeypatch.setattr(metadata, "process_descriptors", TEST_process_cut)
+    monkeypatch.setattr(metadata.HostMetadataObservation, "collect", TEST_process_cut)
     tasks, _ = proc
     m = s.raw["participants"][0]
     tasks[(200, 200)] = {"group": m["process"]["cgroup"], "fds": {}}
@@ -759,7 +756,7 @@ def test_one_census_alias_dedup_keeps_final_current_and_global_descriptor_bound(
     original, proc, monkeypatch, failure
 ):
     from gpu_platform_agent import runtime_gpu_kernel_custody as custody
-    from gpu_platform_agent import runtime_task_file_census as metadata
+    from gpu_platform_agent import runtime_host_metadata as metadata
 
     s = original
     tasks, _ = proc
@@ -786,17 +783,17 @@ def test_one_census_alias_dedup_keeps_final_current_and_global_descriptor_bound(
 
     monkeypatch.setattr(custody, "original_infrastructure", original_current)
 
-    def cut(process, inventory, protected, *, remaining):
-        return {
-            tid: (
-                custody.device_descriptors(p, tid, protected, remaining=remaining)[0],
-                1048576 if failure == "count-overflow" else 2,
-            )
-            for p, tid in inventory
-            if p == process.original.pid
-        }
+    collect = metadata.HostMetadataObservation.collect
 
-    monkeypatch.setattr(metadata, "process_descriptors", cut)
+    def cut(self):
+        result = collect(self)
+        if failure == "count-overflow":
+            from dataclasses import replace
+
+            result = {key: replace(row, fd_count=1048576) for key, row in result.items()}
+        return result
+
+    monkeypatch.setattr(metadata.HostMetadataObservation, "collect", cut)
     policy = s.held.policy((195, 235, 238), 2**40 + 7)
     if failure:
         with pytest.raises(ValueError):

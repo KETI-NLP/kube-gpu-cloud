@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 관측 핸들과 실행 권한 분리·일반 host reader 연결 완료
+## v0.829 후속 현재 — 전역 참조 관측·비GPU cgroup 동결 제거·owner 인계 잔여
+
+[변경 계약·실제 수준](global-host-census.md) · [검증](../evidence/global-host-census-2026-11-03.json).
+PID 열거/재개방을 전역 보유 참조 관측으로 바꾸고, 실제 GPU 보유자와 무관한 일반 task의 cgroup 동결 조건만 제거했다. 모든 task의 양성 coverage·birth/공유 사실·보호 두 cut·최종 보호 holder 신원/기존 권한·strict 반환·중앙 회계를 유지했다. 관련1,327통과/신규68·실제 두 노드 전체 metadata 수용이다. 실제 W1 원래 owner는 거절·진단 closure 누락으로 정확 원인 미확정이며 GPU/반환/정산으로 승격하지 않는다. 원래 종료/2UID 정리·제품/Unknown180/GPU2/원문92 보존이다.
+다음은 관측 단독 gate 재검증이 아니라 완전940/add2 의존·진단 closure를 갖춘 원래 owner/current/native 실제 인계와 필요한 공급/적용이다. 같은 수명의 실패 분기·관측/권한 검사 비용·경쟁/재시작을 확인한 뒤 근거 있는 조건 보정만 한다. 미수집 원인을 추측해 membership/권한 검사를 삭제하거나 새 권위/회계기를 만들지 않는다. 이어 독립 반환/실제P1/비영 정산/다중노드→동일P2/P3/RC·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 관측 핸들과 실행 권한 분리·일반 host reader 연결 완료
 
 [구현·실제 범위·다음](host-task-census.md) · [검증](../evidence/host-task-census-2026-11-03.json).
 일반 host metadata-only pidfd를 커널 reader에 연결하고 PID별 한 번 수집한다. 살아 있어야 하는 권한 핸들과 달리 직접 고정한 원래 zombie도 완전 관측할 수 있지만 HUP/reap/전환/누락은 거절·빈 table 자동 추정0·기존 GPU 허용/strict 반환/중앙 회계 유지다. BTF 캐시는 전체 bytes의 불변 decode뿐이며 관측/권한 cache가 아니다. 관련1,259통과/신규32·실제 CPU zombie2/Spark 전체 metadata 수용/W1 취득 거절·audit51·기존 제품/Unknown180/GPU2/원문92 보존이다.

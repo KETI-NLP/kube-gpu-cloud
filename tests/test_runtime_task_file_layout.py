@@ -10,7 +10,7 @@ from gpu_platform_agent.runtime_task_file_layout import (
 )
 
 
-def declarations(*, anonymous=False, change=None, task_change=None):
+def declarations(*, anonymous=False, change=None, task_change=None, host_change=None):
     strings, records = bytearray(b"\0"), []
 
     def name(value):
@@ -145,6 +145,59 @@ def declarations(*, anonymous=False, change=None, task_change=None):
         )
     elif task_change == "duplicate":
         records.append(list(records[task_function - 1]))
+    files = aggregate("files_struct", 8, [("TEST", u64, 0)])
+    mm = aggregate("mm_struct", 64, [("map_count", i32, 192)])
+    pfiles, pmm = add("", 2, files), add("", 2, mm)
+    extra = [("files", pfiles, 256), ("mm", pmm, 320), ("group_leader", pt, 384)]
+    records[task - 1][1] += 3
+    records[task - 1][3] += b"".join(struct.pack("<III", name(n), t, o) for n, t, o in extra)
+    vma = aggregate(
+        "vm_area_struct",
+        64,
+        [("vm_start", u64, 0), ("vm_end", u64, 64), ("vm_file", pf, 256), ("vm_mm", pmm, 320)],
+    )
+    pvma = add("", 2, vma)
+    vctx = aggregate(
+        "bpf_iter__task_vma", 24, [("meta", pm, 0), ("task", pt, 64), ("vma", pvma, 128)]
+    )
+    vproto = add(
+        "",
+        13,
+        i32,
+        b"".join(
+            struct.pack("<II", name(n), t) for n, t in [("meta", pm), ("task", pt), ("vma", pvma)]
+        ),
+        3,
+    )
+    vfunction = add("bpf_iter_task_vma", 12, vproto, count=1)
+    if host_change == "files-pointer":
+        records[pfiles - 1][2] = mm
+    elif host_change == "mm-pointer":
+        records[pmm - 1][2] = files
+    elif host_change in {"leader-pointer", "files-bitfield"}:
+        data = bytearray(records[task - 1][3])
+        struct.pack_into(
+            "<I",
+            data,
+            5 * 12 + 4 if host_change == "leader-pointer" else 3 * 12 + 8,
+            pmm if host_change == "leader-pointer" else 256 | 8 << 24,
+        )
+        records[task - 1][3] = bytes(data)
+    elif host_change == "map-count-signed":
+        records[mm - 1][3] = struct.pack("<III", name("map_count"), u32, 192)
+    elif host_change == "vma-context":
+        records[vctx - 1][2] = 32
+    elif host_change == "vma-file-pointer":
+        data = bytearray(records[vma - 1][3])
+        struct.pack_into("<I", data, 2 * 12 + 4, pmm)
+        records[vma - 1][3] = bytes(data)
+    elif host_change == "vma-arity":
+        records[vproto - 1][1] = 13 << 24 | 2
+        records[vproto - 1][3] = records[vproto - 1][3][:16]
+    elif host_change == "vma-return":
+        records[vproto - 1][2] = u32
+    elif host_change == "vma-duplicate":
+        records.append(list(records[vfunction - 1]))
     raw_types = b"".join(struct.pack("<III", *r[:3]) + r[3] for r in records)
     raw = (
         struct.pack("<HBBIIIII", 0xEB9F, 1, 0, 24, 0, len(raw_types), len(raw_types), len(strings))

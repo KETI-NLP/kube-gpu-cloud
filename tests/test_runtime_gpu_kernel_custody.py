@@ -190,20 +190,19 @@ def test_fd_closed_before_listing_is_no_return_or_settlement_result(census):
 
 @pytest.mark.parametrize("pid,allowed", [(700001, True), (700002, True), (700003, False)])
 def test_metadata_reader_does_not_add_any_foreign_GPU_allowance(census, monkeypatch, pid, allowed):
-    from gpu_platform_agent import runtime_task_file_census as metadata
+    from gpu_platform_agent import runtime_host_metadata as metadata
 
     held, data = census
     data.update(pid=pid, closed=True)
     calls = []
 
-    def observed(p, inventory, protected, *, remaining):
-        assert p == pid and (pid, pid) in inventory and protected == {195}
-        assert remaining == 1048576
-        calls.append(p)
+    def observed(self):
+        assert (pid, pid) in self.inventory and self.protected == {195}
+        calls.append(pid)
         # Synthetic kernel row differs from fake proc's closed FD table.
-        return {pid: ([("8", 1, 2, 195, 255)], 1)}
+        return {(pid, pid): metadata.Metadata((("8", 1, 2, 195, 255),), (), 1, 0)}
 
-    monkeypatch.setattr(metadata, "host_process_descriptors", observed)
+    monkeypatch.setattr(metadata.HostMetadataObservation, "collect", observed)
     if allowed:
         assert held._foreign_fds({195}, None) is None
     else:
@@ -213,7 +212,9 @@ def test_metadata_reader_does_not_add_any_foreign_GPU_allowance(census, monkeypa
 
 
 def test_one_original_process_table_cut_reused_for_all_its_TIDs(monkeypatch):
-    from gpu_platform_agent import runtime_task_file_census as metadata
+    from gpu_platform_agent import runtime_host_metadata as metadata
+
+    synthetic_host_tables(monkeypatch)
 
     inventory = {(100, 100): (1, b"0::/TEST\n"), (100, 101): (1, b"0::/TEST\n")}
     monkeypatch.setattr(custody_mod, "host_task_inventory", lambda: inventory)
@@ -229,17 +230,34 @@ def test_one_original_process_table_cut_reused_for_all_its_TIDs(monkeypatch):
     monkeypatch.setattr(custody_mod, "bounded_read", read)
     calls = []
 
-    def observed(pid, expected, protected, *, remaining):
-        assert pid == 100 and expected is inventory and protected == {195}
-        calls.append(pid)
-        return {100: ([], 2), 101: ([], 2)}
+    def observed(self):
+        assert self.inventory is inventory and self.protected == {195}
+        calls.append(100)
+        return {key: metadata.Metadata((), (), 2, 0) for key in inventory}
 
-    monkeypatch.setattr(metadata, "host_process_descriptors", observed)
+    monkeypatch.setattr(metadata.HostMetadataObservation, "collect", observed)
     owner = SimpleNamespace(
         creator_identity=SimpleNamespace(pid=200), daemon_identity=SimpleNamespace(pid=201)
     )
     assert custody_mod._foreign_fds(owner, object(), {195}, None) is None
     assert calls == [100]
+
+
+@pytest.mark.parametrize("change", ["birth", "cgroup"])
+def test_protected_holder_identity_is_rechecked_after_global_bookend(census, monkeypatch, change):
+    from gpu_platform_agent import runtime_host_metadata as metadata
+
+    held, data = census
+    data.update(group="/managed/member")
+    finish = metadata.HostMetadataObservation.finish
+
+    def changed(self):
+        finish(self)
+        data.update(birth=True) if change == "birth" else data.update(group="/foreign")
+
+    monkeypatch.setattr(metadata.HostMetadataObservation, "finish", changed)
+    with pytest.raises(custody_mod.GPUKernelCustodyError):
+        held._foreign_fds({195}, "/managed/member")
 
 
 def test_constructor_does_not_adopt_incoming_paths_or_fixture_handles():

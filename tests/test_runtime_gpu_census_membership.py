@@ -103,6 +103,12 @@ def test_prior_task_drift_after_its_own_read_is_not_a_complete_sweep(
     for port in (mappings, end, custody):
         monkeypatch.setattr(port, "bounded_read", read)
     monkeypatch.setattr(module, "device_mappings", last)
+    if route == "before-grant" and fault == "cgroup":
+        # The moving task holds no protected FD/VMA. Global coverage/birth
+        # stays equal; admission has no reason to freeze this unrelated group.
+        assert sweep(host, route) is None
+        assert finished == [(200, 200)]
+        return
     with pytest.raises(ValueError):
         sweep(host, route)
     assert finished == [(200, 200)]  # Never rerun effects or internally retry the census.
@@ -134,6 +140,10 @@ def test_mid_sweep_disappearance_is_incomplete_not_an_observed_exit(
 
     monkeypatch.setattr(module, operation, missing)
     monkeypatch.setattr(module, "bounded_read", read)
+    if route == "before-grant":
+        # Synthetic equivalent of a missing final kernel task bookend, not
+        # reliance on reading an unrelated non-GPU task's cgroup in production.
+        monkeypatch.setattr(mappings, "bounded_read", read)
     with pytest.raises(ValueError):
         sweep(host, route)
 

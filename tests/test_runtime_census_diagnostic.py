@@ -54,7 +54,7 @@ def test_protected_identity_mismatch_is_not_an_unresolved_FD(cuts):
     assert not any(v["component"] == "census:FD-cut" for v in value)
 
 
-@pytest.mark.parametrize("drift", ["add", "remove", "birth", "cgroup"])
+@pytest.mark.parametrize("drift", ["add", "remove", "birth", "task-id"])
 def test_completed_task_sweep_membership_drift_has_no_stale_FD_explanation(monkeypatch, drift):
     synthetic_host_tables(monkeypatch)
     initial = {(100, 101): (1, b"0::/TEST\n")}
@@ -63,8 +63,10 @@ def test_completed_task_sweep_membership_drift_has_no_stale_FD_explanation(monke
         final[100, 102] = (1, b"0::/TEST\n")
     elif drift == "remove":
         final.clear()
+    elif drift == "birth":
+        final[100, 101] = (2, b"0::/TEST\n")
     else:
-        final[100, 101] = (2, b"0::/TEST\n") if drift == "birth" else (1, b"0::/changed\n")
+        final[100, 102] = final.pop((100, 101))
     inventories = iter([initial, final])
     monkeypatch.setattr(custody, "host_task_inventory", lambda: next(inventories))
     monkeypatch.setattr(custody, "original_infrastructure", lambda *_: None)
@@ -84,8 +86,8 @@ def test_completed_task_sweep_membership_drift_has_no_stale_FD_explanation(monke
     with pytest.raises(custody.GPUKernelCustodyError) as caught:
         custody._foreign_fds(owner, object(), {195}, None)
     value = rows(caught.value)
-    assert len(value) == 1 and value[0]["component"] == "census:foreign-fds"
-    assert value[0]["error_kind"] == "product-check-or-other"
+    assert {v["component"] for v in value} == {"census:foreign-fds", "census:global-bookend"}
+    assert all(v["error_kind"] == "product-check-or-other" for v in value)
 
 
 @pytest.mark.parametrize("shape", ["wrapped", "cycle", "two-cycle", "long"])

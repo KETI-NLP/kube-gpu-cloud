@@ -98,6 +98,7 @@ def census_failure_locations(error):
 
         from gpu_platform_agent import runtime_gpu_kernel_custody as custody
         from gpu_platform_agent import runtime_gpu_mappings as mappings
+        from gpu_platform_agent import runtime_host_metadata as host
         from gpu_platform_agent import runtime_task_file_census as tables
         from gpu_platform_agent import runtime_task_observation as tasks
         from gpu_platform_agent.runtime_host_task_handle import HostTaskHandle
@@ -115,6 +116,14 @@ def census_failure_locations(error):
             (tables._tables, "census:table-sharing"),
             (tables._original_threads, "census:original-threads"),
             (tasks.decode_tasks, "census:kernel-tasks"),
+            (host.HostMetadataObservation.__init__, "census:global-open"),
+            (host.HostMetadataObservation.collect, "census:global-tables"),
+            (host.HostMetadataObservation.finish, "census:global-bookend"),
+            (host.HostMetadataObservation.current, "census:global-current"),
+            (host.HostMetadataObservation._capture, "census:global-capture"),
+            (host._rows, "census:global-framing"),
+            (host.decode_tasks, "census:global-tasks"),
+            (host.decode_tables, "census:global-decode"),
         )
         codes = {}
         for fn, label in selected:

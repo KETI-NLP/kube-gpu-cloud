@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-03 현재 — 일반 host 핸들/reader·최종1,259/신규32·실제 Spark metadata 수용
+## 2026-11-03 현재 — 전역 관측/admission·최종1,327/신규68·두 노드 metadata 수용
+
+[시험 계약·실제 구분](../../design/global-host-census.md) · [검증](../../evidence/global-host-census-2026-11-03.json).
+최종25전체파일1,327수집/실행/통과·신규68(전역66+최종 보호 holder 재검사2)·제품 TEST1,319/운영자8·377.17초·별도collect1,327/실행0/동일 JUnit ID·실패/오류/skip/중복/잔여PG0·38 SHA·Ruff14/mypy6·경고2종이다. 초기200/중간216/243/선택12는 미가산·초기 통합 JUnit581/실패6 후 자기 SIGINT·teardown KeyError는 별도 보존/최종 수용 아님이다. 보정 후 같은 고정 소스를 전부 재실행했다. 새/tmp PG만·보존35DB 접근0·현재 프로젝트 전체 수집/전수0다.
+합성 BTF/VM·NULL/공유/비공유/빈 FD·익명 VMA 포함 count/부분 종료·session 재사용/잘림·birth/task 소실·BTF/namespace/current/load/link/read/close 실패와 FD/mmap 정리를 검증했다. GPU 없는 cgroup 이동은 admission 허용·strict 반환 거절 유지·보호 holder는 bookend 뒤 birth/cgroup 재검사 거절이다. 실제 W1/Spark metadata2,958/2,871 task 수용과 W1 원래 owner1회 거절/진단 누락·정상 종료/2UID 정리·독립 readback은 별도다. 다음 완전 의존·진단 closure의 원래 owner/current/native·비용/경쟁/재시작→실제P1→동일P2/P3/RC다.
+
+## 2026-11-03 이력 — 일반 host 핸들/reader·최종1,259/신규32·실제 Spark metadata 수용
 
 [시험·실제 구분](../../design/host-task-census.md) · [검증](../../evidence/host-task-census-2026-11-03.json).
 최종24전체파일1,259수집/실행/통과=core1,223(374.68초)+중복 없는 strict 반환36(0.55초)·신규32/기존 추가범위68·제품 TEST1,251/운영자8·별도collect1,259/실행0/동일 JUnit ID·실패/오류/skip/중복/잔여PG0·경고4회/2종·35 SHA·Ruff check/format11/mypy5·audit51·현재 프로젝트 전체 수집/전수0다. raw 이전 관련 ID 차집합100은 신규32가 아니며 그대로 보존했다. 초기 선택29실패/341통과·nullable FD mypy3 보정·중간1,220/선택373·이전1,159는 미가산이다.

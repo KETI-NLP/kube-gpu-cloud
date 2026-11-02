@@ -31,16 +31,16 @@ from gpu_platform_agent.runtime_gpu_fd_policy import inspect as inspect_fd_polic
 from gpu_platform_agent.runtime_gpu_infrastructure import original_infrastructure
 from gpu_platform_agent.runtime_gpu_mappings import (
     admission_device_descriptors,
-    device_mappings,
-    host_task_inventory,
 )
+from gpu_platform_agent.runtime_gpu_mappings import device_mappings as device_mappings
+from gpu_platform_agent.runtime_gpu_mappings import host_task_inventory as host_task_inventory
 from gpu_platform_agent.runtime_gpu_slice import managed_parent
 from gpu_platform_agent.runtime_sandbox_kernel import CgroupHandle
 from gpu_platform_agent.scoped_runc import file_bytes, opened
 from gpu_platform_agent.strict_json import decode_json
 
 # Existing diagnostic/proc-contract export. The production admission census
-# below uses complete per-process kernel cuts, not this legacy task reader.
+# below uses global kernel task/file/VMA cuts, not this legacy task reader.
 device_descriptors = admission_device_descriptors
 
 
@@ -84,17 +84,11 @@ def original_handles(
 
 def _foreign_fds(owner, policy, protected, owned_group):
     # Shared exact census; preflight is NOT an installed boundary or a grant.
+    from gpu_platform_agent.runtime_host_metadata import HostMetadataObservation
+
     infrastructure = original_infrastructure(owner, policy)
-    inventory = host_task_inventory()
     trusted = {owner.creator_identity.pid, owner.daemon_identity.pid}
-    # Already-held infrastructure keeps its exact handles. Other enumerated
-    # processes acquire metadata-only pidfds, NOT infrastructure/GPU allowance.
-    originals = (
-        {}
-        if infrastructure is None
-        else {process.original.pid: process for _, process, _ in infrastructure.handles}
-    )
-    descriptor_cuts, infrastructure_checks = {}, set()
+    infrastructure_checks = set()
 
     def permitted(pid, tid, group, major, minor):
         if infrastructure is None:
@@ -108,63 +102,55 @@ def _foreign_fds(owner, policy, protected, owned_group):
         # nothing is granted or persisted between the metadata checks.
         return True
 
-    examined, tasks, mappings = 0, 0, 0
-    for (pid, tid), identity in inventory.items():
-        tasks += 1
-        check(tasks <= 65536)
-        try:
-            base = f"/proc/{pid}/task/{tid}"
-            before = bounded_read(base + "/stat")
-            raw_group = bounded_read(base + "/cgroup")
-            check((host_start_ticks(before, tid), raw_group) == identity)
-            check(
-                raw_group.startswith(b"0::/")
-                and raw_group.count(b"\n") == 1
-                and raw_group.endswith(b"\n")
-            )
-            group = raw_group[3:-1].decode("ascii")
-            if pid not in descriptor_cuts:
-                from gpu_platform_agent.runtime_task_file_census import (
-                    host_process_descriptors,
-                    process_descriptors,
-                )
-
-                if pid in originals:
-                    descriptor_cuts[pid] = process_descriptors(
-                        originals[pid], inventory, protected, remaining=1048576 - examined
-                    )
-                else:
-                    descriptor_cuts[pid] = host_process_descriptors(
-                        pid, inventory, protected, remaining=1048576 - examined
-                    )
-            held, count = descriptor_cuts[pid][tid]
-            examined += count
-            check(examined <= 1048576)
-            for _name, _device, _inode, major, minor in held:
+    with HostMetadataObservation(protected) as observation:
+        tables = observation.collect()
+        check(0 < len(tables) <= 65536)
+        examined, mappings, references = 0, 0, {}
+        for (pid, tid), table in tables.items():
+            check(type(table.fd_count) is type(table.vma_count) is int)
+            examined += table.fd_count
+            mappings += table.vma_count
+            check(0 <= examined <= 1048576 and 0 <= mappings <= 1048576)
+            # Every task/table was positively covered by the global observer.
+            # Only actual protected holders need a permission/cgroup decision;
+            # unrelated non-GPU cgroup motion is not execution authority.
+            if not table.fds and not table.vmas:
+                continue
+            try:
+                base = f"/proc/{pid}/task/{tid}"
+                before = bounded_read(base + "/stat")
+                birth = host_start_ticks(before, tid)
+                raw_group = bounded_read(base + "/cgroup")
                 check(
-                    pid in trusted
-                    or owned_group is not None
-                    and (group == owned_group or group.startswith(owned_group + "/"))
-                    or infrastructure is not None
-                    and permitted(pid, tid, group, major, minor)
+                    raw_group.startswith(b"0::/")
+                    and raw_group.count(b"\n") == 1
+                    and raw_group.endswith(b"\n")
                 )
-            mapped, count = device_mappings(pid, tid, protected, remaining=1048576 - mappings)
-            mappings += count
-            for _name, _device, _inode, major, minor in mapped:
-                check(
-                    pid in trusted
-                    or owned_group is not None
-                    and (group == owned_group or group.startswith(owned_group + "/"))
-                    or infrastructure is not None
-                    and permitted(pid, tid, group, major, minor)
-                )
-            after = bounded_read(base + "/stat")
-            check(before.rpartition(b") ")[2].split()[19] == after.rpartition(b") ")[2].split()[19])
-            check(bounded_read(base + "/cgroup") == raw_group)
-        except FileNotFoundError:
-            check(False)  # Incomplete sweep, not an observed exit.
-    original_infrastructure(owner, policy)
-    check(host_task_inventory() == inventory)
+                group = raw_group[3:-1].decode("ascii")
+                for _name, _device, _inode, major, minor in (*table.fds, *table.vmas):
+                    check(
+                        pid in trusted
+                        or owned_group is not None
+                        and (group == owned_group or group.startswith(owned_group + "/"))
+                        or infrastructure is not None
+                        and permitted(pid, tid, group, major, minor)
+                    )
+                check(host_start_ticks(bounded_read(base + "/stat"), tid) == birth)
+                check(bounded_read(base + "/cgroup") == raw_group)
+                references[pid, tid] = birth, raw_group
+            except FileNotFoundError:
+                check(False)
+        original_infrastructure(owner, policy)
+        # Full ns-birth/presence/sharing bookend comes AFTER permission checks.
+        observation.finish()
+        for (pid, tid), (birth, group) in references.items():
+            try:
+                base = f"/proc/{pid}/task/{tid}"
+                check(host_start_ticks(bounded_read(base + "/stat"), tid) == birth)
+                check(bounded_read(base + "/cgroup") == group)
+            except FileNotFoundError:
+                check(False)
+        observation.current()
 
 
 def preflight_host_fds(lease, host_init, root, parent, policy):

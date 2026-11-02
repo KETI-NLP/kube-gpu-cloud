@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — 일반 host metadata 연결·Spark 전체 관측 통과/W1 수명 경쟁 잔여
+# v0.829 후속 현재 — 전역 host 관측 연결·관련1,327통과·실제 owner 인계 잔여
+
+[계약·실제 수준·다음](global-host-census.md) · [검증](../evidence/global-host-census-2026-11-03.json).
+PID 열거→pidfd 재개방 경쟁을 전역 task/file/VMA 보유 참조·완전 coverage/두 보호 cut/전후 birth·공유 사실로 보정해 admission/pre-grant에 연결했다. GPU 없는 일반 task의 cgroup 동결만 제거·보호 holder의 최종 birth/cgroup/기존 권한·strict 반환·중앙 회계는 유지한다. 관련25파일 **1,327수집/실행/통과·신규68**·별도collect1,327/실행0/동일 JUnit ID·38 SHA·Ruff14/mypy6·현재 프로젝트 전수0다.
+같은 개발 W1/Spark 전체 metadata 단회 관측은 각각581 process/2,958 task·2,155ms와551 process/2,871 task·1,239ms·각6 session/자기 FD 복구로 수용했다. 실제 W1 원래 owner의 읽기 전용 사전 검사1회는90,922ms 뒤 거절·slot/claim0·journal 불변이다. 메모리6모듈과 기존933 설치를 결합한 진단에 legacy3모듈이 없어 세부 위치가 비었으므로 실제 거절 원인은 미확정이다. 원래 daemon exit0/parent done·2UID/RV 정리/Memory0·별도 독립 readback·이전 로그 보존이다. 새 전체 설치/실제 GPU/반환/정산 수용0·실제933/2611/source6·Unknown180/GPU2/원문92·중앙/DB/PVC 보존이다.
+다음 **P1-O3/R2 완전 고정 payload의 원래 owner/current/native 인계**다. 로컬940/add2의 전체 의존·진단 closure를 결속하고 필요한 공급/실제 적용과 같은 owner 실패 분기·관측/권한 검사 비용·경쟁/재시작을 함께 수용한다. 누락을 무시하거나 사전 거절 원인을 추측해 조건을 완화하지 않는다. 기본 CPU/전역 metadata·완료 FIRST/source/중앙 정렬을 독립 반복 gate로 만들지 않고 독립 allocation/fence/반환→실제 GPU/LWS/기존 비영 정산/다중노드→동일P2/P3/RC로 진행한다. 첫 배포판 미완료·추가 GPU 필수/Unknown 우회/새 회계기0이다.
+
+# v0.829 후속 이력 — 일반 host metadata 연결·Spark 전체 관측 통과/W1 수명 경쟁 잔여
 
 [구현·실제 수준·다음](host-task-census.md) · [검증](../evidence/host-task-census-2026-11-03.json).
 일반 host의 원래 metadata-only pidfd를 커널 FD reader에 연결·PID별 cut 재사용·권한과 zombie 관측을 분리했다. 생성 때 직접 확인한 원래 Z/POLLIN만 관측하며 HUP/reap/전환/누락 거절·양성 빈 table/전체 task·VMA/current·기존 GPU 허용/strict 반환/중앙 회계는 유지한다. 두 노드 자기 CPU zombie2/양성 빈 cut/원래 child exit0·Spark 전체554 process/2,873 task·FD69,795/VMA114,802/마지막 inventory 일치를 실제 수용했다. W1은516 process/2,893 task 뒤 다음 pidfd_open에서 거절·정확 errno 미수집·모든 own FD 정리다. 원래 owner admission/GPU/반환/정산0·새 실제 배포0이다.
