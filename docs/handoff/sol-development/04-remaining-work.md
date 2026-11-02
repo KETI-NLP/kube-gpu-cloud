@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 0e14/source5 실제 적용 완료·다음은 native/반환·복구
+## v0.829 후속 현재 — 실제 사전 거절 원인 확인·다음은 정상 quiesce와 native 인계
+
+[실제 결과·다음 조건](../../design/native-owner-preflight.md) · [검증](../../evidence/native-owner-preflight-2026-11-02.json).
+현재0e14/source5의 새 원래 owner에서 실제 사전 검사2회·거절2/허용0을 확인했다. W1은 최종 /proc 집합 불일치·Spark는 Xorg PID2555/195:255 FD다. 검사 전후 journal·slot/claim0과 원래 종료/Owned 정리를 확인·private 시간 타입 오류 수명까지 총3daemon exit0/parent done3/6UID 정리했다. 관련13파일922수집/실행/통과·신규0·audit129·현재 전수0·GPU/물리 반환/정산0이다.
+**다음 P1-O3/R2:** 이미 승인된 Spark gdm/Ollama 정상 중지·원복 계약을 현재 boot/helper/unit·Xorg 점유와 대조하고 필요한 부분집합으로 연결한다. 예전 RM 진단/전체 유지보수를 같은 작업으로 반복하거나 새 reset을 시도하지 않는다. W1은 검사 중 추가 host 진단을 피한 census·검사 비용을 분리 계측한다. 이어 원래 native/독립 반환·실제 실패/경쟁/재시작→적격 GPU/LWS/NRI/raw/archive/headACK/current·기존 중앙 비영 정산/다중노드→동일P2 공식 여정→P3/RC다. Xorg 임의 허용·FD/VMA 누락 무시·만료 선언 재허가·Unknown/quota 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 0e14/source5 실제 적용 완료·다음은 native/반환·복구
 
 [실제 완료·남은 조건](../../design/native-preflight-deployment.md) · [검증](../../evidence/native-preflight-deployment-2026-11-02.json).
 직전 보정본933/0e14의 두 노드 설치/독립 FIRST·기존 source4 ID CAS4→5/16CLI·중앙 동일 payload/CPU smoke/원래5대상 CAS/Ready3·user-worker0/replay 교체0을 완료했다. 관련895수집/실행/통과·신규0·audit477·임시17UID 정리·기존 source493/새82/원문92·Unknown180/GPU2/DB/PVC 보존·현재 전수0다. 이 설치/FIRST/source 갱신/중앙 정렬을 다시 다음 티켓으로 만들지 않는다.

@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 두 노드/중앙0e14·source5 실제 적용·원문 보존
+## v0.829 후속 현재 — 원래3수명 Owned 정리·현재 Spark Xorg 점유 확인
+
+[영향·복구·다음](../../design/native-owner-preflight.md) · [검증](../../evidence/native-owner-preflight-2026-11-02.json).
+설치/중앙/source를 바꾸지 않고 기존 hostPID/native14·Memory stage/승인 mount 범위에서 새 원래 metadata parent/creator/containerd3수명을 만들었다. private 시간 타입 오류1은 원래 daemon exit0 확인 뒤 자격 제거·공식 Owned parent 정리·UID/RV2정리·독립 PID/cgroup/Memory 부재를 확인했다. 오류 이력/로그를 보존한 새 명시적 수명과 Spark 수명은 실제 사전 검사 거절 뒤 정상 종료/Owned 정리했다. 총 daemon exit0·parent JobRemoved(done)3/6UID 정리/system quota0다. private 조립 오류·도구의 생성 전 거절2는 원문과 구분·기존477참조 불변이다.
+현재 Spark Xorg PID2555/start1131/session-c1이195:255 등을 보유한다. 이는 원래 허용 인프라3개 밖의 실제 점유이며 임의 허용하지 않는다. W1은 /proc 앞뒤 집합 불일치·특정 원인 프로세스 미확정이다. 이번 서비스 중지·GPU/BPF/reset/driver/reboot·DB쓰기0·payload0e14/source5/Ready3/user-worker0·DB/PVC·원문92/Unknown6/보류180/청구0/GPU예약2·SQL66/lock/원본11/동결45/보존35DB 유지다. 관련922통과/신규0/audit129·현재 전수0·새 물리 권위/정산0이다. 다음 기존 Spark 정상 quiesce/원복 승인과 현재 unit·Xorg를 연결·비간섭 census/비용 계측→원래 native/독립 반환·실제P1→동일P2/P3/RC·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 두 노드/중앙0e14·source5 실제 적용·원문 보존
 
 [영향·복구·다음](../../design/native-preflight-deployment.md) · [검증](../../evidence/native-preflight-deployment-2026-11-02.json).
 같은 개발 W1/Spark 새 prefix `/var/lib/gpu-platform/runtime-pilot-0e1435d6afd7ceb9423cd5d6dba4c4e1`에 공식 보정933/0e14를 설치했다. 기존 source4 ID CAS4→5·원래 키/epoch/Gap·기존493/새82파일을 유지한다. FIRST 준비는 hostPID 없이 SYS_CHROOT·정확 prefix RW만 사용·CNI 자격 복사0이다. 중앙 image `gpu-platform-pilot-runtime:local-v0829-operating-0e1435d6afd7`의 반입/CPU smoke 뒤 원래 Secret1/Deployment4만 CAS·Ready3/user-worker0·replay 추가 교체0이다. 설치4/FIRST4/source4/import·smoke5의 총17UID 조건 정리·system quota0다.

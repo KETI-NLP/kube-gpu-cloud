@@ -1,6 +1,11 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 사전 검사 보정본 실제 적용·source5/중앙 일치 완료
+## v0.829 후속 현재 — 원래 owner 사전 검사·W1 변동/Spark Xorg 거절 확인
+
+[실제 수준·다음](../../design/native-owner-preflight.md) · [검증](../../evidence/native-owner-preflight-2026-11-02.json).
+현재0e14/source5 설치 API의 새 원래 owner/lease·PID1/cgroup/인프라에서 사전 검사2회를 수행했다. W1 /proc 집합 변동·Spark Xorg195:255로 거절2/허용0·slot/claim0·journal 불변·정상 종료/Owned 정리다. 검사 전 private 타입 오류1도 별도 Owned 복구·실제3수명/6UID 정리·독립 readback3·관련922수집/실행/통과·새0/audit129/현재 전수0이다. 기존 source5/원문92/Unknown180/GPU2/제품 보존·실제 GPU/물리 권위/정산0이다. 다음 이미 승인한 Spark quiesce/원복의 현재 Xorg 연결·W1 비간섭 census/비용 계측→원래 native/독립 반환·실제P1→동일P2/P3/RC다. 설치/중앙 정렬 반복·새 reset/driver/reboot·Unknown 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 사전 검사 보정본 실제 적용·source5/중앙 일치 완료
 
 [실제 범위·다음](../../design/native-preflight-deployment.md) · [검증](../../evidence/native-preflight-deployment-2026-11-02.json).
 같은 개발 W1/Spark933/0e14 설치·독립45자료/933파일/FIRST·원래 source4 ID CAS4→5/replay/16CLI·옛401×4·중앙 TLS 반입/CPU exit0/원래5대상 CAS/Ready3/user-worker0/replay 교체0을 수용했다. 임시17UID 정리·기존 source493/새82/원문92·DB/PVC/GET4/가드2·Unknown180/GPU2 보존이다. 관련18파일895수집/실행/통과·신규0·audit477·직전922/신규18 미가산·현재 전수0·제품 추가 변경0다. 다음 P1-O3/R2 현재 보정본의 원래 owner/native·독립 반환/Unknown 정상 복구·실제 실패/경쟁/재시작→실제P1→동일P2/P3/RC다. 개발 전용 기존 승인 범위는 재질문하지 않으며 완료 설치/준비/중앙 정렬 반복0·GPU/물리 권위/정산 수용0·첫 배포판 미완료다.

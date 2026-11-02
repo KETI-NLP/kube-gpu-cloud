@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 보정본 실제 적용 완료·기존 개발 승인 안에서 계속 진행
+## v0.829 후속 현재 — 설치 반복 없이 실제 사전 검사·구체적인 점유 원인 확인
+
+[실제·잔여](native-owner-preflight.md) · [검증](../evidence/native-owner-preflight-2026-11-02.json).
+현재 원래 owner의 장착 전 검사2회는 W1 /proc 변동·Spark Xorg 장치 FD로 거절했다. 같은 원래 journal/slot/claim0·종료/Owned 정리를 실제 확인했고, 잘못된 private 시간 타입1은 기존 정리 경로로 복구했다. 새 설치/source CAS/중앙 rollout·물리 권위·회계 변경0·관련922수집/실행/통과·신규0·audit129·현재 전수0·원문/Unknown180/GPU2 보존이다.
+다음은 새로운 안전 gate나 Xorg whitelist가 아니라, 이미 승인한 Spark 정상 quiesce/원복을 현재 점유와 연결하고 W1 비간섭 census·원래 current 포함 검사 비용을 계측하는 것이다. 완료한 예전 RM 진단/설치/중앙 정렬을 반복하지 않는다. 이어 원래 native/독립 반환·실제P1/중앙 정산→동일P2/P3/RC·새 reset/driver/reboot·Unknown SQL/기한 해제/선택 확대0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 보정본 실제 적용 완료·기존 개발 승인 안에서 계속 진행
 
 [실제 완료·잔여](native-preflight-deployment.md) · [검증](../evidence/native-preflight-deployment-2026-11-02.json).
 새933/0e14 두 노드 설치/FIRST·기존 source4 CAS4→5·중앙 동일 payload/CPU exit0/Ready3·user-worker0/replay 교체0을 실제 수용했다. 관련18파일895수집/실행/통과·신규0·audit477·임시17UID 정리·원문/DB/PVC/Unknown180/GPU2 유지·현재 전수0다. 완료 설치/준비/중앙 정렬은 다시 다음 gate로 만들지 않는다.

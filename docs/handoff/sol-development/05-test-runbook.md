@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-02 현재 — 보정본 실제 적용·관련18파일895/신규0
+## 2026-11-02 현재 — 실제 원래 owner 거절·정리와 관련13파일922/신규0
+
+[실제/로컬/오류 구분](../../design/native-owner-preflight.md) · [검증](../../evidence/native-owner-preflight-2026-11-02.json).
+같은 최종 소스의13전체파일922수집/922실행/922통과·새0·별도collect922/실행0/동일 ID·실패/오류/skip/중복/잔여PG0·경고2·source19/추적4795 SHA·audit129·현재 전체 수집/전수0다. 직전895와 이전922/신규18은 합산하지 않는다. 제품/script/TEST 변경0·Ruff/mypy 이번 미실행이다. TEST의 kernel/current 양성과 유실/32경쟁/재시작·Owned 정리는 실제 GPU 수용이 아니다.
+실제 원래 owner/lease 사전 검사2회는 W1 /proc 변동·Spark Xorg195:255로 거절2/허용0이다. 함수 전체67,527ms/16,860ms는 current/인프라 IO도 포함하며 순수 census 시간으로 쓰지 않는다. 검사 전 private 타입 오류1의 runner exit1/원래 daemon exit0·Owned 복구와 정상 runner exit0 두 건을 구분한다. 원래3daemon/parent 종료·6UID 정리·독립 readback3·원문92/Unknown180/GPU2 보존이다. W1 중간 RO 진단이 프로세스 집합에 영향을 줄 수 있어 원인 PID를 단정하지 않는다. 다음 현재 Xorg의 정상 quiesce/원복·비간섭/비용 계측→원래 native/반환·실제P1→동일P2/P3/RC다.
+
+## 2026-11-02 이력 — 보정본 실제 적용·관련18파일895/신규0
 
 [시험·실제 구분](../../design/native-preflight-deployment.md) · [검증](../../evidence/native-preflight-deployment-2026-11-02.json).
 이번 관련18전체파일895수집/895실행/895통과·신규0(설치84/FIRST122/source333/중앙356)·별도 중앙collect356/실행0/동일 ID·실패/오류/skip/중복/잔여PG0·source4793와 중앙6 SHA·audit477이다. fresh/tmp PostgreSQL은 일반 호스트 사용자권한에서만 실행·보존35DB 접근0이다. 직전 구현922/새18은 이번 실행에 합산하지 않는다. 제품/script/TEST 변경0·Ruff/mypy 이번 미실행·현재 프로젝트 전체 수집/전수0다.

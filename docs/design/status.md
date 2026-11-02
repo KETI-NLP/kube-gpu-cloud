@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — 사전 검사 보정본 두 노드·source5·중앙 실제 적용 완료
+# v0.829 후속 현재 — 실제 원래 owner 사전 검사·거절 원인과 Owned 정리 확인
+
+[실제 결과·다음](native-owner-preflight.md) · [검증](../evidence/native-owner-preflight-2026-11-02.json).
+설치 반복 없이 현재0e14/source5의 새 원래 owner/lease·PID1/root/parent·인프라3개씩에서 설치된 사전 검사를 각1회 호출했다. **W1은 전체 /proc 집합 변동·Spark는 인프라 밖 Xorg PID2555의195:255 FD로 거절2/허용0**이다. 검사 전후 journal 불변·root slot 없음/GPU claim0·원래 daemon exit0/Owned parent 정리·독립 readback을 확인했다. 검사 전 private 시간 타입 오류1의 원래 수명도 기존 Owned로 정리했다. 실제 새3수명/daemon exit0·parent done3/원래6UID 정리이며 GPU/물리 반환/정산 성공이 아니다.
+현재13전체파일 **922수집/922실행/922통과·신규0**·별도collect922/실행0/동일 ID·실패/오류/skip/중복/잔여PG0·source19/추적4795 SHA·audit129다. 직전895·이전 신규18을 합산하지 않는다. 제품/script/TEST 변경0·Ruff/mypy 이번 미실행·현재 프로젝트 전체 수집/전수0다. 중앙0e14/Ready3/user-worker0·source5/옛401×4/원문92/Unknown6/보류180/청구0/GPU예약2를 보존했다. 현재 DB READ ONLY에서도 원래 LWS UID/Create·Delete Done·allocation/return 네 근거0을 확인했다.
+다음 **P1-O3/R2: Spark Xorg 점유를 이미 승인된 정상 quiesce/원복 범위와 현재 상태로 연결·W1 비간섭 census와 검사 비용 계측·원래 native/독립 반환 제어 인계**→실제 GPU/LWS/관측·기존 비영 정산/다중노드→동일P2/P3/RC다. Xorg를 임의 허용 목록에 넣거나 관측 변동을 GPU 부재로 처리하지 않는다. 완료 설치/중앙 정렬 반복·새 reset/driver/reboot·Unknown 강제 해제0·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 사전 검사 보정본 두 노드·source5·중앙 실제 적용 완료
 
 [실제 적용·남은 작업](native-preflight-deployment.md) · [검증](../evidence/native-preflight-deployment-2026-11-02.json).
 같은 개발 전용 W1/Spark에 보정933/0e14를 설치하고 각각45자료/933파일·FIRST를 독립 대조했다. 기존 source4 ID를 CAS4→5/replay/FIRST16CLI·옛401×4로 연결했다. 중앙 offline 이미지의 TLS 반입/ref·content/CPU exit0·원래 Secret1/Deployment4 CAS·Ready3/user-worker0·replay 추가 교체0을 실제 수용했다. 이전 manifest91개/기존 source493·새82파일/원문92·DB/PVC/GET4/가드2를 보존하고 임시17객체를 원래 UID 조건으로 정리했다.
