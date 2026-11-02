@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 전역 참조 관측·비GPU cgroup 동결 제거·owner 인계 잔여
+## v0.829 후속 현재 — 실제 task-row 결합 실패·반복 ELF 비용을 근거로 보정
+
+[전체 의존·실제 비용·다음](complete-owner-handoff.md) · [검증](../evidence/complete-owner-handoff-2026-11-03.json).
+940 전체 Python 의존(변경10/불변930)을 실제 원래 owner에서 검사해 첫 file/VMA 쌍의 task-row/coverage 신원·birth 조건 거절을 확인했다. 78.342초 중 ELF hash5,276회/누적62.144초·owner current58회/71.536초이며 inclusive 값은 합산하지 않는다. 완전940 offline 공급과 정상 종료/2UID 정리·135관련 시험·기존 제품/Unknown 보존을 수용했다. GPU/반환/정산·새 전체 배포는 아니다.
+다음은 단독 관측/공급 반복이 아니라 task 수명 결합과 완전 봉인 ELF의 원래 pin 후보 보정이다. immutable bytes의 비용과 현재 역할·권한 검사를 분리하되 mutable ELF/current를 cache하거나 없애지 않는다. 새 task/재사용·종료·공유 table의 양성 coverage와 실패/경쟁/재시작·FD 정리를 검증한 변경본만 원래 native/독립 반환으로 인계한다. 아직 구현된 개선으로 보고하지 않는다. 기존 회계/Unknown·첫 배포판 종료 범위를 유지한다.
+
+## v0.829 후속 이력 — 전역 참조 관측·비GPU cgroup 동결 제거·owner 인계 잔여
 
 [변경 계약·실제 수준](global-host-census.md) · [검증](../evidence/global-host-census-2026-11-03.json).
 PID 열거/재개방을 전역 보유 참조 관측으로 바꾸고, 실제 GPU 보유자와 무관한 일반 task의 cgroup 동결 조건만 제거했다. 모든 task의 양성 coverage·birth/공유 사실·보호 두 cut·최종 보호 holder 신원/기존 권한·strict 반환·중앙 회계를 유지했다. 관련1,327통과/신규68·실제 두 노드 전체 metadata 수용이다. 실제 W1 원래 owner는 거절·진단 closure 누락으로 정확 원인 미확정이며 GPU/반환/정산으로 승격하지 않는다. 원래 종료/2UID 정리·제품/Unknown180/GPU2/원문92 보존이다.

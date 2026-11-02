@@ -1,6 +1,11 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 전역 host 관측 연결·관련1,327통과·원래 owner 인계 잔여
+## v0.829 후속 현재 — 완전940 의존/공급·실제 거절 분기와 비용 확인
+
+[현재 실제 근거·다음](../../design/complete-owner-handoff.md) · [검증](../../evidence/complete-owner-handoff-2026-11-03.json).
+새 offline940 공급/V6 각45자료·실제 W1 원래 owner의 변경10/불변930 Python 의존을 확인했다. 사전 검사78,342ms 거절은 첫 file/VMA 쌍의 task-row/coverage 신원·birth 조건·finish/허용 심사 미도달이다. ELF hash5,276회/62.144초·owner current58회/71.536초(inclusive)·global collect0.473초로 원인을 분리했다. 원래 종료/2UID 정리·독립 readback/이전 로그2·제품/Unknown180/GPU2/원문92 보존·관련135통과/새 운영자20·직전1,327 미가산/38 SHA 유지·현재 전수0다. 새 전체 설치/GPU/반환/정산0이다. 다음 task 수명 결합과 완전 봉인 ELF 원래 pin 후보의 구현·실패/경쟁/재시작→필요한 변경본 실제 인계/독립 반환/실제P1→동일P2/P3/RC·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 전역 host 관측 연결·관련1,327통과·원래 owner 인계 잔여
 
 [현재 계약·실제 수준·다음](../../design/global-host-census.md) · [검증](../../evidence/global-host-census-2026-11-03.json).
 PID별 재개방 없이 전역 task/file/VMA·완전 coverage를 admission에 연결·관련25파일1,327수집/실행/통과·새68/38 SHA/Ruff14/mypy6·별도collect 동일·현재 전수0다. 실제 W1/Spark 전체 metadata2,958/2,871 task·각 FD 복구 수용이다. 실제 W1 원래 owner1회는90,922ms 뒤 거절·진단 closure 누락으로 정확 분기 미수집·slot/claim0·원래 종료/parent done/2UID 정리·독립 readback이다. 실제 GPU/반환/정산·새 전체 배포0·933/2611/source6·Unknown180/GPU2/원문92 보존이다. 다음 완전940/add2 의존·진단 closure/필요한 공급·적용을 같은 원래 owner/current/native 실패 분리·비용·경쟁/재시작 인계에 묶는다. 기본 CPU/관측 반복 없이 독립 반환/실제P1/비영 정산/다중노드→동일P2/P3/RC·첫 배포판 미완료다.

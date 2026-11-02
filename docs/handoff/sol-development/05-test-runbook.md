@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-03 현재 — 전역 관측/admission·최종1,327/신규68·두 노드 metadata 수용
+## 2026-11-03 현재 — 설치940의135시험·실제 원래 owner 분기/비용 확인
+
+[시험/실제 구분](../../design/complete-owner-handoff.md) · [검증](../../evidence/complete-owner-handoff-2026-11-03.json).
+새 설치940 환경 관련4전체파일135수집/실행/통과=기존 제품115+새 운영자20·별도collect135/실행0/동일 JUnit ID·실패/오류/skip/중복/잔여PG0·3.90초/경고2종이다. 의존 파일·소유권·누락/변조/혼합/기존 import/압축 SHA의 TEST 포트이며 실제 root/GPU 권위가 아니다. 별도 로컬 cold import1 확인·초기 변경 수9 가정/argv E2BIG는 실제 효과 전 오류로 분리·최종 수 미가산이다. 이번 제품/script/저장소 TEST 변경0·Ruff/mypy 재실행0·직전1,327 재실행0/38 SHA 불변·현재 프로젝트 전체 수집/전수0다.
+실제 W1 원래 owner는 완전 유효940/변경10/불변930을 확인한 뒤 첫 table 쌍의 task-row/coverage 신원·birth에서 거절했다. 고정 code identity만 자기 스레드 계측·ELF hash5276/62.144초·전체78.342초·inclusive 합산 금지다. 원래 종료/2UID 정리·독립 S1/process/unit/cgroup/Memory/route/native root/이전 로그 보존을 별도 수용했다. 다음 task 변화·불변 ELF pin 후보의 current/교체/fork/close·실패/경쟁/재시작 및 실제 원래 인계 시험이다.
+
+## 2026-11-03 이력 — 전역 관측/admission·최종1,327/신규68·두 노드 metadata 수용
 
 [시험 계약·실제 구분](../../design/global-host-census.md) · [검증](../../evidence/global-host-census-2026-11-03.json).
 최종25전체파일1,327수집/실행/통과·신규68(전역66+최종 보호 holder 재검사2)·제품 TEST1,319/운영자8·377.17초·별도collect1,327/실행0/동일 JUnit ID·실패/오류/skip/중복/잔여PG0·38 SHA·Ruff14/mypy6·경고2종이다. 초기200/중간216/243/선택12는 미가산·초기 통합 JUnit581/실패6 후 자기 SIGINT·teardown KeyError는 별도 보존/최종 수용 아님이다. 보정 후 같은 고정 소스를 전부 재실행했다. 새/tmp PG만·보존35DB 접근0·현재 프로젝트 전체 수집/전수0다.

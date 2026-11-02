@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 전역 관측 구현·두 노드 수용·완전 owner/native 인계 잔여
+## v0.829 후속 현재 — 완전 의존 수용·task-row 경쟁과 ELF 반복 비용 보정부터
+
+[실제 근거·제안/구현 구분](../../design/complete-owner-handoff.md) · [검증](../../evidence/complete-owner-handoff-2026-11-03.json).
+완전940 offline 공급/각45자료·변경10/불변930의 실제 W1 원래 owner Python 의존을 검증했다. 사전 검사1회78,342ms 거절은 첫 file/VMA 쌍의 task-row/opening coverage 신원·ns-birth 조건이며 finish/FD 허용 미도달이다. ELF hash5,276회/62.144초·owner current58회/71.536초·global collect0.473초(inclusive)다. 원래 종료/2UID 정리·독립 readback/이전 로그2·공식GET/source6/Unknown180/GPU2/원문92 보존·관련135수집/실행/통과(새 운영자20)·직전1,327 미가산/38 SHA 유지·제품 변경/새 전체 설치/GPU/반환/정산0·현재 전수0다.
+**다음 P1-O3/R2:** 전역 stream의 새 task/재사용/종료·공유 table을 원래 신원/완전 coverage로 결합하고, 완전히 봉인된 ELF의 원래 읽기 전용 pin 후보로 반복 비용을 보정한다. 현재성·seal/identity·fork/교체/close/실패·경쟁·재시작 시험을 묶으며 아직 구현/개선 수용이 아니다. mutable ELF/현재 권한 생략·비GPU whitelist·누락/Unknown 우회0이다. 이번940 공급/단독 관측을 다시 gate로 반복하지 않고 필요한 변경본 공급/실제 적용→원래 native/독립 allocation/fence/반환→실제 GPU/LWS/관측/기존 비영 정산/다중노드→동일P2/P3/RC와 전체 회귀로 진행한다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 전역 관측 구현·두 노드 수용·완전 owner/native 인계 잔여
 
 [계약·실제/로컬 구분](../../design/global-host-census.md) · [검증](../../evidence/global-host-census-2026-11-03.json).
 전역 task/file/VMA·공유/비공유/양성 빈 table·map_count coverage를 admission에 연결했다. 관련25파일1,327수집/실행/통과·새68·별도collect1,327/실행0/JUnit 동일·Ruff14/mypy6·38 SHA·현재 전수0다. 실제 W1/Spark 전체 metadata는2,958/2,871 task 수용·각 자기 FD 복구다. 실제 W1 원래 owner preflight1회는90,922ms 뒤 거절·정확 분기 미수집(메모리 진단 closure 누락)·slot/claim0·정상 종료/parent done/2UID 정리·독립 readback이다. 실제 GPU/물리 반환/정산·새 전체 배포0·933/2611/source6/Unknown180/GPU2/원문92 보존이다.

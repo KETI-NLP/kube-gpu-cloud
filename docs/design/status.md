@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — 전역 host 관측 연결·관련1,327통과·실제 owner 인계 잔여
+# v0.829 후속 현재 — 완전940 의존/공급·실제 task-row 거절과 ELF 반복 비용 확인
+
+[실제 원인·구현 후보·다음](complete-owner-handoff.md) · [검증](../evidence/complete-owner-handoff-2026-11-03.json).
+새 offline7 wheel/31의존·native 양 아키텍처3개씩·V6 각45자료/940파일·backup 공개9자료를 검증했다. 기존933→940의 변경은10모듈/불변930파일이며 실제 W1 원래 owner에서 이 전체 Python 의존/SHA를 확인했다. 새 전체 설치/source 회전/중앙 rollout0·실제933/2611/source6 유지다.
+사전 검사1회는78,342ms 뒤 첫 file/VMA 쌍의 task-row/opening coverage 신원·ns-birth 조건에서 거절했다. 최종 finish/FD 허용 심사 미도달·정확 새 task/PID 재사용·stream 종류는 미수집이다. ELF hash5,276회/누적62.144초·owner current58회/71.536초·global collect0.473초를 분리 계측했다(inclusive 중첩/합산 금지). 원래 daemon exit0/parent done·2UID/RV 정리/Memory0·별도 readback/이전 로그2 보존이다. 관련4파일135수집/실행/통과(제품115/새 운영자20)·별도collect 동일·직전1,327 미가산/38 SHA 불변·이번 제품/TEST 변경0·현재 전수0다. 공식GET/source6·원문92/Unknown180/GPU2/원래 API·DB/PVC 보존·GPU/반환/정산 수용0이다.
+다음 **P1-O3/R2 전역 stream task 수명 결합과 불변 ELF 반복 비용 보정**이다. 새 task/재사용·공유/비공유·종료를 양성 원래 신원/완전 coverage로 연결하고, 완전 봉인 ELF의 원래 읽기 전용 pin 후보를 실패/경쟁/재시작/current·FD 정리와 검증한다. 아직 구현/성능 개선 수용이 아니다. mutable ELF/현재 권한 생략·비GPU whitelist·Unknown 우회0·940 공급/단독 관측 반복 gate 없이 필요한 변경본의 원래 native/독립 반환·실제P1/비영 정산/다중노드→동일P2/P3/RC다. 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 전역 host 관측 연결·관련1,327통과·실제 owner 인계 잔여
 
 [계약·실제 수준·다음](global-host-census.md) · [검증](../evidence/global-host-census-2026-11-03.json).
 PID 열거→pidfd 재개방 경쟁을 전역 task/file/VMA 보유 참조·완전 coverage/두 보호 cut/전후 birth·공유 사실로 보정해 admission/pre-grant에 연결했다. GPU 없는 일반 task의 cgroup 동결만 제거·보호 holder의 최종 birth/cgroup/기존 권한·strict 반환·중앙 회계는 유지한다. 관련25파일 **1,327수집/실행/통과·신규68**·별도collect1,327/실행0/동일 JUnit ID·38 SHA·Ruff14/mypy6·현재 프로젝트 전수0다.

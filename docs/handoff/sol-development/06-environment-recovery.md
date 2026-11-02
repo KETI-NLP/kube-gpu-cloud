@@ -1,6 +1,13 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 전역 관측·원래 owner 종료/2UID 정리·기존 설치 보존
+## v0.829 후속 현재 — 완전 Python940 실행 검증·원래 종료/이전 로그2 보존
+
+[정확한 영향·다음](../../design/complete-owner-handoff.md) · [검증](../../evidence/complete-owner-handoff-2026-11-03.json).
+같은 W1 boot/helper/권한·system namespace/native14·2611 prefix에서 원래 owner1수명을 검사했다. 불변930 root 소유/mode/SHA와 새 wheel의 변경10모듈을 자기 메모리에서 확인·전체940 Python 의존만 수용했다. 공개269917바이트/SHA를 argv 한도 때문에103356바이트로 압축·원문 길이/해시 검사·자격은 기존 Memory stage 분리다. 새 파일 설치/전체 node 공급 적용·GPU/root boundary 장착·서비스/reset/driver/reboot·노드/RBAC/DB/Unknown 변경0이다.
+실제 preflight78.342초 거절·slot/claim0/journal 불변·원래 daemon exit0/parent done·자기2UID/RV 정리/system quota0/Memory0·별도 원래 process/unit/cgroup/S1/route/빈 native root와 이전 로그2개 inode/bytes/SHA 보존을 확인했다. 첫 table 쌍 task-row/coverage 신원·birth 거절과 ELF hash5276/62.144초를 진단했다. PID/args/locals/원문은 계측하지 않았으며 정확 새 task/PID 재사용·stream 종류는 미확정이다.
+새 V6 각45자료/940파일·고정161도구/원래 public Go1409 복사·backup 공개9자료는 로컬 공급 수용이며 기존 설치933/2611/source6는 불변이다. 공식GET4/옛401×4/원문92·Unknown6/보류180/청구0/GPU예약2·원래 API/DB/PVC/Ready3/user-worker0/가드와 SQL66/lock/원본11/동결45/보존35DB를 유지했다. 관련135통과/새 운영자20·직전1,327 미가산/현재 전수0·첫 배포판 미완료다. 다음 task 수명 결합/불변 ELF 비용 후보의 current·실패/경쟁/재시작과 필요한 변경본 원래 인계이며, 이번 공급/관측을 반복 gate로 삼지 않는다.
+
+## v0.829 후속 이력 — 전역 관측·원래 owner 종료/2UID 정리·기존 설치 보존
 
 [영향·검증 수준·잔여](../../design/global-host-census.md) · [검증](../../evidence/global-host-census-2026-11-03.json).
 기존 승인 helper/boot/계정 아래 전체 전역 관측 각1회·program3/link3/iterator6씩/동시1/map·pin0·CPU buffer117,440,624바이트·일시 file/mm 참조와 mmap read lock 영향을 대조했다. W1/Spark 모두 전체 metadata와 자기 FD 복구 수용·GPU 호출/FD복제·서비스/reset/driver/reboot·RBAC/노드/DB 변경0이다.
