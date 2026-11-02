@@ -53,6 +53,7 @@ COMMANDS = frozenset(
         "--inspect-owned",
         "--check-owned",
         "--cleanup-owned",
+        "--detach-owned-root",
         "--invoke-owned-cri",
         "--serve-owned-native-cri",
         "--serve-owned-kubelet",
@@ -228,7 +229,8 @@ class _Custody:
         return now()
 
 
-def inputs(value):
+def inputs(value, *, root_cleanup=False):
+    check(type(root_cleanup) is bool)
     value = json.loads(canonical(value))
     shape(
         value,
@@ -284,7 +286,9 @@ def inputs(value):
     check(value["profile"] == PROFILE)
     value["startup"] = _startup_inputs(value["startup"])[0]
     if value["actor"] == "current-self":
-        check("orphan_keeper" in value)  # Explicit new cleanup SELF, never adopt old Root.
+        # Explicit post-parent cleanup SELF, never adopt the old creator/root.
+        # Other command decoders retain the original orphan-only restriction.
+        check("orphan_keeper" in value or root_cleanup)
     else:
         identity(value["actor"])
     sha(value["expected_snapshot_sha256"])
@@ -465,7 +469,10 @@ def execute(command, path, *, original_native=None):
     with ExitStack() as stack:
         custody = _Custody(stack)
         if original_native is None:
-            value = inputs(decode_json(custody.retain(path, 2 * 1024**2), PROFILE))
+            value = inputs(
+                decode_json(custody.retain(path, 2 * 1024**2), PROFILE),
+                root_cleanup=command == "--detach-owned-root",
+            )
         else:
             from gpu_platform_agent.runtime_native_fd_custody import OriginalNativeCustodian
 
@@ -479,6 +486,11 @@ def execute(command, path, *, original_native=None):
             "orphan_keeper" not in value
             or (command == "--cleanup-owned" and original_native is None)
         )
+        if command == "--detach-owned-root":
+            check(
+                set(value)
+                == {"profile", "startup", "actor", "expected_snapshot_sha256", "permissions"}
+            )
         actor = (
             ShimIdentity.inspect_kernel(os.getpid())
             if value["actor"] == "current-self"
@@ -498,7 +510,7 @@ def execute(command, path, *, original_native=None):
             journal,
             value,
             original_native=original_native,
-            cleanup_only=command == "--cleanup-owned",
+            cleanup_only=command in {"--cleanup-owned", "--detach-owned-root"},
             allow_open=inspect or command == "--cleanup-owned",
         )
         if orphan is not None:
@@ -554,8 +566,17 @@ def execute(command, path, *, original_native=None):
                 ),
             )
         else:
-            check(digest(snapshot) == value["expected_snapshot_sha256"])
-        link = None if inventory is None else _link_port(inventory)
+            if command != "--detach-owned-root":
+                check(digest(snapshot) == value["expected_snapshot_sha256"])
+        root_known = False
+        if command == "--detach-owned-root":
+            from gpu_platform_agent.runtime_root_owned_command import approval
+
+            check(inventory is not None and inventory["closed"])
+            root_known = approval(journal, snapshot, value["expected_snapshot_sha256"]) is not None
+        link = None if inventory is None or root_known else _link_port(inventory)
+        if command == "--detach-owned-root" and not root_known:
+            check(link is not None)
         p = value["permissions"]
         token = custody.retain(p["token_file"], 16384).decode().strip()
         check(token and not any(c.isspace() for c in token))
@@ -584,6 +605,26 @@ def execute(command, path, *, original_native=None):
             clock=custody.clock,
             link_pin_port=link,
         )
+        if command == "--detach-owned-root":
+            from gpu_platform_agent.runtime_root_owned_command import execute as detach_root
+
+            result = detach_root(
+                journal,
+                plan,
+                inventory,
+                snapshot,
+                actor=actor,
+                remote=remote,
+                custody=custody,
+                link_pin_port=link,
+            )
+            summary.update(
+                current_owned_verified=True,
+                root_detached=True,
+                snapshot_sha256=result["snapshot_sha256"],
+                root_cleanup=result,
+            )
+            return summary
         if inventory is None:
             from gpu_platform_agent.runtime_host_owned import _sandbox_permissions, cleanup_sandbox
             from gpu_platform_agent.runtime_sandbox_host_recovery import restore_owned_sandbox

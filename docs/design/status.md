@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — 현재940/source7 원래 준비2·751회귀 완료·중단 실행 복구부터
+# v0.829 후속 현재 — GPU 제어 root 정리 CLI·동일 입력 replay 구현·235회귀 통과
+
+[구현·공식 명령·실제 구분·다음](original-root-recovery-cli.md) · [검증](../evidence/original-root-recovery-cli-2026-11-03.json).
+기존 원래 부모 Known 종료 후의 pinned cgroup BPF root 정리 함수를 공식 `--detach-owned-root`에 연결했다. 현재 별도 SELF/모든 member의 CENTRAL Owned·기존 S1/lock/원래 kernel 검사를 유지한다. 정확한 마지막 Intent/Result 두 기록만 원래 승인 snapshot과 대조해 **동일 입력 Known replay는 writer/BPF0**, Unknown·임의 조상은 거절한다. 새 권위/allocator/회계기·강제 해제0이며 제품3모듈/TEST2파일을 변경했다.
+최종 관련12전체파일 **235수집/235실행/235통과·신규20**·별도collect235/실행0/동일 JUnit ID·실패/오류/skip/중복/잔여PG0·Ruff5/format5/mypy3·소스/시험12/후보941 SHA·audit160/이전200이다. 보정 전7/16/API38/경합1씩·중단177 중116완결통과/interrupt1·보정 선택3·직전751은 미가산·현재 전수 수집/실행0이다. 고정 도구161의 agent wheel436/import3/help·실제 `-m` entry help0/없는 입력 거절1을 수용했다.
+**개발 후보941(`491a5005c620`), 실제 설치는 두 노드/중앙940·source7 그대로**다. 새 CLI 실제 배포/실행0·실제 GPU/물리 반환/비영 정산 수용0이다. fresh GET4/원문92/현재 node·boot·helper/API/가드/gateway·Unknown6/보류180/청구0/exposure blocked/quota6개 cap2/reserved2·SQL66/lock/원본11/동결45/보존35DB 유지다. root 정리 이력은 물리 반환/fence 증거가 아니며 원래 이력이 없는 현재 Unknown을 해결한 것으로 보고하지 않는다.
+다음 **P1-O3/R2: 원래 creator 종료→부모 종료→root 정리의 남은 공식 운영·승인 snapshot 인계와 적용 가능한 독립 물리 제어/반환 수용**이다. 관련 보정을 묶어 필요한 공식 공급/실제 검증 후 현재 사용자 binding·정상 quota/예산의 GPU/LWS·관측/기존 비영 정산/다중노드→동일P2→P3/RC/최종 전수다. 끝난 author/packet/CPU 준비·별도 metadata gate 반복·Unknown/quota 우회·routine 재승인·선택 확대0·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 현재940/source7 원래 준비2·751회귀 완료·중단 실행 복구부터
 
 [실제 완료·정책 거절·다음](current-native-handoff.md) · [검증](../evidence/current-native-handoff-2026-11-03.json).
 기존 개발 전용 W1/Spark에서 현재940/source7/새 API의 author·전체 native packet을 원래 startup에 단회 인계했다. 이미지 준비 자식/FD 보유·Ready/current2·원래 close exit0/자격 정리2·4임시UID 조건 정리/system quota0·독립 readback2/Memory0/S1 operations0을 확인했다. 설치/FIRST/source CAS/중앙 rollout·제품/TEST 변경은 반복하지 않았다.

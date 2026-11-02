@@ -1,6 +1,13 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 현재940/source7 원래 준비 완료·독립 중단 복구부터
+## v0.829 후속 현재 — 원래 root 정리 공식 CLI·같은 승인 replay 완료
+
+[공식 계약·실제 구분·잔여](../../design/original-root-recovery-cli.md) · [검증](../../evidence/original-root-recovery-cli-2026-11-03.json).
+기존 post-parent root recovery를 `--detach-owned-root`로 연결했다. 원래 S1/닫힌 member/현재 SELF·Owned/lock/kernel을 재사용하고, 정확한 두 사건의 승인 계보로 동일 입력 Known replay를 writer/BPF0로 처리한다. Unknown·임의 조상·다른 origin·교체 원문은 거절·새 권위/회계/강제 해제0이다.
+개발941/agent wheel436·로컬12전체파일235수집/실행/통과·신규20·별도collect동일·Ruff5/mypy3/audit160·현재 전수0다. 실제는940/source7 유지·새 CLI 배포/실행0·GET4/원문92/Unknown6/보류180/청구0/quota6×cap2/reserved2/보호 자료 유지다. TEST PID1/BPF 양성을 실제 GPU/물리 반환으로 표시하지 않는다.
+**다음 P1-O3/R2:** 원래 creator 종료→부모 종료→root 정리의 공식 운영/승인 snapshot 인계와 현재 실제 기록에 적용 가능한 독립 물리 제어를 완결한다. 누락 이력·Unknown은 보존하고 관련 구현을 묶어 필요한 공급/실제 실패·경쟁·재시작→현재 사용자 binding/정상 예산의 GPU/LWS/관측/기존 중앙 비영 정산/다중노드→동일P2 API/CLI/worker→P3/RC/최종 전수다. 완료 author/packet/CPU·metadata 반복 gate/과거 Unknown 소급 정산/SQL·timeout·quota 우회/반복 승인/선택 확대0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 현재940/source7 원래 준비 완료·독립 중단 복구부터
 
 [실제 준비·정책 거절·남은 조건](../../design/current-native-handoff.md) · [검증](../../evidence/current-native-handoff-2026-11-03.json).
 현재940/source7/새 API의 author/전체 packet을 두 원래 startup에 단회 인계·이미지 자식 준비/FD 보유·Ready/current/close exit0×2·4임시UID 정리/system quota0·독립 readback2/Memory0/S1 operations0을 실제 확인했다. 관련21전체파일751수집/실행/통과·별도collect751/실행0/동일 ID·새0·21/940 SHA·audit200/이전406·현재 전수0다. 긴 시험 임시 경로 오류의 부분 결과와 최종 통과는 구분·미가산했다. 제품/TEST·배포/source 변경0·원문92/로그8/Unknown/DB/PVC/보호 자료 보존이다.

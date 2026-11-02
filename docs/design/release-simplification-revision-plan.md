@@ -1,6 +1,13 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 원래 전체 준비 수용·새 시작과 중단 복구 분리
+## v0.829 후속 현재 — 기존 root 복구의 공식 CLI 연결·정확 replay
+
+[구현·시험·실제 경계](original-root-recovery-cli.md) · [검증](../evidence/original-root-recovery-cli-2026-11-03.json).
+필수 root 정리에 별도 Python 조작이 필요하던 연결 누락을 기존 `restore_root_detach`/S1/현재 Owned/원래 kernel 경로를 재사용한 CLI로 보정했다. 다른 상태 권위나 회계기를 만들지 않았다. 출력만 잃은 Known은 정확한 Intent/Result 두 사건의 승인 계보와 현재 권한을 검사해 동일 입력으로 이력 replay하며, Unknown/임의 조상은 거절한다.
+제품3모듈/TEST2파일·개발941/agent wheel436·관련12전체파일235수집/실행/통과·신규20·별도collect동일·Ruff5/mypy3/audit160·현재 전수0다. 실제940/source7/원문/Unknown180/GPU2는 유지·새 CLI 실제 실행0이다. root 정리 metadata를 물리 반환이나 새 사용자 실행 권한으로 승격하지 않는다.
+다음은 원래 creator/부모 종료와 root 정리의 남은 공식 운영·snapshot 인계 및 적격 독립 물리 제어를 연결하는 것이다. 완료 CPU 준비를 반복하거나 과거 Unknown을 지워 통과시키지 않는다. 필요한 변경 공급/실제 수용→현재 사용자 GPU/LWS/관측/기존 비영 정산/다중노드→동일P2/P3/RC/최종 전수·첫 배포판 종료 조건을 유지한다. 선택 확대·새 회계기·routine 재승인0이다.
+
+## v0.829 후속 이력 — 원래 전체 준비 수용·새 시작과 중단 복구 분리
 
 [이번 실제 결과·다음](current-native-handoff.md) · [검증](../evidence/current-native-handoff-2026-11-03.json).
 전용 개발 클러스터의 현재940/source7/새 API 입력으로 원래 두 startup·이미지 준비 자식/FD·Ready/current/원래 close exit0·독립 대조를 수용했다. 4임시UID/자격 정리·S1 operations0/Memory0·751수집/실행/통과·새0·현재 전수0다. 제품/TEST·기존 배포/source 회전은 반복하지 않았다.
