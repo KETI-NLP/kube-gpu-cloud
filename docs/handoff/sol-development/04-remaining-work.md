@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 원래 핸들 사전 준비·실제 구성요소 수용·전체 수명 잔여
+## v0.829 후속 현재 — 현재 packet/전체 준비 수용·원래 실행 제어 인계 잔여
+
+[실제 수용·권한 경계·다음](../../design/operating-current-native-packet.md) · [검증](../../evidence/operating-current-native-packet-2026-11-02.json).
+현재5dc8/source3 기존 author/packet 연결과 두 노드 전체 원래 프레임 Ready/current/close/exit0·4UID 정리를 완료했다. 관련380수집/실행/통과·새0·audit142·현재 전수0·실제 사용자 admission/GPU/정산0·Unknown180/GPU2/원문 보존이다. 오래된 사용자 선언은 갱신하지 않았고 CPU 준비는 독립된 현재 운영자 권한이며 정상 사용자 실행에는 유효한 일반 실행 범위가 필요하다.
+**다음 필수 P1-O3/R2:** 원래 관리 daemon/creator와 native/인프라 제어를 같은 실행 수명에 인계·실제 실패/경쟁/재시작→같은 개발 GPU의 LWS/NRI/raw/archive/headACK·독립 allocation/반환 심사·기존 비영 정산·다중노드→동일P2 API/CLI/worker→P3 배포/복구/RC다. 완료 packet/설치/FIRST/source CAS/중앙 정렬을 반복하지 않는다. 기존 Unknown은 실제 적격 증거로만 해소하며 강제 SQL/timeout·quota/새 DB/별칭 우회·추가 GPU 필수/반복 승인/선택 확대0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 원래 핸들 사전 준비·실제 구성요소 수용·전체 수명 잔여
 
 [구현·실제 수준·다음](../../design/operating-infrastructure-custody.md) · [검증](../../evidence/operating-infrastructure-custody-2026-11-02.json).
 기존 native 프레임에 같은 원래 인프라 핸들/PID1 unit의 예약 전 준비와 current/poll/bind를 연결했다. 관련375수집/실행/통과·새29·실제 두 노드 최종 클래스/인프라3개씩·audit56·현재 전수0다. 전체 native startup 재실행/새 owner/물리 권위/host/GPU/정산0·Unknown180/GPU2/원문/제품 보존이다.

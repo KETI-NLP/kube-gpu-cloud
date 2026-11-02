@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — 원래 인프라 핸들 예약 전 준비·두 노드 실제 구성요소 수용
+# v0.829 후속 현재 — 현재 packet 연결·두 노드 전체 시작 준비 수명 수용
+
+[실제 범위·잔여·다음](operating-current-native-packet.md) · [검증](../evidence/operating-current-native-packet-2026-11-02.json).
+기존 author/packet에 현재933/5dc8·source4 revision3 입력을 연결했다. 같은 W1/Spark에서 새 원래 프레임의 인프라 핸들 보유·이미지 child 준비·Ready/current/close·원래 exit0 두 개와 자격 제거를 실제 수용했다. 임시 Pod/NetworkPolicy4개 원래 UID/RV 정리·system quota0·별도 helper의 S1 작업0/Memory mount0/기존 route·빈 native root를 대조했다. S1 header/route 계획은 실제 작성·보존했다. 사용자 admission/bind/activation·새 runtime owner·GPU/NRI·물리 반환/비영 정산0이다.
+관련10전체파일 **380수집/380실행/380통과·신규0**·별도 수집380/실행0·실패/오류/skip/중복/잔여PG0·source17 SHA·audit142·현재 전수0다. 제품/script/TEST 변경0·Ruff/mypy 이번 미실행·공식GET4/source3/옛401×4/92파일·Unknown180/GPU2/제품/중지0/가드2 보존이다. 만료된 사용자 선언의 TTL은 고치지 않았으며 CPU 준비의 현재 운영자 권한과 사용자 실행 권한을 분리했다. 실제 사용자 생성의 만료 거절은 기존 로컬 회귀에 포함·이번 실제 사용자 생성0이다.
+다음 필수 **P1-O3/R2 원래 관리 daemon/creator·native/인프라 제어 인계와 실제 실패/경쟁/재시작**→같은 개발 GPU의 LWS/NRI/raw/headACK·독립 심사/기존 비영 정산·다중노드→동일P2/P3/RC다. 정상 사용자 실행에는 유효한 일반 실행 범위·예산·실제 전향적 물리 gate가 필요하다. 완료 packet/설치/FIRST/source CAS/중앙 정렬 반복·Unknown 강제 해제/별칭 우회·추가 GPU 필수/반복 승인/선택 확대0·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 원래 인프라 핸들 예약 전 준비·두 노드 실제 구성요소 수용
 
 [구현·실제 수준·다음](operating-infrastructure-custody.md) · [검증](../evidence/operating-infrastructure-custody-2026-11-02.json).
 기존 시작 프레임에 원래 pidfd/실행 파일/cgroup·PID1 unit의 읽기 전용 준비와 current/poll/bind 재검사를 연결했다. 부분/close 실패·fork 거절·기존 정리 경계 유지·관련6전체파일 **375수집/375실행/375통과·신규29**·별도 수집375/실행0·실패/오류/skip/중복/잔여PG0·Ruff3/mypy1·audit56·현재 전수0다. 같은 두 RO helper에서 최종 클래스 원문·각 인프라3개/원래 PID1·같은 핸들 current/틀린 유효 unit 신원 거절/자기 정리를 실제 확인했다. 전체 native startup 재실행·새 owner·host/GPU/물리 권위/정산0·공식GET4/source3/옛401×4/92파일·Unknown180/GPU2/제품/중지0/가드2/GET4 보존이다.

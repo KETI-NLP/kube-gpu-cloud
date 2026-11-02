@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 읽기 전용 원래 핸들 준비·현재 설치/원문 유지
+## v0.829 후속 현재 — 전체 준비 정상 종료·원문/현재 설치 보존
+
+[실제 영향·정리·다음](../../design/operating-current-native-packet.md) · [검증](../../evidence/operating-current-native-packet-2026-11-02.json).
+같은 W1/Spark933/5dc8/source3 전체 원래 프레임을 새 요청으로 시작·Ready/current 후 원래 close1회씩/exit0·자격 제거했다. 임시 Pod/NetworkPolicy4개는 원래 UID/RV로 정리·system quota0다. S1 header/route 계획과 원래 transport 원문은 비공개 보존·S1 작업0/새 runtime owner0·별도 RO helper의 원래 프로세스 종료/Memory mount0/기존 route·빈 native root 확인이다. 비장착 stage 자리표시자는 root0755/빈 host 디렉터리로 보존했다.
+현재 packet은5dc8/source3이며 옛45e/source2 packet 혼용0·설치/FIRST/source CAS 재실행0이다. 만료 사용자 선언의 TTL 변경0·사용자 실행 권위0·현재 운영자 CPU bootstrap만 수용했다. source4/옛401×4·GET 권한4/API/DB/PVC/중지0/가드2·92파일/Unknown6/보류180/청구0/GPU2·SQL66/lock/원본11/동결45/보존35DB 유지·GPU/reset/driver/서비스 변경0·관련380통과/새0·audit142·현재 전수0다. 다음 원래 관리 daemon/creator·native/인프라 제어 인계/실제 실패·경쟁·재시작→실제P1→동일P2/P3/RC·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 읽기 전용 원래 핸들 준비·현재 설치/원문 유지
 
 [환경·경계·다음](../../design/operating-infrastructure-custody.md) · [검증](../../evidence/operating-infrastructure-custody-2026-11-02.json).
 예약 전 준비 객체는 원래 PID1 private stream·프로세스/cgroup 핸들만 보유하며 자기 읽기 전용 핸들만 닫는다. 프로세스/관리자 교체 시 재구성·서비스 중지·owner/GPU 권위 부여0이다. 같은 W1/Spark RO helper에서 최종 원문·각 인프라3개·같은 핸들 current/틀린 unit 신원 거절을 실제 검증했으나 전체 native startup 재실행은0이다.

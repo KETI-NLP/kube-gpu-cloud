@@ -1,6 +1,11 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 예약 전 원래 인프라 핸들·실제 구성요소 수용
+## v0.829 후속 현재 — 현재 packet·두 노드 전체 시작 준비 수용
+
+[실제 범위·다음](../../design/operating-current-native-packet.md) · [검증](../../evidence/operating-current-native-packet-2026-11-02.json).
+현재933/5dc8/source3를 기존 author/packet에 연결·두 노드 원래 프레임 Ready/current/close/exit0·자격 제거·4UID 정리·독립 S1 작업0/Memory mount0/기존 route·빈 native root를 수용했다. 관련10전체파일380수집/실행/통과·새0·audit142·현재 전수0·제품/script/TEST 변경0다. S1 header/route 계획은 실제 보존·GPU/member/물리 권위/정산0·Unknown180/GPU2/원문/제품 유지다. 사용자 TTL을 바꾸거나 만료 선언으로 admission하지 않았으며 CPU 준비는 현재 운영자 bootstrap 권한이다. 다음 P1-O3/R2 원래 관리 daemon/creator·native/인프라 인계/실제 실패·경쟁·재시작→실제P1→동일P2/P3/RC·완료 packet/설치 반복0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 예약 전 원래 인프라 핸들·실제 구성요소 수용
 
 [구현·수준·다음](../../design/operating-infrastructure-custody.md) · [검증](../../evidence/operating-infrastructure-custody-2026-11-02.json).
 원래 프로세스/cgroup 핸들·PID1 unit을 기존 프레임이 예약 전에 보유·current/poll/bind에서 재검사한다. 부분 정리/fork/stream·인프라 교체 거절·관련375수집/실행/통과·새29·두 노드 실제 최종 클래스·각 인프라3개/원래 PID1 검사·audit56·현재 전수0다. 전체 native startup 재실행/새 owner/host/GPU/정산0·Unknown180/GPU2/원문/제품 유지다. 다음 현재5dc8/source3 입력 연결→전체 native 수명·원래 제어 인계→실제P1→동일P2/P3/RC·완료 설치 반복/old45e packet 혼용0·첫 배포판 미완료다.

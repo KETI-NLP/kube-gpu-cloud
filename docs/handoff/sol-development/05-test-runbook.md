@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-02 현재 — 원래 핸들 준비·관련6파일375·실제 두 노드 구성요소
+## 2026-11-02 현재 — 현재 packet/전체 준비·관련10파일380·실제 두 노드 수명
+
+[실제·로컬·권한 구분](../../design/operating-current-native-packet.md) · [검증](../../evidence/operating-current-native-packet-2026-11-02.json).
+최종10전체파일380수집/380실행/380통과·신규0·별도 collect-only380/실행0·실패/오류/skip/중복/잔여PG0·경고2·source17 SHA 유지·audit142·현재 전수0다. 새/tmp PG만 사용·제품/script/TEST 변경0·Ruff/mypy 이번 미실행이다. 실제 두 노드 전체 원래 프레임 Ready/current/close/exit0·원래 핸들 정리/자격 제거/4UID 정리와 독립 S1 작업0/Memory mount0/기존 route·빈 native root/source3 설정을 대조했다. 초기 Ready 응답 대기는 같은 살아 있는 요청 관찰이며 재전송/새 owner0이다.
+만료 사용자 생성 거절·I/O 중 만료 재검사는 로컬 회귀이며 이번 실제 사용자 생성0이다. 기존 만료 선언의 TTL 변경0·CPU 준비만 현재 운영자 bootstrap 권한·GPU/물리 권위/정산0·Unknown180/GPU2/원문 유지다. 다음 원래 daemon/creator·native/인프라 인계/실제 실패·경쟁·재시작→실제P1→동일P2/P3/RC다.
+
+## 2026-11-02 이력 — 원래 핸들 준비·관련6파일375·실제 두 노드 구성요소
 
 [시험·실제 구분·다음](../../design/operating-infrastructure-custody.md) · [검증](../../evidence/operating-infrastructure-custody-2026-11-02.json).
 최종6전체파일375수집/실행/통과·신규29·별도 수집375/실행0·실패/오류/skip/중복/잔여PG0·경고2·source7 SHA 유지·Ruff3/mypy1·audit56·현재 전수0다.32 동시 current·교체/부분 실패·close 오류 시 전 정리·실제 fork2/부모 보존·poll 실패 선행 I/O0/bind 변경0을 검증했다. 초기364통과/5실패는 새 객체 누락 fixture 오류·초기21/중간372·374는 최종에 미가산이다.

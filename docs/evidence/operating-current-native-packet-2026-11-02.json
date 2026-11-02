@@ -1,0 +1,54 @@
+{
+  "date": "2026-11-02",
+  "base_commit": "99d7cfc2b7819cbd452156784b2a109bde14fc9a",
+  "scope": "P1-O3/R2 current 5dc8 source3 inputs and actual whole original CPU preparation lifetime",
+  "public_code_script_tests_modified": 0,
+  "final_related": {
+    "whole_files": 10, "collected": 380, "executed": 380, "passed": 380,
+    "new_tests": 0, "failure": 0, "error": 0, "skipped": 0, "duplicate": 0,
+    "tmp_PG_pidfiles": 0, "separate_collection": 380, "separate_collection_executed": 0,
+    "warnings": 2
+  },
+  "quality": {"source_pins_unchanged": 17, "ruff_mypy_rerun": false},
+  "actual": {
+    "nodes": 2, "whole_original_ready_current_close_exit0": 2,
+    "readonly_infrastructure_participants_per_node": 3,
+    "declared_SSAR_per_node": 34, "declared_GET_per_node": 10,
+    "source3_configs_exact_in_prepared_templates": true,
+    "original_FDs_namespace_credentials_closed": true,
+    "temporary_original_UID_RV_objects_cleaned": 4, "system_quota_zero": true,
+    "independent_RO_helper_readbacks": 2,
+    "S1_headers_and_route_plans_written_and_preserved": true, "S1_operations_each": 0,
+    "Memory_mounts_remaining": 0, "kubelet_route_unchanged": true, "native_root_empty": true,
+    "user_admission_bind_activation_or_runtime_owner": false,
+    "GPU_BPF_NRI_or_nonzero_settlement": false, "physical_or_settlement_authority": false
+  },
+  "authority_separation": {
+    "CPU_preparation_uses_current_original_operator_bootstrap": true,
+    "user_placement_expires_at": "2026-11-02T07:29:46.695297Z",
+    "user_placement_TTL_rewritten": false,
+    "Ready_received_after_user_declaration_expiry": true,
+    "expired_user_declaration_used_as_execution_grant": false,
+    "public_customer_expiry_gates_modified": false,
+    "expired_customer_rejection_coverage": "local regression only, no actual customer creation this increment"
+  },
+  "preserved": {
+    "Unknown_revision": 6, "reservation_active": true,
+    "held_microcredits": "180", "charged_microcredits": "0", "reserved_GPU_each_bucket": 2,
+    "official_CLI_GETs": 4, "current_source_revision3": 4, "old_revision2_credentials_401": 4,
+    "original_files_verified": 92, "product_API_DB_PVC_and_paused_consumers": true,
+    "existing_named_GET_grants": 4, "SQL001_066_uv_lock_original11_frozen45": true,
+    "legacy35DB_started_or_migrated": false, "node_and_central_933_5dc8_payload_changed": false
+  },
+  "private_evidence_root": ".local/regression-evidence/operating-current-native-packet-20261102",
+  "audit_references": 142,
+  "audit_sha256": "fb9034d4707340f24ba84d407a546b9b17c9655387772cabda4faa626be472fa",
+  "previous_full_audit_sha256": "f44230f044f054ac7da8cc37805d61572daeae814464c7f0d6d53ae0ff20cdb2",
+  "next": [
+    "original managed daemon creator native infrastructure control handoff with actual failure race restart",
+    "actual GPU LWS NRI archive headACK independent allocation return review existing nonzero settlement multi-node",
+    "same-install P2 API CLI worker journey then P3 deployment recovery RC full regression"
+  ],
+  "current_full_project_collection_or_regression": false,
+  "first_release_complete": false
+}
