@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 원래 helper의 task/table CPU 검증·자기 수명 정리
+## v0.829 후속 현재 — 실제 인프라/RKE2 관측 종료·원래 서비스/제품 보존
+
+[영향·잔여](../../design/task-file-infrastructure.md) · [검증](../../evidence/task-file-infrastructure-2026-11-02.json).
+현재 W1/Spark 원래 boot/helper/계정/exec 권한 아래 공개4모듈을 메모리 실행·원래 인프라6/RKE2 1의 보유 pidfd metadata7관측/자기 FD 복구7을 확인했다. 총 program/link14/iterator28·map/pin/상시 hook0·일시 file 참조 영향을 기존 승인과 대조했다. GPU 호출/FD복제/reset/driver/reboot·서비스/host파일/노드/RBAC/DB 변경0·새 설치/source 회전/중앙 rollout0다.
+전체 host membership6호출 중 W1 3거절/1완료·Spark2완료/동일이다. FD나 membership 양성은 owner 전체 census/물리 반환/정산이 아니다. 공식GET4/source6/옛401×4/원문92·Unknown6/보류180/청구0/GPU예약2·원래 API/DB/PVC/Ready3/user-worker0/가드·933/2611·SQL66/lock/원본11/동결45/보존35DB 보존·audit21·이번 pytest0/직전1,159 미가산·현재 전수0다. 다음 허용과 별개인 일반 host 원래 metadata reader 연결·membership 경쟁 보정/실제 owner/native 수용→실제P1→동일P2/P3/RC·현 한정 연결 재배포/Unknown 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 원래 helper의 task/table CPU 검증·자기 수명 정리
 
 [실제 영향·잔여](../../design/task-file-census.md) · [검증](../../evidence/task-file-census-2026-11-02.json).
 원래 W1/Spark boot/helper/계정/exec 권한을 전후 확인·제품4모듈을 자기 메모리에서 실행했다. 자기 CPU 자식1개씩/4 TID·자기 thread2개 CLONE_FILES unshare·안정/FD 변동4수집·원래 child exit0/자기 FD 집합 복구·churn 중첩2회다. 총 program8/익명 link8/iterator16·map/pin/상시 hook0·GPU/host파일/서비스/노드/RBAC/DB 변경0·새 설치/source 회전/중앙 rollout0이다. file callback의 일시 참조가 실제 GPU의 마지막 fput을 늦출 수 있음을 다음 실제 영향 범위에 포함하며 이번에는 자기 CPU FD만 사용했다.

@@ -1,6 +1,11 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — task/FD-table admission 연결·실제 두 노드 CPU 검증
+## v0.829 후속 현재 — 실제 인프라6/RKE2 관측·일반 host 연결 결함 확인
+
+[실제 검증·다음](../../design/task-file-infrastructure.md) · [검증](../../evidence/task-file-infrastructure-2026-11-02.json).
+같은 승인 두 노드 인프라6개/RKE2 1개 원래 핸들의 metadata7관측/FD 복구를 수용했다. 전체 host inventory6컷은3완료/3거절·실제 전체 owner admission/GPU/반환/정산0이다. 제품/TEST 변경0·이번 pytest0/직전1,159 미가산·30 SHA/audit21·현재 전수0·실제2611/source6/원문92/Unknown180/GPU2 보존이다. 다음 P1-O3/R2 허용 목록과 별개인 일반 host 원래 metadata 핸들/커널 reader 연결 + 전체 task membership 경쟁 보정·실패/경쟁/재시작·원래 owner/native 실제 수용→필요한 전체 공급/적용·실제P1/비영 정산/다중노드→동일P2/P3/RC다. 현 한정 연결 재배포/Unknown 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — task/FD-table admission 연결·실제 두 노드 CPU 검증
 
 [구현·실제 수준·다음](../../design/task-file-census.md) · [검증](../../evidence/task-file-census-2026-11-02.json).
 원래 인프라 pidfd에 task birth·공유/비공유/양성 빈 table 관측을 결합해 admission/pre-grant에 연결·strict 반환/전체 host current 유지다. W1/Spark 자기 CPU4수집/4 TID·FD 복구/exit0·churn 중첩2회 실제 수용·관련21파일1,159수집/실행/통과·신규61·Ruff11/mypy6/audit29·현재 전수0다. 전체 host/인프라 admission·GPU/물리 반환/정산0·새 실제 배포0·기존2611/source6/원문92/Unknown180/GPU2/제품 보존이다. 다음 P1-O3/R2 연결된 전체의 원래 인프라/host census·native 인계 실제 실패/경쟁/재시작→필요한 고정 전체 공급/적용·독립 반환·실제P1/비영 정산/다중노드→동일P2/P3/RC다. 기본 CPU/구성요소만 별도 설치 반복·Unknown 우회0·첫 배포판 미완료다.

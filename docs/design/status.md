@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — task/FD-table 관측·admission 연결 구현·두 노드 실제 검증
+# v0.829 후속 현재 — 실제 인프라6/RKE2 관측 수용·일반 host 경로 연결 잔여
+
+[실제 검증·정확한 잔여](task-file-infrastructure.md) · [검증](../evidence/task-file-infrastructure-2026-11-02.json).
+같은 승인 두 노드의 원래 인프라6개와 W1 이전 FD 실패 RKE2 PID의 현재 보유 핸들에서 새 커널 reader를 단회 검증했다. 7관측 수용·task alias139/RKE2 49 TID·FD alias33,614·자기 FD 집합 복구7·program/link14/iterator28·map/pin/서비스/GPU/host파일/DB 변경0이다. 전체 host membership cut6회는3완료/3거절·Spark2,874 일치/W1 PID 열거·집합 경쟁 거절이다. 실제 원래 owner admission/GPU/물리 반환/정산 수용은0이다.
+제품/script/TEST 변경0·이번 pytest 수집/실행/통과0·직전1,159의30 SHA만 불변 검증/미가산·기반4,817/audit21·현재 전수0다. 공식GET4/source6/옛401×4/원문92·Unknown6/보류180/청구0/GPU예약2·원래 중앙/DB/PVC·실제933/2611 보존이다.
+다음 **P1-O3/R2 일반 host의 원래 metadata-only 핸들/커널 FD reader 연결 + 전체 task membership 경쟁 보정**이다. 현재 새 reader는 허용 인프라3개에만 연결돼 RKE2는 여전히 기존 reader를 쓴다. 관측 대상을 늘려도 GPU 허용은 기존 심사만 사용하며 전체 FD/VMA/current·strict 반환 유지·실패/경쟁/재시작·원래 owner/native 실제 수용과 필요한 전체 공급/적용을 묶는다. 현 한정 연결 그대로 재배포·허용 목록/Unknown 우회0→실제P1/비영 정산/다중노드→동일P2/P3/RC·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — task/FD-table 관측·admission 연결 구현·두 노드 실제 검증
 
 [구현·실제 수준·다음](task-file-census.md) · [검증](../evidence/task-file-census-2026-11-02.json).
 원래 보유 인프라 pidfd에 task birth cut·공유 테이블 비교·file 두 cut·양성 빈 테이블 검사를 결합해 admission/pre-grant에 연결했다. 같은 census의 동일 인프라 alias만 중복 제거하고 최종 권한/current·전체 task/FD/VMA·strict 반환은 유지한다. W1/Spark 자기 CPU 자식2개/4 TID·총4수집에서 공유/비공유/빈 테이블·FD 집합 복구/exit0·churn 중첩2회를 실제 수용했다. 전체 host/실제 인프라 pre-grant·GPU/물리 반환/정산 수용은0이며 새 실제 배포0다.

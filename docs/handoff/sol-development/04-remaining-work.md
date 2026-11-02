@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — task/FD-table 연결 완료·원래 인프라 실제 수용 잔여
+## v0.829 후속 현재 — 인프라6/RKE2 관측 수용·일반 host reader 연결부터 보정
+
+[실제 수준·남은 연결](../../design/task-file-infrastructure.md) · [검증](../../evidence/task-file-infrastructure-2026-11-02.json).
+같은 승인 두 노드 인프라6/RKE2 1의 원래 pidfd metadata7관측 수용·자기 FD 복구7·host inventory6컷 중3완료/3거절이다. GPU/whole-host 원래 owner admission/물리 반환/정산0·제품/TEST 변경0·이번 pytest0/직전1,159 미가산·30 SHA/audit21·현재 전수0·기존2611/source6/원문92/Unknown180/GPU2 보존이다.
+**다음 P1-O3/R2:** 일반 host의 원래 metadata-only process 핸들에도 커널 FD reader를 연결하고 전체 membership 경쟁을 함께 보정한다. 현재 인프라3개에만 연결돼 이전 실패 RKE2는 기존 reader를 쓰므로 그대로 재배포하지 않는다. GPU 허용과 관측을 분리·strict 반환/current 유지·실패/경쟁/재시작·원래 전체 FD/VMA/owner/native 실제 수용/필요한 전체 공급·적용→독립 반환/실제 GPU/LWS/비영 정산/다중노드→동일P2/P3/RC다. 누락 무시/허용 목록/Unknown 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — task/FD-table 연결 완료·원래 인프라 실제 수용 잔여
 
 [구현·실제 구분·다음](../../design/task-file-census.md) · [검증](../../evidence/task-file-census-2026-11-02.json).
 원래 인프라 pidfd의 task birth·공유/비공유/양성 빈 테이블 검사를 admission/pre-grant에 연결했다. 최종 current/전체 host task·VMA/strict 반환 유지·관련21파일1,159수집/실행/통과·신규61·Ruff11/mypy6/audit29·현재 전수0다. 같은 W1/Spark 자기 CPU4수집/4 TID·공유/비공유/빈 테이블·FD 복구/exit0·churn 중첩2회를 실제 수용했다. 전체 인프라/host admission·GPU/물리 반환/정산0·보정본 실제 미배포·기존2611/source6/원문92/Unknown180/GPU2 보존이다.

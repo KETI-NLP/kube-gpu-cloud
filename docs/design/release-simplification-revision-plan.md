@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — task/table 관측 연결·한 census의 중복 검사 축소
+## v0.829 후속 현재 — 실제 실패 경로까지 관측 reader 연결 범위 보정
+
+[실제 원인·후속](task-file-infrastructure.md) · [검증](../evidence/task-file-infrastructure-2026-11-02.json).
+새 reader의 실제 인프라6/RKE2 1 관측은 모두 수용됐지만 현재 제품 연결은 인프라3개 한정이라 이전 실패 RKE2는 기존 reader를 쓴다. 전체 membership도 W1에서 별도 경쟁 거절이다. 따라서 한정 연결을 그대로 설치/source 회전/중앙 정렬한 뒤 같은 실패를 재현하는 gate를 만들지 않는다.
+다음 일반 host 원래 metadata-only 핸들과 GPU 허용 목록을 분리해 연결·전체 membership 경쟁 보정/완전 coverage·실패/경쟁/재시작·원래 owner/native 실제 수용과 필요한 전체 공급/적용을 묶는다. RKE2/root whitelist·누락 무시/반복 통과·Unknown 우회/새 회계기0·실제P1/비영 정산/다중노드→동일P2/P3/RC다. 이번 제품/TEST 변경0·pytest0/직전1,159 미가산·실제7관측/audit21·원문92/Unknown180/GPU2 보존·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — task/table 관측 연결·한 census의 중복 검사 축소
 
 [구현·실제 경계·다음](task-file-census.md) · [검증](../evidence/task-file-census-2026-11-02.json).
 원래 보유 인프라만 task birth/file cut·공유/비공유/양성 빈 테이블 관측으로 연결했다. 한 census의 동일 PID/cgroup/device 허용 검사를 중복 제거하되 최종 current·TID/cgroup/전체 host/VMA·strict 반환은 유지한다. 별도 whitelist/회계기/새 승인 gate0·관련1,159통과/새61·Ruff11/mypy6/audit29·실제 자기 CPU4수집/빈·private/shared/churn 중첩2회다. 전체 host/인프라 admission·GPU/반환/정산0·새 실제 배포0·현재 전수0·Unknown180/GPU2/원문92 보존이다.

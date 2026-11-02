@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-02 현재 — task/FD-table census·관련21파일1,159/새61
+## 2026-11-02 현재 — 실제 인프라/RKE2 7관측·membership 실패와 별도 기록
+
+[실제/이전 pytest 구분](../../design/task-file-infrastructure.md) · [검증](../../evidence/task-file-infrastructure-2026-11-02.json).
+실제 원래 인프라6/RKE2 1의 table 관측7회 수용·task alias139·RKE2 49 TID/FD alias33,614·자기 FD 복구7·program/link14/iterator28/map/pin0이다. 전체 membership은6호출/3완료/3거절·누락이나 실패를 양성으로 바꾸지 않았다. owner 전체 FD/VMA/admission/GPU/물리 반환/정산 수용0이다.
+이번 제품/script/TEST 변경0·pytest 수집/실행/통과0·Ruff/mypy 재실행0·직전1,159의30 SHA 불변만 검증/통과 수 미가산·기반4,817/직전 audit29/이번 audit21 검증·현재 프로젝트 전체 수집/전수0다. 다음 일반 host 원래 metadata 핸들/reader 연결·전체 task membership 경쟁 보정의 실패/경쟁/재시작과 원래 owner/native 실제 수용을 시험한다. 현재 인프라3개 한정 연결 그대로 재배포하지 않는다.
+
+## 2026-11-02 이력 — task/FD-table census·관련21파일1,159/새61
 
 [시험·실제 경계](../../design/task-file-census.md) · [검증](../../evidence/task-file-census-2026-11-02.json).
 최종21전체파일1,159수집/실행/통과(제품 TEST1,151/운영자8)·신규61=새파일58+기존 인프라3·373.99초·별도collect1,159/실행0/동일 JUnit ID·실패/오류/skip/중복/잔여PG0·경고2·관련30 SHA·Ruff check/format11/mypy6·audit29다. raw detector58은 새 파일만 세며 불변 보존·실제 신규 ID 차집합61 별도 기록·예비325/직전323·1,007 미가산·현재 프로젝트 전체 수집/전수0·새/tmp fixture만/보존35DB 접근0이다.
