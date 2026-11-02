@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 원래 사전 검사 통과·세 수명 종료/6UID 정리 수용
+## v0.829 후속 현재 — 두 노드940/source7/중앙 정렬·17임시UID 정리
+
+[현재 환경·실제 경계·다음](../../design/runtime-observation-deployment.md) · [검증](../../evidence/runtime-observation-deployment-2026-11-03.json).
+동일 개발 W1/Spark의 원래 UID/boot/helper·권한을 확인해 새 `/var/lib/gpu-platform/runtime-pilot-3a107d6a0ea726a6459ad3ca8bb44579`에 각45자료/940파일을 공식 단회 설치·별도 helper로 옛933/manifest40·55/source328·329까지 대조했다. FIRST/layout/key/CNI 공개자료 준비·원래4ID CAS6→7/옛401×4·중앙 image `local-v0829-operating-3a107d6a0ea7` 실제 TLS import/CPU smoke/원래5대상 CAS·Ready3/사용자 worker0을 수용했다. 새 API Pod는 `gpu-platform-api-75d4d98cf8-5wpzm`/UID `775ce060-7ba2-4fb2-b5a4-a040cff60c50`이며 후속 current 입력을 갱신한다. 과거 API pin을 재사용하지 않는다.
+설치4/FIRST4/source4/import·smoke5=17원래 임시UID 정리/system quota0·source657/새82·원문92·과거 닫힌 owner/S1/프로세스/unit/cgroup/route/빈 native root/Memory0·로그8 inode·bytes·SHA 보존이다. 원래 DB/PVC/분리gp_api verify-full READONLY·GET4/가드2/gateway0·Unknown180/청구0/GPU2·SQL66/lock/원본11/동결45/보존35DB 비기동 유지·관련2,044통과/현재 전수0·audit406이다. 새 RBAC·reset/드라이버/재부팅/서비스중지0·새940 native/root/GPU/반환/정산 수용0이다. 다음 같은 새 설치/source7/새 API의 현재 원래 author/native 실행 인계·실패/경쟁/재시작→실제P1→동일P2/P3/RC·첫 배포판 미완료다. routine 재승인·완료 gate 반복·Unknown/quota 우회는 없다.
+
+## v0.829 후속 이력 — 원래 사전 검사 통과·세 수명 종료/6UID 정리 수용
 
 [영향·실제 범위·다음](../../design/transient-table-provenance.md) · [검증](../../evidence/transient-table-provenance-2026-11-03.json).
 동일 승인 W1 boot/helper/system namespace/native14/Memory stage/2611 prefix를 매 수명 대조·유효940/변경11/불변929를 원래 owner 메모리에서 검사했다. metadata program3/link 최대6/map·pin0·같은112MiB 버퍼/기존 기한·행 상한이며 프로그램/ABI/권한/서비스/노드 변경0이다. 코드3종 각1회 중 최종118.553초 사전 검사만 통과·중간2거절은 별도다. root boundary slot/claim0/journal 불변·GPU/사용자 호출0·세 daemon exit0/parent done·총6UID/RV 정리/Memory0/제어 exit0을 확인했다.

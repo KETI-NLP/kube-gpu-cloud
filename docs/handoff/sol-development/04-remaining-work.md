@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 실제 원래 사전 검사 통과·변경 전체 공식 적용/인계부터
+## v0.829 후속 현재 — 수정940 설치/source7/중앙 완료·같은 원래 실행 인계부터
+
+[실제 수용·미완료 경계](../../design/runtime-observation-deployment.md) · [검증](../../evidence/runtime-observation-deployment-2026-11-03.json).
+두 노드 각45자료/940파일 공식 설치/별도 대조·FIRST·원래4ID CAS6→7/정확 replay/FIRST16CLI/옛401×4·중앙 동일940 offline검사/TLS import/실제 CPU smoke·원래5UID대상 CAS/재실행replace0·Ready3/사용자 worker0을 완료했다. 관련43전체파일2,044수집/실행/통과·새0·별도collect 동일·현재 전수 미실행·audit406·17임시UID 정리·657/새82 source/원문92/과거 닫힌 owner·로그8/Memory0·Unknown180/GPU2/DB/PVC/보호 자료 유지다.
+**다음 P1-O3/R2:** 같은 새 설치/source7/새 API의 현재 author·bootstrap/native 입력을 원래 실행 수명에 인계한다. 현재 사용자 binding/권한·정상 quota/예산·독립 제어의 실패/경쟁/재시작→실제 GPU/LWS/NRI/raw/archive/headACK·독립 allocation/fence/반환·기존 중앙 비영 정산/다중노드→동일P2 공식 API/CLI/worker 여정→P3/RC/최종 전수를 수용한다. 새940 native/root 장착/실제 GPU·반환·정산은 아직 미완료다. 끝난 설치/FIRST/source/중앙 정렬·단독 metadata를 다시 독립 gate로 반복하지 않고, 만료 plan/과거 Ready·FD 채택·Unknown SQL/timeout/별칭/quota 우회·routine 재승인·선택 확대0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 원래 사전 검사 통과·변경 전체 공식 적용/인계부터
 
 [계약·실제 수준](../../design/transient-table-provenance.md) · [검증](../../evidence/transient-table-provenance-2026-11-03.json).
 현재 closing task와 historical 관측을 구분·행/미관측 flag 보존·보호 권한/strict 반환/회계 유지다. 관련29파일1,442수집/실행/통과·신규24/43 SHA/Ruff5/mypy3·현재 전수 미실행이다. 최종 원래 W1 owner 유효940 단회118.553초 사전 검사 통과·중간 소스78.068/78.103초 거절2회는 미가산이다. 세 정상 종료/총6UID 정리·독립 readback/총 로그8·GET/source6/원문92/Unknown180/GPU2/원래 DB/PVC/보호 자료 보존·새 전체 설치/GPU/정산0이다.

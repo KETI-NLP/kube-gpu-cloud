@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 현재 task와 historical 관측 분리·원래 사전 검사 수용
+## v0.829 후속 현재 — 변경940 실제 공급·source7/중앙 정렬 완료
+
+[실제 결과·다음 경계](runtime-observation-deployment.md) · [검증](../evidence/runtime-observation-deployment-2026-11-03.json).
+직전 사전 검사 수용 뒤 단독 관측 gate를 반복하지 않고 필요한 전체940 공급·두 노드 실제 설치/독립 대조/FIRST·원래4ID CAS6→7/옛401×4·동일 중앙 image 실제 import/CPU smoke/원래5대상 CAS/replay replace0·Ready3/사용자 worker0을 완료했다. 새 설치본 관련2,044수집/실행/통과·신규0·17임시UID 정리·기존 자료/Unknown/DB/PVC 보존이다. 등록/빈 ACK/CPU 기동을 물리 권위로 승격하지 않았다.
+다음 같은 설치/source7/새 API의 현재 author·bootstrap/native 입력을 원래 실행 수명에 인계·실패/경쟁/재시작→현재 사용자 실제 GPU/LWS/독립 allocation/fence/반환·기존 비영 정산/다중노드→동일P2/P3/RC/최종 전수다. 끝난 설치/FIRST/source/중앙·metadata 반복 gate·routine 재승인·Unknown/quota 우회·선택 확대 없이 첫 배포판 종료 조건을 유지한다. 새940 native/root/GPU/반환/정산 수용은 아직0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 현재 task와 historical 관측 분리·원래 사전 검사 수용
 
 [변경 근거·계약·다음](transient-table-provenance.md) · [검증](../evidence/transient-table-provenance-2026-11-03.json).
 실제 원래 owner의 후행 cut에서 직접 행 상대 표 조건과 opening-mm gap을 차례로 확인·현재 closing task와 과거 관측을 구분했다. 모든 실제 행·opening 사실/미관측 flag를 보존하며 현재 task와 보호 행의 기존 요구는 유지한다. root 장착은 호스트 GPU 접근에 영향을 주므로 사전 검사를 삭제하는 단순화는 채택하지 않았다. 반환/권한·중앙 회계도 변경하지 않았다.

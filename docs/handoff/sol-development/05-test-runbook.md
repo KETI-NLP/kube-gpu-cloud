@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-03 현재 — 관측 provenance·최종1,442/신규24·실제 사전 검사 수용
+## 2026-11-03 현재 — 새 설치본 관련2,044통과·실제940/source7/중앙 정렬
+
+[시험·실제 수준·다음](../../design/runtime-observation-deployment.md) · [검증](../../evidence/runtime-observation-deployment-2026-11-03.json).
+새 wheel-only 설치940의 관련38전체파일1,711/406.11초 + material5전체파일333/227.48초 = 중복0인2,044수집/실행/통과다. 제품2,036/운영자8·신규0·별도collect2,044/실행0/동일ID와 JUnit·시험43/설치940 전후SHA·source bridge없음·실패/오류/skip/잔여PG0·각 경고2종이다. FIRST122는1,711에 포함하며 이전1,442통과를 가산하지 않는다. 새/tmp PostgreSQL만·보존35DB 비기동·현재 전수 수집/실행0다.
+실제 두 노드 공식 설치/독립 대조/FIRST·원래4ID CAS6→7/replay/FIRST16CLI/옛401×4·같은940 중앙 offline검사/import/ref-content/CPU smoke·원래5대상 CAS/재실행replace0·Ready3/worker0/독립 DB TLS·17임시UID 정리·보호 자료 보존을 별도로 수용했다. audit406·제품/TEST 변경0이다. 아직 새940 native/root 장착/GPU/반환/비영 정산 수용은 아니다. 다음 같은 설치/source7/새 API의 현재 원래 실행 인계·실패/경쟁/재시작→실제P1/동일P2/P3/RC/최종 전수이며 완료 gate를 반복하지 않는다.
+
+## 2026-11-03 이력 — 관측 provenance·최종1,442/신규24·실제 사전 검사 수용
 
 [시험 계약·실제 구분·다음](../../design/transient-table-provenance.md) · [검증](../../evidence/transient-table-provenance-2026-11-03.json).
 최종29전체파일1,442수집/실행/통과·신규24=제품1,434/운영자8·370.65초·별도collect1,442/실행0/JUnit 동일 ID·43 SHA·실패/오류/skip/중복/잔여PG0·경고2종·Ruff check/format5/mypy 제품3다. 고정 실패 분류·직접 행/opening-only 미관측 표 보존·closing/보호 행/위조 provenance 거절·기존 실제 CPU pidfd/실패/경쟁/재시작을 확인했다. BTF/Root/BPF 포트는 TEST·새/tmp fixture만/보존35DB 시작0·현재 전수 미실행이다. 중간151/161/166·이전 소스1,437통과/단독 probe는 미가산이다. 로컬 공개 보고서 O_EXCL 이름 충돌2회는 host 효과 전·기존 공개2파일 바이트 검증/덮어쓰기0으로 분리했다.

@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — historical/closing 관측 분리·실제 원래 owner 사전 검사 통과
+# v0.829 후속 현재 — 수정940 실제 두 노드 설치·source7/중앙 정렬 완료
+
+[실제 완료·경계·바로 다음](runtime-observation-deployment.md) · [검증](../evidence/runtime-observation-deployment-2026-11-03.json).
+제품/TEST 변경0·새7wheel/31의존·양 아키텍처 V6 각45자료/940파일을 공식 공급·두 노드 단회 설치/독립 대조·FIRST를 수용했다. 원래 네 source ID CAS6→7/정확 replay/FIRST16CLI/옛401×4·657과 새82파일 보존·중앙 동일940 offline검사/TLS import/실제 CPU smoke·원래5대상 CAS/replay replace0·Ready3/사용자 worker0까지 완료했다. 설치4/FIRST4/source4/import·smoke5=17UID 조건부 정리·system quota0다.
+새 wheel-only 환경의 관련43전체파일 **2,044수집/실행/통과**(1,711+333/중복0·제품2,036/운영자8·새0)·별도collect2,044/실행0/동일 JUnit ID·43시험/940설치 SHA·실패/오류/skip/잔여PG0·현재 전수 미실행이다. audit406·이전172/이전333참조 검사·원문92/닫힌 owner·로그8/Memory0·GET4/Unknown180/GPU2/원래DB/PVC/SQL66/lock/원본11/동결45 유지다. 새 API Pod는 `gpu-platform-api-75d4d98cf8-5wpzm`이며 이후 current 입력을 갱신한다.
+다음 **P1-O3/R2: 이 설치940/source7/새 API의 현재 author·bootstrap/native 입력을 같은 원래 실행 수명에 인계**하고 현재 사용자 binding/권한·정상 quota/예산·독립 allocation/fence/반환의 실패/경쟁/재시작→실제 GPU/LWS/관측/기존 비영 정산/다중노드→동일P2/P3/RC/최종 전수를 진행한다. 새940 native/root 장착/GPU/반환/비영 정산은 아직 수용0·첫 배포판 미완료다. 끝난 설치/FIRST/source/중앙·단독 metadata gate 반복·routine 재승인·Unknown/quota 우회·선택 확대0다.
+
+# v0.829 후속 이력 — historical/closing 관측 분리·실제 원래 owner 사전 검사 통과
 
 [구현·실제 수용·다음](transient-table-provenance.md) · [검증](../evidence/transient-table-provenance-2026-11-03.json).
 관측한 일시 행/opening-only 사실은 보존하고 미관측 상대 표를 빈 표·종료로 추정하지 않는다. closing task의 완전 표·보호 행의 closing 신원/기존 권한·두 보호 cut·단회 finish를 유지한다. 기존 admission consumer도 provenance를 재검사·strict 반환/독립 end/중앙 회계는 불변이다. 관련29전체파일 **1,442수집/실행/통과·신규24**·별도collect1,442/실행0/JUnit 동일·43 SHA/Ruff5/mypy3·현재 프로젝트 전수 미실행이다.

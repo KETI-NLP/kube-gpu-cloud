@@ -1,6 +1,11 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 관측 provenance 분리·관련1,442통과·실제 사전 검사 수용
+## v0.829 후속 현재 — 수정940 두 노드 실제 설치/source7/중앙 정렬 완료
+
+[현재 실제 범위·다음](../../design/runtime-observation-deployment.md) · [검증](../../evidence/runtime-observation-deployment-2026-11-03.json).
+새7wheel/31의존·V6 각45자료/940파일을 두 노드 공식 단회 설치/독립 대조·FIRST·원래4ID CAS6→7/replay/FIRST16CLI/옛401×4·중앙 동일940 offline검사/실제 TLS import/CPU smoke·원래5대상 CAS/replay replace0·Ready3/사용자 worker0까지 수용했다. 관련43전체파일2,044수집/실행/통과·제품2,036/운영자8·새0/별도collect 동일·현재 전수 미실행·audit406·17임시UID 정리다. 옛657/새82 source·원문92/닫힌 owner·로그8/Memory0·GET4/Unknown180/GPU2/DB/PVC/SQL66/lock/원본11/동결45 유지다. 다음 P1-O3/R2 같은 설치/source7/새 API의 현재 author·bootstrap/native 원래 실행 인계/실패·경쟁·재시작→현재 사용자 실제 GPU/LWS/독립 심사/기존 비영 정산·다중노드→동일P2/P3/RC/최종 전수다. 새940 native/root 장착/GPU/반환/정산은 미수용·첫 배포판 미완료이며 완료 gate 반복/추가 routine 승인은 없다.
+
+## v0.829 후속 이력 — 관측 provenance 분리·관련1,442통과·실제 사전 검사 수용
 
 [현재 계약·실제 범위·다음](../../design/transient-table-provenance.md) · [검증](../../evidence/transient-table-provenance-2026-11-03.json).
 일시 행/opening-only 사실과 미관측 표를 보존·현재 closing task 완전 표/보호 행 신원·기존 권한/두 보호 cut/strict 반환/중앙 회계를 유지했다. 관련29파일1,442수집/실행/통과·신규24/43 SHA/Ruff5/mypy3·별도collect 동일·현재 전수 미실행이다. 실제 W1 유효940/변경11/불변929 최종 원래 owner 사전 검사1회118.553초 통과·중간 코드2회 거절은 별도다. 세 원래 수명 종료/parent done/총6UID 정리/Memory0·독립 readback/기존 로그5·6·7/총8·GET/source6/원문92/Unknown180/GPU2/DB/PVC/SQL66/lock/원본11/동결45/이전333참조 검사 보존이다. 설치는 여전히933/2611/source6·새 배포/root 장착/GPU/반환/정산0이다. 다음 P1-O3/R2 보정 전체940 공식 공급/필요한 실제 적용·원래 native/독립 제어 인계→실제P1/비영 정산/다중노드→동일P2/P3/RC/최종 전수·첫 배포판 미완료다. 같은 개발 승인 범위의 routine 재질문/단독 관측 gate 반복은 하지 않는다.
