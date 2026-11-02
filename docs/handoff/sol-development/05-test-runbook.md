@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-02 현재 — 실제 FIRST/source4·중앙 연결·관련15파일811
+## 2026-11-02 현재 — 원래 root 사전 census·관련13파일922/신규18
+
+[검사·진단·실제 구분](../../design/native-pre-effect-census.md) · [검증](../../evidence/native-pre-effect-census-2026-11-02.json).
+최종13전체파일922수집/922실행/922통과·새18·별도collect922/실행0/동일 ID·실패/오류/skip/중복/잔여PG0·경고2·source19 SHA·Ruff4/mypy2·audit146·현재 프로젝트 전체 수집/전수0다. 초기 선택20은 최종 일부·이전811/577/84 미가산이다. 원래 핸들/current 전후·census 오류·외부 포트 거절·root slot/프로그램/회계 효과0·metadata 종료·기존 install 유실/동시32/worker 재시작/Owned 정리를 포함한다. PID1/root/BPF 양성은 TEST다.
+실제 기존 d51aa 함수의 W1/Spark 각1회 RO 호스트 진단은 W1 inventory 뒤 FD 불완전 거절·Spark 전체 FD/VMA/two-cut 일치다. 실제 새 함수의 원래 owner/lease 인계·GPU/물리 권위 수용으로 승격하지 않는다. 기존 검사 공유 본문은 객체 참조 변환 외 AST 동일·엄격성/후속 검사 유지다. 새0e14 offline 각45자료/933파일 검증·실제 새 배포/정산0·공식GET4/source4/옛401×4/원문92/Unknown180/GPU2 보존·다음 변경 보정본 실제 수용과 원래 native/물리 인계→실제P1→동일P2/P3/RC다.
+
+## 2026-11-02 이력 — 실제 FIRST/source4·중앙 연결·관련15파일811
 
 [실제·시험·실패 구분](../../design/operating-early-infrastructure-alignment.md) · [검증](../../evidence/operating-early-infrastructure-alignment-2026-11-02.json).
 최종15전체파일811수집/811실행/811통과·신규0(FIRST5파일122/source5파일333/중앙5파일356)·별도 중앙collect356/실행0/동일 ID·실패/오류/skip/중복/잔여PG0·source4789와 중앙6 SHA·audit415·현재 프로젝트 전체 수집/전수0다. 초기source333수집/239통과/94준비오류는 새/tmp PostgreSQL socket의 sandbox Operation not permitted로 독립 재현·제품/시험 조건 변경 없이 호스트 사용자권한의 별도 새/tmp DB에서333통과했다. 초기 오류와 직전577/84를 최종에 가산하지 않는다. 제품/script/TEST 변경0·이번 Ruff/mypy 재실행0이다.

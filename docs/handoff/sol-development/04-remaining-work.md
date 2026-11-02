@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 같은 설치 FIRST/source4/중앙 일치 완료·native 인계 잔여
+## v0.829 후속 현재 — root 전 strict census 보정·실제 native 인계 잔여
+
+[구현·남은 실제 조건](../../design/native-pre-effect-census.md) · [검증](../../evidence/native-pre-effect-census-2026-11-02.json).
+현재 RO 진단에서 W1 FD cut 거절을 확인·root 장착 뒤였던 strict census를 원래 lease/current/핸들 검증 아래 root slot/program 효과 앞으로 옮겼다. 본문 AST 동일·후속 pre-grant 검사 유지·새 권위/회계0·관련922수집/실행/통과·신규18·audit146·새0e14 양 아키텍처 offline 공급 완료·실제 새 설치/전환0다. 기존 d51aa/source4/원문92/Unknown180/GPU2/제품 유지·현재 전수0이다.
+**다음 필수 P1-O3/R2:** 이번에 바뀐 제품2모듈의0e14 공급물을 같은 승인 범위에서 실제 수용·현재 원래 source build binding/중앙 payload로 연결한다. 이는 변경 없는 d51aa 설치/FIRST/CAS 반복이 아니다. 이어 원래 native/전향적 독립 물리 제어 인계·실제 실패/경쟁/재시작→현재 적격 권한/범위/정상 예산의 같은 개발 GPU 실제 LWS/NRI/raw/archive/headACK·독립 allocation/반환 심사·기존 중앙 비영 정산/다중노드→동일P2 공식 API/CLI/worker→P3 배포/장애/복구/RC다. 사전 진단/읽기 성공·빈 ACK·metadata 종료를 물리 권위로 삼거나 Unknown/새 DB·quota·별칭 우회0·추가 GPU 필수/반복 승인/선택 확대0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 같은 설치 FIRST/source4/중앙 일치 완료·native 인계 잔여
 
 [실제 완료·남은 조건](../../design/operating-early-infrastructure-alignment.md) · [검증](../../evidence/operating-early-infrastructure-alignment-2026-11-02.json).
 현재933/d51aa 두 노드 FIRST/독립 대조·원래 source4 ID CAS3→4/정확 replay/FIRST16CLI·중앙 offline검사/import/CPU smoke·기존5대상 CAS·Ready3/user-worker0/재실행replace0을 수용했다. 관련811수집/실행/통과·새0·audit415·현재 전수0·제품 변경0다. 원래 FIRST/source8UID와 import/smoke5UID 정리·기존source411/새82/원문92/Unknown180/GPU2·제품/DB/PVC/권한/가드 유지·native/GPU/물리 권위/정산0이다.

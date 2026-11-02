@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 두 노드 d51aa/source4·중앙 동일 image 실제 정렬
+## v0.829 후속 현재 — 실제 d51aa/source4 유지·root 사전 census 보정 공급
+
+[영향·정리 경계·다음](../../design/native-pre-effect-census.md) · [검증](../../evidence/native-pre-effect-census-2026-11-02.json).
+같은 기존 RO helper/boot/노드·설치된 runtime_gpu_mappings SHA를 대조해 호스트 task/FD/VMA 메타데이터만 각1회 읽었다. W1 FD 단계 불완전 관측 거절·Spark 전체 cut 일치·GPU 장치 open/BPF/서비스/host 파일 쓰기0·원래 owner/custody/물리 권위0이다. 실제933/d51aa/source4·옛401×4/92파일·API/DB/PVC/중지0/가드2/GET4·Unknown6/보류180/청구0/GPU2·SQL66/lock/원본11/동결45/보존35DB 유지다.
+로컬 보정은 기존 strict census를 root installer/slot/program 효과 전으로 옮긴 것이다. 실패해도 slot을 잡지 않아 원래 metadata 종료는 가능하지만, 기존 S1 선행 reference는 지우지 않으며 장착 뒤나 Unknown 효과의 정리 조건을 바꾸지 않는다. 새933/0e14 제품7wheel+31의존/고정161도구·native 양 아키텍처3씩/V6 각45자료/공개9자료 backup 보존 완료·실제 새 설치/중앙 전환/회계0·관련922통과/새18/audit146·현재 전수0다. 다음 변경 보정본 실제 수용·원래 native/독립 물리 제어 인계→실제P1→동일P2/P3/RC·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 두 노드 d51aa/source4·중앙 동일 image 실제 정렬
 
 [영향·증거·다음](../../design/operating-early-infrastructure-alignment.md) · [검증](../../evidence/operating-early-infrastructure-alignment-2026-11-02.json).
 같은 새 d51aa prefix를 재설치하지 않고 FIRST layout29/빈 native root/seed2/CNI6/도구8씩을 준비·독립 대조했다. hostPID 없는 SYS_CHROOT CPU job의 RW는 정확한 prefix만, CNI 자격 복사0이다. 원래 source4 ID build CAS3→4·기존키/epoch/Gap/원문 유지·새 키는 같은 노드에만 보존·운영자 단기 자격 제거/8UID 정리했다. 새82파일·기존411파일을 독립 대조했다. 등록·감사 DB쓰기는 발생했으나 회계/Unknown 변경0이다.

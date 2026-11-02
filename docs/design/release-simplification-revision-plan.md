@@ -1,6 +1,11 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 같은 설치 준비/source4·중앙 일치 실제 수용 완료
+## v0.829 후속 현재 — 이미 알 수 있는 FD/VMA 실패를 root 장착 앞으로 이동
+
+[구현·안전 경계·다음](native-pre-effect-census.md) · [검증](../evidence/native-pre-effect-census-2026-11-02.json).
+W1 RO 사전 진단은 FD 단계 불완전 관측 거절·Spark는 전체 cut 일치였다. 이를 물리 권위로 삼지 않고, 기존 strict census 본문을 AST 동일하게 공유해 실제 원래 lease/current/root 검증 아래 root slot/program 효과 전에 검사한다. 장착 후 검사를 빼거나 새로운 권한/회계/기본 양성은 만들지 않았다. 실패 시 slot을 잡지 않아 원래 metadata 종료가 가능하다. 관련922수집/실행/통과·새18·audit146·현재 전수0·새0e14 offline 양 아키텍처 공급 완료·실제 새 설치/전환0·기존 d51aa/source4/Unknown180/GPU2/원문 유지다. 다음 변경 보정본 실제 수용·원래 native/독립 물리 인계→실제P1→동일P2/P3/RC·선택 확대/반복 승인0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 같은 설치 준비/source4·중앙 일치 실제 수용 완료
 
 [완료·잔여·다음](operating-early-infrastructure-alignment.md) · [검증](../evidence/operating-early-infrastructure-alignment-2026-11-02.json).
 같은 d51aa 설치의 FIRST/독립 대조·원래 source4 CAS3→4/replay/FIRST16CLI·중앙 offline검사/TLS import/CPU smoke·원래 Secret1/Deployment4 CAS/Ready3·user-worker0/재실행replace0을 수용했다. 관련15파일811수집/실행/통과·새0·audit415·현재 전수0·제품 변경0이다. 초기 PG sandbox socket 오류를 재현·정상 호스트 사용자권한의 새/tmp DB333통과와 구분했다. 기존 source411/새82/원문92·Unknown180/GPU2·DB/PVC/가드/권한/이력 보존이다. 끝난 설치/FIRST/CAS/중앙 정렬을 또 다음 gate로 반복하지 않는다. 다음 현재 d51aa/source4의 원래 native/전향적 물리 인계·실제 실패/경쟁/재시작→실제P1·기존 비영 정산/다중노드→동일P2/P3/RC·추가 GPU 필수/Unknown 임의 해제·반복 승인/선택 확대0·첫 배포판 미완료다.

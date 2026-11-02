@@ -78,6 +78,78 @@ def original_handles(
     original_infrastructure(owner, policy)
 
 
+def _foreign_fds(owner, policy, protected, owned_group):
+    # Shared exact census; preflight is NOT an installed boundary or a grant.
+    infrastructure = original_infrastructure(owner, policy)
+    inventory = host_task_inventory()
+    trusted = {owner.creator_identity.pid, owner.daemon_identity.pid}
+    examined, tasks, mappings = 0, 0, 0
+    for (pid, tid), identity in inventory.items():
+        tasks += 1
+        check(tasks <= 65536)
+        try:
+            base = f"/proc/{pid}/task/{tid}"
+            before = bounded_read(base + "/stat")
+            raw_group = bounded_read(base + "/cgroup")
+            check((host_start_ticks(before, tid), raw_group) == identity)
+            check(
+                raw_group.startswith(b"0::/")
+                and raw_group.count(b"\n") == 1
+                and raw_group.endswith(b"\n")
+            )
+            group = raw_group[3:-1].decode("ascii")
+            held, count = device_descriptors(pid, tid, protected, remaining=1048576 - examined)
+            examined += count
+            for _name, _device, _inode, major, minor in held:
+                check(
+                    pid in trusted
+                    or owned_group is not None
+                    and (group == owned_group or group.startswith(owned_group + "/"))
+                    or infrastructure is not None
+                    and infrastructure.permits_FD(pid, tid, group, major, minor)
+                )
+            mapped, count = device_mappings(pid, tid, protected, remaining=1048576 - mappings)
+            mappings += count
+            for _name, _device, _inode, major, minor in mapped:
+                check(
+                    pid in trusted
+                    or owned_group is not None
+                    and (group == owned_group or group.startswith(owned_group + "/"))
+                    or infrastructure is not None
+                    and infrastructure.permits_FD(pid, tid, group, major, minor)
+                )
+            after = bounded_read(base + "/stat")
+            check(before.rpartition(b") ")[2].split()[19] == after.rpartition(b") ")[2].split()[19])
+            check(bounded_read(base + "/cgroup") == raw_group)
+        except FileNotFoundError:
+            check(False)  # Incomplete sweep, not an observed exit.
+    original_infrastructure(owner, policy)
+    check(host_task_inventory() == inventory)
+
+
+def preflight_host_fds(lease, host_init, root, parent, policy):
+    """Same original host census BEFORE claiming/installing a root boundary.
+
+    No program load/attach, slot, journal write, receipt or cached positive.
+    Installed custody still repeats the full census before an actual GPU grant.
+    """
+    try:
+        check(type(lease) in {OriginalGPUCreationLease, OriginalGPUPlanCreationLease})
+        check(type(host_init) is KernelProcessHandle and type(root) is type(parent) is CgroupHandle)
+        check(type(policy) in {DeviceBoundaryPolicy, InfrastructureDeviceBoundaryPolicy})
+        init = host_init.inspect()
+        namespace = os.stat("/proc/thread-self/ns/cgroup").st_ino
+
+        def current():
+            original_handles(lease, host_init, init, root, parent, policy, namespace)
+
+        current()
+        _foreign_fds(lease.owner, policy, set(policy.protected_majors), None)
+        current()
+    except Exception:
+        raise GPUKernelCustodyError() from None
+
+
 class OriginalGPUKernelCustody:
     def __init__(
         self,
@@ -194,54 +266,7 @@ class OriginalGPUKernelCustody:
     def _foreign_fds(self, protected, owned_group):
         # Full ORIGINAL host PID namespace is mandatory above. No PID/cgroup
         # reconstruction is returned as an allocation or historical release.
-        infrastructure = original_infrastructure(self.lease.owner, self.policy)
-        inventory = host_task_inventory()
-        trusted = {self.lease.owner.creator_identity.pid, self.lease.owner.daemon_identity.pid}
-        examined, tasks, mappings = 0, 0, 0
-        for (pid, tid), identity in inventory.items():
-            tasks += 1
-            check(tasks <= 65536)
-            try:
-                base = f"/proc/{pid}/task/{tid}"
-                before = bounded_read(base + "/stat")
-                raw_group = bounded_read(base + "/cgroup")
-                check((host_start_ticks(before, tid), raw_group) == identity)
-                check(
-                    raw_group.startswith(b"0::/")
-                    and raw_group.count(b"\n") == 1
-                    and raw_group.endswith(b"\n")
-                )
-                group = raw_group[3:-1].decode("ascii")
-                held, count = device_descriptors(pid, tid, protected, remaining=1048576 - examined)
-                examined += count
-                for _name, _device, _inode, major, minor in held:
-                    check(
-                        pid in trusted
-                        or owned_group is not None
-                        and (group == owned_group or group.startswith(owned_group + "/"))
-                        or infrastructure is not None
-                        and infrastructure.permits_FD(pid, tid, group, major, minor)
-                    )
-                mapped, count = device_mappings(pid, tid, protected, remaining=1048576 - mappings)
-                mappings += count
-                for _name, _device, _inode, major, minor in mapped:
-                    check(
-                        pid in trusted
-                        or owned_group is not None
-                        and (group == owned_group or group.startswith(owned_group + "/"))
-                        or infrastructure is not None
-                        and infrastructure.permits_FD(pid, tid, group, major, minor)
-                    )
-                after = bounded_read(base + "/stat")
-                check(
-                    before.rpartition(b") ")[2].split()[19]
-                    == after.rpartition(b") ")[2].split()[19]
-                )
-                check(bounded_read(base + "/cgroup") == raw_group)
-            except FileNotFoundError:
-                check(False)  # Incomplete sweep, not an observed exit.
-        original_infrastructure(self.lease.owner, self.policy)
-        check(host_task_inventory() == inventory)
+        return _foreign_fds(self.lease.owner, self.policy, protected, owned_group)
 
     def inspect(self, node, *, before_grant=False):
         try:

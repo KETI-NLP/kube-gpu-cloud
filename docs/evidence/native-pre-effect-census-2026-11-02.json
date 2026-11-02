@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-02", "base_commit": "e58209f8fc0e27ad2bbf5411374fcdf8b5dbea8b",
+  "scope": "same strict original host FD VMA census before GPU root installer and kernel effects",
+  "implementation": {"agent_modules_changed": 2, "test_files_changed": 2, "strict_shared_census_AST_identical": true, "original_lease_PID1_root_parent_namespace_current_before_after": true, "preflight_before_root_slot_program_load_attach": true, "post_install_pregrant_census_preserved": true, "preflight_positive_cache_authority_or_receipt": false, "S1_history_or_existing_Unknown_slot_cleared": false, "new_accountant_authority_profile_or_API": false},
+  "final_related": {"whole_files": 13, "collected": 922, "executed": 922, "passed": 922, "new_tests": 18, "failure": 0, "error": 0, "skipped": 0, "duplicate": 0, "tmp_PG_pidfiles": 0, "separate_collection": 922, "separate_collection_executed": 0, "source_pins": 19, "warnings": 2},
+  "quality": {"ruff_files": 4, "mypy_modules": 2},
+  "actual_readonly_prerequisites": {"observations_each_node": 1, "workstation1_inventory": true, "workstation1_FD_cut_rejected": true, "workstation1_specific_cause_confirmed": false, "spark_FD_VMA_final_same_cut": true, "not_original_owner_or_kernel_custody": true, "physical_or_allocation_or_settlement_authority": false, "device_open_BPF_service_host_or_DB_writes": false},
+  "offline_supply": {"payload_files": 933, "payload_sha256": "0e1435d6afd7ceb9423cd5d6dba4c4e18eab077ffb7198c02de9b8147e17cef6", "changed_payload_files": 2, "added_removed_payload_files": 0, "product_wheels": 7, "dependency_wheels": 31, "fixed_build_tools": 161, "native_architectures": 2, "native_binaries_each": 3, "independent_capsule_artifacts_each": 45, "public_delivery_files": 9, "backup_preserved": true, "credentials_keys_or_DB_data": false, "actual_installation": false},
+  "actual_preserved": {"node_and_central_payload": "933/d51aa", "current_source_revision4": 4, "official_CLI_GETs": 4, "old_revision3_credentials_401": 4, "original_files_verified": 92, "Unknown_revision": 6, "reservation_active": true, "held_microcredits": "180", "charged_microcredits": "0", "reserved_GPU_each_bucket": 2, "product_DB_PVC_paused_guards_GETs": true, "new_code_native_GPU_or_nonzero_settlement_accepted": false},
+  "preserved": {"SQL001_066_uv_lock_original11_frozen45": true, "legacy35DB_started_or_migrated": false, "original_keys_epochs_Gap_raw_and_old_installations": true},
+  "private_evidence_root": ".local/regression-evidence/operating-native-preflight-20261102",
+  "audit_references": 146, "audit_sha256": "61a629a797fcc69278f2c6a968d2ac3fc9f83cea7a2afd4ff1af997aadc244d0",
+  "previous_audit_sha256": "9a1cc2e154fadac2a76760f7b949fc6bb421f3e99ff7389bff5e9b2d782c8b07",
+  "initial_selected20_or_prior811_577_84_summed": false,
+  "next": ["changed 0e14 same-scope actual capsule installation original source build binding and central payload alignment", "original native prospective independent physical control handoff actual failure race restart eligible same-GPU user LWS observations existing nonzero settlement multi-node", "same-install P2 official API CLI worker then P3 deployment failure recovery RC"],
+  "current_full_project_collection_or_regression": false, "first_release_complete": false
+}

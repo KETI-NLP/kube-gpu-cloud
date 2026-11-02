@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — 같은 보정 설치 FIRST/source4·중앙 동일 payload 실제 수용
+# v0.829 후속 현재 — GPU root 장착 전 FD/VMA 검사 보정·922회귀·offline 공급
+
+[계약·구현·실제 구분](native-pre-effect-census.md) · [검증](../evidence/native-pre-effect-census-2026-11-02.json).
+현재 두 노드의 설치된 함수로 각1회 RO 호스트 task/FD/VMA 사전 진단을 했다. W1은 inventory 뒤 FD 단계에서 불완전 관측 거절·Spark는 전체 두 cut 일치다. 이는 원래 owner/커널 custody·물리 권위가 아니다. 기존 검사가 GPU root 장착 뒤에야 실행됨을 확인해 같은 엄격한 census를 원래 lease/PID1/root/parent/current로 앞뒤 검증하고 root installer 생성/slot·program load/attach 전에 실행하도록 보정했다. 공유 본문은 객체 참조→인자 변환 외 AST 동일·장착 후 pre-grant 검사는 유지한다.
+제품2모듈/TEST2파일·최종 관련13전체파일 **922수집/922실행/922통과·신규18**·별도 collect922/실행0/동일 ID·실패/오류/skip/중복/잔여PG0·source19 SHA·Ruff4/mypy2·audit146·현재 전수0다. 새933/0e14의7wheel+31의존/고정161도구·양 아키텍처 native3씩/V6 각45자료/공개9자료 backup 보존 완료·실제 새 설치/중앙 전환/정산0이다. 초기 선택20은 최종에 가산하지 않는다.
+실제는933/d51aa/source4·공식GET4/옛401×4/원문92·기존 키/Gap/예약·Unknown6/보류180/청구0/GPU2·제품/DB/PVC/중지0/가드2 유지·host/GPU/BPF/서비스 변경0이다. 다음은 **변경된0e14의 같은 승인 범위 실제 설치/연결과 P1-O3/R2 원래 native/독립 물리 제어 인계·실제 실패/경쟁/재시작**→같은 GPU의 실제 LWS/관측·기존 비영 정산/다중노드→동일P2/P3/RC다. 변경 없는 완료 단계 반복·Unknown 강제 해제/별칭·quota 우회·추가 GPU 필수/반복 승인/선택 확대0·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 같은 보정 설치 FIRST/source4·중앙 동일 payload 실제 수용
 
 [실제 준비·중앙 연결·잔여](operating-early-infrastructure-alignment.md) · [검증](../evidence/operating-early-infrastructure-alignment-2026-11-02.json).
 설치 반복 없이 같은 W1/Spark933/d51aa에 FIRST layout29/빈 native root·seed2·CNI6·도구8씩을 준비·독립 대조했다. 원래 source4 ID의 build/epoch/key를 기존 v2 CAS3→4·정확 replay/FIRST16CLI·옛401×4로 연결했다. 중앙 offline7wheel/CLI27/복구help3/모듈54·TLS18766→W1 import/ref·content/CPU exit0·임시5UID 정리, 원래 Secret1/Deployment4 CAS·Ready3/user-worker0·replay replace0·독립 공식GET4/source4를 수용했다. 노드 설치/중앙 payload는933/d51aa로 일치하되 새 native/GPU 실행 수용은 아니다.

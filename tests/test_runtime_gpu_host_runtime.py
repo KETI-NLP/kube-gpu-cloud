@@ -538,7 +538,7 @@ def test_mutable_request_cannot_rebase_original_process_pin(startup):
     assert s.session.stop() == 0
 
 
-@pytest.mark.parametrize("loss", [False, True])
+@pytest.mark.parametrize("loss", [False, True, "preflight"])
 def test_existing_GPU_installer_issuer_composition_same_original_handles_TEST_ports(
     startup, monkeypatch, loss
 ):
@@ -553,6 +553,19 @@ def test_existing_GPU_installer_issuer_composition_same_original_handles_TEST_po
     )
     calls = []
     policy = object()
+
+    def preflight(supplied_lease, init, root, parent, rule):
+        assert (supplied_lease, init, root, parent, rule) == (
+            lease,
+            s.host.manager.peer,
+            s.host.owner.root,
+            s.host.owner.groups["parent"],
+            policy,
+        )
+        assert s.session.boundary is owner.gpu_boundary_installer is None
+        calls.append("preflight")
+        if loss == "preflight":
+            raise ValueError("TEST original host FD/VMA census incomplete")
 
     class Boundary:
         def __init__(
@@ -601,10 +614,19 @@ def test_existing_GPU_installer_issuer_composition_same_original_handles_TEST_po
             calls.append("issuer")
 
     monkeypatch.setattr(runtime, "OriginalGPUKernelInstaller", Boundary)
+    monkeypatch.setattr(runtime, "preflight_host_fds", preflight)
     monkeypatch.setattr(runtime, "OriginalGPUAllocationIssuer", Issuer)
     # This test's node/kernel/issuer are TEST ports. Real retained member
     # bootstrap + S1 prereffect references are exercised by prepare_native.
     monkeypatch.setattr(s.session, "_retain_reference", lambda *_: None)
+    if loss == "preflight":
+        with pytest.raises(ValueError):
+            s.session.configure_gpu(node, lease, policy, kernel="TEST-kernel")
+        assert calls == ["preflight"]
+        assert s.session.boundary is owner.gpu_boundary_installer is None
+        assert authority.gpu_allocation_issuer is None and not owner.gpu_claims
+        assert s.session.stop() == 0  # Original metadata-only cleanup still works.
+        return
     if loss:
         with pytest.raises(OSError):
             s.session.configure_gpu(node, lease, policy, kernel="TEST-kernel")
@@ -612,7 +634,7 @@ def test_existing_GPU_installer_issuer_composition_same_original_handles_TEST_po
     else:
         issuer = s.session.configure_gpu(node, lease, policy, kernel="TEST-kernel")
         assert s.session.configure_gpu(node, lease, policy, kernel="TEST-kernel") is issuer
-        assert calls == ["construct", "install", "issuer", "install"]
+        assert calls == ["preflight", "construct", "install", "issuer", "install"]
     assert calls.count("construct") == 1
     with pytest.raises(ValueError):
         s.session.configure_gpu(node, SimpleNamespace(owner=object()), policy)

@@ -175,6 +175,57 @@ def history(s):
     return s.node.handler.authority.journal.bundle()
 
 
+@pytest.mark.parametrize("failure_at", [None, "before", "census", "after"])
+@pytest.mark.parametrize("failure_type", [OSError, PermissionError, ValueError])
+def test_readonly_host_preflight_brackets_exact_census_without_kernel_or_history(
+    setup, monkeypatch, failure_at, failure_type
+):
+    s, calls = setup, []
+    before, original_slot = history(setup), setup.owner.gpu_boundary_installer
+    original_handles = install.original_handles
+
+    def identities(*args, **kwargs):
+        stage = "before" if not calls else "after"
+        calls.append(stage)
+        assert args[:1] == (s.lease,) and args[1] is s.installer.host_init
+        assert args[3:6] == (s.root, s.parent, s.installer.policy)
+        original_handles(*args, **kwargs)
+        if failure_at == stage:
+            raise failure_type("TEST current original host unavailable")
+
+    def census(owner, policy, protected, owned):
+        calls.append("census")
+        assert owner is s.owner and policy is s.installer.policy
+        assert protected == set(policy.protected_majors) and owned is None
+        if failure_at == "census":
+            raise failure_type("TEST incomplete original FD/VMA census")
+
+    monkeypatch.setattr(custody_mod, "original_handles", identities)
+    monkeypatch.setattr(custody_mod, "_foreign_fds", census)
+    args = (s.lease, s.installer.host_init, s.root, s.parent, s.installer.policy)
+    if failure_at is None:
+        assert custody_mod.preflight_host_fds(*args) is None
+        assert calls == ["before", "census", "after"]
+    else:
+        with pytest.raises(custody_mod.GPUKernelCustodyError):
+            custody_mod.preflight_host_fds(*args)
+        assert calls[-1] == failure_at
+    assert not s.calls and history(s) == before
+    assert s.owner.gpu_boundary_installer is original_slot and not s.owner.gpu_claims
+
+
+@pytest.mark.parametrize("index", range(5))
+def test_preflight_rejects_foreign_ports_before_host_or_census_reads(setup, monkeypatch, index):
+    s = setup
+    args = [s.lease, s.installer.host_init, s.root, s.parent, s.installer.policy]
+    args[index] = object()
+    monkeypatch.setattr(custody_mod, "original_handles", lambda *a: pytest.fail("foreign read"))
+    monkeypatch.setattr(custody_mod, "_foreign_fds", lambda *a: pytest.fail("foreign census"))
+    with pytest.raises(custody_mod.GPUKernelCustodyError):
+        custody_mod.preflight_host_fds(*args)
+    assert not s.calls
+
+
 @pytest.mark.parametrize(
     "setup", ["legacy", "infrastructure", "sha256", "sha256-infrastructure"], indirect=True
 )

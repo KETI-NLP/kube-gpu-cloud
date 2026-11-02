@@ -28,6 +28,7 @@ from gpu_platform_agent.runtime_gpu_allocation import OriginalGPUAllocationIssue
 from gpu_platform_agent.runtime_gpu_host_daemon import recorded, response
 from gpu_platform_agent.runtime_gpu_host_install import OriginalGPUHostInstaller
 from gpu_platform_agent.runtime_gpu_host_plan import check
+from gpu_platform_agent.runtime_gpu_kernel_custody import preflight_host_fds
 from gpu_platform_agent.runtime_gpu_kernel_install import OriginalGPUKernelInstaller
 from gpu_platform_agent.scoped_runc import DirectoryPin, opened, path_parts
 
@@ -475,6 +476,16 @@ class OriginalGPUHostRuntime:
         check(creation_lease.owner is self.owner)
         check(node.handler.native.target.scope == self.host.plan.scope)
         if self.boundary is None:
+            # Reject known unreadable/foreign FD/VMA state BEFORE claiming the
+            # irreversible root slot or loading/attaching any kernel program.
+            # This is a read-only precheck, never reused as installed custody.
+            preflight_host_fds(
+                creation_lease,
+                self.host.manager.peer,
+                self.host.root,
+                self.host.groups["parent"],
+                policy,
+            )
             link_kernel = link_pin_port = None
             if self.link_pin_directory is not None:
                 kernel = BpfDeviceKernel() if kernel is None else kernel

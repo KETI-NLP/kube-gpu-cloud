@@ -1,6 +1,11 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — FIRST/source4·중앙933/d51aa 실제 일치 완료
+## v0.829 후속 현재 — native root 효과 전 census·922회귀/새 공급 완료
+
+[구현·실제 수준·다음](../../design/native-pre-effect-census.md) · [검증](../../evidence/native-pre-effect-census-2026-11-02.json).
+기존 FD/VMA census를 같은 원래 lease/PID1/root/parent/current로 검증해 root installer/slot/program 효과 전에 실행한다. 공유 본문 AST 동일·장착 후 검사 유지·실패 시 원래 metadata 종료 가능이다. 관련13파일922수집/실행/통과·신규18·별도collect922/실행0·source19/Ruff4/mypy2/audit146·현재 전수0다. 새933/0e14 wheel7+31/native 양 아키텍처3씩/V6 각45자료/공개9자료 backup 보존 완료·실제 새 설치/권위/정산0이다. W1/Spark RO 진단은 각각 FD 불완전 거절/전체 cut 일치이며 원래 custody가 아니다. 실제 d51aa/source4/옛401×4/92파일/Unknown180/GPU2/제품 보존·다음 변경0e14 실제 수용과 P1-O3/R2 원래 native/물리 인계→실제P1→동일P2/P3/RC·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — FIRST/source4·중앙933/d51aa 실제 일치 완료
 
 [실제 연결·다음](../../design/operating-early-infrastructure-alignment.md) · [검증](../../evidence/operating-early-infrastructure-alignment-2026-11-02.json).
 같은 두 노드 FIRST·원래 source4 ID CAS3→4/replay/FIRST16CLI/옛401×4·중앙 offline/TLS import/CPU smoke/5UID 정리·원래5대상 CAS·Ready3/user-worker0/replay replace0·독립 GET4/source4 수용이다. 관련811수집/실행/통과·신규0·audit415·source4789+중앙6 고정·현재 전수0·제품 변경0다. 초기 sandbox PG 준비오류94와 최종333통과는 별도 보존·과거577/84 미가산이다. 기존 source411/새82/원문92·DB/PVC/GET4/가드2·Unknown180/GPU2 유지·실제 native/GPU/물리 권위/정산0이다. 다음 P1-O3/R2 현재 d51aa/source4 원래 native/전향적 독립 물리 제어 인계·실제 실패/경쟁/재시작→실제P1·비영 정산/다중노드→동일P2/P3/RC·완료 준비/설치/CAS/중앙 정렬 반복0·첫 배포판 미완료다.
