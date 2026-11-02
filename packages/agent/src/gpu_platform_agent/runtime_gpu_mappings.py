@@ -89,6 +89,20 @@ def device_descriptors(pid, tid, protected, *, remaining):
     return _device_descriptors(pid, tid, protected, remaining=remaining, deny_exports=False)
 
 
+def admission_device_descriptors(pid, tid, protected, *, remaining):
+    """Complete admission cuts with stable PROTECTED descriptor identities.
+
+    Resolve every entry in BOTH bounded cuts. Known unprotected identities may
+    differ, but missing/unreadable entries are never skipped. Every protected
+    name/inode/rdev/mode must match. No transient FD/lifetime/queued-reference
+    or return claim; original process/host/driver/kernel gates remain required.
+    Retirement and observer-idle use their separate unchanged strict reader.
+    """
+    return _device_descriptors(
+        pid, tid, protected, remaining=remaining, deny_exports=False, admission=True
+    )
+
+
 def end_device_descriptors(pid, tid, protected, *, remaining):
     """Same bounded FD cut, denying a known unresolved NVIDIA export reference.
 
@@ -116,8 +130,9 @@ def _deny_known_export(path, info):
     check(exporters != [b"nv_dmabuf"])
 
 
-def _device_descriptors(pid, tid, protected, *, remaining, deny_exports):
+def _device_descriptors(pid, tid, protected, *, remaining, deny_exports, admission=False):
     try:
+        check(type(admission) is bool and not (admission and deny_exports))
         check(all(type(v) is int and 0 < v < 2**31 for v in (pid, tid)))
         check(type(protected) is set and protected)
         check(all(type(v) is int and 0 < v < 2**32 for v in protected))
@@ -141,13 +156,26 @@ def _device_descriptors(pid, tid, protected, *, remaining, deny_exports):
             return rows
 
         before = read()
-        check(read() == before)
+        after = read()
+        if admission:
+            # These are fully observed negative entries, NOT unresolved FDs.
+            # Never use this narrower stability predicate for end/retirement.
+            def relevant(values):
+                return {
+                    name: value
+                    for name, value in values.items()
+                    if stat.S_ISCHR(value[2]) and os.major(value[3]) in protected
+                }
+
+            check(relevant(before) == relevant(after))
+        else:
+            check(after == before)
         rows = [
             (name, device, inode, os.major(rdev), os.minor(rdev))
             for name, (device, inode, mode, rdev) in sorted(before.items())
             if stat.S_ISCHR(mode) and os.major(rdev) in protected
         ]
-        return rows, len(before)
+        return rows, max(len(before), len(after))
     except Exception:
         raise GPUDeviceMappingsError() from None
 

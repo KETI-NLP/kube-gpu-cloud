@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 설치 반복 없이 실제 사전 검사·구체적인 점유 원인 확인
+## v0.829 후속 현재 — 불필요한 비보호 FD 동일성만 admission에서 분리
+
+[구현·실제 수준·다음](admission-fd-observation.md) · [검증](../evidence/admission-fd-observation-2026-11-02.json).
+같은 전용 개발 클러스터/기존 승인으로 Spark gdm/Ollama 정상 중지·원복과 원래 두 수명 종료·4UID 정리를 수행했다. 실제 설치0e14/source5는 두 노드 RKE2 containerd FD reader에서 거절2·정확한 내부 분기 미확정이다. 코드 검토에서 GPU와 무관한 완전 관측 FD까지 동일해야 하는 조건을 admission 전용으로 좁혔다. 모든 FD 해석·보호 identity·현재 권한/원래 owner/task/VMA·반환 strict 경로는 유지했다. 중첩 비용 계측을 근거로 current/ELF 검사를 삭제하거나 캐시하지 않았다.
+관련17파일1,082수집/실행/통과·새39·Ruff3/mypy2·audit120·현재 전수0·보정본 실제 미배포다. 새 gate/권위/회계기·RKE2/Xorg whitelist·Unknown 강제 해제/별칭 우회0·원문/Unknown180/GPU2 보존이다. 다음 변경 소스 offline/실제 FD 분기 수용→원래 native/독립 반환·실제P1/기존 비영 정산/다중노드→동일P2/P3/RC다. 완료 quiesce/계측을 다시 티켓으로 반복하지 않으며 첫 배포판은 미완료다.
+
+## v0.829 후속 이력 — 설치 반복 없이 실제 사전 검사·구체적인 점유 원인 확인
 
 [실제·잔여](native-owner-preflight.md) · [검증](../evidence/native-owner-preflight-2026-11-02.json).
 현재 원래 owner의 장착 전 검사2회는 W1 /proc 변동·Spark Xorg 장치 FD로 거절했다. 같은 원래 journal/slot/claim0·종료/Owned 정리를 실제 확인했고, 잘못된 private 시간 타입1은 기존 정리 경로로 복구했다. 새 설치/source CAS/중앙 rollout·물리 권위·회계 변경0·관련922수집/실행/통과·신규0·audit129·현재 전수0·원문/Unknown180/GPU2 보존이다.

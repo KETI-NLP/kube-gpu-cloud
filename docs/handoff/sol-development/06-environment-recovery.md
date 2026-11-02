@@ -1,6 +1,13 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 원래3수명 Owned 정리·현재 Spark Xorg 점유 확인
+## v0.829 후속 현재 — Spark 승인2unit 정상 원복·원래2수명/4UID 정리
+
+[영향·복구 경계·다음](../../design/admission-fd-observation.md) · [검증](../../evidence/admission-fd-observation-2026-11-02.json).
+현재 boot/helper/unit 파일·enable·greeter를 대조해 기존 승인한 gdm/Ollama만 정상 stop1/start1씩 수행·active/running 원복·원래 helper exit0을 확인했다. GUI 세션 내용 복구까지 주장하지 않는다. RKE2-agent/docker/containerd/persistenced4unit의 원래 PID/InvocationID·파일/enable은 그대로다. 새 reset/driver/reboot·해당4unit 중지·host 설정 변경0이다.
+설치0e14/source5에서 새 원래 metadata owner2수명의 장착 전 검사2회가 두 노드 RKE2 containerd FD reader에서 거절했다. journal 불변/root slot·claim0/실제 GPU·BPF 호출0·daemon exit0/Owned parent done2·Memory 자격0/원래4UID/RV 정리/system quota0·별도 S1/종료/native root/route와 이전 로그 보존 확인이다. source5/옛401×4/원문92·Unknown6/보류180/청구0/GPU예약2·중앙 Ready3/user-worker0·DB/PVC와 SQL001..066/lock/원본11/동결45/보존35DB를 유지한다.
+제품2모듈의 admission 보정은 로컬1,082회귀/신규39/audit120이며 실제 새 공급/설치는 아직0이다. 일반 FD 변동 허용을 물리 반환에 재사용하거나 읽지 못한 FD를 건너뛰지 않는다. 다음 변경 소스 offline/같은 범위 실제 수용·FD 분기 확인→원래 native/독립 반환→실제P1·동일P2/P3/RC·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 원래3수명 Owned 정리·현재 Spark Xorg 점유 확인
 
 [영향·복구·다음](../../design/native-owner-preflight.md) · [검증](../../evidence/native-owner-preflight-2026-11-02.json).
 설치/중앙/source를 바꾸지 않고 기존 hostPID/native14·Memory stage/승인 mount 범위에서 새 원래 metadata parent/creator/containerd3수명을 만들었다. private 시간 타입 오류1은 원래 daemon exit0 확인 뒤 자격 제거·공식 Owned parent 정리·UID/RV2정리·독립 PID/cgroup/Memory 부재를 확인했다. 오류 이력/로그를 보존한 새 명시적 수명과 Spark 수명은 실제 사전 검사 거절 뒤 정상 종료/Owned 정리했다. 총 daemon exit0·parent JobRemoved(done)3/6UID 정리/system quota0다. private 조립 오류·도구의 생성 전 거절2는 원문과 구분·기존477참조 불변이다.

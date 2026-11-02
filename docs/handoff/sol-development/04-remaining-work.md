@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 실제 사전 거절 원인 확인·다음은 정상 quiesce와 native 인계
+## v0.829 후속 현재 — admission FD 보정 완료·실제 수용/native 인계 잔여
+
+[제품 계약·실제 수준](../../design/admission-fd-observation.md) · [검증](../../evidence/admission-fd-observation-2026-11-02.json).
+기존 승인으로 Spark gdm/Ollama 정상 중지·원복/보호4unit 유지·두 노드 새 원래 owner 검사/종료·4UID 정리를 완료했다. 실제 설치0e14/source5는 두 노드 RKE2 containerd의 불완전 FD 관측으로 거절2/허용0·GPU/물리 권위/정산0이다. 제품2모듈의 admission 전용 보정은 완전히 해석한 비보호 FD 변동만 허용·보호/미해석 FD 거절과 반환 strict 경로를 유지한다. 관련17파일1,082수집/실행/통과·새39·audit120·현재 전수0·새 실제 배포0·원문/Unknown180/GPU2 보존이다.
+**다음 P1-O3/R2:** 변경 소스의 고정 offline 공급·동일 승인 범위 실제 수용과 FD 내부 실패 분기 확인→원래 native/독립 allocation/반환 제어 인계·실제 실패/경쟁/재시작→적격 GPU/LWS/NRI/raw/archive/headACK/current·기존 중앙 비영 정산/다중노드→동일P2 공식 API/CLI/worker→P3 복구/배포/RC 및 고정 소스 전체 회귀다. 완료 quiesce/계측을 다시 개발 티켓으로 반복하지 않는다. 새 reader가 이번 실제 거절을 해결했다고 선보고하거나 RKE2 중지/whitelist·Unknown SQL/timeout/별칭 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 사전 거절 원인 확인·다음은 정상 quiesce와 native 인계
 
 [실제 결과·다음 조건](../../design/native-owner-preflight.md) · [검증](../../evidence/native-owner-preflight-2026-11-02.json).
 현재0e14/source5의 새 원래 owner에서 실제 사전 검사2회·거절2/허용0을 확인했다. W1은 최종 /proc 집합 불일치·Spark는 Xorg PID2555/195:255 FD다. 검사 전후 journal·slot/claim0과 원래 종료/Owned 정리를 확인·private 시간 타입 오류 수명까지 총3daemon exit0/parent done3/6UID 정리했다. 관련13파일922수집/실행/통과·신규0·audit129·현재 전수0·GPU/물리 반환/정산0이다.

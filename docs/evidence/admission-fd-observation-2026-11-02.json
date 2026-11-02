@@ -1,0 +1,251 @@
+{
+  "base_commit": "f1ec27895e184797e0a17b73bff3bd7036721d85",
+  "final_related": {
+    "baseline_tracked_source_pins": 4797,
+    "collected": 1082,
+    "duplicate": 0,
+    "error": 0,
+    "executed": 1082,
+    "failure": 0,
+    "new_tests": 39,
+    "passed": 1082,
+    "separate_collection": 1082,
+    "separate_collection_executed": 0,
+    "skipped": 0,
+    "source_pins": 26,
+    "tmp_PG_pidfiles": 0,
+    "warnings": 3,
+    "whole_files": 17
+  },
+  "actual": {
+    "GPU_BPF_NRI_or_accounting_mutations": false,
+    "Spark_normal_unit_restores": 2,
+    "Spark_normal_unit_stops": 2,
+    "accepted_readonly": 0,
+    "independent_terminal_readbacks": 2,
+    "installed_same_owner_preflight_calls": 2,
+    "new_source_actually_deployed": false,
+    "nodes": 2,
+    "original_UIDs_cleaned": 4,
+    "original_daemon_exit0": 2,
+    "original_parent_JobRemoved_done": 2,
+    "rejected_closed": 2
+  },
+  "node_results": [
+    {
+      "node": "workstation1",
+      "outcome": "rejected_closed",
+      "elapsed_ms": 76236,
+      "preflight_calls": 1,
+      "journal_unchanged": true,
+      "root_slot_absent": true,
+      "GPU_claims_empty": true,
+      "profile_timings": {
+        "ELF_hash": {
+          "calls": 5276,
+          "inclusive_CPU_ns": 62317591236,
+          "inclusive_wall_ns": 62318609332
+        },
+        "FD": {
+          "calls": 289,
+          "inclusive_CPU_ns": 359201473,
+          "inclusive_wall_ns": 359156084
+        },
+        "VMA": {
+          "calls": 288,
+          "inclusive_CPU_ns": 288868593,
+          "inclusive_wall_ns": 288802263
+        },
+        "census": {
+          "calls": 1,
+          "inclusive_CPU_ns": 25095142030,
+          "inclusive_wall_ns": 25643198348
+        },
+        "host_admission": {
+          "calls": 58,
+          "inclusive_CPU_ns": 65200309231,
+          "inclusive_wall_ns": 65311793808
+        },
+        "infrastructure_current": {
+          "calls": 3,
+          "inclusive_CPU_ns": 72189501108,
+          "inclusive_wall_ns": 73964794395
+        },
+        "inventory": {
+          "calls": 1,
+          "inclusive_CPU_ns": 320968203,
+          "inclusive_wall_ns": 321003769
+        },
+        "original_handles": {
+          "calls": 1,
+          "inclusive_CPU_ns": 49362457872,
+          "inclusive_wall_ns": 50592069545
+        },
+        "owner_current": {
+          "calls": 58,
+          "inclusive_CPU_ns": 71576213657,
+          "inclusive_wall_ns": 71688112145
+        },
+        "preflight": {
+          "calls": 1,
+          "inclusive_CPU_ns": 74458317358,
+          "inclusive_wall_ns": 76235987168
+        },
+        "process_identity": {
+          "calls": 2814,
+          "inclusive_CPU_ns": 24680351768,
+          "inclusive_wall_ns": 24680496717
+        },
+        "process_inspect": {
+          "calls": 2991,
+          "inclusive_CPU_ns": 24914603249,
+          "inclusive_wall_ns": 24915994878
+        }
+      },
+      "profile_inclusive_not_additive": true,
+      "own_thread_timing_not_authority": true,
+      "original_daemon_exit": 0,
+      "original_parent_job_done": true,
+      "original_UIDs_cleaned": 2,
+      "independent_readback": true
+    },
+    {
+      "node": "spark-6bd6",
+      "outcome": "rejected_closed",
+      "elapsed_ms": 22420,
+      "preflight_calls": 1,
+      "journal_unchanged": true,
+      "root_slot_absent": true,
+      "GPU_claims_empty": true,
+      "profile_timings": {
+        "ELF_hash": {
+          "calls": 5276,
+          "inclusive_CPU_ns": 14372514768,
+          "inclusive_wall_ns": 14374735596
+        },
+        "FD": {
+          "calls": 396,
+          "inclusive_CPU_ns": 49540352,
+          "inclusive_wall_ns": 49524413
+        },
+        "VMA": {
+          "calls": 395,
+          "inclusive_CPU_ns": 189263344,
+          "inclusive_wall_ns": 189364299
+        },
+        "census": {
+          "calls": 1,
+          "inclusive_CPU_ns": 7056086416,
+          "inclusive_wall_ns": 7633971440
+        },
+        "host_admission": {
+          "calls": 58,
+          "inclusive_CPU_ns": 18302040176,
+          "inclusive_wall_ns": 18455755767
+        },
+        "infrastructure_current": {
+          "calls": 3,
+          "inclusive_CPU_ns": 19968755392,
+          "inclusive_wall_ns": 21654322587
+        },
+        "inventory": {
+          "calls": 1,
+          "inclusive_CPU_ns": 149585536,
+          "inclusive_wall_ns": 149614610
+        },
+        "original_handles": {
+          "calls": 1,
+          "inclusive_CPU_ns": 13675079408,
+          "inclusive_wall_ns": 14786193211
+        },
+        "owner_current": {
+          "calls": 58,
+          "inclusive_CPU_ns": 19762540624,
+          "inclusive_wall_ns": 19916781537
+        },
+        "preflight": {
+          "calls": 1,
+          "inclusive_CPU_ns": 20731552000,
+          "inclusive_wall_ns": 22420552636
+        },
+        "process_identity": {
+          "calls": 2814,
+          "inclusive_CPU_ns": 6068231888,
+          "inclusive_wall_ns": 6069338091
+        },
+        "process_inspect": {
+          "calls": 2991,
+          "inclusive_CPU_ns": 6168330048,
+          "inclusive_wall_ns": 6169689364
+        }
+      },
+      "profile_inclusive_not_additive": true,
+      "own_thread_timing_not_authority": true,
+      "original_daemon_exit": 0,
+      "original_parent_job_done": true,
+      "original_UIDs_cleaned": 2,
+      "independent_readback": true
+    }
+  ],
+  "preservation": {
+    "official_CLI_GETs": 4,
+    "current_source_revision5": 4,
+    "old_revision4_credentials_401": 4,
+    "held_microcredits": "180",
+    "charged_microcredits": "0",
+    "quota_GPU_reserved_each_bucket": 2,
+    "original_files_verified": 92
+  },
+  "profile": "gpu-platform-admission-FD-observation-evidence/v1",
+  "date": "2026-11-02",
+  "audit_references": 120,
+  "audit_sha256": "c6ae631815136b6a4b72f757606d8fc4e5bbdd4e1ef9289ad648e7ec8c99cac8",
+  "previous_audit_sha256": "0f97f7d1d6f28344c3dc1ae5fcd5b8f653d5fa2471389e896ecd0be4b3263d39",
+  "actual_installed_payload": "0e1435d6afd7ceb9423cd5d6dba4c4e18eab077ffb7198c02de9b8147e17cef6",
+  "actual_failure": {
+    "workstation1": {
+      "pid": 1708,
+      "tid": 1794,
+      "start_ticks": 55708,
+      "task_start_ticks": 55804
+    },
+    "spark": {
+      "pid": 3438,
+      "tid": 3438,
+      "start_ticks": 14887
+    },
+    "both": "RKE2-agent containerd FD reader rejected; exact internal cut-versus-entry failure not established",
+    "prior_loop_major_minor_not_attributed_to_current_PID": true
+  },
+  "local_implementation": {
+    "product_modules": 2,
+    "new_test_file": 1,
+    "new_tests": 39,
+    "scope": "admission-only complete resolved unprotected FD changes; protected identity equality, unresolved denial and strict end/observer-idle preserved",
+    "actually_deployed": false,
+    "physical_authority": false
+  },
+  "quality": {
+    "ruff_check_files": 3,
+    "ruff_format_check_files": 3,
+    "mypy_source_files": 2,
+    "all_exit_zero": true,
+    "unchanged_function_ASTs": 6,
+    "JUnit_IDs_match_collection": 1082,
+    "final_elapsed_seconds": 652.94
+  },
+  "not_added": {
+    "previous_source_baseline_passed": 922,
+    "selected_diagnostic_passed": 39
+  },
+  "wrapper_failures": {
+    "readonly_login_property_error_before_stop": 1,
+    "pytest_import_error_before_collection": 1,
+    "source_list_path_error_before_collection": 1,
+    "final_suite_failures": 0
+  },
+  "full_project_collection_executed": 0,
+  "full_project_regression_executed": 0,
+  "next_ticket": "P1-O3/R2: fixed changed-source offline supply and same-scope actual acceptance; distinguish FD failure branch; original native and independent allocation/return; actual GPU/LWS/source and existing nonzero central settlement; same-install P2, P3/RC",
+  "first_release_complete": false
+}

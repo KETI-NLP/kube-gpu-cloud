@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — 실제 원래 owner 사전 검사·거절 원인과 Owned 정리 확인
+# v0.829 후속 현재 — 진입 FD 관측 보정·Spark 정상 원복·관련1,082통과
+
+[구현·실제 결과·다음](admission-fd-observation.md) · [검증](../evidence/admission-fd-observation-2026-11-02.json).
+전용 개발 클러스터의 기존 승인 안에서 Spark gdm/Ollama 정상 stop/start 각1회를 완료·원래 설정/enable과 RKE2 등4unit을 보존했다. 설치0e14/source5의 새 원래 owner 사전 검사2회는 두 노드 모두 RKE2 containerd의 FD reader에서 거절·정확한 내부 cut/entry 분기는 미확정이다. journal 불변·slot/claim0·daemon exit0/Owned parent done2·원래4UID 정리·독립 readback2를 확인했다. 실행 함수 시간 계측은 중첩/자체 비용을 포함하며 물리 권위가 아니다.
+제품2모듈을 보정해 admission에서 양쪽 모두 완전히 읽어 확인한 비보호 FD 변경만 허용한다. 보호 FD identity·읽기 실패 거절·task/VMA/current 검사는 유지하며 반환/observer-idle strict 경로는 변경하지 않았다. 최종 관련17전체파일 **1,082수집/1,082실행/1,082통과·신규39**·별도collect1,082/실행0/JUnit 동일 ID·실패/오류/skip/중복/잔여PG0·경고3·관련26/기반추적4797 SHA·Ruff3/mypy2·audit120이다. 이전 소스922/선택39는 미가산·현재 프로젝트 전체 수집/전수0다.
+**보정본은 아직 실제 미배포**이며 실제 중앙/노드0e14·Ready3/user-worker0·source5/옛401×4/원문92·Unknown6/보류180/청구0/GPU예약2·DB/PVC를 보존했다. 다음 **P1-O3/R2: 변경 제품의 고정 offline 공급·같은 승인 범위 실제 수용/FD 실패 분리→원래 native/독립 반환 인계→실제 GPU/LWS/관측·기존 중앙 비영 정산/다중노드→동일P2/P3/RC**다. 완료 quiesce/비용 진단을 반복 티켓으로 만들지 않는다. Unknown 강제 해제·새 whitelist/reset/driver/reboot·중복 회계기0·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 실제 원래 owner 사전 검사·거절 원인과 Owned 정리 확인
 
 [실제 결과·다음](native-owner-preflight.md) · [검증](../evidence/native-owner-preflight-2026-11-02.json).
 설치 반복 없이 현재0e14/source5의 새 원래 owner/lease·PID1/root/parent·인프라3개씩에서 설치된 사전 검사를 각1회 호출했다. **W1은 전체 /proc 집합 변동·Spark는 인프라 밖 Xorg PID2555의195:255 FD로 거절2/허용0**이다. 검사 전후 journal 불변·root slot 없음/GPU claim0·원래 daemon exit0/Owned parent 정리·독립 readback을 확인했다. 검사 전 private 시간 타입 오류1의 원래 수명도 기존 Owned로 정리했다. 실제 새3수명/daemon exit0·parent done3/원래6UID 정리이며 GPU/물리 반환/정산 성공이 아니다.

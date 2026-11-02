@@ -1,6 +1,11 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 원래 owner 사전 검사·W1 변동/Spark Xorg 거절 확인
+## v0.829 후속 현재 — 진입 FD 관측 보정·기존 승인 실제 원복/정리 완료
+
+[구현·실제 구분·다음](../../design/admission-fd-observation.md) · [검증](../../evidence/admission-fd-observation-2026-11-02.json).
+Spark gdm/Ollama 정상 stop/start·원래 설정/보호4unit 유지와 두 노드 원래 daemon/parent 종료·4UID/자격 정리를 완료했다. 실제0e14/source5의 검사2회는 모두 RKE2 containerd FD reader에서 거절·GPU/반환/정산0이다. admission만 완전 해석된 비보호 FD 변동을 허용하도록 제품2모듈을 보정·보호/미해석 FD 및 반환 strict 검사는 유지했다. 최종 관련17파일1,082수집/실행/통과·새39·별도collect1,082/실행0·Ruff3/mypy2·audit120·현재 전수0다. 보정본 실제 미배포·기존 원문92/Unknown180/GPU2/제품 보존이다. 다음 P1-O3/R2 변경 offline 공급/같은 범위 실제 수용·FD 실패 분리→원래 native/독립 반환→실제P1/기존 비영 정산/다중노드→동일P2/P3/RC다. 완료 quiesce/계측 반복·추가 GPU 필수·Unknown 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 원래 owner 사전 검사·W1 변동/Spark Xorg 거절 확인
 
 [실제 수준·다음](../../design/native-owner-preflight.md) · [검증](../../evidence/native-owner-preflight-2026-11-02.json).
 현재0e14/source5 설치 API의 새 원래 owner/lease·PID1/cgroup/인프라에서 사전 검사2회를 수행했다. W1 /proc 집합 변동·Spark Xorg195:255로 거절2/허용0·slot/claim0·journal 불변·정상 종료/Owned 정리다. 검사 전 private 타입 오류1도 별도 Owned 복구·실제3수명/6UID 정리·독립 readback3·관련922수집/실행/통과·새0/audit129/현재 전수0이다. 기존 source5/원문92/Unknown180/GPU2/제품 보존·실제 GPU/물리 권위/정산0이다. 다음 이미 승인한 Spark quiesce/원복의 현재 Xorg 연결·W1 비간섭 census/비용 계측→원래 native/독립 반환·실제P1→동일P2/P3/RC다. 설치/중앙 정렬 반복·새 reset/driver/reboot·Unknown 우회0·첫 배포판 미완료다.

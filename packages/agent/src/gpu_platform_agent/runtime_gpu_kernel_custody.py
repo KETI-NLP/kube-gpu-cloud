@@ -30,7 +30,9 @@ from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle
 from gpu_platform_agent.runtime_gpu_fd_policy import inspect as inspect_fd_policy
 from gpu_platform_agent.runtime_gpu_infrastructure import original_infrastructure
 from gpu_platform_agent.runtime_gpu_mappings import (
-    device_descriptors,
+    admission_device_descriptors as device_descriptors,
+)
+from gpu_platform_agent.runtime_gpu_mappings import (
     device_mappings,
     host_task_inventory,
 )

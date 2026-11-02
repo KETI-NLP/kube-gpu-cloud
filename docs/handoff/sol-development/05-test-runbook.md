@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-02 현재 — 실제 원래 owner 거절·정리와 관련13파일922/신규0
+## 2026-11-02 현재 — admission 보정·관련17파일1,082/신규39
+
+[시험 계약·실제 수준](../../design/admission-fd-observation.md) · [검증](../../evidence/admission-fd-observation-2026-11-02.json).
+최종 관련17전체파일 **1,082수집/1,082실행/1,082통과·새39**·652.94초·별도collect1,082/실행0/JUnit 동일 ID·실패/오류/skip/중복/잔여PG0·경고3·관련26 SHA·Ruff check/format3/mypy2·audit120이다. 이전 소스의922와 선택39는 합산하지 않는다. 기반 추적4797 SHA/변경 대조이며 현재 프로젝트 전체 수집/전수0다. 새39는 합성 완전 cut·실제 CPU child/일반 파일/TEST major1을 사용·GPU 권위가 아니다. 기존 유실/32경쟁/재시작·claim/release/physical-fact와 strict end/observer 검사를 함께 실행했다. 로컬 DB는 새/tmp만·보존35DB 접근0이다.
+별도 실제는 기존0e14/source5 원래 owner 검사2회/거절2·Spark 정상 stop/start2각·daemon exit0/parent done2·4UID 정리/독립 readback2다. W1 76,236ms/Spark22,420ms는 함수 전체·계측 포함이고 중첩 비용은 합산하지 않는다. 두 노드 RKE2 containerd FD reader가 거절한 정확한 내부 분기는 미확정·새 보정본 실제 미배포다. private loginctl 속성 오류·pytest import·시험 소스 목록 오류는 서비스 변경/시험 수집 전 실패로 별도 보존했다. 다음 새 offline/실제 FD 분기 확인→native/반환/실제P1→동일P2/P3/RC다.
+
+## 2026-11-02 이력 — 실제 원래 owner 거절·정리와 관련13파일922/신규0
 
 [실제/로컬/오류 구분](../../design/native-owner-preflight.md) · [검증](../../evidence/native-owner-preflight-2026-11-02.json).
 같은 최종 소스의13전체파일922수집/922실행/922통과·새0·별도collect922/실행0/동일 ID·실패/오류/skip/중복/잔여PG0·경고2·source19/추적4795 SHA·audit129·현재 전체 수집/전수0다. 직전895와 이전922/신규18은 합산하지 않는다. 제품/script/TEST 변경0·Ruff/mypy 이번 미실행이다. TEST의 kernel/current 양성과 유실/32경쟁/재시작·Owned 정리는 실제 GPU 수용이 아니다.
