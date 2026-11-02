@@ -304,15 +304,15 @@ def test_period_expiry_projection_preserves_unknown_hold(h, submit):
     before = hold(h)
     for _ in range(2):
         summary = report(h, prior).json()
-        assert summary["expired_unused_microcredits"] == "70000"
+        assert summary["expired_unused_microcredits"] == "40000"
         assert (
-            summary["exposure_microcredits"] == "630000"
+            summary["exposure_microcredits"] == "660000"
             and summary["unreserved_microcredits"] == "0"
         )
         allocation = report(h, prior, allocations=True).json()["items"][0]
         assert (
-            allocation["reserved_microcredits"] == "630000"
-            and allocation["expired_unused_microcredits"] == "70000"
+            allocation["reserved_microcredits"] == "660000"
+            and allocation["expired_unused_microcredits"] == "40000"
         )
         assert balance(h)["exposure_blocked"]
     assert hold(h) == before
@@ -378,7 +378,7 @@ def test_budget_wait_details_are_admin_only_and_clear_on_admission(h, submit):
     detail = h.client.get(path, headers=headers(h)).json()["credit_wait_detail"]
     assert (
         detail["scope"] == "principal"
-        and detail["needed_microcredits"] == "630000"
+        and detail["needed_microcredits"] == "660000"
         and detail["available_microcredits"] == "1"
     )
     assert h.client.get(path, headers=h.headers).json()["credit_wait_detail"] is None

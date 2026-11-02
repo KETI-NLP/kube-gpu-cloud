@@ -50,7 +50,7 @@ def hold(h):
 
 
 def test_fifty_admissions_share_one_wallet_and_retries_are_atomic(h, submit):
-    setup(h, amount="630000")
+    setup(h, amount="660000")
     jobs = [prepared(h, submit, str(i)) for i in range(50)]
     scheduler = Scheduler(h.db.uow, h.runtime)
     with ThreadPoolExecutor(max_workers=20) as pool:
@@ -58,9 +58,9 @@ def test_fifty_admissions_share_one_wallet_and_retries_are_atomic(h, submit):
     assert sum(admitted) == 1
     for table in ("credit_holds", "credit_snapshots", "reservations", "grants"):
         assert query(h, f"SELECT count(*) AS n FROM control.{table}")[0]["n"] == 1
-    assert hold(h)["initial_microcredits"] == 630000
+    assert hold(h)["initial_microcredits"] == 660000
     assert balance(h)["available_microcredits"] == "0"
-    assert balance(h)["held_microcredits"] == "630000"
+    assert balance(h)["held_microcredits"] == "660000"
     assert (
         query(h, "SELECT count(*) AS n FROM control.outbox WHERE action='Authorize'")[0]["n"] == 1
     )
@@ -101,7 +101,7 @@ def test_running_cancel_settles_once_and_releases_only_unused_hold(h, submit):
     assert h.worker.once()
     first = hold(h)
     assert first["state"] == "Consuming"
-    assert first["unconsumed_microcredits"] + first["provisional_microcredits"] == 630000
+    assert first["unconsumed_microcredits"] + first["provisional_microcredits"] == 660000
     result = h.client.post(
         f"/api/v1/workloads/{w['id']}:cancel",
         json={"reason": "done"},
@@ -177,7 +177,7 @@ def test_unknown_and_expired_holds_block_new_work_without_refund(h, submit, monk
         query(
             h, "SELECT unconsumed_microcredits FROM control.credit_holds WHERE state<>'Released'"
         )[0]["unconsumed_microcredits"]
-        == 630000
+        == 660000
     )
 
 
@@ -206,7 +206,7 @@ def test_unknown_exposure_survives_topup_and_project_change(h, submit, other_pro
         )
         query(
             h,
-            "INSERT INTO control.credit_rate_bindings SELECT tenant_id,%s,kind,version_id,tier,classes,cleanup_margin_ms,revision FROM control.credit_rate_bindings WHERE project_id=%s",
+            "INSERT INTO control.credit_rate_bindings SELECT tenant_id,%s,kind,version_id,tier,classes,cleanup_margin_ms,revision,start_window_ms FROM control.credit_rate_bindings WHERE project_id=%s",
             (target, h.project),
         )
         for scope in ("project", "team"):
@@ -321,7 +321,7 @@ def test_enable_refuses_pending_legacy_and_keeps_historical_work_unpriced(h, sub
 
 
 def test_personal_budget_rolls_up_projects_and_alias_without_double_debit(h, submit):
-    setup(h, principal="630000")
+    setup(h, principal="660000")
     first = prepared(h, submit)
     scheduler = Scheduler(h.db.uow, h.runtime)
     assert scheduler.admit(first)
@@ -332,7 +332,7 @@ def test_personal_budget_rolls_up_projects_and_alias_without_double_debit(h, sub
     )
     query(
         h,
-        "INSERT INTO control.credit_rate_bindings SELECT tenant_id,%s,kind,version_id,tier,classes,cleanup_margin_ms,revision FROM control.credit_rate_bindings WHERE project_id=%s",
+        "INSERT INTO control.credit_rate_bindings SELECT tenant_id,%s,kind,version_id,tier,classes,cleanup_margin_ms,revision,start_window_ms FROM control.credit_rate_bindings WHERE project_id=%s",
         (h.other_project, h.project),
     )
     for scope in ("project", "team"):

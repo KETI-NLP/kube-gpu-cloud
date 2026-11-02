@@ -33,7 +33,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 CONTRACT = "gpu-platform-release-pilot-kubernetes-bundle/v1"
-SCHEMA_VERSION = 66
+SCHEMA_VERSION = 67
 PROCESS_ROLES = (
     "migration",
     "api",

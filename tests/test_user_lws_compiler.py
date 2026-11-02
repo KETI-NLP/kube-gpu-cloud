@@ -48,6 +48,55 @@ def compile_example(values=None):
     return compile_user_group(*(values or example()), now=NOW)
 
 
+def test_captured_cold_grant_window_compiles_but_bare_legacy_input_cannot_borrow_it():
+    group, draft, policy, binding = example()
+    group["start_before"] = NOW + timedelta(seconds=300)
+    group["deadline"] = group["start_before"] + timedelta(
+        seconds=draft["spec"]["max_allocated_seconds"]
+    )
+    binding["deadline"] = group["deadline"].isoformat()
+    result = compile_example((group, draft, policy, binding))
+    assert result["kind"] == "LeaderWorkerSet"
+    del group["start_before"]
+    with pytest.raises(DraftError, match="DeadlineExpiredOrUnbounded"):
+        compile_example((group, draft, policy, binding))
+
+
+@pytest.mark.parametrize(
+    "fault",
+    [
+        "missing-timezone",
+        "expired",
+        "too-long-start",
+        "too-long-runtime",
+        "too-long-total",
+        "malformed",
+    ],
+)
+def test_captured_cold_grant_keeps_all_clock_bounds(fault):
+    group, draft, policy, binding = example()
+    group["start_before"] = NOW + timedelta(seconds=300)
+    group["deadline"] = group["start_before"] + timedelta(
+        seconds=draft["spec"]["max_allocated_seconds"]
+    )
+    if fault == "missing-timezone":
+        group["start_before"] = group["start_before"].replace(tzinfo=None)
+    elif fault == "expired":
+        group["start_before"] = NOW
+    elif fault == "too-long-start":
+        group["start_before"] = NOW + timedelta(seconds=601)
+    elif fault == "too-long-runtime":
+        group["deadline"] += timedelta(seconds=1)
+    elif fault == "too-long-total":
+        group["start_before"] += timedelta(seconds=1)
+        group["deadline"] += timedelta(seconds=1)
+    else:
+        group["start_before"] = "not-a-clock"
+    binding["deadline"] = group["deadline"].isoformat()
+    with pytest.raises(DraftError, match="DeadlineExpiredOrUnbounded"):
+        compile_example((group, draft, policy, binding))
+
+
 def templates(body):
     t = body["spec"]["leaderWorkerTemplate"]
     return [t["leaderTemplate"]["spec"], t["workerTemplate"]["spec"]]

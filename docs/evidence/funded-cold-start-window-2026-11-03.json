@@ -1,0 +1,87 @@
+{
+  "contract": "gpu-platform-funded-cold-start-window-evidence/v1",
+  "date": "2026-11-03",
+  "base_commit": "0dc9402dc2c04db211864c680c965c32958cc067",
+  "design": "docs/design/funded-cold-start-window.md",
+  "implementation": {
+    "development_schema": 67,
+    "operator_start_window_ms": {"default": 30000, "minimum": 30000, "maximum": 600000},
+    "lws_start_plus_runtime_maximum_ms": 900000,
+    "funded_duration": "start_window_ms + remaining_ms + cleanup_margin_ms",
+    "central_quota_Credit_ledger_reused": true,
+    "user_lws_compiler_uses_original_grant_start_before": true,
+    "reporter_expiration_uses_issued_grant_and_preserves_legacy_registration_convention": true,
+    "old_grants_holds_producers_and_bootstrap_hashes_not_extended_or_repriced": true,
+    "source066_restore_uses_UTC_without_rewriting_legacy053_062_fingerprints": true
+  },
+  "offline_local_candidate": {
+    "payload_files": 946,
+    "payload_sha256": "195ab52af379d992456eb371f00a256dd8666bcc935b2751aaf53e1241f6838a",
+    "new_files_from_actual944": 2,
+    "changed_files_from_actual944": 16,
+    "removed_files": 0,
+    "product_wheels": 7,
+    "dependency_wheels": 31,
+    "unchanged_build_tool_pins": 161,
+    "host_package_install": false,
+    "cluster_deployment": false
+  },
+  "final_related_regression": {
+    "whole_files": 67,
+    "collected": 2034,
+    "executed": 2034,
+    "passed": 2034,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duplicate_ids": 0,
+    "remaining_fixture_postmasters": 0,
+    "separate_collection_and_JUnit_ids_equal": true,
+    "test_python_pins": 1148,
+    "new_contract_file_passed": 35,
+    "backup_restore_TLS_file_passed": 32,
+    "ruff_and_format_files": 44,
+    "mypy_files": 20,
+    "openapi_snapshot_current": true,
+    "main_product_imports_from_fresh_wheels": true,
+    "existing_CLI_fixture_children_may_use_identical_hash_verified_repository_source": true,
+    "evidence_level": "local API/PostgreSQL/TLS, process and synthetic Kubernetes; not actual GPU authority"
+  },
+  "full_project_collection_only": {"collected": 35024, "executed": 0, "passed": 0},
+  "nonfinal_results_not_added": {
+    "baseline_commit_reproduction": "2 expected failures: rejected start-window field and underfunded default startup",
+    "partial_candidate_user_lws_reproduction": "1 expected failure: DeadlineExpiredOrUnbounded before compiler wiring correction",
+    "intermediate_attempts": "retained failures, old price expectations, legacy-schema TEST seeding and child-import/TLS fixture corrections are not final passes",
+    "superseded_56_file_attempt": "already running fixtures ended normally; 19 queued whole-file pairs were not started, exit125, after the user-LWS wiring defect was reproduced",
+    "targeted_wiring_check": "42 passes are retained separately, not added to the final 2034",
+    "live_cluster_processes_interrupted": false
+  },
+  "actual_cluster": {
+    "environment": "existing dedicated development cluster",
+    "same_node_boot_helper_API_guards_and_GET_targets_rechecked": true,
+    "GET_targets_checked": 10,
+    "last_accepted_payload_files": 944,
+    "last_accepted_source_revision": 8,
+    "last_accepted_schema": 66,
+    "cluster_resource_or_business_DB_mutations": 0,
+    "host_GPU_BPF_reset_driver_or_reboot_actions": 0,
+    "new_actual_GPU_user_LWS_or_nonzero_settlement_acceptance": false,
+    "old_Unknown_reservations_Credit_slots_and_raw_evidence_preserved": true
+  },
+  "preservation": {
+    "SQL001_through_066_unchanged": true,
+    "only_appended_migration": "067_funded_start_window.sql",
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+    "original11_frozen_materials_and_legacy35DB_preserved": true,
+    "legacy35DB_started_or_migrated": false,
+    "baseline_tracked_files_checked": 4865,
+    "previous_immutable_references_verified": 2973
+  },
+  "private_audit": {
+    "path": ".local/regression-evidence/funded-start-window-20261103/audit.json",
+    "sha256": "c064b8f420d0355509038adcb340b774ec70b475a0d3d2c95d0c5e89e8eb21eb",
+    "immutable_references": 1930
+  },
+  "next_ticket": "P1-O3/R2: actual original native control and eligible operational return; necessary candidate supply, current user binding, GPU/LWS observation and central nonzero settlement/multinode; then same-install P2 and P3/RC/full regression",
+  "first_release_complete": false
+}

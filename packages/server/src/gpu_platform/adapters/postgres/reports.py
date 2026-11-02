@@ -45,7 +45,7 @@ class Reports:
             )
         values = {"source": "local-spool", **values}
         row = self.c.execute(
-            "SELECT a.*,w.desired,g.created_at AS grant_at,g.remaining_ms FROM control.attempts a "
+            "SELECT a.*,w.desired,g.created_at AS grant_at,g.remaining_ms,g.start_before FROM control.attempts a "
             "JOIN control.workloads w ON w.id=a.workload_id JOIN control.grants g ON g.attempt_id=a.id "
             "WHERE a.id=%s AND a.agent_id=%s FOR SHARE OF a,w",
             (values["attempt_id"], agent["id"]),
@@ -112,7 +112,11 @@ class Reports:
             contract = checkpoint_progress(pins["body"]["scope"]["checkpoint_execution"]["mode"])
         if not valid:
             raise Problem("ReportScopeMismatch", 409, "보고자가 해당 rank의 관측된 Pod가 아닙니다.")
-        expires = row["grant_at"] + timedelta(milliseconds=row["remaining_ms"], seconds=30)
+        # Retain the legacy 30s registration convention; a longer NEW grant is
+        # bounded by its own immutable start_before, never a later binding edit.
+        expires = max(row["grant_at"] + timedelta(seconds=30), row["start_before"]) + timedelta(
+            milliseconds=row["remaining_ms"]
+        )
         from gpu_platform.adapters.postgres.report_retirement import Retirement
 
         now = Retirement(self.c).now()

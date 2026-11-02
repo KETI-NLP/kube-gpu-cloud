@@ -5,6 +5,35 @@ old schemas without adding a future function or using a production fallback.
 This is the frozen pre062 SQL; callers patch only the historical setup interval.
 """
 
+from psycopg.types.json import Jsonb
+
+
+def legacy_binding(self, actor, project, kind, revision, values):
+    """Pre067 writer for historical TEST setup only, never a product fallback."""
+    assert revision == 0 and self.binding(actor, project, kind) is None
+    assert values.get("start_window_ms", 30000) == 30000
+    assert (
+        self.c.execute(
+            "SELECT 1 FROM information_schema.columns WHERE table_schema='control' "
+            "AND table_name='credit_rate_bindings' AND column_name='start_window_ms'"
+        ).fetchone()
+        is None
+    )
+    return self.c.execute(
+        """INSERT INTO control.credit_rate_bindings
+        (tenant_id,project_id,kind,version_id,tier,classes,cleanup_margin_ms,revision)
+        VALUES (%s,%s,%s,%s,%s,%s,%s,1) RETURNING *""",
+        (
+            actor.tenant_id,
+            project,
+            kind,
+            values["version_id"],
+            values["tier"],
+            Jsonb(values["classes"]),
+            values["cleanup_margin_ms"],
+        ),
+    ).fetchone()
+
 
 def legacy_unissued(conn, workload, coordinator):
     assert (

@@ -1,11 +1,19 @@
 """Common atomic quota/Credit reservation; caller owns authorization, locks and commit."""
 
+from gpu_platform.domain.execution_window import DEFAULT_START_WINDOW_MS
 from gpu_platform.domain.models import Problem
 
 
 def reserve_resources(u, actor, workload, remaining_ms):
     plan = u.credit_execution.prepare(actor, workload, remaining_ms)
-    grant = u.policy.admit(actor, workload, remaining_ms)
+    window = (
+        plan.get("start_window_ms", DEFAULT_START_WINDOW_MS) if plan else DEFAULT_START_WINDOW_MS
+    )
+    grant = (
+        u.policy.admit(actor, workload, remaining_ms, start_window_ms=window)
+        if window != DEFAULT_START_WINDOW_MS
+        else u.policy.admit(actor, workload, remaining_ms)
+    )
     if grant is None:
         raise Problem("QuotaUnavailable", 409, "자원 quota가 부족합니다.")
     u.credit_execution.reserve(actor, workload, plan, grant)

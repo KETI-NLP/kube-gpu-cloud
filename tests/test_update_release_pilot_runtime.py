@@ -119,7 +119,7 @@ def test_secret_update_preserves_non_release_material_and_rerun_reconciles():
     assert summary["all_other_secret_values_preserved"] is True
     assert summary["database_and_route_inputs_preserved"] is True
     assert request["data"]["worker.dsn"] == current["data"]["worker.dsn"]
-    assert json.loads(base64.b64decode(request["data"]["config.json"]))["schema_version"] == 66
+    assert json.loads(base64.b64decode(request["data"]["config.json"]))["schema_version"] == 67
 
     applied = {**current, "metadata": {**current["metadata"], "resourceVersion": "43"}}
     applied["data"] = request["data"]
@@ -133,7 +133,7 @@ def test_secret_update_preserves_non_release_material_and_rerun_reconciles():
     assert rerun["state"] == "desired"
     # A release-only update of an already migrated066 pilot must not change its DB contract.
     config = json.loads(base64.b64decode(current["data"]["config.json"]))
-    config["schema_version"] = 66
+    config["schema_version"] = 67
     current["data"]["config.json"] = encoded(json.dumps(config))
     request, summary = runtime.prepare_secret(
         current,
@@ -143,7 +143,7 @@ def test_secret_update_preserves_non_release_material_and_rerun_reconciles():
         expected_current_release_sha256=hashlib.sha256(old_manifest).hexdigest(),
     )
     assert summary["state"] == "original"
-    assert json.loads(base64.b64decode(request["data"]["config.json"]))["schema_version"] == 66
+    assert json.loads(base64.b64decode(request["data"]["config.json"]))["schema_version"] == 67
 
 
 def test_secret_rejects_foreign_release_instead_of_overwriting_it():
@@ -174,7 +174,7 @@ def test_predecessor_schema065_requires_migration_without_database_work():
     assert current == before and summary["schema_upgrade_required"] is True
     assert summary["database_migration_performed"] is False
     assert summary["all_other_secret_values_preserved"] is True
-    assert json.loads(base64.b64decode(request["data"]["config.json"]))["schema_version"] == 66
+    assert json.loads(base64.b64decode(request["data"]["config.json"]))["schema_version"] == 67
 
 
 def test_deployment_cas_transition_and_response_loss_rerun():
@@ -679,7 +679,7 @@ def test_same_schema_release_preserves_archive_and_all_non_release_material(
     secret_path = f"/api/v1/namespaces/pilot/secrets/{runtime.SECRET}"
     current = state.objects[secret_path]
     config = json.loads(base64.b64decode(current["data"]["config.json"]))
-    config["schema_version"] = 66
+    config["schema_version"] = 67
     config["observation_archive"] = {
         "root": "/runtime/observation-archive",
         "store_id": str(uuid4()),
@@ -710,7 +710,7 @@ def test_same_schema_release_preserves_archive_and_all_non_release_material(
         assert all(value not in json.dumps(receipt) for value in original["data"].values())
         assert state.writes == ["Secret"] + ["Deployment"] * 4
         after = json.loads(base64.b64decode(state.objects[secret_path]["data"]["config.json"]))
-        assert after["schema_version"] == 66
+        assert after["schema_version"] == 67
         assert after["observation_archive"] == config["observation_archive"]
         args.receipt_output = str(tmp_path / "same-schema-rerun.json")
         assert runtime.run(args, runner=runner)["accepted"] is True

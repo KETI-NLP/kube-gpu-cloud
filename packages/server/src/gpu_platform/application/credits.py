@@ -6,6 +6,12 @@ from uuid import UUID
 from gpu_platform.application.service import Service
 from gpu_platform.domain.accounting import resource_request
 from gpu_platform.domain.credits import Rate, price_usage, rounded, selected_rates, utc_month
+from gpu_platform.domain.execution_window import (
+    DEFAULT_START_WINDOW_MS,
+    funded_duration,
+    require_serving_window,
+    start_window,
+)
 from gpu_platform.domain.models import Problem
 
 
@@ -49,7 +55,11 @@ class CreditService:
             if action == "budget":
                 u.credit_management.scope_exists(actor, kind, target)
             name = f"credit.{action}:{kind}:{target}"
-            digest = Service.digest({"values": values, "revision": revision})
+            # Preserve the pre-067 command digest when the new allowance is defaulted.
+            digest_values = dict(values)
+            if action == "bind" and start_window(values) == DEFAULT_START_WINDOW_MS:
+                digest_values.pop("start_window_ms", None)
+            digest = Service.digest({"values": digest_values, "revision": revision})
             replay = u.identity.admin_replay(actor, name, key, digest)
             if replay is not None:
                 return replay
@@ -238,14 +248,16 @@ class CreditService:
             now = u.credit_management.now()
             if header["effective_at"] > now:
                 raise Problem("Unpriced", 409, "가격 적용 시각 전입니다.")
-            duration = spec["limits"]["max_allocated_ms"] + binding["cleanup_margin_ms"]
+            window = start_window(binding)
+            require_serving_window(spec["kind"], spec["limits"]["max_allocated_ms"], window)
+            duration = funded_duration(binding, spec["limits"]["max_allocated_ms"])
             resources = resource_request(spec)
             usage = {m: q * duration for m, q in resources.items()}
             estimate = rounded(
                 price_usage(selected_rates(rates, binding["tier"], binding["classes"]), usage)
             )
             start, end = utc_month(now)
-            within = now + timedelta(milliseconds=duration + 30000) <= end
+            within = now + timedelta(milliseconds=duration) < end
             return public(
                 {
                     "project_id": project,
@@ -254,7 +266,7 @@ class CreditService:
                     "tier": binding["tier"],
                     "estimated_hold_microcredits": str(estimate),
                     "cleanup_margin_ms": binding["cleanup_margin_ms"],
-                    "start_window_ms": 30000,
+                    "start_window_ms": window,
                     "period_start": start,
                     "period_end": end,
                     "fits_current_period": within,

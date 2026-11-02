@@ -198,11 +198,11 @@ def test_current_schema_matches_official_renderer_without_remote_apply(tmp_path,
     result = render(args)
     loaded, _ = load_bundle(args.output_directory, result["receipt_sha256"])
     assert type(loaded["schema_version"]) is int
-    assert loaded["schema_version"] == SCHEMA_VERSION == 66
+    assert loaded["schema_version"] == SCHEMA_VERSION == 67
     assert loaded["actual_apply_performed"] is False
 
 
-@pytest.mark.parametrize("schema", [64, 65, 67, 66.0, "66", True, None])
+@pytest.mark.parametrize("schema", [64, 65, 66, 68, 67.0, "67", True, None])
 def test_noncurrent_or_untyped_schema_denied_without_rewriting_retained_bundle(
     tmp_path, manifest, schema
 ):

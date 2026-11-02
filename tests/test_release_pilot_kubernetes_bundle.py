@@ -196,7 +196,7 @@ def test_independent_current_release_has_bound_labels_and_separate_private_ident
     assert service["spec"]["selector"] == labels
     secret = load(root / "20-migrate.json")["items"][0]
     config = json.loads(base64.b64decode(secret["data"]["config.json"]))
-    assert config["schema_version"] == 66
+    assert config["schema_version"] == 67
     assert config["release"]["manifest_sha256"] == old["release_manifest_sha256"]
     assert args.namespace in config["oidc"]["issuer"]
     assert config["observation_archive"]["store_id"] == args.observation_archive_store_id

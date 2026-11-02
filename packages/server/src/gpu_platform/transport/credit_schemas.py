@@ -4,6 +4,7 @@ from uuid import UUID
 
 from pydantic import AwareDatetime, BaseModel, Field
 
+from gpu_platform.domain.execution_window import DEFAULT_START_WINDOW_MS, MAX_START_WINDOW_MS
 from gpu_platform.transport.schemas import Input
 
 Amount = Annotated[str, Field(strict=True, pattern=r"^(0|[1-9][0-9]{0,37})$", max_length=38)]
@@ -54,6 +55,12 @@ class Binding(Reason):
     tier: Label
     classes: Classes
     cleanup_margin_ms: int = Field(strict=True, ge=0, le=3600000)
+    start_window_ms: int = Field(
+        default=DEFAULT_START_WINDOW_MS,
+        strict=True,
+        ge=DEFAULT_START_WINDOW_MS,
+        le=MAX_START_WINDOW_MS,
+    )
 
 
 class Grant(Reason):
@@ -81,6 +88,7 @@ class BindingView(BaseModel):
     tier: str
     classes: Classes
     cleanup_margin_ms: int
+    start_window_ms: int = DEFAULT_START_WINDOW_MS
     revision: int
 
 
@@ -93,6 +101,7 @@ class RatesView(BaseModel):
     tier: str | None
     classes: Classes | None
     cleanup_margin_ms: int | None
+    start_window_ms: int | None = None
     effective_at: datetime | None
     rates: list[RateInput]
 

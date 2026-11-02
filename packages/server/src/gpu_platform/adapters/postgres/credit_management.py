@@ -3,6 +3,7 @@ from uuid import uuid4
 from psycopg.types.json import Jsonb
 
 from gpu_platform.domain.credits import utc_month
+from gpu_platform.domain.execution_window import start_window
 from gpu_platform.domain.models import Problem
 
 
@@ -37,9 +38,12 @@ class CreditManagement:
         if (old["revision"] if old else 0) != revision:
             raise Problem("RevisionMismatch", 412, "가격 binding revision이 다릅니다.")
         return self.c.execute(
-            """INSERT INTO control.credit_rate_bindings VALUES (%s,%s,%s,%s,%s,%s,%s,1)
+            """INSERT INTO control.credit_rate_bindings
+            (tenant_id,project_id,kind,version_id,tier,classes,cleanup_margin_ms,revision,start_window_ms)
+            VALUES (%s,%s,%s,%s,%s,%s,%s,1,%s)
             ON CONFLICT(project_id,kind) DO UPDATE SET version_id=excluded.version_id,tier=excluded.tier,
-            classes=excluded.classes,cleanup_margin_ms=excluded.cleanup_margin_ms,revision=control.credit_rate_bindings.revision+1 RETURNING *""",
+            classes=excluded.classes,cleanup_margin_ms=excluded.cleanup_margin_ms,
+            start_window_ms=excluded.start_window_ms,revision=control.credit_rate_bindings.revision+1 RETURNING *""",
             (
                 actor.tenant_id,
                 project,
@@ -48,6 +52,7 @@ class CreditManagement:
                 values["tier"],
                 Jsonb(values["classes"]),
                 values["cleanup_margin_ms"],
+                start_window(values),
             ),
         ).fetchone()
 

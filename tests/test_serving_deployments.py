@@ -265,7 +265,7 @@ def test_credit_quote_accounts_for_two_ranks_cleanup_and_no_reservations(h):
         assert r.status_code == 200, r.text
         value = r.json()
         assert value["quota"]["fits"] and value["known_policy_checks_pass"]
-        assert value["credit"]["estimated_hold_microcredits"] == "660000"
+        assert value["credit"]["estimated_hold_microcredits"] == "720000"
         assert value["credit"]["binding"] is False
         assert not value["admission_ready"] and not value["reservation_created"]
     assert snapshot(h) == before
@@ -443,6 +443,6 @@ def test_quote_prices_cpu_memory_and_fractional_gpu_once(h):
     row = create(h, max_allocated_seconds=61).json()
     before = snapshot(h)
     credit = preflight(h, row).json()["credit"]
-    assert credit["estimated_hold_microcredits"] == "8433"  # ceil(182/3 + 1092 + 7280)
+    assert credit["estimated_hold_microcredits"] == "11213"  # ceil(242/3 + 1452 + 9680)
     assert not credit["enforced"] and not credit["fits"]
     assert snapshot(h) == before

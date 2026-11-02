@@ -649,7 +649,7 @@ def test_populated_schema030_group_unknown_and_credit_survive_upgrade(postgres, 
 
     import conftest
     from gpu_platform.adapters.postgres import database, serving
-    from legacy_reservation_fixture import legacy_unissued
+    from legacy_reservation_fixture import legacy_binding, legacy_unissued
 
     migrations = list(
         database.files("gpu_platform.adapters.postgres").joinpath("migrations").iterdir()
@@ -668,6 +668,7 @@ def test_populated_schema030_group_unknown_and_credit_survive_upgrade(postgres, 
     try:
         with monkeypatch.context() as m:
             m.setattr(serving, "unissued", legacy_unissued)
+            m.setattr(CreditManagement, "set_binding", legacy_binding)
             row, b, _ = prepared_group(legacy)
             w, _ = worker(legacy, b)
             assert w.once()

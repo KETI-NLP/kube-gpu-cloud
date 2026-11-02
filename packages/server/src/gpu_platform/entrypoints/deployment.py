@@ -487,7 +487,7 @@ def main():
     upgrade_snapshot_parser.add_argument("--database-credential", type=Path, required=True)
     upgrade_snapshot_parser.add_argument("--output", type=Path, required=True)
     upgrade_snapshot_parser.add_argument(
-        "--source-schema-version", type=int, choices=(53, 62), default=53
+        "--source-schema-version", type=int, choices=(53, 62, 66), default=53
     )
     verify_upgrade_parser = subparsers.add_parser("verify-restored-database-upgrade")
     verify_upgrade_parser.add_argument("--database-credential", type=Path, required=True)
@@ -720,7 +720,7 @@ def main():
     capture_parser.add_argument("--pg-bin", type=Path, required=True)
     capture_parser.add_argument("--output", type=Path, required=True)
     capture_parser.add_argument(
-        "--source-schema-version", type=int, choices=(62, SCHEMA_VERSION), required=True
+        "--source-schema-version", type=int, choices=(62, 66, SCHEMA_VERSION), required=True
     )
     capture_parser.add_argument("--profile", choices=("pilot", "local"), default="pilot")
     capture_parser.add_argument("--max-dump-bytes", type=int, default=1024**3)

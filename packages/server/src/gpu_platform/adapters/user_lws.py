@@ -1,6 +1,7 @@
 """Pure two-node LWS compiler. Output is a private execution plan, never launch authority."""
 
 import hashlib
+from datetime import datetime, timedelta
 
 from gpu_platform_contracts.planning import DraftError, canonical
 from gpu_platform_contracts.serving_command import watchdog_argv
@@ -10,6 +11,7 @@ from gpu_platform_contracts.user_serving import UserServingDraft, serving_plan
 from gpu_platform_contracts.workload_bindings import SecretBinding, StorageBinding, WorkloadBinding
 from gpu_platform_contracts.workloads import PolicySnapshot
 
+from gpu_platform.domain.execution_window import MAX_SERVING_WINDOW_MS, MAX_START_WINDOW_MS
 from gpu_platform.domain.serving_execution import group_name
 
 OWNER = "gpu-platform.dev/group-attempt"
@@ -71,10 +73,32 @@ def compile_user_group(group, draft, policy, runtime, *, now, gateway=None):
     )
     require(str(b.attempt_id) == str(group["attempt_id"]), "AttemptBindingMismatch")
     require(b.deadline == group["deadline"], "DeadlineBindingMismatch")
-    require(
-        0 < (b.deadline - now).total_seconds() <= min(900, s.max_allocated_seconds + 30),
-        "DeadlineExpiredOrUnbounded",
-    )
+    if "start_before" not in group:
+        # Bare legacy compiler inputs cannot invent a longer launch allowance.
+        require(
+            0 < (b.deadline - now).total_seconds() <= min(900, s.max_allocated_seconds + 30),
+            "DeadlineExpiredOrUnbounded",
+        )
+    else:
+        start = group["start_before"]
+        if type(start) is str:
+            try:
+                start = datetime.fromisoformat(start)
+            except ValueError:
+                raise DraftError("DeadlineExpiredOrUnbounded", ("binding",)) from None
+        require(
+            isinstance(start, datetime)
+            and start.tzinfo is not None
+            and start.utcoffset() is not None,
+            "DeadlineExpiredOrUnbounded",
+        )
+        # This is the original central grant's deadline, not current mutable pricing.
+        require(
+            timedelta(0) < start - now <= timedelta(milliseconds=MAX_START_WINDOW_MS)
+            and timedelta(0) < b.deadline - start <= timedelta(seconds=s.max_allocated_seconds)
+            and timedelta(0) < b.deadline - now <= timedelta(milliseconds=MAX_SERVING_WINDOW_MS),
+            "DeadlineExpiredOrUnbounded",
+        )
     require(
         b.report_profile is b.checkpoint_profile is b.checkpoint_restore is None,
         "ReportCheckpointBindingUnavailable",

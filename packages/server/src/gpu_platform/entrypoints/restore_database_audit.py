@@ -33,7 +33,7 @@ def _dsn(path: Path):
     return value
 
 
-def _table_state(connection, *, legacy_access_targets=False):
+def _table_state(connection, *, legacy_access_targets=False, legacy_rate_window=False):
     tables = connection.execute(
         """SELECT n.nspname AS schema_name,c.relname AS table_name
         FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
@@ -58,6 +58,12 @@ def _table_state(connection, *, legacy_access_targets=False):
             ).fetchone():
                 raise ValueError("new reader targets were created during legacy restore upgrade")
             projection = "(to_jsonb(t)-'serving_group_id')"
+        if legacy_rate_window and name == "control.credit_rate_bindings":
+            if connection.execute(
+                "SELECT 1 FROM control.credit_rate_bindings WHERE start_window_ms<>30000 LIMIT 1"
+            ).fetchone():
+                raise ValueError("new launch allowance was changed during legacy restore upgrade")
+            projection = "(to_jsonb(t)-'start_window_ms')"
         rows = connection.execute(
             sql.SQL(
                 "SELECT {projection}::text AS body FROM {schema}.{table} AS t ORDER BY {projection}::text"

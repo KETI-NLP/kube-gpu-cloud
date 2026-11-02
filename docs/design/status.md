@@ -1,4 +1,13 @@
-# v0.829 후속 현재 — 복구944 두 노드/source8·중앙 실제 정렬
+# v0.829 후속 현재 — 새 grant 기동 창·예산·LWS/보고자 연결, 로컬2,034통과
+
+[계약·설치/복구·잔여](funded-cold-start-window.md) · [검증](../evidence/funded-cold-start-window-2026-11-03.json).
+중앙30초 시작 창과 실제 읽기 전용 사전 검사118,553ms의 불일치, 시작 여유를 빠뜨린 최대 Credit 예약을 보정했다. 운영자 binding의 새 `start_window_ms`(기본30초/최대600초)를 기존 중앙 quota/Credit 예약·quote/preflight·발행 grant와 연결했다. 사용자 LWS 컴파일러와 보고자도 그 원래 grant 기한을 따르며 LWS 합계900초·현재 권한/CAS/멱등·원자 감사·기존 저장 만료/이력은 유지한다. 과거 grant 연장·Unknown/보류액 해제·새 회계기는 없다.
+개발 후보는 **946(`195ab52af379`)/schema067**·7wheel/31의존/고정 도구161이다. SQL067만 추가하고001..066/lock/원본11/동결 자료/보존35DB를 보존했다. 새 `/tmp` PG에서066 backup/격리 복원/067 이행·UTC 비교, 분리 역할, 실패/경쟁/재시작·LWS/보고 경로를 검증했다. 기존053/062 snapshot 관례와 과거066 도구/원문은 유지한다.
+최종 **67전체파일2,034수집/2,034실행/2,034통과·새 계약 파일35**·별도collect/JUnit ID 동일·실패/오류/skip/중복/잔여PG0·Ruff/format44/mypy20/OpenAPI 대조다. 1,148 TEST/helper SHA·audit1,930/이전2,973 검증이다. 초기 실패·fixture 보정·LWS 추가 결함 재현 뒤 미착수19묶음/보정 전 중간 결과·선택42통과는 최종에 더하지 않았다. **전체35,024는 수집만/전수실행0**이다.
+실제 클러스터는 이전 수용 **944/source8/schema066**이며 새 후보 배포·GPU/사용자 LWS/비영 정산 수용0이다. 같은 두 노드 boot/helper·API·가드·원래10 GET 대상은 재확인했다. 실제 DB/source/Unknown/예약/Credit/slot·host/GPU/BPF/reset/driver/reboot 변경0이다. 로컬 positive를 물리 반환/fence 권한으로 승격하지 않는다.
+다음 **P1-O3/R2: 원래 native/독립 제어의 적격 운영 반환 실제 수용→필요한 새 후보 공식 공급·현재 사용자 binding/정상 예산의 GPU/LWS·관측·기존 중앙 비영 정산/다중노드**다. [첫 배포판 운영 계약](first-release-operating-contract.md)에 따라 global NVML ALL/전체 backing 연구를 새 필수 gate로 붙이지 않는다. 과거 Unknown 소급/별칭 우회 없이 같은 설치 P2→P3 복구/운영/RC·고정 전수 회귀를 완료한다. 이미 승인된 개발 범위는 반복 재승인하지 않으며 첫 배포판은 미완료다.
+
+# v0.829 후속 이력 — 복구944 두 노드/source8·중앙 실제 정렬
 
 [실제 공급·실패 복구·잔여](owned-control-deployment.md) · [검증](../evidence/owned-control-deployment-2026-11-03.json).
 제품/TEST 추가 변경0·보정 전체944(`4e6b14c33efa`)의7 wheel/31의존·양 아키텍처 native/V6 각45자료를 공식 공급해 두 개발 노드의 별도 경로에 설치·독립 대조했다. FIRST·원래 source 네 ID CAS7→8/replay/옛401×4·중앙 같은944 offline/TLS 반입·CPU exit0·Secret1/Deployment4 UID·RV CAS/replay 교체0·Ready3/사용자 worker0을 실제 수용했다. 새 API는 `gpu-platform-api-79c5bcb99c-jw86l`이다. 이전940/source7/API pin을 현재 입력으로 채택하지 않는다.

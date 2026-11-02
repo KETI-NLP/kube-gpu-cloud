@@ -70,6 +70,7 @@ def copy_pre_054_data(source_dsn, target_dsn, dump, *, exclude_post_053=True):
         "public.schema_migrations",
         "control.access_leases",
         "control.reader_providers",
+        "control.credit_rate_bindings",
         *(sorted(NEW_EMPTY_TABLES) if exclude_post_053 else []),
         *(
             [name.removeprefix("sequence:") for name in sorted(NEW_SEQUENCES)]
@@ -130,7 +131,13 @@ def copy_pre_054_data(source_dsn, target_dsn, dump, *, exclude_post_053=True):
             ).fetchone()
             is None
         )
-        for table in ("access_leases", "reader_providers"):
+        assert (
+            source.execute(
+                "SELECT 1 FROM control.credit_rate_bindings WHERE start_window_ms<>30000 LIMIT 1"
+            ).fetchone()
+            is None
+        )
+        for table in ("access_leases", "reader_providers", "credit_rate_bindings"):
             columns = [
                 row[0]
                 for row in target.execute(
@@ -200,7 +207,7 @@ def test_actual_historical_restore_resume_concurrency_and_idempotency(
     snapshot = tmp_path / "historical.json"
     before = historical_database_snapshot(source_credential, snapshot)
     assert before["contract"] == UPGRADE_SNAPSHOT_CONTRACT
-    assert before["source_schema_version"] == 53 and before["target_schema_version"] == 66
+    assert before["source_schema_version"] == 53 and before["target_schema_version"] == 67
     assert before["ledger_recomputed"] and before["credit_recomputed"]
     assert before["balance_recomputed"] and before["risk_blocker_count"] >= 6
     assert not before["normal_process_start_allowed"]
@@ -241,7 +248,7 @@ def test_actual_historical_restore_resume_concurrency_and_idempotency(
             restored_credential, snapshot, before["snapshot_sha256"]
         )
         assert verified["historical_state_preserved"]
-        assert verified["migrations_appended"] == 13
+        assert verified["migrations_appended"] == 14
         assert verified["new_empty_table_count"] == 23
         assert verified["ledger_recomputed"] and verified["credit_recomputed"]
         assert verified["balance_recomputed"] and verified["risk_blocker_count"] >= 6

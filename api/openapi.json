@@ -1709,6 +1709,13 @@
             "title": "Reason",
             "type": "string"
           },
+          "start_window_ms": {
+            "default": 30000,
+            "maximum": 600000.0,
+            "minimum": 30000.0,
+            "title": "Start Window Ms",
+            "type": "integer"
+          },
           "tier": {
             "maxLength": 100,
             "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,99}$",
@@ -1762,6 +1769,11 @@
           },
           "revision": {
             "title": "Revision",
+            "type": "integer"
+          },
+          "start_window_ms": {
+            "default": 30000,
+            "title": "Start Window Ms",
             "type": "integer"
           },
           "tier": {
@@ -9480,6 +9492,17 @@
           "revision": {
             "title": "Revision",
             "type": "integer"
+          },
+          "start_window_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start Window Ms"
           },
           "tier": {
             "anyOf": [

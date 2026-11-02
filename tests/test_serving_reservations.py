@@ -31,7 +31,7 @@ def subject(h, row):
 def test_atomic_reservation_uses_shared_quota_credit_but_no_runtime(h):
     configure_serving(h)
     draft = create(h).json()
-    assert preflight(h, draft).json()["credit"]["estimated_hold_microcredits"] == "660000"
+    assert preflight(h, draft).json()["credit"]["estimated_hold_microcredits"] == "720000"
     row = reserve(h, draft)
     assert row["state"] == "Reserved" and row["revision"] == 2
     assert row["reservation_created"] and not row["execution_enabled"] and row["endpoint"] is None
@@ -45,7 +45,7 @@ def test_atomic_reservation_uses_shared_quota_credit_but_no_runtime(h):
     assert query(h, "SELECT agent_id FROM control.attempts")[0]["agent_id"] is None
     assert (
         int(query(h, "SELECT initial_microcredits AS n FROM control.credit_holds")[0]["n"])
-        == 660000
+        == 720000
     )
     assert len(query(h, "SELECT * FROM control.credit_hold_budgets")) == 4
     assert len(query(h, "SELECT * FROM control.reservation_buckets")) == 6

@@ -7,6 +7,11 @@ from psycopg.types.json import Jsonb
 from gpu_platform.adapters.postgres.credits import Credits
 from gpu_platform.domain.accounting import month_segments, resource_request
 from gpu_platform.domain.credits import price_usage, rounded, selected_rates, utc_month
+from gpu_platform.domain.execution_window import (
+    funded_duration,
+    require_serving_window,
+    start_window,
+)
 from gpu_platform.domain.models import Problem
 
 
@@ -86,6 +91,8 @@ class CreditExecution:
         ).fetchone()
         if binding is None:
             raise Problem("Unpriced", 409, "가격 binding이 없습니다.")
+        window = start_window(binding)
+        require_serving_window(w["spec"].get("kind", "training"), remaining, window)
         snapshot = self.pricing.pin(
             actor.tenant_id, w["id"], binding["version_id"], binding["tier"], binding["classes"]
         )
@@ -93,8 +100,8 @@ class CreditExecution:
         rate = selected_rates(rates, snapshot["tier"], snapshot["classes"])
         now = self.c.execute("SELECT clock_timestamp() AS now").fetchone()["now"]
         start, end = utc_month(now)
-        duration = remaining + binding["cleanup_margin_ms"]
-        valid_until = now + timedelta(milliseconds=duration + 30000)
+        duration = funded_duration(binding, remaining)
+        valid_until = now + timedelta(milliseconds=duration)
         if valid_until >= end:
             raise Problem(
                 "PeriodBoundary", 409, "현재 UTC 월 안에 실행/정리 상한이 들어와야 합니다."
@@ -118,6 +125,7 @@ class CreditExecution:
             )
         return {
             "snapshot": snapshot,
+            "start_window_ms": window,
             "binding": binding,
             "needed": needed,
             "start": start,

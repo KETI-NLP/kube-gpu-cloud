@@ -11,6 +11,7 @@ import pytest
 from fastapi.testclient import TestClient
 from gpu_platform.adapters.postgres import serving
 from gpu_platform.adapters.postgres.bootstrap import OTHER_PROJECT, PROJECT, seed
+from gpu_platform.adapters.postgres.credit_management import CreditManagement
 from gpu_platform.adapters.postgres.database import Database, migrate
 from gpu_platform.application.service import Service
 from gpu_platform.application.serving import ServingDeployments
@@ -19,7 +20,7 @@ from gpu_platform.application.serving_invocations import ServingInvocationServic
 from gpu_platform.domain.models import Problem
 from gpu_platform.domain.serving_invocations import completion_output
 from gpu_platform.transport.api import create_app
-from legacy_reservation_fixture import legacy_unissued
+from legacy_reservation_fixture import legacy_binding, legacy_unissued
 from psycopg import sql
 from test_quota_accounting import query
 from test_serving_groups import prepared_group, worker
@@ -86,6 +87,7 @@ def test_populated_upgrade_preserves_submitted_group_credit_and_invocations(
             )
             with monkeypatch.context() as m:
                 m.setattr(serving, "unissued", legacy_unissued)
+                m.setattr(CreditManagement, "set_binding", legacy_binding)
                 row, binding, _ = prepared_group(h)
                 w, _ = worker(h, binding)
                 assert w.once()

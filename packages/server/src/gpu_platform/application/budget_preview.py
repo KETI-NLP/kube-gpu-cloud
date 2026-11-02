@@ -3,6 +3,7 @@
 from datetime import timedelta
 
 from gpu_platform.domain.credits import price_usage, rounded, selected_rates, utc_month
+from gpu_platform.domain.execution_window import funded_duration, serving_window_fits, start_window
 
 
 def credit_preview(u, actor, project, resources, count, seconds, kind, now):
@@ -20,7 +21,8 @@ def credit_preview(u, actor, project, resources, count, seconds, kind, now):
     header, rates = u.credits.rates(actor.tenant_id, binding["version_id"])
     if header["effective_at"] > now:
         return result
-    duration = seconds * 1000 + binding["cleanup_margin_ms"]
+    window = start_window(binding)
+    duration = funded_duration(binding, seconds * 1000)
     quantities = {
         "gpu": count * resources["gpu_per_node"],
         "cpu": count * resources["cpu_millicores_per_node"],
@@ -34,10 +36,12 @@ def credit_preview(u, actor, project, resources, count, seconds, kind, now):
     )
     start, end = utc_month(now)
     capacity = u.credit_management.capacity(actor, project, needed, start)
-    within = now + timedelta(milliseconds=duration + 30000) < end
+    within = now + timedelta(milliseconds=duration) < end
     reasons = []
     if not enabled:
         reasons.append("CreditEnforcementDisabled")
+    if not serving_window_fits(kind, seconds * 1000, window):
+        reasons.append("TimeLimitExceeded")
     if not within:
         reasons.append("PeriodBoundary")
     if capacity["exposure_blocked"]:
@@ -58,7 +62,7 @@ def credit_preview(u, actor, project, resources, count, seconds, kind, now):
         "version_id": str(binding["version_id"]),
         "binding_revision": binding["revision"],
         "cleanup_margin_ms": binding["cleanup_margin_ms"],
-        "start_window_ms": 30000,
+        "start_window_ms": window,
         "period_start": start,
         "period_end": end,
         "fits_current_period": within,

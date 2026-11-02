@@ -78,11 +78,11 @@ def test_current_schema_is_preserved_through_attachment_and_official_loader(prep
     receipt, _ = load_bundle(output, result["receipt_sha256"])
     config = json.loads(base64.b64decode(secret(output)["config.json"]))
     assert type(config["schema_version"]) is int
-    assert config["schema_version"] == receipt["schema_version"] == bundle.SCHEMA_VERSION == 66
+    assert config["schema_version"] == receipt["schema_version"] == bundle.SCHEMA_VERSION == 67
     assert source_hashes(root) == before and not result["actual_apply_or_activation"]
 
 
-@pytest.mark.parametrize("schema", [64, 65, 67, 66.0, "66", True, None])
+@pytest.mark.parametrize("schema", [64, 65, 66, 68, 67.0, "67", True, None])
 def test_resealed_bundle_with_noncurrent_config_schema_preserves_original_and_denies_output(
     prepared, tmp_path, schema
 ):

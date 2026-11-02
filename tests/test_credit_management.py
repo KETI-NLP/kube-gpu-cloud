@@ -106,7 +106,7 @@ def test_credit_api_journey_and_read_only_quote(h):
     before = {t: query(h, f"SELECT count(*) AS n FROM control.{t}")[0]["n"] for t in tables}
     q = h.client.post("/api/v1/credit/quotes", json={"project_id": h.project}, headers=h.headers)
     assert q.status_code == 200, q.text
-    assert q.json()["estimated_hold_microcredits"] == "630000"
+    assert q.json()["estimated_hold_microcredits"] == "660000"
     assert (
         q.json()["version_id"] == version
         and q.json()["enforced"] is False
@@ -301,7 +301,7 @@ def test_rate_versions_bindings_etags_and_invalid_quotes(h, submit):
         h.client.post(
             "/api/v1/credit/quotes", json={"project_id": h.project}, headers=h.headers
         ).json()["estimated_hold_microcredits"]
-        == "1260000"
+        == "1320000"
     )
     assert (
         query(h, "SELECT version_id FROM control.credit_snapshots")[0]["version_id"]

@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 보정944/source8·중앙 실제 적용·관련1,047통과
+## v0.829 후속 현재 — 새 기동 창/예산·LWS/보고자 연결 로컬 완결
+
+[계약·066 복구·실제 구분](../../design/funded-cold-start-window.md) · [검증](../../evidence/funded-cold-start-window-2026-11-03.json).
+새 grant의 운영자 시작 창을 중앙 Credit/quote/preflight·사용자 LWS 컴파일러·보고자 등록 기한까지 연결했다. 기본30초·최대600초·LWS 시작/실행 합계900초와 기존 현재 권한/CAS/불변 이력·원자 회계를 유지한다. 시작 여유까지 가격 예약하며 기존 grant/hold/producer 만료·bootstrap/admin replay를 연장하거나 소급 재가격하지 않는다.
+후보946(`195ab52af379`)/schema067·7wheel/31의존이다. 새 `/tmp` PG의066→067 backup/복원/UTC·구버전 보존과 관련 **67전체파일2,034수집/실행/통과**, 별도collect/JUnit 동일·실패/오류/skip/중복/잔여PG0·새 계약35/Ruff44/mypy20·audit1,930/이전2,973이다. 초기 실패·중단된 미착수19묶음·선택42통과는 합산하지 않았다. **전체35,024수집/전수실행0**이다.
+실제는 이전944/source8/schema066 유지·GET-only 환경/원래 대상10 재확인뿐이다. 새 코드/SQL067 배포·실제 GPU/LWS/비영 정산·실제 DB/Unknown/Credit/host 변경0이다. SQL001..066·lock·원본11/동결 자료·보존35DB와 원문을 보존했다.
+**다음 P1-O3/R2:** 원래944 실행의 native/독립 제어·적격 운영 반환 실제 수용, 필요한946/schema067 공식 공급, 현재 사용자 binding/정상 quota·예산의 실제 GPU/LWS·관측·기존 중앙 비영 정산/다중노드다. 완료한944 공급/등록·단독 metadata를 반복 gate로 삼거나 global backing 연구를 필수화하지 않는다. 과거 Unknown 소급·namespace/DB/physical 별칭 우회 없이 같은 설치 P2 공식 여정→P3 복구/운영/RC·고정 전수로 마친다. routine 승인 재질문/선택 기능 확대0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 보정944/source8·중앙 실제 적용·관련1,047통과
 
 [실제 완료·경계·다음](../../design/owned-control-deployment.md) · [검증](../../evidence/owned-control-deployment-2026-11-03.json).
 필요한 복구 보정944의 두 노드 공식 offline 설치·FIRST·같은 source 네 ID CAS7→8/replay/옛401×4·중앙 동일944/TLS 반입/CPU smoke·원래5대상 CAS·Ready3/사용자 worker0·replay 추가replace0을 완료했다. 임시17UID 정리·원문92/과거 source739·새82/Unknown180/GPU2/원래 DB/PVC/가드·권한을 보존했다. 새 API는 `gpu-platform-api-79c5bcb99c-jw86l`이다.

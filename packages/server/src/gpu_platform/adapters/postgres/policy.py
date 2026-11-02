@@ -6,6 +6,11 @@ from uuid import UUID, uuid4
 from psycopg.types.json import Jsonb
 
 from gpu_platform.domain.accounting import resource_request
+from gpu_platform.domain.execution_window import (
+    DEFAULT_START_WINDOW_MS,
+    require_serving_window,
+    start_window,
+)
 from gpu_platform.domain.models import Problem
 from gpu_platform.domain.profiles import PROFILES
 from gpu_platform.domain.volcano_training import (
@@ -158,7 +163,10 @@ class Policy:
         self.check_caps(buckets, spec)
         return buckets
 
-    def admit(self, actor, workload, remaining_ms):
+    def admit(self, actor, workload, remaining_ms, *, start_window_ms=DEFAULT_START_WINDOW_MS):
+        # Validate before snapshot, quota or grant effects; never rewrite an old grant.
+        window = start_window({"start_window_ms": start_window_ms})
+        require_serving_window(workload["spec"].get("kind", "training"), remaining_ms, window)
         existing = self.c.execute(
             "SELECT id FROM control.reservations WHERE attempt_id=%s", (workload["attempt_id"],)
         ).fetchone()
@@ -207,7 +215,7 @@ class Policy:
         now = self.c.execute(
             "SELECT date_trunc('milliseconds',clock_timestamp()) AS now"
         ).fetchone()["now"]
-        start_before = now + timedelta(seconds=30)
+        start_before = now + timedelta(milliseconds=window)
         self.c.execute(
             "INSERT INTO control.grants(id,reservation_id,attempt_id,epoch,generation,resource_hash,policy_snapshot,resource_envelope,remaining_ms,start_before) VALUES (%s,%s,%s,1,%s,%s,%s,%s,%s,%s)",
             (

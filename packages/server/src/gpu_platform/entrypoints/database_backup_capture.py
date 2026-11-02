@@ -222,7 +222,7 @@ def capture_database_backup(
     require_populated_graph=False,
 ):
     check(
-        type(source_schema_version) is int and source_schema_version in {62, SCHEMA_VERSION},
+        type(source_schema_version) is int and source_schema_version in {62, 66, SCHEMA_VERSION},
         "SourceSchemaInvalid",
     )
     check(
@@ -231,7 +231,7 @@ def capture_database_backup(
     check(type(timeout_seconds) is int and 1 <= timeout_seconds <= 3600, "TimeoutInvalid")
     check(
         type(require_populated_graph) is bool
-        and not (source_schema_version == 62 and require_populated_graph),
+        and not (source_schema_version in {62, 66} and require_populated_graph),
         "GraphProfileInvalid",
     )
     params = _parameters(credential, profile)
@@ -281,8 +281,12 @@ def capture_database_backup(
             raise ValueError("DatabaseBackupReadOnlyRequired")
 
         def read_snapshot():
-            if source_schema_version == 62:
-                return historical_read(connection, _verify_source_schema(connection, 62), 62)
+            if source_schema_version in {62, 66}:
+                return historical_read(
+                    connection,
+                    _verify_source_schema(connection, source_schema_version),
+                    source_schema_version,
+                )
             return _read(connection, require_populated_graph=require_populated_graph)
 
         before = read_snapshot()
@@ -431,8 +435,12 @@ def verify_database_backup(directory, expected_sha256):
         _sha(snapshot_raw) == manifest["files"]["database-snapshot.json"]["sha256"], "FileChanged"
     )
     value = _json(snapshot_raw)
-    if manifest["source_schema_version"] == 62:
+    if manifest["source_schema_version"] in {62, 66}:
         historical_snapshot(value)
+        check(
+            value["source_schema_version"] == manifest["source_schema_version"],
+            "SourceSchemaInvalid",
+        )
     else:
         check(manifest["source_schema_version"] == SCHEMA_VERSION, "SourceSchemaInvalid")
         current_snapshot(value)

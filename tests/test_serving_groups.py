@@ -574,7 +574,7 @@ def test_client_cli_group_read_and_events_share_public_api(h):
     assert json.loads(result.output)["items"][0]["kind"] == "StopRequested"
 
 
-def test_populated_v029_reservation_survives_migration_then_promotes(postgres):
+def test_populated_v029_reservation_survives_migration_then_promotes(postgres, monkeypatch):
     import hashlib
     from importlib.resources import files
     from types import SimpleNamespace
@@ -584,6 +584,7 @@ def test_populated_v029_reservation_survives_migration_then_promotes(postgres):
     from gpu_platform.adapters.postgres.database import Database, migrate
     from gpu_platform.application.service import Service
     from gpu_platform.transport.api import create_app
+    from legacy_reservation_fixture import legacy_binding
     from psycopg import sql
 
     name = "serving_upgrade_" + uuid4().hex[:16]
@@ -621,7 +622,9 @@ def test_populated_v029_reservation_survives_migration_then_promotes(postgres):
                     project=str(PROJECT),
                     headers={"Authorization": "Bearer " + tokens["alice"]},
                 )
-                configure_serving(legacy)
+                with monkeypatch.context() as setup_patch:
+                    setup_patch.setattr(CreditManagement, "set_binding", legacy_binding)
+                    configure_serving(legacy)
                 row = reserve(legacy, create(legacy).json())
                 tables = [
                     "serving_deployments",

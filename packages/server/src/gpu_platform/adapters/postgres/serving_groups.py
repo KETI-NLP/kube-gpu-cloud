@@ -15,9 +15,8 @@ class ServingGroups:
 
     def create(self, deployment, workload, binding, grant, *, execution=None):
         group_id = uuid4()
-        deadline = datetime.fromisoformat(grant["start_before"]) + timedelta(
-            milliseconds=grant["remaining_ms"]
-        )
+        start_before = datetime.fromisoformat(grant["start_before"])
+        deadline = start_before + timedelta(milliseconds=grant["remaining_ms"])
         if execution is None:
             if deployment["profile"] == "user-lws-v1":
                 raise Problem(
@@ -44,6 +43,7 @@ class ServingGroups:
                 "id": group_id,
                 "attempt_id": workload["attempt_id"],
                 "binding": binding,
+                "start_before": start_before,
                 "deadline": deadline,
             }
             gateway = execution.get("gateway")

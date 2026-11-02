@@ -14,7 +14,15 @@ from gpu_platform_contracts.training_routes import TrainingAgentRoute
 from gpu_platform_contracts.workloads import PolicySnapshot
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, StringConstraints, model_validator
+from pydantic import (
+    AwareDatetime,
+    BaseModel,
+    ConfigDict,
+    Field,
+    StringConstraints,
+    model_serializer,
+    model_validator,
+)
 
 from gpu_platform.adapters.oidc import https_url
 from gpu_platform.adapters.postgres.credit_execution import CreditExecution
@@ -22,6 +30,7 @@ from gpu_platform.adapters.postgres.credit_management import CreditManagement
 from gpu_platform.adapters.postgres.credits import Credits
 from gpu_platform.adapters.postgres.user_workloads import UserWorkloads
 from gpu_platform.domain.credits import Rate
+from gpu_platform.domain.execution_window import DEFAULT_START_WINDOW_MS, MAX_START_WINDOW_MS
 from gpu_platform.domain.models import Actor
 
 Name = Annotated[
@@ -108,6 +117,20 @@ class BindingSpec(StrictModel):
     tier: Name
     classes: dict[Literal["gpu", "cpu", "memory"], Name]
     cleanup_margin_ms: int = Field(strict=True, ge=0, le=3600000)
+    start_window_ms: int = Field(
+        default=DEFAULT_START_WINDOW_MS,
+        strict=True,
+        ge=DEFAULT_START_WINDOW_MS,
+        le=MAX_START_WINDOW_MS,
+    )
+
+    @model_serializer(mode="wrap")
+    def canonical_allowance(self, handler):
+        result = handler(self)
+        # Old bootstrap hashes/replays remain byte-compatible with their default window.
+        if self.start_window_ms == DEFAULT_START_WINDOW_MS:
+            result.pop("start_window_ms", None)
+        return result
 
     @model_validator(mode="after")
     def all_meters(self):
@@ -443,6 +466,7 @@ def apply(
                     "tier": binding.tier,
                     "classes": binding.classes,
                     "cleanup_margin_ms": binding.cleanup_margin_ms,
+                    "start_window_ms": binding.start_window_ms,
                 },
             )
         for budget in spec.budgets:

@@ -70,7 +70,7 @@ def test_sparse_schema062_cli_and_idempotent_upgrade_preserve_all_objects(schema
     assert before["snapshot_sha256"] == hashlib.sha256(snapshot.read_bytes()).hexdigest()
     migrate(schema062.dsn)
     verified = upgrade.verify_upgraded_database(credential, snapshot, before["snapshot_sha256"])
-    assert verified["migrations_appended"] == 4
+    assert verified["migrations_appended"] == 5
     assert verified["new_empty_table_count"] == 2
     assert verified["preserved_object_count"] == len(raw["tables"]) - 1
     assert verified["historical_state_preserved"] and verified["restore_quarantined"]
@@ -140,7 +140,7 @@ def test_populated_schema062_dump_partial_resume_race_and_sequence_drift(
         verified = upgrade.verify_upgraded_database(
             restored_credential, snapshot, before["snapshot_sha256"]
         )
-        assert verified["migrations_appended"] == 4
+        assert verified["migrations_appended"] == 5
         assert verified["historical_state_preserved"]
         assert verified["ledger_recomputed"] and verified["credit_recomputed"]
         assert verified["risk_blocker_count"] == before["risk_blocker_count"]

@@ -186,7 +186,7 @@ def test_credit_cli_separate_http_process_and_enforced_worker(h, tmp_path):
         token.write_text(h.token)
         assert cli("budget", "show", "principal", str(ALICE))["limit_microcredits"] == "1500000"
         assert cli("rates", "show", h.project)["version_id"] == version
-        assert cli("quote", str(spec))["estimated_hold_microcredits"] == "630000"
+        assert cli("quote", str(spec))["estimated_hold_microcredits"] == "660000"
         assert cli("balance", h.project)["available_microcredits"] is None
         assert not query(h, "SELECT * FROM control.workloads")
         assert not query(h, "SELECT * FROM control.reservations")

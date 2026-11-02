@@ -1,6 +1,13 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 복구 보정 전체944의 실제 적용·정렬 완료
+## v0.829 후속 현재 — 실제 기동 비용에 맞춘 새 grant 계약·로컬2,034통과
+
+[변경·실제/로컬 구분·다음](funded-cold-start-window.md) · [검증](../evidence/funded-cold-start-window-2026-11-03.json).
+118,553ms 사전 검사와 고정30초 기동 창, 시작 여유가 빠진 Credit 최대 예약을 구체적 결함으로 보정했다. 기존 중앙 경로와 원래 grant의 `start_before`를 재사용해 운영자 창·LWS 컴파일·SDK 보고자까지 연결했다. 새 권위/회계기·타임아웃 해제·과거 grant 연장은 만들지 않았다. 기존 기본30초/이력/replay를 보존하고 새 opt-in 창도600초·LWS 합계900초 안에서만 수용한다.
+946(`195ab52af379`)/schema067의 관련67전체파일 **2,034수집/실행/통과**·별도collect/JUnit/설치 SHA·실패/오류/skip/중복/잔여PG0·Ruff44/mypy20·audit1,930/이전2,973이다. 초기 실패·fixture/UTC 보정·추가 LWS 결함 재현으로 미착수한19묶음·선택42통과는 최종 수에 더하지 않았다. **전체35,024수집은 전수 통과가 아니다.**
+실제944/source8/schema066은 보존했고 GET-only 환경 확인 외 실제 DB/Unknown/host/GPU 변경·새 GPU/LWS/정산 수용0이다. 다음은 원래 native/독립 제어·적격 운영 반환의 실제 수용과 필요한 새 후보 공식 공급·사용자 GPU/LWS/관측/기존 중앙 비영 정산/다중노드다. 운영 반환을 global NVML ALL/전체 firmware backing 연구의 하위 gate로 되돌리지 않는다. 같은 설치 P2→P3/RC·고정 전수로 종료하며 이미 승인된 개발 범위를 반복 승인하거나 선택 기능으로 확대하지 않는다. 첫 배포판은 미완료다.
+
+## v0.829 후속 이력 — 복구 보정 전체944의 실제 적용·정렬 완료
 
 [실제 수용·실패 처리·다음](owned-control-deployment.md) · [검증](../evidence/owned-control-deployment-2026-11-03.json).
 개발 전용 클러스터의 기존 승인 안에서 보정944의 두 노드 설치·FIRST·원래 source ID CAS7→8/replay/옛401×4·같은 중앙944/CPU smoke·원래5대상 CAS/Ready3/사용자 worker0/replay 교체0을 완료했다. 임시17UID 조건 정리·이전 설치/source/원문/Unknown/DB/PVC 보존이다. 제품/TEST 추가 변경·GPU/reset/driver/reboot·새 회계기0다.
