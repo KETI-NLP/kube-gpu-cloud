@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 중복 복구 API가 아닌 실제 원문/공유 물리 예약 차단
+## v0.829 후속 현재 — 개발 전용 동일 노드 유지보수로 진행 재개
+
+[구현·영향·원복·다음](operating-same-node-maintenance.md) · [검증](../evidence/operating-same-node-maintenance-2026-11-02.json).
+기존 v0.619 계획의 기본안대로 같은 workstation1/Spark를 재사용한다. 다른 GPU/H200/클러스터를 필수 조건처럼 둔 판단은 정정한다. 개발 전용 승인 아래 원래 Unknown/DB/PVC/원문을 보존하면서 실제 유지보수 경계를 만든다. 새 DB/namespace/physical 별칭만 바꾸거나 옛 예약을 환불하는 경로가 아니다.
+기존 Installer/현재 SSR·SSAR/FD·불변 원장으로 admission 가드2개·타입 검사 선행 binding·정확 UID/RV 원복/no resend를 구현했다. 실제 CPU dry-run 허용/GPU·init·scoped3 거절·추가CREATE0·첫 경고 세대 철회·관련4파일151통과/새44·audit66이다. 물리 fence/정산은 아직 false이며 이 가드를 선택 기능으로 확대하지 않는다. 다음은 동일 노드 실제 physical/native 제어 인계→정상 분리 수용 세대 실제P1→동일P2/P3/RC다. 첫 배포판 종료 조건은 유지한다.
+
+## v0.829 후속 이력 — 중복 복구 API가 아닌 실제 원문/공유 물리 예약 차단
 
 [계약·실제 결과·필요 조건](operating-r2-recovery-closure.md) · [검증](../evidence/operating-r2-recovery-closure-2026-11-01.json).
 직전의 새 정식 복구 구현 필요 여부를 기존 코드/양성·실패 시험과 대조했다. 기존 LWS metering→독립 review→공통 accounting 경로가 이미 있고, 원래 이력이 없는 경우를 무조건 해제하는 API는 추가하지 않았다. 관련6전체파일110수집/실행/통과·신규0/audit20·제품/시험 소스 변경0다.

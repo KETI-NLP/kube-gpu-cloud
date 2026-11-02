@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 원래 복구 계약 검증 완료·동일 Unknown의 실제 진행 차단
+## v0.829 후속 현재 — 동일 개발 GPU 재사용·admission 유지보수 실제 수용
+
+[계약·실제 결과·다음](../../design/operating-same-node-maintenance.md) · [검증](../../evidence/operating-same-node-maintenance-2026-11-02.json).
+추가 GPU/H200/클러스터가 필수라는 직전 판단을 정정했다. 사용자 지정 개발 전용 두 노드·기존 v0.619 동일 노드 유지보수 경로를 따른다. 기존 Installer/현재 권한/FD·원장으로 공개 maintenance CLI를 구현·가드2개를 실제 유지한다. 타입 검사 후 binding·원래 UID/RV 철회/no resend·서버 CPU dry-run 허용/GPU·init·scoped3 거절·재실행 추가CREATE0이다. 첫 CEL 경고 세대2UID 철회 후 새 세대를 수용했다.
+관련4전체파일151수집/실행/통과·새44·별도 수집151/실행0·audit66/직전20참조·현재 전수0다. 실제 Pod/GPU/host/DB 변경0·물리 fence/정산 권위 false·공식GET4/4·Unknown6/보류180/GPU2·원래92파일/933/SQL66/lock/원본11/동결45/보존35DB 유지다. 다음 P1-O3/R2는 같은 노드의 기존 실행 제어/FD 소유권→실제 prospective physical/native gate·인계→정상 분리 수용 세대 실제P1→동일P2/P3/RC다. 가드만으로 GPU 재발행·옛 Unknown 해제·DB 별칭 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 원래 복구 계약 검증 완료·동일 Unknown의 실제 진행 차단
 
 [실제 원인·계약·다음](../../design/operating-r2-recovery-closure.md) · [검증](../../evidence/operating-r2-recovery-closure-2026-11-01.json).
 기존 LWS 정산/복구는 원래 사용량·독립 반환/current와 공통 원장/Credit을 이미 사용한다. 관련6전체파일110수집/실행/통과·신규0/임시PG0·고정4743SHA/audit20·현재 전수0다. 로컬 CPU/HTTP/PG 양성이며 GPU/커널 양성은 TEST다. 제품/공개 script/TEST 변경0·중복 강제 복구 API0이다.

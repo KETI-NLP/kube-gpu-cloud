@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 기존 정식 복구 경로 검증·실제 원문/공유 물리 quota 차단
+## v0.829 후속 현재 — 동일 노드 유지보수 경로 재개·admission 차단 수용
+
+[구현·실제 결과·미완료](../../design/operating-same-node-maintenance.md) · [검증](../../evidence/operating-same-node-maintenance-2026-11-02.json).
+이 클러스터는 개발 전용이며 기존 동일 노드 유지보수 기본안을 적용한다. 추가 GPU/H200/다른 클러스터를 필수로 요구하지 않는다. 원래 Unknown을 해제할 근거가 없다는 사실은 유지하되 그 사실만으로 개발 전체를 중단하지 않는다. 공개 CLI·기존 원장/current/FD로 실제 admission 가드2개·타입 검사 선행·UID/RV 철회·no resend·CPU 허용/GPU·init·scoped3 서버 dry-run 거절·replay추가0을 수용했다. 관련4전체파일151통과/새44·audit66·현재 전수0다.
+**다음 필수 P1-O3/R2:** 가드 유지 아래 old 제어/재발행 주체와 GPU FD 인프라 소유권 대조·실제 prospective physical/native gate와 제어 인계·실패/경쟁/재시작을 검증한다. 그 뒤 정상 source/boot/권한/예산·분리 수용 세대에서 실제 GPU/LWS/NRI/raw/archive/headACK/current·유실/재전송/재시작·독립 allocation/반환 심사·기존 비영 원자 정산/claim·다중노드를 수용한다. 같은 노드 명칭/DB 교체만으로 발행하지 않는다. old Unknown6/보류180/GPU2/원래92파일 보존·admission을 물리 fence로 승격0·이후 동일P2/P3/고정RC전수·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 기존 정식 복구 경로 검증·실제 원문/공유 물리 quota 차단
 
 [대조·실제 자료·다음](../../design/operating-r2-recovery-closure.md) · [검증](../../evidence/operating-r2-recovery-closure-2026-11-01.json).
 기존 조건부 LWS 정산/복구 경로를 검증했다. 관련6전체파일110통과/신규0·현재 전수0·제품/시험 변경0/audit20다. 원래 이력 없이 해제하는 새 API를 추가하지 않았다. 실제 증거6종0·원래 source4 session/retained/ACK0·원래92파일/노드 source SHA 동일·GET4/4/Unknown6·보류180/GPU2 유지다. 공유 physical quota cap2/reserved2이므로 별도 팀 선택만으로도 진행 불가이며 앞선 질문을 철회했다.

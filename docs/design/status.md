@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — 기존 복구 계약 수용·원문 없는 동일 Unknown 실제 차단 확정
+# v0.829 후속 현재 — 동일 개발 GPU 재사용 재개·유지보수 admission 실제 수용
+
+[구현·실제 영향·원복·다음](operating-same-node-maintenance.md) · [검증](../evidence/operating-same-node-maintenance-2026-11-02.json).
+사용자가 확인한 개발 전용 클러스터에서 기존 동일 노드 유지보수 계획으로 진행한다. **추가 GPU/H200/별도 클러스터는 필수가 아니다.** 원래 Unknown 해제 불가와 개발 전체 중단을 혼동했던 직전 판단을 정정한다. 기존 Installer/현재 권한/credential FD·불변 원장을 재사용한 공개 CLI로 GPU admission 가드2개를 실제 설치했다. 타입 검사 완료 후 binding·UID/RV 원복/no resend·현재 정책 재검사를 구현했다. 최종 서버 dry-run은 CPU 허용·일반 GPU/init GPU/scoped3 거절·같은 UID/원장 재실행 추가CREATE0이다. 가드는 유지보수 중 새 GPU Pod를 막도록 보존한다.
+현재 두 노드 GPU 요청 Pod0/FD 보유3·6·전용 parent inactive이며 이를 물리 반환/fence로 해석하지 않는다. 첫 CEL 경고 세대2UID 철회·수정 후 새 세대 실제 수용·실제 Pod/GPU/host/DB 변경0·공식GET4/4·Unknown6/보류180/청구0/GPU예약2/원래92파일 유지다. 고정4747SHA·관련4전체파일 **151수집/실행/통과·신규44**·별도 수집151/실행0·실패/오류/skip/중복/임시PG0·Ruff2/mypy1·audit66/직전20참조·933/SQL66/lock/원본11/동결45/보존35DB 보존·현재 프로젝트 전수0이다.
+다음 **P1-O3/R2 동일 노드 유지보수 인계**는 기존 제어/재발행 주체와 인프라 FD 소유권 대조→실제 prospective physical/native gate·제어 인계→정상 권한/예산/분리 수용 세대의 실제 GPU/LWS/NRI/raw/headACK/재전송·재시작/독립 심사·기존 비영 정산/다중노드다. 가드만으로 새 GPU 발행·Unknown 해제/DB 별칭 우회0·이후 동일P2/P3/고정RC전수·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 기존 복구 계약 수용·원문 없는 동일 Unknown 실제 차단 확정
 
 [계약 대조·실제 재검증·다음](operating-r2-recovery-closure.md) · [검증](../evidence/operating-r2-recovery-closure-2026-11-01.json).
 기존 LWS 정산 경로는 원래 사용량/독립 반환·현재 심사 후 공통 accounting/원장/Credit을 사용한다. 별도 강제 복구 API가 빠진 문제가 아니며 새 회계기/API를 추가하지 않았다. 기존 양성·누락/철회/유실/경쟁·재시작 계약6전체파일 **110수집/실행/통과**·신규/실패/오류/skip/중복/임시PG0·고정4743SHA·audit20/직전26참조·현재 전수0다. GPU/커널 양성은 TEST이며 실제 정산 수용은 아니다.

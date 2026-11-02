@@ -1,6 +1,13 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 노드/권한 정상·원래 이력0/공유 physical quota2/2 차단
+## v0.829 후속 현재 — 개발 전용 동일 노드·유지보수 admission 가드 유지
+
+[영향·원래 UID 철회·다음](../../design/operating-same-node-maintenance.md) · [검증](../../evidence/operating-same-node-maintenance-2026-11-02.json).
+기존 v0.619 기본안처럼 workstation1/Spark를 사용한다. 추가 GPU/H200/별도 클러스터는 필수가 아니다. 현재 같은 UID/boot·GPU 요청 Pod0/FD 프로세스3·6·전용 parent inactive를 진단했으며 반환 권위가 아니다. 관리 서비스/host/driver/reset/재부팅/DB/PVC 변경0·기존 central replica0 유지다.
+현재 세대 eb8d43f5의 admission policy/binding2개가 전체 namespace의 새 NVIDIA 자원/scoped RuntimeClass Pod를 차단한다. CPU dry-run은 허용·GPU/init/scoped3 거절이며 가드만으로 새 GPU 실행을 발행하지 않는다. 원래 `/tmp/gp-maintenance-eb8d43f5-daff-453e-aaf4-21aef5585e7f` 원장·같은 SHA 보존본을 유지한다. 철회는 같은 plan SHA/원래 원장과 현재 권한 아래 공개 CLI `remove`의 정확 UID/RV 조건으로만 한다. 이력/디렉터리를 지우거나 다른 객체를 채택하지 않는다. 첫 CEL 경고 세대2UID는 철회 완료·최종 가드2UID는 유지다.
+관련151통과/새44·audit66·933/SQL66/lock/원본11/동결45/보존35DB/원래92파일·공식GET4/4/Unknown6/보류180/GPU2 유지다. 다음은 이 가드 아래 실제 physical/native 제어 인계·정상 분리 수용 세대 적격성→실제P1→동일P2/P3/RC다. namespace/DB 별칭만 바꾸는 우회나 과거 Unknown 강제 해제0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 노드/권한 정상·원래 이력0/공유 physical quota2/2 차단
 
 [환경·기존 복구 조건·다음](../../design/operating-r2-recovery-closure.md) · [검증](../../evidence/operating-r2-recovery-closure-2026-11-01.json).
 같은 node UID/boot/helper/API·central replica0·member4를 유지했다. 기존 API 역할 verify-full/READ ONLY·공식GET4/4와 같은 helper/설치 prefix의 source4 원문 존재 여부만 확인·source/key/session 등록/flush·host/BPF/GPU/DB/RBAC 변경0이다. 원래 source40파일씩/옛 source·보관92파일/close2 이력 SHA 동일·session/retained/ACK0·Unknown6/보류180/청구0/6quota GPU2 유지다. 공유 physical bucket도 tenant null/cap2/reserved2라 다른 팀만으로 해결되지 않는다. 앞선 별도 팀 질문은 철회됐다.

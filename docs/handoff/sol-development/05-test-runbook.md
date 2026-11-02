@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-01 현재 — 기존 복구·정산 계약6파일110와 실제 자료 부재 재검증
+## 2026-11-02 현재 — 동일 노드 admission 가드 관련4파일151·실제 서버 dry-run
+
+[계약·실패·다음](../../design/operating-same-node-maintenance.md) · [검증](../../evidence/operating-same-node-maintenance-2026-11-02.json).
+고정4747SHA에서 새 maintenance/기존 Installer/OIDC/credential operator4전체파일 **151수집/151실행/151통과·신규44**·실패/오류/skip/중복/잔여 임시PG0·Ruff check/format2/mypy1이다. 별도 collect-only151/실행0·audit66/직전20참조 유지다. 변조/UID·spec·권한·FD·잠금·정책 타입 검사 미완료/경고의 binding 미발행·부분 생성 철회·CREATE/DELETE 유실/재시작/no resend를 검증했다. 초기 모형 실패·수집0/파일명 오류·중간148/150·선택43/44는 최종에 합산하지 않는다. 현재 프로젝트 전체 수집/전수0·옛33,847은6ead 이력이다.
+별도 실제는 첫 경고 세대2UID 철회→최종 가드2개 유지·두 세대 기준과 최종/replay 합계 서버 Pod dry-run16(허용10/자기 세대 거절6)·CPU 허용/GPU·init·scoped 거절·새 CLI 재실행2회 추가CREATE0이다. 실제 Pod/GPU/host/DB 변경0·공식GET4/4·원래92파일/Unknown6/보류180/GPU2 유지·물리 fence/정산 false다. 다음 시험은 같은 노드의 실제 physical/native 제어 인계·권한/기한/실패·재시작→실제P1→동일P2/P3/RC다.
+
+## 2026-11-01 이력 — 기존 복구·정산 계약6파일110와 실제 자료 부재 재검증
 
 [시험·실제 증거·차단](../../design/operating-r2-recovery-closure.md) · [검증](../../evidence/operating-r2-recovery-closure-2026-11-01.json).
 고정4743SHA·겹치지 않는 관련6전체파일 **110수집/실행/통과**·신규/실패/오류/skip/중복/잔존 임시PG0·audit20/직전26참조다. 기존 runtime operating review/serving operating settlement/user metering/Unknown recovery audit/operating pair integration/runtime permission API 전체다. 실제 새/tmp PG/CPU/HTTP·원래 pin/raw/review/원장·Credit/claim 결합이며 GPU/커널 양성은 TEST다. 신규 Ruff/mypy/전체 수집/전수0·직전357/옛33,847 합산0이다. 제품·시험 소스 변경0·문서/JSON/링크·비밀/보존 해시 검증을 수행한다.
