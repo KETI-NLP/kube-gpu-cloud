@@ -1,6 +1,13 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 수정940 설치/source7/중앙 완료·같은 원래 실행 인계부터
+## v0.829 후속 현재 — 현재940/source7 원래 준비 완료·독립 중단 복구부터
+
+[실제 준비·정책 거절·남은 조건](../../design/current-native-handoff.md) · [검증](../../evidence/current-native-handoff-2026-11-03.json).
+현재940/source7/새 API의 author/전체 packet을 두 원래 startup에 단회 인계·이미지 자식 준비/FD 보유·Ready/current/close exit0×2·4임시UID 정리/system quota0·독립 readback2/Memory0/S1 operations0을 실제 확인했다. 관련21전체파일751수집/실행/통과·별도collect751/실행0/동일 ID·새0·21/940 SHA·audit200/이전406·현재 전수0다. 긴 시험 임시 경로 오류의 부분 결과와 최종 통과는 구분·미가산했다. 제품/TEST·배포/source 변경0·원문92/로그8/Unknown/DB/PVC/보호 자료 보존이다.
+현재 유효 운영자의 원래 member 정책 읽기2개는 HTTP409 RuntimePermissionChanged다. 이는 더 높은 kubeconfig 문제가 아니다. 원래 group ApiAbsent/기한 경과·Unknown6/Credit 보류180/청구0/exposure blocked·quota6개 cap2/reserved2다.
+**다음 P1-O3/R2:** 중단 실행의 독립 제어·fence/반환 복구 경로를 구현·실패/경쟁/재시작 검증하고 기존 중앙 심사로 연결한다. 원래 signed history/현재 host 권한과 실제 근거를 요구하되 옛 allocation/Gap을 새 관측으로 소급하지 않는다. 현재 Submitted 사용자 binding/정상 quota·예산의 실제 GPU/LWS/관측/기존 비영 정산/다중노드→동일P2 API/CLI/worker→P3 배포/복구/RC/최종 전수다. 끝난 author/packet/CPU 준비·배포/FIRST/source CAS·단독 metadata gate를 반복하지 않는다. root 장착/GPU/물리 반환/정산은 미완료·Unknown SQL/timeout/새 프로젝트·quota 우회/선택 확대/반복 승인0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 수정940 설치/source7/중앙 완료·같은 원래 실행 인계부터
 
 [실제 수용·미완료 경계](../../design/runtime-observation-deployment.md) · [검증](../../evidence/runtime-observation-deployment-2026-11-03.json).
 두 노드 각45자료/940파일 공식 설치/별도 대조·FIRST·원래4ID CAS6→7/정확 replay/FIRST16CLI/옛401×4·중앙 동일940 offline검사/TLS import/실제 CPU smoke·원래5UID대상 CAS/재실행replace0·Ready3/사용자 worker0을 완료했다. 관련43전체파일2,044수집/실행/통과·새0·별도collect 동일·현재 전수 미실행·audit406·17임시UID 정리·657/새82 source/원문92/과거 닫힌 owner·로그8/Memory0·Unknown180/GPU2/DB/PVC/보호 자료 유지다.

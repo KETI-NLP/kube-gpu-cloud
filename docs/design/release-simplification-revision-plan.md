@@ -1,6 +1,13 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 변경940 실제 공급·source7/중앙 정렬 완료
+## v0.829 후속 현재 — 원래 전체 준비 수용·새 시작과 중단 복구 분리
+
+[이번 실제 결과·다음](current-native-handoff.md) · [검증](../evidence/current-native-handoff-2026-11-03.json).
+전용 개발 클러스터의 현재940/source7/새 API 입력으로 원래 두 startup·이미지 준비 자식/FD·Ready/current/원래 close exit0·독립 대조를 수용했다. 4임시UID/자격 정리·S1 operations0/Memory0·751수집/실행/통과·새0·현재 전수0다. 제품/TEST·기존 배포/source 회전은 반복하지 않았다.
+유효한 현재 인증의 두 member 정책 읽기는409이며 group ApiAbsent/시작·실행 기한 경과·quota6개 cap2/reserved2·Credit exposure blocked를 확인했다. 높은 kubeconfig·반복 승인으로 해결할 문제가 아니다. CPU 준비 조건을 새 사용자 실행 허가로 바꾸거나 Unknown을 임의 해제하지 않는다.
+다음은 **같은 설치에서 중단 실행의 독립 제어·fence/반환 복구 구현과 기존 중앙 심사 연결**이다. 원래 이력/현재 host 권한·실제 근거를 유지하고, 현재 Submitted 사용자 binding/정상 예산의 새 실행과 Owned 정리를 구분해 실패/경쟁/재시작을 검증한다. 완료한 author/packet/CPU 준비를 다음 반복 gate로 만들지 않는다. 실제 GPU/LWS/비영 정산/다중노드→동일P2→P3/RC/최종 전수·첫 배포판 종료 조건을 유지하며 선택 기능·새 회계기·Unknown/quota 우회는 없다.
+
+## v0.829 후속 이력 — 변경940 실제 공급·source7/중앙 정렬 완료
 
 [실제 결과·다음 경계](runtime-observation-deployment.md) · [검증](../evidence/runtime-observation-deployment-2026-11-03.json).
 직전 사전 검사 수용 뒤 단독 관측 gate를 반복하지 않고 필요한 전체940 공급·두 노드 실제 설치/독립 대조/FIRST·원래4ID CAS6→7/옛401×4·동일 중앙 image 실제 import/CPU smoke/원래5대상 CAS/replay replace0·Ready3/사용자 worker0을 완료했다. 새 설치본 관련2,044수집/실행/통과·신규0·17임시UID 정리·기존 자료/Unknown/DB/PVC 보존이다. 등록/빈 ACK/CPU 기동을 물리 권위로 승격하지 않았다.

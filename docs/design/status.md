@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — 수정940 실제 두 노드 설치·source7/중앙 정렬 완료
+# v0.829 후속 현재 — 현재940/source7 원래 준비2·751회귀 완료·중단 실행 복구부터
+
+[실제 완료·정책 거절·다음](current-native-handoff.md) · [검증](../evidence/current-native-handoff-2026-11-03.json).
+기존 개발 전용 W1/Spark에서 현재940/source7/새 API의 author·전체 native packet을 원래 startup에 단회 인계했다. 이미지 준비 자식/FD 보유·Ready/current2·원래 close exit0/자격 정리2·4임시UID 조건 정리/system quota0·독립 readback2/Memory0/S1 operations0을 확인했다. 설치/FIRST/source CAS/중앙 rollout·제품/TEST 변경은 반복하지 않았다.
+새 설치본 관련21전체파일 **751수집/751실행/751통과**·별도collect751/실행0/동일 JUnit ID·21시험/940설치 SHA·새0·실패/오류/skip/잔여PG0·경고2다. 초기 긴 TEST 임시 경로의 소켓110바이트/제품 한도107 오류·부분 중단(631통과/2실패/29setup오류/이름 없는 interrupt1)은 별도 보존·미가산, 시험 경로만 보정했다. 현재 프로젝트 전수 수집/실행0·audit200/이전406·원문92/옛 닫힌 owner·로그8/Memory0·source7/옛401×4/DB/PVC/보호 자료 유지다.
+현재 유효 운영자/TLS의 원래 두 member 정책 읽기는 **409 RuntimePermissionChanged×2**다(401/403·상향 kubeconfig 필요 아님). 공식 GET에서 group ApiAbsent/기한 경과·Unknown6/보류180/청구0/exposure blocked·6개 quota cap2/reserved2를 확인했다. 준비 응답을 새 사용자 실행 허가나 물리 반환으로 승격하지 않았다.
+다음 **P1-O3/R2: 같은 설치의 중단 실행 독립 제어·fence/반환 복구 구현·실패/경쟁/재시작과 기존 중앙 심사 연결**이다. 원래 이력/현재 host 권한을 대조하고 근거 없는 부분은 Unknown으로 유지한다. 현재 Submitted 사용자 binding·정상 quota/예산의 실제 GPU/LWS·관측/기존 비영 정산/다중노드→동일P2→P3/RC/최종 전수다. 방금 완료한 author/packet/CPU 준비·기존 배포를 다시 gate로 반복하지 않는다. root 장착/GPU/독립 반환/비영 정산 수용0·첫 배포판 미완료·routine 재승인/Unknown·quota 우회/선택 확대0다.
+
+# v0.829 후속 이력 — 수정940 실제 두 노드 설치·source7/중앙 정렬 완료
 
 [실제 완료·경계·바로 다음](runtime-observation-deployment.md) · [검증](../evidence/runtime-observation-deployment-2026-11-03.json).
 제품/TEST 변경0·새7wheel/31의존·양 아키텍처 V6 각45자료/940파일을 공식 공급·두 노드 단회 설치/독립 대조·FIRST를 수용했다. 원래 네 source ID CAS6→7/정확 replay/FIRST16CLI/옛401×4·657과 새82파일 보존·중앙 동일940 offline검사/TLS import/실제 CPU smoke·원래5대상 CAS/replay replace0·Ready3/사용자 worker0까지 완료했다. 설치4/FIRST4/source4/import·smoke5=17UID 조건부 정리·system quota0다.
