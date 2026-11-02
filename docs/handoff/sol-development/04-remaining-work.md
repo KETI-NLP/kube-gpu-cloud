@@ -1,6 +1,13 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 초기 GPU 실패의 CPU 정리 구현·472회귀 통과
+## v0.829 후속 현재 — 보정944/source8·중앙 실제 적용·관련1,047통과
+
+[실제 완료·경계·다음](../../design/owned-control-deployment.md) · [검증](../../evidence/owned-control-deployment-2026-11-03.json).
+필요한 복구 보정944의 두 노드 공식 offline 설치·FIRST·같은 source 네 ID CAS7→8/replay/옛401×4·중앙 동일944/TLS 반입/CPU smoke·원래5대상 CAS·Ready3/사용자 worker0·replay 추가replace0을 완료했다. 임시17UID 정리·원문92/과거 source739·새82/Unknown180/GPU2/원래 DB/PVC/가드·권한을 보존했다. 새 API는 `gpu-platform-api-79c5bcb99c-jw86l`이다.
+새 설치본 관련35전체파일1,047수집/실행/통과·별도collect동일/실행0·JUnit/ID/바이트 대조·실패/오류/skip/중복/잔여PG0·audit2,973/이전206·전체34,978수집/전수실행0이다. 초기 격리·집계 경로 보정 전/직전472는 미가산했다. source/원문함의 빈 ACK·설치·CPU smoke를 GPU/독립 반환/정산으로 승격하지 않는다. 새 실제 native 효과·GPU/물리 반환/비영 정산 수용0·첫 배포판 미완료다.
+**다음 P1-O3/R2:** 이944/source8/새 API에서 원래 native·독립 제어와 적격 prospective physical 경계를 실제 수용한다. 방금 끝난 설치/FIRST/source/중앙·별도 metadata 준비를 다시 gate로 반복하지 않는다. 기존 R2에 없는 이력을 소급 생성하거나 Unknown/예약을 임의 해제하지 않는다. 현재 사용자 binding·정상 quota/예산의 실제 GPU/LWS·관측·기존 중앙 비영 정산·다중노드→같은 설치 P2 공식 사용자 여정→P3 복구/운영/RC·고정 전체 회귀다. 같은 개발 승인 범위 재질문·선택 확대0다.
+
+## v0.829 후속 이력 — 초기 GPU 실패의 CPU 정리 구현·472회귀 통과
 
 [계약·실제 수준](../../design/initial-joint-cleanup.md) · [검증](../../evidence/initial-joint-cleanup-2026-11-03.json).
 원래 Known pin/link·빈 GPU app 이력의 control-only graph와 CPU 기존 handler를 결합해 `--cleanup-owned`의 초기 실패 공동 정리를 구현했다. NotReady signed 이력으로 선택하고 일반 실패 후 fallback/가짜 Ready·GPU native 권한은 없다. 같은 S1/workload/actor·원래 lock/head/현재 GPU·CPU 권한/느린 IO를 검사하며 CPU Receipt Known replay·Unknown 보존·부모 선종료 거절을 유지한다. 제품4(신규1)/TEST2·관련22전체파일472수집/실행/통과·신규30·별도collect동일·Ruff6/mypy4/audit206/이전175·현재 전수0다. 보정 전/선택/직전 통과는 미가산했다.

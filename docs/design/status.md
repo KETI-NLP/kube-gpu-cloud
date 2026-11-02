@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — GPU 초기 실패의 CPU 정리 연결·472회귀 통과
+# v0.829 후속 현재 — 복구944 두 노드/source8·중앙 실제 정렬
+
+[실제 공급·실패 복구·잔여](owned-control-deployment.md) · [검증](../evidence/owned-control-deployment-2026-11-03.json).
+제품/TEST 추가 변경0·보정 전체944(`4e6b14c33efa`)의7 wheel/31의존·양 아키텍처 native/V6 각45자료를 공식 공급해 두 개발 노드의 별도 경로에 설치·독립 대조했다. FIRST·원래 source 네 ID CAS7→8/replay/옛401×4·중앙 같은944 offline/TLS 반입·CPU exit0·Secret1/Deployment4 UID·RV CAS/replay 교체0·Ready3/사용자 worker0을 실제 수용했다. 새 API는 `gpu-platform-api-79c5bcb99c-jw86l`이다. 이전940/source7/API pin을 현재 입력으로 채택하지 않는다.
+임시17UID 조건 정리·system quota0·이전 manifest97/source739·새source82·원문92·원래 닫힌 owner/로그8/Memory0·공식GET4/Unknown6/보류180/청구0/GPU예약2·원래 DB/PVC/GET 권한4/가드2/gateway0을 확인했다. reset/driver/reboot·GPU/BPF·Unknown/회계 변경0이다.
+**새 설치본 관련35전체파일1,047수집/1,047실행/1,047통과**·별도collect동일/실행0·JUnit/ID/944설치·시험 SHA 대조·실패/오류/skip/중복/잔여PG0·새TEST0·audit2,973/이전206 검증이다. 초기 격리 실행·집계 경로 오류·직전472는 미가산했다. 별도 전체 수집은 **34,978개/실행0**으로 전체 통과가 아니다. 실제 새 native 정리 효과·GPU/물리 반환/비영 정산 수용0·첫 배포판 미완료다.
+다음 **P1-O3/R2: 이944/source8/새 API의 원래 native·독립 제어 및 적격 prospective physical 경계 실제 수용**이다. 완료 설치/FIRST/source/중앙 정렬·단독 metadata gate를 반복하지 않는다. 과거 누락 이력 소급·Unknown/quota 별칭 우회 없이 현재 사용자 binding/정상 예산의 GPU/LWS·관측/기존 중앙 비영 정산/다중노드→동일P2→P3/RC/고정 전수로 진행한다. 기존 개발 승인 안의 routine 재승인·선택 확대0다.
+
+# v0.829 후속 이력 — GPU 초기 실패의 CPU 정리 연결·472회귀 통과
 
 [계약·공식 명령·잔여](initial-joint-cleanup.md) · [검증](../evidence/initial-joint-cleanup-2026-11-03.json).
 기존 `--cleanup-owned`에 원래 signed NotReady 경계로 선택하는 초기 실패 공동 정리를 연결했다. 원래 Known pin/link·creator Known 종료·닫힌 inventory·빈 GPU app 이력과 CPU native/current handler를 재사용한다. GPU native 권한/Ready를 만들지 않고 GPU→CPU 원래 flock/borrower→root→CPU lease·고정 GPU head/현재 Owned·CPU 연산별 권한/느린 IO 전후 검사를 유지한다. 부모/root 효과와 회계/Unknown 해제0이며 정상 복구와 fallback으로 섞지 않는다. 제품4(신규1)/TEST 신규2다.

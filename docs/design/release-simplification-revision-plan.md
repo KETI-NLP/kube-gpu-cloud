@@ -1,6 +1,13 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 초기 실패 공동 정리와 정상 실행 조건 분리 완료·로컬472 통과
+## v0.829 후속 현재 — 복구 보정 전체944의 실제 적용·정렬 완료
+
+[실제 수용·실패 처리·다음](owned-control-deployment.md) · [검증](../evidence/owned-control-deployment-2026-11-03.json).
+개발 전용 클러스터의 기존 승인 안에서 보정944의 두 노드 설치·FIRST·원래 source ID CAS7→8/replay/옛401×4·같은 중앙944/CPU smoke·원래5대상 CAS/Ready3/사용자 worker0/replay 교체0을 완료했다. 임시17UID 조건 정리·이전 설치/source/원문/Unknown/DB/PVC 보존이다. 제품/TEST 추가 변경·GPU/reset/driver/reboot·새 회계기0다.
+새 설치본 관련35전체파일1,047수집/실행/통과·별도collect동일·JUnit/ID/944설치·시험 SHA/실패·오류·skip·중복·잔여PG0·audit2,973/이전206이다. 전체34,978수집은 전체 통과가 아니다. 첫 sandbox 제한·system Python 의존 누락·동시 system quota·private 어댑터 사전 오류·초기 집계 경로 오류는 원본과 생성효과 유무를 남기고, 이미 발행한 효과를 자동 재전송하지 않았다. 새 실제 JUnit/ID와 현재 바이트로 최종 결과만 집계했다. 직전472/초기 격리 통과는 더하지 않았다.
+다음은 공급/등록/metadata 준비 반복이 아니라 **이944/source8의 원래 native·독립 제어/적격 prospective physical 경계 실제 수용**이다. 과거 Unknown 이력을 소급 생성하거나 namespace/DB/physical 별칭으로 예약을 우회하지 않는다. 현재 사용자/정상 예산 GPU/LWS·관측·기존 비영 정산/다중노드→동일P2/P3/RC·고정 전체 회귀로 진행하며 첫 배포판은 미완료다. routine 재승인·선택 확대0다.
+
+## v0.829 후속 이력 — 초기 실패 공동 정리와 정상 실행 조건 분리 완료·로컬472 통과
 
 [구현·경계·다음](initial-joint-cleanup.md) · [검증](../evidence/initial-joint-cleanup-2026-11-03.json).
 GPU 초기 설치가 Known pin에서 멈췄을 때 CPU 정리까지 정상 GPU Ready에 묶이던 입구를 분리했다. 원래 control-only graph/CPU handler/중앙 Owned·journal을 재사용하며 GPU 실행 권한이나 새 상태/회계기를 만들지 않는다. 기존 `--cleanup-owned`가 signed 상태로 경로를 선택한다. 부모를 먼저 정지하거나 CPU 미완료/Unknown을 무시하지 않는다.
