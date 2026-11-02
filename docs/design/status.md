@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — GPU root 장착 전 FD/VMA 검사 보정·922회귀·offline 공급
+# v0.829 후속 현재 — 사전 검사 보정본 두 노드·source5·중앙 실제 적용 완료
+
+[실제 적용·남은 작업](native-preflight-deployment.md) · [검증](../evidence/native-preflight-deployment-2026-11-02.json).
+같은 개발 전용 W1/Spark에 보정933/0e14를 설치하고 각각45자료/933파일·FIRST를 독립 대조했다. 기존 source4 ID를 CAS4→5/replay/FIRST16CLI·옛401×4로 연결했다. 중앙 offline 이미지의 TLS 반입/ref·content/CPU exit0·원래 Secret1/Deployment4 CAS·Ready3/user-worker0·replay 추가 교체0을 실제 수용했다. 이전 manifest91개/기존 source493·새82파일/원문92·DB/PVC/GET4/가드2를 보존하고 임시17객체를 원래 UID 조건으로 정리했다.
+이번 관련18전체파일 **895수집/895실행/895통과·신규0**·별도 중앙collect356/실행0/동일 ID·실패/오류/skip/중복/잔여PG0·source4793+중앙6 SHA·audit477이다. 직전 구현922/신규18과 합산하지 않는다. 제품/script/TEST 추가 변경0·이번 Ruff/mypy 재실행0·현재 프로젝트 전체 수집/전수0다.
+Unknown6/보류180/청구0/GPU예약2는 유지되며 새 native/GPU/NRI/물리 반환/비영 정산 수용은 아직0이다. 실제 기록상 이전 R2는 준비 중 실행 기한을 넘겨 중단됐고 원래 allocation/return 근거가 없다. 개발 전용임을 인정하고 기존 승인 범위는 재질문 없이 진행하되, 전원 재기동이나 API 부재를 반환 증거로 소급하지 않는다.
+다음 **P1-O3/R2 현재0e14/source5의 실제 원래 owner·native/독립 반환 경로와 실패/경쟁/재시작 수용·Unknown 정상 복구 검증**→같은 개발 GPU의 실제 사용자 LWS/관측·기존 비영 정산/다중노드→동일P2 공식 여정→P3/RC다. 끝난 설치/FIRST/source CAS/중앙 정렬은 다음 작업으로 반복하지 않는다. 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — GPU root 장착 전 FD/VMA 검사 보정·922회귀·offline 공급
 
 [계약·구현·실제 구분](native-pre-effect-census.md) · [검증](../evidence/native-pre-effect-census-2026-11-02.json).
 현재 두 노드의 설치된 함수로 각1회 RO 호스트 task/FD/VMA 사전 진단을 했다. W1은 inventory 뒤 FD 단계에서 불완전 관측 거절·Spark는 전체 두 cut 일치다. 이는 원래 owner/커널 custody·물리 권위가 아니다. 기존 검사가 GPU root 장착 뒤에야 실행됨을 확인해 같은 엄격한 census를 원래 lease/PID1/root/parent/current로 앞뒤 검증하고 root installer 생성/slot·program load/attach 전에 실행하도록 보정했다. 공유 본문은 객체 참조→인자 변환 외 AST 동일·장착 후 pre-grant 검사는 유지한다.

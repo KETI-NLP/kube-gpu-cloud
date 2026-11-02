@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-02 현재 — 원래 root 사전 census·관련13파일922/신규18
+## 2026-11-02 현재 — 보정본 실제 적용·관련18파일895/신규0
+
+[시험·실제 구분](../../design/native-preflight-deployment.md) · [검증](../../evidence/native-preflight-deployment-2026-11-02.json).
+이번 관련18전체파일895수집/895실행/895통과·신규0(설치84/FIRST122/source333/중앙356)·별도 중앙collect356/실행0/동일 ID·실패/오류/skip/중복/잔여PG0·source4793와 중앙6 SHA·audit477이다. fresh/tmp PostgreSQL은 일반 호스트 사용자권한에서만 실행·보존35DB 접근0이다. 직전 구현922/새18은 이번 실행에 합산하지 않는다. 제품/script/TEST 변경0·Ruff/mypy 이번 미실행·현재 프로젝트 전체 수집/전수0다.
+실제 두 노드 각45자료/933파일/FIRST·source4 ID CAS4→5/replay/16CLI/옛401×4·중앙 TLS 반입/ref·content/CPU exit0·5대상 CAS/Ready3/user-worker0/replay 추가 교체0·임시17UID 정리·독립 원문/DB/PVC/GET4 검증을 수용했다. 이는 원래 owner의 새 preflight 실행·실제 GPU/NRI/물리 반환/비영 정산 시험이 아니다. 다음 해당 실제 실패/경쟁/재시작·Unknown 정상 복구→실제P1·동일P2/P3/RC다.
+
+## 2026-11-02 이력 — 원래 root 사전 census·관련13파일922/신규18
 
 [검사·진단·실제 구분](../../design/native-pre-effect-census.md) · [검증](../../evidence/native-pre-effect-census-2026-11-02.json).
 최종13전체파일922수집/922실행/922통과·새18·별도collect922/실행0/동일 ID·실패/오류/skip/중복/잔여PG0·경고2·source19 SHA·Ruff4/mypy2·audit146·현재 프로젝트 전체 수집/전수0다. 초기 선택20은 최종 일부·이전811/577/84 미가산이다. 원래 핸들/current 전후·census 오류·외부 포트 거절·root slot/프로그램/회계 효과0·metadata 종료·기존 install 유실/동시32/worker 재시작/Owned 정리를 포함한다. PID1/root/BPF 양성은 TEST다.

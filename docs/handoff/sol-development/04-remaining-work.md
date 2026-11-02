@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — root 전 strict census 보정·실제 native 인계 잔여
+## v0.829 후속 현재 — 0e14/source5 실제 적용 완료·다음은 native/반환·복구
+
+[실제 완료·남은 조건](../../design/native-preflight-deployment.md) · [검증](../../evidence/native-preflight-deployment-2026-11-02.json).
+직전 보정본933/0e14의 두 노드 설치/독립 FIRST·기존 source4 ID CAS4→5/16CLI·중앙 동일 payload/CPU smoke/원래5대상 CAS/Ready3·user-worker0/replay 교체0을 완료했다. 관련895수집/실행/통과·신규0·audit477·임시17UID 정리·기존 source493/새82/원문92·Unknown180/GPU2/DB/PVC 보존·현재 전수0다. 이 설치/FIRST/source 갱신/중앙 정렬을 다시 다음 티켓으로 만들지 않는다.
+**다음 필수 P1-O3/R2:** 현재0e14/source5에서 실제 새 원래 owner/lease의 장착 전 census·native/독립 반환 제어 인계와 실패/경쟁/재시작을 수용하고, 원래 근거가 없는 Unknown의 정상 복구 조건을 검증한다. 현재 사용자 권한/정상 예산과 원래 물리 증거를 갖춘 실제 LWS/NRI/raw/archive/headACK/current·비영 중앙 정산/다중노드→동일P2 API/CLI/worker→P3 운영/복구/RC를 이어간다. 이미 승인한 개발 클러스터를 사용하며 추가 GPU/클러스터·반복 승인·선택 기능을 새 필수 조건으로 만들지 않는다. Unknown SQL/timeout 해제·소급 권위·quota/별칭 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — root 전 strict census 보정·실제 native 인계 잔여
 
 [구현·남은 실제 조건](../../design/native-pre-effect-census.md) · [검증](../../evidence/native-pre-effect-census-2026-11-02.json).
 현재 RO 진단에서 W1 FD cut 거절을 확인·root 장착 뒤였던 strict census를 원래 lease/current/핸들 검증 아래 root slot/program 효과 앞으로 옮겼다. 본문 AST 동일·후속 pre-grant 검사 유지·새 권위/회계0·관련922수집/실행/통과·신규18·audit146·새0e14 양 아키텍처 offline 공급 완료·실제 새 설치/전환0다. 기존 d51aa/source4/원문92/Unknown180/GPU2/제품 유지·현재 전수0이다.

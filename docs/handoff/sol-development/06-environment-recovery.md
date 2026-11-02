@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 실제 d51aa/source4 유지·root 사전 census 보정 공급
+## v0.829 후속 현재 — 두 노드/중앙0e14·source5 실제 적용·원문 보존
+
+[영향·복구·다음](../../design/native-preflight-deployment.md) · [검증](../../evidence/native-preflight-deployment-2026-11-02.json).
+같은 개발 W1/Spark 새 prefix `/var/lib/gpu-platform/runtime-pilot-0e1435d6afd7ceb9423cd5d6dba4c4e1`에 공식 보정933/0e14를 설치했다. 기존 source4 ID CAS4→5·원래 키/epoch/Gap·기존493/새82파일을 유지한다. FIRST 준비는 hostPID 없이 SYS_CHROOT·정확 prefix RW만 사용·CNI 자격 복사0이다. 중앙 image `gpu-platform-pilot-runtime:local-v0829-operating-0e1435d6afd7`의 반입/CPU smoke 뒤 원래 Secret1/Deployment4만 CAS·Ready3/user-worker0·replay 추가 교체0이다. 설치4/FIRST4/source4/import·smoke5의 총17UID 조건 정리·system quota0다.
+DB 원래 UID Ready/PVC2 Bound·현재 API gp_api/verify-full TLS·READ ONLY 검사·GET4/가드2/중지 gateway/원문92·Unknown6/보류180/청구0/GPU예약2를 보존했다. source 등록/감사 DB쓰기·기존 중앙 rollout 외 회계/Unknown/driver/reset/재부팅/서비스/GPU/BPF 변경0이다. SQL001..066/lock/원본11/동결45/보존35DB 유지·관련895통과/신규0/audit477·현재 전수0다. 이전 Unknown은 실행 준비 기한 초과·원래 반환 근거 부재로 남아 있으며 이번 배포 성공으로 해제하지 않는다. 다음 실제 원래 owner/native·독립 반환/정상 복구·실패/경쟁/재시작→실제P1→동일P2/P3/RC·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 d51aa/source4 유지·root 사전 census 보정 공급
 
 [영향·정리 경계·다음](../../design/native-pre-effect-census.md) · [검증](../../evidence/native-pre-effect-census-2026-11-02.json).
 같은 기존 RO helper/boot/노드·설치된 runtime_gpu_mappings SHA를 대조해 호스트 task/FD/VMA 메타데이터만 각1회 읽었다. W1 FD 단계 불완전 관측 거절·Spark 전체 cut 일치·GPU 장치 open/BPF/서비스/host 파일 쓰기0·원래 owner/custody/물리 권위0이다. 실제933/d51aa/source4·옛401×4/92파일·API/DB/PVC/중지0/가드2/GET4·Unknown6/보류180/청구0/GPU2·SQL66/lock/원본11/동결45/보존35DB 유지다.

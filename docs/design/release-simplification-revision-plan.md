@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 이미 알 수 있는 FD/VMA 실패를 root 장착 앞으로 이동
+## v0.829 후속 현재 — 보정본 실제 적용 완료·기존 개발 승인 안에서 계속 진행
+
+[실제 완료·잔여](native-preflight-deployment.md) · [검증](../evidence/native-preflight-deployment-2026-11-02.json).
+새933/0e14 두 노드 설치/FIRST·기존 source4 CAS4→5·중앙 동일 payload/CPU exit0/Ready3·user-worker0/replay 교체0을 실제 수용했다. 관련18파일895수집/실행/통과·신규0·audit477·임시17UID 정리·원문/DB/PVC/Unknown180/GPU2 유지·현재 전수0다. 완료 설치/준비/중앙 정렬은 다시 다음 gate로 만들지 않는다.
+사용자가 제공한 동일 클러스터는 개발 전용이며 기존 승인 범위의 구현/시험을 재질문 없이 수행한다. 이를 과거 물리 상태를 새로 증명할 수 있다는 뜻으로 확대하지 않는다. 이전 R2의 준비 기한 초과·원래 allocation/return 근거 부재는 실제 기록과 구분한다. 다음은 현재 원래 owner/native·독립 반환/Unknown 정상 복구·실제 실패/경쟁/재시작→실제P1 GPU/기존 정산/다중노드→동일P2/P3/RC다. 추가 GPU 필수·새 회계기·선택 기능·반복 승인0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 이미 알 수 있는 FD/VMA 실패를 root 장착 앞으로 이동
 
 [구현·안전 경계·다음](native-pre-effect-census.md) · [검증](../evidence/native-pre-effect-census-2026-11-02.json).
 W1 RO 사전 진단은 FD 단계 불완전 관측 거절·Spark는 전체 cut 일치였다. 이를 물리 권위로 삼지 않고, 기존 strict census 본문을 AST 동일하게 공유해 실제 원래 lease/current/root 검증 아래 root slot/program 효과 전에 검사한다. 장착 후 검사를 빼거나 새로운 권한/회계/기본 양성은 만들지 않았다. 실패 시 slot을 잡지 않아 원래 metadata 종료가 가능하다. 관련922수집/실행/통과·새18·audit146·현재 전수0·새0e14 offline 양 아키텍처 공급 완료·실제 새 설치/전환0·기존 d51aa/source4/Unknown180/GPU2/원문 유지다. 다음 변경 보정본 실제 수용·원래 native/독립 물리 인계→실제P1→동일P2/P3/RC·선택 확대/반복 승인0·첫 배포판 미완료다.
