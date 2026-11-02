@@ -9,15 +9,18 @@ import json
 import os
 import signal
 import subprocess
+import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
+from dataclasses import asdict, replace
 from pathlib import Path
 
 import pytest
 from gpu_platform_agent import runtime_daemon_process as module
 from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle, ShimIdentity
 from gpu_platform_agent.scoped_runc import DirectoryPin, NativeTransportError, file_bytes
+from gpu_platform_evidence import digest
 
 
 def sha(path):
@@ -95,7 +98,7 @@ def process(values):
 
 
 def ready(daemon):
-    log = Path(daemon.prefix) / "original-daemon.private.log"
+    log = Path(daemon.prefix) / daemon.log_leaf
     expires = time.monotonic() + 5
     while not log.read_bytes():
         assert daemon.child.poll() is None and time.monotonic() < expires
@@ -114,7 +117,7 @@ def test_original_child_zero_caps_no_ambient_and_same_borrowed_handles(installed
         daemon.current()
         assert daemon.stop() == 0
         assert installed["creator"].inspect().pid == os.getpid()
-        assert (Path(daemon.prefix) / "original-daemon.private.log").stat().st_mode & 0o777 == 0o600
+        assert (Path(daemon.prefix) / daemon.log_leaf).stat().st_mode & 0o777 == 0o600
         with pytest.raises(module.DaemonProcessError):
             daemon.start()
         with pytest.raises(module.DaemonProcessError):
@@ -211,7 +214,7 @@ def test_bad_installation_inputs_before_log_or_spawn(installed, bad):
     with pytest.raises(module.DaemonProcessError, match="^RuntimeOriginalDaemonProcessRejected$"):
         with process(values) as daemon:
             daemon.start()
-    assert not (Path(values["prefix"]) / "original-daemon.private.log").exists()
+    assert not list(Path(values["prefix"]).glob("original-daemon*.private.log"))
 
 
 @pytest.mark.parametrize("bad", ["binary", "config", "policy", "creator-closed"])
@@ -243,9 +246,9 @@ def test_explicit_stop_after_fresh_input_rejection_uses_owned_child_only(install
 
 
 def test_existing_log_retained_no_spawn_and_no_retry(installed):
-    log = Path(installed["prefix"]) / "original-daemon.private.log"
-    log.write_bytes(b"TEST prior immutable diagnostic")
     with process(installed) as daemon:
+        log = Path(installed["prefix"]) / daemon.log_leaf
+        log.write_bytes(b"TEST prior immutable diagnostic")
         for _ in range(2):
             with pytest.raises(module.DaemonProcessError):
                 daemon.start()
@@ -267,7 +270,7 @@ def test_early_exit_consumes_attempt_retains_log_and_no_retry(installed):
             daemon.current()
         with pytest.raises(module.DaemonProcessError):
             daemon.start()
-        assert (Path(daemon.prefix) / "original-daemon.private.log").exists()
+        assert (Path(daemon.prefix) / daemon.log_leaf).exists()
 
 
 def test_stop_timeout_keeps_original_and_no_sigkill_or_respawn(installed):
@@ -350,10 +353,7 @@ def test_spawn_or_original_fd_failure_consumed_without_Go_exec_or_replay(
         if daemon.child is not None:
             assert daemon.child.wait(timeout=5) != 0
             assert daemon.raw_pidfd is None and daemon.daemon_handle is None
-            assert (
-                b"test_ready"
-                not in (Path(daemon.prefix) / "original-daemon.private.log").read_bytes()
-            )
+            assert b"test_ready" not in (Path(daemon.prefix) / daemon.log_leaf).read_bytes()
         with pytest.raises(module.DaemonProcessError):
             daemon.start()
 
@@ -376,4 +376,191 @@ def test_foreign_calling_thread_view_rejected_before_log_or_spawn(installed, mon
         with pytest.raises(module.DaemonProcessError):
             daemon.start()
         assert daemon.child is None and not daemon.attempted
-        assert not (Path(daemon.prefix) / "original-daemon.private.log").exists()
+        assert not list(Path(daemon.prefix).glob("original-daemon*.private.log"))
+
+
+def test_diagnostic_leaf_is_derived_from_complete_original_identity(installed):
+    original = installed["creator"].inspect()
+    expected = "original-daemon-" + digest(asdict(original)) + ".private.log"
+    assert module.diagnostic_leaf(original) == expected
+    alternatives = [
+        replace(original, pid=original.pid + 1),
+        replace(original, start_ticks=original.start_ticks + 1),
+        replace(original, boot_id="12345678-1234-4234-8234-123456789abc"),
+        replace(original, cgroup=original.cgroup + "/TEST-other"),
+        replace(original, parent_pid=original.parent_pid + 1),
+        replace(original, executable_sha256="a" * 64),
+        replace(original, namespaces=((4, 100), (4, 101), (4, 102))),
+    ]
+    assert len({module.diagnostic_leaf(v) for v in [original, *alternatives]}) == 8
+
+
+@pytest.mark.parametrize("foreign", [None, {}, 1, True, "TEST arbitrary filename"])
+def test_diagnostic_leaf_refuses_untyped_identity(foreign):
+    with pytest.raises(module.DaemonProcessError):
+        module.diagnostic_leaf(foreign)
+
+
+def test_legacy_log_is_retained_but_is_not_new_owner_or_log_collision(installed):
+    legacy = Path(installed["prefix"]) / "original-daemon.private.log"
+    legacy.write_bytes(b"TEST immutable legacy diagnostics, not ownership")
+    original = legacy.stat()
+    with process(installed) as daemon:
+        daemon.start()
+        ready(daemon)
+        daemon.current()
+        assert daemon.stop() == 0
+        assert daemon.log_leaf != legacy.name
+    assert legacy.read_bytes() == b"TEST immutable legacy diagnostics, not ownership"
+    assert (legacy.stat().st_dev, legacy.stat().st_ino) == (original.st_dev, original.st_ino)
+
+
+@pytest.mark.parametrize("kind", ["file", "directory", "symlink"])
+def test_same_original_log_collision_never_overwrites_spawns_or_retries(installed, kind):
+    with process(installed) as daemon:
+        log = Path(daemon.prefix) / daemon.log_leaf
+        target = Path(daemon.prefix) / "TEST-original-diagnostic-target"
+        target.write_bytes(b"TEST preserve destination")
+        if kind == "file":
+            log.write_bytes(b"TEST previous original diagnostics")
+        elif kind == "directory":
+            log.mkdir(mode=0o700)
+        else:
+            log.symlink_to(target)
+        pin = log.lstat()
+        for _ in range(2):
+            with pytest.raises(module.DaemonProcessError):
+                daemon.start()
+        assert daemon.child is daemon.raw_pidfd is None and daemon.attempted
+        assert (log.lstat().st_dev, log.lstat().st_ino) == (pin.st_dev, pin.st_ino)
+        assert target.read_bytes() == b"TEST preserve destination"
+
+
+def test_diagnostic_policy_drift_denies_current_but_owned_stop_still_works(installed):
+    with process(installed) as daemon:
+        daemon.start()
+        ready(daemon)
+        original = Path(daemon.prefix) / daemon.log_leaf
+        daemon.log_leaf = "TEST-not-an-accepted-destination"
+        with pytest.raises(module.DaemonProcessError):
+            daemon.current()
+        assert daemon.stop() == 0
+        assert original.is_file()
+        assert not (Path(daemon.prefix) / daemon.log_leaf).exists()
+
+
+def test_32_separate_objects_same_original_can_create_only_one_log_and_child(installed):
+    with ExitStack() as stack:
+        daemons = [stack.enter_context(process(installed)) for _ in range(32)]
+
+        def launch(daemon):
+            try:
+                return daemon, daemon.start()
+            except module.DaemonProcessError:
+                return None
+
+        with ThreadPoolExecutor(32) as pool:
+            accepted = [v for v in pool.map(launch, daemons) if v is not None]
+        assert len(accepted) == 1
+        daemon, child = accepted[0]
+        assert child is daemon.daemon_handle
+        ready(daemon)
+        assert daemon.stop() == 0
+        assert len(list(Path(daemon.prefix).glob("original-daemon-*.private.log"))) == 1
+        assert all(d.child is None for d in daemons if d is not daemon)
+
+
+NEXT_CALLER = r"""
+import json,os,sys,time
+from pathlib import Path
+sys.path[:0]=json.loads(sys.argv[1])
+from gpu_platform_agent.runtime_daemon_process import OriginalDaemonProcess,DaemonProcessError
+from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle,ShimIdentity
+from gpu_platform_agent.scoped_runc import DirectoryPin
+values=json.loads(sys.argv[2]);blocked=sys.argv[3]=='blocked'
+values['prefix_pin']=DirectoryPin(**values['prefix_pin'])
+with KernelProcessHandle(ShimIdentity.inspect_kernel(os.getpid())) as creator:
+ daemon=OriginalDaemonProcess(creator=creator,**values)
+ try:
+  if blocked:
+   try: daemon.start();raise AssertionError('TEST concurrent store accepted')
+   except DaemonProcessError: pass
+   assert daemon.attempted and daemon.child is None
+   assert not Path(daemon.prefix,daemon.log_leaf).exists()
+   print(json.dumps(dict(blocked=True,log_leaf=daemon.log_leaf)))
+  else:
+   child=daemon.start();log=Path(daemon.prefix,daemon.log_leaf);until=time.monotonic()+5
+   while not log.read_bytes():
+    assert daemon.child.poll() is None and time.monotonic()<until
+    time.sleep(.01)
+   assert json.loads(log.read_bytes())['test_ready']
+   daemon.current();assert daemon.stop()==0
+   print(json.dumps(dict(log_leaf=daemon.log_leaf,creator=creator.inspect().__dict__,exit=0)))
+ finally:
+  if daemon.child is not None and daemon.child.poll() is None: daemon.stop()
+  daemon.close()
+"""
+
+
+def next_caller(installed, *, blocked=False):
+    values = {k: v for k, v in installed.items() if k != "creator"}
+    values["prefix_pin"] = asdict(values["prefix_pin"])
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-I",
+            "-B",
+            "-c",
+            NEXT_CALLER,
+            json.dumps(sys.path),
+            json.dumps(values),
+            "blocked" if blocked else "start-stop",
+        ],
+        capture_output=True,
+        timeout=30,
+        env={"PATH": "/usr/bin:/bin", "LANG": "C.UTF-8"},
+    )
+    assert result.returncode == 0, result.stderr.decode()
+    assert not result.stderr
+    return json.loads(result.stdout)
+
+
+def test_next_explicit_creator_uses_same_install_without_erasing_previous_log(installed):
+    first = next_caller(installed)
+    log = Path(installed["prefix"]) / first["log_leaf"]
+    saved, pin = log.read_bytes(), log.stat()
+    second = next_caller(installed)
+    assert first["exit"] == second["exit"] == 0
+    assert first["creator"]["pid"] != second["creator"]["pid"]
+    assert first["log_leaf"] != second["log_leaf"]
+    assert log.read_bytes() == saved
+    assert (log.stat().st_dev, log.stat().st_ino) == (pin.st_dev, pin.st_ino)
+    assert len(list(log.parent.glob("original-daemon-*.private.log"))) == 2
+    assert all(p.stat().st_mode & 0o777 == 0o600 for p in log.parent.glob("*.private.log"))
+
+
+def test_new_creator_cannot_bypass_original_live_store_with_new_log_name(installed):
+    with process(installed) as daemon:
+        held = daemon.start()
+        ready(daemon)
+        rejected = next_caller(installed, blocked=True)
+        assert rejected["blocked"] and rejected["log_leaf"] != daemon.log_leaf
+        assert not (Path(daemon.prefix) / rejected["log_leaf"]).exists()
+        daemon.current()
+        assert held is daemon.daemon_handle
+        assert daemon.stop() == 0
+
+
+def test_terminal_original_cannot_replay_with_a_new_process_wrapper(installed):
+    with process(installed) as first:
+        first.start()
+        ready(first)
+        assert first.stop() == 0
+        first.close()
+        retained = (Path(first.prefix) / first.log_leaf).read_bytes()
+        with process(installed) as another:
+            assert another.log_leaf == first.log_leaf
+            with pytest.raises(module.DaemonProcessError):
+                another.start()
+            assert another.child is None and another.attempted
+        assert (Path(first.prefix) / first.log_leaf).read_bytes() == retained

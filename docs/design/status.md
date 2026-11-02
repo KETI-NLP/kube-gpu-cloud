@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — 두 노드 실제 관리 daemon·원래 parent 정상 정리 수용
+# v0.829 후속 현재 — 정상 다음 daemon의 로그 충돌 보정·933/5dc8 공급 완료
+
+[구현·증거 수준·다음](operating-native-daemon-diagnostics.md) · [검증](../evidence/operating-native-daemon-diagnostics-2026-11-02.json).
+설치본 전체의 공용 O_EXCL 로그가 정상 종료 후 새 creator도 막던 결함을 원래 creator 전체 신원 기반 실행별 로그로 보정했다. 같은 creator/다른 wrapper 재시도·기존 로그 덮어쓰기·활성 저장소 잠금 우회는 거절한다. 기존 S1 creator에서 이름을 유도하며 header/request/API/회계·자동 재시작 변경0이다. 제품 agent1/TEST5파일 변경·고정4766SHA·관련11전체파일 **669수집/669실행/669통과·신규16**·별도 수집669/실행0·실패/오류/skip/중복/임시PG0·Ruff6/mypy1·audit77/직전108참조·현재 전수0다.
+새933/5dc8eb4f의 고정161도구/wheel7+31·양 아키텍처 native3씩/V6 capsule 각45자료·전체933bytes·공개9자료 backup 보존을 완료했다. **새 node/중앙 image 배포0**이며 실제 node933/45e·중앙933/3ab는 유지한다. RO helper2의 원래 S1/로그/종료·공식GET4/4/92파일·Unknown6/보류180/청구0/GPU예약2·제품/DB/PVC/gateway0/가드2·SQL66/lock/원본11/동결45/보존35DB 보존이다. 로컬 새 caller 순차 실행을 실제 GPU 수용으로 승격하지 않는다.
+다음 **P1-O3/R2**는 보정 capsule 같은 두 노드 정식 설치/readback·원래 source build CAS·실제 다음 daemon 수명/native prospective 인계·실패/경쟁/재시작→중앙 image 일치·실제 GPU/관측/기존 비영 정산·다중노드→동일P2/P3/RC다. 추가 GPU 필수 요구·옛 Unknown 임의 해제/별칭 우회0·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 두 노드 실제 관리 daemon·원래 parent 정상 정리 수용
 
 [실제 경로·영향·다음](operating-native-control-acceptance.md) · [검증](../evidence/operating-native-control-acceptance-2026-11-02.json).
 같은 W1/Spark 설치933/45e866c0·source revision2의 공식 bootstrap-host CLI로 실제 parent/creator transient unit·자기 containerd Ready2/current→원래 pidfd 종료/daemon·CLI exit0을 수용했다. CA/token 제거 뒤 공식 Owned 정리가 원래 S1/InvocationID·빈 cgroup을 대조해 StopUnit/JobRemoved(done)2다. 별도 RO helper의 S1 최종4종 일치/원래 프로세스·cgroup 부재/Memory mount·자격0/기존 route·빈 native root와 성공4+초기 실패2UID/RV 정리/system quota0을 확인했다. 초기 private wrapper의 S1 준비 누락 등은 실패로 보존·사후 복구/소급 성공0이다.

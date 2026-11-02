@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 기존 공식 관리 수명 수용·다음 실행 제약 명시
+## v0.829 후속 현재 — 진단 보존과 다음 실행 분리·공용 로그 결함 보정
+
+[구현·시험·공급·다음](operating-native-daemon-diagnostics.md) · [검증](../evidence/operating-native-daemon-diagnostics-2026-11-02.json).
+진단 로그를 삭제하거나 새 prefix만으로 피하지 않고 이미 S1에 기록되는 원래 creator 신원으로 실행별 이름을 결정했다. 정상 새 caller는 자기 로그를 만들되 같은 creator 재시도/활성 저장소 우회는 거절·기존 권한/FD/원장·회계 변경0이다. 관련11전체파일669수집/실행/통과·새16·audit77·새933/5dc8 양 아키텍처 V6 공급/공개9자료 backup 보존 완료·실제 새 설치0·현재 전수0다.
+다음은 준비된 보정 capsule의 같은 노드 설치/원래 source build CAS·실제 다음 수명/native prospective 인계→실제P1/중앙 image 일치→동일P2/P3/RC다. 불필요한 로그 gate는 제거했지만 로그·로컬 재기동 양성을 GPU 반환/Unknown 해제 근거로 쓰거나 새 회계·선택 기능을 추가하지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 기존 공식 관리 수명 수용·다음 실행 제약 명시
 
 [실제 수용·실패·다음](operating-native-control-acceptance.md) · [검증](../evidence/operating-native-control-acceptance-2026-11-02.json).
 개발 전용 같은 두 노드·이미 승인된 native14 범위에서 기존 공식 CLI를 실제 실행했다. parent/creator·자기 containerd Ready/current/정상 종료와 자격 제거 후 원래 S1/InvocationID의 StopUnit/JobRemoved(done)2·독립 readback·임시 성공4/실패2UID 정리를 수용했다. 새 제품 기능/권한/회계0·관련7전체파일500수집/실행/통과·새0·audit108·현재 전수0다. 초기 wrapper 실패는 별도 기록·기존 Unknown180/GPU2와 원문/설치 이력을 보존한다.

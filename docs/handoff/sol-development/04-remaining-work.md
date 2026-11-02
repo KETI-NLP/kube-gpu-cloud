@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 실제 관리 daemon 정상 수명 완료·다음 실행/인계 잔여
+## v0.829 후속 현재 — 정상 다음 실행 로그 보정/공급 완료·실제 설치/인계 잔여
+
+[구현·수용 수준·남은 조건](../../design/operating-native-daemon-diagnostics.md) · [검증](../../evidence/operating-native-daemon-diagnostics-2026-11-02.json).
+공용 고정 로그가 정상 새 creator까지 거절하던 결함을 기존 S1의 전체 creator 신원 기반 로그로 보정·기존 로그/같은 실행 재시도 거절/저장소 잠금·S1/API/중앙 회계 유지다. 관련11파일669수집/실행/통과·새16·audit77·새933/5dc8 wheel/native 양 아키텍처 capsule 공급 완료·실제 node/중앙 배포0·현재 전수0·기존 실제 S1/로그/Unknown180/GPU2/원문 보존이다.
+**다음 필수 P1-O3/R2:** 준비된 보정 capsule을 같은 W1/Spark에 정식 설치/독립 readback하고 원래 source ID의 사전 build CAS를 연결한다. 원래 새 creator의 실제 정상 다음 수명·native/인프라 prospective 제어 인계/실패·경쟁·재시작을 수용한 뒤 같은 payload 중앙 image·실제 activation/Go frontend/GPU/LWS/NRI/raw/archive/headACK/current/재전송·독립 allocation/반환 심사·기존 비영 원자 usage/release/원장/Credit/claim·다중노드→동일P2 API/CLI/worker 여정→P3 배포/복구/고정RC다. 완료 로그 수정/로컬 준비를 반복 gate로 삼지 않으며 옛 Unknown/새 DB·physical 별칭 우회·새 회계·추가 GPU 필수 요구0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 관리 daemon 정상 수명 완료·다음 실행/인계 잔여
 
 [실제 수용·남은 조건](../../design/operating-native-control-acceptance.md) · [검증](../../evidence/operating-native-control-acceptance-2026-11-02.json).
 같은 W1/Spark의 공식 CLI·S1로 실제 parent/creator·자기 containerd Ready2/current/daemon·CLI exit0을 수용했다. bootstrap 자격 제거 후 원래 parent StopUnit/JobRemoved(done)2·독립 최종 S1/프로세스/cgroup/Memory/route 대조·성공4/초기 실패2UID 정리다. 관련7전체파일500수집/실행/통과·새0·audit108·제품/script/TEST 변경0·현재 전수0·GPU/관측/물리 권위/정산0·Unknown180/GPU2/원문 유지다.

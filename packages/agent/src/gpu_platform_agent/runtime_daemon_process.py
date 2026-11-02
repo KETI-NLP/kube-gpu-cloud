@@ -19,7 +19,9 @@ import threading
 import time
 import tomllib
 from contextlib import contextmanager
+from dataclasses import asdict
 
+from gpu_platform_evidence import digest
 from gpu_platform_evidence.node_observation import sha
 
 from gpu_platform_agent.oci_deadline import bounded_read
@@ -43,6 +45,18 @@ class DaemonProcessError(ValueError):
 def check(value):
     if not value:
         raise DaemonProcessError()
+
+
+def diagnostic_leaf(creator):
+    """Deterministic diagnostics for one original creator, never owner authority.
+
+    S1 already records this exact creator identity. Keep the whole identity
+    (including boot/PID/start ticks), not a reusable numerical PID. New explicit
+    callers get separate logs; the same original caller still collides. Neither
+    legacy diagnostics nor another execution's log is deleted or adopted.
+    """
+    check(type(creator) is ShimIdentity)
+    return "original-daemon-" + digest(asdict(creator)) + ".private.log"
 
 
 def image_store_request(value):
@@ -342,6 +356,7 @@ class OriginalDaemonProcess:
             self.original = creator.inspect()
             check(self.original.pid == self.pid)
             check((self.original.uid, self.original.gid) == (os.getuid(), os.getgid()))
+            self.log_leaf = diagnostic_leaf(self.original)
             self.policy = self._policy()
             self._inputs()
         except Exception:
@@ -366,6 +381,7 @@ class OriginalDaemonProcess:
             self.lock,
             self.image_store_policy,
             self.default_store_pin,
+            self.log_leaf,
         )
 
     def _creator(self):
@@ -463,7 +479,7 @@ class OriginalDaemonProcess:
                     with opened(self.prefix, directory=True) as directory:
                         self.prefix_pin.matches(directory)
                         log = os.open(
-                            "original-daemon.private.log",
+                            self.log_leaf,
                             os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC,
                             0o600,
                             dir_fd=directory,

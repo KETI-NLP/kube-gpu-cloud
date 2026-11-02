@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 원래 관리 daemon 종료·parent 정리·진단 이력 보존
+## v0.829 후속 현재 — 실행별 진단 보정본 공급·실제 설치본/원래 로그 보존
+
+[환경·실제 영향·다음](../../design/operating-native-daemon-diagnostics.md) · [검증](../../evidence/operating-native-daemon-diagnostics-2026-11-02.json).
+새 소스는 원래 creator 전체 신원의 canonical SHA256으로 `original-daemon-<hash>.private.log`를 정한다. 기존 S1 creator 응답에서 유도할 수 있지만 파일명/로그는 권위가 아니다. 같은 creator의 다른 wrapper도 O_EXCL 충돌·활성 저장소 flock 유지·과거 공용/실행별 로그 삭제/덮어쓰기0·자동 재시작0이다. worker 재시작은 원래 session/FD를 유지한다.
+새933/5dc8eb4f 설치물은 `.local/release-native-diagnostics-5dc8eb4f902a`의 공개9자료로 backup에 보존·자격/키/DB/원문0·양 아키텍처 capsule 각45자료/933bytes 검증 완료다. **실제 node933/45e866c0·중앙933/3ab는 아직 그대로**다. RO helper2가 이전 S1/로그/종료/Memory0/기존 route를 대조·공식GET4/4/92파일/Unknown6/보류180/청구0/GPU2·제품 API/DB/PVC/gateway0/가드2·SQL66/lock/원본11/동결45/보존35DB 유지다. 관련669통과/새16·audit77·현재 전수0·다음 같은 노드 보정본 설치/source build CAS/실제 다음 수명·prospective 인계→실제P1/중앙 image 일치→동일P2/P3/RC·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 원래 관리 daemon 종료·parent 정리·진단 이력 보존
 
 [환경·실제 영향·다음](../../design/operating-native-control-acceptance.md) · [검증](../../evidence/operating-native-control-acceptance-2026-11-02.json).
 같은 W1/Spark/UID/boot·설치933/45e866c0에서 공식 CLI의 실제 자기 containerd·parent/creator를 정상 종료·원래 S1/InvocationID·빈 cgroup의 StopUnit/JobRemoved(done)2로 정리했다. 현재 원래 프로세스/cgroup 부재·Memory mount/자격0·기존 kubelet route·빈 native root·system quota0이다. 성공4객체와 초기 실패2객체를 원래 UID/RV로 정리했다. 기존 native14/Memory256Mi 범위·한정 API egress만 사용·새 RBAC/기존 서비스/driver/reset/재부팅/GPU/회계 변경0이다.

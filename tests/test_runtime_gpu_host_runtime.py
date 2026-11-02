@@ -16,6 +16,7 @@ import test_runtime_daemon_process as daemon_fixture
 from gpu_platform_agent import runtime_daemon_process as process_module
 from gpu_platform_agent import runtime_gpu_host_runtime as runtime
 from gpu_platform_agent.runtime_cri_peer import ShimIdentity
+from gpu_platform_agent.runtime_gpu_host_plan import identity
 from gpu_platform_agent.scoped_runc import DirectoryPin
 from gpu_platform_evidence import digest
 from test_runtime_daemon_process import sha
@@ -246,6 +247,41 @@ def test_official_host_creator_daemon_same_S1_and_owned_stop_not_GPU_release(sta
     )
     assert s.host.journal.durable_status()["host_installation_pending"]
     s.session.close()
+
+
+def test_original_daemon_diagnostics_derive_from_existing_S1_creator_without_new_request(startup):
+    s = startup
+    legacy = s.prefix / "original-daemon.private.log"
+    legacy.write_bytes(b"TEST immutable previous lifecycle diagnostics")
+    s.session.start(**s.inputs)
+    state = s.host.journal.host_status()
+    creator = identity(state["operations"]["creator"]["response"]["controller"])
+    process = s.session.process
+    assert creator == process.original
+    assert process.log_leaf == process_module.diagnostic_leaf(creator)
+    assert (s.prefix / process.log_leaf).is_file()
+    assert set(state["operations"]["daemon"]["request"]) == {
+        "binary",
+        "binary_sha256",
+        "config",
+        "config_sha256",
+        "prefix",
+        "prefix_pin",
+        "timeout",
+        "execution_profile",
+    }
+    assert set(state["operations"]) == {"parent", "creator", "daemon"}
+    s.session.current()
+    assert s.session.stop() == 0
+    assert legacy.read_bytes() == b"TEST immutable previous lifecycle diagnostics"
+    assert not any(
+        s.session.status()[key]
+        for key in [
+            "allocation_authority_verified",
+            "physical_release_verified",
+            "settlement_authorized",
+        ]
+    )
 
 
 @pytest.mark.parametrize("phase", ["HostDaemonIntent", "HostDaemonKnown"])

@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-02 현재 — 관리 수명 관련7파일500·실제 두 노드 시작/종료/정리
+## 2026-11-02 현재 — 다음 실행 로그 관련11파일669·신규16·오프라인 공급
+
+[시험·증거 구분·다음](../../design/operating-native-daemon-diagnostics.md) · [검증](../../evidence/operating-native-daemon-diagnostics-2026-11-02.json).
+고정4766SHA·관련11전체파일 **669수집/669실행/669통과·신규16**·실패/오류/skip/중복/잔여 임시PG0·경고2·Ruff check/format6·mypy1다. 별도 collect-only669/실행0·audit77/직전108·현재 전체 수집/전수0이다. 전체 creator 결속/미타입5·기존 로그 보존·충돌3·정책 변경/자기 종료·서로 다른32객체·실제 로컬 새 caller 순차/활성 저장소 거절·동일 creator wrapper 거절·기존 S1 연결을 검증했다. 로컬 실제 ELF/pidfd·격리 user/net namespace·TEST systemd/cgroup이며 새 실제 GPU/재기동 수용은 아니다.
+새933/5dc8 wheel7+31/고정161도구·양 아키텍처 native3씩/capsule 각45자료/933bytes·공개9자료 backup 보존은 로컬 공급이다. 실제는 RO helper2의 이전 S1/로그 보존·공식GET4/4/92파일/Unknown180/GPU2 유지·새 배포0이다. 다음 시험은 같은 두 노드 정식 설치/readback/source build CAS·실제 다음 수명/native 인계·실패/경쟁/재시작→실제P1→동일P2/P3/RC다.
+
+## 2026-11-02 이력 — 관리 수명 관련7파일500·실제 두 노드 시작/종료/정리
 
 [시험·실제 결과·다음](../../design/operating-native-control-acceptance.md) · [검증](../../evidence/operating-native-control-acceptance-2026-11-02.json).
 고정4764SHA·기존 관련7전체파일 **500수집/500실행/500통과·신규0**·실패/오류/skip/중복/잔여 임시PG0·경고2다. 별도 collect-only500/실행0·제품/script/TEST 변경0·이번 Ruff/mypy 미실행·audit108/직전174·현재 전체 수집/전수0다. 기존 로그 충돌/no retry·권한/원래 pidfd·정리 자격 분리·유실/경쟁/재시작·불변 S1 계약의 로컬/mock 양성을 실제 GPU 검증으로 집계하지 않는다.

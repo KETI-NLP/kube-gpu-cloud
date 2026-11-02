@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 같은 두 노드 실제 관리 daemon·Owned parent 정리 완료
+## v0.829 후속 현재 — 다음 daemon 공용 로그 충돌 보정·새 설치물 준비 완료
+
+[구현·실제 구분·다음](../../design/operating-native-daemon-diagnostics.md) · [검증](../../evidence/operating-native-daemon-diagnostics-2026-11-02.json).
+원래 creator 전체 신원으로 실행별 로그를 분리해 정상 다음 CLI를 막던 결함을 보정했다. 같은 creator 재시도·기존 로그 덮어쓰기·활성 저장소 우회 거절·S1/API/회계 변경0이다. 관련11파일669수집/실행/통과·새16·audit77·Ruff6/mypy1·새933/5dc8 양 아키텍처 capsule 각45자료/전체933bytes·공개9자료 backup 보존 완료·현재 전수0다. 새 node/중앙 image 배포0·기존 실제 S1/로그·Unknown180/GPU2/원문/제품 유지다.
+다음 P1-O3/R2는 같은 두 노드 보정본 설치/readback·원래 source build CAS·실제 다음 daemon/native prospective 인계→실제 GPU/관측/기존 비영 정산·중앙 image 일치→동일P2/P3/RC다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 같은 두 노드 실제 관리 daemon·Owned parent 정리 완료
 
 [실제 수용·남은 조건](../../design/operating-native-control-acceptance.md) · [검증](../../evidence/operating-native-control-acceptance-2026-11-02.json).
 공식 CLI로 parent/creator·자기 containerd Ready2/current/정상 exit0·CA/token 제거 후 원래 S1/InvocationID의 StopUnit/JobRemoved(done)2를 실제 수용했다. 독립 RO readback·Memory0/기존 route·빈 native root·성공4+실패2UID/RV 정리/system quota0이다. 관련7전체파일500수집/실행/통과·새0·audit108/직전174·제품/script/TEST 변경0·현재 전수0·GPU/물리 반환/회계0·Unknown180/GPU2/원문 유지다.

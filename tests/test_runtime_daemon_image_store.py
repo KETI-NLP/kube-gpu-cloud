@@ -145,7 +145,7 @@ def test_store_busy_rejects_before_log_spawn_and_leaks_no_FD(installed, store, m
                 daemon.start()
             assert daemon.child is None and daemon.store_fd is None
             assert daemon.attempted
-            assert not (Path(installed["prefix"]) / "original-daemon.private.log").exists()
+            assert not list(Path(installed["prefix"]).glob("original-daemon*.private.log"))
     assert len(os.listdir("/proc/self/fd")) == before
 
 
@@ -265,7 +265,7 @@ def test_unknown_inventory_never_spawns_adopts_or_retries(installed, store, monk
         with pytest.raises(module.DaemonProcessError):
             daemon.start()
         assert len(calls) == 1 and daemon.attempted and daemon.child is None
-        assert not (Path(installed["prefix"]) / "original-daemon.private.log").exists()
+        assert not list(Path(installed["prefix"]).glob("original-daemon*.private.log"))
 
 
 @pytest.mark.parametrize(

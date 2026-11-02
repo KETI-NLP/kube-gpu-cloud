@@ -45,7 +45,7 @@ with KernelProcessHandle(ShimIdentity.inspect_kernel(os.getpid())) as creator:
    prefix_pin=DirectoryPin.capture(str(prefix)),execution_profile=module.ROOTFUL_CNI,timeout=10)
  except module.DaemonProcessError:
   assert case.startswith('missing-') or case.startswith('config-')
-  assert not (prefix/'original-daemon.private.log').exists()
+  assert not list(prefix.glob('original-daemon*.private.log'))
   print(json.dumps({'rejected_before_log_and_spawn':True}));sys.exit(0)
  assert case in ('success','profile-drift','32-contenders') or case.startswith('current-')
  try:
@@ -57,7 +57,7 @@ with KernelProcessHandle(ShimIdentity.inspect_kernel(os.getpid())) as creator:
    with ThreadPoolExecutor(32) as pool: results=list(pool.map(start,range(32)))
    held=daemon.daemon_handle;assert sum(value is held for value in results)==1
   else: held=daemon.start()
-  log=prefix/'original-daemon.private.log';until=time.monotonic()+5
+  log=prefix/daemon.log_leaf;until=time.monotonic()+5
   while not log.read_bytes():
    assert daemon.child.poll() is None and time.monotonic()<until
    time.sleep(.01)
@@ -99,7 +99,7 @@ with KernelProcessHandle(ShimIdentity.inspect_kernel(os.getpid())) as creator:
 def test_no_arbitrary_execution_profile_or_mask(installed, profile):
     with pytest.raises(module.DaemonProcessError):
         module.OriginalDaemonProcess(**installed, execution_profile=profile)
-    assert not (Path(installed["prefix"]) / "original-daemon.private.log").exists()
+    assert not list(Path(installed["prefix"]).glob("original-daemon*.private.log"))
 
 
 def test_explicit_CNI_profile_does_not_elevate_development_host(installed):
@@ -107,7 +107,7 @@ def test_explicit_CNI_profile_does_not_elevate_development_host(installed):
         pytest.skip("Negative non-root host case only")
     with pytest.raises(module.DaemonProcessError):
         module.OriginalDaemonProcess(**installed, execution_profile=module.ROOTFUL_CNI)
-    assert not (Path(installed["prefix"]) / "original-daemon.private.log").exists()
+    assert not list(Path(installed["prefix"]).glob("original-daemon*.private.log"))
 
 
 @pytest.mark.parametrize(

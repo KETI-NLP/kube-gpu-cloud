@@ -191,7 +191,7 @@ def test_original_process_rechecks_after_early_success_before_spawn(
             process.start()
         assert process.child is process.raw_pidfd is None
         assert not process.attempted
-        assert not Path(process.prefix, "original-daemon.private.log").exists()
+        assert not list(Path(process.prefix).glob("original-daemon*.private.log"))
         assert calls == [daemon.METADATA_ONLY] * launch_check
     finally:
         process.close()
