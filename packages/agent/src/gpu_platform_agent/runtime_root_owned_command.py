@@ -29,7 +29,7 @@ def prerequisites(snapshot):
 
 
 def approval(journal, snapshot, expected_snapshot_sha256):
-    """Approved snapshot or its EXACT completed root Intent/Result suffix only.
+    """Approved snapshot or EXACT completed parent/root control suffixes only.
 
     Output loss after durable Result can replay the SAME input. This is not
     arbitrary ancestor adoption or refreshed CAS approval; Unknown still denies.

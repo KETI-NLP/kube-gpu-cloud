@@ -1,6 +1,13 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 부모 종료·승인 계보의 공식 연결과 남은 초기 실패 정리
+## v0.829 후속 현재 — 초기 실패 공동 정리와 정상 실행 조건 분리 완료·로컬472 통과
+
+[구현·경계·다음](initial-joint-cleanup.md) · [검증](../evidence/initial-joint-cleanup-2026-11-03.json).
+GPU 초기 설치가 Known pin에서 멈췄을 때 CPU 정리까지 정상 GPU Ready에 묶이던 입구를 분리했다. 원래 control-only graph/CPU handler/중앙 Owned·journal을 재사용하며 GPU 실행 권한이나 새 상태/회계기를 만들지 않는다. 기존 `--cleanup-owned`가 signed 상태로 경로를 선택한다. 부모를 먼저 정지하거나 CPU 미완료/Unknown을 무시하지 않는다.
+제품4(신규1)/TEST2·최종 관련22전체파일472수집/실행/통과·신규30·별도collect동일·Ruff6/mypy4/audit206/이전175·현재 전수0다. 보정 전 wire/거절 subtype 가정과 선택·직전 통과는 미가산했다. 개발944/agent wheel439와 실제940/source7을 구분하며 새 실제 배포/GPU/반환/정산0·GET4/원문/Unknown180/GPU2/보호 자료 유지다.
+다음은 필요한 전체 보정944의 공식 공급·현재 원래 native/독립 제어 실제 수용이다. 완료 CPU/author/packet·별도 metadata gate를 반복하지 않는다. 누락 이력 소급·Unknown/quota 별칭 우회 없이 적격 prospective physical/native 경계·현재 사용자 GPU/LWS/관측/기존 비영 정산/다중노드→동일P2/P3/RC/최종 전수·첫 배포판 종료 범위를 유지한다. routine 재승인·선택 확대0이다.
+
+## v0.829 후속 이력 — 부모 종료·승인 계보의 공식 연결과 남은 초기 실패 정리
 
 [구현·검증·잔여](original-parent-control-cli.md) · [증거](../evidence/original-parent-control-cli-2026-11-03.json).
 기존 부모 종료에 필요하던 비공식 Python 조작과 부모→root 사이 수동 snapshot 해시 갱신을 제거했다. 원래 S1/StopUnit·현재 권한/lock/CPU 정리를 재사용하며 정확히 완료한 부모3/root2 계보만 허용한다. Unknown/임의 조상/부재를 권위로 승격하지 않는다. 제품5(신규2)/TEST 신규2·기존1 강화·관련15전체파일280수집/실행/통과·신규22·별도collect동일·Ruff8/mypy5/audit175/이전160·현재 전수0다.

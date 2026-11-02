@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — 부모 종료 CLI·동일 입력 root 인계·280회귀 통과
+# v0.829 후속 현재 — GPU 초기 실패의 CPU 정리 연결·472회귀 통과
+
+[계약·공식 명령·잔여](initial-joint-cleanup.md) · [검증](../evidence/initial-joint-cleanup-2026-11-03.json).
+기존 `--cleanup-owned`에 원래 signed NotReady 경계로 선택하는 초기 실패 공동 정리를 연결했다. 원래 Known pin/link·creator Known 종료·닫힌 inventory·빈 GPU app 이력과 CPU native/current handler를 재사용한다. GPU native 권한/Ready를 만들지 않고 GPU→CPU 원래 flock/borrower→root→CPU lease·고정 GPU head/현재 Owned·CPU 연산별 권한/느린 IO 전후 검사를 유지한다. 부모/root 효과와 회계/Unknown 해제0이며 정상 복구와 fallback으로 섞지 않는다. 제품4(신규1)/TEST 신규2다.
+최종 관련22전체파일 **472수집/472실행/472통과·신규30**·별도collect472/실행0/동일 JUnit ID·실패/오류/skip/중복/잔여PG0·Ruff6/format6/mypy4·제품 소스 고정/시험22 SHA·audit206/이전175 검증이다. state-only TEST wire와 내부 거절 subtype 보정 전/선택·직전280 결과는 미가산·보정 파일 전체 재실행·현재 프로젝트 전수 수집/실행0이다.
+**개발944(`4e6b14c33efa`)/offline agent wheel439·고정 도구161/import5/실제 `-m` help0/없는 cleanup 입력 거절1**이다. 실제940/source7 유지·새 코드 설치/실행0·실제 GPU/물리 반환/비영 정산 수용0이다. fresh 공식 GET4/원문92/current node·boot·helper/API/가드/gateway·Unknown6/보류180/청구0/exposure blocked/quota6×cap2/reserved2·SQL66/lock/원본11/동결45/보존35DB 유지다.
+다음 **P1-O3/R2: 필요한 전체 보정944의 공식 offline 공급·같은 승인 개발 노드의 원래 native/독립 제어 실제 수용**이다. 완료 author/packet/CPU 준비·단독 metadata gate를 반복하지 않는다. 기존 R2의 누락 이력을 소급 생성하거나 새 namespace/DB/physical 별칭으로 Unknown/quota를 우회하지 않는다. 적격 prospective physical/native 경계·현재 사용자 binding/정상 예산의 실제 GPU/LWS/관측/기존 중앙 비영 정산/다중노드→동일P2→P3/RC/최종 전수를 수용한다. routine 재승인/선택 확대0·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 부모 종료 CLI·동일 입력 root 인계·280회귀 통과
 
 [공식 명령·계약·잔여](original-parent-control-cli.md) · [검증](../evidence/original-parent-control-cli-2026-11-03.json).
 기존 부모 StopUnit/실패 설치 control-only factory를 `--stop-owned-parent`로 연결했다. 원래 creator Known 종료/닫힌 member/app 정리·현재 SELF/Owned·S1/lock/원래 PID1을 유지하며 CPU sandbox가 있으면 그 원래 정리 이력/lock/head/현재 권한도 검사한다. GPU 조회 전후·Intent/효과 뒤 CPU 철회는 거절한다. 정확한 부모3/root2 사건 계보만 인정해 같은 선언으로 부모→root와 출력 유실 replay를 수행하며 Unknown·creator 이전 조상은 거절한다. 제품5모듈(신규2)/TEST 신규2·기존1 강화·새 권위/회계/강제 해제0이다.

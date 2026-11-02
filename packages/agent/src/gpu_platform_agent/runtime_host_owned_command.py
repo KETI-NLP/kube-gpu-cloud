@@ -472,7 +472,8 @@ def execute(command, path, *, original_native=None):
         if original_native is None:
             value = inputs(
                 decode_json(custody.retain(path, 2 * 1024**2), PROFILE),
-                root_cleanup=command in {"--detach-owned-root", "--stop-owned-parent"},
+                root_cleanup=command
+                in {"--detach-owned-root", "--stop-owned-parent", "--cleanup-owned"},
             )
         else:
             from gpu_platform_agent.runtime_native_fd_custody import OriginalNativeCustodian
@@ -589,6 +590,24 @@ def execute(command, path, *, original_native=None):
         link = None if inventory is None or root_known else _link_port(inventory)
         if control_command and not root_known:
             check(link is not None)
+        initial_cleanup = False
+        if (
+            command == "--cleanup-owned"
+            and inventory is not None
+            and cpu is not None
+            and orphan is None
+            and original_native is None
+        ):
+            from gpu_platform_agent.runtime_initial_joint_cleanup import needs_initial_cleanup
+
+            initial_cleanup = needs_initial_cleanup(inventory)
+            if initial_cleanup:
+                check(
+                    set(value)
+                    == {"profile", "startup", "actor", "expected_snapshot_sha256", "permissions"}
+                )
+        if command == "--cleanup-owned" and value["actor"] == "current-self" and orphan is None:
+            check(initial_cleanup)  # No SELF relaxation for ordinary native/CPU/GPU cleanup.
         p = value["permissions"]
         token = custody.retain(p["token_file"], 16384).decode().strip()
         check(token and not any(c.isspace() for c in token))
@@ -658,6 +677,22 @@ def execute(command, path, *, original_native=None):
                 snapshot_sha256=result["snapshot_sha256"],
                 parent_cleanup=result,
             )
+            return summary
+        if initial_cleanup:
+            from gpu_platform_agent.runtime_initial_joint_cleanup import restore_initial_sandbox
+
+            with restore_initial_sandbox(journal, plan, **recovery) as owner:
+                custody.current()
+                result = owner.cleanup()
+                custody.current()
+                owner._permissions()
+                check(journal.host_read() == snapshot)
+                summary.update(
+                    current_owned_verified=True,
+                    original_app_cleanup_recorded=result["original_app_cleanup_recorded"],
+                    cleanup=result,
+                    cleanup_scope=result["cleanup_scope"],
+                )
             return summary
         if inventory is None:
             from gpu_platform_agent.runtime_host_owned import _sandbox_permissions, cleanup_sandbox

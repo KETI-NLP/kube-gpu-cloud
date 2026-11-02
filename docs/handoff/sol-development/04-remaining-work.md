@@ -1,6 +1,13 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 부모 종료 공식 CLI·원래 인계·280회귀 통과
+## v0.829 후속 현재 — 초기 GPU 실패의 CPU 정리 구현·472회귀 통과
+
+[계약·실제 수준](../../design/initial-joint-cleanup.md) · [검증](../../evidence/initial-joint-cleanup-2026-11-03.json).
+원래 Known pin/link·빈 GPU app 이력의 control-only graph와 CPU 기존 handler를 결합해 `--cleanup-owned`의 초기 실패 공동 정리를 구현했다. NotReady signed 이력으로 선택하고 일반 실패 후 fallback/가짜 Ready·GPU native 권한은 없다. 같은 S1/workload/actor·원래 lock/head/현재 GPU·CPU 권한/느린 IO를 검사하며 CPU Receipt Known replay·Unknown 보존·부모 선종료 거절을 유지한다. 제품4(신규1)/TEST2·관련22전체파일472수집/실행/통과·신규30·별도collect동일·Ruff6/mypy4/audit206/이전175·현재 전수0다. 보정 전/선택/직전 통과는 미가산했다.
+개발944/agent wheel439와 실제940/source7을 구분한다. 새 코드 실제 배포/실행·GPU/반환/비영 정산0·GET4/원문92/Unknown180/GPU2/보호 자료 유지다. CPU 정리 성공을 물리 반환으로 승격하지 않는다.
+**다음 P1-O3/R2:** 필요한 전체 보정944 공식 공급과 같은 승인 범위의 원래 native/독립 제어 실제 수용을 묶는다. 완료 CPU/author/packet·metadata 준비 반복 없이 prospective physical/native 경계와 현재 사용자 binding/정상 quota·예산의 실제 GPU/LWS/관측/기존 비영 원자 정산/다중노드→동일P2 공식 사용자 여정→P3 복구/배포/RC/고정 전수를 수용한다. 기존 R2 누락 이력/Unknown 보존·SQL/timeout/새 namespace·DB·physical 별칭 우회/반복 승인/선택 확대0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 부모 종료 공식 CLI·원래 인계·280회귀 통과
 
 [공식 계약·미완료 조건](../../design/original-parent-control-cli.md) · [검증](../../evidence/original-parent-control-cli-2026-11-03.json).
 `--stop-owned-parent`는 기존 controller/S1/원래 PID1·모든 member/SELF/현재 Owned를 재사용한다. CPU sandbox의 원래 정리 이력/lock/head/현재 권한을 생략하지 않는다. 정확한 부모3→root2 계보만 같은 승인 선언으로 인계·Known 이력 replay하며 Unknown/임의 조상은 거절한다. 제품5(신규2)/TEST 신규2·기존1 강화·관련15전체파일280수집/실행/통과·신규22·별도collect동일·Ruff8/mypy5/audit175/이전160·현재 전수0다. 초기/보정 전/직전 결과는 미가산이다.

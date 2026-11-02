@@ -59,7 +59,10 @@ def cleanup_sandbox(sandbox, *, _owner=None):
     """
     check(type(sandbox) is OwnedSandboxHost)
     if _owner is not None:
-        check(type(_owner) is OwnedHostRecovery and _owner.sandbox is sandbox)
+        from gpu_platform_agent.runtime_initial_joint_cleanup import OriginalInitialSandboxCleanup
+
+        check(type(_owner) in {OwnedHostRecovery, OriginalInitialSandboxCleanup})
+        check(_owner.sandbox is sandbox)
 
     def permissions(operation="state"):
         sandbox.current()
