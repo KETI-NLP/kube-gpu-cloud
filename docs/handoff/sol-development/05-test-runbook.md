@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-02 현재 — native 태그 관련12파일516·별도 실제 비장착6FD
+## 2026-11-02 현재 — 정식 설치 관련3파일84·별도 실제 두 노드 설치
+
+[시험·실제 결과·다음](../../design/operating-native-capsule-install.md) · [검증](../../evidence/operating-native-capsule-install-2026-11-02.json).
+고정4758SHA·관련3전체파일 **84수집/84실행/84통과·신규0**·실패/오류/skip/중복/잔여 임시PG0다. V6 정식 capsule·배타/부분 설치·content prefix·닫힌 tag 검사를 포함한다. 별도 collect-only84/실행0·Ruff check/format4·mypy1(import 추적 제외)·audit86/직전93참조다. 새/tmp fixture만/보존35DB 미기동·현재 프로젝트 전체 수집/전수0·직전516 합산0이다.
+별도 실제 증거는 두 노드 각1회 설치/각 CLI27·정리 뒤 기존 helper의 각45artifact/933bytes·옛 manifest35/50/옛 node933/source123/124파일 보존·임시4UID/RV 정리/system quota0·공식GET4/4/92파일/Unknown180/GPU2 유지다. 비활성 설치/pure tag 확인4개이며 실제 BPF/GPU/정산0이다. 첫 pidfd 미지원 interpreter import 실패는 GET 전·고정 interpreter로 같은 검사 완료/조건 완화0다. 다음 시험은 공식 FIRST/native 입력·사전 source build CAS·원래 prospective 인계/실패·경쟁·재시작→실제P1→동일P2/P3/RC다.
+
+## 2026-11-02 이력 — native 태그 관련12파일516·별도 실제 비장착6FD
 
 [시험·실패 구분·다음](../../design/operating-native-program-tags.md) · [검증](../../evidence/operating-native-program-tags-2026-11-02.json).
 고정4756SHA·관련12전체파일 **516수집/516실행/516통과·신규37**·실패/오류/skip/중복/잔여 임시PG0·경고2·Ruff check/format7·mypy4(import 추적 제외)다. 별도 collect-only516/실행0·audit93/직전76참조·현재 프로젝트 전체 수집/전수0다. compiler3종×digest2·foreign/type/subclass/다른 bytes 거절과 일치 tag의 다른 ID/시각/owner/크기 채택 거절27개·SHA-256 설치32경쟁/불변 이력 전후 유실/no reattach·Owned 종료/경쟁/재시작10증분을 검증했다. 새/tmp PG만 사용·보존35DB 미기동이다.

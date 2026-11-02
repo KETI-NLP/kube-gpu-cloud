@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 실제 설치본 보존·새 양 아키텍처 capsule 공급 완료
+## v0.829 후속 현재 — 새45e866c0 두 노드 비활성 설치·원래 이력 보존
+
+[실제 환경·정리·복구·다음](../../design/operating-native-capsule-install.md) · [검증](../../evidence/operating-native-capsule-install-2026-11-02.json).
+현재 같은 node/helper UID·boot의 W1/Spark 양 host에 `/var/lib/gpu-platform/runtime-pilot-45e866c02fae97e62b37179c5f3256af`를 각1회 배타 설치했다. 정식 CLI27/제품933파일씩·정리 뒤 별도 기존 RO helper45artifact/933bytes/원래 pin·manifest SHA를 대조했다. 옛 manifest35/50·node933/ceaac·원래 source123/124파일/키/epoch·중앙933/3ab·92파일 보존이다. 새 prefix는 비활성이며 실행 설정/source build binding·중앙 image를 전환하지 않았다. 원래 prefix·설치물을 자동 삭제/재설치하거나 보존 영수증으로 native custody를 재구성하지 않는다.
+임시 설치 Pod/정책은 기존 승인 caps/hostPID/Unconfined/RO host root·정확 platform-parent RW 범위로 순차 생성해 원래4UID/RV 정리·system quota0이다. 자기 emptyDir만1777/host tmp 유지·GPU/BPF/reset/driver/서비스/업무DB 쓰기0·공식GET4/4·제품 API/DB/PVC·gateway0/가드2/Unknown180/GPU2 유지다. 개발 venv의 pidfd import 실패는 공식GET 전·원래 고정 interpreter로 같은 검사 완료다. 관련84통과/새0·audit86·SQL66/lock/원본11/동결45/보존35DB 유지·현재 전수0다. 다음은 완료 설치 반복 없이 공식 FIRST/native 입력·사전 source build CAS·원래 prospective 인계→실제P1→동일P2/P3/RC·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 설치본 보존·새 양 아키텍처 capsule 공급 완료
 
 [환경·실제 영향·실패·다음](../../design/operating-native-program-tags.md) · [검증](../../evidence/operating-native-program-tags-2026-11-02.json).
 같은 현재 node UID/boot/helper에서 설치933/ceaac 전체 bytes를 검증했다. 공개 공통 검사 함수906바이트만 기존 helper 검사 프로세스 메모리에 전달해 비장착 LOAD/원래 FD 정책3개씩을 대조했다. W1 SHA-1/Spark SHA-256의6개 일치·FD 종료/namespace 복원이며 guard는 그대로다. 초기 Spark namespace 거절2건은 미확정 실패로 보존했다. LOAD는 실제 kernel 효과지만 장착/pin/새 unit·GPU/reset/driver/서비스/업무DB 변경0이고 물리 권위는 아니다.

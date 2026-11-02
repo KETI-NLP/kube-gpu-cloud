@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — Spark native 태그 실제 결함 수정·두 아키텍처 설치물 준비
+# v0.829 후속 현재 — 보정933 두 노드 실제 설치·독립 전체 readback 완료
+
+[실제 설치·영향·다음](operating-native-capsule-install.md) · [검증](../evidence/operating-native-capsule-install-2026-11-02.json).
+같은 개발 전용 W1/Spark의 새45e866c0 prefix에 정식 V6 capsule을 각1회 배타 설치·각 CLI27/제품933파일을 검증했다. 임시 installer 정리 뒤 별도 기존 RO helper가 각45artifact·933파일/원래 pin/manifest를 독립 대조했다. 옛 manifest35/50·옛 node933/ceaac·원래 source123/124파일·중앙933/3ab와 원래92파일 보존이다. 임시4객체 원래 UID/RV 정리·system quota 사용0·공식GET4/4·gateway0/가드2·Unknown6/보류180/청구0/GPU예약2 유지다. **비활성 설치 수용**이며 실행 설정/source build binding 전환·BPF/GPU/daemon/정산0이다.
+고정4758SHA·관련3전체파일 **84수집/84실행/84통과·신규0**·별도 수집84/실행0·실패/오류/skip/중복/임시PG0·Ruff4/mypy1·audit86/직전93참조다. 제품/공개 script/TEST 변경0·SQL66/lock/원본11/동결45/보존35DB 유지·현재 프로젝트 전체 수집/전수0다. 초기 pidfd 미지원 개발 interpreter의 import 실패는 공식GET 전이며 기존 고정 interpreter로 같은 검사 완료·조건 완화0다.
+다음 **P1-O3/R2**는 완료 설치 반복 없이 같은 새 prefix의 공식 FIRST/native root·signing/CNI/도구 준비·사전 source build CAS와 원래 prospective native/인프라 인계/실패·경쟁·재시작→실제 GPU/LWS/NRI/raw/headACK/기존 비영 정산·다중노드→동일P2/P3/RC다. 새 payload의 중앙 image 일치도 남았다. 추가 GPU 필수 요구·옛 Unknown 임의 해제/별칭 우회0·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — Spark native 태그 실제 결함 수정·두 아키텍처 설치물 준비
 
 [구현·실제 실패/성공·다음](operating-native-program-tags.md) · [검증](../evidence/operating-native-program-tags-2026-11-02.json).
 같은 개발 전용 두 노드의 비장착 정책 검사에서 W1은 SHA-1, Spark는 SHA-256 프로그램 태그를 반환해 기존 SHA-1 단독 비교가 Spark를 거절함을 재현했다. 닫힌 map-free compiler3종만 지원하는 공통 검사로 agent4파일/6비교를 보정했다. 원래 ID/시각/owner/FD/link·journal·현재 권한은 유지하고 tag를 소유권으로 쓰지 않는다. 실제 최종 원래 FD6개/정책3개씩 일치·FD 종료/namespace 복원이며 초기 namespace 거절2건은 실패 원문으로 보존했다. 과거 R2 Unknown 원인을 확정하거나 물리 반환/차단으로 승격하지 않는다.

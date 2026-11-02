@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 버전 추정 대신 실제 native 태그 결함 보정·공급 완료
+## v0.829 후속 현재 — 같은 두 노드 보정본 정식 설치·기존 이력 보존
+
+[실제 수용·다음](operating-native-capsule-install.md) · [검증](../evidence/operating-native-capsule-install-2026-11-02.json).
+추가 승인/다른 GPU를 요구하지 않고 준비된 capsule을 같은 W1/Spark 새45e866c0 prefix에 각1회 배타 설치했다. 정식 CLI27/933파일씩·별도 RO helper의45artifact/933bytes·옛 설치와 source247파일 보존·임시4UID/RV 정리/system quota0을 수용했다. 제품/공개 script/TEST 변경0·관련84수집/실행/통과·audit86다. 이는 비활성 설치이며 중앙 image·실행 설정/source binding·BPF/GPU·회계 전환은 하지 않았다. Unknown180/GPU2·제품 API/DB/PVC·gateway0/가드2 유지다.
+다음은 설치 반복 없이 같은 새 prefix의 공식 FIRST/native 입력·사전 source build CAS·원래 prospective 인계→실제P1→동일P2/P3/RC다. 새 회계·강제 환불·추가 GPU/선택 기능으로 범위를 넓히지 않는다. 현재 전체 수집/전수0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 버전 추정 대신 실제 native 태그 결함 보정·공급 완료
 
 [실제 재현·구현·다음](operating-native-program-tags.md) · [검증](../evidence/operating-native-program-tags-2026-11-02.json).
 같은 개발 전용 W1/Spark로 계속 진행했다. 실제 비장착 FD 검사에서 SHA-1/SHA-256 차이를 확인해 정상 Spark 프로그램까지 거절하던6비교를 공통 함수로 보정했다. 허용 compiler3종/원래 ID·owner·시각·FD/link/불변 이력/현재 권한을 유지하고 새 회계·driver/reset·다른 GPU를 요구하지 않는다. 초기 namespace 거절2건은 미확정 실패로 보존·최종 새 검사6FD 일치는 비장착 호환성 수용뿐이다.

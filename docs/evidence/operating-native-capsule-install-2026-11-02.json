@@ -1,0 +1,40 @@
+{
+  "base_commit": "d2f15c4ba39103f0dec312629ccc76f7e683dd18",
+  "date": "2026-11-02", "schema_version": 66,
+  "scope": "actual-two-node-exclusive-inactive-native-capsule-installation",
+  "audit_directory": ".local/regression-evidence/operating-native-install-20261102",
+  "audit_sha256": "22537ec370f5f135051a8ad587d48cb45957a22a2eb191e5961fdc23fa53fba0",
+  "audit_references": 86, "previous_audit_references_verified": 93,
+  "public_product_script_test_changes": 0,
+  "final_related": {
+    "whole_files": 3, "source_files": 4758, "collected": 84,
+    "executed": 84, "passed": 84, "new_tests": 0,
+    "failure": 0, "error": 0, "skipped": 0, "duplicate": 0,
+    "temporary_PG_pidfiles": 0, "fixed_source": true
+  },
+  "separate_collection": {"collected": 84, "actually_executed": 0},
+  "static": {"ruff_check_files": 4, "ruff_format_files": 4, "mypy_files": 1, "mypy_follow_imports": "skip"},
+  "actual": {
+    "installed_nodes": 2, "installation_attempts_each": 1,
+    "new_prefix": "/var/lib/gpu-platform/runtime-pilot-45e866c02fae97e62b37179c5f3256af",
+    "payload_files_each": 933,
+    "payload_sha256": "45e866c02fae97e62b37179c5f3256afc19eade1539b2cbae57b670467c21f4d",
+    "artifacts_independently_verified_each": 45, "console_entry_points_each": 27,
+    "old_node_payload_files_preserved_each": 933, "old_manifests_preserved": [35, 50],
+    "original_source_files_preserved": [123, 124], "pure_installed_tag_checks": 4,
+    "server_dry_run": 4, "created_ephemeral_objects": 4,
+    "original_UID_RV_cleaned_ephemeral_objects": 4, "system_quota_zero": true,
+    "GPU_calls": 0, "BPF_LOAD_or_attach_or_pin": 0,
+    "daemon_started": false, "driver_or_service_or_business_DB_changed": false,
+    "source_keys_epochs_or_execution_config_switched": false, "central_image_deployed": false,
+    "official_CLI_GETs": 4, "original_files_verified": 92,
+    "gateway_Pods": 0, "admission_guard_objects_retained": 2,
+    "Unknown_revision": 6, "Unknown_released": false,
+    "held_microcredits": "180", "charged_microcredits": "0", "quota_GPU_reserved_each_bucket": 2,
+    "physical_fence_or_release_or_settlement_authority": false
+  },
+  "initial_wrapper_failure": {"phase": "pidfd-unavailable-interpreter-import", "official_GETs_or_cluster_mutations": 0, "public_checks_weakened": false},
+  "preservation": {"SQL_files": 66, "uv_lock_unchanged": true, "original_documents": 11, "frozen_files": 45, "legacy35DB_started_or_migrated": false},
+  "current_full_project_collection_or_regression": false, "first_release_complete": false,
+  "next_ticket": "P1-O3/R2 same installed nodes: official FIRST/native inputs and source build CAS, original prospective native handoff, actual GPU/LWS evidence/settlement; same-install P2/P3/RC"
+}

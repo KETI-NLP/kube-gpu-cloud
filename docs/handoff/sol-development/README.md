@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 실제 Spark native 태그 호환성 수정·새 capsule 준비
+## v0.829 후속 현재 — 보정본 두 노드 실제 설치·별도 helper 검증 완료
+
+[실제 결과·영향·다음](../../design/operating-native-capsule-install.md) · [검증](../../evidence/operating-native-capsule-install-2026-11-02.json).
+같은 W1/Spark에 준비된 V6 capsule을 새45e866c0 prefix로 각1회 배타 설치했다. 정식 CLI27/933파일씩·별도 기존 RO helper의 원래 pin/manifest/45artifact/933bytes를 대조했다. 옛 manifest35/50·옛 node933/ceaac·source123/124파일·중앙933/3ab·92파일 유지·임시4UID/RV 정리/system quota0·공식GET4/4·Unknown180/GPU2/gateway0/가드2 보존이다. 비활성 설치이며 새 중앙 image/실행 설정/source binding·BPF/GPU/daemon/정산0이다.
+고정4758SHA·관련3전체파일84수집/실행/통과·새0·Ruff4/mypy1·audit86/직전93참조·SQL66/lock/원본11/동결45/보존35DB 유지·현재 전수0다. 다음 P1-O3/R2는 완료 설치 반복 없이 공식 FIRST/native 입력·사전 source build CAS·원래 prospective 인계/실패·경쟁·재시작→실제P1→동일P2/P3/RC다. 추가 GPU 필수 아님·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 Spark native 태그 호환성 수정·새 capsule 준비
 
 [구현·실제 증거 수준·다음](../../design/operating-native-program-tags.md) · [검증](../../evidence/operating-native-program-tags-2026-11-02.json).
 같은 개발 전용 두 노드의 원래 비장착 FD에서 W1 SHA-1/Spark SHA-256을 확인해 정상 Spark 정책을 거절하던 agent4파일/6비교를 보정했다. 닫힌 compiler3종과 기존 ID/owner/시각·원래 FD/link·journal·현재 권한을 유지한다. 최종 정책3개씩/FD6개 일치·FD 종료/namespace 복원이며 초기 namespace 거절2건은 실패 원문 그대로다. tag 일치가 물리 fence/반환 권위나 과거 Unknown 복구는 아니다.

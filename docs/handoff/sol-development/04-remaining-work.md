@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — native 태그 결함 수정·공급 완료/실제 설치 잔여
+## v0.829 후속 현재 — 보정본 실제 설치 완료·최초 native 준비/인계 잔여
+
+[실제 수용·남은 조건](../../design/operating-native-capsule-install.md) · [검증](../../evidence/operating-native-capsule-install-2026-11-02.json).
+같은 두 개발 노드의 새45e866c0 prefix에 capsule 각1회 정식 설치·각 CLI27/933파일·별도 RO helper45artifact/933bytes를 수용했다. 임시4UID/RV 정리/system quota0·옛 manifest85·source247파일/옛 node933/중앙933/92파일·Unknown180/GPU2/gateway0/가드2 유지다. 관련3파일84수집/실행/통과·새0·audit86·제품/공개 script/TEST 변경0·현재 전수0다. 비활성 설치이며 source binding/중앙 image·BPF/GPU/정산은 미전환이다.
+**다음 필수 P1-O3/R2:** 완료 공급/설치를 반복하지 않는다. 같은 새 prefix의 공식 FIRST layout/native root·원래 signing 입력/CNI·도구 준비와 현재 boot/인프라 소유권을 연결한다. 새 build용 source binding은 기존 사전 CAS로만 검증·원래 키/epoch/원문/Gap 보존이다. 원래 prospective native 인계/실패·경쟁·재시작 뒤 적격 실제 GPU/LWS/NRI/raw/archive/headACK/current·유실/재전송/재시작·독립 allocation/반환 심사·기존 비영 원자 usage/release/원장/Credit/claim·다중노드와 중앙 image 일치→동일P2 공식 여정→P3 장애/upgrade/복구/RPO·RTO/runbook/고정RC전수다. 옛 Unknown 임의 환불/별칭 우회·추가 GPU 필수 요구0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — native 태그 결함 수정·공급 완료/실제 설치 잔여
 
 [실제 원인·구현·남은 조건](../../design/operating-native-program-tags.md) · [검증](../../evidence/operating-native-program-tags-2026-11-02.json).
 실제 같은 두 노드의 비장착 검사에서 Spark SHA-256 태그/기존 SHA-1 비교 불일치를 재현했다. agent4파일/6비교 보정·관련12파일516수집/실행/통과·신규37·최종 실제 원래 FD6개 일치·offline 양 아키텍처 새933/45e866c0 capsule 각45자료·공개9자료 backup 보존까지 완료다. 원래 ID/FD/link/현재 권한·namespace guard 유지·초기 거절2건 보존이다. 새 node 설치/중앙 image 배포·실제 GPU/fence/정산0·원래 설치/Unknown180/GPU2/92파일/가드2 보존·audit93·현재 프로젝트 전수0다.
