@@ -1,0 +1,201 @@
+"""Public Linux task_file iterator BTF only; no NVIDIA/private object reads."""
+
+import struct
+from dataclasses import dataclass
+
+
+class TaskFileObservationError(ValueError):
+    def __init__(self):
+        super().__init__("RuntimeTaskFileObservationRejected")
+
+
+def check(value):
+    if not value:
+        raise TaskFileObservationError()
+
+
+@dataclass(frozen=True)
+class TaskFileLayout:
+    attach_btf_id: int
+    task_pid: int
+    task_tgid: int
+    task_birth: int
+    file_inode: int
+    inode_number: int
+    inode_mode: int
+    inode_rdev: int
+    inode_superblock: int
+    superblock_device: int
+
+
+def task_file_layout(raw):
+    """Resolve typed public fields, never version/architecture offset guesses.
+
+    Both supported ABIs are little-endian with eight-byte pointers. Parse all
+    declarations within fixed bounds; selected fields must be unique, aligned,
+    not bitfields, correctly sized and have the required pointer targets.
+    Anonymous context unions are resolved explicitly, not flattened by offset.
+    """
+    try:
+        check(type(raw) is bytes and 24 <= len(raw) <= 64 * 1024**2)
+        magic, version, flags, header, offset, size, strings, string_size = struct.unpack_from(
+            "<HBBIIIII", raw
+        )
+        check((magic, version, flags, header, offset) == (0xEB9F, 1, 0, 24, 0))
+        check(strings == size and header + strings + string_size == len(raw))
+        table = raw[header + strings :]
+        check(table[:1] == table[-1:] == b"\0")
+
+        def name(index):
+            check(0 <= index < len(table))
+            end = table.find(b"\0", index, min(index + 257, len(table)))
+            check(end >= index)
+            return table[index:end]
+
+        units = {
+            1: 4,
+            2: 0,
+            3: 12,
+            4: 12,
+            5: 12,
+            6: 8,
+            7: 0,
+            8: 0,
+            9: 0,
+            10: 0,
+            11: 0,
+            12: 0,
+            13: 8,
+            14: 4,
+            15: 12,
+            16: 0,
+            17: 4,
+            18: 0,
+            19: 12,
+        }
+        types: dict[int, tuple[int, int, bytes, int, int, bytes]] = {}
+        position, end = header, header + size
+        while position < end:
+            check(position + 12 <= end and len(types) < 1_000_000)
+            label, info, amount = struct.unpack_from("<III", raw, position)
+            kind, length = (info >> 24) & 31, info & 65535
+            check(kind in units and info & 0x60FF0000 == 0)
+            extra = units[kind] * (length if kind in {4, 5, 6, 13, 15, 19} else 1)
+            check(position + 12 + extra <= end)
+            data = raw[position + 12 : position + 12 + extra]
+            types[len(types) + 1] = (kind, amount, name(label), length, info >> 31, data)
+            position += 12 + extra
+        check(position == end)
+
+        def unwrap(typ):
+            seen: set[int] = set()
+            while typ in types and types[typ][0] in {8, 9, 10, 11, 18}:
+                check(typ not in seen and len(seen) < 16)
+                seen.add(typ)
+                typ = types[typ][1]
+            check(typ in types)
+            return typ
+
+        def named(label, kind):
+            matches = [i for i, row in types.items() if row[2] == label and row[0] == kind]
+            check(len(matches) == 1)
+            return matches[0]
+
+        def scalar(typ, width, *, signed=False):
+            row = types[unwrap(typ)]
+            check(row[0] == 1 and row[1] == width and row[3] == 0 and row[4] == 0)
+            encoding = struct.unpack("<I", row[5])[0]
+            check(encoding == (int(signed) << 24 | width * 8))
+
+        def pointer(typ, target):
+            row = types[unwrap(typ)]
+            check(row[0] == 2 and row[3] == row[4] == 0)
+            check(unwrap(row[1]) == target)
+
+        def field(typ, label, width):
+            found = []
+
+            def walk(current, base, seen):
+                check(current not in seen and len(seen) < 4)
+                row = types[current]
+                check(row[0] in {4, 5} and 0 < row[1] <= 65536)
+                for i in range(row[3]):
+                    n, member, packed = struct.unpack_from("<III", row[5], i * 12)
+                    bits = packed & 0xFFFFFF if row[4] else packed
+                    bitfield = packed >> 24 if row[4] else 0
+                    check(bits <= row[1] * 8)
+                    if name(n) == label:
+                        check(not bitfield and bits % (width * 8) == 0)
+                        check(bits // 8 + width <= row[1])
+                        found.append((member, base + bits // 8))
+                    elif not name(n):
+                        child = types[unwrap(member)]
+                        if child[0] in {4, 5}:
+                            check(not bitfield and bits % 8 == 0)
+                            check(bits // 8 + child[1] <= row[1])
+                            walk(unwrap(member), base + bits // 8, seen | {current})
+
+            walk(typ, 0, set())
+            check(len(found) == 1 and 0 <= found[0][1] <= 32767)
+            return found[0]
+
+        ctx, meta, task, file, inode, sb = (
+            named(n, 4)
+            for n in (
+                b"bpf_iter__task_file",
+                b"bpf_iter_meta",
+                b"task_struct",
+                b"file",
+                b"inode",
+                b"super_block",
+            )
+        )
+        seq = named(b"seq_file", 4)
+        for owner, label, target, expected in (
+            (ctx, b"meta", meta, 0),
+            (ctx, b"task", task, 8),
+            (ctx, b"file", file, 24),
+            (meta, b"seq", seq, 0),
+        ):
+            typ, byte = field(owner, label, 8)
+            pointer(typ, target)
+            check(byte == expected)
+        typ, byte = field(ctx, b"fd", 4)
+        scalar(typ, 4)
+        check(byte == 16 and types[ctx][1] == 32)
+        for label, expected in ((b"session_id", 8), (b"seq_num", 16)):
+            typ, byte = field(meta, label, 8)
+            scalar(typ, 8)
+            check(byte == expected)
+        offsets = []
+        for owner, label, width, signed in (
+            (task, b"pid", 4, True),
+            (task, b"tgid", 4, True),
+            (task, b"start_boottime", 8, False),
+            (inode, b"i_ino", 8, False),
+            (inode, b"i_mode", 2, False),
+            (inode, b"i_rdev", 4, False),
+            (sb, b"s_dev", 4, False),
+        ):
+            typ, byte = field(owner, label, width)
+            scalar(typ, width, signed=signed)
+            offsets.append(byte)
+        pointers = []
+        for owner, label, target in ((file, b"f_inode", inode), (inode, b"i_sb", sb)):
+            typ, byte = field(owner, label, 8)
+            pointer(typ, target)
+            pointers.append(byte)
+        function = named(b"bpf_iter_task_file", 12)
+        prototype = types[types[function][1]]
+        check(prototype[0] == 13 and prototype[3] == 4)
+        scalar(prototype[1], 4, signed=True)
+        args = [struct.unpack_from("<II", prototype[5], i * 8)[1] for i in range(4)]
+        for typ, target in zip((args[0], args[1], args[3]), (meta, task, file), strict=True):
+            pointer(typ, target)
+        scalar(args[2], 4)
+        pid, tgid, birth, number, mode, rdev, device = offsets
+        return TaskFileLayout(
+            function, pid, tgid, birth, pointers[0], number, mode, rdev, pointers[1], device
+        )
+    except Exception:
+        raise TaskFileObservationError() from None

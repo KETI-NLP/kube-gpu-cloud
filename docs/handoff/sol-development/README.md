@@ -1,6 +1,11 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 실제 census 경쟁 실패 분리·제품 진단 보정
+## v0.829 후속 현재 — 커널 file 참조 관측 구현·실제 두 노드 CPU 수집
+
+[구현·실제 수준·다음](../../design/task-file-observation.md) · [검증](../../evidence/task-file-observation-2026-11-02.json).
+제품2모듈의 공개 BTF/원래 pidfd 관측을 구현·같은 W1/Spark의 다른 ABI와 자기 CPU 자식2개/수집4회·metadata/FD 복구·exit0을 실제 확인했다. map/pin/상시 hook/GPU·서비스·host파일/DB 변경0·전체 host/private table coverage와 admission 연결0이다. 관련8파일323수집/실행/통과·새91·별도collect323/실행0/JUnit 동일 ID·Ruff4/mypy2·audit35·현재 전수0다. 실제933/2611/source6·원문92/Unknown180/GPU2/중앙/DB/PVC 보존·전체 새 설치0다. 다음 P1-O3/R2 task·공유/비공유/빈 table coverage 및 admission/pre-grant 연결→원래 native/독립 반환→실제P1/기존 비영 정산/다중노드→동일P2/P3/RC다. 기본 CPU 시험/구성요소 별도 설치 반복·Unknown 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 census 경쟁 실패 분리·제품 진단 보정
 
 [실제·구현·다음](../../design/admission-census-failure.md) · [검증](../../evidence/admission-census-failure-2026-11-02.json).
 현재2611/source6 원래 검사2회는 W1 FD stat 경로 소실·Spark 최종 task 집합 불일치로 거절·권한 부족이 아니다. 원래 종료/Owned parent done2·4UID 정리·독립 readback2·Spark gdm/Ollama 원복·원문92/Unknown180/GPU2/중앙/DB/PVC 보존이다. 제품2모듈의 비밀 없는 오류 종류·관련17파일1,007수집/실행/통과·새 제품23·별도collect1,007/실행0/JUnit 동일 ID·Ruff4/mypy2·audit121·현재 전수0·새 진단 미배포다. 다음 P1-O3/R2 관측 경쟁 조건 보정/완전 coverage→원래 native/독립 반환·실제P1/기존 비영 정산/다중노드→동일P2/P3/RC다. 진단만 별도 재설치/완료 연결 반복·Unknown 우회·추가 GPU 필수0·첫 배포판 미완료다.

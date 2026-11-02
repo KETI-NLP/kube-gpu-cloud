@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 권한 추가가 아닌 실제 관측 경쟁 조건 보정
+## v0.829 후속 현재 — 커널 file 참조 관측의 두 노드 실제 수용
+
+[구현·실제 경계·다음](task-file-observation.md) · [검증](../evidence/task-file-observation-2026-11-02.json).
+이름 열거/stat 소실을 건너뛰지 않고 커널 보유 file 참조를 읽는 제품2모듈을 구현했다. 서로 다른 W1/Spark 공개 BTF·원래 pidfd의 자기 CPU 수집4회/FD 복구/자식 exit0을 실제 수용·관련323수집/실행/통과·새91·Ruff4/mypy2·audit35·현재 전수0다. 전체 host/private table coverage·admission/물리 권위·GPU/정산0·Unknown180/GPU2/원문92 보존이다.
+다음은 원래 task 및 공유/비공유/빈 table coverage를 결합해 admission에 연결하는 것이다. 새 구성요소만 별도 공급/설치/FIRST/source 회전/중앙 rollout하거나 이번 기본 CPU 시험을 반복 gate로 만들지 않는다. 누락 무시·빈 EOF 양성·RKE2 중지/whitelist·retry-until-green·Unknown 우회0이다. 이후 원래 native/독립 반환→실제P1→동일P2/P3/RC·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 권한 추가가 아닌 실제 관측 경쟁 조건 보정
 
 [실제 원인·제품 진단·다음](admission-census-failure.md) · [검증](../evidence/admission-census-failure-2026-11-02.json).
 현재2611/source6 실제 원래 검사2회는 W1 stat 경로 소실·Spark 전후 task 집합 불일치로 거절했다. 같은 개발 승인 안에서 정상 서비스 원복/원래4UID 정리·독립 대조를 완료했다. 제품2모듈에 bounded 실패 종류를 연결·관련1,007수집/실행/통과·새 제품23·Ruff4/mypy2·audit121·현재 전수0·새 진단 미배포다. Unknown180/GPU2/원문92 보존·물리 권위/정산0이다.

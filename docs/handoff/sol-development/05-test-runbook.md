@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-02 현재 — census 오류 진단·관련17파일1,007/새 제품23
+## 2026-11-02 현재 — task_file 관측·관련8파일323/새91·실제 CPU 수집4회
+
+[시험·실제 구분](../../design/task-file-observation.md) · [검증](../../evidence/task-file-observation-2026-11-02.json).
+최종8전체파일323수집/실행/통과·새91·별도collect323/실행0/JUnit 동일 ID·2.52초·실패/오류/skip/중복/잔여PG0·경고2·14 SHA·Ruff check/format4/mypy2·audit35다. 초기26/70·이전1,007 미가산·현재 프로젝트 전체 수집/전수0·fixture 새/tmp만·보존35DB 접근0이다. 합성 BTF·forward-only bytecode VM·UAPI/원래 process TEST ports·실제 CPU FD의 load/read/decode/current/close 실패 정리를 검증했고 strict end/기존 진단도 유지했다.
+실제 별도 W1/Spark 공개 BTF/서로 다른 offset·864byte 프로그램의 원래 pidfd CPU 수집4회/각 metadata4행·dev/null 일치/FD 집합 복구/원래 child exit0을 확인했다. FD 변동 요청과 수집 순간의 중첩은 미계측·private table/전체 host coverage와 admission 연결0·GPU/물리 반환/정산0이다. 다음 해당 coverage·실제 task/FD 변화/실패·경쟁/재시작→원래 native/독립 반환 인계다. 기본 CPU 수집을 반복 gate로 만들지 않는다.
+
+## 2026-11-02 이력 — census 오류 진단·관련17파일1,007/새 제품23
 
 [시험·실제 구분](../../design/admission-census-failure.md) · [검증](../../evidence/admission-census-failure-2026-11-02.json).
 최종17전체파일1,007수집/실행/통과·새 제품23(제품 TEST999/운영자8)·별도collect1,007/실행0/JUnit 동일 ID·362.07초·실패/오류/skip/중복/잔여PG0·경고2·관련24 SHA·Ruff check/format4/mypy2·audit121다. 구현 전969와 private 초기7실패/1통과·제품 선택67통과/1실패는 별도 보존·미가산이다. 초기 제품 선택 실패는 복제 함수의 keyword-only 인자 누락을 TEST에서 수정했다. 현재 프로젝트 전체 수집/전수0·보존35DB 접근0·새/tmp fixture만 사용했다.

@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 현재2611/source6 원래 검사 종료·서비스 원복
+## v0.829 후속 현재 — 같은 helper의 익명 task_file CPU 관측 종료
+
+[실제 영향·정리·다음](../../design/task-file-observation.md) · [검증](../../evidence/task-file-observation-2026-11-02.json).
+현재 W1/Spark boot/helper/계정/exec 권한을 재검사·공개 제품2모듈을 자기 메모리에만 전달했다. 공개 BTF를 읽고 원래 pidfd CPU 자식1개씩에서 각2회 수집했다. 실제 program4/익명 link4·자기 FD 집합 복구4/원래 자식 exit0·map/pin/상시 hook0이다. GPU·host파일/서비스/노드/RBAC/DB 변경0·설치/FIRST/source 회전/중앙 rollout0이다. 빈 transport를 coverage나 반환으로 삼지 않았고 실제 admission은 여전히 기존 backend다.
+공식GET4/source6/옛401×4·원문92·Unknown6/보류180/청구0/GPU예약2·실제933/2611/Ready3/user-worker0·DB/PVC/가드를 보존했다. 관련323통과/새91·audit35·현재 전수0·SQL66/lock/원본11/동결45/보존35DB 유지다. 다음 원래 task·공유/비공유/빈 FD table coverage·admission 연결→native/독립 반환/실제P1→동일P2/P3/RC·추가 GPU 필수/Unknown 강제 해제/기본 CPU 시험 반복0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 현재2611/source6 원래 검사 종료·서비스 원복
 
 [실제 영향·진단·다음](../../design/admission-census-failure.md) · [검증](../../evidence/admission-census-failure-2026-11-02.json).
 기존 개발 승인 native14/정확 prefix·원래 helper/boot/권한 아래 원래 두 수명을 새로 검사했다. W1 FD stat 소실·Spark 전후 task 집합 불일치로 root slot/claim/커널 장착 전 거절했다. 원래 daemon exit0/parent JobRemoved(done)2·4UID/RV 정리/system quota0·Memory 자격0·별도 S1/원래 프로세스·unit/cgroup 종료/로그1씩/route·빈 native root를 확인했다. Spark gdm/Ollama만 정상 stop/start·원래 파일/enable과 RKE2 등4unit 보존·이전 GUI 세션 내용 복원은 아니다. reset/driver/reboot/RBAC/DB/PVC 변경0이다.

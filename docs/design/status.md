@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — 실제 census 경쟁 실패 분리·제품 진단 보정
+# v0.829 후속 현재 — 커널 file 참조 관측 구현·두 노드 실제 CPU 수집 수용
+
+[구현·실제 수준·다음](task-file-observation.md) · [검증](../evidence/task-file-observation-2026-11-02.json).
+새 제품2모듈은 공개 BTF 타입/필드 검증과 원래 pidfd의 map-free `task_file` 관측을 구현한다. W1/Spark의 서로 다른 ABI·864byte 프로그램을 실제 검증하고 자기 CPU 자식2개에서 총4회 수집·각 metadata4행/`dev/null` 일치·자기 FD 집합 복구/자식 exit0을 확인했다. 총 program4/익명 link4·map/pin/상시 hook/GPU·서비스·host파일/DB 변경0이다. FD 변동은 요청했지만 수집과 중첩 미계측·private table/전체 host coverage·admission 연결·GPU/물리 반환/정산 수용은0이다.
+관련8파일 **323수집/323실행/323통과·신규91**·별도collect323/실행0/JUnit 동일 ID·실패/오류/skip/중복/잔여PG0·14 SHA·Ruff4/mypy2·audit35다. 예비26/70·직전1,007은 미가산·현재 프로젝트 전체 수집/전수0다. 실제933/2611/source6·공식GET4/옛401×4/원문92·Unknown6/보류180/청구0/GPU예약2·중앙/DB/PVC를 보존했고 새 전체 설치/전환0이다.
+다음 **P1-O3/R2 원래 host/task·공유/비공유/빈 files table coverage와 admission/pre-grant 연결**·실제 실패/경쟁/재시작→원래 native/독립 반환→적격 GPU/LWS/기존 비영 정산/다중노드→동일P2/P3/RC다. 기본 CPU 수집이나 구성요소만 따로 설치/연결하는 반복 gate는 만들지 않는다. 기존 strict 반환 유지·Unknown SQL/timeout/별칭 우회·새 회계/선택 확대0·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 실제 census 경쟁 실패 분리·제품 진단 보정
 
 [실제 원인·구현·다음](admission-census-failure.md) · [검증](../evidence/admission-census-failure-2026-11-02.json).
 현재2611/source6 원래 owner 사전 검사 각1회는 W1 두 번째 FD cut의 stat 경로 소실·Spark 최종 task inventory 불일치로 거절했다. 권한 부족이나 추가 GPU 필요가 아니다. journal 불변/slot·claim0·원래 daemon exit0/parent done2·4UID 정리/독립 readback2·Spark 정상 서비스2개 원복을 확인했다. GPU/물리 반환/비영 정산 수용은0이며 원문92/Unknown6·보류180·청구0/GPU예약2·중앙/DB/PVC를 보존했다.

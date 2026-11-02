@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 실제 census 경쟁 조건 보정부터 진행
+## v0.829 후속 현재 — 원래 task/FD-table coverage와 admission 연결
+
+[커널 관측 구현·실제 수용·잔여](../../design/task-file-observation.md) · [검증](../../evidence/task-file-observation-2026-11-02.json).
+공개 BTF 검증/원래 pidfd의 커널 file 참조 관측2모듈을 구현·W1/Spark 자기 CPU 수집4회/FD 복구/원래 자식 exit0을 실제 수용했다. 관련323수집/실행/통과·새91/Ruff4/mypy2/audit35·현재 전수0·원문92/Unknown180/GPU2/실제2611/source6 유지다. 전체 host/private table coverage·admission·GPU/물리 반환/정산0이다.
+**다음 P1-O3/R2:** 원래 host/task·공유/비공유/빈 files table의 완전 coverage를 결합하고 admission/pre-grant에 연결한다. task 생성/종료·birth/PID 재사용·cgroup 이동·private/empty table·잘림/중단/재시작을 검증한다. 빈 iterator/누락 무시·retry-until-green은 양성이 아니며 strict 반환/독립 driver 심사는 유지한다. 기본 CPU 수집이나 새 구성요소만 별도 설치/FIRST/source CAS/중앙 정렬을 반복하지 않는다. 이어 원래 native/독립 반환·실제 실패/경쟁/재시작→적격 GPU/LWS/NRI/raw/archive/headACK/current·기존 비영 정산/다중노드→동일P2→P3/RC·최종 전수다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 census 경쟁 조건 보정부터 진행
 
 [실제 원인·구현·후속 계약](../../design/admission-census-failure.md) · [검증](../../evidence/admission-census-failure-2026-11-02.json).
 현재2611/source6의 실제 원래 owner 검사2회는 W1 FD stat 경로 소실·Spark 최종 task 집합 불일치다. 두 daemon/parent 정상 종료·4UID 정리/독립 readback·Spark 정상 서비스 원복·Unknown180/GPU2/원문92 보존이다. 제품 오류 진단2모듈 보정·관련1,007수집/실행/통과·새 제품23/Ruff4/mypy2·audit121·현재 전수0·보정 진단 미배포다. 실제 GPU/물리 반환/비영 정산0이다.
