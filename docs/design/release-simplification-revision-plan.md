@@ -1,6 +1,11 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 같은 두 노드 보정본 실제 설치 완료
+## v0.829 후속 현재 — 같은 설치 준비/source4·중앙 일치 실제 수용 완료
+
+[완료·잔여·다음](operating-early-infrastructure-alignment.md) · [검증](../evidence/operating-early-infrastructure-alignment-2026-11-02.json).
+같은 d51aa 설치의 FIRST/독립 대조·원래 source4 CAS3→4/replay/FIRST16CLI·중앙 offline검사/TLS import/CPU smoke·원래 Secret1/Deployment4 CAS/Ready3·user-worker0/재실행replace0을 수용했다. 관련15파일811수집/실행/통과·새0·audit415·현재 전수0·제품 변경0이다. 초기 PG sandbox socket 오류를 재현·정상 호스트 사용자권한의 새/tmp DB333통과와 구분했다. 기존 source411/새82/원문92·Unknown180/GPU2·DB/PVC/가드/권한/이력 보존이다. 끝난 설치/FIRST/CAS/중앙 정렬을 또 다음 gate로 반복하지 않는다. 다음 현재 d51aa/source4의 원래 native/전향적 물리 인계·실제 실패/경쟁/재시작→실제P1·기존 비영 정산/다중노드→동일P2/P3/RC·추가 GPU 필수/Unknown 임의 해제·반복 승인/선택 확대0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 같은 두 노드 보정본 실제 설치 완료
 
 [실제·오류·다음](operating-early-infrastructure-install.md) · [검증](../evidence/operating-early-infrastructure-install-2026-11-02.json).
 보정933/d51aa를 같은 두 개발 노드 새 경로에 공식 단회 설치·각45자료/933파일 독립 대조·4UID 정리했다. 이전 manifest89개/source411파일·공식GET4/source3/92파일/Unknown180/GPU2 유지다. 관련84수집/실행/통과·새0·audit80·직전577/새23 미가산·현재 전수0다. private 대조의 오래된 source 경로 가정 실패는 보존·원래 prefix/inode/해시 기준으로 검사만 보정했다. 제품/새 source CAS/중앙 전환/GPU/회계 변경0이며 다음은 같은 설치 FIRST·source build CAS·중앙 일치→native/물리 인계·실제P1→동일P2/P3/RC다. 완료 설치 반복·추가 GPU 요구·Unknown 임의 해제·반복 승인/선택 확대0·첫 배포판 미완료다.

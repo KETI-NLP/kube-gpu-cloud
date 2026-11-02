@@ -1,6 +1,13 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — d51aa 두 노드 비활성 설치·원래5dc8 실행 설정 유지
+## v0.829 후속 현재 — 두 노드 d51aa/source4·중앙 동일 image 실제 정렬
+
+[영향·증거·다음](../../design/operating-early-infrastructure-alignment.md) · [검증](../../evidence/operating-early-infrastructure-alignment-2026-11-02.json).
+같은 새 d51aa prefix를 재설치하지 않고 FIRST layout29/빈 native root/seed2/CNI6/도구8씩을 준비·독립 대조했다. hostPID 없는 SYS_CHROOT CPU job의 RW는 정확한 prefix만, CNI 자격 복사0이다. 원래 source4 ID build CAS3→4·기존키/epoch/Gap/원문 유지·새 키는 같은 노드에만 보존·운영자 단기 자격 제거/8UID 정리했다. 새82파일·기존411파일을 독립 대조했다. 등록·감사 DB쓰기는 발생했으나 회계/Unknown 변경0이다.
+기존 승인 TLS18766→W1 공개 image124658804바이트 import/ref/content/CPU smoke exit0·5UID 정리 뒤 원래 Secret1/Deployment4만 현재 CAS로 갱신·Ready3/user-worker0/replay replace0이다. image `gpu-platform-pilot-runtime:local-v0829-operating-d51aa019bdbf`, config ID `sha256:f7809ae9d7cc9ee25252a1f0a198401c0cc4b17be7d3cfcd6c8e5a6ec9c168cd`·노드 설치/중앙933/d51aa·source4 현재 revision4다. API Pod 교체 외 노드/helper/boot·이전 pilot·DB/PVC/GET4/중지0/가드2·Unknown6/보류180/청구0/GPU2·원문92·SQL66/lock/원본11/동결45/보존35DB 유지다.
+실제 GPU/BPF/driver/reset/서비스·native daemon 실행/비영 정산0·관련811통과/새0·audit415·현재 전수0다. 새/tmp PG sandbox socket 오류/정상 호스트 재실행은 별도 보존했다. 다음 완료 설치/FIRST/CAS/중앙 정렬 반복 없이 현재 d51aa/source4의 원래 native/전향적 물리 인계·실제 실패/경쟁/재시작→실제P1→동일P2/P3/RC·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — d51aa 두 노드 비활성 설치·원래5dc8 실행 설정 유지
 
 [설치 영향·오류·후속](../../design/operating-early-infrastructure-install.md) · [검증](../../evidence/operating-early-infrastructure-install-2026-11-02.json).
 기존 승인 CAP/host mount·격리 namespace에서 새 `/var/lib/gpu-platform/runtime-pilot-d51aa019bdbf60afd76896c66513c459`에 V6 각1회 설치했다. 원래 UID/RV의 Pod/NetworkPolicy4개 정리·system quota0·각45자료/933파일·기존 manifest89/source411파일 보존·공식GET4/source3/옛401×4/92파일/Unknown180/GPU2/API/DB/PVC/중지0/가드2 유지다. 초기 RO 대조 실패는 기존 source가 원래 prefix 아래 중첩된 구조를 누락한 private 검사 가정이며, 설치 변경/재실행 없이 원래 prefix/inode/전체 해시로 다시 대조했다.

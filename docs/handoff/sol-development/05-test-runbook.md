@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-02 현재 — 두 노드 실제 비활성 설치·관련3파일84
+## 2026-11-02 현재 — 실제 FIRST/source4·중앙 연결·관련15파일811
+
+[실제·시험·실패 구분](../../design/operating-early-infrastructure-alignment.md) · [검증](../../evidence/operating-early-infrastructure-alignment-2026-11-02.json).
+최종15전체파일811수집/811실행/811통과·신규0(FIRST5파일122/source5파일333/중앙5파일356)·별도 중앙collect356/실행0/동일 ID·실패/오류/skip/중복/잔여PG0·source4789와 중앙6 SHA·audit415·현재 프로젝트 전체 수집/전수0다. 초기source333수집/239통과/94준비오류는 새/tmp PostgreSQL socket의 sandbox Operation not permitted로 독립 재현·제품/시험 조건 변경 없이 호스트 사용자권한의 별도 새/tmp DB에서333통과했다. 초기 오류와 직전577/84를 최종에 가산하지 않는다. 제품/script/TEST 변경0·이번 Ruff/mypy 재실행0이다.
+실제 두 노드 FIRST·원래 source4 CAS/replay/FIRST16CLI/옛401×4·중앙 offline CLI27/복구help3/모듈54·TLS import/ref/content/CPU exit0·원래5대상 CAS/Ready3/user-worker0/replay replace0·독립공식GET4/source4·DB/PVC/GET 권한 보존을 확인했다. FIRST/source8+import/smoke5 UID 정리·기존source411/새82/원문92·Unknown180/GPU2 유지다. 실제 응답 유실/장애 주입·native/GPU·비영 정산은 이번0이며 로컬 실패/경쟁/재시작 회귀와 구분한다. 다음 원래 native/물리 인계·실제 실패/경쟁/재시작→실제P1→동일P2/P3/RC다.
+
+## 2026-11-02 이력 — 두 노드 실제 비활성 설치·관련3파일84
 
 [실제·오류·시험 구분](../../design/operating-early-infrastructure-install.md) · [검증](../../evidence/operating-early-infrastructure-install-2026-11-02.json).
 installer 관련3전체파일84수집/84실행/84통과·신규0·실패/오류/skip/잔여PG0·source4787 전후 고정·audit80·이번 Ruff/mypy 재실행0·현재 전수0다. 직전 구현577통과/새23은 source14 SHA를 유지하며 이번84에 합산하지 않는다. 현재 프로젝트 전체 수집 수로 표시하지 않는다.

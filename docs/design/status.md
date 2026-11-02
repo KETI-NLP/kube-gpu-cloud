@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — 보정본 두 노드 실제 비활성 설치·독립 전체 대조 완료
+# v0.829 후속 현재 — 같은 보정 설치 FIRST/source4·중앙 동일 payload 실제 수용
+
+[실제 준비·중앙 연결·잔여](operating-early-infrastructure-alignment.md) · [검증](../evidence/operating-early-infrastructure-alignment-2026-11-02.json).
+설치 반복 없이 같은 W1/Spark933/d51aa에 FIRST layout29/빈 native root·seed2·CNI6·도구8씩을 준비·독립 대조했다. 원래 source4 ID의 build/epoch/key를 기존 v2 CAS3→4·정확 replay/FIRST16CLI·옛401×4로 연결했다. 중앙 offline7wheel/CLI27/복구help3/모듈54·TLS18766→W1 import/ref·content/CPU exit0·임시5UID 정리, 원래 Secret1/Deployment4 CAS·Ready3/user-worker0·replay replace0·독립 공식GET4/source4를 수용했다. 노드 설치/중앙 payload는933/d51aa로 일치하되 새 native/GPU 실행 수용은 아니다.
+최종 관련15전체파일 **811수집/811실행/811통과·신규0**(FIRST122/source333/중앙356)·별도 중앙 collect356/실행0·실패/오류/skip/중복/잔여PG0·source4789+중앙6 SHA·audit415·현재 프로젝트 전수0다. 초기 sandbox333수집/239통과/94준비오류는 새/tmp PG Unix socket Operation not permitted로 재현·동일 소스의 호스트 사용자권한 재실행333통과와 구분했다. 직전577/84는 합산하지 않는다. 제품/script/TEST 변경0·이번 Ruff/mypy 재실행0다.
+FIRST/source job8UID+import/smoke5UID를 원래 UID/RV로 정리·기존 source411/신규82파일·원문92·옛 설치/키/Gap·DB/PVC/GET4/중지0/가드2·Unknown6/보류180/청구0/GPU2·SQL66/lock/원본11/동결45/보존35DB 유지다. source 등록·감사 DB쓰기와 기존5대상 rollout 외 회계/Unknown·GPU/BPF/driver/reset/daemon 변경0이다.
+다음 필수 **P1-O3/R2 현재 d51aa/source4의 원래 native/전향적 독립 물리 제어 인계·실제 실패/경쟁/재시작**→같은 개발 GPU의 적격 사용자 LWS/NRI/raw/archive/headACK·독립 allocation/반환 심사·기존 비영 정산/다중노드→동일P2 공식 API/CLI/worker→P3 배포/장애/복구/RC다. 완료 설치/FIRST/source CAS/중앙 정렬 반복·Unknown 강제 해제/별칭·quota 우회·추가 GPU 필수·반복 승인/선택 확대0·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 보정본 두 노드 실제 비활성 설치·독립 전체 대조 완료
 
 [실제 설치·남은 단계](operating-early-infrastructure-install.md) · [검증](../evidence/operating-early-infrastructure-install-2026-11-02.json).
 같은 개발 전용 W1/Spark의 새933/d51aa 경로에 기존 공식 V6를 각1회 설치했다. 각 CLI27·별도 RO helper의45artifact/933파일·이전 manifest37/52개·기존 source205/206파일을 확인했다. 임시4객체 원래 UID/RV 정리·system quota0·공식GET4/source3/옛401×4/92파일·Unknown6/보류180/청구0/GPU2 보존이다. 초기 private 대조의 최상위 source 디렉터리 가정 실패1은 원문 보존·검증된 원래 prefix/inode/전체 해시로 대조를 보정했으며 설치 재시도/제품 완화0이다.

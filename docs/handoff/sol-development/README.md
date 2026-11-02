@@ -1,6 +1,11 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 보정본 두 노드 실제 비활성 설치 완료
+## v0.829 후속 현재 — FIRST/source4·중앙933/d51aa 실제 일치 완료
+
+[실제 연결·다음](../../design/operating-early-infrastructure-alignment.md) · [검증](../../evidence/operating-early-infrastructure-alignment-2026-11-02.json).
+같은 두 노드 FIRST·원래 source4 ID CAS3→4/replay/FIRST16CLI/옛401×4·중앙 offline/TLS import/CPU smoke/5UID 정리·원래5대상 CAS·Ready3/user-worker0/replay replace0·독립 GET4/source4 수용이다. 관련811수집/실행/통과·신규0·audit415·source4789+중앙6 고정·현재 전수0·제품 변경0다. 초기 sandbox PG 준비오류94와 최종333통과는 별도 보존·과거577/84 미가산이다. 기존 source411/새82/원문92·DB/PVC/GET4/가드2·Unknown180/GPU2 유지·실제 native/GPU/물리 권위/정산0이다. 다음 P1-O3/R2 현재 d51aa/source4 원래 native/전향적 독립 물리 제어 인계·실제 실패/경쟁/재시작→실제P1·비영 정산/다중노드→동일P2/P3/RC·완료 준비/설치/CAS/중앙 정렬 반복0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 보정본 두 노드 실제 비활성 설치 완료
 
 [실제 설치·이어서 할 일](../../design/operating-early-infrastructure-install.md) · [검증](../../evidence/operating-early-infrastructure-install-2026-11-02.json).
 같은 W1/Spark 새933/d51aa의 공식 단회 설치·각 CLI27/별도45자료·933파일 대조·4UID/RV 정리 완료다. 이전 manifest37/52·source205/206파일·공식GET4/source3/옛401×4/92파일·Unknown180/GPU2 유지·관련84수집/실행/통과·새0·audit80·직전577/새23 미가산·현재 전수0다. private 읽기 대조 실패1/경로 가정 보정을 기록했다. 제품 변경/새 source CAS/중앙 전환/GPU/정산0·다음 같은 설치 FIRST/native 준비·원래 source build CAS·중앙 일치→P1-O3/R2 native/물리 인계→실제P1→동일P2/P3/RC·완료 설치 반복0·첫 배포판 미완료다.

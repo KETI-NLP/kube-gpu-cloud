@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 보정본 설치 완료·같은 설치 준비/실행 인계 잔여
+## v0.829 후속 현재 — 같은 설치 FIRST/source4/중앙 일치 완료·native 인계 잔여
+
+[실제 완료·남은 조건](../../design/operating-early-infrastructure-alignment.md) · [검증](../../evidence/operating-early-infrastructure-alignment-2026-11-02.json).
+현재933/d51aa 두 노드 FIRST/독립 대조·원래 source4 ID CAS3→4/정확 replay/FIRST16CLI·중앙 offline검사/import/CPU smoke·기존5대상 CAS·Ready3/user-worker0/재실행replace0을 수용했다. 관련811수집/실행/통과·새0·audit415·현재 전수0·제품 변경0다. 원래 FIRST/source8UID와 import/smoke5UID 정리·기존source411/새82/원문92/Unknown180/GPU2·제품/DB/PVC/권한/가드 유지·native/GPU/물리 권위/정산0이다.
+**다음 필수 P1-O3/R2:** 완료 설치/FIRST/source CAS/중앙 정렬을 반복하지 않는다. 현재 d51aa/source4 입력을 기존 author/native 경로에 연결해 원래 native/전향적 독립 물리 제어 인계와 실제 실패·경쟁·재시작을 수용한다. 이후 현재 적격 사용자 범위/권한/정상 quota·예산에서 같은 개발 GPU의 실제 LWS/NRI/raw/archive/headACK·독립 allocation/반환 심사·기존 중앙 usage/release·원장/Credit 비영 정산·다중노드→동일P2 공식 API/CLI/worker→P3 배포/장애/복구/고정RC다. 등록·빈 ACK·metadata 종료를 물리 권위로 삼거나 옛 Unknown 강제 해제/새 DB·quota·별칭 우회0·추가 GPU 필수/반복 승인/선택 확대0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 보정본 설치 완료·같은 설치 준비/실행 인계 잔여
 
 [실제 수용·다음](../../design/operating-early-infrastructure-install.md) · [검증](../../evidence/operating-early-infrastructure-install-2026-11-02.json).
 같은 두 개발 노드에933/d51aa 공식 단회 설치·별도 helper45자료/933파일 대조·4UID 정리·관련84수집/실행/통과·새0·audit80·현재 전수0다. 기존 source411/manifest89/원문92파일·source3/Unknown180/GPU2/제품 유지·새 source CAS/중앙 전환/실제 GPU/정산0이다. 초기 private 읽기 경로 가정 실패를 보존했고 제품 조건 완화나 설치 재시도는 없다.
