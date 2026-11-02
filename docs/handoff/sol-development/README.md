@@ -1,6 +1,11 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — lease 전 인프라 검사·보정 offline 공급 완료
+## v0.829 후속 현재 — 보정본 두 노드 실제 비활성 설치 완료
+
+[실제 설치·이어서 할 일](../../design/operating-early-infrastructure-install.md) · [검증](../../evidence/operating-early-infrastructure-install-2026-11-02.json).
+같은 W1/Spark 새933/d51aa의 공식 단회 설치·각 CLI27/별도45자료·933파일 대조·4UID/RV 정리 완료다. 이전 manifest37/52·source205/206파일·공식GET4/source3/옛401×4/92파일·Unknown180/GPU2 유지·관련84수집/실행/통과·새0·audit80·직전577/새23 미가산·현재 전수0다. private 읽기 대조 실패1/경로 가정 보정을 기록했다. 제품 변경/새 source CAS/중앙 전환/GPU/정산0·다음 같은 설치 FIRST/native 준비·원래 source build CAS·중앙 일치→P1-O3/R2 native/물리 인계→실제P1→동일P2/P3/RC·완료 설치 반복0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — lease 전 인프라 검사·보정 offline 공급 완료
 
 [구현·시험·배포 구분](../../design/operating-early-infrastructure.md) · [검증](../../evidence/operating-early-infrastructure-2026-11-02.json).
 같은 실제 owner의 인프라 검사를 lease/CNI/서비스 준비 앞으로 이동·후속 검사는 유지했다. close 오류 시 자기 핸들6개와 이미 drain한 source/driver metadata 정리를 이어간다. 제품2모듈/TEST3파일·관련577수집/실행/통과·새23·Ruff5/mypy2·audit156·현재 전수0다. 새933/d51aa wheel7+31/각 native3/V6 각45자료/공개9자료 backup 보존 완료·새 node/중앙 배포/GPU/정산0·현재933/5dc8/source3·Unknown180/GPU2/원문 유지다. 다음 보정본 실제 설치/source build CAS/중앙 일치→P1-O3/R2 native/전향적 물리 제어 인계→실제P1→동일P2/P3/RC·이전 수용의 소급 승격0·첫 배포판 미완료다.

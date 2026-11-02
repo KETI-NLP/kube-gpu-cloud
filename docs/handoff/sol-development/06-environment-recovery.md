@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 보정 d51aa 공급·실제5dc8/source3 유지
+## v0.829 후속 현재 — d51aa 두 노드 비활성 설치·원래5dc8 실행 설정 유지
+
+[설치 영향·오류·후속](../../design/operating-early-infrastructure-install.md) · [검증](../../evidence/operating-early-infrastructure-install-2026-11-02.json).
+기존 승인 CAP/host mount·격리 namespace에서 새 `/var/lib/gpu-platform/runtime-pilot-d51aa019bdbf60afd76896c66513c459`에 V6 각1회 설치했다. 원래 UID/RV의 Pod/NetworkPolicy4개 정리·system quota0·각45자료/933파일·기존 manifest89/source411파일 보존·공식GET4/source3/옛401×4/92파일/Unknown180/GPU2/API/DB/PVC/중지0/가드2 유지다. 초기 RO 대조 실패는 기존 source가 원래 prefix 아래 중첩된 구조를 누락한 private 검사 가정이며, 설치 변경/재실행 없이 원래 prefix/inode/전체 해시로 다시 대조했다.
+새 경로 파일 쓰기만 실제 수행·GPU/BPF/reset/driver/daemon/source CAS/중앙 image/업무DB 변경0·새 설치 FIRST/native 준비 미실행이다. 관련84통과/새0·audit80·직전 구현577통과 미가산·현재 전수0·SQL66/lock/원본11/동결45/보존35DB 유지다. 다음 같은 설치 FIRST/native 준비·원래 source build CAS·중앙 일치→native/물리 인계→실제P1→동일P2/P3/RC·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 보정 d51aa 공급·실제5dc8/source3 유지
 
 [환경·정리 경계·다음](../../design/operating-early-infrastructure.md) · [검증](../../evidence/operating-early-infrastructure-2026-11-02.json).
 로컬 보정본은933/d51aa019bdbf이며 기존 공개 V6 도구로 새7wheel+31의존·양 아키텍처 native3씩/각45자료를 검증·공개9자료를 backup에 보존했다. 아직 설치/중앙 image/source build 변경0이다. 실제 두 노드·중앙은933/5dc8/source4 revision3·옛401×4/원래92파일·API/DB/PVC/지정 GET4·중지0/가드2·Unknown6/보류180/청구0/GPU2 그대로다. SQL66/lock/원본11/동결45/보존35DB 유지·host/GPU/BPF/reset/driver/서비스/업무DB 변경0이다.

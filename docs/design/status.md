@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — 실행 인프라 검사 선행·정리 실패 보정·offline 공급 완료
+# v0.829 후속 현재 — 보정본 두 노드 실제 비활성 설치·독립 전체 대조 완료
+
+[실제 설치·남은 단계](operating-early-infrastructure-install.md) · [검증](../evidence/operating-early-infrastructure-install-2026-11-02.json).
+같은 개발 전용 W1/Spark의 새933/d51aa 경로에 기존 공식 V6를 각1회 설치했다. 각 CLI27·별도 RO helper의45artifact/933파일·이전 manifest37/52개·기존 source205/206파일을 확인했다. 임시4객체 원래 UID/RV 정리·system quota0·공식GET4/source3/옛401×4/92파일·Unknown6/보류180/청구0/GPU2 보존이다. 초기 private 대조의 최상위 source 디렉터리 가정 실패1은 원문 보존·검증된 원래 prefix/inode/전체 해시로 대조를 보정했으며 설치 재시도/제품 완화0이다.
+설치 관련3전체파일 **84수집/84실행/84통과·새0**·source4787 고정·실패/오류/skip/잔여PG0·audit80이다. 직전 구현577통과/새23과 합산하지 않는다. 이번 제품/script/TEST 변경0·Ruff/mypy 재실행0·현재 프로젝트 전수0·**비활성 설치이며 새 source CAS/중앙 전환/실제 GPU/물리 권위/정산0**이다. 실행 중인 중앙/원래 source는5dc8/revision3를 유지한다.
+다음 필수 **P1-O3/R2 같은 새 설치의 FIRST/native 준비·원래 source build CAS·중앙 동일 payload**→원래 native/전향적 물리 제어 인계·실제 실패/경쟁/재시작→같은 개발 GPU의 실제 LWS/관측·기존 비영 정산·다중노드→동일P2/P3/RC다. 끝난 설치를 반복하지 않으며 Unknown 임의 해제·새 DB/quota/별칭 우회·추가 GPU 필수·반복 승인/선택 확대0·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 실행 인프라 검사 선행·정리 실패 보정·offline 공급 완료
 
 [구현·시험·실제 구분](operating-early-infrastructure.md) · [검증](../evidence/operating-early-infrastructure-2026-11-02.json).
 기존 실제 owner의 인프라 검사를 sandbox/GPU lease·CNI/서비스 준비보다 앞으로 옮겼다. 같은 객체의 policy/native/current 검사는 유지한다. 읽기 전용 핸들 close 하나가 실패해도 자기6개 핸들을 모두1회 정리하고, 실행 worker drain 뒤 source/driver metadata 정리도 이어간 후 오류를 전달한다. owner slot/원래 이력·claim은 지우지 않는다. 기존 TEST 이미지의 umask 의존0755 모드를 명시·022/077 회귀를 추가했다.

@@ -1,6 +1,11 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 늦은 인프라 실패 선행·자기 정리 오류 분리
+## v0.829 후속 현재 — 같은 두 노드 보정본 실제 설치 완료
+
+[실제·오류·다음](operating-early-infrastructure-install.md) · [검증](../evidence/operating-early-infrastructure-install-2026-11-02.json).
+보정933/d51aa를 같은 두 개발 노드 새 경로에 공식 단회 설치·각45자료/933파일 독립 대조·4UID 정리했다. 이전 manifest89개/source411파일·공식GET4/source3/92파일/Unknown180/GPU2 유지다. 관련84수집/실행/통과·새0·audit80·직전577/새23 미가산·현재 전수0다. private 대조의 오래된 source 경로 가정 실패는 보존·원래 prefix/inode/해시 기준으로 검사만 보정했다. 제품/새 source CAS/중앙 전환/GPU/회계 변경0이며 다음은 같은 설치 FIRST·source build CAS·중앙 일치→native/물리 인계·실제P1→동일P2/P3/RC다. 완료 설치 반복·추가 GPU 요구·Unknown 임의 해제·반복 승인/선택 확대0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 늦은 인프라 실패 선행·자기 정리 오류 분리
 
 [구현·수준·다음](operating-early-infrastructure.md) · [검증](../evidence/operating-early-infrastructure-2026-11-02.json).
 같은 기존 owner의 전체 인프라 검사를 lease/CNI/서비스 준비 전에 수행하고 후속 current/native 검사는 유지했다. 읽기 전용 close 실패가 다른 자기 핸들·이미 drain한 source/driver 정리를 막지 않게 했다. 새 권위/회계·Unknown 해제0다. 관련577수집/실행/통과·새23·audit156·현재 전수0·새933/d51aa 양 아키텍처 offline 공급 완료·실제 배포/GPU/정산0·현재5dc8/source3/Unknown180/GPU2/원문 보존이다. 다음은 이 보정본 실제 설치/source build CAS/중앙 일치→native/전향적 물리 인계→실제P1→동일P2/P3/RC다. 이전 버전 수용 반복·반복 승인/별칭 우회·선택 확대0·첫 배포판 미완료다.

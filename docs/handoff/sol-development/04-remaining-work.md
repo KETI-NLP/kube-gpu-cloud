@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 인프라 검사 선행·보정본 실제 수용 잔여
+## v0.829 후속 현재 — 보정본 설치 완료·같은 설치 준비/실행 인계 잔여
+
+[실제 수용·다음](../../design/operating-early-infrastructure-install.md) · [검증](../../evidence/operating-early-infrastructure-install-2026-11-02.json).
+같은 두 개발 노드에933/d51aa 공식 단회 설치·별도 helper45자료/933파일 대조·4UID 정리·관련84수집/실행/통과·새0·audit80·현재 전수0다. 기존 source411/manifest89/원문92파일·source3/Unknown180/GPU2/제품 유지·새 source CAS/중앙 전환/실제 GPU/정산0이다. 초기 private 읽기 경로 가정 실패를 보존했고 제품 조건 완화나 설치 재시도는 없다.
+**다음 필수 P1-O3/R2:** 완료 설치를 반복하지 않고 같은 새 prefix의 FIRST/native root·키/CNI/도구 준비와 원래 source ID build CAS·중앙 동일 payload를 연결한다. 이어 원래 native/전향적 물리 제어 인계·실제 실패/경쟁/재시작→현재 적격 사용자 범위/정상 quota·예산의 같은 개발 GPU 실제 LWS/NRI/raw/archive/headACK·독립 allocation/반환 심사·기존 비영 정산/다중노드→동일P2 공식 API/CLI/worker→P3 배포/복구/RC다. Unknown 강제 해제/새 DB·quota·별칭 우회·추가 GPU 필수/반복 승인/선택 확대0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 인프라 검사 선행·보정본 실제 수용 잔여
 
 [구현·공급·실제 잔여](../../design/operating-early-infrastructure.md) · [검증](../../evidence/operating-early-infrastructure-2026-11-02.json).
 기존 실제 owner의 인프라 검사를 lease/CNI/서비스 전에 옮기고, 자기 close 실패 뒤 다른 핸들·source/driver metadata가 남는 경로를 보정했다. 원래 policy/native/current·멱등/단일 시도·owner slot/이력 유지다. 관련577수집/실행/통과·새23·audit156·현재 전수0·새933/d51aa 양 아키텍처 V6/각45자료/공개9자료 backup 보존 완료·실제 배포/GPU/정산0·현재5dc8/source3/Unknown180/GPU2 유지다.

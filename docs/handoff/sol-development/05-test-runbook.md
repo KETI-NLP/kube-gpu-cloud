@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-02 현재 — 인프라 검사 선행/close 실패·관련11파일577
+## 2026-11-02 현재 — 두 노드 실제 비활성 설치·관련3파일84
+
+[실제·오류·시험 구분](../../design/operating-early-infrastructure-install.md) · [검증](../../evidence/operating-early-infrastructure-install-2026-11-02.json).
+installer 관련3전체파일84수집/84실행/84통과·신규0·실패/오류/skip/잔여PG0·source4787 전후 고정·audit80·이번 Ruff/mypy 재실행0·현재 전수0다. 직전 구현577통과/새23은 source14 SHA를 유지하며 이번84에 합산하지 않는다. 현재 프로젝트 전체 수집 수로 표시하지 않는다.
+실제는 W1/Spark 공식 V6 단회 설치2/각 CLI27·독립 helper45자료/933파일·기존 manifest89/source411파일 보존·4UID/RV 정리/system quota0다. 초기 private RO 대조1건은 최상위 source parent 가정에서 실패·원문 보존 후 원래 검증 prefix/inode/전체 SHA 기준으로 대조만 보정했다. 설치 재시도/제품 완화0·공식GET4/source3/옛401×4/92파일·Unknown180/GPU2 유지·새 source CAS/중앙 전환/GPU/물리 권위/정산0다. 다음 같은 설치 FIRST/native 준비·원래 source build CAS·중앙 일치→실제P1→동일P2/P3/RC다.
+
+## 2026-11-02 이력 — 인프라 검사 선행/close 실패·관련11파일577
 
 [실패·경쟁·재시작·수준 구분](../../design/operating-early-infrastructure.md) · [검증](../../evidence/operating-early-infrastructure-2026-11-02.json).
 최종11전체파일577수집/577실행/577통과·신규23·별도 collect-only577/실행0·실패/오류/skip/중복/잔여PG0·경고2·source14 SHA·Ruff5/mypy2·audit156·현재 전수0다. 검사 실패 시 lease/CNI/서비스/RPC0·32 prepare 경쟁 단일 객체·동일 worker 재시작/호출 재전송0·준비 후 손실 거절·close6위치×OSError/중단·source/driver 정리·022/077 OCI 모드 회귀를 포함한다. PID1/BPF/GPU 양성은 TEST이며 실제 권위가 아니다.
