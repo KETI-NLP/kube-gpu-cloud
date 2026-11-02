@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-02 현재 — gateway 유지보수 관련11파일440·실제 CPU/DB 종료
+## 2026-11-02 현재 — catalog 철회 관련5파일114·실제 자기 계정 거절
+
+[시험·실제 영향·다음](../../design/operating-maintenance-revocation.md) · [검증](../../evidence/operating-maintenance-revocation-2026-11-02.json).
+고정4753SHA·관련5전체파일114수집/실행/통과·신규12·실패/오류/skip/중복/임시PG0·경고2·Ruff2/mypy1다. 별도 collect-only114/실행0·audit76/직전116참조·현재 전체 수집/전수0다. 응답 유실 전/후·수락 후 잔존·503·확정409·UID 교체·이력 변조·legacy 부재·동시 writer·중간 인증 상실/재시작을 검증했다. 최초112통과는 소스 변경 중 실행이라 최종 미가산이며 초기 mypy2진단/감사 wrapper import 오류도 보정 전 실패다. 새/tmp PG만 사용·보존35DB 접촉0다.
+실제 원래 UID10 철회/POST0·새 CLI replay DELETE0·같은 SA SSR2/SSAR12·허용3→거절6·실제 Pod list200→403·공식GET4/4·원래23/92파일/Unknown180/GPU2 유지다. 장치 FD census2/권한 거절0/보유3·6은 물리 권위 false이며 GPU/host/업무DB 변경0이다. 다음은 동일 노드 native/물리 인계의 실패·경쟁·재시작→실제P1→동일P2/P3/RC다.
+
+## 2026-11-02 이력 — gateway 유지보수 관련11파일440·실제 CPU/DB 종료
 
 [시험·실제 실패/결과·다음](../../design/operating-gateway-maintenance.md) · [검증](../../evidence/operating-gateway-maintenance-2026-11-02.json).
 고정4751SHA에서 겹치지 않는5파일185/6파일255의 합집합 **440수집/실행/통과·신규27**·실패/오류/skip/중복/임시PG0·Ruff check/format6/mypy3다. 별도 collect-only440/실행0·audit116/직전66참조 유지·현재 전체 수집/전수0다. 생성/CPU 중지 조건 분리·post-launch 정책 비권위성·현재 권한/UID/설정/가드·완료 원복·경쟁·유실/재시작/no resend·CPU/자기 역할 TLS/READ ONLY DB 잔존을 검증했다. 기본 venv 수집 오류·소켓 제한 중단·TEST namespace/CN/예외 모형 실패와 중간22통과/1실패·선택2통과는 최종 미가산이다.

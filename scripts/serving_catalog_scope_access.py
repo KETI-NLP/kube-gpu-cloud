@@ -450,6 +450,61 @@ def revoke_pin(directory, index, desired, value, row):
     return identity.pin(directory, index, route._path(desired), owned(row, desired), value)
 
 
+def delete_history(directory, value):
+    """Validate durable requests/results; a missing result is not a retry grant."""
+    histories: dict[int, list[int | None]] = {}
+    expected_results = set()
+    for path in directory.glob("delete-*.json"):
+        if path.name.startswith("delete-result-"):
+            continue
+        match = re.fullmatch(r"delete-(0|[1-9][0-9]*)-([a-f0-9-]{36})\.json", path.name)
+        if match is None:
+            raise ValueError("CatalogDeleteHistoryInvalid")
+        index, token = int(match[1]), match[2]
+        owner._check(
+            index < len(value["objects"]) and str(UUID(token)) == token,
+            "CatalogDeleteHistoryInvalid",
+        )
+        desired = value["objects"][index]
+        pin = pinned(directory, index, desired, value)
+        request = route._read(path)
+        owner._check(
+            set(request) == {"path", "uid", "resource_version", "plan_sha256"}
+            and request["path"] == route._path(desired)
+            and request["uid"] == pin["uid"]
+            and request["plan_sha256"] == value["sha256"]
+            and isinstance(request["resource_version"], str)
+            and bool(request["resource_version"]),
+            "CatalogDeleteHistoryInvalid",
+        )
+        result_name = f"delete-result-{index}-{token}.json"
+        expected_results.add(result_name)
+        status = None
+        if os.path.lexists(directory / result_name):
+            result = route._read(directory / result_name)
+            owner._check(
+                set(result) == {"request_sha256", "status"}
+                and result["request_sha256"] == digest(request)
+                and type(result["status"]) is int
+                and 100 <= result["status"] <= 599,
+                "CatalogDeleteHistoryInvalid",
+            )
+            status = result["status"]
+        histories.setdefault(index, []).append(status)
+    owner._check(
+        all(path.name in expected_results for path in directory.glob("delete-result-*.json")),
+        "CatalogDeleteHistoryInvalid",
+    )
+    return histories
+
+
+def delete_may_send(statuses):
+    # Only a definitive CAS conflict permits a fresh request after current checks.
+    # Absent original UIDs are reconciled by GET, including legacy lost responses.
+    for status in statuses:
+        owner._check(status == 409, "CatalogDeleteOutcomeUnknownNoResend")
+
+
 def revoke(args):
     directory = owner._existing_directory(args.directory)
     value = read_plan(directory)
@@ -463,6 +518,7 @@ def revoke(args):
         ordered = sorted(
             enumerate(value["objects"]), key=lambda pair: not pair[1]["kind"].endswith("Binding")
         )
+        histories = delete_history(directory, value)
         # Reject any foreign/replaced target before removing even the first binding.
         for index, desired in ordered:
             status, row = api.request("GET", route._path(desired))
@@ -470,6 +526,8 @@ def revoke(args):
             if status == 200:
                 owner._check(not saved, "CatalogRevokedGrantReappeared")
                 revoke_pin(directory, index, desired, value, row)
+                if not row["metadata"].get("deletionTimestamp"):
+                    delete_may_send(histories.get(index, []))
         for index, desired in ordered:
             revoke_current(api, value)
             path = route._path(desired)
@@ -479,15 +537,18 @@ def revoke(args):
             owner._check(status == 200 and not saved, "CatalogRevokedGrantReappeared")
             pin = revoke_pin(directory, index, desired, value, row)
             if not row["metadata"].get("deletionTimestamp"):
+                delete_may_send(histories.get(index, []))
+                token = str(uuid4())
+                request = dict(
+                    path=path,
+                    uid=pin["uid"],
+                    resource_version=row["metadata"]["resourceVersion"],
+                    plan_sha256=value["sha256"],
+                )
                 identity.save(
                     directory,
-                    f"delete-{index}-{uuid4()}.json",
-                    dict(
-                        path=path,
-                        uid=pin["uid"],
-                        resource_version=row["metadata"]["resourceVersion"],
-                        plan_sha256=value["sha256"],
-                    ),
+                    f"delete-{index}-{token}.json",
+                    request,
                 )
                 revoke_current(api, value)
                 status, _ = api.request(
@@ -501,6 +562,11 @@ def revoke(args):
                             "resourceVersion": row["metadata"]["resourceVersion"],
                         },
                     },
+                )
+                identity.save(
+                    directory,
+                    f"delete-result-{index}-{token}.json",
+                    dict(request_sha256=digest(request), status=status),
                 )
                 owner._check(status in {200, 202, 404}, "CatalogGrantDeleteRejected")
         for desired in value["objects"]:

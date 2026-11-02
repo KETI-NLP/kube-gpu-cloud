@@ -386,3 +386,116 @@ def test_delete_resource_version_race_rejects_then_rechecks_original_uid(env, mo
         access.revoke(env.args)
     assert len(captured) == 1
     assert access.revoke(env.args)["DELETE"] == 10
+
+
+@pytest.mark.parametrize("outcome", ["lost-before", "accepted-live", "server-error"])
+def test_uncertain_delete_is_not_resent_even_if_original_survives(env, monkeypatch, outcome):
+    prepared(env)
+    access.execute(env.args)
+    factory = owner.KubectlProxyAPI
+    attempts = []
+
+    def proxy(*args):
+        api = factory(*args)
+        request = api.request
+
+        def uncertain(method, path, body=None):
+            if method == "DELETE":
+                attempts.append(path)
+                if outcome == "lost-before":
+                    raise TimeoutError("response unavailable")
+                return (202 if outcome == "accepted-live" else 503), {}
+            return request(method, path, body)
+
+        api.request = uncertain
+        return api
+
+    monkeypatch.setattr(owner, "KubectlProxyAPI", proxy)
+    with pytest.raises((TimeoutError, ValueError)):
+        access.revoke(env.args)
+    assert len(attempts) == (10 if outcome == "accepted-live" else 1)
+    before = list(attempts)
+    with pytest.raises(ValueError, match="OutcomeUnknownNoResend"):
+        access.revoke(env.args)
+    assert attempts == before
+    assert not (env.args.directory / access.REVOKED).exists()
+
+
+@pytest.mark.parametrize("damage", ["digest", "status", "orphan", "uid", "path", "plan"])
+def test_delete_history_damage_rejected_even_when_original_absent(env, damage):
+    prepared(env)
+    access.execute(env.args)
+    access.revoke(env.args)
+    directory = env.args.directory
+    result_path = next(directory.glob("delete-result-*.json"))
+    if damage in {"digest", "status", "orphan"}:
+        result = json.loads(result_path.read_text())
+        if damage == "digest":
+            result["request_sha256"] = "0" * 64
+        elif damage == "status":
+            result["status"] = True
+        else:
+            result_path = directory / f"delete-result-0-{uuid4()}.json"
+        result_path.write_text(json.dumps(result))
+    else:
+        request_path = directory / result_path.name.replace("delete-result-", "delete-", 1)
+        request = json.loads(request_path.read_text())
+        field = {"uid": "uid", "path": "path", "plan": "plan_sha256"}[damage]
+        request[field] = "changed"
+        request_path.write_text(json.dumps(request))
+    before = len(env.runtime.calls)
+    with pytest.raises(ValueError, match="DeleteHistoryInvalid"):
+        access.revoke(env.args)
+    assert all(call[0] == "GET" for call in env.runtime.calls[before:])
+
+
+def test_legacy_uncertain_delete_absence_reconciles_without_resend(env):
+    prepared(env)
+    access.execute(env.args)
+    access.revoke(env.args)
+    for path in env.args.directory.glob("delete-result-*.json"):
+        path.unlink()
+    assert access.revoke(env.args)["DELETE"] == 0
+
+
+def test_revoke_lock_and_competing_writers_delete_each_original_once(env):
+    prepared(env)
+    access.execute(env.args)
+    with (env.args.directory / "lock").open("a+") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        before = len(env.runtime.calls)
+        with pytest.raises(BlockingIOError):
+            access.revoke(env.args)
+        assert len(env.runtime.calls) == before
+
+    def revoke(_):
+        try:
+            return access.revoke(env.args)
+        except BlockingIOError:
+            return None
+
+    before = len(env.runtime.calls)
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        results = list(pool.map(revoke, range(2)))
+    assert sum(r["DELETE"] for r in results if r) == 10
+    paths = [c[1] for c in env.runtime.calls[before:] if c[0] == "DELETE"]
+    assert len(paths) == len(set(paths)) == 10
+
+
+def test_late_identity_loss_stops_revoke_then_reopen_reconciles(env, monkeypatch):
+    prepared(env)
+    access.execute(env.args)
+    whoami = owner._whoami
+    before = len(env.runtime.calls)
+
+    def current(*args, **kwargs):
+        if any(c[0] == "DELETE" for c in env.runtime.calls[before:]):
+            raise ValueError("IdentityChanged")
+        return whoami(*args, **kwargs)
+
+    monkeypatch.setattr(owner, "_whoami", current)
+    with pytest.raises(ValueError, match="IdentityChanged"):
+        access.revoke(env.args)
+    assert sum(c[0] == "DELETE" for c in env.runtime.calls[before:]) == 1
+    monkeypatch.setattr(owner, "_whoami", whoami)
+    assert access.revoke(env.args)["DELETE"] == 9

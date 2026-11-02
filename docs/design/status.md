@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — 실제 중지를 막던 생성 조건 분리·gateway CPU 유지보수 수용
+# v0.829 후속 현재 — 기존 gateway 실행 권한10 실제 철회·자기 계정 거절 수용
+
+[구현·실제 영향·복구·다음](operating-maintenance-revocation.md) · [검증](../evidence/operating-maintenance-revocation-2026-11-02.json).
+개발 전용 동일 노드 승인으로 기존 catalog 철회 도구를 재사용했다. DELETE 요청/응답 digest의 불변 연결·유실 no resend·확정409 재검사·legacy 부재 대조를 보정했다. 실제 원래 UID10을 binding 우선 DELETE10/POST0·새 CLI 재실행 DELETE0으로 철회했다. 같은 SA의 검사 전용 단기 메모리 자격으로 SSR2/SSAR12·전 허용3→후 거절6·실제 Pod list200→403을 확인했다. 새 grant/Pod/GPU/host/업무DB 변경0이며 옛 gateway는 계속 replica0/Pod0·가드2 유지다. 제품 원래 API/DB/PVC·정책·원래 catalog23파일과92파일·Unknown6/보류180/청구0/GPU예약2를 보존했다.
+고정4753SHA·관련5전체파일 **114수집/실행/통과·신규12**·별도 수집114/실행0·실패/오류/skip/중복/임시PG0·Ruff2/mypy1·audit76/직전116참조다. 두 노드 완전 장치 FD census/권한 거절0·보유3/6·parent inactive는 현재 조회이며 물리 fence/반환/정산 권위 false다. 933/SQL66/lock/원본11/동결45/보존35DB 유지·현재 전체 수집/전수0다.
+다음 **P1-O3/R2**는 같은 두 노드의 원래 native/인프라 소유권·전향적 물리 제어 인계/실패·경쟁·재시작→정상 분리 수용 세대 실제 GPU/LWS/NRI/raw/headACK/기존 비영 정산·다중노드→동일P2/P3/RC다. 추가 GPU/H200·더 높은 kubeconfig 필수 아님·Unknown 임의 해제/별칭 우회/선택 기능 추가0·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 실제 중지를 막던 생성 조건 분리·gateway CPU 유지보수 수용
 
 [원인·구현·현재 영향·다음](operating-gateway-maintenance.md) · [검증](../evidence/operating-gateway-maintenance-2026-11-02.json).
 실제 읽기 전용 준비에서 Unknown 그룹에 대한 생성 전용 no-groups 조건과 정상 사용자 route 이후의 초기 NetworkPolicy spec 비교가 CPU 중지까지 막고 있음을 확인했다. 실제 정책은 같은 group의 기존 renderer 결과와 SHA 일치다. 기존 생성·재개 조건은 유지하고 중지 전용 owner 조회/읽기 전용 준비·기존 activation/CREATE·현재 가드/UID·내구 CAS·CPU/자기 역할 DB 검증을 연결한 공개 CLI를 구현했다. 정책·새 설정/권한·회계 변경0이다.

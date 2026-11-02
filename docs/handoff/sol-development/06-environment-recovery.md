@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 활성 gateway CPU 두 개 유지보수 중지·원래 제품 유지
+## v0.829 후속 현재 — gateway replica0·catalog 실행 권한10 부재·가드2 유지
+
+[현재 영향·원장·복구·다음](../../design/operating-maintenance-revocation.md) · [검증](../../evidence/operating-maintenance-revocation-2026-11-02.json).
+동일 개발 클러스터의 gateway API/worker는 replica0/Pod0이며 기존 scoped catalog RBAC10도 원래 UID/RV로 철회했다. 원래 catalog23파일은 보존하고 delete intent10/result10/철회 영수증1만 추가했다. 같은 공개 CLI replay DELETE0·원래 SA 정상 인증/거절6·Pod list403이다. 옛 UID로 원복하거나 과거 영수증으로 자동 생성하지 않는다. 재설치가 필요하면 기존 renderer/현재 권한/새 명시 catalog 세대·새 UID가 필요하며 지금 재개하지 않는다. 검사 전용600초 token1은 메모리에서만 사용했다.
+제품 원래 API·scope-worker·DB/PVC·central replica0·원래 정책·member GET4/engine TLS GET3·admission 가드2 유지다. 공식GET4/4·Unknown6/보류180/청구0/GPU2·원래92파일 보존·완전 장치 FD census2/보유3·6·parent inactive는 물리 반환/차단 권위 false다. GPU/reset/driver/host/서비스/업무DB 변경0·관련5파일114통과/새12·audit76/직전116참조·933/SQL66/lock/원본11/동결45/보존35DB 유지·현재 전수0다. 다음은 같은 두 노드 native/물리 제어 인계/실패·경쟁·재시작→실제P1→동일P2/P3/RC·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 활성 gateway CPU 두 개 유지보수 중지·원래 제품 유지
 
 [현재 영향·원인·이력·다음](../../design/operating-gateway-maintenance.md) · [검증](../../evidence/operating-gateway-maintenance-2026-11-02.json).
 같은 개발 전용 두 노드/UID/boot에서 현재 gateway API/worker만 원래 UID/RV CAS2로 replica0·Pod0다. 해당 gateway 접속은 유지보수 중 사용할 수 없다. 제품 원래 API·scope-worker·DB/PVC·central user-worker replica0·admission 가드2·원래 정책/키/source는 유지한다. CPU census2×587/대상0·원래 gp_api/gp_user_serving_worker의 퇴역 Pod 주소 TLS READ ONLY 연결0·새 CLI replay추가0을 확인했다. 다른 역할/주소의 정상 연결을 종료하지 않았다.

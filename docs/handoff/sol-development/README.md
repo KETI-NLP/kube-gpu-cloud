@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 생성 조건 분리·활성 gateway CPU 유지보수 실제 수용
+## v0.829 후속 현재 — 기존 catalog 권한10 철회·자기 계정 실제 거절 수용
+
+[구현·현재 영향·복구·다음](../../design/operating-maintenance-revocation.md) · [검증](../../evidence/operating-maintenance-revocation-2026-11-02.json).
+기존 개발 전용 승인으로 같은 원장/원래 UID의 실행 RBAC10을 공개 CLI DELETE10/POST0·새 CLI replay0으로 철회했다. 같은 SA의 메모리 단기 검사 자격 SSR2/SSAR12·전 허용3→후 거절6·Pod list200→403이다. 기존 철회에 request/result digest·유실 no resend·확정409 재검사/legacy 대조를 보정했다. gateway replica0/Pod0·가드2·제품 API/DB/PVC/정책·catalog23/원래92파일·Unknown6/보류180/청구0/GPU2 유지·GPU/host/업무DB 변경0다.
+관련5전체파일114수집/실행/통과·새12·별도 수집114/실행0·audit76/직전116참조·933/SQL66/lock/원본11/동결45/보존35DB 유지·현재 전수0다. 완전 장치 FD census2/보유3·6은 물리 권위가 아니다. 다음 P1-O3/R2는 같은 노드 native/물리 제어 인계/실패·경쟁·재시작→실제P1→동일P2/P3/RC다. 추가 GPU/H200/더 높은 kubeconfig 필수 아님·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 생성 조건 분리·활성 gateway CPU 유지보수 실제 수용
 
 [계약·실제 원인·영향·다음](../../design/operating-gateway-maintenance.md) · [검증](../../evidence/operating-gateway-maintenance-2026-11-02.json).
 실제 no-groups/초기 정책 spec 조건이 CPU 중지까지 막는 것을 확인해 중지 전용 경로만 분리했다. 기존 생성/재개 gate·현재 권한/owner/UID·원래 CREATE/activation·내구 CAS/유실/no resend·CPU/자기 역할 DB 검증은 유지한다. 공개 CLI 실제 CAS2·gateway replica0/Pod0·완전 CPU census2/대상0·두 역할 DB 연결0·새 CLI replay추가0이다. 현재 gateway는 유지보수 중지이며 제품 원래 API·scope-worker·DB/PVC·central replica0·가드2를 유지한다.

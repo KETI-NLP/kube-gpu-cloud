@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 실제 CPU 소비자 종료 수용·실행 권한/native 인계 잔여
+## v0.829 후속 현재 — 실행 권한10 철회 완료·실제 native/물리 인계 잔여
+
+[구현·실제 수용·다음](../../design/operating-maintenance-revocation.md) · [검증](../../evidence/operating-maintenance-revocation-2026-11-02.json).
+기존 공개 catalog revoke의 유실 재삭제 결함을 보정하고 원래 UID10을 DELETE10·새 CLI replay0으로 철회했다. 자기 SA 정상 인증 SSR2/SSAR12·후 거절6·실제 Pod list403·완전 장치 FD census2/보유3·6을 확인했다. gateway replica0/Pod0·가드2·제품 API/DB/PVC/정책·원래 catalog23/92파일·Unknown6/보류180/청구0/GPU2 보존·GPU/host/업무DB 변경0·관련5파일114통과/새12·audit76/직전116참조다.
+**다음 필수 P1-O3/R2:** 완료 catalog10/CPU 중지를 다시 설치·반복하지 않는다. 동일 두 노드의 기존 native 제어와 GPU FD 인프라의 원래 소유권·현재성 및 전향적 물리 gate 인계/실패·경쟁·재시작을 실제 검증한다. 적격 인계 뒤 정상 분리 수용 세대의 GPU/LWS/NRI/raw/archive/headACK/current·유실/재전송·재시작·독립 allocation/반환 심사·기존 비영 원자 정산/claim·다중노드→동일P2 공식 여정→P3 장애/복구/RPO·RTO/runbook/고정RC전수다. 권한 철회/Pod404를 물리 권위로 쓰지 않고 옛 Unknown 강제 해제/DB·physical 별칭 우회0·추가 GPU 필수 아님·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 CPU 소비자 종료 수용·실행 권한/native 인계 잔여
 
 [원인·구현·실제 결과·다음](../../design/operating-gateway-maintenance.md) · [검증](../../evidence/operating-gateway-maintenance-2026-11-02.json).
 Unknown/no-groups·정상 post-launch 정책을 초기 설치 spec과 비교하는 조건이 CPU 중지까지 막던 결함을 보정했다. 생성/재개 조건은 유지하고 같은 원래 CREATE/activation·현재 권한/가드·CAS/불변 이력으로 gateway 두 소비자만 실제 CAS2/replica0·CPU census2/대상0·각 역할 DB 연결0·replay추가0을 수용했다. 현재 gateway 유지보수 중지·제품 원래 API/DB/PVC/가드/Unknown6/보류180/GPU2는 유지한다. 관련11전체파일440통과/새27·audit116·현재 전수0다.

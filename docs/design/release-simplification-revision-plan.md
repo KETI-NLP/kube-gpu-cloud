@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 생성과 CPU 중지 조건을 실제 결함에 한해 분리
+## v0.829 후속 현재 — 같은 개발 승인으로 기존 실행 권한 철회·중복 삭제 보정
+
+[계약·실제 수용·다음](operating-maintenance-revocation.md) · [검증](../evidence/operating-maintenance-revocation-2026-11-02.json).
+추가 승인/다른 GPU를 개발 재개 조건으로 두지 않았다. 기존 catalog의 같은 원장/원래 UID로 실제 DELETE10·재실행0·자기 계정 정상 인증/거절6·Pod list403을 수용했다. 유실 DELETE의 재전송 결함만 보정하고 기존 현재 권한·UID/RV·binding 우선·불변 이력·중앙 회계를 유지한다. 원래 설치23파일·92파일·Unknown180/GPU2·제품 API/DB/PVC·가드2 보존·GPU/host/업무DB 변경0·관련5파일114통과/새12·audit76/직전116참조다.
+다음은 같은 노드 native/인프라 원래 소유권과 prospective physical gate 인계/실패·경쟁·재시작→실제P1→동일P2/P3/RC다. 권한 철회를 GPU 물리 반환/차단으로 승격하거나 별도 회계·강제 환불·선택 기능을 추가하지 않는다. 전체 종료 조건과 첫 배포판 미완료는 유지한다.
+
+## v0.829 후속 이력 — 생성과 CPU 중지 조건을 실제 결함에 한해 분리
 
 [실제 원인·수정·다음](operating-gateway-maintenance.md) · [검증](../evidence/operating-gateway-maintenance-2026-11-02.json).
 실제 CPU 유지보수 준비가 활성/Unknown 그룹의 생성 전용 조건과 정상 post-launch 정책의 초기 spec 비교에서 거절됐다. 이 중지 전용 경로만 분리했다. 현재 owner/승인/UID·기존 CREATE/activation·가드·CAS/불변 이력·TLS/자기 역할 DB 검증은 유지하고 정책 변경·생성/재개·회계 권한은 추가하지 않는다. 원래 생성/재개 경로는 그대로 거절한다.
