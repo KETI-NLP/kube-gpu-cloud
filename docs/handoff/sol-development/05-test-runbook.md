@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-02 현재 — 다음 실행 로그 관련11파일669·신규16·오프라인 공급
+## 2026-11-02 현재 — 실제 설치/source3/다음 daemon·관련20파일1,055
+
+[시험·실제 증거·다음](../../design/operating-native-diagnostics-acceptance.md) · [검증](../../evidence/operating-native-diagnostics-acceptance-2026-11-02.json).
+고정4768SHA·서로 겹치지 않는20전체파일 **1,055수집/1,055실행/1,055통과·신규0**다. 설치84/FIRST122/material333/daemon516을 같은 snapshot에서 실행·실패/오류/skip/중복/임시PG0·경고8회(2종)·별도 collect-only1,055/실행0·audit351/직전77·제품/script/TEST 변경0·이번 Ruff/mypy 미실행·현재 전체 수집/전수0다. 이전669/500을 합산하지 않는다.
+별도 실제는 같은 노드 정식5dc8 설치/각45·933bytes·원래4ID CAS2→3/16CLI/옛401×4·같은 설치의 두 번씩 총4수명 Ready/exit0/parent done/로그 보존과20UID 정리다. user GPU/BPF/NRI/회계·실제 응답 유실/worker crash 주입0이다. metadata 선행 결과/공유 pin 조합/선행 정리 미완료의 private 거절3건은 효과 전 실패로 보존·소급 성공/재전송0이다. 다음 시험은 원래 native prospective 인계·실패/경쟁/재시작/중앙 image 일치→실제P1→동일P2/P3/RC다.
+
+## 2026-11-02 이력 — 다음 실행 로그 관련11파일669·신규16·오프라인 공급
 
 [시험·증거 구분·다음](../../design/operating-native-daemon-diagnostics.md) · [검증](../../evidence/operating-native-daemon-diagnostics-2026-11-02.json).
 고정4766SHA·관련11전체파일 **669수집/669실행/669통과·신규16**·실패/오류/skip/중복/잔여 임시PG0·경고2·Ruff check/format6·mypy1다. 별도 collect-only669/실행0·audit77/직전108·현재 전체 수집/전수0이다. 전체 creator 결속/미타입5·기존 로그 보존·충돌3·정책 변경/자기 종료·서로 다른32객체·실제 로컬 새 caller 순차/활성 저장소 거절·동일 creator wrapper 거절·기존 S1 연결을 검증했다. 로컬 실제 ELF/pidfd·격리 user/net namespace·TEST systemd/cgroup이며 새 실제 GPU/재기동 수용은 아니다.

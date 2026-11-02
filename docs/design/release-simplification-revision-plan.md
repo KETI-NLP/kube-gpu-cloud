@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 진단 보존과 다음 실행 분리·공용 로그 결함 보정
+## v0.829 후속 현재 — 보정본 실제 다음 실행 수용·완료 gate 반복 금지
+
+[실제 수용·남은 조건](operating-native-diagnostics-acceptance.md) · [검증](../evidence/operating-native-diagnostics-acceptance-2026-11-02.json).
+같은 두 노드에 보정933/5dc8를 설치하고 원래 source4의 CAS2→3·같은 설치의 새 creator 수명 두 번씩을 실제 수용했다. 첫 로그를 지우거나 과거 Ready/owner를 채택하지 않았다. 각 daemon/CLI exit0·원래 parent done·로그/자격 제거 독립 확인과20UID 정리·1,055수집/실행/통과·새0·audit351이다. 제품/script/TEST 변경0·현재 전수0·GPU/물리 권위/회계0·Unknown180/GPU2/원문 유지다.
+완료 설치/FIRST/source CAS/metadata 단회 시험을 다시 개발 gate로 삼지 않는다. 다음은 실제 원래 native/인프라 prospective 인계·실패/경쟁/재시작·중앙 payload 일치→실제P1→동일P2/P3/RC다. 이미 종료한 owner를 재구성하거나 source 등록/정상 CPU 종료로 GPU 반환을 대체하지 않는다. 추가 GPU·반복 승인·새 회계/선택 기능 확대0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 진단 보존과 다음 실행 분리·공용 로그 결함 보정
 
 [구현·시험·공급·다음](operating-native-daemon-diagnostics.md) · [검증](../evidence/operating-native-daemon-diagnostics-2026-11-02.json).
 진단 로그를 삭제하거나 새 prefix만으로 피하지 않고 이미 S1에 기록되는 원래 creator 신원으로 실행별 이름을 결정했다. 정상 새 caller는 자기 로그를 만들되 같은 creator 재시도/활성 저장소 우회는 거절·기존 권한/FD/원장·회계 변경0이다. 관련11전체파일669수집/실행/통과·새16·audit77·새933/5dc8 양 아키텍처 V6 공급/공개9자료 backup 보존 완료·실제 새 설치0·현재 전수0다.

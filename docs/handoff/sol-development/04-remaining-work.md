@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 정상 다음 실행 로그 보정/공급 완료·실제 설치/인계 잔여
+## v0.829 후속 현재 — 실제 보정본 설치/source3/다음 수명 완료·native 인계 잔여
+
+[실제 결과·남은 조건](../../design/operating-native-diagnostics-acceptance.md) · [검증](../../evidence/operating-native-diagnostics-acceptance-2026-11-02.json).
+같은 W1/Spark 새933/5dc8 정식 설치·각45자료/933파일·FIRST·원래4ID CAS2→3/replay/FIRST16CLI/옛401×4·중앙 RO 본문을 수용했다. 같은 설치의 새 creator 두 번씩/daemon·CLI exit0/parent done·원래 로그4개 보존/Memory0/기존 route·옛45e 이력과329·82·92파일 유지·20UID 정리·관련20파일1,055수집/실행/통과·새0·audit351·현재 전수0다. GPU/관측/물리 권위/정산0·Unknown180/GPU2 보존·중앙 image933/3ab 미전환이다.
+**다음 필수 P1-O3/R2:** 완료 설치/FIRST/source CAS/metadata 순차 시험은 반복 gate에서 제외한다. 같은 보정본의 원래 native/인프라 prospective 제어 인계·실패/경쟁/재시작과 중앙 image 같은 payload 정렬을 실제 activation/Go frontend/GPU/LWS/NRI/raw/archive/headACK/current·유실/재전송·독립 allocation/반환 심사·기존 비영 원자 usage/release/원장/Credit/claim·다중노드에 연결한다. 이번 네 owner는 종료했으므로 과거 FD/Ready로 재구성하지 않는다. 이후 동일P2 공식 API/CLI/worker 여정→P3 배포/장애/복구/고정RC다. 옛 Unknown 임의 해제·새 DB/physical 별칭·새 회계·추가 GPU 필수 요구0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 정상 다음 실행 로그 보정/공급 완료·실제 설치/인계 잔여
 
 [구현·수용 수준·남은 조건](../../design/operating-native-daemon-diagnostics.md) · [검증](../../evidence/operating-native-daemon-diagnostics-2026-11-02.json).
 공용 고정 로그가 정상 새 creator까지 거절하던 결함을 기존 S1의 전체 creator 신원 기반 로그로 보정·기존 로그/같은 실행 재시도 거절/저장소 잠금·S1/API/중앙 회계 유지다. 관련11파일669수집/실행/통과·새16·audit77·새933/5dc8 wheel/native 양 아키텍처 capsule 공급 완료·실제 node/중앙 배포0·현재 전수0·기존 실제 S1/로그/Unknown180/GPU2/원문 보존이다.

@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 실행별 진단 보정본 공급·실제 설치본/원래 로그 보존
+## v0.829 후속 현재 — 실제5dc8/source3·정상 수명 종료/원래 이력 보존
+
+[환경·영향·다음](../../design/operating-native-diagnostics-acceptance.md) · [검증](../../evidence/operating-native-diagnostics-acceptance-2026-11-02.json).
+같은 W1/Spark에 `/var/lib/gpu-platform/runtime-pilot-5dc8eb4f902a52090ca2eaead01fc6aa`를 정식 설치·FIRST/layout29/root/seed2/CNI6/tools8·원래 source ID4의 새 build CAS2→3을 완료했다. source parent는 새 prefix의 `prospective-sources`다. 옛 source329/새82파일·키/epoch/Gap과 옛45e S1/로그·metadata, 이전 설치 manifests를 보존한다. 현재 등록3/직전 자격401×4·중앙 TLS READ ONLY 본문/명령0이며 session/retained/ACK0을 권위로 쓰지 않는다. 중앙 image933/3ab는 아직 미전환이다.
+각 새 prefix의 원래 creator 두 번씩은 모두 정상 종료/parent StopUnit done이며 S1 네 이력·로그2개씩을 보존한다. 현재 원래 프로세스/cgroup 부재·Memory mount/자격0·빈 native root/기존 kubelet route·20UID/RV 정리/system quota0이다. 빈0755 host mountpoint는 남는다. 과거 Ready/FD를 새 owner로 재구성하거나 같은 creator/옛 S1을 재실행하지 않는다. 새 RBAC/기존 서비스/driver/reset/재부팅·사용자 GPU/회계 변경0·Unknown6/보류180/청구0/GPU2/92파일·제품 API/DB/PVC/gateway0/가드2·SQL66/lock/원본11/동결45/보존35DB 유지다. 관련1,055통과/새0·audit351·현재 전수0·다음 원래 native 인계/중앙 payload 일치→실제P1→동일P2/P3/RC·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실행별 진단 보정본 공급·실제 설치본/원래 로그 보존
 
 [환경·실제 영향·다음](../../design/operating-native-daemon-diagnostics.md) · [검증](../../evidence/operating-native-daemon-diagnostics-2026-11-02.json).
 새 소스는 원래 creator 전체 신원의 canonical SHA256으로 `original-daemon-<hash>.private.log`를 정한다. 기존 S1 creator 응답에서 유도할 수 있지만 파일명/로그는 권위가 아니다. 같은 creator의 다른 wrapper도 O_EXCL 충돌·활성 저장소 flock 유지·과거 공용/실행별 로그 삭제/덮어쓰기0·자동 재시작0이다. worker 재시작은 원래 session/FD를 유지한다.

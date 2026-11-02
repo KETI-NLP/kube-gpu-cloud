@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — 정상 다음 daemon의 로그 충돌 보정·933/5dc8 공급 완료
+# v0.829 후속 현재 — 보정본 실제 설치/source3·같은 설치의 다음 daemon 수용 완료
+
+[실제 결과·영향·다음](operating-native-diagnostics-acceptance.md) · [검증](../evidence/operating-native-diagnostics-acceptance-2026-11-02.json).
+같은 개발 전용 W1/Spark에933/5dc8eb4f를 정식 설치·각 CLI27/독립45자료·933bytes를 확인했다. FIRST layout29/root/seed2/CNI6/tools8과 원래 source ID4의 기존 v2 CAS2→3/replay/FIRST16CLI·독립 현재3/옛401×4/329·82파일·중앙 TLS READ ONLY 본문/명령0을 수용했다. 각 노드의 같은 설치에서 원래 새 creator 두 번씩 Ready/current→daemon/CLI exit0→자격 제거/원래 parent JobRemoved(done)4다. 독립 S1/원래 프로세스/cgroup 종료·로그2개씩/첫 inode·SHA 보존·Memory0/기존 route·빈 native root·옛45e S1/로그 보존과 총20UID/RV 정리/system quota0을 대조했다.
+고정4768SHA·겹치지 않는20전체파일 **1,055수집/1,055실행/1,055통과·신규0**·별도 수집1,055/실행0·실패/오류/skip/중복/임시PG0·audit351/직전77참조·제품/script/TEST 변경0·현재 전수0다. private 사전 조건/조합 오류3건은 효과 전 실패로 보존·재전송/owner 채택0이다. 실제 host·source 등록/감사 쓰기는 있었지만 GPU/member/BPF/NRI·물리 권위/회계0·중앙 image933/3ab 미전환이다. Unknown6/보류180/청구0/GPU예약2·원래92파일·제품 API/DB/PVC/gateway0/가드2·SQL66/lock/원본11/동결45/보존35DB 유지다.
+다음 **P1-O3/R2**는 완료 설치/FIRST/source CAS/metadata 시험을 반복하지 않고 원래 native/인프라 prospective 인계·실패/경쟁/재시작과 중앙 image 동일 payload를 실제 GPU/LWS/NRI/raw/headACK·독립 심사/기존 비영 정산·다중노드→동일P2/P3/RC로 연결한다. 이번 owner는 종료됐으며 과거 FD/Ready 재구성·옛 Unknown 임의 해제/별칭 우회0·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 정상 다음 daemon의 로그 충돌 보정·933/5dc8 공급 완료
 
 [구현·증거 수준·다음](operating-native-daemon-diagnostics.md) · [검증](../evidence/operating-native-daemon-diagnostics-2026-11-02.json).
 설치본 전체의 공용 O_EXCL 로그가 정상 종료 후 새 creator도 막던 결함을 원래 creator 전체 신원 기반 실행별 로그로 보정했다. 같은 creator/다른 wrapper 재시도·기존 로그 덮어쓰기·활성 저장소 잠금 우회는 거절한다. 기존 S1 creator에서 이름을 유도하며 header/request/API/회계·자동 재시작 변경0이다. 제품 agent1/TEST5파일 변경·고정4766SHA·관련11전체파일 **669수집/669실행/669통과·신규16**·별도 수집669/실행0·실패/오류/skip/중복/임시PG0·Ruff6/mypy1·audit77/직전108참조·현재 전수0다.
