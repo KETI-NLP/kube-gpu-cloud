@@ -73,6 +73,19 @@ def compatible(recorded, current):
 
 
 def current_scope(db, parent, recorded):
+    return _current_scope(db, parent, recorded, require_no_groups=True)
+
+
+def current_scope_for_maintenance(db, parent, recorded):
+    """Owner/current checks for CPU withdrawal only, never new destinations.
+
+    Active/Unknown groups must remain intact; their existence does not authorize
+    execution, refund or GPU release and must not prevent stopping a producer.
+    """
+    return _current_scope(db, parent, recorded, require_no_groups=False)
+
+
+def _current_scope(db, parent, recorded, *, require_no_groups):
     original = recorded["original_core"]
     next_core = recorded["next_owner"][0]
     snapshot = owner._worker_access_snapshot(db, next_core)
@@ -91,10 +104,12 @@ def current_scope(db, parent, recorded):
             and not unit.serving_scopes.active_commands(new["id"]),
             "ScopeCommandActive",
         )
-        check(
-            not unit.serving_scopes.active_group(old) and not unit.serving_scopes.active_group(new),
-            "ScopeGroupActive",
-        )
+        if require_no_groups:
+            check(
+                not unit.serving_scopes.active_group(old)
+                and not unit.serving_scopes.active_group(new),
+                "ScopeGroupActive",
+            )
         now = unit.credit_management.now()
         result = handoff.build(
             parent,

@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — 동일 개발 GPU 재사용 재개·유지보수 admission 실제 수용
+# v0.829 후속 현재 — 실제 중지를 막던 생성 조건 분리·gateway CPU 유지보수 수용
+
+[원인·구현·현재 영향·다음](operating-gateway-maintenance.md) · [검증](../evidence/operating-gateway-maintenance-2026-11-02.json).
+실제 읽기 전용 준비에서 Unknown 그룹에 대한 생성 전용 no-groups 조건과 정상 사용자 route 이후의 초기 NetworkPolicy spec 비교가 CPU 중지까지 막고 있음을 확인했다. 실제 정책은 같은 group의 기존 renderer 결과와 SHA 일치다. 기존 생성·재개 조건은 유지하고 중지 전용 owner 조회/읽기 전용 준비·기존 activation/CREATE·현재 가드/UID·내구 CAS·CPU/자기 역할 DB 검증을 연결한 공개 CLI를 구현했다. 정책·새 설정/권한·회계 변경0이다.
+실제 gateway API/worker 두 개만 CAS2·replica0/Pod0·완전 CPU census2×587/대상0·원래 두 역할 TLS READ ONLY DB 연결0·새 CLI replay2/추가CAS0을 수용했다. **현재 gateway는 유지보수 중지 상태**이며 제품 원래 API·scope-worker·DB/PVC/중앙 user-worker replica0·admission 가드2를 보존한다. 공식GET4/4·Unknown6/보류180/청구0/GPU예약2·원래92파일 유지·GPU/host/업무DB 변경0·물리 fence/정산 권위 false다.
+고정4751SHA·겹치지 않는11전체파일 **440수집/실행/통과·신규27**·별도 수집440/실행0·실패/오류/skip/중복/임시PG0·Ruff6/mypy3·audit116/직전66참조·933/SQL66/lock/원본11/동결45/보존35DB 유지·현재 프로젝트 전수0다. 다음 **P1-O3/R2**는 중지된 소비자의 scoped 실행 권한/원래 UID 철회·거절과 실제 host/native 소유·prospective physical gate 인계→정상 분리 수용 세대 실제P1→동일P2/P3/RC다. CPU 종료를 GPU 반환으로 승격하거나 추가 GPU를 필수로 요구하지 않으며 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 동일 개발 GPU 재사용 재개·유지보수 admission 실제 수용
 
 [구현·실제 영향·원복·다음](operating-same-node-maintenance.md) · [검증](../evidence/operating-same-node-maintenance-2026-11-02.json).
 사용자가 확인한 개발 전용 클러스터에서 기존 동일 노드 유지보수 계획으로 진행한다. **추가 GPU/H200/별도 클러스터는 필수가 아니다.** 원래 Unknown 해제 불가와 개발 전체 중단을 혼동했던 직전 판단을 정정한다. 기존 Installer/현재 권한/credential FD·불변 원장을 재사용한 공개 CLI로 GPU admission 가드2개를 실제 설치했다. 타입 검사 완료 후 binding·UID/RV 원복/no resend·현재 정책 재검사를 구현했다. 최종 서버 dry-run은 CPU 허용·일반 GPU/init GPU/scoped3 거절·같은 UID/원장 재실행 추가CREATE0이다. 가드는 유지보수 중 새 GPU Pod를 막도록 보존한다.

@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 개발 전용 동일 노드·유지보수 admission 가드 유지
+## v0.829 후속 현재 — 활성 gateway CPU 두 개 유지보수 중지·원래 제품 유지
+
+[현재 영향·원인·이력·다음](../../design/operating-gateway-maintenance.md) · [검증](../../evidence/operating-gateway-maintenance-2026-11-02.json).
+같은 개발 전용 두 노드/UID/boot에서 현재 gateway API/worker만 원래 UID/RV CAS2로 replica0·Pod0다. 해당 gateway 접속은 유지보수 중 사용할 수 없다. 제품 원래 API·scope-worker·DB/PVC·central user-worker replica0·admission 가드2·원래 정책/키/source는 유지한다. CPU census2×587/대상0·원래 gp_api/gp_user_serving_worker의 퇴역 Pod 주소 TLS READ ONLY 연결0·새 CLI replay추가0을 확인했다. 다른 역할/주소의 정상 연결을 종료하지 않았다.
+원래 `/tmp/gpgatewaymaintenance.dcw6ke_y`의 plan/intent/완료 기록과 같은 SHA 보존본을 유지한다. 과거 replica1을 자동 복구하거나 보존본을 새 custody로 채택하지 않는다. 공식GET4/4·Unknown6/보류180/청구0/GPU2·원래92파일/933/SQL66/lock/원본11/동결45/보존35DB 유지·GPU/host/driver/reset/업무DB 변경0·관련440통과/새27·audit116다. 다음은 scoped 권한 철회·실제 native 인계/physical gate→실제P1→동일P2/P3/RC이며 CPU 종료는 GPU 반환 권위가 아니다. 추가 GPU 필수 아님·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 개발 전용 동일 노드·유지보수 admission 가드 유지
 
 [영향·원래 UID 철회·다음](../../design/operating-same-node-maintenance.md) · [검증](../../evidence/operating-same-node-maintenance-2026-11-02.json).
 기존 v0.619 기본안처럼 workstation1/Spark를 사용한다. 추가 GPU/H200/별도 클러스터는 필수가 아니다. 현재 같은 UID/boot·GPU 요청 Pod0/FD 프로세스3·6·전용 parent inactive를 진단했으며 반환 권위가 아니다. 관리 서비스/host/driver/reset/재부팅/DB/PVC 변경0·기존 central replica0 유지다.

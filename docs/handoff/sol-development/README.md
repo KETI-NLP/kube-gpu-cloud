@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 동일 개발 GPU 재사용·admission 유지보수 실제 수용
+## v0.829 후속 현재 — 생성 조건 분리·활성 gateway CPU 유지보수 실제 수용
+
+[계약·실제 원인·영향·다음](../../design/operating-gateway-maintenance.md) · [검증](../../evidence/operating-gateway-maintenance-2026-11-02.json).
+실제 no-groups/초기 정책 spec 조건이 CPU 중지까지 막는 것을 확인해 중지 전용 경로만 분리했다. 기존 생성/재개 gate·현재 권한/owner/UID·원래 CREATE/activation·내구 CAS/유실/no resend·CPU/자기 역할 DB 검증은 유지한다. 공개 CLI 실제 CAS2·gateway replica0/Pod0·완전 CPU census2/대상0·두 역할 DB 연결0·새 CLI replay추가0이다. 현재 gateway는 유지보수 중지이며 제품 원래 API·scope-worker·DB/PVC·central replica0·가드2를 유지한다.
+관련11전체파일440수집/실행/통과·새27·별도 수집440/실행0·audit116/직전66참조·현재 전수0다. 공식GET4/4·Unknown6/보류180/청구0/GPU2·원래92파일/933/SQL66/lock/원본11/동결45/보존35DB 유지·GPU/host/업무DB 변경0·물리 fence/정산 권위 false다. 다음은 같은 노드의 scoped 권한 철회·실제 host/native 소유 인계→실제P1→동일P2/P3/RC다. CPU 종료로 GPU 재발행/옛 Unknown 해제0·추가 GPU 필수 아님·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 동일 개발 GPU 재사용·admission 유지보수 실제 수용
 
 [계약·실제 결과·다음](../../design/operating-same-node-maintenance.md) · [검증](../../evidence/operating-same-node-maintenance-2026-11-02.json).
 추가 GPU/H200/클러스터가 필수라는 직전 판단을 정정했다. 사용자 지정 개발 전용 두 노드·기존 v0.619 동일 노드 유지보수 경로를 따른다. 기존 Installer/현재 권한/FD·원장으로 공개 maintenance CLI를 구현·가드2개를 실제 유지한다. 타입 검사 후 binding·원래 UID/RV 철회/no resend·서버 CPU dry-run 허용/GPU·init·scoped3 거절·재실행 추가CREATE0이다. 첫 CEL 경고 세대2UID 철회 후 새 세대를 수용했다.

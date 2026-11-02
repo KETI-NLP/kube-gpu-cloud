@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 개발 전용 동일 노드 유지보수로 진행 재개
+## v0.829 후속 현재 — 생성과 CPU 중지 조건을 실제 결함에 한해 분리
+
+[실제 원인·수정·다음](operating-gateway-maintenance.md) · [검증](../evidence/operating-gateway-maintenance-2026-11-02.json).
+실제 CPU 유지보수 준비가 활성/Unknown 그룹의 생성 전용 조건과 정상 post-launch 정책의 초기 spec 비교에서 거절됐다. 이 중지 전용 경로만 분리했다. 현재 owner/승인/UID·기존 CREATE/activation·가드·CAS/불변 이력·TLS/자기 역할 DB 검증은 유지하고 정책 변경·생성/재개·회계 권한은 추가하지 않는다. 원래 생성/재개 경로는 그대로 거절한다.
+실제 CAS2/CPU replica0·CPU census2/대상0·두 DB 역할 연결0·새 CLI replay추가0·관련11파일440통과/새27·audit116이다. 현재 gateway만 유지보수 중지·원래 API/DB/PVC/원문/가드/Unknown180/GPU2 유지·물리 fence/정산 false다. 다음은 같은 노드의 scoped 권한 철회·실제 native 인계→실제P1→동일P2/P3/RC다. 추가 GPU/새 회계기·무조건 복구·선택 기능 확대0이며 종료 조건은 유지한다.
+
+## v0.829 후속 이력 — 개발 전용 동일 노드 유지보수로 진행 재개
 
 [구현·영향·원복·다음](operating-same-node-maintenance.md) · [검증](../evidence/operating-same-node-maintenance-2026-11-02.json).
 기존 v0.619 계획의 기본안대로 같은 workstation1/Spark를 재사용한다. 다른 GPU/H200/클러스터를 필수 조건처럼 둔 판단은 정정한다. 개발 전용 승인 아래 원래 Unknown/DB/PVC/원문을 보존하면서 실제 유지보수 경계를 만든다. 새 DB/namespace/physical 별칭만 바꾸거나 옛 예약을 환불하는 경로가 아니다.

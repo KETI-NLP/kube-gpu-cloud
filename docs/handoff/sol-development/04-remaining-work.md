@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 동일 노드 유지보수 경로 재개·admission 차단 수용
+## v0.829 후속 현재 — 실제 CPU 소비자 종료 수용·실행 권한/native 인계 잔여
+
+[원인·구현·실제 결과·다음](../../design/operating-gateway-maintenance.md) · [검증](../../evidence/operating-gateway-maintenance-2026-11-02.json).
+Unknown/no-groups·정상 post-launch 정책을 초기 설치 spec과 비교하는 조건이 CPU 중지까지 막던 결함을 보정했다. 생성/재개 조건은 유지하고 같은 원래 CREATE/activation·현재 권한/가드·CAS/불변 이력으로 gateway 두 소비자만 실제 CAS2/replica0·CPU census2/대상0·각 역할 DB 연결0·replay추가0을 수용했다. 현재 gateway 유지보수 중지·제품 원래 API/DB/PVC/가드/Unknown6/보류180/GPU2는 유지한다. 관련11전체파일440통과/새27·audit116·현재 전수0다.
+**다음 필수 P1-O3/R2:** 중지된 소비자의 scoped 실행 권한을 기존 원래 UID/원장으로 철회·실제 거절 검증하고 host/native 소유 경계·prospective physical gate와 인계를 수용한다. 이후 정상 source/boot/권한/예산·분리 수용 세대의 실제 GPU/LWS/NRI/raw/archive/headACK/current·유실/재전송/재시작·독립 allocation/반환 심사·기존 비영 정산/claim·다중노드→동일P2 공식 사용자 여정→P3 장애/복구/RPO·RTO/RC 전수다. CPU/DB 종료·Pod0을 GPU 물리 반환으로 쓰거나 old Unknown/DB별칭 우회·추가 GPU 필수 요구0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 동일 노드 유지보수 경로 재개·admission 차단 수용
 
 [구현·실제 결과·미완료](../../design/operating-same-node-maintenance.md) · [검증](../../evidence/operating-same-node-maintenance-2026-11-02.json).
 이 클러스터는 개발 전용이며 기존 동일 노드 유지보수 기본안을 적용한다. 추가 GPU/H200/다른 클러스터를 필수로 요구하지 않는다. 원래 Unknown을 해제할 근거가 없다는 사실은 유지하되 그 사실만으로 개발 전체를 중단하지 않는다. 공개 CLI·기존 원장/current/FD로 실제 admission 가드2개·타입 검사 선행·UID/RV 철회·no resend·CPU 허용/GPU·init·scoped3 서버 dry-run 거절·replay추가0을 수용했다. 관련4전체파일151통과/새44·audit66·현재 전수0다.

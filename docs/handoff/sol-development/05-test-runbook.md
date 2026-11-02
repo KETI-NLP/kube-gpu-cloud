@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-02 현재 — 동일 노드 admission 가드 관련4파일151·실제 서버 dry-run
+## 2026-11-02 현재 — gateway 유지보수 관련11파일440·실제 CPU/DB 종료
+
+[시험·실제 실패/결과·다음](../../design/operating-gateway-maintenance.md) · [검증](../../evidence/operating-gateway-maintenance-2026-11-02.json).
+고정4751SHA에서 겹치지 않는5파일185/6파일255의 합집합 **440수집/실행/통과·신규27**·실패/오류/skip/중복/임시PG0·Ruff check/format6/mypy3다. 별도 collect-only440/실행0·audit116/직전66참조 유지·현재 전체 수집/전수0다. 생성/CPU 중지 조건 분리·post-launch 정책 비권위성·현재 권한/UID/설정/가드·완료 원복·경쟁·유실/재시작/no resend·CPU/자기 역할 TLS/READ ONLY DB 잔존을 검증했다. 기본 venv 수집 오류·소켓 제한 중단·TEST namespace/CN/예외 모형 실패와 중간22통과/1실패·선택2통과는 최종 미가산이다.
+실제 첫 두 준비 거절→보정 준비0쓰기→CAS2/replica0·완전 CPU census2×587/대상0·원래 두 DB 역할 연결0·새 CLI replay2/추가CAS0·공식GET4/4·원래92파일/Unknown6/보류180/GPU2 유지다. 제품 API/DB·가드2 유지·GPU/host/업무DB 변경0·물리 fence/정산 false다. 다음은 scoped 권한 철회·실제 native 인계/실패·재시작→실제P1→동일P2/P3/RC다.
+
+## 2026-11-02 이력 — 동일 노드 admission 가드 관련4파일151·실제 서버 dry-run
 
 [계약·실패·다음](../../design/operating-same-node-maintenance.md) · [검증](../../evidence/operating-same-node-maintenance-2026-11-02.json).
 고정4747SHA에서 새 maintenance/기존 Installer/OIDC/credential operator4전체파일 **151수집/151실행/151통과·신규44**·실패/오류/skip/중복/잔여 임시PG0·Ruff check/format2/mypy1이다. 별도 collect-only151/실행0·audit66/직전20참조 유지다. 변조/UID·spec·권한·FD·잠금·정책 타입 검사 미완료/경고의 binding 미발행·부분 생성 철회·CREATE/DELETE 유실/재시작/no resend를 검증했다. 초기 모형 실패·수집0/파일명 오류·중간148/150·선택43/44는 최종에 합산하지 않는다. 현재 프로젝트 전체 수집/전수0·옛33,847은6ead 이력이다.

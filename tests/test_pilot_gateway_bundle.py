@@ -25,9 +25,9 @@ from scripts.release_pilot_kubernetes_bundle import _signed_server_certificate
 def prepared(tmp_path, monkeypatch):
     _, value = deployment(tmp_path)
     value["schema_version"] = 66
-    ns = "gpu-platform-gateway-test"
+    ns = "gpu-platform-serving-gateway-test"
     api_ca, api_cert, api_key = _signed_server_certificate(
-        "api", ["gpu-platform-api." + ns + ".svc.cluster.local"]
+        "api", ["api.test", "gpu-platform-api." + ns + ".svc.cluster.local"]
     )
     engine_ca, engine_cert, engine_key = _signed_server_certificate(
         "engine", ["user-engine." + ns + ".internal"]

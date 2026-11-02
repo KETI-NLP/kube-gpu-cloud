@@ -263,8 +263,7 @@ class Session:
             if changes:
                 baseline = next(o for o in plan["originals"] if install.object_key(o) == key)
                 check(
-                    row.get("spec") == baseline["spec"]
-                    or any(intent_matches(self.directory, plan, s, row) for s in reversed(changes)),
+                    self.consumer_current(plan, key, row, baseline, changes),
                     "ConsumerCASLineageChanged",
                 )
             else:
@@ -276,6 +275,11 @@ class Session:
 
     def get(self, key):
         return self.remote.get(key)
+
+    def consumer_current(self, plan, key, row, baseline, changes):
+        return row.get("spec") == baseline["spec"] or any(
+            intent_matches(self.directory, plan, s, row) for s in reversed(changes)
+        )
 
     def _replace(self, request, dry_run):
         self.guard(self.plan)
@@ -314,12 +318,18 @@ class Session:
         return self._replace(request, False)
 
     def require_quiescence(self, plan):
+        return self.observe_quiescence(plan, self.value["CPU_target"])
+
+    def observe_quiescence(self, plan, target):
+        """Existing CPU/own-role DB census, never GPU or accounting authority."""
+        cpu.validate(target)
         self.guard(plan)
         pods = self.remote.call(
             ["get", "pods", "-n", plan["current_plan"]["namespace"], "-o", "json"]
         )["items"]
         check(
-            not any(p["metadata"]["uid"] in plan["retired_uids"] for p in pods), "RetiredPodsRemain"
+            not any(p["metadata"]["uid"] in target["retired_uids"] for p in pods),
+            "RetiredPodsRemain",
         )
         helper = self.remote.call(
             ["get", "pod", self.value["helper"]["name"], "-n", "gpu-operator", "-o", "json"]
@@ -335,7 +345,7 @@ class Session:
             "HelperChanged",
         )
         source = CPU_SOURCE.read_text()
-        payload = dict(code=source, target=self.value["CPU_target"])
+        payload = dict(code=source, target=target)
         bootstrap = 'import json,sys;v=json.load(sys.stdin);ns={"__name__":"public_CPU_census"};exec(compile(v["code"],"<public-CPU-census>","exec"),ns);print(json.dumps(ns["observe"](v["target"])),flush=True)'
         answer = self.remote.call(
             [
@@ -358,7 +368,7 @@ class Session:
             canonical(payload),
         )
         check(
-            answer["target"] == self.value["CPU_target"]
+            answer["target"] == target
             and len(answer["complete_host_CPU_cgroup_censuses"]) == 2
             and all(
                 r["scanned"] > 0 and r["matching_CPU_processes"] == []
@@ -368,35 +378,16 @@ class Session:
             and answer["physical_release_fence_or_accounting_authority"] is False,
             "CPUConsumersRemain",
         )
-        dsn = conninfo_to_dict(self.db.db.dsn)
         samples = []
         for role in core.ROLES:
-            original = conninfo_to_dict(
-                base64.b64decode(plan["parent"]["role_inputs"][role][role + ".dsn"]).decode()
-            )
-            values = dict(
-                original,
-                host=dsn["host"],
-                hostaddr=dsn.get("hostaddr", dsn["host"]),
-                port=dsn.get("port", "5432"),
-                sslmode="verify-full",
-                sslrootcert=dsn["sslrootcert"],
-            )
-            # Keep both diagnostic connections through this session's last
-            # current check. Closing the first TLS stream can terminate a
-            # Kubernetes port-forward on peer-reset; never reconnect mid-effect.
-            # Each census still opens a new READ ONLY transaction on its own role.
-            if role not in self.peers:
-                self.peers[role] = self.stack.enter_context(
-                    psycopg.connect(make_conninfo(**values), autocommit=True, connect_timeout=3)
-                )
+            connection, values = self.database_peer(role)
             sample = cpu.peer_sample(
-                self.peers[role],
+                connection,
                 values["user"],
                 values["host"],
                 values["sslrootcert"],
                 plan["parent"]["plan"]["database"]["ca_sha256"],
-                self.value["CPU_target"]["retired_addresses"],
+                target["retired_addresses"],
             )
             check(sample["consumers"] == [], "DatabaseConsumersRemain")
             samples.append(sample)
@@ -404,6 +395,27 @@ class Session:
         self.quiet = dict(
             CPU=answer, DB=samples, physical_release_fence_or_accounting_authority=False
         )
+
+    def database_peer(self, role):
+        """Keep original own-role TLS streams alive; every census stays READ ONLY."""
+        check(role in core.ROLES, "DatabaseRoleChanged")
+        dsn = conninfo_to_dict(self.db.db.dsn)
+        original = conninfo_to_dict(
+            base64.b64decode(self.plan["parent"]["role_inputs"][role][role + ".dsn"]).decode()
+        )
+        values = dict(
+            original,
+            host=dsn["host"],
+            hostaddr=dsn.get("hostaddr", dsn["host"]),
+            port=dsn.get("port", "5432"),
+            sslmode="verify-full",
+            sslrootcert=dsn["sslrootcert"],
+        )
+        if role not in self.peers:
+            self.peers[role] = self.stack.enter_context(
+                psycopg.connect(make_conninfo(**values), autocommit=True, connect_timeout=3)
+            )
+        return self.peers[role], values
 
 
 def prepare(args):

@@ -27,6 +27,21 @@ def put(path, value):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def test_active_group_blocks_new_destination_but_not_maintenance_owner_read(live):
+    live.state.group = True
+    db = live.factories["database_class"]()
+    with pytest.raises(ValueError, match="ScopeGroupActive"):
+        destinations.current_scope(db, live.case.parent, live.case.value)
+    assert destinations.current_scope_for_maintenance(db, live.case.parent, live.case.value)
+
+
+def test_maintenance_owner_read_still_rejects_active_scope_commands(live):
+    live.state.group = live.state.commands = True
+    db = live.factories["database_class"]()
+    with pytest.raises(ValueError, match="ScopeCommandActive"):
+        destinations.current_scope_for_maintenance(db, live.case.parent, live.case.value)
+
+
 @pytest.fixture
 def live(case, monkeypatch):
     root = case.prepared.tmp
