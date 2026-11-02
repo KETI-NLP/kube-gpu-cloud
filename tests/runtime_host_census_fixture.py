@@ -4,6 +4,8 @@ Keep running the real strict/admission FD contracts on their fake proc tree;
 never create pidfds/BPF for invented PIDs. Actual kernel ports have own tests.
 """
 
+from contextlib import contextmanager
+
 from gpu_platform_agent import runtime_gpu_kernel_custody as custody
 from gpu_platform_agent import runtime_host_metadata as global_metadata
 from gpu_platform_agent import runtime_task_file_census as metadata
@@ -55,6 +57,14 @@ def synthetic_host_tables(monkeypatch):
 
         def _cut(self):
             raise AssertionError("TEST adapter must not access a kernel table cut")
+
+        @contextmanager
+        def _process_target(self, _original):
+            raise AssertionError("TEST adapter must not open an original kernel target")
+            yield
+
+        def _target_current(self, _target):
+            raise AssertionError("TEST adapter must not inspect an original kernel target")
 
         def __enter__(self):
             return self

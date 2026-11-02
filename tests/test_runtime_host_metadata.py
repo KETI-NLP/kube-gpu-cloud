@@ -296,7 +296,7 @@ def test_VMA_range_count_and_birth_failures_never_complete_a_table(damage):
 @pytest.fixture
 def session(monkeypatch):
     state = dict(fault=None, captures=0, active={}, opened=[], closed=[], buffers=[])
-    realclose, realmap = os.close, m.mmap.mmap
+    realclose, realmap, realpidfd = os.close, m.mmap.mmap, os.pidfd_open
     raw, _ = declarations()
     monkeypatch.setattr(m, "MAX_ROWS", 8)
     monkeypatch.setattr(m, "MAX_TASKS", 8)
@@ -339,12 +339,20 @@ def session(monkeypatch):
         if state["fault"] == "close" and len(state["closed"]) == 1:
             raise OSError("TEST secret")
 
+    def pidfd(pid, flags):
+        value = realpidfd(pid, flags)
+        ordinal = len(state["opened"]) + 1
+        state["active"][value] = ordinal
+        state["opened"].append((value, ordinal))
+        return value
+
     def buffer(*args):
         value = realmap(*args)
         state["buffers"].append(value)
         return value
 
     monkeypatch.setattr(m.os, "close", close)
+    monkeypatch.setattr(m.os, "pidfd_open", pidfd)
     monkeypatch.setattr(m.mmap, "mmap", buffer)
     monkeypatch.setattr(
         m,
@@ -355,6 +363,7 @@ def session(monkeypatch):
     class Kernel:
         def __init__(self):
             self.programs, self.links, self.streams = {}, {}, {}
+            self.link_pids = {}
 
         def load(self, data, abi):
             if state["fault"] == "load" and len(self.programs) == 1:
@@ -373,10 +382,21 @@ def session(monkeypatch):
                 raise OSError("TEST secret")
             fd = opened()
             self.links[fd] = program
+            self.link_pids[fd] = 0
+            return fd
+
+        def link(self, program, pidfd):
+            raw = m.bounded_read(f"/proc/self/fdinfo/{pidfd}")
+            pid = int(
+                next(row.partition(b":")[2] for row in raw.splitlines() if row.startswith(b"Pid:"))
+            )
+            fd = opened()
+            self.links[fd] = program
+            self.link_pids[fd] = pid
             return fd
 
         def link_identity(self, fd, program, pid, *, target):
-            assert pid == 0 and target in {"task", "task_file", "task_vma"}
+            assert pid == self.link_pids[fd] and target in {"task", "task_file", "task_vma"}
             assert self.programs[self.links[fd]][0] == program
             return (900 if state["fault"] == "link-current" and state["captures"] else fd), program
 

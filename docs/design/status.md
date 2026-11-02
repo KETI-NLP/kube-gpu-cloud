@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — 두 완전 cut 결합·관련1,399통과·실제 mm/VMA coverage 잔여
+# v0.829 후속 현재 — 늦은 원래 cohort 인계 구현·관련1,418통과·owner 잔여
+
+[현재 구현·실제 구분·다음](late-original-cohort.md) · [검증](../evidence/late-original-cohort-2026-11-03.json).
+개발 전용 클러스터의 기존 승인 안에서 진행한다. 실제 W1 원인 probe의 closing-only 사용자 task1건을 확인하고, 원래 pidfd/정확 ns-birth·완전 targeted task/file/VMA/task 인계·과거 보호 사실 보존을 구현했다. 기존 program3 재사용·동시 link 최대6/map·pin0·cut당16cohort/총45초·누적 행 상한·현재 권한/strict 반환/중앙 회계 유지다. 관련28전체파일 **1,418수집/실행/통과·신규19**·별도collect1,418/실행0/동일 JUnit ID·42 SHA/Ruff5/mypy2·현재 전수 미실행이다.
+실제 W1 유효940/변경11/불변929 원래 owner 사전 검사1회는 **59,588ms 뒤 첫 cut의 mm/VMA coverage에서 여전히 거절**했다. targeted 경로의 실제 수용/정확 잔여 종류는 미확정·후행 별도 probe2,960 task/불일치0을 owner 통과로 대체하지 않는다. journal/slot·claim0·원래 daemon exit0/parent done·2UID/RV 정리/Memory0·별도 readback/기존 로그4 보존·GET/source6/원문92/Unknown180/GPU2/원래 API·DB/PVC/SQL66/lock/원본11/동결45/이전246참조 유지·새 설치/GPU/반환/정산 수용0이다.
+다음 **P1-O3/R2 원래 owner 안의 잔여 mm/VMA 수명·coverage 인계 보정**이다. 같은 수명에서 미충족 종류를 값 없는 고정 분기로 구분하고 양성 완전 수집·실패/경쟁/재시작/실제 인계를 묶는다. 추가 routine 재승인·probe/공급 반복 gate·빈 VMA/Unknown 우회 없이 독립 반환→실제 GPU/LWS/기존 비영 정산/다중노드→동일P2/P3/RC/최종 전수로 진행한다. 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 두 완전 cut 결합·관련1,399통과·실제 mm/VMA coverage 잔여
 
 [구현·실제 한계·다음](host-cut-join.md) · [검증](../evidence/host-cut-join-2026-11-03.json).
 권한 검사 전후 각각 task/file/VMA/task의 완전 cut을 결합한다. 모든 deferred 행을 ns-birth/양성 표에 결속·비GPU task 집합 변화만 허용하고 GPU 보유자/FD/VMA/birth·공유 변경·빈/불완전 수집은 계속 거절한다. finish 실패는 단회 소비한다. program/link3·같은 CPU 버퍼·task-only2회 추가/총8 session·strict 반환/현재 권한/기존 회계 유지다. 관련27전체파일 **1,399수집/실행/통과·신규36**(기존 pin36 재실행)·별도collect 동일/41 SHA/Ruff5/mypy2·현재 프로젝트 전수0다.

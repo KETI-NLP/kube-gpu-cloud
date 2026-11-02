@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 전체 task 동결 대신 두 완전 cut·실제 mm/VMA 잔여
+## v0.829 후속 현재 — 늦은 task의 양성 원래 인계·원래 owner 잔여 분리
+
+[구현·실제 한계·다음](late-original-cohort.md) · [검증](../evidence/late-original-cohort-2026-11-03.json).
+closing-only 새 leader의 빠진 VMA를 임의로 허용하지 않고 원래 pidfd/정확 ns-birth 아래 완전 targeted 표로 보완한다. 기존 세 프로그램 재사용·과거 보호 사실 보존·총45초/16cohort/누적 행 상한·관련1,418통과/신규19다. 실제 원인 분류1건은 새 사용자 task였지만, 실제 원래 owner는59.588초 mm/VMA coverage 거절로 전체 해결이 아니다. 별도 probe의 불일치0을 원래 수명/권위로 대체하지 않는다.
+개발 전용 클러스터의 기존 승인 범위는 재질문하지 않는다. 다음 원래 owner 안의 잔여 coverage 종류를 고정 분기로 분리·양성 완전 수집/실패·경쟁·재시작과 실제 인계를 보정한다. 빈 VMA/누락/Unknown 우회·기본 probe/완료 공급 반복 gate·새 회계기는 만들지 않는다. 기존 종료/2UID 정리·원문/Unknown/DB/PVC 보존을 확인했고 실제P1→동일P2/P3/RC·첫 배포판 종료 범위는 유지한다.
+
+## v0.829 후속 이력 — 전체 task 동결 대신 두 완전 cut·실제 mm/VMA 잔여
 
 [변경 계약·실제 구분](host-cut-join.md) · [검증](../evidence/host-cut-join-2026-11-03.json).
 모든 행을 읽고 두 task cut/양성 FD·VMA와 결합해 관련 없는 task 집합 동결을 제거했다. 권한 검사 뒤에도 전체 file/VMA를 재관측해 GPU 보유자·identity·birth 변경을 거절하며 단회 finish 실패 재시도0·기존 권한/strict 반환/회계 유지다. 관련1,399통과/신규36·실제 W1은 이전 opening membership 조건을 지났지만 첫 cut의 mm/VMA coverage에서59.308초 거절했다. 정확 원인 미확정·전체 owner/GPU/정산 완료가 아니다.

@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 두 완전 cut 원래 owner 단회·종료/2UID 정리 수용
+## v0.829 후속 현재 — 늦은 원래 cohort 인계·단회 owner 종료/2UID 정리 수용
+
+[영향·실제 한계·다음](../../design/late-original-cohort.md) · [검증](../../evidence/late-original-cohort-2026-11-03.json).
+개발 전용 기존 승인 W1 boot/helper/system namespace/native14/Memory stage/2611 prefix를 대조·유효940/변경11/불변929를 원래 owner 메모리에서 검사했다. 기존 metadata program3/global link3를 재사용하며 새 cohort당 원래 pidfd1/link3만 일시 추가·동시 link 최대6/map·pin0·각4 session/총45초·같은112MiB CPU 버퍼다. 실제 targeted 경로 실행 수용은 미확정·GPU/서비스/드라이버/reset/재부팅/RBAC/DB 변경0이다.
+원래 owner1회59.588초 mm/VMA coverage 거절·slot/claim0/journal 불변·daemon exit0/parent done·2UID/RV 정리/Memory0/제어 세션 exit0·별도 S1/process/unit/cgroup/route/빈 native root/기존 로그4 inode·bytes·SHA 보존을 확인했다. GET4/source6/옛401×4/원문92·Unknown180/청구0/GPU2·원래 API/DB/PVC/Ready3/user-worker0/가드·SQL66/lock/원본11/동결45/이전246참조 보존이다. 단독 probe2,960 task/불일치0은 원래 owner 수용이 아니다. 관련1,418통과/신규19·현재 전수 미실행·새 전체 설치/중앙 전환/GPU/반환/정산0이다. 다음 원래 owner 수명 안의 잔여 mm/VMA 양성 coverage 인계·실패/경쟁/재시작→독립 반환/실제P1→동일P2/P3/RC·첫 배포판 미완료다. 기존 승인 범위는 routine 재질문 없이 진행한다.
+
+## v0.829 후속 이력 — 두 완전 cut 원래 owner 단회·종료/2UID 정리 수용
 
 [영향·잔여 조건](../../design/host-cut-join.md) · [검증](../../evidence/host-cut-join-2026-11-03.json).
 같은 W1 boot/helper/system namespace/native14/Memory stage/2611 prefix에서 불변929 root/mode/SHA·변경11 원문/SHA의 유효940을 원래 새 owner 메모리에 결속했다. metadata program/link 각3·map/pin0·같은112MiB CPU 버퍼·순차8 iterator(기존 대비 task-only2 추가) 외 host hook/권한/서비스·GPU 호출·source/DB/Unknown 변경0이다. 첫 cut mm/VMA coverage59.308초 거절·root slot/claim0/journal 불변·원래 daemon exit0/parent done·2UID/RV 정리/Memory0·제어 세션 exit0을 확인했다. 별도 helper의 S1/process/unit/cgroup/route/빈 native root·이전 로그3개 inode/bytes/SHA도 보존됐다.

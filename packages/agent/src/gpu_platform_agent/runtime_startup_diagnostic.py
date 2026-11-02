@@ -94,6 +94,7 @@ def census_failure_locations(error):
     non-GPU descriptor, physical return or permission to retry the operation.
     """
     try:
+        from inspect import unwrap
         from types import CodeType
 
         from gpu_platform_agent import runtime_gpu_kernel_custody as custody
@@ -123,6 +124,13 @@ def census_failure_locations(error):
             (host.HostMetadataObservation._capture, "census:global-capture"),
             (host.HostMetadataObservation._cut, "census:global-cut"),
             (host.assemble_cut, "census:global-coverage-join"),
+            (host.late_processes, "census:late-cohort-plan"),
+            (host.merge_tables, "census:late-cohort-merge"),
+            (
+                unwrap(host.HostMetadataObservation._process_target),
+                "census:late-cohort-open",
+            ),
+            (host.HostMetadataObservation._target_current, "census:late-cohort-current"),
             (host._rows, "census:global-framing"),
             (host.decode_tasks, "census:global-tasks"),
             (host.decode_tables, "census:global-decode"),

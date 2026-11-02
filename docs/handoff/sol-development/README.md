@@ -1,6 +1,11 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 두 완전 cut 구현·관련1,399통과·실제 mm/VMA 잔여
+## v0.829 후속 현재 — 늦은 원래 cohort 인계·관련1,418통과·owner 잔여
+
+[현재 계약·실제·다음](../../design/late-original-cohort.md) · [검증](../../evidence/late-original-cohort-2026-11-03.json).
+closing-only 사용자 task1건의 실제 원인 분류 후 원래 pidfd/ns-birth·완전 표 인계·보호 사실 보존·공유 기한/행 수를 구현했다. 관련28파일1,418수집/실행/통과·신규19/42 SHA/Ruff5/mypy2·별도collect 동일·현재 전수 미실행이다. 실제 원래 W1 owner 유효940 단회59.588초는 여전히 mm/VMA coverage 거절·새 targeted 경로의 실제 수용/정확 잔여 종류 미확정·별도 probe2,960 task/불일치0은 owner 성공이 아니다. 원래 종료/parent done/2UID 정리/Memory0·독립 readback/기존 로그4·GET/source6/원문92/Unknown180/GPU2/DB/PVC/SQL66/lock/원본11/동결45/이전246자료 보존·새 전체 설치/GPU/반환/정산0이다. 다음 P1-O3/R2 원래 owner 수명 안의 잔여 mm/VMA coverage 양성 인계·실패/경쟁/재시작→독립 반환/실제P1→동일P2/P3/RC/최종 전수·첫 배포판 미완료다. 개발 전용 기존 승인 안에서 추가 routine 재승인 없이 진행한다.
+
+## v0.829 후속 이력 — 두 완전 cut 구현·관련1,399통과·실제 mm/VMA 잔여
 
 [현재 계약·실제 수준·다음](../../design/host-cut-join.md) · [검증](../../evidence/host-cut-join-2026-11-03.json).
 권한 전후 task/file/VMA/task 각 완전 cut·모든 행의 ns-birth/표 결합·비GPU 집합 변화 허용·보호 holder 변경 거절·finish 단회 소비를 구현했다. 관련27파일1,399수집/실행/통과·신규36/기존 pin36 재실행·별도collect 동일/41 SHA/Ruff5/mypy2·현재 전수0다. 실제 W1 유효940/변경11/불변929 단회59.308초 거절은 첫 cut의 mm flags/VMA count coverage이며 이전 opening membership 조건은 통과·정확 원인은 미확정이다. 원래 종료/parent done/2UID 정리/Memory0·별도 readback/이전 로그3·GET/source6/원문92/Unknown180/GPU2/DB/PVC/SQL66/lock/원본11/동결45/이전173자료 보존·새 설치/GPU/정산0이다. 다음 P1-O3/R2 mm/VMA coverage의 원래 수명·NULL/개별/공유 대조·양성 수집 보정/실패·경쟁·재시작→필요한 전체 owner/native 인계·독립 반환/실제P1→동일P2/P3/RC·첫 배포판 미완료다.

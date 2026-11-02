@@ -1,6 +1,7 @@
 """One bounded global task/file/VMA metadata session, NEVER GPU authority.
 
-No enumerate->pidfd reopen. Kernel-held task/file/mm references; complete
+No unverified PID adoption. Late original cohorts require held pidfd AND exact
+kernel ns-birth handoff. Kernel-held task/file/mm references; complete
 framing, independently complete cuts and protected birth bookends. Unrelated
 tasks need not remain alive across permission I/O. Kernel/queued/driver backing and
 physical return still require their independent original authorities.
@@ -8,10 +9,11 @@ physical return still require their independent original authorities.
 
 import mmap
 import os
+import select
 import stat
 import time
 from collections import Counter
-from contextlib import ExitStack
+from contextlib import ExitStack, contextmanager
 from dataclasses import dataclass
 
 from gpu_platform_agent.oci_deadline import bounded_read
@@ -35,6 +37,7 @@ from gpu_platform_agent.runtime_task_file_observation import (
 )
 
 MAX_TASKS = 65536
+MAX_LATE_PROCESSES = 16
 
 
 def _rows(raw, record, magic, limit):
@@ -78,7 +81,16 @@ class Metadata:
     vma_count: int
 
 
-def decode_tasks(raw):
+@dataclass(frozen=True)
+class _ProcessTarget:
+    original: Task
+    fd: int
+    identity: tuple
+    links: tuple
+
+
+def decode_tasks(raw, *, original_pid=None):
+    check(original_pid is None or type(original_pid) is int and 0 < original_pid < 2**31)
     result, session, seen = {}, None, set()
     for observed_session, row in _rows(raw, TASK_RECORD, TASK_MAGIC, MAX_TASKS):
         session = observed_session
@@ -86,12 +98,13 @@ def decode_tasks(raw):
             continue
         _, _, _, _, pid, tid, birth, files, shared, mm, shared_mm, reserved = row
         check(0 < pid < 2**31 and 0 < tid < 2**31 and tid not in seen)
+        check(original_pid is None or pid == original_pid)
         check(all(v in {0, 1} for v in (files, shared, mm, shared_mm)) and reserved == 0)
         seen.add(tid)
         result[pid, tid] = Task(
             pid, tid, birth, bool(files), bool(shared), bool(mm), bool(shared_mm)
         )
-    check((1, 1) in result)
+    check((1, 1) in result if original_pid is None else (original_pid, original_pid) in result)
     for (pid, tid), task in result.items():
         leader = result.get((pid, pid))
         check(leader is not None)
@@ -225,6 +238,45 @@ def assemble_cut(before, after, files, vmas, protected):
     return result, holders, births, tasks, (len(result), fds, mapped)
 
 
+def late_processes(before, after, vmas):
+    """Positive closing-only NEW leader, not a fallback for a failed stream.
+
+    Existing private/NULL mm discrepancies retain their deny path. No role,
+    name, root UID, timeout or missing process is a substitute for this cohort.
+    """
+    needed = set()
+    for key, task in after.items():
+        leader = task.pid, task.pid
+        source = leader if task.shared_mm else key
+        if task.mm and not vmas[1][source] and key not in before and leader not in before:
+            check(leader in after)
+            needed.add(task.pid)
+    check(len(needed) <= MAX_LATE_PROCESSES)
+    return sorted(needed)
+
+
+def merge_tables(previous, fresh, cohort_births):
+    """Derived complete observations, never pretend they are one raw stream.
+
+    Retain examined counts and EVERY earlier protected fact. Even an earlier
+    protected row closing before the cohort read is a denial, not a release.
+    """
+    counts = Counter(previous[1])
+    rows, births = dict(previous[2]), dict(previous[3])
+    pids = {pid for pid, _ in cohort_births}
+    for key, birth in previous[3].items():
+        if key[0] in pids:
+            check(cohort_births.get(key) == birth)
+            for name, value in previous[2].get(key, {}).items():
+                check(fresh[2].get(key, {}).get(name) == value)
+    for key, birth in fresh[3].items():
+        check(key not in births or births[key] == birth)
+        births[key] = birth
+        counts[key] = max(counts[key], fresh[1][key])
+    rows.update(fresh[2])
+    return previous[0], counts, rows, births
+
+
 def _stamp():
     check(os.getuid() == os.getgid() == 0)
     own, init = os.stat("/proc/self/ns/pid"), os.stat("/proc/1/ns/pid")
@@ -236,6 +288,7 @@ class HostMetadataObservation:
     def __init__(self, protected):
         self.stack, self.closed, self.collected, self.finished = ExitStack(), False, False, False
         self.finish_attempted = False
+        self.cut_expires, self.late_process_count = None, 0
         try:
             check(type(protected) is set and protected)
             check(all(type(v) is int and 0 < v < 2**32 for v in protected))
@@ -292,15 +345,71 @@ class HostMetadataObservation:
             check(self.kernel.program(program, code) == pin)
             check(self.kernel.link_identity(link, pin[0], 0, target=target) == link_pin)
 
-    def _capture(self, kind):
+    def _target_current(self, target):
+        check(type(target) is _ProcessTarget)
+        check(type(target.original) is Task and target.original.pid == target.original.tid)
+        fd = target.fd
+        info = os.fstat(fd)
+        check((info.st_dev, info.st_ino, info.st_mode) == target.identity)
+        check(not os.get_inheritable(fd))
+        poll = select.poll()
+        poll.register(fd, select.POLLIN)
+        check(not poll.poll(0))
+        rows = bounded_read(f"/proc/self/fdinfo/{fd}").splitlines()
+        pids = [r.split(b":", 1)[1].strip() for r in rows if r.startswith(b"Pid:")]
+        check(pids == [str(target.original.pid).encode()])
+        for kind, link, pin in target.links:
+            name, _, _, _, _, program_pin, *_ = self.targets[kind]
+            check(
+                self.kernel.link_identity(link, program_pin[0], target.original.pid, target=name)
+                == pin
+            )
+
+    @contextmanager
+    def _process_target(self, original):
         self.current()
-        link = self.targets[kind][6]
+        check(type(original) is Task and original.pid == original.tid)
+        with ExitStack() as stack:
+
+            def held(fd):
+                check(type(fd) is int and fd >= 0)
+                stack.callback(os.close, fd)
+                os.set_inheritable(fd, False)
+                return fd
+
+            fd = held(os.pidfd_open(original.pid, 0))
+            info = os.fstat(fd)
+            target = _ProcessTarget(original, fd, (info.st_dev, info.st_ino, info.st_mode), ())
+            self._target_current(target)
+            links = []
+            for kind, (name, _, _, _, program, pin, *_) in self.targets.items():
+                link = held(self.kernel.link(program, fd))
+                links.append(
+                    (kind, link, self.kernel.link_identity(link, pin[0], original.pid, target=name))
+                )
+            target = _ProcessTarget(original, fd, target.identity, tuple(links))
+            self._target_current(target)
+            yield target
+            self._target_current(target)
+        self.current()
+
+    def _capture(self, kind, *, target=None):
+        self.current()
+        if target is None:
+            link = self.targets[kind][6]
+            pid = None
+        else:
+            self._target_current(target)
+            link = next(link for k, link, _ in target.links if k == kind)
+            pid = target.original.pid
         record, limit = (
             (TASK_RECORD, MAX_TASKS)
             if kind == "task_cover"
             else (VMA_RECORD if kind == "task_vma" else RECORD, MAX_ROWS)
         )
         maximum, used, deadline = (limit + 1) * record.size, 0, time.monotonic() + 45
+        if self.cut_expires is not None:
+            deadline = min(deadline, self.cut_expires)
         fd = self.kernel.iterator(link)
         try:
             os.set_inheritable(fd, False)
@@ -317,22 +426,57 @@ class HostMetadataObservation:
                     used += count
                 with whole[:used].toreadonly() as raw:
                     result = (
-                        decode_tasks(raw)
+                        decode_tasks(raw, original_pid=pid)
                         if kind == "task_cover"
                         else decode_tables(raw, None, self.protected, vma=kind == "task_vma")
                     )
+            if pid is not None and kind != "task_cover":
+                check(all(p == pid for p, _ in result[3]))
             check(result[0] not in self.sessions)
             self.sessions.add(result[0])
             self.current()
+            if target is not None:
+                self._target_current(target)
             return result
         finally:
             os.close(fd)
 
     def _cut(self):
-        _, before = self._capture("task_cover")
-        files, vmas = self._capture("task_file"), self._capture("task_vma")
-        _, after = self._capture("task_cover")
-        return assemble_cut(before, after, files, vmas, self.protected)
+        self.cut_expires = time.monotonic() + 45
+        try:
+            _, before = self._capture("task_cover")
+            files, vmas = self._capture("task_file"), self._capture("task_vma")
+            _, after = self._capture("task_cover")
+            examined, mapped = sum(files[1].values()), sum(vmas[1].values())
+            for pid in late_processes(before, after, vmas):
+                check(time.monotonic() < self.cut_expires)
+                original = after[pid, pid]
+                with self._process_target(original) as target:
+                    _, opening = self._capture("task_cover", target=target)
+                    for key, task in after.items():
+                        if key[0] == pid:
+                            check(opening.get(key) == task)
+                    fresh_files = self._capture("task_file", target=target)
+                    fresh_vmas = self._capture("task_vma", target=target)
+                    _, closing = self._capture("task_cover", target=target)
+                    check(opening.get((pid, pid)) == closing.get((pid, pid)) == original)
+                    _, _, births, _, _ = assemble_cut(
+                        opening, closing, fresh_files, fresh_vmas, self.protected
+                    )
+                    examined += sum(fresh_files[1].values())
+                    mapped += sum(fresh_vmas[1].values())
+                    check(examined <= MAX_ROWS and mapped <= MAX_ROWS)
+                    files = merge_tables(files, fresh_files, births)
+                    vmas = merge_tables(vmas, fresh_vmas, births)
+                    for key, task in opening.items():
+                        check(key not in before or before[key] == task)
+                        before[key] = task
+                    after = {key: task for key, task in after.items() if key[0] != pid}
+                    after.update(closing)
+                self.late_process_count += 1
+            return assemble_cut(before, after, files, vmas, self.protected)
+        finally:
+            self.cut_expires = None
 
     def collect(self):
         try:

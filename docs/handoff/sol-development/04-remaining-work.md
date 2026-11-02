@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 두 완전 cut 결합 완료·실제 mm/VMA coverage 보정부터
+## v0.829 후속 현재 — 늦은 원래 cohort 인계 구현·원래 owner 잔여부터
+
+[구현·실제 한계](../../design/late-original-cohort.md) · [검증](../../evidence/late-original-cohort-2026-11-03.json).
+closing-only 새 leader의 원래 pidfd/ns-birth·완전 targeted 표 인계/과거 보호 사실 보존을 구현·관련28파일1,418수집/실행/통과·신규19/42 SHA/Ruff5/mypy2·현재 전수 미실행이다. 실제 원래 owner940 단회59.588초는 mm/VMA coverage 거절로 전체 미수용·후행 별도 probe 불일치0을 원래 owner 성공으로 확대하지 않는다. 원래 종료/2UID 정리·독립 readback/기존 로그4/GET/source6/원문92/Unknown180/GPU2/원래 DB/PVC/보호 자료 보존·새 설치/GPU/정산0이다.
+**다음 P1-O3/R2:** 같은 원래 owner의 미충족 mm/VMA 종류를 값 없는 고정 분기로 구분하고 원래 수명/완전 coverage 인계를 보정·실패/경쟁/재시작과 실제 검증을 묶는다. closing-only 사례만으로 기존/private/NULL/종료 사례도 해결됐다고 가정하지 않는다. 개발 전용 기존 승인 안에서 routine 재승인 없이 진행·빈 VMA/누락/Unknown 우회·probe/공급 반복 gate0→필요한 전체 적용·독립 allocation/fence/반환→실제 GPU/LWS/기존 비영 정산/다중노드→동일P2/P3/RC/최종 전수·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 두 완전 cut 결합 완료·실제 mm/VMA coverage 보정부터
 
 [구현·실제 구분](../../design/host-cut-join.md) · [검증](../../evidence/host-cut-join-2026-11-03.json).
 권한 전후 두 완전 task/file/VMA cut과 deferred 행의 양성 신원/표 결합을 구현·관련27파일1,399수집/실행/통과·신규36·기존 pin36 재실행/41 SHA/Ruff5/mypy2·현재 전수0다. 실제 W1 유효940의 원래 owner 단회59.308초는 이전 membership decoding 뒤 첫 cut의 mm flags/VMA count coverage에서 거절·정확 생성/종료/공유 원인 미확정이다. 원래 종료/2UID 정리/독립 readback/이전 로그3·GET/source6/원문92/Unknown180/GPU2/DB/PVC/보호 자료 유지·새 설치/실제 GPU/정산0다.

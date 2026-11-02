@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-03 현재 — 두 cut join·최종1,399/신규36·실제 단회 거절 분리
+## 2026-11-03 현재 — 늦은 cohort 인계·최종1,418/신규19·원래 owner 거절 분리
+
+[시험 계약·실제 한계·다음](../../design/late-original-cohort.md) · [검증](../../evidence/late-original-cohort-2026-11-03.json).
+최종28전체파일1,418수집/실행/통과·신규19=제품1,410/운영자8·371.81초·별도collect1,418/실행0/JUnit 동일 ID·42 SHA·실패/오류/skip/중복/잔여PG0·경고2종·Ruff check/format5/mypy 제품2다. 실제 로컬 CPU pidfd/자식과 명시 BPF/Root 포트로 원래 인계·종료/재사용·부분/외부 행·권한/FD/link 오류·과거 보호 사실 소실·누적 상한/총 기한/정리를 검증했다. 초기139 중137통과/2실패의 fdinfo TEST 포트 충돌→보정139통과와 첫 전체 시도의 fixture/샌드박스 오류 중단은 미가산·고정 최종 소스로 전부 재실행했다. 새/tmp fixture만·보존35DB 시작/접근0·현재 프로젝트 전수 미실행이다.
+실제 원인 probe2,955 task/closing-only 사용자1건과 후행2,960 task/불일치0은 별도 수명이다. 실제 원래 owner 유효940 단회59.588초는 첫 cut mm/VMA coverage 거절이며 targeted 경로 실제 수용·정확 잔여 종류 미확정이다. slot/claim0/journal 불변·정상 종료/2UID 정리/독립 readback/기존 로그4·제품/Unknown/원문 보존을 따로 수용했다. 다음 원래 owner 안의 잔여 수명/coverage 인계·실패/경쟁/재시작과 실제 인계다. probe 통과를 GPU/반환/정산으로 승격하지 않는다.
+
+## 2026-11-03 이력 — 두 cut join·최종1,399/신규36·실제 단회 거절 분리
 
 [시험/실제 경계](../../design/host-cut-join.md) · [검증](../../evidence/host-cut-join-2026-11-03.json).
 최종27전체파일1,399수집/실행/통과·신규36·이전 pin36 재실행·별도collect1,399/실행0/JUnit 동일 ID·41 SHA·실패/오류/skip/중복/잔여PG0·369.57초/경고2종·Ruff check/format5/mypy 제품2다. opening/closing/direct-only 양성 표·공유/생성/종료/두 cut 사이 변화·GPU 보유자 변경·birth·부분/빈 표·8 capture 및 단회 finish 실패를 검증했다. root/BTF/커널 스트림은 명시 TEST이며 물리 권위가 아니다. 초기119 중115통과/4실패(합성 클래스 진단 _cut 포트 누락)→보정120/확대123은 최종에 합산하지 않는다. 보존35DB 미시작·현재 프로젝트 전체 수집/전수0다.
