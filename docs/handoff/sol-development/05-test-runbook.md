@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-02 현재 — 중앙933/5dc8 실제 수용·기존356 코드 불변
+## 2026-11-02 현재 — 인프라 사전 검사·관련6파일147·실제 자기 권한 수용
+
+[시험·실제 구분·다음](../../design/operating-infrastructure-access.md) · [검증](../../evidence/operating-infrastructure-access-2026-11-02.json).
+최종6전체파일147수집/실행/통과·신규29·별도 collect-only147/실행0·실패/오류/skip/중복/잔여 임시PG0·경고2·시험 전후 source10 SHA 유지·Ruff6/mypy4·audit80·현재 전수0다. 초기52/타입 보정 전147·sandbox PG 시작 오류67통과/80오류는 최종에 미가산이다. 새/tmp PG에서 응답 유실/원장 재개·경쟁·권한 철회·UID 교체·과잉/혼합 권한 거절·원래 UID 철회를 검사했다.
+실제 기존 owner/DB 역할로 GET4 설치/replay0/verify·명시 SAR14 전후·자기 토큰 거절→두 노드 각34SSAR/10GET 통과·전후 SSR4를 수용했다. 실제 장애 주입·host/GPU/물리 권위/정산0이다. 최초 prepare TLS EOF/래퍼 AST 선택 실패는 효과별로 기록·RBAC 재설치0·공식GET4/source3/옛401×4/92파일/Unknown180/GPU2 보존이다. 다음 시험은 원래 native/인프라 제어·FD 인계와 실제 실패/경쟁/재시작→실제P1→동일P2/P3/RC다.
+
+## 2026-11-02 이력 — 중앙933/5dc8 실제 수용·기존356 코드 불변
 
 [실제·로컬 구분·다음](../../design/operating-central-diagnostics-acceptance.md) · [검증](../../evidence/operating-central-diagnostics-acceptance-2026-11-02.json).
 실제 offline933/CLI27/help3/모듈54·의존31·TLS import/ref-content·CPU exit0/5UID 정리·원래 Secret/Deployment5대상 server dry-run/CAS·Ready3/중지0/replay replace0·독립 readback·GET4/source3·Unknown/원문 보존을 수용했다. audit168·제품/script/TEST 추가 변경0·f667c937 관련5파일356수집/실행/통과·신규32의 SHA 유지(이번 재실행0)·현재 전수0이다. 실제 GPU/NRI/물리 권위/정산·응답 유실/worker crash 주입0·로컬 GET carrier 경로 오류1건은 API exec 전 실패/원래 증거 보존 후 GET-only 완료다. 다음 시험은 원래 native/인프라 인계·실패/경쟁/재시작→실제P1→동일P2/P3/RC다.

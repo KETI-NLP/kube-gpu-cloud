@@ -16,10 +16,11 @@ import stat
 import struct
 import sys
 import tomllib
+from collections.abc import Callable
 from contextlib import ExitStack, contextmanager
 from dataclasses import asdict
 from pathlib import Path
-from typing import Any, NoReturn
+from typing import Any, NoReturn, cast
 from uuid import UUID, uuid4
 
 from gpu_platform_agent.kubernetes_http import KubernetesHTTPS
@@ -559,7 +560,86 @@ def _retain_after_input_loss(driver, retained) -> NoReturn:
             driver.stop_frontend()
     except BaseException:
         pass  # No retry, kill, new lookup or credential-bearing error output.
-    _retain_uncertain_originals(retained)
+    cast(Callable[..., NoReturn], _retain_uncertain_originals)(retained)
+
+
+def infrastructure_native_access(value):
+    """Exact pre-reservation infrastructure GETs, never FD/owner/fence authority.
+
+    The original native infrastructure still validates process/cgroup custody
+    and complete Pod/container/DaemonSet bindings at use. This only prevents a
+    missing cross-namespace read permission or replaced UID from failing AFTER
+    central admission. No name discovery, privilege grant or cached Ready.
+    """
+    from gpu_platform_evidence.runtime_gpu_infrastructure import declaration
+
+    value = declaration(json.loads(canonical(value)))
+    targets: dict[str, dict[str, Any]] = {}
+    for member in value["participants"]:
+        if member["role"] == "nvidia-persistenced":
+            continue  # Original PID1/unit proof, not a Kubernetes object.
+        binding = member["binding"]
+        namespace = binding["namespace"]
+        for group, resource, name, ns, path, uid in (
+            (
+                "",
+                "namespaces",
+                namespace,
+                "",
+                "/api/v1/namespaces/" + namespace,
+                binding["namespace_uid"],
+            ),
+            (
+                "",
+                "pods",
+                binding["pod_name"],
+                namespace,
+                f"/api/v1/namespaces/{namespace}/pods/{binding['pod_name']}",
+                binding["pod_uid"],
+            ),
+            (
+                "apps",
+                "daemonsets",
+                binding["daemonset_name"],
+                namespace,
+                f"/apis/apps/v1/namespaces/{namespace}/daemonsets/{binding['daemonset_name']}",
+                binding["daemonset_uid"],
+            ),
+        ):
+            attrs = dict(group=group, resource=resource, name=name, verb="get")
+            if ns:
+                attrs["namespace"] = ns
+            candidate = dict(attributes=attrs, uid=uid)
+            stage_check(path not in targets or targets[path] == candidate)
+            targets[path] = candidate
+    checks = [
+        dict(attributes=targets[path]["attributes"], allowed=True) for path in sorted(targets)
+    ]
+    gets = [dict(path=path, uid=targets[path]["uid"]) for path in sorted(targets)]
+    namespaces = sorted(
+        {
+            m["binding"]["namespace"]
+            for m in value["participants"]
+            if m["role"] != "nvidia-persistenced"
+        }
+    )
+    for namespace in namespaces:
+        for group, resource, verb in (
+            ("", "pods", "get"),
+            ("", "pods", "list"),
+            ("", "pods", "watch"),
+            ("", "pods/exec", "create"),
+            ("", "secrets", "get"),
+            ("apps", "daemonsets", "get"),
+            ("apps", "daemonsets", "list"),
+        ):
+            checks.append(
+                dict(
+                    attributes=dict(group=group, resource=resource, namespace=namespace, verb=verb),
+                    allowed=False,
+                )
+            )
+    return checks, gets
 
 
 def review_native_access(upstream, subject, checks, gets):
@@ -637,6 +717,13 @@ def _main(v, stage_fd, stage_pin):
     prepared_image_inputs = first_image_inputs(v)  # Preserve the original first-image rejection.
     prepared_runtime_config = first_runtime_config(v)
     first_bootstrap_transport_inputs(v)  # Still before private writes or host effects.
+    infrastructure_checks, infrastructure_gets = infrastructure_native_access(
+        v["static"]["infrastructure"]
+    )
+    stage_check(
+        v["static"]["infrastructure"]["scope"]
+        == {k: v["target"][k] for k in ("cluster_uid", "node_uid", "boot_id")}
+    )
     prefix = Path(v["prefix"])
     stage = Path(v["stage"])
     assert sys.prefix == str(prefix / "python") and os.getuid() == os.getgid() == 0
@@ -845,6 +932,8 @@ def _main(v, stage_fd, stage_pin):
             ),
         ]:
             gets.append(dict(path=path, uid=want))
+        checks.extend(infrastructure_checks)
+        gets.extend(infrastructure_gets)
         review_native_access(upstream, v["executor_subject"], checks, gets)
 
         def current():

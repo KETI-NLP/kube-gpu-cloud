@@ -1,6 +1,11 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 중지 유지 갱신 실제 수용·중앙 정렬 완료
+## v0.829 후속 현재 — 예약 뒤 권한 실패를 앞당겨 차단·최소 GET 실제 수용
+
+[구현·실제 수용·다음](operating-infrastructure-access.md) · [검증](../evidence/operating-infrastructure-access-2026-11-02.json).
+native 사전 검사와 나중 인프라 읽기의 불일치를 고쳐 중앙 예약 전에 정확한 선언/UID·권한을 검사한다. 별도 회계/상위 kubeconfig 대신 기존 owner·DB 역할·renderer/원장으로 이름 지정 GET4만 실제 설치·replay0·자기 계정 각34SSAR/10GET을 수용했다. 광범위 읽기·exec·쓰기 거절/원래 FD 검사는 유지한다. 관련147수집/실행/통과·새29·audit80·현재 전수0·GPU/host/정산0·Unknown180/GPU2/원문 보존이다. 다음은 같은 두 노드의 원래 native/인프라 제어·FD 인계·실제 실패/경쟁/재시작→실제P1→동일P2/P3/RC다. 완료 사전 검사/설치/중앙 정렬 반복·추가 GPU 필수/반복 승인·선택 확대0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 중지 유지 갱신 실제 수용·중앙 정렬 완료
 
 [실제 수용·다음](operating-central-diagnostics-acceptance.md) · [검증](../evidence/operating-central-diagnostics-acceptance-2026-11-02.json).
 보정933/5dc8 중앙 offline 빌드/공식검사/기존 TLS import·CPU smoke/5UID 정리와 실제4 Deployment/Secret 기존 CAS·Ready3/중지0·정확 replay replace0을 수용했다. 새 회계/권한·Unknown180/GPU2/원문 변경0·audit168·관련356 동일 코드/이번 재실행0·현재 전수0이다. 완료 중앙 정렬을 다시 gate로 삼지 않고 원래 native/인프라 인계→실제P1 GPU/관측/기존 비영 정산→동일P2/P3/RC로 진행한다. 같은 개발 두 노드·반복 승인/선택 확대0·첫 배포판 미완료다.

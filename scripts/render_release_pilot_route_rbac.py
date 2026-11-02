@@ -77,6 +77,156 @@ def pinned(values: list[str], *, pair=False) -> list[dict[str, str]]:
     return result
 
 
+def _infrastructure_reads(args, namespace, namespace_uid, account_uid, cluster_uid):
+    """Named infrastructure reads for the SAME executor, never GPU authority."""
+    check(
+        getattr(args, "runtime_class", None) is None, "infrastructure reads exclude runtime grants"
+    )
+    infrastructure = pinned([args.infrastructure_namespace])[0]
+    infrastructure["uid"] = str(UUID(infrastructure["uid"]))
+    check(infrastructure["name"] != namespace, "isolated infrastructure namespace required")
+    pods = pinned(getattr(args, "infrastructure_pod", []), pair=True)
+    daemonsets = pinned(getattr(args, "infrastructure_daemonset", []), pair=True)
+    check(0 < len(pods) <= 32 and 0 < len(daemonsets) <= 16, "bounded infrastructure pins required")
+    for values in (pods, daemonsets):
+        check(
+            all(p["namespace"] == infrastructure["name"] for p in values),
+            "infrastructure namespace mismatch",
+        )
+        check(len({p["name"] for p in values}) == len(values), "conflicting infrastructure names")
+        for p in values:
+            p["uid"] = str(UUID(p["uid"]))
+        values.sort(key=lambda p: p["name"])
+    identity = dict(
+        cluster_uid=cluster_uid,
+        namespace_uid=namespace_uid,
+        account_uid=account_uid,
+        infrastructure=infrastructure,
+        pods=pods,
+        daemonsets=daemonsets,
+    )
+    suffix = hashlib.sha256(
+        json.dumps(identity, sort_keys=True, separators=(",", ":")).encode()
+    ).hexdigest()[:12]
+    labels = {
+        "app.kubernetes.io/name": "gpu-platform",
+        "app.kubernetes.io/component": "infrastructure-read-rbac",
+        "gpu-platform.example/execution-namespace-uid": namespace_uid,
+    }
+    subject = {"kind": "ServiceAccount", "name": "agent-execution", "namespace": namespace}
+    items: list[dict] = []
+    for kind, role_name, ns, rules in (
+        (
+            "Role",
+            "gp-infrastructure-read-" + suffix,
+            infrastructure["name"],
+            [
+                dict(
+                    apiGroups=[""],
+                    resources=["pods"],
+                    resourceNames=[p["name"] for p in pods],
+                    verbs=["get"],
+                ),
+                dict(
+                    apiGroups=["apps"],
+                    resources=["daemonsets"],
+                    resourceNames=[p["name"] for p in daemonsets],
+                    verbs=["get"],
+                ),
+            ],
+        ),
+        (
+            "ClusterRole",
+            "gp-infrastructure-namespace-" + suffix,
+            None,
+            [
+                dict(
+                    apiGroups=[""],
+                    resources=["namespaces"],
+                    resourceNames=[infrastructure["name"]],
+                    verbs=["get"],
+                ),
+            ],
+        ),
+    ):
+        metadata = dict(name=role_name, labels=dict(labels))
+        if ns:
+            metadata["namespace"] = ns
+        items.extend(
+            [
+                dict(
+                    apiVersion="rbac.authorization.k8s.io/v1",
+                    kind=kind,
+                    metadata=metadata,
+                    rules=rules,
+                ),
+                dict(
+                    apiVersion="rbac.authorization.k8s.io/v1",
+                    kind=kind + "Binding",
+                    metadata=dict(metadata),
+                    subjects=[dict(subject)],
+                    roleRef=dict(apiGroup="rbac.authorization.k8s.io", kind=kind, name=role_name),
+                ),
+            ]
+        )
+
+    def wire(values):
+        return (
+            json.dumps(
+                dict(apiVersion="v1", kind="List", items=values),
+                sort_keys=True,
+                separators=(",", ":"),
+            ).encode()
+            + b"\n"
+        )
+
+    raw, bindings = wire(items), wire(items[1::2])
+    receipt = dict(
+        contract="gpu-platform-release-pilot-route-rbac/v4",
+        member_graph_only=True,
+        infrastructure_get_only=True,
+        runtime_class_get_only=False,
+        cluster_uid=cluster_uid,
+        product_namespace=namespace,
+        product_namespace_uid=namespace_uid,
+        route_service_account="agent-execution",
+        route_service_account_uid=account_uid,
+        execution_namespace=namespace,
+        execution_namespace_uid=namespace_uid,
+        queue=name(args.queue),
+        nodes=[],
+        dns_service=None,
+        controllers=[],
+        webhooks=[],
+        infrastructure_namespace=infrastructure,
+        infrastructure_pods=pods,
+        infrastructure_daemonsets=daemonsets,
+        objects=[
+            dict(
+                kind=i["kind"], namespace=i["metadata"].get("namespace"), name=i["metadata"]["name"]
+            )
+            for i in items
+        ],
+        manifest_sha256=hashlib.sha256(raw).hexdigest(),
+        binding_manifest_sha256=hashlib.sha256(bindings).hexdigest(),
+        secret_read=False,
+        pod_exec=False,
+        pod_create_delete=False,
+        namespace_or_rbac_write=False,
+        lws_create_delete_scope=None,
+        actual_apply_performed=False,
+    )
+    receipt_raw = json.dumps(receipt, sort_keys=True, separators=(",", ":")).encode() + b"\n"
+    output = private_directory(Path(args.output_directory))
+    for filename, value in [
+        ("route-rbac.json", raw),
+        ("route-bindings.json", bindings),
+        ("receipt.json", receipt_raw),
+    ]:
+        write_new(output / filename, value)
+    return {**receipt, "receipt_sha256": hashlib.sha256(receipt_raw).hexdigest()}
+
+
 def _member_reads(args) -> dict:
     """Only the missing member-graph GETs; never route/execution authority."""
     namespace = name(args.execution_namespace)
@@ -94,6 +244,13 @@ def _member_reads(args) -> dict:
         and not getattr(args, "webhook", [])
         and getattr(args, "dns_service", None) is None,
         "member reads require the original execution account and no route privileges",
+    )
+    if getattr(args, "infrastructure_namespace", None) is not None:
+        return _infrastructure_reads(args, namespace, namespace_uid, account_uid, cluster_uid)
+    check(
+        not getattr(args, "infrastructure_pod", [])
+        and not getattr(args, "infrastructure_daemonset", []),
+        "infrastructure namespace required",
     )
     check(type(args.runtime_class) is str, "one scoped RuntimeClass required")
     runtime = pinned([args.runtime_class])[0]
@@ -215,6 +372,12 @@ def render(args) -> dict:
     check(type(member_reads) is bool, "explicit member read selection required")
     if member_reads:
         return _member_reads(args)
+    check(
+        getattr(args, "infrastructure_namespace", None) is None
+        and not getattr(args, "infrastructure_pod", [])
+        and not getattr(args, "infrastructure_daemonset", []),
+        "infrastructure requires member-only selection",
+    )
     cluster_uid = str(UUID(args.cluster_uid))
     product_namespace_uid = str(UUID(args.product_namespace_uid))
     route_service_account_uid = str(UUID(args.route_service_account_uid))
@@ -542,6 +705,13 @@ def main() -> None:
     parser.add_argument("--consumer-identity-names", action="store_true")
     parser.add_argument("--runtime-class", metavar="NAME=UID")
     parser.add_argument("--member-graph-only", action="store_true")
+    parser.add_argument("--infrastructure-namespace", metavar="NAME=UID")
+    parser.add_argument(
+        "--infrastructure-pod", action="append", default=[], metavar="NAMESPACE/NAME=UID"
+    )
+    parser.add_argument(
+        "--infrastructure-daemonset", action="append", default=[], metavar="NAMESPACE/NAME=UID"
+    )
     parser.add_argument("--node", action="append", default=[], metavar="NAME=UID")
     parser.add_argument("--dns-service", metavar="NAMESPACE/NAME=UID")
     parser.add_argument("--controller", action="append", default=[], metavar="NAMESPACE/NAME=UID")

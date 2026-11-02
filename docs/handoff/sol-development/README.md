@@ -1,6 +1,11 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 중앙933/5dc8 실제 정렬·중지0/원문 보존 수용
+## v0.829 후속 현재 — 예약 전 인프라 검사·실제 GET 권한 연결 완료
+
+[구현·실제 구분·다음](../../design/operating-infrastructure-access.md) · [검증](../../evidence/operating-infrastructure-access-2026-11-02.json).
+예약 뒤 인프라 권한 실패를 사전 선언/UID·SSAR/current로 앞당겼다. 기존 owner/DB 역할·renderer/원장으로 지정 GET4 실제 설치/replay0/별도 verify·필수7 허용/위험7 거절·자기 계정 두 노드 각34SSAR/10GET을 수용했다. 관련6파일147수집/실행/통과·새29·Ruff6/mypy4·audit80·현재 전수0다. 공식GET4/source3/옛401×4/92파일·Unknown180/GPU2/제품/중지0/가드2 유지·GPU/물리 인계/정산0이다. 다음 P1-O3/R2 원래 native/인프라 제어·FD 인계·실제 실패/경쟁/재시작→실제P1→동일P2/P3/RC·완료 설치/중앙 정렬 반복0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 중앙933/5dc8 실제 정렬·중지0/원문 보존 수용
 
 [실제 결과·다음](../../design/operating-central-diagnostics-acceptance.md) · [검증](../../evidence/operating-central-diagnostics-acceptance-2026-11-02.json).
 보정 중앙 offline933/CLI27/help3·TLS import/ref-content·CPU smoke/5UID 정리·원래5대상 UID/CAS·Ready3/user-worker0·Secret/분리 DB 역할·replay replace0을 수용했다. 공식GET4/source3/옛401×4/92파일·Unknown180/GPU2/gateway0/가드2 보존·audit168·관련356 동일 코드/이번 재실행0·현재 전수0·GPU/정산0이다. 다음 P1-O3/R2 원래 native/인프라 제어 인계·실패/경쟁/재시작→실제P1→동일P2/P3/RC다. 완료 중앙 정렬/설치/FIRST/source CAS/metadata 반복0·첫 배포판 미완료다.

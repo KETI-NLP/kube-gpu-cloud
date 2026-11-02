@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 중앙/node933/5dc8 일치·user-worker0 실제 유지
+## v0.829 후속 현재 — 이름 지정 인프라 GET4 보존·원래 환경/Unknown 유지
+
+[영향·정리·다음](../../design/operating-infrastructure-access.md) · [검증](../../evidence/operating-infrastructure-access-2026-11-02.json).
+기존 agent-execution에 gpu-operator namespace1/Pod4/DaemonSet2의 이름 지정 GET만 허용하는 Role/Binding·ClusterRole/Binding4를 원래 owner/현재 DB 역할/UID 원장으로 설치·보존했다. replay 생성/삭제0·독립 verify·자기 계정 두 노드 전체 사전 검사 통과다. Secret/list/watch/exec/쓰기 거절·원래 FD/cgroup 검사는 유지한다. 정리는 기존 catalog의 원래 UID 조건 철회 경로이며 이름만으로 지우지 않는다.
+중앙/노드933/5dc8·API/DB/PVC·user-worker0/gateway0/가드2·source3/옛401×4·원문92파일·Unknown6/보류180/청구0/GPU예약2 유지다. 단기 토큰3은 메모리만 사용·저장/출력0·host/GPU/BPF/driver/reset/재부팅/DB 쓰기0다. 관련147통과·새29·audit80·현재 전수0·이번 권한 수용은 물리 인계/반환 권위가 아니다. 다음 원래 native/인프라 제어·FD 인계/실제 실패·경쟁·재시작→실제P1→동일P2/P3/RC·완료 설치 반복0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 중앙/node933/5dc8 일치·user-worker0 실제 유지
 
 [환경·영향·다음](../../design/operating-central-diagnostics-acceptance.md) · [검증](../../evidence/operating-central-diagnostics-acceptance-2026-11-02.json).
 제품 중앙 image는 `gpu-platform-pilot-runtime:local-v0829-operating-5dc8eb4f902a`/config ID `sha256:94b19cd2f3e2fea1aa8da5c7d138a45e31ffade8ee84160b8bd2a9e500029196`로 실제 갱신됐다. 원래4 Deployment UID/Secret 비-release 자료·분리 역할 유지·Ready3/user-worker0·replay replace0·노드 source3/옛401×4/92파일·Unknown180/GPU2/gateway0/가드2 보존이다. import/CPU smoke 원래5UID는 정리·새 image/원문은 보존했다. API 등 CPU Pod가 교체됐으므로 과거 Pod UID를 현재 대상으로 채택하지 않는다. DB/PVC·RBAC·GPU/driver/reset/reboot 변경0·audit168·관련356 동일 코드/이번 재실행0·현재 전수0다. 다음 원래 native/인프라 인계→실제P1→동일P2/P3/RC·완료 중앙 정렬 반복0·첫 배포판 미완료다.

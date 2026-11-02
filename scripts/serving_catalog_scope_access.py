@@ -60,6 +60,22 @@ def objects(target, bodies, token):
 
 def dependency_pins(target):
     if target.get("member_graph_only") is True:
+        if target.get("infrastructure_get_only") is True:
+            ns = target["infrastructure_namespace"]
+            return [
+                dict(path="/api/v1/namespaces/" + ns["name"], uid=ns["uid"]),
+                *[
+                    dict(
+                        path=f"{base}/namespaces/{p['namespace']}/{resource}/{p['name']}",
+                        uid=p["uid"],
+                    )
+                    for base, resource, values in [
+                        ("/api/v1", "pods", target["infrastructure_pods"]),
+                        ("/apis/apps/v1", "daemonsets", target["infrastructure_daemonsets"]),
+                    ]
+                    for p in values
+                ],
+            ]
         pin = target["runtime_class"]
         return [{"path": "/apis/node.k8s.io/v1/runtimeclasses/" + pin["name"], "uid": pin["uid"]}]
     result = []
@@ -196,7 +212,12 @@ def prepare(args):
     )
     target, bodies = route._rendered(args.route_directory)
     owner._check(
-        target.get("runtime_class_get_only") is True
+        (
+            target.get("infrastructure_get_only") is True
+            and target.get("member_graph_only") is True
+            and target["contract"].endswith("/v4")
+        )
+        or target.get("runtime_class_get_only") is True
         and (
             (target.get("member_graph_only") is True and target["contract"].endswith("/v3"))
             or (target.get("resource_budget_reads") is True and target["contract"].endswith("/v2"))

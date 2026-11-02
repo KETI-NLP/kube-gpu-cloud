@@ -6,6 +6,7 @@ import inspect
 from types import SimpleNamespace
 
 import pytest
+from test_runtime_gpu_infrastructure import declared
 
 from scripts import runtime_first_serving as serving
 from scripts import runtime_original_native_frame as native
@@ -23,6 +24,125 @@ GETS = [
     dict(path="/api/v1/nodes/TEST-node", uid="TEST-node-uid"),
     dict(path="/api/v1/namespaces/TEST-user", uid="TEST-namespace-uid"),
 ]
+
+
+def test_infrastructure_exact_named_reads_are_detached_and_not_custody():
+    value = declared()
+    original = copy.deepcopy(value)
+    checks, gets = native.infrastructure_native_access(value)
+    assert value == original
+    assert len(gets) == 5 and len(checks) == 12
+    assert len({item["path"] for item in gets}) == 5
+    positives = [row["attributes"] for row in checks if row["allowed"]]
+    assert len(positives) == 5
+    assert all(row["verb"] == "get" and row["name"] for row in positives)
+    assert {row["resource"] for row in positives} == {"namespaces", "pods", "daemonsets"}
+    assert all(row["namespace"] == "gpu-operator" for row in positives if "namespace" in row)
+    assert not any("source" in row or "pid" in row or "authority" in row for row in gets)
+    checks[0]["attributes"]["name"] = "foreign"
+    gets[0]["uid"] = "foreign"
+    assert native.infrastructure_native_access(value) != (checks, gets)
+    assert value == original
+
+
+def test_persistenced_uses_original_unit_not_a_new_Kubernetes_exception():
+    value = declared()
+    value["participants"] = [m for m in value["participants"] if m["role"] == "nvidia-persistenced"]
+    assert native.infrastructure_native_access(value) == ([], [])
+
+
+@pytest.mark.parametrize("conflict", ["namespace", "daemonset"])
+def test_infrastructure_rejects_conflicting_UID_for_one_named_dependency(conflict):
+    value = declared()
+    a, b = [m["binding"] for m in value["participants"] if m["role"] != "nvidia-persistenced"]
+    if conflict == "namespace":
+        b["namespace_uid"] = "77777777-7777-4777-8777-777777777777"
+    else:
+        b["daemonset_name"] = a["daemonset_name"]
+    original = copy.deepcopy(value)
+    with pytest.raises(ValueError):
+        native.infrastructure_native_access(value)
+    assert value == original
+
+
+class InfrastructureAccessTLS:
+    """Explicit TEST SAR/GET responses; not actual identity or GPU evidence."""
+
+    def __init__(self, checks, gets, fault=None):
+        self.checks, self.gets, self.fault = checks, gets, fault
+        self.calls = []
+
+    def request(self, method, path, body=None):
+        self.calls.append((method, path))
+        if path.endswith("/selfsubjectreviews"):
+            return dict(
+                apiVersion="authentication.k8s.io/v1",
+                kind="SelfSubjectReview",
+                status=dict(userInfo=dict(username=SUBJECT)),
+            )
+        if path.endswith("/selfsubjectaccessreviews"):
+            attrs = body["spec"]["resourceAttributes"]
+            want = next(row["allowed"] for row in self.checks if row["attributes"] == attrs)
+            if self.fault == "missing-infra-get" and attrs["resource"] == "daemonsets" and want:
+                want = False
+            if self.fault == "broad-infra-get" and not want and attrs["verb"] == "get":
+                want = True
+            return dict(
+                apiVersion="authorization.k8s.io/v1",
+                kind="SelfSubjectAccessReview",
+                spec=copy.deepcopy(body["spec"]),
+                status=dict(allowed=want),
+            )
+        pin = next(row for row in self.gets if row["path"] == path)
+        return dict(
+            metadata=dict(
+                name=path.rsplit("/", 1)[1],
+                uid="foreign" if self.fault == "replaced-infra" else pin["uid"],
+            )
+        )
+
+
+@pytest.mark.parametrize("fault", ["missing-infra-get", "broad-infra-get", "replaced-infra"])
+def test_pre_reservation_infrastructure_access_rejects_missing_broad_or_replaced(fault):
+    checks, gets = native.infrastructure_native_access(declared())
+    port = InfrastructureAccessTLS(checks, gets)
+    assert native.review_native_access(port, SUBJECT, checks, gets) is None
+    port.fault = fault
+    with pytest.raises(ValueError):
+        native.review_native_access(port, SUBJECT, checks, gets)
+    assert all(
+        method == "GET" or path.endswith(("/selfsubjectreviews", "/selfsubjectaccessreviews"))
+        for method, path in port.calls
+    )
+
+
+def test_infrastructure_input_validation_precedes_private_writes_and_ready_reuses_checks():
+    tree = ast.parse(inspect.getsource(native._main))
+    calls = [n for n in ast.walk(tree) if isinstance(n, ast.Call)]
+    validation = next(
+        n
+        for n in calls
+        if isinstance(n.func, ast.Name) and n.func.id == "infrastructure_native_access"
+    )
+    first_write = min(
+        n.lineno for n in calls if isinstance(n.func, ast.Name) and n.func.id == "write"
+    )
+    assert validation.lineno < first_write
+    initial_review = min(
+        n.lineno
+        for n in calls
+        if isinstance(n.func, ast.Name) and n.func.id == "review_native_access"
+    )
+    extensions = [
+        n
+        for n in calls
+        if isinstance(n.func, ast.Attribute)
+        and n.func.attr == "extend"
+        and isinstance(n.func.value, ast.Name)
+        and n.func.value.id in {"checks", "gets"}
+    ]
+    assert len(extensions) == 2 and all(n.lineno < initial_review for n in extensions)
+    assert {n.args[0].id for n in extensions} == {"infrastructure_checks", "infrastructure_gets"}
 
 
 class TLSFixture:

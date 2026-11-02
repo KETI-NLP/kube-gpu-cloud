@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 중앙 정렬 실제 수용 완료·원래 native 인계 잔여
+## v0.829 후속 현재 — 인프라 사전 권한 연결 완료·원래 제어/FD 인계 잔여
+
+[구현·실제 수용·다음](../../design/operating-infrastructure-access.md) · [검증](../../evidence/operating-infrastructure-access-2026-11-02.json).
+누락된 gpu-operator 읽기를 예약 전 선언/UID·SSAR/current에 합쳤다. 기존 owner/DB 역할·불변 원장으로 이름 지정 GET4 실제 설치·replay POST0/DELETE0·verify·자기 계정 두 노드 각34SSAR/10GET을 수용했다. 관련6파일147수집/실행/통과·새29·audit80·현재 전수0·실제 GPU/물리 권위/정산0·Unknown180/GPU2/원문/제품 보존이다.
+**다음 필수 P1-O3/R2:** 같은 두 노드 원래 native/인프라 제어·FD의 prospective 인계와 실제 실패/경쟁/재시작→사용자 LWS/GPU/NRI/raw/archive/headACK·독립 allocation/반환 심사/기존 비영 정산·다중노드→동일P2/P3/RC다. 완료 사전 검사/설치/중앙 정렬·metadata 반복·Unknown 강제 해제/별칭 우회·반복 승인/선택 확대0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 중앙 정렬 실제 수용 완료·원래 native 인계 잔여
 
 [실제 수용·남은 조건](../../design/operating-central-diagnostics-acceptance.md) · [검증](../../evidence/operating-central-diagnostics-acceptance-2026-11-02.json).
 같은933/5dc8 중앙 offline검사/import/CPU smoke/5UID 정리·원래5대상 CAS·Ready3/중지0·replay replace0·독립 source3/공식GET4/Unknown180/GPU2/92파일 보존을 수용했다. audit168·관련356 동일 코드/이번 재실행0·현재 전수0·GPU/관측/비영 정산0이다.
