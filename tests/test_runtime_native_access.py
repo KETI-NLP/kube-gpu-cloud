@@ -289,6 +289,7 @@ def poll_environment(fault=None, *, activated=False, run_attempted=False):
         return lambda *a, **k: calls.append((label, a, k))
 
     env = dict(
+        infrastructure_preparation=SimpleNamespace(current=note("infrastructure")),
         image_child=SimpleNamespace(run_attempted=run_attempted, check_images=note("images")),
         driver=SimpleNamespace(activation_attempted=True, start_attempted=False)
         if activated
@@ -317,6 +318,7 @@ def test_actual_poll_rechecks_but_close_never_needs_fresh_creation_permission():
     port, env, calls = poll_environment()
     exec(branch("poll"), env)
     assert [c[0] for c in calls] == [
+        "infrastructure",
         "images",
         "normal",
         "custody",
@@ -332,7 +334,7 @@ def test_actual_poll_rechecks_but_close_never_needs_fresh_creation_permission():
     calls.clear()
     with pytest.raises(ValueError):
         exec(branch("poll"), env)
-    assert [c[0] for c in calls] == ["images", "normal"]
+    assert [c[0] for c in calls] == ["infrastructure", "images", "normal"]
     # Actual close branch ends in break, so compile it in a one-iteration loop.
     tree = ast.parse(inspect.getsource(native._main))
     close = next(
@@ -364,7 +366,7 @@ def test_post_activation_poll_keeps_original_handoff_guards_without_requiring_ol
     port, env, calls = poll_environment(activated=True, run_attempted=run_attempted)
     exec(branch("poll"), env)
     assert len(port.calls) == 7
-    assert [c[0] for c in calls] == ([] if run_attempted else ["images"]) + [
+    assert [c[0] for c in calls] == ["infrastructure"] + ([] if run_attempted else ["images"]) + [
         "custody",
         "view",
         "manager",
@@ -372,6 +374,29 @@ def test_post_activation_poll_keeps_original_handoff_guards_without_requiring_ol
         "answer",
     ]
     assert calls[-2][2] == dict(require_empty=False)
+
+
+@pytest.mark.parametrize("activated", [False, True])
+def test_lost_infrastructure_handles_reject_poll_before_other_IO(activated):
+    port, env, calls = poll_environment(activated=activated)
+
+    def lost():
+        raise ValueError("TEST original infrastructure lost")
+
+    env["infrastructure_preparation"] = SimpleNamespace(current=lost)
+    with pytest.raises(ValueError):
+        exec(branch("poll"), env)
+    assert calls == [] and port.calls == []
+
+
+def test_lost_infrastructure_rejects_bind_before_any_member_or_attempt_change():
+    def lost():
+        raise ValueError("TEST original infrastructure lost")
+
+    env = dict(infrastructure_preparation=SimpleNamespace(current=lost))
+    with pytest.raises(ValueError):
+        exec(branch("bind"), env)
+    assert "bind_attempted" not in env and "driver" not in env
 
 
 @pytest.mark.parametrize("late", [False, True])

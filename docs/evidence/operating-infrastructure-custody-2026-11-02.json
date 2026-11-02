@@ -1,0 +1,70 @@
+{
+  "date": "2026-11-02",
+  "base_commit": "a2b48790b07ff008dfb6264dbd5f3f040f245f83",
+  "scope": "P1-O3/R2 original read-only infrastructure handles before central reservation",
+  "implementation": {
+    "same_64KiB_declaration_bound_as_native_owner": true,
+    "same_original_process_cgroup_and_PID1_stream_retained": true,
+    "pre_ready_current_poll_bind_checks": true,
+    "partial_and_close_failure_attempt_all_own_readonly_handles_once": true,
+    "fork_current_and_close_rejected": true,
+    "later_original_owner_infrastructure_checks_preserved": true,
+    "new_owner_GPU_boundary_or_accountant": false
+  },
+  "final_related": {
+    "whole_files": 6,
+    "collected": 375,
+    "executed": 375,
+    "passed": 375,
+    "new_tests": 29,
+    "failure": 0,
+    "error": 0,
+    "skipped": 0,
+    "duplicate": 0,
+    "tmp_PG_pidfiles": 0,
+    "separate_collection": 375,
+    "separate_collection_executed": 0,
+    "warnings": 2
+  },
+  "quality": {"ruff_check_files": 3, "ruff_format_files": 3, "mypy_files": 1},
+  "actual": {
+    "nodes": 2,
+    "participants_per_node": 3,
+    "exact_final_class_source_executed_in_same_RO_helpers_memory": true,
+    "original_PID1_stream_and_same_handles_current": true,
+    "valid_but_stale_unit_InvocationID_rejected": true,
+    "own_readonly_handles_closed": true,
+    "host_unit_start_stop_requests": 0,
+    "host_GPU_BPF_DB_Unknown_changes": 0,
+    "entire_native_startup_ready_close_rerun": 0,
+    "new_native_owner_or_physical_settlement_authority": false,
+    "official_CLI_GETs": 4,
+    "current_source_revision3": 4,
+    "old_source_credentials_401": 4,
+    "original_files_verified": 92
+  },
+  "preserved": {
+    "Unknown_revision": 6,
+    "reservation_active": true,
+    "held_microcredits": "180",
+    "charged_microcredits": "0",
+    "reserved_GPU_each_bucket": 2,
+    "product_API_DB_PVC_and_paused_consumers": true,
+    "existing_named_GET_grants": 4,
+    "SQL001_066_uv_lock_original11_frozen45": true,
+    "legacy35DB_started_or_migrated": false,
+    "node_and_central_933_5dc8_payload_changed": false
+  },
+  "intermediate_counts_and_probes_summed_or_promoted_into_final": false,
+  "private_evidence_root": ".local/regression-evidence/operating-infrastructure-custody-20261102",
+  "audit_references": 56,
+  "audit_sha256": "f44230f044f054ac7da8cc37805d61572daeae814464c7f0d6d53ae0ff20cdb2",
+  "previous_full_audit_sha256": "9b1831a16de4fd796bebd6cbb2f03be825394b1e6ca43448651afb9de7e05ac2",
+  "next": [
+    "current 5dc8 source3 artifact inputs through existing original author and full packet validation, not old 45e source2 packet reuse",
+    "actual whole native preparation current close and original native infrastructure control handoff with failure race restart",
+    "actual GPU LWS NRI archive headACK independent review existing nonzero settlement multi-node then same-install P2 P3 RC"
+  ],
+  "current_full_project_collection_or_regression": false,
+  "first_release_complete": false
+}

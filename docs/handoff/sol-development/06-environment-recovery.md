@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 이름 지정 인프라 GET4 보존·원래 환경/Unknown 유지
+## v0.829 후속 현재 — 읽기 전용 원래 핸들 준비·현재 설치/원문 유지
+
+[환경·경계·다음](../../design/operating-infrastructure-custody.md) · [검증](../../evidence/operating-infrastructure-custody-2026-11-02.json).
+예약 전 준비 객체는 원래 PID1 private stream·프로세스/cgroup 핸들만 보유하며 자기 읽기 전용 핸들만 닫는다. 프로세스/관리자 교체 시 재구성·서비스 중지·owner/GPU 권위 부여0이다. 같은 W1/Spark RO helper에서 최종 원문·각 인프라3개·같은 핸들 current/틀린 unit 신원 거절을 실제 검증했으나 전체 native startup 재실행은0이다.
+현재 실제 설치/중앙933/5dc8·source4 revision3/옛401×4·GET 권한4/제품 API/DB/PVC/중지0/가드2·원문92파일·Unknown6/보류180/청구0/GPU2 보존·host/GPU/BPF/driver/reset/DB 변경0·관련375통과/새29·audit56·현재 전수0다. 기존 전체 bootstrap 입력은45e/source2라 현재 시험에 혼용하지 않는다. 다음은 현재 설치 입력을 기존 author/packet에 연결→전체 native 수명/원래 제어 인계→실제P1→동일P2/P3/RC·완료 설치/FIRST/source CAS 반복0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 이름 지정 인프라 GET4 보존·원래 환경/Unknown 유지
 
 [영향·정리·다음](../../design/operating-infrastructure-access.md) · [검증](../../evidence/operating-infrastructure-access-2026-11-02.json).
 기존 agent-execution에 gpu-operator namespace1/Pod4/DaemonSet2의 이름 지정 GET만 허용하는 Role/Binding·ClusterRole/Binding4를 원래 owner/현재 DB 역할/UID 원장으로 설치·보존했다. replay 생성/삭제0·독립 verify·자기 계정 두 노드 전체 사전 검사 통과다. Secret/list/watch/exec/쓰기 거절·원래 FD/cgroup 검사는 유지한다. 정리는 기존 catalog의 원래 UID 조건 철회 경로이며 이름만으로 지우지 않는다.

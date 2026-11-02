@@ -1,4 +1,10 @@
-# v0.829 후속 현재 — 예약 전 인프라 검사·실제 GET4/전체 자기 권한 수용
+# v0.829 후속 현재 — 원래 인프라 핸들 예약 전 준비·두 노드 실제 구성요소 수용
+
+[구현·실제 수준·다음](operating-infrastructure-custody.md) · [검증](../evidence/operating-infrastructure-custody-2026-11-02.json).
+기존 시작 프레임에 원래 pidfd/실행 파일/cgroup·PID1 unit의 읽기 전용 준비와 current/poll/bind 재검사를 연결했다. 부분/close 실패·fork 거절·기존 정리 경계 유지·관련6전체파일 **375수집/375실행/375통과·신규29**·별도 수집375/실행0·실패/오류/skip/중복/잔여PG0·Ruff3/mypy1·audit56·현재 전수0다. 같은 두 RO helper에서 최종 클래스 원문·각 인프라3개/원래 PID1·같은 핸들 current/틀린 유효 unit 신원 거절/자기 정리를 실제 확인했다. 전체 native startup 재실행·새 owner·host/GPU/물리 권위/정산0·공식GET4/source3/옛401×4/92파일·Unknown180/GPU2/제품/중지0/가드2/GET4 보존이다.
+다음 필수 **P1-O3/R2:** 이전45e/source2 전체 packet을 재사용하지 않고 현재5dc8/source3 입력을 기존 author/packet으로 연결→새 검사를 포함한 전체 native 준비/current/close·원래 인프라 제어 인계/실제 실패·경쟁·재시작→같은 개발 GPU의 실제P1·기존 비영 정산/다중노드→동일P2/P3/RC다. 완료 설치/FIRST/source CAS·중앙 정렬 반복/Unknown 강제 해제/별칭 우회/추가 GPU 요구/선택 확대0·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 예약 전 인프라 검사·실제 GET4/전체 자기 권한 수용
 
 [구현·실제 구분·다음](operating-infrastructure-access.md) · [검증](../evidence/operating-infrastructure-access-2026-11-02.json).
 중앙 예약 뒤에야 발견되던 gpu-operator 읽기 누락을 사전 선언/UID·SSAR/current에 연결했다. 기존 renderer/catalog owner·현재 DB 역할·불변 원장으로 이름 지정 GET 권한4개를 실제 설치·replay POST0/DELETE0·별도 verify했다. 실제 계정 GET7 거절→허용/위험7 거절 유지·두 노드 전체 자기 SSAR34/GET10씩·SSR4/SSAR82/GET20 수용이다. 관련6전체파일 **147수집/147실행/147통과·신규29**·별도 수집147/실행0·실패/오류/skip/중복/잔여PG0·Ruff6/mypy4·audit80·현재 전수0다. 공식GET4/source3/옛401×4/92파일·Unknown6/보류180/청구0/GPU2·제품/중지0/가드2 보존·host/GPU/물리 권위/정산0이다.

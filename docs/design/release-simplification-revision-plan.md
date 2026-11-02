@@ -1,6 +1,11 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 예약 뒤 권한 실패를 앞당겨 차단·최소 GET 실제 수용
+## v0.829 후속 현재 — 원래 핸들 실패도 예약 전 준비로 이동
+
+[구현·실제 수준·다음](operating-infrastructure-custody.md) · [검증](../evidence/operating-infrastructure-custody-2026-11-02.json).
+후속 owner에서야 열던 원래 인프라 핸들을 기존 시작 프레임이 예약 전에 보유·재검사한다. 원래 PID1/unit·same FD/namespace/64KiB 상한·부분 정리/fork 거절을 유지하며 새로운 owner·물리 권위를 만들지 않았다. 관련375수집/실행/통과·새29·두 노드 실제 최종 클래스 구성요소 수용·audit56·현재 전수0·전체 native startup 재실행0이다. 다음 현재5dc8/source3 packet 연결→전체 native 수명/원래 제어 인계→실제P1→동일P2/P3/RC다. 완료 설치/중앙 정렬 반복·old45e/source2 packet 혼용·Unknown 우회·반복 승인/선택 확대0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 예약 뒤 권한 실패를 앞당겨 차단·최소 GET 실제 수용
 
 [구현·실제 수용·다음](operating-infrastructure-access.md) · [검증](../evidence/operating-infrastructure-access-2026-11-02.json).
 native 사전 검사와 나중 인프라 읽기의 불일치를 고쳐 중앙 예약 전에 정확한 선언/UID·권한을 검사한다. 별도 회계/상위 kubeconfig 대신 기존 owner·DB 역할·renderer/원장으로 이름 지정 GET4만 실제 설치·replay0·자기 계정 각34SSAR/10GET을 수용했다. 광범위 읽기·exec·쓰기 거절/원래 FD 검사는 유지한다. 관련147수집/실행/통과·새29·audit80·현재 전수0·GPU/host/정산0·Unknown180/GPU2/원문 보존이다. 다음은 같은 두 노드의 원래 native/인프라 제어·FD 인계·실제 실패/경쟁/재시작→실제P1→동일P2/P3/RC다. 완료 사전 검사/설치/중앙 정렬 반복·추가 GPU 필수/반복 승인·선택 확대0·첫 배포판 미완료다.

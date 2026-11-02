@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 인프라 사전 권한 연결 완료·원래 제어/FD 인계 잔여
+## v0.829 후속 현재 — 원래 핸들 사전 준비·실제 구성요소 수용·전체 수명 잔여
+
+[구현·실제 수준·다음](../../design/operating-infrastructure-custody.md) · [검증](../../evidence/operating-infrastructure-custody-2026-11-02.json).
+기존 native 프레임에 같은 원래 인프라 핸들/PID1 unit의 예약 전 준비와 current/poll/bind를 연결했다. 관련375수집/실행/통과·새29·실제 두 노드 최종 클래스/인프라3개씩·audit56·현재 전수0다. 전체 native startup 재실행/새 owner/물리 권위/host/GPU/정산0·Unknown180/GPU2/원문/제품 보존이다.
+**다음 필수 P1-O3/R2:** 현재5dc8/source3 파일·layout/key/source 입력을 기존 author/packet 검증으로 연결한다(기존 전체 packet은45e/source2). 완료 설치/FIRST/source CAS 재실행이나 old packet 혼용 없이 전체 native 준비/current/close·원래 제어 인계/실제 실패·경쟁·재시작→같은 개발 GPU의 실제 LWS/NRI/raw/headACK·독립 심사/기존 비영 정산·다중노드→동일P2/P3/RC다. Unknown 강제 해제/별칭 우회·추가 GPU 필수/반복 승인/선택 확대0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 인프라 사전 권한 연결 완료·원래 제어/FD 인계 잔여
 
 [구현·실제 수용·다음](../../design/operating-infrastructure-access.md) · [검증](../../evidence/operating-infrastructure-access-2026-11-02.json).
 누락된 gpu-operator 읽기를 예약 전 선언/UID·SSAR/current에 합쳤다. 기존 owner/DB 역할·불변 원장으로 이름 지정 GET4 실제 설치·replay POST0/DELETE0·verify·자기 계정 두 노드 각34SSAR/10GET을 수용했다. 관련6파일147수집/실행/통과·새29·audit80·현재 전수0·실제 GPU/물리 권위/정산0·Unknown180/GPU2/원문/제품 보존이다.

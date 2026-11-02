@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-02 현재 — 인프라 사전 검사·관련6파일147·실제 자기 권한 수용
+## 2026-11-02 현재 — 원래 핸들 준비·관련6파일375·실제 두 노드 구성요소
+
+[시험·실제 구분·다음](../../design/operating-infrastructure-custody.md) · [검증](../../evidence/operating-infrastructure-custody-2026-11-02.json).
+최종6전체파일375수집/실행/통과·신규29·별도 수집375/실행0·실패/오류/skip/중복/잔여PG0·경고2·source7 SHA 유지·Ruff3/mypy1·audit56·현재 전수0다.32 동시 current·교체/부분 실패·close 오류 시 전 정리·실제 fork2/부모 보존·poll 실패 선행 I/O0/bind 변경0을 검증했다. 초기364통과/5실패는 새 객체 누락 fixture 오류·초기21/중간372·374는 최종에 미가산이다.
+실제는 같은 두 RO helper에 최종 클래스 원문을 전달해 원래 PID1/인프라3개씩·같은 핸들 current·틀린 유효 InvocationID 거절/자기 정리다. 최초 음성2건의 형식 무효 값 오류는 보존·최종 수용에 미가산이다. 전체 native startup/Ready/close 재실행·host/GPU/정산0·공식GET4/source3/옛401×4/92파일/Unknown180/GPU2 유지다. 다음은 현재5dc8/source3 입력 연결과 새 검사 포함 전체 native 수명/제어 인계→실제P1→동일P2/P3/RC다.
+
+## 2026-11-02 이력 — 인프라 사전 검사·관련6파일147·실제 자기 권한 수용
 
 [시험·실제 구분·다음](../../design/operating-infrastructure-access.md) · [검증](../../evidence/operating-infrastructure-access-2026-11-02.json).
 최종6전체파일147수집/실행/통과·신규29·별도 collect-only147/실행0·실패/오류/skip/중복/잔여 임시PG0·경고2·시험 전후 source10 SHA 유지·Ruff6/mypy4·audit80·현재 전수0다. 초기52/타입 보정 전147·sandbox PG 시작 오류67통과/80오류는 최종에 미가산이다. 새/tmp PG에서 응답 유실/원장 재개·경쟁·권한 철회·UID 교체·과잉/혼합 권한 거절·원래 UID 철회를 검사했다.

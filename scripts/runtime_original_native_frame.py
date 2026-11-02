@@ -642,6 +642,118 @@ def infrastructure_native_access(value):
     return checks, gets
 
 
+class InfrastructureProcessPreparation:
+    """Retain original read-only handles BEFORE reserve, never GPU custody.
+
+    The later native owner still constructs its own OriginalGPUInfrastructure
+    and independently checks every binding. These handles cannot exempt an FD,
+    bind an owner, install a boundary, release a claim or survive reconstruction.
+    """
+
+    def __init__(self, value, scope, manager):
+        from gpu_platform_agent.runtime_gpu_infrastructure import (
+            InfrastructureKernelProcessHandle,
+            process_identity,
+        )
+        from gpu_platform_agent.runtime_sandbox_kernel import CgroupHandle, CgroupIdentity
+        from gpu_platform_agent.systemd_private_manager import thread_namespaces
+        from gpu_platform_evidence.runtime_gpu_infrastructure import declaration
+
+        self.pid, self.closed = os.getpid(), False
+        self.handles: Any = []
+        try:
+            stage_check(type(scope) is NodeScope and type(manager) is PrivateSystemdManager)
+            self.raw = canonical(declaration(json.loads(canonical(value))))
+            stage_check(len(self.raw) <= 65536)  # Same bound as the later native owner.
+            stage_check(json.loads(self.raw)["scope"] == asdict(scope))
+            stage_check(manager.host and not manager.recovery and manager.plan.scope == scope)
+            stage_check(manager.policy.original.pid == 1)
+            stage_check(manager.policy.original.boot_id == scope.boot_id)
+            self.scope, self.manager, self.namespaces = scope, manager, thread_namespaces()
+            self.manager_pin = manager, manager.channel, manager.peer, manager.bus
+            stage_check(manager.policy.original.namespaces[1:] == self.namespaces[1:])
+            manager._current()
+            for member in json.loads(self.raw)["participants"]:
+                original = process_identity(member["process"])
+                stage_check(original.pid != self.pid)
+                process = InfrastructureKernelProcessHandle(original)
+                self.handles.append((member["role"], process, None))
+                group = CgroupHandle(original.cgroup, CgroupIdentity(**member["cgroup"]))
+                self.handles[-1] = member["role"], process, group
+            self.handles = tuple(self.handles)
+            self.pin = (
+                self.pid,
+                self.scope,
+                self.raw,
+                self.manager_pin,
+                self.namespaces,
+                self.handles,
+            )
+            self.current()
+        except BaseException:
+            self.close()  # Only our read-only duplicates, never a service/owner stop.
+            raise
+
+    def _local(self):
+        from gpu_platform_agent.runtime_gpu_infrastructure import process_identity
+        from gpu_platform_agent.runtime_sandbox_kernel import CgroupIdentity
+        from gpu_platform_agent.systemd_private_manager import thread_namespaces
+
+        stage_check(type(self) is InfrastructureProcessPreparation)
+        stage_check(self.pid == os.getpid() and not self.closed)
+        stage_check(
+            self.pin
+            == (self.pid, self.scope, self.raw, self.manager_pin, self.namespaces, self.handles)
+        )
+        manager = self.manager
+        stage_check(self.manager_pin == (manager, manager.channel, manager.peer, manager.bus))
+        stage_check(thread_namespaces() == self.namespaces)
+        manager._current()
+        for member, (role, process, group) in zip(
+            json.loads(self.raw)["participants"], self.handles, strict=True
+        ):
+            stage_check(role == member["role"])
+            stage_check(process.inspect() == process_identity(member["process"]))
+            stage_check(group.inspect() == CgroupIdentity(**member["cgroup"]))
+
+    def current(self):
+        self._local()
+        for member in json.loads(self.raw)["participants"]:
+            if member["role"] == "nvidia-persistenced":
+                unit = self.manager.gpu_infrastructure_unit()
+                self._local()  # Same held handles after original PID1 stream I/O.
+                binding, process = member["binding"], member["process"]
+                stage_check(
+                    unit
+                    == dict(
+                        Id=binding["unit"],
+                        InvocationID=binding["invocation"],
+                        ActiveState="active",
+                        SubState="running",
+                        MainPID=process["pid"],
+                        ControlGroup=process["cgroup"],
+                    )
+                )
+        self._local()
+
+    def close(self):
+        stage_check(self.pid == os.getpid())
+        if self.closed:
+            return
+        self.closed = True
+        failure: BaseException | None = None
+        for _, process, group in self.handles:
+            for held in (group, process):
+                if held is not None:
+                    try:
+                        held.close()
+                    except BaseException as error:
+                        if failure is None:
+                            failure = error
+        if failure is not None:
+            raise failure  # No retry; all our read-only handles were attempted.
+
+
 def review_native_access(upstream, subject, checks, gets):
     """Fresh deny-only reviews on the SAME TLS port, never cached Ready rights."""
 
@@ -935,6 +1047,10 @@ def _main(v, stage_fd, stage_pin):
         checks.extend(infrastructure_checks)
         gets.extend(infrastructure_gets)
         review_native_access(upstream, v["executor_subject"], checks, gets)
+        infrastructure_preparation = InfrastructureProcessPreparation(
+            v["static"]["infrastructure"], plan.scope, manager_port
+        )
+        stack.callback(infrastructure_preparation.close)
 
         def current():
             custody.current()
@@ -942,6 +1058,7 @@ def _main(v, stage_fd, stage_pin):
             kubelet.inspect()
             assert primary_pin(primary) == origin
             manager_port._current()
+            infrastructure_preparation.current()
             assert (
                 manager_port.channel is manager_port.original_channel
                 and manager_port.peer is manager_port.original_peer
@@ -1216,6 +1333,7 @@ def _main(v, stage_fd, stage_pin):
                         else {"operation"}
                     )
                     if op == "poll":
+                        infrastructure_preparation.current()
                         if not image_child.run_attempted:
                             image_child.check_images()
                         if driver is None or not driver.activation_attempted:
@@ -1238,6 +1356,7 @@ def _main(v, stage_fd, stage_pin):
                             frontend_attempted=bool(driver and driver.start_attempted),
                         )
                     elif op == "bind":
+                        infrastructure_preparation.current()
                         assert driver is None and not bind_attempted
                         bind_attempted = True
                         execution = complete_template(document, command["member"])
