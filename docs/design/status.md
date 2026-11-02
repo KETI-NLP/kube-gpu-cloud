@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — GPU 제어 root 정리 CLI·동일 입력 replay 구현·235회귀 통과
+# v0.829 후속 현재 — 부모 종료 CLI·동일 입력 root 인계·280회귀 통과
+
+[공식 명령·계약·잔여](original-parent-control-cli.md) · [검증](../evidence/original-parent-control-cli-2026-11-03.json).
+기존 부모 StopUnit/실패 설치 control-only factory를 `--stop-owned-parent`로 연결했다. 원래 creator Known 종료/닫힌 member/app 정리·현재 SELF/Owned·S1/lock/원래 PID1을 유지하며 CPU sandbox가 있으면 그 원래 정리 이력/lock/head/현재 권한도 검사한다. GPU 조회 전후·Intent/효과 뒤 CPU 철회는 거절한다. 정확한 부모3/root2 사건 계보만 인정해 같은 선언으로 부모→root와 출력 유실 replay를 수행하며 Unknown·creator 이전 조상은 거절한다. 제품5모듈(신규2)/TEST 신규2·기존1 강화·새 권위/회계/강제 해제0이다.
+최종 관련15전체파일 **280수집/280실행/280통과·신규22**·별도collect280/실행0/동일 JUnit ID·실패/오류/skip/중복/잔여PG0·Ruff8/format8/mypy5·audit175/이전160 검증이다. fixture 조회→Dispatch/cleanup 순서·경합 예외 보정 전 결과와 강화 전 root19/선택 시험·직전235는 미가산했다. 현재 프로젝트 전수 수집/실행0이다.
+**개발943(`01075b50bdc7`)/offline agent wheel438·도구161/단독 import5·실제 `-m` help0/없는 입력 거절1**이다. 실제는940/source7 유지·새 CLI 실제 배포/실행0·GPU/물리 반환/비영 정산 수용0이다. fresh GET4/원문92/node·boot·helper/API·가드/gateway·Unknown6/보류180/청구0/exposure blocked/quota6×cap2/reserved2·SQL66/lock/원본11/동결45/보존35DB 유지다.
+다음 **P1-O3/R2: GPU 초기 설치 실패·CPU 정리 미완료 공동 실행의 원래 control-only 정리 연결과 실패/경쟁/재시작**, 필요한 변경의 공식 공급/실제 적용 가능한 독립 물리 제어/반환 수용이다. 기존 공동 cleanup의 정상 GPU Ready 요구를 무시하거나 부모를 먼저 종료하지 않는다. 원래 자료가 없는 과거 Unknown은 보존한다. 이어 정상 예산의 실제 GPU/LWS/관측/기존 중앙 비영 정산/다중노드→동일P2→P3/RC/최종 전수다. 끝난 CPU/author/packet·별도 metadata gate 반복·routine 재승인·Unknown/quota 우회·선택 확대0·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — GPU 제어 root 정리 CLI·동일 입력 replay 구현·235회귀 통과
 
 [구현·공식 명령·실제 구분·다음](original-root-recovery-cli.md) · [검증](../evidence/original-root-recovery-cli-2026-11-03.json).
 기존 원래 부모 Known 종료 후의 pinned cgroup BPF root 정리 함수를 공식 `--detach-owned-root`에 연결했다. 현재 별도 SELF/모든 member의 CENTRAL Owned·기존 S1/lock/원래 kernel 검사를 유지한다. 정확한 마지막 Intent/Result 두 기록만 원래 승인 snapshot과 대조해 **동일 입력 Known replay는 writer/BPF0**, Unknown·임의 조상은 거절한다. 새 권위/allocator/회계기·강제 해제0이며 제품3모듈/TEST2파일을 변경했다.

@@ -54,6 +54,7 @@ COMMANDS = frozenset(
         "--check-owned",
         "--cleanup-owned",
         "--detach-owned-root",
+        "--stop-owned-parent",
         "--invoke-owned-cri",
         "--serve-owned-native-cri",
         "--serve-owned-kubelet",
@@ -471,7 +472,7 @@ def execute(command, path, *, original_native=None):
         if original_native is None:
             value = inputs(
                 decode_json(custody.retain(path, 2 * 1024**2), PROFILE),
-                root_cleanup=command == "--detach-owned-root",
+                root_cleanup=command in {"--detach-owned-root", "--stop-owned-parent"},
             )
         else:
             from gpu_platform_agent.runtime_native_fd_custody import OriginalNativeCustodian
@@ -486,7 +487,8 @@ def execute(command, path, *, original_native=None):
             "orphan_keeper" not in value
             or (command == "--cleanup-owned" and original_native is None)
         )
-        if command == "--detach-owned-root":
+        control_command = command in {"--detach-owned-root", "--stop-owned-parent"}
+        if control_command:
             check(
                 set(value)
                 == {"profile", "startup", "actor", "expected_snapshot_sha256", "permissions"}
@@ -510,7 +512,7 @@ def execute(command, path, *, original_native=None):
             journal,
             value,
             original_native=original_native,
-            cleanup_only=command in {"--cleanup-owned", "--detach-owned-root"},
+            cleanup_only=command == "--cleanup-owned" or control_command,
             allow_open=inspect or command == "--cleanup-owned",
         )
         if orphan is not None:
@@ -566,7 +568,7 @@ def execute(command, path, *, original_native=None):
                 ),
             )
         else:
-            if command != "--detach-owned-root":
+            if not control_command:
                 check(digest(snapshot) == value["expected_snapshot_sha256"])
         root_known = False
         if command == "--detach-owned-root":
@@ -574,8 +576,18 @@ def execute(command, path, *, original_native=None):
 
             check(inventory is not None and inventory["closed"])
             root_known = approval(journal, snapshot, value["expected_snapshot_sha256"]) is not None
+        elif command == "--stop-owned-parent":
+            from gpu_platform_agent.runtime_owned_control_approval import approved
+
+            check(inventory is not None and inventory["closed"])
+            root_known = (
+                approved(
+                    journal, snapshot, value["expected_snapshot_sha256"], operation="parent_stop"
+                )
+                is not None
+            )
         link = None if inventory is None or root_known else _link_port(inventory)
-        if command == "--detach-owned-root" and not root_known:
+        if control_command and not root_known:
             check(link is not None)
         p = value["permissions"]
         token = custody.retain(p["token_file"], 16384).decode().strip()
@@ -623,6 +635,28 @@ def execute(command, path, *, original_native=None):
                 root_detached=True,
                 snapshot_sha256=result["snapshot_sha256"],
                 root_cleanup=result,
+            )
+            return summary
+        if command == "--stop-owned-parent":
+            from gpu_platform_agent.runtime_parent_owned_command import execute as stop_parent
+
+            result = stop_parent(
+                journal,
+                plan,
+                inventory,
+                cpu,
+                snapshot,
+                actor=actor,
+                remote=remote,
+                custody=custody,
+                link_pin_port=link,
+                manager_policy=value["startup"]["manager"],
+            )
+            summary.update(
+                current_owned_verified=True,
+                parent_stopped=result["parent_stop_job_done"],
+                snapshot_sha256=result["snapshot_sha256"],
+                parent_cleanup=result,
             )
             return summary
         if inventory is None:
@@ -816,7 +850,10 @@ def run(command, path):
         result = execute(command, path)
         print(canonical(result).decode(), flush=True)
         return (
-            2 if command == "--cleanup-owned" and not result["original_app_cleanup_recorded"] else 0
+            2
+            if (command == "--cleanup-owned" and not result["original_app_cleanup_recorded"])
+            or (command == "--stop-owned-parent" and not result["parent_stopped"])
+            else 0
         )
     except Exception:
         os.write(2, b"RuntimeHostOwnedCommandRejected\n")

@@ -334,16 +334,30 @@ def test_Known_replay_does_not_refresh_an_unrelated_approval_or_arbitrary_ancest
     d = declared
     assert call(d, capfd)[0] == 0
     before = d["journal"].host_read()
+    # Exact parent->root completion is now an explicit supported handoff.
+    # A still-earlier REAL ancestor before creator-stop must remain rejected.
+    ancestor = json.loads(canonical(before))
+    for operation in ("root_detach", "parent_stop", "creator_stop"):
+        ancestor["operations"].pop(operation)
+    ancestor["event_head"] = (
+        d["journal"]
+        .c.execute("SELECT previous_hash FROM events ORDER BY seq DESC LIMIT 1 OFFSET 7")
+        .fetchone()[0]
+    )
     d["value"]["expected_snapshot_sha256"] = (
-        d["earlier_snapshot_sha256"] if old == "earlier-ancestor" else "f" * 64
+        digest(ancestor) if old == "earlier-ancestor" else "f" * 64
     )
     d["write"]()
     retain = command._Custody.retain
+    token_attempts = []
 
     def no_token(self, path, *args, **kwargs):
+        if path == str(d["token"]):
+            token_attempts.append(path)
         assert path != str(d["token"])
         return retain(self, path, *args, **kwargs)
 
     monkeypatch.setattr(command._Custody, "retain", no_token)
     assert call(d, capfd) == (1, "", "RuntimeHostOwnedCommandRejected\n")
+    assert token_attempts == []  # Generic CLI error must not hide a failed TEST assertion.
     assert d["journal"].host_read() == before

@@ -1,6 +1,13 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 기존 root 복구의 공식 CLI 연결·정확 replay
+## v0.829 후속 현재 — 부모 종료·승인 계보의 공식 연결과 남은 초기 실패 정리
+
+[구현·검증·잔여](original-parent-control-cli.md) · [증거](../evidence/original-parent-control-cli-2026-11-03.json).
+기존 부모 종료에 필요하던 비공식 Python 조작과 부모→root 사이 수동 snapshot 해시 갱신을 제거했다. 원래 S1/StopUnit·현재 권한/lock/CPU 정리를 재사용하며 정확히 완료한 부모3/root2 계보만 허용한다. Unknown/임의 조상/부재를 권위로 승격하지 않는다. 제품5(신규2)/TEST 신규2·기존1 강화·관련15전체파일280수집/실행/통과·신규22·별도collect동일·Ruff8/mypy5/audit175/이전160·현재 전수0다.
+개발943/agent wheel438과 실제940/source7을 구분한다. 새 실제 CLI/GPU/반환/정산0·공식 GET4/원문/Unknown180/GPU2/보호 자료 유지다. 보정 전 fixture/경합 예외와 강화 전/직전 통과는 더하지 않았다.
+다음은 GPU 초기 실패와 CPU 정리 미완료가 결합돼 기존 공동 cleanup의 정상 Ready 조건에 막히는 필수 복구 연결이다. 원래 Known pin·빈 GPU app 이력·현재 CPU/GPU 권한과 기존 handler를 묶어 control-only로 정리하며, 미완료 CPU를 무시하거나 부모를 먼저 정지하지 않는다. 실패/경쟁/재시작→필요한 공급/실제 독립 물리 제어와 사용자 GPU/LWS/관측/비영 정산/다중노드→동일P2/P3/RC/최종 전수·첫 배포판 종료 범위를 유지한다. 새 회계기·routine 승인·완료 CPU 준비 반복·Unknown/quota 우회·선택 확대0이다.
+
+## v0.829 후속 이력 — 기존 root 복구의 공식 CLI 연결·정확 replay
 
 [구현·시험·실제 경계](original-root-recovery-cli.md) · [검증](../evidence/original-root-recovery-cli-2026-11-03.json).
 필수 root 정리에 별도 Python 조작이 필요하던 연결 누락을 기존 `restore_root_detach`/S1/현재 Owned/원래 kernel 경로를 재사용한 CLI로 보정했다. 다른 상태 권위나 회계기를 만들지 않았다. 출력만 잃은 Known은 정확한 Intent/Result 두 사건의 승인 계보와 현재 권한을 검사해 동일 입력으로 이력 replay하며, Unknown/임의 조상은 거절한다.

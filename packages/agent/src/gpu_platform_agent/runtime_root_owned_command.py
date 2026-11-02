@@ -5,10 +5,9 @@ or physical-return claim. Known replay is metadata with fresh central Owned
 checks; Unknown never obtains a writer or another native attempt.
 """
 
-import json
 from contextlib import closing
 
-from gpu_platform_evidence import canonical, digest
+from gpu_platform_evidence import digest
 
 from gpu_platform_agent import runtime_bootstrap as bootstrap
 from gpu_platform_agent.nri_s1_install_journal import S1InstallJournal
@@ -16,6 +15,7 @@ from gpu_platform_agent.runtime_gpu_current import check
 from gpu_platform_agent.runtime_gpu_host_references import verify_inventory
 from gpu_platform_agent.runtime_gpu_root_detach import recorded_root_detach
 from gpu_platform_agent.runtime_gpu_root_recovery import restore_root_detach
+from gpu_platform_agent.runtime_owned_control_approval import approved
 
 
 def prerequisites(snapshot):
@@ -34,25 +34,8 @@ def approval(journal, snapshot, expected_snapshot_sha256):
     Output loss after durable Result can replay the SAME input. This is not
     arbitrary ancestor adoption or refreshed CAS approval; Unknown still denies.
     """
-    check(type(journal) is S1InstallJournal and journal.read_only)
-    old = prerequisites(snapshot)
-    if digest(snapshot) != expected_snapshot_sha256:
-        check(old is not None)
-        rows = journal.c.execute(
-            "SELECT body,previous_hash,event_hash FROM events ORDER BY seq DESC LIMIT 2"
-        ).fetchall()
-        check(len(rows) == 2 and rows[0][2] == snapshot["event_head"])
-        last, first = (json.loads(row[0]) for row in rows)
-        check(first["phase"] == "HostRootDetachIntent" and last["phase"] == "HostRootDetachResult")
-        check(rows[0][1] == rows[1][2])
-        check(all(first[k] == last[k] == old[k] for k in ("plan", "operator", "prerequisites")))
-        check(first["response"] is None and last["response"] == old["response"])
-        before = json.loads(canonical(snapshot))
-        before["operations"].pop("root_detach")
-        before["event_head"] = rows[1][1]
-        check(digest(before) == expected_snapshot_sha256)
-    check(journal.host_read() == snapshot)
-    return old
+    prerequisites(snapshot)
+    return approved(journal, snapshot, expected_snapshot_sha256, operation="root_detach")
 
 
 def execute(journal, plan, inventory, snapshot, *, actor, remote, custody, link_pin_port):

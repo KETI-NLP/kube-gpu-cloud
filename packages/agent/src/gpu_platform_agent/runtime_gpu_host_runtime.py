@@ -958,6 +958,7 @@ def main(argv=None):
             "--check-owned",
             "--cleanup-owned",
             "--detach-owned-root",
+            "--stop-owned-parent",
             "--invoke-owned-cri",
             "--serve-owned-native-cri",
             "--serve-owned-kubelet",
@@ -968,7 +969,7 @@ def main(argv=None):
         return run(argv[0], argv[1])
     if argv == ["--help"]:
         print(
-            "gpu_platform_agent.runtime_gpu_host_runtime: --inspect PRIVATE_FILE | --serve PRIVATE_FILE | --inspect-execution PRIVATE_FILE | --serve-execution PRIVATE_FILE | --inspect-bootstrap PRIVATE_FILE | --serve-bootstrap PRIVATE_FILE | --inspect-bootstrap-host PRIVATE_ENVELOPE | --serve-bootstrap-host PRIVATE_ENVELOPE | --inspect-owned PRIVATE_RECOVERY | --check-owned PRIVATE_RECOVERY | --cleanup-owned PRIVATE_RECOVERY | --detach-owned-root PRIVATE_RECOVERY | --invoke-owned-cri PRIVATE_RECOVERY | --serve-owned-native-cri PRIVATE_RECOVERY | --serve-owned-kubelet PRIVATE_RECOVERY | --inspect-kubelet PRIVATE_INHERITED | --check-kubelet PRIVATE_FIRST_START | --serve-kubelet PRIVATE_INHERITED; original S1/SELF/PID1; v1/v2 metadata supervision is not GPU authority; explicit v3/v4 original services/RPC; node bootstrap/routing/host environment is not GPU authority; Owned never creates or releases Credit; inherited kubelet startup is not primary installation; root detach requires original Known parent stop and is not physical GPU return"
+            "gpu_platform_agent.runtime_gpu_host_runtime: --inspect PRIVATE_FILE | --serve PRIVATE_FILE | --inspect-execution PRIVATE_FILE | --serve-execution PRIVATE_FILE | --inspect-bootstrap PRIVATE_FILE | --serve-bootstrap PRIVATE_FILE | --inspect-bootstrap-host PRIVATE_ENVELOPE | --serve-bootstrap-host PRIVATE_ENVELOPE | --inspect-owned PRIVATE_RECOVERY | --check-owned PRIVATE_RECOVERY | --cleanup-owned PRIVATE_RECOVERY | --stop-owned-parent PRIVATE_RECOVERY | --detach-owned-root PRIVATE_RECOVERY | --invoke-owned-cri PRIVATE_RECOVERY | --serve-owned-native-cri PRIVATE_RECOVERY | --serve-owned-kubelet PRIVATE_RECOVERY | --inspect-kubelet PRIVATE_INHERITED | --check-kubelet PRIVATE_FIRST_START | --serve-kubelet PRIVATE_INHERITED; original S1/SELF/PID1; v1/v2 metadata supervision is not GPU authority; explicit v3/v4 original services/RPC; node bootstrap/routing/host environment is not GPU authority; Owned never creates or releases Credit; inherited kubelet startup is not primary installation; parent stop requires original Known creator and complete app cleanup; root detach requires original Known parent stop and is not physical GPU return"
         )
         return 0
     journal = manager = host = runtime = execution = None

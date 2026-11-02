@@ -1,6 +1,13 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 원래 root 정리 공식 CLI·같은 승인 replay 완료
+## v0.829 후속 현재 — 부모 종료 공식 CLI·원래 인계·280회귀 통과
+
+[공식 계약·미완료 조건](../../design/original-parent-control-cli.md) · [검증](../../evidence/original-parent-control-cli-2026-11-03.json).
+`--stop-owned-parent`는 기존 controller/S1/원래 PID1·모든 member/SELF/현재 Owned를 재사용한다. CPU sandbox의 원래 정리 이력/lock/head/현재 권한을 생략하지 않는다. 정확한 부모3→root2 계보만 같은 승인 선언으로 인계·Known 이력 replay하며 Unknown/임의 조상은 거절한다. 제품5(신규2)/TEST 신규2·기존1 강화·관련15전체파일280수집/실행/통과·신규22·별도collect동일·Ruff8/mypy5/audit175/이전160·현재 전수0다. 초기/보정 전/직전 결과는 미가산이다.
+개발943/wheel438·단독 import5/help/거절 검증과 실제940/source7을 구분한다. 실제 새 CLI/GPU/물리 반환/비영 정산 수용0·GET4/원문92/Unknown180/GPU2/보호 자료 유지다.
+**다음 P1-O3/R2:** GPU 초기 실패·CPU 정리 미완료의 공동 실행을 원래 Known pin·빈 GPU app 이력/모든 현재 권한 아래 기존 CPU handler로 정리하는 control-only 연결·실패/경쟁/재시작을 구현한다. 기존 공동 cleanup의 GPU Ready 요구 때문에 이 경우가 막히며, 이번 부모 명령은 미완료 CPU를 정상 거절한다. 조건 생략/부모 선종료/가짜 native 권한 없이 보정하고 필요한 변경 공급/실제 독립 제어·반환→정상 예산 사용자 GPU/LWS/관측/기존 비영 정산/다중노드→동일P2→P3/RC/최종 전수를 수용한다. 과거 누락 이력/Unknown은 보존·완료 CPU 준비 반복/SQL·timeout·quota 우회/반복 승인/선택 확대0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 원래 root 정리 공식 CLI·같은 승인 replay 완료
 
 [공식 계약·실제 구분·잔여](../../design/original-root-recovery-cli.md) · [검증](../../evidence/original-root-recovery-cli-2026-11-03.json).
 기존 post-parent root recovery를 `--detach-owned-root`로 연결했다. 원래 S1/닫힌 member/현재 SELF·Owned/lock/kernel을 재사용하고, 정확한 두 사건의 승인 계보로 동일 입력 Known replay를 writer/BPF0로 처리한다. Unknown·임의 조상·다른 origin·교체 원문은 거절·새 권위/회계/강제 해제0이다.
