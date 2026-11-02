@@ -66,7 +66,7 @@ def test_new_shared_thread_uses_positive_closing_pointer_equality():
 
 
 @pytest.mark.parametrize("missing", ["file", "mapping", "both"])
-def test_unbound_row_without_both_complete_tables_is_not_an_exited_non_GPU_positive(missing):
+def test_unbound_rows_preserve_UNKNOWN_opposite_kind_not_positive_empty_or_exit(missing):
     # Missing both rows is not a known task: no result is manufactured for it.
     files, vmas = observed(
         file=missing not in {"file", "both"}, mapping=missing not in {"mapping", "both"}
@@ -75,8 +75,15 @@ def test_unbound_row_without_both_complete_tables_is_not_an_exited_non_GPU_posit
         result, *_ = m.assemble_cut(known(), known(), files, vmas, {195})
         assert (100, 100) not in result
     else:
-        with pytest.raises(TaskFileObservationError):
-            m.assemble_cut(known(), known(), files, vmas, {195})
+        result, holders, births, tasks, _ = m.assemble_cut(known(), known(), files, vmas, {195})
+        value = result[100, 100]
+        assert value.fd_table_observed == (missing != "file")
+        assert value.vma_table_observed == (missing != "mapping")
+        assert (value.fd_count, value.vma_count) == (
+            int(missing != "file"),
+            int(missing != "mapping"),
+        )
+        assert births[100, 100] == 20 and (100, 100) not in tasks and not holders
 
 
 @pytest.mark.parametrize("coverage", ["opening", "direct-only"])

@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-03 현재 — 늦은 cohort 인계·최종1,418/신규19·원래 owner 거절 분리
+## 2026-11-03 현재 — 관측 provenance·최종1,442/신규24·실제 사전 검사 수용
+
+[시험 계약·실제 구분·다음](../../design/transient-table-provenance.md) · [검증](../../evidence/transient-table-provenance-2026-11-03.json).
+최종29전체파일1,442수집/실행/통과·신규24=제품1,434/운영자8·370.65초·별도collect1,442/실행0/JUnit 동일 ID·43 SHA·실패/오류/skip/중복/잔여PG0·경고2종·Ruff check/format5/mypy 제품3다. 고정 실패 분류·직접 행/opening-only 미관측 표 보존·closing/보호 행/위조 provenance 거절·기존 실제 CPU pidfd/실패/경쟁/재시작을 확인했다. BTF/Root/BPF 포트는 TEST·새/tmp fixture만/보존35DB 시작0·현재 전수 미실행이다. 중간151/161/166·이전 소스1,437통과/단독 probe는 미가산이다. 로컬 공개 보고서 O_EXCL 이름 충돌2회는 host 효과 전·기존 공개2파일 바이트 검증/덮어쓰기0으로 분리했다.
+실제 원래 owner 코드3종 각1회는78.068초 직접 행 조건 거절→78.103초 opening-mm gap 거절→최종118.553초 사전 검사 통과다. 최종 첫/후행 cut·FD 권한7회·holder/current까지 검증했고 expired plan은 metadata-only다. 세 정상 종료/6UID 정리·각 독립 readback/원래 자료 보존은 별도 수용·새 설치/root 장착/GPU/반환/정산0이다. 다음 변경 전체 공식 공급/필요한 실제 적용·원래 native/독립 제어 인계이며 이번 단독 관측 gate를 반복하지 않는다.
+
+## 2026-11-03 이력 — 늦은 cohort 인계·최종1,418/신규19·원래 owner 거절 분리
 
 [시험 계약·실제 한계·다음](../../design/late-original-cohort.md) · [검증](../../evidence/late-original-cohort-2026-11-03.json).
 최종28전체파일1,418수집/실행/통과·신규19=제품1,410/운영자8·371.81초·별도collect1,418/실행0/JUnit 동일 ID·42 SHA·실패/오류/skip/중복/잔여PG0·경고2종·Ruff check/format5/mypy 제품2다. 실제 로컬 CPU pidfd/자식과 명시 BPF/Root 포트로 원래 인계·종료/재사용·부분/외부 행·권한/FD/link 오류·과거 보호 사실 소실·누적 상한/총 기한/정리를 검증했다. 초기139 중137통과/2실패의 fdinfo TEST 포트 충돌→보정139통과와 첫 전체 시도의 fixture/샌드박스 오류 중단은 미가산·고정 최종 소스로 전부 재실행했다. 새/tmp fixture만·보존35DB 시작/접근0·현재 프로젝트 전수 미실행이다.

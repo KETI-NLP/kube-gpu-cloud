@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 늦은 task의 양성 원래 인계·원래 owner 잔여 분리
+## v0.829 후속 현재 — 현재 task와 historical 관측 분리·원래 사전 검사 수용
+
+[변경 근거·계약·다음](transient-table-provenance.md) · [검증](../evidence/transient-table-provenance-2026-11-03.json).
+실제 원래 owner의 후행 cut에서 직접 행 상대 표 조건과 opening-mm gap을 차례로 확인·현재 closing task와 과거 관측을 구분했다. 모든 실제 행·opening 사실/미관측 flag를 보존하며 현재 task와 보호 행의 기존 요구는 유지한다. root 장착은 호스트 GPU 접근에 영향을 주므로 사전 검사를 삭제하는 단순화는 채택하지 않았다. 반환/권한·중앙 회계도 변경하지 않았다.
+관련1,442통과/신규24·실제 원래 owner 최종 사전 검사118.553초 통과·세 수명 정상 종료/6UID 정리/원래 자료 보존이다. 이는 GPU/물리 반환/정산이나 새 전체 설치가 아니다. 다음 필요한 변경 전체940 공식 공급/실제 적용을 원래 native·독립 제어 인계와 묶는다. 단독 probe/완료 공급 반복 gate·Unknown/quota 우회·routine 재승인 없이 실제P1→동일P2/P3/RC·첫 배포판 종료 조건을 유지한다.
+
+## v0.829 후속 이력 — 늦은 task의 양성 원래 인계·원래 owner 잔여 분리
 
 [구현·실제 한계·다음](late-original-cohort.md) · [검증](../evidence/late-original-cohort-2026-11-03.json).
 closing-only 새 leader의 빠진 VMA를 임의로 허용하지 않고 원래 pidfd/정확 ns-birth 아래 완전 targeted 표로 보완한다. 기존 세 프로그램 재사용·과거 보호 사실 보존·총45초/16cohort/누적 행 상한·관련1,418통과/신규19다. 실제 원인 분류1건은 새 사용자 task였지만, 실제 원래 owner는59.588초 mm/VMA coverage 거절로 전체 해결이 아니다. 별도 probe의 불일치0을 원래 수명/권위로 대체하지 않는다.

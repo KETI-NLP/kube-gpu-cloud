@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 늦은 원래 cohort 인계·단회 owner 종료/2UID 정리 수용
+## v0.829 후속 현재 — 원래 사전 검사 통과·세 수명 종료/6UID 정리 수용
+
+[영향·실제 범위·다음](../../design/transient-table-provenance.md) · [검증](../../evidence/transient-table-provenance-2026-11-03.json).
+동일 승인 W1 boot/helper/system namespace/native14/Memory stage/2611 prefix를 매 수명 대조·유효940/변경11/불변929를 원래 owner 메모리에서 검사했다. metadata program3/link 최대6/map·pin0·같은112MiB 버퍼/기존 기한·행 상한이며 프로그램/ABI/권한/서비스/노드 변경0이다. 코드3종 각1회 중 최종118.553초 사전 검사만 통과·중간2거절은 별도다. root boundary slot/claim0/journal 불변·GPU/사용자 호출0·세 daemon exit0/parent done·총6UID/RV 정리/Memory0/제어 exit0을 확인했다.
+각 별도 helper의 S1/process/unit/cgroup/route/빈 native root/기존 로그5·6·7 inode·bytes·SHA를 대조·최종 로그8 보존이다. GET4/source6/옛401×4/원문92·Unknown180/청구0/GPU2·원래 API/DB/PVC/Ready3/user-worker0/가드·SQL66/lock/원본11/동결45/이전333참조 검사 보존이다. 관련1,442통과/신규24·현재 전수 미실행·설치933/2611/source6 그대로·새 전체 설치/중앙 전환/GPU/반환/정산0이다. 다음 보정 전체940의 필요한 공식 공급/실제 적용·원래 native/독립 제어 인계→실제P1→동일P2/P3/RC·첫 배포판 미완료다. 기존 승인 범위의 routine 재질문/단독 관측 gate 반복은 하지 않는다.
+
+## v0.829 후속 이력 — 늦은 원래 cohort 인계·단회 owner 종료/2UID 정리 수용
 
 [영향·실제 한계·다음](../../design/late-original-cohort.md) · [검증](../../evidence/late-original-cohort-2026-11-03.json).
 개발 전용 기존 승인 W1 boot/helper/system namespace/native14/Memory stage/2611 prefix를 대조·유효940/변경11/불변929를 원래 owner 메모리에서 검사했다. 기존 metadata program3/global link3를 재사용하며 새 cohort당 원래 pidfd1/link3만 일시 추가·동시 link 최대6/map·pin0·각4 session/총45초·같은112MiB CPU 버퍼다. 실제 targeted 경로 실행 수용은 미확정·GPU/서비스/드라이버/reset/재부팅/RBAC/DB 변경0이다.

@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 늦은 원래 cohort 인계 구현·원래 owner 잔여부터
+## v0.829 후속 현재 — 실제 원래 사전 검사 통과·변경 전체 공식 적용/인계부터
+
+[계약·실제 수준](../../design/transient-table-provenance.md) · [검증](../../evidence/transient-table-provenance-2026-11-03.json).
+현재 closing task와 historical 관측을 구분·행/미관측 flag 보존·보호 권한/strict 반환/회계 유지다. 관련29파일1,442수집/실행/통과·신규24/43 SHA/Ruff5/mypy3·현재 전수 미실행이다. 최종 원래 W1 owner 유효940 단회118.553초 사전 검사 통과·중간 소스78.068/78.103초 거절2회는 미가산이다. 세 정상 종료/총6UID 정리·독립 readback/총 로그8·GET/source6/원문92/Unknown180/GPU2/원래 DB/PVC/보호 자료 보존·새 전체 설치/GPU/정산0이다.
+**다음 P1-O3/R2:** 보정 전체940의 필요한 공식 offline 공급·같은 승인 범위 실제 적용과 원래 native/독립 제어 인계를 묶는다. 현재 사용자 binding/권한과 독립 allocation/fence/반환→실제 GPU/LWS/기존 중앙 비영 정산/다중노드→동일 설치P2 공식 여정→P3 배포/장애/복구/RC/최종 전수가 필수다. 이번 단독 사전 검사를 다시 독립 gate로 반복하지 않는다. 만료 metadata plan/관측 flag를 실행·물리 권위로 사용하지 않고 Unknown SQL/timeout·별칭/quota 우회·선택 확대·routine 재승인0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 늦은 원래 cohort 인계 구현·원래 owner 잔여부터
 
 [구현·실제 한계](../../design/late-original-cohort.md) · [검증](../../evidence/late-original-cohort-2026-11-03.json).
 closing-only 새 leader의 원래 pidfd/ns-birth·완전 targeted 표 인계/과거 보호 사실 보존을 구현·관련28파일1,418수집/실행/통과·신규19/42 SHA/Ruff5/mypy2·현재 전수 미실행이다. 실제 원래 owner940 단회59.588초는 mm/VMA coverage 거절로 전체 미수용·후행 별도 probe 불일치0을 원래 owner 성공으로 확대하지 않는다. 원래 종료/2UID 정리·독립 readback/기존 로그4/GET/source6/원문92/Unknown180/GPU2/원래 DB/PVC/보호 자료 보존·새 설치/GPU/정산0이다.

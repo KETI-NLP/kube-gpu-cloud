@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — 늦은 원래 cohort 인계 구현·관련1,418통과·owner 잔여
+# v0.829 후속 현재 — historical/closing 관측 분리·실제 원래 owner 사전 검사 통과
+
+[구현·실제 수용·다음](transient-table-provenance.md) · [검증](../evidence/transient-table-provenance-2026-11-03.json).
+관측한 일시 행/opening-only 사실은 보존하고 미관측 상대 표를 빈 표·종료로 추정하지 않는다. closing task의 완전 표·보호 행의 closing 신원/기존 권한·두 보호 cut·단회 finish를 유지한다. 기존 admission consumer도 provenance를 재검사·strict 반환/독립 end/중앙 회계는 불변이다. 관련29전체파일 **1,442수집/실행/통과·신규24**·별도collect1,442/실행0/JUnit 동일·43 SHA/Ruff5/mypy3·현재 프로젝트 전수 미실행이다.
+같은 개발 W1 유효940/변경11/불변929 원래 owner의 최종 사전 검사1회는 **118,553ms `accepted_readonly`**·첫/후행 cut·기존 FD 권한7회·최종 holder/current 통과다. 이전 코드 수명2회는78,068ms 직접 행 상대 표 조건/78,103ms opening-mm gap 거절로 별도 기록했다. 세 수명 원래 종료/parent done·총6UID/RV 정리/Memory0/제어 exit0·독립 readback/이전 로그5·6·7/총8 보존·GET/source6/원문92/Unknown180/GPU2/원래 API·DB/PVC·SQL66/lock/원본11/동결45/이전333참조 검사 유지다. 실제 설치933/2611/source6는 그대로이며 새 배포/root 장착/GPU/반환/비영 정산 수용0이다.
+다음 **P1-O3/R2 보정 전체940의 필요한 공식 offline 공급·같은 승인 범위 실제 적용과 원래 native/독립 제어 인계**다. 완료한 단독 관측 gate를 반복하지 않고 현재 사용자 binding/권한·독립 allocation/fence/반환→실제 GPU/LWS/기존 중앙 비영 정산/다중노드→동일P2/P3/RC/최종 전수를 이어간다. metadata 사전 검사/만료 plan을 실행·물리 권위로 승격하지 않으며 Unknown/quota 우회·선택 확대·routine 재승인0·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 늦은 원래 cohort 인계 구현·관련1,418통과·owner 잔여
 
 [현재 구현·실제 구분·다음](late-original-cohort.md) · [검증](../evidence/late-original-cohort-2026-11-03.json).
 개발 전용 클러스터의 기존 승인 안에서 진행한다. 실제 W1 원인 probe의 closing-only 사용자 task1건을 확인하고, 원래 pidfd/정확 ns-birth·완전 targeted task/file/VMA/task 인계·과거 보호 사실 보존을 구현했다. 기존 program3 재사용·동시 link 최대6/map·pin0·cut당16cohort/총45초·누적 행 상한·현재 권한/strict 반환/중앙 회계 유지다. 관련28전체파일 **1,418수집/실행/통과·신규19**·별도collect1,418/실행0/동일 JUnit ID·42 SHA/Ruff5/mypy2·현재 전수 미실행이다.

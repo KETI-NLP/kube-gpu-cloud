@@ -79,6 +79,8 @@ class Metadata:
     vmas: tuple
     fd_count: int
     vma_count: int
+    fd_table_observed: bool = True
+    vma_table_observed: bool = True
 
 
 @dataclass(frozen=True)
@@ -171,12 +173,57 @@ def decode_tables(raw, tasks, protected, *, vma=False):
     return (session, counts, relevant, births) if tasks is None else (session, counts, relevant)
 
 
+def _opening_mm_gap():
+    raise TaskFileObservationError()
+
+
+def _closing_mm_gap():
+    raise TaskFileObservationError()
+
+
+def _leader_mm_gap():
+    raise TaskFileObservationError()
+
+
+def _shared_mm_gap():
+    raise TaskFileObservationError()
+
+
+def _private_mm_gap():
+    raise TaskFileObservationError()
+
+
+def _null_mm_gap():
+    raise TaskFileObservationError()
+
+
+def require_vma_coverage(task, count, before, after):
+    """Same deny, fixed semantic branch; never expose task values or absence proof."""
+    if task.mm and count > 0 or not task.mm and count == 0:
+        return
+    if not task.mm:
+        _null_mm_gap()
+    key = task.pid, task.tid
+    if key not in after:
+        _opening_mm_gap()
+    if key not in before:
+        _closing_mm_gap()
+    if task.pid == task.tid:
+        _leader_mm_gap()
+    if task.shared_mm:
+        _shared_mm_gap()
+    _private_mm_gap()
+
+
 def assemble_cut(before, after, files, vmas, protected):
     """Join all observed incarnations, not a frozen unrelated host PID set.
 
-    A row absent from both task cuts must have its own positive file AND full
-    VMA table. Such direct-only data never invents NULL/sharing or a GPU grant.
-    Protected holders additionally require closing positive task coverage.
+    Preserve every directly observed row, including transient incarnations
+    absent from BOTH task cuts. Their unobserved opposite kind is explicitly
+    UNKNOWN, not positive empty/NULL/sharing or a GPU grant. Every closing task
+    still needs its complete tables; opening-only facts remain historical.
+    Any protected holder needs closing task
+    identity, so an unbound protected row always denies.
     """
     tasks = dict(before)
     for key, task in after.items():
@@ -200,9 +247,10 @@ def assemble_cut(before, after, files, vmas, protected):
     for key, birth in births.items():
         task = tasks.get(key)
         if task is None:
-            # Two independently held kernel object kinds, same exact ns-birth.
-            # No alias, empty-table or exited-process inference from absence.
-            check(files[1][key] > 0 and vmas[1][key] > 0)
+            # Global iterators are independently complete, NOT an atomic host
+            # snapshot. Retain these raw-derived rows without manufacturing
+            # the opposite table or inferring exit/physical release.
+            check(files[1][key] > 0 or vmas[1][key] > 0)
             file_source = vma_source = key
         else:
             leader = task.pid, task.pid
@@ -211,8 +259,16 @@ def assemble_cut(before, after, files, vmas, protected):
         fd_count, vma_count = files[1][file_source], vmas[1][vma_source]
         if task is not None:
             check(task.files or fd_count == 0)
-            check((task.mm and vma_count > 0) or (not task.mm and vma_count == 0))
-            if task.files and fd_count == 0 and file_source not in empty_checked:
+            # Opening-only presence is historical, not a live table promise.
+            # Keep unknown kinds explicit; every CLOSING task remains strict.
+            if key in after or not task.mm or vma_count > 0:
+                require_vma_coverage(task, vma_count, before, after)
+            if (
+                task.files
+                and fd_count == 0
+                and file_source in after
+                and file_source not in empty_checked
+            ):
                 empty, count = device_descriptors(
                     file_source[0], file_source[1], set(protected), remaining=MAX_ROWS
                 )
@@ -228,7 +284,14 @@ def assemble_cut(before, after, files, vmas, protected):
                     check(task.mm if stream is vmas else task.files)
                 if shared and key in stream[1]:
                     check(stream[2].get(key, {}) == rows)
-        value = Metadata(legacy(fd_rows), legacy(vma_rows), fd_count, vma_count)
+        value = Metadata(
+            legacy(fd_rows),
+            legacy(vma_rows),
+            fd_count,
+            vma_count,
+            fd_count > 0 or task is not None and (not task.files or file_source in after),
+            vma_count > 0 or task is not None and not task.mm,
+        )
         result[key] = value
         if value.fds or value.vmas:
             check(key in after and after[key] == task)
@@ -474,6 +537,7 @@ class HostMetadataObservation:
                     after = {key: task for key, task in after.items() if key[0] != pid}
                     after.update(closing)
                 self.late_process_count += 1
+            self.closing_tasks = dict(after)
             return assemble_cut(before, after, files, vmas, self.protected)
         finally:
             self.cut_expires = None

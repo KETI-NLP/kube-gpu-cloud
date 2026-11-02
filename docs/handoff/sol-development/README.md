@@ -1,6 +1,11 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 늦은 원래 cohort 인계·관련1,418통과·owner 잔여
+## v0.829 후속 현재 — 관측 provenance 분리·관련1,442통과·실제 사전 검사 수용
+
+[현재 계약·실제 범위·다음](../../design/transient-table-provenance.md) · [검증](../../evidence/transient-table-provenance-2026-11-03.json).
+일시 행/opening-only 사실과 미관측 표를 보존·현재 closing task 완전 표/보호 행 신원·기존 권한/두 보호 cut/strict 반환/중앙 회계를 유지했다. 관련29파일1,442수집/실행/통과·신규24/43 SHA/Ruff5/mypy3·별도collect 동일·현재 전수 미실행이다. 실제 W1 유효940/변경11/불변929 최종 원래 owner 사전 검사1회118.553초 통과·중간 코드2회 거절은 별도다. 세 원래 수명 종료/parent done/총6UID 정리/Memory0·독립 readback/기존 로그5·6·7/총8·GET/source6/원문92/Unknown180/GPU2/DB/PVC/SQL66/lock/원본11/동결45/이전333참조 검사 보존이다. 설치는 여전히933/2611/source6·새 배포/root 장착/GPU/반환/정산0이다. 다음 P1-O3/R2 보정 전체940 공식 공급/필요한 실제 적용·원래 native/독립 제어 인계→실제P1/비영 정산/다중노드→동일P2/P3/RC/최종 전수·첫 배포판 미완료다. 같은 개발 승인 범위의 routine 재질문/단독 관측 gate 반복은 하지 않는다.
+
+## v0.829 후속 이력 — 늦은 원래 cohort 인계·관련1,418통과·owner 잔여
 
 [현재 계약·실제·다음](../../design/late-original-cohort.md) · [검증](../../evidence/late-original-cohort-2026-11-03.json).
 closing-only 사용자 task1건의 실제 원인 분류 후 원래 pidfd/ns-birth·완전 표 인계·보호 사실 보존·공유 기한/행 수를 구현했다. 관련28파일1,418수집/실행/통과·신규19/42 SHA/Ruff5/mypy2·별도collect 동일·현재 전수 미실행이다. 실제 원래 W1 owner 유효940 단회59.588초는 여전히 mm/VMA coverage 거절·새 targeted 경로의 실제 수용/정확 잔여 종류 미확정·별도 probe2,960 task/불일치0은 owner 성공이 아니다. 원래 종료/parent done/2UID 정리/Memory0·독립 readback/기존 로그4·GET/source6/원문92/Unknown180/GPU2/DB/PVC/SQL66/lock/원본11/동결45/이전246자료 보존·새 전체 설치/GPU/반환/정산0이다. 다음 P1-O3/R2 원래 owner 수명 안의 잔여 mm/VMA coverage 양성 인계·실패/경쟁/재시작→독립 반환/실제P1→동일P2/P3/RC/최종 전수·첫 배포판 미완료다. 개발 전용 기존 승인 안에서 추가 routine 재승인 없이 진행한다.

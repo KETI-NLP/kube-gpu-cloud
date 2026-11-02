@@ -108,12 +108,25 @@ def _foreign_fds(owner, policy, protected, owned_group):
         examined, mappings, references = 0, 0, {}
         for (pid, tid), table in tables.items():
             check(type(table.fd_count) is type(table.vma_count) is int)
+            check(type(table.fd_table_observed) is type(table.vma_table_observed) is bool)
+            if not (table.fd_table_observed and table.vma_table_observed):
+                # Raw-derived transient rows, not a task/empty opposite table.
+                # No permission, non-GPU lifetime, absence or physical return
+                # is asserted without positive CLOSING task identity. Opening
+                # task facts are retained as historical, not a current grant.
+                check((pid, tid) not in observation.closing_tasks)
+                check(not table.fds and not table.vmas)
+                check(table.fd_count > 0 or table.vma_count > 0 or (pid, tid) in observation.tasks)
+                check(table.fd_table_observed or table.fd_count == 0)
+                check(table.vma_table_observed or table.vma_count == 0)
             examined += table.fd_count
             mappings += table.vma_count
             check(0 <= examined <= 1048576 and 0 <= mappings <= 1048576)
-            # Every task/table was positively covered by the global observer.
-            # Only actual protected holders need a permission/cgroup decision;
-            # unrelated non-GPU cgroup motion is not execution authority.
+            # Every closing task/table and published row was covered.
+            # Historical rows preserve UNKNOWN opposite-kind provenance;
+            # they neither authorize an actor nor prove a physical lifetime.
+            # Protected holders require positive closing task identity and
+            # the same existing permission/cgroup checks below.
             if not table.fds and not table.vmas:
                 continue
             try:

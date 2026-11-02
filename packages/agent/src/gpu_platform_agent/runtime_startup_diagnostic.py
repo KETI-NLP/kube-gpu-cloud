@@ -124,6 +124,12 @@ def census_failure_locations(error):
             (host.HostMetadataObservation._capture, "census:global-capture"),
             (host.HostMetadataObservation._cut, "census:global-cut"),
             (host.assemble_cut, "census:global-coverage-join"),
+            (host._opening_mm_gap, "census:mm-opening-gap"),
+            (host._closing_mm_gap, "census:mm-closing-gap"),
+            (host._leader_mm_gap, "census:mm-leader-gap"),
+            (host._shared_mm_gap, "census:mm-shared-gap"),
+            (host._private_mm_gap, "census:mm-private-gap"),
+            (host._null_mm_gap, "census:mm-null-gap"),
             (host.late_processes, "census:late-cohort-plan"),
             (host.merge_tables, "census:late-cohort-merge"),
             (
