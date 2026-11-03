@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — 관측 TLS 처리 응답 보정·관련120통과
+# v0.829 후속 현재 — 보정본 offline 설치·transport103/검증기102통과
+
+[설치·도구 보정·잔여](response-offline-install.md) · [검증](../evidence/response-offline-install-2026-11-03.json).
+응답 보정946(`180021bb6977`)/067의7 wheel을 기존161 SHA 고정 도구로 offline 빌드·31의존/새 prefix946 bytes 일치·설치본 두 transport103수집/실행/통과를 확인했다. 공식 새 venv 설치는 runtime54 import/CLI27/복구help3·제품 source bridge0이다. DB 여정/실제 공급·GPU 수용은 아니다.
+추가 전수의 격리 verifier help 실패와 같은 직접 명령 exit1을 확인해 개발용 packaging import를 기존 metadata 함수 안으로 옮겼다. Requirement/marker/wheel/hash 검증은 유지·runtime 의존/lock 변경0·새 wheel 재빌드0이다. 최종 관련2전체파일102수집/실행/통과·신규1·별도collect/JUnit/세 단계 동일·실패/오류/skip/중복/잔여PG0·Ruff/format2다. mypy는 기존 조건부 import2오류가 HEAD shadow와 현재 동일/신규0이며 통과로 표시하지 않는다.
+전체35,044수집만/전수실행0·직전35,043 ID 유지·서로 다른103/102와 이전 통과 미가산이다. main 원래35,036 전수는 계속 실행 중·기록 시점31,508통과/실패 보고25는 최종 집계가 아니다. 같은 저장소 분리 candidate와 실제 중앙946(`195ab52af379`)/067·노드944/source8을 구분·새 실제 조회/변경·GPU/정산0·보호 자료/보존35DB 보존이다.
+다음은 **원래 전수 종료/모든 실패·소스 감사→보정 통합·새 설치 prefix의 고정 전수→필요 공급/P1-O3-R2 실제 원래 복구·적격 반환/사용자 GPU-LWS·기존 비영 정산/다중노드→동일P2/P3/RC**다. routine 재승인·완료 준비 반복 gate·Unknown SQL/timeout/별칭 우회·선택 확대0·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 관측 TLS 처리 응답 보정·관련120통과
 
 [원인·구현·실제 수준·다음](control-response-wait.md) · [검증](../evidence/control-response-wait-2026-11-03.json).
 관측 원래 파일34개33통과/flush1실패·읽기 전용 단일 진단1실패에서 응답 read의 TimeoutError와 요청/응답10초 혼용을 확인했다. TLS client 처리 응답만60초로 분리하고 connect/TLS·request/server packet IO10·원래 peer/source/current/lock·native/sensor/grant 기한·중앙 회계는 유지했다. 실제 로컬 TLS의 분리 budget·응답 timeout 뒤 같은 journal 재개방/Known 단일 효과 신규2를 검증했다.

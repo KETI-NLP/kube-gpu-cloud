@@ -38,8 +38,6 @@ from gpu_platform.entrypoints.release_install_probe import (
 from gpu_platform.entrypoints.release_install_probe import (
     _validate_probe as _validate_probe,
 )
-from packaging.requirements import Requirement
-from packaging.utils import canonicalize_name, parse_wheel_filename
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -122,6 +120,11 @@ def _validate_runtime_wheel_imports(probe, wheel_dir, *, source_schema_version=N
 
 
 def _runtime_dependencies(requirements):
+    # Metadata parsing is a verifier-tool dependency, not a prerequisite for
+    # isolated --help or the shared stdlib-only runtime probe contract.
+    from packaging.requirements import Requirement
+    from packaging.utils import canonicalize_name
+
     pins: dict[str, dict[str, str]] = {}
     for line in requirements.decode().splitlines():
         if not line.strip() or line[0].isspace() or line.startswith("#"):
@@ -353,6 +356,8 @@ def _bounded_regular(path, maximum, *, allow_group_write=False):
 
 
 def _dependency_wheel_manifest(directory, requirements):
+    from packaging.utils import canonicalize_name, parse_wheel_filename
+
     directory = Path(directory)
     try:
         entries = list(directory.iterdir())

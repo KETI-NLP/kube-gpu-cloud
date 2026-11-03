@@ -1,6 +1,13 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 요청/원래 처리 응답 분리·관측120통과
+## v0.829 후속 현재 — offline 설치본 검증·help의 개발 의존 분리
+
+[구현·검증 수준·다음](response-offline-install.md) · [검증](../evidence/response-offline-install-2026-11-03.json).
+제품 코드가 바뀐 응답 보정본946(`180021bb6977`)/067만 새7 wheel로 준비·31의존/946 bytes 일치·설치본 transport103통과·공식 CLI27/runtime54/복구help3 smoke를 검증했다. 제품 source bridge·lock/DB 이행·노드/source 재설치 반복0이다. 실제 user journey나 GPU 수용으로 확대하지 않는다.
+추가 전수 실패인 격리 help의 packaging 의존을 metadata 함수 내부로 분리·기존 strict parser/hash 조건은 유지했다. 최종 관련102수집/실행/통과·신규1·Ruff2·전체35,044수집만/전수실행0·각 묶음/이전 통과 미가산이다. 기존 조건부 import 타입 오류2개는 baseline과 동일·신규0이나 미통과로 남긴다.
+main 원래35,036 전수·소스/HEAD는 보존·분리 worktree에서 보정하며 기록 시점31,508통과/실패 보고25는 최종 집계가 아니다. 실제 중앙946(`195ab52af379`)/067·노드944/source8 유지·새 실제 조회/변경·GPU/정산0·보호 자료 보존이다. 다음 원래 전수 종료 감사/통합·새 설치 prefix 고정 회귀와 필요한 공급/P1 실제 복구·적격 반환·사용자 GPU-LWS/기존 비영 정산/다중노드→동일P2/P3/RC·routine 재승인/Unknown 우회/선택 확대0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 요청/원래 처리 응답 분리·관측120통과
 
 [구현·근거·다음](control-response-wait.md) · [검증](../evidence/control-response-wait-2026-11-03.json).
 TLS flush의 원래 예외 체인에서 request/response10초 혼용 TimeoutError를 확인하고 처리 응답만60초로 분리했다. 현재 peer/source/graph·잠금/전후 current·grant/native/sensor·기존 회계는 유지하며 실제 로컬 TLS의 짧은 IO/긴 처리 응답과 timeout 뒤 같은 원래 journal/Known 단일 효과를 검증했다. 관련4전체파일120수집/실행/통과·신규2·Ruff2/mypy1·전체35,043수집만/전수실행0·이전 통과 미가산이다.

@@ -1,6 +1,13 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — TLS 처리 응답 분리·관측120통과
+## v0.829 후속 현재 — 보정본 offline 설치·설치103/검증기102통과
+
+[설치·help 보정·미완료](../../design/response-offline-install.md) · [검증](../../evidence/response-offline-install-2026-11-03.json).
+제품946(`180021bb6977`)/067의7 wheel/31의존을 새 prefix에 offline 설치·실제946 bytes 대조·두 transport103수집/실행/통과와 공식 CLI27/runtime54/복구help3 smoke를 검증했다. 실제 pilot/user journey·GPU 수용은 아니다. 검증 help가 개발용 packaging을 전역 import하던 추가 실패는 기존 metadata 함수 내부 import로 보정·runtime 의존/lock/제품 payload 불변이다. 최종2전체파일102수집/실행/통과·신규1·Ruff2·실패/오류/skip/중복/잔여PG0이다. 타입 검사의 기존 conditional-import2오류는 baseline/current 동일·신규0이며 미통과로 기록했다.
+전체35,044수집만/전수실행0·직전35,043 ID 유지·103/102 및 이전 통과 미가산이다. main 원래35,036 전수와 소스/HEAD는 보존·분리 worktree에서만 보정·실제 중앙946(`195ab52af379`)/067·노드944/source8·새 실제 조회/변경/공급·GPU/정산0·보호 자료/보존35DB 보존이다.
+**다음:** 원래 전수 종료/실패·소스 감사→필요 보정 통합·새 설치 prefix 고정 회귀→필요 공식 공급/P1 실제 원래 복구·적격 반환/사용자 GPU-LWS·기존 비영 정산/다중노드→동일P2/P3/RC다. routine 승인·Unknown 우회·선택 확대0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — TLS 처리 응답 분리·관측120통과
 
 [원인·보정·다음](../../design/control-response-wait.md) · [검증](../../evidence/control-response-wait-2026-11-03.json).
 원래 TLS 제어의 flush 응답 read가 요청10초 end를 공유해 TimeoutError가 나는 결함을 재현했다(전체34개33통과/1실패·단일 원인 진단1실패). 응답만60초로 분리·request/TLS/server packet IO10·현재 권한/원래 이력·grant/native/sensor·기존 회계는 불변이다. 실제 로컬 TLS budget·timeout 뒤 Known 재개방 단일 효과 신규2와 관측 raw/ACK/Planned 유실 복구·철회/graph 교체 거절을 관련4전체파일120수집/실행/통과로 검증했다. Ruff2/mypy1·별도collect/JUnit/세 단계 동일·실패/오류/skip/중복/잔여PG0다.

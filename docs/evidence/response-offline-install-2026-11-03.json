@@ -1,0 +1,64 @@
+{
+  "contract": "gpu-platform-development-increment-evidence/v1",
+  "base_commit": "b2d39d4d8c7c1bdcb7ce629c26a6bf45c50d4b45",
+  "date": "2026-11-03",
+  "scope": "Offline response-fixed wheel installation and isolated verifier help without eager development packaging dependency",
+  "changed_product_package_files": 0,
+  "changed_public_scripts": 1,
+  "changed_test_files": 1,
+  "offline_build": {
+    "product_wheels": 7, "dependency_wheels": 31, "payload_files": 946,
+    "payload_SHA256": "180021bb6977388e447e73e8c30623200ae222a51b5bc235d6369df1f29c5a7e",
+    "build_tools161_unchanged": true, "network_fetch": false, "source_bridge": false,
+    "payload_unchanged_after_verifier_help_fix": true
+  },
+  "official_install_smoke": {
+    "product_wheels_installed": 7, "dependency_wheels_installed": 31,
+    "runtime_modules_imported": 54, "CLI_help_executed": 27, "recovery_help_executed": 3,
+    "development_dependency_bridge_used": false, "fresh_environment": true,
+    "complete_dependency_wheelhouse": true, "database_journey_requested": false,
+    "cluster_or_managed_DB_contacted": false, "release_candidate_accepted": false
+  },
+  "installed_transport_tests_before_script_fix": {
+    "whole_files": 2, "collected": 103, "executed": 103, "passed": 103,
+    "failures": 0, "errors": 0, "skips": 0, "duplicates": 0,
+    "actual_imports_and_all946_payload_bytes_from_new_prefix": true,
+    "TEST_pytest_dependency_tail_only": true, "product_source_bridge": false,
+    "remaining_fixture_PostgreSQL": 0, "actual_GPU_or_cluster_acceptance": false
+  },
+  "final_verifier_related_tests": {
+    "whole_files": 2, "collected": 102, "executed": 102, "passed": 102,
+    "failures": 0, "errors": 0, "skips": 0, "duplicates": 0, "new_cases": 1,
+    "source_files_unchanged": 4882, "collection_JUnit_three_phases_match": true,
+    "remaining_fixture_PostgreSQL": 0, "actual_GPU_or_cluster_acceptance": false
+  },
+  "full_current_collection": {"collected": 35044, "executed": 0, "passed": 0, "previous35043_IDs_preserved": true},
+  "prior_source_or_independent_batch_passes_added_to_full": false,
+  "incidents": {
+    "first_official_parent_import_failed_before_smoke": true,
+    "fixed_build_tools_used_for_metadata_verifier_only": true,
+    "original_isolated_help_command_exit": 1,
+    "original_isolated_help_missing_dependency": "packaging",
+    "direct_command_counted_as_pytest_cases": 0,
+    "final_isolated_help_and_import_denial_TEST_passed": true
+  },
+  "static": {
+    "ruff_and_format_files": 2, "git_diff_check": true,
+    "mypy_pass": false, "baseline_mypy_errors": 2, "current_mypy_errors": 2,
+    "new_mypy_errors": 0, "baseline_shadow_source_comparison": true,
+    "initial_script_mode_typecheck_module_resolution_error_retained": true
+  },
+  "main_full_snapshot": {"collected": 35036, "three_phase_passed": 31508, "failed_reports": 25, "in_progress": true, "final_counts": false, "source_and_HEAD_unchanged": true, "acceptance": false},
+  "preservation": {
+    "schema": 67, "previously_deployed_node_payload_files": 944, "previously_deployed_source_revision": 8,
+    "previously_deployed_central_payload_SHA256": "195ab52af379d992456eb371f00a256dd8666bcc935b2751aaf53e1241f6838a",
+    "SQL001_through_067_uv_lock_original11_frozen_materials_preserved": true,
+    "legacy35_database_not_started": true,
+    "new_actual_cluster_query_mutation_GPU_return_or_settlement": false,
+    "Unknown_reservations_Credit_original_raw_preserved": true,
+    "secrets_printed_or_committed": false
+  },
+  "private_evidence_directory": ".local/regression-evidence/response-release-build-20261103",
+  "next": "Audit terminal original full and all failures, integrate fixed candidate and run fixed-source regression; required official supply and P1 original recovery/eligible return/user GPU-LWS/nonzero central settlement/multinode then same-install P2/P3/RC",
+  "first_release_complete": false
+}

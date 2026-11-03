@@ -391,3 +391,31 @@ def test_release_verifier_direct_from_foreign_cwd_uses_shared_stdlib_helper(tmp_
     )
     assert result.returncode == 0 and b"--wheel-dir" in result.stdout
     assert not list(tmp_path.iterdir())
+
+
+def test_isolated_release_help_never_imports_development_packaging(tmp_path):
+    repo = Path(builder.__file__).resolve().parents[1]
+    command = (
+        "import runpy,sys\n"
+        "def deny(event,args):\n"
+        " if event == 'import' and args[0].split('.')[0] == 'packaging':\n"
+        "  raise ImportError('TEST development metadata dependency must not load for help')\n"
+        "sys.addaudithook(deny)\n"
+        "sys.argv=[sys.argv[1],'--help']\n"
+        "runpy.run_path(sys.argv[0],run_name='__main__')\n"
+    )
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-I",
+            "-B",
+            "-c",
+            command,
+            str(repo / "scripts/verify_release_install.py"),
+        ],
+        cwd=tmp_path,
+        capture_output=True,
+        timeout=20,
+    )
+    assert result.returncode == 0 and b"--wheel-dir" in result.stdout
+    assert result.stderr == b"" and not list(tmp_path.iterdir())
