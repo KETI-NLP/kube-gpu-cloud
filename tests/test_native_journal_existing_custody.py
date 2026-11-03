@@ -308,10 +308,14 @@ def test_constructor_primary_failure_and_original_lock_survive_close_error(
     setup, monkeypatch, error_type
 ):
     c = setup
+    original = c[2].journal.bundle()
+    directory = c[2].journal.directory
     c[2].close()
-    before = set(os.listdir("/proc/self/fd"))
+    lock_identity = module.SignedDispatchJournal._identity((directory / "writer.lock").lstat())
+    database_bytes = (directory / "boundary.sqlite3").read_bytes()
     primary = error_type("TEST primary interruption")
-    connect = module.sqlite3.connect
+    connect, close = module.sqlite3.connect, module.SignedDispatchJournal.close
+    owned = []
 
     class TESTCloseError:
         def __init__(self, connection):
@@ -327,15 +331,58 @@ def test_constructor_primary_failure_and_original_lock_survive_close_error(
     def rejected(_):
         raise primary
 
+    def observed_close(journal):
+        # Check the exact resources owned by this interrupted constructor, not
+        # process-wide FD numbers that unrelated SQLite GC can close/reuse.
+        owned.append((journal.lock, journal.db.connection))
+        return close(journal)
+
     with monkeypatch.context() as patch:
         patch.setattr(module.sqlite3, "connect", lambda *a, **kw: TESTCloseError(connect(*a, **kw)))
         patch.setattr(module.SignedDispatchJournal, "state", rejected)
+        patch.setattr(module.SignedDispatchJournal, "close", observed_close)
         with pytest.raises(error_type) as caught:
             reopen(c)
         assert caught.value is primary
-    assert set(os.listdir("/proc/self/fd")) == before
+    assert len(owned) == 1 and owned[0][0].closed
+    with pytest.raises(sqlite3.ProgrammingError, match="closed"):
+        owned[0][1].execute("SELECT 1")
+    assert (
+        module.SignedDispatchJournal._identity((directory / "writer.lock").lstat()) == lock_identity
+    )
+    assert (directory / "boundary.sqlite3").read_bytes() == database_bytes
     with reopen(c) as fresh:
-        assert fresh.journal.state()["sequence"] == 0
+        assert fresh.journal.state()["sequence"] == 0 and fresh.journal.bundle() == original
+
+
+@pytest.mark.parametrize("change", ["opened", "closed"])
+def test_interrupted_constructor_cleanup_is_not_confused_by_unrelated_FD_churn(
+    setup, monkeypatch, change
+):
+    connect = module.sqlite3.connect
+    descriptor = os.open(os.devnull, os.O_RDONLY | os.O_CLOEXEC) if change == "closed" else None
+    changed = []
+
+    def with_unrelated_churn(*args, **kwargs):
+        nonlocal descriptor
+        if not changed:
+            changed.append(change)
+            if change == "closed":
+                os.close(descriptor)
+                descriptor = None
+            else:
+                descriptor = os.open(os.devnull, os.O_RDONLY | os.O_CLOEXEC)
+        return connect(*args, **kwargs)
+
+    monkeypatch.setattr(module.sqlite3, "connect", with_unrelated_churn)
+    try:
+        test_constructor_primary_failure_and_original_lock_survive_close_error(
+            setup, monkeypatch, KeyboardInterrupt
+        )
+        assert changed == [change]
+    finally:
+        if descriptor is not None:
+            os.close(descriptor)
 
 
 WRITER = r"""

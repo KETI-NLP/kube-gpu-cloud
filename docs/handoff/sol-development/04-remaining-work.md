@@ -1,6 +1,13 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 분리 CRI 응답 대기 candidate·관련140통과
+## v0.829 후속 현재 — journal 소유 핸들 정리 TEST 강화·78통과
+
+[구현 수준·다음](../../design/journal-owned-cleanup-regression.md) · [검증](../../evidence/journal-owned-cleanup-regression-2026-11-03.json).
+무관한 SQLite GC로 전역 FD 집합 비교가 실패해도 원래 lock/DB는 닫혀 있음을 재현했다(21실행/19통과/2실패). 제품 조건은 유지하고 TEST1파일을 정확 소유 자원 종료·불변 신원/DB bytes/서명 이력 검사로 강화했다. 기존21 ID 보존·무관 FD 열기/닫기 신규2·관련2전체파일78수집/실행/통과·Ruff1·실패/오류/skip/중복/잔여PG0다. 전체35,041수집만/전수실행0·직전35,039 ID 유지·이전 통과 미가산이다.
+원래 main35,036 전수는 계속 실행 중/소스 보존·분리 candidate는 제품946(`0a2719f8a6d7`)/067 유지·이번 제품/SQL/공급/실제 조회·변경·GPU/정산0이다. 관측 원래 파일34개도33통과/flush1실패로 재현·단일 진단1실패에서 응답 read TimeoutError와 요청/응답10초 혼용을 확인했다.
+**다음:** 관측 flush 예외 체인 확인·원래 제어 경로 보정/관련 시험→원래 전수 종료 감사·통합/고정 회귀→P1 실제 원래 복구·적격 반환/사용자 GPU-LWS/비영 정산/다중노드→동일P2/P3/RC다. SQL/lock/원본·동결 자료/보존35DB/Unknown 보존·routine 재승인·선택 확대0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 분리 CRI 응답 대기 candidate·관련140통과
 
 [구현·진단·다음](../../design/cri-response-wait.md) · [검증](../../evidence/cri-response-wait-2026-11-03.json).
 원래 제품의 요청/처리 응답10초 혼용을 IO10/response60으로 분리했다. 현재 권한/원래 pin·FD·grant/native 기한·기존 회계는 유지하고 유실 뒤 재접속/Known 단일 효과·TEST observer/drain65와 원래 실패 보존을 검증했다. 관련 **4전체파일140수집/실행/통과**·신규3·별도collect/JUnit/세 단계 동일·실패/오류/skip/중복/잔여PG0·Ruff4/mypy1이다.

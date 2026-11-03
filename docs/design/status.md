@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — 분리 candidate의 CRI 응답 대기 보정·관련140통과
+# v0.829 후속 현재 — journal 소유 핸들 정리 검증 강화·관련78통과
+
+[재현·TEST 보정·잔여](journal-owned-cleanup-regression.md) · [검증](../evidence/journal-owned-cleanup-regression-2026-11-03.json).
+전역 FD 번호 비교의 오탐을 원래21개에서19통과/2실패로 재현·명시적 무관 SQLite GC 때도 원래 lock/DB 닫힘을 확인했다. 제품 정리는 바꾸지 않고 TEST1파일에서 정확한 소유 lock/DB 종료·lock 신원/DB bytes/서명 bundle 불변·원래 예외 객체를 직접 검사한다. 기존21 ID 유지·무관 FD 열기/닫기 신규2다.
+최종 **2전체파일78수집/78실행/78통과**·별도collect/JUnit/세 단계 동일·실패/오류/skip/중복/잔여PG0·Ruff/format1·전후4,878소스 동일이다. 전체 **35,041수집만/전수실행0**·직전35,039 보존·예비23/직전140/재현19 미가산이다. 원래 main35,036 전수는 계속 실행 중이며 같은 저장소 분리 worktree에서만 보정·종료 감사 뒤 통합한다.
+관측 원래 파일34개는33통과/마지막flush1실패로 재현·단일 읽기 전용 진단1실패에서 응답 read의 RuntimeControlError→TimeoutError와 요청/응답10초 deadline 혼용을 확인했다. 원래 전수의 최종 traceback은 아직 미수집이다. 제품946(`0a2719f8a6d7`)/067 유지·이번 제품/API/SQL/공급 변경0·실제 중앙946(`195ab52af379`)/067·노드944/source8 구분·새 실제 조회/변경/GPU/정산 수용0·보호 자료/보존35DB 보존이다.
+다음은 **관측 flush 원인·원래 제어 보정/관련 검증→원래 전수 종료 감사·잔여 실패 보정/통합·고정 회귀→P1-O3/R2 실제 복구/적격 반환·사용자 GPU-LWS/기존 비영 정산/다중노드→동일P2/P3/RC**다. routine 재승인/Unknown 우회/선택 확대0·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 분리 candidate의 CRI 응답 대기 보정·관련140통과
 
 [구현·실패 원인·잔여](cri-response-wait.md) · [검증](../evidence/cri-response-wait-2026-11-03.json).
 제품 CRIClient가 원래 current/kernel/factory 처리까지10초로 끊던 결함을 보정했다. connect/send·서버 packet IO10초는 유지하고 응답 대기만60초로 분리·grant/native 기한·현재 권한·원래 pin/FD·중앙 회계는 불변이다. 응답 유실 후 같은 journal/Known의 새 client는 중복 실행하지 않으며 TEST 정리 timeout은 원래 실패를 덮어쓰지 않는다.

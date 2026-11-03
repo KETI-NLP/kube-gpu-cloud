@@ -1,0 +1,50 @@
+{
+  "contract": "gpu-platform-development-increment-evidence/v1",
+  "base_commit": "3f9e7419e814674d0a34055949e5dda63a01e54a",
+  "date": "2026-11-03",
+  "scope": "TEST exact owned lock/SQLite cleanup, original primary exception and immutable journal instead of unrelated process FD number equality",
+  "changed_test_files": 1,
+  "production_API_public_script_SQL_or_installation_changes": 0,
+  "original_whole_file_reproduction": {
+    "collected": 21, "executed": 21, "passed": 19, "failures": 2, "errors": 0, "skips": 0,
+    "explicit_unrelated_SQLite_GC_on_KeyboardInterrupt_only": true,
+    "original_lock_closed": true, "original_SQLite_closed": true,
+    "original_full_traceback_not_yet_terminal": true
+  },
+  "related_tests": {
+    "whole_files": 2, "collected": 78, "executed": 78, "passed": 78,
+    "failures": 0, "errors": 0, "skips": 0, "duplicates": 0,
+    "new_cases": 2, "source_files_unchanged": 4878, "remaining_fixture_PostgreSQL": 0,
+    "collection_JUnit_three_phases_match": true,
+    "original21_IDs_preserved": true,
+    "previous_preliminary_or_diagnostic_passes_added": false,
+    "actual_GPU_or_cluster_acceptance": false
+  },
+  "full_current_collection": {"collected": 35041, "executed": 0, "passed": 0, "previous35039_IDs_preserved": true},
+  "observation_reference_reproduction": {
+    "source_commit": "3d4c0841fc9c29d22d5361873d4d352679ba76d7",
+    "collected": 34, "executed": 34, "passed": 33, "failures": 1, "errors": 0, "skips": 0,
+    "failure_operation": "observation-flush", "cause_not_yet_proven": false,
+    "original_exception_chain": ["RuntimeControlError", "TimeoutError"],
+    "original_response_read_uses_request_IO10_deadline": true,
+    "single_case_read_only_exception_profile": {"collected": 1, "executed": 1, "passed": 0, "failures": 1},
+    "passes_added_to_related_or_main_full": 0
+  },
+  "main_full": {"collected": 35036, "in_progress": true, "source_and_HEAD_unchanged": true, "acceptance": false},
+  "static": {"ruff_and_format_files": 1, "git_diff_check": true, "mypy_not_repeated_for_TEST_only_change": true},
+  "preservation": {
+    "candidate_payload_files": 946,
+    "candidate_payload_SHA256": "0a2719f8a6d7ff47cbb91d19c95a7f0225c976b0d41d119a0cb626216b50ecd9",
+    "previously_deployed_central_payload_SHA256": "195ab52af379d992456eb371f00a256dd8666bcc935b2751aaf53e1241f6838a",
+    "previously_deployed_node_payload_files": 944, "previously_deployed_source_revision": 8, "schema": 67,
+    "SQL001_through_067_uv_lock_original11_frozen_materials_preserved": true,
+    "legacy35_database_not_started": true,
+    "new_actual_cluster_query_or_mutation_GPU_return_or_settlement": false,
+    "Unknown_reservations_Credit_and_original_raw_preserved": true,
+    "secrets_printed_or_committed": false
+  },
+  "private_evidence_directory": ".local/regression-evidence/journal-fd-scope-20261103",
+  "private_observation_reproduction_directory": ".local/regression-evidence/observation-reference-regression-20261103",
+  "next": "Identify original observation flush failure cause, fix real control path with related tests; audit terminal original full and integrate candidate; fixed regression and P1 actual recovery/GPU-LWS/nonzero settlement/multinode then same-install P2/P3/RC",
+  "first_release_complete": false
+}
