@@ -1,0 +1,49 @@
+{
+  "contract": "gpu-platform-development-increment-evidence/v1",
+  "base_commit": "f940222cc78b15e2a03b041f0196c10db19bbae8",
+  "date": "2026-11-03",
+  "scope": "Separate original mutual-TLS processing response wait from request IO and verify durable observation recovery/ACK/current scope",
+  "changed_product_files": 1,
+  "changed_test_files": 1,
+  "bounds_seconds": {"connect_TLS_request_and_server_packet_IO": 10, "client_total_response_frame": 60},
+  "native_sensor_grant_deadlines_protocol_fields_or_accounting_changed": false,
+  "before": {
+    "source_commit": "3d4c0841fc9c29d22d5361873d4d352679ba76d7",
+    "whole_file": {"collected": 34, "executed": 34, "passed": 33, "failures": 1, "errors": 0, "skips": 0},
+    "single_case_read_only_profile": {"collected": 1, "executed": 1, "passed": 0, "failures": 1},
+    "operation": "observation-flush",
+    "original_exception_chain": ["RuntimeControlError", "TimeoutError"],
+    "cause": "Response read_frame shared original request IO10 deadline",
+    "product_callables_or_authority_modified_by_profile": false
+  },
+  "related_tests": {
+    "whole_files": 4, "collected": 120, "executed": 120, "passed": 120,
+    "failures": 0, "errors": 0, "skips": 0, "duplicates": 0, "new_cases": 2,
+    "source_files_unchanged": 4880, "remaining_fixture_PostgreSQL": 0,
+    "collection_JUnit_three_phases_match": true,
+    "actual_local_mutual_TLS_API_raw_and_ACK": true,
+    "GPU_OS_and_provider_positive_ports_are_TEST": true,
+    "actual_GPU_cluster_return_or_settlement_acceptance": false,
+    "previous_or_diagnostic_passes_added": false,
+    "existing_warnings": 3
+  },
+  "full_current_collection": {"collected": 35043, "executed": 0, "passed": 0, "previous35041_IDs_preserved": true},
+  "main_full_snapshot": {"collected": 35036, "three_phase_passed": 30005, "failed_reports": 24, "in_progress": true, "final_counts": false, "source_and_HEAD_unchanged": true, "acceptance": false},
+  "static": {"ruff_and_format_files": 2, "mypy_product_files": 1, "git_diff_check": true},
+  "preservation": {
+    "candidate_payload_files": 946,
+    "candidate_payload_SHA256": "180021bb6977388e447e73e8c30623200ae222a51b5bc235d6369df1f29c5a7e",
+    "previously_deployed_central_payload_SHA256": "195ab52af379d992456eb371f00a256dd8666bcc935b2751aaf53e1241f6838a",
+    "previously_deployed_node_payload_files": 944, "previously_deployed_source_revision": 8, "schema": 67,
+    "SQL001_through_067_uv_lock_original11_frozen_materials_preserved": true,
+    "legacy35_database_not_started": true,
+    "actual_cluster_query_or_mutation_host_GPU_or_business_changes": 0,
+    "new_actual_GPU_LWS_return_or_nonzero_settlement_acceptance": false,
+    "Unknown_reservations_Credit_and_original_raw_preserved": true,
+    "secrets_printed_or_committed": false
+  },
+  "private_evidence_directory": ".local/regression-evidence/control-response-wait-20261103",
+  "private_original_reproduction_directory": ".local/regression-evidence/observation-reference-regression-20261103",
+  "next": "Audit terminal original full and all failures, integrate fixes and run fixed-source regression; required offline supply/P1 original recovery and eligible return/user GPU-LWS/nonzero central settlement/multinode then same-install P2/P3/RC",
+  "first_release_complete": false
+}

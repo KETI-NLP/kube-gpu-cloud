@@ -21,6 +21,10 @@ PROFILE = "gpu-platform-runtime-control-mtls/v1"
 REQUEST_LIMIT = 1024
 RESPONSE_LIMIT = 65536
 IO_SECONDS = 10
+# Receiving an original dispatch/flush result is distinct from request packet
+# IO. This fixed wait cannot extend native/sensor/grant deadlines, authorize a
+# retry or cancel an operation whose outcome is unavailable to its caller.
+RESPONSE_SECONDS = 60
 OBSERVATION_REFERENCE = "observation-reference"
 OBSERVATION_AUTHORITY_FLAGS = (
     "allocation_authority_verified",
@@ -376,7 +380,9 @@ class RuntimeControlClient:
                     check(peer(channel, server=False) == self.server_sha256)
                     end = time.monotonic() + IO_SECONDS
                     write_frame(channel, value, REQUEST_LIMIT, end)
-                    response = read_frame(channel, RESPONSE_LIMIT, end)
+                    response = read_frame(
+                        channel, RESPONSE_LIMIT, time.monotonic() + RESPONSE_SECONDS
+                    )
                     check(
                         type(response) is dict
                         and set(response)

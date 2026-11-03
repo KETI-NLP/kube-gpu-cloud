@@ -1,6 +1,13 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 무관한 FD 변화와 원래 정리의 분리·78통과
+## v0.829 후속 현재 — 요청/원래 처리 응답 분리·관측120통과
+
+[구현·근거·다음](control-response-wait.md) · [검증](../evidence/control-response-wait-2026-11-03.json).
+TLS flush의 원래 예외 체인에서 request/response10초 혼용 TimeoutError를 확인하고 처리 응답만60초로 분리했다. 현재 peer/source/graph·잠금/전후 current·grant/native/sensor·기존 회계는 유지하며 실제 로컬 TLS의 짧은 IO/긴 처리 응답과 timeout 뒤 같은 원래 journal/Known 단일 효과를 검증했다. 관련4전체파일120수집/실행/통과·신규2·Ruff2/mypy1·전체35,043수집만/전수실행0·이전 통과 미가산이다.
+후보946(`180021bb6977`)/067·실제 중앙946(`195ab52af379`)/067·노드944/source8 구분·새 build/실제 공급·조회/변경·GPU/정산0·보호 자료 보존이다. main 원래35,036 전수와 소스/HEAD는 보존하며 같은 저장소 분리 worktree에서 구현·시험했다. 기록 시점30,005통과/실패 보고24는 최종 집계/수용이 아니다.
+다음은 원래 전수 종료 감사·필요 보정 통합/고정 회귀와 필요한 공급/P1 실제 원래 복구·적격 반환/사용자 GPU-LWS/기존 비영 정산/다중노드→동일P2/P3/RC다. routine 재승인·완료 준비 반복 gate·Unknown SQL/timeout/별칭 우회·새 권위/회계기·선택 확대 없이 첫 배포판 종료 범위를 유지한다.
+
+## v0.829 후속 이력 — 무관한 FD 변화와 원래 정리의 분리·78통과
 
 [재현·보정·잔여](journal-owned-cleanup-regression.md) · [검증](../evidence/journal-owned-cleanup-regression-2026-11-03.json).
 전역 FD 번호 집합이 아니라 constructor의 정확 소유 lock/SQLite 연결 종료와 불변 신원/이력을 검사하도록 TEST1파일을 강화했다. 원래21개19통과/2실패·무관 SQLite GC 중에도 소유 자원 닫힘을 재현했고 제품 정리/권한/회계는 불변이다. 신규 FD 열기/닫기2·관련2전체파일78수집/실행/통과·Ruff1·전체35,041수집만/전수실행0·이전 통과 미가산이다.

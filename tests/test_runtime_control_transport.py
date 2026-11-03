@@ -8,10 +8,12 @@ import socket
 import ssl
 import struct
 import threading
+import time
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
+from pathlib import Path
 
 import pytest
 import test_runtime_gpu_node as nodes
@@ -316,6 +318,77 @@ def test_lost_response_keeps_Known_original_operation_across_node_restart(
     ):
         assert not caller.dispatch(nodes.request(n, "create"))["native_invoked"]
         assert caller.dispatch(nodes.request(n, "kill"))["native_invoked"]
+
+
+def test_original_processing_response_has_its_own_bound_not_a_new_request_IO_grant(
+    prepared, certificates, monkeypatch
+):
+    actor, observed = threading.get_ident(), []
+    real_write, real_read = control.write_frame, control.read_frame
+    real_dispatch = control.GPUNode.dispatch
+    monkeypatch.setattr(control, "IO_SECONDS", 0.5)
+    monkeypatch.setattr(control, "RESPONSE_SECONDS", 3)
+
+    def write(channel, value, limit, end):
+        if threading.get_ident() == actor:
+            observed.append(("write", time.monotonic(), end))
+        return real_write(channel, value, limit, end)
+
+    def read(channel, limit, end):
+        if threading.get_ident() == actor:
+            observed.append(("read", time.monotonic(), end))
+        return real_read(channel, limit, end)
+
+    def delayed(node, request):
+        time.sleep(0.75)  # Explicit TEST processing delay, never a new native deadline.
+        return real_dispatch(node, request)
+
+    monkeypatch.setattr(control, "write_frame", write)
+    monkeypatch.setattr(control, "read_frame", read)
+    monkeypatch.setattr(control.GPUNode, "dispatch", delayed)
+    with nodes.reopened(prepared) as n, endpoint(n, certificates) as (caller, _, calls, _):
+        result = caller.dispatch(nodes.request(n, "create"))
+        assert result["native_invoked"] and result["native_exit_code"] == 0 and calls
+        assert n.handler.authority.journal.state()["operations"]["create"]["exit_code"] == 0
+    assert [row[0] for row in observed] == ["write", "read"]
+    assert 0 < observed[0][2] - observed[0][1] <= 0.5
+    assert 2.5 < observed[1][2] - observed[1][1] <= 3
+    assert observed[1][2] - observed[0][2] > 2
+
+
+def test_response_timeout_preserves_original_Known_and_reopen_never_redispatches(
+    prepared, certificates, monkeypatch
+):
+    real_dispatch = control.GPUNode.dispatch
+    committed, release = threading.Event(), threading.Event()
+    monkeypatch.setattr(control, "IO_SECONDS", 0.75)
+    monkeypatch.setattr(control, "RESPONSE_SECONDS", 0.25)
+
+    def after_effect(node, request):
+        result = real_dispatch(node, request)
+        committed.set()
+        assert release.wait(10)  # TEST only; original dispatch has already committed.
+        return result
+
+    with nodes.reopened(prepared) as n:
+        with monkeypatch.context() as patch, endpoint(n, certificates) as (caller, _, _, _):
+            patch.setattr(control.GPUNode, "dispatch", after_effect)
+            try:
+                with pytest.raises(control.RuntimeControlError) as failure:
+                    caller.dispatch(nodes.request(n, "create"))
+                assert isinstance(failure.value.__context__, TimeoutError)
+                assert committed.wait(5)
+            finally:
+                release.set()  # Drain the SAME handler; never cancel/retry its native effect.
+        assert n.handler.authority.journal.state()["operations"]["create"]["exit_code"] == 0
+    monkeypatch.setattr(control, "RESPONSE_SECONDS", 3)
+    with (
+        nodes.reopened(prepared, recovery_only=True) as n,
+        endpoint(n, certificates) as (caller, _, _, _),
+    ):
+        result = caller.dispatch(nodes.request(n, "create"))
+        assert not result["native_invoked"] and result["native_exit_code"] == 0
+        assert (Path(n.handler.native.root) / "calls").read_text().splitlines() == ["create"]
 
 
 def test_lost_native_receipt_is_Unresolved_after_authenticated_reopen(

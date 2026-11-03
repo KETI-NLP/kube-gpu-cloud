@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — journal 소유 핸들 정리 검증 강화·관련78통과
+# v0.829 후속 현재 — 관측 TLS 처리 응답 보정·관련120통과
+
+[원인·구현·실제 수준·다음](control-response-wait.md) · [검증](../evidence/control-response-wait-2026-11-03.json).
+관측 원래 파일34개33통과/flush1실패·읽기 전용 단일 진단1실패에서 응답 read의 TimeoutError와 요청/응답10초 혼용을 확인했다. TLS client 처리 응답만60초로 분리하고 connect/TLS·request/server packet IO10·원래 peer/source/current/lock·native/sensor/grant 기한·중앙 회계는 유지했다. 실제 로컬 TLS의 분리 budget·응답 timeout 뒤 같은 journal 재개방/Known 단일 효과 신규2를 검증했다.
+최종 **4전체파일120수집/120실행/120통과**·원래 종료 이력 유실/Planned replay/같은 view·서명 이력·실제 로컬 raw/API/ACK 및 철회 거절·별도collect/JUnit/세 단계 동일·실패/오류/skip/중복/잔여PG0·Ruff/format2/mypy1·전후4,880소스 동일이다. 전체 **35,043수집만/전수실행0**·직전35,041 ID 유지·이전78/140/재현33 미가산이다. GPU/OS 양성은 TEST다.
+후보946(`180021bb6977`)/067과 실제 중앙946(`195ab52af379`)/067·노드944/source8을 구분한다. 새 build/공급·실제 조회/변경·GPU/LWS/반환/비영 정산 수용0·보호 자료/보존35DB 보존이다. 같은 저장소 분리 worktree에서 검증했고 main 원래35,036 전수는 계속 실행 중·기록 시점30,005 통과/실패 보고24는 최종 집계가 아니다.
+다음은 **원래 전수 종료/모든 실패·소스 감사→필요 보정 통합·고정 회귀→필요한 공식 공급/P1-O3-R2 실제 원래 복구·적격 반환/사용자 GPU-LWS·기존 비영 정산/다중노드→동일P2/P3/RC**다. routine 재승인·완료 준비 반복 gate·Unknown SQL/timeout/별칭 우회·선택 확대0·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — journal 소유 핸들 정리 검증 강화·관련78통과
 
 [재현·TEST 보정·잔여](journal-owned-cleanup-regression.md) · [검증](../evidence/journal-owned-cleanup-regression-2026-11-03.json).
 전역 FD 번호 비교의 오탐을 원래21개에서19통과/2실패로 재현·명시적 무관 SQLite GC 때도 원래 lock/DB 닫힘을 확인했다. 제품 정리는 바꾸지 않고 TEST1파일에서 정확한 소유 lock/DB 종료·lock 신원/DB bytes/서명 bundle 불변·원래 예외 객체를 직접 검사한다. 기존21 ID 유지·무관 FD 열기/닫기 신규2다.
