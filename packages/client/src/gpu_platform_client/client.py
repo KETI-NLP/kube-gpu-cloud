@@ -1005,6 +1005,25 @@ class Client:
             headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
         )
 
+    def user_serving_incident(self, deployment_id):
+        from uuid import UUID
+
+        return self.request(
+            "GET", f"/api/v1/user-serving-deployments/{UUID(str(deployment_id))}/incident"
+        )
+
+    def request_user_serving_incident(self, deployment_id, values, revision, key):
+        from uuid import UUID
+
+        from gpu_platform_contracts.serving_incidents import ServingIncidentInput
+
+        return self.request(
+            "POST",
+            f"/api/v1/user-serving-deployments/{UUID(str(deployment_id))}/incident",
+            json=ServingIncidentInput.model_validate(values).model_dump(mode="json"),
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )
+
     def recover_user_serving_object(self, deployment_id, values, revision, key):
         from uuid import UUID
 

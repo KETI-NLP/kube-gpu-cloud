@@ -240,6 +240,34 @@ def register_serving_cli(app, connection, emit):
         with connection(ctx) as client:
             emit(client.start_user_serving(deployment_id, revision, key))
 
+    @serving.command("incident")
+    def incident(ctx: typer.Context, deployment_id: str):
+        """Read the current lost-evidence recovery plan and retained request."""
+        with connection(ctx) as client:
+            emit(client.user_serving_incident(deployment_id))
+
+    @serving.command("incident-request")
+    def request_incident(
+        ctx: typer.Context,
+        deployment_id: str,
+        plan_sha256: str = typer.Option(...),
+        revision: int = typer.Option(...),
+        reason: str = typer.Option(...),
+        key: str = typer.Option(...),
+    ):
+        """Retain incident intent; actual fencing and central review are still required."""
+        from gpu_platform_contracts.serving_incidents import POLICY
+
+        with connection(ctx) as client:
+            emit(
+                client.request_user_serving_incident(
+                    deployment_id,
+                    dict(plan_sha256=plan_sha256, policy=POLICY, reason=reason),
+                    revision,
+                    key,
+                )
+            )
+
     @serving.command("recover-object")
     def recover_object(
         ctx: typer.Context,

@@ -3,6 +3,7 @@ from uuid import UUID
 from fastapi import Header
 from gpu_platform_contracts.serving_drain import ServingDrainInput
 from gpu_platform_contracts.serving_gateway import ServingRoute
+from gpu_platform_contracts.serving_incidents import ServingIncidentInput
 from gpu_platform_contracts.serving_placements import ServingPrepareInput
 from gpu_platform_contracts.serving_recovery import (
     ServingObjectRecoveryInput,
@@ -11,6 +12,7 @@ from gpu_platform_contracts.serving_recovery import (
 from gpu_platform_contracts.user_invocations import UserInvocationInput
 
 from gpu_platform.application.serving_drains import ServingDrainService
+from gpu_platform.application.serving_incidents import ServingIncidentService
 from gpu_platform.application.user_invocations import UserBackendService, UserInvocationService
 from gpu_platform.application.user_serving_prepare import UserServingPrepareService
 from gpu_platform.application.user_serving_recovery import UserServingRecoveryService
@@ -22,6 +24,30 @@ from gpu_platform.transport.user_workloads import revision_header
 def register_user_serving(app, service, run, token, key, catalog):
     manager = UserServingRouteService(service.uow, catalog)
     path = "/api/v1/user-serving-deployments/{deployment_id}"
+
+    @app.get(path + "/incident")
+    def incident(deployment_id: UUID, authorization: str | None = Header(default=None)):
+        return run(
+            lambda: ServingIncidentService(service.uow).read(token(authorization), deployment_id)
+        )
+
+    @app.post(path + "/incident")
+    def request_incident(
+        deployment_id: UUID,
+        body: ServingIncidentInput,
+        authorization: str | None = Header(default=None),
+        idempotency_key: str | None = Header(default=None),
+        if_match: str | None = Header(default=None),
+    ):
+        return run(
+            lambda: ServingIncidentService(service.uow).request(
+                token(authorization),
+                deployment_id,
+                body.model_dump(mode="json"),
+                revision_header(if_match),
+                key(idempotency_key),
+            )
+        )
 
     @app.post(path + ":recover-object", response_model=ServingObjectRecoveryView)
     def recover_object(

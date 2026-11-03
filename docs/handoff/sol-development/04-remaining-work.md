@@ -1,6 +1,17 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 같은 복구 근거 결손 연속3회·goal blocked
+## v0.829 후속 현재 — 사고 복구 정책 채택·공식 계획/접수 구현
+
+2026-11-04 · [계약·이번 구현·다음](../../design/lost-evidence-incident-intake.md).
+새 목표의 명시적 사고 복구/운영 측 부담 채택으로 이전 정책 결정 차단을 해소했다. goal은 active다.
+기존 불변 group journal/operations/감사를 재사용한 관리자 GET·POST/client/CLI를 구현했다. 관련5전체파일87수집/실행/통과·신규16·실패/오류/skip0·Ruff8/mypy7·현재 전체35,068수집만/전수실행0이다. [검증](../../evidence/lost-evidence-incident-intake-2026-11-04.json).
+실제 원래 guard2·노드/boot/helper/API와 서버 dry-run2거절, 원래 R2의 gp_api TLS READ ONLY 순수 계획을 확인했다.
+실제 접수/회계·배포·host/GPU 효과는 없으며 기존 Unknown/예약/보류는 유지한다.
+다음 필수 묶음은 장치 UUID/boot·host 재실행 경로 확정→긍정 종료/장치 소유권 회수·현재 독립 심사→
+기존 중앙 운영 부담·hold/quota 원자 처리/실패·경쟁·재시작→실제 새 GPU·비영 정산/다중노드→동일P2/P3/RC다.
+전체 목표/SQL001..067/lock/원본·동결/보존35DB를 유지하고 완료 공급/전수·routine 승인을 반복하지 않는다.
+
+## v0.829 후속 이력 — 같은 복구 근거 결손 연속3회·이전 goal blocked
 
 [적용성·제안](../../design/current-recovery-applicability.md) · [실제 조회](../../evidence/current-recovery-applicability-2026-11-03.json).
 [차단 감사3회·실제 전환](../../evidence/current-recovery-blocked-audit-2026-11-03.json).

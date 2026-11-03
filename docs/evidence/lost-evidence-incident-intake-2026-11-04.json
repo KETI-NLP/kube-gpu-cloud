@@ -1,0 +1,61 @@
+{
+  "date": "2026-11-04",
+  "base_commit": "367142ed",
+  "schema": "067",
+  "goal_policy": "User's replacement goal explicitly adopts lost-evidence incident recovery and operator-borne unmeasured-usage treatment.",
+  "goal_status_observed": "active",
+  "product_files": {"changed_existing": 4, "new": 3},
+  "new_test_files": 1,
+  "implemented": [
+    "typed incident policy and plan hash input; caller-supplied fence/release flags rejected",
+    "admin-only GET plan and POST immutable incident intake",
+    "client and gpuctl serving incident / incident-request",
+    "existing group journal, idempotency records, locks and atomic audit reused",
+    "original target/exposure snapshot CAS and stale view; restart and response-loss replay"
+  ],
+  "related": {"files": 5, "collected": 87, "executed": 87, "passed": 87, "failures": 0, "errors": 0, "skips": 0, "duplicates": 0, "new_tests": 16, "exact_collection_junit_ID_match": true, "pytest_exit_code": 0, "wall_seconds": 353.72, "warnings": 2},
+  "whole_suite": {"collected": 35068, "executed": 0, "passed": 0, "collection_errors": 0, "previous35052_IDs_preserved": true, "added_IDs": 16, "previous_full_passes_not_added": true},
+  "checks": {"ruff_product_and_test_files": 8, "mypy_source_files": 7, "preserved35_not_started_or_migrated": true, "related_tmp_PostgreSQL_stopped": true},
+  "actual": {
+    "current_node_UID_boot_helper_pairs": 2,
+    "original_API_UID": "18ba4b8a-e487-44be-9378-3afd8c0ea64e",
+    "original_admission_guard_UIDs": 2,
+    "gateway_Pods": 0,
+    "original_route_RBAC_objects_still_absent": 10,
+    "server_dry_run_rejections": ["GPU resource", "scoped runtimeClass"],
+    "public_SELECT_only_adapter_and_pure_plan_in_original_API_memory": true,
+    "plan_DB_role": "gp_api",
+    "verify_full_TLS_REPEATABLE_READ_READ_ONLY": true,
+    "attempt_id": "5d59a906-979d-485c-b6a7-e7c61682f26e",
+    "plan_sha256": "9e62833fe30c9e9dd975b680fa1f56099e738099fe5abdaf5aabc1bdd58e2d42",
+    "device_scope_resolved": false,
+    "GPU_reserved": 2,
+    "new_API_code_installed": false,
+    "incident_or_accounting_writes": 0,
+    "persisted_Kubernetes_objects": 0,
+    "host_GPU_reset_driver_reboot_effects": 0,
+    "existing_process_end_device_reacceptance_or_measured_settlement_verified": false
+  },
+  "initial_failures_retained_not_added": [
+    "sandbox blocked fresh /tmp PostgreSQL socket startup; terminal fixture error and no passed test",
+    "fixture initially updated an unrelated already-released hold; scoped to the incident attempt; two preliminary passes and one failure excluded",
+    "provisional new12 passes before adding final CLI/boundary tests excluded",
+    "miniforge Python lacks os.pidfd_open: partial full collection34900 with five errors excluded; existing system-Python environment collected35068 with zero errors"
+  ],
+  "private_audit_sha256": "a8e68adc0263e17bc2480a1f0270e80b009bf7c4c73dd1eabe87b011ca5cd25f",
+  "private_audit_refs": 15,
+  "private_collection_compatibility_sha256": "f0493afe2ef51f554f13cce9951e01c781c3c932203d1fbdb5376f56e3aaa3ed",
+  "private_related_JUnit_sha256": "62e477ef98dcc1452dc9268c75e4cd8d99f0513a7cf6b17388a37323e8c09bbc",
+  "private_actual_scope_sha256": "3301e1d3fcffdb9991a2dbc7927228e24cc77b8c9df40f79ee10825c53a075c9",
+  "private_admission_dryrun_sha256": "de7e49276d727f41d2a6a570bce9049c4a4e132950108de287367123e62568b8",
+  "private_actual_plan_sha256": "b93e5b9e5c7da47779565804cf0fc2ee87dda9394f970c6b5868ac6482091799",
+  "preserved": ["SQL001..067", "uv.lock", "original11/frozen materials", "original Unknown/source/raw/ledger/Credit", "preserved35DB"],
+  "next": [
+    "resolve exact device UUID/boot and all relevant host relaunch paths; positive execution termination and ownership reacceptance producer",
+    "explicit replan and current independent review; existing-central operator-burden and hold/quota atomic processing with failure/race/restart tests",
+    "actual same-install incident recovery, new GPU user journey and nonzero measured settlement, supported multinode",
+    "same-install P2 official journey, P3 populated recovery and RC with final fixed-source regression"
+  ],
+  "full_release_goal_preserved": true,
+  "first_release_complete": false
+}

@@ -1,6 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 복구 입력 결손 연속3회·goal blocked·계약 제안 미승인
+## v0.829 후속 현재 — 승인된 사고 복구 계약을 공식 접수·현재 실제 검증에 연결
+
+2026-11-04 · [계약·구현·잔여](lost-evidence-incident-intake.md).
+새 사용자 목표가 원문 유실 사고와 운영 측 부담 정책을 명시 채택했다. 이전 blocked/미승인은 역사 기록이다.
+기존 journal/멱등/감사/권한·예약 잠금을 쓰는 계획 GET·접수 POST/client/CLI를 구현했다.
+새 회계기·SQL 이행·정상 사용량 위장은 없고 요청의 반환/정산 권한은 모두 false다. 관련5전체파일87수집/실행/통과·신규16·실패/오류/skip0·Ruff8/mypy7·전체35,068수집만이다. [검증](../evidence/lost-evidence-incident-intake-2026-11-04.json).
+기존 guard의 GPU/runtimeClass 서버 dry-run2거절과 원래 R2의 gp_api READ ONLY 계획 적용을 실제 확인했다.
+새 Kubernetes 실행 차단과 기존 실행 종료/장치 회수는 구분한다. 다음은 실제 증거 생산자·현재 독립 심사·
+운영 부담/hold·quota 원자 처리와 실패/경쟁/재시작, 이어 실제P1→동일P2→P3/RC다.
+완료 설치/source/전수·routine 재승인을 반복하지 않으며 전체 출시 조건·보호 자료를 보존한다.
+
+## v0.829 후속 이력 — 복구 입력 결손 연속3회·이전 goal blocked·당시 계약 제안 미승인
 
 [현재 적용성·변경 제안](current-recovery-applicability.md) · [실제 조회](../evidence/current-recovery-applicability-2026-11-03.json).
 [연속3회 차단 감사](../evidence/current-recovery-blocked-audit-2026-11-03.json).

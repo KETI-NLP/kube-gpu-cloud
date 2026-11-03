@@ -43,6 +43,7 @@ from gpu_platform.adapters.postgres.serving_backends import ServingBackends
 from gpu_platform.adapters.postgres.serving_drains import ServingDrains
 from gpu_platform.adapters.postgres.serving_engine_profiles import ServingEngineProfiles
 from gpu_platform.adapters.postgres.serving_groups import ServingGroups
+from gpu_platform.adapters.postgres.serving_incidents import ServingIncidents
 from gpu_platform.adapters.postgres.serving_invocations import ServingInvocations
 from gpu_platform.adapters.postgres.serving_metering import ServingMetering
 from gpu_platform.adapters.postgres.serving_observations import ServingObservations
@@ -128,6 +129,7 @@ class PgUnitOfWork:
         self.serving = Serving(self.conn)
         self.serving_backends = ServingBackends(self.conn)
         self.serving_groups = ServingGroups(self.conn)
+        self.serving_incidents = ServingIncidents(self.conn)
         self.serving_drains = ServingDrains(self.conn)
         self.serving_engine_profiles = ServingEngineProfiles(self.conn)
         self.user_serving_routes = UserServingRoutes(self.conn)

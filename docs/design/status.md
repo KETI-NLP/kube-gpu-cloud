@@ -1,4 +1,19 @@
-# v0.829 후속 현재 — 원래 복구 근거 결손 연속3회 확인·goal blocked
+# v0.829 후속 현재 — 사고 복구 정책 채택·공식 접수 구현과 실제 차단 범위 확인
+
+2026-11-04 · 기반 `367142ed` / schema067 유지.
+[채택한 계약·구현·잔여](lost-evidence-incident-intake.md).
+새 사용자 목표에서 원문 유실 사고 복구와 운영 측 부담을 채택해 이전 정책 결정 차단을 해소했다.
+현재 goal은 active다. 기존 불변 그룹 사건/멱등 기록/감사를 재사용한 관리자 사고 계획 GET·접수 POST와
+client/CLI를 구현했다. 장치/반환/정산 권한은 접수로 발생하지 않으며 현재 실제 예약·보류는 유지한다.
+현재 노드2/원래 API·guard2를 GET-only 확인하고 GPU resource/runtimeClass 서버 dry-run2건의 거절을
+확인했다. 공개 조회·순수 plan만 기존 API 메모리/gp_api verify-full READ ONLY에서 원래 R2에 적용했다.
+실제 새 코드 배포·사고 접수/회계 쓰기·host/GPU 변경은 없다. 관련5전체파일 **87수집/실행/통과**·신규16·실패/오류/skip0·정확 ID/JUnit 일치·Ruff8/mypy7이다. 현재 전체는35,068수집만/전수실행0·이전35,052 ID 보존/통과 미가산이다. [검증](../evidence/lost-evidence-incident-intake-2026-11-04.json).
+
+다음은 같은 사고의 장치 UUID/boot·호스트 재실행 경로와 긍정 종료/소유권 회수 증거 생산자,
+현재 독립 심사·기존 중앙 운영 부담/hold·quota 원자 처리다. 이후 실제 새 사용자 GPU/비영 정산·다중노드→
+동일P2→P3/RC로 진행한다. 완료 공급/전수·routine 승인 반복0·보존35DB/SQL/lock/원본·동결 자료 유지다.
+
+# v0.829 후속 이력 — 원래 복구 근거 결손 연속3회 확인·이전 goal blocked
 
 [적용성·변경 제안](current-recovery-applicability.md) · [실제 조회](../evidence/current-recovery-applicability-2026-11-03.json).
 [연속3회 차단 감사·실제 상태 전환](../evidence/current-recovery-blocked-audit-2026-11-03.json).

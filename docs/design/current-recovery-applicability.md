@@ -1,5 +1,10 @@
 # 현재 Unknown 복구 적용성 — 권한 부족이 아닌 원래 근거 결손
 
+2026-11-04 후속: 새 사용자 목표가 [사고 복구·운영 부담 계약](lost-evidence-incident-intake.md)을
+채택했다. 정책 결정 차단은 해소됐고 goal은 active다. 아래 미승인/blocked 표현은 11월3일 당시
+판정이며 현재 승인 상태가 아니다. 원래 자료 결손 사실은 유지하고 새 공식 접수와 실제 차단·재수용
+증거/중앙 사고 처리 구현을 진행한다. 이 계약도 과거 사용량·반환을 소급 증명하지 않는다.
+
 2026-11-03 · 기반 `b86f2f04` · v0.829 후속 / schema067.
 [직전 실제 연결](response-runtime-connection.md) · [이번 실제 조회](../evidence/current-recovery-applicability-2026-11-03.json).
 
