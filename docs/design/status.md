@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — 설치 검증기 타입2해소·양 실행 모드110통과
+# v0.829 후속 현재 — 원래 전수 부분 종료·긴 pin 시험 진단
+
+[부분 결과·진단 한계·다음](response-offline-install.md#원래-전수의-부분-종료와-긴-pin-시험-진단) · [검증](../evidence/pin-current-cost-2026-11-03.json).
+원래 main35,036 전수 중0/1/6/7 네 worker의 **17,518수집/실행·17,506통과/12실패**와 오류/skip/임시PG0·정확 ID/JUnit/세 단계를 확인했다. 실제 실패는 FD 전역 비교1·캐시 거절8·mount 관찰 기한1·CRI 응답 TimeoutError1·격리 help packaging1이며 기존 candidate 보정과 대조·새 보정의 전수 통과로 승격하지 않는다. 원래 부모/PID-start와 같은 namespace에서2/3/4/5 실행을 확인·snapshot전체34,299통과/실패 보고25는 종료 전이다.
+긴 동일 pin 시험을 별도90초씩 두 번 관측했다. 두 진단은 각각1수집/본문 진입/완료 보고0/통과0·자기 진단만 SIGINT/exit2·임시PG0이며 원래 전수 signal/재시작0이다. linked Python 표본은 실행 ELF hash2회, 같은 bytes 봉인 실행은 서명 재검증3회를 관측했다. 봉인 시 원래 venv/실행 경로/실제 kernel 검사10회만 확인·시험 완료/속도 개선/새 전수 방식 채택은 주장하지 않는다. 제품 조건·head/current/원문/회계·다음 launcher 변경0이다.
+직전 설치 검증기110통과/mypy2→0·후보35,052수집만은 유지하며 이전 통과를 더하지 않는다. 이번 제품/공개script/TEST·실제 cluster/GPU/DB 변경0·보호 자료/보존35DB·main4,876소스 보존이다. **다음은 원래 전수 종료/모든 실패·소스 감사→필요 보정 통합·검증 prefix/private helper 고정 회귀→필요 공급/P1 실제 원래 복구·적격 반환/사용자 GPU-LWS/기존 비영 정산·다중노드→동일P2/P3/RC**다. 진단 prototype을 새 필수 gate로 추가하지 않으며 routine 승인·Unknown 우회·선택 확대0·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 설치 검증기 타입2해소·양 실행 모드110통과
 
 [변경·실제 수준·다음](release-journey-imports.md) · [검증](../evidence/release-journey-imports-2026-11-03.json).
 사용자/pilot DB 여정의 조건부 import 이름 충돌2개를 직접 실행 alias로 보정·지연 import/모듈명·호출/반환/예외/기존 엄격 설치 조건은 유지했다. 기존 HEAD shadow는 같은 mypy2오류·현재0/Ruff·format2다. 설치946(`180021bb6977`)/067의 관련 **2전체파일110수집/실행/통과**·기존102+신규8·별도collect/JUnit/세 단계 동일·전후4,885소스/946설치 SHA 동일·실패/오류/skip/중복/잔여PG0이다. 신규 여정 dispatch port는 TEST이며 실제 여정/클러스터/GPU 수용이 아니다.

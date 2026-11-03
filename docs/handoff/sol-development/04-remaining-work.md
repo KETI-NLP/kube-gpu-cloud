@@ -1,6 +1,13 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 설치 검증기 타입2해소·관련110통과
+## v0.829 후속 현재 — 원래 전수4묶음 종료·긴 pin 진단 보존
+
+[부분 실제 결과·남은 조건](../../design/response-offline-install.md#원래-전수의-부분-종료와-긴-pin-시험-진단) · [검증](../../evidence/pin-current-cost-2026-11-03.json).
+원래 네 worker0/1/6/7의17,518수집/실행·17,506통과/12실패·오류/skip/임시PG0를 정확 ID/JUnit/세 단계로 확인했다. FD 전역 비교1·캐시8·mount 관찰 기한1·CRI TimeoutError1·격리 help1은 기존 보정과 대조했다. 원래2/3/4/5는 같은 namespace/PID-start·부모 handle에서 실행 중·전체snapshot34,299통과/실패 보고25는 최종 집계가 아니다.
+원래 긴 시험의 linked/같은 bytes 봉인 실행90초 진단2회는 각각본문 진입/완료 보고0/통과0·자기 진단만 SIGINT/exit2·임시PG0이다. ELF hash/서명 재검증 위치를 관측했으나 새 속도/시험 완료·다음 launcher 변경은 없다. 제품/공개script/TEST·새 실제 cluster/GPU/DB 변경0·보호 자료·main4,876소스 보존이다. 직전 관련110통과와 후보35,052수집만은 이월 합산하지 않는다.
+**다음:** 원래 전수 종료/모든 실패·소스 감사→필요 보정 통합·검증 prefix/private helper 고정 회귀→필요 공급/P1 실제 원래 복구·적격 반환/사용자 GPU-LWS·기존 비영 정산/다중노드→동일P2/P3/RC다. 진단을 추가 필수 gate로 만들지 않으며 routine 승인·Unknown 해제/별칭 우회·선택 확대0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 설치 검증기 타입2해소·관련110통과
 
 [구현·남은 수용](../../design/release-journey-imports.md) · [검증](../../evidence/release-journey-imports-2026-11-03.json).
 모듈/직접 실행의 사용자·pilot DB 여정 import 이름 충돌만 alias로 보정·기존 경로/인자/반환/예외·엄격 설치 조건 유지·HEAD shadow mypy2오류/현재0·Ruff/format2다. 같은 설치946/067의 **2전체파일110수집/실행/통과**·기존102보존/신규8·실패/오류/skip/중복/잔여PG0·전후4,885소스/946 bytes 동일이다. 새 dispatch port는 TEST·실제 여정/GPU 수용0·제품 패키지/SQL/lock·새 build/설치/실제 cluster 조회·변경0이다.

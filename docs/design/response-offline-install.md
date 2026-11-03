@@ -107,3 +107,47 @@ private 진단 rootdir만 명시한 재시도가 기대한 실패 기록을 검�
 종료 후 원래 소스/모든 실패 감사→보정 통합→검증한 설치 prefix/private helper의 고정 회귀와
 필요한 공식 공급·P1 원래 복구/적격 반환·현재 사용자 GPU-LWS/기존 비영 정산/다중노드→
 동일P2/P3/RC를 이어간다. 기존 mypy 조건부 import2오류와 실제 P1 미수용도 그대로 남아 있다.
+
+## 원래 전수의 부분 종료와 긴 pin 시험 진단
+
+2026-11-03 · 기반 `1c4f9cf4` · [검증](../evidence/pin-current-cost-2026-11-03.json).
+직전 import 타입2오류는 [별도 보정](release-journey-imports.md)에서 해소·관련110통과다.
+이번은 제품/공개script/TEST 변경 없이 원래 전수의 부분 종료와 제한 진단만 기록한다.
+
+원래 부모가 보이는 같은 namespace에서 PID/start와 상태를 대조했다. worker0/1/6/7은 종료됐고
+2/3/4/5는 실행 중이었다. 종료한 네 묶음은 **17,518수집/17,518실행/17,506통과/12실패**·
+오류/skip/잔여PG0·서로 중복 없는 원래 할당 ID/JUnit/세 단계가 같았다.
+이 부분 통과를 원래 전체 또는 수정본 전체 수용으로 표시하지 않는다.
+
+| 종료 묶음에서 확인한 실패 | 건수 | 이미 검증한 보정과의 대조 |
+| --- | ---: | --- |
+| 무관 FD 번호가 사라진 전역 집합 비교 | 1 | `f940222c`의 정확 소유 lock/DB 검사 |
+| 캐시 prepare/recover 거절 | 8 | 같은 helper bytes의 private `/tmp` 관련35통과; 원래 거절 보존 |
+| mount 관찰 기한 | 1 | `3f9e7419`의 TEST 관찰/drain budget |
+| 실제 CRIClient10 응답 TimeoutError | 1 | `3f9e7419`의 요청/응답 budget 분리 |
+| 격리 help의 packaging import | 1 | `fec306cc`의 지연 metadata import |
+
+나머지 worker에서 보고된 실패도 최종 traceback을 확인해야 한다. snapshot은
+전체35,036수집/34,299 세 단계 통과/실패 보고25·종료 전이다. main `3d4c0841`/
+4,876소스/HEAD/깨끗한 작업 트리를 보존하며 원래 worker signal/재시작은0이다.
+
+한 worker의 `test_v4_retirement_binding_matches_native_owned_callback_interface[False]`가
+오래 CPU를 사용하는 것을 확인했다. 해당 합성 시험만 새 `/tmp`에서 최대90초 관측했다.
+25/50/75초 스택 표본3개 중2개가 `KernelProcessHandle` 현재 검사 안의 실행 ELF hash였다.
+이 표본을 전체 지연의 유일한 원인이나 deadlock/정지 증거로 해석하지 않았다.
+
+같은 Python ELF bytes의 자기 봉인 실행 prototype은 venv·실행 경로·실제 kernel identity10회를
+유지했다. 이 방식으로도 같은 시험은90초 안에 끝나지 않았고3표본은 서명 재검증 경로였다.
+두 진단은 각각1수집/본문 진입/완료 call 보고0/통과0이며 계획대로 자기 PID/start·pidfd에만
+SIGINT를 보내 exit2·임시PG0·자기 자식 정리를 확인했다. 원래 전수에 signal하지 않았다.
+진단은 원래3d 소스를 사용했으며 새 candidate의 수용 시험이 아니다.
+원래 ELF/서명·원문/head/current 재검사를 생략하거나 캐시된 권위를 도입하지 않았다.
+봉인 prototype의 속도 개선/시험 완료를 주장하지 않고 다음 전수 launcher도 그대로 둔다.
+
+이번 새 실제 cluster/DB내용 조회·변경·host/GPU·Unknown/Credit 변경은0이다.
+직전 실제 중앙946(`195ab52af379`)/067·노드944/source8과 후보946(`180021bb6977`)/067을
+구분하고 SQL001..067/lock/원본11·동결45·원래 원문/보존35DB를 보존했다.
+후보35,052는 직전 수집만이며 이번 신규 공개ID/새 전수 worker/이전 통과 가산0이다.
+다음은 원래 전수 종료/모든 실패·소스 감사→필요 보정 통합·기존 검증 prefix/private helper 고정
+회귀와 필요한 공급/P1 원래 복구·적격 반환/사용자 GPU-LWS·기존 비영 정산/다중노드→
+동일P2/P3/RC다. 진단 prototype·추가 성능 연구를 첫 배포판의 새 필수 gate로 추가하지 않는다.
