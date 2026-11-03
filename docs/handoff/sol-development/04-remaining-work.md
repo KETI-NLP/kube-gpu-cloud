@@ -1,6 +1,13 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 설치본 재시작·캐시64통과·현재 클러스터 확인
+## v0.829 후속 현재 — 설치 검증기 타입2해소·관련110통과
+
+[구현·남은 수용](../../design/release-journey-imports.md) · [검증](../../evidence/release-journey-imports-2026-11-03.json).
+모듈/직접 실행의 사용자·pilot DB 여정 import 이름 충돌만 alias로 보정·기존 경로/인자/반환/예외·엄격 설치 조건 유지·HEAD shadow mypy2오류/현재0·Ruff/format2다. 같은 설치946/067의 **2전체파일110수집/실행/통과**·기존102보존/신규8·실패/오류/skip/중복/잔여PG0·전후4,885소스/946 bytes 동일이다. 새 dispatch port는 TEST·실제 여정/GPU 수용0·제품 패키지/SQL/lock·새 build/설치/실제 cluster 조회·변경0이다.
+전체35,052수집만/전수실행0·기존35,044 ID 유지·이전 통과 미가산·main 원래35,036 전수/4,876소스 보존·snapshot33,769통과/실패 보고25는 종료 전이다. 다음 launcher는 원래 종료 감사 전 수집/worker 생성 거절과 spawn import 무효과만 검증·새 전수 worker0·보호 자료 보존이다.
+**다음:** 원래 전수 종료/모든 실패·소스 감사→필요 보정 통합·검증 prefix/private helper 고정 회귀→필요 공급/P1 실제 원래 복구·적격 반환/사용자 GPU-LWS·기존 비영 정산/다중노드→동일P2/P3/RC다. routine 재승인·Unknown 임의 해제/별칭 우회·선택 확대0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 설치본 재시작·캐시64통과·현재 클러스터 확인
 
 [실행 준비·미완료](../../design/response-offline-install.md#후속-전체-회귀-실행-준비와-실제-환경-확인) · [검증](../../evidence/response-full-harness-2026-11-03.json).
 기존 callback29/캐시35 두 전체파일64수집/실행/통과·실패/오류/skip/중복/잔여PG0·제품 source bridge0이다. helper는 같은 SHA의 새 private `/tmp` 실행 경로로 검증·제품 조건 완화0·전후4,884소스/946설치 bytes 동일이다. 실행기는 main guard와 기록 외 AST를 보존·실패 상세/예외 체인만 즉시 저장하며 의도한 실패 진단2개/exit1은 제품 통과에 더하지 않는다. 실제 GET-only 자격 유효/노드3 Ready/기존 boot·제품5 Pod Ready/원래 API·DB UID/system 임시 Pod0·새 실제 변경/GPU/반환/정산 수용0을 확인했다. 추가 권한/새 클러스터 요구0이다.

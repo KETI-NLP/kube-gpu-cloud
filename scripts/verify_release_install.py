@@ -663,7 +663,11 @@ def verify_release_install(
             if __package__:
                 from scripts.release_user_journey import verify_release_user_journey
             else:
-                from release_user_journey import verify_release_user_journey
+                from release_user_journey import (
+                    verify_release_user_journey as standalone_user_journey,
+                )
+
+                verify_release_user_journey = standalone_user_journey
 
             journey = verify_release_user_journey(
                 environment,
@@ -692,8 +696,10 @@ def verify_release_install(
                 )
             else:
                 from release_pilot_database_journey import (
-                    verify_release_pilot_database_journey,
+                    verify_release_pilot_database_journey as standalone_pilot_journey,
                 )
+
+                verify_release_pilot_database_journey = standalone_pilot_journey
 
             journey = verify_release_pilot_database_journey(
                 environment,

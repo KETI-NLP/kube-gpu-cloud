@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — 설치본 재시작·캐시64통과·개발 클러스터 정상 확인
+# v0.829 후속 현재 — 설치 검증기 타입2해소·양 실행 모드110통과
+
+[변경·실제 수준·다음](release-journey-imports.md) · [검증](../evidence/release-journey-imports-2026-11-03.json).
+사용자/pilot DB 여정의 조건부 import 이름 충돌2개를 직접 실행 alias로 보정·지연 import/모듈명·호출/반환/예외/기존 엄격 설치 조건은 유지했다. 기존 HEAD shadow는 같은 mypy2오류·현재0/Ruff·format2다. 설치946(`180021bb6977`)/067의 관련 **2전체파일110수집/실행/통과**·기존102+신규8·별도collect/JUnit/세 단계 동일·전후4,885소스/946설치 SHA 동일·실패/오류/skip/중복/잔여PG0이다. 신규 여정 dispatch port는 TEST이며 실제 여정/클러스터/GPU 수용이 아니다.
+전체35,052는 수집만/전수실행0·기존35,044 전부 보존·이전 통과 미가산이다. 제품 패키지/SQL/lock·새 build/설치·실제 cluster 조회/변경/GPU/정산0·중앙946(`195ab52af379`)/067·노드944/source8/보호 자료·보존35DB 보존이다. main 원래35,036/4,876소스 전수는 계속 실행 중·snapshot33,769통과/실패 보고25는 최종 집계가 아니다.
+다음 launcher의 원래 종료 감사 전 거절/무효과 spawn import를 검증했으나 새 전수 worker0이다. **다음: 원래 전수 종료·모든 실패/소스 감사→보정 통합·검증 prefix/private helper 고정 회귀→필요 공급/P1 실제 원래 복구·적격 반환/사용자 GPU-LWS·기존 비영 정산/다중노드→동일P2/P3/RC**다. routine 승인·완료 준비 반복·Unknown SQL/timeout/별칭 우회·선택 확대0·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 설치본 재시작·캐시64통과·개발 클러스터 정상 확인
 
 [실행기 보정·실제 범위·다음](response-offline-install.md#후속-전체-회귀-실행-준비와-실제-환경-확인) · [검증](../evidence/response-full-harness-2026-11-03.json).
 응답 보정946(`180021bb6977`)/067의 설치 prefix와 같은 helper bytes를 새 비공개 `/tmp`에 두고 기존 callback29/캐시35의 **2전체파일64수집/실행/통과**를 확인했다. 제품 source bridge·제품/공개script/추적TEST 변경·신규ID0·전후4,884소스/946설치 bytes 동일·실패/오류/skip/중복/잔여PG0이다. 실행기의 main guard/원래 실행 AST를 유지한 기록만 추가해 즉시 실패 상세·값 없는 예외 체인을 남긴다. 의도한 진단2개는 실패 보고2/exit1 그대로 보존·제품 통과 미가산이며 최초 rootdir 준비 오류는 시험 본문0이다.

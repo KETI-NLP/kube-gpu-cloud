@@ -244,6 +244,103 @@ def test_dependency_modes_are_complete_and_mutually_exclusive(tmp_path):
         )
 
 
+@pytest.mark.parametrize("packaged", [False, True])
+@pytest.mark.parametrize("pilot", [False, True])
+@pytest.mark.parametrize("rejected", [False, True])
+def test_journey_import_modes_dispatch_same_arguments_and_preserve_failure(
+    tmp_path, monkeypatch, packaged, pilot, rejected
+):
+    """TEST installation ports; real dispatch body, no journey/DB/GPU execution."""
+    import platform
+    import sys
+    from types import ModuleType
+
+    from scripts import verify_release_install as module
+
+    probe, manifest = fixture()
+    manifest.update(python_version=platform.python_version(), architecture="TEST")
+    requirements = b"TEST locked requirements"
+    lock = b"TEST original lock"
+    sentinel = ValueError("TEST original journey failure")
+    receipt = {"TEST": "original journey return"}
+    calls = []
+    name = "release_pilot_database_journey" if pilot else "release_user_journey"
+    function = "verify_" + name
+    selected = ("scripts." if packaged else "") + name
+
+    def journey(*args, **kwargs):
+        calls.append((args, kwargs))
+        if rejected:
+            raise sentinel
+        return receipt
+
+    def wrong(*args, **kwargs):
+        pytest.fail("wrong import mode or journey selected")
+
+    for candidate in (name, "scripts." + name):
+        imported = ModuleType(candidate)
+        setattr(imported, function, journey if candidate == selected else wrong)
+        monkeypatch.setitem(sys.modules, candidate, imported)
+    monkeypatch.setattr(module, "__package__", "scripts" if packaged else "")
+    monkeypatch.setattr(module, "wheel_manifest", lambda path: manifest)
+    monkeypatch.setattr(module, "_stage_wheels", lambda *args: [])
+    monkeypatch.setattr(module, "_write_new", lambda *args: None)
+    monkeypatch.setattr(module, "_regular_executable", lambda *args: None)
+    monkeypatch.setattr(module, "_validate_runtime_wheel_imports", lambda *args: None)
+    monkeypatch.setattr(module, "_verify_recovery_help", lambda *args: None)
+    monkeypatch.setattr(module, "_validate_probe", lambda *args: [])
+    monkeypatch.setattr(module, "_dependency_wheel_manifest", lambda *args: {"packages": {}})
+    monkeypatch.setattr(
+        module,
+        "_bounded_regular",
+        lambda path, *args, **kwargs: lock if path.name == "uv.lock" else requirements,
+    )
+
+    def run(command, *, env):
+        if "export" in command:
+            return requirements
+        if "-c" in command:
+            return json.dumps(probe).encode()
+        return b""
+
+    monkeypatch.setattr(module, "_run", run)
+    options = dict(
+        project_root=tmp_path,
+        dependency_requirements=tmp_path / "requirements.txt",
+        dependency_wheelhouse=tmp_path / "dependencies",
+        **{"run_pilot_database_journey" if pilot else "run_user_journey": True},
+    )
+    if rejected:
+        with pytest.raises(ValueError) as error:
+            verify_release_install(tmp_path, tmp_path / "uv", tmp_path / "python", **options)
+        assert error.value is sentinel
+    else:
+        result = verify_release_install(tmp_path, tmp_path / "uv", tmp_path / "python", **options)
+        assert result["pilot_database_journey" if pilot else "user_journey"] is receipt
+        assert not result["live_cluster_contacted"] and not result["release_candidate_accepted"]
+    assert len(calls) == 1
+    args, kwargs = calls[0]
+    environment, output = args[:2]
+    assert environment.name == "venv" and output.parent == environment.parent
+    assert output.name == ("pilot-database-journey" if pilot else "user-journey")
+    assert "PYTHONPATH" not in kwargs["base_env"] and "VIRTUAL_ENV" not in kwargs["base_env"]
+    if pilot:
+        assert args[2] is manifest
+        expected_options = dict(
+            include_process=False,
+            include_host=False,
+            include_recovery=False,
+            previous_environment=None,
+            previous_manifest=None,
+        )
+    else:
+        assert len(args) == 2
+        expected_options = dict(
+            include_execution=False, include_recovery=False, include_disposition=False
+        )
+    assert {key: value for key, value in kwargs.items() if key != "base_env"} == expected_options
+
+
 @pytest.mark.parametrize(
     "journey",
     [

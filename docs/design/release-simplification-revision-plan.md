@@ -1,6 +1,13 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 기존 전수 보존·설치본64검증·개발 클러스터 정상
+## v0.829 후속 현재 — 설치 검증기 양 실행 모드 유지·타입 오류2해소
+
+[변경·실제 수준·다음](release-journey-imports.md) · [검증](../evidence/release-journey-imports-2026-11-03.json).
+직전 잔여 mypy2개만 직접 실행 import alias로 해소·원래 모듈/직접 실행 분기·지연 import·호출·반환/실패와 엄격 설치 조건을 유지했다. HEAD shadow2오류/현재0·Ruff/format2·설치본 관련2전체파일110수집/실행/통과·기존102+신규TEST8·실패/오류/skip/중복/잔여PG0이다. 제품946/067·SQL/lock·재빌드/재설치·새 실제 조회/변경/GPU 수용0·보호 자료 보존이다.
+전체35,052수집만/전수실행0·기존35,044 ID 유지·이전 통과 미가산·main 원래35,036/4,876소스 전수 유지/snapshot33,769통과/실패 보고25는 종료 전이다. 다음 launcher의 원래 종료 감사 전 거절/spawn import 무효과를 검증·새 전수 worker0이다.
+다음 원래 전수 종료/모든 실패·소스 감사→보정 통합·검증 prefix/private helper 고정 회귀와 필요 공급/P1 실제 원래 복구·적격 반환·사용자 GPU-LWS/기존 비영 정산/다중노드→동일P2/P3/RC다. 완료 준비 반복·routine 승인·Unknown SQL/timeout/별칭 우회·선택 확대0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 기존 전수 보존·설치본64검증·개발 클러스터 정상
 
 [기록·실제 범위](response-offline-install.md#후속-전체-회귀-실행-준비와-실제-환경-확인) · [검증](../evidence/response-full-harness-2026-11-03.json).
 같은946/067 설치 prefix·같은 helper SHA의 private `/tmp` 경로에서 기존 두 전체파일64수집/실행/통과를 확인했다. 원래 실행기 main guard/기록 외 AST를 보존하고 즉시 실패 기록만 추가·의도한 진단2실패/exit1은 그대로 유지·제품 통과 미가산이다. 제품/공개script/추적TEST·lock/SQL 변경0·새 전수 worker0·완료 설치/DB 여정 반복0이다.
