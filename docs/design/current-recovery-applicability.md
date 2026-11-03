@@ -3,6 +3,11 @@
 2026-11-03 · 기반 `b86f2f04` · v0.829 후속 / schema067.
 [직전 실제 연결](response-runtime-connection.md) · [이번 실제 조회](../evidence/current-recovery-applicability-2026-11-03.json).
 
+후속 현재: [연속3회 차단 감사](../evidence/current-recovery-blocked-audit-2026-11-03.json)에서
+마지막 공급 진전 뒤 세 번째 실제 재확인도 같은 근거6종0·공유 GPU예약2/2였다.
+goal tool의 `blocked` 전환을 확인했고 전체 목표는 그대로다. 아래1회 판정은 최초 감사 시점의
+기록이며 현재 횟수를 뜻하지 않는다. 제안 계약은 여전히 미승인·미구현·미적용이다.
+
 ## 현재 확인한 사실
 
 현재 중앙 보정946/source9의 API UID·두 노드 boot/helper·기존 가드와 gateway 범위를

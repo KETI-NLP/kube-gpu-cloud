@@ -1,9 +1,10 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 원래 복구 적용성 확인·계약 결정 필요
+## v0.829 후속 현재 — 같은 복구 근거 결손 연속3회·goal blocked
 
 [적용성·제안](../../design/current-recovery-applicability.md) · [실제 조회](../../evidence/current-recovery-applicability-2026-11-03.json).
-현재946/source9의 같은 실행을 실제 READ ONLY/공식 GET4·원래 signed journal2로 확인했다. journal 자체는 존재/연산0·원래 owner/FD 종료·원문92 불변이며 중앙 pin/return/allocation/release/usage/settlement0·UID known/Create/Delete Done·공유physical GPU예약2/2/보류180 유지다. 기존 CPU 초기 정리/UID 복구/운영 반환 조건에 적용되지 않는다. 새pytest0·기존 전체35,052/복구230 ID는 같은2,407소스의 참조만·이번 GPU 수용 no progress/직전 진전 뒤 같은 차단1회·goal active다.
+[차단 감사3회·실제 전환](../../evidence/current-recovery-blocked-audit-2026-11-03.json).
+현재946/source9의 같은 실행을 실제 READ ONLY/공식 GET4·원래 signed journal2로 확인했다. journal 자체는 존재/연산0·원래 owner/FD 종료·원문92 불변이며 중앙 pin/return/allocation/release/usage/settlement0·UID known/Create/Delete Done·공유physical GPU예약2/2/보류180 유지다. 기존 CPU 초기 정리/UID 복구/운영 반환 조건에 적용되지 않는다. 마지막 공급 진전 `b86f2f04` 이후 세 연속 goal turn에서 같은 조건을 실제 재확인해 goal tool의 **blocked** 전환을 완료했다. 세 번째의 현재 API/권한·boot/helper/가드·quota6 cap2/reserved2/2,407소스도 동일하다. 제품/실제 쓰기/GPU·새pytest0·이전35,052/230 ID는 참조만·전체 목표 유지/미완료다.
 **다음:** 현 계약을 유지할지, 과거 사용량/반환을 소급 증명하지 않는 관리자 원문 유실 사고·예산 손실 처리와 실제 자원 차단·재수용 계약을 추가할지 결정이 필요하다. 후자는 제안만/미승인·미구현·미적용이다. 승인 시 기존 중앙 회계/감사 경로로 계약·구현·실패/경쟁/권한 철회·재시작 시험을 묶고 실제 긍정 자원 근거 없이는 해제하지 않는다. 완료한 공급·source 회전·전수/기존 거절 시험을 반복 gate로 만들지 않는다. Unknown SQL/timeout/새 프로젝트·별칭 우회0·P1 실제 GPU·비영 정산/다중노드→동일P2/P3/RC 전체 목표·보호 자료/보존35DB 유지·첫 배포판 미완료다.
 
 ## v0.829 후속 이력 — 보정946 FIRST/source9·중앙 실제 연결 완료
