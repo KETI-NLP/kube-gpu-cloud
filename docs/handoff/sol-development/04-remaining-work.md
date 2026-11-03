@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 원래 전수4묶음 종료·긴 pin 진단 보존
+## v0.829 후속 현재 — 원래 전수 종료 감사·보정본 main 통합 완료
+
+[최종 결과·미완료 조건](../../design/response-offline-install.md#원래-전수-종료-감사와-보정본-통합) · [검증](../../evidence/response-full-integration-2026-11-03.json).
+원래 `3d4c0841` 전수는35,036수집/실행·35,011통과/25실패·오류/skip/중복/잔여PG0·8worker exit1이다. 먼저4,876소스/HEAD·ID 합집합/JUnit/세 단계/보존을 감사하고25실패 전부(CRI·mount5/FD1/TLS1/캐시17/help1)의 현재 수집/관련 통과를 대조했다. 이후7커밋을 main `41e2ce2d`로 fast-forward 통합·작업 트리 clean·기존 설치946(`180021bb6977`)/067 bytes 동일을 확인했다. 원래 전체/관련 통과 미가산·수정본은 이 기록 시점35,052수집만/전수실행0이다.
+**다음:** 통합 commit 고정→검증 설치 prefix/private `/tmp` helper·기존8worker의 새 전체 회귀→필요 공급/P1 실제 원래 복구·적격 반환/현재 사용자 GPU-LWS·기존 비영 정산/다중노드→동일P2/P3/RC다. 완료 공급/DB·봉인 prototype 반복 gate·routine 승인·Unknown SQL/timeout/별칭 우회·선택 확대0·이번 새 실제 조회/변경/GPU 수용0·보호 자료/보존35DB 보존·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 원래 전수4묶음 종료·긴 pin 진단 보존
 
 [부분 실제 결과·남은 조건](../../design/response-offline-install.md#원래-전수의-부분-종료와-긴-pin-시험-진단) · [검증](../../evidence/pin-current-cost-2026-11-03.json).
 원래 네 worker0/1/6/7의17,518수집/실행·17,506통과/12실패·오류/skip/임시PG0를 정확 ID/JUnit/세 단계로 확인했다. FD 전역 비교1·캐시8·mount 관찰 기한1·CRI TimeoutError1·격리 help1은 기존 보정과 대조했다. 원래2/3/4/5는 같은 namespace/PID-start·부모 handle에서 실행 중·전체snapshot34,299통과/실패 보고25는 최종 집계가 아니다.

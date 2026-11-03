@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 원래 전수 유지·부분 실패 대조·진단을 gate로 추가하지 않음
+## v0.829 후속 현재 — 원래 전수 종료 감사 후 필요한 보정만 main 통합
+
+[결과·보정 대조·다음](response-offline-install.md#원래-전수-종료-감사와-보정본-통합) · [검증](../evidence/response-full-integration-2026-11-03.json).
+원래35,036 전부 실행·35,011통과/25실패·오류/skip/중복/잔여PG0·4,876소스/HEAD 동일을 종료 감사했다. 25실패는 현재 수집/관련 정확 ID 세 단계 통과와 대조했고 별도 worktree7커밋을 main `41e2ce2d`로 fast-forward 통합했다. 원래 전수의 source 동결을 감사 후 닫았으며 기존 이력/원문은 보존한다. 제품946(`180021bb6977`)/067·기존 설치 bytes 동일·새 build/설치·DB/실제 cluster/GPU 변경0이다.
+통합 직후 기록 시점의 보정본35,052는 수집만/전수실행0·원래35,036보존/신규16·이전 통과 가산0이다. 다음 고정 commit의 검증 설치 prefix/private `/tmp` helper·기존8worker 전체 회귀를 새 실행하고, 필요한 공급/P1 실제 원래 복구/적격 반환·사용자 GPU-LWS·기존 비영 정산/다중노드→동일P2/P3/RC로 이어간다. 완료 설치/DB·봉인 prototype을 추가 gate로 만들지 않으며 routine 승인·Unknown 우회·선택 확대0·보호 자료/보존35DB 보존·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 원래 전수 유지·부분 실패 대조·진단을 gate로 추가하지 않음
 
 [진행·증거 수준·다음](response-offline-install.md#원래-전수의-부분-종료와-긴-pin-시험-진단) · [검증](../evidence/pin-current-cost-2026-11-03.json).
 원래 네 worker0/1/6/7의17,518수집/실행·17,506통과/12실패·오류/skip/임시PG0를 실제 종료 자료로 대조했다. 남은2/3/4/5는 원래 부모와 같은 namespace/PID-start에서 실행 중·snapshot전체34,299통과/실패 보고25는 최종 전수 수용이 아니다. main4,876소스/HEAD는 유지·기존 candidate 보정은 아직 통합하지 않는다.

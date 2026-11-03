@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — 원래 전수 부분 종료·긴 pin 시험 진단
+# v0.829 후속 현재 — 원래35,036 전수 종료 감사·보정본 통합 완료
+
+[종료 결과·25실패 대조·다음](response-offline-install.md#원래-전수-종료-감사와-보정본-통합) · [검증](../evidence/response-full-integration-2026-11-03.json).
+main `3d4c0841`의 원래 전수는 **35,036수집/35,036실행/35,011통과/25실패**·오류/skip/중복/잔여PG0·8worker 최종exit1로 종료했다. 4,876소스/HEAD를 보존한 상태에서 정확 ID·할당 합집합·JUnit/세 단계·서명 자료/기존 보존을 먼저 감사했다. 실패는 CRI·mount5/FD1/TLS1/캐시17/help1이며25개 전부 새 수집 ID와 기존 관련 세 단계 통과 기록에 존재함을 대조했다. 실패 전수나 관련 통과를 수정본 전수 성공으로 승격하지 않는다.
+감사 뒤 분리 worktree의7커밋을 main `41e2ce2d`로 fast-forward 통합·깨끗한 작업 트리·946(`180021bb6977`)/067과 기존 wheel bytes 일치를 확인했다. 원래 소스 동결은 종료 감사로 닫았으며 이전 source snapshot/원문은 보존한다. 통합 직후 이 기록 시점의 보정본 전체는35,052수집만/전수실행0·원래35,036 ID 전부 보존/신규16·이전 통과 미가산이다.
+**바로 다음은 이 통합본을 commit 고정하고 검증된 설치 prefix/private `/tmp` helper·기존8worker로 전체 회귀를 새 실행**하는 것이다. 완료 build/설치/DB 이행·봉인 prototype을 새 gate로 반복하지 않는다. 실제 중앙946(`195ab52af379`)/067·노드944/source8과 구분·이번 새 실제 조회/공급/GPU/반환/비영 정산 수용0·보존35DB/SQL001..067/lock/원본·동결 자료 보존이다. 이후 필요한 공급/P1-O3-R2 실제 원래 복구·적격 반환/사용자 GPU-LWS·기존 비영 정산/다중노드→동일P2/P3/RC·routine 승인/Unknown 우회/선택 확대0·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 원래 전수 부분 종료·긴 pin 시험 진단
 
 [부분 결과·진단 한계·다음](response-offline-install.md#원래-전수의-부분-종료와-긴-pin-시험-진단) · [검증](../evidence/pin-current-cost-2026-11-03.json).
 원래 main35,036 전수 중0/1/6/7 네 worker의 **17,518수집/실행·17,506통과/12실패**와 오류/skip/임시PG0·정확 ID/JUnit/세 단계를 확인했다. 실제 실패는 FD 전역 비교1·캐시 거절8·mount 관찰 기한1·CRI 응답 TimeoutError1·격리 help packaging1이며 기존 candidate 보정과 대조·새 보정의 전수 통과로 승격하지 않는다. 원래 부모/PID-start와 같은 namespace에서2/3/4/5 실행을 확인·snapshot전체34,299통과/실패 보고25는 종료 전이다.
