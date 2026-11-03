@@ -71,6 +71,46 @@ main 원래 `3d4c0841`/35,036 전수는 source/HEAD를 바꾸지 않고 계속 �
 완료한 DB 이행/준비 반복 gate·routine 승인·Unknown SQL/timeout/별칭 우회·선택 확대는 없다.
 첫 배포판은 아직 미완료다.
 
+## 수정본 고정 전수 완료
+
+2026-11-03 · 고정 `7b1a74b8` · [검증](../evidence/response-fixed-full-2026-11-03.json).
+
+원래 전수 종료 감사와 보정 통합 후 이 commit을 고정해 전체를 새 실행했다.
+검증한 설치 prefix의 제품946/`180021bb6977`/067을 사용했으며 제품 source bridge는 없다.
+pytest의 기존 TEST 의존 경로만 별도로 사용했다. 같은 helper bytes를 새 private `/tmp`에 두고
+원래 실행기의 main guard·정확 ID 분할·즉시 실패 기록을 유지했다. 봉인 Python prototype은 쓰지 않았다.
+옛 실행·관련 시험·합성 진단의 통과를 가져오거나 전역 시험을 제외하지 않았다.
+
+최종 결과는 **35,052수집/35,052실행/35,052통과**, 실패/오류/skip/중복/전역 제외0이다.
+8worker와 원래 실행 세션이 모두exit0으로 종료했다. worker별 deselected는 해당 worker가
+수집한 파일의 나머지 ID를 다른 worker로 위임한 것이며, 전체 합집합은 별도 전수 수집과 같다.
+원래35,036 ID 전부와 신규16을 유지했고 원래25실패도 이번 수정본 전수에서 모두 통과했다.
+13238.270초는 이번 실제 실행 시간이며 제품 완성 예상 시간이나 실제 GPU 실행 시간은 아니다.
+
+HEAD와4,889개 소스를 고정한 상태에서 종료 감사를 먼저 수행했다. 전후 소스 snapshot과
+현재 bytes·할당/실제 ID·JUnit·setup/call/teardown·세션 종료를 대조했다. 같은946개 설치 bytes·
+원래 감사/원문 참조 SHA도 유지됐다. 각 새 `/tmp` fixture의 잔여 PostgreSQL은0이며
+보존35DB는 시작·migrate하지 않았다. SQL001..067/uv.lock/원본11/동결45/서명 이력을 보존한다.
+
+각 로그의 경고는16/10/5/8/6/10/15/10, 합80건 그대로다. 기존 Starlette deprecation,
+의도한 다중 thread/fork 거절 시험의 deprecation과 잘못된 worker argv를 넣는 TEST의
+Pydantic 직렬화 경고를 포함한다. 이번 로그의 traceback 헤더는0이지만 경고0이라고
+표시하거나 옛 실패·단독 traceback/진단 로그를 삭제하지 않는다.
+감사기 자체6검사와 옛35,036 phase 기록 대조는 제품 통과 수에 더하지 않는다.
+
+실행 중 실제 GET-only3명령으로 현재 자격 유효·노드3 Ready/기존 boot·광고GPU2·
+기존 제품5 Pod Ready/원래 API·DB UID를 확인했다. Secret·DB 내용을 읽거나 실제 객체/
+서비스·host/GPU·Unknown/예약/Credit·source를 변경하지 않았다. 추가 kubeconfig는 요구하지 않았다.
+이는 실제 읽기 증거이며 GPU/LWS·반환·비영 정산 수용이 아니다. 직전 실제 중앙은
+946/`195ab52af379`/067, 노드는944/source8로 이번 검증 설치본과 다르다.
+
+이 전수의 소스 동결은 위 종료 감사로 닫는다. 필요한 보정본 공식 공급과 P1-O3/R2의
+원래 native/독립 제어·적격 운영 반환/현재 사용자 GPU-LWS·기존 중앙 비영 정산/지원 다중노드,
+동일 설치P2 공식 API/CLI/worker 여정, P3 장애·복구·운영/RC는 아직 남아 있다.
+없는 원래 근거를 새 source로 소급하거나 Unknown을 timeout/SQL/별칭으로 해제하지 않는다.
+이번 로컬 전체 통과를 실제 클러스터·RC·첫 배포판 완료로 승격하지 않는다.
+완료한 build/설치/DB 준비·봉인/성능 진단을 새 gate로 반복하거나 선택 기능을 추가하지 않는다.
+
 ## 후속 전체 회귀 실행 준비와 실제 환경 확인
 
 2026-11-03 · 기반 `fec306cc` · [추가 검증](../evidence/response-full-harness-2026-11-03.json).

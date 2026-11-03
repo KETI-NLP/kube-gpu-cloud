@@ -1,6 +1,13 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 원래 전수 종료 감사·보정본 main 통합 완료
+## v0.829 후속 현재 — 수정본 고정 전체35,052통과·실제 수용으로 진행
+
+[최종 로컬 결과·실제 잔여](../../design/response-offline-install.md#수정본-고정-전수-완료) · [검증](../../evidence/response-fixed-full-2026-11-03.json).
+고정 main `7b1a74b8` 전체는 **35,052수집/실행/통과**·실패/오류/skip/중복/전역 제외/잔여PG0·8worker/원래 세션 exit0이다. 별도 수집/정확 ID 합집합/JUnit/세 단계·4,889소스/HEAD·946설치 bytes 불변을 종료 감사했다. 원래35,036과 신규16·원래25실패의 이번 전수 통과·경고80건/원래 실패 이력을 보존·이전/관련 통과 미가산이다. helper 경로만 private `/tmp`·제품 source bridge/봉인 prototype0이다.
+실제 GET-only3명령은 현재 인증/노드3 Ready/기존 boot/GPU2/제품5 Pod Ready/원래 API·DB UID를 확인한 것이며 GPU/LWS·반환·정산 수용이 아니다. 실제 변경/새 build·설치·이행·source 회전0·중앙946(`195ab52af379`)/067·노드944/source8/Unknown·원문·Credit·보호 자료/보존35DB 보존이다.
+**다음:** 필요한 보정946(`180021bb6977`)/067 공식 공급→P1-O3/R2 원래 복구·적격 반환/현재 사용자 GPU-LWS·기존 중앙 비영 정산/지원 다중노드→동일 설치P2 공식 API/CLI/worker 여정→P3 복구·운영/RC다. 종료한 전수/완료 설치·DB 준비를 추가 gate로 반복하지 않고 routine 승인·Unknown SQL/timeout/별칭 우회·선택 확대0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 원래 전수 종료 감사·보정본 main 통합 완료
 
 [최종 결과·미완료 조건](../../design/response-offline-install.md#원래-전수-종료-감사와-보정본-통합) · [검증](../../evidence/response-full-integration-2026-11-03.json).
 원래 `3d4c0841` 전수는35,036수집/실행·35,011통과/25실패·오류/skip/중복/잔여PG0·8worker exit1이다. 먼저4,876소스/HEAD·ID 합집합/JUnit/세 단계/보존을 감사하고25실패 전부(CRI·mount5/FD1/TLS1/캐시17/help1)의 현재 수집/관련 통과를 대조했다. 이후7커밋을 main `41e2ce2d`로 fast-forward 통합·작업 트리 clean·기존 설치946(`180021bb6977`)/067 bytes 동일을 확인했다. 원래 전체/관련 통과 미가산·수정본은 이 기록 시점35,052수집만/전수실행0이다.
