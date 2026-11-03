@@ -9,6 +9,7 @@ from gpu_platform_agent.cgroup_device_link import BpfCgroupDeviceLink
 from gpu_platform_agent.cgroup_device_link_pin import OriginalLinkPinPort
 from gpu_platform_agent.cgroup_devices import BpfDeviceKernel
 from gpu_platform_agent.runtime_gpu_host_install import OriginalGPUHostInstaller
+from gpu_platform_agent.runtime_gpu_kernel_custody import GPUKernelCustodyError
 from gpu_platform_agent.scoped_runc import DirectoryPin
 from gpu_platform_evidence import digest
 
@@ -72,6 +73,14 @@ def test_original_destination_policy_cannot_be_changed_after_composition(config)
 def test_same_runtime_forwards_native_link_pin_to_original_installer_before_effect(
     config, monkeypatch
 ):
+    _exercise_pinned_composition(config, monkeypatch, reject_preflight=False)
+
+
+def test_rejected_preflight_never_constructs_pinned_boundary(config, monkeypatch):
+    _exercise_pinned_composition(config, monkeypatch, reject_preflight=True)
+
+
+def _exercise_pinned_composition(config, monkeypatch, *, reject_preflight):
     host, directory, pin = config
     host.root, host.manager = object(), SimpleNamespace(peer=object())
     host.groups = {"parent": object()}
@@ -88,6 +97,24 @@ def test_same_runtime_forwards_native_link_pin_to_original_installer_before_effe
         )
     )
     calls = []
+    lease, policy = SimpleNamespace(owner=owner), object()
+    preflight_inputs = (lease, host.manager.peer, host.root, host.groups["parent"], policy)
+    rejected = GPUKernelCustodyError()
+
+    def preflight(*args):
+        # Explicit TEST port: synthetic host/lease inputs cannot pass the real
+        # host census. Verify exact original inputs and ordering, not authority.
+        assert len(args) == len(preflight_inputs)
+        assert all(
+            actual is expected for actual, expected in zip(args, preflight_inputs, strict=True)
+        )
+        calls.append("preflight")
+        if reject_preflight:
+            raise rejected
+
+    def filesystem(self, fd):
+        if reject_preflight:
+            pytest.fail("pin filesystem reached after rejected preflight")
 
     class Installer:
         def __init__(self, *args, **kwargs):
@@ -98,12 +125,19 @@ def test_same_runtime_forwards_native_link_pin_to_original_installer_before_effe
 
     # Real closed constructors/path validation, TEST filesystem magic and
     # installer; no mount/OBJ_PIN/LINK_CREATE or actual authority.
-    monkeypatch.setattr(OriginalLinkPinPort, "_filesystem", lambda self, fd: None)
+    monkeypatch.setattr(runtime, "preflight_host_fds", preflight)
+    monkeypatch.setattr(OriginalLinkPinPort, "_filesystem", filesystem)
     monkeypatch.setattr(runtime, "OriginalGPUKernelInstaller", Installer)
     kernel = BpfDeviceKernel()
-    session._install_boundary(node, SimpleNamespace(owner=owner), object(), kernel=kernel)
-    assert calls[1] == "install"
-    args, kwargs = calls[0]
+    if reject_preflight:
+        with pytest.raises(GPUKernelCustodyError) as error:
+            session._install_boundary(node, lease, policy, kernel=kernel)
+        assert error.value is rejected and calls == ["preflight"]
+        assert session.boundary is None
+        return
+    session._install_boundary(node, lease, policy, kernel=kernel)
+    assert len(calls) == 3 and calls[0] == "preflight" and calls[2] == "install"
+    args, kwargs = calls[1]
     assert args[0] is node and kwargs["kernel"] is kernel
     assert type(kwargs["link_kernel"]) is BpfCgroupDeviceLink
     port = kwargs["link_pin_port"]
