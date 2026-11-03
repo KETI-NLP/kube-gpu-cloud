@@ -7,6 +7,7 @@ import socket
 import subprocess
 import sys
 import tempfile
+import threading
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from dataclasses import asdict, replace
@@ -493,6 +494,7 @@ def test_client_timeout_does_not_cancel_native_or_erase_original_Known(setup, mo
     # sleep INSIDE native's deadline, but outside the shorter transport timeout.
     monkeypatch.setattr(setup[0].native, "timeout", 4)
     monkeypatch.setattr(ipc, "IO_SECONDS", 0.5)
+    monkeypatch.setattr(ipc, "RESPONSE_SECONDS", 0.5)
     with endpoint(setup[0]) as (client, _, serve, _), open(os.devnull, "rb+") as null:
         with ThreadPoolExecutor(max_workers=1) as pool:
             task = pool.submit(serve)
@@ -500,8 +502,63 @@ def test_client_timeout_does_not_cancel_native_or_erase_original_Known(setup, mo
                 client.invoke(f.args(setup[0]), stdio=(null.fileno(),) * 3)
             with pytest.raises(ipc.CRITransportError):
                 task.result(timeout=5)
+        # A fresh client retains the original receipt pins and observes Known;
+        # response loss never grants a second native dispatch after restart.
+        resumed = ipc.CRIClient(
+            client.path,
+            client.parent_pin,
+            client.socket_pin,
+            peer_uid=client.peer_uid,
+            peer_gid=client.peer_gid,
+        )
+        result, _ = exchange(resumed, serve, f.args(setup[0]), stdio=(null.fileno(),) * 3)
+        assert not result["native_invoked"] and result["native_exit_code"] == 0
     assert f.calls(setup) == ["create"]
     assert setup[1].journal.state()["operations"]["create"]["exit_code"] == 0
+
+
+def test_client_waits_for_processing_response_without_extending_request_IO(setup, monkeypatch):
+    setup[-1].joinpath("behavior").write_text("sleep")
+    monkeypatch.setattr(setup[0].native, "timeout", 4)
+    monkeypatch.setattr(ipc, "IO_SECONDS", 0.1)
+    monkeypatch.setattr(ipc, "RESPONSE_SECONDS", 5)
+    with endpoint(setup[0]) as (client, _, serve, _), open(os.devnull, "rb+") as null:
+        result, _ = exchange(client, serve, f.args(setup[0]), stdio=(null.fileno(),) * 3)
+    assert result["native_invoked"] and result["native_exit_code"] == 0
+    assert f.calls(setup) == ["create"]
+
+
+def test_client_connect_send_and_response_use_separate_fixed_bounds(setup, monkeypatch):
+    actor = threading.get_ident()
+    observed = []
+    original_connect, original_send, original_receive = socket.socket.connect, ipc.send, ipc.receive
+
+    def connect(channel, address):
+        if threading.get_ident() == actor:
+            observed.append(("connect", channel.gettimeout()))
+        return original_connect(channel, address)
+
+    def send(channel, *args, **kwargs):
+        if threading.get_ident() == actor:
+            observed.append(("send", channel.gettimeout()))
+        return original_send(channel, *args, **kwargs)
+
+    @contextmanager
+    def receive(channel, *args, **kwargs):
+        if threading.get_ident() == actor:
+            observed.append(("receive", channel.gettimeout()))
+        with original_receive(channel, *args, **kwargs) as value:
+            yield value
+
+    monkeypatch.setattr(socket.socket, "connect", connect)
+    monkeypatch.setattr(ipc, "send", send)
+    monkeypatch.setattr(ipc, "receive", receive)
+    monkeypatch.setattr(ipc, "IO_SECONDS", 0.75)
+    monkeypatch.setattr(ipc, "RESPONSE_SECONDS", 3)
+    with endpoint(setup[0]) as (client, _, serve, _), open(os.devnull, "rb+") as null:
+        result, _ = exchange(client, serve, f.args(setup[0]), stdio=(null.fileno(),) * 3)
+    assert observed == [("connect", 0.75), ("send", 0.75), ("receive", 3)]
+    assert result["native_invoked"] and f.calls(setup) == ["create"]
 
 
 @pytest.mark.parametrize("value", [True, False, {}])

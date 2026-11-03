@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — pinned builder 사전 검사 TEST 보정·관련285통과
+# v0.829 후속 현재 — 분리 candidate의 CRI 응답 대기 보정·관련140통과
+
+[구현·실패 원인·잔여](cri-response-wait.md) · [검증](../evidence/cri-response-wait-2026-11-03.json).
+제품 CRIClient가 원래 current/kernel/factory 처리까지10초로 끊던 결함을 보정했다. connect/send·서버 packet IO10초는 유지하고 응답 대기만60초로 분리·grant/native 기한·현재 권한·원래 pin/FD·중앙 회계는 불변이다. 응답 유실 후 같은 journal/Known의 새 client는 중복 실행하지 않으며 TEST 정리 timeout은 원래 실패를 덮어쓰지 않는다.
+같은 고정 소스의 관련 **4전체파일140수집/140실행/140통과**·신규3·별도collect/JUnit/세 단계 동일·실패/오류/skip/중복/잔여PG0·Ruff/format4/mypy1이다. Go VCS/격리 UID 준비 오류와 helper 상위 경로 거절을 보존·시험 환경만 보정했으며 제품 보안 조건은 완화하지 않았다. 후보 전체 **35,039수집만/전수실행0**·기존35,036 ID 전부 보존·이전/진단 통과 미가산이다.
+main의 원래35,036 전수는 수정/중단0·감사 시점25,689 세 단계 통과/실패 보고24·원래8worker 실행 중으로 최종 결과가 아니다. 이 변경은 **같은 저장소의 분리 worktree candidate**에 기록하며 main 전수 종료/원래 소스 감사 뒤 통합한다. 후보946(`0a2719f8a6d7`)/067과 직전 실제 중앙946(`195ab52af379`)/067·노드944/source8을 구분한다. 새 실제 클러스터 조회/변경·GPU/LWS/반환/비영 정산 수용0·보호 자료/보존35DB 보존이다.
+다음은 **원래 전수 종료 감사·journal/관측 등 잔여 실패 보정/통합·고정 소스 전수→P1-O3/R2 원래 native/독립 제어·적격 운영 반환/사용자 GPU-LWS·기존 비영 정산/다중노드→동일P2/P3/RC**다. 전용 개발 클러스터의 routine 재승인·Unknown SQL/timeout/별칭 우회·새 회계기·선택 확대0·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — pinned builder 사전 검사 TEST 보정·관련285통과
 
 [실패 원인·보정·다음](pinned-builder-preflight-regression.md) · [검증](../evidence/pinned-builder-preflight-regression-2026-11-03.json).
 전체 회귀는 **35,035수집/17,024실행/17,023통과/1실패**, 공유 fail-fast 종료/미실행18,011·잔여PG0·전후4,874소스 동일이다. 가짜 lease/host를 쓰는 pinned builder 시험이 실제 FD/VMA 사전 검사에서 정상 거절되는 누락을 해당 전체9개(8통과/1실패)로 재현했다. 제품 조건은 유지하고 TEST1파일에 정확한 원래5객체의 사전 검사→설치 순서를 명시·검사 거절 시 pin/installer 무효과 신규1을 추가했다.

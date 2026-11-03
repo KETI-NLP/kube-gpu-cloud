@@ -29,6 +29,10 @@ PROFILE = "gpu-platform-runtime-cri-unix/v1"
 REQUEST_LIMIT = 40000
 RESPONSE_LIMIT = 65536
 IO_SECONDS = 10
+# Connect/send and server packet IO are separate from waiting for the original
+# server's full current/kernel/factory checks. Waiting cannot extend its native
+# deadline, authorize retry, or cancel an effect whose outcome is unavailable.
+RESPONSE_SECONDS = 60
 RECEIPT_PATH = "/var/lib/gpu-platform/runtime-custody/cri-client.json"
 
 
@@ -310,6 +314,7 @@ class CRIClient:
                 self.parent_pin.matches(fd)
                 self.socket_pin.matches(fd, name)
                 send(channel, query, REQUEST_LIMIT, inputs)
+                channel.settimeout(RESPONSE_SECONDS)
                 with receive(channel, RESPONSE_LIMIT) as (reply, handles):
                     check(not handles and peer(channel) == identity)
                     result = response(reply, query)

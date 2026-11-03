@@ -7,7 +7,7 @@ import os
 import select
 import sys
 import time
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import Future, ThreadPoolExecutor
 from dataclasses import replace
 from pathlib import Path
 from types import SimpleNamespace
@@ -533,7 +533,7 @@ def test_Go_precreate_returns_before_root_then_same_owner_materializes_after_mou
                             assert server.first.node is None and len(source.calls) == 1
                             mount(values)
                             control_f.dispatch(genesis, receipt)
-                            until = time.monotonic() + 10
+                            until = time.monotonic() + 65  # TEST response observation only.
                             while server.owner.completed < 1:
                                 assert time.monotonic() < until
                                 select.select([], [], [], 0.005)
@@ -547,13 +547,17 @@ def test_Go_precreate_returns_before_root_then_same_owner_materializes_after_mou
                             observation_failure = sys.exception()
                             control_f.command(genesis[4], operation="finish")
                             try:
-                                task.result(timeout=10)
-                            except control_f.control.CRIControlError:
+                                task.result(timeout=65)
+                            except (control_f.control.CRIControlError, TimeoutError) as error:
                                 if observation_failure is None:
                                     raise
                                 observation_failure.add_note(
-                                    "TEST cleanup: original control rejected Finish; "
-                                    "no successful native or physical return inferred"
+                                    (
+                                        "TEST cleanup: original control drain observation expired; "
+                                        if isinstance(error, TimeoutError)
+                                        else "TEST cleanup: original control rejected Finish; "
+                                    )
+                                    + "no successful native or physical return inferred"
                                 )
                             else:
                                 control_f.state(genesis[4], "finished")
@@ -608,7 +612,35 @@ def test_Go_precreate_failed_observation_finishes_original_control(
     assert len(finished) == 1 and finished[0].returncode == 0
     assert finished[0].stdin.closed and finished[0].stdout.closed
     assert all(
-        note == "TEST cleanup: original control rejected Finish; "
-        "no successful native or physical return inferred"
+        note
+        in (
+            "TEST cleanup: original control rejected Finish; "
+            "no successful native or physical return inferred",
+            "TEST cleanup: original control drain observation expired; "
+            "no successful native or physical return inferred",
+        )
         for note in getattr(failure.value, "__notes__", ())
     )
+
+
+def test_Go_precreate_TEST_drain_timeout_preserves_primary_and_original_cleanup(
+    incoming, image_native, tmp_path, monkeypatch, oracle
+):
+    original_result = Future.result
+    primary = []
+
+    def unavailable(self, *args, **kwargs):
+        if kwargs.get("timeout") == 65 and not primary:
+            primary.append(sys.exception())
+            raise TimeoutError("TEST private observation context must not escape")
+        return original_result(self, *args, **kwargs)
+
+    monkeypatch.setattr(Future, "result", unavailable)
+    test_Go_precreate_failed_observation_finishes_original_control(
+        incoming, image_native, tmp_path, monkeypatch, oracle, True
+    )
+    assert len(primary) == 1 and primary[0].args == ("TEST observation failed",)
+    assert getattr(primary[0], "__notes__", ()) == [
+        "TEST cleanup: original control drain observation expired; "
+        "no successful native or physical return inferred"
+    ]

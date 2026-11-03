@@ -1,4 +1,4 @@
-"""Product CRIClient10 on real TEST Go/source/kernel/factory, NOT GPU authority."""
+"""Product request IO10/response60 on real TEST Go/factory, NOT GPU authority."""
 
 import hashlib
 import importlib
@@ -36,6 +36,7 @@ out = str(record) + '.product-outcome'
 module_path = Path(product.__file__)
 assert hashlib.sha256(module_path.read_bytes()).hexdigest() == EXPECTED
 assert product.IO_SECONDS == 10
+assert product.RESPONSE_SECONDS == 60
 null = os.open('/dev/null', os.O_RDWR|os.O_CLOEXEC)
 started = time.monotonic()
 classes = []
@@ -51,6 +52,7 @@ finally:
  os.close(null)
 value = {'outcome':outcome,'classes':classes,'elapsed_seconds':time.monotonic()-started,
  'product_module_path':str(module_path),'product_module_sha256':EXPECTED,'IO_SECONDS':product.IO_SECONDS,
+ 'RESPONSE_SECONDS':product.RESPONSE_SECONDS,
  'actual_allocation_GPU_fence_or_settlement':False}
 with os.fdopen(os.open(out,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600),'w') as stream:
  json.dump(value,stream)
@@ -78,7 +80,9 @@ def product_client_code():
 
 def observation(receipt):
     path = Path(str(receipt) + ".product-outcome")
-    until = time.monotonic() + 15  # TEST child observation, never product IO extension.
+    # Observe the fixed product response wait plus child startup. This TEST cap
+    # cannot alter connect/send, server/native deadlines or any runtime grant.
+    until = time.monotonic() + product.RESPONSE_SECONDS + 5
     while True:
         try:
             return json.loads(path.read_bytes())
@@ -92,6 +96,7 @@ def test_same_source_full_factory_uses_product_IO10_not_TEST_raw_socket60(
     planned, monkeypatch, delay, record_testsuite_property
 ):
     assert product.IO_SECONDS == 10
+    assert product.RESPONSE_SECONDS == 60
     monkeypatch.setattr(control, "CLIENT", product_client_code())
     original = control.dispatch
     observations = []
@@ -107,6 +112,7 @@ def test_same_source_full_factory_uses_product_IO10_not_TEST_raw_socket60(
             == hashlib.sha256(Path(product.__file__).read_bytes()).hexdigest()
         )
         assert value["IO_SECONDS"] == 10
+        assert value["RESPONSE_SECONDS"] == 60
         assert not value["actual_allocation_GPU_fence_or_settlement"]
 
     monkeypatch.setattr(control, "dispatch", dispatch)
@@ -120,4 +126,5 @@ def test_same_source_full_factory_uses_product_IO10_not_TEST_raw_socket60(
     record_testsuite_property(f"product_client_{delay}_seconds", value["elapsed_seconds"])
     record_testsuite_property(f"product_client_{delay}_classes", json.dumps(value["classes"]))
     record_testsuite_property("product_client_IO_SECONDS", 10)
+    record_testsuite_property("product_client_RESPONSE_SECONDS", 60)
     record_testsuite_property("actual_allocation_GPU_fence_or_settlement", False)

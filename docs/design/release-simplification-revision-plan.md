@@ -1,6 +1,13 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — pinned builder TEST 포트 누락 제거·285통과
+## v0.829 후속 현재 — CRI 요청/처리 대기 분리·140통과·전수는 별도 진행
+
+[구현·실패/환경 구분·다음](cri-response-wait.md) · [검증](../evidence/cri-response-wait-2026-11-03.json).
+처리 시간이 길다는 이유로 현재 권한/ELF 검사를 생략하지 않고 요청 IO10초와 처리 응답60초를 분리했다. native/grant 기한·원래 journal/FD·peer·중앙 회계는 유지하며 유실 뒤 Known 재접속 단일 효과와 TEST 정리 오류의 원래 원인 보존을 검증했다. 관련4전체파일140수집/실행/통과·신규3·Ruff4/mypy1·후보35,039수집만/전수실행0이다. Go VCS/namespace UID·보관 helper의 실행 경로 문제는 시험 환경에서 보정하고 과거 실패/진단은 보존했다.
+이미 승인된 전용 개발 범위는 반복 재질문하지 않는다. main35,036 전수의 원래 코드/HEAD를 보호하려고 같은 저장소 분리 worktree에서 구현·시험했으며, 감사 snapshot25,689통과/실패 보고24·8worker 실행 중은 최종 전수 통과가 아니다. 후보946(`0a2719f8a6d7`)/067과 실제 중앙946(`195ab52af379`)/067·노드944/source8을 구분·새 실제 조회/쓰기/GPU/정산0·보호 자료 보존이다.
+다음은 원래 전수 종료 감사·잔여 journal/관측 실패 보정/통합·고정 소스 회귀 및 P1 실제 원래 복구/적격 반환·사용자 GPU-LWS/기존 비영 정산/다중노드→동일P2/P3/RC다. Unknown SQL/timeout/별칭 우회·새 회계기·완료 준비/공급 반복 gate·선택 확대 없이 첫 배포판 종료 범위를 유지한다.
+
+## v0.829 후속 이력 — pinned builder TEST 포트 누락 제거·285통과
 
 [수정·실제 수준·다음](pinned-builder-preflight-regression.md) · [검증](../evidence/pinned-builder-preflight-regression-2026-11-03.json).
 전수35,035수집/17,024실행/17,023통과/1실패를 보존했다. synthetic lease/host를 사용하는 pin 전달 시험의 사전 검사 포트 누락을 9개 전체 재현(8통과/1실패) 뒤 TEST1파일에만 보정했다. 정확한5원래객체·검사→설치 순서와 거절 시 무효과 신규1·관련8전체파일285수집/실행/통과·별도collect/JUnit 동일·실패/오류/skip/중복/잔여PG0·Ruff/format1이다. FD/VMA/현재 권한을 우회하거나 제품 타입 검사를 완화하지 않았다.

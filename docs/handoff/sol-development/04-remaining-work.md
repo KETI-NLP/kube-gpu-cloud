@@ -1,6 +1,13 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — pinned builder 사전 검사 TEST 정렬·285통과
+## v0.829 후속 현재 — 분리 CRI 응답 대기 candidate·관련140통과
+
+[구현·진단·다음](../../design/cri-response-wait.md) · [검증](../../evidence/cri-response-wait-2026-11-03.json).
+원래 제품의 요청/처리 응답10초 혼용을 IO10/response60으로 분리했다. 현재 권한/원래 pin·FD·grant/native 기한·기존 회계는 유지하고 유실 뒤 재접속/Known 단일 효과·TEST observer/drain65와 원래 실패 보존을 검증했다. 관련 **4전체파일140수집/실행/통과**·신규3·별도collect/JUnit/세 단계 동일·실패/오류/skip/중복/잔여PG0·Ruff4/mypy1이다.
+후보35,039수집만/전수실행0·기존35,036 ID 보존이다. main의 원래35,036 전수는 계속 실행 중이며 감사 snapshot25,689통과/실패 보고24를 최종 수용으로 표시하지 않는다. 같은 저장소 분리 worktree의 후보946(`0a2719f8a6d7`)/067·새 실제 배포/GPU/반환/정산0이며 실제 중앙946/067·노드944/source8과 구분한다. 시험용 Go VCS/UID·helper 경로 오류·진단 prototype은 보존/미가산했다.
+**다음:** 원래 전수 종료 후 소스/ID/실패 감사→잔여 journal/관측 실패 보정과 candidate 통합→고정 소스 전수 및 **P1-O3/R2 원래 native/독립 제어·적격 운영 반환/현재 사용자 GPU-LWS·기존 비영 정산/다중노드→동일P2/P3/RC**다. SQL/lock/원본·동결 자료/보존35DB 보존·routine 재승인/Unknown 우회/선택 확대0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — pinned builder 사전 검사 TEST 정렬·285통과
 
 [실패·보정·잔여](../../design/pinned-builder-preflight-regression.md) · [검증](../../evidence/pinned-builder-preflight-regression-2026-11-03.json).
 전체35,035수집/17,024실행/17,023통과/1실패·공유 fail-fast 종료/미실행18,011·전후4,874소스 동일/잔여PG0를 보존했다. synthetic builder의 사전 검사 포트 누락을 전체9개(8통과/1실패)로 재현·TEST1파일만 보정했다. 정확한 원래5객체·사전 검사→원래 pin/installer 순서와 거절 시 무효과 신규1을 검증했다. 제품 FD/VMA/현재 권한·원자 회계는 유지했다.
