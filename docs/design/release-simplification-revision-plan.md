@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 수정본 고정 전체35,052통과·실제 필수 수용만 남김
+## v0.829 후속 현재 — 필요한 node 응답 보정만 공급·FIRST/source/중앙 연결로 진행
+
+[실제 설치·한계·다음](response-runtime-deployment.md) · [검증](../evidence/response-runtime-install-2026-11-03.json).
+중앙946 대비 응답2파일이 바뀌어 필요한 node 공급만 수행했다. 기존7wheel/31의존·원본1,409·도구161을 재사용·새 native pair와 V6 독립45자료씩 검증·같은 승인 범위의 새 비활성 prefix946을 두 노드에 설치했다. 기존 prefix/manifest99/source821 보존·임시4UID 조건 정리/DB Ready/PVC2 Bound/system Pod0/quota0·제품/TEST/4,890소스 불변이다. 새pytest0·같은 코드의35052통과 참조/미가산·private9 Ruff·이전 source8/중앙946(`195ab52af379`)/067 유지다.
+아직 FIRST/source 현재 연결·중앙 보정 image 공급·실제 GPU/LWS/반환/비영 정산은 수용하지 않았다. 다음은 이 필요한 연결부터 P1 원래 복구/적격 반환·현재 사용자 실행/지원 다중노드→동일P2/P3/RC다. 기존 DB067 이행/설치2/전수를 추가 gate로 반복하지 않고 routine 재승인·Unknown 소급·SQL/timeout/별칭 우회·선택 확대0·보호 자료/보존35DB 유지·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 수정본 고정 전체35,052통과·실제 필수 수용만 남김
 
 [종료 결과·경계·다음](response-offline-install.md#수정본-고정-전수-완료) · [검증](../evidence/response-fixed-full-2026-11-03.json).
 main `7b1a74b8`/설치946(`180021bb6977`)/067을 고정한 전체35,052수집/실행/통과·실패/오류/skip/중복/전역 제외/임시PG0·8worker/원래 세션 exit0·4,889소스/HEAD/설치 SHA 동일을 종료 감사했다. 원래35,036+신규16·원래25실패의 이번 전수 통과를 대조·이전/관련 통과 미가산·경고80건/옛 실패 원문은 보존한다. 분할의 다른 worker 위임을 전역 제외로 취급하지 않았다.

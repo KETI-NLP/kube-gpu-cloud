@@ -75,6 +75,9 @@ main 원래 `3d4c0841`/35,036 전수는 source/HEAD를 바꾸지 않고 계속 �
 
 2026-11-03 · 고정 `7b1a74b8` · [검증](../evidence/response-fixed-full-2026-11-03.json).
 
+후속 [같은 검증본의 실제 두 노드 비활성 설치](response-runtime-deployment.md)를 완료했다.
+FIRST/source/중앙 image 연결·GPU/LWS/정산은 별도 미완료이며 아래 전수 결과를 바꾸거나 새 시험 수에 더하지 않는다.
+
 원래 전수 종료 감사와 보정 통합 후 이 commit을 고정해 전체를 새 실행했다.
 검증한 설치 prefix의 제품946/`180021bb6977`/067을 사용했으며 제품 source bridge는 없다.
 pytest의 기존 TEST 의존 경로만 별도로 사용했다. 같은 helper bytes를 새 private `/tmp`에 두고

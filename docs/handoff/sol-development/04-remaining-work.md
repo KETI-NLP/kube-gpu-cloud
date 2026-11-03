@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 수정본 고정 전체35,052통과·실제 수용으로 진행
+## v0.829 후속 현재 — 수정946 두 노드 비활성 설치·다음 FIRST/source/중앙 연결
+
+[실제 수준·미완료](../../design/response-runtime-deployment.md) · [검증](../../evidence/response-runtime-install-2026-11-03.json).
+기존 검증7wheel/31의존을 재사용·전체 입력의 양 아키텍처 native3개씩을 offline 준비하고 두 노드 새 prefix에946(`180021bb6977`)/067 비활성 설치·entrypoint27씩·별도 helper45자료씩을 확인했다. 기존944/manifest99/source821파일·제품/TEST/4,890소스 SHA/보호 자료 보존·원래4UID 정리/DB Ready/PVC2 Bound/system Pod0/quota0이다. 이번 새pytest0·같은 코드의 직전35052통과는 참조만/미가산·최종 private9 Ruff다.
+**다음:** 새 prefix FIRST·원래 seed/CNI/tools→같은 source ID 현재 세대/필요 CAS 연결→보정 중앙 image의 기존 UID·RV CAS 공급→P1 원래 복구·적격 반환/GPU-LWS/기존 비영 정산/지원 다중노드→동일P2/P3/RC. 기존 source8/중앙946(`195ab52af379`)/067을 유지했고 FIRST/source 회전/중앙 rollout·제품 DB/Unknown/Credit·GPU/서비스/RBAC 변경0이다. 완료 설치·DB 이행·전수 반복 gate/과거 Unknown 소급·별칭 우회/선택 확대0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 수정본 고정 전체35,052통과·실제 수용으로 진행
 
 [최종 로컬 결과·실제 잔여](../../design/response-offline-install.md#수정본-고정-전수-완료) · [검증](../../evidence/response-fixed-full-2026-11-03.json).
 고정 main `7b1a74b8` 전체는 **35,052수집/실행/통과**·실패/오류/skip/중복/전역 제외/잔여PG0·8worker/원래 세션 exit0이다. 별도 수집/정확 ID 합집합/JUnit/세 단계·4,889소스/HEAD·946설치 bytes 불변을 종료 감사했다. 원래35,036과 신규16·원래25실패의 이번 전수 통과·경고80건/원래 실패 이력을 보존·이전/관련 통과 미가산이다. helper 경로만 private `/tmp`·제품 source bridge/봉인 prototype0이다.

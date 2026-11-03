@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — 수정본 고정 전체35,052통과·종료 감사 완료
+# v0.829 후속 현재 — 응답 보정946 두 노드 비활성 설치·원래 자료 보존
+
+[실제 완료·다음](response-runtime-deployment.md) · [검증](../evidence/response-runtime-install-2026-11-03.json).
+전체35,052통과와 같은946(`180021bb6977`)/067의 기존7wheel을 재사용하고 새 전체 native pair를 offline 준비·두 개발 노드의 새 전용 prefix에 **비활성 설치2/entrypoint27씩·독립45자료씩**을 수용했다. 원본1,409·고정 도구161·의존31/공개9자료·제품/TEST/4,890소스 bytes 보존·새pytest0/이전 통과 미가산이다. 기존 승인 namespace/보안 설정·단회 설치/UID·RV 정리를 유지·임시4UID 정리·옛944/manifest99/source821파일·원래 DB Ready/PVC2 Bound/system Pod0/quota0을 독립 확인했다.
+새 prefix는 아직 FIRST/source/daemon에 연결하지 않았다. 기존 source8·중앙946(`195ab52af379`)/067은 유지·DB 이행/제품 DB·Unknown·Credit 쓰기/서비스·GPU·BPF·driver/reset/reboot/RBAC 변경0이다. 설치·Pod 정리를 물리 반환/실제 GPU-LWS·비영 정산으로 승격하지 않으며 보존35DB/SQL001..067/lock/원본·동결 자료를 보존한다.
+**다음은 새 prefix FIRST/원래 seed·CNI·tools와 같은 source ID의 현재 세대/필요 CAS 연결→보정 중앙 image의 기존 UID·RV CAS 공급→P1 원래 복구·적격 반환/사용자 GPU-LWS·기존 중앙 비영 정산/지원 다중노드→동일P2/P3/RC**다. 완료 설치·DB 이행·전수 반복 gate·routine 승인·Unknown 우회·선택 확대0·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 수정본 고정 전체35,052통과·종료 감사 완료
 
 [실행·감사·잔여 수용](response-offline-install.md#수정본-고정-전수-완료) · [검증](../evidence/response-fixed-full-2026-11-03.json).
 main `7b1a74b8`를 고정한 수정본 전체는 **35,052수집/35,052실행/35,052통과**·실패/오류/skip/중복/전역 제외/잔여 임시PG0·8worker/원래 실행 세션 exit0으로 종료했다. 전후4,889소스/HEAD·946설치 bytes 유지·별도 수집/정확 ID 합집합/JUnit/세 단계를 종료 감사했다. 원래35,036 ID와 신규16을 보존했고 원래25실패도 이번 전수에서 모두 통과·이전/관련/합성 통과 가산0이다. worker별 deselected는 다른 worker로의 위임이며 전체 누락이 아니다. 원문 경고80건과 기존 실패/진단 이력은 보존한다.
