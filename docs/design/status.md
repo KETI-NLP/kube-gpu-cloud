@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — 보정946 FIRST/source9·중앙 연결 완료
+# v0.829 후속 현재 — 원래 복구 적용성 재확인·사고 처리 계약 결정 필요
+
+[적용성·변경 제안](current-recovery-applicability.md) · [실제 조회](../evidence/current-recovery-applicability-2026-11-03.json).
+현재946/source9/새 API의 같은 R2를 READ ONLY·공식 GET4와 정확한 원래 signed S1 journal로 재확인했다. 원래 journal2개는 **존재하지만 연산0**·header/head 불변·원래 owner/FD2 종료·원문92 보존이다. 중앙 운영 pin/return·allocation/release·usage/settlement6종0·Create/Delete Done/UID known·Unknown/보류180·청구0/공유physical GPU2/2 예약 유지다. 권한 부족이 아니며 기존 초기 실패 정리·UID 복구·운영 반환은 필요한 원래 이력/적용 조건이 없다.
+이번 제품/TEST·실제 쓰기/GPU0·새pytest 수집/실행/통과0·같은2,407파일의 기존 전체35,052통과/복구8파일230 ID 포함은 참조만·private2 Ruff다. 직전은 공급 완료 progress·이번은 GPU 수용 no progress/같은 차단1회·goal active/미완료다. 과거 차단 횟수로 blocked 처리하거나 전체 회귀/설치·source·중앙 공급을 반복하지 않는다.
+**다음 결정:** 현재 계약 유지 시 실제 적격 원본 또는 독립 물리 용량이 필요하다. 같은 개발 GPU 재사용을 위해서는 정상 정산과 구분하는 **관리자 원문 유실 사고·내부 예산 손실 처리/실제 자원 차단·재수용 계약** 변경이 필요하다. 이는 제안만이며 아직 승인·구현·적용0·임의 SQL/timeout/새 프로젝트·별칭 우회/과거 소급/새 회계기0이다. 결정 후 기존 중앙 원자 회계·감사와 실패/경쟁/재시작 검증→P1 실제 GPU/비영 정산·지원 다중노드→동일P2/P3/RC 목표를 유지한다. 보존35DB/SQL/lock/원본·동결 자료 유지다.
+
+# v0.829 후속 이력 — 보정946 FIRST/source9·중앙 연결 완료
 
 [실제 결과·잔여](response-runtime-connection.md) · [검증](../evidence/response-runtime-connection-2026-11-03.json).
 기존 개발 승인 범위에서 두 노드 새 prefix의 FIRST·같은 source 네 ID CAS8→9/독립 current4·옛401×4·공식 material CLI16 exit0·중앙 같은946(`180021bb6977`)/067 TLS 반입/CPU smoke·원래5UID CAS/Ready3·사용자 worker0·replay 추가교체0을 완료했다. 임시13UID 조건 정리·기존 source821/새82/원문92·원래 DB/PVC2·노드/boot/helper/가드·gateway 보존/system Pod·quota0을 대조했다. 새 API는 `gpu-platform-api-764b59bf46-bg2hz`다.

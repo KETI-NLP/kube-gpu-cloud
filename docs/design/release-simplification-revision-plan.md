@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 필요한 연결 완료·실제 복구/사용자 수용으로 진행
+## v0.829 후속 현재 — 현재 복구 입력 결손·사고 처리 계약 제안은 미승인
+
+[현재 적용성·변경 제안](current-recovery-applicability.md) · [실제 조회](../evidence/current-recovery-applicability-2026-11-03.json).
+현재946/source9·중앙 연결은 완료 상태를 유지한다. 실제 같은 R2의 원래 signed S1은 존재하지만0연산/header·head 불변·원래 owner/FD 종료이며 중앙 적격6종 근거0·공유GPU2/2 예약·Unknown180 유지다. 현재 권한 부족이나 새 설치로 해결할 결함이 아니다. 제품/TEST·실제 쓰기/GPU0·새pytest0·이전 전체35,052/복구230 ID 참조만·이번 GPU 수용 no progress/직전 진전 뒤 같은 차단1회다.
+현재 과거 Unknown 소급 금지 계약 안에서는 없던 원래 근거를 만들 수 없다. 같은 개발 GPU 재사용을 위한 관리자 원문 유실 사고·내부 예산 손실 처리와 실제 자원 차단·재수용 계약을 **별도 제품 결정안**으로 제시했으며 승인·구현·적용은 하지 않았다. 새 source의 과거 증명·정상 측정 사용량 위장·임의 SQL/timeout/별칭 우회·중복 회계는 제안에 포함하지 않는다. 결정 후 기존 중앙 원자 회계·감사와 실패/경쟁/재시작 시험·실제 긍정 근거를 요구한다. 완료 공급/전수 반복0·P1→동일P2→P3/RC 전체 목표와 보호 자료를 유지한다.
+
+## v0.829 후속 이력 — 필요한 연결 완료·실제 복구/사용자 수용으로 진행
 
 [실제 범위·잔여](response-runtime-connection.md) · [검증](../evidence/response-runtime-connection-2026-11-03.json).
 개발 전용 클러스터의 기존 승인 범위를 적용해 FIRST2·같은 source4 CAS8→9/current/옛401·중앙946(`180021bb6977`)/067 실제 TLS 반입/CPU smoke·원래5UID CAS/Ready3·사용자 worker0·replay 추가교체0을 완료했다. 기존821/새82 source·원문92·원래 DB/PVC/노드/가드 보존·임시13UID 정리·system Pod/quota0이다. 새pytest0·같은 제품/script/TEST2,407파일의 기존 전체35,052통과 참조만·private23 Ruff다.
