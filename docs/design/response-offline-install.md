@@ -70,3 +70,40 @@ main 원래 `3d4c0841`/35,036 전수는 source/HEAD를 바꾸지 않고 계속 �
 정상 예산의 현재 사용자 GPU/LWS·관측·기존 중앙 비영 정산/다중노드→같은 설치 P2→P3/RC다.
 완료한 DB 이행/준비 반복 gate·routine 승인·Unknown SQL/timeout/별칭 우회·선택 확대는 없다.
 첫 배포판은 아직 미완료다.
+
+## 후속 전체 회귀 실행 준비와 실제 환경 확인
+
+2026-11-03 · 기반 `fec306cc` · [추가 검증](../evidence/response-full-harness-2026-11-03.json).
+
+기존 main 전수는 그대로 유지하고 새 응답 보정 설치 prefix에서 기존 callback inbox29개와
+image cache35개를 두 전체파일로 실행했다. **64수집/64실행/64통과**·실패/오류/skip/중복/잔여PG0이다.
+전후4,884개 소스와946개 설치 bytes가 같고 제품 source bridge는 없다.
+이64나 이전103/102를 원래/미래 전수에 가산하지 않는다. 후보35,044는 기존 수집 결과이며
+이번 새 제품/공개script/추적TEST 변경·새 공개ID·새 전수 worker는0이다.
+
+원래 캐시 실패는 helper bytes가 아니라 group-writable backup 상위 경로에 있었다.
+같은 SHA `76bb02ffefd7`의 helper를 새 private `/tmp`0700 아래 leaf0500/nlink1로 복사하고
+변경 없는 제품 `sealed_binary`의 실제 경로/ELF/SHA/봉인 검사를 통과했다.
+기존 경로를 chmod하거나 경로 검사를 완화하지 않았고 지워진 옛 `/tmp`도 재생성하지 않았다.
+새 helper는 이 시험의 자기 임시 경로 수명에서만 사용·정리했다.
+
+다음 전수에서 실패 원인을 종료까지 기다리지 않도록 비공개 실행기의 기록만 보강했다.
+원래 worker SHA `219ec09f`와 AST를 비교해 추가 기록 hook/문장만 제거하면 완전히 같음을 검사했다.
+exact-ID 분할·누락/중복 거절·원래 순서·실패 수집·exit/JUnit·multiprocessing main guard는 동일하다.
+기록에는 즉시 실패 longrepr와 예외 class/파일/함수/줄만 저장하고 예외 chain에는 값/locals를 담지 않는다.
+별도 합성 진단은 수집2/본문 실행1/실패 보고2/exit1 그대로 보존하며 제품 통과로 표시하지 않는다.
+최초 진단은 pytest rootdir가 상위 저장소로 잡혀 ID 검사에서 본문0으로 중단됐고,
+private 진단 rootdir만 명시한 재시도가 기대한 실패 기록을 검증했다. 첫 로그도 보존했다.
+
+이후 실제 GET-only에서 현재 자격 유효·노드3 Ready/기존 boot·광고 GPU2·원래 제품5 Pod Ready·
+같은 API/DB UID·system 임시 Pod0을 확인했다. 이는 실제 클러스터 읽기 증거이지 GPU/반환 수용이 아니다.
+이 후속의 클러스터 변경/DB내용 조회·쓰기/host·GPU 작업/Unknown·Credit 변경은0이다.
+더 높은 kubeconfig·다른 GPU/클러스터나 routine 재승인을 요청하지 않았다.
+개발 전용이라는 사용 범위는 반영하되 Unknown이 전원 조작 때문이라고 추정하거나,
+없는 과거 원문을 새 서명/빈 ACK/Pod 부재로 대신하지 않는다.
+
+원래 main `3d4c0841` 전수의4,876소스/HEAD/깨끗한 작업 트리를 재검증했다.
+감사 snapshot은35,036수집/32,877 세 단계 통과/실패 보고25·종료 전이며 최종 집계가 아니다.
+종료 후 원래 소스/모든 실패 감사→보정 통합→검증한 설치 prefix/private helper의 고정 회귀와
+필요한 공식 공급·P1 원래 복구/적격 반환·현재 사용자 GPU-LWS/기존 비영 정산/다중노드→
+동일P2/P3/RC를 이어간다. 기존 mypy 조건부 import2오류와 실제 P1 미수용도 그대로 남아 있다.

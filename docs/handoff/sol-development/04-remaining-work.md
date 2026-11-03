@@ -1,6 +1,13 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 보정본 offline 설치·설치103/검증기102통과
+## v0.829 후속 현재 — 설치본 재시작·캐시64통과·현재 클러스터 확인
+
+[실행 준비·미완료](../../design/response-offline-install.md#후속-전체-회귀-실행-준비와-실제-환경-확인) · [검증](../../evidence/response-full-harness-2026-11-03.json).
+기존 callback29/캐시35 두 전체파일64수집/실행/통과·실패/오류/skip/중복/잔여PG0·제품 source bridge0이다. helper는 같은 SHA의 새 private `/tmp` 실행 경로로 검증·제품 조건 완화0·전후4,884소스/946설치 bytes 동일이다. 실행기는 main guard와 기록 외 AST를 보존·실패 상세/예외 체인만 즉시 저장하며 의도한 실패 진단2개/exit1은 제품 통과에 더하지 않는다. 실제 GET-only 자격 유효/노드3 Ready/기존 boot·제품5 Pod Ready/원래 API·DB UID/system 임시 Pod0·새 실제 변경/GPU/반환/정산 수용0을 확인했다. 추가 권한/새 클러스터 요구0이다.
+원래 main35,036은 실행 중·snapshot32,877통과/실패 보고25는 최종 결과가 아니다. 후보35,044는 기존 수집만·새 전수 worker0·이전 통과 미가산·보호 자료 보존이다.
+**다음:** 원래 전수 종료/모든 실패·소스 감사→보정 통합·새 설치 prefix/private helper의 고정 회귀→필요 공급/P1-O3-R2 원래 복구·적격 반환/현재 사용자 GPU-LWS·기존 비영 정산/다중노드→동일P2/P3/RC다. Unknown 임의 해제·routine 재승인·완료 준비 반복·선택 확대0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 보정본 offline 설치·설치103/검증기102통과
 
 [설치·help 보정·미완료](../../design/response-offline-install.md) · [검증](../../evidence/response-offline-install-2026-11-03.json).
 제품946(`180021bb6977`)/067의7 wheel/31의존을 새 prefix에 offline 설치·실제946 bytes 대조·두 transport103수집/실행/통과와 공식 CLI27/runtime54/복구help3 smoke를 검증했다. 실제 pilot/user journey·GPU 수용은 아니다. 검증 help가 개발용 packaging을 전역 import하던 추가 실패는 기존 metadata 함수 내부 import로 보정·runtime 의존/lock/제품 payload 불변이다. 최종2전체파일102수집/실행/통과·신규1·Ruff2·실패/오류/skip/중복/잔여PG0이다. 타입 검사의 기존 conditional-import2오류는 baseline/current 동일·신규0이며 미통과로 기록했다.

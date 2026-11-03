@@ -1,6 +1,13 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — offline 설치본 검증·help의 개발 의존 분리
+## v0.829 후속 현재 — 기존 전수 보존·설치본64검증·개발 클러스터 정상
+
+[기록·실제 범위](response-offline-install.md#후속-전체-회귀-실행-준비와-실제-환경-확인) · [검증](../evidence/response-full-harness-2026-11-03.json).
+같은946/067 설치 prefix·같은 helper SHA의 private `/tmp` 경로에서 기존 두 전체파일64수집/실행/통과를 확인했다. 원래 실행기 main guard/기록 외 AST를 보존하고 즉시 실패 기록만 추가·의도한 진단2실패/exit1은 그대로 유지·제품 통과 미가산이다. 제품/공개script/추적TEST·lock/SQL 변경0·새 전수 worker0·완료 설치/DB 여정 반복0이다.
+전용 개발 범위의 실제 GET-only 자격·노드3 Ready/기존 boot·제품5 Pod Ready/system 임시 Pod0을 확인했다. 더 높은 kubeconfig·다른 클러스터·routine 승인을 요구하지 않는다. API/Pod 상태를 Unknown 원인/물리 반환으로 확대하지 않으며 실제 변경/DB내용 조회·쓰기/GPU 수용0이다. main 원래35,036/4,876소스를 유지·snapshot32,877통과/실패 보고25는 실행 중 결과다.
+다음 원래 전수 종료 감사/필요 보정 통합·검증 prefix/private helper 고정 회귀와 P1 실제 원래 복구/적격 반환·사용자 GPU-LWS·기존 비영 정산/다중노드→동일P2/P3/RC다. Unknown SQL/timeout/별칭 우회·선택 확대0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — offline 설치본 검증·help의 개발 의존 분리
 
 [구현·검증 수준·다음](response-offline-install.md) · [검증](../evidence/response-offline-install-2026-11-03.json).
 제품 코드가 바뀐 응답 보정본946(`180021bb6977`)/067만 새7 wheel로 준비·31의존/946 bytes 일치·설치본 transport103통과·공식 CLI27/runtime54/복구help3 smoke를 검증했다. 제품 source bridge·lock/DB 이행·노드/source 재설치 반복0이다. 실제 user journey나 GPU 수용으로 확대하지 않는다.

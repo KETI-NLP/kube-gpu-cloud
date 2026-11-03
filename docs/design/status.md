@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — 보정본 offline 설치·transport103/검증기102통과
+# v0.829 후속 현재 — 설치본 재시작·캐시64통과·개발 클러스터 정상 확인
+
+[실행기 보정·실제 범위·다음](response-offline-install.md#후속-전체-회귀-실행-준비와-실제-환경-확인) · [검증](../evidence/response-full-harness-2026-11-03.json).
+응답 보정946(`180021bb6977`)/067의 설치 prefix와 같은 helper bytes를 새 비공개 `/tmp`에 두고 기존 callback29/캐시35의 **2전체파일64수집/실행/통과**를 확인했다. 제품 source bridge·제품/공개script/추적TEST 변경·신규ID0·전후4,884소스/946설치 bytes 동일·실패/오류/skip/중복/잔여PG0이다. 실행기의 main guard/원래 실행 AST를 유지한 기록만 추가해 즉시 실패 상세·값 없는 예외 체인을 남긴다. 의도한 진단2개는 실패 보고2/exit1 그대로 보존·제품 통과 미가산이며 최초 rootdir 준비 오류는 시험 본문0이다.
+실제 GET-only로 자격 유효·노드3 Ready/기존 boot·광고 GPU2·원래 제품5 Pod Ready/API·DB UID 유지·system 임시 Pod0을 확인했다. 더 높은 kubeconfig나 새 클러스터를 요청하지 않는다. 실제 변경/DB내용 조회·쓰기/GPU/반환/정산 수용0·Unknown 원인 추정0이다.
+원래 main35,036 전수는 계속 실행 중·감사 snapshot **32,877 세 단계 통과/실패 보고25**는 최종 집계가 아니다. 후보35,044는 기존 수집만이며 새 전수 worker0·64/과거 통과 이월0이다. 원래 HEAD/4,876소스·보존35DB/SQL001..067/lock/원본·동결 자료 보존이다. **다음은 원래 전수 종료·실패/소스 감사→보정 통합·검증한 prefix/private helper로 고정 회귀→필요 공급/P1 실제 원래 복구·적격 반환/사용자 GPU-LWS·기존 비영 정산/다중노드→동일P2/P3/RC**다. routine 재승인·Unknown SQL/timeout/별칭 우회·선택 확대0·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 보정본 offline 설치·transport103/검증기102통과
 
 [설치·도구 보정·잔여](response-offline-install.md) · [검증](../evidence/response-offline-install-2026-11-03.json).
 응답 보정946(`180021bb6977`)/067의7 wheel을 기존161 SHA 고정 도구로 offline 빌드·31의존/새 prefix946 bytes 일치·설치본 두 transport103수집/실행/통과를 확인했다. 공식 새 venv 설치는 runtime54 import/CLI27/복구help3·제품 source bridge0이다. DB 여정/실제 공급·GPU 수용은 아니다.
