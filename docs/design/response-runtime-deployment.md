@@ -3,6 +3,9 @@
 2026-11-03 · 기반 `5cc3f9ae` · v0.829 후속 / schema067.
 [직전 고정 전수](response-offline-install.md#수정본-고정-전수-완료) · [검증](../evidence/response-runtime-install-2026-11-03.json).
 
+이 문서는 비활성 설치 시점의 기록이다. 이후 FIRST/source9·중앙 연결 완료와 현재 다음 티켓은
+[후속 실제 연결](response-runtime-connection.md)을 따른다.
+
 ## 이번 실제 완료
 
 검증한 제품946/`180021bb6977`을 같은 개발 전용 workstation1/Spark에 새 전용 경로로 설치했다.

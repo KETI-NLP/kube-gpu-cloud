@@ -1,6 +1,13 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 필요한 node 응답 보정만 공급·FIRST/source/중앙 연결로 진행
+## v0.829 후속 현재 — 필요한 연결 완료·실제 복구/사용자 수용으로 진행
+
+[실제 범위·잔여](response-runtime-connection.md) · [검증](../evidence/response-runtime-connection-2026-11-03.json).
+개발 전용 클러스터의 기존 승인 범위를 적용해 FIRST2·같은 source4 CAS8→9/current/옛401·중앙946(`180021bb6977`)/067 실제 TLS 반입/CPU smoke·원래5UID CAS/Ready3·사용자 worker0·replay 추가교체0을 완료했다. 기존821/새82 source·원문92·원래 DB/PVC/노드/가드 보존·임시13UID 정리·system Pod/quota0이다. 새pytest0·같은 제품/script/TEST2,407파일의 기존 전체35,052통과 참조만·private23 Ruff다.
+보관 helper/개발 검증 경로 오류 때문에 성공한 image 생성이나 중앙 교체를 반복하지 않고 미완료 읽기 검증만 재개했다. 허용 host 쓰기는 새 prefix와 새 image 반입으로 명시·DB 이행/역할/RBAC/호스트 서비스/GPU/BPF/driver/reset/reboot 변경0·Unknown180/GPU예약2 유지다.
+다음은 P1-O3/R2 원래 정리/독립 제어·적격 반환·재부팅/관측 유실 복구 수용과 실제 사용자 GPU-LWS·기존 비영 원자 정산/지원 다중노드→동일P2/P3/RC다. 필수 복구 부적용을 구현/계약 결손으로 구체화하되 임의 해제·별칭·과거 합성/중복 회계로 대체하지 않는다. 완료 설치/FIRST/source/중앙·DB·전수·routine 승인 반복/선택 확대0·보호 자료/보존35DB 유지·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 필요한 node 응답 보정만 공급·FIRST/source/중앙 연결로 진행
 
 [실제 설치·한계·다음](response-runtime-deployment.md) · [검증](../evidence/response-runtime-install-2026-11-03.json).
 중앙946 대비 응답2파일이 바뀌어 필요한 node 공급만 수행했다. 기존7wheel/31의존·원본1,409·도구161을 재사용·새 native pair와 V6 독립45자료씩 검증·같은 승인 범위의 새 비활성 prefix946을 두 노드에 설치했다. 기존 prefix/manifest99/source821 보존·임시4UID 조건 정리/DB Ready/PVC2 Bound/system Pod0/quota0·제품/TEST/4,890소스 불변이다. 새pytest0·같은 코드의35052통과 참조/미가산·private9 Ruff·이전 source8/중앙946(`195ab52af379`)/067 유지다.

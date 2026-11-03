@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — 응답 보정946 두 노드 비활성 설치·원래 자료 보존
+# v0.829 후속 현재 — 보정946 FIRST/source9·중앙 연결 완료
+
+[실제 결과·잔여](response-runtime-connection.md) · [검증](../evidence/response-runtime-connection-2026-11-03.json).
+기존 개발 승인 범위에서 두 노드 새 prefix의 FIRST·같은 source 네 ID CAS8→9/독립 current4·옛401×4·공식 material CLI16 exit0·중앙 같은946(`180021bb6977`)/067 TLS 반입/CPU smoke·원래5UID CAS/Ready3·사용자 worker0·replay 추가교체0을 완료했다. 임시13UID 조건 정리·기존 source821/새82/원문92·원래 DB/PVC2·노드/boot/helper/가드·gateway 보존/system Pod·quota0을 대조했다. 새 API는 `gpu-platform-api-764b59bf46-bg2hz`다.
+제품/script/TEST2,407파일은 완료 전수와 같고 **이번 새pytest0/기존 전체35,052수집·실행·통과 참조만**·이전 통과 미가산·private23 Ruff다. 운영 어댑터의 필드/개발 의존/보관 경로 오류는 같은 image·미실행 읽기 검증만 재개해 보정·배포 재실행0이다. FIRST 전용 prefix와 containerd image 반입은 허용 host 쓰기이며 호스트 서비스/driver/GPU/BPF/reset/reboot·DB 이행/역할/RBAC 변경은 없다. SQL/lock/원본·동결 자료·보존35DB를 보존했다.
+기존 Unknown/보류180·청구0/GPU예약2는 유지·실제 GPU-LWS/반환/비영 정산·RC는 미수용이다. **다음은 P1-O3/R2 원래 실행 정리·독립 제어/적격 반환과 재부팅·관측 유실 복구 수용→현재 사용자 GPU-LWS·기존 비영 원자 정산/지원 다중노드→동일P2/P3/RC**다. 완료 FIRST/source/중앙·DB/전수 반복 gate·routine 재승인·Unknown SQL/timeout/별칭 우회·선택 확대0·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 응답 보정946 두 노드 비활성 설치·원래 자료 보존
 
 [실제 완료·다음](response-runtime-deployment.md) · [검증](../evidence/response-runtime-install-2026-11-03.json).
 전체35,052통과와 같은946(`180021bb6977`)/067의 기존7wheel을 재사용하고 새 전체 native pair를 offline 준비·두 개발 노드의 새 전용 prefix에 **비활성 설치2/entrypoint27씩·독립45자료씩**을 수용했다. 원본1,409·고정 도구161·의존31/공개9자료·제품/TEST/4,890소스 bytes 보존·새pytest0/이전 통과 미가산이다. 기존 승인 namespace/보안 설정·단회 설치/UID·RV 정리를 유지·임시4UID 정리·옛944/manifest99/source821파일·원래 DB Ready/PVC2 Bound/system Pod0/quota0을 독립 확인했다.
