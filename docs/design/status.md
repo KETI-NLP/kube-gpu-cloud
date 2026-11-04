@@ -1,5 +1,10 @@
 # v0.829 후속 현재 — schema068 실제 중앙 공급과 현재성 조회 완료
 
+후속 목표 상태는 **입력 대기(blocked)**다. 공식 계정 조회는 등록2개/활성 관리자1개이며 그 관리자는 사고 기여자다.
+별도 정식 플랫폼 관리자 신원이 없는 같은 차단을 연속3회 감사했다. 기존 등록·결속·CAS 역할·최소 RBAC 도구는 준비됐고,
+더 높은 kubeconfig는 필요하지 않다. 계정 유무/정식 심사자 신원 확인 후 공식 사고 종결부터 재개한다.
+[차단 감사와 재개 조건](../evidence/incident-reviewer-blocked-2026-11-04.json). 이번 제품/클러스터 변경·새 pytest 실행0이다.
+
 2026-11-04 · 제품 `217f799b` / schema068.
 [배포·복원·최소 조회 권한·다음](incident-disposition-supply.md) · [검증](../evidence/incident-disposition-supply-2026-11-04.json).
 972파일/7wheel·31의존을 offline 공급했다. 실제 DB를 새 /tmp에 격리 복원·업그레이드/재시작한 뒤 원래 DB에도
@@ -11,7 +16,7 @@
 2,455 소스 SHA·Ruff/format4·mypy2·비공개 감사349참조를 대조했다.
 SQL001..068/lock·원본11/동결45/원래92·보존35DB를 유지했다. 실제 독립 플랫폼 관리자 연결·사고 종결은 미완료다.
 다음은 정식 별도 심사자와 원래 사고 종결→같은GPU 비영 정상 정산/다중노드P1→동일P2→P3/고정RC다.
-더 높은 kubeconfig 요청이 아니며 완료 공급/source/Before/reboot/reset·driver 진단을 반복하지 않는다. 목표 active다.
+더 높은 kubeconfig 요청이 아니며 완료 공급/source/Before/reboot/reset·driver 진단을 반복하지 않는다.
 
 ## v0.829 후속 이력 — 최종 사고 결정·중앙 원자 처리 로컬 완료
 

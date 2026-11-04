@@ -2,6 +2,11 @@
 
 ## v0.829 후속 현재 schema068 실제 중앙 공급과 현재성 조회 완료
 
+후속 목표는 **입력 대기(blocked)**다. 등록2개/활성 관리자1개인 공식 조회와 별도 정식 심사자 신원 미제공을
+연속3회 감사했다. [차단·재개 조건](../../evidence/incident-reviewer-blocked-2026-11-04.json).
+등록·OIDC 결속·CAS 역할 및 최소 RBAC 도구는 이미 준비돼 있다. 계정 유무/정식 심사자 확인→원래 사고의
+공식 종결부터 재개한다. 더 높은 kubeconfig·가짜 별도 계정·자기 심사·SQL 해제로 우회하지 않는다. 새 pytest0이다.
+
 2026-11-04 · 제품 `217f799b` / schema068.
 [실제 공급·복원·최소 GET 권한·다음](../../design/incident-disposition-supply.md) · [검증](../../evidence/incident-disposition-supply-2026-11-04.json).
 기존 pilot에972/7wheel·31의존을 offline 공급·공식 migrate067→068을 적용했다.
