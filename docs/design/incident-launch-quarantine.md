@@ -4,6 +4,10 @@
 [사고 접수](lost-evidence-incident-intake.md) · [유지보수](incident-maintenance-history.md) ·
 [단회 재부팅 제어](incident-reboot-control.md).
 
+후속 [자체 CUDA context 검증](incident-driver-probe.md)은 같은 유지보수 After·현재 source에
+결속한 제한된 driver 동작을 별도 내구 기록으로 보존한다. 이 기록·심사만으로 중앙 격리를
+해제하거나 host fence·과거 종료·물리 반환으로 승격하지 않는다.
+
 ## 해결하는 결손
 
 기존 Cancel·현재 권한 검사는 원래 실행의 새 admission을 거절한다. 그러나 같은 사고 노드를

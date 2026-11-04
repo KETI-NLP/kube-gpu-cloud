@@ -7,6 +7,41 @@ from gpu_platform_client.workload_plans import read_document
 
 
 def register_maintenance_cli(serving, connection, emit):
+    @serving.command("incident-driver-probe")
+    def driver_read(ctx: typer.Context, deployment_id: str):
+        with connection(ctx) as client:
+            emit(client.user_serving_incident_driver(deployment_id))
+
+    @serving.command("incident-driver-retain")
+    def driver_retain(
+        ctx: typer.Context,
+        deployment_id: str,
+        evidence: Path,
+        revision: int = typer.Option(...),
+        key: str = typer.Option(...),
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.retain_user_serving_incident_driver(
+                    deployment_id, read_document(evidence), revision, key
+                )
+            )
+
+    @serving.command("incident-driver-review")
+    def driver_review(
+        ctx: typer.Context,
+        deployment_id: str,
+        evidence: Path,
+        revision: int = typer.Option(...),
+        key: str = typer.Option(...),
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.review_user_serving_incident_driver(
+                    deployment_id, read_document(evidence), revision, key
+                )
+            )
+
     @serving.command("incident-reboot")
     def reboot_status(ctx: typer.Context, deployment_id: str, node_uid: str):
         """History only: never exports an execution ticket."""

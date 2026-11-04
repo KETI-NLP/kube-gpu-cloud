@@ -1,4 +1,24 @@
-# v0.829 후속 현재 — 사고 노드의 중앙 사용자 추론 실행 격리
+# v0.829 후속 현재 — 사고 복구용 자체 CUDA context 검증과 공식 원문 심사
+
+2026-11-04 · 기반 `563f5c42` / schema067 유지.
+[계약·제한·다음](incident-driver-probe.md) · [검증](../evidence/incident-driver-probe-2026-11-04.json).
+원래 유지보수 After/head·현재 plan/quarantine/source/키·장치·library를 별도 내구 journal에 결속하고,
+자체 context/명시적4KiB buffer의 고정 CUDA 동작·자기 정리·공식 API/client/CLI 보존/독립 검토를 연결했다.
+Dispatch만 남으면 재시도하지 않고 Completed는 과거 replay만 한다. source 변경은 현재성을 철회하며
+기존 maintenance 서명 원문은 수정하지 않는다. 자체 probe·심사는 반환/회계/실행 권한이 아니다.
+고정 관련9전체파일 **258수집/실행/통과**·신규41·실패/오류/skip/중복0·정확 ID/JUnit·전후2,304 SHA·
+Ruff/format11·mypy10이다. 전체 **35,250수집만/전수 실행·통과0**·이전35,209 ID 보존·예비/과거 통과 미가산이다.
+CUDA/호스트는 합성 fixture이며 자기 부모 종료에 따른 자기 자식 종료1건만 실제 로컬 CPU 시험이다.
+실제 cluster 조회/설치·source/host 서비스·GPU/reboot·제품 회계 쓰기0·기존 Unknown/예약/hold 유지다.
+원래92 SHA쌍·SQL001..067/lock·원본11/동결45·보존35DB 비기동/잔여 임시PG0을 감사했다.
+
+다음은 **실제 guard·기발행 명령/구세대 host 경로·유지보수 신원과 probe를 결합한 현재 장치 재수용→
+독립 최종 심사·기존 중앙 운영 부담/hold·quota·호출 slot 원자 사고 종결**이다. 필요한 전체 공급·내구 key·
+보존 DB/원문 backup/복구와 실제 DB isolation·영향·기존 승인 대조를 묶어 같은 장치 실제 복구를 수용한다.
+이어 실제 새GPU 비영 정상 정산/다중노드→동일P2→P3/RC다. 첫 배포판/전체 목표는 미완료·active이며
+완료 조사/공급/전수·routine 재승인·선택 backing/firmware 연구를 새 gate로 만들지 않는다.
+
+# v0.829 후속 이력 — 사고 노드의 중앙 사용자 추론 실행 격리
 
 2026-11-04 · 기반 `25f62658` / schema067 유지.
 [계약·연결 경로·실제 한계·다음](incident-launch-quarantine.md) · [검증](../evidence/incident-launch-quarantine-2026-11-04.json).

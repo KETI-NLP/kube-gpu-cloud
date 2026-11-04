@@ -1,6 +1,7 @@
 """Incident intake in the existing immutable group journal; no accounting writes."""
 
 from gpu_platform_contracts.serving_incidents import EVENT, REPLAN_EVENT
+from gpu_platform_evidence import incident_driver as driver
 from gpu_platform_evidence import incident_maintenance as maintenance
 from gpu_platform_evidence import incident_reboot as reboot
 
@@ -79,6 +80,18 @@ class ServingIncidents:
             (source_id,),
         ).fetchone()["body"]["registration"]["public_key"]
 
+    def driver_anchor(self, group_id):
+        return self.c.execute(
+            "SELECT body FROM control.serving_group_events WHERE group_id=%s AND kind=%s ORDER BY position DESC LIMIT 1",
+            (group_id, maintenance.OBSERVED),
+        ).fetchone()
+
+    def driver_probe(self, group_id):
+        return self.c.execute(
+            "SELECT body FROM control.serving_group_events WHERE group_id=%s AND kind=ANY(%s) ORDER BY position DESC LIMIT 1",
+            (group_id, list(driver.EVENTS)),
+        ).fetchone()
+
     def reboot(self, group_id, node_uid):
         return self.c.execute(
             """SELECT body FROM control.serving_group_events
@@ -104,7 +117,7 @@ class ServingIncidents:
         rows = self.c.execute(
             """SELECT body FROM control.serving_group_events
             WHERE group_id=%s AND kind=ANY(%s)""",
-            (group_id, [EVENT, REPLAN_EVENT, *maintenance.EVENTS, *reboot.EVENTS]),
+            (group_id, [EVENT, REPLAN_EVENT, *maintenance.EVENTS, *reboot.EVENTS, *driver.EVENTS]),
         ).fetchall()
         return {
             row["body"][name]
@@ -151,7 +164,10 @@ class ServingIncidents:
         head = self.c.execute(
             """SELECT coalesce(max(position),0) AS position FROM control.serving_group_events
             WHERE group_id=%s AND NOT(kind=ANY(%s))""",
-            (group["id"], [EVENT, REPLAN_EVENT, *maintenance.EVENTS, *reboot.EVENTS]),
+            (
+                group["id"],
+                [EVENT, REPLAN_EVENT, *maintenance.EVENTS, *reboot.EVENTS, *driver.EVENTS],
+            ),
         ).fetchone()["position"]
         evidence = {}
         for name in (

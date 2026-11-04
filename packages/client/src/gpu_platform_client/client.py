@@ -1044,6 +1044,38 @@ class Client:
             f"/api/v1/user-serving-deployments/{UUID(str(deployment_id))}/incident/maintenance",
         )
 
+    def user_serving_incident_driver(self, deployment_id):
+        from uuid import UUID
+
+        return self.request(
+            "GET",
+            f"/api/v1/user-serving-deployments/{UUID(str(deployment_id))}/incident/driver-probe",
+        )
+
+    def retain_user_serving_incident_driver(self, deployment_id, values, revision, key):
+        from uuid import UUID
+
+        from gpu_platform_contracts.serving_incidents import ServingIncidentDriverInput
+
+        return self.request(
+            "POST",
+            f"/api/v1/user-serving-deployments/{UUID(str(deployment_id))}/incident/driver-probe",
+            json=ServingIncidentDriverInput.model_validate(values).model_dump(mode="json"),
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )
+
+    def review_user_serving_incident_driver(self, deployment_id, values, revision, key):
+        from uuid import UUID
+
+        from gpu_platform_contracts.serving_incidents import ServingIncidentDriverReviewInput
+
+        return self.request(
+            "POST",
+            f"/api/v1/user-serving-deployments/{UUID(str(deployment_id))}/incident/driver-probe:review",
+            json=ServingIncidentDriverReviewInput.model_validate(values).model_dump(mode="json"),
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )
+
     def user_serving_incident_reboot(self, deployment_id, node_uid):
         from uuid import UUID
 

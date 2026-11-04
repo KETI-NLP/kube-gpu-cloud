@@ -10,6 +10,10 @@
 재부팅 제어는 실제 두 노드 실행 입력의 읽기만 확인했으며 새 배포·reboot·GPU/회계 쓰기는 없다.
 [중앙 사용자 추론 실행 격리](../../design/incident-launch-quarantine.md)는 불변 사고 node 범위를
 prepare/start/worker/runtime 새 실행 거절에 연결·관련328통과로 검증했다. 실제 host fence나 반환은 아니다.
+[사고 복구용 자체 CUDA context 검증](../../design/incident-driver-probe.md)은 보존한 유지보수 After와
+현재 source·library·장치 신원을 별도 내구 journal/공식 API·CLI에 연결·관련258통과로 검증했다.
+CUDA는 합성이며 자기 부모/자식 종료는 실제 로컬 CPU 시험이다. 독립 metadata 검토도
+반환·회계 권한을 부여하지 않으며 실제 GPU 재수용은 별도 수용 조건이다.
 실제 종료/장치 재수용·중앙 사고 회계와 P1 실제 GPU/비영 정산→동일P2→P3/RC는 남아 있다.
 아래940/source7 등은 당시의 이력이며 현재 착수점으로 반복하지 않는다.
 

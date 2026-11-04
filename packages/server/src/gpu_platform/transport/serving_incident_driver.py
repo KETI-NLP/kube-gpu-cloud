@@ -1,0 +1,57 @@
+"""Current driver probe inputs/history, bounded retention and independent review."""
+
+from uuid import UUID
+
+from fastapi import Header
+from gpu_platform_contracts.serving_incidents import (
+    ServingIncidentDriverInput,
+    ServingIncidentDriverReviewInput,
+)
+
+from gpu_platform.application.serving_incident_driver import ServingIncidentDriverService
+from gpu_platform.transport.user_workloads import revision_header
+
+
+def register_incident_driver(app, uow, run, token, key):
+    manager = ServingIncidentDriverService(uow)
+    path = "/api/v1/user-serving-deployments/{deployment_id}/incident/driver-probe"
+
+    @app.get(path)
+    def read(deployment_id: UUID, authorization: str | None = Header(default=None)):
+        return run(lambda: manager.read(token(authorization), deployment_id))
+
+    @app.post(path)
+    def retain(
+        deployment_id: UUID,
+        body: ServingIncidentDriverInput,
+        authorization: str | None = Header(default=None),
+        idempotency_key: str | None = Header(default=None),
+        if_match: str | None = Header(default=None),
+    ):
+        return run(
+            lambda: manager.retain(
+                token(authorization),
+                deployment_id,
+                body.model_dump(mode="json"),
+                revision_header(if_match),
+                key(idempotency_key),
+            )
+        )
+
+    @app.post(path + ":review")
+    def review(
+        deployment_id: UUID,
+        body: ServingIncidentDriverReviewInput,
+        authorization: str | None = Header(default=None),
+        idempotency_key: str | None = Header(default=None),
+        if_match: str | None = Header(default=None),
+    ):
+        return run(
+            lambda: manager.review(
+                token(authorization),
+                deployment_id,
+                body.model_dump(mode="json"),
+                revision_header(if_match),
+                key(idempotency_key),
+            )
+        )

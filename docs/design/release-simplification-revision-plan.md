@@ -1,6 +1,18 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 불변 사고 기록을 중앙 새 실행 거절에 연결
+## v0.829 후속 현재 — 현재 driver의 자체 context 검증을 공식 복구 기록에 연결
+
+2026-11-04 · [구현·실제 한계·다음](incident-driver-probe.md) · [검증](../evidence/incident-driver-probe-2026-11-04.json).
+기존 maintenance After/head와 현재 source/키·장치·library에 결속한 별도 journal·내구 Dispatch·
+고정 자체 context/4KiB buffer 동작·자기 정리·공식 API/client/CLI 보존/독립 검토를 연결했다.
+최종 관련9전체파일258통과·신규41·정확 ID/2,304 SHA·Ruff11/mypy10·전체35,250수집만이다.
+CUDA/host 합성·실제 자기 CPU 부모/자식 종료1건·실제 cluster/GPU/회계0·원래 원문/Unknown/hold 유지다.
+자체 probe를 전체 GPU 반환으로 확대하지 않으며 다음은 실제 guard/발행 명령/구세대 경로와 유지보수
+신원의 장치 재수용 결합→독립 최종 심사·중앙 운영 부담/hold/quota/slot 원자 종결과 필요한 공급/
+내구 key/보존 자료 복구 준비다. 이후 실제P1 새GPU/비영 정산·다중노드→동일P2→P3/RC 목표를 유지한다.
+완료 조회·공급·전수/routine 승인 반복이나 backing/firmware 연구를 새 출시 조건으로 추가하지 않는다.
+
+## v0.829 후속 이력 — 불변 사고 기록을 중앙 새 실행 거절에 연결
 
 2026-11-04 · [구현·실제 경계·다음](incident-launch-quarantine.md) · [검증](../evidence/incident-launch-quarantine-2026-11-04.json).
 새 회계기/SQL 없이 원래 사고 target의 cluster/node와 transaction lock을 사용자 추론 prepare/start/

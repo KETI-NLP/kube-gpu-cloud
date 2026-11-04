@@ -1,0 +1,65 @@
+{
+  "date": "2026-11-04",
+  "base_commit": "563f5c42",
+  "schema": "067",
+  "product_files_changed": 10,
+  "new_test_files": 1,
+  "implemented": [
+    "유지보수 원래 After/head·현재 plan/quarantine/source ID/epoch/revision/등록 SHA/키·장치 UUID/PCI·library 경로/SHA에 결속한 별도 prospective driver journal",
+    "기존 유지보수 원문 불변·metadata 검토와 독립인 OBSERVED anchor 및 After 보존 전 source 키 회전 연결",
+    "root/private/persistent 키·원래 root ELF FD/SHA와 고정 isolated Python 자식·상속 FD rewind·자격 미전달",
+    "자체 CUDA context의 명시적4KiB buffer 채움/동기화/호스트 복사 검증·자기 memory/context 정리; driver 내부 전체 메모리 상한 주장은 없음",
+    "내구 Dispatch 선행·미확정 재시도 거절·Completed 과거 replay·현재 호스트/권한/source/plan 사후 검사",
+    "자기 진단 자식의 부모 종료 신호와 원래 parent PID 전후 대조",
+    "공식 GET/POST/독립 review API·client·gpuctl 및 노드 plan/run/status",
+    "기존 group journal/잠금·CAS·멱등·원자 감사 재사용과 전체 기여자 심사 분리; 반환/회계/실행 권한 모두 false"
+  ],
+  "related": {
+    "files": 9,
+    "collected": 258,
+    "executed": 258,
+    "passed": 258,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "duplicates": 0,
+    "new_driver_tests": 41,
+    "local_pytest_processes": 2,
+    "shard_passed": [120, 138],
+    "shard_exit_codes": [0, 0],
+    "shard_pytest_wall_seconds": [395.66, 630.37],
+    "runner_wall_seconds": 633.8638848639966,
+    "exact_collection_JUnit_match": true,
+    "source_files_before_after_verified": 2304,
+    "source_unchanged": true,
+    "warnings_per_shard": [2, 2],
+    "CUDA_and_host_evidence": "명시적 합성 함수/호스트 fixture; 실제 GPU library 로드나 실제 장치 재수용이 아님",
+    "local_database_and_API": "새 /tmp PostgreSQL·실제 공식 API/잠금/원자 감사/멱등성과 내구 서명 journal",
+    "actual_local_CPU_parent_death_test": "자기 부모/자기 자식 프로세스·실제 prctl·pidfd 종료 대조 1건; GPU 반환 증거 아님"
+  },
+  "whole_suite": {"collected": 35250, "executed": 0, "passed": 0, "previous35209_IDs_preserved": true, "new_IDs": 41, "earlier_passes_not_added": true},
+  "static_checks": {"ruff_and_format_product_TEST_files": 11, "mypy_source_files": 10, "original_handoff_hashes": 11, "frozen_local_SHA": 45, "baseline_SQL_SHA": 53, "SQL001_067_or_lock_changes": 0},
+  "excluded_provisional_results": [
+    "진행 중 예비 시험을 정확 PID SIGINT로 중단·8통과를 미가산; 아직 실행되지 않은 CLI fixture를 ASGI transport로 고정",
+    "예비23통과/1실패는 TEST json import 누락이며 보정 후 재검증·미가산",
+    "예비24통과/1실패는 private binding fixture 파일 모드 오류이며 chmod0600으로 보정; 제품 조건 완화0·미가산",
+    "최종 bool-device 검증/CLI POST 추가 전 예비40통과와 focused4통과/37deselected는 최종258에 미가산"
+  ],
+  "actual": {"cluster_reads": 0, "cluster_mutations": 0, "pilot_installations": 0, "incident_API_or_accounting_writes": 0, "source_rotations": 0, "host_or_service_changes": 0, "GPU_API_calls": 0, "reboots": 0, "own_local_CPU_parent_death_test": 1},
+  "authority": {"historical_usage_verified": false, "fencing_verified": false, "device_reaccepted": false, "physical_return_verified": false, "reservation_released": false, "credit_hold_released": false, "settlement_approved": false, "execution_enabled": false},
+  "preservation": {"original92_SHA_pairs_with_durable_backup": true, "original_raw_mutation_or_deletion": 0, "key_or_FD_reconstruction": 0, "preserved35DB_started_or_migrated": false, "remaining_tmp_PostgreSQL": 0},
+  "private_audit": {
+    "directory": ".local/regression-evidence/incident-driver-probe-20261104",
+    "audit_sha256": "3273b4f4abf1eccff07eb2d2d81129927d07a81270176d8460be7c8102c16e21",
+    "references": 15,
+    "shard_JUnit_sha256": ["f8aaaa5d80afc97ca993126039e62cad4b9c8c49900ef26477717248b35e4fb2", "736c934b44cec9a70d339b12bc22e8dfd8ca67ccc5cbe9f99e5ddad022921da8"],
+    "summary_sha256": "9c9b6c7b655578e1b089fa89ed3ea08ef5800e1e1bcc944913375f268f67be7d",
+    "terminal_sha256": "0dc6f688d40707235f3f09feb288406d715ceedff306648c4228c4409b5bbb7b"
+  },
+  "remaining": [
+    "실제 guard/기발행 명령/구세대 host 실행 경로·유지보수 전후 신원과 자체 probe를 결합한 현재 장치 재수용",
+    "독립 최종 심사와 기존 중앙 운영 부담·hold/quota/호출 slot 원자 사고 종결·격리 해제 projection",
+    "필요한 공급·내구 key·보존 DB/원문 backup/복구 준비·실제 DB isolation/영향·기존 승인 대조와 같은 장치 실제 복구",
+    "새 사용자 GPU 비영 정상 정산·지원 다중노드→동일 설치 P2 공식 여정→P3 복원/운영/RC·최종 고정 전체 회귀"
+  ]
+}

@@ -72,6 +72,17 @@ class ServingIncidentRebootRevokeInput(Contract):
     reason: str = Field(strict=True, min_length=1, max_length=500, pattern=r"\S")
 
 
+class ServingIncidentDriverInput(Contract):
+    journals: list[dict] = Field(min_length=1, max_length=2)
+    reason: str = Field(strict=True, min_length=1, max_length=500, pattern=r"\S")
+
+
+class ServingIncidentDriverReviewInput(Contract):
+    probe_id: UUID
+    receipt_sha256: Digest
+    reason: str = Field(strict=True, min_length=1, max_length=500, pattern=r"\S")
+
+
 def pending_authority():
     """Even persisted incident intent cannot establish any of these facts."""
     return {
