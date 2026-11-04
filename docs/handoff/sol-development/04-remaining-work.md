@@ -1,6 +1,20 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 원래 사고 namespace 실제 admission 검증 완료
+## v0.829 후속 현재 source 세대 전환과 현재 driver 입력 연결
+
+2026-11-04 · 기반 `8ce0c8d5` / schema067 유지.
+[구현·한계·다음](../../design/incident-source-handover.md) · [검증](../../evidence/incident-source-handover-2026-11-04.json).
+원래/현재 source의 불변 등록 이력과 자격 교체·철회를 확인하고 기존 driver 조회의 현재 readmission_cut에 결합했다.
+같은 실행의 공식 API 회전/철회·구 자격 거절·현재 키 서명 보존·독립 검토·현재 철회 뒤 cut 제거를 로컬 수용했다.
+관련7전체파일184수집/실행/통과·신규25·정확 ID/2,310 SHA·Ruff4/mypy3·전체35,357수집만이다.
+host/CUDA는 TEST·실제 cluster/source/GPU/회계 변경0·원래 이력/예약/hold 유지·보존 자료/임시 PG 종료 감사다.
+
+다음 필수는 구세대 host 실행 차단·실제 장치 재수용 결합과 현재 입력 cut을 사용하는 독립 최종 심사,
+기존 중앙 운영 부담/hold/quota/호출 slot의 원자 사고 종결·별도 projection이다.
+필요 공급·내구 key·보존 자료 복구 준비를 묶어 같은 GPU에 적용한 뒤 실제P1 새GPU/비영 정산·다중노드→동일P2→P3/RC로 진행한다.
+이번 source 준비 상태를 fence/반환 권한으로 사용하거나 완료 조사/관측·routine 승인을 반복하지 않는다. 전체 목표 active다.
+
+## v0.829 후속 이력 — 원래 사고 namespace 실제 admission 검증 완료
 
 2026-11-04 · 기반 `4090a7c3` / schema067 유지.
 [구현·실제 경계·다음](../../design/incident-admission-observation.md) · [검증](../../evidence/incident-admission-observation-2026-11-04.json).

@@ -1,6 +1,15 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 실제 차단 검증의 PSA 선행 거절 보정
+## v0.829 후속 현재 source 이력과 driver의 현재 입력 결합
+
+2026-11-04 · [구현·한계·다음](incident-source-handover.md) · [검증](../evidence/incident-source-handover-2026-11-04.json).
+불변 source 등록 이력과 현재 행을 대조해 단순 boot 편집을 세대 교체로 승인하지 않는다.
+공식 등록/회전/철회와 현재 driver 서명·원래 유지보수의 로컬 연결을 완료했다. 관련184통과/신규25·전체35,357수집만이다.
+진단 자체 probe에는 새 gate를 만들지 않으며 현재 cut과 역사 receipt를 구분한다. 실제 cluster/GPU/회계 변경은 없다.
+다음은 구세대 host 실행 차단·실제 장치 재수용과 독립 최종 심사·기존 중앙 원자 사고 처리다.
+필요한 공급과 보존 자료 복구 준비를 묶어 실제P1→동일P2→P3/RC로 진행하고 완료 관측/시험·승인을 반복하지 않는다.
+
+## v0.829 후속 이력 — 실제 차단 검증의 PSA 선행 거절 보정
 
 2026-11-04 · [계약·실제 범위·다음](incident-admission-observation.md) · [검증](../evidence/incident-admission-observation-2026-11-04.json).
 읽기 관측에 원래 생성 journal/변경 권한을 요구하지 않고 알려진 guard UID와 현재 의미를 대조한다.

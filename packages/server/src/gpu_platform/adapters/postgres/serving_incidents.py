@@ -6,6 +6,7 @@ from gpu_platform_evidence import incident_maintenance as maintenance
 from gpu_platform_evidence import incident_reboot as reboot
 
 from gpu_platform.adapters.postgres.serving_incident_invocations import exposure
+from gpu_platform.domain.incident_source_handover import derive as source_handover
 from gpu_platform.domain.models import Problem
 from gpu_platform.domain.serving_incident_scope import registered_scope
 
@@ -80,6 +81,31 @@ class ServingIncidents:
             "SELECT body FROM control.release_authority_sources WHERE id=%s FOR SHARE",
             (source_id,),
         ).fetchone()["body"]["registration"]["public_key"]
+
+    def source_handover(self, group, before, current):
+        # The same shared locks as snapshot exclude register/revoke phantoms.
+        # Never expose credential/token hashes to the projection or API.
+        for lock in (681954059, 681954060):
+            self.c.execute("SELECT pg_advisory_xact_lock_shared(%s)", (lock,))
+        records = {}
+        for kind in ("allocation", "release"):
+            rows = {}
+            for label, candidate in (("before", before), ("current", current)):
+                pin = candidate[kind + "_source"]
+                row = self.c.execute(
+                    f"""SELECT body FROM control.{kind}_authority_registrations
+                    WHERE source_id=%s AND epoch=%s AND revision=%s""",
+                    (pin["source_id"], pin["epoch"], pin["revision"]),
+                ).fetchone()
+                rows[label + "_registration"] = row["body"] if row else None
+                rows[label + "_source"] = self.c.execute(
+                    f"""SELECT id,epoch,revision,revoked,body
+                    FROM control.{kind}_authority_sources
+                    WHERE id=%s AND tenant_id=%s AND project_id=%s FOR SHARE""",
+                    (pin["source_id"], group["tenant_id"], group["project_id"]),
+                ).fetchone()
+            records[kind] = rows
+        return source_handover(group["binding"]["cluster_uid"], before, current, records)
 
     def driver_anchor(self, group_id):
         return self.c.execute(

@@ -38,8 +38,11 @@ class ServingIncidentDriverService:
         quarantine = u.serving_incidents.launch_quarantine(group["binding"]["user_runtime"])
         check(quarantine["blocked"])
         candidates = plan["target"]["registered_device_scope"]["candidates"]
+        original = anchor["target"]["registered_device_scope"]["candidates"]
         nodes = []
-        for node, candidate in zip(anchor["nodes"], candidates, strict=True):
+        for node, candidate, before_candidate in zip(
+            anchor["nodes"], candidates, original, strict=True
+        ):
             old = node["journal"]
             state = maintenance.replay(old, old["scope"], node["public_key"])
             check(state["sequence"] == 3 and state["after"] is not None)
@@ -65,7 +68,15 @@ class ServingIncidentDriverService:
                 public_key=signer,
                 devices=after["devices"],
             )
-            nodes.append(dict(scope=scope, maintenance_scope=old["scope"], host=after))
+            handover = u.serving_incidents.source_handover(group, before_candidate, candidate)
+            nodes.append(
+                dict(
+                    scope=scope,
+                    maintenance_scope=old["scope"],
+                    host=after,
+                    source_handover=handover,
+                )
+            )
         return nodes
 
     @staticmethod
@@ -84,6 +95,38 @@ class ServingIncidentDriverService:
             )
         )
 
+    @classmethod
+    def readmission_cut(cls, inputs, receipt):
+        """A recomputed final-consumer input, NEVER a native/final approval."""
+        if not cls.current(inputs, receipt) or not all(
+            node["source_handover"]["ready"] for node in inputs
+        ):
+            return None
+        nodes = []
+        for node, journal in zip(inputs, receipt["journals"], strict=True):
+            state = evidence.replay(journal, journal["scope"], node["scope"]["public_key"])
+            check(state["sequence"] == 2 and state["probe"] is not None)
+            nodes.append(
+                dict(
+                    node_uid=node["scope"]["node_uid"],
+                    boot_id=node["scope"]["boot_id"],
+                    source_handover_sha256=digest(node["source_handover"]),
+                    driver_head=state["head"],
+                    host_sha256=node["scope"]["after_sha256"],
+                )
+            )
+        return dict(
+            profile="incident-readmission-input-cut/v1",
+            plan_sha256=inputs[0]["scope"]["plan_sha256"],
+            maintenance_sha256=inputs[0]["scope"]["maintenance_sha256"],
+            probe_id=receipt["id"],
+            probe_receipt_sha256=digest(receipt),
+            nodes=nodes,
+            source_and_driver_cut_ready=True,
+            current_native_fence_verified=False,
+            **pending_authority(),
+        )
+
     def read(self, credential, deployment_id):
         from gpu_platform.domain.models import Problem
 
@@ -99,6 +142,10 @@ class ServingIncidentDriverService:
                 inputs=inputs,
                 probe=receipt,
                 probe_current=self.current(inputs, receipt),
+                source_handover_ready=bool(
+                    inputs and all(n["source_handover"]["ready"] for n in inputs)
+                ),
+                readmission_cut=self.readmission_cut(inputs, receipt),
                 **pending_authority(),
             )
 

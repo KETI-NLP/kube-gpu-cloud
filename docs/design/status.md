@@ -1,4 +1,22 @@
-# v0.829 후속 현재 — 원래 사고 namespace의 실제 GPU 차단 검증
+# v0.829 후속 현재 — 원래 source 세대 전환과 driver 재수용 입력 연결
+
+2026-11-04 · 기반 `8ce0c8d5` / schema067 유지.
+[계약·조회·다음](incident-source-handover.md) · [검증](../evidence/incident-source-handover-2026-11-04.json).
+사전/현재 allocation·release source의 불변 등록 SHA·scope·장치·현재 행을 대조하고 원래 자격 교체/철회를 확인한다.
+기존 driver 조회에 source_handover와 현재 서명을 재검증한 readmission_cut을 추가했다. 진단 probe를 새 조건으로 막지 않으며,
+source 철회 뒤 cut만 제거·원래 이력 보존이다. 준비 상태는 native fence·GPU 반환·회계/실행 권한이 아니다.
+같은 실행의 공식 source API 회전/철회→기존 인증의 구 token hash 거절→현재 키의 journal 보존·독립 metadata 검토를 로컬 통합했다.
+고정 관련7전체파일 **184수집/실행/통과**·신규25·실패/오류/skip/중복0·정확 ID/JUnit·전후2,310 SHA·Ruff4/mypy3다.
+전체 **35,357수집만/전수 실행·통과0**·이전35,332 ID 보존이다. 예비19통과/3 socket fixture 오류·22/24/통합1통과는 미가산이다.
+새 /tmp PG/API·행 잠금·서명 journal은 실제 로컬, host/CUDA는 TEST다. 실제 cluster/source/host/GPU/제품 회계 변경0이다.
+SQL/lock·원본11/동결45·원래92·직전 실제 admission 증거 보존·보존35DB 비기동/잔여 임시PG0을 감사했다.
+
+다음은 **구세대 host 명령의 실제 차단과 admission·유지보수·driver의 장치 재수용 결합→현재 입력 cut을 포함한
+독립 최종 심사·기존 중앙 운영 부담/hold/quota/호출 slot 원자 사고 종결·별도 종결 projection**이다.
+필요한 공급·내구 key·보존 DB/원문 복구 준비와 같은 장치 실제 복구 후 실제P1 새GPU 비영 정상 정산/다중노드→동일P2→P3/RC로 진행한다.
+완료 관측/source 조사/시험·routine 승인을 반복 gate로 삼지 않는다. 첫 배포판과 전체 목표는 미완료·active다.
+
+# v0.829 후속 이력 — 원래 사고 namespace의 실제 GPU 차단 검증
 
 2026-11-04 · 기반 `4090a7c3` / schema067 유지.
 [계약·실제 결과·다음](incident-admission-observation.md) · [검증](../evidence/incident-admission-observation-2026-11-04.json).

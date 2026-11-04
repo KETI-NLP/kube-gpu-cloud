@@ -1,6 +1,27 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-04 현재 사고 admission 관측
+## 2026-11-04 현재 source 세대 전환과 driver 입력
+
+[계약·조회 결과](../../design/incident-source-handover.md) · [검증](../../evidence/incident-source-handover-2026-11-04.json).
+고정 관련7전체파일184수집/실행/통과·신규25·정확 JUnit ID·2,310 source SHA·Ruff4/mypy3다.
+66/77/41 세 묶음은 각각 새 /tmp PostgreSQL을 사용하고 종료했다. 전체35,357은 수집만이며 전수 통과가 아니다.
+원래 유지보수·공식 API source 회전/철회·현재 키의 signed driver 보존·독립 검토·철회 후 cut 제거를 연결했다.
+host 전환/CUDA는 TEST이며 실제 클러스터 반환이나 정산 증거로 계산하지 않는다.
+
+```bash
+PYTHONPATH=. .local/regression-python-system/bin/python -m pytest -q \
+  tests/test_incident_source_handover.py tests/test_serving_incident_scope.py \
+  tests/test_serving_incident_invocations.py tests/test_incident_driver_probe.py \
+  tests/test_incident_maintenance.py tests/test_authority_source_transport.py \
+  tests/test_incident_launch_quarantine.py
+```
+
+새 재현이 필요한 경우에만 실행하며 완료한 회귀를 자동 반복하지 않는다. 보존35DB는 시작/migrate하지 않는다.
+조회의 source_handover_ready는 source 전환만, readmission_cut은 source/driver의 현재 입력만 의미한다.
+현재 native fence/실제 장치 재수용·최종 사고 회계는 별도다. 구 자격 거절은 정상 인증 경로로 확인하며
+직접 DB body 편집을 새 source 등록 이력이나 정상 GPU 수용으로 만들지 않는다.
+
+## 2026-11-04 이력 사고 admission 관측
 
 [공식 실행·실제 경계](../../design/incident-admission-observation.md) · [검증](../../evidence/incident-admission-observation-2026-11-04.json).
 관련5전체파일232수집/실행/통과·신규62·정확 JUnit ID·2,308 source SHA·Ruff4/mypy2다.
