@@ -1,6 +1,21 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 중앙과 양 노드966 공급·원래 사고 복구
+## v0.829 후속 현재 기존 키 호환과 유지보수 복원 준비
+
+2026-11-04 · 기반 `49b2b0ea` / schema067 유지.
+[구현·실제 범위·다음](../../design/incident-maintenance-readiness.md) · [검증](../../evidence/incident-maintenance-readiness-2026-11-04.json).
+기존32바이트 source 키를 사고 CLI3곳에서 그대로 읽도록 수정했다. 관련185수집/실행/통과·신규40,
+전체35,447수집만이며 기존 파일/서명/private·FD/영속성 검사는 유지한다. 수정은 아직966에 공급하지 않았다.
+실제 DB5개 READ ONLY 백업·새 `/tmp` 격리 복원/재시작·모든 테이블/시퀀스 대조,
+archive PVC5개/원문21파일과 양 노드 영속 원래 키4개를 확인했다. 과거 v0235 만료 TLS 검증을 끄지 않았다.
+원래 source9/API/노드·예약2/hold180/slot0·원문/SQL/lock/동결·보존35DB를 보존했다. GPU/reboot/회계 변경0이다.
+
+다음 필수는 키 수정의 필요한 노드 공급과 실제 유지보수/source/driver 장치 재수용의 결합,
+독립 최종 심사와 기존 중앙 운영 부담/hold/quota/호출 slot의 원자 사고 종결이다.
+완료 백업/조사·routine 승인을 반복 gate로 만들지 않고 실제P1 새GPU 비영 정상 정산/다중노드→
+같은 설치P2→P3/고정RC로 진행한다. 이번 준비를 실제 사고 종결이나 GPU 수용으로 표시하지 않는다.
+
+## v0.829 후속 이력 중앙과 양 노드966 공급·원래 사고 복구
 
 2026-11-04 · 제품 기반 `2b5a0ebc` / schema067 유지.
 [실제 범위·한계·다음](../../design/incident-recovery-deployment.md) · [검증](../../evidence/incident-recovery-deployment-2026-11-04.json).

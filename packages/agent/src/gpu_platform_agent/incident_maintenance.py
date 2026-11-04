@@ -185,10 +185,9 @@ def main():
     import json
     from uuid import UUID
 
-    from gpu_platform_evidence.node_observation import public_key
-
     from gpu_platform_agent.authority_relay import AuthorityRemote, read_token
     from gpu_platform_agent.authority_relay import _read as input_read
+    from gpu_platform_agent.incident_keys import decode_private_key
     from gpu_platform_agent.node_journal import write_new
     from gpu_platform_agent.strict_json import decode_json
 
@@ -209,8 +208,7 @@ def main():
     require(args.directory.is_absolute() and args.output.is_absolute())
     require(not args.create or args.stage == "before")
     binding = decode_json(input_read(args.binding, contract.MAX_BYTES), "maintenance scope")
-    key = input_read(args.key_file, 128, private=True).decode("ascii").strip()
-    public_key(key)  # Validate without logging or exporting private bytes.
+    key = decode_private_key(input_read(args.key_file, 128, private=True))
     with IncidentMaintenance(args.directory, binding, key, create=args.create) as producer:
         if args.stage == "before":
             bundle = producer.before()

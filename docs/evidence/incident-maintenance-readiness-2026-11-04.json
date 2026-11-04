@@ -1,0 +1,111 @@
+{
+  "date": "2026-11-04",
+  "base_commit": "49b2b0ea",
+  "schema": "067",
+  "product_change": {
+    "shared_private_key_decoder": "gpu_platform_agent.incident_keys.decode_private_key",
+    "CLI_readers_updated": ["incident_maintenance", "incident_reboot", "incident_driver"],
+    "original_binary_bytes": 32,
+    "legacy_hex_characters": 64,
+    "binary_bytes_not_stripped": true,
+    "key_files_rewritten_or_exported": false,
+    "existing_private_file_FD_and_persistent_store_checks_preserved": true,
+    "deployed_to_existing_central_or_node966": false
+  },
+  "actual_maintenance_preparation": {
+    "source_DB_access": "existing owner, READ ONLY exported MVCC snapshots",
+    "current_R2": {
+      "schema": 67,
+      "objects": 151,
+      "official_capture_exit": 0,
+      "outer_wrapper_exit": 1,
+      "outer_failure": "obsolete filename in final status output, after completed official capture",
+      "completed_bundle_independently_verified": true,
+      "recaptured": false,
+      "isolated_restore_and_restart_reverified": true,
+      "ledger_and_credit_recomputed": true,
+      "restore_risk_blockers_preserved": 3
+    },
+    "other_valid_TLS_pilots": [
+      {"pilot": "v0457", "schema": 62, "objects": 149, "isolated_restore_and_restart_reverified": true},
+      {"pilot": "v0580", "schema": 64, "objects": 149, "isolated_restore_and_restart_reverified": true},
+      {"pilot": "v0829", "schema": 66, "objects": 151, "isolated_restore_and_restart_reverified": true}
+    ],
+    "expired_TLS_legacy_pilot": {
+      "pilot": "v0235",
+      "schema": 62,
+      "objects": 149,
+      "certificate_expired_at": "2026-10-28T07:25:35Z",
+      "certificate_or_configuration_changed": false,
+      "DB_TLS_verification_disabled": false,
+      "backup_transport": "authenticated Kubernetes TLS exec, explicit original DB Pod Unix socket",
+      "credentials_exported_from_original_DB_Pod": false,
+      "physical_table_bytes": 895434752,
+      "dump_bytes": 62979221,
+      "dump_sha256": "87bfad81a1e286ca1461dce3828e81e035e42cc480fed2d77d2e65e50a6f676f",
+      "fingerprint_contract": "sorted-row-SHA256-multiset/v1",
+      "all_table_and_sequence_fingerprints_match": true,
+      "isolated_restore_and_restart_reverified": true,
+      "pre_dump_adapter_failures_preserved": ["historical schema assumption", "64MiB size cap", "psql composite JSON line framing"],
+      "current_release_TLS_acceptance_claimed": false
+    },
+    "actual_DB_backups_restored_and_restarted": 5,
+    "source_DB_writes_or_migrations": 0,
+    "archive_PVC_copies": 5,
+    "archive_files": 21,
+    "archive_copies_match_original_files": true,
+    "archive_restored_to_cluster": false,
+    "actual_persistent_source_keys_verified": 4,
+    "key_read_diagnostic_uses_original_binary_material_semantics": true,
+    "new_CLI_install_acceptance_claimed": false,
+    "key_rotation_or_new_journal": false,
+    "all_owned_tmp_restore_PG_stopped": true,
+    "actual_RPO_RTO_or_P3_normal_settlement_acceptance": false
+  },
+  "tests": {
+    "related_files": 5,
+    "collected": 185,
+    "executed": 185,
+    "passed": 185,
+    "new_tests": 40,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "duplicates": 0,
+    "exact_collection_JUnit_match": true,
+    "source_files_unchanged_during_tests": 2440,
+    "full_collected_only": 35447,
+    "full_executed": 0,
+    "full_passed": 0,
+    "previous35407_IDs_preserved": true,
+    "Ruff_and_format_files": 5,
+    "mypy_files": 4,
+    "real_cluster_backup_and_key_checks_added_to_pytest_count": false,
+    "GPU_kernel_transition_reboot_positive_fixtures_are_TEST": true
+  },
+  "preservation": {
+    "original_API_nodes_boot_helpers_guard_gateway_unchanged": true,
+    "source9_rows_unchanged": 4,
+    "original_GPU_reserved": 2,
+    "original_hold_microcredits": "180",
+    "slots": 0,
+    "active_commands": 0,
+    "accounting_or_reservation_release": false,
+    "native_fence_or_device_readmission": false,
+    "actual_GPU_BPF_reboot_service_changes": 0,
+    "SQL001_067_uvlock_original11_frozen45_original92_preserved": true,
+    "preserved35DB_started_or_migrated": false,
+    "sensitive_backups_raw_keys_or_credentials_committed": false
+  },
+  "private_audit": {
+    "path": ".local/regression-evidence/incident-maintenance-readiness-20261104/audit.json",
+    "sha256": "05f9be76b2764ea5c903b8e40077ed3fd9cc5c5c33a4c306962f9883c5c85fef",
+    "references": 176
+  },
+  "next": [
+    "batch key fix node supply and actual maintenance/source/driver readmission connection",
+    "independent final review and existing central atomic operator-borne incident disposition",
+    "actual GPU nonzero normal settlement and multinode training/LWS, same-install P2, P3 and fixed RC regression"
+  ],
+  "goal_complete": false
+}

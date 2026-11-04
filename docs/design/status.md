@@ -1,4 +1,25 @@
-# v0.829 후속 현재 — 중앙과 양 노드966 공급·원래 사고 복구
+# v0.829 후속 현재 — 기존 키 호환과 유지보수 복원 준비
+
+2026-11-04 · 기반 `49b2b0ea` / schema067 유지.
+[구현·실제 범위·다음](incident-maintenance-readiness.md) · [검증](../evidence/incident-maintenance-readiness-2026-11-04.json).
+사고 CLI3개의 ASCII 전용 키 읽기를 기존32바이트 source material과 호환되게 수정했다.
+키 파일·서명 형식·private/고정FD/영속성 검사를 보존했다. 관련5전체파일 **185수집/실행/통과·신규40**,
+실패/오류/skip/중복0·전후2,440 SHA·정확 ID/JUnit·Ruff/format5·mypy4다.
+전체 **35,447수집만/전수 실행·통과0**이며 예비·과거 통과는 합산하지 않았다.
+
+실제 보존 pilot DB5개를 READ ONLY 백업→새 `/tmp` 격리 복원→재시작/모든 테이블·시퀀스 대조했다.
+R2 원장/Credit 재계산·원래 차단3개 보존, archive PVC5개/원본21파일, 양 노드 영속 source 키4개를 확인했다.
+과거 v0235의 만료 TLS는 완화하지 않고 인증된 Kubernetes exec/Pod 내부 UDS로 백업했다.
+약854MiB 원본의62,979,221바이트 덤프도 실제 복원했다. 초기 보조 스크립트 실패와 원본 변경0은 별도 보존했다.
+감사176참조·SQL001..067/lock·원본11/동결45/원래92·보존35DB 비기동·자기 임시PG 종료를 대조했다.
+원래 API/node/boot/helper/guard/gateway/source9·예약2/hold180/slot0은 그대로이며 GPU/reboot/회계 변경0이다.
+키 수정은 아직 기존966 설치본에 공급하지 않았다. 백업·키 읽기는 실제 차단·장치 재수용이나 사고 종결이 아니다.
+
+다음은 **키 수정의 필요한 노드 공급·실제 유지보수/source/driver 장치 재수용 결합→독립 최종 심사·
+기존 중앙 운영 부담/hold/quota/호출 slot 원자 사고 종결**이다. 완료 백업/조사·routine 승인을 반복하지 않는다.
+이어 실제P1 새GPU 비영 정상 정산/다중노드→같은 설치P2→P3/고정RC를 수용하며 전체 목표는 active다.
+
+# v0.829 후속 이력 — 중앙과 양 노드966 공급·원래 사고 복구
 
 2026-11-04 · 제품 기반 `2b5a0ebc` / schema067 유지.
 [공급·실제 범위·다음](incident-recovery-deployment.md) · [검증](../evidence/incident-recovery-deployment-2026-11-04.json).

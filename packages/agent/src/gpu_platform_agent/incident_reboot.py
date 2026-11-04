@@ -234,6 +234,7 @@ def main():
 
     from gpu_platform_agent.authority_relay import _read as input_read
     from gpu_platform_agent.authority_relay import read_token
+    from gpu_platform_agent.incident_keys import decode_private_key
     from gpu_platform_agent.strict_json import decode_json
 
     parser = argparse.ArgumentParser(description=__doc__)
@@ -252,7 +253,7 @@ def main():
     parser.add_argument("--connect-address")
     args = parser.parse_args()
     binding = decode_json(input_read(args.binding, 65536), "maintenance scope")
-    key = input_read(args.key_file, 128, private=True).decode("ascii").strip()
+    key = decode_private_key(input_read(args.key_file, 128, private=True))
     transport = AuthorityRemote(
         "release",
         args.server,

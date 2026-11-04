@@ -14,6 +14,7 @@ from gpu_platform_evidence.node_observation import public_key, require
 from gpu_platform_agent import incident_maintenance as native
 from gpu_platform_agent.authority_relay import AuthorityRemote
 from gpu_platform_agent.boundary_journal import SignedDispatchJournal
+from gpu_platform_agent.incident_keys import decode_private_key
 from gpu_platform_agent.incident_reboot import filesystem_type, persistent_store
 from gpu_platform_agent.runtime_gpu_driver import _library_sha256
 from gpu_platform_agent.scoped_runc import file_identity, opened
@@ -126,9 +127,7 @@ def read_key(path, *, persistent):
             require(0 < len(raw) <= 128 and file_identity(os.fstat(fd)) == file_identity(info))
     else:
         raw = _read(path, 128, private=True)
-    key = raw.decode("ascii").strip()
-    public_key(key)
-    return key
+    return decode_private_key(raw)
 
 
 def main():
