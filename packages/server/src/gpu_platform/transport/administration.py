@@ -4,6 +4,7 @@ from uuid import UUID
 
 from fastapi import Header, Query
 from fastapi.responses import JSONResponse
+from gpu_platform_contracts.principals import PrincipalCreate
 
 from gpu_platform.application.administration import Administration
 from gpu_platform.domain.models import Problem
@@ -37,6 +38,23 @@ def register_administration(app, service, run, token, key, encode_cursor, decode
         authorization: str | None = Header(default=None),
     ):
         return run(lambda: admin.principals(token(authorization), limit, after_id))
+
+    @app.post("/api/v1/principals", response_model=PrincipalView, status_code=201)
+    def create_principal(
+        body: PrincipalCreate,
+        authorization: str | None = Header(default=None),
+        idempotency_key: str | None = Header(default=None),
+        if_none_match: str | None = Header(default=None),
+    ):
+        credential, request_key = token(authorization), key(idempotency_key)
+        if if_none_match is None:
+            raise Problem("PreconditionRequired", 428, "If-None-Match가 필요합니다.")
+        if if_none_match != "*":
+            raise Problem("InvalidPrecondition", 400, "신원 등록은 If-None-Match *가 필요합니다.")
+        result = run(
+            lambda: admin.create_principal(credential, body.model_dump(mode="json"), request_key)
+        )
+        return JSONResponse(result, status_code=201, headers={"ETag": f'"{result["revision"]}"'})
 
     @app.get("/api/v1/principals/{principal_id}", response_model=PrincipalView)
     def principal(principal_id: UUID, authorization: str | None = Header(default=None)):

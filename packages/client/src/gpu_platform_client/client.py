@@ -287,6 +287,16 @@ class Client:
     def principal(self, principal_id):
         return self.request("GET", f"/api/v1/principals/{principal_id}")
 
+    def create_principal(self, values, key):
+        from gpu_platform_contracts.principals import PrincipalCreate
+
+        return self.request(
+            "POST",
+            "/api/v1/principals",
+            json=PrincipalCreate.model_validate(values).model_dump(mode="json"),
+            headers={"If-None-Match": "*", "Idempotency-Key": key},
+        )
+
     def update_principal(self, principal_id, revision, values, key):
         return self.request(
             "PATCH",

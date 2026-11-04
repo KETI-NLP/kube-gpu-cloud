@@ -115,6 +115,21 @@ class Identity:
             (actor.tenant_id, *([after] if after else []), limit),
         ).fetchall()
 
+    def create_principal(self, actor, subject):
+        principal = uuid4()
+        # authenticate always compares a SHA256 hexadecimal digest. This
+        # non-digest marker can never authenticate, even when its value/UUID is
+        # known. Registration does not mint a local credential or OIDC binding.
+        row = self.c.execute(
+            "INSERT INTO control.principals(id,tenant_id,subject,token_hash,disabled,policy_admin) "
+            "VALUES (%s,%s,%s,%s,false,false) ON CONFLICT (tenant_id,subject) DO NOTHING "
+            "RETURNING id,tenant_id,subject,disabled,policy_admin,revision",
+            (principal, actor.tenant_id, subject, "unbound:" + str(principal)),
+        ).fetchone()
+        if row is None:
+            raise Problem("PrincipalExists", 409, "같은 tenant의 신원이 이미 등록되었습니다.")
+        return row
+
     def memberships(self, actor, project, limit, after):
         self.project_exists(actor, project)
         return self.c.execute(

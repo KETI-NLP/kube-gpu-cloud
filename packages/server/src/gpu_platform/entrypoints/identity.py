@@ -17,6 +17,16 @@ def bind(dsn: str, issuer: str, subject: str, principal: UUID, operator: UUID, r
     if len(issuer) > 2048 or not 1 <= len(subject) <= 512 or not 1 <= len(reason.strip()) <= 512:
         raise ValueError("Explicit issuer, subject and change reason required")
     with psycopg.connect(dsn, row_factory=dict_row) as conn:
+        owner = conn.execute(
+            "SELECT current_user AS effective,session_user AS session,"
+            "pg_get_userbyid(datdba) AS owner FROM pg_database WHERE datname=current_database()"
+        ).fetchone()
+        if (
+            owner is None
+            or owner["effective"] != owner["owner"]
+            or owner["session"] != owner["owner"]
+        ):
+            raise ValueError("External identity binding requires the database owner")
         actor = conn.execute(
             "SELECT tenant_id FROM control.principals WHERE id=%s", (operator,)
         ).fetchone()

@@ -314,6 +314,18 @@ def principal_show(ctx: typer.Context, principal_id: str):
         emit(client.principal(principal_id))
 
 
+@principal_app.command("create")
+def principal_create(
+    ctx: typer.Context,
+    subject: Annotated[str, typer.Option()],
+    key: Annotated[str, typer.Option()],
+    reason: Annotated[str, typer.Option()],
+):
+    """Register without a credential, external identity or automatic grants."""
+    with connection(ctx) as client:
+        emit(client.create_principal(dict(subject=subject, reason=reason), key))
+
+
 @principal_app.command("set")
 def principal_set(
     ctx: typer.Context,

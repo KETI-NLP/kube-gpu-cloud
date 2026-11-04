@@ -1,6 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 양 GPU 실제 source 서명 driver 기록·중앙 보존
+## v0.829 후속 현재 신원 등록과 별도 심사자 연결 로컬 완료
+
+2026-11-04 · [등록 계약·운영 순서·다음](principal-registration.md) · [검증](../evidence/principal-registration-2026-11-04.json).
+관리자 전용 principal 등록과 실제 DB-owner만 허용하는 기존 OIDC 결속을 연결했다.
+자격/역할/membership·quota/Credit 자동 발급 없이 현재 관리자·absence CAS·멱등/원자 감사를 유지한다.
+로컬 별도 신원 driver 심사·철회 재검사/실제 CLI·HTTP·분리 DB 역할을 관련186통과/신규34로 검증했다.
+전체35,529수집만이며 실제 pilot 공급·계정/최종 심사·회계/GPU 변경은 없다.
+다음은 현재 증거와 기여자 분리를 지키는 최종 사고 결정·기존 중앙 원자 처리와 실제 수용이다.
+등록 자체를 독립 심사나 사고 종결로 승격하지 않고 완료 source/유지보수/진단·변경 없는 node 설치를 반복하지 않는다.
+이후 실제P1→동일P2→P3/RC를 유지한다.
+
+## v0.829 후속 이력 양 GPU 실제 source 서명 driver 기록·중앙 보존
 
 2026-11-04 · [실제 공급·수용·다음](incident-source-driver-acceptance.md) · [검증](../evidence/incident-source-driver-acceptance-2026-11-04.json).
 968 설치본 관련375통과/개발 bridge0·기존 중앙 CAS·양 노드 비활성 공급 뒤 실제 TITAN RTX/GB10의

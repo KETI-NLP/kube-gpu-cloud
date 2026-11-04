@@ -1,6 +1,21 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 양 GPU 실제 source 서명 driver 기록·중앙 보존
+## v0.829 후속 현재 신원 등록과 별도 심사자 연결 로컬 완료
+
+2026-11-04 · 기반 `07ba32f3` / schema067 유지.
+[계약·운영 순서·다음](../../design/principal-registration.md) · [검증](../../evidence/principal-registration-2026-11-04.json).
+공식 관리자 principal 등록 API/client/CLI와 기존 결속 도구의 실제 DB-owner/session 검사를 구현했다.
+등록은 자격/외부 결속·역할/membership/quota/Credit 자동 발급이 아니다. 현재 관리자·absence CAS·멱등·원자 감사를 유지한다.
+로컬 등록→owner OIDC 결속→명시 역할→별도 기존 driver 심사/철회 재검사와 실제 CLI/HTTP·분리 DB 역할을 수용했다.
+관련7전체파일186수집/실행/통과·신규34·실패/오류/skip0·2,444 SHA·Ruff/format10·mypy9·감사25참조다.
+전체35,529수집만/전수 실행0·예비/과거 미가산이며 제공자/JWKS·host/CUDA는 TEST다.
+실제 pilot 미공급·계정/심사/회계/GPU 변경0·원본/동결/SQL/lock/원래92·보존35DB 유지다.
+
+다음은 최종 사고 결정과 기존 중앙 운영 부담/hold/quota/slot 원자 처리 구현·정상 정산 경쟁/현재 권한/
+증거 변경/감사 실패/응답 유실·재시작 시험, 필요한 중앙 공급과 실제 정식 독립 심사다.
+완료 source/Before/reboot/driver·변경 없는 node 설치는 반복하지 않으며 실제P1→동일P2→P3/고정RC까지 이어간다.
+
+## v0.829 후속 이력 양 GPU 실제 source 서명 driver 기록·중앙 보존
 
 2026-11-04 · 제품 `a5fa1cee` / schema067 유지.
 [실제 공급·수용·다음](../../design/incident-source-driver-acceptance.md) · [검증](../../evidence/incident-source-driver-acceptance-2026-11-04.json).

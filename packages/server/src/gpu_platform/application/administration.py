@@ -1,6 +1,8 @@
 import hashlib
 from collections.abc import Callable
 
+from gpu_platform_contracts.principals import PrincipalCreate
+
 from gpu_platform.application.credits import public
 from gpu_platform.application.ports import UnitOfWork
 from gpu_platform.application.service import Service
@@ -28,6 +30,35 @@ class Administration:
     def principal(self, token, target):
         with self.uow() as u:
             return u.identity.principal(self.actor(u, token), target)
+
+    def create_principal(self, token, values, key):
+        body = PrincipalCreate.model_validate(values)
+        action = "principal.create"
+        values = body.model_dump(mode="json")
+        request = Service.digest(dict(action=action, values=values))
+        with self.uow() as u:
+            actor = self.actor(u, token, write=True)
+            previous = u.identity.admin_replay(actor, action, key, request)
+            if previous is not None:
+                return previous
+            result = public(u.identity.create_principal(actor, body.subject))
+            u.identity.admin_remember(actor, action, key, result)
+            u.operations.audit(
+                actor,
+                None,
+                action,
+                result["id"],
+                dict(
+                    reason=body.reason,
+                    subject=body.subject,
+                    revision=result["revision"],
+                    credentials_issued=False,
+                    external_identity_bound=False,
+                    automatic_role_or_membership_grants=False,
+                ),
+            )
+            u.commit()
+            return result
 
     def memberships(self, token, project, limit, after):
         with self.uow() as u:

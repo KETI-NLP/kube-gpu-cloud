@@ -1,4 +1,22 @@
-# v0.829 후속 현재 — 양 GPU 실제 source 서명 driver 기록·중앙 보존
+# v0.829 후속 현재 — 신원 등록과 별도 심사자 연결 로컬 완료
+
+2026-11-04 · 기반 `07ba32f3` / schema067 유지.
+[계약·운영 순서·다음](principal-registration.md) · [검증](../evidence/principal-registration-2026-11-04.json).
+관리자 전용 principal 등록 API/client/CLI를 추가했다. 현재 관리자 재검사·absence CAS·멱등/원자 감사를 유지하며
+자격/외부 결속·역할·membership·quota/Credit을 자동 발급하지 않는다. 기존 offline 결속 도구는 실제 DB-owner/session을 검사한다.
+등록→owner OIDC 결속→명시 역할→기여자 분리된 기존 driver 심사와 철회 후 재생 거절을 로컬 연결했다.
+별도 실제 CLI→loopback HTTP→서명 JWT→PG 및 분리 API/owner 역할을 검증했다. 제공자/키/JWKS·host/CUDA는 TEST다.
+관련7전체파일 **186수집/실행/통과·신규34**·실패/오류/skip/중복0·2,444 SHA·Ruff/format10·mypy9·감사25참조다.
+전체 **35,529수집만/전수 실행0**·이전35,495 ID 보존이며 예비26통과/1실패·별도1통과2건은 미가산이다.
+
+실제 pilot에는 아직 미공급이며 계정/실제 독립 심사·회계/GPU 변경0이다. 직전 양 GPU 실제 driver 보존은 아래 이력과 같다.
+SQL001..067/lock·원본11/동결45/원래92·직전 실제 감사219참조와 보존35DB 비기동을 대조했다.
+다음 구현·시험은 **현재 증거·기여자 분리된 최종 사고 결정과 기존 중앙 운영 부담/hold/quota/slot 원자 처리**다.
+과거 Unknown/Gap·미측정과 정상 정산을 구분하고, 정상 정산과 경쟁·권한 철회·증거 변경·응답 유실/재시작·감사 실패를 시험한다.
+필요한 중앙 공급/실제 정식 심사를 연결하되 새 principal을 만들었다는 이유로 독립 심사 성공을 선언하지 않는다.
+완료 source/Before/reboot/GPU 진단과 변경 없는 node 설치를 반복하지 않는다. 실제P1→동일P2→P3/고정RC까지 목표 active다.
+
+# v0.829 후속 이력 — 양 GPU 실제 source 서명 driver 기록·중앙 보존
 
 2026-11-04 · 제품 `a5fa1cee` / schema067 유지.
 [실제 공급·수용·다음](incident-source-driver-acceptance.md) · [검증](../evidence/incident-source-driver-acceptance-2026-11-04.json).
