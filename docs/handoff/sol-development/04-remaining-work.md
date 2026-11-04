@@ -1,6 +1,20 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 source 세대 전환과 현재 driver 입력 연결
+## v0.829 후속 현재 원래 사고 실행의 영구 재실행 거절
+
+2026-11-04 · 기반 `9c5b9882` / schema067 유지.
+[구현·한계·다음](../../design/incident-execution-retirement.md) · [검증](../../evidence/incident-execution-retirement-2026-11-04.json).
+최초 사고 요청에 고정된 group/attempt의 중앙 새 실행 거절을 노드 전체 격리와 분리했다.
+정리·State·현재 권한과 원래 이력은 유지하며 재계획/회전/재시작 뒤에도 원래 실행을 부활시키지 않는다.
+고정 관련11전체파일347수집/실행/통과·신규35·정확 ID/2,311 SHA·Ruff5/mypy3·전체35,392수집만이다.
+공식 API와 자기 ELF/journal의 네 중단 지점을 연결했다. host/BPF/GPU는 TEST이며 실제 cluster/GPU/회계 변경0이다.
+
+다음 필수는 원래 거절의 실제 공급과 admission·유지보수/source/driver의 장치 재수용 결합,
+독립 최종 심사와 기존 중앙 운영 부담/hold/quota/호출 slot의 원자 사고 종결이다.
+내구 key·보존 DB/원문 복구 준비를 묶어 같은 GPU에 적용하고 실제P1 비영 정상 정산/다중노드→동일P2→P3/RC를 마친다.
+노드 격리 해제·물리 반환·사고 회계는 미완료다. 중앙 거절을 실제 fence로 간주하거나 완료 gate를 반복하지 않는다.
+
+## v0.829 후속 이력 source 세대 전환과 현재 driver 입력 연결
 
 2026-11-04 · 기반 `8ce0c8d5` / schema067 유지.
 [구현·한계·다음](../../design/incident-source-handover.md) · [검증](../../evidence/incident-source-handover-2026-11-04.json).

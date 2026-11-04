@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 source 이력과 driver의 현재 입력 결합
+## v0.829 후속 현재 원래 사고 실행의 영구 재실행 거절
+
+2026-11-04 · [계약·범위·다음](incident-execution-retirement.md) · [검증](../evidence/incident-execution-retirement-2026-11-04.json).
+새 host 저장소·migration 없이 최초 불변 사고 요청을 기존 중앙 runtime 권한 검사에 결속했다.
+향후 노드 격리 해제와 원래 실행의 부활 방지를 구분하고 정리·State와 현재 권한은 유지한다.
+관련11전체파일347통과·신규35·전체35,392수집만이다. 실제 cluster/GPU/회계 변경은 없다.
+다음은 실제 거절/장치 재수용 결합·독립 최종 심사·기존 중앙 원자 사고 처리와 필요한 공급/보존 자료 복구 준비다.
+이어 실제P1→동일P2→P3/RC를 수용하며 중앙 거절을 물리 반환이나 예약 해제로 바꾸지 않는다.
+완료한 gate·routine 승인을 반복하거나 추가 backing 연구를 출시 조건으로 삼지 않는다.
+
+## v0.829 후속 이력 source 이력과 driver의 현재 입력 결합
 
 2026-11-04 · [구현·한계·다음](incident-source-handover.md) · [검증](../evidence/incident-source-handover-2026-11-04.json).
 불변 source 등록 이력과 현재 행을 대조해 단순 boot 편집을 세대 교체로 승인하지 않는다.

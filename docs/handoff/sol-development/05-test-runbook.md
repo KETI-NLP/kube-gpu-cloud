@@ -1,6 +1,29 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-04 현재 source 세대 전환과 driver 입력
+## 2026-11-04 현재 원래 사고 실행의 영구 거절
+
+[계약·범위](../../design/incident-execution-retirement.md) · [검증](../../evidence/incident-execution-retirement-2026-11-04.json).
+고정 관련11전체파일347수집/실행/통과·신규35·정확 JUnit ID·2,311 source SHA·Ruff5/mypy3다.
+87/92/85/83 네 묶음은 새 /tmp PostgreSQL만 사용하고 종료했다. 전체35,392는 수집만이며 전수 통과가 아니다.
+공식 사고 API 접수를 같은 journal/자기 ELF의 Create 전·Dispatch 뒤·효과 뒤·Receipt 뒤에 연결하고
+재개 후 거절과 State/Kill/Delete를 검증했다. OS/BPF/GPU 양성은 TEST로 실제 반환 증거가 아니다.
+
+```bash
+PYTHONPATH=. .local/regression-python-system/bin/python -m pytest -q \
+  tests/test_incident_execution_retirement.py tests/test_runtime_permission_reader.py \
+  tests/test_runtime_permission_api.py tests/test_runtime_program_api.py \
+  tests/test_runtime_member_preparation.py tests/test_runtime_sandbox_permissions.py \
+  tests/test_incident_launch_quarantine.py tests/test_serving_incidents.py \
+  tests/test_incident_source_handover.py tests/test_incident_driver_probe.py \
+  tests/test_incident_maintenance.py
+```
+
+새 재현이 필요한 경우에만 실행한다. 보존35DB는 시작/migrate하지 않는다. 테스트의 node gate 허용
+대체는 영구 거절을 분리하기 위한 것으로 실제 사고 종결/노드 재수용을 만들지 않는다.
+native State fixture에는 원래 bundle/ID를 넣고, 프로젝트 native 정리 권한과 tenant 관리자 사고 조회
+정책을 구분한다. 유효한 tenant 관리자의 membership 상실을 관리자 철회로 취급하지 않는다.
+
+## 2026-11-04 이력 source 세대 전환과 driver 입력
 
 [계약·조회 결과](../../design/incident-source-handover.md) · [검증](../../evidence/incident-source-handover-2026-11-04.json).
 고정 관련7전체파일184수집/실행/통과·신규25·정확 JUnit ID·2,310 source SHA·Ruff4/mypy3다.

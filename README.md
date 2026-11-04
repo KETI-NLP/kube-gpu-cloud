@@ -1,6 +1,14 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-## v0.829 후속 현재 source 세대 전환과 driver 입력 연결
+## v0.829 후속 현재 원래 사고 실행의 영구 재실행 거절
+
+[계약·한계·다음](docs/design/incident-execution-retirement.md) · [검증](docs/evidence/incident-execution-retirement-2026-11-04.json) · [최신 상태](docs/design/status.md).
+노드 격리와 별도로 원래 사고 group/attempt의 중앙 새 실행을 영구 거절한다. 기존 정리·State·현재 권한·회계 경계는 유지한다.
+관련347통과·신규35·전체35,392수집만이며 실제 cluster/GPU/제품 회계 변경은 없다.
+다음은 실제 거절과 장치 재수용 결합→독립 최종 심사·중앙 원자 사고 종결→실제P1 비영 정산/다중노드→동일P2/P3/RC다.
+첫 배포판은 미완료다. 완료한 관측·시험·routine 승인을 반복하지 않는다.
+
+## v0.829 후속 이력 source 세대 전환과 driver 입력 연결
 
 [현재 계약·한계·다음](docs/design/incident-source-handover.md) · [검증](docs/evidence/incident-source-handover-2026-11-04.json) · [최신 상태](docs/design/status.md).
 불변 source 등록 이력·원래 자격 교체/철회와 현재 driver 서명을 기존 조회의 readmission_cut에 연결했다.

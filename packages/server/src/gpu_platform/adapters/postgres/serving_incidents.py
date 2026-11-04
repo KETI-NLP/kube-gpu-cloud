@@ -1,6 +1,7 @@
 """Incident intake in the existing immutable group journal; no accounting writes."""
 
 from gpu_platform_contracts.serving_incidents import EVENT, REPLAN_EVENT
+from gpu_platform_evidence import digest
 from gpu_platform_evidence import incident_driver as driver
 from gpu_platform_evidence import incident_maintenance as maintenance
 from gpu_platform_evidence import incident_reboot as reboot
@@ -68,6 +69,43 @@ class ServingIncidents:
                 409,
                 "사고 복구 중인 노드에서는 새 실행을 허용하지 않습니다. 정리 경로를 사용하세요.",
             )
+
+    def execution_retirement(self, group):
+        """Permanent original-attempt denial, independent of node quarantine.
+
+        Call under the existing group row lock. Intake takes that same lock,
+        so a current runtime read cannot miss a committed intake. Use the
+        ORIGINAL event, not a replan, mutable status or source/boot generation.
+        This is a central refusal only; it proves no native termination.
+        """
+        row = self.c.execute(
+            """SELECT body FROM control.serving_group_events
+            WHERE group_id=%s AND kind=%s
+              AND body->'target'->>'group_id'=%s
+              AND body->'target'->>'attempt_id'=%s
+            ORDER BY position LIMIT 1""",
+            (group["id"], EVENT, str(group["id"]), str(group["attempt_id"])),
+        ).fetchone()
+        incident = row["body"] if row else None
+        return dict(
+            profile="incident-execution-retirement/v1",
+            group_id=str(group["id"]),
+            attempt_id=str(group["attempt_id"]),
+            retired=incident is not None,
+            incident_id=incident["id"] if incident else None,
+            incident_request_sha256=digest(incident) if incident else None,
+            native_fence_verified=False,
+            device_reaccepted=False,
+        )
+
+    def require_runtime_launch_allowed(self, group):
+        if self.execution_retirement(group)["retired"]:
+            raise Problem(
+                "ServingIncidentQuarantined",
+                409,
+                "원래 사고 실행은 영구적으로 새 실행을 거절합니다. 정리 경로를 사용하세요.",
+            )
+        self.require_launch_allowed(group["binding"]["user_runtime"])
 
     def maintenance(self, group_id):
         return self.c.execute(

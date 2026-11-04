@@ -1,4 +1,23 @@
-# v0.829 후속 현재 — 원래 source 세대 전환과 driver 재수용 입력 연결
+# v0.829 후속 현재 — 원래 사고 실행의 영구 재실행 거절
+
+2026-11-04 · 기반 `9c5b9882` / schema067 유지.
+[계약·구현·다음](incident-execution-retirement.md) · [검증](../evidence/incident-execution-retirement-2026-11-04.json).
+최초 불변 사고 요청의 group/attempt를 기존 중앙 runtime 권한 검사에 연결했다. 노드 격리 판단과
+독립적으로 원래 실행을 거절하고 다른 실행에는 기존 노드 격리를 적용한다. 정리·State·현재 권한 검사는 유지한다.
+사고 GET의 execution_retirement는 최초 요청 digest에 결속하며 재계획/source 회전/재시작으로 해제되지 않는다.
+고정 관련11전체파일 **347수집/실행/통과**·신규35·실패/오류/skip/중복0·정확 ID/JUnit·전후2,311 SHA·Ruff5/mypy3다.
+공식 API 접수를 Create 전/Dispatch 뒤/native 효과 뒤/Receipt 뒤에 연결·같은 journal 재개와 State/Kill/Delete를 검증했다.
+API/새 /tmp PG/SQLite·자기 ELF는 실제 로컬이며 OS/BPF/GPU 상태는 TEST다. 실제 cluster/host/GPU/제품 회계 변경0이다.
+전체 **35,392수집만/전수 실행·통과0**·이전35,357 ID 보존이다. 예비 실패·통합4통과 등은 최종에 미가산한다.
+SQL001..067/lock·원본11/동결45·원래92·이전 실제 admission 증거와 보존35DB를 유지했다.
+
+다음은 **원래 실행 거절의 실제 공급과 admission·유지보수/source/driver의 장치 재수용 결합,
+독립 최종 심사·기존 중앙 운영 부담/hold/quota/호출 slot의 원자 사고 종결**이다.
+내구 key·DB/원문 복구 준비와 필요한 공급을 묶어 같은 GPU에서 적용한 뒤 실제P1 비영 정상 정산/다중노드→동일P2→P3/RC로 진행한다.
+중앙 거절을 native fence/실제 반환으로 승격하지 않으며 노드 격리 해제나 예약/hold/slot 해제는 아직 없다.
+완료한 조사/관측·routine 승인을 반복하지 않는다. 첫 배포판과 전체 목표는 미완료·active다.
+
+# v0.829 후속 이력 — 원래 source 세대 전환과 driver 재수용 입력 연결
 
 2026-11-04 · 기반 `8ce0c8d5` / schema067 유지.
 [계약·조회·다음](incident-source-handover.md) · [검증](../evidence/incident-source-handover-2026-11-04.json).

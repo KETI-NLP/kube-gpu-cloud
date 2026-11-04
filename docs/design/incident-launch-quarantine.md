@@ -4,6 +4,10 @@
 [사고 접수](lost-evidence-incident-intake.md) · [유지보수](incident-maintenance-history.md) ·
 [단회 재부팅 제어](incident-reboot-control.md).
 
+후속 [원래 사고 실행의 영구 거절](incident-execution-retirement.md)은 최초 group/attempt를
+중앙 runtime 검사에 별도로 결속한다. 향후 노드 격리 해제와 원래 실행의 부활 방지를 구분하며,
+State·정리·현재 권한을 유지한다. 실제 host 종료/장치 재수용이나 격리 해제를 수행한 것은 아니다.
+
 후속 [자체 CUDA context 검증](incident-driver-probe.md)은 같은 유지보수 After·현재 source에
 결속한 제한된 driver 동작을 별도 내구 기록으로 보존한다. 이 기록·심사만으로 중앙 격리를
 해제하거나 host fence·과거 종료·물리 반환으로 승격하지 않는다.

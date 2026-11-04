@@ -116,6 +116,7 @@ class ServingIncidentService:
                 **plan,
                 incident=incident,
                 incident_current=bool(incident and incident["plan_sha256"] == plan["plan_sha256"]),
+                execution_retirement=u.serving_incidents.execution_retirement(group),
                 launch_quarantine=u.serving_incidents.launch_quarantine(
                     group["binding"]["user_runtime"]
                 ),

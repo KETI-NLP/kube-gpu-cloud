@@ -1,0 +1,110 @@
+{
+  "date": "2026-11-04",
+  "base_commit": "9c5b9882",
+  "schema": "067",
+  "implemented": [
+    "최초 불변 사고 요청의 group/attempt를 기존 중앙 runtime 새 실행 거절에 결속",
+    "향후 노드 격리 해제와 원래 사고 실행의 영구 거절을 분리하고 다른 attempt에는 기존 노드 격리를 유지",
+    "NewAdmission/Owned 우회·program/member/sandbox 사전 준비와 resolution을 같은 현재 검사에 연결",
+    "State/terminate/kill/delete/device-deny/deadline-stop·현재 관리자/프로젝트 권한·원래 binding 검사 유지",
+    "기존 사고 GET에 최초 요청 digest를 참조하는 execution_retirement 추가·plan/receipt/quarantine SHA 변경 없음",
+    "재계획/source 회전/후행 관측/서비스 재시작에도 최초 요청 기준 보존·감사 실패 원자 rollback"
+  ],
+  "related": {
+    "files": 11,
+    "collected": 347,
+    "executed": 347,
+    "passed": 347,
+    "new_tests": 35,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "duplicates": 0,
+    "exact_collection_JUnit_match": true,
+    "source_files_before_after_verified": 2311,
+    "source_unchanged": true,
+    "local_pytest_processes": 4,
+    "shard_passed": [87, 92, 85, 83],
+    "shard_exit_codes": [0, 0, 0, 0],
+    "shard_pytest_wall_seconds": [376.94, 471.74, 454.64, 404.04],
+    "runner_wall_seconds": 475.36413275898667,
+    "warnings_per_shard": [2, 2, 2, 2],
+    "local_positive_evidence": "새 /tmp PostgreSQL·공식 API ASGI·행 잠금/감사 rollback·기존 현재 권한·같은 불변 SQLite journal·자기 임시 ELF",
+    "native_cut_integration": [
+      "Create 전 공식 사고 접수는 새 intent/native 효과 없이 거절",
+      "내구 Dispatch 뒤·효과 전 공식 접수는 Unresolved 보존·native 미실행",
+      "native 효과 뒤·Receipt 전 접수는 실제 자기 ELF 효과를 보존하고 Unresolved·자동 재실행 거절",
+      "완료 Receipt 뒤 접수는 원래 이력 보존·같은 journal 재개 뒤 Create/Start/device-allow 거절·State/Kill/Delete 유지"
+    ],
+    "host_BPF_GPU_evidence": "명시적 TEST. node gate 허용 대체는 영구 원래 실행 거절의 독립 검증이며 실제 장치 재수용/사고 종결이 아니다.",
+    "financial_boundary": "기존 예약/quota/hold/postings/costs/usage/ledger/commands/settlements/deployments/attempts snapshot 불변"
+  },
+  "whole_suite": {
+    "collected": 35392,
+    "executed": 0,
+    "passed": 0,
+    "previous35357_IDs_preserved": true,
+    "new_IDs": 35,
+    "provisional_or_previous_passes_added": 0
+  },
+  "excluded_provisional_results": [
+    "초기 11통과/1실패: TEST가 deadline-helper를 허용되지 않는 NewAdmission phase로 요청. 기존 닫힌 계약을 유지하고 유효한 Owned phase로 보정",
+    "후속 30통과/1실패: TEST가 프로젝트 membership 상실을 tenant 관리자 사고 조회 권한 상실로 잘못 기대. native 프로젝트 권한과 기존 tenant 관리자 조회 정책을 구분",
+    "native 통합 예비2회 실패: State fixture의 원래 ID/bundle 출력 미제공. 엄격한 native 검사는 유지하고 자기 fixture 출력만 보정",
+    "보정 native 통합4통과도 최종347에 별도 합산하지 않음"
+  ],
+  "authority": {
+    "central_original_attempt_denial_implemented": true,
+    "actual_original_attempt_retirement_applied": false,
+    "node_quarantine_released": false,
+    "current_native_fence_verified": false,
+    "historical_usage_verified": false,
+    "device_reaccepted": false,
+    "physical_return_verified": false,
+    "reservation_released": false,
+    "credit_hold_released": false,
+    "invocation_slot_released": false,
+    "settlement_approved": false,
+    "execution_enabled": false
+  },
+  "actual": {
+    "cluster_reads": 0,
+    "cluster_mutations": 0,
+    "pilot_installations": 0,
+    "host_service_changes": 0,
+    "GPU_API_calls": 0,
+    "reboots": 0,
+    "production_incident_or_accounting_changes": 0
+  },
+  "static_and_preservation": {
+    "ruff_and_format_files": 5,
+    "mypy_files": 3,
+    "SQL001_067_or_uv_lock_changes": 0,
+    "original_handoff_hashes": 11,
+    "frozen_local_SHA": 45,
+    "baseline_SQL_SHA": 53,
+    "original92_SHA_pairs_with_durable_backup": true,
+    "native_C_fixture_unchanged_from_base": true,
+    "prior_actual_admission_and_source_handover_evidence_preserved": true,
+    "preserved35DB_started_or_migrated": false,
+    "remaining_tmp_PostgreSQL": 0
+  },
+  "private_audit": {
+    "directory": ".local/regression-evidence/incident-execution-retirement-20261104",
+    "audit_sha256": "edbbec4bbd4d36d76588c89db97d234a401203198f651879afac58a6fb96f070",
+    "references": 22,
+    "related_JUnit_sha256": [
+      "1821eadd3185b5e5cc5722102d1b3503d91f6bb014eb2977f3498d9cdf9264f4",
+      "f4e614b5c992c389146b43dce4ed3a8b306b68a731fa776ddca3971cef8a2837",
+      "c65030460e06ad0502955a32f23ef689c985921b2930bcbc42bdbe7a108cd1ec",
+      "eeffd73a3b10cc7353cb8cc6902b9d797c6c1fd2381437eab8e5da3f2175b7ea"
+    ],
+    "summary_sha256": "caff7be8973a582dd1833cbf25bab7f75c3b7567b921d908123fcec8a6ed9cec"
+  },
+  "remaining": [
+    "원래 실행 거절의 실제 공급과 admission/유지보수/source/driver의 현재 장치 재수용 결합",
+    "독립 최종 심사·기존 중앙 운영 부담/hold/quota/호출 slot 원자 사고 종결과 별도 종결 projection",
+    "내구 key·보존 DB/원문 복구 준비를 포함한 같은 원래 GPU의 실제 사고 복구",
+    "새 실제 GPU 비영 정상 정산/다중노드→동일P2→P3/RC·고정 후보 전수"
+  ]
+}

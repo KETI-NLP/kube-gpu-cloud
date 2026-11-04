@@ -277,3 +277,117 @@ def test_revocation_after_actual_ELF_effect_preserves_Unresolved_without_relaunc
             with pytest.raises(tls.control.RuntimeControlError):
                 caller.dispatch(nodes.request(n, "create"))
             assert caller.dispatch(nodes.request(n, "kill"))["native_invoked"]
+
+
+@pytest.mark.parametrize("cut", ["before", "Dispatch", "native-effect", "Receipt"])
+def test_incident_retirement_blocks_original_native_effects_across_dispatch_loss_and_reopen(
+    prepared, certificates, h, metered_user, monkeypatch, cut
+):
+    import json
+    from pathlib import Path
+
+    from gpu_platform.adapters.postgres.serving_incidents import ServingIncidents
+    from gpu_platform_agent import scoped_runc
+    from gpu_platform_contracts.serving_incidents import POLICY
+    from gpu_platform_evidence import digest
+    from test_quota_accounting import query
+    from test_scoped_runc import calls
+    from test_serving_deployments import stop
+    from test_serving_incidents import accounting
+
+    f = metered_user
+    incident_path = f"/api/v1/user-serving-deployments/{f['row']['id']}/incident"
+    original = []
+    after_intake = []
+
+    def retire():
+        revision = query(
+            h, "SELECT revision FROM control.serving_deployments WHERE id=%s", (f["row"]["id"],)
+        )[0]["revision"]
+        assert stop(h, f["row"], revision=revision).status_code == 200
+        assert f["worker"].once()
+        headers = {"Authorization": "Bearer " + h.operator}
+        response = h.client.get(incident_path, headers=headers)
+        assert response.status_code == 200, response.text
+        plan = response.json()
+        revision = plan["target"]["revision"]
+        body = dict(
+            plan_sha256=plan["plan_sha256"], policy=POLICY, reason="TEST lost original evidence"
+        )
+        response = h.client.post(
+            incident_path,
+            json=body,
+            headers={**headers, "If-Match": f'"{revision}"', "Idempotency-Key": "native-retire"},
+        )
+        assert response.status_code == 200, response.text
+        original.append(response.json())
+        retirement = h.client.get(incident_path, headers=headers).json()["execution_retirement"]
+        assert retirement["retired"] and retirement["incident_request_sha256"] == digest(
+            original[0]
+        )
+        after_intake.append(accounting(h))
+
+    # TEST the permanent execution denial independently of future node release.
+    # No actual node admission/closure is produced or cleared by this stub.
+    monkeypatch.setattr(ServingIncidents, "require_launch_allowed", lambda *_: None)
+    root = Path(prepared[0][0].native.root)
+    root.joinpath("state-output").write_text(
+        json.dumps(
+            dict(
+                id=prepared[0][0].native.target.container_id,
+                bundle=prepared[0][0].native.bundle,
+                status="stopped",
+                pid=0,
+            )
+        )
+    )
+    with nodes.reopened(prepared) as n:
+        permissions(n, h, metered_user, certificates)
+        if cut == "before":
+            retire()
+        elif cut == "Receipt":
+            assert n.dispatch(nodes.request(n, "create"))["native_invoked"]
+            retire()
+        elif cut == "Dispatch":
+            append = n.handler.authority.journal.append
+
+            def retired(kind, *args):
+                result = append(kind, *args)
+                if kind == "Dispatch" and args[-1].get("operation") == "create":
+                    retire()
+                return result
+
+            monkeypatch.setattr(n.handler.authority.journal, "append", retired)
+        else:
+            invoke = scoped_runc._Native.invoke_checked
+
+            def retired_native(adapter, target, operation, *, before_effect):
+                result = invoke(adapter, target, operation, before_effect=before_effect)
+                if operation == "create":
+                    retire()
+                return result
+
+            monkeypatch.setattr(scoped_runc._Native, "invoke_checked", retired_native)
+        with pytest.raises(nodes.node.GPUNodeError):
+            n.dispatch(nodes.request(n, "create"))
+        expected = ["create"] if cut in {"native-effect", "Receipt"} else []
+        assert calls(root) == expected
+        history = n.handler.authority.journal.state()["operations"]
+        assert ("create" in history) == (cut != "before")
+        if cut in {"Dispatch", "native-effect"}:
+            assert history["create"]["exit_code"] is None
+        before_reopen = n.handler.authority.journal.state()
+    with nodes.reopened(prepared, recovery_only=True) as n:
+        permissions(n, h, metered_user, certificates)
+        assert n.handler.authority.journal.state() == before_reopen
+        for operation in ("create", "start", "device-allow"):
+            with pytest.raises(nodes.node.GPUNodeError):
+                n.dispatch(nodes.request(n, operation))
+        assert calls(root) == expected
+        assert n.dispatch(nodes.request(n, "state"))["native_invoked"]
+        assert n.dispatch(nodes.request(n, "kill"))["native_invoked"]
+        assert n.dispatch(nodes.request(n, "delete"))["native_invoked"]
+        assert calls(root) == expected + ["state", "kill", "delete"]
+        assert not n.handler.authority.journal.state()["accounting_eligible"]
+    assert len(original) == 1 and len(after_intake) == 1
+    assert accounting(h) == after_intake[0]

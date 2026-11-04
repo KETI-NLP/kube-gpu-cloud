@@ -23,6 +23,9 @@ guard 전후 UID/spec/RV·양 노드 boot 일치만 수용했고 현재 중앙 �
 [source 세대 전환과 driver 입력](../../design/incident-source-handover.md)은 불변 등록 이력·원래 자격 교체/철회를
 현재 driver 서명과 결합·관련184통과로 로컬 검증했다. 조회의 source_handover_ready/readmission_cut은
 최종 심사 입력이며 GPU 반환·회계 권한이 아니다. source 철회 뒤 cut 제거·원래 원문 보존을 유지한다.
+[원래 사고 실행의 영구 거절](../../design/incident-execution-retirement.md)은 노드 격리와 별도로 최초
+group/attempt를 중앙 runtime 검사에 결속·관련347통과로 검증했다. 정리·State·현재 권한은 유지한다.
+실제 host fence나 장치 반환으로 승격하지 않으며 원래 거절의 실제 공급·장치 재수용 결합이 다음 필수다.
 실제 종료/장치 재수용·중앙 사고 회계와 P1 실제 GPU/비영 정산→동일P2→P3/RC는 남아 있다.
 아래940/source7 등은 당시의 이력이며 현재 착수점으로 반복하지 않는다.
 
