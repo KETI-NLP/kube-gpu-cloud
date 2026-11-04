@@ -6,6 +6,10 @@
 새 실행을 거절해야 한다. 기존 불변 사고 요청을 중앙 runtime 권한 검사에 연결해 이 구분을
 구현했다. 노드 전체 격리, 실제 host 종료와 장치 재수용은 각각 별도 조건이다.
 
+후속 [중앙966 실제 공급과 원래 사고 접수](incident-recovery-deployment.md)에서 이 구현을
+원래 R2 API에 공급하고 최초 요청/영구 retired/중앙 격리를 실제 확인했다. 아래 로컬 시험의
+수용 수준은 그대로이며 실제 host 종료·장치 재수용·사고 회계는 아직 남아 있다.
+
 ## 원래 요청과 거절 범위
 
 기존 `control.serving_group_events`의 최초 `LostEvidenceIncidentRequested`를 사용한다.

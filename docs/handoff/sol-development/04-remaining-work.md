@@ -1,6 +1,21 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 원래 사고 실행의 영구 재실행 거절
+## v0.829 후속 현재 중앙966 공급과 원래 사고 공식 접수
+
+2026-11-04 · 제품 기반 `2b5a0ebc` / schema067 유지.
+[실제 범위·한계·다음](../../design/incident-recovery-deployment.md) · [검증](../../evidence/incident-recovery-deployment-2026-11-04.json).
+966 설치본 관련347통과·실제 TLS import/CPU smoke/5UID 정리·기존5대상 CAS/replay0·Ready3/worker0를 수용했다.
+보존 경로 영수증을 위한 dirfd/권한/fsync 보정은 관련368통과·신규15·전체35,407수집만이다.
+원래 사고 `a7b0ebf7-b070-4b62-af7a-c896c45b1495` 공식 접수/동일 receipt replay·불변 요청1건,
+영구 retired와 중앙 노드 격리1을 확인했다. 원래 GPU예약2·hold180·청구0/slot0은 그대로다.
+host946/source9·실제 native/GPU/회계는 변경하지 않았다. 사고 상태는 AwaitingFencing이다.
+
+다음 필수는 필요한 node 공급과 실제 원래 실행/host 차단·유지보수/source/driver 장치 재수용의 결합,
+독립 최종 심사와 기존 중앙 운영 부담/hold/quota/호출 slot 원자 사고 종결이다.
+그 뒤 실제P1 비영 정상 정산/다중노드→같은 설치P2→P3/고정RC가 남아 있다.
+완료 빌드/import/공식 접수·routine 승인을 반복하지 않으며 중앙 거절을 실제 반환으로 승격하지 않는다.
+
+## v0.829 후속 이력 원래 사고 실행의 영구 재실행 거절
 
 2026-11-04 · 기반 `9c5b9882` / schema067 유지.
 [구현·한계·다음](../../design/incident-execution-retirement.md) · [검증](../../evidence/incident-execution-retirement-2026-11-04.json).

@@ -1,4 +1,26 @@
-# v0.829 후속 현재 — 원래 사고 실행의 영구 재실행 거절
+# v0.829 후속 현재 — 중앙966 실제 공급과 원래 사고 공식 접수
+
+2026-11-04 · 제품 기반 `2b5a0ebc` / schema067 유지.
+[공급·실제 범위·다음](incident-recovery-deployment.md) · [검증](../evidence/incident-recovery-deployment-2026-11-04.json).
+새7wheel/31의존·966파일을 offline 빌드·설치본 관련11파일 **347수집/실행/통과**로 검증했다.
+실제 TLS import/ref-content·CPU smoke·원래5UID 정리 후 기존 Secret/4 Deployment CAS5·replay replace0·
+Ready3/사용자 worker0를 확인했다. Secret 비release 자료·기존 DB/노드/guard/gateway를 보존했다.
+첫 apply의 /tmp 전용 영수증 경로 거절은 Kubernetes 호출 전이었다. 비공개 보존 경로/dirfd·fsync로 보정하고
+관련4파일 **368수집/실행/통과·신규15**를 확인했다. 전체 **35,407수집만/전수 실행·통과0**이다.
+설치347과 이전 소스347·예비264는 중복 합산하지 않는다. 감사92참조·SQL/lock·원본11/동결45/원래92·보존35DB 유지다.
+
+원래 실행의 공식 사고 `a7b0ebf7-b070-4b62-af7a-c896c45b1495`를 접수했다. 실제 새 API 조회에서
+영구 retired/중앙 노드 격리1·현재 incident를 확인·같은 키 동일 receipt·불변 요청1건을 수용했다.
+ExecutionUnknown/rev6·GPU예약2/6 quota·hold180/청구0·slot0·active command0은 그대로다.
+gp_api READ ONLY/verify-full TLS·READ COMMITTED로 독립 대조했다. 사고는 **AwaitingFencing**이며
+실제 host fence/장치 재수용·사고 회계·예약 해제는 없다. host946/source9도 변경하지 않았다.
+
+다음은 **필요 node 공급과 실제 원래 실행/host 차단·유지보수/source/driver 장치 재수용 결합→
+독립 최종 심사·기존 중앙 운영 부담/hold/quota/호출 slot 원자 사고 종결**이다.
+보존 DB·원문/key 복구 준비와 현재 유지보수 영향을 묶고 실패 reset을 반복하지 않는다.
+이어 실제P1 비영 정상 정산/다중노드→동일P2→P3/고정RC를 마친다. 완료 공급/접수·routine 승인 반복0·전체 목표 active다.
+
+# v0.829 후속 이력 — 원래 사고 실행의 영구 재실행 거절
 
 2026-11-04 · 기반 `9c5b9882` / schema067 유지.
 [계약·구현·다음](incident-execution-retirement.md) · [검증](../evidence/incident-execution-retirement-2026-11-04.json).

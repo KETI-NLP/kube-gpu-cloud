@@ -720,23 +720,61 @@ def _paused_evidence(
     )
 
 
-def _write_receipt(path: Path, value: dict) -> None:
-    check(path.is_absolute() and path.is_relative_to(Path("/tmp")), "PilotReceiptPathInvalid")
-    raw = json.dumps(value, sort_keys=True, separators=(",", ":")).encode() + b"\n"
-    descriptor = os.open(
-        path,
-        os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC,
-        0o600,
-    )
+def _receipt_directory(path: Path) -> int:
+    """Pin the existing owner-private output directory, on any filesystem.
+
+    Keep legacy direct /tmp outputs, but do not require durable recovery
+    receipts to live on a volatile filesystem. Never create parent directories
+    or follow a substituted directory; callers own the destination choice.
+    """
+    check(path.is_absolute() and ".." not in path.parts, "PilotReceiptPathInvalid")
+    descriptor = None
     try:
-        offset = 0
-        while offset < len(raw):
-            written = os.write(descriptor, raw[offset:])
-            check(written > 0, "PilotReceiptWriteFailed")
-            offset += written
-        os.fsync(descriptor)
+        descriptor = os.open(
+            path.parent, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC
+        )
+        opened = os.fstat(descriptor)
+        current = path.parent.lstat()
+        check(
+            stat.S_ISDIR(opened.st_mode)
+            and (opened.st_dev, opened.st_ino) == (current.st_dev, current.st_ino)
+            and path.parent.resolve(strict=True) == path.parent
+            and (
+                path.parent == Path("/tmp")
+                or opened.st_uid == os.geteuid()
+                and stat.S_IMODE(opened.st_mode) == 0o700
+            ),
+            "PilotReceiptPathInvalid",
+        )
+        return descriptor
+    except BaseException:
+        if descriptor is not None:
+            os.close(descriptor)
+        raise
+
+
+def _write_receipt(path: Path, value: dict) -> None:
+    raw = json.dumps(value, sort_keys=True, separators=(",", ":")).encode() + b"\n"
+    directory = _receipt_directory(path)
+    try:
+        descriptor = os.open(
+            path.name,
+            os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC,
+            0o600,
+            dir_fd=directory,
+        )
+        try:
+            offset = 0
+            while offset < len(raw):
+                written = os.write(descriptor, raw[offset:])
+                check(written > 0, "PilotReceiptWriteFailed")
+                offset += written
+            os.fsync(descriptor)
+        finally:
+            os.close(descriptor)
+        os.fsync(directory)
     finally:
-        os.close(descriptor)
+        os.close(directory)
 
 
 def _deployment_map(values: list[str]) -> dict[str, str]:
@@ -869,11 +907,10 @@ def run(args, *, runner=subprocess.run, sleeper=time.sleep) -> dict:
     manifest_sha256 = hashlib.sha256(manifest_raw).hexdigest()
     if not args.dry_run:
         receipt_path = Path(args.receipt_output)
+        directory = _receipt_directory(receipt_path)
+        os.close(directory)
         check(
-            receipt_path.is_absolute()
-            and receipt_path.is_relative_to(Path("/tmp"))
-            and not receipt_path.exists()
-            and not receipt_path.is_symlink(),
+            not receipt_path.exists() and not receipt_path.is_symlink(),
             "PilotReceiptPathInvalid",
         )
     base = [

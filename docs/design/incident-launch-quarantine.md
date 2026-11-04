@@ -4,6 +4,10 @@
 [사고 접수](lost-evidence-incident-intake.md) · [유지보수](incident-maintenance-history.md) ·
 [단회 재부팅 제어](incident-reboot-control.md).
 
+후속 [중앙966 공급과 원래 사고 접수](incident-recovery-deployment.md)에서 원래 R2의 최초
+요청 1건과 현재 중앙 격리·영구 재실행 거절을 실제 적용·조회했다. GPU예약2·hold180을
+유지했으며 native 종료·장치 재수용·최종 사고 회계나 노드 격리 해제는 수행하지 않았다.
+
 후속 [원래 사고 실행의 영구 거절](incident-execution-retirement.md)은 최초 group/attempt를
 중앙 runtime 검사에 별도로 결속한다. 향후 노드 격리 해제와 원래 실행의 부활 방지를 구분하며,
 State·정리·현재 권한을 유지한다. 실제 host 종료/장치 재수용이나 격리 해제를 수행한 것은 아니다.

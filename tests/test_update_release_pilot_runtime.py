@@ -2,6 +2,7 @@ import base64
 import copy
 import hashlib
 import json
+import stat
 import subprocess
 from pathlib import Path
 from types import SimpleNamespace
@@ -367,6 +368,118 @@ def test_receipt_write_handles_short_writes_and_refuses_reuse(tmp_path, monkeypa
     path.unlink()
 
 
+def test_receipt_private_parent_is_filesystem_independent_and_fsyncs_directory(
+    tmp_path, monkeypatch
+):
+    directory = tmp_path / "durable"
+    directory.mkdir(mode=0o700)
+    path = directory / "receipt.json"
+    kinds = []
+    fsync = runtime.os.fsync
+
+    def synced(descriptor):
+        kinds.append(stat.S_IFMT(runtime.os.fstat(descriptor).st_mode))
+        return fsync(descriptor)
+
+    monkeypatch.setattr(runtime.os, "fsync", synced)
+    runtime._write_receipt(path, {"contract": "test-durable"})
+    assert json.loads(path.read_bytes()) == {"contract": "test-durable"}
+    assert stat.S_IMODE(path.stat().st_mode) == 0o600
+    assert kinds == [stat.S_IFREG, stat.S_IFDIR]
+
+
+@pytest.mark.parametrize("mode", [0o750, 0o755, 0o777])
+def test_receipt_nonprivate_parent_is_rejected_before_any_cluster_io(tmp_path, monkeypatch, mode):
+    args, state, _ = rollout_fixture(tmp_path, monkeypatch)
+    directory = tmp_path / "exposed"
+    directory.mkdir(mode=mode)
+    directory.chmod(mode)
+    args.receipt_output = str(directory / "receipt.json")
+
+    def forbidden(*_, **__):
+        pytest.fail("invalid receipt destination must not contact Kubernetes")
+
+    with pytest.raises(ValueError, match="PilotReceiptPathInvalid"):
+        runtime.run(args, runner=forbidden)
+    assert not state.writes and not Path(args.receipt_output).exists()
+
+
+@pytest.mark.parametrize("fault", ["relative", "dotdot", "link-parent", "link-ancestor", "owner"])
+def test_receipt_path_substitution_is_closed_without_descriptor_leaks(tmp_path, monkeypatch, fault):
+    directory = tmp_path / "private"
+    directory.mkdir(mode=0o700)
+    path = directory / "receipt.json"
+    if fault == "relative":
+        path = Path("relative-receipt.json")
+    elif fault == "dotdot":
+        path = directory / ".." / "receipt.json"
+    elif fault == "link-parent":
+        alias = tmp_path / "alias"
+        alias.symlink_to(directory, target_is_directory=True)
+        path = alias / "receipt.json"
+    elif fault == "link-ancestor":
+        alias = tmp_path / "alias"
+        alias.symlink_to(tmp_path, target_is_directory=True)
+        path = alias / "private" / "receipt.json"
+    else:
+        uid = runtime.os.geteuid()
+        monkeypatch.setattr(runtime.os, "geteuid", lambda: uid + 1)
+    before = set(runtime.os.listdir("/proc/self/fd"))
+    with pytest.raises((ValueError, OSError)):
+        runtime._write_receipt(path, {"TEST": True})
+    assert set(runtime.os.listdir("/proc/self/fd")) == before
+    assert not (directory / "receipt.json").exists()
+
+
+@pytest.mark.parametrize("kind", ["file", "symlink", "hardlink"])
+def test_receipt_never_overwrites_existing_file_or_links(tmp_path, kind):
+    original = tmp_path / "original.json"
+    original.write_bytes(b"original-receipt")
+    path = tmp_path / "receipt.json"
+    if kind == "file":
+        path.write_bytes(original.read_bytes())
+    elif kind == "symlink":
+        path.symlink_to(original)
+    else:
+        runtime.os.link(original, path)
+    with pytest.raises(FileExistsError):
+        runtime._write_receipt(path, {"TEST": True})
+    assert original.read_bytes() == path.read_bytes() == b"original-receipt"
+
+
+def test_receipt_directory_replacement_is_rejected_before_file_create(tmp_path, monkeypatch):
+    directory = tmp_path / "private"
+    directory.mkdir(mode=0o700)
+    moved = tmp_path / "original-directory"
+    real_open = runtime.os.open
+
+    def opened(path, flags, *args, **kwargs):
+        descriptor = real_open(path, flags, *args, **kwargs)
+        if Path(path) == directory and flags & runtime.os.O_DIRECTORY:
+            directory.rename(moved)
+            directory.mkdir(mode=0o700)
+        return descriptor
+
+    monkeypatch.setattr(runtime.os, "open", opened)
+    before = set(runtime.os.listdir("/proc/self/fd"))
+    with pytest.raises(ValueError, match="PilotReceiptPathInvalid"):
+        runtime._write_receipt(directory / "receipt.json", {"TEST": True})
+    assert not list(moved.iterdir()) and not list(directory.iterdir())
+    assert set(runtime.os.listdir("/proc/self/fd")) == before
+
+
+def test_receipt_write_failure_keeps_partial_file_and_closes_owned_descriptors(
+    tmp_path, monkeypatch
+):
+    before = set(runtime.os.listdir("/proc/self/fd"))
+    monkeypatch.setattr(runtime.os, "write", lambda *_: 0)
+    path = tmp_path / "receipt.json"
+    with pytest.raises(ValueError, match="PilotReceiptWriteFailed"):
+        runtime._write_receipt(path, {"TEST": True})
+    assert path.read_bytes() == b"" and stat.S_IMODE(path.stat().st_mode) == 0o600
+    assert set(runtime.os.listdir("/proc/self/fd")) == before
+
+
 def test_deployment_pin_parser_requires_exact_four_unique_pins():
     values = [f"{name}={uuid4()}" for name in runtime.DEPLOYMENTS]
     assert set(runtime._deployment_map(values)) == set(runtime.DEPLOYMENTS)
@@ -480,6 +593,26 @@ def test_invalid_pause_intent_refused_before_cluster_io(tmp_path, monkeypatch, p
     with pytest.raises(ValueError, match="PilotDeploymentPauseIntentInvalid"):
         runtime.run(args, runner=forbidden)
     assert not state.writes
+
+
+def test_rollout_private_receipt_directory_survives_replay_without_duplicate_writes(
+    tmp_path, monkeypatch
+):
+    args, state, runner = rollout_fixture(tmp_path, monkeypatch)
+    directory = tmp_path / "durable-output"
+    directory.mkdir(mode=0o700)
+    args.receipt_output = str(directory / "first.json")
+    assert runtime.run(args, runner=runner)["accepted"]
+    first = json.loads(Path(args.receipt_output).read_bytes())
+    args.receipt_output = str(directory / "replay.json")
+    assert runtime.run(args, runner=runner)["accepted"]
+    replay = json.loads(Path(args.receipt_output).read_bytes())
+    assert first["image_id"] == replay["image_id"] == args.desired_image_id
+    assert (
+        first["secret_non_release_material_sha256"] == replay["secret_non_release_material_sha256"]
+    )
+    assert state.writes == ["Secret"] + ["Deployment"] * 4
+    assert all(stat.S_IMODE(path.stat().st_mode) == 0o600 for path in directory.iterdir())
 
 
 def paused_rollout_fixture(tmp_path, monkeypatch):

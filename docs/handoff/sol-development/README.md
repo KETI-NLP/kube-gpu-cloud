@@ -25,7 +25,11 @@ guard 전후 UID/spec/RV·양 노드 boot 일치만 수용했고 현재 중앙 �
 최종 심사 입력이며 GPU 반환·회계 권한이 아니다. source 철회 뒤 cut 제거·원래 원문 보존을 유지한다.
 [원래 사고 실행의 영구 거절](../../design/incident-execution-retirement.md)은 노드 격리와 별도로 최초
 group/attempt를 중앙 runtime 검사에 결속·관련347통과로 검증했다. 정리·State·현재 권한은 유지한다.
-실제 host fence나 장치 반환으로 승격하지 않으며 원래 거절의 실제 공급·장치 재수용 결합이 다음 필수다.
+후속 [중앙966 실제 공급·원래 사고 접수](../../design/incident-recovery-deployment.md)에서 설치347통과·
+TLS import/CPU smoke·5UID 정리·기존5대상 CAS/replay0·Ready3/worker0와 공식 접수/단일 이력을 수용했다.
+영구 retired/중앙 격리1이며 예약2/hold180은 보존했다. 비공개 보존 영수증 보정은 관련368통과·신규15·
+전체35,407수집만이다. host946/source9는 그대로이며 AwaitingFencing을 장치 반환/정산으로 승격하지 않는다.
+다음 필수는 필요한 node 공급/실제 장치 재수용 결합·독립 최종 심사와 기존 중앙 원자 사고 종결이다.
 실제 종료/장치 재수용·중앙 사고 회계와 P1 실제 GPU/비영 정산→동일P2→P3/RC는 남아 있다.
 아래940/source7 등은 당시의 이력이며 현재 착수점으로 반복하지 않는다.
 

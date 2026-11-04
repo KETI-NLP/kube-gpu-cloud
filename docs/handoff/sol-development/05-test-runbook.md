@@ -1,6 +1,29 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-04 현재 원래 사고 실행의 영구 거절
+## 2026-11-04 현재 중앙966 공급과 원래 사고 접수
+
+[계약·실제 범위](../../design/incident-recovery-deployment.md) · [검증](../../evidence/incident-recovery-deployment-2026-11-04.json).
+fresh wheel-only 설치본 관련11전체파일347수집/실행/통과는 기존 소스347과 별도이며 합산하지 않는다.
+현재 운영 도구 관련4전체파일368수집/실행/통과·신규15·실패/오류/skip0·경고2종이다.
+전체35,407은 수집만/전수 실행·통과0이며 이전35,392 ID를 보존했다.
+
+```bash
+PYTHONPATH=. .local/regression-python-system/bin/python -m pytest -q \
+  tests/test_update_release_pilot_runtime.py tests/test_update_release_pilot_secret.py \
+  tests/test_update_release_pilot_route_transport.py tests/test_inspect_release_pilot_runtime.py
+```
+
+필요한 재현에만 실행한다. 영수증 부모는 기존 canonical 절대 경로의 자기 소유0700으로 준비한다.
+보존 볼륨 경로를 선택할 수 있고 직접/tmp 기존 출력도 호환한다. 기존 파일/link를 재사용하지 않는다.
+권한·경로 거절은 외부 호출 전이며 쓰기 실패의 부분 파일은 보존한다. 실제 outcome이 불명확하면
+같은 UID/현재 상태를 조회한 뒤 재개하고 자동 재전송하지 않는다.
+
+실제 수용은 TLS import/ref-content·CPU smoke/5UID 정리·기존5대상 CAS/replay replace0·Ready3/worker0,
+공식 CLI 사고 접수/같은 키 동일 receipt/불변 요청1·gp_api READ ONLY 독립 조회다.
+GPU예약2·hold180·slot0과 기존 원문을 유지했다. host946/source9·native/GPU/회계는 변경하지 않았다.
+다음은 필요한 node 공급/실제 장치 재수용·독립 심사/중앙 사고 종결이며 완료한 공급·관측을 반복하지 않는다.
+
+## 2026-11-04 이력 원래 사고 실행의 영구 거절
 
 [계약·범위](../../design/incident-execution-retirement.md) · [검증](../../evidence/incident-execution-retirement-2026-11-04.json).
 고정 관련11전체파일347수집/실행/통과·신규35·정확 JUnit ID·2,311 source SHA·Ruff5/mypy3다.
