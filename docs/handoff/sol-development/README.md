@@ -14,6 +14,9 @@ prepare/start/worker/runtime 새 실행 거절에 연결·관련328통과로 검
 현재 source·library·장치 신원을 별도 내구 journal/공식 API·CLI에 연결·관련258통과로 검증했다.
 CUDA는 합성이며 자기 부모/자식 종료는 실제 로컬 CPU 시험이다. 독립 metadata 검토도
 반환·회계 권한을 부여하지 않으며 실제 GPU 재수용은 별도 수용 조건이다.
+[미확정 호출 slot 고정](../../design/incident-invocation-cut.md)은 같은 사고 계획에 원래 호출·backend
+실행 신원을 포함·관련311통과로 검증했다. 응답 철회만으로 유지보수를 반복하지 않으며
+slot·Credit을 임의 해제하지 않는다. 실제 GPU/사고 종결 수용과 로컬 합성 증거는 구분한다.
 실제 종료/장치 재수용·중앙 사고 회계와 P1 실제 GPU/비영 정산→동일P2→P3/RC는 남아 있다.
 아래940/source7 등은 당시의 이력이며 현재 착수점으로 반복하지 않는다.
 

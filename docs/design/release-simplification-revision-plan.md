@@ -1,6 +1,18 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 현재 driver의 자체 context 검증을 공식 복구 기록에 연결
+## v0.829 후속 현재 — 미확정 호출 실행 신원을 사고 계획에 포함
+
+2026-11-04 · [구현·한계·다음](incident-invocation-cut.md) · [검증](../evidence/incident-invocation-cut-2026-11-04.json).
+현재 점유 호출/원래 backend 신원·실제 상태를 같은 사고 cut에 고정했다. 늦은 확정/독립 종료의
+재조회·원래 intent→backend 잠금을 검증하고 응답 철회·사후 backend 철회는 불필요한 재유지보수
+조건에서 제외했다. 사용자 추론 no-store 누락도 기존 미들웨어로 보정했다.
+고정 관련12전체파일311통과·신규20·정확 ID/2,306 SHA·Ruff5/mypy3·전체35,270수집만이다.
+예비 실패/부분·중단은 미가산·새 PG/API의 로컬 양성/장치 합성 구분·실제 cluster/GPU/회계0이다.
+다음은 실제 장치 재수용 결합·호출 cut을 포함한 독립 최종 심사·중앙 운영 부담/hold/quota/slot
+원자 사고 종결/별도 projection과 필요한 공급/내구 key/보존 자료 복구다. 실제P1→동일P2→P3/RC와
+보호 자료를 유지하며 원래 Unknown/hold를 임의 해제하지 않는다. 완료 gate·routine 승인 반복0이다.
+
+## v0.829 후속 이력 — 현재 driver의 자체 context 검증을 공식 복구 기록에 연결
 
 2026-11-04 · [구현·실제 한계·다음](incident-driver-probe.md) · [검증](../evidence/incident-driver-probe-2026-11-04.json).
 기존 maintenance After/head와 현재 source/키·장치·library에 결속한 별도 journal·내구 Dispatch·

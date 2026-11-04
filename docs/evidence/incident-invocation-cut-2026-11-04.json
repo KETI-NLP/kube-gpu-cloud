@@ -1,0 +1,66 @@
+{
+  "date": "2026-11-04",
+  "base_commit": "2298fa3f",
+  "schema": "067",
+  "product_files_changed": 3,
+  "new_test_files": 1,
+  "existing_test_files_extended": 1,
+  "implemented": [
+    "기존 사고 target snapshot에 원래 점유 호출 ID/caller/저장 상태/기한/요청 SHA·engine witness SHA·원래 backend 불변 신원 추가",
+    "intent→원래 backend 잠금과 intent 잠금 후 slot 재조회로 늦은 확정/독립 종료와의 현재 cut 경합 처리",
+    "실제 호출 상태 변화의 낡은 plan 거절·같은 사고 CAS 재계획·재시작 역사 replay와 현재성 분리",
+    "응답 철회와 backend의 사후 철회 metadata는 실행 cut에서 제외해 불필요한 재유지보수/원문 재작성 방지",
+    "저장된 Issued를 deadline으로 종료 합성하지 않으며 원래 backend 없는 intent도 점유 유지",
+    "원문 payload/출력/engine 주소·token/hash 미공개와 성공 출력 미선택",
+    "기존 private header 미들웨어에 사용자 추론 prefix 추가·성공/오류 no-store/no-cache와 무선행 읽기 유지"
+  ],
+  "related": {
+    "files": 12,
+    "collected": 311,
+    "executed": 311,
+    "passed": 311,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "duplicates": 0,
+    "new_invocation_cut_tests": 16,
+    "new_private_header_parameters": 4,
+    "local_pytest_processes": 3,
+    "shard_passed": [71, 120, 120],
+    "shard_exit_codes": [0, 0, 0],
+    "shard_pytest_wall_seconds": [299.65, 419.75, 601.56],
+    "runner_wall_seconds": 605.0999515510048,
+    "exact_collection_JUnit_match": true,
+    "source_files_before_after_verified": 2306,
+    "source_unchanged": true,
+    "warnings_per_shard": [2, 2, 2],
+    "local_positive_evidence": "새 /tmp PostgreSQL·공식 API·실제 NOWAIT 행 잠금·기존 서명 종료 API commit 뒤 slot 재조회",
+    "runtime_evidence": "engine/유지보수/독립 종료 source는 명시적 합성 fixture; 실제 GPU 반환이나 fence 권한 아님"
+  },
+  "whole_suite": {"collected": 35270, "executed": 0, "passed": 0, "previous35250_IDs_preserved": true, "new_IDs": 20, "earlier_passes_not_added": true},
+  "static_checks": {"ruff_and_format_product_TEST_files": 5, "mypy_source_files": 3, "original_handoff_hashes": 11, "frozen_local_SHA": 45, "baseline_SQL_SHA": 53, "SQL001_067_or_lock_changes": 0},
+  "excluded_provisional_results": [
+    "예비9통과/1실패가 사용자 추론 no-store 누락을 재현; 기존 미들웨어 prefix를 보정했고 테스트 조건은 유지",
+    "첫 보정 예비30통과는 최종 수에 미가산",
+    "응답 철회/사후 backend 철회까지 결합하던 첫311 관련 실행을 계약 검토로 명시 중단; coordinator exit130·pytest3개 exit2와 부분 JUnit 보존·미가산",
+    "실행 신원만 고정하는 최종 의미의 예비16통과도 최종311에 미가산"
+  ],
+  "actual": {"cluster_reads": 0, "cluster_mutations": 0, "pilot_installations": 0, "production_incident_or_accounting_writes": 0, "source_rotations": 0, "host_or_service_changes": 0, "GPU_API_calls": 0, "reboots": 0},
+  "authority": {"historical_usage_verified": false, "fencing_verified": false, "device_reaccepted": false, "physical_return_verified": false, "reservation_released": false, "credit_hold_released": false, "settlement_approved": false, "execution_enabled": false, "new_invocation_slot_release_authority": false},
+  "preservation": {"original92_SHA_pairs_with_durable_backup": true, "original_raw_mutation_or_deletion": 0, "key_or_FD_reconstruction": 0, "preserved35DB_started_or_migrated": false, "remaining_tmp_PostgreSQL": 0},
+  "private_audit": {
+    "directory": ".local/regression-evidence/incident-invocation-cut-final-20261104",
+    "audit_sha256": "5ee85236ee00dfcb59ee2a5fc33fb1f990715fa54c7242d6731edca7df99c951",
+    "references": 18,
+    "cancelled_run_artifacts_preserved_separately": true,
+    "shard_JUnit_sha256": ["648019008ff5d8a4e4d0f022fa18701229571736c3359af3fd6294d36705fc97", "9a10afd003e6d55929b7dab82b11ceb90c7391dd1068a1d59f4586831ed416b5", "beae12891237ed54bf4ee97289e7873d7487af882bf204c4b5e339d46c254329"],
+    "summary_sha256": "2ee2825be3e0b24feb24c6eb80d29def5ddab0956928f15d3cc37608e9af6a9d",
+    "terminal_sha256": "146236e4b63eb02ced54216a3e5f0f0014af6465514af342d2c31f990b18a46c"
+  },
+  "remaining": [
+    "실제 guard/기발행 명령/구세대 host 경로·유지보수 신원·driver probe를 결합한 현재 장치 재수용",
+    "호출 실행 cut을 포함한 독립 최종 심사·기존 중앙 운영 부담/hold/quota/호출 slot 원자 사고 종결과 별도 종결 projection",
+    "필요한 공급·내구 key·보존 DB/원문 복구 준비·현재 환경/영향/승인 대조와 같은 장치 실제 복구",
+    "실제 새 GPU 비영 정상 정산/지원 다중노드→동일 P2 공식 여정→P3 복원/운영/RC·최종 고정 전수"
+  ]
+}

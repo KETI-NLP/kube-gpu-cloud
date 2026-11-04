@@ -5,6 +5,7 @@ from gpu_platform_evidence import incident_driver as driver
 from gpu_platform_evidence import incident_maintenance as maintenance
 from gpu_platform_evidence import incident_reboot as reboot
 
+from gpu_platform.adapters.postgres.serving_incident_invocations import exposure
 from gpu_platform.domain.models import Problem
 from gpu_platform.domain.serving_incident_scope import registered_scope
 
@@ -206,6 +207,7 @@ class ServingIncidents:
             credit_hold=hold,
             buckets=buckets,
             commands=commands,
+            invocation_exposure=exposure(self.c, group),
             group_event_head=head,
             evidence_counts=evidence,
             registered_device_scope=registered_scope(group, rows, reservation["gpu"]),

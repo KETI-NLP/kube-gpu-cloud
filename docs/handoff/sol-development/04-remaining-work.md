@@ -1,6 +1,24 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 자체 driver probe 보존·독립 검토와 관련258통과
+## v0.829 후속 현재 — 호출 실행 cut 고정과 관련311통과
+
+2026-11-04 · 기반 `2298fa3f` / schema067 유지.
+[구현·한계·다음](../../design/incident-invocation-cut.md) · [검증](../../evidence/incident-invocation-cut-2026-11-04.json).
+기존 사고 target에 점유 호출/원래 backend 실행 신원을 추가·실제 상태 변화의 낡은 계획 거절·
+같은 사고 재계획과 intent→backend 잠금/재조회 경합을 연결했다. 응답 철회/사후 backend 철회는
+불필요한 재유지보수 조건으로 삼지 않으며 slot·Credit·예약은 해제하지 않는다.
+사용자 추론 API no-store 누락을 보정·현재 권한/원래 역사/무선행 읽기 유지다.
+관련12전체파일311수집/실행/통과·신규20·실패/오류/skip/중복0·정확 ID/2,306 SHA·Ruff5/mypy3이다.
+전체35,270수집만·예비/계약 수정 중단/과거 통과 미가산·실제 cluster/GPU/제품 회계0이다.
+원래92/SQL001..067/lock·원본11/동결45·보존35DB 비기동/잔여 임시PG0 유지다.
+
+다음은 **실제 guard/구세대 발행 경로·유지보수/driver 장치 재수용→호출 실행 cut을 포함한 독립 최종
+심사·기존 중앙 운영 부담/hold/quota/호출 slot 원자 사고 종결과 별도 종결 projection**이다.
+필요 공급·내구 key·보존 DB/원문 복구와 현재 영향·기존 승인을 대조해 같은 장치 실제 복구를 수용한다.
+이어 실제 새GPU 비영 정상 정산/다중노드→동일P2→P3/RC를 마친다. 정상 정산 위장/임의 해제·
+완료 조사/공급/전수·routine 승인 반복 gate0·전체 목표 active다.
+
+## v0.829 후속 이력 — 자체 driver probe 보존·독립 검토와 관련258통과
 
 2026-11-04 · 기반 `563f5c42` / schema067 유지.
 [구현·한계·다음](../../design/incident-driver-probe.md) · [검증](../../evidence/incident-driver-probe-2026-11-04.json).

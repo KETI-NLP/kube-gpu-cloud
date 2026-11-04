@@ -1,4 +1,24 @@
-# v0.829 후속 현재 — 사고 복구용 자체 CUDA context 검증과 공식 원문 심사
+# v0.829 후속 현재 — 사고 호출 실행 cut과 사용자 추론 캐시 금지
+
+2026-11-04 · 기반 `2298fa3f` / schema067 유지.
+[계약·경합·다음](incident-invocation-cut.md) · [검증](../evidence/incident-invocation-cut-2026-11-04.json).
+원래 점유 호출 ID/상태·engine witness SHA·불변 backend 신원을 사고 target에 포함했다.
+intent→backend 잠금/slot 재조회로 늦은 확정·독립 종료와 경합하고, 실제 상태 변경의 낡은 plan은 거절한다.
+응답 철회/사후 backend 철회만으로 유지보수를 다시 요구하지 않으며 payload/출력/자격은 공개하지 않는다.
+사용자 추론 API prefix의 no-store 누락을 재현·기존 header 미들웨어로 보정·body 선행 읽기0이다.
+고정 관련12전체파일 **311수집/실행/통과**·신규20·실패/오류/skip/중복0·정확 ID/JUnit·전후2,306 SHA·
+Ruff/format5·mypy3이다. 전체 **35,270수집만/전수 실행·통과0**·이전35,250 ID 보존이다.
+예비 실패/30통과·계약 수정 중단/부분 결과·최종 의미 예비16은 미가산이다.
+새 `/tmp` PG/API·행 잠금·기존 서명 종료 API는 실제 로컬이며 engine/host/종료 source는 합성이다.
+실제 cluster 조회/설치·GPU/reboot·제품 회계 변경0·기존 Unknown/예약/hold·원래92/SQL/lock/원본·동결/보존35DB 유지다.
+
+다음 필수는 **실제 guard·구세대 명령/host 경로·유지보수/driver의 장치 재수용 결합→호출 cut을 포함한
+독립 최종 심사·기존 중앙 운영 부담/hold/quota/slot 원자 사고 종결과 별도 종결 projection**이다.
+필요 공급·내구 key·보존 자료 복구와 현재 환경/영향·기존 승인을 대조해 같은 장치 실제 복구를 수용하고,
+실제 새GPU 비영 정상 정산/다중노드→동일P2→P3/RC로 진행한다. 정상 ReleaseVerified/Settled 위장·
+임의 해제/별칭 우회·완료 gate/routine 승인 반복0·첫 배포판과 전체 목표는 미완료·active다.
+
+# v0.829 후속 이력 — 사고 복구용 자체 CUDA context 검증과 공식 원문 심사
 
 2026-11-04 · 기반 `563f5c42` / schema067 유지.
 [계약·제한·다음](incident-driver-probe.md) · [검증](../evidence/incident-driver-probe-2026-11-04.json).

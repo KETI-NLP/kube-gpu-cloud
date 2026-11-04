@@ -3,6 +3,9 @@
 2026-11-04 · 기반 `563f5c42` · v0.829 후속 / schema067 유지.
 [유지보수 이력](incident-maintenance-history.md) · [중앙 실행 격리](incident-launch-quarantine.md).
 
+후속 [호출 slot 현재 cut](incident-invocation-cut.md)은 원래 미확정 호출 실행 신원을 사고 계획에
+포함한다. 응답 철회 같은 실행과 무관한 metadata 변경만으로 유지보수/probe를 다시 요구하지 않는다.
+
 현재 사고의 driver 재수용 판단에 필요한 자체 context 검증을 공식 API/client/CLI와
 노드 실행기에 연결했다. 새 context의 제한된 메모리 동작과 정리가 성공했다는 기록이며,
 과거 실행 종료·노드 fence·장치 전체 반환이나 사용자 GPU 정산을 대신하지 않는다.

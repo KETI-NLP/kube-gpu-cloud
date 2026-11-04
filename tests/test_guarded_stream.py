@@ -138,7 +138,17 @@ def test_frame_and_total_budget(fast, monkeypatch):
     assert len(state.sent) <= 1
 
 
-@pytest.mark.parametrize("path", ["/api/v1/cluster-reader/a", "/internal/v1/runtime-program:read"])
+@pytest.mark.parametrize(
+    "path",
+    [
+        "/api/v1/cluster-reader/a",
+        "/internal/v1/runtime-program:read",
+        "/api/v1/user-serving-deployments/a/incident",
+        "/api/v1/user-serving-deployments/a/incident/maintenance",
+        "/api/v1/user-serving-deployments/a/incident/driver-probe",
+        "/api/v1/user-serving-deployments/a/invoke",
+    ],
+)
 def test_private_header_middleware_does_not_prefetch_or_buffer(path):
     async def scenario():
         entered = asyncio.Event()
