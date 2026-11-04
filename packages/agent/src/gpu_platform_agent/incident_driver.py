@@ -74,6 +74,43 @@ def run_child(fd, binding, node):
     return contract.result(decode_json(result.stdout, "driver probe result"), binding)
 
 
+def device_access(binding):
+    """Check this process's actual device access, not host visibility or CAPs.
+
+    A host mount/PID namespace does not move a helper out of its device cgroup.
+    Only open/close our own FDs; no IOCTL, CUDA call, permission or cgroup change.
+    Success is a precondition, never evidence of physical return or readmission.
+    """
+    devices = [("nvidiactl", 195, 255), ("nvidia-uvm", None, 0)] + [
+        ("nvidia" + str(row["minor"]), row["major"], row["minor"]) for row in binding["devices"]
+    ]
+    try:
+        with opened("/dev", directory=True) as root:
+            directory = os.fstat(root)
+            require(stat.S_ISDIR(directory.st_mode) and directory.st_uid == 0)
+            require(not directory.st_mode & 0o022)
+            for name, major, minor in devices:
+                fd = os.open(
+                    name,
+                    os.O_RDWR | os.O_NONBLOCK | os.O_NOFOLLOW | os.O_CLOEXEC,
+                    dir_fd=root,
+                )
+                try:
+                    info = os.fstat(fd)
+                    require(stat.S_ISCHR(info.st_mode) and info.st_uid == 0 and info.st_nlink == 1)
+                    require(major is None or os.major(info.st_rdev) == major)
+                    require(os.minor(info.st_rdev) == minor)
+                    require(
+                        file_identity(os.stat(name, dir_fd=root, follow_symlinks=False))
+                        == file_identity(info)
+                        == file_identity(os.fstat(fd))
+                    )
+                finally:
+                    os.close(fd)
+    except (OSError, ValueError):
+        raise ValueError("IncidentDriverDeviceAccessUnavailable") from None
+
+
 def probe(directory, binding, key, remote, *, create=False):
     require(type(remote) is DriverProbeRemote)
     require(public_key(key) == binding["public_key"])
@@ -96,6 +133,7 @@ def probe(directory, binding, key, remote, *, create=False):
             identity = file_identity(os.fstat(fd))
             require(_library_sha256(fd) == binding["library_sha256"])
             require(remote.view() == view)
+            device_access(binding)  # Reject confinement BEFORE the durable CUDA dispatch.
             journal.append("DriverProbeDispatch", payload=dict(nonce=str(uuid4())))
             require(os.getpid() == pid)
             value = run_child(fd, binding, node)

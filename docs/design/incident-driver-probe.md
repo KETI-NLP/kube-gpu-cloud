@@ -3,6 +3,12 @@
 2026-11-04 · 기반 `563f5c42` · v0.829 후속 / schema067 유지.
 [유지보수 이력](incident-maintenance-history.md) · [중앙 실행 격리](incident-launch-quarantine.md).
 
+최신 [source 전환과 실제 진단](incident-source-transition-current-probe.md)은 양 GPU의 별도 실제 CUDA 진단과
+장치 접근 실패를 구분한다. 제품 부모에 `/dev` dirfd·대상/control/UVM의 실제 RW 접근·문자 장치/신원 검사를
+추가해 CUDA Dispatch 전에 거절한다. 거절은 sequence0을 보존하며 기존 Dispatch 재발행 금지는 유지한다.
+관련199통과/신규14이고, 실제 설치본967에는 이 사전 검사 보정이 아직 공급되지 않았다.
+실제 별도 진단2건은 서명 driver journal과 중앙 수용을 대신하지 않는다.
+
 후속 [호출 slot 현재 cut](incident-invocation-cut.md)은 원래 미확정 호출 실행 신원을 사고 계획에
 포함한다. 응답 철회 같은 실행과 무관한 metadata 변경만으로 유지보수/probe를 다시 요구하지 않는다.
 

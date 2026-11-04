@@ -1,4 +1,24 @@
-# v0.829 후속 현재 — 양 노드 실제 After와 workstation1 복구
+# v0.829 후속 현재 — source 전환과 양 GPU 진단
+
+2026-11-04 · 기반 `4b5d6ec6` / schema067 유지.
+[구현·실제 결과·다음](incident-source-transition-current-probe.md) · [검증](../evidence/incident-source-transition-current-probe-2026-11-04.json).
+원래 source4개를 공식 CAS9→10으로 전환·구 자격401/동일 요청 replay·기존82/새119파일과 불변 이력을 대조했다.
+원래 After2를 중앙 `KernelTransitionsRetained/current=true`에 보존·현재 source 전환/driver 입력2개를 연결했다.
+첫 임시 token 경로 거절은 같은 키/요청으로 재개했고, 첫 비GPU helper probe의 실패 Dispatch는 보존했다.
+제품에 실제 장치 FD 접근의 Dispatch 전 검사를 추가·관련5전체파일 **199수집/실행/통과·신규14**다.
+전체 **35,461수집만/전수 실행0**·2,440 SHA·Ruff/format2·mypy1·감사182참조를 대조했다.
+
+workstation1의 복구 전 탐지에 묶인 Pending toolkit Pod1을 UID 조건 교체·원래 DaemonSet의 정상 Ready를 확인했다.
+자격/키 없는 별도 실제 CUDA 진단은 TITAN RTX/GB10 모두 자기 context·4KiB 검증/정리7호출에 성공했다.
+이 진단2건은 적격 서명 driver journal이 아니며 pytest 통과에 가산하지 않는다. 새 사전 검사도 아직 노드 미공급이다.
+GPU1 Pod 계획은 기존 guard가 생성 전 거절·guard/RBAC/CR 수정·추가 reboot/reset0이다.
+원래 예약2/hold180/slot0·재무는 같고 자기11UID 정리/quota0·DB5 Ready/Longhorn10 healthy다.
+
+다음은 **적격 실제 driver journal·독립 최종 심사와 기존 중앙 운영 부담/hold/quota/slot 원자 사고 종결**이다.
+현재 관리자1개를 자기 심사로 넘기지 않으며 정식 신원/심사 경로를 보완한다. 실제P1 비영 정상 정산/다중노드→
+같은 설치P2→P3/고정RC가 남아 있다. 완료 source/Before/reboot/백업·진단은 반복하지 않고 전체 목표는 active다.
+
+# v0.829 후속 이력 — 양 노드 실제 After와 workstation1 복구
 
 2026-11-04 · 기반 `3a491933` / schema067 유지.
 [실제 범위·복구·다음](incident-kernel-transitions.md) · [검증](../evidence/incident-kernel-transitions-2026-11-04.json).

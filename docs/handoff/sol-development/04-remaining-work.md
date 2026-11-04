@@ -1,6 +1,22 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 양 노드 실제 After와 workstation1 복구
+## v0.829 후속 현재 source 전환과 양 GPU 진단
+
+2026-11-04 · 기반 `4b5d6ec6` / schema067 유지.
+[구현·실제 결과·다음](../../design/incident-source-transition-current-probe.md) · [검증](../../evidence/incident-source-transition-current-probe-2026-11-04.json).
+공식 source4개 CAS9→10·구 자격401/동일 요청 replay와 원래 After2의 중앙 보존/current를 완료했다.
+현재 source 전환/driver 입력2개는 준비됐지만 적격 driver receipt와 cut은 없다.
+장치 FD 접근을 CUDA Dispatch 전에 검사하도록 보정·관련199통과/신규14·전체35,461수집만이다.
+복구 전 탐지에 묶인 workstation1 Pending toolkit1을 같은 DaemonSet으로 교체·정상 검증/Ready를 확인했다.
+별도 자격/키 없는 실제 CUDA 진단은 양 GPU에서 자기 context·4KiB 검증/정리에 성공했으나 중앙 제출용 서명 journal은 아니다.
+실패한 기존 Dispatch 보존·GPU1 Pod dry-run 거절·guard/RBAC 변경0·원래 예약2/hold180/slot0 유지다.
+자기11UID 정리/quota0·DB5/Longhorn10·원문/SQL/lock/동결/보존35DB 보존을 대조했다.
+
+다음 구현·시험은 적격 실제 driver journal의 현재 권한/source10 결속, 정식 신원/독립 최종 심사,
+기존 중앙 운영 부담/hold/quota/호출 slot 원자 사고 종결이다. 관리자1개를 자기 심사로 우회하지 않는다.
+이어 실제P1 비영 정상 정산/다중노드→같은 설치P2→P3/고정RC를 수용한다. 완료 회전/Before/reboot/백업·진단 반복0이다.
+
+## v0.829 후속 이력 양 노드 실제 After와 workstation1 복구
 
 2026-11-04 · 기반 `3a491933` / schema067 유지.
 [실제 범위·복구·다음](../../design/incident-kernel-transitions.md) · [검증](../../evidence/incident-kernel-transitions-2026-11-04.json).

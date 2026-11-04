@@ -1,6 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 양 노드 실제 After와 workstation1 복구
+## v0.829 후속 현재 source 전환과 양 GPU 진단
+
+2026-11-04 · [구현·실제 결과·다음](incident-source-transition-current-probe.md) · [검증](../evidence/incident-source-transition-current-probe-2026-11-04.json).
+원래 source4개9→10·구 자격 거절·원래 After2의 중앙 보존과 현재 입력을 연결했다.
+비GPU helper의 실제 장치 EPERM을 확인해 Dispatch 전 FD 검사를 보정·관련199통과/신규14·전체35,461수집만이다.
+workstation1의 복구 전 driver 탐지 실패에 묶인 toolkit Pod1은 원래 DaemonSet의 정상 재검증으로 복귀했다.
+자격/키 없는 별도 CUDA 진단은 양 GPU의 자기 context·4KiB 검증/정리에 성공했다. 이를 적격 driver journal이나
+사고/정상 정산으로 바꾸지 않는다. 실패 Dispatch 보존·guard 유지·원래 예약2/hold180/slot0·자기11UID 정리다.
+다음은 적격 실제 journal/독립 최종 심사/기존 중앙 원자 사고 종결이며 관리자1개를 자기 승인으로 우회하지 않는다.
+그 뒤 실제P1 비영 정상 정산/다중노드→동일P2→P3/고정RC다. 완료 source 회전·유지보수·진단/백업 반복 gate0이다.
+
+## v0.829 후속 이력 양 노드 실제 After와 workstation1 복구
 
 2026-11-04 · [실제 범위·원인·복구](incident-kernel-transitions.md) · [검증](../evidence/incident-kernel-transitions-2026-11-04.json).
 원래 Prepared에서 양 노드 단회 정상 reboot와 원래 journal의 실제 After2를 연결했다.

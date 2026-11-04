@@ -4,6 +4,11 @@
 [유지보수 원문](incident-maintenance-history.md) · [driver 검증](incident-driver-probe.md) ·
 [실제 admission 관측](incident-admission-observation.md).
 
+최신 [실제 전환·현재 진단](incident-source-transition-current-probe.md)에서 원래 source4개를 공식9→10으로
+전환하고 구 자격401·불변9/10세대와 원래 After2 중앙 보존/current를 대조했다.
+현재 `source_handover_ready=true`·입력2개지만 적격 driver receipt와 `readmission_cut`은 아직 없다.
+별도 실제 CUDA 성공을 이 누락을 메우는 서명 journal로 취급하지 않는다.
+
 사고 유지보수 전후의 allocation·release source를 불변 등록 이력과 현재 등록 행으로 대조한다.
 단순한 boot 값 수정은 source 세대 교체로 취급하지 않는다.
 원래 source 자격의 교체·철회와 현재 키의 driver 기록을 같은 실행에 연결한 입력은

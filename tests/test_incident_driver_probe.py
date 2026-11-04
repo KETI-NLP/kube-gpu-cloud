@@ -5,6 +5,7 @@ import ctypes as c
 import hashlib
 import json
 import os
+import stat
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
@@ -132,6 +133,8 @@ def driver_case(h, maintenance_case, monkeypatch, tmp_path):
 
     monkeypatch.setattr(native, "opened", fixture_elf)
     monkeypatch.setattr(native, "persistent_store", lambda journal: journal._paths_current())
+    # No real device FD, CUDA call or cgroup permission is used by this fixture.
+    monkeypatch.setattr(native, "device_access", lambda binding: None)
     monkeypatch.setattr(
         native.native,
         "host_snapshot",
@@ -246,6 +249,157 @@ def test_current_revocation_after_context_create_still_destroys_owned_context(sa
     with pytest.raises(ValueError):
         cuda.exercise(library, binding, current)
     assert "cuMemAlloc_v2" not in library.calls and library.calls[-1] == "cuCtxDestroy_v2"
+
+
+@pytest.mark.parametrize(
+    "fault",
+    [
+        None,
+        "directory-owner",
+        "directory-writable",
+        "missing",
+        "denied",
+        "symlink",
+        "regular",
+        "owner",
+        "hardlink",
+        "major",
+        "minor",
+        "replaced",
+        "fd-changed",
+    ],
+)
+def test_device_access_checks_real_FD_rights_and_identity_without_CUDA(
+    sample_binding, monkeypatch, fault
+):
+    actual_os = os
+    calls, opened_fds, closed_fds = [], [], []
+    infos = {}
+
+    def info(mode, inode, major=195, minor=0):
+        return SimpleNamespace(
+            st_mode=mode,
+            st_uid=0,
+            st_dev=11,
+            st_ino=inode,
+            st_nlink=1,
+            st_size=0,
+            st_mtime_ns=1,
+            st_ctime_ns=1,
+            st_rdev=actual_os.makedev(major, minor),
+        )
+
+    root = info(stat.S_IFDIR | 0o755, 71)
+    if fault == "directory-owner":
+        root.st_uid = 123
+    if fault == "directory-writable":
+        root.st_mode |= 0o002
+
+    @contextmanager
+    def directory(path, *, directory):
+        assert path == "/dev" and directory
+        yield 71
+
+    def opening(name, flags, *, dir_fd):
+        assert dir_fd == 71 and flags == (
+            actual_os.O_RDWR | actual_os.O_NONBLOCK | actual_os.O_NOFOLLOW | actual_os.O_CLOEXEC
+        )
+        calls.append(name)
+        if fault in {"missing", "denied", "symlink"} and name == "nvidia0":
+            raise OSError({"missing": 2, "denied": 1, "symlink": 40}[fault], "TEST")
+        fd = 72 + len(opened_fds)
+        opened_fds.append(fd)
+        major, minor = {"nvidiactl": (195, 255), "nvidia-uvm": (237, 0), "nvidia0": (195, 0)}[name]
+        observed = info(stat.S_IFCHR | 0o666, fd, major, minor)
+        if name == "nvidia0":
+            if fault == "regular":
+                observed.st_mode = stat.S_IFREG | 0o666
+            if fault == "owner":
+                observed.st_uid = 123
+            if fault == "hardlink":
+                observed.st_nlink = 2
+            if fault == "major":
+                observed.st_rdev = actual_os.makedev(196, 0)
+            if fault == "minor":
+                observed.st_rdev = actual_os.makedev(195, 1)
+        infos[fd] = name, observed
+        return fd
+
+    observations = {}
+
+    def fstat(fd):
+        if fd == 71:
+            return root
+        name, observed = infos[fd]
+        observations[fd] = observations.get(fd, 0) + 1
+        if fault == "fd-changed" and name == "nvidia0" and observations[fd] > 1:
+            return SimpleNamespace(**(vars(observed) | dict(st_ino=999)))
+        return observed
+
+    def path_stat(name, *, dir_fd, follow_symlinks):
+        assert dir_fd == 71 and follow_symlinks is False
+        observed = next(i for n, i in infos.values() if n == name)
+        if fault == "replaced" and name == "nvidia0":
+            return SimpleNamespace(**(vars(observed) | dict(st_ino=999)))
+        return observed
+
+    monkeypatch.setattr(native, "opened", directory)
+    monkeypatch.setattr(
+        native,
+        "os",
+        SimpleNamespace(
+            open=opening,
+            close=closed_fds.append,
+            fstat=fstat,
+            stat=path_stat,
+            major=actual_os.major,
+            minor=actual_os.minor,
+            **{
+                n: getattr(actual_os, n)
+                for n in ("O_RDWR", "O_NONBLOCK", "O_NOFOLLOW", "O_CLOEXEC")
+            },
+        ),
+    )
+    if fault is None:
+        assert native.device_access(sample_binding) is None
+    else:
+        with pytest.raises(ValueError, match="^IncidentDriverDeviceAccessUnavailable$"):
+            native.device_access(sample_binding)
+    assert closed_fds == opened_fds  # Including the failing identity's FD.
+    assert calls == (
+        []
+        if fault in {"directory-owner", "directory-writable"}
+        else ["nvidiactl", "nvidia-uvm", "nvidia0"]
+    )
+
+
+def test_device_confinement_rejects_before_dispatch_and_empty_journal_can_resume(
+    h, driver_case, monkeypatch
+):
+    f = driver_case
+    path, binding, key, remote = (
+        f["paths"][0],
+        f["bindings"][0],
+        f["case"]["keys"][0],
+        f["remotes"][0],
+    )
+    before = accounting(h)
+
+    def denied(_):
+        raise ValueError("IncidentDriverDeviceAccessUnavailable")
+
+    monkeypatch.setattr(native, "device_access", denied)
+    with pytest.raises(ValueError, match="DeviceAccessUnavailable"):
+        native.probe(path, binding, key, remote, create=True)
+    with SignedDispatchJournal(path, binding, key, contract=contract) as journal:
+        assert journal.state()["sequence"] == 0 and journal.bundle()["records"] == []
+    with pytest.raises(ValueError, match="DeviceAccessUnavailable"):
+        native.probe(path, binding, key, remote)
+    assert f["libraries"] == [] and accounting(h) == before
+    monkeypatch.setattr(native, "device_access", lambda _: None)
+    bundle = native.probe(path, binding, key, remote)  # Same empty store, no CUDA was dispatched.
+    assert contract.replay(bundle, binding, public_key(key))["sequence"] == 2
+    assert len(f["libraries"]) == 1 and accounting(h) == before
 
 
 @pytest.mark.parametrize("failure", ["timeout", "post-check", "dispatch-reply", "result-reply"])
