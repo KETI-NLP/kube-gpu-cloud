@@ -4,6 +4,9 @@
 [기존 driver journal](incident-driver-probe.md) · [직전 실제 결과](incident-source-transition-current-probe.md).
 [이번 검증](../evidence/incident-driver-source-read-2026-11-04.json).
 
+후속 실제 수용: [968 공급·양 GPU source 서명 journal·중앙 보존](incident-source-driver-acceptance.md).
+아래 미공급 표기는 이 구현 단계의 이력이다. 다음 실제 단계는 독립 최종 심사/기존 중앙 사고 종결이며 공급을 반복하지 않는다.
+
 노드의 정식 driver 검증 부모가 관리자 토큰을 받아야 했던 경로에 최소 읽기 위임을 추가했다.
 노드는 기존 release source 자격을 원래 영속 파일에서 읽고, 자기 노드의 현재 입력만 조회한다.
 기존 서명 journal·중앙 보존·독립 심사 경로는 유지한다. 읽기 위임은 GPU 실행·fence·예약/Credit 해제 권한이 아니다.

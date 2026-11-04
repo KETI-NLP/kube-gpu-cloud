@@ -1,0 +1,100 @@
+{
+  "date": "2026-11-04",
+  "source_commit": "a5fa1cee",
+  "schema": "067",
+  "supply": {
+    "product_wheels": 7,
+    "dependency_wheels": 31,
+    "payload_files": 968,
+    "payload_sha256": "e23adc1b375508e28d76387095e1f2928557a860cd16865d18564142781caef0",
+    "offline_build": true,
+    "previous_image_tags_preserved": 142,
+    "TLS_import_bytes": 124962633,
+    "image_ref_and_content_and_CPU_smoke_verified": true,
+    "existing_central_targets_UID_RV_CAS": 5,
+    "central_Ready_deployments": 3,
+    "user_serving_worker_replicas": 0,
+    "all_non_release_Secret_material_preserved": true,
+    "node_architectures": ["amd64", "arm64"],
+    "V6_artifacts_each": 45,
+    "new_inactive_prefix_only": true,
+    "native_daemon_started": false
+  },
+  "verification": {
+    "installed_related_full_files": 12,
+    "installed_collected": 375,
+    "installed_executed": 375,
+    "installed_passed": 375,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "duplicates": 0,
+    "shard_passed": [34, 119, 84, 138],
+    "same_IDs_as_source375": true,
+    "new_test_IDs_in_supply_increment": 0,
+    "installed_product_source_bridge": false,
+    "source_SHA_pairs": 4966,
+    "previous_full_collection_only": 35495,
+    "full_collected_this_supply_increment": 0,
+    "full_executed": 0,
+    "full_passed": 0,
+    "source375_and_installed375_not_summed": true,
+    "fresh_tmp_PostgreSQL_only": true
+  },
+  "actual": {
+    "GPU_nodes": [
+      {"node": "workstation1", "GPU": "TITAN RTX", "libcuda": "610.43.02", "journal_sequence": 2},
+      {"node": "spark-6bd6", "GPU": "GB10", "libcuda": "580.178.04", "journal_sequence": 2}
+    ],
+    "official_installed_plan_source_read_run_status": true,
+    "TEST_injection": false,
+    "current_TLS_CA_node_device_boot_After_plan_source10_rechecked": true,
+    "existing_source_bearer_and_private_key_read_in_place_only": true,
+    "administrator_credential_sent_to_GPU_node": false,
+    "own_context_bytes_each": 4096,
+    "all_seven_CUDA_calls_status_zero_each": true,
+    "source_signed_qualified_journals": 2,
+    "central_receipt_id": "26331342-32ce-4411-a6b5-ca6501a0db7d",
+    "central_state": "DriverProbeRetained",
+    "same_idempotency_key_replay_identical": true,
+    "probe_current": true,
+    "source_handover_ready": true,
+    "source_and_driver_cut_ready": true,
+    "current_native_fence_verified": false,
+    "independent_review": false,
+    "incident_financial_disposition": false,
+    "normal_user_execution_nonzero_settlement_accepted": false
+  },
+  "preservation": {
+    "original_failed_Dispatch1_preserved_read_only": true,
+    "old967_payload_preserved_both_nodes": true,
+    "source9_and10_files_preserved": 201,
+    "temporary_UIDs_cleaned": 9,
+    "system_Pods_and_quota_used_zero": true,
+    "DBs_Ready": 5,
+    "Longhorn_healthy_three_replica_volumes": 10,
+    "original_Unknown_financial_rows_preserved": true,
+    "GPU_reserved": 2,
+    "hold_microcredits": "180",
+    "slots": 0,
+    "source_rotation_reset_reboot_driver_guard_RBAC_schema_change": false,
+    "SQL001_067_uvlock_original11_frozen45_original92_preserved": true,
+    "preserved35DB_started": false
+  },
+  "preliminary_results_separate": [
+    "post-build parent import-path error; verified existing completed wheel installation without rerunning commands",
+    "prior native pair rejected for whole-payload mismatch before host installation; rebuilt current pairs without weakening checks",
+    "read-only CLI wrapper variable error before CLI start; fixed then repeated read-only query"
+  ],
+  "private_audit": {
+    "path": ".local/regression-evidence/incident-driver-source-supply-20261104/audit.json",
+    "sha256": "081749488053c3e7f649af890d39360b7a0a578e1ef334652f932346f81618b8",
+    "references": 219
+  },
+  "next": [
+    "official identity onboarding and contributor-separated independent final incident review",
+    "existing central atomic operator-borne unmeasured-use disposition, preserving historical Unknown/Gap",
+    "actual P1 normal nonzero GPU settlement and multinode/LWS, same-install P2, P3 and fixed RC"
+  ],
+  "goal_complete": false
+}

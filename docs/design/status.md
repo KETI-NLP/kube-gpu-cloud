@@ -1,4 +1,26 @@
-# v0.829 후속 현재 — driver 입력의 source 전용 읽기 구현
+# v0.829 후속 현재 — 양 GPU 실제 source 서명 driver 기록·중앙 보존
+
+2026-11-04 · 제품 `a5fa1cee` / schema067 유지.
+[실제 공급·수용·다음](incident-source-driver-acceptance.md) · [검증](../evidence/incident-source-driver-acceptance-2026-11-04.json).
+새968/7wheel·31의존과 native 양 아키텍처 설치물을 offline 생성했다. 설치본 관련12전체파일
+**375수집/실행/통과**·개발 제품 bridge0·직전 소스375와 같은 ID다. 신규ID0이며 두 통과 수를 합산하지 않는다.
+전체35,495는 직전 수집만이고 이번 전수 수집/실행0이다. 전후4,966 SHA·감사219참조를 대조했다.
+
+기존 중앙5대상을 UID/RV CAS 갱신·3 Ready/사용자 worker0을 유지하고, 양 노드 새 비활성 prefix에 설치했다.
+실제 TITAN RTX/GB10의 공식 `plan/run --source-read/status`가 기존 source10·현재 TLS/CA·After에 결속한
+서명 journal2·각 sequence2를 생성했다. 자기 context/4KiB 검증·정리7호출은 모두 status0이다.
+관리자 자격은 노드에 보내지 않았다. 기존 중앙 `DriverProbeRetained`·동일키 replay·current/cut을 확인했다.
+이는 독립 최종 심사·native fence·사고/정상 정산 또는 사용자 GPU 실행 수용이 아니다.
+
+기존967·source9/10의201파일·원래 실패 Dispatch1·원본/동결/SQL/lock·보존35DB를 보존했다.
+자기9UID 정리/quota0·DB5 Ready/Longhorn10 healthy/3복제이며 예약2/hold180/slot0·원장/Credit은 그대로다.
+추가 source 회전·reboot/reset·driver/guard/RBAC/schema 변경0이다. 예비 빌드 import/이전 pair 거절·조회 wrapper 오류도 별도 보존했다.
+
+다음 구현·시험은 **정식 신원 등록·기여자 분리된 최종 심사와 기존 중앙 운영 부담/hold/quota/slot 원자 사고 종결**이다.
+현재 관리자1개를 자기 심사나 임의 SQL로 우회하지 않는다. 이어 실제P1 비영 정상 정산/다중노드→동일P2→P3/고정RC다.
+완료 공급/source 회전/Before/reboot/백업/driver 진단을 반복하지 않으며 전체 목표는 active다.
+
+# v0.829 후속 이력 — driver 입력의 source 전용 읽기 구현
 
 2026-11-04 · 기반 `5fb9161a` / schema067 유지.
 [계약·실행 순서·다음](incident-driver-source-read.md) · [검증](../evidence/incident-driver-source-read-2026-11-04.json).

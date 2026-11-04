@@ -1,6 +1,15 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 driver 입력의 source 전용 읽기 구현
+## v0.829 후속 현재 양 GPU 실제 source 서명 driver 기록·중앙 보존
+
+2026-11-04 · [실제 공급·수용·다음](incident-source-driver-acceptance.md) · [검증](../evidence/incident-source-driver-acceptance-2026-11-04.json).
+968 설치본 관련375통과/개발 bridge0·기존 중앙 CAS·양 노드 비활성 공급 뒤 실제 TITAN RTX/GB10의
+공식 source-only 서명 journal2·자기4KiB 검증/정리와 기존 중앙 DriverProbeRetained/current/cut을 수용했다.
+source10을 그대로 쓰며 관리자 token 목적지를 넓히지 않았다. 기존 source9/10·실패 Dispatch·예약2/hold180/slot0은 보존했다.
+이는 독립 심사나 사고/정상 정산이 아니다. 다음은 정식 신원 등록·기여자 분리된 최종 심사와 기존 중앙 원자 사고 종결이다.
+완료한 source 회전·Before/reboot·공급/driver 진단을 새 gate로 반복하지 않는다. 실제P1→동일P2→P3/RC까지 유지한다.
+
+## v0.829 후속 이력 driver 입력의 source 전용 읽기 구현
 
 2026-11-04 · [구현·실행 순서·다음](incident-driver-source-read.md) · [검증](../evidence/incident-driver-source-read-2026-11-04.json).
 관리자 자격 복사를 없애기 위해 기존 source bearer에 자기 node 현재 입력만 읽는 5분 위임을 연결했다.
