@@ -97,7 +97,7 @@ def materialize(role, source, runtime, *, pod_uid, pod_name, namespace):
     require(
         config.get("profile") == "pilot"
         and type(config.get("schema_version")) is int
-        and config["schema_version"] == 67
+        and config["schema_version"] == 68
         and config.get("auth_mode") == "oidc-access-token"
         and config.get("runtime_mode") == "registered-agents-only"
     )

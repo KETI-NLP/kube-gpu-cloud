@@ -134,7 +134,7 @@ def prepare_secret(
     release = config.get("release")
     check(
         config.get("contract") == "gpu-platform-pilot-deployment/v1"
-        and config.get("schema_version") in {61, 62, 63, 64, 65, 66, SCHEMA_VERSION}
+        and config.get("schema_version") in {61, 62, 63, 64, 65, 66, 67, SCHEMA_VERSION}
         and isinstance(release, dict)
         and release.get("manifest_file") == "/runtime/release.json"
         and release.get("manifest_sha256") == hashlib.sha256(current_manifest_raw).hexdigest()
@@ -150,7 +150,7 @@ def prepare_secret(
         and config["schema_version"] == SCHEMA_VERSION
         else "original"
         if current_sha256 == expected_current_release_sha256
-        and config["schema_version"] in {61, 62, 63, 64, 65, 66, SCHEMA_VERSION}
+        and config["schema_version"] in {61, 62, 63, 64, 65, 66, 67, SCHEMA_VERSION}
         else None
     )
     check(state is not None, "PilotSecretReleaseDrift")

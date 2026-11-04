@@ -19,8 +19,8 @@ from gpu_platform.entrypoints.restore_database_audit import (
 from gpu_platform.entrypoints.restore_quarantine import _canonical, _file, _json, _sha
 
 SOURCE_SCHEMA_VERSION = 53
-SOURCE_SCHEMA_VERSIONS = frozenset({53, 62, 66})
-TARGET_SCHEMA_VERSION = 67
+SOURCE_SCHEMA_VERSIONS = frozenset({53, 62, 66, 67})
+TARGET_SCHEMA_VERSION = 68
 UPGRADE_SNAPSHOT_CONTRACT = "gpu-platform-restore-database-upgrade-snapshot/v1"
 NEW_EMPTY_TABLES = frozenset(
     {
@@ -59,13 +59,13 @@ def _check_profile():
 
 def _source_version(version):
     if type(version) is not int or version not in SOURCE_SCHEMA_VERSIONS:
-        raise ValueError("supported restore source schema must be 053 or 062 or 066")
+        raise ValueError("supported restore source schema must be 053 or 062 or 066 or 067")
     return version
 
 
 def _added_objects(version):
     _source_version(version)
-    if version == 66:
+    if version in {66, 67}:
         return frozenset(), frozenset()
     return (
         (NEW_EMPTY_TABLES, NEW_SEQUENCES)
@@ -145,7 +145,7 @@ def _historical_audit(dsn, source_schema_version=SOURCE_SCHEMA_VERSION):
     _source_version(source_schema_version)
     with psycopg.connect(dsn, row_factory=dict_row, connect_timeout=3) as connection:
         connection.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
-        if source_schema_version == 66:
+        if source_schema_version in {66, 67}:
             # Match the exported backup snapshot, independently of client/server time zones.
             # Older 053/062 snapshot fingerprints keep their original comparison convention.
             connection.execute("SET LOCAL TimeZone='UTC'")
@@ -259,7 +259,7 @@ def _current_audit(dsn, source_schema_version=SOURCE_SCHEMA_VERSION):
     _, new_sequences = _added_objects(source_schema_version)
     with psycopg.connect(dsn, row_factory=dict_row, connect_timeout=3) as connection:
         connection.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
-        if source_schema_version == 66:
+        if source_schema_version in {66, 67}:
             connection.execute("SET LOCAL TimeZone='UTC'")
         connection.execute("SET LOCAL lock_timeout='2s'")
         connection.execute("SET LOCAL statement_timeout='20s'")
@@ -268,7 +268,10 @@ def _current_audit(dsn, source_schema_version=SOURCE_SCHEMA_VERSION):
             raise RuntimeError("upgraded restore audit transaction is not read-only")
         migrations = verify_schema_connection(connection)
         tables = _table_state(
-            connection, legacy_access_targets=source_schema_version < 63, legacy_rate_window=True
+            connection,
+            legacy_access_targets=source_schema_version < 63,
+            legacy_rate_window=source_schema_version < 67,
+            legacy_incident_posting=True,
         )
         ledger = _ledger(connection)
         credit = _credit(connection)

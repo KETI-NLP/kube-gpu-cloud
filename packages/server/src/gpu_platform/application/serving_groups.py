@@ -233,12 +233,15 @@ class ServingGroupService:
             u.identity.authorize(actor, row["project_id"], "view")
             group = u.serving_groups.get(actor.tenant_id, deployment_id)
             if after is None:
+                resolved = u.serving_incidents.resolution(group["id"])
                 return public(
                     {
                         **{k: v for k, v in group.items() if k != "compiled_manifest"},
                         "endpoint_ready": False,
                         "release_verified": group["state"] == "Settled",
-                        "reservation_released": group["state"] in {"Stopped", "Settled"},
+                        "reservation_released": group["state"] in {"Stopped", "Settled"}
+                        or resolved is not None,
+                        **({"incident_resolution": resolved["body"]} if resolved else {}),
                     }
                 )
             rows = u.serving_groups.events(group["id"], after, limit + 1)

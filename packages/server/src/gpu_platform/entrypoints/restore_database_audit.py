@@ -33,7 +33,13 @@ def _dsn(path: Path):
     return value
 
 
-def _table_state(connection, *, legacy_access_targets=False, legacy_rate_window=False):
+def _table_state(
+    connection,
+    *,
+    legacy_access_targets=False,
+    legacy_rate_window=False,
+    legacy_incident_posting=False,
+):
     tables = connection.execute(
         """SELECT n.nspname AS schema_name,c.relname AS table_name
         FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
@@ -64,6 +70,14 @@ def _table_state(connection, *, legacy_access_targets=False, legacy_rate_window=
             ).fetchone():
                 raise ValueError("new launch allowance was changed during legacy restore upgrade")
             projection = "(to_jsonb(t)-'start_window_ms')"
+        if legacy_incident_posting and name == "control.credit_postings":
+            if connection.execute(
+                "SELECT 1 FROM control.credit_postings WHERE incident_position IS NOT NULL LIMIT 1"
+            ).fetchone():
+                raise ValueError(
+                    "incident disposition was created during historical restore upgrade"
+                )
+            projection = "(to_jsonb(t)-'incident_position')"
         rows = connection.execute(
             sql.SQL(
                 "SELECT {projection}::text AS body FROM {schema}.{table} AS t ORDER BY {projection}::text"

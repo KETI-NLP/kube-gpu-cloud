@@ -1,6 +1,21 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 신원 등록과 별도 심사자 연결 로컬 완료
+## v0.829 후속 현재 최종 사고 결정·중앙 원자 처리 로컬 완료
+
+2026-11-04 · 기반 `56ba0651` / schema068 추가.
+[계약·도구·다음 작업](../../design/incident-disposition.md) · [검증](../../evidence/incident-disposition-2026-11-04.json).
+공식 최종 사고 API/client/CLI와 기존 Credit/예약/slot·감사 원자 처리를 구현했다.
+새 /tmp DB 관련36전체파일 고유1,267수집/실행/통과·최종 실패/오류/skip/중복0이다.
+신규 사고40+기존068 migration 사례1·전체35,570수집만/전수 실행0·과거ID35,517유지/schema매개변수12변경이다.
+제품 소스 고정·시험 매개변수3파일 수정 뒤 설치 전체 재실행, 동일 SHA 통과 보존과 환경 누락 사례 재검증을
+구분했다. 예비 실패/skip/중단은 미가산이며 host/CUDA/cluster는 TEST다. 2,452 SHA·Ruff/format41·mypy18·감사66참조다.
+원래 Unknown/Gap·retirement와 다른 사고 보호를 유지하며 정상 측정 정산·물리 반환으로 승격하지 않는다.
+SQL001..067/lock·원본11/동결45/원래92·보존35DB를 유지했다. 실제 pilot은067·공급/계정/심사·예약/Credit·GPU 변경0이다.
+다음은 중앙 공급/격리 복원과
+기여자가 아닌 실제 플랫폼 관리자 심사→원래 사고 종결→실제P1→동일P2→P3/고정RC다.
+기존 완료 source/Before/reboot/reset/driver·변경 없는 node 설치는 반복하지 않는다.
+
+## v0.829 후속 이력 신원 등록과 별도 심사자 연결 로컬 완료
 
 2026-11-04 · 기반 `07ba32f3` / schema067 유지.
 [계약·운영 순서·다음](../../design/principal-registration.md) · [검증](../../evidence/principal-registration-2026-11-04.json).

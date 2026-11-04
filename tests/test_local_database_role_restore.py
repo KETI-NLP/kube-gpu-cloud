@@ -29,7 +29,7 @@ def inputs(tmp_path, pilot_role_database, private_pg_tools, *, stripped=False):
         private(tmp_path / "source.dsn", owner),
         private_pg_tools,
         bundle,
-        source_schema_version=67,
+        source_schema_version=68,
         profile="local",
     )
     return bundle, source["bundle_sha256"], principals

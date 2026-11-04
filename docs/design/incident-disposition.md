@@ -1,0 +1,85 @@
+# 원문 유실 사고의 최종 결정과 중앙 처리
+
+2026-11-04 · 기반 `56ba0651` · schema068 추가. [현재 상태](status.md).
+이는 운영 측이 미측정 사고를 부담하는 별도 복구 계약이다. 정상 측정 정산이나 과거 GPU 물리 반환 증명이 아니다.
+실제 pilot은 아직 schema067이며 이 구현을 공급하거나 실제 예약·Credit을 해제하지 않았다.
+
+## 최종 결정의 근거와 현재성
+
+기존 사고 접수·원래 실행 영구 retirement·서명된 Before/Dispatch/After 유지보수·source 전환·
+자기 context driver probe의 중앙 보존을 재사용한다. 고정된 운영자 transport에서 cluster/namespace/node UID,
+현재 boot와 architecture를 읽고 원래 장치 범위 및 서명 After와 대조한다. 결정 직전에 두 번 대조하고
+60초를 넘긴 트랜잭션은 거절한다. 이 GET 응답은 현재 신원 확인이지 종료·할당·fence 증명이 아니다.
+원래 커널의 종료 근거와 새 커널의 제한된 재수용 기록을 API404·관측 누락·timeout으로 대체하지 않는다.
+보존된 driver 기록에 임의 만료 시각을 붙여 같은 GPU 진단·재부팅을 반복하지 않는다.
+
+최종 심사자는 현재 활성 상태인 **플랫폼 관리자**여야 하며, 제출자·사고 접수자·source 등록자·
+관측 source 소유자·backend 승인 등 실행 근거 기여자와 달라야 한다. Rancher·Linux 관리자나
+더 높은 kubeconfig를 뜻하지 않는다. 단순 심사만 수행한 독립 관리자는 최종 심사도 할 수 있으며
+세 번째 관리자까지 요구하지 않는다. 등록 자체는 역할·OIDC 결속·자격 발급이나 심사 성공이 아니다.
+현재 권한은 멱등 재생 전에도 재검사한다. TEST 신원을 실제 독립 심사자로 사용하지 않는다.
+
+## 기존 회계와 원자성
+
+기존 `Credits.price`로 이미 닫힌 실제 ledger 구간만 가격화한다. 미측정 열린 구간의 종료 시각이나
+사용량을 만들지 않는다. 기존 `credit_postings`에 `IncidentDisposition` 비청구 표식과 사고 journal
+참조를 추가한다. 표식의 amount 0은 측정 사용량 0·운영 손실 0·예산 보조금이 아니다.
+미측정량은 Unknown, 운영 손실과 상한은 NULL로 보존한다. 기존 hold의 최초 금액을 손실 상한으로 쓰지 않는다.
+이미 확정된 실제 청구는 유지하고 해당 원래 attempt의 나머지 hold와 예약만 명시적으로 반환한다.
+
+원래 group journal·Credit·quota 예약·해당 호출 slot·감사·멱등 응답을 기존 잠금 순서 아래 한 트랜잭션으로
+처리한다. schema068의 deferred constraint는 최종 event, 현재 관리자 revision, 대상, 비청구 표식,
+Released hold/예약, slot 부재와 동일 결정의 감사를 함께 검사한다. 일부만 커밋하거나 감사를 누락하면 rollback한다.
+기존 SQL001..067은 바꾸지 않는다. 별도 회계 테이블이나 SQL 강제 해제 도구는 만들지 않는다.
+
+정상 정산이 먼저 끝나면 사고 접수가 거절된다. 사고 접수가 먼저면 늦은 정상 정산·새 관측 회계 변경은
+거절하고 기존 조회·멱등 재생·폐기 경로는 유지한다. 사고 처리 이후 늦은 성공 응답으로 원래 호출 결과를
+덮거나 slot을 되살릴 수 없다. 응답 유실 후에는 같은 요청으로 기존 영수증을 받는다.
+
+## 이력과 새 실행의 경계
+
+원래 workload/attempt의 Unknown, 사용량 Gap, 원래 invocation의 Issued/Unknown/Withheld 결과는
+그대로 둔다. 정상 `SettlementApproved`·위조 termination 영수증을 생성하지 않는다.
+group 조회에는 별도 `incident_resolution`과 `reservation_released=true`를 표시하되
+`release_verified=false`를 유지한다. 원래 실행은 계속 영구 retirement 상태다.
+원래 사고의 node quarantine만 해결하며 다른 사고·Unknown·tenant 예산 보호는 해제하지 않는다.
+같은 프로젝트·같은 원래 node 범위에 새 group을 준비할 수 있다는 로컬 시험은 실제 GPU 실행 수용을 뜻하지 않는다.
+
+호출 slot은 원래 backend와 LWS/cluster/namespace 결속, node 범위 또는 기존 공식 사용자 leader witness가
+원래 사고 범위를 덮는 경우에만 함께 처리한다. 범위 밖 외부 engine이나 backend 없는 slot은 이 사고 근거로
+반환하지 않으며 기존 별도 termination 절차를 따른다.
+
+## 공식 도구와 배포
+
+계획 조회: `gpuctl serving incident-resolution DEPLOYMENT_ID`.
+최종 결정: `gpuctl serving incident-resolve DEPLOYMENT_ID decision.json --revision REV --key UNIQUE_KEY`.
+대문자 값은 설명용 자리표시자다. 결정 파일은 조회한 `incident_id`, `plan_sha256`, `resolution_sha256`,
+고정 policy `operator-borne-unmeasured-usage/v1`, `reason`만 가진다. authority/fence boolean은 받지 않는다.
+HTTP는 기존 `/api/v1/user-serving-deployments/{id}/incident/resolution` GET과
+`/api/v1/user-serving-deployments/{id}/incident:resolve` POST다. 기존 If-Match·Idempotency-Key 및
+비공개 응답 `no-store` 계약을 유지한다.
+
+설치/check/backup/restore의 현재 schema는 068이다. 격리 복원 upgrade는 053/062/066/067에서 068을
+검사하고 기존 데이터 비교 시 새 nullable `incident_position`만 구분한다. 복원 quarantine은 유지한다.
+시험용 과거 schema helper는 새 `/tmp/gputest-*` DB로 제한하며 운영 downgrade 도구가 아니다.
+
+## 검증과 다음 작업
+
+[검증 기록](../evidence/incident-disposition-2026-11-04.json)에 최종 관련 회귀와 전체 수집을 구분한다.
+새 /tmp PostgreSQL에서 공식 API/client/CLI, 실제 DB 제약과 가격화·정산 경쟁·감사 실패·응답 유실·
+재시작·권한 철회·boot/source/재무 cut 변경을 시험한다. host/CUDA/cluster 및 서명자는 TEST다.
+다른 제품 소스의 이전 실행과 미수용 예비 결과는 최종 통과에 합산하지 않는다.
+같은 소스의 유효한 고유 사례는 SHA를 대조해 보존하고 재실행 결과와 중복 계산하지 않는다.
+
+관련36전체파일의 최종 고유1,267사례가 모두 통과했다. 신규 사고40와 기존 migration 매트릭스068
+사례1을 포함하며 전체35,570은 수집만 했다. 이전35,529 중35,517 ID는 같고 버전 매개변수12 변경은
+명시 대조했다. 초기 설치 거절 시험의 구버전 매개변수3파일을 보정해 해당 설치 묶음 전체를 재실행했다.
+제품과 나머지 통과 시험 소스는 같았다. CLI 자식 프로세스의 repo/tests 경로, TLS client 도구와
+private umask 누락으로 실패·skip한 사례는 환경을 보완해 다시 실행했다. 최종 실패/오류/skip/중복은0이다.
+2,452 SHA, Ruff/format41파일·mypy18소스, 비공개 감사66참조를 대조했다. 기존 측정 청구 보존과
+사고 종결 뒤 source 폐기도 검증했지만 실제 pilot 계정·회계·GPU는 변경하지 않았다.
+
+다음은 중앙 schema068 배포물 공급과 격리 복원 검사, 실제 독립 플랫폼 관리자 연결 및 원래 사고의 공식
+최종 결정이다. 완료된 node 설치·source 회전·Before/reboot/reset/driver 진단을 반복하지 않는다.
+이후 같은 GPU의 새 정상 실행으로 비영 측정 정산·다중 노드 P1, 같은 설치의 P2 사용자 여정,
+장애·복원·고정 후보 전체 회귀 P3/RC를 수용해야 첫 배포 완료다.

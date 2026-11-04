@@ -7,6 +7,27 @@ from gpu_platform_client.workload_plans import read_document
 
 
 def register_maintenance_cli(serving, connection, emit):
+    @serving.command("incident-resolution")
+    def resolution(ctx: typer.Context, deployment_id: str):
+        with connection(ctx) as client:
+            emit(client.user_serving_incident_resolution(deployment_id))
+
+    @serving.command("incident-resolve")
+    def resolve(
+        ctx: typer.Context,
+        deployment_id: str,
+        evidence: Path,
+        revision: int = typer.Option(...),
+        key: str = typer.Option(...),
+    ):
+        """Independent operator-borne disposition; never a measured settlement."""
+        with connection(ctx) as client:
+            emit(
+                client.resolve_user_serving_incident(
+                    deployment_id, read_document(evidence), revision, key
+                )
+            )
+
     @serving.command("incident-driver-probe")
     def driver_read(ctx: typer.Context, deployment_id: str):
         with connection(ctx) as client:

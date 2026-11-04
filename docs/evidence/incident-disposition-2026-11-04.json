@@ -1,0 +1,65 @@
+{
+  "date": "2026-11-04",
+  "base_commit": "56ba0651",
+  "scope": "Local official incident decision and existing central atomic disposition",
+  "schema": 68,
+  "status": "local implementation and related acceptance complete; not actual pilot acceptance",
+  "new_migration_only": "068_incident_disposition.sql",
+  "actual_pilot_deployed": false,
+  "actual_accounts_or_review_changed": false,
+  "actual_hold_quota_slot_changed": false,
+  "actual_node_GPU_source_changes": false,
+  "host_CUDA_cluster_signers": "TEST",
+  "related": {
+    "full_files": 36,
+    "accepted_unique_collected": 1267,
+    "accepted_unique_executed": 1267,
+    "accepted_unique_passed": 1267,
+    "final_failures": 0,
+    "final_errors": 0,
+    "final_skips": 0,
+    "duplicate_IDs": 0,
+    "new_incident_scenarios": 40,
+    "new_existing_migration_matrix_case": 1,
+    "exact_collection_JUnit_match": true
+  },
+  "full_collection": {
+    "collected": 35570,
+    "previous_unchanged_IDs": 35517,
+    "schema_parameter_ID_changes": 12,
+    "new_cases": 41,
+    "executed_as_full_regression": 0
+  },
+  "source_review": {
+    "SHA_pairs": 2452,
+    "production_fixed_during_accepted_runs": true,
+    "only_three_test_parameter_files_changed_after_initial_run": true,
+    "affected_installation_full_group_reexecuted": true,
+    "retained_successes_have_unchanged_source": true,
+    "failed_or_skipped_environment_cases_reexecuted": true,
+    "preliminary_and_interrupted_results_not_added": true,
+    "Ruff_format_files": 41,
+    "mypy_source_files": 18
+  },
+  "preservation": {
+    "SQL001_067_unchanged": true,
+    "uv_lock_unchanged": true,
+    "original11_frozen45_original92_unchanged": true,
+    "previous_identity_audit25_and_actual_audit219_preserved": true,
+    "preserved35DB_started": false,
+    "pilot_gateway_cpu_unchanged": true
+  },
+  "private_audit": {
+    "directory": ".local/regression-evidence/incident-disposition-accepted-20261104",
+    "sha256": "2bc5b5d82c5b6b0c7cc498ff577690695180f3888c83993c69409855bbdbd50b",
+    "references": 66
+  },
+  "full_regression_executed": 0,
+  "goal_complete": false,
+  "next": [
+    "Central schema068 supply and isolated restore verification",
+    "Legitimate separate platform administrator and original incident final decision",
+    "Actual same-GPU normal nonzero settlement and multinode P1",
+    "Same-install P2 journey; P3 recovery and fixed RC full regression"
+  ]
+}

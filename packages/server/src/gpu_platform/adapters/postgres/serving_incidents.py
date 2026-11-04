@@ -1,10 +1,16 @@
 """Incident intake in the existing immutable group journal; no accounting writes."""
 
-from gpu_platform_contracts.serving_incidents import DRIVER_READ_EVENT, EVENT, REPLAN_EVENT
+from gpu_platform_contracts.serving_incidents import (
+    DRIVER_READ_EVENT,
+    EVENT,
+    REPLAN_EVENT,
+    RESOLVED_EVENT,
+)
 from gpu_platform_evidence import digest
 from gpu_platform_evidence import incident_driver as driver
 from gpu_platform_evidence import incident_maintenance as maintenance
 from gpu_platform_evidence import incident_reboot as reboot
+from psycopg.types.json import Jsonb
 
 from gpu_platform.adapters.postgres.serving_incident_invocations import exposure
 from gpu_platform.domain.incident_source_handover import derive as source_handover
@@ -22,6 +28,97 @@ class ServingIncidents:
             WHERE group_id=%s AND kind IN (%s,%s) ORDER BY position DESC LIMIT 1""",
             (group_id, EVENT, REPLAN_EVENT),
         ).fetchone()
+
+    def resolution(self, group_id):
+        return self.c.execute(
+            "SELECT body FROM control.serving_group_events WHERE group_id=%s AND kind=%s",
+            (group_id, RESOLVED_EVENT),
+        ).fetchone()
+
+    def record_resolution(self, group_id, response):
+        return self.c.execute(
+            "INSERT INTO control.serving_group_events(group_id,kind,body) VALUES (%s,%s,%s) RETURNING position",
+            (group_id, RESOLVED_EVENT, Jsonb(response)),
+        ).fetchone()["position"]
+
+    def release_resolved_slot(self, group_id, invocation_id):
+        self.c.execute(
+            "DELETE FROM control.serving_invocation_slots WHERE group_id=%s AND invocation_id=%s",
+            (group_id, invocation_id),
+        )
+
+    def financial_cut(self, group):
+        """Exact historical row digests, not estimates or invented allocation ends."""
+        result = {}
+        for name, statement in {
+            "usage_intervals": "SELECT * FROM control.usage_intervals WHERE attempt_id=%s ORDER BY id",
+            "ledger": "SELECT * FROM control.ledger WHERE attempt_id=%s ORDER BY id",
+            "priced_usage": "SELECT u.* FROM control.priced_usage u JOIN control.ledger l ON l.id=u.ledger_id WHERE l.attempt_id=%s ORDER BY u.id",
+            "credit_postings": "SELECT p.* FROM control.credit_postings p JOIN control.credit_rounding_groups r ON r.id=p.group_id WHERE r.workload_id=%s ORDER BY p.id",
+        }.items():
+            from gpu_platform.application.credits import public
+
+            rows = self.c.execute(
+                statement,
+                (group["workload_id"] if name == "credit_postings" else group["attempt_id"],),
+            ).fetchall()
+            result[name] = dict(count=len(rows), sha256=digest(public(rows)))
+        return result
+
+    def resolution_contributors(self, group):
+        owners = self.contributors(group["id"], include_reviewers=False)
+        rows = self.c.execute(
+            """SELECT actor_id AS id FROM control.audit WHERE tenant_id=%s AND project_id=%s
+            AND action IN ('allocation-authority.register','release-authority.register')
+            AND target_id IN (
+             SELECT id FROM control.allocation_authority_sources
+              WHERE body->'registration'->'scope'->>'node_uid'=ANY(%s)
+             UNION SELECT id FROM control.release_authority_sources
+              WHERE body->'registration'->'scope'->>'node_uid'=ANY(%s))
+            UNION SELECT owner_id AS id FROM control.serving_meter_sources WHERE group_id=%s
+            UNION SELECT approved_by AS id FROM control.serving_backends WHERE group_id=%s""",
+            (
+                group["tenant_id"],
+                group["project_id"],
+                [str(n["uid"]) for n in group["binding"]["user_runtime"]["nodes"]],
+                [str(n["uid"]) for n in group["binding"]["user_runtime"]["nodes"]],
+                group["id"],
+                group["id"],
+            ),
+        ).fetchall()
+        return owners | {str(row["id"]) for row in rows}
+
+    def slot_covered(self, group, cut):
+        slot = cut["slot"]
+        if slot is None:
+            return True
+        row = self.c.execute(
+            """SELECT b.descriptor,i.engine_witness FROM control.serving_backends b
+            JOIN control.serving_invocation_backend_bindings x ON x.backend_id=b.id
+            JOIN control.serving_invocations i ON i.id=x.invocation_id
+            WHERE x.invocation_id=%s FOR SHARE OF b""",
+            (slot["invocation_id"],),
+        ).fetchone()
+        if row is None:
+            return False  # No inferred remote-engine termination from local reboot.
+        descriptor = row["descriptor"]
+        runtime = group["binding"]["user_runtime"]
+        return bool(
+            descriptor.get("group_id") == str(group["id"])
+            and descriptor.get("lws_uid") == str(group["lws_uid"])
+            and descriptor.get("cluster_uid") == str(runtime["cluster_uid"])
+            and descriptor.get("namespace_uid") == str(runtime["namespace"]["uid"])
+            and (
+                sorted(descriptor.get("node_uids", []))
+                == sorted(str(n["uid"]) for n in runtime["nodes"])
+                or (
+                    descriptor.get("contract") == "user-serving-json-backend-v1"
+                    and row["engine_witness"].get("contract") == "user-serving-json-witness-v1"
+                    and row["engine_witness"].get("group_id") == str(group["id"])
+                    and row["engine_witness"].get("lws_uid") == str(group["lws_uid"])
+                )
+            )
+        )
 
     def lock_launch_scope(self, runtime):
         """Serialize incident intake and current serving launch checks by node.
@@ -46,8 +143,10 @@ class ServingIncidents:
             AND EXISTS (
                 SELECT 1 FROM jsonb_array_elements(e.body->'target'->'nodes') n
                 WHERE n->>'uid'=ANY(%s)
-            ) LIMIT 65""",
-            (EVENT, str(runtime["cluster_uid"]), nodes),
+            ) AND NOT EXISTS(SELECT 1 FROM control.serving_group_events r
+                WHERE r.group_id=e.group_id AND r.kind=%s
+                 AND r.body->>'incident_id'=e.body->>'id') LIMIT 65""",
+            (EVENT, str(runtime["cluster_uid"]), nodes, RESOLVED_EVENT),
         ).fetchall()
         # Never disclose another tenant's incident/owner/body. A bounded count
         # is sufficient for this closed current launch decision.
@@ -220,7 +319,7 @@ class ServingIncidents:
             is not None
         )
 
-    def contributors(self, group_id):
+    def contributors(self, group_id, *, include_reviewers=True):
         rows = self.c.execute(
             """SELECT body FROM control.serving_group_events
             WHERE group_id=%s AND kind=ANY(%s)""",
@@ -247,7 +346,7 @@ class ServingIncidents:
                 "reviewer_id",
                 "actor_id",
             )
-            if name in row["body"]
+            if name in row["body"] and (include_reviewers or name != "reviewer_id")
         }
 
     def snapshot(self, group, *, lock_sources=True):

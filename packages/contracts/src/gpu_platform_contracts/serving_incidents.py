@@ -14,6 +14,8 @@ EVENT = "LostEvidenceIncidentRequested"
 REPLAN_EVENT = "LostEvidenceIncidentReplanned"
 DRIVER_READ_EVENT = "LostEvidenceDriverReadDelegated"
 DRIVER_SOURCE_READ_PROFILE = "incident-driver-source-read/v1"
+RESOLVED_EVENT = "LostEvidenceIncidentResolved"
+RESOLUTION_PROFILE = "incident-operator-disposition/v1"
 
 
 class ServingIncidentInput(Contract):
@@ -89,6 +91,13 @@ class ServingIncidentDriverDelegateInput(Contract):
     node_uid: UUID
     plan_sha256: Digest
     reason: str = Field(strict=True, min_length=1, max_length=500, pattern=r"\S")
+
+
+class ServingIncidentResolveInput(ServingIncidentInput):
+    """CAS the whole current evidence AND financial cut; never supply authority flags."""
+
+    incident_id: UUID
+    resolution_sha256: Digest
 
 
 def pending_authority():

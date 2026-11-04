@@ -345,6 +345,44 @@ class CreditExecution:
             (attempt,),
         )
 
+    def incident_disposition(self, w, position, posting_id):
+        """Use existing exact pricing only; NEVER end an unknown usage interval.
+
+        Caller holds tenant/credit/workload/reservation guards and has inserted
+        the independently reviewed decision in this SAME transaction. The
+        deferred DB constraint refuses a partial commit. The amount-zero marker
+        is excluded from credit_costs; the unquantified operator loss lives in
+        that immutable decision, not in the initial hold or a fabricated Charge.
+        """
+        hold = self.c.execute(
+            "SELECT * FROM control.credit_holds WHERE attempt_id=%s FOR UPDATE", (w["attempt_id"],)
+        ).fetchone()
+        if hold is None or hold["state"] == "Released":
+            raise Problem("IncidentDispositionChanged", 409, "원래 Credit 보류가 변경되었습니다.")
+        for row in self.c.execute(
+            "SELECT id FROM control.ledger WHERE attempt_id=%s ORDER BY segment_start,id",
+            (w["attempt_id"],),
+        ).fetchall():
+            self.pricing.price(w["tenant_id"], row["id"])
+        settled = self.c.execute(
+            """SELECT coalesce(sum(p.amount_microcredits),0) AS n
+            FROM control.credit_postings p JOIN control.priced_usage v ON v.id=p.priced_usage_id
+            JOIN control.ledger l ON l.id=v.ledger_id WHERE l.attempt_id=%s""",
+            (w["attempt_id"],),
+        ).fetchone()["n"]
+        self.c.execute(
+            """INSERT INTO control.credit_postings
+            (id,tenant_id,project_id,kind,amount_microcredits,incident_position)
+            VALUES (%s,%s,%s,'IncidentDisposition',0,%s)""",
+            (posting_id, w["tenant_id"], w["project_id"], position),
+        )
+        self.c.execute(
+            """UPDATE control.credit_holds SET state='Released',unconsumed_microcredits=0,
+            provisional_microcredits=0,finalized_microcredits=%s,as_of=clock_timestamp(),
+            released_at=clock_timestamp() WHERE id=%s""",
+            (settled, hold["id"]),
+        )
+
     def hold(self, attempt):
         return self.c.execute(
             "SELECT id,state,initial_microcredits,unconsumed_microcredits,provisional_microcredits,finalized_microcredits,as_of FROM control.credit_holds WHERE attempt_id=%s",

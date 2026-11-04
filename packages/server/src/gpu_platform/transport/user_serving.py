@@ -6,6 +6,7 @@ from gpu_platform_contracts.serving_gateway import ServingRoute
 from gpu_platform_contracts.serving_incidents import (
     ServingIncidentInput,
     ServingIncidentReplanInput,
+    ServingIncidentResolveInput,
 )
 from gpu_platform_contracts.serving_placements import ServingPrepareInput
 from gpu_platform_contracts.serving_recovery import (
@@ -15,6 +16,7 @@ from gpu_platform_contracts.serving_recovery import (
 from gpu_platform_contracts.user_invocations import UserInvocationInput
 
 from gpu_platform.application.serving_drains import ServingDrainService
+from gpu_platform.application.serving_incident_resolution import ServingIncidentResolutionService
 from gpu_platform.application.serving_incidents import ServingIncidentService
 from gpu_platform.application.user_invocations import UserBackendService, UserInvocationService
 from gpu_platform.application.user_serving_prepare import UserServingPrepareService
@@ -29,6 +31,32 @@ def register_user_serving(app, service, run, token, key, catalog):
     register_incident_maintenance(app, service.uow, run, token, key)
     manager = UserServingRouteService(service.uow, catalog)
     path = "/api/v1/user-serving-deployments/{deployment_id}"
+
+    @app.get(path + "/incident/resolution")
+    def resolution(deployment_id: UUID, authorization: str | None = Header(default=None)):
+        return run(
+            lambda: ServingIncidentResolutionService(service.uow, catalog).read(
+                token(authorization), deployment_id
+            )
+        )
+
+    @app.post(path + "/incident:resolve")
+    def resolve_incident(
+        deployment_id: UUID,
+        body: ServingIncidentResolveInput,
+        authorization: str | None = Header(default=None),
+        idempotency_key: str | None = Header(default=None),
+        if_match: str | None = Header(default=None),
+    ):
+        return run(
+            lambda: ServingIncidentResolutionService(service.uow, catalog).resolve(
+                token(authorization),
+                deployment_id,
+                body.model_dump(mode="json"),
+                revision_header(if_match),
+                key(idempotency_key),
+            )
+        )
 
     @app.get(path + "/incident")
     def incident(deployment_id: UUID, authorization: str | None = Header(default=None)):

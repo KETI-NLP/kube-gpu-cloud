@@ -120,7 +120,7 @@ def test_secret_update_preserves_non_release_material_and_rerun_reconciles():
     assert summary["all_other_secret_values_preserved"] is True
     assert summary["database_and_route_inputs_preserved"] is True
     assert request["data"]["worker.dsn"] == current["data"]["worker.dsn"]
-    assert json.loads(base64.b64decode(request["data"]["config.json"]))["schema_version"] == 67
+    assert json.loads(base64.b64decode(request["data"]["config.json"]))["schema_version"] == 68
 
     applied = {**current, "metadata": {**current["metadata"], "resourceVersion": "43"}}
     applied["data"] = request["data"]
@@ -144,7 +144,7 @@ def test_secret_update_preserves_non_release_material_and_rerun_reconciles():
         expected_current_release_sha256=hashlib.sha256(old_manifest).hexdigest(),
     )
     assert summary["state"] == "original"
-    assert json.loads(base64.b64decode(request["data"]["config.json"]))["schema_version"] == 67
+    assert json.loads(base64.b64decode(request["data"]["config.json"]))["schema_version"] == 68
 
 
 def test_secret_rejects_foreign_release_instead_of_overwriting_it():
@@ -176,7 +176,7 @@ def test_predecessor_schema_requires_migration_without_database_work(schema):
     assert current == before and summary["schema_upgrade_required"] is True
     assert summary["database_migration_performed"] is False
     assert summary["all_other_secret_values_preserved"] is True
-    assert json.loads(base64.b64decode(request["data"]["config.json"]))["schema_version"] == 67
+    assert json.loads(base64.b64decode(request["data"]["config.json"]))["schema_version"] == 68
     assert runtime.non_release_material_sha256(request) == runtime.non_release_material_sha256(
         current
     )
@@ -192,7 +192,7 @@ def test_predecessor_schema_requires_migration_without_database_work(schema):
     assert replay["database_migration_performed"] is False
 
 
-@pytest.mark.parametrize("schema", [60, 68, "66", False])
+@pytest.mark.parametrize("schema", [60, 69, "66", False])
 def test_secret_rejects_unsupported_schema_without_mutating_input(schema):
     current, original = secret("a")
     config = json.loads(base64.b64decode(current["data"]["config.json"]))
@@ -875,7 +875,7 @@ def test_same_schema_release_preserves_archive_and_all_non_release_material(
         assert all(value not in json.dumps(receipt) for value in original["data"].values())
         assert state.writes == ["Secret"] + ["Deployment"] * 4
         after = json.loads(base64.b64decode(state.objects[secret_path]["data"]["config.json"]))
-        assert after["schema_version"] == 67
+        assert after["schema_version"] == 68
         assert after["observation_archive"] == config["observation_archive"]
         args.receipt_output = str(tmp_path / "same-schema-rerun.json")
         assert runtime.run(args, runner=runner)["accepted"] is True

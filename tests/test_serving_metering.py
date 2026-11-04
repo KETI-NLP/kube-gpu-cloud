@@ -687,7 +687,9 @@ def test_populated_schema030_group_unknown_and_credit_survive_upgrade(postgres, 
         before = {t: query(legacy, f"SELECT * FROM control.{t}") for t in tables}
         database.migrate(legacy.dsn)
         database.migrate(legacy.dsn)
-        assert {t: query(legacy, f"SELECT * FROM control.{t}") for t in tables} == before
+        after = {t: query(legacy, f"SELECT * FROM control.{t}") for t in tables}
+        assert all(r.pop("incident_position") is None for r in after["credit_postings"])
+        assert after == before
         assert not query(legacy, "SELECT * FROM control.serving_usage_reports")
         assert not query(legacy, "SELECT * FROM control.serving_settlements")
         assert (

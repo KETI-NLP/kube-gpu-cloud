@@ -82,6 +82,9 @@ class ServingInvocations:
     def finish(self, invocation_id, state, response=None, reason=None):
         return self.c.execute(
             """UPDATE control.serving_invocations SET state=%s,response=%s,reason=%s,
-            completed_at=clock_timestamp() WHERE id=%s AND state='Issued' RETURNING *""",
+            completed_at=clock_timestamp() WHERE id=%s AND state='Issued'
+            AND NOT EXISTS(SELECT 1 FROM control.serving_group_events e
+             WHERE e.group_id=control.serving_invocations.group_id AND e.kind='LostEvidenceIncidentResolved')
+            RETURNING *""",
             (state, Jsonb(response) if response is not None else None, reason, invocation_id),
         ).fetchone()

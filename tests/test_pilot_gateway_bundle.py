@@ -24,7 +24,7 @@ from scripts.release_pilot_kubernetes_bundle import _signed_server_certificate
 @pytest.fixture
 def prepared(tmp_path, monkeypatch):
     _, value = deployment(tmp_path)
-    value["schema_version"] = 67
+    value["schema_version"] = 68
     ns = "gpu-platform-serving-gateway-test"
     api_ca, api_cert, api_key = _signed_server_certificate(
         "api", ["api.test", "gpu-platform-api." + ns + ".svc.cluster.local"]

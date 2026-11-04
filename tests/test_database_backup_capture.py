@@ -38,7 +38,7 @@ def use_private_pg_tools(private_pg_tools, monkeypatch):
 
 def capture(credential, output, **kwargs):
     return backup.capture_database_backup(
-        credential, pg_bin(), output, source_schema_version=67, profile="local", **kwargs
+        credential, pg_bin(), output, source_schema_version=68, profile="local", **kwargs
     )
 
 
@@ -112,10 +112,13 @@ def test_schema066_backup_restores_and_upgrades_without_changing_original(h, pos
 
     configure(h)
     # Construct retained schema066 TEST input in this fresh fixture, not the live pilot.
+    from schema_legacy_helpers import without_incident_schema
+
+    without_incident_schema(h.dsn)
     with psycopg.connect(h.dsn) as connection:
         connection.execute("ALTER TABLE control.credit_rate_bindings DROP COLUMN start_window_ms")
         connection.execute(
-            "DELETE FROM public.schema_migrations WHERE name='067_funded_start_window.sql'"
+            "DELETE FROM public.schema_migrations WHERE name>='067_funded_start_window.sql'"
         )
     credential = private(tmp_path / "source066.dsn", h.dsn)
     output = tmp_path / "capture066"
@@ -173,7 +176,7 @@ def test_schema066_backup_restores_and_upgrades_without_changing_original(h, pos
             output / "database-snapshot.json",
             result["snapshot_sha256"],
         )
-        assert checked["historical_state_preserved"] and checked["migrations_appended"] == 1
+        assert checked["historical_state_preserved"] and checked["migrations_appended"] == 2
         assert not checked["unknown_state_release_authorized"]
         with psycopg.connect(h.dsn) as connection:
             assert (
@@ -269,7 +272,7 @@ def test_pilot_default_rejects_plaintext_and_implicit_sources(h, tmp_path):
     source = private(tmp_path / "source.dsn", h.dsn)
     with pytest.raises(ValueError, match="TLSRequired"):
         backup.capture_database_backup(
-            source, pg_bin(), tmp_path / "output", source_schema_version=67
+            source, pg_bin(), tmp_path / "output", source_schema_version=68
         )
     assert not (tmp_path / "output").exists()
     for i, dsn in enumerate(
@@ -361,7 +364,7 @@ def test_official_CLI_capture_verify_restart_is_redacted(h, tmp_path):
             "--output",
             str(output),
             "--source-schema-version",
-            "67",
+            "68",
             "--profile",
             "local",
         ],
@@ -451,12 +454,12 @@ def test_pilot_profile_uses_verified_TLS_for_exporter_and_pg_dump(h, tmp_path, m
         if fault != "none":
             with pytest.raises(ValueError, match="TrustChanged|CredentialChanged"):
                 backup.capture_database_backup(
-                    source, Path(configured), tmp_path / "capture", source_schema_version=67
+                    source, Path(configured), tmp_path / "capture", source_schema_version=68
                 )
             assert not (tmp_path / "capture" / "bundle.json").exists()
             return
         result = backup.capture_database_backup(
-            source, Path(configured), tmp_path / "capture", source_schema_version=67
+            source, Path(configured), tmp_path / "capture", source_schema_version=68
         )
         assert result["exported_MVCC_snapshot_used"]
         assert len(proxy.events) == 2 and all(
@@ -477,7 +480,7 @@ def interrupted(path,raw,mode):
     if path.name=='bundle.json':os._exit(73)
     return write(path,raw,mode)
 b._write_new=interrupted
-b.capture_database_backup(Path(sys.argv[1]),Path(sys.argv[2]),Path(sys.argv[3]),source_schema_version=67,profile='local')
+b.capture_database_backup(Path(sys.argv[1]),Path(sys.argv[2]),Path(sys.argv[3]),source_schema_version=68,profile='local')
 """
     first = subprocess.run(
         [sys.executable, "-c", code, str(source), str(pg_bin()), str(output)],

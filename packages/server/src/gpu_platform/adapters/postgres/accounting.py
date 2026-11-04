@@ -10,6 +10,14 @@ class Accounting:
 
     def record(self, workload, result, reservation) -> bool:
         """Caller holds workload and reservation bucket locks. Return complete release proof."""
+        if self.c.execute(
+            """SELECT 1 FROM control.serving_group_events e JOIN control.serving_groups g ON g.id=e.group_id
+            WHERE g.attempt_id=%s AND e.kind='LostEvidenceIncidentResolved'""",
+            (workload["attempt_id"],),
+        ).fetchone():
+            raise Problem(
+                "ServingIncidentResolved", 409, "사고 종결을 정상 측정으로 덮어쓸 수 없습니다."
+            )
         observed = result.observed_at
         if result.allocations and (reservation is None or observed is None):
             raise Problem("InvalidAllocationEvidence", 409, "예약/시각 없는 할당 증거입니다.")

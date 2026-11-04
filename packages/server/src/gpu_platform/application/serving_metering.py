@@ -106,6 +106,15 @@ class ServingMeteringService(CreditService):
             replay = u.operations.replay(actor, group["project_id"], name, key, fingerprint)
             if replay is not None:
                 return replay
+            if action != "revoke":
+                require(
+                    u.serving_incidents.resolution(group["id"]) is None,
+                    "ServingIncidentResolved",
+                )
+                require(
+                    not u.serving_incidents.execution_retirement(group)["retired"],
+                    "ServingIncidentInProgress",
+                )
             now = u.credit_management.now()
             if action == "register":
                 require(revision == 0, "RevisionMismatch")
@@ -313,6 +322,11 @@ class ServingMeteringService(CreditService):
             u.serving_metering.pin_release_candidate(group, row, source, assessment)
 
     def settle(self, u, actor, group, w, row, reason):
+        require(u.serving_incidents.resolution(group["id"]) is None, "ServingIncidentResolved")
+        require(
+            not u.serving_incidents.execution_retirement(group)["retired"],
+            "ServingIncidentInProgress",
+        )
         # All measurements are already in the common ledger; absence cannot invent intervals.
         latest = u.serving_metering.latest(group["id"])
         from gpu_platform.domain.models import AllocationEvidence

@@ -109,6 +109,18 @@ class ServingIncidentService:
             actor, deployment, group, workload = UserServingRecoveryService.locked(
                 u, credential, deployment_id
             )
+            resolved = u.serving_incidents.resolution(group["id"])
+            if resolved:
+                return dict(
+                    incident=u.serving_incidents.latest(group["id"])["body"],
+                    resolution=resolved["body"],
+                    historical_receipt=True,
+                    execution_enabled=False,
+                    execution_retirement=u.serving_incidents.execution_retirement(group),
+                    launch_quarantine=u.serving_incidents.launch_quarantine(
+                        group["binding"]["user_runtime"]
+                    ),
+                )
             plan = self.plan(u, deployment, group, workload)
             recorded = u.serving_incidents.latest(group["id"])
             incident = recorded["body"] if recorded else None

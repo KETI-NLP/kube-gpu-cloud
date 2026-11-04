@@ -42,7 +42,8 @@ def binding(h, window, *, revision=1, key=None, credential=None):
 def effects(h):
     return {
         table: query(
-            h, f"SELECT to_jsonb(t) AS row FROM control.{table} t ORDER BY to_jsonb(t)::text"
+            h,
+            f"SELECT (to_jsonb(t)-'incident_position') AS row FROM control.{table} t ORDER BY (to_jsonb(t)-'incident_position')::text",
         )
         for table in (
             "grants",
@@ -247,6 +248,9 @@ def test_067_upgrade_defaults_bindings_without_releasing_legacy_unknown(h, submi
     job = prepared(h, submit)
     assert Scheduler(h.db.uow, h.runtime).admit(job)
     # Construct schema066 TEST rows; this is not a live DB downgrade or a return proof.
+    from schema_legacy_helpers import without_incident_schema
+
+    without_incident_schema(h.dsn)
     query(
         h,
         "UPDATE control.credit_holds SET state='Unknown',initial_microcredits=630000,unconsumed_microcredits=630000",
@@ -260,10 +264,10 @@ def test_067_upgrade_defaults_bindings_without_releasing_legacy_unknown(h, submi
     receipt = historical_database_snapshot(credential, snapshot, source_schema_version=66)
     for _ in range(2):
         migrate(h.dsn)
-        assert verify_schema(h.dsn) == 67
+        assert verify_schema(h.dsn) == 68
         assert effects(h) == before
         verified = verify_upgraded_database(credential, snapshot, receipt["snapshot_sha256"])
-        assert verified["historical_state_preserved"] and verified["migrations_appended"] == 1
+        assert verified["historical_state_preserved"] and verified["migrations_appended"] == 2
         assert (
             verified["new_empty_table_count"] == 0
             and not verified["unknown_state_release_authorized"]
