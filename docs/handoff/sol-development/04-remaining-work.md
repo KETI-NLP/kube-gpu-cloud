@@ -1,6 +1,20 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 장치 등록 기준·현재 두 노드 대조·같은 사고 재계획
+## v0.829 후속 현재 — 유지보수 사전 pin·커널 전환 journal·독립 검토
+
+2026-11-04 · [구현·실제 수준·다음](../../design/incident-maintenance-history.md) · [검증](../../evidence/incident-maintenance-history-2026-11-04.json).
+같은 사고/원래 장치/source·영향 SHA를 사전 pin하고 기존 signed journal의 Before→단회 Dispatch intent→After와
+현재 기여자 분리 검토를 공식 API/client/CLI·노드 모듈에 연결했다. 모든 반환/회계 권한 false·기존 Unknown/예약/hold 유지다.
+고정 관련6전체파일170수집/실행/통과·신규36·정확 ID/JUnit/전후17 SHA·실패/오류/skip0·Ruff12/mypy11·전체35,129수집만이다.
+최종 root-host reader의 실제 두 노드 읽기 통과와 Spark PID1 tick0 처리를 확인했으나 실제 kernel 전환/유지보수·GPU/DB 쓰기는 없다.
+실제 배치에서 보존 DB5/Longhorn10개는 workstation1, control-plane/etcd는 workstation2, Rancher는 workstation2/Spark 각2 Pod였다.
+PDB 강제 우회/서비스 중지/새 설치0·원래92/SQL/lock/원본·동결/보존35DB 유지다.
+
+다음 필수 묶음은 **실제 유지보수 제어·구세대 재실행 차단·현재 driver 장치 소유권 재수용→독립 최종 심사와 중앙 운영 부담/hold·quota 원자 처리**다.
+이번 커널 이력 검토를 GPU 반환/사고 종결/정상 정산으로 승격하지 않는다. 실제P1 새GPU/비영 정산·다중노드→동일P2/P3/RC는 계속 미완료다.
+완료 source/장치 조사·공급·전수의 반복 gate나 새로운 backing 연구를 추가하지 않는다.
+
+## v0.829 후속 이력 — 장치 등록 기준·현재 두 노드 대조·같은 사고 재계획
 
 2026-11-04 · [구현·실제 범위·다음](../../design/incident-device-scope.md).
 두 노드 kernel proc UUID/boot/장치 번호와 현재 source4를 실제 READ ONLY 대조했다. 현재 GPU 관리 parent/root 장치 program0은 종료 증거가 아니다.

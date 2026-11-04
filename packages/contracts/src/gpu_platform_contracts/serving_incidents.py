@@ -25,6 +25,28 @@ class ServingIncidentReplanInput(ServingIncidentInput):
     previous_request_sha256: Digest
 
 
+class ServingIncidentMaintenanceInput(Contract):
+    incident_id: UUID
+    request_sha256: Digest
+    plan_sha256: Digest
+    impact_sha256: Digest
+    checkpoints: list[dict] = Field(min_length=1, max_length=16)
+    reason: str = Field(strict=True, min_length=1, max_length=500, pattern=r"\S")
+
+
+class ServingIncidentMaintenanceObserveInput(Contract):
+    maintenance_id: UUID
+    receipt_sha256: Digest
+    journals: list[dict] = Field(min_length=1, max_length=16)
+
+
+class ServingIncidentMaintenanceReviewInput(Contract):
+    maintenance_id: UUID
+    receipt_sha256: Digest
+    plan_sha256: Digest
+    reason: str = Field(strict=True, min_length=1, max_length=500, pattern=r"\S")
+
+
 def pending_authority():
     """Even persisted incident intent cannot establish any of these facts."""
     return {

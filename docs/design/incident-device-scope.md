@@ -4,6 +4,10 @@
 [직전 사고 접수](lost-evidence-incident-intake.md).
 [검증](../evidence/incident-device-scope-2026-11-04.json).
 
+후속 [유지보수 사전 pin·커널 전환 journal·독립 검토](incident-maintenance-history.md)를 구현했다.
+아래 해당 생산자/검토 미구현은 이 증분 당시의 기록이다. 실제 유지보수 제어·현재 GPU 재수용·
+최종 사고 회계와 실제P1/동일P2/P3/RC는 계속 남아 있다.
+
 ## 실제 조사로 확정한 대상과 한계
 
 현재 같은 두 노드의 NVIDIA kernel proc에서 GPU UUID/PCI 위치/장치 major·minor와 boot를 읽었다.

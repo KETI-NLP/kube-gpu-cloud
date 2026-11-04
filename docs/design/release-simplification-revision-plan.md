@@ -1,6 +1,15 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 실제 장치 신원을 고정하고 같은 사고의 재계획을 지원
+## v0.829 후속 현재 — 사전 유지보수 pin과 커널 전환 원문·독립 검토
+
+2026-11-04 · [구현·영향·다음](incident-maintenance-history.md) · [검증](../evidence/incident-maintenance-history-2026-11-04.json).
+기존 journal/중앙 사건·감사를 재사용한 prospective pin·내구 단회 intent/재개·원래 prefix의 커널 전환·현재 기여자 분리 검토를 API/client/CLI로 구현했다.
+고정6전체파일170수집/실행/통과·신규36·17 SHA/정확 ID·Ruff12/mypy11·전체35,129수집만이다.
+실제 양 노드 reader 읽기 통과/현재 보존 DB·스토리지·Rancher 배치를 확인했으나 hardware/DB 쓰기0·새 설치0이다.
+다음은 실제 유지보수 제어와 현재 quarantine/driver 재수용·독립 최종 심사·기존 중앙 운영 부담/hold/quota 원자 처리다.
+정상 정산에 가짜 사용량을 넣지 않고 커널 이력 검토를 반환으로 승격하지 않는다. 전체 실제P1→동일P2→P3/RC 목표와 보호 자료를 유지한다.
+
+## v0.829 후속 이력 — 실제 장치 신원을 고정하고 같은 사고의 재계획을 지원
 
 2026-11-04 · [구현·실제 범위·다음](incident-device-scope.md).
 기존 source4와 양 노드 kernel proc 장치 UUID/boot를 실제 READ ONLY로 대조하고 scope 고정·source 등록/회전 경쟁·

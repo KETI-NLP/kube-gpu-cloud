@@ -1,4 +1,25 @@
-# v0.829 후속 현재 — 원래 두 GPU의 현재 신원 대조·등록 기준 고정·같은 사고 재계획
+# v0.829 후속 현재 — 사고 유지보수 사전 pin·커널 전환 원문·독립 검토 구현
+
+2026-11-04 · 기반 `5f1b13ff` / schema067 유지.
+[계약·공식 도구·실제 영향·다음](incident-maintenance-history.md) · [검증](../evidence/incident-maintenance-history-2026-11-04.json).
+기존 signed journal/불변 group 사건/멱등·감사를 재사용해 사고·장치·영향에 결속한 사전 pin,
+단회 Dispatch intent와 응답 유실 재개, 다른 kernel boot의 원래 prefix 연장, 모든 기여자와 분리한 현재 관리자 검토를 API/client/gpuctl·노드 모듈 CLI로 연결했다.
+이는 커널 전환 이력 경로이며 현재 quarantine·driver 소유권 재수용·GPU 반환/회계 권한이 아니다.
+고정 관련6전체파일 **170수집/실행/통과**·신규36·실패/오류/skip/중복0·정확 ID/JUnit·전후17 SHA·Ruff/format12·mypy11이다.
+전체는 **35,129수집만/전수 실행·통과0**·이전35,093 ID 보존·과거/예비 통과 미가산이다.
+동일 최종 source의 실제 root-host reader는 양 노드에서 통과했고 Spark PID1 시작 tick0을 유효한 kernel값으로 반영했다.
+새 journal/키 접근·pilot 설치·사고 API/회계 쓰기·GPU 호출·서비스 변경·reboot0이다.
+GET-only 배치 조사에서 보존 pilot5개 DB와 attached Longhorn10개가 workstation1에 있고,
+control-plane/etcd는 workstation2, Rancher는 workstation2/Spark에 각각2 Pod임을 확인했다.
+Longhorn10개 replicas3/healthy와 instance-manager PDB3개 disruptionsAllowed0을 기록·강제 우회/이전0이다.
+원래92 SHA쌍·SQL001..067/lock·원본11/동결45·보존35DB 비기동/잔여 임시PG0을 감사했다.
+
+다음은 실제 유지보수 제어와 구세대 재실행 거절·현재 driver/runtime 장치 재수용을 연결하고,
+현재 독립 최종 심사·기존 중앙 운영 부담/hold·quota 원자 처리/사고 종결 projection을 완성하는 것이다.
+이어 같은 장치 실제 새 GPU·비영 정상 정산/다중노드→동일P2→P3/RC를 수용한다.
+현재 Unknown/예약/보류는 유지·전체 목표 active이며 완료 조회/설치/source 회전·전수 반복 gate를 추가하지 않는다.
+
+# v0.829 후속 이력 — 원래 두 GPU의 현재 신원 대조·등록 기준 고정·같은 사고 재계획
 
 2026-11-04 · 기반 `085e9862` / schema067 유지.
 [구현·실제 경계·다음](incident-device-scope.md).

@@ -21,10 +21,12 @@ from gpu_platform.application.user_serving_prepare import UserServingPrepareServ
 from gpu_platform.application.user_serving_recovery import UserServingRecoveryService
 from gpu_platform.application.user_serving_routes import UserServingRouteService
 from gpu_platform.transport.serving_backends import BackendRegistrationInput
+from gpu_platform.transport.serving_incident_maintenance import register_incident_maintenance
 from gpu_platform.transport.user_workloads import revision_header
 
 
 def register_user_serving(app, service, run, token, key, catalog):
+    register_incident_maintenance(app, service.uow, run, token, key)
     manager = UserServingRouteService(service.uow, catalog)
     path = "/api/v1/user-serving-deployments/{deployment_id}"
 

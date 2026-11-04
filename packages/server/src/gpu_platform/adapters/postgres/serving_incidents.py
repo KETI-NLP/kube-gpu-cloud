@@ -1,6 +1,7 @@
 """Incident intake in the existing immutable group journal; no accounting writes."""
 
 from gpu_platform_contracts.serving_incidents import EVENT, REPLAN_EVENT
+from gpu_platform_evidence import incident_maintenance as maintenance
 
 from gpu_platform.domain.models import Problem
 from gpu_platform.domain.serving_incident_scope import registered_scope
@@ -16,6 +17,38 @@ class ServingIncidents:
             WHERE group_id=%s AND kind IN (%s,%s) ORDER BY position DESC LIMIT 1""",
             (group_id, EVENT, REPLAN_EVENT),
         ).fetchone()
+
+    def maintenance(self, group_id):
+        return self.c.execute(
+            """SELECT body FROM control.serving_group_events
+            WHERE group_id=%s AND kind=ANY(%s) ORDER BY position DESC LIMIT 1""",
+            (group_id, list(maintenance.EVENTS)),
+        ).fetchone()
+
+    def release_key(self, source_id):
+        return self.c.execute(
+            "SELECT body FROM control.release_authority_sources WHERE id=%s FOR SHARE",
+            (source_id,),
+        ).fetchone()["body"]["registration"]["public_key"]
+
+    def contributors(self, group_id):
+        rows = self.c.execute(
+            """SELECT body FROM control.serving_group_events
+            WHERE group_id=%s AND kind=ANY(%s)""",
+            (group_id, [EVENT, REPLAN_EVENT, *maintenance.EVENTS]),
+        ).fetchall()
+        return {
+            row["body"][name]
+            for row in rows
+            for name in (
+                "requester_id",
+                "replan_actor_id",
+                "creator_id",
+                "observer_id",
+                "reviewer_id",
+            )
+            if name in row["body"]
+        }
 
     def snapshot(self, group, *, lock_sources=True):
         attempt = group["attempt_id"]
@@ -47,8 +80,8 @@ class ServingIncidents:
         # runtime events, reports and decisions remain part of the current cut.
         head = self.c.execute(
             """SELECT coalesce(max(position),0) AS position FROM control.serving_group_events
-            WHERE group_id=%s AND kind NOT IN (%s,%s)""",
-            (group["id"], EVENT, REPLAN_EVENT),
+            WHERE group_id=%s AND NOT(kind=ANY(%s))""",
+            (group["id"], [EVENT, REPLAN_EVENT, *maintenance.EVENTS]),
         ).fetchone()["position"]
         evidence = {}
         for name in (

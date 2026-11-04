@@ -198,6 +198,7 @@ class ServingIncidentService:
                 old["state"] != "AwaitingFencing"
                 or old["policy"] != body.policy
                 or any(old[k] for k in pending_authority())
+                or u.serving_incidents.maintenance(group["id"]) is not None
             ):
                 raise Problem(
                     "ServingIncidentReplanUnavailable",
