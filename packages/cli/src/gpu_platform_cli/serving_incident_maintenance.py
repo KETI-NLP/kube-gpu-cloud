@@ -7,6 +7,27 @@ from gpu_platform_client.workload_plans import read_document
 
 
 def register_maintenance_cli(serving, connection, emit):
+    @serving.command("incident-reboot")
+    def reboot_status(ctx: typer.Context, deployment_id: str, node_uid: str):
+        """History only: never exports an execution ticket."""
+        with connection(ctx) as client:
+            emit(client.user_serving_incident_reboot(deployment_id, node_uid))
+
+    @serving.command("incident-reboot-revoke")
+    def reboot_revoke(
+        ctx: typer.Context,
+        deployment_id: str,
+        evidence: Path,
+        revision: int = typer.Option(...),
+        key: str = typer.Option(...),
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.revoke_user_serving_incident_reboot(
+                    deployment_id, read_document(evidence), revision, key
+                )
+            )
+
     @serving.command("incident-maintenance")
     def read(ctx: typer.Context, deployment_id: str):
         with connection(ctx) as client:

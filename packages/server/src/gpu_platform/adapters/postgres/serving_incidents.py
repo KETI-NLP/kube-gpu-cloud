@@ -2,6 +2,7 @@
 
 from gpu_platform_contracts.serving_incidents import EVENT, REPLAN_EVENT
 from gpu_platform_evidence import incident_maintenance as maintenance
+from gpu_platform_evidence import incident_reboot as reboot
 
 from gpu_platform.domain.models import Problem
 from gpu_platform.domain.serving_incident_scope import registered_scope
@@ -31,11 +32,32 @@ class ServingIncidents:
             (source_id,),
         ).fetchone()["body"]["registration"]["public_key"]
 
+    def reboot(self, group_id, node_uid):
+        return self.c.execute(
+            """SELECT body FROM control.serving_group_events
+            WHERE group_id=%s AND kind=%s AND body->>'node_uid'=%s
+            ORDER BY position DESC LIMIT 1""",
+            (group_id, reboot.CONSUMED, str(node_uid)),
+        ).fetchone()
+
+    def now(self):
+        return self.c.execute("SELECT clock_timestamp() AS now").fetchone()["now"]
+
+    def reboot_revoked(self, group_id, command_id):
+        return (
+            self.c.execute(
+                """SELECT body FROM control.serving_group_events
+            WHERE group_id=%s AND kind=%s AND body->>'command_id'=%s LIMIT 1""",
+                (group_id, reboot.REVOKED, str(command_id)),
+            ).fetchone()
+            is not None
+        )
+
     def contributors(self, group_id):
         rows = self.c.execute(
             """SELECT body FROM control.serving_group_events
             WHERE group_id=%s AND kind=ANY(%s)""",
-            (group_id, [EVENT, REPLAN_EVENT, *maintenance.EVENTS]),
+            (group_id, [EVENT, REPLAN_EVENT, *maintenance.EVENTS, *reboot.EVENTS]),
         ).fetchall()
         return {
             row["body"][name]
@@ -46,6 +68,7 @@ class ServingIncidents:
                 "creator_id",
                 "observer_id",
                 "reviewer_id",
+                "actor_id",
             )
             if name in row["body"]
         }
@@ -81,7 +104,7 @@ class ServingIncidents:
         head = self.c.execute(
             """SELECT coalesce(max(position),0) AS position FROM control.serving_group_events
             WHERE group_id=%s AND NOT(kind=ANY(%s))""",
-            (group["id"], [EVENT, REPLAN_EVENT, *maintenance.EVENTS]),
+            (group["id"], [EVENT, REPLAN_EVENT, *maintenance.EVENTS, *reboot.EVENTS]),
         ).fetchone()["position"]
         evidence = {}
         for name in (

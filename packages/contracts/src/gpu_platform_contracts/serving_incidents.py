@@ -47,6 +47,31 @@ class ServingIncidentMaintenanceReviewInput(Contract):
     reason: str = Field(strict=True, min_length=1, max_length=500, pattern=r"\S")
 
 
+class ServingIncidentRebootInput(Contract):
+    maintenance_id: UUID
+    receipt_sha256: Digest
+    impact_sha256: Digest
+    node_uid: UUID
+    systemctl_sha256: Digest
+    journal: dict
+    nonce: UUID
+    reason: str = Field(strict=True, min_length=1, max_length=500, pattern=r"\S")
+
+
+class ServingIncidentRebootCheckInput(Contract):
+    command_id: UUID
+    node_uid: UUID
+    ticket: str = Field(strict=True, min_length=43, max_length=43, pattern=r"^[A-Za-z0-9_-]{43}$")
+    nonce: UUID
+
+
+class ServingIncidentRebootRevokeInput(Contract):
+    command_id: UUID
+    node_uid: UUID
+    command_sha256: Digest
+    reason: str = Field(strict=True, min_length=1, max_length=500, pattern=r"\S")
+
+
 def pending_authority():
     """Even persisted incident intent cannot establish any of these facts."""
     return {

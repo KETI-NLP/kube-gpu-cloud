@@ -1,6 +1,25 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 유지보수 사전 pin·커널 전환 journal·독립 검토
+## v0.829 후속 현재 — 단회 정상 재부팅 제어·최종 관련180통과
+
+2026-11-04 · 기반 `c814e993` / schema067 유지.
+[구현·실제 수준·다음](../../design/incident-reboot-control.md) · [검증](../../evidence/incident-reboot-control-2026-11-04.json).
+원래 사고/장치/영향/plan·signed Dispatch의 중앙 단회 소비·최초 메모리 실행권·직전 현재 권한/nonce/
+기한/철회와 고정 root ELF FD 정상 reboot 실행기·공식 상태/철회 API/client/CLI를 연결했다.
+관련7전체파일180고유수집/실행/통과·신규43·실패/오류/skip/중복0·Ruff11/mypy10·전체35,172수집만이다.
+최초 pytest180통과의 무작위 TEST ID 감사 불일치는 ID만 고정·해당 전체43재실행/불변137유지로
+정확 ID/전후17 SHA 대조·이전43제외·두 배치223 중복가산0이다.
+실제 양 노드 ELF/filesystem 읽기만 통과·key/journal/실행기 로드·binary/GPU/reboot/공급/DB 쓰기0이다.
+전후 동일은 원래 reader assertion/terminal이며 별도 after snapshot 파일은 미보존이다.
+기존 Unknown/예약/hold·원래92/SQL/lock/원본·동결/보존35DB 유지·새 회계기/SQL0이다.
+
+다음 필수 묶음은 **현재 quarantine/구세대 재실행 차단·driver/runtime 재수용·독립 최종 심사와
+중앙 운영 부담/hold·quota 원자 사고 처리**다. 원래 내구 key·보존 DB/원문 backup·복구 준비와
+영향/기존 승인 대조 후 필요한 공급·실제 유지보수로 연결한다. boot 변경이나 요청 exit0을 반환으로
+승격하지 않는다. 실제P1 새GPU/비영 정산·다중노드→동일P2/P3/RC는 계속 미완료·전체 목표 active다.
+완료 조사/공급/전수·routine 재승인을 반복 gate로 삼지 않는다.
+
+## v0.829 후속 이력 — 유지보수 사전 pin·커널 전환 journal·독립 검토
 
 2026-11-04 · [구현·실제 수준·다음](../../design/incident-maintenance-history.md) · [검증](../../evidence/incident-maintenance-history-2026-11-04.json).
 같은 사고/원래 장치/source·영향 SHA를 사전 pin하고 기존 signed journal의 Before→단회 Dispatch intent→After와

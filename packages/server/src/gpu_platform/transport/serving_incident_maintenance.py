@@ -10,10 +10,12 @@ from gpu_platform_contracts.serving_incidents import (
 )
 
 from gpu_platform.application.serving_incident_maintenance import ServingIncidentMaintenanceService
+from gpu_platform.transport.serving_incident_reboot import register_incident_reboot
 from gpu_platform.transport.user_workloads import revision_header
 
 
 def register_incident_maintenance(app, uow, run, token, key):
+    register_incident_reboot(app, uow, run, token, key)
     path = "/api/v1/user-serving-deployments/{deployment_id}/incident/maintenance"
     manager = ServingIncidentMaintenanceService(uow)
 

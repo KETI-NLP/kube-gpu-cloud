@@ -1,4 +1,28 @@
-# v0.829 후속 현재 — 사고 유지보수 사전 pin·커널 전환 원문·독립 검토 구현
+# v0.829 후속 현재 — 사고 유지보수 단회 정상 재부팅 제어 구현
+
+2026-11-04 · 기반 `c814e993` / schema067 유지.
+[계약·실행기·실제 한계·다음](incident-reboot-control.md) · [검증](../evidence/incident-reboot-control-2026-11-04.json).
+원래 signed Dispatch·사고/장치/영향/plan에 결속한 중앙 단회 소비와 최초 응답만의 메모리 실행권,
+현재 권한·원래 발행자·nonce·철회/기한 확인, 내구 journal·고정 root ELF FD의 정상 systemd reboot
+실행기와 공식 상태/철회 API/client/CLI를 연결했다. 기존 사건/멱등/원자 감사 재사용·새 SQL/회계기0이다.
+기존 Unknown/예약/hold는 유지하고 boot·GPU 반환/장치 재수용·정산 권한은 부여하지 않는다.
+최종 관련7전체파일 **180수집/실행/통과**·신규43·실패/오류/skip/중복0·Ruff/format11·mypy10이다.
+최초 pytest180통과 후 무작위 TEST ID 감사1불일치를 ID 메타데이터만 보정했다.
+제품10/나머지TEST6 SHA 불변의137건+변경TEST 전체43재실행으로 정확 ID/전후17 SHA를 감사했다.
+이전 같은 파일43건은 제외·두 배치 실행223을 통과 수에 중복 가산하지 않았다.
+전체 **35,172수집만/전수 실행·통과0**·이전35,129 ID 보존·과거 통과 미가산이다.
+실제 두 노드의 root systemctl ELF와 persistent filesystem 읽기를 확인했으나 dispatch 로드·binary
+실행·key/journal 접근·새 공급·사고 API/회계·서비스 변경·GPU·reboot0이다.
+원래 읽기 실행은 전후 동일 assertion/terminal을 보존했지만 사후 snapshot 별도 파일은 미보존이다.
+원래92 SHA쌍·SQL001..067/lock·원본11/동결45·보존35DB 비기동/잔여 임시PG0을 감사했다.
+
+다음은 **현재 quarantine/구세대 재실행 거절·driver/runtime 장치 소유권 재수용과 독립 최종 심사·
+기존 중앙 운영 부담/hold·quota 원자 사고 처리**다. 필요한 공급·원래 내구 key·보존 DB/원문
+backup/복구 준비와 실제 영향·기존 승인을 대조해 실제 유지보수를 수용한다. 정상 reboot 요청
+성공만으로 물리 반환하지 않으며 실제 새 GPU/비영 정상 정산·다중노드→동일P2→P3/RC는 미완료다.
+전체 목표 active·완료 조사/공급/전수·routine 승인 반복 gate0이다.
+
+# v0.829 후속 이력 — 사고 유지보수 사전 pin·커널 전환 원문·독립 검토 구현
 
 2026-11-04 · 기반 `5f1b13ff` / schema067 유지.
 [계약·공식 도구·실제 영향·다음](incident-maintenance-history.md) · [검증](../evidence/incident-maintenance-history-2026-11-04.json).

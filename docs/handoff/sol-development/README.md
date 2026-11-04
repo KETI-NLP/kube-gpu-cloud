@@ -5,7 +5,9 @@
 현재 구현과 다음 작업은 [최신 상태](../../design/status.md)와 [남은 작업](04-remaining-work.md)의
 맨 위를 따른다. [원문 유실 사고 정책·공식 접수](../../design/lost-evidence-incident-intake.md)와
 [장치 기준·같은 사고 재계획](../../design/incident-device-scope.md),
-[사전 유지보수 pin·커널 전환 원문·독립 검토](../../design/incident-maintenance-history.md)를 구현·검증했다.
+[사전 유지보수 pin·커널 전환 원문·독립 검토](../../design/incident-maintenance-history.md)와
+[단회 정상 재부팅 제어](../../design/incident-reboot-control.md)를 구현·로컬 검증했다.
+재부팅 제어는 실제 두 노드 실행 입력의 읽기만 확인했으며 새 배포·reboot·GPU/회계 쓰기는 없다.
 실제 종료/장치 재수용·중앙 사고 회계와 P1 실제 GPU/비영 정산→동일P2→P3/RC는 남아 있다.
 아래940/source7 등은 당시의 이력이며 현재 착수점으로 반복하지 않는다.
 

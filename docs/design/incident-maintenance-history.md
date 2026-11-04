@@ -4,6 +4,10 @@
 [이전 장치 기준](incident-device-scope.md) · [사고 정책](lost-evidence-incident-intake.md).
 [최종 검증](../evidence/incident-maintenance-history-2026-11-04.json).
 
+후속 [단회 정상 재부팅 제어](incident-reboot-control.md)에서 실제 실행기의 로컬 구현과
+실패/경쟁/재시작 시험을 추가했다. 아래 실행기 미구현 표기는 이 증분 당시의 이력이다.
+후속 구현도 실제 공급·reboot·driver 재수용·중앙 사고 회계를 수용한 것은 아니다.
+
 ## 이번 구현과 주장 범위
 
 원래 제어 graph가 없는 과거 실행을 새 Owned 객체에 채택하지 않는다. 별도 사고 유지보수의

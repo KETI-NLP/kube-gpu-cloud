@@ -1,6 +1,19 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 사전 유지보수 pin과 커널 전환 원문·독립 검토
+## v0.829 후속 현재 — 원래 유지보수의 단회 정상 재부팅 제어
+
+2026-11-04 · [구현·실제 한계·다음](incident-reboot-control.md) · [검증](../evidence/incident-reboot-control-2026-11-04.json).
+기존 사건/멱등/감사·signed journal의 단회 intent에 중앙 최초 응답만의 실행권과 현재 권한/기한/
+nonce/철회 확인·고정 systemctl ELF FD 실행을 연결했다. 재발행/응답 유실 자동 재호출·GPU reset·
+가짜 반환/정산·새 회계기는 없다. 고유 관련180통과(불변137+ID만 보정한 파일43재실행)·신규43·
+정확 ID/17 SHA·Ruff11/mypy10·전체35,172수집만이다. 중복/이전 파일43가산0이다.
+실제는 양 노드 ELF/filesystem 읽기뿐·key/journal/dispatch 접근·서비스/reboot/GPU/DB 쓰기/설치0이다.
+다음은 현재 quarantine·driver/runtime 재수용·독립 최종 심사·중앙 운영 부담/hold·quota 원자 처리와
+내구 key/보존 DB·원문 복구 준비를 묶은 실제 사고 종결이다. 이어 실제 새GPU·비영 정상 정산·
+다중노드→동일P2→P3/RC를 마친다. 요청 exit0/boot만을 반환으로 삼거나 backing 연구·routine 승인/
+완료 공급·전수 반복을 새 gate로 추가하지 않는다. 보호 자료·전체 목표 active를 유지한다.
+
+## v0.829 후속 이력 — 사전 유지보수 pin과 커널 전환 원문·독립 검토
 
 2026-11-04 · [구현·영향·다음](incident-maintenance-history.md) · [검증](../evidence/incident-maintenance-history-2026-11-04.json).
 기존 journal/중앙 사건·감사를 재사용한 prospective pin·내구 단회 intent/재개·원래 prefix의 커널 전환·현재 기여자 분리 검토를 API/client/CLI로 구현했다.

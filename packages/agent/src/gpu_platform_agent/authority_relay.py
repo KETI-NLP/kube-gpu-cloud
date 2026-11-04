@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import ssl
 import stat
 import urllib.error
@@ -138,17 +139,33 @@ class AuthorityRemote:
                 )
             self.http = urllib.request.build_opener(*handlers)
 
-    def request(self, path, body=None, *, management=None):
+    def request(self, path, body=None, *, management=None, incident_management=None):
         if self.connect_address != self._connect_address:
             raise ValueError("AuthorityDestinationChanged")
         headers = {
             "Authorization": "Bearer " + self.token,
             "Content-Type": "application/json",
         }
-        if management is not None:
-            revision, key = management
+        if management is not None or incident_management is not None:
+            if management is not None and incident_management is not None:
+                raise ValueError("AuthorityManagementRejected")
+            selected = management if management is not None else incident_management
+            assert selected is not None
+            revision, key = selected
+            incident_path = (
+                None
+                if type(path) is not str
+                else re.fullmatch(
+                    r"/api/v1/user-serving-deployments/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/incident/maintenance/reboot",
+                    path,
+                )
+            )
             if (
-                path != f"/api/v1/{self.kind}-authority-sources"
+                (management is not None and path != f"/api/v1/{self.kind}-authority-sources")
+                or (
+                    incident_management is not None
+                    and (self.kind != "release" or incident_path is None)
+                )
                 or body is None
                 or type(revision) is not int
                 or not 0 <= revision < 10**18

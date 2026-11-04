@@ -1044,6 +1044,26 @@ class Client:
             f"/api/v1/user-serving-deployments/{UUID(str(deployment_id))}/incident/maintenance",
         )
 
+    def user_serving_incident_reboot(self, deployment_id, node_uid):
+        from uuid import UUID
+
+        return self.request(
+            "GET",
+            f"/api/v1/user-serving-deployments/{UUID(str(deployment_id))}/incident/maintenance/reboot/{UUID(str(node_uid))}",
+        )
+
+    def revoke_user_serving_incident_reboot(self, deployment_id, values, revision, key):
+        from uuid import UUID
+
+        from gpu_platform_contracts.serving_incidents import ServingIncidentRebootRevokeInput
+
+        return self.request(
+            "POST",
+            f"/api/v1/user-serving-deployments/{UUID(str(deployment_id))}/incident/maintenance/reboot:revoke",
+            json=ServingIncidentRebootRevokeInput.model_validate(values).model_dump(mode="json"),
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )
+
     def prepare_user_serving_incident_maintenance(self, deployment_id, values, revision, key):
         from gpu_platform_contracts.serving_incidents import ServingIncidentMaintenanceInput
 
