@@ -1,4 +1,25 @@
-# v0.829 후속 현재 — 사고 유지보수 단회 정상 재부팅 제어 구현
+# v0.829 후속 현재 — 사고 노드의 중앙 사용자 추론 실행 격리
+
+2026-11-04 · 기반 `25f62658` / schema067 유지.
+[계약·연결 경로·실제 한계·다음](incident-launch-quarantine.md) · [검증](../evidence/incident-launch-quarantine-2026-11-04.json).
+기존 불변 사고 요청과 cluster/node UID를 재사용해 tenant/프로젝트/namespace/source·별칭과
+독립인 중앙 격리를 연결했다. prepare 예약 교체 전·공식 start·worker eligible/issue 직전과
+runtime permission/program/member의 새 실행을 거절하고, Owned 선택 우회도 막는다.
+원래 state/종료/deny/stop 권한 검사는 유지·격리 Create가 다른 그룹 Delete를 굶기지 않는다.
+같은 노드 transaction lock과 기존 감사 rollback/재시작을 검증했으며 새 DB/회계기/SQL0이다.
+고정 관련14전체파일 **328수집/실행/통과**·신규37·실패/오류/skip/중복0·정확 ID/JUnit·
+전후2,298 SHA·Ruff/format7·mypy6이다. 전체 **35,209수집만/전수 실행·통과0**·이전35,172 ID 보존이다.
+예비 fixture 순서/adapter 실패·부분 통과는 미가산·기존 Unknown Credit/placement/runtime 계약 완화0이다.
+이번 실제 cluster 조회/설치·사고 접수/회계·source/host/GPU/reboot0·원래 Unknown/예약/hold 유지다.
+원래92 SHA쌍·SQL001..067/lock·원본11/동결45·보존35DB 비기동/잔여 임시PG0을 감사했다.
+
+다음은 **현재 driver/runtime 장치 재수용의 긍정 증거·독립 최종 심사와 중앙 운영 부담/hold·
+quota·호출 slot 원자 사고 처리/명시적 종결**이다. 필요한 전체 공급·내구 key·DB/원문 복구 준비와
+실제 guard/발행 명령/DB isolation·영향·기존 승인을 대조한다. 중앙 격리를 host fence나 물리 반환으로
+승격하지 않는다. 같은 장치 실제 복구·새GPU 비영 정상 정산/다중노드→동일P2→P3/RC는 미완료·
+전체 목표 active·완료 공급/전수/조사·routine 승인 반복 gate0이다.
+
+# v0.829 후속 이력 — 사고 유지보수 단회 정상 재부팅 제어 구현
 
 2026-11-04 · 기반 `c814e993` / schema067 유지.
 [계약·실행기·실제 한계·다음](incident-reboot-control.md) · [검증](../evidence/incident-reboot-control-2026-11-04.json).

@@ -19,6 +19,53 @@ class ServingIncidents:
             (group_id, EVENT, REPLAN_EVENT),
         ).fetchone()
 
+    def lock_launch_scope(self, runtime):
+        """Serialize incident intake and current serving launch checks by node.
+
+        The key is physical cluster/node identity, NOT tenant, project,
+        namespace, source epoch or an alias for the same device. This is a
+        transaction boundary only, not a distributed or native fence.
+        """
+        nodes = sorted({str(node["uid"]) for node in runtime["nodes"]})
+        for node in nodes:
+            self.c.execute(
+                "SELECT pg_advisory_xact_lock(681954068, hashtext(%s))",
+                (str(runtime["cluster_uid"]) + ":" + node,),
+            )
+        return nodes
+
+    def launch_quarantine(self, runtime):
+        nodes = self.lock_launch_scope(runtime)
+        rows = self.c.execute(
+            """SELECT e.group_id FROM control.serving_group_events e
+            WHERE e.kind=%s AND e.body->'target'->>'cluster_uid'=%s
+            AND EXISTS (
+                SELECT 1 FROM jsonb_array_elements(e.body->'target'->'nodes') n
+                WHERE n->>'uid'=ANY(%s)
+            ) LIMIT 65""",
+            (EVENT, str(runtime["cluster_uid"]), nodes),
+        ).fetchall()
+        # Never disclose another tenant's incident/owner/body. A bounded count
+        # is sufficient for this closed current launch decision.
+        return dict(
+            profile="incident-serving-launch-quarantine/v1",
+            cluster_uid=str(runtime["cluster_uid"]),
+            node_uids=nodes,
+            blocked=bool(rows),
+            blocking_incidents=min(len(rows), 64),
+            count_truncated=len(rows) > 64,
+            native_fence_verified=False,
+            device_reaccepted=False,
+        )
+
+    def require_launch_allowed(self, runtime):
+        if self.launch_quarantine(runtime)["blocked"]:
+            raise Problem(
+                "ServingIncidentQuarantined",
+                409,
+                "사고 복구 중인 노드에서는 새 실행을 허용하지 않습니다. 정리 경로를 사용하세요.",
+            )
+
     def maintenance(self, group_id):
         return self.c.execute(
             """SELECT body FROM control.serving_group_events

@@ -173,6 +173,11 @@ class ServingGroupService:
                 raise Problem(
                     "ServingReleaseUnverified", 409, "기존 예약의 미전송 증명이 필요합니다."
                 )
+            if execution is not None:
+                from gpu_platform_contracts.workload_bindings import PlacementBinding
+
+                checked_runtime = PlacementBinding.model_validate(execution["runtime"])
+                u.serving_incidents.require_launch_allowed(checked_runtime.model_dump(mode="json"))
             # Both releases and replacement admission roll back if any later step fails.
             old = u.workloads.cancel(old["id"])
             u.policy.release(old["attempt_id"])
@@ -306,6 +311,11 @@ class ServingGroupWorker:
                 current = u.serving_groups.next_command(group["id"])
                 if current is None or current["id"] != command["id"]:
                     continue
+                if command["action"] == "Create" and "user_runtime" in group["binding"]:
+                    if u.serving_incidents.launch_quarantine(group["binding"]["user_runtime"])[
+                        "blocked"
+                    ]:
+                        continue  # Never starve another group's owned Delete/cleanup command.
                 if command["action"] == "Create" and (
                     revoked
                     or u.identity.workload_revoked(w)

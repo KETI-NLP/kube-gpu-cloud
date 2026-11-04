@@ -1,6 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 원래 유지보수의 단회 정상 재부팅 제어
+## v0.829 후속 현재 — 불변 사고 기록을 중앙 새 실행 거절에 연결
+
+2026-11-04 · [구현·실제 경계·다음](incident-launch-quarantine.md) · [검증](../evidence/incident-launch-quarantine-2026-11-04.json).
+새 회계기/SQL 없이 원래 사고 target의 cluster/node와 transaction lock을 사용자 추론 prepare/start/
+worker/runtime 권한 검사에 연결·다른 namespace/source/Owned 우회 거절·종료/deny/state와 다른 Delete
+진행을 유지했다. 고정14전체파일328통과·신규37·정확 ID/2,298 SHA·Ruff7/mypy6·전체35,209수집만이다.
+fixture 실패/부분 통과 미가산·기존 Unknown Credit/placement/runtime 보호 완화0·실제 공급/GPU/회계0이다.
+다음은 실제 driver 재수용·독립 최종 심사·중앙 운영 부담/hold/quota/호출 slot 원자 사고 종결과 필요한
+공급/내구 key/보존 자료 복구 준비다. 중앙 거절을 분산 fence나 반환으로 승격하지 않는다.
+같은 장치 실제 복구→실제P1 새GPU/비영 정상 정산·다중노드→동일P2/P3/RC 목표와 보호 자료를 유지한다.
+
+## v0.829 후속 이력 — 원래 유지보수의 단회 정상 재부팅 제어
 
 2026-11-04 · [구현·실제 한계·다음](incident-reboot-control.md) · [검증](../evidence/incident-reboot-control-2026-11-04.json).
 기존 사건/멱등/감사·signed journal의 단회 intent에 중앙 최초 응답만의 실행권과 현재 권한/기한/

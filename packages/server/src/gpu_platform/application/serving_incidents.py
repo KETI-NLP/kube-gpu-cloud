@@ -116,6 +116,9 @@ class ServingIncidentService:
                 **plan,
                 incident=incident,
                 incident_current=bool(incident and incident["plan_sha256"] == plan["plan_sha256"]),
+                launch_quarantine=u.serving_incidents.launch_quarantine(
+                    group["binding"]["user_runtime"]
+                ),
             )
 
     def request(self, credential, deployment_id, values, revision, key):
@@ -131,6 +134,7 @@ class ServingIncidentService:
                 return cached  # Historical request receipt, never current fence authority.
             if deployment["revision"] != revision:
                 raise Problem("RevisionMismatch", 412, "배포 revision이 변경되었습니다.")
+            u.serving_incidents.lock_launch_scope(group["binding"]["user_runtime"])
             plan = self.plan(u, deployment, group, workload)
             if body.plan_sha256 != plan["plan_sha256"]:
                 raise Problem(

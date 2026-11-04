@@ -135,6 +135,21 @@ class RuntimePermissionService:
             group = u.serving_groups.get(actor.tenant_id, deployment["id"], lock=True)
             w = u.workloads.get(actor, group["workload_id"], lock=True)
             check(str(group["id"]) == ref["group_id"] and deployment["profile"] == "user-lws-v1")
+            # Incident intake is immutable. Neither restored user policy nor
+            # caller-selected Owned phase can revive launches on its nodes.
+            # Keep original cleanup/observation reads; do not masquerade this
+            # CENTRAL refusal as a positive native termination/release fact.
+            if values["operation"] not in {
+                "state",
+                "terminate",
+                "kill",
+                "delete",
+                "device-deny",
+                "deadline-stop-anchor",
+                "deadline-stop-timer",
+                "deadline-stop-helper",
+            }:
+                u.serving_incidents.require_launch_allowed(group["binding"]["user_runtime"])
             try:
                 b = WorkloadBinding.model_validate(group["binding"]["user_runtime"])
                 check(len(b.nodes) == 2 and b.queue is not None)

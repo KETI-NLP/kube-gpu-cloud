@@ -62,6 +62,9 @@ class ServingIncidentMaintenanceService:
                 maintenance=receipt,
                 maintenance_current=self.current(plan, receipt),
                 plan_sha256=plan["plan_sha256"],
+                launch_quarantine=u.serving_incidents.launch_quarantine(
+                    group["binding"]["user_runtime"]
+                ),
                 **pending_authority(),
             )
 

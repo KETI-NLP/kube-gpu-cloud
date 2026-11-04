@@ -1,6 +1,23 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 단회 정상 재부팅 제어·최종 관련180통과
+## v0.829 후속 현재 — 사고 노드 중앙 실행 격리·관련328통과
+
+2026-11-04 · 기반 `25f62658` / schema067 유지.
+[구현·경계·다음](../../design/incident-launch-quarantine.md) · [검증](../../evidence/incident-launch-quarantine-2026-11-04.json).
+기존 불변 사고 요청/원래 node UID와 transaction lock을 prepare/start/worker/runtime 현재 판단에
+연결·tenant/namespace/source·별칭/Owned phase 우회 거절·원래 state/종료/deny 정리와 다른 그룹 Delete 유지다.
+관련14전체파일328수집/실행/통과·신규37·실패/오류/skip/중복0·정확 ID/2,298 SHA·Ruff7/mypy6이다.
+전체35,209수집만/전수실행0·이전35,172 ID 보존·예비/이전 통과 미가산·Unknown Credit 보호 완화0이다.
+새 실제 cluster 조회/공급·사고 접수/회계·host/GPU/reboot0·기존 Unknown/예약/hold 유지다.
+SQL/lock/원본·동결/원래92 SHA쌍·보존35DB 유지·잔여 임시PG0·새 SQL/회계기0이다.
+
+다음 필수는 **현재 driver/runtime 장치 재수용·독립 최종 심사→기존 중앙 운영 부담/hold·quota·
+호출 slot 원자 처리/명시적 사고 종결**이다. 내구 key/보존 DB·원문 복구 준비, 실제 guard·발행 명령·
+DB isolation/영향·기존 승인 대조와 필요한 전체 공급을 묶어 같은 장치 실제 사고 복구로 이어간다.
+중앙 격리 자체는 host fence/물리 반환 증거가 아니며 실제P1 새GPU/비영 정산·다중노드→동일P2/P3/RC는
+미완료·목표 active다. 완료 공급/조사/전수·routine 승인을 반복 gate로 삼지 않는다.
+
+## v0.829 후속 이력 — 단회 정상 재부팅 제어·최종 관련180통과
 
 2026-11-04 · 기반 `c814e993` / schema067 유지.
 [구현·실제 수준·다음](../../design/incident-reboot-control.md) · [검증](../../evidence/incident-reboot-control-2026-11-04.json).

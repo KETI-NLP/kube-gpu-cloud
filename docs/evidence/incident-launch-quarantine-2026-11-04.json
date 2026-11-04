@@ -1,0 +1,65 @@
+{
+  "date": "2026-11-04",
+  "base_commit": "25f62658",
+  "schema": "067",
+  "product_files_changed": 6,
+  "new_test_files": 1,
+  "implemented": [
+    "기존 불변 사고 요청 target의 cluster/node UID를 재사용한 중앙 사용자 추론 실행 격리",
+    "tenant·프로젝트·namespace·source epoch·장치 별칭과 독립인 노드 범위와 정렬된 transaction advisory lock",
+    "새 prepare의 계약 검사 뒤 예약 교체 전 거절·공식 start 의향 전 거절",
+    "등록 worker eligible과 공통 worker issue 직전의 Create 거절; 다른 그룹 Delete는 계속 진행",
+    "runtime permission/program/member 준비와 Owned phase를 택한 새 실행·장치 허용·helper 거절",
+    "원래 현재 권한·binding을 검사하는 종료/deny/stop/state 경로 유지와 사고/유지보수 조회의 격리 요약"
+  ],
+  "related": {
+    "files": 14,
+    "collected": 328,
+    "executed": 328,
+    "passed": 328,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "duplicates": 0,
+    "new_quarantine_tests": 37,
+    "local_pytest_processes": 2,
+    "shard_passed": [131, 197],
+    "shard_exit_codes": [0, 0],
+    "shard_pytest_wall_seconds": [709.58, 772.95],
+    "runner_wall_seconds": 776.4912658819812,
+    "exact_collection_JUnit_match": true,
+    "source_files_before_after_verified": 2298,
+    "source_unchanged": true,
+    "warnings_per_shard": [2, 2],
+    "database_isolation_under_test": "read committed",
+    "runtime_and_device_evidence": "합성 fixture; 실제 GPU/host fence 권한 아님"
+  },
+  "whole_suite": {"collected": 35209, "executed": 0, "passed": 0, "previous35172_IDs_preserved": true, "new_IDs": 37, "earlier_passes_not_added": true},
+  "static_checks": {"ruff_and_format_product_TEST_files": 7, "mypy_source_files": 6, "original_handoff_hashes": 11, "frozen_local_SHA": 45, "baseline_SQL_SHA": 53, "SQL001_067_or_lock_changes": 0},
+  "excluded_provisional_results": [
+    "API 오류 envelope를 잘못 읽은 TEST1실패",
+    "Unknown 뒤 두 번째 예약을 만들던 fixture의 CreditExposureUncertain 거절; 기존 보호를 유지하고 준비 순서만 보정",
+    "알려진 fixture 순서 오류가 있는 자체 예비 pytest를 정확 PID SIGINT로 중단; 원문/teardown 보존",
+    "이전 실행 deadline을 복사한 placement fixture 오류; legacy attempt/deadline을 제거하고 새 승인 수명을 사용",
+    "사용자 profile을 지원하지 않는 시험 adapter 선택 오류; 명시적 합성 객체 영수증 fixture로 정렬",
+    "보정 후 선택5통과와 나머지 예비/부분 통과는 최종328에 가산하지 않음"
+  ],
+  "actual": {"cluster_reads": 0, "cluster_mutations": 0, "pilot_installations": 0, "incident_API_or_accounting_writes": 0, "source_rotations": 0, "host_or_service_changes": 0, "GPU_API_calls": 0, "reboots": 0},
+  "authority": {"historical_usage_verified": false, "fencing_verified": false, "device_reaccepted": false, "physical_return_verified": false, "reservation_released": false, "credit_hold_released": false, "settlement_approved": false, "execution_enabled": false},
+  "preservation": {"original92_SHA_pairs_with_durable_backup": true, "original_raw_mutation_or_deletion": 0, "key_or_FD_reconstruction": 0, "preserved35DB_started_or_migrated": false, "remaining_tmp_PostgreSQL": 0},
+  "private_audit": {
+    "directory": ".local/regression-evidence/incident-launch-quarantine-20261104",
+    "audit_sha256": "025537e3c4162781f5bb156a60e7a0b1f4eac69e33271c4434b0e5653fc4a72d",
+    "references": 14,
+    "shard_JUnit_sha256": ["7f173ce1635127f032d2a1d9bf93e7123d882e5102a2dc72e7cd13497d5fba78", "0fbc6b8e4762fc9affe87c75dd8d8f0f55243104ae9ee3788da972599a00aa2c"],
+    "summary_sha256": "59fc539818523f298bfd28481a84a9806b61048d58aca1805a079904b7274b6b",
+    "terminal_sha256": "65c213134a3c453fd22d72ca4c7e9b5b6a41406a10ec1e37786d3645ba05fc48"
+  },
+  "remaining": [
+    "현재 driver/runtime 장치 소유권 재수용의 긍정 증거와 독립 최종 심사",
+    "기존 중앙 운영 부담/hold·quota·호출 slot 원자 사고 처리와 명시적 종결/격리 해제 projection",
+    "필요한 공급·내구 key·보존 DB/원문 backup·복구 준비·관리 DB isolation/발행 명령/host/클러스터 guard의 실제 영향·기존 승인 대조",
+    "같은 장치의 실제 사고 복구·새 사용자 GPU 비영 정상 정산·지원 다중노드",
+    "동일 설치 P2 공식 여정·P3 복원/운영/RC와 최종 고정 전수"
+  ]
+}

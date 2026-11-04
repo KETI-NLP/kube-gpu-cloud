@@ -3,6 +3,10 @@
 2026-11-04 · 기반 `c814e993` · v0.829 후속 / schema067 유지.
 [사전 pin·커널 전환 이력](incident-maintenance-history.md).
 
+후속 [중앙 사용자 추론 실행 격리](incident-launch-quarantine.md)에서 원래 사고 사건과
+노드 UID를 새 prepare/start/worker/runtime 권한 거절에 연결했다. 실제 host/Kubernetes fence와
+driver 재수용·사고 회계는 별도이며 아래 재부팅 제어를 반환 권한으로 승격하지 않는다.
+
 ## 목적과 한계
 
 기존 사고 유지보수의 Before/Dispatch/After journal을 실제 **정상 systemd reboot 요청**과 연결했다.

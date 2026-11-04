@@ -159,6 +159,7 @@ class UserServingRouteService:
                 }
             if d["revision"] != revision:
                 raise Problem("RevisionMismatch", 412, "배포 revision이 변경되었습니다.")
+            u.serving_incidents.require_launch_allowed(g["binding"]["user_runtime"])
             u.user_serving_routes.active(row, u.credit_management.now())
             w = u.workloads.get(owner, g["workload_id"])
             if (
@@ -213,7 +214,14 @@ class RegisteredUserServingWorker(ServingGroupWorker):
 
     def eligible(self, group):
         with self.uow() as u:
-            return u.user_serving_routes.started(group["id"]) is not None
+            return (
+                u.user_serving_routes.started(group["id"]) is not None
+                and not (
+                    u.serving_incidents.launch_quarantine(group["binding"]["user_runtime"])[
+                        "blocked"
+                    ]
+                )
+            )
 
     def reconcile(self):
         for candidate in self.candidates():
