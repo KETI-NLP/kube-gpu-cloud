@@ -1,4 +1,19 @@
-# v0.829 후속 현재 — 최종 사고 결정·중앙 원자 처리 로컬 완료
+# v0.829 후속 현재 — schema068 실제 중앙 공급과 현재성 조회 완료
+
+2026-11-04 · 제품 `217f799b` / schema068.
+[배포·복원·최소 조회 권한·다음](incident-disposition-supply.md) · [검증](../evidence/incident-disposition-supply-2026-11-04.json).
+972파일/7wheel·31의존을 offline 공급했다. 실제 DB를 새 /tmp에 격리 복원·업그레이드/재시작한 뒤 원래 DB에도
+공식 migrate를 적용했다. 역사 객체150·원장/Credit 보존·기존 Secret/Deployment4 UID·중앙3 Ready/사용자 worker0이다.
+고정 catalog 계정의 metadata GET 부족은 같은 ServiceAccount에 이름 제한 GET-only RBAC2개로 해결했다.
+실제 자체 자격 GET4·공식 사고 최종 조건 조회가 성공했다. 새로운 host/GPU/source·계정/심사·회계 해제는 없다.
+복원 파일 삭제 경쟁만 보정했고 관련 설치189/도구95 중 공유23을 제외한 **고유261통과·15전체파일**이다.
+신규21·최종 실패/오류/skip0·전체35,591수집만/전수 실행0이며 이전35,570 ID를 보존했다.
+2,455 소스 SHA·Ruff/format4·mypy2·비공개 감사349참조를 대조했다.
+SQL001..068/lock·원본11/동결45/원래92·보존35DB를 유지했다. 실제 독립 플랫폼 관리자 연결·사고 종결은 미완료다.
+다음은 정식 별도 심사자와 원래 사고 종결→같은GPU 비영 정상 정산/다중노드P1→동일P2→P3/고정RC다.
+더 높은 kubeconfig 요청이 아니며 완료 공급/source/Before/reboot/reset·driver 진단을 반복하지 않는다. 목표 active다.
+
+## v0.829 후속 이력 — 최종 사고 결정·중앙 원자 처리 로컬 완료
 
 2026-11-04 · 기반 `56ba0651` / schema068 추가.
 [최종 결정·회계 계약·다음](incident-disposition.md) · [검증](../evidence/incident-disposition-2026-11-04.json).

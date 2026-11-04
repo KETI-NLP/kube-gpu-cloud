@@ -4,6 +4,9 @@
 [검증](../evidence/principal-registration-2026-11-04.json) · [기존 권한 관리](identity-diagnostics-contract.md) ·
 [실제 driver 보존 상태](incident-source-driver-acceptance.md).
 
+후속 [schema068 실제 중앙 공급·현재성 조회](incident-disposition-supply.md)를 완료했다.
+아래 로컬 구현의 실제 계정 등록·독립 심사 적용은 아직 남아 있다.
+
 관리자가 API/CLI로 같은 tenant의 새 principal을 등록할 수 있다.
 등록은 로그인 자격 발급·OIDC 결속·관리자 승격·프로젝트 가입과 다르다.
 이 경로와 기존 DB-owner 결속/역할 변경을 연결해, 사고 기여자와 다른 신원의 기존 driver 심사를 로컬에서 검증했다.
@@ -71,7 +74,8 @@ OIDC 제공자·서명키/JWKS도 TEST이며, 실제 서명 JWT 검증과 로컬
 ## 남은 사고 종결
 
 이번 변경은 신원 등록 결손과 기존 결속 도구의 DB 소유자 검사 결손을 보완한다.
-정식 신원을 사용한 실제 독립 최종 사고 결정과 기존 중앙 원장/Credit·quota·slot 원자 처리는 다음 구현이다.
+최종 사고 결정과 기존 중앙 원장/Credit·quota·slot 원자 처리는 [schema068](incident-disposition.md)에 구현·공급했다.
+다음은 정식 신원을 사용하는 실제 독립 관리자 연결과 원래 사고의 공식 최종 결정이다.
 미측정 사용량이나 기존 보류액을 실제 사용량/손실 상한으로 만들지 않으며, 과거 Unknown/Gap은 보존해야 한다.
 현재 증거/source/boot 변경·정상 정산과의 경쟁·CAS/중복·응답 유실·감사 실패/재시작을 함께 검증한다.
 완료한 source 회전·Before/reboot·GPU 진단과 변경 없는 node 설치는 반복하지 않는다.

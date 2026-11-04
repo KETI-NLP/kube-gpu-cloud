@@ -60,10 +60,17 @@ def _output(path: Path):
 
 
 def _tree_bytes(root: Path):
+    """Count a live private fixture; PostgreSQL may unlink files after walk()."""
     total = 0
     for directory, _, files in os.walk(root):
         for name in files:
-            total += (Path(directory) / name).stat().st_size
+            try:
+                total += (Path(directory) / name).stat().st_size
+            except FileNotFoundError:
+                # A removed file consumes no bytes at this path. In particular,
+                # pg_internal.init.<pid> is renamed/unlinked during startup.
+                # Other I/O/permission failures are still unknown, not zero.
+                continue
     return total
 
 

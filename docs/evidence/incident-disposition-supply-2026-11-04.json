@@ -1,0 +1,63 @@
+{
+  "date": "2026-11-04",
+  "product_base_commit": "217f799b",
+  "scope": "Actual schema068 central supply, isolated restore and bounded catalog identity GETs",
+  "schema": 68,
+  "product_payload_files": 972,
+  "product_payload_sha256": "084bd5236fc313b4886f53f46975c52cbba24a4bdfd4a05415be087fb633e505",
+  "image_config_id": "sha256:c95a56ad9f4688dca587a32fec7fb2c411471261f444311b979c0a7af1c35855",
+  "offline": {"product_wheels": 7, "dependency_wheels": 31, "fixed_build_tools": 161, "previous_tags_preserved": 143},
+  "actual_central": {
+    "schema_upgrade": "067-to-068",
+    "official_migrate_CLI": true,
+    "original_Secret_and_four_Deployment_UIDs_preserved": true,
+    "ready_deployments": 3,
+    "user_worker_replicas": 0,
+    "non_release_Secret_values_preserved": true,
+    "historical_objects_preserved": 150,
+    "source_and_node_boot_preserved": true,
+    "own_temporary_object_UIDs_cleaned": 6,
+    "official_resolution_GET_succeeded": true
+  },
+  "actual_catalog_metadata_RBAC": {
+    "objects": 2,
+    "scope": "GET two named namespaces and two original nodes for the same product catalog ServiceAccount",
+    "ServiceAccount_UID_verified": true,
+    "current_UID_and_boot_recheck_server_dry_run_create_only": true,
+    "own_credential_GET_200": 4,
+    "retained_for_current_identity_checks": true,
+    "Secret_execution_node_write_or_financial_authority_granted": false
+  },
+  "database": {
+    "actual_consistent_read_only_backup_bytes": 1449268,
+    "durable_backup_on_backup_volume": true,
+    "restore_destination": "fresh isolated /tmp PostgreSQL only",
+    "isolated_roles": 5,
+    "isolated_upgrade_replay_and_restart_verified": true,
+    "isolated_fixture_stopped": true,
+    "operational_restore_activated": false,
+    "actual_RPO_RTO_accepted": false
+  },
+  "tests": {
+    "installed_full_files": 11, "installed_collected_executed_passed": 189,
+    "source_tools_full_files": 6, "source_tools_collected_executed_passed": 95,
+    "shared_IDs_not_added_twice": 23,
+    "unique_full_files": 15, "unique_collected_executed_passed": 261,
+    "new_cases": 21, "final_failures": 0, "final_errors": 0, "final_skips": 0,
+    "preliminary_failures_interruption_and_old_passes_added": false,
+    "full_collected_only": 35591, "previous_IDs_preserved": 35570, "full_executed": 0,
+    "TEST_GPU_cluster_not_actual_acceptance": true
+  },
+  "actual_independent_reviewer_connected": false,
+  "actual_incident_resolved": false,
+  "actual_GPU_user_execution_or_nonzero_settlement": false,
+  "actual_platform_accounts_or_roles_changed": false,
+  "actual_hold_quota_slot_finance_changed": false,
+  "original_GPU_reserved": 2,
+  "original_Unknown_hold_microcredits": 180,
+  "preservation": {"SQL001_068_uvlock_original11_frozen45_original92": true, "preserved35DB_started": false, "pilot_gateway_cpu_changed": false},
+  "source_review": {"source_SHA_pairs": 2455, "Ruff_format_public_files": 4, "mypy_files": 2, "product_payload_unchanged": true, "operational_restore_race_fix_separate_from_wheels": true},
+  "private_audit": {"directory": ".local/regression-evidence/incident-disposition-supply-20261104", "sha256": "119686853a03df6ec8c8107abccedd2d154b166a72a911b8f33f418dcf3308fa", "references": 349},
+  "goal_complete": false,
+  "next": ["Legitimate independent platform administrator and official original incident disposition", "Same GPU normal nonzero settlement and supported multinode P1", "Same-install P2; P3 recovery and fixed RC full regression"]
+}

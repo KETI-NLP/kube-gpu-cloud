@@ -1,6 +1,15 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 최종 사고 결정·중앙 원자 처리 로컬 완료
+## v0.829 후속 현재 schema068 실제 중앙 공급과 현재성 조회 완료
+
+2026-11-04 · [실제 배포·복원·도구](incident-disposition-supply.md) · [검증](../evidence/incident-disposition-supply-2026-11-04.json).
+기존 설치의 공식067→068 migrate와 격리 복원·재시작/역할5·원래 역사 객체150 보존을 확인했다.
+중앙3 Ready/사용자 worker0·원래 UID를 유지하고 catalog 계정에 이름 제한 metadata GET-only2객체만 연결했다.
+자체 GET4와 사고 조건 조회 성공·고유261관련 통과·전체35,591수집만이다. GPU/source·계정/최종 심사·재무 해제는 없다.
+남은 것은 실제 정식 별도 플랫폼 관리자 심사와 원래 사고 종결, 이어 P1→동일P2→P3/고정RC다.
+더 높은 kubeconfig나 완료 공급/유지보수 반복을 요구하지 않는다.
+
+## v0.829 후속 이력 최종 사고 결정·중앙 원자 처리 로컬 완료
 
 2026-11-04 · [최종 계약·도구·다음](incident-disposition.md) · [검증](../evidence/incident-disposition-2026-11-04.json).
 schema068에서 기존 journal/Credit/예약/slot·감사를 원자 연결하고 정상 정산과 사고 처리의 경쟁을 분리한다.

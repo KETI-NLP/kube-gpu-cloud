@@ -1,7 +1,10 @@
 # 현재 Unknown 복구 적용성 — 권한 부족이 아닌 원래 근거 결손
 
-현재 구현: [최종 사고 결정과 중앙 처리](incident-disposition.md). schema068 로컬 구현·관련1,267통과이며
-실제 pilot은 067을 유지한다. 별도 플랫폼 관리자 심사는 Kubernetes 권한 상향을 뜻하지 않는다.
+현재 구현: [최종 사고 결정과 중앙 처리](incident-disposition.md).
+[schema068 실제 공급·격리 복원·현재성 조회](incident-disposition-supply.md)를 완료했다.
+이번 고유261관련 통과·전체35,591수집만이며 원래 예약2/hold180과 사고 불확실성을 유지한다.
+실제 독립 플랫폼 관리자 연결·최종 사고 결정과 P1 정상 GPU 정산 수용은 아직 남았다.
+별도 플랫폼 관리자 심사는 Kubernetes 권한 상향을 뜻하지 않는다.
 아래 과거 차단 기록을 현재 미승인 정책으로 재사용하지 않는다.
 
 2026-11-04 후속: 새 사용자 목표가 [사고 복구·운영 부담 계약](lost-evidence-incident-intake.md)을

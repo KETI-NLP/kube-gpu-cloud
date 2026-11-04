@@ -1,6 +1,20 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 최종 사고 결정·중앙 원자 처리 로컬 완료
+## v0.829 후속 현재 schema068 실제 중앙 공급과 현재성 조회 완료
+
+2026-11-04 · 제품 `217f799b` / schema068.
+[실제 공급·복원·최소 GET 권한·다음](../../design/incident-disposition-supply.md) · [검증](../../evidence/incident-disposition-supply-2026-11-04.json).
+기존 pilot에972/7wheel·31의존을 offline 공급·공식 migrate067→068을 적용했다.
+실제 일관 백업의 새 /tmp 격리 복원·역할5·재실행/재시작과 원래 DB의 역사 객체150/원장·Credit 보존을 확인했다.
+Secret/Deployment4 UID·중앙3 Ready/사용자 worker0·source/boot를 유지했다. catalog의 이름 제한 metadata GET
+RBAC2개를 같은 계정에 연결하고 자체 자격 GET4·공식 사고 조건 조회를 확인했다. 자기 임시6UID 정리다.
+복원 파일 삭제 경쟁 보정·최소 renderer를 포함한 고유261통과/15전체파일·신규21·최종 실패/오류/skip0이다.
+설치189/도구95의 공유23은 미가산이며 전체35,591수집만/전수 실행0·이전35,570 ID 유지다.
+SQL001..068/lock·원본11/동결45/원래92·보존35DB를 보존했다. 실제 심사/회계·GPU 사용자 실행 수용은 아직 없다.
+다음은 기여자와 다른 정식 플랫폼 관리자 연결/원래 사고 원자 종결→같은GPU 비영 정상 정산·다중노드P1→동일P2→P3/RC다.
+완료 공급/source/유지보수/driver 진단이나 routine 승인을 반복 gate로 요구하지 않는다.
+
+## v0.829 후속 이력 최종 사고 결정·중앙 원자 처리 로컬 완료
 
 2026-11-04 · 기반 `56ba0651` / schema068 추가.
 [계약·도구·다음 작업](../../design/incident-disposition.md) · [검증](../../evidence/incident-disposition-2026-11-04.json).
