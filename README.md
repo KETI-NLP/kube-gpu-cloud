@@ -1,13 +1,15 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-## v0.829 후속 현재 중앙966 공급과 원래 사고 공식 접수
+## v0.829 후속 현재 중앙과 양 노드966 공급·원래 사고 복구
 
 [실제 범위·다음](docs/design/incident-recovery-deployment.md) · [검증](docs/evidence/incident-recovery-deployment-2026-11-04.json) · [최신 상태](docs/design/status.md).
 새966 제품의 설치본347통과·실제 TLS import/CPU smoke·기존5대상 CAS/replay0·Ready3/사용자 worker0를 수용했다.
 원래 사고 공식 접수와 동일 receipt replay·단일 이력·중앙 영구 거절/노드 격리를 실제 확인했다.
 영수증의 비공개 보존 경로 수정은 관련368통과·신규15·전체35,407수집만이다. GPU예약2/hold180은 보존했다.
-다음은 node 공급/실제 장치 재수용·독립 심사/중앙 사고 종결→실제P1 비영 정산/다중노드→동일P2/P3/RC다.
-AwaitingFencing은 실제 반환/정산 완료가 아니다. host946/source9와 기존 보호 자료를 유지하며 첫 배포판은 미완료다.
+후속 [양 노드966 비활성 설치](docs/design/incident-node-installation.md)·[검증](docs/evidence/incident-node-installation-2026-11-04.json)은
+각45자료/966파일·기존946/source 원문903 보존·4UID 정리·실제 host 읽기/help6을 수용했다. 새 pytest/전수0이다.
+다음은 실제 유지보수/장치 재수용·독립 심사/중앙 사고 종결→실제P1 비영 정산/다중노드→동일P2/P3/RC다.
+AwaitingFencing은 실제 반환/정산 완료가 아니다. source9와 보호 자료를 유지하며 첫 배포판은 미완료다.
 
 ## v0.829 후속 이력 원래 사고 실행의 영구 재실행 거절
 

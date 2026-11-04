@@ -1,13 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 중앙966 공급과 원래 사고 공식 접수
+## v0.829 후속 현재 중앙과 양 노드966 공급·원래 사고 복구
 
 2026-11-04 · [공급·한계·다음](incident-recovery-deployment.md) · [검증](../evidence/incident-recovery-deployment-2026-11-04.json).
 중앙966을 실제 공급하고 원래 사고를 공식 접수해 영구 거절/노드 격리에 연결했다. 설치347·도구368통과는 별도다.
 첫 /tmp 전용 영수증 경로 거절은 변경 전 실패였다. 기존 owner0700 보존 디렉터리와 dirfd/fsync를 허용해
 불필요한 저장 위치 조건을 제거하고 덮어쓰기·권한·경쟁/실패 검사는 유지했다. 신규15·전체35,407수집만이다.
 실제 CAS5/replay0·Ready3/worker0·원래 요청1·동일 receipt·예약2/hold180 보존을 확인했다.
-다음은 필요한 node 공급/실제 장치 재수용→독립 심사/기존 중앙 원자 사고 종결→실제P1→동일P2→P3/RC다.
+후속 [양 노드966 공급](incident-node-installation.md)·[검증](../evidence/incident-node-installation-2026-11-04.json)은
+검증한 동일 wheel을 재사용·원래 승인 mount/caps·새 비활성 prefix만 사용했다. 각966/45자료·기존946/
+source 원문903 보존·4UID 정리·실제 host 읽기/help6이며 새 pytest/전수0·현재 감사96참조다.
+다음은 실제 유지보수/장치 재수용→독립 심사/기존 중앙 원자 사고 종결→실제P1→동일P2→P3/RC다.
 AwaitingFencing을 종료/반환/정산 성공으로 표시하거나 완료 공급·접수·routine 승인을 반복하지 않는다.
 
 ## v0.829 후속 이력 원래 사고 실행의 영구 재실행 거절

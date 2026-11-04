@@ -1,6 +1,6 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 중앙966 공급과 원래 사고 공식 접수
+## v0.829 후속 현재 중앙과 양 노드966 공급·원래 사고 복구
 
 2026-11-04 · 제품 기반 `2b5a0ebc` / schema067 유지.
 [실제 범위·한계·다음](../../design/incident-recovery-deployment.md) · [검증](../../evidence/incident-recovery-deployment-2026-11-04.json).
@@ -10,7 +10,12 @@
 영구 retired와 중앙 노드 격리1을 확인했다. 원래 GPU예약2·hold180·청구0/slot0은 그대로다.
 host946/source9·실제 native/GPU/회계는 변경하지 않았다. 사고 상태는 AwaitingFencing이다.
 
-다음 필수는 필요한 node 공급과 실제 원래 실행/host 차단·유지보수/source/driver 장치 재수용의 결합,
+후속 `1c43af92` 기반 [양 노드966 비활성 설치](../../design/incident-node-installation.md)와
+[검증](../../evidence/incident-node-installation-2026-11-04.json)을 완료했다. 각45자료/966파일·기존946/이전43·58manifest/
+source 원문903 보존·4UID 정리·실제 host 읽기/공식 help6이다. source9와 기존 DB/회계는 그대로다.
+제품/script/TEST 변경·새 pytest/전수0·이전347/368은 새 통과에 미가산·현재 감사96참조다.
+
+다음 필수는 내구 key·보존 DB/원문 백업·복구 준비와 실제 원래 실행/host 차단·유지보수/source/driver 장치 재수용의 결합,
 독립 최종 심사와 기존 중앙 운영 부담/hold/quota/호출 slot 원자 사고 종결이다.
 그 뒤 실제P1 비영 정상 정산/다중노드→같은 설치P2→P3/고정RC가 남아 있다.
 완료 빌드/import/공식 접수·routine 승인을 반복하지 않으며 중앙 거절을 실제 반환으로 승격하지 않는다.

@@ -1,6 +1,17 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-04 현재 중앙966 공급과 원래 사고 접수
+## 2026-11-04 현재 양 노드966 비활성 설치와 실제 도구 읽기
+
+[실제 범위·다음](../../design/incident-node-installation.md) · [검증](../../evidence/incident-node-installation-2026-11-04.json).
+검증된 동일7wheel을 재사용했다. 제품/script/TEST 변경·새 pytest 수집/실행/통과·새 전수는0이며,
+직전 설치347/도구368의 provenance만 확인하고 새 통과로 합산하지 않는다.
+실제 각966/45자료 설치·wheel-only entrypoint27·기존946/이전manifest43·58/source 원문903 보존을 확인했다.
+자기4UID 조건부 정리·quota0·원래 사고/예약/hold/source9 보존과 설치 모듈3개씩 host/device/boot/PID1/
+ELF/filesystem 읽기·공식 help6을 수용했다. module 주입·source 키/journal 접근·GPU/reboot·회계 변경0이다.
+다음은 내구 key·보존 DB/원문 백업/복구 준비와 실제 유지보수·장치 재수용/독립 최종 심사·중앙 사고 종결이다.
+완료한 공급/읽기·기존 회귀를 변경 없이 다시 실행하지 않는다. CLI help나 boot 읽기를 실제 fence/반환으로 쓰지 않는다.
+
+## 2026-11-04 이력 중앙966 공급과 원래 사고 접수
 
 [계약·실제 범위](../../design/incident-recovery-deployment.md) · [검증](../../evidence/incident-recovery-deployment-2026-11-04.json).
 fresh wheel-only 설치본 관련11전체파일347수집/실행/통과는 기존 소스347과 별도이며 합산하지 않는다.

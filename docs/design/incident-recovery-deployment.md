@@ -9,6 +9,10 @@
 중앙 사용자 추론 격리가 적용됐다. 사고 상태는 `AwaitingFencing`이며 실제 장치 재수용과
 최종 사고 회계는 아직 남아 있다.
 
+후속 [양 노드 비활성 설치](incident-node-installation.md)에서 같은966을 두 노드의 새 경로에
+공급·원래 host 읽기/help6을 확인했다. 아래 host946/source9 보존은 이 중앙 공급 증분 당시 범위이며,
+후속도 source9·기존946을 보존하고 실제 native/GPU/회계를 변경하지 않았다.
+
 ## 공급한 제품과 실제 설치
 
 기존 offline 도구와 고정 build cache로 제품 wheel 7개를 새로 빌드하고 의존 wheel 31개를

@@ -1,0 +1,97 @@
+{
+  "date": "2026-11-04",
+  "base_commit": "1c43af92",
+  "schema": "067",
+  "product_payload_files": 966,
+  "product_payload_sha256": "f3aa51acd72179caa1b4c68a42b3f10f37790c75445f4504e701023b9a031a51",
+  "installation_prefix": "/var/lib/gpu-platform/runtime-pilot-f3aa51acd72179caa1b4c68a42b3f10f",
+  "offline_supply": {
+    "product_wheels_reused": 7,
+    "product_wheels_rebuilt": 0,
+    "dependency_wheels": 31,
+    "native_artifacts_each": 3,
+    "artifacts_verified_each": 45,
+    "public_delivery_files": 9,
+    "delivery_sha256": "b6f2157d94c94439242c4d4a8bae6221c1ecc61668ca789947ae7b469f396c90",
+    "upstream_files_preserved": 1409,
+    "build_tools_preserved": 161,
+    "source_files_before_docs_preserved": 4950,
+    "pair_build_seconds": 96.44267164499615,
+    "network_fetches": 0,
+    "credentials_keys_or_DB_data_in_capsules": false
+  },
+  "actual_nodes": [
+    {
+      "node": "workstation1", "architecture": "amd64",
+      "capsule_bytes": 147404800,
+      "capsule_sha256": "0300c599d950269eab832907c037b3795ae329142cb57f93fe7fb8d7d5546fc8",
+      "manifest_sha256": "e2d4f0436692c6a2ccb814c5ed7ff2077041ddfbedc3c5a66ab87435b974ac5e",
+      "installed_payload_files": 966, "old_payload_files_preserved": 946,
+      "old_manifests_preserved": 43, "historical_source_parents_verified": 11,
+      "historical_source_files_preserved": 451, "installation_exit": 0,
+      "entrypoints_verified": 27, "help_commands": 3,
+      "temporary_UIDs_cleaned": ["e67484b9-0d81-4f99-a4e2-9fc2a9d1be23", "495d2fe7-c9cc-4c46-b59b-6047bd8fa2a0"]
+    },
+    {
+      "node": "spark-6bd6", "architecture": "arm64",
+      "capsule_bytes": 141772800,
+      "manifest_sha256": "b11f3b92d31f679d148ae2a8b96900da1dbee213559419ac0dd47cb970eaccf6",
+      "installed_payload_files": 966, "old_payload_files_preserved": 946,
+      "old_manifests_preserved": 58, "historical_source_parents_verified": 11,
+      "historical_source_files_preserved": 452, "installation_exit": 0,
+      "entrypoints_verified": 27, "help_commands": 3,
+      "temporary_UIDs_cleaned": ["b5b40fd2-2412-4c46-bbf6-3c6c4e23e489", "39f47b53-e907-4a15-8ce3-b8c04ab19e4a"]
+    }
+  ],
+  "actual_readback": {
+    "installed_modules_each": 3,
+    "source_module_injection": false,
+    "original_incident_id": "a7b0ebf7-b070-4b62-af7a-c896c45b1495",
+    "real_original_host_device_boot_PID1_snapshots": 2,
+    "fixed_systemctl_ELF_read_only": true,
+    "persistent_filesystem_type_each": 61267,
+    "systemctl_executed": false,
+    "source_key_or_journal_access": false,
+    "source_rotation_or_new_journal": false,
+    "source9_registration_rows_unchanged": 4,
+    "original_API_nodes_boot_helpers_guard_gateway_preserved": true,
+    "original_GPU_reserved": 2,
+    "original_hold_microcredits": "180",
+    "original_usage_ledger_slots": 0,
+    "active_commands": 0,
+    "gp_api_READ_ONLY_verify_full_TLS": true,
+    "DB_PVC_RBAC_changes": 0,
+    "central_rollout_repeated": false,
+    "GPU_calls_BPF_hooks_daemon_starts_reboots": 0,
+    "native_fence_or_device_reacceptance_verified": false,
+    "accounting_release_or_incident_disposition": false
+  },
+  "test_accounting": {
+    "product_scripts_tests_changed": false,
+    "new_pytest_collected": 0, "new_pytest_executed": 0, "new_pytest_passed": 0,
+    "prior_installed347_provenance_verified_not_reexecuted": true,
+    "prior_related368_passes_added": 0,
+    "latest_full_collection_history": 35407,
+    "new_full_collection_or_execution": 0,
+    "actual_installer_and_module_checks_are_not_pytest": true,
+    "provisional_audit_correction": "Spark old-manifest count is58, not workstation1 count43; compared each original preflight inventory, no host change",
+    "provisional_private_lint_correction": "one unused import removed, no product or expanded builder change"
+  },
+  "preservation": {
+    "SQL001_067_unchanged": true, "uv_lock_unchanged": true,
+    "original11_hashes_preserved": true, "frozen45_preserved": true,
+    "original92_SHA_pairs_preserved": true, "historical_source_files_preserved": 903,
+    "preserved35DB_started_or_migrated": false, "remaining_tmp_PG": 0
+  },
+  "private_audit": {
+    "path": ".local/regression-evidence/incident-node-install-20261104/audit.json",
+    "sha256": "b5aa17f4016f28b8ad9e62ef9c01786deb8d6ee207f84a8a9360e458d302b8ee",
+    "references": 96
+  },
+  "next": [
+    "durable key and preserved DB/raw backup recovery preparation; actual original maintenance and source/driver reacceptance",
+    "independent final review and existing central atomic operator-borne incident disposition",
+    "actual normal GPU nonzero settlement and multinode training/LWS; same-install P2; P3 and fixed RC regression"
+  ],
+  "goal_complete": false
+}
