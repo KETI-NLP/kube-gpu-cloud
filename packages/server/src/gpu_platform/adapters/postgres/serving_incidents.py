@@ -1,8 +1,9 @@
 """Incident intake in the existing immutable group journal; no accounting writes."""
 
-from gpu_platform_contracts.serving_incidents import EVENT
+from gpu_platform_contracts.serving_incidents import EVENT, REPLAN_EVENT
 
 from gpu_platform.domain.models import Problem
+from gpu_platform.domain.serving_incident_scope import registered_scope
 
 
 class ServingIncidents:
@@ -12,11 +13,11 @@ class ServingIncidents:
     def latest(self, group_id):
         return self.c.execute(
             """SELECT body FROM control.serving_group_events
-            WHERE group_id=%s AND kind=%s ORDER BY position DESC LIMIT 1""",
-            (group_id, EVENT),
+            WHERE group_id=%s AND kind IN (%s,%s) ORDER BY position DESC LIMIT 1""",
+            (group_id, EVENT, REPLAN_EVENT),
         ).fetchone()
 
-    def snapshot(self, group):
+    def snapshot(self, group, *, lock_sources=True):
         attempt = group["attempt_id"]
         reservation = self.c.execute(
             "SELECT * FROM control.reservations WHERE attempt_id=%s", (attempt,)
@@ -46,8 +47,8 @@ class ServingIncidents:
         # runtime events, reports and decisions remain part of the current cut.
         head = self.c.execute(
             """SELECT coalesce(max(position),0) AS position FROM control.serving_group_events
-            WHERE group_id=%s AND kind<>%s""",
-            (group["id"], EVENT),
+            WHERE group_id=%s AND kind NOT IN (%s,%s)""",
+            (group["id"], EVENT, REPLAN_EVENT),
         ).fetchone()["position"]
         evidence = {}
         for name in (
@@ -60,6 +61,27 @@ class ServingIncidents:
                 f"SELECT count(*) AS count FROM control.{name} WHERE group_id=%s",
                 (group["id"],),
             ).fetchone()["count"]
+        rows = {}
+        nodes = [str(node["uid"]) for node in group["binding"]["user_runtime"]["nodes"]]
+        if lock_sources:
+            # Existing source register() exclusive advisory locks also cover
+            # new IDs. Row locks alone cannot exclude a phantom second source.
+            for lock in (681954059, 681954060):
+                self.c.execute("SELECT pg_advisory_xact_lock_shared(%s)", (lock,))
+        for kind in ("allocation", "release"):
+            rows[kind] = self.c.execute(
+                f"""SELECT id,epoch,revision,revoked,body,tenant_id,project_id
+                FROM control.{kind}_authority_sources
+                WHERE tenant_id=%s AND project_id=%s
+                AND body->'registration'->'scope'->>'node_uid'=ANY(%s)
+                ORDER BY id LIMIT 65"""
+                + (" FOR SHARE" if lock_sources else ""),
+                (group["tenant_id"], group["project_id"], nodes),
+            ).fetchall()
+            if len(rows[kind]) > 64:
+                raise Problem(
+                    "ServingIncidentSourceLimit", 409, "현재 source 대상 상한을 초과했습니다."
+                )
         return dict(
             reservation={k: reservation[k] for k in ("id", "state", "gpu", "cpu", "memory")},
             credit_hold=hold,
@@ -67,4 +89,5 @@ class ServingIncidents:
             commands=commands,
             group_event_head=head,
             evidence_counts=evidence,
+            registered_device_scope=registered_scope(group, rows, reservation["gpu"]),
         )

@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 승인된 사고 복구 계약을 공식 접수·현재 실제 검증에 연결
+## v0.829 후속 현재 — 실제 장치 신원을 고정하고 같은 사고의 재계획을 지원
+
+2026-11-04 · [구현·실제 범위·다음](incident-device-scope.md).
+기존 source4와 양 노드 kernel proc 장치 UUID/boot를 실제 READ ONLY로 대조하고 scope 고정·source 등록/회전 경쟁·
+rank별 수량·처음 장치 baseline 보존·같은 사고 ID 재계획을 API/client/CLI에 연결했다. 관련3전체파일64수집/실행/통과·신규25·전후10 SHA/정확 ID/JUnit·Ruff8/mypy7·전체35,093수집만이다. [검증](../evidence/incident-device-scope-2026-11-04.json).
+원래92자료를 backup 볼륨에도 비공개 복사/fsync하고 원본·복사 SHA를 대조했다. 원본 변경/삭제·key/FD 재구성0이다.
+현재 GPU 관리 parent/root 장치 program0·Pod/등록만으로 종료·재수용을 주장하지 않는다. 실제 회계/host/GPU 쓰기0이다.
+다음은 이 기준에 연결한 사고용 유지보수 제어·긍정 종료/장치 재수용·독립 심사/중앙 운영 부담과 원자 회계다.
+새 native owner로 과거 graph를 채택하거나 완료 조회/공급을 반복하지 않는다. 실제P1→동일P2→P3/RC 목표·보호 자료를 유지한다.
+
+## v0.829 후속 이력 — 승인된 사고 복구 계약을 공식 접수·현재 실제 검증에 연결
 
 2026-11-04 · [계약·구현·잔여](lost-evidence-incident-intake.md).
 새 사용자 목표가 원문 유실 사고와 운영 측 부담 정책을 명시 채택했다. 이전 blocked/미승인은 역사 기록이다.

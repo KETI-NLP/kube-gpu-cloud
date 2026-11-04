@@ -4,6 +4,11 @@
 [현재 적용성](current-recovery-applicability.md) · [운영 반환 계약](first-release-operating-contract.md) ·
 [검증](../evidence/lost-evidence-incident-intake-2026-11-04.json).
 
+후속 [장치 기준 고정·같은 사고 재계획](incident-device-scope.md)에서 현재 등록 쌍의
+scope/device/epoch를 원래 target에 고정하고 처음 장치 baseline 보존·명시적 재계획을 구현했다.
+아래 재계획 미구현/장치 후보 미확정은 이 최초 접수 증분 당시의 기록이다.
+실제 차단/장치 재수용·운영 부담 회계와 P1/P2/P3 수용은 여전히 남아 있다.
+
 ## 채택한 정책과 현재 구현
 
 사용자가 새 목표에서 원문 유실 사고의 공식 복구와 운영 측 사고 부담 정책을 명시적으로

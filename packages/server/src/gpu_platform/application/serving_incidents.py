@@ -6,7 +6,9 @@ from gpu_platform_contracts.serving_incidents import (
     EVENT,
     POLICY,
     PROFILE,
+    REPLAN_EVENT,
     ServingIncidentInput,
+    ServingIncidentReplanInput,
     pending_authority,
 )
 from gpu_platform_evidence import canonical, digest
@@ -20,6 +22,23 @@ from gpu_platform.domain.serving_metering import context
 class ServingIncidentService:
     def __init__(self, uow):
         self.uow = uow
+
+    @staticmethod
+    def device_baseline(plan, previous=None):
+        scope = plan["target"]["registered_device_scope"]
+        current = scope["candidates"] if scope["ready_for_host_verification"] else None
+        if previous is not None and current is not None:
+
+            def identity(rows):
+                return [(r["rank"], r["node_uid"], sorted(r["device_uuids"])) for r in rows]
+
+            if identity(previous) != identity(current):
+                raise Problem(
+                    "ServingIncidentDeviceChanged",
+                    409,
+                    "같은 사고의 장치·노드 범위를 바꿀 수 없습니다.",
+                )
+        return previous if previous is not None else current
 
     @staticmethod
     def plan(u, deployment, group, workload):
@@ -124,6 +143,8 @@ class ServingIncidentService:
             response = public(
                 dict(
                     id=uuid4(),
+                    request_revision=1,
+                    registered_device_baseline=self.device_baseline(plan),
                     requester_id=actor.id,
                     state="AwaitingFencing",
                     plan_sha256=plan["plan_sha256"],
@@ -143,6 +164,79 @@ class ServingIncidentService:
                     "incident_id": response["id"],
                     "plan_sha256": plan["plan_sha256"],
                     "policy": body.policy,
+                    "reason": body.reason,
+                },
+            )
+            u.operations.remember(actor, deployment["project_id"], action, key, operation, response)
+            u.commit()
+            return response
+
+    def replan(self, credential, deployment_id, values, revision, key):
+        body = ServingIncidentReplanInput.model_validate(values)
+        action = f"user-serving.incident-replan:{deployment_id}"
+        operation = digest(dict(revision=revision, body=body.model_dump(mode="json")))
+        with self.uow() as u:
+            actor, deployment, group, workload = UserServingRecoveryService.locked(
+                u, credential, deployment_id
+            )
+            cached = u.operations.replay(actor, deployment["project_id"], action, key, operation)
+            if cached is not None:
+                return cached
+            if deployment["revision"] != revision:
+                raise Problem("RevisionMismatch", 412, "배포 revision이 변경되었습니다.")
+            recorded = u.serving_incidents.latest(group["id"])
+            old = recorded["body"] if recorded else None
+            if (
+                old is None
+                or old["id"] != str(body.incident_id)
+                or digest(old) != body.previous_request_sha256
+            ):
+                raise Problem(
+                    "ServingIncidentRequestChanged", 409, "원래 사고 요청이 변경되었습니다."
+                )
+            if (
+                old["state"] != "AwaitingFencing"
+                or old["policy"] != body.policy
+                or any(old[k] for k in pending_authority())
+            ):
+                raise Problem(
+                    "ServingIncidentReplanUnavailable",
+                    409,
+                    "차단 심사 전 같은 사고만 재계획할 수 있습니다.",
+                )
+            plan = self.plan(u, deployment, group, workload)
+            if body.plan_sha256 != plan["plan_sha256"]:
+                raise Problem(
+                    "ServingIncidentPlanChanged", 409, "현재 계획을 다시 조회해야 합니다."
+                )
+            if old["plan_sha256"] == body.plan_sha256:
+                raise Problem(
+                    "ServingIncidentPlanUnchanged",
+                    409,
+                    "같은 대상은 원래 요청을 재조회해야 합니다.",
+                )
+            response = {
+                **old,
+                "request_revision": old.get("request_revision", 1) + 1,
+                "replan_actor_id": str(actor.id),
+                "previous_request_sha256": digest(old),
+                "plan_sha256": body.plan_sha256,
+                "target": plan["target"],
+                "reason": body.reason,
+                "registered_device_baseline": self.device_baseline(
+                    plan, old.get("registered_device_baseline")
+                ),
+            }
+            u.serving_groups.event(group["id"], REPLAN_EVENT, response)
+            u.operations.audit(
+                actor,
+                deployment["project_id"],
+                action,
+                group["id"],
+                {
+                    "incident_id": old["id"],
+                    "previous_request_sha256": digest(old),
+                    "plan_sha256": body.plan_sha256,
                     "reason": body.reason,
                 },
             )

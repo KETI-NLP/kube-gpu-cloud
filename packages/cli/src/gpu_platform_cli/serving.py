@@ -268,6 +268,36 @@ def register_serving_cli(app, connection, emit):
                 )
             )
 
+    @serving.command("incident-replan")
+    def replan_incident(
+        ctx: typer.Context,
+        deployment_id: str,
+        incident_id: str = typer.Option(...),
+        previous_request_sha256: str = typer.Option(...),
+        plan_sha256: str = typer.Option(...),
+        revision: int = typer.Option(...),
+        reason: str = typer.Option(...),
+        key: str = typer.Option(...),
+    ):
+        """Append an explicit changed-target revision to the same incident."""
+        from gpu_platform_contracts.serving_incidents import POLICY
+
+        with connection(ctx) as client:
+            emit(
+                client.replan_user_serving_incident(
+                    deployment_id,
+                    dict(
+                        incident_id=incident_id,
+                        previous_request_sha256=previous_request_sha256,
+                        plan_sha256=plan_sha256,
+                        policy=POLICY,
+                        reason=reason,
+                    ),
+                    revision,
+                    key,
+                )
+            )
+
     @serving.command("recover-object")
     def recover_object(
         ctx: typer.Context,

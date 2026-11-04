@@ -1,4 +1,21 @@
-# v0.829 후속 현재 — 사고 복구 정책 채택·공식 접수 구현과 실제 차단 범위 확인
+# v0.829 후속 현재 — 원래 두 GPU의 현재 신원 대조·등록 기준 고정·같은 사고 재계획
+
+2026-11-04 · 기반 `085e9862` / schema067 유지.
+[구현·실제 경계·다음](incident-device-scope.md).
+현재 두 노드의 kernel proc UUID/boot/major·minor와 source4의 등록 후보를 실제 대조했다.
+기존 helper/원래 API·node UID/boot를 확인했고 GPU 관리 parent/root 장치 program은 현재0이다.
+부재를 종료 증거로 바꾸지 않는다. 고정 서비스 조회에서 Spark gdm/Ollama와 양 노드 RKE2 agent·persistenced가 active다.
+기존 사고 target에 현재 source id/epoch/revision/body SHA·독립성/동일 scope·rank별 자원 대조를 추가하고,
+등록/회전 경쟁 잠금과 처음 장치 baseline 보존·같은 사고 ID의 명시적 재계획 API/client/CLI를 구현했다.
+현재 등록을 과거 allocation이나 실제 fence/장치 재수용으로 표시하지 않으며 실제 Unknown/예약/보류는 유지한다.
+최종 관련3전체파일 **64수집/실행/통과**·신규25·실패/오류/skip0·정확 ID/JUnit·전후10 SHA·Ruff8/mypy7이다. 전체35,093수집만/전수실행0·이전35,068 ID 보존/통과 미가산이다. [검증](../evidence/incident-device-scope-2026-11-04.json).
+원래92자료/248,334바이트를 같은 호스트 backup 볼륨 비공개 경로에도 복사/fsync·원본/복사 SHA92쌍을 확인했다. 원본 수정/삭제·key/FD 재구성은 없다. 새 제품 배포·사고 접수/회계/서비스·host·GPU 쓰기는 없다.
+
+다음은 고정된 장치 기준에 연결한 실제 사고용 유지보수 intent/제한 제어·긍정 종료/장치 소유권 재수용과
+현재 독립 심사·기존 중앙 운영 부담/hold·quota 원자 처리다. 원래 graph 없는 Owned 채택이나
+같은 UUID 조사/source 회전 반복을 gate로 삼지 않는다. 실제 새 GPU/비영 정산·다중노드→동일P2→P3/RC 목표는 active다.
+
+# v0.829 후속 이력 — 사고 복구 정책 채택·공식 접수 구현과 실제 차단 범위 확인
 
 2026-11-04 · 기반 `367142ed` / schema067 유지.
 [채택한 계약·구현·잔여](lost-evidence-incident-intake.md).

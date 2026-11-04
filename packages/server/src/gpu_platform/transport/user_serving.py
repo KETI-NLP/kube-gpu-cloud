@@ -3,7 +3,10 @@ from uuid import UUID
 from fastapi import Header
 from gpu_platform_contracts.serving_drain import ServingDrainInput
 from gpu_platform_contracts.serving_gateway import ServingRoute
-from gpu_platform_contracts.serving_incidents import ServingIncidentInput
+from gpu_platform_contracts.serving_incidents import (
+    ServingIncidentInput,
+    ServingIncidentReplanInput,
+)
 from gpu_platform_contracts.serving_placements import ServingPrepareInput
 from gpu_platform_contracts.serving_recovery import (
     ServingObjectRecoveryInput,
@@ -41,6 +44,24 @@ def register_user_serving(app, service, run, token, key, catalog):
     ):
         return run(
             lambda: ServingIncidentService(service.uow).request(
+                token(authorization),
+                deployment_id,
+                body.model_dump(mode="json"),
+                revision_header(if_match),
+                key(idempotency_key),
+            )
+        )
+
+    @app.post(path + "/incident:replan")
+    def replan_incident(
+        deployment_id: UUID,
+        body: ServingIncidentReplanInput,
+        authorization: str | None = Header(default=None),
+        idempotency_key: str | None = Header(default=None),
+        if_match: str | None = Header(default=None),
+    ):
+        return run(
+            lambda: ServingIncidentService(service.uow).replan(
                 token(authorization),
                 deployment_id,
                 body.model_dump(mode="json"),

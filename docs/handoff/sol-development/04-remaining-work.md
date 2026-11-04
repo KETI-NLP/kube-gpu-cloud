@@ -1,6 +1,18 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 사고 복구 정책 채택·공식 계획/접수 구현
+## v0.829 후속 현재 — 장치 등록 기준·현재 두 노드 대조·같은 사고 재계획
+
+2026-11-04 · [구현·실제 범위·다음](../../design/incident-device-scope.md).
+두 노드 kernel proc UUID/boot/장치 번호와 현재 source4를 실제 READ ONLY 대조했다. 현재 GPU 관리 parent/root 장치 program0은 종료 증거가 아니다.
+현재 source 등록·회전 경쟁 아래 node/rank/device/독립 신원·scope·예약 수량을 고정하고,
+처음 장치 baseline을 보존하는 같은 사고의 재계획 POST/client/CLI를 구현했다. 관련3전체파일64수집/실행/통과·신규25·전후10 SHA/정확 ID/JUnit·실패/오류/skip0·Ruff8/mypy7·전체35,093수집만이다. [검증](../../evidence/incident-device-scope-2026-11-04.json).
+원래92자료를 backup 볼륨 비공개 보관에도 복사/fsync·원본/복사 SHA 대조했다. 원본 변경/삭제·key/FD 재구성0이다.
+실제 새 코드 배포/회계·사고 접수/host·GPU·서비스 쓰기는 없고 기존 Unknown/예약/보류를 유지한다.
+다음은 해당 기준의 사고용 유지보수 intent·제한 제어와 긍정 종료/장치 재수용 생산자→현재 독립 심사와
+중앙 운영 부담/hold·quota 원자 처리→실제P1 새GPU/비영 정산·다중노드→동일P2/P3/RC다.
+완료 UUID/boot 조회·source 회전/공급을 gate로 반복하지 않으며 원래 없는 Owned graph를 채택하지 않는다.
+
+## v0.829 후속 이력 — 사고 복구 정책 채택·공식 계획/접수 구현
 
 2026-11-04 · [계약·이번 구현·다음](../../design/lost-evidence-incident-intake.md).
 새 목표의 명시적 사고 복구/운영 측 부담 채택으로 이전 정책 결정 차단을 해소했다. goal은 active다.

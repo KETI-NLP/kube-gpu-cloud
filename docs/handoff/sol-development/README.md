@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 수정940 두 노드 실제 설치/source7/중앙 정렬 완료
+## 2026-11-04 현재 안내
+
+현재 구현과 다음 작업은 [최신 상태](../../design/status.md)와 [남은 작업](04-remaining-work.md)의
+맨 위를 따른다. [원문 유실 사고 정책·공식 접수](../../design/lost-evidence-incident-intake.md)와
+[장치 기준·같은 사고 재계획](../../design/incident-device-scope.md)을 구현·검증했다.
+실제 종료/장치 재수용·중앙 사고 회계와 P1 실제 GPU/비영 정산→동일P2→P3/RC는 남아 있다.
+아래940/source7 등은 당시의 이력이며 현재 착수점으로 반복하지 않는다.
+
+## v0.829 후속 이력 — 수정940 두 노드 실제 설치/source7/중앙 정렬 완료
 
 [현재 실제 범위·다음](../../design/runtime-observation-deployment.md) · [검증](../../evidence/runtime-observation-deployment-2026-11-03.json).
 새7wheel/31의존·V6 각45자료/940파일을 두 노드 공식 단회 설치/독립 대조·FIRST·원래4ID CAS6→7/replay/FIRST16CLI/옛401×4·중앙 동일940 offline검사/실제 TLS import/CPU smoke·원래5대상 CAS/replay replace0·Ready3/사용자 worker0까지 수용했다. 관련43전체파일2,044수집/실행/통과·제품2,036/운영자8·새0/별도collect 동일·현재 전수 미실행·audit406·17임시UID 정리다. 옛657/새82 source·원문92/닫힌 owner·로그8/Memory0·GET4/Unknown180/GPU2/DB/PVC/SQL66/lock/원본11/동결45 유지다. 다음 P1-O3/R2 같은 설치/source7/새 API의 현재 author·bootstrap/native 원래 실행 인계/실패·경쟁·재시작→현재 사용자 실제 GPU/LWS/독립 심사/기존 비영 정산·다중노드→동일P2/P3/RC/최종 전수다. 새940 native/root 장착/GPU/반환/정산은 미수용·첫 배포판 미완료이며 완료 gate 반복/추가 routine 승인은 없다.

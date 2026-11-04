@@ -1,6 +1,7 @@
 """Lost-evidence incident intake. A request is never a release authorization."""
 
 from typing import Literal
+from uuid import UUID
 
 from pydantic import Field
 
@@ -10,12 +11,18 @@ from gpu_platform_contracts.workloads import Contract
 PROFILE = "user-serving-lost-evidence-incident/v1"
 POLICY = "operator-borne-unmeasured-usage/v1"
 EVENT = "LostEvidenceIncidentRequested"
+REPLAN_EVENT = "LostEvidenceIncidentReplanned"
 
 
 class ServingIncidentInput(Contract):
     plan_sha256: Digest
     policy: Literal["operator-borne-unmeasured-usage/v1"]
     reason: str = Field(strict=True, min_length=1, max_length=500, pattern=r"\S")
+
+
+class ServingIncidentReplanInput(ServingIncidentInput):
+    incident_id: UUID
+    previous_request_sha256: Digest
 
 
 def pending_authority():
