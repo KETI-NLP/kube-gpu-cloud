@@ -17,6 +17,9 @@ CUDA는 합성이며 자기 부모/자식 종료는 실제 로컬 CPU 시험이�
 [미확정 호출 slot 고정](../../design/incident-invocation-cut.md)은 같은 사고 계획에 원래 호출·backend
 실행 신원을 포함·관련311통과로 검증했다. 응답 철회만으로 유지보수를 반복하지 않으며
 slot·Credit을 임의 해제하지 않는다. 실제 GPU/사고 종결 수용과 로컬 합성 증거는 구분한다.
+[원래 사고 namespace의 현재 admission 관측](../../design/incident-admission-observation.md)은 관련232통과와
+실제 guard 거절2건을 확인했다. 검사용 Pod의 PSA 보안 사양을 보정했으며 보안/RBAC 완화는 없다.
+guard 전후 UID/spec/RV·양 노드 boot 일치만 수용했고 현재 중앙 계획·host fence·장치 반환 권한은 부여하지 않는다.
 실제 종료/장치 재수용·중앙 사고 회계와 P1 실제 GPU/비영 정산→동일P2→P3/RC는 남아 있다.
 아래940/source7 등은 당시의 이력이며 현재 착수점으로 반복하지 않는다.
 

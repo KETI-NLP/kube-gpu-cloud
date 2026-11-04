@@ -1,6 +1,20 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 호출 실행 cut 고정과 관련311통과
+## v0.829 후속 현재 — 원래 사고 namespace 실제 admission 검증 완료
+
+2026-11-04 · 기반 `4090a7c3` / schema067 유지.
+[구현·실제 경계·다음](../../design/incident-admission-observation.md) · [검증](../../evidence/incident-admission-observation-2026-11-04.json).
+기존 guard를 생성 journal 없이 명시 UID·현재 설정으로 관측하고 전후 node boot를 대조하는 CLI를 구현했다.
+실제 PSA 선행 거절의 검사용 Pod 구성을 보정해 보안 완화 없이 원래 namespace에서 GPU/runtimeClass guard 거절2건을 확인했다.
+관련5파일232수집/실행/통과·신규62·정확 ID/2,308 SHA·실패/오류/skip0·전체35,332수집만이다.
+실제 Pod/권한/host/GPU/DB/Unknown/Credit/slot 변경0·역사 대상 계획만 사용·현재 중앙/fence/반환 권한 false다.
+
+다음은 구세대 명령과 host 실행 차단·유지보수/source/driver의 현재 장치 재수용 결합,
+독립 최종 심사·기존 중앙 운영 부담/hold/quota/호출 slot의 원자 사고 종결과 별도 projection이다.
+필요한 제품 공급/내구 key/보존 자료 복구를 묶어 같은 장치에서 적용하고 실제P1 새GPU/비영 정산·다중노드→동일P2→P3/RC로 진행한다.
+이번 관측이나 완료한 조사/공급·routine 승인을 반복 gate로 만들지 않는다. 보존 자료와 전체 목표 active 유지다.
+
+## v0.829 후속 이력 — 호출 실행 cut 고정과 관련311통과
 
 2026-11-04 · 기반 `2298fa3f` / schema067 유지.
 [구현·한계·다음](../../design/incident-invocation-cut.md) · [검증](../../evidence/incident-invocation-cut-2026-11-04.json).

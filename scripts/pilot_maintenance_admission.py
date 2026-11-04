@@ -357,12 +357,18 @@ class Remote(Kubernetes):
         container = dict(
             name="main",
             image=image,
+            securityContext=dict(allowPrivilegeEscalation=False, capabilities=dict(drop=["ALL"])),
             resources=dict(
                 requests=dict(cpu="10m", memory="16Mi"), limits=dict(cpu="10m", memory="16Mi")
             ),
         )
         spec = dict(
-            containers=[container], restartPolicy="Never", automountServiceAccountToken=False
+            containers=[container],
+            restartPolicy="Never",
+            automountServiceAccountToken=False,
+            securityContext=dict(
+                runAsNonRoot=True, runAsUser=65532, seccompProfile=dict(type="RuntimeDefault")
+            ),
         )
         if mode in {"gpu", "init-gpu"}:
             target = container if mode == "gpu" else copy.deepcopy(container)

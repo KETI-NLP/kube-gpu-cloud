@@ -368,6 +368,14 @@ def test_adapter_constructor_current_auth_and_probes_are_always_server_dry_run(
         result = remote.probe("test-system", "TEST-image:fixed", mode)
         assert result["dry_run_accepted"] and not result["actual_Pod_created"]
         argv, kw = runner.calls[-1]
+        body = json.loads(kw["input"])
+        assert body["spec"]["securityContext"] == dict(
+            runAsNonRoot=True, runAsUser=65532, seccompProfile=dict(type="RuntimeDefault")
+        )
+        for container in body["spec"]["containers"] + body["spec"].get("initContainers", []):
+            assert container["securityContext"] == dict(
+                allowPrivilegeEscalation=False, capabilities=dict(drop=["ALL"])
+            )
         assert "/api/v1/namespaces/test-system/pods?dryRun=All&fieldValidation=Strict" in argv
         assert kw["pass_fds"] == (remote.fd,)
         assert all("--raw" in a for a, _ in runner.calls if "create" in a)

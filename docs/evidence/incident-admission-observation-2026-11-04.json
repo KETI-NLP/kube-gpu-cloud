@@ -1,0 +1,80 @@
+{
+  "date": "2026-11-04",
+  "base_commit": "4090a7c3",
+  "schema": "067",
+  "implemented": [
+    "원래 사고 target 신원과 알려진 guard UID의 읽기 전용 전후 검증 CLI",
+    "기존 자격 FD·신원/SSAR·정책 생성식·정확 generation의 서버 dry-run 거절 판정 재사용",
+    "변경·삭제 adapter 경로 차단과 원래 creator journal 없이 현재 관측",
+    "guard·namespace·node UID/boot/architecture·입력 변경·단조 시계·권한 철회 거절",
+    "기존 dry-run Pod의 PSA restricted 호환 사양 보정·namespace 보안/RBAC 완화 없음",
+    "비공개 원자 출력·재실행 덮어쓰기 거절·오류 원문 비출력"
+  ],
+  "related": {
+    "files": 5, "collected": 232, "executed": 232, "passed": 232,
+    "failures": 0, "errors": 0, "skips": 0, "duplicates": 0,
+    "new_tests": 62, "existing_probe_modes_with_added_PSA_assertions": 4,
+    "exact_collection_JUnit_match": true, "source_files_before_after_verified": 2308,
+    "source_unchanged": true, "runner_wall_seconds": 13.697631237009773,
+    "pytest_wall_seconds": 12.71, "warnings": 2,
+    "interpreter": ".local/regression-python-system/bin/python Python 3.12.3",
+    "runtime_evidence": "새 TEST와 기존 installer/observer는 합성 포트·자기 로컬 파일/프로세스 시험; GPU/host fence 권한 아님",
+    "local_PostgreSQL_tests": 0,
+    "existing_local_SQLite_journal_tests": "관련 node observer 파일에 포함; 제품 PostgreSQL 회계 변경 없음"
+  },
+  "whole_suite": {
+    "collected": 35332, "executed": 0, "passed": 0,
+    "previous35270_IDs_preserved": true, "new_IDs": 62,
+    "provisional_or_previous_passes_added": 0
+  },
+  "actual": {
+    "accepted_request_count": 28, "guard_denials": 2,
+    "observed_start": "2026-11-04T03:06:59.762752+00:00",
+    "observed_end": "2026-11-04T03:07:03.296049+00:00",
+    "endpoint_cut_seconds": 3.533224054990569,
+    "namespace": "gpu-platform-p-13be347a-3a782eca9c7a",
+    "nodes": ["workstation1", "spark-6bd6"],
+    "guard_UID_spec_RV_and_node_UID_boot_unchanged": true,
+    "historical_incident_plan_sha256": "9e62833fe30c9e9dd975b680fa1f56099e738099fe5abdaf5aabc1bdd58e2d42",
+    "current_central_plan_verified": false,
+    "persisted_Pods_created": 0, "guard_or_RBAC_mutations": 0,
+    "new_pilot_installations": 0, "host_service_changes": 0, "GPU_API_calls": 0,
+    "reboots": 0, "DB_or_Unknown_Credit_slot_changes": 0,
+    "excluded_PSA_denial_count": 1,
+    "excluded_transport_instrumentation_error": "text whoami stdout decoder; dry-run 이전 종료"
+  },
+  "authority": {
+    "admission_denial_observed": true, "creation_history_verified": false,
+    "central_plan_current_verified": false, "host_fence_verified": false,
+    "historical_usage_verified": false, "fencing_verified": false,
+    "device_reaccepted": false, "physical_return_verified": false,
+    "reservation_released": false, "credit_hold_released": false,
+    "settlement_approved": false, "execution_enabled": false
+  },
+  "excluded_provisional_results": [
+    "신규62통과와 첫 관련106통과는 최종232에 미가산",
+    "Conda Python3.12.10 관련232통과 뒤 전체35164부분수집/5오류/exit2; pidfd_open 미제공 환경",
+    "최종 기존 system Python3.12.3에서 같은 소스 관련232와 전체35332수집 재검증·중복 가산0"
+  ],
+  "static_and_preservation": {
+    "ruff_and_format_files": 4, "mypy_files": 2,
+    "SQL001_067_or_uv_lock_changes": 0, "original_handoff_hashes": 11,
+    "frozen_local_SHA": 45, "baseline_SQL_SHA": 53,
+    "original92_SHA_pairs_with_durable_backup": true,
+    "preserved35DB_started_or_migrated": false, "remaining_tmp_PostgreSQL": 0
+  },
+  "private_audit": {
+    "directory": ".local/regression-evidence/incident-admission-20261104",
+    "audit_sha256": "4652189b9b2c1959f6e5e773a6e00406453896e3f379deda3fddcb9ec3c09fbf",
+    "references": 26,
+    "related_JUnit_sha256": "ff30cea0b3b14bbff6ac675d3754345a5862263441a3dac665d29fb3ffe45905",
+    "actual_observation_sha256": "cfc9a24f287e88651cf2ec8104437fec59ed55e44b24444a45926a3d1e6f6015",
+    "actual_calls_sha256": "2969136f6bc57f7467d722a1a5a683003f6504d0e99e86e56b634f07e3b88844"
+  },
+  "remaining": [
+    "원래 구세대 명령/host 실행 경로의 차단·유지보수/source/driver의 현재 장치 재수용 결합",
+    "독립 최종 심사·기존 중앙 운영 부담/hold/quota/호출 slot 원자 사고 종결·별도 종결 projection",
+    "필요 공급·내구 key·보존 DB/원문 복구 준비와 같은 원래 장치의 실제 사고 복구",
+    "실제 새 GPU 비영 정상 정산/다중노드→동일 P2→P3/RC·최종 고정 전수"
+  ]
+}

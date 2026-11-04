@@ -1,4 +1,22 @@
-# v0.829 후속 현재 — 사고 호출 실행 cut과 사용자 추론 캐시 금지
+# v0.829 후속 현재 — 원래 사고 namespace의 실제 GPU 차단 검증
+
+2026-11-04 · 기반 `4090a7c3` / schema067 유지.
+[계약·실제 결과·다음](incident-admission-observation.md) · [검증](../evidence/incident-admission-observation-2026-11-04.json).
+기존 guard의 알려진 UID·현재 신원·설정과 원래 namespace/node UID·boot를 전후 대조하는 공식 관측 CLI를 구현했다.
+실제 첫 dry-run의 PSA restricted 선행 거절을 확인하고 검사용 Pod 보안 사양을 보정했다.
+보안/RBAC 완화 없이 원래 사고 namespace의 GPU/runtimeClass 두 요청에서 정확한 guard 거절을 확인했다.
+실제 성공 구간 28요청·3.533초이며 Pod 생성·guard/RBAC·host/GPU/DB·Unknown/Credit/slot 변경은 없다.
+역사 사고 계획의 대상만 사용했고 현재 중앙 계획·host fence·장치 재수용/회계 권한으로 표시하지 않는다.
+고정 관련5전체파일 **232수집/실행/통과**·신규62·실패/오류/skip/중복0·정확 ID/JUnit·전후2,308 SHA·Ruff4/mypy2다.
+전체 **35,332수집만/전수 실행·통과0**·이전35,270 ID 보존이다. 예비 통과와 Conda의 pidfd_open 부재로 인한
+전체 수집5오류는 미가산하고 기존 system Python에서 최종 검증했다. 원래92/SQL/lock/원본·동결/보존35DB 유지다.
+
+다음 필수는 **구세대 명령/host 실행 차단·유지보수/source/driver의 실제 장치 재수용 결합→독립 최종 심사와
+기존 중앙 운영 부담/hold/quota/호출 slot 원자 사고 종결·별도 종결 projection**이다.
+필요 공급·내구 key·보존 DB/원문 복구 준비와 같은 장치 실제 복구 후 실제 새GPU 비영 정상 정산/다중노드→동일P2→P3/RC로 진행한다.
+완료 admission 관측을 반복 gate로 삼지 않으며 정상 정산 위장·임의 해제0·전체 목표 active다.
+
+# v0.829 후속 이력 — 사고 호출 실행 cut과 사용자 추론 캐시 금지
 
 2026-11-04 · 기반 `2298fa3f` / schema067 유지.
 [계약·경합·다음](incident-invocation-cut.md) · [검증](../evidence/incident-invocation-cut-2026-11-04.json).

@@ -1,6 +1,15 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-## v0.829 후속 현재 — 새931 양 노드 설치·예약 전 이미지 준비 실제 검증
+## v0.829 후속 현재 원래 사고 대상의 실제 admission 검증
+
+[현재 계약·실제 범위·다음](docs/design/incident-admission-observation.md) · [검증](docs/evidence/incident-admission-observation-2026-11-04.json) · [최신 상태](docs/design/status.md).
+원래 사고 namespace에서 기존 GPU/runtimeClass guard 거절2건과 전후 동일 guard/node 신원을 실제 확인했다.
+검사용 Pod의 PSA restricted 선행 거절을 보정했으며 보안/RBAC·host/GPU/DB 변경은 없다.
+관련232통과·신규62·전체35,332수집만이다. 관측은 host fence나 장치 재수용/회계 권한이 아니다.
+다음은 구세대 host 실행 차단·장치 재수용 결합→독립 최종 심사/중앙 원자 사고 종결→실제P1 비영 정산/다중노드→동일P2/P3/RC다.
+첫 배포판은 미완료이며 완료 조사·관측·routine 승인을 반복하지 않는다.
+
+## v0.829 후속 이력 — 새931 양 노드 설치·예약 전 이미지 준비 실제 검증
 
 [최신 실제 범위·미완료·다음](docs/design/operating-pre-reserve-install-actual.md) · [검증](docs/evidence/operating-pre-reserve-install-actual-2026-10-31.json) · [현재 상태](docs/design/status.md).
 workstation1/Spark에 같은931 제품을 전용 경로로 설치·파일을 검증하고 임시4UID를 정리했다. 기존 캐시/pilot·DB는 보존했다.

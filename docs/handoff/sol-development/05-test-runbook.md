@@ -1,6 +1,27 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-03 현재 — 새 설치본 관련2,044통과·실제940/source7/중앙 정렬
+## 2026-11-04 현재 사고 admission 관측
+
+[공식 실행·실제 경계](../../design/incident-admission-observation.md) · [검증](../../evidence/incident-admission-observation-2026-11-04.json).
+관련5전체파일232수집/실행/통과·신규62·정확 JUnit ID·2,308 source SHA·Ruff4/mypy2다.
+전체35,332는 수집만이며 전수 통과는 아니다. 기존 system Python3.12.3을 사용한다.
+Conda Python3.12.10은 os.pidfd_open이 없어 전체 수집5오류였으며 제품 조건을 완화하지 않았다.
+
+```bash
+PYTHONPATH=. .local/regression-python-system/bin/python -m pytest -q \
+  tests/test_incident_admission_observation.py tests/test_pilot_maintenance_admission.py \
+  tests/test_install_release_pilot_bundle.py tests/test_rotate_release_pilot_oidc.py \
+  tests/test_node_observer.py
+```
+
+이 명령은 새 로컬 시험이다. 완료된 증거를 확인할 때 같은 시험을 자동 재실행하지 않는다.
+실제 관측 CLI는 별도 유효 자격과 기존 guard UID를 요구하며 dryRun=All만 전송한다.
+원래 namespace의 PSA 선행 거절을 Pod 사양으로 보정한 뒤 정확한 guard 거절2건을 확인했다.
+PSA/quota/RBAC 등 다른 Forbidden을 guard 성공으로 계산하지 않는다. 기존 생성 journal을 재구성하거나
+guard/RBAC를 변경하지 않는다. unsigned 관측·역사 계획 대조는 현재 중앙/fence/장치 반환 권한이 아니다.
+다음은 구세대 host 실행 차단·장치 재수용·독립 최종 심사·중앙 원자 사고 처리의 실제 결합이다.
+
+## 2026-11-03 이력 — 새 설치본 관련2,044통과·실제940/source7/중앙 정렬
 
 [시험·실제 수준·다음](../../design/runtime-observation-deployment.md) · [검증](../../evidence/runtime-observation-deployment-2026-11-03.json).
 새 wheel-only 설치940의 관련38전체파일1,711/406.11초 + material5전체파일333/227.48초 = 중복0인2,044수집/실행/통과다. 제품2,036/운영자8·신규0·별도collect2,044/실행0/동일ID와 JUnit·시험43/설치940 전후SHA·source bridge없음·실패/오류/skip/잔여PG0·각 경고2종이다. FIRST122는1,711에 포함하며 이전1,442통과를 가산하지 않는다. 새/tmp PostgreSQL만·보존35DB 비기동·현재 전수 수집/실행0다.
