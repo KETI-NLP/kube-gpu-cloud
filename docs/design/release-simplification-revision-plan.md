@@ -1,6 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 기존 키 호환과 유지보수 복원 준비
+## v0.829 후속 현재 실제 Before와 중앙 Prepared
+
+2026-11-04 · [실제 범위·다음](incident-maintenance-before.md) · [검증](../evidence/incident-maintenance-before-2026-11-04.json).
+기존 키 decoder 수정967을 양 노드에 실제 공급하고 공식 CLI Before와 status 재열기를 수용했다.
+새 임시 작업을 추가하지 않고 설치 세션 안에서 사전 기록을 남긴 뒤 자기4UID를 정리했다.
+설치본185통과·신규ID0이며 과거/source/실패 예비 결과와 더하지 않는다. 중앙 제품 bytes는 같아 재배포하지 않았다.
+원래 두 Before·현재 plan·검증한 백업을 참조한 순차 영향 계획이 공식 Prepared/current로 연결됐다.
+원래 재무/source9·이전 설치/원문은 보존했고 arm·reboot·반환/사고 회계는 아직 없다.
+다음은 원래 영수증/journal의 실제 유지보수·After/source/driver 재수용→독립 심사/중앙 원자 사고 종결,
+실제P1 비영 정산/다중노드→동일P2→P3/고정RC다. 완료 공급·Before·준비를 반복 gate로 삼지 않는다.
+
+## v0.829 후속 이력 기존 키 호환과 유지보수 복원 준비
 
 2026-11-04 · [구현·실제 범위·다음](incident-maintenance-readiness.md) · [검증](../evidence/incident-maintenance-readiness-2026-11-04.json).
 실제 원래 source 키가32바이트인데 새 사고 CLI가 ASCII만 요구한 불일치를 수정했다.

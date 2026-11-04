@@ -1,6 +1,21 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 기존 키 호환과 유지보수 복원 준비
+## v0.829 후속 현재 실제 Before와 중앙 Prepared
+
+2026-11-04 · 기반 `9b5d5d44` / schema067 유지.
+[실제 범위·다음](../../design/incident-maintenance-before.md) · [검증](../../evidence/incident-maintenance-before-2026-11-04.json).
+양 노드 새967 설치·실제 공식 CLI Before/status·독립 서명 재생과 원래 키4개 읽기를 완료했다.
+설치본185수집/실행/통과·신규ID0·전수 재실행0이며 source185/실패 예비 결과와 합산하지 않는다.
+공식 API가 원래 두 Before/현재 plan과 순차 영향 계획을 maintenance
+`2efa8aa2-d32d-4c21-9f9f-8ff50a7b8650`의 Prepared로 고정했고 공식 GET current도 확인했다.
+새 Prepared1 외 원래 재무/source9/노드·guard는 같다. arm·GPU·reboot·사고 회계/예약 해제는 없다.
+
+다음은 원래 Prepared/journal의 단회 유지보수·실제 After와 source 전환/driver 재수용,
+독립 최종 심사·기존 중앙 운영 부담/hold/quota/호출 slot 원자 사고 종결이다.
+커널 전환 후 원래 신원/서명/발행 기록으로 재개해야 하며 새 Before·유지보수 재발급으로 우회하지 않는다.
+이후 실제P1 비영 정상 정산/다중노드→같은 설치P2→P3/고정RC를 수용한다.
+
+## v0.829 후속 이력 기존 키 호환과 유지보수 복원 준비
 
 2026-11-04 · 기반 `49b2b0ea` / schema067 유지.
 [구현·실제 범위·다음](../../design/incident-maintenance-readiness.md) · [검증](../../evidence/incident-maintenance-readiness-2026-11-04.json).

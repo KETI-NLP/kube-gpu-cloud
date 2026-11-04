@@ -3,6 +3,9 @@
 2026-11-04 · 기반 `49b2b0ea` · v0.829 후속 / schema067 유지.
 [직전 노드 설치](incident-node-installation.md) · [검증](../evidence/incident-maintenance-readiness-2026-11-04.json).
 
+후속 [실제 Before와 중앙 Prepared](incident-maintenance-before.md)에서 수정967의 양 노드 공급과
+원래 키의 실제 CLI 기록·공식 사전 고정을 완료했다. 아래 미공급 표기는 이 준비 증분 당시의 이력이다.
+
 기존 source의 바이너리 개인 키를 사고 복구 도구가 그대로 읽도록 수정했다.
 실제 두 노드의 원래 키4개는 영속 private 파일이며 등록 공개 키·원래 파일 SHA와 일치했다.
 유지보수 영향 범위의 PostgreSQL5개를 읽기 전용으로 백업하고 새 `/tmp` PostgreSQL에만

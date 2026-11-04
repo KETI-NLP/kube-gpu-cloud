@@ -1,4 +1,25 @@
-# v0.829 후속 현재 — 기존 키 호환과 유지보수 복원 준비
+# v0.829 후속 현재 — 실제 Before와 중앙 Prepared
+
+2026-11-04 · 기반 `9b5d5d44` / schema067 유지.
+[실제 범위·다음](incident-maintenance-before.md) · [검증](../evidence/incident-maintenance-before-2026-11-04.json).
+기존 키 수정967을 양 노드 새 비활성 prefix에 설치했다. 실제 공식 CLI Before/status와 독립 서명 재생을
+확인해 원래 사고의 node/device/boot·source9 키에 연결했다. 같은 임시 세션을 재사용·4UID 정리/자기 quota0,
+새967/45자료·기존966/946·이전44/59manifest·source 원문903과 원래 키4개를 보존했다.
+새 wheel 설치본 관련5전체파일 **185수집/실행/통과**·신규ID0·개발 제품 bridge0이다.
+직전 source185와 실패 예비106통과/78오류/1실패는 최종에 더하지 않는다. 이번 전수 수집/실행0이다.
+
+공식 API가 maintenance `2efa8aa2-d32d-4c21-9f9f-8ff50a7b8650`을 **Prepared**로 고정했다.
+두 실제 Before와 Spark→workstation1 순차 영향 계획/검증한 백업을 결속했고 공식 GET의 current를 확인했다.
+중앙 이력은 원래 요청1+새 Prepared1이며 API/node/boot/helper/guard/gateway/source9·예약2/hold180/slot0은 같다.
+중앙 server/contracts/client/CLI bytes는 같아 재공급하지 않았다. arm·GPU/BPF·서비스·reboot·사고 회계/해제0이다.
+감사156참조·문서 전4,956 SHA·SQL001..067/lock·원본11/동결45/원래92·보존35DB 비기동을 대조했다.
+
+다음은 **원래 Prepared와 journal을 연장하는 단회 유지보수·실제 After→source 전환/driver 장치 재수용→
+독립 최종 심사·기존 중앙 운영 부담/hold/quota/호출 slot 원자 사고 종결**이다.
+커널 전환 전 원래 기록에 결속한 재개 경로를 확인하고, 완료 Before/사전 고정·설치·백업을 다시 만들지 않는다.
+이어 실제P1 새GPU 비영 정상 정산/다중노드→동일 설치P2→P3/고정RC를 수용하며 전체 목표는 active다.
+
+# v0.829 후속 이력 — 기존 키 호환과 유지보수 복원 준비
 
 2026-11-04 · 기반 `49b2b0ea` / schema067 유지.
 [구현·실제 범위·다음](incident-maintenance-readiness.md) · [검증](../evidence/incident-maintenance-readiness-2026-11-04.json).

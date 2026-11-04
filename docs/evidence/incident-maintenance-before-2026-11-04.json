@@ -1,0 +1,102 @@
+{
+  "date": "2026-11-04",
+  "base_commit": "9b5d5d44",
+  "schema": "067",
+  "payload_files": 967,
+  "payload_sha256": "d0456552393ac1182bf93c1fe5d8d7b33c63dfd2e063fba804bfba4c9d0584fe",
+  "installation_prefix": "/var/lib/gpu-platform/runtime-pilot-d0456552393ac1182bf93c1fe5d8d7b3",
+  "offline_supply": {
+    "product_wheels": 7,
+    "dependency_wheels": 31,
+    "native_artifacts_each": 3,
+    "capsule_artifacts_each": 45,
+    "public_delivery_files": 9,
+    "delivery_sha256": "659a3cb2a07de7e54e52b12fa6137edf64e2c76fb9bb98126ce2b8bdd30aaaba",
+    "changed_payload_files_are_agent_only": 4,
+    "server_contracts_client_CLI_bytes_unchanged": true,
+    "central_rollout_repeated": false,
+    "original_build_wrapper_exit": 1,
+    "original_build_failure": "parent scripts import after offline build/install commands completed",
+    "completed_artifacts_independently_verified_without_rebuild": true,
+    "network_fetches": 0,
+    "credentials_keys_or_DB_data_in_capsules": false
+  },
+  "installed_related_tests": {
+    "files": 5,
+    "collected": 185, "executed": 185, "passed": 185,
+    "failures": 0, "errors": 0, "skips": 0, "duplicates": 0,
+    "new_IDs": 0,
+    "exact_source_related185_IDs": true,
+    "product_module_origins_and_SHA_verified": true,
+    "development_product_bridge": false,
+    "source185_passes_added": 0,
+    "provisional_failed_run": {"passed": 106, "errors": 78, "failures": 1, "added_to_accepted_passes": false},
+    "provisional_failures": "fresh PG start and root-owned FD fixture in sandbox; unchanged tests passed in permitted environment",
+    "full_collect_execute_pass_this_turn": 0,
+    "latest_full_collection_history": 35447
+  },
+  "actual_nodes": [
+    {
+      "node": "workstation1", "architecture": "amd64",
+      "manifest_sha256": "61e08df0f5321dea340350c8210381b2acf57562c75eb97e513a4ed14f33dbfa",
+      "installed_payload_files": 967, "artifacts": 45,
+      "old966_and_legacy946_preserved": true,
+      "old_manifest_count": 44, "historical_source_files": 451,
+      "before_head": "732b4cdd2ac03b2c278180b8a419799732b089a136c9fdd21533badf0e808574",
+      "Before_and_status_CLI_outputs_equal": true,
+      "temporary_UIDs_cleaned": 2
+    },
+    {
+      "node": "spark-6bd6", "architecture": "arm64",
+      "manifest_sha256": "3f4227b7e0aaa4e33acdd1660827bd5e3b44140cf3bf515aea7b12e0cf17c84b",
+      "installed_payload_files": 967, "artifacts": 45,
+      "old966_and_legacy946_preserved": true,
+      "old_manifest_count": 59, "historical_source_files": 452,
+      "before_head": "571aa783b50f02b6044208590848dc669303139b8a3725557d2ff4af03adb7f0",
+      "Before_and_status_CLI_outputs_equal": true,
+      "temporary_UIDs_cleaned": 2
+    }
+  ],
+  "actual_maintenance": {
+    "original_incident_id": "a7b0ebf7-b070-4b62-af7a-c896c45b1495",
+    "actual_Before_records_created_and_reopened": 2,
+    "journal_sequence_each": 1,
+    "source9_keys_read_in_place": 4,
+    "key_export_rotation_or_old_journal_mutation": false,
+    "signed_checkpoint_snapshot_TEST_injection": false,
+    "official_maintenance_id": "2efa8aa2-d32d-4c21-9f9f-8ff50a7b8650",
+    "official_receipt_sha256": "84c4f7ebdcc630174e8a732b043f49f66167634d38cfdf490acc35d05909b044",
+    "impact_sha256": "6f7d44ec62b3eedcaa247e2f048b59c6829ec2cfd19e0285832fc20ed3deb2e8",
+    "state": "Prepared",
+    "official_current_GET_verified": true,
+    "new_Prepared_events": 1,
+    "planned_node_order": ["spark-6bd6", "workstation1"],
+    "control_plane_preserved": "workstation2",
+    "Rancher_migration_PDB_bypass_or_GPU_reset": false,
+    "arm_dispatch_GPU_BPF_service_or_reboot": false,
+    "native_fence_device_readmission_or_financial_disposition": false
+  },
+  "preservation": {
+    "current_original_API_nodes_boot_helpers_guard_gateway": true,
+    "source9_rows_unchanged": 4,
+    "original_GPU_reserved": 2, "hold_microcredits": "180", "slots": 0, "active_commands": 0,
+    "historical_source_files_preserved": 903,
+    "temporary_UIDs_cleaned": 4, "system_namespace_own_quota_used": 0,
+    "source_files_before_document_changes": 4956,
+    "private_script_Ruff_F_files": 16,
+    "SQL001_067_uvlock_original11_frozen45_original92_preserved": true,
+    "preserved35DB_started": false,
+    "previous_five_DB_backup_restore_audit_preserved": true
+  },
+  "private_audit": {
+    "path": ".local/regression-evidence/incident-binary-key-deploy-20261104/audit.json",
+    "sha256": "a8de63154dd6cf5aceac8048d1e46a9e24255c96000a3b9650c32385e3026951",
+    "references": 156
+  },
+  "next": [
+    "extend original Prepared and node journals through one-shot maintenance and actual After, then source handover/driver readmission",
+    "independent final review and existing central atomic operator-borne incident disposition",
+    "actual normal GPU nonzero settlement and multinode training/LWS, same-install P2, P3/fixed RC"
+  ],
+  "goal_complete": false
+}
