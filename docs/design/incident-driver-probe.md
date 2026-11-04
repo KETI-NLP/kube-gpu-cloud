@@ -3,6 +3,11 @@
 2026-11-04 · 기반 `563f5c42` · v0.829 후속 / schema067 유지.
 [유지보수 이력](incident-maintenance-history.md) · [중앙 실행 격리](incident-launch-quarantine.md).
 
+후속 [source 전용 현재 입력 읽기](incident-driver-source-read.md)는 관리자 token을 노드로 복사하지 않고
+기존 release source 자격으로 자기 node 입력만 조회하는 공식 위임·`--source-read`를 제공한다.
+5분·현재 source/위임자/plan 재검사를 추가하지만 기존 journal 형식·중앙 보존·독립 심사·권한 false는 유지한다.
+관련375통과/신규34이며 이 변경의 실제 공급·적격 journal 수용은 아직 없다.
+
 최신 [source 전환과 실제 진단](incident-source-transition-current-probe.md)은 양 GPU의 별도 실제 CUDA 진단과
 장치 접근 실패를 구분한다. 제품 부모에 `/dev` dirfd·대상/control/UVM의 실제 RW 접근·문자 장치/신원 검사를
 추가해 CUDA Dispatch 전에 거절한다. 거절은 sequence0을 보존하며 기존 Dispatch 재발행 금지는 유지한다.

@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 from uuid import UUID, uuid4
 
+from gpu_platform_contracts.serving_incidents import DRIVER_SOURCE_READ_PROFILE
 from gpu_platform_evidence import canonical
 from gpu_platform_evidence import incident_driver as contract
 from gpu_platform_evidence.node_observation import public_key, require
@@ -22,22 +23,38 @@ from gpu_platform_agent.strict_json import decode_json
 
 
 class DriverProbeRemote:
-    def __init__(self, transport, deployment_id):
+    def __init__(self, transport, deployment_id, *, source_read=False):
         require(type(transport) is AuthorityRemote and transport.kind == "release")
+        require(type(source_read) is bool)
         self.transport = transport
+        self.source_read = source_read
         self.path = (
-            f"/api/v1/user-serving-deployments/{UUID(str(deployment_id))}/incident/driver-probe"
+            f"/internal/v1/incident-driver-inputs/{UUID(str(deployment_id))}"
+            if source_read
+            else f"/api/v1/user-serving-deployments/{UUID(str(deployment_id))}/incident/driver-probe"
         )
         self.pin = self.current_pin()
 
     def current_pin(self):
         t = self.transport
-        return (t, t.server, t.kind, t.token, t.connect_address, t.http, self.path, os.getpid())
+        return (
+            t,
+            t.server,
+            t.kind,
+            t.token,
+            t.connect_address,
+            t.http,
+            self.path,
+            self.source_read,
+            os.getpid(),
+        )
 
     def view(self):
         require(self.current_pin() == self.pin)
         value = self.transport.request(self.path)
         require(self.current_pin() == self.pin)
+        if self.source_read:
+            require(value["profile"] == DRIVER_SOURCE_READ_PROFILE and len(value["inputs"]) == 1)
         return value
 
 
@@ -189,6 +206,11 @@ def main():
     ):
         parser.add_argument("--" + name)
     parser.add_argument("--create", action="store_true")
+    parser.add_argument(
+        "--source-read",
+        action="store_true",
+        help="Use only the current release source bearer and delegated own-node inputs.",
+    )
     args = parser.parse_args()
     require(args.output.is_absolute() and (not args.create or args.stage == "run"))
     remote = None
@@ -208,6 +230,7 @@ def main():
                 connect_address=args.connect_address,
             ),
             args.deployment_id,
+            source_read=args.source_read,
         )
     if args.stage == "plan":
         require(remote is not None and args.node_uid is not None)

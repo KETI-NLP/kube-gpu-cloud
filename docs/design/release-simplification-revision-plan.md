@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 source 전환과 양 GPU 진단
+## v0.829 후속 현재 driver 입력의 source 전용 읽기 구현
+
+2026-11-04 · [구현·실행 순서·다음](incident-driver-source-read.md) · [검증](../evidence/incident-driver-source-read-2026-11-04.json).
+관리자 자격 복사를 없애기 위해 기존 source bearer에 자기 node 현재 입력만 읽는 5분 위임을 연결했다.
+매번 현재 source·위임자 역할/revision·최신 불변 위임·입력 SHA·만료를 재검사하고 기존 journal·독립 심사·원자 기록을 재사용한다.
+관련375통과/신규34·전체35,495수집만이며 host/CUDA는 TEST·실제 공급/회계 변경0이다.
+다음은 필요한 offline 공급→실제 적격 source10 driver journal/중앙 보존→독립 최종 심사/기존 중앙 원자 사고 종결이다.
+이 읽기 위임은 새 GPU/fence/회계 권한이 아니며 완료한 source 회전·Before/reboot·백업/진단을 다시 요구하지 않는다.
+이어 실제P1→동일P2→P3/RC까지 전체 목표를 유지한다.
+
+## v0.829 후속 이력 source 전환과 양 GPU 진단
 
 2026-11-04 · [구현·실제 결과·다음](incident-source-transition-current-probe.md) · [검증](../evidence/incident-source-transition-current-probe-2026-11-04.json).
 원래 source4개9→10·구 자격 거절·원래 After2의 중앙 보존과 현재 입력을 연결했다.

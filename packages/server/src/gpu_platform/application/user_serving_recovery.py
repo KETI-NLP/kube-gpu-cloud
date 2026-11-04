@@ -16,6 +16,11 @@ class UserServingRecoveryService:
     @staticmethod
     def locked(u, credential, deployment_id):
         actor = UserWorkloadService.actor(u, credential, exclusive=True)
+        return UserServingRecoveryService.locked_actor(u, actor, deployment_id)
+
+    @staticmethod
+    def locked_actor(u, actor, deployment_id):
+        """Same lock order for an already authenticated current delegated issuer."""
         u.identity.require_admin(actor)
         u.credit_execution.lock(actor.tenant_id)
         deployment = u.serving.get(actor, deployment_id, lock=True)

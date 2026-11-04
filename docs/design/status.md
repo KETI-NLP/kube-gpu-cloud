@@ -1,4 +1,21 @@
-# v0.829 후속 현재 — source 전환과 양 GPU 진단
+# v0.829 후속 현재 — driver 입력의 source 전용 읽기 구현
+
+2026-11-04 · 기반 `5fb9161a` / schema067 유지.
+[계약·실행 순서·다음](incident-driver-source-read.md) · [검증](../evidence/incident-driver-source-read-2026-11-04.json).
+기존 source bearer로 자기 node의 현재 driver 입력만 읽는 5분 위임을 공식 API/client/CLI·노드 실행기에 연결했다.
+관리자 token/새 자격을 노드에 전달하지 않는다. source 세대·위임자 활성 관리자/revision·최신 위임·현재 입력·만료를
+재검사하고 느린 조회 후에도 만료를 확인한다. 위임 event/멱등/감사는 기존 원자 트랜잭션을 사용한다.
+기여자 분리와 source/tenant 잠금 순서·기존 signed journal/중앙 보존을 유지하고 새 회계기/SQL은 없다.
+관련12전체파일 **375수집/실행/통과·신규34**·실패/오류/skip0·정확 ID/2,442 SHA·Ruff/format10·mypy9다.
+전체 **35,495수집만/전수 실행0**·감사25참조이며 예비 실패·31통과와 직전199는 미가산이다.
+
+이번 구현은 아직 실제 노드/API에 미공급이다. 직전 실제 source4개10세대·After2 중앙 보존과 양 GPU 별도 진단을
+새 경로의 적격 서명 journal 수용으로 계산하지 않는다. source/원문·예약2/hold180/slot0·guard/보존35DB를 변경하지 않았다.
+다음은 **필요한 offline 코드 공급→원래 source10의 적격 실제 driver journal2/기존 중앙 보존→독립 최종 심사와
+기존 중앙 운영 부담/hold/quota/slot 원자 사고 종결**이다. 관리자1개를 자기 심사로 우회하지 않는다.
+완료 source 회전/Before/reboot/백업·진단을 반복하지 않고 실제P1 비영 정상 정산/다중노드→동일P2→P3/RC까지 목표 active다.
+
+# v0.829 후속 이력 — source 전환과 양 GPU 진단
 
 2026-11-04 · 기반 `4b5d6ec6` / schema067 유지.
 [구현·실제 결과·다음](incident-source-transition-current-probe.md) · [검증](../evidence/incident-source-transition-current-probe-2026-11-04.json).

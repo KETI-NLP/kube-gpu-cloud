@@ -12,6 +12,8 @@ PROFILE = "user-serving-lost-evidence-incident/v1"
 POLICY = "operator-borne-unmeasured-usage/v1"
 EVENT = "LostEvidenceIncidentRequested"
 REPLAN_EVENT = "LostEvidenceIncidentReplanned"
+DRIVER_READ_EVENT = "LostEvidenceDriverReadDelegated"
+DRIVER_SOURCE_READ_PROFILE = "incident-driver-source-read/v1"
 
 
 class ServingIncidentInput(Contract):
@@ -80,6 +82,12 @@ class ServingIncidentDriverInput(Contract):
 class ServingIncidentDriverReviewInput(Contract):
     probe_id: UUID
     receipt_sha256: Digest
+    reason: str = Field(strict=True, min_length=1, max_length=500, pattern=r"\S")
+
+
+class ServingIncidentDriverDelegateInput(Contract):
+    node_uid: UUID
+    plan_sha256: Digest
     reason: str = Field(strict=True, min_length=1, max_length=500, pattern=r"\S")
 
 

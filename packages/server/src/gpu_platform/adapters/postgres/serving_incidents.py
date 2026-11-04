@@ -1,6 +1,6 @@
 """Incident intake in the existing immutable group journal; no accounting writes."""
 
-from gpu_platform_contracts.serving_incidents import EVENT, REPLAN_EVENT
+from gpu_platform_contracts.serving_incidents import DRIVER_READ_EVENT, EVENT, REPLAN_EVENT
 from gpu_platform_evidence import digest
 from gpu_platform_evidence import incident_driver as driver
 from gpu_platform_evidence import incident_maintenance as maintenance
@@ -157,6 +157,48 @@ class ServingIncidents:
             (group_id, list(driver.EVENTS)),
         ).fetchone()
 
+    def driver_read_context(self, token_hash, deployment_id):
+        # Discovery ONLY, no permission or returned evidence. Do not lock a
+        # source before tenant/credit/group: register/revoke use the other order.
+        source = self.c.execute(
+            """SELECT id,tenant_id,project_id,revoked FROM control.release_authority_sources
+            WHERE token_hash=%s""",
+            (token_hash,),
+        ).fetchone()
+        if not source or source["revoked"] or source["tenant_id"] is None:
+            raise Problem("SourceUnauthenticated", 401, "현재 source 자격이 필요합니다.")
+        delegation = self.c.execute(
+            """SELECT e.body FROM control.serving_group_events e
+            JOIN control.serving_groups g ON g.id=e.group_id
+            WHERE g.deployment_id=%s AND g.tenant_id=%s AND g.project_id=%s
+            AND e.kind=%s AND e.body->>'source_id'=%s
+            ORDER BY e.position DESC LIMIT 1""",
+            (
+                deployment_id,
+                source["tenant_id"],
+                source["project_id"],
+                DRIVER_READ_EVENT,
+                str(source["id"]),
+            ),
+        ).fetchone()
+        if not delegation:
+            raise Problem("NotFound", 404, "현재 source의 위임된 입력이 없습니다.")
+        return source, delegation["body"]
+
+    def driver_read_delegation(self, group_id, source_id):
+        return self.c.execute(
+            """SELECT body FROM control.serving_group_events
+            WHERE group_id=%s AND kind=%s AND body->>'source_id'=%s
+            ORDER BY position DESC LIMIT 1""",
+            (group_id, DRIVER_READ_EVENT, str(source_id)),
+        ).fetchone()
+
+    def lock_driver_read_tenant(self, tenant_id):
+        # Match exclusive administrative authentication before issuer/group and
+        # source locks; concurrent source readers must not upgrade SHARE locks
+        # on the same source at the same time.
+        self.c.execute("SELECT id FROM control.tenants WHERE id=%s FOR UPDATE", (tenant_id,))
+
     def reboot(self, group_id, node_uid):
         return self.c.execute(
             """SELECT body FROM control.serving_group_events
@@ -182,7 +224,17 @@ class ServingIncidents:
         rows = self.c.execute(
             """SELECT body FROM control.serving_group_events
             WHERE group_id=%s AND kind=ANY(%s)""",
-            (group_id, [EVENT, REPLAN_EVENT, *maintenance.EVENTS, *reboot.EVENTS, *driver.EVENTS]),
+            (
+                group_id,
+                [
+                    EVENT,
+                    REPLAN_EVENT,
+                    DRIVER_READ_EVENT,
+                    *maintenance.EVENTS,
+                    *reboot.EVENTS,
+                    *driver.EVENTS,
+                ],
+            ),
         ).fetchall()
         return {
             row["body"][name]
@@ -231,7 +283,14 @@ class ServingIncidents:
             WHERE group_id=%s AND NOT(kind=ANY(%s))""",
             (
                 group["id"],
-                [EVENT, REPLAN_EVENT, *maintenance.EVENTS, *reboot.EVENTS, *driver.EVENTS],
+                [
+                    EVENT,
+                    REPLAN_EVENT,
+                    DRIVER_READ_EVENT,
+                    *maintenance.EVENTS,
+                    *reboot.EVENTS,
+                    *driver.EVENTS,
+                ],
             ),
         ).fetchone()["position"]
         evidence = {}

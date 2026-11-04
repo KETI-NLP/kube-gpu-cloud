@@ -1064,6 +1064,18 @@ class Client:
             headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
         )
 
+    def delegate_user_serving_incident_driver_source(self, deployment_id, values, revision, key):
+        from uuid import UUID
+
+        from gpu_platform_contracts.serving_incidents import ServingIncidentDriverDelegateInput
+
+        return self.request(
+            "POST",
+            f"/api/v1/user-serving-deployments/{UUID(str(deployment_id))}/incident/driver-probe:delegate-source-read",
+            json=ServingIncidentDriverDelegateInput.model_validate(values).model_dump(mode="json"),
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )
+
     def review_user_serving_incident_driver(self, deployment_id, values, revision, key):
         from uuid import UUID
 

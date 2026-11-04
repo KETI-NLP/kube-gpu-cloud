@@ -1,6 +1,19 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 source 전환과 양 GPU 진단
+## v0.829 후속 현재 driver 입력의 source 전용 읽기 구현
+
+2026-11-04 · 기반 `5fb9161a` / schema067 유지.
+[계약·실행 순서·다음](../../design/incident-driver-source-read.md) · [검증](../../evidence/incident-driver-source-read-2026-11-04.json).
+공식 5분 source 읽기 위임·자기 node 입력 API·client/CLI·노드 `--source-read`를 구현했다.
+관리자 token이나 새 자격을 노드에 보내지 않고 현재 source/위임자/입력/만료·기여자 분리·원자 event/감사를 유지한다.
+관련12전체파일375통과/신규34·전체35,495수집만·2,442 SHA·Ruff/format10·mypy9·감사25참조다.
+host/CUDA는 TEST이며 실제 노드/API 미공급이다. 이전 source 전환/After와 양 GPU 진단을 새 적격 수용으로 가산하지 않는다.
+
+다음은 필요한 offline 공급과 원래 source10의 실제 적격 driver journal2·기존 중앙 보존,
+정식 신원/독립 최종 심사·기존 중앙 운영 부담/hold/quota/호출 slot 원자 사고 종결이다.
+실제P1 비영 정상 정산/다중노드→같은 설치P2→P3/고정RC까지 유지하며 완료 회전/Before/reboot/백업은 반복하지 않는다.
+
+## v0.829 후속 이력 source 전환과 양 GPU 진단
 
 2026-11-04 · 기반 `4b5d6ec6` / schema067 유지.
 [구현·실제 결과·다음](../../design/incident-source-transition-current-probe.md) · [검증](../../evidence/incident-source-transition-current-probe-2026-11-04.json).

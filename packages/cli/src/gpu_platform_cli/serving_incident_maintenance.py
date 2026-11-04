@@ -12,6 +12,22 @@ def register_maintenance_cli(serving, connection, emit):
         with connection(ctx) as client:
             emit(client.user_serving_incident_driver(deployment_id))
 
+    @serving.command("incident-driver-delegate-source")
+    def driver_delegate_source(
+        ctx: typer.Context,
+        deployment_id: str,
+        evidence: Path,
+        revision: int = typer.Option(...),
+        key: str = typer.Option(...),
+    ):
+        """Delegate own-node input reads, never send an administrator bearer to the node."""
+        with connection(ctx) as client:
+            emit(
+                client.delegate_user_serving_incident_driver_source(
+                    deployment_id, read_document(evidence), revision, key
+                )
+            )
+
     @serving.command("incident-driver-retain")
     def driver_retain(
         ctx: typer.Context,
