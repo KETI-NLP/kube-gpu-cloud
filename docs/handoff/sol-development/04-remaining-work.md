@@ -1,6 +1,20 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 실제 Before와 중앙 Prepared
+## v0.829 후속 현재 양 노드 실제 After와 workstation1 복구
+
+2026-11-04 · 기반 `3a491933` / schema067 유지.
+[실제 범위·복구·다음](../../design/incident-kernel-transitions.md) · [검증](../../evidence/incident-kernel-transitions-2026-11-04.json).
+원래 maintenance의 실제 단회 정상 reboot2·원래 키/Before/Dispatch를 연장한 After2·sequence3을 수용했다.
+workstation1의 삭제된136 커널 모듈/headers4패키지는 사용자가 복원하고 같은 NVIDIA610.43.02를 빌드했다.
+실제 패키지7/모듈4를 대조·추가 reboot/reset/드라이버 버전 변경0이다. 옛900초 관측 실패는 성공으로 미가산했다.
+원래 컨트롤러의 API/DB5 교체와 원래 PVC10을 대조·노드3/DB5 Ready·Longhorn10 healthy/3복제·임시8UID 부재다.
+원래 예약2/hold180/slot0·재무/source9는 같고 중앙 단회 소비2건만 추가됐다. pytest/전수 재실행0·감사340참조다.
+
+다음은 원래 source 전환·두 After의 중앙 observe/review·driver 재수용과 독립 최종 심사,
+기존 중앙 운영 부담/hold/quota/호출 slot의 원자 사고 종결이다. 이번 커널 전환을 물리 반환/회계 권한으로 사용하지 않는다.
+이후 실제P1 비영 정산/다중노드→같은 설치P2→P3/고정RC다. 완료 reboot·Before·백업을 반복하지 않는다.
+
+## v0.829 후속 이력 실제 Before와 중앙 Prepared
 
 2026-11-04 · 기반 `9b5d5d44` / schema067 유지.
 [실제 범위·다음](../../design/incident-maintenance-before.md) · [검증](../../evidence/incident-maintenance-before-2026-11-04.json).

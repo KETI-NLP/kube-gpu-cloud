@@ -1,6 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 실제 Before와 중앙 Prepared
+## v0.829 후속 현재 양 노드 실제 After와 workstation1 복구
+
+2026-11-04 · [실제 범위·원인·복구](incident-kernel-transitions.md) · [검증](../evidence/incident-kernel-transitions-2026-11-04.json).
+원래 Prepared에서 양 노드 단회 정상 reboot와 원래 journal의 실제 After2를 연결했다.
+workstation1은 삭제된 실행 커널136 모듈 때문에 overlayfs/RKE2 복귀가 지연됐다. 사용자 root 실행으로
+같은 Ubuntu 모듈/headers와 같은 NVIDIA610.43.02를 복원·같은 boot에서 복귀시켰다. 추가 reboot/reset은 없다.
+자동 교체된 API/DB Pod를 원래 컨트롤러·PVC로 검증하고 예약2/hold180/slot0·source9 보존을 실제 대조했다.
+이번 pytest0·이전185 미가산·Ruff F13·감사340참조·임시8UID 부재/자기 quota0다.
+다음은 source 전환/중앙 After observe·driver 재수용과 독립 최종 심사/중앙 원자 사고 종결,
+실제P1 비영 정산/다중노드→동일P2→P3/고정RC다. 완료 reboot·Before·백업을 반복하지 않는다.
+
+## v0.829 후속 이력 실제 Before와 중앙 Prepared
 
 2026-11-04 · [실제 범위·다음](incident-maintenance-before.md) · [검증](../evidence/incident-maintenance-before-2026-11-04.json).
 기존 키 decoder 수정967을 양 노드에 실제 공급하고 공식 CLI Before와 status 재열기를 수용했다.

@@ -1,4 +1,24 @@
-# v0.829 후속 현재 — 실제 Before와 중앙 Prepared
+# v0.829 후속 현재 — 양 노드 실제 After와 workstation1 복구
+
+2026-11-04 · 기반 `3a491933` / schema067 유지.
+[실제 범위·복구·다음](incident-kernel-transitions.md) · [검증](../evidence/incident-kernel-transitions-2026-11-04.json).
+원래 Prepared/journal에서 Spark→workstation1 정상 reboot를 각각 단회 요청하고 실제 서명된
+After2·sequence3·같은 machine/device와 새 boot를 독립 대조했다. 불확실한 요청을 재전송하지 않았다.
+workstation1은 실행 커널136의 모듈 패키지가 삭제돼 RKE2가 overlayfs mount에 실패했다.
+사용자가 같은 Ubuntu 모듈/headers4개와 기존 NVIDIA610.43.02의136 DKMS를 복원했다.
+실제 패키지7·모듈4·원래 GPU 장치를 대조했고 드라이버 버전 변경·두 번째 reboot/reset은 없다.
+
+API/DB5 Pod는 원래 컨트롤러가 교체했다. 원래 API ReplicaSet·DB StatefulSet·PVC10 UID를 대조하고
+노드3/DB5 Ready·Longhorn10 healthy/3복제·임시8UID 부재/자기 quota0을 확인했다.
+gp_api READ ONLY TLS의 사후 대조에서 원래 예약2/hold180/slot0·재무/source9는 그대로이고
+원래 요청1+Prepared1에 reboot 소비2건만 추가됐다. source 전환·중앙 After observe/심사·장치 재수용·사고 회계는 아직 없다.
+이번 pytest 수집/실행/통과0·이전185는 provenance만이다. 감사340참조·Ruff F13·보존 자료/보존35DB 비기동을 대조했다.
+
+다음은 **원래 source 전환과 두 After의 중앙 observe/review·driver 재수용→독립 최종 심사와
+기존 중앙 운영 부담/hold/quota/호출 slot 원자 사고 종결**이다. reboot·Before·백업은 반복하지 않는다.
+이어 실제P1 GPU 비영 정상 정산/다중노드→같은 설치P2→P3/고정RC를 수용하며 전체 목표는 active다.
+
+# v0.829 후속 이력 — 실제 Before와 중앙 Prepared
 
 2026-11-04 · 기반 `9b5d5d44` / schema067 유지.
 [실제 범위·다음](incident-maintenance-before.md) · [검증](../evidence/incident-maintenance-before-2026-11-04.json).

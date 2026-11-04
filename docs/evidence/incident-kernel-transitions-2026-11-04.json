@@ -1,0 +1,116 @@
+{
+  "date": "2026-11-04",
+  "base_commit": "3a491933",
+  "schema": "067",
+  "installation_payload_files": 967,
+  "installation_payload_sha256": "d0456552393ac1182bf93c1fe5d8d7b33c63dfd2e063fba804bfba4c9d0584fe",
+  "original_maintenance_id": "2efa8aa2-d32d-4c21-9f9f-8ff50a7b8650",
+  "original_Prepared_receipt_sha256": "84c4f7ebdcc630174e8a732b043f49f66167634d38cfdf490acc35d05909b044",
+  "actual": {
+    "sequential_single_use_reboot_requests": 2,
+    "actual_original_signed_After": 2,
+    "original_journal_sequence_each": 3,
+    "original_source9_operating_keys_used_in_place": 2,
+    "snapshot_or_backend_TEST_injection": false,
+    "operator_token_memory_only": true,
+    "private_key_exported": false,
+    "GPU_reset_second_reboot_for_any_node_or_PDB_bypass": false,
+    "nodes": [
+      {
+        "node": "spark-6bd6",
+        "node_uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+        "before_boot": "82e960fd-5a7d-4b90-b7c0-092c48694858",
+        "after_boot": "7b06cbeb-57cc-42ae-a81f-ead108aa6ca5",
+        "command_id": "649980f9-caf3-42f5-92f6-5748e4679059",
+        "After_head": "a25c1033352dc8b6344163172c058e9693ae308e381b3a07df84fd566cca7061",
+        "After_raw_sha256": "8bd41e4d172d26fed81d40dee2d912e6e81c5a95e0d3306911aa36339c671e27",
+        "dispatch_RPC_exit": 1,
+        "uncertain_reply_reconciled_without_redispatch": true,
+        "initial_After_stopped_before_Pod_creation_due_to_Ready_flap": true
+      },
+      {
+        "node": "workstation1",
+        "node_uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+        "before_boot": "50813e25-b22c-40a5-b9ec-5e6c9d4fc38f",
+        "after_boot": "ae9485a9-9073-4a85-97d5-53bdae5f5be2",
+        "command_id": "368415f8-11f8-4ac8-a188-b5b159f2a6e2",
+        "After_head": "261d90082cbb1fd0fa6f9911ae807598ee5addb9231be5bc77f061a73a0d9254",
+        "After_raw_sha256": "915659936a429e8c1507c8724041c93e36dbb170ed161640f4bd155588775ad5",
+        "dispatch_backend_request_accepted": true,
+        "original_900s_observer_exit": 1,
+        "observer_failure_not_counted_as_success": true,
+        "same_command_readback_after_original_controller_recovery": true
+      }
+    ],
+    "same_machine_and_original_GPU_devices_verified": true
+  },
+  "workstation1_repair": {
+    "cause": "running 6.8.0-136 kernel had removed rc module packages; stale modinfo index did not prove files existed",
+    "kernel": "6.8.0-136-generic",
+    "overlay_br_netfilter_and_nvidia_module_files_initially_absent": true,
+    "RKE2_error": "overlayfs mount: no such device",
+    "root_package_repair_performed_by_user": true,
+    "restored_Ubuntu_modules_packages": 2,
+    "restored_Ubuntu_headers_packages": 2,
+    "Ubuntu_package_version": "6.8.0-136.136",
+    "same_existing_NVIDIA_DKMS_version": "610.43.02",
+    "NVIDIA_package_version": "610.43.02-1ubuntu1",
+    "packages_verified_after_repair": 7,
+    "loaded_modules_and_actual_files_verified": 4,
+    "second_reboot_GPU_reset_or_driver_version_upgrade": false,
+    "removed_package_actor_or_removal_time_established": false,
+    "pre_reboot_check_detected_missing_module_files": false
+  },
+  "recovery": {
+    "Ready_nodes": 3,
+    "Ready_DB_Pods": 5,
+    "DB_Pod_UIDs_replaced_by_original_controllers": 5,
+    "original_DB_StatefulSet_UIDs_preserved": 5,
+    "original_PVC_UIDs_preserved": 10,
+    "healthy_three_replica_Longhorn_volumes": 10,
+    "API_UID": "8a7bc89a-e91c-4060-8ac9-89bc2c800ca2",
+    "original_API_ReplicaSet_UID": "0c116f71-1245-4803-9958-0f027800fbd7",
+    "API_controller_replacement_not_manual_new_install": true,
+    "user_serving_worker_replicas": 0,
+    "original_guard_UIDs_preserved": 2,
+    "temporary_UIDs_absence_verified": 8,
+    "system_namespace_Pods_and_own_quota_used": 0
+  },
+  "central_preservation": {
+    "read_only_verify_full_TLS": true,
+    "GPU_reserved": 2,
+    "hold_microcredits": "180",
+    "slots": 0,
+    "active_commands": 0,
+    "original_finances_usage_ledger_and_source9_rows_unchanged": true,
+    "current_source9_rows": 4,
+    "original_incident_requests": 1,
+    "Prepared_events": 1,
+    "single_use_reboot_consumption_events": 2,
+    "official_maintenance_observe_review_or_source_handover": false,
+    "device_readmission_physical_return_or_incident_accounting": false
+  },
+  "verification": {
+    "product_or_tracked_TEST_changes": false,
+    "pytest_collected": 0,
+    "pytest_executed": 0,
+    "pytest_passed": 0,
+    "previous_installed185_provenance_only": true,
+    "private_script_Ruff_F_files": 13,
+    "SQL001_067_uvlock_original11_frozen45_original92_preserved": true,
+    "preserved35DB_started": false,
+    "auxiliary_event_name_assumption_corrected_using_product_constant": true,
+    "initial_Kubernetes_endpoint_assumption_corrected_before_Pod_creation": true
+  },
+  "private_audit": {
+    "path": ".local/regression-evidence/incident-kernel-transition-20261104/audit.json",
+    "sha256": "56609d50f37865dd9414c916d22d56b52b31bdf5407173605dcbc62ca50e6435",
+    "references": 340
+  },
+  "next": [
+    "original source handover and central maintenance observe/review, current driver readmission",
+    "independent final review and existing central atomic operator-borne incident disposition",
+    "actual P1 GPU nonzero settlement/multinode, same-install P2, P3/fixed RC"
+  ],
+  "goal_complete": false
+}
