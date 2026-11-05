@@ -2,8 +2,10 @@
 
 현재 구현: [최종 사고 결정과 중앙 처리](incident-disposition.md).
 [schema068 실제 공급·격리 복원·현재성 조회](incident-disposition-supply.md)를 완료했다.
-이번 고유261관련 통과·전체35,591수집만이며 원래 예약2/hold180과 사고 불확실성을 유지한다.
-실제 독립 플랫폼 관리자 연결·최종 사고 결정과 P1 정상 GPU 정산 수용은 아직 남았다.
+그 공급 증분의 고유261관련 통과·전체35,591수집만은 이전 이력이다.
+11월6일 [지정 개발 계정의 공식 사고 처리](../evidence/development-incident-disposition-2026-11-06.json)로
+해당 예약GPU2/hold180·quota를 반환하고 원래 사고 quarantine 해소를 확인했다. 계정 분리는 독립된 사람의 심사가 아니다.
+과거 Unknown/retirement·다른 실행은 보존했다. 같은 GPU의 새 정상 비영 정산 P1·동일P2·P3/RC는 아직 남았다.
 별도 플랫폼 관리자 심사는 Kubernetes 권한 상향을 뜻하지 않는다.
 아래 과거 차단 기록을 현재 미승인 정책으로 재사용하지 않는다.
 

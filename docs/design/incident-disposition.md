@@ -3,7 +3,34 @@
 2026-11-04 · 기반 `56ba0651` · schema068 추가. [현재 상태](status.md).
 이는 운영 측이 미측정 사고를 부담하는 별도 복구 계약이다. 정상 측정 정산이나 과거 GPU 물리 반환 증명이 아니다.
 후속 [실제 중앙 공급·격리 복원·현재성 조회](incident-disposition-supply.md)에서 schema068을 공급했다.
-실제 독립 심사·예약/Credit 해제는 아직 수행하지 않았다.
+11월6일 지정 개발 계정의 명시 승인·공식 연결 후 원래 사고의 예약/Credit 반환까지 실제 적용했다.
+이는 독립된 사람이 수행한 심사를 뜻하지 않는다. 아래 구현 시험과 실제 적용을 구분한다.
+
+## 실제 원래 사고 처리
+
+2026-11-06 · [실제 검증](../evidence/development-incident-disposition-2026-11-06.json).
+원래 개발 클러스터·설치·프로젝트를 유지한 채, 지정 개발 계정의 공식 결속과 명시적 관리자 CAS 뒤
+현재 source/driver cut·원래 node boot/UID를 재검사했다. 공식 `incident-resolve`로 사고 한 건을
+`ResolvedOperatorBorneUnmeasured`로 처리하고 같은 요청/key를 별도 CLI 프로세스로 재생했다.
+공식 조회에서 같은 불변 영수증, 원래 실행 retirement 유지와 해당 node 사고 quarantine 해소를 확인했다.
+
+gp_api의 verify-full TLS·REPEATABLE READ/READ ONLY로 처리 전·후·재생 후 24테이블을 비교했다.
+원래 GPU2 예약과 hold180만 Released, 연결 quota6개는 GPU2/CPU2000/메모리2147483648씩 반환됐다.
+사고 event·기존 Credit의 `IncidentDisposition` 비청구 표식·감사가 각1건 추가됐다.
+표식은 `incident_position`으로 원래 사고 event에 연결하며 inference 호출의 `group_id`는 NULL이다.
+기존 18테이블과 다른 실행·과거 행은 그대로이고 재생 후 전체 스냅샷도 같았다.
+Unknown 사용량·운영 손실/상한 NULL·과거 attempt/workload·원래 retirement를 유지했다.
+정상 settlement/사용량·ledger 구간을 만들거나 측정0으로 바꾸지 않았다.
+
+공식 CLI16개 중14성공·예상401/403 각1개, DB-owner 결속1개를 확인했다. 신규 pytest/전체 수집·실행0이다.
+제품2,455 SHA는 직전 통과 소스와 같으며 이전 통과 수를 더하지 않았다. 비공개 감사55참조를 보존했다.
+운영 wrapper의 CLI 오류 envelope·Decimal 직렬화·posting 연결 필드 단언 보정은 제품 실패나 성공 시험 수로 계산하지 않는다.
+기존 guard2 UID·중앙3 Ready/사용자 worker0·Secret/Deployment·node boot는 유지했다. host/driver/GPU/reset/reboot/source 변경0이다.
+
+이제 같은 GPU의 새 실행에서 reserve 전 이미지/static/접근·용량과 기존 시작 창을 대조하고,
+원래 내구 bootstrap journal/live port를 유지한 채 유지보수 인계·기동 전 운영 pin·계산·종료/반환·비영 정산을 잇는다.
+완료된 사고 결정이나 source 회전을 반복하지 않는다. 옛 FD/실행을 새 소유자로 채택하지 않으며
+실제 normal P1/지원 다중노드·동일P2·P3/RC는 별도로 남아 있다.
 
 ## 최종 결정의 근거와 현재성
 
@@ -18,7 +45,9 @@
 관측 source 소유자·backend 승인 등 실행 근거 기여자와 달라야 한다. Rancher·Linux 관리자나
 더 높은 kubeconfig를 뜻하지 않는다. 단순 심사만 수행한 독립 관리자는 최종 심사도 할 수 있으며
 세 번째 관리자까지 요구하지 않는다. 등록 자체는 역할·OIDC 결속·자격 발급이나 심사 성공이 아니다.
-현재 권한은 멱등 재생 전에도 재검사한다. TEST 신원을 실제 독립 심사자로 사용하지 않는다.
+현재 권한은 멱등 재생 전에도 재검사한다. 합성 TEST fixture를 실제 권한으로 사용하지 않는다.
+전용 개발 클러스터에서 사용자가 명시 승인한 개발 계정의 실제 등록·결속·관리자 부여는 위 실제 적용 범위이며,
+계정 분리를 독립된 사람의 심사로 표시하지 않는다.
 
 ## 기존 회계와 원자성
 
@@ -80,7 +109,7 @@ private umask 누락으로 실패·skip한 사례는 환경을 보완해 다시 
 2,452 SHA, Ruff/format41파일·mypy18소스, 비공개 감사66참조를 대조했다. 기존 측정 청구 보존과
 사고 종결 뒤 source 폐기도 검증했지만 실제 pilot 계정·회계·GPU는 변경하지 않았다.
 
-중앙 schema068 공급·격리 복원 검사는 위 후속에서 완료했다. 다음은 실제 독립 플랫폼 관리자 연결 및
-원래 사고의 공식 최종 결정이다. 완료된 node 설치·source 회전·Before/reboot/reset/driver 진단을 반복하지 않는다.
+중앙 schema068 공급·격리 복원과 지정 개발 계정의 원래 사고 결정은 위 후속에서 완료했다.
+다음은 같은 GPU의 새 정상 실행이다. 완료된 node 설치·source 회전·Before/reboot/reset/driver 진단을 반복하지 않는다.
 이후 같은 GPU의 새 정상 실행으로 비영 측정 정산·다중 노드 P1, 같은 설치의 P2 사용자 여정,
 장애·복원·고정 후보 전체 회귀 P3/RC를 수용해야 첫 배포 완료다.

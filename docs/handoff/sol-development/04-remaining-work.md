@@ -1,6 +1,23 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 개발용 계정 등록 완료와 자격 결속 보안 검토 대기
+## v0.829 후속 현재 원래 사고 종결 완료와 정상 GPU 실행 수용
+
+2026-11-06 · 기반 `eae35a87` / 제품·schema068 유지.
+[공식 사고 처리와 실행 경계](../../design/incident-disposition.md) · [실제 결과](../../evidence/development-incident-disposition-2026-11-06.json).
+사용자가 기존 개발 issuer의 지정 계정 자격 발급·결속·관리자/사고 처리 범위를 명시 승인했다.
+공식 owner 결속·관리자 CAS1→2·원래 사고 종결로 해당 GPU2 예약/hold180·연결 quota6개를 반환했다.
+24테이블 전후 대조·같은 키 재생/재무 불변·공식 조회에서 과거 Unknown/retirement·다른 실행 보존과 원래 사고 quarantine 해소를 확인했다.
+CLI16개 중14성공/예상401·403 각1개·owner 결속1개다. 새 pytest/전체 수집·실행0·이전 통과 미가산이다.
+제품2,455 SHA/SQL001..068/lock/원본11/동결45/내구 원문92·보존35DB를 유지했다. 독립된 사람의 심사나 정상 GPU 정산 성공을 주장하지 않는다.
+
+다음 필수 **P1-O3/R2**는 같은 프로젝트·같은 GPU에서 새 원래 수명의 정상 실행과 비영 정산이다.
+기존 source10/설치본 호환·reserve 전 이미지/static/접근·용량·시작 창을 대조하고, 내구 bootstrap journal과 live port를 유지한다.
+원래 유지보수 journal/UID에 따른 인계 뒤 기동 전 운영 pin→계산→관측/head/ACK→종료/반환→중앙 usage/release·원장/Credit 정산을 잇는다.
+옛 attempt/소실 FD 채택·별칭 우회 없이 실패/ACK 유실/원문 저장 실패·worker 재시작을 수용한다.
+이어 지원 다중노드 학습/LWS 추론→동일P2 API/CLI/worker 사용자 여정→P3 복구/RC 고정 전수다.
+완료 사고 처리/source 회전/공급/유지보수 진단을 반복하거나 별도 회계기를 추가하지 않는다. 기존 guard2/사용자 worker0은 아직 유지한다.
+
+## v0.829 후속 이력 개발용 계정 등록과 자격 결속 검토 대기
 
 2026-11-05 · 기반 `e7ba0217` / schema068 유지.
 [계정 등록·연결 절차](../../design/principal-registration.md) · [실제 결과](../../evidence/development-incident-reviewer-2026-11-05.json).

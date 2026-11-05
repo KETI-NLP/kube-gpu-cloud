@@ -1,4 +1,23 @@
-# v0.829 후속 현재 — 개발용 계정 등록 완료와 자격 결속 보안 검토 대기
+# v0.829 후속 현재 — 원래 사고 공식 종결과 예약 및 Credit 반환 완료
+
+2026-11-06 · 기반 `eae35a87` / 제품·schema068 유지.
+[사고 처리 계약과 다음 실행](incident-disposition.md) · [실제 검증](../evidence/development-incident-disposition-2026-11-06.json).
+사용자가 지정 개발 계정의 기존 issuer 자격 발급·결속·관리자 부여·원래 사고 처리 범위를 명시 승인했다.
+공식 DB-owner 결속과 관리자 revision1→2 CAS 후, 원래 사고 한 건을 `ResolvedOperatorBorneUnmeasured`로 종결했다.
+해당 GPU2 예약·Credit 보류180과 연결 quota6개만 반환됐다. 기존 중앙 사고 event·비청구 posting·감사가 각1개 추가됐고,
+24테이블 전후 대조에서 나머지18테이블과 다른 실행은 그대로다. 같은 키 재생 뒤 재무 스냅샷도 완전히 같았다.
+과거 Unknown·원래 attempt 영구 retirement는 보존했다. 계정 분리는 독립된 사람이 심사했다는 증거가 아니며,
+운영 부담 사고 처리는 정상 비영 사용량 정산이나 물리 반환·native fence 검증이 아니다.
+
+실제 공식 CLI16개 중14성공·결속 전401/승격 전403 예상 거절2개, 별도 DB-owner 결속1개를 확인했다.
+새 pytest/전체 수집·실행0·이전 통과 미가산이다. 제품2,455 SHA·SQL001..068/lock·원본11/동결45/내구 원문92·보존35DB를 유지했다.
+원래 사고의 중앙 node quarantine은 해소됐다. 기존 유지보수 guard2 UID·중앙3 Ready/사용자 worker0·Secret/Deployment·boot는 유지했다.
+다음 필수 **P1-O3/R2**는 같은 프로젝트·같은 GPU의 새 원래 실행 수명에서 기동 전 내구 기록·현재 권한/시작 창을 확인하고,
+유지보수 인계→실제 GPU 계산·관측/head/ACK·종료/반환·비영 중앙 정산을 완결하는 것이다.
+옛 FD/attempt를 재사용하거나 완료 source 회전·공급·reboot/reset·사고 결정을 반복하지 않는다.
+지원 다중노드 학습/LWS 추론과 실패·재전송/재시작→동일 설치P2→P3/고정RC·최종 전수는 남아 있어 첫 배포판은 미완료다.
+
+## v0.829 후속 이력 — 개발용 계정 등록과 자격 결속 검토 대기
 
 2026-11-05 · 기반 `e7ba0217` / schema068 유지.
 [정식 계정 절차·현재 한계](principal-registration.md) · [실제 결과](../evidence/development-incident-reviewer-2026-11-05.json).
