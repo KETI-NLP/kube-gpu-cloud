@@ -882,6 +882,18 @@ class Client:
             headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
         )
 
+    def renew_serving_scope(self, project_id, scope_id, values, revision, key):
+        from uuid import UUID
+
+        from gpu_platform_contracts.serving_scopes import ServingScopeApprovalInput
+
+        return self.request(
+            "POST",
+            f"/api/v1/projects/{UUID(str(project_id))}/serving-scopes/{UUID(str(scope_id))}:renew",
+            json=ServingScopeApprovalInput.model_validate(values).model_dump(mode="json"),
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )
+
     def serving_engine_profile(self, project_id, profile_id):
         from uuid import UUID
 

@@ -1,6 +1,7 @@
 """Durable execution-scope plan, object ownership and worker command journal."""
 
-from uuid import uuid4
+from datetime import datetime
+from uuid import UUID, uuid4
 
 from psycopg.types.json import Jsonb
 
@@ -16,6 +17,79 @@ class ServingScopes:
             "SELECT pg_advisory_xact_lock(hashtextextended('serving-scope:'||%s,0))",
             (str(scope_id),),
         )
+
+    def approval(self, row):
+        """Overlay the latest explicit approval; original SQL056 fields stay immutable.
+
+        A renewal is append-only in the existing scope journal. It does not
+        alter a group binding/grant, expiry, retirement or financial state.
+        """
+        if row is None:
+            return None
+        event = self.c.execute(
+            """SELECT body FROM control.user_serving_scope_events
+            WHERE scope_id=%s AND kind='ApprovalRenewed' ORDER BY position DESC LIMIT 1""",
+            (row["id"],),
+        ).fetchone()
+        if event is None:
+            return row
+        body = event["body"]
+        try:
+            expiry = datetime.fromisoformat(body["expires_at"])
+            if (
+                body["contract"] != "serving-scope-approval/v1"
+                or body["plan_sha256"] != row["plan_sha256"]
+                or body["scope_id"] != str(row["id"])
+                or type(body["revision"]) is not int
+                or not 1 < body["revision"] <= row["revision"]
+                or type(body["approver_revision"]) is not int
+                or body["approver_revision"] < 1
+                or expiry.tzinfo is None
+            ):
+                raise ValueError
+            return {
+                **row,
+                "approved_by": UUID(body["approved_by"]),
+                "approver_revision": body["approver_revision"],
+                "expires_at": expiry,
+            }
+        except (KeyError, TypeError, ValueError):
+            raise Problem(
+                "ServingScopeApprovalInvalid", 409, "현재 범위 승인 이력을 확인하세요."
+            ) from None
+
+    def renew_approval(self, row, actor, expires_at, reason):
+        principal = self.c.execute(
+            "SELECT revision FROM control.principals WHERE id=%s AND tenant_id=%s AND policy_admin AND NOT disabled",
+            (actor.id, actor.tenant_id),
+        ).fetchone()
+        if principal is None:
+            raise Problem("PermissionRevoked", 403, "현재 관리자 승인이 필요합니다.")
+        updated = self.c.execute(
+            """UPDATE control.user_serving_scopes SET revision=revision+1,
+            updated_at=clock_timestamp() WHERE id=%s AND revision=%s RETURNING *""",
+            (row["id"], row["revision"]),
+        ).fetchone()
+        if updated is None:
+            raise Problem("RevisionMismatch", 412, "실행 범위 revision이 변경되었습니다.")
+        self.event(
+            row["id"],
+            "ApprovalRenewed",
+            dict(
+                contract="serving-scope-approval/v1",
+                scope_id=str(row["id"]),
+                plan_sha256=row["plan_sha256"],
+                revision=updated["revision"],
+                approved_by=str(actor.id),
+                approver_revision=principal["revision"],
+                expires_at=expires_at.isoformat(),
+                previous_approved_by=str(row["approved_by"]),
+                previous_approver_revision=row["approver_revision"],
+                previous_expires_at=row["expires_at"].isoformat(),
+                reason=reason,
+            ),
+        )
+        return self.approval(updated)
 
     def insert(self, actor, project, scope_id, plan, plan_sha, owner, expires_at, objects):
         row = self.c.execute(
@@ -70,14 +144,16 @@ class ServingScopes:
         ).fetchone()
         if row is None:
             raise Problem("NotFound", 404, "현재 프로젝트의 실행 범위가 없습니다.")
-        return row
+        return self.approval(row)
 
     def any(self, scope_id, *, lock=False):
-        return self.c.execute(
-            "SELECT * FROM control.user_serving_scopes WHERE id=%s"
-            + (" FOR UPDATE" if lock else ""),
-            (scope_id,),
-        ).fetchone()
+        return self.approval(
+            self.c.execute(
+                "SELECT * FROM control.user_serving_scopes WHERE id=%s"
+                + (" FOR UPDATE" if lock else ""),
+                (scope_id,),
+            ).fetchone()
+        )
 
     def objects(self, scope_id, *, reverse=False):
         return self.c.execute(
@@ -87,11 +163,12 @@ class ServingScopes:
         ).fetchall()
 
     def listing(self, tenant, project, after, limit):
-        return self.c.execute(
+        rows = self.c.execute(
             """SELECT * FROM control.user_serving_scopes WHERE tenant_id=%s AND project_id=%s
             AND (%s::uuid IS NULL OR id>%s) ORDER BY id LIMIT %s""",
             (tenant, project, after, after, limit),
         ).fetchall()
+        return [self.approval(row) for row in rows]
 
     def events(self, scope_id, after, limit):
         return self.c.execute(
@@ -145,7 +222,7 @@ class ServingScopes:
             {"revision": updated["revision"], "reason": reason},
             command=command["id"],
         )
-        return updated, command
+        return self.approval(updated), command
 
     def enqueue_reconcile(self, row, actor, reason):
         goal = "Delete" if row["state"] == "Deleting" else "Apply"
@@ -168,7 +245,7 @@ class ServingScopes:
             {"goal": goal, "reason": reason},
             command=command["id"],
         )
-        return updated, command
+        return self.approval(updated), command
 
     def command(self, scope_id, command_id):
         row = self.c.execute(
@@ -260,7 +337,9 @@ class ServingScopes:
     def expire_one(self, scope_id=None):
         row = self.c.execute(
             """SELECT s.* FROM control.user_serving_scopes s
-            WHERE s.expires_at<=clock_timestamp()
+            LEFT JOIN LATERAL (SELECT body FROM control.user_serving_scope_events
+              WHERE scope_id=s.id AND kind='ApprovalRenewed' ORDER BY position DESC LIMIT 1) a ON true
+            WHERE coalesce((a.body->>'expires_at')::timestamptz,s.expires_at)<=clock_timestamp()
             AND (%s::uuid IS NULL OR s.id=%s)
             AND s.state NOT IN ('Deleting','Absent')
             AND NOT EXISTS(SELECT 1 FROM control.user_serving_scope_commands c
@@ -272,10 +351,16 @@ class ServingScopes:
               AND g.binding->'user_runtime'->>'cluster_uid'=s.cluster_uid::text
               AND g.binding->'user_runtime'->'namespace'->>'name'=s.namespace
               AND g.state NOT IN ('Stopped','Settled'))
-            ORDER BY s.expires_at,s.id FOR UPDATE SKIP LOCKED LIMIT 1""",
+            ORDER BY s.expires_at,s.id FOR UPDATE OF s SKIP LOCKED LIMIT 1""",
             (scope_id, scope_id),
         ).fetchone()
         if row is None:
+            return None
+        # A concurrent renewal may commit while SELECT waits for the row.
+        # Read the journal again AFTER that lock, not the earlier statement snapshot.
+        row = self.approval(row)
+        now = self.c.execute("SELECT clock_timestamp() AS now").fetchone()["now"]
+        if row["expires_at"] > now:
             return None
         command = self.c.execute(
             """INSERT INTO control.user_serving_scope_commands

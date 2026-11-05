@@ -57,7 +57,10 @@ def scope_input(view):
         secret_names=view["secret_references"],
         persistent_volume_claim_names=view["persistent_volume_claim_references"],
         persistent_volume_names=view["persistent_volume_references"],
-        expires_at=view["expires_at"],
+        # The immutable plan and the current explicit approval have separate
+        # expiries. Re-render the ORIGINAL bytes, not a renewed approval lease.
+        # Older, unrenewed views retain the existing fallback/hash validation.
+        expires_at=view.get("plan_expires_at") or view["expires_at"],
         reason="same-project gateway scope handoff integrity",
     )
     if view.get("pod_defaults") is not None:

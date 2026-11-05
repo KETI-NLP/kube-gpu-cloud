@@ -1,4 +1,29 @@
-# v0.829 후속 현재 — 원래 사고 공식 종결과 예약 및 Credit 반환 완료
+# v0.829 후속 현재 — 동일 scope 재승인과 새 정상 실행 준비
+
+2026-11-06 · 기반 `0e05bb82` / schema068 유지.
+[재승인 계약·공급 순서](serving-scope-approval.md) · [로컬·실제 검증](../evidence/normal-p1-readmission-2026-11-06.json).
+실제 정책과 scope 승인이 11월2일에 만료된 것을 확인했다. 기존 불변 계획/객체 UID를 보존하는 관리자 전용
+`scope-renew` API/client/CLI를 구현했다. 현재 권한·CAS·멱등·불변 event/원자 감사를 유지하며 자동 갱신·회계/기존 grant 변경은 없다.
+최초 계획 시각과 현재 승인 시각을 구분해 기존 owner/gateway 재렌더를 연결했다. 정상·실패·8경쟁·만료 정리 경쟁·재시작을 포함한
+12전체파일의 고유 **295수집/실행/통과·신규40·최종 실패/오류/skip0**이다. 전체 **35,631수집만/전수 실행0**·이전35,591 ID를 유지했다.
+고정 작업 트리의 7wheel/31의존·972파일을 offline 빌드·설치하고 별도78사례를 통과했다. 제품 source bridge0이며
+owner script는 명시적 저장소 도구다. 78은295에 더하지 않는다. 이는 커밋 전 TEST 빌드이며 RC/실제 공급 성공이 아니다.
+
+실제 같은 프로젝트에서 기존 공식 정책 CAS3→4, `user-lws` 가격 binding CAS1→2/새 시작 창30→300초와
+같은 프로그램의 새 Draft를 준비했다. 그 시점 quota/Credit 사전 검사를 통과했으며 예약·GPU 실행은0이다.
+29테이블 비교에서22개가 그대로이고 선언한 설정/초안·감사/멱등 기록만 바뀌었다. 같은 키3개 재생 뒤 전체 스냅샷도 같았다.
+실제 CLI18호출 중16성공·예비 wrapper 인자 오류2개는 보존했다. scope 재승인 코드의 실제 공급/발급은 아직0이다.
+원래 guard2·중앙3 Ready/사용자 worker0·Secret/Deployment/boot·원래 Unknown/retirement를 유지했다.
+2,456 source SHA와 SQL001..068/lock·원본11/동결45/내구 원문92·보존35DB를 대조했다. Ruff/format8·mypy7·비공개 감사111참조다.
+
+다음 필수 **P1-O3/R2**는 아래 활동 분류 보정을 포함해 후보를 고정한 뒤 같은 API/scope-worker/owner 도구를 공급하고,
+현재 scope를 명시 재승인·현재 owner에 연결하는 것이다.
+추가 READ ONLY 조회에서 이미 공식 종결·Released된 원래 ApiAbsent group을 `active_group`가 여전히 활성으로 세는 것을 확인했다.
+이 gateway/정리 분류를 공식 사고 결정에 맞게 보정·경쟁 검증한다. 미종결 Unknown을 일괄 무시하거나 다른 namespace로 우회하지 않는다.
+이어 같은 GPU의 새 원래 수명에서 계산·관측/head/ACK·종료/반환·비영 정산과 지원 다중노드 P1→동일P2→P3/고정RC를 수용한다.
+첫 배포판은 미완료이며 완료 source 회전·사고 결정·reboot/reset·변경 없는 설치를 반복하지 않는다.
+
+## v0.829 후속 이력 — 원래 사고 공식 종결과 예약 및 Credit 반환 완료
 
 2026-11-06 · 기반 `eae35a87` / 제품·schema068 유지.
 [사고 처리 계약과 다음 실행](incident-disposition.md) · [실제 검증](../evidence/development-incident-disposition-2026-11-06.json).

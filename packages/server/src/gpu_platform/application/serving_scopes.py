@@ -3,7 +3,7 @@
 from datetime import timedelta
 from uuid import UUID, uuid4
 
-from gpu_platform_contracts.serving_scopes import ServingScopePlanInput
+from gpu_platform_contracts.serving_scopes import ServingScopeApprovalInput, ServingScopePlanInput
 
 from gpu_platform.application.credits import public
 from gpu_platform.application.service import Service
@@ -31,6 +31,7 @@ def scope_view(u, row):
             "approved_by": row["approved_by"],
             "approver_revision": row["approver_revision"],
             "expires_at": row["expires_at"],
+            "plan_expires_at": plan["ttl"]["expires_at"],
             "resources": plan["resources"],
             **({"pod_defaults": plan["pod_defaults"]} if "pod_defaults" in plan else {}),
             "network": plan["network"],
@@ -152,6 +153,69 @@ class ServingScopeService:
                 "items": public(rows[:limit]),
                 "next_after_position": rows[limit - 1]["position"] if len(rows) > limit else None,
             }
+
+    def renew(self, credential, project_id, scope_id, values, revision, key):
+        request = ServingScopeApprovalInput.model_validate(values)
+        action = f"user-serving.scope-renew:{project_id}:{scope_id}"
+        digest = Service.digest({"revision": revision, "body": request.model_dump(mode="json")})
+        with self.uow() as u:
+            actor, _ = self.access(u, credential, project_id, lock=True)
+            u.serving_scopes.lock(scope_id)
+            row = u.serving_scopes.get(actor.tenant_id, project_id, scope_id, lock=True)
+            replay = u.operations.replay(actor, project_id, action, key, digest)
+            if replay is not None:
+                # A replay never refreshes a lease or returns current authority.
+                return replay
+            if row["revision"] != revision:
+                raise Problem("RevisionMismatch", 412, "실행 범위 revision이 변경되었습니다.")
+            if row["state"] != "Ready" or u.serving_scopes.active_commands(scope_id):
+                raise Problem(
+                    "ServingScopeNotRenewable",
+                    409,
+                    "진행 중인 명령이 없는 Ready 범위만 재승인할 수 있습니다.",
+                )
+            objects = u.serving_scopes.objects(scope_id)
+            try:
+                verify_stored_plan(row, objects)
+            except ValueError:
+                raise Problem(
+                    "ServingScopePlanChanged", 409, "원래 실행 범위 계획을 확인하세요."
+                ) from None
+            if any(obj["state"] != "Ready" or obj["observed_uid"] is None for obj in objects):
+                raise Problem(
+                    "ServingScopeNotRenewable",
+                    409,
+                    "원래 객체 UID가 확정된 범위만 재승인할 수 있습니다.",
+                )
+            now = u.credit_management.now()
+            if not now + timedelta(seconds=60) <= request.expires_at <= now + timedelta(days=1):
+                raise Problem(
+                    "ServingScopeExpiryInvalid", 422, "범위 TTL은 현재부터 60초~24시간입니다."
+                )
+            if request.expires_at <= row["expires_at"]:
+                raise Problem(
+                    "ServingScopeExpiryInvalid", 422, "현재 승인보다 나중의 만료 시각이 필요합니다."
+                )
+            updated = u.serving_scopes.renew_approval(
+                row, actor, request.expires_at, request.reason
+            )
+            response = scope_view(u, updated)
+            u.operations.audit(
+                actor,
+                project_id,
+                "user-serving.scope-renew",
+                scope_id,
+                {
+                    "plan_sha256": row["plan_sha256"],
+                    "revision": updated["revision"],
+                    "previous_expires_at": row["expires_at"].isoformat(),
+                    "expires_at": request.expires_at.isoformat(),
+                    "reason": request.reason,
+                },
+            )
+            u.operations.remember(actor, project_id, action, key, digest, response)
+            u.commit()
+            return response
 
     def action(self, credential, project_id, scope_id, revision, key, action, reason):
         if action not in {"Apply", "Reconcile", "Delete"}:

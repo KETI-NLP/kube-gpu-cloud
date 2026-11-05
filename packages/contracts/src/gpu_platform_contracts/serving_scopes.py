@@ -71,6 +71,18 @@ class ServingScopeAction(Contract):
     reason: str = Field(strict=True, min_length=1, max_length=500)
 
 
+class ServingScopeApprovalInput(ServingScopeAction):
+    """New explicit approval, never a rewrite of the original immutable plan."""
+
+    expires_at: AwareDatetime
+
+    @model_validator(mode="after")
+    def meaningful_reason(self):
+        if not self.reason.strip() or "\x00" in self.reason:
+            raise ValueError("approval reason must be meaningful")
+        return self
+
+
 class ServingScopeObjectView(Contract):
     logical_key: str
     ordinal: int
@@ -102,6 +114,7 @@ class ServingScopeView(Contract):
     approved_by: UUID
     approver_revision: int
     expires_at: datetime
+    plan_expires_at: datetime | None = Field(default=None, exclude_if=lambda value: value is None)
     resources: dict
     pod_defaults: dict | None = Field(default=None, exclude_if=lambda value: value is None)
     network: dict

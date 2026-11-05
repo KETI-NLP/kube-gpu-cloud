@@ -3,7 +3,11 @@
 from uuid import UUID
 
 from fastapi import Header, Query
-from gpu_platform_contracts.serving_scopes import ServingScopeAction, ServingScopePlanInput
+from gpu_platform_contracts.serving_scopes import (
+    ServingScopeAction,
+    ServingScopeApprovalInput,
+    ServingScopePlanInput,
+)
 
 from gpu_platform.application.serving_scopes import ServingScopeService
 from gpu_platform.transport.user_workloads import revision_header
@@ -75,6 +79,26 @@ def register_serving_scopes(app, service, run, token, key):
                 key(idempotency_key),
                 action,
                 body.reason,
+            )
+        )
+
+    @app.post(path + ":renew")
+    def renew(
+        project_id: UUID,
+        scope_id: UUID,
+        body: ServingScopeApprovalInput,
+        authorization: str | None = Header(default=None),
+        idempotency_key: str | None = Header(default=None),
+        if_match: str | None = Header(default=None),
+    ):
+        return run(
+            lambda: manager.renew(
+                token(authorization),
+                project_id,
+                scope_id,
+                body.model_dump(mode="json"),
+                revision_header(if_match),
+                key(idempotency_key),
             )
         )
 

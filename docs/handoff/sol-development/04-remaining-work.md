@@ -1,6 +1,28 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 원래 사고 종결 완료와 정상 GPU 실행 수용
+## v0.829 후속 현재 동일 scope 재승인과 새 정상 실행 준비
+
+2026-11-06 · 기반 `0e05bb82` / schema068 유지.
+[현재 계약·공급 순서](../../design/serving-scope-approval.md) · [검증](../../evidence/normal-p1-readmission-2026-11-06.json).
+최초 계획/UID를 보존하는 명시 재승인 API/client/CLI·기존 owner 재렌더를 구현했다. 자동 갱신·과거 grant 연장·회계 변경은 없다.
+고정 source의 관련12전체파일 고유295통과/신규40·최종 실패/오류/skip0, 전체35,631수집만/전수 실행0이다.
+offline 7wheel/31의존·972파일 설치본78통과는 같은 ID의 별도 재검증이며295에 더하지 않는다. source bridge0·owner 도구는 저장소 source다.
+이는 커밋 전 TEST 빌드이며 실제 공급/재승인 발급은0이다. 실제 정책 CAS3→4·가격 CAS1→2/시작 창300초,
+같은 프로그램/프로젝트의 새 미예약 Draft·quota/Credit 사전 검사와29테이블 전후/재생 불변을 확인했다.
+원래 Unknown/retirement·예약/원장/Credit·scope/guard/worker/boot를 보존했다. 2,456 SHA·SQL/lock/원본/동결/원문92·보존35DB 유지다.
+
+다음 필수 **P1-O3/R2**는 다음 순서다.
+
+1. 실제 READ ONLY에서 확인한 `active_group`의 **공식 사고 종결된 원래 ApiAbsent group도 활성으로 세는 분류**를 보정한다.
+   원래 불변 사고 결정·retirement·Released 예약/보류에 한정하고 미종결 Unknown·호출 slot 보호는 유지한다. 정상 정산/삭제·재승인과 경쟁을 시험한다.
+2. 같은 후보 API·scope-worker·owner 도구를 공급하고 기존 scope를 현재 관리자/CAS로 명시 재승인한다.
+   구 worker의 승인 해석과 만료 정리 경쟁을 검토해 필요한 CPU worker 전환 순서를 고정한다. 새 승인이 적용됐다고 먼저 가정하지 않는다.
+3. 현재 같은 owner/placement·유지보수 인계·reserve 전 이미지/static/접근/용량을 연결한다. 옛 FD/attempt는 채택하지 않는다.
+4. 실제 GPU 계산→관측 원문/head/ACK→종료/반환→비영 중앙 원장/Credit 정산과 실패·재전송/worker 재시작·지원 다중노드를 수용한다.
+
+이후 동일P2 공식 API/CLI/worker 여정→P3 복구·운영/고정RC 전체 회귀다. 완료 source 회전·사고 처리·driver/reset/reboot를 반복하지 않는다.
+
+## v0.829 후속 이력 원래 사고 종결 완료와 정상 GPU 실행 수용
 
 2026-11-06 · 기반 `eae35a87` / 제품·schema068 유지.
 [공식 사고 처리와 실행 경계](../../design/incident-disposition.md) · [실제 결과](../../evidence/development-incident-disposition-2026-11-06.json).

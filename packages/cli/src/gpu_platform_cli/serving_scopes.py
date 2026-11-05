@@ -61,3 +61,18 @@ def register_scope_cli(serving, connection, emit):
     serving.command("scope-apply")(action("apply"))
     serving.command("scope-reconcile")(action("reconcile"))
     serving.command("scope-delete")(action("delete"))
+
+    @serving.command("scope-renew")
+    def renew(
+        ctx: typer.Context,
+        project_id: str,
+        scope_id: str,
+        spec: Path,
+        revision: int = typer.Option(...),
+        key: str = typer.Option(...),
+    ):
+        """Explicitly reapprove a Ready scope; never extend an old group or grant."""
+        with connection(ctx) as client:
+            emit(
+                client.renew_serving_scope(project_id, scope_id, read_document(spec), revision, key)
+            )
