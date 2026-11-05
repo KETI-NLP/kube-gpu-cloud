@@ -85,3 +85,5 @@ TEST 계정이나 이름만 다른 자동 생성 계정으로 독립 심사를 �
 완료한 중앙 공급·node 설치·source 회전·Before/reboot/reset/driver 진단을 반복 gate로 삼지 않는다.
 이번 공급 증분은 progress였다. 후속 [연속3회 차단 감사](../evidence/incident-reviewer-blocked-2026-11-04.json)에서
 별도 정식 플랫폼 관리자 신원이 여전히 없어 목표를 입력 대기(blocked)로 전환했다. 전체 완료 범위는 그대로다.
+이후 11월5일 사용자의 개발 계정 생성 승인으로 [계정1개 등록](principal-registration.md)을 진행했다.
+기존 issuer의 새 subject 서명·결속 요청은 자동 검토가 실행 전에 거절해 신규 계정은 아직 비관리자·미결속이다.

@@ -1,5 +1,24 @@
 # 신원 등록과 별도 심사자 연결
 
+## 현재 실제 개발 계정 등록과 자격 연결 대기
+
+2026-11-05 · 사용자 승인으로 `pilot-incident-reviewer-20261105`를 공식 API/CLI에서 생성했다.
+[실제 증거](../evidence/development-incident-reviewer-2026-11-05.json). principal은 revision1·enabled·비관리자이며
+새 외부 결속은0이다. 원래 계정2개와 관리자1개는 그대로다. 등록 감사1건과 기존 GPU 예약2/Unknown hold180 보존을
+gp_api READ ONLY TLS로 대조했다. 기존 issuer의 새 subject 로그인 자격 발급·DB-owner 영속 결속을 위한 실행 요청은
+자동 보안 검토가 프로세스 생성 전에 거절했다. 이후 새 reviewer JWT 발급·결속·승격·사고 처리를 시도하지 않았다.
+
+새 subject용 짧은 JWT는 거절 전 preflight/등록 wrapper에서 메모리에 생성돼 원래 API의 임시 shm에서 제거됐다.
+결속이 없어 이 subject의 인증 신원이나 권한은 성립하지 않는다. 실제 인증 거절 시험이나 관리자 승격 성공으로 계산하지 않는다.
+이후 확인은 원래 운영자 자격만 사용했다. 현재 계정 생성 승인을 다른 사람의 신원·독립 심사 증거로 해석하지 않는다.
+
+재개에는 지정 개발 subject에 대한 기존 개발 issuer 서명키 사용·자격 발급·공식 결속·명시적 관리자 부여 범위 승인,
+또는 실제 발급된 유효 자격이 필요하다. 이는 더 높은 Kubernetes 권한 요청이 아니다. 결속·승격 후에도 원래 기여자 분리,
+현재 권한·CAS·멱등·원자 감사와 사고 증거 대조를 그대로 적용한다. 사고 결정은 정상 측정 정산이나 외부 독립 심사가 아니다.
+이번 공식 CLI5개·읽기 전용 DB 검증1개이며 신규 pytest0이다. 아래 이전 로컬 통과는 재가산하지 않는다.
+
+## 신원 등록 구현 이력
+
 2026-11-04 · 기반 `07ba32f3` · v0.829 후속 / schema067 유지.
 [검증](../evidence/principal-registration-2026-11-04.json) · [기존 권한 관리](identity-diagnostics-contract.md) ·
 [실제 driver 보존 상태](incident-source-driver-acceptance.md).
