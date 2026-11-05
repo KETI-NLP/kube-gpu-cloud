@@ -1,0 +1,42 @@
+{
+  "date": "2026-11-06",
+  "base_commit": "41aab32b",
+  "schema": 68,
+  "implementation": {
+    "scope_activity_uses_formal_original_incident_resolution": true,
+    "requires_original_retirement_and_exact_Released_reservation_and_hold": true,
+    "unresolved_invocation_slot_blocks_even_terminal_group_label": true,
+    "same_predicate_gateway_explicit_cleanup_worker_and_TTL": true,
+    "original_group_Unknown_retirement_or_financial_state_rewritten": false,
+    "new_schema_or_accounting": false
+  },
+  "local_regression": {
+    "full_files": 13, "unique_collected": 316, "unique_executed": 316, "unique_passed": 316,
+    "new_cases": 21, "failures": 0, "errors": 0, "skips": 0, "duplicates": 0,
+    "product_source_fixed": true,
+    "accepted_unchanged_other_full_files": {"files": 6, "passed": 139},
+    "accepted_gateway_full_files": {"files": 5, "passed": 150},
+    "TEST_repaired_full_files_rerun": {"files": 2, "passed": 27, "old_complete_files_results_excluded": true},
+    "TEST_repairs": ["Unknown hold fixture must clear released_at under SQL009", "Settled without a measured settlement is expected to be rejected by SQL031"],
+    "preliminary_4_failures_and_all_intermediate_passes_not_added": true,
+    "preliminary_fixture_errors_not_added": ["restricted Unix socket startup", "TEST queue logical key", "TEST product-scope baseline pin"],
+    "Kubernetes_host_CUDA_TEST_only": true
+  },
+  "full_regression": {"collected_only": 35652, "executed_as_full_regression": 0, "previous_IDs_preserved": 35631},
+  "actual_readonly_comparison": {
+    "original_scope_id": "3a782eca-9c7a-46f7-9ed7-f19b078d6199",
+    "original_scope_revision": 3, "original_scope_state": "Ready",
+    "existing_installed_predicate_active": true, "candidate_predicate_active": false,
+    "gp_api_verify_full_TLS_repeatable_READ_ONLY": true,
+    "original_retirement_retained": true, "unchanged_table_count_and_hashes": 10,
+    "no_installed_source_or_configuration_change": true
+  },
+  "actual_candidate_supply": false,
+  "actual_scope_renewal": false,
+  "actual_new_GPU_execution_or_nonzero_normal_settlement": false,
+  "previous_295_source_and_78_installed_passes_added": false,
+  "preservation": {"source_SHA_pairs": 2457, "SQL001_068_uvlock_original11_frozen45_durable92": true, "preserved35DB_started": false, "Ruff_and_format_files": 3, "mypy_sources": 1},
+  "private_audit": {"directory": ".local/regression-evidence/incident-scope-activity-20261106", "sha256": "03dd8f2e46567152a747af4eb47aecc5f6b0127cbcac4ea1aaa229aeedb2a9c8", "references": 57},
+  "goal_complete": false,
+  "next": ["Pin committed offline candidate; CAS pause original scope-worker before supply", "Supply same API/worker/owner cohort, preserve scope-worker0, explicitly renew original scope, restore only new worker", "Current owner/placement/gateway and maintenance handoff, pre-reserve readiness, real same-GPU measured normal settlement and supported multinode P1", "Same-install P2 user journey, P3 restore/operations and pinned RC full regression"]
+}

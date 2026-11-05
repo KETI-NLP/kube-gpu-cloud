@@ -14,6 +14,7 @@ from test_incident_resolution import resolution_case as resolution_case
 from test_incident_resolution import resolve
 from test_quota_accounting import query
 from test_serving_deployments import stop
+from test_serving_groups import group_row
 from test_user_invocations import user_gateway as user_gateway
 from test_user_serving_routes import route_case as route_case
 
@@ -105,3 +106,29 @@ def test_audit_rollback_keeps_unknown_slot_and_finances(h, resolution_case, monk
         resolve(h, f)
     assert accounting(h) == original
     assert query(h, "SELECT * FROM control.serving_invocation_slots") == slots
+
+
+@pytest.mark.parametrize("state", ["Stopped", "Settled"])
+def test_unresolved_call_slot_blocks_scope_even_with_terminal_group_label(
+    h, resolution_case, state
+):
+    f = resolution_case
+    if state == "Settled":
+        # An Unknown call cannot be hidden by inventing a verified settlement.
+        with pytest.raises(psycopg.Error, match="verified serving settlement required"):
+            query(
+                h, "UPDATE control.serving_groups SET state=%s WHERE id=%s", (state, f.group["id"])
+            )
+    else:
+        query(h, "UPDATE control.serving_groups SET state=%s WHERE id=%s", (state, f.group["id"]))
+    group = group_row(h, f.row)
+    runtime = group["binding"]["user_runtime"]
+    with h.db.uow() as u:
+        assert u.serving_scopes.active_group(
+            dict(
+                tenant_id=group["tenant_id"],
+                project_id=group["project_id"],
+                cluster_uid=runtime["cluster_uid"],
+                namespace=runtime["namespace"]["name"],
+            )
+        )

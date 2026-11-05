@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 같은 scope 재승인과 정상 실행 준비
+## v0.829 후속 현재 공식 종결 이후 활동 분류 보정
+
+2026-11-06 · [분류 계약과 공급 순서](incident-scope-activity.md) · [검증](../evidence/incident-scope-activity-2026-11-06.json).
+공식 종결된 옛 group이 다음 실행 준비를 막던 scope/gateway 조회를 수정했다. 원래 retirement·예약/hold 반환을 확인하고
+미종결 Unknown과 호출 slot은 계속 보호한다. 관련316통과·전체35,652수집만이며 실제 READ ONLY 후보 조회에서10테이블을 보존했다.
+다음은 scope-worker CAS 중지→같은 후보 공급→원래 scope 명시 재승인→새 worker 복귀와 현재 owner 연결이다.
+실제 GPU 정상 비영 정산·다중노드P1→동일P2→P3/RC는 남아 있다. 완료된 사고/driver/source 연구를 반복하지 않는다.
+
+## v0.829 후속 이력 같은 scope 재승인과 정상 실행 준비
 
 2026-11-06 · [재승인·공급 순서](serving-scope-approval.md) · [검증](../evidence/normal-p1-readmission-2026-11-06.json).
 원래 사고 종결 뒤 같은 설치의 만료된 scope를 매번 삭제/재생성하지 않도록 기존 불변 계획과 새 현재 승인을 분리했다.

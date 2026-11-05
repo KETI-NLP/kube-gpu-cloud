@@ -1,6 +1,26 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 동일 scope 재승인과 새 정상 실행 준비
+## v0.829 후속 현재 공식 종결 이후 활동 분류 보정
+
+2026-11-06 · 기반 `41aab32b` / schema068.
+[공식 종결 이후 활동 분류](../../design/incident-scope-activity.md) · [검증](../../evidence/incident-scope-activity-2026-11-06.json).
+공식 사고 종결·원래 retirement·정확한 예약/hold Released를 확인한 실행만 활동에서 제외하며,
+미종결 Unknown·호출 slot·다른 실행과 현재 권한 보호는 유지한다. 실제 READ ONLY 후보 조회와10테이블 보존을 확인했다.
+관련13전체파일 고유316통과·신규21이고 전체35,652는 수집만이다. 실제 후보 공급/재승인/GPU 정상 정산은 아직0이다.
+
+다음 **P1-O3/R2** 개발·시험 순서는 다음과 같다.
+
+1. 커밋된 동일 후보의 offline 설치물과 API/worker/owner 도구를 고정한다. 만료된 원래 scope 정리를 막도록
+   기존 scope-worker를 CAS로 일시 중지하고, 새 이미지도 replicas=0으로 공급한다. 사용자 worker/guard 중지는 유지한다.
+2. 새 API에서 원래 plan/UID/current revision을 확인해 같은 scope를 명시 재승인한다.
+   새 worker만 CAS 복귀시켜 승인 TTL과 원래 UID 보존을 확인한다. 이전 worker로 downgrade하지 않는다.
+3. 현재 owner·placement·gateway·유지보수 인계와 reserve 전 이미지/용량/접근·내구 journal을 준비한다.
+   같은 GPU의 새 원래 수명에서 실제 계산·관측/head/ACK·종료·비영 중앙 정산을 완결한다.
+4. 지원 다중노드 학습/LWS 추론의 실패·재전송·재시작 수용→동일 설치P2 사용자 여정→P3 복원/운영/고정RC·전수 회귀로 종료한다.
+
+과거 Unknown 이력이나 옛 FD/attempt를 재사용하지 않는다. 완료된 사고 결정/source/driver/reboot/reset은 다음 작업이 아니다.
+
+## v0.829 후속 이력 동일 scope 재승인과 새 정상 실행 준비
 
 2026-11-06 · 기반 `0e05bb82` / schema068 유지.
 [현재 계약·공급 순서](../../design/serving-scope-approval.md) · [검증](../../evidence/normal-p1-readmission-2026-11-06.json).

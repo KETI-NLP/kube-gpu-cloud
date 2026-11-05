@@ -1,4 +1,25 @@
-# v0.829 후속 현재 — 동일 scope 재승인과 새 정상 실행 준비
+# v0.829 후속 현재 — 공식 종결된 실행의 scope 활동 오판 보정
+
+2026-11-06 · 기반 `41aab32b` / schema068 유지.
+[활동 분류와 안전한 공급 순서](incident-scope-activity.md) · [검증](../evidence/incident-scope-activity-2026-11-06.json).
+공식 종결·원래 attempt retirement·정확한 예약/hold Released가 모두 확인된 옛 group을 scope 활동에서 제외하도록 보정했다.
+gateway/명시 정리/worker 단계별 검사와 자동 TTL 정리가 같은 판단식을 사용한다. 미종결 Unknown과 호출 slot은 계속 막으며,
+원래 group 상태·Unknown/Gap·실행 영구 거절·회계는 바꾸지 않는다. 새 group은 같은 scope에서도 다시 활동 중으로 집계된다.
+
+실제 원래 API의 gp_api/verify-full TLS·REPEATABLE READ·READ ONLY에서 기존 조회는 활성, 후보는 비활성을 반환했다.
+원래 retirement와 관련10테이블 count/hash는 그대로다. 실제 코드 공급·scope 재승인·GPU 실행/비영 정상 정산은 아직0이다.
+새 /tmp PG 관련13전체파일의 고유 **316수집/실행/통과·신규21·최종 실패/오류/skip/중복0**이다.
+제품 소스를 고정해139+150을 수용하고 TEST 보정2파일의 과거 결과는 전부 제외한 뒤 전체27을 다시 통과했다.
+예비 fixture 오류·중간4실패/통과·직전295·설치본78은 가산하지 않았다. 전체 **35,652수집만/전수 실행0**·이전35,631 ID 유지다.
+Ruff/format3·mypy1·2,457 source SHA와 SQL001..068/lock·원본11/동결45/내구92·보존35DB를 대조했다. 비공개 감사57참조다.
+
+다음 필수 **P1-O3/R2**는 후보 고정 후 기존 scope-worker를 CAS 일시 중지하고 같은 API/worker/owner 도구를 공급하는 것이다.
+만료된 원래 scope를 새 API로 명시 재승인한 뒤 새 worker만 복귀시켜, 만료 정리가 namespace를 먼저 지우지 않게 한다.
+현재 owner/placement/gateway·유지보수 인계와 reserve 전 준비를 마친 후 같은 GPU의 새 정상 수명에서 계산·관측/head/ACK·종료·
+비영 중앙 정산을 수용한다. 지원 다중노드P1→동일 설치P2→P3/고정RC·최종 전수는 남아 있어 첫 배포판은 미완료다.
+완료된 사고 결정·source 회전·driver/reset/reboot를 반복하거나 새 namespace로 우회하지 않는다.
+
+## v0.829 후속 이력 — 동일 scope 재승인과 새 정상 실행 준비
 
 2026-11-06 · 기반 `0e05bb82` / schema068 유지.
 [재승인 계약·공급 순서](serving-scope-approval.md) · [로컬·실제 검증](../evidence/normal-p1-readmission-2026-11-06.json).

@@ -7,6 +7,34 @@ from psycopg.types.json import Jsonb
 
 from gpu_platform.domain.models import Problem
 
+# One predicate for gateway/explicit cleanup AND automatic expiry. An ApiAbsent
+# or Unknown group is still active unless its ORIGINAL incident was formally
+# disposed through schema068's atomic journal/accounting guard. This only
+# classifies central scope use; it grants no device, fence or launch authority.
+_ACTIVE_GROUP_SQL = """(
+ EXISTS(SELECT 1 FROM control.serving_invocation_slots slot WHERE slot.group_id=g.id)
+ OR (g.state NOT IN ('Stopped','Settled') AND NOT EXISTS(
+  SELECT 1 FROM control.serving_group_events r
+  JOIN control.serving_group_events i ON i.group_id=r.group_id
+   AND i.kind='LostEvidenceIncidentRequested'
+   AND i.body->>'id'=r.body->>'incident_id'
+   AND i.body->'target'->>'group_id'=g.id::text
+   AND i.body->'target'->>'attempt_id'=g.attempt_id::text
+  JOIN control.reservations reservation ON reservation.attempt_id=g.attempt_id
+   AND reservation.id::text=r.body->'target'->'reservation'->>'id'
+   AND reservation.state='Released'
+  JOIN control.credit_holds hold ON hold.attempt_id=g.attempt_id
+   AND hold.id::text=r.body->'target'->'credit_hold'->>'id'
+   AND hold.state='Released'
+  WHERE r.group_id=g.id AND r.kind='LostEvidenceIncidentResolved'
+   AND r.body->>'profile'='incident-operator-disposition/v1'
+   AND r.body->>'policy'='operator-borne-unmeasured-usage/v1'
+   AND r.body->'target'->>'group_id'=g.id::text
+   AND r.body->'target'->>'attempt_id'=g.attempt_id::text
+   AND r.body->'original_attempt_permanently_retired'='true'::jsonb
+ ))
+)"""
+
 
 class ServingScopes:
     def __init__(self, conn):
@@ -193,11 +221,11 @@ class ServingScopes:
 
     def active_group(self, row):
         return self.c.execute(
-            """SELECT EXISTS(SELECT 1 FROM control.serving_groups g
+            f"""SELECT EXISTS(SELECT 1 FROM control.serving_groups g
             WHERE g.tenant_id=%s AND g.project_id=%s
             AND g.binding->'user_runtime'->>'cluster_uid'=%s
             AND g.binding->'user_runtime'->'namespace'->>'name'=%s
-            AND g.state NOT IN ('Stopped','Settled')) AS ok""",
+            AND {_ACTIVE_GROUP_SQL}) AS ok""",
             (row["tenant_id"], row["project_id"], str(row["cluster_uid"]), row["namespace"]),
         ).fetchone()["ok"]
 
@@ -336,7 +364,7 @@ class ServingScopes:
 
     def expire_one(self, scope_id=None):
         row = self.c.execute(
-            """SELECT s.* FROM control.user_serving_scopes s
+            f"""SELECT s.* FROM control.user_serving_scopes s
             LEFT JOIN LATERAL (SELECT body FROM control.user_serving_scope_events
               WHERE scope_id=s.id AND kind='ApprovalRenewed' ORDER BY position DESC LIMIT 1) a ON true
             WHERE coalesce((a.body->>'expires_at')::timestamptz,s.expires_at)<=clock_timestamp()
@@ -350,7 +378,7 @@ class ServingScopes:
               WHERE g.tenant_id=s.tenant_id AND g.project_id=s.project_id
               AND g.binding->'user_runtime'->>'cluster_uid'=s.cluster_uid::text
               AND g.binding->'user_runtime'->'namespace'->>'name'=s.namespace
-              AND g.state NOT IN ('Stopped','Settled'))
+              AND {_ACTIVE_GROUP_SQL})
             ORDER BY s.expires_at,s.id FOR UPDATE OF s SKIP LOCKED LIMIT 1""",
             (scope_id, scope_id),
         ).fetchone()

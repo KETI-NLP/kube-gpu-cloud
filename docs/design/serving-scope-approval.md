@@ -80,6 +80,7 @@ scope 재승인의 실제 공급·실행과 GPU 정상 수용 결과는 위 검�
 같은 key3개 재생 후 전체 스냅샷이 같았다. node/worker/Secret/Deployment/guard·원래 Unknown/원장/Credit은 보존했다.
 
 추가 실제 READ ONLY에서 기존 `ServingScopes.active_group`가 이미 공식 사고 종결되고 예약/보류가 Released인
-원래 ApiAbsent group까지 활성으로 세는 것을 확인했다. 다음은 이 gateway/정리 분류를 원래 불변 사고 결정과 맞추는 것이다.
+원래 ApiAbsent group까지 활성으로 세는 것을 확인했다. 후속 [사고 종결 활동 분류](incident-scope-activity.md)는
+이 gateway/정리 분류를 원래 불변 사고 결정과 맞춘다. 공급 전 만료된 scope-worker의 일시 중지 순서도 따른다.
 미종결 Unknown을 전역 무시하거나 단순 Pod 부재·ApiAbsent만으로 안전/반환을 추정하지 않는다.
 현재 후보 공급·명시 재승인/owner 연결 뒤 같은 GPU 정상 비영 정산·다중노드P1→동일P2→P3/RC를 진행한다.
