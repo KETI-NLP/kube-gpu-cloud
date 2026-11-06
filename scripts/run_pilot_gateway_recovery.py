@@ -46,7 +46,7 @@ def check(value, code):
 
 
 def load(directory):
-    directory = _directory(Path(directory))
+    directory = core._directory(Path(directory))
     value = install.unique_json(read_private(directory / CONTEXT, maximum=core.MAX_PRIVATE))
     check(
         value["contract"] == CONTRACT
@@ -156,7 +156,7 @@ class Session:
                 ),
                 "HistoryChanged",
             )
-            receipt, self.documents = install.load_bundle(
+            receipt, self.documents = install.load_retained_bundle(
                 origin["product_bundle"], origin["product_bundle_sha256"]
             )
             check(
@@ -595,14 +595,21 @@ def current_catalog(session, args, value):
     return current
 
 
-def seal(args):
+def seal(args, *, session_class=None, catalog_context=None):
     """Require completed CAS and current final-spec catalog before any new setting."""
-    session = Session(args)
+    session = (session_class or Session)(args)
     try:
         session.stack.enter_context(core._lock(session.directory))
         directory, plan = session.directory, session.plan
         check(all(core._done(directory, plan, s) for s in core.ORDER), "CASIncomplete")
         value = catalog.read_plan(Path(args.catalog_directory))
+        catalog_args = SimpleNamespace(
+            directory=Path(args.catalog_directory),
+            kubeconfig=Path(args.kubeconfig),
+            database_url_file=Path(args.database_url_file),
+        )
+        if catalog_context is not None:
+            value, catalog_current = catalog_context(session, catalog_args, value)
         check(
             value["core"]["scope_id"] == plan["scope_handoff"]["next_scope"]["scope_id"]
             and value["target"]["execution_namespace"]
@@ -620,12 +627,8 @@ def seal(args):
                 pin["uid"] == change["uid"] and pin["spec_sha256"] == digest(change["desired"]),
                 "CatalogConsumerLineageChanged",
             )
-        catalog_args = SimpleNamespace(
-            directory=Path(args.catalog_directory),
-            kubeconfig=Path(args.kubeconfig),
-            database_url_file=Path(args.database_url_file),
-        )
-        catalog_current = current_catalog(session, catalog_args, value)
+        if catalog_context is None:
+            catalog_current = current_catalog(session, catalog_args, value)
         p = plan["current_plan"]
         selected = session.remote.call(
             [

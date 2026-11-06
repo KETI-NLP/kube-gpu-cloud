@@ -1,5 +1,9 @@
 # 실제 gateway 복구·새 UID 활성화·후속 범위 접근 수용
 
+완료된 유지보수에서 같은 설치의 현재 이미지로 복귀하는 후속 절차는
+[완료된 gateway 유지보수의 같은 설치 복귀](completed-gateway-maintenance-resume.md)를 따른다.
+아래는 2026-11-01 첫 복구 세대의 검증 이력이다.
+
 2026-11-01 · 기반 `940d7956` · v0.829 후속 / schema066.
 [검증 요약](../evidence/operating-live-gateway-recovery-2026-11-01.json).
 

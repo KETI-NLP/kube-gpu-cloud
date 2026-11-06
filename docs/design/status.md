@@ -1,4 +1,30 @@
-# v0.829 후속 현재 같은 scope owner 복귀와 gateway 재승인 연결
+# v0.829 후속 현재 gateway 복귀와 부분 설정 발행 중지
+
+2026-11-06 · 기반 `e9496bc8` · 중앙 제품 `f6f4b9d8` / schema068 유지.
+[복귀와 실패 정리 계약](completed-gateway-maintenance-resume.md) · [실제 검증](../evidence/gateway-maintenance-partial-retirement-2026-11-06.json).
+같은 Deployment·원래 CREATE/유지보수 원장과 현재 scope 승인을 연결하는 공식 복귀 도구를 구현했다.
+현재 CPU 이미지·release manifest·원래 역할/TLS를 유지하고 내구 디렉터리·schema066 과거 기록 읽기를 분리했다.
+새 설치 검사는 엄격하게 유지하며 DB migration·새 회계기는 없다.
+
+실제 원래 권한의 과거 철회를 거절한 뒤 같은 정책10개를 공식 설치했다. 입력 Secret2·UID/RV CAS5 뒤
+새 Pod에 설정1개가 생성됐으나 seal은 실패했다. API 기동 후 설정 생성까지218초/기존 대기240초와
+worker의240초 종료를 확인했다. 기동 예산과 projection 지연 충돌은 원인 추정이며 첫 API 종료/반영 시각은 보존되지 않았다.
+Created0·seal 없음인 이력을 완료로 바꾸지 않았다. 공식 부분 발행 중지 CAS2와 실제 완전 cgroup census2·
+CRI·자기 역할 DB2의 해당 연결0을 확인했다. 원래 부분 설정과 이력은 보존하고 gateway2는 replicas0이다.
+선택35테이블·중앙 Secret 전체 bytes/Deployment4 UID/spec·scope11·boot3·guard2는 그대로다. 사용자 worker0·새 Draft 미예약이다.
+
+관련10전체파일 고유 **337수집/실행/통과·신규66·최종 실패/오류/skip/중복0**이다.
+공통 구현 불변319와 최종 중지 파일18을 수용하고 예비/변경 전 파일 결과는 제외했다.
+이번 전체 수집/전수 실행0·직전35,652는 수집만이다. 2,463 source SHA·Ruff/format9·mypy6과
+과거336 시험 소스의281참조 감사·최종18참조 리뷰를 구분했다. SQL001..068/lock·원본11/동결45/내구92·보존35DB 비기동을 유지했다.
+
+다음 필수 **P1-O3/R2**는 부분 발행 중지 기록을 다음 복귀 세대에 명시적으로 연결하고, 설정 발행/검증·
+Secret projection 지연을 수용할 제한된 CPU 기동 예산을 구현·시험하는 것이다. restart0이나 원래 pending CREATE를 우회하지 않는다.
+같은 gateway의 새 binding/placement→reserve 전 이미지·용량·접근·내구 journal→같은 GPU 계산·원문/head/ACK·
+종료/fence·비영 중앙 정산·지원 다중노드→동일 설치P2→P3 복구/운영·고정RC/최종 전수가 남아 있다.
+현재 GPU 실행·정상 비영 정산은0이며 첫 배포판은 미완료다. 재승인·사고/source/driver/reset/reboot를 반복하지 않는다.
+
+## v0.829 후속 이력 같은 scope owner 복귀와 gateway 재승인 연결
 
 2026-11-06 · 기반 `9f254ff8` · 실제 중앙 제품 `f6f4b9d8` / schema068 유지.
 [계약과 운영 순서](serving-scope-approval.md) · [검증 기록](../evidence/normal-p1-owner-gateway-2026-11-06.json).

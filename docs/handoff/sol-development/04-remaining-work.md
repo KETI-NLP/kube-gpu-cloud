@@ -1,6 +1,26 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 같은 scope owner 복귀와 gateway 재승인 연결
+## v0.829 후속 현재 gateway 복귀와 부분 발행 실패 정리
+
+2026-11-06 · 기반 `e9496bc8` · 중앙 `f6f4b9d8` / schema068 유지.
+[계약](../../design/completed-gateway-maintenance-resume.md) · [검증](../../evidence/gateway-maintenance-partial-retirement-2026-11-06.json).
+실제 같은 정책 RBAC10·입력 Secret2·복귀 CAS5를 수행했으나 설정1개 뒤 seal은 현재 Pod/restart0 검사에서 거절됐다.
+API 시작→설정 생성218초/기존240초 대기와 미설정 worker240초 종료를 관측했다. 정확한 첫 API 종료/반영 시각은 없다.
+공식 부분 발행 중지 CAS2·완전 cgroup census2·자기 역할 DB2의 대상 연결0을 수용했다. pending CREATE는 승격하지 않았다.
+gateway0·선택35테이블 불변·중앙4/Secret·scope11/boot3/guard2/원문 보존이다.
+관련10파일 고유337수집/실행/통과·신규66이며 예비/변경 전 파일은 미합산이다. 이번 전체 수집/전수0이다.
+
+다음 **P1-O3/R2** 구현·시험 순서는 다음과 같다.
+
+1. 완료된 **부분 발행 중지**를 다음 복귀 세대에 연결하는 명시적 계약을 구현한다. 원래 plan·frame·pending
+   CreateIntent·실제 설정 UID·중지 intent/done·CPU/DB 완료를 보존한다. sealed 영수증을 만들거나 불명확한 CREATE를 재전송하지 않는다.
+2. CPU gateway의 제한된 기동 대기 예산을 설정 발행/검증·Secret projection 지연과 맞춘다. 지연·부분 발행·
+   응답 유실·재시작·현재 권한 철회와 원문 변경을 시험한다. GPU 시작 창/예약·Credit timeout 해제와 혼동하지 않는다.
+3. 같은 gateway의 새 현재 binding과 새 미예약 Draft placement를 승인하고, reserve 전 이미지/용량/접근·내구
+   journal을 준비한다. 완료된 원래 scope 재승인·owner·중앙 공급·사고/source/driver/reset/reboot는 반복하지 않는다.
+4. 같은 GPU 실제 계산·원문/head/ACK·종료/차단·비영 중앙 정산·지원 다중노드→동일 설치P2→P3 복구/운영·고정RC/전수로 종료한다.
+
+## v0.829 후속 이력 같은 scope owner 복귀와 gateway 재승인 연결
 
 2026-11-06 · 기반 `9f254ff8` · 실제 중앙 `f6f4b9d8` / schema068.
 [계약](../../design/serving-scope-approval.md) · [검증](../../evidence/normal-p1-owner-gateway-2026-11-06.json).

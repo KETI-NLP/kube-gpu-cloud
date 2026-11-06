@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import base64
 import copy
+import hashlib
 import os
 from contextlib import contextmanager
 from uuid import UUID
@@ -21,11 +22,11 @@ from scripts.exact_artifact_files import read_private
 from scripts.install_release_pilot_bundle import accepted, object_key, unique_json
 from scripts.release_pilot_kubernetes_bundle import _write_new
 from scripts.run_release_pilot_credential_operator import (
-    _directory,
     _fsync_directory,
     _intent,
     _lock,
 )
+from scripts.run_release_pilot_scope_operator import _existing_directory
 
 CONTRACT = "gpu-platform-pilot-gateway-recovery-core/v1"
 MARKER = "gpu-platform.dev/gateway-recovery"
@@ -34,12 +35,29 @@ ORDER = ("pause-api", "pause-worker", "policy", "resume-api", "resume-worker")
 MAX_PRIVATE = 16 * 1048576
 
 
+def _directory(path):
+    """Gateway journals may be durable; retain canonical owner-only inode rules."""
+    value = _existing_directory(path)
+    check(value.resolve() == value, "PrivateDirectoryRequired")
+    return value
+
+
 def check(condition, code):
     if not condition:
         raise ValueError("GatewayRecovery" + code)
 
 
-def build(parent, current_plan, originals, retired_uids, generation, *, scope_handoff=None):
+def build(
+    parent,
+    current_plan,
+    originals,
+    retired_uids,
+    generation,
+    *,
+    scope_handoff=None,
+    maintenance_resume=None,
+    runtime_update=None,
+):
     """Declared, offline transition only; actual authorization belongs to adapter.
 
     originals are live objects independently matched to the original CREATE
@@ -47,6 +65,31 @@ def build(parent, current_plan, originals, retired_uids, generation, *, scope_ha
     New settings retain role inputs, TLS, gateway identity and old projections.
     """
     original = parent["plan"]
+    resume = maintenance_resume is not None
+    check(resume == (runtime_update is not None), "ResumeInputsIncomplete")
+    if resume:
+        from scripts import pilot_gateway_maintenance as maintenance
+        from scripts.update_release_pilot_runtime import _manifest
+
+        check(
+            set(maintenance_resume) == {"maintenance", "predecessor", "activation", "policy"}
+            and set(runtime_update) == {"image", "release_manifest"}
+            and set(runtime_update["image"]) == {"reference", "config_id"}
+            and all(c in "0123456789abcdef" for c in runtime_update["image"]["config_id"][7:]),
+            "ResumeInputsInvalid",
+        )
+        prior = validate(maintenance_resume["predecessor"])
+        maintenance.validate(
+            maintenance_resume["maintenance"], prior, maintenance_resume["activation"]
+        )
+        check(
+            prior["parent"] == parent
+            and scope_handoff is not None
+            and retired_uids == maintenance_resume["maintenance"]["CPU_target"]["retired_uids"],
+            "ResumeLineageChanged",
+        )
+        release_raw = base64.b64decode(runtime_update["release_manifest"], validate=True)
+        _manifest(release_raw)
     gateway.validate(original)
     gateway.validate(current_plan)
     check(str(UUID(generation)) == generation, "GenerationInvalid")
@@ -55,6 +98,8 @@ def build(parent, current_plan, originals, retired_uids, generation, *, scope_ha
     )
     allowed = copy.deepcopy(original)
     allowed["node"]["boot_id"] = current_plan["node"]["boot_id"]
+    if resume:
+        allowed["image"] = copy.deepcopy(runtime_update["image"])
     for peer in ("database", "identity"):
         allowed[peer]["address"] = current_plan[peer]["address"]
         allowed["peer_pods"][peer] = current_plan["peer_pods"][peer]
@@ -80,11 +125,28 @@ def build(parent, current_plan, originals, retired_uids, generation, *, scope_ha
     anchors = {tuple(object_key(o)): o for o in originals}
     for desired in desired_initial:
         live = anchors[tuple(object_key(desired))]
+        expected = copy.deepcopy(desired)
+        if resume and desired["kind"] == "Deployment":
+            step = "pause-" + (
+                "api" if desired["metadata"]["name"] == "gpu-platform-api" else "worker"
+            )
+            anchor = maintenance_resume["maintenance"]["changes"][step]
+            check(live["metadata"].get("uid") == anchor["uid"], "ResumeAnchorChanged")
+            expected["spec"] = anchor["desired"]
+        if resume and object_key(desired) == prior["changes"]["policy"]["key"]:
+            policy = maintenance_resume["policy"]
+            check(
+                object_key(policy) == object_key(desired)
+                and policy["metadata"]["uid"] == prior["changes"]["policy"]["uid"]
+                and live["metadata"]["uid"] == policy["metadata"]["uid"],
+                "ResumePolicyChanged",
+            )
+            expected["spec"] = policy["spec"]
         check(
             live["metadata"].get("uid")
             and live["metadata"].get("resourceVersion")
             and not live["metadata"].get("deletionTimestamp")
-            and accepted(live, desired),
+            and accepted(live, expected),
             "AnchorChanged",
         )
     check(
@@ -106,23 +168,44 @@ def build(parent, current_plan, originals, retired_uids, generation, *, scope_ha
         key: gateway.names(original)[key + "-config"] + "-" + UUID(generation).hex[:12]
         for key in ("api", "worker")
     }
+    input_names = {
+        key: gateway.names(original)[key + "-input"] + "-" + UUID(generation).hex[:12]
+        for key in ("api", "worker")
+    }
     changes = {}
     for role in ROLES:
         key = "api" if role == "api" else "worker"
         obj_key = ("Deployment", ns, "gpu-platform-" + role)
         source = anchors[obj_key]
-        check(source["spec"].get("replicas") == 1, "ReplicaChanged")
+        check(source["spec"].get("replicas") == (0 if resume else 1), "ReplicaChanged")
         staged = copy.deepcopy(source["spec"])
         staged["replicas"] = 0
         spec = staged["template"]["spec"]
+        previous_name = (
+            prior["config_names"][key] if resume else gateway.names(original)[key + "-config"]
+        )
         sources = [
             s["secret"]
             for v in spec["volumes"]
             for s in v.get("projected", {}).get("sources", [])
-            if s.get("secret", {}).get("name") == gateway.names(original)[key + "-config"]
+            if s.get("secret", {}).get("name") == previous_name
         ]
         check(len(sources) == 1 and sources[0].get("optional") is True, "ProjectionChanged")
         sources[0]["name"] = names[key]
+        if resume:
+            check(len(spec["containers"]) == 1, "ResumeCPUChanged")
+            spec["containers"][0]["image"] = current_plan["image"]["reference"]
+            previous_input = prior.get("input_names", {}).get(
+                key, gateway.names(original)[key + "-input"]
+            )
+            inputs = [
+                s["secret"]
+                for v in spec["volumes"]
+                for s in v.get("projected", {}).get("sources", [])
+                if s.get("secret", {}).get("name") == previous_input
+            ]
+            check(len(inputs) == 1 and not inputs[0].get("optional"), "ResumeInputChanged")
+            inputs[0]["name"] = input_names[key]
         staged["template"]["metadata"].setdefault("annotations", {})[MARKER] = generation
         resumed = copy.deepcopy(staged)
         resumed["replicas"] = 1
@@ -138,7 +221,15 @@ def build(parent, current_plan, originals, retired_uids, generation, *, scope_ha
             )
     policy_key = ("NetworkPolicy", ns, gateway.names(original)["policy"])
     policy = anchors[policy_key]
-    check(policy["spec"] == gateway.bootstrap_policy(original)["spec"], "PolicyChanged")
+    check(
+        policy["spec"]
+        == (
+            maintenance_resume["policy"]["spec"]
+            if resume
+            else gateway.bootstrap_policy(original)["spec"]
+        ),
+        "PolicyChanged",
+    )
     changes["policy"] = dict(
         key=list(policy_key),
         uid=policy["metadata"]["uid"],
@@ -157,6 +248,26 @@ def build(parent, current_plan, originals, retired_uids, generation, *, scope_ha
     )
     if scope_handoff is not None:
         value["scope_handoff"] = copy.deepcopy(scope_handoff)
+    if resume:
+        value["maintenance_resume"] = copy.deepcopy(maintenance_resume)
+        value["runtime_update"] = copy.deepcopy(runtime_update)
+        value["input_names"] = input_names
+        inputs = []
+        for key in ("api", "worker"):
+            rows = [
+                copy.deepcopy(o)
+                for o in parent["initial"]
+                if o["kind"] == "Secret"
+                and o["metadata"]["namespace"] == ns
+                and o["metadata"]["name"] == gateway.names(original)[key + "-input"]
+            ]
+            check(len(rows) == 1 and rows[0].get("immutable") is True, "ResumeInputChanged")
+            obj = rows[0]
+            obj["metadata"]["name"] = input_names[key]
+            obj["metadata"].setdefault("annotations", {})[MARKER] = generation
+            obj["data"]["release.json"] = runtime_update["release_manifest"]
+            inputs.append(obj)
+        value["input_objects"] = inputs
     value["plan_sha256"] = digest(value)
     return value
 
@@ -172,6 +283,8 @@ def validate(value):
             value["retired_uids"],
             value["generation"],
             scope_handoff=value.get("scope_handoff"),
+            maintenance_resume=value.get("maintenance_resume"),
+            runtime_update=value.get("runtime_update"),
         ),
         "PlanChanged",
     )
@@ -410,6 +523,11 @@ def fresh_activation(value, selected, sets):
         r: {k: base64.b64decode(raw, validate=True) for k, raw in files.items()}
         for r, files in value["parent"]["role_inputs"].items()
     }
+    if "runtime_update" in value:
+        raw = base64.b64decode(value["runtime_update"]["release_manifest"], validate=True)
+        config["release"]["manifest_sha256"] = hashlib.sha256(raw).hexdigest()
+        for role in roles.values():
+            role["release.json"] = raw
     documents = gateway.activate(value["current_plan"], config, roles, bound, pods)
     for obj, key in zip(documents, ("api", "worker"), strict=True):
         obj["metadata"]["name"] = value["config_names"][key]

@@ -296,7 +296,7 @@ def live(prepared, monkeypatch, admitted):
     monkeypatch.setattr(preparation.install.Kubernetes, "guard", lambda *_: None)
     monkeypatch.setattr(
         preparation.install,
-        "load_bundle",
+        "load_retained_bundle",
         lambda *_: (
             dict(
                 namespace=parent["plan"]["product_namespace"]["name"],

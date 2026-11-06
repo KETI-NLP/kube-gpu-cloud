@@ -442,7 +442,9 @@ def prepare(args, *, remote_class=ReadOnlyRemote):
         and target["cluster_uid"] == parent["plan"]["cluster_uid"],
         "TargetChanged",
     )
-    receipt, documents = install.load_bundle(args.product_bundle, args.product_bundle_sha256)
+    receipt, documents = install.load_retained_bundle(
+        args.product_bundle, args.product_bundle_sha256
+    )
     check(
         receipt["namespace"] == parent["plan"]["product_namespace"]["name"]
         and receipt["cluster_uid"] == target["cluster_uid"],
@@ -533,7 +535,10 @@ def prepare(args, *, remote_class=ReadOnlyRemote):
         )
         destination_current()
         check(first == second, "PreparationRace")
-        value = recovery.build(parent, *first, args.generation, scope_handoff=proposal)
+        current_plan, originals, retired_uids = first
+        value = recovery.build(
+            parent, current_plan, originals, retired_uids, args.generation, scope_handoff=proposal
+        )
         proof = dict(
             contract=CONTRACT,
             plan_sha256=value["plan_sha256"],

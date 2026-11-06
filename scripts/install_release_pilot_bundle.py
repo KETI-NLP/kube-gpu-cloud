@@ -81,6 +81,20 @@ def unique_json(raw):
 
 
 def load_bundle(directory, expected_sha256):
+    """Current install input only; never relax a fresh install/migrate gate."""
+    return _load_bundle(directory, expected_sha256, retained_history=False)
+
+
+def load_retained_bundle(directory, expected_sha256):
+    """Read-only original CREATE roots across the supported 066..current upgrades.
+
+    This validates retained bytes and scope, not the current DB schema or a
+    runnable installation. Current install commands still use load_bundle.
+    """
+    return _load_bundle(directory, expected_sha256, retained_history=True)
+
+
+def _load_bundle(directory, expected_sha256, *, retained_history):
     root = Path(directory)
     raw = read_private(root / "receipt.json", maximum=MAX_PRIVATE)
     require(hashlib.sha256(raw).hexdigest() == expected_sha256, "BundleChanged")
@@ -88,7 +102,10 @@ def load_bundle(directory, expected_sha256):
     require(
         receipt.get("contract") == CONTRACT
         and type(receipt.get("schema_version")) is int
-        and receipt["schema_version"] == SCHEMA_VERSION,
+        and (
+            receipt["schema_version"] == SCHEMA_VERSION
+            or (retained_history and 66 <= receipt["schema_version"] < SCHEMA_VERSION)
+        ),
         "BundleInvalid",
     )
     namespace = receipt.get("namespace")

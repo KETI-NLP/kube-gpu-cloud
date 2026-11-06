@@ -1,0 +1,687 @@
+"""Resume the original completed CPU maintenance, never adopt old live actors.
+
+Reuse the original CREATE/activation roots, current scope read, guarded CAS,
+Installer and CPU/own-role DB census. No GPU/driver/host writes or accounting.
+"""
+
+from __future__ import annotations
+
+import argparse
+import base64
+import copy
+import hashlib
+import json
+import os
+from pathlib import Path
+from types import SimpleNamespace
+from uuid import uuid4
+
+from gpu_platform_evidence import digest
+
+from scripts import install_release_pilot_bundle as install
+from scripts import pilot_gateway_maintenance as maintenance
+from scripts import pilot_gateway_recovery as core
+from scripts import pilot_maintenance_admission as admission
+from scripts import prepare_pilot_gateway_recovery as preparation
+from scripts import release_pilot_serving_gateway as gateway
+from scripts import run_pilot_gateway_recovery as live
+from scripts.exact_artifact_files import read_private
+from scripts.probe_nri_s1_pilot_target import _private_regular, _target
+from scripts.verify_nri_s1_node_import import _helper_evidence
+
+CONTRACT = "gpu-platform-completed-gateway-maintenance-resume/v1"
+_directory = core._directory
+
+
+def check(value, code):
+    if not value:
+        raise ValueError("GatewayResume" + code)
+
+
+def read(path):
+    return install.unique_json(read_private(Path(path), maximum=core.MAX_PRIVATE))
+
+
+def sha(path):
+    return hashlib.sha256(read_private(Path(path), maximum=core.MAX_PRIVATE)).hexdigest()
+
+
+def maintenance_files(directory, previous):
+    """Pin the exact completed original pause, including uncertain-response intents."""
+    value = read(directory / maintenance.PLAN)
+    frame = read(previous / "activation.private.json")
+    maintenance.validate(value, live.load(previous)[2], frame)
+    check(
+        read(directory / "maintenance-complete.json")
+        == dict(
+            plan_sha256=value["plan_sha256"], physical_release_fence_or_accounting_authority=False
+        ),
+        "MaintenanceIncomplete",
+    )
+    check(
+        all(
+            core.cas_done(directory, value, s, contract=maintenance.CONTRACT)
+            for s in maintenance.ORDER
+        ),
+        "MaintenanceIncomplete",
+    )
+    paths = [directory / maintenance.PLAN, directory / "maintenance-complete.json"]
+    for step in maintenance.ORDER:
+        paths += [directory / ("intent-" + step + ".json"), directory / ("done-" + step + ".json")]
+    paths += [
+        previous / live.CONTEXT,
+        previous / "recovery-plan.json",
+        previous / "activation.private.json",
+        previous / "sealed.json",
+    ]
+    return value, frame, {str(p): sha(p) for p in paths}
+
+
+class Session(live.Session):
+    """The existing live adapter plus completed-maintenance/current-runtime roots."""
+
+    def __init__(self, args):
+        self.resume_ready = False
+        super().__init__(args)
+        try:
+            check("maintenance_resume" in self.plan, "MaintenanceRequired")
+            self.resume_origin = self.value["resume_origin"]
+            o = self.resume_origin
+            self.old_maintenance, frame, files = maintenance_files(
+                Path(o["maintenance_directory"]), Path(o["gateway_directory"])
+            )
+            check(files == o["files"], "MaintenanceChanged")
+            check(
+                self.plan["maintenance_resume"]["maintenance"] == self.old_maintenance
+                and self.plan["maintenance_resume"]["activation"] == frame,
+                "MaintenanceChanged",
+            )
+            guard_dir = Path(self.old_maintenance["origin"]["guard_directory"])
+            self.ah, self.ac = self.stack.enter_context(
+                preparation.original_history(guard_dir, o["guard_history_sha256"])
+            )
+            info = (guard_dir / "install.lock").lstat()
+            self.ah.lock_identity = (info.st_dev, info.st_ino)
+            self.guard_plan = admission.validate(
+                read(guard_dir / admission.PLAN),
+                self.old_maintenance["origin"]["guard_plan_sha256"],
+            )
+            self.admission = admission.Remote(args.kubeconfig, self.guard_plan)
+            self.stack.callback(self.admission.close)
+            self.resume_ready = True
+            self.guard(self.plan)
+        except BaseException:
+            self.close()
+            raise
+
+    def guard(self, plan):
+        super().guard(plan)
+        if not self.resume_ready:
+            return  # Constructor reads only; no mutation can use an incomplete session.
+        o = self.resume_origin
+        check(all(sha(Path(p)) == h for p, h in o["files"].items()), "MaintenanceChanged")
+        self.ac()
+        admission.verify(self.ah, self.admission, self.guard_plan)
+        self.ac()
+        secret = self.remote.get(
+            [
+                "Secret",
+                plan["parent"]["plan"]["product_namespace"]["name"],
+                "gpu-platform-private-inputs",
+            ]
+        )
+        check(
+            secret
+            and secret["metadata"]["uid"] == o["product_secret_uid"]
+            and not secret["metadata"].get("deletionTimestamp")
+            and hashlib.sha256(
+                base64.b64decode(secret["data"]["release.json"], validate=True)
+            ).hexdigest()
+            == o["release_sha256"]
+            and secret["data"]["release.json"] == plan["runtime_update"]["release_manifest"],
+            "CurrentReleaseChanged",
+        )
+        check(
+            {
+                k: hashlib.sha256(base64.b64decode(v, validate=True)).hexdigest()
+                for k, v in secret["data"].items()
+            }
+            == o["product_secret_hashes"],
+            "CurrentCredentialsChanged",
+        )
+        current_runtime(self.remote, self.plan["current_plan"], o["product_api_uid"])
+        for role in core.ROLES:
+            live.cpu_template(
+                plan["changes"]["resume-" + ("api" if role == "api" else "worker")]["desired"][
+                    "template"
+                ]["spec"]
+            )
+        self._inputs_current(required=False)
+
+    def _inputs_current(self, *, required):
+        receipt_path = self.directory / "input-receipt.json"
+        if not receipt_path.exists():
+            check(not required, "InputsIncomplete")
+            return
+        receipt = read(receipt_path)
+        check(receipt["plan_sha256"] == self.plan["plan_sha256"], "InputsChanged")
+        directory = self.directory / "input-history"
+        with preparation.original_history(directory, receipt["history_sha256"]) as (
+            history,
+            current,
+        ):
+            check(
+                history.header
+                == dict(
+                    contract=CONTRACT,
+                    plan_sha256=self.plan["plan_sha256"],
+                    namespace=self.plan["current_plan"]["namespace"],
+                ),
+                "InputsChanged",
+            )
+            for obj in self.plan["input_objects"]:
+                gateway.owned(history, self.remote, obj)
+            current()
+
+    def _replace(self, request, dry_run):
+        self._inputs_current(required=True)
+        if request.get("kind") == "Deployment" and request["spec"]["replicas"] == 1:
+            current_image(self)
+        return super()._replace(request, dry_run)
+
+
+def current_image(session):
+    """Existing helper reads containerd ref/content, no import/run/host writes."""
+    p = session.plan["current_plan"]
+    code = """import hashlib,json,subprocess,sys
+v=json.load(sys.stdin)
+ctr=['/var/lib/rancher/rke2/bin/ctr','--address','/run/k3s/containerd/containerd.sock','--namespace','k8s.io']
+def run(args):
+ r=subprocess.run(ctr+args,capture_output=True,timeout=30)
+ assert r.returncode==0
+ return r.stdout
+rows=[r.split() for r in run(['images','list']).decode().splitlines()[1:] if r.split() and r.split()[0]==v['reference']]
+assert len(rows)==1
+digest=rows[0][2]
+def content(d):
+ raw=run(['content','get',d]);assert 'sha256:'+hashlib.sha256(raw).hexdigest()==d
+ return json.loads(raw)
+doc=content(digest)
+children=[doc] if 'config' in doc else [content(r['digest']) for r in doc['manifests']]
+assert len([c for c in children if c.get('config',{}).get('digest')==v['config_id']])==1
+print(json.dumps(dict(reference=v['reference'],config_id=v['config_id'],containerd_index_or_manifest_digest=digest,ref_and_content_current=True,host_writes=0,image_run_or_import=False)))
+"""
+    value = session.remote.call(
+        [
+            "exec",
+            "-i",
+            "-n",
+            "gpu-operator",
+            session.value["helper"]["name"],
+            "-c",
+            "nvidia-container-toolkit-ctr",
+            "--",
+            "chroot",
+            "/host",
+            "/usr/bin/python3",
+            "-I",
+            "-B",
+            "-c",
+            code,
+        ],
+        json.dumps(p["image"]).encode(),
+    )
+    check(
+        value["ref_and_content_current"] and value["config_id"] == p["image"]["config_id"],
+        "ImageChanged",
+    )
+    return value
+
+
+def current_runtime(remote, plan, uid):
+    """The requested release must be the current original central API image."""
+    namespace = plan["product_namespace"]["name"]
+    deployment = remote.get(["Deployment", namespace, "gpu-platform-api"])
+    check(
+        deployment
+        and deployment["metadata"]["uid"] == uid
+        and not deployment["metadata"].get("deletionTimestamp")
+        and deployment["spec"]["replicas"] == 1,
+        "CurrentAPIChanged",
+    )
+    containers = deployment["spec"]["template"]["spec"]["containers"]
+    check(
+        len([c for c in containers if c["name"] == "product"]) == 1
+        and all(c["image"] == plan["image"]["reference"] for c in containers),
+        "CurrentAPIImageChanged",
+    )
+    selector = ",".join(
+        k + "=" + v for k, v in sorted(deployment["spec"]["selector"]["matchLabels"].items())
+    )
+    pods = remote.call(["get", "pods", "-n", namespace, "-l", selector, "-o", "json"])["items"]
+    check(len(pods) == 1, "CurrentAPICoverageChanged")
+    pod = pods[0]
+    statuses = pod.get("status", {}).get("containerStatuses", [])
+    check(
+        pod["spec"].get("nodeName") == plan["node"]["name"]
+        and not pod["metadata"].get("deletionTimestamp")
+        and pod.get("status", {}).get("phase") == "Running"
+        and {s["name"] for s in statuses} == {c["name"] for c in containers}
+        and len(statuses) == len(containers)
+        and all(s["ready"] and s["imageID"] == plan["image"]["config_id"] for s in statuses),
+        "CurrentAPIImageChanged",
+    )
+    owner = preparation.controller_ref(pod, "ReplicaSet")
+    replica = remote.call(["get", "replicaset", owner["name"], "-n", namespace, "-o", "json"])
+    preparation.match_owner(pod, replica, "ReplicaSet")
+    preparation.match_owner(replica, deployment, "Deployment")
+    check(
+        preparation._contains_expected(pod["spec"], deployment["spec"]["template"]["spec"]),
+        "CurrentAPITemplateChanged",
+    )
+    return dict(deployment_uid=uid, pod_uid=pod["metadata"]["uid"], image_id=statuses[0]["imageID"])
+
+
+def prepare(args):
+    """Read-only preparation from a completed stop; never restore a fake live pair."""
+    directory = _directory(Path(args.directory))
+    check(not any(directory.iterdir()), "OutputNotEmpty")
+    old_dir = _directory(Path(args.maintenance_directory))
+    paused = read(old_dir / maintenance.PLAN)
+    previous = _directory(Path(paused["origin"]["gateway_directory"]))
+    paused, frame, files = maintenance_files(old_dir, previous)
+    _, old_context, prior = live.load(previous)
+    runtime = read(args.runtime_update)
+    parent = prior["parent"]
+    fd = _private_regular(args.kubeconfig)
+    db = None
+    try:
+        p = copy.deepcopy(prior["current_plan"])
+        remote = gateway.Remote(
+            fd,
+            _target(old_context["origin"]["target"]),
+            old_context["subject"],
+            p["namespace"],
+            {r["name"]: r["uid"] for r in (p["product_namespace"], p["execution_namespace"])},
+            plan=p,
+            allowed=[],
+        )
+        node = remote.get(["Node", "", p["node"]["name"]])
+        check(
+            node["metadata"]["uid"] == p["node"]["uid"]
+            and any(
+                c["type"] == "Ready" and c["status"] == "True" for c in node["status"]["conditions"]
+            ),
+            "NodeChanged",
+        )
+        p["node"]["boot_id"] = node["status"]["nodeInfo"]["bootID"]
+        p["image"] = copy.deepcopy(runtime["image"])
+        remote.plan = p
+        # Establish subject/cluster/preserved namespaces first. Old peer Pod
+        # identities are historical, not a gate for discovering their current
+        # original-controller descendants. No effects occur in this read phase.
+        install.Kubernetes.guard(remote, [])
+        db = live.destinations.ReadOnlyDatabase(args.database_url_file, parent)
+        proposal = live.destinations.current_scope(db, parent, prior["scope_handoff"])
+        p["execution_namespace"] = copy.deepcopy(proposal["execution_namespace"])
+        origin = old_context["origin"]
+        with (
+            preparation.original_history(origin["history"], origin["history_sha256"]) as (gh, gc),
+            preparation.original_history(
+                origin["product_history"], origin["product_history_sha256"]
+            ) as (ph, pc),
+            preparation.original_history(
+                origin["destinations_directory"], origin["destinations_history_sha256"]
+            ) as (dh, dc),
+        ):
+            _, documents = install.load_retained_bundle(
+                origin["product_bundle"], origin["product_bundle_sha256"]
+            )
+            product_api = ph.rows(
+                "Created", ["Deployment", p["product_namespace"]["name"], "gpu-platform-api"]
+            )
+            check(len(product_api) == 1, "CurrentAPICustodyMissing")
+            current_runtime(remote, p, product_api[0]["uid"])
+            current_secret = remote.get(
+                ["Secret", p["product_namespace"]["name"], "gpu-platform-private-inputs"]
+            )
+            check(
+                current_secret
+                and current_secret["metadata"]["uid"] == str(args.product_secret_uid),
+                "CurrentSecretChanged",
+            )
+            for peer, row in preparation.peer_objects(remote, parent, ph, documents).items():
+                p["peer_pods"][peer] = {k: row[k] for k in ("name", "uid")}
+                p[peer]["address"] = row["address"]
+            remote.guard([])
+            originals = []
+            expected = live.handoff.initial_objects(parent, proposal)
+            for obj in expected:
+                key = install.object_key(obj)
+                journal = dh if key[1] == p["execution_namespace"]["name"] else gh
+                if obj["kind"] != "Deployment" and key != prior["changes"]["policy"]["key"]:
+                    originals.append(gateway.owned(journal, remote, obj))
+                    continue
+                rows = journal.rows("Created", key)
+                check(
+                    len(rows) == 1 and rows[0]["body_sha256"] == digest(obj),
+                    "OriginalCreateChanged",
+                )
+                row = remote.get(key)
+                check(
+                    row
+                    and row["metadata"]["uid"] == rows[0]["uid"]
+                    and not row["metadata"].get("deletionTimestamp"),
+                    "OriginalCreateChanged",
+                )
+                for k, v in {
+                    "gpu-platform.dev/fresh-install-session": journal.session,
+                    "gpu-platform.dev/fresh-install-body": digest(obj),
+                }.items():
+                    check(
+                        row["metadata"].get("annotations", {}).get(k) == v, "OriginalCreateChanged"
+                    )
+                if obj["kind"] == "Deployment":
+                    step = "pause-" + ("api" if key[2] == "gpu-platform-api" else "worker")
+                    check(
+                        maintenance.intended(old_dir, paused, step, row), "MaintenanceStateChanged"
+                    )
+                    live.cpu_template(row["spec"]["template"]["spec"])
+                originals.append(row)
+            policy = next(
+                o for o in originals if install.object_key(o) == prior["changes"]["policy"]["key"]
+            )
+            value = core.build(
+                parent,
+                p,
+                originals,
+                paused["CPU_target"]["retired_uids"],
+                str(uuid4()),
+                scope_handoff=proposal,
+                maintenance_resume=dict(
+                    maintenance=paused, predecessor=prior, activation=frame, policy=policy
+                ),
+                runtime_update=runtime,
+            )
+            gc()
+            pc()
+            dc()
+        pods = remote.call(["get", "pods", "-n", p["namespace"], "-o", "json"])["items"]
+        check(not pods, "GatewayNotQuiet")
+        helpers = remote.call(
+            [
+                "get",
+                "pods",
+                "-n",
+                "gpu-operator",
+                "-l",
+                "app=nvidia-container-toolkit-daemonset",
+                "-o",
+                "json",
+            ]
+        )["items"]
+        found = [h for h in helpers if h["spec"].get("nodeName") == p["node"]["name"]]
+        check(len(found) == 1 and found[0]["spec"].get("hostPID") is True, "HelperMissing")
+        helper = found[0]
+        target = live.cpu.validate({**paused["CPU_target"], "boot_id": p["node"]["boot_id"]})
+        guard_dir = Path(paused["origin"]["guard_directory"])
+        context = dict(
+            contract=live.CONTRACT,
+            origin=copy.deepcopy(origin),
+            subject=old_context["subject"],
+            plan_sha256=value["plan_sha256"],
+            plan_file_sha256=digest(value),
+            CPU_target=target,
+            helper=dict(
+                name=helper["metadata"]["name"],
+                evidence=_helper_evidence(
+                    helper, dict(node=p["node"]["name"]), allow_missing_type_meta=True
+                ),
+            ),
+            CPU_source_sha256=hashlib.sha256(
+                gateway._preparation_read(live.CPU_SOURCE, 1048576, private=False)[0]
+            ).hexdigest(),
+            resume_origin=dict(
+                maintenance_directory=str(old_dir),
+                gateway_directory=str(previous),
+                files=files,
+                guard_history_sha256=sha(guard_dir / "install-history.sqlite"),
+                product_secret_uid=str(args.product_secret_uid),
+                product_secret_hashes={
+                    k: hashlib.sha256(base64.b64decode(v, validate=True)).hexdigest()
+                    for k, v in current_secret["data"].items()
+                },
+                product_api_uid=product_api[0]["uid"],
+                release_sha256=hashlib.sha256(
+                    base64.b64decode(runtime["release_manifest"], validate=True)
+                ).hexdigest(),
+            ),
+        )
+        # save_once uses canonical JSON + newline; load pins the exact file bytes.
+        core.save_once(directory, "recovery-plan.json", value)
+        context["plan_file_sha256"] = sha(directory / "recovery-plan.json")
+        context["sha256"] = digest(context)
+        core.save_once(directory, live.CONTEXT, context)
+    finally:
+        if db is not None:
+            db.close()
+        os.close(fd)
+    return verify(args)
+
+
+def verify(args):
+    """Recheck a saved preparation on its original directory; no request replay."""
+    session = Session(args)
+    try:
+        value = session.plan
+        directory = session.directory
+        session.observe_quiescence(session.plan, session.value["CPU_target"])
+        image = current_image(session)
+        source = live.catalog.read_plan(Path(args.catalog_directory))
+        view, current = catalog_context(
+            session,
+            SimpleNamespace(
+                directory=Path(args.catalog_directory),
+                kubeconfig=args.kubeconfig,
+                database_url_file=args.database_url_file,
+            ),
+            source,
+            current_consumers=True,
+        )
+        current()
+        record = dict(
+            plan_sha256=value["plan_sha256"],
+            CPU_and_own_role_DB_quiet=session.quiet,
+            current_cached_image=image,
+            current_catalog_sha256=view["sha256"],
+            resource_mutations=0,
+            allocation_fence_or_settlement_authority=False,
+        )
+        core.save_once(directory, "verification-" + str(uuid4()) + ".json", record)
+        if not (directory / "resume-prepared.json").exists():
+            core.save_once(directory, "resume-prepared.json", record)
+        else:
+            check(
+                read(directory / "resume-prepared.json")["plan_sha256"] == value["plan_sha256"],
+                "PreparationChanged",
+            )
+    finally:
+        session.close()
+    return dict(
+        plan_sha256=value["plan_sha256"],
+        resource_mutations=0,
+        original_maintenance_verified=True,
+        current_CPU_and_DB_quiet=True,
+    )
+
+
+def inputs(args):
+    session = Session(args)
+    try:
+        check(
+            read(session.directory / "resume-prepared.json")["plan_sha256"]
+            == session.plan["plan_sha256"],
+            "PreparationIncomplete",
+        )
+        if (session.directory / "input-receipt.json").exists():
+            session._inputs_current(required=True)
+            return dict(objects=2, CREATE=0, completed_replay=True, credentials_rotated=False)
+        session.observe_quiescence(session.plan, session.value["CPU_target"])
+        directory = session.directory / "input-history"
+        directory.mkdir(mode=0o700, exist_ok=True)
+        journal = install.Installer(
+            directory,
+            dict(
+                contract=CONTRACT,
+                plan_sha256=session.plan["plan_sha256"],
+                namespace=session.plan["current_plan"]["namespace"],
+            ),
+        )
+        session.remote.allowed = {
+            tuple(install.object_key(o)) for o in session.plan["input_objects"]
+        }
+
+        class Remote:
+            guard = staticmethod(lambda events: session.guard(session.plan))
+            authorize = staticmethod(session.remote.authorize)
+            get = staticmethod(session.remote.get)
+            dry_run = staticmethod(session.remote.dry_run)
+            create = staticmethod(session.remote.create)
+
+        try:
+            rows = [journal.create(o, Remote()) for o in session.plan["input_objects"]]
+        finally:
+            journal.close()
+        core.save_once(
+            session.directory,
+            "input-receipt.json",
+            dict(
+                plan_sha256=session.plan["plan_sha256"],
+                history_sha256=sha(directory / "install-history.sqlite"),
+                objects=[dict(key=install.object_key(o), uid=o["metadata"]["uid"]) for o in rows],
+            ),
+        )
+        session._inputs_current(required=True)
+        return dict(objects=2, credentials_rotated=False, original_Secrets_unchanged=True)
+    finally:
+        session.close()
+
+
+def step(args):
+    session = Session(args)
+    try:
+        return core.cas_step(session, session.directory, session.plan, args.step)
+    finally:
+        session.close()
+
+
+def seal(args):
+    # Reuse the existing final consumer-spec catalog/Pod binding/Installer path.
+    return live.seal(args, session_class=Session, catalog_context=catalog_context)
+
+
+def catalog_view(session, original, snapshot, specs):
+    """Derived GET-only context: immutable grants, same UIDs, declared CAS specs."""
+    p = session.plan["current_plan"]
+    check(
+        original["subject"] == session.value["subject"]
+        and original["core"]["scope_id"] == session.plan["scope_handoff"]["next_scope"]["scope_id"]
+        and original["target"]["cluster_uid"] == p["cluster_uid"]
+        and original["target"]["product_namespace"] == p["namespace"]
+        and original["target"]["execution_namespace"] == p["execution_namespace"]["name"]
+        and original["target"]["execution_namespace_uid"] == p["execution_namespace"]["uid"],
+        "CatalogBoundaryChanged",
+    )
+    check(len(original["consumers"]) == len(specs) == 2, "CatalogCoverageChanged")
+    view = copy.deepcopy(original)
+    view["core"], view["scope_snapshot"] = copy.deepcopy(snapshot[0]), copy.deepcopy(list(snapshot))
+    for pin, key, spec in zip(view["consumers"], ("api", "worker"), specs, strict=True):
+        change = session.plan["changes"]["resume-" + key]
+        check(
+            pin["uid"] == change["uid"]
+            and pin["path"]
+            == f"/apis/apps/v1/namespaces/{p['namespace']}/deployments/{change['key'][2]}",
+            "CatalogConsumerChanged",
+        )
+        pin["spec_sha256"] = digest(spec)
+    view["sha256"] = digest({k: v for k, v in view.items() if k != "sha256"})
+    return view
+
+
+def catalog_context(session, args, original, *, current_consumers=False):
+    """Rebind existing installed grants without CREATE/DELETE or history edits."""
+    catalog = live.catalog
+    catalog.verify(args)
+    receipt = catalog.route._read(Path(args.directory) / catalog.RECEIPT)
+    session.guard(session.plan)
+    specs = []
+    for key in ("api", "worker"):
+        change = session.plan["changes"]["resume-" + key]
+        if current_consumers:
+            row = session.get(change["key"])
+            check(row and row["metadata"]["uid"] == change["uid"], "CatalogConsumerChanged")
+            specs.append(row["spec"])
+        else:
+            specs.append(change["desired"])
+    snapshot = live.destinations.current_owner_snapshot(session.db, original["core"])
+    view = catalog_view(session, original, snapshot, specs)
+    api = catalog.api_for(args, view)
+    session.stack.callback(api.close)
+
+    def current():
+        session.guard(session.plan)
+        check(
+            catalog.read_plan(Path(args.directory)) == original
+            and not os.path.lexists(Path(args.directory) / catalog.REVOKED)
+            and catalog.route._read(Path(args.directory) / catalog.RECEIPT) == receipt,
+            "CatalogChanged",
+        )
+        catalog.verify(args)
+        latest = live.destinations.current_owner_snapshot(session.db, original["core"])
+        check(catalog_view(session, original, latest, specs) == view, "CatalogApprovalChanged")
+        catalog.current(session.db, api, view)
+        for body, pin in zip(original["objects"], receipt["grants"], strict=True):
+            status, row = api.request("GET", pin["path"])
+            check(
+                status == 200 and catalog.owned(row, body, pin["uid"]) == pin["uid"],
+                "CatalogGrantUIDChanged",
+            )
+        check(api.counts["POST"] == api.counts["DELETE"] == 0, "CatalogWriteDenied")
+        session.guard(session.plan)
+
+    current()
+    return view, current
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    sub = parser.add_subparsers(dest="action", required=True)
+    for name in ("prepare", "verify", "inputs", "step", "seal"):
+        p = sub.add_parser(name)
+        p.add_argument("--directory", type=Path, required=True)
+        p.add_argument("--kubeconfig", type=Path, required=True)
+        p.add_argument("--database-url-file", type=Path, required=True)
+        if name == "prepare":
+            p.add_argument("--maintenance-directory", type=Path, required=True)
+            p.add_argument("--runtime-update", type=Path, required=True)
+            p.add_argument("--product-secret-uid", required=True)
+        if name == "step":
+            p.add_argument("--step", choices=core.ORDER, required=True)
+        if name in {"prepare", "verify", "seal"}:
+            p.add_argument("--catalog-directory", type=Path, required=True)
+    args = parser.parse_args()
+    try:
+        result = {
+            "prepare": prepare,
+            "verify": verify,
+            "inputs": inputs,
+            "step": step,
+            "seal": seal,
+        }[args.action](args)
+    except Exception as error:
+        parser.error(type(error).__name__ + ": preserve original intent; no automatic resend")
+    print(json.dumps(result, sort_keys=True, separators=(",", ":")))
+
+
+if __name__ == "__main__":
+    main()
