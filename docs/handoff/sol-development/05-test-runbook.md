@@ -1,6 +1,21 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-06 현재 설치본 거절 도구와 실제 최초 재생
+## 2026-11-06 현재 원래 S1 파일 쓰기 차단과 실제 TEST 검증
+
+[계약과 다음](../../design/incident-original-S1-write-fence.md) · [검증](../../evidence/incident-original-S1-write-fence-2026-11-06.json).
+관련9전체파일304수집/실행/통과·신규41·실패/오류/skip/중복0·경고2다. 아래8파일에
+`tests/test_incident_s1_write_fence.py`를 추가한 소스 시험이며 실제 로컬 lease/SQLite/fsync·새 `/tmp` DB를 사용한다.
+immutable ioctl/remote 현재성은 TEST model이다. 수집/JUnit ID·2,475 source SHA·fixture DB 종료와
+Ruff/format2·mypy1을 확인했다. 예비34의32통과/2단언 실패·예비41·이전263은 합산하지 않는다.
+이번 전체 저장소 수집/전수 실행은0이다.
+
+별도 실제 검사는 두 노드의 새 exclusive TEST SQLite에서 lease/immutable/fsync/EPERM·
+별도 옛967 writer 거절2회이며 자기 TEST만 원복·삭제했다. 원래 S1에는 flag/intent/result를 쓰지 않았다.
+새 공개 모듈은 자기 메모리만 사용했고 지원 설치976·967/source119/원래 S1 bytes/head/flag/표식은 보존했다.
+35테이블·GPU2/Credit780μC Unknown·guard2는 그대로이며 실제 GPU/장치 재수용/정산 수용이 아니다.
+다음은 source-bound 모듈 공급·원래 파일 차단의 적용/재검사, 적격 현재 실행/자원/장치 근거와 기존 독립 중앙 결정이다.
+
+## 2026-11-06 이력 설치본 거절 도구와 실제 최초 재생
 
 [범위와 다음](../../design/incident-native-installed-denial.md) · [검증](../../evidence/incident-native-installed-denial-2026-11-06.json).
 소스 package bridge 없이 제품976파일의 설치본에서 아래 동일8전체파일을 **263수집/실행/통과·신규0·
