@@ -1,4 +1,27 @@
-# v0.829 후속 현재 gateway 복귀와 새 배치 승인 완료
+# v0.829 후속 양 노드 실행 준비와 source 연결 주소 보정
+
+2026-11-06 · 기반 `5d0f4899` · 중앙 `f6f4b9d8` / schema068 유지.
+[준비 계약과 운영 순서](source-transport-preparation.md) · [검증 기록](../evidence/source-transport-preparation-2026-11-06.json).
+교체 전 API Pod IP에 묶인 두 source 조회가 시간 초과되는 원인을 확인했다. 같은 제품 Service와 TLS를
+대조해 **새 실행 수명용 입력 사본의 연결 주소만** 준비하는 공식 도구를 구현했다. 살아 있는 source/remote를
+바꾸지 않고 기존 등록·키·epoch·원문·head/ACK·회계 경로를 보존한다. 실제 등록4개/GET12개와 source 파일119개 불변을 확인했다.
+
+기존 source 결속 설치에서 최초 layout29개씩·빈 native root2·native journal 키4·CNI 파일12개를 준비했다.
+독립 새 FIRST2·현재 계산 mount28개씩과 설치 의존 모듈8개씩의 시험 소스 일치를 확인했다.
+승인보다 좁은 CPU 임시 Pod2/정책2를 UID/RV 조건으로 정리했고 quota0이다. GPU/BPF/daemon/CNI 실행은0이다.
+같은 Draft는 미예약·profile generation1이며 중앙 Secret·선택35테이블·과거 이력은 그대로다.
+아직 원래 native/관측 FD나 bootstrap S1 journal을 확보한 것은 아니다.
+
+최종 관련12전체파일 **432수집/실행/통과·신규90·실패/오류/skip/중복0·경고2**다.
+고정2,466 source SHA의 단일 최종 실행이며 예비165/222와 변경 전 CLI 실패2개는 합산하지 않았다.
+이번 전체 저장소 수집/전수 실행0·과거35,652는 수집만이다. SQL001..068/lock·원본11/동결45/내구92·보존35DB 비기동을 유지한다.
+
+다음 필수 **P1-O3/R2**는 준비한 입력을 현재 이미지/ref/content·접근·용량과 연결해 새 원래 paired bootstrap/
+관측 수명 안에서 내구 S1 journal을 만들고, 같은 GPU 계산→원문/head/ACK→실제 종료/차단→기존 중앙 비영 정산·예약 반환을
+수용하는 것이다. 완료 layout/키/CNI 최초 준비·source 회전·사고·driver/reboot·gateway 복귀를 반복하지 않는다.
+이어 지원 다중노드/장애→동일 설치P2→P3 복원/운영·고정RC/최종 전수가 남아 있다. 첫 배포판은 미완료다.
+
+## v0.829 후속 이력 현재 gateway 복귀와 새 배치 승인 완료
 
 2026-11-06 · 기반 `33777a43` · 중앙 제품 `f6f4b9d8` / schema068 유지.
 [복귀 계약과 운영 순서](completed-gateway-maintenance-resume.md) · [검증 기록](../evidence/gateway-partial-successor-2026-11-06.json).

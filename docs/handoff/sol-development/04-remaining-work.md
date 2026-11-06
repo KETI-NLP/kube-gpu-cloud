@@ -1,6 +1,27 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 같은 gateway와 새 배치 승인 완료
+## v0.829 후속 현재 양 노드 실행 준비와 source 연결 보정 완료
+
+2026-11-06 · 기반 `5d0f4899` · 중앙 `f6f4b9d8` / schema068 유지.
+[계약](../../design/source-transport-preparation.md) · [검증](../../evidence/source-transport-preparation-2026-11-06.json).
+기존 source-bound 설치2개의 최초 layout·빈 native root·native journal 키·CNI 파일 준비와 임시 객체4개 정리를 완료했다.
+교체 전 API Pod IP를 가리킨 source의 조회 시간 초과는 같은 Service/TLS의 새 수명용 입력으로 보정했다.
+기존 source4/revision10·파일119개·키·epoch를 보존하고 실제 GET12개를 수용했다. 새 source나 권한·회계기는 없다.
+관련12전체파일 고유432수집/실행/통과·신규90·실패/오류/skip/중복0이다. 예비 결과는 미합산이며 이번 전체 수집/전수0이다.
+같은 Draft는 미예약·profile generation1·중앙 Secret/선택35테이블 불변이다. 원래 native FD/S1·GPU 정상 정산은 아직0이다.
+
+다음 **P1-O3/R2** 개발·시험은 아래 순서다.
+
+1. 준비한 같은 prefix·source 입력과 현재 이미지/ref/content·접근·용량을 결속하고, 새 원래 paired bootstrap/관측
+   수명 안에서 내구 S1 journal을 준비한다. 완료 layout/키/CNI 최초 생성을 재시도하거나 과거 FD/빈 journal을 채택하지 않는다.
+2. 같은 GPU의 정상 사용자 계산→원문/head/ACK→실제 종료/재실행 차단→기존 중앙 비영 usage/release·원장/Credit
+   정산과 예약 반환을 같은 실행 ID로 완결한다. 조회 결과나 Pod 부재로 이를 대신하지 않는다.
+3. 지원 다중노드 학습/LWS·진척/ETA·시간 제한·rank 실패·Gap/재전송·worker 재시작과 중복 청구 방지를 수용한다.
+4. 동일 설치P2 offline/API/CLI/worker 사용자 여정→P3 비영 원장 포함 복원·운영/고정RC·최종 전수로 종료한다.
+
+완료된 사고·source 회전·driver/reset/reboot·scope/gateway 재승인을 다시 요구하지 않는다. 첫 배포판은 미완료다.
+
+## v0.829 후속 이력 같은 gateway와 새 배치 승인 완료
 
 2026-11-06 · 기반 `33777a43` · 중앙 `f6f4b9d8` / schema068 유지.
 [계약](../../design/completed-gateway-maintenance-resume.md) · [검증](../../evidence/gateway-partial-successor-2026-11-06.json).

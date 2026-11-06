@@ -1,10 +1,12 @@
 # 첫 배포 운영 반환 계약 — 승인과 구현 착수
 
-최신 정상 실행 준비: [같은 gateway 복귀와 새 배치 승인](../evidence/gateway-partial-successor-2026-11-06.json).
-schema066 과거 설정과 현재068 이미지의 불일치를 보정하고 같은 두 Deployment·원래 원장으로 복귀했다.
-서버/TLS/인증/CLI·최소 권한과 미예약 Draft의 현재 배치 profile을 수용했다. 두 원래 노드의 GPU 가용량은 각각1이다.
-다음은 예약 전 새 원래 bootstrap/관측 journal·이미지/접근 준비와 같은 GPU의 정상 실행·비영 중앙 정산이다.
-완료된 사고 종결·scope 재승인·gateway 복귀를 반복하지 않으며 운영자 CUDA smoke를 사용자 LWS 수용으로 표시하지 않는다.
+최신 정상 실행 준비: [양 노드 준비와 새 수명용 source 연결](source-transport-preparation.md) ·
+[검증](../evidence/source-transport-preparation-2026-11-06.json).
+같은 gateway/미예약 Draft/profile을 보존하고 기존 설치2개의 layout·native 키·CNI 준비를 완료했다.
+교체 전 API Pod IP를 같은 Service/TLS로 보정한 새 입력을 실제 source GET12개로 확인했으며 원래 파일119개는 불변이다.
+관련432통과와 실제 준비는 원래 native/관측 FD·S1 journal·GPU 실행/정산 수용과 구분한다.
+다음은 새 원래 paired bootstrap/관측 수명과 이미지/접근 확인→같은 GPU 정상 비영 중앙 정산이다.
+완료한 최초 입력 준비·사고 종결·source 회전·scope/gateway 복귀를 반복하지 않으며 운영자 CUDA smoke로 사용자 수용을 대신하지 않는다.
 
 최신 후속: [원문 유실 사고의 최종 결정·중앙 처리](incident-disposition.md)는 별도 운영 부담 계약이다.
 정상 운영 반환의 과거 pin을 소급 생성하거나 정상 측정 정산으로 바꾸지 않는다.

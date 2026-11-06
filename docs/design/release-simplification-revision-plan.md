@@ -1,6 +1,15 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 같은 gateway 복귀와 배치 승인 완료
+## v0.829 후속 현재 양 노드 실행 입력과 source 연결 준비 완료
+
+2026-11-06 · [계약](source-transport-preparation.md) · [검증](../evidence/source-transport-preparation-2026-11-06.json).
+source 조회 시간 초과를 자격/권한 문제로 확대하지 않고 교체 전 Pod IP와 현재 Service/endpoint를 대조했다.
+새 원래 수명용 연결 입력만 준비하며 source ID·키·epoch·원문과 기존 live 객체는 보존한다. 실제 GET12개·파일119개 불변이다.
+같은 설치2개의 layout/native 키/CNI 최초 준비·임시 객체4개 UID 정리와 관련432통과를 완료했다.
+다음은 원래 paired bootstrap/관측 S1·이미지/접근→같은 GPU 비영 중앙 정산·지원 다중노드P1→동일P2→P3/고정RC다.
+완료된 최초 입력 준비나 사고/source/driver·재승인/gateway 복귀를 다음 gate로 반복하지 않는다. 실제 GPU 정산 수용은 남아 있다.
+
+## v0.829 후속 이력 같은 gateway 복귀와 배치 승인 완료
 
 2026-11-06 · [복귀 계약](completed-gateway-maintenance-resume.md) · [검증](../evidence/gateway-partial-successor-2026-11-06.json).
 같은 Deployment/원래 부분 발행 이력을 보존해 현재 schema 설정과 제한된 기동 예산으로 복귀했다.
