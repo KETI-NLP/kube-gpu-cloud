@@ -88,6 +88,79 @@ def test_closed_fail_policy_has_no_namespace_exemption_or_gpu_alias_gap(maintena
     assert max(len(o["metadata"]["name"]) for o in p["objects"]) <= 63
 
 
+@pytest.mark.parametrize(
+    "fault",
+    [
+        None,
+        "policy",
+        "binding",
+        "terminating",
+        "unbound",
+        "alias",
+        "renamed-binding",
+        "pagination",
+        "remaining",
+        "kind",
+        "api",
+        "duplicate",
+        "uid",
+        "revision",
+        "denied",
+    ],
+)
+def test_current_complete_maintenance_inventory_is_not_cached_admission_or_return_authority(fault):
+    rows = {}
+    saved, calls = [], []
+    for kind, resource in guard.RESOURCES.items():
+        row = dict(
+            apiVersion=guard.GROUP + "/v1",
+            kind=kind,
+            metadata=dict(name="unrelated", uid=str(uuid4()), resourceVersion="1"),
+            spec={},
+        )
+        value = dict(apiVersion=guard.GROUP + "/v1", kind=kind + "List", metadata={}, items=[row])
+        rows[guard.API + resource] = value
+    policy, binding = (r["items"][0] for r in rows.values())
+    if fault in {"policy", "unbound", "terminating"}:
+        policy["metadata"]["name"] = guard.PREFIX + "TEST"
+        if fault == "unbound":
+            list(rows.values())[1]["items"] = []
+        if fault == "terminating":
+            policy["metadata"]["deletionTimestamp"] = "TEST"
+    elif fault == "binding":
+        binding["metadata"]["name"] = guard.PREFIX + "TEST-bind"
+    elif fault == "alias":
+        policy["metadata"]["annotations"] = {guard.GENERATION: "TEST"}
+    elif fault == "renamed-binding":
+        binding["spec"]["policyName"] = guard.PREFIX + "TEST"
+    elif fault in {"pagination", "remaining"}:
+        list(rows.values())[0]["metadata"] = (
+            {"continue": "TEST"} if fault == "pagination" else {"remainingItemCount": 1}
+        )
+    elif fault in {"kind", "api"}:
+        list(rows.values())[0]["kind" if fault == "kind" else "apiVersion"] = "TEST"
+    elif fault == "duplicate":
+        list(rows.values())[0]["items"].append(copy.deepcopy(policy))
+    elif fault in {"uid", "revision"}:
+        policy["metadata"].pop("uid" if fault == "uid" else "resourceVersion")
+
+    def request(method, path):
+        calls.append((method, path))
+        assert method == "GET"
+        if fault == "denied":
+            raise PermissionError("TEST list denied")
+        return rows[path]
+
+    api = SimpleNamespace(request=request)
+    if fault is None:
+        assert guard.check_admission_open(api, lambda n, v: saved.append((n, v))) is None
+        assert len(calls) == len(saved) == 2
+        # A later maintenance transition must be read, never reuse the prior result.
+        policy["metadata"]["name"] = guard.PREFIX + "TEST"
+    with pytest.raises((ValueError, PermissionError)):
+        guard.check_admission_open(api, lambda n, v: saved.append((n, v)))
+
+
 @pytest.mark.parametrize("field", ["objects", "generation", "cluster_uid", "scope", "extra"])
 def test_mutation_cannot_be_self_rehashed_into_another_scope(maintenance_plan, field):
     value = copy.deepcopy(maintenance_plan)
@@ -302,6 +375,156 @@ def test_cleanup_never_deletes_foreign_replacement(tmp_path, maintenance_plan):
         with pytest.raises(ValueError):
             guard.remove(j, r, p)
         assert not r.deletes
+    finally:
+        j.close()
+
+
+@pytest.mark.parametrize(
+    "fault",
+    [
+        None,
+        "missing-intent",
+        "missing-receipt",
+        "drift",
+        "replacement",
+        "authority",
+        "namespace",
+        "lock",
+    ],
+)
+def test_removed_inspection_requires_original_delete_receipts_and_current_state_without_writes(
+    tmp_path, maintenance_plan, fault
+):
+    p, r = maintenance_plan, Remote()
+    j = journal(tmp_path, p)
+    install(j, r, p)
+    guard.remove(j, r, p)
+    head = j.head
+    j.close()
+    j = journal(tmp_path, p)
+    try:
+        obj = p["objects"][1]
+        marker = "maintenance-delete-" + digest(object_key(obj))
+        if fault in {"missing-intent", "missing-receipt"}:
+            suffix = "-absent" if fault == "missing-receipt" else ""
+            (j.directory / ("intent-" + marker + suffix + ".json")).unlink()
+        elif fault == "drift":
+            (j.directory / ("intent-" + marker + ".json")).write_bytes(canonical({"TEST": True}))
+        elif fault == "replacement":
+            r.objects[tuple(object_key(obj))] = dict(
+                obj, metadata=dict(obj["metadata"], uid=str(uuid4()))
+            )
+        elif fault == "authority":
+            r.allowed = False
+        elif fault == "namespace":
+            r.preserve = False
+        elif fault == "lock":
+            (j.directory / "install.lock").rename(j.directory / "original.lock")
+            (j.directory / "install.lock").touch(mode=0o600)
+        before = {f.name: f.read_bytes() for f in j.directory.iterdir() if f.is_file()}
+        if fault is None:
+            result = guard.verify_removed(j, r, p)
+            assert result["original_removal_verified"] and len(result["objects_API_absent"]) == 2
+            assert all(
+                result[k] is False
+                for k in (
+                    "physical_return_verified",
+                    "settlement_authorized",
+                    "old_Unknown_released",
+                )
+            )
+        else:
+            with pytest.raises((ValueError, OSError)):
+                guard.verify_removed(j, r, p)
+        assert j.head == head and r.posts == 2 and len(r.deletes) == 2
+        assert {f.name: f.read_bytes() for f in j.directory.iterdir() if f.is_file()} == before
+    finally:
+        j.close()
+
+
+@pytest.mark.parametrize("command", ["verify-removed", "probe-open"])
+def test_official_removed_cli_inspects_existing_history_and_only_dry_runs(
+    tmp_path, maintenance_plan, monkeypatch, capsys, command
+):
+    p, r = maintenance_plan, Remote()
+    j = journal(tmp_path, p)
+    install(j, r, p)
+    guard.remove(j, r, p)
+    (j.directory / guard.PLAN).write_bytes(canonical(p))
+    (j.directory / guard.PLAN).chmod(0o600)
+    j.close()
+    modes = []
+
+    def probe(namespace, image, mode):
+        assert namespace == "test-system" and image == "TEST-image:fixed"
+        modes.append(mode)
+        return dict(
+            mode=mode, dry_run_accepted=True, maintenance_denial=False, actual_Pod_created=False
+        )
+
+    def request(method, path):
+        assert method == "GET"
+        kind = next(k for k, resource in guard.RESOURCES.items() if path == guard.API + resource)
+        return dict(apiVersion=guard.GROUP + "/v1", kind=kind + "List", metadata={}, items=[])
+
+    r.probe, r.request, r.close = probe, request, lambda: None
+    monkeypatch.setattr(guard, "Remote", lambda *_: r)
+    assert (
+        guard.main(
+            [
+                command,
+                "--directory",
+                str(j.directory),
+                "--kubeconfig",
+                "TEST",
+                "--plan-sha256",
+                p["plan_sha256"],
+                "--probe-namespace",
+                "test-system",
+                "--probe-image",
+                "TEST-image:fixed",
+            ]
+        )
+        == 0
+    )
+    value = json.loads(capsys.readouterr().out)
+    assert modes == ([] if command == "verify-removed" else ["cpu", "gpu", "scoped", "init-gpu"])
+    assert value.get("original_removal", value)["settlement_authorized"] is False
+    assert r.posts == len(r.deletes) == 2
+
+
+@pytest.mark.parametrize("lost", ["before", "after"])
+def test_removed_inspection_cannot_complete_uncertain_delete_or_resend_it(
+    tmp_path, maintenance_plan, lost
+):
+    p, r = maintenance_plan, Remote()
+    j = journal(tmp_path, p)
+    install(j, r, p)
+    r.delete_lost = lost
+    try:
+        with pytest.raises(TimeoutError):
+            guard.remove(j, r, p)
+    finally:
+        j.close()
+    r.delete_lost = None
+    j = journal(tmp_path, p)
+    try:
+        before = {f.name: f.read_bytes() for f in j.directory.iterdir() if f.is_file()}
+        with pytest.raises(ValueError, match="ExactArtifactPrivateFileRequired"):
+            guard.verify_removed(j, r, p)
+        assert len(r.deletes) == 1
+        assert {f.name: f.read_bytes() for f in j.directory.iterdir() if f.is_file()} == before
+        if lost == "before":
+            with pytest.raises(ValueError, match="PilotMaintenanceDeletePendingNoRetry"):
+                guard.remove(j, r, p)
+            assert len(r.deletes) == 1
+        else:
+            guard.remove(
+                j, r, p
+            )  # Original first DELETE is GET-only; only second object is deleted.
+            assert (
+                len(r.deletes) == 2 and guard.verify_removed(j, r, p)["original_removal_verified"]
+            )
     finally:
         j.close()
 

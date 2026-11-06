@@ -115,6 +115,8 @@ class Journey:
         self.lose, self.before = lose, before
         self.network_calls = []
         self.network_fault = None
+        self.maintenance_at = None
+        self.maintenance_checks = 0
         self.web = TestClient(case[5])
         self.owner = Client(
             "https://fixture.invalid",
@@ -139,6 +141,42 @@ class Journey:
         self.network_calls.append((request.method, request.url.path))
         api = self.case[2]
         path = request.url.path
+        if path in {
+            "/apis/admissionregistration.k8s.io/v1/validatingadmissionpolicies",
+            "/apis/admissionregistration.k8s.io/v1/validatingadmissionpolicybindings",
+        }:
+            assert request.method == "GET"
+            kind = (
+                "ValidatingAdmissionPolicy"
+                if path.endswith("validatingadmissionpolicies")
+                else "ValidatingAdmissionPolicyBinding"
+            )
+            items = []
+            if kind == "ValidatingAdmissionPolicy":
+                self.maintenance_checks += 1
+                if self.maintenance_at == -1:
+                    return httpx.Response(403, json={"error": {"code": "Forbidden"}})
+                if self.maintenance_at == self.maintenance_checks:
+                    items = [
+                        dict(
+                            apiVersion="admissionregistration.k8s.io/v1",
+                            kind=kind,
+                            metadata=dict(
+                                name="gpu-platform-maintenance-TEST",
+                                uid=str(uuid4()),
+                                resourceVersion="1",
+                            ),
+                        )
+                    ]
+            return httpx.Response(
+                200,
+                json=dict(
+                    apiVersion="admissionregistration.k8s.io/v1",
+                    kind=kind + "List",
+                    metadata={},
+                    items=items,
+                ),
+            )
         if request.method == "GET" and "/networkpolicies/" not in path:
             code, value = api.request("GET", path)
             if (
@@ -256,6 +294,50 @@ def test_actual_response_binding_and_worker_at_most_once(h, journey):
     assert h.token.encode() not in b"".join(p.read_bytes() for p in journey.output.iterdir())
     assert h.operator.encode() not in b"".join(p.read_bytes() for p in journey.output.iterdir())
     assert not query(h, "SELECT * FROM control.usage_intervals")
+
+
+@pytest.mark.parametrize(
+    "checkpoint,post_count,patch_count,state",
+    [
+        (1, 0, 0, "Draft"),
+        (2, 1, 0, "Reserved"),
+        (3, 2, 0, "ExecutionPending"),
+        (4, 2, 1, "ExecutionPending"),
+        (5, 3, 1, "ExecutionPending"),
+    ],
+)
+def test_maintenance_between_steps_stops_next_effect_without_releasing_unknown_prefix(
+    h, journey, checkpoint, post_count, patch_count, state
+):
+    journey.maintenance_at = checkpoint
+    with pytest.raises(ValueError, match="PilotMaintenanceRejected"):
+        journey.run()
+    assert len(posts(journey)) == post_count
+    assert sum(m == "PATCH" for m, _ in journey.network_calls) == patch_count
+    assert journey.owner.serving_deployment(journey.case[0]["id"])["state"] == state
+    assert not journey.case[4].once()
+    assert not query(h, "SELECT * FROM control.usage_intervals")
+    assert not query(h, "SELECT * FROM control.ledger")
+    holds = query(h, "SELECT state FROM control.credit_holds")
+    expected = [] if checkpoint == 1 else ["Held"] if checkpoint == 2 else ["Held", "Released"]
+    assert sorted(row["state"] for row in holds) == expected
+    assert not json.loads((journey.output / "stopped.json").read_bytes())["automatic_release"]
+    before = list(journey.calls), list(journey.network_calls)
+    with pytest.raises(FileExistsError):
+        journey.run()
+    assert (journey.calls, journey.network_calls) == before
+
+
+def test_maintenance_inventory_permission_denial_cannot_mean_open_or_reserve(h, journey):
+    journey.maintenance_at = -1
+    with pytest.raises(ApiError) as error:
+        journey.run()
+    assert error.value.status == 403
+    assert not posts(journey) and not query(h, "SELECT * FROM control.credit_holds")
+    assert journey.owner.serving_deployment(journey.case[0]["id"])["state"] == "Draft"
+    stopped = json.loads((journey.output / "stopped.json").read_bytes())
+    assert stopped["stage"] == "maintenance-before-reserve" and stopped["http_status"] == 403
+    assert not stopped["automatic_retry"] and not stopped["automatic_release"]
 
 
 @pytest.mark.parametrize(

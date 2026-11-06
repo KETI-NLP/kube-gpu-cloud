@@ -31,11 +31,53 @@ RESOURCES = {
 PLAN = "maintenance.json"
 LIMIT = 4 * 1024 * 1024
 NAME = re.compile(r"[a-z0-9](?:[-a-z0-9.]{0,251}[a-z0-9])?\Z")
+PREFIX = "gpu-platform-maintenance-"
+GENERATION = "gpu-platform.dev/maintenance-generation"
 
 
 def check(value):
     if not value:
         raise ValueError("PilotMaintenanceRejected")
+
+
+def check_admission_open(api, save):
+    """GET-only maintenance inventory, not a launch lease or return evidence.
+
+    Reject even an unbound/terminating original policy: installation or removal
+    may be in progress. Read both complete inventories; a missing item from a
+    paginated, denied or malformed response cannot mean maintenance has ended.
+    Other admission policies still apply at the actual server CREATE.
+    """
+    for kind, resource in RESOURCES.items():
+        value = api.request("GET", API + resource)
+        check(type(value) is dict)
+        check(value.get("apiVersion") == GROUP + "/v1" and value.get("kind") == kind + "List")
+        check(type(value.get("items")) is list and type(value.get("metadata")) is dict)
+        check(not value["metadata"].get("continue"))
+        check(value["metadata"].get("remainingItemCount", 0) == 0)
+        save(resource, value)
+        names = set()
+        for row in value["items"]:
+            check(type(row) is dict and type(row.get("metadata")) is dict)
+            check(row.get("apiVersion") == GROUP + "/v1" and row.get("kind") == kind)
+            meta = row["metadata"]
+            check(
+                all(
+                    type(meta.get(k)) is str and meta[k] for k in ("name", "uid", "resourceVersion")
+                )
+            )
+            check(meta["name"] not in names)
+            names.add(meta["name"])
+            annotations = meta.get("annotations", {})
+            check(type(annotations) is dict)
+            check(type(row.get("spec", {})) is dict)
+            policy = row.get("spec", {}).get("policyName", "")
+            check(type(policy) is str)
+            check(
+                not meta["name"].startswith(PREFIX)
+                and GENERATION not in annotations
+                and not policy.startswith(PREFIX)
+            )
 
 
 def build(cluster_uid, subject, namespaces, generation, runtime_class):
@@ -253,6 +295,50 @@ def remove(journal, remote, plan):
     return dict(objects_API_absent=absent, physical_return_verified=False)
 
 
+def verify_removed(journal, remote, plan):
+    """Original removal receipts plus current GETs, never resource release.
+
+    Missing DELETE responses must first be reconciled by remove's existing
+    GET-only path. This inspection cannot manufacture a completed intent.
+    """
+    remote.guard([])
+    absent = []
+    for obj in reversed(plan["objects"]):
+        journal_current(journal)
+        key = object_key(obj)
+        rows = journal.rows("Created", key)
+        check(len(rows) == 1)
+        uid = rows[0]["uid"]
+        marker = "maintenance-delete-" + digest(key)
+        for step, body in (
+            (marker, dict(key=key, uid=uid, plan_sha256=plan["plan_sha256"])),
+            (marker + "-absent", dict(key=key, uid=uid)),
+        ):
+            record = unique_json(
+                read_private(journal.directory / ("intent-" + step + ".json"), maximum=LIMIT)
+            )
+            check(
+                record
+                == dict(
+                    contract=CONTRACT,
+                    operator_plan_sha256=plan["plan_sha256"],
+                    step=step,
+                    body=body,
+                )
+            )
+        check(remote.get(key) is None)
+        absent.append(dict(key=key, uid=uid))
+    remote.guard([])
+    journal_current(journal)
+    return dict(
+        objects_API_absent=absent,
+        original_removal_verified=True,
+        physical_return_verified=False,
+        settlement_authorized=False,
+        old_Unknown_released=False,
+    )
+
+
 class Remote(Kubernetes):
     def __init__(self, kubeconfig, plan, *, runner=subprocess.run):
         self.plan = plan
@@ -327,6 +413,10 @@ class Remote(Kubernetes):
             ]
         )
         return unique_json(raw) if raw.strip() else None
+
+    def request(self, method, path):
+        check(method == "GET" and path in {API + r for r in RESOURCES.values()})
+        return super().get(path)
 
     def dry_run(self, body):
         return self.create(body, dry_run=True)
@@ -427,7 +517,10 @@ class Remote(Kubernetes):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["prepare", "install", "verify", "remove", "probe"])
+    parser.add_argument(
+        "command",
+        choices=["prepare", "install", "verify", "remove", "verify-removed", "probe", "probe-open"],
+    )
     parser.add_argument("--directory", type=Path, required=True)
     parser.add_argument("--kubeconfig", required=True)
     parser.add_argument("--plan-sha256")
@@ -470,8 +563,15 @@ def main(argv=None):
                 result = verify(journal, remote, plan)
             elif args.command == "remove":
                 result = remove(journal, remote, plan)
+            elif args.command == "verify-removed":
+                result = verify_removed(journal, remote, plan)
             else:
-                verify(journal, remote, plan)
+                opening = args.command == "probe-open"
+                if opening:
+                    verify_removed(journal, remote, plan)
+                    check_admission_open(remote, lambda *_: None)
+                else:
+                    verify(journal, remote, plan)
                 result = dict(
                     probes=[
                         remote.probe(args.probe_namespace, args.probe_image, mode)
@@ -479,7 +579,12 @@ def main(argv=None):
                     ]
                 )
                 check(result["probes"][0]["dry_run_accepted"])
-                check(all(p["maintenance_denial"] for p in result["probes"][1:]))
+                if opening:
+                    check(all(p["dry_run_accepted"] for p in result["probes"]))
+                    check_admission_open(remote, lambda *_: None)
+                    result["original_removal"] = verify_removed(journal, remote, plan)
+                else:
+                    check(all(p["maintenance_denial"] for p in result["probes"][1:]))
         print(canonical(result).decode())
         return 0
     except (ValueError, TypeError, KeyError, OSError, subprocess.SubprocessError) as error:

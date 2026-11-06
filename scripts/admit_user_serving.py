@@ -41,6 +41,7 @@ from gpu_platform_contracts.user_serving import UserServingDraft, serving_plan  
 from gpu_platform_contracts.workloads import Contract, PolicySnapshot  # noqa: E402
 from pydantic import create_model  # noqa: E402
 
+from scripts.pilot_maintenance_admission import check_admission_open  # noqa: E402
 from scripts.release_pilot_kubernetes_bundle import (  # noqa: E402
     _write_new,
 )
@@ -465,6 +466,8 @@ def admit(
             if before_effect is not None:
                 stage = "originals-before-" + name
                 check(before_effect() is None)
+            stage = "maintenance-before-" + name
+            check_admission_open(network, lambda part, value: save(stage + "-" + part, value))
             stage = name
             if name == "start":
                 check(datetime.fromisoformat(group["start_before"]) > clock())
@@ -504,8 +507,28 @@ def admit(
         route = bind_route(group, draft, policy, route_pins, now=clock())
         save("bound-route", route)
         stage = "network"
+        network_checkpoint = 0
+
+        def before_network_effect():
+            nonlocal network_checkpoint
+            if before_effect is not None:
+                check(before_effect() is None)
+            network_checkpoint += 1
+            check_admission_open(
+                network,
+                lambda part, value: save(
+                    f"maintenance-before-network-{network_checkpoint}-" + part, value
+                ),
+            )
+
         prepare_network(
-            network, group, route_pins, policy_hashes, save, clock, before_effect=before_effect
+            network,
+            group,
+            route_pins,
+            policy_hashes,
+            save,
+            clock,
+            before_effect=before_network_effect,
         )
         registered = mutate(
             "route",

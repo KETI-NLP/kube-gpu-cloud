@@ -1,6 +1,25 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-04 현재 양 노드966 비활성 설치와 실제 도구 읽기
+## 2026-11-06 현재 유지보수 사전 검사와 종료 조회
+
+[계약과 공식 명령](../../design/maintenance-admission-exit.md) · [검증](../../evidence/maintenance-admission-exit-2026-11-06.json).
+최종 관련3전체파일 고유225수집/실행/통과·신규33이다. 첫225의223통과/시험 단언2실패 뒤,
+제품은 유지하고 파일 오류 형식 단언만 보정해 유지보수 전체71을 재검증했다. 공통154+최종71이며296회로 합산하지 않는다.
+각 실행 경고2·최종 실패/오류/skip/중복0·2,468 source SHA·Ruff/format4·mypy2다. 전체 저장소 수집/전수는0이다.
+
+```bash
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=. \
+  .local/regression-python-system/bin/python -m pytest -q -p no:cacheprovider \
+  tests/test_admit_user_serving.py tests/test_pilot_maintenance_admission.py \
+  tests/test_runtime_first_serving.py
+```
+
+새 `/tmp` PostgreSQL만 사용하는 API 여정과 합성 Kubernetes/포트 시험이다. 실제 클러스터 수용으로 계산하지 않는다.
+별도의 실제 검증은 기존 원장/guard UID 확인·새 예약 전 거절·서버 dry-run4개이며, 실제 Pod/GPU/DB 변경은0이다.
+guard 삭제는 자동 안전 검토가 실행 전에 거절했고 원래2객체·GPU2/Credit780μC Unknown을 유지했다.
+다음은 명시 범위의 정책 철회·종료 확인과 기동 전 중단의 적격 중앙 복구 구현·경쟁/실패/재시작 검증이다.
+
+## 2026-11-04 이력 양 노드966 비활성 설치와 실제 도구 읽기
 
 [실제 범위·다음](../../design/incident-node-installation.md) · [검증](../../evidence/incident-node-installation-2026-11-04.json).
 검증된 동일7wheel을 재사용했다. 제품/script/TEST 변경·새 pytest 수집/실행/통과·새 전수는0이며,

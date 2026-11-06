@@ -1,5 +1,10 @@
 # 첫 배포 운영 반환 계약 — 승인과 구현 착수
 
+최신 [유지보수 사전 검사와 공식 종료 조회](maintenance-admission-exit.md)는 예약과 각 후속 효과 전에
+현재 guard를 검사하고, 원래 삭제 기록 기반 `verify-removed/probe-open`을 제공한다. 실제 조회와 서버 dry-run은
+수용했으나 정책 철회는 자동 안전 검토가 실행 전에 거절해 guard2를 유지했다. 새 GPU2/Credit780μC는 Unknown이며,
+이 사전 검사·정책 종료나 빈 bootstrap을 중앙 반환/정산 근거로 쓰지 않는다. 기동 전 중단의 적격 중앙 복구가 남아 있다.
+
 최신 실제 실행: [원래 S1 확보와 유지보수 차단](original-bootstrap-maintenance-cut.md) ·
 [검증](../evidence/original-bootstrap-maintenance-cut-2026-11-06.json).
 두 실제 원래 child의 전체 이미지 준비와 S1을 예약 전에 확보했다. 중앙 실행 요청 뒤 기존 유지보수 VAP가

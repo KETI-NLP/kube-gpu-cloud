@@ -1,5 +1,9 @@
 # 동일 개발 GPU 노드 재사용·유지보수 admission 가드
 
+2026-11-06 후속 [예약 전 검사와 공식 종료 조회](maintenance-admission-exit.md)에서
+`verify-removed/probe-open`을 추가하고 admission의 각 변경 전 현재 유지보수 목록을 확인한다.
+실제 원래 guard2는 자동 안전 검토가 삭제 실행을 거절해 유지 중이다. 아래 최초 설치/제안 당시 상태와 구분한다.
+
 2026-11-02 · 기반 `4a86068b` · v0.829 후속 / schema066.
 [실제 검증](../evidence/operating-same-node-maintenance-2026-11-02.json).
 

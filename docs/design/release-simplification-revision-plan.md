@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 실제 S1과 유지보수 종료 누락
+## v0.829 후속 현재 유지보수 사전 검사와 종료 조회
+
+[계약](maintenance-admission-exit.md) · [검증](../evidence/maintenance-admission-exit-2026-11-06.json).
+이미 있던 유지보수 차단을 예약 전에 놓치지 않도록 중앙/정책 효과 전 현재 목록 검사를 연결하고,
+원래 기록 기반 종료 확인·서버 dry-run 명령을 제공한다. 실제 사전 거절은 확인했지만 guard2 철회는
+자동 안전 검토가 실행 전에 거절해 정확한 전역 범위 확인을 요청했다. 독립적인 기동 전 중단의 중앙 복구 구현은 계속한다.
+GPU2/Credit780μC Unknown을 timeout/SQL/빈 S1로 해제하지 않고 이전 종결 사고·driver/reset/reboot는 반복하지 않는다.
+
+## v0.829 후속 이력 실제 S1과 유지보수 종료 누락
 
 2026-11-06 · [계약과 실패](original-bootstrap-maintenance-cut.md) · [검증](../evidence/original-bootstrap-maintenance-cut-2026-11-06.json).
 실제 원래 child2개에서 전체 이미지/S1을 예약 전에 확보했지만, 남아 있던 유지보수 정책의 GPU Pod 거절을

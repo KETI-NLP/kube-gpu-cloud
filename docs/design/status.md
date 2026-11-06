@@ -1,4 +1,26 @@
-# v0.829 후속 실제 원래 S1 확보와 유지보수 차단 확인
+# v0.829 후속 유지보수 사전 차단과 공식 종료 조회
+
+2026-11-06 · 기반 `8116b7d4` · 중앙 `f6f4b9d8` / schema068 유지.
+[계약과 명령](maintenance-admission-exit.md) · [검증](../evidence/maintenance-admission-exit-2026-11-06.json).
+예약·prepare·각 정책 CAS·route·start 직전에 현재 유지보수 목록을 확인하도록 연결했다.
+권한 거절/불완전 목록/진행 중 설치·철회는 다음 효과를 막고 이미 생긴 예약·보류는 자동 해제하지 않는다.
+공식 `verify-removed`와 `probe-open`을 추가했다. 원래 삭제 기록과 현재 조회를 사용하며 native/반환 권한이 아니다.
+
+관련3전체파일의 최종 고유 **225수집/실행/통과·신규33·실패/오류/skip/중복0**이다.
+첫225의 시험 단언2실패를 보정하고 유지보수 전체71을 재검증해 공통154+최종71로 수용했다.
+두 실행296회를 합산하지 않는다. 고정2,468 SHA·Ruff/format4·mypy2·감사58참조를 대조했다. 이번 전체 수집/전수는0이다.
+
+실제 새 사전 검사는 현재 guard를 예약 전에 거절했다. 공식 원장 검증과 서버 dry-run4개에서
+CPU만 허용·GPU/scoped/init-GPU는 거절했다. 실제 Pod/호스트/GPU/DB 변경0·선택35테이블 불변이다.
+정책2개 철회는 자동 안전 검토가 프로세스 생성 전에 거절했다. 우회하지 않았고 정확한 전역 영향의 확인을 요청했다.
+guard2는 현재 그대로이며 더 높은 kubeconfig 문제가 아니다.
+
+새 group의 GPU2/Credit780μC Unknown은 유지한다. grant1건/원래 generation1·취소 workload generation2와
+기동 전 운영 pin/return/report/settlement 각0을 공식 GET/READ ONLY로 대조했다. NoGrantIssued나 빈 S1로 해제하지 않는다.
+이전 사고는 종결 상태를 유지한다. 다음은 정확한 guard 철회·종료 확인과 독립적인 기동 전 중단의
+적격 중앙 복구 구현/시험→같은 GPU 정상 비영 정산·지원 다중노드 P1→동일P2→P3/RC다. 첫 배포판은 미완료다.
+
+## v0.829 후속 이력 실제 원래 S1 확보와 유지보수 차단 확인
 
 2026-11-06 · 기반 `53e05c39` · 중앙 `f6f4b9d8` / schema068 유지.
 [실제 실행과 실패 처리](original-bootstrap-maintenance-cut.md) · [검증](../evidence/original-bootstrap-maintenance-cut-2026-11-06.json).
