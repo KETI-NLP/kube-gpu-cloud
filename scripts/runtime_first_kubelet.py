@@ -232,6 +232,8 @@ class OriginalFirstKubelet:
     def activate(self):
         self._activation_owner()
         self._input_current()
+        if self.original_s1 is not None:
+            self.original_s1.require_host_launch_allowed()
         check(not self.activation_attempted)
         self.custody.current()
         check(self.custody.actor == identity(self.value["actor"]))
@@ -263,6 +265,8 @@ class OriginalFirstKubelet:
     def start(self, fresh):
         self._activation_owner()
         self._input_current()
+        if self.original_s1 is not None:
+            self.original_s1.require_host_launch_allowed()
         check(self.activation_attempted and not self.start_attempted)
         check(type(fresh) is KernelProcessHandle)
         self.custody.current()

@@ -1,6 +1,15 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 보존 API 실제 공급 뒤 반환 근거 연결
+## v0.829 후속 현재 원래 S1 새 실행 거절과 실제 적용 연결
+
+[계약·다음](incident-native-retirement.md) · [검증](../evidence/incident-native-retirement-2026-11-06.json).
+원래 S1과 현재 사고/custody를 결속한 deny-only 표식을 새 host intent와 동일 writer lock으로 연결했다.
+관련263통과/신규44·실제 원문2개24,576바이트 read-only 대조이며 새 코드 노드 공급/표식은0이다.
+거절·부분 실패 보존은 과거 종료/GPU 반환을 증명하지 않는다. GPU2/Credit780μC Unknown·기존 회계/guard는 유지한다.
+다음은 같은 source-bound 설치 공급/실제 거절·적격 현재 자원/장치 재수용·기존 독립 중앙 결정이다.
+이후 정상 비영 GPU·다중노드 P1→동일P2→P3/고정RC로 마친다. 이전 접수/중앙 공급·driver 연구를 반복하지 않는다.
+
+## v0.829 후속 이력 보존 API 실제 공급 뒤 반환 근거 연결
 
 [실제 공급과 다음](incident-custody-installed-supply.md) · [검증](../evidence/incident-custody-installed-supply-2026-11-06.json).
 참조 API/CLI를 같은 중앙에 공급하고 원래 참조 보존·같은 key 재생을 수용했다. 기존4 Deployment/Secret UID와

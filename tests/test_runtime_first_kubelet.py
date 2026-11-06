@@ -72,6 +72,44 @@ def test_original_recovery_delegation_has_no_new_admission_or_creation_gate(
     assert not result["physical_release_verified"]
 
 
+@pytest.mark.parametrize("stage", ["activate", "start"])
+def test_original_pre_native_denial_blocks_new_frontend_not_owned_cleanup(
+    driver, monkeypatch, stage
+):
+    from types import SimpleNamespace
+
+    from gpu_platform_agent.incident_native_retirement import NAME
+    from gpu_platform_agent.nri_s1_install_journal import S1InstallJournal
+    from gpu_platform_agent.runtime_gpu_host_runtime import _journal_inputs
+
+    old, _, construct = driver
+    args = _journal_inputs(module.inputs(old.value)[1])
+    writer = S1InstallJournal(**args)
+    reader = S1InstallJournal(**args, read_only=True)
+    owner = construct(original_s1=reader)
+    effects = []
+    monkeypatch.setattr(module, "run", lambda *_a, **_k: effects.append("TEST route") or 0)
+    try:
+        if stage == "start":
+            owner.activate()  # TEST only; no real node/frontend effect.
+        before = list(effects)
+        marker = Path(args["directory"]) / NAME
+        marker.write_bytes(b"TEST incomplete deny marker; not authority")
+        with pytest.raises(ValueError, match="IncidentNativeAdmissionRetired"):
+            owner.activate() if stage == "activate" else owner.start(owner.kubelet)
+        assert effects == before and not owner.start_attempted
+        owner.manager = SimpleNamespace(
+            cleanup_original=lambda: dict(physical_release_verified=False), close=lambda: None
+        )
+        assert owner.cleanup_original() == dict(physical_release_verified=False)
+    finally:
+        # Only simulated route state above; no original kernel restoration claim.
+        owner.restoration_checked = True
+        owner.close()
+        reader.close()
+        writer.close()
+
+
 @pytest.fixture
 def driver(pending_parent, first, prepared, whole, tmp_path):
     s = pending_parent

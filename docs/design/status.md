@@ -1,4 +1,22 @@
-# v0.829 후속 보존 참조 API 실제 공급과 중앙 기록
+# v0.829 후속 원래 S1 재실행 거절 구현과 실제 읽기 대조
+
+2026-11-06 · 기반 `7a8cbe83` · 중앙 `a1a76d6a` / schema068 · gateway `f6f4b9d8` 보존.
+[구현·한계·다음](incident-native-retirement.md) · [검증](../evidence/incident-native-retirement-2026-11-06.json).
+현재 사고/custody·원래 boot/준비 bytes·S1 원문/head/디렉터리 pin을 결속하는 deny-only 표식을 구현했다.
+새 host intent와 동일 SQLite writer lock으로 직렬화하고 exclusive·file/parent fsync·현재 권한 재검사를 사용한다.
+부분 실패는 거절로 보존하며 원래 SQLite/이력·응답·정리와 중앙 회계 경로는 바꾸지 않는다.
+
+관련8전체파일 **263수집/실행/통과·신규44·실패/오류/skip/중복0·경고2**다.
+고정2,473 source SHA·Ruff/format7·mypy4·새 `/tmp` DB 종료를 확인했다. 예비 결과는 미합산이고 전체 수집/전수0이다.
+실제 설치본 GET3·두 원래 S1 총24,576바이트/hash/header/head/boot/pin을 read-only로 대조했다.
+새 코드의 노드 공급·표식 발행은 아직0이다. 실제 반환/fence·장치 재수용·사고 종결/정산 수용이 아니다.
+호스트/GPU 변경0·선택35테이블 동일·GPU2/Credit780μC Unknown·중앙3 Ready/사용자 worker0·guard2는 그대로다.
+
+다음 **P1-O3/R2**는 같은 source-bound 설치 공급·원래 시도 거절 실제 검증과 적격 현재 종료/자원·장치
+재수용 근거 연결→기존 독립 중앙 결정/보류 처리다. 이후 정상 GPU 비영 정산·다중노드 P1→동일P2→P3/RC다.
+완료한 접수/참조 공급·이전 종결 사고·source/driver/reset/reboot를 반복하지 않는다. 첫 배포판은 미완료다.
+
+## v0.829 후속 이력 보존 참조 API 실제 공급과 중앙 기록
 
 2026-11-06 · 중앙 제품 `a1a76d6a` / schema068 · gateway `f6f4b9d8` 보존.
 [실제 공급과 다음 조건](incident-custody-installed-supply.md) · [검증](../evidence/incident-custody-installed-supply-2026-11-06.json).

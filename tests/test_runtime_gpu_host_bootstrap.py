@@ -472,6 +472,7 @@ def test_bootstrap_full_execution_retains_original_scope_and_paths(tmp_path, dec
 def bootstrap_host(port, monkeypatch, request):
     """Reuse original installer/PID1 fixture, no new fake host implementation."""
     import test_runtime_gpu_host_install as original_fixture
+    from gpu_platform_agent import incident_native_retirement
     from gpu_platform_agent import runtime_gpu_host_install as installer
 
     frame, state = port
@@ -501,7 +502,26 @@ def bootstrap_host(port, monkeypatch, request):
     monkeypatch.setattr(original_fixture, "S1InstallJournal", journal)
     monkeypatch.setattr(installer.OriginalGPUHostInstaller, "__init__", constructor)
     monkeypatch.setattr(bootstrap, "opened", token_opened)  # TEST root namespace projection only.
-    return request.getfixturevalue("host"), frame, state
+    host = request.getfixturevalue("host")
+
+    @contextmanager
+    def retirement_opened(path, *, directory):
+        # The original host fixture globally projects uid0 and one low FD.
+        # Keep this real private S1 directory outside that TEST projection;
+        # the production component still walks every ancestor without symlinks.
+        assert directory and path == str(host.journal.directory)
+        original = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        try:
+            fd = fcntl.fcntl(original, fcntl.F_DUPFD_CLOEXEC, 256)
+        finally:
+            os.close(original)
+        try:
+            yield fd
+        finally:
+            os.close(fd)
+
+    monkeypatch.setattr(incident_native_retirement, "opened", retirement_opened)
+    return host, frame, state
 
 
 def test_same_original_installer_bootstraps_without_canary_CREATE(bootstrap_host):

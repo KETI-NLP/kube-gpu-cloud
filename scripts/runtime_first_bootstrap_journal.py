@@ -97,6 +97,7 @@ class FirstBootstrapJournal:
     def current(self, *, require_empty=False):
         self._originals()
         check(type(require_empty) is bool and type(self.reader) is S1InstallJournal)
+        assert self.reader is not None
         directory = Path(self.args["directory"])
         with opened(str(directory.parent), directory=True) as parent:
             self.parent_pin.matches(parent)
@@ -105,6 +106,7 @@ class FirstBootstrapJournal:
         check(digest(self.reader.header) == self.header_sha256)
         state = self.reader.host_read()
         if require_empty:
+            self.reader.require_host_launch_allowed()
             check(state["operations"] == {} and state["event_head"] == self.initial_head)
         self._originals()
         return state

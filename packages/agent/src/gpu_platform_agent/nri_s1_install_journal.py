@@ -133,6 +133,7 @@ class S1InstallJournal:
         self.registered = copy.deepcopy(registered)
         self.admission_receipt_verified = False
         self.read_only = read_only
+        self.existing_only = existing_only
         self.directory = Path(directory)
         _private_directory(self.directory)
         path = self.directory / "s1-install.sqlite"
@@ -219,6 +220,12 @@ class S1InstallJournal:
 
     def close(self):
         self.c.close()
+
+    def require_host_launch_allowed(self):
+        """Deny-only current marker; never termination or GPU return evidence."""
+        from gpu_platform_agent.incident_native_retirement import require_launch_allowed
+
+        require_launch_allowed(self.directory)
 
     def _file_pin(self):
         fields = ("st_dev", "st_ino", "st_uid", "st_gid", "st_mode", "st_nlink")
@@ -953,6 +960,11 @@ class S1InstallJournal:
         self.c.execute("BEGIN IMMEDIATE")
         try:
             states, host, head = self._validate_full()
+            if not known:
+                # Same SQLite writer serialization as pre-native retirement:
+                # either FIRST intent wins (retirement refuses), or the durable
+                # marker wins (no new host intent/effect may start).
+                self.require_host_launch_allowed()
             self._host_prerequisites(states)
             check(not host or all(s["plan"] == plan for s in host.values()), "S1HostPlanChanged")
             old = host.get(role)

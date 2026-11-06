@@ -1,6 +1,29 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-06 현재 설치본 보존 API 공급과 실제 기록
+## 2026-11-06 현재 원래 S1 거절 구현과 실제 읽기 대조
+
+[계약·실제 범위·다음](../../design/incident-native-retirement.md) · [검증](../../evidence/incident-native-retirement-2026-11-06.json).
+최종 관련8전체파일263수집/실행/통과·신규44·실패/오류/skip/중복0·경고2다.
+수집/JUnit 고유 ID와2,473 source SHA 불변·Ruff/format7·mypy4·새 `/tmp` DB 종료를 확인했다.
+예비 신규37/2실패·40통과 및 초기 전체225통과/5실패/33fixture오류는 미합산이다. 전체 저장소 수집/전수는0이다.
+
+```bash
+GPU_PLATFORM_NATIVE_GO_MODCACHE="$PWD/.local/regression-cache/go-mod" \
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=. \
+  .local/regression-python-system/bin/python -B -m pytest -q -p no:cacheprovider \
+  tests/test_incident_native_retirement.py tests/test_runtime_first_bootstrap_journal.py \
+  tests/test_runtime_first_kubelet.py tests/test_runtime_gpu_host_bootstrap.py \
+  tests/test_runtime_gpu_host_runtime.py tests/test_nri_s1_install_journal.py \
+  tests/test_runtime_host_cri_custody.py tests/test_runtime_first_failure_recovery.py
+```
+
+새 `/tmp` PostgreSQL/API·실제 로컬 SQLite/파일/fsync·TEST host/kernel만 사용한다.
+삭제된 `/tmp` Go cache 대신 보존된 offline module cache를 사용했고 생산 경로의 보안을 완화하지 않았다.
+별도 실제 확인은 설치본 CLI GET3·두 helper/boot와 원래 S1 총24,576바이트/pin read-only 대조다.
+노드 공급/표식/호스트 쓰기/GPU 호출0·35테이블 동일·GPU2/Credit780μC Unknown과 guard2를 유지한다.
+다음 시험은 같은 설치 거절 코드 공급/실제 거절·적격 현재 자원/장치 재수용·기존 독립 중앙 결정이다.
+
+## 2026-11-06 이력 설치본 보존 API 공급과 실제 기록
 
 [범위와 다음](../../design/incident-custody-installed-supply.md) · [검증](../../evidence/incident-custody-installed-supply-2026-11-06.json).
 설치본 관련6전체파일443수집/실행/통과·신규0·실패/오류/skip/중복0·각 경고2다. 소스 package bridge 없이
