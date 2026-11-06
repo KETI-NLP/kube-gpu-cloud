@@ -11,9 +11,10 @@ GPU2/Credit780μC Unknown은 그대로다. [같은 중앙의 참조 API 공급�
 [두 노드 공급·공식 최초/재생](incident-native-installed-denial.md)을 완료했다. 설치본 관련263통과·표식2개·
 공식 명령8회·독립 readback을 수용했다. 기존 source119/S1 bytes/회계는 그대로다.
 새 설치의 지원 S1 거절은 옛 바이너리 전체의 fence나 현재 종료·자원/장치 재수용/반환 권위가 아니다.
-후속 [원래 S1 파일 쓰기 차단](incident-original-S1-write-fence.md)의 로컬 관련304통과와 실제 양 노드
-새 TEST 파일2개의 커널 lease/immutable·옛 SQLite 거절을 확인했다. 원래 S1에는 적용하지 않았고
-파일 차단 기법만 검증했다. 원래 파일 적용과 현재 실행/자원/장치 근거·독립 중앙 결정은 남아 있다.
+후속 [원래 S1 파일 쓰기 차단](incident-original-S1-write-fence.md)을
+[실제 공급·원래 inode2개 적용/재생](incident-original-S1-installed-fence.md)까지 완료했다.
+설치본304통과·공식 명령4회·옛967 writer의 EPERM과 원문/이력 보존을 확인했다.
+현재 GPU 실행/자원/장치 근거·독립 중앙 결정은 남아 있으며 파일 차단만으로 보류를 해제하지 않는다.
 다음은 이 현재 조건을 적격 기동 전 중단 복구 생산자/검증기와 기존 독립 중앙 결정에 연결하는 것이다.
 아래 원문 유실 사고는 이미 종결됐고 다시 열지 않는다. 완료한 이번 접수/retirement도 반복하지 않는다.
 

@@ -4,6 +4,10 @@
 [현재 상태](status.md) · [앞선 실제 거절 표식](incident-native-installed-denial.md) ·
 [검증](../evidence/incident-original-S1-write-fence-2026-11-06.json).
 
+후속 [정식 공급과 원래 파일 실제 차단](incident-original-S1-installed-fence.md)에서 새977파일 설치와
+원래 inode2개 적용·공식 명령4회·별도 재생2회를 완료했다. 아래 미공급/미적용 표시는 이력이다.
+파일 차단의 범위는 유지하며 현재 GPU 종료·장치 재수용·최종 사고 결정으로 승격하지 않는다.
+
 새 거절 표식을 모르는 옛 SQLite 실행 경로까지 막기 위해, 원래 S1 파일 하나의 쓰기를 커널에서
 차단하는 모듈과 실패·경쟁·재시작 시험을 구현했다. 두 실제 노드의 **새 TEST 파일**에서도 같은
 커널 동작을 확인했다. 원래 사고 파일에는 아직 적용하지 않았으며, 이 파일 차단만으로 GPU 실행

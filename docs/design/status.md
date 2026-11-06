@@ -1,23 +1,22 @@
 # 공용 GPU 플랫폼 현재 개발 상태
 
-2026-11-06 · 기반 `e544b937` / v0.829 후속 / DB schema068.
+2026-11-06 · 제품 `2cbf2907` / v0.829 후속 / DB schema068.
 첫 팀 사용 배포판은 **미완료**다. 현재 필수 작업은 **P1-O3/R2의 기동 전 중단 복구**다.
 [남은 전체 범위](../handoff/sol-development/04-remaining-work.md) ·
-[이번 원래 S1 쓰기 차단 구현](incident-original-S1-write-fence.md) ·
-[검증](../evidence/incident-original-S1-write-fence-2026-11-06.json).
+[이번 원래 S1 실제 쓰기 차단](incident-original-S1-installed-fence.md) ·
+[검증](../evidence/incident-original-S1-installed-fence-2026-11-06.json).
 
 ## 이번에 완료한 범위
 
-옛 실행 코드가 새 표식을 몰라도 원래 S1 파일 쓰기를 막는 모듈을 구현했다. 실제 read lease로 열린
-SQLite writer를 제외하고, durable intent 뒤 ext4 immutable만 추가하며 불확실한 setter는 재발행하지 않는다.
-관련9전체파일은 **304수집·304실행·304통과·신규41·실패/오류/skip/중복0·경고2**다.
-예비41/이전263은 더하지 않으며 이번 전체 저장소 수집/전수 실행은0이다.
+제품977파일·7wheel과 결속한 native 묶음을 offline 빌드해 두 노드에 비활성 설치했다.
+소스 bridge 없는 설치본 관련9전체파일은 **304수집·304실행·304통과·신규0·실패/오류/skip/중복0·경고2**다.
+앞선 소스304는 더하지 않으며 이번 전체 저장소 수집/전수 실행은0이다.
 
-실제 workstation1/Spark의 새 TEST 파일2개에서 열린 writer 거절·immutable/fsync·정확한 EPERM과
-별도 옛967 SQLite writer의 거절을 확인했다. 자기 TEST만 원복·삭제했고 원래 S1 bytes/head/flag·
-표식2개·source119·키·기존967/976설치/native/manifest는 보존했다.
-새 모듈은 자기 프로세스 메모리 시험만 했고 아직 배포물 공급/원래 S1 적용은 하지 않았다.
-파일 차단 기법의 수용이며 현재 GPU 실행 종료·자원 회수·장치 재수용/사고 정산 수용은 아니다.
+설치된 공식 명령4회로 원래 S1 inode2개를 실제 차단하고 별도 프로세스 재생2회를 확인했다.
+실제 read lease·내구 intent·immutable/fsync·EPERM과 옛967 코드의 쓰기 거절을 수용했다.
+원문24,576바이트/head/이력·표식2개·source119/키·967/976설치/native/manifest는 보존했다.
+임시4객체는 UID/RV 조건으로 정리하고 quota0·임시 자격 제거를 확인했다. immutable은 해제하지 않았다.
+이 파일 차단은 현재 GPU 실행 종료·자원 회수·장치 재수용/사고 정산 수용이 아니다.
 
 ## 실제 상태와 남은 조건
 
@@ -29,8 +28,8 @@ SQLite writer를 제외하고, durable intent 뒤 ext4 immutable만 추가하며
 
 다음 개발·시험은 아래 순서다.
 
-1. 검증한 S1 파일 차단을 source-bound 배포물로 공급·원래 inode에 적용/검증하고, 원래 기동 전 종료와
-   **현재 실행 종료·자원 회수·장치 재수용**의 적격 생산자/검증기를 연결한다.
+1. 완료한 원래 S1 파일 차단과 원래 기동 전 종료를 **현재 실행 종료·자원 회수·장치 재수용**의
+   적격 생산자/검증기에 연결한다. 완료한 공급·파일 차단이나 driver/reset/reboot를 반복하지 않는다.
    새 gate의 거절·표식·빈 S1·Pod/parent 부재만으로 이를 대신하지 않는다. 권한 철회·boot/장치 불일치·
    실패/경쟁·응답 유실·재시작을 검증하며, 과거 kernel/driver 영수증을 새 사고에 재사용하지 않는다.
 2. 기존 독립 중앙 사고 결정과 원자 회계·감사로 해당 보류만 처리한다. 그 전에는 Unknown을 유지한다.

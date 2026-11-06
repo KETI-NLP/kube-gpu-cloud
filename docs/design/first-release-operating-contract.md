@@ -1,5 +1,10 @@
 # 첫 배포 운영 반환 계약 — 승인과 구현 착수
 
+최신 [원래 S1 파일 차단의 실제 공급과 적용](incident-original-S1-installed-fence.md)에서977파일의
+두 노드 비활성 설치·원래 inode2개 차단·공식 명령4회/별도 재생2회를 수용했다. 원문/이력/source/키·중앙 회계는 보존했다.
+이는 파일 쓰기 차단이며 현재 GPU 실행 종료·장치 재수용·최종 사고 결정은 아니다.
+다음은 현재 기동 전 중단의 적격 실행/자원/장치 근거와 기존 독립 중앙 결정이며 GPU2/Credit780μC Unknown은 유지한다.
+
 최신 [이번 기동 전 중단 사고 접수와 보존 참조](incident-pre-native-custody.md)에서 공식 접수와 원래 attempt의
 영구 거절·중앙 node quarantine을 실제 수용했다. GPU2/Credit780μC Unknown과 기존 회계는 유지한다.
 [보존 참조 API 실제 공급](incident-custody-installed-supply.md)으로 같은 중앙에 API/CLI를 공급하고 원래 참조와

@@ -1,6 +1,17 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-06 현재 원래 S1 파일 쓰기 차단과 실제 TEST 검증
+## 2026-11-06 현재 설치본 검증과 원래 S1 실제 차단
+
+[실제 범위와 다음](../../design/incident-original-S1-installed-fence.md) · [검증](../../evidence/incident-original-S1-installed-fence-2026-11-06.json).
+동일9전체파일을 소스 bridge 없는977 설치본에서304수집/실행/통과·신규0·실패/오류/skip/중복0·경고2로
+검증했다. 수집/JUnit ID·2,475 source SHA·977 payload 불변·새 `/tmp` DB 종료를 확인했다.
+앞선 소스304·TEST 파일 검사2회는 합산하지 않으며 이번 전체 저장소 수집/전수 실행은0이다.
+실제 수용은 두 노드 offline 비활성 설치·원래 S1 inode2개 차단·공식 명령4회·별도 재생2회·옛967 writer의
+EPERM·원문24,576바이트/head/이력/표식·source119와 기존 설치 보존·임시4UID 정리/quota0·임시 자격 제거다.
+immutable은 해제하지 않았다. 35테이블·GPU2/Credit780μC Unknown·guard2는 유지하며 GPU/장치 재수용/정산 수용은 아니다.
+다음 시험은 현재 기동 전 중단의 적격 실행/자원/장치 생산자·검증기와 기존 독립 중앙 결정의 실패/경쟁/재시작이다.
+
+## 2026-11-06 이력 원래 S1 파일 쓰기 차단과 실제 TEST 검증
 
 [계약과 다음](../../design/incident-original-S1-write-fence.md) · [검증](../../evidence/incident-original-S1-write-fence-2026-11-06.json).
 관련9전체파일304수집/실행/통과·신규41·실패/오류/skip/중복0·경고2다. 아래8파일에
