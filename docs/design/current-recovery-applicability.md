@@ -1,5 +1,11 @@
 # 현재 Unknown 복구 적용성 — 권한 부족이 아닌 원래 근거 결손
 
+현재 [기동 전 중단 source 검증과 내구 probe](incident-pre-native-probe.md)는 별도 same-boot 계약의
+생산자·현재 source 입력·내구 journal·중앙 보존/심사를 구현했다. 관련407통과·신규60은 로컬/TEST 증거이며
+새 공급/실제 GPU 검증은0이다. 과거 kernel-transition 계약을 위조하거나 기존 최종 소비자를 우회하지 않는다.
+다음은 현재 실행/자원 소유 경계를 포함한 적격 최종 소비자와 같은 후보 실제 검증·기존 독립 원자 회계 연결이다.
+GPU2/Credit780μC Unknown은 유지하며 아래 이전 완료/다음 기록은 당시 이력이다.
+
 2026-11-06 최신 [이번 기동 전 중단 접수와 보존 참조](incident-pre-native-custody.md)에서 새 group
 `cc0faedb-57e3-4c1d-a9ff-fde8e68c402c`를 공식 접수했다. 사고 `0cd14f4c-a948-416f-8b8f-c7006296eaac`는
 AwaitingFencing이며 원래 attempt 영구 거절과 중앙 node quarantine을 실제 확인했다.

@@ -13,10 +13,12 @@ from gpu_platform.application.serving_incident_driver import ServingIncidentDriv
 from gpu_platform.application.serving_incident_driver_source import (
     ServingIncidentDriverSourceService,
 )
+from gpu_platform.transport.serving_incident_pre_native import register_incident_pre_native
 from gpu_platform.transport.user_workloads import revision_header
 
 
 def register_incident_driver(app, uow, run, token, key):
+    register_incident_pre_native(app, uow, run, token, key)
     manager = ServingIncidentDriverService(uow)
     source_reader = ServingIncidentDriverSourceService(uow)
     path = "/api/v1/user-serving-deployments/{deployment_id}/incident/driver-probe"

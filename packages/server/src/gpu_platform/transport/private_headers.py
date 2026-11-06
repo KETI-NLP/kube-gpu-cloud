@@ -19,6 +19,7 @@ class PrivateHeaders:
                     "/internal/v1/runtime-permissions:",
                     "/internal/v1/runtime-settlement:",
                     "/internal/v1/incident-driver-inputs/",
+                    "/internal/v1/incident-pre-native-inputs/",
                     "/api/v1/principals",
                     "/api/v1/access-issuer",
                     "/api/v1/access-probe",

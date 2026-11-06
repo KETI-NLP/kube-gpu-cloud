@@ -9,6 +9,7 @@ import hashlib
 from datetime import datetime, timedelta
 from uuid import UUID, uuid4
 
+from gpu_platform_contracts import incident_pre_native as pre_native_contract
 from gpu_platform_contracts.serving_incidents import (
     DRIVER_READ_EVENT,
     DRIVER_SOURCE_READ_PROFILE,
@@ -25,12 +26,33 @@ from gpu_platform.domain.models import Problem
 
 
 class ServingIncidentDriverSourceService:
-    def __init__(self, uow):
+    def __init__(self, uow, *, pre_native=False):
+        if type(pre_native) is not bool:
+            raise ValueError("InvalidIncidentReader")
         self.uow = uow
+        self.pre_native = pre_native
+        self.profile = (
+            pre_native_contract.READ_PROFILE if pre_native else DRIVER_SOURCE_READ_PROFILE
+        )
+        self.event = pre_native_contract.READ_EVENT if pre_native else DRIVER_READ_EVENT
+        self.purpose = (
+            "current-own-node-pre-native-inputs-only"
+            if pre_native
+            else "current-own-node-driver-inputs-only"
+        )
+        if pre_native:
+            from gpu_platform.application.serving_incident_pre_native import (
+                ServingIncidentPreNativeService,
+            )
+
+            self.inputs = ServingIncidentPreNativeService.inputs
+        else:
+            self.inputs = ServingIncidentDriverService.inputs
 
     def delegate(self, credential, deployment_id, values, revision, key):
         body = ServingIncidentDriverDelegateInput.model_validate(values)
-        action = f"user-serving.incident-driver-delegate:{deployment_id}"
+        kind = "pre-native" if self.pre_native else "driver"
+        action = f"user-serving.incident-{kind}-delegate:{deployment_id}"
         operation = digest(dict(revision=revision, body=body.model_dump(mode="json")))
         with self.uow() as u:
             actor, d, g, w = UserServingRecoveryService.locked(u, credential, deployment_id)
@@ -39,7 +61,7 @@ class ServingIncidentDriverSourceService:
                 return cached  # Historical receipt; source reads still revalidate everything.
             if d["revision"] != revision:
                 raise Problem("RevisionMismatch", 412, "배포 revision이 변경되었습니다.")
-            inputs = ServingIncidentDriverService.inputs(u, d, g, w)
+            inputs = self.inputs(u, d, g, w)
             nodes = [n for n in inputs if n["scope"]["node_uid"] == str(body.node_uid)]
             check(len(nodes) == 1 and nodes[0]["scope"]["plan_sha256"] == body.plan_sha256)
             node = nodes[0]
@@ -48,7 +70,7 @@ class ServingIncidentDriverSourceService:
             response = public(
                 dict(
                     id=uuid4(),
-                    profile=DRIVER_SOURCE_READ_PROFILE,
+                    profile=self.profile,
                     state="SourceReadDelegated",
                     requester_id=actor.id,
                     requester_revision=principal["revision"],
@@ -61,12 +83,12 @@ class ServingIncidentDriverSourceService:
                     input_sha256=digest(node),
                     created_at=now,
                     expires_at=now + timedelta(minutes=5),
-                    purpose="current-own-node-driver-inputs-only",
+                    purpose=self.purpose,
                     reason=body.reason,
                     **pending_authority(),
                 )
             )
-            u.serving_groups.event(g["id"], DRIVER_READ_EVENT, response)
+            u.serving_groups.event(g["id"], self.event, response)
             u.operations.audit(
                 actor,
                 d["project_id"],
@@ -88,7 +110,7 @@ class ServingIncidentDriverSourceService:
         token_hash = hashlib.sha256(credential.encode()).hexdigest()
         with self.uow() as u:
             discovered, delegation = u.serving_incidents.driver_read_context(
-                token_hash, deployment_id
+                token_hash, deployment_id, pre_native_read=self.pre_native
             )
             # Discovery is never authorization. Follow the original tenant →
             # issuer → credit → deployment/group/workload/reservation order.
@@ -100,7 +122,9 @@ class ServingIncidentDriverSourceService:
             check(d["project_id"] == discovered["project_id"])
             issuer = u.identity.principal(actor, actor.id)
             check(issuer["revision"] == delegation["requester_revision"])
-            latest = u.serving_incidents.driver_read_delegation(g["id"], discovered["id"])
+            latest = u.serving_incidents.driver_read_delegation(
+                g["id"], discovered["id"], pre_native_read=self.pre_native
+            )
             check(latest is not None and latest["body"] == delegation)
             now = u.serving_incidents.now()
             check(
@@ -110,7 +134,7 @@ class ServingIncidentDriverSourceService:
             )
             # inputs takes the existing source-registration shared advisory
             # locks and source SHARE locks before authenticate's UPDATE lock.
-            inputs = ServingIncidentDriverService.inputs(u, d, g, w)
+            inputs = self.inputs(u, d, g, w)
             source = u.release_authority.authenticate(token_hash)
             check(
                 source["id"] == discovered["id"]
@@ -129,7 +153,7 @@ class ServingIncidentDriverSourceService:
             # A slow source/plan lock must not extend the bounded read window.
             check(u.serving_incidents.now() < datetime.fromisoformat(delegation["expires_at"]))
             return dict(
-                profile=DRIVER_SOURCE_READ_PROFILE,
+                profile=self.profile,
                 delegation=dict(
                     id=delegation["id"],
                     receipt_sha256=digest(delegation),

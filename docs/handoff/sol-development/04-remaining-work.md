@@ -1,24 +1,24 @@
 # 04 남은 필수 작업과 완료 판정
 
-2026-11-06 · 제품 `2cbf2907` / v0.829 후속 / DB schema068.
-[현재 상태](../../design/status.md) · [이번 실제 공급과 원래 파일 차단](../../design/incident-original-S1-installed-fence.md) ·
-[검증](../../evidence/incident-original-S1-installed-fence-2026-11-06.json).
+2026-11-06 · 기반 `3860b504` / v0.829 후속 / DB schema068.
+[현재 상태](../../design/status.md) · [이번 source 검증과 내구 probe](../../design/incident-pre-native-probe.md) ·
+[검증](../../evidence/incident-pre-native-probe-2026-11-06.json).
 완료 순서는 **사고 복구 → P1 실제 GPU·정산 → 같은 설치 P2 → P3 배포 수용**이다.
 아래는 남은 수용 범위이며 기존 로컬 기능을 다시 구현하라는 목록이 아니다.
 
 ## 현재 P1-O3/R2 기동 전 중단 복구
 
-977파일의 정식 offline 공급·두 노드 비활성 설치 뒤 원래 S1 inode2개에 실제 파일 차단을 적용했다.
-공식 명령4회·별도 프로세스 재생2회·옛967 writer EPERM·임시4UID 정리/quota0를 수용했다.
-설치본9파일304수집/실행/통과·신규0이며 앞선 소스304는 더하지 않고 이번 전체 수집/전수는0이다.
-원래 S1 bytes/head/이력·표식·source119/키·원장·967/976설치는 보존했고 immutable은 해제하지 않았다.
-현재 GPU 실행 종료/장치 재수용·최종 사고 결정은 아직이며 GPU2/Credit780μC Unknown·guard2를 유지한다.
+source 전용 현재 입력·원래 S1 차단 관측·내구 Dispatch/결과 journal·중앙 보존/독립 심사와 공식 API/SDK/CLI를 구현했다.
+관련12전체파일407수집/실행/통과·신규60이며 실제 로컬 lease/S1/새 `/tmp` DB와 TEST host/CUDA를 구분한다.
+2,484 code SHA·Ruff/format16·mypy14·DB 종료를 확인했다. 이번 전체 수집/전수와 새 공급/GPU/host 변경은0이다.
+앞선977 공급·원래 inode2개 실제 차단의174참조와 원문/이력/source/키·원장·기존 설치를 보존했다.
+새 journal/심사는 실행 종료·자원/장치 재수용·최종 회계 권위가 아니다. GPU2/Credit780μC Unknown·guard2를 유지한다.
 
 다음 개발·시험:
 
-1. 완료한 원래 S1 파일 차단과 원래 기동 전 종료를 현재 실행 차단/종료·자원 회수/장치 재수용의
-   적격 근거로 연결한다. 완료한 공급·파일 차단을 다시 다음 티켓으로 만들지 않는다.
-   원래 요청/계획/custody·node/boot/장치·새/옛 실행 경로를 정확히 구분한다.
+1. source 전용 probe를 현재 실행 종료/차단·자원/장치 재수용의 적격 최종 소비자에 연결한다.
+   같은 후보 공급·실제 원래 source 검증을 수용한다. 완료한 파일 차단을 다시 다음 티켓으로 만들지 않는다.
+   원래 요청/계획/custody·node/boot/장치·새/옛 실행과 현재 자원 소유 경계를 정확히 구분한다.
 2. 현재 권한 철회·오류 대상/boot·동시 정상 정산·실패/응답 유실·단계별 재시작·감사 실패를 검증한다.
    기존 독립 중앙 사고 결정·CAS·멱등성·원자 회계/감사로 해당 보류만 처리한다.
    재사용 가능한 현재 근거가 필요한 것이며, 과거 kernel/driver 영수증 대입이나 재차 reset을 기본값으로 삼지 않는다.

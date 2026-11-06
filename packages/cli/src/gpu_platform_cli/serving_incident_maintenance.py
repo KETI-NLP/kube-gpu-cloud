@@ -5,8 +5,12 @@ from pathlib import Path
 import typer
 from gpu_platform_client.workload_plans import read_document
 
+from gpu_platform_cli.serving_incident_pre_native import register_pre_native_cli
+
 
 def register_maintenance_cli(serving, connection, emit):
+    register_pre_native_cli(serving, connection, emit)
+
     @serving.command("incident-resolution")
     def resolution(ctx: typer.Context, deployment_id: str):
         with connection(ctx) as client:

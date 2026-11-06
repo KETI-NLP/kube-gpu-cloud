@@ -1,5 +1,6 @@
 """Incident intake in the existing immutable group journal; no accounting writes."""
 
+from gpu_platform_contracts import incident_pre_native as pre_native
 from gpu_platform_contracts.incident_custody import EVENT as CUSTODY_EVENT
 from gpu_platform_contracts.serving_incidents import (
     DRIVER_READ_EVENT,
@@ -263,7 +264,15 @@ class ServingIncidents:
             (group_id, list(driver.EVENTS)),
         ).fetchone()
 
-    def driver_read_context(self, token_hash, deployment_id):
+    def pre_native_probe(self, group_id):
+        return self.c.execute(
+            "SELECT body FROM control.serving_group_events WHERE group_id=%s AND kind=ANY(%s) ORDER BY position DESC LIMIT 1",
+            (group_id, [pre_native.RETAINED, pre_native.REVIEWED]),
+        ).fetchone()
+
+    def driver_read_context(self, token_hash, deployment_id, *, pre_native_read=False):
+        if type(pre_native_read) is not bool:
+            raise ValueError("InvalidIncidentReader")
         # Discovery ONLY, no permission or returned evidence. Do not lock a
         # source before tenant/credit/group: register/revoke use the other order.
         source = self.c.execute(
@@ -283,7 +292,7 @@ class ServingIncidents:
                 deployment_id,
                 source["tenant_id"],
                 source["project_id"],
-                DRIVER_READ_EVENT,
+                pre_native.READ_EVENT if pre_native_read else DRIVER_READ_EVENT,
                 str(source["id"]),
             ),
         ).fetchone()
@@ -291,12 +300,18 @@ class ServingIncidents:
             raise Problem("NotFound", 404, "현재 source의 위임된 입력이 없습니다.")
         return source, delegation["body"]
 
-    def driver_read_delegation(self, group_id, source_id):
+    def driver_read_delegation(self, group_id, source_id, *, pre_native_read=False):
+        if type(pre_native_read) is not bool:
+            raise ValueError("InvalidIncidentReader")
         return self.c.execute(
             """SELECT body FROM control.serving_group_events
             WHERE group_id=%s AND kind=%s AND body->>'source_id'=%s
             ORDER BY position DESC LIMIT 1""",
-            (group_id, DRIVER_READ_EVENT, str(source_id)),
+            (
+                group_id,
+                pre_native.READ_EVENT if pre_native_read else DRIVER_READ_EVENT,
+                str(source_id),
+            ),
         ).fetchone()
 
     def lock_driver_read_tenant(self, tenant_id):
@@ -337,6 +352,7 @@ class ServingIncidents:
                     REPLAN_EVENT,
                     DRIVER_READ_EVENT,
                     CUSTODY_EVENT,
+                    *pre_native.EVENTS,
                     *maintenance.EVENTS,
                     *reboot.EVENTS,
                     *driver.EVENTS,
@@ -394,6 +410,7 @@ class ServingIncidents:
                     EVENT,
                     REPLAN_EVENT,
                     CUSTODY_EVENT,
+                    *pre_native.EVENTS,
                     DRIVER_READ_EVENT,
                     *maintenance.EVENTS,
                     *reboot.EVENTS,

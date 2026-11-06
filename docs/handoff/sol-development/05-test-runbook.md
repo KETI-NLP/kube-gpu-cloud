@@ -1,6 +1,32 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-06 현재 설치본 검증과 원래 S1 실제 차단
+## 2026-11-06 현재 기동 전 중단 source 검증과 내구 probe
+
+[계약과 다음](../../design/incident-pre-native-probe.md) · [검증](../../evidence/incident-pre-native-probe-2026-11-06.json).
+고정 source2,484 SHA에서 관련12전체파일 고유407수집/실행/통과·신규60·실패/오류/skip/중복0이다.
+native5파일206·source3파일87·central4파일114로 서로 다른 ID이며 각 경고2다. Ruff/format16·mypy14를 확인했다.
+예비 시험과 앞선 설치본304는 합산하지 않는다. 전체 저장소 수집/전수 실행은0이다.
+
+```bash
+GPU_PLATFORM_NATIVE_GO_MODCACHE="$PWD/.local/regression-cache/go-mod" \
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=. \
+  .local/regression-python-system/bin/python -B -m pytest -q -p no:cacheprovider \
+  tests/test_incident_pre_native.py tests/test_incident_s1_write_fence.py \
+  tests/test_incident_native_retirement.py tests/test_incident_maintenance.py \
+  tests/test_incident_driver_probe.py tests/test_incident_pre_native_api.py \
+  tests/test_incident_driver_source_read.py tests/test_incident_source_handover.py \
+  tests/test_incident_resolution.py tests/test_incident_custody.py \
+  tests/test_incident_execution_retirement.py tests/test_serving_incident_scope.py
+```
+
+실제 로컬 lease/SQLite/fsync/서명 journal과 새 `/tmp` PostgreSQL/HTTP/CAS만 사용하며 fixture DB 종료를 확인했다.
+immutable/host/CUDA/Kubernetes는 TEST model이다. source 철회·위임 만료/교체·잘못된 node/boot/key/profile/장치·
+원본/ELF 변경·기존 writer·Dispatch/Completed 응답 유실·timeout·단계별 재시작·동시 보존/심사·감사 rollback을 검증했다.
+새 보존/심사로 기존 최종 결정이나 회계를 실행할 수 없고 모든 반환/종료 권위는 false다.
+실제 현재 UID/boot/helper·중앙 읽기 전용35테이블은 이전과 동일하다. GPU2/Credit780μC Unknown·guard2는 유지한다.
+새 공급·GPU 호출·host 변경은0이다. 다음은 적격 최종 소비자와 같은 후보 실제 source 검증·기존 원자 회계 연결이다.
+
+## 2026-11-06 이력 설치본 검증과 원래 S1 실제 차단
 
 [실제 범위와 다음](../../design/incident-original-S1-installed-fence.md) · [검증](../../evidence/incident-original-S1-installed-fence-2026-11-06.json).
 동일9전체파일을 소스 bridge 없는977 설치본에서304수집/실행/통과·신규0·실패/오류/skip/중복0·경고2로

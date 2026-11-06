@@ -76,6 +76,12 @@ def _pid1():
 def host_snapshot(binding):
     """Observation only. Installation must authenticate the host/source mapping."""
     contract.scope(binding)
+    return snapshot_devices(binding["devices"])
+
+
+def snapshot_devices(devices):
+    """Fixed read-only PID1/boot/device capture, independent of maintenance claims."""
+    contract.devices(devices)
     require(os.getuid() == os.geteuid() == os.getgid() == os.getegid() == 0)
     boot = _read("/proc/sys/kernel/random/boot_id", 64).decode("ascii").strip()
     machine = _read("/etc/machine-id", 64).strip()
@@ -96,7 +102,7 @@ def host_snapshot(binding):
         gpu = fields["GPU UUID"].strip()
         require(gpu not in seen)
         seen.add(gpu)
-        if gpu not in binding["devices"]:
+        if gpu not in devices:
             continue
         minor = int(fields["Device Minor"].strip())
         device = os.stat("/dev/nvidia" + str(minor), follow_symlinks=False)
@@ -120,7 +126,7 @@ def host_snapshot(binding):
     )
     require(_pid1() == pid1)
     require(_read("/proc/sys/kernel/random/boot_id", 64).decode("ascii").strip() == boot)
-    contract.snapshot(value, binding)
+    contract.snapshot(value, dict(devices=devices))
     return value
 
 

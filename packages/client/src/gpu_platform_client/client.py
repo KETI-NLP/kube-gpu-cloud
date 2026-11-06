@@ -1113,6 +1113,52 @@ class Client:
             f"/api/v1/user-serving-deployments/{UUID(str(deployment_id))}/incident/driver-probe",
         )
 
+    def user_serving_incident_pre_native(self, deployment_id):
+        from uuid import UUID
+
+        return self.request(
+            "GET",
+            f"/api/v1/user-serving-deployments/{UUID(str(deployment_id))}/incident/pre-native-probe",
+        )
+
+    def retain_user_serving_incident_pre_native(self, deployment_id, values, revision, key):
+        from gpu_platform_contracts.incident_pre_native import PreNativeProbeInput
+
+        return self._incident_pre_native(
+            deployment_id, values, revision, key, "", PreNativeProbeInput
+        )
+
+    def delegate_user_serving_incident_pre_native_source(
+        self, deployment_id, values, revision, key
+    ):
+        from gpu_platform_contracts.serving_incidents import ServingIncidentDriverDelegateInput
+
+        return self._incident_pre_native(
+            deployment_id,
+            values,
+            revision,
+            key,
+            ":delegate-source-read",
+            ServingIncidentDriverDelegateInput,
+        )
+
+    def review_user_serving_incident_pre_native(self, deployment_id, values, revision, key):
+        from gpu_platform_contracts.serving_incidents import ServingIncidentDriverReviewInput
+
+        return self._incident_pre_native(
+            deployment_id, values, revision, key, ":review", ServingIncidentDriverReviewInput
+        )
+
+    def _incident_pre_native(self, deployment_id, values, revision, key, suffix, contract):
+        from uuid import UUID
+
+        return self.request(
+            "POST",
+            f"/api/v1/user-serving-deployments/{UUID(str(deployment_id))}/incident/pre-native-probe{suffix}",
+            json=contract.model_validate(values).model_dump(mode="json"),
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )
+
     def retain_user_serving_incident_driver(self, deployment_id, values, revision, key):
         from uuid import UUID
 
