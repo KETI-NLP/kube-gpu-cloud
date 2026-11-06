@@ -4,17 +4,17 @@
 [현재 상태](status.md) · [현재 검증](../evidence/incident-pre-native-resolution-2026-11-06.json) ·
 [원래 S1 실제 파일 차단](incident-original-S1-installed-fence.md).
 
-후속 [같은 후보 실제 공급과 source 검증](incident-pre-native-installed-probe.md)에서 두 노드의 각4기록과
-자기 context 검증·metadata 재생을 완료했다. 중앙 보존의 실제153,608바이트 요청은 공통64KiB로413이었고,
-정확한 보존 POST의 bounded HTTP 수정94개 시험을 통과했다. 아래 로컬 완료/다음은 그 전 구현 이력이다.
-현재 다음은 수정 중앙 공급·동일 journal/body/key 재전송·기존 독립 원자 사고 결정이며 GPU를 다시 호출하지 않는다.
+후속 [실제 공급·source 검증·원자 사고 결정](incident-pre-native-installed-probe.md)에서 각4기록과
+자기 context 검증·metadata 재생을 완료했다. 실제153,608바이트 요청의413을 보정해 소스94/설치본94를
+각각 통과하고 동일 journal/body/key를 GPU 재호출 없이 보존했다. 원래 GPU2/Credit780μC 보류를 기존 독립 API로 처리했다.
+현재 다음은 새 정상 GPU 실행의 비영 정산 P1이며 완료한 사고/파일 차단이나 driver/reset/reboot를 반복하지 않는다.
 
 현재 사고의 원래 S1 차단 상태와 새 장치 검증 결과를 같은 source가 서명하도록 구현했다.
 기존 유지보수 경로의 kernel-transition 영수증을 다른 사고에 대입하지 않고,
 별도 `incident-pre-native-probe/v1` 계약으로 현재 요청·계획·custody·retirement·quarantine과 결속한다.
 원래 실행이 자원을 취득하기 전에 중단됐음을 검증하는 제한 분기를 기존 최종 소비자에 연결했다.
-이번은 로컬 구현과 시험이며 실제 공급·source 판정·중앙 사고 결정은 남아 있다.
-일반 실행의 종료·GPU 물리 반환을 증명하는 경로가 아니며 현재 보류는 유지한다.
+구현과 실제 공급·source 판정·중앙 사고 결정까지 수용했다.
+일반 실행의 종료·GPU 물리 반환을 증명하는 경로는 아니며 과거 사용량 Unknown과 원래 attempt retirement는 보존한다.
 
 ## source 전용 현재 입력
 
@@ -98,7 +98,6 @@ immutable·host/CUDA·Kubernetes 현재성은 TEST model이다. 실제 클러스
 
 ## 다음 필수 작업
 
-구현된 동일 후보를 중앙과 노드에 공급해 실제 source의 원문·현재 원래 루트/파일 차단·자기 context 검증을 수용한다.
-실제 근거가 맞을 때만 기존 독립 중앙 결정·원자 회계/감사로 이 사고의 보류를 처리한다.
-이미 완료한 파일 차단이나 driver/reset/reboot를 반복하지 않으며 CLI의 새 서명만으로 실제 검증을 대체하지 않는다.
-그 뒤 같은 실행의 정상 비영 GPU·다중노드 P1 → 같은 설치 P2 → P3 복원·운영·고정 RC/전체 회귀를 마친다.
+완료한 source 판정·이 사고의 보존/결정·파일 차단은 반복하지 않는다. 전역 임시 guard2의 철회 범위 확인 뒤
+새 정상 실행의 GPU 계산·원문/headACK·실제 종료/차단·비영 정산과 지원 다중노드 P1을 수용한다.
+그 뒤 같은 설치 P2 → P3 복원·운영·고정 RC/전체 회귀를 마친다.

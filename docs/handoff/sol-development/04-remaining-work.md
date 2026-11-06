@@ -1,31 +1,31 @@
 # 04 남은 필수 작업과 완료 판정
 
-2026-11-06 · 기반 `50967912` / v0.829 후속 / DB schema068.
+2026-11-06 · 제품 코드 `3e2de0ec` / v0.829 후속 / DB schema068.
 [현재 상태](../../design/status.md) · [이번 실제 source와 HTTP 수정](../../design/incident-pre-native-installed-probe.md) ·
-[검증](../../evidence/incident-pre-native-body-limit-2026-11-06.json).
+[최종 실제 검증](../../evidence/incident-pre-native-disposition-2026-11-06.json).
 완료 순서는 **사고 복구 → P1 실제 GPU·정산 → 같은 설치 P2 → P3 배포 수용**이다.
 아래는 남은 수용 범위이며 기존 로컬 기능을 다시 구현하라는 목록이 아니다.
 
-## 현재 P1-O3/R2 기동 전 중단 복구
+## 완료한 P1-O3 R2 기동 전 중단 복구
 
 제품985파일의 중앙·두 노드 offline 공급과 설치본795수집/실행/통과·신규0을 완료했다.
 두 실제 source에서 원래 원문/root·immutable/EPERM·장치·자기 context4KiB/free/destroy와 각4기록·metadata 재생을 수용했다.
 source119·원래 S1 24,576바이트/차단·기존 설치를 보존했고 GPU를 반복하지 않는다.
-중앙 보존은 실제153,608바이트 요청의 공통64KiB 한도413으로 미완료이며 부분 보존/회계는 없다.
-정확한 보존 POST만266,240바이트로 맞춘 수정의 관련4전체파일94수집/실행/통과·신규25를 완료했다.
-2,488 code SHA·Ruff/format5·mypy4·새 `/tmp` DB 종료를 확인했다. 다른 후보의795와 미합산이며 전체 수집/전수는 미실행이다.
-수정의 실제 공급·동일 기록 재전송·기존 독립 사고 결정은 남아 있다. GPU2/Credit780μC Unknown·guard2를 유지한다.
+실제153,608바이트 요청의413을 좁은 HTTP 한도 수정으로 해결하고 중앙에 공급했다.
+관련4전체파일 소스94수집/실행/통과·신규25와 설치본94수집/실행/통과·신규0은 같은 사례의 별도 검증이다.
+이전795와도 합산하지 않는다.2,488 code SHA·Ruff/format5·mypy4·새 `/tmp` DB 종료를 확인했고 전체 수집/전수는 미실행이다.
+동일 원래 journal/body/key를 GPU 재호출 없이 보존하고 현재 별도 관리자·CAS·멱등·기존 원자 회계/감사로 사고를 종결했다.
+원래 GPU예약2·Credit보류780μC·quota6개만 반환했고35테이블 delta와 재생 추가 쓰기0을 확인했다.
+과거 Unknown·grant·원래 attempt 영구 retirement는 보존했고 해당 node quarantine은 해소했다.
+물리 반환/정상 측정 정산은 false이며 계정 분리는 독립된 사람의 심사가 아니다. guard2는 유지한다.
 
 다음 개발·시험:
 
-1. HTTP 한도 보정을 중앙에 offline 공급하고 원래 두 journal·동일 body/key를 재전송한다.
-   완료한 source/GPU 검증·최종 소비자 구현·파일 차단·source 회전을 반복하지 않는다.
-   원래 요청/계획/custody·node/boot/장치와 새/옛 실행을 구분하며 driver/reset/reboot는 필요 없다.
-2. 현재 권한 철회·오류 대상/boot·동시 정상 정산·실패/응답 유실·단계별 재시작·감사 실패를 검증한다.
-   기존 독립 중앙 사고 결정·CAS·멱등성·원자 회계/감사로 해당 보류만 처리한다.
-   재사용 가능한 현재 근거가 필요한 것이며, 과거 kernel/driver 영수증 대입이나 재차 reset을 기본값으로 삼지 않는다.
-3. 그 전에는 Unknown을 해제하지 않는다. 표식·참조·빈 이력·Pod/parent 부재·timeout은 반환 권한이 아니다.
-   guard2의 미완료 철회는 원래 UID 범위의 안전 검토 경계가 유지되며 재시도/우회하지 않았다.
+1. 전역 임시 GPU/scoped Pod 차단2개의 원래 UID 조건 철회 범위 확인 뒤 아래 정상 사용자 GPU 수용으로 진행한다.
+   두 객체는 아직 유지하며 미완료 철회를 재시도/우회하지 않았다.
+2. 완료한 사고 접수/source 검증·HTTP 보정·보존/결정·파일 차단·source 회전·driver/reset/reboot를 반복하지 않는다.
+   원래 attempt를 다시 실행하지 않고 정상 수용은 새 실행 ID로 수행한다.
+3. 다른 Unknown에는 이 결과를 대입하지 않는다. 표식·참조·빈 이력·Pod/parent 부재·timeout은 반환 권한이 아니다.
 
 ## P1-O1 O2 O3와 V1 V2 실제 사용자 실행
 

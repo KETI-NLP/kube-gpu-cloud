@@ -1,6 +1,26 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-06 현재 실제 source와 원문 HTTP 한도 수정
+## 2026-11-06 현재 실제 보존과 원자 사고 결정
+
+[실제 범위와 다음](../../design/incident-pre-native-installed-probe.md) ·
+[최종 검증](../../evidence/incident-pre-native-disposition-2026-11-06.json).
+제품 코드3e2de0ec의 관련4전체파일은 소스94수집/실행/통과·신규25와 설치본94수집/실행/통과·신규0을 확인했다.
+같은94를188로 더하지 않으며 앞선 후보509의 설치본795와도 합산하지 않는다. 실패/오류/skip/중복0·pytest별 경고2다.
+2,488 code SHA·Ruff/format5·mypy4·소스 bridge 없는 설치본·새 `/tmp` PG 종료를 확인했다. 전체 저장소 수집/전수는 미실행이다.
+
+실제 수용은 원래 두4기록의 무변경 호환, 동일153,608바이트 body/revision/key 재전송, 기존 최종 소비자의 현재 cut,
+기존 별도 관리자 계정의 원자 사고 결정이다. 원래 GPU예약2·Credit보류780μC·연결quota6개만 반환했다.
+선택35테이블의 정확한 delta와 별도 동일-key 재생·readback의 추가 쓰기0을 확인했다.
+일반 사용자의 관리자 전용 사고 조회403은 정상 권한 경계이며 기존 관리자 계정으로만 조회했다.
+과거 Unknown·grant·원래 attempt 영구 retirement는 보존했고 해당 node quarantine만 해소했다.
+계정 분리는 독립된 사람의 심사가 아니다. 물리 반환/정상 측정 정산 false·운영 부담/상한 NULL은 유지한다.
+수정/재전송/결정의 추가 GPU 호출0, source/key/epoch·원래 S1/차단 변경0, guard2 유지다.
+현재 중앙3e2/노드509/gateway f6f4는 전체 동일 후보 P2 수용이 아니다.
+
+다음은 guard2의 원래 UID 조건 철회 범위 확인 뒤 새 정상 실행의 GPU·원문/headACK·종료/차단·비영 정산과
+지원 다중노드/ETA/장애 P1, 같은 설치 P2, P3 복원/운영/고정 RC·전수 회귀다. 완료한 사고를 재접수·재실행하지 않는다.
+
+## 2026-11-06 이력 실제 source와 원문 HTTP 한도 수정
 
 [실제 공급과 오류 원인](../../design/incident-pre-native-installed-probe.md) ·
 [설치본795 검증](../../evidence/incident-pre-native-installed-probe-2026-11-06.json) ·

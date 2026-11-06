@@ -1,14 +1,17 @@
 # 기동 전 실제 source 검증과 원문 전송 한도 수정
 
-2026-11-06 · 기반 `50967912` / v0.829 후속 / DB schema068.
+2026-11-06 · 제품 코드 `3e2de0ec` / v0.829 후속 / DB schema068.
 [현재 상태](status.md) · [원래 계약](incident-pre-native-probe.md) ·
 [실제 공급 검증](../evidence/incident-pre-native-installed-probe-2026-11-06.json) ·
-[HTTP 수정 검증](../evidence/incident-pre-native-body-limit-2026-11-06.json).
+[HTTP 수정 검증](../evidence/incident-pre-native-body-limit-2026-11-06.json) ·
+[최종 실제 결정](../evidence/incident-pre-native-disposition-2026-11-06.json).
 
 두 노드의 실제 원문·현재 원래 루트·파일 차단·자기 context 검증을 완료했다.
 중앙 보존은 실제 원문 요청 153,608바이트가 공통 HTTP 한도 65,536바이트를 넘어 413으로 거절됐다.
 해당 보존 POST만 기존 계약상 상한 266,240바이트로 전달하도록 수정하고 관련94개 시험을 통과했다.
-이 수정의 실제 중앙 공급·재전송·최종 사고 결정은 아직 남아 있다. 기존 GPU2/Credit780μC 보류를 유지한다.
+수정의 설치본94개도 재검증해 중앙에 공급했고 동일 원래 journal/body/key를 GPU 재호출 없이 보존했다.
+기존 별도 관리자·원자 회계/감사로 해당 GPU2/Credit780μC 보류와 node quarantine을 해소했다.
+이는 제한된 기동 전 사고 처리이며 정상 사용자 GPU·비영 측정 정산 수용은 아직 남아 있다.
 
 ## 실제 공급과 노드 검증
 
@@ -42,15 +45,29 @@ workstation1과 Spark에서 실제 설치본의 공식 `plan/run/status`와 별�
 JSON 중복 key/비정상 상수, 인증·서명·현재성·CAS·멱등성·불변 event·원자 감사 검사는 그대로다.
 한도는 계약 모듈에서 공유해 signed journal·최종 소비자·HTTP가 서로 다른 상수를 갖지 않게 했다.
 
+## 실제 원자 사고 처리와 재생
+
+사고 `0cd14f4c-a948-416f-8b8f-c7006296eaac`의 현재 source·계획·원문4기록·cluster/node/boot와
+재무 cut을 기존 최종 소비자가 수용했다. 기존 별도 개발 관리자 계정은 접수·source·관측 contributor와 달랐다.
+공식 `incident-resolve`가 CAS·멱등성·Credit·quota·감사를 한 transaction으로 처리했다.
+선택35테이블 대조에서 원래 예약/hold와 연결quota6개만 반환되고 비청구 표식·사고 event·감사·멱등 기록이 각각1개 추가됐다.
+같은 body/key의 별도 CLI 재생과 그 뒤 조회는35테이블을 바꾸지 않았다.
+일반 사용자의 관리자 전용 사고 조회403도 확인했으며 권한을 올리지 않고 기존 심사 계정으로 readback했다.
+
+원래 workload/attempt Unknown·grant와 영구 retirement는 그대로다. `unmeasured_usage=Unknown`,
+운영 부담/상한 NULL·물리 반환/정상 정산 false를 보존했다. kernel-transition 영수증을 대입하지 않았고,
+장치 재수용은 완전한 원래 기동 전 비취득 근거에 대한 명시적 운영 부담 정책으로 한정한다.
+계정 분리는 독립된 사람의 심사가 아니다. node source/key/epoch·원래 S1/차단을 바꾸지 않았고 추가 GPU 호출은0이다.
+
 ## 시험과 다음 작업
 
 수정 전 큰 원문 HTTP 시험1개가413을 재현했고, 수정 뒤 관련4전체파일은94수집·94실행·94통과·신규25다.
 실패/오류/skip/중복0·경고2,2,488 code SHA·Ruff/format5·mypy4·새 `/tmp` PG 종료를 확인했다.
 큰 원문의 무자격401·변조409·정상 보존/재생, 정확한 상한과 초과, chunk·disconnect·다른 경로 제한을 검증했다.
-이 TEST 서명·host 자료는 실제 권한으로 승격하지 않는다. 직전 설치본795와 합산하지 않으며 전체 수집/전수는 아직 실행하지 않았다.
+이 TEST 서명·host 자료는 실제 권한으로 승격하지 않는다. 같은 후보의 설치본94수집/실행/통과·신규0도 확인했다.
+소스94와 설치본94를188로 더하지 않으며 직전 후보795와도 합산하지 않는다. 전체 수집/전수는 아직 실행하지 않았다.
 
-다음은 수정한 중앙 후보를 offline 공급한 뒤 **이미 완성한 동일 원문·서명·요청·멱등키를 재전송**하는 것이다.
-GPU 호출·파일 차단·source 회전이나 driver/reset/reboot를 반복하지 않는다.
-현재 근거가 맞으면 기존 별도 관리자 계정의 공식 사고 결정과 원자 회계/감사로 해당 보류만 처리한다.
-계정 분리는 독립된 사람의 심사를 의미하지 않는다. 그 뒤 정상 같은 실행 ID의 비영 GPU 정산 P1,
-같은 설치의 P2, P3 운영·복원·고정 RC/전수 회귀를 마친다. 전역 임시 GPU 정책2개는 아직 보존했다.
+다음은 새 정상 실행 ID에서 GPU 계산→원문/headACK→실제 종료/차단→비영 정산을 완결하는 P1 수용이다.
+전역 임시 GPU/scoped Pod 차단2개는 아직 유지하며 원래 UID 조건 철회 범위 확인이 남아 있다.
+완료한 사고/source 검증·보존/결정·파일 차단·source 회전·driver/reset/reboot는 반복하지 않는다.
+그 뒤 지원 다중노드/ETA/장애 P1, 같은 설치의 P2, P3 운영·복원·고정 RC/전수 회귀를 마친다.
