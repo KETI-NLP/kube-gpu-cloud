@@ -4,6 +4,10 @@
 [현재 상태](status.md) · [중앙 보존 참조](incident-custody-installed-supply.md) ·
 [검증](../evidence/incident-native-retirement-2026-11-06.json).
 
+후속 [두 노드 실제 공급과 공식 거절/재생](incident-native-installed-denial.md)을 완료했다.
+아래 로컬 증분 당시의 미공급 표시는 이력이다. 새 설치의 지원 S1 gate는 거절했으나 옛 바이너리 전체의
+fence나 장치 재수용·최종 사고 결정으로 해석하지 않으며 GPU2/Credit780μC Unknown은 유지한다.
+
 현재 사고의 중앙 attempt retirement를 원래 FIRST/S1의 **새 host intent 거절**에 연결했다.
 로컬 구현과 실패·경쟁·재시작 시험은 완료했다. 실제 두 노드에서는 기존 기록만 읽었으며,
 새 코드 공급과 거절 표식 발행은 아직 하지 않았다. 이는 실제 종료·장치 재수용·물리 반환의 증명이 아니다.

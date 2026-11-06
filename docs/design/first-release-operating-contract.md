@@ -5,9 +5,10 @@
 [보존 참조 API 실제 공급](incident-custody-installed-supply.md)으로 같은 중앙에 API/CLI를 공급하고 원래 참조와
 별도 멱등 재생을 수용했다. 참조는 원문/host 근거·정산 수용이 아니다. 다음은 custody SHA와 현재 사고/차단을
 현재 자원 회수/장치 재수용의 적격 근거 및 기존 독립 중앙 결정에 연결하는 것이다. 공급·접수나 driver/reset/reboot를 반복하지 않는다.
-[원래 S1 새 실행 거절](incident-native-retirement.md)을 로컬 구현하고263관련 시험과 실제 두 원문 read-only 대조를
-완료했다. 같은 writer lock/CAS·현재 권한·내구 표식은 새 host intent의 거절일 뿐 GPU fence/반환 증거가 아니다.
-새 코드 노드 공급·표식0이며 다음은 같은 설치 공급/실제 거절·현재 자원/장치 재수용 근거다. Unknown은 그대로다.
+[원래 S1 새 실행 거절](incident-native-retirement.md)의 후속
+[두 노드 공급·공식 거절/재생](incident-native-installed-denial.md)을 완료했다. 설치본263통과·표식2개·명령8회이며
+기존 원문/source/회계를 보존했다. 이는 새 설치의 지원 S1 거절이며 옛 바이너리 전체 fence·현재 종료/장치 재수용은 아니다.
+다음은 적격 현재 기동 전 중단 복구 생산자/검증기·기존 독립 중앙 결정이다. GPU2/Credit780μC Unknown은 그대로다.
 
 직전 [유지보수 사전 검사와 공식 종료 조회](maintenance-admission-exit.md)는 예약과 각 후속 효과 전에
 현재 guard를 검사하고, 원래 삭제 기록 기반 `verify-removed/probe-open`을 제공한다. 실제 조회와 서버 dry-run은

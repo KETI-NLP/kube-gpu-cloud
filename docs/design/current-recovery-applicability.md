@@ -7,9 +7,11 @@ AwaitingFencing이며 원래 attempt 영구 거절과 중앙 node quarantine을 
 GPU2/Credit780μC Unknown은 그대로다. [같은 중앙의 참조 API 공급과 공식 보존](incident-custody-installed-supply.md)을
 완료했고, 다음은 그 custody SHA와 현재 사고/차단을 적격 기동 전 종료/현재 자원 재수용에 연결하는 것이다.
 참조 보존은 서버의 원문 검증·물리 반환·최종 사고 결정이 아니다.
-[원래 S1 새 host intent 거절](incident-native-retirement.md)은 로컬 구현/관련263통과와 실제 원문 read-only
-대조까지 완료했다. 새 코드 노드 공급/표식은0이며, 거절 표식도 현재 종료·자원/장치 재수용이나 반환 권위가 아니다.
-다음은 같은 source-bound 설치 공급·실제 거절과 적격 현재 근거 연결이다.
+[원래 S1 새 host intent 거절](incident-native-retirement.md)의 후속
+[두 노드 공급·공식 최초/재생](incident-native-installed-denial.md)을 완료했다. 설치본 관련263통과·표식2개·
+공식 명령8회·독립 readback을 수용했다. 기존 source119/S1 bytes/회계는 그대로다.
+새 설치의 지원 S1 거절은 옛 바이너리 전체의 fence나 현재 종료·자원/장치 재수용/반환 권위가 아니다.
+다음은 이 현재 조건을 적격 기동 전 중단 복구 생산자/검증기와 기존 독립 중앙 결정에 연결하는 것이다.
 아래 원문 유실 사고는 이미 종결됐고 다시 열지 않는다. 완료한 이번 접수/retirement도 반복하지 않는다.
 
 현재 구현: [최종 사고 결정과 중앙 처리](incident-disposition.md).

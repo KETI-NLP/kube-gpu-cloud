@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 원래 S1 새 실행 거절과 실제 적용 연결
+## v0.829 후속 현재 실제 거절 뒤 현재 재수용 연결
+
+[실제 공급과 다음](incident-native-installed-denial.md) · [검증](../evidence/incident-native-installed-denial-2026-11-06.json).
+현재976파일을 두 노드에 비활성 설치하고 원래 S1 표식2개·공식 명령8회·별도 프로세스 재생을 수용했다.
+설치본263수집/실행/통과·신규0이며 원래967/source119/S1 bytes·중앙35테이블과 Unknown을 보존했다.
+새 설치의 지원 S1 거절은 모든 옛/커널 경로의 fence나 현재 종료/장치 재수용이 아니다.
+다음은 적격 기동 전 중단 복구 생산자/검증기·현재 자원/장치 재수용·기존 독립 중앙 사고 결정이다.
+이후 정상 비영 GPU·다중노드 P1→동일P2→P3/고정RC로 마친다. 완료한 설치/접수/표식과 driver 연구를 반복하지 않는다.
+현재 상태/티켓은 짧게 유지하고 이전 장기 이력·상세 계약을 원문 bytes 그대로 별도 파일에서 참조한다.
+
+## v0.829 후속 이력 원래 S1 새 실행 거절과 실제 적용 연결
 
 [계약·다음](incident-native-retirement.md) · [검증](../evidence/incident-native-retirement-2026-11-06.json).
 원래 S1과 현재 사고/custody를 결속한 deny-only 표식을 새 host intent와 동일 writer lock으로 연결했다.
