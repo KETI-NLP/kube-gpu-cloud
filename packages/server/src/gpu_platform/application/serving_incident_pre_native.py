@@ -4,6 +4,7 @@ from uuid import uuid4
 
 from cryptography.exceptions import InvalidSignature
 from gpu_platform_contracts.incident_pre_native import (
+    MAX_REQUEST_BYTES,
     PROFILE,
     RETAINED,
     REVIEWED,
@@ -179,7 +180,7 @@ class ServingIncidentPreNativeService:
 
     def retain(self, credential, deployment_id, values, revision, key):
         body = PreNativeProbeInput.model_validate(values)
-        check(len(canonical(values)) <= 2 * evidence.MAX_BYTES + 4096)
+        check(len(canonical(values)) <= MAX_REQUEST_BYTES)
         action = f"user-serving.incident-pre-native-retain:{deployment_id}"
         operation = digest(dict(revision=revision, body=body.model_dump(mode="json")))
         with self.uow() as u:

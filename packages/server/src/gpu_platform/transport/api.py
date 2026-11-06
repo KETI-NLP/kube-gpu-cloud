@@ -2,6 +2,7 @@ import base64
 import hashlib
 import hmac
 import json
+import re
 import time
 from contextlib import asynccontextmanager
 from datetime import UTC, datetime
@@ -11,6 +12,7 @@ import psycopg
 from fastapi import FastAPI, Header, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from gpu_platform_contracts.incident_pre_native import MAX_REQUEST_BYTES
 from psycopg_pool import PoolTimeout
 
 from gpu_platform.application.cluster_sessions import validate_cluster_signers
@@ -127,12 +129,26 @@ CAPABILITIES = {
 
 
 class BodyLimit:
-    def __init__(self, app, limit=65536):
+    _pre_native_path = re.compile(
+        r"/api/v1/user-serving-deployments/"
+        r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+        r"/incident/pre-native-probe"
+    )
+
+    def __init__(self, app, limit=65536, *, incident_pre_native_limit=None):
         self.app, self.limit = app, limit
+        self.incident_pre_native_limit = incident_pre_native_limit
 
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http":
             return await self.app(scope, receive, send)
+        limit = self.limit
+        if (
+            self.incident_pre_native_limit is not None
+            and scope.get("method") == "POST"
+            and self._pre_native_path.fullmatch(scope.get("path", ""))
+        ):
+            limit = self.incident_pre_native_limit
         messages = []
         total = 0
         while True:
@@ -140,7 +156,7 @@ class BodyLimit:
             if msg["type"] == "http.disconnect":
                 return
             total += len(msg.get("body", b""))
-            if total > self.limit:
+            if total > limit:
                 response = JSONResponse(
                     {"error": {"code": "PayloadTooLarge", "retryable": False}}, status_code=413
                 )
@@ -200,7 +216,7 @@ def create_app(
             app.state.follow_calls.close()
 
     app = FastAPI(title="GPU Platform local development API", version="0.1.0", lifespan=lifespan)
-    app.add_middleware(BodyLimit)
+    app.add_middleware(BodyLimit, incident_pre_native_limit=MAX_REQUEST_BYTES)
     app.add_middleware(PrivateHeaders)
     app.add_middleware(RequestCredential)
 

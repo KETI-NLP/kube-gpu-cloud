@@ -1,6 +1,22 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-06 현재 완전한 기동 전 원문과 중앙 사고 결정
+## 2026-11-06 현재 실제 source와 원문 HTTP 한도 수정
+
+[실제 공급과 오류 원인](../../design/incident-pre-native-installed-probe.md) ·
+[설치본795 검증](../../evidence/incident-pre-native-installed-probe-2026-11-06.json) ·
+[수정94 검증](../../evidence/incident-pre-native-body-limit-2026-11-06.json).
+후보509 설치본16전체파일795수집/실행/통과·신규0과, 후속 HTTP 수정4전체파일94수집/실행/통과·신규25를 구분한다.
+두 코드 구간의 수를 합산하지 않는다. 실패/오류/skip/중복0·pytest 실행별 경고2이며 전체 저장소 수집/전수는 미실행이다.
+
+수정 관련 실행 파일은 `test_incident_pre_native_body_limit.py`, `test_incident_pre_native_api.py`,
+`test_incident_pre_native_resolution.py`, `test_api_transactions.py`다. 새 `/tmp` PostgreSQL만 사용하고 종료를 확인한다.
+새25는 큰 TEST 원문·인증/서명·재생, 정확한266,240바이트와 초과·stream/chunk·거짓 Content-Length·disconnect,
+다른 경로/메서드의64KiB·중복 key/비정상 JSON을 검증한다.2,488 code SHA·Ruff/format5·mypy4를 대조했다.
+실제 두 source의 각4기록·4KiB 자기 context/free/destroy·metadata 재생과 원래119파일/S1 24,576바이트/차단을 별도 수용했다.
+중앙의 실제153,608바이트 보존 요청은413으로 부분 보존/회계가 없다. 수정의 실제 공급·동일 body/key 재전송·최종 결정은 남았다.
+GPU를 반복하지 않으며 GPU2/Credit780μC Unknown·guard2는 유지한다. 보존된 journal을 재서명/축소/재생성하지 않는다.
+
+## 2026-11-06 이력 완전한 기동 전 원문과 중앙 사고 결정
 
 [계약과 다음](../../design/incident-pre-native-probe.md) · [검증](../../evidence/incident-pre-native-resolution-2026-11-06.json).
 최종2,487 source SHA에서14전체파일 고유457수집/실행/통과·신규50·실패/오류/skip/중복0이다.

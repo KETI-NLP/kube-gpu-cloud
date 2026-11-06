@@ -8,6 +8,8 @@ READ_EVENT = "LostEvidencePreNativeReadDelegated"
 RETAINED = "LostEvidencePreNativeProbeRetained"
 REVIEWED = "LostEvidencePreNativeProbeReviewed"
 EVENTS = (READ_EVENT, RETAINED, REVIEWED)
+MAX_JOURNAL_BYTES = 131072
+MAX_REQUEST_BYTES = 2 * MAX_JOURNAL_BYTES + 4096
 
 
 class PreNativeProbeInput(ServingIncidentDriverInput):

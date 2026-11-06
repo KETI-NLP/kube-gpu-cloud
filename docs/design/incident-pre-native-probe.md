@@ -4,6 +4,11 @@
 [현재 상태](status.md) · [현재 검증](../evidence/incident-pre-native-resolution-2026-11-06.json) ·
 [원래 S1 실제 파일 차단](incident-original-S1-installed-fence.md).
 
+후속 [같은 후보 실제 공급과 source 검증](incident-pre-native-installed-probe.md)에서 두 노드의 각4기록과
+자기 context 검증·metadata 재생을 완료했다. 중앙 보존의 실제153,608바이트 요청은 공통64KiB로413이었고,
+정확한 보존 POST의 bounded HTTP 수정94개 시험을 통과했다. 아래 로컬 완료/다음은 그 전 구현 이력이다.
+현재 다음은 수정 중앙 공급·동일 journal/body/key 재전송·기존 독립 원자 사고 결정이며 GPU를 다시 호출하지 않는다.
+
 현재 사고의 원래 S1 차단 상태와 새 장치 검증 결과를 같은 source가 서명하도록 구현했다.
 기존 유지보수 경로의 kernel-transition 영수증을 다른 사고에 대입하지 않고,
 별도 `incident-pre-native-probe/v1` 계약으로 현재 요청·계획·custody·retirement·quarantine과 결속한다.

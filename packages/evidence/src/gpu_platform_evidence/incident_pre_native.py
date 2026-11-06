@@ -3,7 +3,7 @@
 import re
 
 from gpu_platform_contracts.incident_custody import OriginalNodeCustody
-from gpu_platform_contracts.incident_pre_native import PROFILE
+from gpu_platform_contracts.incident_pre_native import MAX_JOURNAL_BYTES, PROFILE
 from gpu_platform_contracts.serving_incidents import pending_authority
 
 from gpu_platform_evidence import canonical, digest
@@ -16,7 +16,7 @@ from gpu_platform_evidence.boundary_events import verify_signed
 from gpu_platform_evidence.node_observation import ZERO, require, sha, shape, uuid
 
 JOURNAL = b"gpu-platform:incident-pre-native-probe:v1\0"
-MAX_BYTES = 131072
+MAX_BYTES = MAX_JOURNAL_BYTES
 MAX_RECORDS = 4
 BASE = (
     "profile incident_id request_sha256 plan_sha256 custody_id custody_sha256 "
