@@ -1,6 +1,28 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 내구 실행 기록과 시작 입력 준비
+## v0.829 후속 현재 실제 S1 뒤 유지보수 차단과 기동 전 중단 복구
+
+2026-11-06 · 기반 `53e05c39` · 중앙 `f6f4b9d8` / schema068 유지.
+[계약과 실제 실패](../../design/original-bootstrap-maintenance-cut.md) · [검증](../../evidence/original-bootstrap-maintenance-cut-2026-11-06.json).
+원래 실제 child2개의 전체 이미지 준비/S1을 예약 전에 확보했다. 중앙4단계·정책 CAS3과 LWS/StatefulSet 생성 뒤
+기존 유지보수 VAP가 사용자 GPU Pod CREATE를 거절했다. 사용자 Pod/native/GPU 실행0이며 더 높은 권한이 필요한 것이 아니다.
+새 group `cc0faedb-57e3-4c1d-a9ff-fde8e68c402c`는 공식 Stop/ApiAbsent·GPU2/Credit780μC Unknown이다.
+원래 응답/child exit0·자격 제거·S1 원문2개/24,576바이트·source119파일·임시4객체 정리를 확인했고 보류는 해제하지 않았다.
+관련5전체파일 고유275수집/실행/통과·신규6이다. 예비/재현 결과는 미합산이며 이번 전체 저장소 수집/전수 실행0이다.
+
+다음 **P1-O3/R2** 개발·시험은 아래 순서다.
+
+1. 현재 원래 guard 설치 원장·UID2의 공식 유지보수 종료를 사전 절차에 연결하고, 종료/새 admission 경합을 검증한다.
+   원래 metadata/current UID 검증은 완료했으며 guard2는 아직 남아 있다. 새로운 권한이나 GPU를 요구하지 않는다.
+2. 이번 실행의 실제 기동 전 중단을 기존 중앙 usage/release·원장/Credit 경로로 공식 복구한다. 원래 기록은 보존하고,
+   빈 S1/Pod 부재/timeout으로 allocation·fence·정산 권한을 만들거나 Unknown을 임의 해제하지 않는다.
+3. 복구 뒤 새 원래 수명에서 같은 GPU 정상 계산·원문/head/ACK·종료/차단·비영 정산·예약 반환을 완결한다.
+4. 지원 다중노드/장애→같은 설치P2 공식 여정/부분 종료 재개→P3 비영 원장 복원·운영/고정RC·최종 전수로 종료한다.
+
+완료 최초 준비/source 회전·이전 사고/driver/reset/reboot를 반복하거나 새 namespace/회계기로 우회하지 않는다.
+실제 S1 확보와 중단 정리는 정상 GPU 수용이 아니다. 첫 배포판은 미완료다.
+
+## v0.829 후속 이력 내구 실행 기록과 시작 입력 준비
 
 2026-11-06 · 기반 `2c6b7740` · 중앙 `f6f4b9d8` / schema068 유지.
 [계약](../../design/runtime-durable-evidence.md) · [검증](../../evidence/runtime-durable-evidence-2026-11-06.json).

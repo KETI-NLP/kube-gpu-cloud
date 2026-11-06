@@ -331,7 +331,9 @@ class OriginalInstallerPort:
 
     def close(self):
         self._owner()
-        check(not self.close_attempted)
+        # A pending original reply must be reconciled on this SAME pipe first.
+        # No close write was attempted, so do not consume its FIRST-only marker.
+        check(not self.close_attempted and self.pending is None)
         self.close_attempted = True
         answer = self._once("close")
         # Caller still observes its original terminal/namespace/credential cleanup.

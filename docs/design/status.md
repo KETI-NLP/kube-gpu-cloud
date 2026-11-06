@@ -1,4 +1,27 @@
-# v0.829 후속 원래 실행 기록의 내구 저장과 현재 시작 입력
+# v0.829 후속 실제 원래 S1 확보와 유지보수 차단 확인
+
+2026-11-06 · 기반 `53e05c39` · 중앙 `f6f4b9d8` / schema068 유지.
+[실제 실행과 실패 처리](original-bootstrap-maintenance-cut.md) · [검증](../evidence/original-bootstrap-maintenance-cut-2026-11-06.json).
+한 원래 부모에서 두 실제 child의 전체 사용자 이미지 준비와 bootstrap S1을 **예약 전에** 확인했다.
+namespace 준비의 내구 경로를 연결하고 현재 원래 정책 슬롯2개를 재사용했다. 기존 중앙4단계와 정책 CAS3 뒤
+LWS/StatefulSet은 생성됐으나, 남아 있던 유지보수 VAP가 모든 해당 GPU Pod CREATE를 거절했다.
+권한 부족이나 노드/GPU 부족이 아니며 이 차단을 예약 전 확인하지 못했다. 사용자 Pod·native activation/start·GPU 계산은0이다.
+
+공식 Stop 뒤 새 group `cc0faedb-57e3-4c1d-a9ff-fde8e68c402c`는 ApiAbsent지만 **GPU2/Credit780μC는 Unknown 유지**다.
+사용료·정상 정산은0이다. 원래 poll 응답과 실제 최초 close를 같은 파이프에서 처리해 두 child exit0·FD/자격 정리를
+확인했다. pending 응답이 close 표식을 먼저 소비하거나 일부 pair만 닫던 결함을 보정했다. wrapper 부분 이력은 보존한다.
+S1 원문2개/24,576바이트와 source119파일을 보존했고 임시4객체 UID/RV 정리·system quota0이다.
+기존 사고 group·중앙 Secret·재무/원문/source/권한/기존 scope의15테이블은 불변이다.
+
+최종 관련5전체파일 **275수집/실행/통과·신규6·실패/오류/skip/중복0**이다. 공통 고정 소스231+유지보수44이며
+재현4실패/보정4통과·예비25/170은 미합산이다. close 보정은 아직 로컬 시험이며 실제 native 재시험은 남았다.
+2,468 SHA·Ruff/format6·mypy3·감사311참조와 보존 경계를 대조했다. 이번 전체 수집/전수0·과거35,652는 수집만이다.
+
+다음 **P1-O3/R2**는 공식 유지보수 종료의 사전 연결과 이번 기동 전 중단의 중앙 복구/정산 경로다.
+그 전에는 Unknown을 해제하거나 다른 namespace/프로젝트로 우회하지 않는다. 이어 같은 GPU 정상 비영 정산·
+지원 다중노드/장애→동일P2→P3 복원/운영·고정RC/최종 전수가 남아 있다. 첫 배포판은 미완료다.
+
+## v0.829 후속 이력 원래 실행 기록의 내구 저장과 현재 시작 입력
 
 2026-11-06 · 기반 `2c6b7740` · 중앙 `f6f4b9d8` / schema068 유지.
 [내구 기록 계약과 다음 실행](runtime-durable-evidence.md) · [검증 기록](../evidence/runtime-durable-evidence-2026-11-06.json).

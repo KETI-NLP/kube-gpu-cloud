@@ -15,8 +15,9 @@ from gpu_platform_evidence import canonical
 
 from scripts.admit_user_serving import check_webhook_namespace
 from scripts.exact_artifact_files import read_private
-from scripts.release_pilot_kubernetes_bundle import _private_output_directory, _write_new
+from scripts.release_pilot_kubernetes_bundle import _write_new
 from scripts.run_release_pilot_scope_operator import _unique_json
+from scripts.runtime_evidence_directory import create_directory, current_directory, directory_pin
 
 
 def check(value):
@@ -68,15 +69,18 @@ def prepare(api, runtime, route_pins, extra_labels, output, authorize):
         check(re.fullmatch(r"[a-z0-9.-]+/[A-Za-z0-9_.-]+", key))
         check(not key.startswith(("kubernetes.io/", "pod-security.kubernetes.io/")))
         check(key != "gpu-platform.dev/serving-scope")
-    root = _private_output_directory(Path(output))
+    root = create_directory(Path(output))
+    evidence_pin = directory_pin(root)
 
     def save(name, value):
+        current_directory(root, evidence_pin)
         _write_new(root / (name + ".json"), canonical(value), 0o600)
         fd = os.open(root, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
         try:
             os.fsync(fd)
         finally:
             os.close(fd)
+        current_directory(root, evidence_pin)
 
     before = namespace_current(api, runtime)
     check(set(extra_labels) <= selector_keys(api, route_pins))
@@ -104,6 +108,7 @@ def prepare(api, runtime, route_pins, extra_labels, output, authorize):
     plan = dict(runtime=runtime, route_pins=route_pins, namespace=before, desired_labels=desired)
     save("plan", plan)
     check(authorize() is True)
+    current_directory(root, evidence_pin)
     check(namespace_current(api, runtime)["metadata"] == before["metadata"])
     if old != desired:
         patch = [

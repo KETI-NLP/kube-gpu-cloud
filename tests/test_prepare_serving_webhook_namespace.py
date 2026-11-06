@@ -2,6 +2,8 @@
 
 import copy
 import json
+import tempfile
+from pathlib import Path
 from uuid import uuid4
 
 import pytest
@@ -122,6 +124,36 @@ def test_already_selected_no_patch(case):
     ns["metadata"]["labels"][LABEL] = "true"
     prepare(case)
     assert not any(c[0] == "PATCH" for c in api.calls)
+
+
+def test_private_durable_output_without_precreated_local_directory(case):
+    api, runtime, pins, _, _, _ = case
+    with tempfile.TemporaryDirectory(
+        prefix=".webhook-directory-test-", dir=Path(__file__).resolve().parents[1]
+    ) as directory:
+        output = Path(directory) / "first"
+        assert module.prepare(api, runtime, pins, {LABEL: "true"}, output, lambda: True)[
+            "current_namespace_webhook_coverage"
+        ]
+        assert (output / "patch-intent.json").is_file()
+        before = list(api.calls)
+        with pytest.raises(FileExistsError):
+            module.prepare(api, runtime, pins, {LABEL: "true"}, output, lambda: True)
+        assert api.calls == before
+
+
+def test_output_replaced_during_authorization_cannot_patch(case):
+    api, _, _, _, _, output = case
+
+    def replaced():
+        output.rename(output.parent / "original-preserved")
+        output.mkdir(mode=0o700)
+        return True
+
+    with pytest.raises(ValueError):
+        prepare(case, authorize=replaced)
+    assert not any(c[0] == "PATCH" for c in api.calls)
+    assert not list(output.iterdir())
 
 
 def test_response_lost_original_plan_get_only_recovery(case):

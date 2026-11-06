@@ -530,6 +530,9 @@ class OriginalServingSequence:
     def close(self):
         self._owner()
         check(not self.close_attempted and (not self.activated or self.activated <= self.restored))
+        # Check BOTH original ports before closing either. A pending response is
+        # not failure/death proof and must not strand a partially closed pair.
+        check(all(getattr(port, "pending", None) is None for port in self.originals.values()))
         self.close_attempted = True
         for port in self.originals.values():
             port.close()  # existing driver refuses a live/uncertain child

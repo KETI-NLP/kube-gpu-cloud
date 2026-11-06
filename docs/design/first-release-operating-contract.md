@@ -1,6 +1,13 @@
 # 첫 배포 운영 반환 계약 — 승인과 구현 착수
 
-최신 정상 실행 준비: [원래 실행 기록의 내구 저장과 현재 시작 입력](runtime-durable-evidence.md) ·
+최신 실제 실행: [원래 S1 확보와 유지보수 차단](original-bootstrap-maintenance-cut.md) ·
+[검증](../evidence/original-bootstrap-maintenance-cut-2026-11-06.json).
+두 실제 원래 child의 전체 이미지 준비와 S1을 예약 전에 확보했다. 중앙 실행 요청 뒤 기존 유지보수 VAP가
+Pod 생성을 거절해 GPU 계산/정산은0이다. 공식 Stop과 원래 exit0·자격 제거를 확인했으나 새 GPU2/Credit780μC는
+Unknown으로 보존했다. S1 원문24,576바이트·source119파일·기존 사고/원장을 보존하고 임시4객체를 정리했다.
+다음은 공식 유지보수 종료와 이번 기동 전 중단의 중앙 복구이며, 준비 S1을 반환/fence 권한으로 바꾸지 않는다.
+
+직전 정상 실행 준비: [원래 실행 기록의 내구 저장과 현재 시작 입력](runtime-durable-evidence.md) ·
 [검증](../evidence/runtime-durable-evidence-2026-11-06.json).
 원래 실행5경로의 `/tmp` 출력 강제를 제거하고 전용 내구 경로·exclusive 생성·child/부모 fsync·경로 pin을 연결했다.
 실제 빈 boot별 bpffs2·임시 객체4개 정리·현재 인프라 W1 2개/Spark 3개·전체 packet 순수 검증2개를 수용했다.

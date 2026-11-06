@@ -1,6 +1,15 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 내구 기록과 원래 시작 입력
+## v0.829 후속 현재 실제 S1과 유지보수 종료 누락
+
+2026-11-06 · [계약과 실패](original-bootstrap-maintenance-cut.md) · [검증](../evidence/original-bootstrap-maintenance-cut-2026-11-06.json).
+실제 원래 child2개에서 전체 이미지/S1을 예약 전에 확보했지만, 남아 있던 유지보수 정책의 GPU Pod 거절을
+예약 전 검사하지 못했다. 새 권한이나 GPU가 필요한 문제가 아니다. 공식 Stop/원래 종료와 원문 보존을 확인했고
+새 GPU2/Credit780μC Unknown은 유지했다. 내구 namespace 준비와 pending-close의 최초 표식/양쪽 선검사를 보정했다.
+다음은 공식 유지보수 종료·기동 전 중단의 중앙 복구→같은 GPU 정상 비영 정산·다중노드P1→동일P2→P3/RC다.
+이전 사고/설치/source/driver 작업을 반복하거나 빈 S1·Pod 부재로 보류를 해제하지 않는다.
+
+## v0.829 후속 이력 내구 기록과 원래 시작 입력
 
 2026-11-06 · [계약](runtime-durable-evidence.md) · [검증](../evidence/runtime-durable-evidence-2026-11-06.json).
 내구 저장소를 사용하지 못하던 원래 실행5경로의 불필요한 `/tmp` 출력 강제를 공통 생성기로 보정했다.

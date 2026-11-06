@@ -346,6 +346,29 @@ def test_close_response_loss_never_recloses_already_closed_frame(scenario, index
     assert s.events == before
 
 
+@pytest.mark.parametrize("pending", ["poll", "activate", "close"])
+def test_any_original_pending_reply_blocks_pair_close_before_first_effect(scenario, pending):
+    s = scenario
+    first, second = s.originals.values()
+    second.pending = pending
+    original = second.close
+
+    def close():
+        if second.pending is not None:
+            raise ValueError("TEST original response still pending")
+        original()
+
+    second.close = close
+    before = list(s.events)
+    with pytest.raises(ValueError):
+        s.sequence.close()
+    assert not s.sequence.close_attempted and not first.closed and not second.closed
+    assert s.events == before and second.pending == pending
+    second.pending = None  # TEST-only stand-in for SAME original reply reconciliation.
+    s.sequence.close()
+    assert s.sequence.closed and first.closed and second.closed
+
+
 def test_ready_loss_between_nodes_prevents_second_activation_and_keeps_minimal_rollback(scenario):
     s = scenario
     ready(s)

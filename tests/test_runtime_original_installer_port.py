@@ -169,6 +169,26 @@ def test_same_original_pipe_sequence_retains_followup_and_caller_owns_terminal(f
         port.current()
 
 
+def test_pending_poll_cannot_consume_first_close_attempt_or_discard_reply(factory):
+    port, child = factory("delay", timeout=0.02)
+    with pytest.raises(TimeoutError):
+        port.current()
+    assert port.pending == "poll"
+    with pytest.raises(ValueError):
+        port.close()
+    assert not port.close_attempted and "close" not in port.effects
+    assert port.pending == "poll" and not port.transport_rejected and child.poll() is None
+    time.sleep(0.17)  # This owned TEST peer deliberately delays its original reply.
+    assert port.receive_pending()["operation"] == "poll"
+    with pytest.raises(TimeoutError):
+        port.close()
+    assert port.close_attempted and port.pending == "close" and port.effects == {"close"}
+    time.sleep(0.17)
+    assert port.receive_pending()["original_frame_closed"]
+    child.wait(timeout=5)
+    assert port.observe_closed()["terminal_exit_code"] == 0
+
+
 def test_observation_reply_is_bound_to_original_request_and_can_repeat_known_metadata(factory):
     port, _ = factory()
     request = dict(operation="observation-flush", target_sha256="a" * 64, custody_sha256="b" * 64)
