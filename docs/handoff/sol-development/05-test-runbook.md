@@ -1,6 +1,24 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-06 현재 유지보수 사전 검사와 종료 조회
+## 2026-11-06 현재 이번 사고 접수와 보존 참조
+
+[계약과 실제 범위](../../design/incident-pre-native-custody.md) · [검증](../../evidence/incident-pre-native-custody-2026-11-06.json).
+관련4전체파일105수집/실행/통과·신규30·실패/오류/skip/중복0·경고2다. 고정2,471 SHA·Ruff/format7·mypy6을 대조했다.
+예비28은 미합산이며 전체 저장소 수집/전수 실행은0이다.
+
+```bash
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=. \
+  .local/regression-python-system/bin/python -m pytest -q -p no:cacheprovider \
+  tests/test_incident_custody.py tests/test_serving_incidents.py \
+  tests/test_incident_execution_retirement.py tests/test_incident_resolution.py
+```
+
+새 `/tmp` PostgreSQL과 TEST host/CUDA/Kubernetes만 사용한다. 실제 수용은 기존 API의 새 사고 접수·원래 attempt
+retirement/중앙 quarantine·같은 요청 재생·READ ONLY35테이블 대조다. 원래 S1/종료 참조 입력은 로컬 준비했으며
+새 참조 API 공급·실제 보존, 적격 현재 자원 회수/장치 재수용·최종 사고 결정과 보류 반환은 아직이다.
+보존35DB·원장·Credit·source/키·guard2와 이전 종결 사고를 유지했고 host/driver/reset/reboot는 변경하지 않았다.
+
+## 2026-11-06 이력 유지보수 사전 검사와 종료 조회
 
 [계약과 공식 명령](../../design/maintenance-admission-exit.md) · [검증](../../evidence/maintenance-admission-exit-2026-11-06.json).
 최종 관련3전체파일 고유225수집/실행/통과·신규33이다. 첫225의223통과/시험 단언2실패 뒤,

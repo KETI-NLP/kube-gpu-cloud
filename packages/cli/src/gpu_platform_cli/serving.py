@@ -270,6 +270,30 @@ def register_serving_cli(app, connection, emit):
                 )
             )
 
+    @serving.command("incident-custody")
+    def incident_custody(ctx: typer.Context, deployment_id: str):
+        """Read historical custody references, never a current fence or release permit."""
+        with connection(ctx) as client:
+            emit(client.user_serving_incident_custody(deployment_id))
+
+    @serving.command("incident-custody-retain")
+    def retain_incident_custody(
+        ctx: typer.Context,
+        deployment_id: str,
+        evidence: Path,
+        revision: int = typer.Option(...),
+        key: str = typer.Option(...),
+    ):
+        """Retain exact forensic references; raw artifacts and host verification stay separate."""
+        from gpu_platform_client.workload_plans import read_document
+
+        with connection(ctx) as client:
+            emit(
+                client.retain_user_serving_incident_custody(
+                    deployment_id, read_document(evidence), revision, key
+                )
+            )
+
     @serving.command("incident-replan")
     def replan_incident(
         ctx: typer.Context,

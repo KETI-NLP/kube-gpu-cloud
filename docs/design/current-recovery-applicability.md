@@ -1,10 +1,11 @@
 # 현재 Unknown 복구 적용성 — 권한 부족이 아닌 원래 근거 결손
 
-2026-11-06 최신 [유지보수 사전 검사와 종료 조회](maintenance-admission-exit.md)에서 새 group
-`cc0faedb-57e3-4c1d-a9ff-fde8e68c402c`의 공식 대상과 READ ONLY 스냅샷을 대조했다.
-원래 grant1건/generation1·취소 workload generation2, 운영 pin/return/report/settlement 각0이다.
-원래 bootstrap 종료를 할당/fence로 바꾸거나 NoGrantIssued로 분류하지 않는다. GPU2/Credit780μC Unknown은 유지하며
-적격 기동 전 종료·재실행 차단·장치 재수용의 중앙 연결이 다음 구현이다. 아래 원문 유실 사고는 이미 종결됐고 다시 열지 않는다.
+2026-11-06 최신 [이번 기동 전 중단 접수와 보존 참조](incident-pre-native-custody.md)에서 새 group
+`cc0faedb-57e3-4c1d-a9ff-fde8e68c402c`를 공식 접수했다. 사고 `0cd14f4c-a948-416f-8b8f-c7006296eaac`는
+AwaitingFencing이며 원래 attempt 영구 거절과 중앙 node quarantine을 실제 확인했다.
+원래 grant1건/generation1·취소 workload generation2는 유지한다. NoGrantIssued·빈 S1·보존 참조를 반환 권한으로 쓰지 않는다.
+GPU2/Credit780μC Unknown은 그대로이며 새 참조 API 공급과 적격 기동 전 종료/현재 자원 재수용의 중앙 연결이 남았다.
+아래 원문 유실 사고는 이미 종결됐고 다시 열지 않는다. 완료한 이번 접수/retirement도 반복하지 않는다.
 
 현재 구현: [최종 사고 결정과 중앙 처리](incident-disposition.md).
 [schema068 실제 공급·격리 복원·현재성 조회](incident-disposition-supply.md)를 완료했다.

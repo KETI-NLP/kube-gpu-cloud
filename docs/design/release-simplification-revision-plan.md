@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 유지보수 사전 검사와 종료 조회
+## v0.829 후속 현재 이번 사고 접수와 보존 참조
+
+[계약](incident-pre-native-custody.md) · [검증](../evidence/incident-pre-native-custody-2026-11-06.json).
+기존 공식 사고 접수로 이번 원래 attempt 영구 거절·중앙 quarantine을 확인했고 GPU2/Credit780μC Unknown은 유지했다.
+참조 API/CLI는 기존 journal·CAS·멱등성·감사를 재사용하며 로컬 구현했다. 참조와 terminal을 원문/물리 fence로 승격하지 않는다.
+다음은 같은 설치 공급·보존과 실제 현재 자원 회수/장치 재수용 생산자·심사 연결이다. 완료 접수/retirement와
+과거 종결 사고·driver/reset/reboot를 반복하거나 참조 보존만으로 보류를 해제하지 않는다.
+
+## v0.829 후속 이력 유지보수 사전 검사와 종료 조회
 
 [계약](maintenance-admission-exit.md) · [검증](../evidence/maintenance-admission-exit-2026-11-06.json).
 이미 있던 유지보수 차단을 예약 전에 놓치지 않도록 중앙/정책 효과 전 현재 목록 검사를 연결하고,

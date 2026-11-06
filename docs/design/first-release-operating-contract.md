@@ -1,6 +1,11 @@
 # 첫 배포 운영 반환 계약 — 승인과 구현 착수
 
-최신 [유지보수 사전 검사와 공식 종료 조회](maintenance-admission-exit.md)는 예약과 각 후속 효과 전에
+최신 [이번 기동 전 중단 사고 접수와 보존 참조](incident-pre-native-custody.md)에서 공식 접수와 원래 attempt의
+영구 거절·중앙 node quarantine을 실제 수용했다. GPU2/Credit780μC Unknown과 기존 회계는 유지한다.
+새 보존 참조 API는 로컬 구현이며 원문/host 근거·정산 수용이 아니다. 다음은 같은 설치 공급과 현재 자원 회수/
+장치 재수용의 적격 근거를 기존 독립 중앙 결정에 연결하는 것이다. 사고 접수나 driver/reset/reboot를 반복하지 않는다.
+
+직전 [유지보수 사전 검사와 공식 종료 조회](maintenance-admission-exit.md)는 예약과 각 후속 효과 전에
 현재 guard를 검사하고, 원래 삭제 기록 기반 `verify-removed/probe-open`을 제공한다. 실제 조회와 서버 dry-run은
 수용했으나 정책 철회는 자동 안전 검토가 실행 전에 거절해 guard2를 유지했다. 새 GPU2/Credit780μC는 Unknown이며,
 이 사전 검사·정책 종료나 빈 bootstrap을 중앙 반환/정산 근거로 쓰지 않는다. 기동 전 중단의 적격 중앙 복구가 남아 있다.

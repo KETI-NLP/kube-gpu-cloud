@@ -1,4 +1,25 @@
-# v0.829 후속 유지보수 사전 차단과 공식 종료 조회
+# v0.829 후속 이번 중단의 공식 사고 접수와 보존 참조
+
+2026-11-06 · 기반 `08a70daa` · 중앙 `f6f4b9d8` / schema068 유지.
+[접수와 참조 계약](incident-pre-native-custody.md) · [검증](../evidence/incident-pre-native-custody-2026-11-06.json).
+기존 공식 API로 새 중단을 접수해 사고 `0cd14f4c-a948-416f-8b8f-c7006296eaac`/AwaitingFencing을 기록했다.
+원래 attempt의 영구 재실행 거절과 같은 장치의 중앙 quarantine을 확인했다. 커널/물리 fence 완료는 아니다.
+접수·별도 CLI 재생과 READ ONLY35테이블 대조에서 사건·감사·멱등성 각1행만 추가됐고 재생 뒤 전체가 같았다.
+GPU2/Credit780μC Unknown·이전 종결 사고·원장·source/키와 원래 guard2는 보존했다. 정책 삭제를 재시도하지 않았다.
+
+사고별 bootstrap S1·준비·종료 artifact의 **참조만** 보존하는 API/client/CLI를 로컬 구현했다.
+기존 불변 journal·현재 관리자/CAS·멱등성·원자 감사를 재사용하고 제출자를 독립 심사의 기여자에 포함한다.
+해시 참조/terminal/역사적 boot를 원문 검증·실제 종료/fence·반환/정산으로 승격하지 않는다.
+두 실제 S1 원문24,576바이트와 종료 기록을 대조해 입력을 준비했으나 새 API의 실제 공급/보존은 아직이다.
+
+최종 관련4전체파일 **105수집/실행/통과·신규30·실패/오류/skip/중복0·경고2**다.
+2,471 source SHA·Ruff/format7·mypy6·감사41참조를 대조했다. 예비28은 합산하지 않으며 이번 전체 수집/전수는0이다.
+
+다음 **P1-O3/R2**는 같은 설치에 참조 API 공급·공식 보존→원래 기동 전 종료와 현재 자원 회수/장치
+재수용의 적격 생산자·검증기→기존 독립 중앙 사고 결정과 보류 반환이다. 접수/retirement는 반복하지 않는다.
+이후 같은 GPU 정상 비영 정산·지원 다중노드 P1→동일P2→P3/RC가 남아 있다. 첫 배포판은 미완료다.
+
+## v0.829 후속 이력 유지보수 사전 차단과 공식 종료 조회
 
 2026-11-06 · 기반 `8116b7d4` · 중앙 `f6f4b9d8` / schema068 유지.
 [계약과 명령](maintenance-admission-exit.md) · [검증](../evidence/maintenance-admission-exit-2026-11-06.json).
