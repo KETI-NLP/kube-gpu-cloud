@@ -10,6 +10,11 @@ scope-worker를 중지해 만료 정리를 막고 새 API에서 공식 scope CAS
 기존 journal·감사·멱등 각1개, 같은 키 재생/worker 복귀 뒤 전체 불변과 현재 승인/승인자를 확인했다.
 중앙3 Ready/사용자 worker0이며 실제 GPU·비영 정상 정산은 다음 필수 수용이다.
 
+후속 [같은 scope의 owner와 gateway 검증](../evidence/normal-p1-owner-gateway-2026-11-06.json)에서는
+기존 `scope-reconcile`을 CAS4→5로 접수하고 공식 owner 도구로 원래 11개 UID/spec을 다시 확인했다.
+GET23·POST/DELETE0으로 같은 scope가 Ready6이 됐다. 최초 계획·현재 승인·11개 객체와 회계를 보존하고
+원래 scope-worker만 같은 UID/spec으로 복귀했다. 사용자 worker와 gateway는 아직 중지 상태다.
+
 기존 namespace·권한·원문을 보존한 채 만료된 Ready 실행 범위를 현재 관리자가 재승인한다.
 최초 계획을 수정하거나 새 namespace/source로 과거 Unknown을 우회하는 기능이 아니다.
 실제 개발 설치에서 11월2일에 만료된 사용자 정책과 scope 승인을 확인했다. 정책 갱신 경로는 있었지만
@@ -49,6 +54,24 @@ GET/list·owner snapshot과 worker는 최신 재승인을 현재 승인으로 �
 기존 owner descriptor는 이전 승인 만료에 묶여 있으므로 재승인 뒤 현재 권한으로 재사용하지 않는다.
 같은 원래 계획과 객체 UID를 현재 승인으로 다시 검토하고, 필요한 경우 기존 명시적 reconcile/owner 도구로
 현재 descriptor를 준비한다. 과거 생성 journal이나 소실 FD를 새 소유권으로 복원하지 않는다.
+
+### 재승인 이후의 기존 gateway 이력
+
+gateway에 저장된 handoff·CREATE journal·TLS를 새 승인으로 덮어쓰지 않는다.
+`pilot_gateway_scope_destinations.current_owner_snapshot`은 먼저 기존 strict owner 검사를 수행한다.
+계획 변경으로 거절된 경우에만 같은 원래 command의 현재 DB snapshot을 읽는다. 이후 만료·scope revision·event head가
+모두 증가했고 불변 plan·ownership token·command·객체가 같아야 명시적 재승인 후보를 수용한다.
+그 후보를 다시 strict owner 검사에 넣어 현재 승인자·TTL·원래 11개 UID를 확인한다. 사이에 승인/권한/command가
+변하면 자동 재시도하지 않는다. 일반 owner 경로의 과거 descriptor 거절은 그대로다.
+
+비교 함수 `compatible`은 승인자·만료·revision/head의 명시적 증가만 정규화하며 다른 custody 변경을 거절한다.
+이 비교나 저장 파일만으로 승인을 증명하지 않는다. 실제 효과마다 DB 현재성·원래 생성 이력·live UID/spec을 재검사한다.
+옛 조회에 없던 `plan_expires_at`은 최초 만료로만 보충하고 같은 계획 hash를 검증한다.
+원래 engine Secret/Role/Binding 3개의 본문·TLS·UID는 바뀌지 않는다.
+
+실제 원래 DB의 READ ONLY 조회에서 현재 handoff 연결과 35테이블 불변을 확인했다.
+이는 CPU gateway 복귀·새 placement 승인·GPU admission이나 종료/fence/정산 수용이 아니다.
+다음은 같은 설치의 현재 CPU 이미지/peer와 원래 유지보수 journal을 연결하고, 새 Pod의 현재 binding으로 배치를 승인하는 것이다.
 
 자동 TTL 정리는 최신 재승인의 만료를 사용한다. row lock을 얻은 뒤 승인 이력을 다시 읽어 경쟁 중의
 이전 시각으로 새 승인을 삭제하지 않는다. 정리가 먼저 Deleting을 확정하면 재승인은 거절하고,

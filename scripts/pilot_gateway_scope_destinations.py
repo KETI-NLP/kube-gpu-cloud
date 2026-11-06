@@ -21,6 +21,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from gpu_platform.application.serving_scopes import scope_view  # noqa: E402
+from gpu_platform.domain.models import Problem  # noqa: E402
 from gpu_platform_evidence import digest  # noqa: E402
 from psycopg.conninfo import conninfo_to_dict  # noqa: E402
 
@@ -58,18 +59,68 @@ def selected(parent, proposal):
 
 
 def compatible(recorded, current):
-    """Allow only completed same-plan reads advancing revision/head, never approval drift."""
+    """Compare immutable custody; live DB checks, not this comparison, prove renewal."""
     before, after = copy.deepcopy(recorded), copy.deepcopy(current)
     for item in (before, after):
         item.pop("sha256")
         item.pop("captured_at")
     old, new = before["next_owner"][0], after["next_owner"][0]
+    approval = ("expires_at", "approved_by", "approver_revision")
+    if any(old[k] != new[k] for k in approval):
+        check(
+            handoff.instant(new["expires_at"]) > handoff.instant(old["expires_at"])
+            and new["prepared_revision"] > old["prepared_revision"]
+            and new["prepared_event_head"] > old["prepared_event_head"],
+            "ApprovalRegression",
+        )
+        for key in approval:
+            check(after["next_scope"][key] == new[key], "ApprovalChanged")
+            new[key] = old[key]
+            after["next_scope"][key] = before["next_scope"][key]
     for key in ("prepared_revision", "prepared_event_head"):
         check(new[key] >= old[key], "OwnerRegression")
         new[key] = old[key]
     check(after["next_scope"]["revision"] >= before["next_scope"]["revision"], "OwnerRegression")
     after["next_scope"]["revision"] = before["next_scope"]["revision"]
+    # Older public views predate this field. It is still the original plan's
+    # timestamp, not a newly approved lease used to re-render old plan bytes.
+    for item in (before, after):
+        for name in ("closed_scope", "next_scope"):
+            scope = item[name]
+            scope.setdefault("plan_expires_at", scope["expires_at"])
     check(before == after, "CurrentScopeChanged")
+
+
+def current_owner_snapshot(db, recorded):
+    """Re-read explicit DB approval without adopting a saved or new execution owner.
+
+    The normal strict owner path stays strict. Only a later explicit approval
+    may refresh this GET/CPU gateway context; plan, original command, ownership
+    token and object custody cannot change. Every subsequent effect rechecks
+    the current approver, expiry and exact eleven UIDs through the same path.
+    """
+    try:
+        return owner._worker_access_snapshot(db, recorded)
+    except Problem as error:
+        if error.code != "ServingScopeOperatorPlanChanged":
+            raise
+    operator = owner.ServingScopeOneShotOperator(db.uow, None)
+    _, _, current = operator._snapshot(
+        UUID(recorded["scope_id"]), UUID(recorded["command_id"]), for_completed_access=True
+    )
+    check(
+        handoff.instant(current["expires_at"]) > handoff.instant(recorded["expires_at"])
+        and current["prepared_revision"] > recorded["prepared_revision"]
+        and current["prepared_event_head"] > recorded["prepared_event_head"],
+        "ApprovalRegression",
+    )
+    expected = dict(recorded)
+    for key in ("expires_at", "approved_by", "approver_revision"):
+        expected[key] = current[key]
+    operator._require_descriptor(current, expected)
+    # A concurrent renewal/reconcile/revocation between these snapshots is
+    # rejected here, not silently retried with a different approval or command.
+    return owner._worker_access_snapshot(db, current)
 
 
 def current_scope(db, parent, recorded):
@@ -88,7 +139,7 @@ def current_scope_for_maintenance(db, parent, recorded):
 def _current_scope(db, parent, recorded, *, require_no_groups):
     original = recorded["original_core"]
     next_core = recorded["next_owner"][0]
-    snapshot = owner._worker_access_snapshot(db, next_core)
+    snapshot = current_owner_snapshot(db, next_core)
     with db.uow() as unit:
         old = unit.serving_scopes.any(UUID(original["scope_id"]))
         new = unit.serving_scopes.any(UUID(next_core["scope_id"]))

@@ -1,4 +1,28 @@
-# v0.829 후속 현재 — 동일 후보 실제 공급과 원래 scope 재승인 완료
+# v0.829 후속 현재 같은 scope owner 복귀와 gateway 재승인 연결
+
+2026-11-06 · 기반 `9f254ff8` · 실제 중앙 제품 `f6f4b9d8` / schema068 유지.
+[계약과 운영 순서](serving-scope-approval.md) · [검증 기록](../evidence/normal-p1-owner-gateway-2026-11-06.json).
+공식 scope-reconcile CAS4→5와 owner의 GET23·POST/DELETE0으로 같은 scope가 Ready6이 됐다.
+원래 11 UID/spec·계획·승인을 보존하고 만료된 owner 거절과 현재 owner 검사를 수용했다.
+35테이블 중29개 불변이며 원래 객체11개는 updated_at만 변경됐다. 기존 command/event/감사/멱등 기록만 추가됐고
+Unknown·retirement·예약·원장·Credit·slot과 새 미예약 Draft는 그대로다. 원래 scope-worker UID/spec을 복귀했다.
+
+저장된 gateway handoff가 이전 승인 만료를 고정하던 조회를 보정했다. 같은 DB의 명시적 재승인과 현재 승인자를
+다시 검사하며 원래 plan/command/소유권/UID는 유지한다. 일반 strict owner의 과거 descriptor 거절도 유지한다.
+실제 READ ONLY에서 현재 handoff 연결·기존 engine3 본문/TLS/CREATE 이력과 전체35테이블 불변을 확인했다.
+Secret 전체 bytes·Deployment UID/spec·3노드 boot·guard2를 보존했다. 사용자 worker0·gateway0이며 GPU 실행/비영 정상 정산은 아직0이다.
+
+새 /tmp PG·TEST Kubernetes 관련8전체파일 **174수집/실행/통과·신규18·실패/오류/skip/중복0**이다.
+예비 결과/이전 통과는 합산하지 않았다. 이번 전체 수집/전수 실행0·직전35,652는 수집만이다.
+2,459 source SHA·Ruff/format3·mypy1(`follow-imports=skip`)·비공개 감사95참조와 이전335참조를 대조했다.
+SQL001..068/lock·원본11/동결45/내구92·보존35DB 비기동을 유지했다.
+
+다음 필수 **P1-O3/R2**는 같은 gateway의 현재 CPU 이미지·DB/identity peer와 원래 유지보수 journal을 연결해 복귀하고,
+새 Pod의 현재 binding으로 새 Draft placement를 승인하는 것이다. 이어 reserve 전 이미지/용량/접근·내구 journal을 준비해
+같은 GPU 계산→원문/head/ACK→종료/fence→비영 중앙 정산·지원 다중노드를 수용한다.
+동일 설치P2→P3 복구/운영·고정RC/최종 전수는 남아 있다. 완료 중앙 공급·재승인·owner 재조회·사고/source/driver 작업은 반복하지 않는다.
+
+## v0.829 후속 이력 동일 후보 실제 공급과 원래 scope 재승인 완료
 
 2026-11-06 · 제품 `f6f4b9d8` / schema068 유지.
 [재승인 계약](serving-scope-approval.md) · [worker 전환 순서](incident-scope-activity.md) · [실제 수용 기록](../evidence/scope-readmission-supply-2026-11-06.json).

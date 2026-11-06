@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 실제 공급과 원래 scope 재승인 완료
+## v0.829 후속 현재 같은 scope owner와 gateway 승인 연결
+
+2026-11-06 · [계약](serving-scope-approval.md) · [검증](../evidence/normal-p1-owner-gateway-2026-11-06.json).
+기존 공식 reconcile/owner 경로로 같은 scope Ready6·원래11 UID/spec을 확인했고 별도 소유권이나 namespace는 만들지 않았다.
+gateway의 불변 CREATE/TLS 이력을 보존하면서 현재 DB 명시 재승인만 재조회하도록 연결했다. 회계·Unknown·retirement는 그대로다.
+다음은 같은 gateway의 현재 CPU/peer 복귀·새 placement→새 GPU 정상 비영 정산/다중노드P1→동일P2→P3/고정RC다.
+완료 중앙 공급/재승인·owner 검토/source/driver를 반복하거나 GPU backing 연구·선택 기능을 종료 조건에 더하지 않는다.
+
+## v0.829 후속 이력 실제 공급과 원래 scope 재승인 완료
 
 2026-11-06 · 제품 `f6f4b9d8` · [수용 기록](../evidence/scope-readmission-supply-2026-11-06.json).
 같은 후보를 원래 설치에 공급하고 원래 scope CAS3→4를 수용했다. worker 중지/두 worker0 공급/명시 재승인/새 worker만 복귀로

@@ -1,6 +1,29 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 실제 공급과 원래 scope 재승인 완료
+## v0.829 후속 현재 같은 scope owner 복귀와 gateway 재승인 연결
+
+2026-11-06 · 기반 `9f254ff8` · 실제 중앙 `f6f4b9d8` / schema068.
+[계약](../../design/serving-scope-approval.md) · [검증](../../evidence/normal-p1-owner-gateway-2026-11-06.json).
+공식 reconcile/owner GET23·POST/DELETE0으로 원래 scope Ready6/11 UID/spec을 유지했다.
+35테이블 중29개 불변·회계/Unknown/retirement·새 미예약 Draft 보존과 같은 scope-worker 복귀를 확인했다.
+gateway의 과거 handoff를 덮어쓰지 않고 현재 DB 명시 재승인을 연결하도록 보정했다.
+실제 READ ONLY 현재 조회와 원래 engine3 TLS·본문·CREATE 이력을 대조했다. 사용자 worker/gateway는0이다.
+관련8전체파일 고유174수집/실행/통과·신규18·최종 실패/오류/skip0이며 예비/이전 통과는 합산하지 않았다.
+이번 전체 수집/전수 실행0·직전35,652는 수집만이다. 2,459 source SHA·감사95참조와 보존 경계를 대조했다.
+
+다음 **P1-O3/R2** 구현과 시험은 아래 순서다.
+
+1. 같은 gateway를 현재 CPU 이미지·DB/identity peer·원래 유지보수/CREATE journal에 연결해 복귀한다.
+   기존 TLS·목적지·권한을 보존하고 새 현재 Pod binding으로 새 Draft의 placement를 공식 승인한다.
+   권한 철회·peer/UID 변경·CAS 응답 유실·재시작 시 원래 이력으로 재검사한다.
+2. 새 원래 실행의 reserve 전 이미지·접근·용량·내구 bootstrap/관측 journal을 준비한다.
+   같은 GPU 계산·원문/head/ACK·종료/재실행 차단·비영 중앙 usage/release/원장/Credit 정산을 완결한다.
+3. 지원 다중노드 학습/LWS·rank 장애·Gap/재전송/worker 재시작→동일P2 사용자 여정→P3 장애/복원·고정RC·전수 회귀다.
+
+완료된 중앙 공급·scope 재승인·owner 재조회·사고 처리/source/driver/reboot/reset은 다음 작업이 아니다.
+새 namespace·별도 회계기·과거 FD/attempt 채택으로 우회하지 않는다.
+
+## v0.829 후속 이력 실제 공급과 원래 scope 재승인 완료
 
 2026-11-06 · 제품 `f6f4b9d8` / schema068.
 [계약](../../design/serving-scope-approval.md) · [공급/재승인 검증](../../evidence/scope-readmission-supply-2026-11-06.json).

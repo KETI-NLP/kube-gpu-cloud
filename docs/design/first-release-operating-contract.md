@@ -2,7 +2,7 @@
 
 최신 후속: [원문 유실 사고의 최종 결정·중앙 처리](incident-disposition.md)는 별도 운영 부담 계약이다.
 정상 운영 반환의 과거 pin을 소급 생성하거나 정상 측정 정산으로 바꾸지 않는다.
-[schema068 실제 중앙 공급·격리 복원·현재성 조회](incident-disposition-supply.md)와 이번 고유261관련 시험을 완료했다.
+[schema068 실제 중앙 공급·격리 복원·현재성 조회](incident-disposition-supply.md)와 당시 고유261관련 시험을 완료했다.
 11월6일 [지정 개발 계정의 공식 사고 처리](../evidence/development-incident-disposition-2026-11-06.json)로
 원래 예약GPU2/hold180·quota 반환과 같은 키 재생을 확인했다. 계정 분리는 독립된 사람의 심사가 아니다.
 같은 GPU의 새 정상 실행·비영 측정 정산과 지원 다중노드 P1·동일P2·P3/RC는 아직 남아 있다.
@@ -16,6 +16,12 @@
 실제 후속 [동일 후보 공급과 scope 재승인](../evidence/scope-readmission-supply-2026-11-06.json)에서 위 순서를 완료했다.
 설치본105통과·공식 CLI9성공·scope CAS3→4/같은 키 재생·33테이블 대조와11 UID 보존을 수용했다.
 중앙3 Ready/사용자 worker0이며 다음은 현재 owner/실행 경로와 같은 GPU 정상 비영 정산이다. 사고 처리나 CPU smoke로 이를 대신하지 않는다.
+
+이어 [같은 scope의 owner와 gateway 승인 연결](../evidence/normal-p1-owner-gateway-2026-11-06.json)을 수행했다.
+공식 reconcile/owner GET23·POST/DELETE0으로 Ready6·원래11 UID/spec을 확인하고 같은 scope-worker를 복귀했다.
+gateway의 불변 생성/TLS 이력은 보존하고 실제 DB의 현재 명시 승인만 재조회하도록 연결했다.
+35테이블 대조에서 회계·Unknown·retirement·새 미예약 Draft는 그대로다. CPU gateway 복귀·새 placement와
+새 GPU 실행의 원래 journal/기동 전 pin·비영 중앙 정산은 다음 필수 수용이며, 이 조회 성공은 그 대체물이 아니다.
 
 2026-11-04 후속: 사용자가 [원문 유실 사고 복구와 운영 측 부담](lost-evidence-incident-intake.md)을
 별도 계약으로 채택했다. 아래 정상 운영 반환의 기동 전 pin/과거 소급 금지 조건은 유지한다.
