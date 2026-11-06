@@ -38,6 +38,16 @@ def check(value, code):
         raise ValueError("GatewayResume" + code)
 
 
+def current_schema(plan):
+    from gpu_platform.entrypoints.deployment_config import SCHEMA_VERSION
+
+    check(
+        plan.get("runtime_update", {}).get("schema_version") == SCHEMA_VERSION
+        and type(plan["runtime_update"]["schema_version"]) is int,
+        "CurrentSchemaRequired",
+    )
+
+
 def read(path):
     return install.unique_json(read_private(Path(path), maximum=core.MAX_PRIVATE))
 
@@ -77,6 +87,120 @@ def maintenance_files(directory, previous):
     return value, frame, {str(p): sha(p) for p in paths}
 
 
+def source_record(plan):
+    keys = [k for k in ("maintenance_resume", "partial_resume") if k in plan]
+    check(len(keys) == 1, "ResumeSourceRequired")
+    return keys[0], plan[keys[0]]
+
+
+def guard_origin(plan):
+    """The original admission guard remains the root across partial generations."""
+    while "partial_resume" in plan:
+        plan = plan["partial_resume"]["predecessor"]
+    record = plan["maintenance_resume"]["maintenance"]["origin"]
+    return Path(record["guard_directory"]), record["guard_plan_sha256"]
+
+
+def source_files(context, plan):
+    kind, payload = source_record(plan)
+    origin = context["resume_origin"]
+    previous = _directory(Path(origin["gateway_directory"]))
+    if kind == "maintenance_resume":
+        value, frame, files = maintenance_files(
+            _directory(Path(origin["maintenance_directory"])), previous
+        )
+        key = "maintenance"
+    else:
+        value, frame, files = partial_files(
+            _directory(Path(origin["partial_retirement_directory"])), previous
+        )
+        key = "retirement"
+    check(
+        payload[key] == value and payload["activation"] == frame and origin["files"] == files,
+        "ResumeSourceChanged",
+    )
+    return value, frame, files
+
+
+def partial_files(directory, previous):
+    """A stopped partial activation is not a seal; preserve every pending CREATE."""
+    from scripts import retire_partial_gateway as retirement
+
+    value = read(directory / retirement.PLAN)
+    _, context, prior = live.load(previous)
+    frame = read(previous / "activation.private.json")
+    check(value["origin"]["directory"] == str(previous), "PartialOriginChanged")
+    check(
+        value
+        == retirement.build(
+            prior,
+            frame,
+            value["origin"],
+            value["configurations"],
+            value["CPU_target"],
+            value["generation"],
+        ),
+        "PartialRetirementChanged",
+    )
+    check(not os.path.lexists(previous / "sealed.json"), "PartialBecameSealed")
+    complete = read(directory / "partial-retirement-complete.json")
+    check(
+        set(complete)
+        == {
+            "plan_sha256",
+            "CPU_and_own_role_DB",
+            "old_intents_and_configurations_preserved",
+            "physical_GPU_fence_or_accounting_authority",
+        }
+        and complete["plan_sha256"] == value["plan_sha256"]
+        and complete["old_intents_and_configurations_preserved"] is True
+        and complete["physical_GPU_fence_or_accounting_authority"] is False,
+        "PartialRetirementIncomplete",
+    )
+    quiet = complete["CPU_and_own_role_DB"]
+    cpu = quiet["CPU"]
+    check(
+        cpu["target"] == value["CPU_target"]
+        and cpu["CRI_runtime_ready"] is True
+        and len(cpu["complete_host_CPU_cgroup_censuses"]) == 2
+        and all(
+            type(r["scanned"]) is int and r["scanned"] > 0 and r["matching_CPU_processes"] == []
+            for r in cpu["complete_host_CPU_cgroup_censuses"]
+        )
+        and cpu["physical_release_fence_or_accounting_authority"] is False
+        and quiet["physical_release_fence_or_accounting_authority"] is False
+        and len(quiet["DB"]) == 2
+        and {r["role"] for r in quiet["DB"]} == {"gp_api", "gp_user_serving_worker"}
+        and all(
+            r["consumers"] == []
+            and r["verify_full_read_only_own_role"] is True
+            and r["physical_release_fence_or_accounting_authority"] is False
+            and r["retired_addresses"] == value["CPU_target"]["retired_addresses"]
+            for r in quiet["DB"]
+        ),
+        "PartialRetirementIncomplete",
+    )
+    check(
+        all(
+            core.cas_done(directory, value, s, contract=retirement.CONTRACT)
+            for s in retirement.ORDER
+        ),
+        "PartialRetirementIncomplete",
+    )
+    inherited = source_files(context, prior)[2]
+    check(
+        all(p not in inherited or inherited[p] == h for p, h in value["origin"]["files"].items()),
+        "PartialOriginChanged",
+    )
+    files = {**inherited, **value["origin"]["files"]}
+    paths = [directory / retirement.PLAN, directory / "partial-retirement-complete.json"]
+    for step in retirement.ORDER:
+        paths += [directory / ("intent-" + step + ".json"), directory / ("done-" + step + ".json")]
+    files.update({str(p): sha(p) for p in paths})
+    check(all(sha(Path(p)) == h for p, h in files.items()), "PartialOriginChanged")
+    return value, frame, files
+
+
 class Session(live.Session):
     """The existing live adapter plus completed-maintenance/current-runtime roots."""
 
@@ -84,19 +208,11 @@ class Session(live.Session):
         self.resume_ready = False
         super().__init__(args)
         try:
-            check("maintenance_resume" in self.plan, "MaintenanceRequired")
             self.resume_origin = self.value["resume_origin"]
             o = self.resume_origin
-            self.old_maintenance, frame, files = maintenance_files(
-                Path(o["maintenance_directory"]), Path(o["gateway_directory"])
-            )
+            self.old_maintenance, frame, files = source_files(self.value, self.plan)
             check(files == o["files"], "MaintenanceChanged")
-            check(
-                self.plan["maintenance_resume"]["maintenance"] == self.old_maintenance
-                and self.plan["maintenance_resume"]["activation"] == frame,
-                "MaintenanceChanged",
-            )
-            guard_dir = Path(self.old_maintenance["origin"]["guard_directory"])
+            guard_dir, guard_sha256 = guard_origin(self.plan)
             self.ah, self.ac = self.stack.enter_context(
                 preparation.original_history(guard_dir, o["guard_history_sha256"])
             )
@@ -104,7 +220,7 @@ class Session(live.Session):
             self.ah.lock_identity = (info.st_dev, info.st_ino)
             self.guard_plan = admission.validate(
                 read(guard_dir / admission.PLAN),
-                self.old_maintenance["origin"]["guard_plan_sha256"],
+                guard_sha256,
             )
             self.admission = admission.Remote(args.kubeconfig, self.guard_plan)
             self.stack.callback(self.admission.close)
@@ -157,6 +273,25 @@ class Session(live.Session):
                 ]["spec"]
             )
         self._inputs_current(required=False)
+        current = plan
+        while "maintenance_resume" in current or "partial_resume" in current:
+            kind, record = source_record(current)
+            if kind == "partial_resume":
+                from scripts import retire_partial_gateway as retirement
+
+                previous = record["predecessor"]
+                root = Path(record["retirement"]["origin"]["directory"])
+                check(
+                    not os.path.lexists(root / "sealed.json")
+                    and retirement.configuration_pins(
+                        SimpleNamespace(plan=previous, remote=self.remote),
+                        root,
+                        record["activation"],
+                    )
+                    == record["retirement"]["configurations"],
+                    "PartialConfigurationsChanged",
+                )
+            current = record["predecessor"]
 
     def _inputs_current(self, *, required):
         receipt_path = self.directory / "input-receipt.json"
@@ -186,6 +321,12 @@ class Session(live.Session):
     def _replace(self, request, dry_run):
         self._inputs_current(required=True)
         if request.get("kind") == "Deployment" and request["spec"]["replicas"] == 1:
+            # Historical schema066 plans remain readable and stoppable, not a
+            # license to launch a current image with the old client contract.
+            if "partial_resume" in self.plan or "schema_version" in self.plan.get(
+                "runtime_update", {}
+            ):
+                current_schema(self.plan)
             current_image(self)
         return super()._replace(request, dry_run)
 
@@ -286,12 +427,37 @@ def prepare(args):
     """Read-only preparation from a completed stop; never restore a fake live pair."""
     directory = _directory(Path(args.directory))
     check(not any(directory.iterdir()), "OutputNotEmpty")
-    old_dir = _directory(Path(args.maintenance_directory))
-    paused = read(old_dir / maintenance.PLAN)
-    previous = _directory(Path(paused["origin"]["gateway_directory"]))
-    paused, frame, files = maintenance_files(old_dir, previous)
+    partial = getattr(args, "partial_retirement_directory", None) is not None
+    if partial:
+        from scripts import retire_partial_gateway as retirement
+
+        old_dir = _directory(Path(args.partial_retirement_directory))
+        paused = read(old_dir / retirement.PLAN)
+        previous = _directory(Path(paused["origin"]["directory"]))
+        paused, frame, files = partial_files(old_dir, previous)
+        # This GET-only adapter also rechecks original guard, input/partial
+        # configuration UIDs and every completed stop CAS under current authority.
+        original = retirement.Session(
+            SimpleNamespace(
+                directory=old_dir,
+                kubeconfig=args.kubeconfig,
+                database_url_file=args.database_url_file,
+            )
+        )
+        original.close()
+    else:
+        old_dir = _directory(Path(args.maintenance_directory))
+        paused = read(old_dir / maintenance.PLAN)
+        previous = _directory(Path(paused["origin"]["gateway_directory"]))
+        paused, frame, files = maintenance_files(old_dir, previous)
     _, old_context, prior = live.load(previous)
     runtime = read(args.runtime_update)
+    from gpu_platform.entrypoints.deployment_config import SCHEMA_VERSION
+
+    check(
+        type(runtime.get("schema_version")) is int and runtime["schema_version"] == SCHEMA_VERSION,
+        "CurrentSchemaRequired",
+    )
     parent = prior["parent"]
     fd = _private_regular(args.kubeconfig)
     db = None
@@ -383,9 +549,19 @@ def prepare(args):
                     )
                 if obj["kind"] == "Deployment":
                     step = "pause-" + ("api" if key[2] == "gpu-platform-api" else "worker")
-                    check(
-                        maintenance.intended(old_dir, paused, step, row), "MaintenanceStateChanged"
-                    )
+                    if partial:
+                        check(
+                            core.cas_done(old_dir, paused, step, contract=retirement.CONTRACT)
+                            and core.cas_desired(
+                                row, paused, paused["changes"][step], marker=retirement.MARKER
+                            ),
+                            "PartialStopStateChanged",
+                        )
+                    else:
+                        check(
+                            maintenance.intended(old_dir, paused, step, row),
+                            "MaintenanceStateChanged",
+                        )
                     live.cpu_template(row["spec"]["template"]["spec"])
                 originals.append(row)
             policy = next(
@@ -398,10 +574,20 @@ def prepare(args):
                 paused["CPU_target"]["retired_uids"],
                 str(uuid4()),
                 scope_handoff=proposal,
-                maintenance_resume=dict(
-                    maintenance=paused, predecessor=prior, activation=frame, policy=policy
-                ),
                 runtime_update=runtime,
+                **(
+                    {
+                        "partial_resume": dict(
+                            retirement=paused, predecessor=prior, activation=frame, policy=policy
+                        )
+                    }
+                    if partial
+                    else {
+                        "maintenance_resume": dict(
+                            maintenance=paused, predecessor=prior, activation=frame, policy=policy
+                        )
+                    }
+                ),
             )
             gc()
             pc()
@@ -424,7 +610,7 @@ def prepare(args):
         check(len(found) == 1 and found[0]["spec"].get("hostPID") is True, "HelperMissing")
         helper = found[0]
         target = live.cpu.validate({**paused["CPU_target"], "boot_id": p["node"]["boot_id"]})
-        guard_dir = Path(paused["origin"]["guard_directory"])
+        guard_dir, _ = guard_origin(value)
         context = dict(
             contract=live.CONTRACT,
             origin=copy.deepcopy(origin),
@@ -442,7 +628,11 @@ def prepare(args):
                 gateway._preparation_read(live.CPU_SOURCE, 1048576, private=False)[0]
             ).hexdigest(),
             resume_origin=dict(
-                maintenance_directory=str(old_dir),
+                **(
+                    {"partial_retirement_directory": str(old_dir)}
+                    if partial
+                    else {"maintenance_directory": str(old_dir)}
+                ),
                 gateway_directory=str(previous),
                 files=files,
                 guard_history_sha256=sha(guard_dir / "install-history.sqlite"),
@@ -507,12 +697,17 @@ def verify(args):
             )
     finally:
         session.close()
-    return dict(
+    result = dict(
         plan_sha256=value["plan_sha256"],
         resource_mutations=0,
-        original_maintenance_verified=True,
         current_CPU_and_DB_quiet=True,
     )
+    result[
+        "original_partial_retirement_verified"
+        if "partial_resume" in value
+        else "original_maintenance_verified"
+    ] = True
+    return result
 
 
 def inputs(args):
@@ -525,7 +720,12 @@ def inputs(args):
         )
         if (session.directory / "input-receipt.json").exists():
             session._inputs_current(required=True)
-            return dict(objects=2, CREATE=0, completed_replay=True, credentials_rotated=False)
+            return dict(
+                objects=len(session.plan["input_objects"]),
+                CREATE=0,
+                completed_replay=True,
+                credentials_rotated=False,
+            )
         session.observe_quiescence(session.plan, session.value["CPU_target"])
         directory = session.directory / "input-history"
         directory.mkdir(mode=0o700, exist_ok=True)
@@ -562,7 +762,11 @@ def inputs(args):
             ),
         )
         session._inputs_current(required=True)
-        return dict(objects=2, credentials_rotated=False, original_Secrets_unchanged=True)
+        return dict(
+            objects=len(session.plan["input_objects"]),
+            credentials_rotated=False,
+            original_Secrets_unchanged=True,
+        )
     finally:
         session.close()
 
@@ -578,6 +782,28 @@ def step(args):
 def seal(args):
     # Reuse the existing final consumer-spec catalog/Pod binding/Installer path.
     return live.seal(args, session_class=Session, catalog_context=catalog_context)
+
+
+def activate(args):
+    """Reuse one current session for final two CAS and the unchanged stock seal.
+
+    Every guarded effect still rechecks live roots. Reopening this command only
+    replays confirmed done steps; an uncertain intent is never resent.
+    """
+    session = Session(args)
+    try:
+        current_schema(session.plan)
+        check(
+            all(core._done(session.directory, session.plan, step) for step in core.ORDER[:3]),
+            "PreparationCASIncomplete",
+        )
+        steps = [
+            core.cas_step(session, session.directory, session.plan, step) for step in core.ORDER[3:]
+        ]
+        result = live.seal(args, session_class=lambda _: session, catalog_context=catalog_context)
+        return dict(steps=steps, seal=result, GPU_or_accounting_acceptance=False)
+    finally:
+        session.close()
 
 
 def catalog_view(session, original, snapshot, specs):
@@ -656,18 +882,20 @@ def catalog_context(session, args, original, *, current_consumers=False):
 def main():
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(dest="action", required=True)
-    for name in ("prepare", "verify", "inputs", "step", "seal"):
+    for name in ("prepare", "verify", "inputs", "step", "seal", "activate"):
         p = sub.add_parser(name)
         p.add_argument("--directory", type=Path, required=True)
         p.add_argument("--kubeconfig", type=Path, required=True)
         p.add_argument("--database-url-file", type=Path, required=True)
         if name == "prepare":
-            p.add_argument("--maintenance-directory", type=Path, required=True)
+            source = p.add_mutually_exclusive_group(required=True)
+            source.add_argument("--maintenance-directory", type=Path)
+            source.add_argument("--partial-retirement-directory", type=Path)
             p.add_argument("--runtime-update", type=Path, required=True)
             p.add_argument("--product-secret-uid", required=True)
         if name == "step":
             p.add_argument("--step", choices=core.ORDER, required=True)
-        if name in {"prepare", "verify", "seal"}:
+        if name in {"prepare", "verify", "seal", "activate"}:
             p.add_argument("--catalog-directory", type=Path, required=True)
     args = parser.parse_args()
     try:
@@ -677,6 +905,7 @@ def main():
             "inputs": inputs,
             "step": step,
             "seal": seal,
+            "activate": activate,
         }[args.action](args)
     except Exception as error:
         parser.error(type(error).__name__ + ": preserve original intent; no automatic resend")

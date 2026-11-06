@@ -1,4 +1,32 @@
-# v0.829 후속 현재 gateway 복귀와 부분 설정 발행 중지
+# v0.829 후속 현재 gateway 복귀와 새 배치 승인 완료
+
+2026-11-06 · 기반 `33777a43` · 중앙 제품 `f6f4b9d8` / schema068 유지.
+[복귀 계약과 운영 순서](completed-gateway-maintenance-resume.md) · [검증 기록](../evidence/gateway-partial-successor-2026-11-06.json).
+부분 발행 중지의 원래 intent·실제 Secret UID·조상 원장을 다음 복귀 세대에 연결했다.
+현재 이미지가068을 요구하는데 과거 설정과 startup은066이었던 결함을 확인해 함께 보정했고,
+설정 전달 대기는 제한된900초로 분리했다. DB schema·GPU 시작 창·회계 경로는 바꾸지 않았다.
+
+실제 같은 Deployment의 입력 Secret2/ConfigMap1·CAS5·설정2와 seal을 완료했다.
+중간 DB TLS EOF 뒤 같은 frame/Pod UID와 원래 API Secret을 조회해 복구했으며 CREATE를 재전송하지 않았다.
+gateway2 Ready/재시작0·설치본 CLI 조회5·자기 SSR2/SSAR 허용4·거절8·TLS/인증 양성·음성을 확인했다.
+배치 관리 검사의 사용자 Forbidden도 유지하고 기존 operator로 검사했다. 같은 새 Draft의 profile1을 게시했으나
+예약·GPU 사용자 실행·비영 정산은0이다. 35테이블 중 배치/감사/멱등3개만 바뀌고 재무·과거 이력은 그대로다.
+
+별도 가용성 진단에서 workstation1의 기존 driver는 정상이지만 NVIDIA validator가 옛 대기에 묶인 것을 확인했다.
+해당 Pod1만 UID/RV 조건으로 정상 재생성해 GPU 가용량0→1·validator Ready/CUDA smoke 성공을 확인했다.
+Spark도 GPU1이다. driver/reset/reboot·기존 helper UID·중앙4/Secret·scope11/boot3/guard2는 변경하지 않았다.
+이는 플랫폼 사용자 GPU 실행·반환/fence·정산 수용과 다르다.
+
+관련12전체파일 **431수집/실행/통과·신규46·실패/오류/skip/중복0·경고2**다.
+고정2,464 source SHA의 단일 최종 실행이며 변경 중 예비36은 제외했다. 이번 전체 수집/전수 실행0이고
+과거35,652는 수집만이다. 비공개 감사229참조와 이전281/18참조, SQL001..068/lock·원본11/동결45/내구92·보존35DB 비기동을 대조했다.
+
+다음 필수 **P1-O3/R2**는 같은 Draft의 예약 전 이미지·용량·접근과 새 원래 bootstrap/관측 journal을 준비한 뒤,
+같은 GPU의 정상 계산→원문/head/ACK→종료/재실행 차단→기존 중앙 비영 정산·예약 반환을 수용하는 것이다.
+이어 지원 다중노드/실패·재전송·재시작→동일 설치P2→P3 복원/운영·고정RC/최종 전수다.
+완료된 사고 종결·source/driver·scope 재승인·gateway 복귀를 반복하지 않는다. 첫 배포판은 미완료다.
+
+## v0.829 후속 이력 gateway 복귀와 부분 설정 발행 중지
 
 2026-11-06 · 기반 `e9496bc8` · 중앙 제품 `f6f4b9d8` / schema068 유지.
 [복귀와 실패 정리 계약](completed-gateway-maintenance-resume.md) · [실제 검증](../evidence/gateway-maintenance-partial-retirement-2026-11-06.json).

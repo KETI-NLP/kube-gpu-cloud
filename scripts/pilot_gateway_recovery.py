@@ -47,6 +47,36 @@ def check(condition, code):
         raise ValueError("GatewayRecovery" + code)
 
 
+def startup_source(value):
+    """Only the bounded pre-config CPU wait differs from the original source."""
+    source = value["parent"]["startup_source"]
+    update = value.get("runtime_update", {})
+    if "startup_wait_seconds" in update:
+        seconds = update["startup_wait_seconds"]
+        check(type(seconds) is int and 300 <= seconds <= 1800, "StartupBudgetInvalid")
+        before = ("wait_seconds=240", "1 <= wait_seconds <= 300")
+        check(all(source.count(fragment) == 1 for fragment in before), "StartupSourceUnsupported")
+        source = source.replace(before[0], "wait_seconds=" + str(seconds)).replace(
+            before[1], "1 <= wait_seconds <= " + str(seconds)
+        )
+    if "schema_version" in update:
+        from gpu_platform.entrypoints.deployment_config import SCHEMA_VERSION
+
+        version = update["schema_version"]
+        original = value["parent"]["configuration"]["schema_version"]
+        check(
+            type(version) is int
+            and version == SCHEMA_VERSION
+            and type(original) is int
+            and 66 <= original <= version,
+            "StartupSchemaInvalid",
+        )
+        schema_before = 'config["schema_version"] == ' + str(original)
+        check(source.count(schema_before) == 1, "StartupSourceUnsupported")
+        source = source.replace(schema_before, 'config["schema_version"] == ' + str(version))
+    return source
+
+
 def build(
     parent,
     current_plan,
@@ -56,6 +86,7 @@ def build(
     *,
     scope_handoff=None,
     maintenance_resume=None,
+    partial_resume=None,
     runtime_update=None,
 ):
     """Declared, offline transition only; actual authorization belongs to adapter.
@@ -65,31 +96,58 @@ def build(
     New settings retain role inputs, TLS, gateway identity and old projections.
     """
     original = parent["plan"]
-    resume = maintenance_resume is not None
+    check(
+        not (maintenance_resume is not None and partial_resume is not None), "ResumeSourceAmbiguous"
+    )
+    resume = maintenance_resume is not None or partial_resume is not None
     check(resume == (runtime_update is not None), "ResumeInputsIncomplete")
     if resume:
         from scripts import pilot_gateway_maintenance as maintenance
         from scripts.update_release_pilot_runtime import _manifest
 
+        resume_record = maintenance_resume if maintenance_resume is not None else partial_resume
+        source_key = "maintenance" if maintenance_resume is not None else "retirement"
         check(
-            set(maintenance_resume) == {"maintenance", "predecessor", "activation", "policy"}
-            and set(runtime_update) == {"image", "release_manifest"}
+            set(resume_record) == {source_key, "predecessor", "activation", "policy"}
+            and set(runtime_update)
+            in (
+                {"image", "release_manifest"},
+                {"image", "release_manifest", "startup_wait_seconds"},
+                {"image", "release_manifest", "schema_version"},
+                {"image", "release_manifest", "schema_version", "startup_wait_seconds"},
+            )
             and set(runtime_update["image"]) == {"reference", "config_id"}
             and all(c in "0123456789abcdef" for c in runtime_update["image"]["config_id"][7:]),
             "ResumeInputsInvalid",
         )
-        prior = validate(maintenance_resume["predecessor"])
-        maintenance.validate(
-            maintenance_resume["maintenance"], prior, maintenance_resume["activation"]
-        )
+        prior = validate(resume_record["predecessor"])
+        stopped = resume_record[source_key]
+        if source_key == "maintenance":
+            maintenance.validate(stopped, prior, resume_record["activation"])
+        else:
+            from scripts import retire_partial_gateway as retirement
+
+            check(
+                stopped
+                == retirement.build(
+                    prior,
+                    resume_record["activation"],
+                    stopped["origin"],
+                    stopped["configurations"],
+                    stopped["CPU_target"],
+                    stopped["generation"],
+                ),
+                "PartialRetirementChanged",
+            )
         check(
             prior["parent"] == parent
             and scope_handoff is not None
-            and retired_uids == maintenance_resume["maintenance"]["CPU_target"]["retired_uids"],
+            and retired_uids == stopped["CPU_target"]["retired_uids"],
             "ResumeLineageChanged",
         )
         release_raw = base64.b64decode(runtime_update["release_manifest"], validate=True)
         _manifest(release_raw)
+        startup_source(dict(parent=parent, runtime_update=runtime_update))
     gateway.validate(original)
     gateway.validate(current_plan)
     check(str(UUID(generation)) == generation, "GenerationInvalid")
@@ -130,11 +188,11 @@ def build(
             step = "pause-" + (
                 "api" if desired["metadata"]["name"] == "gpu-platform-api" else "worker"
             )
-            anchor = maintenance_resume["maintenance"]["changes"][step]
+            anchor = stopped["changes"][step]
             check(live["metadata"].get("uid") == anchor["uid"], "ResumeAnchorChanged")
             expected["spec"] = anchor["desired"]
         if resume and object_key(desired) == prior["changes"]["policy"]["key"]:
-            policy = maintenance_resume["policy"]
+            policy = resume_record["policy"]
             check(
                 object_key(policy) == object_key(desired)
                 and policy["metadata"]["uid"] == prior["changes"]["policy"]["uid"]
@@ -172,6 +230,11 @@ def build(
         key: gateway.names(original)[key + "-input"] + "-" + UUID(generation).hex[:12]
         for key in ("api", "worker")
     }
+    startup_name = (
+        gateway.names(original)["startup"] + "-" + UUID(generation).hex[:12]
+        if resume and ({"startup_wait_seconds", "schema_version"} & runtime_update.keys())
+        else None
+    )
     changes = {}
     for role in ROLES:
         key = "api" if role == "api" else "worker"
@@ -206,6 +269,16 @@ def build(
             ]
             check(len(inputs) == 1 and not inputs[0].get("optional"), "ResumeInputChanged")
             inputs[0]["name"] = input_names[key]
+            if startup_name is not None:
+                previous_startup = prior.get("startup_name", gateway.names(original)["startup"])
+                volumes = [
+                    v["configMap"]
+                    for v in spec["volumes"]
+                    if v.get("name") == "startup"
+                    and v.get("configMap", {}).get("name") == previous_startup
+                ]
+                check(len(volumes) == 1, "StartupProjectionChanged")
+                volumes[0]["name"] = startup_name
         staged["template"]["metadata"].setdefault("annotations", {})[MARKER] = generation
         resumed = copy.deepcopy(staged)
         resumed["replicas"] = 1
@@ -224,7 +297,7 @@ def build(
     check(
         policy["spec"]
         == (
-            maintenance_resume["policy"]["spec"]
+            resume_record["policy"]["spec"]
             if resume
             else gateway.bootstrap_policy(original)["spec"]
         ),
@@ -249,7 +322,9 @@ def build(
     if scope_handoff is not None:
         value["scope_handoff"] = copy.deepcopy(scope_handoff)
     if resume:
-        value["maintenance_resume"] = copy.deepcopy(maintenance_resume)
+        value["maintenance_resume" if maintenance_resume is not None else "partial_resume"] = (
+            copy.deepcopy(resume_record)
+        )
         value["runtime_update"] = copy.deepcopy(runtime_update)
         value["input_names"] = input_names
         inputs = []
@@ -268,6 +343,26 @@ def build(
             obj["data"]["release.json"] = runtime_update["release_manifest"]
             inputs.append(obj)
         value["input_objects"] = inputs
+        if startup_name is not None:
+            maps = [
+                copy.deepcopy(o)
+                for o in parent["initial"]
+                if o["kind"] == "ConfigMap"
+                and o["metadata"]["namespace"] == ns
+                and o["metadata"]["name"] == gateway.names(original)["startup"]
+            ]
+            check(
+                len(maps) == 1
+                and maps[0].get("immutable") is True
+                and maps[0]["data"] == {"startup.py": parent["startup_source"]},
+                "StartupAnchorChanged",
+            )
+            obj = maps[0]
+            obj["metadata"]["name"] = startup_name
+            obj["metadata"].setdefault("annotations", {})[MARKER] = generation
+            obj["data"]["startup.py"] = startup_source(value)
+            inputs.append(obj)
+            value["startup_name"] = startup_name
     value["plan_sha256"] = digest(value)
     return value
 
@@ -284,6 +379,7 @@ def validate(value):
             value["generation"],
             scope_handoff=value.get("scope_handoff"),
             maintenance_resume=value.get("maintenance_resume"),
+            partial_resume=value.get("partial_resume"),
             runtime_update=value.get("runtime_update"),
         ),
         "PlanChanged",
@@ -528,6 +624,8 @@ def fresh_activation(value, selected, sets):
         config["release"]["manifest_sha256"] = hashlib.sha256(raw).hexdigest()
         for role in roles.values():
             role["release.json"] = raw
+        if "schema_version" in value["runtime_update"]:
+            config["schema_version"] = value["runtime_update"]["schema_version"]
     documents = gateway.activate(value["current_plan"], config, roles, bound, pods)
     for obj, key in zip(documents, ("api", "worker"), strict=True):
         obj["metadata"]["name"] = value["config_names"][key]

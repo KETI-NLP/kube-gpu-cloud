@@ -1,6 +1,30 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 gateway 복귀와 부분 발행 실패 정리
+## v0.829 후속 현재 같은 gateway와 새 배치 승인 완료
+
+2026-11-06 · 기반 `33777a43` · 중앙 `f6f4b9d8` / schema068 유지.
+[계약](../../design/completed-gateway-maintenance-resume.md) · [검증](../../evidence/gateway-partial-successor-2026-11-06.json).
+부분 중지 원장·pending CREATE를 보존해 다음 세대를 연결하고 schema066 설정/startup과068 이미지의 불일치를 보정했다.
+실제 입력3·CAS5·설정2/seal·같은 gateway2 Ready/재시작0·CLI 조회5·TLS/인증·자기 제한 권한을 확인했다.
+DB TLS EOF 뒤 같은 원장에서 CAS0 재생/API 설정 GET 복구·worker 최초 생성으로 마쳤다.
+새 profile1 게시와 기존 operator의 관리 검사를 통과했고 사용자 관리 요청 거절은 유지했다. Draft는 미예약이다.
+workstation1은 기존 NVIDIA validator Pod1의 UID/RV 조건 정상 재생성만으로 GPU0→1이 됐으며 Spark도 GPU1이다.
+이는 사용자 GPU 실행/반환·비영 정산 성공이 아니다. 재무·원문·원래 scope/guard·driver/boot/helper를 보존했다.
+관련12전체파일 고유431수집/실행/통과·신규46·최종 실패/오류/skip/중복0이다. 이번 전체 수집/전수0이다.
+
+다음 **P1-O3/R2** 개발·시험은 아래 순서다.
+
+1. 같은 Draft/profile의 현재 이미지 ref/content·두 아키텍처·실제 가용량·접근을 대조하고, 새 원래
+   bootstrap/관측 journal과 중단 후 재개 자료를 예약 전에 준비한다. 과거 attempt/FD/빈 journal을 채택하지 않는다.
+2. 같은 GPU의 짧은 정상 사용자 실행을 계산·원문/head/ACK·종료/차단·기존 중앙 비영 usage/release/원장/Credit
+   정산·예약 반환까지 같은 실행 ID로 완결한다. 기동 전 pin·현재 권한·CAS·멱등·원자 감사는 유지한다.
+3. 지원 다중노드 학습/LWS의 양 노드 계산·진척/ETA·시간 제한·rank 실패·Gap/재전송·worker 재시작과 중복 청구 방지를 수용한다.
+4. 동일 설치P2의 offline/API/CLI/worker 사용자 여정→P3 장애·비영 원장 포함 backup/restore·운영/고정RC·최종 전수로 종료한다.
+
+완료된 사고 결정/source/driver/reboot·재승인·gateway 복귀와 배치 게시를 새 gate로 반복하지 않는다.
+선택 기능·물리 backing 연구·새 namespace/회계기를 추가하지 않는다. 첫 배포판은 미완료다.
+
+## v0.829 후속 이력 gateway 복귀와 부분 발행 실패 정리
 
 2026-11-06 · 기반 `e9496bc8` · 중앙 `f6f4b9d8` / schema068 유지.
 [계약](../../design/completed-gateway-maintenance-resume.md) · [검증](../../evidence/gateway-maintenance-partial-retirement-2026-11-06.json).

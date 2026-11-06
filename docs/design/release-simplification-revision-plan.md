@@ -1,6 +1,15 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 같은 scope owner와 gateway 승인 연결
+## v0.829 후속 현재 같은 gateway 복귀와 배치 승인 완료
+
+2026-11-06 · [복귀 계약](completed-gateway-maintenance-resume.md) · [검증](../evidence/gateway-partial-successor-2026-11-06.json).
+같은 Deployment/원래 부분 발행 이력을 보존해 현재 schema 설정과 제한된 기동 예산으로 복귀했다.
+실제 서버·TLS/인증·CLI·제한 권한과 새 미예약 Draft의 배치 승인을 확인했다. workstation1의 GPU 가용량도
+기존 validator Pod1 정상 재검증으로 복구했으며 driver/reset/reboot·source 회전은 하지 않았다.
+다음은 예약 전 새 원래 journal/이미지·접근 준비와 같은 GPU의 정상 비영 정산·지원 다중노드P1→동일P2→P3/고정RC다.
+CPU/운영자 CUDA smoke·사고 처리·배치 승인은 사용자 GPU 정산 수용을 대신하지 않는다.
+
+## v0.829 후속 이력 같은 scope owner와 gateway 승인 연결
 
 2026-11-06 · [계약](serving-scope-approval.md) · [검증](../evidence/normal-p1-owner-gateway-2026-11-06.json).
 기존 공식 reconcile/owner 경로로 같은 scope Ready6·원래11 UID/spec을 확인했고 별도 소유권이나 namespace는 만들지 않았다.
