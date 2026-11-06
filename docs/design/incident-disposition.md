@@ -1,5 +1,13 @@
 # 원문 유실 사고의 최종 결정과 중앙 처리
 
+현재 기동 전 중단 분기: [source 검증과 완전한 원래 자료](incident-pre-native-probe.md) ·
+[검증](../evidence/incident-pre-native-resolution-2026-11-06.json).
+기존 최종 소비자와 같은 공식 API/CLI에 제한된 pre-native 비취득 판정을 연결했다.
+원래 S1/ready/종료 bytes·현재 원래 루트/파일 차단·자기 context 결과를 모두 검증하며,
+기존 3기록·Pod 부재·서명만으로 결정하지 않는다. 이미 실행/사용량/호출 근거가 있으면 이 분기를 거절한다.
+기존 Credit/quota·감사 원자 transaction은 재사용하며 kernel-transition을 위조하지 않는다.
+이번은 로컬/TEST 수용이고 새 실제 source 판정·사고 결정은 아직0이다. 아래 실제 종결은 이전 다른 사고의 이력이다.
+
 2026-11-04 · 기반 `56ba0651` · schema068 추가. [현재 상태](status.md).
 이는 운영 측이 미측정 사고를 부담하는 별도 복구 계약이다. 정상 측정 정산이나 과거 GPU 물리 반환 증명이 아니다.
 후속 [실제 중앙 공급·격리 복원·현재성 조회](incident-disposition-supply.md)에서 schema068을 공급했다.
@@ -33,6 +41,10 @@ Unknown 사용량·운영 손실/상한 NULL·과거 attempt/workload·원래 re
 실제 normal P1/지원 다중노드·동일P2·P3/RC는 별도로 남아 있다.
 
 ## 최종 결정의 근거와 현재성
+
+다음 kernel-transition 조건은 기존 유지보수 분기다. 현재 기동 전 분기는 위 링크의 완전한 원문과
+비취득 검증을 사용하고 `kernel_transition_verified=false`로 구분한다. 독립 심사·현재 신원·재무 CAS와
+아래 기존 원자 회계 조건은 두 분기에 동일하게 적용한다.
 
 기존 사고 접수·원래 실행 영구 retirement·서명된 Before/Dispatch/After 유지보수·source 전환·
 자기 context driver probe의 중앙 보존을 재사용한다. 고정된 운영자 transport에서 cluster/namespace/node UID,

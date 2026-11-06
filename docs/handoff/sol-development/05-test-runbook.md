@@ -1,6 +1,23 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-06 현재 기동 전 중단 source 검증과 내구 probe
+## 2026-11-06 현재 완전한 기동 전 원문과 중앙 사고 결정
+
+[계약과 다음](../../design/incident-pre-native-probe.md) · [검증](../../evidence/incident-pre-native-resolution-2026-11-06.json).
+최종2,487 source SHA에서14전체파일 고유457수집/실행/통과·신규50·실패/오류/skip/중복0이다.
+native6파일223·source3파일87·central5파일147이며 각 경고2다. Ruff/format8·mypy5·새 `/tmp` DB 종료를 확인했다.
+아래 직전12파일에 `tests/test_incident_pre_native_closure.py`, `tests/test_incident_pre_native_resolution.py`를 추가해 실행한다.
+예비38의22통과/16fixture오류, 예비 unit16의15실패/1통과·15통과/1fixture 변조 오류·16통과와
+3→4 확장 보완 전 cohort는 최종 수에 더하지 않는다. 전체 저장소 수집/전수는0이다.
+
+실제 로컬 lease/S1/fsync·제한된 in-memory SQLite parser·서명 journal·PG/HTTP/CAS/원자 회계 시험이다.
+immutable·root owner·host/CUDA/Kubernetes는 TEST다. 새 네 번째 기록의 원문/대상 불일치·실행 intent·view/추가 테이블·
+원래 root 변경·결과 뒤 중단·정확한 prefix 확장/위조 nonce 거절과 최종 권한 철회·현재 boot 변경·기한·경쟁·
+응답 유실·재시작·감사 rollback·공식 API/client/CLI를 검증했다. 기존 유지보수/KernelTransitions 분기도 함께 실행했다.
+보존된 실제 원문2개24,576바이트의 parser/ready/종료 hash 적용성과 현재 UID/boot/helper·READ ONLY35테이블을 대조했다.
+새 공급·실제 source 판정/GPU 호출/사고 결정은0이며 GPU2/Credit780μC Unknown·guard2를 유지한다.
+다음은 같은 후보의 실제 공급·source 판정과 적격 근거에 따른 기존 독립 중앙 사고 결정이다.
+
+## 2026-11-06 이력 기동 전 중단 source 검증과 내구 probe
 
 [계약과 다음](../../design/incident-pre-native-probe.md) · [검증](../../evidence/incident-pre-native-probe-2026-11-06.json).
 고정 source2,484 SHA에서 관련12전체파일 고유407수집/실행/통과·신규60·실패/오류/skip/중복0이다.

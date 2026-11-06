@@ -19,6 +19,7 @@ from gpu_platform_evidence import digest
 from gpu_platform.adapters.incident_current import current
 from gpu_platform.application.credits import public
 from gpu_platform.application.serving_incident_driver import ServingIncidentDriverService
+from gpu_platform.application.serving_incident_pre_native import ServingIncidentPreNativeService
 from gpu_platform.application.serving_incidents import ServingIncidentService
 from gpu_platform.application.user_serving_recovery import UserServingRecoveryService
 from gpu_platform.domain.models import Problem
@@ -40,10 +41,26 @@ class ServingIncidentResolutionService:
         require(incident is not None)
         retired = u.serving_incidents.execution_retirement(g)
         require(retired["retired"] and retired["incident_id"] == incident["body"]["id"])
-        inputs = ServingIncidentDriverService.inputs(u, d, g, w)
-        probe = u.serving_incidents.driver_probe(g["id"])
-        require(probe is not None)
-        readmission = ServingIncidentDriverService.readmission_cut(inputs, probe["body"])
+        # Select by retained original custody, never catch-and-fallback after
+        # a failed maintenance proof. Old three-record diagnostic probes cannot
+        # satisfy this branch or claim a kernel transition.
+        pre_native = (
+            u.serving_incidents.maintenance(g["id"]) is None
+            and u.serving_incidents.custody(g["id"]) is not None
+        )
+        if pre_native:
+            inputs = ServingIncidentPreNativeService.inputs(u, d, g, w)
+            probe = u.serving_incidents.pre_native_probe(g["id"])
+            require(probe is not None)
+            readmission = ServingIncidentPreNativeService.readmission_cut(
+                inputs, probe["body"], plan["target"]
+            )
+            require(all(row["count"] == 0 for row in u.serving_incidents.financial_cut(g).values()))
+        else:
+            inputs = ServingIncidentDriverService.inputs(u, d, g, w)
+            probe = u.serving_incidents.driver_probe(g["id"])
+            require(probe is not None)
+            readmission = ServingIncidentDriverService.readmission_cut(inputs, probe["body"])
         require(readmission is not None)
         require(
             u.serving_incidents.slot_covered(g, plan["target"]["invocation_exposure"]),
@@ -127,7 +144,14 @@ class ServingIncidentResolutionService:
                     credit_hold_released=True,
                     invocation_slot_released=cut["target"]["invocation_exposure"]["slot"]
                     is not None,
-                    kernel_transition_verified=True,
+                    kernel_transition_verified=cut["readmission"]["profile"]
+                    == "incident-readmission-input-cut/v1",
+                    **(
+                        {"pre_native_non_acquisition_verified": True}
+                        if cut["readmission"]["profile"]
+                        == "incident-pre-native-readmission-input-cut/v1"
+                        else {}
+                    ),
                     device_reaccepted=True,
                     execution_enabled=False,
                 )

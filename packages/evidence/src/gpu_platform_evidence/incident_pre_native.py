@@ -9,6 +9,7 @@ from gpu_platform_contracts.serving_incidents import pending_authority
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence import incident_driver as driver
 from gpu_platform_evidence import incident_maintenance as host
+from gpu_platform_evidence import incident_pre_native_closure as closure
 from gpu_platform_evidence.boundary_events import envelope as envelope
 from gpu_platform_evidence.boundary_events import signed as signed
 from gpu_platform_evidence.boundary_events import verify_signed
@@ -16,7 +17,7 @@ from gpu_platform_evidence.node_observation import ZERO, require, sha, shape, uu
 
 JOURNAL = b"gpu-platform:incident-pre-native-probe:v1\0"
 MAX_BYTES = 131072
-MAX_RECORDS = 3
+MAX_RECORDS = 4
 BASE = (
     "profile incident_id request_sha256 plan_sha256 custody_id custody_sha256 "
     "retirement_sha256 quarantine_sha256 cluster_uid node_uid boot_id original "
@@ -164,7 +165,7 @@ def replay(bundle, binding, journal_key, expected_head=None):
         and len(records) <= MAX_RECORDS
         and len(canonical(bundle)) <= MAX_BYTES
     )
-    head, observed, nonce, probe, last_ns = ZERO, None, None, None, 0
+    head, observed, nonce, probe, qualified, last_ns = ZERO, None, None, None, None, 0
     for number, record in enumerate(records, 1):
         body = verify_signed(record, journal_key, JOURNAL)
         shape(
@@ -193,9 +194,12 @@ def replay(bundle, binding, journal_key, expected_head=None):
             shape(body["payload"], "nonce")
             nonce = body["payload"]["nonce"]
             uuid(nonce)
-        else:
+        elif number == 3:
             require(body["kind"] == "PreNativeProbeCompleted")
             probe = driver.result(body["payload"], driver_binding(binding))
+        else:
+            require(body["kind"] == "PreNativeNonAcquisitionQualified")
+            qualified = closure.validate(body["payload"], binding, observed)
         head, last_ns = digest(record), body["observed_ns"]
     if expected_head is not None:
         require(head == expected_head)
@@ -205,6 +209,7 @@ def replay(bundle, binding, journal_key, expected_head=None):
         fence=observed,
         nonce=nonce,
         probe=probe,
+        qualification=qualified,
         accounting_eligible=False,
         release_verified=False,
         execution_enabled=False,

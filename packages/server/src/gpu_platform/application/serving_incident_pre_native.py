@@ -103,6 +103,49 @@ class ServingIncidentPreNativeService:
             )
         )
 
+    @classmethod
+    def readmission_cut(cls, inputs, receipt, target):
+        """Bounded non-acquisition, never termination inferred from absence.
+
+        Complete original pre-effect bytes + positive write exclusion + original
+        terminal + original root and own-context result must ALL be present.
+        A runtime effect/slot cannot use this branch, regardless of Pod state.
+        """
+        check(cls.current(inputs, receipt))
+        check(all(n == 0 for n in target["evidence_counts"].values()))
+        check(target["invocation_exposure"]["slot"] is None)
+        nodes = []
+        for node, journal in zip(inputs, receipt["journals"], strict=True):
+            try:
+                state = evidence.replay(journal, journal["scope"], node["scope"]["public_key"])
+                check(state["sequence"] == 4 and state["qualification"] is not None)
+                qualified = state["qualification"]
+                bootstrap = qualified["bootstrap_target"]
+                check(bootstrap["trial_namespace"] == target["namespace"]["name"])
+                check(bootstrap["trial_namespace_uid"] == target["namespace"]["uid"])
+            except (ValueError, TypeError, KeyError, InvalidSignature):
+                check(False)
+            nodes.append(
+                dict(
+                    node_uid=node["scope"]["node_uid"],
+                    boot_id=node["scope"]["boot_id"],
+                    original_qualification=qualified,
+                    driver_head=state["head"],
+                    host_sha256=digest(journal["scope"]["host"]),
+                )
+            )
+        return dict(
+            profile="incident-pre-native-readmission-input-cut/v1",
+            plan_sha256=inputs[0]["scope"]["plan_sha256"],
+            probe_id=receipt["id"],
+            probe_receipt_sha256=digest(receipt),
+            nodes=nodes,
+            pre_native_non_acquisition_verified=True,
+            kernel_transition_verified=False,
+            current_native_fence_verified=False,
+            **pending_authority(),
+        )
+
     def read(self, credential, deployment_id):
         with self.uow() as u:
             _, d, g, w = UserServingRecoveryService.locked(u, credential, deployment_id)
@@ -144,9 +187,8 @@ class ServingIncidentPreNativeService:
             replay = u.operations.replay(actor, d["project_id"], action, key, operation)
             if replay is not None:
                 return replay
-            check(
-                d["revision"] == revision and u.serving_incidents.pre_native_probe(g["id"]) is None
-            )
+            check(d["revision"] == revision)
+            prior = u.serving_incidents.pre_native_probe(g["id"])
             inputs = self.inputs(u, d, g, w)
             check(len(body.journals) == len(inputs))
             for node, journal in zip(inputs, body.journals, strict=True):
@@ -155,12 +197,25 @@ class ServingIncidentPreNativeService:
                     check({k: scope[k] for k in evidence.BASE.split()} == node["scope"])
                     state = evidence.replay(journal, scope, node["scope"]["public_key"])
                     check(
-                        state["sequence"] == 3
+                        state["sequence"] in {3, 4}
                         and state["fence"] is not None
                         and state["probe"] is not None
                     )
                 except (ValueError, TypeError, KeyError, InvalidSignature):
                     check(False)
+            if prior is not None:
+                old = prior["body"]
+                check(self.current(inputs, old))
+                check(len(old["journals"]) == len(body.journals))
+                # Only append the qualified fourth record to EXACT retained
+                # originals. No replacement/rebase/new probe or source epoch.
+                check(any(len(j["records"]) == 3 for j in old["journals"]))
+                for previous, journal in zip(old["journals"], body.journals, strict=True):
+                    check(len(journal["records"]) == 4 and len(previous["records"]) in {3, 4})
+                    check(
+                        dict(journal, records=journal["records"][: len(previous["records"])])
+                        == previous
+                    )
             response = public(
                 dict(
                     id=uuid4(),
@@ -169,6 +224,11 @@ class ServingIncidentPreNativeService:
                     journals=body.journals,
                     reason=body.reason,
                     termination_verified=False,
+                    **(
+                        {"previous_receipt_sha256": digest(prior["body"])}
+                        if prior is not None
+                        else {}
+                    ),
                     **pending_authority(),
                 )
             )

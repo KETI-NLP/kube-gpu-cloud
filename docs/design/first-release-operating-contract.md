@@ -1,9 +1,10 @@
 # 첫 배포 운영 반환 계약 — 승인과 구현 착수
 
-현재 [source 검증과 내구 probe](incident-pre-native-probe.md)는 원래 파일 차단과 source 전용 현재 입력,
-실행 전 Dispatch·결과 journal·중앙 보존/심사를 연결했다. 관련407통과·신규60은 로컬/TEST이며
-새 공급/실제 GPU 호출은0이다. journal·새 context 성공은 현재 실행 종료/자원 회수 권위가 아니다.
-다음은 적격 최종 소비자·같은 후보 실제 source 검증과 기존 독립 중앙 원자 결정이다.
+현재 [완전한 기동 전 원문과 중앙 결정](incident-pre-native-probe.md)은 원래 S1/ready/종료 bytes·현재 원래 루트/
+파일 차단·장치 결과를 기존 최종 소비자·Credit/quota·감사 원자 경로에 연결했다. 관련457통과·신규50은 로컬/TEST다.
+기존 3기록·서명·빈 이력이나 새 context 성공만으로 결정하지 않는다. KernelTransitions를 위조하지 않으며,
+이미 실행·사용량·호출 근거가 있으면 제한된 비취득 분기를 거절한다. 새 공급/GPU/실제 사고 결정은0이다.
+다음은 같은 후보 실제 공급·source 판정과 기존 독립 중앙 결정의 실제 적용이다.
 이후 정상 비영 GPU/다중노드 P1→같은 설치 P2→P3/고정RC의 전체 종료 조건은 유지한다.
 
 최신 [원래 S1 파일 차단의 실제 공급과 적용](incident-original-S1-installed-fence.md)에서977파일의

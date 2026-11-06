@@ -1,23 +1,25 @@
 # 04 남은 필수 작업과 완료 판정
 
-2026-11-06 · 기반 `3860b504` / v0.829 후속 / DB schema068.
-[현재 상태](../../design/status.md) · [이번 source 검증과 내구 probe](../../design/incident-pre-native-probe.md) ·
-[검증](../../evidence/incident-pre-native-probe-2026-11-06.json).
+2026-11-06 · 기반 `0ad26105` / v0.829 후속 / DB schema068.
+[현재 상태](../../design/status.md) · [이번 완전한 원문과 중앙 결정 연결](../../design/incident-pre-native-probe.md) ·
+[검증](../../evidence/incident-pre-native-resolution-2026-11-06.json).
 완료 순서는 **사고 복구 → P1 실제 GPU·정산 → 같은 설치 P2 → P3 배포 수용**이다.
 아래는 남은 수용 범위이며 기존 로컬 기능을 다시 구현하라는 목록이 아니다.
 
 ## 현재 P1-O3/R2 기동 전 중단 복구
 
-source 전용 현재 입력·원래 S1 차단 관측·내구 Dispatch/결과 journal·중앙 보존/독립 심사와 공식 API/SDK/CLI를 구현했다.
-관련12전체파일407수집/실행/통과·신규60이며 실제 로컬 lease/S1/새 `/tmp` DB와 TEST host/CUDA를 구분한다.
-2,484 code SHA·Ruff/format16·mypy14·DB 종료를 확인했다. 이번 전체 수집/전수와 새 공급/GPU/host 변경은0이다.
+완전한 원래 S1/ready/종료 bytes·현재 원래 루트·파일 차단·장치 결과의 네 번째 기록과 정확한 3→4 확장을 구현했다.
+제한된 기동 전 비취득 판정을 기존 최종 소비자와 Credit/quota·감사 원자 경로에 연결했다.
+관련14전체파일457수집/실행/통과·신규50이며 로컬 lease/S1/parser/새 `/tmp` DB와 TEST host/CUDA를 구분한다.
+2,487 code SHA·Ruff/format8·mypy5·DB 종료를 확인했다. 앞선407은 미합산이며 이번 전체 수집/전수는0이다.
 앞선977 공급·원래 inode2개 실제 차단의174참조와 원문/이력/source/키·원장·기존 설치를 보존했다.
-새 journal/심사는 실행 종료·자원/장치 재수용·최종 회계 권위가 아니다. GPU2/Credit780μC Unknown·guard2를 유지한다.
+실제 원래 bytes24,576과 ready/종료 hash의 parser 적용성만 대조했다. 새 공급/GPU/host/source 판정·사고 결정은0이다.
+새 진단 기록만으로 해제하지 않으며 GPU2/Credit780μC Unknown·guard2를 유지한다.
 
 다음 개발·시험:
 
-1. source 전용 probe를 현재 실행 종료/차단·자원/장치 재수용의 적격 최종 소비자에 연결한다.
-   같은 후보 공급·실제 원래 source 검증을 수용한다. 완료한 파일 차단을 다시 다음 티켓으로 만들지 않는다.
+1. 구현된 같은 후보의 중앙·노드 공급과 실제 source의 원문·현재 원래 루트/파일 차단·장치 검증을 수용한다.
+   완료한 최종 소비자 구현이나 파일 차단을 다시 다음 티켓으로 만들지 않는다.
    원래 요청/계획/custody·node/boot/장치·새/옛 실행과 현재 자원 소유 경계를 정확히 구분한다.
 2. 현재 권한 철회·오류 대상/boot·동시 정상 정산·실패/응답 유실·단계별 재시작·감사 실패를 검증한다.
    기존 독립 중앙 사고 결정·CAS·멱등성·원자 회계/감사로 해당 보류만 처리한다.

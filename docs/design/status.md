@@ -1,23 +1,24 @@
 # 공용 GPU 플랫폼 현재 개발 상태
 
-2026-11-06 · 기반 `3860b504` / v0.829 후속 / DB schema068.
+2026-11-06 · 기반 `0ad26105` / v0.829 후속 / DB schema068.
 첫 팀 사용 배포판은 **미완료**다. 현재 필수 작업은 **P1-O3/R2의 기동 전 중단 복구**다.
 [남은 전체 범위](../handoff/sol-development/04-remaining-work.md) ·
-[이번 source 검증과 내구 probe](incident-pre-native-probe.md) ·
-[검증](../evidence/incident-pre-native-probe-2026-11-06.json).
+[이번 완전한 원문과 중앙 사고 결정 연결](incident-pre-native-probe.md) ·
+[검증](../evidence/incident-pre-native-resolution-2026-11-06.json).
 
 ## 이번에 완료한 범위
 
-기동 전 중단 전용 source 입력·원래 S1 차단 관측·실행 전 Dispatch/결과 journal과 API/SDK/CLI를 구현했다.
-source 전용 현재 권한/위임과 node/boot/장치·원래 요청/custody를 대조하며, 불명확한 Dispatch는 재실행하지 않는다.
-기존 불변 group journal·감사·CAS/멱등성을 사용하고 최종 소비자·회계는 변경하지 않았다.
-관련12전체파일은 **407수집·407실행·407통과·신규60·실패/오류/skip/중복0·각 cohort 경고2**다.
-로컬 lease/S1/서명 journal·새 `/tmp` PostgreSQL/HTTP는 실제이며 host/immutable/CUDA는 TEST model이다.
-2,484 code SHA·Ruff/format16·mypy14·fixture DB 종료를 대조했다. 이번 전체 수집/전수 실행은0이다.
+원래 S1/ready/종료 bytes와 현재 원래 루트·파일 차단·자기 context 결과를 결속한 네 번째 기록을 구현했다.
+같은 원래 3기록에서의 정확한 prefix 확장·재시작은 metadata만 추가하며 GPU를 재실행하지 않는다.
+제한된 기동 전 비취득 판정을 기존 최종 소비자·Credit/quota·감사 원자 경로에 연결했다.
+3기록·서명·빈 이력만으로 결정하지 않고 실제 실행/사용량/호출 근거가 있으면 이 분기를 거절한다.
+관련14전체파일은 **457수집·457실행·457통과·신규50·실패/오류/skip/중복0·각 cohort 경고2**다.
+로컬 lease/S1/parser/서명 journal·새 `/tmp` PG/HTTP는 실제이며 root-owner/immutable/host/CUDA는 TEST model이다.
+2,487 code SHA·Ruff/format8·mypy5·DB 종료를 대조했다. 앞선407을 더하지 않으며 전체 수집/전수는0이다.
 
 [앞선977 공급과 원래 inode2개 실제 차단](incident-original-S1-installed-fence.md)의174참조는 보존했다.
-이번 새 노드 공급·GPU 호출·host 변경은0이며 이전 설치본304를 새 통과에 더하지 않는다.
-새 보존/심사도 종료·자원 회수/재수용·사고 정산 수용이 아니다. 관련 권위는 모두 false다.
+보존된 원래 S1 두 개24,576바이트와 ready/종료 hash의 새 parser 적용성을 확인했다.
+이는 현재 source 판정이 아니다. 새 공급·GPU 호출·host 변경·실제 사고 결정은0이다.
 
 ## 실제 상태와 남은 조건
 
@@ -29,8 +30,8 @@ source 전용 현재 권한/위임과 node/boot/장치·원래 요청/custody를
 
 다음 개발·시험은 아래 순서다.
 
-1. 구현한 source 전용 probe를 **현재 실행 종료·자원 회수·장치 재수용**의 적격 최종 소비자에 연결하고,
-   같은 후보 공급·실제 원래 source 검증을 수용한다. 완료한 파일 차단이나 driver/reset/reboot를 반복하지 않는다.
+1. 구현된 같은 후보를 중앙·노드에 공급하고 실제 source의 **원래 원문·현재 원래 루트/파일 차단·장치** 검증을
+   수용한다. 완료한 최종 소비자 구현·파일 차단이나 driver/reset/reboot를 반복하지 않는다.
    새 gate의 거절·표식·빈 S1·Pod/parent 부재만으로 이를 대신하지 않는다. 권한 철회·boot/장치 불일치·
    실패/경쟁·응답 유실·재시작을 검증하며, 과거 kernel/driver 영수증을 새 사고에 재사용하지 않는다.
 2. 기존 독립 중앙 사고 결정과 원자 회계·감사로 해당 보류만 처리한다. 그 전에는 Unknown을 유지한다.

@@ -39,7 +39,12 @@ from typer.testing import CliRunner
 
 
 @pytest.fixture
-def sample(h, incident_case):
+def original_custody_factory():
+    return None
+
+
+@pytest.fixture
+def sample(h, incident_case, original_custody_factory):
     row, api, revision, service, _, _ = incident_case
     pairs = sources(h, row)
     keys = []
@@ -79,6 +84,8 @@ def sample(h, incident_case):
         custody["nodes"], view["target"]["registered_device_scope"]["candidates"], strict=True
     ):
         node["boot_id"] = current["boot_id"]
+    if original_custody_factory is not None:
+        original_custody_factory(custody, view["target"])
     ServingIncidentCustodyService(h.db.uow).retain(
         h.operator,
         row["id"],

@@ -5,6 +5,7 @@ Only the delegated original release source may read current own-node inputs.
 The signed journal is evidence for a later final consumer, not a return permit.
 """
 
+import base64
 import hashlib
 import os
 import subprocess
@@ -15,6 +16,7 @@ from uuid import uuid4
 from gpu_platform_contracts.incident_pre_native import READ_PROFILE
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence import incident_pre_native as contract
+from gpu_platform_evidence import incident_pre_native_closure as closure
 from gpu_platform_evidence.node_observation import public_key, require
 
 from gpu_platform_agent import incident_maintenance as host
@@ -133,7 +135,39 @@ def run_child(fd, binding):
     )
 
 
-def probe(directory, binding, key, remote, original, ready, *, create=False):
+def qualify(original, binding, ready, terminal, witness):
+    """Current original bytes only, no new root, process adoption or host setter."""
+    require(type(terminal) is bytes)
+    root = decode_json(ready, "original bootstrap")["originals"]["native_root"]
+    require(root["path"].startswith("/var/lib/gpu-platform/"))
+    with opened(str(original.directory / "s1-install.sqlite"), directory=False) as fd:
+        with fence.read_lease(fd) as current:
+            require(
+                fence._file(fd, original, witness["marker"]) == witness["receipt"]["original_file"]
+            )
+            raw = os.read(fd, 65537)
+            with opened(root["path"], directory=True) as parent:
+                pin = DirectoryPin(**root["pin"])
+                pin.matches(parent)
+                value = dict(
+                    profile=closure.PROFILE,
+                    ready_base64=base64.b64encode(ready).decode(),
+                    terminal_base64=base64.b64encode(terminal).decode(),
+                    S1_base64=base64.b64encode(raw).decode(),
+                    native_root=dict(**root, entries=os.listdir(parent)),
+                )
+                closure.validate(value, binding, witness)
+                pin.matches(parent)
+                with opened(root["path"], directory=True) as fresh:
+                    pin.matches(fresh)
+                require(not os.listdir(parent))
+            current()
+            require(fence.flags(fd) == witness["receipt"]["desired_flags"])
+    require(observe(original, binding, ready) == witness)
+    return value
+
+
+def probe(directory, binding, key, remote, original, ready, *, create=False, terminal=None):
     contract.scope(binding)
     require(type(remote) is PreNativeProbeRemote and public_key(key) == binding["public_key"])
     base = {k: binding[k] for k in contract.BASE.split()}
@@ -147,9 +181,20 @@ def probe(directory, binding, key, remote, original, ready, *, create=False):
         view = remote.view()
         require(selected(view) == base)
         witness = observe(original, binding, ready)
+        qualification = (
+            qualify(original, binding, ready, terminal, witness) if terminal is not None else None
+        )
         require(host.snapshot_devices(binding["device_uuids"]) == binding["host"])
-        if state["sequence"] == 3:
+        if state["sequence"] >= 3:
             require(state["fence"] == witness)
+            if state["sequence"] == 4:
+                require(
+                    qualification is not None
+                    and closure.validate(qualification, binding, witness) == state["qualification"]
+                )
+            elif qualification is not None:
+                require(remote.view() == view)
+                journal.append("PreNativeNonAcquisitionQualified", payload=qualification)
             return journal.bundle()  # Current auth checked, no second GPU dispatch.
         require(state["sequence"] in {0, 1})
         if state["sequence"] == 0:
@@ -161,6 +206,8 @@ def probe(directory, binding, key, remote, original, ready, *, create=False):
             require(_library_sha256(fd) == binding["library_sha256"])
             require(remote.view() == view)
             require(observe(original, binding, ready) == witness)
+            if qualification is not None:
+                require(qualify(original, binding, ready, terminal, witness) == qualification)
             device_access(contract.driver_binding(binding))
             journal.append("PreNativeProbeDispatch", payload=dict(nonce=str(uuid4())))
             result = run_child(fd, binding)
@@ -174,6 +221,10 @@ def probe(directory, binding, key, remote, original, ready, *, create=False):
             persistent_store(journal)
             require(remote.view() == view)
             journal.append("PreNativeProbeCompleted", payload=result)
+            if qualification is not None:
+                require(qualify(original, binding, ready, terminal, witness) == qualification)
+                require(remote.view() == view)
+                journal.append("PreNativeNonAcquisitionQualified", payload=qualification)
             return journal.bundle()
 
 
@@ -195,6 +246,7 @@ def main():
         "ca-file",
         "startup-file",
         "original-ready",
+        "original-terminal",
     ):
         parser.add_argument("--" + name, type=Path, required=name == "output")
     for name in (
@@ -257,6 +309,9 @@ def main():
                     original,
                     _read(args.original_ready, 2 * 1024**2),
                     create=args.create,
+                    terminal=_read(args.original_terminal, 16384)
+                    if args.original_terminal
+                    else None,
                 )
             finally:
                 original.close()
