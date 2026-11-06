@@ -1,5 +1,35 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## 2026-11-06 현재 실행 요청 중단 뒤 공식 조회
+
+[계약과 명령](../../design/admission-restart-inspection.md) ·
+[검증](../../evidence/admission-restart-inspection-2026-11-06.json).
+관련6전체파일 **246수집/실행/통과·신규43**, 실패/오류/skip/중복0·경고2다.
+2,490 source SHA 불변·새 `/tmp` PG 종료·Ruff/format3·mypy2를 확인했다. 최종 TEST 한 단언의 줄바꿈만
+정리하고 AST 동일·제품 소스 불변과 해당1사례 재검증을 확인했다. 고유246을247로 더하지 않는다.
+전체 저장소 수집/전수·설치본-only·새 실제 원격/GPU 동작은0이다. 로컬 source bridge와 TEST Kubernetes/native를 사용했다.
+
+```bash
+python -m pytest -q \
+  tests/test_admission_restart_inspection.py \
+  tests/test_admit_user_serving.py \
+  tests/test_runtime_first_serving.py \
+  tests/test_runtime_first_failure_recovery.py \
+  tests/test_runtime_partial_admission_stop.py \
+  tests/test_runtime_evidence_directory.py
+```
+
+기존 fixture의 새 `/tmp` PostgreSQL만 사용하고 종료를 확인한다. 보존35DB의 시작/migrate는 금지한다.
+첫 HTTP 전 내구 신원, 중앙4단계·NetworkPolicy 응답 유실, 기록 저장 실패, 실제 API 권한 철회,
+그룹/파일 교체·동시 관측·새 process 재시작과 symlink/엄격 JSON을 검증한다.
+실제 보존된 원래 admission29파일에 판독기만 적용했고 파일/권한 변경·원격 호출은0이다.
+자원 숨김404·원래 응답 기록이나 같은 두 GET을 실행·반환/회계 권한으로 승격하지 않는다.
+
+예비 TEST SQL 오류1·중복 JSON 거절 형식 정규화 전 실패1·옛 구현38통과와, 경로 보정 전 자기 pytest
+SIGINT 중단56통과/단언2실패는 비공개 감사23참조에 보존하고 최종246에 합산하지 않는다.
+다음은 임시 guard2의 정확한 원래 UID 조건 철회 범위 확인 뒤 새 정상 GPU/비영 정산 P1,
+동일 설치 P2와 P3/고정RC다. 조회 도구를 새 GPU gate로 만들거나 종결 사고를 반복하지 않는다.
+
 ## 2026-11-06 현재 실제 보존과 원자 사고 결정
 
 [실제 범위와 다음](../../design/incident-pre-native-installed-probe.md) ·

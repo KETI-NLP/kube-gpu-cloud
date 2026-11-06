@@ -1,10 +1,21 @@
 # 공용 GPU 플랫폼 현재 개발 상태
 
-2026-11-06 · 제품 코드 `3e2de0ec` / v0.829 후속 / DB schema068.
+2026-11-06 · 실제 중앙 제품 코드 `3e2de0ec` / v0.829 후속 / DB schema068.
 첫 팀 사용 배포판은 **미완료**다. 기동 전 사고 복구는 끝났으며 현재 필수 작업은 **P1 정상 GPU·비영 정산 수용**이다.
 [남은 전체 범위](../handoff/sol-development/04-remaining-work.md) ·
 [이번 실제 source 검증과 HTTP 수정](incident-pre-native-installed-probe.md) ·
 [최종 실제 검증](../evidence/incident-pre-native-disposition-2026-11-06.json).
+
+## 이번 로컬 후속
+
+[실행 요청 중단 뒤 공식 조회](admission-restart-inspection.md)를 추가했다. 첫 HTTP 전에 대상/키 SHA를
+내구 기록하고, 별도 process는 원래 intent/응답과 현재 API를 GET-only로 대조한다. 응답 유실과
+NetworkPolicy CAS 유실을 재발행하거나 현재 상태·404로 실행/반환·회계 권한을 만들지 않는다.
+실제 보존된29파일의 옛 형식도 무변경으로 대조했다. 새 원격/GPU 호출·공급은0이며 아래 실제 P1 수용을 대신하지 않는다.
+[관련6전체파일246수집/실행/통과·신규43](../evidence/admission-restart-inspection-2026-11-06.json),
+실패/오류/skip/중복0·경고2다.2,490 SHA·새 `/tmp` PG 종료·Ruff/format3·mypy2를 확인했다.
+TEST 한 단언의 형식 정리/AST 동일 대조 뒤 재검증1개는 고유246에 더하지 않는다. 전체 저장소 수집/전수·실제 공급은0이다.
+오래된 수정계획·운영 계약의 현재/이력 표기도 사고 종결 상태에 맞춰 보정했다. 조회 도구를 GPU 시험의 새 gate로 만들지 않는다.
 
 ## 이번에 완료한 범위
 

@@ -1,10 +1,17 @@
 # 04 남은 필수 작업과 완료 판정
 
-2026-11-06 · 제품 코드 `3e2de0ec` / v0.829 후속 / DB schema068.
+2026-11-06 · 실제 중앙 제품 코드 `3e2de0ec` / v0.829 후속 / DB schema068.
 [현재 상태](../../design/status.md) · [이번 실제 source와 HTTP 수정](../../design/incident-pre-native-installed-probe.md) ·
 [최종 실제 검증](../../evidence/incident-pre-native-disposition-2026-11-06.json).
 완료 순서는 **사고 복구 → P1 실제 GPU·정산 → 같은 설치 P2 → P3 배포 수용**이다.
 아래는 남은 수용 범위이며 기존 로컬 기능을 다시 구현하라는 목록이 아니다.
+
+P1 시작 실패의 [공식 재시작 조회](../../design/admission-restart-inspection.md)는 로컬 후속 구현이다.
+첫 HTTP 전 내구 신원과 원래 intent/응답·현재 API를 연결하지만 요청 재발행·호스트/FD 채택·보류 해제는 하지 않는다.
+실제 보존29파일의 metadata 대조와 현재 실제 GPU·비영 정산 수용은 구분한다. 새 조회 도구 공급을 추가 GPU gate로 만들지 않는다.
+[관련6전체파일246수집/실행/통과·신규43](../../evidence/admission-restart-inspection-2026-11-06.json),
+실패/오류/skip/중복0·경고2·2,490 SHA·새 `/tmp` PG 종료다. 형식 보정/AST 동일 대조 후 TEST1 재검증은 미합산이다.
+전체 저장소 수집/전수·설치본-only·새 실제 원격/GPU 동작은0이다.
 
 ## 완료한 P1-O3 R2 기동 전 중단 복구
 

@@ -58,6 +58,7 @@ MODELS: dict[str, type[Contract]] = {
     "user-serving-control-route-v1": UserServingControlRoute,
 }
 STEPS = ("reserve", "prepare", "route", "start")
+INPUT_CONTRACT = "gpu-platform-user-serving-admission-input/v1"
 
 
 def check(value):
@@ -407,6 +408,21 @@ def admit(
 
     stage = "preflight"
     try:
+        # A restart can identify the original request even if its first GET or
+        # budget preview failed. This is diagnostic context, never FD custody.
+        save(
+            "admission-input",
+            {
+                "contract": INPUT_CONTRACT,
+                "deployment_id": deployment_id,
+                "profile_id": profile_id,
+                "revision": revision,
+                "key_sha256": {
+                    name: hashlib.sha256(key.encode("ascii")).hexdigest()
+                    for name, key in keys.items()
+                },
+            },
+        )
         row = owner.serving_deployment(deployment_id)
         check(row["id"] == deployment_id and row["profile"] == "user-lws-v1")
         check(row["state"] == "Draft" and row["revision"] == revision and row["plan"] == plan)
@@ -673,7 +689,7 @@ def main(argv=None):
         return 0
     except Exception:
         print(
-            "UserServingAdmissionRejected; inspect private transcript and current API/history; do not automatically retry or release",
+            "UserServingAdmissionRejected; use scripts.inspect_user_serving_admission for read-only reconciliation; do not automatically retry or release",
             file=sys.stderr,
         )
         return 2
