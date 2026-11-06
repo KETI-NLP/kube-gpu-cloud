@@ -3,6 +3,13 @@
 2026-11-06 · 기반 `0e05bb82` · schema068 유지.
 [현재 상태](status.md) · [검증 기록](../evidence/normal-p1-readmission-2026-11-06.json).
 
+실제 후속 `f6f4b9d8`/schema068: [같은 설치의 공급과 재승인](../evidence/scope-readmission-supply-2026-11-06.json)을 수용했다.
+설치본105통과와 TLS import/CPU smoke 뒤 원래 Secret/Deployment4 UID·scope11 UID를 유지했다.
+scope-worker를 중지해 만료 정리를 막고 새 API에서 공식 scope CAS3→4를 발급한 후 새 worker만 복귀시켰다.
+33테이블 중29개는 그대로이고 원래 SQL 행의 revision/updated_at 외에는 계획·만료·승인자·객체가 바뀌지 않았다.
+기존 journal·감사·멱등 각1개, 같은 키 재생/worker 복귀 뒤 전체 불변과 현재 승인/승인자를 확인했다.
+중앙3 Ready/사용자 worker0이며 실제 GPU·비영 정상 정산은 다음 필수 수용이다.
+
 기존 namespace·권한·원문을 보존한 채 만료된 Ready 실행 범위를 현재 관리자가 재승인한다.
 최초 계획을 수정하거나 새 namespace/source로 과거 Unknown을 우회하는 기능이 아니다.
 실제 개발 설치에서 11월2일에 만료된 사용자 정책과 scope 승인을 확인했다. 정책 갱신 경로는 있었지만
@@ -61,9 +68,9 @@ schema068이 같다는 사실만으로 이 기능의 worker 호환성이 증명�
 이번 실제 설정은 같은 프로젝트의 정책3→4, `user-lws` 가격 binding1→2/시작 창30→300초,
 같은 프로그램의 새 미예약 Draft다. 원래 단가·자원·이미지/명령·정리 여유는 그대로다.
 새 시작 창은 새 grant의 최악 노출 비용 예약에 포함되며 기존 grant를 연장하지 않는다.
-scope 재승인의 실제 공급·실행과 GPU 정상 수용 결과는 위 검증 기록의 구분을 따른다.
+scope 재승인의 실제 공급·실행은 후속 공급 기록으로 확인하며, GPU 정상 수용과는 구분한다.
 
-## 검증과 다음 구현
+## 초기 검증과 후속 연결
 
 고정 source의12전체파일 고유295수집/실행/통과·신규40·최종 실패/오류/skip0이다.
 현재 역할/tenant/CAS·동일 키 다른 입력·8중복/경쟁·응답 유실 뒤 새 service 재시작·감사 실패 rollback,
@@ -83,4 +90,4 @@ scope 재승인의 실제 공급·실행과 GPU 정상 수용 결과는 위 검�
 원래 ApiAbsent group까지 활성으로 세는 것을 확인했다. 후속 [사고 종결 활동 분류](incident-scope-activity.md)는
 이 gateway/정리 분류를 원래 불변 사고 결정과 맞춘다. 공급 전 만료된 scope-worker의 일시 중지 순서도 따른다.
 미종결 Unknown을 전역 무시하거나 단순 Pod 부재·ApiAbsent만으로 안전/반환을 추정하지 않는다.
-현재 후보 공급·명시 재승인/owner 연결 뒤 같은 GPU 정상 비영 정산·다중노드P1→동일P2→P3/RC를 진행한다.
+후속에서 후보 공급·명시 재승인은 완료했다. 다음은 현재 owner 연결과 같은 GPU 정상 비영 정산·다중노드P1→동일P2→P3/RC다.

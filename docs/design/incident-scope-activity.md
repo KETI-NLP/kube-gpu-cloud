@@ -3,6 +3,10 @@
 2026-11-06 · 기반 `41aab32b` · schema068 유지.
 [검증 기록](../evidence/incident-scope-activity-2026-11-06.json).
 
+후속 실제 수용: `f6f4b9d8`의 [같은 설치 공급과 scope 재승인](../evidence/scope-readmission-supply-2026-11-06.json)을 완료했다.
+아래 worker 중지/두 worker0 공급/명시 재승인/새 worker만 복귀 순서로 scope CAS3→4와 원래11 UID를 보존했다.
+중앙3 Ready/사용자 worker0이며 새 설치본의 분류 조회도 원래 종결 group 비활성을 확인했다. 이는 GPU 정상 정산 수용이 아니다.
+
 공식적으로 종결된 옛 실행이 같은 namespace의 다음 정상 실행 준비를 계속 막던 조회를 보정한다.
 기존 group의 `ApiAbsent`와 과거 Unknown은 바꾸지 않는다. 이 분류는 중앙 실행 범위의 사용 여부이며,
 GPU 물리 반환·native fence 또는 새 실행 허가가 아니다.
@@ -33,8 +37,8 @@ schema068의 기존 지연 constraint는 종결 event·예약/hold/slot·비청�
 같은 트랜잭션에서 관련 10개 테이블의 count/hash가 같았으며 원래 retirement는 유지됐다.
 이는 후보 조회의 실제 데이터 검증이며, 설치된 코드 교체나 GPU 재실행 성공이 아니다.
 
-원래 scope 승인은 이미 만료됐다. 이 보정을 담은 worker를 그대로 시작하면 정리가 먼저 진행될 수 있으므로,
-다음 공급은 아래 순서를 따른다.
+이번 공급 전 scope 승인은 만료돼 있었다. 재승인 전에 이 보정을 담은 worker를 그대로 시작하면 정리가 먼저 진행될 수 있으므로,
+공급은 아래 순서를 따른다.
 
 1. 현재 UID·template·replica·명령 상태를 고정하고 기존 scope-worker만 CAS로 일시 중지한다.
    사용자 실행 worker의 중지와 유지보수 guard는 유지한다.
@@ -64,5 +68,5 @@ tenant/project/cluster/namespace 경계와 미해결 호출 slot을 검증했다
 제품 보호 조건은 완화하지 않았으며 수정 전4실패와 예비 fixture 오류·중간 통과는 최종에 더하지 않는다.
 
 전체35,652는 수집만이며 이전35,631 ID를 유지했다. 직전 제품의295통과와 offline 설치본78도 이번 수에 더하지 않는다.
-이번 분류 보정을 포함한 설치물 검증·실제 공급은 다음 후보에서 수행한다.
+이번 분류 보정을 포함한 후속 설치본105통과와 실제 공급은 위 후속 기록에 있다. 이전 소스316과 합산하지 않는다.
 2,457 source SHA·Ruff/format3·mypy1과 SQL001..068/uv.lock·원본11·동결45·원래 내구92를 대조했고 보존35DB는 비기동이다.

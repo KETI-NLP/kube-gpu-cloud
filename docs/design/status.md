@@ -1,4 +1,27 @@
-# v0.829 후속 현재 — 공식 종결된 실행의 scope 활동 오판 보정
+# v0.829 후속 현재 — 동일 후보 실제 공급과 원래 scope 재승인 완료
+
+2026-11-06 · 제품 `f6f4b9d8` / schema068 유지.
+[재승인 계약](serving-scope-approval.md) · [worker 전환 순서](incident-scope-activity.md) · [실제 수용 기록](../evidence/scope-readmission-supply-2026-11-06.json).
+커밋된 972파일·7wheel/31의존을 offline 공급했다. 설치본4전체파일 **105수집/실행/통과·실패/오류/skip0**이며
+제품 source bridge0·owner 도구는 명시적 저장소 source다. 같은 ID의 이전 소스316/설치78과 합산하지 않는다.
+이번 전체 수집/전수 실행0이고 직전35,652 수집 기록을 유지했다. 기존 base14 layer·로컬144tag를 보존했다.
+승인된 TLS 전달·containerd ref/content 검증·CPU smoke 후 자기 임시5객체를 기록 UID로 정리하고 이미지/원문은 보존했다.
+
+원래 scope-worker를 CAS 중지한 뒤 같은 Secret/Deployment4 UID를 유지해 교체했다. 사용자/scope-worker0을 보존한 상태에서
+현재 원래 plan/객체11 UID·spec을 대조하고 공식 CLI로 scope를 **CAS3→4** 명시 재승인했다.
+원래 SQL 계획/만료·승인자·객체는 불변이며 기존 journal·감사·멱등 각1개만 추가됐다. 33테이블 중29개가 같고,
+같은 키 재생과 새 worker 복귀 뒤에도 전체 스냅샷이 같았다. 예약·Credit·Unknown·retirement·원장·slot은 그대로다.
+새 이미지 worker만 복귀해 중앙3 Ready/사용자 worker0이다. 실제 새 API에서 현재 승인/승인자와 종결 group 비활성 분류,
+옛 attempt 영구 거절·새 Draft 미예약·quota/Credit 사전 검사를 확인했다. 공식CLI9개 성공이다.
+비 release 자격/CA/DSN/OIDC/catalog·3노드 boot·guard2·SQL001..068/lock·원본11/동결45/내구92·보존35DB와2,457 source SHA를 유지했다.
+비공개 감사335참조다. 예비 wrapper 경로/대기 순서 오류2건은 쓰기 전 중단·보정했고 제품 시험 실패로 합산하지 않는다.
+
+다음 필수 **P1-O3/R2**는 재승인된 **같은 scope의 현재 owner/placement/gateway** 연결, 유지보수 인계와
+새 원래 수명의 reserve 전 이미지/접근/용량·내구 journal 준비다. 이어 같은 GPU 계산·관측/head/ACK·종료·비영 중앙 정산과
+지원 다중노드P1→동일 설치P2→P3 복원/운영/고정RC·최종 전수를 수용한다. 실제 GPU/비영 정상 정산은 아직0이며 첫 배포판은 미완료다.
+완료된 중앙 공급·scope 재승인·사고 결정·source 회전·driver/reset/reboot를 다음 작업으로 반복하지 않는다.
+
+## v0.829 후속 이력 — 공식 종결된 실행의 scope 활동 오판 보정
 
 2026-11-06 · 기반 `41aab32b` / schema068 유지.
 [활동 분류와 안전한 공급 순서](incident-scope-activity.md) · [검증](../evidence/incident-scope-activity-2026-11-06.json).

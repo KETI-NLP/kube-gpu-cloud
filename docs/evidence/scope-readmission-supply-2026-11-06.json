@@ -1,0 +1,68 @@
+{
+  "date": "2026-11-06",
+  "source_commit": "f6f4b9d818d5daf90bf679bd900abe6c1acc4a09",
+  "schema": 68,
+  "offline_artifact": {
+    "committed_clean_source": true, "payload_files": 972, "product_wheels": 7, "runtime_dependencies": 31,
+    "payload_sha256": "7d9fef4c94df005713aec3b5a9a0aeb9c86a60c88f7d2852fe0e9e57a4589f6a",
+    "image": "gpu-platform-pilot-runtime:local-v0829-scope-7d9fef4c94df",
+    "image_config_id": "sha256:7af6a4a661010f8a15007052fe19ba216f877924fc3ffd9aa42edb0ed766c096",
+    "registry_manifest_digest_claimed": false,
+    "release_manifest_sha256": "c145ce606f7e1e651b351e3ffb1042d7a7d3cc43d0e82aeec7054e2b356e3642",
+    "existing_base_and_14_layer_prefix_preserved": true, "previous_local_tags_preserved": 144,
+    "build_tools161_unchanged": true, "network_fetch": false, "image_network": "none"
+  },
+  "installed_regression": {
+    "full_files": 4, "unique_collected": 105, "unique_executed": 105, "unique_passed": 105,
+    "failures": 0, "errors": 0, "skips": 0, "new_cases": 0,
+    "same_IDs_subset_of_previous_source316": true, "previous_source316_or_installed78_not_added": true,
+    "product_source_bridge": false, "owner_script_repository_source_explicit": true,
+    "owned_new_tmp_PostgreSQL_stopped": true, "Kubernetes_host_CUDA_TEST_only": true
+  },
+  "full_regression": {"collection_this_turn": 0, "execution_this_turn": 0, "previous_collection_only": 35652},
+  "actual_delivery": {
+    "approved_TLS_10_1_92_1_18766_to_workstation1": true, "gzip_bytes": 125002491,
+    "containerd_ref_and_content_verified": true, "CPU_smoke_exit0_restart0": true,
+    "temporary_5_objects_original_UID_cleanup": true, "image_and_durable_originals_retained": true
+  },
+  "actual_rollout_and_approval": {
+    "same_Secret_and_4_Deployment_UIDs_preserved": true,
+    "same_scope_id": "3a782eca-9c7a-46f7-9ed7-f19b078d6199",
+    "same_original_plan_and_11_object_UID_spec_verified": true,
+    "scope_worker_CAS_paused_before_supply": true, "user_and_scope_worker0_preserved_during_rollout": true,
+    "official_scope_CAS": [3, 4], "same_key_replay": 1,
+    "only_new_scope_worker_resumed_after_reapproval": true,
+    "central_Ready": 3, "user_worker_replicas": 0,
+    "current_approval_and_approver_verified_in_installed_API": true,
+    "installed_activity_predicate_original_resolved_group_active": false,
+    "original_attempt_permanently_retired": true,
+    "official_CLI_commands": 9, "official_CLI_successes": 9,
+    "current_same_project_Draft_unreserved_and_known_quota_Credit_preflight_passed": true
+  },
+  "actual_database_comparison": {
+    "role": "gp_api", "verify_full_TLS_repeatable_READ_ONLY": true,
+    "tables": 33, "unchanged_during_reapproval": 29,
+    "changed_only": ["audit", "idempotency", "user_serving_scope_events", "user_serving_scopes"],
+    "original_scope_SQL_only_revision_and_updated_at_changed": true,
+    "approval_event_audit_idempotency_each_added1": true,
+    "same_key_replay_and_new_worker_resume_snapshots_exactly_equal": true,
+    "original_Unknown_retirement_reservation_quota_Credit_usage_ledger_slot_unchanged": true
+  },
+  "preservation": {
+    "product_source_SHA_pairs": 2457, "SQL001_068_uvlock_original11_frozen45_durable92": true,
+    "preserved35DB_started_or_migrated": false, "schema_migration_this_turn": false,
+    "same_3_node_boots_and_guard2": true,
+    "non_release_credential_CA_DSN_OIDC_catalog_bytes_preserved": true,
+    "new_RBAC_source_driver_reset_reboot_changes": false,
+    "secrets_printed_or_committed": false
+  },
+  "preliminary_wrappers_not_product_failures": {
+    "count": 2, "causes": ["Wrong historical snapshot filename", "Dry-run started before confirmed pause process wrote success receipt"],
+    "writes_performed_by_failed_invocations": false, "original_pause_handle_repolled_to_terminal_success": true,
+    "pause_reissued": false, "corrected_before_dependent_mutations": true
+  },
+  "private_audit": {"directory": ".local/regression-evidence/scope-readmission-supply-20261106", "sha256": "a885c5883449fd591f403aaf04ef031f47cba30df58d48aed3f99623a06addc5", "references": 335},
+  "actual_new_GPU_execution_or_nonzero_normal_settlement": false,
+  "goal_complete": false,
+  "next": ["Current same-scope owner descriptor/placement/gateway with current expiry and original UID checks", "Original-lifetime bootstrap/observation journal and pre-reserve readiness; real same-GPU normal calculation and nonzero central settlement", "Supported multinode P1 failure/retransmission/restart; same-install P2 journey; P3 restore/operations and pinned RC full regression"]
+}

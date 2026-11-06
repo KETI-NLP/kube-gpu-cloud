@@ -9,9 +9,13 @@
 
 11월6일 후속 [동일 scope의 명시적 재승인](serving-scope-approval.md)은 최초 불변 계획/UID와 현재 승인 TTL을 구분한다.
 관련295통과·별도 offline 설치본78통과(미합산)이며 실제 정책 갱신/시작 창300초·같은 프로그램의 새 미예약 초안을 준비했다.
-scope 재승인 코드의 실제 공급·발급과 정상 GPU 실행은 아직0이다.
+당시 scope 재승인 코드의 실제 공급·발급과 정상 GPU 실행은0이었다.
 후속 [공식 종결 이후 활동 분류](incident-scope-activity.md)는 옛 group의 불변 사고 결정과 scope/gateway 조회를 연결했다.
-관련316통과·실제 READ ONLY 조회/10테이블 보존을 확인했으며, 만료 worker CAS 중지→동일 후보 공급→같은 scope 재승인 순서가 다음이다.
+관련316통과·실제 READ ONLY 조회/10테이블 보존을 확인했으며, 당시 다음 순서는 만료 worker CAS 중지→동일 후보 공급→같은 scope 재승인이었다.
+
+실제 후속 [동일 후보 공급과 scope 재승인](../evidence/scope-readmission-supply-2026-11-06.json)에서 위 순서를 완료했다.
+설치본105통과·공식 CLI9성공·scope CAS3→4/같은 키 재생·33테이블 대조와11 UID 보존을 수용했다.
+중앙3 Ready/사용자 worker0이며 다음은 현재 owner/실행 경로와 같은 GPU 정상 비영 정산이다. 사고 처리나 CPU smoke로 이를 대신하지 않는다.
 
 2026-11-04 후속: 사용자가 [원문 유실 사고 복구와 운영 측 부담](lost-evidence-incident-intake.md)을
 별도 계약으로 채택했다. 아래 정상 운영 반환의 기동 전 pin/과거 소급 금지 조건은 유지한다.

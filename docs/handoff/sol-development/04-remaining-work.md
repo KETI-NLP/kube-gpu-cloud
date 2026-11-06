@@ -1,6 +1,25 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 공식 종결 이후 활동 분류 보정
+## v0.829 후속 현재 실제 공급과 원래 scope 재승인 완료
+
+2026-11-06 · 제품 `f6f4b9d8` / schema068.
+[계약](../../design/serving-scope-approval.md) · [공급/재승인 검증](../../evidence/scope-readmission-supply-2026-11-06.json).
+원래 Secret/Deployment UID와 scope11 UID를 보존해 같은 후보를 공급하고 공식 scope CAS3→4/같은 키 재생을 수용했다.
+scope-worker 중지→동일 후보 공급/두 worker0 보존→현재 원래 plan/UID 검토·명시 재승인→새 worker만 복귀 순서를 지켰다.
+중앙3 Ready/사용자 worker0이고33테이블 중29개 불변·승인 관련4개만 변경·재생/worker 복귀 뒤 전체 불변이다.
+설치본105통과·이전316/78 미합산·이번 전체 수집/전수0이다. 실제 GPU 정상 정산은 아직0이다.
+
+다음 **P1-O3/R2** 개발·시험은 다음과 같다.
+
+1. 현재 재승인과 같은 원래 plan/UID로 owner descriptor·placement·gateway를 연결한다.
+   과거 승인 만료에 묶인 descriptor와 소실 FD/옛 attempt는 재사용하지 않는다.
+2. 기존 유지보수 journal의 현재 인계, 새 원래 수명의 bootstrap·관측/원문 복구 준비와 이미지·용량·접근을 reserve 전에 확인한다.
+   완료 source 회전·설치·driver/reboot/reset을 반복하지 않는다.
+3. 같은 GPU의 짧은 새 정상 실행에서 실제 계산·원문/head/ACK·종료·재실행 차단·비영 usage/release·원장/Credit 정산을 완결한다.
+   지원 다중노드 학습/LWS 추론과 실패·재전송·재시작을 수용한다.
+4. 같은 설치P2 공식 API/CLI/worker 여정→P3 장애/복원·운영/고정RC·최종 전수로 첫 배포판을 종료한다.
+
+## v0.829 후속 이력 공식 종결 이후 활동 분류 보정
 
 2026-11-06 · 기반 `41aab32b` / schema068.
 [공식 종결 이후 활동 분류](../../design/incident-scope-activity.md) · [검증](../../evidence/incident-scope-activity-2026-11-06.json).
