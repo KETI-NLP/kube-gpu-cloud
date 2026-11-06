@@ -1,4 +1,25 @@
-# v0.829 후속 이번 중단의 공식 사고 접수와 보존 참조
+# v0.829 후속 보존 참조 API 실제 공급과 중앙 기록
+
+2026-11-06 · 중앙 제품 `a1a76d6a` / schema068 · gateway `f6f4b9d8` 보존.
+[실제 공급과 다음 조건](incident-custody-installed-supply.md) · [검증](../evidence/incident-custody-installed-supply-2026-11-06.json).
+제품7wheel·설치975파일을 offline 빌드하고 실제 TLS import/ref-content·CPU smoke·임시5UID 정리를 완료했다.
+같은 중앙 Secret release-only·Deployment4개를 공개 도구로 CAS 갱신했다. UID/TLS/분리 DB 역할은 유지하고
+새 이미지 Ready3/restart0·사용자 worker0을 확인했다. gateway2/binding·guard2·node 설정/source/driver는 바꾸지 않았다.
+
+기존 사고 `0cd14f4c-a948-416f-8b8f-c7006296eaac`의 원래 S1/종료 참조를 새 설치본 API/CLI로 보존했다.
+별도 CLI의 같은 key 재생은 동일 영수증·추가 기록0이며, 최초 사건/감사/멱등성 각1행 외32테이블은 그대로다.
+전체 성공 CLI20개·재생 뒤35테이블 불변을 확인했다. 참조는 원문/host 검증·물리 반환/정산 권한이 아니며,
+원래 attempt 차단·중앙 quarantine·GPU 예약량2/Credit780μC Unknown·이전 종결 사고는 유지한다.
+
+설치본 관련6전체파일 **443수집/실행/통과(105+338)·신규0·실패/오류/skip/중복0·각 경고2**다.
+직전 소스105는 더하지 않는다. 코드2,471 SHA·문서 수정 전 추적5,025 SHA·감사138참조를 대조했다.
+이번 전체 수집/전수 실행0이며 첫 배포판은 미완료다. 중앙 공급만으로 동일 cohort P2를 수용하지 않는다.
+
+다음 **P1-O3/R2**는 보존 custody SHA와 현재 사고/차단을 적격 기동 전 종료·현재 자원 회수/장치 재수용
+생산자/검증기에 연결하고 실패/경쟁/재시작을 시험하는 것이다. 이후 기존 독립 중앙 결정/보류 반환→같은 GPU
+정상 비영 정산·지원 다중노드 P1→동일P2→P3/RC다. 완료한 공급·접수/retirement를 반복하지 않는다.
+
+## v0.829 후속 이력 이번 중단의 공식 사고 접수와 보존 참조
 
 2026-11-06 · 기반 `08a70daa` · 중앙 `f6f4b9d8` / schema068 유지.
 [접수와 참조 계약](incident-pre-native-custody.md) · [검증](../evidence/incident-pre-native-custody-2026-11-06.json).

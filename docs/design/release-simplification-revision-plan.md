@@ -1,6 +1,15 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 이번 사고 접수와 보존 참조
+## v0.829 후속 현재 보존 API 실제 공급 뒤 반환 근거 연결
+
+[실제 공급과 다음](incident-custody-installed-supply.md) · [검증](../evidence/incident-custody-installed-supply-2026-11-06.json).
+참조 API/CLI를 같은 중앙에 공급하고 원래 참조 보존·같은 key 재생을 수용했다. 기존4 Deployment/Secret UID와
+release 외 자격/설정·gateway2/binding·guard2를 보존했다. 설치본6파일443통과와 실제 CPU 공급/정리를 구분한다.
+GPU 예약량2/Credit780μC Unknown은 유지한다. 다음은 custody SHA와 현재 사고/차단을 적격 기동 전 종료·현재 자원
+회수/장치 재수용 생산자/검증기·기존 독립 중앙 결정에 연결하는 것이다. 완료한 공급/접수/retirement는 반복하지 않는다.
+참조·빈 S1·Pod 부재를 반환/정산 권한으로 쓰지 않는다. 첫 배포판은 아직 미완료다.
+
+## v0.829 후속 이력 이번 사고 접수와 보존 참조
 
 [계약](incident-pre-native-custody.md) · [검증](../evidence/incident-pre-native-custody-2026-11-06.json).
 기존 공식 사고 접수로 이번 원래 attempt 영구 거절·중앙 quarantine을 확인했고 GPU2/Credit780μC Unknown은 유지했다.

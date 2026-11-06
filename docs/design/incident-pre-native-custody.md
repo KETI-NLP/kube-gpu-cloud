@@ -1,8 +1,12 @@
 # 기동 전 중단 사고 접수와 보존 참조
 
-2026-11-06 · 기반 `08a70daa` · 중앙 `f6f4b9d8` / schema068 유지.
+2026-11-06 · 최초 구현 기반 `08a70daa` · 현재 중앙 `a1a76d6a` / schema068 · gateway `f6f4b9d8` 유지.
 [직전 중단](original-bootstrap-maintenance-cut.md) · [유지보수 사전 검사](maintenance-admission-exit.md) ·
 [현재 상태](status.md) · [검증](../evidence/incident-pre-native-custody-2026-11-06.json).
+
+후속 [실제 공급과 중앙 보존](incident-custody-installed-supply.md)을 완료했다. 같은 중앙의 API/CLI로 원래 참조를
+보존하고 별도 같은 key 재생을 확인했다. 아래105/신규30은 최초 소스 구현 시험 이력이며,
+후속 설치본443·실제 공급 결과와 합산하지 않는다. 원문 검증·현재 자원 회수/장치 재수용과 최종 보류 반환은 아직이다.
 
 ## 실제 사고 접수와 원래 실행 차단
 
@@ -21,8 +25,8 @@ reset/reboot 변경은0이다. 정확한 전역 정책 범위의 확인 요청�
 
 ## 보존 참조 API와 CLI
 
-원래 bootstrap S1·준비·종료 자료를 사고와 연결하는 참조 보존 API/CLI를 로컬 구현했다.
-**이번 증분에서 실제 서비스에 새 API를 공급하거나 호출하지는 않았다.** 위 실제 접수는 기존 공급된 API다.
+원래 bootstrap S1·준비·종료 자료를 사고와 연결하는 참조 보존 API/CLI를 구현했다.
+최초 구현 증분에서는 미공급이었고, 후속 공급 증분에서 같은 중앙의 실제 API 보존·멱등 재생을 완료했다.
 
 | 작업 | API | CLI |
 | --- | --- | --- |
@@ -75,7 +79,7 @@ S1 metadata 원문24,576바이트의 SHA·크기와 원래 header/head를 대조
 
 ## 다음 필수 작업
 
-같은 설치에 새 API/CLI를 공급하고 이 실제 참조를 공식 경로로 보존한다. 이어 `custody_sha256`와
+완료된 같은 중앙의 API/CLI 공급·참조 보존을 반복하지 않는다. 다음은 `custody_sha256`와
 현재 incident/quarantine cut을 생산자 입력에 고정하고, 원래 종료 자료와 현재 중앙 차단을
 적격한 현재 자원 회수·장치 재수용 생산자/심사에 연결해야 한다.
 참조만으로 기존 최종 사고 결정을 통과시키거나 과거 kernel transition·driver 영수증을 새 실행에 대입하지 않는다.

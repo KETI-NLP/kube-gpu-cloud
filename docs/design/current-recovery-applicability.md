@@ -4,7 +4,9 @@
 `cc0faedb-57e3-4c1d-a9ff-fde8e68c402c`를 공식 접수했다. 사고 `0cd14f4c-a948-416f-8b8f-c7006296eaac`는
 AwaitingFencing이며 원래 attempt 영구 거절과 중앙 node quarantine을 실제 확인했다.
 원래 grant1건/generation1·취소 workload generation2는 유지한다. NoGrantIssued·빈 S1·보존 참조를 반환 권한으로 쓰지 않는다.
-GPU2/Credit780μC Unknown은 그대로이며 새 참조 API 공급과 적격 기동 전 종료/현재 자원 재수용의 중앙 연결이 남았다.
+GPU2/Credit780μC Unknown은 그대로다. [같은 중앙의 참조 API 공급과 공식 보존](incident-custody-installed-supply.md)을
+완료했고, 다음은 그 custody SHA와 현재 사고/차단을 적격 기동 전 종료/현재 자원 재수용에 연결하는 것이다.
+참조 보존은 서버의 원문 검증·물리 반환·최종 사고 결정이 아니다.
 아래 원문 유실 사고는 이미 종결됐고 다시 열지 않는다. 완료한 이번 접수/retirement도 반복하지 않는다.
 
 현재 구현: [최종 사고 결정과 중앙 처리](incident-disposition.md).

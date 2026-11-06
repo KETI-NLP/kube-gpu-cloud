@@ -1,6 +1,27 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 이번 사고 접수 뒤 자원 재수용 연결
+## v0.829 후속 현재 보존 참조 공급 뒤 자원 재수용 연결
+
+2026-11-06 · 중앙 `a1a76d6a` / schema068 · gateway `f6f4b9d8` 유지.
+[실제 공급](../../design/incident-custody-installed-supply.md) · [검증](../../evidence/incident-custody-installed-supply-2026-11-06.json).
+같은 중앙에 참조 API/CLI를 공급하고 원래 사고 참조를 공식 보존했다. 기존4 Deployment/Secret UID·release 외
+자격/설정은 유지하고 Ready3/사용자 worker0·임시5UID 정리/quota0을 확인했다. 최초 사건/감사/멱등성 각1행 외
+32테이블 불변·같은 key 재생 뒤35테이블 불변이다. GPU 예약량2/Credit780μC Unknown·원래 차단/guard2는 유지한다.
+설치본6전체파일443수집/실행/통과·신규0이며 전체 수집/전수0이다. 참조를 원문/물리 반환으로 승격하지 않는다.
+
+다음 **P1-O3/R2** 개발·시험은 다음과 같다.
+
+1. 보존 custody SHA와 현재 사고/quarantine을 원래 기동 전 종료 및 현재 자원 회수·장치 재수용의 적격
+   생산자/검증기에 결속한다. 권한 철회·boot/장치 불일치·실패/경쟁·응답 유실·단계별 재시작을 검증한다.
+2. 기존 독립 중앙 사고 결정·원자 회계/감사로 해당 보류만 반환한다. 그 전까지 Unknown을 유지하고
+   NoGrantIssued·빈 S1·Pod 부재·참조 보존·정책 종료로 반환 근거를 대체하지 않는다.
+3. 같은 GPU 정상 계산·원문/headACK·종료/차단·비영 정산과 지원 다중노드 P1을 수용한다.
+4. 동일 설치 P2의 전체 cohort/공식 사용자 여정과 P3 비영 원장 복원·운영·고정RC/전수로 종료한다.
+
+완료된 중앙 공급·보존·접수/retirement·이전 종결 사고·source/driver/reset/reboot를 반복하지 않는다.
+gateway2/binding과 guard2는 그대로다. 첫 배포판은 미완료다.
+
+## v0.829 후속 이력 이번 사고 접수 뒤 자원 재수용 연결
 
 2026-11-06 · 기반 `08a70daa` · [계약](../../design/incident-pre-native-custody.md) ·
 [검증](../../evidence/incident-pre-native-custody-2026-11-06.json).

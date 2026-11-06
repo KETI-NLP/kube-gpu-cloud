@@ -1,6 +1,27 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-06 현재 이번 사고 접수와 보존 참조
+## 2026-11-06 현재 설치본 보존 API 공급과 실제 기록
+
+[범위와 다음](../../design/incident-custody-installed-supply.md) · [검증](../../evidence/incident-custody-installed-supply-2026-11-06.json).
+설치본 관련6전체파일443수집/실행/통과·신규0·실패/오류/skip/중복0·각 경고2다. 소스 package bridge 없이
+제품975파일 SHA를 대조했다. 아래 관련4파일105개는 새 `/tmp` PostgreSQL/API이며, 추가2파일338개는 공급의 합성 CAS/실패 시험이다.
+직전 소스105는 합산하지 않는다. 전체 저장소 수집/전수 실행은0이다.
+
+```bash
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=. \
+  .local/regression-python-system/bin/python -m pytest -q -p no:cacheprovider \
+  tests/test_incident_custody.py tests/test_serving_incidents.py \
+  tests/test_incident_execution_retirement.py tests/test_incident_resolution.py \
+  tests/test_update_release_pilot_runtime.py tests/test_pilot_runtime_database_projection_rollout.py
+```
+
+위 명령은 소스 재현용이다. 설치본443은 별도 wheel-only Python에서 전체 수집 ID/JUnit·모듈 경로를 검증했다.
+실제 수용은 offline 이미지 TLS import/ref-content·CPU smoke/5UID 정리·중앙 CAS 공급·보존 API/CLI와 별도 replay·
+READ ONLY35테이블 대조다. 원래 guard2·gateway2/binding·분리 DB 역할·GPU 예약량2/Credit780μC Unknown을 유지한다.
+CPU smoke·참조 영수증은 실제 GPU 실행·원문/host 검증·물리 반환/정산 수용이 아니다.
+다음 시험은 현재 자원 회수/장치 재수용 생산자·검증기의 실패/경쟁/재시작과 기존 독립 중앙 결정이다.
+
+## 2026-11-06 이력 이번 사고 접수와 보존 참조
 
 [계약과 실제 범위](../../design/incident-pre-native-custody.md) · [검증](../../evidence/incident-pre-native-custody-2026-11-06.json).
 관련4전체파일105수집/실행/통과·신규30·실패/오류/skip/중복0·경고2다. 고정2,471 SHA·Ruff/format7·mypy6을 대조했다.
