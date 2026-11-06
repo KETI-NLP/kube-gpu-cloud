@@ -1,6 +1,14 @@
 # 첫 배포 운영 반환 계약 — 승인과 구현 착수
 
-최신 정상 실행 준비: [양 노드 준비와 새 수명용 source 연결](source-transport-preparation.md) ·
+최신 정상 실행 준비: [원래 실행 기록의 내구 저장과 현재 시작 입력](runtime-durable-evidence.md) ·
+[검증](../evidence/runtime-durable-evidence-2026-11-06.json).
+원래 실행5경로의 `/tmp` 출력 강제를 제거하고 전용 내구 경로·exclusive 생성·child/부모 fsync·경로 pin을 연결했다.
+실제 빈 boot별 bpffs2·임시 객체4개 정리·현재 인프라 W1 2개/Spark 3개·전체 packet 순수 검증2개를 수용했다.
+관련 회귀는 최종 고유486/신규20(공통468+fixture 보정 최종18)이며 실제 두 실행504회는 미합산이다.
+이는 원래 native/관측 FD·S1·GPU 실행/정산의 수용이 아니다. 같은 Draft 미예약·회계/Secret과 과거 이력을 유지했다.
+다음은 한 원래 paired/관측 수명에서 내구 S1→같은 GPU 정상 비영 중앙 정산이며, 완료된 최초 준비는 반복하지 않는다.
+
+직전 정상 실행 준비: [양 노드 준비와 새 수명용 source 연결](source-transport-preparation.md) ·
 [검증](../evidence/source-transport-preparation-2026-11-06.json).
 같은 gateway/미예약 Draft/profile을 보존하고 기존 설치2개의 layout·native 키·CNI 준비를 완료했다.
 교체 전 API Pod IP를 같은 Service/TLS로 보정한 새 입력을 실제 source GET12개로 확인했으며 원래 파일119개는 불변이다.

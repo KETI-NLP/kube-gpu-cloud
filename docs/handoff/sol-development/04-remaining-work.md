@@ -1,6 +1,29 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 양 노드 실행 준비와 source 연결 보정 완료
+## v0.829 후속 현재 내구 실행 기록과 시작 입력 준비
+
+2026-11-06 · 기반 `2c6b7740` · 중앙 `f6f4b9d8` / schema068 유지.
+[계약](../../design/runtime-durable-evidence.md) · [검증](../../evidence/runtime-durable-evidence-2026-11-06.json).
+원래 실행5경로가 전용 내구 출력 경로·exclusive 최초 생성·경로 pin·child/부모 fsync를 사용한다.
+노드별 관측 디렉터리의 source 생성 전 부모 entry 확정도 보정했다. 과거 기록으로 FD/권한을 재구성하지 않는다.
+실제 빈 boot별 bpffs2와 원래 영수증·임시 객체4개 UID/RV 정리를 완료했다. 현재 인프라 선언은
+W1 2개/Spark 3개이며 template/전체 packet 정책2개를 실제 설치 UID0에서 순수 검증했다.
+같은 Draft 미예약·profile generation1·중앙 Secret/선택35테이블 불변이다. 실제 native/S1/GPU 정산은 아직0이다.
+관련11파일486수집/실행/통과 후 fixture18개 재검증·공통468 불변으로 최종 고유486/신규20을 수용했다.
+실제 두 실행504회나 예비/중단 결과는 합산하지 않는다. 이번 전체 저장소 수집/전수 실행0이다.
+
+다음 **P1-O3/R2** 개발·시험은 아래 순서다.
+
+1. 검증한 같은 packet·현재 이미지/ref/content/접근/용량을 한 원래 paired parent/child와 관측 수명에 연결한다.
+   내구 저장 경로를 사용하고 예약 전에 원래 S1을 만든다. 완료 최초 준비를 재실행하거나 과거 FD/빈 journal을 채택하지 않는다.
+2. 같은 GPU 정상 계산→원문/head/ACK→실제 종료/재실행 차단→기존 중앙 비영 usage/release·원장/Credit
+   정산·예약 반환을 같은 실행 ID로 완결한다. CPU Ready/Pod 부재/순수 packet으로 대신하지 않는다.
+3. 지원 다중노드 학습/LWS·진척/ETA·시간 제한·rank 장애·Gap/재전송·worker 재시작·중복 청구 방지를 수용한다.
+4. 동일 설치P2 offline/API/CLI/worker 사용자 여정→P3 비영 원장 포함 복원·운영·고정RC/최종 전수로 종료한다.
+
+사고/source/driver/reset/reboot·scope/gateway 재승인·선택 기능을 새 gate로 반복하지 않는다. 첫 배포판은 미완료다.
+
+## v0.829 후속 이력 양 노드 실행 준비와 source 연결 보정 완료
 
 2026-11-06 · 기반 `5d0f4899` · 중앙 `f6f4b9d8` / schema068 유지.
 [계약](../../design/source-transport-preparation.md) · [검증](../../evidence/source-transport-preparation-2026-11-06.json).

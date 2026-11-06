@@ -1,4 +1,31 @@
-# v0.829 후속 양 노드 실행 준비와 source 연결 주소 보정
+# v0.829 후속 원래 실행 기록의 내구 저장과 현재 시작 입력
+
+2026-11-06 · 기반 `2c6b7740` · 중앙 `f6f4b9d8` / schema068 유지.
+[내구 기록 계약과 다음 실행](runtime-durable-evidence.md) · [검증 기록](../evidence/runtime-durable-evidence-2026-11-06.json).
+원래 installer transport·paired driver·serving sequence·관측 factory·admission의 출력 `/tmp` 강제를
+제거했다. 운영자가 선택한 전용 저장소에서 exclusive 생성·child/부모 fsync·원래 경로 pin 검사를
+공통으로 사용한다. 노드별 관측 디렉터리도 source 생성 전에 부모 entry를 fsync한다.
+기존/부분 출력은 채택·수리·재생성하지 않고 현재 권한·CAS·멱등·기존 원자 회계는 유지한다.
+
+실제 두 노드의 현재 boot에 빈 bpffs를 최초 준비하고 원래 영수증을 보존했다. 임시 CPU Pod2/정책2는
+UID/RV 조건 정리·quota0이다. 현재 FIRST/kubelet/configz·GPU 인프라 신원을 대조해 template2개와
+전체 packet 정책을 실제 설치 UID0에서 순수 검증했다. W1 persistenced failed/MainPID0을 확인해
+기존 계약대로 실제 참여자 W1 2개/Spark 3개를 사용했다. 서비스 재시작이나 별도 예외는 없다.
+NRI 경로 stat6·자기 계정용 API 목적지·기존 관측 이미지2개의 현재32모듈씩/content SHA도 읽기 전용 대조했다.
+원래 native child/S1·BPF program/link·사용자 GPU 계산·정상 비영 정산은 아직0이다.
+같은 Draft 미예약/profile generation1·중앙 Secret 전체 bytes·선택35테이블·source/과거 이력은 불변이다.
+
+관련11전체파일 **486수집/실행/통과** 후 시험 fixture만 보정한 전체파일18을 재검증했다.
+최종 고유 **486(공통468+최종18)·신규20·실패/오류/skip/중복0**이다. 두 실행504회를 합산하지 않으며
+경고는 주 실행4/후속2다. 최종2,468 SHA·Ruff/format8·mypy6을 대조했다. 예비/중단 결과는 미합산이다.
+이번 전체 저장소 수집/전수 실행0·과거35,652는 수집만이다. SQL001..068/lock·원본11/동결45/내구92·보존35DB 비기동을 유지한다.
+첫 배포판은 미완료다.
+다음 필수 **P1-O3/R2**는 검증한 입력과 내구 저장소를 한 원래 paired bootstrap/관측 수명에 연결해
+예약 전 S1을 확보하고, 같은 GPU 정상 계산→원문/head/ACK→실제 종료/재실행 차단→기존 중앙 비영
+정산·예약 반환을 수용하는 것이다. 완료 layout/키/CNI·빈 bpffs 최초 설치/source 회전·사고/driver/reboot·
+scope/gateway 복귀를 반복하지 않는다. 이어 지원 다중노드/장애→동일 설치P2→P3 비영 원장 복원·운영/고정RC·최종 전수다.
+
+## v0.829 후속 이력 양 노드 실행 준비와 source 연결 주소 보정
 
 2026-11-06 · 기반 `5d0f4899` · 중앙 `f6f4b9d8` / schema068 유지.
 [준비 계약과 운영 순서](source-transport-preparation.md) · [검증 기록](../evidence/source-transport-preparation-2026-11-06.json).

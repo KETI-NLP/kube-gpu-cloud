@@ -16,7 +16,8 @@ from pathlib import Path
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.node_observation import uuid
 
-from scripts.release_pilot_kubernetes_bundle import _private_output_directory, _write_new
+from scripts.release_pilot_kubernetes_bundle import _write_new
+from scripts.runtime_evidence_directory import create_directory, current_directory, directory_pin
 from scripts.runtime_original_installer_startup import LAUNCHER, OriginalInstallerStartup
 
 
@@ -156,7 +157,8 @@ class OriginalInstallerTransport:
         self.holder = copy.deepcopy(holder)
         self.read_current, self.check_exec, self.prefix = read_current, check_exec, prefix
         self.pid, self.tid = os.getpid(), threading.get_native_id()
-        self.directory = _private_output_directory(Path(directory))
+        self.directory = create_directory(Path(directory))
+        self.evidence_pin = directory_pin(self.directory)
         self.child = self.startup = None
         self.attempted = False
         self.network_pin: bytes | None = None
@@ -172,11 +174,14 @@ class OriginalInstallerTransport:
             id(self.check_exec),
             self.prefix,
             id(self.read_gpu_runtime_class),
+            str(self.directory),
+            self.evidence_pin,
         )
 
     def _owner(self):
         check(os.getpid() == self.pid and threading.get_native_id() == self.tid)
         check(self.pin == self._policy())
+        current_directory(self.directory, self.evidence_pin)
 
     def current(self):
         self._owner()

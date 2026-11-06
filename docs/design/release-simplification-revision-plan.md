@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 양 노드 실행 입력과 source 연결 준비 완료
+## v0.829 후속 현재 내구 기록과 원래 시작 입력
+
+2026-11-06 · [계약](runtime-durable-evidence.md) · [검증](../evidence/runtime-durable-evidence-2026-11-06.json).
+내구 저장소를 사용하지 못하던 원래 실행5경로의 불필요한 `/tmp` 출력 강제를 공통 생성기로 보정했다.
+exclusive/경로 pin·child/부모 fsync·부분 기록 보존과 현재 권한/CAS·원자 회계는 유지한다.
+두 노드의 실제 빈 boot별 bpffs·현재 인프라/전체 packet을 준비했지만 native/S1/GPU 정산 성공으로 표시하지 않는다.
+관련 최종 고유486/신규20을 검증했고 fixture 재검증18·예비/중단 결과를 중복 합산하지 않았다. 이번 전수 실행은0이다.
+다음은 한 원래 paired bootstrap/관측 수명과 내구 S1→같은 GPU 비영 중앙 정산·지원 다중노드P1→동일P2→P3/RC다.
+완료 layout/키/CNI·빈 mount 최초 설치·source 회전·사고/driver/재승인/gateway 복귀를 다시 gate로 만들지 않는다.
+
+## v0.829 후속 이력 양 노드 실행 입력과 source 연결 준비 완료
 
 2026-11-06 · [계약](source-transport-preparation.md) · [검증](../evidence/source-transport-preparation-2026-11-06.json).
 source 조회 시간 초과를 자격/권한 문제로 확대하지 않고 교체 전 Pod IP와 현재 Service/endpoint를 대조했다.

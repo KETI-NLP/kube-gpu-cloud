@@ -17,7 +17,8 @@ from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.node_observation import uuid
 
 from scripts.admit_user_serving import admit
-from scripts.release_pilot_kubernetes_bundle import _private_output_directory, _write_new
+from scripts.release_pilot_kubernetes_bundle import _write_new
+from scripts.runtime_evidence_directory import create_directory, current_directory, directory_pin
 from scripts.runtime_first_kubelet import submitted_members
 
 
@@ -74,8 +75,9 @@ class OriginalServingSequence:
         self.boot_ids = json.loads(canonical(boot_ids))
         self.pid, self.tid = os.getpid(), threading.get_native_id()
         self.clock = clock or (lambda: datetime.now(UTC))
+        self.root = create_directory(Path(output))
+        self.evidence_pin = directory_pin(self.root)
         self.policy = self._policy()
-        self.root = _private_output_directory(Path(output))
         self.index, self.phase = 0, "prepared"
         self.closed = False
         self.group: dict[str, Any] | None = None
@@ -98,11 +100,14 @@ class OriginalServingSequence:
             id(self.observer),
             canonical(self.boot_ids),
             id(self.clock),
+            str(self.root),
+            self.evidence_pin,
         )
 
     def _owner(self):
         check(not self.closed and os.getpid() == self.pid and threading.get_native_id() == self.tid)
         check(self._policy() == self.policy)
+        current_directory(self.root, self.evidence_pin)
 
     def _current(self):
         self._owner()

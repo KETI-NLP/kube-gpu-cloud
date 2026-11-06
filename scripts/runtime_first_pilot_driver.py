@@ -13,7 +13,8 @@ from pathlib import Path
 
 from gpu_platform_evidence import canonical
 
-from scripts.release_pilot_kubernetes_bundle import _private_output_directory, _write_new
+from scripts.release_pilot_kubernetes_bundle import _write_new
+from scripts.runtime_evidence_directory import create_directory, current_directory, directory_pin
 from scripts.runtime_first_serving import OriginalServingSequence
 from scripts.runtime_original_installer_startup import OriginalInstallerStartup, packet
 
@@ -56,7 +57,8 @@ class FirstPilotDriver:
             )
         )
         self.startups, self.observer, self.boots = dict(startups), observer, dict(boot_ids)
-        self.directory = _private_output_directory(Path(directory))
+        self.directory = create_directory(Path(directory))
+        self.evidence_pin = directory_pin(self.directory)
         self.pid, self.tid = os.getpid(), threading.get_native_id()
         self.clock = clock
         self.pin = self._policy()
@@ -81,6 +83,8 @@ class FirstPilotDriver:
             id(self.observer),
             canonical(self.boots),
             id(self.clock),
+            str(self.directory),
+            self.evidence_pin,
         )
 
     def _owner(self):
@@ -90,6 +94,7 @@ class FirstPilotDriver:
             and self.tid == threading.get_native_id()
             and self.pin == self._policy()
         )
+        current_directory(self.directory, self.evidence_pin)
 
     def _save(self, event, value):
         self._owner()

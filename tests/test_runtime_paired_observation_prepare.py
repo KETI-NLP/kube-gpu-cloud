@@ -129,6 +129,43 @@ def prepare(p):
     p.value.prepare(p.s.group, p.s.pods, p.s.boots)
 
 
+def test_original_node_directory_is_synced_before_source_material(prepared, monkeypatch):
+    p = prepared
+    original = factory_module.create_directory
+    created = []
+
+    def create(path):
+        result = original(path)
+        assert not (result / "source").exists()
+        created.append(str(result))
+        return result
+
+    monkeypatch.setattr(factory_module, "create_directory", create)
+    prepare(p)
+    assert set(created) == {str(p.factory.directory / uid) for uid in p.s.boots}
+    assert len(created) == 2 and p.calls == []
+
+
+def test_node_directory_fsync_failure_preserves_attempt_before_source_or_API(prepared, monkeypatch):
+    p = prepared
+    from scripts import runtime_evidence_directory as evidence
+
+    def failed(_fd):
+        raise OSError("TEST directory fsync failed")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(evidence.os, "fsync", failed)
+        with pytest.raises(OSError):
+            prepare(p)
+    assert len(p.factory.built) == 1 and not p.factory.retained and p.calls == []
+    uid = next(iter(p.factory.built))
+    output = p.factory.directory / uid
+    assert output.is_dir() and not list(output.iterdir())
+    with pytest.raises(ValueError):
+        prepare(p)
+    assert output.is_dir() and not list(output.iterdir()) and p.calls == []
+
+
 @pytest.mark.parametrize("index", [0, 1])
 @pytest.mark.parametrize(
     "endpoint",

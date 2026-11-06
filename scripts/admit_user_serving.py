@@ -42,8 +42,12 @@ from gpu_platform_contracts.workloads import Contract, PolicySnapshot  # noqa: E
 from pydantic import create_model  # noqa: E402
 
 from scripts.release_pilot_kubernetes_bundle import (  # noqa: E402
-    _private_output_directory,
     _write_new,
+)
+from scripts.runtime_evidence_directory import (  # noqa: E402
+    create_directory,
+    current_directory,
+    directory_pin,
 )
 
 LATE = {"group_id", "attempt_id", "runtime_sha256", "manifest_sha256", "issued_at", "expires_at"}
@@ -387,16 +391,18 @@ def admit(
     policy = PolicySnapshot.model_validate(policy).model_dump(mode="json")
     plan = serving_plan(draft, policy, now=clock())
     # Claim the output before any HTTP: restart cannot implicitly resend.
-    with opened(str(Path(output).parent), directory=True):
-        root = _private_output_directory(Path(output))
+    root = create_directory(Path(output))
+    evidence_pin = directory_pin(root)
 
     def save(name, value):
+        current_directory(root, evidence_pin)
         _write_new(root / (name + ".json"), canonical(value), 0o600)
         fd = os.open(root, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
         try:
             os.fsync(fd)
         finally:
             os.close(fd)
+        current_directory(root, evidence_pin)
 
     stage = "preflight"
     try:

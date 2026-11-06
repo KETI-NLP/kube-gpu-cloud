@@ -23,8 +23,9 @@ from scripts import nri_s1_live_session_lifecycle as nri
 from scripts import render_nri_s1_live_session as renderer
 from scripts.exact_artifact_files import read_private
 from scripts.observer_outbox_reader import ObserverOutboxReader
-from scripts.release_pilot_kubernetes_bundle import _private_output_directory, _write_new
+from scripts.release_pilot_kubernetes_bundle import _write_new
 from scripts.run_release_pilot_scope_operator import _unique_json
+from scripts.runtime_evidence_directory import create_directory, current_directory, directory_pin
 from scripts.runtime_first_kubelet import submitted_members
 from scripts.runtime_live_publisher_link import LivePublisherLink
 from scripts.runtime_observer_ready_files import RuntimeReadyFilesReader
@@ -188,7 +189,8 @@ class ScheduledObserverFactory:
         if support_capacity is not None:
             check(set(nodes) == set(support_capacity.plan["holders"]))
         check(type(ca) is bytes and hashlib.sha256(ca).hexdigest() == ca_sha256)
-        self.directory = _private_output_directory(Path(directory))
+        self.directory = create_directory(Path(directory))
+        self.evidence_pin = directory_pin(self.directory)
         self.owner, self.read_pods, self.read_lws = owner, read_pods, read_lws
         self.registration_api = ObservationClient(operator)
         self.kubernetes = kubernetes
@@ -224,11 +226,14 @@ class ScheduledObserverFactory:
             self.ca_sha256,
             str(self.admission_directory),
             tuple((uid, id(n["api"]), id(n["publisher_api"])) for uid, n in self.nodes.items()),
+            str(self.directory),
+            self.evidence_pin,
         )
 
     def _current(self):
         check(self.pid == os.getpid())  # Before fingerprint/provider/file/journal access.
         check(self._fingerprint() == self.pin)
+        current_directory(self.directory, self.evidence_pin)
 
     def preflight(self):
         self._current()
@@ -297,8 +302,7 @@ class ScheduledObserverFactory:
             )
             for m in selected
         ]
-        root = self.directory / uid
-        root.mkdir(mode=0o700)
+        root = create_directory(self.directory / uid)
         self.retained[uid] = {"directory": root}
         source = root / "source"
         prepare_prospective_registration(
