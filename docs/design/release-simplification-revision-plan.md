@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## 현재 실제 기동 창 지연과 읽기 묶음 — 2026-11-08
+## 현재 실제 대조와 publisher 읽기 보완 — 2026-11-08
+
+[계약·실제/로컬·다음](original-publisher-read-batch.md) · [검증](../evidence/original-publisher-read-batch-2026-11-08.json).
+새 group80db9f99는 실제 새 batch를 썼지만 준비161.047초 뒤 bind까지156.602초로 개선되지 않았다.
+원래 caller/CLI/helper 개별 측정은 짧았으나 전체 지연의 단독 원인을 단정하지 않는다. 정상 GPU/비영 정산0이다.
+이번 사고1a830e7c만 원래 봉인·기존 source/별도 계정 원자 결정8edbc8cf로 종결했다. Unknown 이력/retirement는 보존한다.
+publisher 전후 검사를 묶어12→4회로 줄였고 NRI4·두 교차 라운드·실제12 IO·현재 권한/원문/headACK·매 효과 새 검사는 유지한다.
+다음은 실제 단계별 시간·정상 GPU/비영 정산 P1→지원 P1→같은 설치 P2/P3·전체 회귀다. 실제 개선/완료는 아직이다.
+완료한 사고·공급/source 회전/GET8·driver를 반복하지 않는다. 아래는 이전 증분 이력이다.
+
+## 직전 실제 기동 창 지연과 읽기 묶음 — 2026-11-08
 
 [계약·실제/로컬·다음](original-observation-read-batch.md) · [검증](../evidence/original-observation-read-batch-2026-11-08.json).
 새 자격 수명·실제 긴 NRI/publisher의 현재 rawACK는 통과했지만 중첩 읽기로 첫 bind가 기동 창 뒤 거절됐다.

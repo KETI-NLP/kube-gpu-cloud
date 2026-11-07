@@ -12,6 +12,7 @@ import pytest
 from test_live_observation_publisher_lifecycle import live as running_status
 from test_runtime_live_publisher_link import linked, reader, ready_reader, scenario  # noqa: F401
 
+from scripts import live_observation_publisher_lifecycle as publisher
 from scripts import nri_s1_live_session_lifecycle as lifecycle
 from scripts import runtime_serving_observation_barrier as barrier
 from scripts.runtime_observation_read_batch import OriginalObservationReadBatch
@@ -91,6 +92,131 @@ def test_two_cross_node_rounds_use_one_source_before_after_and_fresh_next_call(b
         assert len(calls) == 2  # One begin+finish, not two per read round.
         assert not b.value.reading
     assert sum(a[0] == "exec" for a, _ in b.files.calls + b.linked.reader.calls) == 12
+
+
+def test_two_rounds_bracket_original_publisher_once_and_still_read_all_contents(batch, monkeypatch):
+    b = batch
+    calls = []
+    original = publisher.running
+
+    def running(*args):
+        calls.append((args[0], args[1], args[2]))
+        return original(*args)
+
+    monkeypatch.setattr(publisher, "running", running)
+    # Legacy per-round path: three publisher checks for each actual read round.
+    for _ in range(2):
+        receipt, _ = b.files.value()
+        report = lifecycle.observe_session_ready(
+            b.source.api,
+            b.source.journal,
+            expected_subject=b.source.journal.header["expected_subject"],
+            expected_event_head=b.source.journal.snapshot()["event_head"],
+        )
+        b.linked.link._read_original_prefix(report, receipt)
+    assert len(calls) == 6
+    expected_execs = len([a for a, _ in b.files.calls + b.linked.reader.calls if a[0] == "exec"])
+    b.files.calls.clear()
+    b.linked.reader.calls.clear()
+    for _ in range(2):
+        calls.clear()
+        context = b.value.begin()
+        try:
+            for _round in range(2):
+                result = context.read()
+                assert result["prefix"]["synchronized_prefix_current"]
+            context.finish()
+        finally:
+            context.close()
+        assert (
+            calls
+            == [(b.linked.api, b.linked.journal, b.linked.journal.snapshot()["event_head"])] * 2
+        )
+    assert (
+        len([a for a, _ in b.files.calls + b.linked.reader.calls if a[0] == "exec"])
+        == expected_execs * 2
+    )
+
+
+@pytest.mark.parametrize(
+    "fault", ["UID", "spec", "restart", "permission", "node", "head", "binding"]
+)
+def test_original_publisher_post_read_drift_poisoned_and_never_grants_ready(batch, fault):
+    from scripts import run_observation_node_relay as relay
+
+    b = batch
+    context = b.value.begin()
+    try:
+        assert context.read()["prefix"]["synchronized_prefix_current"]
+        pod = b.linked.api.objects[relay.path(b.linked.journal.items[-1])]
+        if fault == "UID":
+            pod["metadata"]["uid"] = str(uuid4())
+        elif fault == "spec":
+            pod["spec"]["containers"][0]["image"] += "-foreign"
+        elif fault == "restart":
+            pod["status"]["containerStatuses"][0]["restartCount"] = 1
+        elif fault == "permission":
+            b.linked.api.permission = False
+        elif fault == "node":
+            b.linked.api.node_current = False
+        elif fault == "binding":
+            b.linked.link.reader.publisher = (object(), b.linked.journal)
+        else:
+            b.linked.link.delete_next()  # Same journal changes; no stale head accepted.
+        with pytest.raises((ValueError, PermissionError)):
+            context.finish()
+        with pytest.raises(ValueError):
+            context.read()
+    finally:
+        if fault == "binding":
+            b.linked.link.reader.publisher = (b.linked.api, b.linked.journal)
+        context.close()
+    assert not b.value.reading
+
+
+def test_pending_publisher_cannot_upgrade_within_same_two_round_context(batch):
+    from scripts import run_observation_node_relay as relay
+
+    b = batch
+    pod = b.linked.api.objects[relay.path(b.linked.journal.items[-1])]
+    pod["status"]["containerStatuses"][0]["ready"] = False
+    context = b.value.begin()
+    try:
+        assert not context.read()["prefix"]["synchronized_prefix_current"]
+        running_status(b.linked.api, b.linked.journal)
+        assert not context.read()["prefix"]["synchronized_prefix_current"]
+        context.finish()
+    finally:
+        context.close()
+    assert not b.linked.reader.calls  # No local/published reads on Pending's behalf.
+    assert b.value()["prefix"]["synchronized_prefix_current"]  # Fresh entire call only.
+
+
+@pytest.mark.parametrize("field", ["publisher_head", "publisher_ready"])
+def test_publisher_context_policy_tamper_stays_poisoned_even_after_restore(batch, field):
+    context = batch.value.begin()
+    try:
+        context.read()
+        before = getattr(context, field)
+        setattr(context, field, "b" * 64 if field == "publisher_head" else False)
+        with pytest.raises(ValueError):
+            context.finish()
+        setattr(context, field, before)
+        with pytest.raises(ValueError):
+            context.read()
+        with pytest.raises(ValueError):
+            context.finish()
+    finally:
+        context.close()
+
+
+def test_rebound_publisher_api_cannot_replace_original_even_with_matching_reader_binding(batch):
+    b = batch
+    b.linked.link.api = object()
+    b.linked.link.reader.publisher = (b.linked.link.api, b.linked.journal)
+    with pytest.raises(ValueError):
+        b.value.begin()
+    assert not b.value.reading and not b.files.calls and not b.linked.reader.calls
 
 
 @pytest.mark.parametrize("fault", ["subject", "permission", "observer", "helper", "publisher"])
@@ -338,7 +464,7 @@ def test_failed_prefix_read_poisoned_not_resumed_or_finished(batch, monkeypatch)
     def unavailable(*_):
         raise TimeoutError("TEST central head unavailable")
 
-    monkeypatch.setattr(batch.linked.link, "_read_original_prefix", unavailable)
+    monkeypatch.setattr(batch.linked.link, "_read_original_prefix_contents", unavailable)
     try:
         with pytest.raises(TimeoutError):
             active.read()

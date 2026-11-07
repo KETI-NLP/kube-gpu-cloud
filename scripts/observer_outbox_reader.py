@@ -88,10 +88,37 @@ class ObserverOutboxReader:
         return result
 
     def _read_original(self, before, session, sequence, head_hash, *, published):
+        """Standalone read: current publisher checks bracket the actual IO."""
+        self._owner()
+        check(type(published) is bool and canonical(self.registered) == self.registration_pin)
+        check(self.code == inspect.getsource(publisher))
+        check(before["observer_ready"] and not before["terminal_observed"])
+        if published:
+            check(self.publisher is not None)
+            assert self.publisher is not None
+            pub_api, pub_journal = self.publisher
+            check(
+                publisher_lifecycle.running(
+                    pub_api, pub_journal, pub_journal.snapshot()["event_head"]
+                )
+            )
+        result = self._read_original_contents(
+            before, session, sequence, head_hash, published=published
+        )
+        if published:
+            check(
+                publisher_lifecycle.running(
+                    pub_api, pub_journal, pub_journal.snapshot()["event_head"]
+                )
+            )
+        return result
+
+    def _read_original_contents(self, before, session, sequence, head_hash, *, published):
         """Read-only primitive; the original caller owns NRI pre/post checks.
 
-        It still rechecks exec permission, actual subject and current publisher
-        identity before/after IO. No caller-provided boolean grants authority.
+        The standalone wrapper or original checked batch ALSO owns the current
+        publisher pre/post sandwich. Actual exec permission/subject, source,
+        raw and head/ACK checks remain here on EVERY IO. No Ready authority.
         """
         self._owner()
         check(type(published) is bool and canonical(self.registered) == self.registration_pin)
@@ -118,11 +145,6 @@ class ObserverOutboxReader:
             check(self.publisher is not None)
             assert self.publisher is not None
             pub_api, pub_journal = self.publisher
-            check(
-                publisher_lifecycle.running(
-                    pub_api, pub_journal, pub_journal.snapshot()["event_head"]
-                )
-            )
             item = pub_journal.items[-1]
             directory = "/outbox"
             lifecycle._authority(
@@ -189,12 +211,6 @@ print(json.dumps(result))
         )
         check(type(raw) is bytes and 0 < len(raw) <= 32768)
         result = _unique_json(raw, "ObserverReaderResponseInvalid")
-        if published:
-            check(
-                publisher_lifecycle.running(
-                    pub_api, pub_journal, pub_journal.snapshot()["event_head"]
-                )
-            )
         check(
             all(
                 result.get(k) == value

@@ -1,12 +1,29 @@
 # 04 남은 필수 작업과 완료 판정
 
 2026-11-08 · 실제 중앙·gateway 코드 `3e2de0ec` / v0.829 후속 / DB schema068.
-[현재 상태](../../design/status.md) · [현재 읽기 묶음과 실제 중단](../../design/original-observation-read-batch.md) ·
-[최신 검증](../../evidence/original-observation-read-batch-2026-11-08.json).
-이번 첫 bind 거절도 공식 종결했다. 완료 순서는 **P1 실제 사용자 GPU·정산 → 같은 설치 P2 → P3 배포 수용**이다.
+[현재 상태](../../design/status.md) · [현재 publisher 읽기와 실제 대조](../../design/original-publisher-read-batch.md) ·
+[최신 검증](../../evidence/original-publisher-read-batch-2026-11-08.json).
+이번 새 first-bind 중단도 공식 종결했다. 완료 순서는 **P1 실제 사용자 GPU·정산 → 같은 설치 P2 → P3 배포 수용**이다.
 아래는 남은 수용 범위이며 기존 로컬 기능을 다시 구현하라는 목록이 아니다.
 
 ## 현재 바로 다음 작업
+
+group80db9f99는 실제 새 NRI batch를 썼지만 준비161.047초 뒤 bind까지156.602초로 빨라지지 않았다.
+start_before보다50.509초 늦었고 native activation/start·정상 GPU·비영 정산0이다. 원격 상세가 없어 단독 원인은 단정하지 않는다.
+이번 사고1a830e7c만 기존 공식 source/별도 계정 결정8edbc8cf로 종결했고 과거 Unknown·retirement는 보존했다.
+publisher 검사12→4회로 보완했으며 NRI4·두 교차 라운드·실제12 IO·현재 권한/subject·UID/head·원문/ACK와 매 효과 재검사는 유지한다.
+
+관련11전체파일499수집/실행/통과·신규12, 새 `/tmp` PG 종료·보호자료/기존2,373 pin 보존이다.
+초기 오류·예비39·직전449는 미합산이며 전체 저장소 회귀는 아직이다.
+
+1. **P1-O2/O3: 이 publisher 보완의 실제 단계별 시간과 같은 정상 사용자 GPU·비영 정산**을 수용한다.
+   원래 caller에서 전체 Ready의 단계별 시간도 남겨 실패 원인을 추측하지 않는다. 같은 실행의 독립 raw/headACK,
+   긍정적 종료/차단·기존 usage/release/원장/Credit/예약·claim CAS까지 연결한다. 실제 개선은 아직 수용하지 않았다.
+2. 지원 다중노드/ETA·실패/경쟁/재시작 P1 → 같은 설치 offline/TLS/분리DB·공식 API/CLI/worker P2 →
+   비영 복원·RPO/RTO·고정RC/전체 회귀·운영 runbook P3로 종료한다. 선택 기능을 추가하지 않는다.
+   완료한 사고·source 회전·native986/관측 이미지 공급·GET8·driver/reset은 반복하지 않는다.
+
+## 직전 NRI 읽기 묶음 — 현재 작업 아님
 
 새 group29ec9d89는 새 자격 수명과 긴 관측439/427초·NRI/publisher2의 현재 raw/headACK를 통과했다.
 그러나 준비 이후 중첩 조회 약156초로 첫 bind가 start_before보다38초 늦게 거절됐다. native activation/start·GPU0이다.

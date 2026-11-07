@@ -1,5 +1,29 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## 2026-11-08 실제 NRI batch 대조와 publisher 전후 읽기
+
+[계약·실제/로컬·다음](../../design/original-publisher-read-batch.md) ·
+[검증](../../evidence/original-publisher-read-batch-2026-11-08.json).
+관련11전체파일 고유 **499수집/499실행/499통과·신규12**, 실패/오류/skip/중복0이다.
+기존 관련10전체파일461/542.81초·경고4와 `test_publish_live_observation.py` 전체38/46.57초·경고2를 별도 실행했다.
+두 실행의 nodeid 교집합0·소스 pin 불변·새 `/tmp` PG pidfile0·Ruff/format4·명시적 package base mypy3이다.
+publisher6→2/노드·두 교차 라운드 실제 IO 보존·다음 호출 새 검사, UID/spec/restart/권한/node/head/binding 변경·
+Pending→Running 미승격·정책 변조/복원 뒤 실패 문맥 재사용 거절과 기존 fork/thread/응답 유실/재시작/경쟁을 검증했다.
+새 TEST 관측/host와 로컬 SQLite/PG는 실제 allocation/fence 권한이 아니다. 전체 저장소 수집/회귀는0이다.
+
+초기 직접 pytest는 `scripts` import 수집 오류로 시험을 실행하지 못했다. 예비39통과는 실행 중 source pin이 바뀌어
+수용하지 않았고, 잘못된 전체 시험 파일명은 pytest 전에 중단했다. mypy package-base/Optional narrowing도 보정했다.
+기존 허용 runner·고정 소스·실제 존재하는 전체 파일로 재검증했으며 초기/예비·직전449는 최종499에 합산하지 않는다.
+
+실제 새 group80db9f99는 기존 NRI batch 사용을 확인했지만 준비161.047초 뒤 bind까지156.602초로 개선되지 않았다.
+첫 bind는 기동 창 뒤 거절됐고 native activation/start·정상 사용자 GPU·비영 정산0이다. 세부 원인은 단정하지 않는다.
+원래 frame2 exit0/FD·자격 제거·namespace 복귀·원문24,576바이트·NRI437/425초 exit0/DurationElapsed·raw49/115,
+독립 socket stat·이번26 UID 정리/system quota0을 확인했다. observer restart0/coordinator restart6을 구분한다.
+이번 사고1a830e7c만 기존 source 자기4KiB/각4기록·별도 계정 원자 결정8edbc8cf로 종결했다.
+중앙 복구 CLI40 exit0·결정35테이블 delta7/보존28·재생 추가 쓰기0이며 Unknown 이력·영구 retirement는 유지한다.
+이는 정상 측정 정산/물리 반환 또는 독립된 사람의 심사가 아니다. source119/과거 S1/GET8/route·보호자료를 보존했다.
+다음은 publisher 보완의 실제 단계별 시간·같은 GPU/rawACK·종료/차단·기존 비영 정산 P1-O2/O3→지원 P1→동일P2/P3다.
+
 ## 2026-11-08 원래 관측 읽기 묶음과 기동 창 이후 bind 거절
 
 [계약·실제/로컬·다음](../../design/original-observation-read-batch.md) ·

@@ -1,11 +1,34 @@
 # 공용 GPU 플랫폼 현재 개발 상태
 
 2026-11-08 · 실제 중앙·gateway 코드 `3e2de0ec` / v0.829 후속 / DB schema068.
-첫 팀 사용 배포판은 **미완료**다. 실제 긴 수명 관측과 현재 raw/headACK는 통과했지만 첫 bind가 기동 창 뒤 거절됐다.
-현재 필수 작업은 **중복 읽기를 줄인 새 실행의 실제 시간 → 같은 P1 정상 사용자 GPU·비영 정산 수용**이다.
+첫 팀 사용 배포판은 **미완료**다. 새 NRI 읽기 묶음도 실제로는 빨라지지 않았고 첫 bind가 기동 창 뒤 거절됐다.
+현재 필수 작업은 **publisher 보완의 실제 단계별 시간 → 같은 P1 정상 사용자 GPU·비영 정산 수용**이다.
 [남은 전체 범위](../handoff/sol-development/04-remaining-work.md) ·
-[현재 읽기 묶음·실제 중단·다음](original-observation-read-batch.md) ·
-[최신 검증](../evidence/original-observation-read-batch-2026-11-08.json).
+[현재 publisher 읽기·실제 대조·다음](original-publisher-read-batch.md) ·
+[최신 검증](../evidence/original-publisher-read-batch-2026-11-08.json).
+
+## 이번 실제 시간 대조와 publisher 보완
+
+새 group80db9f99/attempt40e86b52에서 양 노드의 실제 새 batch 사용을 확인했지만 준비161.047초 뒤 첫 bind까지
+156.602초로 직전과 거의 같았다. start_before보다50.509초 늦었고 activation/start·정상 사용자 GPU·비영 정산은0이다.
+원래 caller current 합계4.716초·같은 kubeconfig whoami/SSR 약0.1초, helper current/공개 import exec도 짧았다.
+이 개별 측정만으로 전체 원인의 비중을 단정하거나 권한·driver·transport 문제로 되돌리지 않는다.
+
+publisher 전체 검사의 중첩12회를 원래 source별 전후 검사로 묶어 paired Ready4회로 줄였다.
+NRI 전후4회·두 교차 노드 라운드·실제 helper/local/central prefix12 IO와 매 IO의 exec 권한/subject·raw/headACK는 유지한다.
+원래 publisher API/journal/head pin·최대2읽기·실패 문맥 영구 거절·Pending→Running 승격 금지·매 효과의 새 전체 검사를 유지한다.
+기존 개별 경로는 그대로이며 권한 캐시·기동 창 연장·자동 재시작·새 회계기는 없다. 실제 속도/GPU 개선은 아직 수용하지 않았다.
+
+원래 frame2 exit0/FD·자격 제거·namespace 복귀·S1 24,576바이트 보존, NRI437/425초 exit0/DurationElapsed·raw49/115,
+독립 socket stat·이번26 UID 정리/system quota0을 확인했다. observer restart0과 coordinator restart6을 구분한다.
+이번 사고1a830e7c만 원래 봉인·기존 source 각4기록/자기4KiB와 별도 계정 원자 결정8edbc8cf로 종결했다.
+예약GPU2/hold780μC·quota6만 반환하며 Unknown 이력·영구 retirement·물리 반환/정상 정산 false는 유지한다.
+결정35테이블 delta7/보존28·재생 추가 쓰기0·source119/과거 S1/GET8/route/설치를 확인했다. 독립된 사람의 심사는 아니다.
+관련11전체파일 고유 **499수집/499실행/499통과·신규12**, 실패/오류/skip/중복0이다.
+10파일461/542.81초·경고4와 추가 전체파일38/46.57초·경고2를 별도 실행했고 새 `/tmp` PG 종료·소스 pin 불변을 확인했다.
+Ruff/format4·mypy3, SQL68/lock/원본11/동결45/내구92·보존35DB 비기동·기존2,377 pin 중2,373 보존을 확인했다.
+초기 import 수집 오류·무효화된 예비39·시험 파일명 준비 오류·mypy 보정은 보존·미합산이다. 전체 저장소 회귀는 아직이다.
+다음은 실제 단계별 시간과 같은 정상 GPU·비영 정산 P1-O2/O3→P1-V1/V2→동일 설치 P2/P3다. 아래는 직전 증분 이력이다.
 
 ## 이번 실제 장벽 지연과 읽기 묶음 보완
 

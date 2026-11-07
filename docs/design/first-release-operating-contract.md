@@ -1,5 +1,12 @@
 # 첫 배포 운영 반환 계약 — 승인과 구현 착수
 
+2026-11-08 최신: [실제 NRI batch 시간 대조와 publisher 보완](original-publisher-read-batch.md).
+새 group80db9f99도 준비 뒤 bind까지156.602초로 개선되지 않았고 activation/start·정상 GPU/비영 정산0이다.
+이번 사고1a830e7c만 기존 원래 봉인/source·별도 계정 원자 결정8edbc8cf로 종결했다. Unknown 이력/retirement는 보존한다.
+publisher 중첩12→4회·현재 전후 검사를 묶었으며 두 교차 라운드/실제12 IO·매 IO 권한/원문/headACK·매 효과 새 검사는 그대로다.
+다음은 새 실제 단계별 시간·같은 GPU/비영 정산 P1→지원 P1→같은 설치 P2/P3다. 실제 개선/첫 배포 완료는 아직이다.
+아래 현재/다음은 이전 증분 이력이며 완료한 사고·공급/source 회전/GET8·driver를 반복하지 않는다.
+
 2026-11-08 최신: [실제 긴 관측 뒤 기동 창 거절과 원래 읽기 묶음](original-observation-read-batch.md).
 자격 수명/관측439·427초와 현재 rawACK는 실제 통과했지만 native activation/start·사용자 GPU/비영 정산은0이다.
 이번 사고e029e362만 원래 봉인·기존 source·별도 계정 원자 결정으로 종결했다. Unknown 이력/retirement·정상 정산 false는 유지한다.

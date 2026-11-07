@@ -119,6 +119,25 @@ class LivePublisherLink:
         self.current()
         return result
 
+    def _read_original_prefix_contents(self, report, receipt):
+        """Actual local AND remote reads inside the batch's publisher sandwich.
+
+        This is not a standalone Ready check. The original bounded read context
+        checks the SAME publisher API/journal/head before and after both rounds.
+        It cannot supply a cached permission or skip either actual prefix read.
+        """
+        self.current()
+        session, sequence, head = (receipt[k] for k in ("session_id", "sequence", "head"))
+        local = self.reader._read_original_contents(
+            report, session, sequence, head, published=False
+        )
+        check(local["initialized_prefix_current"] is True)
+        result = self.reader._read_original_contents(
+            report, session, sequence, head, published=True
+        )
+        self.current()
+        return result
+
     def delete_next(self):
         # Known UID cleanup deliberately does not depend on live observer/source.
         self._owner()

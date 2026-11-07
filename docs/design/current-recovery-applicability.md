@@ -1,5 +1,12 @@
 # 현재 사고 복구 수용과 남은 정상 실행
 
+2026-11-08 최신: [새 실행의 실제 시간 대조와 publisher 읽기](original-publisher-read-batch.md).
+group80db9f99의 새 NRI batch도 bind 전156.602초로 빨라지지 않았다. 정상 GPU/비영 정산0이며
+이번 사고1a830e7c만 원래 S1/종료·기존 source 각4기록과 별도 계정 원자 결정8edbc8cf로 종결했다.
+예약GPU2/hold780μC·quota6만 반환하고 과거 Unknown/영구 retirement·물리 반환/정상 정산 false를 유지한다.
+다음은 publisher 중첩12→4 보완의 실제 단계별 시간·정상 GPU/비영 정산 P1→같은 설치 P2/P3다.
+실제 속도 개선은 아직 수용하지 않았으며 계정 분리는 독립된 사람의 심사가 아니다. 아래는 이전 증분 이력이다.
+
 2026-11-08 최신: [실제 기동 창 이후 첫 bind 거절과 읽기 묶음](original-observation-read-batch.md).
 group29ec9d89의 긴 관측/현재 rawACK는 통과했고 native GPU 전 첫 bind만 거절됐다. 사고e029e362를 원래 S1/종료·
 기존 source 각4기록/자기4KiB와 별도 개발 계정 결정aae8b88c로 종결했다. 예약GPU2/hold780μC·quota6만 반환했으며
