@@ -19,6 +19,7 @@ from scripts import release_pilot_serving_gateway as gateway
 from scripts.install_release_pilot_bundle import object_key
 
 CONTRACT = "gpu-platform-pilot-gateway-scope-handoff/v1"
+MAX_HANDOFFS = 8
 POLICY = (
     "contract",
     "cluster_uid",
@@ -153,8 +154,24 @@ def scope_integrity(view, core, state):
     return plan, rendered, by_key
 
 
-def build(parent, original_core, closed_scope, next_scope, next_owner, captured_at):
+def build(
+    parent,
+    original_core,
+    closed_scope,
+    next_scope,
+    next_owner,
+    captured_at,
+    *,
+    predecessor_handoff=None,
+    _depth=0,
+):
+    check(type(_depth) is int and 0 <= _depth < MAX_HANDOFFS, "LineageTooDeep")
     gateway.validate(parent["plan"])
+    previous_namespace = parent["plan"]["execution_namespace"]
+    if predecessor_handoff is not None:
+        validate(parent, predecessor_handoff, _depth=_depth + 1)
+        check(original_core == predecessor_handoff["next_owner"][0], "PredecessorOwnerChanged")
+        previous_namespace = predecessor_handoff["execution_namespace"]
     before_plan, _, old_objects = scope_integrity(closed_scope, original_core, "Absent")
     check(len(next_owner) == 2, "OwnerCoverageChanged")
     core, pins = next_owner
@@ -185,7 +202,7 @@ def build(parent, original_core, closed_scope, next_scope, next_owner, captured_
     check(all(before.get(k) == after.get(k) for k in POLICY), "ScopePolicyExpansion")
     check(
         before_plan["network"]["gateway_namespace"] == parent["plan"]["namespace"]
-        and parent["plan"]["execution_namespace"]
+        and previous_namespace
         == dict(name=closed_scope["namespace"], uid=old_objects["namespace"]["observed_uid"]),
         "OriginalNamespaceChanged",
     )
@@ -215,11 +232,13 @@ def build(parent, original_core, closed_scope, next_scope, next_owner, captured_
         live_original_and_new_owner_CREATE_current_budget_and_quiescence_required=True,
         allocation_fence_or_accounting_authority=False,
     )
+    if predecessor_handoff is not None:
+        value["predecessor_handoff"] = copy.deepcopy(predecessor_handoff)
     value["sha256"] = digest(value)
     return value
 
 
-def validate(parent, value):
+def validate(parent, value, *, _depth=0):
     check(
         value
         == build(
@@ -229,6 +248,8 @@ def validate(parent, value):
             value["next_scope"],
             value["next_owner"],
             value["captured_at"],
+            predecessor_handoff=value.get("predecessor_handoff"),
+            _depth=_depth,
         ),
         "PlanChanged",
     )

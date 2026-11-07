@@ -2,6 +2,8 @@
 
 2026-11-07 · 기반 `015a9e36` · 중앙 `3e2de0ec` / schema068 유지.
 [현재 상태](status.md) · [검증](../evidence/maintenance-exit-new-scope-2026-11-07.json).
+후속 [만료된 구역의 gateway 인계](gateway-closed-scope-successor.md)에서 인계 구현·새 목적지3개 설치를 완료했다.
+아래 수치와 작업 순서는 이 앞선 수용의 기록이다. 실제 CPU gateway 전환은 후속의 남은 작업을 따른다.
 
 원래 임시 GPU/scoped admission 차단2개를 공식 원장·현재 권한·UID/RV로 철회했고,
 원래 삭제 영수증 기반 종료 확인과 서버 dry-run4개를 수용했다. 만료된 사용자 실행 구역은
@@ -82,8 +84,9 @@ driver·BPF·reset/reboot·host 쓰기·실제 GPU 호출·DB migration은0이�
 
 ## 다음 필수 개발과 시험
 
-기존 gateway는 이전 scope에 연결된 상태다. 새 Ready scope로의 정상 계보·동일 TLS·제한 접근 인계를
-완료하고, 현재 사용자 정책·새 Draft/placement와 한 원래 관측/실행 수명을 연결한다.
+기존 gateway는 이전 scope에 연결된 상태다. 후속에서 정상 계보·CPU 중지/복귀 코드를 구현하고
+새 목적지3개 설치·동일 TLS를 수용했다. 다음은 실제 CPU 중지/종료 확인·제한 catalog 접근·복귀/seal과
+현재 사용자 정책·새 Draft/placement를 한 원래 관측/실행 수명에 연결하는 것이다.
 옛 기동 전 사고의 attempt를 재사용하지 않는다. 새 정책/placement 조회를 실제 GPU 수용으로 표시하지 않는다.
 
 이어서 같은 새 실행의 GPU 계산→내구 원문/head/ACK→실제 종료·재실행 차단→기존 중앙 비영 정산·반환,

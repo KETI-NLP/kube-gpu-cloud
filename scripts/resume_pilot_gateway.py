@@ -60,7 +60,8 @@ def maintenance_files(directory, previous):
     """Pin the exact completed original pause, including uncertain-response intents."""
     value = read(directory / maintenance.PLAN)
     frame = read(previous / "activation.private.json")
-    maintenance.validate(value, live.load(previous)[2], frame)
+    _, context, prior = live.load(previous)
+    maintenance.validate(value, prior, frame)
     check(
         read(directory / "maintenance-complete.json")
         == dict(
@@ -84,7 +85,16 @@ def maintenance_files(directory, previous):
         previous / "activation.private.json",
         previous / "sealed.json",
     ]
-    return value, frame, {str(p): sha(p) for p in paths}
+    inherited = {}
+    if value.get("closed_scope", False) and "resume_origin" in context:
+        inherited = source_files(context, prior)[2]
+        paths += [
+            previous / "input-receipt.json",
+            previous / "input-history/install-history.sqlite",
+        ]
+    files = {**inherited, **{str(p): sha(p) for p in paths}}
+    check(all(sha(Path(p)) == h for p, h in files.items()), "MaintenanceChanged")
+    return value, frame, files
 
 
 def source_record(plan):
@@ -99,6 +109,46 @@ def guard_origin(plan):
         plan = plan["partial_resume"]["predecessor"]
     record = plan["maintenance_resume"]["maintenance"]["origin"]
     return Path(record["guard_directory"]), record["guard_plan_sha256"]
+
+
+def guard_was_removed(plan):
+    """Only the exact completed closed-scope withdrawal changes guard mode."""
+    while "partial_resume" in plan:
+        plan = plan["partial_resume"]["predecessor"]
+    return plan["maintenance_resume"]["maintenance"].get("closed_scope", False) is True
+
+
+def resume_scope(db, parent, prior, paused, origin, directory=None):
+    """Read-only selection; an expired scope is never implicitly made Ready."""
+    origin = copy.deepcopy(origin)
+    if not paused.get("closed_scope", False):
+        check(directory is None, "UnexpectedSuccessorDestinations")
+        return live.destinations.current_scope(db, parent, prior["scope_handoff"]), origin
+    check(directory is not None, "SuccessorDestinationsRequired")
+    live.destinations.current_closed_scope(db, parent, prior["scope_handoff"])
+    directory = _directory(Path(directory))
+    value = read(directory / live.destinations.PLAN)
+    check(live.destinations.validate(value) == parent, "SuccessorParentChanged")
+    check(
+        all(
+            value[k] == origin[k]
+            for k in (
+                "bundle",
+                "bundle_sha256",
+                "history",
+                "history_sha256",
+                "target",
+                "target_sha256",
+            )
+        )
+        and value["handoff"].get("predecessor_handoff") == prior["scope_handoff"],
+        "SuccessorOriginChanged",
+    )
+    proposal = live.destinations.current_scope(db, parent, value["handoff"])
+    live.destinations.compatible(value["handoff"], proposal)
+    origin["destinations_directory"] = str(directory)
+    origin["destinations_history_sha256"] = sha(directory / "install-history.sqlite")
+    return proposal, origin
 
 
 def source_files(context, plan):
@@ -237,7 +287,9 @@ class Session(live.Session):
         o = self.resume_origin
         check(all(sha(Path(p)) == h for p, h in o["files"].items()), "MaintenanceChanged")
         self.ac()
-        admission.verify(self.ah, self.admission, self.guard_plan)
+        (admission.verify_removed if guard_was_removed(plan) else admission.verify)(
+            self.ah, self.admission, self.guard_plan
+        )
         self.ac()
         secret = self.remote.get(
             [
@@ -451,6 +503,21 @@ def prepare(args):
         previous = _directory(Path(paused["origin"]["gateway_directory"]))
         paused, frame, files = maintenance_files(old_dir, previous)
     _, old_context, prior = live.load(previous)
+    successor = getattr(args, "successor_destinations_directory", None)
+    closed_scope = not partial and paused.get("closed_scope", False)
+    check(closed_scope or successor is None, "UnexpectedSuccessorDestinations")
+    if closed_scope:
+        original = maintenance.Session(
+            SimpleNamespace(
+                directory=old_dir,
+                kubeconfig=args.kubeconfig,
+                database_url_file=args.database_url_file,
+            )
+        )
+        try:
+            original.verify()
+        finally:
+            original.close()
     runtime = read(args.runtime_update)
     from gpu_platform.entrypoints.deployment_config import SCHEMA_VERSION
 
@@ -468,7 +535,18 @@ def prepare(args):
             _target(old_context["origin"]["target"]),
             old_context["subject"],
             p["namespace"],
-            {r["name"]: r["uid"] for r in (p["product_namespace"], p["execution_namespace"])},
+            (
+                {
+                    p["product_namespace"]["name"]: p["product_namespace"]["uid"],
+                    p["namespace"]: next(
+                        o["metadata"]["uid"] for o in prior["originals"] if o["kind"] == "Namespace"
+                    ),
+                }
+                if closed_scope
+                else {
+                    r["name"]: r["uid"] for r in (p["product_namespace"], p["execution_namespace"])
+                }
+            ),
             plan=p,
             allowed=[],
         )
@@ -488,9 +566,14 @@ def prepare(args):
         # original-controller descendants. No effects occur in this read phase.
         install.Kubernetes.guard(remote, [])
         db = live.destinations.ReadOnlyDatabase(args.database_url_file, parent)
-        proposal = live.destinations.current_scope(db, parent, prior["scope_handoff"])
+        proposal, origin = resume_scope(db, parent, prior, paused, old_context["origin"], successor)
+        check(
+            read(Path(origin["destinations_directory"]) / live.destinations.PLAN)["subject"]
+            == old_context["subject"],
+            "SuccessorSubjectChanged",
+        )
         p["execution_namespace"] = copy.deepcopy(proposal["execution_namespace"])
-        origin = old_context["origin"]
+        remote.preserved[p["execution_namespace"]["name"]] = p["execution_namespace"]["uid"]
         with (
             preparation.original_history(origin["history"], origin["history_sha256"]) as (gh, gc),
             preparation.original_history(
@@ -892,6 +975,7 @@ def main():
             source.add_argument("--maintenance-directory", type=Path)
             source.add_argument("--partial-retirement-directory", type=Path)
             p.add_argument("--runtime-update", type=Path, required=True)
+            p.add_argument("--successor-destinations-directory", type=Path)
             p.add_argument("--product-secret-uid", required=True)
         if name == "step":
             p.add_argument("--step", choices=core.ORDER, required=True)

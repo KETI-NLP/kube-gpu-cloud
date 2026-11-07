@@ -1,5 +1,10 @@
 # 현재 사고 복구 수용과 남은 정상 실행
 
+2026-11-07 후속: [만료된 구역의 gateway 인계](gateway-closed-scope-successor.md)를 구현하고
+새 scope `348e6215/Ready5`의 목적지3개 설치·재생 추가0·동일 TLS·중앙35테이블 불변을 수용했다.
+관련321수집/실행/통과·신규53은 로컬/TEST다. 실제 CPU gateway 전환과 정상 GPU·비영 정산은 남아 있다.
+전역 임시 guard2는 앞선 공식 UID/RV 철회로 종료했으며 현재 미승인/유지 조건이 아니다.
+
 현재 후속 [실제 source와 원문 전송 한도 수정](incident-pre-native-installed-probe.md)을
 [실제 원자 사고 결정](../evidence/incident-pre-native-disposition-2026-11-06.json)까지 완료했다.
 두 source 각4기록·자기 context 검증 뒤153,608바이트 보존 요청의413을 수정하고 중앙에 공급했다.
@@ -7,7 +12,7 @@
 동일 원래 journal/body/key를 GPU 재호출 없이 보존하고 원래 GPU예약2·Credit보류780μC·quota6개만 반환했다.
 현재 해당 node quarantine은 해소됐고 과거 Unknown·grant·원래 attempt retirement는 보존했다.
 계정 분리는 독립된 사람의 심사가 아니며 물리 반환·정상 측정 정산을 주장하지 않는다.
-다음은 새 정상 GPU 실행의 비영 정산 P1이다. 전역 임시 guard2는 아직 유지하며 철회 범위 확인이 남아 있다.
+다음은 새 정상 GPU 실행의 비영 정산 P1이다. 당시 남겼던 guard2는11월7일 공식 철회를 완료했다.
 아래 현재/다음 표현은 이전 단계의 이력이다.
 
 현재 [기동 전 중단의 완전한 원문과 중앙 결정 연결](incident-pre-native-probe.md)은 원래 bytes·현재 원래 루트/

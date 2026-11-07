@@ -145,6 +145,12 @@ def build(
             and retired_uids == stopped["CPU_target"]["retired_uids"],
             "ResumeLineageChanged",
         )
+        if source_key == "maintenance" and stopped.get("closed_scope", False):
+            check(
+                scope_handoff.get("predecessor_handoff") == prior["scope_handoff"]
+                and scope_handoff["original_core"] == prior["scope_handoff"]["next_owner"][0],
+                "ClosedScopeSuccessorRequired",
+            )
         release_raw = base64.b64decode(runtime_update["release_manifest"], validate=True)
         _manifest(release_raw)
         startup_source(dict(parent=parent, runtime_update=runtime_update))

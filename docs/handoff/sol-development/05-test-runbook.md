@@ -1,5 +1,38 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## 2026-11-07 현재 만료된 구역의 gateway 인계
+
+[계약과 운영 순서](../../design/gateway-closed-scope-successor.md) ·
+[검증](../../evidence/gateway-closed-scope-successor-2026-11-07.json).
+관련10전체파일 **321수집/321실행/321통과·신규53**, 실패/오류/skip/중복0이다.
+겹치지 않는3프로세스에서 실행했고 각각 경고2다. 실행 전후 Python/SQL/config 부분집합2,372 SHA와
+새 `/tmp` PG 종료를 확인했다. Ruff/format9파일·mypy `--follow-imports=skip`6모듈을 통과했다.
+보존35DB는 시작하지 않았다. 전체 저장소 수집/전수·설치본-only 시험은0이다.
+
+```bash
+python -m pytest -q \
+  tests/test_gateway_successor_chain.py \
+  tests/test_gateway_closed_scope_withdrawal.py \
+  tests/test_gateway_closed_scope_resume.py \
+  tests/test_pilot_gateway_scope_handoff.py \
+  tests/test_pilot_gateway_scope_destinations.py \
+  tests/test_pilot_gateway_maintenance.py \
+  tests/test_live_pilot_gateway_recovery.py \
+  tests/test_gateway_maintenance_resume.py \
+  tests/test_pilot_gateway_recovery_preparation.py \
+  tests/test_pilot_gateway_recovery.py
+```
+
+로컬/TEST는 후속 계보 위조·원래 owner/UID 교체·승인/권한 철회·깊이 제한·원본 보존,
+CPU/DB 미종료·동시 writer·CAS 응답 유실/재시작·옛 해시 목록 호환·새 구역 없는 복귀 거절을 검증한다.
+호환성 보정 전 중단한 예비 회귀와 개별 개발 시험은 최종321에 합산하지 않는다.
+
+실제 클러스터에서는 원래 보존 이력에 대한 `prepare --closed-scope`, 새 Ready 구역의
+Secret/읽기 전용 Role/Binding3개 설치·정확 재생 추가 CREATE0·같은 UID·동일 TLS와
+중앙35테이블 불변을 확인했다. 기존 gateway의 UID/spec·Secret SHA는 그대로다.
+실제 CPU 중지/복귀 CAS·GPU 호출·정상 비영 정산은0이다. 다음은 실제 CPU 종료 확인과
+새 catalog 접근·현재 runtime 복귀/seal, 새 사용자 Draft/placement 및 정상 GPU P1이다.
+
 ## 2026-11-07 현재 임시 차단 철회와 새 실행 구역
 
 [실제 계약과 다음](../../design/maintenance-exit-new-scope.md) ·

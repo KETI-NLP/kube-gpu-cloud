@@ -23,13 +23,13 @@ from scripts import run_pilot_gateway_recovery as live
 from scripts import serving_catalog_scope_access as catalog
 from scripts.exact_artifact_files import read_private
 from scripts.install_release_pilot_bundle import Installer, accepted, object_key, unique_json
-from scripts.run_release_pilot_credential_operator import _directory
 from scripts.verify_nri_s1_node_import import _access
 
 CONTRACT = "gpu-platform-active-gateway-maintenance/v1"
 MARKER = "gpu-platform.dev/gateway-maintenance"
 PLAN = "maintenance.private.json"
 ORDER = ("pause-api", "pause-worker")
+_directory = core._directory
 
 
 def check(value, code):
@@ -45,10 +45,11 @@ def file_sha(path):
     return hashlib.sha256(read_private(path, maximum=core.MAX_PRIVATE)).hexdigest()
 
 
-def build(previous, frame, target, origin, generation):
+def build(previous, frame, target, origin, generation, *, closed_scope=False):
     core.validate(previous)
     live.cpu.validate(target)
     check(str(UUID(generation)) == generation, "GenerationInvalid")
+    check(type(closed_scope) is bool, "ClosedScopeModeInvalid")
     p = previous["current_plan"]
     check(
         set(origin)
@@ -92,13 +93,23 @@ def build(previous, frame, target, origin, generation):
         CPU_target=copy.deepcopy(target),
         changes=changes,
     )
+    if closed_scope:
+        value["closed_scope"] = True
     value["plan_sha256"] = digest(value)
     return value
 
 
 def validate(value, previous, frame):
     check(
-        value == build(previous, frame, value["CPU_target"], value["origin"], value["generation"]),
+        value
+        == build(
+            previous,
+            frame,
+            value["CPU_target"],
+            value["origin"],
+            value["generation"],
+            closed_scope=value.get("closed_scope", False),
+        ),
         "PlanChanged",
     )
     return value
@@ -159,7 +170,43 @@ def activation_current(session, frame, sealed, history):
 class ReadSession(live.Session):
     """Same owner/custody scope but no no-groups gate and no mutation methods."""
 
+    def __init__(self, args):
+        self.closed_scope = getattr(
+            args, "closed_scope", getattr(self, "maintenance", {}).get("closed_scope", False)
+        )
+        check(type(self.closed_scope) is bool, "ClosedScopeModeInvalid")
+        super().__init__(args)
+
+    def guard(self, plan):
+        super().guard(plan)
+        if getattr(self, "closed_scope", False) and "resume_origin" in self.value:
+            from scripts import resume_pilot_gateway as resume
+
+            resume.source_files(self.value, self.plan)
+            resume.Session._inputs_current(self, required=True)
+
+    def preserved_namespaces(self, plan):
+        if not getattr(self, "closed_scope", False):
+            return super().preserved_namespaces(plan)
+        pins = self.gh.rows("Created", ["Namespace", "", plan["namespace"]])
+        check(len(pins) == 1, "OriginalNamespaceMissing")
+        return {
+            plan["product_namespace"]["name"]: plan["product_namespace"]["uid"],
+            plan["namespace"]: pins[0]["uid"],
+        }
+
+    def historical_anchor(self, plan, key):
+        return (
+            getattr(self, "closed_scope", False)
+            and key[1] == plan["current_plan"]["execution_namespace"]["name"]
+            and key[0] in {"Secret", "Role", "RoleBinding"}
+        )
+
     def guard_scope_handoff(self, plan):
+        if getattr(self, "closed_scope", False):
+            return live.destinations.current_closed_scope(
+                self.db, plan["parent"], plan["scope_handoff"]
+            )
         current = live.destinations.current_scope_for_maintenance(
             self.db, plan["parent"], plan["scope_handoff"]
         )
@@ -204,6 +251,11 @@ class Session(ReadSession):
             self.guard_plan = admission.validate(
                 read(Path(origin["guard_directory"]) / admission.PLAN), origin["guard_plan_sha256"]
             )
+            if getattr(self, "closed_scope", False):
+                from scripts import resume_pilot_gateway as resume
+
+                _, original_sha = resume.guard_origin(self.plan)
+                check(original_sha == origin["guard_plan_sha256"], "GuardOriginChanged")
             check(
                 self.guard_plan["cluster_uid"] == self.plan["current_plan"]["cluster_uid"]
                 and self.guard_plan["expected_subject"] == self.value["subject"],
@@ -247,7 +299,9 @@ class Session(ReadSession):
         )
         self.activation_current()
         activation_current(self, frame, read(self.directory / "sealed.json"), self.activation)
-        admission.verify(self.admission_journal, self.admission, self.guard_plan)
+        (admission.verify_removed if getattr(self, "closed_scope", False) else admission.verify)(
+            self.admission_journal, self.admission, self.guard_plan
+        )
         pods = self.remote.call(
             ["get", "pods", "-n", self.plan["current_plan"]["namespace"], "-o", "json"]
         )["items"]
@@ -354,6 +408,7 @@ def prepare(args):
             directory=args.gateway_directory,
             kubeconfig=args.kubeconfig,
             database_url_file=args.database_url_file,
+            closed_scope=getattr(args, "closed_scope", False),
         )
     )
     try:
@@ -374,13 +429,18 @@ def prepare(args):
         check(core.fresh_activation(session.plan, pods, sets) == frame, "ActivePodChanged")
         for pod in pods:
             live.cpu_template(pod["spec"])
-        current = live.current_catalog(
-            session,
-            SimpleNamespace(
-                directory=Path(args.catalog_directory), kubeconfig=Path(args.kubeconfig)
-            ),
-            catalog.read_plan(Path(args.catalog_directory)),
-        )
+
+        def current():
+            session.guard_scope_handoff(session.plan)
+
+        if not session.closed_scope:
+            current = live.current_catalog(
+                session,
+                SimpleNamespace(
+                    directory=Path(args.catalog_directory), kubeconfig=Path(args.kubeconfig)
+                ),
+                catalog.read_plan(Path(args.catalog_directory)),
+            )
         p = session.plan["current_plan"]
         target = live.cpu.validate(
             dict(
@@ -401,7 +461,14 @@ def prepare(args):
             guard_directory=str(_directory(Path(args.guard_directory))),
             guard_plan_sha256=args.guard_plan_sha256,
         )
-        value = build(session.plan, frame, target, origin, str(uuid4()))
+        value = build(
+            session.plan,
+            frame,
+            target,
+            origin,
+            str(uuid4()),
+            closed_scope=session.closed_scope,
+        )
         session.guard(session.plan)
         current()
         with core.journal_guard(directory), core._lock(directory):
@@ -435,6 +502,7 @@ def main(argv=None):
         for name in ("directory", "kubeconfig", "database-url-file"):
             p.add_argument("--" + name, required=True)
         if action == "prepare":
+            p.add_argument("--closed-scope", action="store_true")
             for name in (
                 "gateway-directory",
                 "catalog-directory",

@@ -3,10 +3,29 @@
 2026-11-07 · 실제 중앙 제품 코드 `3e2de0ec` / v0.829 후속 / DB schema068.
 첫 팀 사용 배포판은 **미완료**다. 기동 전 사고 복구는 끝났으며 현재 필수 작업은 **P1 정상 GPU·비영 정산 수용**이다.
 [남은 전체 범위](../handoff/sol-development/04-remaining-work.md) ·
-[이번 실제 차단 철회와 실행 구역](maintenance-exit-new-scope.md) ·
-[최신 실제 검증](../evidence/maintenance-exit-new-scope-2026-11-07.json).
+[이번 gateway 인계 구현과 목적지 설치](gateway-closed-scope-successor.md) ·
+[최신 검증](../evidence/gateway-closed-scope-successor-2026-11-07.json).
 
-## 이번 실제 차단 철회와 실행 구역 준비
+## 이번 gateway 인계 구현과 실제 목적지 설치
+
+정상 폐쇄된 이전 구역과 이미 철회된 차단 때문에 CPU gateway 중지/복귀가 막히던 전제를 보완했다.
+같은 번들의 제한된 후속 계보, 실제 폐쇄 owner/UID 이력, 원래 차단 철회 영수증을 연결한다.
+새 복귀에는 정확한 다음 구역의 현재 Ready/승인·목적지 원장과 기존 CPU/DB 종료·CAS를 요구한다.
+옛 파일/해시 목록은 보존하고 유지보수도 기존 내구 gateway 디렉터리 검증기를 재사용한다.
+
+실제 원본에 대한 `prepare --closed-scope`와 새 scope `348e6215/Ready5`의 canonical 목적지3개
+설치·정확 재생 추가 CREATE0·같은 UID·동일 TLS를 수용했다. 중앙35테이블과 gateway/중앙의
+UID/spec·Secret SHA는 모두 그대로다. 기존 CPU gateway는 아직 이전 구역에 연결되어 있다.
+이번 CPU 중지/복귀 CAS·실제 GPU 호출·DB migration·runtime 공급은0이다.
+
+[관련10전체파일321수집/실행/통과·신규53](../evidence/gateway-closed-scope-successor-2026-11-07.json),
+실패/오류/skip/중복0·3프로세스 각각 경고2·2,372 시험 pin 불변·새 `/tmp` PG 종료다.
+Ruff/format9·mypy6모듈을 확인했다. 원래 source 중 검토한 운영 도구6개만 변경했고
+나머지2,484 SHA·보호자료·이전151참조를 보존했다. 전체 저장소 수집/전수는 미실행이다.
+다음은 실제 CPU 중지/종료 확인→새 제한 catalog 접근→현재 runtime 복귀/seal→새 사용자 Draft/placement다.
+같은 새 실행의 정상 GPU·비영 정산 P1과 같은 설치 P2·P3는 남아 있다.
+
+## 직전 실제 차단 철회와 실행 구역 준비
 
 명시 승인된 원래 임시 GPU/scoped 차단2개를 공식 생성 원장·현재 권한·UID/RV로 철회했다.
 `verify-removed`와 CPU/GPU/scoped/init-GPU 서버 dry-run4개가 통과했고 철회 전후35테이블은 동일했다.
@@ -65,8 +84,8 @@ driver·BPF·reset/reboot·DB migration은0이다.
 
 다음 개발·시험은 아래 순서다.
 
-1. 기존 gateway의 scope 연결을 새 Ready scope로 정식 인계하고 현재 사용자 정책·새 Draft/placement와
-   새 원래 실행 수명을 준비한다. 차단 철회는 완료했으며 재설치/재철회·종결 attempt 재실행은 하지 않는다.
+1. 인계 코드와 새 목적지3개 설치는 완료했다. 기존 CPU gateway의 실제 중지/종료 확인·새 제한 catalog 접근·
+   현재 runtime 복귀/seal과 사용자 정책·새 Draft/placement를 수용한다. 차단 재설치/재철회·종결 attempt 재실행은 하지 않는다.
 2. 같은 GPU 정상 사용자 계산→원문/headACK→실제 종료/차단→비영 중앙 정산·반환을 같은 새 실행 ID로 수용하고,
    지원 다중노드 학습/LWS·진척/ETA·기한·rank 장애·재전송·worker 재시작을 검증한다.
 3. 같은 설치의 P2 offline/TLS/분리 DB 역할·공식 사용자 여정, P3 비영 원장 복원·운영·고정RC/최종 회귀로 마친다.

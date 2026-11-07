@@ -193,7 +193,7 @@ class Session:
                 target,
                 self.value["subject"],
                 p["namespace"],
-                {x["name"]: x["uid"] for x in (p["product_namespace"], p["execution_namespace"])},
+                self.preserved_namespaces(p),
                 plan=p,
                 allowed=[],
             )
@@ -204,6 +204,14 @@ class Session:
 
     def close(self):
         self.stack.close()
+
+    def preserved_namespaces(self, plan):
+        return {
+            x["name"]: x["uid"] for x in (plan["product_namespace"], plan["execution_namespace"])
+        }
+
+    def historical_anchor(self, plan, key):
+        return False
 
     def guard_scope_handoff(self, plan):
         current = destinations.current_scope(self.db, plan["parent"], plan["scope_handoff"])
@@ -246,6 +254,8 @@ class Session:
             )
             pins = h.rows("Created", key)
             check(len(pins) == 1 and pins[0]["body_sha256"] == digest(obj), "OriginalCreateChanged")
+            if self.historical_anchor(plan, key):
+                continue
             row = self.remote.get(key)
             check(
                 row

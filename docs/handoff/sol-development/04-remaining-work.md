@@ -1,10 +1,19 @@
 # 04 남은 필수 작업과 완료 판정
 
 2026-11-07 · 실제 중앙 제품 코드 `3e2de0ec` / v0.829 후속 / DB schema068.
-[현재 상태](../../design/status.md) · [이번 실제 차단 철회와 실행 구역](../../design/maintenance-exit-new-scope.md) ·
-[최신 실제 검증](../../evidence/maintenance-exit-new-scope-2026-11-07.json).
+[현재 상태](../../design/status.md) · [이번 gateway 인계와 목적지 설치](../../design/gateway-closed-scope-successor.md) ·
+[최신 검증](../../evidence/gateway-closed-scope-successor-2026-11-07.json).
 완료 순서는 **사고 복구 → P1 실제 GPU·정산 → 같은 설치 P2 → P3 배포 수용**이다.
 아래는 남은 수용 범위이며 기존 로컬 기능을 다시 구현하라는 목록이 아니다.
+
+이번에는 만료된 scope의 제한 후속 계보·CPU 중지 전용 모드와 새 구역 복귀 계약을 구현했다.
+실제 원본으로 중지 계획을 준비하고 새 scope에 기존 TLS의 목적지3개를 설치했다.
+정확 재생 추가 CREATE0·같은 UID와 중앙35테이블 불변을 확인했다. CPU gateway 전환은 아직이다.
+[관련10전체파일321수집/실행/통과·신규53](../../evidence/gateway-closed-scope-successor-2026-11-07.json),
+실패/오류/skip/중복0·pytest별 경고2·시험 pin2,372 불변·새 `/tmp` PG 종료다.
+운영 도구6개 외 기존2,484 source pin과 보호자료를 보존했다. 전체 저장소 수집/전수·실제 GPU 호출은0이다.
+다음은 실제 CPU 중지/종료 확인·새 제한 catalog 접근·현재 runtime 복귀/seal과 새 Draft/placement다.
+차단 철회·scope11객체 설치·목적지3개 설치를 새 작업으로 반복하지 않는다.
 
 현재 [임시 차단 철회와 새 scope 수용](../../design/maintenance-exit-new-scope.md)을 완료했다.
 원래2 UID 조건 철회·공식 종료 확인·서버 dry-run4개와 새 scope `348e6215/Ready5`의11객체,
@@ -37,8 +46,8 @@ source119·원래 S1 24,576바이트/차단·기존 설치를 보존했고 GPU�
 
 다음 개발·시험:
 
-1. 기존 gateway의 현재 scope 연결을 새 Ready scope로 정식 인계하고, 현재 사용자 정책·새 Draft/placement·
-   원래 관측/실행 수명을 연결해 아래 정상 사용자 GPU 수용으로 진행한다. 차단 철회를 다시 요청하지 않는다.
+1. 구현된 인계 경로로 기존 CPU gateway의 실제 중지/종료 확인·새 제한 catalog 접근·현재 runtime 복귀/seal을
+   수용한다. 현재 사용자 정책·새 Draft/placement·원래 관측/실행 수명을 연결해 정상 사용자 GPU 시험으로 진행한다.
 2. 완료한 사고 접수/source 검증·HTTP 보정·보존/결정·파일 차단·source 회전·driver/reset/reboot를 반복하지 않는다.
    원래 attempt를 다시 실행하지 않고 정상 수용은 새 실행 ID로 수행한다.
 3. 다른 Unknown에는 이 결과를 대입하지 않는다. 표식·참조·빈 이력·Pod/parent 부재·timeout은 반환 권한이 아니다.

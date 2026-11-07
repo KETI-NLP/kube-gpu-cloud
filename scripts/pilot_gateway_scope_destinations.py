@@ -136,11 +136,78 @@ def current_scope_for_maintenance(db, parent, recorded):
     return _current_scope(db, parent, recorded, require_no_groups=False)
 
 
+def current_closed_scope(db, parent, recorded):
+    """Closed custody for CPU withdrawal only, never Ready/execution authority.
+
+    The original Apply command, immutable plan, ownership and every observed
+    object UID must survive closure. Expiry/404 alone cannot supply this read.
+    """
+    handoff.validate(parent, recorded)
+    pending = [(recorded["next_owner"][0], recorded["next_scope"])]
+    ancestor = recorded
+    while ancestor is not None:
+        pending.append((ancestor["original_core"], ancestor["closed_scope"]))
+        ancestor = ancestor.get("predecessor_handoff")
+    with db.uow() as unit:
+        result = None
+        for core, historical in pending:
+            row = unit.serving_scopes.any(UUID(core["scope_id"]))
+            check(row is not None, "ScopeMissing")
+            check(str(row["ownership_token"]) == core["ownership_token"], "OriginalOwnerChanged")
+            view = scope_view(unit, row)
+            handoff.scope_integrity(view, core, "Absent")
+            observed = copy.deepcopy(historical["objects"])
+            for obj in observed:
+                obj["state"] = "Absent"
+            check(
+                view["revision"] >= historical["revision"] and view["objects"] == observed,
+                "ClosedScopeCustodyChanged",
+            )
+            command = unit.serving_scopes.command(row["id"], UUID(core["command_id"]))
+            check(
+                command and command["goal"] == "Apply" and command["state"] == "Done",
+                "OriginalCommandChanged",
+            )
+            check(not unit.serving_scopes.active_commands(row["id"]), "ScopeCommandActive")
+            check(not unit.serving_scopes.active_group(row), "ScopeGroupActive")
+            if result is None:
+                result = view
+        return result
+
+
 def _current_scope(db, parent, recorded, *, require_no_groups):
+    handoff.validate(parent, recorded)
     original = recorded["original_core"]
     next_core = recorded["next_owner"][0]
     snapshot = current_owner_snapshot(db, next_core)
     with db.uow() as unit:
+        ancestor = recorded.get("predecessor_handoff")
+        while ancestor is not None:
+            # A prior Ready snapshot is immutable custody, not current authority.
+            # All its closed predecessors must still be closed in the live DB.
+            ancestor_core = ancestor["original_core"]
+            closed = unit.serving_scopes.any(UUID(ancestor_core["scope_id"]))
+            check(closed is not None, "ScopeMissing")
+            check(
+                str(closed["ownership_token"]) == ancestor_core["ownership_token"],
+                "OriginalOwnerChanged",
+            )
+            view = scope_view(unit, closed)
+            handoff.scope_integrity(view, ancestor_core, "Absent")
+            check(
+                view["revision"] >= ancestor["closed_scope"]["revision"]
+                and view["objects"] == ancestor["closed_scope"]["objects"],
+                "ClosedScopeCustodyChanged",
+            )
+            completed = unit.serving_scopes.command(closed["id"], UUID(ancestor_core["command_id"]))
+            check(
+                completed and completed["goal"] == "Apply" and completed["state"] == "Done",
+                "OriginalCommandChanged",
+            )
+            check(not unit.serving_scopes.active_commands(closed["id"]), "ScopeCommandActive")
+            if require_no_groups:
+                check(not unit.serving_scopes.active_group(closed), "ScopeGroupActive")
+            ancestor = ancestor.get("predecessor_handoff")
         old = unit.serving_scopes.any(UUID(original["scope_id"]))
         new = unit.serving_scopes.any(UUID(next_core["scope_id"]))
         check(old is not None and new is not None, "ScopeMissing")
@@ -169,6 +236,7 @@ def _current_scope(db, parent, recorded, *, require_no_groups):
             scope_view(unit, new),
             snapshot,
             now.isoformat(),
+            predecessor_handoff=recorded.get("predecessor_handoff"),
         )
     compatible(recorded, result)
     return result
