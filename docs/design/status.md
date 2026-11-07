@@ -1,12 +1,32 @@
 # 공용 GPU 플랫폼 현재 개발 상태
 
-2026-11-06 · 실제 중앙 제품 코드 `3e2de0ec` / v0.829 후속 / DB schema068.
+2026-11-07 · 실제 중앙 제품 코드 `3e2de0ec` / v0.829 후속 / DB schema068.
 첫 팀 사용 배포판은 **미완료**다. 기동 전 사고 복구는 끝났으며 현재 필수 작업은 **P1 정상 GPU·비영 정산 수용**이다.
 [남은 전체 범위](../handoff/sol-development/04-remaining-work.md) ·
-[이번 실제 source 검증과 HTTP 수정](incident-pre-native-installed-probe.md) ·
-[최종 실제 검증](../evidence/incident-pre-native-disposition-2026-11-06.json).
+[이번 실제 차단 철회와 실행 구역](maintenance-exit-new-scope.md) ·
+[최신 실제 검증](../evidence/maintenance-exit-new-scope-2026-11-07.json).
 
-## 이번 로컬 후속
+## 이번 실제 차단 철회와 실행 구역 준비
+
+명시 승인된 원래 임시 GPU/scoped 차단2개를 공식 생성 원장·현재 권한·UID/RV로 철회했다.
+`verify-removed`와 CPU/GPU/scoped/init-GPU 서버 dry-run4개가 통과했고 철회 전후35테이블은 동일했다.
+어젯밤 이전 사용자 scope의 승인 TTL이 만료되어 공식 자동 정리가 완료된 사실도 확인했다.
+이는 권한 부족이나 노드 장애가 아니며, namespace 부재를 GPU 반환 근거로 쓰지 않았다.
+
+같은 프로젝트·두 노드·자원 상한·default-deny의 새 scope `348e6215`를 **Ready5**로 수용했다.
+원래 제한 worker의 첫 CREATE 거절 뒤 실제 pidfd2개와 DB 연결 종료를 확인하고,
+공식 one-shot owner로11객체를 설치했다. 이름 제한 GET/DELETE 권한4개와 정확 재생 추가 쓰기0을
+검증한 뒤 같은 worker의 원래 spec을 복귀했다. 새 Pod는 두 컨테이너 Ready/restart0이다.
+최종35테이블 중29개는 동일하며 변경은 새 scope4테이블·추가 audit/idempotency뿐이다.
+기존 사고·Unknown·retirement·예약·Credit·quota·원장과 원래 source119파일 SHA를 보존했다.
+
+[실제 범위와 다음](maintenance-exit-new-scope.md) ·
+[관련5전체파일164수집/실행/통과·신규0](../evidence/maintenance-exit-new-scope-2026-11-07.json).
+실패/오류/skip/중복0·경고2·새 `/tmp` PG 종료·제품 소스2,490 SHA 불변이다.
+전체 저장소 수집/전수와 실제 GPU 호출은0이다. 기존 gateway는 아직 이전 scope에 연결되어 있으며
+새 scope로의 인계·새 정상 GPU/비영 정산 수용은 남아 있다. 새 기능·schema·이미지 공급은 하지 않았다.
+
+## 직전 로컬 후속
 
 [실행 요청 중단 뒤 공식 조회](admission-restart-inspection.md)를 추가했다. 첫 HTTP 전에 대상/키 SHA를
 내구 기록하고, 별도 process는 원래 intent/응답과 현재 API를 GET-only로 대조한다. 응답 유실과
@@ -17,7 +37,7 @@ NetworkPolicy CAS 유실을 재발행하거나 현재 상태·404로 실행/반�
 TEST 한 단언의 형식 정리/AST 동일 대조 뒤 재검증1개는 고유246에 더하지 않는다. 전체 저장소 수집/전수·실제 공급은0이다.
 오래된 수정계획·운영 계약의 현재/이력 표기도 사고 종결 상태에 맞춰 보정했다. 조회 도구를 GPU 시험의 새 gate로 만들지 않는다.
 
-## 이번에 완료한 범위
+## 11월6일 사고 종결
 
 후보 `50967912` 제품985파일의 중앙·두 노드 offline 공급과 설치본795수집/실행/통과·신규0을 완료했다.
 실제 두 source가 원래 원문·현재 원래 root/파일 차단·장치를 검증하고 자기 context4KiB A5/free/destroy를 수용했다.
@@ -39,13 +59,14 @@ TEST 한 단언의 형식 정리/AST 동일 대조 뒤 재검증1개는 고유24
 노드 새 설치와 중앙·gateway 전체가 같은 최종 후보라는 P2 수용은 아직 아니다.
 사고 `0cd14f4c-a948-416f-8b8f-c7006296eaac`는 **ResolvedOperatorBorneUnmeasured**다.
 원래 보류와 해당 node quarantine을 해소했다. 선택35테이블의 정확한 delta와 별도 동일-key 재생의 추가 쓰기0을 확인했다.
-기존 guard2는 유지했고 삭제 재시도·우회는 없다. GPU 호출은 자기 context 진단2회이며 사고 결정의 추가 호출은0이다.
+11월6일에는 guard2를 유지했다. 11월7일 위의 명시 승인된 공식 철회로 종료했으며 우회하지 않았다.
+당시 GPU 호출은 자기 context 진단2회이고 이번 차단 철회·scope 준비의 GPU 호출은0이다.
 driver·BPF·reset/reboot·DB migration은0이다.
 
 다음 개발·시험은 아래 순서다.
 
-1. 전역 임시 GPU/scoped Pod 차단2개의 원래 UID 조건 철회 범위 확인을 마치고 정상 GPU 수용을 진행한다.
-   현재 두 객체는 유지하며 미완료 철회를 재시도/우회하지 않았다. 원래 attempt는 다시 실행하지 않는다.
+1. 기존 gateway의 scope 연결을 새 Ready scope로 정식 인계하고 현재 사용자 정책·새 Draft/placement와
+   새 원래 실행 수명을 준비한다. 차단 철회는 완료했으며 재설치/재철회·종결 attempt 재실행은 하지 않는다.
 2. 같은 GPU 정상 사용자 계산→원문/headACK→실제 종료/차단→비영 중앙 정산·반환을 같은 새 실행 ID로 수용하고,
    지원 다중노드 학습/LWS·진척/ETA·기한·rank 장애·재전송·worker 재시작을 검증한다.
 3. 같은 설치의 P2 offline/TLS/분리 DB 역할·공식 사용자 여정, P3 비영 원장 복원·운영·고정RC/최종 회귀로 마친다.

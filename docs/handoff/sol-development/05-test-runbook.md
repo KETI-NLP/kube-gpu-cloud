@@ -1,6 +1,33 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-06 현재 실행 요청 중단 뒤 공식 조회
+## 2026-11-07 현재 임시 차단 철회와 새 실행 구역
+
+[실제 계약과 다음](../../design/maintenance-exit-new-scope.md) ·
+[검증](../../evidence/maintenance-exit-new-scope-2026-11-07.json).
+관련5전체파일 **164수집/164실행/164통과·신규0**, 실패/오류/skip/중복0·경고2다.
+실행 전후 Python/SQL/config pin 부분집합2,369와 기존 제품2,490 SHA를 대조했다.
+새 `/tmp` PostgreSQL fixture 종료·보존35DB 비기동을 확인했다. 제품 변경·전체 저장소 수집/전수는0이다.
+
+```bash
+python -m pytest -q \
+  tests/test_pilot_maintenance_admission.py \
+  tests/test_serving_scope_operator.py \
+  tests/test_release_pilot_scope_operator.py \
+  tests/test_scope_worker_reconcile_access.py \
+  tests/test_pilot_cpu_consumer.py
+```
+
+로컬 시험은 원래 DELETE 영수증·불명확 응답/재전송 금지·UID 교체·현재 권한/만료,
+scope owner의 명령/계획 pin·경쟁 lease·명시적 reconcile·응답 유실/재시작과
+제한 권한4개 설치/재생/철회·동시성·CPU pidfd/DB 종료를 검증한다. Kubernetes/host는 TEST다.
+
+실제 개발 클러스터에서는 원래2객체 UID/RV 철회·종료 확인·서버 dry-run4개,
+새 scope11객체/11 UID-body 대조·GET/DELETE4권한/4 UID·재생 POST/DELETE0,
+CPU pidfd2/원래 DB역할 연결 종료와 worker 원래 spec 복귀/새 Pod Ready/restart0을 수용했다.
+원래 source119 SHA·보호자료·기존 사고/회계를 보존했다. GPU 호출·정상 비영 정산은0이다.
+다음은 gateway의 새 scope 인계와 새 정상 사용자 GPU 수용이며 완료한 사고나 철회를 반복하지 않는다.
+
+## 2026-11-06 직전 실행 요청 중단 뒤 공식 조회
 
 [계약과 명령](../../design/admission-restart-inspection.md) ·
 [검증](../../evidence/admission-restart-inspection-2026-11-06.json).
@@ -27,10 +54,10 @@ python -m pytest -q \
 
 예비 TEST SQL 오류1·중복 JSON 거절 형식 정규화 전 실패1·옛 구현38통과와, 경로 보정 전 자기 pytest
 SIGINT 중단56통과/단언2실패는 비공개 감사23참조에 보존하고 최종246에 합산하지 않는다.
-다음은 임시 guard2의 정확한 원래 UID 조건 철회 범위 확인 뒤 새 정상 GPU/비영 정산 P1,
-동일 설치 P2와 P3/고정RC다. 조회 도구를 새 GPU gate로 만들거나 종결 사고를 반복하지 않는다.
+당시 다음이었던 guard2 철회는11월7일 위의 실제 수용으로 완료했다. 현재 다음은 새 scope의 gateway 인계와
+새 정상 GPU/비영 정산 P1, 동일 설치 P2와 P3/고정RC다. 조회 도구를 새 GPU gate로 만들거나 종결 사고를 반복하지 않는다.
 
-## 2026-11-06 현재 실제 보존과 원자 사고 결정
+## 2026-11-06 이력 실제 보존과 원자 사고 결정
 
 [실제 범위와 다음](../../design/incident-pre-native-installed-probe.md) ·
 [최종 검증](../../evidence/incident-pre-native-disposition-2026-11-06.json).
@@ -47,8 +74,8 @@ SIGINT 중단56통과/단언2실패는 비공개 감사23참조에 보존하고 
 수정/재전송/결정의 추가 GPU 호출0, source/key/epoch·원래 S1/차단 변경0, guard2 유지다.
 현재 중앙3e2/노드509/gateway f6f4는 전체 동일 후보 P2 수용이 아니다.
 
-다음은 guard2의 원래 UID 조건 철회 범위 확인 뒤 새 정상 실행의 GPU·원문/headACK·종료/차단·비영 정산과
-지원 다중노드/ETA/장애 P1, 같은 설치 P2, P3 복원/운영/고정 RC·전수 회귀다. 완료한 사고를 재접수·재실행하지 않는다.
+당시 다음이었던 guard2 철회는11월7일 완료했다. 새 정상 실행의 GPU·원문/headACK·종료/차단·비영 정산과
+지원 다중노드/ETA/장애 P1, 같은 설치 P2, P3 복원/운영/고정 RC·전수 회귀는 남아 있다. 완료한 사고를 재접수·재실행하지 않는다.
 
 ## 2026-11-06 이력 실제 source와 원문 HTTP 한도 수정
 

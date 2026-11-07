@@ -5,8 +5,11 @@ ResolvedOperatorBorneUnmeasured로 종결했다. GPU예약2·Credit보류780μC�
 반환했고 과거 Unknown·grant·영구 retirement는 보존했다. 이는 정상 측정 정산이나 물리 반환 증명이 아니다.
 중앙3e2de0ec·노드50967912·gateway f6f4b9d8의 부분 공급은 전체 동일 후보 P2 수용도 아니다.
 [중단 뒤 공식 조회](admission-restart-inspection.md)는 요청·CAS를 재발행하지 않고 원래 기록과 현재 API를 대조한다.
-다음은 guard2의 정확한 원래 UID 조건 철회 범위 확인 뒤 새 정상 GPU·비영 정산과 지원 다중노드 P1,
-같은 설치 P2와 P3/고정RC다. 완료한 사고 판정·원문 공급이나 driver/reset/reboot를 반복하지 않는다.
+[11월7일 후속](maintenance-exit-new-scope.md)에서 원래 guard2 철회·공식 종료 확인·서버 dry-run4개와
+새 scope11객체/이름 제한 GET/DELETE4권한·원래 CPU worker 복귀를 실제 수용했다.
+이전 scope는 TTL 만료로 Absent97이며 과거 이력은 보존했다. 다음은 기존 gateway의 새 Ready5 scope 인계와
+새 정상 GPU·비영 정산/지원 다중노드 P1, 같은 설치 P2와 P3/고정RC다.
+완료한 사고 판정·원문 공급·차단 철회나 driver/reset/reboot를 반복하지 않는다.
 
 ## 이전 구현과 검증 이력
 

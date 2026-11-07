@@ -1,10 +1,18 @@
 # 04 남은 필수 작업과 완료 판정
 
-2026-11-06 · 실제 중앙 제품 코드 `3e2de0ec` / v0.829 후속 / DB schema068.
-[현재 상태](../../design/status.md) · [이번 실제 source와 HTTP 수정](../../design/incident-pre-native-installed-probe.md) ·
-[최종 실제 검증](../../evidence/incident-pre-native-disposition-2026-11-06.json).
+2026-11-07 · 실제 중앙 제품 코드 `3e2de0ec` / v0.829 후속 / DB schema068.
+[현재 상태](../../design/status.md) · [이번 실제 차단 철회와 실행 구역](../../design/maintenance-exit-new-scope.md) ·
+[최신 실제 검증](../../evidence/maintenance-exit-new-scope-2026-11-07.json).
 완료 순서는 **사고 복구 → P1 실제 GPU·정산 → 같은 설치 P2 → P3 배포 수용**이다.
 아래는 남은 수용 범위이며 기존 로컬 기능을 다시 구현하라는 목록이 아니다.
+
+현재 [임시 차단 철회와 새 scope 수용](../../design/maintenance-exit-new-scope.md)을 완료했다.
+원래2 UID 조건 철회·공식 종료 확인·서버 dry-run4개와 새 scope `348e6215/Ready5`의11객체,
+이름 제한 GET/DELETE4권한·재생 추가0·원래 CPU worker 복귀를 실제 수용했다.
+이전 scope는 승인 TTL 만료로 공식 정리된 Absent97이며 과거 계획/UID/이력은 보존했다.
+[관련5전체파일164수집/실행/통과·신규0](../../evidence/maintenance-exit-new-scope-2026-11-07.json),
+실패/오류/skip/중복0·경고2·새 `/tmp` PG 종료·2,490 제품 SHA 불변이다. 이전246과 합산하지 않는다.
+이번 GPU 호출·전체 저장소 수집/전수는0이다. 다음은 기존 gateway의 새 scope 인계와 새 정상 GPU/비영 정산이다.
 
 P1 시작 실패의 [공식 재시작 조회](../../design/admission-restart-inspection.md)는 로컬 후속 구현이다.
 첫 HTTP 전 내구 신원과 원래 intent/응답·현재 API를 연결하지만 요청 재발행·호스트/FD 채택·보류 해제는 하지 않는다.
@@ -24,12 +32,13 @@ source119·원래 S1 24,576바이트/차단·기존 설치를 보존했고 GPU�
 동일 원래 journal/body/key를 GPU 재호출 없이 보존하고 현재 별도 관리자·CAS·멱등·기존 원자 회계/감사로 사고를 종결했다.
 원래 GPU예약2·Credit보류780μC·quota6개만 반환했고35테이블 delta와 재생 추가 쓰기0을 확인했다.
 과거 Unknown·grant·원래 attempt 영구 retirement는 보존했고 해당 node quarantine은 해소했다.
-물리 반환/정상 측정 정산은 false이며 계정 분리는 독립된 사람의 심사가 아니다. guard2는 유지한다.
+물리 반환/정상 측정 정산은 false이며 계정 분리는 독립된 사람의 심사가 아니다. 당시 유지한 guard2는
+11월7일 위의 공식 철회로 종료했다. 이 철회는 반환/정산 권한이 아니다.
 
 다음 개발·시험:
 
-1. 전역 임시 GPU/scoped Pod 차단2개의 원래 UID 조건 철회 범위 확인 뒤 아래 정상 사용자 GPU 수용으로 진행한다.
-   두 객체는 아직 유지하며 미완료 철회를 재시도/우회하지 않았다.
+1. 기존 gateway의 현재 scope 연결을 새 Ready scope로 정식 인계하고, 현재 사용자 정책·새 Draft/placement·
+   원래 관측/실행 수명을 연결해 아래 정상 사용자 GPU 수용으로 진행한다. 차단 철회를 다시 요청하지 않는다.
 2. 완료한 사고 접수/source 검증·HTTP 보정·보존/결정·파일 차단·source 회전·driver/reset/reboot를 반복하지 않는다.
    원래 attempt를 다시 실행하지 않고 정상 수용은 새 실행 ID로 수행한다.
 3. 다른 Unknown에는 이 결과를 대입하지 않는다. 표식·참조·빈 이력·Pod/parent 부재·timeout은 반환 권한이 아니다.

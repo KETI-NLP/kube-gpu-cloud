@@ -7,7 +7,9 @@
 현재 원래 기동 전 사고는 [실제 원문과 중앙 결정](incident-pre-native-installed-probe.md)으로
 ResolvedOperatorBorneUnmeasured 종결됐다. GPU예약2/Credit보류780μC·연결quota6개만 반환했고 과거 Unknown과
 영구 retirement는 보존했다. 아래 최초 시험 때의 Unknown은 당시 상태이며, 같은 사고 복구를 다시 수행하지 않는다.
-guard2는 그대로 유지한다. 실제 철회 뒤 `verify-removed/probe-open` 수용은 아직이며 정상 GPU·비영 정산과 구분한다.
+11월7일 [원래 UID 조건 철회와 새 scope 수용](maintenance-exit-new-scope.md)에서
+guard2 철회와 `verify-removed/probe-open` 실제 성공을 수용했다. 아래의 유지/거절은 최초 시험 이력이며
+현재 승인 대기가 아니다. 실제 GPU·비영 정산은 여전히 별도 필수 수용이다.
 
 ## 예약과 실행 요청의 사전 검사
 
@@ -73,7 +75,9 @@ return·usage report·settlement는 각각0이며, 이전에 종결된 사고를
 
 ## 다음 필수 작업
 
-정확한 범위의 실제 정책 철회와 원래 기록 기반 종료 확인을 수행한다. 기동 전 중단의 적격 원문/
+정확한 범위의 실제 정책 철회와 원래 기록 기반 종료 확인은11월7일 완료했다.
+만료된 scope의 Absent97을 보존하고 새 Ready5 scope를 준비했으며, 다음은 기존 gateway의 새 scope 인계다.
+기동 전 중단의 적격 원문/
 현재 자원·장치 결과와 중앙 원자 사고 결정은 이미 실제 수용했다. 같은 보류 해소를 반복하거나
 driver/reset/reboot를 기본 절차로 만들지 않는다. 중단 뒤 원래 intent/응답과 현재 API의 대조는
 [공식 조회 명령](admission-restart-inspection.md)을 사용하며 자동 재실행/해제하지 않는다.
