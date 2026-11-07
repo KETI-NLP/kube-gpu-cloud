@@ -148,6 +148,66 @@ def names(s):
     return [event[0] for event in s.events]
 
 
+def test_each_of_six_effects_has_exactly_one_new_full_ready(scenario):
+    s = scenario
+    ready(s)
+    s.observer.available = True
+    s.events.clear()
+    assert s.sequence.launch_once()
+    since_effect = []
+    for name, _ in s.events:
+        since_effect.append(name)
+        if name in {"bind", "activate", "start"}:
+            assert since_effect.count("observer-ready") == 1
+            assert "current" in since_effect
+            since_effect.clear()
+    assert names(s).count("observer-ready") == 6
+
+
+def test_ready_revocation_after_first_bind_blocks_second_without_replay(scenario, monkeypatch):
+    s = scenario
+    ready(s)
+    s.observer.available = True
+    first = next(iter(s.originals.values()))
+    bind = first.bind
+
+    def revoke(member):
+        bind(member)
+        s.observer.available = False
+
+    monkeypatch.setattr(first, "bind", revoke)
+    with pytest.raises(ValueError):
+        s.sequence.launch_once()
+    assert names(s).count("bind") == 1
+    assert not ({"activate", "start"} & set(names(s)))
+    assert s.sequence.phase == "uncertain"
+    with pytest.raises(ValueError):
+        s.sequence.launch_once()
+    assert names(s).count("bind") == 1
+
+
+def test_original_rejection_records_only_validated_deny_metadata(scenario, monkeypatch):
+    from scripts.runtime_original_installer_port import OriginalInstallerOperationRejected
+    from scripts.runtime_original_native_frame import FAILURE_PROFILE
+
+    s = scenario
+    ready(s)
+    s.observer.available = True
+    info = dict(profile=FAILURE_PROFILE, error_type="ValueError", locations=[], authority=False)
+
+    def reject(member):
+        raise OriginalInstallerOperationRejected("bind", info)
+
+    monkeypatch.setattr(next(iter(s.originals.values())), "bind", reject)
+    with pytest.raises(OriginalInstallerOperationRejected):
+        s.sequence.launch_once()
+    record = next(s.path.glob("*-stopped.json"))
+    value = json.loads(record.read_bytes())
+    assert value["failed_operation"] == "bind" and value["failure_diagnostic"] == info
+    assert not value["authority"] and not value["automatic_retry"]
+    assert s.sequence.phase == "uncertain" and not s.sequence.activated
+
+
 def test_originals_and_observer_preflight_before_admission_then_all_ready_before_effects(scenario):
     s = scenario
     ready(s)

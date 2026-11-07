@@ -127,7 +127,9 @@ class OriginalServingSequence:
         finally:
             os.close(fd)
 
-    def _failure(self, stage):
+    def _failure(self, stage, error=None):
+        from scripts.runtime_original_installer_port import OriginalInstallerOperationRejected
+
         self.phase = "uncertain"
         self._save(
             "stopped",
@@ -138,6 +140,12 @@ class OriginalServingSequence:
                 automatic_release=False,
                 automatic_close=False,
                 authority=False,
+                **(
+                    dict(failed_operation=error.operation, failure_diagnostic=error.diagnostic)
+                    if type(error) is OriginalInstallerOperationRejected
+                    and error.diagnostic is not None
+                    else {}
+                ),
             ),
         )
 
@@ -437,16 +445,21 @@ class OriginalServingSequence:
         assert self.group is not None
         stage = "observer-ready"
         try:
-            if not self._ready():
-                self._save(
-                    "observer-pending",
-                    dict(observation_pending=True, native_effects=0, authority=False),
-                )
-                return False
-            self.phase = "launch-attempted"
-            for node, port in self.originals.items():
+            for index, (node, port) in enumerate(self.originals.items()):
+                # The first full Ready is already immediately before the first
+                # bind. Do not repeat that whole read without an intervening
+                # effect. Every subsequent effect still obtains a NEW Ready.
+                if index == 0:
+                    if not self._ready():
+                        self._save(
+                            "observer-pending",
+                            dict(observation_pending=True, native_effects=0, authority=False),
+                        )
+                        return False
+                    self.phase = "launch-attempted"
+                else:
+                    check(self._ready())
                 stage = "bind"
-                check(self._ready())
                 self._save(
                     "bind-intent",
                     dict(node_uid=node, member=self.members[node], automatic_retry=False),
@@ -480,7 +493,7 @@ class OriginalServingSequence:
                 ),
             )
             return True
-        except BaseException:
+        except BaseException as error:
             if self.phase == "awaiting-observer":
                 self._save(
                     "observation-error",
@@ -492,7 +505,7 @@ class OriginalServingSequence:
                     ),
                 )
             else:
-                self._failure(stage)
+                self._failure(stage, error)
             raise
 
     def rollback(self):

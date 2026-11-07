@@ -1,5 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## 현재 실제 지연 감소와 원래 bind 거절 — 2026-11-08
+
+[현재 계약·실제/로컬·다음](original-operation-failure-diagnostic.md).
+publisher 보완 뒤 실제 Ready43.168/41.626초·bind까지95.314초로 줄었다. 기동 제한보다6.021초 앞선 bind도
+거절돼 시간 초과만을 원인으로 단정하지 않는다. 정상 사용자 GPU/비영 정산0이며 기존 실패를 재기동하지 않았다.
+고정 공개 위치만 남기는 제한된 원격 진단과 첫 효과 전 중복 Ready 제거를 구현했다. 매 효과의 새 전체 Ready,
+현재 권한·두 교차 라운드·source/raw/headACK·CAS/멱등성/불변 이력·중앙 회계는 유지한다.
+관련382수집/실행/통과·신규21·새 PG 종료를 확인했고 초기/보완 전363은 미합산이다. 이번 사고c4555bf2만
+기존 별도 계정 원자 결정36e92722로 종결하며 Unknown 이력/retirement·정상 정산 false를 보존했다.
+다음은 새 원래 packet의 거절 위치→정상 GPU·비영 정산 P1→지원 P1→같은 설치 P2/P3·전체 회귀다.
+완료한 공급/source/GET8/driver·종결 사고를 반복하지 않는다. 아래는 이전 증분 이력이다.
+
 ## 현재 실제 대조와 publisher 읽기 보완 — 2026-11-08
 
 [계약·실제/로컬·다음](original-publisher-read-batch.md) · [검증](../evidence/original-publisher-read-batch-2026-11-08.json).

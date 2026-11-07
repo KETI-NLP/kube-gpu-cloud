@@ -1,12 +1,27 @@
 # 04 남은 필수 작업과 완료 판정
 
 2026-11-08 · 실제 중앙·gateway 코드 `3e2de0ec` / v0.829 후속 / DB schema068.
-[현재 상태](../../design/status.md) · [현재 publisher 읽기와 실제 대조](../../design/original-publisher-read-batch.md) ·
-[최신 검증](../../evidence/original-publisher-read-batch-2026-11-08.json).
-이번 새 first-bind 중단도 공식 종결했다. 완료 순서는 **P1 실제 사용자 GPU·정산 → 같은 설치 P2 → P3 배포 수용**이다.
+[현재 상태](../../design/status.md) · [현재 실제 시간·거절 진단](../../design/original-operation-failure-diagnostic.md).
+[최신 검증](../../evidence/original-operation-failure-diagnostic-2026-11-08.json).
+완료 순서는 **P1 실제 사용자 GPU·정산 → 같은 설치 P2 → P3 배포 수용**이다.
 아래는 남은 수용 범위이며 기존 로컬 기능을 다시 구현하라는 목록이 아니다.
 
 ## 현재 바로 다음 작업
+
+새 group7289250a의 실제 Ready43.168/41.626초·bind까지95.314초로 시간 감소를 확인했다.
+그러나 기동 제한보다6.021초 앞선 첫 bind도 거절됐다. 시계 차이/템플릿 컴파일 검사만으로 원인을 확정하지 않는다.
+정상 GPU/비영 정산0이다. 원래 실패의 고정 공개 위치 진단과 첫 bind 전 중복 Ready 제거를 구현했다.
+매6효과의 새 전체 Ready·현재 권한/원문/headACK·두 교차 라운드와 Unknown 보존은 유지한다.
+관련10전체파일382수집/실행/통과·신규21·새 `/tmp` PG 종료를 확인했다. 초기/보완 전363은 미합산·전체 회귀는 아직이다.
+이번 사고c4555bf2만 기존 source/별도 계정 원자 결정36e92722로 종결했고 Unknown 이력/retirement·정상 정산 false를 유지한다.
+
+1. **P1-O2/O3: 새 원래 packet에서 bind 거절 위치를 확인·보완하고 같은 정상 사용자 GPU·비영 정산을 수용한다.**
+   완료한 source 회전·공급/native986/GET8·driver/reset·종결 사고는 반복하지 않는다.
+   독립 raw/headACK·긍정적 종료/차단·기존 usage/release/원장/Credit/예약·claim CAS를 연결한다.
+2. 지원 다중노드/ETA·실패/경쟁/재시작 P1 → 같은 설치 offline/TLS/분리DB/API·CLI·worker P2 →
+   비영 복원·RPO/RTO·고정RC/전체 회귀·runbook P3를 끝낸다. 선택 기능을 추가하지 않는다.
+
+## 직전 publisher 보완 — 현재 작업 아님
 
 group80db9f99는 실제 새 NRI batch를 썼지만 준비161.047초 뒤 bind까지156.602초로 빨라지지 않았다.
 start_before보다50.509초 늦었고 native activation/start·정상 GPU·비영 정산0이다. 원격 상세가 없어 단독 원인은 단정하지 않는다.

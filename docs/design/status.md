@@ -1,11 +1,34 @@
 # 공용 GPU 플랫폼 현재 개발 상태
 
 2026-11-08 · 실제 중앙·gateway 코드 `3e2de0ec` / v0.829 후속 / DB schema068.
-첫 팀 사용 배포판은 **미완료**다. 새 NRI 읽기 묶음도 실제로는 빨라지지 않았고 첫 bind가 기동 창 뒤 거절됐다.
-현재 필수 작업은 **publisher 보완의 실제 단계별 시간 → 같은 P1 정상 사용자 GPU·비영 정산 수용**이다.
+첫 팀 사용 배포판은 **미완료**다. publisher 보완의 실제 시간 감소를 확인했지만 정상 사용자 GPU·비영 정산은 아직0이다.
+현재 필수 작업은 **새 원래 packet의 bind 거절 위치 확인·원인 보완 → 같은 P1 정상 GPU·비영 정산 수용**이다.
 [남은 전체 범위](../handoff/sol-development/04-remaining-work.md) ·
-[현재 publisher 읽기·실제 대조·다음](original-publisher-read-batch.md) ·
-[최신 검증](../evidence/original-publisher-read-batch-2026-11-08.json).
+[현재 실제 대조·거절 진단 계약·다음](original-operation-failure-diagnostic.md) ·
+[최신 검증](../evidence/original-operation-failure-diagnostic-2026-11-08.json).
+
+## 현재 실제 시간 감소와 남은 bind 거절
+
+새 group7289250a/attemptd1ddcc4e의 실제 전체 Ready는43.168/41.626초·각164 kubectl 호출이었다.
+첫 bind까지95.314초로 직전156.602초보다 줄었고 start_before보다6.021초 앞서 요청했지만 거절됐다.
+양 노드 UTC 오차 구간은 약±0.28초 이내, 같은 실제 member/template의 읽기 전용 compile은 통과했다.
+이 검사들은 현재 admission/Driver 생성 권한이 아니다. 원격 상세가 없어 시간 초과만을 원인으로 단정하지 않는다.
+activation/start·정상 사용자 GPU·비영 정산0이며 같은 실패 attempt를 재기동하지 않았다.
+
+원래 실패 응답에 고정 component/행 번호·최대12개/4KiB·authority=false의 제한된 진단을 추가했다.
+메시지/args/locals/소스/임의 경로/자격은 내보내지 않는다. 잘못된 진단은 같은 pending/transport 거절을 유지하며
+timeout은 같은 원래 응답만 관측한다. 불변 stopped/uncertain·FIRST·재전송/자동 반환 금지는 그대로다.
+첫 bind 앞의 중복 전체 Ready 한 번만 제거했고 bind2/activate2/start2 각각 새 전체 검사6회는 유지한다.
+원래 frame2 exit0/FD·자격 제거·namespace 복귀·S1 24,576바이트, NRI437/424초 exit0/DurationElapsed·raw49/114,
+독립 socket stat·이번26 UID 정리/system quota0을 확인했다. observer restart0/coordinator restart6을 구분한다.
+이번 사고c4555bf2만 기존 source 각4기록/자기4KiB/free/destroy·별도 계정 원자 결정36e92722로 종결했다.
+GPU예약2/hold780μC·연결quota6만 반환하며 Unknown 이력·원래 영구 retirement·물리 반환/정상 정산 false는 유지한다.
+결정35테이블 delta7/보존28·재생 추가 쓰기0·source119/과거 S1/GET8/route/설치를 확인했다. 독립된 사람의 심사는 아니다.
+관련10전체파일 고유 **382수집/382실행/382통과·신규21**, 실패/오류/skip/중복0·경고2·159.47초다.
+새 `/tmp` PG 종료·고정 소스 pin·Ruff/format6·mypy3·SQL68/lock/원본11/동결45/내구92·보존35DB 비기동,
+기존2,377 pin 중2,372 보존/5변경·신규 시험1을 확인했다. 비공개 감사475/174참조다.
+초기363의327통과/1횟수 단언 실패/35 환경 오류와 태그 보완 전363통과는 보존·미합산이다. 전체 회귀는 아직이다.
+새 packet의 실제 진단 수용과 P1 정상 정산은 아직이다. 아래는 직전 증분의 이력이다.
 
 ## 이번 실제 시간 대조와 publisher 보완
 

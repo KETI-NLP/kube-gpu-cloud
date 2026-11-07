@@ -1,5 +1,14 @@
 # 현재 사고 복구 수용과 남은 정상 실행
 
+2026-11-08 현재: [실제 시간 감소·원래 bind 거절 진단](original-operation-failure-diagnostic.md).
+새 group7289250a는 첫 bind가 start_before보다6.021초 앞섰지만 거절됐고 activation/start·정상 GPU/비영 정산0이다.
+양 노드 시계/같은 member compile의 읽기 전용 대조는 현재 권한/Driver 실행 허가가 아니다. 원인을 단정하지 않는다.
+원래 frame2의 긍정적 종료·자격 제거와 현재 원문 보존·source 각4기록을 토대로 이번 사고c4555bf2만
+기존 별도 계정 원자 결정36e92722로 종결했다. Unknown 이력/retirement·정상 정산 false와 기존 설치를 보존했다.
+관련382수집/실행/통과·신규21과 새 `/tmp` PG 종료를 확인했다. 초기/보완 전363은 미합산·전체 회귀는 아직이다.
+새 진단 packet의 실제 수용→같은 정상 GPU/비영 정산 P1→지원 P1→같은 설치 P2/P3가 남는다.
+완료한 공급/source 회전/GET8/driver·과거 종결 사고를 반복하지 않는다. 아래는 이전 증분 이력이다.
+
 2026-11-08 최신: [새 실행의 실제 시간 대조와 publisher 읽기](original-publisher-read-batch.md).
 group80db9f99의 새 NRI batch도 bind 전156.602초로 빨라지지 않았다. 정상 GPU/비영 정산0이며
 이번 사고1a830e7c만 원래 S1/종료·기존 source 각4기록과 별도 계정 원자 결정8edbc8cf로 종결했다.

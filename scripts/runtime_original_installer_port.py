@@ -16,6 +16,27 @@ from gpu_platform_agent.runtime_kubelet_fd_custody import metadata_summary_valid
 from gpu_platform_agent.strict_json import decode_json
 from gpu_platform_evidence import canonical, digest
 
+from scripts.runtime_original_native_frame import validate_failure_diagnostic
+
+
+class OriginalInstallerOperationRejected(ValueError):
+    """Exact failed reply, not proof of an absent effect or permission to retry."""
+
+    def __init__(self, operation, diagnostic=None):
+        super().__init__("OriginalInstallerOperationRejected")
+        self.operation = operation
+        self._diagnostic = (
+            None if diagnostic is None else canonical(validate_failure_diagnostic(diagnostic))
+        )
+
+    @property
+    def diagnostic(self):
+        return (
+            None
+            if self._diagnostic is None
+            else decode_json(self._diagnostic, "original failure diagnostic")
+        )
+
 
 def check(value):
     if not value:
@@ -100,8 +121,11 @@ class OriginalInstallerPort:
             )
             if answer.get("failed") is True:
                 check(answer.get("same_originals_retained") is True)
+                if "failure_diagnostic" in answer:
+                    validate_failure_diagnostic(answer["failure_diagnostic"])
             else:
                 check("failed" not in answer)
+                check("failure_diagnostic" not in answer)
                 self._validate_answer(operation, answer)
                 if operation == "recover-raw":
                     check(type(self.pending_recovery) is bytes)
@@ -145,7 +169,7 @@ class OriginalInstallerPort:
         self.pending_observation = None
         self.pending_recovery = None
         if answer.get("failed") is True:
-            raise ValueError("OriginalInstallerOperationRejected")
+            raise OriginalInstallerOperationRejected(operation, answer.get("failure_diagnostic"))
         if operation == "close":
             self.closed = True  # applies also when observing a late ORIGINAL reply
         return answer

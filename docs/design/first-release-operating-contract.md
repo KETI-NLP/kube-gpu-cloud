@@ -1,5 +1,14 @@
 # 첫 배포 운영 반환 계약 — 승인과 구현 착수
 
+2026-11-08 현재: [실제 시간 감소와 원래 거절 진단](original-operation-failure-diagnostic.md).
+새 실제 Ready43.168/41.626초·bind까지95.314초로 줄었지만 기동 제한보다6.021초 앞선 bind도 거절됐다.
+activation/start·정상 GPU/비영 정산0이다. 단독 원인을 추측하지 않고 고정 공개 위치 진단을 새 packet에 추가했다.
+첫 bind 앞의 중복 장벽만 제거하고 매6효과의 새 전체 Ready·현재 권한/원문/headACK·CAS/불변 이력·중앙 회계를 유지한다.
+관련382수집/실행/통과·신규21·새 PG 종료를 확인했다. 이번 사고c4555bf2만 기존 별도 계정 결정으로 종결했고
+Unknown 이력/retirement·정상 정산 false를 보존한다. 전체 회귀와 새 진단의 실제 수용은 아직이다.
+다음은 새 원래 진단의 실제 수용·정상 GPU/비영 정산 P1→지원 P1→같은 설치 P2/P3·전체 회귀다.
+전체 목표/완료 조건을 축소하지 않으며 완료한 공급/source/GET8/driver·종결 사고를 반복하지 않는다. 아래는 이전 이력이다.
+
 2026-11-08 최신: [실제 NRI batch 시간 대조와 publisher 보완](original-publisher-read-batch.md).
 새 group80db9f99도 준비 뒤 bind까지156.602초로 개선되지 않았고 activation/start·정상 GPU/비영 정산0이다.
 이번 사고1a830e7c만 기존 원래 봉인/source·별도 계정 원자 결정8edbc8cf로 종결했다. Unknown 이력/retirement는 보존한다.

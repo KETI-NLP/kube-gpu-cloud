@@ -1,5 +1,23 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## 2026-11-08 실제 시간 감소·원래 거절 진단·첫 효과 장벽
+
+[현재 계약·실제/로컬·다음](../../design/original-operation-failure-diagnostic.md).
+새 group7289250a의 실제 Ready43.168/41.626초·bind까지95.314초를 확인했다. 첫 bind는 start_before보다
+6.021초 앞섰지만 거절됐고 activation/start·정상 사용자 GPU·비영 정산0이다. 시계 구간 약±0.28초,
+같은 member/template 읽기 전용 compile 통과만으로 원격 현재 권한/Driver의 거절 원인을 확정하지 않는다.
+제한된 공개 component/행 번호 진단과 매 효과 새 전체 Ready6회 계약을 검증한다.
+새 실패/timeout/늦은 응답·악성/과대 진단·원래 FIRST/재시작 금지·효과 사이 철회를 함께 시험한다.
+관련10전체파일382수집/382실행/382통과·신규21, 실패/오류/skip/중복0·경고2·159.47초다.
+초기363의327통과/1기존 Ready 횟수 단언 실패/35 환경 오류, 태그 보완 전363통과는 보존·미합산이다.
+공유 개발 Python의 group-write 모드와 사라진 `/tmp` Go cache 기본값을 기존 system-Python/offline cache로 대조했다.
+실행 파일 권한 검사/제품 계약은 완화하지 않았다. Ruff/format6·mypy3·고정 소스/새 PG 종료·보호자료를 확인했다.
+이번 사고c4555bf2만 기존 source 각4기록/자기4KiB/free/destroy·별도 계정 결정36e92722로 종결했다.
+복구 CLI40 exit0·35테이블 delta7/보존28·재생 추가 쓰기0·source119/S1/설치/GET8/route·system0을 대조했다.
+정상 측정 정산/물리 반환·독립된 사람의 심사는 아니다. 비공개 감사475/174와
+[최신 검증](../../evidence/original-operation-failure-diagnostic-2026-11-08.json)에 기록했다.
+이 TEST 포트/로컬 PG 증거는 실제 GPU/반환/fence 권한이 아니다. 전체 저장소 회귀는 아직이다. 아래는 직전 증분의 이력이다.
+
 ## 2026-11-08 실제 NRI batch 대조와 publisher 전후 읽기
 
 [계약·실제/로컬·다음](../../design/original-publisher-read-batch.md) ·
