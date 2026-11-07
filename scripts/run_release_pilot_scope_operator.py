@@ -265,11 +265,31 @@ class KubectlProxyAPI:
         runner=subprocess.run,
         popen=subprocess.Popen,
         client_factory=httpx.Client,
+        credential_fd=None,
     ):
         self.allowed = allowed
         self.counts: Counter[str] = Counter()
-        self.kubeconfig_fd, _ = private_fd(kubeconfig, maximum=MAX_PRIVATE_BYTES)
-        self.kubeconfig_identity = _fd_identity(self.kubeconfig_fd)
+        if credential_fd is None:
+            self.kubeconfig_fd, _ = private_fd(kubeconfig, maximum=MAX_PRIVATE_BYTES)
+        else:
+            # Borrow only an explicitly supplied owner-private descriptor.
+            # Keep our OWN duplicate; never consume/close the caller's FD or
+            # rediscover a path, credential, process or runtime owner.
+            _check(
+                kubeconfig is None and type(credential_fd) is int, "ScopeOperatorCredentialInvalid"
+            )
+            identity = _fd_identity(credential_fd)
+            self.kubeconfig_fd = os.dup(credential_fd)
+            try:
+                _check(
+                    _fd_identity(self.kubeconfig_fd) == identity, "ScopeOperatorCredentialChanged"
+                )
+            except BaseException:
+                os.close(self.kubeconfig_fd)
+                raise
+        self.kubeconfig_identity = (
+            _fd_identity(self.kubeconfig_fd) if credential_fd is None else identity
+        )
         self.process = None
         self.http: httpx.Client | None = None
         self.directory = None

@@ -1,5 +1,11 @@
 # 현재 사고 복구 수용과 남은 정상 실행
 
+2026-11-08 최신: [원래 metadata 전송](publisher-metadata-read-transport.md)·관련467수집/실행/통과·새 PG 종료를 수용했다.
+실제 동일 metadata3회2.365→0.468초·중앙35/현재 설치 동일이며 새 GPU/예약/정산 변경0이다.
+같은 신원/권한·원문/두 교차 라운드·매 효과 새 검사는 유지한다. 노드986/과거 사고/source 증거는 같다.
+다음은 전체 기동·deadline/drain 예산 대조와 정상 GPU/비영 정산 P1→지원 P1→동일P2/P3다. 사고/공급을 반복하지 않는다.
+아래의 당시 현재/다음은 이력이며 [최신 status](status.md)를 우선한다.
+
 2026-11-08 최신: [비활성 두 노드 공급·설치본 수용](pod-defaults-runtime-supply.md).
 제품a7c501d2/986·새8bce3de6 경로/독립 FIRST·wheel-only365통과·새 PG 종료와 임시4UID 정리를 수용했다.
 중앙35·source119/S1/기존 설치·과거 사고/Unknown 이력은 같다. 새로운 GPU/예약/정산 변경은0이다.

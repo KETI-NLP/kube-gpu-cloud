@@ -1,5 +1,22 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## 2026-11-08 publisher metadata의 원래 UDS 전송
+
+[계약·실제/로컬·다음](../../design/publisher-metadata-read-transport.md) ·
+[검증](../../evidence/publisher-metadata-read-transport-2026-11-08.json).
+관련10전체파일467수집/467실행/467통과·신규50·실패/오류/skip/중복0·경고4·494.88초다.
+새 `/tmp` PG 종료·고정 소스·Ruff/format5·mypy4·보존35DB 비기동을 확인했다.
+FD duplicate/원본 보존·정확 경로·매 SSR/SSAR/객체 조회·권한/target/자격/boot/Pod 변조·HTTP 상태/응답 유실·
+fork/thread·proxy 사망/문맥 재사용 거절·실제 publisher 검사 연결과 기존 실패/경쟁/재시작을 검증한다.
+보완 전461과 예비 TEST39통과/정리4실패·보정43통과는 최종에 합산하지 않는다. 전체 저장소 회귀는 아직이다.
+실제 두 review201을 확인해 동기 review200/201만 처리했고 GET/비동기·빈 review 의미는 유지한다.
+같은 metadata/권한 검사3회는 기존2.365초/21전달 subprocess, scoped0.468초/GET15·POST6이다.
+별도 proxy1/초기whoami1과 원래 FD 보존·자기 proxy/FD/socket 정리를 구분한다. 전체 Ready/GPU/정산 성공은 아니다.
+중앙 READ ONLY35/현재 설치·node/boot/helper 동일·새 객체/exec/GPU/BPF/예산 변경0이다.
+기존986/양 native 폐쇄와 SQL68/lock/원본11/동결45/내구92·기존 감사159/473/174를 보존했다. 이번 감사39참조다.
+다음은 같은 새 원래 실행의 전체 준비/기동·deadline/drain 예산 대조와 정상 GPU/rawACK/긍정적 종료·차단/비영 정산 P1이다.
+아래는 이전 증분 이력이며 완료한 공급·사고·source/driver를 반복하지 않는다.
+
 ## 2026-11-08 수정 agent의 두 노드 offline 공급·설치본 수용
 
 [계약·영향·다음](../../design/pod-defaults-runtime-supply.md) ·

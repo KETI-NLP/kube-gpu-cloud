@@ -226,6 +226,14 @@ def running(api, journal, expected_head):
     relay.current_plan(journal)
     states, _, head = journal.state()
     check(head == expected_head and all(s["current"] and not s["delete_intent"] for s in states))
+    if isinstance(api, relay.RelayKubernetes):
+        with api.metadata_reads(journal.plan["target"], journal.items):
+            return _running_current(api, journal, head, states)
+    return _running_current(api, journal, head, states)
+
+
+def _running_current(api, journal, head, states):
+    """Same fresh authority/object/status checks; only transport may differ."""
     for item, state in zip(journal.items, states, strict=True):
         api.current(journal.plan["target"], item, "get", creation=True)
         row = api.optional(item)

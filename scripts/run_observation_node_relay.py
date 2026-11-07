@@ -4,7 +4,9 @@ import argparse
 import copy
 import hashlib
 import json
+import os
 import sys
+import threading
 from pathlib import Path
 from typing import Any
 from uuid import UUID
@@ -435,6 +437,21 @@ class RelayJournal:
 
 
 class RelayKubernetes(Kubernetes):
+    def __init__(self, kubeconfig, subject, cluster_uid, **options):
+        self._metadata_owner = (os.getpid(), threading.get_native_id())
+        super().__init__(kubeconfig, subject, cluster_uid, **options)
+
+    def metadata_reads(self, target, items):
+        from scripts.runtime_metadata_read_scope import OriginalMetadataReadScope
+
+        return OriginalMetadataReadScope(self, target, items)
+
+    def _run(self, args, *, body=None, expected=None):
+        scope = getattr(self, "_metadata_scope", None)
+        if scope is not None:
+            return scope.run(args, body=body, expected=expected)
+        return super()._run(args, body=body, expected=expected)
+
     def current(self, target, item, verb, *, creation=False, logs=False):
         namespaces = {target["namespace"]: target["namespace_uid"]}
         if "relay_namespace" in target:

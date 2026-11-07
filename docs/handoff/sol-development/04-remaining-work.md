@@ -1,12 +1,17 @@
 # 04 남은 필수 작업과 완료 판정
 
 2026-11-08 · 실제 중앙·gateway 코드 `3e2de0ec` / v0.829 후속 / DB schema068.
-[현재 상태](../../design/status.md) · [현재 공급·수용·다음](../../design/pod-defaults-runtime-supply.md).
-[최신 검증](../../evidence/pod-defaults-runtime-supply-2026-11-08.json).
+[현재 상태](../../design/status.md) · [현재 metadata 전송·수용·다음](../../design/publisher-metadata-read-transport.md).
+[최신 검증](../../evidence/publisher-metadata-read-transport-2026-11-08.json).
 완료 순서는 **P1 실제 사용자 GPU·정산 → 같은 설치 P2 → P3 배포 수용**이다.
 아래는 남은 수용 범위이며 기존 로컬 기능을 다시 구현하라는 목록이 아니다.
 
 ## 현재 바로 다음 작업
+
+기존 owner-private UDS proxy로 publisher의 새 metadata/권한 검사를 그대로 전송한다. 캐시/fallback/재시작은 없다.
+실제 동일 검사3회2.365→0.468초·GET15/POST6·원래 FD 보존/자기 proxy 정리·중앙35 동일이다.
+전체 Ready/GPU 속도 수용은 아니다. 관련10전체파일467수집/실행/통과·신규50·새 PG 종료이며 이전461은 미합산이다.
+host 도구만 바뀌어 기존 노드986/양 native 폐쇄는 같고 재설치는 필요하지 않다. 아래 공급은 이미 완료한 배경이다.
 
 세 false 생략 비교 수정의 제품a7c501d2·986 payload를 양 노드 새8bce3de6 경로에 offline 설치/준비했다.
 설치본9전체파일365수집/실행/통과·새 `/tmp` PG 종료·모듈 위치/986해시·독립 FIRST를 수용했다.
@@ -14,8 +19,8 @@
 이번 추가 GPU/예약/정산0·전체 회귀는 아직이다. 완료한 공급·최초 경로 준비·종결 사고는 현재 미완료 티켓이 아니다.
 
 1. **P1-O2/O3: 같은 정상 사용자 GPU·비영 정산**을 수용한다. 새 설치본의 원래 paired 수명에 앞서
-   준비→bind/activate/start→deadline/drain 전체 시간을 맞춘다. 직전 실제 Ready42.789초/남은 창47.227초와
-   남은5회의 같은 속도 추정213.945초를 구분한다. 현재 권한/UID/source/raw/headACK·매 효과 새 검사는 유지한다.
+   준비→bind/activate/start→deadline/drain·자격/최대600초 관측을 함께 대조하고 기존 funded 모델의 필요한 사전 설정만 적용한다.
+   metadata 표본을 전체 Ready/GPU 수용으로 외삽하지 않는다. 현재 권한/UID/source/raw/headACK·매 효과 새 검사는 유지한다.
    과거 시각 변경·권한 캐시·timeout 반환 없이 실제 GPU·긍정적 종료/차단·기존 usage/release/원장/Credit/claim CAS까지 수용한다.
 2. 지원 다중노드/학습/LWS/ETA·실패/경쟁/재시작 P1을 끝낸다.
 3. 동일 설치 offline/TLS/분리DB/migrate→owner bootstrap→check/공식 API·CLI·worker P2 →

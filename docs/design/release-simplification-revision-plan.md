@@ -1,5 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## 현재 publisher metadata 전송 보완 — 2026-11-08
+
+[계약·검증·다음](publisher-metadata-read-transport.md).
+원래 현재 권한/UID/boot/spec·원문/두 교차 라운드를 유지하고 기존 private UDS proxy로 반복 명령 기동 비용을 줄였다.
+관련467수집/실행/통과·새 PG 종료, 실제 metadata3회2.365→0.468초·중앙35 동일이다. 전체 Ready/GPU/정산 수용은 아니다.
+이전461·예비는 합산하지 않는다. 노드986/양 native 폐쇄는 같아 재설치하지 않는다.
+기존 기동/예산 모델의 실제 준비/전체 효과·deadline/drain/자격/관측 설정 대조→정상 P1→지원 P1→동일P2/P3를 진행한다.
+완료한 공급·사고/source/driver를 반복하지 않는다. [최신 status](status.md)는 짧게 유지하고 이전 본문은 별도 보존했다.
+
 ## 현재 두 노드 공급 완료와 남은 정상 실행 — 2026-11-08
 
 [공급·검증·다음](pod-defaults-runtime-supply.md) · [검증](../evidence/pod-defaults-runtime-supply-2026-11-08.json).
