@@ -3,10 +3,31 @@
 2026-11-07 · 실제 중앙·gateway 코드 `3e2de0ec` / v0.829 후속 / DB schema068.
 첫 팀 사용 배포판은 **미완료**다. 기동 전 사고 복구는 끝났으며 현재 필수 작업은 **P1 정상 GPU·비영 정산 수용**이다.
 [남은 전체 범위](../handoff/sol-development/04-remaining-work.md) ·
-[이번 실제 gateway 복귀와 새 사용자 초안](gateway-current-scope-activation.md) ·
-[최신 검증](../evidence/gateway-current-scope-activation-2026-11-07.json).
+[이번 원래 운영 반환 제어 연결](original-operating-control.md) ·
+[최신 검증](../evidence/original-operating-control-2026-11-07.json).
 
-## 이번 실제 gateway 복귀와 새 사용자 초안
+## 이번 예약 전 실제 준비와 운영 반환 통로 구현
+
+새 Draft/profile·같은 두 GPU의 입력을 실제 재검사했다. 양 노드 전체 packet 검증과 자기 holder2/egress2·
+TLS4 peer씩, 새 구역의 deny route slot2/webhook coverage를 준비했다. 그러나 기존 v4의 반환 생산자를
+원래 installer에서 호출할 통로가 빠져 있어 **bootstrap/S1·예약·GPU 전에** 확인하고 보완했다.
+권한이나 물리 반환 기준을 완화하지 않았다. 원래 caller를 종료하고 임시4객체를 UID/RV 정리·quota0,
+새 Draft 미예약·배치 검사·중앙35테이블 동일을 확인했다. 새 route slot2와 과거 원문/회계는 보존했다.
+
+명시적인 v4 `operating_control`/private `operating_tls`를 기존 loopback mTLS·원래 Node/issuer·
+현재 중앙 권한에 연결했다. 종료·운영 Close·기존 allocation/release outbox의 raw/headACK·심사·
+정산 뒤 원래 claim CAS를 호출하며 Create/Start/device-allow·물리/GSP 동작은 거절한다.
+응답 유실은 같은 pending pipe를 유지하고, 이미 접수된 요청은 close 중 취소하지 않고 drain한다.
+새 회계기나 DB schema 변경은 없다. 관련23전체파일 **808수집/808실행/808통과·신규70**,
+최종 고유 실패/오류/skip/중복0이다. Go 환경 준비 오류20개는 해당 전체파일20개를 같은 코드로
+재검증해 수용했고 원래 실패 출력도 보존했다. 시험 중2,375 source pin 불변·새 `/tmp` PG 종료,
+Ruff/format12·mypy10모듈을 확인했다. 전체 저장소 수집/전수는 미실행이다.
+
+이 변경은 아직 실제 노드에 공급하지 않았다. 실제 새 bootstrap/S1·GPU 호출·예약/비영 정산은0이다.
+다음은 변경 코드의 offline 공급/설치본 확인과 같은 새 실행의 원래 수명·예약 전 S1→GPU/비영 중앙 정산이다.
+완료한 gateway 인계·scope/권한 설치·사고 종결을 반복하지 않는다.
+
+## 직전 실제 gateway 복귀와 새 사용자 초안
 
 기존 gateway를 새 scope `348e6215/Ready5`에 실제 인계했다. CPU 중지 CAS2개 뒤 완전 CPU/CRI census2회와
 원래 두 DB역할의 TLS/READ ONLY 연결 종료를 확인했다. 같은 SA의 제한 권한10개·재생 POST/DELETE0,
@@ -106,8 +127,9 @@ driver·BPF·reset/reboot·DB migration은0이다.
 
 다음 개발·시험은 아래 순서다.
 
-1. gateway의 실제 인계·새 사용자 정책/초안/배치 검사는 완료했다. 위 새 Draft/profile의 원래 paired/native·독립 관측 수명과
-   예약 전 내구 S1·이미지·현재 권한/유지보수 검사를 연결한다. 완료한 인계/권한 설치·철회·종결 attempt 재실행은 반복하지 않는다.
+1. gateway 인계·새 초안/배치 검사·실제 시작 입력은 완료했다. 새 운영 반환 제어 코드를 offline 공급/설치본 검증하고,
+   같은 Draft/profile/route의 원래 paired/native·독립 관측 수명과 예약 전 내구 S1을 연결한다.
+   완료한 인계/권한 설치·철회·종결 attempt 재실행은 반복하지 않는다.
 2. 같은 새 실행의 GPU 정상 사용자 계산→원문/headACK→실제 종료/차단→비영 중앙 정산·반환을 수용하고,
    지원 다중노드 학습/LWS·진척/ETA·기한·rank 장애·재전송·worker 재시작을 검증한다.
 3. 같은 설치의 P2 offline/TLS/분리 DB 역할·공식 사용자 여정, P3 비영 원장 복원·운영·고정RC/최종 회귀로 마친다.

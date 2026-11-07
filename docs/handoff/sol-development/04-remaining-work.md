@@ -1,12 +1,20 @@
 # 04 남은 필수 작업과 완료 판정
 
 2026-11-07 · 실제 중앙·gateway 코드 `3e2de0ec` / v0.829 후속 / DB schema068.
-[현재 상태](../../design/status.md) · [이번 실제 gateway 복귀와 새 초안](../../design/gateway-current-scope-activation.md) ·
-[최신 검증](../../evidence/gateway-current-scope-activation-2026-11-07.json).
+[현재 상태](../../design/status.md) · [이번 원래 운영 반환 제어 연결](../../design/original-operating-control.md) ·
+[최신 검증](../../evidence/original-operating-control-2026-11-07.json).
 완료 순서는 **사고 복구 → P1 실제 GPU·정산 → 같은 설치 P2 → P3 배포 수용**이다.
 아래는 남은 수용 범위이며 기존 로컬 기능을 다시 구현하라는 목록이 아니다.
 
-이번에는 실제 CPU 중지/종료·제한 catalog10개·현재 runtime 복귀/seal을 완료했다.
+이번에는 새 실행의 실제 입력·packet2·holder/TLS/route를 준비하는 도중 v4 반환 생산자의 원래 호출 통로 누락을
+예약 전에 확인하고 구현했다. 기존 loopback mTLS/현재 권한·원래 Node/issuer·중앙 심사/claim을 재사용한다.
+GPU·bootstrap/S1·예약은0이며 임시4객체 UID 정리/quota0·미예약 Draft/배치·중앙35테이블 동일을 확인했다.
+새 route slot2는 다음 실행 준비로 보존했다. 변경 코드의 실제 공급/설치본 확인은 아직이다.
+관련23전체파일808수집/실행/통과·신규70을 수용했다. 환경 준비 오류와 같은 코드의 전체파일 재검증은
+최신 검증에 구분했고 예비/중복은 합산하지 않았다. 전체 저장소 회귀는 아직이다.
+다음은 같은 Draft/profile/route의 원래 수명과 예약 전 S1→정상 GPU/비영 정산이다.
+
+직전에는 실제 CPU 중지/종료·제한 catalog10개·현재 runtime 복귀/seal을 완료했다.
 새 API/worker는 Ready/restart0이며 옛 미사용 권한은 원래10개 중 잔존8개만 UID/RV로 철회했다.
 같은 프로젝트/자원의 정책 기한 CAS4→5·새 Draft `7fc3769c`와 배치 `813ba17e/generation1`의 공식 검사를 수용했다.
 CLI25명령 중24 exit0/예상 일반 사용자 Forbidden1이다. 최종35테이블 중29개는 동일하고
@@ -54,8 +62,9 @@ source119·원래 S1 24,576바이트/차단·기존 설치를 보존했고 GPU�
 
 다음 개발·시험:
 
-1. 새 Draft/profile과 한 원래 paired/native·독립 관측 수명을 연결한다. 예약 전에 내구 S1·이미지·현재 권한/
-   유지보수를 확인하고 같은 실행의 정상 사용자 GPU·비영 정산으로 진행한다. 완료한 gateway 인계는 반복하지 않는다.
+1. 새 운영 반환 제어 코드의 offline 공급/설치본 검증 뒤 같은 Draft/profile/route와 원래 paired/native·독립 관측 수명을
+   연결한다. 예약 전 내구 S1·현재 권한/이미지를 확인하고 같은 실행의 정상 GPU·비영 정산으로 진행한다.
+   미기동 준비 자료는 보존하고 변경 설치/current에 맞춘 입력을 사용한다. 완료한 gateway/권한 인계나 종결 attempt는 반복하지 않는다.
 2. 완료한 사고 접수/source 검증·HTTP 보정·보존/결정·파일 차단·source 회전·driver/reset/reboot를 반복하지 않는다.
    원래 attempt를 다시 실행하지 않고 정상 수용은 새 실행 ID로 수행한다.
 3. 다른 Unknown에는 이 결과를 대입하지 않는다. 표식·참조·빈 이력·Pod/parent 부재·timeout은 반환 권한이 아니다.

@@ -419,7 +419,8 @@ def inputs(value):
             + (" gsp_origin_observation" if "gsp_origin_observation" in value else "")
             + (" rm_history_observation" if "rm_history_observation" in value else "")
             + (" gsp_observer" if "gsp_observer" in value else "")
-            + (" observation_control" if "observation_control" in value else ""),
+            + (" observation_control" if "observation_control" in value else "")
+            + (" operating_control" if "operating_control" in value else ""),
             # Driver and source identities are trusted startup inputs, never RPC facts.
         )
         check(
@@ -452,6 +453,9 @@ def inputs(value):
         from gpu_platform_agent.runtime_gsp_origin import opt_in
 
         opt_in(value)
+        from gpu_platform_agent.runtime_operating_control import opt_in as operating_control
+
+        operating_control(value)
         binding = WorkloadBinding.model_validate(value["binding"])
         plan = allocation.intent_plan(value["allocation_plan"])
         check(
@@ -581,12 +585,16 @@ class OriginalGPUHostExecution:
             self.runtime, self.target = runtime, _target(self.value)
             check(runtime.host.plan.scope == self.target.scope)
             runtime.bind_execution(self)  # Retain before source/image/connection IO.
-            if "observation_control" in self.value:
+            if {"observation_control", "operating_control"} & self.value.keys():
                 from gpu_platform_agent.runtime_observation_lifetime import (
                     OriginalObservationLifetime,
                 )
 
-                self.observation = OriginalObservationLifetime(self.value["observation_control"])
+                operating = "operating_control" in self.value
+                self.observation = OriginalObservationLifetime(
+                    self.value["operating_control" if operating else "observation_control"],
+                    operating=operating,
+                )
                 self._retain("observation", self.observation)  # BEFORE FD/TLS/partial startup.
                 self.observation.open()
             self.source = RuntimeAllocationSource(self.value["source"])

@@ -2,7 +2,10 @@
 
 ## 2026-11-07 현재 안내
 
-현재는 [실제 gateway 복귀와 새 사용자 초안](../../design/gateway-current-scope-activation.md)까지 수용했다.
+현재는 [원래 운영 반환 제어 연결](../../design/original-operating-control.md)을 구현했다.
+실제 새 실행 입력/holder/TLS 검증 중 누락을 예약 전에 확인했고 임시4객체를 정리·중앙35테이블을 보존했다.
+변경 코드의 실제 공급·새 bootstrap/S1·GPU·예약/정산은 아직이다. 다음은 공급/설치본 확인과 같은 실행의 정상 수용이다.
+앞선 [실제 gateway 복귀와 새 사용자 초안](../../design/gateway-current-scope-activation.md)은 수용했다.
 중앙/gateway3e2de0ec·schema068이며 새 CPU2 Ready/restart0·제한 권한/원래 UID 철회·정책 기한4→5·
 새 미예약 Draft/배치 검사를 확인했다. 다음은 새 실행의 원래 native/독립 관측 수명과 정상 GPU·비영 정산 P1이다.
 같은 설치 P2·P3/고정RC는 남아 있다. 현재 착수점은 [최신 상태](../../design/status.md)와

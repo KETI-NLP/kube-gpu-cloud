@@ -317,40 +317,80 @@ class OriginalGPUHostService:
         check(issuer.node is node and issuer.creation_lease.owner is self.runtime.owner)
         return node, (plan, assembly, member, plan.source, control, first, first.bound, issuer)
 
-    def observation_control(self, context, *, authorize):
+    def _operating_control_current(self, node, context):
+        from gpu_platform_agent.runtime_gpu_host_execution import OriginalGPUHostExecution
+        from gpu_platform_agent.runtime_gpu_operating_sources import OriginalGPUOperatingSources
+        from gpu_platform_agent.runtime_operating_control import opt_in
+
+        execution = self.runtime.execution
+        check(type(execution) is OriginalGPUHostExecution)
+        execution._local()
+        check(execution.gpu is self and opt_in(execution.value))
+        retained = execution.observation
+        check(retained is not None and retained.operating and retained.context is context)
+        check(retained.value == execution.value["operating_control"])
+        retained.current(
+            allow_draining=True
+        )  # Finish accepted requests before close, not cancellation.
+        source = self.lease.owner.gpu_release_sources
+        check(type(source) is OriginalGPUOperatingSources and source.owner is self.lease.owner)
+        issuer = node.handler.authority.gpu_allocation_issuer
+        check(issuer.driver_lifecycle is None and issuer.operating_policy is not None)
+        check(issuer.operating_policy is issuer._operating_policy_pin)
+        check(source.source is issuer.operating_policy.source)
+        check(
+            canonical(node.handler.authority.journal.state()["gpu_operating_policy"])
+            == issuer.operating_policy.raw
+        )
+        # This is original composition, not a new admission/source-live gate on
+        # stopping an Owned lifetime. Each existing native/producer/claim path
+        # still performs its own current rights/source/receipt checks.
+
+    def observation_control(self, context, *, authorize, operating=False):
         """Bind existing private mTLS to this service's ORIGINAL retained Node.
 
         Installation supplies TLS/current-peer authorization and owns accepted
-        connections. No listener, new credentials, extra execution operations,
-        discovery, native replay or global cleanup gate is installed here.
+        connections. The default remains observation-only. Explicit original
+        v4 control adds only its bounded end/raw/claim operations, never launch
+        or physical authority. No listener, discovery, replay or cleanup gate.
         """
         from gpu_platform_agent.runtime_control_transport import (
             OBSERVATION_REFERENCE,
             RuntimeControlServer,
         )
 
-        check(self.pid == os.getpid() and callable(authorize))
+        check(self.pid == os.getpid() and callable(authorize) and type(operating) is bool)
+        from gpu_platform_agent.runtime_operating_control import OPERATIONS
+
+        allowed = (
+            OPERATIONS
+            if operating
+            else {OBSERVATION_REFERENCE, "rm-history-finish-exited", "observation-flush"}
+        )
         with self.lease.owner.metadata:
             node, original = self._observation_node()
+            if operating:
+                self._operating_control_current(node, context)
 
         def current_peer(peer, target, custody, operation):
             # RuntimeControlServer already holds SAME creator metadata -> S1.
             # Never borrow service.lock/execution.lock in this callback.
-            check(
-                operation
-                in {OBSERVATION_REFERENCE, "rm-history-finish-exited", "observation-flush"}
-            )
+            check(operation in allowed)
             current_node, current = self._observation_node()
             check(
                 current_node is node and all(a is b for a, b in zip(current, original, strict=True))
             )
+            if operating:
+                self._operating_control_current(node, context)
             check(authorize(peer, target, custody, operation) is None)
             after_node, after = self._observation_node()
             check(after_node is node and all(a is b for a, b in zip(after, original, strict=True)))
+            if operating:
+                self._operating_control_current(node, context)
 
         return RuntimeControlServer(node, context, authorize=current_peer)
 
-    def observation_owner(self, listener, context, *, authorize, workers=4):
+    def observation_owner(self, listener, context, *, authorize, workers=4, operating=False):
         """Use the existing bounded scheduler, retaining only a socket duplicate.
 
         The installer owns the already-listening nonblocking TCP socket/TLS
@@ -360,7 +400,9 @@ class OriginalGPUHostService:
         from gpu_platform_agent.runtime_control_owner import RuntimeControlOwner
 
         return RuntimeControlOwner(
-            listener, self.observation_control(context, authorize=authorize), workers=workers
+            listener,
+            self.observation_control(context, authorize=authorize, operating=operating),
+            workers=workers,
         )
 
     def _serve(self):

@@ -10,7 +10,9 @@
 11월7일 원래 guard2의 UID/RV 철회와 새 scope11객체 설치를 완료했다.
 후속 [실제 gateway 복귀와 새 사용자 초안](gateway-current-scope-activation.md)에서 현재 runtime2 Ready/restart0,
 제한 권한10개·옛 잔존8 UID 철회·정책 기한4→5·새 미예약 Draft/배치 검사를 수용했다.
-현재 필수 순서는 그 새 실행의 원래 native/독립 관측 수명·예약 전 S1→새 정상 비영 GPU/다중노드 P1→
+후속 [원래 운영 반환 제어 연결](original-operating-control.md)에서 실제 시작 입력/holder/TLS 검증 중
+호출 통로 누락을 예약 전에 발견하고 구현했다. 임시4객체는 정리했고 새 bootstrap/S1·GPU·예약은0이다.
+현재 필수 순서는 변경 코드의 offline 공급/설치본 확인→그 새 실행의 원래 수명·예약 전 S1→정상 비영 GPU/다중노드 P1→
 같은 설치 P2→P3/고정RC다. 완료한 차단 철회·gateway 인계·권한 설치/철회와 사고/driver 연구를 반복하지 않는다.
 
 ## v0.829 후속 이력 원래 파일 차단 뒤 현재 재수용 연결

@@ -44,6 +44,12 @@ def packet(inputs):
         and "driver_probe_code" not in value
         and "driver_probe_sha256" not in value
     )
+    check(not ({"observation_tls", "operating_tls"} <= value.keys()))
+    if "operating_tls" in value:
+        native.observation_tls_inputs(value["operating_tls"], operating=True)
+        from gpu_platform_agent.runtime_operating_control import execution_policy
+
+        execution_policy(value["template"]["execution"])
     if "observation_tls" in value:
         native.observation_tls_inputs(value["observation_tls"])
     if "bootstrap_connect_address" in value:

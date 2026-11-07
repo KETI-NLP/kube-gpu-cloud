@@ -73,7 +73,8 @@ def _declaration(value, *, identity_pending):
         + (" gsp_origin_observation" if "gsp_origin_observation" in value else "")
         + (" rm_history_observation" if "rm_history_observation" in value else "")
         + (" gsp_observer" if "gsp_observer" in value else "")
-        + (" observation_control" if "observation_control" in value else ""),
+        + (" observation_control" if "observation_control" in value else "")
+        + (" operating_control" if "operating_control" in value else ""),
         # The only optional authoring recipe resolves before writable startup.
         # Full bound execution never accepts this field.
     )
@@ -107,6 +108,9 @@ def _declaration(value, *, identity_pending):
     from gpu_platform_agent.runtime_gsp_origin import opt_in
 
     opt_in(value)
+    from gpu_platform_agent.runtime_operating_control import opt_in as operating_control
+
+    operating_control(value)
     shape(value["allocation_plan"], PLAN_FIELDS)
     allocation.resource_plan(value["allocation_plan"])
     rpc = value["rpc"]

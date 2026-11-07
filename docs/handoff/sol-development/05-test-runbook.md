@@ -1,6 +1,49 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-07 현재 실제 gateway 복귀와 새 사용자 초안
+## 2026-11-07 현재 원래 운영 반환 제어 연결
+
+[계약·실제 준비·실패 구분](../../design/original-operating-control.md) ·
+[최종 검증](../../evidence/original-operating-control-2026-11-07.json).
+실제 입력/packet2·holder/TLS·새 route slot2/webhook coverage를 예약 전에 검증했고,
+통로 누락을 구현하기 전 임시4객체를 UID/RV로 정리했다. 중앙35테이블과 새 미예약 Draft/profile은 같다.
+실제 bootstrap/S1·GPU·예약·정산은0이며 로컬 제어/원장 회귀를 실제 GPU 수용으로 세지 않는다.
+
+관련23전체파일 최종 고유 **808수집/808실행/808통과·신규70**, 실패/오류/skip/중복0이다.
+transport의325통과/환경 준비 오류20은 원래 exit1로 보존하고, 해당 전체파일20개를 아래 환경 보정으로
+같은 코드에서 재수집/실행/통과했다. 예비 결과·중복 실행을 합산하지 않는다. 최종2,375 source SHA와
+새 `/tmp` PG 종료·Ruff/format12·mypy10을 확인했다. 전체 저장소 수집/전수는 미실행이다.
+
+원래 Go oracle을 쓰는 시험은 보존된 offline module/build cache를 명시한다. 기본 빈 cache의
+`module lookup disabled by GOPROXY=off`와 정상 cache의 동일 oracle 빌드 exit0은 별도 보존한다.
+긴 TMPDIR/pytest 기본 하위 경로는 AF_UNIX 길이를 넘길 수 있으므로 짧은 새 `/tmp` basetemp를 사용한다.
+이 환경 보정은 단언/제품 guard/잠금파일 변경·온라인 다운로드·시험 제외가 아니다.
+
+```bash
+# 아래 cache가 실제 보존된 환경에만 적용한다. 없는 경로를 빈 cache로 대체하지 않는다.
+gp_operating_tmp=$(mktemp -d /tmp/gpo.XXXXXXXX)
+GPU_PLATFORM_NATIVE_GO_MODCACHE="$PWD/.local/regression-cache/go-mod" \
+GPU_PLATFORM_NATIVE_GO_BUILD_CACHE="$PWD/.local/gp-native-fd-go-cache.e3T0skCz/cache" \
+GOTMPDIR="$PWD/.local/regression-cache/go-work" \
+GOENV=off GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off GOMAXPROCS=2 \
+TMPDIR="$gp_operating_tmp" PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 \
+PYTHONPATH=. KUBECONFIG="$gp_operating_tmp/no-cluster" DOCKER_HOST="unix://$gp_operating_tmp/no-docker" \
+  .local/regression-python-system/bin/python -B -m pytest -q -p no:cacheprovider \
+  --basetemp="$gp_operating_tmp/p" \
+  tests/test_runtime_original_operating_frame.py tests/test_runtime_operating_control.py \
+  tests/test_runtime_original_observation_frame.py tests/test_runtime_original_installer_port.py \
+  tests/test_runtime_original_installer_startup.py tests/test_runtime_observation_lifetime.py \
+  tests/test_runtime_service_observation_control.py tests/test_runtime_control_transport.py \
+  tests/test_runtime_gpu_host_service.py tests/test_runtime_gpu_node.py \
+  tests/test_runtime_gpu_host_execution.py tests/test_runtime_member_resolution.py \
+  tests/test_runtime_member_prepare.py tests/test_runtime_operating_member_path.py \
+  tests/test_runtime_gpu_operating_sources.py tests/test_runtime_first_observation_preflight.py \
+  tests/test_runtime_first_pilot_driver.py tests/test_runtime_gpu_operational_fact.py \
+  tests/test_runtime_allocation_publish.py tests/test_runtime_operating_review.py \
+  tests/test_operating_claim_release.py tests/test_serving_operating_settlement.py \
+  tests/test_operating_pair_integration.py
+```
+
+## 2026-11-07 직전 실제 gateway 복귀와 새 사용자 초안
 
 [실제 절차와 실패 재개](../../design/gateway-current-scope-activation.md) ·
 [검증](../../evidence/gateway-current-scope-activation-2026-11-07.json).

@@ -124,7 +124,7 @@ class OriginalInstallerPort:
                                 )
                             )
                         )
-                if operation == "observation":
+                if operation in {"observation", "operating"}:
                     from gpu_platform_agent.runtime_control_transport import result_valid
 
                     check(type(self.pending_observation) is bytes)
@@ -179,7 +179,7 @@ class OriginalInstallerPort:
             metadata_summary_valid(answer["original_FD_metadata"])
         elif operation == "observe-frontend":
             check(type(answer.get("original_child_exited")) is bool)
-        elif operation == "observation":
+        elif operation in {"observation", "operating"}:
             check(type(answer.get("request_sha256")) is str and type(answer.get("result")) is dict)
         elif operation == "stop":
             check(answer.get("original_child_exited") is True)
@@ -299,6 +299,20 @@ class OriginalInstallerPort:
         request = observation_request(request)
         self.pending_observation = canonical(request)
         return self._call("observation", request=request)
+
+    def operating(self, request):
+        """Explicit original v4 end/producer/claim request, never automatic replay.
+
+        A timeout keeps the same pending request/bytes. Current peer, original
+        v4 service and normal native/central checks are revalidated remotely.
+        """
+        from gpu_platform_agent.runtime_operating_control import request as validate
+
+        self._owner()
+        check(self.pending is None)
+        request = validate(request)
+        self.pending_observation = canonical(request)
+        return self._call("operating", request=request)
 
     def stop(self):
         answer = self._once("stop")

@@ -1,5 +1,10 @@
 # 현재 사고 복구 수용과 남은 정상 실행
 
+최신 [원래 운영 반환 제어 연결](original-operating-control.md)은 새 Draft의 실제 packet/holder/TLS 준비 중
+v4 반환 호출 통로 누락을 예약 전에 확인하고 구현했다. 임시4객체는 UID 정리·quota0이며 중앙35테이블은 같다.
+새 bootstrap/S1·GPU·예약/정산은0이다. 다음은 변경 코드의 offline 공급/설치본 확인과 같은 새 실행의 정상 수용이다.
+종결된 사고·gateway·권한 인계는 반복하지 않는다.
+
 최신 [실제 gateway 복귀와 새 사용자 초안](gateway-current-scope-activation.md)에서 새 scope로 인계·
 현재 runtime2 Ready/restart0·제한 권한10개와 옛 잔존8 UID 철회를 수용했다.
 같은 프로젝트/자원의 새 미예약 Draft/placement·정책 기한 CAS4→5·공식 검사도 통과했다.

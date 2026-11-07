@@ -154,6 +154,7 @@ class GPUNode:
                     "device-allow",
                     "device-deny",
                     "allocation-observe",
+                    "allocation-flush",
                     "allocation-close",
                     "allocation-close-retired",
                     "allocation-close-operational",
@@ -169,6 +170,7 @@ class GPUNode:
                     "release-operational",
                     "release-operational-recover",
                     "release-operational-review",
+                    "release-operational-flush",
                     "create",
                     "start",
                     "terminate",
@@ -186,6 +188,8 @@ class GPUNode:
                 return self._flush_observations(request)
             with self._creator_metadata(), h.authority.lease(h.native.target, "state"):
                 self._binding(request["target_sha256"], request["custody_sha256"])
+                if op == "allocation-flush":
+                    return self.flush_allocation() | {"operation": op, "native_invoked": False}
                 if op == "rm-history-finish-exited":
                     from gpu_platform_agent.runtime_gpu_allocation import (
                         OriginalGPUAllocationIssuer,
@@ -215,6 +219,7 @@ class GPUNode:
                     "release-operational",
                     "release-operational-recover",
                     "release-operational-review",
+                    "release-operational-flush",
                 }:
                     from gpu_platform_agent.runtime_gpu_operational_fact import (
                         OriginalGPUOperationalReleaseFactIssuer,
@@ -230,6 +235,8 @@ class GPUNode:
                         if op == "release-operational"
                         else issuer.retain_review()
                         if op == "release-operational-review"
+                        else issuer.flush()
+                        if op == "release-operational-flush"
                         else issuer.recover()
                     )
                     return result | {"operation": op, "native_invoked": False}

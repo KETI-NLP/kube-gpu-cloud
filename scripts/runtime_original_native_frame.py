@@ -53,12 +53,13 @@ from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.allocation_lifecycle import NodeScope
 
 OBSERVATION_TLS = "gpu-platform-original-installer-observation-tls/v1"
+OPERATING_TLS = "gpu-platform-original-installer-operating-tls/v1"
 OBSERVATION_OPERATIONS = frozenset(
     {"observation-reference", "rm-history-finish-exited", "observation-flush"}
 )
 
 
-def observation_tls_inputs(value):
+def observation_tls_inputs(value, *, operating=False):
     """Pure private bootstrap material, not certificate issuance or source authority."""
     from cryptography import x509
     from cryptography.hazmat.primitives.serialization import Encoding
@@ -69,7 +70,8 @@ def observation_tls_inputs(value):
         value,
         "profile ca_hex server_certificate_hex server_key_hex controller_certificate_hex controller_key_hex server_sha256 peer_sha256 hostname workers",
     )
-    stage_check(value["profile"] == OBSERVATION_TLS)
+    stage_check(type(operating) is bool)
+    stage_check(value["profile"] == (OPERATING_TLS if operating else OBSERVATION_TLS))
     stage_check(type(value["workers"]) is int and 1 <= value["workers"] <= 32)
     host = value["hostname"]
     stage_check(type(host) is str and 0 < len(host) <= 253)
@@ -151,6 +153,33 @@ def bind_original_observation(execution, tls, *, stage, write, stack, custody, c
     No default grant/provider, external address, certificate/source issuance or
     accounting. The original stack retains partial files/FDs before any effect.
     """
+    return _bind_original_control(
+        execution,
+        tls,
+        stage=stage,
+        write=write,
+        stack=stack,
+        custody=custody,
+        current=current,
+        operating=False,
+    )
+
+
+def bind_original_operating(execution, tls, *, stage, write, stack, custody, current):
+    """Explicit v4 original control, not physical/GSP observation or fallback."""
+    return _bind_original_control(
+        execution,
+        tls,
+        stage=stage,
+        write=write,
+        stack=stack,
+        custody=custody,
+        current=current,
+        operating=True,
+    )
+
+
+def _bind_original_control(execution, tls, *, stage, write, stack, custody, current, operating):
     from gpu_platform_agent.runtime_control_transport import RuntimeControlClient
     from gpu_platform_agent.runtime_gsp_origin import opt_in
     from gpu_platform_agent.runtime_observation_lifetime import (
@@ -158,16 +187,23 @@ def bind_original_observation(execution, tls, *, stage, write, stack, custody, c
         _context,
         retain_installation,
     )
+    from gpu_platform_agent.runtime_operating_control import PROFILE as OPERATING_CONTROL
+    from gpu_platform_agent.runtime_operating_control import execution_policy
     from gpu_platform_agent.runtime_rm_history_capture import CLIENT_STORAGE_PROFILE
     from gpu_platform_agent.scoped_runc import path_parts
 
     value = json.loads(canonical(execution))
-    stage_check("observation_control" not in value)
+    field = "operating_control" if operating else "observation_control"
+    stage_check(field not in value)
     if tls is None:
         return value, None, None
-    tls = observation_tls_inputs(tls)
-    stage_check(opt_in(value) and "gsp_observer" in value)
-    stage_check(value.get("rm_history_observation") == CLIENT_STORAGE_PROFILE)
+    tls = observation_tls_inputs(tls, operating=operating)
+    if operating:
+        execution_policy(value)
+    else:
+        stage_check("operating_control" not in value)
+        stage_check(opt_in(value) and "gsp_observer" in value)
+        stage_check(value.get("rm_history_observation") == CLIENT_STORAGE_PROFILE)
     path_parts(str(stage))
     stage_check(type(stack) is ExitStack and callable(write) and callable(current))
     stage_check(current() is None)
@@ -179,7 +215,7 @@ def bind_original_observation(execution, tls, *, stage, write, stack, custody, c
         "controller_certificate",
         "controller_key",
     ):
-        leaf = "observation-" + name + ".pem"
+        leaf = ("operating-" if operating else "observation-") + name + ".pem"
         raw = bytes.fromhex(tls[name + "_hex"])
         write(leaf, raw)  # Existing tmpfs dirfd/O_EXCL/fsync/current writer.
         files[name] = dict(path=str(Path(stage) / leaf), sha256=hashlib.sha256(raw).hexdigest())
@@ -203,8 +239,8 @@ def bind_original_observation(execution, tls, *, stage, write, stack, custody, c
     listener.listen(8)
     listener.setblocking(False)
     info = os.fstat(listener.fileno())
-    value["observation_control"] = dict(
-        profile=PROFILE,
+    value[field] = dict(
+        profile=OPERATING_CONTROL if operating else PROFILE,
         listener=dict(
             fd=listener.fileno(),
             device=info.st_dev,
@@ -232,6 +268,18 @@ def dispatch_original_observation(client, request, current):
     stage_check(type(client) is RuntimeControlClient and callable(current) and current() is None)
     result = client.dispatch(request)
     stage_check(current() is None)  # Failure cannot undo committed Raw/ACK or grant release.
+    result_valid(result, request)
+    return dict(request_sha256=digest(request), result=result)
+
+
+def dispatch_original_operating(client, request, current):
+    from gpu_platform_agent.runtime_control_transport import RuntimeControlClient, result_valid
+    from gpu_platform_agent.runtime_operating_control import request as validate
+
+    request = validate(request)
+    stage_check(type(client) is RuntimeControlClient and callable(current) and current() is None)
+    result = client.dispatch(request)
+    stage_check(current() is None)  # Lost reply cannot undo native/raw/claim effects.
     result_valid(result, request)
     return dict(request_sha256=digest(request), result=result)
 
@@ -1098,6 +1146,8 @@ def _main(v, stage_fd, stage_pin):
         execution["allocation_plan"]["allocation_id"] = str(uuid4())
         execution = bind_original_assets(execution, x)
         execution = bind_original_release_sources(execution, x["source_inputs"])
+        stage_check(not ({"observation_tls", "operating_tls"} <= v.keys()))
+        operating_enabled = "operating_tls" in v
         execution, observation_client, observation = bind_original_observation(
             execution,
             v.pop("observation_tls", None),
@@ -1107,6 +1157,16 @@ def _main(v, stage_fd, stage_pin):
             custody=custody,
             current=current,
         )
+        if operating_enabled:
+            execution, observation_client, observation = bind_original_operating(
+                execution,
+                v.pop("operating_tls"),
+                stage=stage,
+                write=write,
+                stack=stack,
+                custody=custody,
+                current=current,
+            )
         document["execution"] = execution
         native_root = prefix / "state/native-runc"
         with opened(str(native_root), directory=True) as existing:
@@ -1320,7 +1380,7 @@ def _main(v, stage_fd, stage_pin):
                         {"operation", "member"}
                         if op == "bind"
                         else {"operation", "request"}
-                        if op == "observation"
+                        if op in {"observation", "operating"}
                         else {"operation", "identity"}
                         if op in {"start", "restore", "restore-ready"}
                         else {"operation", "capability", "flush"}
@@ -1452,6 +1512,27 @@ def _main(v, stage_fd, stage_pin):
                             op,
                             **dispatch_original_observation(
                                 observation_client, command["request"], observation_current
+                            ),
+                        )
+                    elif op == "operating":
+                        assert operating_enabled and driver is not None and driver.start_attempted
+                        assert observation_client is not None and observation is not None
+
+                        def operating_current(original_driver=driver):
+                            review_native_access(upstream, v["executor_subject"], checks, gets)
+                            custody.current()
+                            view.current()
+                            manager_port._current()
+                            assert primary_pin(primary) == origin
+                            assert original_driver.manager is not None
+                            assert not original_driver.manager.observe()
+                            original_driver.manager.current()
+                            observation.current()
+
+                        answer(
+                            op,
+                            **dispatch_original_operating(
+                                observation_client, command["request"], operating_current
                             ),
                         )
                     elif op == "stop":

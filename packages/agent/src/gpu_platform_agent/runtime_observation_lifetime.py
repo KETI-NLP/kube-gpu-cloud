@@ -24,11 +24,14 @@ from gpu_platform_agent.scoped_runc import file_bytes, opened, path_parts
 PROFILE = "gpu-platform-original-observation-control/v1"
 
 
-def inputs(value):
+def inputs(value, *, operating=False):
     """Pure closed installation declaration, not caller/RPC policy discovery."""
     value = json.loads(canonical(value))
     shape(value, "profile listener ca certificate key peer_sha256 workers")
-    check(value["profile"] == PROFILE)
+    from gpu_platform_agent.runtime_operating_control import PROFILE as OPERATING
+
+    check(type(operating) is bool)
+    check(value["profile"] == (OPERATING if operating else PROFILE))
     sha(value["peer_sha256"])
     check(type(value["workers"]) is int and 1 <= value["workers"] <= 32)
     listener = value["listener"]
@@ -41,6 +44,8 @@ def inputs(value):
     check(type(address[0]) is str and address[0] and "\0" not in address[0])
     check(type(address[1]) is int and 0 < address[1] < 65536)
     check(all(type(v) is int and v >= 0 for v in address[2:]))
+    if operating:
+        check(len(address) == 2 and address[0] == "127.0.0.1")
     for name in ("ca", "certificate", "key"):
         shape(value[name], "path sha256")
         path_parts(value[name]["path"])
@@ -80,12 +85,20 @@ def retain_installation(stack, execution, custody):
     The caller's ExitStack retains partial setup BEFORE opening any new FD.
     TLS paths stay in its existing custody, including across the child gate.
     """
-    if "observation_control" not in execution:
+    if not ({"observation_control", "operating_control"} & execution.keys()):
         return None
     from gpu_platform_agent.runtime_host_owned_command import _Custody
 
     check(type(stack) is ExitStack and type(custody) is _Custody)
-    value = inputs(execution["observation_control"])
+    check(not ({"observation_control", "operating_control"} <= execution.keys()))
+    operating = "operating_control" in execution
+    if operating:
+        from gpu_platform_agent.runtime_operating_control import opt_in
+
+        check(opt_in(execution))
+    value = inputs(
+        execution["operating_control" if operating else "observation_control"], operating=operating
+    )
     custody.current()
     for name in ("ca", "certificate", "key"):
         declared = value[name]
@@ -97,7 +110,7 @@ def retain_installation(stack, execution, custody):
         else:
             raw = custody.retain(declared["path"], 65536)
             check(hashlib.sha256(raw).hexdigest() == declared["sha256"])
-    retained = OriginalObservationLifetime(value)
+    retained = OriginalObservationLifetime(value, operating=operating)
     stack.callback(retained.close)
     retained.open()
     custody.current()
@@ -113,8 +126,9 @@ class OriginalObservationLifetime:
     process and original custody alive rather than timing out into cleanup.
     """
 
-    def __init__(self, value):
-        self.value = inputs(value)
+    def __init__(self, value, *, operating=False):
+        self.value = inputs(value, operating=operating)
+        self.operating = self.operating_pin = operating
         self.raw = canonical(self.value)
         self.pid = os.getpid()
         self.listener = self.context = self.owner = self.thread = None
@@ -147,6 +161,7 @@ class OriginalObservationLifetime:
 
     def _listener_current(self):
         check(os.getpid() == self.pid and not self.closed and canonical(self.value) == self.raw)
+        check(self.operating is self.operating_pin)
         check(self.listener is not None)
         assert self.listener is not None
         check(self.listener is self.listener_pin)
@@ -176,19 +191,41 @@ class OriginalObservationLifetime:
             def authorize(peer, target, custody, operation):
                 self._listener_current()
                 check(peer == self.value["peer_sha256"])
+                from gpu_platform_agent.runtime_operating_control import (
+                    OPERATIONS,
+                    permission_operation,
+                )
+
                 check(
                     operation
-                    in {OBSERVATION_REFERENCE, "rm-history-finish-exited", "observation-flush"}
+                    in (
+                        OPERATIONS
+                        if self.operating
+                        else {
+                            OBSERVATION_REFERENCE,
+                            "rm-history-finish-exited",
+                            "observation-flush",
+                        }
+                    )
                 )
                 check(node.handler.authority.current_reader is permissions)
                 check(permissions.remote is remote and permissions.peer_sha256 == original_peer)
                 # Explicit installer delegation to the SAME current operator.
-                # Existing state/Owned policy allows forensic observation, not
-                # new Create or physical return. Fresh nonce; no cached grant.
-                permissions.authorize(original_peer, target, custody, "state")
+                # Native cleanup keeps its exact operation; metadata reuses
+                # state/Owned. No Create/Start or physical backend delegation.
+                # Fresh nonce/current operator checks, never a cached grant.
+                permissions.authorize(
+                    original_peer,
+                    target,
+                    custody,
+                    permission_operation(operation) if self.operating else "state",
+                )
 
+            options = dict(authorize=authorize, workers=self.value["workers"])
+            if self.operating:
+                options["operating"] = True
             self.owner = self.owner_pin = service.observation_owner(
-                self.listener, self.context, authorize=authorize, workers=self.value["workers"]
+                self.listener, self.context, **options
             )
         self.thread = self.thread_pin = threading.Thread(target=self._serve, daemon=False)
         self.thread.start()
@@ -203,7 +240,8 @@ class OriginalObservationLifetime:
         except Exception:
             self.failed = True  # Never retain/print private exception text.
 
-    def current(self):
+    def current(self, *, allow_draining=False):
+        check(type(allow_draining) is bool)
         self._listener_current()
         check(self.context is self.context_pin)
         context_valid(self.context, server=True)
@@ -211,7 +249,8 @@ class OriginalObservationLifetime:
         check(self.owner is self.owner_pin and self.thread is self.thread_pin)
         if self.owner is not None:
             self.owner._current()
-            check(self.thread is not None and self.thread.is_alive() and not self.stop.is_set())
+            check(self.thread is not None and self.thread.is_alive())
+            check(allow_draining or not self.stop.is_set())
 
     def close(self):
         check(os.getpid() == self.pid)  # Before an inherited thread/lock/FD.
