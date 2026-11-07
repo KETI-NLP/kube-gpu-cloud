@@ -75,6 +75,28 @@ class ObserverOutboxReader:
             expected_event_head=head,
         )
         check(before["observer_ready"] and not before["terminal_observed"])
+        if published:
+            self.initialized(session, sequence, head_hash)
+        result = self._read_original(before, session, sequence, head_hash, published=published)
+        after = lifecycle.observe_session_ready(
+            self.api,
+            self.journal,
+            expected_subject=self.journal.header["expected_subject"],
+            expected_event_head=head,
+        )
+        check(before == after and self.journal.snapshot()["event_head"] == head)
+        return result
+
+    def _read_original(self, before, session, sequence, head_hash, *, published):
+        """Read-only primitive; the original caller owns NRI pre/post checks.
+
+        It still rechecks exec permission, actual subject and current publisher
+        identity before/after IO. No caller-provided boolean grants authority.
+        """
+        self._owner()
+        check(type(published) is bool and canonical(self.registered) == self.registration_pin)
+        check(self.code == inspect.getsource(publisher))
+        check(before["observer_ready"] and not before["terminal_observed"])
         item = self.journal.plan[lifecycle.SESSION_INDEX]
         lifecycle._authority(
             self.api,
@@ -93,7 +115,6 @@ class ObserverOutboxReader:
         )
         directory = str(Path(lifecycle.JOURNAL_ROOT) / before["source_id"] / "outbox")
         if published:
-            self.initialized(session, sequence, head_hash)
             check(self.publisher is not None)
             assert self.publisher is not None
             pub_api, pub_journal = self.publisher
@@ -174,13 +195,6 @@ print(json.dumps(result))
                     pub_api, pub_journal, pub_journal.snapshot()["event_head"]
                 )
             )
-        after = lifecycle.observe_session_ready(
-            self.api,
-            self.journal,
-            expected_subject=self.journal.header["expected_subject"],
-            expected_event_head=head,
-        )
-        check(before == after and self.journal.snapshot()["event_head"] == head)
         check(
             all(
                 result.get(k) == value

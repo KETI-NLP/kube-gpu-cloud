@@ -1,12 +1,28 @@
 # 04 남은 필수 작업과 완료 판정
 
 2026-11-08 · 실제 중앙·gateway 코드 `3e2de0ec` / v0.829 후속 / DB schema068.
-[현재 상태](../../design/status.md) · [관측 이미지 실제 공급](../../design/observer-capture-image-acceptance.md) ·
-[최신 검증](../../evidence/observer-capture-image-acceptance-2026-11-08.json).
-이번 기동 전 중단도 공식 종결했다. 완료 순서는 **P1 실제 사용자 GPU·정산 → 같은 설치 P2 → P3 배포 수용**이다.
+[현재 상태](../../design/status.md) · [현재 읽기 묶음과 실제 중단](../../design/original-observation-read-batch.md) ·
+[최신 검증](../../evidence/original-observation-read-batch-2026-11-08.json).
+이번 첫 bind 거절도 공식 종결했다. 완료 순서는 **P1 실제 사용자 GPU·정산 → 같은 설치 P2 → P3 배포 수용**이다.
 아래는 남은 수용 범위이며 기존 로컬 기능을 다시 구현하라는 목록이 아니다.
 
 ## 현재 바로 다음 작업
+
+새 group29ec9d89는 새 자격 수명과 긴 관측439/427초·NRI/publisher2의 현재 raw/headACK를 통과했다.
+그러나 준비 이후 중첩 조회 약156초로 첫 bind가 start_before보다38초 늦게 거절됐다. native activation/start·GPU0이다.
+이번 사고e029e362만 기존 원래 봉인·source 검증/별도 계정 원자 결정으로 종결했고 과거 Unknown·retirement는 보존했다.
+현재 검사를 제거하지 않고 원래 NRI 중첩7회를 읽기 묶음의 전후2회로 줄였다. 두 교차 라운드/실제 파일·prefix IO,
+현재 권한·UID/head·최종 graph와 매 native 효과의 새 검사는 그대로다. 실제 새 기동/시간 개선은 아직 수용하지 않았다.
+관련10전체파일449수집/실행/통과·신규36과 새 `/tmp` PG 종료를 확인했다. 초기 오류·예비·이전426은 미합산이다.
+전체 저장소 수집/회귀와 실제 새 장벽의 기동/GPU·정산은 아래 필수 작업으로 남는다.
+
+1. **이 읽기 묶음을 쓰는 새 실행의 실제 기동 시간과 정상 사용자 GPU 결과**를 수용한다.
+   같은 실행의 독립 raw/headACK·긍정적 종료/차단·기존 비영 usage/release·원장/Credit/예약·claim CAS까지 연결한다.
+   완료한 자격 준비·native986 설치/GET8·관측 이미지·source 회전·종결 사고·driver/reset은 반복하지 않는다.
+2. 지원 다중노드/ETA·실패/경쟁/재시작 P1을 닫고, 같은 설치 offline/TLS/분리DB·공식 API/CLI/worker 사용자 여정 P2,
+   비영 원장 포함 복원·고정 RC/전체 회귀·운영 runbook P3를 수용한다. 선택 기능을 추가하지 않는다.
+
+## 직전 관측 예산·이미지 공급 이력 — 현재 작업 아님
 
 실제 groupba699ceb의 NRI2는 backend6443에서 Ready를 통과했지만 고정100초가 publisher/현재성 검사 중 끝났다.
 GPU 기동0·원래 frame2 exit0/원문 보존·26 UID 정리 뒤 새 사고cfe56c54만 기존 source/별도 계정 결정으로 종결했다.
@@ -17,6 +33,8 @@ GPU 기동0·원래 frame2 exit0/원문 보존·26 UID 정리 뒤 새 사고cfe5
 변경 NRI canary 이미지는 두 노드에 공급·캐시32 SHA/기존 이미지 보존·CPU smoke2/정확 UID10 정리를 완료했다.
 중앙35테이블/source119/S1/GET8/route/보호자료는 같고 새 pytest0·직전426 미합산이다. publisher는 새 plan의
 embedded code이므로 옛 publisher image150 때문에 교체가 필요하다는 이전 설명을 정정한다. 공급은 현재 미완료 티켓이 아니다.
+
+아래 당시 자격 수명 대조는 위 새 실행에서 완료했다. 정상 GPU/정산은 계속 미완료다.
 
 1. 새 원래 packet 자격 수명이 준비→그룹 deadline/drain을 포괄하는지 먼저 대조한다. 새 실행에서 실제 사용자 GPU
    계산·독립 raw/headACK·긍정적 종료/차단·기존 비영 usage/원장/Credit/예약·claim CAS를 한 번에 수용한다.

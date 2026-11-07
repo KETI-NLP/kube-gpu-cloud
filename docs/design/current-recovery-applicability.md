@@ -1,5 +1,13 @@
 # 현재 사고 복구 수용과 남은 정상 실행
 
+2026-11-08 최신: [실제 기동 창 이후 첫 bind 거절과 읽기 묶음](original-observation-read-batch.md).
+group29ec9d89의 긴 관측/현재 rawACK는 통과했고 native GPU 전 첫 bind만 거절됐다. 사고e029e362를 원래 S1/종료·
+기존 source 각4기록/자기4KiB와 별도 개발 계정 결정aae8b88c로 종결했다. 예약GPU2/hold780μC·quota6만 반환했으며
+Unknown 이력·영구 retirement·물리 반환/정상 정산 false는 유지한다. 계정 분리는 독립된 사람의 심사가 아니다.
+다음은 중첩 NRI 읽기를 줄인 새 실행의 실제 시간·정상 GPU/비영 정산 P1→지원 장애/경쟁/재시작→같은 설치 P2/P3다.
+현재 권한/원문/headACK·두 교차 라운드·매 효과 전 재검사를 유지한다. 완료한 공급/source/GET8/driver·사고를 반복하지 않는다.
+아래는 이전 증분의 이력이다.
+
 2026-11-08 현재: groupba699ceb의 고정100초 중단을 사고cfe56c54/별도 계정·원자 결정으로 종결했다.
 Unknown 이력/영구 retirement·물리 반환/정상 정산 false를 유지했다. 관측 deadline+drain120/최대600과426통과 뒤
 [변경 canary 이미지 실제 두 노드 공급](observer-capture-image-acceptance.md)·CPU smoke2/UID10 정리도 완료했다.

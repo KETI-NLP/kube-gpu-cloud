@@ -26,6 +26,7 @@ from scripts.nri_s1_live_session_lifecycle import (
 )
 from scripts.render_nri_s1_live_session import NODE_SCOPED_IDENTITY, observer_service_account
 from scripts.runtime_first_kubelet import submitted_members
+from scripts.runtime_observation_read_batch import OriginalObservationReadBatch
 
 
 def check(value):
@@ -41,6 +42,7 @@ class LiveObservationReads:
     journal: LiveSessionLifecycleJournal
     read_runtime_ready: Callable[[], tuple[dict, dict]]
     read_published_prefix: Callable[[str, int, str], dict]
+    read_current_batch: OriginalObservationReadBatch | None = None
 
 
 def _graph(group, pods, boots):
@@ -66,6 +68,27 @@ def serving_observation_ready(
     Both source prefixes and original live observers are checked twice around
     the other node's reads. No timer releases Unknown or closes original actors.
     """
+    sessions: dict[str, Any] = {}
+    try:
+        return _serving_observation_ready(
+            owner,
+            read_pods,
+            read_lws,
+            group,
+            pods,
+            boots,
+            sources,
+            clock=clock,
+            sessions=sessions,
+        )
+    finally:
+        for session in sessions.values():
+            session.close()  # Read contexts only, never observer/native close.
+
+
+def _serving_observation_ready(
+    owner, read_pods, read_lws, group, pods, boots, sources, *, clock, sessions
+):
     clock = clock or (lambda: datetime.now(UTC))
     group, pods, boots = json.loads(canonical((group, pods, boots)))
     check(type(sources) is dict and len(sources) == 2 and set(sources) == set(boots))
@@ -190,17 +213,42 @@ def serving_observation_ready(
     current_graph()
     snapshots: dict[str, bytes] = {}
     ready = True
+    for uid, reads in sources.items():
+        batch = reads.read_current_batch
+        if batch is None:
+            continue
+        check(type(batch) is OriginalObservationReadBatch)
+        check(batch.api is reads.api and batch.journal is reads.journal)
+        check(canonical(batch.files.registered) == canonical(reads.registered))
+        try:
+            sessions[uid] = batch.begin()
+        except ObserverExitedBeforeReady:
+            ready = False
     for _round in range(2):
         for uid, reads in sources.items():
             pin, head = source_pins[uid]
             check(canonical((reads.binding, reads.registered)) == pin)
+            batch = reads.read_current_batch
+            combined = None
             try:
-                report = observe_session_ready(
-                    reads.api,
-                    reads.journal,
-                    expected_subject=reads.journal.header["expected_subject"],
-                    expected_event_head=head,
-                )
+                if batch is None:
+                    report = observe_session_ready(
+                        reads.api,
+                        reads.journal,
+                        expected_subject=reads.journal.header["expected_subject"],
+                        expected_event_head=head,
+                    )
+                else:
+                    if uid not in sessions:
+                        check(reads.journal.snapshot()["event_head"] == head)
+                        ready = False
+                        continue
+                    combined = sessions[uid].read()
+                    check(
+                        type(combined) is dict
+                        and set(combined) == {"report", "ready", "plan", "prefix"}
+                    )
+                    report = combined["report"]
             except ObserverExitedBeforeReady:
                 # The boolean barrier remains deny-only, while the explicit
                 # preparation driver surfaces the precise terminal diagnostic.
@@ -212,7 +260,10 @@ def serving_observation_ready(
                 ready = False
                 continue
             try:
-                receipt, plan = reads.read_runtime_ready()
+                if combined is None:
+                    receipt, plan = reads.read_runtime_ready()
+                else:
+                    receipt, plan = combined["ready"], combined["plan"]
             except ObserverExitedBeforeReady:
                 # The original may terminate DURING a nested checked read,
                 # not just at the first readiness observation above.
@@ -235,9 +286,12 @@ def serving_observation_ready(
                 and plan["registration_digest"] == report["registration_digest"]
             )
             try:
-                prefix = reads.read_published_prefix(
-                    receipt["session_id"], receipt["sequence"], receipt["head"]
-                )
+                if combined is None:
+                    prefix = reads.read_published_prefix(
+                        receipt["session_id"], receipt["sequence"], receipt["head"]
+                    )
+                else:
+                    prefix = combined["prefix"]
             except ObserverExitedBeforeReady:
                 check(canonical((reads.binding, reads.registered)) == pin)
                 check(reads.journal.snapshot()["event_head"] == head)
@@ -280,4 +334,14 @@ def serving_observation_ready(
                 and reads.journal.snapshot()["event_head"] == head
             )
         current_graph()
+    for session in sessions.values():
+        try:
+            session.finish()
+        except ObserverExitedBeforeReady:
+            ready = False
+    for uid, reads in sources.items():
+        pin, head = source_pins[uid]
+        check(canonical((reads.binding, reads.registered)) == pin)
+        check(reads.journal.snapshot()["event_head"] == head)
+    current_graph()
     return bool(ready)

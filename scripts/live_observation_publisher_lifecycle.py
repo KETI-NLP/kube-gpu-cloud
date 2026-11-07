@@ -269,14 +269,45 @@ def running(api, journal, expected_head):
     return live
 
 
+class PublisherAbsentBeforeDelete(ValueError):
+    """Original object vanished at the transport's pre-effect read; no DELETE sent."""
+
+    def __init__(self, item, object_uid):
+        super().__init__("LivePublisherAbsentBeforeDelete")
+        self.path, self.uid = relay.path(item), object_uid
+
+
 def delete_next(api, journal, expected_head):
-    return relay.delete_next(api, journal, expected_head)
+    try:
+        return relay.delete_next(api, journal, expected_head)
+    except PublisherAbsentBeforeDelete as vanished:
+        # A second fresh read may race controller deletion after DeleteIntent.
+        # Record observed absence only, never invent a DELETE reply or retry it.
+        relay.current_plan(journal)
+        states, _, head = journal.state()
+        matches = [
+            i
+            for i, s in enumerate(states)
+            if s["response"] is not None
+            and not s["absent"]
+            and relay.path(journal.items[i]) == vanished.path
+            and s["response"]["uid"] == vanished.uid
+        ]
+        check(len(matches) == 1)
+        index = matches[0]
+        check(states[index]["delete_intent"])
+        item = journal.items[index]
+        api.current(journal.plan["target"], item, "get")
+        check(api.optional(item) is None)
+        journal.record(journal.event("Absent", index, uid=vanished.uid), head)
+        return journal.snapshot()
 
 
 class PublisherKubernetes(relay.RelayKubernetes):
     def delete(self, item, object_uid):
         row = self.optional(item)
-        check(row is not None)
+        if row is None:
+            raise PublisherAbsentBeforeDelete(item, object_uid)
         pin = relay.safe_object(item, row)
         check(pin["uid"] == object_uid)
         options = {

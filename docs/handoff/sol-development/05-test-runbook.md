@@ -1,5 +1,30 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## 2026-11-08 원래 관측 읽기 묶음과 기동 창 이후 bind 거절
+
+[계약·실제/로컬·다음](../../design/original-observation-read-batch.md) ·
+[검증](../../evidence/original-observation-read-batch-2026-11-08.json).
+관련10전체파일 **449수집/449실행/449통과·신규36**, 실패/오류/skip/중복0·경고4·498.60초다.
+새 `/tmp` PostgreSQL에서 원래 파일/outbox/link·두 교차 장벽/준비·first-serving/pilot driver·publisher/base relay의
+전체 파일을 검증했다. source 현재 조회7→2·동일 실제 IO/응답·매 호출 재검사·두 라운드/다른 노드 확인,
+Pending→Ready/typed 종료·subject/권한·UID/head/policy/전송 오류·실패/완료 문맥·fork/thread·정리 부재/CAS 경쟁을 포함한다.
+새 읽기 묶음과 정리 경쟁 사례는 TEST 관측/host·로컬 SQLite/PG이며 실제 allocation/fence 권한이 아니다.
+
+초기8파일307의255통과/52 PG 기동 오류와 실행 중 source pin 변경을 보존했다. 다음10파일449의396통과/
+Pending을 예외로 기대한 TEST1실패/52 PG 오류도 보존했다. 기본 sandbox의 Unix 소켓 bind EPERM을 별도 새 `/tmp`로
+대조했고, 허용 환경의 새 fixture와 Pending false 계약의 TEST 단언을 보정해 전체10파일을 다시 검증했다.
+최종 source pin 불변·Ruff/format9파일·명시적 package base mypy7모듈·새 PG pidfile0을 확인했다.
+예비19/23·초기/직전426은 최종449에 합산하지 않는다. 전체 저장소 수집/전수는 아직이다.
+
+실제 긴 관측439/427초·현재 raw/headACK2쌍은 통과했지만 첫 bind는 start_before보다38초 늦게 거절됐다.
+원격 상세 예외가 없어 유일한 거절 원인은 단정하지 않는다. 원래 frame2 exit0/자격 제거·원문24,576바이트/
+NRI 소켓 stat·직접26 UID 정리와 system quota0을 확인했다. 실제 사용자 GPU·정상 비영 정산은0이다.
+이번 사고e029e362만 기존 공식 원래 봉인·source 각4기록/자기4KiB/free/destroy·별도 계정 결정으로 종결했다.
+예약GPU2/hold780μC·quota6만 반환하고 Unknown 이력·영구 retirement·물리 반환/정상 정산 false를 유지했다.
+중앙 복구 CLI40/exit0·결정35테이블 delta7/보존28·같은 키 재생/최종 조회 추가 쓰기0이다.
+자기 context 시험이나 계정 분리를 정상 사용자 GPU·독립된 사람의 심사로 바꾸지 않는다.
+다음은 새 읽기 묶음의 실제 기동 시간·같은 사용자 GPU/rawACK·종료/차단·기존 비영 정산→지원 P1→같은 설치 P2/P3다.
+
 ## 2026-11-08 변경 관측 이미지 실제 공급
 
 [계약·정정·다음](../../design/observer-capture-image-acceptance.md) ·

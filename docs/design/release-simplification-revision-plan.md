@@ -1,5 +1,15 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## 현재 실제 기동 창 지연과 읽기 묶음 — 2026-11-08
+
+[계약·실제/로컬·다음](original-observation-read-batch.md) · [검증](../evidence/original-observation-read-batch-2026-11-08.json).
+새 자격 수명·실제 긴 NRI/publisher의 현재 rawACK는 통과했지만 중첩 읽기로 첫 bind가 기동 창 뒤 거절됐다.
+실제 원래 종료/원문 보존·이번 사고e029e362만 기존 원자 결정으로 종결했으며 정상 GPU/비영 정산은0이다.
+권한·UID/head·두 교차 라운드·매 효과 전 새 검사를 유지하면서 NRI 중첩7회를 전후2회로 묶는다.
+publisher 정리 중 두 GET 사이 소멸도 가짜 DELETE 응답 없이 현재 부재/CAS만 기록한다.
+다음은 이 경로의 새 실제 시간과 정상 사용자 GPU·비영 정산→지원 P1→같은 설치 P2/P3·전체 회귀다.
+완료한 공급/GET8·source 회전·사고/driver 작업은 반복하지 않는다. 아래는 이전 증분 이력이다.
+
 ## 현재 관측 수명 보완과 실제 공급 — 2026-11-08
 
 [관측 예산](observation-capture-budget.md)의 관련426통과 후 [두 노드 변경 이미지 공급](observer-capture-image-acceptance.md)을 완료했다.

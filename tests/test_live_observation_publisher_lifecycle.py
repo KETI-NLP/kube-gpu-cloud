@@ -287,3 +287,70 @@ def test_transport_cleanup_uses_both_original_UID_and_fresh_RV(prepared, replace
     else:
         api.delete(item, uid)
         assert calls[0][1]["preconditions"] == dict(uid=uid, resourceVersion="123")
+
+
+@pytest.mark.parametrize("fault", [None, "replacement", "permission", "transport", "head"])
+def test_pre_delete_absence_race_records_only_actual_absence_without_fake_reply(prepared, fault):
+    api, j = API(), journal(prepared)
+    try:
+        create_all(j, api)
+        item = j.items[-1]
+        path = relay.path(item)
+        original_row = copy.deepcopy(api.objects[path])
+        optional = api.optional
+        calls = 0
+
+        def racing(selected):
+            nonlocal calls
+            calls += 1
+            if calls == 2:
+                api.objects.pop(path)
+                return None
+            if calls == 3:
+                if fault == "replacement":
+                    row = copy.deepcopy(original_row)
+                    row["metadata"]["uid"] = str(uuid4())
+                    api.objects[path] = row
+                elif fault == "transport":
+                    raise TimeoutError("TEST GET lost, not absence")
+                elif fault == "head":
+                    # Real competing SQLite CAS record; never let stale head win.
+                    j.record(j.event("Absent", 3, uid=original_row["metadata"]["uid"]), head(j))
+            return optional(selected)
+
+        api.optional = racing
+
+        def delete(selected, uid):
+            try:
+                return module.PublisherKubernetes.delete(api, selected, uid)
+            finally:
+                if fault == "permission":
+                    api.permission = False
+
+        api.delete = delete
+        api._run = lambda *_args, **_kw: pytest.fail("No DELETE was sent before absence")
+        before = head(j)
+        if fault is None:
+            module.delete_next(api, j, before)
+            state = j.snapshot()["objects"][-1]
+            assert state["absent"] and state["delete_intent"] and not state["delete_reply"]
+            assert not j.snapshot()["allocation_or_fence_authority"]
+        else:
+            with pytest.raises((ValueError, TimeoutError)):
+                module.delete_next(api, j, before)
+            assert not j.snapshot()["objects"][-1]["delete_reply"]
+        # Persisted original outcome survives reopen; not another DELETE effect.
+        final = j.snapshot()
+        j.close()
+        j = journal(prepared)
+        assert j.snapshot() == final
+    finally:
+        j.close()
+
+
+def test_transport_pre_delete_absence_is_typed_and_never_calls_DELETE(prepared):
+    api = module.PublisherKubernetes.__new__(module.PublisherKubernetes)
+    api.optional = lambda _: None
+    api._run = lambda *_args, **_kw: pytest.fail("No DELETE on absent object")
+    with pytest.raises(module.PublisherAbsentBeforeDelete):
+        api.delete(prepared[1]["objects"][0], str(uuid4()))

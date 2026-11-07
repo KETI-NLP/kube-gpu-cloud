@@ -1,13 +1,38 @@
 # 공용 GPU 플랫폼 현재 개발 상태
 
 2026-11-08 · 실제 중앙·gateway 코드 `3e2de0ec` / v0.829 후속 / DB schema068.
-첫 팀 사용 배포판은 **미완료**다. 고정100초 관측 수명을 보완하고 변경 이미지를 실제 두 노드에 공급했다.
-현재 필수 작업은 **새 실행 자격 수명 대조 → 같은 실행의 P1 정상 사용자 GPU·비영 정산 수용**이다.
+첫 팀 사용 배포판은 **미완료**다. 실제 긴 수명 관측과 현재 raw/headACK는 통과했지만 첫 bind가 기동 창 뒤 거절됐다.
+현재 필수 작업은 **중복 읽기를 줄인 새 실행의 실제 시간 → 같은 P1 정상 사용자 GPU·비영 정산 수용**이다.
 [남은 전체 범위](../handoff/sol-development/04-remaining-work.md) ·
-[관측 이미지 공급·정정·다음](observer-capture-image-acceptance.md) ·
-[최신 검증](../evidence/observer-capture-image-acceptance-2026-11-08.json).
+[현재 읽기 묶음·실제 중단·다음](original-observation-read-batch.md) ·
+[최신 검증](../evidence/original-observation-read-batch-2026-11-08.json).
 
-## 이번 실제 두 노드 관측 이미지 공급
+## 이번 실제 장벽 지연과 읽기 묶음 보완
+
+새 group29ec9d89/attempt6865d783는 자격1,800초/필요1,380초를 대조했고 실제 NRI2/publisher2의 현재 raw/headACK를 통과했다.
+관측 예산은439/427초·제한 수명 정상 종료/exit0이었다. 준비151.101초 뒤 첫 bind까지 약156초의 중첩 조회가 더 걸렸고,
+start_before보다38초 늦게 bind가 거절됐다. 원격 상세 예외가 없어 이것이 유일한 거절 원인이라고 단정하지 않는다.
+native activation/start·정상 사용자 GPU·비영 정산은0이다. 권한/driver 문제나 관측100초 만료로 되돌리지 않는다.
+
+두 교차 노드 라운드와 helper/local/publisher 실제 읽기, 현재 subject/권한·UID/spec·등록/raw/headACK 검사는 유지한다.
+같은 원래 source의 중첩 NRI7회를 읽기 묶음의 전후2회로 줄였고 paired Ready 한 번은28→4회다.
+매 native 효과마다 새로 검사한다. PID/thread·정책/head pin·최대2읽기·실패/완료 문맥 재사용 거절·Pending/typed 종료
+false와 다른 노드/현재 graph 검사를 유지한다. 실제 시간 개선·새 GPU 성공은 아직 수용하지 않았다.
+실제 publisher 정리의 두 GET 사이 소멸도 typed 미전송 예외→현재 부재/CAS만 기록하며 가짜 DELETE 성공이나 재시도는 없다.
+
+관련10전체파일 **449수집/449실행/449통과·신규36**, 실패/오류/skip/중복0·경고4·498.60초다.
+초기307의255통과/52 PG 기동 오류와 수집 후 pin 변경, 다음449의396통과/1 TEST 실패/52 PG 오류를 별도 보존·미합산했다.
+Unix socket bind의 sandbox EPERM을 새 `/tmp` 대조로 확인했고, 허용 환경의 새 PG와 Pending false 계약의 TEST 단언만 보정했다.
+Ruff/format9·mypy7모듈·PG pidfile0을 확인했다. 전체 저장소 수집/전수는 아직이며 이전426·예비19/23은 합산하지 않는다.
+
+원래 frame2 exit0/자격 제거·S1 24,576바이트 불변·NRI socket stat·직접26 UID 정리/system quota0을 확인했다.
+이번 사고e029e362만 공식 접수/원래 S1 봉인·기존 source 각4기록/자기4KiB/free/destroy·별도 계정 원자 결정aae8b88c로 종결했다.
+GPU예약2/hold780μC·연결quota6개만 반환했고 과거 Unknown·원래 영구 retirement·물리 반환/정상 정산 false는 유지한다.
+현재 설치/source119·기존 S1·GET8/route와 결정 재생 추가 쓰기0을 확인했다. 계정 분리는 독립된 사람의 심사가 아니다.
+지원 P1 다중노드/ETA·실패/경쟁/재시작→같은 설치 P2→P3/전체 회귀는 계속 필수다.
+완료한 공급·source 회전·종결 사고·GET8·driver/reset은 반복하지 않는다. 아래는 이전 증분의 이력이다.
+
+## 직전 실제 두 노드 관측 이미지 공급
 
 제품 소스a246350e의 wheel7개·소스/wheel/source-free 로컬 설치본986파일을 offline 대조했다.
 amd64/arm64의 새 tag 부재→공식 TLS import2·ACK/서버 exit0→no-hostPath CPU smoke2 exit0/restart0을 수용했다.

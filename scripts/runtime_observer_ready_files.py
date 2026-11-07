@@ -212,6 +212,35 @@ class RuntimeReadyFilesReader:
             expected_event_head=head,
         )
         check(before["observer_ready"] and not before["terminal_observed"])
+        result, helper_before = self._read_original(before)
+        after = lifecycle.observe_session_ready(
+            self.api,
+            self.journal,
+            expected_subject=self.journal.header["expected_subject"],
+            expected_event_head=head,
+        )
+        check(
+            before == after
+            and self.journal.snapshot()["event_head"] == head
+            and self._current_helper() == helper_before
+        )
+        check(
+            canonical((self.registered, self.helper, self.prefix, self.manifest_sha256)) == self.pin
+        )
+        return copy.deepcopy((result["ready"], result["plan"]))
+
+    def _read_original(self, before):
+        """Read-only primitive inside an original NRI before/after sandwich.
+
+        The checked batch owns that sandwich; this primitive returns no Ready
+        or native authority. Helper GET/exec rights and exact files are still
+        checked here, and the caller must recheck the returned helper pin.
+        """
+        self._owner()
+        check(
+            canonical((self.registered, self.helper, self.prefix, self.manifest_sha256)) == self.pin
+        )
+        check(before["observer_ready"] and not before["terminal_observed"])
         helper_before = self._current_helper()
         check(self.code == inspect.getsource(read_original_files))
         who = _unique_json(
@@ -269,18 +298,7 @@ class RuntimeReadyFilesReader:
             digest(result["ready"]) == before["ready_receipt_sha256"]
             and digest(result["plan"]) == before["socket_plan_sha256"]
         )
-        after = lifecycle.observe_session_ready(
-            self.api,
-            self.journal,
-            expected_subject=self.journal.header["expected_subject"],
-            expected_event_head=head,
-        )
-        check(
-            before == after
-            and self.journal.snapshot()["event_head"] == head
-            and self._current_helper() == helper_before
-        )
         check(
             canonical((self.registered, self.helper, self.prefix, self.manifest_sha256)) == self.pin
         )
-        return copy.deepcopy((result["ready"], result["plan"]))
+        return copy.deepcopy(result), helper_before

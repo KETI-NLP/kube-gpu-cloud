@@ -88,19 +88,34 @@ class LivePublisherLink:
     def read_published_prefix(self, session, sequence, head_hash):
         self.current()
         if not lifecycle.running(self.api, self.journal, self.journal.snapshot()["event_head"]):
-            return dict(
-                synchronized_prefix_current=False,
-                source_id=self.reader.registered["registration"]["source_id"],
-                epoch=self.reader.registered["registration"]["epoch"],
-                session_id=session,
-                sequence=sequence,
-                head_hash=head_hash,
-                uploaded=0,
-                local_ACK_writes=0,
-                accounting_eligible=False,
-                execution_enabled=False,
-            )
+            return self._pending_prefix(session, sequence, head_hash)
         result = self.reader.published(session, sequence, head_hash)
+        self.current()
+        return result
+
+    def _pending_prefix(self, session, sequence, head_hash):
+        return dict(
+            synchronized_prefix_current=False,
+            source_id=self.reader.registered["registration"]["source_id"],
+            epoch=self.reader.registered["registration"]["epoch"],
+            session_id=session,
+            sequence=sequence,
+            head_hash=head_hash,
+            uploaded=0,
+            local_ACK_writes=0,
+            accounting_eligible=False,
+            execution_enabled=False,
+        )
+
+    def _read_original_prefix(self, report, receipt):
+        """Same local AND central prefix inside the batch's NRI sandwich."""
+        self.current()
+        session, sequence, head = (receipt[k] for k in ("session_id", "sequence", "head"))
+        if not lifecycle.running(self.api, self.journal, self.journal.snapshot()["event_head"]):
+            return self._pending_prefix(session, sequence, head)
+        local = self.reader._read_original(report, session, sequence, head, published=False)
+        check(local["initialized_prefix_current"] is True)
+        result = self.reader._read_original(report, session, sequence, head, published=True)
         self.current()
         return result
 

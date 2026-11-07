@@ -1,0 +1,394 @@
+"""TEST Kubernetes/source/host; actual SQLite/policy reads, no GPU authority."""
+
+# ruff: noqa: F811
+import json
+import os
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
+from types import SimpleNamespace
+from uuid import uuid4
+
+import pytest
+from test_live_observation_publisher_lifecycle import live as running_status
+from test_runtime_live_publisher_link import linked, reader, ready_reader, scenario  # noqa: F401
+
+from scripts import nri_s1_live_session_lifecycle as lifecycle
+from scripts import runtime_serving_observation_barrier as barrier
+from scripts.runtime_observation_read_batch import OriginalObservationReadBatch
+
+
+@pytest.fixture
+def batch(linked, ready_reader):
+    s, files = linked, ready_reader
+    assert files.reads.journal is s.reader.reads.journal
+    s.link.dry_run()
+    for _ in range(4):
+        s.link.create_next()
+    running_status(s.api, s.journal)
+    s.link.read_runtime_ready = files.value
+    value = OriginalObservationReadBatch(files.value, s.link)
+    files.calls.clear()
+    s.reader.calls.clear()
+    return SimpleNamespace(value=value, files=files, linked=s, source=s.reader.reads)
+
+
+def count_ready(monkeypatch):
+    calls = []
+    original = lifecycle.observe_session_ready
+
+    def observe(*args, **kwargs):
+        calls.append(args[1].header["source_id"])
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(lifecycle, "observe_session_ready", observe)
+    return calls
+
+
+def test_same_exact_reads_and_checks_with_two_not_seven_NRI_sandwich_reads(batch, monkeypatch):
+    b = batch
+    calls = count_ready(monkeypatch)
+    report = lifecycle.observe_session_ready(
+        b.source.api,
+        b.source.journal,
+        expected_subject=b.source.journal.header["expected_subject"],
+        expected_event_head=b.source.journal.snapshot()["event_head"],
+    )
+    ready, plan = b.files.value()
+    prefix = b.linked.link.read_published_prefix(
+        ready["session_id"], ready["sequence"], ready["head"]
+    )
+    assert len(calls) == 7
+    expected = dict(report=report, ready=ready, plan=plan, prefix=prefix)
+    old_execs = sum(a[0] == "exec" for a, _ in b.files.calls + b.linked.reader.calls)
+    assert old_execs == 3
+    b.files.calls.clear()
+    b.linked.reader.calls.clear()
+    calls.clear()
+    assert b.value() == expected
+    assert len(calls) == 2
+    assert sum(a[0] == "exec" for a, _ in b.files.calls + b.linked.reader.calls) == old_execs
+    assert not b.value.reading
+    assert not prefix["accounting_eligible"] and not prefix["execution_enabled"]
+
+
+def test_two_cross_node_rounds_use_one_source_before_after_and_fresh_next_call(batch, monkeypatch):
+    b = batch
+    calls = count_ready(monkeypatch)
+    sources = dict(b.linked.reader.s.sources)
+    uid = b.source.binding["node"]["uid"]
+    sources[uid] = replace(
+        sources[uid],
+        read_current_batch=b.value,
+        read_runtime_ready=lambda: pytest.fail("must use original checked batch"),
+        read_published_prefix=lambda *_: pytest.fail("must use original checked batch"),
+    )
+    s = b.linked.reader.s
+    for _ in range(2):
+        calls.clear()
+        assert barrier.serving_observation_ready(
+            s.owner, s.read_pods, s.read_lws, s.group, s.pods, s.boots, sources
+        )
+        assert len(calls) == 2  # One begin+finish, not two per read round.
+        assert not b.value.reading
+    assert sum(a[0] == "exec" for a, _ in b.files.calls + b.linked.reader.calls) == 12
+
+
+@pytest.mark.parametrize("fault", ["subject", "permission", "observer", "helper", "publisher"])
+def test_previous_success_never_caches_authority_or_objects_for_another_call(batch, fault):
+    b = batch
+    assert b.value()["prefix"]["synchronized_prefix_current"]
+    if fault == "subject":
+        b.source.api.subject = "foreign"
+    elif fault == "permission":
+        b.source.api.allowed = False
+    elif fault == "observer":
+        b.source.api.objects[lifecycle._path(b.source.journal.plan[lifecycle.SESSION_INDEX])][
+            "status"
+        ]["containerStatuses"][0]["ready"] = False
+    elif fault == "helper":
+        b.files.pod["metadata"]["uid"] = str(uuid4())
+    else:
+        b.linked.api.permission = False
+    b.files.calls.clear()
+    b.linked.reader.calls.clear()
+    if fault == "observer":
+        # Same original, merely not ready: deny without private IO, not authority.
+        result = b.value()
+        assert not result["report"]["observer_ready"]
+        assert result["ready"] is result["plan"] is result["prefix"] is None
+        assert not b.files.calls and not b.linked.reader.calls
+    else:
+        with pytest.raises((ValueError, PermissionError)):
+            b.value()
+    assert not b.value.reading
+
+
+@pytest.mark.parametrize(
+    "fault",
+    [
+        "observer-UID",
+        "helper-UID",
+        "registration",
+        "files-policy",
+        "head",
+        "permission",
+        "source-response",
+        "publisher-UID",
+    ],
+)
+def test_mid_read_drift_fails_closed_without_native_write_or_retry(batch, monkeypatch, fault):
+    b = batch
+    run = b.files.value.kubernetes._run
+    original_snapshot = b.source.journal.snapshot
+    changed = False
+
+    def snapshot():
+        value = original_snapshot()
+        if changed and fault == "head":
+            value["event_head"] = "b" * 64
+        return value
+
+    monkeypatch.setattr(b.source.journal, "snapshot", snapshot)
+
+    def modified(args, *, body=None):
+        nonlocal changed
+        raw = run(args, body=body)
+        if args[0] == "exec":
+            changed = True
+            if fault == "observer-UID":
+                b.source.api.objects[
+                    lifecycle._path(b.source.journal.plan[lifecycle.SESSION_INDEX])
+                ]["metadata"]["uid"] = str(uuid4())
+            elif fault == "helper-UID":
+                b.files.pod["metadata"]["uid"] = str(uuid4())
+            elif fault == "registration":
+                b.linked.reader.value.registered["registration"]["epoch"] = str(uuid4())
+            elif fault == "files-policy":
+                b.files.value.prefix += "-foreign"
+            elif fault == "permission":
+                b.source.api.allowed = False
+            elif fault == "publisher-UID":
+                b.linked.api.objects[next(k for k in b.linked.api.objects if "/pods/" in k)][
+                    "metadata"
+                ]["uid"] = str(uuid4())
+            elif fault == "source-response":
+                original = b.linked.reader.value.kubernetes._run
+
+                def bad(args, *, body=None):
+                    answer = original(args, body=body)
+                    if args[0] == "exec":
+                        value = json.loads(answer)
+                        value["local_ACK_writes"] = 1
+                        return json.dumps(value).encode()
+                    return answer
+
+                b.linked.reader.value.kubernetes._run = bad
+        return raw
+
+    monkeypatch.setattr(b.files.value.kubernetes, "_run", modified)
+    with pytest.raises((ValueError, PermissionError)):
+        b.value()
+    assert sum(a[0] == "exec" for a, _ in b.files.calls) == 1
+    assert not any(method not in {"GET", "POST", "LOG"} for method, _ in b.source.api.calls)
+
+
+def test_read_context_is_bounded_not_reentrant_or_reusable_after_finish(batch):
+    b = batch.value
+    active = b.begin()
+    try:
+        with pytest.raises(ValueError):
+            b.begin()
+        first = active.read()
+        second = active.read()
+        assert first == second
+        with pytest.raises(ValueError):
+            active.read()
+        active.finish()
+        with pytest.raises(ValueError):
+            active.read()
+        with pytest.raises(ValueError):
+            active.finish()
+        with pytest.raises(ValueError):
+            b.begin()
+    finally:
+        active.close()
+    active.close()
+    assert b() == first
+    first["ready"]["head"] = "b" * 64
+    assert b()["ready"]["head"] != first["ready"]["head"]
+
+
+def test_thread_reuse_rejected_before_journal_or_private_IO(batch):
+    before = (len(batch.files.calls), len(batch.linked.reader.calls))
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        with pytest.raises(ValueError):
+            pool.submit(batch.value).result()
+    assert (len(batch.files.calls), len(batch.linked.reader.calls)) == before
+
+
+def test_fork_reuse_rejected_before_inherited_journal_or_private_IO(batch):
+    read_fd, write_fd = os.pipe()
+    child = os.fork()
+    if child == 0:
+        os.close(read_fd)
+        try:
+            batch.value()
+        except ValueError:
+            os.write(write_fd, b"blocked")
+        finally:
+            os._exit(0)
+    os.close(write_fd)
+    try:
+        assert os.read(read_fd, 16) == b"blocked"
+    finally:
+        os.close(read_fd)
+        assert os.waitpid(child, 0)[1] == 0
+
+
+def test_fresh_context_after_aborted_read_still_checks_current_permission(batch):
+    read = batch.value.begin()
+    read.read()
+    read.close()  # No finished/Ready result, no observer/native close.
+    batch.source.api.allowed = False
+    with pytest.raises(ValueError):
+        batch.value()
+
+
+@pytest.mark.parametrize("when", ["begin", "finish"])
+def test_typed_observer_exit_remains_false_and_other_node_and_graph_checked(
+    batch, monkeypatch, when
+):
+    b = batch
+    s = b.linked.reader.s
+    sources = dict(s.sources)
+    uid = b.source.binding["node"]["uid"]
+    sources[uid] = replace(sources[uid], read_current_batch=b.value)
+    peer = next(k for k in sources if k != uid)
+    other = sources[peer].read_published_prefix
+    peer_reads = []
+
+    def prefix(*args):
+        peer_reads.append(args)
+        return other(*args)
+
+    sources[peer] = replace(sources[peer], read_published_prefix=prefix)
+    original = lifecycle.observe_session_ready
+    count = 0
+
+    def observe(*args, **kwargs):
+        nonlocal count
+        count += 1
+        if count == (1 if when == "begin" else 2):
+            raise lifecycle.ObserverExitedBeforeReady(str(uuid4()), "Succeeded", 0)
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(lifecycle, "observe_session_ready", observe)
+    assert not barrier.serving_observation_ready(
+        s.owner, s.read_pods, s.read_lws, s.group, s.pods, s.boots, sources
+    )
+    assert len(peer_reads) == 2 and not b.value.reading
+
+
+@pytest.mark.parametrize("fault", ["transport", "permission", "helper", "report", "head"])
+def test_post_sandwich_drift_never_returns_ready_and_context_cannot_retry(
+    batch, monkeypatch, fault
+):
+    b = batch
+    active = b.value.begin()
+    active.read()
+    original = lifecycle.observe_session_ready
+
+    def after(*args, **kwargs):
+        if fault == "transport":
+            raise TimeoutError("TEST source read timeout, not absence")
+        if fault == "permission":
+            b.source.api.allowed = False
+        report = original(*args, **kwargs)
+        if fault == "helper":
+            b.files.pod["metadata"]["uid"] = str(uuid4())
+        elif fault == "report":
+            report["ready_receipt_sha256"] = "b" * 64
+        elif fault == "head":
+            snapshot = b.source.journal.snapshot
+
+            def changed():
+                value = snapshot()
+                value["event_head"] = "b" * 64
+                return value
+
+            monkeypatch.setattr(b.source.journal, "snapshot", changed)
+        return report
+
+    monkeypatch.setattr(lifecycle, "observe_session_ready", after)
+    try:
+        with pytest.raises((ValueError, TimeoutError)):
+            active.finish()
+        with pytest.raises(ValueError):
+            active.finish()
+        with pytest.raises(ValueError):
+            active.read()
+    finally:
+        active.close()
+    assert not b.value.reading
+
+
+def test_failed_prefix_read_poisoned_not_resumed_or_finished(batch, monkeypatch):
+    active = batch.value.begin()
+
+    def unavailable(*_):
+        raise TimeoutError("TEST central head unavailable")
+
+    monkeypatch.setattr(batch.linked.link, "_read_original_prefix", unavailable)
+    try:
+        with pytest.raises(TimeoutError):
+            active.read()
+        with pytest.raises(ValueError):
+            active.finish()
+        with pytest.raises(ValueError):
+            active.read()
+    finally:
+        active.close()
+
+
+def test_batch_boolean_or_foreign_owner_cannot_substitute_original_checked_reads(batch):
+    s = batch.linked.reader.s
+    uid = batch.source.binding["node"]["uid"]
+    sources = dict(s.sources)
+    sources[uid] = replace(sources[uid], read_current_batch=lambda: True)
+    with pytest.raises(ValueError):
+        barrier.serving_observation_ready(
+            s.owner, s.read_pods, s.read_lws, s.group, s.pods, s.boots, sources
+        )
+    assert not batch.value.reading
+
+
+@pytest.mark.parametrize("becomes_ready", [False, True])
+def test_pending_batch_is_false_no_private_IO_and_next_call_rechecks(
+    batch, monkeypatch, becomes_ready
+):
+    b = batch
+    s = b.linked.reader.s
+    uid = b.source.binding["node"]["uid"]
+    sources = dict(s.sources)
+    sources[uid] = replace(sources[uid], read_current_batch=b.value)
+    original = lifecycle.observe_session_ready
+    count = 0
+
+    def pending(*args, **kwargs):
+        nonlocal count
+        count += 1
+        report = original(*args, **kwargs)
+        if count == 1 or not becomes_ready:
+            report.update(observer_ready=False, ready_receipt_sha256=None, socket_plan_sha256=None)
+        return report
+
+    monkeypatch.setattr(lifecycle, "observe_session_ready", pending)
+    assert not barrier.serving_observation_ready(
+        s.owner, s.read_pods, s.read_lws, s.group, s.pods, s.boots, sources
+    )
+    assert count == 2 and not b.files.calls and not b.linked.reader.calls
+    assert not b.value.reading
+    monkeypatch.setattr(lifecycle, "observe_session_ready", original)
+    assert barrier.serving_observation_ready(
+        s.owner, s.read_pods, s.read_lws, s.group, s.pods, s.boots, sources
+    )

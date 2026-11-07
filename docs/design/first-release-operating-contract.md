@@ -1,5 +1,12 @@
 # 첫 배포 운영 반환 계약 — 승인과 구현 착수
 
+2026-11-08 최신: [실제 긴 관측 뒤 기동 창 거절과 원래 읽기 묶음](original-observation-read-batch.md).
+자격 수명/관측439·427초와 현재 rawACK는 실제 통과했지만 native activation/start·사용자 GPU/비영 정산은0이다.
+이번 사고e029e362만 원래 봉인·기존 source·별도 계정 원자 결정으로 종결했다. Unknown 이력/retirement·정상 정산 false는 유지한다.
+권한·신원·head 검사를 없애거나 기동 창을 늘리지 않고 같은 source의 중첩 읽기만 전후 검사로 묶는다.
+다음은 이 경로의 새 실제 시간·정상 사용자 GPU/비영 정산→지원 P1→같은 설치 P2→P3/전체 회귀다.
+완료한 공급·GET8·source 회전·사고/driver 작업은 반복하지 않는다. 아래 현재/다음은 이전 증분 이력이다.
+
 2026-11-08 현재: 고정100초 중단 사고cfe56c54를 기존 source/별도 계정·원자 결정으로 종결했다.
 Unknown 이력/원래 attempt 영구 retired·물리 반환/정상 정산 false는 유지한다. 관측 예산 보완426통과 뒤
 [변경 NRI canary 이미지 두 노드 공급](observer-capture-image-acceptance.md)·CPU smoke2/UID10 정리도 완료했다.

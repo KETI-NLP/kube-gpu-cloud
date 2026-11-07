@@ -30,6 +30,7 @@ from scripts.run_release_pilot_scope_operator import _unique_json
 from scripts.runtime_evidence_directory import create_directory, current_directory, directory_pin
 from scripts.runtime_first_kubelet import submitted_members
 from scripts.runtime_live_publisher_link import LivePublisherLink
+from scripts.runtime_observation_read_batch import OriginalObservationReadBatch
 from scripts.runtime_observer_ready_files import RuntimeReadyFilesReader
 from scripts.runtime_serving_observation_barrier import LiveObservationReads, _graph
 
@@ -418,7 +419,13 @@ class ScheduledObserverFactory:
         link = LivePublisherLink(cfg["publisher_api"], pub_journal, outbox, files)
         link.dry_run()
         reads = LiveObservationReads(
-            binding, registered, cfg["api"], journal, files, link.read_published_prefix
+            binding,
+            registered,
+            cfg["api"],
+            journal,
+            files,
+            link.read_published_prefix,
+            read_current_batch=OriginalObservationReadBatch(files, link),
         )
         values = dict(
             project_id=group["project_id"],
