@@ -94,7 +94,7 @@ def render(
     )
     check(type(attempt_id) is str and str(UUID(attempt_id)) == attempt_id)
     check(type(image_ref) is str and re.fullmatch(r"[a-z0-9./_-]+:[A-Za-z0-9._-]+", image_ref))
-    check(type(duration_seconds) is int and 1 <= duration_seconds <= 150)
+    check(type(duration_seconds) is int and 1 <= duration_seconds <= 600)
     check(
         type(token) is str
         and 0 < len(token) <= 16384

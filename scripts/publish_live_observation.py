@@ -132,7 +132,7 @@ def publish(
     period=0.25,
 ):
     """Bound publishing only. Duration expiration is NOT continuity/return proof."""
-    check(type(duration_seconds) is int and 1 <= duration_seconds <= 150)
+    check(type(duration_seconds) is int and 1 <= duration_seconds <= 600)
     check(type(period) in (int, float) and 0 < period <= 5)
     deadline = clock() + duration_seconds
     publisher = LivePublisher(directory, registered, remote)

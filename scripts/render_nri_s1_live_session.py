@@ -43,6 +43,7 @@ GATE_TIMEOUT_SECONDS = 5
 DURATION_SECONDS = 30
 NODE_SCOPED_DURATION_SECONDS = 100
 NODE_SCOPED_POD_DEADLINE_SECONDS = 150
+MAX_CAPTURE_BUDGET_SECONDS = 600
 TOKEN_AUDIENCE = "https://kubernetes.default.svc.cluster.local"
 LEGACY_TOKEN_AUDIENCE = "https://kubernetes.default.svc"
 TOKEN_EXPIRATION_SECONDS = 600
@@ -127,7 +128,9 @@ def _inputs(
     api_server,
     api_ca_sha256,
     identity_profile=LEGACY_IDENTITY,
+    capture_budget_seconds=None,
 ):
+    observation_duration(identity_profile, capture_budget_seconds)
     source = _source_directory(source_directory)
     _uuid(attempt_id, "LiveSessionAttemptInvalid")
     check(
@@ -181,6 +184,7 @@ def _inputs(
         "api_server": api_server,
         "api_ca_sha256": api_ca_sha256,
         "identity_profile": identity_profile,
+        "capture_budget_seconds": capture_budget_seconds,
     }
 
 
@@ -201,8 +205,16 @@ def observer_service_account(target, identity_profile=LEGACY_IDENTITY):
     return "boundary-observer-" + target["node_uid"].replace("-", "")
 
 
-def observation_duration(identity_profile=LEGACY_IDENTITY):
+def observation_duration(identity_profile=LEGACY_IDENTITY, capture_budget_seconds=None):
     _identity_profile(identity_profile)
+    if capture_budget_seconds is not None:
+        check(
+            identity_profile == NODE_SCOPED_IDENTITY
+            and type(capture_budget_seconds) is int
+            and 1 <= capture_budget_seconds <= MAX_CAPTURE_BUDGET_SECONDS,
+            "LiveSessionCaptureBudgetInvalid",
+        )
+        return capture_budget_seconds
     return (
         NODE_SCOPED_DURATION_SECONDS
         if identity_profile == NODE_SCOPED_IDENTITY
@@ -447,7 +459,8 @@ def _build(
         "spec": {
             "restartPolicy": "Never",
             "activeDeadlineSeconds": (
-                NODE_SCOPED_POD_DEADLINE_SECONDS
+                observation_duration(values["identity_profile"], values["capture_budget_seconds"])
+                + (NODE_SCOPED_POD_DEADLINE_SECONDS - NODE_SCOPED_DURATION_SECONDS)
                 if values["identity_profile"] == NODE_SCOPED_IDENTITY
                 else 60
             ),
@@ -583,7 +596,11 @@ def _build(
                         "--principal",
                         f"system:serviceaccount:{namespace}:{service_account_name}",
                         "--duration-seconds",
-                        str(observation_duration(values["identity_profile"])),
+                        str(
+                            observation_duration(
+                                values["identity_profile"], values["capture_budget_seconds"]
+                            )
+                        ),
                         "--ready-receipt-file",
                         journal + "/nri-runtime-ready.json",
                     ],
@@ -729,8 +746,10 @@ def _receipt(values, items):
             observer_service_account=observer_service_account(
                 values["target"], NODE_SCOPED_IDENTITY
             ),
-            observation_duration_seconds=NODE_SCOPED_DURATION_SECONDS,
-            pod_deadline_seconds=NODE_SCOPED_POD_DEADLINE_SECONDS,
+            observation_duration_seconds=observation_duration(
+                values["identity_profile"], values["capture_budget_seconds"]
+            ),
+            pod_deadline_seconds=items[-1]["spec"]["activeDeadlineSeconds"],
         )
     return receipt
 
@@ -792,6 +811,11 @@ def _options(args):
         "api_server": args.api_server,
         "api_ca_sha256": args.api_ca_sha256,
         "identity_profile": args.identity_profile,
+        **(
+            {"capture_budget_seconds": args.capture_budget_seconds}
+            if args.capture_budget_seconds is not None
+            else {}
+        ),
     }
 
 
@@ -811,6 +835,7 @@ def main(argv=None):
         default=LEGACY_IDENTITY,
     )
     parser.add_argument("--output", required=True)
+    parser.add_argument("--capture-budget-seconds", type=int)
     parser.add_argument("--verify", action="store_true")
     args = parser.parse_args(argv)
     result = (

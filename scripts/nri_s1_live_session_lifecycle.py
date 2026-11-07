@@ -205,6 +205,8 @@ def _plan_options(options):
     }
     if "identity_profile" in options:
         values["identity_profile"] = options["identity_profile"]
+    if "capture_budget_seconds" in options:
+        values["capture_budget_seconds"] = options["capture_budget_seconds"]
     return values
 
 
@@ -2179,7 +2181,10 @@ def observe_session(api, journal, *, expected_subject, expected_event_head=None)
         and result.get("observation_end") == "DurationElapsed"
         and type(result.get("duration_seconds")) in (int, float)
         and result["duration_seconds"]
-        == observation_duration(journal.options.get("identity_profile", LEGACY_IDENTITY))
+        == observation_duration(
+            journal.options.get("identity_profile", LEGACY_IDENTITY),
+            journal.options.get("capture_budget_seconds"),
+        )
         and result.get("state") == "Gap"
         and result.get("gap_reason") == "LocalClose"
         and type(result.get("sequence")) is int
@@ -2794,6 +2799,11 @@ def _journal_options(args):
         "api_server": args.api_server,
         "api_ca_sha256": args.api_ca_sha256,
         "identity_profile": args.identity_profile,
+        **(
+            {"capture_budget_seconds": args.capture_budget_seconds}
+            if args.capture_budget_seconds is not None
+            else {}
+        ),
     }
 
 
@@ -2820,6 +2830,7 @@ def main(argv=None):
         default=LEGACY_IDENTITY,
     )
     action.add_argument("--initialize", action="store_true")
+    parser.add_argument("--capture-budget-seconds", type=int)
     action.add_argument("--status", action="store_true")
     action.add_argument("--write-receipt")
     action.add_argument("--write-quarantine-receipt")

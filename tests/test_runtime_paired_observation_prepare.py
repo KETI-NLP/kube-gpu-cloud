@@ -129,6 +129,53 @@ def prepare(p):
     p.value.prepare(p.s.group, p.s.pods, p.s.boots)
 
 
+def test_scheduled_pair_pins_same_group_deadline_budget_into_both_lifetimes(prepared):
+    p = prepared
+    prepare(p)
+    for node in p.value.nodes.values():
+        budget = node.journal.options["capture_budget_seconds"]
+        assert 120 < budget <= 180
+        assert node.publisher.journal.plan["duration_seconds"] == budget
+        assert node.journal.plan[-1]["spec"]["activeDeadlineSeconds"] == budget + 50
+        assert node.publisher.journal.items[-1]["spec"]["activeDeadlineSeconds"] == budget + 20
+        assert node.journal.snapshot()["created_count"] == 0
+    assert all(method != "POST" for method, *_ in p.calls)
+
+
+@pytest.mark.parametrize("offset", [0, -1, 481])
+def test_capture_horizon_rejected_before_first_node_key_or_directory(prepared, offset):
+    from datetime import UTC
+
+    p = prepared
+    group = copy.deepcopy(p.s.group)
+    group["deadline"] = (datetime.now(UTC) + timedelta(seconds=offset)).isoformat()
+    with pytest.raises(ValueError, match="ScheduledObservationFactoryRejected"):
+        p.factory.build(next(iter(p.s.boots)), group, p.s.pods, p.s.boots)
+    assert not p.factory.built and not p.factory.retained and not p.calls
+
+
+@pytest.mark.parametrize("remaining,expected", [(0.001, 121), (180, 300), (360, 480), (480, 600)])
+def test_capture_budget_covers_original_deadline_without_deadline_renewal(remaining, expected):
+    from datetime import UTC
+
+    now = datetime(2026, 11, 7, tzinfo=UTC)
+    group = {"deadline": (now + timedelta(seconds=remaining)).isoformat()}
+    before = copy.deepcopy(group)
+    assert factory_module.capture_budget(group, now) == expected and group == before
+
+
+def test_naive_capture_clock_or_deadline_never_claims_a_usable_window():
+    from datetime import UTC
+
+    now = datetime(2026, 11, 7, tzinfo=UTC)
+    for group, clock in (
+        ({"deadline": "2026-11-07T00:01:00"}, now),
+        ({"deadline": "2026-11-07T00:01:00+00:00"}, now.replace(tzinfo=None)),
+    ):
+        with pytest.raises(ValueError, match="ScheduledObservationFactoryRejected"):
+            factory_module.capture_budget(group, clock)
+
+
 def test_original_node_directory_is_synced_before_source_material(prepared, monkeypatch):
     p = prepared
     original = factory_module.create_directory

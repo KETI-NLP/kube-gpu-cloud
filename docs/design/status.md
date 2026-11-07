@@ -1,13 +1,33 @@
 # 공용 GPU 플랫폼 현재 개발 상태
 
-2026-11-07 · 실제 중앙·gateway 코드 `3e2de0ec` / v0.829 후속 / DB schema068.
-첫 팀 사용 배포판은 **미완료**다. 이번 관측 중단도 공식 종결했으며 현재 필수 작업은
-**새 실행의 P1 정상 사용자 GPU·비영 정산 수용**이다.
+2026-11-08 · 실제 중앙·gateway 코드 `3e2de0ec` / v0.829 후속 / DB schema068.
+첫 팀 사용 배포판은 **미완료**다. 실제 backend 접속은 통과했으며 고정100초 관측 수명 문제를 보완했다.
+현재 필수 작업은 **변경된 관측 이미지 공급 → 새 실행의 P1 정상 사용자 GPU·비영 정산 수용**이다.
 [남은 전체 범위](../handoff/sol-development/04-remaining-work.md) ·
-[이번 실제 사고 종결과 다음 실행](observer-interruption-disposition.md) ·
-[최신 검증](../evidence/observer-interruption-disposition-2026-11-07.json).
+[관측 예산 계약·실제 복구·다음](observation-capture-budget.md) ·
+[최신 검증](../evidence/observation-capture-budget-2026-11-08.json).
 
-## 이번 관측 중단의 공식 종결
+## 이번 실제 관측 준비와 수집 수명 보완
+
+새 groupba699ceb/attempt211b1209는 검증한 native backend6443/정확 egress에서 NRI stage/observer2가 Ready,
+publisher2가 준비됐으나 고정100초 수집이 현재 raw/ACK 조회 중 만료됐다. 두 observer는 exit0/DurationElapsed이며
+원래 native bind/activation/start·사용자 GPU·비영 정산은0이다. 별도 비관리자 meter publisher2도 기존 API로 준비했다.
+그룹 전체 deadline+drain120초를 NRI/publisher에 함께 고정하고 최대600초로 제한했다. 과거30/100초 계획과 이력은
+그대로 검증한다. 중첩 조회 중 종료도 typed 진단만 false이며 다른 노드/graph·권한·source/head 검사는 유지한다.
+
+관련10전체파일 **426수집/426실행/426통과·신규38**, 실패/오류/skip/중복0·경고4다.
+초기414의 옵션 전달4실패·PG 기동60오류/350통과를 보존하고 보완 후 전체10파일+경쟁12개를 새 `/tmp` PG로
+재검증했다. 초기/직전304는 합산하지 않는다. PG pidfile0·Ruff/format12·mypy7모듈을 확인했고 전체 회귀는 아직이다.
+
+원래 frame2 exit0/자격 제거·S1 24,576바이트 불변·독립 socket stat·이번 직접26 UID 정리/system quota0을 확인했다.
+새 사고cfe56c54만 공식 접수·원래 S1 봉인·기존 source 각4기록/자기4KiB/free/destroy·별도 계정 원자 결정으로
+종결했다. GPU예약2/hold780μC를 반환했지만 미측정 이력 Unknown·원래 attempt 영구 retired·물리 반환/정상 정산 false다.
+이전 사고·source119/기존 S1·GET8/route·보호자료는 보존한다. 이 계정 분리는 독립된 사람의 심사가 아니다.
+변경 코드는 아직 실제 공급하지 않았다. 옛 이미지의 상한은 canary300/publisher150이므로 새 계획만 보내지 않는다.
+다음은 변경된 관측 이미지의 고정 offline 공급·자격 수명 대조→새 같은 사용자 GPU/raw·headACK/비영 정산이다.
+완료한 사고·source 회전·옛 공급/GET8·driver/reset을 반복하지 않는다. 지원 P1·같은 설치 P2/P3는 남아 있다.
+
+## 직전 API 접속 관측 중단의 공식 종결
 
 이번 group27becae2/attempt5000875d만 새 사고4e9388bb로 접수·원래 attempt 영구 거절·정확한 원문 참조를 보존했다.
 원래 S1 두 파일24,576바이트의 거절/immutable 봉인·구967 write-open EPERM·명시적 재생을 수용했다.

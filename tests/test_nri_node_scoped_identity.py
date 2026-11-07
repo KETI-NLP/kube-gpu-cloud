@@ -24,7 +24,7 @@ from scripts import nri_s1_live_session_lifecycle as lifecycle
 from scripts import render_nri_s1_live_session as render
 
 
-def pair(tmp_path, profile=render.NODE_SCOPED_IDENTITY):
+def pair(tmp_path, profile=render.NODE_SCOPED_IDENTITY, capture_budget_seconds=None):
     result = []
     shared = None
     for arch, name in (("amd64", "workstation1"), ("arm64", "spark-6bd6")):
@@ -65,6 +65,8 @@ def pair(tmp_path, profile=render.NODE_SCOPED_IDENTITY):
             directory, build_digest=values["build_digest"], principal=principal, **snapshot
         )
         options.update(source_directory=directory, identity_profile=profile)
+        if capture_budget_seconds is not None:
+            options["capture_budget_seconds"] = capture_budget_seconds
         plan = root / "plan"
         receipt = render.render_plan(plan, **options)
         journal_directory = root / "journal"
@@ -180,6 +182,93 @@ def test_node_profile_capture_window_preserves_gap_without_legacy_relabel(tmp_pa
     finally:
         first[4].close()
         second[4].close()
+
+
+@pytest.mark.parametrize("budget", [1, 360, 480, 600])
+def test_explicit_capture_budget_is_pinned_across_render_reopen_and_terminal(tmp_path, budget):
+    first, second = pair(tmp_path, capture_budget_seconds=budget)
+    try:
+        target, options, plan, directory, journal, api, receipt = first
+        assert receipt["observation_duration_seconds"] == budget
+        assert receipt["pod_deadline_seconds"] == budget + 50
+        args = journal.plan[-1]["spec"]["containers"][0]["args"]
+        assert args[args.index("--duration-seconds") + 1] == str(budget)
+        # No broader identity/RBAC/host destination or reconstructible native authority.
+        assert journal.plan[2]["rules"][0]["resourceNames"] == [target["node"]]
+        assert not receipt["allocation_or_fence_authority"]
+        journal.close()
+        journal = reopen(options, plan, directory)
+        first = (*first[:4], journal, *first[5:])
+        assert (
+            render.verify_directory(plan, **options)["receipt_sha256"] == receipt["receipt_sha256"]
+        )
+        for bad in (None, budget - 1, budget + 1):
+            changed = dict(options)
+            if bad is None:
+                changed.pop("capture_budget_seconds")
+            else:
+                changed["capture_budget_seconds"] = bad
+            with pytest.raises(ValueError):
+                render.verify_directory(plan, **changed)
+        create_to_stage(api, journal)
+        stage_terminal(api, journal)
+        observe_stage(api, journal)
+        create_session(api, journal)
+        session_terminal(api, journal)
+        key = (target["system_namespace"], journal.plan[-1]["metadata"]["name"], "observer")
+        report = json.loads(api.logs[key])
+        report.update(
+            state="Gap",
+            gap_reason="LocalClose",
+            sequence=3,
+            observation_end="DurationElapsed",
+            duration_seconds=budget,
+        )
+        api.logs[key] = json.dumps(report) + "\n"
+        assert lifecycle.observe_session(api, journal, expected_subject=SUBJECT)[
+            "session_api_terminal_success"
+        ]
+        assert not journal.snapshot()["physical_or_gpu_release_verified"]
+    finally:
+        first[4].close()
+        second[4].close()
+
+
+@pytest.mark.parametrize("budget", [0, -1, 601, True, 1.0, "360"])
+def test_capture_budget_rejects_invalid_or_legacy_override_before_source_io(tmp_path, budget):
+    with pytest.raises(ValueError, match="LiveSessionCaptureBudgetInvalid"):
+        render.observation_duration(render.NODE_SCOPED_IDENTITY, budget)
+    assert not list(tmp_path.iterdir())
+
+
+def test_legacy_capture_budget_and_cli_options_do_not_rewrite_old_history():
+    from argparse import Namespace
+
+    assert render.observation_duration() == 30
+    assert render.observation_duration(render.NODE_SCOPED_IDENTITY) == 100
+    with pytest.raises(ValueError, match="LiveSessionCaptureBudgetInvalid"):
+        render.observation_duration(render.LEGACY_IDENTITY, 360)
+    args = Namespace(
+        **dict.fromkeys(
+            (
+                "source_directory",
+                "target",
+                "host_impact",
+                "attempt_id",
+                "image_ref",
+                "image_id",
+                "api_server",
+                "api_ca_sha256",
+                "identity_profile",
+                "capture_budget_seconds",
+            )
+        )
+    )
+    assert "capture_budget_seconds" not in render._options(args)
+    assert "capture_budget_seconds" not in lifecycle._journal_options(args)
+    args.capture_budget_seconds = 480
+    assert render._options(args)["capture_budget_seconds"] == 480
+    assert lifecycle._journal_options(args)["capture_budget_seconds"] == 480
 
 
 def test_two_node_current_loss_restart_cleanup_never_deletes_other_source(tmp_path):

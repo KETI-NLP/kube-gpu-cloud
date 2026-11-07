@@ -432,6 +432,60 @@ def test_other_node_read_races_are_rechecked_without_new_session_or_ack(scenario
             s.ready()
 
 
+@pytest.mark.parametrize("reader", ["read_runtime_ready", "read_published_prefix"])
+@pytest.mark.parametrize("round_number", [1, 2])
+def test_original_exit_during_nested_read_is_false_without_skipping_other_node(
+    scenario, reader, round_number
+):
+    s = scenario
+    first, second = s.sources
+    original = getattr(s.sources[first], reader)
+    other = s.sources[second].read_published_prefix
+    calls, other_calls = [], []
+    heads = {uid: r.journal.snapshot()["event_head"] for uid, r in s.sources.items()}
+
+    def exiting(*args):
+        calls.append(args)
+        if len(calls) == round_number:
+            raise lifecycle.ObserverExitedBeforeReady(str(uuid4()), "Succeeded", 0)
+        return original(*args)
+
+    def still_check_other(*args):
+        other_calls.append(args)
+        return other(*args)
+
+    s.sources[first] = replace(s.sources[first], **{reader: exiting})
+    s.sources[second] = replace(s.sources[second], read_published_prefix=still_check_other)
+    assert s.ready() is False and len(other_calls) == 2
+    assert {uid: r.journal.snapshot()["event_head"] for uid, r in s.sources.items()} == heads
+
+
+@pytest.mark.parametrize("reader", ["read_runtime_ready", "read_published_prefix"])
+@pytest.mark.parametrize("fault", ["permission", "transport", "registration", "member"])
+def test_nested_exit_does_not_hide_unrelated_failure_or_current_identity_drift(
+    scenario, reader, fault
+):
+    s = scenario
+    first = next(iter(s.sources))
+
+    def rejected(*_):
+        if fault == "permission":
+            raise PermissionError("TEST current permission lost")
+        if fault == "transport":
+            raise OSError("TEST read uncertain")
+        if fault == "registration":
+            s.sources[first].registered["registration"]["revision"] += 1
+        if fault == "member":
+            s.live[1][0]["metadata"]["uid"] = str(uuid4())
+        raise lifecycle.ObserverExitedBeforeReady(str(uuid4()), "Succeeded", 0)
+
+    s.sources[first] = replace(s.sources[first], **{reader: rejected})
+    with pytest.raises(
+        {"permission": PermissionError, "transport": OSError}.get(fault, ValueError)
+    ):
+        s.ready()
+
+
 def test_same_member_running_and_status_churn_do_not_force_new_source(scenario):
     s = scenario
     for pod in s.live[1]:

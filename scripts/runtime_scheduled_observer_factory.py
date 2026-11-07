@@ -8,9 +8,11 @@ Kubernetes creates keep their original lifecycle's no-rePOST/UID rules.
 
 import copy
 import hashlib
+import math
 import os
 import secrets
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from pathlib import Path
 from uuid import uuid4
 
@@ -35,6 +37,24 @@ from scripts.runtime_serving_observation_barrier import LiveObservationReads, _g
 def check(value):
     if not value:
         raise ValueError("ScheduledObservationFactoryRejected")
+
+
+CAPTURE_DRAIN_SECONDS = 120
+
+
+def capture_budget(group, observed_at):
+    """Cover the immutable whole group deadline and bounded raw/ACK drain.
+
+    This is only a capture lifetime, not permission to execute beyond the group
+    deadline or to retry, infer release, refund Unknown or renew a source.
+    Historical plans without this option keep their exact 100-second rendering.
+    """
+    check(type(observed_at) is datetime and observed_at.utcoffset() is not None)
+    deadline = datetime.fromisoformat(group["deadline"])
+    check(deadline.utcoffset() is not None and deadline > observed_at)
+    seconds = math.ceil((deadline - observed_at).total_seconds()) + CAPTURE_DRAIN_SECONDS
+    check(1 <= seconds <= renderer.MAX_CAPTURE_BUDGET_SECONDS)
+    return seconds
 
 
 def private_json(path):
@@ -271,6 +291,7 @@ class ScheduledObserverFactory:
     def build(self, uid, group, pods, boots):
         self._current()
         check(uid in self.nodes and uid not in self.built)
+        budget = capture_budget(group, datetime.now(UTC))  # Before any FIRST/key/IO effect.
         self.built.add(uid)  # FIRST-only before key/file effects; no reconstruction
         cfg = self.nodes[uid]
         target = renderer.load_target(cfg["target_file"])
@@ -347,6 +368,7 @@ class ScheduledObserverFactory:
             api_server=cfg["api_server"],
             api_ca_sha256=cfg["api_ca_sha256"],
             identity_profile=renderer.NODE_SCOPED_IDENTITY,
+            capture_budget_seconds=budget,
         )
         plan = root / "nri-plan"
         renderer.render_plan(plan, **options)
@@ -376,6 +398,7 @@ class ScheduledObserverFactory:
             cfg["image_ref"],
             cfg["image_id"],
             self.kubernetes.subject,
+            duration_seconds=budget,
         )
         pub_journal = publisher.PublisherJournal(root / "publisher", pub_plan["plan_sha256"])
         self.retained[uid]["publisher_journal"] = pub_journal

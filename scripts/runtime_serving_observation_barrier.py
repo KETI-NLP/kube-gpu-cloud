@@ -211,7 +211,15 @@ def serving_observation_ready(
             if not report["observer_ready"]:
                 ready = False
                 continue
-            receipt, plan = reads.read_runtime_ready()
+            try:
+                receipt, plan = reads.read_runtime_ready()
+            except ObserverExitedBeforeReady:
+                # The original may terminate DURING a nested checked read,
+                # not just at the first readiness observation above.
+                check(canonical((reads.binding, reads.registered)) == pin)
+                check(reads.journal.snapshot()["event_head"] == head)
+                ready = False
+                continue
             _validate_plan(
                 plan,
                 reads.registered,
@@ -226,9 +234,15 @@ def serving_observation_ready(
                 plan["source_id"] == report["source_id"]
                 and plan["registration_digest"] == report["registration_digest"]
             )
-            prefix = reads.read_published_prefix(
-                receipt["session_id"], receipt["sequence"], receipt["head"]
-            )
+            try:
+                prefix = reads.read_published_prefix(
+                    receipt["session_id"], receipt["sequence"], receipt["head"]
+                )
+            except ObserverExitedBeforeReady:
+                check(canonical((reads.binding, reads.registered)) == pin)
+                check(reads.journal.snapshot()["event_head"] == head)
+                ready = False
+                continue
             check(type(prefix) is dict)
             check(
                 all(

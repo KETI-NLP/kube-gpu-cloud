@@ -20,6 +20,8 @@ from gpu_platform_evidence.observation import check, registration
 from gpu_platform_agent.nri_observer import NriObserverSession
 from gpu_platform_agent.observation_outbox import ObservationOutbox
 
+MAX_DURATION_SECONDS = 600
+
 
 def _owner_file(path: Path, limit: int) -> bytes:
     """Read an owner-only regular file without following the final path component."""
@@ -95,7 +97,7 @@ def observe(
             outbox.registered == registered
             and outbox.private_key is not None
             and type(duration_seconds) in (int, float)
-            and 0 < duration_seconds <= 300,
+            and 0 < duration_seconds <= MAX_DURATION_SECONDS,
             "InvalidCanaryScope",
         )
         outbox.validate()
@@ -218,7 +220,10 @@ def run_s1(
     # Import here to keep the fake-peer observation port independent of the HTTP port.
     from gpu_platform_agent.nri_identity import SourceIdentity
 
-    check(type(duration_seconds) is int and 0 < duration_seconds <= 300, "InvalidCanaryScope")
+    check(
+        type(duration_seconds) is int and 0 < duration_seconds <= MAX_DURATION_SECONDS,
+        "InvalidCanaryScope",
+    )
     identity = SourceIdentity.connect(identity_config)
     registered, outbox = open_source(
         registration_file, key_file, outbox_directory, identity=identity

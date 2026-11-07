@@ -137,11 +137,46 @@ def test_original_Gap_is_published_and_retained_not_rewritten_as_continuity(live
     assert s.writer.status()["retained"] == 4
 
 
-@pytest.mark.parametrize("duration", [0, -1, 151, True, "1"])
+@pytest.mark.parametrize("duration", [0, -1, 601, True, "1"])
 def test_invalid_duration_does_not_construct_or_contact_source(tmp_path, duration):
     with pytest.raises(ValueError):
         module.publish(tmp_path / "missing", {}, object(), duration)
     assert not (tmp_path / "missing").exists()
+
+
+@pytest.mark.parametrize("duration", [151, 480, 600])
+def test_capture_budget_reaches_renderer_and_publisher_without_restart(monkeypatch, duration):
+    args = render_case()
+    rendered = render_module.render(*args, duration_seconds=duration)
+    pod = rendered["objects"][-1]
+    command = pod["spec"]["containers"][0]["command"]
+    assert command[command.index("--duration-seconds") + 1] == str(duration)
+    assert pod["spec"]["activeDeadlineSeconds"] == duration + 20
+    calls = []
+
+    class Capture:
+        def __init__(self, *args):
+            calls.append("open")
+
+        def cycle(self):
+            calls.append("cycle")
+            return {"accounting_eligible": False}
+
+        def close(self):
+            calls.append("close")
+
+    monkeypatch.setattr(module, "LivePublisher", Capture)
+    ticks = iter([0, 0, duration, duration])
+    result = module.publish(
+        "TEST-no-files",
+        {},
+        object(),
+        duration,
+        clock=lambda: next(ticks),
+        wait=lambda _: pytest.fail("unexpected wait"),
+    )
+    assert calls == ["open", "cycle", "close"]
+    assert result["publisher_window_ended"] and not result["GPU_return_or_settlement"]
 
 
 @pytest.mark.parametrize(
@@ -378,6 +413,6 @@ def test_live_plan_rejects_scope_or_credential_destination_drift_without_effects
     elif fault == "ca":
         args[4] = "0" * 64
     else:
-        duration = 151
+        duration = 601
     with pytest.raises(ValueError):
         render_module.render(*args, duration_seconds=duration)

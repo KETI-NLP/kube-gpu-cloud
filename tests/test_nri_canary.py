@@ -376,7 +376,7 @@ def test_canary_preflight_failure_closes_connection_without_register(material, m
                 connection,
                 box,
                 changed if mode == "registration" else registered,
-                duration_seconds=300 if mode == "registration" else 301,
+                duration_seconds=600 if mode == "registration" else 601,
             )
         assert connection.closed and connection.writes == []
         assert box.status()["retained"] == 0
@@ -717,8 +717,30 @@ def test_run_s1_rejects_duration_without_identity_or_socket(material, monkeypatc
     monkeypatch.setattr(SourceIdentity, "connect", lambda _: pytest.fail("identity called"))
     monkeypatch.setattr(nri_canary, "_dial_s1", lambda: pytest.fail("dial called"))
     with pytest.raises(ValueError, match="InvalidCanaryScope"):
-        nri_canary.run_s1(source, secret, path, {}, duration_seconds=301)
+        nri_canary.run_s1(source, secret, path, {}, duration_seconds=601)
     assert not path.exists()
+
+
+@pytest.mark.parametrize("duration", [301, 480, 600])
+def test_longer_capture_still_uses_one_original_session_without_reconnect(
+    material, monkeypatch, duration
+):
+    source, secret, path, _, _, identity = material
+    connection = ScriptedConnection([])
+    calls = []
+    monkeypatch.setattr(SourceIdentity, "connect", lambda _: identity)
+    monkeypatch.setattr(nri_canary, "_dial_s1", lambda: (calls.append("dial"), connection)[1])
+
+    def capture(conn, box, reg, **kw):
+        assert conn is connection and kw == {"duration_seconds": duration}
+        calls.append("observe")
+        return {"state": "Gap", "accounting_eligible": False}
+
+    monkeypatch.setattr(nri_canary, "observe", capture)
+    assert nri_canary.run_s1(source, secret, path, {}, duration_seconds=duration)["state"] == "Gap"
+    with pytest.raises(ValueError, match="SourceAttemptUsed"):
+        nri_canary.run_s1(source, secret, path, {}, duration_seconds=duration)
+    assert calls == ["dial", "observe"]
 
 
 def test_run_s1_socket_failure_burns_source_without_register(material, monkeypatch):

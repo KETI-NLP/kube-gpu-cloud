@@ -1,5 +1,21 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## 2026-11-08 관측 수집 예산과 실제 준비 중단
+
+[계약·실제/로컬 구분·다음](../../design/observation-capture-budget.md) ·
+[검증](../../evidence/observation-capture-budget-2026-11-08.json).
+관련10전체파일426수집/실행/통과·신규38, 실패/오류/skip/중복0·경고4·475.47초다.
+renderer/node identity/lifecycle/canary/publisher/publisher lifecycle/paired preparation/barrier/first pilot driver/
+outbox reader의 전체 파일을 새 `/tmp` PostgreSQL로 검증했다. 경계1/600·초과/legacy 거절·계획 재개/변조·
+단회 source 재시작 거절·권한/전송/신원 경합과 중첩 조회 도중 종료12개를 포함한다.
+초기414의 옵션 전달4실패/PG 기동60오류/350통과와 직전304는 최종426에 합산하지 않는다.
+새 PG pidfile0·Ruff/format12·명시적 package base mypy7모듈을 확인했다. 전체 저장소 수집/전수는 아직이다.
+
+실제 두 NRI는 backend6443에서 Ready 뒤 고정100초/exit0으로 끝났고 사용자 GPU 기동은0이다.
+source 자기4KiB/free/destroy·이번 사고 공식 종결은 정상 사용자 GPU/비영 정산을 대신하지 않는다.
+새600초 상한 코드는 아직 공급하지 않았다. 다음 실제 시험은 **새 관측 이미지 고정 공급/설치본 검사 후** 진행한다.
+과거30/100초 계획을 새 예산으로 다시 쓰거나, 종료/404/Gap을 반환·Unknown 해제 증거로 쓰지 않는다.
+
 ## 2026-11-07 현재 실제 사고 종결 검증
 
 [실제 절차·경계·다음](../../design/observer-interruption-disposition.md) ·
