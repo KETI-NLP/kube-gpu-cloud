@@ -54,6 +54,33 @@ from gpu_platform_evidence.allocation_lifecycle import NodeScope
 
 OBSERVATION_TLS = "gpu-platform-original-installer-observation-tls/v1"
 OPERATING_TLS = "gpu-platform-original-installer-operating-tls/v1"
+# Exact private names used by the two explicit control binders. No caller
+# prefix, arbitrary PEM path, external destination or new credential issuer.
+STAGE_CONTROL_FILES = frozenset(
+    mode + "-" + field + ".pem"
+    for mode in ("observation", "operating")
+    for field in (
+        "ca",
+        "server_certificate",
+        "server_key",
+        "controller_certificate",
+        "controller_key",
+    )
+)
+STAGE_FILES = (
+    frozenset(
+        {
+            "bootstrap-ca.pem",
+            "bootstrap.token",
+            "operator.token",
+            "kube-ca.pem",
+            "kube.token",
+            "host-environment.json",
+            "prepared-template.json",
+        }
+    )
+    | STAGE_CONTROL_FILES
+)
 OBSERVATION_OPERATIONS = frozenset(
     {"observation-reference", "rm-history-finish-exited", "observation-flush"}
 )
@@ -541,19 +568,9 @@ def credential_stage(path):
 
 def stage_write(path, fd, expected, leaf, data):
     """Exclusive original-FD relative write; replacement can never redirect bytes to disk."""
-    stage_check(
-        leaf
-        in {
-            "bootstrap-ca.pem",
-            "bootstrap.token",
-            "operator.token",
-            "kube-ca.pem",
-            "kube.token",
-            "host-environment.json",
-            "prepared-template.json",
-        }
-    )
-    stage_check(type(data) is bytes and 0 < len(data) <= 2 * 1024**2)
+    stage_check(type(leaf) is str and leaf in STAGE_FILES)
+    maximum = 65536 if leaf in STAGE_CONTROL_FILES else 2 * 1024**2
+    stage_check(type(data) is bytes and 0 < len(data) <= maximum)
     stage_current(path, fd, expected)
     file = os.open(
         leaf, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC, 0o600, dir_fd=fd

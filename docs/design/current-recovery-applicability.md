@@ -1,5 +1,10 @@
 # 현재 사고 복구 수용과 남은 정상 실행
 
+최신 [원래 TLS-stage 연결](original-control-credential-stage.md)은 현재 native 권한/인프라 준비 뒤
+S1/예약 전 파일명 거절을 보완했다. 관련317통과·이번4UID 정리·중앙35/source119 보존이며
+노드986 재공급은 필요하지 않다. 실제 새 S1/GPU/비영 정산은 다음이다.
+[실행 계정 GET-only8개 연결](current-executor-native-reads.md)은 이미 수용했다. 아래 bootstrap0은 당시 기록이다.
+
 최신 [실제 운영 제어 공급/준비](original-operating-control-installation.md)에서 제품5ec9cace/986파일을 두 노드에
 비활성 설치·새85543c92 layout/native root/seed/CNI·독립 FIRST를 확인했다. 설치본808통과·임시4UID 정리·
 중앙35테이블과 원래 source119/S1 보존이다. 다음은 이번 경로의 원래 수명·운영 TLS·예약 전 S1→정상 GPU/비영 정산이다.

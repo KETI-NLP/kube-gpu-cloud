@@ -1,5 +1,29 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## 2026-11-07 원래 제어 TLS와 실제 stage writer 결합
+
+[계약·실제 실패 정리·다음](../../design/original-control-credential-stage.md) ·
+[검증](../../evidence/original-control-credential-stage-2026-11-07.json).
+관련7전체파일317수집/실행/통과·신규39, 실패/오류/skip/중복0·프로세스별 경고2다.
+실제 로컬 TLS·dirfd/O_EXCL/fsync·부분 쓰기/경로 교체·동시 생성·같은 stage 재시작 거절을 검증한다.
+root/tmpfs 양성은 TEST이며 실제 S1/GPU 수용을 대신하지 않는다. 새 `/tmp` PG pidfile0·보존35DB 비기동,
+Ruff/format2·mypy1·2,375 pin 중 변경2/보존2,373을 확인했다. 전체 회귀는 미실행이다.
+초기299의 TEST2실패/별도 진단2실패는 root UID fixture 보정 전 기록이다. 최종317과 합산하지 않는다.
+개인 runner의 신규21 상수는 원래 파일35→74/다른6파일243으로 대조한 신규39와 별도 정정 기록에 연결했다.
+
+```bash
+# TMPDIR는 반드시 새 /tmp 전용 디렉터리로 지정한다.
+python -B -m pytest -q -p no:cacheprovider \
+  tests/test_runtime_installer_credential_stage.py tests/test_runtime_original_operating_frame.py \
+  tests/test_runtime_original_observation_frame.py tests/test_runtime_original_installer_startup.py \
+  tests/test_runtime_original_installer_port.py tests/test_runtime_native_access.py \
+  tests/test_runtime_first_image_selection.py
+```
+
+실제 두 frame은 native 권한/인프라 준비 뒤 첫 `operating-ca.pem` 이름 검사에서 exit1이었다.
+이번4UID 정리·Memory 자격/이번 S1 부재·빈 native root·중앙35테이블/source119 보존을 확인했다.
+수정된 것은 전송되는 installer frame이며 노드986 재공급은 필요하지 않다. 다음 새 attempt에서 실제 S1/GPU를 검증한다.
+
 ## 2026-11-07 현재 실행 계정 조회 권한 수용
 
 [실제 권한/실패 정리와 다음](../../design/current-executor-native-reads.md) ·

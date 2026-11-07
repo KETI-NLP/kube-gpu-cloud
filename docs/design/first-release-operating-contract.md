@@ -1,5 +1,10 @@
 # 첫 배포 운영 반환 계약 — 승인과 구현 착수
 
+최신 [원래 TLS-stage 연결](original-control-credential-stage.md)은 실제 새 frame의 native 권한 검사 뒤,
+S1/예약 전 파일명 거절을 수정했다. 관련317통과/신규39·이번4UID 정리·중앙35/source119 보존이며
+전송 installer frame만 변경해 노드986 재공급은 필요하지 않다. 실제 새 S1/GPU·비영 정산은 아직이다.
+[실행 계정 GET-only8개 연결](current-executor-native-reads.md)도 수용했다. 아래 bootstrap0은 각 이전 공급 시점 기록이다.
+
 현재 [실제 기동 전 원문과 중앙 결정](incident-pre-native-installed-probe.md)으로 원래 사고를
 ResolvedOperatorBorneUnmeasured로 종결했다. GPU예약2·Credit보류780μC·연결quota6개를 기존 원자 경로로
 반환했고 과거 Unknown·grant·영구 retirement는 보존했다. 이는 정상 측정 정산이나 물리 반환 증명이 아니다.

@@ -5,6 +5,7 @@ import copy
 import os
 
 import pytest
+from test_runtime_control_transport import certificates  # noqa: F401
 from test_runtime_installer_transport import factory  # noqa: F401
 
 from scripts import runtime_installer_transport as transport
@@ -204,22 +205,130 @@ def TEST_root_tmpfs(tmp_path, monkeypatch):
     yield root
 
 
-def test_actual_stage_fd_relative_write_exclusive_and_restored_FDs(TEST_root_tmpfs):
+@pytest.mark.parametrize(
+    "leaf", ["bootstrap.token", "operating-server_key.pem", "observation-server_key.pem"]
+)
+def test_actual_stage_fd_relative_write_exclusive_and_restored_FDs(TEST_root_tmpfs, leaf):
     root = TEST_root_tmpfs
     before = set(os.listdir("/proc/self/fd"))
     with native.credential_stage(root) as (fd, pin):
-        receipt = native.stage_write(root, fd, pin, "bootstrap.token", b"TEST-only")
-        assert (
-            receipt["pin"]["mode"] == 0o100600
-            and (root / "bootstrap.token").read_bytes() == b"TEST-only"
-        )
+        receipt = native.stage_write(root, fd, pin, leaf, b"TEST-only")
+        assert receipt["pin"]["mode"] == 0o100600 and (root / leaf).read_bytes() == b"TEST-only"
         with pytest.raises(FileExistsError):
-            native.stage_write(root, fd, pin, "bootstrap.token", b"TEST-other")
+            native.stage_write(root, fd, pin, leaf, b"TEST-other")
     assert set(os.listdir("/proc/self/fd")) == before
 
 
+@pytest.mark.parametrize("mode", ["operating", "observation"])
+def test_control_TLS_binder_uses_actual_original_stage_writer_and_refuses_restart(
+    certificates, TEST_root_tmpfs, monkeypatch, mode
+):
+    from contextlib import ExitStack
+
+    from gpu_platform_agent.runtime_host_owned_command import _Custody
+    from test_runtime_original_observation_frame import execution, material
+    from test_runtime_original_operating_frame import execution as operating_execution
+    from test_runtime_original_operating_frame import operating_material
+
+    # Root/tmpfs are explicit TEST inputs. The original dirfd/O_EXCL/fsync,
+    # custody, PEM parsing, memory TLS handshake and loopback bind are real.
+    monkeypatch.setattr(native.os, "geteuid", lambda: 0)
+    monkeypatch.setattr(native.os, "getuid", lambda: 0)
+    root = TEST_root_tmpfs
+    bind = (
+        native.bind_original_operating if mode == "operating" else native.bind_original_observation
+    )
+    value = operating_execution() if mode == "operating" else execution()
+    tls = operating_material(certificates) if mode == "operating" else material(certificates)
+    before = set(os.listdir("/proc/self/fd"))
+    with native.credential_stage(root) as (fd, pin):
+
+        def write(leaf, raw):
+            return native.stage_write(root, fd, pin, leaf, raw)
+
+        def current():
+            native.stage_current(root, fd, pin)
+
+        with ExitStack() as stack:
+            result, client, retained = bind(
+                value,
+                tls,
+                stage=root,
+                write=write,
+                stack=stack,
+                custody=_Custody(stack),
+                current=current,
+            )
+            control = result[mode + "_control"]
+            assert control["listener"]["address"][0] == "127.0.0.1"
+            assert client is not None and retained.operating is (mode == "operating")
+            expected = {
+                mode + "-" + field + ".pem"
+                for field in (
+                    "ca",
+                    "server_certificate",
+                    "server_key",
+                    "controller_certificate",
+                    "controller_key",
+                )
+            }
+            assert {p.name for p in root.iterdir()} == expected <= native.STAGE_CONTROL_FILES
+            original = {p.name: p.read_bytes() for p in root.iterdir()}
+        # Same stage/packet after close is not a new FIRST/replay grant.
+        with ExitStack() as stack, pytest.raises(FileExistsError):
+            bind(
+                value,
+                tls,
+                stage=root,
+                write=write,
+                stack=stack,
+                custody=_Custody(stack),
+                current=current,
+            )
+        assert {p.name: p.read_bytes() for p in root.iterdir()} == original
+    assert set(os.listdir("/proc/self/fd")) == before
+
+
+@pytest.mark.parametrize("leaf", sorted(native.STAGE_CONTROL_FILES))
+def test_control_stage_has_exact_64KiB_limit_before_any_file_write(TEST_root_tmpfs, leaf):
+    root = TEST_root_tmpfs
+    with native.credential_stage(root) as (fd, pin):
+        with pytest.raises(ValueError):
+            native.stage_write(root, fd, pin, leaf, b"x" * 65537)
+        assert not list(root.iterdir())
+        native.stage_write(root, fd, pin, leaf, b"x" * 65536)
+        assert (root / leaf).read_bytes() == b"x" * 65536
+        with pytest.raises(FileExistsError):
+            native.stage_write(root, fd, pin, leaf, b"different")
+
+
+@pytest.mark.parametrize(
+    "leaf",
+    [
+        "operating-extra.pem",
+        "observation-extra.pem",
+        "operating-ca.pem.bak",
+        "Operating-ca.pem",
+        "../operating-ca.pem",
+        "/operating-ca.pem",
+        "source.key",
+        True,
+        [],
+    ],
+)
+def test_control_stage_rejects_unknown_names_and_paths_before_any_IO(monkeypatch, leaf):
+    monkeypatch.setattr(native.os, "open", lambda *_a, **_kw: pytest.fail("unexpected IO"))
+    with pytest.raises(ValueError):
+        native.stage_write(None, None, None, leaf, b"TEST-only")
+
+
 @pytest.mark.parametrize("fault", ["disk", "permission", "replacement", "symlink", "closed-FD"])
-def test_kernel_stage_current_rejection_before_write(TEST_root_tmpfs, monkeypatch, fault, tmp_path):
+@pytest.mark.parametrize(
+    "leaf", ["bootstrap.token", "operating-server_key.pem", "observation-server_key.pem"]
+)
+def test_kernel_stage_current_rejection_before_write(
+    TEST_root_tmpfs, monkeypatch, fault, tmp_path, leaf
+):
     root = TEST_root_tmpfs
     with native.credential_stage(root) as (fd, pin):
         if fault == "disk":
@@ -242,12 +351,15 @@ def test_kernel_stage_current_rejection_before_write(TEST_root_tmpfs, monkeypatc
             finally:
                 os.close(new)
         with pytest.raises((ValueError, OSError)):
-            native.stage_write(root, fd, pin, "bootstrap.token", b"TEST-no-write")
-    assert not list(tmp_path.rglob("bootstrap.token"))
+            native.stage_write(root, fd, pin, leaf, b"TEST-no-write")
+    assert not list(tmp_path.rglob(leaf))
 
 
+@pytest.mark.parametrize(
+    "leaf", ["bootstrap.token", "operating-server_key.pem", "observation-server_key.pem"]
+)
 def test_path_swap_after_current_cannot_redirect_bytes_to_new_disk_path(
-    TEST_root_tmpfs, monkeypatch, tmp_path
+    TEST_root_tmpfs, monkeypatch, tmp_path, leaf
 ):
     root = TEST_root_tmpfs
     real = os.open
@@ -255,19 +367,22 @@ def test_path_swap_after_current_cannot_redirect_bytes_to_new_disk_path(
     with native.credential_stage(root) as (fd, pin):
 
         def swapped(path, flags, *args, **kwargs):
-            if path == "bootstrap.token" and flags & os.O_CREAT:
+            if path == leaf and flags & os.O_CREAT:
                 root.rename(retained)
                 root.mkdir(mode=0o700)
             return real(path, flags, *args, **kwargs)
 
         monkeypatch.setattr(native.os, "open", swapped)
         with pytest.raises(ValueError):
-            native.stage_write(root, fd, pin, "bootstrap.token", b"TEST-held-Memory-only")
-    assert not (root / "bootstrap.token").exists()
-    assert (retained / "bootstrap.token").read_bytes() == b"TEST-held-Memory-only"
+            native.stage_write(root, fd, pin, leaf, b"TEST-held-Memory-only")
+    assert not (root / leaf).exists()
+    assert (retained / leaf).read_bytes() == b"TEST-held-Memory-only"
 
 
-def test_partial_write_preserved_no_implicit_retry_or_erasure(TEST_root_tmpfs, monkeypatch):
+@pytest.mark.parametrize(
+    "leaf", ["bootstrap.token", "operating-server_key.pem", "observation-server_key.pem"]
+)
+def test_partial_write_preserved_no_implicit_retry_or_erasure(TEST_root_tmpfs, monkeypatch, leaf):
     root = TEST_root_tmpfs
     real = os.write
     calls = []
@@ -282,10 +397,30 @@ def test_partial_write_preserved_no_implicit_retry_or_erasure(TEST_root_tmpfs, m
         with monkeypatch.context() as patch:
             patch.setattr(native.os, "write", partial)
             with pytest.raises(OSError):
-                native.stage_write(root, fd, pin, "bootstrap.token", b"TEST")
-        assert (root / "bootstrap.token").read_bytes() == b"TE"
+                native.stage_write(root, fd, pin, leaf, b"TEST")
+        assert (root / leaf).read_bytes() == b"TE"
         with pytest.raises(FileExistsError):
-            native.stage_write(root, fd, pin, "bootstrap.token", b"TEST")
+            native.stage_write(root, fd, pin, leaf, b"TEST")
+
+
+@pytest.mark.parametrize("leaf", ["operating-server_key.pem", "observation-server_key.pem"])
+def test_concurrent_control_write_has_one_original_file_not_replacement(TEST_root_tmpfs, leaf):
+    from concurrent.futures import ThreadPoolExecutor
+
+    root = TEST_root_tmpfs
+    with native.credential_stage(root) as (fd, pin):
+
+        def attempt(data):
+            try:
+                native.stage_write(root, fd, pin, leaf, data)
+                return data
+            except FileExistsError:
+                return None
+
+        with ThreadPoolExecutor(max_workers=2) as workers:
+            results = list(workers.map(attempt, (b"TEST-one", b"TEST-two")))
+        assert results.count(None) == 1
+        assert (root / leaf).read_bytes() == next(data for data in results if data is not None)
 
 
 def test_main_rejects_nonMemory_before_decoding_or_writing_any_credential(tmp_path, monkeypatch):

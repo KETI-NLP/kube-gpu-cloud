@@ -1,12 +1,20 @@
 # 04 남은 필수 작업과 완료 판정
 
 2026-11-07 · 실제 중앙·gateway 코드 `3e2de0ec` / v0.829 후속 / DB schema068.
-[현재 상태](../../design/status.md) · [이번 실행 계정 조회 연결](../../design/current-executor-native-reads.md) ·
-[최신 검증](../../evidence/current-executor-native-reads-2026-11-07.json).
+[현재 상태](../../design/status.md) · [이번 원래 TLS-stage 연결](../../design/original-control-credential-stage.md) ·
+[최신 검증](../../evidence/original-control-credential-stage-2026-11-07.json).
 완료 순서는 **사고 복구 → P1 실제 GPU·정산 → 같은 설치 P2 → P3 배포 수용**이다.
 아래는 남은 수용 범위이며 기존 로컬 기능을 다시 구현하라는 목록이 아니다.
 
-이번 원래 bootstrap2개는 새 실행 SA의 GET 누락으로 S1/예약 전 exit1에 끝났다.
+이번 새 원래 bootstrap2개는 권한/읽기 전용 infrastructure 준비를 통과했으나 운영 TLS 파일명의
+tmpfs writer 연결 누락으로 S1/예약 전 exit1에 끝났다. 정확한 PEM10개/각64KiB만 원래 writer에 연결했다.
+관련7전체파일317수집/실행/통과·신규39이며 초기 TEST2실패/진단·예비는 별도 보존·미합산이다.
+이번4UID 정리·quota0·Memory 자격/S1 부재·빈 native root·중앙35테이블 동일·source119/원래 차단을 보존했다.
+installer frame은 packet으로 전송하며 노드986 payload는 같으므로 재공급/회전은 필요하지 않다.
+다음은 최신 커밋 frame과 새 caller/attempt/stage로 예약 전 S1→같은 실제 GPU·비영 중앙 정산이다.
+실제 새 S1/GPU/정산·지원 다중노드/장애 P1·동일P2·P3/전체 회귀는 남아 있다.
+
+직전 원래 bootstrap2개는 새 실행 SA의 GET 누락으로 S1/예약 전 exit1에 끝났다.
 기존 공식 member/infrastructure 렌더·같은 owner/current catalog로 GET-only8개를 설치했고
 완료 재개 POST/DELETE0·실제 SA/TLS의 각34종 허용13/거절21·10 UID GET을 수용했다.
 이번 임시4UID 정리·quota0·같은 미예약 Draft/배치/route·중앙35테이블 동일·source119/원래 S1 차단을 보존했다.
@@ -78,6 +86,7 @@ source119·원래 S1 24,576바이트/차단·기존 설치를 보존했고 GPU�
 다음 개발·시험:
 
 1. 공급/설치본 검증과 새 prefix 최초 준비·현재 실행 SA GET-only8개 연결/실제 허용·거부 검사를 완료했다.
+   원래 TLS-stage 누락도 로컬 보완/317통과했으며 installer frame만 변경해 추가 노드 공급은 필요하지 않다.
    실패한 pre-S1 packet/child는 재전송하지 않고 새 명시적 attempt/stage를 사용한다. 이 설치/준비 경로를 같은 Draft/profile/route와
    원래 paired/native·독립 관측 수명·운영 TLS에 연결한다. 예약 전 내구 S1·현재 권한/이미지를 확인하고 같은 실행의 정상 GPU·비영 정산으로 진행한다.
    미기동 준비 자료는 보존하고 변경 설치/current에 맞춘 입력을 사용한다. 완료한 gateway/권한 인계나 종결 attempt는 반복하지 않는다.

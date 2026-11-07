@@ -3,10 +3,26 @@
 2026-11-07 · 실제 중앙·gateway 코드 `3e2de0ec` / v0.829 후속 / DB schema068.
 첫 팀 사용 배포판은 **미완료**다. 기동 전 사고 복구는 끝났으며 현재 필수 작업은 **P1 정상 GPU·비영 정산 수용**이다.
 [남은 전체 범위](../handoff/sol-development/04-remaining-work.md) ·
-[이번 실행 계정 조회 연결](current-executor-native-reads.md) ·
-[최신 검증](../evidence/current-executor-native-reads-2026-11-07.json).
+[이번 원래 TLS-stage 연결 보완](original-control-credential-stage.md) ·
+[최신 검증](../evidence/original-control-credential-stage-2026-11-07.json).
 
-## 이번 실제 예약 전 권한 실패와 조회 연결
+## 이번 원래 TLS-stage 누락 보완
+
+새 원래 bootstrap2개는 native 권한/읽기 전용 infrastructure 준비를 통과했지만 첫 운영 TLS 파일명이
+원래 tmpfs writer 허용 목록에서 빠져 S1/이미지 child·GPU·예약 전 exit1에 종료됐다.
+정확한 운영/관측 PEM10개와 각64KiB 상한을 원래 dirfd/O_EXCL/소유권·현재성 writer에 연결했다.
+임의 경로나 source 키·새 회계기는 없고 기존 root/tmpfs·부분 쓰기 보존·재시작 거절을 유지했다.
+packet으로 전송하는 installer script만 변경했다. 노드986 payload는 그대로여서 재공급/회전은 필요하지 않다.
+
+관련7전체파일 **317수집/317실행/317통과·신규39**, 실패/오류/skip/중복0·프로세스별 경고2다.
+초기 새 TEST2실패는 fake root의 real/effective UID 가정만 보정했고 제품 검사는 유지했다.
+진단/예비·기존150/808은 합산하지 않았다. Ruff/format2·mypy1·새 `/tmp` PG pidfile0을 확인했다.
+이번4UID 정리·RO mount/Memory 자격/S1 부재·빈 native root·quota0와 중앙35테이블 동일,
+같은 Draft1/배치/route·GET8·source119/원래 S1 차단을 보존했다.
+전체 회귀·실제 S1/GPU/비영 정산은 아직이다. 다음은 새 caller가 최신 frame으로 새 attempt/stage의
+예약 전 S1→같은 GPU/비영 정산을 수용하는 것이다. 변경 없는 공급/GET8·사고/driver를 반복하지 않는다.
+
+## 직전 실제 예약 전 권한 실패와 조회 연결
 
 새 설치986의 원래 bootstrap2개가 실행 SA의 GET 누락으로 exit1·ready0에 종료됐다.
 S1/이미지 child/native activation·GPU·예약 전 실패이며 자동 재전송하지 않았다.

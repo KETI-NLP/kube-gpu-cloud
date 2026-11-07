@@ -2,6 +2,11 @@
 
 ## v0.829 후속 현재 사고 종결과 정상 사용자 GPU 수용
 
+최신 [원래 TLS-stage 연결](original-control-credential-stage.md)은 native 권한/인프라 준비를 통과한
+새 frame의 S1/예약 전 파일명 거절을 보완했다. 정확한 PEM10개/각64KiB와 원래 안전 writer를 결합했고
+관련317통과·이번4UID 정리·중앙35/source119 보존이다. 전송 frame만 변경해 노드986 재공급은 필요하지 않다.
+[실행 계정 GET-only8개](current-executor-native-reads.md)도 수용했다. 다음은 새 caller/attempt/stage의 실제 S1→GPU/비영 정산이다.
+
 [실제 원문 보존과 중앙 결정](incident-pre-native-installed-probe.md)으로 원래 기동 전 사고를 종결했다.
 원래 GPU예약2/Credit보류780μC와 연결quota6개만 반환하고 과거 Unknown·grant·영구 retirement는 보존했다.
 이전에 완료한 로컬457·후보509 설치본795·HTTP 수정 소스94/설치본94는 서로 다른 검증이며 합산하지 않는다.
