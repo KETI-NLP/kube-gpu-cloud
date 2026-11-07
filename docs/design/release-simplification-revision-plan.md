@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## 현재 공식 복구·변경 agent 공급 수용 — 2026-11-08
+## 현재 publisher 준비의 일시적 NotReady 처리 — 2026-11-08
+
+[실제 원인·좁은 계약·검증](publisher-ready-pending.md). 원래 live nonterminal NotReady를 전체 실패 대신 효과 없는 대기로 구분한다.
+생성 intent/POST 전·같은 publisher journal일 때만 적용하며 매 호출의 현재 권한/신원·사용자 graph·deadline은 유지한다.
+새4d051c61의 원래 종료/원문/source119·23UID 정리를 확인했고 공식 복구와 관련 회귀의 결과는 [status](status.md)를 따른다.
+정상 사용자 GPU·비영 정산/P2/P3는 남는다. host 도구2개만 바뀌며 노드 설치/source/driver/권한을 불필요하게 변경하지 않는다.
+전체 목표와 종료 기준을 축소하지 않는다. 아래는 이전 증분 이력이다.
+
+## 직전 공식 복구·변경 agent 공급 수용 — 2026-11-08
 
 [실제 결과·검증·다음](member-policy-runtime-supply.md). 이번63adf05f만 기존 원자 결정b183cf84로 종결했다.
 예약GPU2/hold1,020μC·quota6 반환, 과거 Unknown/retirement·물리 반환/정상 정산 false와 중앙 이력 보존이다.

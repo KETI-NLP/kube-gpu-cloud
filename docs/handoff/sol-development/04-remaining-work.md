@@ -1,22 +1,25 @@
 # 04 남은 필수 작업과 완료 판정
 
 2026-11-08 · 실제 중앙·gateway 코드 `3e2de0ec` / v0.829 후속 / DB schema068.
-[현재 상태](../../design/status.md) · [현재 실제 복구·공급·다음](../../design/member-policy-runtime-supply.md).
-[최신 검증](../../evidence/member-policy-runtime-supply-2026-11-08.json).
+[현재 상태](../../design/status.md) · [현재 구현·실제 복구·다음](../../design/publisher-ready-pending.md).
+[최신 검증](../../evidence/publisher-ready-pending-2026-11-08.json).
 완료 순서는 **P1 실제 사용자 GPU·정산 → 같은 설치 P2 → P3 배포 수용**이다.
 아래는 남은 수용 범위이며 기존 로컬 기능을 다시 구현하라는 목록이 아니다.
 
 ## 현재 바로 다음 작업
 
-group63adf05f는 기존 공식 사고/봉인·기존 source 자기4KiB·별도 계정 원자 결정b183cf84로 종결했다.
+새 group4d051c61은 native 동작 전 publisher 준비의 관측 Ready 경쟁에서 중단됐고 정상 GPU/비영 정산0이다.
+host 도구2개에서 효과 없는 같은 journal의 live nonterminal NotReady만 Pending으로 보완했다. 현재 권한/graph/deadline은 유지한다.
+원래 frame/관측2개씩 exit0·S1 24,576바이트·source119·23UID 정리와 원래 local caller 종료를 확인했다.
+이번 사고bfb57321은 기존 공식 사고/봉인·기존 source 자기4KiB·별도 계정 원자 결정2924f1ab로 종결했다.
 해당 GPU2/hold1,020μC·quota6만 반환했고 과거 Unknown/영구 retirement·물리 반환/정상 정산 false는 보존했다.
-제품a9bb9961의 두 변경 모듈을 포함한986 payload를 양 노드 새03531b09 경로에 offline 공급/준비했다.
-설치본18전체파일947수집/실행/통과·새 PG 종료·임시4UID/RV 정리·중앙35/source119/이전 설치/S1/보호자료를 확인했다.
-앞선 소스947/신규75와 합산하지 않는다. 이번 신규 시험0·전체 저장소 수집/회귀는 아직이다.
-새 원래 수명·사용자 GPU·비영 정산은 아직0이다. 새 독립 recipe는 준비/해시/publish 전에 명시하며 실패 packet은 바꾸지 않는다.
+관련12전체파일551수집/실행/통과·신규24·실패/오류/skip/중복0·경고4·581.82초·새 `/tmp` PG 종료다.
+초기 fixture 오류/중단·집중24·직전947은 최종 통과에 합산하지 않는다. 전체 저장소 회귀는 아직이다.
+노드제품a9bb9961/03531b09/986은 같고 재공급/source/driver/권한 변경은 없다. 과거/이번 S1·중앙 이력/보호자료는 보존한다.
+정상 사용자 GPU·비영 정산은 아직0이다. 독립 recipe는 준비/해시/publish 전에 명시하며 실패 packet은 바꾸지 않는다.
 
 1. **현재 설치본의 새 정상 사용자 GPU·비영 정산 P1-O2/O3**를 같은 실행 ID로 수용한다.
-   새 독립 controller recipe·현재420초 기동/60초 사용·drain/자격/관측 예산을 대조하고 모든 bind/activate/start,
+   Pending 보완의 실제 재개·독립 controller recipe·현재420초 기동/60초 사용·drain/자격/관측 예산을 대조하고 모든 bind/activate/start,
    독립 raw/headACK·긍정적 종료/차단·기존 usage/release/원장/Credit/claim CAS를 연결한다.
    완료한 사고·공급/source/driver는 반복하지 않는다. 권한 캐시/과거 packet 수정/Unknown timeout 해제는 없다.
 2. 아래 지원 다중노드/학습/LWS/ETA·실패/경쟁/재시작 P1 → 같은 설치 P2(필수 개인 glue 공식화 포함) →

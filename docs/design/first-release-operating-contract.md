@@ -1,6 +1,12 @@
 # 첫 배포 운영 반환 계약 — 승인과 구현 착수
 
-2026-11-08 최신: [이번 사고의 공식 종결·수정 agent 실제 공급](member-policy-runtime-supply.md).
+2026-11-08 현재 증분: [publisher 생성 전 관측 Ready 경쟁](publisher-ready-pending.md).
+원래 live nonterminal NotReady만 생성 intent/POST가 없는 Pending으로 구분한다. 같은 owner/journal의 다음 명시적 호출도
+현재 권한/신원·graph·deadline을 재검사하며 자동 재POST/adoption/재시작/예산 갱신은 허용하지 않는다.
+실제 새4d051c61의 공식 복구와 시험 결과는 [최신 status](status.md)를 따른다. 사고 종결은 정상 사용자 GPU·비영 정산이 아니다.
+노드 설치는 같고 전체 P1→동일P2→P3 목표를 축소하지 않는다. 아래는 이전 증분 이력이다.
+
+2026-11-08 직전: [이번 사고의 공식 종결·수정 agent 실제 공급](member-policy-runtime-supply.md).
 63adf05f만 별도 기존 플랫폼 계정의 원자 결정b183cf84로 처리했다. GPU2/hold1,020μC·quota6 반환은 정상 측정 정산이 아니다.
 과거 Unknown·영구 retirement·물리 반환/정상 정산 false를 유지하며 별도 계정을 독립된 사람으로 표시하지 않는다.
 제품a9bb9961/986·양 노드 새03531b09·설치본947수집/실행/통과·새 PG 종료·임시4UID 정리를 수용했다.

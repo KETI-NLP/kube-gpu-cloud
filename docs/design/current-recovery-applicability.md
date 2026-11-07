@@ -1,6 +1,12 @@
 # 현재 사고 복구 수용과 남은 정상 실행
 
-2026-11-08 최신: [이번 사고 종결·수정 제품 실제 공급](member-policy-runtime-supply.md).
+2026-11-08 현재 증분: [publisher 생성 전 관측 Ready 경쟁](publisher-ready-pending.md).
+새4d051c61은 native 동작 전에 중지했고 원래 frame/관측 exit0·원문·source119·23UID 정리를 확인했다.
+live nonterminal NotReady만 효과 없는 Pending으로 구분하며 현재 권한/신원·graph·deadline·불명확한 효과의 거절은 유지한다.
+공식 복구/관련 시험의 최종 결과와 다음 작업은 [최신 status](status.md)를 따른다. 정상 GPU·비영 정산/P2/P3는 아직이다.
+노드 제품a9bb9961/986은 그대로이며 이번 host 도구 수정 때문에 재공급하지 않는다. 아래는 이전 증분 이력이다.
+
+2026-11-08 직전: [이번 사고 종결·수정 제품 실제 공급](member-policy-runtime-supply.md).
 63adf05f만 기존 공식 결정b183cf84로 예약GPU2/hold1,020μC·quota6개를 반환했다. Unknown 이력/retirement·정상 정산 false는 보존한다.
 제품a9bb9961/986을 양 노드 새03531b09 경로에 offline 공급했고 설치본947수집/실행/통과·새 PG 종료·임시4UID 정리를 확인했다.
 소스947와 미합산이며 전체 회귀는 아직이다. source119/이전 설치/S1·중앙35는 보존했고 새로운 사용자 GPU/정산0이다.

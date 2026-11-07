@@ -1,5 +1,19 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## 2026-11-08 publisher 생성 전 일시적 NotReady
+
+[계약·실제/로컬·다음](../../design/publisher-ready-pending.md) · [검증](../../evidence/publisher-ready-pending-2026-11-08.json).
+관련12전체파일551수집/551실행/551통과·신규24·실패/오류/skip/중복0·경고4·581.82초다.
+새 `/tmp` PG 종료·고정 소스·Ruff/format3·mypy2·SQL68/lock/원본11/동결45/내구92·보존35DB 비기동을 확인했다.
+신규 `tests/test_runtime_publisher_ready_pending.py`의24개 집중 시험은24수집/실행/통과·경고2·68.56초다.
+읽기 전/후 Ready 경쟁·partial prefix0..3·효과 없는 대기/다음 객체 단회 생성·helper UID/재시작/spec drift·
+비정상 응답/terminal·일반 오류·journal/사용자 graph 변경·외부 thread 거절을 검증한다.
+기존 reader/paired/link/읽기 묶음/serving barrier/first driver/NRI/publisher/relay/outbox/process owner 전체파일을 포함한다.
+새 `/tmp` PG와 로컬 kernel/socket만 사용하며 보존35DB·실제 클러스터 자격을 시험에 연결하지 않는다.
+처음 fixture 의존 누락24 setup 오류와 중단/teardown 오류의 원본을 보존한다. 그 JUnit83건/59통과와 집중24는 최종에 합산하지 않는다.
+실제 원래 frame/관측 exit0·S1 24,576바이트·source119·23UID 정리는 정상 GPU/반환/fence/비영 정산 수용이 아니다.
+아래는 이전 증분 이력이다.
+
 ## 2026-11-08 이번 사고 종결·수정 agent 실제 offline 공급
 
 [현재 실제 결과·다음](../../design/member-policy-runtime-supply.md) · [검증](../../evidence/member-policy-runtime-supply-2026-11-08.json).

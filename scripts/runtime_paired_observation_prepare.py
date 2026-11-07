@@ -13,6 +13,7 @@ from datetime import UTC, datetime
 from gpu_platform_evidence import canonical
 
 from scripts import nri_s1_live_session_lifecycle as nri
+from scripts.runtime_observer_ready_files import RuntimeReadyPending
 from scripts.runtime_serving_observation_barrier import _graph, serving_observation_ready
 
 
@@ -167,8 +168,15 @@ class PairedObservationPreparation:
             if publisher["publisher_objects_current"]:
                 result = "PublisherObjectsCurrent"
             else:
-                node.publisher.create_next()
-                result = "PublisherObjectCreated"
+                try:
+                    node.publisher.create_next()
+                except RuntimeReadyPending:
+                    # The original initializer runs BEFORE relay.create_next
+                    # writes its intent/POST. A changed journal is not Pending.
+                    check(node.publisher.journal.snapshot() == publisher)
+                    result = "ObserverPending"
+                else:
+                    result = "PublisherObjectCreated"
         self._current_graph()
         return result
 

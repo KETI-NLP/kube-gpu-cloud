@@ -22,6 +22,25 @@ def check(value):
         raise ValueError("OriginalRuntimeReadyReadRejected")
 
 
+class RuntimeReadyPending(ValueError):
+    """A verified live nonterminal observer is not Ready; no effect was requested.
+
+    Only the original lifecycle reader can establish this scheduling result.
+    Identity/authentication, terminal, helper and file failures remain errors.
+    This carries no cached readiness, authority, retry or restart permission.
+    """
+
+    def __init__(self):
+        super().__init__("OriginalRuntimeReadyPending")
+
+
+def _ready_or_pending(value):
+    check(type(value) is dict and type(value.get("observer_ready")) is bool)
+    check(value.get("terminal_observed") is False)
+    if not value["observer_ready"]:
+        raise RuntimeReadyPending()
+
+
 def read_original_files(value):
     """Embedded read-only function; imports only existing installed packages."""
     import hashlib
@@ -211,7 +230,7 @@ class RuntimeReadyFilesReader:
             expected_subject=self.journal.header["expected_subject"],
             expected_event_head=head,
         )
-        check(before["observer_ready"] and not before["terminal_observed"])
+        _ready_or_pending(before)
         result, helper_before = self._read_original(before)
         after = lifecycle.observe_session_ready(
             self.api,
@@ -219,11 +238,21 @@ class RuntimeReadyFilesReader:
             expected_subject=self.journal.header["expected_subject"],
             expected_event_head=head,
         )
-        check(
-            before == after
-            and self.journal.snapshot()["event_head"] == head
-            and self._current_helper() == helper_before
-        )
+        check(self.journal.snapshot()["event_head"] == head)
+        check(self._current_helper() == helper_before)
+        # A live Ready -> Pending race is scheduling, not a successful read.
+        # Still reject helper/head/identity drift before classifying it.
+        for name in (
+            "pod_uid",
+            "source_id",
+            "registration_digest",
+            "node_uid",
+            "boot_id",
+            "event_head",
+        ):
+            check(before[name] == after[name])
+        _ready_or_pending(after)
+        check(before == after)
         check(
             canonical((self.registered, self.helper, self.prefix, self.manifest_sha256)) == self.pin
         )
