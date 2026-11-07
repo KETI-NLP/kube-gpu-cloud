@@ -1,5 +1,23 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## 2026-11-08 이번 사고 종결·수정 agent 실제 offline 공급
+
+[현재 실제 결과·다음](../../design/member-policy-runtime-supply.md) · [검증](../../evidence/member-policy-runtime-supply-2026-11-08.json).
+제품a9bb9961/986의 설치 wheel만 사용한18전체파일947수집/실행/통과·실패/오류/skip/중복0·경고2·345.29초다.
+제품 import/SHA·고정 소스·새 `/tmp` PG 종료·보존35DB 비기동을 확인했다. 제품 source bridge는 없다.
+소스947/신규75와 같은 사례로 합산하지 않는다. 이번 신규 시험0·전체 저장소 수집/회귀는 아직이다.
+build wheel7/의존31·양 아키텍처 native3·전달9·각45자료와 기존 이미지/의존성/uv/모드를 검증했다.
+양 노드 새03531b09 경로의986파일/27entrypoint·독립 import10/FIRST·29디렉터리/seed2/CNI6을 확인했다.
+임시4UID/RV 정리·system/trial Pods/quota0·중앙35 동일·source119/이전 설치/S1·보호자료 보존이다.
+
+63adf05f만 원래 종료/S1·실행 차단·불변 봉인·기존 source 자기4KiB의4기록과 별도 계정의 공식 원자 결정으로 종결했다.
+해당GPU2/hold1,020μC·quota6만 반환, 결정35테이블7변경/28동일·금액0 사고 표지1·재전송 추가 쓰기0이다.
+Unknown 이력/영구 retirement·물리 반환/정상 정산 false는 보존하며 별도 계정은 독립된 사람이 아니다.
+원문 크기는 marker/custody 기준 노드당12,288바이트·합계24,576바이트다. 개인 기록기의 개수/크기 표시는 별도 읽기로 정정했다.
+원격 intent 전 wrapper 구문 오류와 이후 읽기 전용 보정 기록은 보존하며 설치/봉인/GPU/중앙 결정을 재전송하지 않는다.
+다음은 새 독립 recipe를 준비/해시/publish 전에 고정한 정상 사용자 GPU·비영 중앙 정산 P1-O2/O3다.
+지원 P1→같은 설치 P2(필수 개인 glue 공식화 포함)→P3/RC·전체 회귀는 남는다. 아래는 이전 증분 이력이다.
+
 ## 2026-11-08 실제 Pod 자원·LWS/Volcano runtime 변환
 
 [계약·실제/로컬·다음](../../design/member-pod-runtime-policy.md) · [검증](../../evidence/member-pod-runtime-policy-2026-11-08.json).

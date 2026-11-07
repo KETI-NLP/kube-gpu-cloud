@@ -1,5 +1,9 @@
 # 실제 Pod 자원량과 LWS/Volcano metadata의 runtime 정책 변환
 
+2026-11-08 후속: [실제 사고 종결·양 노드 offline 공급](member-policy-runtime-supply.md)과 설치본947통과를 수용했다.
+새03531b09 경로에 제품a9bb9961을 설치했다. 이번 예약/hold는 공식 결정으로 반환됐지만 과거 Unknown/retirement는 보존한다.
+정상 사용자 GPU·비영 정산과 새 독립 recipe의 실제 기동은 아직이다. 아래 미공급/미접수 표기는 구현 당시 이력이다.
+
 2026-11-08 · d4928039 후속 로컬 구현 / 실제 중앙·gateway3e2de0ec / 설치a7c501d2·986 / schema068.
 첫 배포판·같은 정상 사용자 GPU·비영 정산 P1은 미완료다.
 [현재 상태](status.md) · [검증](../evidence/member-pod-runtime-policy-2026-11-08.json).

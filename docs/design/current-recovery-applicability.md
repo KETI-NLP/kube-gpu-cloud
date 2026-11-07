@@ -1,5 +1,12 @@
 # 현재 사고 복구 수용과 남은 정상 실행
 
+2026-11-08 최신: [이번 사고 종결·수정 제품 실제 공급](member-policy-runtime-supply.md).
+63adf05f만 기존 공식 결정b183cf84로 예약GPU2/hold1,020μC·quota6개를 반환했다. Unknown 이력/retirement·정상 정산 false는 보존한다.
+제품a9bb9961/986을 양 노드 새03531b09 경로에 offline 공급했고 설치본947수집/실행/통과·새 PG 종료·임시4UID 정리를 확인했다.
+소스947와 미합산이며 전체 회귀는 아직이다. source119/이전 설치/S1·중앙35는 보존했고 새로운 사용자 GPU/정산0이다.
+현재 다음은 **새 독립 recipe·같은 정상 GPU/비영 정산 P1**→지원 P1→같은P2/P3다. 완료한 사고/공급은 반복하지 않는다.
+아래 현재/다음은 이전 증분 이력이며 [최신 status](status.md)를 우선한다.
+
 2026-11-08 최신: [실제 Pod/runtime 변환](member-pod-runtime-policy.md)·관련947수집/실행/통과·신규75·새 PG 종료다.
 새63adf05f는 전체 Ready1회를 통과했으나 첫 sandbox bind가 거절됐고 GPU/정상 정산0이다.
 실제 입력의 자원 경로·controller annotation을 보완했지만 수정 agent는 아직 미공급이다.

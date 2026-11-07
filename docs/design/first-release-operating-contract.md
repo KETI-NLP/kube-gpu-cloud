@@ -1,5 +1,12 @@
 # 첫 배포 운영 반환 계약 — 승인과 구현 착수
 
+2026-11-08 최신: [이번 사고의 공식 종결·수정 agent 실제 공급](member-policy-runtime-supply.md).
+63adf05f만 별도 기존 플랫폼 계정의 원자 결정b183cf84로 처리했다. GPU2/hold1,020μC·quota6 반환은 정상 측정 정산이 아니다.
+과거 Unknown·영구 retirement·물리 반환/정상 정산 false를 유지하며 별도 계정을 독립된 사람으로 표시하지 않는다.
+제품a9bb9961/986·양 노드 새03531b09·설치본947수집/실행/통과·새 PG 종료·임시4UID 정리를 수용했다.
+이번 신규 시험0·소스947와 미합산·전체 회귀는 아직이다. 새 독립 recipe의 정상 GPU/비영 정산 P1→지원 P1→같은P2/P3가 남는다.
+완료한 사고/공급과 source/driver 회전을 반복하지 않는다. 아래 현재/다음은 이전 증분 이력이다.
+
 2026-11-08 최신: [실제 Pod/runtime 변환](member-pod-runtime-policy.md)·947수집/실행/통과·신규75·새 PG 종료다.
 새63adf05f의 전체 Ready1회는 실제 통과했으나 첫 sandbox bind 거절로 사용자 GPU/비영 정산은0이다.
 자원 경로·명시적 controller metadata 계약을 보완했다. 수정 agent는 미공급이며 로컬 재현은 실행/반환 권한이 아니다.

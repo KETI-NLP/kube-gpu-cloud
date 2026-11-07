@@ -1,5 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## 현재 공식 복구·변경 agent 공급 수용 — 2026-11-08
+
+[실제 결과·검증·다음](member-policy-runtime-supply.md). 이번63adf05f만 기존 원자 결정b183cf84로 종결했다.
+예약GPU2/hold1,020μC·quota6 반환, 과거 Unknown/retirement·물리 반환/정상 정산 false와 중앙 이력 보존이다.
+제품a9bb9961/986을 양 노드 새03531b09 경로에 offline 공급하고 설치본947수집/실행/통과·새 PG 종료·임시4UID 정리를 수용했다.
+소스947와 합산하지 않는다. 이번 추가 사용자 GPU/정산0·전체 회귀는 아직이다. 기존 중앙35/source119/S1/설치·보호자료를 보존했다.
+다음은 **새 독립 recipe의 같은 정상 GPU/비영 정산 P1-O2/O3**→지원 P1→같은 설치 P2→P3다.
+P2의 필수 개인 glue 공식화와 전체 RC 수용은 남는다. 종결 사고/공급·source/driver 회전은 반복하지 않는다. 아래는 이전 이력이다.
+
 ## 현재 실제 Pod/runtime 변환과 새 case — 2026-11-08
 
 [계약·검증·다음](member-pod-runtime-policy.md). 기존 funded 모델의 사전 CAS로 새 기동 창420초를 설정했다.
