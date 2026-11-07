@@ -1,5 +1,17 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## 2026-11-08 runtime 경로 예약 전 교차 검증
+
+[계약·실제/로컬·다음](../../design/runtime-path-preflight.md) · [검증](../../evidence/runtime-path-preflight-2026-11-08.json).
+관련13전체파일488수집/실행/통과·신규42·실패/오류/skip/중복0·경고2·76.62초다.
+RPC/prefix/netns/static state/gRPC/유효 원문 drift·packet/원격 부작용 전 거절·입력 변경/경쟁과 기존 원래 수명을 검증한다.
+신규 파일은 `tests/test_runtime_first_runtime_paths.py`다. 실제 native/GPU 응답은 TEST이며 수용 권한이 아니다.
+초기488수집/467통과/21 setup 오류는 Go offline cache 환경 누락이며 원본을 보존한다. 최종488·직전551/947과 미합산이다.
+실행 전 `GPU_PLATFORM_NATIVE_GO_MODCACHE`와 `GPU_PLATFORM_NATIVE_GO_BUILD_CACHE`에 기존 offline 캐시를 명시한다.
+새 `/tmp` PG만 사용·종료, 실제 클러스터 자격 미연결·보존35DB 비기동·고정 소스·Ruff/format3·mypy1을 확인했다.
+실제 새 실행은 bind 거절 뒤 정상 종료/S1/source119·26UID 정리를 확인했지만 정상 사용자 GPU/비영 정산 수용은 아니다.
+전체 저장소 회귀는 후보 안정 뒤 수행한다. 아래는 이전 증분이다.
+
 ## 2026-11-08 publisher 생성 전 일시적 NotReady
 
 [계약·실제/로컬·다음](../../design/publisher-ready-pending.md) · [검증](../../evidence/publisher-ready-pending-2026-11-08.json).

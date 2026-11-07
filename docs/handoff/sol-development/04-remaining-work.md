@@ -1,5 +1,24 @@
 # 04 남은 필수 작업과 완료 판정
 
+## 현재 바로 다음 — 2026-11-08 runtime 경로 사전검사
+
+[최신 상태](../../design/status.md) · [계약·실제 원인](../../design/runtime-path-preflight.md) ·
+[검증](../../evidence/runtime-path-preflight-2026-11-08.json).
+새6bb61cc1은 publisher/전체 Ready 뒤 잘못된 upstream RPC 선언으로 첫 bind가 거절됐고 사용자 GPU/정상 정산0이다.
+host frame에서 template/daemon prefix·RPC·netns·유효 config 원문을 예약 전에 교차 검사한다.
+관련13전체파일488수집/실행/통과·신규42·새 `/tmp` PG 종료다. 초기467/21오류·직전551/947은 미합산이다.
+원래 종료/S1/source119·26UID 정리 뒤 이번 사고a0ecec30만 기존 공식 결정dacc5023으로 종결했다.
+GPU2/hold1,020μC·quota6 반환·결정35테이블7변경/28동일·재전송 쓰기0·과거 Unknown/retirement·정상 정산 false를 유지한다.
+별도 플랫폼 계정은 독립된 사람이 아니다. 완료한 과거 사고/공급은 반복하지 않는다.
+
+1. 새 독립 author에서 `containerd.sock` upstream을 준비/해시/publish 전에 명시하고 양 packet을 예약 전에 검사한다.
+   실패 packet은 수정/재전송하지 않는다. 같은 정상 실행의 실제 GPU·독립 원문/headACK·긍정적 종료/차단·
+   비영 usage/release/원장/Credit/예약·claim CAS P1-O2/O3를 수용한다. 노드 재공급/source/driver/reset은 불필요하다.
+2. 지원 다중노드 학습/LWS/ETA·실패/경쟁/재시작 P1 → 같은 설치 offline/TLS/분리DB/공식 사용자 여정 P2 →
+   비영 복원/RPO·RTO/고정RC·전체 회귀/runbook P3를 끝낸다. 필수 개인 glue 공식화와 전체 회귀는 남는다.
+
+아래 현재/다음은 이전 증분 이력이다. 맨 위와 최신 status를 우선한다.
+
 2026-11-08 · 실제 중앙·gateway 코드 `3e2de0ec` / v0.829 후속 / DB schema068.
 [현재 상태](../../design/status.md) · [현재 구현·실제 복구·다음](../../design/publisher-ready-pending.md).
 [최신 검증](../../evidence/publisher-ready-pending-2026-11-08.json).

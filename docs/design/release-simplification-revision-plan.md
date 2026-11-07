@@ -1,5 +1,13 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## 현재 runtime 경로 사전검사 — 2026-11-08
+
+[원인·계약·검증](runtime-path-preflight.md). 잘못된 독립 upstream 소켓 선언을 실제 bind 전에 교차 검사한다.
+host packet과 원격 frame 모두 private 쓰기/host 동작 전에 거절하며 자동 경로 수정/실패 재전송은 없다.
+관련488통과·이번 실행만의 공식 복구 결과는 [status](status.md)를 따른다. 정상 사용자 GPU/비영 정산은 남는다.
+새 author의 정확한 선언→정상 P1→지원 P1→동일P2/P3를 진행한다. node 공급/driver/source 회전을 추가하지 않는다.
+전체 목표와 종료 조건은 축소하지 않는다. 아래는 이전 증분 이력이다.
+
 ## 현재 publisher 준비의 일시적 NotReady 처리 — 2026-11-08
 
 [실제 원인·좁은 계약·검증](publisher-ready-pending.md). 원래 live nonterminal NotReady를 전체 실패 대신 효과 없는 대기로 구분한다.

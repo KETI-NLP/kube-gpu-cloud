@@ -1,5 +1,11 @@
 # 첫 배포 운영 반환 계약 — 승인과 구현 착수
 
+2026-11-08 현재: [runtime 경로 예약 전 교차 검증](runtime-path-preflight.md).
+새6bb61cc1의 첫 bind 거절은 upstream 소켓 선언 불일치였고 활성/GPU/정상 정산0이다.
+host frame에서 독립 template/daemon 경로·유효 원문을 부작용 전에 검사하며 자동 수정/실패 재전송은 없다.
+관련488통과·원래 종료/원문/26UID 정리와 이번 공식 복구의 최종 결과는 [status](status.md)를 따른다.
+노드 재공급/source/driver/reset 없이 새 정상 P1→같은P2/P3를 진행한다. 아래는 이전 증분 이력이다.
+
 2026-11-08 현재 증분: [publisher 생성 전 관측 Ready 경쟁](publisher-ready-pending.md).
 원래 live nonterminal NotReady만 생성 intent/POST가 없는 Pending으로 구분한다. 같은 owner/journal의 다음 명시적 호출도
 현재 권한/신원·graph·deadline을 재검사하며 자동 재POST/adoption/재시작/예산 갱신은 허용하지 않는다.

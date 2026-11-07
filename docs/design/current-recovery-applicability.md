@@ -1,5 +1,11 @@
 # 현재 사고 복구 수용과 남은 정상 실행
 
+2026-11-08 현재: [runtime 경로의 예약 전 교차 검증](runtime-path-preflight.md).
+새6bb61cc1만 원래 첫 bind 거절/종료·S1/source119·26UID 정리를 확인하고 기존 공식 사고 경로로 처리한다.
+예약 전 prefix/RPC/netns/유효 원문 검사를 추가했으며 관련488통과는 실제 GPU/반환/정산 권한이 아니다.
+최종 복구 결과와 다음 정상 P1→같은P2/P3는 [status](status.md)를 따른다. 과거 종결 사고는 반복하지 않는다.
+노드03531b09/986은 같고 host frame만 바뀐다. 아래는 이전 증분 이력이다.
+
 2026-11-08 현재 증분: [publisher 생성 전 관측 Ready 경쟁](publisher-ready-pending.md).
 새4d051c61은 native 동작 전에 중지했고 원래 frame/관측 exit0·원문·source119·23UID 정리를 확인했다.
 live nonterminal NotReady만 효과 없는 Pending으로 구분하며 현재 권한/신원·graph·deadline·불명확한 효과의 거절은 유지한다.

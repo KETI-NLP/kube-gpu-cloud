@@ -1,5 +1,26 @@
 # 공용 GPU 플랫폼 현재 개발 상태
 
+## 현재 — 2026-11-08 runtime 경로 사전검사
+
+[계약·실제 원인](runtime-path-preflight.md) · [검증](../evidence/runtime-path-preflight-2026-11-08.json).
+첫 배포판은 **미완료**다. 새6bb61cc1은 publisher/전체 Ready 뒤 첫 bind의 upstream 소켓 불일치로 거절됐다.
+activation/start·사용자 GPU·비영 정상 정산0이다. 잘못된 개인 author 선언과 예약 전 교차 검사 누락을 확인했다.
+host frame의 prefix/RPC/netns/static·유효 원문 교차 검사를 추가했다. 자동 경로 수정·실패 packet 재전송은 없다.
+관련13전체파일 **488수집/488실행/488통과**·신규42·실패/오류/skip/중복0·경고2·76.62초다.
+새 `/tmp` PG 종료·Ruff/format3·mypy1·SQL68/lock/원본11/동결45/내구92·보존35DB 비기동을 확인했다.
+초기467통과/21 setup 오류·직전551/947은 합산하지 않는다. 전체 저장소 회귀는 아직이다.
+원래 frame/관측2개씩 exit0·26UID 정리·자기 caller 종료·S1 24,576바이트/source119 보존을 확인했다.
+이번 사고a0ecec30만 원래 차단/불변 봉인·기존 source 각4기록·자기4KiB 검증과 별도 계정의 공식 결정dacc5023으로 종결했다.
+해당GPU2/hold1,020μC·quota6만 반환했고 결정35테이블7변경/28동일·금액0 사고 표지1·재전송 추가 쓰기0이다.
+과거 Unknown/영구 retirement·물리 반환/정상 정산 false는 유지한다. 계정 분리는 독립된 사람이 아니다.
+노드a9bb9961/03531b09/986·중앙/gateway3e2de0ec·schema068은 같고 재공급/source/driver/reset/RBAC 변경0이다.
+
+다음 개발·시험은 새 독립 author의 올바른 upstream 소켓 선언과 양 packet의 예약 전 검사 → 같은 정상 사용자
+GPU·독립 raw/headACK·긍정적 종료/차단·비영 정산/예약·claim CAS P1-O2/O3다.
+이어 지원 P1 → 같은 설치 P2(필수 개인 glue 공식화) → 비영 복원/고정RC·전체 회귀 P3를 끝낸다.
+
+## 직전 publisher Pending — 이전 증분
+
 2026-11-08 · 실제 중앙/gateway `3e2de0ec` / 노드 새 설치 제품 `a9bb9961`·986파일 / DB schema068.
 첫 팀 사용 배포판은 **미완료**다. publisher 준비의 일시적 NotReady를 보완하고 이번 실행만 공식 종결했다.
 [남은 필수 티켓](../handoff/sol-development/04-remaining-work.md) · [현재 계약·실제 범위](publisher-ready-pending.md) ·

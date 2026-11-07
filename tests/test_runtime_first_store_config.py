@@ -22,7 +22,10 @@ from scripts import runtime_original_native_frame as frame
 @pytest.fixture
 def value():
     pin = dict(device=1, inode=2, owner=0, mode=0o40700)
-    raw = ('root = "' + PREFIX + '/root"\n').encode() + config()
+    raw = (
+        f'root = "{PREFIX}/root"\nstate = "{PREFIX}/state"\n'
+        f'[grpc]\naddress = "{PREFIX}/state/containerd.sock"\n'
+    ).encode() + config()
     return dict(
         prefix=PREFIX,
         static=dict(runtime_config_base64=base64.b64encode(raw).decode()),
@@ -30,15 +33,21 @@ def value():
             root="/independent-original-cache/root", root_pin=pin, helper_sha256="a" * 64
         ),
         template=dict(
+            prefix=PREFIX,
+            runtime_config_base64=base64.b64encode(
+                image_store_config(raw, PREFIX, "/independent-original-cache/root")
+            ).decode(),
             execution=dict(
+                network=dict(directory=PREFIX + "/state/netns"),
                 rpc=dict(
+                    path=PREFIX + "/state/containerd.sock",
                     native_pod_mounts=dict(
                         profile=PROFILE,
                         daemon_root="/independent-original-cache/root",
                         daemon_root_pin=deepcopy(pin),
-                    )
-                )
-            )
+                    ),
+                ),
+            ),
         ),
     )
 
@@ -61,6 +70,7 @@ def test_same_daemon_effective_root_and_unchanged_handler_before_IO(value, monke
 
 def test_legacy_no_store_and_no_pod_recipe_is_byte_exact(value):
     del value["image_store"], value["template"]["execution"]["rpc"]["native_pod_mounts"]
+    value["template"]["runtime_config_base64"] = value["static"]["runtime_config_base64"]
     assert frame.first_runtime_config(value) == base64.b64decode(
         value["static"]["runtime_config_base64"]
     )
@@ -68,6 +78,7 @@ def test_legacy_no_store_and_no_pod_recipe_is_byte_exact(value):
 
 def test_explicit_default_root_pod_recipe_no_retarget(value):
     del value["image_store"]
+    value["template"]["runtime_config_base64"] = value["static"]["runtime_config_base64"]
     value["template"]["execution"]["rpc"]["native_pod_mounts"]["daemon_root"] = PREFIX + "/root"
     assert frame.first_runtime_config(value) == base64.b64decode(
         value["static"]["runtime_config_base64"]
