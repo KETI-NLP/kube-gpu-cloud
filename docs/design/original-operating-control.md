@@ -3,6 +3,9 @@
 2026-11-07 · 기반 `0c23d878` · 실제 중앙/gateway `3e2de0ec` / schema068 유지.
 [현재 상태](status.md) · [검증 기록](../evidence/original-operating-control-2026-11-07.json).
 
+후속 [실제 두 노드 공급/준비](original-operating-control-installation.md)에서5ec9cace/986파일·새85543c92 prefix를
+설치하고 wheel-only808통과·layout/native root/seed/CNI·독립 FIRST를 수용했다. 아래 공급 전 표현은 당시 이력이다.
+
 ## 실제 실행 전에 발견한 연결 누락
 
 새 미예약 Draft `7fc3769c`와 profile `813ba17e/generation1`, 새 scope `348e6215/Ready5`를 유지했다.
@@ -72,8 +75,8 @@ Ruff/format12파일·mypy10모듈을 통과했다. 전체 저장소 수집/전�
 기존 실제 로컬 API/새 `/tmp` PostgreSQL의 운영 심사·원자 정산·claim 통합 회귀도 함께 검사한다.
 보존35DB 비기동·SQL001..068·uv.lock·원본11·동결45·내구92·기존 CPU 관찰 코드는 유지한다.
 
-아직 이 변경의 실제 node 공급·원래 bootstrap/S1·사용자 GPU·비영 정산은 수용하지 않았다.
-다음은 **변경된 제어 코드의 offline 공급/설치본 확인 → 같은 새 Draft/profile/route의 원래 수명과 예약 전 S1 →
+실제 node 공급/설치본 검증·새 prefix 최초 준비는 위 후속에서 완료했다. 원래 bootstrap/S1·사용자 GPU·비영 정산은 아직이다.
+다음은 **이번 설치/준비 prefix를 같은 새 Draft/profile/route의 원래 수명·운영 TLS와 연결해 예약 전 S1 →
 같은 실행의 GPU 계산·독립 원문/headACK·실제 종료/재실행 차단·비영 중앙 정산·예약/hold/claim 반환**이다.
 미기동 packet은 원래 준비 자료로 보존하고 변경 설치/current에 맞춰 입력을 작성한다.
 종결된 과거 attempt·FD/수명은 채택하지 않으며 완료된 gateway/권한 설치는 반복하지 않는다.

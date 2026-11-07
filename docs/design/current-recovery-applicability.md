@@ -1,8 +1,13 @@
 # 현재 사고 복구 수용과 남은 정상 실행
 
+최신 [실제 운영 제어 공급/준비](original-operating-control-installation.md)에서 제품5ec9cace/986파일을 두 노드에
+비활성 설치·새85543c92 layout/native root/seed/CNI·독립 FIRST를 확인했다. 설치본808통과·임시4UID 정리·
+중앙35테이블과 원래 source119/S1 보존이다. 다음은 이번 경로의 원래 수명·운영 TLS·예약 전 S1→정상 GPU/비영 정산이다.
+bootstrap/S1·GPU·예약은 아직0이며 완료한 공급/최초 준비나 종결 사고를 반복하지 않는다.
+
 최신 [원래 운영 반환 제어 연결](original-operating-control.md)은 새 Draft의 실제 packet/holder/TLS 준비 중
 v4 반환 호출 통로 누락을 예약 전에 확인하고 구현했다. 임시4객체는 UID 정리·quota0이며 중앙35테이블은 같다.
-새 bootstrap/S1·GPU·예약/정산은0이다. 다음은 변경 코드의 offline 공급/설치본 확인과 같은 새 실행의 정상 수용이다.
+당시 미완료였던 공급/설치본 확인은 위에서 완료했다. 새 bootstrap/S1·GPU·예약/정산은 아직0이다.
 종결된 사고·gateway·권한 인계는 반복하지 않는다.
 
 최신 [실제 gateway 복귀와 새 사용자 초안](gateway-current-scope-activation.md)에서 새 scope로 인계·

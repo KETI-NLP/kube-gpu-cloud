@@ -1,15 +1,21 @@
 # 04 남은 필수 작업과 완료 판정
 
 2026-11-07 · 실제 중앙·gateway 코드 `3e2de0ec` / v0.829 후속 / DB schema068.
-[현재 상태](../../design/status.md) · [이번 원래 운영 반환 제어 연결](../../design/original-operating-control.md) ·
-[최신 검증](../../evidence/original-operating-control-2026-11-07.json).
+[현재 상태](../../design/status.md) · [이번 실제 공급/준비](../../design/original-operating-control-installation.md) ·
+[최신 검증](../../evidence/original-operating-control-installation-2026-11-07.json).
 완료 순서는 **사고 복구 → P1 실제 GPU·정산 → 같은 설치 P2 → P3 배포 수용**이다.
 아래는 남은 수용 범위이며 기존 로컬 기능을 다시 구현하라는 목록이 아니다.
 
-이번에는 새 실행의 실제 입력·packet2·holder/TLS/route를 준비하는 도중 v4 반환 생산자의 원래 호출 통로 누락을
+이번에는 제품5ec9cace/986파일의 두 노드 offline 공급·새85543c92 prefix의 layout/native root/seed/CNI 준비와
+독립 FIRST/원본 보존 대조를 완료했다. 설치본23전체파일808수집/실행/통과·신규0이며 직전 소스808과 합산하지 않는다.
+임시4객체 UID/RV 정리·quota0·중앙35테이블 동일이고 bootstrap/S1·GPU·예약/정산은0이다.
+다음은 이 설치/준비 경로를 같은 Draft/profile/route·원래 paired/관측 수명·운영 TLS에 연결해 예약 전 S1→정상 GPU/비영 정산이다.
+완료한 공급·최초 prefix 준비·사고/driver 작업을 반복하지 않는다.
+
+직전에는 새 실행의 실제 입력·packet2·holder/TLS/route를 준비하는 도중 v4 반환 생산자의 원래 호출 통로 누락을
 예약 전에 확인하고 구현했다. 기존 loopback mTLS/현재 권한·원래 Node/issuer·중앙 심사/claim을 재사용한다.
 GPU·bootstrap/S1·예약은0이며 임시4객체 UID 정리/quota0·미예약 Draft/배치·중앙35테이블 동일을 확인했다.
-새 route slot2는 다음 실행 준비로 보존했다. 변경 코드의 실제 공급/설치본 확인은 아직이다.
+새 route slot2는 다음 실행 준비로 보존했다. 당시 미완료였던 실제 공급/설치본 확인은 위 후속에서 완료했다.
 관련23전체파일808수집/실행/통과·신규70을 수용했다. 환경 준비 오류와 같은 코드의 전체파일 재검증은
 최신 검증에 구분했고 예비/중복은 합산하지 않았다. 전체 저장소 회귀는 아직이다.
 다음은 같은 Draft/profile/route의 원래 수명과 예약 전 S1→정상 GPU/비영 정산이다.
@@ -62,8 +68,8 @@ source119·원래 S1 24,576바이트/차단·기존 설치를 보존했고 GPU�
 
 다음 개발·시험:
 
-1. 새 운영 반환 제어 코드의 offline 공급/설치본 검증 뒤 같은 Draft/profile/route와 원래 paired/native·독립 관측 수명을
-   연결한다. 예약 전 내구 S1·현재 권한/이미지를 확인하고 같은 실행의 정상 GPU·비영 정산으로 진행한다.
+1. 공급/설치본 검증과 새 prefix 최초 준비를 완료했다. 이 설치/준비 경로를 같은 Draft/profile/route와
+   원래 paired/native·독립 관측 수명·운영 TLS에 연결한다. 예약 전 내구 S1·현재 권한/이미지를 확인하고 같은 실행의 정상 GPU·비영 정산으로 진행한다.
    미기동 준비 자료는 보존하고 변경 설치/current에 맞춘 입력을 사용한다. 완료한 gateway/권한 인계나 종결 attempt는 반복하지 않는다.
 2. 완료한 사고 접수/source 검증·HTTP 보정·보존/결정·파일 차단·source 회전·driver/reset/reboot를 반복하지 않는다.
    원래 attempt를 다시 실행하지 않고 정상 수용은 새 실행 ID로 수행한다.

@@ -3,10 +3,23 @@
 2026-11-07 · 실제 중앙·gateway 코드 `3e2de0ec` / v0.829 후속 / DB schema068.
 첫 팀 사용 배포판은 **미완료**다. 기동 전 사고 복구는 끝났으며 현재 필수 작업은 **P1 정상 GPU·비영 정산 수용**이다.
 [남은 전체 범위](../handoff/sol-development/04-remaining-work.md) ·
-[이번 원래 운영 반환 제어 연결](original-operating-control.md) ·
-[최신 검증](../evidence/original-operating-control-2026-11-07.json).
+[이번 실제 두 노드 공급/준비](original-operating-control-installation.md) ·
+[최신 검증](../evidence/original-operating-control-installation-2026-11-07.json).
 
-## 이번 예약 전 실제 준비와 운영 반환 통로 구현
+## 이번 실제 두 노드 공급과 새 실행 경로 준비
+
+제품 `5ec9cace`의986파일을 두 노드의 새 `85543c92` 비활성 prefix에 offline 설치했다.
+각45자료·entrypoint27개·설치 모듈7개를 독립 대조했고, 새 layout29개·빈 native root·native journal seed2개·
+자격 없는 CNI6개 복사와 공식 FIRST를 준비했다. 기존 source 키/epoch·967/985·source119/S1/차단은 보존했다.
+임시4객체 UID/RV 정리·quota0·중앙35테이블 동일·기존 중앙/gateway/노드 current를 확인했다.
+개인 어댑터/CNI 현행 자격 pin·읽기 lock 중단은 원래 결과를 보존하고 완료 단계 재실행 없이 재개했다.
+
+wheel-only 관련23전체파일 **808수집/808실행/808통과·신규0**, 실패/오류/skip/중복0·경고3다.
+제품986·소스2,375 SHA와 새 `/tmp` PG 종료를 확인했다. 직전 소스808과 합산하지 않으며 전체 회귀는 아직이다.
+이번 bootstrap/S1·GPU·예약/비영 정산은0이다. 다음은 **이 새 설치/준비 경로의 원래 수명·운영 TLS·예약 전 S1→
+같은 실제 GPU/독립 raw·headACK/종료·차단/비영 중앙 정산**이다. 공급·사고·driver 작업을 반복하지 않는다.
+
+## 직전 예약 전 실제 준비와 운영 반환 통로 구현
 
 새 Draft/profile·같은 두 GPU의 입력을 실제 재검사했다. 양 노드 전체 packet 검증과 자기 holder2/egress2·
 TLS4 peer씩, 새 구역의 deny route slot2/webhook coverage를 준비했다. 그러나 기존 v4의 반환 생산자를
@@ -23,8 +36,8 @@ TLS4 peer씩, 새 구역의 deny route slot2/webhook coverage를 준비했다. �
 재검증해 수용했고 원래 실패 출력도 보존했다. 시험 중2,375 source pin 불변·새 `/tmp` PG 종료,
 Ruff/format12·mypy10모듈을 확인했다. 전체 저장소 수집/전수는 미실행이다.
 
-이 변경은 아직 실제 노드에 공급하지 않았다. 실제 새 bootstrap/S1·GPU 호출·예약/비영 정산은0이다.
-다음은 변경 코드의 offline 공급/설치본 확인과 같은 새 실행의 원래 수명·예약 전 S1→GPU/비영 중앙 정산이다.
+당시 이 변경의 실제 공급은 아직이었고 위 후속에서 완료했다. 새 bootstrap/S1·GPU 호출·예약/비영 정산은 아직0이다.
+다음은 이번 설치/준비 prefix의 원래 수명·예약 전 S1→GPU/비영 중앙 정산이다.
 완료한 gateway 인계·scope/권한 설치·사고 종결을 반복하지 않는다.
 
 ## 직전 실제 gateway 복귀와 새 사용자 초안
@@ -117,7 +130,7 @@ TEST 한 단언의 형식 정리/AST 동일 대조 뒤 재검증1개는 고유24
 
 ## 실제 상태와 남은 조건
 
-중앙은 `3e2de0ec`의 기존3 Ready/사용자 worker0, 노드 비활성 설치는`50967912`, gateway는`3e2de0ec`의2 Ready다.
+중앙은 `3e2de0ec`의 기존3 Ready/사용자 worker0, 새 노드 비활성 설치/준비는`5ec9cace`/986파일, gateway는`3e2de0ec`의2 Ready다.
 노드 새 설치와 중앙·gateway 전체가 같은 최종 후보라는 P2 수용은 아직 아니다.
 사고 `0cd14f4c-a948-416f-8b8f-c7006296eaac`는 **ResolvedOperatorBorneUnmeasured**다.
 원래 보류와 해당 node quarantine을 해소했다. 선택35테이블의 정확한 delta와 별도 동일-key 재생의 추가 쓰기0을 확인했다.
@@ -127,9 +140,9 @@ driver·BPF·reset/reboot·DB migration은0이다.
 
 다음 개발·시험은 아래 순서다.
 
-1. gateway 인계·새 초안/배치 검사·실제 시작 입력은 완료했다. 새 운영 반환 제어 코드를 offline 공급/설치본 검증하고,
-   같은 Draft/profile/route의 원래 paired/native·독립 관측 수명과 예약 전 내구 S1을 연결한다.
-   완료한 인계/권한 설치·철회·종결 attempt 재실행은 반복하지 않는다.
+1. gateway 인계·새 초안/배치 검사·실제 시작 입력과 운영 반환 제어의 offline 공급/설치본 검증·새 prefix 최초 준비는 완료했다.
+   이번 설치/준비 경로를 같은 Draft/profile/route의 원래 paired/native·독립 관측 수명·운영 TLS와 예약 전 내구 S1에 연결한다.
+   완료한 공급/준비·인계/권한 설치·철회·종결 attempt 재실행은 반복하지 않는다.
 2. 같은 새 실행의 GPU 정상 사용자 계산→원문/headACK→실제 종료/차단→비영 중앙 정산·반환을 수용하고,
    지원 다중노드 학습/LWS·진척/ETA·기한·rank 장애·재전송·worker 재시작을 검증한다.
 3. 같은 설치의 P2 offline/TLS/분리 DB 역할·공식 사용자 여정, P3 비영 원장 복원·운영·고정RC/최종 회귀로 마친다.

@@ -1,6 +1,24 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-07 현재 원래 운영 반환 제어 연결
+## 2026-11-07 현재 실제 운영 제어 공급과 설치본 검증
+
+[실제 공급/준비와 재개](../../design/original-operating-control-installation.md) ·
+[검증](../../evidence/original-operating-control-installation-2026-11-07.json).
+제품5ec9cace/986파일을 같은 두 노드의 새85543c92 경로에 offline 설치하고 각45자료·entrypoint27·
+설치 모듈7개를 별도 대조했다. 새 layout29·빈 native root·journal seed2·CNI6복사와 공식 FIRST를 준비했다.
+임시4UID 정리·quota0·중앙35테이블·원래 source119/S1 보존이다. bootstrap/GPU/예약/비영 정산은0이다.
+
+소스 package bridge 없는 wheel-only 관련23전체파일 **808수집/808실행/808통과·신규0**,
+실패/오류/skip/중복0·경고3다. 수집/JUnit ID와 제품986·소스/SQL/config2,375 SHA·새 `/tmp` PG 종료를 확인했다.
+직전 같은 소스808을 더해1,616으로 세지 않는다. 전체 저장소 수집/전수는 미실행이다.
+개인 어댑터 입력/현행 CNI 자격 pin·원래 읽기 lock 중단은 별도 실제 재개 기록이며 pytest 실패로 혼합하지 않는다.
+기존 source·자격 원문을 복사/회전하거나 완료한 설치/키를 재전송하지 않았다.
+
+최종 설치본의 정확한23파일 명령·Junit/수집 ID·wheel import 경로는 비공개 감사의 `installed-command.json`,
+`installed.xml`, `installed-result.json`에 보존한다. 아래 직전 명령은 **소스** 재검증 안내이며 설치본 실행으로 오인하지 않는다.
+다음은 이 새 설치/준비 경로의 원래 수명과 실제 같은 실행의 S1→GPU/비영 정산이다.
+
+## 2026-11-07 직전 원래 운영 반환 제어 연결
 
 [계약·실제 준비·실패 구분](../../design/original-operating-control.md) ·
 [최종 검증](../../evidence/original-operating-control-2026-11-07.json).

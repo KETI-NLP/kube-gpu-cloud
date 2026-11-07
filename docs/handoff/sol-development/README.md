@@ -2,9 +2,15 @@
 
 ## 2026-11-07 현재 안내
 
+최신은 [실제 두 노드 공급과 실행 준비](../../design/original-operating-control-installation.md)다.
+5ec9cace/986파일·새85543c92 비활성 prefix와 layout/native root/seed/CNI·독립 FIRST를 준비했다.
+wheel-only808통과와 원본/source119/S1·중앙35테이블 보존·임시4UID 정리를 확인했다. 직전 소스808과 합산하지 않는다.
+다음은 이번 경로의 원래 paired/관측 수명·운영 TLS·예약 전 S1→같은 실제 GPU/비영 중앙 정산이다.
+bootstrap/S1·GPU·예약은 아직0이며 완료한 공급·최초 준비를 반복하지 않는다.
+
 현재는 [원래 운영 반환 제어 연결](../../design/original-operating-control.md)을 구현했다.
 실제 새 실행 입력/holder/TLS 검증 중 누락을 예약 전에 확인했고 임시4객체를 정리·중앙35테이블을 보존했다.
-변경 코드의 실제 공급·새 bootstrap/S1·GPU·예약/정산은 아직이다. 다음은 공급/설치본 확인과 같은 실행의 정상 수용이다.
+당시 미완료였던 실제 공급/설치본 확인은 위에서 완료했다. 새 bootstrap/S1·GPU·예약/정산은 아직이다.
 앞선 [실제 gateway 복귀와 새 사용자 초안](../../design/gateway-current-scope-activation.md)은 수용했다.
 중앙/gateway3e2de0ec·schema068이며 새 CPU2 Ready/restart0·제한 권한/원래 UID 철회·정책 기한4→5·
 새 미예약 Draft/배치 검사를 확인했다. 다음은 새 실행의 원래 native/독립 관측 수명과 정상 GPU·비영 정산 P1이다.
