@@ -2,6 +2,12 @@
 
 ## v0.829 후속 현재 사고 종결과 정상 사용자 GPU 수용
 
+최신 [이번 관측 중단 공식 종결](observer-interruption-disposition.md)을 완료했다. 원래 자료·현재 원래 root/불변 봉인·
+실제 source 각4기록과 기존 별도 관리자·원자 회계/감사로 해당 예약GPU2/hold780μC·quota6개만 반환했다.
+원래 retirement/미측정 Unknown은 유지하며 물리 반환/정상 정산을 주장하지 않는다. 재생 추가 쓰기0·원본/source119/설치를 보존했다.
+현재 필수는 검증한 backend/정확 egress의 새 원래·관측 수명에서 정상 사용자 GPU·비영 정산 P1→같은 설치 P2→P3/RC다.
+종결 사고/probe/봉인·source 회전·공급/GET8·driver 작업을 반복하지 않는다. 아래 복구 대기 표현은 직전 증분 기록이다.
+
 최신 [실제 원래 S1·관측 API 중단](original-observer-endpoint-cut.md)에서 예약 전 원문24,576바이트·이미지 준비2개를
 수용했다. observer2 API TCP timeout으로 native/GPU 전 중단했고 이번 새 GPU2/Credit780μC Unknown은 보존한다.
 실제 backend-only CPU TLS4연결·원래 lease 원복/22 UID 정리를 확인했다. 다음은 이번 새 중단의 기존 공식 복구/

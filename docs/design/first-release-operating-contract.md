@@ -1,5 +1,11 @@
 # 첫 배포 운영 반환 계약 — 승인과 구현 착수
 
+최신 [관측 중단의 공식 종결](observer-interruption-disposition.md)에서 이번 group27becae2만 기존 원문/현재성·
+source 각4기록과 별도 관리자·CAS·원자 회계/감사로 처리했다. GPU예약2/hold780μC·quota6개는 반환했고
+과거 Unknown·원래 retirement·물리 반환/정상 정산 false는 유지했다. 기존 source119/S1/설치와 재생 추가 쓰기0을 확인했다.
+다음은 현재 backend/정확 egress의 새 원래·관측 수명→같은 사용자 GPU/비영 정산이다. 사고/봉인/probe/공급/driver를 반복하지 않는다.
+아래 이번 새 Unknown 유지/복구 대기는 당시 이력이다. 자기4KiB context 검증을 정상 사용자 수용으로 바꾸지 않는다.
+
 최신 [실제 S1·관측 목적지 중단](original-observer-endpoint-cut.md)은 원래 S1/이미지 준비2개·예약 전 원문 보존을
 수용했으나 독립 observer API TCP timeout으로 GPU 전에 중단했다. 원래 lease 원복/22 UID 정리와 별도 backend-only
 CPU TLS 검증은 정상 GPU/비영 정산이 아니다. 이번 새 GPU2/Credit780μC Unknown을 보존하고 기존 공식 복구/심사를 따른다.

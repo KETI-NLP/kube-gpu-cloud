@@ -1,5 +1,13 @@
 # 현재 사고 복구 수용과 남은 정상 실행
 
+최신 [관측 중단의 공식 종결](observer-interruption-disposition.md)에서 이번 group27becae2의 원래 자료·현재 root/봉인·
+실제 source 각4기록을 기존 별도 관리자 결정에 연결해 예약GPU2/hold780μC·연결quota6개를 반환했다.
+원래 attempt는 영구 retired이고 미측정 이력 Unknown·물리 반환/정상 측정 정산 false는 유지한다.
+중앙 CLI31 exit0/일반 사용자 관리자 조회 Forbidden1·노드 CLI20 exit0,35테이블 delta7/보존28·재생 추가 쓰기0이다.
+source119·기존/이번 S1 불변 봉인·GET8/route/노드/설치·system0을 보존했다. 새 pytest0·직전304 미합산이다.
+현재는 새 원래/관측 수명의 **정상 사용자 GPU·비영 정산 P1**이 다음이다. 이 사고·source probe·봉인·공급/driver를 반복하지 않는다.
+아래 복구 대기·Unknown 유지와 당시 다음은 이전 증분의 이력이며 현재 미완료 티켓이 아니다.
+
 최신 [실제 원래 S1·관측 API 중단](original-observer-endpoint-cut.md)에서 새 S1/이미지 준비2개와
 예약 전 원문24,576바이트/종료 뒤 SHA를 수용했다. observer API timeout으로 native/GPU 전 중단했고
 원래 lease 원복·22 UID 정리를 완료했다. 이번 새 group27becae2의 GPU2/Credit780μC Unknown은 보존한다.

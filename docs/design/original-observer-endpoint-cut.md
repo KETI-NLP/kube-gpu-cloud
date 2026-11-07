@@ -3,6 +3,10 @@
 2026-11-07 · 기반 `1599b948` / v0.829 후속 / schema068.
 [현재 상태](status.md) · [검증](../evidence/original-observer-endpoint-cut-2026-11-07.json).
 
+후속 [이번 중단의 공식 사고 종결](observer-interruption-disposition.md)을 완료했다.
+해당 GPU예약2/hold780μC·연결quota6개는 기존 원자 결정으로 반환했고 원래 retirement/미측정 Unknown은 보존했다.
+아래 Unknown 유지/복구 대기는 이 증분 당시 기록이다. 현재 다음은 새 원래·관측 수명의 정상 사용자 GPU/비영 정산이다.
+
 ## 실제 결과와 미완료 경계
 
 노드986 설치·기존 source4/revision10·GET-only8개를 유지했다. 새 원래 caller에서 두 bootstrap을

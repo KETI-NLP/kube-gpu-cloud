@@ -2,11 +2,13 @@
 
 ## 2026-11-07 현재 안내
 
-최신은 [실제 원래 S1·관측 API 중단과 보완](../../design/original-observer-endpoint-cut.md)이다.
-원래 S1/이미지 준비2개와 예약 전 원문24,576바이트/종료 뒤 SHA 보존을 실제 수용했다.
-공식 실행 뒤 observer2의 API TCP timeout으로 GPU 기동 전 중단했고 이번 새 GPU2/Credit780μC Unknown은 유지한다.
-backend-only 정책의 CPU TLS4연결·원래 lease 원복·22 UID 정리/system quota0을 확인했다.
-다음은 이 새 중단의 기존 공식 복구/독립 결정→검증한 backend의 새 수명→정상 GPU/비영 정산이다.
+최신은 [관측 중단의 실제 공식 종결](../../design/observer-interruption-disposition.md)이다.
+이번 group27becae2의 원래 bytes·현재 root/불변 봉인·source 각4기록과 자기 context 검증을 수용했다.
+기존 별도 관리자·CAS·원자 회계/감사로 GPU예약2/Credit보류780μC·연결quota6개만 반환했고 원래 attempt는 영구 retired다.
+미측정 Unknown·물리 반환/정상 정산 false·기존 source119/S1·GET8/route·system0을 보존했다.
+중앙 CLI31 exit0/관리자 조회 Forbidden1·노드 CLI20 exit0,35테이블 delta7/보존28·재생 추가 쓰기0이다.
+새 pytest 수집/실행/통과0이며 직전304를 재가산하지 않는다. 첫 배포판은 미완료다.
+다음은 검증한 backend/정확 egress의 새 원래·관측 수명→같은 사용자 GPU/비영 정산이다. 사고·봉인·공급/driver를 반복하지 않는다.
 관련 시험과 정확한 현재 조건은 [status](../../design/status.md)·[04](04-remaining-work.md)를 따른다.
 아래는 각 이전 증분의 안내이며 S1/예약0·당시 다음 작업을 현재 상태로 반복하지 않는다.
 

@@ -1,10 +1,21 @@
 # 04 남은 필수 작업과 완료 판정
 
 2026-11-07 · 실제 중앙·gateway 코드 `3e2de0ec` / v0.829 후속 / DB schema068.
-[현재 상태](../../design/status.md) · [이번 실제 S1·관측 API 중단](../../design/original-observer-endpoint-cut.md) ·
-[최신 검증](../../evidence/original-observer-endpoint-cut-2026-11-07.json).
-완료 순서는 **사고 복구 → P1 실제 GPU·정산 → 같은 설치 P2 → P3 배포 수용**이다.
+[현재 상태](../../design/status.md) · [이번 관측 중단 공식 종결](../../design/observer-interruption-disposition.md) ·
+[최신 검증](../../evidence/observer-interruption-disposition-2026-11-07.json).
+이번 사고 복구는 완료했다. 현재 완료 순서는 **P1 실제 사용자 GPU·정산 → 같은 설치 P2 → P3 배포 수용**이다.
 아래는 남은 수용 범위이며 기존 로컬 기능을 다시 구현하라는 목록이 아니다.
+
+이번 group27becae2/attempt5000875d를 사고4e9388bb로 공식 접수하고 원래 bytes·현재 원래 root/불변 봉인·
+실제 source 각4기록·자기 context4KiB/free/destroy를 기존 별도 관리자의 원자 결정에 연결했다.
+GPU예약2/Credit보류780μC·연결quota6개만 반환했고 node quarantine을 해소했으며 원래 attempt는 영구 retired다.
+미측정 이력 Unknown·물리 반환/정상 정산 false·기존 source119/기존·이번 S1을 보존했다. 이전 사고를 다시 열지 않았다.
+중앙 CLI32개 중31 exit0/일반 사용자 관리자 조회 Forbidden1·노드 CLI20 exit0,35테이블 결정 delta7/보존28·
+같은 키 재생/최종 조회 추가 쓰기0을 확인했다. 제품/시험 코드 변경·새 pytest 수집/실행/통과0·전체 회귀는 아직이다.
+현재 다음은 **검증한 native backend/정확 egress를 쓰는 새 원래·관측 수명→같은 사용자 GPU/비영 중앙 정산**이다.
+아래 이번 새 Unknown 유지/복구 대기는 직전 증분의 이력이다. 종결된 사고·probe·봉인·공급/GET8·driver를 반복하지 않는다.
+
+## 직전 구현·실제 검증 이력
 
 최신 frame의 실제 원래 S1/이미지 준비2개·예약 전 원문24,576바이트/정상 종료 뒤 SHA 보존을 수용했다.
 같은 Draft 공식 실행 뒤 NRI stage2는 성공했으나 observer2가 최초 API TCP timeout/exit1에 종료했다.
@@ -98,8 +109,8 @@ source119·원래 S1 24,576바이트/차단·기존 설치를 보존했고 GPU�
 
 1. 공급/설치본 검증과 새 prefix 최초 준비·현재 실행 SA GET-only8개 연결/실제 허용·거부 검사를 완료했다.
    TLS-stage 수정과 실제 원래 S1/이미지 준비2개·원문24,576바이트를 수용했다. observer API timeout으로 중단한
-   이번 group27becae2/attempt5000875d의 원래 S1·종료·source 이력을 기존 공식 복구/독립 결정에 연결한다.
-   이번 새 Unknown은 임의 반환하지 않고 이전 종결 사고는 다시 열지 않는다. 검증한 native API backend/정확 egress를
+   이번 group27becae2/attempt5000875d의 원래 S1·종료·source 이력에 대한 공식 복구/별도 관리자 결정을 완료했다.
+   해당 사고/Unknown을 다시 처리하지 않는다. 검증한 native API backend/정확 egress를
    다음 새 명시적 관측/원래 수명에 사용해 같은 GPU·독립 raw/headACK·긍정적 종료/fence·비영 중앙 정산을 수용한다.
    완료한 S1/CPU TLS/원복·22 UID 정리·공급/GET8을 반복하거나 과거 packet/FD를 재구성하지 않는다.
 2. 완료한 사고 접수/source 검증·HTTP 보정·보존/결정·파일 차단·source 회전·driver/reset/reboot를 반복하지 않는다.

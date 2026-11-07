@@ -1,6 +1,18 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## 2026-11-07 현재 — 원래 S1 수용·관측 API 중단 원복
+## 2026-11-07 현재 — 관측 중단 사고 종결 완료
+
+[실제 범위/회계·다음](../../design/observer-interruption-disposition.md) ·
+[최신 검증](../../evidence/observer-interruption-disposition-2026-11-07.json).
+이번 group27becae2/attempt5000875d만 사고4e9388bb로 종결했다. 예약2/hold780μC·연결quota6개는 공식 반환됐고
+node 사고 quarantine은 해소됐다. 원래 attempt 영구 retirement·미측정 Unknown·물리 반환/정상 정산 false는 유지한다.
+같은 중앙/gateway3e2de0ec/schema068·노드5ec9cace/986·boot/helper·GET8/route bound spec·system Pod0/quota0을 확인했다.
+기존 source119와 기존/이번 S1 raw/history/불변 봉인을 보존했다. 기존 S1을 풀거나 root/FD/키를 재구성하지 않는다.
+새 K8s 객체·RBAC·host 설정·driver/reset/reboot/서비스·source 회전0이다. 별도 계정 심사는 독립된 사람의 심사가 아니다.
+다음은 현재 EndpointSlice·CA/IP SAN·정확 egress를 대조해 native backend를 쓰는 새 원래/관측 수명의 정상 GPU/비영 정산이다.
+종결한 사고·source probe/봉인·공급/GET8·driver 작업을 반복하지 않는다. 아래 Unknown 유지/복구 대기는 당시 이력이다.
+
+## 직전 — 원래 S1 수용·관측 API 중단 원복
 
 [실제 현재 조건/다음](../../design/original-observer-endpoint-cut.md) · [검증](../../evidence/original-observer-endpoint-cut-2026-11-07.json).
 중앙/gateway는3e2de0ec/schema068, 두 노드는5ec9cace/986 설치를 유지한다. 원래 S1/이미지 준비2개·

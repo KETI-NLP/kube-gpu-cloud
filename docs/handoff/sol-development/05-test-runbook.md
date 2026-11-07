@@ -1,6 +1,19 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-07 실제 S1·관측 목적지와 종료 진단
+## 2026-11-07 현재 실제 사고 종결 검증
+
+[실제 절차·경계·다음](../../design/observer-interruption-disposition.md) ·
+[최신 증거](../../evidence/observer-interruption-disposition-2026-11-07.json).
+같은 설치 공식 중앙 CLI32명령 중31 exit0/일반 사용자 관리자 조회 Forbidden1·노드 공식 CLI20 exit0이다.
+원래 S1/종료 전체 bytes·정확 inode 봉인·구967 writer EPERM·source 각4기록과 자기4KiB/free/destroy를 실제 확인했다.
+status/명시적 재생은 같은 원문/영수증이고 GPU 재호출0이다. 중앙 접수/custody/결정 재생의 추가 회계·이력도0이다.
+결정 전후 READ ONLY35테이블 중7변경/28보존·다른 실행/원장/사용량 불변, 최종 재생/조회 뒤35동일을 검증했다.
+거절된 관리자 조회 하나만 기존 심사 계정으로 이어 받았다. 성공한 결정·재생·나머지3조회는 반복하지 않았다.
+제품/시험 코드 변경·이번 pytest 수집/실행/통과·전체 회귀는0이며 아래 직전304를 재실행/합산하지 않는다.
+새 DB fixture는 만들지 않았고 보존35DB 비기동·SQL68/lock/원본11/동결45/내구92·2,375 code SHA를 확인했다.
+다음은 새 실행의 정상 사용자 GPU·독립 raw/headACK·긍정적 종료/차단·비영 중앙 정산이며 자기 context로 대신하지 않는다.
+
+## 직전 실제 S1·관측 목적지와 종료 진단
 
 [계약·실제/로컬 구분·다음](../../design/original-observer-endpoint-cut.md) ·
 [최신 검증](../../evidence/original-observer-endpoint-cut-2026-11-07.json).

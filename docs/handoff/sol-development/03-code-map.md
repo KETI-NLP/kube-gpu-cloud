@@ -1,6 +1,15 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## 2026-11-07 현재 — 원래 S1·종료된 observer 진단
+## 2026-11-07 현재 — 관측 중단 실제 사고 종결
+
+[실제 범위·검증·다음](../../design/observer-interruption-disposition.md).
+기존 CLI의 `incident-request`, `incident-custody-retain`, `incident-pre-native-*`, `incident-resolve`와
+agent의 `incident_native_retirement`, `incident_s1_write_fence`, `incident_pre_native`를 현재 설치에서 재사용했다.
+새 제품/시험 코드·회계기·schema 변경은 없다. 실제 원자 결정·metadata 재생과 source119/S1 보존을 수용했다.
+다음은 아래 기존 renderer의 현재 native backend/정확 egress를 새 원래/관측 수명과 정상 사용자 GPU·비영 정산에 연결한다.
+개인 `.local` 복구 composer의 필수 절차를 공식 배포 도구로 통합하는 P2는 아직 남아 있다.
+
+## 직전 — 원래 S1·종료된 observer 진단
 
 [현재 실제 범위와 다음](../../design/original-observer-endpoint-cut.md) · [검증](../../evidence/original-observer-endpoint-cut-2026-11-07.json).
 `scripts/nri_s1_live_session_lifecycle.py`의 `ObserverExitedBeforeReady`는 원래 UID/spec·권한·target/head 검증 뒤의

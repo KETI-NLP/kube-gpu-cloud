@@ -1,13 +1,30 @@
 # 공용 GPU 플랫폼 현재 개발 상태
 
 2026-11-07 · 실제 중앙·gateway 코드 `3e2de0ec` / v0.829 후속 / DB schema068.
-첫 팀 사용 배포판은 **미완료**다. 이전 사고는 종결됐으며 현재 필수 작업은
-**이번 새 관측 중단의 공식 처리와 P1 정상 GPU·비영 정산 수용**이다.
+첫 팀 사용 배포판은 **미완료**다. 이번 관측 중단도 공식 종결했으며 현재 필수 작업은
+**새 실행의 P1 정상 사용자 GPU·비영 정산 수용**이다.
 [남은 전체 범위](../handoff/sol-development/04-remaining-work.md) ·
-[이번 실제 S1·관측 API 중단과 보완](original-observer-endpoint-cut.md) ·
-[최신 검증](../evidence/original-observer-endpoint-cut-2026-11-07.json).
+[이번 실제 사고 종결과 다음 실행](observer-interruption-disposition.md) ·
+[최신 검증](../evidence/observer-interruption-disposition-2026-11-07.json).
 
-## 이번 실제 S1 수용과 관측 API 목적지 보완
+## 이번 관측 중단의 공식 종결
+
+이번 group27becae2/attempt5000875d만 새 사고4e9388bb로 접수·원래 attempt 영구 거절·정확한 원문 참조를 보존했다.
+원래 S1 두 파일24,576바이트의 거절/immutable 봉인·구967 write-open EPERM·명시적 재생을 수용했다.
+양 노드 기존 source가 원래 bytes·현재 빈 root/차단·장치·자기 context4KiB/free/destroy와 각4기록을 검증했다.
+status/재생은 같은 bundle이며 GPU를 재호출하지 않았다. 기존 별도 개발 관리자의 현재 권한·CAS·원자 회계/감사로
+GPU예약2/Credit보류780μC·연결quota6개만 반환했고 node 사고 quarantine을 해소했다. 과거 Unknown·원래 retirement는 유지한다.
+물리 반환/정상 측정 정산은 false이며 계정 분리는 독립된 사람의 심사가 아니다. 이전 사고는 다시 열지 않았다.
+
+중앙 공식 CLI32개 중31 exit0/일반 사용자 관리자 조회 Forbidden1, 노드 공식 CLI20개 exit0을 확인했다.
+거절된 조회 하나만 기존 심사 계정으로 이어 받았고 결정/재생·성공한3조회는 반복하지 않았다.
+결정 전후35테이블 중7개만 변경·28개/원장·사용량/다른 실행 보존, 같은 키 재생·최종 조회 뒤 추가 쓰기0이다.
+source119·기존/이번 S1/차단·GET8/route·원래 설치/노드·system Pod0/quota0·2,375 code SHA/이전498참조를 보존했다.
+제품/시험 코드 변경·pytest 수집/실행/통과·전체 회귀는0이다. 직전304를 재실행/합산하지 않았다.
+비공개 감사179참조를 고정했다. 다음은 현재 backend/정확 egress의 새 원래/관측 수명→같은 사용자 GPU·비영 정산이다.
+종결한 사고·source probe/회전·봉인·공급/GET8·driver/reset은 반복하지 않는다. 지원 P1·같은 설치 P2/P3는 남아 있다.
+
+## 직전 실제 S1 수용과 관측 API 목적지 보완
 
 최신 frame으로 원래 S1/이미지 준비2개·예약 전 원문24,576바이트를 실제 확보했고 정상 종료 뒤 같은 SHA를 보존했다.
 같은 Draft의 공식 reserve/prepare/route/start와 실제 Pod 신원의 NRI stage2개까지 진행했다.
