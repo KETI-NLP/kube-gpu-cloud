@@ -1,5 +1,23 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## 2026-11-07 실제 S1·관측 목적지와 종료 진단
+
+[계약·실제/로컬 구분·다음](../../design/original-observer-endpoint-cut.md) ·
+[최신 검증](../../evidence/original-observer-endpoint-cut-2026-11-07.json).
+실제 원래 S1/이미지 준비2개·예약 전 원문24,576바이트와 정상 종료 뒤 SHA를 대조했다.
+독립 observer2의 API TCP timeout 뒤 native bind/activation/GPU는0이며 새 Unknown은 보존했다.
+backend-only 정책의 별도 CPU Pod2에서 backend/Service TLS1.3·CA/IP SAN 총4연결을 수용했다.
+이 CPU 검사는 사용자 GPU/정산을 대신하지 않는다. source119·새/은퇴 S1·NRI lease 원복·22 UID 정리를 보존했다.
+
+관련 전체파일은 `test_nri_s1_live_session_lifecycle.py`, `test_runtime_paired_observation_prepare.py`,
+`test_runtime_serving_observation_barrier.py`, `test_runtime_first_pilot_driver.py`, `test_runtime_first_serving.py`다.
+최종304수집/실행/통과·신규9·실패/오류/skip/중복0·경고4·343.10초다. 초기303통과/boolean 계약1실패를
+보완해 같은 전체5파일을 재검증했으며 예비/중복은 합산하지 않는다. Ruff/format3·mypy2·새 PG pidfile0을 확인했다.
+새 `/tmp` PG fixture만 사용하고 전체 저장소 수집/전수와 이전317/808은 별도로 구분한다.
+종료 진단은 UID/spec·권한·target/head 전후 검사 뒤에만 발생한다. 준비 driver는 추가 round/launch를 중단하지만
+boolean barrier는 해당 진단만 false로 처리하고 다른 오류/다른 노드/current graph 검사를 유지한다.
+일반 Pending·Gap·종료/404를 cleanup·GPU 반환·Unknown 해제 근거로 쓰지 않는다.
+
 ## 2026-11-07 원래 제어 TLS와 실제 stage writer 결합
 
 [계약·실제 실패 정리·다음](../../design/original-control-credential-stage.md) ·

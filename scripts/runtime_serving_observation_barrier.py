@@ -21,6 +21,7 @@ from gpu_platform_evidence.observation import registration
 from scripts.nri_s1_live_session_lifecycle import (
     JOURNAL_ROOT,
     LiveSessionLifecycleJournal,
+    ObserverExitedBeforeReady,
     observe_session_ready,
 )
 from scripts.render_nri_s1_live_session import NODE_SCOPED_IDENTITY, observer_service_account
@@ -193,12 +194,20 @@ def serving_observation_ready(
         for uid, reads in sources.items():
             pin, head = source_pins[uid]
             check(canonical((reads.binding, reads.registered)) == pin)
-            report = observe_session_ready(
-                reads.api,
-                reads.journal,
-                expected_subject=reads.journal.header["expected_subject"],
-                expected_event_head=head,
-            )
+            try:
+                report = observe_session_ready(
+                    reads.api,
+                    reads.journal,
+                    expected_subject=reads.journal.header["expected_subject"],
+                    expected_event_head=head,
+                )
+            except ObserverExitedBeforeReady:
+                # The boolean barrier remains deny-only, while the explicit
+                # preparation driver surfaces the precise terminal diagnostic.
+                # Still inspect the other node and recheck the graph below;
+                # do not hide permission, target, head or transport failures.
+                ready = False
+                continue
             if not report["observer_ready"]:
                 ready = False
                 continue

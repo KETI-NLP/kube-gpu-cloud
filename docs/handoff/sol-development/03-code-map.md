@@ -1,6 +1,16 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.829 후속 현재 — 최신907 중앙4개 CAS·DB149 보존 수용 / 실제 source·GPU 잔여
+## 2026-11-07 현재 — 원래 S1·종료된 observer 진단
+
+[현재 실제 범위와 다음](../../design/original-observer-endpoint-cut.md) · [검증](../../evidence/original-observer-endpoint-cut-2026-11-07.json).
+`scripts/nri_s1_live_session_lifecycle.py`의 `ObserverExitedBeforeReady`는 원래 UID/spec·권한·target/head 검증 뒤의
+종료 진단이며 journal terminal/복구/반환 권한을 생성하지 않는다. `runtime_paired_observation_prepare.py`와
+`runtime_first_pilot_driver.py`의 기존 준비 경로로 전파된다. `runtime_serving_observation_barrier.py`는 해당 진단만
+false로 처리하고 다른 노드/current 검사를 유지한다. 관련 시험 위치는 05의 최신5전체파일 목록을 따른다.
+기존 `render_nri_s1_live_session.py --api-server`는 현재 TLS 검증된 native backend IP/port를 명시할 수 있다.
+이번 S1/CPU TLS/중단 원복은 실제 GPU/비영 정산 완료가 아니다. 아래 최신907/current 표기는 당시 이력이다.
+
+## v0.829 후속 이력 — 최신907 중앙4개 CAS·DB149 보존 수용 / 실제 source·GPU 잔여
 
 [실제 전환·보존·새 current·다음 개발/시험](../../design/storage41-central-runtime-rollout.md) · [검증](../../evidence/storage41-central-runtime-rollout-2026-10-25.json).
 

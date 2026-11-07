@@ -455,7 +455,12 @@ def test_inflight_ready_requires_same_live_observer_and_exact_non_authority_repo
             expected_event_head=before["event_head"] if fault != "head" else "0" * 64,
         )
         calls = len(api.calls)
-        if fault in {"pod-replaced", "head", "permission", "subject"}:
+        if fault == "observer-exited":
+            with pytest.raises(lifecycle.ObserverExitedBeforeReady) as failure:
+                lifecycle.observe_session_ready(api, journal, **args)
+            assert failure.value.pod_uid == pod["metadata"]["uid"]
+            assert failure.value.phase == "Running" and failure.value.exit_code == 0
+        elif fault in {"pod-replaced", "head", "permission", "subject"}:
             with pytest.raises(ValueError):
                 lifecycle.observe_session_ready(api, journal, **args)
         else:
@@ -507,7 +512,12 @@ def test_inflight_ready_rechecks_pod_target_and_journal_after_log_read(tmp_path,
 
         api.logs_scoped = logs
         head = journal.snapshot()["event_head"]
-        if race in {"exit", "restart"}:
+        if race == "exit":
+            with pytest.raises(lifecycle.ObserverExitedBeforeReady):
+                lifecycle.observe_session_ready(
+                    api, journal, expected_subject=SUBJECT, expected_event_head=head
+                )
+        elif race == "restart":
             assert not lifecycle.observe_session_ready(
                 api, journal, expected_subject=SUBJECT, expected_event_head=head
             )["observer_ready"]
@@ -524,6 +534,51 @@ def test_inflight_ready_rechecks_pod_target_and_journal_after_log_read(tmp_path,
                 lifecycle.observe_session_ready(
                     api, journal, expected_subject=SUBJECT, expected_event_head=head
                 )
+    finally:
+        journal.close()
+
+
+@pytest.mark.parametrize("phase", ["Running", "Failed", "Succeeded"])
+@pytest.mark.parametrize("exit_code", [0, 1, None])
+def test_exited_observer_is_not_pending_and_does_not_record_cleanup_or_authority(
+    tmp_path, phase, exit_code
+):
+    target, _, _, _, _, journal = setup(tmp_path)
+    api = API(target)
+    try:
+        create_to_stage(api, journal)
+        stage_terminal(api, journal)
+        observe_stage(api, journal)
+        create_session(api, journal)
+        pod = session_running(api, journal)
+        pod["status"]["phase"] = phase
+        observer = pod["status"]["containerStatuses"][0]
+        observer["state"] = {"terminated": {"reason": "TEST exited"}}
+        if exit_code is not None:
+            observer["state"]["terminated"]["exitCode"] = exit_code
+        before = journal.snapshot()
+        calls = len(api.calls)
+        # Restarting the local reader does not turn a terminal Pod into Pending
+        # or create a new observer/session, terminal fact or restore receipt.
+        for _ in range(2):
+            with pytest.raises(lifecycle.ObserverExitedBeforeReady) as failure:
+                lifecycle.observe_session_ready(
+                    api,
+                    journal,
+                    expected_subject=SUBJECT,
+                    expected_event_head=before["event_head"],
+                )
+            assert str(failure.value) == "LiveSessionObserverExitedBeforeReady"
+            assert failure.value.pod_uid == pod["metadata"]["uid"]
+            assert failure.value.phase == phase and failure.value.exit_code == exit_code
+            assert journal.snapshot() == before
+        assert before["session_terminal"] is None
+        assert not before["api_objects_cleanup_complete"]
+        assert all(
+            method in {"GET", "LOG"}
+            or path in {lifecycle.SELF_SUBJECT_REVIEW, lifecycle.SELF_SUBJECT_ACCESS_REVIEW}
+            for method, path in api.calls[calls:]
+        )
     finally:
         journal.close()
 

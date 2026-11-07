@@ -84,6 +84,18 @@ SELF_SUBJECT_REVIEW = "/apis/authentication.k8s.io/v1/selfsubjectreviews"
 SELF_SUBJECT_ACCESS_REVIEW = "/apis/authorization.k8s.io/v1/selfsubjectaccessreviews"
 
 
+class ObserverExitedBeforeReady(ValueError):
+    """Known planned observer exit, not Pending or a socket/GPU return proof.
+
+    Current UID/spec/target/head checks still precede this diagnostic. It does
+    not record a terminal/restore fact or authorize retry, cleanup or refund.
+    """
+
+    def __init__(self, pod_uid, phase, exit_code):
+        super().__init__("LiveSessionObserverExitedBeforeReady")
+        self.pod_uid, self.phase, self.exit_code = pod_uid, phase, exit_code
+
+
 def _uuid(value, code):
     check(type(value) is str, code)
     try:
@@ -2031,6 +2043,20 @@ def observe_session_ready(api, journal, *, expected_subject, expected_event_head
     after, after_digest = _target_snapshot(api, journal.target, journal.expected_runtime)
     check(before == after and before_digest == after_digest, "LiveSessionLifecycleTargetChanged")
     check(journal.snapshot()["event_head"] == head, "LiveSessionLifecycleHeadChanged")
+    # A bounded observer that has actually exited cannot become the original
+    # live Ready barrier later. Do not consume further preparation rounds as
+    # Pending, including the interval where the sidecar keeps Pod phase Running.
+    # This is a deny-only diagnostic: ordinary ObserveSession/socket recovery
+    # retains its independent terminal/restore checks and immutable journal.
+    status = current.get("status", {})
+    primary = [r for r in status.get("containerStatuses", []) if r.get("name") == "observer"]
+    ended = primary[0].get("state", {}).get("terminated") if len(primary) == 1 else None
+    phase = status.get("phase")
+    if phase in {"Succeeded", "Failed"} or isinstance(ended, dict) and ended:
+        exit_code = ended.get("exitCode") if isinstance(ended, dict) else None
+        raise ObserverExitedBeforeReady(
+            state["current"]["uid"], phase, exit_code if type(exit_code) is int else None
+        )
     return dict(
         observer_ready=bool(ready),
         pod_uid=state["current"]["uid"],

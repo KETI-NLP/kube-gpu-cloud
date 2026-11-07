@@ -1,5 +1,10 @@
 # 첫 배포 운영 반환 계약 — 승인과 구현 착수
 
+최신 [실제 S1·관측 목적지 중단](original-observer-endpoint-cut.md)은 원래 S1/이미지 준비2개·예약 전 원문 보존을
+수용했으나 독립 observer API TCP timeout으로 GPU 전에 중단했다. 원래 lease 원복/22 UID 정리와 별도 backend-only
+CPU TLS 검증은 정상 GPU/비영 정산이 아니다. 이번 새 GPU2/Credit780μC Unknown을 보존하고 기존 공식 복구/심사를 따른다.
+종료된 observer의 정확한 진단은 retry·cleanup·반환 권위를 주지 않는다. 아래 S1/예약0·현재/다음은 각 당시 이력이다.
+
 최신 [원래 TLS-stage 연결](original-control-credential-stage.md)은 실제 새 frame의 native 권한 검사 뒤,
 S1/예약 전 파일명 거절을 수정했다. 관련317통과/신규39·이번4UID 정리·중앙35/source119 보존이며
 전송 installer frame만 변경해 노드986 재공급은 필요하지 않다. 실제 새 S1/GPU·비영 정산은 아직이다.

@@ -1,6 +1,20 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 두 노드940/source7/중앙 정렬·17임시UID 정리
+## 2026-11-07 현재 — 원래 S1 수용·관측 API 중단 원복
+
+[실제 현재 조건/다음](../../design/original-observer-endpoint-cut.md) · [검증](../../evidence/original-observer-endpoint-cut-2026-11-07.json).
+중앙/gateway는3e2de0ec/schema068, 두 노드는5ec9cace/986 설치를 유지한다. 원래 S1/이미지 준비2개·
+예약 전 원문24,576바이트를 수용했으나 observer2 API TCP timeout으로 native/GPU 전 중단했다.
+새 group27becae2/attempt5000875d의 GPU2/Credit780μC Unknown은 보존하며 과거 종결 사고와 구분한다.
+원래 frame2 exit0/자격 제거·NRI 원래 socket lease 공식 복구/독립 stat·22 UID 정리/system quota0을 수용했다.
+원래 source119·새/은퇴 S1/불변 차단·GET8/route UID·노드 boot/helper·보존35DB 비기동을 유지한다.
+CPU TLS probe는 정확 backend10.1.92.12:6443만 허용해 양 노드 backend/Service TLS1.3을 수용했다.
+다음 계획은 현재 Service/EndpointSlice·CA/SAN을 다시 대조해 기존 `--api-server`에 검증한 backend를 지정한다.
+전체 egress·cluster-admin·새 host 권한을 추가하지 않는다. 기존 실패 계획/Pod는 수정·재생하지 않는다.
+다음은 이번 새 중단의 기존 공식 복구/독립 결정→새 수명의 GPU/비영 정산이며 이전 사고/공급/driver는 반복하지 않는다.
+아래의 설치940/source7·각 현재/다음은 당시 환경 이력이다. 최신은 status/04의 맨 위를 우선한다.
+
+## v0.829 후속 이력 — 두 노드940/source7/중앙 정렬·17임시UID 정리
 
 [현재 환경·실제 경계·다음](../../design/runtime-observation-deployment.md) · [검증](../../evidence/runtime-observation-deployment-2026-11-03.json).
 동일 개발 W1/Spark의 원래 UID/boot/helper·권한을 확인해 새 `/var/lib/gpu-platform/runtime-pilot-3a107d6a0ea726a6459ad3ca8bb44579`에 각45자료/940파일을 공식 단회 설치·별도 helper로 옛933/manifest40·55/source328·329까지 대조했다. FIRST/layout/key/CNI 공개자료 준비·원래4ID CAS6→7/옛401×4·중앙 image `local-v0829-operating-3a107d6a0ea7` 실제 TLS import/CPU smoke/원래5대상 CAS·Ready3/사용자 worker0을 수용했다. 새 API Pod는 `gpu-platform-api-75d4d98cf8-5wpzm`/UID `775ce060-7ba2-4fb2-b5a4-a040cff60c50`이며 후속 current 입력을 갱신한다. 과거 API pin을 재사용하지 않는다.

@@ -1,10 +1,21 @@
 # 04 남은 필수 작업과 완료 판정
 
 2026-11-07 · 실제 중앙·gateway 코드 `3e2de0ec` / v0.829 후속 / DB schema068.
-[현재 상태](../../design/status.md) · [이번 원래 TLS-stage 연결](../../design/original-control-credential-stage.md) ·
-[최신 검증](../../evidence/original-control-credential-stage-2026-11-07.json).
+[현재 상태](../../design/status.md) · [이번 실제 S1·관측 API 중단](../../design/original-observer-endpoint-cut.md) ·
+[최신 검증](../../evidence/original-observer-endpoint-cut-2026-11-07.json).
 완료 순서는 **사고 복구 → P1 실제 GPU·정산 → 같은 설치 P2 → P3 배포 수용**이다.
 아래는 남은 수용 범위이며 기존 로컬 기능을 다시 구현하라는 목록이 아니다.
+
+최신 frame의 실제 원래 S1/이미지 준비2개·예약 전 원문24,576바이트/정상 종료 뒤 SHA 보존을 수용했다.
+같은 Draft 공식 실행 뒤 NRI stage2는 성공했으나 observer2가 최초 API TCP timeout/exit1에 종료했다.
+native bind/activation/frontend·GPU/비영 정산은0이다. 종료 진단/boolean barrier를 보완하고 관련5전체파일
+304수집/실행/통과·신규9·실패/오류/skip/중복0·경고4와 새 `/tmp` PG 종료·Ruff/format3·mypy2를 확인했다.
+초기303통과/boolean 계약1실패와 최종 재검증은 별도 보존·중복 미합산이며 전체 저장소 회귀는 아직이다.
+backend-only 정책의 CPU Pod2에서 양 노드 backend/Service TLS1.3·CA/IP SAN4연결이 통과했다.
+원래 frame2 exit0·NRI lease 공식 원복/독립 stat·이번22 UID 정리/system quota0·source119/새·은퇴 S1을 보존했다.
+공식 실행으로 중앙14테이블이 변경됐고 나머지21개는 같다. 이번 새 GPU2/Credit780μC Unknown은 유지한다.
+**현재 다음은 이번 새 기동 전 중단의 공식 복구/독립 결정→검증한 backend API 목적지의 새 수명→정상 GPU/비영 정산**이다.
+아래의 S1/예약0은 각 이전 증분 당시 기록이다. 이전 종결 사고를 다시 열거나 완료한 공급/GET8/driver를 반복하지 않는다.
 
 이번 새 원래 bootstrap2개는 권한/읽기 전용 infrastructure 준비를 통과했으나 운영 TLS 파일명의
 tmpfs writer 연결 누락으로 S1/예약 전 exit1에 끝났다. 정확한 PEM10개/각64KiB만 원래 writer에 연결했다.
@@ -86,10 +97,11 @@ source119·원래 S1 24,576바이트/차단·기존 설치를 보존했고 GPU�
 다음 개발·시험:
 
 1. 공급/설치본 검증과 새 prefix 최초 준비·현재 실행 SA GET-only8개 연결/실제 허용·거부 검사를 완료했다.
-   원래 TLS-stage 누락도 로컬 보완/317통과했으며 installer frame만 변경해 추가 노드 공급은 필요하지 않다.
-   실패한 pre-S1 packet/child는 재전송하지 않고 새 명시적 attempt/stage를 사용한다. 이 설치/준비 경로를 같은 Draft/profile/route와
-   원래 paired/native·독립 관측 수명·운영 TLS에 연결한다. 예약 전 내구 S1·현재 권한/이미지를 확인하고 같은 실행의 정상 GPU·비영 정산으로 진행한다.
-   미기동 준비 자료는 보존하고 변경 설치/current에 맞춘 입력을 사용한다. 완료한 gateway/권한 인계나 종결 attempt는 반복하지 않는다.
+   TLS-stage 수정과 실제 원래 S1/이미지 준비2개·원문24,576바이트를 수용했다. observer API timeout으로 중단한
+   이번 group27becae2/attempt5000875d의 원래 S1·종료·source 이력을 기존 공식 복구/독립 결정에 연결한다.
+   이번 새 Unknown은 임의 반환하지 않고 이전 종결 사고는 다시 열지 않는다. 검증한 native API backend/정확 egress를
+   다음 새 명시적 관측/원래 수명에 사용해 같은 GPU·독립 raw/headACK·긍정적 종료/fence·비영 중앙 정산을 수용한다.
+   완료한 S1/CPU TLS/원복·22 UID 정리·공급/GET8을 반복하거나 과거 packet/FD를 재구성하지 않는다.
 2. 완료한 사고 접수/source 검증·HTTP 보정·보존/결정·파일 차단·source 회전·driver/reset/reboot를 반복하지 않는다.
    원래 attempt를 다시 실행하지 않고 정상 수용은 새 실행 ID로 수행한다.
 3. 다른 Unknown에는 이 결과를 대입하지 않는다. 표식·참조·빈 이력·Pod/parent 부재·timeout은 반환 권한이 아니다.

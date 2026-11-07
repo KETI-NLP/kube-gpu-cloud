@@ -1,10 +1,29 @@
 # 공용 GPU 플랫폼 현재 개발 상태
 
 2026-11-07 · 실제 중앙·gateway 코드 `3e2de0ec` / v0.829 후속 / DB schema068.
-첫 팀 사용 배포판은 **미완료**다. 기동 전 사고 복구는 끝났으며 현재 필수 작업은 **P1 정상 GPU·비영 정산 수용**이다.
+첫 팀 사용 배포판은 **미완료**다. 이전 사고는 종결됐으며 현재 필수 작업은
+**이번 새 관측 중단의 공식 처리와 P1 정상 GPU·비영 정산 수용**이다.
 [남은 전체 범위](../handoff/sol-development/04-remaining-work.md) ·
-[이번 원래 TLS-stage 연결 보완](original-control-credential-stage.md) ·
-[최신 검증](../evidence/original-control-credential-stage-2026-11-07.json).
+[이번 실제 S1·관측 API 중단과 보완](original-observer-endpoint-cut.md) ·
+[최신 검증](../evidence/original-observer-endpoint-cut-2026-11-07.json).
+
+## 이번 실제 S1 수용과 관측 API 목적지 보완
+
+최신 frame으로 원래 S1/이미지 준비2개·예약 전 원문24,576바이트를 실제 확보했고 정상 종료 뒤 같은 SHA를 보존했다.
+같은 Draft의 공식 reserve/prepare/route/start와 실제 Pod 신원의 NRI stage2개까지 진행했다.
+observer2는 최초 Kubernetes API TCP timeout/exit1이며 native bind·activation·frontend/GPU·비영 정산은0이다.
+Service-IP-only 정책과 변환 후 backend6443의 차이를 확인했고, backend-only 정책의 별도 CPU Pod2에서
+양 노드 backend/Service IP TLS1.3·CA/IP SAN, 총4연결을 수용했다. 권한/driver 문제로 오인하지 않는다.
+
+종료된 observer를 Pending으로 소모하지 않는 정확한 진단과 기존 boolean barrier의 false를 함께 유지했다.
+관련5전체파일 **304수집/304실행/304통과·신규9**, 실패/오류/skip/중복0·경고4다.
+초기303통과/boolean 계약1실패를 보완해 같은5파일을 재검증했으며 중복·직전317/808은 미합산이다.
+새 `/tmp` PG 종료·Ruff/format3·mypy2를 확인했다. 전체 저장소 수집/전수는 아직이다.
+원래 frame2 exit0/자격 제거·NRI 원래 lease 복구/독립 stat·이번22 UID 정리·system quota0을 확인했다.
+source119·새/은퇴 S1·GET8/route UID와 원래 중앙/gateway/node를 보존했다. 중앙35 중14개는 공식 실행으로
+변경됐고 원장/사용량/Credit postings 등21개는 같다. **이번 새 GPU2/Credit780μC Unknown은 보존**했다.
+다음은 이 새 기동 전 중단의 기존 공식 복구/독립 결정→검증한 API backend의 새 수명→같은 GPU·비영 정산이다.
+종결된 이전 사고·공급/GET8·source 회전·driver/reset은 반복하지 않는다. 같은 설치 P2/P3는 계속 필수다.
 
 ## 이번 원래 TLS-stage 누락 보완
 

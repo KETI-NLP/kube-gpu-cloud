@@ -2,6 +2,12 @@
 
 ## v0.829 후속 현재 사고 종결과 정상 사용자 GPU 수용
 
+최신 [실제 원래 S1·관측 API 중단](original-observer-endpoint-cut.md)에서 예약 전 원문24,576바이트·이미지 준비2개를
+수용했다. observer2 API TCP timeout으로 native/GPU 전 중단했고 이번 새 GPU2/Credit780μC Unknown은 보존한다.
+실제 backend-only CPU TLS4연결·원래 lease 원복/22 UID 정리를 확인했다. 다음은 이번 새 중단의 기존 공식 복구/
+독립 결정→검증한 backend의 새 수명→같은 실제 GPU/비영 정산이다. 종료된 observer를 Pending으로 소모하지 않되
+진단만으로 재시작·반환·회계 권한을 만들지 않는다. 이전 종결 사고를 다시 열지 않으며 아래 당시 다음을 반복하지 않는다.
+
 최신 [원래 TLS-stage 연결](original-control-credential-stage.md)은 native 권한/인프라 준비를 통과한
 새 frame의 S1/예약 전 파일명 거절을 보완했다. 정확한 PEM10개/각64KiB와 원래 안전 writer를 결합했고
 관련317통과·이번4UID 정리·중앙35/source119 보존이다. 전송 frame만 변경해 노드986 재공급은 필요하지 않다.

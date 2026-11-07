@@ -1,5 +1,11 @@
 # 현재 사고 복구 수용과 남은 정상 실행
 
+최신 [실제 원래 S1·관측 API 중단](original-observer-endpoint-cut.md)에서 새 S1/이미지 준비2개와
+예약 전 원문24,576바이트/종료 뒤 SHA를 수용했다. observer API timeout으로 native/GPU 전 중단했고
+원래 lease 원복·22 UID 정리를 완료했다. 이번 새 group27becae2의 GPU2/Credit780μC Unknown은 보존한다.
+다음은 이 새 중단의 기존 공식 복구/독립 결정→검증한 backend의 새 수명→같은 GPU/비영 정산이다.
+이전 종결 사고는 다시 열지 않는다. 아래 S1/예약0과 현재/다음은 각 이전 증분 기록이다.
+
 최신 [원래 TLS-stage 연결](original-control-credential-stage.md)은 현재 native 권한/인프라 준비 뒤
 S1/예약 전 파일명 거절을 보완했다. 관련317통과·이번4UID 정리·중앙35/source119 보존이며
 노드986 재공급은 필요하지 않다. 실제 새 S1/GPU/비영 정산은 다음이다.

@@ -2,6 +2,14 @@
 
 ## 2026-11-07 현재 안내
 
+최신은 [실제 원래 S1·관측 API 중단과 보완](../../design/original-observer-endpoint-cut.md)이다.
+원래 S1/이미지 준비2개와 예약 전 원문24,576바이트/종료 뒤 SHA 보존을 실제 수용했다.
+공식 실행 뒤 observer2의 API TCP timeout으로 GPU 기동 전 중단했고 이번 새 GPU2/Credit780μC Unknown은 유지한다.
+backend-only 정책의 CPU TLS4연결·원래 lease 원복·22 UID 정리/system quota0을 확인했다.
+다음은 이 새 중단의 기존 공식 복구/독립 결정→검증한 backend의 새 수명→정상 GPU/비영 정산이다.
+관련 시험과 정확한 현재 조건은 [status](../../design/status.md)·[04](04-remaining-work.md)를 따른다.
+아래는 각 이전 증분의 안내이며 S1/예약0·당시 다음 작업을 현재 상태로 반복하지 않는다.
+
 최신은 [실제 두 노드 공급과 실행 준비](../../design/original-operating-control-installation.md)다.
 5ec9cace/986파일·새85543c92 비활성 prefix와 layout/native root/seed/CNI·독립 FIRST를 준비했다.
 wheel-only808통과와 원본/source119/S1·중앙35테이블 보존·임시4UID 정리를 확인했다. 직전 소스808과 합산하지 않는다.
