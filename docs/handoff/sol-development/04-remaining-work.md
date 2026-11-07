@@ -1,12 +1,21 @@
 # 04 남은 필수 작업과 완료 판정
 
 2026-11-07 · 실제 중앙·gateway 코드 `3e2de0ec` / v0.829 후속 / DB schema068.
-[현재 상태](../../design/status.md) · [이번 실제 공급/준비](../../design/original-operating-control-installation.md) ·
-[최신 검증](../../evidence/original-operating-control-installation-2026-11-07.json).
+[현재 상태](../../design/status.md) · [이번 실행 계정 조회 연결](../../design/current-executor-native-reads.md) ·
+[최신 검증](../../evidence/current-executor-native-reads-2026-11-07.json).
 완료 순서는 **사고 복구 → P1 실제 GPU·정산 → 같은 설치 P2 → P3 배포 수용**이다.
 아래는 남은 수용 범위이며 기존 로컬 기능을 다시 구현하라는 목록이 아니다.
 
-이번에는 제품5ec9cace/986파일의 두 노드 offline 공급·새85543c92 prefix의 layout/native root/seed/CNI 준비와
+이번 원래 bootstrap2개는 새 실행 SA의 GET 누락으로 S1/예약 전 exit1에 끝났다.
+기존 공식 member/infrastructure 렌더·같은 owner/current catalog로 GET-only8개를 설치했고
+완료 재개 POST/DELETE0·실제 SA/TLS의 각34종 허용13/거절21·10 UID GET을 수용했다.
+이번 임시4UID 정리·quota0·같은 미예약 Draft/배치/route·중앙35테이블 동일·source119/원래 S1 차단을 보존했다.
+관련6전체파일 최종 고유150수집/실행/통과·신규0이다. 초기149통과/옛 AST1실패와 변경파일37 재검증은
+별도 보존·중복 미합산이며 제품 검사를 완화하지 않았다. 실제 GPU/비영 정산과 전체 회귀는 아직0이다.
+다음은 새 attempt/stage의 원래 수명·예약 전 S1→같은 실제 GPU·비영 중앙 정산이다.
+완료한8권한/공급/사고/driver를 반복하지 않는다. P2에는 이 두 실행 계정용 GET-only 계획을 공식 설치 순서에 포함한다.
+
+직전에는 제품5ec9cace/986파일의 두 노드 offline 공급·새85543c92 prefix의 layout/native root/seed/CNI 준비와
 독립 FIRST/원본 보존 대조를 완료했다. 설치본23전체파일808수집/실행/통과·신규0이며 직전 소스808과 합산하지 않는다.
 임시4객체 UID/RV 정리·quota0·중앙35테이블 동일이고 bootstrap/S1·GPU·예약/정산은0이다.
 다음은 이 설치/준비 경로를 같은 Draft/profile/route·원래 paired/관측 수명·운영 TLS에 연결해 예약 전 S1→정상 GPU/비영 정산이다.
@@ -68,7 +77,8 @@ source119·원래 S1 24,576바이트/차단·기존 설치를 보존했고 GPU�
 
 다음 개발·시험:
 
-1. 공급/설치본 검증과 새 prefix 최초 준비를 완료했다. 이 설치/준비 경로를 같은 Draft/profile/route와
+1. 공급/설치본 검증과 새 prefix 최초 준비·현재 실행 SA GET-only8개 연결/실제 허용·거부 검사를 완료했다.
+   실패한 pre-S1 packet/child는 재전송하지 않고 새 명시적 attempt/stage를 사용한다. 이 설치/준비 경로를 같은 Draft/profile/route와
    원래 paired/native·독립 관측 수명·운영 TLS에 연결한다. 예약 전 내구 S1·현재 권한/이미지를 확인하고 같은 실행의 정상 GPU·비영 정산으로 진행한다.
    미기동 준비 자료는 보존하고 변경 설치/current에 맞춘 입력을 사용한다. 완료한 gateway/권한 인계나 종결 attempt는 반복하지 않는다.
 2. 완료한 사고 접수/source 검증·HTTP 보정·보존/결정·파일 차단·source 회전·driver/reset/reboot를 반복하지 않는다.

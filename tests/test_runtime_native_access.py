@@ -465,25 +465,28 @@ def test_initial_poll_and_observation_use_same_native_review_policy():
         and isinstance(n.func, ast.Name)
         and n.func.id == "review_native_access"
     ]
-    assert len(reviews) == 3
+    # Initial bootstrap, poll and both observation/operating controls must
+    # independently recheck the SAME policy. The explicit operating bridge
+    # adds a fourth review, not an exemption from current native authority.
+    assert len(reviews) == 4
     assert all(
         [ast.unparse(a) for a in n.args] == ["upstream", "v['executor_subject']", "checks", "gets"]
         for n in reviews
     )
-    observation = next(
-        n
-        for n in ast.walk(tree)
-        if isinstance(n, ast.FunctionDef) and n.name == "observation_current"
-    )
-    assert sum(n in reviews for n in ast.walk(observation)) == 1
-    code = ast.unparse(observation)
-    assert "original_driver.manager.current()" in code and "observation.current()" in code
-    assert "kubelet.inspect()" not in code  # The pre-activation kubelet has been replaced.
-    dispatch = next(
-        n
-        for n in ast.walk(tree)
-        if isinstance(n, ast.Call)
-        and isinstance(n.func, ast.Name)
-        and n.func.id == "dispatch_original_observation"
-    )
-    assert ast.unparse(dispatch.args[-1]) == "observation_current"
+    for operation in ("observation", "operating"):
+        callback_name = operation + "_current"
+        callback = next(
+            n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef) and n.name == callback_name
+        )
+        assert sum(n in reviews for n in ast.walk(callback)) == 1
+        code = ast.unparse(callback)
+        assert "original_driver.manager.current()" in code and "observation.current()" in code
+        assert "kubelet.inspect()" not in code  # The pre-activation kubelet has been replaced.
+        dispatch = next(
+            n
+            for n in ast.walk(tree)
+            if isinstance(n, ast.Call)
+            and isinstance(n.func, ast.Name)
+            and n.func.id == "dispatch_original_" + operation
+        )
+        assert ast.unparse(dispatch.args[-1]) == callback_name

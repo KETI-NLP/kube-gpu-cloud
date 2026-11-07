@@ -1,6 +1,33 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-07 현재 실제 운영 제어 공급과 설치본 검증
+## 2026-11-07 현재 실행 계정 조회 권한 수용
+
+[실제 권한/실패 정리와 다음](../../design/current-executor-native-reads.md) ·
+[검증](../../evidence/current-executor-native-reads-2026-11-07.json).
+기존 공식 GET-only8개 설치와 완료 재개 POST/DELETE0, 두 실제 SA/TLS에서 각34종 허용13/거절21·10 UID GET을 수용했다.
+같은 관리자 kubeconfig의 성공이나 옛 scope receipt를 현재 실행 SA 권한으로 대입하지 않는다.
+초기 bootstrap2개는 S1/예약 전 exit1이며 이번4UID 정리·Memory 자격/S1 부재·빈 native root·quota0,
+중앙35테이블·source119/원래 S1 보존이다. 실제 GPU/비영 정산 성공은 아니다.
+
+관련6전체파일 최종 고유 **150수집/150실행/150통과·신규0**, 실패/오류/skip/중복0·프로세스별 경고2다.
+초기150은149통과/옛 AST1실패다. 운영 제어 추가로 재검사3→4곳이 된 것을 TEST에 반영했고
+변경파일 전체37을 재검증했다. 변하지 않은5파일113과 최종37만 합산하며 예비/포맷 재검증은 더하지 않는다.
+제품 코드 변경0·Ruff/format·새 `/tmp` PG 종료·보존35DB 비기동이다. 전체 저장소 수집/전수는 미실행이다.
+
+```bash
+# TMPDIR는 반드시 새 /tmp 전용 디렉터리로 지정한다. 보존 DB를 시작하지 않는다.
+python -B -m pytest -q -p no:cacheprovider \
+  tests/test_runtime_native_access.py tests/test_infrastructure_read_scope.py \
+  tests/test_release_pilot_route_rbac.py tests/test_cleanup_release_pilot_route_rbac.py \
+  tests/test_runtime_member_access.py tests/test_serving_catalog_scope_access.py
+```
+
+새 scope는 기존 owner/Ready/TTL과 SA·RuntimeClass·named infrastructure UID를 고정한
+`render_release_pilot_route_rbac --member-graph-only`의 member/v3와 infrastructure/v4 계획을 각각 만든다.
+`serving_catalog_scope_access prepare → execute → verify`와 실제 자체 SSR/SSAR·UID GET으로 확인한다.
+완료 기록의 GET-only 재개를 사용하고 잃어버린 CREATE 응답을 재발행하지 않는다. 다른 SA나 wildcard로 우회하지 않는다.
+
+## 2026-11-07 직전 실제 운영 제어 공급과 설치본 검증
 
 [실제 공급/준비와 재개](../../design/original-operating-control-installation.md) ·
 [검증](../../evidence/original-operating-control-installation-2026-11-07.json).

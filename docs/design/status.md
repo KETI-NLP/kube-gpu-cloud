@@ -3,10 +3,28 @@
 2026-11-07 · 실제 중앙·gateway 코드 `3e2de0ec` / v0.829 후속 / DB schema068.
 첫 팀 사용 배포판은 **미완료**다. 기동 전 사고 복구는 끝났으며 현재 필수 작업은 **P1 정상 GPU·비영 정산 수용**이다.
 [남은 전체 범위](../handoff/sol-development/04-remaining-work.md) ·
-[이번 실제 두 노드 공급/준비](original-operating-control-installation.md) ·
-[최신 검증](../evidence/original-operating-control-installation-2026-11-07.json).
+[이번 실행 계정 조회 연결](current-executor-native-reads.md) ·
+[최신 검증](../evidence/current-executor-native-reads-2026-11-07.json).
 
-## 이번 실제 두 노드 공급과 새 실행 경로 준비
+## 이번 실제 예약 전 권한 실패와 조회 연결
+
+새 설치986의 원래 bootstrap2개가 실행 SA의 GET 누락으로 exit1·ready0에 종료됐다.
+S1/이미지 child/native activation·GPU·예약 전 실패이며 자동 재전송하지 않았다.
+원래 scope/gateway 권한은 실행 SA에 상속되지 않는다. 기존 공식 member/infrastructure renderer와
+같은 owner/current catalog 원장으로 GET-only8개를 설치했다. 실제 POST8/DELETE0·완료 재개 POST0/DELETE0,
+두 노드의 실제 SA/TLS·원래 검사 함수에서 각34종(허용13/거절21)과10 UID GET이 통과했다.
+새 cluster-admin/Secret/exec/생성 권한이나 driver·source 변경은 없다.
+
+원래 caller의 종료/pipe 확인 뒤 이번 임시4객체만 UID/RV 정리했다. 별도 RO 확인으로 해당 Pod mount/Memory 자격·
+S1 부재/빈 native root·quota0, 같은 Draft1 미예약/배치/route·중앙35테이블 동일과 source119/원래 S1 차단을 보존했다.
+관련6전체파일 최종 고유 **150수집/150실행/150통과·신규0**, 실패/오류/skip/중복0·프로세스별 경고2다.
+초기149통과/AST 단언1실패는 운영 제어로 재검사3→4곳이 된 것을 TEST에 반영하고 해당 전체파일37을
+재검증했다. 변경 없는5파일113과 최종37만 합산했고 제품 권한 검사는 완화하지 않았다.
+Ruff/format·새 `/tmp` PG 종료를 확인했다. 전체 회귀·추가 공급·실제 GPU/비영 정산은0이다.
+다음은 이미 연결한8권한을 유지하고 새 attempt/stage의 원래 수명·예약 전 S1→같은 GPU/비영 정산이다.
+완료한 권한·공급·source/사고/driver 작업을 반복하지 않는다.
+
+## 직전 실제 두 노드 공급과 새 실행 경로 준비
 
 제품 `5ec9cace`의986파일을 두 노드의 새 `85543c92` 비활성 prefix에 offline 설치했다.
 각45자료·entrypoint27개·설치 모듈7개를 독립 대조했고, 새 layout29개·빈 native root·native journal seed2개·
@@ -140,8 +158,10 @@ driver·BPF·reset/reboot·DB migration은0이다.
 
 다음 개발·시험은 아래 순서다.
 
-1. gateway 인계·새 초안/배치 검사·실제 시작 입력과 운영 반환 제어의 offline 공급/설치본 검증·새 prefix 최초 준비는 완료했다.
+1. gateway 인계·새 초안/배치 검사·실제 시작 입력과 운영 반환 제어의 offline 공급/설치본 검증·새 prefix 최초 준비,
+   실행 SA의 member/infrastructure GET-only8개 실제 연결·허용/거부 검사까지 완료했다.
    이번 설치/준비 경로를 같은 Draft/profile/route의 원래 paired/native·독립 관측 수명·운영 TLS와 예약 전 내구 S1에 연결한다.
+   실패한 pre-S1 child/packet은 재전송하지 않고 새 명시적 attempt/stage를 사용한다.
    완료한 공급/준비·인계/권한 설치·철회·종결 attempt 재실행은 반복하지 않는다.
 2. 같은 새 실행의 GPU 정상 사용자 계산→원문/headACK→실제 종료/차단→비영 중앙 정산·반환을 수용하고,
    지원 다중노드 학습/LWS·진척/ETA·기한·rank 장애·재전송·worker 재시작을 검증한다.
