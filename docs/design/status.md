@@ -1,11 +1,28 @@
 # 공용 GPU 플랫폼 현재 개발 상태
 
 2026-11-08 · 실제 중앙·gateway 코드 `3e2de0ec` / v0.829 후속 / DB schema068.
-첫 팀 사용 배포판은 **미완료**다. 실제 backend 접속은 통과했으며 고정100초 관측 수명 문제를 보완했다.
-현재 필수 작업은 **변경된 관측 이미지 공급 → 새 실행의 P1 정상 사용자 GPU·비영 정산 수용**이다.
+첫 팀 사용 배포판은 **미완료**다. 고정100초 관측 수명을 보완하고 변경 이미지를 실제 두 노드에 공급했다.
+현재 필수 작업은 **새 실행 자격 수명 대조 → 같은 실행의 P1 정상 사용자 GPU·비영 정산 수용**이다.
 [남은 전체 범위](../handoff/sol-development/04-remaining-work.md) ·
-[관측 예산 계약·실제 복구·다음](observation-capture-budget.md) ·
-[최신 검증](../evidence/observation-capture-budget-2026-11-08.json).
+[관측 이미지 공급·정정·다음](observer-capture-image-acceptance.md) ·
+[최신 검증](../evidence/observer-capture-image-acceptance-2026-11-08.json).
+
+## 이번 실제 두 노드 관측 이미지 공급
+
+제품 소스a246350e의 wheel7개·소스/wheel/source-free 로컬 설치본986파일을 offline 대조했다.
+amd64/arm64의 새 tag 부재→공식 TLS import2·ACK/서버 exit0→no-hostPath CPU smoke2 exit0/restart0을 수용했다.
+노드별 server dry-run4개/합계8이며 임시 import8개+CPU Pod2개를 원래 UID로 정리했다. 새 이미지는 보존했다.
+양 노드 새 모듈32개/current SHA와 기존 이미지/reference/config/manifest/모듈32 보존을 캐시 bytes로 대조했다.
+중앙 READ ONLY35테이블 동일·system/trial Pod0/quota0·source119/과거 S1 봉인·GET8/route/정책을 확인했다.
+native 설치/source4·권한·driver/reset·Unknown/회계 변경은0이다. 보호자료/code2375 SHA와 기존459/175 감사도 보존했다.
+
+개인 glue의 후처리 import·엄격한 공유경로 거절2곳·빈 journal 디렉터리·읽기 영수증 필드 오류는 별도 보존했다.
+검사를 완화하지 않고 공개 build 입력만 private `/tmp`에서 검증했으며 완료 빌드/원격 효과는 반복하지 않았다.
+이번 제품/시험 코드 변경·pytest 수집/실행/통과는0이고 직전426을 재실행/합산하지 않았다. 비공개 감사2,885참조다.
+직전 publisher 설명을 정정한다. publisher는 새 plan에 embedded code를 넣으므로 옛 image150 상한이 공급 장애가 아니다.
+실제 교체 대상은 이미지에서 import하는 NRI canary였다. 새600초 세션·정상 사용자 GPU/비영 정산은 아직0이다.
+다음은 새 packet의 준비→deadline/drain 자격 수명 대조 뒤 같은 새 GPU/raw·headACK/종료·차단/비영 정산이다.
+완료한 공급·사고·source 회전/GET8/driver는 반복하지 않는다. 지원 P1·같은 설치 P2/P3/전체 회귀는 남는다.
 
 ## 이번 실제 관측 준비와 수집 수명 보완
 
@@ -23,8 +40,8 @@ publisher2가 준비됐으나 고정100초 수집이 현재 raw/ACK 조회 중 �
 새 사고cfe56c54만 공식 접수·원래 S1 봉인·기존 source 각4기록/자기4KiB/free/destroy·별도 계정 원자 결정으로
 종결했다. GPU예약2/hold780μC를 반환했지만 미측정 이력 Unknown·원래 attempt 영구 retired·물리 반환/정상 정산 false다.
 이전 사고·source119/기존 S1·GET8/route·보호자료는 보존한다. 이 계정 분리는 독립된 사람의 심사가 아니다.
-변경 코드는 아직 실제 공급하지 않았다. 옛 이미지의 상한은 canary300/publisher150이므로 새 계획만 보내지 않는다.
-다음은 변경된 관측 이미지의 고정 offline 공급·자격 수명 대조→새 같은 사용자 GPU/raw·headACK/비영 정산이다.
+아래는 직전 증분 당시 기록이다. 당시 미공급이던 canary 변경은 위 두 노드 공급으로 완료했다.
+publisher는 plan embedded code이므로 옛 image150 때문에 교체해야 한다는 당시 설명은 위에서 정정했다.
 완료한 사고·source 회전·옛 공급/GET8·driver/reset을 반복하지 않는다. 지원 P1·같은 설치 P2/P3는 남아 있다.
 
 ## 직전 API 접속 관측 중단의 공식 종결

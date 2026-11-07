@@ -1,5 +1,17 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## 2026-11-08 변경 관측 이미지 실제 공급
+
+[계약·정정·다음](../../design/observer-capture-image-acceptance.md) ·
+[검증](../../evidence/observer-capture-image-acceptance-2026-11-08.json).
+offline 제품 wheel7개·소스/wheel/로컬 설치본986 SHA, 실제 두 노드의 새 이미지 관측 모듈32개와 기존 이미지 보존을 확인했다.
+공식 TLS import2/ACK·서버 exit0·server dry-run8·no-hostPath CPU smoke2 exit0/restart0·정확 UID10 정리를 수용했다.
+중앙 READ ONLY35테이블 동일/system·trial Pod0/quota0·source119/S1/GET8/route/보호자료/code2375 보존이다.
+이번 pytest 수집0/실행0/통과0이며 아래 직전426은 재실행/합산하지 않았다. 전체 회귀·실제 새600초 세션/GPU/비영 정산은 아직이다.
+publisher는 새 plan의 embedded script를 실행하므로 옛 publisher image150 공급 장애 설명은 정정했다.
+다음은 새 packet 자격 수명→같은 새 사용자 GPU/raw·headACK/긍정적 종료·차단/기존 비영 중앙 정산이다.
+완료한 공급·사고·source 회전·GET8·driver/reset을 재시험 대기 이유로 반복하지 않는다.
+
 ## 2026-11-08 관측 수집 예산과 실제 준비 중단
 
 [계약·실제/로컬 구분·다음](../../design/observation-capture-budget.md) ·
@@ -13,7 +25,7 @@ outbox reader의 전체 파일을 새 `/tmp` PostgreSQL로 검증했다. 경계1
 
 실제 두 NRI는 backend6443에서 Ready 뒤 고정100초/exit0으로 끝났고 사용자 GPU 기동은0이다.
 source 자기4KiB/free/destroy·이번 사고 공식 종결은 정상 사용자 GPU/비영 정산을 대신하지 않는다.
-새600초 상한 코드는 아직 공급하지 않았다. 다음 실제 시험은 **새 관측 이미지 고정 공급/설치본 검사 후** 진행한다.
+당시 미공급이던600초 canary 코드는 위 실제 공급에서 확인했다. 다음 실제 시험은 새 실행의 자격 수명을 대조한 뒤 진행한다.
 과거30/100초 계획을 새 예산으로 다시 쓰거나, 종료/404/Gap을 반환·Unknown 해제 증거로 쓰지 않는다.
 
 ## 2026-11-07 현재 실제 사고 종결 검증

@@ -1,8 +1,8 @@
 # 04 남은 필수 작업과 완료 판정
 
 2026-11-08 · 실제 중앙·gateway 코드 `3e2de0ec` / v0.829 후속 / DB schema068.
-[현재 상태](../../design/status.md) · [관측 예산·실제 복구](../../design/observation-capture-budget.md) ·
-[최신 검증](../../evidence/observation-capture-budget-2026-11-08.json).
+[현재 상태](../../design/status.md) · [관측 이미지 실제 공급](../../design/observer-capture-image-acceptance.md) ·
+[최신 검증](../../evidence/observer-capture-image-acceptance-2026-11-08.json).
 이번 기동 전 중단도 공식 종결했다. 완료 순서는 **P1 실제 사용자 GPU·정산 → 같은 설치 P2 → P3 배포 수용**이다.
 아래는 남은 수용 범위이며 기존 로컬 기능을 다시 구현하라는 목록이 아니다.
 
@@ -14,11 +14,14 @@ GPU 기동0·원래 frame2 exit0/원문 보존·26 UID 정리 뒤 새 사고cfe5
 그룹 deadline+drain120초/최대600초의 관측/publisher 예산과 중첩 조회 종료 경쟁을 보완했고 관련10전체파일
 426수집/실행/통과·신규38이다. 초기414의4실패/60 PG 오류는 별도 보존·미합산이다. 새 PG 종료·보호자료를 확인했다.
 
-1. **변경된 관측 payload/image만** 고정 offline 빌드·공급·설치본 검증한다. 기존 canary300/publisher150 이미지는
-   새 예산을 받지 못한다. 원래 native 설치/GET8·이전 사고·기존 source4를 불필요하게 재공급/회전하지 않는다.
-2. 새 원래 packet 자격 수명이 준비→그룹 deadline/drain을 포괄하는지 먼저 대조한다. 새 실행에서 실제 사용자 GPU
+변경 NRI canary 이미지는 두 노드에 공급·캐시32 SHA/기존 이미지 보존·CPU smoke2/정확 UID10 정리를 완료했다.
+중앙35테이블/source119/S1/GET8/route/보호자료는 같고 새 pytest0·직전426 미합산이다. publisher는 새 plan의
+embedded code이므로 옛 publisher image150 때문에 교체가 필요하다는 이전 설명을 정정한다. 공급은 현재 미완료 티켓이 아니다.
+
+1. 새 원래 packet 자격 수명이 준비→그룹 deadline/drain을 포괄하는지 먼저 대조한다. 새 실행에서 실제 사용자 GPU
    계산·독립 raw/headACK·긍정적 종료/차단·기존 비영 usage/원장/Credit/예약·claim CAS를 한 번에 수용한다.
-3. 지원 다중노드/ETA·실패/경쟁/재시작 P1을 닫고, 같은 설치 offline/TLS/분리DB·공식 API/CLI/worker P2,
+   원래 native 설치/GET8·종결 사고·관측 이미지·기존 source4를 불필요하게 재공급/회전하지 않는다.
+2. 지원 다중노드/ETA·실패/경쟁/재시작 P1을 닫고, 같은 설치 offline/TLS/분리DB·공식 API/CLI/worker P2,
    비영 원장 포함 복원·고정 RC/전체 회귀·운영 runbook P3를 수용한다. 선택 기능은 추가하지 않는다.
 
 ## 직전 사고 종결 이력 — 현재 작업 아님

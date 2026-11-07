@@ -1,5 +1,15 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## 현재 관측 수명 보완과 실제 공급 — 2026-11-08
+
+[관측 예산](observation-capture-budget.md)의 관련426통과 후 [두 노드 변경 이미지 공급](observer-capture-image-acceptance.md)을 완료했다.
+공식 TLS import2/CPU smoke2·UID10 정리·중앙35/source119/과거 S1/GET8 보존이며 새 pytest0·426 미합산이다.
+publisher는 plan embedded code이므로 옛 image150 때문에 공급이 필요하다는 설명을 정정했다. native/source4/driver 변경0이다.
+groupba699ceb 사고cfe56c54도 기존 별도 계정 결정으로 종결했고 Unknown 이력/retirement·물리 반환/정상 정산 false는 유지한다.
+현재 다음은 새 packet 자격 수명 대조→같은 새 사용자 GPU/raw·headACK/긍정적 종료·차단/비영 중앙 정산 P1,
+지원 다중노드/ETA·장애·경쟁·재시작→같은 설치 P2→P3/RC/전체 회귀다. 공급·사고·source 회전/GET8·driver는 반복하지 않는다.
+아래 당시 현재/다음은 이전 증분의 이력이다. 전체 첫 배포판은 미완료다.
+
 ## v0.829 후속 현재 사고 종결과 정상 사용자 GPU 수용
 
 최신 [이번 관측 중단 공식 종결](observer-interruption-disposition.md)을 완료했다. 원래 자료·현재 원래 root/불변 봉인·

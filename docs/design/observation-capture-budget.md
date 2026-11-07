@@ -2,6 +2,9 @@
 
 2026-11-08 · 기준 `3ce90bb4` · 중앙/gateway `3e2de0ec` · DB schema068.
 
+후속: [변경 관측 이미지 실제 공급](observer-capture-image-acceptance.md)을 두 노드에서 완료했다.
+아래 구현/426 시험은 직전 증분 기록이며 새 실제 GPU/비영 정산 수용과 구분한다.
+
 ## 실제 원인과 범위
 
 새 deployment `d96330ec` / group `ba699ceb` / attempt `211b1209`에서 검증한 native backend
@@ -53,9 +56,10 @@ resolution `8379656e-3a0a-4ca2-9e3c-0f9d961f660e`는 GPU예약2/hold780μC를 �
 미측정 이력 Unknown·원래 attempt 영구 retired를 유지하며 물리 반환/정상 측정 정산은 false다.
 status/명시적 재생은 GPU를 다시 호출하지 않는다. 이전 사고를 다시 열지 않았으며 별도 사람의 독립 심사도 아니다.
 
-이 변경은 **아직 실행 클러스터에 공급하지 않았다**. 기존 observer 이미지와 설치본의 canary 상한은
-300초, publisher 상한은 150초이므로 새 계획만 옛 이미지에 보내면 안 된다. 변경된 관측 payload/image만
-offline으로 빌드·고정·검증해 공급해야 한다. 권한·host mount·socket 정책·driver/reset은 추가하지 않는다.
+당시 canary300 상한 이미지에는 새 예산을 보낼 수 없었다. 후속에서 변경된 canary 이미지를 offline 공급·검증했다.
+**정정:** publisher는 renderer가 현재 script를 새 Pod command에 literal로 넣으므로 옛 이미지의150초 script를
+로드하지 않는다. publisher 이미지 교체가 필수라는 당시 설명은 잘못됐다. 실제 필요한 canary 공급은 완료했다.
+권한·host mount·socket 정책·driver/reset은 추가하지 않았다.
 새 원래 packet의 자격 유효 기간도 준비부터 그룹 종료·drain까지 대조하고 현재 인증 재검사를 유지한다.
 
 ## 검증과 다음 티켓
@@ -68,7 +72,7 @@ offline으로 빌드·고정·검증해 공급해야 한다. 권한·host mount�
 실제 사고 종결·시험 수치와 감사 해시는 [검증 자료](../evidence/observation-capture-budget-2026-11-08.json)에 기록한다.
 합성 NRI/host 양성을 실제 allocation/fence 또는 사용자 GPU 수용으로 승격하지 않는다.
 
-이번 사고 종결은 완료했다. 다음은 새 예산을 지원하는 관측 이미지의 실제 공급·
+이번 사고 종결과 후속 관측 이미지 공급은 완료했다. 다음은 새 packet 자격 수명 대조 후
 같은 새 사용자 실행의 GPU 결과/독립 raw·headACK/
 긍정적 종료·차단/비영 중앙 정산과 원래 claim CAS다. 완료한 이전 사고·source 회전·GET8·driver 작업을
 반복하지 않는다. 지원 P1 실패/경쟁/재시작, 동일 설치 P2 설치/사용자 여정, P3 비영 복원·RC/전체 회귀는 남는다.

@@ -1,0 +1,114 @@
+{
+  "date": "2026-11-08",
+  "pilot_event_date_UTC": "2026-11-07",
+  "source_commit": "a246350e7b1bfe2a154e4e29baf083a917915bb4",
+  "central_gateway_runtime": "3e2de0ec",
+  "native_installation_product_unchanged": "5ec9cace",
+  "database_schema": 68,
+  "private_evidence": {
+    "directory": "/home/san/backup/gpu_platform/platform/.local/regression-evidence/observer-budget-supply-20261108.9WjcnSxf",
+    "audit_references": 2885,
+    "audit_sha256": "d054fbaa5007033670633864b1cadb031a967bbaf5df919747d94f5193005675",
+    "credentials_and_raw_committed": false,
+    "previous_459_and_175_references_preserved": true
+  },
+  "offline_build": {
+    "product_wheels": 7,
+    "source_wheels_source_free_local_install_payload_files_matched": 986,
+    "retained_offline_build_tools": 161,
+    "network_package_downloads": 0,
+    "AMD_base_and_existing_layers_preserved": true,
+    "AMD_current_observer_wheels": 4,
+    "ARM_retained_base_and_dependency_wheels": 10,
+    "strict_archive_ancestor_checks_relaxed": false,
+    "public_inputs_private_tmp_staging_only": true,
+    "artifacts_and_evidence_preserved_under_backup": true
+  },
+  "images": {
+    "workstation1": {
+      "architecture": "amd64",
+      "image_tag": "gpu-platform-nri-observer:local-v0829-capture-a246350e-amd64",
+      "image_config_id": "sha256:566d6102c1ce666bf81e3f838a73f74c9187c7c38c96c64e2ecd7363b314a90d",
+      "selected_manifest_digest": "sha256:17c7b6cc335f090b5f6613be65f9f03ce75aef2b38f4b184e4f680323e023500",
+      "archive_sha256": "e4549e787f865e9d651b74d35c5a83ea93f6a4b2156eee2257a12de7218c81e5",
+      "gzip_bytes": 130468171,
+      "gzip_sha256": "62ac1824dccfb1c5ef2fb24eec4a94cf68f9722180002d014545102142f85315",
+      "new_current_modules_matched": 32,
+      "old_image_reference_config_root_manifest_and_modules32_preserved": true,
+      "CPU_smoke_UID": "58f923ed-5ac7-4375-b2a7-007a8d6c8e07"
+    },
+    "spark-6bd6": {
+      "architecture": "arm64",
+      "image_tag": "docker.io/library/gpu-platform-nri-observer:local-v0829-capture-a246350e-arm64",
+      "image_config_id": "sha256:72881c67afcd6c5bc6bb38865408c4a5b194d1b5c3612b9aad7121ad36ea2ccf",
+      "selected_manifest_digest": "sha256:6f4c4a6478210586ceb1e235d1de3d72a7d2e38578b36fd6068887ef28c99f1a",
+      "archive_sha256": "59cb44b399e1584c486078675e7228ed6515c1156b4979b3512905cd333ae28d",
+      "gzip_bytes": 62204449,
+      "gzip_sha256": "5c953472857c0000d6dad74ddea16a34370fec9a148fa66e972bfe0d6e1c209c",
+      "new_current_modules_matched": 32,
+      "old_image_reference_config_root_manifest_and_modules32_preserved": true,
+      "CPU_smoke_UID": "441a51d5-cfdf-4265-90f8-af423ead5135"
+    }
+  },
+  "actual_pilot": {
+    "same_current_cluster_node_UID_boot_helper_and_namespaces_checked": true,
+    "new_tags_absent_before_import_no_overwrite": true,
+    "official_TLS_import_and_no_hostpath_smoke_lifecycles_reused": true,
+    "node_specific_IP32_TLS_transfer": "10.1.92.1:18766",
+    "public_image_artifacts_only_no_source_or_platform_credentials_transferred": true,
+    "server_dryrun_accepted": 8,
+    "node_imports_verified": 2,
+    "durable_ACK_and_TLS_server_exit0": 2,
+    "CPU_smoke_Succeeded_exit0_restart0": 2,
+    "import_and_smoke_own_UID_cleanups": 10,
+    "cached_content_read_only_no_rootfs_extract_new_lease_or_container": true,
+    "root_index_and_selected_image_manifest_digests_distinguished": true,
+    "system_and_trial_Pods": 0,
+    "system_quota_used": 0,
+    "central_readonly_tables_unchanged": 35,
+    "current_source_files_preserved": 119,
+    "retired_S1_immutable_history_preserved": true,
+    "GET_only8_route_UID_spec_and_system_networkpolicies_preserved": true,
+    "native_prefix_source4_RBAC_driver_reset_DB_Unknown_or_accounting_changes": false,
+    "new_600_second_NRI_session_executed": false,
+    "normal_user_GPU_or_nonzero_settlement": 0
+  },
+  "publisher_deployment_correction": {
+    "previous_publisher_image150_supply_requirement_was_inaccurate": true,
+    "renderer": "scripts/render_live_observation_publisher.py",
+    "uses_inspect_getsource_of_publish_live_observation_in_literal_Pod_command": true,
+    "publisher_current600_code_supplied_by_new_plan_not_old_image_script": true,
+    "actual_image_requiring_change": "NRI canary",
+    "previous_evidence_retained_as_historical_record": true
+  },
+  "local_driver_failures_retained": {
+    "postbuild_metadata_import_resumed_without_rebuild": true,
+    "strict_archive_path_failures_used_private_public_input_staging": 2,
+    "AMD_missing_empty_lifecycle_failed_before_remote_effect_and_resumed_unrequested_suffix": true,
+    "final_readonly_receipt_field_corrected_without_remote_effect_replay": true,
+    "official_import_or_CPU_smoke_failure": false,
+    "automatic_remote_effect_retry": false
+  },
+  "tests": {
+    "new_pytest_collected": 0,
+    "new_pytest_executed": 0,
+    "new_pytest_passed": 0,
+    "previous426_not_rerun_or_added": true,
+    "whole_repository_collection_or_execution": 0,
+    "actual_pilot_checks_are_not_pytest_or_GPU_acceptance": true
+  },
+  "preservation": {
+    "SQL001_through068_uv_lock_original11_frozen45_durable92": true,
+    "existing_code_test2375_SHA_unchanged": true,
+    "retained35DB_not_started_or_migrated": true,
+    "new_accountant_schema_authority_or_permission_bypass": false
+  },
+  "next": [
+    "New packet credential horizon covers preparation and group deadline/drain with current auth rechecks",
+    "One new same-run user GPU result, independent raw/headACK, positive close/fence and nonzero central usage/release ledger Credit and claim CAS",
+    "Supported P1 multinode ETA failure race restart acceptance",
+    "Same-install P2 fully offline TLS split-DB API CLI worker user journey",
+    "P3 nonzero restore deployment recovery runbooks fixed RC and whole regression"
+  ],
+  "first_release_complete": false
+}

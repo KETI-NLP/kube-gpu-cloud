@@ -1,5 +1,12 @@
 # 현재 사고 복구 수용과 남은 정상 실행
 
+2026-11-08 현재: groupba699ceb의 고정100초 중단을 사고cfe56c54/별도 계정·원자 결정으로 종결했다.
+Unknown 이력/영구 retirement·물리 반환/정상 정산 false를 유지했다. 관측 deadline+drain120/최대600과426통과 뒤
+[변경 canary 이미지 실제 두 노드 공급](observer-capture-image-acceptance.md)·CPU smoke2/UID10 정리도 완료했다.
+중앙35·source119/과거 S1·GET8/route 보존·새 pytest0/직전426 미합산이며 publisher는 plan embedded code다.
+현재 미완료는 새 자격 수명 대조→같은 새 사용자 GPU·비영 정산 P1→지원 장애/경쟁/재시작→같은 설치 P2/P3다.
+종결 사고·공급·source 회전·GET8/driver를 반복하지 않는다. 아래 현재/다음은 이전 증분의 이력이다.
+
 최신 [관측 중단의 공식 종결](observer-interruption-disposition.md)에서 이번 group27becae2의 원래 자료·현재 root/봉인·
 실제 source 각4기록을 기존 별도 관리자 결정에 연결해 예약GPU2/hold780μC·연결quota6개를 반환했다.
 원래 attempt는 영구 retired이고 미측정 이력 Unknown·물리 반환/정상 측정 정산 false는 유지한다.

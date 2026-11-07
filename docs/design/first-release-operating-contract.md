@@ -1,5 +1,13 @@
 # 첫 배포 운영 반환 계약 — 승인과 구현 착수
 
+2026-11-08 현재: 고정100초 중단 사고cfe56c54를 기존 source/별도 계정·원자 결정으로 종결했다.
+Unknown 이력/원래 attempt 영구 retired·물리 반환/정상 정산 false는 유지한다. 관측 예산 보완426통과 뒤
+[변경 NRI canary 이미지 두 노드 공급](observer-capture-image-acceptance.md)·CPU smoke2/UID10 정리도 완료했다.
+중앙35·source119/S1·GET8/route 보존·새 pytest0/426 미합산이며 publisher는 새 plan의 embedded code를 사용한다.
+현재 필수는 새 packet 자격 수명→같은 새 사용자 GPU/raw·headACK/긍정적 종료·차단/비영 중앙 정산·claim CAS다.
+native 공급/source 회전·사고/driver를 반복하지 않는다. 지원 P1·같은 설치 P2/P3/RC/전체 회귀는 미완료다.
+아래 현재/다음은 이전 증분의 이력이며 CPU 공급 검사는 GPU/반환·정산 수용이 아니다.
+
 최신 [관측 중단의 공식 종결](observer-interruption-disposition.md)에서 이번 group27becae2만 기존 원문/현재성·
 source 각4기록과 별도 관리자·CAS·원자 회계/감사로 처리했다. GPU예약2/hold780μC·quota6개는 반환했고
 과거 Unknown·원래 retirement·물리 반환/정상 정산 false는 유지했다. 기존 source119/S1/설치와 재생 추가 쓰기0을 확인했다.
