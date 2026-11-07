@@ -1,13 +1,35 @@
 # 공용 GPU 플랫폼 현재 개발 상태
 
 2026-11-08 · 실제 중앙·gateway 코드 `3e2de0ec` / v0.829 후속 / DB schema068.
-첫 팀 사용 배포판은 **미완료**다. publisher 보완의 실제 시간 감소를 확인했지만 정상 사용자 GPU·비영 정산은 아직0이다.
-현재 필수 작업은 **새 원래 packet의 bind 거절 위치 확인·원인 보완 → 같은 P1 정상 GPU·비영 정산 수용**이다.
+첫 팀 사용 배포판은 **미완료**다. 실제 bind 거절 원인을 찾고 PodSpec의 세 false 생략 비교를 수정했다.
+현재 필수 작업은 **수정 agent의 검증 배포물·양 노드 공급 → 같은 P1 정상 GPU·비영 정산 수용**이다.
 [남은 전체 범위](../handoff/sol-development/04-remaining-work.md) ·
-[현재 실제 대조·거절 진단 계약·다음](original-operation-failure-diagnostic.md) ·
-[최신 검증](../evidence/original-operation-failure-diagnostic-2026-11-08.json).
+[현재 원인·좁은 수정·다음](pod-namespace-default-projection.md) ·
+[최신 검증](../evidence/pod-namespace-default-projection-2026-11-08.json).
 
-## 현재 실제 시간 감소와 남은 bind 거절
+## 현재 실제 Pod graph 거절 원인과 보완
+
+새 group5bc0be68/attempt9dc872c4는 실제 Ready42.789초 뒤, start_before보다47.227초 앞서 첫 bind를 요청했지만 거절됐다.
+새 제한 진단이 실제 member-graph291을 가리켰다. 중앙 원래 manifest/해시를 READ ONLY gp_api로 대조했고,
+보존한 실제 두 Pod에서 nodeName은 맞지만 hostPID/hostIPC/hostNetwork=false 키만 생략된 것을 확인했다.
+공식 PodSpec의 false/omitempty 표현과 맞는다. 거절 후 새 Pod 조회는 빈 목록이었으며 이 자료를 현재 허가로 취급하지 않는다.
+원래 값·해시·전후 raw spec 동일성·권한/UID/owner/source 검사는 유지하고 정확히 이 세 False/누락만 비교 사본에 기본화한다.
+True/null/0/문자열·임의/포인터 bool·다른 누락·중간 사양 변경은 거절한다. 실제 사전 객체의 로컬 투영 재검증2개도 통과했다.
+이 변경은 agent 모듈이라 새 packet만으로 적용되지 않는다. 기존 native5ec9/986·source119는 보존했으며 새 공급은 아직이다.
+
+원래 frame2 exit0/FD·자격 제거·namespace 복귀·S1 24,576바이트, NRI434/420초 exit0/DurationElapsed·raw49/109,
+독립 socket stat·이번26 UID 정리/system quota0을 확인했다. observer restart0/coordinator restart6을 구분한다.
+이번 사고a4881051만 기존 source 각4기록/자기4KiB/free/destroy·별도 계정 원자 결정83f83f60으로 종결했다.
+GPU예약2/hold780μC·quota6만 반환하고 Unknown 이력·영구 retirement·물리 반환/정상 정산 false를 보존했다.
+결정35테이블 delta7/보존28·재생 추가 쓰기0·GET8/route/설치·기존 사고 보존이다. 계정 분리는 독립된 사람의 심사가 아니다.
+관련9전체파일 고유 **365수집/365실행/365통과·신규44**, 실패/오류/skip/중복0·경고2·668.35초다.
+새 `/tmp` PG 종료·고정 소스·Ruff/format2·mypy1·SQL68/lock/원본11/동결45/내구92·보존35DB 비기동,
+기존2,378 pin 중2,377 보존/1변경·신규 시험1을 확인했다. 비공개 감사473/174참조다.
+직전382는 재실행/합산하지 않았고 전체 회귀는 아직이다. activation/start·정상 사용자 GPU·비영 정산은0이다.
+다음은 같은 검증 소스의 양 아키텍처 공급·설치본 검사 → 정상 GPU/비영 정산 P1 → 지원 P1 → 같은 설치 P2/P3다.
+완료한 source 회전/권한·driver/reset·과거 사고를 반복하지 않는다. 아래는 직전 증분의 이력이다.
+
+## 직전 실제 시간 감소와 원래 거절 진단
 
 새 group7289250a/attemptd1ddcc4e의 실제 전체 Ready는43.168/41.626초·각164 kubectl 호출이었다.
 첫 bind까지95.314초로 직전156.602초보다 줄었고 start_before보다6.021초 앞서 요청했지만 거절됐다.

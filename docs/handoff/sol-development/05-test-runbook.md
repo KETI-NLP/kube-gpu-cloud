@@ -1,5 +1,24 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## 2026-11-08 실제 Pod false 생략과 member graph 보완
+
+[계약·실제/로컬·다음](../../design/pod-namespace-default-projection.md) ·
+[검증](../../evidence/pod-namespace-default-projection-2026-11-08.json).
+관련9전체파일365수집/365실행/365통과·신규44, 실패/오류/skip/중복0·경고2·668.35초다.
+같은 그래프를 container/sandbox 모두 시험했고 세 false 생략·LWS/Pod 투영·원본 불변·True/null/0/문자열/배열 거절,
+실패 후 복귀해도 재접수 금지·두 GET 사이 사양 변화·포인터/임의 bool/다른 누락의 strict 비교를 검증했다.
+새 `/tmp` PG 종료·고정 소스·Ruff/format2·mypy1·보호자료/보존35DB 비기동·2,379 pin을 확인했다.
+직전382는 재실행/합산하지 않았다. 전체 회귀는 아직이다.
+
+실제 새 group5bc0be68의 Ready42.789초·기동 제한 전47.227초 bind 거절은 새 제한 진단으로 member-graph291까지 좁혔다.
+READ ONLY gp_api 원래 manifest와 보존한 실제 Pod2를 대조했고 세 false 필드만 생략됐음을 확인했다.
+거절 후 새 Pod 조회는 빈 목록이었으므로 사전 자료를 거절 시점의 새로운 현재성 허가로 바꾸지 않는다.
+로컬 투영 재검증2개는 실제 수정 agent 공급/bind/GPU/정산 수용이 아니다. 새 모듈은 별도 검증 배포물로 공급해야 한다.
+원래 frame2 exit0/자격 제거·S1 24,576바이트·NRI434/420초 exit0/DurationElapsed·raw49/109·독립 socket stat·26 UID 정리를 확인했다.
+이번 사고a4881051만 기존 source 각4기록/자기4KiB/free/destroy·별도 계정 결정83f83f60으로 종결했다.
+복구 CLI40 exit0·35테이블 delta7/보존28·재생 추가 쓰기0·source119/S1/기존 native986·GET8/route를 보존했다.
+Unknown 이력/retirement·정상 정산 false는 유지한다. 비공개 감사473/174참조이며 아래는 직전 증분 이력이다.
+
 ## 2026-11-08 실제 시간 감소·원래 거절 진단·첫 효과 장벽
 
 [현재 계약·실제/로컬·다음](../../design/original-operation-failure-diagnostic.md).

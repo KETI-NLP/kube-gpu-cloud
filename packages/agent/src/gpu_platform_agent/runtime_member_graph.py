@@ -52,6 +52,21 @@ def projected(expected, actual, path=()):
     return type(expected) is type(actual) and expected == actual
 
 
+def _pod_namespace_defaults(expected, actual):
+    """Compare ONLY PodSpec's three non-pointer false/omitempty fields.
+
+    Kubernetes omits these bools when false. Do not default arbitrary fields,
+    pointer bools, explicit null/zero, or expected True. Keep both original
+    objects/hashes and the later exact before/after spec comparison unchanged.
+    """
+    check(type(expected) is dict and type(actual) is dict)
+    value = deepcopy(actual)
+    for field in ("hostNetwork", "hostPID", "hostIPC"):
+        if expected.get(field) is False and field not in actual:
+            value[field] = False
+    return value
+
+
 def metadata(obj, api, kind, namespace=None):
     check(type(obj) is dict and obj.get("apiVersion") == api and obj.get("kind") == kind)
     m = obj["metadata"]
@@ -261,7 +276,9 @@ class OriginalMemberGraph:
                 and lws["spec"]["leaderWorkerTemplate"]["size"] == 2
             )
             template_name = "leaderTemplate" if target.rank == 0 else "workerTemplate"
-            check(projected(member["template"], lws["spec"]["leaderWorkerTemplate"][template_name]))
+            template = deepcopy(lws["spec"]["leaderWorkerTemplate"][template_name])
+            template["spec"] = _pod_namespace_defaults(member["template"]["spec"], template["spec"])
+            check(projected(member["template"], template))
             pod = self._get("/api/v1/namespaces/" + ns + "/pods/" + pod_name)
             pm = metadata(pod, "v1", "Pod", ns)
             check(pm["uid"] == target.pod_uid and pm["name"] == pod_name)
@@ -271,7 +288,7 @@ class OriginalMemberGraph:
             check(labels.get("leaderworkerset.sigs.k8s.io/worker-index") == str(target.rank))
             check(projected(member["template"]["metadata"].get("labels", {}), labels))
             spec, expected = pod["spec"], member["template"]["spec"]
-            checked_spec = deepcopy(spec)
+            checked_spec = _pod_namespace_defaults(expected, spec)
             for container in checked_spec["containers"]:
                 declared_names = {item["name"] for item in expected["containers"][0].get("env", [])}
                 env = container.get("env", [])

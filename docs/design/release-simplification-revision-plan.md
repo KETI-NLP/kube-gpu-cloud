@@ -1,5 +1,15 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## 현재 실제 Pod graph 원인과 좁은 보완 — 2026-11-08
+
+[계약·실제/로컬·다음](pod-namespace-default-projection.md) · [검증](../evidence/pod-namespace-default-projection-2026-11-08.json).
+새 제한 진단이 기동 창 전47.227초의 bind 거절을 member-graph291로 좁혔다. 원래 중앙 manifest와 실제 사전 Pod2에서
+세 false namespace 필드만 빠졌음을 확인했다. 정확한 이 값 표현만 비교하고 권한/해시/UID/owner·전후 raw spec 검사는 유지한다.
+관련365수집/실행/통과·신규44·새 PG 종료를 확인했고 이번 사고a4881051만 기존 원자 결정83f83f60으로 종결했다.
+Unknown 이력/retirement·정상 정산 false·native986/source119를 보존한다. 이전382는 합산하지 않았다.
+agent 변경이므로 다음은 검증된 새 배포물·양 노드 공급→정상 GPU/비영 정산 P1→지원 P1→같은 설치 P2/P3다.
+packet만 바꿔 적용됐다고 표시하지 않는다. source 회전/권한/driver/reset을 반복하지 않는다. 아래는 이전 이력이다.
+
 ## 현재 실제 지연 감소와 원래 bind 거절 — 2026-11-08
 
 [현재 계약·실제/로컬·다음](original-operation-failure-diagnostic.md).

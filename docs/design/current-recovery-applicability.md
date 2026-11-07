@@ -1,5 +1,12 @@
 # 현재 사고 복구 수용과 남은 정상 실행
 
+2026-11-08 현재: [실제 Pod false 생략과 graph 보완](pod-namespace-default-projection.md).
+이번 group5bc0be68는 새 진단으로 거절 위치를 확인했고 실제 사전 Pod2와 원래 manifest의 세 false 생략만 대조했다.
+관련365수집/실행/통과·신규44·새 PG 종료를 확인했다. agent 수정의 실제 양 노드 공급·정상 GPU/정산은 아직이다.
+이번 사고a4881051만 원래 S1/종료·기존 source 각4기록·별도 계정 원자 결정83f83f60으로 종결했다.
+GPU예약2/hold780μC·quota6만 반환하고 과거 Unknown/retirement·물리 반환/정상 정산 false를 유지한다.
+다음은 새 검증 배포물/설치본→정상 P1 GPU/비영 정산→지원 P1→같은 설치 P2/P3다. 아래는 이전 증분 이력이다.
+
 2026-11-08 현재: [실제 시간 감소·원래 bind 거절 진단](original-operation-failure-diagnostic.md).
 새 group7289250a는 첫 bind가 start_before보다6.021초 앞섰지만 거절됐고 activation/start·정상 GPU/비영 정산0이다.
 양 노드 시계/같은 member compile의 읽기 전용 대조는 현재 권한/Driver 실행 허가가 아니다. 원인을 단정하지 않는다.

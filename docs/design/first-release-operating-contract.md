@@ -1,5 +1,12 @@
 # 첫 배포 운영 반환 계약 — 승인과 구현 착수
 
+2026-11-08 현재: [실제 Pod graph 원인과 좁은 수정](pod-namespace-default-projection.md).
+새 진단과 실제 사전 Pod/중앙 manifest 대조로 false/omitempty 거절을 확인했고 정확한 세 필드만 처리했다.
+관련365수집/실행/통과·신규44·새 PG 종료를 확인했다. 현재 권한·UID/owner/source·원본 해시·전후 raw 사양 검사는 유지한다.
+이번 사고a4881051만 기존 별도 계정 결정83f83f60으로 종결하며 Unknown 이력/retirement·정상 정산 false는 보존했다.
+agent 변경이므로 새 검증 배포물·양 노드 공급이 다음이다. 정상 GPU/비영 정산 P1→지원 P1→같은 설치 P2/P3는 여전히 필수다.
+packet 변경·로컬 실제 사양 재검증을 GPU 성공으로 바꾸거나 source/권한/driver 회전을 추가하지 않는다. 아래는 이전 이력이다.
+
 2026-11-08 현재: [실제 시간 감소와 원래 거절 진단](original-operation-failure-diagnostic.md).
 새 실제 Ready43.168/41.626초·bind까지95.314초로 줄었지만 기동 제한보다6.021초 앞선 bind도 거절됐다.
 activation/start·정상 GPU/비영 정산0이다. 단독 원인을 추측하지 않고 고정 공개 위치 진단을 새 packet에 추가했다.

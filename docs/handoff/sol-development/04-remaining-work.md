@@ -1,12 +1,27 @@
 # 04 남은 필수 작업과 완료 판정
 
 2026-11-08 · 실제 중앙·gateway 코드 `3e2de0ec` / v0.829 후속 / DB schema068.
-[현재 상태](../../design/status.md) · [현재 실제 시간·거절 진단](../../design/original-operation-failure-diagnostic.md).
-[최신 검증](../../evidence/original-operation-failure-diagnostic-2026-11-08.json).
+[현재 상태](../../design/status.md) · [현재 실제 원인·수정](../../design/pod-namespace-default-projection.md).
+[최신 검증](../../evidence/pod-namespace-default-projection-2026-11-08.json).
 완료 순서는 **P1 실제 사용자 GPU·정산 → 같은 설치 P2 → P3 배포 수용**이다.
 아래는 남은 수용 범위이며 기존 로컬 기능을 다시 구현하라는 목록이 아니다.
 
 ## 현재 바로 다음 작업
+
+새 group5bc0be68는 start_before보다47.227초 앞선 bind에서 실제 member-graph291 거절을 확인했다.
+중앙 원래 manifest와 실제 사전 Pod2를 대조해 세 false namespace 필드의 생략만 차이임을 찾았다.
+정확한 PodSpec의 False/누락만 처리하고 raw/해시·True 금지·UID/owner/source/권한·전후 사양 검사는 유지한다.
+관련9전체파일365수집/실행/통과·신규44와 새 `/tmp` PG 종료를 확인했다. 기존382는 미합산·전체 회귀는 아직이다.
+이번 사고a4881051만 기존 source/별도 계정 원자 결정83f83f60으로 종결했고 Unknown 이력/retirement·정상 정산 false를 유지한다.
+
+1. **수정 agent의 같은 커밋 offline 배포물·양 아키텍처 비활성 설치와 설치본 검증**을 수행한다.
+   agent 모듈 변경이므로 packet만 새로 보내면 적용되지 않는다. 기존 native986/source119·키/S1/driver/권한은 보존한다.
+2. **P1-O2/O3: 같은 정상 사용자 GPU·비영 정산**을 수용한다. 독립 raw/headACK·긍정적 종료/차단과 기존
+   usage/release/원장/Credit/예약·claim CAS를 연결한다. 로컬 투영 재검증2개를 실제 bind/GPU 성공으로 바꾸지 않는다.
+3. 지원 다중노드/학습/LWS/ETA·실패/경쟁/재시작 P1 → 동일 설치 offline/TLS/분리DB·공식 여정 P2 →
+   비영 복원/RPO·RTO/고정RC/전체 회귀·runbook P3를 끝낸다. 선택 기능과 불필요한 source/권한/driver 회전을 추가하지 않는다.
+
+## 직전 제한된 거절 진단 — 현재 작업 아님
 
 새 group7289250a의 실제 Ready43.168/41.626초·bind까지95.314초로 시간 감소를 확인했다.
 그러나 기동 제한보다6.021초 앞선 첫 bind도 거절됐다. 시계 차이/템플릿 컴파일 검사만으로 원인을 확정하지 않는다.
