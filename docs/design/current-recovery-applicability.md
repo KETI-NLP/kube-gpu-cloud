@@ -1,5 +1,11 @@
 # 현재 사고 복구 수용과 남은 정상 실행
 
+2026-11-08 최신: [비활성 두 노드 공급·설치본 수용](pod-defaults-runtime-supply.md).
+제품a7c501d2/986·새8bce3de6 경로/독립 FIRST·wheel-only365통과·새 PG 종료와 임시4UID 정리를 수용했다.
+중앙35·source119/S1/기존 설치·과거 사고/Unknown 이력은 같다. 새로운 GPU/예약/정산 변경은0이다.
+공급이나 종결 사고를 반복하지 않고 준비/기동 전체 시간 보완→새 정상 P1 GPU/비영 정산→지원 P1→같은 설치 P2/P3로 진행한다.
+CPU 비교/설치본 검증은 실제 bind/반환/fence/정산 권한이 아니다. 아래 현재/다음은 이전 증분 이력이다.
+
 2026-11-08 현재: [실제 Pod false 생략과 graph 보완](pod-namespace-default-projection.md).
 이번 group5bc0be68는 새 진단으로 거절 위치를 확인했고 실제 사전 Pod2와 원래 manifest의 세 false 생략만 대조했다.
 관련365수집/실행/통과·신규44·새 PG 종료를 확인했다. agent 수정의 실제 양 노드 공급·정상 GPU/정산은 아직이다.

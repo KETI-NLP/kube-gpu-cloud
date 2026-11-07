@@ -1,13 +1,29 @@
 # 공용 GPU 플랫폼 현재 개발 상태
 
 2026-11-08 · 실제 중앙·gateway 코드 `3e2de0ec` / v0.829 후속 / DB schema068.
-첫 팀 사용 배포판은 **미완료**다. 실제 bind 거절 원인을 찾고 PodSpec의 세 false 생략 비교를 수정했다.
-현재 필수 작업은 **수정 agent의 검증 배포물·양 노드 공급 → 같은 P1 정상 GPU·비영 정산 수용**이다.
+첫 팀 사용 배포판은 **미완료**다. PodSpec 비교 수정의 검증 배포물·양 노드 비활성 공급/준비를 완료했다.
+현재 필수 작업은 **준비/기동 전체 시간 대조·보완 → 같은 P1 정상 사용자 GPU·비영 정산 수용**이다.
 [남은 전체 범위](../handoff/sol-development/04-remaining-work.md) ·
-[현재 원인·좁은 수정·다음](pod-namespace-default-projection.md) ·
-[최신 검증](../evidence/pod-namespace-default-projection-2026-11-08.json).
+[현재 공급·검증·다음](pod-defaults-runtime-supply.md) ·
+[최신 검증](../evidence/pod-defaults-runtime-supply-2026-11-08.json).
 
-## 현재 실제 Pod graph 거절 원인과 보완
+## 현재 수정 agent 두 노드 공급·설치본 수용
+
+제품a7c501d2의 wheel7/의존31·986 payload와 양 아키텍처 native/V6 자료45개씩을 offline으로 대조했다.
+source-free 설치본9전체파일365수집/365실행/365통과·실패/오류/skip/중복0·경고2·665.01초다.
+새 `/tmp` PG 종료·2,379 source pin·986 설치 payload 불변이다. 소스365/신규44와 같은 고유 사례로 합산하지 않는다.
+workstation1/Spark의 새8bce3de6 경로에만 설치·초기29디렉터리/seed2/CNI6을 준비하고
+독립986파일/45자료/27진입점/모듈8·FIRST 빈 root를 확인했다. CPU 생략 비교2/명시적 잘못된 값 거절30은 GPU 수용이 아니다.
+임시4객체 UID/RV 정리·system/trial Pod0/quota0·중앙 READ ONLY35 동일을 확인했다.
+기존967/985/986·source119/S1/봉인·현재 route3·SQL68/lock/원본11/동결45/내구92/보존35DB 비기동을 보존했다.
+비공개 감사159와 기존473/174참조를 대조했다. 개인 어댑터의 옛 영수증/정책 기준 오류는 원격 쓰기 재실행 없이 정정했다.
+새 bootstrap/S1·GPU/BPF/CNI 실행·서비스·RBAC/driver/reset·source 회전·예약/정산은0이며 전체 회귀도 아직이다.
+직전 실제 Ready42.789초/남은 창47.227초에 비춰 새 원래 실행 전 전체 준비/기동 예산을 맞춘다.
+남은5회 같은 속도의213.945초는 추정이며 실제 새 측정이 아니다. 이번에는 제한/시각/권한 검사를 변경하지 않았다.
+다음 P1-O2/O3 정상 GPU/비영 중앙 정산 → 지원 P1 → 동일 설치 P2/P3다. 완료한 공급·사고·source/driver를 반복하지 않는다.
+아래는 공급 전 원인 수정과 이전 증분의 이력이다.
+
+## 직전 실제 Pod graph 거절 원인과 보완
 
 새 group5bc0be68/attempt9dc872c4는 실제 Ready42.789초 뒤, start_before보다47.227초 앞서 첫 bind를 요청했지만 거절됐다.
 새 제한 진단이 실제 member-graph291을 가리켰다. 중앙 원래 manifest/해시를 READ ONLY gp_api로 대조했고,

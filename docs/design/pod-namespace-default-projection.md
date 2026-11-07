@@ -1,6 +1,9 @@
 # 실제 Pod의 false 생략과 원래 member graph 검증
 
 2026-11-08 · P1 정상 사용자 GPU·비영 정산은 계속 미완료다.
+후속 [같은 커밋의 두 노드 공급·설치본 수용](pod-defaults-runtime-supply.md)을 완료했다.
+새8bce3de6 경로·986파일/양 아키텍처·wheel-only365통과를 수용했으며 기존5ec9/986·source119는 보존한다.
+아래 원인과 소스 시험은 공급 전 증분의 기록이다. 설치/CPU 표본은 실제 bind/GPU/정산 수용이 아니다.
 
 ## 실제 거절 원인
 
@@ -57,8 +60,8 @@ GPU예약2/hold780μC·quota6만 반환하며 Unknown 이력/retirement·물리 
 결정35테이블 delta7/보존28·재생 추가 쓰기0·source119/기존 native986/GET8/route·과거 사고 보존이다.
 독립된 사람의 심사는 아니다. [검증 기록](../evidence/pod-namespace-default-projection-2026-11-08.json)은 비공개 감사473/174참조다.
 
-이 수정의 관련 실패/경쟁/재시작 회귀와 실제 실패 한 건의 기존 공식 복구를 끝낸 뒤,
-양 아키텍처에 같은 검증 소스를 공급한다. 새로운 source 회전·권한 증설·GPU reset은 필요 작업으로 추가하지 않는다.
+이 수정의 관련 실패/경쟁/재시작 회귀와 실제 실패 한 건의 기존 공식 복구 뒤,
+후속 양 아키텍처 공급·설치본 검증까지 완료했다. 새로운 source 회전·권한 증설·GPU reset은 필요 작업으로 추가하지 않는다.
 새 정상 사용자 GPU 계산·독립 raw/headACK·긍정적 종료/차단·기존 중앙 비영 usage/release/원장/Credit/claim CAS가
 여전히 P1-O2/O3 수용 조건이다. 이 세 필드 대조의 로컬 통과는 실제 bind·GPU·정산 성공을 대신하지 않는다.
 지원 다중노드/학습/LWS/ETA·실패/경쟁/재시작 P1 → 동일 설치 offline/TLS/분리DB/공식 여정 P2 →

@@ -1,5 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## 현재 두 노드 공급 완료와 남은 정상 실행 — 2026-11-08
+
+[공급·검증·다음](pod-defaults-runtime-supply.md) · [검증](../evidence/pod-defaults-runtime-supply-2026-11-08.json).
+a7c501d2/986의 새 비활성8bce3de6 경로·양 아키텍처·독립 FIRST와 설치본365수집/실행/통과·새 PG 종료를 수용했다.
+소스365와 합산하지 않는다. 임시4UID 정리·중앙35/source119/S1/기존 설치/보호자료 보존이며 추가 GPU/정산0이다.
+현재 다음은 준비/기동 전체 시간 보완과 새 원래 paired 수명의 정상 사용자 GPU/비영 정산 P1→지원 P1→같은 설치 P2/P3다.
+직전 Ready42.789초와 남은 기동 창47.227초는 실제이며 남은5회의 같은 속도213.945초는 추정으로 구분한다.
+이번에는 제한/시각/권한을 바꾸지 않았다. 완료한 공급·종결 사고·source/driver를 반복하지 않는다. 아래는 이전 이력이다.
+
 ## 현재 실제 Pod graph 원인과 좁은 보완 — 2026-11-08
 
 [계약·실제/로컬·다음](pod-namespace-default-projection.md) · [검증](../evidence/pod-namespace-default-projection-2026-11-08.json).

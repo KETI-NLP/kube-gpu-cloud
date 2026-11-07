@@ -1,5 +1,22 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## 2026-11-08 수정 agent의 두 노드 offline 공급·설치본 수용
+
+[계약·영향·다음](../../design/pod-defaults-runtime-supply.md) ·
+[최신 검증](../../evidence/pod-defaults-runtime-supply-2026-11-08.json).
+a7c501d2/986의 wheel7·의존31·양 아키텍처 native/V6 자료45개씩을 offline으로 대조했다.
+source-free 설치본9전체파일365수집/365실행/365통과·실패/오류/skip/중복0·경고2·665.01초다.
+새 `/tmp` PG 종료·제품 import가 새 site-packages 안에 있음·2,379 source/986설치 해시 불변을 확인했다.
+소스365/신규44와 같은 고유 사례로 합산하지 않는다. 이번 추가 사례0·전체 저장소 수집/실행0이다.
+실제 양 노드 새8bce3de6 경로의986파일/45자료/27진입점·모듈8·초기29dir/seed2/CNI6·FIRST 빈 root를 독립 확인했다.
+각 CPU 생략 비교1/명시적 값 거절15는 실제 bind/GPU/정산 권한이 아니다. 임시4UID 정리·system/trial0/quota0·중앙35 동일이다.
+source119/S1/봉인/이전 설치·최신 실제 route3·SQL68/lock/원본11/동결45/내구92·보존35DB 비기동을 보존했다.
+옛 delivery 영수증 필드/정책 생성 spec을 참조한 어댑터 중단은 보존·미합산했고 원격 쓰기/설치를 반복하지 않았다.
+비공개 감사159와 기존473/174를 대조했다. 새 bootstrap/S1·GPU/BPF/CNI 실행·서비스·예약/정산은0이다.
+다음은 실제 준비/기동 전체 시간 대조·보완과 같은 정상 GPU/비영 정산 P1→지원 P1→동일P2/P3다.
+직전 Ready42.789초만 실제 측정이며 남은5회 같은 속도213.945초는 추정이다. 제한/시각을 바꾸거나 권한을 캐시하지 않았다.
+아래는 공급 전 소스 수정과 이전 증분의 이력이다.
+
 ## 2026-11-08 실제 Pod false 생략과 member graph 보완
 
 [계약·실제/로컬·다음](../../design/pod-namespace-default-projection.md) ·
