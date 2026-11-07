@@ -1,5 +1,12 @@
 # 첫 배포 운영 반환 계약 — 승인과 구현 착수
 
+2026-11-08 최신: [실제 Pod/runtime 변환](member-pod-runtime-policy.md)·947수집/실행/통과·신규75·새 PG 종료다.
+새63adf05f의 전체 Ready1회는 실제 통과했으나 첫 sandbox bind 거절로 사용자 GPU/비영 정산은0이다.
+자원 경로·명시적 controller metadata 계약을 보완했다. 수정 agent는 미공급이며 로컬 재현은 실행/반환 권한이 아니다.
+원래 종료/S1/source119·26 UID 정리 뒤에도 이번 GPU예약2/Credit1,020μC Unknown을 유지한다.
+이번 새 case의 기존 공식 복구→수정 agent offline 공급·새 recipe→정상 P1→지원 P1→같은 설치 P2/P3를 진행한다.
+전체 목표와 현재 권한/CAS/멱등/불변 이력/원자 회계 경계를 축소하지 않는다. 아래는 이전 증분 이력이다.
+
 2026-11-08 최신: [publisher metadata 전송](publisher-metadata-read-transport.md).
 현재 권한/신원/원문·매 효과 새 검사를 유지한 UDS 전송과 관련467수집/실행/통과·새 PG 종료를 수용했다.
 실제 metadata3회2.365→0.468초·중앙35/설치 동일이다. 전체 Ready/GPU/비영 정산은 아직이다.

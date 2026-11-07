@@ -1,10 +1,14 @@
 """Closed installer recipe -> actual admitted member residue, never a Run.
 
-Only member identity/log/QoS strings and two central template annotations are
-derived. Independent DNS/security/resources/mount/runtime policy is unchanged.
+Only member identity/log/QoS strings, central template annotations and explicitly
+opted-in closed LWS/Volcano diagnostic metadata are derived. Independent
+DNS/security/resources/mount/runtime policy is unchanged.
 Caller MUST hold the same verified central preparation/Pod graph before/after;
 this pure compiler grants no current/native/allocation/fence/return authority.
 """
+
+import re
+from uuid import UUID
 
 from gpu_platform_evidence.node_observation import shape
 from gpu_platform_evidence.runtime_cri_wire import message, sandbox_opaque_policy
@@ -15,6 +19,9 @@ from gpu_platform_agent.runtime_pod_quantity import quantity
 from gpu_platform_agent.runtime_sandbox_member import SandboxMemberTarget
 
 CENTRAL = frozenset({"gpu-platform.dev/revision", "gpu-platform.dev/deadline"})
+CONTROLLER_PROFILE = "gpu-platform-lws-volcano-sandbox-metadata/v1"
+LWS = "leaderworkerset.sigs.k8s.io/"
+CONTROLLER = frozenset({LWS + "size", LWS + "leader-name", "scheduling.k8s.io/group-name"})
 
 
 def check(value):
@@ -24,14 +31,51 @@ def check(value):
 
 def recipe(value, raw):
     """No placeholders, selected Pod fields, incoming bytes, I/O or new profile."""
-    shape(value, "pod_log_root cgroup_driver")
-    check(value == {"pod_log_root": "/var/log/pods", "cgroup_driver": "systemd"})
+    shape(
+        value,
+        "pod_log_root cgroup_driver"
+        + (
+            " controller_metadata" if type(value) is dict and "controller_metadata" in value else ""
+        ),
+    )
+    check(value["pod_log_root"] == "/var/log/pods" and value["cgroup_driver"] == "systemd")
+    if "controller_metadata" in value:
+        check(value["controller_metadata"] == CONTROLLER_PROFILE)
     request = message("RunPodSandboxRequest").FromString(sandbox_opaque_policy(raw))
     config = request.config
     check(not config.labels and not config.hostname and not config.log_directory)
     check(not config.linux.cgroup_parent)
     check(not CENTRAL.intersection(config.annotations))
+    if "controller_metadata" in value:
+        check(not CONTROLLER.intersection(config.annotations))
     return request
+
+
+def controller_annotations(target, metadata, pod_name):
+    """Closed two-rank ordinal diagnostics from the already verified Pod graph.
+
+    The revision is a bounded current controller label, NOT a policy/permission
+    digest or approval. Exact before/after Pod and original owner-chain checks
+    stay in member resolution. No extra annotation is ignored or adopted.
+    """
+    check(type(target) is SandboxMemberTarget and type(metadata) is dict)
+    labels, annotations = metadata.get("labels", {}), metadata.get("annotations", {})
+    lws = "gp-group-" + UUID(target.group_id).hex
+    leader = lws + "-0"
+    check(pod_name == (leader if target.rank == 0 else leader + "-1"))
+    check(labels.get(LWS + "name") == lws)
+    check(labels.get(LWS + "group-index") == "0")
+    check(labels.get(LWS + "worker-index") == str(target.rank))
+    revision = labels.get(LWS + "template-revision-hash")
+    check(
+        type(revision) is str
+        and re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", revision) is not None
+    )
+    expected = {LWS + "size": "2", "scheduling.k8s.io/group-name": leader + "-" + revision}
+    if target.rank == 1:
+        expected[LWS + "leader-name"] = leader
+    check({k: v for k, v in annotations.items() if k in CONTROLLER} == expected)
+    return expected
 
 
 def compile_opaque(value, raw, *, target, prepared, pod, pod_name):
@@ -55,7 +99,13 @@ def compile_opaque(value, raw, *, target, prepared, pod, pod_name):
     check(spec.get("hostname", pod_name) == pod_name)
     check(len(spec["containers"]) == 1 and spec["containers"][0]["name"] == "engine")
     resources = spec["containers"][0]["resources"]
-    check(projected(template["spec"]["containers"][0]["resources"], resources))
+    check(
+        projected(
+            template["spec"]["containers"][0]["resources"],
+            resources,
+            ("containers", 0, "resources"),
+        )
+    )
     for key in ("cpu", "memory"):
         check(0 < quantity(resources["requests"][key]) == quantity(resources["limits"][key]))
     labels = template["metadata"]["labels"]
@@ -71,8 +121,10 @@ def compile_opaque(value, raw, *, target, prepared, pod, pod_name):
     from gpu_platform_evidence.runtime_kubelet_annotations import PROFILE, api_annotations
 
     expected = dict(request.config.annotations) | central
+    if "controller_metadata" in value:
+        expected.update(controller_annotations(target, m, pod_name))
     check(api_annotations(m.get("annotations", {}), {"profile": PROFILE}) == expected)
-    request.config.annotations.update(central)
+    request.config.annotations.update(expected)
     identity = {
         "io.kubernetes.pod.name": pod_name,
         "io.kubernetes.pod.namespace": target.binding.namespace.name,

@@ -1,12 +1,26 @@
 # 04 남은 필수 작업과 완료 판정
 
 2026-11-08 · 실제 중앙·gateway 코드 `3e2de0ec` / v0.829 후속 / DB schema068.
-[현재 상태](../../design/status.md) · [현재 metadata 전송·수용·다음](../../design/publisher-metadata-read-transport.md).
-[최신 검증](../../evidence/publisher-metadata-read-transport-2026-11-08.json).
+[현재 상태](../../design/status.md) · [현재 Pod/runtime 변환·수용·다음](../../design/member-pod-runtime-policy.md).
+[최신 검증](../../evidence/member-pod-runtime-policy-2026-11-08.json).
 완료 순서는 **P1 실제 사용자 GPU·정산 → 같은 설치 P2 → P3 배포 수용**이다.
 아래는 남은 수용 범위이며 기존 로컬 기능을 다시 구현하라는 목록이 아니다.
 
 ## 현재 바로 다음 작업
+
+새 group63adf05f는 전체 Ready1회(True32.082초)를 통과했지만 첫 bind가 sandbox 변환에서 거절됐다.
+activation/start·사용자 GPU·비영 정산0이며 원래 frame2 exit0/S1·NRI557/545초 exit0·26 UID 정리/source119를 확인했다.
+이번 GPU예약2/Credit1,020μC Unknown은 유지하며 아직 사고 접수/공식 종결도 하지 않았다.
+실제 입력으로 자원량 비교 경로 손실과 LWS/Volcano annotation 누락을 재현하고 좁은 변환 계약을 구현했다.
+관련18전체파일947수집/실행/통과·신규75·새 `/tmp` PG 종료다. 로컬 미래 recipe 재현2개 통과는 실제 기동 권한이 아니다.
+수정 agent2모듈은 아직 미공급이므로 기존 노드986이 바뀌었다고 표시하지 않는다.
+
+1. **이번 새63adf05f 복구**만 기존 공식 사고·원래 봉인/현재 source·별도 계정 원자 결정으로 완료한다. 과거 종결 사고는 반복하지 않는다.
+2. **수정 agent offline 공급/설치본 검증과 새 독립 recipe** 후 같은 새 실행의 모든 효과·정상 GPU/rawACK·긍정적 종료/차단·
+   기존 비영 usage/release/원장/Credit/claim CAS P1-O2/O3를 수용한다. 과거 packet 수정/권한 캐시/Unknown timeout 해제는 없다.
+3. 아래 지원 다중노드/학습/LWS/ETA·실패/경쟁/재시작 P1 → 같은 설치 P2 → P3/RC·전체 회귀를 끝낸다. 선택 기능은 추가하지 않는다.
+
+## 직전 metadata 전송·공급 — 현재 작업 아님
 
 기존 owner-private UDS proxy로 publisher의 새 metadata/권한 검사를 그대로 전송한다. 캐시/fallback/재시작은 없다.
 실제 동일 검사3회2.365→0.468초·GET15/POST6·원래 FD 보존/자기 proxy 정리·중앙35 동일이다.

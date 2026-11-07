@@ -95,7 +95,7 @@ def materialize(value, *, target, prepared, pod, pod_name):
         LWS_GROUP_SIZE="2",
     )
     check(all(env[k] == {"name": k, "value": v} for k, v in fields.items()))
-    check(projected(template.get("volumes", []), spec.get("volumes", [])))
+    check(projected(template.get("volumes", []), spec.get("volumes", []), ("volumes",)))
     check(projected(approved.get("volumeMounts", []), actual.get("volumeMounts", [])))
     volume = [v for v in template.get("volumes", []) if v["name"] == "serving-tls"]
     mounts = [

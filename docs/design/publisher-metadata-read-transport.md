@@ -1,5 +1,8 @@
 # 원래 publisher 현재성 검사의 메타데이터 전송
 
+이 문서는 metadata 전송 증분 기록이다. 후속 실제 실행/Pod 변환·947검증·새 Unknown 상태는
+[현재 계약](member-pod-runtime-policy.md)과 [최신 status](status.md)를 우선한다.
+
 2026-11-08 · 개발 기준6ff338b3 후속 / 중앙·gateway3e2de0ec / 설치 제품a7c501d2·986 / schema068.
 첫 배포판·정상 사용자 GPU·비영 정산 P1은 **미완료**다.
 [검증](../evidence/publisher-metadata-read-transport-2026-11-08.json) · [전체 남은 범위](../handoff/sol-development/04-remaining-work.md).

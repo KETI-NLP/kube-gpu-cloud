@@ -1,5 +1,24 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## 2026-11-08 실제 Pod 자원·LWS/Volcano runtime 변환
+
+[계약·실제/로컬·다음](../../design/member-pod-runtime-policy.md) · [검증](../../evidence/member-pod-runtime-policy-2026-11-08.json).
+관련18전체파일947수집/947실행/947통과·신규75·실패/오류/skip/중복0·경고2·341.89초다.
+새 `/tmp` PG 종료·고정 소스·Ruff/format3·mypy2·보존35DB 비기동을 확인했다. 전체 저장소 회귀는 아직이다.
+원래 Pod 경로의 동등 자원/emptyDir 양·다른 값/형식 거절, 명시적 controller recipe/충돌/잘못된 label·annotation,
+실제 server compiler/graph/전체 resolution/CRI의 양 rank·전후 변화·동시 실행·직렬화와 기존 실패/재시작을 검증한다.
+초기 TEST59의55통과/4실패는32MiB를64MiB로 바꾼 TEST 오류이며 보정59를 최종947에 합산하지 않는다.
+기본 sandbox947의827통과/24실패/96 PG setup오류도 보존했다. 자기 socket bind EPERM·다른 namespace를 확인하고
+같은 고정 코드18전체파일을 허용된 로컬 kernel/socket 환경에서 재검증했다. 클러스터 권한을 높인 시험이 아니다.
+직전467과 예비/중복은 미합산이다. 수정 agent의 실제 노드 공급/실행 검증은 아직이다.
+
+새 group63adf05f의 원래 bootstrap/S1·관측/rawACK·전체 Ready1회32.082초는 실제이며 Pending13.057초와 구분한다.
+첫 bind는 sandbox compiler에서 거절됐다. 보존 Pod2/READ ONLY 원래 manifest로 수량 경로 손실·controller annotation을 재현했다.
+미래 opt-in 로컬 재현2개는 실제 현재성/기동 권한이 아니다. 실패한 원래 요청은 재생하지 않았다.
+원래 frame2 exit0·S1 24,576바이트·NRI557/545초 exit0/raw49/127·독립 socket stat·26 UID/RV 정리/system0/source119를 확인했다.
+이번 GPU예약2/Credit1,020μC Unknown은 유지한다. 다음은 이번 새 case 공식 복구→검증된 수정 agent 공급/새 recipe→
+같은 정상 GPU/비영 정산 P1→지원 P1→동일P2/P3·전체 회귀다. 아래는 이전 증분 이력이다.
+
 ## 2026-11-08 publisher metadata의 원래 UDS 전송
 
 [계약·실제/로컬·다음](../../design/publisher-metadata-read-transport.md) ·

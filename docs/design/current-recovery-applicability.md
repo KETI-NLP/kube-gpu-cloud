@@ -1,5 +1,12 @@
 # 현재 사고 복구 수용과 남은 정상 실행
 
+2026-11-08 최신: [실제 Pod/runtime 변환](member-pod-runtime-policy.md)·관련947수집/실행/통과·신규75·새 PG 종료다.
+새63adf05f는 전체 Ready1회를 통과했으나 첫 sandbox bind가 거절됐고 GPU/정상 정산0이다.
+실제 입력의 자원 경로·controller annotation을 보완했지만 수정 agent는 아직 미공급이다.
+frame2 exit0·S1/source119·NRI/26 UID 정리를 확인했고 이번 GPU예약2/Credit1,020μC Unknown은 유지한다.
+현재 다음은 **이번 새 case만 공식 복구**→수정 agent offline/설치본/양 노드 공급·새 recipe→정상 P1→같은P2/P3다.
+과거 종결 사고·driver/source 회전은 반복하지 않는다. 아래 당시 현재/다음은 이력이며 [status](status.md)를 우선한다.
+
 2026-11-08 최신: [원래 metadata 전송](publisher-metadata-read-transport.md)·관련467수집/실행/통과·새 PG 종료를 수용했다.
 실제 동일 metadata3회2.365→0.468초·중앙35/현재 설치 동일이며 새 GPU/예약/정산 변경0이다.
 같은 신원/권한·원문/두 교차 라운드·매 효과 새 검사는 유지한다. 노드986/과거 사고/source 증거는 같다.

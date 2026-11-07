@@ -1,5 +1,15 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## 현재 실제 Pod/runtime 변환과 새 case — 2026-11-08
+
+[계약·검증·다음](member-pod-runtime-policy.md). 기존 funded 모델의 사전 CAS로 새 기동 창420초를 설정했다.
+새63adf05f의 전체 Ready1회32.082초는 통과했지만 첫 sandbox bind가 거절돼 GPU/비영 정산0이다.
+실제 입력으로 자원량 비교 경로 손실과 LWS/Volcano annotation 누락을 재현하고 좁은 계약을 구현했다.
+관련18전체파일947수집/실행/통과·신규75·새 PG 종료이며 수정 agent의 실제 양 노드 공급은 아직이다.
+frame2 exit0·S1/source119·26 UID 정리 뒤에도 이번 GPU예약2/Credit1,020μC Unknown을 유지한다.
+이번 새 case만 공식 복구→검증된 수정 agent/새 recipe 공급→정상 P1→지원 P1→동일P2/P3로 진행한다.
+과거 사고/driver/source 회전을 반복하거나 선택 기능을 추가하지 않는다. 아래 당시 현재/다음은 이력이다.
+
 ## 현재 publisher metadata 전송 보완 — 2026-11-08
 
 [계약·검증·다음](publisher-metadata-read-transport.md).
