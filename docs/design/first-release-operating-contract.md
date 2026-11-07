@@ -7,8 +7,10 @@ ResolvedOperatorBorneUnmeasured로 종결했다. GPU예약2·Credit보류780μC�
 [중단 뒤 공식 조회](admission-restart-inspection.md)는 요청·CAS를 재발행하지 않고 원래 기록과 현재 API를 대조한다.
 [11월7일 후속](maintenance-exit-new-scope.md)에서 원래 guard2 철회·공식 종료 확인·서버 dry-run4개와
 새 scope11객체/이름 제한 GET/DELETE4권한·원래 CPU worker 복귀를 실제 수용했다.
-이전 scope는 TTL 만료로 Absent97이며 과거 이력은 보존했다. 다음은 기존 gateway의 새 Ready5 scope 인계와
-새 정상 GPU·비영 정산/지원 다중노드 P1, 같은 설치 P2와 P3/고정RC다.
+이전 scope는 TTL 만료로 Absent97이며 과거 이력은 보존했다.
+[실제 gateway 인계와 새 초안](gateway-current-scope-activation.md)까지 완료했다. 중앙/gateway는3e2de0ec이며
+새 CPU2 Ready/restart0·제한 권한/원래 UID 철회·정책 기한4→5·새 미예약 Draft/배치 검사를 수용했다.
+다음은 그 새 실행의 원래 native/독립 관측 수명과 정상 GPU·비영 정산/지원 다중노드 P1, 같은 설치 P2와 P3/고정RC다.
 완료한 사고 판정·원문 공급·차단 철회나 driver/reset/reboot를 반복하지 않는다.
 
 ## 이전 구현과 검증 이력

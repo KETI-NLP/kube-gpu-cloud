@@ -2,6 +2,8 @@
 
 2026-11-07 · 기반 `9c81709c` · 중앙 `3e2de0ec` / schema068 유지.
 [현재 상태](status.md) · [검증 기록](../evidence/gateway-closed-scope-successor-2026-11-07.json).
+후속 [실제 복귀와 새 사용자 초안](gateway-current-scope-activation.md)에서 아래 구현을 실제 수용했다.
+이 문서의 시험 수와 당시 남은 작업은 앞선 구현 증분의 기록이며 현재 다음은 후속 상태를 따른다.
 
 기존 gateway의 실행 구역이 정상 만료되어 Absent가 된 경우를 지원한다. 원래 설치·생성 원장·
 TLS를 보존하면서 CPU gateway를 중지하고, 같은 프로젝트의 새 승인 구역으로 이어가는 경로다.
@@ -89,7 +91,7 @@ Ruff/format9파일·mypy `--follow-imports=skip`6모듈을 통과했다. 이전2
 옛 기록 형식 호환성을 보정하기 전의 예비 회귀는 중단 출력으로 보존했다.
 이 예비 실행과 개별 개발 시험은 최종321에 더하지 않는다. 로컬 시험을 실제 GPU/정산 완료로 계산하지 않는다.
 
-## 남은 실제 수용
+## 이 구현 증분 종료 시점의 남은 실제 수용
 
 CPU gateway의 실제 중지·새 catalog 접근 연결·복귀·seal과 현재 사용자 정책/새 Draft/placement를
 완료한 뒤, 같은 새 실행의 정상 GPU 계산·원문/headACK·종료/fence·비영 중앙 정산을 검증한다.

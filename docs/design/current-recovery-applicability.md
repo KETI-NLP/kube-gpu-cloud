@@ -1,8 +1,14 @@
 # 현재 사고 복구 수용과 남은 정상 실행
 
-2026-11-07 후속: [만료된 구역의 gateway 인계](gateway-closed-scope-successor.md)를 구현하고
+최신 [실제 gateway 복귀와 새 사용자 초안](gateway-current-scope-activation.md)에서 새 scope로 인계·
+현재 runtime2 Ready/restart0·제한 권한10개와 옛 잔존8 UID 철회를 수용했다.
+같은 프로젝트/자원의 새 미예약 Draft/placement·정책 기한 CAS4→5·공식 검사도 통과했다.
+아직 GPU 실행/비영 정산은0이며 다음은 그 새 실행의 원래 native/독립 관측 수명이다.
+
+직전 2026-11-07 증분: [만료된 구역의 gateway 인계](gateway-closed-scope-successor.md)를 구현하고
 새 scope `348e6215/Ready5`의 목적지3개 설치·재생 추가0·동일 TLS·중앙35테이블 불변을 수용했다.
-관련321수집/실행/통과·신규53은 로컬/TEST다. 실제 CPU gateway 전환과 정상 GPU·비영 정산은 남아 있다.
+관련321수집/실행/통과·신규53은 로컬/TEST다. 당시 남았던 실제 CPU gateway 전환은 위 후속에서 수용했고,
+정상 GPU·비영 정산은 아직 남아 있다.
 전역 임시 guard2는 앞선 공식 UID/RV 철회로 종료했으며 현재 미승인/유지 조건이 아니다.
 
 현재 후속 [실제 source와 원문 전송 한도 수정](incident-pre-native-installed-probe.md)을

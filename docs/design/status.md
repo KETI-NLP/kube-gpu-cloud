@@ -1,12 +1,34 @@
 # 공용 GPU 플랫폼 현재 개발 상태
 
-2026-11-07 · 실제 중앙 제품 코드 `3e2de0ec` / v0.829 후속 / DB schema068.
+2026-11-07 · 실제 중앙·gateway 코드 `3e2de0ec` / v0.829 후속 / DB schema068.
 첫 팀 사용 배포판은 **미완료**다. 기동 전 사고 복구는 끝났으며 현재 필수 작업은 **P1 정상 GPU·비영 정산 수용**이다.
 [남은 전체 범위](../handoff/sol-development/04-remaining-work.md) ·
-[이번 gateway 인계 구현과 목적지 설치](gateway-closed-scope-successor.md) ·
-[최신 검증](../evidence/gateway-closed-scope-successor-2026-11-07.json).
+[이번 실제 gateway 복귀와 새 사용자 초안](gateway-current-scope-activation.md) ·
+[최신 검증](../evidence/gateway-current-scope-activation-2026-11-07.json).
 
-## 이번 gateway 인계 구현과 실제 목적지 설치
+## 이번 실제 gateway 복귀와 새 사용자 초안
+
+기존 gateway를 새 scope `348e6215/Ready5`에 실제 인계했다. CPU 중지 CAS2개 뒤 완전 CPU/CRI census2회와
+원래 두 DB역할의 TLS/READ ONLY 연결 종료를 확인했다. 같은 SA의 제한 권한10개·재생 POST/DELETE0,
+입력3개·준비 CAS3개·복귀 CAS2개와 설정2개를 수용했다. 새 API/worker는 같은 원래 Deployment UID의
+새 Pod이며 Ready/restart0이다. 중앙과 같은 runtime이고 원래 TLS/자격을 보존했다.
+
+마지막 확인 중 개발 호스트의360초 DB 터널이 종료됐다. 원래 intent·현재 UID를 대조해 이미 생성된
+API 설정은 재전송하지 않고, 미요청 worker 설정만 최초 생성해 공식 seal을 완료했다.
+옛 미사용 권한10개 중 namespace에서 이미 없어진2개를 제외한8개만 원래 UID/RV로 철회했다.
+새10 UID와 철회 후 배치 검사는 정상이다. 원본 이력은 그대로다.
+
+같은 프로젝트/풀·프로그램·이미지/자원으로 정책 기한 CAS4→5와 새 미예약 Draft `7fc3769c`,
+배치 승인 `813ba17e/generation1`을 만들었다. 실제 TLS API/CLI·현재 의존성·quota/Credit 사전 검사를 통과했다.
+관리자 전용 검사의 일반 사용자 Forbidden도 확인했고 기존 운영자 계정으로만 검사했다. 권한을 완화하지 않았다.
+
+gateway 복귀까지35테이블은 동일했다. 최종 변경은 정책·새 Draft/intent·배치 승인과 추가 audit/idempotency뿐이며
+나머지29테이블과 과거 실행/Unknown·retirement·예약·Credit·원장·source를 보존했다.
+공식 CLI25명령의24 exit0/예상 권한 거절1개와 감사258참조를 보존했다.
+제품/시험 코드 변경·새 pytest 수집/실행은0이며 직전321을 다시 세지 않는다. 같은2,372 source pin과 보호자료를 대조했다.
+이번 실제 GPU 호출·새 예약/보류/사용량/정산은0이다. 다음은 위 새 실행의 원래 native/관측 수명과 정상 GPU·비영 정산 P1이다.
+
+## 직전 gateway 인계 구현과 실제 목적지 설치
 
 정상 폐쇄된 이전 구역과 이미 철회된 차단 때문에 CPU gateway 중지/복귀가 막히던 전제를 보완했다.
 같은 번들의 제한된 후속 계보, 실제 폐쇄 owner/UID 이력, 원래 차단 철회 영수증을 연결한다.
@@ -74,7 +96,7 @@ TEST 한 단언의 형식 정리/AST 동일 대조 뒤 재검증1개는 고유24
 
 ## 실제 상태와 남은 조건
 
-중앙은 `3e2de0ec`의 기존3 Ready/사용자 worker0, 노드 설치는`50967912`, gateway는`f6f4b9d8`다.
+중앙은 `3e2de0ec`의 기존3 Ready/사용자 worker0, 노드 비활성 설치는`50967912`, gateway는`3e2de0ec`의2 Ready다.
 노드 새 설치와 중앙·gateway 전체가 같은 최종 후보라는 P2 수용은 아직 아니다.
 사고 `0cd14f4c-a948-416f-8b8f-c7006296eaac`는 **ResolvedOperatorBorneUnmeasured**다.
 원래 보류와 해당 node quarantine을 해소했다. 선택35테이블의 정확한 delta와 별도 동일-key 재생의 추가 쓰기0을 확인했다.
@@ -84,9 +106,9 @@ driver·BPF·reset/reboot·DB migration은0이다.
 
 다음 개발·시험은 아래 순서다.
 
-1. 인계 코드와 새 목적지3개 설치는 완료했다. 기존 CPU gateway의 실제 중지/종료 확인·새 제한 catalog 접근·
-   현재 runtime 복귀/seal과 사용자 정책·새 Draft/placement를 수용한다. 차단 재설치/재철회·종결 attempt 재실행은 하지 않는다.
-2. 같은 GPU 정상 사용자 계산→원문/headACK→실제 종료/차단→비영 중앙 정산·반환을 같은 새 실행 ID로 수용하고,
+1. gateway의 실제 인계·새 사용자 정책/초안/배치 검사는 완료했다. 위 새 Draft/profile의 원래 paired/native·독립 관측 수명과
+   예약 전 내구 S1·이미지·현재 권한/유지보수 검사를 연결한다. 완료한 인계/권한 설치·철회·종결 attempt 재실행은 반복하지 않는다.
+2. 같은 새 실행의 GPU 정상 사용자 계산→원문/headACK→실제 종료/차단→비영 중앙 정산·반환을 수용하고,
    지원 다중노드 학습/LWS·진척/ETA·기한·rank 장애·재전송·worker 재시작을 검증한다.
 3. 같은 설치의 P2 offline/TLS/분리 DB 역할·공식 사용자 여정, P3 비영 원장 복원·운영·고정RC/최종 회귀로 마친다.
 

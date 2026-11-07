@@ -1,6 +1,25 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## 2026-11-07 현재 만료된 구역의 gateway 인계
+## 2026-11-07 현재 실제 gateway 복귀와 새 사용자 초안
+
+[실제 절차와 실패 재개](../../design/gateway-current-scope-activation.md) ·
+[검증](../../evidence/gateway-current-scope-activation-2026-11-07.json).
+이번 제품/시험 코드 변경·새 pytest 수집/실행은0이다. 아래 직전321통과의 같은2,372 Python/SQL/config pin을
+대조했으며 재실행하거나 합산하지 않았다. 보존35DB 비기동·보호자료·이전92/151참조를 확인했다.
+
+실제 공식 도구로 CPU 중지 CAS2·완전 CPU/CRI census2·원래 DB역할 TLS/READ ONLY 종료2,
+제한 catalog10개/재생 POST·DELETE0·입력3개·준비 CAS3·복귀 CAS2·설정2개/seal을 수용했다.
+원래 생성 intent 뒤 DB 터널 EOF는 같은 UID/body 대조와 아직 미요청인 설정의 최초 생성으로 재개했다.
+기동·CREATE를 자동 재전송하지 않았고 원래 오류/불완전 원장도 보존했다.
+
+새 CPU2 Ready/restart0·공식 TLS API/CLI를 확인했다. 옛 권한은 원래10개 중 잔존8개만 UID/RV 철회했고
+새10 UID·철회 후 배치 검사는 정상이다. 새 정책 기한4→5·미예약 Draft/배치의25 CLI 중24 exit0과
+관리자 전용 조회에 대한 일반 사용자 Forbidden1을 확인했다. 성공한 기존 조회를 중복 재발행하지 않았다.
+최종35테이블 중29개는 동일하며 기존 예약/hold/usage/settlement/posting·Unknown/source는 보존했다.
+실제 GPU 호출·새 예약·비영 정산과 전체 저장소 수집/전수는0이다.
+다음은 새 실행의 원래 native/독립 관측 수명·예약 전 S1과 정상 GPU/비영 정산이다.
+
+## 2026-11-07 직전 만료된 구역의 gateway 인계 구현
 
 [계약과 운영 순서](../../design/gateway-closed-scope-successor.md) ·
 [검증](../../evidence/gateway-closed-scope-successor-2026-11-07.json).

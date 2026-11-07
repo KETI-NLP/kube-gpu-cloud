@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## 2026-11-04 현재 안내
+## 2026-11-07 현재 안내
+
+현재는 [실제 gateway 복귀와 새 사용자 초안](../../design/gateway-current-scope-activation.md)까지 수용했다.
+중앙/gateway3e2de0ec·schema068이며 새 CPU2 Ready/restart0·제한 권한/원래 UID 철회·정책 기한4→5·
+새 미예약 Draft/배치 검사를 확인했다. 다음은 새 실행의 원래 native/독립 관측 수명과 정상 GPU·비영 정산 P1이다.
+같은 설치 P2·P3/고정RC는 남아 있다. 현재 착수점은 [최신 상태](../../design/status.md)와
+[남은 작업](04-remaining-work.md)의 맨 위다. 아래 과거 안내의 다음 작업을 반복하지 않는다.
+
+## 2026-11-04 안내 이력
 
 현재 구현과 다음 작업은 [최신 상태](../../design/status.md)와 [남은 작업](04-remaining-work.md)의
 맨 위를 따른다. [원문 유실 사고 정책·공식 접수](../../design/lost-evidence-incident-intake.md)와
