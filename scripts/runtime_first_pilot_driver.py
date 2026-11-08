@@ -113,6 +113,8 @@ class FirstPilotDriver:
     def preflight(self):
         self._owner()
         check(not self.admission_attempted and self.sequence is None)
+        for startup in self.startups.values():
+            startup.port.reject_kubelet_dependent_route_control()
         self.observer.preflight()
         self._owner()
 
@@ -189,6 +191,8 @@ class FirstPilotDriver:
     def request_admission(self, *args, **kwargs):
         self._owner()
         check(not self.admission_attempted and self.sequence is None)
+        for startup in self.startups.values():
+            startup.port.reject_kubelet_dependent_route_control()
         self._current()
         self.admission_attempted = True  # before existing sequence/API mutation
         self.sequence = OriginalServingSequence(

@@ -1,5 +1,12 @@
 # 첫 배포 운영 반환 계약 — 승인과 구현 착수
 
+2026-11-08 현재: [terminal 유실·제어 수명](route-interruption-control.md).
+같은 사고의 단회 restore가 자기 kubelet을 경유한 exec 통신을 끊었다. 새 kubelet/Ready는 원래 terminal이 아니다.
+Spark 종료/원복 custody는 미확인이고 c9fd7a63의 Unknown GPU2/hold1,020μC·현재 격리는 유지한다. 중앙35는 같다.
+알려진 종속 통신은 private bootstrap/예약/activation 전에 거절하되 기존 최소 cleanup에는 새 실행의 권한을 요구하지 않는다.
+음성 검사·로컬477/별도39 통과는 독립 제어 통신/물리 반환/사고 종결 수용이 아니다.
+같은 사고의 유실 terminal 복구→독립 제어 수명과 실제 GPU 없는 재시작→정상 P1→동일P2/P3다. 아래는 이전 이력이다.
+
 2026-11-08 현재: [route mount 경계·활성화 실패 응답](route-mount-activation.md).
 양 bind/Ready3회 뒤 첫 activate가 실패했다. source8ad5의 원래 프로세스/IO와 S1을 보존하며 새 frame 수정은 소급 적용하지 않는다.
 이번 c9fd7a63은 AwaitingFencing·GPU2/hold1,020μC 유지다. 부재/timeout·로컬536통과를 원복·반환·정산 승인으로 바꾸지 않는다.

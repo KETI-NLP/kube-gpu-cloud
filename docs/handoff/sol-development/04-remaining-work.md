@@ -1,6 +1,23 @@
 # 04 남은 필수 작업과 완료 판정
 
-## 현재 바로 다음 — 2026-11-08 미확정 route 발행의 같은 원래 복구
+## 현재 바로 다음 — 2026-11-08 terminal 유실 복구·재시작 독립 제어
+
+[최신 상태](../../design/status.md) · [계약·실제/로컬](../../design/route-interruption-control.md) ·
+[검증](../../evidence/route-interruption-control-2026-11-08.json).
+같은 c9fd7a63의 inode/이력 보존과 단회 restore 뒤 kubelet 종속 exec 통신이 유실됐다.
+새 kubelet/Ready/기본 endpoint는 확인했지만 Spark original terminal/kernel exit receipt는 미확인이다.
+workstation1만 원래 정상 종료를 확인했다. AwaitingFencing·GPU2/hold1,020μC·격리/retirement는 유지하며 중앙35는 같다.
+알려진 kubectl/oc exec의 예약/activation 전 거절·제한된 복구 도구를 구현했다.
+관련12전체477수집/실행/통과·신규44, 별도 전송39통과다. 초기/중간/직전 수와 합산하지 않으며 전체 회귀는 아직이다.
+
+1. **같은 사고의 terminal 유실을 다루는 공식 복구**: 원래 launch 차단·긍정적 kernel/cgroup 범위/종료·
+   S1 불변 봉인·기존 source 재수용·기존 원자 사고 결정을 연결한다. 원래 terminal을 꾸미거나 임의 SQL/timeout으로 해제하지 않는다.
+2. **kubelet 재시작과 독립된 installer 제어 수명/응답 보존**을 구현한다. 로컬 실패/경쟁/재시작/중복·철회 시험과
+   실제 GPU 없는 재시작 수명으로 먼저 수용한다. argv 음성 검사나 더 높은 RBAC를 독립성 증거로 대체하지 않는다.
+3. 사고 종결/독립 통신 수용 후에만 정상 GPU·비영 정산 P1-O2/O3→지원 P1→같은 설치 P2→비영 복원/RC·전체 회귀 P3다.
+   선택 기능·불필요한 driver/source 회전으로 종료를 미루지 않는다. 아래는 이전 이력이다.
+
+## 직전 — 2026-11-08 미확정 route 발행의 같은 원래 복구
 
 [최신 상태](../../design/status.md) · [계약·실제/로컬](../../design/route-mount-activation.md) ·
 [검증](../../evidence/route-mount-activation-2026-11-08.json).

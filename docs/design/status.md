@@ -1,6 +1,28 @@
 # 공용 GPU 플랫폼 현재 개발 상태
 
-## 현재 — 2026-11-08 route mount 경계·실패 응답
+## 현재 — 2026-11-08 원복 중 kubelet 종속 통신 유실
+
+[계약·실제 원인·다음](route-interruption-control.md) · [검증](../evidence/route-interruption-control-2026-11-08.json).
+첫 배포판은 **미완료**다. 같은 cafe3/c9fd 사고의 원래 body inode/네 이력을 보존하고 기존 restore를 한 번 요청했다.
+정확한 kubelet의 signal intent/returned 뒤 같은 kubelet을 경유하던 원래 exec와 witness 통신이 EOF/exit0으로 끝났다.
+새 호환 kubelet·현재 Ready/기본 endpoint는 확인했지만 Spark original terminal/kernel exit receipt는 **미확인**이다.
+transport exit0·`/proc` 부재를 원래 종료/반환으로 바꾸지 않았다. workstation1만 같은 원래 terminal/exit0·FD/namespace/자격 정리를 확인했다.
+사고는 AwaitingFencing·GPU2/Credit1,020μC Unknown 보류·영구 retirement/현재 node 격리 상태다. 중앙35는 접수 뒤와 같다.
+S1 24,576바이트/source119·이전 봉인 이력을 보존했고 사용자 frontend start/정상 GPU·비영 정산은0이다.
+
+같은 inode 보존·같은 rejected pipe의 cleanup-only view·읽기 전용 kubelet pidfd witness를 구현했다.
+새 port는 argv도 pin하며 알려진 kubectl/oc exec를 private bootstrap/예약/activation 전에 거절한다.
+이 음성 검사는 새 transport의 재시작 독립성이나 실행 권한을 수용한 것이 아니다. 기존 살아 있는 코드는 hotpatch하지 않았다.
+관련12전체파일 **477수집/477실행/477통과**·신규44·오류/실패/skip/중복0·경고2·206.39초다.
+추가 installer 전송 전체파일은 별도 **39수집/실행/통과**·1.25초이며 합산하지 않는다. 초기414/33 setup 오류·중간449/451·직전536도 미합산이다.
+새 `/tmp` PG 종료·Ruff/format6·mypy4·SQL68/lock/원본11/동결45/내구92·보존35DB 비기동을 확인했다. 전체 회귀는 아직이다.
+
+다음은 **같은 사고의 terminal 유실을 다루는 공식 복구와 kubelet 재시작 독립 제어 통신**이다.
+현재 권한/원래 신원·긍정적 kernel/cgroup 범위·불변 봉인/기존 source 재수용·기존 원자 사고 결정을 연결한다.
+제어 수명은 로컬 실패/경쟁/재시작→실제 GPU 없는 재시작으로 먼저 검증한다. 그 전 새 GPU 실행은 하지 않는다.
+그 뒤 정상 GPU/비영 정산 P1→지원 P1→같은 설치 P2→P3/고정RC·비영 복원·전체 회귀다. 아래는 이전 증분 이력이다.
+
+## 직전 — 2026-11-08 route mount 경계·실패 응답
 
 [현재 계약·실제/로컬·다음](route-mount-activation.md) · [검증](../evidence/route-mount-activation-2026-11-08.json).
 첫 배포판은 **미완료**다. 새cafe3acd는 올바른 upstream으로 양 bind/전체 Ready3회를 통과했지만 첫 activate가 실패했다.

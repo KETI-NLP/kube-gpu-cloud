@@ -1,5 +1,20 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## 2026-11-08 route 보존·cleanup-only·kubelet 종속 통신 거절
+
+[계약·실제 범위·다음](../../design/route-interruption-control.md) · [검증](../../evidence/route-interruption-control-2026-11-08.json).
+관련12전체파일 **477수집/477실행/477통과**·신규44·실패/오류/skip/중복0·경고2·206.39초다.
+별도 `test_runtime_installer_transport.py`는39수집/실행/통과·경고2·1.25초이며 합산하지 않는다.
+신규 `test_runtime_route_interruption.py`34개와 `test_runtime_route_control_dependency.py`10개는
+실제 로컬 inode·link/fsync/receipt 응답 유실·프로세스 중단/재개·경쟁/foreign 보존·CPU pidfd와 같은 pipe의
+cleanup 순서/지연/EOF/부분 응답·exit0 비종료 판정·중복/다른 thread/정책 변경 거절·예약 전 부작용0을 검증한다.
+actual kubelet/GPU 응답은 로컬 TEST이며 실제 Spark terminal/fence 권한이 아니다.
+초기447수집/414통과/33 Go build setup 오류는 offline cache 환경 누락이다. 원본과 중간449/451을 보존하며 최종/직전536에 합산하지 않는다.
+기존 offline Go 모듈/build cache를 명시한다. 새 `/tmp` PG만 사용·종료·고정 소스·Ruff/format6·mypy4·보존35DB 비기동을 확인했다.
+실제 단회 원복은 exec EOF로 끝났고 Spark original terminal은 미확인이다. 별도 읽기의 새 kubelet/Ready를 종료 증거로 대체하지 않는다.
+S1/source119·중앙35/보류 보존은 확인했으며 다음은 같은 사고의 유실 terminal 복구·독립 제어 통신의 GPU 없는 재시작 시험이다.
+전체 저장소 수집/회귀는 아직이다. 아래는 이전 증분 이력이다.
+
 ## 2026-11-08 route mount 경계·활성화 실패 응답
 
 [현재 계약·실제·다음](../../design/route-mount-activation.md) · [검증](../../evidence/route-mount-activation-2026-11-08.json).

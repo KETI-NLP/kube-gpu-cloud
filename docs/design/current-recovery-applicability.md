@@ -1,5 +1,12 @@
 # 현재 사고 복구 수용과 남은 정상 실행
 
+2026-11-08 현재: [terminal 유실·kubelet 종속 제어](route-interruption-control.md).
+같은 c9fd7a63의 원래 inode를 보존하고 기존 restore를 한 번 요청했지만 kubelet 종속 통신이 EOF로 끝났다.
+새 정상 kubelet/Ready·endpoint와 workstation1 원래 terminal은 확인했다. Spark terminal/kernel exit receipt는 미확인이다.
+이 부재/transport exit0을 fence·반환으로 바꾸지 않는다. AwaitingFencing/GPU2/hold1,020μC·격리 유지·중앙35 동일이다.
+관련477/별도39 통과는 로컬 증거다. 같은 사고의 유실 terminal 복구와 재시작 독립 제어 수명을 먼저 수용한다.
+그 전 새 GPU 실행 없이 정상 P1→같은P2/P3 목표를 유지한다. 아래는 이전 이력이다.
+
 2026-11-08 현재: [route mount 경계·활성화 실패 응답](route-mount-activation.md).
 새cafe3의 첫 activate는 발행 intent 뒤 실패했고 원래 프로세스/IO·S1/source119를 유지한다.
 이번 c9fd7a63은 공식 접수/영구 retirement·node 격리만 완료한 AwaitingFencing이며 GPU2/hold1,020μC는 유지한다.

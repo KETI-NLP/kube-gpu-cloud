@@ -1,0 +1,127 @@
+{
+  "profile": "route-interruption-control-evidence/v1",
+  "date": "2026-11-08",
+  "source_base_commit": "e411e952e369ad5f62f4015d424f652b19656eea",
+  "installed_node_product": "a9bb9961",
+  "installed_payload_files": 986,
+  "central_gateway_product": "3e2de0ec",
+  "schema": 68,
+  "first_release_complete": false,
+  "implementation": {
+    "unresolved_original_inode_retention": true,
+    "same_rejected_original_cleanup_only_view": true,
+    "explicit_current_kubelet_read_only_pidfd_witness": true,
+    "argv_pinned_known_kubectl_oc_exec_denied_before_reservation_and_activation": true,
+    "negative_guard_is_not_positive_restart_independence_authority": true,
+    "normal_port_flags_reset_or_live_frame_hotpatched": false,
+    "kubelet_independent_control_transport_implemented_or_accepted": false
+  },
+  "actual": {
+    "deployment_id": "970e48c7-ee25-45c0-a8e7-b241b3692145",
+    "group_id": "cafe3acd-2b02-4379-8fbd-0c9b6d9437d6",
+    "attempt_id": "07b380e8-387a-44ea-a793-d53f7ce99604",
+    "incident_id": "c9fd7a63-7444-4786-b14c-c8feb4c59005",
+    "state": "AwaitingFencing",
+    "original4_route_files_unchanged_and_same_body_inode_retained": true,
+    "one_existing_original_restore_attempt": true,
+    "restore_signal_intent_and_returned_recorded": true,
+    "restore_kernel_exit_record_received": false,
+    "original_and_witness_kubectl_transports_EOF_exit0": true,
+    "transport_exit0_is_NOT_original_terminal_proof": true,
+    "new_compatible_kubelet_current_bootstrap_Ready_and_baseline_endpoint_checked": true,
+    "Spark_original_actor_inspection": "rejected-or-not-live-NOT-terminal-proof",
+    "Spark_original_terminal_received": false,
+    "Spark_checked_original_restoration_and_terminal_custody_complete": false,
+    "workstation1_same_original_terminal_exit_code": 0,
+    "workstation1_original_FD_namespace_credentials_closed": true,
+    "pre_native_custody_v1_fabricated_or_unknown_released": false,
+    "original_S1_bytes_each": 12288,
+    "original_S1_total_bytes": 24576,
+    "source_files_preserved": 119,
+    "central35_same_after_intake": true,
+    "permanent_attempt_retirement_and_current_node_launch_quarantine": true,
+    "Unknown_GPU_reservation_retained": 2,
+    "Unknown_microcredits_retained": 1020,
+    "frontend_start_requests": 0,
+    "normal_GPU_or_nonzero_settlement_or_incident_resolution": false,
+    "GPU_reset_driver_RKE2_containerd_restart_RBAC_or_source_rotation": false
+  },
+  "tests": {
+    "collected": 477,
+    "executed": 477,
+    "passed": 477,
+    "new_cases": 44,
+    "whole_files": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duplicates": 0,
+    "warnings": 2,
+    "seconds": 206.39,
+    "files": [
+      "tests/test_runtime_route_interruption.py",
+      "tests/test_runtime_route_control_dependency.py",
+      "tests/test_runtime_kubelet_route.py",
+      "tests/test_runtime_kubelet_transition.py",
+      "tests/test_runtime_original_installer_port.py",
+      "tests/test_runtime_original_route_activation.py",
+      "tests/test_runtime_original_installer_startup.py",
+      "tests/test_runtime_first_kubelet.py",
+      "tests/test_runtime_first_serving.py",
+      "tests/test_runtime_first_pilot_driver.py",
+      "tests/test_incident_custody.py",
+      "tests/test_runtime_original_installer_capture.py"
+    ],
+    "actual_GPU_or_cluster_acceptance": false,
+    "whole_repository_collection_or_regression_run": false
+  },
+  "additional_transport_tests": {
+    "file": "tests/test_runtime_installer_transport.py",
+    "collected": 39,
+    "executed": 39,
+    "passed": 39,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 2,
+    "seconds": 1.25,
+    "reported_separately_not_added": true
+  },
+  "earlier_runs_not_added": {
+    "initial": {"collected": 447, "passed": 414, "setup_errors": 33, "Go_offline_cache_environment_missing": true},
+    "intermediate_passed": [449, 451],
+    "previous_increment_passed": 536
+  },
+  "preservation": {
+    "fresh_tmp_PG_stopped_and_retained35_not_started": true,
+    "SQL001_068_uv_lock_original11_frozen45_durable92_preserved": true,
+    "Ruff_format_files": 6,
+    "mypy_files": 4,
+    "new_accountant_or_SQL_migration": false
+  },
+  "private_evidence": {
+    "actual": {
+      "directory": ".local/regression-evidence/route-interruption-cleanup-20261108.aIyHA9sw",
+      "audit_file": "audit.json",
+      "references": 78,
+      "audit_sha256": "cd68b3c0644e4d65f5a7ff781ff2f31d77c7555a4c9527f2782f3f318cc6df3c"
+    },
+    "local_final": {
+      "directory": ".local/regression-evidence/route-interruption-guard-final-20261108.oFNtVvWN",
+      "audit_file": "audit.json",
+      "references": 12,
+      "audit_sha256": "30075afd3bf1f73e5cd8475ca677b9ee5c31d6e44af37e05a443e04d67586626"
+    },
+    "additional_transport": {
+      "directory": ".local/regression-evidence/route-installer-transport-check-20261108.kHs8Vkgj",
+      "audit_file": "audit.json",
+      "references": 7,
+      "audit_sha256": "4730f51b7902335ea6732dc5358964fdc8521dc7d3b004dab09f64610037a762"
+    }
+  },
+  "next_required": [
+    "Same incident: honest lost-terminal recovery, original launch denial and positive kernel/cgroup scope proof, immutable seal, existing-source readmission, existing atomic incident decision",
+    "Kubelet-independent original control lifetime and durable replies: local failure/race/restart tests, then actual GPU-free restart acceptance",
+    "After case resolution and independent control acceptance only: same normal GPU/nonzero settlement P1, supported P1, same-install P2, P3 RC/full regression/nonzero restore"
+  ]
+}

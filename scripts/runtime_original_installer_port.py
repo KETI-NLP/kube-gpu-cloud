@@ -10,6 +10,7 @@ import select
 import subprocess
 import threading
 import time
+from pathlib import Path
 
 from gpu_platform_agent.runtime_gpu_host_plan import identity
 from gpu_platform_agent.runtime_kubelet_fd_custody import metadata_summary_valid
@@ -36,6 +37,10 @@ class OriginalInstallerOperationRejected(ValueError):
             if self._diagnostic is None
             else decode_json(self._diagnostic, "original failure diagnostic")
         )
+
+
+class KubeletDependentRouteControlRejected(ValueError):
+    """Known self-dependent transport; never a positive independence grant."""
 
 
 def check(value):
@@ -72,7 +77,27 @@ class OriginalInstallerPort:
             self._pin(self.stdin),
             self._pin(self.stdout),
             id(self.fresh_identity),
+            self._argv(),
         )
+
+    def _argv(self):
+        value = self.child.args
+        check(type(value) in (list, tuple) and all(type(v) is str for v in value))
+        return tuple(value)  # Local immutable pin; never output command/credential bytes.
+
+    def reject_kubelet_dependent_route_control(self):
+        """Deny known kubectl/oc exec BEFORE reserve/activate, not cleanup.
+
+        Merely passing this negative check does NOT prove another transport
+        survives a kubelet restart or grant native/allocation/restore authority.
+        The supported kubectl transport cannot carry its own kubelet restart.
+        """
+        self._owner()
+        argv = self._argv()
+        check(bool(argv))
+        before_remote = argv[: argv.index("--")] if "--" in argv else argv
+        if Path(argv[0]).name in {"kubectl", "oc"} and "exec" in before_remote[1:]:
+            raise KubeletDependentRouteControlRejected("KubeletDependentRouteControlRejected")
 
     @staticmethod
     def _pin(stream):
@@ -291,6 +316,7 @@ class OriginalInstallerPort:
         return answer
 
     def activate(self):
+        self.reject_kubelet_dependent_route_control()
         answer = self._once("activate")
         check(type(answer.get("exit_code")) is int and answer["exit_code"] == 0)
         return answer
