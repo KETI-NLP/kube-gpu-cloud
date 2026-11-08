@@ -1,6 +1,26 @@
 # 공용 GPU 플랫폼 현재 개발 상태
 
-## 현재 — 2026-11-08 유실 경로 실제 공급·같은 사고 참조 보존
+## 현재 — 2026-11-08 종료 응답 유실 사고의 실제 원자 종결
+
+[실제 범위·원인·다음](incident-original-terminal-loss-disposition.md) · [검증](../evidence/incident-original-terminal-loss-disposition-2026-11-08.json).
+같은 c9fd를 기존 별도 계정의 공식 결정 **0f4366dc**로 종결했다. 첫 배포판은 **미완료**다.
+원래 S1 두 파일의 시작 차단·read lease/immutable/쓰기 EPERM·정확 재생을 확인했고24,576바이트/이력은 같다.
+기존 source 각4기록/자기4KiB 생성·검사·free/destroy와 metadata-only status/재생을 실제 수용했다.
+Spark는 OriginalTerminalLost 그대로이며 유실 전용 최종 cut이다. source119·원래 root/Failed holder2·제품/설치는 보존했다.
+최초 cut의 ServingScopeUnavailable은 중앙 계정의 현재 사용자 namespace 신원 GET403이었다.
+기존 공식 renderer의 이름 한정 GET-only Role/Binding2개로 보완했다. Secret/exec/실행 권한은 추가하지 않았다.
+성공한 retain/GPU/조회는 반복하지 않고 실패한 reviewer GET suffix만 이어갔다.
+이번 예약GPU2/Credit보류1,020μC·quota6만 원자 반환하고 금액0 IncidentDisposition1개를 기록했다.
+과거 Unknown·영구 attempt retirement는 유지하고 현재 사고 node 격리만 해제했다. 물리 반환/정상 정산/실행 허용은 false다.
+결정 전후 중앙35 중 정확7테이블만 변경·28동일, 기존 이력 보존·같은-key 재생/최종35 추가 변경0이다.
+중앙 공식CLI23 중22 exit0/최초 cut GET 거절1, 노드 공식CLI20 exit0이다. 별도 계정은 독립된 사람이 아니다.
+새 pytest 수집/실행/통과0·직전 설치본369 미합산·전체 회귀는 아직이다. SQL68/lock/보호자료/보존35DB 비기동·audit173참조를 확인했다.
+
+다음은 **kubelet 재시작 독립 제어 수명·응답 보존의 구현/로컬 실패·경쟁·재시작 및 실제 GPU 없는 수용**이다.
+그 전 새 사용자 GPU는 실행하지 않는다. 이후 정상 GPU/비영 정산 P1→지원 P1→같은 설치 P2/필수 glue→P3/비영 복원·RC·전체 회귀다.
+완료한 사고/공급/source/driver 회전은 반복하지 않는다. 아래는 이전 증분이다.
+
+## 직전 — 2026-11-08 유실 경로 실제 공급·같은 사고 참조 보존
 
 [공급·실제 범위·다음](incident-original-terminal-loss-installed-supply.md) · [검증](../evidence/incident-original-terminal-loss-installed-supply-2026-11-08.json).
 첫 배포판은 **미완료**다. 제품8b005b68을 offline wheel7/의존31·native3×2arch로 공급했다.

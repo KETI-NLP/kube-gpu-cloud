@@ -1,6 +1,21 @@
 # 04 남은 필수 작업과 완료 판정
 
-## 현재 바로 다음 — 2026-11-08 같은 c9fd S1 차단·재수용·원자 결정
+## 현재 바로 다음 — 2026-11-08 kubelet 독립 제어 수명
+
+[최신 상태](../../design/status.md) · [실제 사고 종결](../../design/incident-original-terminal-loss-disposition.md) ·
+[검증](../../evidence/incident-original-terminal-loss-disposition-2026-11-08.json).
+같은 c9fd는 실제 원래 S1 차단/봉인·기존 source 각4기록/자기4KiB·별도 계정의 공식 결정0f4366dc로 종결됐다.
+예약GPU2/hold1,020μC·quota6만 반환했고 과거 Unknown/영구 retirement·정상 정산 false는 보존한다.
+중앙 현재 namespace GET403은 기존 renderer의 named GET-only2개로 보완했다. source119/S1/제품/설치는 같다.
+중앙CLI22 exit0/최초 GET 거절1·노드CLI20 exit0, 결정35테이블7변경/28동일·재생 추가 쓰기0이다. 새 pytest0·직전369 미합산이다.
+
+1. **kubelet 재시작 독립 installer 제어 수명/응답 보존**을 구현한다. 로컬 연결 유실/부분 송신·경쟁·재시작·중복·철회·현재성과
+   실제 GPU 없는 재시작 수명을 수용한다. 알려진 exec 거절을 argv 이름 변경으로 우회하지 않는다. 새 listener/host unit/자격 영향은 승인 범위와 대조한다.
+2. 그 전 새 사용자 GPU를 실행하지 않는다. 이후 같은-ID 정상 GPU·독립 raw/headACK·종료/차단·비영 정산 P1-O2/O3와 지원 다중노드/장애 P1이다.
+3. 같은 설치 P2 offline/TLS/분리DB/공식 API·CLI·worker·필수 개인 glue 공식화→비영 복원/RPO·RTO/고정RC·전체 회귀 P3다.
+완료한 사고·봉인/probe/공급·source/driver 회전은 반복하지 않는다. 별도 계정은 독립된 사람이 아니다. 아래는 이전 증분이다.
+
+## 직전 — 2026-11-08 같은 c9fd S1 차단·재수용·원자 결정
 
 [최신 상태](../../design/status.md) · [실제 공급·참조](../../design/incident-original-terminal-loss-installed-supply.md) ·
 [검증](../../evidence/incident-original-terminal-loss-installed-supply-2026-11-08.json).

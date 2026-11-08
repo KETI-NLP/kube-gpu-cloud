@@ -1,5 +1,11 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## 현재 착수점 — 2026-11-08
+
+[유실 사고의 실제 종결](incident-original-terminal-loss-disposition.md)에서 같은 c9fd만 공식 원자 결정0f4366dc로 처리했다.
+과거 Unknown/영구 retirement·정상 정산 false를 유지한다. 다음은 kubelet 재시작 독립 제어 수명의 로컬/실제 GPU 없는 수용이며,
+그 뒤 정상 GPU/비영 정산 P1→같은 설치 P2→P3다. 아래의 미종결/다음 표기는 이력이고 [status](status.md)·04 맨 위를 우선한다.
+
 ## 현재 원복 통신의 수명 결함 — 2026-11-08
 
 [현재 원인·구현·검증·다음](route-interruption-control.md). 자기 kubelet 재시작을 같은 kubelet 경유 exec로 제어하던 결함을 실제 확인했다.

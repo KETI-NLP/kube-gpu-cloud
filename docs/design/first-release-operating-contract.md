@@ -1,5 +1,11 @@
 # 첫 배포 운영 반환 계약 — 승인과 구현 착수
 
+2026-11-08 최신: [유실 사고의 실제 종결](incident-original-terminal-loss-disposition.md).
+같은 c9fd만 실제 원래 S1 차단/봉인·기존 source 각4기록·별도 계정 원자 결정0f4366dc로 종결했다.
+명시적인 terminal-loss cut이며 Spark 원래 종료를 꾸미지 않았다. 이번 GPU2/hold1,020μC·quota6 반환은 정상 사용량 정산이 아니다.
+과거 Unknown/영구 retirement·물리 반환/정상 정산 false를 유지한다. 다음은 kubelet 독립 제어 수명·실제 GPU 없는 수용,
+그 뒤 정상 P1→같은P2/P3다. 아래 미종결/다음은 이력이며 [status](status.md)·04 맨 위를 우선한다.
+
 2026-11-08 현재: [terminal 유실·제어 수명](route-interruption-control.md).
 같은 사고의 단회 restore가 자기 kubelet을 경유한 exec 통신을 끊었다. 새 kubelet/Ready는 원래 terminal이 아니다.
 Spark 종료/원복 custody는 미확인이고 c9fd7a63의 Unknown GPU2/hold1,020μC·현재 격리는 유지한다. 중앙35는 같다.

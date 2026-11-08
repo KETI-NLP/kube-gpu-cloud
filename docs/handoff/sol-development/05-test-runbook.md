@@ -1,5 +1,19 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## 2026-11-08 종료 응답 유실 사고의 실제 종결 검증
+
+[실제 범위·원인](../../design/incident-original-terminal-loss-disposition.md) · [측정 기록](../../evidence/incident-original-terminal-loss-disposition-2026-11-08.json).
+새 pytest 수집/실행/통과0이다. 제품/시험 소스가 같아 직전 소스369/설치본369를 재실행·합산하지 않았다. 전체 회귀는 아직이다.
+실제 원래 S1 두 파일의 시작 차단/read lease/immutable/쓰기 EPERM·legacy986 open 거절·정확 metadata 재생을 수용했다.
+기존 source 각4기록·자기4KiB context 생성/검사/free/destroy·GPU 없는 status/재생을 수용했다. W1 known/Spark Lost를 구분한다.
+중앙CLI23 중22 exit0·최초 cut GET 거절1, 노드CLI20 exit0이다. 누락된 현재 namespace GET은 기존 공식 named GET-only2개로 보완했다.
+실패한 reviewer GET suffix만 이어갔으며 원자 결정0f4366dc·같은-key 재생·최종 readback을 검증했다.
+결정 전후 gp_api/verify-full/REPEATABLE READ READ ONLY35테이블에서 이번 reservation/hold·quota6개와 append-only4종만 바뀌었다.
+정확7변경/28동일·기존 이력 보존·재생/최종 추가 변경0이다. 과거 Unknown/영구 retirement·물리 반환/정상 정산 false를 유지한다.
+원래24,576바이트/source119·SQL68/lock/원본11/동결45/내구92·직전audit5906을 대조했고 새 PG/보존35DB를 기동하지 않았다.
+이번 audit173참조·로컬 모듈명 충돌/최초 GET 실패·미실행 진단 거절과 안전한 대안은 연결 자료에 기록했다.
+다음 시험은 kubelet 독립 제어의 로컬 실패/경쟁/재시작과 실제 GPU 없는 수명이다. 정상 사용자 GPU/비영 정산 수용과 구별한다.
+
 ## 2026-11-08 유실 경로의 설치본·실제 공급·참조 보존
 
 [현재 공급/실제 범위](../../design/incident-original-terminal-loss-installed-supply.md) · [검증](../../evidence/incident-original-terminal-loss-installed-supply-2026-11-08.json).
