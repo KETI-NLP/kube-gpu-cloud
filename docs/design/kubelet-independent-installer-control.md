@@ -1,5 +1,9 @@
 # kubelet 독립 installer 제어와 원래 응답 선보존
 
+최신 보완: [공식 재시작 검사·내구 claim/응답 목록 결합](retained-installer-stream-inspection.md).
+관련469통과/신규48부분집합으로 소비한 연결의 재사용도 막았다. 아래421은 이전 후보의 로컬 결과다.
+실제 root wrapper/kubelet 재시작 수용은 여전히 다음이며 과거 기록을 현재 권한으로 승격하지 않는다.
+
 2026-11-08 · 기반 `f3591fff` · 노드/중앙 제품8b005b68·gateway3e2de0ec·schema068 유지.
 [현재 상태](status.md) · [통신 유실의 실제 원인](route-interruption-control.md) ·
 [직전 사고 종결](incident-original-terminal-loss-disposition.md) ·

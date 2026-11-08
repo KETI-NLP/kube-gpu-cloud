@@ -1,6 +1,21 @@
 # 04 남은 필수 작업과 완료 판정
 
-## 현재 바로 다음 — 2026-11-08 독립 제어의 실제 GPU 없는 수용
+## 현재 바로 다음 — 2026-11-08 실제 독립 제어 수명 수용
+
+[최신 상태](../../design/status.md) · [재시작 검사·운영 방법](../../design/retained-installer-stream-inspection.md) ·
+[검증](../../evidence/retained-installer-stream-inspection-2026-11-08.json).
+원래 입력 전달 전 stream claim·응답 목록/terminal 결합과 공식 읽기 전용 검사 CLI를 구현했다.
+최종 관련12전체469수집/실행/통과·신규48부분집합이다. 집중98/이전94·465/직전421을 합산하지 않는다.
+불완전/변조 원문·경쟁·재시작을 로컬 검증했으며 과거 metadata를 실행/반환/정산 권한으로 바꾸지 않는다.
+이번 원격 변경0·실제 SSH/kubelet 수용은 아직이다. 기존 sudo/root 조회 미수용을 우회하지 않는다.
+
+1. 명시된 관리 실행 수단과 실제 kubelet 대상·DB/Rancher/스토리지 영향·원복을 확정한다.
+2. 같은 새 원래 SSH 프로세스에서 GPU 없는 재시작 전후 현재성·생존·내구 응답/terminal·재시작 검사 결과를 수용한다.
+   실패/timeout은 같은 handle을 관측하고 새 child/adoption/재전송으로 대체하지 않는다.
+3. 그 전 새 사용자 GPU 없이 정상 같은-ID GPU/독립 raw·headACK/종료·차단/비영 정산·지원 P1→같은 설치 P2→P3/비영 복원·RC·전체 회귀다.
+완료한 사고/설치/source/driver 회전과 로컬 검사를 이유 없이 반복하지 않는다. 아래는 이전 증분이다.
+
+## 직전 — 2026-11-08 독립 제어의 실제 GPU 없는 수용
 
 [최신 상태](../../design/status.md) · [구현·실제 접근 경계](../../design/kubelet-independent-installer-control.md) ·
 [검증](../../evidence/kubelet-independent-installer-control-2026-11-08.json).

@@ -2,6 +2,10 @@
 
 ## 현재 착수점 — 2026-11-08
 
+[보존 응답의 공식 재시작 검사](retained-installer-stream-inspection.md)·내구 claim/terminal 결합·소비 연결 재사용 차단을 관련469통과로 수용했다.
+로컬 신규48부분집합이며 실제 SSH/kubelet/GPU·전체 회귀는 아니다. 다음은 관리 실행 수단에서 GPU 없는 실제 재시작 수용이다.
+아래421과 당시 다음은 이전 증분이다. 첫 배포판 종료 조건과 정상 P1→같은P2/P3 순서는 유지한다.
+
 [독립 제어·응답 선보존](kubelet-independent-installer-control.md)을 로컬 구현·관련421통과로 검증했다.
 실제 SSH 계정2개는 UID1000이며 sudo 비밀번호가 필요하다. root 조회는 안전 검토로 미실행이다.
 다음은 명시된 관리 실행 수단 확인과 실제 GPU 없는 재시작 수용이다. 더 높은 kubeconfig나 새 root 계정을 필수화하지 않는다.

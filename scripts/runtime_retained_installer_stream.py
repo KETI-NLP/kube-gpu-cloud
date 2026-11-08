@@ -19,6 +19,11 @@ from pathlib import Path
 MAX_REPLY = 2 * 1024**2
 MAX_RECORDS = 4096
 MAX_TOTAL = 64 * 1024**2
+STREAM_PROFILE = "gpu-platform-retained-installer-stream/v1"
+
+
+def encoded(value):
+    return json.dumps(value, sort_keys=True, separators=(",", ":")).encode() + b"\n"
 
 
 def require(value):
@@ -47,6 +52,9 @@ class ReplyStore:
         self.pid = os.getpid()
         self.lock = threading.RLock()
         self.index = self.total = 0
+        self.reply_hashes = []
+        self.claimed = False
+        self.stream_intent_sha256 = None
         self.poisoned = False
         self.fd = os.open(self.directory, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
         self._sync()
@@ -124,7 +132,26 @@ class ReplyStore:
                 raise  # Never repair/retry after partial write, fsync or name loss.
 
     def event(self, name, value):
-        self.put(name, json.dumps(value, sort_keys=True, separators=(",", ":")).encode() + b"\n")
+        self.put(name, encoded(value))
+
+    def claim(self, child):
+        """Consumed BEFORE input forwarding, never a reconstructible process handle."""
+        with self.lock:
+            self.current()
+            require(not self.claimed)
+            self.claimed = True
+            raw = encoded(
+                dict(
+                    profile=STREAM_PROFILE,
+                    original_wrapper_pid=self.pid,
+                    original_child_pid=child.pid,
+                    directory_pin=list(self.identity),
+                    automatic_retry=False,
+                    physical_return_or_settlement_authority=False,
+                )
+            )
+            self.put("stream-intent.json", raw)
+            self.stream_intent_sha256 = hashlib.sha256(raw).hexdigest()
 
     def reply(self, raw):
         require(type(raw) is bytes and raw.endswith(b"\n") and len(raw) <= MAX_REPLY + 1)
@@ -132,6 +159,7 @@ class ReplyStore:
         self.index += 1
         self.total += len(raw)
         self.put(f"reply-{self.index:05d}.json", raw)
+        self.reply_hashes.append(hashlib.sha256(raw).hexdigest())
 
 
 def relay(child, incoming, outgoing, store):
@@ -145,6 +173,7 @@ def relay(child, incoming, outgoing, store):
         type(child) is subprocess.Popen and child.stdin is not None and child.stdout is not None
     )
     require(not child.text_mode and child.poll() is None and type(store) is ReplyStore)
+    store.claim(child)
     owner = os.getpid()
     failure = threading.Event()
     finished = threading.Event()
@@ -233,6 +262,9 @@ def relay(child, incoming, outgoing, store):
         store.event(
             "terminal.json",
             dict(
+                profile=STREAM_PROFILE,
+                stream_intent_sha256=store.stream_intent_sha256,
+                reply_inventory_sha256=hashlib.sha256(encoded(store.reply_hashes)).hexdigest(),
                 original_child_exit_code=code,
                 replies=store.index,
                 response_bytes=store.total,
@@ -245,6 +277,7 @@ def relay(child, incoming, outgoing, store):
         return code
     except BaseException:
         failure.set()  # Store failure cannot leave a feeder accepting new effects.
+        store.poisoned = True  # Even invalid/oversized replies consumed original stream bytes.
         raise  # Original child is never killed/restarted/adopted here.
 
 

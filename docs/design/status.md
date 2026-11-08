@@ -1,6 +1,21 @@
 # 공용 GPU 플랫폼 현재 개발 상태
 
-## 현재 — 2026-11-08 kubelet 독립 제어·응답 선보존 로컬 구현
+## 현재 — 2026-11-08 보존 응답 재시작 검사·제어 연결 재사용 차단
+
+[계약·운영 방법](retained-installer-stream-inspection.md) · [검증](../evidence/retained-installer-stream-inspection-2026-11-08.json).
+입력 전달 전 내구 stream intent와 원래 응답 목록/terminal 결합을 추가하고 소비한 store의 다른 child 재사용을 막았다.
+새 공식 읽기 전용 CLI는 호출자 재시작 후에도 hash·개수·기록된 종료 메타데이터만 검사한다.
+누락/부분/변조·파일 교체 경쟁·악성 JSON을 거절하며 원문/자격/stderr를 출력·수리하지 않는다.
+TerminalRecorded/Unterminated/Unbound는 과거 메타데이터 상태다. 생존·종료·물리 반환·정산·실행 권한은 모두 false다.
+최종 관련12전체파일 **469수집/469실행/469통과**·신규48부분집합, 집중98과 이전94/465·직전421은 미합산이다.
+경고2·pytest49.86초/runner50.74초이며 비공개 audit28참조와 이전 사고/제어 audit를 보존했다.
+실패/오류/skip/중복0·새 `/tmp` PG 종료·제거·Ruff/format4/mypy2와 보호자료/보존35DB 비기동을 확인했다.
+이번 실제 네트워크/원격/DB 변경0이며 root 접근·kubelet 재시작·정상 GPU/비영 정산 수용은 아직이다. 전체 회귀도 아직이다.
+다음은 **명시된 관리 실행 수단에서 같은 새 원래 SSH 연결의 GPU 없는 실제 kubelet 재시작/응답·종료 수용**이다.
+기존 sudo/root 조회 경로의 미수용을 우회하지 않는다. 그 전 새 사용자 GPU 없이 정상 P1→같은 설치 P2→P3/RC·전체 회귀를 따른다.
+첫 배포판은 **미완료**이며 완료한 사고·공급/source/driver 회전을 반복하지 않는다. 아래는 이전 증분이다.
+
+## 직전 — 2026-11-08 kubelet 독립 제어·응답 선보존 로컬 구현
 
 [구현·영향·남은 실제 조건](kubelet-independent-installer-control.md) · [검증](../evidence/kubelet-independent-installer-control-2026-11-08.json).
 기존 SSH의 원래 Popen/pipe를 기존 startup/port/paired driver에 연결하고 원래 응답의 전달 전 내구 보존을 구현했다.

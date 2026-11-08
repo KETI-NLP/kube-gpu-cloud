@@ -1,5 +1,9 @@
 # 첫 배포 운영 반환 계약 — 승인과 구현 착수
 
+2026-11-08 최신: [보존 응답 재시작 검사](retained-installer-stream-inspection.md)는 관련469통과/신규48부분집합인 로컬 수용이다.
+내구 claim/응답·terminal 결합·소비 연결 재사용 차단을 추가했다. 과거 메타데이터는 종료/반환/정산/실행 권한이 아니다.
+실제 GPU 없는 SSH/kubelet 수용은 다음이며 기존 접근 거절을 우회하지 않는다. 그 뒤 정상 P1→같은P2/P3다. 아래는 이전 증분이다.
+
 2026-11-08 최신: [독립 제어·응답 선보존](kubelet-independent-installer-control.md)은 로컬421통과이며 실제 SSH/kubelet 생존 권한이 아니다.
 관리 실행 접근을 확인한 뒤 실제 GPU 없는 재시작을 먼저 수용한다. 기존 sudo 거절/root 조회 안전 검토를 우회하지 않는다.
 c9fd 종결/Unknown 이력/영구 retirement·정상 정산 false는 유지하며 그 뒤 정상 P1→같은P2/P3다. 아래는 이전 증분이다.

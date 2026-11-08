@@ -1,5 +1,17 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## 2026-11-08 보존 응답의 공식 재시작 검사
+
+[계약·CLI·결과 해석](../../design/retained-installer-stream-inspection.md) · [증거](../../evidence/retained-installer-stream-inspection-2026-11-08.json).
+최종 관련12전체469수집/실행/통과·신규48부분집합·실패/오류/skip/중복0이다.
+경고2·pytest49.86초/runner50.74초이며 비공개 audit28참조를 연결된 증거에 기록했다.
+집중3파일98수집/실행/통과, 이전후보94/465·직전421은 더하지 않는다. 전체 저장소 회귀는 아직이다.
+새 `/tmp` PG 종료·제거·보존35DB 비기동·Ruff/format4/mypy2·SQL68/lock/원본11/동결45/내구92와 이전 audit를 확인했다.
+입력 전 claim 내구화, 성공/실패 뒤 다른 child 재사용 금지, 실제 CPU child/pipe·새 CLI 프로세스,
+원래/사본 pin·누락/부분/변조·경쟁·symlink/FIFO/hardlink/mode·중복key/NaN/과도중첩 거절·출력 비밀 비노출을 검증했다.
+정상 CLI exit0은 과거 메타데이터 검사일 뿐 종료/반환/정산/실행 권한이 아니다. terminal 부재는 미종결이고 재시도 허용이 아니다.
+이번 네트워크·실제 SSH/host/kubelet/GPU/DB 변경0이다. 다음은 명시된 관리 실행 수단의 GPU 없는 실제 재시작 수용이다.
+
 ## 2026-11-08 독립 제어·응답 선보존 로컬 시험
 
 [계약·실제 접근](../../design/kubelet-independent-installer-control.md) · [기록](../../evidence/kubelet-independent-installer-control-2026-11-08.json).

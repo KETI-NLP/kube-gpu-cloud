@@ -169,6 +169,44 @@ def test_exclusive_session_and_reply_never_repair_or_adopt(owned):
         store.put("new.json", b"no")
 
 
+def test_stream_claim_is_durable_before_forwarding_any_private_input(owned):
+    child, store = owned()
+
+    class Input(io.BytesIO):
+        def readline(self, maximum=-1):
+            claim = json.loads((store.directory / "stream-intent.json").read_bytes())
+            assert claim["original_child_pid"] == child.pid
+            assert claim["automatic_retry"] is False
+            return super().readline(maximum)
+
+    assert module.relay(child, Input(b'{"sequence":1}\n'), io.BytesIO(), store) == 0
+    assert store.claimed and store.stream_intent_sha256
+
+
+def test_consumed_store_cannot_attach_a_different_live_child_after_stream_failure(
+    owned, monkeypatch
+):
+    child, store = owned(
+        "import sys;sys.stdin.buffer.read();sys.stdout.buffer.write(b'partial');sys.stdout.buffer.flush()"
+    )
+    with pytest.raises(ValueError):
+        module.relay(child, io.BytesIO(), io.BytesIO(), store)
+    assert store.claimed and store.poisoned
+    other, _ = owned()
+    with pytest.raises(ValueError):
+        module.relay(other, io.BytesIO(b'{"sequence":9}\n'), io.BytesIO(), store)
+    assert other.poll() is None and not other.stdin.closed
+
+
+def test_successful_store_cannot_be_reused_for_another_original_child(owned):
+    first, store = owned()
+    assert module.relay(first, io.BytesIO(), io.BytesIO(), store) == 0
+    second, _ = owned()
+    with pytest.raises(ValueError):
+        module.relay(second, io.BytesIO(), io.BytesIO(), store)
+    assert second.poll() is None
+
+
 @pytest.mark.parametrize("fault", ["unlink", "hardlink"])
 def test_response_name_loss_or_link_race_after_fsync_cannot_be_delivered(owned, monkeypatch, fault):
     import stat
@@ -179,7 +217,11 @@ def test_response_name_loss_or_link_race_after_fsync_cannot_be_delivered(owned, 
 
     def sync(fd):
         fsync(fd)
-        if stat.S_ISREG(os.fstat(fd).st_mode) and not changed:
+        if (
+            stat.S_ISREG(os.fstat(fd).st_mode)
+            and not changed
+            and (store.directory / "reply-00001.json").exists()
+        ):
             changed.append(True)
             path = store.directory / "reply-00001.json"
             if fault == "unlink":

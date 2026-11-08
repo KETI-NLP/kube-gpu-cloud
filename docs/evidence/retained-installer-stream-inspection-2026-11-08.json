@@ -1,0 +1,68 @@
+{
+  "profile": "retained-installer-stream-inspection-evidence/v1",
+  "date": "2026-11-08",
+  "base_commit": "f589212fc24e39e649369402b1fd8c467bbd8439",
+  "first_release_complete": false,
+  "implementation": {
+    "durable_exclusive_original_stream_claim_before_input_forwarding": true,
+    "terminal_binds_intent_hash_and_ordered_reply_hash_inventory": true,
+    "consumed_success_or_failed_store_cannot_attach_another_child": true,
+    "official_read_only_restarted_CLI": "scripts/inspect_retained_installer_stream.py",
+    "file_and_directory_snapshot_rechecked": true,
+    "symlink_FIFO_hardlink_mode_gap_partial_tamper_or_JSON_error_rejected": true,
+    "deep_JSON_is_redacted_rejection_not_traceback": true,
+    "historical_metadata_only_including_copies": true,
+    "bootstrap_credentials_stdout_bodies_or_stderr_echoed": false,
+    "repair_retry_reconnect_adoption_or_process_signal": false,
+    "execution_liveness_end_physical_return_or_settlement_authority": false,
+    "central_usage_release_ledger_Credit_or_schema_changed": false
+  },
+  "local_tests": {
+    "whole_files": 12,
+    "collected": 469,
+    "executed": 469,
+    "passed": 469,
+    "new_cases_subset": 48,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duplicates": 0,
+    "warnings": 2,
+    "pytest_seconds": 49.86,
+    "runner_seconds": 50.74,
+    "focus_three_files_collected_executed_passed": 98,
+    "focus_is_subset_not_added": true,
+    "earlier_focus94_related465_prior421_not_added": true,
+    "fixed_source_before_after_and_JUnit_collected_ids_match": true,
+    "fresh_tmp_PostgreSQL_stopped_and_removed": true,
+    "retained35DB_not_started": true,
+    "ruff_format_files": 4,
+    "mypy_source_files": 2,
+    "whole_repository_regression": false,
+    "actual_SSH_kubelet_GPU_or_settlement_acceptance": false
+  },
+  "actual_operations_this_increment": {
+    "network_calls": 0,
+    "remote_host_or_cluster_changes": 0,
+    "database_mutations": 0,
+    "new_root_or_sudo_credential_path_attempts": 0,
+    "previous_management_access_limitation_not_bypassed": true,
+    "older_incident_resolution_not_reopened": true
+  },
+  "preservation": {
+    "SQL001_068_uv_lock_original11_frozen45_durable92": true,
+    "retained35DB_not_started": true,
+    "prior_actual_disposition_audit173_and_control_audit57": true,
+    "remote_source119_and_S1_not_modified_or_reaccepted_this_increment": true
+  },
+  "private_evidence": {
+    "directory": ".local/regression-evidence/retained-stream-inspection-20261108.tobc5I9T",
+    "references": 28,
+    "audit_sha256": "77900bc0eec4d6df5735ef2752434d00d5f8b9f07fb6fdcab85d6ebd1b56aa75"
+  },
+  "next": [
+    "Explicit management execution and bounded target/impact/rollback for same-original-SSH GPU-free kubelet-restart acceptance",
+    "Same-ID normal GPU, independent raw/headACK/end/fence, nonzero central settlement and supported P1",
+    "Same-installation P2 official journey/glue, nonzero restore/RPO/RTO, fixed RC and full regression P3"
+  ]
+}
