@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 from uuid import uuid4
 
+from gpu_platform_contracts.incident_pre_native import LOSS_PROFILE as LOSS_PROBE_PROFILE
 from gpu_platform_contracts.incident_pre_native import READ_PROFILE
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence import incident_pre_native as contract
@@ -32,6 +33,8 @@ from gpu_platform_agent.strict_json import decode_json
 
 
 class PreNativeProbeRemote(DriverProbeRemote):
+    path: str
+
     def __init__(self, transport, deployment_id):
         super().__init__(transport, deployment_id, source_read=True)
         self.path = self.path.replace("incident-driver-inputs", "incident-pre-native-inputs")
@@ -137,7 +140,8 @@ def run_child(fd, binding):
 
 def qualify(original, binding, ready, terminal, witness):
     """Current original bytes only, no new root, process adoption or host setter."""
-    require(type(terminal) is bytes)
+    lost = binding["profile"] == LOSS_PROBE_PROFILE
+    require(terminal is None if lost else type(terminal) is bytes)
     root = decode_json(ready, "original bootstrap")["originals"]["native_root"]
     require(root["path"].startswith("/var/lib/gpu-platform/"))
     with opened(str(original.directory / "s1-install.sqlite"), directory=False) as fd:
@@ -150,13 +154,16 @@ def qualify(original, binding, ready, terminal, witness):
                 pin = DirectoryPin(**root["pin"])
                 pin.matches(parent)
                 value = dict(
-                    profile=closure.PROFILE,
+                    profile=closure.LOSS_PROFILE if lost else closure.PROFILE,
                     ready_base64=base64.b64encode(ready).decode(),
-                    terminal_base64=base64.b64encode(terminal).decode(),
                     S1_base64=base64.b64encode(raw).decode(),
                     native_root=dict(**root, entries=os.listdir(parent)),
                 )
-                closure.validate(value, binding, witness)
+                if lost:
+                    value["original_terminal_status"] = "OriginalTerminalLost"
+                else:
+                    value["terminal_base64"] = base64.b64encode(terminal).decode()
+                closure.qualification(value, binding, witness)
                 pin.matches(parent)
                 with opened(root["path"], directory=True) as fresh:
                     pin.matches(fresh)
@@ -182,7 +189,9 @@ def probe(directory, binding, key, remote, original, ready, *, create=False, ter
         require(selected(view) == base)
         witness = observe(original, binding, ready)
         qualification = (
-            qualify(original, binding, ready, terminal, witness) if terminal is not None else None
+            qualify(original, binding, ready, terminal, witness)
+            if terminal is not None or binding["profile"] == LOSS_PROBE_PROFILE
+            else None
         )
         require(host.snapshot_devices(binding["device_uuids"]) == binding["host"])
         if state["sequence"] >= 3:
@@ -190,11 +199,12 @@ def probe(directory, binding, key, remote, original, ready, *, create=False, ter
             if state["sequence"] == 4:
                 require(
                     qualification is not None
-                    and closure.validate(qualification, binding, witness) == state["qualification"]
+                    and closure.qualification(qualification, binding, witness)
+                    == state["qualification"]
                 )
             elif qualification is not None:
                 require(remote.view() == view)
-                journal.append("PreNativeNonAcquisitionQualified", payload=qualification)
+                journal.append(contract.qualification_kind(binding), payload=qualification)
             return journal.bundle()  # Current auth checked, no second GPU dispatch.
         require(state["sequence"] in {0, 1})
         if state["sequence"] == 0:
@@ -224,7 +234,7 @@ def probe(directory, binding, key, remote, original, ready, *, create=False, ter
             if qualification is not None:
                 require(qualify(original, binding, ready, terminal, witness) == qualification)
                 require(remote.view() == view)
-                journal.append("PreNativeNonAcquisitionQualified", payload=qualification)
+                journal.append(contract.qualification_kind(binding), payload=qualification)
             return journal.bundle()
 
 

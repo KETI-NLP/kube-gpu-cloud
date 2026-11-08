@@ -1,6 +1,31 @@
 # 공용 GPU 플랫폼 현재 개발 상태
 
-## 현재 — 2026-11-08 원복 중 kubelet 종속 통신 유실
+## 현재 — 2026-11-08 종료 응답 유실의 별도 공식 복구 경로
+
+[계약·적용 경계·다음](incident-original-terminal-loss.md) · [검증](../evidence/incident-original-terminal-loss-2026-11-08.json).
+첫 배포판은 **미완료**다. 같은 cafe3/c9fd 사고의 Spark 원래 종료 응답은 여전히 유실 상태다.
+이번 읽기에서 양 원래 holder는 Failed/DeadlineExceeded였고 Spark exec는 코드 실행 전에 거절됐다.
+이를 kernel 종료/반환으로 해석하지 않았다. 현재 공식 GET/읽기 전용 DB 대조에서 중앙35는 접수 뒤와 같고
+GPU2/Credit1,020μC Unknown·영구 attempt retirement·현재 node 격리는 유지된다.
+
+유실 전용 custody/불변 event·agent/검증기·기존 최종 소비자까지 로컬 구현했다.
+기존 v1 종료 조건은 유지하며 transport exit0을 terminal로 승격하지 않는다.
+완전한 원래 pre-FIRST S1/Ready·원래 root pin·현재 launch 차단/read lease/immutable/EPERM과
+기존 source의 자기 context 검증을 모두 요구한다. HostIntent·runtime/청구 행·호출 slot이 있으면 이 분기는 거절한다.
+기존 중앙 CAS·독립 계정 심사·멱등·원자 quota/Credit·감사를 재사용하며 migration/중복 회계기는 없다.
+로컬 합성의 원자 사고 결정을 실제 c9fd 종결이나 GPU·비영 정상 정산으로 표시하지 않는다.
+노드a9bb9961/03531b09/986·중앙/gateway3e2de0ec·schema068은 같고 이 변경 공급·이 사고의 봉인/장치 검증·결정은 아직이다.
+관련14전체파일 **369수집/369실행/369통과**·신규48·실패/오류/skip/중복0·경고2·790.40초다.
+초기48/45통과/3실패·중간369·초기적격95/94통과/1실패와 직전477은 합산하지 않는다.
+고정 소스·새 `/tmp` PG 종료·Ruff/format12·mypy10·SQL68/lock/원본11/동결45/내구92·보존35DB 비기동을 확인했다.
+전체 저장소 회귀와 실제 설치본 수용은 아직이다.
+
+다음은 **이 변경 공급→같은 사고의 공식 유실 복구·기존 source 재수용·원자 결정**과
+**kubelet 재시작 독립 제어 통신의 GPU 없는 수용**이다. 그 전 새 사용자 GPU 실행은 하지 않는다.
+그 뒤 정상 GPU/비영 정산 P1→지원 P1→같은 설치 P2→P3/고정RC·비영 복원·전체 회귀다.
+시험 수·실제/로컬 증거와 초기 실패는 연결된 검증 자료를 따른다. 아래는 이전 증분이다.
+
+## 직전 — 2026-11-08 원복 중 kubelet 종속 통신 유실
 
 [계약·실제 원인·다음](route-interruption-control.md) · [검증](../evidence/route-interruption-control-2026-11-08.json).
 첫 배포판은 **미완료**다. 같은 cafe3/c9fd 사고의 원래 body inode/네 이력을 보존하고 기존 restore를 한 번 요청했다.

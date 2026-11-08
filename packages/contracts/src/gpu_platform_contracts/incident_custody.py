@@ -1,15 +1,18 @@
 """Bounded forensic references, NOT signed host evidence or release authority."""
 
-from typing import Literal
+from typing import Annotated, Literal
 from uuid import UUID
 
-from pydantic import Field, model_validator
+from pydantic import Field, TypeAdapter, model_validator
 
 from gpu_platform_contracts.workload_bindings import Digest, NodeBinding
-from gpu_platform_contracts.workloads import Contract
+from gpu_platform_contracts.workloads import Contract, absolute_path
 
 PROFILE = "incident-pre-native-custody/v1"
 EVENT = "LostEvidencePreNativeCustodyRetained"
+LOST_PROFILE = "incident-original-terminal-loss-custody/v1"
+LOST_EVENT = "LostEvidenceOriginalTerminalLossRetained"
+EVENTS = (EVENT, LOST_EVENT)
 
 
 class OriginalTerminal(Contract):
@@ -48,7 +51,7 @@ class OriginalTerminal(Contract):
         return self
 
 
-class OriginalNodeCustody(Contract):
+class OriginalStoreReference(Contract):
     node: NodeBinding
     boot_id: UUID
     native_attempt_id: UUID
@@ -58,9 +61,50 @@ class OriginalNodeCustody(Contract):
     S1_metadata_bytes: int = Field(strict=True, gt=0, le=1048576)
     S1_header_sha256: Digest
     S1_head: Digest
+
+
+class OriginalNodeCustody(OriginalStoreReference):
     terminal_artifact_sha256: Digest
     terminal_exit_code: int = Field(strict=True, ge=0, le=0)
     terminal: OriginalTerminal
+
+
+class OriginalHolderReference(Contract):
+    """Declared scope to verify later, never a current Pod/kernel end claim."""
+
+    namespace: str = Field(
+        strict=True, min_length=1, max_length=63, pattern=r"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+    )
+    namespace_uid: UUID
+    pod_name: str = Field(
+        strict=True, min_length=1, max_length=253, pattern=r"^[a-z0-9]([-a-z0-9.]*[a-z0-9])?$"
+    )
+    pod_uid: UUID
+    container_id: str = Field(strict=True, pattern=r"^containerd://[a-f0-9]{64}$")
+    cgroup: str = Field(strict=True, min_length=2, max_length=4096, pattern=r"^/")
+
+    @model_validator(mode="after")
+    def confined(self):
+        absolute_path(self.cgroup)
+        return self
+
+
+class LostOriginalTerminal(OriginalStoreReference):
+    terminal_status: Literal["OriginalTerminalLost"]
+    transport_exit_code: int | None = Field(strict=True, ge=-255, le=255)
+    original_holder: OriginalHolderReference
+
+
+def unique_nodes(nodes):
+    for values in (
+        [n.node.uid for n in nodes],
+        [n.node.rank for n in nodes],
+        [n.native_attempt_id for n in nodes],
+    ):
+        if len(values) != len(set(values)):
+            raise ValueError("unique original node/rank/native attempts required")
+    if [n.node.rank for n in nodes] != sorted(n.node.rank for n in nodes):
+        raise ValueError("original rank order required")
 
 
 class PreNativeCustody(Contract):
@@ -72,21 +116,37 @@ class PreNativeCustody(Contract):
 
     @model_validator(mode="after")
     def identities(self):
-        for values in (
-            [n.node.uid for n in self.nodes],
-            [n.node.rank for n in self.nodes],
-            [n.native_attempt_id for n in self.nodes],
-        ):
-            if len(values) != len(set(values)):
-                raise ValueError("unique original node/rank/native attempts required")
-        if [n.node.rank for n in self.nodes] != sorted(n.node.rank for n in self.nodes):
-            raise ValueError("original rank order required")
+        unique_nodes(self.nodes)
         return self
+
+
+class TerminalLossCustody(Contract):
+    profile: Literal["incident-original-terminal-loss-custody/v1"]
+    cluster_uid: UUID
+    group_id: UUID
+    attempt_id: UUID
+    nodes: list[OriginalNodeCustody | LostOriginalTerminal] = Field(min_length=1, max_length=16)
+
+    @model_validator(mode="after")
+    def identities(self):
+        unique_nodes(self.nodes)
+        if not any(type(n) is LostOriginalTerminal for n in self.nodes):
+            raise ValueError(
+                "terminal-loss profile requires an actually missing terminal reference"
+            )
+        return self
+
+
+Custody = Annotated[PreNativeCustody | TerminalLossCustody, Field(discriminator="profile")]
+
+
+def parse_custody(value):
+    return TypeAdapter(Custody).validate_python(value)
 
 
 class IncidentCustodyInput(Contract):
     incident_id: UUID
     request_sha256: Digest
     plan_sha256: Digest
-    custody: PreNativeCustody
+    custody: Custody
     reason: str = Field(strict=True, min_length=1, max_length=500, pattern=r"\S")

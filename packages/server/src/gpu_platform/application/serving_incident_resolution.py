@@ -148,8 +148,7 @@ class ServingIncidentResolutionService:
                     == "incident-readmission-input-cut/v1",
                     **(
                         {"pre_native_non_acquisition_verified": True}
-                        if cut["readmission"]["profile"]
-                        == "incident-pre-native-readmission-input-cut/v1"
+                        if cut["readmission"].get("pre_native_non_acquisition_verified") is True
                         else {}
                     ),
                     device_reaccepted=True,

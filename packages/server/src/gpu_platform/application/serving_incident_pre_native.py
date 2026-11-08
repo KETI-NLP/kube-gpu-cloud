@@ -3,7 +3,10 @@
 from uuid import uuid4
 
 from cryptography.exceptions import InvalidSignature
+from gpu_platform_contracts.incident_custody import LOST_PROFILE as LOSS_CUSTODY_PROFILE
+from gpu_platform_contracts.incident_custody import PROFILE as TERMINAL_CUSTODY_PROFILE
 from gpu_platform_contracts.incident_pre_native import (
+    LOSS_PROFILE,
     MAX_REQUEST_BYTES,
     PROFILE,
     RETAINED,
@@ -46,6 +49,8 @@ class ServingIncidentPreNativeService:
             and u.serving_incidents.resolution(g["id"]) is None
         )
         incident, custody = incident["body"], custody["body"]
+        # Distinct closed loss scope; never coerce transport exit0 to terminal.
+        check(custody["custody"]["profile"] in {TERMINAL_CUSTODY_PROFILE, LOSS_CUSTODY_PROFILE})
         check(ServingIncidentCustodyService.current(plan, incident, custody))
         retired = u.serving_incidents.execution_retirement(g)
         quarantine = u.serving_incidents.launch_quarantine(g["binding"]["user_runtime"])
@@ -69,7 +74,9 @@ class ServingIncidentPreNativeService:
             )
             source = candidate["release_source"]
             scope = dict(
-                profile=PROFILE,
+                profile=LOSS_PROFILE
+                if original.get("terminal_status") == "OriginalTerminalLost"
+                else PROFILE,
                 incident_id=incident["id"],
                 request_sha256=digest(incident),
                 plan_sha256=plan["plan_sha256"],
@@ -109,7 +116,8 @@ class ServingIncidentPreNativeService:
         """Bounded non-acquisition, never termination inferred from absence.
 
         Complete original pre-effect bytes + positive write exclusion + original
-        terminal + original root and own-context result must ALL be present.
+        terminal (or separate original-terminal-loss qualification), original
+        root and own-context result must ALL be present.
         A runtime effect/slot cannot use this branch, regardless of Pod state.
         """
         check(cls.current(inputs, receipt))
@@ -135,13 +143,21 @@ class ServingIncidentPreNativeService:
                     host_sha256=digest(journal["scope"]["host"]),
                 )
             )
+        lost = any(n["scope"]["profile"] == LOSS_PROFILE for n in inputs)
         return dict(
-            profile="incident-pre-native-readmission-input-cut/v1",
+            profile="incident-original-terminal-loss-readmission-input-cut/v1"
+            if lost
+            else "incident-pre-native-readmission-input-cut/v1",
             plan_sha256=inputs[0]["scope"]["plan_sha256"],
             probe_id=receipt["id"],
             probe_receipt_sha256=digest(receipt),
             nodes=nodes,
             pre_native_non_acquisition_verified=True,
+            **(
+                {"original_terminal_loss": True, "original_terminal_verified": False}
+                if lost
+                else {}
+            ),
             kernel_transition_verified=False,
             current_native_fence_verified=False,
             **pending_authority(),

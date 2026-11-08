@@ -1,7 +1,7 @@
 """Incident intake in the existing immutable group journal; no accounting writes."""
 
 from gpu_platform_contracts import incident_pre_native as pre_native
-from gpu_platform_contracts.incident_custody import EVENT as CUSTODY_EVENT
+from gpu_platform_contracts.incident_custody import EVENTS as CUSTODY_EVENTS
 from gpu_platform_contracts.serving_incidents import (
     DRIVER_READ_EVENT,
     EVENT,
@@ -39,8 +39,8 @@ class ServingIncidents:
 
     def custody(self, group_id):
         return self.c.execute(
-            "SELECT body FROM control.serving_group_events WHERE group_id=%s AND kind=%s ORDER BY position DESC LIMIT 1",
-            (group_id, CUSTODY_EVENT),
+            "SELECT body FROM control.serving_group_events WHERE group_id=%s AND kind=ANY(%s) ORDER BY position DESC LIMIT 1",
+            (group_id, list(CUSTODY_EVENTS)),
         ).fetchone()
 
     def record_resolution(self, group_id, response):
@@ -351,7 +351,7 @@ class ServingIncidents:
                     EVENT,
                     REPLAN_EVENT,
                     DRIVER_READ_EVENT,
-                    CUSTODY_EVENT,
+                    *CUSTODY_EVENTS,
                     *pre_native.EVENTS,
                     *maintenance.EVENTS,
                     *reboot.EVENTS,
@@ -409,7 +409,7 @@ class ServingIncidents:
                 [
                     EVENT,
                     REPLAN_EVENT,
-                    CUSTODY_EVENT,
+                    *CUSTODY_EVENTS,
                     *pre_native.EVENTS,
                     DRIVER_READ_EVENT,
                     *maintenance.EVENTS,

@@ -3,6 +3,7 @@
 from gpu_platform_contracts.serving_incidents import ServingIncidentDriverInput
 
 PROFILE = "incident-pre-native-probe/v1"
+LOSS_PROFILE = "incident-original-terminal-loss-probe/v1"
 READ_PROFILE = "incident-pre-native-source-read/v1"
 READ_EVENT = "LostEvidencePreNativeReadDelegated"
 RETAINED = "LostEvidencePreNativeProbeRetained"

@@ -1,6 +1,25 @@
 # 04 남은 필수 작업과 완료 판정
 
-## 현재 바로 다음 — 2026-11-08 terminal 유실 복구·재시작 독립 제어
+## 현재 바로 다음 — 2026-11-08 유실 전용 경로의 공급·같은 사고 수용
+
+[최신 상태](../../design/status.md) · [별도 계약·근거](../../design/incident-original-terminal-loss.md) ·
+[검증](../../evidence/incident-original-terminal-loss-2026-11-08.json).
+terminal 유실 custody와 완전한 원래 pre-FIRST 자료/현재 쓰기 차단에 한정한 판정을 기존 중앙 소비자에 연결했다.
+기존 v1 종료 조건을 완화하지 않는다. HostIntent·runtime/청구·slot이 있으면 이 분기를 거절한다.
+현재 실제 양 holder Failed/DeadlineExceeded는 종료/반환 증거가 아니며 Spark 원래 terminal은 미확인이다.
+같은 c9fd 사고·중앙35·GPU2/Credit1,020μC Unknown/격리·retirement를 유지했다. 실제 공급/봉인/결정은 아직이다.
+관련14전체파일369수집/실행/통과·신규48·실패/오류/skip/중복0이며 전체 저장소 회귀는 아직이다.
+
+1. **검증된 변경 offline 공급→같은 c9fd 공식 복구**: 유실 custody, 원래 S1 launch 차단·실제 불변 봉인,
+   기존 source의 현재 자기 context 결과, 별도 계정의 기존 원자 사고 결정을 수용한다.
+   새 source/새 원문으로 과거를 소급 증명하거나 임의 SQL/timeout으로 해제하지 않는다.
+2. **kubelet 재시작 독립 제어 수명/응답 보존**을 로컬 실패/경쟁/재시작과 실제 GPU 없는 시험으로 먼저 수용한다.
+   종료가 유실된 같은 owner를 새로 생성/adopt하지 않는다. argv 음성 검사는 독립성 수용이 아니다.
+3. 그 뒤 정상 사용자 GPU·독립 raw/headACK·양의 종료/차단·비영 정산 P1-O2/O3→지원 P1→
+   같은 설치 offline/TLS/분리DB/공식 API·CLI·worker P2→비영 복원/RPO·RTO/고정RC·전체 회귀 P3다.
+   선택 기능·불필요한 driver/reset/source 회전은 추가하지 않는다. 아래는 이전 증분이다.
+
+## 직전 — 2026-11-08 terminal 유실 복구·재시작 독립 제어
 
 [최신 상태](../../design/status.md) · [계약·실제/로컬](../../design/route-interruption-control.md) ·
 [검증](../../evidence/route-interruption-control-2026-11-08.json).

@@ -13,7 +13,7 @@ import stat
 from pathlib import Path
 from uuid import UUID
 
-from gpu_platform_contracts.incident_custody import PreNativeCustody
+from gpu_platform_contracts.incident_custody import parse_custody
 from gpu_platform_contracts.serving_incidents import pending_authority
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.node_observation import sha, shape, uuid
@@ -124,7 +124,7 @@ def _body(header, view, original_ready):
         receipt["historical_reference_only"] is True and receipt["artifact_bytes_verified"] is False
     )
     check(all(receipt[k] is False for k in pending_authority()))
-    custody = PreNativeCustody.model_validate(receipt["custody"]).model_dump(mode="json")
+    custody = parse_custody(receipt["custody"]).model_dump(mode="json")
     check(receipt["custody_sha256"] == digest(custody))
     check(custody["group_id"] == retirement["group_id"] == request["target"]["group_id"])
     check(custody["attempt_id"] == retirement["attempt_id"] == request["target"]["attempt_id"])

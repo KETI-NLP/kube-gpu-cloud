@@ -2,7 +2,12 @@
 
 from uuid import uuid4
 
-from gpu_platform_contracts.incident_custody import EVENT, IncidentCustodyInput
+from gpu_platform_contracts.incident_custody import (
+    EVENT,
+    LOST_EVENT,
+    LOST_PROFILE,
+    IncidentCustodyInput,
+)
 from gpu_platform_contracts.serving_incidents import pending_authority
 from gpu_platform_evidence import canonical, digest
 
@@ -99,7 +104,9 @@ class ServingIncidentCustodyService:
                     **pending_authority(),
                 )
             )
-            u.serving_groups.event(g["id"], EVENT, response)
+            u.serving_groups.event(
+                g["id"], LOST_EVENT if custody["profile"] == LOST_PROFILE else EVENT, response
+            )
             u.operations.audit(
                 actor,
                 d["project_id"],

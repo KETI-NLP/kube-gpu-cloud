@@ -1,10 +1,11 @@
 """Complete pre-effect original bytes + positive durable writer exclusion.
 
-Not an empty-journal shortcut: this closed profile requires the original
-bootstrap declaration, original positive terminal artifact, original complete
-SQLite bytes, exact root inode and the source's current kernel fence witness.
-Only its dedicated final consumer may derive bounded non-acquisition. It never
-proves termination of a runtime which issued even one host intent.
+Not an empty-journal shortcut: both closed profiles require the original
+bootstrap declaration, complete SQLite bytes, exact root inode and current
+kernel fence witness. Legacy v1 additionally requires the positive terminal;
+the explicit loss profile never manufactures one. Their dedicated final
+consumer may derive bounded non-acquisition, not termination of any runtime
+which issued even one host intent.
 """
 
 import base64
@@ -17,6 +18,8 @@ from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.node_observation import ZERO, require, shape
 
 PROFILE = "incident-pre-native-non-acquisition-input/v1"
+LOSS_PROFILE = "incident-original-terminal-loss-non-acquisition-input/v1"
+LOSS_KIND = "OriginalTerminalLossNonAcquisitionQualified"
 
 
 def unpack(value, limit):
@@ -84,18 +87,15 @@ def header(raw):
         raise ValueError("IncidentOriginalS1Invalid") from None
 
 
-def validate(value, binding, fence):
-    shape(value, "profile ready_base64 terminal_base64 S1_base64 native_root")
-    require(value["profile"] == PROFILE)
+def original_store(value, binding, fence):
+    """Complete original pre-FIRST store, never absence of later telemetry."""
     original = binding["original"]
     ready_raw = unpack(value["ready_base64"], 65536)
-    terminal_raw = unpack(value["terminal_base64"], 16384)
     raw = unpack(value["S1_base64"], 65536)
     require(hashlib.sha256(ready_raw).hexdigest() == original["bootstrap_ready_sha256"])
-    require(hashlib.sha256(terminal_raw).hexdigest() == original["terminal_artifact_sha256"])
     require(hashlib.sha256(raw).hexdigest() == original["S1_metadata_sha256"])
     require(len(raw) == original["S1_metadata_bytes"])
-    ready, terminal, scope = document(ready_raw), document(terminal_raw), header(raw)
+    ready, scope = document(ready_raw), header(raw)
     shape(scope, "attempt_id manifest_digest cluster_uid node_uid boot_id host_bootstrap")
     require(digest(scope) == original["S1_header_sha256"])
     require(scope["attempt_id"] == original["native_attempt_id"])
@@ -175,6 +175,17 @@ def validate(value, binding, fence):
     require(template["execution"]["native"]["root"] == root["path"])
     require(template["execution"]["native"]["root_pin"] == pin)
     require(originals["original_child_images_prepared_before_reserve"] is True)
+    return ready, target, root
+
+
+def validate(value, binding, fence):
+    shape(value, "profile ready_base64 terminal_base64 S1_base64 native_root")
+    require(value["profile"] == PROFILE)
+    original = binding["original"]
+    terminal_raw = unpack(value["terminal_base64"], 16384)
+    require(hashlib.sha256(terminal_raw).hexdigest() == original["terminal_artifact_sha256"])
+    _, target, root = original_store(value, binding, fence)
+    terminal = document(terminal_raw)
     row = terminal[original["node"]["name"]]
     shape(row, "GPU_return_or_settlement record terminal_exit_code")
     require(
@@ -192,4 +203,52 @@ def validate(value, binding, fence):
         original_terminal_sha256=original["terminal_artifact_sha256"],
         current_fence_sha256=digest(fence),
         native_root_sha256=digest(root),
+    )
+
+
+def validate_loss(value, binding, fence):
+    """No original terminal claim: a distinct bounded non-acquisition proof.
+
+    Host installation journals FIRST intent under the same writer lock before
+    any host effect. Complete original zero-head bytes plus positive current
+    immutable/write-denied exclusion close that path. An existing host intent,
+    dirty original root or any runtime/slot exposure must use full maintenance,
+    not this profile. Holder identity only correlates the original scope.
+    """
+    from gpu_platform_contracts.incident_custody import LostOriginalTerminal
+    from gpu_platform_contracts.incident_pre_native import LOSS_PROFILE as PROBE_PROFILE
+
+    shape(value, "profile ready_base64 S1_base64 native_root original_terminal_status")
+    require(value["profile"] == LOSS_PROFILE and binding["profile"] == PROBE_PROFILE)
+    original = LostOriginalTerminal.model_validate(binding["original"]).model_dump(mode="json")
+    require(original == binding["original"])
+    require(value["original_terminal_status"] == original["terminal_status"])
+    ready, target, root = original_store(value, binding, fence)
+    holder = original["original_holder"]
+    require(holder["namespace"] == target["system_namespace"])
+    require(holder["namespace_uid"] == target["system_namespace_uid"])
+    actor = ready["originals"]["actor"]
+    require(actor["boot_id"] == binding["boot_id"] and actor["cgroup"] == holder["cgroup"])
+    uid, cid = holder["pod_uid"].replace("-", "_"), holder["container_id"].split("://")[1]
+    parts = holder["cgroup"].split("/")
+    require(parts[-1] == "cri-containerd-" + cid + ".scope")
+    require(parts[-2].startswith("kubepods") and parts[-2].endswith("pod" + uid + ".slice"))
+    return dict(
+        profile=LOSS_PROFILE,
+        bootstrap_target=target,
+        original_S1_sha256=original["S1_metadata_sha256"],
+        original_terminal_status="OriginalTerminalLost",
+        original_terminal_verified=False,
+        current_fence_sha256=digest(fence),
+        native_root_sha256=digest(root),
+    )
+
+
+def qualification(value, binding, fence):
+    from gpu_platform_contracts.incident_pre_native import LOSS_PROFILE as PROBE_PROFILE
+
+    return (
+        validate_loss(value, binding, fence)
+        if binding["profile"] == PROBE_PROFILE
+        else validate(value, binding, fence)
     )

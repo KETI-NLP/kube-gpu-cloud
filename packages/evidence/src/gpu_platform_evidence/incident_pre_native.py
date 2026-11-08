@@ -2,8 +2,8 @@
 
 import re
 
-from gpu_platform_contracts.incident_custody import OriginalNodeCustody
-from gpu_platform_contracts.incident_pre_native import MAX_JOURNAL_BYTES, PROFILE
+from gpu_platform_contracts.incident_custody import LostOriginalTerminal, OriginalNodeCustody
+from gpu_platform_contracts.incident_pre_native import LOSS_PROFILE, MAX_JOURNAL_BYTES, PROFILE
 from gpu_platform_contracts.serving_incidents import pending_authority
 
 from gpu_platform_evidence import canonical, digest
@@ -27,7 +27,7 @@ BASE = (
 
 def inputs(value):
     shape(value, BASE)
-    require(value["profile"] == PROFILE)
+    require(value["profile"] in {PROFILE, LOSS_PROFILE})
     for k in (
         "incident_id",
         "custody_id",
@@ -49,7 +49,8 @@ def inputs(value):
     ):
         sha(value[k])
     require(type(value["source_revision"]) is int and value["source_revision"] > 0)
-    original = OriginalNodeCustody.model_validate(value["original"]).model_dump(mode="json")
+    model = LostOriginalTerminal if value["profile"] == LOSS_PROFILE else OriginalNodeCustody
+    original = model.model_validate(value["original"]).model_dump(mode="json")
     require(original == value["original"])
     require(
         original["node"]["uid"] == value["node_uid"] and original["boot_id"] == value["boot_id"]
@@ -198,8 +199,8 @@ def replay(bundle, binding, journal_key, expected_head=None):
             require(body["kind"] == "PreNativeProbeCompleted")
             probe = driver.result(body["payload"], driver_binding(binding))
         else:
-            require(body["kind"] == "PreNativeNonAcquisitionQualified")
-            qualified = closure.validate(body["payload"], binding, observed)
+            require(body["kind"] == qualification_kind(binding))
+            qualified = closure.qualification(body["payload"], binding, observed)
         head, last_ns = digest(record), body["observed_ns"]
     if expected_head is not None:
         require(head == expected_head)
@@ -213,4 +214,12 @@ def replay(bundle, binding, journal_key, expected_head=None):
         accounting_eligible=False,
         release_verified=False,
         execution_enabled=False,
+    )
+
+
+def qualification_kind(binding):
+    return (
+        closure.LOSS_KIND
+        if binding["profile"] == LOSS_PROFILE
+        else "PreNativeNonAcquisitionQualified"
     )

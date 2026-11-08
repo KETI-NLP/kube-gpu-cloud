@@ -1,5 +1,24 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## 2026-11-08 종료 응답 유실의 명시적 계약·제한된 비취득 검증
+
+[계약·실제/로컬·다음](../../design/incident-original-terminal-loss.md) · [측정 결과](../../evidence/incident-original-terminal-loss-2026-11-08.json).
+관련14전체파일 **369수집/369실행/369통과**·신규48·실패/오류/skip/중복0·경고2·790.40초다.
+초기48수집/45통과/3실패는 TEST 현재 권한/CAS 순서 예상값, 초기 적격95수집/94통과/1실패는
+현재 source가 없는 forensic fixture 예상값 오류다. 제품 검사를 완화하지 않고 보정했다.
+미출시 holder 실험이 포함된 중간369 및 직전477은 최종 수에 합산하지 않는다.
+새 `/tmp` PG 종료·고정 소스·Ruff/format12·mypy10·SQL68/lock/원본11/동결45/내구92·보존35DB 비기동을 확인했다.
+신규 `test_incident_terminal_loss.py`는 기존 API/CLI와 새 /tmp PG에서 명시적 유실 참조·현재 권한·CAS·
+불변 event·멱등 재생·경쟁·감사 rollback·contributor 제외와 원래 S1 launch 거절을 검증한다.
+`test_incident_terminal_loss_qualification.py`는 원문/서명/현재 writer 배제·혼합 cohort의 별도 mode,
+HostIntent/오염 root/변조/권한 철회/호출 결과 Unknown 거절, metadata-only 재시작과 기존 중앙 원자 결정을 시험한다.
+기존 custody/retirement/immutable/probe/최종 결정·slot/경쟁 전체파일을 함께 회귀한다.
+실제 로컬 SQLite·파일/read lease·서명·PG/HTTP를 사용하지만 immutable/kernel/host/CUDA/Kubernetes 양성 응답은 TEST다.
+이를 현재 실제 Spark 종료·GPU 반환/수용·사고 종결로 사용하지 않는다.
+전체 수집과 실제 실행/통과 수·초기 실패와 최종 결과는 연결된 검증 자료에서 분리한다. 전체 저장소 회귀는 아직이다.
+실제 현재 확인은 같은 설치/holder UID·공식 GET·읽기 전용 중앙35 대조뿐이며 보류/원장·source/노드를 바꾸지 않았다.
+다음 시험은 변경 공급 뒤 같은 c9fd 복구와 kubelet 독립 제어 통신의 GPU 없는 수명이다. 아래는 이전 이력이다.
+
 ## 2026-11-08 route 보존·cleanup-only·kubelet 종속 통신 거절
 
 [계약·실제 범위·다음](../../design/route-interruption-control.md) · [검증](../../evidence/route-interruption-control-2026-11-08.json).
