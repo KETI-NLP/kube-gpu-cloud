@@ -3,13 +3,23 @@
 from __future__ import annotations
 
 import argparse
+import copy
 import hashlib
 import json
 import os
-import stat
+import sys
 from collections import defaultdict
 from pathlib import Path
 from uuid import UUID
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from scripts.runtime_evidence_directory import (  # noqa: E402
+    create_directory,
+    current_directory,
+    directory_pin,
+)
 
 SAFE = set("abcdefghijklmnopqrstuvwxyz0123456789-.")
 
@@ -32,16 +42,7 @@ def name(value: str) -> str:
 
 
 def private_directory(path: Path) -> Path:
-    check(path.is_absolute() and path.is_relative_to(Path("/tmp")), "private /tmp output required")
-    path.mkdir(mode=0o700, parents=False, exist_ok=False)
-    info = path.stat()
-    check(
-        stat.S_ISDIR(info.st_mode)
-        and info.st_uid == os.geteuid()
-        and stat.S_IMODE(info.st_mode) == 0o700,
-        "owner-private output required",
-    )
-    return path
+    return create_directory(path)  # Explicit private durable parent, not /tmp-only custody.
 
 
 def write_new(path: Path, value: bytes) -> None:
@@ -367,7 +368,88 @@ def _member_reads(args) -> dict:
     return {**receipt, "receipt_sha256": hashlib.sha256(receipt_raw).hexdigest()}
 
 
+def _executor_read_bundle(args) -> dict:
+    """The two existing GET-only plans, never a combined/apply authority."""
+    args = copy.deepcopy(args)  # Both children consume the same explicit input snapshot.
+    check(
+        getattr(args, "member_graph_only", False) is True
+        and type(getattr(args, "runtime_class", None)) is str
+        and type(getattr(args, "infrastructure_namespace", None)) is str,
+        "executor bundle requires explicit member, RuntimeClass and infrastructure pins",
+    )
+    output = private_directory(Path(args.output_directory))
+    root_pin = directory_pin(output)
+    children = []
+    for part in ("members", "infrastructure"):
+        current_directory(output, root_pin)
+        values = copy.deepcopy(args)
+        values.executor_read_bundle = False
+        values.output_directory = str(output / part)
+        if part == "members":
+            values.infrastructure_namespace = None
+            values.infrastructure_pod = []
+            values.infrastructure_daemonset = []
+        else:
+            values.runtime_class = None
+        result = _member_reads(values)  # Same v3/v4 policy and existing downstream verifier.
+        check(len(result["objects"]) == 4, "exact executor read plan required")
+        child = output / part
+        fd = os.open(child, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        try:
+            child_pin = directory_pin(child)
+            info = os.fstat(fd)
+            check(
+                (info.st_dev, info.st_ino, info.st_uid, info.st_mode) == child_pin,
+                "executor read directory changed",
+            )
+            os.fsync(fd)
+            current_directory(child, child_pin)
+        finally:
+            os.close(fd)
+        children.append(
+            dict(
+                directory=part,
+                contract=result["contract"],
+                receipt_sha256=result["receipt_sha256"],
+                manifest_sha256=result["manifest_sha256"],
+                objects=4,
+            )
+        )
+    current_directory(output, root_pin)
+    receipt = dict(
+        contract="gpu-platform-executor-read-install-plans/v1",
+        plans=children,
+        cluster_uid=result["cluster_uid"],
+        execution_namespace=result["execution_namespace"],
+        execution_namespace_uid=result["execution_namespace_uid"],
+        service_account=result["route_service_account"],
+        service_account_uid=result["route_service_account_uid"],
+        objects=8,
+        actual_apply_performed=False,
+        current_authorization_verified=False,
+        execution_or_release_or_accounting_authority=False,
+    )
+    raw = json.dumps(receipt, sort_keys=True, separators=(",", ":")).encode() + b"\n"
+    write_new(output / "executor-read-plans.json", raw)  # Last: absence means incomplete.
+    fd = os.open(output, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        info = os.fstat(fd)
+        check(
+            (info.st_dev, info.st_ino, info.st_uid, info.st_mode) == root_pin,
+            "executor read directory changed",
+        )
+        os.fsync(fd)
+        current_directory(output, root_pin)
+    finally:
+        os.close(fd)
+    return {**receipt, "receipt_sha256": hashlib.sha256(raw).hexdigest()}
+
+
 def render(args) -> dict:
+    bundle = getattr(args, "executor_read_bundle", False)
+    check(type(bundle) is bool, "explicit executor read bundle selection required")
+    if bundle:
+        return _executor_read_bundle(args)
     member_reads = getattr(args, "member_graph_only", False)
     check(type(member_reads) is bool, "explicit member read selection required")
     if member_reads:
@@ -705,6 +787,7 @@ def main() -> None:
     parser.add_argument("--consumer-identity-names", action="store_true")
     parser.add_argument("--runtime-class", metavar="NAME=UID")
     parser.add_argument("--member-graph-only", action="store_true")
+    parser.add_argument("--executor-read-bundle", action="store_true")
     parser.add_argument("--infrastructure-namespace", metavar="NAME=UID")
     parser.add_argument(
         "--infrastructure-pod", action="append", default=[], metavar="NAMESPACE/NAME=UID"

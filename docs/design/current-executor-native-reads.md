@@ -1,5 +1,8 @@
 # 현재 실행 계정의 예약 전 조회 권한 수용
 
+후속 로컬 공식화: [두 기존 계획 단일 렌더·durable 보존·설치/재개 runbook](executor-read-install-plans.md).
+관련250통과/신규23부분집합이며 아래 실제8권한 설치를 반복한 것이 아니다. 같은 설치 전체 P2 수용은 여전히 남는다.
+
 2026-11-07 · 제품 `5ec9cace` / v0.829 후속 / schema068.
 [현재 상태](status.md) · [기존 설치](original-operating-control-installation.md) ·
 [검증](../evidence/current-executor-native-reads-2026-11-07.json).

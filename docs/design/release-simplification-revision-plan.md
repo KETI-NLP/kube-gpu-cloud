@@ -2,6 +2,10 @@
 
 ## 현재 착수점 — 2026-11-08
 
+[필수 실행 계정 두 조회 계획](executor-read-install-plans.md)의 공식 조립·durable 출력/기존 설치 순서를 관련250통과로 검증했다.
+실제 metadata에서 Spark Rancher2/Longhorn14와 제품5개 workstation1 배치를 확인했지만 서비스/권한 변경0이다.
+P2 독립 준비이며 실제 다음은 관리 실행 수단·kubelet 한정 영향/원복→GPU 없는 SSH 수명 수용이다. 아래469는 직전 증분이다.
+
 [보존 응답의 공식 재시작 검사](retained-installer-stream-inspection.md)·내구 claim/terminal 결합·소비 연결 재사용 차단을 관련469통과로 수용했다.
 로컬 신규48부분집합이며 실제 SSH/kubelet/GPU·전체 회귀는 아니다. 다음은 관리 실행 수단에서 GPU 없는 실제 재시작 수용이다.
 아래421과 당시 다음은 이전 증분이다. 첫 배포판 종료 조건과 정상 P1→같은P2/P3 순서는 유지한다.

@@ -1,5 +1,17 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## 2026-11-08 실행 계정 두 조회 계획의 공식 조립·설치 호환
+
+[정확한 범위·CLI·실패 후 재개](../../design/executor-read-install-plans.md) · [증거](../../evidence/executor-read-install-plans-2026-11-08.json).
+관련10전체 **250수집/250실행/250통과**·신규23부분집합·실패/오류/skip/중복0·경고2·pytest404.54초/runner405.98초다.
+집중23/초기23 중22통과1실패/직전469는 더하지 않는다. 초기 실패는 기존 자기 namespace StatefulSet GET의 TEST 단언 오류였다.
+기존 v3/v4 정책/8객체를 canonical verifier와 대조하고 같은 snapshot·공식 CLI·실제 비-/tmp 디스크·배타 경쟁·부분 저장 실패와
+기존 owner 설치/현재 권한·원래 원장 재개/추가POST0·중앙 scope 회계 불변을 로컬 TEST로 검증했다.
+새 `/tmp` PG 두 실행 모두 종료·제거·보존35DB 비기동·Ruff/format2/mypy1·보호자료/이전 audit와 이번34참조를 확인했다.
+실제 영향 metadata CLI6회 중5 exit0/초기 JSONPath 형식 오류1회이며132행·기존2노드 UID/boot·Ready를 확인했다.
+Secret/exec/root/sudo·RBAC/host/서비스/DB/GPU 변경0이다. 실제 재시작 생존·정상 GPU/비영 정산·같은 설치 P2/전체 P3 수용은 아니다.
+다음 실제 시험은 관리 실행 수단·kubelet 한정 영향/원복 확인 뒤 GPU 없는 원래 SSH 제어 수명이다. Rancher 이동/접근 우회는 하지 않는다.
+
 ## 2026-11-08 보존 응답의 공식 재시작 검사
 
 [계약·CLI·결과 해석](../../design/retained-installer-stream-inspection.md) · [증거](../../evidence/retained-installer-stream-inspection-2026-11-08.json).

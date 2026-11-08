@@ -2,6 +2,14 @@
 
 ## 현재 바로 다음 — 2026-11-08 실제 독립 제어 수명 수용
 
+[필수 조회 계획 공식화·운영 명령](../../design/executor-read-install-plans.md) ·
+[이번 검증](../../evidence/executor-read-install-plans-2026-11-08.json): 기존 member/infrastructure 두 계획8객체를 같은 입력으로 렌더하고
+기존 owner 설치/재개/철회를 재사용하도록 공식 순서를 연결했다. 로컬 관련10전체250수집/실행/통과·신규23부분집합이다.
+durable 비-/tmp 출력과 실패/경쟁·재개/원자 회계 보존을 검증했으며 실제8권한 설치는 반복하지 않았다.
+현재 metadata132행에서 Spark Rancher2/Longhorn14·현재 제품5개 workstation1 배치를 확인했다. Secret/exec/host/서비스/DB/GPU 변경0이다.
+P2 독립 준비만 진전했으며 아래 실제 P1 우선 순서는 같다. 관리 실행 수단·kubelet 한정 영향/원복→실제 GPU 없는 수명 수용이 다음이다.
+기존 접근 거절을 우회하거나 Rancher를 옮기지 않는다. 아래469는 직전 후보 결과이며250과 합산하지 않는다.
+
 [최신 상태](../../design/status.md) · [재시작 검사·운영 방법](../../design/retained-installer-stream-inspection.md) ·
 [검증](../../evidence/retained-installer-stream-inspection-2026-11-08.json).
 원래 입력 전달 전 stream claim·응답 목록/terminal 결합과 공식 읽기 전용 검사 CLI를 구현했다.

@@ -1,6 +1,23 @@
 # 공용 GPU 플랫폼 현재 개발 상태
 
-## 현재 — 2026-11-08 보존 응답 재시작 검사·제어 연결 재사용 차단
+## 현재 — 2026-11-08 필수 실행 계정 조회 계획 공식화·실제 영향 읽기
+
+[기존 두 계획·공식 운영 명령](executor-read-install-plans.md) · [검증](../evidence/executor-read-install-plans-2026-11-08.json).
+실제 누락 이력의 member v3/infrastructure v4를 기존 renderer의 단일 옵션으로 생성하도록 연결했다.
+같은 입력 snapshot의 두 기존4객체 계획이며 GET 범위는 그대로다. 자기 namespace StatefulSet GET 외에는 이름 한정이다.
+기존 비공개 directory helper로 durable 비-/tmp 출력·배타 생성/부분 실패·재사용 거절을 연결했다.
+설치/현재 권한/재개/UID 철회는 기존 owner 원장을 재사용한다. 새 RBAC 정책·회계기·실제 설치는 없다.
+관련10전체파일 **250수집/250실행/250통과**·신규23부분집합·실패/오류/skip/중복0·경고2·pytest404.54초/runner405.98초다.
+초기23/22통과/1실패는 위 StatefulSet GET 단언 오류였고 정책 변경 없이 수정했다. 집중23/직전469 미합산·전체 회귀는 아직이다.
+새 `/tmp` PG 종료·제거·Ruff/format2/mypy1·SQL68/lock/원본11/동결45/내구92·보존35DB 비기동·이전 audit와 이번34참조를 확인했다.
+실제 metadata-only CLI6회 중5 exit0/출력 형식 오류1은 실패 suffix만 수정했다. 두 노드 UID/boot·Ready와 Pod metadata132행을 확인했다.
+Spark에 Rancher2/Longhorn14, 현재 제품 API/worker2/OIDC/DB5개는 workstation1에 있다. 배치/Ready는 스토리지 건강이나 재시작 안전 증명이 아니다.
+Secret/exec/sudo/root·RBAC/host/서비스/DB/GPU 변경0이다. Rancher 이동이나 노드/RKE2 재시작을 실행하지 않았다.
+다음은 **명시된 관리 실행 수단·kubelet 한정 영향/원복 확인→같은 원래 SSH의 GPU 없는 실제 재시작 수용**이다.
+접근 거절을 우회하지 않으며 그 전 새 사용자 GPU는 실행하지 않는다. 정상 P1→같은 설치 P2(이 절차 실제 수용 포함)→P3/비영 복원·RC·전체 회귀는 남는다.
+첫 배포판은 **미완료**다. 아래는 이전 증분이다.
+
+## 직전 — 2026-11-08 보존 응답 재시작 검사·제어 연결 재사용 차단
 
 [계약·운영 방법](retained-installer-stream-inspection.md) · [검증](../evidence/retained-installer-stream-inspection-2026-11-08.json).
 입력 전달 전 내구 stream intent와 원래 응답 목록/terminal 결합을 추가하고 소비한 store의 다른 child 재사용을 막았다.

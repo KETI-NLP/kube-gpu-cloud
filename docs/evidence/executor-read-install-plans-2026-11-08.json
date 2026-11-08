@@ -1,0 +1,79 @@
+{
+  "profile": "executor-read-install-plans-evidence/v1",
+  "date": "2026-11-08",
+  "base_commit": "e3784d9d3d5587ad263455b465a54bd19bb30c05",
+  "first_release_complete": false,
+  "implementation": {
+    "official_renderer_option": "--member-graph-only --executor-read-bundle",
+    "existing_member_v3_and_infrastructure_v4_policies": true,
+    "same_explicit_input_snapshot_for_both_plans": true,
+    "objects": 8,
+    "new_cluster_policy_privileges": false,
+    "GET_only_with_existing_own_namespace_StatefulSet_GET": true,
+    "durable_non_tmp_private_parent_via_existing_directory_helper": true,
+    "exclusive_private_files_fsync_and_directory_identity_checks": true,
+    "partial_outputs_preserved_and_same_output_retry_rejected": true,
+    "marker_presence_is_not_fsync_success_or_authority": true,
+    "existing_owner_current_recheck_install_replay_verify_revoke_reused": true,
+    "new_accountant_or_central_accounting_change": false,
+    "actual_apply_or_execution_or_release_or_accounting_authority": false
+  },
+  "local_tests": {
+    "whole_files": 10,
+    "collected": 250,
+    "executed": 250,
+    "passed": 250,
+    "new_cases_subset": 23,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duplicates": 0,
+    "warnings": 2,
+    "pytest_seconds": 404.54,
+    "runner_seconds": 405.98,
+    "focus_collected_executed_passed": 23,
+    "focus_and_prior469_not_added": true,
+    "initial_focus23_pass22_fail1": "TEST incorrectly required resourceNames on existing own-namespace StatefulSet GET; policy unchanged and assertion corrected",
+    "fresh_tmp_PostgreSQL_stopped_removed_and_retained35DB_not_started": true,
+    "real_local_non_tmp_file_IO_CLI_and_concurrent_render": true,
+    "TEST_cluster_owner_install_reopen_replay_with_unchanged_scope_accounting": true,
+    "fixed_source_and_JUnit_collected_ids_match": true,
+    "ruff_format_files": 2,
+    "mypy_source_files": 1,
+    "whole_repository_regression": false
+  },
+  "actual_metadata_only_impact_read": {
+    "current_subject_cluster_UID_and_two_node_UID_boot_Ready_confirmed": true,
+    "pod_metadata_rows": 132,
+    "workstation1_pods": 54,
+    "Spark_pods": 43,
+    "Spark_Rancher_pods": 2,
+    "Spark_Rancher_Running_Ready_and_restart1_each": true,
+    "Spark_Longhorn_pods": 14,
+    "current_release_r2_API_workers2_OIDC_DB_pods_on_workstation1": 5,
+    "CLI_calls_not_HTTP_request_count": 6,
+    "successful_exit0": 5,
+    "initial_Pod_JSONPath_format_error": 1,
+    "failed_format_suffix_only_corrected": true,
+    "Secret_reads_or_remote_exec_sudo_root_attempts": 0,
+    "RBAC_host_service_database_or_GPU_changes": 0,
+    "Rancher_move_reboot_RKE2_or_kubelet_restart": false,
+    "storage_health_or_actual_restart_survival_proven": false
+  },
+  "preservation": {
+    "SQL001_068_uv_lock_original11_frozen45_durable92_retained35DB": true,
+    "prior_audits173_57_28_preserved": true,
+    "prior_incident_resolution_and_Unknown_history_not_reopened": true,
+    "remote_source_and_S1_untouched": true
+  },
+  "private_evidence": {
+    "directory": ".local/regression-evidence/executor-read-install-plans-20261108.zHb7eK27",
+    "references": 34,
+    "audit_sha256": "c00121ab7f821b47205dcb3dc1200522cec3479bcc9364b8f2ada457e3c5395c"
+  },
+  "next": [
+    "Confirm explicit management execution and bounded kubelet-only impact/rollback; no root-path bypass or Rancher relocation",
+    "Actual same-original-SSH GPU-free restart acceptance before new user GPU",
+    "Normal same-ID GPU/nonzero settlement and supported P1, same-installation P2 including these plans, nonzero restore/fixed RC/full regression P3"
+  ]
+}
