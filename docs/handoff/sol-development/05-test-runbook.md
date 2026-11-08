@@ -1,5 +1,17 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## 2026-11-08 route mount 경계·활성화 실패 응답
+
+[현재 계약·실제·다음](../../design/route-mount-activation.md) · [검증](../../evidence/route-mount-activation-2026-11-08.json).
+관련14전체파일536수집/실행/통과·신규31·실패/오류/skip/중복0·경고2·148.76초다.
+신규 `tests/test_runtime_original_route_activation.py`는 종료값/JSON·출력 비노출·단회 호출·canonical UUID,
+정확한 host 하위 디렉터리의 실제 원래 inode/link/보존과 실제 pipe의 TEST cleanup을 검증한다.
+기존 route/transition/first driver/port/startup/capture/diagnostic/operating/관측/경로 시험 전체파일을 포함한다.
+새 `/tmp` PG 종료·고정 소스·Ruff/format2·mypy1·보존35DB 비기동을 확인했다. 이전488 등은 미합산이다.
+실제 같은 holder의 EXDEV18/같은-mount 원래 inode 시험은 기존 route·설정·서비스/GPU/DB를 건드리지 않았고 자기 fixture만 정리했다.
+실제 cafe3는 아직 원래 프로세스/IO를 유지하며 공식 접수만 완료했다. 로컬 TEST cleanup을 현재 원복·반환·정산 수용으로 표시하지 않는다.
+전체 회귀는 아직이며 다음은 현재 같은 원래 실행의 제한된 공식 복구다. 아래는 이전 증분 이력이다.
+
 ## 2026-11-08 runtime 경로 예약 전 교차 검증
 
 [계약·실제/로컬·다음](../../design/runtime-path-preflight.md) · [검증](../../evidence/runtime-path-preflight-2026-11-08.json).

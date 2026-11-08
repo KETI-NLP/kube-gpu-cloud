@@ -1,5 +1,13 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## 현재 route 발행 실패와 같은 원래 복구 — 2026-11-08
+
+[현재 범위·근거·다음](route-mount-activation.md). 양 bind/Ready3회 뒤 실제 mount 경계 EXDEV를 별도 재현했다.
+새 frame의 같은-mount 저장/정상 FAILED 응답을 관련536통과로 검증했지만 현재 거절된 원래 port에는 적용하지 않았다.
+사고c9fd7a63은 접수/영구 retirement·node 격리만 완료했고 GPU2/Credit1,020μC는 유지한다.
+이번 같은 원래 실행의 제한된 공식 원복·종결을 먼저 구현·수용한다. 원문/실행 owner를 잃거나 flag 초기화/임의 SQL로 우회하지 않는다.
+그 뒤 정상 GPU/비영 정산 P1→지원 P1→동일P2/P3다. 선택 기능 없이 전체 목표를 유지한다. 아래는 이전 이력이다.
+
 ## 현재 runtime 경로 사전검사 — 2026-11-08
 
 [원인·계약·검증](runtime-path-preflight.md). 잘못된 독립 upstream 소켓 선언을 실제 bind 전에 교차 검사한다.

@@ -502,6 +502,40 @@ def first_runtime_config(value):
     return raw
 
 
+def original_route_directory(host, attempt_id):
+    """Keep the original body and published leaf on the SAME approved mount.
+
+    Equal st_dev does not make hard links across bind mounts possible. This
+    private directory contains no .conf leaves and does not select a new host
+    mount, grant, route, source or runtime owner. Old histories are not moved.
+    """
+    from gpu_platform_agent.scoped_runc import path_parts
+
+    stage_check(type(attempt_id) is str and str(UUID(attempt_id)) == attempt_id)
+    host = Path(host)
+    path_parts(str(host))
+    return host / (".gpu-platform-route-" + attempt_id)
+
+
+def activate_original(driver):
+    """A declared command failure uses the existing FAILED reply, not success.
+
+    Never return captured stdout on failure. The enclosing original frame
+    retains all custody and sends its usual bounded failure response. This
+    does not retry activation or prove that its partial effects were absent.
+    """
+    import io
+    from contextlib import redirect_stdout
+
+    output = io.StringIO()
+    with redirect_stdout(output):
+        rc = driver.activate()
+    stage_check(type(rc) is int and rc == 0)
+    transition = json.loads(output.getvalue())
+    stage_check(type(transition) is dict)
+    return dict(exit_code=0, transition=transition)
+
+
 def rebuild_original_kubelet_template(document, facts):
     """Reauthor generated fields without erasing independent mount policy.
 
@@ -1425,8 +1459,6 @@ def _main(v, stage_fd, stage_pin):
      credential/FD adoption, retries, release/accounting or new process discovery.
      """
         import copy
-        import io
-        from contextlib import redirect_stdout
 
         from gpu_platform_agent.runtime_gpu_host_bootstrap import OriginalGPUNodeBootstrap
         from gpu_platform_agent.runtime_kubelet_command import (
@@ -1445,7 +1477,7 @@ def _main(v, stage_fd, stage_pin):
         )
         Driver = driver_namespace["OriginalFirstKubelet"]
         listener = str(prefix / "state" / ("k-" + UUID(v["attempt_id"]).hex[:16] + ".sock"))
-        route_directory = prefix / "state/journal" / ("route-" + v["attempt_id"])
+        route_directory = original_route_directory(HOST, v["attempt_id"])
         normal = OriginalGPUNodeBootstrap(decl, startup["bootstrap_credentials"])
         normal.current()
         current()
@@ -1605,14 +1637,7 @@ def _main(v, stage_fd, stage_pin):
                     elif op == "activate":
                         assert driver is not None
                         bootstrap_journal.current(require_empty=True)
-                        output = io.StringIO()
-                        with redirect_stdout(output):
-                            rc = driver.activate()
-                        answer(
-                            op,
-                            exit_code=rc,
-                            transition=json.loads(output.getvalue()) if rc == 0 else None,
-                        )
+                        answer(op, **activate_original(driver))
                     elif op == "observe-activation":
                         assert driver is not None
                         answer(op, transition=driver.observe_activation())

@@ -1,6 +1,26 @@
 # 04 남은 필수 작업과 완료 판정
 
-## 현재 바로 다음 — 2026-11-08 runtime 경로 사전검사
+## 현재 바로 다음 — 2026-11-08 미확정 route 발행의 같은 원래 복구
+
+[최신 상태](../../design/status.md) · [계약·실제/로컬](../../design/route-mount-activation.md) ·
+[검증](../../evidence/route-mount-activation-2026-11-08.json).
+새cafe3acd는 양 bind/전체 Ready3회를 통과했지만 첫 activate가 실패했다. 동일 holder의 다른 mount 간 link EXDEV18을 재현했다.
+새 frame의 같은-mount 저장과 FAILED 응답을 구현·관련14전체파일536수집/실행/통과·신규31·새 `/tmp` PG 종료로 검증했다.
+이전488 등은 미합산·전체 회귀는 아직이다. 이번 사고c9fd7a63은 접수/영구 retirement·node 격리만 완료한 AwaitingFencing이다.
+원래 PID3585160/3585285·IO/S1·source119를 보존했고 Spark port는 거절 상태다. 이번 GPU2/hold1,020μC는 유지한다.
+원래 프로세스 종료/route 원복/terminal custody·장치 재수용/최종 결정·정상 GPU/비영 정산은 아직이다.
+
+1. **이번 같은 원래 실행의 미확정 발행/거절된 pipe에 대한 제한된 공식 원복·종결을 구현·시험·수용한다.**
+   새 native 동작 없이 원래 process/IO·inode/route intent·현재 endpoint/kernel 객체를 확인한다.
+   살아 있는 코드/port flag를 바꾸거나 재전송/adoption·pre-native terminal 억지 적용·임의 SQL/timeout 해제를 하지 않는다.
+   이 case를 종결하기 전 새 GPU 실행을 하지 않는다. 기존 회계·현재 권한/CAS/멱등/불변 이력 경계를 유지한다.
+2. 그 뒤 새 same-mount frame의 실제 활성화→같은 정상 GPU·독립 원문/headACK·긍정적 종료/차단·비영 정산 P1-O2/O3를 수용한다.
+3. 지원 P1→같은 설치 offline/TLS/분리DB/공식 사용자 여정 P2→비영 복원/RPO·RTO/고정RC·전체 회귀 P3를 끝낸다.
+   선택 기능·원래 자료 유실·불필요한 재공급/source/driver/reset으로 종료를 미루지 않는다.
+
+아래는 이전 증분 이력이다.
+
+## 직전 — runtime 경로 사전검사
 
 [최신 상태](../../design/status.md) · [계약·실제 원인](../../design/runtime-path-preflight.md) ·
 [검증](../../evidence/runtime-path-preflight-2026-11-08.json).

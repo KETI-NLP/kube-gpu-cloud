@@ -1,5 +1,11 @@
 # 첫 배포 운영 반환 계약 — 승인과 구현 착수
 
+2026-11-08 현재: [route mount 경계·활성화 실패 응답](route-mount-activation.md).
+양 bind/Ready3회 뒤 첫 activate가 실패했다. source8ad5의 원래 프로세스/IO와 S1을 보존하며 새 frame 수정은 소급 적용하지 않는다.
+이번 c9fd7a63은 AwaitingFencing·GPU2/hold1,020μC 유지다. 부재/timeout·로컬536통과를 원복·반환·정산 승인으로 바꾸지 않는다.
+다음은 현재 같은 원래 실행의 제한된 공식 복구·종결이며 port flag 초기화/재전송/adoption/임의 SQL은 없다.
+그 뒤 정상 P1→같은P2/P3를 진행한다. 목표와 종료 조건은 축소하지 않는다. 아래는 이전 이력이다.
+
 2026-11-08 현재: [runtime 경로 예약 전 교차 검증](runtime-path-preflight.md).
 새6bb61cc1의 첫 bind 거절은 upstream 소켓 선언 불일치였고 활성/GPU/정상 정산0이다.
 host frame에서 독립 template/daemon 경로·유효 원문을 부작용 전에 검사하며 자동 수정/실패 재전송은 없다.

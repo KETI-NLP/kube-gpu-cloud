@@ -1,5 +1,12 @@
 # 현재 사고 복구 수용과 남은 정상 실행
 
+2026-11-08 현재: [route mount 경계·활성화 실패 응답](route-mount-activation.md).
+새cafe3의 첫 activate는 발행 intent 뒤 실패했고 원래 프로세스/IO·S1/source119를 유지한다.
+이번 c9fd7a63은 공식 접수/영구 retirement·node 격리만 완료한 AwaitingFencing이며 GPU2/hold1,020μC는 유지한다.
+원복/terminal custody·장치 재수용·최종 결정과 정상 GPU/비영 정산은 아직이다. 기존 pre-native 계약에 억지로 넣지 않는다.
+로컬536통과/같은-mount 수정은 미래 새 frame용이며 이미 거절된 원래 port를 초기화하지 않는다.
+현재 같은 원래 실행의 제한된 공식 복구를 먼저 수행하고 새 정상 P1→동일P2/P3로 간다. 아래는 이전 이력이다.
+
 2026-11-08 현재: [runtime 경로의 예약 전 교차 검증](runtime-path-preflight.md).
 새6bb61cc1만 원래 첫 bind 거절/종료·S1/source119·26UID 정리를 확인하고 기존 공식 사고 경로로 처리한다.
 예약 전 prefix/RPC/netns/유효 원문 검사를 추가했으며 관련488통과는 실제 GPU/반환/정산 권한이 아니다.

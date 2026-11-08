@@ -1,6 +1,25 @@
 # 공용 GPU 플랫폼 현재 개발 상태
 
-## 현재 — 2026-11-08 runtime 경로 사전검사
+## 현재 — 2026-11-08 route mount 경계·실패 응답
+
+[현재 계약·실제/로컬·다음](route-mount-activation.md) · [검증](../evidence/route-mount-activation-2026-11-08.json).
+첫 배포판은 **미완료**다. 새cafe3acd는 올바른 upstream으로 양 bind/전체 Ready3회를 통과했지만 첫 activate가 실패했다.
+같은 holder에서 다른 bind mount 사이의 hard link는 실제 EXDEV18, 같은 mount 안은 원래 inode 보존으로 재현했다.
+새 frame은 기존 정확한 config RW mount 안의 비활성 metadata 디렉터리를 사용하고, 비영 activate 종료를 정상 FAILED 응답으로 처리한다.
+관련14전체파일 **536수집/실행/통과**·신규31·실패/오류/skip/중복0·경고2·148.76초·새 `/tmp` PG 종료다.
+Ruff/format2·mypy1·SQL68/lock/원본11/동결45/내구92·보존35DB 비기동을 확인했다. 이전488 등은 미합산·전체 회귀는 아직이다.
+
+**이번 사고c9fd7a63은 AwaitingFencing이며 미종결이다.** 중앙 stop1회·공식 접수/영구 retirement·현재 node 격리·재전송 쓰기0을 확인했다.
+원래 PID3585160/3585285·IO/원문/S1 24,576바이트/source119를 보존했다. Spark port는 activate 응답 거절 상태 그대로다.
+frontend start/사용자 GPU·비영 정상 정산0, 이번 GPU2/Credit1,020μC 보류 유지다. route/신호 부재를 반환/복구 권한으로 해석하지 않는다.
+원래 프로세스 종료·namespace/자격/route 원복·terminal custody·장치 재수용/최종 종결은 아직이다. 새 수정은 살아 있는 원래 코드에 주입하지 않았다.
+노드a9bb9961/03531b09/986·중앙/gateway3e2de0ec·schema068은 같고 재공급/source/driver/reset/RBAC 변경0이다.
+
+다음은 **이번 같은 원래 실행의 미확정 발행/거절된 pipe에 대한 제한된 공식 원복·종결**이다.
+port flag 초기화·재전송/adoption·pre-native 계약 억지 적용·임의 SQL/timeout 해제 없이 처리하며 그 전 새 GPU 실행은 하지 않는다.
+그 뒤 새 same-mount frame의 실제 활성화→같은 정상 사용자 GPU/비영 정산 P1 → 지원 P1 → 같은 설치 P2 → P3/고정RC·전체 회귀다.
+
+## 직전 — runtime 경로 사전검사
 
 [계약·실제 원인](runtime-path-preflight.md) · [검증](../evidence/runtime-path-preflight-2026-11-08.json).
 첫 배포판은 **미완료**다. 새6bb61cc1은 publisher/전체 Ready 뒤 첫 bind의 upstream 소켓 불일치로 거절됐다.
