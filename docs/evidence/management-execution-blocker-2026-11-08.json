@@ -1,0 +1,41 @@
+{
+  "profile": "management-execution-blocker-audit/v1",
+  "date": "2026-11-08",
+  "base_commit": "83c00f55b3298cbb2fe46f76a9959fe87c0169dc",
+  "previous_goal_turn": "progress",
+  "same_condition_across_completed_increments": ["f589212f", "e3784d9d", "83c00f55"],
+  "condition": {
+    "existing_SSH_accounts_authenticated_uid1000": 2,
+    "existing_sudo_n_requires_password": 2,
+    "alternative_root_SSH_id_probe_rejected_before_execution": true,
+    "new_explicit_approval_or_alternative_management_route_received": false,
+    "higher_Kubernetes_privilege_is_not_the_issue": true,
+    "repeat_credential_probe_or_privileged_helper_bypass": false
+  },
+  "completed_independent_work": [
+    "Original SSH installer control and durable reply retention",
+    "Read-only restarted reply inspection and single-use stream claim",
+    "Existing executor read plans on durable storage with official install/resume/revoke sequence",
+    "Current metadata-only node and restart-impact inventory"
+  ],
+  "still_unproven": [
+    "Actual GPU-free original SSH survival across kubelet restart",
+    "Normal same-ID GPU, independent raw/headACK/end/fence, nonzero central settlement and supported P1",
+    "Same-installation full P2 user journey",
+    "Actual nonzero restore/RPO/RTO, fixed RC and full regression P3"
+  ],
+  "new_test_collection_execution_pass_count": 0,
+  "previous_421_469_250_not_added_or_reexecuted": true,
+  "new_remote_network_SSH_sudo_root_host_service_GPU_or_actual_DB_actions": 0,
+  "current_source_matches_last_accepted_reader_and_executor_plan_pins": true,
+  "prior_audits57_28_34_preserved": true,
+  "SQL001_068_lock_original11_frozen45_durable92_retained35DB_preserved": true,
+  "blocker_threshold_audit_passed": true,
+  "first_release_complete": false,
+  "private_evidence": {
+    "directory": ".local/regression-evidence/management-execution-blocker-20261108.NSKc4QnZ",
+    "references": 5,
+    "audit_sha256": "1e7020c6314207156672bb6ffd60a4410ceee1c8654873c8b510e24127cc66a5"
+  },
+  "required_external_input": "Explicit permission for only an existing root SSH id-u check on workstation1 and Spark, or an already authorized noninteractive management execution route; no passwords/private keys in chat and no new root keys/accounts/sudo policy changes"
+}

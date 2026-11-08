@@ -1,5 +1,15 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## 2026-11-08 관리 실행 경로 차단 감사
+
+[근거와 재개 조건](../../evidence/management-execution-blocker-2026-11-08.json).
+이번 새 pytest 수집/실행/통과0·실제 네트워크/SSH/sudo/root/host/서비스/DB/GPU 동작0이다.
+421/469/250은 서로 다른 증분의 관련 결과이며 합산·재실행하지 않는다. 현재 reader/계획 소스 pin과
+이전 audit57/28/34·SQL68/lock/원본11/동결45/내구92·보존35DB 비기동을 확인했다.
+세 증분 동안 같은 관리 실행 조건이 미확정이다. 기존 두 SSH UID1000/sudo 비밀번호 필요와 root 조회 안전 검토 미실행을 구분한다.
+명시적 기존 root id-u 조회 승인 또는 이미 허용된 관리 실행 수단 확인 전 실제 kubelet/GPU 수용을 대신하지 않는다.
+재개 뒤에는 실제 대상/현재성/영향/원복을 확인한다. 과거 metadata·원문/CPU TEST·단순 전송 exit0은 실제 재시작 생존 증거가 아니다.
+
 ## 2026-11-08 실행 계정 두 조회 계획의 공식 조립·설치 호환
 
 [정확한 범위·CLI·실패 후 재개](../../design/executor-read-install-plans.md) · [증거](../../evidence/executor-read-install-plans-2026-11-08.json).

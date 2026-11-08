@@ -2,6 +2,11 @@
 
 ## 현재 착수점 — 2026-11-08
 
+현재는 [관리 실행 경로 확인 차단](../evidence/management-execution-blocker-2026-11-08.json)이다.
+같은 조건이 세 증분 동안 미확정이며 독립 로컬 구현·관련 시험·필수 설치 준비는 완료했다.
+root id-u 조회만의 명시적 승인 또는 이미 허용된 비대화형 관리 수단이 필요하다. 새 권한 정책/상위 kubeconfig·접근 우회로 대체하지 않는다.
+실제 GPU 없는 수명→정상 P1→같은P2/P3 순서·전체 목표는 유지하며 아래는 이전 진전이다.
+
 [필수 실행 계정 두 조회 계획](executor-read-install-plans.md)의 공식 조립·durable 출력/기존 설치 순서를 관련250통과로 검증했다.
 실제 metadata에서 Spark Rancher2/Longhorn14와 제품5개 workstation1 배치를 확인했지만 서비스/권한 변경0이다.
 P2 독립 준비이며 실제 다음은 관리 실행 수단·kubelet 한정 영향/원복→GPU 없는 SSH 수명 수용이다. 아래469는 직전 증분이다.

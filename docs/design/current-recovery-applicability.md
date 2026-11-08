@@ -1,5 +1,9 @@
 # 현재 사고 복구 수용과 남은 정상 실행
 
+2026-11-08 현재: [관리 실행 경로 차단 감사](../evidence/management-execution-blocker-2026-11-08.json).
+독립 구현/검사·필수 설치 준비는 완료했지만 실제 root 관리 실행 수단은 세 증분 동안 미확정이다.
+기존 root id-u 조회 승인 또는 허용된 관리 경로 확인 전 재탐색/다른 helper 우회·새 GPU 실행은 하지 않는다. 아래는 이전 증분이다.
+
 2026-11-08 최신: [필수 조회 계획 공식화·실제 영향 읽기](executor-read-install-plans.md)·관련250통과/신규23부분집합이다.
 기존 두 GET 정책/설치 원장은 같고 실제 권한/서비스·DB/GPU 변경0이다. Spark Rancher2/Longhorn14·제품5개 workstation1 배치를 확인했다.
 다음은 관리 실행 수단·kubelet 한정 영향/원복→GPU 없는 실제 SSH 수명이며 Rancher 이동/접근 우회는 하지 않는다. 아래는 이전 증분이다.
