@@ -1,5 +1,19 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## 2026-11-08 유실 경로의 설치본·실제 공급·참조 보존
+
+[현재 공급/실제 범위](../../design/incident-original-terminal-loss-installed-supply.md) · [검증](../../evidence/incident-original-terminal-loss-installed-supply-2026-11-08.json).
+고정8b005b68의 설치 wheel만 import한 관련14전체파일 **369수집/369실행/369통과**·신규0·실패/오류/skip/중복0·경고2·786.52초다.
+제품7package import 위치와987 SHA·수집ID/JUnit 집합·고정 소스·새 `/tmp` PG 종료·보존35DB 비기동을 확인했다.
+시험의 host/CUDA/현재성 양성은 TEST이며 실제 권한으로 취급하지 않는다. 소스369/신규48을 설치본369에 더하지 않는다.
+전체 저장소 수집/회귀는 아직이다. 실제 두 노드987/45·entrypoint27/import7·비활성 준비와 자체4객체 정리,
+TLS/실제ACK·containerd ref/content·CPU smoke/자체5객체 정리·중앙4 UID보존 CAS/3 Ready/사용자 worker0을 별도로 수용했다.
+같은 c9fd 참조 POST/재생은 35테이블 중 event/audit/idempotency 각1행만 추가했고 다른32/기존행·Unknown2/1020은 불변이다.
+원래 W1 수신 row와 Spark Lost를 구별한다. 실제 S1 봉인/장치 검증/최종 결정·정상 GPU/비영 정산은 아직이다.
+초기 개인 집계/형식 오류2건은 설치·custody API 의도 전에 중단됐고 원본/실패를 보존해 수정했다. 제품 검사는 완화하지 않았다.
+SQL68/lock/원본11/동결45/내구92·원래 audit를 확인했고 공개 임시 조립물만 정리했다. 배포 tar는 backup에 보존했다.
+다음은 같은 custody/S1 실제 차단·봉인·기존 source4기록·공식 원자 결정과 GPU 없는 독립 제어 통신 시험이다. 아래는 이전 이력이다.
+
 ## 2026-11-08 종료 응답 유실의 명시적 계약·제한된 비취득 검증
 
 [계약·실제/로컬·다음](../../design/incident-original-terminal-loss.md) · [측정 결과](../../evidence/incident-original-terminal-loss-2026-11-08.json).

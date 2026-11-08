@@ -1,6 +1,27 @@
 # 공용 GPU 플랫폼 현재 개발 상태
 
-## 현재 — 2026-11-08 종료 응답 유실의 별도 공식 복구 경로
+## 현재 — 2026-11-08 유실 경로 실제 공급·같은 사고 참조 보존
+
+[공급·실제 범위·다음](incident-original-terminal-loss-installed-supply.md) · [검증](../evidence/incident-original-terminal-loss-installed-supply-2026-11-08.json).
+첫 배포판은 **미완료**다. 제품8b005b68을 offline wheel7/의존31·native3×2arch로 공급했다.
+두 노드 새67e6b327 prefix의987파일/45자료·entrypoint27·독립 import7과 비활성 FIRST 준비를 확인했다.
+기존986/source119·이번 S1 24,576바이트/빈 root·원래 Failed holder2개를 보존했다. 자체 설치4객체는 UID/RV 조건으로 정리했다.
+TLS18766 전달·containerd ref/content·CPU smoke/exit0·자체5객체 정리를 수용했고 중앙4 Deployment UID/Secret material을 보존한 CAS를 완료했다.
+새 이미지3 Ready/사용자 worker0·schema068·분리 DB 역할은 같고 gateway2는3e2de0ec다. P2 전체 수용은 아니다.
+설치본 관련14전체파일 **369수집/369실행/369통과**·신규0·실패/오류/skip/중복0·경고2·786.52초다.
+직전 소스369/신규48과 합산하지 않는다. source bridge 없이 고정987/import 위치·새 `/tmp` PG 종료·보존35DB 비기동을 확인했다. 전체 회귀는 아직이다.
+
+같은 c9fd의 실제 mixed custody `e530a2c6`를 공식 설치 CLI/revision6으로 보존·동일-key 재생했다.
+W1 원래 수신 row/exit0는 동일 값으로 보존하고 Spark는 **OriginalTerminalLost**로 명시했다. 원래 종료를 꾸미지 않았다.
+참조 POST/재생 뒤 중앙35 중 event/audit/idempotency 각1행만 추가되고 다른32테이블과 모든 기존 행은 같다.
+AwaitingFencing·GPU2/Credit1,020μC Unknown·영구 retirement/현재 node 격리는 유지한다. 원문 검증/봉인·장치 재수용·최종 결정과 정상 GPU/비영 정산은 아직이다.
+SQL68/lock/원본11/동결45/내구92·원래 audit를 보존했다. 공개 `/tmp` 조립물만 정리했고 복구 가능한 배포물은 backup에 있다.
+
+다음은 **같은 custody/S1의 실제 FIRST 차단·불변 봉인→기존 source 현재 4기록→기존 원자 사고 결정**이다.
+그 뒤 kubelet 독립 제어 수명을 GPU 없는 실제 시험까지 수용한다. 그 전 새 사용자 GPU를 실행하지 않는다.
+이어 정상 GPU/비영 정산 P1→지원 P1→같은 설치 P2→P3/RC·비영 복원·전체 회귀다. 아래는 이전 증분이다.
+
+## 직전 — 2026-11-08 종료 응답 유실의 별도 공식 복구 경로
 
 [계약·적용 경계·다음](incident-original-terminal-loss.md) · [검증](../evidence/incident-original-terminal-loss-2026-11-08.json).
 첫 배포판은 **미완료**다. 같은 cafe3/c9fd 사고의 Spark 원래 종료 응답은 여전히 유실 상태다.

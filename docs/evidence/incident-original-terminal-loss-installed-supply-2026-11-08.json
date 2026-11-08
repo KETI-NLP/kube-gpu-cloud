@@ -1,0 +1,94 @@
+{
+  "profile": "incident-original-terminal-loss-installed-supply-evidence/v1",
+  "date": "2026-11-08",
+  "code_candidate": "8b005b68fb6262c9f670519ffb33d5c4b6cbc2c3",
+  "schema": 68,
+  "first_release_complete": false,
+  "installed_tests": {
+    "whole_files": 14, "collected": 369, "executed": 369, "passed": 369,
+    "new_cases_added": 0, "failures": 0, "errors": 0, "skipped": 0, "duplicates": 0,
+    "warnings": 2, "seconds": 786.52, "source369_and_new48_not_added": true,
+    "product_payload_files": 987, "product_source_bridge": false,
+    "all_product_imports_under_installed_site": true,
+    "collected_IDs_match_JUnit": true, "source_and_installed_payload_unchanged": true,
+    "fresh_tmp_PG_stopped": true, "whole_repository_collection_or_regression": false,
+    "TEST_host_CUDA_Kubernetes_are_not_actual_authority": true
+  },
+  "offline": {
+    "product_wheels": 7, "dependency_wheels": 31, "build_tool_pins": 161,
+    "native_upstream_files_preserved": 1409, "native_binaries_each_architecture": 3,
+    "architectures": ["amd64", "arm64"], "artifacts_each": 45, "public_delivery_files": 9,
+    "payload_sha256": "67e6b3277a9562d6ef0fe687a781bb757bac35aedb8256d2309679e654e5a71e",
+    "network_downloads": 0, "credentials_keys_or_DB_data_in_delivery": false
+  },
+  "actual_node_supply": {
+    "nodes": 2,
+    "prefix": "/var/lib/gpu-platform/runtime-pilot-67e6b3277a9562d6ef0fe687a781bb75",
+    "files_each": 987, "artifacts_each": 45, "entrypoints_each": 27, "independent_imports_each": 7,
+    "layout_directories_each": 29, "unused_native_journal_seeds_each": 2, "CNI_files_each": 6,
+    "new_native_roots_empty": true, "old_payload986_and_artifacts45_preserved": true,
+    "source119_and_original_S1_24576_bytes_preserved": true,
+    "own_temporary_Pod_NetworkPolicy_UIDs_cleaned": 4,
+    "original_failed_holder_UIDs_specs_preserved": 2,
+    "GPU_BPF_CNI_daemon_execution": false,
+    "driver_services_RBAC_source_registration_or_old_S1_flag_changes": false
+  },
+  "actual_central_supply": {
+    "reference": "gpu-platform-pilot-runtime:local-v0829-terminal-loss-67e6b3277a95",
+    "image_config_id": "sha256:f4005f7c46327377e00556e0e982f467c0870728a0e92b937cb446da884bf3d2",
+    "registry_manifest_digest": false,
+    "base14_layers_and_prior149_tags_preserved": true,
+    "TLS_endpoint": "10.1.92.1:18766", "allowed_node": "workstation1",
+    "actual_ACK_and_original_server_exit0": true, "containerd_ref_content_verified": true,
+    "CPU_smoke_Succeeded_exit0_restart0": true, "import4_smoke1_UIDs_cleaned": true,
+    "same_central_Deployment_UIDs_preserved": 4, "Ready": 3, "user_worker_replicas": 0,
+    "Secret_UID_non_release_material_TLS_OIDC_and_split_DB_roles_preserved": true,
+    "schema_migration_or_owner_bootstrap_replayed": false,
+    "gateway2_product_preserved": "3e2de0ec", "P2_same_cohort_user_journey_accepted": false,
+    "selected35_tables_unchanged_after_supply": true
+  },
+  "actual_custody": {
+    "deployment_id": "970e48c7-ee25-45c0-a8e7-b241b3692145",
+    "group_id": "cafe3acd-2b02-4379-8fbd-0c9b6d9437d6",
+    "attempt_id": "07b380e8-387a-44ea-a793-d53f7ce99604",
+    "incident_id": "c9fd7a63-7444-4786-b14c-c8feb4c59005",
+    "receipt_id": "e530a2c6-5928-46d0-a20a-2f85f5c92829",
+    "custody_sha256": "af56fed4e70fdbbdc319784b558e9b823c076044ab529dd5775a2ad389834d7c",
+    "state": "ForensicReferencesRetained", "incident_state": "AwaitingFencing",
+    "official_installed_CLI_exact_TLS_CAS_revision": 6,
+    "same_key_replay_and_readback_identical": true,
+    "Spark_terminal_status": "OriginalTerminalLost",
+    "Spark_original_holder_UID_spec_container_and_Ready_cgroup_correlated": true,
+    "W1_prior_received_terminal_row_and_exit0_preserved_without_new_facts": true,
+    "W1_canonical_envelope_provenance_original_SHA_and_identical_row_verified": true,
+    "mixed_legacy_W1_and_explicit_loss_Spark_source_inputs_available": true,
+    "historical_reference_only": true, "artifact_bytes_verified": false, "probe_current": false,
+    "new_immutable_event_audit_idempotency_rows_each": 1,
+    "other32_tables_and_all_prior_rows_unchanged": true,
+    "Unknown_GPU_reservation_retained": 2, "Unknown_microcredits_retained": 1020,
+    "permanent_attempt_retirement_and_current_node_launch_quarantine_retained": true,
+    "actual_S1_fence_source_probe_disposition_normal_GPU_or_nonzero_settlement": false,
+    "Pod_deadline_transport_exit0_or_absence_inferred_as_end_or_return": false
+  },
+  "local_pre_effect_adapter_failures": [
+    "Source119 recursive inventory compared as flat; preserved failure, corrected recursive comparison without relaxing hashes before installation",
+    "Original capture operations integer count0 compared as journal dict; preserved original terminal envelope and failure, corrected format before API write intent"
+  ],
+  "preservation": {
+    "SQL001_068_uv_lock_original11_frozen45_durable92_retained35DB_not_started": true,
+    "prior_original_failure_intake_and_cleanup_audits_preserved": true,
+    "own_public_tmp_assembly_removed_after_backup_delivery_verified": true,
+    "assembly_recoverable_from_retained_original_and_current_archives": true
+  },
+  "private_evidence": {
+    "directory": ".local/regression-evidence/terminal-loss-installed-supply-20261108.bDN2elQS",
+    "references": 5906,
+    "audit_sha256": "52640826855cd8c0c927241209bc981fe1ad58c9e171be3ef240645109ac9996",
+    "credentials_and_selected_table_rows_not_public_or_committed": true
+  },
+  "next": [
+    "Same c9fd custody: actual original S1 FIRST denial and immutable seal, current existing source four-record own-context reacceptance, existing independent-account atomic disposition",
+    "Kubelet-independent installer control: local failure/race/restart and actual GPU-free lifetime",
+    "Normal same-ID GPU/raw-headACK/end-fence/nonzero settlement P1, supported P1, same-installation P2, P3 nonzero restore/RC/full regression"
+  ]
+}

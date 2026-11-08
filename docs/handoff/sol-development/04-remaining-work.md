@@ -1,6 +1,21 @@
 # 04 남은 필수 작업과 완료 판정
 
-## 현재 바로 다음 — 2026-11-08 유실 전용 경로의 공급·같은 사고 수용
+## 현재 바로 다음 — 2026-11-08 같은 c9fd S1 차단·재수용·원자 결정
+
+[최신 상태](../../design/status.md) · [실제 공급·참조](../../design/incident-original-terminal-loss-installed-supply.md) ·
+[검증](../../evidence/incident-original-terminal-loss-installed-supply-2026-11-08.json).
+8b005b68의 node987/67e6b327·중앙4 CAS/3 Ready·사용자 worker0과 설치본369수집/실행/통과를 수용했다.
+같은 c9fd에 실제 mixed custody e530a2c6를 공식 보존/멱등 재생했고 event/audit/idempotency 각1행만 추가됐다.
+GPU2/Credit1,020μC Unknown·격리/retirement·원래 이력은 유지된다. 실제 봉인/재수용/최종 결정은 아직이다.
+
+1. **같은 c9fd/custody/S1**의 신규 FIRST 차단·실제 불변 봉인→기존 release source의 현재 자기 context/4기록→
+   별도 기존 계정의 공식 원자 사고 결정을 수용한다. 참조/Pod 종료/전송 exit0·새 source로 과거 사용/반환을 소급 증명하지 않는다.
+2. **kubelet 재시작 독립 제어 수명/응답 보존**을 로컬 실패/경쟁/재시작과 실제 GPU 없는 시험으로 먼저 수용한다.
+3. 그 전 새 사용자 GPU를 실행하지 않는다. 이후 정상 같은-ID GPU·독립 raw/headACK·종료/차단·비영 정산 P1-O2/O3→
+   지원 P1→같은 설치 P2(필수 glue 공식화)→비영 복원/RPO·RTO/RC·전체 회귀 P3다.
+완료한 공급·접수·참조 보존·source/driver 회전을 반복하거나 선택 기능을 추가하지 않는다. 아래는 이전 증분이다.
+
+## 직전 — 2026-11-08 유실 전용 경로의 공급·같은 사고 수용
 
 [최신 상태](../../design/status.md) · [별도 계약·근거](../../design/incident-original-terminal-loss.md) ·
 [검증](../../evidence/incident-original-terminal-loss-2026-11-08.json).
