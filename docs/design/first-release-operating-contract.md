@@ -1,5 +1,9 @@
 # 첫 배포 운영 반환 계약 — 승인과 구현 착수
 
+2026-11-08 최신: [독립 제어·응답 선보존](kubelet-independent-installer-control.md)은 로컬421통과이며 실제 SSH/kubelet 생존 권한이 아니다.
+관리 실행 접근을 확인한 뒤 실제 GPU 없는 재시작을 먼저 수용한다. 기존 sudo 거절/root 조회 안전 검토를 우회하지 않는다.
+c9fd 종결/Unknown 이력/영구 retirement·정상 정산 false는 유지하며 그 뒤 정상 P1→같은P2/P3다. 아래는 이전 증분이다.
+
 2026-11-08 최신: [유실 사고의 실제 종결](incident-original-terminal-loss-disposition.md).
 같은 c9fd만 실제 원래 S1 차단/봉인·기존 source 각4기록·별도 계정 원자 결정0f4366dc로 종결했다.
 명시적인 terminal-loss cut이며 Spark 원래 종료를 꾸미지 않았다. 이번 GPU2/hold1,020μC·quota6 반환은 정상 사용량 정산이 아니다.

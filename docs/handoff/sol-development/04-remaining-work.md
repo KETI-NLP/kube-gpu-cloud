@@ -1,6 +1,21 @@
 # 04 남은 필수 작업과 완료 판정
 
-## 현재 바로 다음 — 2026-11-08 kubelet 독립 제어 수명
+## 현재 바로 다음 — 2026-11-08 독립 제어의 실제 GPU 없는 수용
+
+[최신 상태](../../design/status.md) · [구현·실제 접근 경계](../../design/kubelet-independent-installer-control.md) ·
+[검증](../../evidence/kubelet-independent-installer-control-2026-11-08.json).
+SSH 원래 Popen/pipe·응답 선보존을 기존 startup/port/paired 경로에 연결했다. 관련11전체421수집/실행/통과·신규50은 부분집합이다.
+실제 SSH 두 계정 UID1000은 확인했지만 sudo 비밀번호가 필요하다. root SSH 조회 요청은 안전 검토로 미실행이며 우회하지 않는다.
+새 키/권한·host wrapper·서비스/노드 변경·실제 kubelet/GPU 수용은 아직이다. c9fd 결정0f4366dc/Unknown 이력·기존 설치는 같다.
+
+1. 명시적으로 허용된 관리 실행 수단을 확인한다. 새 root 계정/키나 더 높은 kubeconfig를 출시 조건으로 추가하지 않는다.
+2. 같은 새 원래 SSH 프로세스의 실제 **GPU 없는** kubelet 재시작 전후 현재성·생존·응답/종료 원문을 수용한다.
+   대상 kubelet·DB/Rancher/스토리지 영향·원복을 고정하고 기존 승인 범위와 대조한다. 실패/timeout은 같은 handle만 관측하고 재전송하지 않는다.
+3. 그 전 새 사용자 GPU는 실행하지 않는다. 이후 정상 같은-ID GPU/독립 raw/headACK/종료·차단/비영 정산과 지원 다중노드·장애 P1,
+   같은 설치 P2/필수 glue 공식화→비영 복원/RPO·RTO/고정RC·전체 회귀 P3다.
+완료한 사고·로컬 구현·변경 없는 설치/source/driver 회전을 반복하지 않는다. 아래는 이전 증분이다.
+
+## 직전 — 2026-11-08 kubelet 독립 제어 수명
 
 [최신 상태](../../design/status.md) · [실제 사고 종결](../../design/incident-original-terminal-loss-disposition.md) ·
 [검증](../../evidence/incident-original-terminal-loss-disposition-2026-11-08.json).

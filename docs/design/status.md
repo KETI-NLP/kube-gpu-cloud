@@ -1,6 +1,25 @@
 # 공용 GPU 플랫폼 현재 개발 상태
 
-## 현재 — 2026-11-08 종료 응답 유실 사고의 실제 원자 종결
+## 현재 — 2026-11-08 kubelet 독립 제어·응답 선보존 로컬 구현
+
+[구현·영향·남은 실제 조건](kubelet-independent-installer-control.md) · [검증](../evidence/kubelet-independent-installer-control-2026-11-08.json).
+기존 SSH의 원래 Popen/pipe를 기존 startup/port/paired driver에 연결하고 원래 응답의 전달 전 내구 보존을 구현했다.
+대상/host key/실행 파일/manifest/boot·현재 권한·같은 객체를 pin하며 새 listener/상주 daemon/회계기는 없다.
+기동 의도 뒤 자동 재시도/재결합 없이, 출력 유실/저장 실패·부분 송신·thread 종료·변조/철회를 처리한다.
+통합에서 발견한 wrapper 입력 thread 종료 시 exit-6을 FD poll/중단 가능 write/join으로 수정했다.
+관련11전체파일 **421수집/421실행/421통과**·신규50(부분집합)·실패/오류/skip/중복0·경고2·pytest47.97초/runner48.82초다.
+새 `/tmp` PG 종료·제거·Ruff/format4/mypy2와 SQL68/lock/원본11/동결45/내구92·보존35DB 비기동·직전 audit173을 확인했다.
+초기37/36·통합48/46·초기전체419/417과 중간/직전369를 합산하지 않는다. 전체 저장소 회귀는 아직이다.
+실제 읽기에서 기존 SSH 두 계정은 UID1000으로 성공했지만 `sudo -n -- id -u`는 두 곳 모두 비밀번호가 필요했다.
+root SSH id 확인 요청은 안전 검토에서 별도 자격 경로로 거절되어 실행되지 않았다. 승인/관리 실행 수단 확인 전 우회하지 않는다.
+새 키/권한·wrapper/stage·service 변경·실제 kubelet 재시작/GPU는0이다. 더 높은 kubeconfig를 요구하는 문제가 아니다.
+첫 배포판과 실제 독립 제어 수용은 **미완료**다. 직전 c9fd 결정0f4366dc/과거 Unknown/영구 retirement·설치는 그대로다.
+
+다음은 **명시된 관리 실행 수단 확인→같은 새 원래 SSH 수명의 실제 GPU 없는 kubelet 재시작/응답·종료 수용**이다.
+그 전 새 사용자 GPU는 실행하지 않는다. 이후 정상 GPU/비영 정산 P1→지원 P1→같은 설치 P2/필수 glue→P3/비영 복원·RC·전체 회귀다.
+아래는 이전 증분이다.
+
+## 직전 — 2026-11-08 종료 응답 유실 사고의 실제 원자 종결
 
 [실제 범위·원인·다음](incident-original-terminal-loss-disposition.md) · [검증](../evidence/incident-original-terminal-loss-disposition-2026-11-08.json).
 같은 c9fd를 기존 별도 계정의 공식 결정 **0f4366dc**로 종결했다. 첫 배포판은 **미완료**다.

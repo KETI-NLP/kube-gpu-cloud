@@ -1,0 +1,76 @@
+{
+  "profile": "kubelet-independent-installer-control-evidence/v1",
+  "date": "2026-11-08",
+  "base_commit": "f3591fffbda5ebfee2935737f0cc242644d2ecf5",
+  "first_release_complete": false,
+  "implementation": {
+    "SSH_original_Popen_to_existing_startup_port_pair": true,
+    "fixed_destination_host_key_binary_manifest_boot_attempt": true,
+    "current_auth_and_policy_rechecked_before_private_send": true,
+    "new_listener_daemon_principal_or_accountant": false,
+    "durable_exclusive_intent_before_spawn_no_retry": true,
+    "original_child_response_fsync_and_inode_name_check_before_delivery": true,
+    "bootstrap_input_or_private_key_bytes_journaled": false,
+    "response_line_bytes_limit": 2097152,
+    "response_records_limit": 4096,
+    "response_total_bytes_limit": 67108864,
+    "input_FD_poll_cancellable_write_and_join": true,
+    "child_restart_kill_adoption_reconnect_or_timeout_refund": false,
+    "physical_or_accounting_authority": false
+  },
+  "local_tests": {
+    "whole_files": 11,
+    "collected": 421,
+    "executed": 421,
+    "passed": 421,
+    "new_cases_subset": 50,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duplicates": 0,
+    "warnings": 2,
+    "pytest_seconds": 47.97,
+    "runner_seconds": 48.82,
+    "new50_prior_source369_installed369_not_added": true,
+    "fresh_tmp_PG_stopped_and_removed": true,
+    "retained35DB_not_started": true,
+    "real_local_CPU_process_pipe_fsync_FD_poll_races": true,
+    "SSH_kubelet_GPU_and_central_authority_are_not_proven_by_TEST": true,
+    "whole_repository_regression": false,
+    "ruff_format_files": 4,
+    "mypy_source_files": 2
+  },
+  "earlier_runs_not_added": {
+    "initial37": {"passed": 36, "failure": 1, "cause": "TEST parameter ID exceeded child environment ARG_MAX"},
+    "integration48": {"passed": 46, "failure": 2, "cause": "Real buffered daemon-input thread finalization abort exit-6; fixed with cancellable FD poll and join"},
+    "initial_related419": {"passed": 417, "failure": 2, "cause": "Same real wrapper exit-6 bug"},
+    "intermediate37_46_48_passes_not_added": true
+  },
+  "actual_read_only_access": {
+    "original_cluster_node_boot_central_gateway_inputs_verified": true,
+    "existing_SSH_accounts_authenticated_uid1000": 2,
+    "existing_sudo_n_id_requires_password": 2,
+    "root_SSH_id_request_security_review_rejected_before_execution": true,
+    "new_key_sudo_RBAC_or_service_changes": false,
+    "root_wrapper_session_stage_or_kubelet_restart_executed": false,
+    "normal_GPU_nonzero_settlement_accepted": false,
+    "higher_Kubernetes_privilege_is_not_the_issue": true
+  },
+  "preservation": {
+    "SQL001_068_lock_original11_frozen45_durable92_retained35_preserved": true,
+    "existing_product_sources_unchanged": true,
+    "prior_actual_disposition_audit173_preserved": true,
+    "same_c9fd_resolution_0f4366dc_not_reopened": true,
+    "installed_nodes_and_central_8b005b68_gateway3e2de0ec_unchanged": true
+  },
+  "private_evidence": {
+    "directory": ".local/regression-evidence/kubelet-independent-control-20261108.rDYeQx48",
+    "references": 57,
+    "audit_sha256": "6244980d3aa53d8420c2d3354004b08f178012818aba240e80e0646d1462d405"
+  },
+  "next": [
+    "Confirm explicitly authorized management execution; do not bypass sudo/root credential-path review rejection",
+    "Actual GPU-free kubelet-restart survival/currentness/response-and-terminal preservation on the same new original SSH process",
+    "Normal same-ID GPU/raw-headACK/end-fence/nonzero settlement and supported P1, same-installation P2, nonzero restore/fixed RC/full regression P3"
+  ]
+}

@@ -1,5 +1,18 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## 2026-11-08 독립 제어·응답 선보존 로컬 시험
+
+[계약·실제 접근](../../design/kubelet-independent-installer-control.md) · [기록](../../evidence/kubelet-independent-installer-control-2026-11-08.json).
+관련11전체 **421수집/421실행/421통과**·신규50(부분집합)·실패/오류/skip/중복0·경고2·pytest47.97초/runner48.82초다.
+기존 source369/설치본369·별도 신규50를 더하지 않는다. 새 `/tmp` PG 종료·제거·보존35DB 비기동·Ruff/format4/mypy2를 확인했다.
+실제 CPU child/pipe·파일/fsync·FD poll·현재 권한/소유권/배타 기록을 시험한다. SSH/kubelet/GPU의 실제 권한이나 생존 증거는 아니다.
+초기37/36통과/1실패는 큰 TEST parameter ID의 ARG_MAX 오류였다. 통합48/46통과/2실패 및 초기전체419/417통과/2실패는
+실제 buffered input thread 종료 충돌(exit-6)이며 취소 가능한 FD poll/write·join으로 수정했다. 초기/중간 결과는 합산하지 않는다.
+기존 port 통합에서 늦은 응답은 같은 pending을 읽고 poll 재전송0·원래 closure/exit를 검증했다. fsync 뒤 이름 유실/hardlink 경쟁도 거절한다.
+실제 SSH id2개 성공/기존 sudo-n 거절2개는 읽기 전용 접근 결과다. root 조회는 안전 검토 거절로 미실행이며 새 키/권한/서비스를 바꾸지 않았다.
+SQL68/lock/원본11/동결45/내구92·이전 사고audit173·현재audit57참조를 확인했다. 전체 저장소 회귀와 실제 kubelet/GPU 수용은 아직이다.
+다음은 승인된 관리 실행 수단에서 실제 GPU 없는 재시작 수명이다. 실패한 자격 경로를 우회하거나 CPU TEST를 실제 수용으로 바꾸지 않는다.
+
 ## 2026-11-08 종료 응답 유실 사고의 실제 종결 검증
 
 [실제 범위·원인](../../design/incident-original-terminal-loss-disposition.md) · [측정 기록](../../evidence/incident-original-terminal-loss-disposition-2026-11-08.json).

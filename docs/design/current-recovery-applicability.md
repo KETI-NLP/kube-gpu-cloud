@@ -1,5 +1,9 @@
 # 현재 사고 복구 수용과 남은 정상 실행
 
+2026-11-08 최신: [독립 제어·응답 선보존 로컬 구현](kubelet-independent-installer-control.md)·관련421통과/신규50부분집합이다.
+실제 SSH id2개 성공/기존 sudo 비밀번호 필요2개·root 조회 안전 검토 미실행을 구별한다. 실제 kubelet/GPU 수용은 아직이다.
+다음은 허용된 관리 실행 수단 확인→실제 GPU 없는 재시작/응답·종료 수용→정상 P1→같은P2/P3다. 아래는 이력이다.
+
 2026-11-08 최신: [유실 사고의 실제 종결](incident-original-terminal-loss-disposition.md).
 같은 c9fd는 원래 S1 차단/봉인·기존 source 각4기록과 명시적 terminal-loss cut·별도 계정 원자 결정0f4366dc로 종결됐다.
 이번 GPU2/hold1,020μC·quota6만 반환하며 과거 Unknown/영구 retirement·물리 반환/정상 정산 false는 보존한다.

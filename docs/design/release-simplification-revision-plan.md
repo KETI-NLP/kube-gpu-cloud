@@ -2,6 +2,11 @@
 
 ## 현재 착수점 — 2026-11-08
 
+[독립 제어·응답 선보존](kubelet-independent-installer-control.md)을 로컬 구현·관련421통과로 검증했다.
+실제 SSH 계정2개는 UID1000이며 sudo 비밀번호가 필요하다. root 조회는 안전 검토로 미실행이다.
+다음은 명시된 관리 실행 수단 확인과 실제 GPU 없는 재시작 수용이다. 더 높은 kubeconfig나 새 root 계정을 필수화하지 않는다.
+그 뒤 정상 P1→동일P2/P3이며 아래 당시 다음은 이력이다.
+
 [유실 사고의 실제 종결](incident-original-terminal-loss-disposition.md)에서 같은 c9fd만 공식 원자 결정0f4366dc로 처리했다.
 과거 Unknown/영구 retirement·정상 정산 false를 유지한다. 다음은 kubelet 재시작 독립 제어 수명의 로컬/실제 GPU 없는 수용이며,
 그 뒤 정상 GPU/비영 정산 P1→같은 설치 P2→P3다. 아래의 미종결/다음 표기는 이력이고 [status](status.md)·04 맨 위를 우선한다.
