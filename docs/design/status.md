@@ -1,6 +1,22 @@
 # 공용 GPU 플랫폼 현재 개발 상태
 
-## 현재 확인 — 2026-11-12 승인된 root SSH 조회의 인증 거절
+## 현재 — 2026-11-12 기존 sudo 관리 방식 확인·터미널 인증 연결 구현
+
+[계약·원인·다음 실제 시험](operator-terminal-sudo.md) · [검증](../evidence/operator-terminal-sudo-2026-11-12.json).
+운영자가 양 노드의 sudo UID0·기존 boot·active rke2-agent/PID1226·2212를 확인했다. rke2-server inactive는 고장 근거가 아니다.
+agent의 같은 일반 계정 sudo-n id 각1회는 모두 exit1/비밀번호 필요였다. **관리 방식은 확인됐으며 상위 kubeconfig/root SSH가 필요한 문제가 아니다.**
+기존 원래 SSH에 명시적 터미널 sudo 인증을 연결했다. challenge 뒤 단1회 입력·root/boot/host/prefix/manifest READY 뒤에만 기존 startup을 허용한다.
+기본 sudo-n·host key/실행 파일/current pin은 유지한다. 비밀번호 없는 sudo/새 계정·키·RBAC·회계기를 만들지 않는다.
+timeout은 같은 gate/child를 이어 읽고 중복 prompt·입력 취소/오류·철회·신원/gate 교체를 거절한다. 비밀번호·인증 stderr는 저장하지 않는다.
+관련13전체파일 **516수집/516실행/516통과**·신규47부분집합·실패/오류/skip/중복0·경고2·pytest63.43초/runner64.39초다.
+초기124/107통과/5실패/12오류는 sandbox의 root 소유자 매핑과 TEST argv 단언 문제였고 검사를 완화하지 않았다.
+중간124/509(실행 중 소스 변경으로 후보 수용 제외)/검토 전513은 최종516과 합산하지 않는다. 새 `/tmp` PG 종료·제거·정적 검사/보호자료를 확인했다.
+이는 로컬 구현/시험이다. 실제 터미널 인증/원격 wrapper 공급·kubelet 재시작/GPU·비영 정산 수용은 아직이며 서비스/키/정책/실제DB 변경0이다.
+다음은 **운영자 터미널 실행 인계→현재 kubelet/영향/원복 고정→GPU 없는 같은 원래 SSH의 실제 수명 수용**이다.
+RKE2 전체 서비스 재시작을 kubelet 한정 시험으로 대신하지 않는다. 이후 정상 P1→같은 설치 P2→P3/RC·최종 전체 회귀이며 첫 배포판은 **미완료**다.
+아래는 이전 이력이며 root SSH/관리 방식 승인 대기를 현재 작업으로 반복하지 않는다.
+
+## 직전 확인 — 2026-11-12 승인된 root SSH 조회의 인증 거절
 
 [실제 결과·보존 근거](../evidence/approved-root-id-2026-11-12.json).
 사용자가 명시 승인한 기존 root SSH의 `/usr/bin/id -u`만 workstation1(10.1.92.11)·Spark(10.1.92.13)에 각1회 시도했다.

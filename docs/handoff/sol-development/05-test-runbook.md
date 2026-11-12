@@ -1,5 +1,19 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## 2026-11-12 기존 계정 터미널 sudo·원래 SSH 인증 연결
+
+[구현·현재성·비밀 처리](../../design/operator-terminal-sudo.md) · [검증](../../evidence/operator-terminal-sudo-2026-11-12.json).
+관련13전체파일516수집/실행/통과·신규47부분집합·실패/오류/skip/중복0·경고2·pytest63.43초/runner64.39초다. 전체 저장소 회귀는 아직이다.
+실제 로컬 CPU Popen/pipe·split prompt/READY·NOPASSWD 무입력·오입력/두 번째 prompt·EOF/용량 한도·취소/reader timeout,
+현재 권한 철회/owner-thread·계획/gate/expected 변조·same pending/단회 launch·다음 byte 미소비를 검증했다.
+실제 로컬 controlling TTY의 echo 비활성/복구·비밀번호 비노출과 echo 실패 시 입력 fallback 거절도 검증했다.
+원격 root/boot/host/Python/manifest 검사는 TEST metadata이므로 실제 SSH/root/GPU 수용을 주장하지 않는다.
+초기124/107통과/5실패/12오류는 sandbox 소유자 매핑/TEST argv 단언, 중간124는 이전 후보,
+509통과는 실행 중 소스 변경으로 후보 증거 제외,513은 pipe 교체 거절 최종 검토 전이다. 최종516과 합산하지 않으며 초기 자료도 보존한다.
+새 `/tmp` PG 종료·제거·Ruff/format4/mypy3·SQL68/lock/원본11/동결45/내구92·보존35DB 비기동을 확인했다.
+운영자 제공 sudo UID0 2건과 agent가 실제 실행한 sudo-n id2건/비밀번호 필요를 구분한다. 실제 서비스/GPU/DB 변경0이다.
+다음은 운영자 터미널 실행 인계·정확 kubelet 영향/원복 고정 뒤 실제 GPU 없는 원래 SSH 수명 수용이다.
+
 ## 2026-11-12 명시 승인된 root SSH id 단회 확인
 
 [정확한 범위와 결과](../../evidence/approved-root-id-2026-11-12.json).

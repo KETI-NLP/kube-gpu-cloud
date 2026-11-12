@@ -281,7 +281,7 @@ def relay(child, incoming, outgoing, store):
         raise  # Original child is never killed/restarted/adopted here.
 
 
-def remote_main(config, launcher):
+def remote_main(config, launcher, *, authentication_token=None):
     """Exact root host namespace over existing SSH, before private bootstrap."""
     require(set(config) == {"boot_id", "prefix", "manifest_sha256", "session", "stage"})
     require(os.geteuid() == os.getuid() == os.getgid() == 0)
@@ -301,6 +301,16 @@ def remote_main(config, launcher):
     require(Path(config["session"]).parent == prefix / "state")
     require(Path(config["stage"]).parent == Path("/run"))
     require(Path(config["stage"]).name.startswith("gp-original-ssh-stage-"))
+    if authentication_token is not None:
+        require(
+            type(authentication_token) is str
+            and len(authentication_token) == 32
+            and all(c in "0123456789abcdef" for c in authentication_token)
+        )
+        # Root/boot/host namespace/prefix/manifest checked BEFORE accepting
+        # bootstrap input. No stdout credential or child/session exists yet.
+        sys.stdout.buffer.write(("GP_SUDO_READY_" + authentication_token + "\n").encode())
+        sys.stdout.buffer.flush()
     # Keep original response collection alive after SSH channel HUP. EOF is
     # handled by the existing frame lifetime, NOT a restart or GPU release.
     signal.signal(signal.SIGHUP, signal.SIG_IGN)

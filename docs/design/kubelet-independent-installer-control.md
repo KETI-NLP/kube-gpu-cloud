@@ -1,5 +1,11 @@
 # kubelet 독립 installer 제어와 원래 응답 선보존
 
+2026-11-12 최신: [기존 관리 계정의 터미널 sudo 연결](operator-terminal-sudo.md).
+운영자 UID0/boot/active agent를 양쪽 확인했고 새 자동화 SSH의 sudo-n은 비밀번호가 필요하다.
+명시적 challenge/terminal reader/검증된 READY를 기존 같은 transport/startup에 연결·관련516통과/신규47부분집합이다.
+기본 sudo-n은 유지되며 아래 noninteractive-only 설명은 당시 구현 이력이다. 새 키/권한·서비스/GPU/DB 변경0이다.
+실제 인증/공급·GPU 없는 kubelet 한정 수명 수용은 다음이며 상위 kubeconfig/root SSH를 요구하지 않는다.
+
 2026-11-12 실제 후속: [승인된 기존 root SSH id 조회](../evidence/approved-root-id-2026-11-12.json)를 두 노드 각1회 시도했으나 인증 거절/exit255였다.
 원격 id 실행0이며 아래 미승인 표기는 11월8일 이력이다. 다른 자격 경로를 탐색하지 않고 이미 쓰는 관리 접속 방식/기존 키 파일 경로를 확인한다.
 설치/권한·서비스·GPU/DB 변경0이고 실제 kubelet 재시작 생존 수용은 아직이다.

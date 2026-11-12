@@ -1,6 +1,20 @@
 # 04 남은 필수 작업과 완료 판정
 
-## 현재 바로 다음 — 2026-11-08 실제 독립 제어 수명 수용
+## 현재 바로 다음 — 2026-11-12 터미널 sudo의 원래 실행 인계·실제 독립 제어 수명
+
+[현재 계약](../../design/operator-terminal-sudo.md) · [검증](../../evidence/operator-terminal-sudo-2026-11-12.json).
+운영자 sudo UID0/같은 boot/agent active는 양쪽 확인됐다. agent의 새 SSH sudo-n은 각1회/비밀번호 필요다.
+관리 방식은 확정했으며 더 높은 kubeconfig·root SSH·NOPASSWD/새 키를 요구하지 않는다.
+기존 SSH transport의 명시적 terminal reader/challenge/READY·같은 pending 경로와 실패/철회/경쟁을 로컬 구현했다.
+관련13전체516수집/실행/통과·신규47부분집합이다. 실제 인증/원격 공급/재시작·GPU/비영 정산 수용은 아니다.
+
+1. 준비된 원래 installer를 운영자 터미널에서 실행하도록 인계한다. 비밀번호는 터미널에만 입력하며 채팅/파일로 받지 않는다.
+2. 현재 정확 kubelet PID/부모·기존 서비스/DB/Rancher/스토리지 영향/원복을 고정하고 GPU 없는 같은 원래 SSH 생존·응답/종료를 수용한다.
+   rke2-agent 전체 재시작은 이 시험의 대체물이 아니다. 실패/timeout은 같은 handle만 관측한다.
+3. 정상 같은-ID GPU/raw/headACK/end/fence/비영 정산과 지원 P1→같은 설치 P2→비영 복원/RC/최종 전체 회귀 P3다.
+이번 실제 서비스/GPU/DB 변경0이며 첫 배포판은 미완료다. 아래 관리 방식 미확정/승인 대기는 과거 이력이다.
+
+## 직전 — 2026-11-08 실제 독립 제어 수명 수용
 
 2026-11-12: [명시 승인된 root SSH id 조회 결과](../../evidence/approved-root-id-2026-11-12.json).
 두 노드에 각1회 시도했고 모두 인증 거절/exit255다. 원격 id 실행/UID 확인0이며 다른 키/계정/sudo/helper로 재시도하지 않았다.

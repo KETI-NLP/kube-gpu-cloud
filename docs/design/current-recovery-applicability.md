@@ -1,5 +1,10 @@
 # 현재 사고 복구 수용과 남은 정상 실행
 
+2026-11-12 현재: [터미널 sudo 연결](operator-terminal-sudo.md)·관련516통과/신규47부분집합이다.
+운영자 UID0/같은 boot/agent active로 기존 관리 방식을 확인했다. 새 SSH sudo-n은 비밀번호 필요이며 root SSH/더 높은 권한 문제가 아니다.
+원래 SSH의 challenge/한 번 입력/검증된 READY·same pending을 로컬 구현했다. 실제 인증/공급·kubelet/GPU·정산 수용은 아직이다.
+다음은 운영자 터미널 실행 인계·정확 kubelet 영향/원복→GPU 없는 실제 수명→정상P1/같은P2/P3다. 아래 미확정 표기는 이력이다.
+
 2026-11-12 최신: [승인된 root SSH id 확인](../evidence/approved-root-id-2026-11-12.json)에서 양쪽 인증 거절/exit255·원격 id 실행0이다.
 승인 대기는 해소됐지만 실제 관리 접속 수단은 미확정이다. 기존 접속 방식/키 파일 경로 확인 전 다른 키·계정/sudo/helper를 재탐색하지 않는다.
 키/권한·서비스·GPU/DB 변경0이며 실제 제어 수명/정상 GPU/비영 정산 수용으로 표시하지 않는다. 아래는 이전 이력이다.

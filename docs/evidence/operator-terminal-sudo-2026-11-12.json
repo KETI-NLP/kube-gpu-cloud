@@ -1,0 +1,68 @@
+{
+  "profile": "operator-terminal-sudo-original-SSH-local-acceptance/v1",
+  "date": "2026-11-12",
+  "base_commit": "3c31ff4c9635aa25d0345c5bbdd20fb2f9d0e363",
+  "scope": "Existing operator-selected sudo management path; explicit one-password challenge and host-validated READY on the same original SSH child. No new account/key/sudo policy, listener or accountant.",
+  "actual_checks": {
+    "operator_provided_UID0_node_preflights": 2,
+    "operator_provided_boot_ids_match_previous": true,
+    "operator_provided_rke2_agent_PIDs": {"workstation1": 1226, "Spark": 2212},
+    "operator_provided_rke2_server_inactive_both": true,
+    "agent_sudo_n_id_attempts": 2,
+    "agent_sudo_n_exit1_password_required": 2,
+    "agent_UID0_confirmed": 0,
+    "root_SSH_or_other_credential_fallback_attempts": 0,
+    "actual_interactive_authentication_wrapper_supply_or_kubelet_restart_accepted": false,
+    "key_account_sudo_policy_RBAC_service_GPU_or_actual_DB_changes": 0
+  },
+  "local_implementation": {
+    "default_sudo_n_unchanged": true,
+    "explicit_terminal_reader_only_after_nonce_challenge": true,
+    "password_once_no_argv_environment_journal_or_stderr_custody": true,
+    "no_password_sent_for_ready_without_challenge": true,
+    "READY_after_root_boot_host_namespace_python_manifest_checks": true,
+    "same_original_child_and_pipes_current_authorization_before_and_after_input": true,
+    "same_pending_after_observation_timeout_no_relaunch_or_resend": true,
+    "second_prompt_reader_failure_revocation_identity_gate_pipe_drift_rejected": true,
+    "real_local_controlling_TTY_echo_hidden_and_restored": true,
+    "insecure_terminal_fallback_rejected": true,
+    "actual_remote_root_or_GPU_authority_claimed": false,
+    "complete_operator_CLI_or_offline_supply_accepted": false
+  },
+  "local_tests": {
+    "whole_files": 13,
+    "collected": 516,
+    "executed": 516,
+    "passed": 516,
+    "new_subset_not_added": 47,
+    "failure": 0,
+    "error": 0,
+    "skipped": 0,
+    "duplicates": 0,
+    "warnings": 2,
+    "pytest_seconds": 63.43,
+    "runner_seconds": 64.39,
+    "fixed_source_before_after_and_collection_JUnit_sets_match": true,
+    "fresh_tmp_PostgreSQL_started_stopped_removed": true,
+    "retained35DB_started": false,
+    "ruff_and_format_files": 4,
+    "mypy_modules": 3,
+    "full_repository_regression_executed": false,
+    "earlier_results_not_added": ["124 collected:107 passed/5 failures/12 errors; sandbox uid mapping and TEST argv assertion", "124 passed on earlier source", "509 passed but source changed during run:excluded", "513 passed before final pipe-identity review"]
+  },
+  "preservation": {
+    "SQL001_068_uv_lock_original11_frozen45_durable92_preserved": true,
+    "previous_root_id_audit12_and_candidate_audit39_preserved": true,
+    "historical_Unknown_source119_S1_and_central_accounting_not_mutated": true
+  },
+  "private_evidence": {
+    "directory": ".local/regression-evidence/confirmed-sudo-review-20261112.wdJWj3JJ",
+    "references": 14,
+    "audit_sha256": "31a6206b199ad45ce2f200401274c657c16bce3f1761a8f09f364e39ec07e1ed",
+    "actual_readonly_checks_and_earlier_candidates_directory": ".local/regression-evidence/confirmed-sudo-path-20261112.v7wPzLkF",
+    "earlier_audit_references": 39,
+    "earlier_audit_sha256": "7239e60bafa4c6c7e942cd37e507c245fb71215b3f187b4c2480f5e284e6a8f2"
+  },
+  "next": "Hand off the prepared original installer for execution in an operator terminal; fix current exact kubelet/parent/service, DB/Rancher/storage impact and restoration; accept actual GPU-free original SSH survival/replies/terminal without restarting all of RKE2. Then normal same-ID GPU/raw/headACK/end/fence/nonzero settlement P1, same-install P2 and P3/RC/full regression.",
+  "first_release_complete": false
+}

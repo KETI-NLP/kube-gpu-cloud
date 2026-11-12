@@ -1,6 +1,6 @@
 """Original installer over existing OpenSSH, not a kubelet exec or new daemon.
 
-Explicit operator-selected SSH identity/host key only. No password prompt,
+Explicit operator-selected SSH identity/host key only. No SSH password prompt,
 agent/proxy/forwarding/multiplexing, reconnect, process adoption or authority.
 Actual GPU-free kubelet restart acceptance is required separately.
 """
@@ -17,7 +17,7 @@ import stat
 import subprocess
 import threading
 from pathlib import Path
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from gpu_platform_evidence import canonical
 
@@ -25,6 +25,7 @@ from scripts import runtime_retained_installer_stream as retained
 from scripts.release_pilot_kubernetes_bundle import _write_new
 from scripts.runtime_evidence_directory import create_directory, current_directory, directory_pin
 from scripts.runtime_original_installer_startup import LAUNCHER, OriginalInstallerStartup
+from scripts.runtime_sudo_authentication import SudoAuthentication, markers
 
 _spawn = subprocess.Popen
 
@@ -43,7 +44,7 @@ def file_pin(path, *, private):
     return info.st_dev, info.st_ino, info.st_mode, info.st_uid, info.st_size, info.st_mtime_ns
 
 
-def command(plan):
+def command(plan, *, sudo_token=None):
     check(
         type(plan) is dict
         and set(plan)
@@ -93,11 +94,17 @@ def command(plan):
         session=plan["prefix"] + "/state/ssh-control-" + suffix,
         stage="/run/gp-original-ssh-stage-" + suffix,
     )
-    code = (
-        inspect.getsource(retained)
-        + "\nraise SystemExit(remote_main(json.loads(sys.argv[1]),sys.argv[2]))"
+    authentication = ""
+    sudo = ["/usr/bin/sudo", "-n", "--"] if plan["sudo"] else []
+    if sudo_token is not None:
+        check(plan["sudo"])
+        prompt, _ = markers(sudo_token)
+        sudo = ["/usr/bin/sudo", "-k", "-S", "-p", prompt.decode(), "--"]
+        authentication = ",authentication_token=" + repr(sudo_token)
+    code = inspect.getsource(retained) + (
+        "\nraise SystemExit(remote_main(json.loads(sys.argv[1]),sys.argv[2]" + authentication + "))"
     )
-    remote = (["/usr/bin/sudo", "-n", "--"] if plan["sudo"] else []) + [
+    remote = sudo + [
         "/usr/bin/env",
         "-i",
         "PATH=/usr/bin:/bin",
@@ -155,15 +162,21 @@ def command(plan):
 
 
 class OriginalSSHInstallerTransport:
-    def __init__(self, plan, check_current, directory):
+    def __init__(self, plan, check_current, directory, *, sudo_password_reader=None):
         check(callable(check_current))
+        check(sudo_password_reader is None or callable(sudo_password_reader))
         self.plan = copy.deepcopy(plan)
-        self.argv, self.remote, self.files = command(self.plan)
+        self.sudo_password_reader = sudo_password_reader
+        self.sudo_token = None if sudo_password_reader is None else uuid4().hex
+        self.argv, self.remote, self.files = command(self.plan, sudo_token=self.sudo_token)
         self.check_current = check_current
         self.pid, self.tid = os.getpid(), threading.get_native_id()
         self.directory = create_directory(Path(directory))
         self.evidence_pin = directory_pin(self.directory)
         self.child = self.startup = None
+        self.authentication = None
+        self.startup_inputs = None
+        self.authentication_policy = None
         self.attempted = False
         self.policy = (
             canonical(self.plan),
@@ -173,11 +186,13 @@ class OriginalSSHInstallerTransport:
             id(check_current),
             str(self.directory),
             self.evidence_pin,
+            self.sudo_token,
+            id(self.sudo_password_reader),
         )
 
     def current(self):
         check(os.getpid() == self.pid and threading.get_native_id() == self.tid)
-        argv, remote, files = command(self.plan)
+        argv, remote, files = command(self.plan, sudo_token=self.sudo_token)
         check(
             self.argv == argv
             and canonical(self.remote) == canonical(remote)
@@ -193,11 +208,13 @@ class OriginalSSHInstallerTransport:
                 id(self.check_current),
                 str(self.directory),
                 self.evidence_pin,
+                self.sudo_token,
+                id(self.sudo_password_reader),
             )
         )
         current_directory(self.directory, self.evidence_pin)
         check(self.check_current() is True)  # Current operator/UID/boot/SSH/sudo authorization.
-        argv, remote, files = command(self.plan)
+        argv, remote, files = command(self.plan, sudo_token=self.sudo_token)
         check(
             self.argv == argv
             and canonical(self.remote) == canonical(remote)
@@ -213,6 +230,8 @@ class OriginalSSHInstallerTransport:
                 id(self.check_current),
                 str(self.directory),
                 self.evidence_pin,
+                self.sudo_token,
+                id(self.sudo_password_reader),
             )
         )
 
@@ -250,6 +269,7 @@ class OriginalSSHInstallerTransport:
                     automatic_retry=False,
                     credentials_recorded=False,
                     kubelet_restart_acceptance_claimed=False,
+                    interactive_sudo=self.sudo_token is not None,
                 )
             ),
             0o600,
@@ -269,12 +289,53 @@ class OriginalSSHInstallerTransport:
                 self.argv,
                 stdin=subprocess.PIPE,
                 stdout=subprocess.PIPE,
-                stderr=error_fd,
+                stderr=error_fd if self.sudo_token is None else subprocess.PIPE,
                 bufsize=0,
                 env={"PATH": "/usr/bin:/bin", "LANG": "C.UTF-8"},
             )
         finally:
             os.close(error_fd)
+        self.startup_inputs = (fresh_identity, copy.deepcopy(expected), timeout)
+        if self.sudo_token is not None:
+            self.authentication = SudoAuthentication(
+                self.child, self.sudo_token, self.sudo_password_reader, self._authentication_current
+            )
+            self.authentication_policy = self._authentication_policy()
+            return self.finish_authentication(timeout=timeout)
+        return self._startup()
+
+    def _authentication_policy(self):
+        if self.startup_inputs is None or self.child is None:
+            raise ValueError("OriginalSSHInstallerTransportRejected")
+        fresh_identity, expected, timeout = self.startup_inputs
+        return (
+            id(self.authentication),
+            id(self.child),
+            self.child.pid,
+            id(fresh_identity),
+            canonical(expected),
+            timeout,
+        )
+
+    def _authentication_current(self):
+        self.current()
+        check(self.authentication_policy == self._authentication_policy())
+        return True
+
+    def finish_authentication(self, *, timeout=30):
+        """Observe the SAME pending authentication after timeout, never launch."""
+        authentication = self.authentication
+        if authentication is None or self.startup is not None:
+            raise ValueError("OriginalSSHInstallerTransportRejected")
+        self._authentication_current()
+        authentication.poll(timeout=timeout)
+        self._authentication_current()
+        return self._startup()
+
+    def _startup(self):
+        if self.startup_inputs is None:
+            raise ValueError("OriginalSSHInstallerTransportRejected")
+        fresh_identity, expected, timeout = self.startup_inputs
         self.startup = OriginalInstallerStartup(
             self.child,
             fresh_identity,
