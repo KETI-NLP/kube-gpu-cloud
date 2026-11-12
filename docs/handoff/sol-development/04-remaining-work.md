@@ -1,6 +1,20 @@
 # 04 남은 필수 작업과 완료 판정
 
-## 현재 바로 다음 — 2026-11-12 정상 같은-ID GPU·비영 정산
+## 현재 바로 다음 — 2026-11-12 현재 native 선언·예약 전 S1 연결
+
+[정상 SSH native/pair 구현·경계](../../design/native-ssh-pair-handoff.md) · [검증](../../evidence/native-ssh-pair-handoff-2026-11-12.json).
+완료한 양 노드 GPU-free 수명은 반복하지 않는다. 새 native child의 기존 capability/NNP 축소와 같은 caller의 두 SSH/pending→기존 driver 연결을 구현했다.
+관리자 신원/진단 namespace를 native 실행 신원/namespace로 그대로 쓰지 않고 현재 입력 선언에서 별도 바인딩한다.
+관련19전체668수집/실행/통과·신규44부분집합이다. 현재6조회/명령 compile만 실제 확인했고 root 축소·native/S1·GPU/정산은 아직이다.
+실제 sudo/자격 발급·host/서비스/GPU·DB 변경0이며 접속 매개변수는 실행 가능한 packet이 아니다.
+
+1. 현재 새 Draft/profile/route·observer/operating TLS·현재 노드 선언으로 native 입력을 완성하고 공식 pair 어댑터/기존 driver에 연결한다.
+   기존 운영자 TTY와 현재 관리 신원을 사용하되 native ServiceAccount를 분리한다. 과거 token/packet/진단 owner·retired FD를 재생하지 않는다.
+2. 같은 원래 수명에서 예약 전 실제 S1→사용자 LWS GPU/raw/headACK/end/fence·비영 중앙 정산과 예약/hold/claim 반환·남은 지원 P1을 수용한다.
+3. 같은 설치 P2 사용자 여정→P3 비영 복원/RPO·RTO·고정RC/최종 전체 회귀로 첫 배포판을 마친다.
+새 권한 승인이나 완료한 수명·사고 종결/변경 없는 source·설치 회전을 반복하지 않는다. 아래는 이전 이력이다.
+
+## 직전 — 2026-11-12 정상 같은-ID GPU·비영 정산
 
 [양 노드 실제 수명 수용·다음 범위](../../design/kubelet-ssh-actual-acceptance.md) · [검증](../../evidence/kubelet-ssh-actual-acceptance-2026-11-12.json).
 Spark→workstation1 단회 시험은 두 원래 SSH/peer·기존 agent/containerd·새 kubelet·내구 종료 inventory를 대조해 실제 수용했다.

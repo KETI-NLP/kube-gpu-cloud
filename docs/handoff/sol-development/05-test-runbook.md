@@ -1,5 +1,17 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## 2026-11-12 정상 native SSH 권한 축소·원래 pair 연결
+
+[계약·통합 순서](../../design/native-ssh-pair-handoff.md) · [검증](../../evidence/native-ssh-pair-handoff-2026-11-12.json).
+관련19전체 **668수집/668실행/668통과**·신규44부분집합·실패/오류/skip/중복0·경고2·pytest78.77초/runner79.71초다.
+native child의 고정 mask/NNP·private 입력 전 순서·지원 bit/UID/thread/부족 권한 사전 거절·부분 실패와 사후 exact 대조를 syscall model로 시험했다.
+실제 비-root CPU child는 capability 변경 없이 거절됐다. 실제 노드/root에서 권한 축소/GPU를 수행한 시험으로 바꾸지 않는다.
+같은 두 원래 CPU Popen/auth gate·두 번째 지연/실패/첫 owner 보존·단회 driver·첫 packet 전 입력 오류·관리/실행 신원 분리를 검증했다.
+현재6개 GET/metadata 조회·고정 명령 compile만 실제 실행했고 SSH/sudo·native/S1·GPU·실제DB 쓰기0이다.
+초기 집중38/37·1실패는 TEST의 기존 output 예외형 단언이며 제품 거절은 정상이다. 중간662/직전624는 합산하지 않는다.
+새 `/tmp` PG 종료·제거·Ruff/format5/mypy3·SQL68/lock/원본11/동결45/내구92/보존35DB 비기동·직전 audit53/이번26참조를 확인했다.
+전체 저장소 회귀·첫 배포판은 미완료이며 다음은 현재 native 선언/원래 S1→정상 GPU·비영 정산이다.
+
 ## 2026-11-12 양 노드 kubelet 한정 실제 SSH 수명 수용
 
 [실제 결과·정상 실행 연결](../../design/kubelet-ssh-actual-acceptance.md) · [검증](../../evidence/kubelet-ssh-actual-acceptance-2026-11-12.json).

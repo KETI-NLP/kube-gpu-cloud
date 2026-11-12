@@ -1,6 +1,16 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## 2026-11-07 현재 안내
+## 2026-11-12 현재 안내
+
+현재 착수점은 [status](../../design/status.md)와 [04](04-remaining-work.md) 맨 위다.
+[양 노드 GPU 없는 실제 SSH 수명](../../design/kubelet-ssh-actual-acceptance.md)은 수용 완료했으므로 반복하지 않는다.
+이어서 [정상 native SSH/pair 연결](../../design/native-ssh-pair-handoff.md)을 구현·관련668수집/실행/통과했다.
+새 native child만 기존 capability/NNP로 축소하고 같은 caller의 원래 두 SSH를 기존 driver로 연결한다.
+관리자 접속 신원과 실제 실행 신원/namespace를 분리한다. 실제6조회/compile은 native/S1/GPU·비영 정산 수용이 아니다.
+다음은 현재 native 선언·원래 S1→정상 사용자 LWS GPU/비영 정산 P1→같은P2/P3·전체 회귀다. 첫 배포판은 미완료다.
+아래 과거 다음 작업·실제 수용 수준을 현재 상태로 반복하지 않는다.
+
+## 2026-11-07 안내 이력
 
 최신은 [관측 중단의 실제 공식 종결](../../design/observer-interruption-disposition.md)이다.
 이번 group27becae2의 원래 bytes·현재 root/불변 봉인·source 각4기록과 자기 context 검증을 수용했다.

@@ -1,5 +1,10 @@
 # kubelet 독립 installer 제어와 원래 응답 선보존
 
+2026-11-12 현재: [정상 native SSH/pair 연결](native-ssh-pair-handoff.md).
+완료한 GPU-free 실제 수명은 반복하지 않는다. 새 native child만 기존 capability/NNP로 축소하고 같은 caller의 원래 pair→기존 driver 연결을 구현했다.
+관리자와 native 실행 신원을 분리·관련668통과/신규44부분집합이다. 실제6조회/compile만 했고 native/S1/GPU/정산 수용은 아직이다.
+다음은 현재 native 선언/원래 S1→정상 같은-ID GPU·비영 정산 P1→같은P2/P3다. 아래는 이전 이력이다.
+
 2026-11-12 현재: [양 노드 실제 수명 수용](kubelet-ssh-actual-acceptance.md).
 Spark/workstation1의 실제 새 kubelet·같은 원래 SSH/peer·내구 응답/terminal을 수용했고 후속 읽기에서도 신원/기존 감독자·containerd 불변을 확인했다.
 GPU 없는 수명/인증 대기는 해소됐다. 진단 owner를 native로 채택하지 않고 기존 인증→native pair 연결은 관련624통과로 회귀했다.

@@ -1,5 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-11-12 현재: [정상 native SSH/pair 구현](native-ssh-pair-handoff.md).
+native가 요구하는 기존 capability/NNP를 새 SSH child에서 맞추는 공백과 개인 pair 연결을 공식화했다. 권한/검사를 완화하지 않는다.
+관련668통과·관리/실행 신원 분리는 로컬 구현이며 실제6조회/compile만 수용했다. 새 선행 진단 gate/회계기나 상위 권한을 추가하지 않는다.
+다음은 현재 native 입력·원래 S1→정상 같은-ID GPU·비영 정산 P1→같은P2/P3·전체 회귀다. 아래는 이전 이력이다.
+
 2026-11-12 현재: [양 노드 실제 수명 시험 완료](kubelet-ssh-actual-acceptance.md).
 두 노드의 실제 kubelet 교체·같은 SSH/peer/내구 terminal을 수용했다. 완료한 선행 시험·인증 승인을 반복하지 않는다.
 기존 native pair 연결 회귀624통과·새 transport 매개변수2개만 준비했다. 실제 GPU/정산이나 실행 가능한 packet 준비로 과장하지 않는다.

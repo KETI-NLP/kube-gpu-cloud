@@ -22,6 +22,7 @@ from uuid import UUID, uuid4
 
 from gpu_platform_evidence import canonical
 
+from scripts import runtime_native_child_envelope as native_envelope
 from scripts import runtime_retained_installer_stream as retained
 from scripts.release_pilot_kubernetes_bundle import _write_new
 from scripts.runtime_evidence_directory import create_directory, current_directory, directory_pin
@@ -129,7 +130,10 @@ def command(plan, *, sudo_token=None, purpose="native"):
     code = inspect.getsource(retained) + (
         "\nraise SystemExit(remote_main(json.loads(sys.argv[1]),sys.argv[2]" + authentication + "))"
     )
-    launcher = LAUNCHER
+    # Root SSH starts with the host's envelope, unlike the old bounded Pod.
+    # Reduce only the newly-created native child BEFORE private input is read;
+    # the retained wrapper and GPU-free control purpose are not changed.
+    launcher = inspect.getsource(native_envelope) + "\nprepare()\n" + LAUNCHER
     if purpose == "kubelet-control":
         from scripts import runtime_kubelet_control_peer as control
 

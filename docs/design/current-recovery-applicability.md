@@ -1,5 +1,10 @@
 # 현재 사고 복구 수용과 남은 정상 실행
 
+2026-11-12 현재: [정상 native SSH/pair 연결](native-ssh-pair-handoff.md).
+과거 사고 종결/실제 GPU-free 수명은 유지하고 새 native child의 기존 권한 축소·원래 pair/driver·관리/실행 신원 분리를 구현했다.
+관련668통과/실제6조회는 실제 root native·S1/GPU/정산 증거가 아니다. 다음은 현재 입력/원래 S1→정상 GPU·비영 정산 P1→같은P2/P3다.
+아래는 이전 이력이다.
+
 2026-11-12 현재: [GPU 없는 두 노드 제어 수명 실제 수용](kubelet-ssh-actual-acceptance.md).
 기존 kubelet 종료/새 kubelet·같은 원래 SSH/peer/내구 terminal과 후속 현재 신원을 확인했다. 이 선행 수명 시험/인증은 완료다.
 과거 c9fd 사고 종결·Unknown 이력·source119/S1은 보존한다. 진단 child exit0으로 과거 GPU 반환/정산을 소급 증명하지 않는다.

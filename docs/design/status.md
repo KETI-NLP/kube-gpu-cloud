@@ -1,6 +1,22 @@
 # 공용 GPU 플랫폼 현재 개발 상태
 
-## 현재 — 2026-11-12 양 노드 kubelet 한정 SSH 수명 실제 수용
+## 현재 — 2026-11-12 정상 native SSH 권한 축소·원래 pair 연결 구현
+
+[구현·관리/실행 신원 구분·다음 실제 실행](native-ssh-pair-handoff.md) · [검증](../evidence/native-ssh-pair-handoff-2026-11-12.json).
+GPU 없는 양 노드 실제 수명 수용은 완료 상태다. 이를 반복하지 않고 정상 실행 연결의 코드 공백을 수정했다.
+기존 제한 Pod와 달리 sudo SSH child에는 native의 정확 capability/NNP 구성을 맞추는 단계가 없었다.
+새 native child만 private 입력 전에 기존 제품 mask로 축소·실제 `/proc` 대조하도록 연결했다. 정책/원래 검사 완화·권한 획득은 없다.
+기존 SSH 두 개/같은 caller PID·thread·pending gate를 보유하고 기존 FirstPilotDriver 한 개에 연결하는 공식 어댑터를 구현했다.
+현재 native 선언에서 namespace/실행 subject를 바인딩하며 관리자 kubeconfig 신원을 native 실행 신원으로 재사용하지 않는다. token/packet은 보관하지 않는다.
+관련19전체파일 **668수집/668실행/668통과**·신규44부분집합·실패/오류/skip/중복0·경고2·pytest78.77초/runner79.71초다.
+초기38/37의1실패는 기존 output 거절의 TEST 예외형 단언이었다. 수정 뒤 중간662와 직전624는 최종에 미합산이다.
+새 `/tmp` PG 종료·제거·Ruff/format5/mypy3·SQL68/lock/원본11/동결45/내구92·보존35DB 비기동·직전 실제 audit53을 확인했다.
+실제 metadata-only6조회는 같은 관리자 신원·지정 UID/boot/namespace·양 노드 Ready를 확인했고 새 고정 명령 compile을 통과했다.
+이는 접속 기준점일 뿐 완성 native packet이 아니다. 실제 root 권한 축소/native/S1/GPU/비영 정산·실제DB 쓰기0이며 과거 실패 원인을 소급 확정하지 않는다.
+다음은 **현재 Draft/profile/route·observer/operating TLS·노드 선언을 위 어댑터로 묶어 예약 전 S1→정상 같은-ID LWS GPU/raw/headACK/end/fence·비영 중앙 정산**이다.
+지원 P1→같은 설치 P2→P3/비영 복원·고정RC/최종 전체 회귀·첫 배포판은 미완료다. 아래는 이전 이력이다.
+
+## 직전 — 2026-11-12 양 노드 kubelet 한정 SSH 수명 실제 수용
 
 [실제 결과·범위·정상 실행으로의 전환](kubelet-ssh-actual-acceptance.md) · [검증](../evidence/kubelet-ssh-actual-acceptance-2026-11-12.json).
 운영자가 실행한 Spark→workstation1 두 결과/보존14파일에서 `ReplacementObserved`·같은 peer/SSH exit0·내구 terminal을 확인했다.

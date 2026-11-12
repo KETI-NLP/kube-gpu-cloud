@@ -1,6 +1,16 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## 2026-11-07 현재 — 관측 중단 실제 사고 종결
+## 2026-11-12 현재 — 정상 native SSH 권한 축소·원래 pair
+
+[계약·연결 API·검증 수준](../../design/native-ssh-pair-handoff.md).
+`scripts/runtime_native_child_envelope.py`는 기존 제품 mask를 가져와 새 native child만 private 입력 전 축소한다.
+`runtime_ssh_installer_transport.py`의 native launcher에만 연결하며 GPU-free 목적/기존 wrapper·원문은 변경하지 않는다.
+`runtime_operator_native_pair.py`는 기존 두 transport/startup·same pending과 caller PID/thread를 유지해 기존 FirstPilotDriver로 연결한다.
+`from_inputs()`는 관리자 접속 신원 대신 현재 native 선언의 namespace/subject를 바인딩하며 token/packet을 저장하지 않는다.
+새 시험은 `tests/test_runtime_native_child_envelope.py`, `test_runtime_operator_native_pair_owner.py`의44개이며 최종 관련668의 부분집합이다.
+실제 root/native/S1·GPU/정산은 아직이며 정상 현재 입력의 실제 연결이 다음이다. 아래는 이전 이력이다.
+
+## 직전 — 2026-11-07 관측 중단 실제 사고 종결
 
 [실제 범위·검증·다음](../../design/observer-interruption-disposition.md).
 기존 CLI의 `incident-request`, `incident-custody-retain`, `incident-pre-native-*`, `incident-resolve`와

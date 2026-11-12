@@ -1,5 +1,10 @@
 # 첫 배포 운영 반환 계약 — 승인과 구현 착수
 
+2026-11-12 현재: [정상 native SSH/pair 연결](native-ssh-pair-handoff.md).
+기존 정확 capability 계약을 바꾸지 않고 새 SSH native child만 입력 전에 축소한다. 두 원래 SSH와 기존 driver를 같은 부모에서 유지한다.
+관리자/실행 신원 분리·관련668통과는 로컬 증거다. 실제 native/S1·GPU/비영 정산·동일P2/P3는 남으며 완료한 수명/인증을 반복하지 않는다.
+아래는 이전 이력이다.
+
 2026-11-12 현재: [GPU 없는 실제 수명 수용](kubelet-ssh-actual-acceptance.md).
 두 노드의 kubelet 한정 교체·같은 원래 SSH/peer·내구 종료 수용을 완료했다. 이 선행 시험이나 인증 승인을 반복하지 않는다.
 GPU/fence/정산 권한은 모두 false다. 진단 owner/과거 FD를 채택하지 않고 새 원래 native 입력/S1과 정상 같은-ID GPU·비영 중앙 정산을 이어간다.

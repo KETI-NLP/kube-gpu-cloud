@@ -1,6 +1,17 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## 2026-11-07 현재 — 관측 중단 사고 종결 완료
+## 2026-11-12 현재 — 실제 수명 수용 뒤 정상 native 연결
+
+[직전 실제 수명](../../design/kubelet-ssh-actual-acceptance.md) · [새 연결/영향](../../design/native-ssh-pair-handoff.md).
+workstation1/Spark의 GPU 없는 kubelet 한정 SSH 수명은 완료했다. 기존 sudo TTY/키·kubeconfig를 사용하며 상위 권한을 새로 요구하지 않는다.
+이번 실제6조회는 같은 관리자 신원·지정 UID/boot/namespace·양 노드 Ready metadata만 확인했다. SSH/sudo/host·서비스/GPU/실제DB 변경0이다.
+SSH native child의 권한 축소는 새 프로세스 자신에게만 적용할 구현이며 기존 host 정책/RBAC·wrapper·source119/S1을 바꾸지 않는다.
+그 권한 축소·native/S1/GPU는 아직 실제 실행하지 않았다. 합성 syscall/CPU pipe668통과를 실제 노드/GPU 수용으로 해석하지 않는다.
+양쪽 인증 실패/지연은 원래 객체를 보존하고 자동 kill/재전송·재기동/정산하지 않는다. 진단 owner·과거 retired FD/packet을 입양하지 않는다.
+보존35DB 비기동·새 `/tmp` PG만 사용/종료·제거와 SQL68/lock/원본11/동결45/내구92·직전 audit53/이번26참조를 확인했다.
+다음은 현재 native 선언/원래 S1→정상 사용자 LWS GPU·비영 중앙 정산이다. 아래는 이전 이력이다.
+
+## 직전 — 2026-11-07 관측 중단 사고 종결 완료
 
 [실제 범위/회계·다음](../../design/observer-interruption-disposition.md) ·
 [최신 검증](../../evidence/observer-interruption-disposition-2026-11-07.json).

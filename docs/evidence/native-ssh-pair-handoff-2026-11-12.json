@@ -1,0 +1,78 @@
+{
+  "date": "2026-11-12",
+  "base_commit": "2cad40d9",
+  "scope": "Existing exact native child capability reduction on SSH and same-parent original operator pair to existing pilot driver",
+  "private_evidence": ".local/regression-evidence/native-ssh-pair-20261112.uzMuzqZe",
+  "audit_references": 26,
+  "audit_sha256": "3c18fe980453efdc7fdb2ede3daa094c850ca742404456d7208632bb09441aa5",
+  "implementation": {
+    "existing_native_mask_and_checks_unchanged": true,
+    "new_native_child_only_reduction_before_private_input": true,
+    "required_mask_derived_from_existing_installed_policy": 137114107,
+    "no_incoming_capability_mask_or_profile": true,
+    "no_host_policy_change_or_capability_acquisition": true,
+    "existing_GPU_free_diagnostic_path_unchanged": true,
+    "same_PID_thread_two_original_SSH_startups_existing_FirstPilotDriver": true,
+    "pending_authentication_reuses_same_child": true,
+    "second_failure_retains_first_no_reconnect_or_automatic_cleanup": true,
+    "management_identity_separate_from_native_subject_and_namespace": true,
+    "private_token_or_packet_retained_by_adapter": false,
+    "new_accountant": false
+  },
+  "actual_readonly_preflight": {
+    "API_queries": 6,
+    "nodes": 2,
+    "same_management_subject_named_UID_boot_namespace": true,
+    "node_Ready_metadata_observed": true,
+    "fixed_root_and_native_launcher_compiled": true,
+    "largest_argument_bytes": 18077,
+    "transport_baseline_is_not_executable_native_packet": true,
+    "SSH_sudo_credential_issuance_bootstrap_GPU_DB_writes": 0,
+    "actual_root_native_capability_reduction_verified": false,
+    "actual_new_S1s_obtained": 0,
+    "GPU_execution_or_physical_return_or_settlement_verified": false,
+    "previous_GPU_free_survival_repeated": false,
+    "historical_first_failure_exact_cause_confirmed": false
+  },
+  "local_regression": {
+    "whole_related_files": 19,
+    "collected": 668,
+    "executed": 668,
+    "passed": 668,
+    "failure": 0,
+    "error": 0,
+    "skipped": 0,
+    "duplicates": 0,
+    "warnings": 2,
+    "new_subset_not_added": 44,
+    "initial_focus": {
+      "collected": 38,
+      "passed": 37,
+      "failed": 1,
+      "cause": "TEST expected ValueError; existing exclusive output helper correctly rejected reuse with FileExistsError"
+    },
+    "intermediate_662_and_previous_624_not_added": true,
+    "pytest_seconds": 78.77,
+    "runner_seconds": 79.71,
+    "source_same_during_execution": true,
+    "syscall_positive_boundary_is_explicit_TEST_model": true,
+    "actual_nonroot_CPU_rejected_without_capability_change": true,
+    "only_new_tmp_PostgreSQL_stopped_and_removed": true,
+    "ruff_format_files": 5,
+    "mypy_modules": 3,
+    "whole_repository_collection_or_execution": false
+  },
+  "preservation": {
+    "SQL001_through_068_uv_lock_original11_frozen45_durable92_unchanged": true,
+    "retained35_databases_not_started": true,
+    "previous_actual_audit53_and_consumed_attempts_unchanged": true,
+    "central_usage_release_ledger_Credit_paths_unchanged": true,
+    "credentials_committed": false
+  },
+  "next": [
+    "Complete current native declarations from Draft/profile/route, existing observer/operating TLS and current node facts; bind native identity separately and use same original pair",
+    "Pre-reservation actual original S1 then same-run user LWS GPU/raw/headACK/end/fence/nonzero central settlement and remaining supported P1",
+    "Same-install P2 user journey then P3 nonzero restore/RPO/RTO/fixed RC/final whole regression"
+  ],
+  "first_release_complete": false
+}
