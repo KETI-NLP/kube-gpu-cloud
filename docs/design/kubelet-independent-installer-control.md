@@ -1,5 +1,10 @@
 # kubelet 독립 installer 제어와 원래 응답 선보존
 
+2026-11-12 현재: [양 노드 실제 수명 수용](kubelet-ssh-actual-acceptance.md).
+Spark/workstation1의 실제 새 kubelet·같은 원래 SSH/peer·내구 응답/terminal을 수용했고 후속 읽기에서도 신원/기존 감독자·containerd 불변을 확인했다.
+GPU 없는 수명/인증 대기는 해소됐다. 진단 owner를 native로 채택하지 않고 기존 인증→native pair 연결은 관련624통과로 회귀했다.
+다음은 현재 새 native 입력·원래 SSH/예약 전 S1→정상 같은-ID GPU/비영 정산 P1→같은P2/P3다. 아래는 이전 이력이다.
+
 2026-11-12 최신: [실패 단계 진단 보완](kubelet-ssh-failure-diagnostics.md).
 실제 명령은 중단됐고 당시 정확한 예외는 미기록이다. 현재 기존 SSH/sudo prompt·같은 고정 명령 reader 도달은 별도 무효과 진단으로 확인했다.
 닫힌 phase/안전 오류·인증 상태/배타 failure 기록을 연결했으며 조건/권한·회계는 완화하지 않았다.

@@ -1,6 +1,20 @@
 # 04 남은 필수 작업과 완료 판정
 
-## 현재 바로 다음 — 2026-11-12 실패 단계가 보존되는 새 단회 실제 시험
+## 현재 바로 다음 — 2026-11-12 정상 같은-ID GPU·비영 정산
+
+[양 노드 실제 수명 수용·다음 범위](../../design/kubelet-ssh-actual-acceptance.md) · [검증](../../evidence/kubelet-ssh-actual-acceptance-2026-11-12.json).
+Spark→workstation1 단회 시험은 두 원래 SSH/peer·기존 agent/containerd·새 kubelet·내구 종료 inventory를 대조해 실제 수용했다.
+후속 읽기에서도 같은 신원/새 PID·3노드 Ready·제품7 Ready·Longhorn10 healthy다. 추가 sudo/신호/GPU/DB 쓰기0이다.
+관련17전체624수집/실행/통과·신규7부분집합으로 인증→기존 native pair 연결을 검사했다. 전체 회귀/실제 GPU 수용과 구별한다.
+새 native transport 매개변수2개만 로컬 준비했으며 실행 가능한 packet/운영자 명령은 아직이다. 진단 수명을 native owner로 채택하지 않는다.
+
+1. 현재 새 Draft/profile/route·기존 observer/operating TLS·노드 입력을 결합해 같은 원래 SSH 부모/두 startup·예약 전 S1을 확보한다.
+   완료한 인증·GPU 없는 수명 시험/사고 종결·변경 없는 설치/source 회전을 반복하지 않는다. 비밀번호는 운영자 TTY만 사용한다.
+2. 같은 실행의 사용자 LWS GPU/raw/headACK·실제 end/fence·비영 중앙 정산·예약/hold/claim 반환과 남은 지원 P1 다중노드/장애를 수용한다.
+3. 같은 설치 P2 사용자 여정→P3 비영 복원/RPO·RTO·고정RC/최종 전체 회귀로 첫 배포판을 마친다.
+첫 배포판은 미완료다. 아래의 실제 수명 대기는 이전 이력이다.
+
+## 직전 — 2026-11-12 실패 단계가 보존되는 새 단회 실제 시험
 
 [실제 원인 구분·안전 진단·보존](../../design/kubelet-ssh-failure-diagnostics.md) · [검증](../../evidence/kubelet-ssh-failure-diagnostics-2026-11-12.json).
 원래 시도는 중단됐고 당시 정확한 예외 원인은 미기록이다. 현재 기존 SSH/명령 길이·sudo prompt/reader는 정상 확인됐다.

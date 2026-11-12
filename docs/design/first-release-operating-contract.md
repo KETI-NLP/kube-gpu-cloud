@@ -1,5 +1,10 @@
 # 첫 배포 운영 반환 계약 — 승인과 구현 착수
 
+2026-11-12 현재: [GPU 없는 실제 수명 수용](kubelet-ssh-actual-acceptance.md).
+두 노드의 kubelet 한정 교체·같은 원래 SSH/peer·내구 종료 수용을 완료했다. 이 선행 시험이나 인증 승인을 반복하지 않는다.
+GPU/fence/정산 권한은 모두 false다. 진단 owner/과거 FD를 채택하지 않고 새 원래 native 입력/S1과 정상 같은-ID GPU·비영 중앙 정산을 이어간다.
+관련624통과는 로컬 회귀이며 실제 정상 GPU/비영 정산·같은 설치 P2/P3·전체 회귀는 남는다. 아래는 이전 이력이다.
+
 2026-11-12 최신: [실패 단계 진단](kubelet-ssh-failure-diagnostics.md).
 원래 실행 중단의 정확한 예외는 소급 확정하지 않는다. 현재 기존 SSH/명령 길이·sudo prompt/reader를 무효과로 확인했다.
 CLI에 phase·닫힌 오류/인증 상태·배타 failure 기록만 연결했고 current/신원·단회 신호/정산 경계는 유지했다.

@@ -1,6 +1,21 @@
 # 공용 GPU 플랫폼 현재 개발 상태
 
-## 현재 — 2026-11-12 단회 실행 중단·실패 단계/비밀 없는 진단 보완
+## 현재 — 2026-11-12 양 노드 kubelet 한정 SSH 수명 실제 수용
+
+[실제 결과·범위·정상 실행으로의 전환](kubelet-ssh-actual-acceptance.md) · [검증](../evidence/kubelet-ssh-actual-acceptance-2026-11-12.json).
+운영자가 실행한 Spark→workstation1 두 결과/보존14파일에서 `ReplacementObserved`·같은 peer/SSH exit0·내구 terminal을 확인했다.
+이는 **GPU 없는 kubelet 한정 실제 수명 시험 통과**다. 새 인증/수명 시험을 현재 선행조건으로 반복하지 않는다.
+후속 일반 SSH 각1회·현재 GET에서 같은 boot/agent/containerd·정확 새 kubelet을 확인했고3노드 Ready·제품7 Ready·Longhorn10 healthy다.
+Ready는 metadata 관측이며 `node_ready_verified=false`나 물리/정산 false는 실패 표기가 아니라 권한 경계다.
+기존 진단 session/과거 GPU FD를 native 수명으로 채택하지 않는다. 기존 설치/키를 쓰는 새 native transport 매개변수2개만 로컬 준비했다.
+실행 가능한 native packet/운영자 명령·실제 GPU/비영 정산은 아직이다. 실제 새 sudo/신호·DB 쓰기0이며 이전 원문/사고 종결을 보존했다.
+새 CPU 시험7개로 터미널 인증→기존 paired native startup/driver·same pending·잘못된 두 번째 packet의 첫 송신 차단·진단 owner 채택 거절을 검증했다.
+관련17전체파일 **624수집/624실행/624통과**·신규7부분집합·실패/오류/skip/중복0·경고2·pytest70.75초/runner71.70초다.
+집중7/직전617은 미합산이다. 새 `/tmp` PG 종료·제거·Ruff/format·SQL68/lock/원본11/동결45/내구92·보존35DB 비기동을 확인했다.
+다음은 **현재 새 native 입력/원래 SSH·예약 전 S1→정상 같은-ID GPU/raw/headACK/end/fence·비영 중앙 정산 P1→같은 설치 P2→P3/RC·최종 전체 회귀**다.
+첫 배포판/전체 저장소 회귀는 미완료다. 아래는 이전 이력이며 당시의 미수용 표기를 현재 상태로 반복하지 않는다.
+
+## 직전 — 2026-11-12 단회 실행 중단·실패 단계/비밀 없는 진단 보완
 
 [실제 확인·원인 구분·수정·새 단회 명령](kubelet-ssh-failure-diagnostics.md) · [검증](../evidence/kubelet-ssh-failure-diagnostics-2026-11-12.json).
 운영자 명령이 `RejectedOrUncertain`으로 끝났고 기존 기록은 Spark launch intent까지다. **당시 정확한 실패 원인은 기록 부족으로 미확정**이다.

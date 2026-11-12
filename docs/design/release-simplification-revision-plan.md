@@ -1,5 +1,11 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-11-12 현재: [양 노드 실제 수명 시험 완료](kubelet-ssh-actual-acceptance.md).
+두 노드의 실제 kubelet 교체·같은 SSH/peer/내구 terminal을 수용했다. 완료한 선행 시험·인증 승인을 반복하지 않는다.
+기존 native pair 연결 회귀624통과·새 transport 매개변수2개만 준비했다. 실제 GPU/정산이나 실행 가능한 packet 준비로 과장하지 않는다.
+다음은 현재 새 native 입력/원래 S1→정상 같은-ID GPU/비영 정산 P1→같은P2/P3·최종 전체 회귀다. 선택 기능/새 회계기 없이 마친다.
+아래는 이전 이력이다.
+
 2026-11-12 최신: [원래 명령 실패의 안전 단계 기록](kubelet-ssh-failure-diagnostics.md).
 종전 실행 예외를 숨긴 진단 결함을 보완했다. 그 실행의 정확한 원인은 미확정이며 현재 기존 SSH/sudo prompt·reader는 정상이다.
 권한/신원·단회 요청을 완화하지 않고 실패 위치/안전 상태·불변 기록만 추가했다. 원래 output/attempt는 보존한다.

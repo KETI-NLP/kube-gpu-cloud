@@ -1,5 +1,10 @@
 # 현재 사고 복구 수용과 남은 정상 실행
 
+2026-11-12 현재: [GPU 없는 두 노드 제어 수명 실제 수용](kubelet-ssh-actual-acceptance.md).
+기존 kubelet 종료/새 kubelet·같은 원래 SSH/peer/내구 terminal과 후속 현재 신원을 확인했다. 이 선행 수명 시험/인증은 완료다.
+과거 c9fd 사고 종결·Unknown 이력·source119/S1은 보존한다. 진단 child exit0으로 과거 GPU 반환/정산을 소급 증명하지 않는다.
+다음은 현재 새 native 입력·예약 전 실제 원래 S1→정상 같은-ID GPU·비영 정산 P1→같은P2/P3다. 아래는 이전 이력이다.
+
 2026-11-12 최신: [단회 실행 중단의 안전 진단](kubelet-ssh-failure-diagnostics.md).
 당시 정확한 실패 예외는 미기록이며 현재 기존 SSH/sudo prompt·reader는 정상 확인됐다. 기록 부재를 반환/정산 증거로 쓰지 않는다.
 기존 검사 유지·phase/안전 상태/불변 failure 기록을 보완하고 현재 metadata로 새 단회 명령을 준비했다.

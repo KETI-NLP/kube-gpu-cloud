@@ -1,5 +1,17 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## 2026-11-12 양 노드 kubelet 한정 실제 SSH 수명 수용
+
+[실제 결과·정상 실행 연결](../../design/kubelet-ssh-actual-acceptance.md) · [검증](../../evidence/kubelet-ssh-actual-acceptance-2026-11-12.json).
+운영자 실행14파일에서 두 노드의 Held/targets·같은 peer·기존 kubelet pidfd 종료/새 kubelet·wire hash/길이·terminal/SSH exit0을 대조했다.
+후속 일반 SSH2회/현재 metadata 조회는 읽기 전용이며 boot/agent/containerd 불변·같은 새 kubelet과 현재3노드/제품7 Ready·볼륨10 healthy를 확인했다.
+GPU 없는 실제 수명 수용이며 물리 반환/fence·정산/과거 owner 종료 수용이 아니다. 소비한 명령을 재생하지 않는다.
+새 CPU 통합7개는 기존 터미널 인증→두 OriginalInstallerStartup→FirstPilotDriver의 단회 pair 송신·같은 timeout gate,
+두 번째 stage/node/attempt/namespace 변조의 첫 송신 차단·진단 session의 native 채택 거절을 검사한다.
+관련17전체 **624수집/624실행/624통과**·신규7부분집합·실패/오류/skip/중복0·경고2·pytest70.75초/runner71.70초다.
+집중7/직전617은 미합산이다. 새 `/tmp/gputest-*` PG 종료·제거·Ruff/format·SQL68/lock/원본11/동결45/내구92/보존35DB 비기동을 확인했다.
+기존 audit53/58와 실제14파일·이번 audit53을 불변 보존했다. 전체 저장소 회귀는 미실행이며 정상 GPU/비영 정산 P1이 다음이다.
+
 ## 2026-11-12 원래 명령 실패의 안전 단계 진단
 
 [구현·실제 진단/미확정 구분](../../design/kubelet-ssh-failure-diagnostics.md) · [검증](../../evidence/kubelet-ssh-failure-diagnostics-2026-11-12.json).
