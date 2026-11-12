@@ -1,0 +1,42 @@
+{
+  "profile": "approved-root-SSH-id-only-evidence/v1",
+  "date": "2026-11-12",
+  "base_commit": "448533ef7aeb6da74b6e16f04b9c563cf30e8da3",
+  "explicit_user_approval": "Existing root SSH id -u only, once each on workstation1 and Spark",
+  "scope": {
+    "targets": ["root@10.1.92.11", "root@10.1.92.13"],
+    "requested_remote_command": ["/usr/bin/id", "-u"],
+    "attempts_per_node": 1,
+    "automatic_retry": false,
+    "password_or_keyboard_prompts": false,
+    "host_key_verification_disabled": false,
+    "proxy_forwarding_or_multiplexing": false
+  },
+  "actual_results": {
+    "SSH_attempts": 2,
+    "authenticated": 0,
+    "authentication_rejected_exit255": 2,
+    "both_diagnostics": "Permission denied (publickey,password)",
+    "remote_id_u_executed": 0,
+    "remote_UID_verified": false,
+    "root_login_policy_or_missing_key_cause_diagnosed": false,
+    "other_key_user_sudo_helper_or_credential_path_probes": 0,
+    "key_account_sudo_policy_install_service_restart_GPU_or_actual_DB_changes": 0,
+    "actual_kubelet_survival_or_GPU_acceptance": false
+  },
+  "local_verification": {
+    "exact_two_exclusive_intents_original_handles_and_terminals_preserved": true,
+    "new_pytest_collected_executed_passed": 0,
+    "prior421_469_250_not_added_or_reexecuted": true,
+    "SQL001_068_uv_lock_original11_frozen45_durable92_retained35DB_preserved": true,
+    "retained35DB_started": false,
+    "previous_blocker_audit_preserved": true
+  },
+  "private_evidence": {
+    "directory": ".local/regression-evidence/approved-root-id-20261112.jX56D7Ps",
+    "references": 12,
+    "audit_sha256": "9a0248577a99e0b09152d1d32b8df1960a023cd09c747341cbeef2a928f62d46"
+  },
+  "next": "Confirm the already-used authorized management connection method or existing private-key file path; no passwords/private keys in chat, no automatic root SSH enabling or sudo policy change. Recheck current environment and bounded impact before separately scoped actual GPU-free restart acceptance.",
+  "first_release_complete": false
+}

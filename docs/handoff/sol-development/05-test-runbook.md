@@ -1,5 +1,15 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## 2026-11-12 명시 승인된 root SSH id 단회 확인
+
+[정확한 범위와 결과](../../evidence/approved-root-id-2026-11-12.json).
+workstation1/Spark의 기존 root SSH에 `/usr/bin/id -u`만 각1회 요청했으나 양쪽 인증 거절/exit255로 원격 명령 실행0이다.
+BatchMode·host-key 엄격 검증·password/keyboard prompt 금지·단회 연결·proxy/forward/multiplex 금지를 사용했다.
+다른 자격/계정·sudo/helper fallback과 키/정책·설치/서비스 재시작·GPU/실제DB 변경은0이다.
+배타 의도·원래 로컬 handle·실제 terminal과 audit12참조를 비공개 보존했다. SSH 실패를 노드 종료나 GPU 반환으로 해석하지 않는다.
+새 pytest 수집/실행/통과0이며421/469/250을 더하거나 재실행하지 않았다. 보호자료/보존35DB 비기동을 확인했다.
+승인 대기는 해소됐지만 실제 관리 접속 방식/기존 키 파일 경로는 미확정이다. 확인 뒤 현재 환경과 별도 실제 재시작 영향을 대조한다.
+
 ## 2026-11-08 관리 실행 경로 차단 감사
 
 [근거와 재개 조건](../../evidence/management-execution-blocker-2026-11-08.json).
