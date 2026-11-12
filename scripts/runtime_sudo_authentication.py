@@ -150,7 +150,9 @@ class SudoAuthentication:
                     else:
                         self.stderr_eof = True
                 if self.stdout in readable:
-                    raw = os.read(self.stdout.fileno(), 1)
+                    # Never read beyond READY, but consume a complete available
+                    # frame together: current checks may involve live API GETs.
+                    raw = os.read(self.stdout.fileno(), len(self.ready_line) - len(self.output))
                     require(bool(raw))
                     self.output.extend(raw)
                     require(self.ready_line.startswith(self.output))

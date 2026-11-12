@@ -1,5 +1,10 @@
 # 현재 사고 복구 수용과 남은 정상 실행
 
+2026-11-12 현재: [운영자 SSH 인계 CLI](operator-ssh-control-handoff.md)·관련554통과/신규38부분집합이다.
+기존 transport/TTY·native bootstrap 미송신·same pending/EOF·current guard를 연결하고 실제 metadata8조회가 통과했다.
+SSH/sudo/서비스/GPU/DB 변경0이며 준비된 운영자 명령의 실제 password/root wrapper 결과는 아직이다.
+그 뒤 정확 kubelet 영향/원복→GPU 없는 같은 원래 SSH 재시작 수명→정상P1/같은P2/P3다. 아래는 이전 이력이다.
+
 2026-11-12 현재: [터미널 sudo 연결](operator-terminal-sudo.md)·관련516통과/신규47부분집합이다.
 운영자 UID0/같은 boot/agent active로 기존 관리 방식을 확인했다. 새 SSH sudo-n은 비밀번호 필요이며 root SSH/더 높은 권한 문제가 아니다.
 원래 SSH의 challenge/한 번 입력/검증된 READY·same pending을 로컬 구현했다. 실제 인증/공급·kubelet/GPU·정산 수용은 아직이다.

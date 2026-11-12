@@ -1,6 +1,21 @@
 # 공용 GPU 플랫폼 현재 개발 상태
 
-## 현재 — 2026-11-12 기존 sudo 관리 방식 확인·터미널 인증 연결 구현
+## 현재 — 2026-11-12 운영자 SSH 인계 CLI·현재 클러스터 계획 대조
+
+[명령·영향·판정 경계](operator-ssh-control-handoff.md) · [검증](../evidence/operator-ssh-control-handoff-2026-11-12.json).
+공식 `python -m scripts.check_original_ssh_control`로 기존 SSH/sudo/root READY를 확인하되 native bootstrap 없이 자기 입력을 닫도록 연결했다.
+plan SHA/현재 사용자·지정 UID/boot·기존 자격/host key/current pin을 검사한다. 인증/종료 지연은 같은 handle을 관측하고 재기동/재전송/다른 계정 fallback은 없다.
+원격 stage/응답 intent는 보존하며 SSH exit를 원래 child terminal/GPU 반환/정산 증거로 쓰지 않는다. RKE2/서비스/GPU 동작은 없다.
+READY를 남은 길이까지만 묶어 읽어 다음 byte 미소비를 유지하면서 글자별 API 조회 반복을 제거했다. kubectl cache는 private plan 부모 아래로 한정했다.
+관련14전체파일 **554수집/554실행/554통과**·신규38부분집합·실패/오류/skip/중복0·경고2·pytest74.33초/runner75.18초다.
+초기180/178(예외 예상형),551/533/18오류(개발 Python 파일 보호),554/553(umask TEST 준비)는 보존·미합산이며 제품 검사를 완화하지 않았다.
+새 `/tmp` PG 종료·제거·Ruff/format4/mypy2·SQL68/lock/원본11/동결45/내구92·보존35DB 비기동·이전 audit14를 확인했다.
+현재 클러스터 validate-only 2회/metadata8조회가 통과했고 같은 UID/boot/subject·사용자 namespace를 확인했다. SSH/sudo·Secret/exec·서비스/GPU/실제DB 변경0이다.
+기존 설정의 키 경로 metadata만 읽어 두 노드의 private 단회 plan/운영자 명령을 준비했다. **실제 password 입력·root wrapper 수용은 운영자 명령 결과 대기**다.
+다음은 그 결과→정확 kubelet/DB/Rancher/스토리지 영향·원복 고정→GPU 없는 같은 원래 SSH의 실제 재시작 수명이다.
+그 뒤 정상 P1/비영 정산→같은P2→P3/RC·최종 전체 회귀이며 첫 배포판은 **미완료**다. 아래는 이전 이력이다.
+
+## 직전 — 2026-11-12 기존 sudo 관리 방식 확인·터미널 인증 연결 구현
 
 [계약·원인·다음 실제 시험](operator-terminal-sudo.md) · [검증](../evidence/operator-terminal-sudo-2026-11-12.json).
 운영자가 양 노드의 sudo UID0·기존 boot·active rke2-agent/PID1226·2212를 확인했다. rke2-server inactive는 고장 근거가 아니다.

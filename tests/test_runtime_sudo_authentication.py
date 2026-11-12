@@ -84,6 +84,15 @@ def test_nopasswd_ready_never_sends_unsolicited_password(processes):
     assert not auth.output.endswith(b"TEST-password")
 
 
+def test_complete_ready_does_not_recheck_live_API_for_each_character(processes):
+    child = processes(script("os.write(1,ready+b'NEXT\\n')\nsys.stdin.buffer.read()"))
+    calls = []
+    auth = gate(child, current=lambda: calls.append(1) or True)
+    assert auth.poll(timeout=3)
+    assert len(calls) <= 4
+    assert child.stdout.readline() == b"NEXT\n"
+
+
 @pytest.mark.parametrize("offset", [0, 10, 40])
 def test_timeout_resumes_same_handshake_without_resending(processes, offset):
     child = processes(

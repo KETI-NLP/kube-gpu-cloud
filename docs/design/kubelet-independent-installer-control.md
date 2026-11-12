@@ -1,5 +1,10 @@
 # kubelet 독립 installer 제어와 원래 응답 선보존
 
+2026-11-12 현재: [운영자 인계 CLI](operator-ssh-control-handoff.md)·관련554통과/신규38부분집합이다.
+기존 transport/root READY를 native bootstrap 없이 확인하는 단회 명령·현재성 GET·private cache와 같은 handle의 EOF 관측을 연결했다.
+실제 metadata8조회는 통과했고 SSH/sudo/서비스/GPU/DB 변경0이다. 운영자 password 입력/root wrapper·실제 kubelet 재시작 수용은 다음이다.
+그 결과를 받기 전 실제 제어 수명/원래 terminal·정상 GPU/정산으로 표시하지 않는다. 아래는 이전 이력이다.
+
 2026-11-12 최신: [기존 관리 계정의 터미널 sudo 연결](operator-terminal-sudo.md).
 운영자 UID0/boot/active agent를 양쪽 확인했고 새 자동화 SSH의 sudo-n은 비밀번호가 필요하다.
 명시적 challenge/terminal reader/검증된 READY를 기존 같은 transport/startup에 연결·관련516통과/신규47부분집합이다.

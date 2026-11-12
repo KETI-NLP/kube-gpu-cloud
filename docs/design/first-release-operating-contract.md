@@ -1,5 +1,10 @@
 # 첫 배포 운영 반환 계약 — 승인과 구현 착수
 
+2026-11-12 현재: [공식 운영자 SSH 확인 명령](operator-ssh-control-handoff.md)·관련554통과/신규38부분집합이다.
+기존 root READY 뒤 native bootstrap을 보내지 않고 같은 SSH 입력만 닫는다. 현재 권한/UID/boot·기존 identity/host key를 유지한다.
+metadata8조회/단회 인계 준비는 실제 root wrapper/원래 terminal·kubelet/GPU 수용이 아니다. 서비스/GPU/실제DB 변경0이다.
+다음은 운영자 결과→정확 영향/원복·GPU 없는 실제 수명→정상P1/같은P2/P3이며 아래는 이전 이력이다.
+
 2026-11-12 현재: [기존 계정 터미널 sudo](operator-terminal-sudo.md)·관련516통과/신규47부분집합이다.
 운영자 UID0/boot/agent active로 관리 방식은 확인했다. 같은 원래 SSH에 nonce challenge/한 번 입력/검증된 READY를 연결했다.
 기본 sudo-n·현재 권한/CAS/원래 원장·회계 경계는 그대로다. root SSH/NOPASSWD·키/정책/서비스/실제DB 변경은 없다.

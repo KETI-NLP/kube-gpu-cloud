@@ -1,5 +1,18 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## 2026-11-12 운영자 SSH 무-bootstrap 인계 CLI
+
+[공식 명령·운영자 입력·진단 경계](../../design/operator-ssh-control-handoff.md) · [검증](../../evidence/operator-ssh-control-handoff-2026-11-12.json).
+관련14전체554수집/실행/통과·신규38부분집합·실패/오류/skip/중복0·경고2·pytest74.33초/runner75.18초다. 전체 저장소 회귀는 아직이다.
+plan SHA/strict JSON/불변 파일·현재 사용자/UID/boot/namespace·자격 교체/철회·단회 output·중복/오류 prompt·취소,
+same pending/원래 child EOF·native 미송신·예상 밖 큰 stdout의 비노출 배출·exit0을 정상 native 증거로 쓰지 않음을 CPU fixture로 시험했다.
+private cache symlink/mode/교체·현재 입력 변조·READY 다음 byte 미소비/API 글자별 조회 방지를 검증했다.
+새 `/tmp` PG 종료/제거·Ruff/format4/mypy2·SQL68/lock/원본11/동결45/내구92·보존35DB 비기동·이전 audit14를 확인했다.
+초기180/178통과/2실패는 TEST 예외형,551/533통과/18오류는 group-writable 개발 Python의 kernel 신원 거절,
+554/553통과/1실패는 umask 아래 public-cache TEST 준비다. 검사를 완화하지 않고 최종 후보와 분리·미합산했다.
+실제 validate-only 2회/metadata8조회 통과·기존 SSH 설정 metadata2조회이며 SSH 연결/인증·sudo/Secret/exec·서비스/GPU/DB 변경0이다.
+운영자 명령의 실제 sudo/root wrapper 결과는 아직이며 `AuthenticatedNoBootstrap`도 terminal·재시작 생존·반환/정산 권한이 아니다.
+
 ## 2026-11-12 기존 계정 터미널 sudo·원래 SSH 인증 연결
 
 [구현·현재성·비밀 처리](../../design/operator-terminal-sudo.md) · [검증](../../evidence/operator-terminal-sudo-2026-11-12.json).

@@ -1,5 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-11-12 현재: [공식 운영자 SSH 인계](operator-ssh-control-handoff.md)·관련554수집/실행/통과·신규38부분집합이다.
+기존 transport/TTY/current guard를 native 미송신 단회 CLI로 연결하고 현재 metadata8조회·같은 boot/UID/subject를 확인했다.
+원래 root/terminal·재시작/GPU/정산 수용은 아니며 새 키/권한/서비스/실제DB 변경0이다. 실제 운영자 명령 결과는 아직이다.
+다음은 해당 결과·정확 kubelet 영향/원복→GPU 없는 실제 수명→정상P1/같은P2/P3다. 기존 범위의 재승인은 요구하지 않는다.
+
 2026-11-12 현재: [기존 sudo 터미널 연결](operator-terminal-sudo.md)·관련516수집/실행/통과·신규47부분집합이다.
 운영자 UID0/같은 boot/active agent로 관리 방식은 확정했다. 자동화 SSH는 비밀번호 필요라 기존 transport의 명시적 인증 연결을 구현했다.
 상위 kubeconfig/root SSH/NOPASSWD를 요구하지 않는다. 현재 권한·같은 원래 handle·기존 회계 경계를 유지하며 서비스/GPU/실제DB 변경0이다.

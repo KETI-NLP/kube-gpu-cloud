@@ -1,0 +1,75 @@
+{
+  "profile": "operator-original-SSH-no-bootstrap-handoff-evidence/v1",
+  "date": "2026-11-12",
+  "base_commit": "d2ef4838",
+  "implementation": {
+    "official_CLI": "python -m scripts.check_original_ssh_control",
+    "existing_original_SSH_sudo_retained_transport_reused": true,
+    "native_bootstrap_packets_constructed_or_sent": 0,
+    "same_original_child_EOF_and_exit_observation_no_signals": true,
+    "plan_SHA_private_file_binary_identity_host_key_current_guard": true,
+    "current_named_UID_boot_namespace_and_self_identity_GET_only": true,
+    "same_pending_no_reconnect_relaunch_password_resend_or_credential_fallback": true,
+    "READY_remaining_length_batch_read_no_next_byte_consumption": true,
+    "private_managed_kubectl_cache_no_worktree_cache": true,
+    "SSH_exit_not_original_child_terminal_GPU_or_accounting_authority": true
+  },
+  "actual_checks": {
+    "existing_SSH_configuration_metadata_queries": 2,
+    "private_key_contents_read_by_preparer": false,
+    "current_plan_validation_runs": 2,
+    "current_metadata_calls": 8,
+    "all_metadata_calls_exit0": true,
+    "existing_user_node_UID_boot_namespace_match": true,
+    "SSH_connections_or_sudo_authentication_attempts": 0,
+    "Secret_reads_Kubernetes_exec_or_cluster_writes": 0,
+    "service_GPU_or_actual_DB_changes": 0,
+    "unexpected_local_cache_files_recoverably_moved_and_preserved": 69,
+    "local_cache_deleted": false,
+    "operator_command_prepared_not_run": true,
+    "actual_root_wrapper_original_terminal_kubelet_restart_or_GPU_accepted": false
+  },
+  "local_tests": {
+    "whole_files": 14,
+    "collected": 554,
+    "executed": 554,
+    "passed": 554,
+    "new_subset_not_added": 38,
+    "new_CLI_subset": 37,
+    "new_authentication_API_cost_subset": 1,
+    "failure": 0,
+    "error": 0,
+    "skipped": 0,
+    "duplicates": 0,
+    "warnings": 2,
+    "pytest_seconds": 74.33,
+    "runner_seconds": 75.18,
+    "fixed_source_collection_JUnit_sets_match": true,
+    "fresh_tmp_PostgreSQL_stopped_and_removed": true,
+    "retained35DB_started": false,
+    "ruff_format_files": 4,
+    "mypy_modules": 2,
+    "prepared_shell_syntax_checked": true,
+    "whole_repository_regression_executed": false,
+    "earlier_candidates_not_added": [
+      "180 collected:178 passed/2 failures; TEST expected strict JSON exception type",
+      "551 collected:533 passed/18 setup errors; writable development interpreter rejected by existing kernel executable checks",
+      "554 collected:553 passed/1 failure; TEST public-cache mode masked by private umask"
+    ]
+  },
+  "preservation": {
+    "SQL001_068_uv_lock_original11_frozen45_durable92_preserved": true,
+    "retained35DB_not_started": true,
+    "previous_audit14_preserved": true,
+    "historical_Unknown_S1_source119_and_central_accounting_not_mutated": true
+  },
+  "private_evidence": {
+    "directory": ".local/regression-evidence/operator-ssh-handoff-20261112.iu59BR0E",
+    "references": 39,
+    "audit_sha256": "c3732c0fc85dd5e03eac4eac07fcc8cc39ccf19ac53148156c445083e87b7c0a",
+    "operator_plan_sha256": "f5b4eb6403cb39dc2dcca0ac7fd6c10d57fedece850a9350d3be0df75f46e6cf",
+    "prepared_operator_shortcut": "run-operator.sh"
+  },
+  "next": "Run prepared one-shot command in an operator terminal, passwords only in TTY. Inspect same original result, then fix exact current kubelet/service and DB/Rancher/storage impact/restoration for GPU-free original SSH restart-survival acceptance. No all-RKE2 restart substitute. Then normal same-ID GPU/raw/headACK/end/fence/nonzero settlement P1, same-install P2, P3/RC/full regression.",
+  "first_release_complete": false
+}

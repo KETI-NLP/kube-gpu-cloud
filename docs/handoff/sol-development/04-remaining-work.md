@@ -1,6 +1,18 @@
 # 04 남은 필수 작업과 완료 판정
 
-## 현재 바로 다음 — 2026-11-12 터미널 sudo의 원래 실행 인계·실제 독립 제어 수명
+## 현재 바로 다음 — 2026-11-12 준비된 운영자 명령 결과·실제 독립 제어 수명
+
+[공식 CLI·입력·결과 해석](../../design/operator-ssh-control-handoff.md) · [검증](../../evidence/operator-ssh-control-handoff-2026-11-12.json).
+기존 transport와 terminal reader를 native bootstrap 없는 단회 확인 CLI에 연결했다. plan SHA/현재 권한·UID/boot·기존 자격을 재검사한다.
+현재 클러스터 validate-only 2회/metadata8조회 통과·SSH/sudo/서비스/GPU/실제DB 변경0이다. 두 노드의 기존 키 경로를 쓰는 운영자 명령을 준비했다.
+관련14전체554수집/실행/통과·신규38부분집합·전체 저장소 회귀는 아직이다. 원래 child terminal이나 실제 GPU 수용은 아니다.
+
+1. 저장소가 있는 개발 호스트의 운영자 TTY에서 준비된 명령을 실행한다. 비밀번호는 터미널에만 입력하며 같은 output/attempt를 자동 재시도하지 않는다.
+2. 그 결과와 현재 정확 kubelet/서비스·DB/Rancher/스토리지 영향·원복을 고정해 GPU 없는 같은 원래 SSH 재시작 생존/응답/종료를 수용한다.
+3. 정상 같은-ID GPU/독립 raw/headACK/end/fence/비영 정산 P1→같은 설치 P2→비영 복원/RC/최종 전체 회귀 P3다.
+root SSH/NOPASSWD/상위 kubeconfig 승인을 다시 요구하거나 rke2-agent 전체 재시작으로 대신하지 않는다. 아래는 이전 이력이다.
+
+## 직전 — 2026-11-12 터미널 sudo의 원래 실행 인계·실제 독립 제어 수명
 
 [현재 계약](../../design/operator-terminal-sudo.md) · [검증](../../evidence/operator-terminal-sudo-2026-11-12.json).
 운영자 sudo UID0/같은 boot/agent active는 양쪽 확인됐다. agent의 새 SSH sudo-n은 각1회/비밀번호 필요다.
