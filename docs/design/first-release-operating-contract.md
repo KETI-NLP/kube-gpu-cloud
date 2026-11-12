@@ -1,5 +1,10 @@
 # 첫 배포 운영 반환 계약 — 승인과 구현 착수
 
+2026-11-12 최신: [실패 단계 진단](kubelet-ssh-failure-diagnostics.md).
+원래 실행 중단의 정확한 예외는 소급 확정하지 않는다. 현재 기존 SSH/명령 길이·sudo prompt/reader를 무효과로 확인했다.
+CLI에 phase·닫힌 오류/인증 상태·배타 failure 기록만 연결했고 current/신원·단회 신호/정산 경계는 유지했다.
+새 실제 수명 시험→정상P1/같은P2/P3 종료 조건은 그대로이며 아래는 이전 이력이다.
+
 2026-11-12 최신: [GPU-free kubelet 한정 수명](kubelet-ssh-survival-probe.md).
 두 운영자 실행 결과의 sudo/root READY·예상 EOF exit1을 확인했다. 인증 확인을 현재 차단으로 반복하지 않는다.
 기존 원래 SSH/내구 응답/검사기를 별도 진단에 재사용하고 정확3pidfd·단회 fsync intent/신호·새 kubelet·같은 peer/종료 inventory를 연결했다.

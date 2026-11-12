@@ -15,6 +15,31 @@ import time
 import warnings
 
 MAX_DIAGNOSTIC = 65536
+CHECKPOINTS = frozenset(
+    {
+        "Created",
+        "CurrentCheck",
+        "CurrentChecked",
+        "ReadingOperatorTerminal",
+        "WritingPassword",
+        "PasswordWritten",
+        "WaitingForAuthentication",
+        "ReadingAuthenticationStderr",
+        "ReadingRootReady",
+        "Authenticated",
+    }
+)
+DIAGNOSTIC_TAGS = {
+    "SSHAuthenticationDenied": (b"permission denied",),
+    "SSHHostKeyRejected": (
+        b"host key verification failed",
+        b"remote host identification has changed",
+    ),
+    "SSHConnectionFailed": (b"no route to host", b"connection refused", b"connection timed out"),
+    "SudoPasswordRequired": (b"a password is required", b"no password was provided"),
+    "SudoPolicyDenied": (b"not in the sudoers", b"not allowed to execute"),
+    "SudoTerminalRequired": (b"a terminal is required", b"must have a tty"),
+}
 
 
 class SudoAuthenticationPending(TimeoutError):
@@ -59,6 +84,20 @@ class SudoAuthentication:
         self.stderr_eof = False
         self.stderr_bytes = 0
         self.drainer = None
+        self.checkpoint = "Created"
+        self.diagnostic_tags = set()
+
+    def failure_snapshot(self):
+        """Closed metadata only, readable even after rejection; no authority."""
+        return dict(
+            checkpoint=self.checkpoint if self.checkpoint in CHECKPOINTS else "Unknown",
+            prompt_seen=self.prompt_seen is True,
+            root_ready_seen=self.ready is True,
+            rejected=self.rejected is True,
+            stderr_bytes=self.stderr_bytes if type(self.stderr_bytes) is int else None,
+            ready_bytes=len(self.output),
+            diagnostic_tags=sorted(self.diagnostic_tags & DIAGNOSTIC_TAGS.keys()),
+        )
 
     def _policy(self):
         require(
@@ -86,10 +125,12 @@ class SudoAuthentication:
         return info.st_dev, info.st_ino, info.st_mode
 
     def current(self):
+        self.checkpoint = "CurrentCheck"
         require(os.getpid() == self.pid and threading.get_native_id() == self.tid)
         require(not self.rejected and self.policy == self._policy())
         require(self.check_current() is True)
         require(self.policy == self._policy())
+        self.checkpoint = "CurrentChecked"
 
     def _password(self):
         require(not self.prompt_seen and not self.output)
@@ -98,13 +139,16 @@ class SudoAuthentication:
         secret = None
         raw = None
         try:
+            self.checkpoint = "ReadingOperatorTerminal"
             secret = self.password_reader("기존 관리 계정의 sudo 비밀번호 (저장하지 않음): ")
             require(type(secret) is str and 0 < len(secret) <= 1024)
             require(not any(c in secret for c in ("\r", "\n", "\x00")))
             raw = bytearray(secret.encode("utf-8") + b"\n")
             require(len(raw) <= 4096)
             self.current()  # Recheck AFTER the operator entered the password.
+            self.checkpoint = "WritingPassword"
             require(os.write(self.stdin.fileno(), raw) == len(raw))
+            self.checkpoint = "PasswordWritten"
         finally:
             if raw is not None:
                 raw[:] = b"\x00" * len(raw)
@@ -115,6 +159,10 @@ class SudoAuthentication:
         self.stderr_bytes += len(raw)
         require(self.stderr_bytes <= MAX_DIAGNOSTIC)
         self.diagnostic.extend(raw)
+        lowered = self.diagnostic.lower()
+        for tag, needles in DIAGNOSTIC_TAGS.items():
+            if any(needle in lowered for needle in needles):
+                self.diagnostic_tags.add(tag)
         while self.prompt in self.diagnostic:
             index = self.diagnostic.index(self.prompt)
             del self.diagnostic[: index + len(self.prompt)]
@@ -133,6 +181,7 @@ class SudoAuthentication:
         deadline = time.monotonic() + timeout
         try:
             while True:
+                self.checkpoint = "WaitingForAuthentication"
                 remaining = deadline - time.monotonic()
                 if remaining <= 0:
                     raise SudoAuthenticationPending("OriginalSudoAuthenticationPending")
@@ -144,12 +193,14 @@ class SudoAuthentication:
                 # A second challenge or an unexpected stdout byte fails
                 # before any private bootstrap can be passed to the child.
                 if self.stderr in readable:
+                    self.checkpoint = "ReadingAuthenticationStderr"
                     raw = os.read(self.stderr.fileno(), 4096)
                     if raw:
                         self._diagnostics(raw)
                     else:
                         self.stderr_eof = True
                 if self.stdout in readable:
+                    self.checkpoint = "ReadingRootReady"
                     # Never read beyond READY, but consume a complete available
                     # frame together: current checks may involve live API GETs.
                     raw = os.read(self.stdout.fileno(), len(self.ready_line) - len(self.output))
@@ -159,6 +210,7 @@ class SudoAuthentication:
                     if self.output == self.ready_line:
                         self.current()
                         self.ready = True
+                        self.checkpoint = "Authenticated"
                         self.diagnostic.clear()
                         # No buffered reader or extra stdout read: the next
                         # byte belongs to the original installer, not us.

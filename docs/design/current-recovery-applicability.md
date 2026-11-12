@@ -1,5 +1,10 @@
 # 현재 사고 복구 수용과 남은 정상 실행
 
+2026-11-12 최신: [단회 실행 중단의 안전 진단](kubelet-ssh-failure-diagnostics.md).
+당시 정확한 실패 예외는 미기록이며 현재 기존 SSH/sudo prompt·reader는 정상 확인됐다. 기록 부재를 반환/정산 증거로 쓰지 않는다.
+기존 검사 유지·phase/안전 상태/불변 failure 기록을 보완하고 현재 metadata로 새 단회 명령을 준비했다.
+실제 kubelet 수명→정상 GPU/비영 정산 P1→같은P2/P3는 미완료이며 아래는 이전 이력이다.
+
 2026-11-12 최신: [kubelet 한정 원래 SSH 수명](kubelet-ssh-survival-probe.md).
 양 노드 운영자 sudo 인증 결과를 확인했다. 기존 관리 경로/상위 권한을 다시 요구하지 않는다.
 현재 정확 대상·영향을 읽고 별도 GPU-free 단회 신호/같은 SSH·내구 응답/기존 종료 검사 CLI를 구현했다.

@@ -1,5 +1,10 @@
 # kubelet 독립 installer 제어와 원래 응답 선보존
 
+2026-11-12 최신: [실패 단계 진단 보완](kubelet-ssh-failure-diagnostics.md).
+실제 명령은 중단됐고 당시 정확한 예외는 미기록이다. 현재 기존 SSH/sudo prompt·같은 고정 명령 reader 도달은 별도 무효과 진단으로 확인했다.
+닫힌 phase/안전 오류·인증 상태/배타 failure 기록을 연결했으며 조건/권한·회계는 완화하지 않았다.
+새 단회 명령의 실제 수명→정상P1/같은P2/P3는 아직이다. 소비한 output/attempt는 재생하지 않으며 아래는 이전 이력이다.
+
 2026-11-12 최신: [GPU 없는 kubelet 한정 수명 진단](kubelet-ssh-survival-probe.md).
 운영자 결과 파일에서 양 노드 기존 sudo/root READY·native 미송신/예상 exit1을 확인했다. 관리 경로 확인 대기는 해소됐다.
 현재 정확3프로세스·부모/boot·3노드 Ready/Longhorn10 healthy를 읽고 기존 transport/TTY/내구 store·검사기를 별도 GPU-free session에 연결했다.

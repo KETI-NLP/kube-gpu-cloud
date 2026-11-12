@@ -1,0 +1,80 @@
+{
+  "date": "2026-11-12",
+  "base_commit": "7459dbd5",
+  "scope": "Retain safe failure stage and authentication metadata without relaxing the one-shot kubelet control contract",
+  "private_evidence": ".local/regression-evidence/kubelet-preprompt-failure-20261112.KN9NuwE1",
+  "audit_references": 53,
+  "audit_sha256": "b6f89bef70bc41c5afc4e2392987da0e6098c94fa75df03ca190eeab27b7afb8",
+  "original_operator_failure": {
+    "stdout_state": "RejectedOrUncertain",
+    "retained_files": 3,
+    "retained_stage": "Check intent and Spark launch intent; empty stderr placeholder",
+    "held_reply_terminal_or_failure_record_available": false,
+    "exact_execution_failure_cause_confirmed": false,
+    "confirmed_diagnostic_defect": "The old CLI did not retain the exception phase or safe error category",
+    "signal_delivery_established_from_missing_records": false,
+    "consumed_attempt_or_output_replayed": false
+  },
+  "actual_agent_diagnostics": {
+    "SSH_sessions": 5,
+    "nonroot_remote_true_and_dummy_length_payload_exit": 0,
+    "sudo_true_stdin_EOF_exit": 1,
+    "sudo_true_expected_prompt_seen": true,
+    "same_fixed_command_fresh_preprompt_attempt": "0d00fa4e-c7f5-45c8-ae95-3a5f2ab12931",
+    "same_fixed_command_result": "StoppedBeforePassword",
+    "same_fixed_command_reader_reached": true,
+    "same_fixed_command_auth_checkpoint": "ReadingOperatorTerminal",
+    "same_fixed_command_stderr_bytes": 41,
+    "same_fixed_command_READY_bytes": 0,
+    "same_fixed_command_SSH_exit": 1,
+    "same_fixed_command_exit_interpretation": "Deliberate stop before any password, not successful root READY or an actual kubelet test",
+    "passwords_sent": 0,
+    "control_targets_or_kubelet_commands_sent": 0,
+    "service_or_node_configuration_GPU_DB_changes": 0,
+    "both_nodes_readonly_metadata": "Same boot, agent/containerd/kubelet PID/start ticks and parent relationships as previous snapshot",
+    "process_metadata_is_physical_return_or_settlement_proof": false,
+    "new_operator_plan_current_validation": "CurrentPlanChecked",
+    "new_operator_plan_sha256": "67ed54fd911c10ce47c624b3aa53995edacbd6506bf28fdfb9378e92b6bc8868",
+    "new_operator_targets_sha256": "bb025d171dd8e06736664b7334a29294ec41b13260e079e02ed885f35a0d6d83",
+    "new_operator_command_run": false
+  },
+  "local_diagnostics": {
+    "same_argv_local_true_exit": 0,
+    "fixed_wrapper_and_peer_compile": true,
+    "interactive_control_with_TEST_CPU_child_only": "LocalInteractiveControlPassed",
+    "real_password_or_remote_acceptance_claimed": false
+  },
+  "local_regression": {
+    "label": "accepted-related",
+    "whole_related_files": 16,
+    "collected": 617,
+    "executed": 617,
+    "passed": 617,
+    "new_subset_not_added": 22,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duplicates": 0,
+    "warnings": 2,
+    "pytest_seconds": 67.91,
+    "runner_seconds": 68.8,
+    "source_unchanged_during_run": true,
+    "fresh_tmp_PostgreSQL_stopped_and_removed": true,
+    "full_repository_regression_executed": false,
+    "focus70_prior617_and_previous595_not_added": true
+  },
+  "static_checks": {"ruff_files": 3, "format_files": 3, "mypy_files": 2, "operator_shell_syntax": true},
+  "preservation": {
+    "SQL001_through_068_byte_unchanged": true,
+    "uv_lock_original11_frozen45_durable92_hashes": true,
+    "retained35_databases_not_started_or_migrated": true,
+    "previous_audit58_references_unchanged": true,
+    "original_failed_attempt_files_retained": true
+  },
+  "authority": {"native_bootstrap_sent": false, "physical_return_verified": false, "settlement_authorized": false, "execution_enabled": false, "first_release_complete": false},
+  "next": [
+    "Run the prepared fresh one-shot command in the operator TTY and accept same original SSH/peer, kubelet-only replacement, durable reply/terminal inventory and current metadata; analyze safe recorded stage if it fails",
+    "Normal same-ID GPU/raw/headACK/end/fence and nonzero settlement through existing central accounting, then remaining required P1",
+    "Same-install P2 user journey, nonzero restore and fixed RC/full regression P3"
+  ]
+}

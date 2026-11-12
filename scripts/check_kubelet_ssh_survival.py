@@ -9,6 +9,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import subprocess
 import time
 from pathlib import Path
@@ -19,7 +20,103 @@ from scripts.check_original_ssh_control import Current, save
 from scripts.runtime_evidence_directory import create_directory, directory_pin
 from scripts.runtime_kubelet_control_peer import AUTHORITY, PROFILE, require
 from scripts.runtime_ssh_installer_transport import OriginalSSHInstallerTransport, file_pin
-from scripts.runtime_sudo_authentication import SudoAuthenticationPending, terminal_password
+from scripts.runtime_sudo_authentication import (
+    SudoAuthentication,
+    SudoAuthenticationPending,
+    terminal_password,
+)
+
+PHASES = frozenset(
+    {
+        "LoadPlan",
+        "ValidateTargets",
+        "CheckCurrentPlan",
+        "CheckOperatorTTY",
+        "CreateOutput",
+        "WriteCheckIntent",
+        "RecheckTargets",
+        "NodeReadyBeforeLaunch",
+        "ConstructTransport",
+        "LaunchOrAuthenticate",
+        "SendControlTargets",
+        "ReceiveHeld",
+        "PersistHeld",
+        "CheckBeforeCommand",
+        "SendControlCommand",
+        "ReceiveControlReply",
+        "PersistControlReply",
+        "ReceiveTerminal",
+        "PersistTerminal",
+        "WaitOriginalSSHExit",
+        "CheckAfterExit",
+        "NodeReadyAfterExit",
+        "PersistNodeResult",
+        "ValidateNodeResult",
+        "PersistFinalResult",
+    }
+)
+
+
+class Progress:
+    """Failure-location metadata, never a permission or retry token."""
+
+    def __init__(self):
+        self.phase = "LoadPlan"
+        self.node = self.owner = self.directory = self.pin = None
+        self.command_attempted = False
+
+    def at(self, phase):
+        require(phase in PHASES)
+        self.phase = phase
+
+
+def failure_report(error, progress):
+    """Never stringify exceptions, argv, stderr, buffers or credential objects."""
+    kind = "InternalFailure"
+    for cls, label in (
+        (KeyboardInterrupt, "OperatorInterrupted"),
+        (TimeoutError, "ObservationTimeout"),
+        (EOFError, "OriginalStreamEnded"),
+        (OSError, "OSFailure"),
+        (ValueError, "ValidationRejected"),
+    ):
+        if isinstance(error, cls):
+            kind = label
+            break
+    number = getattr(error, "errno", None) if isinstance(error, OSError) else None
+    number = number if type(number) is int and 0 <= number <= 4095 else None
+    owner = progress.owner
+    child = None if owner is None else owner.child
+    returned = type(child) is subprocess.Popen
+    code = None
+    if isinstance(child, subprocess.Popen):
+        try:
+            code = child.poll()
+        except (OSError, ValueError):
+            pass  # A failed observation is not a child-exit or no-effect claim.
+    auth = None if owner is None else owner.authentication
+    node = progress.node
+    if type(node) is not str or re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", node) is None:
+        node = None
+    return dict(
+        state="RejectedOrUncertain",
+        phase=progress.phase if progress.phase in PHASES else "Unknown",
+        node=node,
+        error_kind=kind,
+        OS_errno=number,
+        original_Popen_returned=returned,
+        SSH_exit_code_observed=code if type(code) is int and -255 <= code <= 255 else None,
+        authentication=None
+        if not isinstance(auth, SudoAuthentication)
+        else auth.failure_snapshot(),
+        kubelet_command_write_attempted=progress.command_attempted is True,
+        kubelet_signal_delivery="Uncertain"
+        if progress.command_attempted
+        else "NotRequestedForThisNode",
+        automatic_retry=False,
+        native_bootstrap_sent=False,
+        **AUTHORITY,
+    )
 
 
 def read_targets(path, digest, rows):
@@ -83,8 +180,12 @@ def ready(current, row):
     current(row)
 
 
-def check_node(row, target, current, directory, *, restart):
+def check_node(row, target, current, directory, *, restart, progress=None):
+    progress = Progress() if progress is None else progress
+    progress.node = row["name"]
+    progress.at("NodeReadyBeforeLaunch")
     ready(current, row)
+    progress.at("ConstructTransport")
     owner = OriginalSSHInstallerTransport(
         row["plan"],
         lambda: current(row),
@@ -94,7 +195,9 @@ def check_node(row, target, current, directory, *, restart):
         ),
         purpose="kubelet-control",
     )
+    progress.owner = owner
     try:
+        progress.at("LaunchOrAuthenticate")
         try:
             session = owner.launch_once(lambda: None, row["expected"])
         except SudoAuthenticationPending:
@@ -109,16 +212,25 @@ def check_node(row, target, current, directory, *, restart):
                         ),
                         flush=True,
                     )
+        progress.at("SendControlTargets")
         session.send(target)
         assert owner.child is not None
+        progress.at("ReceiveHeld")
         held = await_reply(session)
+        progress.at("PersistHeld")
         save(directory, "held.json", held, owner.evidence_pin)
+        progress.at("CheckBeforeCommand")
         owner.current()
+        progress.at("SendControlCommand")
+        progress.command_attempted = restart
         session.send(
             dict(operation="restart-once" if restart else "close", held_sha256=held["held_sha256"])
         )
+        progress.at("ReceiveControlReply")
         reply = await_reply(session)
+        progress.at("PersistControlReply")
         save(directory, "reply.json", reply, owner.evidence_pin)
+        progress.at("ReceiveTerminal")
         while True:
             try:
                 terminal = session.receive_terminal()
@@ -128,9 +240,11 @@ def check_node(row, target, current, directory, *, restart):
                     json.dumps(dict(node=row["name"], state="SameTerminalPending", **AUTHORITY)),
                     flush=True,
                 )
+        progress.at("PersistTerminal")
         save(directory, "retained-terminal.json", terminal, owner.evidence_pin)
         owner.child.stdin.close()
         # Only wait on the SAME SSH process. No signal, reconnect or relaunch.
+        progress.at("WaitOriginalSSHExit")
         while True:
             try:
                 code = owner.child.wait(timeout=30)
@@ -141,9 +255,11 @@ def check_node(row, target, current, directory, *, restart):
                     flush=True,
                 )
         require(code == 0)
+        progress.at("CheckAfterExit")
         owner.current()  # Named node identity/boot still current, not a Ready claim.
         # Read-only recovery polling, never another signal or SSH launch.
         deadline = time.monotonic() + 45
+        progress.at("NodeReadyAfterExit")
         while True:
             try:
                 ready(current, row)
@@ -179,15 +295,22 @@ def main(argv=None):
     parser.add_argument("--directory", required=True, type=Path)
     parser.add_argument("--restart-kubelet-once", action="store_true")
     args = parser.parse_args(argv)
+    progress = Progress()
     try:
         current = Current(args.plan, args.plan_sha256)
+        progress.at("ValidateTargets")
         targets = read_targets(args.targets, args.targets_sha256, current.value["nodes"])
+        progress.at("CheckCurrentPlan")
         for row in current.value["nodes"]:
             current(row)
+        progress.at("CheckOperatorTTY")
         with open("/dev/tty", "w") as tty:
             require(tty.isatty())
+        progress.at("CreateOutput")
         directory = create_directory(args.directory)
         pin = directory_pin(directory)
+        progress.directory, progress.pin = directory, pin
+        progress.at("WriteCheckIntent")
         save(
             directory,
             "check-intent.json",
@@ -203,6 +326,8 @@ def main(argv=None):
         )
         results = []
         for row in current.value["nodes"]:
+            progress.node, progress.owner, progress.command_attempted = row["name"], None, False
+            progress.at("RecheckTargets")
             # Re-read the target pin immediately before each distinct node.
             require(
                 read_targets(args.targets, args.targets_sha256, current.value["nodes"]) == targets
@@ -213,21 +338,30 @@ def main(argv=None):
                 current,
                 directory / row["name"],
                 restart=args.restart_kubelet_once,
+                progress=progress,
             )
+            progress.at("PersistNodeResult")
             save(directory, row["name"] + "-result.json", result, pin)
             results.append(result)
             print(json.dumps(result, sort_keys=True), flush=True)
+            progress.at("ValidateNodeResult")
             require(
                 result["state"]
                 == ("ReplacementObserved" if args.restart_kubelet_once else "ClosedWithoutRestart")
             )
+        progress.at("PersistFinalResult")
         save(directory, "result.json", dict(profile=PROFILE, results=results, **AUTHORITY), pin)
         return 0
-    except (Exception, KeyboardInterrupt):
-        print(
-            json.dumps(dict(state="RejectedOrUncertain", automatic_retry=False, **AUTHORITY)),
-            flush=True,
-        )
+    except (Exception, KeyboardInterrupt) as error:
+        report = failure_report(error, progress)
+        saved = False
+        if progress.directory is not None:
+            try:
+                save(progress.directory, "failure.json", report, progress.pin)
+                saved = True
+            except Exception:
+                pass  # Never overwrite/adopt an old output or expose a secondary exception.
+        print(json.dumps(dict(report, failure_record_saved=saved), sort_keys=True), flush=True)
         return 1
 
 

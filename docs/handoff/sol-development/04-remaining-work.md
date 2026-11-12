@@ -1,6 +1,19 @@
 # 04 남은 필수 작업과 완료 판정
 
-## 현재 바로 다음 — 2026-11-12 GPU 없는 kubelet 한정 실제 수명
+## 현재 바로 다음 — 2026-11-12 실패 단계가 보존되는 새 단회 실제 시험
+
+[실제 원인 구분·안전 진단·보존](../../design/kubelet-ssh-failure-diagnostics.md) · [검증](../../evidence/kubelet-ssh-failure-diagnostics-2026-11-12.json).
+원래 시도는 중단됐고 당시 정확한 예외 원인은 미기록이다. 현재 기존 SSH/명령 길이·sudo prompt/reader는 정상 확인됐다.
+실제 비밀번호·control/신호 frame·서비스/GPU/DB 변경0인 별도 진단이다. 상위 권한을 요구하거나 과거 효과 부재를 꾸미지 않는다.
+기존 조건을 유지하고 phase·안전 오류·인증 상태·불변 failure 기록을 CLI에 연결했다. 원래 output/attempt는 보존한다.
+최종 관련16전체617수집/실행/통과·신규22부분집합이다. 보존35DB 비기동·보호자료/이전 audit58·원래 실패3파일을 확인했다.
+
+1. 현재 metadata로 만든 새 단회 명령에서 실제 Spark→workstation1 kubelet 수명·원래 응답/종료·현재 상태를 수용한다.
+   기존 소비한 명령을 재생하지 않고 실패하면 기록한 단계로 분석한다. 비밀번호는 운영자 TTY만 사용한다.
+2. 정상 같은-ID GPU/raw/headACK/end/fence·비영 정산·지원 P1→같은 설치 P2 사용자 여정→P3 비영 복원/RC·최종 전체 회귀다.
+첫 배포판은 미완료이며 아래는 이전 이력이다.
+
+## 직전 — 2026-11-12 GPU 없는 kubelet 한정 실제 수명
 
 [구현·운영 명령·현재 대상/영향/복구](../../design/kubelet-ssh-survival-probe.md) · [검증](../../evidence/kubelet-ssh-survival-probe-2026-11-12.json).
 운영자 결과에서 양 노드 sudo/root READY·native 미송신/예상 exit1을 확인했다. 이 인증 확인을 다시 요구하지 않는다.

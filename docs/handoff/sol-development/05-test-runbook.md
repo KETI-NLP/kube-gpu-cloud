@@ -1,5 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## 2026-11-12 원래 명령 실패의 안전 단계 진단
+
+[구현·실제 진단/미확정 구분](../../design/kubelet-ssh-failure-diagnostics.md) · [검증](../../evidence/kubelet-ssh-failure-diagnostics-2026-11-12.json).
+최종 관련16전체617수집/617실행/617통과·신규22부분집합·실패/오류/skip/중복0·경고2·pytest67.91초/runner68.80초다.
+새 `/tmp` PG 종료·제거·Ruff/format3/mypy2·보호자료/보존35DB 비기동·이전 audit58/원래 실패3파일·이번 audit53을 확인했다.
+기존 실행의 정확한 실패 원인은 소급 확정하지 않는다. 현재 무동작 SSH/길이·sudo EOF prompt·새 입력 전 중단 진단과 CPU 재현을 구분한다.
+새 단회 신호/GPU/서비스·실제DB 변경0이다. 두 노드의 현재 PID/start/boot·부모 metadata는 원래 snapshot과 같다.
+새 로컬 시험은 전체 CLI 생성 전/생성 후·인증·Held/저장·command 쓰기 실패·정상 내구 terminal·same output 재사용 거절,
+불변 failure 파일·예외/인증 문자열 비밀 비노출과 분할 stderr의 허용 태그만 검증한다. 집중70은 최종 관련 수치와 합산하지 않는다.
+실제 kubelet/GPU 수용·전체 저장소 회귀는 아직이며 최종 결과/보존은 연결된 검증 자료를 따른다.
+
 ## 2026-11-12 양 노드 인증 결과·kubelet 한정 원래 SSH 수명
 
 [공식 CLI·현재 영향·복구](../../design/kubelet-ssh-survival-probe.md) · [검증](../../evidence/kubelet-ssh-survival-probe-2026-11-12.json).

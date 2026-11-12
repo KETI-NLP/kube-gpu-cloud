@@ -1,6 +1,21 @@
 # 공용 GPU 플랫폼 현재 개발 상태
 
-## 현재 — 2026-11-12 양 노드 sudo 인증 확인·GPU 없는 kubelet 한정 수명 진단
+## 현재 — 2026-11-12 단회 실행 중단·실패 단계/비밀 없는 진단 보완
+
+[실제 확인·원인 구분·수정·새 단회 명령](kubelet-ssh-failure-diagnostics.md) · [검증](../evidence/kubelet-ssh-failure-diagnostics-2026-11-12.json).
+운영자 명령이 `RejectedOrUncertain`으로 끝났고 기존 기록은 Spark launch intent까지다. **당시 정확한 실패 원인은 기록 부족으로 미확정**이다.
+노드/권한 문제나 신호 미전달·GPU 반환을 기록 부재로 단정하지 않는다. 소비한 기존 output/attempt는 재생하지 않았다.
+현재 Spark 일반 SSH/동길이 무동작 전달 exit0·sudo true/EOF prompt·같은 고정 명령의 reader 도달/입력 전 의도 중단을 확인했다.
+실제 비밀번호/control 대상/재시작 frame·서비스/GPU/DB 변경0이며 root READY나 실제 재시작 수용으로 표시하지 않는다.
+양 노드의 같은 boot/agent/containerd/kubelet PID/start도 다시 확인했다. 상위 kubeconfig/root SSH/NOPASSWD를 요구하지 않는다.
+기존 CLI에 닫힌 phase/error/errno·원래 Popen/관측 종료·인증 checkpoint/허용 태그와 배타 failure 기록을 추가했다.
+예외/argv/인증 stderr/비밀번호는 기록하지 않으며 신원·current·단회 신호/응답 검사·회계 규칙은 완화하지 않았다.
+다음은 새 단회 운영자 명령의 실제 결과·원문/종료 수용→정상 P1/비영 정산→같은P2→P3/RC·최종 전체 회귀다.
+관련16전체파일 **617수집/617실행/617통과**·신규22부분집합·실패/오류/skip/중복0·경고2·pytest67.91초/runner68.80초다.
+집중70/검토 전617·직전595는 미합산이다. 새 `/tmp` PG 종료·제거·Ruff/format3/mypy2·SQL68/lock/원본11/동결45/내구92·보존35DB 비기동을 확인했다.
+이전 audit58·원래 실패3파일과 이번 audit53을 보존했다. 첫 배포판과 실제 독립 수명·전체 저장소 회귀는 **미완료**다. 아래는 이전 이력이다.
+
+## 직전 — 2026-11-12 양 노드 sudo 인증 확인·GPU 없는 kubelet 한정 수명 진단
 
 [구현·정확 대상·영향·복구·명령](kubelet-ssh-survival-probe.md) · [검증](../evidence/kubelet-ssh-survival-probe-2026-11-12.json).
 운영자 실행 결과 파일에서 두 노드 `AuthenticatedNoBootstrap`/예상 SSH exit1을 확인했다. **기존 터미널 sudo 경로는 실제 확인됐다.**
