@@ -1,5 +1,10 @@
 # 첫 배포 운영 반환 계약 — 승인과 구현 착수
 
+2026-11-12 최신: [GPU-free kubelet 한정 수명](kubelet-ssh-survival-probe.md).
+두 운영자 실행 결과의 sudo/root READY·예상 EOF exit1을 확인했다. 인증 확인을 현재 차단으로 반복하지 않는다.
+기존 원래 SSH/내구 응답/검사기를 별도 진단에 재사용하고 정확3pidfd·단회 fsync intent/신호·새 kubelet·같은 peer/종료 inventory를 연결했다.
+실제 재시작 명령 결과는 다음이며 GPU/반환/fence·원장/Credit 권한은 모두 별도다. 정상P1→같은P2/P3 종료 조건은 유지한다.
+
 2026-11-12 현재: [공식 운영자 SSH 확인 명령](operator-ssh-control-handoff.md)·관련554통과/신규38부분집합이다.
 기존 root READY 뒤 native bootstrap을 보내지 않고 같은 SSH 입력만 닫는다. 현재 권한/UID/boot·기존 identity/host key를 유지한다.
 metadata8조회/단회 인계 준비는 실제 root wrapper/원래 terminal·kubelet/GPU 수용이 아니다. 서비스/GPU/실제DB 변경0이다.

@@ -1,5 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-11-12 최신: [GPU 없는 kubelet 한정 SSH 수명 진단](kubelet-ssh-survival-probe.md).
+운영자 인증 결과2건을 확인해 기존 터미널 sudo 경로 확인을 끝냈다. 새 권한/인증 재요청을 반복하지 않는다.
+현재 정확 대상·DB/Rancher/스토리지 배치를 읽고 기존 transport/원문/검사기를 재사용하는 단회 진단과 순차 운영자 명령을 준비했다.
+실제 재시작은 아직이며 그 결과→정상 P1/비영 정산→같은P2→P3/RC·최종 전체 회귀다. 선택 기능/새 회계기 없이 전체 목표를 유지한다.
+
 2026-11-12 현재: [공식 운영자 SSH 인계](operator-ssh-control-handoff.md)·관련554수집/실행/통과·신규38부분집합이다.
 기존 transport/TTY/current guard를 native 미송신 단회 CLI로 연결하고 현재 metadata8조회·같은 boot/UID/subject를 확인했다.
 원래 root/terminal·재시작/GPU/정산 수용은 아니며 새 키/권한/서비스/실제DB 변경0이다. 실제 운영자 명령 결과는 아직이다.

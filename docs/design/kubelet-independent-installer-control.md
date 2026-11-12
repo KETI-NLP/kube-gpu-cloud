@@ -1,5 +1,11 @@
 # kubelet 독립 installer 제어와 원래 응답 선보존
 
+2026-11-12 최신: [GPU 없는 kubelet 한정 수명 진단](kubelet-ssh-survival-probe.md).
+운영자 결과 파일에서 양 노드 기존 sudo/root READY·native 미송신/예상 exit1을 확인했다. 관리 경로 확인 대기는 해소됐다.
+현재 정확3프로세스·부모/boot·3노드 Ready/Longhorn10 healthy를 읽고 기존 transport/TTY/내구 store·검사기를 별도 GPU-free session에 연결했다.
+단1회 kubelet pidfd SIGTERM과 원래 agent/containerd 불변·새 kubelet·같은 peer/SSH·종료 inventory를 검사한다.
+실제 재시작은 아직이며 준비된 순차 명령의 결과가 다음이다. 기본 native/회계·보존 이력은 같고 아래는 이전 이력이다.
+
 2026-11-12 현재: [운영자 인계 CLI](operator-ssh-control-handoff.md)·관련554통과/신규38부분집합이다.
 기존 transport/root READY를 native bootstrap 없이 확인하는 단회 명령·현재성 GET·private cache와 같은 handle의 EOF 관측을 연결했다.
 실제 metadata8조회는 통과했고 SSH/sudo/서비스/GPU/DB 변경0이다. 운영자 password 입력/root wrapper·실제 kubelet 재시작 수용은 다음이다.

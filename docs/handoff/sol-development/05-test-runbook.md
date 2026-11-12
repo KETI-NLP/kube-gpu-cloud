@@ -1,5 +1,21 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## 2026-11-12 양 노드 인증 결과·kubelet 한정 원래 SSH 수명
+
+[공식 CLI·현재 영향·복구](../../design/kubelet-ssh-survival-probe.md) · [검증](../../evidence/kubelet-ssh-survival-probe-2026-11-12.json).
+최종 관련15전체595수집/595실행/595통과·신규41부분집합·실패/오류/skip/중복0·경고2·pytest75.53초/runner76.40초다.
+새 `/tmp` PG 종료·제거·Ruff/format6/mypy5와 SQL68/lock/원본11/동결45/내구92·보존35DB 비기동·이전 audit39를 확인했다.
+실제 운영자 인증 결과2건과 agent의 읽기 전용 SSH2회·metadata 조회를 구분한다. 새 kubelet 신호/서비스/GPU/실제DB 변경0이다.
+로컬 시험은 CPU Popen/pipe/실제 pidfd·부분 전달·same pending·철회/thread·고정 목적·잘못된 신원/권한·단1회 intent/경쟁,
+intent 뒤 신원 변경·새 child 관측/불명확·원래 응답 inventory/기존 terminal 검사 결합이다. 실제 kubelet/GPU 수용은 아니다.
+초기26 집중과590 관련 결과는 최종 수치와 합산하지 않는다. 종료 검사 전 stdin을 닫던 통합 순서 결함으로595 중594통과/1실패가 있었고,
+검사 후 닫도록 수정했다. 다음595/594 후보에서는 JSON 재인코딩 hash와 실제 원문 hash 차이를 발견해 원래 수신 bytes로 결합했다.
+두 실패 로그를 보존했으며 최종 결과/보존 확인은 연결된 검증 자료를 따른다.
+wire 후보595/584·11실패는 원래 port 메서드를 빌려 쓰는 기존 cleanup view와 새 raw helper의 결합 문제였다.
+클래스의 같은 raw reader를 명시 호출하도록 수정했고 기존 복구 검사를 유지했다. 이 후보도 합산하지 않는다.
+실제 새 단회 명령은 운영자 TTY에서만 실행한다. 같은 SSH 응답/terminal을 읽고 대상/boot/신원이 바뀌면 신호 전에 거절한다.
+RKE2 전체 재시작·GPU·DB·Unknown/Credit 변화나 이전 owner 입양을 시험 fallback으로 사용하지 않는다.
+
 ## 2026-11-12 운영자 SSH 무-bootstrap 인계 CLI
 
 [공식 명령·운영자 입력·진단 경계](../../design/operator-ssh-control-handoff.md) · [검증](../../evidence/operator-ssh-control-handoff-2026-11-12.json).

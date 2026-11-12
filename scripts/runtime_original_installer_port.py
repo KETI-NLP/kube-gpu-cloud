@@ -114,6 +114,11 @@ class OriginalInstallerPort:
         check(not self.transport_rejected)
 
     def _line(self):
+        # Cleanup views borrow this method without inheriting the whole port.
+        return OriginalInstallerPort._line_with_raw(self)[1]
+
+    def _line_with_raw(self):
+        """Return original wire bytes too; never re-encode a journal hash."""
         deadline = time.monotonic() + self.timeout
         while b"\n" not in self.buffer:
             check(len(self.buffer) <= 2 * 1024**2)
@@ -129,7 +134,7 @@ class OriginalInstallerPort:
             self.buffer += raw
         raw, self.buffer = self.buffer.split(b"\n", 1)
         check(len(raw) <= 2 * 1024**2)
-        return decode_json(raw, "original installer response")
+        return raw + b"\n", decode_json(raw, "original installer response")
 
     def receive_pending(self):
         """Observation timeout retains the SAME pending request; never resend."""

@@ -1,0 +1,76 @@
+{
+  "date": "2026-11-12",
+  "base_commit": "280fd1ce",
+  "scope": "Existing operator sudo authentication accepted; local GPU-free kubelet-only original SSH diagnostic implemented",
+  "private_evidence": ".local/regression-evidence/kubelet-control-probe-20261112.gu7JTOJ0",
+  "audit_references": 58,
+  "audit_sha256": "1d118f9c5f0e1cb432c05c9c6c1ad8a1fb2d7e59587badbe2ad3262e6c473635",
+  "actual": {
+    "operator_authenticated_no_bootstrap_nodes": 2,
+    "operator_SSH_exit_code_each": 1,
+    "operator_exit_interpretation": "Expected native launcher EOF without bootstrap, not an original GPU child terminal",
+    "agent_existing_nonroot_readonly_SSH_sessions": 2,
+    "agent_current_metadata_queries": 19,
+    "current_nodes_ready_metadata": 3,
+    "Longhorn_attached_healthy_volume_metadata": 10,
+    "kubernetes_version_observed": "v1.35.5+rke2r2",
+    "new_one_shot_plan_validate_only": "CurrentPlanChecked",
+    "new_operator_order": ["spark-6bd6", "workstation1"],
+    "new_operator_plan_sha256": "87927151118eb52c224cf7990eb6c19ead900f5880e8344cc0bc9507222cb5a4",
+    "new_operator_targets_sha256": "bb025d171dd8e06736664b7334a29294ec41b13260e079e02ed885f35a0d6d83",
+    "new_sudo_wrapper_execution": false,
+    "kubelet_restart_executed": false,
+    "service_or_node_configuration_changes": false,
+    "GPU_invoked": false,
+    "DB_or_Unknown_or_Credit_changes": false,
+    "credentials_printed_or_committed": false
+  },
+  "local_regression": {
+    "label": "recovery-final-related",
+    "whole_related_files": 15,
+    "collected": 595,
+    "executed": 595,
+    "passed": 595,
+    "new_subset_not_added": 41,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duplicates": 0,
+    "warnings": 2,
+    "pytest_seconds": 75.53,
+    "runner_seconds": 76.4,
+    "source_unchanged_during_run": true,
+    "fresh_tmp_PostgreSQL_stopped_and_removed": true,
+    "full_repository_regression_executed": false,
+    "CPU_fixtures_are_not_actual_kubelet_or_GPU_acceptance": true
+  },
+  "candidates_retained_not_added": [
+    {"label": "focus", "collected": 26, "passed": 26},
+    {"label": "related", "collected": 590, "passed": 590},
+    {"label": "accepted-related", "collected": 595, "passed": 594, "failure": 1, "cause": "Original stdin closed before the FD-pinned terminal inspection"},
+    {"label": "final-related", "collected": 595, "passed": 594, "failure": 1, "cause": "Re-encoded JSON hash differed from original retained wire bytes"},
+    {"label": "wire-final-related", "collected": 595, "passed": 584, "failure": 11, "cause": "Existing cleanup view borrowed _line without inheriting the new raw reader; fixed via explicit same-class reader call"}
+  ],
+  "static_checks": {"ruff_files": 6, "format_files": 6, "mypy_files": 5, "operator_shell_syntax": true},
+  "preservation": {
+    "SQL001_through_068_byte_unchanged": true,
+    "uv_lock_unchanged": true,
+    "original11_hashes": true,
+    "frozen45_hashes": true,
+    "durable92_hashes": true,
+    "retained35_databases_not_started_or_migrated": true,
+    "previous_audit39_references_unchanged": true
+  },
+  "authority": {
+    "native_bootstrap_sent": false,
+    "physical_return_verified": false,
+    "settlement_authorized": false,
+    "execution_enabled": false,
+    "first_release_complete": false
+  },
+  "next": [
+    "Operator TTY runs the prepared new one-shot command, then accept actual same SSH/peer and kubelet-only replacement with durable reply/terminal inventory and current metadata",
+    "Normal same-ID user GPU/raw/headACK/end/fence and nonzero settlement through existing central accounting, then remaining required P1",
+    "Same-install P2 user journey, nonzero restore and fixed RC/full regression P3"
+  ]
+}

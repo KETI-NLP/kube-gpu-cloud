@@ -1,6 +1,20 @@
 # 04 남은 필수 작업과 완료 판정
 
-## 현재 바로 다음 — 2026-11-12 준비된 운영자 명령 결과·실제 독립 제어 수명
+## 현재 바로 다음 — 2026-11-12 GPU 없는 kubelet 한정 실제 수명
+
+[구현·운영 명령·현재 대상/영향/복구](../../design/kubelet-ssh-survival-probe.md) · [검증](../../evidence/kubelet-ssh-survival-probe-2026-11-12.json).
+운영자 결과에서 양 노드 sudo/root READY·native 미송신/예상 exit1을 확인했다. 이 인증 확인을 다시 요구하지 않는다.
+현재 정확 agent/containerd/kubelet·boot/부모와3노드 Ready/Longhorn10 healthy를 읽기 전용으로 확인했다.
+별도 GPU-free session·기존 원래 SSH/내구 응답/종료 검사·단1회 pidfd 신호/원래 감독자·containerd 불변 관측을 로컬 구현했다.
+실제 새 재시작/GPU/정산·전체 저장소 회귀 수용은 아직이다. 새로운 상위 권한/전체 서비스 재시작/회계기는 없다.
+관련15전체595수집/실행/통과·신규41부분집합이며 후보 결과를 더하지 않는다. 보호자료/보존35 비기동을 확인했다.
+
+1. 준비된 새 단회 운영자 명령을 Spark→workstation1 순서로 실행해 실제 kubelet 한정 수명·두 원래 응답·종료 inventory·전후 현재 상태를 수용한다.
+   비밀번호는 운영자 TTY만 사용하고 기존 소비한 plan/output을 재사용하지 않는다. 첫 노드 불명확/미준비면 다음 신호 없이 중단한다.
+2. 정상 같은-ID GPU/독립 raw/headACK/end/fence·비영 정산·지원 P1을 기존 중앙 경로로 수용한다.
+3. 같은 설치 P2 사용자 여정→비영 복원·고정RC/최종 전체 회귀 P3를 마무리한다. 아래는 이전 이력이다.
+
+## 직전 — 2026-11-12 준비된 운영자 명령 결과·실제 독립 제어 수명
 
 [공식 CLI·입력·결과 해석](../../design/operator-ssh-control-handoff.md) · [검증](../../evidence/operator-ssh-control-handoff-2026-11-12.json).
 기존 transport와 terminal reader를 native bootstrap 없는 단회 확인 CLI에 연결했다. plan SHA/현재 권한·UID/boot·기존 자격을 재검사한다.

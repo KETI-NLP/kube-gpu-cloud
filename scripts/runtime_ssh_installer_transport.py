@@ -5,6 +5,7 @@ agent/proxy/forwarding/multiplexing, reconnect, process adoption or authority.
 Actual GPU-free kubelet restart acceptance is required separately.
 """
 
+import ast
 import copy
 import hashlib
 import inspect
@@ -30,6 +31,29 @@ from scripts.runtime_sudo_authentication import SudoAuthentication, markers
 _spawn = subprocess.Popen
 
 
+def control_terminal_footer(directory):
+    """Reuse the bounded inspector after relay; no remote install or authority."""
+    from scripts import inspect_retained_installer_stream as inspector
+
+    tree = ast.parse(inspect.getsource(inspector))
+    imports = [
+        n
+        for n in tree.body
+        if isinstance(n, ast.ImportFrom) and n.module == "scripts.runtime_retained_installer_stream"
+    ]
+    check(len(imports) == 1)
+    tree.body.remove(imports[0])
+    source = ast.unparse(tree)
+    return (
+        "\ninspection_namespace={k:globals()[k] for k in ('MAX_RECORDS','MAX_REPLY','MAX_TOTAL','STREAM_PROFILE','encoded','pin')}"
+        "\ninspection_namespace.update(__name__='embedded_retained_inspection',__package__='embedded')"
+        "\nexec(" + repr(source) + ",inspection_namespace)"
+        "\nprint(json.dumps(dict(event='RetainedControlTerminal',inspection=inspection_namespace['inspect']("
+        + repr(directory)
+        + "))),flush=True)\n"
+    )
+
+
 def check(value):
     if not value:
         raise ValueError("OriginalSSHInstallerTransportRejected")
@@ -44,7 +68,8 @@ def file_pin(path, *, private):
     return info.st_dev, info.st_ino, info.st_mode, info.st_uid, info.st_size, info.st_mtime_ns
 
 
-def command(plan, *, sudo_token=None):
+def command(plan, *, sudo_token=None, purpose="native"):
+    check(purpose in {"native", "kubelet-control"})
     check(
         type(plan) is dict
         and set(plan)
@@ -104,6 +129,26 @@ def command(plan, *, sudo_token=None):
     code = inspect.getsource(retained) + (
         "\nraise SystemExit(remote_main(json.loads(sys.argv[1]),sys.argv[2]" + authentication + "))"
     )
+    launcher = LAUNCHER
+    if purpose == "kubelet-control":
+        from scripts import runtime_kubelet_control_peer as control
+
+        launcher = (
+            inspect.getsource(control)
+            + "\nmain("
+            + repr(config["session"] + "-kubelet-signal")
+            + ")\n"
+        )
+        code = (
+            inspect.getsource(retained)
+            + (
+                "\ncontrol_status=remote_main(json.loads(sys.argv[1]),sys.argv[2]"
+                + authentication
+                + ")"
+                "\nif control_status: raise SystemExit(control_status)"
+            )
+            + control_terminal_footer(config["session"])
+        )
     remote = sudo + [
         "/usr/bin/env",
         "-i",
@@ -116,7 +161,7 @@ def command(plan, *, sudo_token=None):
         "-c",
         code,
         json.dumps(config, sort_keys=True),
-        LAUNCHER,
+        launcher,
     ]
     options = [
         "BatchMode=yes",
@@ -162,13 +207,18 @@ def command(plan, *, sudo_token=None):
 
 
 class OriginalSSHInstallerTransport:
-    def __init__(self, plan, check_current, directory, *, sudo_password_reader=None):
+    def __init__(
+        self, plan, check_current, directory, *, sudo_password_reader=None, purpose="native"
+    ):
         check(callable(check_current))
         check(sudo_password_reader is None or callable(sudo_password_reader))
         self.plan = copy.deepcopy(plan)
         self.sudo_password_reader = sudo_password_reader
         self.sudo_token = None if sudo_password_reader is None else uuid4().hex
-        self.argv, self.remote, self.files = command(self.plan, sudo_token=self.sudo_token)
+        self.purpose = purpose
+        self.argv, self.remote, self.files = command(
+            self.plan, sudo_token=self.sudo_token, purpose=self.purpose
+        )
         self.check_current = check_current
         self.pid, self.tid = os.getpid(), threading.get_native_id()
         self.directory = create_directory(Path(directory))
@@ -188,11 +238,12 @@ class OriginalSSHInstallerTransport:
             self.evidence_pin,
             self.sudo_token,
             id(self.sudo_password_reader),
+            self.purpose,
         )
 
     def current(self):
         check(os.getpid() == self.pid and threading.get_native_id() == self.tid)
-        argv, remote, files = command(self.plan, sudo_token=self.sudo_token)
+        argv, remote, files = command(self.plan, sudo_token=self.sudo_token, purpose=self.purpose)
         check(
             self.argv == argv
             and canonical(self.remote) == canonical(remote)
@@ -210,11 +261,12 @@ class OriginalSSHInstallerTransport:
                 self.evidence_pin,
                 self.sudo_token,
                 id(self.sudo_password_reader),
+                self.purpose,
             )
         )
         current_directory(self.directory, self.evidence_pin)
         check(self.check_current() is True)  # Current operator/UID/boot/SSH/sudo authorization.
-        argv, remote, files = command(self.plan, sudo_token=self.sudo_token)
+        argv, remote, files = command(self.plan, sudo_token=self.sudo_token, purpose=self.purpose)
         check(
             self.argv == argv
             and canonical(self.remote) == canonical(remote)
@@ -232,6 +284,7 @@ class OriginalSSHInstallerTransport:
                 self.evidence_pin,
                 self.sudo_token,
                 id(self.sudo_password_reader),
+                self.purpose,
             )
         )
 
@@ -336,6 +389,11 @@ class OriginalSSHInstallerTransport:
         if self.startup_inputs is None:
             raise ValueError("OriginalSSHInstallerTransportRejected")
         fresh_identity, expected, timeout = self.startup_inputs
+        if self.purpose == "kubelet-control":
+            from scripts.runtime_kubelet_control_session import KubeletControlSession
+
+            self.startup = KubeletControlSession(self.child, self.current, timeout=timeout)
+            return self.startup
         self.startup = OriginalInstallerStartup(
             self.child,
             fresh_identity,

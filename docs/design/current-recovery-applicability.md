@@ -1,5 +1,10 @@
 # 현재 사고 복구 수용과 남은 정상 실행
 
+2026-11-12 최신: [kubelet 한정 원래 SSH 수명](kubelet-ssh-survival-probe.md).
+양 노드 운영자 sudo 인증 결과를 확인했다. 기존 관리 경로/상위 권한을 다시 요구하지 않는다.
+현재 정확 대상·영향을 읽고 별도 GPU-free 단회 신호/같은 SSH·내구 응답/기존 종료 검사 CLI를 구현했다.
+실제 새 kubelet 재시작·정상 GPU/정산 수용은 아직이다. 준비된 순차 명령→정상P1/같은P2/P3이며 아래는 이전 이력이다.
+
 2026-11-12 현재: [운영자 SSH 인계 CLI](operator-ssh-control-handoff.md)·관련554통과/신규38부분집합이다.
 기존 transport/TTY·native bootstrap 미송신·same pending/EOF·current guard를 연결하고 실제 metadata8조회가 통과했다.
 SSH/sudo/서비스/GPU/DB 변경0이며 준비된 운영자 명령의 실제 password/root wrapper 결과는 아직이다.

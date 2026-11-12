@@ -1,6 +1,23 @@
 # 공용 GPU 플랫폼 현재 개발 상태
 
-## 현재 — 2026-11-12 운영자 SSH 인계 CLI·현재 클러스터 계획 대조
+## 현재 — 2026-11-12 양 노드 sudo 인증 확인·GPU 없는 kubelet 한정 수명 진단
+
+[구현·정확 대상·영향·복구·명령](kubelet-ssh-survival-probe.md) · [검증](../evidence/kubelet-ssh-survival-probe-2026-11-12.json).
+운영자 실행 결과 파일에서 두 노드 `AuthenticatedNoBootstrap`/예상 SSH exit1을 확인했다. **기존 터미널 sudo 경로는 실제 확인됐다.**
+native/GPU/서비스 동작과 원래 child terminal 검증은0이다. 이전 root SSH/비밀번호 경로 확인을 현재 차단으로 반복하지 않는다.
+같은 일반 계정 읽기 전용 SSH2회로 agent/containerd/kubelet PID/start·부모·boot를 고정했다. 별도 system containerd는 제외했다.
+현재 metadata에서3노드 Ready/Longhorn10볼륨 healthy·제품 workstation1/Rancher Spark+workstation2 배치를 확인했다. 이동·DB/권한 변경0이다.
+기존 transport/TTY/root wrapper/내구 응답·검사기를 재사용하는 별도 GPU-free session/공식 CLI를 구현했다.
+닫힌 두 요청·원래3pidfd/current·배타 fsync intent 뒤 kubelet SIGTERM1회·같은 agent/containerd/새 kubelet·같은 SSH/peer·종료 inventory를 대조한다.
+timeout/불명확은 같은 pending만 관측하고 재전송/전체 RKE2 재시작/owner adoption/회계 효과는 없다.
+현재 새 단회 plan의 metadata-only 검증도 통과했다. **실제 kubelet 재시작은 아직 실행하지 않았다.**
+다음은 준비한 Spark→workstation1 순차 운영자 명령 결과/원문·종료·전후 현재 상태 수용→정상 P1/비영 정산→같은P2→P3/RC·최종 전체 회귀다.
+관련15전체파일 **595수집/595실행/595통과**·신규41부분집합·실패/오류/skip/중복0·경고2·pytest75.53초/runner76.40초다.
+집중26/직전590·595/594 두 후보·595/584 복구 호환 후보는 보존·미합산이다. 새 `/tmp` PG는 종료·제거했다.
+Ruff/format6/mypy5·SQL68/lock/원본11/동결45/내구92·보존35DB 비기동·이전 audit39를 확인했다.
+전체 저장소 회귀와 첫 배포판은 **미완료**다. 아래는 이전 이력이다.
+
+## 직전 — 2026-11-12 운영자 SSH 인계 CLI·현재 클러스터 계획 대조
 
 [명령·영향·판정 경계](operator-ssh-control-handoff.md) · [검증](../evidence/operator-ssh-control-handoff-2026-11-12.json).
 공식 `python -m scripts.check_original_ssh_control`로 기존 SSH/sudo/root READY를 확인하되 native bootstrap 없이 자기 입력을 닫도록 연결했다.
