@@ -72,6 +72,45 @@ def packet(inputs):
     return raw
 
 
+def validate_packet(raw, expected, *, credential_stage=None):
+    """Pure private-wire validation shared by preparation and the original send.
+
+    No process, callback, credentials file or authority is obtained here.
+    Preparation does not replace the live owner's checks at send time.
+    """
+    check(type(raw) is bytes and 0 < len(raw) <= 2 * 1024**2)
+    check(raw.count(b"\n") == 2 and raw.endswith(b"\n"))
+    loader_raw, inputs_raw, _ = raw.split(b"\n")
+    loader = decode_json(loader_raw, "original startup loader")
+    value = decode_json(inputs_raw, "original startup inputs")
+    check(loader == {"code": inspect.getsource(native)})
+    for name, source in (
+        ("first_driver", driver),
+        ("bootstrap_journal", bootstrap_journal),
+        ("driver_probe", driver_probe),
+    ):
+        code = inspect.getsource(source)
+        check(value[name + "_code"] == code)
+        check(value[name + "_sha256"] == hashlib.sha256(code.encode()).hexdigest())
+    check(all(value["target"][k] == expected[k] for k in ("cluster_uid", "node_uid", "boot_id")))
+    check(
+        value["attempt_id"] == expected["attempt_id"]
+        and value["executor_subject"] == expected["executor_subject"]
+    )
+    check(
+        value["user_runtime"]["namespace"]
+        == {"name": expected["namespace"], "uid": expected["namespace_uid"]}
+    )
+    generated = {
+        name + suffix
+        for name in ("first_driver", "bootstrap_journal", "driver_probe")
+        for suffix in ("_code", "_sha256")
+    }
+    check(packet({k: v for k, v in value.items() if k not in generated}) == raw)
+    if credential_stage is not None:
+        check(value["stage"] == credential_stage)
+
+
 class OriginalInstallerStartup:
     def __init__(
         self,
@@ -119,59 +158,10 @@ class OriginalInstallerStartup:
         This is not a scope/permission check; send still performs current checks.
         """
         self.port._owner()
-        check(not self.write_attempted and type(raw) is bytes and 0 < len(raw) <= 2 * 1024**2)
+        check(not self.write_attempted)
         check(canonical(self.expected) == self.pin)
-        check(raw.count(b"\n") == 2 and raw.endswith(b"\n"))
-        loader_raw, inputs_raw, _ = raw.split(b"\n")
-        loader = decode_json(loader_raw, "original startup loader")
-        value = decode_json(inputs_raw, "original startup inputs")
-        check(loader == {"code": inspect.getsource(native)})
-        check(value["first_driver_code"] == inspect.getsource(driver))
-        check(
-            value["first_driver_sha256"]
-            == hashlib.sha256(value["first_driver_code"].encode()).hexdigest()
-        )
-        check(value["bootstrap_journal_code"] == inspect.getsource(bootstrap_journal))
-        check(value["driver_probe_code"] == inspect.getsource(driver_probe))
-        check(
-            value["driver_probe_sha256"]
-            == hashlib.sha256(value["driver_probe_code"].encode()).hexdigest()
-        )
-        check(
-            value["bootstrap_journal_sha256"]
-            == hashlib.sha256(value["bootstrap_journal_code"].encode()).hexdigest()
-        )
-        check(
-            all(
-                value["target"][k] == self.expected[k]
-                for k in ("cluster_uid", "node_uid", "boot_id")
-            )
-        )
-        check(
-            value["attempt_id"] == self.expected["attempt_id"]
-            and value["executor_subject"] == self.expected["executor_subject"]
-        )
-        check(
-            value["user_runtime"]["namespace"]
-            == {"name": self.expected["namespace"], "uid": self.expected["namespace_uid"]}
-        )
-        inputs = {
-            k: v
-            for k, v in value.items()
-            if k
-            not in {
-                "first_driver_code",
-                "first_driver_sha256",
-                "bootstrap_journal_code",
-                "bootstrap_journal_sha256",
-                "driver_probe_code",
-                "driver_probe_sha256",
-            }
-        }
-        check(packet(inputs) == raw)
         check(self.stage_policy == (self.credential_stage, id(self.before_send)))
-        if self.before_send is not None:
-            check(value["stage"] == self.credential_stage)
+        validate_packet(raw, self.expected, credential_stage=self.credential_stage)
 
     def send(self, raw):
         self.validate_packet(raw)

@@ -15,7 +15,11 @@ from gpu_platform_evidence import canonical
 
 from scripts.runtime_evidence_directory import create_directory, current_directory, directory_pin
 from scripts.runtime_first_pilot_driver import FirstPilotDriver
-from scripts.runtime_original_installer_startup import OriginalInstallerStartup
+from scripts.runtime_original_installer_startup import (
+    OriginalInstallerStartup,
+    packet,
+    validate_packet,
+)
 from scripts.runtime_ssh_installer_transport import OriginalSSHInstallerTransport, command
 from scripts.runtime_sudo_authentication import SudoAuthenticationPending, terminal_password
 
@@ -73,13 +77,14 @@ class OriginalOperatorNativePair:
         Transport diagnostics carry MANAGEMENT identity, not native authority.
         The supplied current callback must authenticate that management actor
         independently. Native token/current authorization remains in the frame.
+        Both complete packets are checked before any output directory or SSH.
         No private declarations, token or packet is retained by this adapter.
         """
         validate_rows(rows)
         check(type(inputs) is dict and set(inputs) == {r["name"] for r in rows})
-        bound = copy.deepcopy(rows)
+        bound, declarations = copy.deepcopy((rows, inputs))
         for row in bound:
-            value = inputs[row["name"]]
+            value = declarations[row["name"]]
             check(type(value) is dict)
             check(
                 all(
@@ -94,6 +99,16 @@ class OriginalOperatorNativePair:
                 namespace=namespace["name"],
                 namespace_uid=namespace["uid"],
                 executor_subject=value["executor_subject"],
+            )
+            check(
+                value["prefix"] == row["plan"]["prefix"]
+                and value["manifest_sha256"] == row["plan"]["manifest_sha256"]
+            )
+            validate_packet(
+                packet(value),
+                row["expected"],
+                credential_stage="/run/gp-original-ssh-stage-"
+                + UUID(row["plan"]["attempt_id"]).hex,
             )
         return cls(bound, *args, **kwargs)
 

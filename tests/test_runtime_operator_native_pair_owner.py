@@ -286,6 +286,9 @@ def test_bind_native_inputs_not_management_identity_or_old_diagnostic_namespace(
             user_runtime=dict(namespace=dict(name="test-native", uid=nsuid)),
             executor_subject=subject,
             native_token="TEST-not-a-real-secret",
+            prefix=r["plan"]["prefix"],
+            manifest_sha256=r["plan"]["manifest_sha256"],
+            stage="/run/gp-original-ssh-stage-" + r["plan"]["attempt_id"].replace("-", ""),
         )
         for r in rows
     }

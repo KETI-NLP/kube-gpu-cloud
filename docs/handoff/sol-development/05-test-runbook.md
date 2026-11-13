@@ -1,5 +1,19 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## 2026-11-13 양쪽 native 입력의 연결 전 검사
+
+[계약/현재 API 상태](../../design/native-pair-input-preparation.md) · [검증](../../evidence/native-pair-input-preparation-2026-11-13.json).
+관련20전체파일 **688수집/688실행/688통과**·신규20부분집합·실패/오류/skip/중복0·경고2·pytest74.17초/runner75.02초다.
+새 시험은 기존 config/store/bootstrap 계약으로 양쪽 입력을 조립하고 잘못된 두 번째 선언16종·비밀 비보관·wire 변조·
+caller 입력 변경·기존 output 재시작 채택 거절을 확인한다. 실제 root/native/GPU를 실행한 증거는 아니다.
+기존 실제 CPU Popen/pipe의 지연/실패·현재 권한 철회·owner/thread·단회/부분 송신과 기존 DB 경로 회귀도 포함한다.
+새 `/tmp` PG만 사용·종료/제거했고 Ruff/format4/mypy2·SQL68/lock/원본11/동결45/내구92·보존35 비기동을 확인했다.
+초기64수집/44통과/20오류는 TEST fixture import, 중간317수집/313통과/4실패는 TEST prefix 형식 오류였다.
+최종688과 합산하지 않으며 제품 제약을 완화하지 않았다. 전체 저장소 수집/전수 회귀는 이번에 실행하지 않았다.
+실제 공식 API GET9성공/1NotFound와 Kubernetes metadata24조회를 별도 보존했다. 개인 조사 코드의 HTTP 전 오류2건도 보존했다.
+기존 fixture issuer/key/subject·메모리 token·고정 CA/SNI만 사용했고 실제 DB/예약/SSH/native/GPU 변경0이다.
+현재 Absent/만료 구역이나 과거 Unknown을 정상 실행 입력으로 재사용하지 않는다. 새 유효 실행 입력→실제S1/GPU/정산은 남아 있다.
+
 ## 2026-11-12 정상 native SSH 권한 축소·원래 pair 연결
 
 [계약·통합 순서](../../design/native-ssh-pair-handoff.md) · [검증](../../evidence/native-ssh-pair-handoff-2026-11-12.json).

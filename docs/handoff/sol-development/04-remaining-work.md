@@ -1,6 +1,21 @@
 # 04 남은 필수 작업과 완료 판정
 
-## 현재 바로 다음 — 2026-11-12 현재 native 선언·예약 전 S1 연결
+## 현재 바로 다음 — 2026-11-13 유효 실행 구역·같은 원래 S1/GPU
+
+[현재 API/입력 연결](../../design/native-pair-input-preparation.md) · [검증](../../evidence/native-pair-input-preparation-2026-11-13.json).
+양쪽 기존 packet 계약을 sudo/SSH 전에 검사하도록 연결·관련20전체688수집/실행/통과했다. 신규20은 부분집합이다.
+실제 공식 GET9성공/1NotFound에서 scope3개 Absent·활성 engine0·정책rev5 만료·기존12개 ExecutionUnknown을 확인했다.
+NotFound는 배치/engine profile ID 종류 혼동이며 새 권한 요구가 아니다. 실제 GPU·예약·정산/DB 변경0이다.
+
+1. 실제 실행 시 기존 공식 API/worker로 **새 유효 scope**를 준비하고 기존 gateway의 현재 구역·제한 접근을 연결한다.
+   정책 CAS·새 미예약 사용자 Draft·배치/route·관측/operating TLS·현재 노드 선언을 같은 실행 입력으로 묶는다.
+   Ready 전용 renew로 Absent를 되살리거나 TTL을 임의 연장하지 않는다. 과거 Unknown/token/FD는 재사용하지 않는다.
+2. 공식 pair/기존 driver의 원래 수명에서 예약 전 실제 S1→같은 LWS GPU/raw/headACK/end/fence→기존 비영 중앙 정산·반환과 지원P1을 수용한다.
+   이미 수용한 GPU-free SSH/kubelet 시험·사고 종결·변경 없는 설치/source 회전을 반복하지 않는다. 기존 sudo TTY를 사용한다.
+3. 같은 설치 P2 사용자 여정→P3 비영 복원/RPO·RTO·고정RC/최종 전체 회귀로 첫 배포판을 마친다.
+권한/현재성·CAS/멱등성·불변 이력·원자 회계를 유지하며 아래 당시의 유효 Draft/Ready scope를 현재 사실로 반복하지 않는다.
+
+## 직전 — 2026-11-12 현재 native 선언·예약 전 S1 연결
 
 [정상 SSH native/pair 구현·경계](../../design/native-ssh-pair-handoff.md) · [검증](../../evidence/native-ssh-pair-handoff-2026-11-12.json).
 완료한 양 노드 GPU-free 수명은 반복하지 않는다. 새 native child의 기존 capability/NNP 축소와 같은 caller의 두 SSH/pending→기존 driver 연결을 구현했다.

@@ -1,5 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
+## 2026-11-13 현재 안내
+
+[현재 상태](../../design/status.md)·[04](04-remaining-work.md) 맨 위를 따른다.
+[현재 API·native 입력 연결](../../design/native-pair-input-preparation.md)은 관련688수집/실행/통과했다.
+현재 scope3개는 Absent·정책rev5는 만료·활성 engine0·기존12개는 ExecutionUnknown이다. 과거 Ready/Draft를 재사용하지 않는다.
+기존 wire 검사기를 준비/송신에 공유해 양쪽 입력의 설치/단회 stage 계약을 sudo/SSH 전에 대조한다.
+실제 scope/정책/Draft·native/S1/GPU/정산 변경은 아직0이며 기존 GPU-free 수명 수용은 반복하지 않는다.
+다음은 새 유효 실행 구역/사용자 입력→같은 원래S1/LWS GPU·비영 정산 P1→같은P2/P3·전체 회귀다. 첫 배포판은 미완료다.
+
 ## 2026-11-12 현재 안내
 
 현재 착수점은 [status](../../design/status.md)와 [04](04-remaining-work.md) 맨 위다.

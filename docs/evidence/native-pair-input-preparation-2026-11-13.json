@@ -1,0 +1,71 @@
+{
+  "date": "2026-11-13",
+  "base_commit": "216e0f27",
+  "scope": "Reuse original packet validation before two-node SSH/sudo and inspect actual current execution prerequisites",
+  "private_evidence": ".local/regression-evidence/native-pair-inputs-20261113.M1ASWRwz",
+  "audit_references": 50,
+  "audit_sha256": "7f0c140ddf32482c1a56776e8e942d7a27482f92c991ebabf774a9b5dbb03f73",
+  "implementation": {
+    "existing_packet_validator_shared_between_preparation_and_send": true,
+    "both_inputs_checked_before_output_directory_or_SSH": true,
+    "transport_prefix_manifest_and_exact_attempt_stage_bound": true,
+    "existing_current_owner_thread_once_and_accounting_paths_unchanged": true,
+    "private_token_or_packet_retained_by_pair": false,
+    "automatic_path_rewrite_or_credential_FD_adoption": false,
+    "preparation_is_native_or_physical_authority": false
+  },
+  "actual_API": {
+    "official_GET_success": 9,
+    "official_GET_NotFound": 1,
+    "NotFound_cause": "Private read-only adapter confused a historical placement profile ID with an engine profile ID",
+    "Kubernetes_metadata_queries_including_named_Secret": 24,
+    "old_deployments_listed_ExecutionUnknown": 12,
+    "active_engine_profiles_listed": 0,
+    "scopes_listed_Absent": 3,
+    "user_policy_revision": 5,
+    "user_policy_expires_at": "2026-11-08T08:22:44.009577Z",
+    "old_state_is_not_a_physical_or_accounting_conclusion": true,
+    "original_fixture_issuer_key_subjects_reused": true,
+    "new_short_lived_tokens_in_memory_only": true,
+    "prior_private_CA_path_and_method_name_failures_before_HTTP": 2,
+    "own_local_tunnels_closed": true,
+    "scope_policy_Draft_SQL_reservation_SSH_native_S1_GPU_mutations": 0,
+    "previous_GPU_free_survival_repeated": false,
+    "actual_GPU_nonzero_settlement_verified": false
+  },
+  "local_regression": {
+    "whole_related_files": 20,
+    "collected": 688,
+    "executed": 688,
+    "passed": 688,
+    "failure": 0,
+    "error": 0,
+    "skipped": 0,
+    "duplicates": 0,
+    "warnings": 2,
+    "new_subset_not_added": 20,
+    "pytest_seconds": 74.17,
+    "runner_seconds": 75.02,
+    "source_same_during_execution": true,
+    "initial_TEST_fixture_import_errors": 20,
+    "intermediate_TEST_prefix_failures": 4,
+    "failed_candidates_or_previous_668_not_added": true,
+    "only_new_tmp_PostgreSQL_stopped_and_removed": true,
+    "ruff_format_files": 4,
+    "mypy_modules": 2,
+    "whole_repository_collection_or_execution": false
+  },
+  "preservation": {
+    "SQL001_through_068_uv_lock_original11_frozen45_durable92_unchanged": true,
+    "retained35_databases_not_started": true,
+    "previous_audit26_and_consumed_attempts_unchanged": true,
+    "central_usage_release_ledger_Credit_paths_unchanged": true,
+    "credentials_committed": false
+  },
+  "next": [
+    "Prepare a new valid scope through existing API/worker and bind current gateway, policy CAS, new unreserved Draft, placement/route and TLS/node declarations; never renew Absent as Ready",
+    "Actual original pre-reservation S1 and same-run user LWS GPU/raw/headACK/end/fence/nonzero central settlement with remaining supported P1",
+    "Same-install P2 journey then P3 nonzero restore/RPO/RTO/fixed RC/final whole regression"
+  ],
+  "first_release_complete": false
+}

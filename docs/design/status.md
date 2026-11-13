@@ -1,6 +1,22 @@
 # 공용 GPU 플랫폼 현재 개발 상태
 
-## 현재 — 2026-11-12 정상 native SSH 권한 축소·원래 pair 연결 구현
+## 현재 — 2026-11-13 현재 API 상태 확인·native 입력의 연결 전 검사
+
+[수정·현재 상태·다음 실행](native-pair-input-preparation.md) · [검증](../evidence/native-pair-input-preparation-2026-11-13.json).
+기존 packet 검사기를 준비/송신에 공유하고 양쪽 선언의 prefix/manifest/단회 stage·typed 입력을 SSH/sudo 전에 대조하도록 연결했다.
+새 검사기/회계기나 경로 자동 치환 없이 현재 권한·같은 owner·단회 송신을 유지하며 token/packet은 pair에 저장하지 않는다.
+관련20전체파일 **688수집/688실행/688통과**·신규20부분집합·실패/오류/skip/중복0·경고2·pytest74.17초/runner75.02초다.
+초기 fixture import20오류와 중간 TEST prefix4실패는 보존·미합산이다. 새 `/tmp` PG 종료·제거·Ruff/format4/mypy2·보호자료를 확인했다.
+실제 공식 API GET9성공/1NotFound·Kubernetes metadata24조회를 수행했다. 기존 CA/issuer/key/subject를 쓰고 token은 메모리만 사용했다.
+현재 목록의 기존12개는 모두 ExecutionUnknown·활성 engine profile0·scope3개 Absent이며 사용자 정책rev5도11월8일 만료다.
+목록을 GPU/예약/Credit 상태로 해석하지 않는다. NotFound는 과거 배치 profile ID를 engine GET에 사용한 조사 코드 오류다.
+그 전 CA 경로/Client 메서드명 오류2건은 HTTP 전 실패로 별도 보존했다. 새 상위 kubeconfig나 권한 부족 문제는 아니다.
+실제 scope/정책/Draft·SSH/sudo/native/S1/GPU/정산·DB 쓰기는0이고 완료한 GPU-free 수명을 반복하지 않았다.
+다음은 **새 유효 scope·정책 CAS·미예약 Draft·현재 gateway/배치/route·TLS/노드 선언→같은 원래 S1/LWS GPU·비영 중앙 정산**이다.
+Absent scope의 Ready 전용 renew·과거 Unknown 재실행·기존 token/FD 채택은 하지 않는다. 지원P1→같은P2→P3/고정RC·전체 회귀/첫 배포판은 미완료다.
+아래는 이전 이력이며 당시 Draft/Ready scope를 현재 착수점으로 재사용하지 않는다.
+
+## 직전 — 2026-11-12 정상 native SSH 권한 축소·원래 pair 연결 구현
 
 [구현·관리/실행 신원 구분·다음 실제 실행](native-ssh-pair-handoff.md) · [검증](../evidence/native-ssh-pair-handoff-2026-11-12.json).
 GPU 없는 양 노드 실제 수명 수용은 완료 상태다. 이를 반복하지 않고 정상 실행 연결의 코드 공백을 수정했다.
