@@ -1,6 +1,18 @@
 # 04 남은 필수 작업과 완료 판정
 
-## 현재 바로 다음 — 2026-11-13 유효 실행 구역·같은 원래 S1/GPU
+## 현재 바로 다음 — 2026-11-15 준비한 구역의 실제 gateway·GPU/정산
+
+[실제 새 구역·보존·기한](../../design/fresh-user-scope-acceptance.md) · [검증](../../evidence/fresh-user-scope-acceptance-2026-11-15.json).
+scope `ae62a1b8/Ready5`11객체·제한 worker 권한4·원래 TLS 목적지3·정책rev6·`01dd10f8/Draft1`을 실제 준비했다.
+원래 worker UID/spec 복귀·gateway2 UID/spec·기존12개 실행/quota/사용자 노출을 대조했다. 관련13전체361수집/실행/통과·신규0이다.
+
+1. **현재 scope/정책 기한(2026-11-16 00:13:15 KST)을 재확인**하고 기존 closed-scope 인계/유지보수/복귀 도구로 gateway를 새 구역에 실제 연결한다.
+   이미 설치한11+4+3객체·같은 계획/원장은 재생으로 대조하며 새 구역을 이유 없이 복제하지 않는다. 기한 경과 시 Ready 재승인과 Absent 신규 생성을 구분한다.
+2. 새 Draft의 현재 배치/route·관측/operating TLS·노드 선언을 기존 pair/driver에 연결한다. 같은 원래 수명에서 예약 전S1→사용자 LWS GPU/raw/headACK/end/fence·기존 비영 중앙 정산·반환 및 지원P1을 수용한다.
+3. 같은 설치 P2 사용자 여정→P3 비영 복원/RPO·RTO·고정RC/최종 전체 회귀로 첫 배포판을 마친다.
+새 실제 GPU/정산·전체 회귀는 아직이다. 완료한 GPU-free 수명·사고 종결·변경 없는 설치/source 회전을 반복하지 않는다. 아래는 당시 이력이다.
+
+## 직전 — 2026-11-13 유효 실행 구역·같은 원래 S1/GPU
 
 [현재 API/입력 연결](../../design/native-pair-input-preparation.md) · [검증](../../evidence/native-pair-input-preparation-2026-11-13.json).
 양쪽 기존 packet 계약을 sudo/SSH 전에 검사하도록 연결·관련20전체688수집/실행/통과했다. 신규20은 부분집합이다.

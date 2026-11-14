@@ -1,5 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## 2026-11-15 새 구역·사용자 설정의 실제 준비
+
+[실제 영향·같은 설치·다음](../../design/fresh-user-scope-acceptance.md) · [검증](../../evidence/fresh-user-scope-acceptance-2026-11-15.json).
+관련13전체파일 **361수집/361실행/361통과**·295/66 두 집합의 ID 중복0·실패/오류/skip0·각 프로세스 경고2다.
+pytest546.66/88.86초·runner548.05/89.60초이며 시간 합을 전체 wall time으로 표시하지 않는다. 신규0·직전688 미합산·전수 미실행이다.
+범위는 scope 계획/현재 승인·one-shot·named 권한·수량/default·응답 유실/lease 경쟁/재시작·사용자/회계 보존과 gateway 목적지/계보다.
+두 새 `/tmp` PG 종료·제거·2,386 source pin 동일·SQL68/lock/원본11/동결45/내구92·보존35 비기동을 확인했다.
+실제는 새 scope11객체·worker named 권한4·원래 TLS 목적지3·정책CAS5→6·미예약 Draft와 원래 worker 복귀/보존을 수용했다.
+최초 namespace CreateRejected는 공식 명시적 Reconcile로 같은 계획을 이어갔고 실패 이력을 보존했다. 개인 조회 인자/검사기 종류 오류는 제품 실패와 구별했다.
+실제 gateway 기동/배치·route·native/S1/GPU/비영 정산은 아직이며 이 CPU/DB·metadata 증거로 대체하지 않는다.
+
 ## 2026-11-13 양쪽 native 입력의 연결 전 검사
 
 [계약/현재 API 상태](../../design/native-pair-input-preparation.md) · [검증](../../evidence/native-pair-input-preparation-2026-11-13.json).

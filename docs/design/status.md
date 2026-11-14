@@ -1,6 +1,21 @@
 # 공용 GPU 플랫폼 현재 개발 상태
 
-## 현재 — 2026-11-13 현재 API 상태 확인·native 입력의 연결 전 검사
+## 현재 — 2026-11-15 새 실행 구역·미예약 사용자 Draft 실제 준비
+
+[실제 범위·실패/복귀·다음](fresh-user-scope-acceptance.md) · [검증](../evidence/fresh-user-scope-acceptance-2026-11-15.json).
+같은 개발 설치에 새 scope `ae62a1b8/Ready5`의11객체를 설치·UID 대조했고 정책CAS5→6·새 `01dd10f8/Draft1`을 공식 API로 생성했다.
+새 scope/정책 기한은 **2026-11-16 00:13:15 KST**이며 예약·GPU 실행은 요청하지 않았다. 과거 Unknown을 다시 Draft로 바꾸지 않았다.
+최초 namespace CreateRejected/Failed3을 보존·공식 CAS Reconcile과 기존 one-shot worker로 같은 계획을 수용했다. 최초 HTTP 상태/처리 프로세스는 미확정이다.
+scope worker만 원래 UID/spec의1→0→1 CAS·Ready1로 복귀했고 named GET/DELETE 권한4객체를 설치·재생POST0을 확인했다.
+기존 gateway 인계용 TLS Secret/Role/Binding3개도 생성·재생0·독립 UID/body/TLS 대조했다. 총 새18객체이며 기존 gateway2개 UID/spec은 같다.
+최종 기존12개 실행·quota·사용자 Credit 노출은 전후 동일하다. 전체 금융 DB snapshot이나 GPU 물리 반환 검증으로 해석하지 않는다.
+관련13전체 **361수집/361실행/361통과**(295+66·신규0)·실패/오류/skip/중복0·각 프로세스 경고2다. 직전688 미합산·전체 저장소 전수는 아직이다.
+두 새 `/tmp` PG 종료·제거·2,386 source pin·SQL68/lock/원본11/동결45/내구92/보존35 비기동·감사191참조를 확인했다.
+제품 코드/SQL·기존 이미지·노드/source·Rancher·GPU/Unknown/Credit 종결 변경0이다. gateway 실제 인계/새 배치·route와 native/S1/GPU/비영 정산은 아직이다.
+다음은 **현재 기한 안의 gateway 실제 인계→새 배치/route·원래 native/관측 수명→같은 LWS GPU/비영 정산 P1→같은P2/P3·고정RC/전체 회귀**다.
+완료한 구역 설치·GPU-free SSH 수명은 반복하지 않으며, 만료 뒤 아래 Ready snapshot을 현재 권한으로 쓰지 않는다. 첫 배포판은 미완료다.
+
+## 직전 — 2026-11-13 현재 API 상태 확인·native 입력의 연결 전 검사
 
 [수정·현재 상태·다음 실행](native-pair-input-preparation.md) · [검증](../evidence/native-pair-input-preparation-2026-11-13.json).
 기존 packet 검사기를 준비/송신에 공유하고 양쪽 선언의 prefix/manifest/단회 stage·typed 입력을 SSH/sudo 전에 대조하도록 연결했다.
