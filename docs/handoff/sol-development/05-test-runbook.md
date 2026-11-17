@@ -1,5 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## 2026-11-17 공식 입력 조립·준비 CLI와 현재 FIRST
+
+[계약·준비 명령·다음](../../design/native-pair-input-preparation.md) · [검증](../../evidence/native-input-assembly-2026-11-17.json).
+관련17전체 **642수집/642실행/642통과**·신규44부분집합·실패/오류/skip/중복0·경고2·pytest91.45초/runner92.38초다.
+합성 완전 template/config/asset·실제 CPU 파일에서 양쪽 조립/기존 binding·실행 SA 명시·기한/host/config/key/target 불일치·
+중첩/tuple의 비밀 필드·caller 변경·동시 배타 출력·부분 저장 후 기존 출력 거절·CLI hash/성공/재생 거절을 검사했다.
+기존 pair/원래 pipe·pending/철회·중앙 admission/worker·중복 회계 방지 DB 회귀도 포함했다. 중간18/38/636·직전517은 미합산이다.
+새 `/tmp` PG 종료·제거·2,389 source pin·Ruff/format3/mypy2·공식 CLI help·보호자료/보존35 비기동·이전33/새50 감사참조를 확인했다.
+실제 공식 GET7/현재 실행 NS/SA metadata1·공개 FIRST 각1회를 별도 보존했다. 실제987/동일boot·현재 kubelet·빈 native root 수용이지 원래 FD/물리 반환/S1 수용이 아니다.
+실제 SSH/sudo·자격 발급·서비스/host/RBAC·GPU·DB 쓰기0·자기 터널2개 종료다. 전체 현재 입력/실제 운영자 명령·전체 저장소 회귀·첫 배포판은 아직이다.
+
 ## 2026-11-17 관리/native 신원의 기존 guard 연결
 
 [계약·현재 조회](../../design/native-pair-input-preparation.md) · [검증](../../evidence/native-management-binding-2026-11-17.json).

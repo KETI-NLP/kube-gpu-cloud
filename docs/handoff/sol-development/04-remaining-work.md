@@ -2,6 +2,11 @@
 
 ## 현재 바로 다음 — 2026-11-17 정상 원래 S1·GPU/비영 정산
 
+[공식 입력 조립/준비 CLI·현재 FIRST](../../design/native-pair-input-preparation.md) · [검증](../../evidence/native-input-assembly-2026-11-17.json).
+기존 template/asset/placement 검증과 원래 pair의 `bind_rows`를 재사용한 준비 전용 명령을 구현·관련17전체642수집/실행/통과(신규44부분집합)했다.
+기존 helper의 FIRST 각1회에서 같은987/manifest/boot·현재 kubelet·빈 native root를 확인했고 workload/native 실행 계정을 분리했다.
+**현재 입력 전체·실제 운영자 실행 명령/S1·GPU/비영 정산은 아직 미완료**다. 이 준비 도구로 실제 수용을 대체하지 않는다.
+
 [gateway 실제 인계·설치 CLI/배치 수용](../../design/current-gateway-handoff-acceptance.md) · [검증](../../evidence/current-gateway-handoff-acceptance-2026-11-17.json).
 새 `4ebe7670/Ready3`·정책rev7·기존 `01dd10f8/Draft1`·배치 `544fe580/Approved1`을 현재 gateway에 실제 연결·seal했다.
 Pod2 Ready/restart0·설치 CLI TLS GET5·현재 배치/사용자 preflight·옛8 UID 조건 철회 후 검사를 수용했다. 관련12전체367수집/실행/통과·신규0이다.
@@ -10,7 +15,7 @@ Pod2 Ready/restart0·설치 CLI TLS GET5·현재 배치/사용자 preflight·옛
 `Current.native_current`를 기존 pair에 연결·관련15전체517수집/실행/통과(신규24부분집합)했다. 현재 GET5/metadata13에서 같은 scope/정책·미예약 Draft를 확인했다.
 관리 조회가 실행 SA 인증/권한을 대신하지 않는다. 실제 native/S1/GPU·비영 정산과 전체 회귀는 아직이다.
 
-1. **현재 scope/정책 기한(2026-11-18 12:23:32 KST)**과 기존 승인/배치·관측/operating TLS·노드 선언을 확인하고 native 입력·운영자 명령을 완성한다.
+1. **현재 scope/정책 기한(2026-11-18 12:23:32 KST)**과 기존 승인/배치를 확인하고, 새 FIRST에 맞는 독립 template/resource/kubelet/infrastructure·source/asset/관측·operating TLS 입력 및 실제 운영자 명령을 완성한다.
    `management.native_current`를 사용해 같은 기존 pair/driver의 원래 두 SSH·현재 실행 신원으로 예약 전 실제 S1을 확보한다. sudo는 기존 운영자 TTY다.
    gateway 인계/권한 설치·GPU-free 수명·사고 종결을 반복하지 않는다. 기한 경과 시 Ready 재승인과 Absent 신규를 구분하고 과거 FD/token을 채택하지 않는다.
 2. 같은 새 실행의 사용자 LWS GPU/raw/headACK/end/fence→기존 중앙 비영 정산·예약/hold/claim 반환과 남은 지원P1을 실제 수용한다.

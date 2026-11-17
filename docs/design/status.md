@@ -1,6 +1,22 @@
 # 공용 GPU 플랫폼 현재 개발 상태
 
-## 현재 — 2026-11-17 관리/native 신원 연결 보완·전체 완료 범위 재확인
+## 현재 — 2026-11-17 공식 입력 조립·준비 CLI와 현재 두 FIRST
+
+[계약·명령·미완료 조건](native-pair-input-preparation.md) · [검증](../evidence/native-input-assembly-2026-11-17.json).
+기반 `61e1afcc`. 별도 FIRST/placement/template/asset 입력을 기존 검증기로 결합하는 공식 Python/준비 전용 CLI를 구현했다.
+기존 pair 검사를 `bind_rows`로 공유하고 두 입력 전부 검사 뒤 배타 출력/fsync한다. 비밀 필드·부정합·만료·경쟁/부분 출력의 재시작 채택을 거절한다.
+현재 실제 사용자 계정 `workload`와 native `agent-execution`은 다르므로 실행 SA 이름/UID를 별도 명시 입력으로 받는다. 현재 자격/권한 검사를 대신하지 않는다.
+관련17전체 **642수집/642실행/642통과**·신규44부분집합·실패/오류/skip/중복0·경고2·pytest91.45초/runner92.38초다.
+중간18/38/636과 직전517 미합산·전체 저장소 수집/실행은 미실시다. 새 `/tmp` PG 종료·제거·2,389 source pin 동일·Ruff/format3/mypy2를 확인했다.
+실제 공식 GET7은 같은 scope `4ebe7670/Ready3`·정책rev7·미예약 Draft1·배치 `544fe580/Approved1`·spec을 확인했다.
+승인된 기존 helper의 공개 FIRST를 각1회 실행해 같은 boot·설치987/manifest·빈 독립 native root를 확인했다. 실행 NS/SA UID 추가 metadata1조회도 수용했다.
+현재 kubelet PID는 workstation1 `1623817`·Spark `2215394`다. 과거 PID/FD는 채택하지 않는다. 임시 read FD는 닫혔으며 원래 실행 custody/물리 반환 증거가 아니다.
+SSH/sudo·native/S1/GPU·자격 발급·실제 DB/서비스/host 설정·RBAC 변경0이다. 원래 CA/issuer/subject·메모리 token/자기 터널2개 종료·SQL68/lock/원본11/동결45/내구92/보존35 비기동·이전33/새50 감사참조를 보존했다.
+**전체 현재 template/관측·operating TLS 입력과 실제 운영자 실행 명령은 아직 미완료**다. 준비 전용 CLI를 S1/GPU 실행 명령으로 보고하지 않는다.
+다음은 현재 독립 template/resource/kubelet/infrastructure·source/asset/관측 입력과 메모리 자격/TLS의 원래 caller 연결→예약 전 S1→같은 LWS GPU/비영 중앙 정산·지원P1이다.
+기한은 **2026-11-18 12:23:32 KST**이며 실제 실행 전 다시 확인한다. 완료한 gateway/GPU-free 수명·사고 종결은 반복하지 않는다. 같은 P2/P3·전체 회귀·첫 배포판은 미완료다.
+
+## 직전 — 2026-11-17 관리/native 신원 연결 보완·전체 완료 범위 재확인
 
 [연결 수정·남은 세 종료 조건](native-pair-input-preparation.md) · [검증](../evidence/native-management-binding-2026-11-17.json).
 기반 `f5a8ba3d`의 gateway 인계는 완료 상태다. 원래 `Current`에 native 행을 직접 넘기면 관리 신원과 달라 거절되는 공백을 재현·수정했다.

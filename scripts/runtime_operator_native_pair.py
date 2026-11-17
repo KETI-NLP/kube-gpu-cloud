@@ -69,48 +69,54 @@ def validate_rows(rows):
         check(len({r["expected"][key] for r in rows}) == 2)
 
 
+def bind_rows(rows, inputs):
+    """Pure binding shared by offline preparation and the original pair.
+
+    Returned rows contain no packet/token. Execution authority stays in the
+    live native frame; this never creates an owner, directory or SSH process.
+    """
+    validate_rows(rows)
+    check(type(inputs) is dict and set(inputs) == {r["name"] for r in rows})
+    bound, declarations = copy.deepcopy((rows, inputs))
+    for row in bound:
+        value = declarations[row["name"]]
+        check(type(value) is dict)
+        check(
+            all(
+                value["target"][k] == row["expected"][k]
+                for k in ("cluster_uid", "node_uid", "boot_id")
+            )
+        )
+        check(value["attempt_id"] == row["plan"]["attempt_id"])
+        namespace = value["user_runtime"]["namespace"]
+        check(type(namespace) is dict and set(namespace) == {"name", "uid"})
+        row["expected"].update(
+            namespace=namespace["name"],
+            namespace_uid=namespace["uid"],
+            executor_subject=value["executor_subject"],
+        )
+        check(
+            value["prefix"] == row["plan"]["prefix"]
+            and value["manifest_sha256"] == row["plan"]["manifest_sha256"]
+        )
+        validate_packet(
+            packet(value),
+            row["expected"],
+            credential_stage="/run/gp-original-ssh-stage-" + UUID(row["plan"]["attempt_id"]).hex,
+        )
+    validate_rows(bound)
+    return bound
+
+
 class OriginalOperatorNativePair:
     @classmethod
     def from_inputs(cls, rows, inputs, *args, **kwargs):
-        """Bind native subject/namespace from current caller-owned declarations.
+        """Bind both private packets before constructing any live owner.
 
-        Transport diagnostics carry MANAGEMENT identity, not native authority.
-        The supplied current callback must authenticate that management actor
-        independently. Native token/current authorization remains in the frame.
-        Both complete packets are checked before any output directory or SSH.
-        No private declarations, token or packet is retained by this adapter.
+        Management current checks remain separate from native authorization.
+        Neither declarations nor credentials/packets are retained by the pair.
         """
-        validate_rows(rows)
-        check(type(inputs) is dict and set(inputs) == {r["name"] for r in rows})
-        bound, declarations = copy.deepcopy((rows, inputs))
-        for row in bound:
-            value = declarations[row["name"]]
-            check(type(value) is dict)
-            check(
-                all(
-                    value["target"][k] == row["expected"][k]
-                    for k in ("cluster_uid", "node_uid", "boot_id")
-                )
-            )
-            check(value["attempt_id"] == row["plan"]["attempt_id"])
-            namespace = value["user_runtime"]["namespace"]
-            check(type(namespace) is dict and set(namespace) == {"name", "uid"})
-            row["expected"].update(
-                namespace=namespace["name"],
-                namespace_uid=namespace["uid"],
-                executor_subject=value["executor_subject"],
-            )
-            check(
-                value["prefix"] == row["plan"]["prefix"]
-                and value["manifest_sha256"] == row["plan"]["manifest_sha256"]
-            )
-            validate_packet(
-                packet(value),
-                row["expected"],
-                credential_stage="/run/gp-original-ssh-stage-"
-                + UUID(row["plan"]["attempt_id"]).hex,
-            )
-        return cls(bound, *args, **kwargs)
+        return cls(bind_rows(rows, inputs), *args, **kwargs)
 
     def __init__(
         self,

@@ -3,6 +3,9 @@
 ## 2026-11-17 현재 안내
 
 [status](../../design/status.md)·[04](04-remaining-work.md) 맨 위가 현재 착수점이다.
+[공식 입력 조립·준비 CLI/현재 FIRST](../../design/native-pair-input-preparation.md)는 관련642수집/실행/통과·신규44부분집합이다.
+실제 GET7·기존 helper FIRST 각1회에서 같은 설치987/boot와 현재 kubelet을 확인했다. 전체 native 입력·실제 운영자 명령/S1/GPU·비영 정산은 미완료다.
+준비 전용 CLI를 실행 명령으로 혼동하거나 과거 PID/FD를 재사용하지 않는다. 사용자 `workload`와 native `agent-execution` 신원은 별개다.
 [관리/native 연결 보완](../../design/native-pair-input-preparation.md)에서 원래 관리자 현재성 guard와 별도 실행 계정을 연결했다.
 관련517수집/실행/통과·신규24부분집합이며 실제 GET5/metadata13은 같은 scope/정책·미예약 Draft만 확인했다. 새 native/S1/GPU·비영 정산은 미수용이다.
 첫 배포판 종료는 기존 P1 실제 GPU/관측/반환/정산·지원 장애→같은P2 사용자 여정→P3 복원/고정RC·전체 회귀다. 완료율·날짜나 “시험만 잔여”를 단정하지 않는다.

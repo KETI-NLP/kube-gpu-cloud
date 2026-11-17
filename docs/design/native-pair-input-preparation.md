@@ -1,5 +1,57 @@
 # 현재 실행 선언을 원래 SSH pair에 연결하기
 
+## 2026-11-17 후속 — 공식 입력 조립·준비 전용 CLI와 현재 FIRST
+
+기반 `61e1afcc`. [검증](../evidence/native-input-assembly-2026-11-17.json).
+`scripts.prepare_original_native_inputs`는 과거 개인 packet 조립 코드를 공식 경로로 옮긴다.
+**독립 template 자체의 작성/수집 전체나 실제 운영자 실행 CLI를 완성한 것은 아니다.**
+새 명령은 준비 전용이며 SSH/sudo·S1·GPU·예약/정산을 실행하지 않는다.
+
+`assemble_node`는 별도로 수집/작성한 `first`, `target`, `placement`, `template`,
+`template_inputs`, `keys`, `link_pin`, `native`, `route_expected`, `manager_library`와
+새 `attempt_id`, 관리자 `expected_subject`, 별도 `executor_service_account`,
+`bootstrap_connect_address`를 결합한다. 입력을 한 번 복사해 caller의 중간 변경을 채택하지 않는다.
+기존 placement DTO·기한·target 검증, `prepare_template`, asset/config/image 검증과
+기존 packet 검사를 재사용한다. path/namespace/pin/resource를 자동 치환하거나 과거 packet을
+rebase하지 않으며, 새 attempt의 SSH stage만 원래 고정 규칙으로 구성한다.
+
+`assemble_pair`는 동일 배치·동일 실행 SA 이름/UID와 노드 이름·target·transport·attempt를
+대조한다. 기존 pair의 준비 검사를 `bind_rows`로 공유해 새 검사기를 복제하지 않는다.
+관리자 신원과 실행 신원의 기존 `management.native_current` 연결도 그대로다.
+실제 배치의 사용자 Pod 계정은 **`workload`**, native 제어 계정은 **`agent-execution`**이다.
+`runtime.service_account`로 native 계정을 추정하지 않는다. 명시 SA UID를 파싱하는 것은
+현재 권한/자격 발급이나 그 계정 인증을 뜻하지 않는다.
+
+준비 명령은 `python -m scripts.prepare_original_native_inputs --help`로 확인한다.
+`--input`은 위 node 선언 두 개와 원래 SSH 행을 담은 owner-private JSON,
+`--input-sha256`은 정확한 입력 hash, `--directory`는 새 owner-private 출력 경로다.
+JSON 최상위는 `profile=gpu-platform-original-native-input-preparation/v1`, `rows`, `nodes`다.
+두 노드를 모두 검증한 뒤에만 `prepared.json`·`receipt.json`을 배타 생성/fsync한다.
+한 노드 오류/만료/부정합은 출력 전 거절한다. 경쟁에서는 한 번만 생성하며 부분 출력은
+보존하고 재시작으로 채택/덮어쓰지 않는다. 준비 artifact/receipt를 실행 허가로 쓰지 않는다.
+token·private TLS material·송신 코드 등 알려진 자격 필드는 중첩/tuple에서도 거절한다.
+실행 시 자격과 operating TLS는 새 원래 caller의 메모리에만 별도로 결합해야 한다.
+
+실제 공식 API GET7에서 같은 `4ebe7670/Ready3`·정책rev7·미예약 Draft1·배치
+`544fe580/Approved1`·사용자 spec을 확인했다. 원래 중앙/gateway CA·발급자·subject만 사용하고
+자기 TLS 터널2개를 닫았다. 승인 기한은 **2026-11-18 12:23:32 KST**다.
+기존 승인 helper에서 공개 FIRST 수집기를 **각1회/총2회** 실행해 같은 boot·설치 manifest·
+987파일과 빈 독립 native root를 확인했다. host 쓰기/GPU 호출·source·S1·DB 쓰기는0이다.
+workstation1 kubelet PID는 현재 `1623817`, Spark는 `2215394`다. 과거 PID/FD는 채택하지 않는다.
+현재 실행 NS/`agent-execution` UID는 추가 metadata1조회로 대조했다.
+FIRST의 임시 read FD/pidfd는 수집 중 닫히며 원래 실행 custody나 물리 반환 증거가 아니다.
+
+관련17전체 **642수집/642실행/642통과**·신규44부분집합·실패/오류/skip/중복0·경고2다.
+pytest91.45초/runner92.38초·새 `/tmp` PG 종료·제거·2,389 source pin 동일·Ruff/format3/mypy2·
+공식 CLI help를 확인했다. 중간18/38/636과 직전517을 합산하지 않는다. SQL68/lock·원본11·
+동결45·내구92·보존35 비기동·이전33/새50 감사참조를 보존했다. 전체 저장소 회귀는 아직이다.
+
+**다음 미완료:** 위 FIRST에 맞는 현재 독립 template/resource/kubelet/infrastructure·source/asset
+입력과 관측 대상/TLS를 완성하고, 새 실행 자격·operating mTLS를 같은 원래 caller에 연결할
+실제 운영자 명령을 마무리한다. 그 수명에서 예약 전 S1→같은 LWS GPU/raw/headACK/end/fence·
+기존 중앙 비영 정산/반환·지원 P1을 수용한다. 준비 전용 명령이나 합성 통과를 그 완료로 올리지 않는다.
+완료한 gateway·GPU-free 수명·사고 종결/변경 없는 설치를 반복하지 않는다. 이후 같은 P2/P3·전체 회귀가 남는다.
+
 ## 2026-11-17 후속 — 관리 신원과 native 실행 신원의 실제 연결
 
 기반 `f5a8ba3d`. [검증](../evidence/native-management-binding-2026-11-17.json).
