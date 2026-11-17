@@ -1,5 +1,17 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## 2026-11-17 gateway 실제 인계·현재 사용자 배치
+
+[실제 복구/중지·복귀·실패 기록](../../design/current-gateway-handoff-acceptance.md) · [검증](../../evidence/current-gateway-handoff-acceptance-2026-11-17.json).
+관련12전체 **367수집/367실행/367통과**·신규0·실패/오류/skip/중복0·경고2다. pytest847.48초/runner850.48초·직전361/688 미합산·전체 전수 미실행이다.
+기존 scope/완료 owner·gateway 계보·중지/복귀·부분 기동·CAS 응답 유실/현재 권한 철회·경쟁/재시작·catalog 제한 접근 회귀를 포함한다.
+새 `/tmp` PG 종료·제거·2,386 source pin 동일·SQL68/lock/원본11/동결45/내구92/보존35 비기동·직전191/이번469 감사참조를 검증했다.
+실제는 새33객체·gateway CAS7/worker CAS2·CPU census2/CRI/분리 DB 연결 종료·새 Pod2 Ready/restart0·설치 CLI TLS GET5 exit0·배치/사용자 preflight·옛8 UID/RV 철회/재생0이다.
+이 수용은 새 native/S1/GPU/비영 정산이나 P2/P3 전체 완료가 아니다. 실제 scope/정책 기한은2026-11-18 12:23:32 KST다.
+과거 `/tmp`10파일 누락은 원래 보존 bytes·기존 SHA로 복원하고 선행32 pin을 검사했다. 원래 기록 누락을 무시하거나 새 계획으로 덮어쓰지 않는다.
+개인 출력 경로 충돌·공개 CA 필드 이름 오류는 효과 전 중단이며 중앙 배치 ApiError의 최초 상태/code는 미보존이다. gateway GET 후 같은 body/profile/key/CAS로 수용한 기록을 구분한다.
+기동2step·seal은 기존360초 전송 한도를 유지한 별도 명시적 연결로 수행했다. 모든 자기 연결/임시 자격은 닫고 제거했다.
+
 ## 2026-11-15 새 구역·사용자 설정의 실제 준비
 
 [실제 영향·같은 설치·다음](../../design/fresh-user-scope-acceptance.md) · [검증](../../evidence/fresh-user-scope-acceptance-2026-11-15.json).

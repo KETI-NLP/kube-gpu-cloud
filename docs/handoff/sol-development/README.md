@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## 2026-11-15 현재 안내
+## 2026-11-17 현재 안내
+
+[status](../../design/status.md)·[04](04-remaining-work.md) 맨 위가 현재 착수점이다.
+[현재 gateway 실제 인계](../../design/current-gateway-handoff-acceptance.md)에서 새 `4ebe7670/Ready3`·정책rev7·기존 Draft·배치와 실제 gateway 복귀/seal을 수용했다.
+Pod2 Ready/restart0·설치 CLI TLS GET5·옛8 UID 조건 철회 후 배치 검사·기존13실행/quota/사용자 노출 보존을 확인했다.
+관련367수집/실행/통과·신규0·전체 전수 미실행이며 기한은2026-11-18 12:23:32 KST다. 과거 이력10파일의 해시 복원은 현재 native 권한이 아니다.
+다음은 현재 native/관측 입력·원래 pair의 예약 전S1→같은 LWS GPU/비영 정산/지원P1→같은P2/P3·고정RC/전체 회귀다. 첫 배포판은 미완료다.
+
+## 2026-11-15 안내 이력
 
 [status](../../design/status.md)·[04](04-remaining-work.md) 맨 위가 현재 착수점이다.
 [새 구역 실제 준비](../../design/fresh-user-scope-acceptance.md)에서 Ready5 scope11객체·named 권한4·원래 TLS 목적지3·정책rev6·미예약 Draft를 수용했다.

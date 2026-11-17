@@ -1,6 +1,22 @@
 # 공용 GPU 플랫폼 현재 개발 상태
 
-## 현재 — 2026-11-15 새 실행 구역·미예약 사용자 Draft 실제 준비
+## 현재 — 2026-11-17 gateway 실제 인계·설치 CLI/배치 수용
+
+[실제 인계·복구·보존·다음](current-gateway-handoff-acceptance.md) · [검증](../evidence/current-gateway-handoff-acceptance-2026-11-17.json).
+기존4구역 Absent를 확인하고 새 `4ebe7670/Ready3`11객체·정책CAS6→7·기존 `01dd10f8/Draft1`을 준비했다. 새 Draft/예약0이다.
+기한은 **2026-11-18 12:23:32 KST**다. 실제 활성 선행 owner348e에서 gateway를 인계·중지·복귀·seal했다.
+원래 Deployment2 UID/동일 TLS·현재 중앙 캐시 runtime을 유지하고 새 Pod2 Ready/restart0·설치된 CLI TLS GET5 exit0을 확인했다.
+현재 배치 `544fe580/Approved1`·사용자 preflight·새10접근/재생0·옛8 UID/RV 조건 철회/재생0·철회 후 검사도 수용했다.
+총 새33객체·gateway CAS7·scope worker CAS2/원래 spec Ready1 복귀다. 중앙4 UID/spec·Secret hash와 기존13실행/quota/사용자 노출은 같다.
+삭제됐던 과거 `/tmp`10파일은 기존 보존 bytes/원래 SHA로 복원·선행32 pin 검증했다. 과거 FD/프로세스나 현재 권한을 채택하지 않았다.
+출력 경로 충돌·CA 필드 오류는 효과 전, 중앙 endpoint 배치 ApiError는 최초 상태/code 미보존으로 구분·원본 보존했다. gateway GET 뒤 같은 body/key/CAS로 수용했다.
+관련12전체 **367수집/367실행/367통과**·신규0·실패/오류/skip/중복0·경고2다. 직전361/688 미합산·전체 전수는 아직이다.
+새 `/tmp` PG 종료·제거·2,386 source pin 동일·SQL68/lock/원본11/동결45/내구92/보존35 비기동·감사469참조를 확인했다.
+제품/시험 Python·SQL·lock 변경0·이미지 build/import/host/driver/Rancher/BPF/reset/reboot·source 회전0이다.
+다음은 **현재 native·관측/TLS 입력 완성→원래 pair의 예약 전S1→같은 LWS GPU/raw/headACK/end/fence·비영 중앙 정산/지원P1→같은P2/P3·고정RC/전체 회귀**다.
+완료한 gateway 인계·GPU-free 수명·사고 종결을 반복하지 않는다. 새 native/S1/GPU/정산·첫 배포판은 아직 미완료다. 아래는 이전 이력이다.
+
+## 직전 — 2026-11-15 새 실행 구역·미예약 사용자 Draft 실제 준비
 
 [실제 범위·실패/복귀·다음](fresh-user-scope-acceptance.md) · [검증](../evidence/fresh-user-scope-acceptance-2026-11-15.json).
 같은 개발 설치에 새 scope `ae62a1b8/Ready5`의11객체를 설치·UID 대조했고 정책CAS5→6·새 `01dd10f8/Draft1`을 공식 API로 생성했다.
