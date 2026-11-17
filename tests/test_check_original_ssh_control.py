@@ -1,5 +1,6 @@
 """CPU/TTY-fixture checks, never actual SSH, kubelet or GPU acceptance."""
 
+import copy
 import hashlib
 import json
 import os
@@ -111,6 +112,104 @@ def queries(monkeypatch, job, *, fault=None):
 
     monkeypatch.setattr(module, "_query", query)
     return calls
+
+
+def native_row(job):
+    row = copy.deepcopy(job.row)
+    row["plan"]["attempt_id"] = str(uuid4())
+    row["expected"].update(
+        attempt_id=row["plan"]["attempt_id"],
+        namespace="test-native",
+        namespace_uid=str(uuid4()),
+        executor_subject="system:serviceaccount:test-native:agent-execution",
+    )
+    return row
+
+
+def test_native_row_rechecks_original_management_identity_without_impersonation(job, monkeypatch):
+    calls = queries(monkeypatch, job)
+    current = module.Current(job.path, job.digest)
+    row = native_row(job)
+    with pytest.raises(ValueError):
+        current(row)  # Reproduce the old direct wiring failure, before any GET.
+    assert calls == []
+    before = json.dumps(row, sort_keys=True)
+    assert current.native_current(row) is True and len(calls) == 2
+    assert json.dumps(row, sort_keys=True) == before
+    assert "namespace/" + job.row["expected"]["namespace"] in calls[1][0]
+    assert "namespace/test-native" not in calls[1][0]
+    assert not any("--as" in arg or "--token" in arg for argv, _ in calls for arg in argv)
+    assert all(not value for value in module.AUTHORITY.values())
+
+
+@pytest.mark.parametrize(
+    "fault",
+    [
+        "host",
+        "prefix",
+        "manifest_sha256",
+        "name",
+        "node_uid",
+        "boot_id",
+        "cluster_uid",
+        "attempt_id",
+        "namespace_uid",
+        "namespace",
+        "executor_subject",
+        "extra",
+    ],
+)
+def test_native_management_binding_rejects_mismatch_before_live_queries(job, monkeypatch, fault):
+    calls = queries(monkeypatch, job)
+    current = module.Current(job.path, job.digest)
+    row = native_row(job)
+    if fault in {"host", "prefix", "manifest_sha256"}:
+        row["plan"][fault] = {
+            "host": "192.0.2.99",
+            "prefix": "/var/lib/gpu-platform/runtime-pilot-other",
+            "manifest_sha256": "b" * 64,
+        }[fault]
+    elif fault == "name":
+        row["name"] = "other-node"
+    elif fault == "extra":
+        row["expected"]["approved"] = True
+    elif fault == "namespace":
+        row["expected"][fault] = "kube-system"
+    elif fault == "executor_subject":
+        row["expected"][fault] = ""
+    else:
+        row["expected"][fault] = "invalid" if fault == "namespace_uid" else str(uuid4())
+    with pytest.raises((ValueError, ProtocolError)):
+        current.native_current(row)
+    assert calls == []
+
+
+@pytest.mark.parametrize(
+    "fault", ["subject", "node", "namespace", "cluster", "boot", "query", "credentials"]
+)
+def test_native_management_binding_keeps_live_revocation_and_credential_checks(
+    job, monkeypatch, fault
+):
+    queries(monkeypatch, job, fault=fault)
+    current = module.Current(job.path, job.digest)
+    with pytest.raises(ValueError):
+        current.native_current(native_row(job))
+
+
+def test_native_row_mutation_during_live_query_is_rejected(job, monkeypatch):
+    queries(monkeypatch, job)
+    query = module._query
+    row = native_row(job)
+
+    def mutate(*args, **kwargs):
+        result = query(*args, **kwargs)
+        row["expected"]["namespace_uid"] = str(uuid4())
+        return result
+
+    monkeypatch.setattr(module, "_query", mutate)
+    current = module.Current(job.path, job.digest)
+    with pytest.raises(ValueError):
+        current.native_current(row)
 
 
 def test_load_and_validate_only_live_metadata_without_ssh_or_output_directory(

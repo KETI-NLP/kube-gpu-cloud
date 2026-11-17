@@ -1,6 +1,22 @@
 # 공용 GPU 플랫폼 현재 개발 상태
 
-## 현재 — 2026-11-17 gateway 실제 인계·설치 CLI/배치 수용
+## 현재 — 2026-11-17 관리/native 신원 연결 보완·전체 완료 범위 재확인
+
+[연결 수정·남은 세 종료 조건](native-pair-input-preparation.md) · [검증](../evidence/native-management-binding-2026-11-17.json).
+기반 `f5a8ba3d`의 gateway 인계는 완료 상태다. 원래 `Current`에 native 행을 직접 넘기면 관리 신원과 달라 거절되는 공백을 재현·수정했다.
+`native_current`는 같은 host/SSH/설치·cluster/node/boot를 대조한 뒤 원래 관리 행으로 기존 현재성 검사를 호출한다.
+새 attempt와 실행 신원을 분리하되 native 인증·인가/원래 owner·CAS·회계 검사를 대신하거나 완화하지 않는다.
+관련15전체 **517수집/517실행/517통과**·신규24부분집합·실패/오류/skip/중복0·경고2·pytest89.69초다.
+집중61/초기 sandbox61수집·23통과·38실패는 미합산이다. root 파일 소유자 매핑 밖의 원래 검사로 최종 통과했고 제품 검사를 완화하지 않았다.
+새 `/tmp` PG 종료·제거·2,387 source pin 동일·Ruff/format3/mypy1·SQL68/lock/원본11/동결45/내구92/보존35 비기동을 확인했다.
+실제 공식 GET5/metadata13은 scope `4ebe7670/Ready3`·정책rev7·기존 Draft1 미예약·실행 NS/SA/Queue UID와 두 관리 연결을 확인했다.
+기한은 **2026-11-18 12:23:32 KST**다. 실행 계정 인증/자격 발급·SSH/sudo/native/S1/GPU/실제 DB 쓰기는0이다. 이전 감사469와 새33참조를 보존했다.
+**첫 배포판은 미완료이며 “거의 완료/시험만 잔여”로 판정하지 않는다.** 완료율·완성 날짜를 뒷받침할 근거도 아직 없다.
+남은 종료 조건은 **P1 같은 실행의 GPU→독립 관측/반환→비영 중앙 정산·지원 다중노드/장애**, **P2 같은 설치의 공식 사용자 여정**, **P3 비영 복원·고정RC/전체 회귀**다.
+바로 다음은 현재 native/관측·operating TLS 입력/운영자 명령 완성→같은 원래 pair의 예약 전S1이다. 완료한 gateway/GPU-free 수명·사고 종결은 반복하지 않는다.
+기존 기반 API/CLI·정책/회계·설치 코드와 통합 실제 수용을 구분한다. 환경 복구 외 연결 코드 오류/반복 준비도 지연에 포함하며 선택 기능은 추가하지 않는다.
+
+## 직전 — 2026-11-17 gateway 실제 인계·설치 CLI/배치 수용
 
 [실제 인계·복구·보존·다음](current-gateway-handoff-acceptance.md) · [검증](../evidence/current-gateway-handoff-acceptance-2026-11-17.json).
 기존4구역 Absent를 확인하고 새 `4ebe7670/Ready3`11객체·정책CAS6→7·기존 `01dd10f8/Draft1`을 준비했다. 새 Draft/예약0이다.

@@ -45,9 +45,12 @@ READY는 root wrapper 확인이지 native 권한 축소·S1·GPU 수용 영수�
 통합 호출 순서는 다음과 같다. 이는 개발 API 설명이며 실제 운영자 실행 명령/완성된 packet이 아니다.
 
 ```python
+from scripts.check_original_ssh_control import Current
+
+management = Current(management_plan_path, management_plan_sha256)
 pair = OriginalOperatorNativePair.from_inputs(
     transport_rows, current_native_inputs_by_node_name,
-    management_current, fresh_original_identity, existing_observer, evidence_directory,
+    management.native_current, fresh_original_identity, existing_observer, evidence_directory,
 )
 # 호출자는 pair를 계속 보유한다. timeout이면 같은 authenticate_next만 이어 관측한다.
 pair.authenticate_next()
@@ -56,6 +59,12 @@ driver = pair.create_driver_once()
 driver.bootstrap_pair_once(current_native_inputs_by_node_uid)
 # 같은 driver의 observe_bootstrap → 원래 S1/admission/관측/운영 종료 경로를 사용한다.
 ```
+
+2026-11-17 연결 보완: `Current` 자체를 위 callback에 전달하면 진단 행과 native 행의
+namespace/subject/새 attempt가 달라 거절된다. `native_current`는 같은 노드·boot·설치·SSH
+선언을 대조한 뒤 원래 관리 행으로 기존 현재성 검사를 수행한다. 새 native attempt는 허용하되
+과거 SSH/FD를 채택하지 않는다. 실행 계정 인증·인가를 대신하지 않으며 실제 native frame에 남긴다.
+[현재 연결 검증](../evidence/native-management-binding-2026-11-17.json)을 따른다.
 
 ## 검증 수준과 다음 실행
 

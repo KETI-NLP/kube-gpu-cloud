@@ -3,6 +3,9 @@
 ## 2026-11-17 현재 안내
 
 [status](../../design/status.md)·[04](04-remaining-work.md) 맨 위가 현재 착수점이다.
+[관리/native 연결 보완](../../design/native-pair-input-preparation.md)에서 원래 관리자 현재성 guard와 별도 실행 계정을 연결했다.
+관련517수집/실행/통과·신규24부분집합이며 실제 GET5/metadata13은 같은 scope/정책·미예약 Draft만 확인했다. 새 native/S1/GPU·비영 정산은 미수용이다.
+첫 배포판 종료는 기존 P1 실제 GPU/관측/반환/정산·지원 장애→같은P2 사용자 여정→P3 복원/고정RC·전체 회귀다. 완료율·날짜나 “시험만 잔여”를 단정하지 않는다.
 [현재 gateway 실제 인계](../../design/current-gateway-handoff-acceptance.md)에서 새 `4ebe7670/Ready3`·정책rev7·기존 Draft·배치와 실제 gateway 복귀/seal을 수용했다.
 Pod2 Ready/restart0·설치 CLI TLS GET5·옛8 UID 조건 철회 후 배치 검사·기존13실행/quota/사용자 노출 보존을 확인했다.
 관련367수집/실행/통과·신규0·전체 전수 미실행이며 기한은2026-11-18 12:23:32 KST다. 과거 이력10파일의 해시 복원은 현재 native 권한이 아니다.

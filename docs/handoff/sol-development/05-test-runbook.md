@@ -1,5 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## 2026-11-17 관리/native 신원의 기존 guard 연결
+
+[계약·현재 조회](../../design/native-pair-input-preparation.md) · [검증](../../evidence/native-management-binding-2026-11-17.json).
+관련15전체 **517수집/517실행/517통과**·신규24부분집합·실패/오류/skip/중복0·경고2·pytest89.69초/runner90.55초다.
+기존 관리 `Current`와 실제 CPU pipe의 pair/driver를 조합해 정상 두 송신·같은 pending·철회/첫 owner 보존을 확인했다.
+호스트/선언 불일치·원래 자격/현재 권한 철회·조회 중 입력 변경을 거절한다. 이는 실제 SSH/sudo/native/GPU 수용이 아니다.
+집중61통과와 초기 sandbox61수집/23통과/38실패는 최종에 미합산이다. 초기 root 파일 소유자 매핑 문제는 호스트에서 같은 검사를 실행했고 제약을 완화하지 않았다.
+새 `/tmp` PG 종료·제거·2,387 source pin·Ruff/format3/mypy1·SQL68/lock/원본11/동결45/내구92/보존35 비기동·이전469/새33 감사참조를 확인했다.
+실제 공식 GET5·metadata13에서 현재 scope/정책·미예약 Draft·NS/SA/Queue UID와 별도 관리 신원만 확인했다. 실행 자격 발급/인증·SSH·GPU·DB 쓰기0이다.
+전체 저장소 수집/실행은 미실시이며 P1 통합 GPU/비영 정산→같은P2→P3/고정RC·전체 회귀가 남아 있다.
+
 ## 2026-11-17 gateway 실제 인계·현재 사용자 배치
 
 [실제 복구/중지·복귀·실패 기록](../../design/current-gateway-handoff-acceptance.md) · [검증](../../evidence/current-gateway-handoff-acceptance-2026-11-17.json).

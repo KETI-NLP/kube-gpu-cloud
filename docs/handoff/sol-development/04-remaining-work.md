@@ -6,12 +6,18 @@
 새 `4ebe7670/Ready3`·정책rev7·기존 `01dd10f8/Draft1`·배치 `544fe580/Approved1`을 현재 gateway에 실제 연결·seal했다.
 Pod2 Ready/restart0·설치 CLI TLS GET5·현재 배치/사용자 preflight·옛8 UID 조건 철회 후 검사를 수용했다. 관련12전체367수집/실행/통과·신규0이다.
 
+후속 [관리/native 연결 보완](../../design/native-pair-input-preparation.md)·[검증](../../evidence/native-management-binding-2026-11-17.json)에서
+`Current.native_current`를 기존 pair에 연결·관련15전체517수집/실행/통과(신규24부분집합)했다. 현재 GET5/metadata13에서 같은 scope/정책·미예약 Draft를 확인했다.
+관리 조회가 실행 SA 인증/권한을 대신하지 않는다. 실제 native/S1/GPU·비영 정산과 전체 회귀는 아직이다.
+
 1. **현재 scope/정책 기한(2026-11-18 12:23:32 KST)**과 기존 승인/배치·관측/operating TLS·노드 선언을 확인하고 native 입력·운영자 명령을 완성한다.
-   같은 기존 pair/driver의 원래 두 SSH·현재 실행 신원으로 예약 전 실제 S1을 확보한다. sudo는 기존 운영자 TTY다.
+   `management.native_current`를 사용해 같은 기존 pair/driver의 원래 두 SSH·현재 실행 신원으로 예약 전 실제 S1을 확보한다. sudo는 기존 운영자 TTY다.
    gateway 인계/권한 설치·GPU-free 수명·사고 종결을 반복하지 않는다. 기한 경과 시 Ready 재승인과 Absent 신규를 구분하고 과거 FD/token을 채택하지 않는다.
 2. 같은 새 실행의 사용자 LWS GPU/raw/headACK/end/fence→기존 중앙 비영 정산·예약/hold/claim 반환과 남은 지원P1을 실제 수용한다.
 3. 같은 설치 P2 사용자 여정→P3 비영 복원/RPO·RTO·고정RC/최종 전체 회귀로 첫 배포판을 마친다.
-이번 과거 `/tmp` 제어 이력10개 해시 복원은 현재 native 권한이나 DB 복원/RPO·RTO 수용이 아니다. 새 실제 GPU/정산·전체 회귀는 아직이다. 아래는 이전 이력이다.
+이번 과거 `/tmp` 제어 이력10개 해시 복원은 현재 native 권한이나 DB 복원/RPO·RTO 수용이 아니다. 새 실제 GPU/정산·전체 회귀는 아직이다.
+위 P1→P2→P3가 기존 첫 배포판 종료 조건이다. 완료한 기반 구현을 반복하거나 선택 기능을 추가하지 않으며,
+실제 통합 수용 전 근거 없는 완료율·완성 날짜 또는 “시험만 남았다”는 표현으로 축소하지 않는다. 아래는 이전 이력이다.
 
 ## 직전 — 2026-11-15 준비한 구역의 실제 gateway·GPU/정산
 

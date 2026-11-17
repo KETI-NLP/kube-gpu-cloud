@@ -145,6 +145,47 @@ class Current:
             create_directory(self.cache)
         self.cache_pin = directory_pin(self.cache)
 
+    def native_current(self, row):
+        """Recheck MANAGEMENT identity for a separately bound native row.
+
+        The original plan's diagnostic namespace/subject are not execution
+        credentials. Keep its live checks unchanged; translate only an exact
+        transport/host binding, allowing the new native attempt's own UUID.
+        Native namespace/subject/token authorization stays in the native frame.
+        This method neither authenticates that subject nor sends any packet.
+        """
+        require(type(row) is dict and set(row) == {"name", "plan", "expected"})
+        before = canonical(row)
+        matches = [v for v in self.value["nodes"] if v["name"] == row["name"]]
+        require(len(matches) == 1)
+        original = matches[0]
+        command(row["plan"], purpose="native")
+        require(
+            {k: v for k, v in row["plan"].items() if k != "attempt_id"}
+            == {k: v for k, v in original["plan"].items() if k != "attempt_id"}
+        )
+        expected = row["expected"]
+        require(type(expected) is dict and set(expected) == set(original["expected"]))
+        require(
+            all(
+                expected[k] == original["expected"][k]
+                for k in ("cluster_uid", "node_uid", "boot_id")
+            )
+            and expected["attempt_id"] == row["plan"]["attempt_id"]
+            and type(expected["namespace"]) is str
+            and re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", expected["namespace"])
+            is not None
+            and expected["namespace"] != "kube-system"
+            and type(expected["executor_subject"]) is str
+            and 0 < len(expected["executor_subject"]) <= 256
+        )
+        require(str(UUID(expected["namespace_uid"])) == expected["namespace_uid"])
+        # __call__ reopens/rechecks the pinned plan and credential, authenticates
+        # its ORIGINAL subject and reads its ORIGINAL node/namespace/cluster.
+        result = self(original)
+        require(result is True and canonical(row) == before)
+        return True
+
     def __call__(self, row):
         current_directory(self.path.parent, self.parent_pin)
         current_directory(self.cache, self.cache_pin)

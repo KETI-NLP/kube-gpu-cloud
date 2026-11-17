@@ -1,5 +1,58 @@
 # 현재 실행 선언을 원래 SSH pair에 연결하기
 
+## 2026-11-17 후속 — 관리 신원과 native 실행 신원의 실제 연결
+
+기반 `f5a8ba3d`. [검증](../evidence/native-management-binding-2026-11-17.json).
+직전 gateway 인계·배치 연결은 완료 상태다. 이번에는 그 설치나 GPU-free 수명을 반복하지 않았다.
+
+`from_inputs()`는 실행 namespace/subject를 바인딩하지만 기존 `Current.__call__()`은
+원래 관리 계획의 행과 정확히 일치해야 한다. 따라서 두 코드를 직접 연결하면 SSH 전에
+거절된다. 이는 로컬에서 재현한 연결 공백이며 과거 실제 사고 원인으로 소급 확정하지 않는다.
+
+`Current.native_current(row)`로 같은 호스트/키/SSH·prefix/manifest·cluster/node/boot를
+대조하고 원래 관리 행으로 기존 검사를 호출한다. 새 실행 attempt만 독립 UUID를 사용한다.
+원래 계획/자격/파일 pin·현재 관리자 인증·진단 namespace/노드/클러스터 조회는 그대로다.
+조회 중 native 행이 변해도 거절한다. 실행 namespace/subject/token 인증·인가는 기존 native
+frame에서 수행하며 관리 조회 성공이 이를 대신하지 않는다. packet/비밀 저장·신원 가장·
+새 권한·과거 SSH/FD 채택·새 회계기를 추가하지 않았다.
+
+[기존 통합 예제](native-ssh-pair-handoff.md)의 callback은 이제 `management.native_current`다.
+새 시험은 실제 로컬 CPU pipe와 TEST 인증 응답에서 새 두 attempt·별도 실행 신원·
+기존 driver의 양쪽 packet 송신, 두 번째 인증 지연의 같은 handle 유지, 철회 시 첫 owner
+보존/두 번째 연결 및 송신 차단을 묶어서 검사한다. 호스트/신원 불일치·자격 변경·조회 중
+입력 변경의 실패 시험도 포함한다. 이는 실제 SSH/sudo/native/S1/GPU 수용이 아니다.
+
+실제 조회는 공식 API GET5·Kubernetes metadata13개다. 기존 scope `4ebe7670/Ready3`·
+정책rev7·기존 `01dd10f8/Draft1` 미예약·namespace/실행 SA/Queue UID를 대조했다.
+승인 기한은 **2026-11-18 12:23:32 KST**다. 관리 `user-25cp2`와 현재 실행 SA subject를
+구분해 새 callback을 두 노드에서 확인했다. 실행 계정 자격 발급/인증·SSH·sudo·GPU·DB 쓰기는0이다.
+원래 중앙 CA/발급자/subject와 메모리 token을 사용하고 자기 로컬 TLS 터널만 닫았다.
+
+관련15전체파일 **517수집/517실행/517통과**·신규24부분집합·실패/오류/skip/중복0·경고2다.
+pytest89.69초/runner90.55초이며 새 `/tmp` PG 종료·제거·2,387 source pin 동일·
+Ruff/format3/mypy1·SQL68/lock/원본11/동결45/내구92/보존35 비기동을 확인했다.
+집중61통과·초기 sandbox61수집/23통과/38실패는 미합산이다. 초기 파일 소유자 매핑 문제는
+호스트의 같은 원래 검사로 재실행했고 정책을 완화하지 않았다. 이전 감사469/새33참조를 보존했다.
+이번 전체 저장소 수집/실행은 하지 않았다.
+
+### 첫 배포판의 남은 종료 조건
+
+기능 수나 과거 테스트 합으로 완료율/완성 날짜를 산정하지 않는다. 기반 API/CLI·정책/회계·
+설치·관측 코드가 존재하는 것과 하나의 실제 실행을 통합 수용한 것은 다르다.
+
+1. **P1:** 현재 native/관측·operating TLS 입력과 운영자 명령 완성 → 같은 원래 pair에서
+   예약 전 S1 → 같은 LWS GPU/raw/headACK/end/fence·기존 중앙 비영 정산/반환·지원 다중노드/장애 수용.
+2. **P2:** 같은 설치의 offline/분리 DB 역할·초기 구성과 API/CLI/worker 사용자 여정,
+   다른 운영자가 배포물/runbook만으로 실행할 공식 절차 수용.
+3. **P3:** 비영 데이터의 백업/격리 복원·RPO/RTO·실패/경쟁, 고정 후보 전체 회귀·배포 기록 정렬.
+
+세 항목은 새 범위가 아니라 기존 [04 필수 계약](../handoff/sol-development/04-remaining-work.md)의
+종료 조건이다. 추가 UI/GPU 종류/HA 등 선택 기능을 추가하지 않는다. 실제 GPU·정산이
+아직 미수용이므로 “마무리 시험만 남음/거의 완성”으로 보고하지 않는다. 환경 복구뿐 아니라
+개인 연결 코드 오류와 반복 준비도 지연에 포함된다. 다음 미완료 작업은 여전히 위 P1이다.
+
+## 2026-11-13 구현 이력
+
 2026-11-13 · 기반 `216e0f27` · [현재 상태](status.md) ·
 [직전 pair 계약](native-ssh-pair-handoff.md).
 
