@@ -231,11 +231,22 @@ def main(argv=None):
     parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--input-sha256", required=True)
     parser.add_argument("--directory", type=Path, required=True)
+    parser.add_argument(
+        "--author",
+        action="store_true",
+        help="Author templates from explicit independent facts first; still preparation only",
+    )
     args = parser.parse_args(argv)
     try:
         raw = read_private(args.input, maximum=8 * 1048576)
         check(hashlib.sha256(raw).hexdigest() == args.input_sha256)
-        result = publish(decode_json(raw, PROFILE), args.directory, observed_at=datetime.now(UTC))
+        value = decode_json(raw, PROFILE)
+        observed_at = datetime.now(UTC)
+        if args.author:
+            from scripts.author_original_native_template import author_pair
+
+            value = author_pair(value, observed_at=observed_at)
+        result = publish(value, args.directory, observed_at=observed_at)
         print(json.dumps(result, sort_keys=True), flush=True)
         return 0
     except (Exception, KeyboardInterrupt):

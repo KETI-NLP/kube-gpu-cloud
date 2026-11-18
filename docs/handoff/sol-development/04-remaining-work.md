@@ -1,6 +1,23 @@
 # 04 남은 필수 작업과 완료 판정
 
-## 현재 바로 다음 — 2026-11-17 정상 원래 S1·GPU/비영 정산
+## 현재 바로 다음 — 2026-11-18 실제 입력/운영자 명령→P1-O3 같은 실행 완결
+
+[공식 template 작성·메모리 TLS](../../design/native-pair-input-preparation.md) · [검증](../../evidence/native-template-authoring-2026-11-18.json).
+관련19전체768수집/실행/통과·신규41부분집합이다. 개인 template 작성과 loopback TLS 생성 코드를 공식 경로로 옮겼고,
+기존 자원/보안/GPU mount/member compiler·pair·배타 출력/재시작 거절·원래 TLS와 중앙 회계 경로를 재사용했다.
+실제 GET7은 이전 scope `4ebe7670/Absent104`·정책rev7 만료·같은 Draft1 미예약을 확인했다. 실제 쓰기/SSH/sudo/GPU는0이다.
+합성 user-owned pin/로컬 TLS 통과는 실제 root-owned host 입력·S1·GPU 수용이 아니다. 전체 저장소 회귀는 이번에 실행하지 않았다.
+
+1. 현재 root-owner 조건의 resource/kubelet/infrastructure·source/asset·관측 대상 입력을 기존 승인 경로에서 검증하고,
+   메모리 자격/TLS와 같은 원래 caller/driver를 유지하는 실제 운영자 명령을 완성한다. 준비 `--author`를 실행 CLI로 보고하지 않는다.
+   원래 owner 검사를 완화하거나 과거 template/packet/FD를 개발 사용자 pin으로 치환하지 않는다. 기존 sudo TTY를 사용한다.
+2. 위 연결이 준비된 실제 실행 직전에 공식 경로로 새 유효 구역·정책 CAS·현재 gateway/배치를 준비한다.
+   `Absent`의 Ready renew·만료 snapshot/과거 Unknown 재실행은 하지 않는다. 입력 준비 중 먼저 구역을 반복 설치하지 않는다.
+3. **P1-O3:** 같은 원래 pair의 예약 전 S1→사용자 LWS GPU/raw/headACK/end/fence·기존 중앙 비영 정산/반환 및 지원P1을 수용한다.
+   이어서 같은 설치 P2 API/CLI/worker 사용자 여정→P3 비영 복원·고정RC/전체 회귀로 첫 배포판을 마친다.
+완료한 GPU-free 수명·사고 종결·변경 없는 source/설치는 반복하지 않는다. 첫 배포판과 실제 통합 수용은 아직 미완료다.
+
+## 직전 — 2026-11-17 정상 원래 S1·GPU/비영 정산
 
 [공식 입력 조립/준비 CLI·현재 FIRST](../../design/native-pair-input-preparation.md) · [검증](../../evidence/native-input-assembly-2026-11-17.json).
 기존 template/asset/placement 검증과 원래 pair의 `bind_rows`를 재사용한 준비 전용 명령을 구현·관련17전체642수집/실행/통과(신규44부분집합)했다.

@@ -1,0 +1,109 @@
+{
+  "profile": "gpu-platform-native-template-authoring-evidence/v1",
+  "date": "2026-11-18",
+  "base_commit": "00f1aad6",
+  "audit_directory": ".local/regression-evidence/native-template-author-20261118.wWsNuGKL",
+  "audit_references": 39,
+  "audit_sha256": "8b0b87f11015ae5b05ad9c6b58024ae50c00b5dc64dade1946c24cd58e2b18ba",
+  "implementation": {
+    "independent_template_author": "scripts/author_original_native_template.py",
+    "preparation_CLI": "python -m scripts.prepare_original_native_inputs --author",
+    "memory_only_operating_TLS": "scripts/runtime_original_operating_tls.py",
+    "existing_compiler_pair_and_publication_reused": true,
+    "existing_owner_checks_preserved": true,
+    "retained_template_or_packet_retargeted": false,
+    "new_accountant_or_source_identity": false,
+    "actual_operator_execution_command_complete": false
+  },
+  "local_regression": {
+    "whole_files": 19,
+    "collected": 768,
+    "executed": 768,
+    "passed": 768,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duplicate_ids": 0,
+    "new_tests_subset": 41,
+    "warnings": 2,
+    "pytest_summary_seconds": 328.10,
+    "runner_seconds": 329.13,
+    "junit_suite_seconds": 323.371,
+    "source_pins": 2393,
+    "source_pins_unchanged": true,
+    "fresh_tmp_PostgreSQL_started_stopped_removed": true,
+    "Ruff_and_format_files": 5,
+    "mypy_modules": 3,
+    "author_CLI_help_exit": 0,
+    "real_local_mutual_TLS": true,
+    "native_frame_authority_and_root_stage_TEST_only": true,
+    "synthetic_host_pins_are_not_actual_root_acceptance": true,
+    "whole_repository_collection_or_execution": false
+  },
+  "intermediate_not_added_to_final": [
+    {
+      "label": "focused",
+      "collected": 28,
+      "passed": 0,
+      "errors": 28,
+      "source_same": false,
+      "reason": "TEST spec fields/image format; source changed during intermediate run"
+    },
+    {
+      "label": "focused-fixed",
+      "collected": 28,
+      "passed": 21,
+      "failures": 7,
+      "source_same": true,
+      "reason": "TEST native/layout pins incorrectly borrowed image-store root owner"
+    },
+    {
+      "label": "focused-pins-tls",
+      "collected": 40,
+      "passed": 39,
+      "failures": 1,
+      "source_same": false,
+      "reason": "TEST datetime replacement invalidated original strict type check; CLI rejection exit assertion corrected; source changed during intermediate run"
+    }
+  ],
+  "actual": {
+    "official_API_GETs": 7,
+    "original_management_subject_cluster_node_boot_checked": true,
+    "original_API_Pod_Secret_UID_hashes_and_CA_checked": true,
+    "original_fixture_issuer_key_and_subjects_reused": true,
+    "API_tokens_in_memory_only": true,
+    "owned_loopback_TLS_tunnel_closed": true,
+    "scope_id": "4ebe7670-6188-481c-b08e-87267b748c3e",
+    "scope_state": "Absent",
+    "scope_revision": 104,
+    "policy_revision": 7,
+    "policy_expires_at": "2026-11-18T03:23:32.349684Z",
+    "policy_expired": true,
+    "draft_id": "01dd10f8-e130-4548-8f7c-86a4c06de8e7",
+    "draft_state": "Draft",
+    "draft_revision": 1,
+    "reservation_created": false,
+    "scope_renewal_or_business_writes": 0,
+    "SSH_sudo_native_S1_GPU_or_database_mutations": 0,
+    "actual_host_operating_TLS_issued": false,
+    "all_current_native_inputs_complete": false,
+    "actual_operator_execution_command_complete": false,
+    "physical_return_or_settlement_authorized": false
+  },
+  "preserved": {
+    "SQL001_through_068_unchanged": true,
+    "uv_lock_unchanged": true,
+    "original_documents_hash_verified": 11,
+    "frozen_artifacts_hash_verified": 45,
+    "durable_original_files_hash_verified": 92,
+    "retained_databases_not_started_or_migrated": 35,
+    "previous_audit_references_verified": 50
+  },
+  "next": [
+    "Current root-owner independent facts/assets/source and actual original caller/operator command integration",
+    "Prepare valid scope/policy CAS/current gateway and placement immediately before actual execution, never Ready-renew Absent",
+    "Same original pre-reservation S1, same user LWS GPU/raw/headACK/end/fence and existing central nonzero settlement/release: P1-O3",
+    "Same-installation P2 user journey; P3 nonzero restore, fixed release candidate and whole regression"
+  ],
+  "first_release_complete": false
+}

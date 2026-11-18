@@ -1,5 +1,20 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## 2026-11-18 독립 template 작성·메모리 operating TLS
+
+[계약·준비 옵션·다음](../../design/native-pair-input-preparation.md) · [검증](../../evidence/native-template-authoring-2026-11-18.json).
+관련19전체 **768수집/768실행/768통과**·신규41부분집합·실패/오류/skip/중복0·경고2·pytest328.10초/runner329.13초다.
+독립 template→기존 pair·project/pool/spec/이미지/자원/신원 불일치·두 번째 입력 거절·amd64/arm64·leader TLS 슬롯·
+준비 CLI 성공/기존 출력 재시작 거절과 기존 동시 배타/부분 출력 회귀를 포함한다. 원래 compiler owner 정책은 바꾸지 않았다.
+새 TLS는 키 세대/용도/기한 분리·파일 IO 없는 생성·clock/권한 철회·실제 로컬 상호 TLS·다른 CA의 controller 거절을 검사했다.
+기존 pair/원래 제어·비동기 응답·중앙 정산/worker DB 회귀를 포함하고 새 `/tmp/gputest-*`만 사용·종료/제거했다.
+초기28오류는 TEST spec 형식, 중간28중7실패는 TEST native pin, 40중1실패는 TEST datetime 대체/CLI exit 단언 오류다.
+수정 후 최종768만 수용하고 중간 결과·직전642를 더하지 않는다. 초기/세 번째 중간의 source 변경도 보존하며 최종 source pin은 동일하다.
+Ruff/format5·mypy3·공식 `--author --help`·2,393 source pin 동일·SQL68/lock/원본11/동결45/내구92·보존35 비기동·이전50/새39 감사참조를 확인했다.
+전체 저장소 수집/실행은 미실시다.
+실제 GET7의 Absent104/정책 만료/미예약 Draft1·자기 TLS 터널 종료를 별도 기록했다. 실제 native/S1/GPU·DB 쓰기0이다.
+다음 검증은 현재 root-owner 입력·실제 운영자 명령 연결→같은 원래 S1/LWS GPU·비영 정산 P1→같은P2/P3·고정RC/전체 회귀다.
+
 ## 2026-11-17 공식 입력 조립·준비 CLI와 현재 FIRST
 
 [계약·준비 명령·다음](../../design/native-pair-input-preparation.md) · [검증](../../evidence/native-input-assembly-2026-11-17.json).

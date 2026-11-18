@@ -1,5 +1,57 @@
 # 현재 실행 선언을 원래 SSH pair에 연결하기
 
+## 2026-11-18 후속 — 독립 template 작성과 메모리 전용 operating TLS
+
+기반 `00f1aad6`. [검증](../evidence/native-template-authoring-2026-11-18.json).
+`scripts.author_original_native_template.author_node/author_pair`는
+개인 시험 스크립트의 실제 독립 template 작성 로직을 공식 준비 경로로 옮긴다.
+과거 template/packet을 입력받아 prefix·namespace를 바꾸는 방식이 아니다.
+기존 node 준비 입력에서 `template` 대신 `authoring`을 명시한다.
+
+`authoring`은 사용자 `draft`, 명시적 미예약 `allocation_id`, `compute_policy`,
+세 bool의 `plugin_flags`, `infrastructure`, `native_binary`의 path/hash,
+`pods_directory`/pin, `sandbox_limits`를 받는다. FIRST·독립 layout/asset/source·
+resource/kubelet 사실·static config·image store·현재 placement는 기존 입력 그대로다.
+사용자 project/pool/spec hash·선택 이미지/architecture·UID/GID·GPU 수를 대조하고,
+기존 `guaranteed_resources`, `user_kubelet_fields`, compute mount 작성기,
+`independent_environment`, image-store config 파생과 member compiler를 재사용한다.
+leader만 기존 TLS mount 슬롯을 선언하고 arm64의 MOFED는 기존 metadata-only CDI 선언이다.
+추가 RDMA device/hook·member selector/Pod ID·source/session/key·예약은 만들지 않는다.
+resource/kubelet 입력에 별도 실행 신원이나 수신 CRI 정책을 넣어 덮어쓰지 못한다.
+
+`python -m scripts.prepare_original_native_inputs --author --help`로 옵션을 확인한다.
+최상위 profile은 `gpu-platform-original-native-template-authoring/v1`이고 `rows/nodes`는
+같은 원래 pair다. 두 노드 작성·기존 조립 검사가 모두 끝난 뒤 기존 배타 출력/fsync를 쓴다.
+이 명령도 **준비 전용이며 실제 운영자 실행 명령이 아니다**. 원래 compiler의 owner 검사도
+완화하지 않았다. 합성 user-owned pin 검사는 실제 root-owned host 입력의 수용이 아니다.
+현재 실제 입력은 같은 owner 조건을 만족하는 승인된 원래 실행 경로에서 검증해야 하며,
+개발 사용자로 실행한 로컬 CLI의 성공을 root native 수용으로 보고하지 않는다.
+
+`scripts.runtime_original_operating_tls.create`는 원래 v4 loopback 제어용의 새 CA와
+server/controller 키를 메모리에서만 생성한다. 파일·환경변수·CLI 출력으로 비밀을 내보내거나
+과거 material을 읽지 않는다. 노드마다 별도 생성하며 server SAN·서로 다른 EKU·DER pin을
+기존 `observation_tls_inputs(operating=True)`에 연결한다. 공개 receipt에는 pin/기한만 있다.
+호출자가 명시한 기한은 최대4시간이며 현재 실행 구역 기한 안에 들어야 한다. caller의 현재
+검사와 clock을 생성 전·중·후 확인하고 철회/만료/시계 역행 시 material을 반환하지 않는다.
+Python 객체 삭제를 보장된 메모리 영점화로 표현하지 않는다.
+실제 native frame의 원래 tmpfs writer·상호 TLS preflight·loopback-only listener와
+원래 owner/현재 권한 검사가 그대로 남는다. 새 OIDC/Kubernetes/source 자격이나 GPU 권한이 아니다.
+
+실제 공식 GET7은 같은 Draft1 미예약·정책rev7 및 이전 scope `4ebe7670/Absent104`를 확인했다.
+정책 기한 `2026-11-18 12:23:32 KST`는 이미 경과했다. Ready 전용 renew·이전 배치/FD/token
+재사용·Unknown 해제는 하지 않았다. 실제 쓰기/SSH/sudo/GPU는0이며 자기 TLS 터널만 닫았다.
+현재 입력 수집/원래 caller 실행 연결이 준비된 뒤 실제 실행 직전에 새 구역·정책 CAS·배치를
+준비한다. 입력 준비 중 만료된 구역을 계속 복제하는 작업을 선행 완료로 반복하지 않는다.
+
+**남은 P1:** 실제 root-owner 조건의 독립 resource/kubelet/infrastructure·source/asset 입력
+수집 및 현재 gateway/관측 대상 연결, 메모리 자격/TLS를 보관하는 실제 운영자 명령→같은
+원래 pair의 예약 전 S1→사용자 LWS GPU/raw/headACK/end/fence·중앙 비영 정산/반환이다.
+이번 공식 작성기/로컬 TLS 시험은 이 실제 수용을 대신하지 않는다. 이후 같은P2/P3·고정RC·전체 회귀가 남는다.
+
+관련19전체 **768수집/768실행/768통과**·신규41부분집합·실패/오류/skip/중복0·경고2다.
+pytest 출력328.10초/runner329.13초이며 새 `/tmp` PG 종료·제거·2,393 source pin 동일·Ruff/format5/mypy3를 확인했다.
+초기28오류·중간28중7실패/40중1실패와 직전642는 미합산이다. 전체 저장소 수집/실행은 미실시다.
+
 ## 2026-11-17 후속 — 공식 입력 조립·준비 전용 CLI와 현재 FIRST
 
 기반 `61e1afcc`. [검증](../evidence/native-input-assembly-2026-11-17.json).

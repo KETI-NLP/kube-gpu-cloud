@@ -1,6 +1,22 @@
 # 공용 GPU 플랫폼 현재 개발 상태
 
-## 현재 — 2026-11-17 공식 입력 조립·준비 CLI와 현재 두 FIRST
+## 현재 — 2026-11-18 독립 template 작성·메모리 operating TLS
+
+[구현 계약·남은 연결](native-pair-input-preparation.md) · [검증](../evidence/native-template-authoring-2026-11-18.json).
+기반 `00f1aad6`. 개인 시험 코드에 남았던 독립 template 작성과 새 loopback mTLS 생성을 공식 Python 경로로 옮겼다.
+준비 CLI의 `--author`는 사용자 spec/project/pool·이미지·배치·독립 resource/kubelet/GPU mount/source 사실을 기존 compiler로 검증한다.
+기존 template/packet을 retarget하지 않고 미래 Group/Pod·source/key·예약·회계기를 만들지 않는다. 원래 owner 검사도 유지했다.
+TLS는 노드별 새 키·별도 EKU/SAN/DER pin·기한과 생성 전중후 현재 검사를 쓰며 비밀을 파일/공개 receipt에 저장하지 않는다.
+관련19전체 **768수집/768실행/768통과**·신규41부분집합·실패/오류/skip/중복0·경고2·pytest328.10초/runner329.13초다.
+새 `/tmp` PG 종료·제거·2,393 source pin 동일·Ruff/format5/mypy3를 확인했다. 초기28오류/중간28중7실패·40중1실패와 직전642는 미합산이다.
+SQL68/lock·원본11/동결45/내구92·보존35 비기동·직전50/새39 감사참조를 확인했다.
+전체 저장소 수집/실행은 미실시다. 합성 template와 실제 로컬 TLS의 성공은 root native/S1/GPU 수용이 아니다.
+실제 공식 GET7은 기존 `4ebe7670/Absent104`·만료 정책rev7·같은 Draft1 미예약을 확인했다. 실제 쓰기/SSH/sudo/GPU는0이다.
+만료 구역을 Ready renew하지 않았고 Unknown도 해제하지 않았다. 실제 입력/명령 연결 후 실행 직전에 새 유효 구역·정책 CAS·배치를 준비한다.
+**현재 실제 root-owner 조건의 입력 수집/검증·운영자 실행 명령은 아직 미완료**다. 원래 caller 연결→예약 전 S1→같은 LWS GPU/raw/headACK/end/fence·기존 중앙 비영 정산/반환이 다음 P1-O3다.
+같은 P2 사용자 여정→P3 비영 복원/고정RC·전체 회귀·첫 배포판은 미완료다. 완료한 GPU-free 수명·사고 종결/변경 없는 설치는 반복하지 않는다.
+
+## 직전 — 2026-11-17 공식 입력 조립·준비 CLI와 현재 두 FIRST
 
 [계약·명령·미완료 조건](native-pair-input-preparation.md) · [검증](../evidence/native-input-assembly-2026-11-17.json).
 기반 `61e1afcc`. 별도 FIRST/placement/template/asset 입력을 기존 검증기로 결합하는 공식 Python/준비 전용 CLI를 구현했다.
