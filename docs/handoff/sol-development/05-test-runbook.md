@@ -1,5 +1,17 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## 2026-11-18 운영자 세션과 원격 root 준비
+
+관련 23개 파일에서 고유 1,022개를 수집했다. 첫 실행에서 1,005개가 통과하고
+termination mount 17개가 오프라인 Go 캐시 설정 오류로 setup에서 멈췄다.
+기존 module/build 캐시를 절대 경로로 지정하고 짧은 `/tmp` basetemp에서 해당 파일을
+재실행해 63개가 통과했다. 두 JUnit의 테스트 ID를 대조해 중복 46개를 제외한 최종 통과는 1,022개다.
+신규 18개는 원격 UID 0 선언, 실행 승인과 ServiceAccount 변경, 두 CPU pipe의 단회 전송·부분 실패를 확인했다.
+실제 두 노드에서는 기존 helper 읽기 4회로 환경과 설치 pin을 확인했다.
+새 `/tmp` PostgreSQL 종료·제거, SQL68·lock·원본11·동결45·내구92·보존35 DB 비기동을 확인했다.
+전체 저장소 회귀와 실제 S1·GPU·반환·정산 검증은 남아 있다.
+[실행 결과와 해시](../../evidence/operator-native-session-2026-11-18.json)
+
 ## 2026-11-18 독립 template 작성·메모리 operating TLS
 
 [계약·준비 옵션·다음](../../design/native-pair-input-preparation.md) · [검증](../../evidence/native-template-authoring-2026-11-18.json).

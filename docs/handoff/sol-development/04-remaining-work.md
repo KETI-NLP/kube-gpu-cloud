@@ -1,6 +1,18 @@
 # 04 남은 필수 작업과 완료 판정
 
-## 현재 바로 다음 — 2026-11-18 실제 입력/운영자 명령→P1-O3 같은 실행 완결
+## 현재 바로 다음 — 2026-11-18 실제 운영자 구성과 P1-O3
+
+원격 root 선언과 같은 caller의 두 SSH·S1 세션 경로를 구현했다. Spark·workstation1의
+설치 레이아웃, compute 라이브러리와 kubelet 환경을 실제 조회했다.
+[설계](../../design/native-pair-input-preparation.md) · [검증](../../evidence/operator-native-session-2026-11-18.json)
+
+1. 현재 설치에서 남은 infrastructure·source·image asset·관측기 입력을 확인하고 기존 자격 발급과
+   새 kubelet 신원 확인을 운영자 터미널에 연결한다.
+2. 실행 직전에 공식 API에서 새 유효 구역·정책 CAS·gateway 배치를 준비한다.
+   운영자 TTY의 sudo로 같은 두 SSH를 인증하고 실제 예약 전 S1을 확인한다.
+3. 같은 LWS의 GPU 실행·관측·반환·중앙 비영 정산을 수용한 뒤 P2 사용자 여정과 P3 복원·고정 RC를 진행한다.
+
+## 직전 — 2026-11-18 실제 입력/운영자 명령→P1-O3 같은 실행 완결
 
 [공식 template 작성·메모리 TLS](../../design/native-pair-input-preparation.md) · [검증](../../evidence/native-template-authoring-2026-11-18.json).
 관련19전체768수집/실행/통과·신규41부분집합이다. 개인 template 작성과 loopback TLS 생성 코드를 공식 경로로 옮겼고,

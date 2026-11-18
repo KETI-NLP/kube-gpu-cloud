@@ -36,15 +36,15 @@ def check(value):
         raise ReleaseSourceError()
 
 
-def inputs(value):
-    return _inputs(value, pinned=True)
+def inputs(value, *, owner_uid=None):
+    return _inputs(value, pinned=True, owner_uid=owner_uid)
 
 
 def initial_policy_inputs(value):
     return _inputs(value, pinned=False)
 
 
-def _inputs(value, *, pinned):
+def _inputs(value, *, pinned, owner_uid=None):
     try:
         raw = canonical(value)
         check(len(raw) <= 32768)
@@ -62,7 +62,9 @@ def _inputs(value, *, pinned):
             shape(value["directory_pin"], "device inode owner mode")
             p = value["directory_pin"]
             check(all(type(v) is int and v >= 0 for v in p.values()))
-            check(p["inode"] > 0 and p["owner"] == os.getuid())
+            check(
+                p["inode"] > 0 and p["owner"] == (os.getuid() if owner_uid is None else owner_uid)
+            )
             check(stat.S_ISDIR(p["mode"]) and p["mode"] & 0o077 == 0)
         t = value["transport"]
         shape(

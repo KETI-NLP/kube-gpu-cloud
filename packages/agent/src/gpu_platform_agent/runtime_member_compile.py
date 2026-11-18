@@ -92,16 +92,21 @@ def _template(document):
     return document, args
 
 
-def prepare_template(document):
+def prepare_template(document, *, remote_root=False):
     """Validate all independent inputs BEFORE reserve without invented identities.
 
     Publish the SAME detached operator template with its four explicit empty
     slots, no selector and no Pod name. It is NOT a runtime declaration: normal
     declaration/startup/Owned readers reject it. No cached validation or grant
     is trusted when an actual member is attached later.
+
+    A remote_root preflight compares declared remote pins with UID 0. The
+    remote process must still run its normal local-owner and custody checks.
     """
     document, args = _template(document)
-    independent_declaration(_compile_policies(document["execution"], **args))
+    independent_declaration(
+        _compile_policies(document["execution"], **args), remote_root=remote_root
+    )
     return document
 
 

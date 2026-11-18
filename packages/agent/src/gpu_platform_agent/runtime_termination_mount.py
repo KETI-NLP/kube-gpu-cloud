@@ -32,7 +32,7 @@ def check(value):
         raise TerminationMountError()
 
 
-def declaration(value):
+def declaration(value, *, owner_uid=None):
     value = json.loads(canonical(value))
     shape(value, "profile pods_directory pods_directory_pin")
     check(value["profile"] == PROFILE)
@@ -40,7 +40,7 @@ def declaration(value):
     pin = value["pods_directory_pin"]
     shape(pin, "device inode owner mode")
     check(all(type(v) is int and v >= 0 for v in pin.values()))
-    check(pin["inode"] > 0 and pin["owner"] == os.getuid())
+    check(pin["inode"] > 0 and pin["owner"] == (os.getuid() if owner_uid is None else owner_uid))
     check(stat.S_ISDIR(pin["mode"]) and not pin["mode"] & 0o022)
     return value
 
@@ -65,13 +65,13 @@ def residue(raw, policy, pod_uid, *, approved=False):
     return normalized.SerializeToString(deterministic=True)
 
 
-def approved_residue(raw, policy):
+def approved_residue(raw, policy, *, owner_uid=None):
     """Independent blank-path policy before a Pod exists; NEVER an actual Create.
 
     Keep the original Pod-bound residue entry strict. No placeholder Pod UUID,
     path derivation, I/O or accepted incoming mount is needed for preparation.
     """
-    declaration(policy)
+    declaration(policy, owner_uid=owner_uid)
     normalized = message("CreateContainerRequest").FromString(create_opaque(raw))
     mounts = [m for m in normalized.config.mounts if m.container_path == DESTINATION]
     check(len(mounts) == 1)

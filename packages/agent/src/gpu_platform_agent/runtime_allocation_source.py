@@ -40,9 +40,9 @@ def check(value):
         raise AllocationSourceError()
 
 
-def inputs(value):
+def inputs(value, *, owner_uid=None):
     """Validate/detach all JSON fields BEFORE opening any file or connection."""
-    return _inputs(value, pinned=True)
+    return _inputs(value, pinned=True, owner_uid=owner_uid)
 
 
 def initial_policy_inputs(value):
@@ -50,7 +50,7 @@ def initial_policy_inputs(value):
     return _inputs(value, pinned=False)
 
 
-def _inputs(value, *, pinned):
+def _inputs(value, *, pinned, owner_uid=None):
     try:
         check(type(value) is dict)
         raw = canonical(value)
@@ -76,7 +76,10 @@ def _inputs(value, *, pinned):
             pin = value["directory_pin"]
             check(type(pin) is dict and set(pin) == {"device", "inode", "owner", "mode"})
             check(all(type(v) is int and v >= 0 for v in pin.values()))
-            check(pin["inode"] > 0 and pin["owner"] == os.getuid())
+            check(
+                pin["inode"] > 0
+                and pin["owner"] == (os.getuid() if owner_uid is None else owner_uid)
+            )
             check(stat.S_ISDIR(pin["mode"]) and pin["mode"] & 0o077 == 0)
         transport = value["transport"]
         check(

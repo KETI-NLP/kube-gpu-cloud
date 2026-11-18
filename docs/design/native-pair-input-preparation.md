@@ -1,5 +1,32 @@
 # 현재 실행 선언을 원래 SSH pair에 연결하기
 
+## 2026-11-18 운영자 세션과 원격 root 선언
+
+개발 호스트에서 원격 노드의 root 소유 선언을 검사할 때 로컬 사용자 UID와 비교해 거절되는 문제를 수정했다.
+`prepare_original_native_inputs --author --remote-root`는 실행 전 template에 선언된 native root,
+서비스 레이아웃, allocation/release source, kubelet 종료 경로의 소유자를 UID 0과 비교한다.
+이 모드는 멤버가 아직 정해지지 않은 선언 검사에 쓰이며 원격 frame과 실행 시 파일 소유권 검사는
+기존 로컬 프로세스 UID와 실제 파일을 대조한다.
+
+`OriginalNativeOperatorSession`을 운영자 프로세스에서 생성한다. 입력은 기존 authoring 결과의
+`rows/nodes`와 실행 범위다. 호출자는 `Current.native_current`, 현재 승인 검사, 자격 발급,
+새 kubelet 신원 조회 및 기존 paired observer를 연결한다.
+`ExecutionCurrent`는 사용자 API의 미예약 Draft, 운영자 API의 Ready 구역과 정책,
+gateway의 승인 세대 및 전체 배치, Kubernetes namespace와 실행 ServiceAccount UID를 조회한다.
+
+같은 세션에서 `authenticate`를 두 노드에 완료한 다음 `bootstrap`을 실행한다.
+이 시점에 자격을 한 번 요청해 선언의 CA 해시와 대조하고, 노드별 TLS를 만들어 양쪽 packet으로 전달한다.
+`observe-s1`은 동일한 pipe의 응답을 읽어 S1 확인·응답 대기·미전송·전송 결과 불확실을 각각 보고한다.
+양쪽 S1을 확인하면 호출자는 같은 driver를 받아 기존 admission 경로를 이어간다.
+준비 단계 종료에는 같은 세션의 `close`과 `observe-closed`가 있다.
+실제 설치에 자격 발급·observer와 터미널 진입점을 연결하는 작업이 남아 있다.
+
+Spark와 workstation1에서 기존 승인 helper를 통해 boot·설치 manifest·kubelet 프로세스,
+GPU 매핑, 노드별 드라이버 ELF 5개와 설치 디렉터리 pin 29개, runc, kubelet 종료 경로를 확인했다.
+두 노드에서 kubelet configz와 MemoryQoS 비활성 값을 읽었다.
+실제 예약 전 S1과 이후 GPU 실행·반환·비영 정산은 입력을 묶은 후 검증해야 한다.
+[검증 기록](../evidence/operator-native-session-2026-11-18.json)
+
 ## 2026-11-18 후속 — 독립 template 작성과 메모리 전용 operating TLS
 
 기반 `00f1aad6`. [검증](../evidence/native-template-authoring-2026-11-18.json).

@@ -66,7 +66,7 @@ def public_only(value):
             public_only(item)
 
 
-def assemble_node(value, *, observed_at):
+def assemble_node(value, *, observed_at, remote_root=False):
     """Pure join of separately authored facts, template and placement.
 
     The explicit new attempt determines only its private SSH stage. No path,
@@ -104,7 +104,7 @@ def assemble_node(value, *, observed_at):
     check(str(attempt) == value["attempt_id"])
     for key in ("original_manager", "original_kubelet"):
         check(first[key]["boot_id"] == target["boot_id"])
-    template = prepare_template(value["template"])
+    template = prepare_template(value["template"], remote_root=remote_root)
     check(
         template["prefix"] == first["prefix"]
         and template["handler"] == runtime["runtime_class"]["handler"]
@@ -180,12 +180,15 @@ def assemble_node(value, *, observed_at):
     return result
 
 
-def assemble_pair(value, *, observed_at):
+def assemble_pair(value, *, observed_at, remote_root=False):
     value = json.loads(canonical(value))
     shape(value, "profile rows nodes")
     check(value["profile"] == PROFILE and type(value["nodes"]) is dict)
     public_only(value)
-    inputs = {name: assemble_node(v, observed_at=observed_at) for name, v in value["nodes"].items()}
+    inputs = {
+        name: assemble_node(v, observed_at=observed_at, remote_root=remote_root)
+        for name, v in value["nodes"].items()
+    }
     check(all(name == v["target"]["node"] for name, v in inputs.items()))
     check(
         all(
@@ -201,8 +204,8 @@ def assemble_pair(value, *, observed_at):
     return dict(profile=PROFILE, rows=rows, inputs=inputs)
 
 
-def publish(value, directory, *, observed_at):
-    prepared = assemble_pair(value, observed_at=observed_at)  # BOTH before any directory.
+def publish(value, directory, *, observed_at, remote_root=False):
+    prepared = assemble_pair(value, observed_at=observed_at, remote_root=remote_root)
     root = create_directory(Path(directory))
     pin = directory_pin(root)
     current_directory(root, pin)
@@ -236,6 +239,9 @@ def main(argv=None):
         action="store_true",
         help="Author templates from explicit independent facts first; still preparation only",
     )
+    parser.add_argument(
+        "--remote-root", action="store_true", help="Check declared remote root pins in preparation"
+    )
     args = parser.parse_args(argv)
     try:
         raw = read_private(args.input, maximum=8 * 1048576)
@@ -245,8 +251,10 @@ def main(argv=None):
         if args.author:
             from scripts.author_original_native_template import author_pair
 
-            value = author_pair(value, observed_at=observed_at)
-        result = publish(value, args.directory, observed_at=observed_at)
+            value = author_pair(value, observed_at=observed_at, remote_root=args.remote_root)
+        result = publish(
+            value, args.directory, observed_at=observed_at, remote_root=args.remote_root
+        )
         print(json.dumps(result, sort_keys=True), flush=True)
         return 0
     except (Exception, KeyboardInterrupt):

@@ -40,17 +40,18 @@ def declaration(value):
     return _declaration(value, identity_pending=False)
 
 
-def independent_declaration(value):
+def independent_declaration(value, *, remote_root=False):
     """Deny-only preparation without selector/Pod name; no runtime accepts this.
 
     No member lookup, generated/future identity, binding/attempt/time or IO.
     Completing with an actual selector still uses the original declaration and
     all central/graph/effect-time checks. Bound/Owned decoders are unchanged.
     """
-    return _declaration(value, identity_pending=True)
+    check(type(remote_root) is bool)
+    return _declaration(value, identity_pending=True, owner_uid=0 if remote_root else None)
 
 
-def _declaration(value, *, identity_pending):
+def _declaration(value, *, identity_pending, owner_uid=None):
     value = json.loads(canonical(value))
     check(type(value) is dict and len(canonical(value)) <= 1048576)
     check(value.get("profile") == PROFILE)
@@ -81,7 +82,7 @@ def _declaration(value, *, identity_pending):
     if bound == OPERATING_PROFILE:
         from gpu_platform_agent.runtime_gpu_operating_sources import inputs as operating_inputs
 
-        operating_inputs(value["operating_release"])
+        operating_inputs(value["operating_release"], owner_uid=owner_uid)
         # Same closed v4 declaration as bound execution; no physical-mode
         # fallback or optional observation hooks during independent authoring.
         check(
@@ -119,7 +120,7 @@ def _declaration(value, *, identity_pending):
 
     check(rpc.get("request_custody") == CUSTODY_PROFILE)
     mapping, *_ = (
-        _independent_inputs(value, pod_uid=None, identity_pending=True)
+        _independent_inputs(value, pod_uid=None, identity_pending=True, owner_uid=owner_uid)
         if identity_pending
         else _independent_inputs(value, pod_uid=value["member_selector"]["pod_uid"])
     )
@@ -143,6 +144,7 @@ def _declaration(value, *, identity_pending):
             value["create_member_fields"],
             base64.b64decode(rpc["create_opaque_base64"]),
             rpc.get("termination_mount"),
+            owner_uid=owner_uid,
         )
         if "program_fields" in value["create_member_fields"]:
             from gpu_platform_agent.runtime_member_program_fields import independent

@@ -33,7 +33,7 @@ def check(value):
         raise ValueError("OriginalNativeTemplateAuthoringRejected")
 
 
-def author_node(value, *, observed_at):
+def author_node(value, *, observed_at, remote_root=False):
     """Replace the absent template with a newly authored six-key document.
 
     All layout, files, images, source/session, producer and infrastructure facts
@@ -230,12 +230,12 @@ def author_node(value, *, observed_at):
         prefix=prefix,
         handler=runtime["runtime_class"]["handler"],
     )
-    value["template"] = prepare_template(document)
-    preparation.assemble_node(value, observed_at=observed_at)
+    value["template"] = prepare_template(document, remote_root=remote_root)
+    preparation.assemble_node(value, observed_at=observed_at, remote_root=remote_root)
     return value
 
 
-def author_pair(value, *, observed_at):
+def author_pair(value, *, observed_at, remote_root=False):
     value = json.loads(canonical(value))
     shape(value, "profile rows nodes")
     check(value["profile"] == PROFILE)
@@ -243,9 +243,9 @@ def author_pair(value, *, observed_at):
         profile=preparation.PROFILE,
         rows=value["rows"],
         nodes={
-            name: author_node(node, observed_at=observed_at)
+            name: author_node(node, observed_at=observed_at, remote_root=remote_root)
             for name, node in value["nodes"].items()
         },
     )
-    preparation.assemble_pair(result, observed_at=observed_at)
+    preparation.assemble_pair(result, observed_at=observed_at, remote_root=remote_root)
     return result

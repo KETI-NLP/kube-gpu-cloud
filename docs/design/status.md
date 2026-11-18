@@ -1,6 +1,20 @@
 # 공용 GPU 플랫폼 현재 개발 상태
 
-## 현재 — 2026-11-18 독립 template 작성·메모리 operating TLS
+## 현재 — 2026-11-18 운영자 세션과 두 노드 입력 확인
+
+개발 호스트에서 root 소유 원격 선언을 검사할 수 있다. 같은 운영자 프로세스가 두 SSH 인증,
+단회 자격 발급·노드별 TLS, 양쪽 packet 검증과 S1 응답을 처리하는 경로를 구현했다.
+기존 admission에 같은 driver를 전달하기 전에 실제 승인·실행 계정의 현재성을 조회한다.
+Spark·workstation1에서 GPU 매핑과 각 드라이버 라이브러리 5개, 레이아웃 pin 29개,
+runc·kubelet 설정을 읽기 전용으로 대조했다.
+관련 23개 파일의 고유 **1,022개 수집·1,022개 통과**를 확인했다.
+첫 실행의 Go 캐시 설정 오류 17개는 기존 오프라인 캐시로 해당 파일을 다시 실행해 해결했다.
+다음은 해당 설치의 관측기·source·image asset·자격 발급 및 터미널 진입점 연결,
+실행 직전 새 유효 구역·정책·배치 준비와 실제 두 노드 S1이다.
+같은 LWS GPU·raw/headACK·안전한 반환·중앙 비영 정산 P1-O3와 P2/P3가 남아 있다.
+[설계](native-pair-input-preparation.md) · [검증](../evidence/operator-native-session-2026-11-18.json)
+
+## 직전 — 2026-11-18 독립 template 작성·메모리 operating TLS
 
 [구현 계약·남은 연결](native-pair-input-preparation.md) · [검증](../evidence/native-template-authoring-2026-11-18.json).
 기반 `00f1aad6`. 개인 시험 코드에 남았던 독립 template 작성과 새 loopback mTLS 생성을 공식 Python 경로로 옮겼다.

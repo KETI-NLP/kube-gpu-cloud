@@ -26,7 +26,7 @@ def check(value):
         raise ValueError("RuntimeMemberCreatePolicyRejected")
 
 
-def recipe(value, raw, termination):
+def recipe(value, raw, termination, *, owner_uid=None):
     """Exact known root, predeclared mount options, no field overwrite or I/O."""
     shape(
         value,
@@ -37,7 +37,7 @@ def recipe(value, raw, termination):
     check(value["pods_directory"] == "/var/lib/kubelet/pods")
     if "container_metadata" in value:
         check(value["container_metadata"] == RECIPE)
-    policy = termination_policy(termination)
+    policy = termination_policy(termination, owner_uid=owner_uid)
     check(policy["pods_directory"] == value["pods_directory"])
     request = message("CreateContainerRequest").FromString(create_opaque_policy(raw))
     if "container_metadata" in value:

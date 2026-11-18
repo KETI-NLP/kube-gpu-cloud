@@ -23,6 +23,52 @@ from scripts import author_original_native_template as module
 from scripts import prepare_original_native_inputs as preparation_module
 
 
+def root_pins(value):
+    """Construct TEST remote metadata independently of the operator UID."""
+    if isinstance(value, dict):
+        if value.keys() == {"device", "inode", "owner", "mode"}:
+            value["owner"] = 0
+        for item in value.values():
+            root_pins(item)
+    elif isinstance(value, list):
+        for item in value:
+            root_pins(item)
+
+
+@pytest.mark.parametrize("fault", [None, "source", "release", "native", "pods", "gpu-layout"])
+def test_remote_root_preparation_preserves_owner_and_rejects_mixed_pins(authoring, fault):
+    import os
+
+    from gpu_platform_agent.runtime_member_compile import prepare_template
+
+    root_pins(authoring)
+    value = list(authoring["nodes"].values())[1]
+    facts = value["template_inputs"]
+    if fault == "source":
+        facts["source_inputs"]["allocation"]["source"]["directory_pin"]["owner"] = 1000
+    elif fault == "release":
+        facts["source_inputs"]["operational_release"]["source"]["directory_pin"]["owner"] = 1000
+    elif fault == "native":
+        value["first"]["native_root"]["pin"]["owner"] = 1000
+    elif fault == "pods":
+        value["authoring"]["pods_directory_pin"]["owner"] = 1000
+    elif fault == "gpu-layout":
+        prefix = value["first"]["prefix"]
+        facts["existing_runtime_layout"][prefix + "/state/gpu/ports"]["owner"] = 1000
+    before = canonical(authoring)
+    if fault:
+        with pytest.raises(ValueError):
+            module.author_pair(authoring, observed_at=now(authoring), remote_root=True)
+    else:
+        result = module.author_pair(authoring, observed_at=now(authoring), remote_root=True)
+        template = list(result["nodes"].values())[1]["template"]
+        assert template["execution"]["native"]["root_pin"]["owner"] == 0
+        if os.getuid() != 0:
+            with pytest.raises(ValueError):
+                prepare_template(template)
+    assert canonical(authoring) == before
+
+
 @pytest.fixture
 def authoring(preparation):
     result = copy.deepcopy(preparation)

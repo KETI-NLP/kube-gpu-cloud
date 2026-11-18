@@ -106,10 +106,12 @@ def _sandbox_opaque(value):
     return sandbox_opaque_policy(raw)
 
 
-def _pin(value, *, parent=False):
+def _pin(value, *, parent=False, owner_uid=None):
     shape(value, "device inode owner mode")
     check(all(type(v) is int and v >= 0 for v in value.values()))
-    check(value["inode"] > 0 and value["owner"] == os.getuid())
+    check(
+        value["inode"] > 0 and value["owner"] == (os.getuid() if owner_uid is None else owner_uid)
+    )
     check(stat.S_ISDIR(value["mode"]))
     if parent:
         return BundleParentPin(**value)
@@ -117,7 +119,7 @@ def _pin(value, *, parent=False):
     return DirectoryPin(**value)
 
 
-def _layout(value):
+def _layout(value, *, owner_uid=None):
     shape(
         value,
         "directory directory_pin source_root source_root_pin launch_root launch_root_pin bundle_root bundle_root_pin",
@@ -126,7 +128,9 @@ def _layout(value):
     for name in ("directory", "source_root", "launch_root", "bundle_root"):
         path_parts(value[name])
         fields[name] = value[name]
-        fields[name + "_pin"] = _pin(value[name + "_pin"], parent=name == "bundle_root")
+        fields[name + "_pin"] = _pin(
+            value[name + "_pin"], parent=name == "bundle_root", owner_uid=owner_uid
+        )
     check(
         len({fields[name] for name in ("directory", "source_root", "launch_root", "bundle_root")})
         == 4
@@ -158,7 +162,7 @@ def _rpc_policy(target, raw):
     )
 
 
-def _rpc_inputs(rpc, *, pod_uid, device_uuids=None, identity_pending=False):
+def _rpc_inputs(rpc, *, pod_uid, device_uuids=None, identity_pending=False, owner_uid=None):
     """Pure original RPC policy checks; no member lookup, file or native I/O.
 
     A caller-selected Pod UID is only a deny-only declaration here. Actual
@@ -214,7 +218,7 @@ def _rpc_inputs(rpc, *, pod_uid, device_uuids=None, identity_pending=False):
             )
         path_parts(rpc["path"])
         check(len(rpc["path"].encode()) <= 107)
-        _pin(rpc["parent_pin"])
+        _pin(rpc["parent_pin"], owner_uid=owner_uid)
         check(type(rpc["timeout"]) in {int, float} and 0 < rpc["timeout"] <= 60)
         sandbox_raw = None if deferred_run else _bytes(rpc["sandbox_request_base64"], MAX_WIRE)
         wires = [] if deferred_run else [(sandbox_raw, "sandbox_request_sha256")]
@@ -232,7 +236,7 @@ def _rpc_inputs(rpc, *, pod_uid, device_uuids=None, identity_pending=False):
             check(deferred and rpc.get("request_custody") == CRI_CUSTODY)
             approved = _opaque(rpc["create_opaque_base64"])
             normalized = (
-                approved_residue(approved, rpc["termination_mount"])
+                approved_residue(approved, rpc["termination_mount"], owner_uid=owner_uid)
                 if identity_pending
                 else residue(approved, rpc["termination_mount"], pod_uid, approved=True)
             )
@@ -261,16 +265,17 @@ def _rpc_inputs(rpc, *, pod_uid, device_uuids=None, identity_pending=False):
         raise GPUHostExecutionError() from None
 
 
-def _independent_inputs(value, *, pod_uid, identity_pending=False):
+def _independent_inputs(value, *, pod_uid, identity_pending=False, owner_uid=None):
     """Same static checks before member resolution, without a fabricated target.
 
     Caller supplies a detached, shape-checked declaration/resource plan. This
     opens no file/socket or member/native provider and returns no authority.
     Binding, current graph, lease and effect-time checks remain in inputs/start.
     """
-    source_inputs(value["source"])
+    check(owner_uid is None or identity_pending and type(owner_uid) is int and owner_uid == 0)
+    source_inputs(value["source"], owner_uid=owner_uid)
     permission = value["permission"]
-    source_inputs(value["source"] | {"transport": permission})
+    source_inputs(value["source"] | {"transport": permission}, owner_uid=owner_uid)
     source_transport = value["source"]["transport"]
     check(all(permission[n] == source_transport[n] for n in ("server", "ca_file", "ca_sha256")))
     check(permission.get("connect_address") == source_transport.get("connect_address"))
@@ -307,7 +312,7 @@ def _independent_inputs(value, *, pod_uid, identity_pending=False):
         path_parts(native[name])
     for name in ("binary_sha256", "anchor_sha256"):
         sha(native[name])
-    _pin(native["root_pin"])
+    _pin(native["root_pin"], owner_uid=owner_uid)
     CRINativeOptions.from_record(native["cri"])
     sandbox, gpu = value["sandbox"], value["gpu"]
     shape(
@@ -318,7 +323,7 @@ def _independent_inputs(value, *, pod_uid, identity_pending=False):
         gpu,
         "archive runtime_environment mapping mounts journal_directory key_file options_base64 layout",
     )
-    layouts = [_layout(sandbox["layout"]), _layout(gpu["layout"])]
+    layouts = [_layout(m["layout"], owner_uid=owner_uid) for m in (sandbox, gpu)]
     check(
         layouts[0].directory != layouts[1].directory
         and layouts[0].source_root != layouts[1].source_root
@@ -364,7 +369,7 @@ def _independent_inputs(value, *, pod_uid, identity_pending=False):
     approved_mounts(mounts, mapping, tuple(sorted(value["allocation_plan"]["device_uuids"])))
     shape(value["network"], "directory directory_pin")
     path_parts(value["network"]["directory"])
-    _pin(value["network"]["directory_pin"], parent=True)
+    _pin(value["network"]["directory_pin"], parent=True, owner_uid=owner_uid)
     caller = value["caller"]
     shape(caller, "shim_executable_sha256 shim_namespaces caller_executable_sha256 argv_prefix")
     sha(caller["shim_executable_sha256"])
@@ -387,6 +392,7 @@ def _independent_inputs(value, *, pod_uid, identity_pending=False):
         pod_uid=pod_uid,
         device_uuids=value["allocation_plan"]["device_uuids"],
         identity_pending=identity_pending,
+        owner_uid=owner_uid,
     )
     return mapping, sandbox_raw, template_raw, deferred_run, deferred
 

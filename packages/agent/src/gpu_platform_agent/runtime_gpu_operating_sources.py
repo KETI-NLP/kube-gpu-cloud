@@ -24,12 +24,12 @@ from gpu_platform_agent.runtime_release_source import inputs as source_inputs
 PROFILE = "runtime-gpu-original-operating-source/v1"
 
 
-def inputs(value):
+def inputs(value, *, owner_uid=None):
     value = json.loads(canonical(value))
     shape(value, "profile session_id source")
     check(value["profile"] == PROFILE)
     uuid(value["session_id"])
-    source_inputs(value["source"])
+    source_inputs(value["source"], owner_uid=owner_uid)
     return value
 
 

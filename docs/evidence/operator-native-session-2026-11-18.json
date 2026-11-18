@@ -1,0 +1,64 @@
+{
+  "date": "2026-11-18",
+  "base_commit": "72c159fc",
+  "local": {
+    "files": 23,
+    "unique_collected": 1022,
+    "unique_passed_across_final_runs": 1022,
+    "new_tests_subset": 18,
+    "first_passed": 1005,
+    "first_setup_errors": 17,
+    "first_junit_sha256": "b0f97c809ba6ec9893645d039676e055e3c34a3c539ae01ec9881826fb73e9e9",
+    "first_setup_error_cause": "Missing configured offline Go cache for termination-mount bridge",
+    "termination_mount_rerun_passed": 63,
+    "rerun_overlap_already_passed": 46,
+    "rerun_junit_sha256": "e79082728638a3f085ded5845692dce222a1e727212c005aec02eeb1c90b4179",
+    "fresh_tmp_postgresql_removed": true,
+    "whole_repository_regression_run": false,
+    "ruff_files": 14,
+    "mypy_modules": 4
+  },
+  "actual": {
+    "evidence_directory": ".local/regression-evidence/operator-native-environment-20261118.zbUgaqfV",
+    "approved_helper_reads": 4,
+    "nodes": {
+      "spark-6bd6": {
+        "kubelet_pid": 2215394,
+        "driver_version": "580.178.04",
+        "compute_libraries_verified": 5,
+        "layout_pins_verified": 29,
+        "memory_qos": false,
+        "environment_sha256": "1eca06f0a7d9e113cb61cba6c35c14f0892124a9b0984045b579cf4de836a76a",
+        "compute_sha256": "57ae7653f9a2aa26eba43cf5e1d85fbbc1dbbbba44d9fe8e3f8ed678375fe152"
+      },
+      "workstation1": {
+        "kubelet_pid": 1623817,
+        "driver_version": "610.43.02",
+        "compute_libraries_verified": 5,
+        "layout_pins_verified": 29,
+        "memory_qos": false,
+        "environment_sha256": "3af5b04421d755b7b5f48bbcd350749db37a60ea4bfff0484530db75ee99dfa6",
+        "compute_sha256": "a3b1755c1e5828a2bb030b4480acdabe2932f457c3ae7d78d0e719259891d499"
+      }
+    },
+    "each_kubelet_fields_sha256": "4b84ee19e227fe5b9623e7b4e63151394b89e078a8b881075419f8f21f7dcc08",
+    "host_writes": 0,
+    "actual_s1_gpu_workload_or_settlement_attempts": 0,
+    "actual_reservation_or_credit_mutations": 0
+  },
+  "preserved": {
+    "SQL_migrations_unchanged": 68,
+    "uv_lock_unchanged": true,
+    "original_documents_verified": 11,
+    "frozen_artifact_hashes_verified": 45,
+    "durable_original_hashes_verified": 92,
+    "retained_databases_not_started": 35,
+    "previous_audit_reference_hashes_verified": 39
+  },
+  "remaining": [
+    "Read and wire current infrastructure, source, image assets, and the paired observer",
+    "Connect existing credential issuer, fresh kubelet identity check, and real operator terminal",
+    "Prepare current scope and placement then run pre-reservation S1, same LWS GPU, return and settlement",
+    "Complete P2 and P3 release acceptance"
+  ]
+}
