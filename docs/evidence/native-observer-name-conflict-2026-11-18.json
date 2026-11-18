@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-18",
+  "source_base_commit": "9898178f",
+  "attempt": {
+    "deployment_id": "ea38a3ea-da3a-40e4-b3ee-3690f5046c6b",
+    "placement_id": "997571b5-d3d2-480b-949a-cc11a5fd3208",
+    "group_id": "c9bc9504-09a2-4a13-9852-b0c3743fcecd",
+    "attempt_id": "645f49b5-2961-4a45-8a8d-0a7d44befc69",
+    "lws_uid": "54356dbd-6cf0-49af-bcc1-9de8f648a337",
+    "pre_reservation_s1_responses": 2,
+    "scheduled_members": 2,
+    "source_registration_responses": 2,
+    "source_catalog_authenticated_empty": 2,
+    "observer_create_intents": 0,
+    "native_runtime_attempts": 0,
+    "original_child_exit_codes": [0, 0],
+    "original_s1_total_bytes": 24576,
+    "start_before": "2026-11-18T10:26:51.464Z",
+    "group_state": "ApiAbsent",
+    "deployment_state": "ExecutionUnknown"
+  },
+  "incident": {
+    "id": "c9204add-8ce1-4a37-86b3-89113c46f29d",
+    "custody_id": "752bbfc1-9e36-4672-9dd3-402b217ca4fb",
+    "custody_state": "ForensicReferencesRetained",
+    "state": "AwaitingFencing",
+    "hold_state": "Unknown",
+    "held_microcredits": 1020,
+    "physical_return_verified": false,
+    "normal_settlement_verified": false
+  },
+  "historical_observers": {
+    "namespace": "gpu-platform-pilot-system-v0201",
+    "source_ids": [
+      "a7b6d911-4f15-4a44-8081-499e9459eddb",
+      "2945fc6b-6410-4b48-8835-a4b451181dd3"
+    ],
+    "matching_node_account_uids": [
+      "bf74421d-ed2e-4d27-a0ad-f53f859bed43",
+      "85c9fa0d-ecc1-4b78-a2f8-85d8f43a1e62"
+    ],
+    "terminal_pods": 2,
+    "matching_coordinator_restore_receipts": 2,
+    "trial_namespace": "Absent",
+    "full_terminal_logs_retained": 4,
+    "verified_uid_cleanup_plan_objects": 14,
+    "deleted_objects": 0
+  },
+  "implementation": {
+    "node_service_account_conflict_checked_before_admission": true,
+    "created_object_inventory_still_checks_current_name_and_uid": true,
+    "known_uid_observer_terminal_can_be_read_after_trial_namespace_absence": true,
+    "live_ready_requires_current_trial_namespace": true
+  },
+  "tests": {
+    "focused_files": 4,
+    "focused_passed": 251,
+    "full_suite_collected": 37358,
+    "full_suite_executed": false,
+    "protected_inputs_verified": true
+  }
+}

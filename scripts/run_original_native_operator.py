@@ -31,7 +31,10 @@ from scripts.runtime_operator_credentials import BootstrapIssuer, check_ca, requ
 from scripts.runtime_operator_execution_current import ExecutionCurrent
 from scripts.runtime_operator_native_session import OriginalNativeOperatorSession, check
 from scripts.runtime_paired_observation_prepare import PairedObservationPreparation
-from scripts.runtime_scheduled_observer_factory import ScheduledObserverFactory
+from scripts.runtime_scheduled_observer_factory import (
+    ObserverServiceAccountConflict,
+    ScheduledObserverFactory,
+)
 
 COMMANDS = (
     "authenticate bootstrap observe-s1 admit progress observe-originals stop observe-stop "
@@ -495,10 +498,27 @@ def main(argv=None):
                         "status",
                     }:
                         print(json.dumps(result), flush=True)
+                except ObserverServiceAccountConflict as error:
+                    print(
+                        json.dumps(
+                            {
+                                "action": action,
+                                "state": "ObserverServiceAccountConflict",
+                                "node_uid": error.node_uid,
+                            }
+                        ),
+                        flush=True,
+                    )
                 except (Exception, KeyboardInterrupt):
                     print(
                         json.dumps({"action": action, "state": "RejectedOrUncertain"}), flush=True
                     )
+    except ObserverServiceAccountConflict as error:
+        print(
+            json.dumps({"state": "ObserverServiceAccountConflict", "node_uid": error.node_uid}),
+            flush=True,
+        )
+        return 2
     except (Exception, KeyboardInterrupt):
         print(json.dumps({"state": "OperatorSetupRejectedOrTerminated"}), flush=True)
         return 2

@@ -1327,8 +1327,8 @@ def _target_snapshot(api, target, expected_runtime, *, require_verified=True, cl
     if target.get("contract") == "gpu-platform-nri-s1-pilot-target/v3":
         safe["architecture"] = architecture
     if cleanup_only:
-        # Only known-UID API cleanup may outlive the diagnostic workload namespace.
-        # This does not relax creation, observation, host recovery or authority checks.
+        # Only known-UID API cleanup and its terminal read may outlive the workload namespace.
+        # Live Ready, creation, host recovery and authority checks keep their own scope.
         safe["trial_namespace_state"] = (
             "Absent"
             if trial is None
@@ -2081,6 +2081,7 @@ def observe_session_ready(api, journal, *, expected_subject, expected_event_head
 
 
 def observe_session(api, journal, *, expected_subject, expected_event_head=None):
+    """Read the original observer terminal in the pinned system namespace."""
     check(
         expected_subject == journal.header["expected_subject"],
         "LiveSessionLifecycleSubjectChanged",
@@ -2092,7 +2093,9 @@ def observe_session(api, journal, *, expected_subject, expected_event_head=None)
         state["current"] is not None and state["terminal"] is None and not state["delete_intent"],
         "LiveSessionLifecycleSessionObserveStateInvalid",
     )
-    before, before_digest = _target_snapshot(api, journal.target, journal.expected_runtime)
+    before, before_digest = _target_snapshot(
+        api, journal.target, journal.expected_runtime, cleanup_only=True
+    )
     _authority(api, expected_subject, verb="get", item=journal.plan[SESSION_INDEX])
     _authority(
         api,
@@ -2107,7 +2110,9 @@ def observe_session(api, journal, *, expected_subject, expected_event_head=None)
     check(safe["uid"] == state["current"]["uid"], "LiveSessionLifecycleUIDChanged")
     phase = pod.get("status", {}).get("phase")
     if phase not in {"Succeeded", "Failed"}:
-        after, after_digest = _target_snapshot(api, journal.target, journal.expected_runtime)
+        after, after_digest = _target_snapshot(
+            api, journal.target, journal.expected_runtime, cleanup_only=True
+        )
         check(
             before == after and before_digest == after_digest, "LiveSessionLifecycleTargetChanged"
         )
@@ -2119,7 +2124,9 @@ def observe_session(api, journal, *, expected_subject, expected_event_head=None)
         }
     coordinator_final = _coordinator_final(api, journal, pod)
     if coordinator_final is None:
-        after, after_digest = _target_snapshot(api, journal.target, journal.expected_runtime)
+        after, after_digest = _target_snapshot(
+            api, journal.target, journal.expected_runtime, cleanup_only=True
+        )
         check(
             before == after and before_digest == after_digest, "LiveSessionLifecycleTargetChanged"
         )
@@ -2266,7 +2273,9 @@ def observe_session(api, journal, *, expected_subject, expected_event_head=None)
         "allocation_or_fence_authority": False,
         "accounting_or_credit_authority": False,
     }
-    after, after_digest = _target_snapshot(api, journal.target, journal.expected_runtime)
+    after, after_digest = _target_snapshot(
+        api, journal.target, journal.expected_runtime, cleanup_only=True
+    )
     check(before == after and before_digest == after_digest, "LiveSessionLifecycleTargetChanged")
     check(
         journal.record_terminal(
@@ -2714,7 +2723,10 @@ def run_lifecycle_step(
         config = PilotTLSConfig(journal.target, ca_file=ca_file, token_file=token_file)
         api = transport_factory(config)
         transport = verify_transport_target(
-            api, journal.target, journal.expected_runtime, cleanup_only=action == "DeleteNext"
+            api,
+            journal.target,
+            journal.expected_runtime,
+            cleanup_only=action in {"ObserveSession", "DeleteNext"},
         )
         functions = {
             "CreateNext": create_next_object,

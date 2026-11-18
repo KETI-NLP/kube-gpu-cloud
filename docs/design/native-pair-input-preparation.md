@@ -1,5 +1,29 @@
 # 현재 실행 선언을 원래 SSH pair에 연결하기
 
+## 2026-11-18 관측 계정의 예약 전 확인과 종료 관측
+
+새 시도 `645f49b5`에서 두 S1, 같은 LWS `54356dbd`의 두 Pod 배치, 노드별 source 등록을 확인했다.
+첫 Kubernetes 관측기 객체를 계획하는 단계에서 두 노드의 고정 ServiceAccount 이름이 점유돼 있었다.
+현재 source의 읽기 전용 응답과 두 새 수명 저널에서 Kubernetes 생성 요청이 없었음을 대조했다.
+기존 계정의 원래 Pod·ClusterRoleBinding과 UID는 11월 8일 관측기 저널에 일치했다.
+두 예전 소켓 coordinator의 원래 복구 영수증과 종료 로그를 보존했다.
+
+`ScheduledObserverFactory.preflight`는 기존 HTTPS와 대상의 UID 검사를 거친 뒤 각 노드의 고정 계정을
+정확한 이름으로 조회한다. 현재 객체가 있으면 `ObserverServiceAccountConflict`와 노드 UID를 보고한다.
+`--check`, bootstrap, 예약의 preflight에 모두 적용된다. 이후에는 기존 생성 직전 inventory 검사가
+경합이나 다른 객체의 상태 변화를 검사한다.
+
+예전 관측기는 별도 시스템 namespace에 있고 그 실행 구역은 사라졌다. 기존 UID를 사용하는
+`ObserveSession`에서도 정리 전용 target 대조를 사용한다. 양쪽 target snapshot과 원래 Pod UID,
+현재 GET·로그 권한, 원래 coordinator의 복구 로그를 검사한 뒤 종료 기록을 수명 저널에 남긴다.
+생성 및 live Ready는 현재 실행 구역을 계속 요구한다.
+
+운영자 SSH는 kubelet을 교체하는 동안 원래 노드 프로세스와 통신하는 개발 검증 경로다.
+호스트의 sudo 인증과 중앙 Kubernetes 제어가 각각 필요하고, 현 운영자 CLI에는 확인을 수동으로
+입력하는 단계가 있다. 제품 정상 경로는 설치 때 승인된 제한된 노드 실행 주체로 해당 호스트 작업을
+호출하고, 중앙에서 같은 실행 ID의 관측과 종료를 이어 갈 수 있어야 한다.
+[실행과 검증](../evidence/native-observer-name-conflict-2026-11-18.json)
+
 ## 2026-11-18 공식 사고 복구와 원래 세션의 종료 제어
 
 사고 `765a42e9`의 원래 S1 두 파일은 운영자 별도 읽기와 기존 helper에서 노드별 6개 파일 전체가 일치했다.

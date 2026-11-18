@@ -1050,6 +1050,52 @@ def test_session_terminal_is_api_evidence_not_socket_restore(tmp_path):
     journal.close()
 
 
+def test_reviewed_terminal_read_unlocks_known_uid_cleanup_after_trial_disappears(
+    tmp_path, monkeypatch
+):
+    _target, _source, options, plan, directory, journal = setup(tmp_path)
+    api = API(journal.target)
+    create_to_stage(api, journal)
+    stage_terminal(api, journal)
+    observe_stage(api, journal)
+    create_session(api, journal)
+    session_terminal(api, journal)
+    del api.namespaces[journal.target["trial_namespace"]]
+    head = journal.snapshot()["event_head"]
+    journal.close()
+    api.calls.clear()
+    api.scope_verified = False
+    monkeypatch.setattr(lifecycle, "PilotTLSConfig", lambda *args, **kwargs: object())
+
+    result = lifecycle.run_lifecycle_step(
+        directory,
+        plan,
+        options,
+        SUBJECT,
+        ca_file="/private/ca",
+        token_file="/private/token",
+        expected_event_head=head,
+        action="ObserveSession",
+        transport_factory=lambda _config: api,
+    )
+
+    assert result["result"]["terminal_observed"] is True
+    assert result["cluster_mutation_performed"] is False
+    assert result["socket_restore_verified"] is False
+    assert result["accounting_or_credit_authority"] is False
+    assert all(
+        method in {"GET", "LOG"}
+        or (
+            method == "POST"
+            and path in {lifecycle.SELF_SUBJECT_REVIEW, lifecycle.SELF_SUBJECT_ACCESS_REVIEW}
+        )
+        for method, path in api.calls
+    )
+    journal = reopen(options, plan, directory, read_only=True)
+    assert len(journal.cleanup_plan()) == 7
+    journal.close()
+
+
 def test_session_cleanup_waits_for_coordinator_final_restore_report(tmp_path):
     _target, _source, _options, _plan, _directory, journal = setup(tmp_path)
     api = API(journal.target)

@@ -40,6 +40,12 @@ def check(value):
         raise ValueError("ScheduledObservationFactoryRejected")
 
 
+class ObserverServiceAccountConflict(ValueError):
+    def __init__(self, node_uid):
+        super().__init__("ObserverServiceAccountConflict")
+        self.node_uid = node_uid
+
+
 CAPTURE_DRAIN_SECONDS = 120
 
 
@@ -283,6 +289,15 @@ class ScheduledObserverFactory:
                 check(nri._target_snapshot(cfg["api"], target, cfg["runtime"]) == before)
             else:
                 nri.verify_transport_target(cfg["api"], target, cfg["runtime"])
+            account = dict(
+                kind="ServiceAccount",
+                metadata=dict(
+                    name=renderer.observer_service_account(target, renderer.NODE_SCOPED_IDENTITY),
+                    namespace=target["system_namespace"],
+                ),
+            )
+            if nri._get_optional(cfg["api"], account) is not None:
+                raise ObserverServiceAccountConflict(uid)
             check(cfg["helper"]["node"] == target["node"])
             check(cfg["helper"]["host_root_mount_read_only"] is True)
         if self.support_capacity is not None:

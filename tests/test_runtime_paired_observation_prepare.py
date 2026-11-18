@@ -129,6 +129,31 @@ def prepare(p):
     p.value.prepare(p.s.group, p.s.pods, p.s.boots)
 
 
+@pytest.mark.parametrize("index", [0, 1])
+def test_preflight_rejects_an_existing_node_observer_account_before_registration(prepared, index):
+    p = prepared
+    uid = list(p.nodes)[index]
+    cfg = p.nodes[uid]
+    api = cfg["api"]
+    target = api.target
+    renderer = factory_module.renderer
+    name = renderer.observer_service_account(target, renderer.NODE_SCOPED_IDENTITY)
+    path = f"/api/v1/namespaces/{target['system_namespace']}/serviceaccounts/{name}"
+    existing = {"kind": "ServiceAccount", "metadata": {"name": name, "uid": str(uuid4())}}
+    api.objects[path] = existing
+
+    with pytest.raises(factory_module.ObserverServiceAccountConflict) as error:
+        p.value.preflight()
+
+    assert error.value.node_uid == uid
+    assert api.objects[path] == existing
+    assert all(method == "GET" for cfg in p.nodes.values() for method, _ in cfg["api"].calls)
+    assert p.calls == [] and p.factory.built == set() and p.factory.retained == {}
+    assert list(p.factory.directory.iterdir()) == []
+    assert not query(p.h, "SELECT * FROM control.observation_sources")
+    assert not query(p.h, "SELECT * FROM control.ledger")
+
+
 def test_scheduled_pair_pins_same_group_deadline_budget_into_both_lifetimes(prepared):
     p = prepared
     prepare(p)
