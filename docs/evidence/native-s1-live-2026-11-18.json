@@ -1,0 +1,138 @@
+{
+  "basis": "d1853b32",
+  "date": "2026-11-18",
+  "actual_pilot": {
+    "pre_reservation": {
+      "deployment_id": "01dd10f8-e130-4548-8f7c-86a4c06de8e7",
+      "state": "Draft",
+      "revision": 1,
+      "reservation_created": false,
+      "same_operator_terminal": true,
+      "s1_received": [
+        {
+          "node": "spark-6bd6",
+          "node_uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+          "ready_originals_sha256": "211b2dd553a08d09098179f3d011d390f1ab6cf3a76dcb2cf14256d815e848a7",
+          "received_at": "2026-11-18T16:25:53+09:00"
+        },
+        {
+          "node": "workstation1",
+          "node_uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+          "ready_originals_sha256": "9a03f286254400603f2bb7bc0eedd07768f800fb7bb5605aa42961f909d03d31",
+          "received_at": "2026-11-18T16:25:53+09:00"
+        }
+      ],
+      "observation_reply_sha256": "378a24f89bc6f4b0ef008af67fb950d356b30ed7cf3cb60d15ab90361f151f8a"
+    },
+    "admitted": {
+      "scope_id": "215eb83f-c978-47ed-b244-914b38898f2f",
+      "placement_id": "df2ed691-4848-4022-9d08-8e07c249ad42",
+      "id": "2324685a-a4fb-4f9a-b52e-fb8dbecf0713",
+      "attempt_id": "bf6a7ce6-0bb9-491b-9d5f-f30112509820",
+      "lws_uid": "67ce8e1a-0aac-4358-9926-b22d20368aca",
+      "state": "Submitted",
+      "start_before": "2026-11-18T07:35:24.508000+00:00",
+      "deadline": "2026-11-18T07:36:24.508000+00:00",
+      "scheduled_pods": [
+        {
+          "uid": "073dd9bd-495f-4617-bb3e-f867b8149085",
+          "node": "workstation1",
+          "phase": "Pending",
+          "container_state": "ContainerCreating",
+          "type_meta_omitted": true
+        },
+        {
+          "uid": "47a7f2ea-6213-466a-bae7-275f1033115f",
+          "node": "spark-6bd6",
+          "phase": "Pending",
+          "container_state": "ContainerCreating",
+          "type_meta_omitted": true
+        }
+      ],
+      "sandbox_event": "No runtime for gpu-platform-scoped is configured",
+      "pod_list_sha256": "79e0228f096c966659ac1f6dcfa8d8a7b750df82db9a0aaaf0d3a523c85a790d"
+    },
+    "failure": {
+      "phase": "awaiting-members",
+      "failed_action": "progress",
+      "observers_prepared": 0,
+      "native_binds": 0,
+      "native_activations": 0,
+      "native_frontend_starts": 0,
+      "invocations_sent_by_verifier": 0,
+      "operator_stop_key_valid": false,
+      "operator_stop_api_request_sent": false,
+      "same_admission_reissued": false
+    },
+    "recovery": {
+      "official_cas_stop_count": 1,
+      "accepted_stop_state": "Stopping",
+      "accepted_stop_revision": 5,
+      "central_deployment_state": "ExecutionUnknown",
+      "central_deployment_revision": 6,
+      "central_group_state": "ApiAbsent",
+      "original_terminal_reply_sha256": "efebe815cdf297acbb120768c386b1ae0d95c6661ff2d8acf4aa931307d4ad07",
+      "exit_codes_confirmed_by_reply_hash": [
+        0,
+        0
+      ],
+      "original_structured_terminal_artifact_retained": false,
+      "incident_id": "765a42e9-3bee-474e-8fcb-2e0c81c28a4f",
+      "incident_state": "AwaitingFencing",
+      "incident_request_revision": 1,
+      "incident_current": true,
+      "same_attempt_retired": true,
+      "launch_quarantine_blocked": true,
+      "quarantined_node_count": 2,
+      "hold": {
+        "state": "Unknown",
+        "initial_microcredits": "1020",
+        "unconsumed_microcredits": "1020",
+        "finalized_microcredits": "0"
+      },
+      "reservation_state": "Unknown",
+      "release_verified": false,
+      "usage_report_published": false,
+      "physical_return_verified": false,
+      "settlement_verified": false,
+      "official_recovery_readback": {
+        "custody_present": false,
+        "pre_native_probe_current": false,
+        "resolution_status": 409,
+        "resolution_code": "ServingIncidentMaintenanceChanged"
+      }
+    }
+  },
+  "local_replay_of_retained_live_inputs": {
+    "admission_manifest_sha256": "a5c1e2e4b8c73ac3da496b80c8a413c7119ea3931deb2196e2376268d9949035",
+    "fixed_member_count": 2,
+    "group_id": "2324685a-a4fb-4f9a-b52e-fb8dbecf0713",
+    "native_or_source_effects": false,
+    "old_reader_failure": "KeyError: apiVersion",
+    "raw_podlist_sha256": "79e0228f096c966659ac1f6dcfa8d8a7b750df82db9a0aaaf0d3a523c85a790d",
+    "retained_live_inputs_replayed_locally": true
+  },
+  "local_regression": {
+    "related_files": 11,
+    "related_collected": 446,
+    "related_passed": 446,
+    "related_failures": 0,
+    "related_errors": 0,
+    "related_skipped": 0,
+    "related_warnings": 4,
+    "related_elapsed_seconds": 594.4,
+    "postgresql_fixture": "fresh /tmp Unix socket, stopped and removed",
+    "ruff_check_and_format_passed": true,
+    "mypy_passed": true,
+    "full_repository_collection_performed": true,
+    "full_repository_collected": 37352,
+    "full_repository_collection_errors": 0,
+    "full_repository_collection_python": "system 3.12.3 with pidfd_open",
+    "full_repository_execution_performed": false
+  },
+  "next": [
+    "Recover this exact incident through existing source and independent review using preserved original records and fresh host evidence.",
+    "Validate corrected member handling, both observers and same-LWS GPU execution, release and nonzero settlement on a fresh approved placement.",
+    "Complete P2 installed user journey and P3 recovery, fixed release candidate and full regression."
+  ]
+}

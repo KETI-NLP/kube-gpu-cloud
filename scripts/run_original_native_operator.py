@@ -15,7 +15,7 @@ from gpu_platform_agent.strict_json import decode_json
 from gpu_platform_client.client import Client
 from gpu_platform_client.loopback_tls import LoopbackTLSTransport, pinned_context
 from gpu_platform_evidence import canonical, digest
-from gpu_platform_evidence.node_observation import shape
+from gpu_platform_evidence.node_observation import shape, uuid
 
 from scripts.author_original_native_template import PROFILE as AUTHOR_PROFILE
 from scripts.author_original_native_template import author_pair
@@ -75,6 +75,23 @@ def token(path):
     value = private(path, 65536).decode("ascii").removesuffix("\n")
     check(value and all(33 <= ord(char) <= 126 for char in value))
     return value
+
+
+def read_namespaced_pods(read, namespace):
+    """Inherit omitted TypeMeta from the authenticated core-v1 PodList envelope."""
+    response = read(f"/api/v1/namespaces/{namespace}/pods")
+    check(type(response) is dict)
+    check(response.get("apiVersion") == "v1" and response.get("kind") == "PodList")
+    metadata = response.get("metadata")
+    check(type(metadata) is dict and metadata.get("continue", "") == "")
+    items = response.get("items")
+    check(type(items) is list)
+    pods = []
+    for item in items:
+        check(type(item) is dict)
+        check(item.get("apiVersion", "v1") == "v1" and item.get("kind", "Pod") == "Pod")
+        pods.append({"apiVersion": "v1", "kind": "Pod", **item})
+    return pods
 
 
 def client(config, bearer):
@@ -255,6 +272,8 @@ def configured(config, directory, stack):
         config,
         "declaration management_plan management_sha256 central gateway generation credentials observer admission",
     )
+    shape(config["admission"], "keys policy route_pins policy_hashes stop_key")
+    uuid(config["admission"]["stop_key"])
     declaration = config["declaration"]
     if declaration["profile"] == AUTHOR_PROFILE:
         declaration = author_pair(declaration, observed_at=datetime.now(UTC), remote_root=True)
@@ -268,7 +287,6 @@ def configured(config, directory, stack):
     observer = config["observer"]
     shape(observer, "product product_ca_file product_ca_sha256 nodes")
     shape(observer["product"], "namespace namespace_uid api_selector")
-    shape(config["admission"], "keys policy route_pins policy_hashes stop_key")
     first = next(iter(declaration["nodes"].values()))
     placement = first["placement"]
     runtime = placement["runtime"]
@@ -336,7 +354,7 @@ def configured(config, directory, stack):
 
     def read_pods(ns):
         check(ns == namespace)
-        return kube.get("/api/v1/namespaces/" + ns + "/pods")["items"]
+        return read_namespaced_pods(kube.get, ns)
 
     def read_lws(ns, name):
         check(ns == namespace)

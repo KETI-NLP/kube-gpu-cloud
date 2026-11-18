@@ -155,6 +155,42 @@ def test_pair_pending_reply_repolls_same_originals_without_resend(factory, tmp_p
     assert all(r["terminal_exit_code"] == 0 for r in driver.observe_closed().values())
 
 
+def test_same_pair_retains_terminal_once_only_after_both_exits(pilot, monkeypatch):
+    p = pilot
+    bootstrap(p)
+    p.driver.close()
+    for node in p.nodes:
+        node.child.wait(timeout=5)
+    port = p.nodes[0].start.port
+    observe = port.observe_closed
+    pending = True
+
+    def observe_first():
+        row = observe()
+        row["record"]["unexpected_detail"] = "TEST-private-only-output"
+        if pending:
+            row["terminal_exit_code"] = None
+        return row
+
+    monkeypatch.setattr(port, "observe_closed", observe_first)
+    assert any(row["terminal_exit_code"] is None for row in p.driver.observe_closed().values())
+    pattern = "*-original-terminals-observed.json"
+    assert not list(p.root.glob(pattern))
+    pending = False
+    p.driver.observe_closed()
+    (receipt,) = p.root.glob(pattern)
+    original = receipt.read_bytes()
+    assert b"TEST-private-only-output" not in original
+    assert (receipt.stat().st_mode & 0o777) == 0o600
+    results = json.loads(original)
+    assert set(results) == set(p.driver.startups)
+    assert all(row["record"]["original_FDs_closed"] for row in results.values())
+    assert all(row["terminal_exit_code"] == 0 for row in results.values())
+    assert not any(row["GPU_return_or_settlement"] for row in results.values())
+    p.driver.observe_closed()
+    assert list(p.root.glob(pattern)) == [receipt] and receipt.read_bytes() == original
+
+
 def test_legacy_ready_never_begins_new_admission(factory, tmp_path, monkeypatch):
     nodes = [factory(legacy=True), factory()]
     observer = SimpleNamespace(

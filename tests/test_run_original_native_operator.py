@@ -4,10 +4,13 @@ import copy
 import io
 from datetime import UTC, datetime, timedelta
 from types import SimpleNamespace
+from uuid import uuid4
 
 import pytest
+from test_runtime_submitted_members import submitted as submitted
 
 from scripts import run_original_native_operator as tool
+from scripts.runtime_first_kubelet import submitted_members
 from scripts.runtime_operator_credentials import BootstrapIssuer
 
 
@@ -186,7 +189,8 @@ def test_terminal_uses_same_driver_and_requires_original_close():
         user_serving_spec=lambda _: {"draft": {"name": "TEST"}},
         serving_deployment=lambda _: {"revision": 7},
     )
-    admission = dict(keys={}, policy={}, policy_hashes={}, route_pins={}, stop_key="stop")
+    stop_key = str(uuid4())
+    admission = dict(keys={}, policy={}, policy_hashes={}, route_pins={}, stop_key=stop_key)
     network = object()
     t = tool.Terminal(
         session,
@@ -209,13 +213,63 @@ def test_terminal_uses_same_driver_and_requires_original_close():
     t.step("stop")
     assert t.driver is start and calls[0][0] == "admit" and calls[1][0] == "progress"
     assert calls[0][2]["network"] is network
-    assert calls[2] == ("stop", (owner, 7, "stop"), {})
+    assert calls[2] == ("stop", (owner, 7, stop_key), {})
     with pytest.raises(ValueError):
         t.step("admit")
     with pytest.raises(ValueError):
         t.step("sh")
     t.step("observe-closed")
     assert t.step("exit") is None
+
+
+def test_live_podlist_type_metadata_reaches_the_existing_member_check(submitted):
+    group, pods, boots = submitted
+    raw = [{k: v for k, v in pod.items() if k not in {"kind", "apiVersion"}} for pod in pods]
+    response = dict(apiVersion="v1", kind="PodList", metadata={}, items=raw)
+    namespace = group["binding"]["namespace"]
+
+    def read(path):
+        assert path == f"/api/v1/namespaces/{namespace}/pods"
+        return response
+
+    assert submitted_members(group, tool.read_namespaced_pods(read, namespace), boots) == (
+        submitted_members(group, pods, boots)
+    )
+    assert all("apiVersion" not in item and "kind" not in item for item in raw)
+    raw[0]["metadata"]["namespace"] = "other-namespace"
+    with pytest.raises(ValueError):
+        submitted_members(group, tool.read_namespaced_pods(read, namespace), boots)
+
+
+@pytest.mark.parametrize(
+    "override",
+    [
+        {"kind": "List"},
+        {"apiVersion": "apps/v1"},
+        {"metadata": {"continue": "next-page"}},
+        {"items": [{}, {"kind": "Node"}]},
+        {"items": [{"apiVersion": "apps/v1"}]},
+        {"items": [{"apiVersion": None}]},
+        {"items": [None]},
+    ],
+)
+def test_podlist_rejects_an_incomplete_or_conflicting_response(override):
+    response = dict(apiVersion="v1", kind="PodList", metadata={}, items=[])
+    response.update(override)
+    with pytest.raises(ValueError):
+        tool.read_namespaced_pods(lambda _: response, "test-scope")
+
+
+def test_stop_key_is_checked_before_other_configuration_or_live_actions():
+    stop_key = "native-stop-" + str(uuid4())
+    config = dict.fromkeys(
+        "declaration management_plan management_sha256 central gateway generation credentials observer admission".split()
+    )
+    config["admission"] = dict(
+        keys={}, policy={}, policy_hashes={}, route_pins={}, stop_key=stop_key
+    )
+    with pytest.raises(ValueError):
+        tool.configured(config, None, None)
 
 
 def test_check_mode_works_without_a_tty_and_run_fails_before_setup(monkeypatch, capsys):

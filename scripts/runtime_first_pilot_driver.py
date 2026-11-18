@@ -36,6 +36,17 @@ OBSERVER_PROGRESS = frozenset(
         "PublisherObjectsCurrent",
     }
 )
+TERMINAL_FLAGS = (
+    "original_FDs_closed",
+    "original_namespace_restored",
+    "bootstrap_journal_prepared",
+    "no_runtime_attempt",
+    "no_S1_or_GPU_effects",
+    "normal_route_restoration_checked",
+    "private_credentials_removed",
+    "native_root_preserved",
+    "authority",
+)
 
 
 class FirstPilotDriver:
@@ -66,6 +77,7 @@ class FirstPilotDriver:
         self.admission_attempted = False
         self.pair_bootstrap_attempted = False
         self.closed = False
+        self.closure_retained = False
         self.progressing = False
         self.index = 0
         self._save(
@@ -87,17 +99,17 @@ class FirstPilotDriver:
             self.evidence_pin,
         )
 
-    def _owner(self):
+    def _owner(self, *, allow_closed=False):
         check(
-            not self.closed
+            (allow_closed or not self.closed)
             and self.pid == os.getpid()
             and self.tid == threading.get_native_id()
             and self.pin == self._policy()
         )
         current_directory(self.directory, self.evidence_pin)
 
-    def _save(self, event, value):
-        self._owner()
+    def _save(self, event, value, *, allow_closed=False):
+        self._owner(allow_closed=allow_closed)
         self.index += 1
         _write_new(
             self.directory / (str(self.index).zfill(5) + "-" + event + ".json"),
@@ -365,10 +377,23 @@ class FirstPilotDriver:
         self.closed = True
 
     def observe_closed(self):
-        check(
-            self.closed
-            and self.pid == os.getpid()
-            and self.tid == threading.get_native_id()
-            and self.pin == self._policy()
-        )
-        return {uid: s.port.observe_closed() for uid, s in self.startups.items()}
+        self._owner(allow_closed=True)
+        check(self.closed)
+        result = {uid: s.port.observe_closed() for uid, s in self.startups.items()}
+        if not self.closure_retained and all(
+            type(row["terminal_exit_code"]) is int and row["terminal_exit_code"] == 0
+            for row in result.values()
+        ):
+            terminals = {}
+            for uid, row in result.items():
+                record = row["record"]
+                flags = {name: record[name] for name in TERMINAL_FLAGS if name in record}
+                check(all(type(value) is bool for value in flags.values()))
+                terminals[uid] = dict(
+                    record=dict(event=record["event"], **flags),
+                    terminal_exit_code=0,
+                    GPU_return_or_settlement=False,
+                )
+            self._save("original-terminals-observed", terminals, allow_closed=True)
+            self.closure_retained = True
+        return result

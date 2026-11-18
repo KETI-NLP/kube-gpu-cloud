@@ -1,5 +1,31 @@
 # 현재 실행 선언을 원래 SSH pair에 연결하기
 
+## 2026-11-18 실제 S1 이후 멤버 조회와 중지 복구
+
+같은 운영자 TTY에서 `Draft1`의 미예약 상태, Spark·workstation1 두 S1, admission을 순서대로 관측했다.
+배치 `2324685a`가 제출됐고 LWS `67ce8e1a`의 두 Pod가 배정됐다. `progress`는 observer 준비나 native bind
+전에 멈췄다. Kubernetes 원본 응답의 `v1/PodList` 항목에 `apiVersion`과 `kind`가 없었다.
+두 Pod의 `ContainerCreating` 이벤트에는 scoped runtime 활성화 전의 handler 미등록이 기록됐다.
+
+운영자 CLI는 지정 namespace의 `v1/PodList`를 확인한 뒤 생략된 항목 타입만 `v1/Pod`로 채운다.
+목록에 후속 페이지가 있거나 항목 타입이 충돌하면 거절한다. 기존 멤버 selector가 namespace·rank·node·Pod UID를
+계속 검증한다. 보존한 당시 원본과 중앙 Group을 로컬에서 재생해 이전 `KeyError`와 수정 후 멤버 2개,
+같은 admission manifest 대조를 확인했다.
+
+`admission.stop_key`는 원래 stop 경로가 요구하는 소문자 canonical UUID다. `--check`와 본 실행에서
+다른 구성 작업 및 원격 접속 전에 검증한다. 이번 개인 준비 입력의 접두사 포함 키는 전송 전에 거절됐다.
+공식 API에서 현재 revision과 새 키로 같은 배치만 중지했고, 운영자 터미널의 원래 종료 응답 해시를 exit0 두 개와 대조했다.
+다음 실행부터 두 원래 child의 exit0을 함께 확인한 후 허용된 종료 필드를 비공개 증거 디렉터리에 1회 보존한다.
+같은 프로세스의 반복 조회는 원래 파일을 보존한다. 이번 live 실행의 확인 해시는 원래 구조화 종료 파일과 구별한다.
+
+중앙 `ExecutionUnknown6`/`ApiAbsent`와 Credit `Unknown`을 대조해 기존 사고 `765a42e9`를 접수했다.
+원래 attempt retirement와 두 노드 격리 상태다. 원래 raw S1·종료 자료의 출처와 같은 장치의 현재 근거를
+기존 기동 전 사고 경로에서 검증해야 한다. 실제 복구 조회의 custody는 비어 있고 probe는 현재성이 없으며,
+결정 조회는 `409 ServingIncidentMaintenanceChanged`를 반환했다. GPU 호출·물리 반환·비영 정산은 남아 있다.
+관련 11개 파일 **446개 수집·446개 통과**, 전체 저장소 **37,352개 수집**을 확인했다. 관련 회귀의
+PostgreSQL은 새 `/tmp` fixture로 실행한 뒤 종료했다. 실제 관측기 기동과 전체 테스트 실행은 남아 있다.
+[실제 증거와 로컬 재현](../evidence/native-s1-live-2026-11-18.json)
+
 ## 2026-11-18 실제 새 구역과 터미널 사전 검사
 
 두 노드 입력을 실제 구역 `215eb83f/Ready3`과 배치 `df2ed691/Approved1`에 연결했다.
