@@ -1,0 +1,101 @@
+{{- $name := printf "gpu-platform-runtime-check-%s" (printf "%s/%s" .Release.Namespace .Release.Name | sha256sum | trunc 16) -}}
+{{- $image := required "image must name an immutable image containing /bin/sh and kubectl" .Values.image -}}
+{{- if not (regexMatch "^[^[:space:]@]+@sha256:[a-f0-9]{64}$" $image) -}}
+{{- fail "image must use a SHA-256 manifest digest" -}}
+{{- end -}}
+{{- $nodes := required "nodes must identify the GPU pool nodes by name, UID, and architecture" .Values.nodes -}}
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ $name }}
+  namespace: {{ .Release.Namespace }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: {{ $name }}
+rules:
+  - apiGroups: [""]
+    resources: ["nodes"]
+    resourceNames:
+      {{- range $node := keys $nodes | sortAlpha }}
+      - {{ $node | quote }}
+      {{- end }}
+    verbs: ["get"]
+  - apiGroups: ["node.k8s.io"]
+    resources: ["runtimeclasses"]
+    resourceNames: [{{ required "runtimeClass.name is required" .Values.runtimeClass.name | quote }}]
+    verbs: ["get"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: {{ $name }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: {{ $name }}
+subjects:
+  - kind: ServiceAccount
+    name: {{ $name }}
+    namespace: {{ .Release.Namespace }}
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ $name }}
+  namespace: {{ .Release.Namespace }}
+  annotations:
+    helm.sh/hook: test
+    helm.sh/hook-delete-policy: before-hook-creation
+spec:
+  activeDeadlineSeconds: 90
+  backoffLimit: 0
+  template:
+    spec:
+      serviceAccountName: {{ $name }}
+      restartPolicy: Never
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+      containers:
+        - name: check
+          image: {{ $image | quote }}
+          command: ["/bin/sh", "-ec"]
+          args:
+            - |
+              {{- .Files.Get "files/check.sh" | nindent 14 }}
+            - runtime-check
+            - {{ .Values.runtimeClass.name | quote }}
+            - {{ required "runtimeClass.handler is required" .Values.runtimeClass.handler | quote }}
+            {{- range $name := keys $nodes | sortAlpha }}
+            {{- $identity := index $nodes $name }}
+            - {{ $name | quote }}
+            - {{ required "node UID is required" $identity.uid | quote }}
+            - {{ required "node architecture is required" $identity.architecture | quote }}
+            {{- end }}
+          env:
+            - name: HOME
+              value: /tmp
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+          resources:
+            requests:
+              cpu: "25m"
+              memory: "32Mi"
+            limits:
+              cpu: "100m"
+              memory: "128Mi"
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 16Mi

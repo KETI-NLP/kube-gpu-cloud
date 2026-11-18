@@ -1,0 +1,5 @@
+image: ""
+runtimeClass:
+  name: gpu-platform-scoped
+  handler: gpu-platform-scoped
+nodes: {}

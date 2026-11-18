@@ -139,7 +139,7 @@ def test_ssh_native_launcher_restricts_before_input_diagnostic_unchanged(tmp_pat
     argv, _, _ = transport.command(plan)
     launcher = shlex.split(argv[-1])[-1]
     assert launcher == inspect.getsource(module) + "\nprepare()\n" + LAUNCHER
-    assert launcher.index("\nprepare()\n") < launcher.index("sys.stdin.buffer.readline")
+    assert launcher.index("\nprepare()\n") < launcher.index("\nrun_pinned_packet(")
     diagnostic, _, _ = transport.command(plan, purpose="kubelet-control")
     assert "OriginalNativeChildEnvelopeRejected" not in diagnostic[-1]
 

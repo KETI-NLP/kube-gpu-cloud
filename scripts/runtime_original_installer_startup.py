@@ -21,10 +21,26 @@ from gpu_platform_evidence.node_observation import uuid
 from scripts import runtime_first_bootstrap_journal as bootstrap_journal
 from scripts import runtime_first_driver_probe as driver_probe
 from scripts import runtime_first_kubelet as driver
+from scripts import runtime_installed_bootstrap as installed_bootstrap
 from scripts import runtime_original_native_frame as native
 from scripts.runtime_original_installer_port import OriginalInstallerPort
 
-LAUNCHER = "import json,sys;v=json.loads(sys.stdin.buffer.readline(2097153));namespace={'__name__':'official_original_native_frame'};exec(compile(v['code'],'<official-original-native-frame>','exec'),namespace);namespace['main']()"
+SOURCE_MODULES = {
+    "frame": native,
+    "first_driver": driver,
+    "bootstrap_journal": bootstrap_journal,
+    "driver_probe": driver_probe,
+}
+INSTALLED_CODE_PINS = {
+    name: installed_bootstrap.code_digest(inspect.getsource(module))
+    for name, module in SOURCE_MODULES.items()
+}
+LAUNCHER = (
+    inspect.getsource(installed_bootstrap)
+    + "\nrun_pinned_packet("
+    + repr(INSTALLED_CODE_PINS)
+    + ")\n"
+)
 
 
 def check(value):

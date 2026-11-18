@@ -24,14 +24,24 @@
   "group_state": "ApiAbsent",
   "incident": {
     "id": "95c2780a-8f59-4447-aab0-690099290842",
-    "state": "AwaitingFencing",
+    "state": "ResolvedOperatorBorneUnmeasured",
     "custody_id": "4ca3ff45-1e88-4d9c-a8be-38c62a87be73",
     "custody_state": "ForensicReferencesRetained",
     "original_s1_total_bytes": 24576,
-    "hold_state": "Unknown",
-    "held_microcredits": 1020,
-    "reservation_released": false,
+    "original_s1_files_fenced": 2,
+    "signed_device_probe_id": "242cf5cf-261b-4dd3-b92b-44e7e80f90fd",
+    "decision_id": "13b6721d-cc89-4d9e-8f04-e6534d8a4e8f",
+    "hold_state": "Released",
+    "released_microcredits": 1020,
+    "reservation_released": true,
+    "nodes_reaccepted": 2,
     "normal_settlement_verified": false
+  },
+  "observer_cleanup": {
+    "nri_objects_removed": 14,
+    "publisher_objects_removed": 8,
+    "stage_job_children_removed": 2,
+    "terminal_logs_retained": true
   },
   "local_replay": {
     "approved_manifest_sha256_matches": true,

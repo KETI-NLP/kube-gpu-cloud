@@ -1,0 +1,5 @@
+apiVersion: v2
+name: gpu-platform-runtime-preflight
+description: Read-only check of the nodes and RuntimeClass selected for GPU Platform
+type: application
+version: 0.1.0
