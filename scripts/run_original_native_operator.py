@@ -37,10 +37,12 @@ from scripts.runtime_scheduled_observer_factory import (
 )
 
 COMMANDS = (
-    "authenticate bootstrap observe-s1 admit progress observe-originals stop observe-stop "
+    "start authenticate bootstrap observe-s1 admit progress observe-originals stop observe-stop "
     "operating observe-operating rollback close observe-closed status exit"
 )
 COMMAND_BYTES = 4096
+S1_READ_LIMIT = 12
+PROGRESS_READ_LIMIT = 4
 FRESH_KUBELET = """import json, os, sys
 from dataclasses import asdict
 from pathlib import Path
@@ -217,6 +219,29 @@ class Terminal:
         self.network = network
         self.driver = None
         self.confirmed_closed = False
+        self.start_attempted = False
+
+    def start(self, report):
+        """Run the initial actions once, polling only confirmed pending results."""
+        check(not self.start_attempted and self.driver is None)
+        self.start_attempted = True
+        for action in ("authenticate", "authenticate", "bootstrap"):
+            report(action, self.step(action))
+        for _ in range(S1_READ_LIMIT):
+            result = self.step("observe-s1")
+            report("observe-s1", result)
+            if result["unsent"] or result["uncertain"]:
+                return
+            if not result["pending"]:
+                break
+        if result["pending"] or len(result["ready"]) != 2:
+            return
+        report("admit", self.step("admit"))
+        for _ in range(PROGRESS_READ_LIMIT):
+            result = self.step("progress")
+            report("progress", result)
+            if not result["observation_pending"]:
+                return
 
     def step(self, action, payload=None):
         if action == "exit":
@@ -442,6 +467,12 @@ def configured(config, directory, stack):
     return Terminal(session, owner, gateway, read_pods, placement, config["admission"], network)
 
 
+def report_action(action, result):
+    print(json.dumps({"action": action, "result_sha256": digest(result)}), flush=True)
+    if action in {"authenticate", "bootstrap", "observe-s1", "progress", "observe-stop", "status"}:
+        print(json.dumps(result), flush=True)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", required=True, type=Path)
@@ -477,6 +508,10 @@ def main(argv=None):
                     print(json.dumps({"state": "ActionRejected"}), flush=True)
                     continue
                 try:
+                    if action == "start":
+                        check(not argument)
+                        terminal.start(report_action)
+                        continue
                     if action in {"operating", "observe-operating"}:
                         result = terminal.step(
                             action, decode_json(argument.encode(), "original operator request")
@@ -486,18 +521,7 @@ def main(argv=None):
                         result = terminal.step(action)
                     if action == "exit":
                         return 0
-                    print(
-                        json.dumps({"action": action, "result_sha256": digest(result)}), flush=True
-                    )
-                    if action in {
-                        "authenticate",
-                        "bootstrap",
-                        "observe-s1",
-                        "progress",
-                        "observe-stop",
-                        "status",
-                    }:
-                        print(json.dumps(result), flush=True)
+                    report_action(action, result)
                 except ObserverServiceAccountConflict as error:
                     print(
                         json.dumps(

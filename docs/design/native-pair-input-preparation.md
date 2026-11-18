@@ -7,6 +7,9 @@
 현재 source의 읽기 전용 응답과 두 새 수명 저널에서 Kubernetes 생성 요청이 없었음을 대조했다.
 기존 계정의 원래 Pod·ClusterRoleBinding과 UID는 11월 8일 관측기 저널에 일치했다.
 두 예전 소켓 coordinator의 원래 복구 영수증과 종료 로그를 보존했다.
+승인된 객체 14개와 원래 Job이 소유한 종료 Pod 2개는 해당 UID로 정리했다.
+이번 S1 두 개에는 공식 실행 차단과 immutable을 적용했다. 두 노드 4KiB CUDA 서명 기록
+`0b77d4cd`와 독립 결정 `2b537e48`로 사고 `c9204add`의 예약·Credit 보류가 해제됐다.
 
 `ScheduledObserverFactory.preflight`는 기존 HTTPS와 대상의 UID 검사를 거친 뒤 각 노드의 고정 계정을
 정확한 이름으로 조회한다. 현재 객체가 있으면 `ObserverServiceAccountConflict`와 노드 UID를 보고한다.
@@ -19,8 +22,10 @@
 생성 및 live Ready는 현재 실행 구역을 계속 요구한다.
 
 운영자 SSH는 kubelet을 교체하는 동안 원래 노드 프로세스와 통신하는 개발 검증 경로다.
-호스트의 sudo 인증과 중앙 Kubernetes 제어가 각각 필요하고, 현 운영자 CLI에는 확인을 수동으로
-입력하는 단계가 있다. 제품 정상 경로는 설치 때 승인된 제한된 노드 실행 주체로 해당 호스트 작업을
+호스트 sudo 인증과 중앙 Kubernetes 제어는 각각 필요하다. 메뉴의 `start`는 두 sudo 인증 후
+bootstrap을 한 번 보내고, 같은 세션의 S1을 읽어 두 노드가 확인됐을 때만 예약한다.
+셋업과 예약을 한 번만 호출하고, 명시적 대기 결과에 한해 기존 조회와 준비를 정해진 횟수만 진행한다.
+제품 정상 경로는 설치 때 승인된 제한된 노드 실행 주체로 해당 호스트 작업을
 호출하고, 중앙에서 같은 실행 ID의 관측과 종료를 이어 갈 수 있어야 한다.
 [실행과 검증](../evidence/native-observer-name-conflict-2026-11-18.json)
 

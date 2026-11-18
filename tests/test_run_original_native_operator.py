@@ -15,6 +15,75 @@ from scripts.runtime_first_kubelet import submitted_members
 from scripts.runtime_operator_credentials import BootstrapIssuer
 
 
+def test_start_admits_once_after_both_s1s_and_keeps_same_progress(monkeypatch):
+    terminal = tool.Terminal(None, None, None, None, None, None, None)
+    calls, reported = [], []
+    s1 = iter(
+        [
+            dict(ready=["one"], pending=["two"], unsent=[], uncertain=[]),
+            dict(ready=["one", "two"], pending=[], unsent=[], uncertain=[]),
+        ]
+    )
+    progress = iter([dict(observation_pending=True), dict(observation_pending=False)])
+
+    def step(action):
+        calls.append(action)
+        if action == "observe-s1":
+            return next(s1)
+        if action == "progress":
+            return next(progress)
+        return {}
+
+    monkeypatch.setattr(terminal, "step", step)
+    terminal.start(lambda action, value: reported.append(action))
+    with pytest.raises(ValueError):
+        terminal.start(lambda *_: pytest.fail("repeated start reported"))
+
+    assert (
+        calls
+        == reported
+        == [
+            "authenticate",
+            "authenticate",
+            "bootstrap",
+            "observe-s1",
+            "observe-s1",
+            "admit",
+            "progress",
+            "progress",
+        ]
+    )
+
+
+@pytest.mark.parametrize("fault", ["pending", "uncertain", "error"])
+def test_start_stops_before_admission_on_unconfirmed_s1(monkeypatch, fault):
+    terminal = tool.Terminal(None, None, None, None, None, None, None)
+    calls = []
+
+    def step(action):
+        calls.append(action)
+        assert action != "admit"
+        if action != "observe-s1":
+            return {}
+        if fault == "error":
+            raise TimeoutError
+        return dict(
+            ready=["one"],
+            pending=["two"] if fault == "pending" else [],
+            unsent=[],
+            uncertain=["two"] if fault == "uncertain" else [],
+        )
+
+    monkeypatch.setattr(terminal, "step", step)
+    if fault == "error":
+        with pytest.raises(TimeoutError):
+            terminal.start(lambda *_: None)
+    else:
+        terminal.start(lambda *_: None)
+    reads = tool.S1_READ_LIMIT if fault == "pending" else 1
+    assert calls == ["authenticate", "authenticate", "bootstrap"] + ["observe-s1"] * reads
+
+
 @pytest.fixture
 def issuance():
     now = datetime.now(UTC)

@@ -23,9 +23,17 @@
     "id": "c9204add-8ce1-4a37-86b3-89113c46f29d",
     "custody_id": "752bbfc1-9e36-4672-9dd3-402b217ca4fb",
     "custody_state": "ForensicReferencesRetained",
-    "state": "AwaitingFencing",
-    "hold_state": "Unknown",
-    "held_microcredits": 1020,
+    "state": "ResolvedOperatorBorneUnmeasured",
+    "device_probe_id": "0b77d4cd-1024-4a5c-829d-dcb2665a509b",
+    "decision_id": "2b537e48-dabc-45a0-99e8-d9d179f131a2",
+    "original_s1_files_fenced": 2,
+    "nodes_device_reaccepted": 2,
+    "signed_device_probe_records_per_node": 4,
+    "hold_state": "Released",
+    "released_microcredits": 1020,
+    "reservation_released": true,
+    "attempt_retired": true,
+    "active_launch_quarantine": false,
     "physical_return_verified": false,
     "normal_settlement_verified": false
   },
@@ -44,18 +52,28 @@
     "trial_namespace": "Absent",
     "full_terminal_logs_retained": 4,
     "verified_uid_cleanup_plan_objects": 14,
-    "deleted_objects": 0
+    "deleted_objects": 14,
+    "deleted_job_owned_terminal_pods": 2
   },
   "implementation": {
     "node_service_account_conflict_checked_before_admission": true,
     "created_object_inventory_still_checks_current_name_and_uid": true,
     "known_uid_observer_terminal_can_be_read_after_trial_namespace_absence": true,
-    "live_ready_requires_current_trial_namespace": true
+    "live_ready_requires_current_trial_namespace": true,
+    "one_operator_command_runs_bootstrap_and_admission_after_both_s1s": true
+  },
+  "follow_up": {
+    "deployment_id": "0061f605-9530-4775-8633-fba7de2025c5",
+    "placement_id": "306b2dfc-d258-44ba-9874-f7ebeb385713",
+    "scope_id": "215eb83f-c978-47ed-b244-914b38898f2f",
+    "placement_state": "Approved",
+    "operator_inputs_checked": true,
+    "reservation_created_at_preflight": false
   },
   "tests": {
     "focused_files": 4,
-    "focused_passed": 251,
-    "full_suite_collected": 37358,
+    "focused_passed": 255,
+    "full_suite_collected": 37362,
     "full_suite_executed": false,
     "protected_inputs_verified": true
   }
