@@ -76,7 +76,7 @@ def test_issuer_checks_ca_and_requests_only_explicit_executor_once(issuance):
             dict(
                 apiVersion="authentication.k8s.io/v1",
                 kind="TokenRequest",
-                spec=dict(expirationSeconds=600),
+                spec=dict(expirationSeconds=1800),
             ),
         )
     ]
@@ -186,9 +186,8 @@ def test_terminal_uses_same_driver_and_requires_original_close():
         user_serving_spec=lambda _: {"draft": {"name": "TEST"}},
         serving_deployment=lambda _: {"revision": 7},
     )
-    admission = dict(
-        keys={}, policy={}, policy_hashes={}, network={}, route_pins={}, stop_key="stop"
-    )
+    admission = dict(keys={}, policy={}, policy_hashes={}, route_pins={}, stop_key="stop")
+    network = object()
     t = tool.Terminal(
         session,
         owner,
@@ -196,6 +195,7 @@ def test_terminal_uses_same_driver_and_requires_original_close():
         object(),
         dict(deployment_id="draft", revision=2, profile_id="p"),
         admission,
+        network,
     )
     with pytest.raises(ValueError):
         t.step("bootstrap")
@@ -208,6 +208,7 @@ def test_terminal_uses_same_driver_and_requires_original_close():
     t.step("progress")
     t.step("stop")
     assert t.driver is start and calls[0][0] == "admit" and calls[1][0] == "progress"
+    assert calls[0][2]["network"] is network
     assert calls[2] == ("stop", (owner, 7, "stop"), {})
     with pytest.raises(ValueError):
         t.step("admit")
@@ -246,3 +247,27 @@ def test_void_rollback_keeps_the_operator_terminal_open(monkeypatch, capsys):
     assert tool.main(args) == 0
     assert calls == ["rollback", "observe-originals", "exit"]
     assert '"action": "rollback"' in capsys.readouterr().out
+
+
+def test_admission_network_only_translates_policy_patch_in_current_namespaces():
+    requests = []
+    api = SimpleNamespace(request=lambda *args, **kwargs: requests.append((args, kwargs)))
+    network = tool.AdmissionNetwork(api, ("workload", "gateway"))
+    base = "/apis/networking.k8s.io/v1/namespaces/"
+    current = base + "workload/networkpolicies/current"
+    patch = [{"op": "test", "path": "/metadata/uid", "value": "TEST"}]
+    headers = {"Content-Type": "application/json-patch+json"}
+    network.request("GET", "/api/v1/namespaces/workload")
+    network.request("PATCH", current, json=patch, headers=headers)
+    for method, path, content in (
+        ("DELETE", current, headers),
+        ("PATCH", base + "another/networkpolicies/current", headers),
+        ("PATCH", current + "?dryRun=All", headers),
+        ("PATCH", current, {}),
+    ):
+        with pytest.raises(ValueError):
+            network.request(method, path, json=patch, headers=content)
+    assert requests == [
+        (("GET", "/api/v1/namespaces/workload"), {}),
+        (("PATCH", current, patch), {"patch": True}),
+    ]

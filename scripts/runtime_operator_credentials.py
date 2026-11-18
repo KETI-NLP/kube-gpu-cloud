@@ -10,7 +10,7 @@ from gpu_platform_evidence import canonical
 from scripts.runtime_operator_native_session import BootstrapCredentials, check
 
 TOKEN_REQUEST = "authentication.k8s.io/v1"
-TOKEN_SECONDS = 600
+TOKEN_SECONDS = 1800
 
 
 class BootstrapIssuer:

@@ -1,0 +1,133 @@
+{
+  "base_commit": "a0ece7d2",
+  "date": "2026-11-18",
+  "private_evidence_directory": ".local/regression-evidence/native-live-preparation-20261118.NSO3zYBv",
+  "actual": {
+    "scope_id": "215eb83f-c978-47ed-b244-914b38898f2f",
+    "scope_state": "Ready",
+    "scope_revision": 3,
+    "scope_objects": 11,
+    "scope_worker_access_objects": 4,
+    "scope_worker_original_spec_restored": true,
+    "scope_worker_ready": 1,
+    "scope_expires_at": "2026-11-19T05:42:39.485928+00:00",
+    "policy_revision": 8,
+    "unreserved_draft_id": "01dd10f8-e130-4548-8f7c-86a4c06de8e7",
+    "reservation_created": false,
+    "nodes": {
+      "spark-6bd6": {
+        "first_sha256": "912a8c82fd9b9e5d56d2b5de7676b507134a1661bd8c435bc24cc1501d79f56b",
+        "input_sha256": "29053b662af7fbee33b4e702ab76e9dce7544a216cf58cc4a006a2951a70c1e9",
+        "host_impact_sha256": "d0566136e8a3c078ef9a2e154ce38fc444599c1af06ddba61af13770b04938ba",
+        "kubelet_pid": 2215394,
+        "installer_files": 987,
+        "driver_libraries": 5,
+        "layout_pins": 29,
+        "verified_source_registrations": 2,
+        "verified_image_archives": 2,
+        "host_path_stats": 3
+      },
+      "workstation1": {
+        "first_sha256": "fdd0bbc9d68de001a098c9c0595ad24ce0bff410b2cd72e1c858f708719cb511",
+        "input_sha256": "21ef7f535f0992d8b9d824cec1b52f1d1c4f5a7b3d27c35b3f35a05f702cb22c",
+        "host_impact_sha256": "abc1741305f684872c10e54960bd1e7cae53238888c4652f629d8122c86ee074",
+        "kubelet_pid": 1757752,
+        "installer_files": 987,
+        "driver_libraries": 5,
+        "layout_pins": 29,
+        "verified_source_registrations": 2,
+        "verified_image_archives": 2,
+        "host_path_stats": 3
+      }
+    },
+    "executor_get_only_objects": 8,
+    "executor_reviews": 25,
+    "executor_review_mismatches": [],
+    "native_s1_attempts": 0,
+    "gpu_runs": 0,
+    "physical_return_verified": false,
+    "central_settlement_verified": false,
+    "central_preflight": {
+      "credit_fits": true,
+      "policy_ok": true,
+      "preview_is_binding": false,
+      "quota_fits": true,
+      "read_only": true,
+      "reservation_created": false,
+      "revision": 1
+    },
+    "gateway": {
+      "ready_pods": 2,
+      "same_deployments": true,
+      "original_tls_and_credentials_retained": true,
+      "exact_scope_uid_and_catalog_access_checked": true,
+      "api_startup_delayed_then_ready_without_restart": true
+    },
+    "placement": {
+      "id": "df2ed691-4848-4022-9d08-8e07c249ad42",
+      "state": "Approved",
+      "generation": 1,
+      "fresh_scope_readback": true
+    },
+    "workload_policy_slots_created": 2,
+    "workload_webhook_namespace_coverage_verified": true,
+    "operating_preflight_passed": true
+  },
+  "local": {
+    "test_files": 2,
+    "collected": 125,
+    "passed": 125,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 2,
+    "elapsed_seconds": 362.53,
+    "junit_sha256": "9ee8d6e8cadd80642bf94c9294ec0ffacea7dc0f98c0db17b19a7fbd8a5d41db",
+    "sandbox_attempt_excluded": {
+      "collected": 125,
+      "passed": 36,
+      "postgres_setup_errors": 89
+    },
+    "fresh_tmp_postgres_removed": true,
+    "whole_repository_run": false,
+    "offline_authoring_preview": {
+      "nodes": 2,
+      "sha256": "a21bee744e77ec5f3470072b3f4ad7c308527a14e81785db5e6892921f60a7b9",
+      "scope_or_placement_authority": false
+    },
+    "final_operator_subset": {
+      "passed": 15,
+      "native_token_request_seconds": 1800,
+      "junit_sha256": "275a73ef69f4584c3326699396bcaef3df8527677fa3099d1dbd85a015e3e6ca"
+    }
+  },
+  "preserved": {
+    "original_docs": 11,
+    "frozen_hashes": 45,
+    "durable_hashes": 92,
+    "retained_db_not_started": 35,
+    "sql_unchanged": 68,
+    "lock_unchanged": true
+  },
+  "evidence_sha256": {
+    "actual-result.json": "4dce5e01e920fd599bfa74caccd7db3ed188eb77ea30e583d87ac0efbb567b7f",
+    "observer-nodes.json": "4ab1d016db2853b0ae78a2abc36cf72aa0c71737a4d02b90f7c8faf13f268b3b",
+    "scope-install/scope-ready.json": "0eb8b75f5d559326a08d3176567d9e62a4b4afe3a47040a9b9c4b761ebe62a18",
+    "executor-authority-readback.json": "e1c1e29e3c97a592f4729e8eba55db83bed447295a43aba2db4573fa67d37341",
+    "workstation1-observer-image-refs-read.json": "6a76f17b0f283c0118cb33a09beb917699d0731af5fa8a7bbc07682fef523617",
+    "central-preflight/verification.json": "802f073e395e618781758be6793672b9992bcf0f31aa3055942f61b724b8e23f",
+    "routing-pin-readback.json": "2f891dd6ad79df62f30514ba6931d8982d6e94a2f913fa24d24d78f01007cbfd",
+    "resume-activate/result.json": "6dbdceba32dcef556fbb3b2a88bde1dc27a3448d3910acb5171badd76271205a",
+    "accept-gateway/result.json": "e11f5dddbcc9e6007a838cd0029e27be7339602835604905119357050c883880",
+    "placement-gateway/publish-result.json": "adedb9bfa7fd7e2cdf9b249b9bcb50717d05a15896fd768f18067f63c3f99502",
+    "admission-inputs.json": "abbb353b05921b63a1d350547ec014fa7f343b174fe081f992915fc8e27bdb92",
+    "terminal-check/operator-terminal.json": "7f9f536eb6b31960d5d34ebfa41147a5fb699e8edaabb99bf0644199cee1b1f2"
+  },
+  "operator_handoff": {
+    "launcher": ".local/regression-evidence/native-live-preparation-20261118.NSO3zYBv/run-operator.sh",
+    "preflight_state": "OperatorInputsChecked",
+    "user_terminal_pending": true,
+    "launcher_sha256": "1694bbdeed8d7fdd5e54e5d0de59489b6567998f3041469f0c15bdce0e3e3852",
+    "harness_sha256": "9068a6a9b714a7552786d4ce5f8608c901b8ddb44c397a4199fef92b3d709fbb",
+    "body_sha256": "53bca82725ab2571b67c1e668fd00e62bc6f61c6dacaca4875f7f64074ba9dff"
+  }
+}

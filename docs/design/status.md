@@ -1,6 +1,25 @@
 # 공용 GPU 플랫폼 현재 개발 상태
 
-## 현재 — 2026-11-18 관측기·실행 자격·운영자 CLI 연결
+## 현재 — 2026-11-18 새 실행 구역과 두 노드 입력
+
+두 노드에서 현재 kubelet·설치 파일·GPU 시스템 프로세스·캐시 이미지·기존 source와
+read-only NRI 소켓 및 저널 경로를 대조했다. workstation1은 현재 kubelet PID로 다시 수집했고,
+관측기에는 보존된 빌드 manifest와 일치하는 완전한 이미지 이름을 선택했다.
+실제 새 구역 `215eb83f/Ready3`의 11개 객체와 정책 rev8을 확인했다.
+유효 기한은 **2026-11-19 14:42:39 KST**다. 기존 scope worker는 원래 UID·spec으로 복귀해 Ready1이다.
+새 실행 ServiceAccount의 GET-only 객체 8개를 설치하고 실제 권한 검토 25개를 대조했다.
+gateway API·worker가 기존 Deployment UID를 유지한 채 Ready2·재시작0으로 돌아왔다.
+새 배치 `df2ed691/Approved1`, 실행 namespace의 비활성 정책 슬롯 2개와 webhook 적용 범위를 확인했다.
+사용자 Draft `01dd10f8/Draft1`은 미예약 상태다. 실제 입력으로 운영자 CLI 사전 검사를 통과했다.
+
+운영자 CLI의 admission에 기존 Kubernetes HTTPS 클라이언트를 연결했다.
+자격 기한은 기존 실측 준비 계획의 1,800초를 사용한다.
+관련 2개 파일에서 **125개 수집·125개 통과**했다. 전체 저장소 회귀는 미실시다.
+다음은 개발 호스트의 운영자 터미널에서 두 노드를 인증하고 예약 전 실제 S1을 읽는 것이다.
+이어 같은 LWS GPU 실행·반환·중앙 정산을 확인한다.
+[설계](native-pair-input-preparation.md) · [검증](../evidence/native-live-preparation-2026-11-18.json)
+
+## 직전 — 2026-11-18 관측기·실행 자격·운영자 CLI 연결
 
 운영자 CLI가 원래 SSH 두 연결을 유지하며 기존 Kubernetes TokenRequest, 새 kubelet 신원 조회,
 두 노드의 관측 준비와 기존 admission·실행·종료 경로를 호출한다. 발급 전후 구역·배치·실행 계정과

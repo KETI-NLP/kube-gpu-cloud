@@ -1,5 +1,19 @@
 # 현재 실행 선언을 원래 SSH pair에 연결하기
 
+## 2026-11-18 실제 새 구역과 터미널 사전 검사
+
+두 노드 입력을 실제 구역 `215eb83f/Ready3`과 배치 `df2ed691/Approved1`에 연결했다.
+gateway의 기존 두 Deployment UID와 TLS를 유지했고 Ready2·재시작0을 확인했다.
+새 실행 계정의 제한된 권한 25개, 새 namespace의 정책 슬롯 2개와 LWS webhook 적용 범위도 확인했다.
+중앙 quota·Credit 미리보기가 통과했고 Draft는 미예약 상태다.
+
+개발 호스트의 전용 실행 스크립트는 고정 TLS 연결을 열고 기존 개발 issuer의 단기 자격을 임시 메모리
+파일로 제공한다. 실제 구성으로 `--check`를 통과했다. 이어 운영자 터미널에서 `status`,
+두 번의 `authenticate`, `bootstrap`, `observe-s1`을 같은 프로세스에 입력한다.
+두 S1을 확인한 뒤 같은 터미널과 driver에서 기존 admission으로 진행한다.
+scope와 placement는 **2026-11-19 14:42:39 KST**까지 유효하다.
+[검증과 실행 경로](../evidence/native-live-preparation-2026-11-18.json)
+
 ## 2026-11-18 관측기와 자격 발급을 연결한 운영자 CLI
 
 `python -m scripts.run_original_native_operator --config CONFIG --config-sha256 SHA256 --directory EVIDENCE`
@@ -15,12 +29,15 @@ SSH·TokenRequest·예약 전에 종료한다. 실제 구성의 사전 검사와
   bootstrap_token_file bootstrap_expires_at native_ca_file`을 받는다. 파일 경로는 절대 경로이며
   기존 비공개 파일 검사를 적용한다. 발급기는 새 namespace의 CA 원문과 선언의 해시를 대조한다.
   실행 ServiceAccount의 현재 UID와 구역·정책·배치를 확인한 뒤 기존 Kubernetes TokenRequest를 한 번 호출한다.
-  요청 기한은 600초다. native token은 원래 caller 메모리에서 양쪽 bootstrap에 전달된다.
+  기존 실제 실행 준비에 사용한 1,800초를 요청한다. native token은 원래 caller 메모리에서
+  양쪽 bootstrap에 전달되며 유효 기간은 현재 구역·운영자 자격의 기한도 적용받는다.
 - `observer`는 `product product_ca_file product_ca_sha256 nodes`를 받는다. `product`에는
   `namespace namespace_uid api_selector`를 넣는다. 각 노드에는 `target_file host_impact_file
   runtime helper image_ref image_id api_server api_ca_sha256`을 넣는다. 고정 IPv4 API 주소는
   현재 Kubernetes Service 또는 Ready EndpointSlice에 대조한다. 기존 NRI/publisher lifecycle을 재사용한다.
-- `admission`에는 기존 `keys policy route_pins network policy_hashes stop_key`를 넣는다.
+- `admission`에는 기존 `keys policy route_pins policy_hashes stop_key`를 넣는다.
+  CLI가 관측기 사전 검사에서 확인한 Kubernetes HTTPS 포트를 기존 admission에 연결한다.
+  네트워크 정책 CAS는 실행 구역과 gateway namespace의 명시된 정책 경로로 제한한다.
   사용자 확인과 현재 revision 검사는 기존 admission/stop 경로가 처리한다.
 
 동일한 터미널에서 `authenticate`를 두 노드에 마치고 `bootstrap`, `observe-s1`로 응답을 확인한다.

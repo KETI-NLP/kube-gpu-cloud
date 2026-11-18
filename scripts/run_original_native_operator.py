@@ -162,12 +162,38 @@ def fresh_identity(kube, management, row, node, helper):
     return result
 
 
+class AdmissionNetwork:
+    """Use the existing pinned HTTPS port for admission reads and policy CAS."""
+
+    def __init__(self, api, namespaces):
+        self.api = api
+        self.prefixes = tuple(
+            f"/apis/networking.k8s.io/v1/namespaces/{name}/networkpolicies/" for name in namespaces
+        )
+
+    def request(self, method, path, *, json=None, headers=None):
+        if method == "GET":
+            check(json is None and headers is None)
+            return self.api.request(method, path)
+        check(method == "PATCH" and type(json) is list)
+        check(headers == {"Content-Type": "application/json-patch+json"})
+        check(
+            any(
+                path.startswith(prefix)
+                and re.fullmatch(r"[a-z0-9][a-z0-9.-]{0,251}", path[len(prefix) :])
+                for prefix in self.prefixes
+            )
+        )
+        return self.api.request(method, path, json, patch=True)
+
+
 class Terminal:
     """Dispatch the existing operations without restarting the caller."""
 
-    def __init__(self, session, owner, gateway, read_pods, view, admission):
+    def __init__(self, session, owner, gateway, read_pods, view, admission, network):
         self.session, self.owner, self.gateway, self.read_pods = session, owner, gateway, read_pods
         self.view, self.admission = view, admission
+        self.network = network
         self.driver = None
         self.confirmed_closed = False
 
@@ -202,7 +228,7 @@ class Terminal:
                 draft,
                 args["policy"],
                 args["route_pins"],
-                network=args["network"],
+                network=self.network,
                 policy_hashes=args["policy_hashes"],
             )
         driver = self.driver
@@ -242,7 +268,7 @@ def configured(config, directory, stack):
     observer = config["observer"]
     shape(observer, "product product_ca_file product_ca_sha256 nodes")
     shape(observer["product"], "namespace namespace_uid api_selector")
-    shape(config["admission"], "keys policy route_pins network policy_hashes stop_key")
+    shape(config["admission"], "keys policy route_pins policy_hashes stop_key")
     first = next(iter(declaration["nodes"].values()))
     placement = first["placement"]
     runtime = placement["runtime"]
@@ -253,7 +279,7 @@ def configured(config, directory, stack):
     def pinned_kubectl(argv, **options):
         check(argv[0] == "kubectl")
         return subprocess.run(
-            [management.value["kubectl"], *argv[1:]],
+            [management.value["kubectl"], "--cache-dir=" + str(management.cache), *argv[1:]],
             **options,
             env={"PATH": "/usr/bin:/bin", "LANG": "C.UTF-8"},
         )
@@ -380,7 +406,10 @@ def configured(config, directory, stack):
             nodes[row["expected"]["node_uid"]]["helper"],
         ),
     )
-    return Terminal(session, owner, gateway, read_pods, placement, config["admission"])
+    network = AdmissionNetwork(
+        next(iter(nodes.values()))["api"], (namespace, placement["gateway"]["namespace"]["name"])
+    )
+    return Terminal(session, owner, gateway, read_pods, placement, config["admission"], network)
 
 
 def main(argv=None):
@@ -418,7 +447,14 @@ def main(argv=None):
                     print(
                         json.dumps({"action": action, "result_sha256": digest(result)}), flush=True
                     )
-                    if action in {"observe-s1", "progress", "observe-stop", "status"}:
+                    if action in {
+                        "authenticate",
+                        "bootstrap",
+                        "observe-s1",
+                        "progress",
+                        "observe-stop",
+                        "status",
+                    }:
                         print(json.dumps(result), flush=True)
                 except (Exception, KeyboardInterrupt):
                     print(
