@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-18",
+  "source_base_commit": "83407266",
+  "deployment_id": "0061f605-9530-4775-8633-fba7de2025c5",
+  "placement_id": "306b2dfc-d258-44ba-9874-f7ebeb385713",
+  "group_id": "d54626dd-5a97-41a0-bfab-8f68e6de8f26",
+  "attempt_id": "8bac4bab-c926-481f-bde1-090bbed53db6",
+  "lws_uid": "923a0983-9737-4c0c-82be-395d2a8e0771",
+  "pre_reservation_s1_responses": 2,
+  "scheduled_members": 2,
+  "current_observers_and_publishers": 2,
+  "first_native_bind": {
+    "node": "spark-6bd6",
+    "operation": "bind",
+    "error_type": "ValueError",
+    "installed_member_resolution_line": 260,
+    "installed_operation": "runtime_member_sandbox_policy.compile_opaque"
+  },
+  "runtime_activation_attempts": 0,
+  "native_frontend_start_attempts": 0,
+  "user_gpu_invocations": 0,
+  "original_child_exit_codes": [0, 0],
+  "deployment_state": "ExecutionUnknown",
+  "group_state": "ApiAbsent",
+  "incident": {
+    "id": "95c2780a-8f59-4447-aab0-690099290842",
+    "state": "AwaitingFencing",
+    "custody_id": "4ca3ff45-1e88-4d9c-a8be-38c62a87be73",
+    "custody_state": "ForensicReferencesRetained",
+    "original_s1_total_bytes": 24576,
+    "hold_state": "Unknown",
+    "held_microcredits": 1020,
+    "reservation_released": false,
+    "normal_settlement_verified": false
+  },
+  "local_replay": {
+    "approved_manifest_sha256_matches": true,
+    "member_pods_from_actual_attempt": 2,
+    "old_sandbox_recipe_rejected_at_controller_annotation_comparison": 2,
+    "corrected_sandbox_recipe_passed": 2,
+    "unchanged_create_recipe_passed": 2,
+    "existing_closed_controller_metadata_profile": "gpu-platform-lws-volcano-sandbox-metadata/v1",
+    "installed_agent_wheel_supports_profile": true,
+    "focused_files": 3,
+    "focused_passed": 134,
+    "full_suite_executed": false
+  }
+}

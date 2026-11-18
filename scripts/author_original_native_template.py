@@ -14,6 +14,7 @@ from gpu_platform_agent.runtime_daemon_process import image_store_config
 from gpu_platform_agent.runtime_device_plugin_environment import independent_environment
 from gpu_platform_agent.runtime_host_cri_custody import PROFILE as CRI_CUSTODY
 from gpu_platform_agent.runtime_member_compile import prepare_template
+from gpu_platform_agent.runtime_member_sandbox_policy import CONTROLLER_PROFILE
 from gpu_platform_contracts.planning import plan_workload
 from gpu_platform_contracts.serving_gateway import TLS_ROOT
 from gpu_platform_contracts.serving_placements import ServingPlacementProfile
@@ -202,7 +203,11 @@ def author_node(value, *, observed_at, remote_root=False):
             profile="runtime-gpu-original-operating-source/v1",
             **inputs["source_inputs"]["operational_release"],
         ),
-        sandbox_member_fields=dict(pod_log_root="/var/log/pods", cgroup_driver="systemd"),
+        sandbox_member_fields=dict(
+            pod_log_root="/var/log/pods",
+            cgroup_driver="systemd",
+            controller_metadata=CONTROLLER_PROFILE,
+        ),
         create_member_fields=dict(
             pods_directory=authored["pods_directory"],
             container_metadata="kubelet-v1.35",

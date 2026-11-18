@@ -148,6 +148,9 @@ def test_independent_author_to_existing_pair_without_template_or_future_identity
         doc = value["template"]
         execution = doc["execution"]
         assert "member_selector" not in execution and "pod_name" not in execution["rpc"]
+        assert execution["sandbox_member_fields"]["controller_metadata"] == (
+            "gpu-platform-lws-volcano-sandbox-metadata/v1"
+        )
         assert execution["gpu"]["runtime_environment"] == {}
         assert len(execution["gpu"]["mounts"]) == 28
         assert (
