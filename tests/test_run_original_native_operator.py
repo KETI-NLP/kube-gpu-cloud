@@ -2,6 +2,7 @@
 
 import copy
 import io
+import json
 from datetime import UTC, datetime, timedelta
 from types import SimpleNamespace
 from uuid import uuid4
@@ -301,6 +302,38 @@ def test_void_rollback_keeps_the_operator_terminal_open(monkeypatch, capsys):
     assert tool.main(args) == 0
     assert calls == ["rollback", "observe-originals", "exit"]
     assert '"action": "rollback"' in capsys.readouterr().out
+
+
+def test_terminal_operating_payloads_are_explicit_and_replies_are_not_printed(monkeypatch, capsys):
+    class Tty(io.StringIO):
+        def isatty(self):
+            return True
+
+    uid = str(uuid4())
+    request = dict(node_uid=uid, request={"operation": "observation-reference"})
+    calls = []
+
+    def step(*args):
+        calls.append(args)
+        return {"private_reply": "only-hash-on-terminal"}
+
+    commands = (
+        "status " + "x" * tool.COMMAND_BYTES + "exit\n"
+        "operating invalid\n"
+        f"operating {json.dumps(request)}\n"
+        f"observe-operating {json.dumps({'node_uid': uid})}\n"
+        "exit\n"
+    )
+    monkeypatch.setattr(tool, "open", lambda *_a, **_k: Tty(commands), raising=False)
+    monkeypatch.setattr(tool, "private", lambda *_a: b"{}")
+    monkeypatch.setattr(tool, "check_ca", lambda raw, _: raw)
+    monkeypatch.setattr(tool, "configured", lambda *_a: SimpleNamespace(step=step))
+    args = ["--config", "/TEST/conf", "--config-sha256", "a" * 64, "--directory", "/TEST/output"]
+    assert tool.main(args) == 0
+    assert calls == [("operating", request), ("observe-operating", {"node_uid": uid}), ("exit",)]
+    output = capsys.readouterr().out
+    assert "only-hash-on-terminal" not in output
+    assert "ActionRejected" in output and "RejectedOrUncertain" in output
 
 
 def test_admission_network_only_translates_policy_patch_in_current_namespaces():

@@ -1,10 +1,26 @@
 # 공용 GPU 플랫폼 현재 개발 상태
 
-## 현재 — 2026-11-18 사고 765a42e9의 원래 S1과 종료 원문 확보
+## 현재 — 2026-11-18 사고 765a42e9 종결과 새 LWS 배치 준비
+
+기존 읽기 전용 helper와 별도 운영자 sudo에서 가져온 자료는 노드별 6개 파일의 전체 바이트가 일치했다.
+승인된 두 원래 S1에 공식 실행 차단 표식과 immutable을 적용하고 `EPERM`과 원문 보존을 확인했다.
+양쪽 실제 4KiB CUDA 검증의 서명 원문 4개씩을 기존 중앙 증거 `15a9148c`에 연결했다.
+고정 제품 계정의 사고 namespace GET을 이름 한정 권한으로 보완했다.
+별도 개발 관리자 계정의 결정 `1b0f690d`가 사고 `765a42e9`만 종결해 해당 예약·Credit 1,020μC 보류와 두 노드의 격리를 해제했다.
+원래 시도의 영구 retirement와 미측정 이력 `Unknown`은 유지한다. [실제 복구 증거](../evidence/incident-765a42e9-originals-2026-11-18.json)
+
+현재 구역 `215eb83f/Ready3`의 동일 정책·네트워크 객체를 재사용해 새 Draft `ea38a3ea`와 승인 배치 `997571b5`를 준비했다.
+새 배치의 운영자 CLI와 budget 사전 검사를 통과했다. 보존된 운영 요청과 응답을 원래 SSH로 이어 주는 `operating`과
+`observe-operating`을 추가했다. 양쪽 원래 S1과 같은 LWS의 실제 GPU 실행·공식 반환·비영 정산 검증이 다음이다.
+관련 6개 파일 **212개 수집·212개 통과**, 저장소 전체 **37,355개 수집**을 확인했다. 전수 실행은 미실시다.
+[운영 입력과 종료 제어](native-pair-input-preparation.md)
+
+## 직전 — 2026-11-18 사고 765a42e9의 원래 S1과 종료 원문 확보
 
 Spark와 workstation1의 기존 읽기 전용 helper에서 원래 SSH 내구 기록을 가져왔다. S1 SQLite 2개 총 24,576바이트,
 bootstrap 응답 두 개, 원래 종료 응답과 wrapper exit0 두 개를 비공개로 보존했다. 예약 전 해시와 종료 응답 해시 일치,
 같은 boot와 등록 GPU UUID를 확인했다. 공식 API가 원문 참조 `99a39cd2/ForensicReferencesRetained`를 보존했다.
+운영자 sudo로 별도 읽은 사본은 노드별 6개 파일의 전체 바이트와 현재 boot·GPU 식별이 기존 사본과 일치했다.
 양쪽 기존 release source의 등록 핀이 현재 공식 입력과 일치한다. 사고 `AwaitingFencing`, 원래 시도 retirement,
 두 노드 격리, 예약과 Credit 1,020μC `Unknown`을 유지한다. [실제 증거](../evidence/incident-765a42e9-originals-2026-11-18.json)
 

@@ -523,6 +523,57 @@ def admitted_progress(p, monkeypatch):
     p.driver.sequence.phase = "awaiting-observer"  # TEST phase, not a native/graph proof.
 
 
+def test_operating_reads_the_late_original_without_resend(pilot, monkeypatch):
+    p = pilot
+    admitted_progress(p, monkeypatch)
+    p.driver.sequence.phase = "frontend-started"
+    p.driver.sequence.started = set(p.driver.startups)
+    uid, other = p.driver.startups
+    port = p.driver.startups[uid].port
+    request = dict(operation="observation-reference")
+    sent = []
+
+    def send(payload):
+        sent.append(payload)
+        port.pending = "operating"
+        raise TimeoutError
+
+    def receive():
+        assert port.pending == "operating"
+        port.pending = None
+        return dict(operation="operating", authority=False)
+
+    monkeypatch.setattr(port, "operating", send)
+    monkeypatch.setattr(port, "receive_pending", receive)
+    with pytest.raises(TimeoutError):
+        p.driver.operate(uid, request)
+    with pytest.raises(ValueError):
+        p.driver.operate(uid, request)
+    with pytest.raises(ValueError):
+        p.driver.observe_operating(other)
+    assert p.driver.observe_operating(uid) == dict(operation="operating", authority=False)
+    assert sent == [request]
+    (intent,) = p.root.glob("*-operating-intent.json")
+    (returned,) = p.root.glob("*-operating-returned.json")
+    assert json.loads(intent.read_bytes()) == dict(node_uid=uid, request=request)
+    assert json.loads(returned.read_bytes())["node_uid"] == uid
+    assert (returned.stat().st_mode & 0o777) == 0o600
+
+
+def test_operating_requires_full_frontend_and_an_existing_operation(pilot, monkeypatch):
+    p = pilot
+    admitted_progress(p, monkeypatch)
+    uid = next(iter(p.driver.startups))
+    monkeypatch.setattr(p.driver.startups[uid].port, "operating", lambda _: pytest.fail("sent"))
+    with pytest.raises(ValueError):
+        p.driver.operate(uid, {"operation": "observation-reference"})
+    p.driver.sequence.phase = "frontend-started"
+    p.driver.sequence.started = set(p.driver.startups)
+    with pytest.raises(ValueError):
+        p.driver.operate(uid, {"operation": "create"})
+    assert not list(p.root.glob("*-operating-intent.json"))
+
+
 @pytest.mark.parametrize("rounds", [0, -1, 65, True, 1.5, None])
 def test_bounded_progress_invalid_budget_never_reaches_provider(pilot, monkeypatch, rounds):
     p = pilot

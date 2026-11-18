@@ -11,6 +11,7 @@ import threading
 import time
 from pathlib import Path
 
+from gpu_platform_agent.runtime_operating_control import request as operating_request
 from gpu_platform_evidence import canonical
 
 from scripts.release_pilot_kubernetes_bundle import _write_new
@@ -329,6 +330,37 @@ class FirstPilotDriver:
         check(self.sequence is not None)
         assert self.sequence is not None
         return self.sequence.observe_originals_once()
+
+    def operate(self, node_uid, request):
+        """Pass an explicit request to the same original node after frontend start."""
+        self._owner()
+        sequence = self.sequence
+        check(sequence is not None)
+        assert sequence is not None
+        sequence._owner()
+        check(
+            sequence.phase
+            in {"frontend-started", "central-stop-attempted", "central-stop-uncertain"}
+            and sequence.started == set(self.startups)
+            and node_uid in self.startups
+        )
+        port = self.startups[node_uid].port
+        check(port is sequence.originals[node_uid] and port.pending is None)
+        request = operating_request(request)
+        self._save("operating-intent", dict(node_uid=node_uid, request=request))
+        answer = port.operating(request)
+        self._save("operating-returned", dict(node_uid=node_uid, answer=answer))
+        return answer
+
+    def observe_operating(self, node_uid):
+        """Read the retained response only, including after an uncertain stop."""
+        self._owner()
+        check(node_uid in self.startups)
+        port = self.startups[node_uid].port
+        check(port.pending == "operating")
+        answer = port.receive_pending()
+        self._save("operating-returned", dict(node_uid=node_uid, answer=answer))
+        return answer
 
     def stop_group_once(self, owner, revision, key):
         self._owner()

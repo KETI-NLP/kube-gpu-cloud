@@ -35,8 +35,9 @@ from scripts.runtime_scheduled_observer_factory import ScheduledObserverFactory
 
 COMMANDS = (
     "authenticate bootstrap observe-s1 admit progress observe-originals stop observe-stop "
-    "rollback close observe-closed status exit"
+    "operating observe-operating rollback close observe-closed status exit"
 )
+COMMAND_BYTES = 4096
 FRESH_KUBELET = """import json, os, sys
 from dataclasses import asdict
 from pathlib import Path
@@ -214,7 +215,7 @@ class Terminal:
         self.driver = None
         self.confirmed_closed = False
 
-    def step(self, action):
+    def step(self, action, payload=None):
         if action == "exit":
             check(not self.session.bootstrap_may_have_sent or self.confirmed_closed)
             return None
@@ -255,6 +256,14 @@ class Terminal:
             return driver.progress_prepared(self.owner, self.read_pods, max_rounds=12)
         if action == "observe-originals":
             return driver.observe_originals_once()
+        if action == "operating":
+            shape(payload, "node_uid request")
+            uuid(payload["node_uid"])
+            return driver.operate(payload["node_uid"], payload["request"])
+        if action == "observe-operating":
+            shape(payload, "node_uid")
+            uuid(payload["node_uid"])
+            return driver.observe_operating(payload["node_uid"])
         if action == "stop":
             deployment = self.owner.serving_deployment(self.view["deployment_id"])
             return driver.stop_group_once(
@@ -451,15 +460,27 @@ def main(argv=None):
                 return 0
             print(COMMANDS, flush=True)
             while True:
-                line = tty.readline(128)
+                line = tty.readline(COMMAND_BYTES + 1)
                 if not line:
                     return 2
-                action = line.strip()
+                if len(line.encode()) > COMMAND_BYTES:
+                    # Do not interpret an oversized command's suffix as a new action.
+                    while line and not line.endswith("\n"):
+                        line = tty.readline(COMMAND_BYTES + 1)
+                    print(json.dumps({"state": "ActionRejected"}), flush=True)
+                    continue
+                action, _, argument = line.strip().partition(" ")
                 if action not in COMMANDS.split():
                     print(json.dumps({"state": "ActionRejected"}), flush=True)
                     continue
                 try:
-                    result = terminal.step(action)
+                    if action in {"operating", "observe-operating"}:
+                        result = terminal.step(
+                            action, decode_json(argument.encode(), "original operator request")
+                        )
+                    else:
+                        check(not argument)
+                        result = terminal.step(action)
                     if action == "exit":
                         return 0
                     print(

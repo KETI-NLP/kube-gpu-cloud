@@ -6,6 +6,16 @@
   "original_attempt_id": "bf6a7ce6-0bb9-491b-9d5f-f30112509820",
   "actual": {
     "read_only_helpers": 2,
+    "operator_sudo_cross_check": {
+      "nodes": 2,
+      "byte_identical_files_per_node": 6,
+      "boot_and_gpu_identity_matched": true,
+      "native_exit_codes": [
+        0,
+        0
+      ],
+      "host_write_attempts": 0
+    },
     "original_native_terminals": 2,
     "s1_total_bytes": 24576,
     "same_terminal_pair_digest": true,
@@ -64,10 +74,8 @@
     "same_lws_normal_gpu_accepted": false
   },
   "pending": {
-    "host_s1_retirement_and_immutable": "approval required after automatic review rejected irreversible host writes",
-    "signed_device_probes": false,
-    "independent_decision": false,
-    "new_placement_started": false
+    "new_placement_reservation_and_gpu_run": false,
+    "normal_GPU_return_and_settlement_verified": false
   },
   "regression": {
     "related_files": 3,
@@ -78,6 +86,81 @@
     "skipped": 0,
     "warnings": 2,
     "full_repository_collection": false,
+    "full_repository_execution": false
+  },
+  "official_recovery": {
+    "original_s1_writes_explicitly_authorized": true,
+    "approved_files": 2,
+    "nodes": [
+      {
+        "node": "spark-6bd6",
+        "seal_receipt_sha256": "f14b10cbea3c9b11c579d3ae1624bc2bc641004f89760df411620e84261a950c",
+        "immutable_now": true,
+        "write_open_errno": 1,
+        "original_S1_bytes_and_history_preserved": true,
+        "signed_device_probe_records": 4
+      },
+      {
+        "node": "workstation1",
+        "seal_receipt_sha256": "6a734246335980f4f921a495c7350f8f8c1e065ce9522c2da66290022d2c0145",
+        "immutable_now": true,
+        "write_open_errno": 1,
+        "original_S1_bytes_and_history_preserved": true,
+        "signed_device_probe_records": 4
+      }
+    ],
+    "before_first_retry_verified_no_marks_or_flags": true,
+    "first_spark_transport_failure": "Python IndentationError before host command",
+    "new_kubernetes_named_get_repair": {
+      "created": [
+        {
+          "kind": "ClusterRole",
+          "name": "gp-incident-current-47624fb0e40890ba",
+          "uid": "53613555-de38-484b-b00f-89b9adb54d67"
+        },
+        {
+          "kind": "ClusterRoleBinding",
+          "name": "gp-incident-current-47624fb0e40890ba",
+          "uid": "d36adbab-2c77-4081-8930-f4e03c58ebed"
+        }
+      ],
+      "execution_access_granted": false,
+      "existing_pod_unchanged": true
+    },
+    "accepted_probe_id": "15a9148c-917d-45d2-b67e-c1df204e9469",
+    "separate_reviewer_id": "984d03b2-ba97-44b4-9322-ae922ef3477b",
+    "decision_id": "1b0f690d-984e-40eb-942e-8808b64539c9",
+    "state": "ResolvedOperatorBorneUnmeasured",
+    "pre_native_non_acquisition_verified": true,
+    "original_attempt_permanently_retired": true,
+    "active_quarantine": false,
+    "reservation_released": true,
+    "credit_hold_state": "Released",
+    "unmeasured_usage": "Unknown",
+    "device_reaccepted": true,
+    "physical_return_verified": false,
+    "measured_settlement_approved": false
+  },
+  "followup_pilot": {
+    "deployment_id": "ea38a3ea-da3a-40e4-b3ee-3690f5046c6b",
+    "placement_id": "997571b5-d3d2-480b-949a-cc11a5fd3208",
+    "scope_id": "215eb83f-c978-47ed-b244-914b38898f2f",
+    "deployment_state": "Draft",
+    "reservation_created": false,
+    "reused_existing_scope_and_policy_UIDs": true,
+    "actual_operator_check_passed": true,
+    "existing_operating_protocol_connected_to_terminal": true
+  },
+  "followup_regression": {
+    "related_files": 6,
+    "related_collected": 212,
+    "related_passed": 212,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "warnings": 2,
+    "elapsed_seconds": 30.42,
+    "full_repository_collected": 37355,
     "full_repository_execution": false
   }
 }
