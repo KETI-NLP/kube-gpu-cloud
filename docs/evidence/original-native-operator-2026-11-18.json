@@ -1,0 +1,81 @@
+{
+  "date": "2026-11-18",
+  "base_commit": "db4bfbc6",
+  "evidence_directory": ".local/regression-evidence/original-native-operator-20261118.XVgqHDlu",
+  "local": {
+    "test_files": 9,
+    "unique_collected": 339,
+    "unique_passed": 339,
+    "unique_failed": 0,
+    "unique_skipped": 0,
+    "new_tests_subset": 14,
+    "whole_repository_run": false,
+    "fresh_tmp_postgresql_removed": true,
+    "initial_related_run": {
+      "passed": 338,
+      "warnings": 4,
+      "elapsed_seconds": 265.63,
+      "junit_sha256": "d063309b4e46c031b10f905eadf01db9503e2ed90dc805c1dcde85d67d8ede7f"
+    },
+    "final_owner_and_terminal_run": {
+      "passed": 25,
+      "junit_sha256": "f66fb04a7d8ebc8501abbff076bd3a798666159afa26374f748eb21eac43dea5"
+    },
+    "final_terminal_run": {
+      "passed": 14,
+      "new_ids_since_initial": 1,
+      "junit_sha256": "b6051666d17bb89fa9a033a4313b798e69cf6c31bb4e42c663b6e2bfb066c63d"
+    },
+    "sandbox_rerun_excluded": {
+      "passed": 20,
+      "setup_errors": 5,
+      "cause": "Root-owned SSH transport fixture rejected the sandbox file ownership",
+      "junit_sha256": "dfcff4dd6bbc4d03b9a00c4e3f84a8f38e8c6fa58c50854e7d287ab02214697c"
+    },
+    "ruff_and_format_files": 5,
+    "mypy_modules": 4
+  },
+  "actual": {
+    "signed_in_central_gets": 7,
+    "scope": {
+      "id": "4ebe7670-6188-481c-b08e-87267b748c3e",
+      "state": "Absent",
+      "revision": 104
+    },
+    "policy_revision": 7,
+    "policy_expired_at": "2026-11-18T03:23:32.349684Z",
+    "deployment": {
+      "id": "01dd10f8-e130-4548-8f7c-86a4c06de8e7",
+      "state": "Draft",
+      "revision": 1,
+      "reservation_created": false
+    },
+    "observer_ready_endpoint_verified": true,
+    "existing_helper_metadata_verified": ["spark-6bd6", "workstation1"],
+    "actual_result_sha256": "4dce5e01e920fd599bfa74caccd7db3ed188eb77ea30e583d87ac0efbb567b7f",
+    "observer_read_sha256": "6a764ce24ed0f7bcc292bbe6c2fe2e405ae6208e06e475a0c0fc902470639d1e",
+    "full_operator_preflight_run": false,
+    "host_exec_or_ssh": 0,
+    "native_executor_token_requests": 0,
+    "new_scope_or_placement": 0,
+    "observer_launches": 0,
+    "actual_s1_attempts": 0,
+    "actual_gpu_runs": 0,
+    "actual_return_or_settlement_validated": false,
+    "actual_kubernetes_db_reservation_credit_mutations": 0
+  },
+  "preserved": {
+    "SQL_migrations_unchanged": 68,
+    "uv_lock_unchanged": true,
+    "original_documents_verified": 11,
+    "frozen_artifact_hashes_verified": 45,
+    "durable_original_hashes_verified": 92,
+    "retained_databases_not_started": 35
+  },
+  "remaining": [
+    "Complete current per-node infrastructure, source, image and observer host-impact inputs",
+    "Establish the controlling operator terminal and prepare a fresh scope, policy and placement in the same execution window",
+    "Run pre-reservation S1 and validate GPU execution, return and central settlement on the same LWS",
+    "Complete P2 and P3 release acceptance"
+  ]
+}

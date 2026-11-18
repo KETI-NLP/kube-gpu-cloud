@@ -1,6 +1,20 @@
 # 04 남은 필수 작업과 완료 판정
 
-## 현재 바로 다음 — 2026-11-18 실제 운영자 구성과 P1-O3
+## 현재 바로 다음 — 2026-11-18 실제 구성과 동일 LWS 수용
+
+관측기·단회 실행 자격 발급·현재 kubelet 조회를 원래 SSH를 유지하는 운영자 CLI에 연결했다.
+관련 9개 파일의 고유 339개가 통과했다. 실제 API와 기존 두 helper를 읽어 현재 신원을 확인했다.
+이전 구역은 Absent, 정책은 만료, 사용자 Draft는 미예약이다.
+[설계](../../design/native-pair-input-preparation.md) · [검증](../../evidence/original-native-operator-2026-11-18.json)
+
+1. 두 노드의 infrastructure·source·image와 host impact 입력을 구성하고 제품과 gateway TLS,
+   실행 계정, 두 노드의 현재성을 운영자 CLI로 사전 확인한다. 같은 프로세스에서 sudo를 받을 터미널을 확보한다.
+2. 실행 창에서 새 구역·정책 CAS·gateway 배치를 준비하고 실제 자격을 발급한다.
+   양쪽 원래 SSH의 예약 전 S1을 확인하고 같은 driver에서 사용자 LWS를 시작한다.
+3. **P1-O3** 같은 LWS GPU 실행과 두 노드 원문/headACK·반환 증거를 기존 중앙 비영 정산에 연결한다.
+   이어서 P2 공식 사용자 여정과 P3 복원·고정 RC·전체 회귀를 검증한다.
+
+## 직전 — 2026-11-18 실제 운영자 구성과 P1-O3
 
 원격 root 선언과 같은 caller의 두 SSH·S1 세션 경로를 구현했다. Spark·workstation1의
 설치 레이아웃, compute 라이브러리와 kubelet 환경을 실제 조회했다.

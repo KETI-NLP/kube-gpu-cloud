@@ -107,6 +107,10 @@ class OriginalNativeOperatorSession:
     def authenticate_next(self, *, timeout=30):
         return self._pair.authenticate_next(timeout=timeout)
 
+    @property
+    def bootstrap_may_have_sent(self):
+        return self._driver is not None and self._driver.pair_bootstrap_attempted
+
     def bootstrap_once(self):
         """Issue one credential set and validate both packets before any send."""
         self._pair._owner()

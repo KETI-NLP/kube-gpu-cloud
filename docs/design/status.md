@@ -1,6 +1,21 @@
 # 공용 GPU 플랫폼 현재 개발 상태
 
-## 현재 — 2026-11-18 운영자 세션과 두 노드 입력 확인
+## 현재 — 2026-11-18 관측기·실행 자격·운영자 CLI 연결
+
+운영자 CLI가 원래 SSH 두 연결을 유지하며 기존 Kubernetes TokenRequest, 새 kubelet 신원 조회,
+두 노드의 관측 준비와 기존 admission·실행·종료 경로를 호출한다. 발급 전후 구역·배치·실행 계정과
+CA를 재검사한다. 발급 또는 전송 응답이 불확실하면 자동 재전송하지 않는다.
+관련 9개 파일에서 고유 **339개 수집·339개 통과**했다. 전체 저장소 회귀는 미실시다.
+실제 클러스터에서는 Ready인 Kubernetes API 주소와 Spark·workstation1의 기존 helper 신원을 읽었다.
+공식 GET 7개에서 이전 구역 `4ebe7670/Absent104`, 정책 rev7 만료, 기존 Draft1 미예약을 확인했다.
+실제 TokenRequest·관측기 기동·새 구역/배치·S1·GPU·반환·정산은 미실행이다.
+다음은 infrastructure·source·image와 두 host impact 입력을 채워 CLI 사전 검사를 실행하고,
+sudo를 입력할 운영자 터미널의 실행 창에서 새 구역·정책 CAS·배치를 준비하는 것이다.
+그 창에서 예약 전 두 S1과 동일 LWS의 GPU·원문/headACK·반환·중앙 비영 정산까지 확인해야 P1-O3를 닫을 수 있다.
+이후 같은 설치의 P2 사용자 여정과 P3 복원·고정 RC 검증이 남아 있다.
+[설계](native-pair-input-preparation.md) · [검증](../evidence/original-native-operator-2026-11-18.json)
+
+## 직전 — 2026-11-18 운영자 세션과 두 노드 입력 확인
 
 개발 호스트에서 root 소유 원격 선언을 검사할 수 있다. 같은 운영자 프로세스가 두 SSH 인증,
 단회 자격 발급·노드별 TLS, 양쪽 packet 검증과 S1 응답을 처리하는 경로를 구현했다.

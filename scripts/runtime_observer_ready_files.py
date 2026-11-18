@@ -141,6 +141,51 @@ def read_original_files(value):
         return dict(ready=ready, plan=plan)
 
 
+def current_helper(h, read):
+    ns, name = h["metadata"]["namespace"], h["metadata"]["name"]
+    namespace = read("/api/v1/namespaces/" + ns)
+    check(
+        namespace["metadata"]["uid"] == h["namespace_uid"]
+        and not namespace["metadata"].get("deletionTimestamp")
+    )
+    pod = read("/api/v1/namespaces/" + ns + "/pods/" + name)
+    check(
+        pod["metadata"]["uid"] == h["metadata"]["uid"]
+        and not pod["metadata"].get("deletionTimestamp")
+    )
+    check(digest(pod["spec"]) == h["spec_sha256"] and pod["spec"]["nodeName"] == h["node"])
+    owners = [o for o in pod["metadata"]["ownerReferences"] if o.get("controller") is True]
+    check(
+        len(owners) == 1
+        and owners[0]["kind"] == "DaemonSet"
+        and owners[0]["uid"] == h["controller_uid"]
+    )
+    containers = [c for c in pod["spec"]["containers"] if c["name"] == h["container"]]
+    check(len(containers) == 1 and containers[0]["image"] == h["image"])
+    c = containers[0]
+    mounts = [m for m in c["volumeMounts"] if m["mountPath"] == "/host"]
+    check(
+        len(mounts) == 1
+        and mounts[0].get("readOnly") is True
+        and not mounts[0].get("subPath")
+        and not mounts[0].get("subPathExpr")
+    )
+    volumes = [v for v in pod["spec"]["volumes"] if v["name"] == mounts[0]["name"]]
+    check(len(volumes) == 1 and volumes[0]["hostPath"]["path"] == "/")
+    statuses = [r for r in pod["status"]["containerStatuses"] if r["name"] == h["container"]]
+    check(pod["status"]["phase"] == "Running" and len(statuses) == 1)
+    status = statuses[0]
+    check(
+        status["ready"] is True
+        and status["imageID"] == h["image_id"]
+        and status["containerID"] == h["container_id"]
+        and type(status["restartCount"]) is int
+        and status["restartCount"] == h["restart_count"]
+        and bool(status.get("state", {}).get("running"))
+    )
+    return canonical((h["metadata"]["uid"], h["spec_sha256"], status))
+
+
 class RuntimeReadyFilesReader:
     def __init__(self, kubernetes, api, journal, registered, helper, prefix, manifest_sha256):
         check(kubernetes.subject == journal.header["expected_subject"])
@@ -169,7 +214,7 @@ class RuntimeReadyFilesReader:
         )
         h = self.helper
         check(h["node"] == self.journal.target["node"])
-        ns, name = h["metadata"]["namespace"], h["metadata"]["name"]
+        ns = h["metadata"]["namespace"]
         for verb in ("get", "create"):
             lifecycle._authority(
                 self.api,
@@ -179,47 +224,7 @@ class RuntimeReadyFilesReader:
                 namespace=ns,
                 subresource="exec" if verb == "create" else None,
             )
-        namespace = self.api.request("GET", "/api/v1/namespaces/" + ns)
-        check(
-            namespace["metadata"]["uid"] == h["namespace_uid"]
-            and not namespace["metadata"].get("deletionTimestamp")
-        )
-        pod = self.api.request("GET", "/api/v1/namespaces/" + ns + "/pods/" + name)
-        check(
-            pod["metadata"]["uid"] == h["metadata"]["uid"]
-            and not pod["metadata"].get("deletionTimestamp")
-        )
-        check(digest(pod["spec"]) == h["spec_sha256"] and pod["spec"]["nodeName"] == h["node"])
-        owners = [o for o in pod["metadata"]["ownerReferences"] if o.get("controller") is True]
-        check(
-            len(owners) == 1
-            and owners[0]["kind"] == "DaemonSet"
-            and owners[0]["uid"] == h["controller_uid"]
-        )
-        containers = [c for c in pod["spec"]["containers"] if c["name"] == h["container"]]
-        check(len(containers) == 1 and containers[0]["image"] == h["image"])
-        c = containers[0]
-        mounts = [m for m in c["volumeMounts"] if m["mountPath"] == "/host"]
-        check(
-            len(mounts) == 1
-            and mounts[0].get("readOnly") is True
-            and not mounts[0].get("subPath")
-            and not mounts[0].get("subPathExpr")
-        )
-        volumes = [v for v in pod["spec"]["volumes"] if v["name"] == mounts[0]["name"]]
-        check(len(volumes) == 1 and volumes[0]["hostPath"]["path"] == "/")
-        statuses = [r for r in pod["status"]["containerStatuses"] if r["name"] == h["container"]]
-        check(pod["status"]["phase"] == "Running" and len(statuses) == 1)
-        status = statuses[0]
-        check(
-            status["ready"] is True
-            and status["imageID"] == h["image_id"]
-            and status["containerID"] == h["container_id"]
-            and type(status["restartCount"]) is int
-            and status["restartCount"] == h["restart_count"]
-            and bool(status.get("state", {}).get("running"))
-        )
-        return canonical((h["metadata"]["uid"], h["spec_sha256"], status))
+        return current_helper(h, lambda path: self.api.request("GET", path))
 
     def __call__(self):
         self._owner()

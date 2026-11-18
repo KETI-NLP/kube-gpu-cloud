@@ -1,5 +1,41 @@
 # 현재 실행 선언을 원래 SSH pair에 연결하기
 
+## 2026-11-18 관측기와 자격 발급을 연결한 운영자 CLI
+
+`python -m scripts.run_original_native_operator --config CONFIG --config-sha256 SHA256 --directory EVIDENCE`
+명령은 새 비공개 증거 디렉터리와 제어 터미널이 필요하다. `--check`는 같은 구성과 현재 연결을 검사하고,
+SSH·TokenRequest·예약 전에 종료한다. 실제 구성의 사전 검사와 운영 실행은 아직 남아 있다.
+
+- `declaration`에는 기존 native 또는 authoring profile을 넣는다. `management_plan`·
+  `management_sha256`에는 기존 승인과 일치하는 plan을 넣는다. `generation`은 현재 gateway 승인 세대다.
+- `central`과 `gateway`는 `origin ca_file ca_sha256`을 받는다. 운영자가 기존 경로로 확보한
+  loopback 연결을 사용하며 서버 이름과 CA를 확인한다. 중앙 서버 이름은 현재 product namespace에서
+  구하고 gateway 서버 이름과 CA는 현재 placement에 대조한다.
+- `credentials`는 `owner_token_file operator_token_file operator_expires_at bootstrap_ca_file
+  bootstrap_token_file bootstrap_expires_at native_ca_file`을 받는다. 파일 경로는 절대 경로이며
+  기존 비공개 파일 검사를 적용한다. 발급기는 새 namespace의 CA 원문과 선언의 해시를 대조한다.
+  실행 ServiceAccount의 현재 UID와 구역·정책·배치를 확인한 뒤 기존 Kubernetes TokenRequest를 한 번 호출한다.
+  요청 기한은 600초다. native token은 원래 caller 메모리에서 양쪽 bootstrap에 전달된다.
+- `observer`는 `product product_ca_file product_ca_sha256 nodes`를 받는다. `product`에는
+  `namespace namespace_uid api_selector`를 넣는다. 각 노드에는 `target_file host_impact_file
+  runtime helper image_ref image_id api_server api_ca_sha256`을 넣는다. 고정 IPv4 API 주소는
+  현재 Kubernetes Service 또는 Ready EndpointSlice에 대조한다. 기존 NRI/publisher lifecycle을 재사용한다.
+- `admission`에는 기존 `keys policy route_pins network policy_hashes stop_key`를 넣는다.
+  사용자 확인과 현재 revision 검사는 기존 admission/stop 경로가 처리한다.
+
+동일한 터미널에서 `authenticate`를 두 노드에 마치고 `bootstrap`, `observe-s1`로 응답을 확인한다.
+두 원래 S1 이후에만 `admit`으로 같은 driver에 예약을 요청한다. `progress`는 같은 LWS와 양쪽 관측기가
+준비된 뒤 기존 launch를 호출한다. 공식 사용자 호출과 원문/headACK·반환·정산 확인은 같은 실행 ID에 연결한다.
+`stop`은 현재 deployment revision을 사용하며 `observe-stop`에서 같은 중앙 실행을 읽는다.
+원래 종료와 복구는 `observe-originals`, `rollback`, `close`, `observe-closed` 경로를 사용한다.
+명령이 반환한 상태만으로 물리 반환이나 회계를 판정하지 않는다. 전송이 시작됐을 수 있으면 정상 `exit`에
+두 원래 SSH 종료 증거가 필요하다. 터미널 유실은 원래 프로세스나 FD를 재구성할 근거가 되지 않는다.
+
+실제 클러스터 읽기에서 두 기존 helper의 UID·read-only 마운트·컨테이너 신원과 현재 API backend를 대조했다.
+새 실행에 필요한 전체 source·image·infrastructure·영향 범위 입력과 sudo 운영자 터미널을 확보한 뒤 새 구역을 만들어
+만료 전에 실행한다. 이전 Absent 구역의 기한과 배치를 연장해 사용하지 않는다.
+[검증 기록](../evidence/original-native-operator-2026-11-18.json)
+
 ## 2026-11-18 운영자 세션과 원격 root 선언
 
 개발 호스트에서 원격 노드의 root 소유 선언을 검사할 때 로컬 사용자 UID와 비교해 거절되는 문제를 수정했다.
