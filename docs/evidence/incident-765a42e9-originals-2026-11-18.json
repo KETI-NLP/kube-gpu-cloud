@@ -1,0 +1,83 @@
+{
+  "date": "2026-11-18",
+  "basis": "36066886",
+  "incident_id": "765a42e9-3bee-474e-8fcb-2e0c81c28a4f",
+  "group_id": "2324685a-a4fb-4f9a-b52e-fb8dbecf0713",
+  "original_attempt_id": "bf6a7ce6-0bb9-491b-9d5f-f30112509820",
+  "actual": {
+    "read_only_helpers": 2,
+    "original_native_terminals": 2,
+    "s1_total_bytes": 24576,
+    "same_terminal_pair_digest": true,
+    "same_boot_and_registered_device_matches": 2,
+    "nodes": [
+      {
+        "bootstrap_sha256": "90ea60912c3ee0ece2ecf989e7ed16b37a08efd41b4c9690dc749ec93c0d6b26",
+        "driver": "610.43.02",
+        "node": "workstation1",
+        "pci": "00000000:21:00.0",
+        "raw_terminal_reply_sha256": "aa0ecd733417fcf1801e53a55213fc89c4cf4ac343707c96e766fe8f77350014",
+        "s1_metadata_bytes": 12288,
+        "uuid": "GPU-4a80eb89-965d-e9f7-ec0f-a7727d94f789",
+        "wrapper_terminal_sha256": "7ffe7cbd1dab21b64a7728be7b06790dc6a0c819cadf3cf0afc9074ebedfcd93",
+        "S1_metadata_sha256": "ff8d2cd2bae87420fb2251abaadf4bbff4595271107ac8bc1f218fe69b5d81f3",
+        "S1_header_sha256": "1fd072891a69d182ce91d1eed4473cfb3d02eb2f5870056172ad86de91e8f66e",
+        "S1_head": "0000000000000000000000000000000000000000000000000000000000000000",
+        "original_child_exit_code": 0
+      },
+      {
+        "bootstrap_sha256": "3022d995821e339ba973d65a75cd09175e1f819ffb49d5aef1e8701807d7c0e4",
+        "driver": "580.178.04",
+        "node": "spark-6bd6",
+        "pci": "0000000F:01:00.0",
+        "raw_terminal_reply_sha256": "aa0ecd733417fcf1801e53a55213fc89c4cf4ac343707c96e766fe8f77350014",
+        "s1_metadata_bytes": 12288,
+        "uuid": "GPU-217a6f07-bd96-2280-dd89-46bf9f274bab",
+        "wrapper_terminal_sha256": "af99c7c4756645aa74dc49d99e811f5efc35135f6d44e052e84fb5728cea0c41",
+        "S1_metadata_sha256": "a4b8fdb0e26b386a9e5936fd1f6634f3a9d849d536854ef3f71e8b8aa9806235",
+        "S1_header_sha256": "10ae252bddca845025da35fb596cb87abdb0a0ad9f2b138a651037d753a67f26",
+        "S1_head": "0000000000000000000000000000000000000000000000000000000000000000",
+        "original_child_exit_code": 0
+      }
+    ],
+    "forensic_custody": {
+      "id": "99a39cd2-28a6-4d5a-bff1-c6a8ad50fff1",
+      "sha256": "b398085bb6cbad064cad57f135caae3df13c3ec071abd47bde37b84462733900",
+      "state": "ForensicReferencesRetained",
+      "artifact_bytes_verified_by_central": false,
+      "original_reference_submission_count": 1,
+      "target_snapshot_current": true
+    },
+    "existing_pre_native_source_inputs": 2,
+    "probe_current": false,
+    "hold": {
+      "state": "Unknown",
+      "unconsumed_microcredits": "1020"
+    },
+    "reservation_state": "Unknown",
+    "attempt_retired": true,
+    "node_quarantine_blocked": true,
+    "node_s1_write_attempts": 0,
+    "node_gpu_probe_calls": 0,
+    "physical_return_verified": false,
+    "incident_resolved": false,
+    "same_lws_normal_gpu_accepted": false
+  },
+  "pending": {
+    "host_s1_retirement_and_immutable": "approval required after automatic review rejected irreversible host writes",
+    "signed_device_probes": false,
+    "independent_decision": false,
+    "new_placement_started": false
+  },
+  "regression": {
+    "related_files": 3,
+    "collected": 88,
+    "passed": 88,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "warnings": 2,
+    "full_repository_collection": false,
+    "full_repository_execution": false
+  }
+}

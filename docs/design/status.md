@@ -1,6 +1,19 @@
 # 공용 GPU 플랫폼 현재 개발 상태
 
-## 현재 — 2026-11-18 예약 전 S1 실제 확인과 LWS 멤버 조회 수정
+## 현재 — 2026-11-18 사고 765a42e9의 원래 S1과 종료 원문 확보
+
+Spark와 workstation1의 기존 읽기 전용 helper에서 원래 SSH 내구 기록을 가져왔다. S1 SQLite 2개 총 24,576바이트,
+bootstrap 응답 두 개, 원래 종료 응답과 wrapper exit0 두 개를 비공개로 보존했다. 예약 전 해시와 종료 응답 해시 일치,
+같은 boot와 등록 GPU UUID를 확인했다. 공식 API가 원문 참조 `99a39cd2/ForensicReferencesRetained`를 보존했다.
+양쪽 기존 release source의 등록 핀이 현재 공식 입력과 일치한다. 사고 `AwaitingFencing`, 원래 시도 retirement,
+두 노드 격리, 예약과 Credit 1,020μC `Unknown`을 유지한다. [실제 증거](../evidence/incident-765a42e9-originals-2026-11-18.json)
+
+관련 로컬 회귀 **88개 수집·88개 통과**다. 전체 저장소 수집·실행은 이번 증분에서 수행하지 않았다.
+자동 승인 검토에서 두 호스트의 원본 S1에 대한 immutable 설정을 차단했다. 원본 쓰기와 장치 검증 호출은 0회다.
+다음은 승인된 원본 두 파일의 공식 실행 차단·쓰기 봉인, 같은 source의 실제 장치 검증, 별도 관리자의 원자 결정이다.
+그 뒤 새 배치에서 같은 LWS GPU 실행·반환·비영 정산을 검증한다. [복구 경계](native-pair-input-preparation.md)
+
+## 직전 — 2026-11-18 예약 전 S1 실제 확인과 LWS 멤버 조회 수정
 
 Spark와 workstation1의 같은 운영자 세션에서 모두 예약 전 S1 응답을 확인했다.
 새 구역 `215eb83f`와 배치 `df2ed691`에서 같은 Draft를 예약했고, LWS `67ce8e1a`의
