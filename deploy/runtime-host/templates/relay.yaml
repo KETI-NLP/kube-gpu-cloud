@@ -1,0 +1,88 @@
+{{- if .Values.relays }}
+{{- $image := required "the relay needs a Python image pinned by manifest digest" .Values.relayImage -}}
+{{- if not (regexMatch "^[^[:space:]@]+@sha256:[a-f0-9]{64}$" $image) -}}
+{{- fail "relayImage must be pinned to a manifest digest" -}}
+{{- end -}}
+{{- $namespace := .Release.Namespace -}}
+{{- $release := .Release.Name -}}
+{{- $source := .Files.Get "files/relay.py" -}}
+{{- $code := printf "gp-runtime-relay-%s" (printf "%s/%s/%s" $namespace $release $source | sha256sum | trunc 24) }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ $code }}
+  namespace: {{ $namespace }}
+immutable: true
+data:
+  relay.py: |
+    {{- $source | nindent 4 }}
+{{- range $node, $relay := .Values.relays }}
+{{- $target := required "relay must target an installed node" (index $.Values.nodes $node) -}}
+{{- if not (regexMatch "^[a-f0-9]{64}$" $relay.clientFingerprint) -}}
+{{- fail "relay client certificate fingerprint is required" -}}
+{{- end -}}
+{{- $name := printf "gp-runtime-relay-%s" (printf "%s/%s/%s" $namespace $release $node | sha256sum | trunc 24) }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}
+  namespace: {{ $namespace }}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector:
+    matchLabels:
+      app: {{ $name }}
+  template:
+    metadata:
+      labels:
+        app: {{ $name }}
+    spec:
+      nodeName: {{ $node | quote }}
+      hostNetwork: true
+      automountServiceAccountToken: false
+      securityContext:
+        runAsUser: 0
+        runAsGroup: 0
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: relay
+          image: {{ $image | quote }}
+          command: ["python3", "-I", "-B", "-u", "/relay/relay.py"]
+          env:
+            - name: GP_LISTEN_ADDRESS
+              valueFrom: {fieldRef: {fieldPath: status.hostIP}}
+            - name: GP_LISTEN_PORT
+              value: {{ required "relay port is required" $relay.port | quote }}
+            - name: GP_BOOT_ID
+              value: {{ $target.bootID | quote }}
+            - name: GP_CLIENT_CERT_SHA256
+              value: {{ $relay.clientFingerprint | quote }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests: {cpu: 20m, memory: 32Mi}
+            limits: {cpu: 150m, memory: 96Mi}
+          volumeMounts:
+            - {name: source, mountPath: /relay, readOnly: true}
+            - {name: credentials, mountPath: /etc/gpu-platform/relay, readOnly: true}
+            - {name: socket, mountPath: /run/gpu-platform-runtime/session.sock, readOnly: true}
+            - {name: state, mountPath: /host-runtime-state, readOnly: true}
+      volumes:
+        - name: source
+          configMap:
+            name: {{ $code }}
+        - name: credentials
+          secret:
+            secretName: {{ required "relay certificate Secret is required" $relay.secretName | quote }}
+            defaultMode: 0400
+        - name: socket
+          hostPath: {path: /run/gpu-platform-runtime/session.sock, type: Socket}
+        - name: state
+          hostPath: {path: {{ printf "%s/state" $target.prefix | quote }}, type: Directory}
+{{- end }}
+{{- end }}

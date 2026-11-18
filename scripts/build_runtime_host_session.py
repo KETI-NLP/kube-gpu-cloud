@@ -127,6 +127,16 @@ def worker_source(prefix, manifest_sha256, cluster_uid, node_uid):
     )
 
 
+def session_artifacts(prefix, manifest_sha256, cluster_uid, node_uid):
+    source = worker_source(prefix, manifest_sha256, cluster_uid, node_uid)
+    compile(source, "gpu-platform-host-session.py", "exec")
+    return {
+        "gpu-platform-host-session.py": source,
+        "gpu-platform-runtime.socket": SOCKET_UNIT,
+        "gpu-platform-runtime@.service": service_unit(prefix),
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prefix", required=True)
@@ -135,13 +145,9 @@ def main():
     parser.add_argument("--node-uid", required=True)
     parser.add_argument("--output-directory", type=Path, required=True)
     args = parser.parse_args()
-    source = worker_source(args.prefix, args.manifest_sha256, args.cluster_uid, args.node_uid)
-    artifacts = {
-        "gpu-platform-host-session.py": source,
-        "gpu-platform-runtime.socket": SOCKET_UNIT,
-        "gpu-platform-runtime@.service": service_unit(args.prefix),
-    }
-    compile(source, "gpu-platform-host-session.py", "exec")
+    artifacts = session_artifacts(
+        args.prefix, args.manifest_sha256, args.cluster_uid, args.node_uid
+    )
     args.output_directory.mkdir(mode=0o700)
     for filename, content in artifacts.items():
         with (args.output_directory / filename).open("x", encoding="utf-8") as output:

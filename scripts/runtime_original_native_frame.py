@@ -1041,6 +1041,14 @@ def main():
         _main(v, fd, expected)
 
 
+def bootstrap_kubelet_current(kubelet, driver, activation_observed):
+    if not activation_observed:
+        kubelet.inspect()
+        return
+    stage_check(driver is not None and driver.activation_attempted)
+    driver._activation_owner()
+
+
 def _main(v, stage_fd, stage_pin):
     assert hashlib.sha256(v["first_driver_code"].encode()).hexdigest() == v["first_driver_sha256"]
     assert (
@@ -1273,11 +1281,13 @@ def _main(v, stage_fd, stage_pin):
             v["static"]["infrastructure"], plan.scope, manager_port
         )
         stack.callback(infrastructure_preparation.close)
+        driver = None
+        activation_observed = False
 
         def current():
             custody.current()
             view.current()
-            kubelet.inspect()
+            bootstrap_kubelet_current(kubelet, driver, activation_observed)
             assert primary_pin(primary) == origin
             manager_port._current()
             infrastructure_preparation.current()
@@ -1494,7 +1504,6 @@ def _main(v, stage_fd, stage_pin):
         )
         normal.current()
         current()
-        driver = None
         from gpu_platform_agent.runtime_kubelet_manager import OriginalInstallerInputLifetime
 
         input_lifetime = stack.enter_context(
@@ -1640,7 +1649,10 @@ def _main(v, stage_fd, stage_pin):
                         answer(op, **activate_original(driver))
                     elif op == "observe-activation":
                         assert driver is not None
-                        answer(op, transition=driver.observe_activation())
+                        transition = driver.observe_activation()
+                        if transition["original_process_exited"] is True:
+                            activation_observed = True
+                        answer(op, transition=transition)
                     elif op == "start":
                         assert driver is not None
                         held = stack.enter_context(
@@ -1728,6 +1740,9 @@ def _main(v, stage_fd, stage_pin):
                             KernelProcessHandle(identity(command["identity"]))
                         )
                         answer(op, transition=driver.restore(held))
+                    elif op == "retire-route":
+                        assert driver is not None and activation_observed
+                        answer(op, route=driver.retire_unstarted_route())
                     elif op == "restore-ready":
                         assert driver is not None
                         held = stack.enter_context(

@@ -5,6 +5,7 @@
 import os
 import time
 from contextlib import ExitStack
+from types import SimpleNamespace
 
 import pytest
 import test_runtime_original_installer_port as peer
@@ -18,6 +19,21 @@ from scripts import runtime_original_installer_startup as startup
 from scripts import runtime_original_native_frame as frame
 
 factory = peer.factory
+
+
+def test_bootstrap_journal_does_not_require_replaced_kubelet_to_be_alive():
+    calls = []
+    kubelet = SimpleNamespace(inspect=lambda: calls.append("original-live"))
+    driver = SimpleNamespace(
+        activation_attempted=True, _activation_owner=lambda: calls.append("retained-pidfd")
+    )
+
+    frame.bootstrap_kubelet_current(kubelet, driver, False)
+    frame.bootstrap_kubelet_current(kubelet, driver, True)
+
+    assert calls == ["original-live", "retained-pidfd"]
+    with pytest.raises(ValueError):
+        frame.bootstrap_kubelet_current(kubelet, None, True)
 
 
 def operating_material(certificates):

@@ -1,6 +1,25 @@
 # 공용 GPU 플랫폼 현재 개발 상태
 
-## 현재 — 2026-11-18 사고 종결과 Kubernetes 설치 사전 검사
+## 현재 — 2026-11-18 Helm 호스트 설치와 kubelet 교체 검증
+
+`gp-runtime-host`로 Spark와 workstation1에 systemd 소켓을 설치했다. GPU 없이 한 노드씩
+kubelet을 교체했고, 양쪽에서 같은 소켓과 원래 자식 PID가 유지됐다. 두 노드의 Ready와
+heartbeat도 확인했다. `gp-runtime-relay`의 mTLS 연결에서 양쪽 원래 종료 코드를 받았고,
+틀린 서버 인증서 지문은 거절됐다.
+
+새 검증 Draft `918bc4e7`와 placement `3e981165`를 사전 확인했다. 처음 두 bootstrap은
+원래 cgroup 환경을 확인하는 단계에서 S1을 만들기 전에 종료됐다. 호스트 종료 기록을 보존하고,
+이번 시도가 만든 임시 자격 파일을 내용 조회 없이 정리했다.
+
+새 세션의 두 S1을 확인한 뒤 LWS `d04ab21e` 하나를 생성하고 두 멤버를 원래 노드에 연결했다.
+Spark의 실행 경로 전환 후 S1 journal의 현재성 콜백이 이미 종료된 kubelet을 다시 검사했다.
+중앙 중지 뒤 배치는 `ExecutionUnknown`, 보류는 `Unknown`이다. kubelet API가 응답하지 않아
+운영자가 Spark에서 원래 설정을 보존·철회했다. Spark의 Ready, heartbeat, kubelet API 응답이
+복구됐으며 LWS와 두 작업 Pod의 삭제를 확인했다. 사용자 GPU 호출, 반환, 정산은 미검증이다.
+[실제 kubelet 교체와 LWS 기록](../evidence/kubernetes-host-relay-2026-11-18.json)
+[호스트 설치와 검증 범위](kubernetes-runtime-installation.md)
+
+## 직전 — 2026-11-18 사고 종결과 Kubernetes 설치 사전 검사
 
 사고 `95c2780a`는 원래 S1 두 개의 쓰기 차단과 양쪽 장치의 서명 검증을 거쳐
 공식 결정 `13b6721d`로 종결했다. 해당 예약과 Credit 1,020μC 보류를 해제했다.

@@ -1,0 +1,79 @@
+{
+  "cluster_check": {
+    "existing_kubeconfig_authenticated": true,
+    "controller_path_ssh_calls": 0,
+    "controller_path_sudo_prompts": 0,
+    "helm_namespace": "gpu-platform-pilot-system-v0201",
+    "host_release_revision": 1,
+    "relay_release_revision": 2
+  },
+  "nodes": {
+    "spark-6bd6": {
+      "host_socket_active": true,
+      "old_kubelet_pid": 2215394,
+      "replacement_kubelet_pid": 278753,
+      "same_original_host_wrapper_pid": 278708,
+      "same_original_host_child_pid": 278726,
+      "kubelet_control_challenge_verified": true,
+      "ready_and_heartbeat_observed": true,
+      "mtls_original_exit_verified": true,
+      "mtls_wrong_server_fingerprint_rejected": true
+    },
+    "workstation1": {
+      "host_socket_active": true,
+      "old_kubelet_pid": 1757752,
+      "replacement_kubelet_pid": 2777402,
+      "same_original_host_wrapper_pid": 2777379,
+      "same_original_host_child_pid": 2777380,
+      "kubelet_control_challenge_verified": true,
+      "ready_and_heartbeat_observed": true,
+      "mtls_original_exit_verified": true,
+      "mtls_wrong_server_fingerprint_rejected": true
+    }
+  },
+  "draft": {
+    "id": "918bc4e7-2f8b-4fd8-b838-545db31ef4ec",
+    "placement_id": "3e981165-d50b-4da8-8e01-b08c881e6007",
+    "placement_preflight_passed": true,
+    "initial_bootstrap": {
+      "node_count": 2,
+      "original_child_exit_code": 1,
+      "failure_scope": "OriginalCgroupView before S1",
+      "temporary_files_removed": 12,
+      "credential_file_contents_read": false
+    },
+    "reservation_preceded_by_both_S1_receipts": true,
+    "group_id": "b685c61a-ea5e-4b2e-9c6a-fd3f13f6660f",
+    "lws_uid": "d04ab21e-7f58-4cda-a234-84ec92e58232",
+    "member_bind_count": 2,
+    "failed_operation": "poll after first activate",
+    "failure_scope": "S1 journal freshness callback required the intentionally stopped original kubelet",
+    "same_controller_session_used_for_stop_and_rollback": true,
+    "central_stop_recorded": true,
+    "last_confirmed_deployment_state": "ExecutionUnknown",
+    "last_confirmed_hold_state": "Unknown",
+    "spark_rollback_blocker": "Spark kubelet API returned EOF during fresh identity read",
+    "spark_recovery": {
+      "emergency_noninteractive_ssh_available": true,
+      "noninteractive_sudo_available": false,
+      "operator_retired_exact_drop_in": true,
+      "original_bytes_retained": true,
+      "verified_by_kubernetes_after_recovery": true,
+      "ready": true,
+      "lease_renewed": true,
+      "kubelet_API_responded": true
+    },
+    "lws_absent_after_stop": true,
+    "remaining_workload_pods_after_stop": 0,
+    "original_terminal_receipts_after_activation": 0,
+    "start_operation_observed": false,
+    "gpu_execution_verified": false,
+    "physical_return_verified": false,
+    "settlement_verified": false
+  },
+  "regression_tests_passed": {
+    "install_and_controller": 273,
+    "native_transition_and_rollback": 274
+  },
+  "native_transition_fix_deployed": false
+}

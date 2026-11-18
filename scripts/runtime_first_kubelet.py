@@ -27,7 +27,7 @@ from gpu_platform_agent.runtime_kubelet_manager import (
     OriginalInstallerInputLifetime,
     OriginalKubeletManager,
 )
-from gpu_platform_agent.runtime_kubelet_route import save_at
+from gpu_platform_agent.runtime_kubelet_route import retire, save_at
 from gpu_platform_agent.runtime_kubelet_transition import (
     OriginalKubeletRouteHandoff,
     check_ready,
@@ -338,6 +338,13 @@ class OriginalFirstKubelet:
         self.restoration_checked = False
         # Deliberately no new-admission/creator/Ready test: existing minimal rollback.
         return restore(self.route_directory, current_kubelet)
+
+    def retire_unstarted_route(self):
+        """Remove this original route while kubelet identity is unavailable."""
+        self._activation_owner()
+        check(self.activation_attempted and not self.start_attempted and self.manager is None)
+        check(self.observe_activation()["original_process_exited"] is True)
+        return retire(self.route_directory)
 
     def restored_ready(self, bootstrap, fresh):
         self._owner()

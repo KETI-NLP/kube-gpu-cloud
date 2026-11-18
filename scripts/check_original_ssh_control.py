@@ -21,10 +21,12 @@ from gpu_platform_evidence import canonical
 
 from scripts.release_pilot_kubernetes_bundle import _write_new
 from scripts.runtime_evidence_directory import create_directory, current_directory, directory_pin
+from scripts.runtime_host_relay_transport import validate_plan as validate_relay_plan
 from scripts.runtime_ssh_installer_transport import OriginalSSHInstallerTransport, command, file_pin
 from scripts.runtime_sudo_authentication import SudoAuthenticationPending, terminal_password
 
 PROFILE = "gpu-platform-original-ssh-no-bootstrap-check/v1"
+HOST_RELAY_PROFILE = "gpu-platform-original-host-relay-current/v1"
 _transport = OriginalSSHInstallerTransport
 _query = subprocess.run
 AUTHORITY = dict(
@@ -82,7 +84,7 @@ def read_plan(path, expected_sha256):
         and set(value) == {"profile", "kubectl", "kubectl_sha256", "kubeconfig", "nodes"}
     )
     require(
-        value["profile"] == PROFILE
+        value["profile"] in {PROFILE, HOST_RELAY_PROFILE}
         and type(value["nodes"]) is list
         and len(value["nodes"]) in {1, 2}
     )
@@ -91,8 +93,11 @@ def read_plan(path, expected_sha256):
     for row in value["nodes"]:
         require(type(row) is dict and set(row) == {"name", "plan", "expected"})
         require(re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", row["name"]) is not None)
-        require(row["plan"]["sudo"] is True and row["plan"]["user"] != "root")
-        command(row["plan"])  # Existing explicit identity/host key/binary policy; no launch.
+        if value["profile"] == HOST_RELAY_PROFILE:
+            validate_relay_plan(row["plan"])
+        else:
+            require(row["plan"]["sudo"] is True and row["plan"]["user"] != "root")
+            command(row["plan"])
         expected = row["expected"]
         require(
             set(expected)
@@ -159,7 +164,10 @@ class Current:
         matches = [v for v in self.value["nodes"] if v["name"] == row["name"]]
         require(len(matches) == 1)
         original = matches[0]
-        command(row["plan"], purpose="native")
+        if self.value["profile"] == HOST_RELAY_PROFILE:
+            validate_relay_plan(row["plan"])
+        else:
+            command(row["plan"], purpose="native")
         require(
             {k: v for k, v in row["plan"].items() if k != "attempt_id"}
             == {k: v for k, v in original["plan"].items() if k != "attempt_id"}
@@ -239,6 +247,19 @@ class Current:
                 ("Namespace", "kube-system"): (expected["cluster_uid"], ""),
             }
         )
+        if value["profile"] == HOST_RELAY_PROFILE:
+            addresses = (
+                query(
+                    [
+                        "get",
+                        "node/" + row["name"],
+                        "-o=jsonpath={.status.addresses[?(@.type=='InternalIP')].address}",
+                    ]
+                )
+                .decode()
+                .split()
+            )
+            require(row["plan"]["host"] in addresses)
         again, pin, credentials = read_plan(self.path, self.digest)
         require(
             canonical(again) == self.record

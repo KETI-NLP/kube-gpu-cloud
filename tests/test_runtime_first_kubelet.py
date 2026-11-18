@@ -50,6 +50,29 @@ from test_runtime_kubelet_resources import custody
 from scripts import runtime_first_kubelet as module
 
 
+def test_retire_unstarted_route_requires_observed_exit_and_never_changes_a_started_route(
+    driver, monkeypatch
+):
+    owner, _, _ = driver
+    calls = []
+    monkeypatch.setattr(
+        module, "retire", lambda path: calls.append(path) or {"route_leaf_absent": True}
+    )
+    owner.activation_attempted = True
+    monkeypatch.setattr(owner, "observe_activation", lambda: {"original_process_exited": False})
+    with pytest.raises(ValueError):
+        owner.retire_unstarted_route()
+    assert not calls
+
+    monkeypatch.setattr(owner, "observe_activation", lambda: {"original_process_exited": True})
+    assert owner.retire_unstarted_route() == {"route_leaf_absent": True}
+    assert calls == [owner.route_directory]
+    owner.start_attempted = True
+    with pytest.raises(ValueError):
+        owner.retire_unstarted_route()
+    assert calls == [owner.route_directory]
+
+
 @pytest.mark.parametrize("operation", ["cleanup_original", "recover_original_raw"])
 def test_original_recovery_delegation_has_no_new_admission_or_creation_gate(
     driver, monkeypatch, operation

@@ -1,6 +1,20 @@
 # 04 남은 필수 작업과 완료 판정
 
-## 현재 바로 다음 — 2026-11-18 실제 멤버 보정과 제품 노드 제어
+## 현재 바로 다음 — 2026-11-18 설치된 제어와 Spark 복구
+
+Helm 호스트 설치와 mTLS relay를 Spark·workstation1에 적용했다. 두 노드의 GPU 없는 실제
+kubelet 교체에서 원래 소켓과 자식 PID가 유지됐다. 양쪽 예약 전 S1과 같은 LWS `d04ab21e`의
+두 멤버 연결까지 수용했다. Spark의 활성화 뒤 이전 kubelet을 요구하는 journal 현재성 오류를
+확인했다. 중앙 중지는 접수됐다. 운영자가 Spark에서 원래 drop-in을 보존·철회한 뒤 Kubernetes에서
+Ready와 heartbeat, 원래 경로 보존 기록과 같은 LWS·Pod 삭제를 확인했다.
+[실제 실행 기록](../../evidence/kubernetes-host-relay-2026-11-18.json)
+
+1. 해당 실행이 남긴 원래 journal과 중앙 `Unknown`을 대조해 공식 사고 처리를 마친다.
+2. 같은 pidfd에 대해 실제 교체 종료를 확인한 뒤의 현재성 수정과, kubelet API가 없어도 원래
+   경로를 되돌릴 수 있는 노드 내부 경로를 설치·수용한다.
+3. SSH·sudo 입력 없이 새 한 LWS의 실행·종료·GPU 회수·정산을 정상 완료한다.
+
+## 직전 — 2026-11-18 실제 멤버 보정과 제품 노드 제어
 
 새 LWS `923a0983`의 관측기·발행기 준비를 실제로 확인했다. 첫 bind의 sandbox 메타데이터
 거절은 원래 승인 manifest와 두 실제 Pod로 재현했고, 기존 전용 프로필을 선택하도록 고쳤다.

@@ -56,11 +56,17 @@ class OriginalNativeOperatorSession:
         observer,
         password_reader=terminal_password,
         clock=_utc_now,
+        host_relays=None,
     ):
         check(all(callable(cb) for cb in (check_execution, issue_credentials, clock)))
         declaration = json.loads(canonical(declaration))
         observed_at = clock()
-        prepared = preparation.assemble_pair(declaration, observed_at=observed_at, remote_root=True)
+        prepared = preparation.assemble_pair(
+            declaration,
+            observed_at=observed_at,
+            remote_root=True,
+            host_relay=host_relays is not None,
+        )
         node = next(iter(declaration["nodes"].values()))
         self._placement = ServingPlacementProfile.model_validate(node["placement"])
         self._executor = ObjectRef.model_validate(node["executor_service_account"])
@@ -88,6 +94,7 @@ class OriginalNativeOperatorSession:
             observer,
             directory,
             password_reader=password_reader,
+            host_relays=host_relays,
         )
 
     def _execution_current(self):

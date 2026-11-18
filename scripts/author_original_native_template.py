@@ -240,7 +240,7 @@ def author_node(value, *, observed_at, remote_root=False):
     return value
 
 
-def author_pair(value, *, observed_at, remote_root=False):
+def author_pair(value, *, observed_at, remote_root=False, host_relay=False):
     value = json.loads(canonical(value))
     shape(value, "profile rows nodes")
     check(value["profile"] == PROFILE)
@@ -252,5 +252,7 @@ def author_pair(value, *, observed_at, remote_root=False):
             for name, node in value["nodes"].items()
         },
     )
-    preparation.assemble_pair(result, observed_at=observed_at, remote_root=remote_root)
+    preparation.assemble_pair(
+        result, observed_at=observed_at, remote_root=remote_root, host_relay=host_relay
+    )
     return result

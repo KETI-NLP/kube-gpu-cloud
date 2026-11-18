@@ -37,14 +37,23 @@ worker는 peer의 UID를 확인하고 연결의 첫 줄에서 attempt UUID와 bo
 기존 기록기는 응답을 디스크에 먼저 보존한다. 시도 UUID에서 파생한 디렉터리가 이미 존재하면
 같은 시도의 installer를 다시 시작하지 않는다.
 
-이 파일의 생성과 검증은 구현됐다. 운영 설치에는 소켓·서비스를 배포하는 Helm 리소스와
-Kubernetes 요청을 전달하는 인증된 컨트롤러 연결이 필요하다. 실제 노드에서 kubelet이 교체될 때
-같은 소켓과 worker가 계속 동작하는지도 검증해야 한다.
+[`runtime-host` 차트](../../deploy/runtime-host/README.md)가 두 노드에서 이 파일을 설치했다.
+Kubernetes에 배포한 relay는 mTLS로 컨트롤러를 확인하고 로컬 소켓에 연결한다. 컨트롤러는
+서버 인증서 지문과 원래 호스트 종료 영수증을 확인한다. 예약, LWS, 실행 상태와 정산은
+기존 Kubernetes 및 플랫폼 API에서 처리한다.
+
+Spark와 workstation1에서 GPU 없는 단회 kubelet 교체 중 같은 호스트 소켓과 실행기 PID가
+유지됐고, 두 노드의 Ready와 heartbeat가 확인됐다. 양쪽 mTLS 연결은 원래 프로세스의
+종료 코드를 전달했으며 잘못된 서버 인증서 지문을 거절했다.
+
+실제 LWS 실행에서 기존 S1 journal 확인이 이미 종료된 kubelet을 다시 검사하는 결함이
+나타났다. 수정된 frame은 원래 kubelet의 종료를 확인한 후에도 같은 pidfd와 원래 소유권을
+계속 검증한다. 중지 요청을 기록한 뒤 frontend가 시작되지 않은 원래 시도는 relay에서
+`retire-route`로 해당 CRI drop-in을 보존·철회할 수 있다. 이 응답은 파일의 철회를 확인한다.
+수정한 frame과 driver는 설치된 worker의 코드 해시를 새로 발행한 뒤 적용해야 한다.
 
 ## 다음 실제 검증의 완료 조건
 
-1. 노드별 실행 파일을 배포 이미지에 넣고 제품용 노드 에이전트를 Helm에 연결한다.
-   kubelet 교체에 종속된 exec 스트림을 원래 실행의 수명으로 사용하지 않는다.
-2. Kubernetes API의 요청에서 두 노드의 원래 S1을 확보하고, 같은 LWS의 실제 실행과
+1. Kubernetes API의 요청에서 두 노드의 원래 S1을 확보하고, 같은 LWS의 실제 실행과
    사용자 요청을 연결한다. 정상 작업의 운영자 SSH·sudo 입력 횟수는 0이어야 한다.
-3. 같은 실행의 종료·장치 회수·정산과 예약·claim 반환을 중앙에서 대조한다.
+2. 같은 실행의 종료·장치 회수·정산과 예약·claim 반환을 중앙에서 대조한다.

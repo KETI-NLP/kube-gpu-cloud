@@ -15,6 +15,15 @@ from gpu_platform_evidence import canonical
 
 from scripts.runtime_evidence_directory import create_directory, current_directory, directory_pin
 from scripts.runtime_first_pilot_driver import FirstPilotDriver
+from scripts.runtime_host_relay_transport import (
+    OriginalHostRelayTransport,
+)
+from scripts.runtime_host_relay_transport import (
+    command as relay_command,
+)
+from scripts.runtime_host_relay_transport import (
+    validate_plan as validate_relay_plan,
+)
 from scripts.runtime_original_installer_startup import (
     OriginalInstallerStartup,
     packet,
@@ -29,13 +38,16 @@ def check(value):
         raise ValueError("OriginalOperatorNativePairRejected")
 
 
-def validate_rows(rows):
+def validate_rows(rows, *, host_relay=False):
     check(type(rows) is list and len(rows) == 2)
     for row in rows:
         check(type(row) is dict and set(row) == {"name", "plan", "expected"})
         check(re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", row["name"]) is not None)
-        command(row["plan"], purpose="native")  # Validate BOTH before directories/prompt/launch.
-        check(row["plan"]["sudo"] is True and row["plan"]["user"] != "root")
+        if host_relay:
+            validate_relay_plan(row["plan"])
+        else:
+            command(row["plan"], purpose="native")
+            check(row["plan"]["sudo"] is True and row["plan"]["user"] != "root")
         expected = row["expected"]
         check(
             type(expected) is dict
@@ -69,13 +81,13 @@ def validate_rows(rows):
         check(len({r["expected"][key] for r in rows}) == 2)
 
 
-def bind_rows(rows, inputs):
+def bind_rows(rows, inputs, *, host_relay=False):
     """Pure binding shared by offline preparation and the original pair.
 
     Returned rows contain no packet/token. Execution authority stays in the
     live native frame; this never creates an owner, directory or SSH process.
     """
-    validate_rows(rows)
+    validate_rows(rows, host_relay=host_relay)
     check(type(inputs) is dict and set(inputs) == {r["name"] for r in rows})
     bound, declarations = copy.deepcopy((rows, inputs))
     for row in bound:
@@ -104,7 +116,7 @@ def bind_rows(rows, inputs):
             row["expected"],
             credential_stage="/run/gp-original-ssh-stage-" + UUID(row["plan"]["attempt_id"]).hex,
         )
-    validate_rows(bound)
+    validate_rows(bound, host_relay=host_relay)
     return bound
 
 
@@ -116,7 +128,8 @@ class OriginalOperatorNativePair:
         Management current checks remain separate from native authorization.
         Neither declarations nor credentials/packets are retained by the pair.
         """
-        return cls(bind_rows(rows, inputs), *args, **kwargs)
+        host_relay = kwargs.get("host_relays") is not None
+        return cls(bind_rows(rows, inputs, host_relay=host_relay), *args, **kwargs)
 
     def __init__(
         self,
@@ -127,9 +140,18 @@ class OriginalOperatorNativePair:
         directory,
         *,
         password_reader=terminal_password,
+        host_relays=None,
     ):
         self.rows = copy.deepcopy(rows)
-        validate_rows(self.rows)
+        self.host_relays = copy.deepcopy(host_relays)
+        validate_rows(self.rows, host_relay=self.host_relays is not None)
+        if self.host_relays is not None:
+            check(
+                type(self.host_relays) is dict
+                and set(self.host_relays) == {r["name"] for r in self.rows}
+            )
+            for row in self.rows:
+                relay_command(row["plan"], self.host_relays[row["name"]])
         check(all(callable(v) for v in (check_current, fresh_identity, password_reader)))
         check(
             all(
@@ -147,6 +169,7 @@ class OriginalOperatorNativePair:
         self.driver = None
         self.policy = (
             canonical(self.rows),
+            canonical(self.host_relays),
             id(check_current),
             id(fresh_identity),
             id(password_reader),
@@ -170,6 +193,7 @@ class OriginalOperatorNativePair:
             self.policy
             == (
                 canonical(self.rows),
+                canonical(self.host_relays),
                 id(self.check_current),
                 id(self.fresh_identity),
                 id(self.password_reader),
@@ -201,21 +225,30 @@ class OriginalOperatorNativePair:
         try:
             self._current_row(row)
             if uid not in self.transports:
-                transport = OriginalSSHInstallerTransport(
-                    row["plan"],
-                    lambda: self._current_row(row),
-                    self.directory / row["name"],
-                    sudo_password_reader=lambda _: self.password_reader(
-                        row["name"] + " sudo 비밀번호 (저장 안 함): "
-                    ),
-                    purpose="native",
-                )
+                if self.host_relays is not None:
+                    transport = OriginalHostRelayTransport(
+                        row["plan"],
+                        self.host_relays[row["name"]],
+                        lambda: self._current_row(row),
+                        self.directory / row["name"],
+                    )
+                else:
+                    transport = OriginalSSHInstallerTransport(
+                        row["plan"],
+                        lambda: self._current_row(row),
+                        self.directory / row["name"],
+                        sudo_password_reader=lambda _: self.password_reader(
+                            row["name"] + " sudo 비밀번호 (저장 안 함): "
+                        ),
+                        purpose="native",
+                    )
                 self.transports[uid] = transport
                 self.objects = self._objects()  # Retain even when authentication fails.
                 startup = transport.launch_once(
                     lambda: self._fresh_row(row), row["expected"], timeout=timeout
                 )
             else:
+                check(self.host_relays is None)
                 transport = self.transports[uid]
                 startup = transport.finish_authentication(timeout=timeout)
             check(

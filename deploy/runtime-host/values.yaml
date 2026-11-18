@@ -1,0 +1,5 @@
+image: ""
+installEnabled: true
+nodes: {}
+relayImage: ""
+relays: {}

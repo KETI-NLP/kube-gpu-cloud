@@ -325,6 +325,12 @@ class FirstPilotDriver:
         assert self.sequence is not None
         return self.sequence.rollback()
 
+    def retire_unstarted_route(self, node):
+        self._owner()
+        check(self.sequence is not None)
+        assert self.sequence is not None
+        return self.sequence.retire_unstarted_route(node)
+
     def observe_originals_once(self):
         self._owner()
         check(self.sequence is not None)

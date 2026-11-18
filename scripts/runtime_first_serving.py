@@ -540,6 +540,16 @@ class OriginalServingSequence:
             self._failure("rollback")
             raise
 
+    def retire_unstarted_route(self, node):
+        self._owner()
+        check(self.stop_attempted and node in self.activated and node not in self.started)
+        check(node not in self.restored)
+        self._save("retire-route-intent", dict(node_uid=node, automatic_retry=False))
+        answer = self.originals[node].retire_unstarted_route()
+        self._owner()
+        self._save("retire-route-returned", dict(node_uid=node, route=answer["route"]))
+        return answer
+
     def close(self):
         self._owner()
         check(not self.close_attempted and (not self.activated or self.activated <= self.restored))

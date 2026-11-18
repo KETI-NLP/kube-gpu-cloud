@@ -252,6 +252,13 @@ class OriginalInstallerPort:
             )
         elif operation in {"restore", "restore-ready"}:
             check(type(answer.get("transition")) is dict)
+        elif operation == "retire-route":
+            route = answer.get("route")
+            check(type(route) is dict)
+            check(
+                route.get("route_leaf_absent") is True
+                and route.get("original_bytes_retained") is True
+            )
         elif operation == "close":
             check(answer.get("original_frame_closed") is True)
             check(
@@ -376,6 +383,9 @@ class OriginalInstallerPort:
 
     def restore(self):
         return self._once("restore", identity=self._fresh())
+
+    def retire_unstarted_route(self):
+        return self._once("retire-route")
 
     def cleanup_original(self):
         """Same surviving frame/parent; current Owned checks run remotely."""

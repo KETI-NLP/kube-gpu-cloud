@@ -180,7 +180,7 @@ def assemble_node(value, *, observed_at, remote_root=False):
     return result
 
 
-def assemble_pair(value, *, observed_at, remote_root=False):
+def assemble_pair(value, *, observed_at, remote_root=False, host_relay=False):
     value = json.loads(canonical(value))
     shape(value, "profile rows nodes")
     check(value["profile"] == PROFILE and type(value["nodes"]) is dict)
@@ -196,7 +196,7 @@ def assemble_pair(value, *, observed_at, remote_root=False):
             for row in value["rows"]
         )
     )
-    rows = bind_rows(value["rows"], inputs)
+    rows = bind_rows(value["rows"], inputs, host_relay=host_relay)
     profiles = [v["placement"] for v in value["nodes"].values()]
     check(len(profiles) == 2 and profiles[0] == profiles[1])
     executors = [v["executor_service_account"] for v in value["nodes"].values()]

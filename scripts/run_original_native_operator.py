@@ -4,6 +4,7 @@ import argparse
 import json
 import re
 import subprocess
+import sys
 from contextlib import ExitStack
 from datetime import UTC, datetime
 from pathlib import Path
@@ -38,7 +39,7 @@ from scripts.runtime_scheduled_observer_factory import (
 
 COMMANDS = (
     "start authenticate bootstrap observe-s1 admit progress observe-originals stop observe-stop "
-    "operating observe-operating rollback close observe-closed status exit"
+    "operating observe-operating rollback retire-route close observe-closed status exit"
 )
 COMMAND_BYTES = 4096
 S1_READ_LIMIT = 12
@@ -301,19 +302,30 @@ class Terminal:
             return driver.observe_stop_once(self.owner)
         if action == "rollback":
             return driver.rollback()
+        if action == "retire-route":
+            shape(payload, "node_uid")
+            uuid(payload["node_uid"])
+            return driver.retire_unstarted_route(payload["node_uid"])
         raise ValueError("OriginalNativeOperatorActionRejected")
 
 
 def configured(config, directory, stack):
+    host_relays = config.get("host_relays")
     shape(
         config,
-        "declaration management_plan management_sha256 central gateway generation credentials observer admission",
+        "declaration management_plan management_sha256 central gateway generation credentials observer admission"
+        + (" host_relays" if host_relays is not None else ""),
     )
     shape(config["admission"], "keys policy route_pins policy_hashes stop_key")
     uuid(config["admission"]["stop_key"])
     declaration = config["declaration"]
     if declaration["profile"] == AUTHOR_PROFILE:
-        declaration = author_pair(declaration, observed_at=datetime.now(UTC), remote_root=True)
+        declaration = author_pair(
+            declaration,
+            observed_at=datetime.now(UTC),
+            remote_root=True,
+            host_relay=host_relays is not None,
+        )
     check(declaration["profile"] == PROFILE)
     public_only(declaration)
     credentials = config["credentials"]
@@ -453,6 +465,7 @@ def configured(config, directory, stack):
         check_execution=current,
         issue_credentials=issuer,
         observer=paired,
+        host_relays=host_relays,
         fresh_identity=lambda row: fresh_identity(
             kube,
             management,
@@ -479,15 +492,21 @@ def main(argv=None):
     parser.add_argument("--config-sha256", required=True)
     parser.add_argument("--directory", required=True, type=Path)
     parser.add_argument("--check", action="store_true", help="Read current bindings without SSH")
+    parser.add_argument(
+        "--stdin", action="store_true", help="Read installed relay commands on stdin"
+    )
     args = parser.parse_args(argv)
     try:
         with ExitStack() as stack:
-            tty = None
-            if not args.check:
-                tty = stack.enter_context(open("/dev/tty", encoding="utf-8"))
-                check(tty.isatty())
             raw = check_ca(private(args.config, 8 * 1048576), args.config_sha256)
             config = decode_json(raw, "original operator configuration")
+            tty = None
+            if args.stdin:
+                check(not args.check and config.get("host_relays") is not None)
+                tty = sys.stdin
+            elif not args.check:
+                tty = stack.enter_context(open("/dev/tty", encoding="utf-8"))
+                check(tty.isatty())
             terminal = configured(config, args.directory, stack)
             if tty is None:
                 print(json.dumps({"state": "OperatorInputsChecked"}), flush=True)
@@ -512,7 +531,7 @@ def main(argv=None):
                         check(not argument)
                         terminal.start(report_action)
                         continue
-                    if action in {"operating", "observe-operating"}:
+                    if action in {"operating", "observe-operating", "retire-route"}:
                         result = terminal.step(
                             action, decode_json(argument.encode(), "original operator request")
                         )

@@ -1,0 +1,88 @@
+{{- if .Values.installEnabled -}}
+{{- $image := required "image must provide /bin/sh and chroot" .Values.image -}}
+{{- if not (regexMatch "^[^[:space:]@]+@sha256:[a-f0-9]{64}$" $image) -}}
+{{- fail "image must be pinned to a manifest digest" -}}
+{{- end -}}
+{{- range $node, $input := required "at least one exact node is required" .Values.nodes }}
+{{- if or (not (regexMatch "^[a-z0-9][-a-z0-9.]{0,251}[a-z0-9]$" $node)) (ne $node $input.name) -}}
+{{- fail "node name must be an exact DNS name" -}}
+{{- end -}}
+{{- if not (regexMatch "^/var/lib/gpu-platform/runtime-pilot-[a-f0-9]{32}$" $input.prefix) -}}
+{{- fail "node must have a content-addressed runtime prefix" -}}
+{{- end -}}
+{{- $install := $.Files.Get "files/install.py" -}}
+{{- $payload := toJson $input -}}
+{{- $base := printf "gp-runtime-host-%s" (printf "%s/%s/%s/%s/%s" $.Release.Namespace $.Release.Name $image $install $payload | sha256sum | trunc 24) }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ $base }}
+  namespace: {{ $.Release.Namespace }}
+immutable: true
+data:
+  install.py: |
+    {{- $install | nindent 4 }}
+  installation.json: {{ $payload | quote }}
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ $base }}
+  namespace: {{ $.Release.Namespace }}
+spec:
+  activeDeadlineSeconds: 120
+  backoffLimit: 0
+  template:
+    spec:
+      nodeName: {{ $node | quote }}
+      hostPID: true
+      automountServiceAccountToken: false
+      restartPolicy: Never
+      securityContext:
+        runAsUser: 0
+        runAsGroup: 0
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: install
+          image: {{ $image | quote }}
+          command: ["/bin/sh", "-ec"]
+          args:
+            - |
+              exec chroot /host /usr/bin/env -i PATH=/usr/bin:/bin LANG=C.UTF-8 \
+                /usr/bin/python3 -I -B - "$(cat /artifacts/installation.json)" \
+                < /artifacts/install.py
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+              add: ["SYS_CHROOT"]
+          resources:
+            requests:
+              cpu: 25m
+              memory: 32Mi
+            limits:
+              cpu: 150m
+              memory: 96Mi
+          volumeMounts:
+            - {name: artifacts, mountPath: /artifacts, readOnly: true}
+            - {name: root, mountPath: /host, readOnly: true}
+            - {name: proc, mountPath: /host/proc, readOnly: true}
+            - {name: units, mountPath: /host/etc/systemd/system}
+            - {name: bin, mountPath: {{ printf "/host%s/bin" $input.prefix | quote }}}
+      volumes:
+        - name: artifacts
+          configMap:
+            name: {{ $base }}
+        - name: root
+          hostPath: {path: /, type: Directory}
+        - name: proc
+          hostPath: {path: /proc, type: Directory}
+        - name: units
+          hostPath: {path: /etc/systemd/system, type: Directory}
+        - name: bin
+          hostPath: {path: {{ printf "%s/bin" $input.prefix | quote }}, type: Directory}
+{{- end }}
+{{- end }}

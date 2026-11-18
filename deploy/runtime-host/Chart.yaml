@@ -1,0 +1,5 @@
+apiVersion: v2
+name: gpu-platform-runtime-host
+description: One-time installation of the GPU Platform host runtime socket
+type: application
+version: 0.1.0
