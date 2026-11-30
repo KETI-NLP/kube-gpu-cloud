@@ -1,0 +1,5 @@
+apiVersion: v2
+name: gpu-platform-runtime-node-identity
+description: Node-local read-only identity checks for a GPU Platform deployment
+type: application
+version: 0.1.0

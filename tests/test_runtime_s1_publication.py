@@ -1,5 +1,6 @@
 import json
 from copy import deepcopy
+from datetime import UTC, datetime, timedelta
 from uuid import uuid4
 
 import pytest
@@ -87,6 +88,8 @@ def batch():
     placement = dict(
         deployment_id=deployment,
         runtime=dict(
+            issued_at=(datetime.now(UTC) - timedelta(minutes=1)).isoformat(),
+            expires_at=(datetime.now(UTC) + timedelta(minutes=1)).isoformat(),
             scope_id=scope,
             namespace={"uid": namespace_uid},
             cluster_uid=cluster,
@@ -184,3 +187,17 @@ def test_reader_rejects_invalid_commitments(batch, change):
     data["result.json"] = json.dumps(result)
     with pytest.raises(ValueError):
         status(api.get, namespace, uid, placement, boots)
+
+
+def test_expired_pair_preserves_sealed_history_but_cannot_publish(batch):
+    api, _, _, placement, _ = batch
+    before = placement["runtime"]["expires_at"]
+    placement["runtime"]["expires_at"] = datetime.now(UTC).isoformat()
+    with pytest.raises(ValueError):
+        publish(*batch)
+    assert api.writes == 0
+    placement["runtime"]["expires_at"] = before
+    result = publish(*batch)
+    placement["runtime"]["expires_at"] = datetime.now(UTC).isoformat()
+    assert publish(*batch) == result
+    assert api.writes == 1

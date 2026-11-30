@@ -1,0 +1,34 @@
+{{- if .Values.s1Reader }}
+{{- $reader := .Values.s1Reader -}}
+{{- if not (regexMatch "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$" $reader) }}{{ fail "invalid S1 reader account" }}{{ end -}}
+{{- $name := printf "gp-s1-%s" .Values.deploymentID -}}
+{{- $nodes := dict -}}
+{{- range $_, $node := .Values.nodes }}{{- $_ := set $nodes $node.uid $node.bootID }}{{- end -}}
+{{- $request := dict "deployment_id" .Values.deploymentID "scope_id" .Values.scopeID "cluster_uid" .Values.clusterUID "namespace_uid" .Values.workloadNamespaceUID "nodes" $nodes -}}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ $name }}
+data:
+  request.json: {{ $request | toJson | quote }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: {{ $name }}
+rules:
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    resourceNames: [{{ $name | quote }}]
+    verbs: ["get"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: {{ $name }}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: {{ $name }}}
+subjects:
+  - kind: ServiceAccount
+    name: {{ $reader | quote }}
+    namespace: {{ .Values.workloadNamespace | quote }}
+{{- end }}

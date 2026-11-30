@@ -1,0 +1,29 @@
+{{- $service := lookup "v1" "Service" "default" "kubernetes" -}}
+{{- $slices := lookup "discovery.k8s.io/v1" "EndpointSlice" "default" "" -}}
+
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ printf "gp-identity-%s" (.Values.deploymentID | sha256sum | trunc 16) }}
+spec:
+  podSelector:
+    matchLabels: {gpu-platform.dev/identity-deployment: {{ .Values.deploymentID | quote }}}
+  policyTypes: ["Ingress", "Egress"]
+  ingress: []
+  egress:
+    {{- if $service }}
+    {{- range $ip := $service.spec.clusterIPs }}
+    - to: [{ipBlock: {cidr: {{ printf "%s/%s" $ip (ternary "128" "32" (contains ":" $ip)) | quote }}}}]
+      ports: [{protocol: TCP, port: 443}]
+    {{- end }}
+    {{- range $s := $slices.items }}
+    {{- if eq (index $s.metadata.labels "kubernetes.io/service-name") "kubernetes" }}
+    {{- range $port := $s.ports }}
+    {{- if and (eq $port.name "https") (eq $port.protocol "TCP") }}
+    {{- range $ep := $s.endpoints }}
+    {{- if ne $ep.conditions.ready false }}
+    {{- range $ip := $ep.addresses }}
+    - to: [{ipBlock: {cidr: {{ printf "%s/%s" $ip (ternary "128" "32" (contains ":" $ip)) | quote }}}}]
+      ports: [{protocol: TCP, port: {{ $port.port }}}]
+    {{- end }}{{- end }}{{- end }}{{- end }}{{- end }}{{- end }}{{- end }}
+{{- end }}

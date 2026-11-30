@@ -4,6 +4,7 @@ import argparse
 import json
 import re
 import subprocess
+from datetime import UTC, datetime
 from pathlib import Path
 from uuid import UUID
 
@@ -151,6 +152,11 @@ def publish(kube, namespace, request_uid, placement, originals):
         {"op": "add", "path": "/data/result.json", "value": payload},
         {"op": "add", "path": "/immutable", "value": True},
     ]
+    check(
+        datetime.fromisoformat(runtime["issued_at"])
+        <= datetime.now(UTC)
+        < datetime.fromisoformat(runtime["expires_at"])
+    )
     try:
         kube._run(
             [
