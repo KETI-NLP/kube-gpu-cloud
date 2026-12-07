@@ -1,8 +1,11 @@
-"""Plug-and-play interactive zero-dependency Web Console served directly from gpu-platform-api at GET /ui."""
+"""Plug-and-play interactive zero-dependency Web Console with browser OIDC PKCE SSO at GET /ui."""
 
 from __future__ import annotations
 
-from fastapi.responses import HTMLResponse
+import os
+import urllib.parse
+
+from fastapi.responses import HTMLResponse, JSONResponse
 
 DASHBOARD_HTML = """<!DOCTYPE html>
 <html lang="ko">
@@ -53,13 +56,14 @@ DASHBOARD_HTML = """<!DOCTYPE html>
 <header>
   <h1>GPU Platform Console</h1>
   <div style="display:flex;gap:8px;align-items:center;">
+    <button id="oidcLoginBtn" class="okbtn" style="display:none;">Sign in with OIDC SSO</button>
     <span class="badge" id="sseBadge">SSE: idle</span>
     <span class="badge" id="healthBadge">Checking /health/ready...</span>
   </div>
 </header>
 <main>
   <div class="connect">
-    <input id="tokenInput" type="password" placeholder="Bearer OIDC Token (memory only — obtain via gpuctl login)" autocomplete="off" />
+    <input id="tokenInput" type="password" placeholder="Bearer OIDC Token (memory only — use OIDC SSO or gpuctl login)" autocomplete="off" />
     <input id="projectInput" type="text" placeholder="Project UUID (auto-filled on connect)" />
     <div style="display:flex;gap:8px;">
       <button id="connectBtn">Connect &amp; Load</button>
@@ -67,7 +71,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
       <button id="refreshMetricsBtn" class="secondary">Refresh Metrics</button>
     </div>
   </div>
-  <div class="status" id="statusLine">Read-only Prometheus metrics load automatically. Connect with a Bearer token to submit/cancel workloads, manage AccessLeases, inspect credit ledgers, or stream live SSE events.</div>
+  <div class="status" id="statusLine">Read-only Prometheus metrics load automatically. Sign in with OIDC SSO or paste a short-lived Bearer token to manage workloads, AccessLeases, credit ledgers, and signed audit trails.</div>
 
   <div class="grid">
     <div class="card"><div class="label">Active GPU Reservations</div><div class="value" id="mActive">-</div><div class="sub">Held / Bound</div></div>
@@ -90,7 +94,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
     <h2><span>Workloads (Submit &amp; Cancel)</span><span class="mono" id="workloadsCount">0 items</span></h2>
     <div class="row-form">
       <button id="submitWorkloadBtn">Submit 1-GPU Workload</button>
-      <span class="mono" style="color:var(--muted);" id="workloadActionMsg">Uses POST /api/v1/workloads with auto Idempotency-Key</span>
+      <span class="mono" style="color:var(--muted);" id="workloadActionMsg">Uses POST /api/v1/workloads with auto Idempotency-Key &amp; W3C traceparent</span>
     </div>
     <table>
       <thead><tr><th>Workload ID</th><th>Phase / Desired</th><th>Outcome / Wait</th><th>Created At</th><th>Action</th></tr></thead>
@@ -132,6 +136,18 @@ DASHBOARD_HTML = """<!DOCTYPE html>
   </section>
 
   <section>
+    <h2><span>Operator Tamper-Evident Audit Chain (/api/v1/audit/export)</span><span class="mono" id="auditHeadText">Operator only</span></h2>
+    <div class="row-form">
+      <button id="loadAuditBtn" class="secondary">Verify &amp; Load Audit Chain</button>
+      <span class="mono" style="color:var(--muted);" id="auditCountText">-</span>
+    </div>
+    <table>
+      <thead><tr><th>Action</th><th>Actor</th><th>Target</th><th>Created At</th><th>Event SHA-256</th></tr></thead>
+      <tbody id="auditBody"><tr><td colspan="5" style="color:var(--muted);">Click "Verify &amp; Load Audit Chain" with an operator Bearer token.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section>
     <h2><span>Live Event Stream (SSE /api/v1/events/stream)</span><span class="mono" id="sseCount">0 events</span></h2>
     <div class="logbox" id="sseLog">Click "Start Live SSE" after connecting to stream live cluster KPI snapshots without polling.</div>
   </section>
@@ -140,6 +156,77 @@ DASHBOARD_HTML = """<!DOCTYPE html>
 const $ = (id) => document.getElementById(id);
 let sseAbort = null;
 let sseEvents = 0;
+let oidcCfg = null;
+
+function b64url(bytes) {
+  let str = "";
+  for (const b of bytes) str += String.fromCharCode(b);
+  return btoa(str).replace(/\\+/g, "-").replace(/\\//g, "_").replace(/=+$/, "");
+}
+
+async function initOidcSso() {
+  try {
+    const res = await fetch("/ui/auth/config");
+    if (!res.ok) return;
+    oidcCfg = await res.json();
+    if (!oidcCfg || !oidcCfg.enabled) return;
+    $("oidcLoginBtn").style.display = "inline-block";
+    // Handle PKCE OAuth redirect callback (?code=...&state=...)
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get("code");
+    const state = params.get("state");
+    if (code && state && state === sessionStorage.getItem("gp_pkce_state")) {
+      const verifier = sessionStorage.getItem("gp_pkce_verifier") || "";
+      sessionStorage.removeItem("gp_pkce_state");
+      sessionStorage.removeItem("gp_pkce_verifier");
+      window.history.replaceState({}, document.title, window.location.pathname);
+      const disc = await (await fetch(oidcCfg.issuer.replace(/\\/$/, "") + "/.well-known/openid-configuration")).json();
+      const form = new URLSearchParams({
+        grant_type: "authorization_code",
+        client_id: oidcCfg.client_id,
+        code,
+        redirect_uri: window.location.origin + window.location.pathname,
+        code_verifier: verifier,
+      });
+      const tokRes = await fetch(disc.token_endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: form.toString(),
+      });
+      const tok = await tokRes.json();
+      if (tok.access_token) {
+        $("tokenInput").value = tok.access_token;
+        $("statusLine").textContent = "Authenticated via browser OIDC PKCE SSO.";
+        await connectAndLoad();
+      }
+    }
+  } catch (err) {
+    $("statusLine").textContent = `OIDC SSO init error: ${err.message}`;
+  }
+}
+
+async function startOidcLogin() {
+  if (!oidcCfg || !oidcCfg.enabled) return;
+  const disc = await (await fetch(oidcCfg.issuer.replace(/\\/$/, "") + "/.well-known/openid-configuration")).json();
+  const rnd = new Uint8Array(32);
+  crypto.getRandomValues(rnd);
+  const verifier = b64url(rnd);
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier));
+  const challenge = b64url(new Uint8Array(digest));
+  const state = b64url(crypto.getRandomValues(new Uint8Array(16)));
+  sessionStorage.setItem("gp_pkce_verifier", verifier);
+  sessionStorage.setItem("gp_pkce_state", state);
+  const q = new URLSearchParams({
+    response_type: "code",
+    client_id: oidcCfg.client_id,
+    redirect_uri: window.location.origin + window.location.pathname,
+    scope: oidcCfg.scope || "openid profile email",
+    state,
+    code_challenge: challenge,
+    code_challenge_method: "S256",
+  });
+  window.location.assign(`${disc.authorization_endpoint}?${q.toString()}`);
+}
 
 function parseProm(text) {
   const out = {};
@@ -217,11 +304,14 @@ async function connectAndLoad() {
   $("statusLine").textContent = "Loading...";
   try {
     const me = await apiReq("GET", "/api/v1/me", tok);
-    $("whoamiText").textContent = `${me.subject || me.id} (${(me.roles || []).join(", ") || "member"})`;
+    $("whoamiText").textContent = `${me.subject || me.id} (${me.auth_mode || "oidc"})`;
     let projectId = $("projectInput").value.trim();
-    if (!projectId && Array.isArray(me.projects) && me.projects.length > 0) {
-      projectId = me.projects[0].project_id || me.projects[0].id || "";
-      $("projectInput").value = projectId;
+    if (!projectId) {
+      const projList = await apiReq("GET", "/api/v1/projects", tok).catch(() => ({ items: [] }));
+      if (Array.isArray(projList.items) && projList.items.length > 0) {
+        projectId = projList.items[0].id || projList.items[0].project_id || "";
+        $("projectInput").value = projectId;
+      }
     }
     if (!projectId) {
       $("statusLine").textContent = "Connected! Enter a Project UUID to load project resources.";
@@ -285,6 +375,22 @@ async function connectAndLoad() {
     await loadPublicStatus();
   } catch (err) {
     $("statusLine").textContent = `Error: ${err.message}`;
+  }
+}
+
+async function loadAuditChain() {
+  const tok = $("tokenInput").value.trim();
+  if (!tok) { $("statusLine").textContent = "Enter operator Bearer token first."; return; }
+  try {
+    const audit = await apiReq("GET", "/api/v1/audit/export?limit=25", tok);
+    $("auditHeadText").textContent = `head=${String(audit.chain_head_sha256 || "").slice(0, 16)}...`;
+    $("auditCountText").textContent = `${audit.count} hash-chained records verified`;
+    const recs = (audit.records || []).slice(-25).reverse();
+    $("auditBody").innerHTML = recs.length
+      ? recs.map((r) => `<tr><td><span class="pill ok">${esc(r.event.action)}</span></td><td class="mono">${esc(r.event.actor_id)}</td><td class="mono">${esc(r.event.target_id)}</td><td class="mono">${esc(r.event.created_at)}</td><td class="mono">${esc(r.event_hash.slice(0, 16))}...</td></tr>`).join("")
+      : '<tr><td colspan="5" style="color:var(--muted);">No audit records yet.</td></tr>';
+  } catch (err) {
+    $("auditCountText").textContent = `Error: ${err.message}`;
   }
 }
 
@@ -392,33 +498,57 @@ async function toggleSse() {
   }
 }
 
+$("oidcLoginBtn").addEventListener("click", startOidcLogin);
 $("connectBtn").addEventListener("click", connectAndLoad);
 $("refreshMetricsBtn").addEventListener("click", loadPublicStatus);
 $("submitWorkloadBtn").addEventListener("click", submitWorkload);
 $("requestLeaseBtn").addEventListener("click", requestLease);
+$("loadAuditBtn").addEventListener("click", loadAuditChain);
 $("sseToggleBtn").addEventListener("click", toggleSse);
 loadPublicStatus();
+initOidcSso();
 </script>
 </body>
 </html>
 """
 
-DASHBOARD_CSP = (
-    "default-src 'self'; "
-    "script-src 'unsafe-inline'; "
-    "style-src 'unsafe-inline'; "
-    "connect-src 'self'; "
-    "frame-ancestors 'none'"
-)
+
+def _ui_oidc_config() -> dict[str, object]:
+    issuer = os.environ.get("GPU_PLATFORM_UI_OIDC_ISSUER", "").strip()
+    client_id = os.environ.get("GPU_PLATFORM_UI_OIDC_CLIENT_ID", "").strip()
+    scope = os.environ.get("GPU_PLATFORM_UI_OIDC_SCOPE", "openid profile email").strip()
+    if issuer and client_id:
+        return {"enabled": True, "issuer": issuer, "client_id": client_id, "scope": scope}
+    return {"enabled": False}
+
+
+def _dashboard_csp() -> str:
+    cfg = _ui_oidc_config()
+    connect = "'self'"
+    if cfg.get("enabled"):
+        parsed = urllib.parse.urlparse(str(cfg["issuer"]))
+        if parsed.scheme in {"http", "https"} and parsed.netloc:
+            connect = f"'self' {parsed.scheme}://{parsed.netloc}"
+    return (
+        "default-src 'self'; "
+        "script-src 'unsafe-inline'; "
+        "style-src 'unsafe-inline'; "
+        f"connect-src {connect}; "
+        "frame-ancestors 'none'"
+    )
 
 
 def register_dashboard_route(app) -> None:
+    @app.get("/ui/auth/config", include_in_schema=False)
+    async def dashboard_auth_config():
+        return JSONResponse(_ui_oidc_config(), headers={"Cache-Control": "no-store"})
+
     @app.get("/ui", include_in_schema=False)
     async def dashboard_ui():
         return HTMLResponse(
             DASHBOARD_HTML,
             headers={
-                "Content-Security-Policy": DASHBOARD_CSP,
+                "Content-Security-Policy": _dashboard_csp(),
                 "X-Content-Type-Options": "nosniff",
                 "Cache-Control": "no-store",
             },

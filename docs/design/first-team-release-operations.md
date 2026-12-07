@@ -24,7 +24,7 @@
 ### 1.3 검증된 실환경 컨테이너 이미지 다이제스트 (2026-12-07)
 | 컴포넌트 | 네임스페이스 | 이미지 및 다이제스트 |
 |---|---|---|
-| Control API / Worker / Scope Worker (`v1.0.0-rc3`) | `gpu-platform-pilot-release-v0829-r2` | `127.0.0.1:31547/gpu-platform/pilot-runtime@sha256:63a004a47c766da40a268b2dc16b382e751c10e08f73557c82151d8750a59691` (`release.json` `sha256:6bacad080b6e6702e473daa93531ae632d2bf2f6a32ce5a4c22d8872aea20000`, CAS 롤아웃 영수증 `292f1e33b23c14229b5ad1fdf16bb5852a7451706facfefd407710c0914a34e4`; 직전 `v1.0.0-rc2` `sha256:e613be5d...`) |
+| Control API / Worker / Scope Worker (`v1.0.0-rc4`) | `gpu-platform-pilot-release-v0829-r2` | `127.0.0.1:31547/gpu-platform/pilot-runtime@sha256:16067a2fe8182bf031a483ed3e1cb517687dd796312638c43543a296cf539022` (`release.json` `sha256:6c16c25d160bcca153bfe57a97b28ede033115e59e7222a85e17cdb29db98886`, CAS 롤아웃 영수증 `5281a1fbd783185614a6d27554b1e851e66e4b866b355de4ec36f5bffe4c9933`; 직전 `v1.0.0-rc3` `sha256:63a004a4...`) |
 | Pilot OIDC Issuer | `gpu-platform-pilot-release-v0829-r2` | `docker.io/library/gpu-platform-pilot-runtime:local-v0829-operating-ceaac8780d3a` (`sha256:d87aaa67dabfc7c95638880599953053cb85282cf866c4f4b5d93e5d6a021cb8`) |
 | PostgreSQL 16 | `gpu-platform-pilot-release-v0829-r2` | `docker.io/library/postgres:16-alpine` (`sha256:fff3594bf464bea0f502788874403882d8bbbe618b3250f8649e7e42fd118020`) |
 | Serving Gateway / User Serving Worker | `gpu-platform-serving-gateway-v0829-r2` | `docker.io/library/gpu-platform-pilot-runtime:local-v0829-terminal-loss-67e6b3277a95` (`sha256:f4005f7c46327377e00556e0e982f467c0870728a0e92b937cb446da884bf3d2`) |
@@ -32,15 +32,20 @@
 | DRA Lifecycle Plugin (`arm64`) | `gpu-operator` | `127.0.0.1:31547/gpu-platform/dra-lifecycle@sha256:aae9e536d0e0a32120c9df8f105180134efb34c4ef5611d4d97b380c395a04e4` |
 | Runtime Relay (`amd64` / `arm64`) | `gpu-platform-pilot-system-v0201` | `docker.io/library/python@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b` |
 
-### 1.4 동시성, 속도 제한, 관측성 및 운영 자동화 (`v1.0.0-rc3`)
+### 1.4 동시성, 속도 제한, 관측성 및 운영 자동화 (`v1.0.0-rc4`)
 - **2-노드 이기종 실클러스터**: `workstation1` + `spark-6bd6` 동시 GPU 할당 최대 2 GPU (노드당 1 GPU).
-- **80-GPU(10노드 × 8-GPU) 부하 벤치마크 검증**: 16 스레드 100건 동시 제출 시 `reserved=80/80`, `queued=20` (`QuotaUnavailable`), `5xx=0`, `wall=0.94s`, `p50=133.5ms`, `p95=222.2ms` (`tests/test_platform_v2_usability_and_scale.py`).
-- **네이티브 Prometheus `/metrics`(TTL 캐시·선택적 인증) 및 분산 Rate Limiter**:
+- **80-GPU(10노드 × 8-GPU) 부하 벤치마크 검증**: 16 스레드 100건 동시 제출 시 `reserved=80/80`, `queued=20` (`QuotaUnavailable`), `5xx=0`, `wall=1.02s`, `p50=150.6ms`, `p95=249.3ms` (`tests/test_platform_v2_usability_and_scale.py`).
+- **네이티브 Prometheus `/metrics`(TTL 캐시·선택적 인증), W3C 분산 추적 및 분산 Rate Limiter**:
   - `GET /metrics`는 기본 5초 TTL 캐시(`GPU_PLATFORM_METRICS_CACHE_TTL_S`, `gpu_platform_db_scrape_cached`)로 Primary DB 스크래프 부하를 방지하며, `GPU_PLATFORM_METRICS_TOKEN` 설정 시 Bearer 토큰 인증을 강제합니다.
+  - W3C `traceparent` / `X-Trace-Id` 전파(`TracingMiddleware`)로 모든 응답과 `Problem.correlation_id`를 1:1 상관시키고, `OTEL_EXPORTER_OTLP_ENDPOINT` 설정 시 비동기 OTLP/HTTP JSON 스팬 익스포트 및 구조화 JSON 로그(`GPU_PLATFORM_STRUCTURED_LOGS=true`)를 제공합니다.
   - 전역 속도 제한(`GPU_PLATFORM_RATE_LIMIT_RPM=600`, `GPU_PLATFORM_RATE_LIMIT_BURST=120`)은 `GPU_PLATFORM_RATE_LIMIT_REDIS_URL` 지정 시 무의존 RESP2 `RedisRateLimiter`로 다중 레플리카 간 원자적 공유 제한(장애 시 로컬 자동 폴백)을 수행합니다.
-- **인터랙티브 `/ui` 콘솔, SSE 스트림 및 `gpuctl login`**:
-  - `gpuctl login --issuer <url> --client-id <id> --flow device|pkce`로 표준 OIDC Device Code(RFC 8628) 및 S256 PKCE 로그인 후 `0600` 토큰 파일에 안전 저장합니다.
-  - `https://<api>/ui`에서 작업 제출/취소, `AccessLease` 요청/승인/폐기, 원장·서빙 조회, 인증된 실시간 SSE(`GET /api/v1/events/stream`) 모니터링을 지원하며, `gpuctl --output table <command>`로 표 출력을 제공합니다.
+- **변조 방지 해시체인 SIEM 감사 내보내기 · 체크포인트 안전 선점 · 멀티클러스터 플릿 CLI**:
+  - 운영자 전용 `GET /api/v1/audit/export` (`json`/`ndjson`, `X-Audit-Chain-Head`) 및 `deliver_siem_batch`(HMAC-SHA256 서명 웹훅/append-only NDJSON)로 감사 무결성을 검증·전달합니다.
+  - `packages/server/src/gpu_platform/application/preemption.py`는 `Complete` 체크포인트가 확인된 워크로드만 표준 펜스 `Scheduler.stop()`으로 안전 선점해 계산 손실·중복 과금을 방지합니다.
+  - `gpuctl cluster fleet --target <kc>::<ctx>`로 여러 클러스터의 GPU 준비 상태·총 용량을 통합 집계하고 최적 배치 클러스터를 추천합니다.
+- **인터랙티브 `/ui` 콘솔(브라우저 OIDC PKCE SSO), SSE 스트림 및 `gpuctl login`**:
+  - `gpuctl login --issuer <url> --client-id <id> --flow device|pkce`로 표준 OIDC 로그인 후 `0600` 토큰 파일에 안전 저장합니다.
+  - `https://<api>/ui`는 `GPU_PLATFORM_UI_OIDC_ISSUER`/`CLIENT_ID` 설정 시 브라우저 네이티브 WebCrypto S256 PKCE SSO와 동적 CSP를 활성화하며, 작업 제출/취소, `AccessLease` 요청/승인/폐기, 운영자 해시체인 감사 조회, 인증된 실시간 SSE(`GET /api/v1/events/stream`)를 지원합니다.
 - **엔터프라이즈 Helm 운영 번들 (`deploy/gpu-platform/`) 및 공급망 서명**:
   - `PrometheusRule`(DB 스크래프 실패·Unknown 보류·5xx 급증·429 급증 경보), Grafana 대시보드 `ConfigMap`(`observability.grafanaDashboard.enabled`), 퇴역 PVC 자동 회수 `CronJob`(`maintenance.retiredPvcCleanup.enabled`), CNPG 3-노드 HA + `ScheduledBackup`(WAL PITR) + PgBouncer `Pooler`, `cert-manager` API/DB 자동 TLS 회전, CI Sigstore Cosign 무키 서명·CycloneDX SBOM·Build Provenance(`.github/workflows/release-images.yml`)를 제공합니다.
 - **추론 정산 승인 창**: 생성 시점으로부터 최대 10분 (`control.serving_settlements`).

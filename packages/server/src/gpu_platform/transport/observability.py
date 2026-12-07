@@ -23,7 +23,7 @@ UUID_SEGMENT_RE = re.compile(
 )
 LATENCY_BUCKETS = (0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1.0, 2.5, 5.0)
 PROMETHEUS_CONTENT_TYPE = "text/plain; version=0.0.4; charset=utf-8"
-BYPASS_RATE_LIMIT_PATHS = frozenset({"/health/ready", "/metrics", "/ui"})
+BYPASS_RATE_LIMIT_PATHS = frozenset({"/health/ready", "/metrics", "/ui", "/ui/auth/config"})
 
 
 def normalize_path(path: str) -> str:

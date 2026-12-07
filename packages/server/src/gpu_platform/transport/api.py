@@ -24,6 +24,7 @@ from gpu_platform.transport.access_credentials import register_access_credential
 from gpu_platform.transport.access_leases import register_access_leases
 from gpu_platform.transport.administration import register_administration
 from gpu_platform.transport.agents import register_agents
+from gpu_platform.transport.audit_sink import register_audit_export_route
 from gpu_platform.transport.authority_sources import register_authority_sources
 from gpu_platform.transport.checkpoints import register_checkpoints
 from gpu_platform.transport.cluster_access import register_cluster_access
@@ -68,6 +69,7 @@ from gpu_platform.transport.serving_invocations import register_serving_invocati
 from gpu_platform.transport.serving_metering import register_serving_metering
 from gpu_platform.transport.serving_observations import register_serving_observations
 from gpu_platform.transport.snapshot_follow import register_snapshot_follow
+from gpu_platform.transport.tracing import OtlpSpanExporter, TracingMiddleware, current_trace
 from gpu_platform.transport.user_checkpoints import register_user_checkpoints
 from gpu_platform.transport.user_workloads import register_user_workloads, validate_user_json
 
@@ -214,6 +216,7 @@ def create_app(
     rate_limiter=None,
     metrics_token: str | None = None,
     metrics_cache_ttl_s: float | None = None,
+    span_exporter: OtlpSpanExporter | None = None,
 ) -> FastAPI:
     if profile not in {"local", "pilot"} or len(cursor_secret) < 32:
         raise RuntimeError("Explicit supported profile and cursor key >=32 required")
@@ -228,11 +231,14 @@ def create_app(
     app = FastAPI(title="GPU Platform local development API", version="0.1.0", lifespan=lifespan)
     metrics_registry = MetricsRegistry()
     active_limiter = default_rate_limiter() if rate_limiter is None else rate_limiter
+    active_exporter = OtlpSpanExporter() if span_exporter is None else span_exporter
     app.state.metrics_registry = metrics_registry
+    app.state.span_exporter = active_exporter
     app.add_middleware(BodyLimit, incident_pre_native_limit=MAX_REQUEST_BYTES)
     app.add_middleware(PrivateHeaders)
     app.add_middleware(RequestCredential)
     app.add_middleware(ObservabilityMiddleware, registry=metrics_registry, limiter=active_limiter)
+    app.add_middleware(TracingMiddleware, exporter=active_exporter)
     register_dashboard_route(app)
 
     @app.exception_handler(Problem)
@@ -240,13 +246,16 @@ def create_app(
         headers = {"Retry-After": "1"} if error.retryable else {}
         if error.status == 401:
             headers["WWW-Authenticate"] = "Bearer"
+        trace = current_trace()
         return JSONResponse(
             {
                 "error": {
                     "code": error.code,
                     "message": error.message,
                     "retryable": error.retryable,
-                    "correlation_id": str(uuid4()),
+                    "correlation_id": (
+                        str(UUID(hex=trace.trace_id)) if trace is not None else str(uuid4())
+                    ),
                 }
             },
             status_code=error.status,
@@ -607,4 +616,5 @@ def create_app(
         metrics_token=metrics_token,
         metrics_cache_ttl_s=metrics_cache_ttl_s,
     )
+    register_audit_export_route(app, service, service.uow, run, token)
     return app

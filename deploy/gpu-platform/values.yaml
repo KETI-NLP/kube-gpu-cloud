@@ -11,7 +11,7 @@ global:
 
 image:
   repository: ghcr.io/gpu-platform/gpu-platform-runtime
-  tag: v1.0.0-rc3
+  tag: v1.0.0-rc4
   # When set (e.g. sha256:...), takes precedence over tag for immutable pinning.
   digest: ""
   pullPolicy: IfNotPresent
@@ -34,6 +34,15 @@ controlPlane:
       # Optional Secret containing a Bearer token to protect GET /metrics.
       bearerTokenSecret: ""
       bearerTokenSecretKey: metrics-token
+    tracing:
+      # Optional OTLP/HTTP endpoint (e.g. http://otel-collector.monitoring:4318/v1/traces).
+      otlpEndpoint: ""
+      structuredLogs: true
+    uiOidc:
+      # Optional public OIDC PKCE settings for browser SSO inside GET /ui.
+      issuer: ""
+      clientId: ""
+      scope: "openid profile email"
     resources:
       requests: {cpu: 100m, memory: 256Mi}
       limits: {cpu: "1", memory: 1Gi}

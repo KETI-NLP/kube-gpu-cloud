@@ -93,6 +93,20 @@ spec:
                   name: {{ $.Values.controlPlane.api.metrics.bearerTokenSecret | quote }}
                   key: {{ default "metrics-token" $.Values.controlPlane.api.metrics.bearerTokenSecretKey | quote }}
             {{- end }}
+            - name: GPU_PLATFORM_STRUCTURED_LOGS
+              value: {{ $.Values.controlPlane.api.tracing.structuredLogs | quote }}
+            {{- if $.Values.controlPlane.api.tracing.otlpEndpoint }}
+            - name: OTEL_EXPORTER_OTLP_ENDPOINT
+              value: {{ $.Values.controlPlane.api.tracing.otlpEndpoint | quote }}
+            {{- end }}
+            {{- if and $.Values.controlPlane.api.uiOidc.issuer $.Values.controlPlane.api.uiOidc.clientId }}
+            - name: GPU_PLATFORM_UI_OIDC_ISSUER
+              value: {{ $.Values.controlPlane.api.uiOidc.issuer | quote }}
+            - name: GPU_PLATFORM_UI_OIDC_CLIENT_ID
+              value: {{ $.Values.controlPlane.api.uiOidc.clientId | quote }}
+            - name: GPU_PLATFORM_UI_OIDC_SCOPE
+              value: {{ default "openid profile email" $.Values.controlPlane.api.uiOidc.scope | quote }}
+            {{- end }}
           ports:
             - name: https
               containerPort: {{ $.Values.controlPlane.api.port }}

@@ -133,6 +133,72 @@ def run_bootstrap(
     return out
 
 
+def _parse_fleet_target(spec: str) -> tuple[Path, str | None]:
+    if "::" in spec:
+        path_part, ctx_part = spec.split("::", 1)
+        return Path(path_part), ctx_part.strip() or None
+    return Path(spec), None
+
+
+def aggregate_fleet(targets: list[tuple[Path, str | None]]) -> dict[str, Any]:
+    """Run read-only preflight across multiple clusters and aggregate fleet GPU capacity."""
+    clusters: list[dict[str, Any]] = []
+    total_gpus = 0
+    ready_gpus = 0
+    ready_count = 0
+    best: dict[str, Any] | None = None
+
+    for kubeconfig, context in targets:
+        label = f"{kubeconfig.name}:{context}" if context else str(kubeconfig)
+        try:
+            report = run_preflight(kubeconfig, context=context)
+            detected = report.get("detected") or {}
+            gpus = int(detected.get("total_gpus", report.get("total_gpus", 0)))
+            is_ready = bool(report.get("ready"))
+            entry: dict[str, Any] = {
+                "cluster": label,
+                "context": context or "default",
+                "ready": is_ready,
+                "kubernetes_version": report.get("kubernetes_version", ""),
+                "total_gpus": gpus,
+                "gpu_nodes": len(detected.get("gpu_nodes") or []),
+                "cri_socket": detected.get("cri_socket", ""),
+                "default_storage_class": detected.get("default_storage_class", ""),
+                "missing_count": len(report.get("missing_prerequisites") or []),
+            }
+            total_gpus += gpus
+            if is_ready:
+                ready_count += 1
+                ready_gpus += gpus
+                if best is None or gpus > int(best["total_gpus"]):
+                    best = entry
+            clusters.append(entry)
+        except Exception as exc:
+            clusters.append(
+                {
+                    "cluster": label,
+                    "context": context or "default",
+                    "ready": False,
+                    "kubernetes_version": "",
+                    "total_gpus": 0,
+                    "gpu_nodes": 0,
+                    "cri_socket": "",
+                    "default_storage_class": "",
+                    "missing_count": -1,
+                    "error": str(exc),
+                }
+            )
+
+    return {
+        "total_clusters": len(clusters),
+        "ready_clusters": ready_count,
+        "total_gpus": total_gpus,
+        "ready_gpus": ready_gpus,
+        "recommended_cluster": best["cluster"] if best is not None else None,
+        "items": clusters,
+    }
+
+
 def register_cluster_bootstrap_cli(cluster: typer.Typer, emit) -> None:
     @cluster.command("preflight")
     def preflight_cmd(
@@ -233,4 +299,21 @@ def register_cluster_bootstrap_cli(cluster: typer.Typer, emit) -> None:
             raise typer.Exit(2) from None
         emit(result)
         if result.get("blocked_by_preflight"):
+            raise typer.Exit(2)
+
+    @cluster.command("fleet")
+    def fleet_cmd(
+        target: Annotated[
+            list[str],
+            typer.Option(
+                "--target",
+                help="Repeatable cluster target as <kubeconfig> or <kubeconfig>::<context>.",
+            ),
+        ],
+    ) -> None:
+        """Aggregate multi-cluster GPU readiness and recommend a placement cluster."""
+        parsed = [_parse_fleet_target(item) for item in target]
+        summary = aggregate_fleet(parsed)
+        emit(summary)
+        if summary["ready_clusters"] == 0:
             raise typer.Exit(2)
