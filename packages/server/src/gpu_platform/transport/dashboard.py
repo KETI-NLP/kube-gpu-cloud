@@ -245,9 +245,11 @@ function makeKey(prefix) {
 
 async function loadPublicStatus() {
   try {
-    const hr = await fetch("/health/ready");
+    const [hr, vr] = await Promise.all([fetch("/health/ready"), fetch("/version").catch(() => null)]);
     const h = await hr.json();
-    $("healthBadge").textContent = hr.ok ? `Ready (${h.profile || "ok"})` : `HTTP ${hr.status}`;
+    const v = vr && vr.ok ? await vr.json().catch(() => ({})) : {};
+    const ver = v.version ? ` v${v.version}` : "";
+    $("healthBadge").textContent = hr.ok ? `Ready${ver} (${h.profile || "ok"})` : `HTTP ${hr.status}`;
   } catch (_) {
     $("healthBadge").textContent = "Unreachable";
   }

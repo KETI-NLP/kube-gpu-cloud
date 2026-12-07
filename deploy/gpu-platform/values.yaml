@@ -11,7 +11,7 @@ global:
 
 image:
   repository: ghcr.io/gpu-platform/gpu-platform-runtime
-  tag: v1.0.0-rc4
+  tag: v1.0.0
   # When set (e.g. sha256:...), takes precedence over tag for immutable pinning.
   digest: ""
   pullPolicy: IfNotPresent

@@ -23,7 +23,10 @@ UUID_SEGMENT_RE = re.compile(
 )
 LATENCY_BUCKETS = (0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1.0, 2.5, 5.0)
 PROMETHEUS_CONTENT_TYPE = "text/plain; version=0.0.4; charset=utf-8"
-BYPASS_RATE_LIMIT_PATHS = frozenset({"/health/ready", "/metrics", "/ui", "/ui/auth/config"})
+BYPASS_RATE_LIMIT_PATHS = frozenset(
+    {"/health/ready", "/metrics", "/ui", "/ui/auth/config", "/version"}
+)
+PLATFORM_VERSION = "1.0.0"
 
 
 def normalize_path(path: str) -> str:
@@ -419,6 +422,26 @@ def register_observability_routes(
         lambda: run(lambda: scrape_db_metrics(uow_factory)), ttl_seconds=ttl
     )
     app.state.metrics_scraper = scraper
+
+    @app.get("/version", include_in_schema=False)
+    def platform_version():
+        return JSONResponse(
+            {
+                "version": PLATFORM_VERSION,
+                "release_version": os.environ.get("GPU_PLATFORM_RELEASE_VERSION", PLATFORM_VERSION),
+                "features": [
+                    "prometheus_metrics",
+                    "metrics_ttl_cache",
+                    "distributed_rate_limit",
+                    "w3c_tracing_otlp",
+                    "audit_hash_chain_siem",
+                    "sse_events",
+                    "interactive_ui_oidc_sso",
+                    "checkpoint_safe_preemption",
+                ],
+            },
+            headers={"Cache-Control": "no-store"},
+        )
 
     @app.get("/metrics", include_in_schema=False)
     def prometheus_metrics(authorization: str | None = Header(default=None)):

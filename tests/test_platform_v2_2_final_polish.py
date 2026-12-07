@@ -196,6 +196,13 @@ def test_ui_browser_oidc_sso_config_and_dynamic_csp(h, monkeypatch):
     assert "oidcLoginBtn" in r_ui.text
     assert "loadAuditBtn" in r_ui.text
 
+    r_ver = h.client.get("/version")
+    assert r_ver.status_code == 200
+    ver = r_ver.json()
+    assert ver["version"] == "1.0.0"
+    assert "w3c_tracing_otlp" in ver["features"]
+    assert "checkpoint_safe_preemption" in ver["features"]
+
 
 def test_checkpoint_safe_preemption_protects_uncheckpointed_workloads(h):
     # Submit two 1-GPU workloads and bring both to Bound/Running

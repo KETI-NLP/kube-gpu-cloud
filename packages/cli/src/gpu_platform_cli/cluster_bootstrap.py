@@ -210,7 +210,7 @@ def register_cluster_bootstrap_cli(cluster: typer.Typer, emit) -> None:
         image_repository: Annotated[
             str, typer.Option()
         ] = "ghcr.io/gpu-platform/gpu-platform-runtime",
-        image_tag: Annotated[str, typer.Option()] = "v1.0.0-rc1",
+        image_tag: Annotated[str, typer.Option()] = "v1.0.0",
         image_digest: Annotated[str, typer.Option()] = "",
         storage_class: Annotated[str | None, typer.Option()] = None,
     ) -> None:
@@ -244,7 +244,7 @@ def register_cluster_bootstrap_cli(cluster: typer.Typer, emit) -> None:
         image_repository: Annotated[
             str, typer.Option()
         ] = "ghcr.io/gpu-platform/gpu-platform-runtime",
-        image_tag: Annotated[str, typer.Option()] = "v1.0.0-rc1",
+        image_tag: Annotated[str, typer.Option()] = "v1.0.0",
         image_digest: Annotated[str, typer.Option()] = "",
         image_pull_policy: Annotated[str, typer.Option()] = "IfNotPresent",
         image_pull_secret: Annotated[list[str] | None, typer.Option()] = None,

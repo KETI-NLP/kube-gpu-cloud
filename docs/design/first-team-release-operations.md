@@ -24,7 +24,7 @@
 ### 1.3 검증된 실환경 컨테이너 이미지 다이제스트 (2026-12-07)
 | 컴포넌트 | 네임스페이스 | 이미지 및 다이제스트 |
 |---|---|---|
-| Control API / Worker / Scope Worker (`v1.0.0-rc4`) | `gpu-platform-pilot-release-v0829-r2` | `127.0.0.1:31547/gpu-platform/pilot-runtime@sha256:16067a2fe8182bf031a483ed3e1cb517687dd796312638c43543a296cf539022` (`release.json` `sha256:6c16c25d160bcca153bfe57a97b28ede033115e59e7222a85e17cdb29db98886`, CAS 롤아웃 영수증 `5281a1fbd783185614a6d27554b1e851e66e4b866b355de4ec36f5bffe4c9933`; 직전 `v1.0.0-rc3` `sha256:63a004a4...`) |
+| Control API / Worker / Scope Worker (`v1.0.0` GA) | `gpu-platform-pilot-release-v0829-r2` | `127.0.0.1:31547/gpu-platform/pilot-runtime@sha256:5e010e7cb3dbd6fb734f91ab38f7f40b262f4f1adfedc1080d467faa48239386` (`release.json` `sha256:5626b7518dc529b03974ffba3ad0c10c1c8f4ec5d5dd8fdcef0e67247531ce18`, CAS 롤아웃 영수증 `393237f05a71b9ca846fd4bc2acf7156f0d9d5623f2bee6d9043a88fac51c4c1`; 직전 `v1.0.0-rc4` `sha256:16067a2f...`) |
 | Pilot OIDC Issuer | `gpu-platform-pilot-release-v0829-r2` | `docker.io/library/gpu-platform-pilot-runtime:local-v0829-operating-ceaac8780d3a` (`sha256:d87aaa67dabfc7c95638880599953053cb85282cf866c4f4b5d93e5d6a021cb8`) |
 | PostgreSQL 16 | `gpu-platform-pilot-release-v0829-r2` | `docker.io/library/postgres:16-alpine` (`sha256:fff3594bf464bea0f502788874403882d8bbbe618b3250f8649e7e42fd118020`) |
 | Serving Gateway / User Serving Worker | `gpu-platform-serving-gateway-v0829-r2` | `docker.io/library/gpu-platform-pilot-runtime:local-v0829-terminal-loss-67e6b3277a95` (`sha256:f4005f7c46327377e00556e0e982f467c0870728a0e92b937cb446da884bf3d2`) |
@@ -32,7 +32,7 @@
 | DRA Lifecycle Plugin (`arm64`) | `gpu-operator` | `127.0.0.1:31547/gpu-platform/dra-lifecycle@sha256:aae9e536d0e0a32120c9df8f105180134efb34c4ef5611d4d97b380c395a04e4` |
 | Runtime Relay (`amd64` / `arm64`) | `gpu-platform-pilot-system-v0201` | `docker.io/library/python@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b` |
 
-### 1.4 동시성, 속도 제한, 관측성 및 운영 자동화 (`v1.0.0-rc4`)
+### 1.4 동시성, 속도 제한, 관측성 및 운영 자동화 (`v1.0.0` GA)
 - **2-노드 이기종 실클러스터**: `workstation1` + `spark-6bd6` 동시 GPU 할당 최대 2 GPU (노드당 1 GPU).
 - **80-GPU(10노드 × 8-GPU) 부하 벤치마크 검증**: 16 스레드 100건 동시 제출 시 `reserved=80/80`, `queued=20` (`QuotaUnavailable`), `5xx=0`, `wall=1.02s`, `p50=150.6ms`, `p95=249.3ms` (`tests/test_platform_v2_usability_and_scale.py`).
 - **네이티브 Prometheus `/metrics`(TTL 캐시·선택적 인증), W3C 분산 추적 및 분산 Rate Limiter**:
