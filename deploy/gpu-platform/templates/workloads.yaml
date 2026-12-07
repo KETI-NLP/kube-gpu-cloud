@@ -75,6 +75,24 @@ spec:
           imagePullPolicy: {{ $.Values.image.pullPolicy | quote }}
           command: ["gpu-platform-server", {{ $comp.role | quote }}, "--config", "/runtime/config.json"]
           {{- if $comp.hasService }}
+          env:
+            - name: GPU_PLATFORM_RATE_LIMIT_RPM
+              value: {{ $.Values.controlPlane.api.rateLimit.rpm | quote }}
+            - name: GPU_PLATFORM_RATE_LIMIT_BURST
+              value: {{ $.Values.controlPlane.api.rateLimit.burst | quote }}
+            {{- if $.Values.controlPlane.api.rateLimit.redisUrl }}
+            - name: GPU_PLATFORM_RATE_LIMIT_REDIS_URL
+              value: {{ $.Values.controlPlane.api.rateLimit.redisUrl | quote }}
+            {{- end }}
+            - name: GPU_PLATFORM_METRICS_CACHE_TTL_S
+              value: {{ $.Values.controlPlane.api.metrics.cacheTtlSeconds | quote }}
+            {{- if $.Values.controlPlane.api.metrics.bearerTokenSecret }}
+            - name: GPU_PLATFORM_METRICS_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ $.Values.controlPlane.api.metrics.bearerTokenSecret | quote }}
+                  key: {{ default "metrics-token" $.Values.controlPlane.api.metrics.bearerTokenSecretKey | quote }}
+            {{- end }}
           ports:
             - name: https
               containerPort: {{ $.Values.controlPlane.api.port }}

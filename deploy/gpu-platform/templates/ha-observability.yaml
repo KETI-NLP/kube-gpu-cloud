@@ -67,6 +67,11 @@ spec:
       path: /metrics
       interval: {{ .Values.observability.serviceMonitor.interval | quote }}
       scrapeTimeout: {{ .Values.observability.serviceMonitor.scrapeTimeout | quote }}
+      {{- if .Values.observability.serviceMonitor.bearerTokenSecret }}
+      bearerTokenSecret:
+        name: {{ .Values.observability.serviceMonitor.bearerTokenSecret | quote }}
+        key: {{ default "metrics-token" .Values.observability.serviceMonitor.bearerTokenSecretKey | quote }}
+      {{- end }}
       tlsConfig:
         {{- if .Values.observability.serviceMonitor.caSecret }}
         ca:
@@ -114,4 +119,63 @@ spec:
             severity: critical
           annotations:
             summary: "GPU Platform PostgreSQL StatefulSet is not ready"
+        - alert: GpuPlatformDbMetricsScrapeFailing
+          expr: gpu_platform_db_scrape_ok{namespace={{ .Release.Namespace | quote }}} == 0
+          for: 2m
+          labels:
+            severity: critical
+          annotations:
+            summary: "GPU Platform API failed to scrape PostgreSQL business KPIs"
+        - alert: GpuPlatformUnknownCreditHolds
+          expr: gpu_platform_credit_holds_unknown{namespace={{ .Release.Namespace | quote }}} > 0
+          for: 15m
+          labels:
+            severity: warning
+          annotations:
+            summary: "GPU Platform has Unknown credit holds awaiting operator incident disposition"
+        - alert: GpuPlatformHighErrorRate
+          expr: (sum(rate(gpu_platform_http_requests_total{namespace={{ .Release.Namespace | quote }},status=~"5.."}[5m])) / clamp_min(sum(rate(gpu_platform_http_requests_total{namespace={{ .Release.Namespace | quote }}}[5m])), 0.001)) > 0.05
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: "GPU Platform API 5xx error rate exceeded 5% over 5 minutes"
+        - alert: GpuPlatformHighRateLimiting
+          expr: rate(gpu_platform_rate_limited_total{namespace={{ .Release.Namespace | quote }}}[5m]) > 1
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: "GPU Platform global rate limiter is rejecting >1 req/s with HTTP 429"
+---
+{{- end }}
+{{- if .Values.observability.grafanaDashboard.enabled }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-grafana-dashboard
+  labels:
+    {{- include "gpu-platform.labels" . | nindent 4 }}
+    {{- with .Values.observability.grafanaDashboard.labels }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+data:
+  gpu-platform-overview.json: |
+    {
+      "title": "GPU Platform Overview ({{ .Release.Name }})",
+      "uid": "gpu-platform-{{ .Release.Name }}",
+      "schemaVersion": 39,
+      "version": 1,
+      "refresh": "15s",
+      "panels": [
+        {"id": 1, "type": "stat", "title": "Active GPU Reservations", "gridPos": {"x": 0, "y": 0, "w": 6, "h": 4}, "targets": [{"expr": "gpu_platform_reservations_active"}]},
+        {"id": 2, "type": "stat", "title": "Unknown Credit Holds", "gridPos": {"x": 6, "y": 0, "w": 6, "h": 4}, "targets": [{"expr": "gpu_platform_credit_holds_unknown"}]},
+        {"id": 3, "type": "stat", "title": "Total Charged Microcredits", "gridPos": {"x": 12, "y": 0, "w": 6, "h": 4}, "targets": [{"expr": "gpu_platform_credit_charged_microcredits_total"}]},
+        {"id": 4, "type": "stat", "title": "DB Metrics Scrape OK", "gridPos": {"x": 18, "y": 0, "w": 6, "h": 4}, "targets": [{"expr": "gpu_platform_db_scrape_ok"}]},
+        {"id": 5, "type": "timeseries", "title": "HTTP Request Rate by Status", "gridPos": {"x": 0, "y": 4, "w": 12, "h": 8}, "targets": [{"expr": "sum by (status) (rate(gpu_platform_http_requests_total[5m]))"}]},
+        {"id": 6, "type": "timeseries", "title": "API Latency P95 (s)", "gridPos": {"x": 12, "y": 4, "w": 12, "h": 8}, "targets": [{"expr": "histogram_quantile(0.95, sum by (le) (rate(gpu_platform_http_request_duration_seconds_bucket[5m])))"}]},
+        {"id": 7, "type": "timeseries", "title": "Rate Limited Requests (429/s)", "gridPos": {"x": 0, "y": 12, "w": 12, "h": 7}, "targets": [{"expr": "rate(gpu_platform_rate_limited_total[5m])"}]},
+        {"id": 8, "type": "timeseries", "title": "Settled GPU Milliseconds", "gridPos": {"x": 12, "y": 12, "w": 12, "h": 7}, "targets": [{"expr": "gpu_platform_ledger_settled_gpu_ms_total"}]}
+      ]
+    }
 {{- end }}

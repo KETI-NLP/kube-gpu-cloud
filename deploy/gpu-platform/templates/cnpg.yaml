@@ -24,8 +24,61 @@ spec:
     serverTLSSecret: {{ .Values.database.tlsSecret | quote }}
   monitoring:
     enablePodMonitor: {{ .Values.observability.serviceMonitor.enabled }}
+  {{- if .Values.database.cnpg.backup.enabled }}
+  backup:
+    retentionPolicy: {{ default "14d" .Values.database.cnpg.backupRetentionPolicy | quote }}
+    barmanObjectStore:
+      destinationPath: {{ required "database.cnpg.backup.destinationPath required when CNPG backup is enabled" .Values.database.cnpg.backup.destinationPath | quote }}
+      {{- if .Values.database.cnpg.backup.endpointURL }}
+      endpointURL: {{ .Values.database.cnpg.backup.endpointURL | quote }}
+      {{- end }}
+      s3Credentials:
+        accessKeyId:
+          name: {{ required "database.cnpg.backup.s3CredentialsSecret required when CNPG backup is enabled" .Values.database.cnpg.backup.s3CredentialsSecret | quote }}
+          key: ACCESS_KEY_ID
+        secretAccessKey:
+          name: {{ .Values.database.cnpg.backup.s3CredentialsSecret | quote }}
+          key: ACCESS_SECRET_KEY
+      wal:
+        compression: gzip
+  {{- end }}
   postgresql:
     parameters:
       max_connections: "300"
       shared_buffers: "256MB"
+{{- if .Values.database.cnpg.backup.enabled }}
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: ScheduledBackup
+metadata:
+  name: {{ .Release.Name }}-pg-ha-daily
+  labels:
+    {{- include "gpu-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: postgres-ha
+spec:
+  schedule: {{ default "0 0 2 * * *" .Values.database.cnpg.backup.schedule | quote }}
+  backupOwnerReference: self
+  cluster:
+    name: {{ .Release.Name }}-pg-ha
+{{- end }}
+{{- if .Values.database.cnpg.pooler.enabled }}
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Pooler
+metadata:
+  name: {{ .Release.Name }}-pg-ha-pooler
+  labels:
+    {{- include "gpu-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: postgres-pooler
+spec:
+  cluster:
+    name: {{ .Release.Name }}-pg-ha
+  instances: {{ default 2 .Values.database.cnpg.pooler.instances }}
+  type: rw
+  pgbouncer:
+    poolMode: {{ default "transaction" .Values.database.cnpg.pooler.poolMode | quote }}
+    parameters:
+      max_client_conn: {{ default 1000 .Values.database.cnpg.pooler.maxClientConn | quote }}
+      default_pool_size: {{ default 25 .Values.database.cnpg.pooler.defaultPoolSize | quote }}
+{{- end }}
 {{- end }}

@@ -90,3 +90,29 @@ jobs:
             RELEASE_VERSION=${{ inputs.tag || github.ref_name }}
           provenance: true
           sbom: true
+
+      - name: Install Sigstore Cosign
+        if: github.event_name == 'push' || inputs.push == true
+        uses: sigstore/cosign-installer@v3
+
+      - name: Sign published OCI image digest with Cosign (keyless OIDC)
+        if: github.event_name == 'push' || inputs.push == true
+        env:
+          IMAGE_REF: ghcr.io/${{ github.repository_owner }}/gpu-platform-runtime@${{ steps.build.outputs.digest }}
+        run: cosign sign --yes "${IMAGE_REF}"
+
+      - name: Generate CycloneDX SBOM and attach Cosign attestation
+        if: github.event_name == 'push' || inputs.push == true
+        uses: anchore/sbom-action@v0
+        with:
+          image: ghcr.io/${{ github.repository_owner }}/gpu-platform-runtime@${{ steps.build.outputs.digest }}
+          format: cyclonedx-json
+          output-file: dist/sbom.cdx.json
+
+      - name: Attest SBOM and GitHub build provenance
+        if: github.event_name == 'push' || inputs.push == true
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-name: ghcr.io/${{ github.repository_owner }}/gpu-platform-runtime
+          subject-digest: ${{ steps.build.outputs.digest }}
+          push-to-registry: true

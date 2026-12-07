@@ -11,6 +11,7 @@ from gpu_platform_client.client import ApiError, Client
 from gpu_platform_client.loopback_tls import LoopbackTLSTransport, pinned_context
 
 from gpu_platform_cli.access_leases import register_access_cli
+from gpu_platform_cli.auth_login import register_login_cli
 from gpu_platform_cli.cluster_config import private_token
 from gpu_platform_cli.credentials import CredentialManager, register_auth_cli
 from gpu_platform_cli.credits import register_credit_cli
@@ -651,6 +652,7 @@ register_workload_plans(workload, emit)
 
 register_user_workloads(app, connection, emit)
 register_auth_cli(app, emit)
+register_login_cli(app, emit)
 
 if __name__ == "__main__":
     app()

@@ -16,4 +16,24 @@ spec:
   issuerRef:
     name: {{ required "tls.certManager.issuerRef.name required when certManager is enabled" .Values.tls.certManager.issuerRef.name | quote }}
     kind: {{ default "ClusterIssuer" .Values.tls.certManager.issuerRef.kind | quote }}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: {{ .Release.Name }}-db-tls
+  labels:
+    {{- include "gpu-platform.labels" . | nindent 4 }}
+spec:
+  secretName: {{ .Values.database.tlsSecret | quote }}
+  duration: {{ .Values.tls.certManager.duration | quote }}
+  renewBefore: {{ .Values.tls.certManager.renewBefore | quote }}
+  dnsNames:
+    - {{ printf "%s-postgres" .Release.Name | quote }}
+    - {{ printf "%s-postgres.%s.svc" .Release.Name .Release.Namespace | quote }}
+    - {{ printf "%s-postgres.%s.svc.cluster.local" .Release.Name .Release.Namespace | quote }}
+    - {{ printf "%s-pg-ha-rw" .Release.Name | quote }}
+    - {{ printf "%s-pg-ha-rw.%s.svc.cluster.local" .Release.Name .Release.Namespace | quote }}
+  issuerRef:
+    name: {{ .Values.tls.certManager.issuerRef.name | quote }}
+    kind: {{ default "ClusterIssuer" .Values.tls.certManager.issuerRef.kind | quote }}
 {{- end }}

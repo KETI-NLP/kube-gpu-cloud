@@ -11,7 +11,7 @@ global:
 
 image:
   repository: ghcr.io/gpu-platform/gpu-platform-runtime
-  tag: v1.0.0-rc1
+  tag: v1.0.0-rc3
   # When set (e.g. sha256:...), takes precedence over tag for immutable pinning.
   digest: ""
   pullPolicy: IfNotPresent
@@ -24,6 +24,16 @@ controlPlane:
   api:
     replicas: 1
     port: 8443
+    rateLimit:
+      rpm: 600
+      burst: 120
+      # Optional Redis URL (e.g. redis://redis:6379/0) for shared cross-replica rate limiting.
+      redisUrl: ""
+    metrics:
+      cacheTtlSeconds: 5
+      # Optional Secret containing a Bearer token to protect GET /metrics.
+      bearerTokenSecret: ""
+      bearerTokenSecretKey: metrics-token
     resources:
       requests: {cpu: 100m, memory: 256Mi}
       limits: {cpu: "1", memory: 1Gi}
@@ -56,6 +66,18 @@ database:
     imageName: ghcr.io/cloudnative-pg/postgresql:16.4
     storageSize: 50Gi
     backupRetentionPolicy: 14d
+    backup:
+      enabled: false
+      schedule: "0 0 2 * * *"
+      destinationPath: ""
+      endpointURL: ""
+      s3CredentialsSecret: ""
+    pooler:
+      enabled: false
+      instances: 2
+      poolMode: transaction
+      maxClientConn: 1000
+      defaultPoolSize: 25
   image: docker.io/library/postgres:16-alpine
   databaseName: gpu_platform
   username: postgres
@@ -99,10 +121,25 @@ observability:
     scrapeTimeout: 10s
     caSecret: ""
     caSecretKey: api-ca.pem
+    bearerTokenSecret: ""
+    bearerTokenSecretKey: metrics-token
     labels: {}
   prometheusRule:
     enabled: false
     labels: {}
+  grafanaDashboard:
+    enabled: false
+    labels:
+      grafana_dashboard: "1"
+
+maintenance:
+  retiredPvcCleanup:
+    enabled: false
+    schedule: "0 3 * * *"
+    dryRun: false
+    prefixes:
+      - gp-node-archives-
+      - gp-node-prep-
 
 networkPolicy:
   enabled: true

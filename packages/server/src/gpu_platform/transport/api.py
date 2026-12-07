@@ -212,6 +212,8 @@ def create_app(
     serving_usage_candidates=None,
     serving_release_candidates=None,
     rate_limiter=None,
+    metrics_token: str | None = None,
+    metrics_cache_ttl_s: float | None = None,
 ) -> FastAPI:
     if profile not in {"local", "pilot"} or len(cursor_secret) < 32:
         raise RuntimeError("Explicit supported profile and cursor key >=32 required")
@@ -231,7 +233,6 @@ def create_app(
     app.add_middleware(PrivateHeaders)
     app.add_middleware(RequestCredential)
     app.add_middleware(ObservabilityMiddleware, registry=metrics_registry, limiter=active_limiter)
-    register_observability_routes(app, metrics_registry, service.uow, run)
     register_dashboard_route(app)
 
     @app.exception_handler(Problem)
@@ -596,4 +597,14 @@ def create_app(
     register_reader_providers(app, service, run, token, key, reader_provider)
     register_agents(app, service, run, token, key)
     register_credits(app, service, run, token, key, encode_cursor, decode_cursor, validate_spec)
+    register_observability_routes(
+        app,
+        metrics_registry,
+        service.uow,
+        run,
+        service=service,
+        token_parser=token,
+        metrics_token=metrics_token,
+        metrics_cache_ttl_s=metrics_cache_ttl_s,
+    )
     return app

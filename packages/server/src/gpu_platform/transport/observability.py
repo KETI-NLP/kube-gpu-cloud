@@ -1,15 +1,21 @@
-"""Native Prometheus /metrics exposition and per-client token-bucket rate limiting."""
+"""Native Prometheus /metrics (with TTL cache & optional auth), distributed rate limiting, and SSE events."""
 
 from __future__ import annotations
 
 import hashlib
+import hmac
+import json
 import os
 import re
+import socket
 import threading
 import time
+import urllib.parse
+from collections.abc import Iterator
 from typing import Any
 
-from fastapi.responses import JSONResponse, PlainTextResponse
+from fastapi import Header, Query
+from fastapi.responses import JSONResponse, PlainTextResponse, StreamingResponse
 
 UUID_SEGMENT_RE = re.compile(
     r"/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?=/|$)",
@@ -97,6 +103,9 @@ class MetricsRegistry:
                     "# HELP gpu_platform_db_scrape_ok Whether live DB metrics scrape succeeded (1=ok, 0=error).",
                     "# TYPE gpu_platform_db_scrape_ok gauge",
                     f"gpu_platform_db_scrape_ok {1 if db_snapshot.get('ok') else 0}",
+                    "# HELP gpu_platform_db_scrape_cached Whether DB metrics snapshot was served from TTL cache (1=cached, 0=fresh).",
+                    "# TYPE gpu_platform_db_scrape_cached gauge",
+                    f"gpu_platform_db_scrape_cached {1 if db_snapshot.get('cached') else 0}",
                 ]
             )
             if db_snapshot.get("ok"):
@@ -167,6 +176,35 @@ def scrape_db_metrics(uow_factory) -> dict[str, Any]:
         return {"ok": False}
 
 
+class CachedDbMetricsScraper:
+    """Short-TTL thread-safe cache preventing scrape storms on Primary PostgreSQL."""
+
+    def __init__(self, scraper, *, ttl_seconds: float = 5.0) -> None:
+        self._scraper = scraper
+        self.ttl_seconds = max(0.0, float(ttl_seconds))
+        self._lock = threading.Lock()
+        self._cached_at: float = 0.0
+        self._cached_value: dict[str, Any] | None = None
+
+    def get(self, *, now: float | None = None) -> dict[str, Any]:
+        ts = time.monotonic() if now is None else now
+        if self.ttl_seconds > 0:
+            with self._lock:
+                if self._cached_value is not None and (ts - self._cached_at) < self.ttl_seconds:
+                    return {**self._cached_value, "cached": True}
+        fresh = self._scraper()
+        with self._lock:
+            if fresh.get("ok"):
+                self._cached_value = dict(fresh)
+                self._cached_at = ts
+            return {**fresh, "cached": False}
+
+    def invalidate(self) -> None:
+        with self._lock:
+            self._cached_value = None
+            self._cached_at = 0.0
+
+
 class TokenBucketRateLimiter:
     """In-memory per-client token bucket limiter keyed by credential hash or peer IP."""
 
@@ -195,6 +233,94 @@ class TokenBucketRateLimiter:
             return False, retry_after
 
 
+def _encode_resp(*args: str) -> bytes:
+    parts = [f"*{len(args)}\r\n".encode()]
+    for arg in args:
+        raw = arg.encode("utf-8")
+        parts.append(f"${len(raw)}\r\n".encode() + raw + b"\r\n")
+    return b"".join(parts)
+
+
+def _read_resp_line(sock: socket.socket) -> str:
+    chunks = bytearray()
+    while not chunks.endswith(b"\r\n"):
+        data = sock.recv(1)
+        if not data:
+            raise OSError("Unexpected EOF from Redis")
+        chunks.extend(data)
+    return chunks[:-2].decode("utf-8", errors="replace")
+
+
+class RedisRateLimiter:
+    """Zero-dependency RESP2 distributed fixed-window rate limiter with local fail-open fallback.
+
+    Shares counters atomically across all horizontally scaled API replicas using
+    Redis `INCR` + `PEXPIRE` (per-minute bucket). If Redis is temporarily
+    unavailable, falls back to an in-process `TokenBucketRateLimiter`.
+    """
+
+    def __init__(
+        self,
+        redis_url: str,
+        *,
+        requests_per_minute: float,
+        burst: int,
+        timeout_seconds: float = 0.5,
+        key_prefix: str = "gp:rl:",
+    ) -> None:
+        parsed = urllib.parse.urlparse(redis_url)
+        if parsed.scheme not in {"redis", "tcp"} or not parsed.hostname:
+            raise ValueError("Unsupported Redis URL; expected redis://host:port/db")
+        self.host = parsed.hostname
+        self.port = parsed.port or 6379
+        self.password = parsed.password
+        self.db = int((parsed.path or "/0").lstrip("/") or "0")
+        self.limit = max(1, int(requests_per_minute))
+        self.timeout_seconds = timeout_seconds
+        self.key_prefix = key_prefix
+        self._fallback = TokenBucketRateLimiter(
+            requests_per_minute=requests_per_minute, burst=burst
+        )
+
+    def _redis_incr(self, redis_key: str, window_ms: int) -> tuple[int, int]:
+        with socket.create_connection((self.host, self.port), timeout=self.timeout_seconds) as sock:
+            sock.settimeout(self.timeout_seconds)
+            if self.password:
+                sock.sendall(_encode_resp("AUTH", self.password))
+                auth_reply = _read_resp_line(sock)
+                if not auth_reply.startswith("+"):
+                    raise OSError(f"Redis AUTH failed: {auth_reply}")
+            if self.db:
+                sock.sendall(_encode_resp("SELECT", str(self.db)))
+                sel_reply = _read_resp_line(sock)
+                if not sel_reply.startswith("+"):
+                    raise OSError(f"Redis SELECT failed: {sel_reply}")
+            sock.sendall(_encode_resp("INCR", redis_key))
+            incr_reply = _read_resp_line(sock)
+            if not incr_reply.startswith(":"):
+                raise OSError(f"Redis INCR error: {incr_reply}")
+            count = int(incr_reply[1:])
+            if count == 1:
+                sock.sendall(_encode_resp("PEXPIRE", redis_key, str(window_ms)))
+                _read_resp_line(sock)
+                return count, window_ms
+            sock.sendall(_encode_resp("PTTL", redis_key))
+            ttl_reply = _read_resp_line(sock)
+            ttl_ms = int(ttl_reply[1:]) if ttl_reply.startswith(":") else window_ms
+            return count, max(1000, ttl_ms)
+
+    def allow(self, key: str, *, now: float | None = None) -> tuple[bool, float]:
+        window = int((time.time() if now is None else now) // 60)
+        redis_key = f"{self.key_prefix}{key}:{window}"
+        try:
+            count, ttl_ms = self._redis_incr(redis_key, 60_000)
+            if count <= self.limit:
+                return True, 0.0
+            return False, ttl_ms / 1000.0
+        except OSError:
+            return self._fallback.allow(key)
+
+
 class ObservabilityMiddleware:
     """ASGI middleware combining Prometheus latency/status metrics and optional rate limiting."""
 
@@ -203,7 +329,7 @@ class ObservabilityMiddleware:
         app,
         *,
         registry: MetricsRegistry,
-        limiter: TokenBucketRateLimiter | None = None,
+        limiter: TokenBucketRateLimiter | RedisRateLimiter | None = None,
     ) -> None:
         self.app = app
         self.registry = registry
@@ -257,17 +383,122 @@ class ObservabilityMiddleware:
             self.registry.observe_request(method, path, status_holder[0], time.monotonic() - t0)
 
 
-def default_rate_limiter() -> TokenBucketRateLimiter | None:
-    """Build rate limiter from env (default 600 req/min, burst 120; set 0 to disable)."""
+def default_rate_limiter() -> TokenBucketRateLimiter | RedisRateLimiter | None:
+    """Build rate limiter from env (default 600 req/min, burst 120; set 0 to disable).
+
+    When `GPU_PLATFORM_RATE_LIMIT_REDIS_URL` is configured, uses the distributed
+    Redis limiter so limits apply uniformly across horizontally scaled replicas.
+    """
     rpm = float(os.environ.get("GPU_PLATFORM_RATE_LIMIT_RPM", "600"))
     burst = int(os.environ.get("GPU_PLATFORM_RATE_LIMIT_BURST", "120"))
     if rpm <= 0:
         return None
+    redis_url = os.environ.get("GPU_PLATFORM_RATE_LIMIT_REDIS_URL", "").strip()
+    if redis_url:
+        return RedisRateLimiter(redis_url, requests_per_minute=rpm, burst=burst)
     return TokenBucketRateLimiter(requests_per_minute=rpm, burst=burst)
 
 
-def register_observability_routes(app, registry: MetricsRegistry, uow_factory, run) -> None:
+def register_observability_routes(
+    app,
+    registry: MetricsRegistry,
+    uow_factory,
+    run,
+    *,
+    service=None,
+    token_parser=None,
+    metrics_token: str | None = None,
+    metrics_cache_ttl_s: float | None = None,
+) -> None:
+    ttl = (
+        float(os.environ.get("GPU_PLATFORM_METRICS_CACHE_TTL_S", "5.0"))
+        if metrics_cache_ttl_s is None
+        else float(metrics_cache_ttl_s)
+    )
+    scraper = CachedDbMetricsScraper(
+        lambda: run(lambda: scrape_db_metrics(uow_factory)), ttl_seconds=ttl
+    )
+    app.state.metrics_scraper = scraper
+
     @app.get("/metrics", include_in_schema=False)
-    def prometheus_metrics():
-        snapshot = run(lambda: scrape_db_metrics(uow_factory))
+    def prometheus_metrics(authorization: str | None = Header(default=None)):
+        expected = (
+            os.environ.get("GPU_PLATFORM_METRICS_TOKEN", "").strip()
+            if metrics_token is None
+            else metrics_token.strip()
+        )
+        if expected:
+            provided = (
+                authorization[7:].strip()
+                if authorization and authorization.startswith("Bearer ")
+                else ""
+            )
+            if not hmac.compare_digest(provided, expected):
+                return JSONResponse(
+                    {
+                        "error": {
+                            "code": "Unauthenticated",
+                            "message": "유효한 Metrics Bearer 토큰이 필요합니다.",
+                            "retryable": False,
+                        }
+                    },
+                    status_code=401,
+                    headers={"WWW-Authenticate": "Bearer"},
+                )
+        snapshot = scraper.get()
         return PlainTextResponse(registry.render(snapshot), media_type=PROMETHEUS_CONTENT_TYPE)
+
+    if service is not None and token_parser is not None:
+
+        @app.get("/api/v1/events/stream", include_in_schema=False)
+        def events_stream(
+            project_id: str | None = Query(default=None),
+            interval_s: float = Query(default=3.0, ge=0.2, le=30.0),
+            max_events: int = Query(default=20, ge=1, le=200),
+            authorization: str | None = Header(default=None),
+        ):
+            """Authenticated Server-Sent Events feed of live cluster KPIs and project activity."""
+            credential = token_parser(authorization)
+            me = run(lambda: service.me(credential))
+
+            def _generate() -> Iterator[str]:
+                for idx in range(max_events):
+                    db_snap = scraper.get()
+                    payload: dict[str, Any] = {
+                        "seq": idx + 1,
+                        "timestamp": time.time(),
+                        "subject": me.get("subject") or me.get("id"),
+                        "metrics": {
+                            "active_reservations": int(db_snap.get("active_reservations", 0)),
+                            "unknown_holds": int(db_snap.get("unknown_holds", 0)),
+                            "unknown_hold_microcredits": int(
+                                db_snap.get("unknown_hold_microcredits", 0)
+                            ),
+                            "settled_groups": int(db_snap.get("settled_groups", 0)),
+                            "charged_microcredits": int(db_snap.get("charged_microcredits", 0)),
+                            "db_scrape_ok": bool(db_snap.get("ok")),
+                        },
+                    }
+                    if project_id:
+                        try:
+                            from uuid import UUID
+
+                            pid = UUID(project_id)
+                            usage = run(
+                                lambda project_uuid=pid: service.usage(credential, project_uuid)
+                            )
+                            payload["project_usage"] = usage
+                        except Exception:
+                            pass
+                    yield f"id: {idx + 1}\nevent: snapshot\ndata: {json.dumps(payload, default=str)}\n\n"
+                    if idx + 1 < max_events:
+                        time.sleep(interval_s)
+
+            return StreamingResponse(
+                _generate(),
+                media_type="text/event-stream",
+                headers={
+                    "Cache-Control": "no-cache",
+                    "X-Accel-Buffering": "no",
+                },
+            )
