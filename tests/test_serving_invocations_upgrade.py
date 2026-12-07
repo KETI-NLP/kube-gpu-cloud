@@ -152,7 +152,13 @@ def test_populated_upgrade_preserves_submitted_group_credit_and_invocations(
                 == checksums
             )
             for t, value in before.items():
-                assert query(h, f"SELECT * FROM control.{t} ORDER BY 1") == value
+                after = query(h, f"SELECT * FROM control.{t} ORDER BY 1")
+                if t == "credit_postings":
+                    assert all(row.get("incident_position") is None for row in after)
+                    after = [
+                        {k: v for k, v in row.items() if k != "incident_position"} for row in after
+                    ]
+                assert after == value
             upgraded = query(h, "SELECT * FROM control.serving_invocations")
             assert [
                 {k: v for k, v in i.items() if version >= 39 or k != "response_erased_at"}

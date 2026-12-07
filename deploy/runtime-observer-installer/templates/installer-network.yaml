@@ -32,7 +32,19 @@ spec:
 {{- with .Values.installerAccess }}
 {{- if and .requestUID .releaseSources }}
 {{- $endpoints := lookup "v1" "Endpoints" "default" "kubernetes" }}
+{{- $targets := list }}
 {{- if and $endpoints $endpoints.subsets }}
+{{- range $endpoints.subsets }}
+{{- $addresses := .addresses }}
+{{- range .ports }}{{- if and (eq .name "https") (eq .protocol "TCP") }}
+{{- $port := .port }}
+{{- range $addresses }}
+{{- $targets = append $targets (dict "ip" .ip "port" $port) }}
+{{- end }}{{- end }}{{- end }}{{- end }}
+{{- else if .apiEndpoints }}
+{{- $targets = .apiEndpoints }}
+{{- end }}
+{{- if $targets }}
 {{- range $nodeUID, $sourceUUID := .releaseSources }}
 {{- $sourceHex := replace "-" "" $sourceUUID }}
 ---
@@ -51,14 +63,10 @@ spec:
       gpu-platform.dev/source: {{ $sourceHex | quote }}
   policyTypes: [Egress]
   egress:
-    {{- range $endpoints.subsets }}
-    {{- $addresses := .addresses }}
-    {{- range .ports }}{{- if and (eq .name "https") (eq .protocol "TCP") }}
-    {{- $port := .port }}
-    {{- range $addresses }}
+    {{- range $targets }}
     - to: [{ipBlock: {cidr: {{ printf "%s/%s" .ip (ternary "128" "32" (contains ":" .ip)) | quote }}}}]
-      ports: [{port: {{ $port }}, protocol: TCP}]
-    {{- end }}{{- end }}{{- end }}{{- end }}
+      ports: [{port: {{ .port }}, protocol: TCP}]
+    {{- end }}
 {{- end }}
 {{- end }}
 {{- end }}

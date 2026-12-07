@@ -240,6 +240,7 @@ def prepare_deployment(
     resume_paused_deployment: bool = False,
     preserve_paused_deployment: bool = False,
     isolate_runtime_database_role: bool = False,
+    image_pull_policy: str | None = None,
 ) -> tuple[dict, dict]:
     check(
         type(resume_paused_deployment) is type(preserve_paused_deployment) is bool
@@ -298,6 +299,8 @@ def prepare_deployment(
     desired_spec["replicas"] = replicas
     for field, index, _image in rows:
         desired_spec["template"]["spec"][field][index]["image"] = desired_image
+        if image_pull_policy is not None:
+            desired_spec["template"]["spec"][field][index]["imagePullPolicy"] = image_pull_policy
     if projection is not None:
         desired_spec["template"]["spec"]["initContainers"][0]["command"] = projection["command"]
     desired_spec["template"].setdefault("metadata", {}).setdefault("labels", {})[
@@ -659,6 +662,7 @@ def _paused_evidence(
     *,
     runner,
     expected_spec_sha256,
+    image_pull_policy: str | None = None,
 ):
     """Configuration readback only, NOT CPU/GPU termination or return authority."""
     path = f"/apis/apps/v1/namespaces/{namespace}/deployments/{name}"
@@ -674,6 +678,7 @@ def _paused_evidence(
         release=release,
         manifest_sha256=manifest_sha256,
         preserve_paused_deployment=True,
+        image_pull_policy=image_pull_policy,
     )
     check(summary["desired_spec_sha256"] == expected_spec_sha256, "PilotDeploymentSpecDrift")
     status = deployment.get("status", {})
@@ -894,13 +899,40 @@ def run(args, *, runner=subprocess.run, sleeper=time.sleep) -> dict:
             "v0.718",
             "v0.732",
             "v0.829",
+            "v1.0.0-rc1",
         }
         and args.expected_current_image != args.desired_image
-        and args.desired_image_id.startswith("sha256:")
-        and len(args.desired_image_id) == 71
-        and all(character in "0123456789abcdef" for character in args.desired_image_id[7:])
+        and (
+            (
+                args.desired_image_id.startswith("sha256:")
+                and len(args.desired_image_id) == 71
+                and all(character in "0123456789abcdef" for character in args.desired_image_id[7:])
+            )
+            or (
+                re.fullmatch(
+                    r"127\.0\.0\.1:31547/[a-z0-9/_-]+@sha256:[0-9a-f]{64}",
+                    args.desired_image_id,
+                )
+                is not None
+                and args.desired_image == args.desired_image_id
+            )
+        )
         and 1 <= args.poll_attempts <= 180
         and 0 <= args.poll_interval <= 5,
+        "PilotRolloutInputInvalid",
+    )
+    pull_policy = getattr(args, "image_pull_policy", None)
+    check(
+        pull_policy is None
+        or pull_policy == "Never"
+        or (
+            pull_policy == "IfNotPresent"
+            and re.fullmatch(
+                r"127\.0\.0\.1:31547/[a-z0-9/_-]+@sha256:[0-9a-f]{64}",
+                args.desired_image,
+            )
+            is not None
+        ),
         "PilotRolloutInputInvalid",
     )
     manifest_raw = _regular(Path(args.release_manifest))
@@ -950,6 +982,7 @@ def run(args, *, runner=subprocess.run, sleeper=time.sleep) -> dict:
             resume_paused_deployment=name in resume,
             preserve_paused_deployment=name in preserve,
             isolate_runtime_database_role=isolate,
+            image_pull_policy=pull_policy,
         )
         summaries.append(summary)
         requests.append((name, request, summary))
@@ -998,6 +1031,7 @@ def run(args, *, runner=subprocess.run, sleeper=time.sleep) -> dict:
                             for summary in summaries
                             if summary["name"] == name
                         ),
+                        image_pull_policy=pull_policy,
                     )
                     if row is None:
                         break
@@ -1102,6 +1136,7 @@ def main():
     parser.add_argument("--expected-current-image", required=True)
     parser.add_argument("--desired-image", required=True)
     parser.add_argument("--desired-image-id", required=True)
+    parser.add_argument("--image-pull-policy", choices=("Never", "IfNotPresent"), default=None)
     parser.add_argument("--release", required=True)
     parser.add_argument("--receipt-output")
     parser.add_argument("--poll-attempts", type=int, default=120)

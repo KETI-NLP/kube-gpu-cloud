@@ -79,8 +79,8 @@ def policies(group, binding, *, gateway_name, client_name, dns_pod_labels):
             return {"ipBlock": {"cidr": f"{ip}/{ip.max_prefixlen}"}}
 
         sources = [host(c.frontend_address)]
-        if isinstance(b, ServingControlGatewayBindingV2) and c.controller_peer:
-            peer = c.controller_peer
+        peer = getattr(c, "controller_peer", None)
+        if isinstance(b, ServingControlGatewayBindingV2) and peer:
             require(str(peer.deployment_id) == str(group.get("deployment_id")))
             require(str(peer.scope_id) == str(group["binding"].get("scope_id")))
             require(peer.namespace.name not in (ns, b.namespace.name))

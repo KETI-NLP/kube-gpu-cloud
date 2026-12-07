@@ -31,8 +31,8 @@ def _history(checkpoint, expected, public_key):
     if state["nodeBootID"] != expected["bootID"]:
         raise ValueError("CurrentClaimOrBootChanged")
     history = checkpoint.get("gpuPlatformClaimLifecycles", {}).get(claim, {})
-    key = Ed25519PublicKey.from_public_bytes(bytes.fromhex(public_key))
-    return history, key, (state.get("preparedClaims") or {})
+    verifier = Ed25519PublicKey.from_public_bytes(bytes.fromhex(public_key))
+    return history, verifier, (state.get("preparedClaims") or {})
 
 
 def _event(signed, expected, key, phase, opening_hash=None):

@@ -153,6 +153,7 @@ def replay(events, scope, expected_head):
     job = bodies[9]["response"]["job"]
     match = re.fullmatch(r"/org/freedesktop/systemd1/job/([1-9][0-9]{0,9})", job)
     require(match is not None)
+    assert match is not None
     result = bodies[10]["response"]
     require(
         canonical(result) == canonical(dict(id=int(match[1]), job=job, result="done", unit=parent))

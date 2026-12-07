@@ -24,7 +24,7 @@
 ### 1.3 검증된 실환경 컨테이너 이미지 다이제스트 (2026-12-07)
 | 컴포넌트 | 네임스페이스 | 이미지 및 다이제스트 |
 |---|---|---|
-| Control API / Worker / Scope Worker | `gpu-platform-pilot-release-v0829-r2` | `docker.io/library/gpu-platform-pilot-runtime:placement-preflight-flat-1b631657bd27c642` (`sha256:f370f4b38e75f7edab1dd2ea7206de4572b824ef40bcea040c3ae354a397d440`) |
+| Control API / Worker / Scope Worker (`v1.0.0-rc1`) | `gpu-platform-pilot-release-v0829-r2` | `127.0.0.1:31547/gpu-platform/pilot-runtime@sha256:68dbd6bff61bbef903bfc5bf268f4e13b6db1b01f473a5744723a459780a8e1e` (`release.json` `sha256:2f8408b5e278276d1d9e688e192e828db7ab9ea091f9f79a1f4c48f608561bbc`, CAS 롤아웃 영수증 `e3ef991076d0aa00daaee204a58f1ea073d484277eb43efdf0e031bfaf360b10`) |
 | Pilot OIDC Issuer | `gpu-platform-pilot-release-v0829-r2` | `docker.io/library/gpu-platform-pilot-runtime:local-v0829-operating-ceaac8780d3a` (`sha256:d87aaa67dabfc7c95638880599953053cb85282cf866c4f4b5d93e5d6a021cb8`) |
 | PostgreSQL 16 | `gpu-platform-pilot-release-v0829-r2` | `docker.io/library/postgres:16-alpine` (`sha256:fff3594bf464bea0f502788874403882d8bbbe618b3250f8649e7e42fd118020`) |
 | Serving Gateway / User Serving Worker | `gpu-platform-serving-gateway-v0829-r2` | `docker.io/library/gpu-platform-pilot-runtime:local-v0829-terminal-loss-67e6b3277a95` (`sha256:f4005f7c46327377e00556e0e982f467c0870728a0e92b937cb446da884bf3d2`) |
@@ -45,7 +45,7 @@
 1. **계측기 준비 Job 사전 검증 (`scripts/verify_meter_workload_gate.py`)**
    - 예약 생성 전에 반드시 실행하여 (a) 노드 ServiceAccount에 시스템 네임스페이스 `pods`/`jobs` 생성 권한이 0건임을 `SubjectAccessReview`로 확인하고, (b) 실제 설치 ServiceAccount(`gp-meter-installer-*`)로 승인된 stage Job은 통과(dry-run 허용), 범위 밖 Job·파라미터 누락·위조 요청은 거절(dry-run HTTP 403/422)됨을 입증합니다.
    - `deploy/runtime-observer-installer/templates/workload-access.yaml`은 Kubernetes v1.35 `ValidatingAdmissionPolicy`에서 `v1/PodTemplate` 앵커(`gp-meter-s1-<requestUID>`)를 `paramKind`로 사용하여 `parameterNotFoundAction: Deny`와 `failurePolicy: Fail`을 유지합니다.
-   - `deploy/runtime-observer-installer/templates/installer-network.yaml`은 Canal/Calico post-DNAT 환경에서 승인된 `nri-s1-<sourceHex>-session` Pod만 `default/kubernetes` API 엔드포인트(`10.1.92.12/32:6443`)로 통신하도록 최소 범위 `NetworkPolicy`를 배포합니다.
+   - `deploy/runtime-observer-installer/templates/installer-network.yaml`은 Canal/Calico post-DNAT 환경에서 `default/kubernetes` `Endpoints`를 Helm `lookup`으로 동적 해석(오프라인 렌더링 시 `installerAccess.apiEndpoints` 폴백 지원)하여 승인된 `nri-s1-<sourceHex>-session` Pod만 API 엔드포인트로 통신하도록 최소 범위 `NetworkPolicy`를 배포합니다.
 
 2. **중앙 복구 API 패키징 (`scripts/package_central_recovery_chart.py`)**
    - `deploy/central-recovery/templates/api.yaml`은 64개 Python 런타임 모듈(`gp-central-recovery-*`)과 사고 심사 번들(`gp-central-reviews-*`)을 별도 불변 ConfigMap으로 분리하여 Kubernetes ConfigMap 1 MiB 한도(HTTP 413)를 방지합니다.
@@ -73,7 +73,7 @@
 - `gpu-platform-pilot-system-v0201`의 `bounded` `ResourceQuota` 기준선(`pods=6`, `limits.cpu=5`) 복원
 - 임시 관측기(`gp-meter-*`, `gp-observe-*`) 제거 및 `boundary-observer-*` / `nri-s1-*` ServiceAccount 0건
 - `gp-dra-meter-{amd64,arm64}` 드라이버를 대기 슬롯으로 복귀, 게이트웨이 및 정책 창 기준선 복원
-- 퇴역한 캐시/아카이브 PVC 삭제 및 활성 `LeaderWorkerSet` 0건
+- 퇴역한 캐시/아카이브 PVC는 공식 회수 스크립트(`scripts/cleanup_retired_serving_pvcs.py`, 기본 dry-run / `--apply` 삭제, `Settled`/`Stopped`/`Retired` 및 미마운트·활성 LWS 0건 확인 후 삭제)로 정리하며 활성 `LeaderWorkerSet` 0건을 확인합니다.
 
 ### 2.4 장애 복구 및 사고 처리
 - **제어면 워커 재시작**: `gpu-platform-worker` Pod를 정확한 UID/RV로 삭제·재시작해도 멱등 상태 머신과 append-only 원장 제약으로 중복 차감이 발생하지 않습니다.
@@ -133,14 +133,11 @@
 
 ## 4. 알려진 제한 사항 및 후속 과제 (Known Limitations)
 
-1. **런타임 컨테이너 이미지 재빌드 반영 대기 항목**
-   - `packages/server/src/gpu_platform/transport/credit_schemas.py`의 `EntryView` 수정(`IncidentDisposition` 종류 허용 및 `period_start: datetime | None`)과 `serving_dra_release` / `serving_observations` / `serving_incidents` 개선 사항은 현재 클러스터에서 중앙 복구 오버레이(`gp-central-host-only-recovery` rev 49)로 검증되었습니다. 다음 정식 컨테이너 이미지 빌드(`gpu-platform-pilot-runtime`) 배포 시 라이브 메인 API Pod에서도 `GET /api/v1/credit/entries`의 과거 `IncidentDisposition` 행 조회가 오버레이 없이 기본 제공됩니다.
-2. **보류 중인 과거 사고 신용 보류 (의도적 유지)**
+1. **보류 중인 과거 사고 신용 보류 (의도적 유지)**
    - 원래 4건의 사고 보류(`db5774bb`, `312c9ed2`, `2809c9ab`, `1f2b89c1` = **4,080 µC**, `Unknown`, `finalized=0`)와 미호출/사전연결 재입장 사고 5건(`5,100 µC`, 합계 `9,180 µC`)은 공식 사고 처분 결정 전까지 정책에 따라 의도적으로 유지됩니다. GPU 물리 예약은 재입장 심사를 통해 해제되어 신규 배치에 영향이 없습니다.
-3. **Kubernetes v1.35 VAP `paramKind` 제약 및 Canal Post-DNAT 규칙**
-   - Kubernetes v1.35에서는 `ValidatingAdmissionPolicy`의 `paramKind`가 동적 `ConfigMap`을 직접 참조할 때 informer 갱신 지연으로 HTTP 422가 발생할 수 있어 `v1/PodTemplate` 앵커 방식을 사용합니다.
-   - Canal/Calico CNI는 Service VIP(`10.43.0.1:443`) DNAT 이후 엔드포인트 IP(`10.1.92.12:6443`)에 egress `NetworkPolicy`를 평가하므로, 컨트롤 플레인 IP 변경 시 `installer-network.yaml`의 API 엔드포인트 값을 함께 갱신해야 합니다.
-4. **Longhorn 캐시 디스크 용량 관리 (`ws1-hdd-dev`)**
-   - `workstation1`의 로컬 Longhorn 저장소 여유 공간이 제한적이므로, 퇴역한 배포의 `gp-node-archives-*` 및 `gp-node-prep-*` PVC를 정산 완료 후 정리해야 합니다.
-5. **로컬 `AccessLease` 단기 세션 프로비저닝**
-   - 현재 실환경 파일럿에서는 `AccessLease` 메타데이터 요청·승인·폐기(`Requested -> Approved -> Revoked`) 및 미프로비저닝/폐기 후 발급 거절(`403 ClusterSessionUnavailable`, `403 AccessLeaseUnavailable`)이 검증되었으며, 실제 Kubernetes 단기 세션 토큰 자동 프로비저너 연동은 후속 운영 확장 범위입니다.
+2. **로컬 환경 및 호스트 커널 연구 테스트 제약**
+   - 워크스테이션의 `.venv`(conda Python 3.12)는 `os.pidfd_open`/`os.memfd_create`를 미포함하므로 호스트 커널 회귀 실행 시 Ubuntu 시스템 Python 3.12가 필요하며, 저장소 전체 1,241개 파일 중 호스트 연구용 저수준 커널/RM/Go-fixture 테스트 약 990개 파일은 별도 오프라인 `GOMODCACHE` 및 호스트 커널 환경에서 실행해야 합니다.
+3. **Longhorn 캐시 디스크 용량 관리 (`ws1-hdd-dev`)**
+   - `workstation1`의 로컬 Longhorn 저장소 여유 공간이 제한적이므로, 정산 완료 후 `scripts/cleanup_retired_serving_pvcs.py`를 통해 퇴역 배포의 `gp-node-archives-*` 및 `gp-node-prep-*` PVC를 주기적으로 회수해야 합니다.
+4. **멀티노드 Serving Gateway / OIDC 운영 확장**
+   - `AccessLease` 단기 세션 프로비저닝(`validate_cluster_sessions_live.py`, TTL ≤ 60초, 폐기 시 403/401 무효화)과 `v1.0.0-rc1` 런타임 롤아웃(`EntryView IncidentDisposition` 네이티브 지원 포함)은 실클러스터에서 검증 완료되었으며, 프로덕션 팀 확장 시 외부 IdP(OIDC) 연동 및 다중 레플리카 HA 구성을 추가합니다.

@@ -98,7 +98,9 @@ class CreditExecution:
         if not self.mode(actor.tenant_id)["enabled"]:
             raise Problem("CreditConfigurationMissing", 409, "Credit 집행 설정이 없습니다.")
         serving_project = (
-            w["project_id"] if w["coordinator"] in {"serving-reservation", "serving-lws"} else None
+            w["project_id"]
+            if w.get("coordinator") in {"serving-reservation", "serving-lws"}
+            else None
         )
         if self.uncertain(actor.tenant_id, serving_project=serving_project):
             raise Problem(

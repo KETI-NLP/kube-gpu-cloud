@@ -86,7 +86,7 @@ def main(argv=None):
                 decode_json(private_read(path, MAX_SPOOL + 1048576), "Checkpoint bundle")
                 for path in (args.original, args.successor)
             ]
-            print(json.dumps(verify_reassignment(*bundles, receipts)))
+            print(json.dumps(verify_reassignment(bundles[0], bundles[1], receipts)))
             return
         if args.command == "keygen":
             private, public = generate()

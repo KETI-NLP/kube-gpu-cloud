@@ -59,7 +59,7 @@ def append_transition(box, context, event, before, authority, proof, identity, *
         observed_at=datetime.now(UTC).isoformat(),
         allocation=dict(
             allocation,
-            started_at=opening["allocation"]["started_at"] if closed else stamp,
+            started_at=opening["allocation"]["started_at"] if opening is not None else stamp,
             ended_at=stamp if closed else None,
         ),
         dra=proof,

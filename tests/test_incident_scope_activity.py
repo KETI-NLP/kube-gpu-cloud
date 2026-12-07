@@ -173,7 +173,7 @@ def test_even_resolved_marker_does_not_hide_current_unreleased_exposure(
 def test_new_group_same_scope_is_active_while_old_resolved_group_stays_retired(
     h, scope, resolution_case
 ):
-    next_group(h, resolution_case)
+    next_group(h, resolution_case, False)
     assert active(h, scope) and expire_future(h, scope) is None
 
 

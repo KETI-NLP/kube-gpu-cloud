@@ -724,6 +724,7 @@ def run(
             route_listener = publication.get("route_listener") if publication is not None else None
             if route_listener is not None:
                 check(handoff is not None and fresh is not None)
+                assert fresh is not None
                 check(
                     route_listener["fd"]
                     not in (

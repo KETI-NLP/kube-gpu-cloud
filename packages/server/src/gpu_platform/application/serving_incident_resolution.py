@@ -253,7 +253,7 @@ class ServingIncidentResolutionService:
             },
             "IncidentDriverRevocationRequired",
         )
-        review = dict(
+        decision_review = dict(
             profile="incident-future-allocations/v1",
             incident_id=cut["incident_id"],
             attempt_id=str(g["attempt_id"]),
@@ -263,7 +263,7 @@ class ServingIncidentResolutionService:
             current_identity=cut["current_identity"],
             credit_hold=cut["target"]["credit_hold"],
         )
-        return review, inputs
+        return decision_review, inputs
 
     def read_readmission(self, credential, deployment_id):
         with self.uow() as u:

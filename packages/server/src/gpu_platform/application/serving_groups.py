@@ -547,7 +547,7 @@ class ServingGroupWorker:
                     )
                     changed += 1
                 u.commit()
-            if absence_check is not None:
+            if absence_check is not None and observe_absence is not None:
                 try:
                     absent = observe_absence(group)
                 except Exception:
