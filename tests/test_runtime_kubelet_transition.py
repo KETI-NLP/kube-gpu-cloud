@@ -6,9 +6,12 @@ No kubelet, RKE2 restart, actual node permission or GPU/accounting authority.
 import json
 import os
 import signal
+import socket
 import subprocess
 import sys
+import tempfile
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import ExitStack
 from dataclasses import asdict, replace
 from pathlib import Path
 from types import SimpleNamespace
@@ -19,9 +22,12 @@ from gpu_platform_agent import runtime_kubelet_route as route
 from gpu_platform_agent import runtime_kubelet_transition as module
 from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle, ShimIdentity
 from gpu_platform_agent.runtime_gpu_host_bootstrap import OriginalGPUNodeBootstrap
+from gpu_platform_agent.runtime_kubelet_command import OriginalRouteListener
+from gpu_platform_agent.scoped_runc import DirectoryPin
 from gpu_platform_evidence import canonical, digest
 
 PRODUCTION_ROOT = module.root
+REQUIRE_ROUTE_SOCKET = module.require_route_socket
 
 
 @pytest.fixture
@@ -57,6 +63,7 @@ def case(tmp_path, monkeypatch):
     monkeypatch.setattr(OriginalGPUNodeBootstrap, "current", current)  # TEST HTTP port.
     bootstrap.transport = SimpleNamespace(request=request)
     monkeypatch.setattr(module, "root", lambda: None)  # TEST root approval, not host permission.
+    monkeypatch.setattr(module, "require_route_socket", lambda endpoint: None)
     children, handles = [], []
 
     def child():
@@ -105,9 +112,69 @@ def activate(case):
     return held
 
 
-def test_activate_restore_requires_fresh_process_actual_endpoint_and_Ready(case):
+@pytest.mark.parametrize("path_state", ["missing", "file", "bound"])
+def test_unavailable_socket_keeps_route_and_kubelet_unchanged(case, monkeypatch, path_state):
+    child, held = case.child()
     before = route.snapshot(case.host)
-    activate(case)
+    with (
+        tempfile.TemporaryDirectory(prefix="gp-cri-") as temp,
+        socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as listener,
+    ):
+        path = Path(temp) / "cri.sock"
+        if path_state == "file":
+            path.touch()
+        elif path_state == "bound":
+            listener.bind(str(path))
+        monkeypatch.setattr(
+            module, "require_route_socket", lambda endpoint: REQUIRE_ROUTE_SOCKET(f"unix://{path}")
+        )
+        with pytest.raises(ValueError, match="KubeletRouteSocketUnavailable"):
+            module.activate(case.own, case.bootstrap, held)
+        assert route.snapshot(case.host) == before
+        assert not (case.own / "transition.json").exists()
+        assert not (case.own / "publish-intent.json").exists()
+        assert not (case.own / "activate-signal-intent.json").exists()
+        assert child.poll() is None
+
+
+def test_route_socket_probe_accepts_listening_unix_socket():
+    with (
+        tempfile.TemporaryDirectory(prefix="gp-cri-") as temp,
+        socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as listener,
+    ):
+        path = Path(temp) / "cri.sock"
+        listener.bind(str(path))
+        listener.listen(1)
+        REQUIRE_ROUTE_SOCKET(f"unix://{path}")
+
+
+def test_first_client_can_connect_before_frontend_inherits_listener():
+    with tempfile.TemporaryDirectory(prefix="gp-cri-") as temp, ExitStack() as stack:
+        inputs = {"path": temp + "/cri.sock", "parent_pin": asdict(DirectoryPin.capture(temp))}
+        original = OriginalRouteListener(stack, inputs)
+        client = stack.enter_context(socket.socket(socket.AF_UNIX, socket.SOCK_STREAM))
+        client.settimeout(1)
+        client.connect(inputs["path"])
+        client.sendall(b"first request")
+        worker = OriginalRouteListener(stack, inputs, inherited=original.inherited(inputs))
+        assert worker.socket_pin == original.socket_pin
+        accepted, _ = worker.socket.accept()
+        with accepted:
+            accepted.settimeout(1)
+            assert accepted.recv(32) == b"first request"
+            accepted.sendall(b"first response")
+        assert client.recv(32) == b"first response"
+
+
+@pytest.mark.parametrize("legacy_shared_pidfd_pin", [False, True])
+def test_activate_restore_requires_fresh_process_actual_endpoint_and_Ready(
+    case, monkeypatch, legacy_shared_pidfd_pin
+):
+    before = route.snapshot(case.host)
+    original = activate(case)
+    if legacy_shared_pidfd_pin:
+        pin = module.fd_pin(original.fd)
+        monkeypatch.setattr(module, "fd_pin", lambda _: pin)
     inode = (case.host / route.LEAF).stat().st_ino
     second, held = case.child()
     case.state["endpoint"] = case.endpoint
@@ -317,6 +384,7 @@ v=json.loads(sys.argv[1]);b=object.__new__(OriginalGPUNodeBootstrap);b.declared=
 OriginalGPUNodeBootstrap.current=lambda self:None
 b.transport=SimpleNamespace(request=lambda *a:dict(kubeletconfig=dict(containerRuntimeEndpoint='unix:///TEST/original.sock')))
 m.root=lambda:None
+m.require_route_socket=lambda endpoint:None
 actual=m.signal.pidfd_send_signal
 def die(*a):
  if v['phase']=='after':actual(*a)

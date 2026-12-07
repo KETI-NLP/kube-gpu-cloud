@@ -1,0 +1,191 @@
+{{- $image := required "recovery image is required" .Values.image -}}
+{{- if not (regexMatch "^[^[:space:]@]+@sha256:[a-f0-9]{64}$" $image) -}}
+{{- fail "recovery image must be pinned by digest" -}}
+{{- end -}}
+{{- $target := required "original recovery target is required" .Values.recovery -}}
+{{- $verify := or (hasKey $target "preservedEvidenceSHA") (hasKey $target "closedStream") -}}
+{{- $fence := hasKey $target "fenceOriginal" -}}
+{{- $probe := hasKey $target "probeOriginal" -}}
+{{- $interrupted := hasKey $target "interruptedOriginal" -}}
+{{- $interruptedFence := and $fence (.Values.interruptedFence | default false) -}}
+{{- $interruptedRead := and $interrupted (ne $target.interruptedOriginal.mode "apply") -}}
+{{- if and $fence $probe -}}
+{{- fail "fence and probe must run as separate Jobs" -}}
+{{- end -}}
+{{- $operator := .Values.fenceCredentialSecret | default "" -}}
+{{- $authority := .Values.authorityNamespace | default "" -}}
+{{- if and $fence (not (regexMatch "^gp-recovery-operator-[a-f0-9]{8}$" $operator)) -}}
+{{- fail "the scoped operator Secret is required for an original S1 fence" -}}
+{{- end -}}
+{{- if not (regexMatch "^[a-z0-9][-a-z0-9.]{0,251}[a-z0-9]$" $target.node) -}}
+{{- fail "recovery node must be an exact DNS name" -}}
+{{- end -}}
+{{- if not (regexMatch "^/var/lib/gpu-platform/runtime-pilot-[a-f0-9]{32}$" $target.prefix) -}}
+{{- fail "recovery prefix must be content-addressed" -}}
+{{- end -}}
+{{- if not (regexMatch "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$" $target.nativeAttemptID) -}}
+{{- fail "original attempt ID must be a UUID" -}}
+{{- end -}}
+{{- $journal := printf "%s/state/journal/host/%s" $target.prefix $target.nativeAttemptID -}}
+{{- $entry := .Files.Get "files/preserve.py" -}}
+{{- $loader := .Files.Get "files/load_recovery.py" -}}
+{{- $fenceSource := .Files.Get "files/fence_original.py" -}}
+{{- $probeSource := .Files.Get "files/probe_original.py" -}}
+{{- $command := "import runpy; runpy.run_path(\"/usr/local/share/load_recovery.py\"); runpy.run_path(\"/usr/local/share/preserve.py\", run_name=\"__main__\")" -}}
+{{- $agent := required "package files/incident_host_session_stop.py from the agent source" (.Files.Get "files/incident_host_session_stop.py") -}}
+{{- $inputs := toJson $target -}}
+{{- $moduleFiles := .Files.Glob "modules/*.py" -}}
+{{- $modules := $moduleFiles.AsConfig -}}
+{{- $name := printf "gp-runtime-recovery-%s" (list .Release.Namespace .Release.Name $image $entry $agent $inputs $modules $loader $command $fenceSource $probeSource $operator $authority $interruptedFence | toJson | sha256sum | trunc 16) }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ $name }}
+  namespace: {{ .Release.Namespace }}
+immutable: true
+data:
+  preserve.py: |-
+    {{- $entry | nindent 4 }}
+  load_recovery.py: |-
+    {{- $loader | nindent 4 }}
+  fence_original.py: |-
+    {{- $fenceSource | nindent 4 }}
+  probe_original.py: |-
+    {{- $probeSource | nindent 4 }}
+  incident_host_session_stop.py: |-
+    {{- $agent | nindent 4 }}
+  recovery.json: {{ $inputs | quote }}
+  {{- if $modules }}
+  {{- $modules | nindent 2 }}
+  {{- end }}
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ $name }}
+  namespace: {{ .Release.Namespace }}
+spec:
+  activeDeadlineSeconds: 90
+  backoffLimit: 0
+  template:
+    metadata:
+      labels:
+        gpu-platform.io/recovery-job: {{ $name }}
+    spec:
+      nodeName: {{ $target.node | quote }}
+      {{- if $probe }}
+      runtimeClassName: nvidia
+      {{- end }}
+      hostPID: true
+      automountServiceAccountToken: false
+      restartPolicy: Never
+      securityContext:
+        runAsUser: 0
+        runAsGroup: 0
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: preserve
+          image: {{ $image | quote }}
+          command: ["/bin/sh", "-ec"]
+          args:
+            - |
+              {
+                printf '%s\n' "$(cat /recovery/recovery.json)"
+                cat /recovery/incident_host_session_stop.py
+              } | chroot /host /usr/bin/env -i PATH=/usr/bin:/bin LANG=C.UTF-8 \
+                  {{ printf "%s/python/bin/python" $target.prefix }} -I -B -c '{{ $command }}'
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            {{- if or $interruptedFence (not (or $verify $fence)) }}
+            # The runtime-default AppArmor profile masks another profile's
+            # proc namespace/FD entries, even with CAP_SYS_PTRACE.
+            appArmorProfile: {type: Unconfined}
+            {{- end }}
+            capabilities:
+              drop: ["ALL"]
+              add: ["SYS_CHROOT"{{ if $fence }}, "LINUX_IMMUTABLE", "LEASE"{{ if $interruptedFence }}, "SYS_PTRACE"{{ end }}{{ else if not $verify }}, "SYS_PTRACE"{{ end }}]
+          resources:
+            requests: {cpu: 25m, memory: 32Mi{{ if $probe }}, nvidia.com/gpu: "1"{{ end }}}
+            limits: {cpu: 300m, memory: 128Mi{{ if $probe }}, nvidia.com/gpu: "1"{{ end }}}
+          volumeMounts:
+            - {name: recovery, mountPath: /recovery, readOnly: true}
+            - {name: root, mountPath: /host, readOnly: true}
+            - {name: proc, mountPath: /host/proc, readOnly: true}
+            {{- if $probe }}
+            - {name: device-files, mountPath: /host/dev, readOnly: true}
+            {{- end }}
+            - {name: journal, mountPath: {{ printf "/host%s" $journal | quote }}, readOnly: {{ or $verify $probe $interruptedRead }}}
+            {{- if $probe }}
+            - {name: probe-state, mountPath: {{ printf "/host%s/state" $target.prefix | quote }}}
+            {{- end }}
+            - {name: recovery, mountPath: /host/usr/local/share, readOnly: true}
+            {{- if $fence }}
+            - {name: operator, mountPath: /host/usr/local/etc, readOnly: true}
+            {{- end }}
+      volumes:
+        - name: recovery
+          configMap:
+            name: {{ $name }}
+        - name: root
+          hostPath: {path: /, type: Directory}
+        - name: proc
+          hostPath: {path: /proc, type: Directory}
+        {{- if $probe }}
+        - name: device-files
+          hostPath: {path: /dev, type: Directory}
+        {{- end }}
+        - name: journal
+          hostPath: {path: {{ $journal | quote }}, type: Directory}
+        {{- if $probe }}
+        - name: probe-state
+          hostPath: {path: {{ printf "%s/state" $target.prefix | quote }}, type: Directory}
+        {{- end }}
+        {{- if $fence }}
+        - name: operator
+          secret:
+            secretName: {{ $operator | quote }}
+            defaultMode: 0400
+        {{- end }}
+{{- if or $fence $probe }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ $name }}
+  namespace: {{ .Release.Namespace }}
+spec:
+  podSelector:
+    matchLabels:
+      gpu-platform.io/recovery-job: {{ $name }}
+  policyTypes: ["Egress"]
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: {{ required "authority namespace is required" .Values.authorityNamespace | quote }}
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/component: api
+      ports: [{protocol: TCP, port: 8443}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ $name }}
+  namespace: {{ .Values.authorityNamespace }}
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/component: api
+  policyTypes: ["Ingress"]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: {{ .Release.Namespace | quote }}
+          podSelector:
+            matchLabels:
+              gpu-platform.io/recovery-job: {{ $name }}
+      ports: [{protocol: TCP, port: 8443}]
+{{- end }}

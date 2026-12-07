@@ -1,0 +1,14 @@
+{{- $files := .Files.Glob "modules/*.py" -}}
+{{- if $files }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "runtimeController.moduleName" . }}
+immutable: true
+data:
+  {{- $files.AsConfig | nindent 2 }}
+  {{- range $file, $_ := .Files.Glob "contracts/*.py" }}
+  contract-{{ base $file }}: |
+    {{- $.Files.Get $file | nindent 4 }}
+  {{- end }}
+{{- end }}

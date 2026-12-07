@@ -23,6 +23,9 @@ class ServingEngineProfile(Contract):
     path: str
     ca_sha256: Digest
     tls_server_name: DNSName | None = None
+    readiness_path: Literal["/health/ready"] | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
     issued_at: AwareDatetime
     expires_at: AwareDatetime
 

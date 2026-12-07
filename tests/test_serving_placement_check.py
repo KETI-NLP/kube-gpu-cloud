@@ -6,6 +6,7 @@ from datetime import timedelta
 import pytest
 from fastapi.testclient import TestClient
 from gpu_platform.adapters.postgres.credit_management import CreditManagement
+from gpu_platform.adapters.postgres.serving_incidents import ServingIncidents
 from gpu_platform.adapters.user_serving_catalog import UserServingCatalog
 from gpu_platform.application.serving_placements import ServingPlacementService
 from gpu_platform.domain.models import Problem
@@ -84,6 +85,34 @@ def test_reserved_check_preserves_existing_deadline_and_hold(h, registry_case):
     before = durable(h)
     result = check(h, c, revision=2)
     assert result["expected_reserved_revision"] == result["deployment_revision"] == 2
+    assert durable(h) == before
+
+
+@pytest.mark.parametrize("already_blocked", [True, False])
+def test_placement_check_rejects_quarantined_nodes_without_reservation(
+    h, unreserved, monkeypatch, already_blocked
+):
+    c = unreserved
+    before = durable(h)
+    snapshots = []
+
+    def check_quarantine(_, runtime):
+        assert runtime["cluster_uid"] == c.profile["runtime"]["cluster_uid"]
+        assert {node["uid"] for node in runtime["nodes"]} == {
+            node["uid"] for node in c.profile["runtime"]["nodes"]
+        }
+        snapshots.append(len(c.api.calls))
+        if already_blocked or len(snapshots) == 2:
+            raise Problem("ServingIncidentQuarantined", 409, "fixture")
+
+    monkeypatch.setattr(ServingIncidents, "require_launch_allowed", check_quarantine)
+    with pytest.raises(Problem, match="ServingIncidentQuarantined"):
+        check(h, c)
+    assert snapshots == ([0] if already_blocked else [0, len(c.api.calls)])
+    if already_blocked:
+        assert not c.api.calls
+    else:
+        assert c.api.calls and all(call[0] == "GET" for call in c.api.calls)
     assert durable(h) == before
 
 

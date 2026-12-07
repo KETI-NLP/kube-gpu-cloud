@@ -5,6 +5,7 @@ from uuid import UUID, uuid4
 
 from psycopg.types.json import Jsonb
 
+from gpu_platform.adapters.postgres.reservation_evidence import EFFECTIVE_QUOTA_BUCKETS
 from gpu_platform.domain.accounting import resource_request
 from gpu_platform.domain.execution_window import (
     DEFAULT_START_WINDOW_MS,
@@ -45,7 +46,8 @@ class Policy:
         buckets = []
         for kind, scope_id in scopes:
             row = self.c.execute(
-                "SELECT * FROM control.quota_buckets WHERE tenant_id IS NOT DISTINCT FROM %s AND scope_type=%s AND scope_id=%s",
+                EFFECTIVE_QUOTA_BUCKETS
+                + " WHERE q.tenant_id IS NOT DISTINCT FROM %s AND q.scope_type=%s AND q.scope_id=%s",
                 (None if kind == "physical" else actor.tenant_id, kind, scope_id),
             ).fetchone()
             if row is None:
@@ -163,7 +165,80 @@ class Policy:
         self.check_caps(buckets, spec)
         return buckets
 
-    def admit(self, actor, workload, remaining_ms, *, start_window_ms=DEFAULT_START_WINDOW_MS):
+    def _resource_reuse(self, successor_id, *, replacing_attempt_id=None):
+        """Return only shared buckets of the reviewed original reservation."""
+        rows = self.c.execute(
+            """SELECT bucket_id,sum(cpu)::bigint AS cpu,sum(memory)::bigint AS memory FROM (
+               SELECT b.bucket_id,charged.id,
+                      max(least(charged.cpu,(a.detail->>'cpu_millicores')::bigint)) AS cpu,
+                      max(least(charged.memory,
+                          (d.plan->'resources'->>'memory_bytes_per_node')::bigint *
+                          (d.plan->'resources'->>'nodes_per_group')::bigint *
+                          (d.plan->'resources'->>'replica_groups')::bigint)) AS memory
+               FROM control.serving_deployments d JOIN control.audit a ON a.project_id=d.project_id
+                    AND a.tenant_id=d.tenant_id AND a.detail->>'successor_deployment_id'=d.id::text
+               JOIN control.serving_groups g ON g.id=a.target_id AND g.project_id=d.project_id
+                    AND a.action='user-serving.approve-cpu-reuse:'||g.deployment_id::text
+               JOIN control.reservations r ON r.attempt_id=g.attempt_id AND r.id::text=a.detail->>'reservation_id'
+               JOIN control.reservations charged ON charged.tenant_id=r.tenant_id
+                    AND charged.project_id=r.project_id AND charged.state='Unknown'
+                    AND (charged.id=r.id
+                         OR charged.id::text=a.detail->>'predecessor_reservation_id'
+                         OR (jsonb_typeof(a.detail->'predecessor_reservation_ids')='array'
+                             AND a.detail->'predecessor_reservation_ids' ? charged.id::text))
+               JOIN control.reservation_buckets b ON b.reservation_id=charged.id
+               WHERE d.id=%s AND r.state='Unknown'
+                   AND a.detail->>'profile'='incident-successor-cpu-reuse/v1'
+                   AND (NOT (a.detail ? 'predecessor_reservation_id') OR
+                       (a.detail->>'cpu_millicores')::bigint =
+                           (d.plan->'resources'->>'cpu_millicores_per_node')::bigint *
+                           (d.plan->'resources'->>'nodes_per_group')::bigint *
+                           (d.plan->'resources'->>'replica_groups')::bigint)
+                   AND (
+                       (d.state='Draft' AND %s::uuid IS NULL AND NOT EXISTS (
+                           SELECT 1 FROM control.serving_reservations x WHERE x.deployment_id=d.id
+                       ))
+                       OR (d.state='Reserved' AND NOT EXISTS (
+                           SELECT 1 FROM control.serving_groups sg WHERE sg.deployment_id=d.id
+                       ) AND EXISTS (
+                           SELECT 1 FROM control.serving_reservations x
+                           JOIN control.reservations old ON old.attempt_id=x.attempt_id
+                           WHERE x.deployment_id=d.id AND x.attempt_id=%s AND old.state='Released'
+                       ))
+                   ) GROUP BY b.bucket_id,charged.id) reviewed GROUP BY bucket_id""",
+            (successor_id, replacing_attempt_id, replacing_attempt_id),
+        ).fetchall()
+        return {r["bucket_id"]: (r["cpu"], r["memory"]) for r in rows}
+
+    def cpu_reuse(self, successor_id, *, replacing_attempt_id=None):
+        return {
+            k: v[0]
+            for k, v in self._resource_reuse(
+                successor_id, replacing_attempt_id=replacing_attempt_id
+            ).items()
+        }
+
+    def successor_buckets(self, buckets, successor_id, *, replacing_attempt_id=None):
+        allowance = self._resource_reuse(successor_id, replacing_attempt_id=replacing_attempt_id)
+        result = []
+        for b in buckets:
+            cpu, mem = allowance.get(b["id"], (0, 0))
+            updated = dict(b, reserved_cpu=b["reserved_cpu"] - cpu)
+            if "reserved_memory" in b:
+                updated["reserved_memory"] = b["reserved_memory"] - mem
+            result.append(updated)
+        return result
+
+    def admit(
+        self,
+        actor,
+        workload,
+        remaining_ms,
+        *,
+        start_window_ms=DEFAULT_START_WINDOW_MS,
+        successor_id=None,
+        replacing_attempt_id=None,
+    ):
         # Validate before snapshot, quota or grant effects; never rewrite an old grant.
         window = start_window({"start_window_ms": start_window_ms})
         require_serving_window(workload["spec"].get("kind", "training"), remaining_ms, window)
@@ -175,12 +250,19 @@ class Policy:
         buckets = self.scopes(
             actor, workload["project_id"], workload["spec"], workload["billing_team_id"]
         )
-        locked = []
-        for bucket in buckets:
-            locked.append(
-                self.c.execute(
-                    "SELECT * FROM control.quota_buckets WHERE id=%s FOR UPDATE", (bucket["id"],)
-                ).fetchone()
+        bucket_ids = [bucket["id"] for bucket in buckets]
+        self.c.execute(
+            "SELECT id FROM control.quota_buckets WHERE id=ANY(%s) ORDER BY id FOR UPDATE",
+            (bucket_ids,),
+        ).fetchall()
+        # New statement after the locks: include decisions and reservations
+        # committed by a transaction for which the lock acquisition waited.
+        locked = self.c.execute(
+            EFFECTIVE_QUOTA_BUCKETS + " WHERE q.id=ANY(%s) ORDER BY q.id", (bucket_ids,)
+        ).fetchall()
+        if successor_id is not None:
+            locked = self.successor_buckets(
+                locked, successor_id, replacing_attempt_id=replacing_attempt_id
             )
         request = self.check_caps(locked, workload["spec"])
         if remaining_ms <= 0:
@@ -301,8 +383,8 @@ class Policy:
             raise Problem("NotFound", 404, "수정 가능한 bucket이 없습니다.")
         if row["revision"] != revision:
             raise Problem("RevisionMismatch", 412, "정책 revision이 변경되었습니다.")
-        return self.c.execute(
-            "UPDATE control.quota_buckets SET gpu_cap=%s,cpu_cap=%s,memory_cap=%s,max_elapsed_ms=%s,revision=revision+1 WHERE id=%s RETURNING *",
+        self.c.execute(
+            "UPDATE control.quota_buckets SET gpu_cap=%s,cpu_cap=%s,memory_cap=%s,max_elapsed_ms=%s,revision=revision+1 WHERE id=%s",
             (
                 values["gpu_cap"],
                 values["cpu_cap"],
@@ -310,7 +392,8 @@ class Policy:
                 values["max_elapsed_ms"],
                 bucket_id,
             ),
-        ).fetchone()
+        )
+        return self.c.execute(EFFECTIVE_QUOTA_BUCKETS + " WHERE q.id=%s", (bucket_id,)).fetchone()
 
     def start_expired(self, attempt_id):
         return (

@@ -1,0 +1,61 @@
+{{- $image := required "a digest-pinned bootstrap image is required" .Values.image -}}
+{{- if not (regexMatch "^[^[:space:]@]+@sha256:[a-f0-9]{64}$" $image) -}}
+{{- fail "image must be pinned by manifest digest" -}}
+{{- end -}}
+{{- $attempt := required "a fresh attemptID is required" .Values.attemptID -}}
+{{- if not (regexMatch "^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$" $attempt) -}}
+{{- fail "attemptID must be a canonical UUID" -}}
+{{- end -}}
+{{- $source := .Files.Get "files/prepare.py" -}}
+{{- range $name, $node := required "at least one enrolled node is required" .Values.nodes }}
+{{- if or (not (regexMatch "^[a-z0-9][-a-z0-9.]{0,251}[a-z0-9]$" $name)) (ne $name $node.name) (not (regexMatch "^/var/lib/gpu-platform/runtime-pilot-[a-f0-9]{32}$" $node.prefix)) -}}
+{{- fail "each cache must target an exact installed node and runtime prefix" -}}
+{{- end -}}
+{{- $input := merge (dict "attemptID" $attempt) $node | toJson -}}
+{{- $job := printf "gp-image-cache-%s" (sha256sum (toJson (list $.Chart.Version $.Release.Namespace $.Release.Name $source $image $input $.Values.resources)) | trunc 24) -}}
+{{- $persistent := hasKey $node "storage" -}}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ $job }}
+immutable: true
+data:
+  prepare.py: |
+    {{- $source | nindent 4 }}
+  input.json: {{ $input | quote }}
+{{ if $persistent }}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ $job }}
+  annotations:
+    helm.sh/resource-policy: keep
+spec:
+  accessModes: ["ReadWriteOnce"]
+  storageClassName: {{ required "persistent cache storage.class is required" $node.storage.class | quote }}
+  resources:
+    requests:
+      storage: {{ required "persistent cache storage.size is required" $node.storage.size | quote }}
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: {{ $job }}
+spec:
+  {{- include "gpu-platform-runtime-image-cache.podSpec" (dict "root" $ "name" $name "image" $image "node" $node "job" $job "persistent" $persistent) | nindent 2 }}
+{{ else }}
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ $job }}
+spec:
+  activeDeadlineSeconds: {{ $.Values.activeDeadlineSeconds }}
+  backoffLimit: 0
+  template:
+    spec:
+      {{- include "gpu-platform-runtime-image-cache.podSpec" (dict "root" $ "name" $name "image" $image "node" $node "job" $job "persistent" $persistent) | nindent 6 }}
+{{ end }}
+{{ end }}

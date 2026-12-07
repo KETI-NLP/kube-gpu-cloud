@@ -1,0 +1,115 @@
+{{- $deployment := required "deploymentID required" .Values.deploymentID -}}
+{{- if not (regexMatch "^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$" $deployment) }}{{ fail "invalid deployment ID" }}{{ end -}}
+{{- $ns := .Release.Namespace -}}
+{{- $account := printf "gp-start-%s" $deployment -}}
+{{- $subject := printf "system:serviceaccount:%s:%s" $ns $account -}}
+{{- $pods := .Values.templates -}}
+{{- if ne (len $pods) 2 }}{{ fail "two reviewed node Pod specs required" }}{{ end -}}
+{{- $names := list -}}
+{{- range $node, $spec := $pods -}}
+{{- $templateName := printf "gp-start-%s-%s" $deployment ($node | sha256sum | trunc 8) -}}
+{{- $names = append $names (include "runtimeStart.podName" (dict "templateName" $templateName "spec" $spec)) -}}
+{{- end -}}
+{{- if ne (len (uniq $names)) 2 }}{{ fail "node start Pod names must be distinct" }}{{ end -}}
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: {{ $account }}}
+automountServiceAccountToken: false
+{{ range $node, $spec := $pods }}
+{{- $name := printf "gp-start-%s-%s" $deployment ($node | sha256sum | trunc 8) }}
+{{- $policy := printf "gp-start-%s" (printf "%s/%s" $ns $name | sha256sum | trunc 24) }}
+{{- $podName := include "runtimeStart.podName" (dict "templateName" $name "spec" $spec) }}
+{{- $resident := eq (len $spec.containers) 2 }}
+{{- if or (ne $node $spec.nodeName) (not (or $resident (eq (len $spec.containers) 1))) $spec.hostPID $spec.hostNetwork $spec.hostIPC $spec.initContainers $spec.ephemeralContainers $spec.automountServiceAccountToken }}{{ fail "invalid node request pod" }}{{ end }}
+{{- $c := first $spec.containers }}
+{{- if or (not $spec.securityContext.runAsNonRoot) $c.securityContext.privileged $c.securityContext.allowPrivilegeEscalation (not $c.securityContext.readOnlyRootFilesystem) (ne (toJson $c.securityContext.capabilities.drop) "[\"ALL\"]") $c.securityContext.capabilities.add (not (regexMatch "@sha256:[a-f0-9]{64}$" $c.image)) (ne (toJson $c.command) "[\"python3\",\"-I\",\"-B\",\"/app/report.py\"]") $c.args }}{{ fail "expected fixed read-only identity reporter" }}{{ end }}
+{{- $ownerFlag := dict "name" "GP_RETAIN_PREPARATION" "value" "1" }}
+{{- $shared := dict "name" "node-receipt" "mountPath" "/var/run/node-receipt" }}
+{{- if ne $resident (has $ownerFlag $c.env) }}{{ fail "preparation receipt mode mismatch" }}{{ end }}
+{{- if $resident }}
+{{- $w := index $spec.containers 1 }}
+{{- $want := pick $c "image" "imagePullPolicy" "command" "securityContext" "terminationMessagePath" "terminationMessagePolicy" }}
+{{- $_ := set $want "name" "receipt" }}
+{{- $_ := set $want "env" (list (dict "name" "GP_READ_NODE_RECEIPT" "value" "1")) }}
+{{- $_ := set $want "resources" (dict "requests" (dict "cpu" "5m" "memory" "16Mi") "limits" (dict "cpu" "100m" "memory" "64Mi")) }}
+{{- $_ := set $want "volumeMounts" (list (dict "name" "app" "readOnly" true "mountPath" "/app") (merge (dict "readOnly" true) $shared)) }}
+{{- if or (ne (toJson $want) (toJson $w)) (ne $c.name "report") (not (has $shared $c.volumeMounts)) (not (has (dict "name" "node-receipt" "emptyDir" (dict "medium" "Memory" "sizeLimit" "1Mi")) $spec.volumes)) }}{{ fail "invalid preparation receipt container" }}{{ end }}
+{{- end }}
+{{- $prepClaim := printf "gp-node-prep-%s-%s" $deployment ($node | sha256sum | trunc 8) }}
+{{- range $spec.volumes }}
+{{- if eq .name "node-preparation" }}
+{{- if ne (toJson .) (toJson (dict "name" "node-preparation" "persistentVolumeClaim" (dict "claimName" $prepClaim))) }}{{ fail "expected the dedicated node preparation claim" }}{{ end }}
+{{- $mounts := list }}
+{{- range $c.volumeMounts }}{{ if eq .name "node-preparation" }}{{ $mounts = append $mounts . }}{{ end }}{{ end }}
+{{- if ne (toJson $mounts) (toJson (list (dict "name" "node-preparation" "mountPath" "/var/lib/node-preparation"))) }}{{ fail "unexpected node preparation mount" }}{{ end }}
+{{- $existingUID := get $.Values.existingPreparationClaims $node }}
+{{- if $existingUID }}
+{{- $existing := lookup "v1" "PersistentVolumeClaim" $ns $prepClaim }}
+{{- if or (not $existing) (ne $existing.metadata.uid $existingUID) $existing.metadata.deletionTimestamp (ne $existing.status.phase "Bound") (ne (toJson $existing.spec.accessModes) (toJson (list "ReadWriteOncePod"))) }}{{ fail "existing preparation claim identity or state changed" }}{{ end }}
+{{- else }}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ $prepClaim }}
+  annotations: {helm.sh/resource-policy: keep}
+spec:
+  accessModes: [ReadWriteOncePod]
+  resources:
+    requests: {storage: 32Mi}
+{{- end }}
+{{- else if eq .name "node-archives" }}
+{{- $archiveClaim := printf "gp-node-archives-%s-%s" $deployment ($node | sha256sum | trunc 8) }}
+{{- if ne (toJson .) (toJson (dict "name" "node-archives" "persistentVolumeClaim" (dict "claimName" $archiveClaim "readOnly" true))) }}{{ fail "expected the node-specific read-only archive claim" }}{{ end }}
+{{- $mounts := list }}
+{{- range $c.volumeMounts }}{{ if eq .name "node-archives" }}{{ $mounts = append $mounts . }}{{ end }}{{ end }}
+{{- $direct := dict "name" "node-archives" "mountPath" "/opt/gpu-platform/images" "readOnly" true }}
+{{- $prepared := merge (dict "subPath" "verified") $direct }}
+{{- if not (has (toJson $mounts) (list (toJson (list $direct)) (toJson (list $prepared)))) }}{{ fail "unexpected archive mount" }}{{ end }}
+{{- else if and $resident (eq .name "node-receipt") }}
+{{- else if not (or .configMap .projected) }}{{ fail "unexpected request volume" }}
+{{- end }}{{- end }}
+---
+apiVersion: v1
+kind: PodTemplate
+metadata: {name: {{ $name }}}
+template:
+  metadata:
+    labels: {gpu-platform.dev/original-start: {{ $deployment | quote }}}
+  spec:
+    {{- toYaml $spec | nindent 4 }}
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata: {name: {{ $policy }}}
+spec:
+  failurePolicy: Fail
+  paramKind: {apiVersion: v1, kind: PodTemplate}
+  matchConstraints:
+    resourceRules:
+      - {apiGroups: [""], apiVersions: [v1], operations: [CREATE], resources: [pods], scope: Namespaced}
+  matchConditions:
+    - name: scoped-starter-or-verification
+      expression: >-
+        request.namespace == {{ $ns | quote }} &&
+        (request.userInfo.username == {{ $subject | quote }} ||
+        (request.dryRun == true && object.metadata.name in {{ toJson $names }}))
+  validations:
+    - expression: >-
+        object.metadata.name in {{ toJson $names }} &&
+        (object.metadata.name != {{ $podName | quote }} ||
+        (dyn(object.spec) == dyn(params.template.spec) &&
+        object.metadata.labels == params.template.metadata.labels &&
+        (!has(object.metadata.annotations) || size(object.metadata.annotations) == 0) &&
+        (!has(object.metadata.finalizers) || size(object.metadata.finalizers) == 0) &&
+        (!has(object.metadata.ownerReferences) || size(object.metadata.ownerReferences) == 0)))
+      message: {{ printf "Session request outside approved Pod template %s" $name | quote }}
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata: {name: {{ $policy }}}
+spec:
+  policyName: {{ $policy }}
+  validationActions: [Deny]
+  paramRef: {namespace: {{ $ns | quote }}, name: {{ $name }}, parameterNotFoundAction: Deny}
+{{ end }}

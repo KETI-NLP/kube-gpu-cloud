@@ -456,3 +456,105 @@ def test_option_change_conflicts_and_public_response_never_echoes_args(h):
     assert (
         h.client.get(f"{PATH}/{row['id']}", headers=h.headers).json()["execution_enabled"] is False
     )
+
+
+def test_successor_cpu_allowance_follows_atomic_lws_reservation_replacement(h, monkeypatch):
+    from gpu_platform.application import serving_groups
+    from gpu_platform.application.admission import reserve_resources
+
+    source, binding, runtime, _ = prepare(h)
+    original = group_row(h, source)
+    predecessor = query(
+        h, "SELECT * FROM control.reservations WHERE attempt_id=%s", (original["attempt_id"],)
+    )[0]
+    successor = create(h, key="reviewed-successor").json()
+    unrelated = create(h, key="other-successor").json()
+    query(h, "UPDATE control.reservations SET state='Unknown' WHERE id=%s", (predecessor["id"],))
+    query(
+        h,
+        "UPDATE control.quota_buckets SET cpu_cap=%s,gpu_cap=greatest(gpu_cap,4),"
+        "memory_cap=greatest(memory_cap,%s) WHERE id IN "
+        "(SELECT bucket_id FROM control.reservation_buckets WHERE reservation_id=%s)",
+        (predecessor["cpu"], predecessor["memory"] * 2, predecessor["id"]),
+    )
+    with h.db.uow() as u:
+        actor = u.identity.for_admission(TENANT, ALICE)
+        u.operations.audit(
+            actor,
+            source["project_id"],
+            "user-serving.approve-cpu-reuse:" + source["id"],
+            original["id"],
+            dict(
+                profile="incident-successor-cpu-reuse/v1",
+                successor_deployment_id=successor["id"],
+                reservation_id=str(predecessor["id"]),
+                cpu_millicores=predecessor["cpu"],
+            ),
+        )
+        u.commit()
+    assert reserve(h, unrelated, key="other-denied").status_code == 409
+    first = reserve(h, successor, key="approved-reservation")
+    assert first.status_code == 200, first.text
+    # Omitting the successor during replacement used to reject the already approved CPU.
+    with monkeypatch.context() as previous:
+        previous.setattr(
+            serving_groups,
+            "reserve_resources",
+            lambda u, actor, w, ms, **kwargs: reserve_resources(u, actor, w, ms),
+        )
+        with pytest.raises(Problem, match="QuotaUnavailable"):
+            ServingGroupService(h.db.uow).prepare(
+                h.token, successor["id"], 2, binding, "replace-once", user_runtime=runtime
+            )
+    assert reserve(h, successor, key="approved-reservation").json() == first.json()
+    group = ServingGroupService(h.db.uow).prepare(
+        h.token, successor["id"], 2, binding, "replace-once", user_runtime=runtime
+    )
+    assert group["deployment"]["state"] == "ExecutionPending"
+    assert (
+        query(h, "SELECT state FROM control.reservations WHERE id=%s", (predecessor["id"],))[0][
+            "state"
+        ]
+        == "Unknown"
+    )
+    with h.db.uow() as u:
+        assert not u.policy.cpu_reuse(successor["id"], replacing_attempt_id=original["attempt_id"])
+
+
+def test_cpu_review_moves_only_after_unissued_successor_released(h):
+    source, _, _, _ = prepare(h)
+    group = group_row(h, source)
+    stopped = create(h, key="released-successor").json()
+    next_draft = create(h, key="new-successor").json()
+    action = "user-serving.approve-cpu-reuse:" + source["id"]
+
+    def record_and_check(u, receipt):
+        actor = u.identity.for_admission(TENANT, ALICE)
+        u.operations.audit(actor, source["project_id"], action, group["id"], receipt)
+        assert [
+            r["detail"] for r in u.serving_incidents.current_cpu_reviews(group["id"], action)
+        ] == [receipt]
+        u.commit()
+
+    with h.db.uow() as u:
+        assert not u.serving_incidents.unused_cpu_successor(stopped["id"])
+        record_and_check(u, {"successor_deployment_id": stopped["id"]})
+    query(
+        h,
+        "UPDATE control.quota_buckets SET cpu_cap=cpu_cap*2, gpu_cap=gpu_cap*2, memory_cap=memory_cap*2",
+    )
+    res = reserve(h, stopped, key="reserve-stopped")
+    assert res.status_code == 200, res.text
+    with h.db.uow() as u:
+        assert not u.serving_incidents.unused_cpu_successor(stopped["id"])
+    assert stop(h, stopped, revision=2).status_code == 200
+    with h.db.uow() as u:
+        assert u.serving_incidents.unused_cpu_successor(stopped["id"])
+        assert not u.serving_incidents.unused_cpu_successor(source["id"])
+        record_and_check(
+            u,
+            {
+                "successor_deployment_id": next_draft["id"],
+                "supersedes_deployment_id": stopped["id"],
+            },
+        )

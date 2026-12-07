@@ -70,9 +70,14 @@ def original(whole, monkeypatch):
             receiver.resources.close()
 
 
-def test_original_publication_retains_exact_copies_not_creation_authority(original):
+@pytest.mark.parametrize("mode", [0o700, 0o711])
+def test_original_publication_retains_exact_copies_not_creation_authority(original, mode):
     s = original
     resources = s["resources"]
+    # Only the external runtime directory can be searchable. Keep the
+    # installer's private listener in its separate 0700 directory.
+    origin = os.path.dirname(s["primary"][0].getpeername())
+    os.chmod(origin, mode)
     fd = resources.listener.fileno()
     before = os.fstat(fd)
     with ThreadPoolExecutor(max_workers=1) as pool:
@@ -89,6 +94,18 @@ def test_original_publication_retains_exact_copies_not_creation_authority(origin
     held.close()
     assert os.fstat(fd) == before and resources.kubelet.inspect()
     assert os.path.exists(resources.path)
+
+
+def test_primary_publication_denies_group_writable_directory(original):
+    path = original["primary"][0].getpeername()
+    pins = module.primary_socket_pins(path)
+    os.chmod(os.path.dirname(path), 0o731)
+    try:
+        with pytest.raises(ValueError):
+            module.resource_record(original["resources"])
+        assert original["receiver"].resources is None
+    finally:
+        os.chmod(os.path.dirname(path), pins[0].mode & 0o777)
 
 
 @pytest.mark.parametrize(

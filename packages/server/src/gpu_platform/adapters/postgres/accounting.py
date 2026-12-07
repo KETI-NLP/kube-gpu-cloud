@@ -1,5 +1,6 @@
 from uuid import uuid4
 
+from gpu_platform.adapters.postgres.reservation_evidence import GPU_QUOTA_RELEASED
 from gpu_platform.domain.accounting import duration_ms, month_segments, union_ms
 from gpu_platform.domain.models import Problem
 
@@ -152,7 +153,7 @@ class Accounting:
     def usage(self, actor, project_id):
         # One MVCC snapshot avoids missing/double-counting an interval closed concurrently.
         snapshot = self.c.execute(
-            """WITH observed AS (SELECT clock_timestamp() AS now),
+            f"""WITH observed AS (SELECT clock_timestamp() AS now),
             settled AS (
                 SELECT coalesce(sum(gpu_ms),0) AS gpu,
                        coalesce(sum(cpu_millicore_ms),0) AS cpu,
@@ -169,9 +170,9 @@ class Accounting:
                     WHERE tenant_id=%(tenant)s AND project_id=%(project)s AND ended_at IS NULL
                 ) i
             ), reserved AS (
-                SELECT coalesce(sum(gpu),0) AS gpu,coalesce(sum(cpu),0) AS cpu,
+                SELECT coalesce(sum(gpu) FILTER (WHERE NOT {GPU_QUOTA_RELEASED}),0) AS gpu,coalesce(sum(cpu),0) AS cpu,
                        coalesce(sum(memory),0) AS memory
-                FROM control.reservations
+                FROM control.reservations r
                 WHERE tenant_id=%(tenant)s AND project_id=%(project)s AND state<>'Released'
             )
             SELECT row_to_json(settled) AS settled,row_to_json(provisional) AS provisional,

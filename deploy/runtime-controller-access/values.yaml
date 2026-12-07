@@ -1,0 +1,11 @@
+nodes: []
+workloadNamespace: ""
+productNamespace: ""
+requestName: ""
+runtimeClass: ""
+# Allow management to read this executor and the Kubernetes API Service during preflight.
+executorAccount: ""
+# Pin the exact pre-reservation request before permitting the controller to publish its result.
+s1PublicationRequestUID: ""
+# The optional DRA selector uses the same approved scope and two node boots as S1.
+draSelection: {}

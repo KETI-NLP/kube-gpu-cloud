@@ -1,0 +1,365 @@
+diff --git a/cmd/gpu-kubelet-plugin/checkpoint.go b/cmd/gpu-kubelet-plugin/checkpoint.go
+index a37bbec..d587b20 100644
+--- a/cmd/gpu-kubelet-plugin/checkpoint.go
++++ b/cmd/gpu-kubelet-plugin/checkpoint.go
+@@ -24,6 +24,7 @@ import (
+ )
+ 
+ type Checkpoint struct {
++	Lifecycles map[string]*claimLifecycle `json:"-"`
+ 	// Note: The Checksum below is only associated with the V1 checkpoint
+ 	// (because it doesn't have an embedded one). All future versions have
+ 	// their checksum directly embedded in them to better support
+@@ -35,7 +36,7 @@ type Checkpoint struct {
+ }
+ 
+ func (cp *Checkpoint) ToLatestVersion() *Checkpoint {
+-	latest := &Checkpoint{}
++	latest := &Checkpoint{Lifecycles: cp.Lifecycles}
+ 	switch {
+ 	case cp.V2 != nil:
+ 		latest.V2 = cp.V2
+@@ -59,7 +60,10 @@ func (cp *Checkpoint) MarshalCheckpoint() ([]byte, error) {
+ 	if err := cp.SetChecksumV2(); err != nil {
+ 		return nil, fmt.Errorf("error setting v2 checksum: %w", err)
+ 	}
+-	return json.Marshal(*cp)
++	return json.Marshal(struct {
++		*Checkpoint
++		Lifecycles map[string]*claimLifecycle `json:"gpuPlatformClaimLifecycles,omitempty"`
++	}{cp, cp.Lifecycles})
+ }
+ 
+ func (cp *Checkpoint) SetChecksumV1() error {
+@@ -89,7 +93,15 @@ func (cp *Checkpoint) SetChecksumV2() error {
+ }
+ 
+ func (cp *Checkpoint) UnmarshalCheckpoint(data []byte) error {
+-	return json.Unmarshal(data, cp)
++	wire := struct {
++		*Checkpoint
++		Lifecycles map[string]*claimLifecycle `json:"gpuPlatformClaimLifecycles,omitempty"`
++	}{Checkpoint: cp}
++	if err := json.Unmarshal(data, &wire); err != nil {
++		return err
++	}
++	cp.Lifecycles = wire.Lifecycles
++	return nil
+ }
+ 
+ func (cp *Checkpoint) VerifyChecksum() error {
+diff --git a/cmd/gpu-kubelet-plugin/device_state.go b/cmd/gpu-kubelet-plugin/device_state.go
+--- a/cmd/gpu-kubelet-plugin/device_state.go
++++ b/cmd/gpu-kubelet-plugin/device_state.go
+@@ -19,6 +19,7 @@
+ import (
+ 	"bytes"
+ 	"context"
++	"crypto/ed25519"
+ 	"encoding/json"
+ 	"errors"
+ 	"fmt"
+@@ -289,6 +290,10 @@
+ }
+ 
+ func (s *DeviceState) Prepare(ctx context.Context, claim *resourceapi.ResourceClaim) ([]kubeletplugin.Device, error) {
++	return s.prepareClaim(ctx, claim, lifecycleDirectory)
++}
++
++func (s *DeviceState) prepareClaim(ctx context.Context, claim *resourceapi.ResourceClaim, signingDirectory string) ([]kubeletplugin.Device, error) {
+ 
+ 	if err := s.validateAdminAccessRequest(claim); err != nil {
+ 		return nil, err
+@@ -313,8 +318,34 @@
+ 	// perfectly prepared claim as only partially prepared, which may have
+ 	// negative side effects during Unprepare() (currently a noop in this case:
+ 	// unprepare noop: claim preparation started but not completed).
++	seed, err := prepareSigningSeed(cp, claimUID, claim.Annotations, signingDirectory)
++	if err != nil {
++		return nil, err
++	}
+ 	preparedClaim, exists := cp.V2.PreparedClaims[claimUID]
+ 	if exists && preparedClaim.CheckpointState == ClaimCheckpointStatePrepareCompleted {
++		if seed != nil {
++			// Check the current request's consumer and allocation against the retained original.
++			stored, err := allocationIdentity(cp, claimUID, preparedClaim)
++			if err != nil {
++				return nil, err
++			}
++			requested := preparedClaim
++			requested.Status = claim.Status
++			who, err := allocationIdentity(cp, claimUID, requested)
++			if err != nil {
++				return nil, err
++			}
++			if who != stored {
++				return nil, errors.New("current allocation differs from prepared claim")
++			}
++			if err := verifyPrepared(cp.Lifecycles[claimUID], who, ed25519.NewKeyFromSeed(seed), time.Now()); err != nil {
++				return nil, err
++			}
++			if err := retainClaimOriginal(s.config.DriverPluginPath(), cp, claimUID, true); err != nil {
++				return nil, err
++			}
++		}
+ 		// Make this a noop. Associated device(s) has/ave been prepared by us.
+ 		// Prepare() must be idempotent, as it may be invoked more than once per
+ 		// claim (and actual device preparation must happen at most once).
+@@ -386,17 +417,28 @@
+ 	klog.V(7).Infof("t_prep_ccsf %.3f s", time.Since(tccsf0).Seconds())
+ 
+ 	tucp20 := time.Now()
+-	err = s.updateCheckpoint(ctx, func(cp *Checkpoint) {
++	var committed *Checkpoint
++	err = s.updateCheckpointChecked(ctx, func(cp *Checkpoint) error {
+ 		cp.V2.PreparedClaims[claimUID] = PreparedClaim{
+ 			CheckpointState: ClaimCheckpointStatePrepareCompleted,
+ 			Status:          claim.Status,
+ 			PreparedDevices: preparedDevices,
+ 		}
++		if seed != nil {
++			committed = cp
++			return transition(cp, claimUID, cp.V2.PreparedClaims[claimUID], true, seed, time.Now())
++		}
++		return nil
+ 	})
+ 	if err != nil {
+ 		return nil, fmt.Errorf("unable to update checkpoint: %w", err)
+ 	}
+ 	klog.V(6).Infof("checkpoint updated for claim %v", claimUID)
++	if committed != nil {
++		if err := retainClaimOriginal(s.config.DriverPluginPath(), committed, claimUID, true); err != nil {
++			return nil, err
++		}
++	}
+ 	klog.V(7).Infof("t_prep_ucp2 %.3f s", time.Since(tucp20).Seconds())
+ 
+ 	return preparedDevices.GetDevices(), nil
+@@ -508,6 +550,9 @@
+ 		// Prepare+Checkpoint are done transactionally). Note that
+ 		// claimRef.String() contains namespace, name, UID.
+ 		klog.V(2).Infof("Unprepare noop: claim not found in checkpoint data: %v", claimRef.String())
++		if h := checkpoint.Lifecycles[claimUID]; h != nil && h.Unprepared != nil {
++			return retainClaimOriginal(s.config.DriverPluginPath(), checkpoint, claimUID, false)
++		}
+ 		return nil
+ 	}
+ 
+@@ -570,7 +615,8 @@
+ 	// regular operation, that means we don't leak files. However, upon program
+ 	// start, or periodically, clean up CDI spec directory just in case we're
+ 	// ever missing or failing to delete (a) file(s).
+-	if err := s.cdi.DeleteClaimSpecFile(claimUID); err != nil {
++	cdiErr := s.cdi.DeleteClaimSpecFile(claimUID)
++	if err := cdiErr; err != nil {
+ 		// Just log an error -- if this fails, we still want to proceed
+ 		// attempting to remove the claim from the checkpoint.
+ 		klog.Errorf("unable to delete CDI spec file for claim %s: %s", claimRef.String(), err)
+@@ -579,7 +625,7 @@
+ 	// Mutate checkpoint reflecting that all devices for this claim have been
+ 	// unprepared, by virtue of removing its entry (based on claim UID) from the
+ 	// PreparedClaims map.
+-	err = s.deleteClaimFromCheckpoint(ctx, claimRef)
++	err = s.deleteClaimFromCheckpoint(ctx, claimRef, cdiErr == nil, lifecycleDirectory)
+ 	if err != nil {
+ 		return fmt.Errorf("error deleting claim from checkpoint: %w", err)
+ 	}
+@@ -869,6 +915,13 @@
+ // this is also ensured by the global PU lock -- but this inner lock is
+ // explicit, tested, and can replace the global PU lock if desired.
+ func (s *DeviceState) updateCheckpoint(ctx context.Context, mutate func(*Checkpoint)) error {
++	return s.updateCheckpointChecked(ctx, func(cp *Checkpoint) error {
++		mutate(cp)
++		return nil
++	})
++}
++
++func (s *DeviceState) updateCheckpointChecked(ctx context.Context, mutate func(*Checkpoint) error) error {
+ 	tucp0 := time.Now()
+ 	klog.V(7).Info("acquire cplock (updateCheckpoint)")
+ 	release, err := s.cplock.Acquire(ctx, flock.WithTimeout(10*time.Second))
+@@ -887,7 +940,9 @@
+ 	// `PreparedClaims` map if that field is so far `nil` (so that insertion is
+ 	// always safe). This is also called in the getCheckpoint() helper.
+ 	cp := checkpoint.ToLatestVersion()
+-	mutate(cp)
++	if err := mutate(cp); err != nil {
++		return err
++	}
+ 
+ 	err = s.checkpointManager.CreateCheckpoint(DriverPluginCheckpointFileBasename, cp)
+ 	if err != nil {
+@@ -898,12 +953,23 @@
+ 	return nil
+ }
+ 
+-func (s *DeviceState) deleteClaimFromCheckpoint(ctx context.Context, claimRef kubeletplugin.NamespacedObject) error {
++func (s *DeviceState) deleteClaimFromCheckpoint(ctx context.Context, claimRef kubeletplugin.NamespacedObject, cdiRemoved bool, signingDirectory string) error {
++	var committed *Checkpoint
++	uid := string(claimRef.UID)
+ 	err := s.updateCheckpoint(ctx, func(cp *Checkpoint) {
+-		delete(cp.V2.PreparedClaims, string(claimRef.UID))
++		if cdiRemoved && cp.V2.PreparedClaims[uid].CheckpointState == ClaimCheckpointStatePrepareCompleted {
++			recordClaimReturn(cp, uid, cp.V2.PreparedClaims[uid], signingDirectory)
++			if h := cp.Lifecycles[uid]; h != nil && h.Unprepared != nil {
++				committed = cp
++			}
++		}
++		delete(cp.V2.PreparedClaims, uid)
+ 	})
+ 	if err != nil {
+ 		return fmt.Errorf("unable to update checkpoint: %w", err)
++	}
++	if committed != nil {
++		return retainClaimOriginal(s.config.DriverPluginPath(), committed, uid, false)
+ 	}
+ 	klog.V(6).Infof("Deleted claim from checkpoint: %s", claimRef.String())
+ 	return nil
+diff --git a/deployments/helm/dra-driver-nvidia-gpu/templates/kubeletplugin.yaml b/deployments/helm/dra-driver-nvidia-gpu/templates/kubeletplugin.yaml
+index 7a85cc7..eafcd85 100644
+--- a/deployments/helm/dra-driver-nvidia-gpu/templates/kubeletplugin.yaml
++++ b/deployments/helm/dra-driver-nvidia-gpu/templates/kubeletplugin.yaml
+@@ -16,11 +16,22 @@
+ {{- if .Values.resources.computeDomains.enabled }}
+ {{- include "dra-driver-nvidia-gpu.validateIMEXConfig" . }}
+ {{- end }}
++{{- $nodes := default (dict) .Values.gpuPlatformLifecycleNodes }}
++{{- $signers := dict }}
++{{- if eq (len $nodes) 0 }}{{- $nodes = dict "" (dict) }}{{- end }}
++{{- range $host, $source := $nodes }}
++{{- with $ }}
++{{- if $host }}
++{{- if not (and .Values.resources.gpus.enabled (not .Values.resources.computeDomains.enabled)) }}{{ fail "lifecycle mode requires a GPU-only release" }}{{ end }}
++{{- $secret := required "each node requires a signerSecret" $source.signerSecret }}
++{{- if hasKey $signers $secret }}{{ fail "each node requires its own signerSecret" }}{{ end }}
++{{- $_ := set $signers $secret true }}
++{{- end }}
+ ---
+ apiVersion: apps/v1
+ kind: DaemonSet
+ metadata:
+-  name: {{ include "dra-driver-nvidia-gpu.name" . }}-kubelet-plugin
++  name: {{ include "dra-driver-nvidia-gpu.name" . }}-kubelet-plugin{{ if $host }}-{{ sha256sum $host | trunc 12 }}{{ end }}
+   namespace: {{ include "dra-driver-nvidia-gpu.namespace" . }}
+   labels:
+     {{- include "dra-driver-nvidia-gpu.labels" . | nindent 4 }}
+@@ -28,6 +39,9 @@ spec:
+   selector:
+     matchLabels:
+       {{- include "dra-driver-nvidia-gpu.selectorLabels" (dict "context" . "componentName" "kubelet-plugin") | nindent 6 }}
++      {{- if $host }}
++      gpu-platform.io/dra-node: {{ sha256sum $host | trunc 12 | quote }}
++      {{- end }}
+   {{- with .Values.kubeletPlugin.updateStrategy }}
+   updateStrategy:
+     {{- toYaml . | nindent 4 }}
+@@ -41,6 +55,9 @@ spec:
+       labels:
+         {{- include "dra-driver-nvidia-gpu.templateLabels" . | nindent 8 }}
+         {{- include "dra-driver-nvidia-gpu.selectorLabels" (dict "context" . "componentName" "kubelet-plugin") | nindent 8 }}
++        {{- if $host }}
++        gpu-platform.io/dra-node: {{ sha256sum $host | trunc 12 | quote }}
++        {{- end }}
+     spec:
+       {{- if .Values.kubeletPlugin.priorityClassName }}
+       priorityClassName: {{ .Values.kubeletPlugin.priorityClassName }}
+@@ -252,6 +269,10 @@ spec:
+           timeoutSeconds: 10
+         {{- end }}
+         env:
++        {{- with $source.cancelClaim }}
++        - name: GPU_PLATFORM_CANCEL_CLAIM
++          value: {{ toJson . | quote }}
++        {{- end }}
+         {{- if .Values.kubeletPlugin.metrics.enabled }}
+         # HTTP_ENDPOINT and METRICS_PATH are used to configure the metrics HTTP server.
+         - name: HTTP_ENDPOINT
+@@ -325,6 +346,11 @@ spec:
+         {{- toYaml . | nindent 8 }}
+         {{- end }}
+         volumeMounts:
++        {{- if $host }}
++        - name: gpu-platform-lifecycle
++          mountPath: /run/gpu-platform-dra
++          readOnly: true
++        {{- end }}
+         - name: plugins-registry
+           mountPath: {{ .Values.kubeletPlugin.kubeletRegistrarDirectoryPath | quote }}
+         - name: plugins
+@@ -353,6 +379,18 @@ spec:
+         {{- end }}
+       {{- end }}
+       volumes:
++      {{- if $host }}
++      - name: gpu-platform-lifecycle
++        projected:
++          defaultMode: 0400
++          sources:
++          - secret:
++              name: {{ $source.signerSecret | quote }}
++              items: [{key: seed.hex, path: seed.hex}]
++          - configMap:
++              name: {{ required "claimConfigMap required" $source.claimConfigMap | quote }}
++              items: [{key: claim-uid, path: claim-uid}]
++      {{- end }}
+       - name: plugins-registry
+         hostPath:
+           path: {{ .Values.kubeletPlugin.kubeletRegistrarDirectoryPath | quote }}
+@@ -407,7 +445,12 @@ spec:
+           path: /proc/
+           type: Directory
+       {{- end }}
+-      {{- with .Values.kubeletPlugin.nodeSelector }}
++      {{- $selector := deepCopy (default (dict) .Values.kubeletPlugin.nodeSelector) }}
++      {{- if $host }}
++      {{- if and (hasKey $selector "kubernetes.io/hostname") (ne (get $selector "kubernetes.io/hostname") $host) }}{{ fail "conflicting node selector" }}{{ end }}
++      {{- $_ := set $selector "kubernetes.io/hostname" $host }}
++      {{- end }}
++      {{- with $selector }}
+       nodeSelector:
+         {{- toYaml . | nindent 8 }}
+       {{- end }}
+@@ -420,3 +463,5 @@ spec:
+         {{- toYaml . | nindent 8 }}
+       {{- end }}
+ {{- end }}
++{{- end }}
++{{- end }}
+diff --git a/cmd/gpu-kubelet-plugin/main.go b/cmd/gpu-kubelet-plugin/main.go
+--- a/cmd/gpu-kubelet-plugin/main.go
++++ b/cmd/gpu-kubelet-plugin/main.go
+@@ -84,2 +84,9 @@
+ func main() {
++	if len(os.Args) == 2 && os.Args[1] == "--discover-full-gpu" {
++		if err := discoverFullGPU(); err != nil {
++			fmt.Fprintln(os.Stderr, err)
++			os.Exit(1)
++		}
++		return
++	}
+ 	if err := newApp().Run(os.Args); err != nil {
+diff --git a/cmd/gpu-kubelet-plugin/driver.go b/cmd/gpu-kubelet-plugin/driver.go
+--- a/cmd/gpu-kubelet-plugin/driver.go
++++ b/cmd/gpu-kubelet-plugin/driver.go
+@@ -130,6 +130,10 @@
+ 		useSplitResourceSlices: useSplitSlices,
+ 	}
+ 
++	if err := driver.cancelAtStartup(ctx); err != nil {
++		return nil, err
++	}
++
+ 	opts := []kubeletplugin.Option{
+ 		kubeletplugin.KubeClient(driver.client),
+ 		kubeletplugin.NodeName(config.flags.nodeName),
+@@ -408,6 +412,10 @@
+ 	defer doneInFlight()
+ 	klog.V(6).Infof("t_prep_lock_acq %.3f s", time.Since(t0).Seconds())
+ 
++	if err := rejectCancelledClaim(d.state.config.DriverPluginPath(), string(claim.UID)); err != nil {
++		return kubeletplugin.PrepareResult{Err: err}
++	}
++
+ 	cs := ResourceClaimToString(claim)
+ 	tprep0 := time.Now()
+ 	devs, err := d.state.Prepare(ctx, claim)

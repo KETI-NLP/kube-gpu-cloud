@@ -53,7 +53,8 @@ class OriginalInstallerPort:
         check(type(child) is subprocess.Popen and child.poll() is None)
         check(child.stdin is not None and child.stdout is not None)
         check(not child.text_mode)
-        check(callable(fresh_identity) and type(timeout) in (int, float) and 0 < timeout <= 60)
+        check(fresh_identity is None or callable(fresh_identity))
+        check(type(timeout) in (int, float) and 0 < timeout <= 60)
         self.child, self.fresh_identity, self.timeout = child, fresh_identity, timeout
         self.pid, self.tid = os.getpid(), threading.get_native_id()
         self.stdin, self.stdout = child.stdin, child.stdout
@@ -139,7 +140,7 @@ class OriginalInstallerPort:
     def receive_pending(self):
         """Observation timeout retains the SAME pending request; never resend."""
         self._owner()
-        check(self.pending is not None)
+        check(self.pending is not None and self.pending != "read-s1")
         operation = self.pending
         try:
             answer = self._line()
@@ -225,6 +226,12 @@ class OriginalInstallerPort:
                 type(answer.get("transition")) is dict
                 and type(answer["transition"].get("original_process_exited")) is bool
             )
+        elif operation == "fresh-kubelet":
+            identity(answer.get("identity"))
+        elif operation == "observer-read":
+            check(
+                "result" in answer and (answer["result"] is None or type(answer["result"]) is dict)
+            )
         elif operation == "start":
             check(
                 answer.get("native_ready") is False
@@ -252,7 +259,7 @@ class OriginalInstallerPort:
             )
         elif operation in {"restore", "restore-ready"}:
             check(type(answer.get("transition")) is dict)
-        elif operation == "retire-route":
+        elif operation in {"restore-route", "retire-route"}:
             route = answer.get("route")
             check(type(route) is dict)
             check(
@@ -272,6 +279,10 @@ class OriginalInstallerPort:
             check(False)
 
     def _call(self, operation, **value):
+        self._send(operation, **value)
+        return self.receive_pending()
+
+    def _send(self, operation, **value):
         self._owner()
         check(self.pending is None and self.child.poll() is None)
         packet = canonical(dict(operation=operation, **value)) + b"\n"
@@ -296,7 +307,40 @@ class OriginalInstallerPort:
                     continue
         finally:
             os.set_blocking(fd, blocking)  # borrowed descriptor policy restored
-        return self.receive_pending()
+
+    def replay_s1(self, original):
+        """Ask the original owner to recheck its handles and return the first wire."""
+        self._owner()
+        check(type(original) is bytes and self.child.poll() is None)
+        if self.pending is None:
+            self._send("read-s1")
+        check(self.pending == "read-s1")
+        try:
+            wire, reply = self._line_with_raw()
+            diagnostic = None
+            if wire == original:
+                check(self.child.poll() is None)
+            else:
+                check(
+                    type(reply) is dict
+                    and reply.get("event") == "OriginalFirstInstaller"
+                    and reply.get("operation") == "read-s1"
+                    and reply.get("authority") is False
+                    and reply.get("failed") is True
+                    and reply.get("same_originals_retained") is True
+                )
+                diagnostic = reply.get("failure_diagnostic")
+                if diagnostic is not None:
+                    validate_failure_diagnostic(diagnostic)
+        except TimeoutError:
+            raise  # Read the same pending command on the next call.
+        except Exception:
+            self.transport_rejected = True
+            raise
+        self.pending = None
+        if wire != original:
+            raise OriginalInstallerOperationRejected("read-s1", diagnostic)
+        return wire
 
     def _once(self, operation, **value):
         self._owner()
@@ -306,7 +350,10 @@ class OriginalInstallerPort:
 
     def _fresh(self):
         self._owner()
-        value = self.fresh_identity()
+        if self.fresh_identity is None:
+            value = self._call("fresh-kubelet")["identity"]
+        else:
+            value = self.fresh_identity()
         self._owner()
         identity(value)  # same existing identity shape; remote opens/rechecks actual fresh pidfd
         return value
@@ -318,6 +365,11 @@ class OriginalInstallerPort:
             and type(answer.get("frontend_attempted")) is bool
         )
         return answer
+
+    def read_observer(self, request):
+        self._owner()
+        check(self.fresh_identity is None)
+        return self._call("observer-read", request=request)["result"]
 
     def bind(self, member):
         answer = self._once("bind", member=member)
@@ -382,6 +434,7 @@ class OriginalInstallerPort:
         return answer
 
     def restore(self):
+        self._once("restore-route")
         return self._once("restore", identity=self._fresh())
 
     def retire_unstarted_route(self):

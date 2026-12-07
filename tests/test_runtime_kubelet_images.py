@@ -19,6 +19,7 @@ import pytest
 from gpu_platform_agent import runtime_kubelet_images as module
 from gpu_platform_agent import runtime_kubelet_manager as manager_module
 from gpu_platform_agent.runtime_gpu_host_execution import OriginalGPUHostExecution
+from gpu_platform_agent.runtime_kubelet_fd_custody import OriginalFrontendStartupRejected
 from gpu_platform_agent.runtime_sandbox_image import SandboxImageError
 from test_runtime_image import make_archive
 from test_runtime_kubelet_manager import bound as bound
@@ -371,21 +372,29 @@ def test_unknown_image_only_TERM_is_not_retried_or_interpreted_as_exit(child, mo
         child.child.wait(5)
 
 
+@pytest.mark.parametrize("reject_before_publication", [False, True])
 def test_same_prepared_child_is_used_by_original_manager_and_real_SCM(
-    managed, child, monkeypatch, tmp_path
+    managed, child, monkeypatch, tmp_path, reject_before_publication
 ):
     # Same explicit TEST first-envelope seam as the existing metadata suite;
     # native writes/GPU/central authority are not supplied by this fixture.
     old = managed["manager"]
+    os.chmod(os.path.dirname(managed["primary"][0].getpeername()), 0o711)
     assert manager_module._BOOTSTRAP != module._BOOTSTRAP
     # The child above has already imported the fixed product. Install the TEST
     # seam in its original bootstrap instead, before preparing a NEW fixture.
     child.close()
+    test_envelope = (
+        "def fail(_): raise ValueError('TEST private rejection detail')\n"
+        "TEST_first._validate_launch_envelope=fail\n"
+        if reject_before_publication
+        else "TEST_first._validate_launch_envelope=lambda _:None\n"
+    )
     bootstrap = module._BOOTSTRAP.replace(
         "from gpu_platform_agent.runtime_kubelet_images import serve_child",
         "from gpu_platform_agent import runtime_kubelet_command as TEST_first\n"
-        "TEST_first._validate_launch_envelope=lambda _:None\n"
-        "from gpu_platform_agent.runtime_kubelet_images import serve_child",
+        + test_envelope
+        + "from gpu_platform_agent.runtime_kubelet_images import serve_child",
     )
     monkeypatch.setattr(module, "_BOOTSTRAP", bootstrap)
     value = module.PreparedKubeletChild(json.loads(child.raw))
@@ -418,6 +427,20 @@ def test_same_prepared_child_is_used_by_original_manager_and_real_SCM(
             return original_pidfd_open(pid, flags)
 
         monkeypatch.setattr(manager_module.os, "pidfd_open", no_reopen)
+        if reject_before_publication:
+            with pytest.raises(OriginalFrontendStartupRejected) as caught:
+                manager.start()
+            diagnostic = caught.value.diagnostic
+            assert diagnostic["error_type"] == "ValueError"
+            assert diagnostic["authority"] is False
+            assert any(loc["component"] == "kubelet-command" for loc in diagnostic["locations"])
+            assert "private rejection detail" not in json.dumps(diagnostic)
+            assert manager.resources is None and manager.native_receiver.held is None
+            assert manager.child is original and manager.observe(milliseconds=5000)
+            assert not Path(old.value["listener"]["path"]).exists()
+            with pytest.raises(ValueError):
+                manager.start()
+            return
         held = manager.start()
         assert manager.child is original and value.run_attempted and held is manager.resources
         assert module.file_identity(os.fstat(manager.raw_pidfd)) == module.file_identity(

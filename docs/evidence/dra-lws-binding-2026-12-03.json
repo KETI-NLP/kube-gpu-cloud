@@ -1,0 +1,35 @@
+{
+  "observed_at": "2026-12-03T08:31:07.569424+00:00",
+  "helm_release": "gp-central-host-only-recovery",
+  "helm_revision": 13,
+  "available_api_replicas": 1,
+  "immutable_configmap": "gp-central-recovery-d2509dcb8d2be2cb",
+  "verified_module_mounts": 36,
+  "nodes": {
+    "workstation1": {
+      "ready": true,
+      "nvidia_allocatable": "1"
+    },
+    "spark-6bd6": {
+      "ready": true,
+      "nvidia_allocatable": "1"
+    }
+  },
+  "server_dry_run": [
+    "LeaderWorkerSet",
+    "ResourceClaimTemplate",
+    "ResourceQuota",
+    "LimitRange"
+  ],
+  "incident": {
+    "checked_at": "2026-12-03T08:30:26.505501+00:00",
+    "state": "AwaitingFencing",
+    "blocked": true,
+    "release": false,
+    "held": "1020",
+    "finalized": "0",
+    "review_blocker": "IncidentOriginalOperatingHistoryRequired"
+  },
+  "new_lws_executed": false,
+  "actual_usage_settled": false
+}

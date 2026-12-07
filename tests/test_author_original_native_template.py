@@ -334,3 +334,70 @@ def test_explicit_architecture_CDI_and_only_leader_TLS_slot(authoring, architect
     assert len(names) == (2 if architecture == "arm64" else 1)
     assert ("k8s.device-plugin.nvidia.com/mofed=all" in names) == (architecture == "arm64")
     assert all("/infiniband" not in m["destination"] for m in result["execution"]["gpu"]["mounts"])
+
+
+@pytest.mark.parametrize(
+    "fault", [None, "scope", "boot", "attempt", "retained", "socket-attempt", "socket-mode"]
+)
+def test_scope_input_binds_only_new_attempts(authoring, fault):
+    source = copy.deepcopy(authoring)
+    source["profile"] = module.SCOPED_INPUT
+    first = next(iter(source["nodes"].values()))
+    runtime = first["placement"]["runtime"]
+    request = dict(
+        deployment_id=first["placement"]["deployment_id"],
+        scope_id=runtime["scope_id"],
+        cluster_uid=runtime["cluster_uid"],
+        namespace_uid=runtime["namespace"]["uid"],
+        nodes={},
+        attempts={},
+    )
+    allocations = {}
+    source["cri_socket_observations"] = {}
+    for row in source["rows"]:
+        node = source["nodes"][row["name"]]
+        target = node["target"]
+        uid = target["node_uid"]
+        request["nodes"][uid] = target["boot_id"]
+        target.update(server=node["native"]["server"], ca_sha256=node["native"]["ca_sha256"])
+        request["attempts"][uid] = node.pop("attempt_id")
+        node["first"]["primary_endpoint"] = "/run/k3s/containerd/containerd.sock"
+        source["cri_socket_observations"][row["name"]] = dict(
+            node_uid=uid,
+            boot_id=target["boot_id"],
+            attempt_id=request["attempts"][uid],
+            job_uid=str(uuid4()),
+            pod_uid=str(uuid4()),
+            pin=dict(device=1, inode=42, owner=0, group=0, mode=0o140660),
+        )
+        allocations[uid] = node["authoring"].pop("allocation_id")
+        row["expected"].pop("attempt_id")
+        row["plan"].pop("attempt_id")
+    if fault == "scope":
+        request["scope_id"] = str(uuid4())
+    elif fault == "boot":
+        request["nodes"][uid] = str(uuid4())
+    elif fault == "attempt":
+        request["attempts"][uid] = next(v for k, v in request["attempts"].items() if k != uid)
+    elif fault == "retained":
+        node["attempt_id"] = request["attempts"][uid]
+    elif fault == "socket-attempt":
+        source["cri_socket_observations"][row["name"]]["attempt_id"] = str(uuid4())
+    elif fault == "socket-mode":
+        source["cri_socket_observations"][row["name"]]["pin"]["mode"] = 0o100660
+    before = canonical(source)
+    if fault:
+        with pytest.raises(ValueError):
+            module.bind_reviewed_attempts(source, request, allocations)
+    else:
+        first = module.bind_reviewed_attempts(source, request, allocations)
+        assert first == module.bind_reviewed_attempts(source, request, allocations)
+        for row in first["rows"]:
+            uid = row["expected"]["node_uid"]
+            assert first["nodes"][row["name"]]["first"]["primary_path_pin"]["inode"] == 42
+            assert (
+                row["plan"]["attempt_id"]
+                == first["nodes"][row["name"]]["attempt_id"]
+                == request["attempts"][uid]
+            )
+    assert canonical(source) == before

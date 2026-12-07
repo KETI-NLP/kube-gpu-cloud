@@ -1,0 +1,68 @@
+{{- with .Values.installerAccess }}
+{{- with .releaseSources }}
+{{- $access := $.Values.installerAccess }}
+{{- $account := printf "gp-meter-install-%s" $access.requestUID }}
+{{- $policy := printf "gp-meter-history-%s" $access.requestUID }}
+{{- $subject := printf "system:serviceaccount:%s:%s" $.Release.Namespace $account }}
+{{- if ne (len .) 2 }}{{ fail "two release sources required" }}{{ end }}
+{{- $names := list }}
+{{- $records := list }}
+{{- range $node, $uid := $access.nodes }}
+{{- $source := required "missing node source" (get $access.releaseSources $uid) }}
+{{- if not (regexMatch "^[a-f0-9]{8}-[a-f0-9]{4}-5[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$" $source) }}{{ fail "invalid request-scoped source" }}{{ end }}
+{{- $name := printf "gp-observe-%s" (replace "-" "" $source) }}
+{{- if has $name $names }}{{ fail "observer releases must be distinct" }}{{ end }}
+{{- $names = append $names $name }}
+{{- $records = append $records (printf "sh.helm.release.v1.%s.v1" $name) }}
+{{- end }}
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata: {name: {{ $policy }}}
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - {apiGroups: [""], apiVersions: [v1], resources: [configmaps], operations: [CREATE, UPDATE, DELETE]}
+  matchConditions:
+    - name: installer-in-trial-workspace
+      expression: 'request.userInfo.username == {{ $subject | quote }} && request.namespace == {{ $access.workspace | quote }}'
+  validations:
+    - expression: >-
+        request.operation in ['CREATE', 'UPDATE'] &&
+        object.metadata.name in {{ $records | toJson }} &&
+        has(object.metadata.labels) && object.metadata.labels.owner == 'helm' &&
+        object.metadata.labels.name in {{ $names | toJson }} &&
+        object.metadata.name == 'sh.helm.release.v1.' + object.metadata.labels.name + '.v1' &&
+        object.metadata.labels.version == '1' &&
+        (!has(object.metadata.ownerReferences) || size(object.metadata.ownerReferences) == 0) &&
+        (!has(object.metadata.finalizers) || size(object.metadata.finalizers) == 0) &&
+        has(object.data) && size(object.data) == 1 && 'release' in object.data &&
+        (!has(object.binaryData) || size(object.binaryData) == 0)
+      message: "Only the first Helm record of the two approved observers may be written"
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata: {name: {{ $policy }}}
+spec:
+  policyName: {{ $policy }}
+  validationActions: [Deny]
+{{- if $access.enableReleaseStorage }}
+{{- $live := required "install the release policy before granting storage access" (lookup "admissionregistration.k8s.io/v1" "ValidatingAdmissionPolicy" "" $policy) }}
+{{- $bound := required "release policy not bound" (lookup "admissionregistration.k8s.io/v1" "ValidatingAdmissionPolicyBinding" "" $policy) }}
+{{- if or $live.metadata.deletionTimestamp $bound.metadata.deletionTimestamp (ne $bound.spec.policyName $policy) (ne (toJson $bound.spec.validationActions) (toJson (list "Deny"))) (ne $live.spec.failurePolicy "Fail") (ne (int $live.status.observedGeneration) (int $live.metadata.generation)) }}{{ fail "release policy not active" }}{{ end }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: {{ $policy }}, namespace: {{ $access.workspace }}}
+rules:
+  - {apiGroups: [""], resources: [configmaps], verbs: [list, create]}
+  - {apiGroups: [""], resources: [configmaps], resourceNames: {{ $records | toJson }}, verbs: [get, update]}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: {{ $policy }}, namespace: {{ $access.workspace }}}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: {{ $policy }}}
+subjects: [{kind: ServiceAccount, name: {{ $account }}, namespace: {{ $.Release.Namespace }}}]
+{{- end }}
+{{- end }}
+{{- end }}

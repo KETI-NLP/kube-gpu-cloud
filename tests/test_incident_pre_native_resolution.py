@@ -184,6 +184,104 @@ def resolve(h, f, key="final"):
     return f.resolver.resolve(h.bob, f.row["id"], f.decision, f.revision, key)
 
 
+@pytest.mark.parametrize("ticket_consumed", [False, True])
+def test_prepared_maintenance_does_not_require_reboot_until_ticket_consumed(
+    h, final, tmp_path, monkeypatch, ticket_consumed
+):
+    from gpu_platform.application.serving_incident_maintenance import (
+        ServingIncidentMaintenanceService,
+    )
+    from gpu_platform.application.serving_incident_reboot import ServingIncidentRebootService
+    from gpu_platform_agent import incident_maintenance as native
+    from gpu_platform_evidence import incident_maintenance as contract
+    from test_incident_maintenance import snapshot
+
+    f = final
+    current = ServingIncidentService(h.db.uow).read(h.operator, f.row["id"])
+    incident = current["incident"]
+    candidates = current["target"]["registered_device_scope"]["candidates"]
+    checkpoints = []
+    bindings = []
+    monkeypatch.setattr(native, "host_snapshot", snapshot)
+    for n, (candidate, key) in enumerate(zip(candidates, f.keys, strict=True)):
+        binding = dict(
+            profile=contract.PROFILE,
+            incident_id=incident["id"],
+            request_sha256=digest(incident),
+            cluster_uid=current["target"]["cluster_uid"],
+            node_uid=candidate["node_uid"],
+            before_boot_id=candidate["boot_id"],
+            devices=sorted(candidate["device_uuids"]),
+        )
+        with native.IncidentMaintenance(
+            tmp_path / f"maintenance-{n}", binding, key, create=True
+        ) as journal:
+            checkpoints.append(journal.before())
+        bindings.append(binding)
+    maintenance = ServingIncidentMaintenanceService(h.db.uow)
+    prepared = maintenance.prepare(
+        h.operator,
+        f.row["id"],
+        dict(
+            incident_id=incident["id"],
+            request_sha256=digest(incident),
+            plan_sha256=current["plan_sha256"],
+            impact_sha256="e" * 64,
+            checkpoints=checkpoints,
+            reason="TEST retain signed before checkpoints only",
+        ),
+        f.revision,
+        "prepare-same-boot",
+    )
+
+    def reboot_request():
+        with native.IncidentMaintenance(
+            tmp_path / "maintenance-0", bindings[0], f.keys[0]
+        ) as journal:
+            dispatch = journal.arm(lambda: maintenance.read(h.operator, f.row["id"]))
+        return dict(
+            maintenance_id=prepared["id"],
+            receipt_sha256=digest(prepared),
+            impact_sha256=prepared["impact_sha256"],
+            node_uid=bindings[0]["node_uid"],
+            systemctl_sha256="a" * 64,
+            journal=dispatch,
+            nonce=str(uuid4()),
+            reason="TEST ticket with no hardware effect",
+        )
+
+    def consume(request):
+        return ServingIncidentRebootService(h.db.uow).consume(
+            h.operator,
+            f.row["id"],
+            request,
+            f.revision,
+            "same-boot-ticket",
+        )
+
+    values = reboot_request()
+    before = accounting(h)
+    if ticket_consumed:
+        assert consume(values)["ticket_issued"]
+        with pytest.raises(Problem):
+            f.resolver.read(h.bob, f.row["id"])
+        assert accounting(h) == before
+        return
+
+    cut = f.resolver.read(h.bob, f.row["id"])
+    assert cut["cut"]["undispatched_maintenance_sha256"] == digest(prepared)
+    with pytest.raises(Problem):
+        resolve(h, f)  # The previous review digest did not bind the plan.
+    f.decision["resolution_sha256"] = cut["resolution_sha256"]
+    answer = resolve(h, f)
+    assert answer["device_reaccepted"] and not answer["kernel_transition_verified"]
+    historical = maintenance.read(h.operator, f.row["id"])
+    assert historical["maintenance"] == prepared and historical["historical_receipt"]
+    assert not historical["maintenance_current"]
+    with pytest.raises(Problem):
+        consume(values)
+
+
 @pytest.mark.parametrize("reviewed", [True, False])
 def test_retained_three_record_originals_can_only_extend_exact_fourth_record(
     h, sample, originals, reviewed

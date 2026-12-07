@@ -863,9 +863,13 @@ def test_bounded_progress_real_sequence_graph_and_cpu_pipes_keep_all_ready_barri
     assert first["frontend_requested"] and not first["physical_or_accounting_authority"]
     assert driver.sequence.phase == "frontend-started"
     assert events.count("prepare") == 1
-    # One full fresh check immediately before EACH effect, no duplicate first
-    # barrier. A prior Pending poll adds one read but can never authorize bind.
-    assert events.count("fresh-ready") == (6 if initially_ready else 7)
+    # Each bind and activation rechecks the observer. The CRI handoff then
+    # proceeds directly while the replacement kubelet is waiting for it.
+    assert events.count("fresh-ready") == (4 if initially_ready else 5)
+    for uid in starts:
+        for operation in ("bind", "activate"):
+            assert events[events.index((operation, uid)) - 1] == "fresh-ready"
+        assert events[events.index(("start", uid)) - 1] == ("observe_activation", uid)
     assert driver.sequence.activated == driver.sequence.started == set(starts)
     driver.rollback()
     driver.close()

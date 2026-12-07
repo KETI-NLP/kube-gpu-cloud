@@ -66,7 +66,17 @@ def public_only(value):
             public_only(item)
 
 
-def assemble_node(value, *, observed_at, remote_root=False):
+def preparation_handler(runtime, *, node_owned):
+    selected = runtime["runtime_class"]
+    if selected["handler"] == "nvidia":
+        # This template describes the installer's private preparation daemon.
+        # Only the controller dispatches the workload via the registered NVIDIA class.
+        check(node_owned and selected["object"]["name"] == "nvidia")
+        return "gpu-platform"
+    return selected["handler"]
+
+
+def assemble_node(value, *, observed_at, remote_root=False, node_owned=False):
     """Pure join of separately authored facts, template and placement.
 
     The explicit new attempt determines only its private SSH stage. No path,
@@ -107,7 +117,7 @@ def assemble_node(value, *, observed_at, remote_root=False):
     template = prepare_template(value["template"], remote_root=remote_root)
     check(
         template["prefix"] == first["prefix"]
-        and template["handler"] == runtime["runtime_class"]["handler"]
+        and template["handler"] == preparation_handler(runtime, node_owned=node_owned)
     )
     execution = template["execution"]
     check(
@@ -173,6 +183,8 @@ def assemble_node(value, *, observed_at, remote_root=False):
             )
         },
     )
+    if "primary_path_pin" in first:
+        result["primary_path_pin"] = frame.selected_primary_socket(first)["pin"]
     # Reuse full existing image/config/transport/code validation. The result is
     # an uncredentialed declaration, NOT a complete runnable bootstrap packet.
     check(frame.first_runtime_config(result) == base64.b64decode(template["runtime_config_base64"]))
@@ -180,22 +192,29 @@ def assemble_node(value, *, observed_at, remote_root=False):
     return result
 
 
-def assemble_pair(value, *, observed_at, remote_root=False, host_relay=False):
+def assemble_pair(value, *, observed_at, remote_root=False, host_relay=False, starter_subject=None):
     value = json.loads(canonical(value))
     shape(value, "profile rows nodes")
     check(value["profile"] == PROFILE and type(value["nodes"]) is dict)
     public_only(value)
     inputs = {
-        name: assemble_node(v, observed_at=observed_at, remote_root=remote_root)
+        name: assemble_node(
+            v,
+            observed_at=observed_at,
+            remote_root=remote_root,
+            node_owned=host_relay and starter_subject is not None,
+        )
         for name, v in value["nodes"].items()
     }
     check(all(name == v["target"]["node"] for name, v in inputs.items()))
-    check(
-        all(
-            row["expected"]["executor_subject"] == inputs[row["name"]]["expected_subject"]
-            for row in value["rows"]
-        )
-    )
+    for row in value["rows"]:
+        node = inputs[row["name"]]
+        if starter_subject is None:
+            check(row["expected"]["executor_subject"] == node["expected_subject"])
+        else:
+            check(host_relay and node["expected_subject"] == starter_subject)
+            check(starter_subject != node["executor_subject"])
+            check(row["expected"]["executor_subject"] == node["executor_subject"])
     rows = bind_rows(value["rows"], inputs, host_relay=host_relay)
     profiles = [v["placement"] for v in value["nodes"].values()]
     check(len(profiles) == 2 and profiles[0] == profiles[1])

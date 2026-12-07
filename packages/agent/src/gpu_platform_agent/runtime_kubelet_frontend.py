@@ -10,6 +10,7 @@ import os
 import select
 import signal
 import socket
+import stat
 import struct
 import subprocess
 import threading
@@ -21,8 +22,15 @@ from gpu_platform_agent.oci_deadline import bounded_read
 from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle, ShimIdentity
 from gpu_platform_agent.runtime_gpu_host_execution import OriginalGPUHostExecution
 from gpu_platform_agent.runtime_kubelet_ingress import OriginalKubeletIngress, _socket_pin
+from gpu_platform_agent.runtime_kubelet_preface import connection_pin
 from gpu_platform_agent.runtime_sandbox_rpc import DaemonGRPCSocketPin
-from gpu_platform_agent.scoped_runc import DirectoryPin, opened, path_parts, sealed_binary
+from gpu_platform_agent.scoped_runc import (
+    DirectoryPin,
+    directory_identity,
+    opened,
+    path_parts,
+    sealed_binary,
+)
 from gpu_platform_agent.systemd_private_manager import thread_namespaces
 
 
@@ -62,7 +70,7 @@ h=H(0x20080522,0);d=(D*2)()
 if lib.capset(ctypes.byref(h),d)!=0: raise RuntimeError('OriginalKubeletBootstrapRejected')
 binary,kubelet,channel,listener=map(int,sys.argv[1:5])
 primary=list(map(int,sys.argv[5:]))
-if len(primary) not in (0,2): raise RuntimeError('OriginalKubeletBootstrapRejected')
+if len(primary) not in (0,2,3): raise RuntimeError('OriginalKubeletBootstrapRejected')
 os.set_inheritable(binary,False)
 extra=['--whole-original',*map(str,primary)] if primary else []
 os.execve('/proc/self/fd/'+str(binary),['kubeletbridge',str(kubelet),str(channel),str(listener),*extra],os.environ)
@@ -86,6 +94,27 @@ def primary_pin(primary):
     return channel.fileno(), info.st_dev, info.st_ino, info.st_mode, identity
 
 
+def primary_socket_pins(path):
+    """Pin the external CRI socket and its owner-writable directory.
+
+    RKE2 makes this directory searchable by other users (0711). Only the
+    primary CRI may use that layout. Private listeners still use DirectoryPin.
+    """
+    path_parts(path)
+    directory, name = path.rsplit("/", 1)
+    with opened(directory, directory=True) as fd:
+        before = directory_identity(os.fstat(fd))
+        parent = DirectoryPin(*before)
+        check(parent.owner == os.getuid() and not parent.mode & 0o022)
+        info = os.stat(name, dir_fd=fd, follow_symlinks=False)
+        leaf = DaemonGRPCSocketPin(info.st_dev, info.st_ino, info.st_uid, info.st_gid, info.st_mode)
+        leaf.validate()
+        check(info.st_nlink == 1 and stat.S_ISDIR(parent.mode))
+        check(directory_identity(os.fstat(fd)) == before)
+        leaf.matches(fd, name)
+    return parent, leaf
+
+
 class OriginalKubeletFrontend:
     """One retained prepared execution; stop ONLY own original metadata child.
 
@@ -107,6 +136,7 @@ class OriginalKubeletFrontend:
         socket_pin,
         timeout=10,
         primary=None,
+        startup_connection=None,
     ):
         self.pid, self.closed, self.attempted = os.getpid(), False, False
         self.lock = threading.RLock()
@@ -137,6 +167,8 @@ class OriginalKubeletFrontend:
             self.timeout = timeout
             self.original, self.kubelet_identity = creator.inspect(), kubelet.inspect()
             self.primary = primary
+            self.startup_connection = startup_connection
+            self.startup_connection_pin = None
             self.primary_pin = None if primary is None else primary_pin(primary)
             check(self.original == execution.runtime.owner.creator_identity)
             check(self.original.pid == self.pid and self.kubelet_identity.pid != self.pid)
@@ -151,6 +183,9 @@ class OriginalKubeletFrontend:
                 check((identity.uid, identity.gid) == (self.original.uid, self.original.gid))
                 check(identity.pid != self.kubelet_identity.pid)
                 check(len({primary[0].fileno(), primary[1].fd, kubelet.fd, listener.fileno()}) == 4)
+            if startup_connection is not None:
+                check(primary is not None and startup_connection.getsockname() == path)
+                self.startup_connection_pin = connection_pin(startup_connection, kubelet)
             info = os.fstat(listener.fileno())
             self.listener_pin = listener.fileno(), info.st_dev, info.st_ino, info.st_mode
             self.policy = self._policy()
@@ -180,6 +215,8 @@ class OriginalKubeletFrontend:
             self.lock,
             self.primary,
             self.primary_pin,
+            self.startup_connection,
+            self.startup_connection_pin,
         )
 
     def _inputs(self):
@@ -217,6 +254,17 @@ class OriginalKubeletFrontend:
                     )
                     self.channel_pin = _socket_pin(self.channel)
                     self.bounding = envelope(self.pid)[b"CapBnd"]
+                    transport_fds = (
+                        ()
+                        if self.primary is None
+                        else (self.primary[0].fileno(), self.primary[1].fd)
+                    )
+                    if self.startup_connection is not None:
+                        check(
+                            connection_pin(self.startup_connection, self.kubelet)
+                            == self.startup_connection_pin
+                        )
+                        transport_fds += (self.startup_connection.fileno(),)
                     self.attempted = True  # Before spawn; no uncertain automatic retry.
                     self.child = subprocess.Popen(
                         [
@@ -230,11 +278,7 @@ class OriginalKubeletFrontend:
                             str(self.kubelet.fd),
                             str(self.child_channel.fileno()),
                             str(self.listener.fileno()),
-                            *(
-                                []
-                                if self.primary is None
-                                else [str(self.primary[0].fileno()), str(self.primary[1].fd)]
-                            ),
+                            *map(str, transport_fds),
                         ],
                         stdin=subprocess.PIPE,
                         stdout=subprocess.PIPE,
@@ -245,11 +289,7 @@ class OriginalKubeletFrontend:
                             self.kubelet.fd,
                             self.child_channel.fileno(),
                             self.listener.fileno(),
-                            *(
-                                ()
-                                if self.primary is None
-                                else (self.primary[0].fileno(), self.primary[1].fd)
-                            ),
+                            *transport_fds,
                         ),
                         close_fds=True,
                     )

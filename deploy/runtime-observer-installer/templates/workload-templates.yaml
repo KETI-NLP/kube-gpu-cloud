@@ -1,0 +1,49 @@
+{{- with .Values.reviewedWorkloads }}
+{{- $ns := $.Release.Namespace }}
+{{- $request := required "sealed S1 missing" (lookup "v1" "ConfigMap" $ns .requestName) }}
+{{- $slot := required "sealed LWS binding missing" (lookup "v1" "ConfigMap" $ns (printf "gp-observer-bind-%s" .requestUID)) }}
+{{- $ws := required "workspace missing" (lookup "v1" "Namespace" "" .workspace) }}
+{{- $bytes := required "original S1s not published" (index $request.data "result.json") }}
+{{- $pair := fromJson $bytes }}
+{{- $group := fromJson (required "group not submitted" (index $slot.data "group.json")) }}
+{{- $anchor := fromJson (index $slot.data "request.json") }}
+{{- $lws := required "submitted LWS missing" (lookup "leaderworkerset.x-k8s.io/v1" "LeaderWorkerSet" .workspace (printf "gp-group-%s" (replace "-" "" $group.group_id))) }}
+{{- if or (not $request.immutable) (not $slot.immutable) $request.metadata.deletionTimestamp $slot.metadata.deletionTimestamp $ws.metadata.deletionTimestamp $lws.metadata.deletionTimestamp (ne $request.metadata.uid .requestUID) (ne $slot.metadata.uid .slotUID) (ne $anchor.s1_uid .requestUID) (ne $anchor.result_sha256 (sha256sum $bytes)) (ne $anchor.scope_id $pair.scope_id) (ne $anchor.deployment_id $pair.deployment_id) (ne $pair.namespace_uid $ws.metadata.uid) (ne (get $ws.metadata.annotations "gpu-platform.dev/serving-scope") $pair.scope_id) (ne $lws.metadata.uid $group.lws_uid) (ne $pair.profile "gpu-platform-original-s1-pair/v1") (ne (len $pair.receipts) 2) }}{{ fail "S1 or submitted group changed" }}{{ end }}
+{{- if or (lt (len .items) 1) (gt (len .items) 4) }}{{ fail "expected up to four reviewed metering workloads" }}{{ end }}
+{{- range $item := .items }}
+{{- $meta := $item.workload.metadata }}
+{{- $a := $meta.annotations }}
+{{- $source := get $a "gpu-platform.dev/source-id" }}
+{{- $uid := get $a "gpu-platform.dev/node-uid" }}
+{{- $node := required "metering node missing" (lookup "v1" "Node" "" $item.node) }}
+{{- $receipt := required "S1 missing for metering node" (get $pair.receipts $uid) }}
+{{- $boot := get $a "gpu-platform.dev/boot-id" }}
+{{- $phase := ternary "session" "stage" (eq $item.workload.kind "Pod") }}
+{{- $suffix := replace "-" "" $source }}
+{{- $base := printf "nri-s1-%s" $suffix }}
+{{- $spec := $item.workload.spec }}
+{{- if eq $phase "stage" }}{{- $spec = $item.workload.spec.template.spec }}{{- end }}
+{{- $expectedAffinity := dict "nodeAffinity" (dict "requiredDuringSchedulingIgnoredDuringExecution" (dict "nodeSelectorTerms" (list (dict "matchFields" (list (dict "key" "metadata.name" "operator" "In" "values" (list $item.node))))))) }}
+{{- if or (not (has $item.workload.kind (list "Pod" "Job"))) (ne $meta.namespace $ns) (ne $meta.name (printf "%s-%s" $base $phase)) (ne $uid $node.metadata.uid) (ne $boot $node.status.nodeInfo.bootID) (ne $receipt.boot_id $boot) (ne $receipt.attempt_id (get $pair.attempts $uid)) (ne (get $meta.labels "gpu-platform.dev/source") $suffix) (ne (toJson $spec.affinity) (toJson $expectedAffinity)) $spec.nodeName $spec.hostPID $spec.hostIPC $spec.hostNetwork $spec.automountServiceAccountToken (ne $spec.restartPolicy "Never") }}{{ fail "metering workload outside approved node or S1" }}{{ end }}
+{{- if eq $phase "session" }}
+{{- $stage := required "source stage has not completed" (lookup "batch/v1" "Job" $ns (printf "%s-stage" $base)) }}
+{{- if or $stage.metadata.deletionTimestamp (ne $stage.metadata.uid $item.stageUID) (ne (int $stage.status.succeeded) 1) $stage.status.active $stage.status.failed (ne (get $stage.metadata.annotations "gpu-platform.dev/registration-sha256") (get $a "gpu-platform.dev/registration-sha256")) }}{{ fail "source stage identity or result changed" }}{{ end }}
+{{- end }}
+---
+apiVersion: v1
+kind: PodTemplate
+metadata:
+  name: {{ printf "gp-approved-%s-%s" $suffix $phase }}
+  annotations:
+    gpu-platform.dev/node-uid: {{ $uid | quote }}
+    gpu-platform.dev/boot-id: {{ $boot | quote }}
+    gpu-platform.dev/s1-uid: {{ $request.metadata.uid | quote }}
+    gpu-platform.dev/group-slot-uid: {{ $slot.metadata.uid | quote }}
+    gpu-platform.dev/lws-uid: {{ $lws.metadata.uid | quote }}
+template:
+  metadata:
+    labels: {{- toYaml $meta.labels | nindent 6 }}
+    annotations: {{- toYaml $a | nindent 6 }}
+  spec: {{- toYaml $spec | nindent 4 }}
+{{- end }}
+{{- end }}

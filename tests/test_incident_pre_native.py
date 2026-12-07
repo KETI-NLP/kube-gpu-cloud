@@ -4,6 +4,7 @@
 import copy
 import hashlib
 import os
+import runpy
 import subprocess
 import sys
 from contextlib import contextmanager
@@ -27,6 +28,19 @@ from test_incident_driver_probe import Library, cuda
 from test_incident_maintenance import snapshot
 from test_incident_native_retirement import prepared as prepared
 from test_incident_s1_write_fence import case as case
+
+
+@pytest.mark.parametrize("namespace", ["mnt", "pid", "user"])
+def test_probe_job_rejects_foreign_namespace_before_opening_credentials(monkeypatch, namespace):
+    entry = Path(__file__).resolve().parents[1] / "deploy/runtime-recovery/files/probe_original.py"
+    probe_original = runpy.run_path(str(entry))["probe_original"]
+    monkeypatch.setattr(
+        os.path, "samefile", lambda left, right: left.rsplit("/", 1)[1] != namespace
+    )
+    monkeypatch.setitem(probe_original.__globals__, "read_key", lambda *a, **kw: pytest.fail())
+    fields = "deploymentId incidentId server address caPath caSHA keyPath tokenPath".split()
+    with pytest.raises(ValueError, match=f"IncidentProbeRequiresHostNamespace:{namespace}"):
+        probe_original(dict.fromkeys(fields, "/var/lib/gpu-platform/test"), {}, b"")
 
 
 def witness(base):

@@ -23,9 +23,6 @@ from test_allocation_authority_provider import (
     append as append_allocation,
 )
 from test_allocation_authority_provider import (
-    register as register_allocation,
-)
-from test_allocation_authority_provider import (
     source_registration as allocation_registration,
 )
 from test_observation_ingest import admin, append, batches, registration
@@ -360,12 +357,23 @@ def test_audit_rollback_and_stale_candidate_cas_are_fail_closed(h, observed, mon
             u.serving_metering.pin_candidate(group, source, row["snapshot"], "0" * 64)
 
 
-def test_durable_signed_allocation_provider_reaches_existing_accounting_uow(h, observed):
+def test_durable_signed_allocation_provider_reaches_existing_accounting_uow(
+    h, observed, monkeypatch, tmp_path
+):
+    from fastapi.testclient import TestClient
+    from gpu_platform.adapters.postgres.credit_management import CreditManagement
+    from gpu_platform.application.user_invocations import current_open_allocations
+    from gpu_platform.transport.api import create_app
+    from gpu_platform_cli.serving_metering import publish_usage
+    from gpu_platform_client.client import Client
+
     f, fixture_adapter = candidate_case(h, observed)
     started = datetime.now(f["now"].tzinfo) + timedelta(seconds=1)
     f["now"] = started + timedelta(seconds=4)
+    monkeypatch.setattr(CreditManagement, "now", lambda _: f["now"])
     for row in f["body"]["ranks"]:
         row["started_at"] = started.isoformat()
+    originals = []
     for allocation in fixture_adapter.allocations.rows:
         key, registered = allocation_registration(
             allocation["node_uid"], allocation["boot_id"], allocation["device_uuids"][0]
@@ -373,13 +381,23 @@ def test_durable_signed_allocation_provider_reaches_existing_accounting_uow(h, o
         registered["registration"]["scope"]["cluster_uid"] = f["binding"]["cluster_uid"]
         registered["registration"]["principal"] += f"-rank-{allocation['rank']}"
         token = "durable-allocation-" + uuid4().hex
-        register_allocation(h, registered, token)
+        registration_response = h.client.post(
+            "/api/v1/allocation-authority-sources",
+            json=dict(
+                project_id=h.project,
+                registration=registered,
+                token_hash=hashlib.sha256(token.encode()).hexdigest(),
+                reason="signed node source",
+            ),
+            headers=admin(h, "allocation-source-" + token),
+        )
+        assert registration_response.status_code == 200, registration_response.text
         body = {
             "schema": "allocation-authority-snapshot-v1",
             "session_id": str(uuid4()),
             "sequence": 1,
             "previous_hash": "0" * 64,
-            "observed_at": f["now"].isoformat(),
+            "observed_at": (f["now"] - timedelta(seconds=allocation["rank"])).isoformat(),
             "allocation": {
                 key: value
                 for key, value in allocation.items()
@@ -391,6 +409,7 @@ def test_durable_signed_allocation_provider_reaches_existing_accounting_uow(h, o
             "execution_enabled": False,
         }
         assert append_allocation(h, registered, token, key, body)["decision"] == "Accepted"
+        originals.append((registered, token, key, body))
     adapter = ServingUsageCandidateAdapter(
         PostgresAllocationSnapshotProvider(h.db.uow),
         frozenset({"allocation-authority-v1"}),
@@ -401,9 +420,41 @@ def test_durable_signed_allocation_provider_reaches_existing_accounting_uow(h, o
             u, f["group"], f["deployment"], publisher, f["body"], None, f["now"]
         )
     assert assessment["state"] == "EligibleForMeteringValidation", assessment["reason_codes"]
-    result = candidate_report(h, f, adapter, key="durable-allocation-candidate")
+    manager = ServingMeteringService(h.db.uow, adapter)
+    args = (f["row"]["id"], f["group"]["id"], f["group"]["lws_uid"])
+    with pytest.raises(Problem):
+        manager.usage_draft(h.token, *args)
+    with pytest.raises(Problem):
+        manager.usage_draft(f["credential"], args[0], uuid4(), args[2])
+    before = query(h, "SELECT count(*) AS n FROM control.serving_usage_reports")
+    draft = manager.usage_draft(f["credential"], *args)
+    assert draft["reason_codes"] == []
+    assert draft["draft"]["body"]["observed_at"] == (f["now"] - timedelta(seconds=1)).isoformat()
+    assert manager.usage_draft(f["credential"], *args) == draft
+    assert query(h, "SELECT count(*) AS n FROM control.serving_usage_reports") == before
+    f["body"] = draft["draft"]["body"]
+    source_id = str(f["usage"]["id"])
+    with pytest.raises(Problem, match="ServingObserverRequired"):
+        manager.usage_draft(h.operator, *args, publisher_id=f["usage"]["id"])
+    signing_key = tmp_path / "usage.key"
+    signing_key.touch(mode=0o600)
+    signing_key.write_text(f["key"])
+    app = create_app(
+        h.service,
+        h.db.run,
+        "test-publisher-cursor-secret-of-32-chars",
+        serving_usage_candidates=adapter,
+    )
+    publish_args = (*map(str, args), source_id, signing_key)
+    with (
+        TestClient(app) as api,
+        Client("http://testserver", f["credential"], transport=api._transport) as client,
+    ):
+        result = publish_usage(client, *publish_args)
+        assert publish_usage(client, *publish_args)["reason_codes"] == ["AlreadyReported"]
     candidate = query(h, "SELECT * FROM control.serving_usage_candidate_provenance")[0]
     assert result["body_hash"] == digest(f["body"])
+    assert manager.usage_draft(f["credential"], *args)["reason_codes"] == ["AlreadyReported"]
     assert len(candidate["snapshot"]["provenance"]) == 4
     assert all(
         row["source"]["profile"] == "allocation-authority-v1"
@@ -412,3 +463,27 @@ def test_durable_signed_allocation_provider_reaches_existing_accounting_uow(h, o
     assert sum(item["kind"] == "allocation" for item in candidate["snapshot"]["provenance"]) == 2
     assert candidate["snapshot"]["accounting_eligible"] is False
     assert candidate["snapshot"]["release_verified"] is False
+    with h.db.uow() as u:
+        latest = u.serving_metering.latest(args[1])
+        assert current_open_allocations(
+            latest, candidate, u.allocation_authority.project_heads(f["group"], lock=True)
+        )
+    for registered, token, key, first in originals:
+        closed = dict(
+            first,
+            sequence=2,
+            previous_hash=digest(first),
+            observed_at=f["now"].isoformat(),
+            allocation=dict(first["allocation"], ended_at=f["now"].isoformat()),
+        )
+        assert append_allocation(h, registered, token, key, closed)["decision"] == "Accepted"
+    with h.db.uow() as u:
+        assert not current_open_allocations(
+            latest, candidate, u.allocation_authority.project_heads(f["group"], lock=True)
+        )
+    with (
+        TestClient(app) as api,
+        Client("http://testserver", f["credential"], transport=api._transport) as client,
+    ):
+        assert publish_usage(client, *publish_args)["sequence"] == 2
+        assert publish_usage(client, *publish_args)["reason_codes"] == ["AlreadyReported"]

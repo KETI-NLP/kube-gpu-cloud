@@ -1,0 +1,10 @@
+node: ""
+enabled: true
+architecture: amd64
+pullPort: 31547
+storageClass: longhorn
+capacity: 2Gi
+resources:
+  requests: {cpu: 25m, memory: 32Mi}
+  limits: {cpu: "1", memory: 256Mi}
+image: docker.io/library/registry@sha256:52b489ad8e6f40d1a676702e3ce398ec796ce38f08fbb786e1f324baa12d84b8

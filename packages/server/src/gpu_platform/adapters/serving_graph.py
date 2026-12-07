@@ -184,6 +184,9 @@ class ServingGraphReader:
             expected = manifest(group)["spec"]["leaderWorkerTemplate"][template]["spec"][
                 "containers"
             ][0]
+            expected_pod = manifest(group)["spec"]["leaderWorkerTemplate"][template]["spec"]
+            if pod["spec"].get("resourceClaims", []) != expected_pod.get("resourceClaims", []):
+                raise ValueError("engine GPU claim changed")
             if (
                 any(
                     not (projected_resources if key == "resources" else projected)(

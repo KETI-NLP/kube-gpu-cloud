@@ -550,6 +550,17 @@ def worker_access_objects(descriptor, worker_namespace):
         ),
     ]
     objects = descriptor["objects"]
+    if isinstance(objects, list) and len(objects) == len(kinds) + 1:
+        kinds.append(
+            (
+                "gpu-claim-template",
+                "ResourceClaimTemplate",
+                "resource.k8s.io/v1",
+                "resourceclaimtemplates",
+                "user-serving-full-gpu",
+                True,
+            )
+        )
     _check(type(objects) is list and len(objects) == len(kinds), "ScopeWorkerDescriptorInvalid")
     rules: dict[bool, list[dict[str, list[str]]]] = {False: [], True: []}
     for ordinal, (item, expected) in enumerate(zip(objects, kinds, strict=True)):
@@ -655,7 +666,7 @@ def _worker_access_snapshot(db, core):
         _check(unit.credit_management.now() < row["expires_at"], "ScopeWorkerExpired")
         objects = unit.serving_scopes.objects(scope["id"])
         _check(
-            len(objects) == 11
+            len(objects) == len(core["objects"])
             and all(v["state"] == "Ready" and v["observed_uid"] for v in objects),
             "ScopeWorkerOwnershipMissing",
         )

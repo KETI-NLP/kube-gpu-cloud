@@ -151,6 +151,52 @@ def test_reject_unrelated_or_unverified_input(batch, change):
     assert api.writes == 0
 
 
+@pytest.mark.parametrize("conflict", [None, "scope", "namespace", "attempt", "mutable", "uid"])
+def test_successor_uses_only_its_scoped_record(batch, conflict):
+    api, namespace, uid, placement, reports = batch
+    intent = json.loads(api.object["data"]["request.json"])
+    intent["attempts"] = {
+        node: report["originals"]["startup"]["journal"]["attempt_id"]
+        for node, report in reports.items()
+    }
+    api.object["data"]["request.json"] = json.dumps(intent)
+    old = deepcopy(intent)
+    old.update(
+        scope_id=str(uuid4()),
+        namespace_uid=str(uuid4()),
+        attempts={node: str(uuid4()) for node in intent["nodes"]},
+    )
+    if conflict in ("scope", "namespace"):
+        key = {"scope": "scope_id", "namespace": "namespace_uid"}[conflict]
+        old[key] = intent[key]
+    if conflict == "attempt":
+        node = next(iter(intent["nodes"]))
+        old["attempts"][node] = intent["attempts"][node]
+    old_api = API(old, namespace, str(uuid4()))
+    old_api.object.update(immutable=conflict != "mutable")
+    old_api.object["data"]["result.json"] = json.dumps({"receipts": {}})
+    before = deepcopy(old_api.object)
+    base_name = name(intent["deployment_id"])
+    scoped_name = name(intent["deployment_id"], intent["scope_id"])
+    api.object["metadata"]["name"] = scoped_name
+    if conflict == "uid":
+        api.object["metadata"]["uid"] = str(uuid4())
+
+    def get(path):
+        return old_api.get(path) if path.endswith("/" + base_name) else API.get(api, path)
+
+    api.get = get
+    if conflict:
+        with pytest.raises(ValueError):
+            publish(*batch, attempts=intent["attempts"])
+        assert api.writes == 0
+    else:
+        receipt = publish(*batch, attempts=intent["attempts"])
+        assert publish(*batch, attempts=intent["attempts"]) == receipt
+        assert api.writes == 1
+    assert old_api.object == before
+
+
 def test_get_status_before_and_after_publication(batch):
     api, namespace, uid, placement, _ = batch
     boots = json.loads(api.object["data"]["request.json"])["nodes"]
@@ -159,6 +205,38 @@ def test_get_status_before_and_after_publication(batch):
     published = publish(*batch)
     assert status(*args) == {"state": "OriginalPairPublished", **published}
     assert api.writes == 1
+
+
+def test_attempts_bound_before_reservation_and_on_readback(batch):
+    api, ns, uid, placement, reports = batch
+    attempts = {
+        key: r["originals"]["startup"]["journal"]["attempt_id"] for key, r in reports.items()
+    }
+    intent = json.loads(api.object["data"]["request.json"])
+    boots = intent["nodes"]
+    with pytest.raises(ValueError):
+        publish(*batch, attempts=attempts)
+    api.object["data"]["request.json"] = json.dumps(dict(intent, attempts=attempts))
+    assert status(api.get, ns, uid, placement, boots, attempts)["state"] == "PendingOriginal"
+    with pytest.raises(ValueError):
+        publish(*batch)
+    other = deepcopy(reports)
+    first = next(iter(other.values()))
+    first["originals"]["startup"]["journal"]["attempt_id"] = str(uuid4())
+    first["originals_sha256"] = digest(first["originals"])
+    with pytest.raises(ValueError):
+        publish(api, ns, uid, placement, other, attempts=attempts)
+    assert api.writes == 0
+    sealed = publish(*batch, attempts=attempts)
+    assert (
+        status(api.get, ns, uid, placement, boots, attempts)["result_sha256"]
+        == sealed["result_sha256"]
+    )
+    result = json.loads(api.object["data"]["result.json"])
+    next(iter(result["receipts"].values()))["attempt_id"] = str(uuid4())
+    api.object["data"]["result.json"] = json.dumps(result)
+    with pytest.raises(ValueError):
+        status(api.get, ns, uid, placement, boots, attempts)
 
 
 @pytest.mark.parametrize(
@@ -187,6 +265,39 @@ def test_reader_rejects_invalid_commitments(batch, change):
     data["result.json"] = json.dumps(result)
     with pytest.raises(ValueError):
         status(api.get, namespace, uid, placement, boots)
+
+
+def test_sealed_preparation_can_be_reviewed_only_for_readback(batch, monkeypatch):
+    from scripts import runtime_node_identity
+
+    api, ns, uid, placement, _ = batch
+    intent = json.loads(api.object["data"]["request.json"])
+    prepared = {
+        node: dict(node_uid=node, boot_id=boot, service_account_uid=str(uuid4()))
+        for node, boot in intent["nodes"].items()
+    }
+    monkeypatch.setattr(runtime_node_identity, "read_reports", lambda *a, **kw: prepared)
+    executor = str(uuid4())
+    args = (
+        api.get,
+        placement,
+        ns,
+        "release",
+        "image",
+        uid,
+        executor,
+        lambda **kw: {ns: {"uid": executor}},
+    )
+    publish(*batch)
+    with pytest.raises(ValueError, match="already sealed"):
+        runtime_node_identity.verify_node_preparation(*args)
+    assert (
+        runtime_node_identity.verify_node_preparation(*args, allow_s1_replay=True)["request_uid"]
+        == uid
+    )
+    api.object["data"]["result.json"] = "{}"
+    with pytest.raises((ValueError, KeyError)):
+        runtime_node_identity.verify_node_preparation(*args, allow_s1_replay=True)
 
 
 def test_expired_pair_preserves_sealed_history_but_cannot_publish(batch):

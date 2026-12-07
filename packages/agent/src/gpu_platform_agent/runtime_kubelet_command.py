@@ -34,7 +34,12 @@ from gpu_platform_agent.runtime_gpu_host_runtime import (
     _validate_launch_envelope,
 )
 from gpu_platform_agent.runtime_host_owned_command import _Custody
-from gpu_platform_agent.runtime_kubelet_frontend import OriginalKubeletFrontend, primary_pin
+from gpu_platform_agent.runtime_kubelet_frontend import (
+    OriginalKubeletFrontend,
+    primary_pin,
+    primary_socket_pins,
+)
+from gpu_platform_agent.runtime_kubelet_preface import connection_pin
 from gpu_platform_agent.runtime_sandbox_rpc import DaemonGRPCSocketPin
 from gpu_platform_agent.scoped_runc import DirectoryPin, opened, path_parts, sealed_binary
 from gpu_platform_agent.strict_json import decode_json
@@ -101,13 +106,35 @@ def inputs(value):
     actor = identity(value["actor"])
     if "resource_publication" in value:
         publication = value["resource_publication"]
-        shape(publication, "fd manager_fd manager_identity")
+        shape(
+            publication,
+            "fd manager_fd manager_identity"
+            + (" route_listener" if "route_listener" in publication else ""),
+        )
         manager = identity(publication["manager_identity"])
         check(value["profile"] == WHOLE_BOUND_PROFILE)
         check(manager.pid != actor.pid and manager.boot_id == actor.boot_id)
         check((manager.uid, manager.gid) == (actor.uid, actor.gid))
         check(all(type(publication[n]) is int and publication[n] > 2 for n in ("fd", "manager_fd")))
         check(publication["fd"] != publication["manager_fd"])
+        if "route_listener" in publication:
+            route_listener = publication["route_listener"]
+            connection = route_listener.get("startup_connection")
+            shape(
+                route_listener,
+                "fd descriptor_pin socket_pin"
+                + (" startup_connection" if connection is not None else ""),
+            )
+            check(type(route_listener["fd"]) is int and route_listener["fd"] > 2)
+            check(route_listener["fd"] not in {publication["fd"], publication["manager_fd"]})
+            if connection is not None:
+                shape(connection, "fd descriptor_pin")
+                shape(connection["descriptor_pin"], "device inode mode")
+                check(type(connection["fd"]) is int and connection["fd"] > 2)
+                check(
+                    connection["fd"]
+                    not in {publication["fd"], publication["manager_fd"], route_listener["fd"]}
+                )
     if whole:
         p = value["primary"]
         shape(p, "fd peer_fd identity descriptor_pin")
@@ -232,8 +259,8 @@ def _first_resources(value, custody, primary, kubelet_handle=None):
         yield value, parent, fd, held, pin, current
 
 
-def check_first_inputs(value, custody, *, primary=None, kubelet_handle=None):
-    """Snapshot only: absent leaf is rechecked by atomic bind at actual startup."""
+def check_first_inputs(value, custody, *, primary=None, kubelet_handle=None, route_listener=None):
+    """Check first-start inputs before creating or borrowing the listener."""
     with _first_resources(value, custody, primary, kubelet_handle) as (
         value,
         _,
@@ -243,14 +270,79 @@ def check_first_inputs(value, custody, *, primary=None, kubelet_handle=None):
         current,
     ):
         leaf = value["listener"]["path"].rsplit("/", 1)[1]
+        original_path = primary[0].getpeername() if primary is not None else None
+        original_pins = primary_socket_pins(original_path) if original_path is not None else None
         for _ in range(2):
             current()
+            if original_path is not None:
+                check(primary_socket_pins(original_path) == original_pins)
+            if route_listener is not None:
+                route_listener.current(value["listener"])
+                continue
             try:
                 os.stat(leaf, dir_fd=fd, follow_symlinks=False)
             except FileNotFoundError:
                 pass
             else:
                 check(False)  # Includes dangling symlinks; never unlink/adopt.
+
+
+class OriginalRouteListener:
+    """Bind before kubelet is signalled and retain the exact socket through startup."""
+
+    def __init__(self, stack, declared, *, inherited=None, before_bind=None):
+        self.path = declared["path"]
+        self.directory, self.leaf = self.path.rsplit("/", 1)
+        self.parent = DirectoryPin(**declared["parent_pin"])
+        self.directory_fd = stack.enter_context(opened(self.directory, directory=True))
+        self.parent.matches(self.directory_fd)
+        if inherited is None:
+            self.socket = stack.enter_context(socket.socket(socket.AF_UNIX, socket.SOCK_STREAM))
+            if before_bind is not None:
+                before_bind()
+            self.socket.bind(self.path)
+            before = os.stat(self.leaf, dir_fd=self.directory_fd, follow_symlinks=False)
+            check(
+                stat.S_ISSOCK(before.st_mode)
+                and (before.st_uid, before.st_gid) == (os.getuid(), os.getgid())
+            )
+            os.chmod(self.leaf, 0o600, dir_fd=self.directory_fd, follow_symlinks=False)
+            after = os.stat(self.leaf, dir_fd=self.directory_fd, follow_symlinks=False)
+            check((before.st_dev, before.st_ino) == (after.st_dev, after.st_ino))
+            self.socket_pin = DaemonGRPCSocketPin.capture(self.path, self.parent)
+            self.socket.listen(8)  # The replacement's first connection can queue here.
+            self.socket.setblocking(False)
+            info = os.fstat(self.socket.fileno())
+            self.descriptor_pin = dict(device=info.st_dev, inode=info.st_ino, mode=info.st_mode)
+        else:
+            self.socket = stack.enter_context(socket.socket(fileno=os.dup(inherited["fd"])))
+            self.socket_pin = DaemonGRPCSocketPin(**inherited["socket_pin"])
+            self.descriptor_pin = dict(inherited["descriptor_pin"])
+        self.current(declared)
+
+    def current(self, declared):
+        check(
+            self.path == declared["path"] and self.parent == DirectoryPin(**declared["parent_pin"])
+        )
+        self.parent.matches(self.directory_fd)
+        with opened(self.directory, directory=True) as directory:
+            self.parent.matches(directory)
+            self.socket_pin.matches(directory, self.leaf)
+        fd = self.socket.fileno()
+        info = os.fstat(fd)
+        check(dict(device=info.st_dev, inode=info.st_ino, mode=info.st_mode) == self.descriptor_pin)
+        check(self.socket.family == socket.AF_UNIX and self.socket.getsockname() == self.path)
+        check(self.socket.getsockopt(socket.SOL_SOCKET, socket.SO_TYPE) == socket.SOCK_STREAM)
+        check(self.socket.getsockopt(socket.SOL_SOCKET, socket.SO_ACCEPTCONN) == 1)
+        check(not os.get_blocking(fd))
+
+    def inherited(self, declared):
+        self.current(declared)
+        return dict(
+            fd=self.socket.fileno(),
+            socket_pin=asdict(self.socket_pin),
+            descriptor_pin=dict(self.descriptor_pin),
+        )
 
 
 @contextmanager
@@ -287,7 +379,7 @@ class OriginalKubeletResources:
     it never connects, discovers a peer, changes flags or closes either original.
     """
 
-    def __init__(self, value, custody, *, primary=None, kubelet_handle=None):
+    def __init__(self, value, custody, *, primary=None, kubelet_handle=None, route_listener=None):
         self.stack, self.listener, self.kubelet = ExitStack(), None, None
         self.primary, self.primary_pin = primary, None
         self.pid, self.closed = os.getpid(), False
@@ -302,24 +394,15 @@ class OriginalKubeletResources:
             self.parent.matches(self.directory_fd)
             with opened(directory, directory=True) as current:
                 self.parent.matches(current)
-            self.listener = self.stack.enter_context(
-                socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+            first_current()
+            ingress = OriginalRouteListener(
+                self.stack, value["listener"], inherited=route_listener, before_bind=first_current
             )
-            first_current()  # Snapshot is not a lease; repeat immediately before atomic bind.
-            self.listener.bind(self.path)  # Atomic existing inode rejection; no unlink.
-            before = os.stat(self.leaf, dir_fd=self.directory_fd, follow_symlinks=False)
-            check(
-                stat.S_ISSOCK(before.st_mode)
-                and (before.st_uid, before.st_gid) == (os.getuid(), os.getgid())
-            )
-            os.chmod(self.leaf, 0o600, dir_fd=self.directory_fd, follow_symlinks=False)
-            after = os.stat(self.leaf, dir_fd=self.directory_fd, follow_symlinks=False)
-            check((before.st_dev, before.st_ino) == (after.st_dev, after.st_ino))
-            self.socket_pin = DaemonGRPCSocketPin.capture(self.path, self.parent)
-            self.listener.listen(8)
+            self.listener = ingress.socket
+            # An inherited fd already has O_NONBLOCK but Python defaults to blocking mode.
             self.listener.setblocking(False)
-            info = os.fstat(self.listener.fileno())
-            self.descriptor_pin = dict(device=info.st_dev, inode=info.st_ino, mode=info.st_mode)
+            self.socket_pin = ingress.socket_pin
+            self.descriptor_pin = ingress.descriptor_pin
             self.recorded = canonical(value)
             self.pin = (
                 self.stack,
@@ -426,18 +509,44 @@ def run(
     kubelet_identity=None,
     original_kubelet=None,
     prepared_images=None,
+    prebound_listener=None,
+    startup_rejected=None,
+    startup_failed=None,
 ):
     runtime = execution = owner = thread = view = None
     previous = {}
     errors = []
     stop = threading.Event()
     manager_lifetime = None
+    held_manager = None
     native_publisher = None
+    publication_attempted = False
+    post_publication_failure_reported = False
+    stage = "validate-startup"
+
+    def before_publication():
+        nonlocal publication_attempted
+        publication_attempted = True
 
     def manager_current():
         if manager_lifetime is not None:
             manager_lifetime.current()
             check(not stop.is_set())
+        elif native_publisher is not None:
+            native_publisher.manager_current()
+
+    def report_failure(error):
+        nonlocal post_publication_failure_reported
+        if (
+            startup_failed is not None
+            and publication_attempted
+            and not post_publication_failure_reported
+        ):
+            post_publication_failure_reported = True
+            try:
+                startup_failed(stage, error)
+            except Exception:
+                pass  # Diagnostics cannot replace the original startup failure.
 
     try:
         check(command in COMMANDS or command == ACTIVATE_CHECKED)
@@ -465,6 +574,12 @@ def run(
             raw = resolve_startup(raw, custody, command)
             value, startup, options, policy = inputs(raw)
             declared_profile = value["profile"]
+            check(
+                prebound_listener is None
+                or (
+                    command == ACTIVATE_CHECKED and type(prebound_listener) is OriginalRouteListener
+                )
+            )
             check(original_kubelet is None or declared_profile == WHOLE_BOUND_PROFILE)
             handoff = fresh = None
             if route_directory is not None:
@@ -537,7 +652,13 @@ def run(
                 bootstrap = OriginalGPUNodeBootstrap(
                     startup["journal"]["host_bootstrap"], startup["bootstrap_credentials"]
                 )  # Normal current Ready=True; no transport-only exception.
-                check_first_inputs(value, custody, primary=primary, kubelet_handle=fresh)
+                check_first_inputs(
+                    value,
+                    custody,
+                    primary=primary,
+                    kubelet_handle=fresh,
+                    route_listener=prebound_listener,
+                )
                 bootstrap.current()
                 custody.current()
                 if view is not None:
@@ -552,11 +673,26 @@ def run(
                     # The preflight is a snapshot, never a lease. Original
                     # activation still performs its current authority/process/
                     # defaults checks around publish and durable signal intent.
-                    check_first_inputs(value, custody, primary=primary, kubelet_handle=fresh)
+                    check_first_inputs(
+                        value,
+                        custody,
+                        primary=primary,
+                        kubelet_handle=fresh,
+                        route_listener=prebound_listener,
+                    )
                     custody.current()
                     if view is not None:
                         view.current()
-                    result = activate(route_directory, bootstrap, fresh)
+                    result = activate(
+                        route_directory,
+                        bootstrap,
+                        fresh,
+                        **(
+                            {"check_listener": lambda: prebound_listener.current(value["listener"])}
+                            if prebound_listener is not None
+                            else {}
+                        ),
+                    )
                     print(canonical(result).decode(), flush=True)
                     return 0
                 print(
@@ -585,6 +721,18 @@ def run(
                 handoff.bind(custody, fresh, primary)
             resources = None
             publication = value.get("resource_publication")
+            route_listener = publication.get("route_listener") if publication is not None else None
+            if route_listener is not None:
+                check(handoff is not None and fresh is not None)
+                check(
+                    route_listener["fd"]
+                    not in (
+                        value["primary"]["fd"],
+                        value["primary"]["peer_fd"],
+                        kubelet_fd,
+                        fresh.fd,
+                    )
+                )
             if value["profile"] == BOUND_PROFILE:
                 resources = stack.enter_context(OriginalKubeletResources(value, custody))
                 value = resources.inherited()
@@ -594,6 +742,9 @@ def run(
                         value,
                         custody,
                         primary=primary,
+                        **(
+                            {"route_listener": route_listener} if route_listener is not None else {}
+                        ),
                         **(
                             {"kubelet_handle": fresh}
                             if handoff is not None
@@ -608,6 +759,23 @@ def run(
             kubelet = stack.enter_context(
                 KernelProcessHandle(identity(p["identity"]), kernel_fd=p["fd"])
             )
+            startup_connection = None
+            if route_listener is not None and "startup_connection" in route_listener:
+                accepted = route_listener["startup_connection"]
+                check(
+                    accepted["fd"]
+                    not in {
+                        p["fd"],
+                        kubelet_fd,
+                        value["primary"]["fd"],
+                        value["primary"]["peer_fd"],
+                    }
+                )
+                startup_connection = stack.enter_context(
+                    socket.socket(fileno=os.dup(accepted["fd"]))
+                )
+                check(startup_connection.getsockname() == bound_listener["path"])
+                check(connection_pin(startup_connection, kubelet) == accepted["descriptor_pin"])
             info = os.fstat(bound_listener["fd"])
             check(
                 dict(device=info.st_dev, inode=info.st_ino, mode=info.st_mode)
@@ -653,10 +821,18 @@ def run(
                         kernel_fd=publication["manager_fd"],
                     )
                 )
-                publish_resources(resources, custody, channel, held_manager)
+                stage = "publish-frontend-descriptors"
+                publish_resources(
+                    resources,
+                    custody,
+                    channel,
+                    held_manager,
+                    **({"before_send": before_publication} if startup_rejected is not None else {}),
+                )
+                stage = "supervise-original-manager"
                 native_publisher = OriginalNativePublisher(custody, channel, held_manager)
-                manager_lifetime = stack.enter_context(OriginalManagerLifetime(held_manager, stop))
             manager_current()
+            stage = "configure-native-host"
             journal, manager, host, daemon = _configured(
                 startup,
                 readonly=False,
@@ -673,23 +849,35 @@ def run(
             )
             try:
                 manager_current()
+                stage = "create-native-execution"
                 execution = OriginalGPUHostExecution(
                     runtime,
                     startup["execution"],
                     **({} if prepared_images is None else {"prepared_images": prepared_images}),
                 )
                 manager_current()
+                stage = "start-native-host"
                 runtime.start(self_custody=custody, **daemon)
+                # Parent and creator placement require the original installer
+                # to be single-threaded. During placement the native publisher
+                # checks the same held manager synchronously before effects.
+                if held_manager is not None:
+                    stage = "supervise-original-manager"
+                    manager_lifetime = stack.enter_context(
+                        OriginalManagerLifetime(held_manager, stop)
+                    )
                 custody.current()
                 if handoff is not None:
                     handoff.current()
                 if view is not None:
                     view.current()
                 manager_current()
+                stage = "prepare-native-execution"
                 execution.prepare()  # NEVER eagerly Run/Create/Start on behalf of kubelet.
                 if handoff is not None:
                     handoff.current()
                 assert runtime.owner is not None
+                stage = "start-cri-frontend"
                 owner = OriginalKubeletFrontend(
                     execution,
                     creator=runtime.owner.creator,
@@ -700,6 +888,11 @@ def run(
                     socket_pin=socket_pin,
                     **value["frontend"],
                     **({} if primary is None else {"primary": primary}),
+                    **(
+                        {}
+                        if startup_connection is None
+                        else {"startup_connection": startup_connection}
+                    ),
                 )
                 manager_current()
                 ingress = owner.start()
@@ -727,6 +920,7 @@ def run(
                     target=serve, name="original-kubelet-ingress", daemon=True
                 )
                 thread.start()
+                stage = "serve-cri-frontend"
                 print(
                     canonical(
                         dict(
@@ -754,6 +948,9 @@ def run(
                 if manager_lifetime is not None:
                     manager_lifetime.current()  # Owner loss is not a successful normal shutdown.
                 return 0
+            except Exception as error:
+                report_failure(error)
+                raise
             finally:
                 stop.set()
                 try:
@@ -774,7 +971,13 @@ def run(
                     retained = (runtime, owner, thread, custody, stack.pop_all())
                     _uncertain_originals.append(retained)
                     _retain_uncertain_originals(retained)
-    except Exception:
+    except Exception as error:
+        report_failure(error)
+        if startup_rejected is not None and not publication_attempted:
+            try:
+                startup_rejected(error)
+            except Exception:
+                pass  # A lost diagnostic is still a startup failure.
         os.write(2, b"RuntimeOriginalKubeletStartupRejected\n")
         return 1
     finally:

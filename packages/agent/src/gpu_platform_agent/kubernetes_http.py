@@ -152,6 +152,11 @@ class KubernetesHTTPS:
     def request(self, method, path, body=None, *, patch=False):
         return self._request(method, path, body, patch=patch)
 
+    def put_status(self, path, body):
+        if not path.endswith("/status"):
+            raise ProtocolError("status subresource required")
+        return self._request_with_status("PUT", path, body)
+
     def delete_with_status(self, path, body):
         """Return the actual DELETE status with its bounded JSON Status body.
 

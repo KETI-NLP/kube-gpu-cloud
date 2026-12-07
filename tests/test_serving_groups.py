@@ -66,6 +66,7 @@ class Cluster:
         self.calls = []
         self.lose_create = False
         self.pending_delete = False
+        self.named_lws_not_found = True
         self.objects["/api/v1/namespaces/kube-system"] = {"metadata": {"uid": b["cluster_uid"]}}
         self.objects["/api/v1/namespaces/" + b["namespace"]] = {
             "metadata": {"uid": b["namespace_uid"], "annotations": {SCOPE: b["scope_id"]}}
@@ -93,7 +94,23 @@ class Cluster:
     def request(self, method, path, body=None):
         self.calls.append((method, path, copy.deepcopy(body)))
         if method == "GET":
-            return (200, copy.deepcopy(self.objects[path])) if path in self.objects else (404, {})
+            if path in self.objects:
+                return 200, copy.deepcopy(self.objects[path])
+            collection, _, name = path.rpartition("/")
+            if self.named_lws_not_found and collection.endswith("/leaderworkersets"):
+                return 404, {
+                    "apiVersion": "v1",
+                    "kind": "Status",
+                    "status": "Failure",
+                    "reason": "NotFound",
+                    "code": 404,
+                    "details": {
+                        "group": "leaderworkerset.x-k8s.io",
+                        "kind": "leaderworkersets",
+                        "name": name,
+                    },
+                }
+            return 404, {}
         if method == "POST":
             value = copy.deepcopy(body)
             value["metadata"]["uid"] = str(uuid4())
@@ -314,6 +331,35 @@ def test_cleanup_never_deletes_replacement_or_foreign_scope(h, fault):
     assert group_row(h, row)["state"] == "Unknown"
 
 
+@pytest.mark.parametrize("fault", ["before-delete", "after-delete", "namespace-replaced"])
+def test_delete_requires_named_absence_in_original_namespace(h, monkeypatch, fault):
+    row, b, _ = prepared_group(h)
+    w, api = worker(h, b)
+    assert w.once()
+    group = group_row(h, row)
+    target = LwsRuntime.path(group) + "/" + group_name(group["id"])
+    api.named_lws_not_found = fault == "namespace-replaced"
+    if fault == "before-delete":
+        api.objects.pop(target)
+    if fault == "namespace-replaced":
+        request = api.request
+
+        def replace_namespace_after_delete(method, path, body=None):
+            result = request(method, path, body)
+            if method == "DELETE":
+                namespace = api.objects["/api/v1/namespaces/" + b["namespace"]]
+                namespace["metadata"]["uid"] = str(uuid4())
+            return result
+
+        monkeypatch.setattr(api, "request", replace_namespace_after_delete)
+    assert stop(h, row, revision=4).status_code == 200
+    assert w.once()
+    assert sum(method == "DELETE" for method, _, _ in api.calls) == int(fault != "before-delete")
+    assert group_row(h, row)["state"] == "Unknown"
+    assert any(r["state"] == "Unknown" for r in query(h, "SELECT state FROM control.credit_holds"))
+    assert not query(h, "SELECT * FROM control.ledger")
+
+
 @pytest.mark.parametrize("fault", ["expired", "revoked"])
 def test_unissued_groups_are_reconciled_by_standard_worker(h, monkeypatch, fault):
     row, b, _ = prepared_group(h)
@@ -397,8 +443,14 @@ def test_fixed_manifest_contains_deadline_and_two_distinct_architectures(h):
     assert g["deadline"] - g["start_before"] == timedelta(seconds=300)
 
 
-@pytest.mark.parametrize("eventual_absence", [True, False])
-def test_delete_retry_is_uid_bound_epoch_fenced_and_limited(h, monkeypatch, eventual_absence):
+@pytest.mark.parametrize(
+    ("eventual_absence", "repeated_stop"), [(True, False), (False, False), (False, True)]
+)
+def test_delete_retry_is_uid_bound_epoch_fenced_and_limited(
+    h, monkeypatch, eventual_absence, repeated_stop
+):
+    worker_clock = 1.0
+    monkeypatch.setattr("gpu_platform.application.serving_groups.monotonic", lambda: worker_clock)
     row, b, _ = prepared_group(h)
     w, api = worker(h, b)
     assert w.once()
@@ -425,8 +477,37 @@ def test_delete_retry_is_uid_bound_epoch_fenced_and_limited(h, monkeypatch, even
         command = query(h, "SELECT * FROM control.serving_commands WHERE action='Delete'")[0]
         later = command["lease_until"] + timedelta(seconds=1)
         monkeypatch.setattr(CreditManagement, "now", lambda _: later)
+        worker_clock += 31
         assert w.reconcile() == 0 and not w.once()
         assert sum(m == "DELETE" for m, _, _ in api.calls) == 5
+        assert group_row(h, row)["state"] == "Unknown"
+        if repeated_stop:
+            revision = h.client.get(f"{PATH}/{row['id']}", headers=h.headers).json()["revision"]
+            assert stop(h, row, key="repeat-stop", revision=revision).status_code == 200
+            assert group_row(h, row)["state"] == "Stopping"
+        # Kubernetes finishes foreground garbage collection after the DELETE
+        # retry budget. An unavailable resource API cannot establish absence.
+        path = next(path for method, path, _ in api.calls if method == "DELETE")
+        api.objects.pop(path)
+        api.named_lws_not_found = False
+        calls = len(api.calls)
+        assert w.reconcile() == 0 and len(api.calls) == calls
+        worker_clock += 31
+        assert w.reconcile() == 0
+        assert group_row(h, row)["state"] == ("Stopping" if repeated_stop else "Unknown")
+
+        api.named_lws_not_found = True
+        calls = len(api.calls)
+        worker_clock += 31
+        assert w.reconcile() == 1
+        assert group_row(h, row)["state"] == "ApiAbsent"
+        assert api.calls[calls:] == [
+            ("GET", "/api/v1/namespaces/kube-system", None),
+            ("GET", "/api/v1/namespaces/" + b["namespace"], None),
+            ("GET", path, None),
+            ("GET", "/api/v1/namespaces/kube-system", None),
+            ("GET", "/api/v1/namespaces/" + b["namespace"], None),
+        ]
     assert sum(m == "POST" for m, _, _ in api.calls) == 1
     assert query(h, "SELECT count(*) AS n FROM control.ledger")[0]["n"] == 0
     assert (
@@ -581,10 +662,11 @@ def test_populated_v029_reservation_survives_migration_then_promotes(postgres, m
 
     from fastapi.testclient import TestClient
     from gpu_platform.adapters.postgres.bootstrap import PROJECT, seed
+    from gpu_platform.adapters.postgres.credit_execution import CreditExecution
     from gpu_platform.adapters.postgres.database import Database, migrate
     from gpu_platform.application.service import Service
     from gpu_platform.transport.api import create_app
-    from legacy_reservation_fixture import legacy_binding
+    from legacy_reservation_fixture import legacy_binding, legacy_uncertain
     from psycopg import sql
 
     name = "serving_upgrade_" + uuid4().hex[:16]
@@ -625,7 +707,12 @@ def test_populated_v029_reservation_survives_migration_then_promotes(postgres, m
                 with monkeypatch.context() as setup_patch:
                     setup_patch.setattr(CreditManagement, "set_binding", legacy_binding)
                     configure_serving(legacy)
-                row = reserve(legacy, create(legacy).json())
+                    setup_patch.setattr(CreditExecution, "uncertain", legacy_uncertain)
+                    setup_patch.setattr(
+                        "gpu_platform.adapters.postgres.policy.EFFECTIVE_QUOTA_BUCKETS",
+                        "SELECT q.* FROM control.quota_buckets q",
+                    )
+                    row = reserve(legacy, create(legacy).json())
                 tables = [
                     "serving_deployments",
                     "serving_reservations",
@@ -640,7 +727,10 @@ def test_populated_v029_reservation_survives_migration_then_promotes(postgres, m
                 before = {t: query(legacy, f"SELECT * FROM control.{t}") for t in tables}
                 migrate(dsn)
                 migrate(dsn)
-                assert {t: query(legacy, f"SELECT * FROM control.{t}") for t in tables} == before
+                after = {t: query(legacy, f"SELECT * FROM control.{t}") for t in tables}
+                for posting in after["credit_postings"]:
+                    assert posting.pop("incident_position") is None
+                assert after == before
                 assert (
                     query(legacy, "SELECT count(*) AS n FROM control.serving_groups")[0]["n"] == 0
                 )

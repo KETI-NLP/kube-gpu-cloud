@@ -9,12 +9,15 @@ import base64
 import copy
 import hashlib
 import json
+from types import SimpleNamespace
+from uuid import uuid4
 
 import pytest
 import test_incident_pre_native as probe_tests
 import test_incident_pre_native_closure as producer_tests
 import test_incident_pre_native_resolution as resolution_tests
 from gpu_platform_agent import incident_pre_native as native
+from gpu_platform_agent import incident_systemd_session as systemd
 from gpu_platform_agent.boundary_journal import SignedDispatchJournal
 from gpu_platform_contracts.incident_custody import LOST_PROFILE as CUSTODY_PROFILE
 from gpu_platform_contracts.incident_pre_native import LOSS_PROFILE
@@ -46,6 +49,145 @@ def convert(node, ready_raw):
     raw = canonical(ready)
     result["bootstrap_ready_sha256"] = hashlib.sha256(raw).hexdigest()
     return result, raw
+
+
+def systemd_original(node, ready_raw):
+    reference = {k: copy.deepcopy(v) for k, v in node.items() if not k.startswith("terminal")}
+    reference.pop("transport_exit_code", None)
+    reference.update(
+        terminal_status=systemd.STATUS,
+        original_holder=dict(
+            unit="gpu-platform-runtime@5-222-0.service",
+            invocation_id="a" * 32,
+            wrapper_pid=222,
+            wrapper_start_ticks=100,
+            worker_pid=223,
+            worker_start_ticks=101,
+            prepared_image_child=None,
+        ),
+    )
+    ready = json.loads(ready_raw)
+    ready["originals"]["actor"] = dict(
+        boot_id=reference["boot_id"],
+        cgroup=r"/system.slice/system-gpu\x2dplatform\x2druntime.slice/gpu-platform-runtime@5-222-0.service",
+        parent_pid=222,
+        pid=223,
+        start_ticks=101,
+    )
+    ready["originals_sha256"] = digest(ready["originals"])
+    raw = canonical(ready)
+    reference["bootstrap_ready_sha256"] = hashlib.sha256(raw).hexdigest()
+    return reference, raw
+
+
+@pytest.mark.parametrize("foreign_socket", [False, True])
+def test_detached_systemd_trigger_rechecks_the_retained_launch_and_socket(
+    tmp_path, monkeypatch, foreign_socket
+):
+    attempt, boot = str(uuid4()), str(uuid4())
+    state = tmp_path / "state"
+    state.mkdir(mode=0o700)
+    session = state / ("service-control-" + attempt.replace("-", ""))
+    session.mkdir(mode=0o700)
+    info = session.stat()
+    pin = SimpleNamespace(device=info.st_dev, inode=info.st_ino, owner=0, mode=0o40700)
+    monkeypatch.setattr(systemd, "DirectoryPin", SimpleNamespace(capture=lambda path: pin))
+    pin.matches = lambda fd: None
+    holder = SimpleNamespace(wrapper_pid=222, worker_pid=223)
+    for name, payload in (
+        (
+            "launch-intent.json",
+            dict(
+                boot_id=boot,
+                wrapper_pid=222,
+                automatic_retry=False,
+                credentials_recorded=False,
+                physical_authority=False,
+            ),
+        ),
+        (
+            "stream-intent.json",
+            dict(
+                profile="gpu-platform-retained-installer-stream/v1",
+                original_wrapper_pid=222,
+                original_child_pid=223,
+                directory_pin=[pin.device, pin.inode, pin.owner, pin.mode],
+                automatic_retry=False,
+                physical_return_or_settlement_authority=False,
+            ),
+        ),
+    ):
+        record = session / name
+        record.write_bytes(canonical(payload))
+        record.chmod(0o600)
+    monkeypatch.setattr(systemd.os, "readlink", lambda path: "socket:[581]")
+    netpath = b"/run/foreign.sock" if foreign_socket else b"/run/gpu-platform-runtime/session.sock"
+    monkeypatch.setattr(
+        systemd, "bounded_read", lambda path: b"000: 00000003 0 0 0001 03 581 " + netpath
+    )
+    marker = dict(
+        boot_id=boot,
+        native_attempt_id=attempt,
+        original_directory=str(state / "journal/host" / attempt),
+    )
+    if foreign_socket:
+        with pytest.raises(ValueError):
+            systemd.verify_retained_socket_origin(holder, marker)
+    else:
+        systemd.verify_retained_socket_origin(holder, marker)
+
+
+def test_systemd_reference_needs_original_holder_and_current_exit(producer, monkeypatch):
+    f = producer
+    witness = native.observe(f.case.journal, f.binding, f.case.original.ready)
+    payload = native.qualify(f.case.journal, f.binding, f.case.original.ready, None, witness)
+    reference, raw = systemd_original(f.binding["original"], f.case.original.ready)
+    binding = {**f.binding, "original": reference}
+    witness["marker"]["bootstrap_ready_sha256"] = reference["bootstrap_ready_sha256"]
+    holder = closure.original_systemd_holder(reference, json.loads(raw))
+    payload.update(
+        ready_base64=base64.b64encode(raw).decode(),
+        original_terminal_status=systemd.STATUS,
+    )
+    evidence.inputs({k: binding[k] for k in evidence.BASE.split()})
+    with pytest.raises(ValueError):
+        closure.qualification(payload, binding, witness)
+    payload["systemd_exit"] = closure.systemd_exit_document(holder, binding["boot_id"])
+    result = closure.qualification(payload, binding, witness)
+    assert result["original_systemd_exit_sha256"] == digest(payload["systemd_exit"])
+    assert result["original_terminal_verified"] is False
+    payload["systemd_exit"]["original_cgroup_empty"] = False
+    with pytest.raises(ValueError):
+        closure.qualification(payload, binding, witness)
+
+    marker = witness["marker"]
+    monkeypatch.setattr(systemd, "on_current_boot", lambda boot: boot == binding["boot_id"])
+    monkeypatch.setattr(
+        systemd.fence, "_stored", lambda parent, name: systemd.intent(holder, marker)
+    )
+    unit = dict(MainPID="0", ActiveState="inactive", InvocationID="", ControlGroup="")
+    monkeypatch.setattr(systemd, "unit_properties", lambda _: unit)
+    monkeypatch.setattr(systemd, "bounded_read", lambda _: b"populated 0\nfrozen 0\n")
+    monkeypatch.setattr(systemd, "original_alive", lambda pid, ticks: pid == holder.worker_pid)
+    with pytest.raises(ValueError):
+        systemd.observe_exit(0, holder, marker)
+    monkeypatch.setattr(systemd, "original_alive", lambda pid, ticks: False)
+    assert systemd.observe_exit(0, holder, marker) == closure.systemd_exit_document(
+        holder, marker["boot_id"]
+    )
+    unit["InvocationID"] = "b" * 32
+    with pytest.raises(ValueError):
+        systemd.observe_exit(0, holder, marker)
+    # A previously closed service cannot invent a dispatch receipt. It must
+    # still have systemd's exact historical identity at the time of the read.
+    monkeypatch.setattr(systemd.fence, "_stored", lambda parent, name: None)
+    unit["InvocationID"] = ""
+    with pytest.raises(ValueError):
+        systemd.observe_exit(0, holder, marker)
+    unit["InvocationID"] = holder.invocation_id
+    assert systemd.observe_exit(0, holder, marker) == closure.systemd_exit_document(
+        holder, marker["boot_id"]
+    )
 
 
 @pytest.fixture

@@ -1,5 +1,6 @@
 """Real local borrowed pipes/process; remote native/GPU replies are TEST only."""
 
+import json
 import os
 import select
 import subprocess
@@ -29,6 +30,11 @@ for line in sys.stdin:
  if op=='bind':answer.update(actual_member_current_resolved=True,host_effect_attempted=False)
  if op=='activate':answer.update(exit_code=0)
  if op=='observe-activation':answer.update(transition=dict(original_process_exited=True))
+ if op=='fresh-kubelet':answer.update(identity=json.loads(sys.argv[2]))
+ if mode=='vanishing-replacement' and op=='fresh-kubelet':
+  answer.update(failed=True,same_originals_retained=True)
+ if op=='restore-route':answer.update(route=dict(route_leaf_absent=True,original_bytes_retained=True))
+ if op=='start' and mode=='relay-identity':assert packet['identity']==json.loads(sys.argv[2])
  if op=='start':answer.update(native_ready=False,original_FD_metadata=dict(profile='gpu-platform-original-frontend-metadata/v1',resources_sha256='a'*64,metadata_only=True,native_ready=False,physical_release_verified=False,settlement_authorized=False))
  if op=='observation':
   request=packet['request']
@@ -74,22 +80,8 @@ def factory():
     owned = []
 
     def make(mode="normal", timeout=2):
-        child = subprocess.Popen(
-            [sys.executable, "-I", "-B", "-u", "-c", PEER, mode],
-            stdin=subprocess.PIPE,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            bufsize=0,
-        )
-        owned.append(child)
-        # Separate interpreter startup from the deliberately short operation timeout.
-        # This marker is TEST only, never native/observer Ready or GPU authority.
-        assert select.select([child.stdout.fileno()], [], [], 5)[0]
-        assert child.stdout.readline() == b"TEST-PipeReady\n"
-
         def current():
             # Shape-only TEST identity, not an inspected/held native kubelet.
-            # The desktop sandbox /proc cgroup is not a node authority provider.
             return asdict(
                 ShimIdentity(
                     100,
@@ -104,7 +96,21 @@ def factory():
                 )
             )
 
-        return OriginalInstallerPort(child, current, timeout=timeout), child
+        child = subprocess.Popen(
+            [sys.executable, "-I", "-B", "-u", "-c", PEER, mode, json.dumps(current())],
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            bufsize=0,
+        )
+        owned.append(child)
+        # Separate interpreter startup from the deliberately short operation timeout.
+        # This marker is TEST only, never native/observer Ready or GPU authority.
+        assert select.select([child.stdout.fileno()], [], [], 5)[0]
+        assert child.stdout.readline() == b"TEST-PipeReady\n"
+
+        callback = None if mode in {"relay-identity", "vanishing-replacement"} else current
+        return OriginalInstallerPort(child, callback, timeout=timeout), child
 
     try:
         yield make
@@ -167,6 +173,19 @@ def test_same_original_pipe_sequence_retains_followup_and_caller_owns_terminal(f
     assert port.observe_closed() == closed
     with pytest.raises(ValueError):
         port.current()
+
+
+def test_restore_retires_route_before_looking_for_a_replacement(factory):
+    port, child = factory("vanishing-replacement")
+    with pytest.raises(ValueError):
+        port.restore()
+    assert port.effects == {"restore-route"}
+    assert port.pending is None and child.poll() is None
+
+
+def test_host_relay_reads_replacement_identity_from_original_pipe(factory):
+    port, _ = factory(mode="relay-identity")
+    assert port.start()["native_ready"] is False
 
 
 def test_pending_poll_cannot_consume_first_close_attempt_or_discard_reply(factory):
@@ -349,10 +368,11 @@ def test_late_effect_reply_reconciles_without_reissuing_original_command(factory
     args = ({"TEST": "member"},) if operation == "bind" else ()
     with pytest.raises(TimeoutError):
         getattr(port, operation)(*args)
-    assert port.pending == operation and operation in port.effects
+    pending = "restore-route" if operation == "restore" else operation
+    assert port.pending == pending and pending in port.effects
     time.sleep(0.2)
     answer = port.receive_pending()
-    assert answer["operation"] == operation and port.pending is None
+    assert answer["operation"] == pending and port.pending is None
     with pytest.raises(ValueError):
         getattr(port, operation)(*args)
     if operation == "close":

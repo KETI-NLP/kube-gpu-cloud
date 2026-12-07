@@ -117,6 +117,80 @@ def create_link(h, observed, values=None, key="link"):
     )
 
 
+def test_controller_links_only_current_signed_member_and_replays_without_a_second_write(
+    h, observed
+):
+    from types import SimpleNamespace
+
+    from scripts.runtime_nvidia_serving import KubernetesNvidiaServing
+
+    g = observed["group"]
+    group = {k: str(g[k]) for k in ("id", "deployment_id", "lws_uid", "attempt_id")}
+    _, reg, _, _ = observed["observer"]
+    pod = observed["values"]["pod_uid"]
+    selector = dict(rank=0, pod_uid=pod, boot_id=reg["registration"]["scope"]["boot_id"])
+    members = [dict(member_selector=selector)]
+    pods = [
+        dict(
+            metadata=dict(uid=pod),
+            status=dict(
+                containerStatuses=[
+                    dict(
+                        name="engine",
+                        restartCount=0,
+                        state={"running": {}},
+                        ready=True,
+                        containerID="containerd://" + observed["values"]["container_id"],
+                    )
+                ]
+            ),
+        )
+    ]
+    path = f"/api/v1/serving-deployments/{group['deployment_id']}/observation-links"
+    params = dict(
+        **selector,
+        group_id=group["id"],
+        lws_uid=group["lws_uid"],
+        container_id=observed["values"]["container_id"],
+    )
+    assert h.client.get(path + ":candidate", params=params, headers=h.headers).status_code == 403
+    for change in (dict(boot_id=str(uuid4())), dict(container_id="d" * 64), dict(rank=1)):
+        response = h.client.get(path + ":candidate", params=params | change, headers=admin(h))
+        assert response.status_code == 200 and response.json()["candidate"] is None
+
+    def request(method, endpoint, params):
+        result = h.client.request(method, endpoint, params=params, headers=admin(h))
+        assert result.status_code == 200, result.text
+        return result.json()
+
+    def create(dep, values, revision, key):
+        assert dep == group["deployment_id"] and revision == observed["deployment"]["revision"]
+        result = create_link(h, observed, values=values, key=key)
+        assert result.status_code == 200, result.text
+        return result.json()
+
+    operator = SimpleNamespace(request=request, create_serving_observation_link=create)
+    driver = KubernetesNvidiaServing(
+        {"runtime": {"runtime_class": {"object": {"name": "nvidia"}, "handler": "nvidia"}}},
+        {},
+        None,
+        None,
+        None,
+    )
+    driver.observer_operator = operator
+
+    def assessment():
+        return h.client.get(
+            path.replace("observation-links", "observation-assessment"), headers=h.headers
+        ).json()
+
+    before = accounting_state(h)
+    assert driver.link_running_members(group, pods, members, assessment())
+    assert not driver.link_running_members(group, pods, members, assessment())
+    assert len(query(h, "SELECT id FROM control.serving_observation_links")) == 1
+    assert accounting_state(h) == before
+
+
 def test_link_scope_evidence_replay_and_accounting_unchanged(h, observed):
     before = accounting_state(h)
     response = create_link(h, observed)

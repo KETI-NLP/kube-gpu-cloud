@@ -256,7 +256,7 @@ def _member_reads(args) -> dict:
     check(type(args.runtime_class) is str, "one scoped RuntimeClass required")
     runtime = pinned([args.runtime_class])[0]
     runtime["uid"] = str(UUID(runtime["uid"]))
-    check(runtime["name"] == "gpu-platform-scoped", "one scoped RuntimeClass required")
+    check(runtime["name"] in {"gpu-platform-scoped", "nvidia"}, "unsupported pinned RuntimeClass")
     seed = "\0".join((cluster_uid, namespace, namespace_uid, account_uid, runtime["uid"]))
     suffix = hashlib.sha256(seed.encode()).hexdigest()[:12]
     labels = {

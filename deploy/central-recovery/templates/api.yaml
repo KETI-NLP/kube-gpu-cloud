@@ -1,0 +1,79 @@
+{{- $deployment := required "package the existing API Deployment first" (.Files.Get "baseline.json") | fromJson -}}
+{{- if ne $deployment.metadata.namespace .Release.Namespace }}
+{{- fail "baseline namespace differs from release namespace" }}
+{{- end }}
+{{- $current := lookup "apps/v1" "Deployment" .Release.Namespace $deployment.metadata.name -}}
+{{- if and $current (ne $current.metadata.uid $deployment.uid) }}
+{{- fail "original API Deployment has been replaced" }}
+{{- end }}
+{{- if and .Release.IsInstall $current (ne (toJson $current.spec) (toJson $deployment.spec)) }}
+{{- fail "original API Deployment spec changed since it was captured" }}
+{{- end }}
+{{- $deployment = omit $deployment "uid" }}
+{{- $files := .Files.Glob "modules/*.py" -}}
+{{- if ne (len $files) 64 }}
+{{- fail "package the central recovery and scope modules first" }}
+{{- end }}
+{{- $modules := ($files.AsConfig | fromYaml) | toYaml }}
+{{- $name := printf "gp-central-recovery-%s" ($modules | sha256sum | trunc 16) }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ $name }}
+  namespace: {{ .Release.Namespace }}
+immutable: true
+data:
+  {{- $modules | nindent 2 }}
+---
+{{- $records := .Files.Glob "incident-review/*.json" }}
+{{- $reviewName := "" }}
+{{- if gt (len $records) 0 }}
+{{- $reviewData := ($records.AsConfig | fromYaml) | toYaml }}
+{{- $reviewName = printf "gp-central-reviews-%s" ($reviewData | sha256sum | trunc 16) }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ $reviewName }}
+  namespace: {{ .Release.Namespace }}
+immutable: true
+data:
+  {{- $reviewData | nindent 2 }}
+---
+{{- end }}
+{{- $pod := $deployment.spec.template.spec }}
+{{- $_ := set $pod "volumes" (append $pod.volumes (dict "name" "host-only-incident-verifier" "configMap" (dict "name" $name))) }}
+{{- if $reviewName }}
+{{- $_ := set $pod "volumes" (append $pod.volumes (dict "name" "incident-review-bundles" "configMap" (dict "name" $reviewName))) }}
+{{- end }}
+{{- range $container := $pod.containers }}
+{{- if eq $container.name "product" }}
+{{- $mounts := $container.volumeMounts }}
+{{- range $part := list "application" "transport" }}
+{{- $mounts = append $mounts (dict "name" "host-only-incident-verifier" "mountPath" (printf "/usr/local/lib/python3.12/site-packages/gpu_platform/%s/serving_scopes.py" $part) "subPath" (printf "%s_serving_scopes.py" $part) "readOnly" true) }}
+{{- end }}
+{{- range $layer := list "application" "transport" }}
+{{- $mounts = append $mounts (dict "name" "host-only-incident-verifier" "mountPath" (printf "/usr/local/lib/python3.12/site-packages/gpu_platform/%s/serving_metering.py" $layer) "subPath" (printf "%s_serving_metering.py" $layer) "readOnly" true) }}
+{{- end }}
+{{- range $module := list "serving_incidents" "allocation_authority" "release_authority" }}
+{{- $mounts = append $mounts (dict "name" "host-only-incident-verifier" "mountPath" (printf "/usr/local/lib/python3.12/site-packages/gpu_platform/adapters/postgres/%s.py" $module) "subPath" (printf "postgres_%s.py" $module) "readOnly" true) }}
+{{- end }}
+{{- range $layer := list "adapters/postgres" "application" "transport" }}
+{{- $mounts = append $mounts (dict "name" "host-only-incident-verifier" "mountPath" (printf "/usr/local/lib/python3.12/site-packages/gpu_platform/%s/serving_observations.py" $layer) "subPath" (printf "%s_serving_observations.py" (base $layer)) "readOnly" true) }}
+{{- end }}
+{{- range $file, $path := dict "serving_incident_pre_native.py" "gpu_platform/application" "serving_invocations.py" "gpu_platform/adapters/postgres" "user_invocations.py" "gpu_platform/application" "user_serving_routes.py" "gpu_platform/application" "serving_metering.py" "gpu_platform/domain" "serving_gateway.py" "gpu_platform_contracts" "serving_gateway_network.py" "gpu_platform/adapters" "user_serving_placement.py" "gpu_platform/adapters" "incident_custody.py" "gpu_platform_contracts" "incident_host_only_closure.py" "gpu_platform_evidence" "incident_pre_native_closure.py" "gpu_platform_evidence" "serving_incident_resolution.py" "gpu_platform/application" "serving_incident_maintenance.py" "gpu_platform/application" "serving_incident_reboot.py" "gpu_platform/application" }}
+{{- $mounts = append $mounts (dict "name" "host-only-incident-verifier" "mountPath" (printf "/usr/local/lib/python3.12/site-packages/%s/%s" $path $file) "subPath" $file "readOnly" true) }}
+{{- end }}
+{{- range $entry := $.Files.Get "dra-module-paths.json" | fromJsonArray }}
+{{- $mounts = append $mounts (dict "name" "host-only-incident-verifier" "mountPath" (printf "/usr/local/lib/python3.12/site-packages/%s" $entry.path) "subPath" $entry.filename "readOnly" true) }}
+{{- end }}
+{{- range $path, $_ := $records }}
+{{- $mounts = append $mounts (dict "name" "incident-review-bundles" "mountPath" (printf "/etc/gpu-platform/incident-review/%s" (base $path)) "subPath" (base $path) "readOnly" true) }}
+{{- end }}
+{{- $_ := set $container "volumeMounts" $mounts }}
+{{- end }}
+{{- end }}
+{{- $_ := set $deployment.metadata.labels "app.kubernetes.io/managed-by" .Release.Service }}
+{{- with .Files.Get "current-spec.json" }}
+{{- if and $current (ne (toJson $current.spec) (. | mustFromJson | toJson)) (ne (toJson $current.spec) (toJson $deployment.spec)) }}{{ fail "API Deployment changed since packaging" }}{{ end }}
+{{- end }}
+{{- $deployment | toYaml | nindent 0 }}

@@ -100,6 +100,9 @@ def test_closed_fail_policy_has_no_namespace_exemption_or_gpu_alias_gap(maintena
         "renamed-binding",
         "pagination",
         "remaining",
+        "implicit-type",
+        "wrong-item-type",
+        "wrong-item-api",
         "kind",
         "api",
         "duplicate",
@@ -139,6 +142,11 @@ def test_current_complete_maintenance_inventory_is_not_cached_admission_or_retur
         )
     elif fault in {"kind", "api"}:
         list(rows.values())[0]["kind" if fault == "kind" else "apiVersion"] = "TEST"
+    elif fault == "implicit-type":
+        for row in (policy, binding):
+            del row["kind"], row["apiVersion"]
+    elif fault in {"wrong-item-type", "wrong-item-api"}:
+        policy["kind" if fault == "wrong-item-type" else "apiVersion"] = "TEST"
     elif fault == "duplicate":
         list(rows.values())[0]["items"].append(copy.deepcopy(policy))
     elif fault in {"uid", "revision"}:
@@ -152,7 +160,7 @@ def test_current_complete_maintenance_inventory_is_not_cached_admission_or_retur
         return rows[path]
 
     api = SimpleNamespace(request=request)
-    if fault is None:
+    if fault in {None, "implicit-type"}:
         assert guard.check_admission_open(api, lambda n, v: saved.append((n, v))) is None
         assert len(calls) == len(saved) == 2
         # A later maintenance transition must be read, never reuse the prior result.

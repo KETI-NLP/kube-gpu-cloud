@@ -1,0 +1,4 @@
+apiVersion: v2
+name: runtime-observer-installer
+version: 0.1.0
+description: Install a reviewed pair of scheduled GPU observers from the controller evidence volume.

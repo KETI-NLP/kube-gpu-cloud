@@ -8,6 +8,10 @@ from pydantic import AwareDatetime, Field, model_validator
 
 from gpu_platform_contracts.workloads import Contract, Name
 
+DRA_SCOPE = "user-serving-scope-plan-dra-v1"
+DRA_TEMPLATE = "user-serving-full-gpu"
+DRA_QUOTA = "gpu.nvidia.com.deviceclass.resource.k8s.io/devices"
+
 
 class ServingScopeResources(Contract):
     cpu_millicores: int = Field(strict=True, ge=100, le=256_000)
@@ -32,9 +36,9 @@ class ServingScopePodDefaults(Contract):
 
 
 class ServingScopePlanInput(Contract):
-    contract: Literal["user-serving-scope-plan-v1", "user-serving-scope-plan-v2"] = (
-        "user-serving-scope-plan-v1"
-    )
+    contract: Literal[
+        "user-serving-scope-plan-v1", "user-serving-scope-plan-v2", "user-serving-scope-plan-dra-v1"
+    ] = "user-serving-scope-plan-v1"
     cluster_uid: UUID
     resources: ServingScopeResources
     pod_defaults: ServingScopePodDefaults | None = Field(
@@ -51,7 +55,9 @@ class ServingScopePlanInput(Contract):
 
     @model_validator(mode="after")
     def unique_refs(self):
-        if (self.contract == "user-serving-scope-plan-v2") != (self.pod_defaults is not None):
+        if self.contract == DRA_SCOPE and self.resources.gpu < 2:
+            raise ValueError("two full GPUs required for DRA serving")
+        if (self.contract != "user-serving-scope-plan-v1") != (self.pod_defaults is not None):
             raise ValueError("v2 requires explicit Pod defaults; v1 must remain unchanged")
         if self.pod_defaults is not None and not self.pod_defaults.within(self.resources):
             raise ValueError("two Pod defaults exceed aggregate scope budget")

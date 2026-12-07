@@ -1,0 +1,63 @@
+{
+  "driver": "nvidia-dra-driver-gpu v0.5.1",
+  "pod_command": [
+    "/usr/bin/gpu-kubelet-plugin",
+    "--help"
+  ],
+  "image_checks": {
+    "checked_at": "2026-12-03T11:18:53.331475+00:00",
+    "mode": "cpu-only driver --help",
+    "images": {
+      "amd64": {
+        "node": "workstation1",
+        "image": "127.0.0.1:31547/gpu-platform/dra-lifecycle@sha256:b12725d8d29b4dcfab9b34dd9d83efaf1beeed82069e421f85b118521d4123a6",
+        "binary_sha256": "4bcad5d4fd686840fbf30c48ef9f2c490e7e701145df61f98c6d9083354f9ca3",
+        "job_uid": "f2189329-6f35-4c7f-bd69-5b40cb279b75",
+        "pod_uid": "0f5da205-f48b-4836-8058-63c925de8bae",
+        "image_id": "127.0.0.1:31547/gpu-platform/dra-lifecycle@sha256:b12725d8d29b4dcfab9b34dd9d83efaf1beeed82069e421f85b118521d4123a6",
+        "exit": 0,
+        "node_ready": "True",
+        "legacy_nvidia_allocatable": "1"
+      },
+      "arm64": {
+        "node": "spark-6bd6",
+        "image": "127.0.0.1:31547/gpu-platform/dra-lifecycle@sha256:7799c0a889d7ca9b060a3fd8708cfb61b3a91a3b6cb16ddead0311612b505dd3",
+        "binary_sha256": "3e9b972d0bb9a671b9f5ed9e939cfe5cd4c26f50f59ca5e693e3b82d238f2a25",
+        "job_uid": "b074c720-a9f7-42b9-807e-c7d716e8bbd6",
+        "pod_uid": "675e8cf0-ede6-4d9e-8468-7a3f4c7bb65a",
+        "image_id": "127.0.0.1:31547/gpu-platform/dra-lifecycle@sha256:7799c0a889d7ca9b060a3fd8708cfb61b3a91a3b6cb16ddead0311612b505dd3",
+        "exit": 0,
+        "node_ready": "True",
+        "legacy_nvidia_allocatable": "1"
+      }
+    }
+  },
+  "helm_server_dry_run": [
+    "workstation1",
+    "spark-6bd6"
+  ],
+  "dry_run_uses_placeholder_signer_and_claim_slot": true,
+  "temporary_cpu_release_removed": true,
+  "first_cpu_job_error": "Image lacks /bin/sh. Reran the binary directly.",
+  "upstream_overlay_reapplied": true,
+  "go_package_tests_passed": 89,
+  "python_regressions_passed": 33,
+  "cross_language_signed_fixture_sha256": {
+    "prepared": "fec14244f159f22bec6d16e71465a588bc25ae4066794968da6dd6a5e5d921e1",
+    "unprepared": "273337740071a36a5e7964268b35098662d4550af7242639977b1f9863aaf6a3"
+  },
+  "incident": {
+    "checked_at": "2026-12-03T11:10:56.072087+00:00",
+    "state": "AwaitingFencing",
+    "blocked": true,
+    "release": false,
+    "held": "1020",
+    "finalized": "0",
+    "review_blocker": "IncidentOriginalOperatingHistoryRequired"
+  },
+  "incident_id": "2b98f470-3193-448c-84f7-dd4bbeabbf51",
+  "driver_activated": false,
+  "new_live_gpu_claim": false,
+  "new_lws_executed": false,
+  "actual_usage_settled": false
+}

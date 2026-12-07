@@ -146,6 +146,64 @@ def drain(worker, limit=100):
     return turns
 
 
+def test_current_operator_installs_rejected_scope_and_shared_worker_reconciles(
+    h, monkeypatch, tmp_path
+):
+    from functools import partial
+    from types import SimpleNamespace
+
+    from scripts import install_approved_serving_scope as installer
+
+    sid, view = plan(h)
+    manager = ServingScopeService(h.db.uow)
+    runtime = FakeKubernetes(view["cluster_uid"])
+    runtime.reject_post = 1
+    worker = ServingScopeWorker(h.db.uow, runtime)
+    apply(h, sid, view["revision"])
+    drain(worker)
+    failed = manager.get(h.operator, PROJECT, sid)
+    assert failed["state"] == "Failed"
+    with pytest.raises(Problem) as stale:
+        manager.installation(h.operator, PROJECT, sid, view["revision"])
+    assert stale.value.code == "RevisionMismatch"
+    handoff = manager.installation(h.operator, PROJECT, sid, failed["revision"])
+    assert handoff["plan_sha256"] == failed["plan_sha256"]
+    runtime.objects["/api/v1/namespaces/kube-system"] = {"metadata": {"uid": runtime.cluster_uid}}
+    central = SimpleNamespace(
+        serving_scope=partial(manager.get, h.operator),
+        serving_scope_installation=partial(manager.installation, h.operator),
+    )
+
+    class Proxy:
+        def __init__(self, kubeconfig, subject, allowed):
+            self.allowed = allowed
+
+        def request(self, method, path, body=None):
+            assert method in self.allowed[path]
+            return runtime.get(path) if method == "GET" else runtime.post(path, body)
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr(installer, "KubectlProxyAPI", Proxy)
+    runtime.lose_create.add(runtime.post_number + 2)
+    args = (central, tmp_path / "kubeconfig", "operator", PROJECT, sid, failed["revision"])
+    with pytest.raises(TimeoutError):
+        installer.install(*args)
+    observed = installer.install(*args)
+    posted = runtime.post_number
+    assert installer.install(*args) == observed and runtime.post_number == posted
+    change(h, sid, failed["revision"], "Reconcile")
+    drain(worker)
+    ready = manager.get(h.operator, PROJECT, sid)
+    assert ready["state"] == "Ready"
+    assert {item["logical_key"]: item["observed_uid"] for item in ready["objects"]} == observed
+    assert runtime.post_number == posted
+    with pytest.raises(Problem) as error:
+        manager.installation(h.operator, PROJECT, sid, ready["revision"])
+    assert error.value.code == "ServingScopeNotInstallable"
+
+
 def test_kubernetes_canonical_resource_quantities_preserve_owned_projection():
     scope_id, project_id, owner = uuid4(), uuid4(), uuid4()
     _, objects = render(scope_id, project_id, owner, request())
@@ -594,3 +652,30 @@ def test_plan_cas_api_cli_history_and_immutable_events(h, tmp_path):
     ):
         with pytest.raises(psycopg.errors.RaiseException):
             query(h, statement)
+
+
+def test_reconcile_after_refused_delete_confirms_original_objects_absent(h, monkeypatch):
+    scope_id, value = plan(h)
+    runtime = FakeKubernetes(value["cluster_uid"])
+    service = ServingScopeService(h.db.uow)
+    worker = ServingScopeWorker(h.db.uow, runtime)
+    apply(h, scope_id, value["revision"])
+    drain(worker)
+    ready = service.get(h.operator, PROJECT, scope_id)
+    monkeypatch.setattr(runtime, "delete", lambda path, uid: (403, {}))
+    change(h, scope_id, ready["revision"], "Delete")
+    drain(worker)
+    failed = service.get(h.operator, PROJECT, scope_id)
+    assert failed["state"] == "Failed"
+
+    # The operator withdrew precisely the original UIDs after the refusal.
+    for item in ready["objects"]:
+        assert runtime.objects[item["object_path"]]["metadata"]["uid"] == item["observed_uid"]
+        del runtime.objects[item["object_path"]]
+    runtime.calls.clear()
+    change(h, scope_id, failed["revision"], "Reconcile")
+    drain(worker)
+    result = service.get(h.operator, PROJECT, scope_id)
+    assert result["state"] == "Absent"
+    assert all(item["state"] == "Absent" for item in result["objects"])
+    assert all(call[0] == "GET" for call in runtime.calls)

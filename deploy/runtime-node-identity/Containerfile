@@ -1,0 +1,10 @@
+# Build separately for each selected architecture from its reviewed agent image.
+# The archive-volume target reads the reviewed archives from the read-only claim.
+ARG AGENT_BASE
+FROM ${AGENT_BASE} AS archive-volume
+USER 10001:10001
+RUN python3 -I -B -c "from gpu_platform_agent.runtime_node_image_session import prepare_reviewed_start; from gpu_platform_agent.runtime_kubelet_images import PreparedKubeletChild"
+
+FROM archive-volume AS embedded-archives
+COPY --chmod=0444 images/application.tar /opt/gpu-platform/images/application.tar
+COPY --chmod=0444 images/sandbox.tar /opt/gpu-platform/images/sandbox.tar

@@ -1,0 +1,51 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: {{ .Release.Name }}}
+spec:
+  podSelector:
+    matchLabels: {pod-cgroup-review: {{ .Release.Name | quote }}}
+  policyTypes: [Ingress, Egress]
+{{- range $i,$s := .Values.members }}
+{{- $node := lookup "v1" "Node" "" $s.node }}
+{{- if or (not $node) (ne $node.metadata.uid $s.nodeUID) (ne $node.status.nodeInfo.bootID $s.boot) }}{{ fail "enrolled Node UID and boot required" }}{{ end }}
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ $.Release.Name }}-{{ $i }}
+  labels: {pod-cgroup-review: {{ $.Release.Name | quote }}}
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 90
+  template:
+    metadata:
+      labels: {pod-cgroup-review: {{ $.Release.Name | quote }}}
+    spec:
+      nodeName: {{ $s.node | quote }}
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext: {runAsNonRoot: true, runAsUser: 65532, runAsGroup: 65532, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: review
+          image: docker.io/library/python@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b
+          imagePullPolicy: IfNotPresent
+          command:
+            - python
+            - -I
+            - -B
+            - -c
+            - |
+              {{- $.Files.Get "review.py" | required "review program required" | nindent 14 }}
+          env:
+            - {name: REVIEW, value: {{ $s | toJson | quote }}}
+            - name: POD_UID
+              valueFrom: {fieldRef: {fieldPath: metadata.uid}}
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+          resources: {requests: {cpu: 10m, memory: 24Mi}, limits: {cpu: 200m, memory: 96Mi}}
+          volumeMounts:
+            - {name: kubepods, mountPath: /records/kubepods.slice, readOnly: true}
+      volumes:
+        - name: kubepods
+          hostPath: {path: /sys/fs/cgroup/kubepods.slice, type: Directory}
+{{- end }}

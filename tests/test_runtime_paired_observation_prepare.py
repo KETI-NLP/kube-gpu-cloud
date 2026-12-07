@@ -707,3 +707,289 @@ def test_revoked_source_current_read_blocks_next_cluster_effect(prepared):
         p.value.advance_once(uid)
     assert node.journal.snapshot()["created_count"] == 0
     assert (node.directory / "source/private.key").exists()
+
+
+def test_compact_pair_waits_for_both_current_pods_and_signed_prefixes(prepared, monkeypatch):
+    from gpu_platform_evidence.observation import signed
+    from test_observation_ingest import batches
+
+    from scripts.runtime_compact_observer import CompactScheduledPair
+
+    p = prepared
+    pair = CompactScheduledPair(p.factory)
+    visible = {}
+    from urllib.parse import parse_qs, urlsplit
+
+    def list_pod(path):
+        name = parse_qs(urlsplit(path).query)["fieldSelector"][0].removeprefix("metadata.name=")
+        return dict(
+            apiVersion="v1", kind="PodList", items=[visible[name]] if name in visible else []
+        )
+
+    monkeypatch.setattr(p.factory.kubernetes, "get", list_pod, raising=False)
+
+    def advance():
+        return pair.advance(p.s.group, p.s.pods, p.s.boots, lambda: None)
+
+    assert not advance()
+    originals = (p.factory.directory / "compact-pair.json").read_bytes()
+    assert len(json.loads(originals)["sources"]) == 2
+    for index, source in enumerate(pair.sources.values()):
+        reg = source.registration
+        assert reg.registration_confirmed()
+        path = reg.directory
+        assert (path / "compact-stage.json").stat().st_mode & 0o777 == 0o600
+        pod = copy.deepcopy(source.pod)
+        pod["metadata"].update(uid=str(uuid4()), resourceVersion="10")
+        pod["spec"]["nodeName"] = source.node_name
+        pod["status"] = dict(
+            phase="Running",
+            containerStatuses=[
+                dict(
+                    name=c["name"],
+                    ready=True,
+                    restartCount=0,
+                    containerID="containerd://" + str(uuid4()),
+                    imageID=pod["metadata"]["annotations"]["gpu-platform.dev/image-id"],
+                    state=dict(running=dict(startedAt="2026-12-04T00:00:00Z")),
+                )
+                for c in pod["spec"]["containers"]
+            ],
+        )
+        visible[pod["metadata"]["name"]] = pod
+        assert not advance()
+        key = (path / "source/private.key").read_text().strip()
+        token = (path / "source.token").read_text().strip()
+        for batch in batches(reg.registered)[:2]:
+            response = p.h.client.post(
+                "/internal/v1/observation-batches",
+                json=signed(key, reg.registered, batch),
+                headers={"Authorization": "Bearer " + token},
+            )
+            assert response.status_code == 200
+        assert advance() == (index == 1)
+    assert advance() and (p.factory.directory / "compact-pair.json").read_bytes() == originals
+    pod["metadata"]["uid"] = str(uuid4())
+    with pytest.raises(ValueError, match="CompactSourceSessionChanged"):
+        advance()
+
+
+@pytest.mark.parametrize("isolated_storage", [False, True])
+def test_compact_installer_recovers_one_helm_response_and_checks_both_policies(
+    prepared, tmp_path, isolated_storage
+):
+    from scripts import install_scheduled_compact_observers as installer
+    from scripts import nri_s1_live_session_lifecycle as lifecycle
+
+    p = prepared
+    sources = {}
+    for uid in p.nodes:
+        src = p.factory.build_compact(uid, p.s.group, p.s.pods, p.s.boots)
+        src.registration.register_once()
+        sources[uid] = src.registration.registered["registration"]["source_id"]
+    state = tmp_path / "installer"
+    state.mkdir(mode=0o700)
+    uid = next(iter(sources))
+    root = p.factory.directory / uid
+    binding = installer.private_json(root / "source/binding.json")
+    idx = dict(**binding["group"], sources=sources)
+    cfg = p.nodes[uid]
+    approval = dict(
+        nodes={
+            uid: {
+                k: cfg[k]
+                for k in (
+                    "target_file",
+                    "host_impact_file",
+                    "image_id",
+                    "image_ref",
+                    "api_server",
+                    "api_ca_sha256",
+                )
+            }
+        },
+        product=dict(
+            **p.factory.product, ca_file=root / "product-ca.pem", ca_sha256=p.factory.ca_sha256
+        ),
+        cluster_uid=binding["cluster_uid"],
+    )
+    subject = p.factory.kubernetes.subject
+    api = cfg["api"]
+    system_namespace = installer.renderer.load_target(cfg["target_file"])["system_namespace"]
+    if isolated_storage:
+        approval.update(
+            binding_slot={"namespace": system_namespace},
+            workspace=binding["namespace"],
+            scope_id=str(uuid4()),
+        )
+
+    def factory(target):
+        api.scope_verified = False
+        return api
+
+    def open_node():
+        return installer.NodeInstall(root, uid, approval, idx, factory, state, subject)
+
+    installs = []
+
+    def helm(name, ns, values):
+        assert ns == (binding["namespace"]["name"] if isolated_storage else system_namespace)
+        assert values["session"]["metadata"]["namespace"] == system_namespace
+        if isolated_storage:
+            assert values["releaseWorkspace"] == {
+                "uid": binding["namespace"]["uid"],
+                "scopeID": approval["scope_id"],
+                "observerNamespace": system_namespace,
+            }
+        installs.append(name)
+        for obj in [values["session"], *values["policies"]]:
+            item = copy.deepcopy(obj)
+            item["metadata"].setdefault("annotations", {}).update(
+                {"meta.helm.sh/release-name": name, "meta.helm.sh/release-namespace": ns}
+            )
+            api.request("POST", lifecycle._collection_path(item), item)
+        raise OSError("lost Helm response")
+
+    def step(node):
+        return node.advance(lambda: None, helm, lambda name, ns: "deployed")
+
+    n = open_node()
+    try:
+        for _ in range(6):
+            assert not step(n)
+        api.access_requests.clear()
+        stage_terminal(api, n.journal)
+        (pod,) = api.stage_pods
+        message = api.logs[(pod["metadata"]["namespace"], pod["metadata"]["name"], "source-stage")]
+        pod["status"]["containerStatuses"][0]["state"]["terminated"]["message"] = message
+        api.logs.clear()
+        assert not step(n) and n.journal.snapshot()["stage_accepted"]
+        assert not any(a.get("subresource") == "log" for a in api.access_requests)
+        with pytest.raises(OSError, match="lost Helm response"):
+            step(n)
+    finally:
+        n.journal.close()
+    n = open_node()
+    try:
+        assert step(n) and len(installs) == 1
+        policy = api.objects[lifecycle._path(n.items[-2])]
+        policy["metadata"]["annotations"]["meta.helm.sh/release-name"] = "another-release"
+        with pytest.raises(ValueError, match="ObserverHelmOwnerChanged"):
+            step(n)
+        assert len(installs) == 1
+    finally:
+        n.journal.close()
+
+
+def test_compact_install_pair_replay_is_read_only_after_deadline(prepared, tmp_path):
+    from datetime import UTC
+
+    from scripts import install_scheduled_compact_observers as installer
+    from scripts import nri_s1_live_session_lifecycle as lifecycle
+    from scripts.runtime_compact_observer import CompactScheduledPair
+
+    p = prepared
+    p.factory.kubernetes.get = lambda path: {"apiVersion": "v1", "kind": "PodList", "items": []}
+    pair = CompactScheduledPair(p.factory)
+    assert not pair.advance(p.s.group, p.s.pods, p.s.boots, lambda: None)
+    nodes = {}
+    subject = p.factory.kubernetes.subject
+    scope_id = str(uuid4())
+    now = datetime.now(UTC)
+    for uid, cfg in p.nodes.items():
+        api = cfg["api"]
+        src = pair.sources[uid].registration
+        binding = installer.private_json(src.directory / "source/binding.json")
+        ns = binding["namespace"]["name"]
+        api.namespaces[ns]["metadata"]["annotations"] = {"gpu-platform.dev/serving-scope": scope_id}
+        api.objects[
+            f"/apis/leaderworkerset.x-k8s.io/v1/namespaces/{ns}/leaderworkersets/{p.s.lws['metadata']['name']}"
+        ] = p.s.lws
+        for pod in p.s.pods:
+            meta = copy.deepcopy(pod)
+            meta["metadata"]["ownerReferences"] = [
+                dict(
+                    kind="LeaderWorkerSet",
+                    apiVersion=p.s.lws["apiVersion"],
+                    name=p.s.lws["metadata"]["name"],
+                    uid=p.s.lws["metadata"]["uid"],
+                    controller=True,
+                )
+            ]
+            api.objects[lifecycle._path(meta)] = meta
+        nodes[uid] = {
+            k: str(cfg[k])
+            for k in (
+                "target_file",
+                "host_impact_file",
+                "image_id",
+                "image_ref",
+                "api_server",
+                "api_ca_sha256",
+            )
+        }
+    approval = dict(
+        nodes=nodes,
+        cluster_uid=binding["cluster_uid"],
+        scope_id=scope_id,
+        workspace=binding["namespace"],
+        attempt_id=binding["group"]["attempt_id"],
+        expires_at=(now + timedelta(minutes=5)).isoformat(),
+        product=dict(
+            **p.factory.product,
+            ca_file=str(src.directory / "product-ca.pem"),
+            ca_sha256=p.factory.ca_sha256,
+        ),
+    )
+
+    def transport(target):
+        api = p.nodes[target["node_uid"]]["api"]
+        api.scope_verified = False
+        return api
+
+    installs = []
+
+    def install(name, namespace, values):
+        api = p.nodes[values["session"]["metadata"]["annotations"]["gpu-platform.dev/node-uid"]][
+            "api"
+        ]
+        for item in [values["session"], *values["policies"]]:
+            item = copy.deepcopy(item)
+            item["metadata"].setdefault("annotations", {}).update(
+                {"meta.helm.sh/release-name": name, "meta.helm.sh/release-namespace": namespace}
+            )
+            api.request("POST", lifecycle._collection_path(item), item)
+        installs.append(name)
+
+    def progress(_):
+        for uid, cfg in p.nodes.items():
+            api = cfg["api"]
+            j = p.factory.retained[uid]["nri_journal"]
+            if lifecycle._path(j.plan[lifecycle.STAGE_INDEX]) in api.objects:
+                stage_terminal(api, j)
+                (pod,) = api.stage_pods
+                # Kubernetes keeps the original stage Pod UID on later reads.
+                if "stage_uid" in cfg:
+                    pod["metadata"]["uid"] = cfg["stage_uid"]
+                cfg["stage_uid"] = pod["metadata"]["uid"]
+                pod["status"]["containerStatuses"][0]["state"]["terminated"]["message"] = api.logs[
+                    (pod["metadata"]["namespace"], pod["metadata"]["name"], "source-stage")
+                ]
+
+    args = (
+        p.factory.directory,
+        approval,
+        tmp_path / "install-state",
+        transport,
+        subject,
+        install,
+        lambda name, ns: "deployed",
+    )
+    result = installer.run_pair(*args, clock=lambda: now, pause=progress)
+    assert result["releases"] == sorted(installs) and len(installs) == 2
+    for cfg in p.nodes.values():
+        cfg["api"].calls.clear()
+    assert (
+        installer.run_pair(*args, clock=lambda: now + timedelta(hours=2), pause=progress) == result
+    )
+    assert all(method == "GET" for cfg in p.nodes.values() for method, _ in cfg["api"].calls)

@@ -1,0 +1,33 @@
+{{- if not .Values.refreshIdentity }}
+{{- with .Values.startDelivery }}
+{{- $system := $.Release.Namespace }}
+{{- $name := printf "gp-start-input-%s" $.Values.deploymentID }}
+{{- if $.Values.defaultRuntimeStart }}
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: {{ $name }}}
+data:
+  approval.json: {{ toJson . | quote }}
+{{- end }}
+{{- range $role := list "starter" "executor" }}
+{{- $ns := ternary $system $.Values.workloadNamespace (eq $role "starter") }}
+{{- $pod := required "review Pod required" (get $.Values.startDelivery.reviewers $role) }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {namespace: {{ $ns | quote }}, name: {{ $name }}}
+rules:
+  - {apiGroups: [""], resources: [pods], verbs: [get], resourceNames: [{{ required "review Pod name required" $pod.name | quote }}]}
+  - {apiGroups: [""], resources: [configmaps], verbs: [get], resourceNames: [{{ $.Values.startDelivery.plan.name | quote }}{{ if eq $role "starter" }}, {{ printf "gp-s1-%s" $.Values.deploymentID | quote }}{{ if $.Values.scopePublication }}, {{ printf "gp-s1-%s.%s" $.Values.deploymentID $.Values.scopeID | quote }}{{ end }}{{ end }}]}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {namespace: {{ $ns | quote }}, name: {{ $name }}}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: {{ $name }}}
+subjects:
+  {{- range $.Values.originalStart.accounts }}
+  - {kind: ServiceAccount, namespace: {{ $system | quote }}, name: {{ .name | quote }}}
+  {{- end }}
+{{- end }}
+{{- end }}
+{{- end }}

@@ -131,9 +131,17 @@ def pending_parent(whole, prepared, tmp_path, monkeypatch):
 
 
 def test_native_receiver_pinned_before_metadata_ACK_and_kept_after_child_exit(managed, monkeypatch):
+    from gpu_platform_agent.runtime_native_fd_keeper import OriginalNativeFDKeeper
+
     manager = managed["manager"]
     original = publication.OriginalFrontendCustodian.accept
+    initialize_keeper = OriginalNativeFDKeeper.__init__
     calls = []
+
+    def initialize(keeper, path):
+        assert manager.child is None
+        initialize_keeper(keeper, path)
+        calls.append("keeper-ready")
 
     def accept(receiver, channel):
         assert manager.native_receiver is not None
@@ -141,9 +149,11 @@ def test_native_receiver_pinned_before_metadata_ACK_and_kept_after_child_exit(ma
         calls.append("before-ACK")
         return original(receiver, channel)
 
+    monkeypatch.setattr(OriginalNativeFDKeeper, "__init__", initialize)
     monkeypatch.setattr(publication.OriginalFrontendCustodian, "accept", accept)
     manager.start()
-    assert calls == ["before-ACK"] and manager.native_receiver.thread.ident is not None
+    assert calls == ["keeper-ready", "before-ACK"]
+    assert manager.native_receiver.thread.ident is not None
     assert manager.observe(milliseconds=5000)
     # Actual unprivileged child never reached native startup. TEST marker only
     # exercises the parent's refusal to discard hypothetical retained handles.
@@ -477,6 +487,9 @@ def test_actual_product_child_first_serve_publishes_originals_before_native_deni
     assert held is manager.resources
     assert manager.observe(milliseconds=5000)
     assert manager.child.returncode == 1  # Real rootful preflight denies, not a readiness success.
+    failure = json.loads(Path(manager.child_inputs_file + ".startup-failure.json").read_bytes())
+    assert failure["stage"] == "configure-native-host"
+    assert failure["authority"] is failure["diagnostic"]["authority"] is False
     held.current()
     inherited = held.inherited()
     assert module.identity(inherited["kubelet"]["identity"]) == s["kubelet"].inspect()
@@ -498,6 +511,52 @@ def test_actual_product_child_first_serve_publishes_originals_before_native_deni
     assert Path(s["value"]["listener"]["path"]).is_socket()
     s["kubelet"].inspect()
     s["primary"][1].inspect()
+
+
+def test_original_manager_watch_starts_after_single_threaded_host_install(managed, monkeypatch):
+    manager = managed["manager"]
+    original_import = "from gpu_platform_agent.runtime_kubelet_manager import serve_original_child"
+    test_startup = """
+from types import SimpleNamespace
+from gpu_platform_agent import runtime_kubelet_command as command
+from gpu_platform_agent.runtime_gpu_host_install import OriginalGPUHostInstaller
+import threading
+
+class TESTResource:
+    def close(self):
+        pass
+
+class TESTRuntime:
+    process = execution = None
+    def __init__(self, host, *, native_publisher, **options):
+        self.publisher = native_publisher
+    def start(self, **options):
+        self.publisher.manager_current()
+        OriginalGPUHostInstaller._single_new_installer(SimpleNamespace(pid=os.getpid()))
+
+class TESTExecution(TESTResource):
+    def __init__(self, runtime, value):
+        runtime.execution = self
+    def prepare(self):
+        if not any(t.name == 'original-manager-lifetime' for t in threading.enumerate()):
+            raise TypeError('TEST watch did not start after native host install')
+        raise RuntimeError('TEST expected stop before any real native launch')
+
+command._configured = lambda *a, **k: (TESTResource(), TESTResource(), TESTResource(), {})
+command.OriginalGPUHostRuntime = TESTRuntime
+command.OriginalGPUHostExecution = TESTExecution
+"""
+    monkeypatch.setattr(
+        module,
+        "_BOOTSTRAP",
+        module._BOOTSTRAP.replace(original_import, test_startup + original_import),
+    )
+
+    assert manager.start() is manager.resources
+    assert manager.observe(milliseconds=5000) and manager.child.returncode == 1
+    failure = json.loads(Path(manager.child_inputs_file + ".startup-failure.json").read_bytes())
+    assert failure["stage"] == "prepare-native-execution"
+    assert failure["diagnostic"]["error_type"] == "RuntimeError"
 
 
 def test_32_competing_manager_starts_launch_one_actual_child(managed):
@@ -538,7 +597,14 @@ def test_original_metadata_leaf_is_preserved_no_retry_or_adoption(managed, leaf)
 
 def test_pidfd_capture_failure_closes_gate_without_numeric_PID_signal(managed, monkeypatch):
     manager = managed["manager"]
-    monkeypatch.setattr(module.os, "pidfd_open", lambda *a: (_ for _ in ()).throw(OSError("TEST")))
+    pidfd_open = module.os.pidfd_open
+
+    def fail_frontend(pid, flags=0):
+        if manager.child is not None and pid == manager.child.pid:
+            raise OSError("TEST frontend pidfd unavailable")
+        return pidfd_open(pid, flags)
+
+    monkeypatch.setattr(module.os, "pidfd_open", fail_frontend)
     monkeypatch.setattr(module.signal, "pidfd_send_signal", lambda *a: pytest.fail("no pidfd"))
     with pytest.raises(OSError):
         manager.start()
@@ -561,7 +627,8 @@ def test_lost_publication_ACK_retains_copies_and_prevents_first_native_start(man
     with pytest.raises(OSError):
         manager.start()
     assert manager.resources is not None
-    assert manager.observe(milliseconds=5000)
+    manager.child.wait(timeout=publication.STARTUP_WIRE_TIMEOUT + 5)
+    assert manager.observe()
     manager.resources.current()
     assert manager.child.returncode == 1
     assert not list(Path(managed["value"]["startup"]["journal"]["directory"]).glob("*.sqlite"))

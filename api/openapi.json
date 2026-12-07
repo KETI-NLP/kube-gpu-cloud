@@ -2335,6 +2335,81 @@
         "title": "ClearCommand",
         "type": "object"
       },
+      "ClosedInstallerStream": {
+        "additionalProperties": false,
+        "description": "An exact ended installer stream with no S1 host operation history.",
+        "properties": {
+          "S1_head": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "S1 Head",
+            "type": "string"
+          },
+          "S1_header_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "S1 Header Sha256",
+            "type": "string"
+          },
+          "S1_metadata_bytes": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 1048576.0,
+            "title": "S1 Metadata Bytes",
+            "type": "integer"
+          },
+          "S1_metadata_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "S1 Metadata Sha256",
+            "type": "string"
+          },
+          "boot_id": {
+            "format": "uuid",
+            "title": "Boot Id",
+            "type": "string"
+          },
+          "bootstrap_ready_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Bootstrap Ready Sha256",
+            "type": "string"
+          },
+          "native_attempt_id": {
+            "format": "uuid",
+            "title": "Native Attempt Id",
+            "type": "string"
+          },
+          "node": {
+            "$ref": "#/components/schemas/NodeBinding"
+          },
+          "prepared_template_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Prepared Template Sha256",
+            "type": "string"
+          },
+          "stream_exit_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Stream Exit Sha256",
+            "type": "string"
+          },
+          "terminal_status": {
+            "const": "OriginalInstallerStreamExited",
+            "title": "Terminal Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "node",
+          "boot_id",
+          "native_attempt_id",
+          "bootstrap_ready_sha256",
+          "prepared_template_sha256",
+          "S1_metadata_sha256",
+          "S1_metadata_bytes",
+          "S1_header_sha256",
+          "S1_head",
+          "terminal_status",
+          "stream_exit_sha256"
+        ],
+        "title": "ClosedInstallerStream",
+        "type": "object"
+      },
       "ClusterSessionView": {
         "properties": {
           "active": {
@@ -3455,15 +3530,23 @@
               "Grant",
               "Charge",
               "DebitAdjustment",
-              "CreditAdjustment"
+              "CreditAdjustment",
+              "IncidentDisposition"
             ],
             "title": "Kind",
             "type": "string"
           },
           "period_start": {
-            "format": "date-time",
-            "title": "Period Start",
-            "type": "string"
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Period Start"
           },
           "reason": {
             "anyOf": [
@@ -4292,6 +4375,91 @@
         "title": "HTTPValidationError",
         "type": "object"
       },
+      "HostOnlySystemdTerminal": {
+        "additionalProperties": false,
+        "description": "A reference to retained original cleanup, subject to independent replay.",
+        "properties": {
+          "S1_head": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "S1 Head",
+            "type": "string"
+          },
+          "S1_header_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "S1 Header Sha256",
+            "type": "string"
+          },
+          "S1_metadata_bytes": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 1048576.0,
+            "title": "S1 Metadata Bytes",
+            "type": "integer"
+          },
+          "S1_metadata_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "S1 Metadata Sha256",
+            "type": "string"
+          },
+          "boot_id": {
+            "format": "uuid",
+            "title": "Boot Id",
+            "type": "string"
+          },
+          "bootstrap_ready_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Bootstrap Ready Sha256",
+            "type": "string"
+          },
+          "native_attempt_id": {
+            "format": "uuid",
+            "title": "Native Attempt Id",
+            "type": "string"
+          },
+          "node": {
+            "$ref": "#/components/schemas/NodeBinding"
+          },
+          "original_holder": {
+            "$ref": "#/components/schemas/OriginalSystemdHolder"
+          },
+          "prepared_template_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Prepared Template Sha256",
+            "type": "string"
+          },
+          "preserved_evidence_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Preserved Evidence Sha256",
+            "type": "string"
+          },
+          "retirement_result_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Retirement Result Sha256",
+            "type": "string"
+          },
+          "terminal_status": {
+            "const": "OriginalHostOnlySystemdExited",
+            "title": "Terminal Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "node",
+          "boot_id",
+          "native_attempt_id",
+          "bootstrap_ready_sha256",
+          "prepared_template_sha256",
+          "S1_metadata_sha256",
+          "S1_metadata_bytes",
+          "S1_header_sha256",
+          "S1_head",
+          "terminal_status",
+          "original_holder",
+          "preserved_evidence_sha256",
+          "retirement_result_sha256"
+        ],
+        "title": "HostOnlySystemdTerminal",
+        "type": "object"
+      },
       "IdentityTLSPeer": {
         "additionalProperties": false,
         "properties": {
@@ -4358,6 +4526,138 @@
           "reference"
         ],
         "title": "Image",
+        "type": "object"
+      },
+      "IncidentCustodyInput": {
+        "additionalProperties": false,
+        "properties": {
+          "custody": {
+            "discriminator": {
+              "mapping": {
+                "incident-original-terminal-loss-custody/v1": "#/components/schemas/TerminalLossCustody",
+                "incident-pre-native-custody/v1": "#/components/schemas/PreNativeCustody"
+              },
+              "propertyName": "profile"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PreNativeCustody"
+              },
+              {
+                "$ref": "#/components/schemas/TerminalLossCustody"
+              }
+            ],
+            "title": "Custody"
+          },
+          "incident_id": {
+            "format": "uuid",
+            "title": "Incident Id",
+            "type": "string"
+          },
+          "plan_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Plan Sha256",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Reason",
+            "type": "string"
+          },
+          "request_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Request Sha256",
+            "type": "string"
+          }
+        },
+        "required": [
+          "incident_id",
+          "request_sha256",
+          "plan_sha256",
+          "custody",
+          "reason"
+        ],
+        "title": "IncidentCustodyInput",
+        "type": "object"
+      },
+      "InterruptedInstaller": {
+        "additionalProperties": false,
+        "properties": {
+          "S1_head": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "S1 Head",
+            "type": "string"
+          },
+          "S1_header_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "S1 Header Sha256",
+            "type": "string"
+          },
+          "S1_metadata_bytes": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 1048576.0,
+            "title": "S1 Metadata Bytes",
+            "type": "integer"
+          },
+          "S1_metadata_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "S1 Metadata Sha256",
+            "type": "string"
+          },
+          "boot_id": {
+            "format": "uuid",
+            "title": "Boot Id",
+            "type": "string"
+          },
+          "bootstrap_ready_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Bootstrap Ready Sha256",
+            "type": "string"
+          },
+          "interruption_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Interruption Sha256",
+            "type": "string"
+          },
+          "native_attempt_id": {
+            "format": "uuid",
+            "title": "Native Attempt Id",
+            "type": "string"
+          },
+          "node": {
+            "$ref": "#/components/schemas/NodeBinding"
+          },
+          "original_holder": {
+            "$ref": "#/components/schemas/OriginalSystemdHolder"
+          },
+          "prepared_template_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Prepared Template Sha256",
+            "type": "string"
+          },
+          "terminal_status": {
+            "const": "OriginalInstallerInterrupted",
+            "title": "Terminal Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "node",
+          "boot_id",
+          "native_attempt_id",
+          "bootstrap_ready_sha256",
+          "prepared_template_sha256",
+          "S1_metadata_sha256",
+          "S1_metadata_bytes",
+          "S1_header_sha256",
+          "S1_head",
+          "terminal_status",
+          "original_holder",
+          "interruption_sha256"
+        ],
+        "title": "InterruptedInstaller",
         "type": "object"
       },
       "InventoryAck": {
@@ -6269,6 +6569,92 @@
         "title": "LineageView",
         "type": "object"
       },
+      "LostOriginalTerminal": {
+        "additionalProperties": false,
+        "properties": {
+          "S1_head": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "S1 Head",
+            "type": "string"
+          },
+          "S1_header_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "S1 Header Sha256",
+            "type": "string"
+          },
+          "S1_metadata_bytes": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 1048576.0,
+            "title": "S1 Metadata Bytes",
+            "type": "integer"
+          },
+          "S1_metadata_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "S1 Metadata Sha256",
+            "type": "string"
+          },
+          "boot_id": {
+            "format": "uuid",
+            "title": "Boot Id",
+            "type": "string"
+          },
+          "bootstrap_ready_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Bootstrap Ready Sha256",
+            "type": "string"
+          },
+          "native_attempt_id": {
+            "format": "uuid",
+            "title": "Native Attempt Id",
+            "type": "string"
+          },
+          "node": {
+            "$ref": "#/components/schemas/NodeBinding"
+          },
+          "original_holder": {
+            "$ref": "#/components/schemas/OriginalHolderReference"
+          },
+          "prepared_template_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Prepared Template Sha256",
+            "type": "string"
+          },
+          "terminal_status": {
+            "const": "OriginalTerminalLost",
+            "title": "Terminal Status",
+            "type": "string"
+          },
+          "transport_exit_code": {
+            "anyOf": [
+              {
+                "maximum": 255.0,
+                "minimum": -255.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transport Exit Code"
+          }
+        },
+        "required": [
+          "node",
+          "boot_id",
+          "native_attempt_id",
+          "bootstrap_ready_sha256",
+          "prepared_template_sha256",
+          "S1_metadata_sha256",
+          "S1_metadata_bytes",
+          "S1_header_sha256",
+          "S1_head",
+          "terminal_status",
+          "transport_exit_code",
+          "original_holder"
+        ],
+        "title": "LostOriginalTerminal",
+        "type": "object"
+      },
       "MembershipPage": {
         "properties": {
           "items": {
@@ -8047,6 +8433,277 @@
         "title": "OperationView",
         "type": "object"
       },
+      "OriginalHolderReference": {
+        "additionalProperties": false,
+        "description": "Declared scope to verify later, never a current Pod/kernel end claim.",
+        "properties": {
+          "cgroup": {
+            "maxLength": 4096,
+            "minLength": 2,
+            "pattern": "^/",
+            "title": "Cgroup",
+            "type": "string"
+          },
+          "container_id": {
+            "pattern": "^containerd://[a-f0-9]{64}$",
+            "title": "Container Id",
+            "type": "string"
+          },
+          "namespace": {
+            "maxLength": 63,
+            "minLength": 1,
+            "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$",
+            "title": "Namespace",
+            "type": "string"
+          },
+          "namespace_uid": {
+            "format": "uuid",
+            "title": "Namespace Uid",
+            "type": "string"
+          },
+          "pod_name": {
+            "maxLength": 253,
+            "minLength": 1,
+            "pattern": "^[a-z0-9]([-a-z0-9.]*[a-z0-9])?$",
+            "title": "Pod Name",
+            "type": "string"
+          },
+          "pod_uid": {
+            "format": "uuid",
+            "title": "Pod Uid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "namespace",
+          "namespace_uid",
+          "pod_name",
+          "pod_uid",
+          "container_id",
+          "cgroup"
+        ],
+        "title": "OriginalHolderReference",
+        "type": "object"
+      },
+      "OriginalImagePreparation": {
+        "additionalProperties": false,
+        "properties": {
+          "pid": {
+            "exclusiveMaximum": 2147483648.0,
+            "exclusiveMinimum": 1.0,
+            "title": "Pid",
+            "type": "integer"
+          },
+          "start_ticks": {
+            "exclusiveMinimum": 0.0,
+            "title": "Start Ticks",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "pid",
+          "start_ticks"
+        ],
+        "title": "OriginalImagePreparation",
+        "type": "object"
+      },
+      "OriginalNodeCustody": {
+        "additionalProperties": false,
+        "properties": {
+          "S1_head": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "S1 Head",
+            "type": "string"
+          },
+          "S1_header_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "S1 Header Sha256",
+            "type": "string"
+          },
+          "S1_metadata_bytes": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 1048576.0,
+            "title": "S1 Metadata Bytes",
+            "type": "integer"
+          },
+          "S1_metadata_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "S1 Metadata Sha256",
+            "type": "string"
+          },
+          "boot_id": {
+            "format": "uuid",
+            "title": "Boot Id",
+            "type": "string"
+          },
+          "bootstrap_ready_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Bootstrap Ready Sha256",
+            "type": "string"
+          },
+          "native_attempt_id": {
+            "format": "uuid",
+            "title": "Native Attempt Id",
+            "type": "string"
+          },
+          "node": {
+            "$ref": "#/components/schemas/NodeBinding"
+          },
+          "prepared_template_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Prepared Template Sha256",
+            "type": "string"
+          },
+          "terminal": {
+            "$ref": "#/components/schemas/OriginalTerminal"
+          },
+          "terminal_artifact_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Terminal Artifact Sha256",
+            "type": "string"
+          },
+          "terminal_exit_code": {
+            "maximum": 0.0,
+            "minimum": 0.0,
+            "title": "Terminal Exit Code",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "node",
+          "boot_id",
+          "native_attempt_id",
+          "bootstrap_ready_sha256",
+          "prepared_template_sha256",
+          "S1_metadata_sha256",
+          "S1_metadata_bytes",
+          "S1_header_sha256",
+          "S1_head",
+          "terminal_artifact_sha256",
+          "terminal_exit_code",
+          "terminal"
+        ],
+        "title": "OriginalNodeCustody",
+        "type": "object"
+      },
+      "OriginalSystemdHolder": {
+        "additionalProperties": false,
+        "properties": {
+          "invocation_id": {
+            "pattern": "^[a-f0-9]{32}$",
+            "title": "Invocation Id",
+            "type": "string"
+          },
+          "prepared_image_child": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OriginalImagePreparation"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "unit": {
+            "maxLength": 96,
+            "pattern": "^gpu-platform-runtime@[0-9]+-[0-9]+-[0-9]+\\.service$",
+            "title": "Unit",
+            "type": "string"
+          },
+          "worker_pid": {
+            "exclusiveMaximum": 2147483648.0,
+            "exclusiveMinimum": 1.0,
+            "title": "Worker Pid",
+            "type": "integer"
+          },
+          "worker_start_ticks": {
+            "exclusiveMinimum": 0.0,
+            "title": "Worker Start Ticks",
+            "type": "integer"
+          },
+          "wrapper_pid": {
+            "exclusiveMaximum": 2147483648.0,
+            "exclusiveMinimum": 1.0,
+            "title": "Wrapper Pid",
+            "type": "integer"
+          },
+          "wrapper_start_ticks": {
+            "exclusiveMinimum": 0.0,
+            "title": "Wrapper Start Ticks",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "unit",
+          "invocation_id",
+          "wrapper_pid",
+          "wrapper_start_ticks",
+          "worker_pid",
+          "worker_start_ticks"
+        ],
+        "title": "OriginalSystemdHolder",
+        "type": "object"
+      },
+      "OriginalTerminal": {
+        "additionalProperties": false,
+        "properties": {
+          "authority": {
+            "title": "Authority",
+            "type": "boolean"
+          },
+          "bootstrap_journal_prepared": {
+            "title": "Bootstrap Journal Prepared",
+            "type": "boolean"
+          },
+          "event": {
+            "const": "NativeExecutionCredentialsClosed",
+            "title": "Event",
+            "type": "string"
+          },
+          "native_root_preserved": {
+            "title": "Native Root Preserved",
+            "type": "boolean"
+          },
+          "no_S1_or_GPU_effects": {
+            "title": "No S1 Or Gpu Effects",
+            "type": "boolean"
+          },
+          "no_runtime_attempt": {
+            "title": "No Runtime Attempt",
+            "type": "boolean"
+          },
+          "normal_route_restoration_checked": {
+            "title": "Normal Route Restoration Checked",
+            "type": "boolean"
+          },
+          "original_FDs_closed": {
+            "title": "Original Fds Closed",
+            "type": "boolean"
+          },
+          "original_namespace_restored": {
+            "title": "Original Namespace Restored",
+            "type": "boolean"
+          },
+          "private_credentials_removed": {
+            "title": "Private Credentials Removed",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "event",
+          "original_FDs_closed",
+          "original_namespace_restored",
+          "bootstrap_journal_prepared",
+          "no_runtime_attempt",
+          "no_S1_or_GPU_effects",
+          "normal_route_restoration_checked",
+          "private_credentials_removed",
+          "native_root_preserved",
+          "authority"
+        ],
+        "title": "OriginalTerminal",
+        "type": "object"
+      },
       "Parameters": {
         "additionalProperties": false,
         "properties": {
@@ -8493,6 +9150,78 @@
         "title": "PolicySnapshot",
         "type": "object"
       },
+      "PreNativeCustody": {
+        "additionalProperties": false,
+        "properties": {
+          "attempt_id": {
+            "format": "uuid",
+            "title": "Attempt Id",
+            "type": "string"
+          },
+          "cluster_uid": {
+            "format": "uuid",
+            "title": "Cluster Uid",
+            "type": "string"
+          },
+          "group_id": {
+            "format": "uuid",
+            "title": "Group Id",
+            "type": "string"
+          },
+          "nodes": {
+            "items": {
+              "$ref": "#/components/schemas/OriginalNodeCustody"
+            },
+            "maxItems": 16,
+            "minItems": 1,
+            "title": "Nodes",
+            "type": "array"
+          },
+          "profile": {
+            "const": "incident-pre-native-custody/v1",
+            "title": "Profile",
+            "type": "string"
+          }
+        },
+        "required": [
+          "profile",
+          "cluster_uid",
+          "group_id",
+          "attempt_id",
+          "nodes"
+        ],
+        "title": "PreNativeCustody",
+        "type": "object"
+      },
+      "PreNativeProbeInput": {
+        "additionalProperties": false,
+        "description": "First-release probe supports the same bounded two-node driver cohort.",
+        "properties": {
+          "journals": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "maxItems": 2,
+            "minItems": 1,
+            "title": "Journals",
+            "type": "array"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "journals",
+          "reason"
+        ],
+        "title": "PreNativeProbeInput",
+        "type": "object"
+      },
       "Preemption": {
         "additionalProperties": false,
         "properties": {
@@ -8509,6 +9238,31 @@
           }
         },
         "title": "Preemption",
+        "type": "object"
+      },
+      "PrincipalCreate": {
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Reason",
+            "type": "string"
+          },
+          "subject": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[^\\s\\x00-\\x1f\\x7f]+$",
+            "title": "Subject",
+            "type": "string"
+          }
+        },
+        "required": [
+          "subject",
+          "reason"
+        ],
+        "title": "PrincipalCreate",
         "type": "object"
       },
       "PrincipalPage": {
@@ -10551,6 +11305,16 @@
       "ScopeResourceBinding": {
         "additionalProperties": false,
         "properties": {
+          "claim_template": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ObjectRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "contract": {
             "const": "user-serving-scope-resources-v1",
             "title": "Contract",
@@ -11150,6 +11914,16 @@
             "title": "Contract",
             "type": "string"
           },
+          "controller_peer": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ServingControllerPeer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "database": {
             "$ref": "#/components/schemas/ControlTLSPeer"
           },
@@ -11199,6 +11973,120 @@
           "identity"
         ],
         "title": "ServingControlPlaneV2",
+        "type": "object"
+      },
+      "ServingControllerPeer": {
+        "additionalProperties": false,
+        "properties": {
+          "attempt_id": {
+            "format": "uuid",
+            "title": "Attempt Id",
+            "type": "string"
+          },
+          "deployment_id": {
+            "format": "uuid",
+            "title": "Deployment Id",
+            "type": "string"
+          },
+          "namespace": {
+            "$ref": "#/components/schemas/ObjectRef"
+          },
+          "release": {
+            "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$",
+            "title": "Release",
+            "type": "string"
+          },
+          "scope_id": {
+            "format": "uuid",
+            "title": "Scope Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "namespace",
+          "release",
+          "attempt_id",
+          "deployment_id",
+          "scope_id"
+        ],
+        "title": "ServingControllerPeer",
+        "type": "object"
+      },
+      "ServingCpuReuseInput": {
+        "additionalProperties": false,
+        "properties": {
+          "cpu_millicores": {
+            "exclusiveMinimum": 0.0,
+            "title": "Cpu Millicores",
+            "type": "integer"
+          },
+          "predecessor_cpu_review_sha256": {
+            "anyOf": [
+              {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Predecessor Cpu Review Sha256"
+          },
+          "predecessor_deployment_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Predecessor Deployment Id"
+          },
+          "readmission_id": {
+            "format": "uuid",
+            "title": "Readmission Id",
+            "type": "string"
+          },
+          "readmission_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Readmission Sha256",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Reason",
+            "type": "string"
+          },
+          "successor_deployment_id": {
+            "format": "uuid",
+            "title": "Successor Deployment Id",
+            "type": "string"
+          },
+          "supersedes_receipt_sha256": {
+            "anyOf": [
+              {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Supersedes Receipt Sha256"
+          }
+        },
+        "required": [
+          "readmission_id",
+          "readmission_sha256",
+          "reason",
+          "successor_deployment_id",
+          "cpu_millicores"
+        ],
+        "title": "ServingCpuReuseInput",
         "type": "object"
       },
       "ServingDraftPage": {
@@ -11464,6 +12352,18 @@
             "title": "Protocol",
             "type": "string"
           },
+          "readiness_path": {
+            "anyOf": [
+              {
+                "const": "/health/ready",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Readiness Path"
+          },
           "server": {
             "title": "Server",
             "type": "string"
@@ -11662,6 +12562,510 @@
           "port"
         ],
         "title": "ServingGatewayBinding",
+        "type": "object"
+      },
+      "ServingGpuQuotaReleaseInput": {
+        "additionalProperties": false,
+        "properties": {
+          "readmission_id": {
+            "format": "uuid",
+            "title": "Readmission Id",
+            "type": "string"
+          },
+          "readmission_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Readmission Sha256",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "readmission_id",
+          "readmission_sha256",
+          "reason"
+        ],
+        "title": "ServingGpuQuotaReleaseInput",
+        "type": "object"
+      },
+      "ServingIncidentDriverDelegateInput": {
+        "additionalProperties": false,
+        "properties": {
+          "node_uid": {
+            "format": "uuid",
+            "title": "Node Uid",
+            "type": "string"
+          },
+          "plan_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Plan Sha256",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "node_uid",
+          "plan_sha256",
+          "reason"
+        ],
+        "title": "ServingIncidentDriverDelegateInput",
+        "type": "object"
+      },
+      "ServingIncidentDriverInput": {
+        "additionalProperties": false,
+        "properties": {
+          "journals": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "maxItems": 2,
+            "minItems": 1,
+            "title": "Journals",
+            "type": "array"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "journals",
+          "reason"
+        ],
+        "title": "ServingIncidentDriverInput",
+        "type": "object"
+      },
+      "ServingIncidentDriverReviewInput": {
+        "additionalProperties": false,
+        "properties": {
+          "probe_id": {
+            "format": "uuid",
+            "title": "Probe Id",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Reason",
+            "type": "string"
+          },
+          "receipt_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Receipt Sha256",
+            "type": "string"
+          }
+        },
+        "required": [
+          "probe_id",
+          "receipt_sha256",
+          "reason"
+        ],
+        "title": "ServingIncidentDriverReviewInput",
+        "type": "object"
+      },
+      "ServingIncidentInput": {
+        "additionalProperties": false,
+        "properties": {
+          "plan_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Plan Sha256",
+            "type": "string"
+          },
+          "policy": {
+            "const": "operator-borne-unmeasured-usage/v1",
+            "title": "Policy",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "plan_sha256",
+          "policy",
+          "reason"
+        ],
+        "title": "ServingIncidentInput",
+        "type": "object"
+      },
+      "ServingIncidentMaintenanceInput": {
+        "additionalProperties": false,
+        "properties": {
+          "checkpoints": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "maxItems": 16,
+            "minItems": 1,
+            "title": "Checkpoints",
+            "type": "array"
+          },
+          "impact_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Impact Sha256",
+            "type": "string"
+          },
+          "incident_id": {
+            "format": "uuid",
+            "title": "Incident Id",
+            "type": "string"
+          },
+          "plan_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Plan Sha256",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Reason",
+            "type": "string"
+          },
+          "request_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Request Sha256",
+            "type": "string"
+          }
+        },
+        "required": [
+          "incident_id",
+          "request_sha256",
+          "plan_sha256",
+          "impact_sha256",
+          "checkpoints",
+          "reason"
+        ],
+        "title": "ServingIncidentMaintenanceInput",
+        "type": "object"
+      },
+      "ServingIncidentMaintenanceObserveInput": {
+        "additionalProperties": false,
+        "properties": {
+          "journals": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "maxItems": 16,
+            "minItems": 1,
+            "title": "Journals",
+            "type": "array"
+          },
+          "maintenance_id": {
+            "format": "uuid",
+            "title": "Maintenance Id",
+            "type": "string"
+          },
+          "receipt_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Receipt Sha256",
+            "type": "string"
+          }
+        },
+        "required": [
+          "maintenance_id",
+          "receipt_sha256",
+          "journals"
+        ],
+        "title": "ServingIncidentMaintenanceObserveInput",
+        "type": "object"
+      },
+      "ServingIncidentMaintenanceReviewInput": {
+        "additionalProperties": false,
+        "properties": {
+          "maintenance_id": {
+            "format": "uuid",
+            "title": "Maintenance Id",
+            "type": "string"
+          },
+          "plan_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Plan Sha256",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Reason",
+            "type": "string"
+          },
+          "receipt_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Receipt Sha256",
+            "type": "string"
+          }
+        },
+        "required": [
+          "maintenance_id",
+          "receipt_sha256",
+          "plan_sha256",
+          "reason"
+        ],
+        "title": "ServingIncidentMaintenanceReviewInput",
+        "type": "object"
+      },
+      "ServingIncidentReadmitInput": {
+        "additionalProperties": false,
+        "properties": {
+          "incident_id": {
+            "format": "uuid",
+            "title": "Incident Id",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Reason",
+            "type": "string"
+          },
+          "review_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Review Sha256",
+            "type": "string"
+          }
+        },
+        "required": [
+          "incident_id",
+          "review_sha256",
+          "reason"
+        ],
+        "title": "ServingIncidentReadmitInput",
+        "type": "object"
+      },
+      "ServingIncidentRebootCheckInput": {
+        "additionalProperties": false,
+        "properties": {
+          "command_id": {
+            "format": "uuid",
+            "title": "Command Id",
+            "type": "string"
+          },
+          "node_uid": {
+            "format": "uuid",
+            "title": "Node Uid",
+            "type": "string"
+          },
+          "nonce": {
+            "format": "uuid",
+            "title": "Nonce",
+            "type": "string"
+          },
+          "ticket": {
+            "maxLength": 43,
+            "minLength": 43,
+            "pattern": "^[A-Za-z0-9_-]{43}$",
+            "title": "Ticket",
+            "type": "string"
+          }
+        },
+        "required": [
+          "command_id",
+          "node_uid",
+          "ticket",
+          "nonce"
+        ],
+        "title": "ServingIncidentRebootCheckInput",
+        "type": "object"
+      },
+      "ServingIncidentRebootInput": {
+        "additionalProperties": false,
+        "properties": {
+          "impact_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Impact Sha256",
+            "type": "string"
+          },
+          "journal": {
+            "additionalProperties": true,
+            "title": "Journal",
+            "type": "object"
+          },
+          "maintenance_id": {
+            "format": "uuid",
+            "title": "Maintenance Id",
+            "type": "string"
+          },
+          "node_uid": {
+            "format": "uuid",
+            "title": "Node Uid",
+            "type": "string"
+          },
+          "nonce": {
+            "format": "uuid",
+            "title": "Nonce",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Reason",
+            "type": "string"
+          },
+          "receipt_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Receipt Sha256",
+            "type": "string"
+          },
+          "systemctl_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Systemctl Sha256",
+            "type": "string"
+          }
+        },
+        "required": [
+          "maintenance_id",
+          "receipt_sha256",
+          "impact_sha256",
+          "node_uid",
+          "systemctl_sha256",
+          "journal",
+          "nonce",
+          "reason"
+        ],
+        "title": "ServingIncidentRebootInput",
+        "type": "object"
+      },
+      "ServingIncidentRebootRevokeInput": {
+        "additionalProperties": false,
+        "properties": {
+          "command_id": {
+            "format": "uuid",
+            "title": "Command Id",
+            "type": "string"
+          },
+          "command_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Command Sha256",
+            "type": "string"
+          },
+          "node_uid": {
+            "format": "uuid",
+            "title": "Node Uid",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "command_id",
+          "node_uid",
+          "command_sha256",
+          "reason"
+        ],
+        "title": "ServingIncidentRebootRevokeInput",
+        "type": "object"
+      },
+      "ServingIncidentReplanInput": {
+        "additionalProperties": false,
+        "properties": {
+          "incident_id": {
+            "format": "uuid",
+            "title": "Incident Id",
+            "type": "string"
+          },
+          "plan_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Plan Sha256",
+            "type": "string"
+          },
+          "policy": {
+            "const": "operator-borne-unmeasured-usage/v1",
+            "title": "Policy",
+            "type": "string"
+          },
+          "previous_request_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Previous Request Sha256",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "plan_sha256",
+          "policy",
+          "reason",
+          "incident_id",
+          "previous_request_sha256"
+        ],
+        "title": "ServingIncidentReplanInput",
+        "type": "object"
+      },
+      "ServingIncidentResolveInput": {
+        "additionalProperties": false,
+        "description": "CAS the whole current evidence AND financial cut; never supply authority flags.",
+        "properties": {
+          "incident_id": {
+            "format": "uuid",
+            "title": "Incident Id",
+            "type": "string"
+          },
+          "plan_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Plan Sha256",
+            "type": "string"
+          },
+          "policy": {
+            "const": "operator-borne-unmeasured-usage/v1",
+            "title": "Policy",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Reason",
+            "type": "string"
+          },
+          "resolution_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Resolution Sha256",
+            "type": "string"
+          }
+        },
+        "required": [
+          "plan_sha256",
+          "policy",
+          "reason",
+          "incident_id",
+          "resolution_sha256"
+        ],
+        "title": "ServingIncidentResolveInput",
         "type": "object"
       },
       "ServingInvocationDispositionView": {
@@ -12660,6 +14064,29 @@
         "title": "ServingScopeAction",
         "type": "object"
       },
+      "ServingScopeApprovalInput": {
+        "additionalProperties": false,
+        "description": "New explicit approval, never a rewrite of the original immutable plan.",
+        "properties": {
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason",
+          "expires_at"
+        ],
+        "title": "ServingScopeApprovalInput",
+        "type": "object"
+      },
       "ServingScopePlanInput": {
         "additionalProperties": false,
         "properties": {
@@ -12672,7 +14099,8 @@
             "default": "user-serving-scope-plan-v1",
             "enum": [
               "user-serving-scope-plan-v1",
-              "user-serving-scope-plan-v2"
+              "user-serving-scope-plan-v2",
+              "user-serving-scope-plan-dra-v1"
             ],
             "title": "Contract",
             "type": "string"
@@ -13197,6 +14625,68 @@
         "title": "Template",
         "type": "object"
       },
+      "TerminalLossCustody": {
+        "additionalProperties": false,
+        "properties": {
+          "attempt_id": {
+            "format": "uuid",
+            "title": "Attempt Id",
+            "type": "string"
+          },
+          "cluster_uid": {
+            "format": "uuid",
+            "title": "Cluster Uid",
+            "type": "string"
+          },
+          "group_id": {
+            "format": "uuid",
+            "title": "Group Id",
+            "type": "string"
+          },
+          "nodes": {
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/OriginalNodeCustody"
+                },
+                {
+                  "$ref": "#/components/schemas/LostOriginalTerminal"
+                },
+                {
+                  "$ref": "#/components/schemas/UnconfirmedSystemdTerminal"
+                },
+                {
+                  "$ref": "#/components/schemas/HostOnlySystemdTerminal"
+                },
+                {
+                  "$ref": "#/components/schemas/ClosedInstallerStream"
+                },
+                {
+                  "$ref": "#/components/schemas/InterruptedInstaller"
+                }
+              ]
+            },
+            "maxItems": 16,
+            "minItems": 1,
+            "title": "Nodes",
+            "type": "array"
+          },
+          "profile": {
+            "const": "incident-original-terminal-loss-custody/v1",
+            "title": "Profile",
+            "type": "string"
+          }
+        },
+        "required": [
+          "profile",
+          "cluster_uid",
+          "group_id",
+          "attempt_id",
+          "nodes"
+        ],
+        "title": "TerminalLossCustody",
+        "type": "object"
+      },
       "TerminationEvidenceInput": {
         "additionalProperties": false,
         "properties": {
@@ -13607,6 +15097,79 @@
           "nonexecution_pod_uids"
         ],
         "title": "TrainingRankReference",
+        "type": "object"
+      },
+      "UnconfirmedSystemdTerminal": {
+        "additionalProperties": false,
+        "description": "A historical reference while the same host instance is being fenced.",
+        "properties": {
+          "S1_head": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "S1 Head",
+            "type": "string"
+          },
+          "S1_header_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "S1 Header Sha256",
+            "type": "string"
+          },
+          "S1_metadata_bytes": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 1048576.0,
+            "title": "S1 Metadata Bytes",
+            "type": "integer"
+          },
+          "S1_metadata_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "S1 Metadata Sha256",
+            "type": "string"
+          },
+          "boot_id": {
+            "format": "uuid",
+            "title": "Boot Id",
+            "type": "string"
+          },
+          "bootstrap_ready_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Bootstrap Ready Sha256",
+            "type": "string"
+          },
+          "native_attempt_id": {
+            "format": "uuid",
+            "title": "Native Attempt Id",
+            "type": "string"
+          },
+          "node": {
+            "$ref": "#/components/schemas/NodeBinding"
+          },
+          "original_holder": {
+            "$ref": "#/components/schemas/OriginalSystemdHolder"
+          },
+          "prepared_template_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Prepared Template Sha256",
+            "type": "string"
+          },
+          "terminal_status": {
+            "const": "OriginalSystemdTerminalUnconfirmed",
+            "title": "Terminal Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "node",
+          "boot_id",
+          "native_attempt_id",
+          "bootstrap_ready_sha256",
+          "prepared_template_sha256",
+          "S1_metadata_sha256",
+          "S1_metadata_bytes",
+          "S1_header_sha256",
+          "S1_head",
+          "terminal_status",
+          "original_holder"
+        ],
+        "title": "UnconfirmedSystemdTerminal",
         "type": "object"
       },
       "UnregisteredRetirement": {
@@ -22767,6 +24330,92 @@
           }
         },
         "summary": "Principals"
+      },
+      "post": {
+        "operationId": "create_principal_api_v1_principals_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          },
+          {
+            "in": "header",
+            "name": "if-none-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-None-Match"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PrincipalCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PrincipalView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Principal"
       }
     },
     "/api/v1/principals/{principal_id}": {
@@ -23837,6 +25486,86 @@
         "summary": "Events"
       }
     },
+    "/api/v1/projects/{project_id}/serving-scopes/{scope_id}/installation": {
+      "get": {
+        "operationId": "installation_api_v1_projects__project_id__serving_scopes__scope_id__installation_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Project Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "scope_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Scope Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "if-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Installation"
+      }
+    },
     "/api/v1/projects/{project_id}/serving-scopes/{scope_id}/plan": {
       "put": {
         "operationId": "plan_api_v1_projects__project_id__serving_scopes__scope_id__plan_put",
@@ -24243,6 +25972,112 @@
           }
         },
         "summary": "Reconcile"
+      }
+    },
+    "/api/v1/projects/{project_id}/serving-scopes/{scope_id}:renew": {
+      "post": {
+        "operationId": "renew_api_v1_projects__project_id__serving_scopes__scope_id__renew_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Project Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "scope_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Scope Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          },
+          {
+            "in": "header",
+            "name": "if-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServingScopeApprovalInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Renew"
       }
     },
     "/api/v1/quota-buckets/{bucket_id}": {
@@ -26123,6 +27958,80 @@
         "summary": "Group Events"
       }
     },
+    "/api/v1/serving-deployments/{deployment_id}/incident/signed-evidence": {
+      "get": {
+        "operationId": "incident_signed_evidence_api_v1_serving_deployments__deployment_id__incident_signed_evidence_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "incident_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Incident Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lws_uid",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Lws Uid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Incident Signed Evidence"
+      }
+    },
     "/api/v1/serving-deployments/{deployment_id}/invocation-credentials": {
       "post": {
         "operationId": "issue_api_v1_serving_deployments__deployment_id__invocation_credentials_post",
@@ -27326,6 +29235,121 @@
         "summary": "Revoke"
       }
     },
+    "/api/v1/serving-deployments/{deployment_id}/observation-links:candidate": {
+      "get": {
+        "operationId": "live_candidate_api_v1_serving_deployments__deployment_id__observation_links_candidate_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "group_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Group Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lws_uid",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Lws Uid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "pod_uid",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Pod Uid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "boot_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Boot Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "rank",
+            "required": true,
+            "schema": {
+              "maximum": 1,
+              "minimum": 0,
+              "title": "Rank",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "container_id",
+            "required": true,
+            "schema": {
+              "pattern": "^[a-f0-9]{64}$",
+              "title": "Container Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Live Candidate"
+      }
+    },
     "/api/v1/serving-deployments/{deployment_id}/settlements": {
       "get": {
         "operationId": "page_api_v1_serving_deployments__deployment_id__settlements_get",
@@ -27873,6 +29897,97 @@
           }
         },
         "summary": "Report"
+      }
+    },
+    "/api/v1/serving-deployments/{deployment_id}/usage-reports:draft": {
+      "get": {
+        "operationId": "usage_draft_api_v1_serving_deployments__deployment_id__usage_reports_draft_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "group_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Group Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lws_uid",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Lws Uid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "publisher_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Publisher Id"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Usage Draft"
       }
     },
     "/api/v1/serving-deployments/{deployment_id}/user-spec": {
@@ -28535,6 +30650,2348 @@
           }
         },
         "summary": "Drain Status"
+      }
+    },
+    "/api/v1/user-serving-deployments/{deployment_id}/incident": {
+      "get": {
+        "operationId": "incident_api_v1_user_serving_deployments__deployment_id__incident_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Incident"
+      },
+      "post": {
+        "operationId": "request_incident_api_v1_user_serving_deployments__deployment_id__incident_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          },
+          {
+            "in": "header",
+            "name": "if-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServingIncidentInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Request Incident"
+      }
+    },
+    "/api/v1/user-serving-deployments/{deployment_id}/incident/custody": {
+      "get": {
+        "operationId": "incident_custody_api_v1_user_serving_deployments__deployment_id__incident_custody_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Incident Custody"
+      },
+      "post": {
+        "operationId": "retain_incident_custody_api_v1_user_serving_deployments__deployment_id__incident_custody_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          },
+          {
+            "in": "header",
+            "name": "if-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IncidentCustodyInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Retain Incident Custody"
+      }
+    },
+    "/api/v1/user-serving-deployments/{deployment_id}/incident/device-epochs": {
+      "get": {
+        "operationId": "device_epochs_api_v1_user_serving_deployments__deployment_id__incident_device_epochs_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Device Epochs"
+      },
+      "post": {
+        "operationId": "retain_device_epoch_api_v1_user_serving_deployments__deployment_id__incident_device_epochs_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Body",
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Retain Device Epoch"
+      }
+    },
+    "/api/v1/user-serving-deployments/{deployment_id}/incident/driver-probe": {
+      "get": {
+        "operationId": "read_api_v1_user_serving_deployments__deployment_id__incident_driver_probe_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Read"
+      },
+      "post": {
+        "operationId": "retain_api_v1_user_serving_deployments__deployment_id__incident_driver_probe_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          },
+          {
+            "in": "header",
+            "name": "if-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServingIncidentDriverInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Retain"
+      }
+    },
+    "/api/v1/user-serving-deployments/{deployment_id}/incident/driver-probe:delegate-source-read": {
+      "post": {
+        "operationId": "delegate_source_read_api_v1_user_serving_deployments__deployment_id__incident_driver_probe_delegate_source_read_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          },
+          {
+            "in": "header",
+            "name": "if-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServingIncidentDriverDelegateInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delegate Source Read"
+      }
+    },
+    "/api/v1/user-serving-deployments/{deployment_id}/incident/driver-probe:review": {
+      "post": {
+        "operationId": "review_api_v1_user_serving_deployments__deployment_id__incident_driver_probe_review_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          },
+          {
+            "in": "header",
+            "name": "if-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServingIncidentDriverReviewInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Review"
+      }
+    },
+    "/api/v1/user-serving-deployments/{deployment_id}/incident/maintenance": {
+      "get": {
+        "operationId": "read_api_v1_user_serving_deployments__deployment_id__incident_maintenance_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Read"
+      },
+      "post": {
+        "operationId": "prepare_api_v1_user_serving_deployments__deployment_id__incident_maintenance_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          },
+          {
+            "in": "header",
+            "name": "if-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServingIncidentMaintenanceInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Prepare"
+      }
+    },
+    "/api/v1/user-serving-deployments/{deployment_id}/incident/maintenance/reboot": {
+      "post": {
+        "operationId": "consume_api_v1_user_serving_deployments__deployment_id__incident_maintenance_reboot_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          },
+          {
+            "in": "header",
+            "name": "if-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServingIncidentRebootInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Consume"
+      }
+    },
+    "/api/v1/user-serving-deployments/{deployment_id}/incident/maintenance/reboot/{node_uid}": {
+      "get": {
+        "operationId": "read_api_v1_user_serving_deployments__deployment_id__incident_maintenance_reboot__node_uid__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "node_uid",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Node Uid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Read"
+      }
+    },
+    "/api/v1/user-serving-deployments/{deployment_id}/incident/maintenance/reboot:check": {
+      "post": {
+        "operationId": "check_api_v1_user_serving_deployments__deployment_id__incident_maintenance_reboot_check_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServingIncidentRebootCheckInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Check"
+      }
+    },
+    "/api/v1/user-serving-deployments/{deployment_id}/incident/maintenance/reboot:revoke": {
+      "post": {
+        "operationId": "revoke_api_v1_user_serving_deployments__deployment_id__incident_maintenance_reboot_revoke_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          },
+          {
+            "in": "header",
+            "name": "if-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServingIncidentRebootRevokeInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Revoke"
+      }
+    },
+    "/api/v1/user-serving-deployments/{deployment_id}/incident/maintenance:observe": {
+      "post": {
+        "operationId": "observe_api_v1_user_serving_deployments__deployment_id__incident_maintenance_observe_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          },
+          {
+            "in": "header",
+            "name": "if-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServingIncidentMaintenanceObserveInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Observe"
+      }
+    },
+    "/api/v1/user-serving-deployments/{deployment_id}/incident/maintenance:review": {
+      "post": {
+        "operationId": "review_api_v1_user_serving_deployments__deployment_id__incident_maintenance_review_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          },
+          {
+            "in": "header",
+            "name": "if-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServingIncidentMaintenanceReviewInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Review"
+      }
+    },
+    "/api/v1/user-serving-deployments/{deployment_id}/incident/pre-native-probe": {
+      "get": {
+        "operationId": "read_api_v1_user_serving_deployments__deployment_id__incident_pre_native_probe_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Read"
+      },
+      "post": {
+        "operationId": "retain_api_v1_user_serving_deployments__deployment_id__incident_pre_native_probe_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          },
+          {
+            "in": "header",
+            "name": "if-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PreNativeProbeInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Retain"
+      }
+    },
+    "/api/v1/user-serving-deployments/{deployment_id}/incident/pre-native-probe:delegate-source-read": {
+      "post": {
+        "operationId": "delegate_api_v1_user_serving_deployments__deployment_id__incident_pre_native_probe_delegate_source_read_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          },
+          {
+            "in": "header",
+            "name": "if-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServingIncidentDriverDelegateInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delegate"
+      }
+    },
+    "/api/v1/user-serving-deployments/{deployment_id}/incident/pre-native-probe:review": {
+      "post": {
+        "operationId": "review_api_v1_user_serving_deployments__deployment_id__incident_pre_native_probe_review_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          },
+          {
+            "in": "header",
+            "name": "if-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServingIncidentDriverReviewInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Review"
+      }
+    },
+    "/api/v1/user-serving-deployments/{deployment_id}/incident/readmission": {
+      "get": {
+        "operationId": "readmission_api_v1_user_serving_deployments__deployment_id__incident_readmission_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Readmission"
+      }
+    },
+    "/api/v1/user-serving-deployments/{deployment_id}/incident/resolution": {
+      "get": {
+        "operationId": "resolution_api_v1_user_serving_deployments__deployment_id__incident_resolution_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Resolution"
+      }
+    },
+    "/api/v1/user-serving-deployments/{deployment_id}/incident:approve-cpu-reuse": {
+      "post": {
+        "operationId": "approve_incident_cpu_reuse_api_v1_user_serving_deployments__deployment_id__incident_approve_cpu_reuse_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          },
+          {
+            "in": "header",
+            "name": "if-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServingCpuReuseInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Approve Incident Cpu Reuse"
+      }
+    },
+    "/api/v1/user-serving-deployments/{deployment_id}/incident:readmit": {
+      "post": {
+        "operationId": "readmit_incident_api_v1_user_serving_deployments__deployment_id__incident_readmit_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          },
+          {
+            "in": "header",
+            "name": "if-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServingIncidentReadmitInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Readmit Incident"
+      }
+    },
+    "/api/v1/user-serving-deployments/{deployment_id}/incident:release-gpu-quota": {
+      "post": {
+        "operationId": "release_incident_gpu_quota_api_v1_user_serving_deployments__deployment_id__incident_release_gpu_quota_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          },
+          {
+            "in": "header",
+            "name": "if-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServingGpuQuotaReleaseInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Release Incident Gpu Quota"
+      }
+    },
+    "/api/v1/user-serving-deployments/{deployment_id}/incident:replan": {
+      "post": {
+        "operationId": "replan_incident_api_v1_user_serving_deployments__deployment_id__incident_replan_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          },
+          {
+            "in": "header",
+            "name": "if-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServingIncidentReplanInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Replan Incident"
+      }
+    },
+    "/api/v1/user-serving-deployments/{deployment_id}/incident:resolve": {
+      "post": {
+        "operationId": "resolve_incident_api_v1_user_serving_deployments__deployment_id__incident_resolve_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          },
+          {
+            "in": "header",
+            "name": "if-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServingIncidentResolveInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Resolve Incident"
       }
     },
     "/api/v1/user-serving-deployments/{deployment_id}/invocations/{invocation_id}": {
@@ -32621,6 +37078,114 @@
           }
         },
         "summary": "Append Allocation Authority Evidence"
+      }
+    },
+    "/internal/v1/incident-driver-inputs/{deployment_id}": {
+      "get": {
+        "operationId": "source_read_internal_v1_incident_driver_inputs__deployment_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Source Read"
+      }
+    },
+    "/internal/v1/incident-pre-native-inputs/{deployment_id}": {
+      "get": {
+        "operationId": "source_read_internal_v1_incident_pre_native_inputs__deployment_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Source Read"
       }
     },
     "/internal/v1/observation-archive-protocol": {

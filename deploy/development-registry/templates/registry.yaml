@@ -1,0 +1,109 @@
+{{- if not (has .Values.architecture (list "amd64" "arm64")) }}{{ fail "unsupported registry architecture" }}{{ end }}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ .Release.Name }}
+  annotations:
+    helm.sh/resource-policy: keep
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: {{ .Values.storageClass | quote }}
+  resources:
+    requests:
+      storage: {{ .Values.capacity | quote }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ .Release.Name }}
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/instance: {{ .Release.Name }}
+  policyTypes: [Ingress, Egress]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}
+spec:
+  replicas: {{ ternary 1 0 .Values.enabled }}
+  strategy: {type: Recreate}
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: {{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/instance: {{ .Release.Name }}
+    spec:
+      automountServiceAccountToken: false
+      nodeSelector:
+        kubernetes.io/hostname: {{ required "node required" .Values.node | quote }}
+        kubernetes.io/arch: {{ .Values.architecture | quote }}
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        {{- range $mode := list "pull" "push" }}
+        - name: {{ $mode }}
+          image: {{ $.Values.image | quote }}
+          args: ["serve", "/config/{{ $mode }}.yaml"]
+          env:
+            - {name: OTEL_TRACES_EXPORTER, value: none}
+            {{- if eq $mode "pull" }}
+          ports:
+            - name: pull
+              hostIP: 127.0.0.1
+              hostPort: {{ $.Values.pullPort }}
+              containerPort: 5000
+          readinessProbe:
+            httpGet: {path: /v2/, port: pull}
+            {{- else }}
+          ports:
+            - {name: push, containerPort: 5001}
+            {{- end }}
+          resources:
+            {{- toYaml $.Values.resources | nindent 12 }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          volumeMounts:
+            - {name: config, mountPath: /config, readOnly: true}
+            - name: data
+              mountPath: /var/lib/registry
+              readOnly: {{ eq $mode "pull" }}
+        {{- end }}
+      volumes:
+        - name: config
+          configMap: {name: {{ .Release.Name }}}
+        - name: data
+          persistentVolumeClaim:
+            claimName: {{ .Release.Name }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}
+data:
+  {{- range $mode := list "pull" "push" }}
+  {{ $mode }}.yaml: |
+    version: 0.1
+    storage:
+      filesystem:
+        rootdirectory: /var/lib/registry
+      maintenance:
+        readonly:
+          enabled: {{ eq $mode "pull" }}
+        uploadpurging:
+          enabled: {{ eq $mode "push" }}
+          age: 168h
+          interval: 24h
+          dryrun: false
+    http:
+      addr: {{ if eq $mode "pull" }}0.0.0.0:5000{{ else }}127.0.0.1:5001{{ end }}
+  {{- end }}

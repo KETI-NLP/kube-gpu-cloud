@@ -20,3 +20,24 @@ def unissued(conn, workload, coordinator):
         AND NOT control.reservation_has_fake_execution(a.id)) AS ok""",
         (workload["attempt_id"], coordinator),
     ).fetchone()["ok"]
+
+
+# Correlated to reservation r. One audited decision applies once even across
+# retries. The full reservation remains available to historical disposition.
+GPU_QUOTA_RELEASED = """EXISTS (
+    SELECT 1 FROM control.serving_groups g
+    JOIN control.audit a ON a.target_id=g.id AND a.project_id=g.project_id
+       AND a.tenant_id=g.tenant_id AND a.action='user-serving.release-gpu-quota:'||g.deployment_id::text
+    JOIN control.serving_group_events e ON e.group_id=g.id
+       AND e.kind='LostEvidenceIncidentFutureAllocationsReadmitted'
+       AND e.body->>'id'=a.detail->>'readmission_id'
+    WHERE g.attempt_id=r.attempt_id AND g.workload_id=r.workload_id
+       AND a.detail->>'reservation_id'=r.id::text AND a.detail->>'gpu'=r.gpu::text
+)"""
+
+EFFECTIVE_QUOTA_BUCKETS = f"""SELECT q.id,q.scope_type,q.scope_id,q.tenant_id,
+    q.gpu_cap,q.cpu_cap,q.memory_cap,q.reserved_cpu,q.reserved_memory,q.max_elapsed_ms,q.revision,
+    q.reserved_gpu - coalesce((SELECT sum(r.gpu) FROM control.reservations r
+        JOIN control.reservation_buckets b ON b.reservation_id=r.id
+        WHERE b.bucket_id=q.id AND r.state<>'Released' AND {GPU_QUOTA_RELEASED}),0)::bigint
+    AS reserved_gpu FROM control.quota_buckets q"""

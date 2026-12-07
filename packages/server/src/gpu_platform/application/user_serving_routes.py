@@ -5,9 +5,11 @@ from gpu_platform_contracts.serving_gateway import serving_route
 from gpu_platform.application.credits import public
 from gpu_platform.application.service import Service
 from gpu_platform.application.serving_groups import ServingGroupWorker, stop_group
+from gpu_platform.application.serving_metering import ServingMeteringService
 from gpu_platform.application.user_serving import user_intent_revoked
 from gpu_platform.application.user_workloads import UserWorkloadService
 from gpu_platform.domain.models import Problem
+from gpu_platform.domain.serving_metering import requires_nvidia_metering
 
 
 def route_view(row, started):
@@ -174,6 +176,17 @@ class UserServingRouteService:
                 )
             if u.user_serving_routes.started(g["id"]):
                 raise Problem("UserServingAlreadyStarted", 409, "이미 시작 의향이 기록되었습니다.")
+            if requires_nvidia_metering(g["binding"]["user_runtime"]):
+                sources = u.serving_metering.sources(g["id"])
+                if {source["kind"] for source in sources} != {"usage", "release"}:
+                    raise Problem(
+                        "UserServingMeteringNotReady",
+                        409,
+                        "GPU 시작 전에 사용량과 반환 기록의 발급 주체를 등록해야 합니다.",
+                        details={"reason": "MeterSourcesMissing"},
+                    )
+                for source in sources:
+                    ServingMeteringService.active(u, actor, source)
             u.user_serving_routes.start(actor, g, row)
             u.operations.audit(
                 actor, d["project_id"], "user-serving.start", g["id"], {"route_id": str(row["id"])}

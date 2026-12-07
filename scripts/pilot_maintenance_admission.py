@@ -59,7 +59,9 @@ def check_admission_open(api, save):
         names = set()
         for row in value["items"]:
             check(type(row) is dict and type(row.get("metadata")) is dict)
-            check(row.get("apiVersion") == GROUP + "/v1" and row.get("kind") == kind)
+            # Typed Kubernetes lists can omit TypeMeta on every member.
+            check(row.get("apiVersion", value["apiVersion"]) == value["apiVersion"])
+            check(row.get("kind", kind) == kind)
             meta = row["metadata"]
             check(
                 all(

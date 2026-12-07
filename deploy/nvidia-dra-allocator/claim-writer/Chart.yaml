@@ -1,0 +1,4 @@
+apiVersion: v2
+name: scoped-dra-writer-policy
+version: 0.1.0
+description: Admission policy for an exclusive two-device DRA allocation writer

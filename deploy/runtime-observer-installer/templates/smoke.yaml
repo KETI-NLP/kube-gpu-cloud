@@ -1,0 +1,39 @@
+{{- with .Values.smoke }}
+{{- if not (regexMatch "^.+@sha256:[0-9a-f]{64}$" .image) }}{{ fail "installer smoke image digest required" }}{{ end }}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ printf "%s-image-test" $.Release.Name }}
+  annotations: {helm.sh/hook: test, helm.sh/hook-delete-policy: before-hook-creation}
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 180
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      nodeSelector: {kubernetes.io/hostname: {{ required "control node required" .controlNode | quote }}}
+      securityContext: {runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: installer-image
+          image: {{ .image | quote }}
+          command: ["/bin/sh", "-ec"]
+          args:
+            - |
+              test "$(id -u)" = 10001
+              python -B -m scripts.install_scheduled_compact_observers --help >/dev/null
+              {{- if .checkStandby }}
+              python -B -m scripts.install_scheduled_compact_observers --help | grep -q -- --pre-reservation-check
+              {{- end }}
+              {{- if .checkGroupBinding }}
+              python -B -m scripts.runtime_observer_group_binding --help >/dev/null
+              {{- end }}
+              {{- if .checkMeterWorkloads }}
+              python -B -c 'from scripts.runtime_meter_workloads import submit_reviewed; from scripts.runtime_meter_approval import MeterApproval'
+              test -r /opt/runtime-controller/deploy/runtime-observer-installer/templates/workload-access.yaml
+              {{- end }}
+              helm version --short
+              test -f /opt/runtime-controller/deploy/runtime-compact-observer/templates/policies.yaml
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: ["ALL"]}}
+          resources: {requests: {cpu: 25m, memory: 64Mi}, limits: {cpu: 250m, memory: 256Mi}}
+{{- end }}

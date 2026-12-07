@@ -1,0 +1,65 @@
+{{- $attempt := required "controllerAttempt required" .Values.controllerAttempt -}}
+{{- $uuid := "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$" -}}
+{{- if not (regexMatch $uuid $attempt) }}{{ fail "invalid controller attempt" }}{{ end -}}
+{{- $pod := lookup "v1" "Pod" .Release.Namespace .Values.controllerPod -}}
+{{- if or (not $pod) (ne $pod.metadata.uid .Values.controllerUID) (ne $pod.status.phase "Succeeded") (ne (index $pod.metadata.labels "gpu-platform.dev/controller-attempt") $attempt) }}{{ fail "completed original controller required" }}{{ end -}}
+{{- $volume := dict -}}
+{{- range $pod.spec.volumes }}{{ if eq .name "evidence" }}{{ $volume = . }}{{ end }}{{ end -}}
+{{- $claim := lookup "v1" "PersistentVolumeClaim" .Release.Namespace $volume.persistentVolumeClaim.claimName -}}
+{{- if or (not $claim) $claim.metadata.deletionTimestamp (ne $claim.metadata.uid .Values.claimUID) (ne $claim.status.phase "Bound") }}{{ fail "original bound evidence claim required" }}{{ end -}}
+{{- $container := first $pod.spec.containers -}}
+{{- if or (ne $container.name "controller") (ne (len $pod.spec.containers) 1) (not (regexMatch "@sha256:[a-f0-9]{64}$" $container.image)) }}{{ fail "original pinned controller image required" }}{{ end -}}
+{{- $pair := lookup "v1" "ConfigMap" .Release.Namespace .Values.publicationName -}}
+{{- if or (not $pair) $pair.metadata.deletionTimestamp (not $pair.immutable) (ne $pair.metadata.uid .Values.publicationUID) }}{{ fail "original sealed S1 pair required" }}{{ end -}}
+{{- $published := mustFromJson (index $pair.data "result.json") -}}
+{{- if or (ne $published.profile "gpu-platform-original-s1-pair/v1") (ne (len $published.receipts) 2) (not (regexMatch "^[a-f0-9]{64}$" .Values.closeSHA)) }}{{ fail "original pair and close receipt required" }}{{ end -}}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ .Release.Name }}
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 120
+  template:
+    spec:
+      nodeName: {{ $pod.spec.nodeName | quote }}
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: review
+          image: {{ $container.image | quote }}
+          imagePullPolicy: IfNotPresent
+          command:
+            - python
+            - -I
+            - -B
+            - -c
+            - |
+              {{- .Files.Get "review.py" | nindent 14 }}
+          env:
+            - {name: EXPECTED_CLOSE, value: {{ .Values.closeSHA | quote }}}
+            - {name: RECEIPTS, value: {{ $published.receipts | toJson | quote }}}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          resources: {requests: {cpu: 10m, memory: 32Mi}, limits: {cpu: 100m, memory: 64Mi}}
+          volumeMounts:
+          {{- range $uid,$receipt := $published.receipts }}
+          {{- if not (regexMatch $uuid $uid) }}{{ fail "invalid node UID" }}{{ end }}
+          {{- range $key := list "s1" "preparation-terminal" }}
+            - name: originals
+              mountPath: /records/{{ $key }}-{{ $uid }}.json
+              subPath: {{ $attempt }}/evidence/pair/{{ $key }}-{{ $uid }}.json
+              readOnly: true
+          {{- end }}
+          {{- end }}
+      volumes:
+        - name: originals
+          persistentVolumeClaim: {claimName: {{ $claim.metadata.name | quote }}, readOnly: true}

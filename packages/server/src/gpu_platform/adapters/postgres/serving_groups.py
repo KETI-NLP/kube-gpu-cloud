@@ -8,6 +8,8 @@ from psycopg.types.json import Jsonb
 from gpu_platform.adapters.lws_runtime import manifest
 from gpu_platform.domain.models import Problem
 
+DELETE_RETRY_EPOCH_LIMIT = 9
+
 
 class ServingGroups:
     def __init__(self, conn):
@@ -155,11 +157,19 @@ class ServingGroups:
             self.c.execute(
                 """UPDATE control.serving_commands SET state='Ready',lease_epoch=lease_epoch+1
             WHERE group_id=%s AND action='Delete' AND state='Unknown'
-            AND lease_epoch<9 AND lease_until<=%s RETURNING id""",
-                (group_id, now),
+            AND lease_epoch<%s AND lease_until<=%s RETURNING id""",
+                (group_id, DELETE_RETRY_EPOCH_LIMIT, now),
             ).fetchone()
             is not None
         )
+
+    def exhausted_delete(self, group_id, now):
+        return self.c.execute(
+            """SELECT * FROM control.serving_commands
+            WHERE group_id=%s AND action='Delete' AND state='Unknown'
+            AND lease_epoch>=%s AND lease_until<=%s""",
+            (group_id, DELETE_RETRY_EPOCH_LIMIT, now),
+        ).fetchone()
 
     def complete(self, command, state):
         return (

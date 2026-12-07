@@ -17,7 +17,7 @@ def encoded(value):
 
 
 class FakeKubernetes:
-    def __init__(self):
+    def __init__(self, namespace="gpu-platform-pilot-release-v0235"):
         self.cluster_uid = str(uuid4())
         self.namespace_uid = str(uuid4())
         self.secret_uid = str(uuid4())
@@ -26,7 +26,7 @@ class FakeKubernetes:
         self.replicaset_name = "pilot-oidc-fixture"
         self.old_pod_uid = str(uuid4())
         self.new_pod_uid = str(uuid4())
-        self.namespace = "gpu-platform-pilot-release-v0235"
+        self.namespace = namespace
         self.secret = {
             "apiVersion": "v1",
             "kind": "Secret",
@@ -287,3 +287,45 @@ def test_foreign_ready_pod_is_rejected_before_secret_mutation(tmp_path):
     with pytest.raises(ValueError, match="PilotOidcPodChanged"):
         rotate.execute(execute_args(private, kubeconfig), runner=fake)
     assert fake.replace_calls == 0 and fake.delete_calls == 0
+
+
+def test_ready_existing_issuer_can_rotate_after_a_container_reload(tmp_path):
+    private, kubeconfig = private_inputs(tmp_path)
+    fake = FakeKubernetes()
+    (container,) = fake.pods[0]["status"]["containerStatuses"]
+    container.update(restartCount=1, state={"running": {}})
+    rotate.prepare(prepare_args(private, kubeconfig, fake), runner=fake)
+    rotate.execute(execute_args(private, kubeconfig), runner=fake)
+    assert not rotate._ready_pod(
+        {
+            "metadata": {"name": "replacement", "uid": fake.new_pod_uid},
+            "status": {"phase": "Running", "containerStatuses": [container]},
+        }
+    )
+
+
+def test_meter_publisher_tokens_are_separate_and_cannot_be_exchanged(tmp_path):
+    private, kubeconfig = private_inputs(tmp_path)
+    fake = FakeKubernetes(namespace=rotate.REVIEWER_NAMESPACE)
+    args = prepare_args(private, kubeconfig, fake)
+    args.include_meter_publishers = True
+    rotate.prepare(args, runner=fake)
+    directory = args.directory
+    usage = directory / "usage-publisher.token"
+    release = directory / "release-publisher.token"
+    assert usage.stat().st_mode & 0o777 == release.stat().st_mode & 0o777 == 0o600
+    assert usage.read_bytes() != release.read_bytes()
+    assert rotate.verify(SimpleNamespace(directory=directory))["receipt_present"] is False
+    usage.write_bytes(release.read_bytes())
+    with pytest.raises(ValueError, match="PilotOidcMeterPlanInvalid"):
+        rotate.verify(SimpleNamespace(directory=directory))
+
+
+def test_meter_publisher_tokens_restricted_to_pilot_namespace(tmp_path):
+    private, kubeconfig = private_inputs(tmp_path)
+    fake = FakeKubernetes()
+    args = prepare_args(private, kubeconfig, fake)
+    args.include_meter_publishers = True
+    with pytest.raises(ValueError, match="PilotOidcMeterPlanInvalid"):
+        rotate.prepare(args, runner=fake)
+    assert not args.directory.exists()

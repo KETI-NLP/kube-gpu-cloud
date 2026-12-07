@@ -59,3 +59,26 @@ def legacy_unissued(conn, workload, coordinator):
         AND NOT EXISTS(SELECT 1 FROM fake_runtime.executions e WHERE e.attempt_id=a.id)) AS ok""",
         (workload["attempt_id"], coordinator),
     ).fetchone()["ok"]
+
+
+def legacy_uncertain(self, tenant, *, serving_project=None):
+    """Credit exposure check used to populate the historical pre-group schema."""
+    assert (
+        self.c.execute("SELECT to_regclass('control.serving_groups') AS rel").fetchone()["rel"]
+        is None
+    )
+    active = self.c.execute(
+        "SELECT 1 FROM control.credit_holds WHERE tenant_id=%s AND state<>'Released' AND (state='Unknown' OR valid_until<=clock_timestamp()) LIMIT 1",
+        (tenant,),
+    ).fetchone()
+    # Approved corrections affect the original period; a new month never forgives old debt.
+    debt = self.c.execute(
+        """SELECT 1 FROM control.credit_rounding_groups g
+        JOIN control.credit_periods t ON t.id=g.period_id JOIN control.workloads w ON w.id=g.workload_id
+        JOIN control.credit_costs costs ON costs.group_id=g.id
+        WHERE g.tenant_id=%s AND w.credit_enforced AND t.ends_at<=clock_timestamp()
+        GROUP BY g.account_id,g.period_id HAVING sum(costs.cost_microcredits)>
+        (SELECT coalesce(sum(c.amount_microcredits),0) FROM control.credit_grants c WHERE c.account_id=g.account_id AND c.period_id=g.period_id) LIMIT 1""",
+        (tenant,),
+    ).fetchone()
+    return active is not None or debt is not None

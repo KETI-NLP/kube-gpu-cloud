@@ -28,6 +28,7 @@ from gpu_platform_agent.runtime_gpu_host_plan import identity
 from gpu_platform_agent.runtime_kubelet_frontend import (
     OriginalKubeletFrontend,
     primary_pin,
+    primary_socket_pins,
 )
 from gpu_platform_agent.runtime_kubelet_frontend import (
     check as frontend_check,
@@ -58,15 +59,11 @@ def fresh_primary_connection(peer, *, path, parent_pin, socket_pin):
     """
     check(type(peer) is KernelProcessHandle)
     check(type(parent_pin) is DirectoryPin and type(socket_pin) is DaemonGRPCSocketPin)
-    path_parts(path)
     original = peer.inspect()
-    directory, name = path.rsplit("/", 1)
 
     def current():
         check(peer.inspect() == original)
-        with opened(directory, directory=True) as fd:
-            parent_pin.matches(fd)
-            socket_pin.matches(fd, name)
+        check(primary_socket_pins(path) == (parent_pin, socket_pin))
 
     with ExitStack() as stack:
         current()

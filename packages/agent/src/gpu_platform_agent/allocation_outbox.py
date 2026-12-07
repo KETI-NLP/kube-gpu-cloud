@@ -9,6 +9,7 @@ from urllib.parse import quote
 
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.allocation_authority import ZERO, registration, signed, verify
+from gpu_platform_evidence.dra_claim import same_opening
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS scope(body TEXT PRIMARY KEY);
@@ -151,6 +152,7 @@ class AllocationOutbox:
     def validate(self):
         self.current()
         heads: dict[str, tuple[int, str]] = {}
+        prior = None
         for sid, seq, raw, envelope in self.c.execute(
             "SELECT session,seq,raw,envelope FROM snapshots ORDER BY session,seq"
         ):
@@ -163,7 +165,10 @@ class AllocationOutbox:
                 and value["previous_hash"] == previous[1],
                 "LocalTailCorrupt",
             )
+            if seq == 2 and "dra" in value:
+                check(same_opening(prior, value), "DRAOriginalOpeningChanged")
             heads[sid] = (seq, digest(value))
+            prior = value
         for sid, seq, receipt in self.c.execute("SELECT session,seq,receipt FROM acks"):
             self.validate_receipt(sid, seq, decode(receipt))
         self.current()
@@ -192,6 +197,8 @@ class AllocationOutbox:
                     and value["previous_hash"] == (digest(decode(last[1])) if last else ZERO),
                     "LocalSequenceGap",
                 )
+                if seq == 2 and "dra" in value:
+                    check(same_opening(decode(last[1]), value), "DRAOriginalOpeningChanged")
                 check(
                     self.c.execute("SELECT count(*) FROM snapshots").fetchone()[0] < 10000,
                     "OutboxCapacity",

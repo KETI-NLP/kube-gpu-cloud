@@ -10,6 +10,16 @@
 {{- if not (regexMatch "^/var/lib/gpu-platform/runtime-pilot-[a-f0-9]{32}$" $input.prefix) -}}
 {{- fail "node must have a content-addressed runtime prefix" -}}
 {{- end -}}
+{{- if hasKey $input "previousWorkerSHA" -}}
+{{- if not (regexMatch "^[a-f0-9]{64}$" $input.previousWorkerSHA) -}}
+{{- fail "previousWorkerSHA must pin the installed worker by SHA-256" -}}
+{{- end -}}
+{{- end -}}
+{{- if hasKey $input "previousServiceSHA" -}}
+{{- if or (hasKey $input "previousWorkerSHA") (not (regexMatch "^[a-f0-9]{64}$" $input.previousServiceSHA)) -}}
+{{- fail "previousServiceSHA must be a SHA-256 pin and cannot be combined with previousWorkerSHA" -}}
+{{- end -}}
+{{- end -}}
 {{- $install := $.Files.Get "files/install.py" -}}
 {{- $payload := toJson $input -}}
 {{- $base := printf "gp-runtime-host-%s" (printf "%s/%s/%s/%s/%s" $.Release.Namespace $.Release.Name $image $install $payload | sha256sum | trunc 24) }}

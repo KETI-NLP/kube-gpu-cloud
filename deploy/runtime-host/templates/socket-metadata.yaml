@@ -1,0 +1,50 @@
+{{- range $node, $row := .Values.criObservation }}
+{{- if not (regexMatch "^[^[:space:]@]+@sha256:[0-9a-f]{64}$" $row.image) }}{{ fail "digest-pinned socket observation image required" }}{{ end }}
+{{- range $id := list $row.uid $row.boot $row.attempt }}
+{{- if not (regexMatch "^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$" $id) }}{{ fail "observation requires node, boot and attempt UUIDs" }}{{ end }}
+{{- end }}
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ printf "gp-cri-stat-%s" $row.attempt }}
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 90
+  template:
+    spec:
+      nodeName: {{ $node | quote }}
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        supplementalGroupsPolicy: Strict
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: stat
+          image: {{ $row.image | quote }}
+          imagePullPolicy: IfNotPresent
+          command: ["python3", "-I", "-B", "-c"]
+          args:
+            - |
+              {{- $.Files.Get "files/socket_metadata.py" | nindent 14 }}
+          env:
+            - {name: BOOT_ID, value: {{ $row.boot | quote }}}
+            - {name: ATTEMPT_ID, value: {{ $row.attempt | quote }}}
+            - {name: NODE_UID, value: {{ $row.uid | quote }}}
+          securityContext:
+            capabilities: {drop: ["ALL"]}
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+          resources:
+            requests: {cpu: 10m, memory: 16Mi}
+            limits: {cpu: 100m, memory: 32Mi}
+          volumeMounts:
+            - {name: endpoint, mountPath: /endpoint, readOnly: true}
+      volumes:
+        - name: endpoint
+          hostPath: {path: /run/k3s/containerd/containerd.sock, type: Socket}
+{{- end }}

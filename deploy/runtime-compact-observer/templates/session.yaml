@@ -1,0 +1,28 @@
+{{- $pod := required "accepted session required" .Values.session -}}
+{{- $pin := required "accepted stage required" .Values.stage -}}
+{{- $ns := .Release.Namespace -}}
+{{- with .Values.releaseWorkspace -}}
+{{- $work := required "installer workspace missing" (lookup "v1" "Namespace" "" $.Release.Namespace) -}}
+{{- if or $work.metadata.deletionTimestamp (ne $work.metadata.uid .uid) (ne (index $work.metadata.annotations "gpu-platform.dev/serving-scope") .scopeID) (eq $.Release.Namespace .observerNamespace) }}{{ fail "installer workspace changed" }}{{ end -}}
+{{- $ns = required "observer namespace required" .observerNamespace -}}
+{{- end -}}
+{{- $a := $pod.metadata.annotations -}}
+{{- if or (ne $pod.kind "Pod") (ne $pod.metadata.namespace $ns) (ne $pod.spec.restartPolicy "Never") $pod.spec.automountServiceAccountToken }}{{ fail "session scope changed" }}{{ end -}}
+{{- $job := lookup "batch/v1" "Job" $ns $pin.name -}}
+{{- if or (not $job) (ne $job.metadata.uid $pin.uid) $job.metadata.deletionTimestamp (ne (int $job.status.succeeded) 1) $job.status.active $job.status.failed }}{{ fail "source-stage Job changed" }}{{ end -}}
+{{- range $key, $value := $a -}}
+{{- if or (not (hasKey $job.metadata.annotations $key)) (ne (get $job.metadata.annotations $key) $value) }}{{ fail "source-stage binding changed" }}{{ end -}}
+{{- end -}}
+{{- $p := lookup "v1" "Pod" $ns $pin.pod -}}
+{{- if or (not $p) (ne $p.metadata.uid $pin.podUID) $p.metadata.deletionTimestamp (ne $p.status.phase "Succeeded") (ne $p.spec.nodeName $pin.node) (ne (len $p.metadata.ownerReferences) 1) }}{{ fail "source-stage Pod changed" }}{{ end -}}
+{{- $owner := first $p.metadata.ownerReferences -}}
+{{- if or (ne $owner.kind "Job") (ne $owner.uid $pin.uid) (not $owner.controller) }}{{ fail "source-stage owner changed" }}{{ end -}}
+{{- $c := first $p.status.containerStatuses -}}
+{{- if or (ne $c.name "source-stage") (ne $c.imageID (get $a "gpu-platform.dev/image-id")) (ne (int $c.restartCount) 0) (ne $c.state.terminated.reason "Completed") (ne (int $c.state.terminated.exitCode) 0) }}{{ fail "source-stage result changed" }}{{ end -}}
+{{- $node := lookup "v1" "Node" "" $pin.node -}}
+{{- if or (not $node) $node.metadata.deletionTimestamp (ne $node.metadata.uid (get $a "gpu-platform.dev/node-uid")) (ne $node.status.nodeInfo.bootID (get $a "gpu-platform.dev/boot-id")) }}{{ fail "source node changed" }}{{ end -}}
+{{- $sa := lookup "v1" "ServiceAccount" $ns $pod.spec.serviceAccountName -}}
+{{- if or (not $sa) (ne $sa.metadata.uid $pin.accountUID) $sa.metadata.deletionTimestamp }}{{ fail "observer identity changed" }}{{ end -}}
+{{- if not .Values.externalSession }}
+{{ toYaml $pod }}
+{{- end }}

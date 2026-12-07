@@ -37,6 +37,13 @@ sys.stdout.buffer.write(raw);sys.stdout.buffer.flush()
 for line in sys.stdin.buffer:
  op=json.loads(line)['operation']
  result=dict(event='OriginalFirstInstaller',operation=op,authority=False)
+ if op=='read-s1':
+  if mode=='replay-delay':time.sleep(.2)
+  if mode=='replay-rejected':result.update(failed=True,same_originals_retained=True)
+  else:
+   sys.stdout.buffer.write((b' ' if mode=='replay-changed' else b'') + raw)
+   sys.stdout.buffer.flush()
+   continue
  if op=='poll':result.update(activation_attempted=False,frontend_attempted=False)
  if op=='close':result.update(original_frame_closed=True,restored_ready_checked=False,no_runtime_attempt=True)
  if op=='close' and mode=='close-EOF':sys.exit(0)
@@ -56,7 +63,15 @@ for line in sys.stdin.buffer:
 def factory():
     owned = []
 
-    def make(mode="normal", fault=None, *, legacy=False, checkpoint=None):
+    def make(
+        mode="normal",
+        fault=None,
+        *,
+        legacy=False,
+        checkpoint=None,
+        measurements=None,
+        node_preparation=None,
+    ):
         boot = str(uuid4())
         expected = dict(
             cluster_uid=str(uuid4()),
@@ -109,6 +124,11 @@ def factory():
             prepared_template_sha256=digest(template),
         )
         journal = originals["startup"]["journal"]
+        if measurements is not None:
+            originals["prepared_images"] = measurements
+            journal["host_bootstrap"]["target"]["trial_namespace_uid"] = expected["namespace_uid"]
+        if node_preparation is not None:
+            originals["node_preparation"] = node_preparation
         originals["bootstrap_journal"] = dict(
             contract=module.bootstrap_journal.PROFILE,
             directory=journal["directory"],
@@ -421,7 +441,7 @@ def test_private_wire_or_binding_tamper_rejected_before_write(factory, fault):
     if fault == "driver-sha":
         wire["first_driver_sha256"] = "e" * 64
     if fault == "journal-code":
-        wire["bootstrap_journal_code"] += "\n# changed"
+        wire["bootstrap_journal_code"] = inspect.getsource(module.bootstrap_journal)
     if fault == "journal-sha":
         wire["bootstrap_journal_sha256"] = "e" * 64
     if fault == "probe-code":
@@ -517,7 +537,7 @@ def test_packet_seals_current_native_and_first_driver_sources():
         == wire["first_driver_sha256"]
     )
     assert "def main()" in loader["code"] and "first_driver_sha256" in loader["code"]
-    assert wire["bootstrap_journal_code"] == inspect.getsource(module.bootstrap_journal)
+    assert "bootstrap_journal_code" not in wire
     assert wire["driver_probe_code"] == inspect.getsource(module.driver_probe)
     assert (
         wire["driver_probe_sha256"]
@@ -525,17 +545,25 @@ def test_packet_seals_current_native_and_first_driver_sources():
     )
     assert (
         wire["bootstrap_journal_sha256"]
-        == hashlib.sha256(wire["bootstrap_journal_code"].encode()).hexdigest()
+        == hashlib.sha256(inspect.getsource(module.bootstrap_journal).encode()).hexdigest()
     )
 
 
 def test_opt_in_compatibility_and_ALL_preflight_precede_bootstrap_and_ready():
     code = inspect.getsource(native)
     compatibility = code.index('probe_namespace["probe_template"](')
-    bootstrap = code.index('journal_namespace["FirstBootstrapJournal"](')
-    ready = code.index('report("NativeExecutionBootstrapRetained")')
+    bootstrap = code.index("bootstrap_journal = journal_type.for_preparation(")
+    ready = code.index("bootstrap_journal.first_ready(originals)")
     assert compatibility < bootstrap < ready
     assert "\n            document,\n" in code[compatibility:bootstrap]
+
+
+def test_offline_cache_rejection_precedes_credentials_and_bootstrap():
+    code = inspect.getsource(native._main)
+    inventory = code.index("image_store_inventory(store, str(prefix), fd)")
+    first_private_write = code.index("stage_write(")
+    bootstrap = code.index("bootstrap_journal = journal_type.for_preparation(")
+    assert inventory < first_private_write < bootstrap
 
 
 @pytest.mark.parametrize("fault", ["images-missing", "images-false"])
@@ -549,9 +577,9 @@ def test_current_first_ready_requires_same_original_child_image_preparation(fact
 
 def test_same_future_child_image_preparation_and_fresh_bootstrap_precede_ready():
     code = inspect.getsource(native)
-    prepare = code.index("image_child.prepare()")
-    ready = code.index('report("NativeExecutionBootstrapRetained")')
-    assert code.index('journal_namespace["FirstBootstrapJournal"](') < prepare < ready
+    prepare = code.index("image_child.prepare(report_images=True)")
+    ready = code.index("bootstrap_journal.first_ready(originals)")
+    assert code.index("bootstrap_journal = journal_type.for_preparation(") < prepare < ready
     assert "normal.current()" in code[prepare:ready]
     assert "image_child=image_child" in code[ready:]
     assert "image_child.check_images()" in code[ready:]
@@ -642,3 +670,59 @@ def test_bootstrapped_same_ports_reach_sequence_preflight_and_explicit_close(
     for value in (first, second):
         value.child.wait(timeout=5)
         assert value.start.port.observe_closed()["terminal_exit_code"] == 0
+
+
+@pytest.mark.parametrize("mode", ["normal", "replay-delay", "replay-rejected", "replay-changed"])
+def test_port_replays_original_s1_without_resending_or_accepting_changed_bytes(factory, mode):
+    from scripts.runtime_original_installer_port import OriginalInstallerOperationRejected
+
+    run = factory(mode=mode)
+    run.start.send(module.packet(run.inputs))
+    port = run.start.receive_ready()
+    original = run.start.s1_wire
+    assert isinstance(original, bytes)
+    if mode == "replay-delay":
+        port.timeout = 0.03
+        with pytest.raises(TimeoutError):
+            port.replay_s1(original)
+        assert port.pending == "read-s1"
+        port.timeout = 1
+        assert port.replay_s1(original) == original
+        assert not port.current()[
+            "activation_attempted"
+        ]  # A second replay never went onto the pipe.
+    elif mode == "replay-rejected":
+        with pytest.raises(OriginalInstallerOperationRejected):
+            port.replay_s1(original)
+        assert not port.current()["activation_attempted"]
+    elif mode == "replay-changed":
+        with pytest.raises(ValueError):
+            port.replay_s1(original)
+        assert port.transport_rejected
+    else:
+        assert port.replay_s1(original) == port.replay_s1(original) == original
+    assert port.pending is None or port.transport_rejected
+
+
+@pytest.mark.parametrize("changed", [False, True, None])
+def test_ready_requires_the_original_captured_cri_socket(factory, changed):
+    source = factory()
+    source.start.send(module.packet(source.inputs))
+    source.start.receive_ready()
+    report = copy.deepcopy(source.start.ready)
+    pin = dict(device=9, inode=12, owner=0, group=0, mode=0o140660)
+    selection = native.selected_primary_socket(
+        dict(primary_endpoint="/run/test/cri.sock", primary_path_pin=pin)
+    )
+    if changed is not None:
+        report["originals"]["primary_socket"] = copy.deepcopy(selection)
+        if changed:
+            report["originals"]["primary_socket"]["pin"]["inode"] += 1
+    report["originals_sha256"] = digest(report["originals"])
+    if changed is False:
+        module.verify_ready_report(report, source.expected, None, None, primary_socket=selection)
+    else:
+        with pytest.raises(ValueError):
+            module.verify_ready_report(
+                report, source.expected, None, None, primary_socket=selection
+            )

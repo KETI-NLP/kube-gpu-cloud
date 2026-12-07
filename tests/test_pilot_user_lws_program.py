@@ -45,3 +45,15 @@ def test_absent_or_invalid_rank_partial_cannot_mint_a_completion(parts):
 def test_wire_body_bound_is_checked_before_json_decode():
     with pytest.raises(ValueError):
         app.request_body(b" " * (app.MAX_BODY + 1))
+
+
+def test_worker_can_register_after_slow_leader_allocation(monkeypatch):
+    from unittest.mock import Mock
+
+    stopped = Mock()
+    stopped.is_set.return_value = False
+    post = Mock(side_effect=[ConnectionRefusedError()] * 45 + [{"registered": True}])
+    monkeypatch.setattr(app, "post", post)
+    app.register_worker("leader", stopped)
+    assert post.call_count == 46
+    assert stopped.wait.call_count == 45

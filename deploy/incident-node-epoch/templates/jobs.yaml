@@ -1,0 +1,97 @@
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: {{ .Release.Name }}-code}
+immutable: true
+data:
+{{ (.Files.Glob "*.py").AsConfig | indent 2 }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: {{ .Release.Name }}}
+spec:
+  podSelector: {matchLabels: {node-epoch: {{ .Release.Name | quote }}}}
+  policyTypes: [Ingress, Egress]
+{{- range $i,$s := .Values.members }}
+{{- $scope := $s.scope }}
+{{- $node := lookup "v1" "Node" "" $s.node }}
+{{- if or (not $node) (ne $node.metadata.uid $scope.node_uid) (ne $node.status.nodeInfo.bootID $scope.boot_id) }}{{ fail "Node UID or boot mismatch" }}{{ end }}
+{{- if not (regexMatch "^/var/lib/gpu-platform/runtime-pilot-[0-9a-f]{32}/incident-sources-[a-f0-9-]{36}$" $s.materialParent) }}{{ fail "invalid enrolled material parent" }}{{ end }}
+{{- range $id := list $scope.source.source_id $scope.source.epoch }}
+{{- if not (regexMatch "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$" $id) }}{{ fail "invalid source pin" }}{{ end }}
+{{- end }}
+{{- if not (regexMatch "^.+@sha256:[0-9a-f]{64}$" $s.image) }}{{ fail "digest-required" }}{{ end }}
+{{- range $id := $scope.device_uuids }}{{- if not (regexMatch "^GPU-[0-9a-fA-F-]{36}$" $id) }}{{ fail "physical GPU UUID required" }}{{ end }}{{- end }}
+---
+apiVersion: batch/v1
+kind: Job
+metadata: {name: {{ $.Release.Name }}-{{ $i }}, labels: {node-epoch: {{ $.Release.Name | quote }}}}
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 90
+  template:
+    metadata: {labels: {node-epoch: {{ $.Release.Name | quote }}}}
+    spec:
+      nodeName: {{ $s.node | quote }}
+      runtimeClassName: nvidia
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext: {seccompProfile: {type: RuntimeDefault}}
+      initContainers:
+        {{- if $.Values.kernelJournal }}
+        - name: kernel-journal
+          image: {{ $s.image | quote }}
+          imagePullPolicy: IfNotPresent
+          command: [python3, -I, -B, /app/module_journal.py]
+          env:
+            - {name: SCOPE, value: {{ $scope | toJson | quote }}}
+            - {name: NVIDIA_VISIBLE_DEVICES, value: void}
+          resources: {requests: {cpu: 10m, memory: 32Mi}, limits: {cpu: 200m, memory: 128Mi}}
+          securityContext: {runAsUser: 0, allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+          volumeMounts:
+            - {name: code, mountPath: /app, readOnly: true}
+            - {name: journal, mountPath: /host-journal, readOnly: true}
+            - {name: sample, mountPath: /sample}
+        {{- end }}
+        - name: read
+          image: {{ $s.image | quote }}
+          imagePullPolicy: IfNotPresent
+          resources: {requests: {cpu: 10m, memory: 32Mi}, limits: {cpu: 200m, memory: 128Mi}}
+          command: [python3, -I, -B, /app/sample.py]
+          env:
+            - {name: SCOPE, value: {{ $scope | toJson | quote }}}
+            - {name: POD_UID, valueFrom: {fieldRef: {fieldPath: metadata.uid}}}
+            - {name: NVIDIA_VISIBLE_DEVICES, value: {{ join "," $scope.device_uuids | quote }}}
+            - {name: NVIDIA_DRIVER_CAPABILITIES, value: utility}
+          securityContext: {runAsUser: 65532, allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+          volumeMounts:
+            - {name: code, mountPath: /app, readOnly: true}
+            - {name: kubepods, mountPath: /records/kubepods.slice, readOnly: true}
+            - {name: sample, mountPath: /sample}
+      containers:
+        - name: attest
+          image: {{ $s.image | quote }}
+          imagePullPolicy: IfNotPresent
+          resources: {requests: {cpu: 10m, memory: 32Mi}, limits: {cpu: 200m, memory: 128Mi}}
+          command: [python3, -I, -B, /app/sign.py]
+          env:
+            - {name: SCOPE, value: {{ $scope | toJson | quote }}}
+            - {name: POD_UID, valueFrom: {fieldRef: {fieldPath: metadata.uid}}}
+            - {name: NVIDIA_VISIBLE_DEVICES, value: void}
+          securityContext: {runAsUser: 0, allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+          volumeMounts:
+            - {name: code, mountPath: /app, readOnly: true}
+            - {name: sample, mountPath: /sample, readOnly: true}
+            - {name: signing-key, mountPath: /source/private.key, readOnly: true}
+      volumes:
+        {{- if $.Values.kernelJournal }}
+        - {name: journal, hostPath: {path: /var/log/journal, type: Directory}}
+        {{- end }}
+        - {name: sample, emptyDir: {medium: Memory, sizeLimit: 1Mi}}
+        - {name: code, configMap: {name: {{ $.Release.Name }}-code}}
+        - {name: kubepods, hostPath: {path: /sys/fs/cgroup/kubepods.slice, type: Directory}}
+        - name: signing-key
+          hostPath:
+            path: {{ printf "%s/release-material-%s-%s/private.key" $s.materialParent (replace "-" "" $scope.source.source_id) (replace "-" "" $scope.source.epoch) | quote }}
+            type: File
+{{- end }}

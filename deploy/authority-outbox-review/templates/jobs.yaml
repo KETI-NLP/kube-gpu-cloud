@@ -1,0 +1,142 @@
+{{- $mode := default "inventory" .Values.relayMode }}
+{{- if not (has $mode (list "inventory" "verify" "deliver")) }}{{ fail "invalid relayMode" }}{{ end }}
+{{- $deliver := eq $mode "deliver" }}
+{{- if ne $mode "inventory" }}
+{{- $zip := required "stage the chart with package_authority_outbox_chart.py" (.Files.Get "relay.zip") }}
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: {{ .Release.Name }}-modules}
+immutable: true
+binaryData:
+  relay.zip: {{ $zip | b64enc }}
+---
+{{- end }}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ .Release.Name }}
+spec:
+  podSelector:
+    matchLabels: {outbox-review: {{ .Release.Name | quote }}}
+  policyTypes: [Ingress, Egress]
+{{- if $deliver }}
+  egress:
+    - to:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
+          podSelector: {matchLabels: {k8s-app: kube-dns}}
+      ports: [{protocol: UDP, port: 53}, {protocol: TCP, port: 53}]
+    - to:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: {{ required "centralNamespace required" .Values.centralNamespace | quote }}}}
+          podSelector: {matchLabels: {app.kubernetes.io/component: api}}
+      ports: [{protocol: TCP, port: 8443}]
+{{- end }}
+{{- range $i,$s := .Values.sources }}
+{{- $node := lookup "v1" "Node" "" $s.node }}
+{{- if or (not $node) (ne $node.metadata.uid $s.nodeUID) (ne $node.status.nodeInfo.bootID $s.boot) }}{{ fail "enrolled Node UID and boot required" }}{{ end }}
+{{- if not (regexMatch "^/var/lib/gpu-platform/runtime-pilot-[a-f0-9]{32}/incident-sources-[a-f0-9-]{36}/(allocation|release)-source-[a-f0-9]{32}-[a-f0-9]{32}$" $s.path) }}{{ fail "enrolled source path required" }}{{ end }}
+{{- $leaf := printf "%s-source-%s-%s" $s.kind (replace "-" "" $s.sourceID) (replace "-" "" $s.epoch) }}
+{{- if or (ne (base $s.path) $leaf) (not (has $s.kind (list "allocation" "release"))) }}{{ fail "source domain or epoch mismatch" }}{{ end }}
+{{- if ne $mode "inventory" }}
+{{- if not (regexMatch "^.+@sha256:[a-f0-9]{64}$" (default "" $s.agentImage)) }}{{ fail "agent image digest required" }}{{ end }}
+{{- if not (and (hasKey $s "rank") $s.podUID $s.deviceUUID $s.containerID) }}{{ fail "workload identity required" }}{{ end }}
+{{- end }}
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ $.Release.Name }}-{{ $i }}
+  labels: {outbox-review: {{ $.Release.Name | quote }}}
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 90
+  template:
+    metadata:
+      labels: {outbox-review: {{ $.Release.Name | quote }}}
+    spec:
+      nodeName: {{ $s.node | quote }}
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext: {runAsUser: 0, seccompProfile: {type: RuntimeDefault}}
+      {{ if $deliver }}initContainers{{ else }}containers{{ end }}:
+        - name: review
+          image: {{ if ne $mode "inventory" }}{{ $s.agentImage | quote }}{{ else }}docker.io/library/python@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b{{ end }}
+          imagePullPolicy: IfNotPresent
+          command:
+            - python3
+            - -I
+            - -B
+            - -c
+            - |
+              {{- if ne $mode "inventory" }}
+              import sys
+              sys.path.insert(0, "/modules/relay.zip")
+              {{ $.Files.Get "relay.py" | nindent 14 }}{{ end }}
+              {{- $.Files.Get "review.py" | nindent 14 }}
+          env:
+            - {name: REVIEW, value: {{ $s | toJson | quote }}}
+            {{- if ne $mode "inventory" }}
+            - {name: RELAY_MODE, value: {{ ternary "stage" "verify" $deliver | quote }}}
+            {{- end }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          resources: {requests: {cpu: 10m, memory: 24Mi}, limits: {cpu: 200m, memory: 96Mi}}
+          volumeMounts:
+            - {name: original, mountPath: /records, readOnly: true}
+            {{- if ne $mode "inventory" }}
+            - {name: modules, mountPath: /modules, readOnly: true}
+            - {name: scratch, mountPath: /tmp}
+            {{- end }}
+            {{- if $deliver }}
+            - {name: transfer, mountPath: /transfer}
+            {{- end }}
+      {{- if $deliver }}
+      containers:
+        - name: relay
+          image: {{ $s.agentImage | quote }}
+          imagePullPolicy: IfNotPresent
+          command:
+            - python3
+            - -I
+            - -B
+            - -c
+            - |
+              import sys
+              sys.path.insert(0, "/modules/relay.zip")
+              {{ $.Files.Get "relay.py" | nindent 14 }}
+              deliver_staged()
+          env:
+            - {name: REVIEW, value: {{ $s | toJson | quote }}}
+            - {name: RELAY_MODE, value: deliver}
+            - {name: CENTRAL_API, value: {{ printf "https://gpu-platform-api.%s.svc.cluster.local:8443" $.Values.centralNamespace | quote }}}
+            - {name: CENTRAL_CA_SHA, value: {{ required "caSHA required" $.Values.caSHA | quote }}}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          resources: {requests: {cpu: 10m, memory: 32Mi}, limits: {cpu: 200m, memory: 128Mi}}
+          volumeMounts:
+            - {name: transfer, mountPath: /transfer, readOnly: true}
+            - {name: modules, mountPath: /modules, readOnly: true}
+            - {name: scratch, mountPath: /tmp}
+            - {name: credential, mountPath: /auth/token, subPath: token, readOnly: true}
+            - {name: credential, mountPath: /auth/ca.crt, subPath: ca.crt, readOnly: true}
+      {{- end }}
+      volumes:
+        {{- if ne $mode "inventory" }}
+        - {name: modules, configMap: {name: {{ $.Release.Name }}-modules}}
+        - {name: scratch, emptyDir: {medium: Memory, sizeLimit: 16Mi}}
+        {{- end }}
+        {{- if $deliver }}
+        - {name: transfer, emptyDir: {medium: Memory, sizeLimit: 16Mi}}
+        - name: credential
+          secret:
+            secretName: {{ required "per-source relay credential required" $s.credentialSecret | quote }}
+            defaultMode: 0400
+            items: [{key: token, path: token}, {key: ca.crt, path: ca.crt}]
+        {{- end }}
+        - name: original
+          hostPath: {path: {{ $s.path | quote }}, type: Directory}
+{{- end }}

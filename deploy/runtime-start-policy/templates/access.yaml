@@ -1,0 +1,51 @@
+{{- with .Values.verifiedResources }}
+{{- $ns := $.Release.Namespace }}
+{{- $account := printf "gp-start-%s" $.Values.deploymentID }}
+{{- $sa := lookup "v1" "ServiceAccount" $ns $account }}
+{{- if or (not $sa) (ne $sa.metadata.uid .accountUID) }}{{ fail "install and verify the starter identity before granting access" }}{{ end }}
+{{- $names := list }}
+{{- $pins := .pins }}
+{{- range $node, $spec := $.Values.templates }}
+{{- $name := printf "%s-%s" $account ($node | sha256sum | trunc 8) }}
+{{- $policy := printf "gp-start-%s" (printf "%s/%s" $ns $name | sha256sum | trunc 24) }}
+{{- $names = append $names $name }}
+{{- range $kind := list "PodTemplate" "ValidatingAdmissionPolicy" "ValidatingAdmissionPolicyBinding" }}
+{{- $template := eq $kind "PodTemplate" }}
+{{- $obj := lookup (ternary "v1" "admissionregistration.k8s.io/v1" $template) $kind (ternary $ns "" $template) (ternary $name $policy $template) }}
+{{- $pin := index $pins $node $kind }}
+{{- if or (not $obj) (not $pin) $obj.metadata.deletionTimestamp (ne $pin.uid $obj.metadata.uid) (ne $pin.version $obj.metadata.resourceVersion) }}{{ fail "exact reviewed Pod template, policy and Deny binding must already exist" }}{{ end }}
+{{- if and $template (ne (toJson $obj.template.spec) (toJson $spec)) }}{{ fail "grant requires the approved Pod spec" }}{{ end }}
+{{- end }}
+{{- end }}
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: {{ $account }}}
+rules:
+  - {apiGroups: [""], resources: [pods], verbs: [create]}
+  - {apiGroups: [""], resources: [podtemplates], resourceNames: {{ toJson $names }}, verbs: [get]}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: {{ $account }}}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: {{ $account }}}
+subjects:
+  - {kind: ServiceAccount, name: {{ $account }}, namespace: {{ $ns }}}
+{{- with $.Values.workloadNamespace }}
+{{- if or (eq . $ns) (eq . "kube-system") (not (regexMatch "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$" .)) }}{{ fail "invalid scoped workload namespace" }}{{ end }}
+{{- $reader := printf "%s-%s" $account ($ns | sha256sum | trunc 8) }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: {name: {{ $reader }}}
+rules:
+  - {apiGroups: [""], resources: [namespaces], resourceNames: {{ toJson (list "kube-system" $ns .) }}, verbs: [get]}
+  - {apiGroups: [""], resources: [nodes], resourceNames: {{ toJson (keys $.Values.templates | sortAlpha) }}, verbs: [get]}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: {name: {{ $reader }}}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: {{ $reader }}}
+subjects:
+  - {kind: ServiceAccount, name: {{ $account }}, namespace: {{ $ns }}}
+{{- end }}
+{{- end }}

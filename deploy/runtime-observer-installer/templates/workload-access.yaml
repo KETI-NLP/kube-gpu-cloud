@@ -1,0 +1,126 @@
+{{- with .Values.installerAccess }}
+{{- if .workloadGate }}
+{{- $ns := $.Release.Namespace }}
+{{- $account := printf "gp-meter-install-%s" .requestUID }}
+{{- $subject := printf "system:serviceaccount:%s:%s" $ns $account }}
+{{- $sa := required "create the installer identity before the workload gate" (lookup "v1" "ServiceAccount" $ns $account) }}
+{{- $nodeIDs := .nodes }}
+{{- $sources := required "review both source IDs" .releaseSources }}
+{{- $gate := .workloadGate }}
+{{- $requestUID := .requestUID }}
+{{- $sourceLabel := "gpu-platform.dev/source" }}
+{{- $request := required "original S1 request missing" (lookup "v1" "ConfigMap" $ns .requestName) }}
+{{- $origin := fromJson (index $request.data "request.json") }}
+{{- if or (ne (len $sources) 2) (ne .requestUID $request.metadata.uid) (ne $gate.accountUID $sa.metadata.uid) $sa.metadata.deletionTimestamp }}{{ fail "workload installer identity changed" }}{{ end }}
+{{- $names := dict }}
+{{- $templates := list }}
+{{- $sourceLabels := list }}
+{{- $key := dict }}
+{{- range $node, $uid := $nodeIDs }}
+{{- $source := required "missing source for node" (get $sources $uid) }}
+{{- $base := printf "nri-s1-%s" (replace "-" "" $source) }}
+{{- $sourceLabels = append $sourceLabels (replace "-" "" $source) }}
+{{- $_ := set $key (printf "%s-stage" $base) (replace "-" "" $source) }}
+{{- $_ := set $key (printf "%s-session" $base) (replace "-" "" $source) }}
+{{- $names = set $names (printf "%s-stage" $base) "jobs" }}
+{{- $names = set $names (printf "%s-session" $base) "pods" }}
+{{- end }}
+{{- $prefix := printf "gp-meter-run-%s" $requestUID }}
+{{- $anchorName := printf "gp-meter-s1-%s" $requestUID }}
+{{- $anchor := dict "apiVersion" "v1" "kind" "PodTemplate" "metadata" (dict "name" $anchorName "ownerReferences" (list (dict "apiVersion" "v1" "kind" "ConfigMap" "name" .requestName "uid" $requestUID)) "annotations" (dict "gpu-platform.dev/s1-uid" $requestUID "gpu-platform.dev/s1-name" .requestName "gpu-platform.dev/deployment-id" .deploymentID "gpu-platform.dev/scope-id" .scopeID)) "template" (dict "metadata" (dict "labels" (dict "gpu-platform.dev/meter-request" $requestUID)) "spec" (dict "automountServiceAccountToken" false "restartPolicy" "Never" "securityContext" (dict "runAsNonRoot" true "runAsUser" 65532 "runAsGroup" 65532 "seccompProfile" (dict "type" "RuntimeDefault")) "containers" (list (dict "name" "anchor" "image" "registry.k8s.io/pause:3.10" "securityContext" (dict "allowPrivilegeEscalation" false "readOnlyRootFilesystem" true "capabilities" (dict "drop" (list "ALL"))))))) }}
+{{- $guards := dict }}
+{{- $scope := printf "request.userInfo.username == %s" ($subject | toJson) }}
+{{- $rules := list (dict "apiGroups" (list "") "apiVersions" (list "v1") "resources" (list "pods") "operations" (list "CREATE") "scope" "Namespaced") (dict "apiGroups" (list "batch") "apiVersions" (list "v1") "resources" (list "jobs") "operations" (list "CREATE") "scope" "Namespaced") }}
+{{- $spec := dict "failurePolicy" "Fail" "paramKind" (dict "apiVersion" "v1" "kind" "PodTemplate") "matchConstraints" (dict "resourceRules" $rules "matchPolicy" "Exact") "matchConditions" (list (dict "name" "trial-installer" "expression" $scope)) }}
+{{- $allow := list }}
+{{- range $name, $resource := $names }}{{- $allow = append $allow (printf "(object.metadata.name == %s && request.resource.resource == %s && object.metadata.labels[%s] == %s && object.metadata.labels['gpu-platform.dev/role'] == %s)" ($name | toJson) ($resource | toJson) ($sourceLabel | toJson) (get $key $name | toJson) (ternary "source-stage" "session" (eq $resource "jobs") | toJson)) }}{{- end }}
+{{- $_ := set $spec "validations" (list
+(dict "expression" (printf "request.namespace == %s && request.userInfo.uid == %s" ($ns | toJson) ($sa.metadata.uid | toJson)) "message" "Installer namespace or account UID differs")
+(dict "expression" (printf "params.metadata.annotations['gpu-platform.dev/s1-uid'] == %s && params.metadata.annotations['gpu-platform.dev/s1-name'] == %s && has(params.metadata.ownerReferences) && params.metadata.ownerReferences.exists(r, r.apiVersion == 'v1' && r.kind == 'ConfigMap' && r.name == %s && r.uid == %s) && !has(params.metadata.deletionTimestamp)" ($requestUID | toJson) (.requestName | toJson) (.requestName | toJson) ($requestUID | toJson)) "message" "Original S1 request has changed")
+(dict "expression" (join " || " $allow) "message" "Workload name or role differs from the two approved nodes")) }}
+{{- $_ := set $guards $prefix (dict "spec" $spec "param" $anchorName "sourceLabels" $sourceLabels) }}
+{{- $identitySpec := omit (deepCopy $spec) "paramKind" }}
+{{- $_ := set $identitySpec "validations" (list (dict "expression" (printf "request.namespace == %s && request.userInfo.uid == %s && has(object.metadata.labels) && object.metadata.labels['gpu-platform.dev/meter-request'] == %s && (%s)" ($ns | toJson) ($sa.metadata.uid | toJson) ($requestUID | toJson) (join " || " $allow)) "message" "This installer may only create its four labelled workloads")) }}
+{{- $_ := set $guards (printf "gp-meter-names-%s" $requestUID) (dict "spec" $identitySpec) }}
+{{/* The independently published PodTemplate can only exist after workload-templates.yaml
+     verifies the immutable S1 pair, its digest, the submitted LWS and this node. */}}
+{{- range $node, $uid := $nodeIDs }}
+{{- $source := get $sources $uid }}
+{{- $base := printf "nri-s1-%s" (replace "-" "" $source) }}
+{{- range $kind := list "stage" "session" }}
+{{- $job := eq $kind "stage" }}
+{{- $name := printf "%s-%s" $base $kind }}
+{{- $template := printf "gp-approved-%s-%s" (replace "-" "" $source) $kind }}
+{{- $templates = append $templates $template }}
+{{- $rule := index $rules (ternary 1 0 $job) }}
+{{- $conditions := list (dict "name" "trial-installer" "expression" $scope) (dict "name" "approved-name" "expression" (printf "object.metadata.name == %s" ($name | toJson))) }}
+{{- $vars := list (dict "name" "podSpec" "expression" (ternary "object.spec.template.spec" "object.spec" $job)) }}
+{{- $checks := list
+(dict "expression" (printf "params.metadata.annotations['gpu-platform.dev/s1-uid'] == %s && params.metadata.annotations['gpu-platform.dev/node-uid'] == %s && params.metadata.annotations['gpu-platform.dev/boot-id'] == %s" ($requestUID | toJson) ($uid | toJson) (get $origin.nodes $uid | toJson)) "message" "Workload approval belongs to another S1 or node")
+(dict "expression" (printf "variables.podSpec.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms.size() == 1 && variables.podSpec.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms[0].matchFields.exists(f, f.key == 'metadata.name' && f.operator == 'In' && f.values == [%s]) && !has(variables.podSpec.nodeName)" ($node | toJson)) "message" "Workload must schedule on the approved node")
+(dict "expression" "dyn(variables.podSpec) == dyn(params.template.spec)" "message" "Metering Pod spec differs from the independently approved spec")
+(dict "expression" "object.metadata.annotations['gpu-platform.dev/meter-approval'] == params.metadata.uid && size(object.metadata.annotations) == size(params.template.metadata.annotations) + 1 && params.template.metadata.annotations.all(k, k in object.metadata.annotations && params.template.metadata.annotations[k] == object.metadata.annotations[k]) && size(object.metadata.labels) == size(params.template.metadata.labels) + 1 && params.template.metadata.labels.all(k, k in object.metadata.labels && params.template.metadata.labels[k] == object.metadata.labels[k]) && (!has(object.metadata.finalizers) || size(object.metadata.finalizers) == 0) && (!has(object.metadata.ownerReferences) || size(object.metadata.ownerReferences) == 0) && (!has(object.metadata.generateName) || object.metadata.generateName == '')" "message" "Metering workload metadata differs from approval") }}
+{{- if $job }}
+{{- $checks = append $checks (dict "expression" "object.spec.backoffLimit == 0 && object.spec.activeDeadlineSeconds == 60 && object.spec.parallelism == 1 && object.spec.completions == 1 && object.spec.completionMode == 'NonIndexed' && !object.spec.suspend && (!has(object.spec.manualSelector) || !object.spec.manualSelector) && !has(object.spec.ttlSecondsAfterFinished) && !has(object.spec.podFailurePolicy) && !has(object.spec.successPolicy) && !has(object.spec.backoffLimitPerIndex) && !has(object.spec.maxFailedIndexes) && !has(object.spec.managedBy) && (!has(object.spec.podReplacementPolicy) || object.spec.podReplacementPolicy == 'TerminatingOrFailed')" "message" "Only a single non-retrying source stage is permitted") }}
+{{- $checks = append $checks (dict "expression" "object.spec.template.metadata.annotations == params.template.metadata.annotations && object.spec.template.metadata.labels.all(k, (k in params.template.metadata.labels && object.spec.template.metadata.labels[k] == params.template.metadata.labels[k]) || (k in ['job-name','batch.kubernetes.io/job-name'] && object.spec.template.metadata.labels[k] == object.metadata.name) || (k in ['controller-uid','batch.kubernetes.io/controller-uid'] && object.spec.template.metadata.labels[k] == object.metadata.uid)) && params.template.metadata.labels.all(k, k in object.spec.template.metadata.labels) && (!has(object.spec.template.metadata.finalizers) || size(object.spec.template.metadata.finalizers) == 0) && (!has(object.spec.template.metadata.ownerReferences) || size(object.spec.template.metadata.ownerReferences) == 0)" "message" "Stage Pod metadata must match the approved source stage") }}
+{{- end }}
+{{- $spec := dict "failurePolicy" "Fail" "paramKind" (dict "apiVersion" "v1" "kind" "PodTemplate") "matchConstraints" (dict "resourceRules" (list $rule) "matchPolicy" "Exact") "matchConditions" $conditions "variables" $vars "validations" $checks }}
+{{- $_ := set $guards $template (dict "spec" $spec "param" $template "sourceLabels" (list (replace "-" "" $source)) "role" (ternary "source-stage" "session" $job)) }}
+{{- end }}
+{{- end }}
+{{- if $gate.enableCreate }}
+{{- $liveAnchor := required "install S1 anchor PodTemplate before enabling creation" (lookup "v1" "PodTemplate" $ns $anchorName) }}
+{{- if or $liveAnchor.metadata.deletionTimestamp (ne (get $liveAnchor.metadata.annotations "gpu-platform.dev/s1-uid") $requestUID) (ne (get $liveAnchor.metadata.annotations "gpu-platform.dev/s1-name") .requestName) }}{{ fail (printf "S1 anchor PodTemplate not active or differs: %s" $anchorName) }}{{ end }}
+{{- end }}
+---
+{{- toYaml $anchor | nindent 0 }}
+{{- range $name, $guard := $guards }}
+{{- $binding := dict "policyName" $name "validationActions" (list "Deny") }}
+{{- if $guard.param }}
+{{- $_ := set $binding "paramRef" (dict "name" $guard.param "namespace" $ns "parameterNotFoundAction" "Deny") }}
+{{- $_ := set $binding "matchResources" (dict "matchPolicy" "Exact" "namespaceSelector" (dict "matchLabels" (dict "kubernetes.io/metadata.name" $ns)) "objectSelector" (dict "matchLabels" (dict "gpu-platform.dev/meter-request" $requestUID) "matchExpressions" (list (dict "key" $sourceLabel "operator" "In" "values" $guard.sourceLabels)))) }}
+{{- if $guard.role }}
+{{- $_ := set $binding.matchResources "resourceRules" $guard.spec.matchConstraints.resourceRules }}
+{{- $_ := set $binding.matchResources.objectSelector.matchLabels "gpu-platform.dev/role" $guard.role }}
+{{- end }}
+{{- end }}
+{{- if $gate.enableCreate }}
+{{- $policy := required "install all workload guards before enabling creation" (lookup "admissionregistration.k8s.io/v1" "ValidatingAdmissionPolicy" "" $name) }}
+{{- $bound := required "workload guard binding missing" (lookup "admissionregistration.k8s.io/v1" "ValidatingAdmissionPolicyBinding" "" $name) }}
+{{- $observed := deepCopy $policy.spec }}
+{{- range $selector := list "namespaceSelector" "objectSelector" }}
+{{- if not (get $observed.matchConstraints $selector) }}{{- $_ := unset $observed.matchConstraints $selector }}{{- end }}
+{{- end }}
+{{- if or $policy.metadata.deletionTimestamp $bound.metadata.deletionTimestamp (ne (toJson $observed) (toJson $guard.spec)) (ne (toJson $bound.spec) (toJson $binding)) (ne (int $policy.metadata.generation) (int $policy.status.observedGeneration)) $policy.status.typeChecking.expressionWarnings }}{{ fail (printf "workload guard not active or differs: %s" $name) }}{{ end }}
+{{- end }}
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata: {name: {{ $name }}}
+spec: {{- toYaml $guard.spec | nindent 2 }}
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata: {name: {{ $name }}}
+spec: {{- toYaml $binding | nindent 2 }}
+{{- end }}
+{{- if $gate.enableCreate }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: {{ $prefix }}}
+rules:
+  - {apiGroups: [""], resources: [pods], verbs: [create]}
+  - {apiGroups: [batch], resources: [jobs], verbs: [create]}
+  - {apiGroups: [""], resources: [podtemplates], resourceNames: {{ $templates | toJson }}, verbs: [get]}
+  - {apiGroups: [""], resources: [pods], resourceNames: [{{ range $name, $resource := $names }}{{ if eq $resource "pods" }}{{ $name }}, {{ end }}{{ end }}], verbs: [get]}
+  - {apiGroups: [batch], resources: [jobs], resourceNames: [{{ range $name, $resource := $names }}{{ if eq $resource "jobs" }}{{ $name }}, {{ end }}{{ end }}], verbs: [get]}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: {{ $prefix }}}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: {{ $prefix }}}
+subjects: [{kind: ServiceAccount, name: {{ $account }}, namespace: {{ $ns }}}]
+{{- end }}
+{{- end }}
+{{- end }}

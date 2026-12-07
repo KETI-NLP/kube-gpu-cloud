@@ -1,0 +1,5 @@
+apiVersion: v2
+name: gpu-platform-runtime-controller
+description: Single-attempt GPU Platform runtime controller
+type: application
+version: 0.1.1

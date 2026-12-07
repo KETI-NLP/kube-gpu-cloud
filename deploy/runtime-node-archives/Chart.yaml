@@ -1,0 +1,4 @@
+apiVersion: v2
+name: gpu-platform-runtime-node-archives
+version: 0.1.0
+description: Copy two preinstalled OCI archives to the node's reviewed start volume

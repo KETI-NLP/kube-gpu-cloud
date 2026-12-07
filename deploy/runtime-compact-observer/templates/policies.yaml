@@ -1,0 +1,16 @@
+{{- with .Values.policies }}
+{{- if ne (len .) 2 }}{{ fail "publisher requires egress and ingress policies" }}{{ end }}
+{{- range $i, $p := . }}
+{{- if or (ne $p.apiVersion "networking.k8s.io/v1") (ne $p.kind "NetworkPolicy") }}{{ fail "unexpected publisher policy" }}{{ end }}
+{{- if eq $i 0 }}
+{{- $types := sortAlpha $p.spec.policyTypes | toJson }}
+{{- if or (ne $p.metadata.namespace $.Values.session.metadata.namespace) (not (has $types (list "[\"Egress\"]" "[\"Egress\",\"Ingress\"]"))) $p.spec.ingress }}{{ fail "publisher egress scope changed" }}{{ end }}
+{{- else }}
+{{- $ns := required "publisher namespace missing" (lookup "v1" "Namespace" "" $p.metadata.namespace) }}
+{{- if or $ns.metadata.deletionTimestamp (ne $ns.metadata.uid (required "publisher namespace UID required" $.Values.productNamespaceUID)) }}{{ fail "publisher namespace changed" }}{{ end }}
+{{- if ne (toJson $p.spec.policyTypes) "[\"Ingress\"]" }}{{ fail "publisher ingress scope changed" }}{{ end }}
+{{- end }}
+---
+{{ toYaml $p }}
+{{- end }}
+{{- end }}

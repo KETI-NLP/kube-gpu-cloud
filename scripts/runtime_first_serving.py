@@ -40,8 +40,9 @@ class OriginalServingSequence:
     barrier, NOT allocation/fence authority; existing native checks still run.
     """
 
-    def __init__(self, originals, observer, boot_ids, output, *, clock=None):
+    def __init__(self, originals, observer, boot_ids, output, *, clock=None, frontend_ready=None):
         check(type(originals) is dict and type(boot_ids) is dict)
+        check(frontend_ready is None or callable(frontend_ready))
         check(len(originals) == 2 and set(originals) == set(boot_ids))
         for node, boot in boot_ids.items():
             uuid(node)
@@ -75,6 +76,7 @@ class OriginalServingSequence:
         self.boot_ids = json.loads(canonical(boot_ids))
         self.pid, self.tid = os.getpid(), threading.get_native_id()
         self.clock = clock or (lambda: datetime.now(UTC))
+        self.frontend_ready = frontend_ready
         self.root = create_directory(Path(output))
         self.evidence_pin = directory_pin(self.root)
         self.policy = self._policy()
@@ -90,6 +92,8 @@ class OriginalServingSequence:
         self.graph = None
         self.activated, self.started, self.restored = set(), set(), set()
         self.rollback_attempted = self.close_attempted = False
+        self.close_confirmed = set()
+        self.pending_close_node = None
         self._save("prepared", dict(node_uids=sorted(originals), same_originals_required=True))
 
     def _policy(self):
@@ -100,6 +104,7 @@ class OriginalServingSequence:
             id(self.observer),
             canonical(self.boot_ids),
             id(self.clock),
+            id(self.frontend_ready),
             str(self.root),
             self.evidence_pin,
         )
@@ -439,7 +444,7 @@ class OriginalServingSequence:
         return ready
 
     def launch_once(self):
-        """All observer Ready BEFORE ANY native bind/activation/start; recheck each effect."""
+        """Recheck observers for each bind and activation, then finish its CRI handoff."""
         self._owner()
         check(self.phase == "awaiting-observer")
         assert self.group is not None
@@ -475,13 +480,20 @@ class OriginalServingSequence:
                 self._owner()
                 port.observe_activation()
                 self._owner()
-            for node, port in self.originals.items():
+                # The replacement may be waiting for its first CRI response.
+                # Finish its original FD handoff before rechecking observer
+                # readiness or transitioning the other node.
                 stage = "start"
-                check(self._ready())
+                port.current()
+                self._owner()
                 self._save("start-intent", dict(node_uid=node, automatic_retry=False))
                 self.started.add(node)  # BEFORE attempted frontend, AFTER durable intent
                 port.start()
                 self._owner()
+                if self.frontend_ready is not None:
+                    stage = "frontend-ready"
+                    check(self.frontend_ready(node) is True)
+                    self._save("frontend-ready-observed", dict(node_uid=node, authority=False))
             self.phase = "frontend-started"
             self._save(
                 "frontend-returned",
@@ -521,28 +533,39 @@ class OriginalServingSequence:
             and not self.rollback_attempted
         )
         self.rollback_attempted = True
+        failure = None
         try:
             for node, port in reversed(tuple(self.originals.items())):
                 if node not in self.activated:
                     continue
-                if node in self.started:
-                    self._save("stop-intent", dict(node_uid=node, automatic_retry=False))
-                    port.stop()
+                try:
+                    if node in self.started:
+                        self._save("stop-intent", dict(node_uid=node, automatic_retry=False))
+                        port.stop()
+                        self._owner()
+                    self._save("restore-intent", dict(node_uid=node, automatic_retry=False))
+                    port.restore()
                     self._owner()
-                self._save("restore-intent", dict(node_uid=node, automatic_retry=False))
-                port.restore()
-                self._owner()
-                port.restored_ready()
-                self._owner()
-                self.restored.add(node)
+                    port.restored_ready()
+                    self._owner()
+                    self.restored.add(node)
+                except Exception as error:
+                    self._save(
+                        "rollback-node-unresolved",
+                        dict(node_uid=node, automatic_retry=False, originals_retained=True),
+                    )
+                    if failure is None:
+                        failure = error
+            if failure is not None:
+                raise failure
             self.phase = "restored"
-        except BaseException:
-            self._failure("rollback")
+        except BaseException as error:
+            self._failure("rollback", error)
             raise
 
     def retire_unstarted_route(self, node):
         self._owner()
-        check(self.stop_attempted and node in self.activated and node not in self.started)
+        check(self.stop_attempted and node in self.activated)
         check(node not in self.restored)
         self._save("retire-route-intent", dict(node_uid=node, automatic_retry=False))
         answer = self.originals[node].retire_unstarted_route()
@@ -551,15 +574,33 @@ class OriginalServingSequence:
         return answer
 
     def close(self):
+        """Close each original once and reconcile a late reply on its original port."""
         self._owner()
-        check(not self.close_attempted and (not self.activated or self.activated <= self.restored))
-        # Check BOTH original ports before closing either. A pending response is
-        # not failure/death proof and must not strand a partially closed pair.
-        check(all(getattr(port, "pending", None) is None for port in self.originals.values()))
+        check(self.activated <= self.restored)
+        pending_node = self.pending_close_node
+        check(not self.close_attempted or pending_node is not None)
+        check(
+            all(
+                getattr(port, "pending", None) == ("close" if node == pending_node else None)
+                for node, port in self.originals.items()
+            )
+        )
         self.close_attempted = True
-        for port in self.originals.values():
-            port.close()  # existing driver refuses a live/uncertain child
+        for node, port in self.originals.items():
+            if node in self.close_confirmed:
+                continue
+            self.pending_close_node = None
+            try:
+                if node == pending_node:
+                    port.receive_pending()
+                else:
+                    port.close()  # existing driver refuses a live/uncertain child
+            except TimeoutError:
+                if getattr(port, "pending", None) == "close":
+                    self.pending_close_node = node
+                raise
             self._owner()
+            self.close_confirmed.add(node)
         self._save(
             "closed",
             dict(

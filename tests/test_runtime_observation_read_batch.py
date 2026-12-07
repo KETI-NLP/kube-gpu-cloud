@@ -72,6 +72,47 @@ def test_same_exact_reads_and_checks_with_two_not_seven_NRI_sandwich_reads(batch
     assert not prefix["accounting_eligible"] and not prefix["execution_enabled"]
 
 
+def test_relay_rechecks_receipt_files_and_prefix_without_kubelet(batch, monkeypatch):
+    b = batch
+    files = b.value.files
+    reader = b.value.link.reader
+    report = files.observe_ready(files.journal.snapshot()["event_head"])
+    result, _ = files._read_original(report)
+    ready = result["ready"]
+    args = (report, ready["session_id"], ready["sequence"], ready["head"])
+    prefixes = {
+        published: reader._read_original_contents(*args, published=published)
+        for published in (False, True)
+    }
+    coordinator = json.loads(
+        b.source.api.logs_scoped(
+            files.journal.target["system_namespace"],
+            files.journal.plan[lifecycle.SESSION_INDEX]["metadata"]["name"],
+            "socket-coordinator",
+        )
+    )
+    operations = []
+
+    def relay(request):
+        operations.append(request["operation"])
+        assert request["registered"] == files.registered
+        if request["operation"] == "coordinator":
+            return coordinator
+        if request["operation"] == "files":
+            return result
+        return prefixes[request["published"]]
+
+    files.relay, files.relay_pin = relay, id(relay)
+    reader.relay_files, reader.relay_files_pin = files, id(files)
+    value = OriginalObservationReadBatch(files, b.value.link)
+    monkeypatch.setattr(b.source.api, "logs_scoped", lambda *_: pytest.fail("kubelet log"))
+    b.files.calls.clear()
+    b.linked.reader.calls.clear()
+    assert value()["prefix"]["synchronized_prefix_current"]
+    assert operations == ["coordinator", "files", "prefix", "prefix", "coordinator"]
+    assert not any(command[0] == "exec" for command, _ in b.files.calls + b.linked.reader.calls)
+
+
 def test_two_cross_node_rounds_use_one_source_before_after_and_fresh_next_call(batch, monkeypatch):
     b = batch
     calls = count_ready(monkeypatch)

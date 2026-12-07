@@ -1,6 +1,6 @@
 """Immutable user-serving links to retained observation batches; no accounting writes."""
 
-from datetime import UTC
+from datetime import UTC, datetime
 from uuid import uuid4
 
 from gpu_platform_evidence import digest
@@ -11,6 +11,36 @@ from gpu_platform.adapters.postgres.observations import Observations
 from gpu_platform.domain.models import Problem
 from gpu_platform.domain.serving_metering import context
 from gpu_platform.domain.serving_observation_bridge import runtime_only_assessment
+
+
+def _closed_ranks_end(group, ranks):
+    if (
+        group.get("state") != "ApiAbsent"
+        or not isinstance(ranks, list)
+        or len(ranks) != 2
+        or not all(isinstance(r, dict) and isinstance(r.get("ended_at"), str) for r in ranks)
+    ):
+        return None
+    try:
+        return max(datetime.fromisoformat(r["ended_at"]) for r in ranks)
+    except ValueError:
+        return None
+
+
+def _session_covered_closed(decision, closed_ended):
+    if not isinstance(decision, dict):
+        return False
+    if decision.get("state") == "RecentReceipt":
+        return True
+    if (
+        closed_ended is not None
+        and decision.get("state") in ("Gap", "StaleReceipt")
+        and not decision.get("missing_sequences")
+        and decision.get("head_sequence") == decision.get("maximum_sequence")
+        and (decision.get("head_sequence") or 0) > 0
+    ):
+        return True
+    return False
 
 
 class ServingObservations:
@@ -26,6 +56,56 @@ class ServingObservations:
             (group_id,),
         ).fetchall()
         return {pod for row in rows for pod in row["ids"]}
+
+    def live_link_candidate(self, group, rank, pod_uid, container_id, boot_id):
+        graph = self.graph(group["id"])
+        if len(graph) != 2 or pod_uid not in graph:
+            return None
+        scope = {
+            "cluster_uid": group["binding"]["cluster_uid"],
+            "node_uid": group["binding"]["ranks"][rank]["node_uid"],
+            "boot_id": boot_id,
+        }
+        sessions = self.c.execute(
+            """SELECT ss.id AS session_id, ss.head_sequence, s.* FROM control.observation_sources s
+            JOIN control.observation_sessions ss ON (ss.source_id,ss.epoch)=(s.id,s.epoch)
+            WHERE s.tenant_id=%s AND s.project_id=%s AND NOT s.revoked AND NOT ss.conflict
+            AND s.body->'pod_uids' ? %s AND s.body->'registration'->'scope' @> %s
+            AND s.body->'registration'->>'profile'='nri-observation-v2'
+            AND ss.head_sequence >= 2""",
+            (group["tenant_id"], group["project_id"], pod_uid, Jsonb(scope)),
+        ).fetchall()
+        candidate = None
+        projection = [
+            {
+                "pod": {"uid": pod_uid, "namespace": group["binding"]["namespace"]},
+                "container": {"id": container_id},
+            }
+        ]
+        for session in sessions:
+            if self.review.current(session, session["session_id"])["state"] != "RecentReceipt":
+                continue
+            # Only retained live batches can start an automatic link. The normal create
+            # endpoint verifies the exact projection, signed receipt and current graph again.
+            row = self.c.execute(
+                """SELECT sequence FROM control.observation_batches WHERE session_id=%s
+                AND sequence BETWEEN 2 AND %s AND raw IS NOT NULL
+                AND (convert_from(raw,'UTF8')::jsonb->'projection') @> %s
+                ORDER BY sequence DESC LIMIT 1""",
+                (session["session_id"], session["head_sequence"], Jsonb(projection)),
+            ).fetchone()
+            if row:
+                if candidate is not None:
+                    raise Problem("ServingObservationAmbiguous", 409, "두 관측 세션이 일치합니다.")
+                candidate = dict(
+                    source_id=str(session["id"]),
+                    session_id=str(session["session_id"]),
+                    sequence=row["sequence"],
+                    rank=rank,
+                    pod_uid=pod_uid,
+                    container_id=container_id,
+                )
+        return candidate
 
     def create(self, actor, deployment, group, source, values):
         if deployment["profile"] != "user-lws-v1" or group["state"] != "Submitted":
@@ -265,12 +345,21 @@ class ServingObservations:
         ).fetchall()
         links = []
         runtime_sources = []
+        closed_ended = _closed_ranks_end(
+            group, body.get("ranks") if isinstance(body, dict) else None
+        )
         for row in rows:
             source = self.c.execute(
                 "SELECT * FROM control.observation_sources WHERE id=%s FOR SHARE",
                 (row["source_id"],),
             ).fetchone()
             view = self.view(row)
+            if (
+                closed_ended is not None
+                and view["current_state"] == "GroupNotRunning"
+                and _session_covered_closed(view.get("session_decision"), closed_ended)
+            ):
+                view = dict(view, current_state="RecentReceipt")
             links.append(view)
             registered = source["body"]["registration"] if source else {}
             registered_at_row = (
@@ -335,6 +424,12 @@ class ServingObservations:
         ]
         if len(runtime) != 2 or {row.get("rank") for row in runtime} != {0, 1}:
             return {"reasons": ["PinnedRuntimeCoverageIncomplete"], "sources": []}
+        closed_ended = _closed_ranks_end(
+            group,
+            ((candidate.get("usage_projection") or {}).get("body") or {}).get("ranks")
+            if type(candidate) is dict
+            else None,
+        )
         reasons = []
         sources = []
         for item in runtime:
@@ -363,7 +458,7 @@ class ServingObservations:
                 or source["epoch"] != row["source_epoch"]
                 or source["revision"] != row["source_revision"]
                 or not current
-                or current["state"] != "RecentReceipt"
+                or not _session_covered_closed(current, closed_ended)
                 or item.get("source_id") != str(row["source_id"])
                 or item.get("registration_digest") != digest(source["body"])
                 or item.get("session_id") != str(row["session_id"])

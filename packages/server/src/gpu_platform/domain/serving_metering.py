@@ -4,7 +4,7 @@ import re
 from datetime import datetime, timedelta
 from uuid import UUID
 
-from gpu_platform_contracts.serving_resources import pod_quantities
+from gpu_platform_contracts.serving_resources import claim_references, pod_quantities
 from gpu_platform_contracts.workload_bindings import WorkloadBinding
 from gpu_platform_evidence import canonical, digest
 
@@ -68,6 +68,57 @@ def context(group):
     )
 
 
+def requires_nvidia_metering(runtime):
+    return bool(runtime.get("gpu_resource")) and (
+        (runtime.get("runtime_class") or {}).get("handler") == "nvidia"
+        or bool((runtime.get("scope_resource_budget") or {}).get("claim_template"))
+    )
+
+
+def invocation_metering_blocker(group, pods_by_rank, assessment, meter):
+    """Check live observation links against the latest accepted open allocation report."""
+    group_id = str(group["id"])
+    if (
+        assessment["group_id"] != group_id
+        or assessment["attempt_id"] != str(group["attempt_id"])
+        or meter["group_id"] != group_id
+    ):
+        return "GroupContextChanged"
+    links = {item["rank"]: item for item in assessment["provenance"]}
+    if len(assessment["provenance"]) != 2 or set(links) != {0, 1}:
+        return "RankObservationsMissing"
+    for rank, link in links.items():
+        if link["current_state"] != "RecentReceipt" or link["pod_uid"] != pods_by_rank[rank]:
+            return "RankObservationChanged"
+    sources = {s["kind"]: s for s in meter["sources"] if not s["disabled"]}
+    if set(sources) != {"usage", "release"}:
+        return "MeterSourcesMissing"
+    report = meter["latest_report"]
+    if report is None:
+        return "UsageReportMissing"
+    body = report["body"]
+    if (
+        report["body_hash"] != digest(body)
+        or body["group_id"] != group_id
+        or body["context_hash"] != meter["context_hash"]
+        or body["source_id"] != str(sources["usage"]["id"])
+        or body["source_revision"] != sources["usage"]["revision"]
+    ):
+        return "UsageReportChanged"
+    ranks = {item["rank"]: item for item in body["ranks"]}
+    if len(body["ranks"]) != 2 or set(ranks) != {0, 1}:
+        return "RankAllocationsMissing"
+    for rank, item in ranks.items():
+        if (
+            item["ended_at"] is not None
+            or item["pod_uid"] != links[rank]["pod_uid"]
+            or item["container_id"] != "containerd://" + links[rank]["container_id"]
+            or item["node_uid"] != group["binding"]["ranks"][rank]["node_uid"]
+        ):
+            return "RankAllocationChanged"
+    return None
+
+
 def resources(group, deployment):
     """Use the immutable admitted plan; never infer quantities from an observer report."""
     plan = deployment["plan"]["resources"]
@@ -87,6 +138,7 @@ def resources(group, deployment):
         try:
             binding = WorkloadBinding.model_validate(group["binding"]["user_runtime"])
             quantities = pod_quantities(binding, **expected)
+            pod_claims, container_claims = claim_references(binding)
             template = group["compiled_manifest"]["spec"]["leaderWorkerTemplate"]
             for name in ("leaderTemplate", "workerTemplate"):
                 pod = template[name]["spec"]
@@ -94,8 +146,9 @@ def resources(group, deployment):
                 require(
                     len(containers) == 1
                     and not pod.get("initContainers")
+                    and pod.get("resourceClaims", []) == pod_claims.get("resourceClaims", [])
                     and containers[0]["resources"]
-                    == {"requests": quantities, "limits": quantities},
+                    == {"requests": quantities, "limits": quantities, **container_claims},
                     "ServingResourcePlanMismatch",
                 )
         except (KeyError, TypeError, IndexError, ValueError):

@@ -8,7 +8,6 @@ import json
 import os
 import ssl
 import threading
-import time
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -188,6 +187,17 @@ def servers(rank, *, address="0.0.0.0", port=PORT, peer_port=PEER_PORT, environ=
     return server, peer_server
 
 
+def register_worker(address, stopped):
+    # The leader can start after the worker while its device claim is being prepared.
+    while not stopped.is_set():
+        try:
+            if post(address, "/register", {"rank": 1}, port=PEER_PORT) == {"registered": True}:
+                return
+        except OSError:
+            pass
+        stopped.wait(0.5)
+
+
 def main():
     rank = int(os.environ["LWS_WORKER_INDEX"])
     if rank not in (0, 1):
@@ -199,23 +209,15 @@ def main():
     server, peer_server = servers(rank)
     if peer_server:
         threading.Thread(target=peer_server.serve_forever, daemon=True).start()
+    stopped = threading.Event()
     if rank == 1:
-
-        def register():
-            for _ in range(40):
-                try:
-                    if post(
-                        os.environ["LWS_LEADER_ADDRESS"], "/register", {"rank": 1}, port=PEER_PORT
-                    ) == {"registered": True}:
-                        return
-                except OSError:
-                    pass
-                time.sleep(0.5)
-
-        threading.Thread(target=register, daemon=True).start()
+        threading.Thread(
+            target=register_worker, args=(os.environ["LWS_LEADER_ADDRESS"], stopped), daemon=True
+        ).start()
     try:
         server.serve_forever(poll_interval=0.2)
     finally:
+        stopped.set()
         server.server_close()
         if peer_server:
             peer_server.shutdown()

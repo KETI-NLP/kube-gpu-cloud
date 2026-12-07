@@ -159,6 +159,15 @@ class OriginalObservationLifetime:
             self.failed = True
             raise
 
+    def relocate(self, execution, fd):
+        """Write the child descriptor number into the retained control declaration."""
+        self.current()
+        name = "operating_control" if self.operating else "observation_control"
+        check(type(fd) is int and fd > 2)
+        control = execution.get(name)
+        check(type(control) is dict and canonical(control) == self.raw)
+        control["listener"]["fd"] = fd
+
     def _listener_current(self):
         check(os.getpid() == self.pid and not self.closed and canonical(self.value) == self.raw)
         check(self.operating is self.operating_pin)

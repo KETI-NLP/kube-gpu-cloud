@@ -44,6 +44,14 @@ def configured(group, spec, now=NOW):
         if kind == "Node":
             meta["uid"] = next(n["uid"] for n in b["nodes"] if n["name"] == meta["name"])
         api.objects[path + "/" + plural + "/" + meta["name"]] = obj
+    if runtime_class := b.get("runtime_class"):
+        ref_object = runtime_class["object"]
+        api.objects["/apis/node.k8s.io/v1/runtimeclasses/" + ref_object["name"]] = {
+            "apiVersion": "node.k8s.io/v1",
+            "kind": "RuntimeClass",
+            "metadata": ref_object,
+            "handler": runtime_class["handler"],
+        }
     pins = []
     for role in ("lws", "volcano-scheduler", "volcano-controller", "volcano-admission"):
         ns, dep = ref("controllers"), ref(role)
@@ -169,7 +177,12 @@ def test_route_matches_live_refs_network_controllers_and_creates_once():
         "unschedulable"
     ] = True
     assert r.delete(g) == {"api_absent": True}
-    assert api.calls[-2][2]["preconditions"]["uid"] == receipt["lws_uid"]
+    (delete,) = [body for method, _, body in api.calls if method == "DELETE"]
+    assert delete["preconditions"]["uid"] == receipt["lws_uid"]
+    assert api.calls[-2:] == [
+        ("GET", "/api/v1/namespaces/kube-system", None),
+        ("GET", "/api/v1/namespaces/" + g["binding"]["namespace"], None),
+    ]
 
 
 @pytest.mark.parametrize("changed", [False, True])

@@ -155,11 +155,18 @@ def _prepare(value, kind):
         parent = _parent(value)
         uuid(value["project_id"])
         check(type(value["reason"]) is str and 1 <= len(value["reason"]) <= 500)
-        shape(value["registration"], "registration")
+        supplied = value["registration"]
+        with_dra = kind == "allocation" and "dra_public_key" in supplied
+        fields = "registration"
+        if with_dra:
+            fields += " dra_public_key"
+            if "serving_scope" in supplied:
+                fields += " serving_scope"
+        shape(supplied, fields)
         template = value["registration"]["registration"]
         check(type(template) is dict and "public_key" not in template)
         # Validate BEFORE creating a leaf or generating/persisting secrets.
-        registered = {"registration": template | {"public_key": "0" * 64}}
+        registered = {**supplied, "registration": template | {"public_key": "0" * 64}}
         previous = value.get("previous_registration")
         expected = _revision(registered, profile, kind, previous)
         value["directory"] = value["parent"] + "/" + _leaf(registered, kind)
@@ -213,7 +220,7 @@ def _prepare(value, kind):
         raise AllocationMaterialError() from None
 
 
-def _load(value, kind="allocation"):
+def _load(value, kind="allocation", *, enrolled_volume_request_sha256=None):
     check(len(canonical(value)) <= MAX)
     profile = value["profile"]
     rotating = profile == _rotation_profile(kind)
@@ -229,6 +236,19 @@ def _load(value, kind="allocation"):
     shape(value["directory_pin"], "device inode owner mode")
     check(all(type(v) is int and v >= 0 for v in value["directory_pin"].values()))
     directory = DirectoryPin(**value["directory_pin"])
+    if enrolled_volume_request_sha256 is not None:
+        # A reattached persistent volume can have a different OS device number.
+        # Keep both inode/owner/mode pins, and authenticate the entire enrollment
+        # request (including the token hash) against its external receipt.
+        sha(enrolled_volume_request_sha256)
+        current_parent = BundleParentPin.capture(value["parent"])
+        current_directory = DirectoryPin.capture(value["directory"])
+        check(
+            parent.device == directory.device and current_parent.device == current_directory.device
+        )
+        for old, current in ((parent, current_parent), (directory, current_directory)):
+            check((old.inode, old.owner, old.mode) == (current.inode, current.owner, current.mode))
+        parent, directory = current_parent, current_directory
     sha(value["manifest_sha256"])
     with opened(value["parent"], directory=True) as parent_fd:
         with opened(value["directory"], directory=True) as fd:
@@ -252,6 +272,8 @@ def _load(value, kind="allocation"):
                 blobs[name] = _read(value["directory"] + "/" + name)
                 check(hashlib.sha256(blobs[name]).hexdigest() == manifest["files"][name])
             registered, request = _json(blobs["registration.json"]), _json(blobs["request.json"])
+            if enrolled_volume_request_sha256 is not None:
+                check(digest(request) == enrolled_volume_request_sha256)
             expected = _revision(registered, profile, kind, manifest.get("previous_registration"))
             check(len(blobs["private.key"]) == 32)
             check(

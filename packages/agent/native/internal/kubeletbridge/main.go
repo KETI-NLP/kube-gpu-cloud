@@ -208,8 +208,60 @@ func inherited(raw string) (int, error) {
 	return fd, nil
 }
 
+// A connection already accepted by the installing host before gRPC was ready.
+// Normal creator credentials are still checked at the transport boundary.
+type startupListener struct {
+	net.Listener
+	mu    sync.Mutex
+	first net.Conn
+}
+
+func (l *startupListener) take() net.Conn {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	first := l.first
+	l.first = nil
+	return first
+}
+
+func (l *startupListener) Accept() (net.Conn, error) {
+	if first := l.take(); first != nil {
+		return first, nil
+	}
+	return l.Listener.Accept()
+}
+
+func (l *startupListener) Close() error {
+	if first := l.take(); first != nil {
+		first.Close()
+	}
+	return l.Listener.Close()
+}
+
+func retainStartupConnection(fd int, listener net.Listener, credentials *creatorport.Credentials) (net.Listener, error) {
+	file := os.NewFile(uintptr(fd), "original-kubelet-startup-connection")
+	defer file.Close()
+	flags, err := unix.FcntlInt(uintptr(fd), unix.F_GETFL, 0)
+	if err != nil || flags&unix.O_NONBLOCK == 0 {
+		return nil, unavailable
+	}
+	conn, err := net.FileConn(file)
+	if err != nil {
+		return nil, unavailable
+	}
+	if conn.LocalAddr().Network() != "unix" || conn.LocalAddr().String() != listener.Addr().String() {
+		conn.Close()
+		return nil, unavailable
+	}
+	held, _, err := credentials.ServerHandshake(conn)
+	if err != nil {
+		return nil, unavailable
+	}
+	return &startupListener{Listener: listener, first: held}, nil
+}
+
 func run() error {
-	whole := len(os.Args) == 7 && os.Args[4] == "--whole-original"
+	whole := (len(os.Args) == 7 || len(os.Args) == 8) && os.Args[4] == "--whole-original"
 	if len(os.Args) != 4 && !whole {
 		return unavailable
 	}
@@ -273,7 +325,7 @@ func run() error {
 	handler, codec, bound := grpc.StreamHandler(b.handle), encoding.Codec(rawCodec{}), maximum
 	marker := "original-kubelet-ingress-started"
 	if whole {
-		inputs := make([]int, 2)
+		inputs := make([]int, len(os.Args)-5)
 		for i, raw := range os.Args[5:] {
 			parsed, e := inherited(raw)
 			if e != nil {
@@ -294,6 +346,13 @@ func run() error {
 		// Inherited copies are this child only. The caller's originals survive.
 		defer unix.Close(inputs[0])
 		defer unix.Close(inputs[1])
+		if len(inputs) == 3 {
+			guarded, e = retainStartupConnection(inputs[2], guarded, credentials)
+			if e != nil {
+				return unavailable
+			}
+			defer guarded.Close()
+		}
 		router := &routedBridge{bridge: b, primary: primary}
 		handler, codec, bound = router.handle, primaryCodec{}, primaryMaximum
 		marker = "original-kubelet-whole-ingress-started"

@@ -122,6 +122,7 @@ def _inputs(
     source_directory,
     target_file,
     host_impact_file,
+    host_inputs_sha=None,
     attempt_id,
     image_ref,
     image_id,
@@ -129,7 +130,9 @@ def _inputs(
     api_ca_sha256,
     identity_profile=LEGACY_IDENTITY,
     capture_budget_seconds=None,
+    stage_termination_receipt=False,
 ):
+    check(type(stage_termination_receipt) is bool, "InvalidStageReceiptMode")
     observation_duration(identity_profile, capture_budget_seconds)
     source = _source_directory(source_directory)
     _uuid(attempt_id, "LiveSessionAttemptInvalid")
@@ -146,7 +149,11 @@ def _inputs(
     )
     address, port, api_server = _api_endpoint(api_server)
     target = load_target(target_file)
-    impact = verify_host_impact_receipt(host_impact_file, target_file=target_file)
+    impact = verify_host_impact_receipt(
+        host_impact_file,
+        target_file=target_file,
+        **({"host_inputs_sha": host_inputs_sha} if host_inputs_sha is not None else {}),
+    )
     binding, registered = source[4], source[5]
     registration = registered["registration"]
     scope = registration["scope"]
@@ -185,6 +192,7 @@ def _inputs(
         "api_ca_sha256": api_ca_sha256,
         "identity_profile": identity_profile,
         "capture_budget_seconds": capture_budget_seconds,
+        "stage_termination_receipt": stage_termination_receipt,
     }
 
 
@@ -450,6 +458,20 @@ def _build(
             },
         },
     }
+    if values.get("stage_termination_receipt"):
+        # The stage executable already emits one public JSON receipt on success.
+        # Keep its exit code and expose the receipt through PodStatus on success.
+        writer = stage["spec"]["template"]["spec"]["containers"][0]
+        (executable,) = writer["command"]
+        writer["command"] = [
+            "/bin/sh",
+            "-ec",
+            'exec "$@" > /dev/termination-log',
+            "source-stage",
+            executable,
+        ]
+        writer["terminationMessagePath"] = "/dev/termination-log"
+        writer["terminationMessagePolicy"] = "File"
     session_labels = {**labels, "gpu-platform.dev/role": "session"}
     registration_file = journal + "/registration.json"
     session = {
@@ -836,8 +858,60 @@ def main(argv=None):
     )
     parser.add_argument("--output", required=True)
     parser.add_argument("--capture-budget-seconds", type=int)
+    parser.add_argument(
+        "--publisher-config",
+        type=Path,
+        help="Render a shared observer/publisher Pod from a private source-only destination",
+    )
+    parser.add_argument(
+        "--accepted-stage",
+        nargs=3,
+        metavar=("PLAN", "JOURNAL", "SUBJECT"),
+        help="Export Helm values after verifying the retained stage journal",
+    )
     parser.add_argument("--verify", action="store_true")
     args = parser.parse_args(argv)
+    if args.accepted_stage and not args.publisher_config:
+        parser.error("--accepted-stage requires --publisher-config")
+    if args.publisher_config is not None:
+        from scripts.runtime_compact_observer import compact_plan
+
+        destination = json.loads(read_private(args.publisher_config, maximum=65536))
+        items = compact_plan(_options(args), destination)
+        directory = Path(args.output)
+        if not args.verify:
+            _new_directory(directory)
+        manifests = {"stage.json": dict(apiVersion="v1", kind="List", items=items[:-1])}
+        if args.accepted_stage:
+            from scripts.nri_s1_live_session_lifecycle import LiveSessionLifecycleJournal
+            from scripts.runtime_compact_observer import helm_session_values
+
+            plan, retained, subject = args.accepted_stage
+            journal = LiveSessionLifecycleJournal(
+                retained, plan, _options(args), subject, read_only=True
+            )
+            try:
+                manifests["session-values.json"] = helm_session_values(journal, items)
+            finally:
+                journal.close()
+        for name, manifest in manifests.items():
+            if args.verify:
+                check(
+                    read_private(directory / name, maximum=2 * 1024**2)
+                    == canonical(manifest) + b"\n",
+                    "CompactObserverPlanChanged",
+                )
+            else:
+                _write_new(directory / name, manifest)
+        print(
+            json.dumps(
+                dict(
+                    source_id=items[-1]["metadata"]["annotations"]["gpu-platform.dev/source-id"],
+                    objects=len(items),
+                )
+            )
+        )
+        return
     result = (
         verify_directory(args.output, **_options(args))
         if args.verify

@@ -45,9 +45,12 @@ def v2(**values):
     )
 
 
-def case(cpu=True):
+def case(cpu=True, *, gpu_per_node=None):
     group, old_api, _, draft, policy, baseline = scoped()
     b = group["binding"]["user_runtime"]
+    if gpu_per_node is not None:
+        draft["spec"]["resources"]["gpu_per_node"] = gpu_per_node
+        b["revision_sha256"] = plan_workload(draft["spec"], policy, now=NOW)["revision_sha256"]
     if cpu:
         draft["spec"]["resources"].update(gpu_per_node=0, gpu_class=None)
         b.update(gpu_class=None, gpu_resource=None)

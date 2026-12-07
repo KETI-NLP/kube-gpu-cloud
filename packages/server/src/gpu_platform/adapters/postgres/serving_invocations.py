@@ -49,6 +49,43 @@ class ServingInvocations:
             (invocation_id, actor.id, "0" * 64),
         )
 
+    def ever_issued(self, group_id):
+        return (
+            self.c.execute(
+                "SELECT 1 FROM control.serving_invocations WHERE group_id=%s LIMIT 1", (group_id,)
+            ).fetchone()
+            is not None
+        )
+
+    def completed_on_members(self, group, pods, opened, closed):
+        # Group lock and permanent retirement exclude new sends. Completed rows and
+        # backend bindings are immutable. Do not load model inputs or outputs.
+        return self.c.execute(
+            """SELECT coalesce(bool_and(coalesce(
+              i.state='Succeeded' AND i.created_at >= %s AND i.completed_at <= %s
+              AND i.completed_at >= i.created_at
+              AND b.group_id=i.group_id
+              AND b.descriptor->>'contract'='user-serving-json-backend-v1'
+              AND i.engine_witness->>'contract'='user-serving-json-witness-v1'
+              AND i.engine_witness->>'lws_uid'=%s AND i.engine_witness->>'leader_uid'=%s
+              AND i.engine_witness->'pod_uids' IN (%s, %s)
+              AND b.witness->'pod_uids'=i.engine_witness->'pod_uids'
+              AND b.witness->'leader_uid'=i.engine_witness->'leader_uid', false)), false) AS covered
+            FROM control.serving_invocations i
+            LEFT JOIN control.serving_invocation_backend_bindings x ON x.invocation_id=i.id
+            LEFT JOIN control.serving_backends b ON b.id=x.backend_id
+            WHERE i.group_id=%s""",
+            (
+                opened,
+                closed,
+                str(group["lws_uid"]),
+                pods[0],
+                Jsonb(pods),
+                Jsonb(pods[::-1]),
+                group["id"],
+            ),
+        ).fetchone()["covered"]
+
     def busy(self, group_id):
         return (
             self.c.execute(

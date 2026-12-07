@@ -13,6 +13,11 @@ import sys
 from pathlib import Path
 from uuid import uuid4
 
+from gpu_platform_contracts.incident_custody import (
+    HOST_ONLY_STATUS,
+    INTERRUPTED_STATUS,
+    STREAM_EXIT_STATUS,
+)
 from gpu_platform_contracts.incident_pre_native import LOSS_PROFILE as LOSS_PROBE_PROFILE
 from gpu_platform_contracts.incident_pre_native import READ_PROFILE
 from gpu_platform_evidence import canonical, digest
@@ -74,7 +79,7 @@ def observe(journal, binding, ready):
     require(
         kept["header_sha256"] == digest(journal.header) == binding["original"]["S1_header_sha256"]
     )
-    require(kept["event_head"] == binding["original"]["S1_head"])
+    require(kept["event_head"] == "0" * 64)
     require(
         original["originals"]["prepared_template_sha256"]
         == binding["original"]["prepared_template_sha256"]
@@ -111,7 +116,14 @@ def observe(journal, binding, ready):
                 require(fence._writer_denied(parent) == 1)
                 current()
                 state = journal.host_read()
-                require(state["operations"] == {} and state["event_head"] == marker["S1_head"])
+                require(
+                    retirement.state_matches(
+                        state,
+                        marker,
+                        interrupted=binding["original"].get("terminal_status")
+                        == INTERRUPTED_STATUS,
+                    )
+                )
                 require(
                     retirement.status(journal)["marker"] == marker
                     and fence._stored(parent, fence.RESULT) == receipt
@@ -121,8 +133,17 @@ def observe(journal, binding, ready):
 
 
 def run_child(fd, binding):
+    # Recovery Jobs mount both parent and child software in the same read-only view.
+    entry = ["-m", "gpu_platform_agent.incident_pre_native_cuda"]
+    if Path(__file__).name == "gpu_platform_agent__incident_pre_native.py":
+        entry = [
+            "-c",
+            "import runpy, sys; runpy.run_path(sys.argv.pop(1)); "
+            "runpy.run_module('gpu_platform_agent.incident_pre_native_cuda', run_name='__main__')",
+            str(Path(__file__).with_name("load_recovery.py")),
+        ]
     child = subprocess.run(
-        [sys.executable, "-I", "-B", "-m", "gpu_platform_agent.incident_pre_native_cuda", str(fd)],
+        [sys.executable, "-I", "-B", *entry, str(fd)],
         input=canonical(dict(binding=binding, parent_pid=os.getpid())),
         stdout=subprocess.PIPE,
         stderr=subprocess.DEVNULL,
@@ -160,7 +181,69 @@ def qualify(original, binding, ready, terminal, witness):
                     native_root=dict(**root, entries=os.listdir(parent)),
                 )
                 if lost:
-                    value["original_terminal_status"] = "OriginalTerminalLost"
+                    from gpu_platform_agent import incident_systemd_session as systemd_session
+
+                    reference = binding["original"]
+                    value["original_terminal_status"] = reference["terminal_status"]
+                    if reference["terminal_status"] == INTERRUPTED_STATUS:
+                        from gpu_platform_agent.incident_interrupted_session import verify_reference
+
+                        value["interrupted_exit"] = verify_reference(
+                            original, ready, witness["marker"], reference
+                        )
+                    elif reference["terminal_status"] == STREAM_EXIT_STATUS:
+                        original_ready = decode_json(ready, "original stream bootstrap")
+                        systemd_session.route_inactive(original_ready, witness["marker"])
+                        value["stream_exit"] = systemd_session.observe_stream(original, ready)
+                    elif reference["terminal_status"] == systemd_session.STATUS:
+                        original_ready = decode_json(ready, "original systemd bootstrap")
+                        holder = closure.original_systemd_holder(reference, original_ready)
+                        marker = witness["marker"]
+                        systemd_session.route_inactive(original_ready, marker)
+                        with opened(str(original.directory), directory=True) as route_parent:
+                            value["systemd_exit"] = systemd_session.observe_exit(
+                                route_parent, holder, marker
+                            )
+                    elif reference["terminal_status"] == HOST_ONLY_STATUS:
+                        from gpu_platform_agent import incident_host_session_stop as host_session
+
+                        original_ready = decode_json(ready, "original systemd bootstrap")
+                        holder = closure.original_systemd_holder(reference, original_ready)
+                        marker = witness["marker"]
+                        systemd_session.route_inactive(original_ready, marker)
+                        archive = host_session.verify_archived_exit(
+                            ready,
+                            binding["incident_id"],
+                            reference["S1_head"],
+                            reference["preserved_evidence_sha256"],
+                        )
+                        require(
+                            archive["retirement_result_sha256"]
+                            == reference["retirement_result_sha256"]
+                        )
+                        require(host_session.inactive_session(holder, marker, evidence_only=True))
+                        require(
+                            not systemd_session.original_alive(
+                                holder.wrapper_pid, holder.wrapper_start_ticks
+                            )
+                        )
+                        require(
+                            not systemd_session.original_alive(
+                                holder.worker_pid, holder.worker_start_ticks
+                            )
+                        )
+                        value["systemd_exit"] = closure.systemd_exit_document(
+                            holder, binding["boot_id"]
+                        )
+                        with opened(str(original.directory), directory=True) as parent_fd:
+                            value["host_teardown"] = {
+                                key: fence._stored(parent_fd, name)
+                                for key, name in (
+                                    ("stop_intent", host_session.INTENT),
+                                    ("retire_intent", host_session.RETIRE_INTENT),
+                                    ("retire_result", host_session.RETIRE_RESULT),
+                                )
+                            }
                 else:
                     value["terminal_base64"] = base64.b64encode(terminal).decode()
                 closure.qualification(value, binding, witness)

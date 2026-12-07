@@ -145,12 +145,36 @@ def test_six_independent_current_heads_are_retained_without_release_authority(h,
             assert receipt["release_verified"] is receipt["settlement_authorized"] is False
     with h.db.uow() as u:
         current = u.release_authority.current(f["group"], lock=True)
+        assert u.release_authority.current(f["group"], project_only=True) == []
     assert len(current) == 6
     assert {(row["capability"], row["allocation"]["rank"]) for row in current} == {
         (capability, rank) for capability in PROFILES for rank in (0, 1)
     }
     assert all(row["raw"]["current_head"] for row in current)
     assert not query(h, "SELECT * FROM control.serving_settlement_decisions")
+
+
+def test_incident_inventory_only_includes_its_own_project_receipts(h, metered_user):
+    from gpu_platform.application.user_workloads import UserWorkloadService
+
+    f = metered_user
+    group = f["group"]
+    key, registered = source_registration(f, "physical_release", 1)
+    token = uuid4().hex
+    with h.db.uow() as u:
+        actor = UserWorkloadService.actor(u, h.operator)
+        u.release_authority.register(
+            registered, hashlib.sha256(token.encode()).hexdigest(), 0, actor, group["project_id"]
+        )
+        u.commit()
+    receipt = append(
+        h, registered, key, token, release_fact(f, registered, allocation(f, registered, 1))
+    )
+    with h.db.uow() as u:
+        (fact,) = u.release_authority.current(group, project_only=True)
+        assert fact["raw"]["receipt_hash"] == digest(receipt)
+        assert fact["allocation"]["rank"] == 1
+        assert u.release_authority.current(dict(group, project_id=uuid4()), project_only=True) == []
 
 
 def test_gap_late_head_idempotency_conflict_and_revocation_fail_closed(h, metered_user):

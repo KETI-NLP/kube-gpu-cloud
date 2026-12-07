@@ -1,16 +1,61 @@
-{{- if .Values.s1Reader }}
+{{- if and .Values.s1Reader (not .Values.originalStart) }}
 {{- $reader := .Values.s1Reader -}}
 {{- if not (regexMatch "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$" $reader) }}{{ fail "invalid S1 reader account" }}{{ end -}}
 {{- $name := printf "gp-s1-%s" .Values.deploymentID -}}
 {{- $nodes := dict -}}
 {{- range $_, $node := .Values.nodes }}{{- $_ := set $nodes $node.uid $node.bootID }}{{- end -}}
 {{- $request := dict "deployment_id" .Values.deploymentID "scope_id" .Values.scopeID "cluster_uid" .Values.clusterUID "namespace_uid" .Values.workloadNamespaceUID "nodes" $nodes -}}
+{{- if .Values.s1Attempts -}}
+{{- $attempts := .Values.s1Attempts -}}
+{{- if or (not (kindIs "map" $attempts)) (ne (len $attempts) 2) (ne (len $nodes) 2) -}}{{ fail "two S1 attempts required" }}{{- end -}}
+{{- range $uid, $_ := $nodes -}}
+{{- if not (regexMatch "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$" (get $attempts $uid | toString)) -}}{{ fail "invalid S1 attempt for selected node" }}{{- end -}}
+{{- end -}}
+{{- if ne (len (uniq (values $attempts))) 2 -}}{{ fail "S1 attempts must be distinct" }}{{- end -}}
+{{- $_ := set $request "attempts" $attempts -}}
+{{- end -}}
+{{- $current := lookup "v1" "ConfigMap" .Release.Namespace $name -}}
+{{- $rotationVersion := "" -}}
+{{- if .Values.scopePublication -}}
+{{- $next := required "missing scoped publication request" (lookup "v1" "ConfigMap" .Release.Namespace (printf "%s.%s" $name .Values.scopeID)) -}}
+{{- if or (not $current) (not $current.immutable) (not (hasKey $current.data "result.json")) $current.metadata.deletionTimestamp $next.metadata.deletionTimestamp (not (deepEqual (mustFromJson (index $next.data "request.json")) $request)) }}{{ fail "publication identities changed" }}{{ end -}}
+{{- else if $current -}}
+{{- $old := fromJson (get $current.data "request.json") -}}
+{{- if not (deepEqual $old $request) -}}
+{{- $prior := .Values.previousRequest -}}
+{{- if or (not $prior) $current.immutable $current.metadata.deletionTimestamp (ne (len $current.data) 1) $current.binaryData }}{{ fail "existing S1 request cannot be rotated" }}{{ end -}}
+{{- if or (ne $current.metadata.uid $prior.uid) (ne $current.metadata.resourceVersion $prior.resourceVersion) (ne $old.scope_id $prior.scopeID) (ne $old.deployment_id $request.deployment_id) (ne $old.cluster_uid $request.cluster_uid) (ne (get $current.metadata.annotations "meta.helm.sh/release-name") .Release.Name) }}{{ fail "previous S1 request identity changed" }}{{ end -}}
+{{- $namespace := lookup "v1" "Namespace" "" .Values.workloadNamespace -}}
+{{- if or (not $namespace) $namespace.metadata.deletionTimestamp (ne $namespace.metadata.uid $request.namespace_uid) (ne (get (default dict $namespace.metadata.annotations) "gpu-platform.dev/serving-scope") $request.scope_id) }}{{ fail "replacement namespace must belong to the approved scope UID" }}{{ end -}}
+{{- if eq $old.scope_id $request.scope_id -}}
+{{- if not .Values.retainedAccounts }}{{ fail "same-scope retry must retain existing node accounts" }}{{ end -}}
+{{- include "nodeIdentity.verifyExpiredPreparation" (dict "root" . "old" $old "request" $request "proof" $prior.expiredPreparation) -}}
+{{- else if eq $old.namespace_uid $request.namespace_uid -}}
+{{- fail "replacement scope requires its own namespace UID" -}}
+{{- end -}}
+{{- if $old.attempts -}}
+{{- if not $request.attempts }}{{ fail "replacement S1 request needs fresh attempts" }}{{ end -}}
+{{- range $attempt := values $request.attempts -}}
+{{- if has $attempt (values $old.attempts) }}{{ fail "replacement S1 request reused a previous attempt" }}{{ end -}}
+{{- end -}}
+{{- end -}}
+{{- $rotationVersion = $current.metadata.resourceVersion -}}
+{{- end -}}
+{{- end -}}
 apiVersion: v1
 kind: ConfigMap
 metadata:
   name: {{ $name }}
+  {{- if $rotationVersion }}
+  resourceVersion: {{ $rotationVersion | quote }}
+  {{- end }}
+{{- if .Values.scopePublication }}
+immutable: true
+data: {{ toJson $current.data }}
+{{- else }}
 data:
   request.json: {{ $request | toJson | quote }}
+{{- end }}
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
@@ -19,7 +64,7 @@ metadata:
 rules:
   - apiGroups: [""]
     resources: ["configmaps"]
-    resourceNames: [{{ $name | quote }}]
+    resourceNames: [{{ $name | quote }}{{ if .Values.scopePublication }}, {{ printf "%s.%s" $name .Values.scopeID | quote }}{{ end }}]
     verbs: ["get"]
 ---
 apiVersion: rbac.authorization.k8s.io/v1

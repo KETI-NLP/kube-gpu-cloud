@@ -225,6 +225,30 @@ def test_single_container_no_GPU_host_mount_or_initial_config(prepared):
     assert "api.dsn" not in prepared.inputs["user-serving-worker"]
 
 
+def test_gateway_binding_identifies_rotated_certificate_by_its_ca(prepared):
+    installer, remote = install_fixture(prepared)
+    try:
+        plan = prepared.plan
+        ns = plan["namespace"]
+        names = gateway.names(plan)
+        _, pods = gateway.current_binding(installer, remote, value(prepared))
+        api_tls = copy.deepcopy(remote.get(["Secret", ns, names["tls"]]))
+        engine = remote.get(["Secret", plan["execution_namespace"]["name"], names["engine-tls"]])
+        namespace = remote.get(["Namespace", "", ns])
+        account = remote.get(["ServiceAccount", ns, "gpu-platform-route"])
+        ca_hash = hashlib.sha256(prepared.api_tls["ca.crt"]).hexdigest()
+        api_tls["metadata"].update(name=names["tls"] + "-" + ca_hash[:12], uid=str(uuid4()))
+        args = (plan, namespace, account, pods["api"], api_tls, engine)
+        control = gateway.binding(*args)["control_plane"]
+        assert control["tls_secret"] == {k: api_tls["metadata"][k] for k in ("name", "uid")}
+        assert control["ca_sha256"] == ca_hash
+        api_tls["metadata"]["name"] = names["tls"] + "-000000000000"
+        with pytest.raises(ValueError, match="PilotGatewayBundleRejected"):
+            gateway.binding(*args)
+    finally:
+        installer.close()
+
+
 def test_current_owned_UIDs_seal_exact_replay_without_new_posts(prepared):
     installer, remote = install_fixture(prepared)
     try:
@@ -354,6 +378,57 @@ def test_bootstrap_only_allows_fixed_control_peers_and_frontend(prepared):
         for rule in obj["rules"]:
             if "secrets" in rule["resources"]:
                 assert rule["verbs"] == ["get"] and len(rule["resourceNames"]) == 1
+
+
+def test_controller_frontend_is_pinned_to_one_namespace_and_attempt(prepared):
+    from gpu_platform.adapters.serving_gateway_network import policies
+    from gpu_platform.domain.models import Problem
+    from test_serving_control_network import control_case
+
+    plan = copy.deepcopy(prepared.plan)
+    g, _, _ = control_case()
+    g["deployment_id"] = uuid4()
+    g["binding"]["scope_id"] = str(uuid4())
+    binding = g["binding"]["user_gateway"]
+    binding["contract"] = "user-serving-control-gateway-binding-v2"
+    control = binding["control_plane"]
+    control.update(contract="user-serving-control-plane-v2", identity=plan["identity"])
+    ref = {"name": "runtime-system", "uid": str(uuid4())}
+    peer = {
+        "namespace": ref,
+        "release": "serving-controller",
+        "attempt_id": str(uuid4()),
+        "deployment_id": str(g["deployment_id"]),
+        "scope_id": str(g["binding"]["scope_id"]),
+    }
+    control["controller_peer"] = plan["controller_peer"] = peer
+    with pytest.raises(ValueError):
+        gateway.bootstrap_policy(plan)
+    plan["pins"].append({"key": ["Namespace", "", ref["name"]], "uid": ref["uid"]})
+    initial = gateway.bootstrap_policy(plan)["spec"]["ingress"][0]
+    params = dict(gateway_name="gateway", client_name="client", dns_pod_labels={"app": "dns"})
+    _, policy = policies(g, binding, **params)
+    actual = policy["spec"]["ingress"][0]
+    assert (
+        actual["from"][1:]
+        == initial["from"][1:]
+        == [
+            {
+                "namespaceSelector": {"matchLabels": {"kubernetes.io/metadata.name": ref["name"]}},
+                "podSelector": {
+                    "matchLabels": {
+                        "gpu-platform.dev/controller-access": peer["release"],
+                        "gpu-platform.dev/controller-attempt": peer["attempt_id"],
+                    }
+                },
+            }
+        ]
+    )
+    assert actual["ports"] == initial["ports"]
+    for key in ("deployment_id", "scope_id"):
+        control["controller_peer"] = dict(peer, **{key: str(uuid4())})
+        with pytest.raises(Problem):
+            policies(g, binding, **params)
 
 
 def test_gateway_namespace_GET_is_exact_and_uses_original_create_replay(prepared):

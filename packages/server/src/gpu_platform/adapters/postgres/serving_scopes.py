@@ -254,6 +254,18 @@ class ServingScopes:
 
     def enqueue_reconcile(self, row, actor, reason):
         goal = "Delete" if row["state"] == "Deleting" else "Apply"
+        if row["state"] in {"Failed", "Unknown"}:
+            requested = self.c.execute(
+                """SELECT kind FROM control.user_serving_scope_events WHERE scope_id=%s
+                AND kind IN ('ApplyRequested','DeleteRequested') ORDER BY position DESC LIMIT 1""",
+                (row["id"],),
+            ).fetchone()
+            if requested and requested["kind"] == "DeleteRequested":
+                if self.active_group(row):
+                    raise Problem(
+                        "ServingScopeInUse", 409, "실행 범위를 사용 중인 그룹이 있습니다."
+                    )
+                goal = "Delete"
         command = self.c.execute(
             """INSERT INTO control.user_serving_scope_commands
             (id,scope_id,goal,action,requested_by,reason) VALUES (%s,%s,%s,'Reconcile',%s,%s)

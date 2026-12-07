@@ -201,12 +201,18 @@ class FirstPilotDriver:
             startup.current_bootstrap()
             self._owner()
 
-    def request_admission(self, *args, **kwargs):
+    def request_admission(self, *args, check_frontend=None, **kwargs):
         self._owner()
         check(not self.admission_attempted and self.sequence is None)
         for startup in self.startups.values():
             startup.port.reject_kubelet_dependent_route_control()
         self._current()
+
+        def ready(uid):
+            startup = self.startups[uid]
+            check(startup.ready is not None and check_frontend is not None)
+            return check_frontend(uid, startup.ready["originals"]["listener_path"])
+
         self.admission_attempted = True  # before existing sequence/API mutation
         self.sequence = OriginalServingSequence(
             {u: s.port for u, s in self.startups.items()},
@@ -214,6 +220,7 @@ class FirstPilotDriver:
             self.boots,
             self.directory / "sequence",
             clock=self.clock,
+            frontend_ready=ready if check_frontend is not None else None,
         )
         return self.sequence.request_admission(*args, **kwargs)
 

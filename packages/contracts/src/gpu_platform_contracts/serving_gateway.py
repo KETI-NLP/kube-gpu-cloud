@@ -6,7 +6,7 @@ from uuid import UUID
 from pydantic import Field, IPvAnyAddress, StringConstraints, model_validator
 
 from gpu_platform_contracts.serving_routes import UserServingRoute
-from gpu_platform_contracts.workload_bindings import Digest, ObjectRef
+from gpu_platform_contracts.workload_bindings import Digest, KubeName, ObjectRef
 from gpu_platform_contracts.workloads import Contract
 
 GATEWAY_LABEL = "gpu-platform.dev/serving-gateway"
@@ -104,9 +104,33 @@ class IdentityTLSPeer(ControlTLSPeer):
     port: int = Field(strict=True, ge=1, le=65535)
 
 
+class ServingControllerPeer(Contract):
+    namespace: ObjectRef
+    release: KubeName
+    attempt_id: UUID
+    deployment_id: UUID
+    scope_id: UUID
+
+    def network_peer(self):
+        return {
+            "namespaceSelector": {
+                "matchLabels": {"kubernetes.io/metadata.name": self.namespace.name}
+            },
+            "podSelector": {
+                "matchLabels": {
+                    "gpu-platform.dev/controller-access": self.release,
+                    "gpu-platform.dev/controller-attempt": str(self.attempt_id),
+                }
+            },
+        }
+
+
 class ServingControlPlaneV2(ServingControlPlane):
     contract: Literal["user-serving-control-plane-v2"]  # type: ignore[assignment]
     identity: IdentityTLSPeer
+    controller_peer: ServingControllerPeer | None = Field(
+        default=None, exclude_if=lambda v: v is None
+    )
 
 
 class ServingControlGatewayBindingV2(ServingControlGatewayBinding):

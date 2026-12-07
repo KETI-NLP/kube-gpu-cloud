@@ -1,5 +1,6 @@
 """Signed serving metering and independently reviewed settlement; never launches work."""
 
+from datetime import datetime
 from uuid import UUID
 
 from gpu_platform_evidence import digest
@@ -70,6 +71,155 @@ class ServingMeteringService(CreditService):
                     "resources_per_rank": resources(group, deployment),
                 }
             )
+
+    def incident_evidence(self, credential, deployment_id, incident_id, lws_uid):
+        """Inventory current signed heads in this project's custody for the original attempt."""
+        with self.uow() as u:
+            u.credit_management.read_snapshot()
+            actor = self.actor(u, credential)
+            u.identity.require_admin(actor)
+            deployment = u.serving.get(actor, deployment_id)
+            self.project(u, actor, deployment["project_id"])
+            group = u.serving_groups.get(actor.tenant_id, deployment_id)
+            incident = u.serving_incidents.latest(group["id"])
+            require(
+                incident
+                and incident["body"]["id"] == str(incident_id)
+                and group["lws_uid"] == lws_uid
+                and deployment["profile"] == "user-lws-v1",
+                "ServingEvidenceScopeMismatch",
+            )
+            ranks = [{"rank": i, "allocation_heads": [], "release_facts": []} for i in (0, 1)]
+            for row, _ in u.allocation_authority.project_heads(group):
+                ranks[row["rank"]]["allocation_heads"].append(
+                    {
+                        "receipt_hash": row["raw"]["receipt_hash"],
+                        "ended_at": row["ended_at"],
+                    }
+                )
+            for fact in u.release_authority.current(group, project_only=True):
+                ranks[fact["allocation"]["rank"]]["release_facts"].append(
+                    {
+                        "receipt_hash": fact["raw"]["receipt_hash"],
+                        "capability": fact["capability"],
+                    }
+                )
+            return public(
+                dict(
+                    incident_id=incident_id,
+                    lws_uid=lws_uid,
+                    group_id=group["id"],
+                    attempt_id=group["attempt_id"],
+                    ranks=ranks,
+                    physical_return_verified=False,
+                    settlement_authorized=False,
+                )
+            )
+
+    def usage_draft(self, credential, deployment_id, group_id, lws_uid, publisher_id=None):
+        """Prepare a repeatable unsigned report from the two original signed node heads."""
+        with self.uow() as u:
+            u.credit_management.read_snapshot()
+            actor = self.actor(u, credential)
+            deployment = u.serving.get(actor, deployment_id)
+            group = u.serving_groups.get(actor.tenant_id, deployment_id)
+            sources = u.serving_metering.sources(group["id"])
+            publisher = next((s for s in sources if s["kind"] == "usage"), None)
+            if publisher_id is not None and (
+                publisher is None
+                or publisher["id"] != publisher_id
+                or actor.id != publisher["owner_id"]
+            ):
+                raise Problem(
+                    "ServingObserverRequired", 403, "등록된 사용량 발행자 자격이 필요합니다."
+                )
+            if publisher is None or actor.id != publisher["owner_id"]:
+                u.identity.require_admin(actor)
+                self.project(u, actor, deployment["project_id"])
+            require(
+                deployment["profile"] == "user-lws-v1"
+                and group["id"] == group_id
+                and group["lws_uid"] == lws_uid,
+                "ServingEvidenceScopeMismatch",
+            )
+            require(self.usage_candidates is not None, "ServingUsageAuthorityUnavailable")
+            heads = u.allocation_authority.project_heads(group)
+            rank_counts = [sum(row["rank"] == rank for row, _ in heads) for rank in (0, 1)]
+            pending = []
+            if publisher is None:
+                pending.append("UsagePublisherMissing")
+            else:
+                self.active(u, actor, publisher)
+            for rank, count in enumerate(rank_counts):
+                if count != 1:
+                    pending.append(f"Allocation{'Missing' if count == 0 else 'Ambiguous'}:{rank}")
+            if pending:
+                return {"group_id": str(group_id), "reason_codes": pending, "draft": None}
+
+            require(
+                group["state"] not in {"Pending", "Stopped", "Settled"}, "ServingMeteringClosed"
+            )
+            require(u.serving_incidents.resolution(group_id) is None, "ServingIncidentResolved")
+            require(
+                not u.serving_incidents.execution_retirement(group)["retired"],
+                "ServingIncidentInProgress",
+            )
+            previous = u.serving_metering.latest(group_id)
+            ranks = []
+            open_observations = []
+            for allocation, observed_at in heads:
+                row = {
+                    k: allocation[k]
+                    for k in (
+                        "rank",
+                        "node_uid",
+                        "pod_uid",
+                        "gpu",
+                        "cpu",
+                        "memory",
+                        "started_at",
+                        "ended_at",
+                    )
+                }
+                row["container_id"] = "containerd://" + allocation["container_id"]
+                ranks.append(row)
+                if row["ended_at"] is None:
+                    open_observations.append(datetime.fromisoformat(observed_at))
+            # An open interval is supported only through its node's actual sample.
+            observed = (
+                min(open_observations)
+                if open_observations
+                else max(datetime.fromisoformat(t) for _, t in heads)
+            )
+            assert publisher is not None
+            body = dict(
+                schema_version=1,
+                kind="serving-usage",
+                group_id=str(group_id),
+                source_id=str(publisher["id"]),
+                source_revision=publisher["revision"],
+                sequence=previous["sequence"] + 1 if previous else 1,
+                previous_hash=previous["body_hash"] if previous else "0" * 64,
+                context_hash=context(group),
+                observed_at=observed.isoformat(),
+                ranks=ranks,
+            )
+            if previous and all(previous["body"][k] == body[k] for k in ("observed_at", "ranks")):
+                return {
+                    "group_id": str(group_id),
+                    "draft": None,
+                    "reason_codes": ["AlreadyReported"],
+                }
+            assessment = self.usage_candidates.assess(
+                u, group, deployment, publisher, body, previous, u.credit_management.now()
+            )
+            return {
+                "group_id": str(group_id),
+                "reason_codes": assessment["reason_codes"],
+                "draft": assessment["usage_projection"]
+                if assessment["state"] == "EligibleForMeteringValidation"
+                else None,
+            }
 
     def mutate(self, credential, deployment_id, action, values, revision, key, target=None):
         with self.uow() as u:
@@ -298,6 +448,8 @@ class ServingMeteringService(CreditService):
             self.active(u, actor, s)
         source = u.serving_metering.source(group["id"], row["release_source_id"], lock=True)
         self.signature(source, "release", body, signature)
+        from gpu_platform.domain.serving_dra_release import KIND as DRA_KIND
+        from gpu_platform.domain.serving_dra_release import release as dra_release
         from gpu_platform.domain.serving_operating_release import KIND
         from gpu_platform.domain.serving_operating_release import release as operating_release
 
@@ -305,6 +457,9 @@ class ServingMeteringService(CreditService):
             # No permissive legacy/test-mode bypass for an operating settlement.
             require(self.release_candidates is not None, "OperatingCurrentReviewRequired")
             operating_release(body, row, source, now)
+        elif body.get("kind") == DRA_KIND:
+            require(self.release_candidates is not None, "DRACurrentReviewRequired")
+            dra_release(body, row, source, now)
         else:
             release(body, row, source, now)
         if self.release_candidates is not None:
@@ -343,14 +498,16 @@ class ServingMeteringService(CreditService):
             )
             for r in latest["body"]["ranks"]
         )
+        evidence_kind = u.serving_metering.evidence(row)["body"].get("kind")
         proof = RuntimeResult(
             w["generation"],
             "Cancel",
             True,
             (
                 "signed-serving-operating-release-v1"
-                if u.serving_metering.evidence(row)["body"].get("kind")
-                == "serving-operating-release"
+                if evidence_kind == "serving-operating-release"
+                else "signed-serving-dra-release-v1"
+                if evidence_kind == "serving-dra-release"
                 else "signed-serving-release-v1"
             ),
             allocations,

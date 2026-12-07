@@ -1,0 +1,29 @@
+{{- with .Values.controllerAccess }}
+{{- $system := lookup "v1" "Namespace" "" .namespace.name }}
+{{- if or (not $system) $system.metadata.deletionTimestamp (ne $system.metadata.uid .namespace.uid) }}{{ fail "controller namespace changed" }}{{ end }}
+{{- if not (regexMatch "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$" .releaseName) }}{{ fail "controller release name required" }}{{ end }}
+{{- if or (eq $.Release.Namespace .central.name) (eq .namespace.name .central.name) (eq .namespace.name $.Release.Namespace) }}{{ fail "separate controller, central and gateway namespaces required" }}{{ end }}
+{{- $attempt := required "controller attempt UUID required" .attemptID }}
+{{- if not (regexMatch "^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$" $attempt) }}{{ fail "invalid controller attempt UUID" }}{{ end }}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: {{ printf "%s-controller-egress" $.Release.Name }}, namespace: {{ .namespace.name }}}
+spec:
+  podSelector: {matchLabels: {gpu-platform.dev/controller-access: {{ .releaseName | quote }}, gpu-platform.dev/controller-attempt: {{ $attempt | quote }}}}
+  policyTypes: [Egress]
+  egress:
+    {{- range $ns, $uid := dict .central.name .central.uid $.Release.Namespace .gatewayNamespaceUID }}
+    {{- $target := lookup "v1" "Namespace" "" $ns }}
+    {{- if or (not $target) $target.metadata.deletionTimestamp (ne $target.metadata.uid $uid) }}{{ fail "API namespace changed" }}{{ end }}
+    {{- $service := lookup "v1" "Service" $ns "gpu-platform-api" }}
+    {{- $expected := index $.Values.controllerAccess.serviceUIDs $ns }}
+    {{- if or (not $service) $service.metadata.deletionTimestamp (ne $service.metadata.uid $expected) (not $service.spec.selector) }}{{ fail "API service identity changed" }}{{ end }}
+    {{- $hasTLS := false }}
+    {{- range $service.spec.ports }}{{ if and (eq .protocol "TCP") (eq (int .port) 8443) }}{{ $hasTLS = true }}{{ end }}{{ end }}
+    {{- if not $hasTLS }}{{ fail "API service requires TCP 8443" }}{{ end }}
+    - to:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: {{ $ns | quote }}}}
+          podSelector: {matchLabels: {{ toJson $service.spec.selector }}}
+      ports: [{protocol: TCP, port: 8443}]
+    {{- end }}
+{{- end }}

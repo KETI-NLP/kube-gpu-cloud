@@ -1,0 +1,47 @@
+{{- $scope := required "scopeID required" .Values.scopeID }}
+{{- $project := required "projectID required" .Values.projectID }}
+{{- $uuid := "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$" }}
+{{- if not (and (regexMatch $uuid $scope) (regexMatch $uuid $project)) }}{{ fail "invalid scope identity" }}{{ end }}
+{{- $suffix := replace "-" "" $scope | trunc 12 }}
+{{- $ns := printf "gpu-platform-p-%s-%s" (replace "-" "" $project | trunc 8) $suffix }}
+{{- $name := printf "gp-scope-view-%s" $scope }}
+{{- $worker := "gpu-platform-scope-provisioner" }}
+{{- $account := lookup "v1" "ServiceAccount" .Release.Namespace $worker }}
+{{- $workspace := lookup "v1" "Namespace" "" $ns }}
+{{- if or (not $account) $account.metadata.deletionTimestamp (ne $account.metadata.uid .Values.workerUID) }}{{ fail "worker identity changed" }}{{ end }}
+{{- if or (not $workspace) $workspace.metadata.deletionTimestamp (ne $workspace.metadata.uid .Values.namespaceUID) (ne (get $workspace.metadata.annotations "gpu-platform.dev/serving-scope") $scope) }}{{ fail "installed scope changed" }}{{ end }}
+{{- range $local := list false true }}
+{{- $kind := ternary "Role" "ClusterRole" $local }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: {{ $kind }}
+metadata:
+  name: {{ $name }}
+  {{- if $local }}
+  namespace: {{ $ns }}
+  {{- end }}
+rules:
+  {{- if $local }}
+  - {apiGroups: [""], resources: [resourcequotas, limitranges], resourceNames: [user-serving], verbs: [get]}
+  {{- if eq (get $workspace.metadata.annotations "gpu-platform.dev/pod-resources") "dra-v1" }}
+  - {apiGroups: [resource.k8s.io], resources: [resourceclaimtemplates], resourceNames: [user-serving-full-gpu], verbs: [get]}
+  {{- end }}
+  - {apiGroups: [""], resources: [serviceaccounts], resourceNames: [agent-execution, workload], verbs: [get]}
+  - {apiGroups: [networking.k8s.io], resources: [networkpolicies], resourceNames: [default-deny], verbs: [get]}
+  - {apiGroups: [rbac.authorization.k8s.io], resources: [roles, rolebindings], resourceNames: [user-serving-execution], verbs: [get]}
+  {{- else }}
+  - {apiGroups: [""], resources: [namespaces], resourceNames: [kube-system, {{ $ns }}], verbs: [get]}
+  - {apiGroups: [scheduling.volcano.sh], resources: [queues], resourceNames: [gp-serve-{{ $suffix }}], verbs: [get]}
+  - {apiGroups: [rbac.authorization.k8s.io], resources: [clusterroles, clusterrolebindings], resourceNames: [gp-serve-id-{{ $suffix }}], verbs: [get]}
+  {{- end }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: {{ $kind }}Binding
+metadata:
+  name: {{ $name }}
+  {{- if $local }}
+  namespace: {{ $ns }}
+  {{- end }}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: {{ $kind }}, name: {{ $name }}}
+subjects: [{kind: ServiceAccount, name: {{ $worker }}, namespace: {{ $.Release.Namespace }}}]
+{{- end }}

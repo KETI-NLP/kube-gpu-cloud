@@ -240,9 +240,9 @@ def main():
     args = parser.parse_args()
     registered = read_registration(args.registration)
     box = (
-        AllocationOutbox(args.directory, registered)
+        AllocationOutbox(args.directory, registered, create=False)
         if args.kind == "allocation"
-        else ReleaseOutbox(args.directory, registered)
+        else ReleaseOutbox(args.directory, registered, create=False)
     )
     try:
         if args.action == "status":

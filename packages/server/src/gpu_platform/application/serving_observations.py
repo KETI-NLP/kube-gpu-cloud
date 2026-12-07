@@ -80,6 +80,30 @@ class ServingObservationService(CreditService):
             u.commit()
             return response
 
+    def live_candidate(
+        self, credential, deployment_id, group_id, lws_uid, rank, pod_uid, container_id, boot_id
+    ):
+        with self.uow() as u:
+            u.credit_management.read_snapshot()
+            actor = self.actor(u, credential)
+            u.identity.require_admin(actor)
+            deployment = u.serving.get(actor, deployment_id)
+            self.project(u, actor, deployment["project_id"])
+            group = u.serving_groups.get(actor.tenant_id, deployment_id)
+            if (
+                deployment["profile"] != "user-lws-v1"
+                or group["id"] != group_id
+                or group["lws_uid"] != lws_uid
+                or group["state"] != "Submitted"
+            ):
+                raise Problem("ServingObservationNotReady", 409, "현재 실행 그룹이 변경되었습니다.")
+            return {
+                "revision": deployment["revision"],
+                "candidate": u.serving_observations.live_link_candidate(
+                    group, rank, str(pod_uid), container_id, str(boot_id)
+                ),
+            }
+
     def read(self, credential, deployment_id, *, link_id=None, after=None, limit=50):
         with self.uow() as u:
             # Pin source/link/graph/head to one database view, before auth's

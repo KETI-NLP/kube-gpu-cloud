@@ -6,7 +6,12 @@ import json
 import re
 from decimal import Decimal, InvalidOperation
 
-from gpu_platform_contracts.serving_scopes import ServingScopePlanInput
+from gpu_platform_contracts.serving_scopes import (
+    DRA_QUOTA,
+    DRA_SCOPE,
+    DRA_TEMPLATE,
+    ServingScopePlanInput,
+)
 
 SCOPE = "gpu-platform.dev/serving-scope"
 OWNER = "gpu-platform.dev/provisioning-owner"
@@ -99,7 +104,37 @@ def default_deny(scope_id, owner, namespace):
     )
 
 
-def resource_policy(scope_id, owner, namespace, resources, pod_defaults=None):
+def dra_template(scope_id, owner, namespace):
+    request = {
+        "name": "gpu",
+        "exactly": {
+            "deviceClassName": "gpu.nvidia.com",
+            "allocationMode": "ExactCount",
+            "count": 1,
+            "selectors": [
+                {
+                    "cel": {
+                        "expression": "device.driver == 'gpu.nvidia.com' && device.attributes['gpu.nvidia.com'].type == 'gpu'"
+                    }
+                }
+            ],
+        },
+    }
+    return _object(
+        "resource.k8s.io/v1",
+        "ResourceClaimTemplate",
+        DRA_TEMPLATE,
+        scope_id,
+        owner,
+        namespace,
+        spec={
+            "metadata": {"annotations": {"gpu-platform.io/claim-lifecycle": "v1"}},
+            "spec": {"devices": {"requests": [request]}},
+        },
+    )
+
+
+def resource_policy(scope_id, owner, namespace, resources, pod_defaults=None, *, dra=False):
     """Immutable aggregate quota and explicit v2 per-container admission defaults."""
     maximum = {
         "cpu": f"{resources['cpu_millicores']}m",
@@ -120,6 +155,9 @@ def resource_policy(scope_id, owner, namespace, resources, pod_defaults=None):
             "count/leaderworkersets.leaderworkerset.x-k8s.io": str(resources["groups"]),
         }
     )
+    if dra:
+        hard[DRA_QUOTA] = maximum.pop("nvidia.com/gpu")
+        hard["requests.nvidia.com/gpu"] = "0"
     rule = {"type": "Container", "max": maximum}
     if pod_defaults is not None:
         defaults = {
@@ -128,6 +166,8 @@ def resource_policy(scope_id, owner, namespace, resources, pod_defaults=None):
             "ephemeral-storage": str(pod_defaults["ephemeral_storage_bytes"]),
             "nvidia.com/gpu": "0",
         }
+        if dra:
+            del defaults["nvidia.com/gpu"]
         rule.update(default=defaults, defaultRequest=dict(defaults))
     return (
         _object(
@@ -163,9 +203,14 @@ def render(scope_id, project_id, owner, values):
         }
     )
     defaults = request.pod_defaults.model_dump(mode="json") if request.pod_defaults else None
+    dra = request.contract == DRA_SCOPE
     if defaults is not None:
-        namespace_body["metadata"]["annotations"]["gpu-platform.dev/pod-resources"] = "bounded-v1"
-    quota_body, limit_body = resource_policy(scope_id, owner, namespace, resources, defaults)
+        namespace_body["metadata"]["annotations"]["gpu-platform.dev/pod-resources"] = (
+            "dra-v1" if dra else "bounded-v1"
+        )
+    quota_body, limit_body = resource_policy(
+        scope_id, owner, namespace, resources, defaults, dra=dra
+    )
     items = [
         ("namespace", namespace_body),
         (
@@ -214,6 +259,18 @@ def render(scope_id, project_id, owner, values):
                         "resources": ["podgroups"],
                         "verbs": ["get", "list"],
                     },
+                    *(
+                        [
+                            {
+                                "apiGroups": ["resource.k8s.io"],
+                                "resources": ["resourceclaimtemplates"],
+                                "resourceNames": [DRA_TEMPLATE],
+                                "verbs": ["get"],
+                            }
+                        ]
+                        if dra
+                        else []
+                    ),
                     *(
                         [
                             {
@@ -337,7 +394,10 @@ def render(scope_id, project_id, owner, values):
             ),
         ),
     ]
+    if dra:
+        items.append(("gpu-claim-template", dra_template(scope_id, owner, namespace)))
     plural = {
+        "ResourceClaimTemplate": "resourceclaimtemplates",
         "Namespace": "namespaces",
         "ResourceQuota": "resourcequotas",
         "LimitRange": "limitranges",
@@ -405,6 +465,7 @@ def render(scope_id, project_id, owner, values):
             "namespaced_create_delete": ["leaderworkersets.leaderworkerset.x-k8s.io"],
             "namespaced_read": ["pods", "services", "events", "podgroups"],
             "named_secret_read": sorted(request.secret_names),
+            **({"named_claim_template_read": [DRA_TEMPLATE]} if dra else {}),
             "named_pvc_read": sorted(request.persistent_volume_claim_names),
             "cluster_read": {
                 "namespaces": ["kube-system", namespace],

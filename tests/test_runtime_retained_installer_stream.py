@@ -396,3 +396,65 @@ def test_untrusted_parent_rejected(tmp_path, kind):
         selected = root
     with pytest.raises(ValueError):
         module.ReplyStore(selected / "session")
+
+
+@pytest.mark.parametrize("size", [11866, 262148])
+def test_preparation_body_is_delivered_before_next_command(owned, size):
+    import hashlib
+    import socket
+
+    peer = """import hashlib, sys
+source = sys.stdin.buffer
+assert source.readline() == b'offer\\n'
+assert source.readline() == b'read-preparation\\n'
+length = int(source.readline().split()[1])
+body = source.read(length)
+assert len(body) == length
+print(hashlib.sha256(body).hexdigest(), flush=True)
+assert source.readline() == b'read-template\\n'
+print('replay', flush=True)
+"""
+    child, store = owned(peer)
+    body = b"x" * size
+    controller, host = socket.socketpair()
+    controller.settimeout(5)
+    with (
+        controller,
+        host,
+        host.makefile("rb", buffering=0) as incoming,
+        host.makefile("wb", buffering=0) as outgoing,
+        controller.makefile("rb") as responses,
+    ):
+        results = []
+        worker = threading.Thread(
+            target=lambda: results.append(
+                module.relay(child, incoming, outgoing, store, preparation_body_limit=size)
+            )
+        )
+        worker.start()
+        try:
+            controller.sendall(
+                b"offer\nread-preparation\nbind-template " + str(size).encode() + b"\n"
+            )
+            controller.sendall(body)
+            expected = hashlib.sha256(body).hexdigest().encode() + b"\n"
+            assert responses.readline() == expected
+            controller.sendall(b"read-template\n")
+            assert responses.readline() == b"replay\n"
+        finally:
+            controller.shutdown(socket.SHUT_WR)
+            worker.join(timeout=5)
+    assert results == [0]
+    assert (store.directory / "reply-00001.json").read_bytes() == expected
+    assert not json.loads((store.directory / "terminal.json").read_bytes())["input_uncertain"]
+
+
+@pytest.mark.parametrize(
+    "packet", [b"bind-template 0\n", b"bind-template 5\n", b"bind-template 3\n{}"]
+)
+def test_malformed_or_truncated_preparation_body_marks_stream_uncertain(owned, packet):
+    child, store = owned("import sys; sys.stdin.buffer.read()")
+    assert (
+        module.relay(child, io.BytesIO(packet), io.BytesIO(), store, preparation_body_limit=4) == 0
+    )
+    assert json.loads((store.directory / "terminal.json").read_bytes())["input_uncertain"]

@@ -380,7 +380,7 @@ def prepare_live_registration(
     return _seal_registration(directory, binding, build_digest, principal)
 
 
-def _seal_registration(directory, binding, build_digest, principal):
+def _seal_registration(directory, binding, build_digest, principal, *, source_id=None):
     """Share the original exclusive private creator; no epoch repair/adoption."""
     binding = json.loads(canonical(binding))
     node = binding["node"]
@@ -388,7 +388,7 @@ def _seal_registration(directory, binding, build_digest, principal):
     private, public = generate()
     registered = {
         "registration": {
-            "source_id": str(uuid4()),
+            "source_id": source_id if source_id is not None else str(uuid4()),
             "epoch": str(uuid4()),
             "revision": 1,
             "profile": "nri-observation-v2",

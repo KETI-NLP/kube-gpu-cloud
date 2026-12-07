@@ -1,0 +1,22 @@
+{{- with .Values.bindingSlot }}
+{{- $ticket := required "S1 UID required" .s1UID }}
+{{- $source := required "original pair missing" (lookup "v1" "ConfigMap" $.Release.Namespace .s1Name) }}
+{{- $bytes := required "original pair unpublished" (index $source.data "result.json") }}
+{{- $result := fromJson $bytes }}
+{{- $workspace := required "workspace missing" (lookup "v1" "Namespace" "" .workspace) }}
+{{- if or $source.metadata.deletionTimestamp $workspace.metadata.deletionTimestamp (not $source.immutable) (ne $source.metadata.uid $ticket) (ne (sha256sum $bytes) .resultSHA) (ne $result.profile "gpu-platform-original-s1-pair/v1") (ne (len $result.receipts) 2) (ne $result.deployment_id .deploymentID) (ne $result.scope_id .scopeID) (ne $workspace.metadata.uid $result.namespace_uid) (ne (index $workspace.metadata.annotations "gpu-platform.dev/serving-scope") .scopeID) }}{{ fail "original pair outside the reviewed workspace" }}{{ end }}
+{{- $slot := printf "gp-observer-bind-%s" $ticket }}
+{{- $request := toJson (dict "s1_uid" $ticket "result_sha256" .resultSHA "scope_id" .scopeID "deployment_id" .deploymentID) }}
+{{- $old := lookup "v1" "ConfigMap" $.Release.Namespace $slot }}
+{{- if and $old (or $old.metadata.deletionTimestamp (ne (index $old.data "request.json") $request)) }}{{ fail "binding slot belongs to another request" }}{{ end }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ $slot }}
+data:
+  request.json: {{ $request | quote }}
+  {{- if and $old $old.immutable }}
+  group.json: {{ required "sealed group missing" (index $old.data "group.json") | quote }}
+immutable: true
+  {{- end }}
+{{- end }}

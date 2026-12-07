@@ -78,14 +78,19 @@ class LwsHTTPS:
                 "Accept-Encoding": "identity",
             },
         ) as response:
-            if response.status_code not in {200, 201, 202}:
+            read_not_found = method == "GET" and response.status_code == 404
+            if response.status_code not in {200, 201, 202} and not read_not_found:
                 return response.status_code, {}
             if response.headers.get("Content-Encoding", "identity") != "identity":
+                if read_not_found:
+                    return 404, {}
                 raise Problem("ServingResponseEncoding", 502, "실행 API 응답 인코딩이 다릅니다.")
             if (
                 response.headers.get("Content-Type", "").split(";", 1)[0].strip()
                 != "application/json"
             ):
+                if read_not_found:
+                    return 404, {}
                 raise Problem("ServingResponseType", 502, "실행 API JSON 응답이 필요합니다.")
             data = bytearray()
             for part in response.iter_raw():
@@ -222,31 +227,60 @@ class LwsRuntime:
         self.scope(group)
         if group["lws_uid"] is None:
             raise Problem("ServingUidMissing", 409, "삭제할 UID의 생성 증거가 필요합니다.")
-        target = self.path(group) + "/" + group_name(group["id"])
+        name = group_name(group["id"])
+        target = f"{self.path(group)}/{name}"
         status, obj = self.api.request("GET", target)
-        if status == 404:
-            return {"api_absent": True}
-        if status != 200 or obj.get("metadata", {}).get("uid") != str(group["lws_uid"]):
-            raise Problem(
-                "ServingUidChanged", 409, "같은 이름의 다른 실행 객체를 삭제할 수 없습니다."
-            )
-        self.owned(group, obj)
-        status, _ = self.api.request(
-            "DELETE",
-            target,
-            {
-                "apiVersion": "v1",
-                "kind": "DeleteOptions",
-                "propagationPolicy": "Foreground",
-                "preconditions": {"uid": str(group["lws_uid"])},
-            },
-        )
-        if status not in {200, 202, 404}:
-            raise Problem("ServingDeleteUnverified", 503, "삭제 응답이 미확정입니다.")
-        status, _ = self.api.request("GET", target)
         if status != 404:
+            if status != 200 or obj.get("metadata", {}).get("uid") != str(group["lws_uid"]):
+                raise Problem(
+                    "ServingUidChanged", 409, "같은 이름의 다른 실행 객체를 삭제할 수 없습니다."
+                )
+            self.owned(group, obj)
+            status, _ = self.api.request(
+                "DELETE",
+                target,
+                {
+                    "apiVersion": "v1",
+                    "kind": "DeleteOptions",
+                    "propagationPolicy": "Foreground",
+                    "preconditions": {"uid": str(group["lws_uid"])},
+                },
+            )
+            if status not in {200, 202, 404}:
+                raise Problem("ServingDeleteUnverified", 503, "삭제 응답이 미확정입니다.")
+            status, obj = self.api.request("GET", target)
+        if not self._named_absence(status, obj, name):
             raise Problem("ServingDeleteUnverified", 503, "객체 삭제 완료가 확인되지 않았습니다.")
+        self.scope(group)
         return {"api_absent": True}
+
+    @staticmethod
+    def _named_absence(status, result, name):
+        details = result.get("details")
+        return (
+            status == 404
+            and result.get("apiVersion") == "v1"
+            and result.get("kind") == "Status"
+            and result.get("status") == "Failure"
+            and result.get("reason") == "NotFound"
+            and result.get("code") == 404
+            and isinstance(details, dict)
+            and details.get("group") == "leaderworkerset.x-k8s.io"
+            and details.get("kind") == "leaderworkersets"
+            and details.get("name") == name
+        )
+
+    def observe_delete_absence(self, group):
+        """Read the original scope and name without issuing another deletion."""
+        self.scope(group)
+        if group["lws_uid"] is None:
+            return False
+        name = group_name(group["id"])
+        status, result = self.api.request("GET", f"{self.path(group)}/{name}")
+        if not self._named_absence(status, result, name):
+            return False
+        self.scope(group)
+        return True
 
     def observe(self, group):
         self.scope(group)
@@ -292,6 +326,12 @@ def _cpu_projection(expected, actual):
 
     if not isinstance(expected, dict) or not isinstance(actual, dict):
         return None
+    if expected.get("claims", []) != actual.get("claims", []):
+        return None
+    if expected.get("claims") and any(
+        k not in expected[field] for field in ("requests", "limits") for k in actual.get(field, {})
+    ):
+        return None
     actual = copy.deepcopy(actual)
     for field in ("requests", "limits"):
         wanted = expected.get(field)
@@ -327,7 +367,11 @@ def projected_lws(expected, actual):
     actual = copy.deepcopy(actual)
     try:
         for role in ("leaderTemplate", "workerTemplate"):
-            wanted = expected["spec"]["leaderWorkerTemplate"][role]["spec"]["containers"]
+            source_spec = expected["spec"]["leaderWorkerTemplate"][role]["spec"]
+            actual_spec = actual["spec"]["leaderWorkerTemplate"][role]["spec"]
+            if source_spec.get("resourceClaims", []) != actual_spec.get("resourceClaims", []):
+                return False
+            wanted = source_spec["containers"]
             observed = actual["spec"]["leaderWorkerTemplate"][role]["spec"]["containers"]
             if not isinstance(wanted, list) or not isinstance(observed, list):
                 return False

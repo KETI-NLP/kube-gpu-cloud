@@ -1,0 +1,42 @@
+{{- with .Values.replayTest }}
+{{- if or (not $.Values.run.managementPlanSHA) (not $.Values.startReview) (not (regexMatch "^gp-runtime-controller-relay-[a-f0-9]{12}$" .secret)) }}{{ fail "scoped relay credentials and management plan required" }}{{ end }}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ $.Release.Name }}-replay-test
+  annotations: {helm.sh/hook: test, helm.sh/hook-delete-policy: before-hook-creation}
+spec:
+  activeDeadlineSeconds: 135
+  backoffLimit: 0
+  template:
+    metadata:
+      labels: {gpu-platform.dev/relay-client: {{ $.Release.Name | quote }}}
+    spec:
+      nodeSelector: {kubernetes.io/hostname: {{ $.Values.controlNode | quote }}}
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001, fsGroup: 10001, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: read
+          image: {{ $.Values.image | quote }}
+          imagePullPolicy: {{ $.Values.imagePullPolicy }}
+          command: [python, -B, -m, scripts.check_runtime_host_replay]
+          env:
+            - {name: PLAN_SHA, value: {{ $.Values.run.managementPlanSHA | quote }}}
+            - {name: TLS_PINS, value: {{ .nodes | toJson | quote }}}
+            - {name: S1_REQUEST, value: {{ $.Values.startReview.plan.request | toJson | quote }}}
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+          resources: {{- toYaml $.Values.resources | nindent 12 }}
+          volumeMounts:
+            - {name: relay, mountPath: /relay-client, readOnly: true}
+            - {name: plan, mountPath: /plan, readOnly: true}
+            - {name: controller-modules, mountPath: /opt/runtime-controller/scripts/runtime_host_relay_client.py, subPath: runtime_host_relay_client.py, readOnly: true}
+            - {name: controller-modules, mountPath: /opt/runtime-controller/scripts/check_runtime_host_replay.py, subPath: check_runtime_host_replay.py, readOnly: true}
+      volumes:
+        - name: controller-modules
+          configMap: {name: {{ include "runtimeController.moduleName" $ }}}
+        - name: relay
+          secret: {secretName: {{ .secret | quote }}, defaultMode: 0440}
+        - name: plan
+          secret: {secretName: {{ include "runtimeController.managementSecret" $.Values.run.managementPlanSHA | quote }}, defaultMode: 0440}
+{{- end }}

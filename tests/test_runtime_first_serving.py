@@ -20,7 +20,7 @@ from scripts.admit_user_serving import LATE
 
 
 @pytest.fixture
-def scenario(submitted, tmp_path, monkeypatch):
+def scenario(submitted, tmp_path, monkeypatch, request):
     group, pods, boots = submitted
     now = datetime.now(UTC)
     deployment = str(uuid4())
@@ -97,7 +97,14 @@ def scenario(submitted, tmp_path, monkeypatch):
     path = tmp_path / "one-original"
     time = SimpleNamespace(now=now)
     sequence = module.OriginalServingSequence(
-        originals, observer, boots, path, clock=lambda: time.now
+        originals,
+        observer,
+        boots,
+        path,
+        clock=lambda: time.now,
+        frontend_ready=(lambda uid: event("frontend-ready", uid) or True)
+        if getattr(request, "param", False)
+        else None,
     )
     owner = SimpleNamespace(serving_group=lambda _: (event("group-read"), copy.deepcopy(group))[1])
 
@@ -148,20 +155,27 @@ def names(s):
     return [event[0] for event in s.events]
 
 
-def test_each_of_six_effects_has_exactly_one_new_full_ready(scenario):
+def test_new_effects_check_readiness_and_start_continues_same_activation(scenario):
     s = scenario
     ready(s)
     s.observer.available = True
     s.events.clear()
     assert s.sequence.launch_once()
     since_effect = []
-    for name, _ in s.events:
+    activated = None
+    for name, node in s.events:
         since_effect.append(name)
         if name in {"bind", "activate", "start"}:
-            assert since_effect.count("observer-ready") == 1
+            if name == "start":
+                assert node == activated and "observe-activation" in since_effect
+                assert "observer-ready" not in since_effect
+            else:
+                assert since_effect.count("observer-ready") == 1
+            if name == "activate":
+                activated = node
             assert "current" in since_effect
             since_effect.clear()
-    assert names(s).count("observer-ready") == 6
+    assert names(s).count("observer-ready") == 4
 
 
 def test_ready_revocation_after_first_bind_blocks_second_without_replay(scenario, monkeypatch):
@@ -222,7 +236,12 @@ def test_originals_and_observer_preflight_before_admission_then_all_ready_before
         for i in positions:
             assert "observer-ready" in names(s)[:i]
     assert max(i for i, e in enumerate(s.events) if e[0] == "bind") < names(s).index("activate")
-    assert max(i for i, e in enumerate(s.events) if e[0] == "activate") < names(s).index("start")
+    assert [name for name in names(s) if name in {"activate", "start"}] == [
+        "activate",
+        "start",
+        "activate",
+        "start",
+    ]
     assert s.sequence.phase == "frontend-started"
     with pytest.raises(ValueError):
         s.sequence.close()
@@ -393,6 +412,37 @@ def test_rollback_failure_keeps_originals_and_close_refuses(scenario, failure):
     assert s.events == before
 
 
+def test_rollback_continues_for_the_other_original_after_one_stop_fails(scenario):
+    s = scenario
+    ready(s)
+    s.observer.available = True
+    assert s.sequence.launch_once()
+    remaining, unresolved = tuple(s.originals)
+    s.failures.add(("stop", unresolved))
+    with pytest.raises(OSError):
+        s.sequence.rollback()
+    assert s.sequence.restored == {remaining}
+    assert [node for command, node in s.events if command == "stop"] == [unresolved, remaining]
+    assert [node for command, node in s.events if command == "restore"] == [remaining]
+    with pytest.raises(ValueError):
+        s.sequence.close()
+
+
+@pytest.mark.parametrize("scenario", [True], indirect=True)
+def test_wait_for_first_runtime_before_switching_second_node(scenario):
+    s = scenario
+    ready(s)
+    s.observer.available = True
+    first, second = tuple(s.originals)
+    s.failures.add(("frontend-ready", first))
+    with pytest.raises(OSError):
+        s.sequence.launch_once()
+    assert ("start", first) in s.events
+    assert ("activate", second) not in s.events
+    s.sequence.rollback()
+    assert s.sequence.restored == {first}
+
+
 @pytest.mark.parametrize("index", [0, 1])
 def test_close_response_loss_never_recloses_already_closed_frame(scenario, index):
     s = scenario
@@ -404,6 +454,49 @@ def test_close_response_loss_never_recloses_already_closed_frame(scenario, index
     with pytest.raises(ValueError):
         s.sequence.close()
     assert s.events == before
+
+
+@pytest.mark.parametrize("index", [0, 1])
+def test_late_close_reply_finishes_same_pair_after_rollback(scenario, monkeypatch, index):
+    s = scenario
+    ready(s)
+    s.observer.available = True
+    assert s.sequence.launch_once()
+    s.sequence.rollback()
+
+    nodes = list(s.originals)
+    port = s.originals[nodes[index]]
+    reads = []
+
+    def close_late():
+        s.events.append(("close", port.uid))
+        assert port.pending is None and not port.closed
+        port.pending = "close"
+        raise TimeoutError
+
+    def receive_pending():
+        assert port.pending == "close"
+        reads.append(port.uid)
+        if len(reads) == 1:
+            raise TimeoutError
+        port.pending = None
+        port.closed = True
+
+    port.pending = None
+    monkeypatch.setattr(port, "close", close_late)
+    monkeypatch.setattr(port, "receive_pending", receive_pending, raising=False)
+    for _ in range(2):
+        with pytest.raises(TimeoutError):
+            s.sequence.close()
+        assert not s.sequence.closed
+        assert [node for command, node in s.events if command == "close"] == nodes[: index + 1]
+
+    s.sequence.close()
+    assert reads == [port.uid, port.uid]
+    assert [node for command, node in s.events if command == "close"] == nodes
+    assert s.sequence.closed and all(p.closed for p in s.originals.values())
+    with pytest.raises(ValueError):
+        s.sequence.close()
 
 
 @pytest.mark.parametrize("pending", ["poll", "activate", "close"])
@@ -443,7 +536,7 @@ def test_ready_loss_between_nodes_prevents_second_activation_and_keeps_minimal_r
     first.observe_activation = lose
     with pytest.raises(ValueError):
         s.sequence.launch_once()
-    assert names(s).count("activate") == 1 and "start" not in names(s)
+    assert names(s).count("activate") == 1 and names(s).count("start") == 1
     s.sequence.rollback()
     s.sequence.close()
     assert names(s).count("restore") == 1

@@ -5,6 +5,22 @@
 {{- end -}}
 {{- $namespace := .Release.Namespace -}}
 {{- $release := .Release.Name -}}
+{{- $request := dict -}}
+{{- with .Values.relayStartRequest -}}
+{{- $deployment := required "relay request deploymentID is required" .deploymentID -}}
+{{- $record := required "relay S1 request is missing" (lookup "v1" "ConfigMap" $namespace (printf "gp-s1-%s" $deployment)) -}}
+{{- if ne $record.metadata.uid .requestUID -}}
+{{- if not (and $record.immutable (hasKey $record.data "result.json")) }}{{ fail "unsealed S1 predecessor" }}{{ end -}}
+{{- $record = required "scoped S1 request is missing" (lookup "v1" "ConfigMap" $namespace (printf "gp-s1-%s.%s" $deployment .scopeID)) -}}
+{{- end -}}
+{{- $request = fromJson (required "relay request.json is missing" (get $record.data "request.json")) -}}
+{{- if or $record.metadata.deletionTimestamp (ne $record.metadata.uid (required "relay requestUID is required" .requestUID)) (ne $request.deployment_id $deployment) (ne $request.scope_id (required "relay scopeID is required" .scopeID)) -}}
+{{- fail "relay S1 request identity changed" -}}
+{{- end -}}
+{{- if or (ne (len $request.attempts) (len $.Values.relays)) (ne (len (uniq (values $request.attempts))) (len $.Values.relays)) -}}
+{{- fail "relay S1 request must identify a distinct attempt for every node" -}}
+{{- end -}}
+{{- end -}}
 {{- $source := .Files.Get "files/relay.py" -}}
 {{- $code := printf "gp-runtime-relay-%s" (printf "%s/%s/%s" $namespace $release $source | sha256sum | trunc 24) }}
 apiVersion: v1
@@ -18,6 +34,14 @@ data:
     {{- $source | nindent 4 }}
 {{- range $node, $relay := .Values.relays }}
 {{- $target := required "relay must target an installed node" (index $.Values.nodes $node) -}}
+{{- $attempt := $relay.s1ReplayAttempt -}}
+{{- if $request -}}
+{{- $live := required "relay node is missing" (lookup "v1" "Node" "" $node) -}}
+{{- if or $live.metadata.deletionTimestamp (ne $target.bootID $live.status.nodeInfo.bootID) (ne (get $request.nodes $live.metadata.uid) $target.bootID) -}}
+{{- fail "relay node or boot identity differs from the S1 request" -}}
+{{- end -}}
+{{- $attempt = required "relay node attempt is missing" (get $request.attempts $live.metadata.uid) -}}
+{{- end -}}
 {{- if not (regexMatch "^[a-f0-9]{64}$" $relay.clientFingerprint) -}}
 {{- fail "relay client certificate fingerprint is required" -}}
 {{- end -}}
@@ -57,6 +81,11 @@ spec:
               value: {{ required "relay port is required" $relay.port | quote }}
             - name: GP_BOOT_ID
               value: {{ $target.bootID | quote }}
+            {{- with $attempt }}
+            {{- if not (regexMatch "^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$" .) }}{{ fail "invalid S1 replay attempt" }}{{ end }}
+            - name: GP_S1_REPLAY_ATTEMPT
+              value: {{ . | quote }}
+            {{- end }}
             - name: GP_CLIENT_CERT_SHA256
               value: {{ $relay.clientFingerprint | quote }}
           securityContext:

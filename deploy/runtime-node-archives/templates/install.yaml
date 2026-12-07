@@ -1,0 +1,80 @@
+{{- $node := required "node required" .Values.node -}}
+{{- $id := .Values.deploymentID -}}
+{{- if not (regexMatch "^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$" $id) }}{{ fail "invalid deployment ID" }}{{ end -}}
+{{- if not (and (has .Values.architecture (list "arm64" "amd64")) (regexMatch "^[^@[:space:]]+@sha256:[a-f0-9]{64}$" .Values.image)) }}{{ fail "architecture and pinned image required" }}{{ end -}}
+{{- $name := printf "gp-node-archives-%s-%s" $id ($node | sha256sum | trunc 8) -}}
+{{- $rows := .Values.archives -}}
+{{- if not (and (eq (len $rows) 2) (hasKey $rows "application") (hasKey $rows "sandbox")) }}{{ fail "two installed archives required" }}{{ end -}}
+{{- $records := dict -}}
+{{- range $role, $v := $rows -}}
+{{- $leaf := "original-pause[.]tar" -}}
+{{- if eq $role "application" -}}{{- $leaf = printf "approved-user-%s-[a-f0-9]{12}[.]tar" $.Values.architecture -}}{{- end -}}
+{{- if not (and (regexMatch (printf "^/var/lib/gpu-platform/runtime-pilot-[a-f0-9]{32}/images/%s$" $leaf) $v.path) (regexMatch "^[a-f0-9]{64}$" $v.sha256) (gt (int64 $v.size) (int64 0)) (le (int64 $v.size) (int64 68719476736))) }}{{ fail "invalid installed archive" }}{{ end -}}
+{{- $_ := set $records $role (dict "sha256" $v.sha256 "size" (int64 $v.size)) -}}
+{{- end -}}
+{{- $revision := printf "%s-%s" .Release.Name (printf "%s/%s/%s" (.Files.Get "files/install.py") (toJson $rows) .Values.image | sha256sum | trunc 8) -}}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ $name }}
+  annotations: {helm.sh/resource-policy: keep}
+spec:
+  accessModes: [ReadWriteOncePod]
+  storageClassName: {{ required "storage class required" .Values.storageClass | quote }}
+  resources: {requests: {storage: {{ required "capacity required" .Values.capacity | quote }}}}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: {{ .Release.Name }}}
+spec:
+  podSelector: {matchLabels: {app: {{ .Release.Name }}}}
+  policyTypes: [Ingress, Egress]
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: {{ $revision }}}
+immutable: true
+data:
+  archives.json: {{ $records | toJson | quote }}
+  install.py: |
+    {{- .Files.Get "files/install.py" | nindent 4 }}
+---
+apiVersion: batch/v1
+kind: Job
+metadata: {name: {{ $revision }}}
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 3600
+  template:
+    metadata: {labels: {app: {{ .Release.Name }}}}
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: {{ $node | quote }}
+        kubernetes.io/arch: {{ .Values.architecture | quote }}
+      automountServiceAccountToken: false
+      restartPolicy: Never
+      securityContext: {seccompProfile: {type: RuntimeDefault}}
+      containers:
+      - name: archive-installer
+        image: {{ .Values.image | quote }}
+        command: [python3, -I, -B, /install/install.py]
+        securityContext:
+          runAsUser: 0
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities: {drop: [ALL]}
+        resources:
+          requests: {cpu: 50m, memory: 32Mi}
+          limits: {cpu: 500m, memory: 384Mi}
+        volumeMounts:
+        - {name: install, mountPath: /install, readOnly: true}
+        - {name: volume, mountPath: /volume}
+        {{- range $role, $_ := $rows }}
+        - {name: {{ $role }}, mountPath: /inputs/{{ $role }}.tar, readOnly: true}
+        {{- end }}
+      volumes:
+      - {name: install, configMap: {name: {{ $revision }}}}
+      - {name: volume, persistentVolumeClaim: {claimName: {{ $name }}}}
+      {{- range $role, $v := $rows }}
+      - {name: {{ $role }}, hostPath: {path: {{ $v.path | quote }}, type: File}}
+      {{- end }}

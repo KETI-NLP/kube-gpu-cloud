@@ -13,6 +13,12 @@ INVOCATION_AUDIENCE: Final = "gpu-platform:serving-invocation:v1"
 TOKEN_PREFIX = "gpi_"
 
 
+class EngineHTTPStatusError(ValueError):
+    def __init__(self, status_code: int):
+        self.status_code = status_code
+        super().__init__(f"Engine returned HTTP {status_code}")
+
+
 @dataclass(frozen=True)
 class ResolvedBackend:
     descriptor: BackendDescriptor

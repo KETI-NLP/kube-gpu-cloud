@@ -45,6 +45,7 @@ SAFE_NAME = set("abcdefghijklmnopqrstuvwxyz0123456789-.")
 RELEASE = "v0.244"
 INSTANCE = "pilot-v0244"
 DATABASE_INSTANCE = "pilot-v0235"
+DEFAULT_CONTROL_NODE = "workstation1"
 ARCHIVE_PVC_NAME = "observation-archive"
 ARCHIVE_MOUNT = "/var/lib/gpu-platform/observation-archive"
 ARCHIVE_ROOT = ARCHIVE_MOUNT + "/objects"
@@ -352,6 +353,7 @@ def _product_pod_spec(
     observation_archive: bool = False,
     database_role: str | None = None,
     api_private_keys=(),
+    control_node: str = DEFAULT_CONTROL_NODE,
 ):
     _check(
         database_role is None or command[:2] == ["gpu-platform-server", database_role],
@@ -359,7 +361,7 @@ def _product_pod_spec(
     )
     value = {
         "automountServiceAccountToken": False,
-        "nodeName": "workstation1",
+        "nodeName": control_node,
         "restartPolicy": restart,
         "securityContext": {
             "runAsNonRoot": True,
@@ -738,6 +740,16 @@ def render(args) -> dict:
     UUID(args.route_namespace_uid)
     UUID(args.kubernetes_service_uid)
     UUID(args.kubernetes_endpoint_slice_uid)
+    control_node = getattr(args, "control_node", DEFAULT_CONTROL_NODE)
+    _check(
+        type(control_node) is str
+        and len(control_node) <= 253
+        and all(
+            re.fullmatch(r"[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?", label)
+            for label in control_node.split(".")
+        ),
+        "valid Kubernetes control node name required",
+    )
     archive_store_id = getattr(args, "observation_archive_store_id", None)
     archive_pvc = (
         observation_archive_pvc(namespace, archive_store_id)
@@ -1005,7 +1017,7 @@ EOSQL
                     "metadata": {"labels": identity_labels},
                     "spec": {
                         "automountServiceAccountToken": False,
-                        "nodeName": "workstation1",
+                        "nodeName": control_node,
                         "securityContext": {
                             "runAsNonRoot": True,
                             "runAsUser": 10001,
@@ -1107,7 +1119,7 @@ EOSQL
                 "template": {
                     "metadata": {"labels": postgres_labels},
                     "spec": {
-                        "nodeName": "workstation1",
+                        "nodeName": control_node,
                         "terminationGracePeriodSeconds": 30,
                         "initContainers": [
                             {
@@ -1216,6 +1228,7 @@ EOSQL
             args.product_image,
             runtime_secret["metadata"]["name"],
             ["gpu-platform-server", "migrate", "--config", "/runtime/config.json"],
+            control_node=control_node,
         ),
     )
     bootstrap_job = _job(
@@ -1233,6 +1246,7 @@ EOSQL
                 "--spec",
                 "/runtime/bootstrap.json",
             ],
+            control_node=control_node,
         ),
     )
     check = _job(
@@ -1243,6 +1257,7 @@ EOSQL
             args.product_image,
             runtime_secret["metadata"]["name"],
             ["gpu-platform-server", "check", "--config", "/runtime/config.json"],
+            control_node=control_node,
         ),
     )
     runtime = [
@@ -1267,6 +1282,7 @@ EOSQL
                 else None
             ),
             observation_archive=archive_pvc is not None and process == "api",
+            control_node=control_node,
         )
         if "serviceAccountName" not in spec:
             spec["serviceAccountName"] = "gpu-platform-runtime"
@@ -1454,7 +1470,7 @@ EOSQL
         "namespace": namespace,
         "schema_version": SCHEMA_VERSION,
         "release": release_version,
-        "node_name": "workstation1",
+        "node_name": control_node,
         "cluster_uid": args.cluster_uid,
         "product_image": args.product_image,
         "postgres_image": args.postgres_image,
@@ -1531,6 +1547,11 @@ def main():
     parser.add_argument("--release-manifest", required=True)
     parser.add_argument("--kubernetes-ca-file", required=True)
     parser.add_argument("--namespace", required=True)
+    parser.add_argument(
+        "--control-node",
+        default=DEFAULT_CONTROL_NODE,
+        help="Node hosting the pilot API, workers, identity and PostgreSQL",
+    )
     parser.add_argument("--release-version", default=RELEASE)
     parser.add_argument("--cluster-uid", required=True)
     parser.add_argument("--route-namespace", required=True)

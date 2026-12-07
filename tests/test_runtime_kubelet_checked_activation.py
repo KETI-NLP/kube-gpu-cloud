@@ -84,6 +84,8 @@ def activation(first, prepared, tmp_path, monkeypatch):
     defaults.chmod(0o600)
     directory = tmp_path / "route"
     endpoint = "unix://" + value["listener"]["path"]
+    # Exercise the transition and pidfd handoff without starting another CRI frontend.
+    monkeypatch.setattr(transition, "require_route_socket", lambda _: None)
     original_body = route.body
 
     def TEST_body(wire):

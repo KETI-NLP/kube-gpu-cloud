@@ -1,5 +1,6 @@
 """Internal group admission and separate dispatch; production launch remains disabled by default."""
 
+from time import monotonic
 from uuid import UUID
 
 from gpu_platform.application.admission import reserve_resources
@@ -185,7 +186,14 @@ class ServingGroupService:
             u.workloads.observe(old["id"], old["generation"], True)
             wid, _ = u.workloads.create(owner, old["spec"], coordinator="serving-lws")
             workload = u.workloads.get(owner, wid, lock=True)
-            grant = reserve_resources(u, owner, workload, row["max_allocated_seconds"] * 1000)
+            grant = reserve_resources(
+                u,
+                owner,
+                workload,
+                row["max_allocated_seconds"] * 1000,
+                successor_id=row["id"] if execution is not None else None,
+                replacing_attempt_id=old["attempt_id"] if execution is not None else None,
+            )
             group = u.serving_groups.create(row, workload, bound, grant, execution=execution)
             if placement_record:
                 u.serving_placements.bind(group, placement_record)
@@ -259,6 +267,7 @@ class ServingGroupWorker:
     def __init__(self, uow, runtime, authority=None):
         self.uow, self.runtime = uow, runtime
         self.authority = authority or DisabledServingLaunch()
+        self.next_delete_absence_check = 0.0
 
     def candidates(self):
         after = None
@@ -397,7 +406,7 @@ class ServingGroupWorker:
                 if group["lws_uid"] is not None and str(group["lws_uid"]) != str(uid):
                     raise Problem("ServingUidChanged", 409, "동일 명령의 UID가 변경되었습니다.")
             if not u.serving_groups.complete(command, "Done"):
-                return
+                return False
             if command["action"] == "Create":
                 u.serving_groups.bind_uid(group, uid)
                 if w["desired"] == "Cancel" or group["deadline"] <= u.credit_management.now():
@@ -434,6 +443,7 @@ class ServingGroupWorker:
                 {"command_id": str(command["id"]), "action": command["action"]},
             )
             u.commit()
+        return True
 
     def observe(self, candidate):
         with self.uow() as u:
@@ -480,7 +490,14 @@ class ServingGroupWorker:
 
     def reconcile(self):
         changed = 0
+        observe_absence = getattr(self.runtime, "observe_delete_absence", None)
+        current_time = monotonic()
+        if current_time < self.next_delete_absence_check:
+            observe_absence = None
+        elif observe_absence is not None:
+            self.next_delete_absence_check = current_time + 30
         for candidate in self.candidates():
+            absence_check = None
             with self.uow() as u:
                 revoked = False
                 try:
@@ -512,6 +529,8 @@ class ServingGroupWorker:
                     changed += 1
                 if w["desired"] == "Cancel" and group["lws_uid"] is not None:
                     changed += int(u.serving_groups.retry_delete(group["id"], now))
+                    if observe_absence is not None and group["state"] in {"Unknown", "Stopping"}:
+                        absence_check = u.serving_groups.exhausted_delete(group["id"], now)
                 due = (
                     group["start_before"]
                     if not u.serving_groups.issued(group["id"])
@@ -528,4 +547,11 @@ class ServingGroupWorker:
                     )
                     changed += 1
                 u.commit()
+            if absence_check is not None:
+                try:
+                    absent = observe_absence(group)
+                except Exception:
+                    continue  # Stay Unknown and check again on a later read-only pass.
+                if absent is True:
+                    changed += int(self.accept(candidate, absence_check, {"api_absent": True}))
         return changed

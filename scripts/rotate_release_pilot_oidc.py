@@ -42,6 +42,13 @@ PLAN_FILE = "plan.json"
 JWKS_FILE = "jwks.json"
 OPERATOR_TOKEN_FILE = "operator.token"
 USER_TOKEN_FILE = "user.token"
+REVIEWER_TOKEN_FILE = "incident-reviewer.token"
+REVIEWER_SUBJECT = "pilot-incident-reviewer-20261105-subject"
+REVIEWER_NAMESPACE = "gpu-platform-pilot-release-v0829-r2"
+METER_SUBJECTS = {
+    "usage": "pilot-usage-publisher-subject",
+    "release": "pilot-release-publisher-subject",
+}
 RECEIPT_FILE = "receipt.json"
 MAX_RESPONSE = 4 * 1024 * 1024
 MAX_PRIVATE = 1024 * 1024
@@ -186,7 +193,7 @@ def _deployment(value, plan=None):
     return result
 
 
-def _ready_pod(value):
+def _ready_pod(value, *, existing=False):
     metadata = value.get("metadata", {})
     statuses = value.get("status", {}).get("containerStatuses", [])
     return (
@@ -195,7 +202,15 @@ def _ready_pod(value):
         and isinstance(metadata.get("uid"), str)
         and value.get("status", {}).get("phase") == "Running"
         and statuses
-        and all(item.get("ready") is True and item.get("restartCount") == 0 for item in statuses)
+        and all(
+            item.get("ready") is True
+            and type(item.get("restartCount")) is int
+            and (
+                item["restartCount"] == 0
+                or (existing and item["restartCount"] > 0 and "running" in item.get("state", {}))
+            )
+            for item in statuses
+        )
     )
 
 
@@ -357,7 +372,7 @@ def _plan(directory):
         read_private(directory / PLAN_FILE, maximum=MAX_PRIVATE), "PilotOidcPlanInvalid"
     )
     _check(
-        set(value) == PLAN_KEYS
+        PLAN_KEYS <= set(value) <= PLAN_KEYS | {"reviewer_token_sha256", "meter_token_sha256"}
         and value.get("contract") == CONTRACT
         and value.get("descriptor_sha256")
         == digest({key: item for key, item in value.items() if key != "descriptor_sha256"}),
@@ -382,10 +397,39 @@ def _plan(directory):
         and _sha(user) == value["user_token_sha256"],
         "PilotOidcPlanInvalid",
     )
+    if "reviewer_token_sha256" in value:
+        reviewer = read_private(directory / REVIEWER_TOKEN_FILE, maximum=MAX_PRIVATE)
+        _check(
+            value["namespace"] == REVIEWER_NAMESPACE
+            and _sha(reviewer) == value["reviewer_token_sha256"],
+            "PilotOidcReviewerPlanInvalid",
+        )
+    if "meter_token_sha256" in value:
+        hashes = value["meter_token_sha256"]
+        _check(
+            value["namespace"] == REVIEWER_NAMESPACE
+            and isinstance(hashes, dict)
+            and set(hashes) == set(METER_SUBJECTS),
+            "PilotOidcMeterPlanInvalid",
+        )
+        for role in METER_SUBJECTS:
+            raw = read_private(directory / (role + "-publisher.token"), maximum=MAX_PRIVATE)
+            _check(_sha(raw) == hashes[role], "PilotOidcMeterPlanInvalid")
     return value, jwks
 
 
 def prepare(args, *, runner=subprocess.run, now=time.time):
+    reviewer_enabled = getattr(args, "include_incident_reviewer", False)
+    meter_enabled = getattr(args, "include_meter_publishers", False)
+    _check(
+        type(meter_enabled) is bool and (not meter_enabled or args.namespace == REVIEWER_NAMESPACE),
+        "PilotOidcMeterPlanInvalid",
+    )
+    _check(
+        type(reviewer_enabled) is bool
+        and (not reviewer_enabled or args.namespace == REVIEWER_NAMESPACE),
+        "PilotOidcReviewerScopeInvalid",
+    )
     _check(
         isinstance(args.namespace, str)
         and NAMESPACE.fullmatch(args.namespace)
@@ -419,7 +463,7 @@ def prepare(args, *, runner=subprocess.run, now=time.time):
             "PilotOidcDeploymentChanged",
         )
         pods = _pods(kube.get(paths["pods"]))
-        ready = [item for item in pods if _ready_pod(item)]
+        ready = [item for item in pods if _ready_pod(item, existing=True)]
         _check(len(pods) == 1 and len(ready) == 1, "PilotOidcPodNotReady")
         pod_owner = _controller(ready[0], "ReplicaSet", "PilotOidcPodOwnerInvalid")
         replicaset_value = kube.get(
@@ -454,6 +498,7 @@ def prepare(args, *, runner=subprocess.run, now=time.time):
 
         operator = token("pilot-operator-subject", "pilot-operator-cli")
         user = token("pilot-user-subject", "pilot-user-cli")
+        reviewer = token(REVIEWER_SUBJECT, "pilot-operator-cli") if reviewer_enabled else None
         pod = ready[0]["metadata"]
         plan = {
             "contract": CONTRACT,
@@ -484,6 +529,15 @@ def prepare(args, *, runner=subprocess.run, now=time.time):
             "user_token_sha256": _sha(user),
             "prepared_at": datetime.now(UTC).isoformat(),
         }
+        if reviewer is not None:
+            plan["reviewer_token_sha256"] = _sha(reviewer)
+            _write_raw_new(output / REVIEWER_TOKEN_FILE, reviewer)
+        if meter_enabled:
+            plan["meter_token_sha256"] = {}
+            for role, subject in METER_SUBJECTS.items():
+                raw = token(subject, "pilot-" + role + "-publisher-cli")
+                plan["meter_token_sha256"][role] = _sha(raw)
+                _write_raw_new(output / (role + "-publisher.token"), raw)
         plan["descriptor_sha256"] = digest(plan)
         _write_raw_new(output / JWKS_FILE, jwks)
         _write_raw_new(output / OPERATOR_TOKEN_FILE, operator)
@@ -596,7 +650,7 @@ def execute(args, *, runner=subprocess.run, now=time.time, sleeper=time.sleep):
             _check(
                 len(pods) == 1
                 and pods[0].get("metadata", {}).get("uid") == plan["old_pod_uid"]
-                and _ready_pod(pods[0]),
+                and _ready_pod(pods[0], existing=True),
                 "PilotOidcPodChanged",
             )
         if args.dry_run:
@@ -735,6 +789,8 @@ def main():
     prepare_parser.add_argument("--issuer", required=True)
     prepare_parser.add_argument("--audience", default="gpu-platform-api")
     prepare_parser.add_argument("--ttl-seconds", type=int, choices=range(300, 3601), default=3600)
+    prepare_parser.add_argument("--include-incident-reviewer", action="store_true")
+    prepare_parser.add_argument("--include-meter-publishers", action="store_true")
     execute_parser = sub.add_parser("execute")
     execute_parser.add_argument("--kubeconfig", type=Path, required=True)
     execute_parser.add_argument("--directory", type=Path, required=True)

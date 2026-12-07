@@ -33,12 +33,31 @@ def timestamp(value):
 
 
 def registration(value):
-    shape(value, "registration")
+    if isinstance(value, dict) and "dra_public_key" in value:
+        scoped = "serving_scope" in value
+        shape(
+            value,
+            "registration dra_public_key serving_scope"
+            if scoped
+            else "registration dra_public_key",
+        )
+        if scoped:
+            shape(value["serving_scope"], "deployment_id scope_id")
+            for identifier in value["serving_scope"].values():
+                uuid(identifier)
+        sha(value["dra_public_key"])
+    else:
+        shape(value, "registration")
     r = value["registration"]
     shape(
         r,
         "source_id epoch revision profile build_digest public_key principal scope authority_binding devices capabilities revoked",
     )
+    if "dra_public_key" in value:
+        check(
+            value["dra_public_key"] != r["public_key"],
+            "IndependentDRASignerRequired",
+        )
     shape(r["scope"], "cluster_uid node_uid boot_id")
     check(
         r["profile"] == "allocation-authority-v1"
@@ -93,7 +112,8 @@ def allocation(a, registered, observed_at):
 def snapshot(value, registered):
     shape(
         value,
-        "schema session_id sequence previous_hash observed_at allocation accounting_eligible release_verified execution_enabled",
+        "schema session_id sequence previous_hash observed_at allocation accounting_eligible release_verified execution_enabled"
+        + (" dra" if "dra_public_key" in registered else ""),
     )
     check(value["schema"] == "allocation-authority-snapshot-v1")
     uuid(value["session_id"])
@@ -103,6 +123,10 @@ def snapshot(value, registered):
     for flag in ("accounting_eligible", "release_verified", "execution_enabled"):
         check(value[flag] is False, "AuthorityEscalation")
     allocation(value["allocation"], registered, value["observed_at"])
+    if "dra_public_key" in registered:
+        from gpu_platform_evidence.dra_claim import verify_snapshot_proof
+
+        verify_snapshot_proof(value, registered["dra_public_key"])
     check(len(canonical(value)) <= MAX_BYTES)
 
 

@@ -304,7 +304,11 @@ def test_worker_registers_only_on_internal_port_after_cuda_startup(monkeypatch):
 
     monkeypatch.setattr(app, "servers", servers)
     monkeypatch.setattr(app, "post", post)
-    monkeypatch.setattr(app.threading, "Thread", lambda target, **_: SimpleNamespace(start=target))
+    monkeypatch.setattr(
+        app.threading,
+        "Thread",
+        lambda target, args=(), **_: SimpleNamespace(start=lambda: target(*args)),
+    )
     with pytest.raises(KeyboardInterrupt):
         app.main()
     assert events == [
@@ -369,11 +373,17 @@ def test_existing_product_https_backend_can_call_validation_program(pair, tls_ma
             "ca_file": str(ca),
             "ca_sha256": ca_hash,
             "tls_server_name": "engine.unit.internal",
+            "readiness_path": "/health/ready",
         },
         lambda _: dict(witness),
     )
     try:
+        with pytest.raises(ValueError, match="not ready"):
+            backend.invocation_witness(group)
+        assert pair.calls == []
         assert pair.register()[0] == 200
+        assert backend.invocation_witness(group) == witness
+        assert pair.calls == []
         value = backend.complete(
             group,
             str(uuid4()),

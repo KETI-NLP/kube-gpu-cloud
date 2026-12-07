@@ -4,6 +4,21 @@ from gpu_platform_contracts.planning import DraftError
 from gpu_platform_contracts.workload_bindings import WorkloadBinding
 
 
+def claim_template(binding):
+    budget = binding.scope_resource_budget
+    return budget.claim_template if budget else None
+
+
+def claim_references(binding):
+    template = claim_template(binding)
+    if template is None:
+        return {}, {}
+    return (
+        {"resourceClaims": [{"name": "gpu", "resourceClaimTemplateName": template.name}]},
+        {"claims": [{"name": "gpu"}]},
+    )
+
+
 def pod_quantities(binding: WorkloadBinding, *, cpu: int, memory: int, gpu: int) -> dict[str, str]:
     if not (
         type(cpu) is int
@@ -28,4 +43,8 @@ def pod_quantities(binding: WorkloadBinding, *, cpu: int, memory: int, gpu: int)
             and 2 * gpu <= budget.resources.gpu
         ):
             raise DraftError("ServingScopeResourceBudgetExceeded", ("binding",))
+    if claim_template(binding):
+        if gpu != 1:
+            raise DraftError("ServingDRAFullGPURequired", ("binding",))
+        del quantities["nvidia.com/gpu"]
     return quantities

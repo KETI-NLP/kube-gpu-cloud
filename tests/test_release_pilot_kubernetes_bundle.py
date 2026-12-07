@@ -160,6 +160,24 @@ def arguments(tmp_path, manifest):
     )
 
 
+def test_explicit_control_node_places_all_pilot_services_and_jobs(tmp_path, manifest):
+    args = arguments(tmp_path, manifest)
+    args.control_node = "control-2.example.test"
+    receipt = render(args)
+    assert receipt["node_name"] == args.control_node
+    pod_owners = {
+        item["metadata"]["name"]: item["spec"]["template"]["spec"]
+        for filename in receipt["phases"]
+        for item in load(tmp_path / "bundle" / filename)["items"]
+        if item["kind"] in {"Deployment", "StatefulSet", "Job"}
+    }
+    assert {"gpu-platform-api", "pilot-oidc", "postgres"} <= set(pod_owners)
+    assert {spec["nodeName"] for spec in pod_owners.values()} == {args.control_node}
+    assert next(v for v in pod_owners["postgres"]["volumes"] if "persistentVolumeClaim" in v)[
+        "persistentVolumeClaim"
+    ] == {"claimName": "postgres-data"}
+
+
 def test_independent_current_release_has_bound_labels_and_separate_private_identity(
     tmp_path, manifest
 ):

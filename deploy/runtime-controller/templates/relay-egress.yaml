@@ -1,0 +1,24 @@
+{{- with .Values.relayEgress }}
+{{- if ne (len .) 2 }}{{ fail "relayEgress requires the two selected IPv4 relay endpoints" }}{{ end }}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ $.Release.Name }}-relay-egress
+spec:
+  podSelector:
+    matchLabels:
+      gpu-platform.dev/relay-client: {{ $.Release.Name | quote }}
+  policyTypes: [Egress]
+  egress:
+  {{- $seen := dict }}
+  {{- range . }}
+    {{- if not (and (kindIs "map" .) (eq (len .) 2) (hasKey . "address") (hasKey . "port")) }}{{ fail "relay requires an address and port" }}{{ end }}
+    {{- $parts := splitList "." .address }}
+    {{- if or (ne (len $parts) 4) (hasKey $seen .address) }}{{ fail "expected distinct IPv4 relay addresses" }}{{ end }}
+    {{- $_ := set $seen .address true }}
+    {{- range $parts }}{{ if or (not (regexMatch "^(0|[1-9][0-9]{0,2})$" .)) (gt (int .) 255) }}{{ fail "invalid IPv4 relay address" }}{{ end }}{{ end }}
+    {{- if not (and (regexMatch "^[1-9][0-9]{0,4}$" (toString .port)) (le (int .port) 65535)) }}{{ fail "invalid relay TCP port" }}{{ end }}
+    - to: [{ipBlock: {cidr: {{ printf "%s/32" .address | quote }}}}]
+      ports: [{protocol: TCP, port: {{ int .port }}}]
+  {{- end }}
+{{- end }}

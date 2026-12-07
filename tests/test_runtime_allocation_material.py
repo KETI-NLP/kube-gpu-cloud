@@ -42,6 +42,44 @@ def files(pinned):
     return {f.name: f.read_bytes() for f in Path(pinned["directory"]).iterdir()}
 
 
+def test_enrolled_volume_after_device_renumbering(declared):
+    pinned = material.prepare(declared)["material"]
+    _, request, _ = material._load(pinned)
+    path = Path(pinned["directory"]) / material.NAME
+    manifest = json.loads(path.read_bytes())
+    for field in ("parent_pin", "directory_pin"):
+        manifest[field]["device"] += 1
+        pinned[field] = manifest[field].copy()
+    path.write_bytes(canonical(manifest))
+    pinned["manifest_sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+    with pytest.raises(ValueError):
+        material._load(pinned)
+    receipt = hashlib.sha256(canonical(request)).hexdigest()
+    assert material._load(pinned, enrolled_volume_request_sha256=receipt)[1] == request
+    with pytest.raises(ValueError):
+        material._load(pinned, enrolled_volume_request_sha256="0" * 64)
+    pinned["directory_pin"]["inode"] += 1
+    with pytest.raises(ValueError):
+        material._load(pinned, enrolled_volume_request_sha256=receipt)
+
+
+@pytest.mark.parametrize("scoped", [False, True])
+def test_driver_public_key_is_bound_to_allocation_source_registration(declared, scoped):
+    driver_key = "12" * 32
+    declared["registration"]["dra_public_key"] = driver_key
+    if scoped:
+        declared["registration"]["serving_scope"] = dict(
+            deployment_id=str(uuid4()), scope_id=str(uuid4())
+        )
+    prepared = material.prepare(declared)
+    registered, request, _ = material._load(prepared["material"])
+    if scoped:
+        assert registered["serving_scope"] == declared["registration"]["serving_scope"]
+    assert registered["dra_public_key"] == driver_key
+    assert registered["registration"]["public_key"] != driver_key
+    assert request["values"]["registration"] == registered
+
+
 def test_fresh_private_material_reopens_without_network_or_native_grant(declared):
     result = material.prepare(declared)
     pinned = result["material"]
@@ -489,3 +527,35 @@ def test_management_reuses_real_pinned_tls_host_sni_without_redirect(tls_origin)
     with pytest.raises(RuntimeError, match="Authority HTTP 302"):
         remote.register_source({"TEST": True}, 0, "TEST-cas")
     assert len(state["requests"]) == 2
+
+
+def test_scoped_enrollment_replay_retains_material_and_rejects_changed_input(declared, tmp_path):
+    from runpy import run_path
+
+    prepare_request = run_path(
+        str(
+            Path(__file__).resolve().parents[1]
+            / "deploy/nvidia-dra-allocator/enrollment/prepare.py"
+        )
+    )["prepare_request"]
+    request = {k: declared[k] for k in ("project_id", "registration", "reason")}
+    request["node"] = "worker-one"
+    request["registration"].update(
+        dra_public_key="24" * 32,
+        serving_scope=dict(deployment_id=str(uuid4()), scope_id=str(uuid4())),
+    )
+    boot = request["registration"]["registration"]["scope"]["boot_id"]
+    parent = tmp_path / "custody"
+    with pytest.raises(ValueError, match="NodeIdentityChanged"):
+        prepare_request(request, parent, boot, "worker-two")
+    assert not parent.exists()
+    first = prepare_request(request, parent, boot, request["node"])
+    assert first == prepare_request(request, parent, boot, request["node"])
+    (leaf,) = parent.iterdir()
+    assert (leaf / "private.key").read_bytes().hex() not in canonical(first).decode()
+    assert (leaf / "source.token").read_text() not in canonical(first).decode()
+    changed = copy.deepcopy(request)
+    changed["registration"]["serving_scope"]["scope_id"] = str(uuid4())
+    with pytest.raises(ValueError, match="OriginalRegistrationChanged"):
+        prepare_request(changed, parent, boot, request["node"])
+    assert first == prepare_request(request, parent, boot, request["node"])

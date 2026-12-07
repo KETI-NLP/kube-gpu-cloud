@@ -15,6 +15,253 @@ from scripts.runtime_first_kubelet import submitted_members
 from scripts.runtime_operator_credentials import BootstrapIssuer
 
 
+@pytest.mark.parametrize("fault", [None, "new-job", "wrong-review", "wrong-owner", "wrong-result"])
+def test_native_operator_resolves_only_the_reviewed_dispatch_pair(monkeypatch, fault):
+    from scripts import runtime_node_identity
+
+    uid = str(uuid4())
+    name = "gp-start-dispatch-" + "a" * 16
+    job = {"name": name, "uid": uid}
+    review = {"name": "review", "uid": str(uuid4())}
+    rows = {n: {"node_uid": n, "reporter_pod_uid": "input-" + n} for n in ("a", "b")}
+    refs = {n: "service-" + n for n in rows}
+    requests = {n: {"sender_pod_uid": ref} for n, ref in refs.items()}
+    plan = json.dumps({"starter": {"subject": "system:serviceaccount:ns:starter"}})
+    delivery = dict(
+        review=review if fault != "wrong-review" else {},
+        bootstrapRuntime="node-preparation",
+        pods={n: {"uid": r["reporter_pod_uid"]} for n, r in rows.items()},
+    )
+    end = dict(
+        exitCode=0,
+        message=json.dumps(
+            dict(
+                state="NodeStartRequestsReceived",
+                service_pods=refs,
+                requests=requests if fault != "wrong-result" else {},
+            )
+        ),
+    )
+    pod = dict(
+        metadata={
+            "ownerReferences": [
+                dict(
+                    kind="Job",
+                    controller=True,
+                    name=name,
+                    uid=uid if fault != "wrong-owner" else str(uuid4()),
+                )
+            ]
+        },
+        spec={
+            "serviceAccountName": "starter",
+            "volumes": [{"name": "plan", "configMap": {"name": name}}],
+        },
+        status={
+            "phase": "Succeeded",
+            "containerStatuses": [dict(name="review", restartCount=0, state={"terminated": end})],
+        },
+    )
+    base = "/api/v1/namespaces/ns"
+    objects = {
+        "/apis/batch/v1/namespaces/ns/jobs/" + name: dict(
+            metadata=dict(
+                name=name,
+                namespace="ns",
+                uid=uid if fault != "new-job" else str(uuid4()),
+                annotations={
+                    "meta.helm.sh/release-name": "gp-runtime-controller",
+                    "meta.helm.sh/release-namespace": "ns",
+                },
+            ),
+            status=dict(succeeded=1),
+            spec=dict(backoffLimit=0),
+        ),
+        base + "/configmaps/" + name: dict(
+            metadata={},
+            immutable=True,
+            data={"plan.json": plan, "dispatch.json": json.dumps(delivery)},
+        ),
+        base + "/configmaps/review": dict(
+            metadata=review, immutable=True, data={"plan.json": plan}
+        ),
+        base + "/pods?labelSelector=batch.kubernetes.io%2Fcontroller-uid%3D" + uid: {
+            "items": [pod]
+        },
+    }
+
+    def read(get, namespace, reports, service_pods, clock):
+        assert namespace == "ns" and reports == rows and service_pods == refs
+        return requests
+
+    monkeypatch.setattr(runtime_node_identity, "read_node_start_requests", read)
+    args = objects.__getitem__, "ns", rows, job, review, lambda: datetime.now(UTC)
+    if fault:
+        with pytest.raises(ValueError):
+            tool.read_dispatched_node_starts(*args)
+    else:
+        assert tool.read_dispatched_node_starts(*args) == requests
+
+
+@pytest.mark.parametrize("prepared", [False, True])
+def test_node_preparation_preserves_the_executor_bootstrap_guard(monkeypatch, prepared):
+    view = {"deployment_id": "d", "profile_id": "p", "revision": 2}
+    placement = {**view, "active": True, "profile": {"deployment_id": "d"}}
+    gateway = SimpleNamespace(user_serving_placement=lambda *_: placement)
+    monkeypatch.setattr(tool, "check_placement", lambda *_: None)
+    checks = []
+    terminal = tool.Terminal(
+        None,
+        None,
+        gateway,
+        None,
+        view,
+        None,
+        None,
+        require_preparation=prepared,
+        preparation=lambda profile: checks.append(("preparation", profile)),
+        executor_access=lambda: checks.append(("legacy", None)),
+    )
+    terminal.step("preflight")
+    assert checks == ([("preparation", placement["profile"])] if prepared else []) + [
+        ("legacy", None)
+    ]
+
+
+def test_kubelet_runtime_waits_for_the_exact_pilot_endpoint(monkeypatch):
+    target = {"node": "worker-1", "node_uid": str(uuid4()), "boot_id": str(uuid4())}
+    listener = "/var/lib/gpu-platform/runtime-pilot-" + "a" * 32 + "/state/k-" + "b" * 16 + ".sock"
+    endpoints = iter(["unix:///run/k3s/containerd/containerd.sock", "unix://" + listener])
+    requests = []
+
+    def read(path):
+        requests.append(path)
+        if path.endswith("/configz"):
+            return {"kubeletconfig": {"containerRuntimeEndpoint": next(endpoints)}}
+        return {
+            "metadata": {"uid": target["node_uid"]},
+            "status": {
+                "nodeInfo": {"bootID": target["boot_id"]},
+                "conditions": [{"type": "Ready", "status": "True"}],
+            },
+        }
+
+    monkeypatch.setattr(tool, "sleep", lambda _: None)
+    assert tool.wait_kubelet_runtime(read, target, listener)
+    assert requests == [
+        "/api/v1/nodes/worker-1/proxy/configz",
+        "/api/v1/nodes/worker-1/proxy/configz",
+        "/api/v1/nodes/worker-1",
+    ]
+
+
+@pytest.mark.parametrize(
+    "failure", [None, "runtime-node", "terminating", "wrong-service-uid", "missing-node"]
+)
+def test_helm_control_path_checks_current_service_backends_before_reservation(failure):
+    service_uid = str(uuid4())
+    services = []
+
+    def read(path):
+        namespace = path.split("/namespaces/", 1)[1].split("/", 1)[0]
+        name = path.rsplit("/", 1)[1].rsplit("%3D", 1)[-1]
+        if "/services/" in path:
+            services.append((namespace, name))
+            return {
+                "kind": "Service",
+                "metadata": {"namespace": namespace, "name": name, "uid": service_uid},
+                "spec": {},
+            }
+        affected = name == "postgres"
+        node = "control-2"
+        if affected and failure == "runtime-node":
+            node = "worker-1"
+        if affected and failure == "missing-node":
+            node = None
+        return {
+            "kind": "EndpointSliceList",
+            "metadata": {},
+            "items": [
+                {
+                    "metadata": {
+                        "namespace": namespace,
+                        "labels": {"kubernetes.io/service-name": name},
+                        "ownerReferences": [
+                            {
+                                "kind": "Service",
+                                "name": name,
+                                "uid": str(uuid4())
+                                if affected and failure == "wrong-service-uid"
+                                else service_uid,
+                            }
+                        ],
+                    },
+                    "endpoints": [
+                        {
+                            "nodeName": node,
+                            "conditions": {
+                                "ready": True,
+                                "terminating": affected and failure == "terminating",
+                            },
+                        }
+                    ],
+                }
+            ],
+        }
+
+    def preflight():
+        tool.check_control_services(read, "product", "gateway", {"worker-1", "worker-2"})
+
+    if failure is None:
+        preflight()
+        assert services == [
+            ("product", "gpu-platform-api"),
+            ("product", "pilot-oidc"),
+            ("product", "postgres"),
+            ("gateway", "gpu-platform-api"),
+        ]
+        return
+
+    terminal = tool.Terminal(None, None, None, None, None, None, None, control_ready=preflight)
+    with pytest.raises(tool.ControlServiceUnavailableForTransition, match="product/postgres"):
+        terminal.step("admit")
+    assert terminal.driver is None
+
+
+def test_node_owned_start_publishes_after_replay_without_issuing_bootstrap(monkeypatch):
+    calls = []
+
+    def observe(action):
+        assert action == "observe-s1"
+        calls.append("observe")
+        return {"ready": ["left", "right"]}
+
+    session = SimpleNamespace(
+        node_owned_start=True,
+        terminal_step=observe,
+        original_s1_reports=lambda: calls.append("replay") or {"pair": 1},
+    )
+    terminal = tool.Terminal(
+        session,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        publish_s1=lambda reports: calls.append(("publish", reports)),
+    )
+    step = terminal.step
+    monkeypatch.setattr(
+        terminal,
+        "step",
+        lambda action: calls.append("preflight") if action == "preflight" else step(action),
+    )
+    terminal.start(lambda action, _: calls.append(action))
+    assert calls == ["preflight", "observe", "replay", ("publish", {"pair": 1}), "observe-s1"]
+    assert terminal.driver is None
+
+
 def test_start_admits_once_after_both_s1s_and_keeps_same_progress(monkeypatch):
     terminal = tool.Terminal(None, None, None, None, None, None, None)
     calls, reported = [], []
@@ -43,6 +290,7 @@ def test_start_admits_once_after_both_s1s_and_keeps_same_progress(monkeypatch):
         calls
         == reported
         == [
+            "preflight",
             "authenticate",
             "authenticate",
             "bootstrap",
@@ -81,7 +329,49 @@ def test_start_stops_before_admission_on_unconfirmed_s1(monkeypatch, fault):
     else:
         terminal.start(lambda *_: None)
     reads = tool.S1_READ_LIMIT if fault == "pending" else 1
-    assert calls == ["authenticate", "authenticate", "bootstrap"] + ["observe-s1"] * reads
+    assert (
+        calls == ["preflight", "authenticate", "authenticate", "bootstrap"] + ["observe-s1"] * reads
+    )
+
+
+@pytest.mark.parametrize("manual", [False, True])
+def test_controller_reads_quarantine_before_opening_a_host_session(manual):
+    calls = []
+    deployment, profile = str(uuid4()), str(uuid4())
+
+    def placement(deployment_id, profile_id):
+        assert (deployment_id, profile_id) == (deployment, profile)
+        return dict(deployment_id=deployment, profile_id=profile, active=True, generation=7)
+
+    def quarantined(*args):
+        assert args == (deployment, profile, 1, 7)
+        calls.append("read")
+        raise tool.ApiError(409, "ServingIncidentQuarantined", "fixture")
+
+    gateway = SimpleNamespace(
+        user_serving_placement=placement, check_user_serving_placement=quarantined
+    )
+    session = SimpleNamespace(
+        node_owned_start=False, terminal_step=lambda _: pytest.fail("host session opened")
+    )
+    terminal = tool.Terminal(
+        session,
+        None,
+        SimpleNamespace(),
+        None,
+        dict(deployment_id=deployment, profile_id=profile, revision=2),
+        None,
+        None,
+        placement_operator=gateway,
+    )
+
+    with pytest.raises(tool.ApiError, match="ServingIncidentQuarantined"):
+        if manual:
+            terminal.step("authenticate")
+        else:
+            terminal.start(lambda *_: pytest.fail("unexpected successful operation"))
+    assert calls == ["read"]
+    assert terminal.driver is None and not terminal.start_attempted
 
 
 @pytest.fixture
@@ -373,6 +663,25 @@ def test_void_rollback_keeps_the_operator_terminal_open(monkeypatch, capsys):
     assert '"action": "rollback"' in capsys.readouterr().out
 
 
+@pytest.mark.parametrize("code", ["ServingIncidentQuarantined", "CreditExposureUncertain"])
+def test_operator_reports_admission_denial_without_exposing_the_api_message(
+    monkeypatch, capsys, code
+):
+    def rejected(_report):
+        raise tool.ApiError(409, code, "private fixture message")
+
+    terminal = SimpleNamespace(start=rejected, step=lambda _: None)
+    monkeypatch.setattr(tool.sys, "stdin", io.StringIO("start\nexit\n"))
+    monkeypatch.setattr(tool, "private", lambda *_a: b'{"host_relays":{}}')
+    monkeypatch.setattr(tool, "check_ca", lambda raw, _: raw)
+    monkeypatch.setattr(tool, "configured", lambda *a: terminal)
+    args = ["--config", "/TEST/conf", "--config-sha256", "a" * 64, "--directory", "/TEST/output"]
+    assert tool.main(args + ["--stdin"]) == 0
+    output = capsys.readouterr().out
+    assert f'"state": "{code}"' in output
+    assert "private fixture message" not in output
+
+
 def test_terminal_operating_payloads_are_explicit_and_replies_are_not_printed(monkeypatch, capsys):
     class Tty(io.StringIO):
         def isatty(self):
@@ -427,3 +736,387 @@ def test_admission_network_only_translates_policy_patch_in_current_namespaces():
         (("GET", "/api/v1/namespaces/workload"), {}),
         (("PATCH", current, patch), {"patch": True}),
     ]
+
+
+def test_executor_token_cannot_fill_an_absent_node_credential(issuance):
+    issuance.issuer.bootstrap = None
+    with pytest.raises(ValueError, match="NodeOwnedBootstrapRequired"):
+        issuance.issuer(issuance.placement, issuance.executor)
+    assert issuance.requests == []
+
+
+@pytest.mark.parametrize("wrong_uid,allowed", [(True, True), (False, False), (False, True)])
+def test_bootstrap_access_uses_actual_subject_and_uid(wrong_uid, allowed):
+    from scripts.runtime_operator_credentials import ExecutorBootstrapAccessDenied, review_executor
+
+    def post(path, body):
+        if path.endswith("/selfsubjectreviews"):
+            return {
+                "status": {
+                    "userInfo": {
+                        "username": "scope-account",
+                        "uid": "foreign" if wrong_uid else "original",
+                    }
+                }
+            }
+        assert path.endswith("/selfsubjectaccessreviews")
+        assert body["spec"]["resourceAttributes"] == {
+            "namespace": "system",
+            "verb": "create",
+            "resource": "pods",
+        }
+        return {"spec": body["spec"], "status": {"allowed": allowed}}
+
+    if wrong_uid:
+        with pytest.raises(ValueError) as error:
+            review_executor(post, "scope-account", "original", "system")
+        assert not isinstance(error.value, ExecutorBootstrapAccessDenied)
+        return
+    with pytest.raises(ExecutorBootstrapAccessDenied) as error:
+        review_executor(post, "scope-account", "original", "system")
+    assert error.value.diagnostic() == {
+        "state": "BootstrapIdentityConflict",
+        "namespace": "system",
+        "resource": "pods",
+        "verb": "create",
+        "executor_allowed": allowed,
+        "bootstrap_requires": True,
+        "native_executor_requires": False,
+    }
+
+
+@pytest.mark.parametrize(
+    "fault", [None, "privileged", "no-read", "can-patch", "can-update", "review-error"]
+)
+def test_executor_checks_under_separate_node_preparation(fault):
+    from scripts.runtime_operator_credentials import review_executor
+
+    def post(path, body):
+        if path.endswith("selfsubjectreviews"):
+            return {"status": {"userInfo": {"username": "executor", "uid": "user-uid"}}}
+        attrs = body["spec"]["resourceAttributes"]
+        allowed = {
+            "create": fault == "privileged",
+            "get": fault != "no-read",
+            "update": fault == "can-update",
+            "patch": fault == "can-patch",
+        }[attrs["verb"]]
+        if attrs["resource"] == "configmaps":
+            assert attrs["name"] == "gp-s1-batch"
+        return {
+            "spec": body["spec"],
+            "status": {
+                "allowed": allowed,
+                "evaluationError": "unknown" if fault == "review-error" else "",
+            },
+        }
+
+    if fault:
+        with pytest.raises(ValueError):
+            review_executor(post, "executor", "user-uid", "product", s1_name="gp-s1-batch")
+    else:
+        result = review_executor(post, "executor", "user-uid", "product", s1_name="gp-s1-batch")
+        assert result["uid"] == "user-uid" and result["system_pod_create"] is False
+
+
+@pytest.mark.parametrize("publication", ["PendingOriginal", "OriginalPairPublished", "unexpected"])
+def test_node_owned_start_uses_current_publication(monkeypatch, publication):
+    terminal = tool.Terminal(
+        SimpleNamespace(node_owned_start=True),
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        require_preparation=True,
+    )
+    steps = []
+
+    def step(action):
+        steps.append(action)
+        return (
+            {"node_preparation": {"publication_state": publication}}
+            if action == "preflight"
+            else {"state": "done"}
+        )
+
+    monkeypatch.setattr(terminal, "step", step)
+    if publication == "unexpected":
+        with pytest.raises(ValueError):
+            terminal.start(lambda *_: None)
+        assert steps == ["preflight"]
+        return
+    terminal.start(lambda *_: None)
+    with pytest.raises(ValueError):
+        terminal.start(lambda *_: None)
+    assert steps == [
+        "preflight",
+        *(["prepare-hosts"] if publication == "PendingOriginal" else []),
+        "observe-s1",
+    ]
+
+
+def test_node_start_hands_off_the_published_pair_and_rechecks_before_admit(monkeypatch):
+    receipt = {"request_uid": "r", "result_sha256": "a" * 64}
+    calls = []
+
+    def handoff(publication, verify):
+        assert verify() == {"state": "OriginalPairPublished", **receipt}
+        assert publication == receipt
+        calls.append("handoff")
+        return {"state": "OriginalPairRetained"}
+
+    session = SimpleNamespace(
+        node_owned_start=True,
+        bootstrap_may_have_sent=True,
+        terminal_step=lambda action: {"ready": ["left", "right"]},
+        original_s1_reports=lambda: {"original": 1},
+        handoff_prepared_pair=handoff,
+        driver_for_admission=lambda: (_ for _ in ()).throw(tool.NodeSessionExecutionUnavailable()),
+    )
+    terminal = tool.Terminal(
+        session,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        publish_s1=lambda _: receipt,
+        verify_published=lambda: {"state": "OriginalPairPublished", **receipt},
+    )
+    step = terminal.step
+    monkeypatch.setattr(
+        terminal, "step", lambda action: {} if action == "preflight" else step(action)
+    )
+    events = []
+    terminal.start(lambda action, _: events.append(action))
+    assert events == ["observe-s1", "handoff"]
+    with pytest.raises(tool.NodeSessionExecutionUnavailable):
+        terminal.step("admit")
+    assert calls == ["handoff", "handoff"] and terminal.driver is None
+
+
+@pytest.mark.parametrize("failure", ["observe-s1", "handoff"])
+def test_pre_admission_failure_closes_the_original_preparations(monkeypatch, failure):
+    session = SimpleNamespace(node_owned_start=True, bootstrap_may_have_sent=True)
+    terminal = tool.Terminal(
+        session,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        require_preparation=True,
+        verify_published=lambda: None,
+    )
+    calls = []
+
+    def step(action):
+        calls.append(action)
+        if action == failure:
+            raise ValueError("placement expired")
+        return {
+            "preflight": {"node_preparation": {"publication_state": "PendingOriginal"}},
+            "prepare-hosts": {"state": "ReviewedHostsPrepared"},
+            "observe-s1": {"ready": ["a", "b"]},
+            "close-hosts": {"a": {"exit_code": 0}, "b": {"exit_code": 0}},
+        }[action]
+
+    monkeypatch.setattr(terminal, "step", step)
+    reported = {}
+    with pytest.raises(ValueError, match="placement expired"):
+        terminal.start(reported.__setitem__)
+    assert calls[-2:] == [failure, "close-hosts"]
+    assert reported["close-hosts"] == {"a": {"exit_code": 0}, "b": {"exit_code": 0}}
+    assert terminal.driver is None and "admit" not in calls
+
+
+@pytest.mark.parametrize("requested", ["https://10.0.0.3:6443", "https://10.40.0.1:443"])
+def test_managed_observer_uses_named_service_without_slice_list(requested):
+    def read(path):
+        assert path == "/api/v1/namespaces/default/services/kubernetes"
+        return {
+            "kind": "Service",
+            "metadata": {"name": "kubernetes", "namespace": "default"},
+            "spec": {"clusterIP": "10.40.0.1", "ports": [{"name": "https", "port": 443}]},
+        }
+
+    control = {"address": "10.0.0.3", "port": 6443}
+    assert tool.managed_observer_endpoint(read, requested, control) == "https://10.40.0.1:443"
+    with pytest.raises(ValueError):
+        tool.managed_observer_endpoint(read, "https://10.0.0.4:6443", control)
+
+
+def test_insufficient_credit_stops_before_host_preparation(monkeypatch):
+    view = {"deployment_id": "batch", "revision": 2}
+    owner = SimpleNamespace(
+        serving_deployment=lambda _: {
+            "id": "batch",
+            "state": "Draft",
+            "revision": 1,
+            "owner_id": "owner",
+        },
+        preflight_serving=lambda _: {
+            "deployment_id": "batch",
+            "revision": 1,
+            "owner_id": "owner",
+            "credit": {"binding": False, "fits": False, "reason": "CreditInsufficient"},
+            "quota": {"fits": True},
+            "known_policy_checks_pass": False,
+            "admission_ready": False,
+            "reservation_created": False,
+            "execution_enabled": False,
+        },
+    )
+    session = SimpleNamespace(node_owned_start=True)
+    terminal = tool.Terminal(
+        session,
+        owner,
+        None,
+        None,
+        view,
+        None,
+        None,
+        require_preparation=True,
+        executor_access=lambda: {},
+    )
+    step = terminal.step
+    monkeypatch.setattr(
+        terminal,
+        "step",
+        lambda action: (
+            {"node_preparation": {"publication_state": "PendingOriginal"}}
+            if action == "preflight"
+            else step(action)
+        ),
+    )
+    records = []
+    terminal.start(lambda action, result: records.append((action, result)))
+    assert records[-1] == (
+        "prepare-hosts",
+        {
+            "state": "ServingBudgetDenied",
+            "credit_reason": "CreditInsufficient",
+            "quota_reason": None,
+            "reservation_created": False,
+        },
+    )
+
+
+def test_managed_admission_patch_binds_policy_uid_and_resource_version():
+    from uuid import uuid4
+
+    uid = str(uuid4())
+    calls = []
+    kube = SimpleNamespace(
+        get=lambda path: {"path": path},
+        _run=lambda args, *, body: calls.append((args, body)) or b'{"kind":"NetworkPolicy"}',
+    )
+    net = tool.ManagedAdmissionNetwork(
+        kube, "work", "gateway", {"network_policy": {"name": "first", "uid": uid}}
+    )
+    path = "/apis/networking.k8s.io/v1/namespaces/work/networkpolicies/first"
+    headers = {"Content-Type": "application/json-patch+json"}
+    patch = [
+        {"op": "test", "path": "/metadata/uid", "value": uid},
+        {"op": "test", "path": "/metadata/resourceVersion", "value": "17"},
+        {"op": "replace", "path": "/spec", "value": {}},
+    ]
+    assert net.request("GET", path) == {"path": path}
+    assert net.request("PATCH", path, json=patch, headers=headers)["kind"] == "NetworkPolicy"
+    for other_path, other_patch in (
+        (path + "2", patch),
+        (path, patch[1:]),
+        (path, [dict(patch[0], value=str(uuid4())), *patch[1:]]),
+    ):
+        with pytest.raises(ValueError):
+            net.request("PATCH", other_path, json=other_patch, headers=headers)
+    assert len(calls) == 1 and json.loads(calls[0][1]) == patch
+
+
+@pytest.mark.parametrize(
+    "status",
+    [
+        {"allowed": True},
+        {"allowed": False},
+        {"allowed": True, "evaluationError": "incomplete"},
+    ],
+)
+def test_controller_checks_named_policy_write_before_admission(status):
+    import json
+    from uuid import uuid4
+
+    names = []
+
+    def request(args, *, body):
+        assert args == [
+            "create",
+            "--raw",
+            "/apis/authorization.k8s.io/v1/selfsubjectaccessreviews",
+            "-f",
+            "-",
+        ]
+        record = json.loads(body)
+        attributes = record["spec"]["resourceAttributes"]
+        assert attributes["group"] == "networking.k8s.io"
+        assert attributes["resource"] == "networkpolicies" and attributes["verb"] == "patch"
+        names.append((attributes["namespace"], attributes["name"]))
+        return json.dumps(dict(record, status=status)).encode()
+
+    network = tool.ManagedAdmissionNetwork(
+        SimpleNamespace(_run=request),
+        "work",
+        "gateway",
+        {
+            key: {"name": name, "uid": str(uuid4())}
+            for key, name in [
+                ("network_policy", "network"),
+                ("gateway_policy", "engine"),
+                ("client_policy", "client"),
+            ]
+        },
+    )
+    if status == {"allowed": True}:
+        network.verify_patch_access()
+        assert names == [("work", "network"), ("work", "engine"), ("gateway", "client")]
+    else:
+        with pytest.raises(ValueError):
+            network.verify_patch_access()
+        assert names == [("work", "network")]
+
+
+def test_managed_admission_keeps_gateway_and_central_observation_clients_separate():
+    from unittest.mock import Mock
+
+    gateway, central, driver = Mock(), Mock(), Mock()
+    session = SimpleNamespace(
+        node_owned_start=True,
+        nvidia_driver=lambda *_: driver,
+        handoff_prepared_pair=lambda *_: None,
+    )
+    terminal = tool.Terminal(
+        session,
+        SimpleNamespace(user_serving_spec=lambda _: {"draft": {}}),
+        gateway,
+        Mock(),
+        dict(
+            deployment_id="deployment",
+            profile_id="profile",
+            revision=2,
+            runtime={"runtime_class": {"handler": "nvidia"}},
+        ),
+        dict(keys={}, policy={}, route_pins={}, policy_hashes={}),
+        Mock(),
+        placement_operator=gateway,
+        observation_operator=central,
+        verify_published=Mock(),
+        read_lws=Mock(),
+    )
+    terminal.s1_publication = {"state": "OriginalPairPublished"}
+    terminal.step("admit")
+    args, kwargs = driver.request_admission.call_args
+    assert args[1] is gateway
+    assert kwargs["observation_operator"] is central

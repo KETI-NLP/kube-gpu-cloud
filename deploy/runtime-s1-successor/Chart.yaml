@@ -1,0 +1,4 @@
+apiVersion: v2
+name: runtime-s1-successor
+version: 0.1.0
+description: A dedicated pre-reservation S1 request for a new approved workspace

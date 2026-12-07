@@ -1,0 +1,38 @@
+{
+  "observed_at": "2026-12-03T10:58:49.628362+00:00",
+  "verification_release": "gp-metering-check",
+  "helm_revision": 7,
+  "namespace": "gpu-platform-pilot-system-v0201",
+  "suspended_controller_job": "gp-metering-check-controller-a9a11120e0d8",
+  "verified_module_sha256": "425b7beebef9e66e56e6080f24dd1930e8e63465d8c6f96d880df14572aa6a8c",
+  "helm_test": {
+    "uid": "52b1942e-ec62-40e5-8a52-afabeded3d24",
+    "pod_uid": "b666cd28-d516-46e8-8f29-34c419cff658",
+    "node": "workstation2",
+    "exit_code": 0
+  },
+  "local_controller_tests": 28,
+  "enabled_rbac_checked_with_fixture_lookups": true,
+  "nodes": {
+    "spark-6bd6": {
+      "ready": true,
+      "nvidia_allocatable": "1"
+    },
+    "workstation1": {
+      "ready": true,
+      "nvidia_allocatable": "1"
+    }
+  },
+  "incident": {
+    "checked_at": "2026-12-03T10:58:30.454654+00:00",
+    "state": "AwaitingFencing",
+    "blocked": true,
+    "release": false,
+    "held": "1020",
+    "finalized": "0",
+    "review_blocker": "IncidentOriginalOperatingHistoryRequired"
+  },
+  "node_selection_enabled_on_live_gpu": false,
+  "new_lws_executed": false,
+  "actual_usage_settled": false
+}

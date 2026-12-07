@@ -242,7 +242,7 @@ class CreditManagement:
             (actor.tenant_id, project, full, actor.id, *(after or ()), limit),
         ).fetchall()
 
-    def capacity(self, actor, project, needed, start):
+    def capacity(self, actor, project, needed, start, *, serving=False):
         # One repeatable-read snapshot supplied by the application. No buckets are materialized.
         from gpu_platform.adapters.postgres.credit_execution import CreditExecution
 
@@ -287,5 +287,7 @@ class CreditManagement:
         return {
             "account_fits": account_fits,
             "scopes": scopes,
-            "exposure_blocked": execution.uncertain(actor.tenant_id),
+            "exposure_blocked": execution.uncertain(
+                actor.tenant_id, serving_project=project if serving else None
+            ),
         }

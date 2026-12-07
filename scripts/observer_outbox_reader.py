@@ -28,7 +28,9 @@ def check(value):
 
 
 class ObserverOutboxReader:
-    def __init__(self, kubernetes, api, journal, registered, url, token, ca, ca_sha256):
+    def __init__(
+        self, kubernetes, api, journal, registered, url, token, ca, ca_sha256, *, relay_files=None
+    ):
         check(type(ca) is bytes and hashlib.sha256(ca).hexdigest() == ca_sha256)
         check(
             type(token) is str and 0 < len(token) <= 16384 and all(32 < ord(c) < 127 for c in token)
@@ -41,10 +43,25 @@ class ObserverOutboxReader:
         self.url, self.token, self.ca, self.ca_sha256 = url, token, ca, ca_sha256
         self.code = inspect.getsource(publisher)
         self.publisher = None
+        self.relay_files = relay_files
+        self.relay_files_pin = id(relay_files)
         self.pid = os.getpid()
 
     def _owner(self):
         check(self.pid == os.getpid())  # Before inherited SQLite/transport locks or exec.
+        check(id(self.relay_files) == self.relay_files_pin)
+        if self.relay_files is not None:
+            check(self.relay_files.journal is self.journal and self.relay_files.api is self.api)
+
+    def _observe_ready(self, head):
+        if self.relay_files is not None:
+            return self.relay_files.observe_ready(head)
+        return lifecycle.observe_session_ready(
+            self.api,
+            self.journal,
+            expected_subject=self.journal.header["expected_subject"],
+            expected_event_head=head,
+        )
 
     def bind_publisher(self, api, journal):
         self._owner()
@@ -68,22 +85,12 @@ class ObserverOutboxReader:
         check(type(published) is bool and canonical(self.registered) == self.registration_pin)
         check(self.code == inspect.getsource(publisher))
         head = self.journal.snapshot()["event_head"]
-        before = lifecycle.observe_session_ready(
-            self.api,
-            self.journal,
-            expected_subject=self.journal.header["expected_subject"],
-            expected_event_head=head,
-        )
+        before = self._observe_ready(head)
         check(before["observer_ready"] and not before["terminal_observed"])
         if published:
             self.initialized(session, sequence, head_hash)
         result = self._read_original(before, session, sequence, head_hash, published=published)
-        after = lifecycle.observe_session_ready(
-            self.api,
-            self.journal,
-            expected_subject=self.journal.header["expected_subject"],
-            expected_event_head=head,
-        )
+        after = self._observe_ready(head)
         check(before == after and self.journal.snapshot()["event_head"] == head)
         return result
 
@@ -124,6 +131,45 @@ class ObserverOutboxReader:
         check(type(published) is bool and canonical(self.registered) == self.registration_pin)
         check(self.code == inspect.getsource(publisher))
         check(before["observer_ready"] and not before["terminal_observed"])
+        if self.relay_files is None:
+            result = self._read_via_exec(before, session, sequence, head_hash, published=published)
+        else:
+            result = self.relay_files.read_relay(
+                "prefix",
+                ready_sha256=before["ready_receipt_sha256"],
+                plan_sha256=before["socket_plan_sha256"],
+                published=published,
+                token=self.token if published else None,
+            )
+            check(type(result) is dict)
+        check(
+            all(
+                result.get(k) == value
+                for k, value in dict(
+                    source_id=self.registered["registration"]["source_id"],
+                    epoch=self.registered["registration"]["epoch"],
+                    session_id=session,
+                    sequence=sequence,
+                    head_hash=head_hash,
+                    uploaded=0,
+                    local_ACK_writes=0,
+                    source_private_key_read=False,
+                    observer_closed=False,
+                    accounting_eligible=False,
+                    execution_enabled=False,
+                ).items()
+            )
+        )
+        check(
+            type(result.get("initialized_prefix_current")) is bool
+            and type(result.get("synchronized_prefix_current")) is bool
+        )
+        check(type(result.get("uploaded")) is int and type(result.get("local_ACK_writes")) is int)
+        check(canonical(self.registered) == self.registration_pin)
+        self._owner()
+        return copy.deepcopy(result)
+
+    def _read_via_exec(self, before, session, sequence, head_hash, *, published):
         item = self.journal.plan[lifecycle.SESSION_INDEX]
         lifecycle._authority(
             self.api,
@@ -210,33 +256,7 @@ print(json.dumps(result))
             body=canonical(wire),
         )
         check(type(raw) is bytes and 0 < len(raw) <= 32768)
-        result = _unique_json(raw, "ObserverReaderResponseInvalid")
-        check(
-            all(
-                result.get(k) == value
-                for k, value in dict(
-                    source_id=self.registered["registration"]["source_id"],
-                    epoch=self.registered["registration"]["epoch"],
-                    session_id=session,
-                    sequence=sequence,
-                    head_hash=head_hash,
-                    uploaded=0,
-                    local_ACK_writes=0,
-                    source_private_key_read=False,
-                    observer_closed=False,
-                    accounting_eligible=False,
-                    execution_enabled=False,
-                ).items()
-            )
-        )
-        check(
-            type(result.get("initialized_prefix_current")) is bool
-            and type(result.get("synchronized_prefix_current")) is bool
-        )
-        check(type(result.get("uploaded")) is int and type(result.get("local_ACK_writes")) is int)
-        check(canonical(self.registered) == self.registration_pin)
-        self._owner()
-        return copy.deepcopy(result)
+        return _unique_json(raw, "ObserverReaderResponseInvalid")
 
     def initialized(self, session, sequence, head_hash):
         return self.read(session, sequence, head_hash, published=False)

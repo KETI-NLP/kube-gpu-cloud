@@ -6,7 +6,7 @@ from datetime import datetime, timedelta
 from gpu_platform_contracts.planning import DraftError, canonical
 from gpu_platform_contracts.serving_command import watchdog_argv
 from gpu_platform_contracts.serving_gateway import TLS_ROOT, serving_gateway_binding
-from gpu_platform_contracts.serving_resources import pod_quantities
+from gpu_platform_contracts.serving_resources import claim_references, pod_quantities
 from gpu_platform_contracts.user_serving import UserServingDraft, serving_plan
 from gpu_platform_contracts.workload_bindings import SecretBinding, StorageBinding, WorkloadBinding
 from gpu_platform_contracts.workloads import PolicySnapshot
@@ -238,6 +238,7 @@ def compile_user_group(group, draft, policy, runtime, *, now, gateway=None):
                 )
             )
         resources = pod_resources(s, b)
+        pod_claims, container_claims = claim_references(b)
         command = watchdog_argv(d, b, node.rank)
         container = {
             "name": "engine",
@@ -247,7 +248,11 @@ def compile_user_group(group, draft, policy, runtime, *, now, gateway=None):
             "args": [literal(a) for a in command[4:]],
             "workingDir": s.working_directory,
             "env": env,
-            "resources": {"requests": dict(resources), "limits": dict(resources)},
+            "resources": {
+                "requests": dict(resources),
+                "limits": dict(resources),
+                **container_claims,
+            },
             "volumeMounts": mounts,
             "securityContext": {
                 "privileged": False,
@@ -272,6 +277,7 @@ def compile_user_group(group, draft, policy, runtime, *, now, gateway=None):
                     },
                 },
                 "spec": {
+                    **pod_claims,
                     "restartPolicy": "Always",
                     "schedulerName": "volcano",
                     "serviceAccountName": b.service_account.name,

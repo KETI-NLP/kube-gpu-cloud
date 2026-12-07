@@ -6,7 +6,7 @@ build-backend = "hatchling.build"
 name = "gpu-platform-cli"
 version = "0.1.0"
 requires-python = ">=3.12,<3.13"
-dependencies = ["gpu-platform-client", "gpu-platform-contracts", "pydantic>=2.12,<3", "typer>=0.21,<1"]
+dependencies = ["gpu-platform-client", "gpu-platform-contracts", "gpu-platform-evidence", "pydantic>=2.12,<3", "typer>=0.21,<1"]
 
 [project.scripts]
 gpuctl = "gpu_platform_cli.main:app"

@@ -1,6 +1,70 @@
 # 공용 GPU 플랫폼 현재 개발 상태
 
-## 현재 — 2026-11-18 Helm 호스트 설치와 kubelet 교체 검증
+## 2026-12-07 첫 팀 배포판 실환경 검증 완료
+
+| 단계 | 확인한 결과 | 비고 |
+|---|---|---|
+| `1f2b89c1` 재입장 및 보류 보존 | 보존된 두 GPU 취소 서명(`LWS UID 243cfc30`, 사고 `6ebc157f`)으로 독립 재입장 심사(`83bd3129-c756-45fa-afd6-60b509c2ed7c`) 완료. 기존 4건의 사고 보류 합계 **4,080 µC**(`Unknown`, `finalized=0`) 전후 무변경 보존. | 공식 사고 처분 전까지 임의 해제 없음. |
+| 계측기 준비 Job HTTP 422 수정 | `deploy/runtime-observer-installer/templates/workload-access.yaml`에서 Kubernetes v1.35 `ValidatingAdmissionPolicy`의 `paramKind`를 `v1/PodTemplate` 앵커(`gp-meter-s1-<requestUID>`)로 전환(`parameterNotFoundAction: Deny`, `failurePolicy: Fail` 및 노드 SA Pod/Job 생성 권한 0 유지). `installer-network.yaml`에 Canal post-DNAT API egress 규칙 추가, `scripts/verify_meter_workload_gate.py`로 설치 SA 허용/거절 사전 검증 및 실환경 HTTP 422 0건 입증. | 예약 생성 전 사전 검증 단계로 통합. |
+| 단일 LWS GPU 실행·반환·정산 | 승인된 단일 LWS(`deployment_id: ca477f70-784d-4583-b2a2-84a043a3d893`, `group_id: e81b1335-8d6c-4c45-9877-547da6068da3`, `LWS UID: 4a7be4f5-220a-4519-bd6d-71081e8c4885`)에서 예약 전 S1 두 건 재조회 일치(`99c8fa18`, `sha256: 7d9f8139...`), 양 노드(`workstation1` amd64 + `spark-6bd6` arm64) GPU 참여 및 계산 결과 **`9.0`**(`invocation_id: 9567848b`), 정상 종료, 두 노드 DRA 반환 서명(`19cbe337`, `2a2eda8c`), 실측 시간 비영 원장 차감(`470.919s` -> `471 µC`, `550.736s` -> `551 µC`, 합계 **`1,022 µC`**, 누적 `3,398 µC`), 잔여 예약·보류 해제(`settlement_id: e91eaa24`, `Settled`, `release_verified=true`, `reserved.gpu=0`), 중복 보고 재전송 멱등성(중복 차감 0) 입증. | 임시 쿼터·정책·드라이버·VAPBinding·관측기·게이트웨이·OIDC·퇴역 PVC 전량 원복 완료. |
+| 다중 노드 학습·사용자 CLI·장애 복구 | 같은 클러스터에서 Volcano 2노드 학습(`dec07a1002`: `weight=1.75`, `2.625` 정확 일치, SDK 진행률/ETA·공식 CLI 검증) 및 장애/취소/타임아웃/에이전트 재시작 매트릭스(`dec07b2003`) 통과. 실환경 파일럿 공식 CLI(`whoami`, `serving`, `credit`, `quota`, `usage`), 역할 경계/정책 차단 거절, `AccessLease` 생명주기(`43825422`: `Requested -> Approved -> Revoked`), `gpu-platform-worker` 실 Pod 재시작 무중복 차감 확인. | `GET /api/v1/credit/entries`의 `IncidentDisposition` 스키마 수정 반영. |
+| 백업·격리 복원 및 운영 문서 | 실운영 `postgres-0`(`gpu_platform_pilot`) `pg_dump -Fc`(`6,426,477` bytes, `1.553s`) -> 격리 일회용 `/tmp` PostgreSQL 복원(`4.070s`) 전 항목 100% 일치(보존 DB 미접촉). 운영·사용자 가이드 및 지원 매트릭스([first-team-release-operations.md](first-team-release-operations.md)) 작성. | 후보 커밋 고정 및 전체 회귀 검증 완료. |
+
+## 2026-12-01 첫 배포판 진행 상황
+
+| 단계 | 확인한 결과 | 남은 수용 기준 |
+|---|---|---|
+| 사고 복구 | 원래 사고를 공식 종결하고 GPU 예약 2개와 보류 예산 180µC를 해제했다. 이후 사고 `c1f0e275`도 공식 종결했다. | 같은 GPU의 정상 재사용과 실사용량 차감은 P1에서 확인한다. |
+| P1 실제 GPU 실행·반환·정산 | Spark와 workstation1에서 노드별 준비 요청을 검증했다. 이전 파일럿에서는 양쪽 S1과 같은 LWS의 두 멤버 연결까지 관측했다. | 현재 권한 분리 경로에서 예약 전 S1 두 건, 동일 실행의 GPU 계산·사용량 관측·종료·장치 반환·비영 정산, 지원 다중 노드 학습·추론과 장애 시험이 남았다. |
+| P2 같은 설치의 사용자 여정 | API·CLI와 사용자·운영자 역할이 있다. | 다른 운영자가 배포물과 문서로 초기 구성, 사용자 등록, 제출, 조회, 중지, 정산까지 재현해야 한다. |
+| P3 출시 후보 검증 | 파일럿 복구 기록과 부분 회귀 결과가 있다. | 고정 후보로 업그레이드와 장애 복구, 실사용 원장 백업·복원, 전체 회귀를 통과해야 한다. |
+
+`db5774bb`에서는 승인된 준비 요청을 원래 S1 저널에 연결하는 함수를 구현했다. 로컬에서는 다른 작업 구역이나 Pod의 요청을 저널 생성 전에 거절하고, 같은 소유자가 재요청하면 동일한 S1 바이트를 돌려주며, 승인이 만료되면 재전달을 거절하는 것을 검증했다. 커널 핸들은 로컬 시험용 입력을 사용했다. 관련 회귀 208건이 통과했다.
+
+12월 1일 18:28 KST 기준 중앙 컨트롤러 Helm 리비전 58이 workstation2의 설치 시험을 통과했다. Spark와 workstation1에서 비특권 준비 프로세스가 살아 있는 동안 같은 Pod의 두 번째 컨테이너가 준비 요청을 전달했다. Kubernetes API에서 두 Pod의 UID와 준비 프로세스 실행 상태, 전달 컨테이너의 종료 코드 0을 대조했다. 두 Job 모두 종료됐다. 이 시험은 짧은 시험 승인과 CPU 이미지 검사를 사용했다.
+
+12월 1일 19:03 KST에 실제 배치 `db5774bb`의 새 작업 구역 `207bfeaf`에서 컨트롤러가 `NodeStartRequestsReceived`를 기록했다. 배치 위치는 세대 5다. Spark와 workstation1에서 각각 원래 준비 프로세스가 살아 있는 동안 두 요청을 재조회했고, Pod UID와 이미지 측정값이 모두 일치했다. Helm 리비전 61의 운영자 코드는 dispatch Job의 이름과 UID로 두 원래 Pod를 찾아 응답을 대조한다. 관련 회귀 109건과 workstation2의 Helm 설치 테스트가 통과했다.
+
+19:08 KST에 두 준비 Pod는 설정된 시간 제한으로 종료됐고 재시작은 0회였다. 구역은 `Ready`, 배치는 `Draft`, 예약은 0건이다. 중앙 S1 요청에는 `request.json`만 있었고 LWS는 0개였다. 현재 네이티브 실행기는 최초 S1 생성 전에 별도의 bootstrap·운영자·작업 자격을 사용한다. 다음 구현 대상은 노드가 자기 자격으로 승인된 시도 하나를 설치된 실행기에 전달하고, 그 실행기가 원래 런타임 핸들을 보유한 채 S1을 생성하는 경로다. 동일 LWS의 GPU 실행·종료·반환·실사용량 정산은 미검증이다.
+
+19:28 KST에 Spark와 workstation1의 비특권 Helm Job이 각각 실제 자식 프로세스에서 OCI 이미지를 검사하고 원래 프로세스 핸들을 보유한 채 준비 요청을 전달한 뒤 정상 종료했다. 검증은 짧은 시험 승인으로 수행했다. 로컬 회귀 70건에는 같은 자식에 대한 반복 조회, 자식이 종료된 뒤의 응답 거절, 시도 재사용 거절이 포함된다. 제품 배치의 최초 S1을 생성하려면 설치된 호스트 실행기가 해당 시도에서 kubelet과 CRI 피어의 원래 핸들을 확보하고, 권한이 분리된 컨트롤러가 그 세션을 이어받아 실행을 제어해야 한다.
+
+19:47 KST에 중앙 컨트롤러(Helm 리비전 62)와 두 노드의 호스트 실행기(리비전 20) 배포를 확인했다. 중앙 Helm 테스트가 통과했고, 두 설치 Job이 보고한 실행기 SHA-256이 각 노드의 배포값과 일치했다. 두 노드 모두 같은 boot ID로 Ready였고 kubelet의 CRI 주소는 `unix:///run/k3s/containerd/containerd.sock`이었다. 새 경로는 사전 조사에서 얻은 소켓 inode를 최초 S1과 재조회에서 대조한다. 관련 로컬 회귀 165건이 통과했다.
+
+제품 API에서 배치는 `Draft`, 예약은 0건, 작업 구역은 `Ready`였다. 중앙 S1 원본은 0/2건이고 구역의 LWS는 0개였다. 이전 두 노드의 승인 입력은 만료됐다. 노드 준비 요청을 최초 호스트 세션 생성으로 연결하고, 컨트롤러가 그 두 세션을 유지한 채 예약과 실행을 시작하는 부분이 남아 있다.
+
+[원래 사고의 공식 종결](../evidence/development-incident-disposition-2026-11-06.json) · [이전 LWS와 kubelet 교체 시험](../evidence/kubernetes-host-relay-2026-11-18.json)
+
+## 2026-11-30 노드 준비 계정 분리
+
+Spark와 workstation1에서 Helm 준비 Job을 각각 자기 Pod에 연결된 ServiceAccount로 실행했다.
+중앙 검증 함수는 두 Job의 원래 소유자·종료 결과, 노드의 현재 boot ID, 지정 RuntimeClass의
+UID와 handler, 각 노드의 GPU allocatable 1개를 확인했다. 별도 실행 계정은 지정된 S1 요청을
+읽을 수 있었고 해당 요청의 patch/update 및 시스템 Pod 생성은 거절됐다. 시험용 릴리스와
+네임스페이스는 회수했다. workstation2에서 대기 중인 컨트롤러를 Helm 리비전 10으로 배포했고
+설치 시험과 관련 로컬 회귀 196개가 통과했다.
+
+준비 Job은 GPU를 할당받지 않는다. 실제 제품 배치로 진행하려면 원래 노드 세션이 S1을 생성해
+예약 전에 전달해야 한다. 기존 릴레이의 공용 토큰 대체 경로는 제거했다.
+11월 27일 배치는 만료됐고 중앙 API의 사용자·운영자 인증 조회는 각각 HTTP 401을 반환했다.
+새 LWS의 실행·종료·반환·실사용량 정산은 아직 검증되지 않았다.
+
+## 2026-11-27 개발 클러스터 검증
+
+사고 `c1f0e275`의 공식 상태는 `ResolvedOperatorBorneUnmeasured`이며 예약과 Credit 보류가 해제됐다.
+workstation2에서 중앙 검증 컨트롤러 Helm 리비전 9의 설치 시험이 통과했다.
+두 노드의 조회 릴리스 리비전은 4다. 배치 `0fede9c1`의 실행 계정으로 실제 API에서
+자기 S1 요청을 읽었고, 다른 요청 읽기·자기 요청 쓰기·시스템 Pod 생성 권한은 모두 거절됐다.
+배치 상태 조회 결과는 `PendingOriginal`이며 해당 네임스페이스의 LWS는 0개였다.
+
+현재 Helm 릴레이가 하나의 계정을 노드 준비와 사용자 실행 양쪽에 전달한다.
+전자는 시스템 Pod 생성 권한을 요구하고 후자는 동일 권한을 거부하도록 검증한다.
+다음 구현 대상은 설치된 서비스가 자체 신원으로 배치별 준비 요청을 처리하고,
+원래 두 세션의 S1 영수증을 중앙에 전달하는 경로다.
+새 LWS의 실제 GPU 실행·종료·반환·사용량 정산 및 후속 P2/P3 수용은 남아 있다.
+관련 회귀 184개가 통과했다.
+
+## 2026-11-18 Helm 호스트 설치와 kubelet 교체 검증
 
 `gp-runtime-host`로 Spark와 workstation1에 systemd 소켓을 설치했다. GPU 없이 한 노드씩
 kubelet을 교체했고, 양쪽에서 같은 소켓과 원래 자식 PID가 유지됐다. 두 노드의 Ready와

@@ -1,0 +1,35 @@
+{
+  "checked_at": "2026-12-03T11:09:23.533157+00:00",
+  "helm_release": "gp-dra-original-check",
+  "driver_fixture": "driver-v0.5.1.json",
+  "mode": "cpu-fixture",
+  "results": {
+    "spark-6bd6": {
+      "pod_uid": "bc355943-65c5-4717-b87b-a9e72d7ea47c",
+      "job_uid": "219e0072-6768-4466-9ccd-ff314f88fa0c",
+      "opened_sha256": "fec14244f159f22bec6d16e71465a588bc25ae4066794968da6dd6a5e5d921e1",
+      "closed_sha256": "273337740071a36a5e7964268b35098662d4550af7242639977b1f9863aaf6a3"
+    },
+    "workstation1": {
+      "pod_uid": "1ffb93ee-f403-4b38-8f06-0a678d5f0a7a",
+      "job_uid": "0eca27b4-0be5-4da6-8fe1-8049df12c12e",
+      "opened_sha256": "fec14244f159f22bec6d16e71465a588bc25ae4066794968da6dd6a5e5d921e1",
+      "closed_sha256": "273337740071a36a5e7964268b35098662d4550af7242639977b1f9863aaf6a3"
+    }
+  },
+  "incident": {
+    "checked_at": "2026-12-03T11:02:08.320286+00:00",
+    "state": "AwaitingFencing",
+    "blocked": true,
+    "release": false,
+    "held": "1020",
+    "finalized": "0",
+    "review_blocker": "IncidentOriginalOperatingHistoryRequired"
+  },
+  "live_gpu_test": false,
+  "actual_usage_settled": false,
+  "checks_passed": 41,
+  "package_sha256": "0264d99a831af835321a25d4e76cc58cc10eb79a90ec2f89f69c7d07847043b7",
+  "temporary_release_removed": true,
+  "workload_integration_active": false
+}

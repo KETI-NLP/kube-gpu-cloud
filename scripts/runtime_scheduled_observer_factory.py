@@ -16,7 +16,10 @@ from datetime import UTC, datetime
 from pathlib import Path
 from uuid import uuid4
 
-from gpu_platform_agent.nri_prospective_registration import prepare_prospective_registration
+from gpu_platform_agent.nri_prospective_registration import (
+    compact_install_ids,
+    prepare_prospective_registration,
+)
 from gpu_platform_client.observations import ObservationClient
 from gpu_platform_evidence import canonical, digest
 
@@ -81,18 +84,7 @@ def admission_manifest(directory, group):
     return route["manifest_sha256"]
 
 
-@dataclass
-class PreparedObservationNode:
-    api: object
-    journal: object
-    registered: dict
-    publisher: object
-    reads: LiveObservationReads
-    registration_api: ObservationClient
-    directory: Path
-    values: dict
-    key: str
-
+class RegistrationOperations:
     def __post_init__(self):
         self.pid = os.getpid()
         self.pin = canonical((self.values, self.key, self.registered))
@@ -192,6 +184,28 @@ class PreparedObservationNode:
         self._register()
 
 
+@dataclass
+class ScheduledRegistration(RegistrationOperations):
+    registered: dict
+    registration_api: ObservationClient
+    directory: Path
+    values: dict
+    key: str
+
+
+@dataclass
+class PreparedObservationNode(RegistrationOperations):
+    api: object
+    journal: object
+    registered: dict
+    publisher: object
+    reads: LiveObservationReads
+    registration_api: ObservationClient
+    directory: Path
+    values: dict
+    key: str
+
+
 class ScheduledObserverFactory:
     def __init__(
         self,
@@ -208,6 +222,8 @@ class ScheduledObserverFactory:
         ca_sha256,
         *,
         support_capacity=None,
+        observer_relay=None,
+        s1_request_uid=None,
     ):
         from scripts.runtime_support_capacity import OriginalSupportCapacity
 
@@ -226,6 +242,8 @@ class ScheduledObserverFactory:
         self.product = copy.deepcopy(product)
         self.ca, self.ca_sha256 = ca, ca_sha256
         self.support_capacity = support_capacity
+        self.observer_relay = observer_relay
+        self.s1_request_uid = s1_request_uid
         self.pid = os.getpid()
         self.built = set()
         self.retained = {}
@@ -247,6 +265,8 @@ class ScheduledObserverFactory:
             id(self.registration_api),
             id(self.kubernetes),
             id(self.support_capacity),
+            id(self.observer_relay),
+            self.s1_request_uid,
             canonical(cfg),
             canonical(self.product),
             hashlib.sha256(self.ca).hexdigest(),
@@ -282,7 +302,9 @@ class ScheduledObserverFactory:
                     == target["node"]
                 )
             renderer.verify_host_impact_receipt(
-                cfg["host_impact_file"], target_file=cfg["target_file"]
+                cfg["host_impact_file"],
+                target_file=cfg["target_file"],
+                **({"host_inputs_sha": cfg["host_inputs_sha"]} if "host_inputs_sha" in cfg else {}),
             )
             if getattr(cfg["api"], "scope_verified", False) is True:
                 before = nri._target_snapshot(cfg["api"], target, cfg["runtime"])
@@ -305,6 +327,12 @@ class ScheduledObserverFactory:
         self._current()
 
     def build(self, uid, group, pods, boots):
+        return self._build(uid, group, pods, boots, compact=False)
+
+    def build_compact(self, uid, group, pods, boots):
+        return self._build(uid, group, pods, boots, compact=True)
+
+    def _build(self, uid, group, pods, boots, *, compact):
         self._current()
         check(uid in self.nodes and uid not in self.built)
         budget = capture_budget(group, datetime.now(UTC))  # Before any FIRST/key/IO effect.
@@ -342,8 +370,10 @@ class ScheduledObserverFactory:
         root = create_directory(self.directory / uid)
         self.retained[uid] = {"directory": root}
         source = root / "source"
+        ticket = self.s1_request_uid if compact else None
         prepare_prospective_registration(
             source,
+            s1_request_uid=ticket,
             cluster_uid=central["cluster_uid"],
             build_digest=cfg["image_id"].removeprefix("sha256:"),
             principal=f"system:serviceaccount:{target['system_namespace']}:{renderer.observer_service_account(target, renderer.NODE_SCOPED_IDENTITY)}",
@@ -378,7 +408,7 @@ class ScheduledObserverFactory:
             source_directory=source,
             target_file=cfg["target_file"],
             host_impact_file=cfg["host_impact_file"],
-            attempt_id=str(uuid4()),
+            attempt_id=compact_install_ids(ticket, uid)["publisher"] if ticket else str(uuid4()),
             image_ref=cfg["image_ref"],
             image_id=cfg["image_id"],
             api_server=cfg["api_server"],
@@ -386,6 +416,10 @@ class ScheduledObserverFactory:
             identity_profile=renderer.NODE_SCOPED_IDENTITY,
             capture_budget_seconds=budget,
         )
+        if "host_inputs_sha" in cfg:
+            options["host_inputs_sha"] = cfg["host_inputs_sha"]
+        if compact:
+            options["stage_termination_receipt"] = True
         plan = root / "nri-plan"
         renderer.render_plan(plan, **options)
         journal_dir = root / "nri-journal"
@@ -394,6 +428,55 @@ class ScheduledObserverFactory:
             journal_dir, plan, options, self.kubernetes.subject
         )
         self.retained[uid]["nri_journal"] = journal
+        values = dict(
+            project_id=group["project_id"],
+            registration=registered,
+            token_hash=hashlib.sha256(token.encode()).hexdigest(),
+            reason="Original current scheduled user member; prospective NRI observations only",
+        )
+        key = "scheduled-observer-" + registered["registration"]["source_id"]
+        _write_new(root / "registration-request.json", canonical(values), 0o600)
+        _write_new(root / "registration-key.json", canonical(dict(key=key)), 0o600)
+        current = self.owner.serving_group(group["deployment_id"])
+        check(_graph(current, self.read_pods(ns), boots) == expected)
+        check(
+            current["project_id"] == group["project_id"]
+            and current.get("tenant_id") == group.get("tenant_id")
+        )
+        self._current()
+        registration = dict(
+            registered=registered,
+            registration_api=self.registration_api,
+            directory=root,
+            values=values,
+            key=key,
+        )
+        if compact:
+            from scripts.runtime_compact_observer import CompactScheduledSource, compact_plan
+
+            ca_file = root / "product-ca.pem"
+            _write_new(ca_file, self.ca, 0o600)
+            destination = dict(
+                **self.product,
+                ca_file=str(ca_file),
+                ca_sha256=self.ca_sha256,
+                token_file=str(root / "source.token"),
+            )
+            items = compact_plan(options, destination)
+            check(items[:6] == journal.plan[:6])
+            # Private stage input includes the source key and the publisher's ingest token.
+            # Publish the pair index only after both node directories have been built.
+            stage = dict(apiVersion="v1", kind="List", items=items[:-1])
+            _write_new(root / "compact-stage.json", canonical(stage), 0o600)
+            _write_new(
+                root / "compact-options.json",
+                canonical({k: str(v) if isinstance(v, Path) else v for k, v in options.items()}),
+                0o600,
+            )
+            _write_new(root / "compact-destination.json", canonical(destination), 0o600)
+            return CompactScheduledSource(
+                ScheduledRegistration(**registration), items[-1], self.kubernetes, target["node"]
+            )
         pub_target = dict(
             **registered["registration"]["scope"],
             node=target["node"],
@@ -426,10 +509,21 @@ class ScheduledObserverFactory:
             cfg["helper"],
             cfg["prefix"],
             cfg["manifest_sha256"],
+            relay=None
+            if self.observer_relay is None
+            else lambda request: self.observer_relay(uid, request),
         )
         url = "https://gpu-platform-api." + self.product["namespace"] + ".svc.cluster.local:8443"
         outbox = ObserverOutboxReader(
-            self.kubernetes, cfg["api"], journal, registered, url, token, self.ca, self.ca_sha256
+            self.kubernetes,
+            cfg["api"],
+            journal,
+            registered,
+            url,
+            token,
+            self.ca,
+            self.ca_sha256,
+            relay_files=files if self.observer_relay is not None else None,
         )
         link = LivePublisherLink(cfg["publisher_api"], pub_journal, outbox, files)
         link.dry_run()
@@ -442,22 +536,6 @@ class ScheduledObserverFactory:
             link.read_published_prefix,
             read_current_batch=OriginalObservationReadBatch(files, link),
         )
-        values = dict(
-            project_id=group["project_id"],
-            registration=registered,
-            token_hash=hashlib.sha256(token.encode()).hexdigest(),
-            reason="Original current scheduled user member; prospective NRI observations only",
-        )
-        key = "scheduled-observer-" + registered["registration"]["source_id"]
-        _write_new(root / "registration-request.json", canonical(values), 0o600)
-        _write_new(root / "registration-key.json", canonical(dict(key=key)), 0o600)
-        current = self.owner.serving_group(group["deployment_id"])
-        check(_graph(current, self.read_pods(ns), boots) == expected)
-        check(
-            current["project_id"] == group["project_id"]
-            and current.get("tenant_id") == group.get("tenant_id")
-        )
-        self._current()
         return PreparedObservationNode(
-            cfg["api"], journal, registered, link, reads, self.registration_api, root, values, key
+            **registration, api=cfg["api"], journal=journal, publisher=link, reads=reads
         )

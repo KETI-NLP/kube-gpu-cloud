@@ -3,6 +3,8 @@
 import argparse
 import json
 import sqlite3
+import time
+from contextlib import nullcontext
 from pathlib import Path
 from types import ModuleType
 
@@ -35,6 +37,14 @@ def main(argv=None):
             cmd.add_argument("--podresources-socket")
             cmd.add_argument("--nvidia-smi")
             cmd.add_argument("--device-checkpoint")
+            cmd.add_argument(
+                "--watch-checkpoint",
+                action="store_true",
+                help="Sample on checkpoint changes and at the regular interval. "
+                "Mount its containing directory to observe atomic renames.",
+            )
+            cmd.add_argument("--samples", type=int, default=1)
+            cmd.add_argument("--interval-seconds", type=int, default=1)
         if command == "export":
             cmd.add_argument("--output", type=Path, required=True)
     verify = sub.add_parser("verify")
@@ -43,8 +53,41 @@ def main(argv=None):
     verify.add_argument("--trusted-public-key", required=True)
     verify.add_argument("--expected-head", required=True)
     verify.add_argument("--profile", choices=["runtime", "device", "checkpoint"], default="runtime")
+    verify.add_argument("--allocation-responses", action="store_true")
+    handoff = sub.add_parser(
+        "verify-reassignment", help="Compare two signed GPU checkpoint bundles"
+    )
+    handoff.add_argument("--original", type=Path, required=True)
+    handoff.add_argument("--successor", type=Path, required=True)
+    handoff.add_argument(
+        "--pins",
+        type=Path,
+        required=True,
+        help="Independently trusted binding, public_key and head for each bundle",
+    )
     args = parser.parse_args(argv)
+    if args.command == "verify" and args.allocation_responses and args.profile != "checkpoint":
+        parser.error("--allocation-responses requires --profile checkpoint")
+    if args.command == "collect" and (
+        not 1 <= args.samples <= 60
+        or not 1 <= args.interval_seconds <= 60
+        or args.samples > 1
+        and args.profile != "checkpoint"
+    ):
+        parser.error("use 1–60 checkpoint samples and a 1–60 second interval")
+    if args.command == "collect" and args.watch_checkpoint and args.profile != "checkpoint":
+        parser.error("--watch-checkpoint requires --profile checkpoint")
     try:
+        if args.command == "verify-reassignment":
+            from gpu_platform_evidence.checkpoint_observation import verify_reassignment
+
+            receipts = decode_json(private_read(args.pins, 32768), "Checkpoint pins")
+            bundles = [
+                decode_json(private_read(path, MAX_SPOOL + 1048576), "Checkpoint bundle")
+                for path in (args.original, args.successor)
+            ]
+            print(json.dumps(verify_reassignment(*bundles, receipts)))
+            return
         if args.command == "keygen":
             private, public = generate()
             write_new(args.key_file, private.encode() + b"\n")
@@ -62,7 +105,12 @@ def main(argv=None):
             contract = checkpoint_observation
         if args.command == "verify":
             bundle = decode_json(private_read(args.bundle, MAX_SPOOL + 1048576), "Node bundle JSON")
-            result = contract.verify_bundle(
+            replay = (
+                contract.verified_allocation_responses
+                if args.allocation_responses
+                else contract.verify_bundle
+            )
+            result = replay(
                 bundle, binding, args.trusted_public_key, expected_head=args.expected_head
             )
         else:
@@ -87,21 +135,46 @@ def main(argv=None):
                             )
                         with PodResources(args.podresources_socket) as resources:
                             if args.profile == "checkpoint":
+                                from gpu_platform_agent.checkpoint_changes import checkpoint_changes
                                 from gpu_platform_agent.checkpoint_reader import CheckpointReader
                                 from gpu_platform_agent.device_checkpoint_collector import (
                                     collect as collect_checkpoint,
                                 )
+                                from gpu_platform_agent.device_checkpoint_collector import (
+                                    failed,
+                                )
 
                                 if not args.device_checkpoint:
                                     parser.error("checkpoint profile requires --device-checkpoint")
-                                observation = collect_checkpoint(
-                                    binding,
-                                    identity,
-                                    runtime,
-                                    resources,
-                                    NvidiaInventory(args.nvidia_smi),
-                                    CheckpointReader(args.device_checkpoint),
+                                checkpoint = CheckpointReader(args.device_checkpoint)
+                                gpu = NvidiaInventory(args.nvidia_smi)
+
+                                watch = (
+                                    checkpoint_changes(checkpoint.path)
+                                    if args.watch_checkpoint
+                                    else nullcontext(time.sleep)
                                 )
+                                with watch as wait:
+                                    for sample in range(args.samples):
+                                        if sample:
+                                            try:
+                                                wait(args.interval_seconds)
+                                            except OSError:
+                                                now = time.time_ns()
+                                                journal.append(
+                                                    (now, now, failed("SourceUnavailable"))
+                                                )
+                                                raise
+                                        result = journal.append(
+                                            collect_checkpoint(
+                                                binding,
+                                                identity,
+                                                runtime,
+                                                resources,
+                                                gpu,
+                                                checkpoint,
+                                            )
+                                        )
                             else:
                                 observation = collect_devices(
                                     binding,
@@ -112,7 +185,8 @@ def main(argv=None):
                                 )
                     else:
                         observation = collect(binding, identity, runtime)
-                    result = journal.append(observation)
+                    if args.profile != "checkpoint":
+                        result = journal.append(observation)
                 elif args.command == "export":
                     journal.export(args.output)
                     result = {"bundle": str(args.output)}

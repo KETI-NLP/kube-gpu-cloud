@@ -156,12 +156,15 @@ class PairedObservationPreparation:
             )
             result = "ObserverCreated"
         else:
-            value = nri.observe_session_ready(
-                node.api,
-                node.journal,
-                expected_subject=node.journal.header["expected_subject"],
-                expected_event_head=state["event_head"],
-            )
+            if getattr(self.factory, "observer_relay", None) is None:
+                value = nri.observe_session_ready(
+                    node.api,
+                    node.journal,
+                    expected_subject=node.journal.header["expected_subject"],
+                    expected_event_head=state["event_head"],
+                )
+            else:
+                value = node.publisher.read_runtime_ready.observe_ready(state["event_head"])
             if not value["observer_ready"]:
                 return "ObserverPending"
             publisher = node.publisher.journal.snapshot()

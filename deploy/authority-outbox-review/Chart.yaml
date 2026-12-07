@@ -1,0 +1,4 @@
+apiVersion: v2
+name: authority-outbox-review
+description: Verify and relay signed allocation and release records from enrolled node outboxes
+version: 0.2.0

@@ -1,0 +1,5 @@
+apiVersion: v2
+name: gpu-platform-incident-current-access
+description: Exact namespace readback for incident disposition
+type: application
+version: 0.1.0

@@ -27,6 +27,10 @@ def build_values(nodes, runtime_class, image, selected):
         gpu = status.get("allocatable", {}).get(NVIDIA_GPU, "0")
         if arch not in ARCHITECTURES or not re.fullmatch(r"[0-9]+", gpu) or int(gpu) == 0:
             continue
+        handlers = status.get("runtimeHandlers")
+        if runtime_class["handler"] == "nvidia" and handlers is not None:
+            if not any(entry.get("name") == "nvidia" for entry in handlers):
+                continue
         if name in pool:
             raise ValueError("Duplicate Kubernetes node name")
         pool[name] = {"uid": str(UUID(node["metadata"]["uid"])), "architecture": arch}

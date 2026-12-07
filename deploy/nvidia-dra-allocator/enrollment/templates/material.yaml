@@ -1,0 +1,120 @@
+{{- $name := .Release.Name -}}
+{{- $cfg := .Values.request -}}
+{{- $bundle := .Files.Get "source.zip" -}}
+{{- $job := include "gpu-platform.enrollment.inputName" . -}}
+{{- $slotName := "" -}}
+{{- $selector := dict -}}
+{{- with $cfg.enrolled_volume -}}
+{{- $pvc := lookup "v1" "PersistentVolumeClaim" $.Release.Namespace $name -}}
+{{- if not (and $pvc (eq $pvc.metadata.uid .pvc_uid) (not $pvc.metadata.deletionTimestamp) (eq $pvc.status.phase "Bound") (eq $pvc.spec.volumeName .pv_name) (regexMatch "^[a-f0-9]{64}$" .request_sha256)) }}{{ fail "expected enrolled bound claim" }}{{ end -}}
+{{- $pv := lookup "v1" "PersistentVolume" "" .pv_name -}}
+{{- if not (and $pv (not $pv.metadata.deletionTimestamp) (eq $pv.metadata.uid .pv_uid) (eq $pv.spec.claimRef.uid .pvc_uid)) }}{{ fail "expected enrolled persistent volume" }}{{ end -}}
+{{- end -}}
+{{- with $cfg.capture -}}
+{{- if not (and (has .phase (list "prepared" "unprepared")) (regexMatch "^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$" .identity.claimUID) (eq $cfg.node .identity.pool) (eq .api_ca_sha256 (sha256sum $.Values.centralCA)) $cfg.prepare_outbox $cfg.expected_registration_digest) }}{{ fail "enrolled capture scope, phase and API trust required" }}{{ end }}
+{{- $slotName = printf "gp-dra-%s-%s" (ternary "grant" "return" (eq .phase "prepared")) .identity.claimUID -}}
+{{- $slot := lookup "v1" "ConfigMap" $.Release.Namespace $slotName -}}
+{{- if not (and $slot $slot.immutable (eq $slot.metadata.uid .receipt_uid) (eq (sha256sum (index $slot.data "record.json")) .receipt_sha256)) }}{{ fail "sealed writer response changed" }}{{ end }}
+{{- $svc := lookup "v1" "Service" .api_namespace "gpu-platform-api" -}}
+{{- if not (and $svc (eq $svc.metadata.uid .api_service_uid) (eq $svc.spec.clusterIP .api_service_ip) $svc.spec.selector) }}{{ fail "authority API service changed" }}{{ end }}
+{{- $selector = $svc.spec.selector -}}
+{{- end -}}
+{{- if and $bundle (ne (sha256sum $bundle) .Values.archiveSHA256) }}{{ fail "source archive digest mismatch" }}{{ end -}}
+{{- if or (not $cfg.registration.serving_scope) (not $cfg.registration.dra_public_key) (hasKey $cfg.registration.registration "public_key") (not (regexMatch "@sha256:[a-f0-9]{64}$" .Values.image)) }}{{ fail "Scoped enrollment and digest-pinned image required" }}{{ end }}
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: {{ $job }}}
+immutable: true
+data:
+  {{- if $cfg.capture }}
+  central-ca.pem: {{ .Values.centralCA | quote }}
+  {{- end }}
+  {{- if $bundle }}
+  source.sha256: {{ sha256sum $bundle | quote }}
+  {{- end }}
+  registration.json: {{ toJson $cfg | quote }}
+  prepare.py: {{ .Files.Get "prepare.py" | quote }}
+{{- if $bundle }}
+binaryData:
+  source.zip: {{ $bundle | b64enc | quote }}
+{{- end }}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: {{ $name }}}
+spec:
+  accessModes: [ReadWriteOncePod]
+  storageClassName: {{ required "storage class required" .Values.storageClass | quote }}
+  resources: {requests: {storage: 16Mi}}
+---
+apiVersion: batch/v1
+kind: Job
+metadata: {name: {{ $job }}}
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 300
+  template:
+    metadata: {labels: {app.kubernetes.io/instance: {{ $name }}}}
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      restartPolicy: Never
+      nodeSelector: {kubernetes.io/hostname: {{ $cfg.node | quote }}}
+      securityContext: {runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001, fsGroup: 10001, fsGroupChangePolicy: OnRootMismatch, seccompProfile: {type: RuntimeDefault}}
+      initContainers:
+        - name: prepare-directory
+          image: {{ .Values.image | quote }}
+          imagePullPolicy: IfNotPresent
+          command:
+            - python3
+            - -I
+            - -B
+            - -c
+            - |
+              import os
+              p = "/volume/custody"
+              try:
+                  os.mkdir(p, 0o700)
+              except FileExistsError:
+                  pass
+              fd = os.open(p, os.O_DIRECTORY | os.O_NOFOLLOW)
+              assert os.fstat(fd).st_uid == os.getuid()
+              os.fchmod(fd, 0o700)
+              os.close(fd)
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+          resources: {requests: {cpu: 10m, memory: 16Mi}, limits: {cpu: 100m, memory: 48Mi}}
+          volumeMounts: [{name: material, mountPath: /volume}]
+      containers:
+        - name: prepare
+          image: {{ .Values.image | quote }}
+          imagePullPolicy: IfNotPresent
+          command: [python3, -I, -B, /input/prepare.py]
+          env: [{name: NODE_NAME, valueFrom: {fieldRef: {fieldPath: spec.nodeName}}}]
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+          resources: {requests: {cpu: 10m, memory: 32Mi}, limits: {cpu: 250m, memory: 128Mi}}
+          volumeMounts:
+            - {name: input, mountPath: /input, readOnly: true}
+            {{- if $cfg.capture }}
+            - {name: receipt, mountPath: /receipt, readOnly: true}
+            {{- end }}
+            - {name: material, mountPath: /data, subPath: custody}
+      volumes:
+        {{- if $cfg.capture }}
+        - {name: receipt, configMap: {name: {{ $slotName }}}}
+        {{- end }}
+        - {name: input, configMap: {name: {{ $job }}}}
+        - {name: material, persistentVolumeClaim: {claimName: {{ $name }}}}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: {{ $name }}}
+spec:
+  podSelector: {matchLabels: {app.kubernetes.io/instance: {{ $name }}}}
+  policyTypes: [Ingress, Egress]
+  {{- with $cfg.capture }}
+  egress:
+    - to:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: {{ .api_namespace }}}}
+          podSelector: {matchLabels: {{ toJson $selector }}}
+      ports: [{protocol: TCP, port: 8443}]
+  {{- end }}

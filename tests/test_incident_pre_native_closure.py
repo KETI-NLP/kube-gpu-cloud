@@ -143,6 +143,151 @@ def test_bad_positive_terminal_bytes_refuse_before_effect(producer):
     assert not f.calls and state(f)["sequence"] == 0
 
 
+def test_interrupted_exit_is_bound_to_the_exact_incident_and_empty_runtime_cut():
+    holder = dict(
+        unit="gpu-platform-runtime@1-2-0.service",
+        invocation_id="a" * 32,
+        wrapper_pid=100,
+        wrapper_start_ticks=10,
+        worker_pid=101,
+        worker_start_ticks=20,
+        prepared_image_child=None,
+    )
+    boot_id, incident_id, cluster_uid, node_uid, attempt = [str(uuid4()) for _ in range(5)]
+    original = dict(
+        S1_head="1" * 64,
+        S1_metadata_sha256="2" * 64,
+        bootstrap_ready_sha256="3" * 64,
+        native_attempt_id=attempt,
+        original_holder=holder,
+        boot_id=boot_id,
+    )
+    scope = dict(
+        boot_id=boot_id, incident_id=incident_id, cluster_uid=cluster_uid, node_uid=node_uid
+    )
+    binding = dict(**scope, original=original)
+    held = closure.OriginalSystemdHolder.model_validate(holder)
+    ready = dict(
+        originals=dict(
+            actor=dict(boot_id=boot_id, pid=101, parent_pid=100, start_ticks=20, cgroup=held.cgroup)
+        )
+    )
+    groups = ({"cgroup": "/parent"}, {"cgroup": "/parent/creator"})
+    witness = dict(
+        profile=closure.INTERRUPTION_PROFILE,
+        dispatch=dict(
+            **scope,
+            **{k: v for k, v in original.items() if k not in {"boot_id", "original_holder"}},
+            holder=holder,
+            handle_inventory_sha256="4" * 64,
+            host_cut=dict(
+                parent_sha256=digest(groups[0]),
+                creator_sha256=digest(groups[1]),
+                parent_empty=True,
+                creator_absent=True,
+                daemon_log_absent=True,
+                daemon_socket_absent=True,
+            ),
+        ),
+        systemd_exit=closure.systemd_exit_document(held, boot_id),
+    )
+    assert closure.interrupted_exit(witness, binding, ready, groups) == digest(witness)
+    for section, field, value in (
+        ("dispatch", "incident_id", str(uuid4())),
+        ("dispatch", "S1_head", "5" * 64),
+        ("systemd_exit", "original_processes_exited", False),
+    ):
+        forged = copy.deepcopy(witness)
+        forged[section][field] = value
+        with pytest.raises(ValueError):
+            closure.interrupted_exit(forged, binding, ready, groups)
+    forged = copy.deepcopy(witness)
+    forged["dispatch"]["host_cut"]["daemon_log_absent"] = False
+    with pytest.raises(ValueError):
+        closure.interrupted_exit(forged, binding, ready, groups)
+
+
+def test_closed_stream_code_one_needs_matching_original_replies_and_pid1_exit():
+    def wire(value):
+        return canonical(value) + b"\n"
+
+    unit = "gpu-platform-runtime@1-2-0.service"
+    group = r"/system.slice/system-gpu\x2dplatform\x2druntime.slice/" + unit
+    boot = str(uuid4())
+    profile = "gpu-platform-retained-installer-stream/v1"
+    ready = dict(originals=dict(actor=dict(boot_id=boot, cgroup=group, pid=101, parent_pid=100)))
+    ready_raw = wire(ready)
+    ready_sha = hashlib.sha256(ready_raw).hexdigest()
+    launch = dict(
+        boot_id=boot,
+        wrapper_pid=100,
+        automatic_retry=False,
+        credentials_recorded=False,
+        physical_authority=False,
+    )
+    stream = dict(
+        profile=profile,
+        original_wrapper_pid=100,
+        original_child_pid=101,
+        directory_pin=[1, 2, 0, 0o40700],
+        automatic_retry=False,
+        physical_return_or_settlement_authority=False,
+    )
+    terminal = dict(
+        profile=profile,
+        stream_intent_sha256=hashlib.sha256(wire(stream)).hexdigest(),
+        reply_inventory_sha256=hashlib.sha256(wire([ready_sha])).hexdigest(),
+        original_child_exit_code=1,
+        replies=1,
+        response_bytes=len(ready_raw),
+        delivery_lost=False,
+        input_uncertain=False,
+        input_closed=True,
+        physical_return_or_settlement_authority=False,
+    )
+    facts = dict(
+        Id=unit,
+        InvocationID="a" * 32,
+        ActiveState="failed",
+        ControlGroup="",
+        MainPID="0",
+        ExecMainPID="100",
+        ExecMainCode="1",
+        ExecMainStatus="1",
+        ExecMainStartTimestampMonotonic="1000",
+        ExecMainExitTimestampMonotonic="2000",
+        Result="exit-code",
+    )
+    proof = dict(
+        launch_base64=base64.b64encode(wire(launch)).decode(),
+        stream_base64=base64.b64encode(wire(stream)).decode(),
+        terminal_base64=base64.b64encode(wire(terminal)).decode(),
+        reply_sha256=[ready_sha],
+        reply_sizes=[len(ready_raw)],
+        systemd=facts,
+    )
+    assert closure.stream_terminal(proof, ready, ready_sha) == digest(proof)
+    for field, change in (
+        ("ExecMainPID", "102"),
+        ("ExecMainStatus", "0"),
+        ("ActiveState", "active"),
+    ):
+        with pytest.raises(ValueError):
+            closure.stream_terminal(
+                dict(proof, systemd=dict(facts, **{field: change})), ready, ready_sha
+            )
+    for field, change in (
+        ("input_uncertain", True),
+        ("original_child_exit_code", 0),
+        ("physical_return_or_settlement_authority", True),
+    ):
+        raw = base64.b64encode(wire(dict(terminal, **{field: change}))).decode()
+        with pytest.raises(ValueError):
+            closure.stream_terminal(dict(proof, terminal_base64=raw), ready, ready_sha)
+    with pytest.raises(ValueError):
+        closure.stream_terminal(dict(proof, reply_sha256=["f" * 64]), ready, ready_sha)
+
+
 def test_root_drift_after_child_cannot_qualify_and_resume_never_repeats_GPU(producer, monkeypatch):
     f = producer
     child = native.run_child

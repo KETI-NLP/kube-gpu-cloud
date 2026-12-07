@@ -1,0 +1,60 @@
+{{- with .Values.draSelection }}
+{{- $attempt := required "DRA requires the approved execution attempt" .attemptID }}
+{{- $uuid := "^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$" }}
+{{- if or (not (regexMatch $uuid $attempt)) (not $.Values.s1PublicationRequestUID) (ne $.Values.runtimeClass "nvidia") }}{{ fail "DRA selection requires pinned S1 and NVIDIA placement" }}{{ end }}
+{{- $record := required "missing S1 request" (lookup "v1" "ConfigMap" $.Release.Namespace $.Values.requestName) }}
+{{- $request := mustFromJson (index $record.data "request.json") }}
+{{- $work := $.Values.workloadNamespace }}
+{{- $ns := required "missing workspace" (lookup "v1" "Namespace" "" $work) }}
+{{- if or $record.metadata.deletionTimestamp $ns.metadata.deletionTimestamp (ne $record.metadata.uid $.Values.s1PublicationRequestUID) (ne $request.namespace_uid $ns.metadata.uid) (ne $request.scope_id (index $ns.metadata.annotations "gpu-platform.dev/serving-scope")) (ne "dra-v1" (index $ns.metadata.annotations "gpu-platform.dev/pod-resources")) (ne (len $request.nodes) 2) }}{{ fail "DRA workspace or pre-reservation inputs changed" }}{{ end }}
+{{- $manager := printf "gp-runtime-%s-management" (printf "%s/%s" $.Release.Namespace $.Release.Name | sha256sum | trunc 16) }}
+{{- $role := printf "gp-dra-%s" $attempt }}
+{{- $slots := list }}
+{{- range $.Values.nodes }}
+{{- $node := required "DRA node missing" (lookup "v1" "Node" "" .) }}
+{{- if or $node.metadata.deletionTimestamp (not (hasKey $request.nodes $node.metadata.uid)) (ne (index $request.nodes $node.metadata.uid) $node.status.nodeInfo.bootID) }}{{ fail "DRA node or boot changed" }}{{ end }}
+{{- $slot := printf "gp-dra-%s.%s" $attempt $node.metadata.uid }}
+{{- $slots = append $slots $slot }}
+{{- $old := lookup "v1" "ConfigMap" "gpu-operator" $slot }}
+{{- if and $old (or $old.metadata.deletionTimestamp (ne (index $old.metadata.annotations "meta.helm.sh/release-name") $.Release.Name) (ne (index $old.metadata.annotations "meta.helm.sh/release-namespace") $.Release.Namespace) (ne (index $old.metadata.annotations "gpu-platform.dev/serving-scope") $request.scope_id) (ne (index $old.metadata.annotations "gpu-platform.dev/workspace-uid") $ns.metadata.uid) (ne (len $old.data) 1) (not (hasKey $old.data "claim-uid"))) }}{{ fail "DRA selection slot changed" }}{{ end }}
+{{- $uid := "" }}
+{{- if $old }}
+{{- $uid = index $old.data "claim-uid" }}
+{{- if or (and $uid (not (regexMatch $uuid $uid))) (ne (not (empty $uid)) (default false $old.immutable)) }}{{ fail "invalid original DRA selection" }}{{ end }}
+{{- end }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ $slot }}
+  namespace: gpu-operator
+  annotations:
+    gpu-platform.dev/serving-scope: {{ $request.scope_id | quote }}
+    gpu-platform.dev/workspace-uid: {{ $ns.metadata.uid | quote }}
+data: {claim-uid: {{ $uid | quote }}}
+{{- if $uid }}
+immutable: true
+{{- end }}
+{{- end }}
+{{- range $space := list $work "gpu-operator" }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: {{ $role }}, namespace: {{ $space }}}
+rules:
+  {{- if eq $space $work }}
+  - {apiGroups: [resource.k8s.io], resources: [resourceclaimtemplates], resourceNames: [user-serving-full-gpu], verbs: [get]}
+  - {apiGroups: [resource.k8s.io], resources: [resourceclaims], verbs: [get]}
+  - {apiGroups: [apps], resources: [statefulsets], verbs: [get]}
+  - {apiGroups: [""], resources: [pods], verbs: [get]}
+  {{- else }}
+  - {apiGroups: [""], resources: [configmaps], resourceNames: {{ toJson $slots }}, verbs: [get, patch]}
+  {{- end }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: {{ $role }}, namespace: {{ $space }}}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: {{ $role }}}
+subjects: [{kind: ServiceAccount, name: {{ $manager }}, namespace: {{ $.Release.Namespace }}}]
+{{- end }}
+{{- end }}

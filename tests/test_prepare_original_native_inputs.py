@@ -165,6 +165,10 @@ def now(value):
 
 
 def test_full_existing_template_config_assets_and_pair_binding_without_launch(preparation):
+    for node in preparation["nodes"].values():
+        node["first"]["primary_path_pin"] = dict(
+            device=2, inode=12, owner=0, group=0, mode=0o140660
+        )
     before = canonical(preparation)
     # bind_rows legitimately validates existing local SSH/key metadata; no SSH launch.
     result = module.assemble_pair(preparation, observed_at=now(preparation))
@@ -176,6 +180,9 @@ def test_full_existing_template_config_assets_and_pair_binding_without_launch(pr
     for row in result["rows"]:
         v = result["inputs"][row["name"]]
         assert v["stage"] == "/run/gp-original-ssh-stage-" + v["attempt_id"].replace("-", "")
+        assert (
+            v["primary_path_pin"] == preparation["nodes"][row["name"]]["first"]["primary_path_pin"]
+        )
         assert row["expected"]["executor_subject"] == v["executor_subject"]
         assert "native_token" not in v and "operating_tls" not in v
     result["rows"][0]["plan"]["host"] = "192.0.2.99"
@@ -377,3 +384,54 @@ def test_executor_is_explicit_and_never_inferred_from_user_pod_account(preparati
         v["user_runtime"]["service_account"]["name"] == "workload"
         for v in prepared["inputs"].values()
     )
+
+
+@pytest.mark.parametrize(
+    "fault",
+    [None, "foreign-scope", "foreign-archive", "foreign-request", "unexpected-field", "privileged"],
+)
+def test_original_host_accepts_controller_template_only_for_its_review(preparation, fault):
+    from scripts import runtime_reviewed_host_preparation as host_session
+
+    node = next(iter(preparation["nodes"].values()))
+    target, template = node["target"], node["template"]
+    request = dict(
+        namespace_uid=target["trial_namespace_uid"],
+        deployment_id=node["placement"]["deployment_id"],
+        attempt_id=node["attempt_id"],
+    )
+    images = {
+        name: dict(archive=template["execution"][section]["archive"])
+        for name, section in (("sandbox", "sandbox"), ("application", "gpu"))
+    }
+    images["sandbox"]["reference"] = template["execution"]["sandbox"]["reference"]
+    offer = dict(request=request, host_inputs={}, journal_inputs=dict(target=target), images=images)
+    host = {k: target[k] for k in ("boot_id", "cluster_uid", "node_uid")} | dict(
+        prefix=template["prefix"]
+    )
+    executor = dict(
+        subject="system:serviceaccount:" + target["trial_namespace"] + ":executor",
+        uid=node["executor_service_account"]["uid"],
+        s1_name="gp-s1-" + request["deployment_id"],
+        system_pod_create=False,
+    )
+    msg = dict(template=template, executor=executor, request_sha256=host_session.digest(request))
+    offer["execution_input"] = dict(
+        template_sha256=host_session.digest(template), executor=copy.deepcopy(executor)
+    )
+    if fault == "foreign-scope":
+        host["node_uid"] = str(uuid4())
+    elif fault == "foreign-archive":
+        images["application"]["archive"] += ".other"
+    elif fault == "foreign-request":
+        request["attempt_id"] = str(uuid4())
+    elif fault == "unexpected-field":
+        msg["command"] = "unexpected"
+    elif fault == "privileged":
+        executor["system_pod_create"] = True
+    if fault:
+        with pytest.raises(ValueError):
+            host_session.bind_execution_input(msg, offer, host)
+    else:
+        result = host_session.bind_execution_input(msg, offer, host)
+        assert result == template and result is not template

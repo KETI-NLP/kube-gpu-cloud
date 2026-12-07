@@ -14,10 +14,57 @@ from scripts.build_runtime_host_session import worker_source
 from scripts.runtime_original_installer_startup import INSTALLED_CODE_PINS, LAUNCHER
 
 
+def test_temporary_probe_dispatch_binds_incident_and_node(monkeypatch):
+    cluster, node, boot, incident, attempt = (str(uuid4()) for _ in range(5))
+    prefix = "/var/lib/gpu-platform/runtime-pilot-" + "1" * 32
+    manifest, original = "2" * 64, "3" * 64
+    target = dict(
+        prefix=prefix,
+        manifestSHA=manifest,
+        incidentID=incident,
+        probeOriginal={"incidentId": incident},
+        nativeAttemptID=attempt,
+        bootstrapSHA=original,
+        bootID=boot,
+        node="test-node",
+    )
+    scope = dict(
+        cluster_uid=cluster,
+        node_uid=node,
+        boot_id=boot,
+        incident_id=incident,
+        original=dict(
+            native_attempt_id=attempt, bootstrap_ready_sha256=original, node={"name": "test-node"}
+        ),
+    )
+    pins = (prefix, manifest, cluster, node)
+    probe = {"target": target, "scope": scope}
+    with pytest.raises(ValueError, match="IncidentProbeInstallationMismatch"):
+        worker_source(prefix, manifest, cluster, str(uuid4()), incident_probe=probe)
+
+    namespace = {"__name__": "test_worker"}
+    exec(worker_source(*pins, incident_probe=probe), namespace)
+    calls = []
+    namespace["run_incident_probe"] = lambda config, archive, plan: calls.append(plan) or 0
+    monkeypatch.setattr(sys, "argv", ["worker.py"])
+    for verb in ("probe-plan", "probe-run"):
+        namespace["socket_request"] = lambda verb=verb: [verb, str(uuid4())]
+        with pytest.raises(ValueError):
+            namespace["main"]()
+        namespace["socket_request"] = lambda verb=verb: [verb, incident]
+        assert namespace["main"]() == 0
+    assert calls == [True, False]
+    assert "run_incident_probe" not in worker_source(*pins)
+
+
 def wire():
-    modules = dict(frame="frame", **dict.fromkeys(bootstrap.ATTACHED_MODULES, "approved"))
+    modules = dict(
+        frame="frame",
+        bootstrap_journal="journal",
+        **dict.fromkeys(bootstrap.ATTACHED_MODULES, "approved"),
+    )
     pins = {key: bootstrap.code_digest(code) for key, code in modules.items()}
-    inputs = {"stage": "local-test"}
+    inputs = {"stage": "local-test", "bootstrap_journal_sha256": pins["bootstrap_journal"]}
     for module in bootstrap.ATTACHED_MODULES:
         inputs.update({module + "_code": modules[module], module + "_sha256": pins[module]})
     return {"code": modules["frame"]}, inputs, pins
@@ -32,6 +79,23 @@ def test_installed_pins_accept_exact_bootstrap_without_consuming_follow_up():
     stream = io.BytesIO(encode(loader, inputs) + b"follow-up\n")
     assert bootstrap.read_pinned_packet(stream, pins) == (loader["code"], inputs)
     assert stream.readline() == b"follow-up\n"
+
+
+def test_installed_journal_required_before_frame_evaluation(monkeypatch):
+    loader, inputs, pins = wire()
+    loader["code"] = "raise AssertionError('unexpected frame execution')"
+    pins["frame"] = bootstrap.code_digest(loader["code"])
+    # Request and installer agree, but the actual agent module differs.
+    monkeypatch.setattr(sys, "stdin", SimpleNamespace(buffer=io.BytesIO(encode(loader, inputs))))
+    with pytest.raises(ValueError, match="InstalledNativeBootstrapRejected"):
+        bootstrap.run_pinned_packet(pins)
+
+
+def test_bootstrap_reader_rejects_journal_source_in_request():
+    loader, inputs, pins = wire()
+    inputs["bootstrap_journal_code"] = "journal"
+    with pytest.raises(ValueError, match="InstalledNativeBootstrapRejected"):
+        bootstrap.read_pinned_packet(io.BytesIO(encode(loader, inputs)), pins)
 
 
 @pytest.mark.parametrize("module", ["frame", *bootstrap.ATTACHED_MODULES])
@@ -59,7 +123,7 @@ def test_launcher_rejects_a_foreign_frame_before_evaluating_it():
     assert proc.stdout == b""
     assert b"InstalledNativeBootstrapRejected" in proc.stderr
     assert b"unexpected bootstrap execution" not in proc.stderr
-    assert set(INSTALLED_CODE_PINS) == {"frame", *bootstrap.ATTACHED_MODULES}
+    assert set(INSTALLED_CODE_PINS) == {"frame", "bootstrap_journal", *bootstrap.ATTACHED_MODULES}
 
 
 def test_host_worker_pins_installed_node_and_original_attempt(monkeypatch):
@@ -151,3 +215,28 @@ def test_matching_code_cannot_rebind_the_installed_session(field, monkeypatch):
     monkeypatch.setattr(sys, "stdin", SimpleNamespace(buffer=io.BytesIO(encode(loader, inputs))))
     with pytest.raises(ValueError, match="InstalledNativeBootstrapRejected"):
         bootstrap.run_pinned_packet(pins, host_binding=binding)
+
+
+@pytest.mark.parametrize("intact", [True, False])
+def test_host_installed_journal_checked_and_used_without_site_package(monkeypatch, intact):
+    from scripts.runtime_original_installer_startup import BOOT_CODE
+
+    loader, inputs, pins = wire()
+    source = BOOT_CODE["bootstrap_journal"]
+    pins["bootstrap_journal"] = inputs["bootstrap_journal_sha256"] = bootstrap.code_digest(source)
+    loader["code"] = """
+from contextlib import nullcontext
+def credential_stage(path):
+    return nullcontext((1, 2))
+def _main(value, fd, expected, *, journal_type):
+    assert journal_type.__module__ == 'installed_first_bootstrap_journal'
+    assert callable(journal_type.for_preparation)
+"""
+    pins["frame"] = bootstrap.code_digest(loader["code"])
+    stream = io.BytesIO(encode(loader, inputs))
+    monkeypatch.setattr(sys, "stdin", SimpleNamespace(buffer=stream))
+    if intact:
+        bootstrap.run_pinned_packet(pins, installed_journal=source)
+    else:
+        with pytest.raises(ValueError, match="InstalledNativeBootstrapRejected"):
+            bootstrap.run_pinned_packet(pins, installed_journal=source + "\n")

@@ -5,6 +5,7 @@ from uuid import uuid4
 from psycopg.types.json import Jsonb
 
 from gpu_platform.adapters.postgres.credits import Credits
+from gpu_platform.adapters.postgres.serving_incidents import AUDITED_READMISSION_SQL
 from gpu_platform.domain.accounting import month_segments, resource_request
 from gpu_platform.domain.credits import price_usage, rounded, selected_rates, utc_month
 from gpu_platform.domain.execution_window import (
@@ -59,10 +60,25 @@ class CreditExecution:
         )
         return self.mode(actor.tenant_id)
 
-    def uncertain(self, tenant):
+    def uncertain(self, tenant, *, serving_project=None):
+        # Permit only new serving reservations in the reviewed project. The old hold
+        # still counts against grants and all four budgets in reserve().
         active = self.c.execute(
-            "SELECT 1 FROM control.credit_holds WHERE tenant_id=%s AND state<>'Released' AND (state='Unknown' OR valid_until<=clock_timestamp()) LIMIT 1",
-            (tenant,),
+            f"""SELECT 1 FROM control.credit_holds h WHERE h.tenant_id=%s
+            AND h.state<>'Released' AND (h.state='Unknown' OR h.valid_until<=clock_timestamp())
+            AND NOT EXISTS (
+                SELECT 1 FROM control.serving_group_events e
+                WHERE e.kind='LostEvidenceIncidentRequested'
+                  AND e.body->'target'->>'project_id'=%s::text
+                  AND e.body->'target'->>'attempt_id'=h.attempt_id::text
+                  AND e.body->'target'->'credit_hold'->>'id'=h.id::text
+                  AND EXISTS (SELECT 1 {AUDITED_READMISSION_SQL}
+                      AND r.body->'credit_hold'->>'state'=h.state
+                      AND r.body->'credit_hold'->>'unconsumed_microcredits'=h.unconsumed_microcredits::text
+                      AND r.body->'credit_hold'->>'provisional_microcredits'=h.provisional_microcredits::text
+                      AND r.body->'credit_hold'->>'finalized_microcredits'=h.finalized_microcredits::text)
+            ) LIMIT 1""",
+            (tenant, serving_project),
         ).fetchone()
         # Approved corrections affect the original period; a new month never forgives old debt.
         debt = self.c.execute(
@@ -81,7 +97,10 @@ class CreditExecution:
             return None
         if not self.mode(actor.tenant_id)["enabled"]:
             raise Problem("CreditConfigurationMissing", 409, "Credit 집행 설정이 없습니다.")
-        if self.uncertain(actor.tenant_id):
+        serving_project = (
+            w["project_id"] if w["coordinator"] in {"serving-reservation", "serving-lws"} else None
+        )
+        if self.uncertain(actor.tenant_id, serving_project=serving_project):
             raise Problem(
                 "CreditExposureUncertain", 409, "미확정/상한 초과 사용량의 반환 증거가 필요합니다."
             )

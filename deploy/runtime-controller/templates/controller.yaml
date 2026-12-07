@@ -1,0 +1,232 @@
+{{- $image := required "controller image is required" .Values.image -}}
+{{- $node := required "an explicit control node is required" .Values.controlNode -}}
+{{- $source := required "controller source SHA-256 is required" .Values.sourceSHA -}}
+{{- if not (regexMatch "^[a-f0-9]{64}$" $source) -}}
+{{- fail "controller source SHA must be 64 lowercase hexadecimal characters" -}}
+{{- end -}}
+{{- if not (has .Values.imagePullPolicy (list "IfNotPresent" "Never")) -}}
+{{- fail "controller imagePullPolicy must be IfNotPresent or Never" -}}
+{{- end -}}
+{{- if and (ne .Values.imagePullPolicy "Never") (not (regexMatch "^[^@[:space:]]+@sha256:[a-f0-9]{64}$" $image)) -}}
+{{- fail "a remotely pulled controller image requires a digest" -}}
+{{- end -}}
+{{- $run := .Values.run -}}
+{{- if $run.prepareS1 -}}
+{{- $review := required "automatic S1 preparation requires executorCheck" .Values.executorCheck -}}
+{{- if or (not $review.afterPreparation) (not $run.hostInputsSHA) (ne $run.hostInputsSHA $review.preparedSHA) (not $run.controllerCredentials) -}}{{ fail "automatic S1 preparation requires credentials and the same prepared input for the executor and controller" }}{{- end -}}
+{{- end -}}
+{{- if not (kindIs "bool" $run.suspended) -}}
+{{- fail "run.suspended must be a boolean" -}}
+{{- end -}}
+{{- $secret := $run.inputSecret | default "runtime-controller-input" -}}
+{{- $claim := $run.evidenceClaim | default "runtime-controller-evidence" -}}
+{{- if and $run.scopeInputSHA (not (regexMatch "^[a-f0-9]{64}$" $run.scopeInputSHA)) -}}
+{{- fail "run.scopeInputSHA must be a SHA-256 digest" -}}
+{{- end -}}
+{{- if and $run.hostInputsSHA (or (not $run.accessSecret) (not $run.executorReview)) -}}{{ fail "host input verification requires pinned access and an executor review" }}{{- end -}}
+{{- if $run.accessSecret -}}
+{{- if or (not (regexMatch "^gp-controller-access-[0-9a-f]{32}$" $run.accessSecret)) (not (regexMatch "^[a-f0-9-]{36}$" (default "" $run.accessUID))) (not (regexMatch "^[a-f0-9]{64}$" (default "" $run.accessCASHA))) -}}{{ fail "pinned controller access Secret, UID and CA digest required" }}{{- end -}}
+{{- end -}}
+{{- if and $run.managementPlanSHA (or (not $run.accessSecret) (not (regexMatch "^[0-9a-f]{64}$" $run.managementPlanSHA))) -}}
+{{- fail "management plan requires scoped access and its SHA-256" -}}
+{{- end -}}
+{{- if not $run.suspended -}}
+{{- $secret = required "input Secret is required" $run.inputSecret -}}
+{{- $claim = required "evidence PVC is required" $run.evidenceClaim -}}
+{{- if not (regexMatch "^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$" $run.attempt) -}}
+{{- fail "an active controller requires a canonical attempt UUID" -}}
+{{- end -}}
+{{- if not (regexMatch "^[a-f0-9]{64}$" $run.configSHA) -}}
+{{- fail "an active controller requires a configuration SHA-256" -}}
+{{- end -}}
+{{- end -}}
+{{- if $run.controllerCredentials }}
+{{- $creds := $run.controllerCredentials }}
+{{- if or (not $run.managementPlanSHA) (not $run.hostInputsSHA) (not (regexMatch "^gp-runtime-input-[0-9a-f]{32}[.][0-9a-f]{32}$" $secret)) (not (regexMatch "^[0-9a-f]{64}$" $run.configSHA)) (not .Values.replayTest) (not .Values.startReview) (not .Values.sessionStarter) }}{{ fail "controller credential projection requires scoped management, host evidence, start review and relay verification" }}{{ end }}
+{{- if or (ne $creds.relaySecret .Values.replayTest.secret) (not (regexMatch "^gp-runtime-controller-relay-[a-f0-9]{12}$" $creds.relaySecret)) (and (or $creds.productSecret (not $run.suspended)) (not (regexMatch "^gp-runtime-login-[a-f0-9]{32}$" (default "" $creds.productSecret)))) }}{{ fail "invalid controller credential references" }}{{ end }}
+{{- end }}
+{{- $probe := $run.gatewayPreflight }}
+{{- if $probe }}
+{{- if or (not $run.suspended) $run.prepareS1 (not $run.accessSecret) (not (regexMatch "^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$" (default "" $run.attempt))) }}{{ fail "gateway preflight requires a suspended workload and a controller attempt" }}{{ end }}
+{{- $svc := lookup "v1" "Service" $probe.namespace "gpu-platform-api" }}
+{{- if or (not $svc) $svc.metadata.deletionTimestamp (ne $svc.metadata.uid $probe.serviceUID) (not (regexMatch "^[a-f0-9]{64}$" $probe.caSHA)) }}{{ fail "gateway preflight identity changed" }}{{ end }}
+{{- if not (regexMatch "^gp-runtime-input-[a-f0-9]{32}[.][a-f0-9]{32}$" $secret) }}{{ fail "registered controller input required" }}{{ end }}
+{{- end }}
+{{- $sessionKey := .Values.sessionStarter -}}
+{{- if .Values.relayEgress }}{{ $sessionKey = printf "%s/relay-egress" $sessionKey }}{{ end -}}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ printf "%s-controller-%s" (.Release.Name | trunc 33 | trimSuffix "-") (sha256sum (printf "%s/%s/%s/%s/%s/%s/%s/%s" .Chart.Version $image .Values.imagePullPolicy $source $node (toJson .Values.resources) (printf "%s/%s" (toJson (omit $run "suspended")) (include "runtimeController.moduleName" .)) $sessionKey) | trunc 12) }}
+spec:
+  suspend: {{ and $run.suspended (not $probe) }}
+  {{- if $probe }}
+  activeDeadlineSeconds: 30
+  {{- end }}
+  backoffLimit: 0
+  template:
+    {{- if or .Values.relayEgress $run.accessSecret }}
+    metadata:
+      labels:
+        {{- if .Values.relayEgress }}
+        gpu-platform.dev/relay-client: {{ .Release.Name | quote }}
+        {{- end }}
+        {{- if $run.accessSecret }}
+        gpu-platform.dev/controller-access: {{ .Release.Name | quote }}
+        {{- with $run.attempt }}
+        gpu-platform.dev/controller-attempt: {{ . | quote }}
+        {{- end }}
+        {{- end }}
+    {{- end }}
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: {{ $node | quote }}
+      automountServiceAccountToken: false
+      {{- with .Values.sessionStarter }}
+      serviceAccountName: {{ . | quote }}
+      {{- end }}
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: controller
+          image: {{ $image | quote }}
+          imagePullPolicy: {{ .Values.imagePullPolicy }}
+          {{- if $probe }}
+          command: ["python", "-B", "-m", "scripts.runtime_gateway_preflight"]
+          args: [{{ printf "gpu-platform-api.%s.svc.cluster.local" $probe.namespace | quote }}, {{ $probe.caSHA | quote }}]
+          {{- else }}
+          stdin: true
+          stdinOnce: false
+          command: ["python", "-B", "-m", "scripts.run_helm_runtime_controller"]
+          args:
+            - --input
+            - /input
+            - --private
+            - /run/controller/private
+            {{- if $run.prepareS1 }}
+            - --prepare-s1
+            {{- end }}
+            {{- if $run.accessSecret }}
+            - --access-uid
+            - {{ $run.accessUID | quote }}
+            {{- end }}
+            {{- with $run.hostInputsSHA }}
+            - --host-inputs-sha
+            - {{ . | quote }}
+            {{- end }}
+            {{- with $run.executorReview }}
+            - --executor-review
+            - {{ . | toJson | quote }}
+            {{- end }}
+            - --evidence-root
+            - /evidence
+            - --attempt
+            - {{ $run.attempt | quote }}
+            - --config-sha256
+            - {{ $run.configSHA | quote }}
+            - --source-sha256
+            - {{ $source | quote }}
+            {{- with .Files.Get "native-frame.sha256" }}
+            - --native-frame-sha256
+            - {{ . | quote }}
+            {{- end }}
+          {{- end }}
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: ["ALL"]}
+          volumeMounts:
+            {{- if $probe }}
+            - {name: input, mountPath: /input/gateway-ca.pem, subPath: gateway-ca.pem, readOnly: true}
+            {{- else }}
+            {{- if .Values.sessionStarter }}
+            - {name: starter-api, mountPath: /var/run/start-review, readOnly: true}
+            {{- end }}
+            - {name: input, mountPath: /input, readOnly: true}
+            - {name: private, mountPath: /run/controller}
+            - {name: evidence, mountPath: /evidence}
+            {{- end }}
+            {{- if .Files.Glob "modules/*.py" }}
+            {{- include "runtimeController.mounts" . | nindent 12 }}
+            {{- end }}
+      volumes:
+        {{- if and (not $probe) .Values.sessionStarter }}
+        - name: starter-api
+          projected:
+            defaultMode: 0440
+            sources:
+              - serviceAccountToken: {expirationSeconds: 600, path: token}
+              - configMap: {name: kube-root-ca.crt, items: [{key: ca.crt, path: ca.crt}]}
+        {{- end }}
+        {{- if .Files.Glob "modules/*.py" }}
+        - name: controller-modules
+          configMap: {name: {{ include "runtimeController.moduleName" . }}}
+        {{- end }}
+        - name: input
+          {{- if $probe }}
+          secret:
+            secretName: {{ $secret | quote }}
+            items: [{key: gateway-ca.pem, path: gateway-ca.pem}]
+          {{- else }}
+          {{- if or $run.scopeInputSHA $run.accessSecret }}
+          projected:
+            defaultMode: 0440
+            sources:
+              - secret: {name: {{ $secret | quote }}}
+              {{- if $run.controllerCredentials }}
+              {{- if $run.controllerCredentials.productSecret }}
+              - secret:
+                  name: {{ $run.controllerCredentials.productSecret | quote }}
+                  items: [{key: user.token, path: owner.token}, {key: operator.token, path: operator.token}]
+              {{- end }}
+              - secret:
+                  name: {{ $run.controllerCredentials.relaySecret | quote }}
+                  items:
+                    {{- range $node, $_ := .Values.replayTest.nodes }}
+                    {{- range $suffix := list ".ca.crt" ".client.crt" ".client.key" }}
+                    - {key: {{ printf "%s%s" $node $suffix | quote }}, path: {{ printf "%s%s" $node $suffix | quote }}}
+                    {{- end }}
+                    {{- end }}
+              {{- end }}
+              {{- if $run.accessSecret }}
+              - secret:
+                  name: {{ $run.accessSecret | quote }}
+                  items:
+                    - {key: management.kubeconfig, path: management.kubeconfig}
+                    - {key: observer.token, path: observer.token}
+                    - {key: access.json, path: access.json}
+              {{- end }}
+              {{- if $run.managementPlanSHA }}
+              - secret:
+                  name: {{ include "runtimeController.managementSecret" $run.managementPlanSHA | quote }}
+                  items: [{key: management-plan.json, path: management-plan.json}]
+              {{- end }}
+              {{- if $run.hostInputsSHA }}
+              - secret:
+                  name: {{ include "runtimeController.hostSecret" $run.hostInputsSHA | quote }}
+                  items: [{key: host-inputs.json, path: host-inputs.json}]
+              {{- end }}
+              {{- if $run.scopeInputSHA }}
+              - secret:
+                  name: {{ include "runtimeController.scopeSecret" $run.scopeInputSHA | quote }}
+                  items: [{key: native-scope.json, path: native-scope.json}]
+              {{- end }}
+          {{- else }}
+          secret:
+            secretName: {{ $secret | quote }}
+            defaultMode: 0440
+          {{- end }}
+        - name: private
+          emptyDir: {medium: Memory}
+        - name: evidence
+          persistentVolumeClaim:
+            claimName: {{ $claim | quote }}
+
+        {{- end }}

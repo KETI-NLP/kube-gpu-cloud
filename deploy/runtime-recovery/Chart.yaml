@@ -1,0 +1,5 @@
+apiVersion: v2
+name: gpu-platform-runtime-recovery
+description: Preserve evidence from one original GPU Platform runtime session
+type: application
+version: 0.1.0

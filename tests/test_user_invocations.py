@@ -7,13 +7,18 @@ from uuid import uuid4
 import pytest
 from fastapi.testclient import TestClient
 from gpu_platform.adapters.postgres.bootstrap import ALICE
-from gpu_platform.application.user_invocations import UserBackendService, UserInvocationService
+from gpu_platform.application.user_invocations import (
+    UserBackendService,
+    UserInvocationService,
+    current_open_allocations,
+)
 from gpu_platform.domain.models import Problem
 from gpu_platform.transport.api import create_app
 from test_oidc_identity import oidc as oidc
 from test_oidc_identity import signing_keys as signing_keys
 from test_quota_accounting import query
 from test_serving_deployments import stop
+from test_serving_metering import observer
 from test_user_serving_routes import route_case as route_case
 
 
@@ -73,6 +78,135 @@ def user_gateway(h, route_case):
     return row, engine, catalog, service, manager
 
 
+@pytest.fixture
+def nvidia_runtime(monkeypatch):
+    import test_user_serving
+
+    original = test_user_serving.fixture
+
+    def with_runtime(**kwargs):
+        spec, policy, binding = original(**kwargs)
+        binding["runtime_class"] = {
+            "contract": "user-serving-runtime-class-v1",
+            "handler": "nvidia",
+            "object": {"name": "nvidia", "uid": str(uuid4())},
+        }
+        return spec, policy, binding
+
+    monkeypatch.setattr(test_user_serving, "fixture", with_runtime)
+
+
+@pytest.fixture
+def nvidia_sources(h, nvidia_runtime, route_case):
+    for kind in ("usage", "release"):
+        observer(h, route_case[0], kind)
+
+
+def test_nvidia_start_requires_active_meter_sources(h, nvidia_runtime, route_case):
+    row, route, api, catalog, manager, worker = route_case
+    manager.register(h.operator, row["id"], route, 0, "register")
+    app = create_app(
+        h.service, h.db.run, "user-serving-route-test-secret-32-long", user_serving_catalog=catalog
+    )
+    with TestClient(app) as client:
+
+        def start():
+            return client.post(
+                "/api/v1/user-serving-deployments/" + row["id"] + ":start",
+                headers={**h.headers, "If-Match": '"3"', "Idempotency-Key": "start"},
+            )
+
+        for registered in (False, True):
+            if registered:
+                observer(h, row, "usage")
+            denied = start()
+            assert denied.status_code == 409
+            assert denied.json()["error"]["code"] == "UserServingMeteringNotReady"
+            assert not worker.once()
+        source, _, _ = observer(h, row, "release")
+        query(h, "UPDATE control.principals SET disabled=true WHERE id=%s", (source["owner_id"],))
+        denied = start()
+        assert denied.status_code == 409 and "ServingSourceRevoked" in denied.text
+        assert not worker.once()
+        assert all(call[0] == "GET" for call in api.calls)
+        query(h, "UPDATE control.principals SET disabled=false WHERE id=%s", (source["owner_id"],))
+        assert start().json()["start_requested"]
+        assert start().json()["start_requested"]
+        assert worker.once() and not worker.once()
+        assert len([call for call in api.calls if call[0] == "POST"]) == 1
+
+
+def test_nvidia_invoke_requires_metering_before_sending(h, nvidia_sources, user_gateway):
+    row, engine, _, service, _ = user_gateway
+    for _ in range(2):
+        with pytest.raises(Problem, match="UserServingMeteringNotReady") as caught:
+            service.complete(h.token, row["id"], {"payload": {}}, "same-key")
+        assert caught.value.details == {"reason": "RankObservationsMissing"}
+    assert not engine.calls
+    assert not query(h, "SELECT id FROM control.serving_invocations")
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        "none",
+        "later-open",
+        "close",
+        "session",
+        "replacement",
+        "revoked",
+        "duplicate",
+        "fork",
+        "earlier",
+    ],
+)
+def test_latest_signed_heads_must_still_cover_the_meter_report(change):
+    ranks, provenance, heads = [], [], []
+    for i in (0, 1):
+        raw = dict(
+            session_id=f"s{i}",
+            source_id=f"source{i}",
+            registration_digest="k",
+            sequence=2,
+            head_hash="h",
+        )
+        identity = dict(allocation_id=f"a{i}", generation=1)
+        row = dict(
+            rank=i,
+            node_uid=f"n{i}",
+            pod_uid=f"p{i}",
+            container_id=f"c{i}",
+            started_at="start",
+            ended_at=None,
+            gpu=1,
+            cpu=20,
+            memory=50,
+        )
+        ranks.append(dict(row, container_id="containerd://" + row["container_id"]))
+        provenance.append(dict(kind="allocation", rank=i, **identity, **raw))
+        heads.append((dict(row, raw=raw, **identity), "sample"))
+    candidate = dict(body_hash="digest", snapshot=dict(provenance=provenance))
+    report = dict(body_hash="digest", body=dict(ranks=ranks))
+    row = heads[1][0]
+    if change == "later-open":
+        row["raw"].update(sequence=3, head_hash="later")
+    elif change == "close":
+        row["ended_at"] = "end"
+    elif change == "session":
+        row["raw"]["session_id"] = "other"
+    elif change == "replacement":
+        row["generation"] += 1
+    elif change == "revoked":
+        heads.pop()
+    elif change == "duplicate":
+        heads[1] = heads[0]
+    elif change == "fork":
+        row["raw"]["head_hash"] = "changed"
+    elif change == "earlier":
+        row["raw"]["sequence"] = 1
+    assert current_open_allocations(report, candidate, heads) is (change in {"none", "later-open"})
+
+
 def test_generic_user_payload_replay_and_caller_private_history(h, user_gateway):
     row, engine, _, service, _ = user_gateway
     backend = query(h, "SELECT descriptor FROM control.serving_backends")[0]["descriptor"]
@@ -96,7 +230,7 @@ def test_generic_user_payload_replay_and_caller_private_history(h, user_gateway)
 @pytest.mark.parametrize(
     "fault", ["transport", "malformed", "uid", "stop", "owner", "route", "backend"]
 )
-def test_unknown_or_withheld_never_resends_or_unblocks(h, user_gateway, fault):
+def test_unknown_or_withheld_never_resends_or_unblocks(h, user_gateway, fault, caplog):
     row, engine, _, service, manager = user_gateway
     if fault == "transport":
         engine.fail = True
@@ -123,6 +257,8 @@ def test_unknown_or_withheld_never_resends_or_unblocks(h, user_gateway, fault):
     if fault in ("transport", "malformed"):
         result = service.complete(h.token, row["id"], {"payload": {}}, "request")
         assert result["state"] == "Unknown"
+        phase = "backend_call" if fault == "transport" else "response_validation"
+        assert phase in caplog.text and str(result["id"]) in caplog.text
         assert service.complete(h.token, row["id"], {"payload": {}}, "request") == result
         with pytest.raises(Problem, match="ServingInvocationUnresolved"):
             service.complete(h.token, row["id"], {"payload": {}}, "new-key")
@@ -133,6 +269,25 @@ def test_unknown_or_withheld_never_resends_or_unblocks(h, user_gateway, fault):
     assert len(engine.calls) == 1
     assert query(h, "SELECT count(*) AS n FROM control.serving_invocation_slots")[0]["n"] == 1
     assert query(h, "SELECT response FROM control.serving_invocations")[0]["response"] is None
+
+
+def test_unready_peer_does_not_consume_invocation_key(h, user_gateway, monkeypatch):
+    row, engine, _, service, _ = user_gateway
+
+    def unready(group):
+        raise ValueError("engine not ready")
+
+    monkeypatch.setattr(engine, "invocation_witness", unready, raising=False)
+    with pytest.raises(Problem, match="UserServingWitnessUnavailable"):
+        service.complete(h.token, row["id"], {"payload": {}}, "same-request")
+    assert engine.calls == []
+    assert not query(h, "SELECT id FROM control.serving_invocations")
+    monkeypatch.setattr(engine, "invocation_witness", engine.witness)
+    assert (
+        service.complete(h.token, row["id"], {"payload": {}}, "same-request")["state"]
+        == "Succeeded"
+    )
+    assert len(engine.calls) == 1
 
 
 def test_user_http_and_legacy_protocols_are_separate(h, user_gateway):

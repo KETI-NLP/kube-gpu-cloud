@@ -83,6 +83,33 @@ def register_serving_metering(
             deployment_id, "revoke", body, authorization, if_match, idempotency_key, source_id
         )
 
+    @app.get(path + "/incident/signed-evidence")
+    def incident_signed_evidence(
+        deployment_id: UUID,
+        incident_id: UUID,
+        lws_uid: UUID,
+        authorization: str | None = Header(default=None),
+    ):
+        return run(
+            lambda: manager.incident_evidence(
+                token(authorization), deployment_id, incident_id, lws_uid
+            )
+        )
+
+    @app.get(path + "/usage-reports:draft")
+    def usage_draft(
+        deployment_id: UUID,
+        group_id: UUID,
+        lws_uid: UUID,
+        publisher_id: UUID | None = None,
+        authorization: str | None = Header(default=None),
+    ):
+        return run(
+            lambda: manager.usage_draft(
+                token(authorization), deployment_id, group_id, lws_uid, publisher_id
+            )
+        )
+
     @app.post(path + "/usage-reports")
     def report(
         deployment_id: UUID,

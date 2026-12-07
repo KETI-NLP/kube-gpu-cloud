@@ -45,9 +45,11 @@ def private_fd(path, *, maximum, nonempty=True):
         raise
 
 
-def read_private(path, *, maximum):
+def read_private(path, *, maximum, expected_inode=None):
     descriptor, opened = private_fd(path, maximum=maximum)
     try:
+        if expected_inode is not None:
+            _check((opened.st_dev, opened.st_ino) == expected_inode, "ExactArtifactFileChanged")
         chunks = []
         total = 0
         while chunk := os.read(descriptor, min(4096, maximum + 1 - total)):

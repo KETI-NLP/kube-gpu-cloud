@@ -12,6 +12,8 @@ import json
 import os
 import select
 import signal
+import socket
+import stat
 from contextlib import contextmanager
 from dataclasses import asdict
 from pathlib import Path
@@ -91,6 +93,22 @@ def endpoint(bootstrap):
     check(type(value) is str and value.startswith("unix:///"))
     path_parts(value.removeprefix("unix://"))
     return value
+
+
+def require_route_socket(endpoint_uri):
+    path = endpoint_uri.removeprefix("unix://")
+    try:
+        before = os.stat(path, follow_symlinks=False)
+        if not stat.S_ISSOCK(before.st_mode):
+            raise ValueError("KubeletRouteSocketUnavailable")
+        with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as connection:
+            connection.settimeout(1)
+            connection.connect(path)
+        after = os.stat(path, follow_symlinks=False)
+    except OSError as error:
+        raise ValueError("KubeletRouteSocketUnavailable") from error
+    if route.pin(before) != route.pin(after):
+        raise ValueError("KubeletRouteSocketUnavailable")
 
 
 def saved(own, value):
@@ -251,12 +269,18 @@ def send_locked(own, target, value, direction, handle, *, bootstrap=None):
     return observe_at(own, value, direction, handle.fd)
 
 
-def activate(directory, bootstrap, handle):
+def activate(directory, bootstrap, handle, *, check_listener=None):
     root()
     with locked(directory) as (own, value):
         bootstrap_current(bootstrap, value)
         original = process(handle, value)
         check(not route.exists(own, "retire-intent.json"))
+        # Check before publishing the drop-in so a missing listener cannot
+        # strand kubelet on the next start. CRI protocol readiness is separate.
+        if check_listener is not None:
+            check_listener()
+        elif not route.exists(own, "activate-signal-intent.json"):
+            require_route_socket(value["endpoint"])
         if not route.exists(own, "transition.json"):
             check(not route.exists(own, "publish-intent.json"))
             before = endpoint(bootstrap)
@@ -324,7 +348,8 @@ def check_ready(directory, direction, bootstrap, handle):
             (fresh["pid"], fresh["start_ticks"])
             != (event["original"]["pid"], event["original"]["start_ticks"])
         )
-        check(fd_pin(handle.fd) != event["pidfd_pin"])
+        # Older kernels give different pidfds the same anonymous inode. The
+        # held live PID and its start ticks identify the replacement.
         if direction == "activate":
             check(not route.exists(own, "retire-intent.json"))
             with route.operation(directory) as (_, target, _):
@@ -404,7 +429,8 @@ class OriginalKubeletRouteHandoff:
                     != (event["original"]["pid"], event["original"]["start_ticks"])
                 )
                 self.fd_identity = fd_pin(self.fd)
-                check(self.fd_identity != event["pidfd_pin"])
+                # current() ties this descriptor to the live replacement via
+                # fdinfo. Its stat pin need not differ from the exited pidfd.
                 check(plan["endpoint"] == "unix://" + self.value["listener"]["path"])
             self.pin = (
                 self.pid,

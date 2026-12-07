@@ -1,5 +1,8 @@
 """Real local TLS transport; no cluster resources or credentials."""
 
+import json
+
+import httpx
 import pytest
 from gpu_platform.adapters.lws_runtime import LwsHTTPS
 from gpu_platform.domain.models import Problem
@@ -48,3 +51,32 @@ def test_tls_ca_pin_and_origin_fail_before_io(tls):
     with pytest.raises(ValueError, match="HTTPS origin"):
         LwsHTTPS("https://user:password@localhost/", v["ca_file"], v["ca_sha256"], v["token_file"])
     assert not tls.calls
+
+
+@pytest.mark.parametrize("structured", [False, True])
+def test_get_retains_structured_object_not_found(tls, structured):
+    status = {
+        "apiVersion": "v1",
+        "kind": "Status",
+        "reason": "NotFound",
+        "details": {
+            "group": "leaderworkerset.x-k8s.io",
+            "kind": "leaderworkersets",
+            "name": "fixture",
+        },
+    }
+    content_type = "application/json" if structured else "text/plain"
+    content = json.dumps(status).encode() if structured else b"404 page not found"
+    response = httpx.Response(
+        404, headers={"Content-Type": content_type}, stream=httpx.ByteStream(content)
+    )
+    api = client(tls)
+    api.close()
+    api.http = httpx.Client(
+        base_url="https://fixture.invalid/", transport=httpx.MockTransport(lambda _: response)
+    )
+    try:
+        path = "/apis/leaderworkerset.x-k8s.io/v1/namespaces/demo/leaderworkersets/fixture"
+        assert api.request("GET", path) == (404, status if structured else {})
+    finally:
+        api.close()

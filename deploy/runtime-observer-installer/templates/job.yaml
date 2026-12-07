@@ -1,0 +1,126 @@
+{{- with .Values.install }}
+{{- if and .s1UID .attemptID }}{{ fail "choose a sealed S1 or an admitted attempt" }}{{ end }}
+{{- $attempt := required "attempt required" (default .attemptID .s1UID) }}
+{{- if not (regexMatch "^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$" $attempt) }}{{ fail "invalid attempt UID" }}{{ end }}
+{{- $image := required "installer image digest required" .image }}
+{{- if not (regexMatch "^.+@sha256:[0-9a-f]{64}$" $image) }}{{ fail "installer image must be pinned" }}{{ end }}
+{{- $inputs := required "immutable installer inputs required" (lookup "v1" "Secret" $.Release.Namespace .inputsName) }}
+{{- $account := required "installer identity missing" (lookup "v1" "ServiceAccount" $.Release.Namespace .serviceAccount) }}
+{{- $only := default false .workloadOnly }}
+{{- if not $only }}
+{{- $pvc := required "evidence volume missing" (lookup "v1" "PersistentVolumeClaim" $.Release.Namespace .evidenceClaim) }}
+{{- $journal := required "installer journal volume missing" (lookup "v1" "PersistentVolumeClaim" $.Release.Namespace .journalClaim) }}
+{{- if or $pvc.metadata.deletionTimestamp $journal.metadata.deletionTimestamp (ne .claimUID $pvc.metadata.uid) (ne .journalUID $journal.metadata.uid) }}{{ fail "installer volume changed" }}{{ end }}
+{{- end }}
+{{- if or $inputs.metadata.deletionTimestamp $account.metadata.deletionTimestamp (ne .inputsUID $inputs.metadata.uid) (ne .accountUID $account.metadata.uid) (not $inputs.immutable) (ne $attempt (index $inputs.metadata.annotations (ternary "gpu-platform.dev/s1-uid" "gpu-platform.dev/attempt-id" (not (empty .s1UID))))) }}{{ fail "installer input or identity changed" }}{{ end }}
+{{- if $only }}
+{{- $access := required "workload-only installer needs scoped authorization" $.Values.installerAccess }}
+{{- if or (not .s1UID) (ne .s1UID $access.requestUID) (ne $account.metadata.uid $access.workloadGate.accountUID) (not $access.workloadGate.enableCreate) $access.enableReleaseStorage }}{{ fail "workload-only privileges not ready" }}{{ end }}
+{{- end }}
+{{- $reviewSHA := required "reviewed approval digest required" .approvalSHA }}
+{{- if or (not (regexMatch "^[0-9a-f]{64}$" $reviewSHA)) (ne (sha256sum (b64dec (required "approval missing" (index $inputs.data "approval.json")))) $reviewSHA) }}{{ fail "installer approval changed" }}{{ end }}
+{{- if .s1UID }}
+{{- $approval := fromJson (b64dec (index $inputs.data "approval.json")) }}
+{{- if ne (default false $approval.workload_only) $only }}{{ fail "installer mode differs from approval" }}{{ end }}
+{{- $binding := required "pre-reservation binding slot required" $approval.binding_slot }}
+{{- if ne $approval.installer_subject (printf "system:serviceaccount:%s:%s" $.Release.Namespace .serviceAccount) }}{{ fail "installer subject differs from reviewed account" }}{{ end }}
+{{- $slot := required "reviewed binding slot missing" (lookup "v1" "ConfigMap" $.Release.Namespace (printf "gp-observer-bind-%s" .s1UID)) }}
+{{- $source := required "original S1 missing" (lookup "v1" "ConfigMap" $.Release.Namespace $binding.s1_name) }}
+{{- if or (hasKey $approval "attempt_id") (ne $.Release.Namespace $binding.namespace) (ne $binding.s1_uid .s1UID) (ne $source.metadata.uid .s1UID) (not $source.immutable) (ne $binding.result_sha256 (sha256sum (index $source.data "result.json"))) (ne $slot.metadata.uid $binding.uid) $slot.metadata.deletionTimestamp $source.metadata.deletionTimestamp }}{{ fail "reviewed binding slot or original S1 changed" }}{{ end }}
+{{- end }}
+{{- $pair := required "attempt's relative evidence directory required" .evidenceDirectory }}
+{{- if or (not (regexMatch "^[a-zA-Z0-9_-][a-zA-Z0-9._/-]*/observer$" $pair)) (contains ".." $pair) (contains "//" $pair) }}{{ fail "invalid evidence directory" }}{{ end }}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ printf "gp-observer-install-%s" $attempt }}
+  {{- if .s1UID }}
+  annotations:
+    gpu-platform.dev/s1-uid: {{ .s1UID | quote }}
+    gpu-platform.dev/s1-digest: {{ (fromJson (b64dec (index $inputs.data "approval.json"))).binding_slot.result_sha256 | quote }}
+    gpu-platform.dev/installer-expires: {{ (fromJson (b64dec (index $inputs.data "approval.json"))).expires_at | quote }}
+  {{- end }}
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 600
+  template:
+    spec:
+      restartPolicy: Never
+      serviceAccountName: {{ .serviceAccount | quote }}
+      automountServiceAccountToken: false
+      nodeSelector: {kubernetes.io/hostname: {{ required "control node required" .controlNode | quote }}}
+      securityContext: {runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001, seccompProfile: {type: RuntimeDefault}}
+      initContainers:
+        - name: reviewed-inputs
+          image: {{ $image | quote }}
+          command: ["/bin/sh", "-ec"]
+          args:
+            - |
+              umask 077
+              mkdir /tmp/reviewed
+              cp -L /projection/* /tmp/reviewed/
+              chmod 600 /tmp/reviewed/*
+              python -c 'import hashlib,json,pathlib,sys; b=pathlib.Path("/tmp/reviewed/approval.json").read_bytes(); sys.exit(0 if hashlib.sha256(b).hexdigest() == sys.argv[2] and (json.loads(b).get("binding_slot", {}).get("s1_uid") or json.loads(b).get("attempt_id")) == sys.argv[1] else 1)' "$1" "$2"
+            - reviewed-inputs
+            - {{ $attempt | quote }}
+            - {{ $reviewSHA | quote }}
+          securityContext: &restricted {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: ["ALL"]}}
+          resources: &resources {requests: {cpu: 25m, memory: 64Mi}, limits: {cpu: 250m, memory: 256Mi}}
+          volumeMounts:
+            - {name: inputs, mountPath: /projection, readOnly: true}
+            - {name: scratch, mountPath: /tmp}
+        {{- if .s1UID }}
+        - name: verify-standby
+          image: {{ $image | quote }}
+          command: ["python", "-B", "-m", "scripts.install_scheduled_compact_observers"]
+          args: ["--pre-reservation-check", "--projected-identity", "/identity", "--approval", "/tmp/reviewed/approval.json", "--pair-directory", "/evidence/observer", "--state-directory", {{ printf "/journal/%s" $attempt | quote }}]
+          securityContext: *restricted
+          resources: *resources
+          volumeMounts:
+            - {name: scratch, mountPath: /tmp}
+            - {name: identity, mountPath: /identity, readOnly: true}
+        {{- end }}
+      containers:
+        - name: installer
+          image: {{ $image | quote }}
+          command: ["python", "-B", "-m", "scripts.install_scheduled_compact_observers"]
+          args: ["--projected-identity", "/identity", "--approval", "/tmp/reviewed/approval.json", "--pair-directory", "/evidence/observer", "--state-directory", {{ printf "/journal/%s" $attempt | quote }}]
+          securityContext: *restricted
+          resources: *resources
+          volumeMounts:
+            - {name: scratch, mountPath: /tmp}
+            {{- if not $only }}
+            - {name: evidence, mountPath: /evidence, subPath: {{ dir $pair | quote }}, readOnly: true}
+            - {name: journal, mountPath: /journal, subPath: {{ printf "observer-installer-journals/%s" $attempt | quote }}}
+            {{- end }}
+            - {name: identity, mountPath: /identity, readOnly: true}
+      volumes:
+        - {name: scratch, emptyDir: {medium: Memory, sizeLimit: 32Mi}}
+        - {name: inputs, secret: {secretName: {{ .inputsName | quote }}}}
+        {{- if not $only }}
+        - {name: evidence, persistentVolumeClaim: {claimName: {{ .evidenceClaim | quote }}, readOnly: true}}
+        - {name: journal, persistentVolumeClaim: {claimName: {{ .journalClaim | quote }}}}
+        {{- end }}
+        - name: identity
+          projected:
+            sources:
+              - serviceAccountToken: {path: token, expirationSeconds: 900}
+              - configMap: {name: kube-root-ca.crt, items: [{key: ca.crt, path: ca.crt}]}
+{{- if .s1UID }}
+{{- $binding := (fromJson (b64dec (index $inputs.data "approval.json"))).binding_slot }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: gp-observer-input-{{ .s1UID }}
+rules:
+  - {apiGroups: [""], resources: [configmaps], resourceNames: [{{ $binding.s1_name | quote }}, gp-observer-bind-{{ .s1UID }}], verbs: [get]}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: gp-observer-input-{{ .s1UID }}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: gp-observer-input-{{ .s1UID }}}
+subjects: [{kind: ServiceAccount, name: {{ .serviceAccount }}, namespace: {{ $.Release.Namespace }}}]
+{{- end }}
+{{- end }}

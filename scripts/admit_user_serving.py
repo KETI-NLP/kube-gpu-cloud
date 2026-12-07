@@ -117,6 +117,25 @@ def bind_route(group, draft, policy, route_pins, *, now):
     ).model_dump(mode="json")
 
 
+def serving_budget_fits(preview, deployment_id, revision, owner_id):
+    """Accept a non-binding preview only for the exact draft and owner."""
+    check(
+        preview["deployment_id"] == deployment_id
+        and type(preview["revision"]) is int
+        and preview["revision"] == revision
+        and preview["owner_id"] == owner_id
+        and preview["credit"]["binding"] is False
+        and preview["admission_ready"] is False
+        and preview["reservation_created"] is False
+        and preview["execution_enabled"] is False
+    )
+    return (
+        preview["known_policy_checks_pass"] is True
+        and preview["quota"]["fits"] is True
+        and preview["credit"]["fits"] is True
+    )
+
+
 def check_placement(operator, deployment_id, profile_id, revision, placement, save):
     """Use the existing non-binding catalog GET before the first reservation."""
     generation = placement["generation"]
@@ -364,6 +383,7 @@ def admit(
     clock=None,
     before_effect=None,
     on_group_prepared=None,
+    before_reserve=None,
 ):
     """Four central mutations plus exact policy CAS; existing authority unchanged.
 
@@ -375,6 +395,7 @@ def admit(
     """
     check(before_effect is None or callable(before_effect))
     check(on_group_prepared is None or callable(on_group_prepared))
+    check(before_reserve is None or callable(before_reserve))
     clock = clock or (lambda: datetime.now(UTC))
     deployment_id, profile_id = str(UUID(str(deployment_id))), str(UUID(str(profile_id)))
     check(type(revision) is int and revision > 0)
@@ -434,19 +455,7 @@ def admit(
         stage = "budget-preflight"
         preview = owner.preflight_serving(deployment_id)
         save("budget-preflight", preview)
-        check(
-            preview["deployment_id"] == deployment_id
-            and type(preview["revision"]) is int
-            and preview["revision"] == revision
-            and preview["owner_id"] == row["owner_id"]
-            and preview["known_policy_checks_pass"] is True
-            and preview["quota"]["fits"] is True
-            and preview["credit"]["fits"] is True
-            and preview["credit"]["binding"] is False
-            and preview["admission_ready"] is False
-            and preview["reservation_created"] is False
-            and preview["execution_enabled"] is False
-        )
+        check(serving_budget_fits(preview, deployment_id, revision, row["owner_id"]))
         placement = operator.user_serving_placement(deployment_id, profile_id)
         check(placement["profile_id"] == profile_id and placement["deployment_id"] == deployment_id)
         check(placement["active"] is True)
@@ -485,6 +494,10 @@ def admit(
             stage = "maintenance-before-" + name
             check_admission_open(network, lambda part, value: save(stage + "-" + part, value))
             stage = name
+            if name == "reserve" and before_reserve is not None:
+                stage = "installer-before-reserve"
+                save(stage, before_reserve())
+                stage = name
             if name == "start":
                 check(datetime.fromisoformat(group["start_before"]) > clock())
             save(name + "-intent", {"revision": revision, "idempotency_key": keys[name]})
@@ -581,6 +594,7 @@ def admit(
             stopped["http_status"] = error.status
             # Only known local constants; arbitrary remote error strings are secrets-untrusted.
             if error.code in {
+                "QuotaUnavailable",
                 "UserServingWebhookChanged",
                 "UserServingDependenciesInvalid",
                 "UserServingRouteExpired",

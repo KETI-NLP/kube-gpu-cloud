@@ -13,7 +13,11 @@ import stat
 from pathlib import Path
 from uuid import UUID
 
-from gpu_platform_contracts.incident_custody import parse_custody
+from gpu_platform_contracts.incident_custody import (
+    HOST_ONLY_STATUS,
+    INTERRUPTED_STATUS,
+    parse_custody,
+)
 from gpu_platform_contracts.serving_incidents import pending_authority
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.node_observation import sha, shape, uuid
@@ -25,6 +29,28 @@ from gpu_platform_agent.strict_json import decode_json
 PROFILE = "incident-pre-native-admission-retirement/v1"
 NAME = "incident-native-retirement.json"
 MAX_BYTES = 16384
+
+
+def state_matches(state, marker, *, interrupted=False):
+    if state["event_head"] != marker["S1_head"]:
+        return False
+    operations = state["operations"]
+    if interrupted and state["unknown_request_outcome"]:
+        return (
+            set(operations) == {"parent", "creator", "daemon"}
+            and operations["parent"]["response"] is not None
+            and operations["creator"]["response"] is not None
+            and operations["daemon"]["response"] is None
+        )
+    if state["unknown_request_outcome"]:
+        return False
+    if marker["S1_head"] == "0" * 64:
+        return operations == {}
+    return (
+        set(operations) == {"parent", "creator", "daemon", "node_parent_stop"}
+        and operations["daemon"]["exit_code"] == 0
+        and operations["node_parent_stop"]["response"]["result"] == "done"
+    )
 
 
 def marker_document(value):
@@ -144,9 +170,11 @@ def _body(header, view, original_ready):
     check(
         ready["event"] == "NativeExecutionBootstrapRetained" and ready["no_runtime_attempt"] is True
     )
-    check(
-        kept["header_sha256"] == node["S1_header_sha256"] and kept["event_head"] == node["S1_head"]
-    )
+    final_head = node["S1_head"]
+    host_only = node.get("terminal_status") == HOST_ONLY_STATUS
+    check(kept["header_sha256"] == node["S1_header_sha256"] and kept["event_head"] == "0" * 64)
+    if node.get("terminal_status") != INTERRUPTED_STATUS:
+        check((final_head != "0" * 64) == host_only)
     check(originals["prepared_template_sha256"] == node["prepared_template_sha256"])
     check(digest(originals["prepared_template"]) == node["prepared_template_sha256"])
     body = dict(
@@ -172,6 +200,12 @@ def _body(header, view, original_ready):
         **pending_authority(),
     )
     return marker_document(body)
+
+
+def interrupted_reference(view, marker):
+    values = view["custody"]["custody"]["custody"]["nodes"]
+    (node,) = (value for value in values if value["node"]["uid"] == marker["node_uid"])
+    return node if node.get("terminal_status") == INTERRUPTED_STATUS else None
 
 
 def _raw_s1(journal):
@@ -231,6 +265,11 @@ def retire(journal, remote, original_ready):
     _local(journal)
     view = remote.view()  # Current administrator auth, including replay.
     body = _body(journal.header, view, original_ready)
+    interrupted = interrupted_reference(view, body)
+    if interrupted is not None:
+        from gpu_platform_agent.incident_interrupted_session import verify_reference
+
+        verify_reference(journal, original_ready, body, interrupted)
     check(str(journal.directory) == body["original_directory"])
     check(Path("/proc/sys/kernel/random/boot_id").read_text().strip() == body["boot_id"])
     raw = canonical(body)
@@ -240,7 +279,7 @@ def retire(journal, remote, original_ready):
         _local(journal)
         check(journal.c.execute("PRAGMA journal_mode").fetchone()[0] == "delete")
         state = journal.host_status()
-        check(state["operations"] == {} and state["event_head"] == body["S1_head"])
+        check(state_matches(state, body, interrupted=interrupted is not None))
         check(_raw_s1(journal) == (body["S1_metadata_bytes"], body["S1_metadata_sha256"]))
         with opened(str(journal.directory), directory=True) as parent:
             pin = DirectoryPin(**body["original_directory_pin"])
@@ -321,7 +360,7 @@ def main():
     from gpu_platform_agent.runtime_gpu_host_runtime import _journal_inputs, _startup_inputs
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=("retire", "status"))
+    parser.add_argument("stage", choices=("retire", "status", "systemd-retire", "systemd-status"))
     for name in ("startup-file", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--original-ready", type=Path)
@@ -345,7 +384,7 @@ def main():
         **values, **({"existing_only": True} if args.stage == "retire" else {"read_only": True})
     )
     try:
-        if args.stage == "retire":
+        if args.stage != "status":
             check(
                 args.server is not None
                 and args.token_file is not None
@@ -364,7 +403,17 @@ def main():
                 ),
                 args.deployment_id,
             )
-            value = retire(journal, remote, original)
+            if args.stage == "retire":
+                value = retire(journal, remote, original)
+            else:
+                from gpu_platform_agent.incident_systemd_session import retire as retire_systemd
+
+                value = retire_systemd(
+                    journal, remote, original, status_only=args.stage == "systemd-status"
+                )
+                write_new(args.output, canonical(value))
+                print(json.dumps(dict(profile=value["profile"], **pending_authority())))
+                return
         else:
             value = status(journal)
         write_new(args.output, canonical(value))
@@ -383,4 +432,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    # The systemd subcommands use an exact RetirementRemote type guard.
+    # Use the installed module's identity when Python is invoked with -m.
+    from gpu_platform_agent.incident_native_retirement import main as installed_main
+
+    installed_main()

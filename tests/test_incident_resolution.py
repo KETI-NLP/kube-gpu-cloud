@@ -541,18 +541,67 @@ def test_source_registration_contributor_cannot_make_final_decision(h, resolutio
     assert accounting(h) == original
 
 
-def test_new_group_can_reserve_same_physical_scope_without_reopening_original(h, resolution_case):
+@pytest.mark.parametrize("hold_preserved", [True, False])
+def test_new_group_can_reserve_same_physical_scope_without_reopening_original(
+    h, resolution_case, hold_preserved
+):
     from gpu_platform.application.serving_groups import ServingGroupService
     from test_user_serving import create, draft, reserve
 
     f = resolution_case
-    resolve(h, f)
+    if hold_preserved:
+        before = accounting(h)
+        view = f.manager.read_readmission(h.bob, f.row["id"])
+        decision = f.manager.readmit(
+            h.bob,
+            f.row["id"],
+            dict(
+                incident_id=f.body["incident_id"],
+                reason="TEST keep old hold",
+                review_sha256=view["review_sha256"],
+            ),
+            f.revision,
+            "future",
+        )
+        assert accounting(h) == before
+    else:
+        resolve(h, f)
     values = draft(h)
     values["name"] = "TEST next measured run"
     response = create(h, values, key="next-intent")
     assert response.status_code == 201, response.text
     row = response.json()
+    preview = h.client.post(f"/api/v1/serving-deployments/{row['id']}:preflight", headers=h.headers)
+    assert preview.status_code == 200, preview.text
+    assert preview.json()["credit"]["exposure_blocked"] is False
+    assert preview.json()["quota"]["fits"] is (not hold_preserved)
     response = reserve(h, row, key="next-reserve")
+    if hold_preserved:
+        assert (
+            response.status_code == 409 and response.json()["error"]["code"] == "QuotaUnavailable"
+        )
+        quota_input = dict(
+            readmission_id=decision["id"],
+            readmission_sha256=digest(decision),
+            reason="TEST release only GPU quota",
+        )
+
+        def release_quota(credential, key, **changes):
+            return f.manager.release_gpu_quota(
+                credential, f.row["id"], {**quota_input, **changes}, f.revision, key
+            )
+
+        with pytest.raises(Problem, match="IndependentIncidentReviewerRequired"):
+            release_quota(h.operator, "quota-operator")
+        with pytest.raises(Problem, match="IncidentReadmissionChanged"):
+            release_quota(h.bob, "quota-stale", readmission_sha256="0" * 64)
+        before_release = accounting(h)
+        receipt = release_quota(h.bob, "quota-only")
+        assert receipt["gpu"] == 2 and not receipt["credit_hold_released"]
+        assert release_quota(h.bob, "quota-only") == receipt
+        assert release_quota(h.bob, "quota-other-key") == receipt
+        assert accounting(h) == before_release
+        response = reserve(h, row, key="next-reserve-with-quota")
     assert response.status_code == 200, response.text
     binding = {
         key: copy.deepcopy(f.group["binding"][key])
@@ -584,3 +633,136 @@ def test_new_group_can_reserve_same_physical_scope_without_reopening_original(h,
     with h.db.uow() as u:
         assert u.serving_incidents.execution_retirement(f.group)["retired"]
         assert not u.serving_incidents.execution_retirement(next_group)["retired"]
+
+
+def test_readmit_future_allocations_preserves_hold_and_later_disposition(h, resolution_case):
+    f = resolution_case
+    before = accounting(h)
+    view = f.manager.read_readmission(h.bob, f.row["id"])
+    body = dict(
+        incident_id=f.body["incident_id"],
+        review_sha256=view["review_sha256"],
+        reason="TEST reviewed two independent driver journals",
+    )
+
+    def readmit(credential=h.bob, key="new-only", **changes):
+        return f.manager.readmit(credential, f.row["id"], {**body, **changes}, f.revision, key)
+
+    with pytest.raises(Problem, match="IndependentIncidentReviewerRequired"):
+        readmit(h.operator)
+    with pytest.raises(Problem, match="IncidentReadmissionChanged"):
+        readmit(review_sha256="0" * 64)
+    with h.db.uow() as u:
+        assert u.serving_incidents.launch_quarantine(f.group["binding"]["user_runtime"])["blocked"]
+    result = readmit()
+    assert result["original_attempt_permanently_retired"] and result["future_allocations_only"]
+    assert not any(
+        result[k] for k in ("reservation_released", "credit_hold_released", "settlement_approved")
+    )
+    assert readmit() == result
+    with pytest.raises(Problem, match="IncidentAlreadyReadmitted"):
+        readmit(key="other")
+    with h.db.uow() as u:
+        assert u.serving_incidents.resolution(f.group["id"]) is None
+        assert not u.serving_incidents.launch_quarantine(f.group["binding"]["user_runtime"])[
+            "blocked"
+        ]
+        assert u.serving_incidents.execution_retirement(f.group)["retired"]
+        assert u.credit_execution.uncertain(f.group["tenant_id"])
+        assert not u.credit_execution.uncertain(
+            f.group["tenant_id"], serving_project=f.group["project_id"]
+        )
+        assert u.credit_execution.uncertain(f.group["tenant_id"], serving_project=uuid4())
+    assert accounting(h) == before
+    assert f.manager.read_readmission(h.bob, f.row["id"])["readmission"] == result
+    refresh(h, f)
+    assert resolve(h, f)["credit_hold_released"]
+
+
+@pytest.mark.parametrize("incident_hold", [(1020, 1020, 0)])
+def test_readmission_http_one_receipt_preserves_1020_and_denies_client_proof(
+    h, resolution_case, incident_hold
+):
+    f = resolution_case
+    app = create_app(
+        h.service,
+        h.db.run,
+        "TEST-readmission-cursor-secret-over-32",
+        user_serving_catalog=f.catalog,
+    )
+    path = f"/api/v1/user-serving-deployments/{f.row['id']}/incident"
+    headers = {
+        "Authorization": "Bearer " + h.bob,
+        "If-Match": f'"{f.revision}"',
+        "Idempotency-Key": "driver-review",
+    }
+    before = accounting(h)
+    assert any(
+        r["attempt_id"] == f.group["attempt_id"] and r["unconsumed_microcredits"] == 1020
+        for r in before["credit_holds"]
+    )
+    with TestClient(app) as api:
+        planned = api.get(path + "/readmission", headers=headers)
+        assert planned.status_code == 200
+        body = dict(
+            incident_id=f.body["incident_id"],
+            review_sha256=planned.json()["review_sha256"],
+            reason="TEST future reservations only",
+        )
+        assert (
+            api.post(
+                path + ":readmit", headers=headers, json={**body, "credit_hold_released": True}
+            ).status_code
+            == 422
+        )
+        saved = api.post(path + ":readmit", headers=headers, json=body)
+        assert saved.status_code == 200, saved.text
+        assert api.post(path + ":readmit", headers=headers, json=body).json() == saved.json()
+        historic = api.get(path + "/readmission", headers=headers).json()
+        assert historic["readmission"] == saved.json() and historic["historical_receipt"]
+    assert accounting(h) == before
+
+
+def test_readmission_keeps_other_unknown_holds_and_changed_exposure_blocking(h, resolution_case):
+    f = resolution_case
+    view = f.manager.read_readmission(h.bob, f.row["id"])
+    f.manager.readmit(
+        h.bob,
+        f.row["id"],
+        dict(
+            incident_id=f.body["incident_id"],
+            review_sha256=view["review_sha256"],
+            reason="TEST exact hold",
+        ),
+        f.revision,
+        "exact",
+    )
+
+    def blocked():
+        with h.db.uow() as u:
+            return u.credit_execution.uncertain(
+                f.group["tenant_id"], serving_project=f.group["project_id"]
+            )
+
+    assert not blocked()
+    other = query(
+        h,
+        "SELECT id FROM control.credit_holds WHERE attempt_id<>%s LIMIT 1",
+        (f.group["attempt_id"],),
+    )[0]["id"]
+    query(
+        h, "UPDATE control.credit_holds SET state='Unknown',released_at=NULL WHERE id=%s", (other,)
+    )
+    assert blocked()
+    query(
+        h,
+        "UPDATE control.credit_holds SET state='Released',released_at=clock_timestamp() WHERE id=%s",
+        (other,),
+    )
+    assert not blocked()
+    query(
+        h,
+        "UPDATE control.credit_holds SET initial_microcredits=initial_microcredits+1, unconsumed_microcredits=unconsumed_microcredits+1 WHERE attempt_id=%s",
+        (f.group["attempt_id"],),
+    )
+    assert blocked()

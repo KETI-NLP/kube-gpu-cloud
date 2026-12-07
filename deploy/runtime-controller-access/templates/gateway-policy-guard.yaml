@@ -1,0 +1,55 @@
+{{- with .Values.admissionNetwork }}
+{{- if .gatewayPort }}
+{{- $port := int .gatewayPort }}
+{{- if or (lt $port 1) (gt $port 65535) }}{{ fail "invalid leader port" }}{{ end }}
+{{- $manager := printf "gp-runtime-%s-management" (printf "%s/%s" $.Release.Namespace $.Release.Name | sha256sum | trunc 16) }}
+{{- $name := printf "%s-gateway" $manager }}
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata: {name: {{ $name }}}
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [networking.k8s.io]
+        apiVersions: [v1]
+        operations: [UPDATE]
+        resources: [networkpolicies]
+        resourceNames: [{{ .clientPolicy.name | quote }}]
+  matchConditions:
+    - name: controller
+      expression: {{ printf "request.userInfo.username == '%s' && request.namespace == '%s'" (printf "system:serviceaccount:%s:%s" $.Release.Namespace $manager) .gatewayNamespace | quote }}
+  validations:
+    - expression: >-
+        object.spec.ingress == oldObject.spec.ingress &&
+        object.spec.podSelector == oldObject.spec.podSelector &&
+        object.spec.policyTypes == oldObject.spec.policyTypes &&
+        size(oldObject.spec.egress) == 4 && size(object.spec.egress) == 5 &&
+        object.spec.egress[1] == oldObject.spec.egress[0] &&
+        object.spec.egress[2] == oldObject.spec.egress[1] &&
+        object.spec.egress[3] == oldObject.spec.egress[2] &&
+        object.spec.egress[4] == oldObject.spec.egress[3]
+      message: Preserve the reviewed gateway and its existing connections.
+    - expression: >-
+        size(object.spec.egress[0].ports) == 1 &&
+        object.spec.egress[0].ports[0].protocol == 'TCP' &&
+        object.spec.egress[0].ports[0].port == {{ $port }} &&
+        !has(object.spec.egress[0].ports[0].endPort) &&
+        size(object.spec.egress[0].to) == 1 &&
+        !has(object.spec.egress[0].to[0].ipBlock) &&
+        !has(object.spec.egress[0].to[0].namespaceSelector.matchExpressions) &&
+        object.spec.egress[0].to[0].namespaceSelector.matchLabels == {'kubernetes.io/metadata.name':'{{ $.Values.workloadNamespace }}'} &&
+        !has(object.spec.egress[0].to[0].podSelector.matchExpressions) &&
+        size(object.spec.egress[0].to[0].podSelector.matchLabels) == 2 &&
+        object.spec.egress[0].to[0].podSelector.matchLabels['gpu-platform.dev/role'] == 'leader' &&
+        object.spec.egress[0].to[0].podSelector.matchLabels['gpu-platform.dev/group-attempt'].matches('^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$')
+      message: Allow one connection to the LWS leader in the approved namespace.
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata: {name: {{ $name }}}
+spec:
+  policyName: {{ $name }}
+  validationActions: [Deny]
+{{- end }}
+{{- end }}

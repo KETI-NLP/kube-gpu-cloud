@@ -13,12 +13,13 @@ from threading import Barrier
 from types import SimpleNamespace
 
 import pytest
+from gpu_platform_agent import runtime_first_bootstrap_journal as module
 from gpu_platform_agent.nri_s1_install_journal import S1InstallJournal
 from gpu_platform_agent.runtime_gpu_host_runtime import _journal_inputs
 from gpu_platform_agent.scoped_runc import DirectoryPin
 from test_runtime_gpu_host_bootstrap import inputs, plan
+from test_runtime_kubelet_images import image_inputs as image_inputs
 
-from scripts import runtime_first_bootstrap_journal as module
 from scripts import runtime_original_native_frame as native
 
 
@@ -248,3 +249,221 @@ def test_parent_changed_during_original_check_is_rejected_before_header(tmp_path
         module.FirstBootstrapJournal(value, pin, current)
     assert not list(parent.iterdir())
     assert not list((tmp_path / "preserved-parent").glob("*/s1-install.sqlite"))
+
+
+def test_seal_once_and_replay_only_with_the_original_live_journal(tmp_path):
+    value, _, pin = case(tmp_path)
+    journal = module.FirstBootstrapJournal(value, pin, lambda: None)
+    try:
+        with pytest.raises(ValueError):
+            journal.read_first_ready()
+        originals = dict(
+            startup=value,
+            bootstrap_journal=journal.receipt(),
+            original_route_prepared_before_reserve=True,
+            original_child_images_prepared_before_reserve=True,
+        )
+        for altered in (
+            dict(startup=value | {"profile": "different"}),
+            dict(bootstrap_journal={}),
+            dict(original_child_images_prepared_before_reserve=False),
+        ):
+            with pytest.raises(ValueError):
+                journal.first_ready(originals | altered)
+        wire = journal.first_ready(originals)
+        report = json.loads(wire)
+        assert wire.endswith(b"\n") and report["originals"] == originals
+        assert report["originals_sha256"] == module.digest(originals)
+        assert report["physical_or_settlement_authority"] is False
+        with pytest.raises(ValueError):
+            journal.first_ready(originals)
+        originals.clear()
+        assert journal.read_first_ready() == wire
+        with ThreadPoolExecutor(max_workers=1) as pool, pytest.raises(ValueError):
+            pool.submit(journal.read_first_ready).result()
+    finally:
+        journal.close()
+    with pytest.raises(ValueError):
+        journal.read_first_ready()
+
+
+def test_preparation_owner_receives_only_journal_and_pins_image_evidence(tmp_path):
+    startup, parent, pin = case(tmp_path)
+    measurements = {"application": "test-application", "sandbox": "test-sandbox"}
+    binding = {"request_sha256": "a" * 64, "images_sha256": module.digest(measurements)}
+    first = module.FirstBootstrapJournal.for_preparation
+    with pytest.raises(ValueError):
+        first(
+            startup["journal"],
+            module.digest(startup),
+            pin,
+            lambda: None,
+            node_preparation=binding | {"images_sha256": "invalid"},
+        )
+    assert not list(parent.iterdir())
+    owner = first(
+        startup["journal"], module.digest(startup), pin, lambda: None, node_preparation=binding
+    )
+    try:
+        assert "bootstrap_credentials" not in owner.args
+        original = dict(
+            startup=startup,
+            bootstrap_journal=owner.receipt(),
+            node_preparation=dict(binding),
+            prepared_images=measurements,
+            original_route_prepared_before_reserve=True,
+            original_child_images_prepared_before_reserve=True,
+        )
+        for changed in (
+            {"prepared_images": {}},
+            {"node_preparation": binding | {"request_sha256": "b" * 64}},
+            {"startup": startup | {"execution": {}}},
+        ):
+            with pytest.raises(ValueError):
+                owner.first_ready(original | changed)
+        wire = owner.first_ready(original)
+        assert wire == owner.read_first_ready() == owner.read_first_ready()
+        with pytest.raises(FileExistsError):
+            first(
+                startup["journal"],
+                module.digest(startup),
+                pin,
+                lambda: None,
+                node_preparation=binding,
+            )
+    finally:
+        owner.close()
+
+
+def test_committed_node_start_opens_only_its_journal_and_replays_while_live(tmp_path, image_inputs):
+    from datetime import UTC, datetime, timedelta
+    from uuid import uuid4
+
+    from gpu_platform_agent.runtime_node_image_session import prepare_reviewed_start
+    from gpu_platform_agent.runtime_prepared_images import PreparedExecutionImages
+
+    startup, parent, pin = case(tmp_path)
+    journal = startup["journal"]
+    target = journal["host_bootstrap"]["target"]
+    now = datetime.now(UTC)
+    end = now + timedelta(minutes=1)
+    start = dict(
+        state="StartInputVerified",
+        session_opened=False,
+        attempt_id=journal["attempt_id"],
+        request_uid=str(uuid4()),
+        review_uid=str(uuid4()),
+        valid_until=end.isoformat(),
+    )
+    prep = dict(
+        runtime_class_uid=str(uuid4()),
+        handler="test",
+        issued_at=now.isoformat(),
+        expires_at=end.isoformat(),
+        attempt_id=start["attempt_id"],
+        system_pod_create=False,
+    )
+    report = dict(
+        deployment_id=str(uuid4()),
+        scope_id=str(uuid4()),
+        node=target["node"],
+        node_uid=target["node_uid"],
+        boot_id=target["boot_id"],
+        cluster_uid=target["cluster_uid"],
+        architecture="amd64",
+        workload_namespace_uid=target["trial_namespace_uid"],
+        service_account_uid=str(uuid4()),
+        service_account="system:serviceaccount:ns:node",
+        reporter_pod_uid=str(uuid4()),
+        preparation=prep,
+        start_input=start,
+    )
+    db = tmp_path / "preparation.db"
+    live = dict(report)
+
+    def clock():
+        return now
+
+    def current_report():
+        return live
+
+    req = prepare_reviewed_start(db, image_inputs, report, clock, current_report)
+    args = dict(
+        database=db,
+        request=req,
+        deployment_id=report["deployment_id"],
+        scope_id=report["scope_id"],
+        clock=clock,
+        current_report=current_report,
+    )
+
+    def open_owner(**changes):
+        return module.FirstBootstrapJournal.for_reviewed_node(
+            journal, module.digest(startup), pin, lambda: None, **(args | changes)
+        )
+
+    with pytest.raises(ValueError):
+        open_owner(scope_id=str(uuid4()))
+    live["reporter_pod_uid"] = str(uuid4())
+    with pytest.raises(ValueError):
+        open_owner()
+    assert not list(parent.iterdir())
+    live.update(report)
+    owner = open_owner()
+    try:
+        with pytest.raises(FileExistsError):
+            open_owner()
+        originals = dict(
+            startup=startup,
+            bootstrap_journal=owner.receipt(),
+            original_route_prepared_before_reserve=True,
+            original_child_images_prepared_before_reserve=True,
+            prepared_images=PreparedExecutionImages(image_inputs).measurements(),
+            node_preparation={
+                "request_sha256": module.digest(req),
+                "images_sha256": req["prepared_images_sha256"],
+            },
+        )
+        wire = owner.first_ready(originals)
+        assert owner.read_first_ready() == wire == owner.read_first_ready()
+        live["service_account_uid"] = str(uuid4())
+        with pytest.raises(ValueError):
+            owner.read_first_ready()
+        live.update(report)
+        now = end
+        with pytest.raises(ValueError):
+            owner.read_first_ready()
+    finally:
+        owner.close()
+
+
+def test_native_journal_rechecks_retained_runtime_on_first_and_replay(tmp_path):
+    startup, _, pin = case(tmp_path)
+    live = {"kubelet": {"pid": 31}, "primary": {"pid": 45}}
+    journal = module.FirstBootstrapJournal.for_preparation(
+        startup["journal"],
+        module.digest(startup),
+        pin,
+        lambda: None,
+        node_preparation=None,
+        current_runtime=lambda: live,
+    )
+    try:
+        originals = dict(
+            **live,
+            startup=startup,
+            bootstrap_journal=journal.receipt(),
+            original_route_prepared_before_reserve=True,
+            original_child_images_prepared_before_reserve=True,
+        )
+        with pytest.raises(ValueError):
+            journal.first_ready(dict(originals, primary={"pid": 46}))
+        wire = journal.first_ready(originals)
+        assert journal.read_first_ready() == wire
+        live["primary"] = {"pid": 46}
+        with pytest.raises(ValueError):
+            journal.read_first_ready()
+        # Subsequent runtime progress can inspect the journal after kubelet replacement.
+        journal.current()
+    finally:
+        journal.close()

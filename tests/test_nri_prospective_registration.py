@@ -15,6 +15,7 @@ from gpu_platform_agent.nri_live_registration import (
     validate_live_source_bundle,
 )
 from gpu_platform_agent.nri_prospective_registration import (
+    compact_install_ids,
     current_scheduled_lws_snapshot,
     main,
     prepare_prospective_registration,
@@ -62,6 +63,28 @@ def prepare(values, snapshot):
         principal=values["principal"],
         **{k: v for k, v in snapshot.items() if k != "cluster_uid"},
     )
+
+
+def test_request_scoped_names_match_the_original_registration(tmp_path):
+    values, snapshot = fixture(tmp_path)
+    ticket = str(uuid4())
+    uid = snapshot["expected_node"]["uid"]
+    names = compact_install_ids(ticket, uid)
+    assert names["source"] != names["publisher"]
+    assert names != compact_install_ids(str(uuid4()), uid)
+    assert names != compact_install_ids(ticket, str(uuid4()))
+    args = dict(
+        snapshot,
+        build_digest=values["build_digest"],
+        principal=values["principal"],
+        s1_request_uid=ticket,
+    )
+    result = prepare_prospective_registration(values["directory"], **args)
+    assert result["source_id"] == names["source"]
+    original = files(values["directory"])
+    with pytest.raises(ValueError, match="LiveSourceDirectoryExists"):
+        prepare_prospective_registration(values["directory"], **args)
+    assert files(values["directory"]) == original
 
 
 def files(directory):

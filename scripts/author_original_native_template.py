@@ -25,8 +25,10 @@ from gpu_platform_evidence.runtime_cri_policy import guaranteed_resources, user_
 
 from scripts import prepare_original_native_inputs as preparation
 from scripts import prepare_runtime_native_mounts as compute
+from scripts.runtime_original_native_frame import selected_primary_socket
 
 PROFILE = "gpu-platform-original-native-template-authoring/v1"
+SCOPED_INPUT = "gpu-platform-native-scope-input/v1"
 
 
 def check(value):
@@ -34,7 +36,67 @@ def check(value):
         raise ValueError("OriginalNativeTemplateAuthoringRejected")
 
 
-def author_node(value, *, observed_at, remote_root=False):
+def bind_reviewed_attempts(source, request, allocations):
+    """Join installation inputs to one two-node request before compiling a new pair."""
+    value = json.loads(canonical(source))
+    preparation.public_only(value)
+    observations = value.pop("cri_socket_observations", None)
+    shape(value, "profile rows nodes")
+    shape(request, "deployment_id scope_id cluster_uid namespace_uid nodes attempts")
+    check(value["profile"] == SCOPED_INPUT and len(value["rows"]) == len(value["nodes"]) == 2)
+    check({row["name"] for row in value["rows"]} == set(value["nodes"]))
+    if observations is not None:
+        check(type(observations) is dict and set(observations) == set(value["nodes"]))
+        for field in ("pod_uid", "job_uid"):
+            ids = [item[field] for item in observations.values()]
+            check(len(set(ids)) == 2 and all(str(UUID(v)) == v for v in ids))
+    node_ids = {node["target"]["node_uid"] for node in value["nodes"].values()}
+    check(
+        len(node_ids) == 2
+        and node_ids == set(request["nodes"]) == set(request["attempts"]) == set(allocations)
+    )
+    ids = [*request["attempts"].values(), *allocations.values()]
+    check(len(set(request["attempts"].values())) == 2)
+    check(all(isinstance(i, str) and str(UUID(i)) == i for i in ids))
+    for row in value["rows"]:
+        node = value["nodes"][row["name"]]
+        target = node["target"]
+        uid = target["node_uid"]
+        runtime = node["placement"]["runtime"]
+        check(node["placement"]["deployment_id"] == request["deployment_id"])
+        check(runtime["scope_id"] == request["scope_id"])
+        check(runtime["cluster_uid"] == target["cluster_uid"] == request["cluster_uid"])
+        check(
+            runtime["namespace"]["uid"] == target["trial_namespace_uid"] == request["namespace_uid"]
+        )
+        check(row["name"] == target["node"] and request["nodes"][uid] == target["boot_id"])
+        if observations is not None:
+            observation = observations[row["name"]]
+            shape(observation, "attempt_id node_uid boot_id pin pod_uid job_uid")
+            check(observation["node_uid"] == uid and observation["boot_id"] == target["boot_id"])
+            check(observation["attempt_id"] == request["attempts"][uid])
+            first = node["first"]
+            check(first["primary_endpoint"] == "/run/k3s/containerd/containerd.sock")
+            selection = selected_primary_socket(
+                dict(
+                    primary_endpoint=first["primary_endpoint"], primary_path_pin=observation["pin"]
+                )
+            )
+            first["primary_path_pin"] = selection["pin"]
+        check(
+            node["native"]["server"] == target["server"]
+            and node["native"]["ca_sha256"] == target["ca_sha256"]
+        )
+        check("template" not in node and "allocation_id" not in node["authoring"])
+        for part in (row["expected"], row["plan"], node):
+            check("attempt_id" not in part)
+            part["attempt_id"] = request["attempts"][uid]
+        node["authoring"]["allocation_id"] = allocations[uid]
+    value["profile"] = PROFILE
+    return value
+
+
+def author_node(value, *, observed_at, remote_root=False, node_owned=False):
     """Replace the absent template with a newly authored six-key document.
 
     All layout, files, images, source/session, producer and infrastructure facts
@@ -233,14 +295,16 @@ def author_node(value, *, observed_at, remote_root=False):
             image_store_config(raw, prefix, inputs["image_store"]["root"])
         ).decode(),
         prefix=prefix,
-        handler=runtime["runtime_class"]["handler"],
+        handler=preparation.preparation_handler(runtime, node_owned=node_owned),
     )
     value["template"] = prepare_template(document, remote_root=remote_root)
-    preparation.assemble_node(value, observed_at=observed_at, remote_root=remote_root)
+    preparation.assemble_node(
+        value, observed_at=observed_at, remote_root=remote_root, node_owned=node_owned
+    )
     return value
 
 
-def author_pair(value, *, observed_at, remote_root=False, host_relay=False):
+def author_pair(value, *, observed_at, remote_root=False, host_relay=False, starter_subject=None):
     value = json.loads(canonical(value))
     shape(value, "profile rows nodes")
     check(value["profile"] == PROFILE)
@@ -248,11 +312,20 @@ def author_pair(value, *, observed_at, remote_root=False, host_relay=False):
         profile=preparation.PROFILE,
         rows=value["rows"],
         nodes={
-            name: author_node(node, observed_at=observed_at, remote_root=remote_root)
+            name: author_node(
+                node,
+                observed_at=observed_at,
+                remote_root=remote_root,
+                node_owned=host_relay and starter_subject is not None,
+            )
             for name, node in value["nodes"].items()
         },
     )
     preparation.assemble_pair(
-        result, observed_at=observed_at, remote_root=remote_root, host_relay=host_relay
+        result,
+        observed_at=observed_at,
+        remote_root=remote_root,
+        host_relay=host_relay,
+        starter_subject=starter_subject,
     )
     return result

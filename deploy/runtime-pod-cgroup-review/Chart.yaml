@@ -1,0 +1,4 @@
+apiVersion: v2
+name: runtime-pod-cgroup-review
+description: Observe the original Kubernetes Pod cgroup on an enrolled systemd node
+version: 0.1.0

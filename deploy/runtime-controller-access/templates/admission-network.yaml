@@ -1,0 +1,65 @@
+{{- with .Values.admissionNetwork }}
+{{- $v := . -}}
+{{- $work := $.Values.workloadNamespace -}}
+{{- $gateway := $v.gatewayNamespace -}}
+{{- $s1 := required "S1 request missing" (lookup "v1" "ConfigMap" $.Release.Namespace $.Values.requestName) -}}
+{{- $request := mustFromJson (index $s1.data "request.json") -}}
+{{- $ns := required "workspace missing" (lookup "v1" "Namespace" "" $work) -}}
+{{- $gw := required "gateway missing" (lookup "v1" "Namespace" "" $gateway) -}}
+{{- if or (ne $.Values.runtimeClass "nvidia") (ne $s1.metadata.uid $.Values.s1PublicationRequestUID) (ne $request.namespace_uid $ns.metadata.uid) (ne (index $ns.metadata.annotations "gpu-platform.dev/serving-scope") $request.scope_id) (ne $gw.metadata.uid $v.gatewayUID) (has $gateway (list $work $.Release.Namespace "kube-system" "default")) }}{{ fail "invalid admission workspace or gateway" }}{{ end -}}
+{{- $manager := printf "gp-runtime-%s-management" (printf "%s/%s" $.Release.Namespace $.Release.Name | sha256sum | trunc 16) -}}
+{{- $role := printf "%s-admission" $manager -}}
+{{- if $v.policyMutation }}
+{{- $guardName := printf "%s-gateway" $manager }}
+{{- $guard := required "install gateway guard before enabling policy changes" (lookup "admissionregistration.k8s.io/v1" "ValidatingAdmissionPolicy" "" $guardName) }}
+{{- $binding := required "gateway guard binding missing" (lookup "admissionregistration.k8s.io/v1" "ValidatingAdmissionPolicyBinding" "" $guardName) }}
+{{- if or (not $v.gatewayPort) (ne $guard.metadata.uid $v.guardUID) (ne $binding.metadata.uid $v.guardBindingUID) $guard.metadata.deletionTimestamp $binding.metadata.deletionTimestamp (ne $guard.metadata.generation $guard.status.observedGeneration) $guard.status.typeChecking.expressionWarnings (ne $binding.spec.policyName $guardName) (not (has "Deny" $binding.spec.validationActions)) }}{{ fail "gateway guard is not verified" }}{{ end }}
+{{- end }}
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: {name: {{ $role }}}
+rules:
+  - {apiGroups: [""], resources: [namespaces], resourceNames: [{{ $gateway | quote }}], verbs: [get]}
+  - {apiGroups: [admissionregistration.k8s.io], resources: [validatingadmissionpolicies, validatingadmissionpolicybindings], verbs: [list]}
+{{- $kinds := list }}
+{{- range $v.webhooks }}
+{{- if or (not (has .kind (list "MutatingWebhookConfiguration" "ValidatingWebhookConfiguration"))) (has .kind $kinds) }}{{ fail "invalid LWS webhook kind" }}{{ end }}
+{{- $kinds = append $kinds .kind }}
+{{- $obj := required "reviewed LWS webhook missing" (lookup "admissionregistration.k8s.io/v1" .kind "" .object.name) }}
+{{- if or $obj.metadata.deletionTimestamp (ne $obj.metadata.uid .object.uid) }}{{ fail "reviewed LWS webhook changed" }}{{ end }}
+  - {apiGroups: [admissionregistration.k8s.io], resources: [{{ printf "%ss" (lower .kind) }}], resourceNames: [{{ .object.name | quote }}], verbs: [get]}
+{{- end }}
+{{- if ne (len $kinds) 2 }}{{ fail "both LWS webhooks required" }}{{ end }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: {name: {{ $role }}}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: {{ $role }}}
+subjects: [{kind: ServiceAccount, namespace: {{ $.Release.Namespace }}, name: {{ $manager }}}]
+{{- range $i,$space := list $work $gateway }}
+{{- $pins := ternary (list $v.workloadPolicy $v.gatewayPolicy) (list $v.clientPolicy) (eq $i 0) }}
+{{- $names := list }}
+{{- range $pins }}
+{{- $obj := required "reviewed network policy missing" (lookup "networking.k8s.io/v1" "NetworkPolicy" $space .name) }}
+{{- if or $obj.metadata.deletionTimestamp (ne $obj.metadata.uid .uid) (has .name $names) }}{{ fail "reviewed policy changed" }}{{ end }}
+{{- $names = append $names .name }}
+{{- end }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {namespace: {{ $space }}, name: {{ $role }}}
+rules:
+  {{- if eq $space $work }}
+  - {apiGroups: [""], resources: [pods], verbs: [list]}
+  - {apiGroups: [leaderworkerset.x-k8s.io], resources: [leaderworkersets], verbs: [get]}
+  {{- end }}
+  - {apiGroups: [networking.k8s.io], resources: [networkpolicies], verbs: [list]}
+  - {apiGroups: [networking.k8s.io], resources: [networkpolicies], verbs: {{ ternary "[get, patch]" "[get]" (eq ($v.policyMutation | default false) true) }}, resourceNames: {{ toJson $names }}}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {namespace: {{ $space }}, name: {{ $role }}}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: {{ $role }}}
+subjects: [{kind: ServiceAccount, namespace: {{ $.Release.Namespace }}, name: {{ $manager }}}]
+{{- end }}
+{{- end }}

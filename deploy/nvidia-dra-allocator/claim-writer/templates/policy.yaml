@@ -1,0 +1,79 @@
+{{- $dns := "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$" -}}
+{{- if not (and (regexMatch $dns .Values.scopeNamespace) (regexMatch $dns .Values.writerServiceAccount) (eq 2 (len .Values.pools)) (eq 2 (len (uniq .Values.pools)))) }}{{ fail "two different GPU pools, a scope namespace and a writer ServiceAccount are required" }}{{ end -}}
+{{- range .Values.pools }}{{ if not (regexMatch $dns .) }}{{ fail "invalid pool" }}{{ end }}{{ end -}}
+{{- $uuid := "^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$" -}}
+{{- if not (or (eq (len .Values.claims) 0) (eq (len .Values.claims) 2)) }}{{ fail "supply either zero or two verified claim bindings" }}{{ end -}}
+{{- $seenPools := dict -}}{{- $seenClaims := dict -}}{{- $seenPods := dict -}}
+{{- range .Values.claims -}}
+{{- if not (and (has .pool $.Values.pools) (not (hasKey $seenPools .pool)) (regexMatch $uuid .claimUID) (not (hasKey $seenClaims .claimUID)) (regexMatch $uuid .podUID) (not (hasKey $seenPods .podUID))) }}{{ fail "each GPU requires a distinct claim UID, Pod UID and pool" }}{{ end -}}
+{{- $_ := set $seenPools .pool true -}}{{- $_ := set $seenClaims .claimUID true -}}{{- $_ := set $seenPods .podUID true -}}
+{{- end }}
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: {{ .Release.Name }}
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ["resource.k8s.io"]
+        apiVersions: ["v1"]
+        operations: ["UPDATE"]
+        resources: ["resourceclaims/status"]
+        scope: Namespaced
+  matchConditions:
+    - name: selected-gpu
+      expression: >-
+        [oldObject, object].exists(c, has(c.status) && has(c.status.allocation) &&
+        has(c.status.allocation.devices) && has(c.status.allocation.devices.results) &&
+        c.status.allocation.devices.results.exists(d, d.driver == 'gpu.nvidia.com' &&
+        d.pool in {{ toJson .Values.pools }} && d.device == 'gpu-0'))
+  variables:
+    - name: wasAllocated
+      expression: has(oldObject.status) && has(oldObject.status.allocation)
+    - name: allocated
+      expression: has(object.status) && has(object.status.allocation)
+    - name: writer
+      expression: >-
+        request.namespace == {{ .Values.scopeNamespace | toJson }} &&
+        request.userInfo.username == {{ printf "system:serviceaccount:%s:%s" .Release.Namespace .Values.writerServiceAccount | toJson }}
+    - name: approved
+      expression: >-
+        {{- if .Values.claims }}
+        {{ toJson .Values.claims }}.exists(b,
+        object.metadata.uid == b.claimUID && has(object.metadata.ownerReferences) &&
+        object.metadata.ownerReferences.exists(o, has(o.controller) && o.controller &&
+        o.apiVersion == 'v1' && o.kind == 'Pod' && o.uid == b.podUID) &&
+        [oldObject, object].all(c, !has(c.status) || !has(c.status.allocation) ||
+        (size(c.status.allocation.devices.results) == 1 &&
+        c.status.allocation.devices.results.all(d, d.request == 'gpu' && d.driver == 'gpu.nvidia.com' &&
+        d.pool == b.pool && d.device == 'gpu-0' && !has(d.shareID) &&
+        !has(d.consumedCapacity) && (!has(d.adminAccess) || !d.adminAccess)))) &&
+        (!has(object.status.reservedFor) || object.status.reservedFor.all(p,
+        p.resource == 'pods' && (!has(p.apiGroup) || p.apiGroup == '') && p.uid == b.podUID)))
+        {{- else }}
+        false
+        {{- end }}
+  validations:
+    - expression: >-
+        (variables.wasAllocated && variables.allocated &&
+        oldObject.status.allocation == object.status.allocation &&
+        (request.namespace != {{ .Values.scopeNamespace | toJson }} ||
+        (has(oldObject.status.reservedFor) && has(object.status.reservedFor) && oldObject.status.reservedFor == object.status.reservedFor)) &&
+        ((!has(object.status.reservedFor)) ||
+        (has(oldObject.status.reservedFor) && object.status.reservedFor.all(p, p in oldObject.status.reservedFor)))) ||
+        (variables.wasAllocated && !variables.allocated && request.namespace != {{ .Values.scopeNamespace | toJson }}) ||
+        (variables.writer && variables.approved &&
+        (variables.wasAllocated != variables.allocated) &&
+        ((variables.allocated && has(object.status.reservedFor) && size(object.status.reservedFor) == 1) ||
+        (!variables.allocated && (!has(object.status.reservedFor) || size(object.status.reservedFor) == 0))))
+      message: The selected GPU requires its approved allocation writer and claim binding.
+{{- if .Values.enforce }}
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata: {name: {{ .Release.Name }}}
+spec:
+  policyName: {{ .Release.Name }}
+  validationActions: [Deny]
+{{- end }}

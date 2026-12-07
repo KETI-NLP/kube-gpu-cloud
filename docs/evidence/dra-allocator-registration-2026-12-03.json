@@ -1,0 +1,46 @@
+{
+  "observed_at": "2026-12-03T08:16:13.604072+00:00",
+  "nodes": {
+    "workstation1": {
+      "ready": true,
+      "restored_nvidia_gpu": 1,
+      "dra_registration": {
+        "event": "dra-device",
+        "value": {
+          "slice": "00000-gpu.nvidia.com-workstation1-4bdd4",
+          "slice_uid": "d735ec61-7a04-41e4-9484-26bdec5c4ddb",
+          "uuid": "GPU-4a80eb89-965d-e9f7-ec0f-a7727d94f789"
+        },
+        "utc": "2026-12-03T08:15:04Z"
+      },
+      "image": "127.0.0.1:31547/gpu-platform/dra-lifecycle@sha256:e32b4918efd9eccb15ff585e2ccea6c5bb34563507cdadd697ad94079b24f5d8"
+    },
+    "spark-6bd6": {
+      "ready": true,
+      "restored_nvidia_gpu": 1,
+      "dra_registration": {
+        "event": "dra-device",
+        "value": {
+          "slice": "00000-gpu.nvidia.com-spark-6bd6-j7rv9",
+          "slice_uid": "b6922265-c3a7-4954-987e-3ae560f5aa58",
+          "uuid": "GPU-217a6f07-bd96-2280-dd89-46bf9f274bab"
+        },
+        "utc": "2026-12-03T08:15:43Z"
+      },
+      "image": "127.0.0.1:31547/gpu-platform/dra-lifecycle@sha256:a7231bbdf1c568b6cdff8be3dec8d95f6be3c79d8df3477ec3759510c879d6b8"
+    }
+  },
+  "remaining_trial_releases": 0,
+  "remaining_claims": 0,
+  "remaining_slices": 0,
+  "platform_incident": {
+    "checked_at": "2026-12-03T08:15:50.580268+00:00",
+    "state": "AwaitingFencing",
+    "blocked": true,
+    "release": false,
+    "held": "1020",
+    "finalized": "0",
+    "review_blocker": "IncidentOriginalOperatingHistoryRequired"
+  },
+  "dra_workload_tested": false
+}

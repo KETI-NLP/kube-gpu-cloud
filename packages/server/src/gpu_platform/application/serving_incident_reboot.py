@@ -32,6 +32,7 @@ class ServingIncidentRebootService:
 
     @staticmethod
     def current(u, deployment, group, workload, expected=None):
+        check(u.serving_incidents.resolution(group["id"]) is None)
         row = u.serving_incidents.maintenance(group["id"])
         check(row is not None and row["body"]["state"] == "Prepared")
         receipt = row["body"]

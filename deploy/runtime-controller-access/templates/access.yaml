@@ -1,0 +1,174 @@
+{{- $work := required "workloadNamespace is required" .Values.workloadNamespace -}}
+{{- $product := required "productNamespace is required" .Values.productNamespace -}}
+{{- $request := required "requestName is required" .Values.requestName -}}
+{{- $runtime := required "runtimeClass is required" .Values.runtimeClass -}}
+{{- if or (eq $work .Release.Namespace) (eq $work $product) (ne (len .Values.nodes) 2) (ne (len (uniq .Values.nodes)) 2) -}}
+{{- fail "two distinct nodes and a separate workload namespace are required" -}}
+{{- end -}}
+{{- if .Values.draInventory }}
+{{- if ne (toJson (keys .Values.draInventory | sortAlpha)) (toJson (.Values.nodes | sortAlpha)) }}{{ fail "DRA inventory must match the two nodes" }}{{ end }}
+{{- end }}
+{{- $prefix := printf "gp-runtime-%s" (printf "%s/%s" .Release.Namespace .Release.Name | sha256sum | trunc 16) -}}
+{{- if and .Values.managedDispatch (not .Values.s1PublicationRequestUID) }}{{ fail "managed dispatch requires a pinned S1 request" }}{{ end }}
+{{- if .Values.s1PublicationRequestUID }}
+{{- $uuid := "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}" }}
+{{- if not (and (regexMatch (printf "^gp-s1-%s([.]%s)?$" $uuid $uuid) $request) (regexMatch (printf "^%s$" $uuid) .Values.s1PublicationRequestUID)) }}{{ fail "invalid original S1 publication request" }}{{ end }}
+{{- $record := lookup "v1" "ConfigMap" .Release.Namespace $request }}
+{{- if or (not $record) (ne $record.metadata.uid .Values.s1PublicationRequestUID) $record.metadata.deletionTimestamp }}{{ fail "original S1 publication request UID changed" }}{{ end }}
+{{- $intent := mustFromJson (index $record.data "request.json") }}
+{{- $workNS := lookup "v1" "Namespace" "" $work }}
+{{- if or (not $workNS) $workNS.metadata.deletionTimestamp (ne $intent.namespace_uid $workNS.metadata.uid) (not (has $request (list (printf "gp-s1-%s" $intent.deployment_id) (printf "gp-s1-%s.%s" $intent.deployment_id $intent.scope_id)))) }}{{ fail "original S1 publication scope changed" }}{{ end }}
+{{- with $.Values.managedDispatch }}
+{{- if or (ne $runtime "nvidia") (not (regexMatch "^gp-start-dispatch-[0-9a-f]{16}$" .name)) }}{{ fail "expected a managed NVIDIA dispatch" }}{{ end }}
+{{- $job := lookup "batch/v1" "Job" $.Release.Namespace .name }}
+{{- $dispatch := lookup "v1" "ConfigMap" $.Release.Namespace .name }}
+{{- if or (not $job) (ne $job.metadata.uid .uid) $job.metadata.deletionTimestamp (not $dispatch) (not $dispatch.immutable) }}{{ fail "managed NVIDIA dispatch identity changed" }}{{ end }}
+{{- range list $job $dispatch }}
+{{- if or (ne (get .metadata.annotations "meta.helm.sh/release-name") "gp-runtime-controller") (ne (get .metadata.annotations "meta.helm.sh/release-namespace") $.Release.Namespace) }}{{ fail "unexpected dispatch owner" }}{{ end }}
+{{- end }}
+{{- $plan := mustFromJson (index $dispatch.data "plan.json") }}
+{{- $delivery := mustFromJson (index $dispatch.data "dispatch.json") }}
+{{- if or (ne $plan.request_uid $record.metadata.uid) (not (deepEqual $plan.request $intent)) (ne $delivery.bootstrapRuntime "node-preparation") (ne (len $plan.receipts) 2) }}{{ fail "dispatch does not match the original request" }}{{ end }}
+{{- $pods := list }}
+{{- $templates := list }}
+{{- $accounts := list }}
+{{- range $plan.receipts }}
+{{- $pods = append $pods (printf "gp-start-%s" (get $intent.attempts .node_uid)) }}
+{{- $templates = append $templates (printf "gp-start-%s-%s" $intent.deployment_id (.node | sha256sum | trunc 8)) }}
+{{- $sa := splitList ":" .service_account }}
+{{- if or (ne (len $sa) 4) (ne (index $sa 2) $.Release.Namespace) (ne (index $sa 1) "serviceaccount") (ne (index $sa 0) "system") }}{{ fail "unexpected node account" }}{{ end }}
+{{- $accounts = append $accounts (index $sa 3) }}
+{{- end }}
+{{- $roleName := printf "%s-dispatch-read" $prefix }}
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: {{ $roleName }}, namespace: {{ $.Release.Namespace }}}
+rules:
+  - {apiGroups: [""], resources: [pods], verbs: [list]}
+  - {apiGroups: [batch], resources: [jobs], verbs: [list]}
+  - {apiGroups: [batch], resources: [jobs], resourceNames: [{{ .name | quote }}], verbs: [get]}
+  - {apiGroups: [""], resources: [configmaps], resourceNames: {{ list .name $delivery.review.name | toJson }}, verbs: [get]}
+  - {apiGroups: [""], resources: [pods], resourceNames: {{ $pods | toJson }}, verbs: [get]}
+  - {apiGroups: [""], resources: [podtemplates], resourceNames: {{ $templates | toJson }}, verbs: [get]}
+  - {apiGroups: [""], resources: [serviceaccounts], resourceNames: {{ $accounts | toJson }}, verbs: [get]}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: {{ $roleName }}, namespace: {{ $.Release.Namespace }}}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: {{ $roleName }}}
+subjects: [{kind: ServiceAccount, namespace: {{ $.Release.Namespace }}, name: {{ printf "%s-management" $prefix }}}]
+{{- end }}
+{{- end }}
+{{- range $role := list "management" "observer" }}
+{{- $name := printf "%s-%s" $prefix $role }}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: {{ $name }}, namespace: {{ $.Release.Namespace }}}
+automountServiceAccountToken: false
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: {name: {{ $name }}}
+rules:
+  - {apiGroups: [""], resources: ["namespaces"], resourceNames: {{ list "kube-system" $.Release.Namespace $product $work | uniq | toJson }}, verbs: ["get"]}
+  {{- if and (eq $role "management") $.Values.hostEvidencePods }}
+  - {apiGroups: [""], resources: ["namespaces"], resourceNames: ["gpu-operator"], verbs: ["get"]}
+  {{- end }}
+  - {apiGroups: [""], resources: ["nodes"], resourceNames: {{ $.Values.nodes | sortAlpha | toJson }}, verbs: ["get"]}
+  - {apiGroups: ["node.k8s.io"], resources: ["runtimeclasses"], resourceNames: [{{ $runtime | quote }}], verbs: ["get"]}
+  {{- if eq $role "management" }}
+  {{- range $.Values.draInventory }}
+  - {apiGroups: [resource.k8s.io], resources: [resourceslices], resourceNames: [{{ required "slice name required" .slice | quote }}], verbs: [get]}
+  {{- end }}
+  {{- end }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: {name: {{ $name }}}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: {{ $name }}}
+subjects: [{kind: ServiceAccount, namespace: {{ $.Release.Namespace }}, name: {{ $name }}}]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {namespace: {{ $.Release.Namespace }}, name: {{ $name }}}
+rules:
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    resourceNames: [{{ $request | quote }}]
+    verbs: {{ if and (eq $role "management") $.Values.s1PublicationRequestUID }}["get", "patch"]{{ else }}["get"]{{ end }}
+  {{- if contains "." $request }}
+  - {apiGroups: [""], resources: ["configmaps"], resourceNames: [{{ first (splitList "." $request) | quote }}], verbs: [get]}
+  {{- end }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {namespace: {{ $.Release.Namespace }}, name: {{ $name }}}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: {{ $name }}}
+subjects: [{kind: ServiceAccount, namespace: {{ $.Release.Namespace }}, name: {{ $name }}}]
+{{- end }}
+{{- with .Values.executorAccount }}
+{{- $manager := printf "%s-management" $prefix }}
+{{- range $rule := list (dict "namespace" $work "resource" "serviceaccounts" "object" .) (dict "namespace" "default" "resource" "services" "object" "kubernetes") }}
+{{- $roleName := $manager }}
+{{- if and (eq $work "default") (eq $rule.resource "services") }}
+{{- $roleName = printf "%s-api" $manager }}
+{{- end }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: {{ $roleName }}, namespace: {{ $rule.namespace | quote }}}
+rules:
+  - {apiGroups: [""], resources: [{{ $rule.resource | quote }}], resourceNames: [{{ $rule.object | quote }}], verbs: ["get"]}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: {{ $roleName }}, namespace: {{ $rule.namespace | quote }}}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: {{ $roleName }}}
+subjects: [{kind: ServiceAccount, namespace: {{ $.Release.Namespace }}, name: {{ $manager }}}]
+{{- end }}
+{{- end }}
+{{- with .Values.executorReviewPod }}
+{{- if not (regexMatch "^gp-executor-check-[0-9a-f]{24}-[a-z0-9]{5}$" .) }}{{ fail "invalid executor review Pod" }}{{ end }}
+{{- $manager := printf "%s-management" $prefix }}
+{{- $role := printf "%s-review" $manager }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: {{ $role }}, namespace: {{ $work }}}
+rules:
+  - {apiGroups: [""], resources: [pods], resourceNames: [{{ . | quote }}], verbs: [get]}
+  - {apiGroups: [batch], resources: [jobs], resourceNames: [{{ regexReplaceAll "-[a-z0-9]{5}$" . "" | quote }}], verbs: [get]}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: {{ $role }}, namespace: {{ $.Release.Namespace }}}
+rules:
+  - {apiGroups: [authorization.k8s.io], resources: [localsubjectaccessreviews], verbs: [create]}
+{{- range $space := list $work $.Release.Namespace }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: {{ $role }}, namespace: {{ $space }}}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: {{ $role }}}
+subjects: [{kind: ServiceAccount, namespace: {{ $.Release.Namespace }}, name: {{ $manager }}}]
+{{- end }}
+{{- end }}
+{{- with .Values.hostEvidencePods }}
+{{- if ne (len (uniq .)) 2 }}{{ fail "two pinned NVIDIA toolkit Pods required" }}{{ end }}
+{{- range . }}{{- if not (regexMatch "^nvidia-container-toolkit-daemonset-[a-z0-9]{5}$" .) }}{{ fail "invalid toolkit Pod name" }}{{ end }}{{ end }}
+{{- $manager := printf "%s-management" $prefix }}
+{{- $name := printf "%s-host-record" $manager }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: {{ $name }}, namespace: gpu-operator}
+rules:
+  - {apiGroups: [""], resources: [pods], resourceNames: {{ . | toJson }}, verbs: [get]}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: {{ $name }}, namespace: gpu-operator}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: {{ $name }}}
+subjects: [{kind: ServiceAccount, namespace: {{ $.Release.Namespace }}, name: {{ $manager }}}]
+{{- end }}

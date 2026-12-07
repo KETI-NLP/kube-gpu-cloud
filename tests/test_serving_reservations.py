@@ -393,3 +393,101 @@ def test_worker_cycle_releases_expired_reservation_without_runtime_call(h, monke
     monkeypatch.setattr(h.runtime, "observe", forbidden)
     assert h.worker.cycle()
     assert not h.worker.cycle()
+
+
+def test_reviewed_cpu_is_available_only_to_the_named_unreserved_successor(h):
+    from test_serving_groups import group_row, prepared_group
+
+    source, _, _ = prepared_group(h)
+    group = group_row(h, source)
+    successor = create(h, key="successor").json()
+    unrelated = create(h, key="unrelated").json()
+    reservation = query(
+        h, "SELECT id, cpu FROM control.reservations WHERE attempt_id=%s", (group["attempt_id"],)
+    )[0]
+    with h.db.uow() as u:
+        actor = u.identity.for_admission(TENANT, ALICE)
+        u.operations.audit(
+            actor,
+            source["project_id"],
+            "user-serving.approve-cpu-reuse:" + source["id"],
+            group["id"],
+            dict(
+                profile="incident-successor-cpu-reuse/v1",
+                successor_deployment_id=successor["id"],
+                reservation_id=str(reservation["id"]),
+                cpu_millicores=100,
+            ),
+        )
+        u.commit()
+    with h.db.uow() as u:
+        assert not u.policy.cpu_reuse(successor["id"])
+
+    query(h, "UPDATE control.reservations SET state='Unknown' WHERE id=%s", (reservation["id"],))
+    with h.db.uow() as u:
+        allowance = u.policy.cpu_reuse(successor["id"])
+        assert allowance and set(allowance.values()) == {100}
+        assert not u.policy.cpu_reuse(unrelated["id"])
+        bucket = dict(id=next(iter(allowance)), reserved_cpu=2000, reserved_gpu=1)
+        assert u.policy.successor_buckets([bucket], successor["id"]) == [
+            dict(bucket, reserved_cpu=1900)
+        ]
+        assert u.policy.successor_buckets([bucket], unrelated["id"]) == [bucket]
+    assert stop(h, successor, key="stop-successor").status_code == 200
+    with h.db.uow() as u:
+        assert not u.policy.cpu_reuse(successor["id"])
+    assert query(h, "SELECT state FROM control.reservations WHERE id=%s", (reservation["id"],)) == [
+        {"state": "Unknown"}
+    ]
+
+
+def test_inherited_cpu_counts_two_distinct_unknown_bookings_only_for_exact_successor(h):
+    from test_serving_groups import group_row, prepared_group
+
+    source, _, _ = prepared_group(h)
+    group = group_row(h, source)
+    # Two historical bookings shared the same two-core allowance.
+    query(
+        h,
+        "UPDATE control.quota_buckets SET cpu_cap=cpu_cap*2, gpu_cap=gpu_cap*2, memory_cap=memory_cap*2",
+    )
+    parent = reserve(h, create(h, key="other-booking").json(), key="other-reservation")
+    successor = create(h, key="cpu-chain-successor").json()
+    unrelated = create(h, key="another-successor").json()
+    records = query(
+        h,
+        """SELECT s.deployment_id,r.id,r.cpu FROM control.serving_reservations s
+                         JOIN control.reservations r ON r.attempt_id=s.attempt_id""",
+    )
+    by_deployment = {str(r["deployment_id"]): r for r in records}
+    child = query(
+        h, "SELECT id,cpu FROM control.reservations WHERE attempt_id=%s", (group["attempt_id"],)
+    )[0]
+    old = by_deployment[parent["id"]]
+    query(
+        h,
+        "UPDATE control.reservations SET state='Unknown' WHERE id=ANY(%s)",
+        ([old["id"], child["id"]],),
+    )
+    with h.db.uow() as u:
+        actor = u.identity.for_admission(TENANT, ALICE)
+        u.operations.audit(
+            actor,
+            source["project_id"],
+            "user-serving.approve-cpu-reuse:" + source["id"],
+            group["id"],
+            dict(
+                profile="incident-successor-cpu-reuse/v1",
+                successor_deployment_id=successor["id"],
+                reservation_id=str(child["id"]),
+                cpu_millicores=child["cpu"],
+                predecessor_reservation_id=str(old["id"]),
+            ),
+        )
+        u.commit()
+    with h.db.uow() as u:
+        assert set(u.policy.cpu_reuse(successor["id"]).values()) == {child["cpu"] + old["cpu"]}
+        assert not u.policy.cpu_reuse(unrelated["id"])
+    query(h, "UPDATE control.reservations SET state='Released' WHERE id=%s", (old["id"],))
+    with h.db.uow() as u:
+        assert set(u.policy.cpu_reuse(successor["id"]).values()) == {child["cpu"]}

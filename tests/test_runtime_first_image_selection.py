@@ -1,19 +1,24 @@
 """Explicit pre-reserve references; real local OCI/child, no actual GPU grant."""
 
 import ast
+import hashlib
 import inspect
+import json
 import os
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
+from datetime import UTC, datetime, timedelta
 
 import pytest
 from gpu_platform_agent.runtime_kubelet_images import PreparedExecutionImages, PreparedKubeletChild
 from gpu_platform_agent.runtime_member_compile import prepare_template
+from gpu_platform_agent.runtime_node_image_session import prepare_once
 from gpu_platform_evidence import canonical
 from test_runtime_gpu_host_execution import declaration as declaration
 from test_runtime_gpu_host_execution import target as target
 from test_runtime_kubelet_images import image_inputs as image_inputs
 from test_runtime_operating_member_path import planned as planned
+from test_runtime_original_installer_startup import factory as factory
 
 from scripts import runtime_original_installer_startup as startup
 from scripts import runtime_original_native_frame as frame
@@ -199,6 +204,122 @@ def test_later_reference_mismatch_does_not_replace_verified_original(selected):
     with pytest.raises(ValueError):
         prepared.image("application", **wrong)
     assert prepared.image("application", **values["application"]) is original
+
+
+def test_original_child_reports_measured_archives_without_control_descriptors(selected):
+    values = frame.first_image_inputs(selected)
+    child = PreparedKubeletChild(values)
+    try:
+        child.prepare(report_images=True)
+        wire = child.original_measurements()
+        measured = json.loads(wire)
+        startup.verify_prepared_images(measured, values)
+        local = PreparedExecutionImages(values)
+        assert measured == local.measurements()
+        assert child.original_measurements() == wire
+        assert not child.run_attempted and child.state == "ready"
+        for field, wrong in (
+            ("reference", "foreign"),
+            ("architecture", "wrong"),
+            ("tree_sha256", ""),
+        ):
+            changed = deepcopy(measured)
+            changed["application"][field] = wrong
+            with pytest.raises(ValueError):
+                startup.verify_prepared_images(changed, values)
+    finally:
+        child.close()
+
+
+def test_replayed_node_receipt_matches_only_the_same_native_image_measurements(selected, tmp_path):
+    selection = frame.first_image_inputs(selected)
+    now = datetime.now(UTC)
+    approval = dict(
+        state="StartInputVerified",
+        session_opened=False,
+        attempt_id="attempt",
+        valid_until=(now + timedelta(minutes=1)).isoformat(),
+    )
+    report = dict(
+        deployment_id="deployment",
+        scope_id="scope",
+        cluster_uid="cluster",
+        workload_namespace_uid="namespace",
+        node_uid=selected["target"]["node_uid"],
+        boot_id="boot",
+        service_account_uid="node-account",
+        architecture="amd64",
+        start_input=approval,
+    )
+
+    def prepare():
+        return prepare_once(
+            tmp_path / "node.sqlite", selection, report, lambda: now, lambda: approval
+        )
+
+    stored = prepare()
+    pin = {
+        "request_sha256": frame.digest(report),
+        "images_sha256": hashlib.sha256(stored).hexdigest(),
+    }
+    child = PreparedKubeletChild(selection)
+    try:
+        child.prepare(report_images=True)
+        measured = json.loads(child.original_measurements())
+        assert frame.node_preparation_binding(pin, measurements=measured) == pin
+        assert prepare() == stored == child.original_measurements()
+        measured["application"]["tree_sha256"] = "0" * 64
+        with pytest.raises(ValueError):
+            frame.node_preparation_binding(pin, measurements=measured)
+    finally:
+        child.close()
+
+
+@pytest.mark.parametrize("mismatch", [False, True])
+def test_central_handshake_binds_measurements_to_original_selection(factory, selected, mismatch):
+    measured = PreparedExecutionImages(frame.first_image_inputs(selected)).measurements()
+    if mismatch:
+        measured["application"]["reference"] = "foreign@sha256:" + "a" * 64
+    run = factory(measurements=measured)
+    run.inputs.update({k: selected[k] for k in ("application_image", "source_inputs")})
+    run.inputs["user_runtime"]["nodes"] = [
+        {"uid": run.expected["node_uid"], "architecture": "amd64"}
+    ]
+    run.start.send(startup.packet(run.inputs))
+    if mismatch:
+        with pytest.raises(ValueError):
+            run.start.receive_ready()
+        assert run.start.s1_wire is None
+    else:
+        run.start.receive_ready()
+        assert json.loads(run.start.s1_wire)["originals"]["prepared_images"] == measured
+
+
+@pytest.mark.parametrize("response", ["matched", "missing", "stale-request"])
+def test_s1_requires_the_sent_start_commitment_even_with_identical_images(
+    factory, selected, response
+):
+    measured = PreparedExecutionImages(frame.first_image_inputs(selected)).measurements()
+    pin = dict(request_sha256="a" * 64, images_sha256=frame.digest(measured))
+    returned = {
+        "matched": pin,
+        "missing": None,
+        "stale-request": pin | {"request_sha256": "b" * 64},
+    }[response]
+    run = factory(measurements=measured, node_preparation=returned)
+    run.inputs.update({k: selected[k] for k in ("application_image", "source_inputs")})
+    run.inputs["user_runtime"]["nodes"] = [
+        {"uid": run.expected["node_uid"], "architecture": "amd64"}
+    ]
+    run.inputs["node_preparation"] = pin
+    run.start.send(startup.packet(run.inputs))
+    if response == "matched":
+        run.start.receive_ready()
+        assert json.loads(run.start.s1_wire)["originals"]["node_preparation"] == pin
+    else:
+        with pytest.raises(ValueError):
+            run.start.receive_ready()
+        assert run.start.s1_wire is None
 
 
 def test_original_frame_selection_precedes_private_writes_and_no_CRI_image_lookup():

@@ -158,6 +158,8 @@ class ServingDeployments:
             quota: dict = {"fits": False, "reason": None}
             try:
                 buckets = u.policy.scopes(owner, row["project_id"], spec)
+                if row["profile"] == PROFILE:
+                    buckets = u.policy.successor_buckets(buckets, row["id"])
                 request = u.policy.check_caps(buckets, spec)
                 quota["fits"] = all(
                     b["reserved_" + m] + q <= b[m + "_cap"]
@@ -213,4 +215,5 @@ class ServingDeployments:
             row["max_allocated_seconds"],
             "user-lws" if row["profile"] == PROFILE else "serving-lws",
             now,
+            serving=True,
         )

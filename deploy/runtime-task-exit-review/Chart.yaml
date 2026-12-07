@@ -1,0 +1,4 @@
+apiVersion: v2
+name: runtime-task-exit-review
+description: Recover containerd task exit observations for exact LWS members on RKE2
+version: 0.1.0

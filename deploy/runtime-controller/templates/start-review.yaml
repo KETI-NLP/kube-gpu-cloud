@@ -1,0 +1,191 @@
+{{- with .Values.startReview }}
+{{- $reviewImage := default $.Values.image .image }}
+{{- if and .image (not (regexMatch "^[^@[:space:]]+@sha256:[a-f0-9]{64}$" .image)) }}{{ fail "start review image override must be pinned by digest" }}{{ end }}
+{{- $work := required "executor namespace required" .namespace }}
+{{- $executor := required "executor account required" .account }}
+{{- $plan := .plan }}
+{{- if or (ne $plan.system_namespace $.Release.Namespace) (eq $work $.Release.Namespace) (ne $plan.executor_subject (printf "system:serviceaccount:%s:%s" $work $executor)) (ne (len $plan.receipts) 2) }}{{ fail "start review identity or receipts invalid" }}{{ end }}
+{{- $roles := list }}
+{{- /* An expired scope may have been collected while the system release is still installed. */}}
+{{- $expired := le (mustToDate "2006-01-02T15:04:05Z07:00" $plan.expires_at | unixEpoch | int64) (now | unixEpoch | int64) }}
+{{- $retired := false }}
+{{- if and $.Release.IsUpgrade $expired }}
+{{- $ns := lookup "v1" "Namespace" "" $work }}
+{{- if and $ns (ne $ns.metadata.uid $plan.request.namespace_uid) }}{{ fail "expired start review refers to a replaced namespace" }}{{ end }}
+{{- $retired = empty $ns }}
+{{- end }}
+{{- if not $retired }}
+{{- $roles = append $roles (dict "role" "executor" "ns" $work "sa" $executor) }}
+{{- end }}
+{{- if $plan.starter }}
+{{- $starter := required "sessionStarter account required" $.Values.sessionStarter }}
+{{- if or (ne $plan.starter.subject (printf "system:serviceaccount:%s:%s" $.Release.Namespace $starter)) (eq $plan.starter.uid $plan.executor_uid) }}{{ fail "distinct pinned session starter required" }}{{ end }}
+{{- $roles = append $roles (dict "role" "starter" "ns" $.Release.Namespace "sa" $starter) }}
+{{- $reader := printf "gp-starter-read-%s" $plan.request.deployment_id }}
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: {{ $reader }}}
+rules:
+  - apiGroups: [""]
+    resources: [configmaps]
+    resourceNames: [{{ printf "gp-s1-%s" $plan.request.deployment_id | quote }}{{ if $.Values.scopePublication }}, {{ printf "gp-s1-%s.%s" $plan.request.deployment_id $plan.request.scope_id | quote }}{{ end }}]
+    verbs: [get]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: {{ $reader }}}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: {{ $reader }}}
+subjects:
+  - {kind: ServiceAccount, name: {{ $starter | quote }}, namespace: {{ $.Release.Namespace | quote }}}
+---
+{{- end }}
+{{- $files := list "runtime_original_start_review.py" "runtime_operator_credentials.py" "runtime_s1_publication.py" }}
+{{- $data := dict "plan.json" (toJson $plan) }}
+{{- range $file := $files }}
+{{- $_ := set $data $file (required $file ($.Files.Get (printf "modules/%s" $file))) }}
+{{- end }}
+{{- $name := printf "gp-start-review-%s" (sha256sum (toJson $data) | trunc 16) }}
+{{- with $.Values.startDispatch }}
+{{- if or (ne .review.name $name) (ne (len .pods) 2) (empty $.Values.sessionStarter) }}{{ fail "dispatch requires this review and its two node responses" }}{{ end }}
+{{- $roleName := printf "gp-dispatch-%s" $plan.request.deployment_id }}
+{{- $resources := list }}
+{{- range $plan.receipts }}
+{{- $resources = append $resources (required "delivery Pod required" (get $.Values.startDispatch.pods .node_uid).name) }}
+{{- if has (default "scoped" $.Values.startDispatch.bootstrapRuntime) (list "default" "node-preparation") }}
+{{- if $.Values.startDispatch.attemptScopedPods }}
+{{- $attempt := index $plan.request.attempts .node_uid }}
+{{- if or (ne $attempt .preparation.attempt_id) (not (regexMatch "^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$" $attempt)) }}{{ fail "invalid scoped start attempt" }}{{ end }}
+{{- $resources = append $resources (printf "gp-start-%s" $attempt) }}
+{{- else }}
+{{- $resources = append $resources (printf "gp-start-%s-%s" $plan.request.deployment_id (.node | sha256sum | trunc 8)) }}
+{{- end }}
+{{- end }}
+{{- end }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: {{ $roleName }}}
+rules:
+  - {apiGroups: [""], resources: [pods], resourceNames: {{ toJson $resources }}, verbs: [get]}
+  - {apiGroups: [""], resources: [configmaps], resourceNames: [{{ $name | quote }}], verbs: [get]}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: {{ $roleName }}}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: {{ $roleName }}}
+subjects: [{kind: ServiceAccount, name: {{ $.Values.sessionStarter | quote }}, namespace: {{ $.Release.Namespace | quote }}}]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: {name: {{ $roleName }}}
+rules:
+  - {apiGroups: [node.k8s.io], resources: [runtimeclasses], resourceNames: [{{ .runtimeClass.name | quote }}], verbs: [get]}
+  {{- range $plan.receipts }}
+  {{- with .preparation.dra_inventory }}
+  - {apiGroups: [resource.k8s.io], resources: [resourceslices], resourceNames: [{{ .slice | quote }}], verbs: [get]}
+  {{- end }}
+  {{- end }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: {name: {{ $roleName }}}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: {{ $roleName }}}
+subjects: [{kind: ServiceAccount, name: {{ $.Values.sessionStarter | quote }}, namespace: {{ $.Release.Namespace | quote }}}]
+{{- $roles = append $roles (dict "role" "dispatch" "ns" $.Release.Namespace "sa" $.Values.sessionStarter) }}
+{{- end }}
+{{- range $roles }}
+{{- $name := $name }}
+{{- $files := $files }}
+{{- $data := deepCopy $data }}
+{{- if eq .role "dispatch" }}
+{{- $files = append $files "runtime_start_dispatch.py" }}
+{{- $_ := set $data "runtime_start_dispatch.py" (required "dispatch module required" ($.Files.Get "modules/runtime_start_dispatch.py")) }}
+{{- $files = append $files "runtime_gpu_inventory.py" }}
+{{- $_ := set $data "runtime_gpu_inventory.py" (required "GPU inventory verifier required" ($.Files.Get "modules/runtime_gpu_inventory.py")) }}
+{{- $files = append $files "runtime_node_identity.py" }}
+{{- $_ := set $data "runtime_node_identity.py" (required "node receipt reader required" ($.Files.Get "modules/runtime_node_identity.py")) }}
+{{- $_ := set $data "dispatch.json" (toJson $.Values.startDispatch) }}
+{{- $name = printf "gp-start-dispatch-%s" (sha256sum (toJson $data) | trunc 16) }}
+{{- end }}
+{{- $ns := .ns }}
+{{- $sa := .sa }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: {namespace: {{ $ns | quote }}, name: {{ $name }}}
+immutable: true
+data:
+  {{- toYaml $data | nindent 2 }}
+{{- if not (include "runtimeController.completedReview" (dict "root" $ "namespace" $ns "name" $name)) }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {namespace: {{ $ns | quote }}, name: {{ $name }}}
+spec:
+  podSelector: {matchLabels: {gpu-platform.dev/start-review: {{ $name }}}}
+  policyTypes: [Ingress, Egress]
+  ingress: []
+  egress:
+  {{- with (lookup "v1" "Service" "default" "kubernetes") }}
+  {{- range .spec.clusterIPs }}
+    - to: [{ipBlock: {cidr: {{ printf "%s/%s" . (ternary "128" "32" (contains ":" .)) | quote }}}}]
+      ports: [{port: 443, protocol: TCP}]
+  {{- end }}{{- end }}
+  {{- with (lookup "v1" "Endpoints" "default" "kubernetes") }}
+  {{- range .subsets }}
+  {{- $addresses := .addresses }}
+  {{- range .ports }}{{- if and (eq .name "https") (eq .protocol "TCP") }}
+  {{- $port := .port }}
+  {{- range $addresses }}
+    - to: [{ipBlock: {cidr: {{ printf "%s/%s" .ip (ternary "128" "32" (contains ":" .ip)) | quote }}}}]
+      ports: [{port: {{ $port }}, protocol: TCP}]
+  {{- end }}{{- end }}{{- end }}{{- end }}{{- end }}
+{{- end }}
+---
+apiVersion: batch/v1
+kind: Job
+metadata: {namespace: {{ $ns | quote }}, name: {{ $name }}}
+spec:
+  backoffLimit: 0
+  {{- if and (eq .role "dispatch") (eq (default "scoped" $.Values.startDispatch.bootstrapRuntime) "node-preparation") }}
+  {{- $layout := "2006-01-02T15:04:05Z07:00" }}
+  {{- $issued := mustToDate $layout $plan.issued_at | unixEpoch | int64 }}
+  {{- $expires := mustToDate $layout $plan.expires_at | unixEpoch | int64 }}
+  {{- if le $expires $issued }}{{ fail "invalid start review interval" }}{{ end }}
+  activeDeadlineSeconds: {{ max 90 (add 5 (sub $expires $issued)) }}
+  {{- else }}
+  activeDeadlineSeconds: 90
+  {{- end }}
+  template:
+    metadata: {labels: {gpu-platform.dev/start-review: {{ $name }}}}
+    spec:
+      serviceAccountName: {{ $sa | quote }}
+      automountServiceAccountToken: false
+      nodeSelector: {kubernetes.io/hostname: {{ $.Values.controlNode | quote }}}
+      restartPolicy: Never
+      securityContext: {runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001, fsGroup: 10001, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: review
+          image: {{ $reviewImage | quote }}
+          imagePullPolicy: {{ $.Values.imagePullPolicy }}
+          command: [python, -B, -m, scripts.runtime_original_start_review]
+          env: [{name: GP_REVIEW_ROLE, value: {{ .role | quote }}}]
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+          resources: {{- toYaml $.Values.resources | nindent 12 }}
+          volumeMounts:
+            - {name: plan, mountPath: /review, readOnly: true}
+            - {name: auth, mountPath: /var/run/start-review, readOnly: true}
+            {{- range $files }}
+            - {name: plan, mountPath: {{ printf "/opt/runtime-controller/scripts/%s" . }}, subPath: {{ . }}, readOnly: true}
+            {{- end }}
+      volumes:
+        - name: plan
+          configMap: {name: {{ $name }}}
+        - name: auth
+          projected:
+            defaultMode: 0440
+            sources:
+              - serviceAccountToken: {expirationSeconds: 600, path: token}
+              - configMap: {name: kube-root-ca.crt, items: [{key: ca.crt, path: ca.crt}]}
+{{- end }}
+{{- end }}

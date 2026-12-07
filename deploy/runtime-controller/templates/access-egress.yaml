@@ -1,0 +1,31 @@
+{{- if .Values.run.accessSecret }}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: {{ .Release.Name }}-access-egress}
+spec:
+  podSelector: {matchLabels: {gpu-platform.dev/controller-access: {{ .Release.Name | quote }}}}
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
+          podSelector: {matchLabels: {k8s-app: kube-dns}}
+      ports: [{protocol: UDP, port: 53}, {protocol: TCP, port: 53}]
+    {{- with (lookup "v1" "Service" "default" "kubernetes") }}
+    {{- range .spec.clusterIPs }}
+    - to: [{ipBlock: {cidr: {{ printf "%s/%s" . (ternary "128" "32" (contains ":" .)) | quote }}}}]
+      ports: [{port: 443, protocol: TCP}]
+    {{- end }}
+    {{- end }}
+    {{- with (lookup "discovery.k8s.io/v1" "EndpointSlice" "default" "") }}
+    {{- range .items }}
+    {{- if eq (get .metadata.labels "kubernetes.io/service-name") "kubernetes" }}
+    {{- $ports := .ports }}
+    {{- range .endpoints }}
+    {{- if and (ne .conditions.ready false) (not .conditions.terminating) }}
+    {{- range $ip := .addresses }}
+    {{- range $ports }}{{- if and (eq .name "https") (eq .protocol "TCP") }}
+    - to: [{ipBlock: {cidr: {{ printf "%s/%s" $ip (ternary "128" "32" (contains ":" $ip)) | quote }}}}]
+      ports: [{port: {{ .port }}, protocol: TCP}]
+    {{- end }}{{- end }}{{- end }}{{- end }}{{- end }}
+    {{- end }}{{- end }}{{- end }}
+{{- end }}

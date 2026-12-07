@@ -1,0 +1,4 @@
+apiVersion: v2
+name: gpu-platform-development-registry
+version: 0.1.0
+description: A node-local pull endpoint and Kubernetes port-forwarded writer for development controller images

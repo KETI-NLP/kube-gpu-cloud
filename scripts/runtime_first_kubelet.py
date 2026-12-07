@@ -9,6 +9,8 @@ This driver is not a standalone process that can adopt previous metadata.
 import json
 import os
 import threading
+import time
+from contextlib import ExitStack
 from dataclasses import asdict
 
 from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle
@@ -18,6 +20,7 @@ from gpu_platform_agent.runtime_host_owned_command import _Custody
 from gpu_platform_agent.runtime_kubelet_command import (
     ACTIVATE_CHECKED,
     WHOLE_BOUND_PROFILE,
+    OriginalRouteListener,
     check_first_inputs,
     inputs,
     run,
@@ -27,6 +30,7 @@ from gpu_platform_agent.runtime_kubelet_manager import (
     OriginalInstallerInputLifetime,
     OriginalKubeletManager,
 )
+from gpu_platform_agent.runtime_kubelet_preface import accept_startup_connection
 from gpu_platform_agent.runtime_kubelet_route import retire, save_at
 from gpu_platform_agent.runtime_kubelet_transition import (
     OriginalKubeletRouteHandoff,
@@ -173,6 +177,8 @@ class OriginalFirstKubelet:
         self.activation_attempted = self.start_attempted = False
         self.restoration_checked = False
         self.manager = self.fresh = None
+        self.listener_stack = ExitStack()
+        self.route_listener = None
         self.closed = False
         self.original_s1 = original_s1
         self.input_lifetime = input_lifetime
@@ -212,6 +218,7 @@ class OriginalFirstKubelet:
             self.original_s1_pin,
             self.input_lifetime,
             self.image_child,
+            self.listener_stack,
         )
 
     def _owner(self):
@@ -246,6 +253,7 @@ class OriginalFirstKubelet:
             save_at(fd, self.activation_file.rsplit("/", 1)[1], self.record)
         check(self.custody.retain(self.activation_file, 2 * 1024**2) == self.record)
         self.custody.current()
+        self.route_listener = OriginalRouteListener(self.listener_stack, self.value["listener"])
         self.restoration_checked = False
         self.activation_attempted = True  # Before checked route publish/signal.
         return run(
@@ -254,6 +262,7 @@ class OriginalFirstKubelet:
             route_directory=self.route_directory,
             kubelet_fd=self.old_fd,
             kubelet_identity=self.value["kubelet"]["identity"],
+            prebound_listener=self.route_listener,
         )
 
     def observe_activation(self):
@@ -283,8 +292,14 @@ class OriginalFirstKubelet:
             handoff.current()
         finally:
             handoff.close()
-        self.start_attempted = True
         self.fresh = fresh  # Borrow only; parent keeps it alive through restore.
+        self.start_attempted = True  # The first transport write can fail after sending bytes.
+        startup_connection = None
+        if self.route_listener is not None and self.image_child is not None:
+            self.route_listener.current(value["listener"])
+            startup_connection = accept_startup_connection(self.route_listener.socket, fresh)
+            if startup_connection is not None:
+                self.listener_stack.enter_context(startup_connection)
         self.manager = OriginalKubeletManager(
             value,
             self.custody,
@@ -293,6 +308,8 @@ class OriginalFirstKubelet:
             publication_path=self.publication_path,
             child_inputs_file=self.child_inputs_file,
             route_directory=self.route_directory,
+            route_listener=self.route_listener,
+            **({} if startup_connection is None else {"startup_connection": startup_connection}),
             **({} if self.original_s1 is None else {"original_s1": self.original_s1}),
             **({} if self.input_lifetime is None else {"input_lifetime": self.input_lifetime}),
             **({} if self.image_child is None else {"image_child": self.image_child}),
@@ -301,6 +318,9 @@ class OriginalFirstKubelet:
 
     def stop_frontend(self):
         self._owner()
+        if self.activation_attempted and self.manager is None:
+            check(not self.start_attempted or self.fresh is not None)
+            return True  # No manager was constructed to launch the frontend.
         check(self.manager is not None)
         assert self.manager is not None
         return self.manager.stop()  # Same original child, one TERM, no bootstrap prerequisite.
@@ -330,6 +350,15 @@ class OriginalFirstKubelet:
         assert self.manager is not None
         return self.manager.recover_original_raw(**options)
 
+    def retire_stopped_route(self):
+        """Let the next kubelet boot use baseline even if no replacement stays alive."""
+        self._activation_owner()
+        check(self.activation_attempted)
+        check(self.observe_activation()["original_process_exited"] is True)
+        check(self.manager is None or self.manager.observe())
+        self.restoration_checked = False
+        return retire(self.route_directory)
+
     def restore(self, current_kubelet):
         self._owner()
         check(self.activation_attempted)
@@ -337,13 +366,30 @@ class OriginalFirstKubelet:
         check(self.manager is None or self.manager.observe())
         self.restoration_checked = False
         # Deliberately no new-admission/creator/Ready test: existing minimal rollback.
-        return restore(self.route_directory, current_kubelet)
+        result = restore(self.route_directory, current_kubelet)
+        if not result.get("signal_intent_durable"):
+            return result
+        deadline = time.monotonic() + 5
+        while not result["original_process_exited"]:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise TimeoutError("WaitingForRestoredKubeletExit")
+            time.sleep(min(0.05, remaining))
+            # Record exit from the SAME pidfd before asking for the replacement.
+            # An asynchronous exit does not require a second restore signal.
+            result = observe(self.route_directory, "restore", current_kubelet.fd)
+        return result
 
     def retire_unstarted_route(self):
-        """Remove this original route while kubelet identity is unavailable."""
+        """Remove the exact route before any frontend metadata was acknowledged."""
         self._activation_owner()
-        check(self.activation_attempted and not self.start_attempted and self.manager is None)
+        check(self.activation_attempted)
         check(self.observe_activation()["original_process_exited"] is True)
+        if self.manager is not None:
+            check(self.start_attempted and type(self.manager) is OriginalKubeletManager)
+            self.manager.require_exit_before_publication()
+        else:
+            check(not self.start_attempted or self.fresh is not None)
         return retire(self.route_directory)
 
     def restored_ready(self, bootstrap, fresh):
@@ -359,6 +405,7 @@ class OriginalFirstKubelet:
         check(not self.activation_attempted or self.restoration_checked)
         if self.manager is not None:
             self.manager.close()  # Refuses live/uncertain original producer.
+        self.listener_stack.close()
         self.closed = True
         # Borrowed actor/view/credentials/primary/kubelet(s) belong to caller.
         # Preserve activation/child inputs and transition journal, never unlink.

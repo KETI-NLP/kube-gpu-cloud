@@ -93,6 +93,7 @@ class ServingPlacementService:
             owner = u.identity.for_admission(actor.tenant_id, deployment["owner_id"])
             u.identity.authorize(owner, deployment["project_id"], "submit")
             draft, policy = current_intent(u, owner, deployment)
+            u.serving_incidents.require_launch_allowed(record["profile"]["runtime"])
             # Publication already targets the next Reserved revision for a Draft.
             # Only that expected revision is used for resolution; no row/ID is made.
             prospective = {

@@ -34,6 +34,7 @@ from test_serving_groups import group_row
 from test_serving_incident_scope import sources
 from test_serving_incidents import accounting
 from test_serving_incidents import incident_case as incident_case
+from test_user_invocations import user_gateway as user_gateway
 from test_user_serving_routes import route_case as route_case
 from typer.testing import CliRunner
 
@@ -453,3 +454,48 @@ def test_independent_review_race_has_one_immutable_review_and_no_accounting(h, s
         == 1
     )
     assert accounting(h) == before
+
+
+def test_completed_invocation_rules_out_non_acquisition_even_with_an_empty_slot(
+    h, user_gateway, route_case
+):
+    from gpu_platform.application.serving_incidents import ServingIncidentService
+    from test_serving_deployments import stop
+
+    row, engine, _, invoker, _ = user_gateway
+    deployment = row["id"]
+    result = invoker.complete(h.token, deployment, {"payload": {}}, "completed-call")
+    assert result["state"] == "Succeeded"
+    assert stop(h, row, revision=4).status_code == 200
+    assert route_case[-1].once()
+    service = ServingIncidentService(h.db.uow)
+    sources(h, row)
+    plan = service.read(h.operator, deployment)
+    assert plan["target"]["invocation_exposure"]["slot"] is None
+    revision = query(
+        h, "SELECT revision FROM control.serving_deployments WHERE id=%s", (deployment,)
+    )[0]["revision"]
+    service.request(
+        h.operator,
+        deployment,
+        dict(plan_sha256=plan["plan_sha256"], policy=plan["policy"], reason="TEST missing usage"),
+        revision,
+        "missing-evidence",
+    )
+    decision = ServingIncidentPreNativeService(h.db.uow).read(h.operator, deployment)
+    assert decision["ineligible_reason"] == "IncidentHasIssuedInvocation"
+    assert decision["inputs"] == [] and decision["device_reaccepted"] is False
+    group = group_row(h, row)
+    with h.db.uow() as unit:
+        now = unit.credit_management.now()
+        covers = unit.serving_invocations.completed_on_members
+        assert covers(group, engine.pods, now - timedelta(minutes=1), now)
+        assert not covers(group, engine.pods[::-1], now - timedelta(minutes=1), now)
+        assert not covers(group, engine.pods, now, now)
+        assert not unit.serving_incidents.has_only_original_allocations(group)
+        identities = unit.serving_incidents.original_source_identities(
+            plan["target"]["registered_device_scope"]["candidates"]
+        )
+        assert len(identities) == len({entry["key"] for entry in identities}) == 4
+    with pytest.raises(Problem, match="IncidentOriginalOperatingHistoryRequired"):
+        ServingIncidentResolutionService(h.db.uow, route_case[3]).read(h.operator, deployment)

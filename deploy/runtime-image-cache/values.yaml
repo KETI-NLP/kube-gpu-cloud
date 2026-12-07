@@ -1,0 +1,7 @@
+image: ""
+attemptID: ""
+nodes: {}
+activeDeadlineSeconds: 5400
+resources:
+  requests: {cpu: "250m", memory: "384Mi"}
+  limits: {cpu: "1500m", memory: "1400Mi"}

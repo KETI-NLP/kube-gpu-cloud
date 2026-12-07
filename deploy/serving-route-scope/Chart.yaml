@@ -1,0 +1,4 @@
+apiVersion: v2
+name: serving-route-scope
+version: 0.1.0
+description: Bind the serving gateway to one provisioned execution namespace and queue

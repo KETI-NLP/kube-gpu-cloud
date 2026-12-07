@@ -6,7 +6,7 @@ from gpu_platform.domain.credits import price_usage, rounded, selected_rates, ut
 from gpu_platform.domain.execution_window import funded_duration, serving_window_fits, start_window
 
 
-def credit_preview(u, actor, project, resources, count, seconds, kind, now):
+def credit_preview(u, actor, project, resources, count, seconds, kind, now, *, serving=False):
     enabled = u.credit_execution.mode(actor.tenant_id)["enabled"]
     result = {
         "fits": False,
@@ -35,7 +35,7 @@ def credit_preview(u, actor, project, resources, count, seconds, kind, now):
         )
     )
     start, end = utc_month(now)
-    capacity = u.credit_management.capacity(actor, project, needed, start)
+    capacity = u.credit_management.capacity(actor, project, needed, start, serving=serving)
     within = now + timedelta(milliseconds=duration) < end
     reasons = []
     if not enabled:

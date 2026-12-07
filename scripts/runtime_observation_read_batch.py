@@ -13,7 +13,6 @@ import threading
 from gpu_platform_evidence import canonical
 
 from scripts import live_observation_publisher_lifecycle as publisher
-from scripts import nri_s1_live_session_lifecycle as lifecycle
 from scripts.runtime_live_publisher_link import LivePublisherLink
 from scripts.runtime_observer_ready_files import RuntimeReadyFilesReader
 
@@ -46,6 +45,7 @@ class OriginalObservationReadBatch:
             id(self.link.api),
             id(self.link.journal),
             self.files.pin,
+            self.files.relay_pin,
             self.link.pin,
             canonical(
                 (
@@ -84,12 +84,7 @@ class OriginalObservationReadBatch:
         self.reading = True
         try:
             head = self.journal.snapshot()["event_head"]
-            before = lifecycle.observe_session_ready(
-                self.api,
-                self.journal,
-                expected_subject=self.journal.header["expected_subject"],
-                expected_event_head=head,
-            )
+            before = self.files.observe_ready(head)
             check(not before["terminal_observed"])
             return _OriginalObservationRead(self, head, before)
         except BaseException:
@@ -171,12 +166,7 @@ class _OriginalObservationRead:
         check(1 <= self.reads <= 2)
         batch = self.batch
         try:
-            after = lifecycle.observe_session_ready(
-                batch.api,
-                batch.journal,
-                expected_subject=batch.journal.header["expected_subject"],
-                expected_event_head=self.head,
-            )
+            after = batch.files.observe_ready(self.head)
             if self.report["observer_ready"]:
                 check(self.report == after)
                 check(batch.files._current_helper() == self.helper)

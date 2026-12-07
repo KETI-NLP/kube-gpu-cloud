@@ -1,0 +1,331 @@
+{{- $scopeTest := and .Values.run.scopeInputSHA .Values.startReview -}}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ printf "%s-controller-test" (.Release.Name | trunc 45 | trimSuffix "-") }}
+  annotations:
+    helm.sh/hook: test
+    helm.sh/hook-delete-policy: before-hook-creation
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 120
+  template:
+    {{- if .Values.run.accessSecret }}
+    metadata:
+      labels: {gpu-platform.dev/controller-access: {{ .Release.Name | quote }}}
+    {{- end }}
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      nodeSelector:
+        kubernetes.io/hostname: {{ .Values.controlNode | quote }}
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: controller
+          image: {{ .Values.image | quote }}
+          imagePullPolicy: {{ .Values.imagePullPolicy }}
+          command:
+            - /bin/sh
+            - -ec
+            - |
+              printf '%s  %s\n' "$CONTROLLER_SOURCE_SHA" scripts/runtime_first_serving.py | sha256sum -c -
+              python -B -m scripts.run_original_native_operator --help
+              {{- if .Files.Get "publisher/usage_publisher.py" }}
+              python -B /opt/usage/usage_publisher.py --help
+              PYTHONPATH=/opt/usage:$PYTHONPATH python -B - <<'PYTHON'
+              from pathlib import Path
+              import httpx
+              from gpu_platform_client.client import Client
+              from usage_publisher import publish_once
+              assert "/opt/usage" in str(Path(__import__("gpu_platform_client").__file__).resolve())
+              group = "00000000-0000-4000-8000-000000000001"
+              deployment = "00000000-0000-4000-8000-000000000002"
+              lws = "00000000-0000-4000-8000-000000000003"
+              source = "00000000-0000-4000-8000-000000000004"
+              def missing(request):
+                  assert request.method == "GET" and request.url.path.endswith(deployment + "/usage-reports:draft")
+                  assert dict(request.url.params) == dict(group_id=group, lws_uid=lws, publisher_id=source)
+                  return httpx.Response(200, json=dict(group_id=group, draft=None, reason_codes=["AllocationMissing:0"]))
+              with Client("https://test.invalid", "fixture", transport=httpx.MockTransport(missing)) as client:
+                  result = publish_once(client, deployment, group, lws, source, None)
+              assert result["reason_codes"] == ["AllocationMissing:0"]
+              PYTHON
+              {{- end }}
+              {{- with .Files.Get "modules/runtime_dra_selection.py" }}
+              python -B - <<'PYDRA'
+              from pathlib import Path
+              import hashlib
+              from scripts import runtime_dra_selection as selector
+              from scripts.admit_user_serving import compile_user_group
+              import inspect
+              from gpu_platform_contracts.workload_bindings import ScopeResourceBinding
+              from gpu_platform_contracts.serving_resources import claim_references
+              assert hashlib.sha256(Path(selector.__file__).read_bytes()).hexdigest() == "{{ . | sha256sum }}"
+              assert hashlib.sha256(Path(inspect.getfile(compile_user_group)).read_bytes()).hexdigest() == "{{ required "packaged LWS compiler required" ($.Files.Get "contracts/user_lws.py") | sha256sum }}"
+              assert "claim_template" in ScopeResourceBinding.model_fields and callable(claim_references)
+              assert selector.DRA_TEMPLATE == "user-serving-full-gpu"
+              PYDRA
+              {{- end }}
+              {{- with .Files.Get "contracts/serving_gateway.py" }}
+              python -B -c 'import hashlib, pathlib, gpu_platform_contracts.serving_gateway as m; assert hashlib.sha256(pathlib.Path(m.__file__).read_bytes()).hexdigest() == "{{ . | sha256sum }}"'
+              {{- end }}
+              {{- with .Files.Get "contracts/serving_metering.py" }}
+              python -B -c 'import hashlib, pathlib, gpu_platform.domain.serving_metering as m; from scripts.runtime_nvidia_serving import invocation_metering_blocker; assert invocation_metering_blocker is m.invocation_metering_blocker and hashlib.sha256(pathlib.Path(m.__file__).read_bytes()).hexdigest() == "{{ . | sha256sum }}"'
+              python -B - <<'PYTHON'
+              from scripts.runtime_compact_observer import CompactScheduledPair
+              from scripts.runtime_nvidia_serving import KubernetesNvidiaServing
+              assert not CompactScheduledPair(None).ready()
+              runtime = {"handler": "nvidia", "object": {"name": "nvidia"}}
+              driver = KubernetesNvidiaServing({"runtime": {"runtime_class": runtime}}, {}, None, None, None)
+              try:
+                  driver.request_admission(None, None, "smoke", None, 1, {}, {}, {}, {}, network=None, policy_hashes={})
+              except ValueError as error:
+                  assert str(error) == "MeterPublishersRequired" and not driver.attempted
+              else:
+                  raise AssertionError("Missing meter publishers allowed admission")
+              PYTHON
+              {{- end }}
+              {{- with .Files.Get "contracts/serving_gateway_network.py" }}
+              python -B -c 'import hashlib, pathlib, gpu_platform.adapters.serving_gateway_network as m; assert hashlib.sha256(pathlib.Path(m.__file__).read_bytes()).hexdigest() == "{{ . | sha256sum }}"'
+              {{- end }}
+              {{- with .Files.Get "native-frame.sha256" }}
+              printf '%s  %s\n' {{ . | quote }} scripts/runtime_original_native_frame.py | sha256sum -c -
+              {{- end }}
+              {{- with .Files.Get "installed-journal.sha256" }}
+              printf '%s  %s\n' {{ . | quote }} python/gpu_platform_agent/runtime_first_bootstrap_journal.py | sha256sum -c -
+              python -B -c 'from gpu_platform_agent.runtime_first_bootstrap_journal import FirstBootstrapJournal; from gpu_platform_agent.runtime_node_image_session import read_reviewed_original_start; assert callable(FirstBootstrapJournal.for_reviewed_node)'
+              python -B -c 'from scripts.runtime_original_installer_startup import packet; import json; value = json.loads(packet({}).splitlines()[1]); assert "bootstrap_journal_code" not in value and value["bootstrap_journal_sha256"] == "{{ . }}"'
+              {{- end }}
+              {{- range $file, $_ := .Files.Glob "modules/*.py" }}
+              printf '%s  %s\n' {{ $.Files.Get $file | sha256sum | quote }} scripts/{{ base $file }} | sha256sum -c -
+              {{- end }}
+              {{- if .Files.Get "modules/runtime_operator_native_session.py" }}
+              python -B - <<'PYTHON'
+              from inspect import signature
+              from scripts.runtime_operator_native_session import read_private
+              signature(read_private).bind("/receipt", maximum=7, expected_inode=(1, 2))
+              PYTHON
+              {{- end }}
+              {{- if $scopeTest }}
+              python -B - <<'PYTHON'
+              import hashlib, json, os
+              from datetime import UTC, datetime
+              from pathlib import Path
+              from uuid import uuid4
+              from scripts.author_original_native_template import author_pair, bind_reviewed_attempts
+              data = Path("/scope/native-scope.json").read_bytes()
+              if hashlib.sha256(data).hexdigest() != os.environ["SCOPE_SHA"]:
+                  raise ValueError("scope input digest mismatch")
+              request = json.loads(os.environ["START_REQUEST"])
+              allocations = {node: str(uuid4()) for node in request["attempts"]}
+              proposal = bind_reviewed_attempts(json.loads(data), request, allocations)
+              author_pair(proposal, observed_at=datetime.now(UTC), remote_root=True,
+                          host_relay=True, starter_subject=os.environ["STARTER_SUBJECT"])
+              print("Compiled both node templates from the mounted scope input")
+              PYTHON
+              {{- end }}
+              {{- if .Values.run.accessSecret }}
+              python -B - <<'PYTHON'
+              import json, os
+              from pathlib import Path
+              from scripts.runtime_controller_access import verify
+              p = Path("/access")
+              request = json.loads(os.environ["ACCESS_REQUEST"])
+              verify(p, os.environ["ACCESS_UID"], request, os.environ["ACCESS_CA"], kubectl="/usr/local/bin/kubectl")
+              print("Management and observer identities verified against the live S1 request")
+              PYTHON
+              {{- end }}
+              {{- if .Values.run.managementPlanSHA }}
+              umask 077
+              python -B -c 'from pathlib import Path; from scripts.run_helm_runtime_controller import create_private_directory; create_private_directory(Path("/run/controller/private"))'
+              cp /management/management-plan.json /access/management.kubeconfig /run/controller/private/
+              chmod 600 /run/controller/private/management-plan.json /run/controller/private/management.kubeconfig
+              python -B - <<'PYTHON'
+              from scripts.check_original_ssh_control import Current
+              from pathlib import Path
+              import json
+              current = Current("/run/controller/private/management-plan.json", "{{ .Values.run.managementPlanSHA }}")
+              pins = json.loads(Path("/access/access.json").read_bytes())
+              request = pins["request"]
+              rows = current.value["nodes"]
+              if {r["expected"]["node_uid"]: r["plan"]["attempt_id"] for r in rows} != request["attempts"]:
+                  raise ValueError("management attempt mismatch")
+              if any(not current(r) for r in rows):
+                  raise ValueError("management identity changed")
+              print("Verified both node identities and workspace with the management credential")
+              PYTHON
+              {{- end }}
+              {{- if .Values.run.controllerCredentials }}
+              python -B - <<'PYTHON'
+              import json, os
+              from pathlib import Path
+              from scripts.prepare_runtime_controller_input import input_secret
+              from scripts.run_helm_runtime_controller import stage_inputs
+              directory = Path("/run/controller/static-input")
+              stage_inputs(Path("/static-input"), directory, "{{ .Values.run.configSHA }}")
+              config, secret, _ = input_secret(directory, "{{ .Release.Namespace }}")
+              import subprocess
+              from scripts.run_original_native_operator import observer_endpoint
+              from scripts.runtime_observer_ready_files import current_helper
+              def read_api(path):
+                  return json.loads(subprocess.check_output([
+                      "kubectl", "--kubeconfig=/access/management.kubeconfig",
+                      "--request-timeout=8s", "get", "--raw", path,
+                  ]))
+              for server in sorted({n["api_server"] for n in config["observer"]["nodes"].values()}):
+                  observer_endpoint(read_api, server)
+              for node in config["observer"]["nodes"].values():
+                  current_helper(node["helper"], read_api)
+              {{- if .Values.run.hostInputsSHA }}
+              from gpu_platform_evidence import digest
+              from scripts.runtime_host_input_records import MANAGED_NVIDIA, check_managed_placement
+              host_inputs = json.loads(Path("/host-input/host-inputs.json").read_bytes())
+              if digest(host_inputs) != "{{ .Values.run.hostInputsSHA }}":
+                  raise ValueError("ControllerHostInputsChanged")
+              if host_inputs["profile"] == MANAGED_NVIDIA:
+                  scope = json.loads(Path("/scope/native-scope.json").read_bytes())
+                  for node in scope["nodes"].values():
+                      check_managed_placement(host_inputs["placement"]["runtime"], node["placement"]["runtime"])
+              {{- end }}
+              access = json.loads(Path("/access/access.json").read_bytes())
+              if (config["s1_request_uid"] != access["request_uid"]
+                  or config["access_secret_uid"] != access["secret_uid"]
+                  or config["declaration"]["request"] != access["request"]
+                  or config["node_identity_release"]["executor_review"] != json.loads(os.environ["EXECUTOR_REF"])
+                  or secret["metadata"]["name"] != "{{ .Values.run.inputSecret }}"):
+                  raise ValueError("ControllerExecutionInputChanged")
+              print("Verified the installed controller execution input for both nodes")
+              PYTHON
+              {{- end }}
+              {{- with .Values.run.executorReview }}
+              python -B - <<'PYTHON'
+              import json
+              import os
+              import subprocess
+              from datetime import UTC, datetime
+              from scripts.runtime_executor_evidence import verified_access
+              plan = json.loads(os.environ["EXECUTOR_PLAN"])
+              ref = json.loads(os.environ["EXECUTOR_REF"])
+              cmd = ["kubectl", "--kubeconfig=/access/management.kubeconfig", "--request-timeout=8s"]
+              def get(path):
+                  return json.loads(subprocess.check_output([*cmd, "get", "--raw", path]))
+              def post(path, body):
+                  return json.loads(subprocess.check_output([*cmd, "create", "--raw", path, "-f", "-"], input=json.dumps(body).encode()))
+              _, _, workload, name = plan["executor_subject"].split(":")
+              options = {}
+              {{- with $.Values.run.hostInputsSHA }}
+              from pathlib import Path
+              from scripts.runtime_host_input_records import MANAGED_NVIDIA, verified_prepared_access
+              if json.loads(Path("/host-input/host-inputs.json").read_bytes())["profile"] == MANAGED_NVIDIA:
+                  verified_access = verified_prepared_access
+                  options["prepared_sha"] = "{{ . }}"
+              {{- end }}
+              verified_access(get, post, ref, plan["request"], plan["request_uid"], plan["system_namespace"],
+                              {"name": name, "uid": plan["executor_uid"]}, workload, clock=lambda: datetime.now(UTC), **options)
+              print("Verified the executor Pod self-review using the controller management identity")
+              PYTHON
+              {{- end }}
+              {{- with .Values.run.hostInputsSHA }}
+              python -B - <<'PYTHON'
+              from scripts.runtime_host_input_records import MANAGED_NVIDIA, verify_projected
+              from pathlib import Path
+              import json
+              from scripts.probe_nri_s1_host_impact import host_record_for_target
+              path = Path("/host-input/host-inputs.json")
+              verify_projected(Path("/access"), "{{ . }}", record_path=path)
+              bundle = json.loads(path.read_bytes())
+              if bundle["profile"] == MANAGED_NVIDIA:
+                  print("Verified the two NVIDIA preparation receipts against the reviewed Kubernetes dispatch")
+              else:
+                  for node in bundle["nodes"].values():
+                      host_record_for_target(bundle, node["native"], "{{ . }}")
+                  print("Verified both original host records against the current request and native API")
+              PYTHON
+              {{- end }}
+              kubectl version --client=true -o json >/dev/null
+          env:
+            {{- with .Values.run.executorReview }}
+            - {name: EXECUTOR_REF, value: {{ . | toJson | quote }}}
+            - {name: EXECUTOR_PLAN, value: {{ pick $.Values.startReview.plan "request" "request_uid" "system_namespace" "executor_uid" "executor_subject" | toJson | quote }}}
+            {{- end }}
+            - name: CONTROLLER_SOURCE_SHA
+              value: {{ .Values.sourceSHA | quote }}
+            {{- if $scopeTest }}
+            - {name: SCOPE_SHA, value: {{ .Values.run.scopeInputSHA | quote }}}
+            - {name: START_REQUEST, value: {{ .Values.startReview.plan.request | toJson | quote }}}
+            - {name: STARTER_SUBJECT, value: {{ .Values.startReview.plan.starter.subject | quote }}}
+            {{- end }}
+            {{- if .Values.run.accessSecret }}
+            - {name: ACCESS_UID, value: {{ .Values.run.accessUID | quote }}}
+            - {name: ACCESS_CA, value: {{ .Values.run.accessCASHA | quote }}}
+            - {name: ACCESS_REQUEST, value: {{ required "review request required for access test" .Values.startReview.plan.request | toJson | quote }}}
+            {{- end }}
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: ["ALL"]}
+          {{- if or .Values.run.accessSecret $scopeTest (.Files.Glob "modules/*.py") }}
+          volumeMounts:
+            {{- if .Files.Get "publisher/usage_publisher.py" }}
+            - {name: publisher-code, mountPath: /opt/usage, readOnly: true}
+            {{- end }}
+            {{- if .Files.Glob "modules/*.py" }}
+            {{- include "runtimeController.mounts" . | nindent 12 }}
+            {{- end }}
+            {{- if .Values.run.accessSecret }}
+            - {name: access, mountPath: /access, readOnly: true}
+            {{- if .Values.run.controllerCredentials }}
+            - {name: static-input, mountPath: /static-input, readOnly: true}
+            {{- end }}
+            {{- if .Values.run.hostInputsSHA }}
+            - {name: host-input, mountPath: /host-input, readOnly: true}
+            {{- end }}
+            {{- if .Values.run.managementPlanSHA }}
+            - {name: management, mountPath: /management, readOnly: true}
+            - {name: private, mountPath: /run/controller}
+            {{- end }}
+            {{- end }}
+            {{- if $scopeTest }}
+            - {name: scope-input, mountPath: /scope, readOnly: true}
+            {{- end }}
+      volumes:
+        {{- if .Files.Get "publisher/usage_publisher.py" }}
+        - name: publisher-code
+          {{- include "runtimeController.publisherCode" . | nindent 10 }}
+        {{- end }}
+        {{- if .Values.run.controllerCredentials }}
+        - name: static-input
+          secret: {secretName: {{ .Values.run.inputSecret | quote }}, defaultMode: 0440}
+        {{- end }}
+        {{- if .Values.run.managementPlanSHA }}
+        - name: management
+          secret: {secretName: {{ include "runtimeController.managementSecret" .Values.run.managementPlanSHA | quote }}, defaultMode: 0440}
+        - name: private
+          emptyDir: {medium: Memory}
+        {{- end }}
+        {{- if .Values.run.accessSecret }}
+        {{- if .Values.run.hostInputsSHA }}
+        - name: host-input
+          secret: {secretName: {{ include "runtimeController.hostSecret" .Values.run.hostInputsSHA | quote }}, defaultMode: 0440}
+        {{- end }}
+        - name: access
+          secret: {secretName: {{ .Values.run.accessSecret | quote }}, defaultMode: 0440}
+        {{- end }}
+        {{- if .Files.Glob "modules/*.py" }}
+        - name: controller-modules
+          configMap: {name: {{ include "runtimeController.moduleName" . }}}
+        {{- end }}
+        {{- if $scopeTest }}
+        - name: scope-input
+          secret:
+            secretName: {{ include "runtimeController.scopeSecret" .Values.run.scopeInputSHA | quote }}
+            items: [{key: native-scope.json, path: native-scope.json}]
+        {{- end }}
+      {{- end }}

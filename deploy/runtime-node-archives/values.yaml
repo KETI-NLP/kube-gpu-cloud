@@ -1,0 +1,7 @@
+deploymentID: ""
+node: ""
+architecture: ""
+image: ""
+storageClass: ""
+capacity: ""
+archives: {}

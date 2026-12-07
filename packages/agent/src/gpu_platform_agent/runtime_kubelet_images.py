@@ -20,11 +20,24 @@ from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle, ShimIdentit
 from gpu_platform_agent.runtime_cri_transport import receive, send
 from gpu_platform_agent.runtime_gpu_host_plan import identity
 from gpu_platform_agent.runtime_kubelet_frontend import envelope
-from gpu_platform_agent.runtime_sandbox_image import SandboxImageApproval
-from gpu_platform_agent.scoped_runc import file_identity, path_parts
+from gpu_platform_agent.runtime_prepared_images import (
+    LIMIT,
+    PreparedExecutionImages,
+    check,
+    image_inputs,
+)
+from gpu_platform_agent.runtime_sandbox_image import SandboxImageApproval as SandboxImageApproval
+from gpu_platform_agent.scoped_runc import file_identity
 
-LIMIT = 16384
 ROLES = ("publication", "manager", "kubelet", "primary", "primary_peer")
+DESCRIPTOR_ROLES = (
+    ROLES,
+    (*ROLES, "observation"),
+    (*ROLES, "route_listener"),
+    (*ROLES, "observation", "route_listener"),
+    (*ROLES, "route_listener", "startup_connection"),
+    (*ROLES, "observation", "route_listener", "startup_connection"),
+)
 _BOOTSTRAP = """import ctypes,sys
 if ctypes.CDLL(None).prctl(38,1,0,0,0)!=0: raise RuntimeError('ImageChildRejected')
 from gpu_platform_agent.runtime_kubelet_images import serve_child
@@ -32,77 +45,26 @@ raise SystemExit(serve_child(int(sys.argv[1])))
 """
 
 
-def check(value):
-    if not value:
-        raise ValueError("OriginalKubeletImagePreparationRejected")
-
-
-def image_inputs(value):
-    value = json.loads(canonical(value))
-    check(type(value) is dict and set(value) == {"sandbox", "application"})
-    check(len(canonical(value)) <= LIMIT // 2)
-    for row in value.values():
-        check(type(row) is dict and set(row) == {"archive", "reference", "architecture"})
-        path_parts(row["archive"])
-        check(type(row["reference"]) is str and "@sha256:" in row["reference"])
-        check(row["architecture"] in {"amd64", "arm64"})
-    return value
-
-
-class PreparedExecutionImages:
-    """Read-only local preparation, never deserialize/fork/rebase this object."""
-
-    def __init__(self, value):
-        self.pid = os.getpid()
-        self.raw = canonical(image_inputs(value))
-        self.images = {
-            role: SandboxImageApproval.from_archive(**row)
-            for role, row in json.loads(self.raw).items()
-        }
-        self.original = tuple(self.images.items())
-        self.policy = self.pid, self.raw, tuple((role, id(image)) for role, image in self.original)
-        self.current()
-
-    def current(self):
-        check(self.pid == os.getpid())  # Before inherited objects/locks/IO.
-        check(
-            self.policy
-            == (self.pid, self.raw, tuple((role, id(image)) for role, image in self.original))
-        )
-        check(tuple(self.images) == tuple(role for role, _ in self.original))
-        for role, image in self.original:
-            check(self.images[role] is image)
-            check(type(image) is SandboxImageApproval)
-            row = json.loads(self.raw)[role]
-            check(
-                (image.archive, image.reference, image.architecture)
-                == tuple(row[k] for k in ("archive", "reference", "architecture"))
-            )
-            image.current()
-
-    def image(self, role, archive, reference, architecture):
-        self.current()
-        check(role in self.images)
-        image = self.images[role]
-        check(
-            (archive, reference, architecture)
-            == (image.archive, image.reference, image.architecture)
-        )
-        return image  # SAME object; no transcript/digest substitutes.
-
-
 def serve_child(fd):
     """Fixed product child entry; no arbitrary command/code or target binding."""
     with socket.socket(fileno=fd) as channel:
         with receive(channel, LIMIT) as (request, fds):
-            check(set(request) == {"images", "parent"} and len(fds) == 1)
+            measured = "report_images" in request
+            fields = {"images", "parent"}
+            if measured:
+                fields.add("report_images")
+            check(set(request) == fields)
+            check(len(fds) == 1 and (not measured or request["report_images"] is True))
             declared = identity(request["parent"])
             check(declared.pid == os.getppid())
             with KernelProcessHandle(declared, kernel_fd=fds[0]) as parent:
                 parent.inspect()
                 images = PreparedExecutionImages(request["images"])
                 parent.inspect()
-                send(channel, {"images_prepared": True, "authority": False}, LIMIT)
+                reply = {"images_prepared": True, "authority": False}
+                if measured:
+                    reply["images"] = images.measurements()
+                send(channel, reply, LIMIT)
                 while True:
                     # Deny-only pre-reserve refresh of SAME objects, never a
                     # re-verification/reconstruction or a permission lease.
@@ -123,7 +85,7 @@ def _serve_bound(channel, request, descriptors, images, parent):
     check(set(request) == {"operation", "roles", "pins"})
     check(request["operation"] == "descriptors")
     roles = request["roles"]
-    check(roles == list(ROLES) or roles == [*ROLES, "observation"])
+    check(type(roles) is list and tuple(roles) in DESCRIPTOR_ROLES)
     check(len(descriptors) == len(roles) == len(request["pins"]))
     check(
         all(
@@ -185,6 +147,7 @@ class PreparedKubeletChild:
         self.child = self.original_child = self.handle = None
         self.handle_pin = None
         self.state = "new"
+        self._measurement_wire = None
         self.closed = self.run_attempted = self.stop_attempted = False
 
     def _owned(self):
@@ -236,8 +199,9 @@ class PreparedKubeletChild:
             os.set_inheritable(fd, False)
             return fd  # SAME kernel object, never reopen the numeric PID.
 
-    def prepare(self):
+    def prepare(self, *, report_images=False):
         self._owned()
+        check(type(report_images) is bool)
         with self.lock:
             check(self.state == "new")
             self.state = "preparing"  # BEFORE spawn; no retry, including lost ACK.
@@ -273,11 +237,13 @@ class PreparedKubeletChild:
             before = envelope(self.pid)
             send(
                 self.channel,
-                {"images": json.loads(self.raw), "parent": asdict(self.parent_identity)},
+                {"images": json.loads(self.raw), "parent": asdict(self.parent_identity)}
+                | ({"report_images": True} if report_images else {}),
                 LIMIT,
                 (self.parent.fd,),
             )
             with receive(self.channel, LIMIT) as (reply, fds):
+                measurements = reply.pop("images") if report_images else None
                 check(not fds and reply == {"images_prepared": True, "authority": False})
             fields = envelope(self.child.pid)
             check(fields[b"NoNewPrivs"] == 1)
@@ -289,14 +255,22 @@ class PreparedKubeletChild:
             )
             self.state = "ready"
             self.current()
+            if report_images:
+                self._measurement_wire = canonical(measurements)
             return self
+
+    def original_measurements(self):
+        with self.lock:
+            self.current()
+            check(self.state == "ready" and self._measurement_wire is not None)
+            return self._measurement_wire
 
     def stage(self, fds):
         self._owned()
         with self.lock:
             self.current()
             check(self.state == "ready")
-            check(tuple(fds) in (ROLES, (*ROLES, "observation")))
+            check(tuple(fds) in DESCRIPTOR_ROLES)
             self.state = "descriptors"  # Before original SCM_RIGHTS, no replay.
             send(
                 self.channel,

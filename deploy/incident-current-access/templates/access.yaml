@@ -1,0 +1,43 @@
+{{- $source := required "original namespace is required" .Values.originalNamespace -}}
+{{- $uid := required "original namespace UID is required" .Values.originalNamespaceUID -}}
+{{- $service := required "central service account is required" .Values.serviceAccount -}}
+{{- $subject := lookup "v1" "ServiceAccount" .Release.Namespace $service -}}
+{{- $namespace := lookup "v1" "Namespace" "" $source -}}
+{{- if and $namespace (ne $namespace.metadata.uid $uid) -}}
+{{- fail "original namespace has been replaced" -}}
+{{- end -}}
+{{- $names := list $source -}}
+{{- range $extra := (.Values.additionalNamespaces | default list) -}}
+{{- $ename := required "additional namespace name is required" $extra.name -}}
+{{- $euid := required "additional namespace UID is required" $extra.uid -}}
+{{- $ens := lookup "v1" "Namespace" "" $ename -}}
+{{- if and $ens (ne $ens.metadata.uid $euid) -}}
+{{- fail (printf "additional namespace %s has been replaced" $ename) -}}
+{{- end -}}
+{{- $names = append $names $ename -}}
+{{- end -}}
+{{- if and $subject (ne $subject.metadata.uid .Values.serviceAccountUID) -}}
+{{- fail "central service account has been replaced" -}}
+{{- end -}}
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: {{ .Release.Name }}
+rules:
+  - apiGroups: [""]
+    resources: ["namespaces"]
+    resourceNames: {{ $names | uniq | toJson }}
+    verbs: ["get"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: {{ .Release.Name }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: {{ .Release.Name }}
+subjects:
+  - kind: ServiceAccount
+    name: {{ $service }}
+    namespace: {{ .Release.Namespace }}

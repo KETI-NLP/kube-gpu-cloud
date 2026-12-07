@@ -51,6 +51,19 @@ def register_serving_scopes(app, service, run, token, key):
             )
         )
 
+    @app.get(path + "/installation")
+    def installation(
+        project_id: UUID,
+        scope_id: UUID,
+        authorization: str | None = Header(default=None),
+        if_match: str | None = Header(default=None),
+    ):
+        return run(
+            lambda: manager.installation(
+                token(authorization), project_id, scope_id, revision_header(if_match)
+            )
+        )
+
     @app.put(path + "/plan")
     def plan(
         project_id: UUID,

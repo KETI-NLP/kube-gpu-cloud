@@ -1,0 +1,153 @@
+{
+  "checkpoint": {
+    "checksum": 1083090442,
+    "v1": {},
+    "v2": {
+      "checksum": 2410911496,
+      "nodeBootID": "7937c499-fa41-4ac4-a00e-f87b4b379b3b"
+    },
+    "gpuPlatformClaimLifecycles": {
+      "9ea211f3-d115-4329-8525-57e6f5ac01b1": {
+        "prepared": {
+          "body": "eyJjbGFpbVVJRCI6IjllYTIxMWYzLWQxMTUtNDMyOS04NTI1LTU3ZTZmNWFjMDFiMSIsInBvZFVJRCI6IjA2Nzk4MTM5LTVjMzItNGEyMy1iZGQ3LTA2YjAxOTNjY2RjZCIsImJvb3RJRCI6Ijc5MzdjNDk5LWZhNDEtNGFjNC1hMDBlLWY4N2I0YjM3OWIzYiIsImRldmljZVVVSUQiOiJHUFUtZDA2ODAwNTUtMThiZC00MWI5LThjYmEtMjQzNzY1MDdhNWIzIiwicG9vbCI6InBvb2wwIiwiZGV2aWNlIjoiZ3B1LTAiLCJwaGFzZSI6IlByZXBhcmVkIiwiYXQiOiIyMDIzLTExLTE0VDIyOjEzOjIwLjk4NzY1NDMyMVoifQ==",
+          "signature": "pzDRI1nJj6KwrwYa8ZtHvSZaCHd6P3UFx2WU5XVbLLOhAtx9wf5/qRaVCgwOLAWngnsZnyC75yyT97Lm2prZAA=="
+        },
+        "unprepared": {
+          "body": "eyJjbGFpbVVJRCI6IjllYTIxMWYzLWQxMTUtNDMyOS04NTI1LTU3ZTZmNWFjMDFiMSIsInBvZFVJRCI6IjA2Nzk4MTM5LTVjMzItNGEyMy1iZGQ3LTA2YjAxOTNjY2RjZCIsImJvb3RJRCI6Ijc5MzdjNDk5LWZhNDEtNGFjNC1hMDBlLWY4N2I0YjM3OWIzYiIsImRldmljZVVVSUQiOiJHUFUtZDA2ODAwNTUtMThiZC00MWI5LThjYmEtMjQzNzY1MDdhNWIzIiwicG9vbCI6InBvb2wwIiwiZGV2aWNlIjoiZ3B1LTAiLCJwaGFzZSI6IlVucHJlcGFyZWQiLCJhdCI6IjIwMjMtMTEtMTRUMjI6MTM6MjMuMzMzMzMzMjMxWiIsInByZXBhcmVkU2lnbmF0dXJlU0hBIjoiY2RkYzgwNzU3OTU4MWYwNWQwYjZjYmIyOTI5OGE3ODM1MTQ2YWRiYWU4NGY5NzVlM2M1MmFlYTg0YTQxNzk4YyJ9",
+          "signature": "236QlzN3e568fkd+2lHex8wKmkQwHvAteMTl4At4CsOdegFJuxCs69bEnzSN8Dsi5OfaCkNlGhLSMmqHbExgCQ=="
+        }
+      }
+    }
+  },
+  "identity": {
+    "claimUID": "9ea211f3-d115-4329-8525-57e6f5ac01b1",
+    "podUID": "06798139-5c32-4a23-bdd7-06b0193ccdcd",
+    "bootID": "7937c499-fa41-4ac4-a00e-f87b4b379b3b",
+    "deviceUUID": "GPU-d0680055-18bd-41b9-8cba-24376507a5b3",
+    "pool": "pool0",
+    "device": "gpu-0"
+  },
+  "opened": {
+    "checksum": 290360619,
+    "v1": {
+      "preparedClaims": {
+        "9ea211f3-d115-4329-8525-57e6f5ac01b1": {
+          "status": {
+            "allocation": {
+              "devices": {
+                "results": [
+                  {
+                    "request": "",
+                    "driver": "gpu.nvidia.com",
+                    "pool": "pool0",
+                    "device": "gpu-0"
+                  }
+                ]
+              }
+            },
+            "reservedFor": [
+              {
+                "resource": "pods",
+                "name": "pod-1",
+                "uid": "06798139-5c32-4a23-bdd7-06b0193ccdcd"
+              }
+            ]
+          },
+          "preparedDevices": [
+            {
+              "devices": [
+                {
+                  "gpu": {
+                    "info": {
+                      "uuid": "GPU-d0680055-18bd-41b9-8cba-24376507a5b3"
+                    },
+                    "device": {
+                      "Requests": [
+                        "req0"
+                      ],
+                      "PoolName": "pool0",
+                      "DeviceName": "gpu-0",
+                      "CDIDeviceIDs": [
+                        "cdi0"
+                      ]
+                    }
+                  },
+                  "mig": null
+                }
+              ],
+              "configState": {
+                "mpsControlDaemonID": ""
+              }
+            }
+          ]
+        }
+      }
+    },
+    "v2": {
+      "checksum": 637526607,
+      "preparedClaims": {
+        "9ea211f3-d115-4329-8525-57e6f5ac01b1": {
+          "checkpointState": "PrepareCompleted",
+          "status": {
+            "allocation": {
+              "devices": {
+                "results": [
+                  {
+                    "request": "",
+                    "driver": "gpu.nvidia.com",
+                    "pool": "pool0",
+                    "device": "gpu-0"
+                  }
+                ]
+              }
+            },
+            "reservedFor": [
+              {
+                "resource": "pods",
+                "name": "pod-1",
+                "uid": "06798139-5c32-4a23-bdd7-06b0193ccdcd"
+              }
+            ]
+          },
+          "preparedDevices": [
+            {
+              "devices": [
+                {
+                  "gpu": {
+                    "info": {
+                      "uuid": "GPU-d0680055-18bd-41b9-8cba-24376507a5b3"
+                    },
+                    "device": {
+                      "Requests": [
+                        "req0"
+                      ],
+                      "PoolName": "pool0",
+                      "DeviceName": "gpu-0",
+                      "CDIDeviceIDs": [
+                        "cdi0"
+                      ]
+                    }
+                  },
+                  "mig": null
+                }
+              ],
+              "configState": {
+                "mpsControlDaemonID": ""
+              }
+            }
+          ]
+        }
+      },
+      "nodeBootID": "7937c499-fa41-4ac4-a00e-f87b4b379b3b"
+    },
+    "gpuPlatformClaimLifecycles": {
+      "9ea211f3-d115-4329-8525-57e6f5ac01b1": {
+        "prepared": {
+          "body": "eyJjbGFpbVVJRCI6IjllYTIxMWYzLWQxMTUtNDMyOS04NTI1LTU3ZTZmNWFjMDFiMSIsInBvZFVJRCI6IjA2Nzk4MTM5LTVjMzItNGEyMy1iZGQ3LTA2YjAxOTNjY2RjZCIsImJvb3RJRCI6Ijc5MzdjNDk5LWZhNDEtNGFjNC1hMDBlLWY4N2I0YjM3OWIzYiIsImRldmljZVVVSUQiOiJHUFUtZDA2ODAwNTUtMThiZC00MWI5LThjYmEtMjQzNzY1MDdhNWIzIiwicG9vbCI6InBvb2wwIiwiZGV2aWNlIjoiZ3B1LTAiLCJwaGFzZSI6IlByZXBhcmVkIiwiYXQiOiIyMDIzLTExLTE0VDIyOjEzOjIwLjk4NzY1NDMyMVoifQ==",
+          "signature": "pzDRI1nJj6KwrwYa8ZtHvSZaCHd6P3UFx2WU5XVbLLOhAtx9wf5/qRaVCgwOLAWngnsZnyC75yyT97Lm2prZAA=="
+        }
+      }
+    }
+  },
+  "publicKey": "ed4928c628d1c2c6eae90338905995612959273a5c63f93636c14614ac8737d1"
+}

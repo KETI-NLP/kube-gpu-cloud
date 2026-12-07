@@ -22,16 +22,23 @@ from gpu_platform_evidence import canonical
 from gpu_platform_evidence.node_observation import shape
 
 from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle, ShimIdentity
+from gpu_platform_agent.runtime_failure_diagnostic import failure_diagnostic
 from gpu_platform_agent.runtime_gpu_host_plan import identity
 from gpu_platform_agent.runtime_host_owned_command import _Custody
 from gpu_platform_agent.runtime_kubelet_command import (
     HOST_PROFILE,
     WHOLE_BOUND_PROFILE,
+    OriginalRouteListener,
     check_first_inputs,
     inputs,
 )
-from gpu_platform_agent.runtime_kubelet_fd_custody import OriginalFrontendCustodian, check
+from gpu_platform_agent.runtime_kubelet_fd_custody import (
+    STARTUP_WIRE_TIMEOUT,
+    OriginalFrontendCustodian,
+    check,
+)
 from gpu_platform_agent.runtime_kubelet_frontend import envelope, primary_pin
+from gpu_platform_agent.runtime_kubelet_route import save_at
 from gpu_platform_agent.runtime_member_resolution import resolve_startup
 from gpu_platform_agent.runtime_observation_lifetime import retain_installation
 from gpu_platform_agent.runtime_sandbox_rpc import DaemonGRPCSocketPin
@@ -167,7 +174,10 @@ def serve_original_child(
 ):
     """Product entry only; fixed argv/data, never a caller selected callable."""
     from gpu_platform_agent.runtime_kubelet_command import run
-    from gpu_platform_agent.runtime_kubelet_fd_custody import authenticated
+    from gpu_platform_agent.runtime_kubelet_fd_custody import (
+        authenticated,
+        publish_startup_rejection,
+    )
     from gpu_platform_agent.strict_json import decode_json
 
     with ExitStack() as stack:
@@ -198,8 +208,34 @@ def serve_original_child(
         current()
         channel.settimeout(5)  # Own exclusively inherited unconnected endpoint.
         channel.connect(control_path)
-        authenticated(channel, manager)
-        current()
+
+        def startup_rejected(error):
+            publish_startup_rejection(channel, manager, error)
+
+        def startup_failed(stage, error):
+            directory, leaf = path.rsplit("/", 1)
+            with opened(directory, directory=True) as fd:
+                parent.matches(fd)
+                save_at(
+                    fd,
+                    leaf + ".startup-failure.json",
+                    dict(
+                        stage=stage,
+                        diagnostic=failure_diagnostic(error),
+                        authority=False,
+                    ),
+                )
+
+        try:
+            authenticated(channel, manager)
+            current()
+        except Exception as error:
+            try:
+                startup_rejected(error)
+            except Exception:
+                pass
+            raise
+
         if route_directory:
             return run(
                 "--serve-kubelet",
@@ -207,12 +243,16 @@ def serve_original_child(
                 route_directory=route_directory,
                 kubelet_fd=kubelet.fd,
                 kubelet_identity=value["kubelet"]["identity"],
+                startup_rejected=startup_rejected,
+                startup_failed=startup_failed,
                 **({} if prepared_images is None else {"prepared_images": prepared_images}),
             )
         return run(
             "--serve-kubelet",
             path,
             original_kubelet=kubelet,
+            startup_rejected=startup_rejected,
+            startup_failed=startup_failed,
             **({} if prepared_images is None else {"prepared_images": prepared_images}),
         )
 
@@ -412,6 +452,8 @@ class OriginalKubeletManager:
         original_s1=None,
         input_lifetime=None,
         image_child=None,
+        route_listener=None,
+        startup_connection=None,
     ):
         check(input_lifetime is None or type(input_lifetime) is OriginalInstallerInputLifetime)
         if input_lifetime is not None:
@@ -437,7 +479,22 @@ class OriginalKubeletManager:
         check(custody.actor == identity(value["actor"]))
         check(kubelet.inspect() == identity(value["kubelet"]["identity"]))
         check(primary_pin(primary)[-1] == identity(value["primary"]["identity"]))
-        check_first_inputs(value, custody, primary=primary, kubelet_handle=kubelet)
+        check(
+            route_listener is None
+            or (route_directory is not None and type(route_listener) is OriginalRouteListener)
+        )
+        check_first_inputs(
+            value, custody, primary=primary, kubelet_handle=kubelet, route_listener=route_listener
+        )
+        self.route_listener = route_listener
+        self.startup_connection = startup_connection
+        self.startup_connection_pin = None
+        if startup_connection is not None:
+            from gpu_platform_agent.runtime_kubelet_preface import connection_pin
+
+            check(route_listener is not None and image_child is not None)
+            check(startup_connection.getsockname() == route_listener.path)
+            self.startup_connection_pin = connection_pin(startup_connection, kubelet)
         self.directory = value["listener"]["path"].rsplit("/", 1)[0]
         self.parent = DirectoryPin(**value["listener"]["parent_pin"])
         for path in (publication_path, child_inputs_file):
@@ -507,6 +564,9 @@ class OriginalKubeletManager:
             self.input_lifetime,
             self.stop_policy,
             self.image_child,
+            self.route_listener,
+            self.startup_connection,
+            canonical(self.startup_connection_pin),
         )
 
     @property
@@ -528,6 +588,8 @@ class OriginalKubeletManager:
                 check(self.original_s1.host_read()["operations"] == {})
         check(self.kubelet.inspect() == identity(self.value["kubelet"]["identity"]))
         check(primary_pin(self.primary) == self.origin)
+        if self.route_listener is not None:
+            self.route_listener.current(self.value["listener"])
         if self.observation is not None:
             self.observation.current()
         with opened(self.directory, directory=True) as fd:
@@ -587,12 +649,26 @@ class OriginalKubeletManager:
             os.chmod(self.publication_path, 0o600, follow_symlinks=False)
             self.control_pin = DaemonGRPCSocketPin.capture(self.publication_path, self.parent)
             self.control.listen(1)
-            self.control.settimeout(5)
+            self.control.settimeout(STARTUP_WIRE_TIMEOUT)
+            from gpu_platform_agent.runtime_native_fd_keeper import (
+                OriginalNativeFDKeeper,
+                keeper_paths,
+            )
+
+            # Keeper initialization can take several seconds. Complete it before the
+            # child starts the bounded descriptor exchange and waits for its ACK.
+            keeper = OriginalNativeFDKeeper(keeper_paths(self.publication_path)[0])
+            self.stack.callback(keeper.close)
             self.bounding = envelope(self.pid)
             check(self.bounding[b"CapInh"] == self.bounding[b"CapAmb"] == 0)
             with socket.socket(socket.AF_UNIX, socket.SOCK_SEQPACKET) as endpoint:
                 self.current()
                 check(not self.stop_requested.is_set())
+                route_listener = (
+                    None
+                    if self.route_listener is None
+                    else self.route_listener.inherited(self.value["listener"])
+                )
                 self.child = (
                     self.image_child.child
                     if self.image_child is not None
@@ -620,6 +696,7 @@ class OriginalKubeletManager:
                             self.primary[0].fileno(),
                             self.primary[1].fd,
                         )
+                        + (() if route_listener is None else (route_listener["fd"],))
                         + (
                             ()
                             if self.observation is None
@@ -684,6 +761,16 @@ class OriginalKubeletManager:
                     )
                     if self.observation is not None:
                         descriptors["observation"] = self.observation.listener.fileno()
+                    if route_listener is not None:
+                        descriptors["route_listener"] = route_listener["fd"]
+                    if self.startup_connection is not None:
+                        from gpu_platform_agent.runtime_kubelet_preface import connection_pin
+
+                        check(
+                            connection_pin(self.startup_connection, self.kubelet)
+                            == self.startup_connection_pin
+                        )
+                        descriptors["startup_connection"] = self.startup_connection.fileno()
                     relocated = self.image_child.stage(descriptors)
                     value["primary"]["fd"] = relocated["primary"]
                     value["primary"]["peer_fd"] = relocated["primary_peer"]
@@ -694,19 +781,27 @@ class OriginalKubeletManager:
                     else relocated["manager"],
                     manager_identity=asdict(manager),
                 )
+                if route_listener is not None:
+                    if relocated is not None:
+                        route_listener["fd"] = relocated["route_listener"]
+                        if self.startup_connection is not None:
+                            route_listener["startup_connection"] = dict(
+                                fd=relocated["startup_connection"],
+                                descriptor_pin=self.startup_connection_pin,
+                            )
+                    value["resource_publication"]["route_listener"] = route_listener
                 if self.observation is not None:
                     # Relocate ONLY the descriptor number to our held duplicate.
                     # Same socket/declared identity/TLS/peer; no discovery or grant.
                     startup = value["startup"]
                     if startup["profile"] == HOST_PROFILE:
                         startup = startup["startup"]
-                    control = startup["execution"]["observation_control"]
-                    check(canonical(control) == self.observation.raw)
-                    control["listener"]["fd"] = (
+                    fd = (
                         self.observation.listener.fileno()
                         if relocated is None
                         else relocated["observation"]
                     )
+                    self.observation.relocate(startup["execution"], fd)
                 self._private_inputs(inputs(value)[0])
                 self.current()
                 with self.stop_lock:
@@ -742,7 +837,6 @@ class OriginalKubeletManager:
                 )
                 self.current()
                 from gpu_platform_agent.runtime_native_fd_custody import OriginalNativeCustodian
-                from gpu_platform_agent.runtime_native_fd_keeper import keeper_paths
 
                 # Pin original child BEFORE metadata ACK permits Known SELF
                 # placement. Old-cgroup inspection after ACK races that move.
@@ -751,7 +845,7 @@ class OriginalKubeletManager:
                     self.publisher,
                     inputs(self.value)[1],
                     channel,
-                    keeper_path=keeper_paths(self.publication_path)[0],
+                    keeper=keeper,
                     **({} if self.original_s1 is None else {"original_s1": self.original_s1}),
                 )
                 held = self.receiver.accept(channel)
@@ -793,6 +887,19 @@ class OriginalKubeletManager:
         if ready:
             self.child.wait(timeout=1)
         return bool(ready)  # Same kernel exit only, NOT native/GPU return.
+
+    def require_exit_before_publication(self):
+        """Prove the exact child exited before the parent could ACK metadata."""
+        self._stop_owned()
+        with self.lock:
+            check(self.attempted and self.original_s1 is not None)
+            check(self.observe() and self.resources is None)
+            # The child cannot open writable S1 until this parent ACKs the
+            # metadata handoff. Recheck the retained journal independently.
+            from gpu_platform_agent.runtime_native_fd_custody import original_s1_pin
+
+            check(original_s1_pin(self.original_s1, inputs(self.value)[1]) == self.original_s1_pin)
+            check(self.original_s1.host_read()["operations"] == {})
 
     def _stop_owned(self):
         check(self.pid == os.getpid())

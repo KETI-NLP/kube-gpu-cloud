@@ -15,6 +15,7 @@ REPLAN_EVENT = "LostEvidenceIncidentReplanned"
 DRIVER_READ_EVENT = "LostEvidenceDriverReadDelegated"
 DRIVER_SOURCE_READ_PROFILE = "incident-driver-source-read/v1"
 RESOLVED_EVENT = "LostEvidenceIncidentResolved"
+READMITTED_EVENT = "LostEvidenceIncidentFutureAllocationsReadmitted"
 RESOLUTION_PROFILE = "incident-operator-disposition/v1"
 
 
@@ -91,6 +92,26 @@ class ServingIncidentDriverDelegateInput(Contract):
     node_uid: UUID
     plan_sha256: Digest
     reason: str = Field(strict=True, min_length=1, max_length=500, pattern=r"\S")
+
+
+class ServingIncidentReadmitInput(Contract):
+    incident_id: UUID
+    review_sha256: Digest
+    reason: str = Field(strict=True, min_length=1, max_length=500, pattern=r"\S")
+
+
+class ServingGpuQuotaReleaseInput(Contract):
+    readmission_id: UUID
+    readmission_sha256: Digest
+    reason: str = Field(strict=True, min_length=1, max_length=500, pattern=r"\S")
+
+
+class ServingCpuReuseInput(ServingGpuQuotaReleaseInput):
+    predecessor_deployment_id: UUID | None = None
+    predecessor_cpu_review_sha256: Digest | None = None
+    supersedes_receipt_sha256: Digest | None = None
+    successor_deployment_id: UUID
+    cpu_millicores: int = Field(strict=True, gt=0)
 
 
 class ServingIncidentResolveInput(ServingIncidentInput):

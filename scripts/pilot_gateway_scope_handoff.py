@@ -64,6 +64,8 @@ def scope_input(view):
         expires_at=view.get("plan_expires_at") or view["expires_at"],
         reason="same-project gateway scope handoff integrity",
     )
+    if any(o.get("logical_key") == "gpu-claim-template" for o in view.get("objects", [])):
+        values["contract"] = "user-serving-scope-plan-dra-v1"
     if view.get("pod_defaults") is not None:
         values["pod_defaults"] = view["pod_defaults"]
     return values
@@ -135,7 +137,7 @@ def scope_integrity(view, core, state):
     )
     observed = view["objects"]
     check(
-        len(observed) == len(rendered) == 11 and len({o["logical_key"] for o in observed}) == 11,
+        len(observed) == len(rendered) == len({o["logical_key"] for o in observed}),
         "ObjectCoverageChanged",
     )
     by_key = {o["logical_key"]: o for o in observed}

@@ -379,8 +379,22 @@ def original_s1_pin(journal, startup):
 class OriginalNativeCustodian:
     """Parent of the known original child; original S1 constrains SELF and refs."""
 
-    def __init__(self, custody, publisher, startup, channel, *, original_s1=None, keeper_path=None):
+    def __init__(
+        self,
+        custody,
+        publisher,
+        startup,
+        channel,
+        *,
+        original_s1=None,
+        keeper_path=None,
+        keeper=None,
+    ):
         check(type(custody) is _Custody and type(publisher) is KernelProcessHandle)
+        if keeper is not None:
+            check(keeper_path is None and type(keeper) is OriginalNativeFDKeeper)
+            keeper._owned()
+            check(keeper.record is None and not keeper.retained and not keeper.retired)
         custody.current()
         publisher.inspect()
         self.custody, self.publisher = custody, publisher
@@ -398,7 +412,7 @@ class OriginalNativeCustodian:
         self.s1_pin = self.initial_s1_pin
         self.attempted = self.retired = self.failed = self.closed = False
         self.channel = publication_channel(channel.fileno())
-        self.keeper = None
+        self.keeper = keeper
         try:
             if keeper_path is not None:
                 self.keeper = OriginalNativeFDKeeper(keeper_path)

@@ -5,7 +5,11 @@ from uuid import UUID
 
 from pydantic import AwareDatetime, Field, IPvAnyAddress, StringConstraints, model_validator
 
-from gpu_platform_contracts.serving_scopes import ServingScopePodDefaults, ServingScopeResources
+from gpu_platform_contracts.serving_scopes import (
+    DRA_TEMPLATE,
+    ServingScopePodDefaults,
+    ServingScopeResources,
+)
 from gpu_platform_contracts.workloads import Architecture, Contract, Name
 
 KubeName = Annotated[
@@ -54,6 +58,7 @@ class NetworkBinding(Contract):
 
 class ScopeResourceBinding(Contract):
     contract: Literal["user-serving-scope-resources-v1"]
+    claim_template: ObjectRef | None = Field(default=None, exclude_if=lambda v: v is None)
     quota: ObjectRef
     limit_range: ObjectRef
     resources: ServingScopeResources
@@ -61,6 +66,10 @@ class ScopeResourceBinding(Contract):
 
     @model_validator(mode="after")
     def bounded(self):
+        if self.claim_template and (
+            self.claim_template.name != DRA_TEMPLATE or self.resources.gpu < 2
+        ):
+            raise ValueError("invalid DRA scope template or GPU budget")
         if self.quota.name != "user-serving" or self.limit_range.name != "user-serving":
             raise ValueError("product-owned resource objects required")
         if not self.pod_defaults.within(self.resources):
@@ -139,6 +148,12 @@ class WorkloadReferences(Contract):
             raise ValueError("duplicate rank storage binding")
         if len({s.secret_id for s in self.secrets}) != len(self.secrets):
             raise ValueError("duplicate secret binding")
+        if (
+            self.scope_resource_budget
+            and self.scope_resource_budget.claim_template
+            and self.gpu_resource != "nvidia.com/gpu"
+        ):
+            raise ValueError("DRA requires a bounded full NVIDIA GPU request")
         if (self.gpu_class is None) != (self.gpu_resource is None):
             raise ValueError("GPU class and extended resource must be paired")
         if self.gpu_resource and self.gpu_resource.startswith(("kubernetes.io/", "k8s.io/")):

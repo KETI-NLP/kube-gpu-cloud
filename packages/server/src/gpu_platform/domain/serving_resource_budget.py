@@ -2,6 +2,8 @@
 
 from decimal import Decimal
 
+from gpu_platform_contracts.serving_scopes import DRA_QUOTA, DRA_TEMPLATE
+
 from gpu_platform.domain.serving_scopes import _QUANTITY, _QUANTITY_MULTIPLIER
 
 
@@ -33,6 +35,12 @@ def assess_pods(intent, pods, quota, limit_range):
         for prefix in ("requests.", "limits.")
         for key in ("cpu", "memory", "ephemeral-storage")
     }
+    dra = DRA_QUOTA in hard
+    if dra:
+        check(
+            intent.gpu_per_node == 1 and quantity(hard["requests.nvidia.com/gpu"]) == 0,
+            "ResourceBudgetIntentMismatch",
+        )
     required.update(
         {"requests.nvidia.com/gpu", "pods", "count/leaderworkersets.leaderworkerset.x-k8s.io"}
     )
@@ -47,6 +55,12 @@ def assess_pods(intent, pods, quota, limit_range):
             "ResourceBudgetContainerShapeUnsupported",
         )
         container, effective = pod["containers"][0], {}
+        check(
+            pod.get("resourceClaims", [])
+            == ([{"name": "gpu", "resourceClaimTemplateName": DRA_TEMPLATE}] if dra else [])
+            and container["resources"].get("claims", []) == ([{"name": "gpu"}] if dra else []),
+            "ResourceBudgetClaimMismatch",
+        )
         raw_limits: dict[str, str] = {}
         for field in ("limits", "requests"):
             defaults = rule.get("default" if field == "limits" else "defaultRequest", {})
@@ -78,7 +92,7 @@ def assess_pods(intent, pods, quota, limit_range):
             ):
                 reasons.append("UnexpectedExtendedResourceDefault:" + resource)
         for field in ("limits", "requests"):
-            if effective[field].get("nvidia.com/gpu", 0) != intent.gpu_per_node:
+            if effective[field].get("nvidia.com/gpu", 0) != (0 if dra else intent.gpu_per_node):
                 reasons.append("UnexpectedExtendedResourceDefault:nvidia.com/gpu")
             check(
                 effective[field]["cpu"] == Decimal(intent.cpu_millicores_per_node) / 1000
@@ -97,6 +111,8 @@ def assess_pods(intent, pods, quota, limit_range):
         Decimal(2),
         Decimal(1),
     )
+    if dra:
+        totals[DRA_QUOTA] = Decimal(len(pods))
     for key, maximum in hard.items():
         check(key in used, "ResourceBudgetUsageUnknown")
         if quantity(used[key]) + totals.get(key, Decimal(0)) > quantity(maximum):

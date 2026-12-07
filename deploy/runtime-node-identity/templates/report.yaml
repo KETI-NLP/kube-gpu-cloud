@@ -1,6 +1,33 @@
 {{- $plan := pick .Values "deploymentID" "scopeID" "clusterUID" "workloadNamespace" "systemNamespaceUID" "workloadNamespaceUID" "nodes" -}}
 {{- $_ := set $plan "systemNamespace" .Release.Namespace -}}
+{{- if .Values.s1Attempts -}}
+{{- if or (not .Values.preparation) (not .Values.s1Reader) -}}{{ fail "S1 attempts need preparation and a reader" }}{{- end -}}
+{{- $_ := set $plan "s1Attempts" .Values.s1Attempts -}}
+{{- end -}}
 {{- $uuid := "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$" -}}
+{{- $start := .Values.originalStart -}}
+{{- $label := "gpu-platform.dev/identity-deployment" -}}
+{{- if $start -}}
+{{- if or (not .Values.s1Attempts) (not (regexMatch $uuid $start.requestUID)) (ne (len $start.accounts) 2) (ne (len .Values.nodes) 2) (ne (len .Values.s1Attempts) 2) (ne (len (uniq (values .Values.s1Attempts))) 2) -}}{{ fail "original start requires a request UID and two node accounts and attempts" }}{{- end -}}
+{{- $_ := set $plan "originalStart" $start -}}
+{{- $label = "gpu-platform.dev/original-start" -}}
+{{- end -}}
+{{- if and .Values.refreshIdentity (or (not .Values.startDelivery) .Values.defaultRuntimeStart) }}{{ fail "identity refresh requires reviewed inputs and report-only mode" }}{{ end -}}
+{{- if .Values.startDelivery -}}
+{{- if or (not $start) (ne (len .Values.startDelivery.reviewers) 2) }}{{ fail "startDelivery requires the original start and both reviewed identities" }}{{ end -}}
+{{- range $ref := list .Values.startDelivery.plan .Values.startDelivery.reviewers.executor .Values.startDelivery.reviewers.starter -}}
+{{- if not (and $ref (regexMatch $uuid (default "" $ref.uid)) (regexMatch "^gp-start-review-[0-9a-f]{16}(-[a-z0-9]+)?$" (default "" $ref.name))) -}}{{ fail "pinned review ConfigMap and both Pod names and UIDs required" }}{{ end -}}
+{{- end -}}
+{{- $_ := set $plan "startDelivery" .Values.startDelivery -}}
+{{- $label = ternary "gpu-platform.dev/start-input-refresh" "gpu-platform.dev/start-input" .Values.refreshIdentity -}}
+{{- end -}}
+{{- if .Values.draInventory -}}
+{{- if or (not .Values.preparation) (not (deepEqual (keys .Values.nodes | sortAlpha) (keys .Values.draInventory | sortAlpha))) }}{{ fail "DRA inventory must cover the prepared nodes" }}{{ end -}}
+{{- range .Values.draInventory -}}
+{{- if or (not (regexMatch "^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$" .slice)) (not (regexMatch $uuid .slice_uid)) (not (regexMatch (printf "^GPU-%s" (trimPrefix "^" $uuid)) .uuid)) }}{{ fail "invalid GPU ResourceSlice identity" }}{{ end -}}
+{{- end -}}
+{{- $_ := set $plan "draInventory" .Values.draInventory -}}
+{{- end -}}
 {{- if .Values.preparation -}}
 {{- $prep := .Values.preparation -}}
 {{- if or (not (kindIs "map" $prep)) (ne (len $prep) 5) -}}{{ fail "invalid node preparation plan" }}{{- end -}}
@@ -16,7 +43,7 @@
 {{- end -}}
 {{- if or (not (regexMatch "^[^[:space:]@]+@sha256:[a-f0-9]{64}$" .Values.image)) (empty .Values.nodes) -}}{{ fail "pinned image and selected nodes required" }}{{- end -}}
 {{- if or (empty .Values.workloadNamespace) (eq .Values.workloadNamespace .Release.Namespace) -}}{{ fail "distinct workload namespace required" }}{{- end -}}
-{{- $prefix := printf "gp-identity-%s" (printf "%s/%s/%d/%s/%s/%s" .Release.Namespace .Release.Name .Release.Revision (toJson $plan) .Values.image (.Files.Get "files/report.py" | sha256sum) | sha256sum | trunc 16) -}}
+{{- $prefix := printf "gp-identity-%s" (printf "%s/%s/%d/%s/%s/%s/%s" .Release.Namespace .Release.Name .Release.Revision (toJson $plan) .Values.image (.Files.Get "files/report.py" | sha256sum) (.Files.Get "files/gpu_inventory.py" | sha256sum) | sha256sum | trunc 16) -}}
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -24,22 +51,42 @@ metadata:
 immutable: true
 data:
   plan.json: {{ $plan | toJson | quote }}
+  gpu_inventory.py: |
+    {{- required "GPU inventory verifier required" (.Files.Get "files/gpu_inventory.py") | nindent 4 }}
   report.py: |
     {{- .Files.Get "files/report.py" | nindent 4 }}
 {{ range $node, $expected := .Values.nodes }}
 {{- if or (not (regexMatch $uuid $expected.uid)) (not (regexMatch $uuid $expected.bootID)) (not (has $expected.architecture (list "amd64" "arm64"))) }}{{ fail "invalid node identity" }}{{ end }}
 {{- $name := printf "%s-%s" $prefix (sha256sum $node | trunc 8) }}
+{{- $account := $name }}
+{{- if $start }}
+{{- $pin := get $start.accounts $node }}
+{{- if or (not $pin) (not (regexMatch "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$" $pin.name)) (not (regexMatch $uuid $pin.uid)) (not (regexMatch $uuid (get $.Values.s1Attempts $expected.uid))) }}{{ fail "invalid original session account or attempt" }}{{ end }}
+{{- if and $.Release.IsUpgrade (dig "expiredPreparation" false (default (dict) $.Values.previousRequest)) }}
+{{- $existing := lookup "v1" "ServiceAccount" $.Release.Namespace $pin.name }}
+{{- if or (not $existing) $existing.metadata.deletionTimestamp (ne $existing.metadata.uid $pin.uid) }}{{ fail "original start account missing or replaced" }}{{ end }}
+{{- end }}
+{{- $account = $pin.name }}
+{{- else }}
+{{- if $.Values.retainedAccounts }}
+{{- $pin := get $.Values.retainedAccounts $node }}
+{{- if or (not $pin) (ne (len $.Values.retainedAccounts) (len $.Values.nodes)) (not (regexMatch (printf "^gp-identity-[0-9a-f]{16}-%s$" (sha256sum $node | trunc 8)) $pin.name)) (not (regexMatch $uuid $pin.uid)) }}{{ fail "invalid retained node account" }}{{ end }}
+{{- $current := lookup "v1" "ServiceAccount" $.Release.Namespace $pin.name }}
+{{- if not $current }}{{ fail "retained node account missing" }}{{ end }}
+{{- if or $current.metadata.deletionTimestamp (ne $current.metadata.uid $pin.uid) (ne (get $current.metadata.annotations "meta.helm.sh/release-name") $.Release.Name) (ne (get $current.metadata.annotations "meta.helm.sh/release-namespace") $.Release.Namespace) }}{{ fail "retained node account identity changed" }}{{ end }}
+{{- $account = $pin.name }}
+{{- end }}
 ---
 apiVersion: v1
 kind: ServiceAccount
 metadata:
-  name: {{ $name }}
+  name: {{ $account }}
 automountServiceAccountToken: false
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
-  name: {{ $name }}
+  name: {{ $account }}
 rules:
   - apiGroups: [""]
     resources: ["nodes"]
@@ -49,6 +96,12 @@ rules:
     resources: ["namespaces"]
     resourceNames: ["kube-system", {{ $.Release.Namespace | quote }}, {{ $.Values.workloadNamespace | quote }}]
     verbs: ["get"]
+  {{- if $.Values.draInventory }}
+  - apiGroups: ["resource.k8s.io"]
+    resources: ["resourceslices"]
+    resourceNames: [{{ (get $.Values.draInventory $node).slice | quote }}]
+    verbs: ["get"]
+  {{- end }}
   {{- if $.Values.preparation }}
   - apiGroups: ["node.k8s.io"]
     resources: ["runtimeclasses"]
@@ -59,24 +112,25 @@ rules:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
 metadata:
-  name: {{ $name }}
-roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: {{ $name }}}
+  name: {{ $account }}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: {{ $account }}}
 subjects:
-  - {kind: ServiceAccount, name: {{ $name }}, namespace: {{ $.Release.Namespace }}}
+  - {kind: ServiceAccount, name: {{ $account }}, namespace: {{ $.Release.Namespace }}}
+{{- end }}
 ---
 apiVersion: batch/v1
 kind: Job
 metadata:
   name: {{ $name }}
-  labels: {gpu-platform.dev/identity-deployment: {{ $.Values.deploymentID | quote }}}
+  labels: { {{ $label }}: {{ $.Values.deploymentID | quote }}}
 spec:
   activeDeadlineSeconds: 90
   backoffLimit: 0
   template:
     metadata:
-      labels: {gpu-platform.dev/identity-deployment: {{ $.Values.deploymentID | quote }}}
+      labels: { {{ $label }}: {{ $.Values.deploymentID | quote }}}
     spec:
-      serviceAccountName: {{ $name }}
+      serviceAccountName: {{ $account }}
       automountServiceAccountToken: false
       nodeSelector: {kubernetes.io/hostname: {{ $node | quote }}}
       restartPolicy: Never

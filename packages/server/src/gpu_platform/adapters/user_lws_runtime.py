@@ -292,7 +292,9 @@ class UserLwsRuntime(LwsRuntime):
             intent = SimpleNamespace(
                 cpu_millicores_per_node=quantity(resources["cpu"]) * 1000,
                 memory_bytes_per_node=quantity(resources["memory"]),
-                gpu_per_node=quantity(resources["nvidia.com/gpu"]),
+                gpu_per_node=1
+                if b.scope_resource_budget.claim_template
+                else quantity(resources["nvidia.com/gpu"]),
             )
         before_budget = observe_resources(self.get, b, namespace, pods, intent, launch=launch)
         for pin in self.route.lws_webhooks:

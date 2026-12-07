@@ -1,0 +1,4 @@
+apiVersion: v2
+name: incident-node-epoch
+version: 0.1.0
+description: Signed read-only NVML lifecycle observations for a retired workload

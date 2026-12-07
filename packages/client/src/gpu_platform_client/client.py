@@ -846,6 +846,15 @@ class Client:
             f"/api/v1/projects/{UUID(str(project_id))}/serving-scopes/{UUID(str(scope_id))}",
         )
 
+    def serving_scope_installation(self, project_id, scope_id, revision):
+        from uuid import UUID
+
+        return self.request(
+            "GET",
+            f"/api/v1/projects/{UUID(str(project_id))}/serving-scopes/{UUID(str(scope_id))}/installation",
+            headers={"If-Match": f'"{revision}"'},
+        )
+
     def serving_scope_events(self, project_id, scope_id, *, after_position=0, limit=50):
         from uuid import UUID
 
@@ -1074,6 +1083,67 @@ class Client:
             "POST",
             f"/api/v1/user-serving-deployments/{UUID(str(deployment_id))}/incident:replan",
             json=ServingIncidentReplanInput.model_validate(values).model_dump(mode="json"),
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )
+
+    def incident_device_epochs(self, deployment_id):
+        from uuid import UUID
+
+        return self.request(
+            "GET",
+            f"/api/v1/user-serving-deployments/{UUID(str(deployment_id))}/incident/device-epochs",
+        )
+
+    def retain_incident_device_epoch(self, deployment_id, signed_observation):
+        from uuid import UUID
+
+        return self.request(
+            "POST",
+            f"/api/v1/user-serving-deployments/{UUID(str(deployment_id))}/incident/device-epochs",
+            json=signed_observation,
+        )
+
+    def user_serving_incident_readmission(self, deployment_id):
+        from uuid import UUID
+
+        return self.request(
+            "GET",
+            f"/api/v1/user-serving-deployments/{UUID(str(deployment_id))}/incident/readmission",
+        )
+
+    def readmit_user_serving_incident(self, deployment_id, values, revision, key):
+        from uuid import UUID
+
+        from gpu_platform_contracts.serving_incidents import ServingIncidentReadmitInput
+
+        return self.request(
+            "POST",
+            f"/api/v1/user-serving-deployments/{UUID(str(deployment_id))}/incident:readmit",
+            json=ServingIncidentReadmitInput.model_validate(values).model_dump(mode="json"),
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )
+
+    def release_incident_gpu_quota(self, deployment_id, values, revision, key):
+        from uuid import UUID
+
+        from gpu_platform_contracts.serving_incidents import ServingGpuQuotaReleaseInput
+
+        return self.request(
+            "POST",
+            f"/api/v1/user-serving-deployments/{UUID(str(deployment_id))}/incident:release-gpu-quota",
+            json=ServingGpuQuotaReleaseInput.model_validate(values).model_dump(mode="json"),
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )
+
+    def approve_incident_cpu_reuse(self, deployment_id, values, revision, key):
+        from uuid import UUID
+
+        from gpu_platform_contracts.serving_incidents import ServingCpuReuseInput
+
+        return self.request(
+            "POST",
+            f"/api/v1/user-serving-deployments/{UUID(str(deployment_id))}/incident:approve-cpu-reuse",
+            json=ServingCpuReuseInput.model_validate(values).model_dump(mode="json"),
             headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
         )
 
@@ -1503,6 +1573,23 @@ class Client:
             {"reason": reason},
             revision,
             key,
+        )
+
+    def serving_usage_draft(self, deployment_id, group_id, lws_uid, *, publisher_id=None):
+        from uuid import UUID
+
+        return self.request(
+            "GET",
+            f"/api/v1/serving-deployments/{UUID(str(deployment_id))}/usage-reports:draft",
+            params={
+                "group_id": str(group_id),
+                "lws_uid": str(lws_uid),
+                **(
+                    {"publisher_id": str(UUID(str(publisher_id)))}
+                    if publisher_id is not None
+                    else {}
+                ),
+            },
         )
 
     def upload_serving_usage(self, deployment_id, values, revision, key):

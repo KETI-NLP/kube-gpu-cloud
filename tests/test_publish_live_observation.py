@@ -416,3 +416,48 @@ def test_live_plan_rejects_scope_or_credential_destination_drift_without_effects
         duration = 601
     with pytest.raises(ValueError):
         render_module.render(*args, duration_seconds=duration)
+
+
+def test_terminal_drain_waits_for_original_gap_and_ack(live):
+    s = live
+    ticks = [0]
+
+    def wait(seconds):
+        ticks[0] += seconds
+        if ticks[0] == 1:
+            for row in s.rows[2:4]:
+                put(s.writer, row)
+
+    result = module.publish(
+        s.directory,
+        s.registered,
+        s.remote,
+        1,
+        clock=lambda: ticks[0],
+        wait=wait,
+        period=1,
+        drain_terminal=True,
+    )
+    assert result["acknowledged_terminal"] == {
+        "session_id": s.rows[3]["session_id"],
+        "sequence": 4,
+        "head": digest(s.rows[3]),
+    }
+    assert s.writer.status()["acknowledged"] == 4
+    assert not result["GPU_return_or_settlement"]
+
+
+def test_terminal_drain_times_out_with_only_sync(live):
+    s = live
+    ticks = iter(range(40))
+    with pytest.raises(ValueError, match="ObservationTerminalNotAcknowledged"):
+        module.publish(
+            s.directory,
+            s.registered,
+            s.remote,
+            1,
+            clock=lambda: next(ticks),
+            wait=lambda _: None,
+            drain_terminal=True,
+        )
+    assert s.writer.status()["retained"] == s.writer.status()["acknowledged"] == 2

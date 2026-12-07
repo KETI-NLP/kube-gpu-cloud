@@ -55,9 +55,21 @@ class ServingIncidentMaintenanceService:
             _, deployment, group, workload = UserServingRecoveryService.locked(
                 u, credential, deployment_id
             )
-            plan = ServingIncidentService.plan(u, deployment, group, workload)
             row = u.serving_incidents.maintenance(group["id"])
             receipt = row["body"] if row else None
+            resolution = u.serving_incidents.resolution(group["id"])
+            if receipt is not None and resolution is not None:
+                return dict(
+                    maintenance=receipt,
+                    maintenance_current=False,
+                    historical_receipt=True,
+                    plan_sha256=resolution["body"]["plan_sha256"],
+                    launch_quarantine=u.serving_incidents.launch_quarantine(
+                        group["binding"]["user_runtime"]
+                    ),
+                    **pending_authority(),
+                )
+            plan = ServingIncidentService.plan(u, deployment, group, workload)
             return dict(
                 maintenance=receipt,
                 maintenance_current=self.current(plan, receipt),

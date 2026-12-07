@@ -7,6 +7,7 @@ fixture authority or automatic release. Importing this module has no effects.
 
 import base64
 import ctypes
+import fcntl
 import hashlib
 import json
 import os
@@ -15,6 +16,7 @@ import ssl
 import stat
 import struct
 import sys
+import time
 import tomllib
 from collections.abc import Callable
 from contextlib import ExitStack, contextmanager
@@ -28,8 +30,20 @@ from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle, ShimIdentit
 from gpu_platform_agent.runtime_daemon_process import (
     NATIVE_IMAGES,
     execution_capabilities,
+    image_store_inventory,
+    image_store_request,
     validate_execution_envelope,
 )
+from gpu_platform_agent.runtime_failure_diagnostic import (
+    FAILURE_PROFILE as FAILURE_PROFILE,
+)
+from gpu_platform_agent.runtime_failure_diagnostic import (
+    failure_diagnostic as runtime_failure_diagnostic,
+)
+from gpu_platform_agent.runtime_failure_diagnostic import (
+    validate_failure_diagnostic as validate_failure_diagnostic,
+)
+from gpu_platform_agent.runtime_first_bootstrap_journal import FirstBootstrapJournal
 from gpu_platform_agent.runtime_gpu_current import GPU_ADMISSION_CAPS
 from gpu_platform_agent.runtime_gpu_host_bootstrap import PROFILE as BOOTSTRAP
 from gpu_platform_agent.runtime_gpu_host_bootstrap import declaration
@@ -39,8 +53,11 @@ from gpu_platform_agent.runtime_gpu_host_environment import inputs as environmen
 from gpu_platform_agent.runtime_gpu_host_plan import GPUHostPlan, identity
 from gpu_platform_agent.runtime_gpu_host_runtime import BOOTSTRAP_STARTUP_PROFILE, _startup_inputs
 from gpu_platform_agent.runtime_host_owned_command import _Custody
-from gpu_platform_agent.runtime_kubelet_fd_custody import metadata_summary
-from gpu_platform_agent.runtime_kubelet_frontend import envelope, primary_pin
+from gpu_platform_agent.runtime_kubelet_fd_custody import (
+    OriginalFrontendStartupRejected,
+    metadata_summary,
+)
+from gpu_platform_agent.runtime_kubelet_frontend import envelope, primary_pin, primary_socket_pins
 from gpu_platform_agent.runtime_member_compile import (
     prepare_resource_template,
     prepare_template,
@@ -52,115 +69,11 @@ from gpu_platform_agent.systemd_private_manager import PrivateManagerPolicy, Pri
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.allocation_lifecycle import NodeScope
 
-# Fixed public component labels only. No exception text, source line, locals,
-# request values, absolute paths or credentials may cross this diagnostic port.
-FAILURE_COMPONENTS = {
-    "runtime_original_native_frame.py": "frame",
-    "<official-original-native-frame>": "frame",
-    "<committed-first-driver573>": "first-driver",
-    "<committed-driver-probe>": "driver-probe",
-    "<committed-bootstrap-journal>": "bootstrap-journal",
-    "runtime_member_compile.py": "member-compile",
-    "runtime_member_resolution.py": "member-resolution",
-    "runtime_member_graph.py": "member-graph",
-    "runtime_gpu_host_execution.py": "host-execution",
-    "runtime_gpu_host_runtime.py": "host-runtime",
-    "runtime_gpu_host_plan.py": "host-plan",
-    "runtime_gpu_host_bootstrap.py": "bootstrap",
-    "runtime_gpu_infrastructure.py": "infrastructure",
-    "runtime_kubelet_manager.py": "input-lifetime",
-    "runtime_kubelet_command.py": "kubelet-command",
-    "runtime_kubelet_images.py": "image-child",
-    "runtime_permission_reader.py": "permission-reader",
-    "runtime_source.py": "source",
-    "runtime_native_fd_custody.py": "native-custody",
-    "scoped_runc.py": "scoped-runc",
-    "nri_s1_install_journal.py": "S1-journal",
-}
-FAILURE_TYPES = frozenset(
-    {
-        "AssertionError",
-        "ValueError",
-        "TypeError",
-        "KeyError",
-        "PermissionError",
-        "RuntimeError",
-        "OSError",
-        "TimeoutError",
-        "OtherError",
-    }
-)
-FAILURE_PROFILE = "gpu-platform-original-operation-failure/v1"
-
-
-def validate_failure_diagnostic(value):
-    """Bounded deny-only metadata; never an effect/cleanup/currentness receipt."""
-
-    def require(condition):
-        if not condition:
-            raise ValueError("OriginalFailureDiagnosticRejected")
-
-    require(
-        type(value) is dict and set(value) == {"profile", "error_type", "locations", "authority"}
-    )
-    require(
-        value["profile"] == FAILURE_PROFILE
-        and type(value["error_type"]) is str
-        and value["error_type"] in FAILURE_TYPES
-    )
-    require(
-        value["authority"] is False
-        and type(value["locations"]) is list
-        and len(value["locations"]) <= 12
-    )
-    for location in value["locations"]:
-        require(type(location) is dict and set(location) == {"component", "line"})
-        require(location["component"] in FAILURE_COMPONENTS.values())
-        require(type(location["line"]) is int and 1 <= location["line"] <= 20000)
-    require(len(canonical(value)) <= 4096)
-    return json.loads(canonical(value))
-
 
 def failure_diagnostic(error):
-    """Diagnostics must never suppress the original failed reply."""
-    try:
-        return _failure_diagnostic(error)
-    except BaseException:
-        return dict(profile=FAILURE_PROFILE, error_type="OtherError", locations=[], authority=False)
-
-
-def _failure_diagnostic(error):
-    """Inspect only trusted code locations, including bounded hidden wrappers.
-
-    Error messages/args/locals and arbitrary filenames are NEVER inspected.
-    Contexts often contain the cause hidden by a generic public rejection; only
-    their fixed public component IDs and line numbers are retained, at most four
-    errors/12 locations. Cycles and unknown code cannot widen this schema.
-    """
-    kind = type(error).__name__
-    value: dict[str, Any] = dict(
-        profile=FAILURE_PROFILE,
-        error_type=kind if kind in FAILURE_TYPES else "OtherError",
-        locations=[],
-        authority=False,
-    )
-    seen = set()
-    for _ in range(4):
-        if error is None or id(error) in seen:
-            break
-        seen.add(id(error))
-        trace = error.__traceback__
-        # Bound traversal as well as output; do not follow unbounded recursion.
-        for _frame in range(64):
-            if trace is None:
-                break
-            component = FAILURE_COMPONENTS.get(os.path.basename(trace.tb_frame.f_code.co_filename))
-            if component is not None and 1 <= trace.tb_lineno <= 20000:
-                value["locations"].append(dict(component=component, line=trace.tb_lineno))
-                value["locations"] = value["locations"][-12:]
-            trace = trace.tb_next
-        error = error.__cause__ if error.__cause__ is not None else error.__context__
-    return validate_failure_diagnostic(value)
+    if type(error) is OriginalFrontendStartupRejected:
+        return error.diagnostic
+    return runtime_failure_diagnostic(error)
 
 
 OBSERVATION_TLS = "gpu-platform-original-installer-observation-tls/v1"
@@ -459,6 +372,18 @@ def first_image_inputs(value):
         stage_check(bool(name) and "@" not in name and not any(c.isspace() for c in reference))
         sha(digest)
     return result
+
+
+def node_preparation_binding(value, *, measurements=None):
+    """Bind a reviewed start and the independent node image measurements to this S1."""
+    from gpu_platform_evidence.node_observation import sha, shape
+
+    shape(value, "request_sha256 images_sha256")
+    for field in ("request_sha256", "images_sha256"):
+        sha(value[field])
+    if measurements is not None:
+        stage_check(digest(measurements) == value["images_sha256"])
+    return dict(value)
 
 
 def first_runtime_config(value):
@@ -1041,6 +966,74 @@ def main():
         _main(v, fd, expected)
 
 
+def selected_primary_socket(value):
+    """Keep the original on-disk socket identity separate from the connected FD."""
+    from gpu_platform_agent.scoped_runc import path_parts
+
+    if "primary_path_pin" not in value:
+        return None
+    path = value["primary_endpoint"]
+    path_parts(path)
+    pin = value["primary_path_pin"]
+    stage_check(type(pin) is dict and set(pin) == {"device", "inode", "owner", "group", "mode"})
+    stage_check(all(type(n) is int and n >= 0 for n in pin.values()))
+    stage_check(pin["inode"] > 0 and pin["owner"] == pin["group"] == 0)
+    stage_check(pin["mode"] in (stat.S_IFSOCK | 0o600, stat.S_IFSOCK | 0o660))
+    return {"path": path, "pin": dict(pin)}
+
+
+class RetainedRuntimeHandles:
+    """The original kubelet and connected CRI peer for one host invocation."""
+
+    def __init__(self, kubelet, primary, origin, endpoint, socket_pins):
+        self.kubelet, self.primary, self.origin = kubelet, primary, origin
+        self.endpoint, self.socket_pins = endpoint, socket_pins
+
+    def identities(self):
+        stage_check(self.kubelet.inspect() == self.kubelet.original)
+        stage_check(primary_pin(self.primary) == self.origin)
+        stage_check(primary_socket_pins(self.endpoint) == self.socket_pins)
+        return {
+            "kubelet": asdict(self.kubelet.original),
+            "primary": asdict(self.primary[1].original),
+        }
+
+
+@contextmanager
+def original_runtime_handles(original_kubelet, endpoint, boot_id, selection):
+    """Hold the selected kubelet and its primary CRI peer for the caller's lifetime."""
+    stage_check(original_kubelet.boot_id == boot_id)
+    stage_check(original_kubelet.uid == original_kubelet.gid == 0)
+    stage_check(original_kubelet.pid not in (1, os.getpid()))
+    with ExitStack() as stack:
+        kubelet = stack.enter_context(KernelProcessHandle(original_kubelet))
+        kubelet.inspect()
+        socket_pins = primary_socket_pins(endpoint)
+        if selection is not None:
+            stage_check({"path": endpoint, "pin": asdict(socket_pins[1])} == selection)
+        channel = stack.enter_context(socket.socket(socket.AF_UNIX, socket.SOCK_STREAM))
+        channel.settimeout(5)
+        channel.connect(endpoint)
+        pid, uid, gid = struct.unpack(
+            "3i", channel.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, 12)
+        )
+        stage_check(uid == gid == 0 and pid not in (1, os.getpid(), original_kubelet.pid))
+        fd = channel.getsockopt(socket.SOL_SOCKET, 77)  # SO_PEERPIDFD
+        try:
+            peer = stack.enter_context(
+                KernelProcessHandle(ShimIdentity.inspect_kernel(pid), kernel_fd=fd)
+            )
+        finally:
+            os.close(fd)
+        channel.setblocking(False)
+        primary = (channel, peer)
+        origin = primary_pin(primary)
+        stage_check(peer.original.boot_id == boot_id)
+        stage_check(primary_socket_pins(endpoint) == socket_pins)
+        kubelet.inspect()
+        yield RetainedRuntimeHandles(kubelet, primary, origin, endpoint, socket_pins)
+
+
 def bootstrap_kubelet_current(kubelet, driver, activation_observed):
     if not activation_observed:
         kubelet.inspect()
@@ -1049,14 +1042,43 @@ def bootstrap_kubelet_current(kubelet, driver, activation_observed):
     driver._activation_owner()
 
 
-def _main(v, stage_fd, stage_pin):
-    assert hashlib.sha256(v["first_driver_code"].encode()).hexdigest() == v["first_driver_sha256"]
-    assert (
-        hashlib.sha256(v["bootstrap_journal_code"].encode()).hexdigest()
-        == v["bootstrap_journal_sha256"]
+class FreshKubeletPending(ValueError):
+    pass
+
+
+def inspect_fresh_kubelet(path, sha256, boot_id, original):
+    candidates = []
+    for name in os.listdir("/proc"):
+        if not name.isdecimal():
+            continue
+        try:
+            executable = os.readlink(f"/proc/{name}/exe")
+        except (FileNotFoundError, ProcessLookupError, PermissionError):
+            continue
+        if Path(executable).name == "kubelet":
+            candidates.append((int(name), executable))
+    if not candidates:
+        raise FreshKubeletPending("WaitingForReplacementKubelet")
+    stage_check(len(candidates) == 1 and candidates[0][1] == path)
+    candidate = ShimIdentity.inspect_kernel(candidates[0][0])
+    stage_check(
+        candidate.boot_id == boot_id == original.boot_id
+        and candidate.uid == candidate.gid == 0
+        and candidate.namespaces == original.namespaces
+        and candidate.executable_sha256 == sha256
+        and candidate != original
     )
+    with KernelProcessHandle(candidate) as held:
+        stage_check(held.inspect() == candidate)
+    return asdict(candidate)
+
+
+def _main(v, stage_fd, stage_pin, *, journal_type=FirstBootstrapJournal):
+    assert hashlib.sha256(v["first_driver_code"].encode()).hexdigest() == v["first_driver_sha256"]
     assert hashlib.sha256(v["driver_probe_code"].encode()).hexdigest() == v["driver_probe_sha256"]
     prepared_image_inputs = first_image_inputs(v)  # Preserve the original first-image rejection.
+    if "node_preparation" in v:
+        node_preparation_binding(v["node_preparation"])
     prepared_runtime_config = first_runtime_config(v)
     first_bootstrap_transport_inputs(v)  # Still before private writes or host effects.
     infrastructure_checks, infrastructure_gets = infrastructure_native_access(
@@ -1081,16 +1103,6 @@ def _main(v, stage_fd, stage_pin):
     )
     for path, want in v["source_inputs"]["layout"]["directory_pins"].items():
         assert pin(path) == want
-    removed_pins = {}
-
-    def write(leaf, data):
-        removed_pins[leaf] = stage_write(stage, stage_fd, stage_pin, leaf, data)
-
-    write("bootstrap-ca.pem", bytes.fromhex(v.pop("bootstrap_ca_hex")))
-    write("bootstrap.token", v.pop("bootstrap_token").encode())
-    write("operator.token", v.pop("operator_token").encode())
-    write("kube-ca.pem", bytes.fromhex(v.pop("native_ca_hex")))
-    write("kube.token", v.pop("native_token").encode())
     manager = dict(
         manager_sha256=v["files"]["manager"]["sha256"],
         library=v["manager_library"],
@@ -1108,8 +1120,6 @@ def _main(v, stage_fd, stage_pin):
         execution_profile=NATIVE_IMAGES,
     )
     if "image_store" in v:
-        from gpu_platform_agent.runtime_daemon_process import image_store_request
-
         # Explicit independent installer location, not a template rebase or
         # a serialized cache/image/native permission. Existing S1 records it.
         daemon["image_store"] = image_store_request(v["image_store"])
@@ -1117,6 +1127,22 @@ def _main(v, stage_fd, stage_pin):
             daemon["image_store"]["helper_sha256"]
             == manifest["files"]["bin/containerd-shim-gpu-platform-v1"]["sha256"]
         )
+        # The previous daemon can leave runtime metadata in this cache. Apply
+        # the same read-only gate as daemon startup before reporting S1, while
+        # the original kubelet still owns the node.
+        store = daemon["image_store"]
+        with opened(store["root"], directory=True) as fd:
+            DirectoryPin(**store["root_pin"]).matches(fd)
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            image_store_inventory(store, str(prefix), fd)
+
+    removed_pins = {}
+
+    def write(leaf, data):
+        removed_pins[leaf] = stage_write(stage, stage_fd, stage_pin, leaf, data)
+
+    write("bootstrap-ca.pem", bytes.fromhex(v.pop("bootstrap_ca_hex")))
+    write("bootstrap.token", v.pop("bootstrap_token").encode())
     decl = declaration(
         dict(
             profile=BOOTSTRAP,
@@ -1160,22 +1186,13 @@ def _main(v, stage_fd, stage_pin):
     closed = False
     with ExitStack() as stack:
         custody = _Custody(stack)
-        for leaf in [
-            "host-environment.json",
-            "bootstrap-ca.pem",
-            "bootstrap.token",
-            "operator.token",
-            "kube-ca.pem",
-            "kube.token",
-        ]:
+        for leaf in ("host-environment.json", "bootstrap-ca.pem", "bootstrap.token"):
             custody.retain(str(stage / leaf), 2 * 1024**2)
         startup, _, policy = environment_inputs(document)
         view = enter(startup, policy, admission=True)
         stack.callback(view.__exit__, None, None, None)
         actor = ShimIdentity.inspect_kernel(os.getpid())
         custody.approve(actor)
-        kubelet = stack.enter_context(KernelProcessHandle(identity(v["original_kubelet"])))
-        kubelet.inspect()
         validate_execution_envelope(NATIVE_IMAGES)
         required = GPU_ADMISSION_CAPS | execution_capabilities(NATIVE_IMAGES)
         assert all(mask & required == required for mask in capabilities())
@@ -1185,23 +1202,17 @@ def _main(v, stage_fd, stage_pin):
             and caps[b"CapInh"] == caps[b"CapAmb"] == 0
             and caps[b"NoNewPrivs"] == 1
         )
-        channel = stack.enter_context(socket.socket(socket.AF_UNIX, socket.SOCK_STREAM))
-        channel.settimeout(5)
-        channel.connect(v["primary_endpoint"])
-        pid, uid, gid = struct.unpack(
-            "3i", channel.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, 12)
-        )
-        assert uid == gid == 0 and pid not in {1, actor.pid, kubelet.original.pid}
-        peer_fd = channel.getsockopt(socket.SOL_SOCKET, 77)
-        try:
-            peer = stack.enter_context(
-                KernelProcessHandle(ShimIdentity.inspect_kernel(pid), kernel_fd=peer_fd)
+        primary_selection = selected_primary_socket(v)
+        handles = stack.enter_context(
+            original_runtime_handles(
+                identity(v["original_kubelet"]),
+                v["primary_endpoint"],
+                actor.boot_id,
+                primary_selection,
             )
-        finally:
-            os.close(peer_fd)
-        channel.setblocking(False)
-        primary = (channel, peer)
-        origin = primary_pin(primary)
+        )
+        kubelet, primary, origin = handles.kubelet, handles.primary, handles.origin
+        channel, peer = primary
         plan = GPUHostPlan(
             NodeScope(v["target"]["cluster_uid"], v["target"]["node_uid"], v["target"]["boot_id"]),
             v["attempt_id"],
@@ -1215,6 +1226,10 @@ def _main(v, stage_fd, stage_pin):
         stack.callback(manager_port.close)
         native = v["native"]
         runtime = v["user_runtime"]
+        write("kube-ca.pem", bytes.fromhex(v.pop("native_ca_hex")))
+        custody.retain(str(stage / "kube-ca.pem"), 2 * 1024**2)
+        write("kube.token", v.pop("native_token").encode())
+        custody.retain(str(stage / "kube.token"), 2 * 1024**2)
         kube = dict(
             server=native["server"],
             connect_address=native["connect_address"],
@@ -1318,6 +1333,8 @@ def _main(v, stage_fd, stage_pin):
         execution = document["execution"]
         x = v["source_inputs"]
         execution["source"] = x["source_inputs"]["allocation"]["source"]
+        write("operator.token", v.pop("operator_token").encode())
+        custody.retain(str(stage / "operator.token"), 2 * 1024**2)
         execution["permission"] = execution["source"]["transport"] | dict(
             token_file=str(stage / "operator.token")
         )
@@ -1401,8 +1418,7 @@ def _main(v, stage_fd, stage_pin):
         originals = dict(
             actor=asdict(actor),
             init=asdict(plan.init),
-            kubelet=asdict(kubelet.original),
-            primary=asdict(peer.original),
+            **handles.identities(),
             startup=startup,
             prepared_template=document,
             prepared_template_sha256=digest(document),
@@ -1413,6 +1429,9 @@ def _main(v, stage_fd, stage_pin):
             GETs=gets,
             stage=str(stage),
         )
+
+        if primary_selection is not None:
+            originals["primary_socket"] = primary_selection
 
         probe_code = v.pop("driver_probe_code")
         probe_namespace: dict[str, Any] = {
@@ -1425,42 +1444,18 @@ def _main(v, stage_fd, stage_pin):
             {k: v["target"][k] for k in ("cluster_uid", "node_uid", "boot_id")},
             current,
         )
-        journal_namespace: dict[str, Any] = {"__name__": "trusted_first_bootstrap_journal"}
-        exec(
-            compile(v.pop("bootstrap_journal_code"), "<committed-bootstrap-journal>", "exec"),
-            journal_namespace,
-        )
-        bootstrap_journal = journal_namespace["FirstBootstrapJournal"](
-            startup,
+        bootstrap_journal = journal_type.for_preparation(
+            startup["journal"],
+            digest(startup),
             DirectoryPin(
                 **v["source_inputs"]["layout"]["directory_pins"][str(prefix / "state/journal/host")]
             ),
             current,
+            node_preparation=v.get("node_preparation"),
+            current_runtime=handles.identities,
         )
         stack.callback(bootstrap_journal.close)
         originals["bootstrap_journal"] = bootstrap_journal.receipt()
-
-        def report(event):
-            current()
-            bootstrap_journal.current(require_empty=True)
-            print(
-                json.dumps(
-                    dict(
-                        event=event,
-                        originals=originals
-                        if event == "NativeExecutionBootstrapRetained"
-                        else None,
-                        originals_sha256=digest(originals),
-                        same_private_FDs=True,
-                        originals_alive=True,
-                        prepared_before_reserve=True,
-                        bootstrap_journal_prepared=True,
-                        no_runtime_attempt=True,
-                        physical_or_settlement_authority=False,
-                    )
-                ),
-                flush=True,
-            )
 
         """Trusted same-original installer operations, not an authority protocol.
      
@@ -1528,7 +1523,12 @@ def _main(v, stage_fd, stage_pin):
         image_child = PreparedKubeletChild(prepared_image_inputs)
         stack.callback(image_child.close)  # Retain BEFORE spawn/image IO/ready loss.
         input_lifetime.bind_preparation(image_child)
-        image_child.prepare()  # SAME future frontend process, before report/reserve.
+        image_child.prepare(report_images=True)
+        originals["prepared_images"] = json.loads(image_child.original_measurements())
+        if "node_preparation" in v:
+            originals["node_preparation"] = node_preparation_binding(
+                v["node_preparation"], measurements=originals["prepared_images"]
+            )
         normal.current()  # Full image IO may outlast the original bootstrap check.
         current()
         input_lifetime.current()
@@ -1548,7 +1548,8 @@ def _main(v, stage_fd, stage_pin):
                 flush=True,
             )
 
-        report("NativeExecutionBootstrapRetained")
+        sys.stdout.buffer.write(bootstrap_journal.first_ready(originals))
+        sys.stdout.buffer.flush()
         try:
             while True:
                 command = None
@@ -1561,7 +1562,7 @@ def _main(v, stage_fd, stage_pin):
                         {"operation", "member"}
                         if op == "bind"
                         else {"operation", "request"}
-                        if op in {"observation", "operating"}
+                        if op in {"observation", "operating", "observer-read"}
                         else {"operation", "identity"}
                         if op in {"start", "restore", "restore-ready"}
                         else {"operation", "capability", "flush"}
@@ -1573,7 +1574,16 @@ def _main(v, stage_fd, stage_pin):
                         if op == "recover-raw"
                         else {"operation"}
                     )
-                    if op == "poll":
+                    if op == "read-s1":
+                        assert (
+                            not bind_attempted and driver is None and not image_child.run_attempted
+                        )
+                        normal.current()
+                        input_lifetime.current()
+                        image_child.check_images()
+                        sys.stdout.buffer.write(bootstrap_journal.read_first_ready())
+                        sys.stdout.buffer.flush()
+                    elif op == "poll":
                         infrastructure_preparation.current()
                         if not image_child.run_attempted:
                             image_child.check_images()
@@ -1649,10 +1659,66 @@ def _main(v, stage_fd, stage_pin):
                         answer(op, **activate_original(driver))
                     elif op == "observe-activation":
                         assert driver is not None
+                        deadline = time.monotonic() + 5
                         transition = driver.observe_activation()
+                        while (
+                            not transition["original_process_exited"]
+                            and time.monotonic() < deadline
+                        ):
+                            time.sleep(0.1)
+                            transition = driver.observe_activation()
                         if transition["original_process_exited"] is True:
                             activation_observed = True
                         answer(op, transition=transition)
+                    elif op == "observer-read":
+                        custody.current()
+                        manager_port._current()
+                        assert primary_pin(primary) == origin
+                        module = {
+                            "__name__": "installed_observer_reader",
+                            "__package__": "embedded",
+                        }
+                        code = v["observer_reader_code"]
+                        assert (
+                            hashlib.sha256(code.encode()).hexdigest() == v["observer_reader_sha256"]
+                        )
+                        exec(compile(code, "<installed-observer-reader>", "exec"), module)
+                        source = execution.get("operating_release", {}).get("source", {})
+                        result = module["relay_observer_read"](
+                            command["request"],
+                            v["target"],
+                            prefix,
+                            v["manifest_sha256"],
+                            source.get("transport"),
+                            module["read_original_files"],
+                            module["inspect_prefix"],
+                        )
+                        custody.current()
+                        manager_port._current()
+                        assert primary_pin(primary) == origin
+                        answer(op, result=result)
+                    elif op == "fresh-kubelet":
+                        stage_check(driver is not None and activation_observed)
+                        custody.current()
+                        manager_port._current()
+                        original = v["files"]["original_kubelet_binary"]
+                        deadline = time.monotonic() + 8
+                        while True:
+                            try:
+                                fresh = inspect_fresh_kubelet(
+                                    original["path"],
+                                    original["sha256"],
+                                    v["target"]["boot_id"],
+                                    kubelet.original,
+                                )
+                                break
+                            except FreshKubeletPending:
+                                if time.monotonic() >= deadline:
+                                    raise
+                                custody.current()
+                                manager_port._current()
+                                time.sleep(0.1)
+                        answer(op, identity=fresh)
                     elif op == "start":
                         assert driver is not None
                         held = stack.enter_context(
@@ -1714,7 +1780,11 @@ def _main(v, stage_fd, stage_pin):
                         )
                     elif op == "stop":
                         assert driver is not None
-                        answer(op, original_child_exited=driver.stop_frontend())
+                        exited = driver.stop_frontend()
+                        if not exited:
+                            exited = driver.observe_frontend(milliseconds=5000)
+                        stage_check(exited)
+                        answer(op, original_child_exited=True)
                     elif op == "cleanup-original":
                         assert driver is not None
                         answer(op, cleanup=driver.cleanup_original())
@@ -1740,6 +1810,9 @@ def _main(v, stage_fd, stage_pin):
                             KernelProcessHandle(identity(command["identity"]))
                         )
                         answer(op, transition=driver.restore(held))
+                    elif op == "restore-route":
+                        assert driver is not None and activation_observed
+                        answer(op, route=driver.retire_stopped_route())
                     elif op == "retire-route":
                         assert driver is not None and activation_observed
                         answer(op, route=driver.retire_unstarted_route())

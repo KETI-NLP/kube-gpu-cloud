@@ -7,6 +7,18 @@ the release source. The installer adds three exact files and starts the socket.
 The Job checks the root manifest and rejects conflicting files or unit drop-ins.
 Reapplying an identical installation is idempotent.
 
+For a worker-only upgrade, set each node's `previousWorkerSHA` to the SHA-256
+of that node's installed worker before rendering the updated artifacts. The
+installer verifies the existing units and active socket, then atomically
+replaces the worker file. Existing sessions keep their running worker. New
+sessions use the updated worker with its matching controller.
+
+To select a newly installed runtime prefix, set `previousServiceSHA` to the
+SHA-256 of the installed service template and provide the new prefix and its
+manifest hash. The Job installs the new worker and atomically replaces the
+template. A systemd reload makes subsequent connections use the new worker
+while the socket stays active. Supply one upgrade pin per node.
+
 The installation Job needs access to the host systemd units and runtime
 installation. Install in the cluster's designated infrastructure namespace
 with an administrator kubeconfig. The Job has no Kubernetes token.

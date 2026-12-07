@@ -120,6 +120,24 @@ class LivePublisher:
                 os.close(fd)
                 setattr(self, name, None)
 
+    def acknowledged_terminal(self):
+        """The original observer's terminal batch, after every retained row has an ACK."""
+        self.current()
+        assert self.box is not None
+        rows = self.box.c.execute(
+            "SELECT raw FROM batches WHERE NOT EXISTS (SELECT 1 FROM quarantine) "
+            "AND (SELECT count(DISTINCT session) FROM batches)=1 "
+            "AND NOT EXISTS (SELECT 1 FROM batches b LEFT JOIN acks a "
+            "ON a.session=b.session AND a.seq=b.seq WHERE a.seq IS NULL) "
+            "ORDER BY seq DESC LIMIT 1"
+        ).fetchone()
+        if rows is None:
+            return None
+        last = decode_retained_json(rows[0])
+        if last["kind"] == "Gap":
+            return dict(session_id=last["session_id"], sequence=last["sequence"], head=digest(last))
+        return None
+
 
 def publish(
     directory,
@@ -130,20 +148,28 @@ def publish(
     clock=time.monotonic,
     wait=time.sleep,
     period=0.25,
+    drain_terminal=False,
 ):
     """Bound publishing only. Duration expiration is NOT continuity/return proof."""
     check(type(duration_seconds) is int and 1 <= duration_seconds <= 600)
     check(type(period) in (int, float) and 0 < period <= 5)
-    deadline = clock() + duration_seconds
+    check(type(drain_terminal) is bool)
+    deadline = clock() + duration_seconds + (20 if drain_terminal else 0)
     publisher = LivePublisher(directory, registered, remote)
-    cycles, last = 0, None
+    cycles, last, terminal = 0, None, None
     try:
         while clock() < deadline:
             last = publisher.cycle()
             cycles += 1
+            if drain_terminal:
+                terminal = publisher.acknowledged_terminal()
+                if terminal is not None:
+                    break
             remaining = deadline - clock()
             if remaining > 0:
                 wait(min(period, remaining))
+        if drain_terminal and terminal is None:
+            raise ValueError("ObservationTerminalNotAcknowledged")
         return dict(
             contract="gpu-platform-live-observation-publisher/v1",
             registration_digest=digest(registered),
@@ -153,6 +179,7 @@ def publish(
             observer_closed=False,
             source_registration_or_socket_modified=False,
             GPU_return_or_settlement=False,
+            **({"acknowledged_terminal": terminal} if drain_terminal else {}),
         )
     finally:
         publisher.close()
@@ -240,6 +267,7 @@ def main():
     parser.add_argument("--ca-file", type=Path, required=True)
     parser.add_argument("--ca-sha256", required=True)
     parser.add_argument("--duration-seconds", type=int, default=120)
+    parser.add_argument("--drain-terminal", action="store_true")
     args = parser.parse_args()
     registered = read_registration(args.registration)
     remote = ObservationRemote(
@@ -248,7 +276,13 @@ def main():
         ca_file=args.ca_file,
         ca_sha256=args.ca_sha256,
     )
-    result = publish(args.directory, registered, remote, args.duration_seconds)
+    result = publish(
+        args.directory,
+        registered,
+        remote,
+        args.duration_seconds,
+        drain_terminal=args.drain_terminal,
+    )
     print(json.dumps(result))
 
 

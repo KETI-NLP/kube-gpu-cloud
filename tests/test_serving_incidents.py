@@ -77,6 +77,7 @@ def test_current_plan_and_immutable_intent_never_refund_or_launch(h, incident_ca
     assert after["incident"] == result and after["incident_current"]
     assert after["plan_sha256"] == plan["plan_sha256"]
     assert service.request(h.operator, row["id"], body, revision, "incident") == result
+
     with pytest.raises(Problem, match="ServingIncidentExists"):
         service.request(h.operator, row["id"], body, revision, "other")
     with pytest.raises(psycopg.Error):
@@ -88,6 +89,30 @@ def test_current_plan_and_immutable_intent_never_refund_or_launch(h, incident_ca
             h,
             "UPDATE control.serving_group_events SET body='{}' WHERE kind='LostEvidenceIncidentRequested'",
         )
+    assert accounting(h) == before
+
+
+def test_incident_signed_inventory_is_scoped_and_read_only(h, incident_case):
+    row, _, revision, service, plan, body = incident_case
+    result = service.request(h.operator, row["id"], body, revision, "incident")
+    before = accounting(h)
+    params = {"incident_id": result["id"], "lws_uid": plan["target"]["lws_uid"]}
+    path = f"/api/v1/serving-deployments/{row['id']}/incident/signed-evidence"
+
+    def get(token, **overrides):
+        return h.client.get(
+            path, headers={"Authorization": "Bearer " + token}, params=params | overrides
+        )
+
+    assert get(h.token).status_code == 403
+    assert get(h.operator, incident_id=str(uuid4())).status_code == 409
+    assert get(h.operator, lws_uid=str(uuid4())).status_code == 409
+    inventory = get(h.operator).json()
+    assert inventory["incident_id"] == result["id"]
+    assert inventory["ranks"] == [
+        dict(rank=i, allocation_heads=[], release_facts=[]) for i in (0, 1)
+    ]
+    assert inventory["settlement_authorized"] is inventory["physical_return_verified"] is False
     assert accounting(h) == before
 
 

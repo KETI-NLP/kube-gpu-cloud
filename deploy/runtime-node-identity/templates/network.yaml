@@ -1,13 +1,22 @@
 {{- $service := lookup "v1" "Service" "default" "kubernetes" -}}
 {{- $slices := lookup "discovery.k8s.io/v1" "EndpointSlice" "default" "" -}}
+{{- $prefix := "gp-identity" -}}
+{{- $label := "gpu-platform.dev/identity-deployment" -}}
+{{- if .Values.startDelivery -}}
+{{- $prefix = ternary "gp-start-refresh" "gp-start-input" .Values.refreshIdentity -}}
+{{- $label = ternary "gpu-platform.dev/start-input-refresh" "gpu-platform.dev/start-input" .Values.refreshIdentity -}}
+{{- else if .Values.originalStart -}}
+{{- $prefix = "gp-original-start" -}}
+{{- $label = "gpu-platform.dev/original-start" -}}
+{{- end -}}
 
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: {{ printf "gp-identity-%s" (.Values.deploymentID | sha256sum | trunc 16) }}
+  name: {{ printf "%s-%s" $prefix (.Values.deploymentID | sha256sum | trunc 16) }}
 spec:
   podSelector:
-    matchLabels: {gpu-platform.dev/identity-deployment: {{ .Values.deploymentID | quote }}}
+    matchLabels: { {{ $label }}: {{ .Values.deploymentID | quote }}}
   policyTypes: ["Ingress", "Egress"]
   ingress: []
   egress:

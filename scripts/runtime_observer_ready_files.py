@@ -187,7 +187,9 @@ def current_helper(h, read):
 
 
 class RuntimeReadyFilesReader:
-    def __init__(self, kubernetes, api, journal, registered, helper, prefix, manifest_sha256):
+    def __init__(
+        self, kubernetes, api, journal, registered, helper, prefix, manifest_sha256, *, relay=None
+    ):
         check(kubernetes.subject == journal.header["expected_subject"])
         check(digest(registered) == journal.header["registration_digest"])
         check(
@@ -203,9 +205,39 @@ class RuntimeReadyFilesReader:
         self.pin = canonical((self.registered, self.helper, prefix, manifest_sha256))
         self.code = inspect.getsource(read_original_files)
         self.pid = os.getpid()
+        self.relay = relay
+        self.relay_pin = id(relay)
 
     def _owner(self):
         check(self.pid == os.getpid())  # Before inherited journal locks or host exec.
+        check(id(self.relay) == self.relay_pin)
+
+    def read_relay(self, operation, **fields):
+        self._owner()
+        check(
+            self.relay is not None
+            and digest(self.registered) == self.journal.header["registration_digest"]
+        )
+        return self.relay(
+            dict(
+                operation=operation,
+                registered=self.registered,
+                attempt_id=self.journal.header["attempt_id"],
+                **fields,
+            )
+        )
+
+    def observe_ready(self, head):
+        options = {}
+        if self.relay is not None:
+            options["read_receipt"] = lambda: self.read_relay("coordinator")
+        return lifecycle.observe_session_ready(
+            self.api,
+            self.journal,
+            expected_subject=self.journal.header["expected_subject"],
+            expected_event_head=head,
+            **options,
+        )
 
     def _current_helper(self):
         self._owner()
@@ -214,6 +246,8 @@ class RuntimeReadyFilesReader:
         )
         h = self.helper
         check(h["node"] == self.journal.target["node"])
+        if self.relay is not None:
+            return ("host-relay", self.relay_pin)
         ns = h["metadata"]["namespace"]
         for verb in ("get", "create"):
             lifecycle._authority(
@@ -229,20 +263,10 @@ class RuntimeReadyFilesReader:
     def __call__(self):
         self._owner()
         head = self.journal.snapshot()["event_head"]
-        before = lifecycle.observe_session_ready(
-            self.api,
-            self.journal,
-            expected_subject=self.journal.header["expected_subject"],
-            expected_event_head=head,
-        )
+        before = self.observe_ready(head)
         _ready_or_pending(before)
         result, helper_before = self._read_original(before)
-        after = lifecycle.observe_session_ready(
-            self.api,
-            self.journal,
-            expected_subject=self.journal.header["expected_subject"],
-            expected_event_head=head,
-        )
+        after = self.observe_ready(head)
         check(self.journal.snapshot()["event_head"] == head)
         check(self._current_helper() == helper_before)
         # A live Ready -> Pending race is scheduling, not a successful read.
@@ -276,6 +300,16 @@ class RuntimeReadyFilesReader:
         )
         check(before["observer_ready"] and not before["terminal_observed"])
         helper_before = self._current_helper()
+        if self.relay is not None:
+            result = self.read_relay(
+                "files",
+                ready_sha256=before["ready_receipt_sha256"],
+                plan_sha256=before["socket_plan_sha256"],
+            )
+            check(type(result) is dict and set(result) == {"ready", "plan"})
+            check(digest(result["ready"]) == before["ready_receipt_sha256"])
+            check(digest(result["plan"]) == before["socket_plan_sha256"])
+            return copy.deepcopy(result), helper_before
         check(self.code == inspect.getsource(read_original_files))
         who = _unique_json(
             self.kubernetes._run(["auth", "whoami", "-o", "json"]), "ReadyReaderSubjectInvalid"

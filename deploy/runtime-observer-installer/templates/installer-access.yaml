@@ -1,0 +1,70 @@
+{{- with .Values.installerAccess }}
+{{- $ns := $.Release.Namespace }}
+{{- $ticket := required "S1 request UID required" .requestUID }}
+{{- $account := printf "gp-meter-install-%s" $ticket }}
+{{- $subject := printf "system:serviceaccount:%s:%s" $ns $account }}
+{{- $req := required "S1 request missing" (lookup "v1" "ConfigMap" $ns .requestName) }}
+{{- $data := fromJson (required "S1 request missing" (index $req.data "request.json")) }}
+{{- $workspace := required "workspace missing" (lookup "v1" "Namespace" "" .workspace) }}
+{{- if or $req.metadata.deletionTimestamp $workspace.metadata.deletionTimestamp (ne $req.metadata.uid $ticket) (ne $data.deployment_id .deploymentID) (ne $data.scope_id .scopeID) (ne $data.namespace_uid $workspace.metadata.uid) (ne (get $workspace.metadata.annotations "gpu-platform.dev/serving-scope") .scopeID) (ne (len .nodes) 2) (ne (len $data.nodes) 2) }}{{ fail "installer request or workspace changed" }}{{ end }}
+{{- $named := list }}
+{{- $names := list }}
+{{- range $node, $uid := .nodes }}
+{{- $live := required "node missing" (lookup "v1" "Node" "" $node) }}
+{{- if or $live.metadata.deletionTimestamp (ne $live.metadata.uid $uid) (ne (get $data.nodes $uid) $live.status.nodeInfo.bootID) }}{{ fail "installer node identity changed" }}{{ end }}
+{{- $named = append $named $node }}
+{{- $names = append $names (printf "boundary-observer-%s" (replace "-" "" $uid)) }}
+{{- end }}
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: {{ $account }}}
+automountServiceAccountToken: false
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: {name: {{ $account }}}
+rules:
+  - {apiGroups: [""], resources: [nodes], resourceNames: {{ $named | toJson }}, verbs: [get]}
+  - {apiGroups: [""], resources: [namespaces], resourceNames: {{ list "kube-system" $ns .workspace | toJson }}, verbs: [get]}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: {name: {{ $account }}}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: {{ $account }}}
+subjects: [{kind: ServiceAccount, namespace: {{ $ns }}, name: {{ $account }}}]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: {{ $account }}}
+rules:
+  - {apiGroups: [""], resources: [configmaps], resourceNames: {{ list .requestName (printf "gp-observer-bind-%s" $ticket) | toJson }}, verbs: [get]}
+  - {apiGroups: [""], resources: [serviceaccounts], resourceNames: {{ $names | toJson }}, verbs: [get]}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: {{ $account }}}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: {{ $account }}}
+subjects: [{kind: ServiceAccount, namespace: {{ $ns }}, name: {{ $account }}}]
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata: {name: {{ $account }}}
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - {apiGroups: [""], apiVersions: [v1], resources: [configmaps], operations: [CREATE, UPDATE, DELETE]}
+  matchConditions:
+    - name: installer-in-system-namespace
+      expression: 'request.userInfo.username == {{ $subject | quote }} && request.namespace == {{ $ns | quote }}'
+  validations:
+    - expression: "false"
+      message: "The installer may only read the system namespace decision records"
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata: {name: {{ $account }}}
+spec:
+  policyName: {{ $account }}
+  validationActions: [Deny]
+{{- end }}

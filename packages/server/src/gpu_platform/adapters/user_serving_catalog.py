@@ -205,6 +205,8 @@ class UserServingCatalog:
             }
             if profile.get("tls_server_name") is not None:
                 config["tls_server_name"] = profile["tls_server_name"]
+            if profile.get("readiness_path") is not None:
+                config["readiness_path"] = profile["readiness_path"]
             cache_key = ":".join(
                 (
                     "registered",
@@ -312,6 +314,9 @@ class RegisteredUserLwsRuntime:
 
     def delete(self, group):
         return self.resolve(group).delete(group)
+
+    def observe_delete_absence(self, group):
+        return self.resolve(group).observe_delete_absence(group)
 
     def observe(self, group):
         return self.resolve(group).observe(group)

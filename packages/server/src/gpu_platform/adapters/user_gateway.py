@@ -22,6 +22,7 @@ from gpu_platform.adapters.lws_runtime import (
 )
 from gpu_platform.adapters.object_provider import private_read
 from gpu_platform.adapters.serving_graph import ServingGraphReader, metadata
+from gpu_platform.domain.serving_backends import EngineHTTPStatusError
 from gpu_platform.domain.serving_execution import group_name
 
 
@@ -170,8 +171,10 @@ class UserLeaderWitness:
 class UserHTTPSBackend:
     def __init__(self, config, prove):
         required = {"profile_id", "group_id", "lws_uid", "server", "path", "ca_file", "ca_sha256"}
-        if set(config) not in (required, required | {"tls_server_name"}):
+        if not required <= config.keys() <= required | {"tls_server_name", "readiness_path"}:
             raise ValueError("fixed user HTTPS configuration required")
+        if "readiness_path" in config and config["readiness_path"] != "/health/ready":
+            raise ValueError("fixed HTTPS readiness path required")
         self.config = dict(config)
         if "tls_server_name" in config:
             from gpu_platform_contracts.serving_gateway import DNSName
@@ -236,6 +239,26 @@ class UserHTTPSBackend:
             raise ValueError("endpoint is not the current leader")
         return value
 
+    def invocation_witness(self, group):
+        observed = self.witness(group)
+        if "readiness_path" in self.config:
+            request = self.http.build_request(
+                "GET",
+                self.config["readiness_path"],
+                timeout=3,
+                extensions={"sni_hostname": self.config["tls_server_name"]}
+                if "tls_server_name" in self.config
+                else {},
+            )
+            request.headers.pop("cookie", None)
+            response = self.http.send(request, stream=True)
+            try:
+                if response.status_code != 200:
+                    raise ValueError("engine not ready to accept an invocation")
+            finally:
+                response.close()
+        return observed
+
     def complete(self, group, request_id, payload, deadline, expected):
         current = self.witness(group)
         if any(
@@ -268,9 +291,10 @@ class UserHTTPSBackend:
             if "tls_server_name" in self.config
             else {},
         ) as response:
+            if response.status_code != 200:
+                raise EngineHTTPStatusError(response.status_code)
             if (
-                response.status_code != 200
-                or response.headers.get("Content-Encoding", "identity") != "identity"
+                response.headers.get("Content-Encoding", "identity") != "identity"
                 or response.headers.get("Content-Type", "").split(";")[0].strip()
                 != "application/json"
             ):

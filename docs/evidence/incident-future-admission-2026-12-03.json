@@ -1,0 +1,83 @@
+{
+  "observed_at": "2026-12-03T11:49:31.691900+00:00",
+  "helm_release": "gp-central-host-only-recovery",
+  "helm_revision": 14,
+  "api_ready_replicas": 1,
+  "verified_modules": 40,
+  "immutable_configmap": "gp-central-recovery-0a64ab33d5ad5b37",
+  "nodes": {
+    "workstation1": {
+      "ready": true,
+      "nvidia_allocatable": "1"
+    },
+    "spark-6bd6": {
+      "ready": true,
+      "nvidia_allocatable": "1"
+    }
+  },
+  "incident": {
+    "checked_at": "2026-12-03T11:49:15.758072+00:00",
+    "incident_id": "2b98f470-3193-448c-84f7-dd4bbeabbf51",
+    "investigation_revision": 9,
+    "sha256": "9a3c5bf99c8c74e38973b2c6372cf1297fb5ca945e4334b130e622c30428c51a",
+    "evidence_ref": "k8s://6ed4093c-ef08-4bab-947c-d60283ac91d1/gpu-platform-pilot-system-v0201/configmaps/gp-driver-observation-9a3c5bf99c8c74e38973/0922e0f5-662b-41cc-8137-556ec96411c1",
+    "state": "AwaitingFencing",
+    "blocked": true,
+    "held": "1020",
+    "finalized": "0",
+    "review_blocker": "IncidentOriginalOperatingHistoryRequired"
+  },
+  "driver_reads": {
+    "workstation1": {
+      "uuid": "GPU-4a80eb89-965d-e9f7-ec0f-a7727d94f789",
+      "node_uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+      "boot": "ae9485a9-9073-4a85-97d5-53bdae5f5be2",
+      "pod_uid": "987928c0-74ee-4d55-9893-e13b35db8115",
+      "driver": "610.43.02",
+      "query_time": "2026-12-03T11:40:01.024921+00:00",
+      "process_types": [],
+      "processes_text": "",
+      "recovery": "None",
+      "gpu_uptime": [],
+      "host_pid_namespace": false
+    },
+    "spark-6bd6": {
+      "uuid": "GPU-217a6f07-bd96-2280-dd89-46bf9f274bab",
+      "node_uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+      "boot": "7b06cbeb-57cc-42ae-a81f-ead108aa6ca5",
+      "pod_uid": "9dd8f276-403b-4785-bb1c-c5642224deae",
+      "driver": "580.178.04",
+      "query_time": "2026-12-03T11:40:01.692055+00:00",
+      "process_types": [],
+      "processes_text": "",
+      "recovery": "None",
+      "gpu_uptime": [],
+      "host_pid_namespace": false
+    }
+  },
+  "accounting": {
+    "spark-6bd6": {
+      "status": 0,
+      "accounting": "GPU-217a6f07-bd96-2280-dd89-46bf9f274bab, Disabled, 4000",
+      "uptime_query_fields": []
+    },
+    "workstation1": {
+      "status": 0,
+      "accounting": "GPU-4a80eb89-965d-e9f7-ec0f-a7727d94f789, Disabled, 4000",
+      "uptime_query_fields": []
+    }
+  },
+  "new_allocation_approved": false,
+  "allocator_activated": false,
+  "new_lws_started": false,
+  "actual_usage_settled": false,
+  "local_postgresql_regressions": {
+    "passed": 101,
+    "breakdown": {
+      "verified-tests": 99,
+      "http-test": 1,
+      "other-holds": 1
+    },
+    "gpu_hardware_used": false
+  }
+}

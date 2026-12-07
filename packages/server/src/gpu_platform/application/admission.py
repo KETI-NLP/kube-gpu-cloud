@@ -4,16 +4,21 @@ from gpu_platform.domain.execution_window import DEFAULT_START_WINDOW_MS
 from gpu_platform.domain.models import Problem
 
 
-def reserve_resources(u, actor, workload, remaining_ms):
+def reserve_resources(
+    u, actor, workload, remaining_ms, *, successor_id=None, replacing_attempt_id=None
+):
     plan = u.credit_execution.prepare(actor, workload, remaining_ms)
     window = (
         plan.get("start_window_ms", DEFAULT_START_WINDOW_MS) if plan else DEFAULT_START_WINDOW_MS
     )
-    grant = (
-        u.policy.admit(actor, workload, remaining_ms, start_window_ms=window)
-        if window != DEFAULT_START_WINDOW_MS
-        else u.policy.admit(actor, workload, remaining_ms)
-    )
+    options = {}
+    if window != DEFAULT_START_WINDOW_MS:
+        options["start_window_ms"] = window
+    if successor_id is not None:
+        options["successor_id"] = successor_id
+    if replacing_attempt_id is not None:
+        options["replacing_attempt_id"] = replacing_attempt_id
+    grant = u.policy.admit(actor, workload, remaining_ms, **options)
     if grant is None:
         raise Problem("QuotaUnavailable", 409, "자원 quota가 부족합니다.")
     u.credit_execution.reserve(actor, workload, plan, grant)

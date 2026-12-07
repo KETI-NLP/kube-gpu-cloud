@@ -1,0 +1,20 @@
+image: ""
+imagePullPolicy: IfNotPresent
+startReview: {}
+startDispatch: {}
+sessionStarter: ""
+controlNode: ""
+sourceSHA: ""
+resources:
+  requests: {cpu: 50m, memory: 128Mi}
+  limits: {cpu: 500m, memory: 512Mi}
+# Enable in a namespace with egress isolation. Each entry grants one relay IP and TCP port.
+relayEgress: []
+run:
+  suspended: true
+  attempt: ""
+  inputSecret: ""
+  configSHA: ""
+  evidenceClaim: ""
+# Per-LWS independent usage publisher. Supply references after the LWS UID is known.
+usagePublisher: {}

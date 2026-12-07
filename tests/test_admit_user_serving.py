@@ -396,6 +396,19 @@ def test_original_current_guard_precedes_every_central_and_network_effect(h, jou
     assert not query(h, "SELECT * FROM control.usage_intervals")
 
 
+def test_installer_lost_before_reservation_preserves_draft(journey):
+    def unavailable():
+        raise ValueError("StandbyLost")
+
+    with pytest.raises(ValueError, match="StandbyLost"):
+        journey.run(before_reserve=unavailable)
+    assert not (journey.output / "reserve-intent.json").exists()
+    assert (
+        json.loads((journey.output / "stopped.json").read_bytes())["stage"]
+        == "installer-before-reserve"
+    )
+
+
 def test_non_callable_original_guard_rejected_before_http_or_output(journey):
     with pytest.raises(ValueError):
         journey.run(before_effect={"cached_ready": True})

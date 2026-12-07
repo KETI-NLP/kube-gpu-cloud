@@ -1,5 +1,6 @@
 import base64
 import copy
+import hashlib
 import json
 import os
 import subprocess
@@ -365,6 +366,30 @@ def test_durable_uid_history_never_generates_billing_intervals(tmp_path, checkpo
     assert "private allocator response" not in canonical(result).decode()
 
 
+def test_response_history_is_scoped_and_replayed_before_disclosure(tmp_path, checkpoint_sample):
+    _, public, bundle = make_bundle(tmp_path, checkpoint_sample)
+    binding = checkpoint_sample[0]
+    head = digest({k: bundle["records"][-1][k] for k in ("body", "signature")})
+
+    def replay():
+        return contract.verified_allocation_responses(bundle, binding, public, expected_head=head)
+
+    result = replay()
+    first, gap = result["history"]
+    assert (
+        first["allocation_response_sha256"]
+        == hashlib.sha256(b"private allocator response").hexdigest()
+    )
+    assert gap["allocation_response_sha256"] is None
+    assert not result["accounting_eligible"] and not result["release_verified"]
+    assert "private allocator response" not in str(result)
+    bundle["records"][0]["raw"]["checkpoint_after"] = wire(
+        {"PodDeviceEntries": [], "RegisteredDevices": {}}
+    )
+    with pytest.raises(ValueError):
+        replay()
+
+
 @pytest.mark.parametrize(
     "fault",
     [
@@ -487,12 +512,15 @@ def test_cli_real_rpc_file_reader_export_and_process_restart(
             "/bin/nvidia-smi",
             "--podresources-socket",
             rpc[0],
+            "--watch-checkpoint",
+            "--samples",
+            "2",
             "--device-checkpoint",
             str(tmp_path / "checkpoint"),
         ]
     )
     result = json.loads(capsys.readouterr().out)
-    assert result["state"] == "UIDAssociationObserved"
+    assert result["sequence"] == 2 and result["state"] == "UIDAssociationObserved"
     restart = subprocess.run(
         [
             sys.executable,
@@ -510,6 +538,7 @@ def test_cli_real_rpc_file_reader_export_and_process_restart(
     main(
         [
             "verify",
+            "--allocation-responses",
             "--profile",
             "checkpoint",
             "--bundle",
@@ -522,7 +551,9 @@ def test_cli_real_rpc_file_reader_export_and_process_restart(
             result["head"],
         ]
     )
-    assert not json.loads(capsys.readouterr().out)["release_verified"]
+    verified = json.loads(capsys.readouterr().out)
+    assert len(verified["history"]) == 2 and not verified["release_verified"]
+    assert all(row["allocation_response_sha256"] for row in verified["history"])
 
 
 @pytest.mark.parametrize("wrong_uid", [False, True])
@@ -558,3 +589,175 @@ def test_unverified_checkpoint_profile_never_initializes_journal(
     with pytest.raises(ValueError):
         NodeJournal(tmp_path / "journal", binding, generate()[0], create=True, contract=contract)
     assert not (tmp_path / "journal").exists()
+
+
+@pytest.mark.parametrize(
+    "case", ["absent", "exited", "busy_gpu", "assigned", "changed_boot", "not_ready"]
+)
+def test_signed_checkpoint_observes_task_and_device_separately(tmp_path, checkpoint_sample, case):
+    from test_device_observer import resource_snapshot
+
+    binding, raw = checkpoint_sample
+    device = raw["device"]
+    runtime = device["runtime"]
+    if case == "exited":
+        runtime["statuses"][0].update(
+            state="CONTAINER_EXITED", finishedAt="2026-09-18T00:00:09.987654321Z"
+        )
+    else:
+        runtime.update(containers=[], statuses=[])
+        for side in ("before", "after"):
+            runtime[side]["pod"] = None
+    for side in ("before", "after"):
+        if case != "assigned":
+            device["podresources_" + side] = resource_snapshot(binding["device"], owners=0)
+        device["gpu_" + side]["processes"] = (
+            [dict(gpu_uuid=GPU, pid=31, start_ticks=7, cgroup="0::/unrelated")]
+            if case == "busy_gpu"
+            else []
+        )
+    if case == "changed_boot":
+        runtime["boot_after"] = str(uuid4())
+    if case == "not_ready":
+        runtime["after"]["node_ready"] = False
+    key, public = generate()
+    with NodeJournal(tmp_path / "j", binding, key, create=True, contract=contract) as journal:
+        sample = journal.append((NOW, NOW, raw))
+        outcome = contract.verified_allocation_responses(
+            journal.bundle(), binding, public, expected_head=sample["head"]
+        )
+    (row,) = outcome["history"]
+    assert row["no_podresources_owner_or_compute_process_observed"] is (
+        case in {"absent", "exited"}
+    )
+    if case == "exited":
+        assert row["cri_container"]["finished_ns"] == node_observation.utc_ns(
+            runtime["statuses"][0]["finishedAt"]
+        )
+    else:
+        assert row["cri_container"] is None
+    assert row["allocation_response_sha256"] is None
+    assert not outcome["release_verified"] and not outcome["accounting_eligible"]
+
+
+@pytest.mark.parametrize(
+    "case", ["removed", "stale", "reassigned", "unregistered", "raced", "empty-entry"]
+)
+def test_signed_detachment_requires_checkpoint_agreement(tmp_path, checkpoint_sample, case):
+    from test_device_observer import resource_snapshot
+
+    binding, raw = checkpoint_sample
+    device = raw["device"]
+    runtime = device["runtime"]
+    runtime.update(containers=[], statuses=[])
+    data = data_for(binding)
+    if case in {"removed", "unregistered", "raced"}:
+        data["PodDeviceEntries"] = []
+    if case == "unregistered":
+        data["RegisteredDevices"] = {}
+    if case == "reassigned":
+        data["PodDeviceEntries"][0]["PodUID"] = str(uuid4())
+    if case == "empty-entry":
+        data["PodDeviceEntries"][0]["DeviceIDs"] = {}
+    for side in ("before", "after"):
+        runtime[side]["pod"] = None
+        device["podresources_" + side] = resource_snapshot(binding["device"], owners=0)
+        device["gpu_" + side]["processes"] = []
+        if side == "after" or case != "raced":
+            raw["checkpoint_" + side] = wire(data)
+    key, public = generate()
+    with NodeJournal(tmp_path / "j", binding, key, create=True, contract=contract) as journal:
+        receipt = journal.append((NOW, NOW, raw))
+        result = contract.verified_allocation_responses(
+            journal.bundle(), binding, public, expected_head=receipt["head"]
+        )
+    assert result["history"][0]["checkpoint_and_runtime_detachment_observed"] is (case == "removed")
+    assert not result["release_verified"] and not result["accounting_eligible"]
+
+
+def test_checkpoint_change_watch_tracks_rename_filters_noise_and_fails_on_directory_loss(tmp_path):
+    from gpu_platform_agent.checkpoint_changes import checkpoint_changes
+
+    directory = tmp_path / "manager"
+    directory.mkdir()
+    path = directory / "checkpoint"
+    path.write_bytes(b"first")
+    with checkpoint_changes(path) as wait:
+        other = directory / "unrelated"
+        other.write_bytes(b"second")
+        assert not wait(0.02)
+        other.replace(path)
+        assert wait(2)
+        assert path.read_bytes() == b"second"
+        directory.rename(tmp_path / "replacement")
+        with pytest.raises(OSError, match="interrupted"):
+            wait(2)
+
+
+@pytest.mark.parametrize(
+    "fault", [None, "reverse", "same-pod", "same-container", "boot", "missing", "head", "signature"]
+)
+def test_reassignment_requires_two_independent_ordered_observations(
+    tmp_path, checkpoint_sample, fault, capsys
+):
+    original, original_raw = checkpoint_sample
+    successor, successor_raw = copy.deepcopy(checkpoint_sample)
+    target = successor["device"]["runtime"]
+    runtime = successor_raw["device"]["runtime"]
+    if fault != "same-pod":
+        target["pod_uid"] = str(uuid4())
+    if fault != "same-container":
+        target["container_id"] = "containerd://" + "c" * 64
+    if fault == "boot":
+        target["boot_id"] = str(uuid4())
+    for side in ("before", "after"):
+        runtime["boot_" + side] = runtime[side]["boot_id"] = target["boot_id"]
+        runtime[side]["pod"].update(uid=target["pod_uid"], container_id=target["container_id"])
+        successor_raw["checkpoint_" + side] = wire(data_for(successor))
+    for entry in (runtime["containers"][0], runtime["statuses"][0]):
+        entry["id"] = target["container_id"].split("//")[1]
+        entry["labels"]["io.kubernetes.pod.uid"] = target["pod_uid"]
+    if fault == "missing":
+        successor_raw = failed("SourceUnavailable")
+    pins = {}
+    bundles = {}
+    for role, binding, raw, at in (
+        ("original", original, original_raw, NOW),
+        ("successor", successor, successor_raw, NOW if fault == "reverse" else NOW + 1),
+    ):
+        private, public = generate()
+        with NodeJournal(
+            tmp_path / role, binding, private, create=True, contract=contract
+        ) as journal:
+            receipt = journal.append((at, at, raw))
+            bundles[role] = journal.bundle()
+            pins[role] = {"binding": binding, "public_key": public, "head": receipt["head"]}
+    if fault == "head":
+        pins["original"]["head"] = "0" * 64
+    if fault == "signature":
+        bundles["successor"]["records"][0]["signature"] = "0" * 128
+    if fault:
+        with pytest.raises(ValueError):
+            contract.verify_reassignment(**bundles, pins=pins)
+        return
+    for name, data in {**bundles, "pins": pins}.items():
+        write_new(tmp_path / (name + ".json"), canonical(data))
+    main(
+        [
+            "verify-reassignment",
+            "--original",
+            str(tmp_path / "original.json"),
+            "--successor",
+            str(tmp_path / "successor.json"),
+            "--pins",
+            str(tmp_path / "pins.json"),
+        ]
+    )
+    result = json.loads(capsys.readouterr().out)
+    assert result["device_uuid"] == GPU and result["state"] == "SuccessiveGPUAssignmentsObserved"
+    assert not result["release_verified"] and not result["accounting_eligible"]
+    assert result["original"]["pod_uid"] != result["successor"]["pod_uid"]
+    assert (
+        result["original"]["allocation_response_sha256"]
+        == result["successor"]["allocation_response_sha256"]
+    )

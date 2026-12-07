@@ -1,0 +1,101 @@
+{{- $files := .Files.Glob "publisher/*.py" -}}
+{{- if $files }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "runtimeController.publisherModuleName" . }}
+immutable: true
+data:
+  {{- $files.AsConfig | nindent 2 }}
+{{- end }}
+{{- with .Values.usagePublisher }}
+{{- if not $files }}{{ fail "package the runtime controller chart before enabling usagePublisher" }}{{ end }}
+{{- $uuid := "^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$" }}
+{{- range $field := list "deploymentID" "groupID" "lwsUID" "sourceID" }}
+{{- if not (regexMatch $uuid (default "" (get $.Values.usagePublisher $field))) }}{{ fail (printf "usagePublisher.%s must be a UUID" $field) }}{{ end }}
+{{- end }}
+{{- $secret := printf "gp-usage-publisher-%s" .groupID }}
+{{- if ne (default "" .secretName) $secret }}{{ fail "usagePublisher requires the credential Secret for this group" }}{{ end }}
+{{- if not (regexMatch "^[a-f0-9]{64}$" (default "" .caSHA256)) }}{{ fail "usagePublisher requires the pinned API CA digest" }}{{ end }}
+{{- $ns := required "usagePublisher requires the central API namespace" .apiNamespace }}
+{{- if or (gt (len $ns) 63) (not (regexMatch "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$" $ns)) }}{{ fail "invalid usagePublisher API namespace" }}{{ end }}
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: {{ printf "%s-usage" ($.Release.Name | trunc 46 | trimSuffix "-") }}
+spec:
+  schedule: "* * * * *"
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 55
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      activeDeadlineSeconds: 50
+      template:
+        metadata:
+          labels: {gpu-platform.dev/usage-publisher: {{ .groupID | quote }}}
+        spec:
+          automountServiceAccountToken: false
+          restartPolicy: Never
+          nodeSelector: {kubernetes.io/hostname: {{ $.Values.controlNode | quote }}}
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
+            fsGroup: 10001
+            seccompProfile: {type: RuntimeDefault}
+          containers:
+            - name: usage-publisher
+              image: {{ $.Values.image | quote }}
+              imagePullPolicy: {{ $.Values.imagePullPolicy }}
+              command: ["python", "-B", "/opt/usage/usage_publisher.py"]
+              args:
+                - --origin
+                - {{ printf "https://gpu-platform-api.%s.svc.cluster.local:8443" $ns | quote }}
+                - --ca-sha256
+                - {{ .caSHA256 | quote }}
+                {{- range $key, $flag := dict "deploymentID" "deployment" "groupID" "group" "lwsUID" "lws" "sourceID" "source" }}
+                - {{ printf "--%s" $flag }}
+                - {{ get $.Values.usagePublisher $key | quote }}
+                {{- end }}
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities: {drop: ["ALL"]}
+              resources: {{- toYaml $.Values.resources | nindent 16 }}
+              volumeMounts:
+                - {name: publisher-code, mountPath: /opt/usage, readOnly: true}
+                - {name: credential, mountPath: /run/usage-publisher, readOnly: true}
+          volumes:
+            - name: publisher-code
+              {{- include "runtimeController.publisherCode" $ | nindent 14 }}
+            - name: credential
+              secret:
+                secretName: {{ $secret }}
+                defaultMode: 0440
+                items:
+                  - {key: token, path: token}
+                  - {key: key, path: key}
+                  - {key: ca.pem, path: ca.pem}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ printf "%s-usage-egress" ($.Release.Name | trunc 46 | trimSuffix "-") }}
+spec:
+  podSelector:
+    matchLabels: {gpu-platform.dev/usage-publisher: {{ .groupID | quote }}}
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
+          podSelector: {matchLabels: {k8s-app: kube-dns}}
+      ports: [{protocol: UDP, port: 53}, {protocol: TCP, port: 53}]
+    - to:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: {{ $ns | quote }}}}
+          podSelector: {matchLabels: {app.kubernetes.io/component: api}}
+      ports: [{protocol: TCP, port: 8443}]
+{{- end }}

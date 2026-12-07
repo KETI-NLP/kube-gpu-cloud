@@ -1,0 +1,41 @@
+{{- with .Values.standbyReview }}
+{{- $ns := $.Release.Namespace }}
+{{- $ticket := required "original S1 UID required" .s1UID }}
+{{- $name := printf "gp-observer-install-%s" $ticket }}
+{{- $review := printf "gp-installer-review-%s" $ticket }}
+{{- $sa := required "installer account missing" (lookup "v1" "ServiceAccount" $ns .installerAccount) }}
+{{- $reader := required "controller account missing" (lookup "v1" "ServiceAccount" $ns .controllerAccount) }}
+{{- if or $sa.metadata.deletionTimestamp $reader.metadata.deletionTimestamp (eq .installerAccount .controllerAccount) (ne $sa.metadata.uid .installerUID) (ne $reader.metadata.uid .controllerUID) (not (regexMatch "^.+@sha256:[0-9a-f]{64}$" .image)) }}{{ fail "installer review account or image changed" }}{{ end }}
+{{- $request := toJson (dict "s1_uid" $ticket "image" .image "installer_uid" .installerUID "controller_uid" .controllerUID) }}
+{{- $old := lookup "v1" "ConfigMap" $ns $review }}
+{{- if and $old (or $old.metadata.deletionTimestamp (ne (index $old.data "request.json") $request)) }}{{ fail "installer review belongs to another request" }}{{ end }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ $review }}
+data:
+  request.json: {{ $request | quote }}
+  {{- if .jobUID }}
+  {{- $job := required "installer Job missing" (lookup "batch/v1" "Job" $ns $name) }}
+  {{- if or (not $old) (not .reviewUID) (ne $old.metadata.uid .reviewUID) $job.metadata.deletionTimestamp (ne $job.metadata.uid .jobUID) (ne $job.spec.template.spec.serviceAccountName .installerAccount) (ne (index $job.metadata.annotations "gpu-platform.dev/s1-uid") $ticket) (ne (index $job.metadata.annotations "gpu-platform.dev/s1-digest") .resultSHA) }}{{ fail "installer review identity changed" }}{{ end }}
+  standby.json: {{ toJson (dict "s1_uid" $ticket "s1_digest" .resultSHA "job_uid" .jobUID "installer_account" .installerAccount "image" .image "expires_at" (index $job.metadata.annotations "gpu-platform.dev/installer-expires")) | quote }}
+immutable: true
+  {{- else if and $old $old.immutable }}
+  {{- fail "sealed installer review cannot be reopened" }}
+  {{- end }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: {{ $review }}
+rules:
+  - {apiGroups: [""], resources: [configmaps], resourceNames: [{{ $review }}], verbs: [get]}
+  - {apiGroups: [batch], resources: [jobs], resourceNames: [{{ $name }}], verbs: [get]}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: {{ $review }}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: {{ $review }}}
+subjects: [{kind: ServiceAccount, name: {{ .controllerAccount }}, namespace: {{ $ns }}}]
+{{- end }}

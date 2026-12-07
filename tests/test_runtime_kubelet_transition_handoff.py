@@ -6,6 +6,7 @@ No actual kubelet, node transition, source, native/GPU/fence or settlement.
 import copy
 import json
 import os
+import socket
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -121,9 +122,18 @@ def handoff(whole, prepared, tmp_path, monkeypatch):
                 kubeletconfig=dict(containerRuntimeEndpoint="unix:///TEST/primary.sock")
             )
         )
-        with monkeypatch.context() as patch:
-            patch.setattr(bootstrap.OriginalGPUNodeBootstrap, "current", lambda self: None)
-            module.activate(own, fake, held)
+        fixture_path = Path(value["listener"]["path"])
+        with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as listener:
+            listener.bind(str(fixture_path))
+            fixture_path.chmod(0o600)
+            listener.listen(1)
+            try:
+                with monkeypatch.context() as patch:
+                    patch.setattr(bootstrap.OriginalGPUNodeBootstrap, "current", lambda self: None)
+                    module.activate(own, fake, held)
+            finally:
+                # Later tests bind their own frontend. Remove only this test socket.
+                fixture_path.unlink()
         original.wait(timeout=5)
         assert module.observe(own, "activate", held.fd)["original_process_exited"]
         yield SimpleNamespace(
@@ -151,6 +161,20 @@ def handoff(whole, prepared, tmp_path, monkeypatch):
 
 def guard(case):
     return module.OriginalKubeletRouteHandoff(case.own, case.value, case.startup, case.fresh.fd)
+
+
+def test_legacy_shared_pidfd_inode_accepts_only_the_replacement(handoff, monkeypatch):
+    pin = module.fd_pin(handoff.old.fd)
+    assert handoff.old.original.pid != handoff.fresh.original.pid
+    monkeypatch.setattr(module, "fd_pin", lambda _: pin)
+    with ExitStack() as stack:
+        frame = guard(handoff)
+        bind(stack, handoff, frame)
+        frame.current()
+    with pytest.raises(ValueError):
+        module.OriginalKubeletRouteHandoff(
+            handoff.own, handoff.value, handoff.startup, handoff.old.fd
+        )
 
 
 def bind(stack, case, frame):
@@ -678,13 +702,14 @@ def test_full_kernel_identity_failure_before_listener_and_writable_S1(handoff, m
     assert not Path(handoff.value["listener"]["path"]).exists()
 
 
+@pytest.mark.parametrize("prebound", [False, True])
 def test_real_Go_CRI_primary_and_scoped_restart_with_original_handoff(
-    handoff, prepared, monkeypatch
+    handoff, prepared, monkeypatch, prebound
 ):
     original_resources = command.OriginalKubeletResources
     frames = []
 
-    def provision(value, actor, *, primary):
+    def provision(value, actor, *, primary, route_listener=None):
         # Caller fixture explicitly holds its NEW local client once. Product
         # receives this already held FD and must only duplicate/check it.
         caller = KernelProcessHandle(command.identity(value["kubelet"]["identity"]))
@@ -694,7 +719,9 @@ def test_real_Go_CRI_primary_and_scoped_restart_with_original_handoff(
                 handoff.own, value, handoff.startup, caller.fd
             )
             frame.bind(actor, caller, primary)
-            owner = original_resources(value, actor, primary=primary, kubelet_handle=caller)
+            owner = original_resources(
+                value, actor, primary=primary, kubelet_handle=caller, route_listener=route_listener
+            )
         except BaseException:
             if frame is not None:
                 frame.close()
@@ -719,7 +746,10 @@ def test_real_Go_CRI_primary_and_scoped_restart_with_original_handoff(
     # Concrete sealed Go/Unix request/primary pass-through + scoped three
     # stages/restart. Native execution/source/domain positives remain TEST.
     whole_packets(
-        (handoff.value, handoff.write, handoff.primary, handoff.calls), prepared, monkeypatch
+        (handoff.value, handoff.write, handoff.primary, handoff.calls),
+        prepared,
+        monkeypatch,
+        prebound=prebound,
     )
     assert len(frames) == 1 and frames[0].closed
 

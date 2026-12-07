@@ -305,7 +305,12 @@ class ReleaseAuthority:
         )
         return receipt
 
-    def current(self, group, *, lock=False):
+    def current(self, group, *, lock=False, project_only=False):
+        params = [group["id"], group["attempt_id"]]
+        custody = ""
+        if project_only:
+            custody = " AND a.tenant_id=%s AND a.project_id=%s"
+            params.extend((group["tenant_id"], group["project_id"]))
         rows = self.c.execute(
             """SELECT x.*,s.head_sequence,s.head_hash,s.maximum_sequence,s.conflict,
             a.id source_id,a.epoch source_epoch,a.revision source_revision,a.revoked,
@@ -317,10 +322,11 @@ class ReleaseAuthority:
               ON r.source_id=s.source_id AND r.epoch=s.epoch
             WHERE x.group_id=%s AND x.attempt_id=%s AND x.sequence=s.head_sequence
               AND s.maximum_sequence=s.head_sequence AND NOT s.conflict AND NOT a.revoked
-              AND x.capability=a.capability AND x.receipt->>'decision'='Accepted'
-            ORDER BY x.rank,x.capability,x.session_id"""
+              AND x.capability=a.capability AND x.receipt->>'decision'='Accepted'"""
+            + custody
+            + " ORDER BY x.rank,x.capability,x.session_id"
             + (" FOR SHARE OF s,a" if lock else ""),
-            (group["id"], group["attempt_id"]),
+            params,
         ).fetchall()
         result = []
         for row in rows:

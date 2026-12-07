@@ -155,14 +155,14 @@ class BalanceView(BaseModel):
 
 class EntryView(BaseModel):
     id: UUID
-    kind: Literal["Grant", "Charge", "DebitAdjustment", "CreditAdjustment"]
+    kind: Literal["Grant", "Charge", "DebitAdjustment", "CreditAdjustment", "IncidentDisposition"]
     group_id: UUID | None
     correction_id: UUID | None
     amount_microcredits: str
     created_at: datetime
     workload_id: UUID | None
     version_id: UUID | None
-    period_start: datetime
+    period_start: datetime | None
     reason: str | None
 
 

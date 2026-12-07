@@ -1,0 +1,10 @@
+# Enable for one reviewed attempt with independently prepared inputs and installer identity.
+install: {}
+# Create the decision slot in a separate release after the two original S1s are published.
+bindingSlot: {}
+# Pin the installed Job UID and grant the controller two named reads.
+standbyReview: {}
+# One installation identity for a pinned, live S1 request and its two nodes.
+installerAccess: {}
+# Trusted management release. Supply public, approved Pod/Job manifests for the sealed LWS.
+reviewedWorkloads: {}

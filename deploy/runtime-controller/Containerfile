@@ -1,0 +1,15 @@
+ARG REVIEWED_BASE
+ARG SLIM_BASE
+FROM ${REVIEWED_BASE} AS dependencies
+FROM ${SLIM_BASE}
+USER root
+WORKDIR /opt/runtime-controller
+COPY --from=dependencies /usr/local/lib/python3.12/site-packages/ /usr/local/lib/python3.12/site-packages/
+COPY --chown=0:0 scripts/ scripts/
+COPY --chown=0:0 python/ python/
+COPY --chown=0:0 --chmod=0755 kubectl /usr/local/bin/kubectl
+RUN chmod -R a+rX scripts python
+ENV PYTHONPATH=/opt/runtime-controller/python
+USER 10001:10001
+ENTRYPOINT []
+CMD ["python", "-B", "-m", "scripts.run_helm_runtime_controller", "--help"]

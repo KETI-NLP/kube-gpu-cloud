@@ -7,6 +7,7 @@ import signal
 import socket
 import threading
 from concurrent.futures import ThreadPoolExecutor
+from copy import deepcopy
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -126,6 +127,34 @@ def test_only_owned_duplicates_close_and_no_FD_leak_before_or_after_open(transpo
     assert set(os.listdir("/proc/self/fd")) == before and listener.fileno() >= 0
     with pytest.raises(ValueError):
         obj.open()
+
+
+@pytest.mark.parametrize("operating", [False, True])
+def test_child_handoff_relocates_the_retained_control_mode(certificates, operating):
+    from gpu_platform_agent.runtime_operating_control import PROFILE as OPERATING
+
+    with socket.socket() as listener:
+        listener.bind(("127.0.0.1", 0))
+        listener.listen(1)
+        listener.setblocking(False)
+        value = descriptor(listener, certificates)
+        if operating:
+            value["profile"] = OPERATING
+        name = "operating_control" if operating else "observation_control"
+        obj = lifetime.OriginalObservationLifetime(value, operating=operating)
+        try:
+            obj.open()
+            child = {name: deepcopy(value)}
+            destination = obj.listener.fileno()
+            obj.relocate(child, destination)
+            expected = deepcopy(value)
+            expected["listener"]["fd"] = destination
+            assert child == {name: expected}
+            assert obj.value == value and value["listener"]["fd"] == listener.fileno()
+            with pytest.raises(ValueError):
+                obj.relocate({name: expected}, destination)
+        finally:
+            obj.close()
 
 
 @pytest.mark.parametrize(

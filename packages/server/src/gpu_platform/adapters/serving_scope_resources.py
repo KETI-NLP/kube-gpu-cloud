@@ -9,6 +9,7 @@ from gpu_platform.domain.serving_scopes import (
     OWNER,
     SCOPE,
     desired_digest,
+    dra_template,
     projected,
     resource_policy,
 )
@@ -29,8 +30,9 @@ def observe(get, binding, namespace, pods, intent, *, launch):
     if budget is None:
         require(annotations.get(MARKER) is None)
         return None
+    dra = budget.claim_template is not None
     require(
-        annotations.get(MARKER) == "bounded-v1"
+        annotations.get(MARKER) == ("dra-v1" if dra else "bounded-v1")
         and namespace["metadata"].get("name") == binding.namespace.name
         and namespace["metadata"].get("uid") == str(binding.namespace.uid)
         and annotations.get(SCOPE) == str(binding.scope_id)
@@ -42,6 +44,7 @@ def observe(get, binding, namespace, pods, intent, *, launch):
         binding.namespace.name,
         budget.resources.model_dump(mode="json"),
         budget.pod_defaults.model_dump(mode="json"),
+        dra=dra,
     )
     objects = []
     for plural, ref, body in zip(
@@ -85,4 +88,20 @@ def observe(get, binding, namespace, pods, intent, *, launch):
             raise Problem(
                 "UserServingScopeBudgetExceeded", 409, "현재 두 Pod 자원 예산이 부족합니다."
             )
+    if budget.claim_template:
+        ref = budget.claim_template
+        template = get(
+            f"/apis/resource.k8s.io/v1/namespaces/{binding.namespace.name}/resourceclaimtemplates/{ref.name}"
+        )
+        desired_template = dra_template(binding.scope_id, owner, binding.namespace.name)
+        desired_template["metadata"]["annotations"][DIGEST] = desired_digest(desired_template)
+        require(
+            template["metadata"].get("uid") == str(ref.uid)
+            and not template["metadata"].get("deletionTimestamp")
+            and projected(desired_template, template)
+            and template["spec"]["spec"] == desired_template["spec"]["spec"]
+            and template["spec"]["metadata"].get("annotations")
+            == desired_template["spec"]["metadata"]["annotations"]
+        )
+        objects.append(template)
     return objects

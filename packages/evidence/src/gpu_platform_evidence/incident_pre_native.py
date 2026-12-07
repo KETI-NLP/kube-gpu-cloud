@@ -2,7 +2,7 @@
 
 import re
 
-from gpu_platform_contracts.incident_custody import LostOriginalTerminal, OriginalNodeCustody
+from gpu_platform_contracts.incident_custody import OriginalNodeCustody
 from gpu_platform_contracts.incident_pre_native import LOSS_PROFILE, MAX_JOURNAL_BYTES, PROFILE
 from gpu_platform_contracts.serving_incidents import pending_authority
 
@@ -49,8 +49,10 @@ def inputs(value):
     ):
         sha(value[k])
     require(type(value["source_revision"]) is int and value["source_revision"] > 0)
-    model = LostOriginalTerminal if value["profile"] == LOSS_PROFILE else OriginalNodeCustody
-    original = model.model_validate(value["original"]).model_dump(mode="json")
+    if value["profile"] == LOSS_PROFILE:
+        original = closure.unconfirmed_original(value["original"]).model_dump(mode="json")
+    else:
+        original = OriginalNodeCustody.model_validate(value["original"]).model_dump(mode="json")
     require(original == value["original"])
     require(
         original["node"]["uid"] == value["node_uid"] and original["boot_id"] == value["boot_id"]

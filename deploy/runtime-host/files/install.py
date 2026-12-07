@@ -35,21 +35,35 @@ def current_file(path):
     return path.read_bytes()
 
 
-def install_exact(path, raw):
-    with tempfile.NamedTemporaryFile(dir=path.parent) as temporary:
-        temporary.write(raw)
-        temporary.flush()
-        os.fchmod(temporary.fileno(), 0o644)
-        os.fsync(temporary.fileno())
-        try:
-            os.link(temporary.name, path)
-        except FileExistsError:
-            require(current_file(path) == raw)
-    fd = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
+def sync_directory(path):
+    fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY)
     try:
         os.fsync(fd)
     finally:
         os.close(fd)
+
+
+def install_exact(path, raw, *, replace_sha256=None):
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as temporary:
+        staged = Path(temporary.name)
+        try:
+            temporary.write(raw)
+            temporary.flush()
+            os.fchmod(temporary.fileno(), 0o644)
+            os.fsync(temporary.fileno())
+            if replace_sha256 is not None:
+                current = current_file(path)
+                if current != raw:
+                    require(hashlib.sha256(current).hexdigest() == replace_sha256)
+                    os.replace(staged, path)
+            else:
+                try:
+                    os.link(staged, path)
+                except FileExistsError:
+                    require(current_file(path) == raw)
+        finally:
+            staged.unlink(missing_ok=True)
+    sync_directory(path.parent)
 
 
 def systemctl(*args):
@@ -58,6 +72,22 @@ def systemctl(*args):
         .stdout.decode()
         .strip()
     )
+
+
+def verify_units(systemd, socket_file, service_file):
+    for unit, file in [
+        (socket_file, socket_file),
+        ("gpu-platform-runtime@install-check.service", service_file),
+    ]:
+        require(systemctl("show", "-P", "FragmentPath", unit) == str(systemd / file))
+        require(systemctl("show", "-P", "DropInPaths", unit) == "")
+
+
+def verify_socket(socket_file):
+    require(systemctl("is-active", socket_file) == "active")
+    endpoint = Path("/run/gpu-platform-runtime/session.sock").lstat()
+    require(stat.S_ISSOCK(endpoint.st_mode) and endpoint.st_uid == 0 and endpoint.st_gid == 0)
+    require(stat.S_IMODE(endpoint.st_mode) == 0o600)
 
 
 def install(value):
@@ -79,12 +109,19 @@ def install(value):
     worker_file = "gpu-platform-host-session.py"
     artifacts = value["artifacts"]
     require(set(artifacts) == {socket_file, service_file, worker_file})
+    worker = prefix / "bin" / worker_file
     desired = {
-        prefix / "bin" / worker_file: artifacts[worker_file].encode(),
+        worker: artifacts[worker_file].encode(),
         systemd / service_file: artifacts[service_file].encode(),
         systemd / socket_file: artifacts[socket_file].encode(),
     }
-    compile(desired[prefix / "bin" / worker_file], worker_file, "exec")
+    compile(desired[worker], worker_file, "exec")
+    previous_worker = value.get("previousWorkerSHA")
+    previous_service = value.get("previousServiceSHA")
+    require(previous_worker is None or previous_service is None)
+    for fingerprint in (previous_worker, previous_service):
+        if fingerprint is not None:
+            require(re.fullmatch(r"[a-f0-9]{64}", fingerprint))
     lock = systemd / ".gpu-platform-runtime.install.lock"
     fd = os.open(lock, os.O_RDWR | os.O_NOFOLLOW | os.O_CREAT, 0o600)
     try:
@@ -93,29 +130,41 @@ def install(value):
             info.st_uid == 0 and stat.S_ISREG(info.st_mode) and stat.S_IMODE(info.st_mode) == 0o600
         )
         fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        for path, raw in desired.items():
-            if os.path.lexists(path):
-                require(current_file(path) == raw)
-        for path, raw in desired.items():
-            install_exact(path, raw)
-        systemctl("daemon-reload")
-        for unit, file in [
-            (socket_file, socket_file),
-            ("gpu-platform-runtime@install-check.service", service_file),
-        ]:
-            require(systemctl("show", "-P", "FragmentPath", unit) == str(systemd / file))
-            require(systemctl("show", "-P", "DropInPaths", unit) == "")
-        systemctl("enable", "--now", socket_file)
-        require(systemctl("is-active", socket_file) == "active")
-        endpoint = Path("/run/gpu-platform-runtime/session.sock").lstat()
-        require(stat.S_ISSOCK(endpoint.st_mode) and endpoint.st_uid == 0 and endpoint.st_gid == 0)
-        require(stat.S_IMODE(endpoint.st_mode) == 0o600)
+        if previous_service is not None:
+            unit = systemd / service_file
+            current = current_file(unit)
+            require(
+                current == desired[unit] or hashlib.sha256(current).hexdigest() == previous_service
+            )
+            require(current_file(systemd / socket_file) == desired[systemd / socket_file])
+            verify_units(systemd, socket_file, service_file)
+            verify_socket(socket_file)
+            install_exact(worker, desired[worker])
+            install_exact(unit, desired[unit], replace_sha256=previous_service)
+            systemctl("daemon-reload")
+            verify_units(systemd, socket_file, service_file)
+        elif previous_worker is None:
+            for path, raw in desired.items():
+                if os.path.lexists(path):
+                    require(current_file(path) == raw)
+            for path, raw in desired.items():
+                install_exact(path, raw)
+            systemctl("daemon-reload")
+            verify_units(systemd, socket_file, service_file)
+            systemctl("enable", "--now", socket_file)
+        else:
+            for path in (systemd / service_file, systemd / socket_file):
+                require(current_file(path) == desired[path])
+            verify_units(systemd, socket_file, service_file)
+            verify_socket(socket_file)
+            install_exact(worker, desired[worker], replace_sha256=previous_worker)
+        verify_socket(socket_file)
     finally:
         os.close(fd)
     return {
         "node": value["name"],
         "socket": "active",
-        "worker_sha256": hashlib.sha256(desired[prefix / "bin" / worker_file]).hexdigest(),
+        "worker_sha256": hashlib.sha256(desired[worker]).hexdigest(),
     }
 
 

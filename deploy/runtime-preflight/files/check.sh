@@ -39,6 +39,14 @@ while [ "$#" -gt 0 ]; do
             exit 1
             ;;
     esac
+    if [ "$handler" = nvidia ]; then
+        handlers=$(kubectl --request-timeout=10s get node "$node" -o 'jsonpath={range .status.runtimeHandlers[*]}{.name}{" "}{end}')
+        case " $handlers " in
+            *" nvidia "*) ;;
+            "  ") printf '%s does not publish runtime handler inventory\n' "$node" ;;
+            *) printf 'NVIDIA runtime handler missing on %s\n' "$node" >&2; exit 1 ;;
+        esac
+    fi
     gpus=${actual##*|}
     case "$gpus" in
         ''|*[!0-9]*)

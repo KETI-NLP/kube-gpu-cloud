@@ -66,9 +66,12 @@ def whole(bound, tmp_path):
 
     server = grpc.server(ThreadPoolExecutor(max_workers=2))
     server.add_generic_rpc_handlers((Backend(),))
-    path = str(tmp_path / "primary.sock")
+    origin = tmp_path / "primary"
+    origin.mkdir(mode=0o700)
+    path = str(origin / "primary.sock")
     assert server.add_insecure_port("unix:" + path)
     server.start()
+    os.chmod(path, 0o660)
     channel = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
     handle = None
     try:
@@ -404,8 +407,9 @@ def test_official_whole_supervisor_uses_first_listener_and_drains_owned_only(
     assert primary[0].getpeername()
 
 
+@pytest.mark.parametrize("prebound", [False, True])
 def test_new_whole_listener_real_Go_primary_and_scoped_restart_no_fallback(
-    whole, prepared, monkeypatch
+    whole, prepared, monkeypatch, prebound
 ):
     value, write, primary, calls = whole
     path = value["listener"]["path"]
@@ -423,8 +427,17 @@ def test_new_whole_listener_real_Go_primary_and_scoped_restart_no_fallback(
         monkeypatch.setattr(domains, "snapshot", lambda *a, **kw: (snapshot, ("TEST-graph",)))
         with ExitStack() as stack:
             guard = custody(stack, value, write)
+            request = b"\x0a\x02v1"
+            declaration = value["listener"]
+            inherited = None
+            if prebound:
+                original = module.OriginalRouteListener(stack, declaration)
+                inherited = original.inherited(declaration)
+                wire.send_client(client, "/runtime.v1.RuntimeService/Version", request)
             owner = stack.enter_context(
-                module.OriginalKubeletResources(value, guard, primary=primary)
+                module.OriginalKubeletResources(
+                    value, guard, primary=primary, route_listener=inherited
+                )
             )
             frontend = OriginalKubeletFrontend(
                 prepared["frame"],
@@ -446,8 +459,11 @@ def test_new_whole_listener_real_Go_primary_and_scoped_restart_no_fallback(
                     result = json.loads(wire.line(client))
                     return result, serving.result(15)
 
-            request = b"\x0a\x02v1"
-            result, code = query("/runtime.v1.RuntimeService/Version", request)
+            if prebound:
+                code = ingress.handle_whole_once()
+                result = json.loads(wire.line(client))
+            else:
+                result, code = query("/runtime.v1.RuntimeService/Version", request)
             assert code == runtime_cri_packets.PRIMARY
             assert base64.b64decode(result["raw"]) == b"TEST-original-primary"
             assert calls == [("/runtime.v1.RuntimeService/Version", request)]

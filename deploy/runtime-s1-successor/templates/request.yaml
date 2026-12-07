@@ -1,0 +1,36 @@
+{{- $request := required "approved request required" .Values.request -}}
+{{- $prior := required "sealed predecessor required" .Values.predecessor -}}
+{{- $uuid := "^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$" -}}
+{{- range list $request.deployment_id $request.scope_id $request.namespace_uid $request.cluster_uid $prior.uid -}}
+{{- if not (regexMatch $uuid .) }}{{ fail "invalid request identity" }}{{ end -}}
+{{- end -}}
+{{- $base := printf "gp-s1-%s" $request.deployment_id -}}
+{{- $name := printf "%s.%s" $base $request.scope_id -}}
+{{- $sealed := required "predecessor unavailable" (lookup "v1" "ConfigMap" .Release.Namespace $prior.name) -}}
+{{- if or $sealed.metadata.deletionTimestamp (ne $sealed.metadata.uid $prior.uid) (not $sealed.immutable) (ne (len $sealed.data) 2) (ne (sha256sum (index $sealed.data "result.json")) $prior.resultSHA256) }}{{ fail "sealed predecessor changed" }}{{ end -}}
+{{- $old := mustFromJson (index $sealed.data "request.json") -}}
+{{- if or (not (has $prior.name (list $base (printf "%s.%s" $base $old.scope_id)))) (ne $old.deployment_id $request.deployment_id) (ne $old.cluster_uid $request.cluster_uid) (eq $old.scope_id $request.scope_id) (eq $old.namespace_uid $request.namespace_uid) }}{{ fail "successor must have a fresh scope on the same deployment" }}{{ end -}}
+{{- $ns := required "approved namespace unavailable" (lookup "v1" "Namespace" "" .Values.workloadNamespace) -}}
+{{- if or $ns.metadata.deletionTimestamp (ne $ns.metadata.uid $request.namespace_uid) (ne (index $ns.metadata.annotations "gpu-platform.dev/serving-scope") $request.scope_id) }}{{ fail "scope and namespace differ" }}{{ end -}}
+{{- if or (ne (len $request.nodes) 2) (ne (len $request.attempts) 2) (ne (len (uniq (values $request.attempts))) 2) }}{{ fail "two original attempts required" }}{{ end -}}
+{{- range $uid, $boot := $request.nodes -}}
+{{- $attempt := get $request.attempts $uid -}}
+{{- if or (not (regexMatch $uuid $uid)) (not (regexMatch $uuid $boot)) (not (regexMatch $uuid $attempt)) (has $attempt (values $old.attempts)) }}{{ fail "invalid successor attempt" }}{{ end -}}
+{{- end -}}
+{{- $current := lookup "v1" "ConfigMap" .Release.Namespace $name -}}
+{{- if and $current (or $current.metadata.deletionTimestamp (ne (index $current.metadata.annotations "meta.helm.sh/release-name") .Release.Name) (not (deepEqual (mustFromJson (index $current.data "request.json")) $request)) (ne (index $current.metadata.annotations "gpu-platform.dev/predecessor-uid") $prior.uid)) }}{{ fail "existing successor differs" }}{{ end -}}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ $name }}
+  annotations:
+    helm.sh/resource-policy: keep
+    gpu-platform.dev/predecessor-uid: {{ $prior.uid | quote }}
+    gpu-platform.dev/predecessor-result-sha256: {{ $prior.resultSHA256 | quote }}
+{{- if and $current $current.immutable }}
+immutable: true
+data: {{ toJson $current.data }}
+{{- else }}
+data:
+  request.json: {{ toJson $request | quote }}
+{{- end }}

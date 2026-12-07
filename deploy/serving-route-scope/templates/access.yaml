@@ -1,0 +1,71 @@
+{{- $scope := required "scopeID required" .Values.scopeID }}
+{{- $project := required "projectID required" .Values.projectID }}
+{{- $uuid := "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$" }}
+{{- if not (and (regexMatch $uuid $scope) (regexMatch $uuid $project)) }}{{ fail "invalid scope identity" }}{{ end }}
+{{- $suffix := replace "-" "" $scope | trunc 12 }}
+{{- $ns := printf "gpu-platform-p-%s-%s" (replace "-" "" $project | trunc 8) $suffix }}
+{{- $scopeNS := lookup "v1" "Namespace" "" $ns }}
+{{- $queueName := printf "gp-serve-%s" $suffix }}
+{{- $route := lookup "v1" "ServiceAccount" .Release.Namespace "gpu-platform-route" }}
+{{- if or (not $route) $route.metadata.deletionTimestamp (ne $route.metadata.uid .Values.gatewayAccountUID) }}{{ fail "gateway identity changed" }}{{ end }}
+{{- if or (not $scopeNS) $scopeNS.metadata.deletionTimestamp (ne $scopeNS.metadata.uid .Values.namespaceUID) (ne (get $scopeNS.metadata.annotations "gpu-platform.dev/serving-scope") $scope) }}{{ fail "execution namespace changed" }}{{ end }}
+{{- $name := printf "gp-serving-route-%s" $scope }}
+{{- $group := "" }}
+{{- if hasKey .Values "observeDeletedGroup" }}
+{{- $group = required "original group UID required" .Values.observeDeletedGroup }}
+{{- if or (not (regexMatch $uuid $group)) .Values.controllerAccess }}{{ fail "invalid deletion observation scope" }}{{ end }}
+{{- $name = printf "gp-observe-delete-%s" $group }}
+{{- else }}
+{{- $queue := lookup "scheduling.volcano.sh/v1beta1" "Queue" "" $queueName }}
+{{- if or (not $queue) $queue.metadata.deletionTimestamp (ne $queue.metadata.uid .Values.queueUID) (ne (get $queue.metadata.annotations "gpu-platform.dev/serving-scope") $scope) }}{{ fail "execution queue changed" }}{{ end }}
+{{- end }}
+{{- range $local := list false true }}
+{{- $kind := ternary "Role" "ClusterRole" $local }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: {{ $kind }}
+metadata:
+  name: {{ $name }}
+  {{- if $local }}
+  namespace: {{ $ns }}
+  {{- end }}
+rules:
+  {{- if and $local $group }}
+  - apiGroups: [leaderworkerset.x-k8s.io]
+    resources: [leaderworkersets]
+    resourceNames: [{{ printf "gp-group-%s" (replace "-" "" $group) | quote }}]
+    verbs: [get]
+  {{- else if $local }}
+  - {apiGroups: [leaderworkerset.x-k8s.io], resources: [leaderworkersets], verbs: [get, create, delete]}
+  - {apiGroups: [""], resources: [pods], verbs: [get, list]}
+  - {apiGroups: [apps], resources: [statefulsets], verbs: [get, list]}
+  - {apiGroups: [networking.k8s.io], resources: [networkpolicies], verbs: [list]}
+  - {apiGroups: [""], resources: [serviceaccounts], resourceNames: [workload], verbs: [get]}
+  - {apiGroups: [""], resources: [resourcequotas, limitranges], resourceNames: [user-serving], verbs: [get]}
+  {{- if eq (get $scopeNS.metadata.annotations "gpu-platform.dev/pod-resources") "dra-v1" }}
+  - {apiGroups: [resource.k8s.io], resources: [resourceclaimtemplates], resourceNames: [user-serving-full-gpu], verbs: [get]}
+  {{- end }}
+  {{- else }}
+  - apiGroups: [""]
+    resources: [namespaces]
+    resourceNames:
+      - {{ $ns }}
+      {{- with $.Values.controllerAccess }}
+      - {{ .namespace.name | quote }}
+      {{- end }}
+    verbs: [get]
+  {{- if not $group }}
+  - {apiGroups: [scheduling.volcano.sh], resources: [queues], resourceNames: [{{ $queueName }}], verbs: [get]}
+  {{- end }}
+  {{- end }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: {{ $kind }}Binding
+metadata:
+  name: {{ $name }}
+  {{- if $local }}
+  namespace: {{ $ns }}
+  {{- end }}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: {{ $kind }}, name: {{ $name }}}
+subjects: [{kind: ServiceAccount, name: gpu-platform-route, namespace: {{ $.Release.Namespace }}}]
+{{- end }}

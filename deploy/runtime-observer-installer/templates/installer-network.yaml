@@ -1,0 +1,65 @@
+{{- with .Values.install }}
+{{- if .s1UID }}
+{{- $job := printf "gp-observer-install-%s" .s1UID }}
+{{- $api := required "Kubernetes API service required" (lookup "v1" "Service" "default" "kubernetes") }}
+{{- $endpoints := required "Kubernetes API endpoints required" (lookup "v1" "Endpoints" "default" "kubernetes") }}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: {{ $job }}}
+spec:
+  podSelector: {matchLabels: {batch.kubernetes.io/job-name: {{ $job }}}}
+  policyTypes: [Ingress, Egress]
+  ingress: []
+  egress:
+    - to:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
+          podSelector: {matchLabels: {k8s-app: kube-dns}}
+      ports: [{protocol: UDP, port: 53}, {protocol: TCP, port: 53}]
+    {{- range $api.spec.clusterIPs }}
+    - to: [{ipBlock: {cidr: {{ printf "%s/%s" . (ternary "128" "32" (contains ":" .)) | quote }}}}]
+      ports: [{port: 443, protocol: TCP}]
+    {{- end }}
+    {{- range $endpoints.subsets }}
+    {{- $addresses := .addresses }}
+    {{- range .ports }}{{- if and (eq .name "https") (eq .protocol "TCP") }}
+    {{- $port := .port }}
+    {{- range $addresses }}
+    - to: [{ipBlock: {cidr: {{ printf "%s/%s" .ip (ternary "128" "32" (contains ":" .ip)) | quote }}}}]
+      ports: [{port: {{ $port }}, protocol: TCP}]
+    {{- end }}{{- end }}{{- end }}{{- end }}
+{{- end }}
+{{- end }}
+{{- with .Values.installerAccess }}
+{{- if and .requestUID .releaseSources }}
+{{- $endpoints := lookup "v1" "Endpoints" "default" "kubernetes" }}
+{{- if and $endpoints $endpoints.subsets }}
+{{- range $nodeUID, $sourceUUID := .releaseSources }}
+{{- $sourceHex := replace "-" "" $sourceUUID }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ printf "gp-meter-session-api-%s" $sourceHex }}
+  labels:
+    gpu-platform.dev/meter-request: {{ $.Values.installerAccess.requestUID | quote }}
+    gpu-platform.dev/source: {{ $sourceHex | quote }}
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: gpu-platform-nri-s1
+      gpu-platform.dev/role: session
+      gpu-platform.dev/source: {{ $sourceHex | quote }}
+  policyTypes: [Egress]
+  egress:
+    {{- range $endpoints.subsets }}
+    {{- $addresses := .addresses }}
+    {{- range .ports }}{{- if and (eq .name "https") (eq .protocol "TCP") }}
+    {{- $port := .port }}
+    {{- range $addresses }}
+    - to: [{ipBlock: {cidr: {{ printf "%s/%s" .ip (ternary "128" "32" (contains ":" .ip)) | quote }}}}]
+      ports: [{port: {{ $port }}, protocol: TCP}]
+    {{- end }}{{- end }}{{- end }}{{- end }}
+{{- end }}
+{{- end }}
+{{- end }}
+{{- end }}

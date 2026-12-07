@@ -6,6 +6,7 @@ import httpx
 from gpu_platform_contracts.dependencies import check_dependencies, check_runtime_class
 from gpu_platform_contracts.planning import DraftError
 from gpu_platform_contracts.serving_placements import ServingPlacementProfile
+from gpu_platform_contracts.serving_resources import claim_references
 from pydantic import ValidationError
 
 from gpu_platform.adapters.lws_runtime import SCOPE, LwsRuntime
@@ -69,7 +70,15 @@ def resolve_placement(transports, profile, deployment, draft, policy, *, clock=N
             if o.get("kind") == "Namespace" and o["metadata"]["name"] == b.namespace.name
         )
         resources = pod_resources(draft.spec, b)
-        pods = [{"containers": [{"resources": {"requests": resources, "limits": resources}}]}] * 2
+        pod_claims, container_claims = claim_references(b)
+        pods = [
+            {
+                **pod_claims,
+                "containers": [
+                    {"resources": {"requests": resources, "limits": resources, **container_claims}}
+                ],
+            }
+        ] * 2
         if b.scope_baseline_policy is not None:
             namespace = next(
                 o
@@ -94,7 +103,10 @@ def resolve_placement(transports, profile, deployment, draft, policy, *, clock=N
         )
         gateway = p.gateway.model_dump(mode="json") if p.gateway else None
         if gateway:
-            check_gateway(reader.get, {"binding": {**scope, "user_gateway": gateway}})
+            check_gateway(
+                reader.get,
+                {"deployment_id": p.deployment_id, "binding": {**scope, "user_gateway": gateway}},
+            )
         if before_budget is not None:
             current_ns = reader.get("/api/v1/namespaces/" + b.namespace.name)
             if (

@@ -108,6 +108,27 @@ def test_original_pair_phase_peak_and_minimal_increase_not_a_reservation(plan):
     assert canonical((q, plan)) == before and not report["admission_or_GPU_or_accounting_authority"]
 
 
+def test_shared_dra_collector_overlaps_both_observers_and_is_counted_once(plan):
+    spec = dict(
+        containers=[dict(name="export", resources=resources("10m", "32Mi", "250m", "128Mi"))]
+    )
+    measured = capacity.portfolio(plan["holders"], collector_spec=spec)
+    hard = quota(plan, fits=True)
+    report = capacity.assess(measured, hard)
+    assert report["fits"] is False
+    assert Decimal(report["required"]["limits.cpu"]) == Decimal(
+        plan["maximum"]["limits.cpu"]
+    ) + Decimal(".25")
+    assert int(report["required"]["pods"]) == int(plan["maximum"]["pods"]) + 1
+    assert all(
+        int(row["usage"]["pods"]) == int(old["usage"]["pods"]) + 1
+        for row, old in zip(measured["phases"], plan["phases"], strict=True)
+    )
+    measured["collector_spec"]["containers"][0]["resources"]["limits"]["cpu"] = "500m"
+    with pytest.raises(ValueError):
+        capacity.assess(measured, hard)
+
+
 def test_restartable_initializers_accumulate_for_later_classic_and_app():
     def c(name, amount, sidecar=False):
         return dict(name=name, resources=resources(amount, "1Mi", amount, "1Mi")) | (

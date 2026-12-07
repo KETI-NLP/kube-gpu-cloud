@@ -26,7 +26,7 @@ class ServingIncidentDriverService:
         self.uow = uow
 
     @staticmethod
-    def inputs(u, deployment, group, workload):
+    def inputs(u, deployment, group, workload, *, review_original=False):
         plan = ServingIncidentService.plan(u, deployment, group, workload)
         row = u.serving_incidents.maintenance(group["id"])
         check(row is not None and row["body"]["state"] != "Prepared")
@@ -35,7 +35,12 @@ class ServingIncidentDriverService:
         check(anchor is not None)
         anchor = anchor["body"]
         check(anchor["id"] == row["body"]["id"] and anchor["state"] == "KernelTransitionsRetained")
-        quarantine = u.serving_incidents.launch_quarantine(group["binding"]["user_runtime"])
+        # Original signatures cover the quarantine at the time of the driver probe.
+        # A subsequent readmission for this group changes only the launch decision.
+        quarantine = u.serving_incidents.launch_quarantine(
+            group["binding"]["user_runtime"],
+            review_original_group=group["id"] if review_original else None,
+        )
         check(quarantine["blocked"])
         candidates = plan["target"]["registered_device_scope"]["candidates"]
         original = anchor["target"]["registered_device_scope"]["candidates"]

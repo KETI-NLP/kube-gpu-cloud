@@ -176,3 +176,51 @@ def test_verify_preparation(identity_case, fault):
             read_reports(*args, preparation=True, now=now)
     else:
         assert read_reports(*args, preparation=True, now=now) == {"spark": receipt}
+        runtime["issued_at"] = started.replace("+00:00", "Z")
+        runtime["expires_at"] = expires.replace("+00:00", "Z")
+        pins = {"spark": {"name": "identity-job", "uid": "account"}}
+        assert read_reports(*args, preparation=True, preparation_accounts=pins, now=now) == {
+            "spark": receipt
+        }
+        pins["spark"]["uid"] = "replaced"
+        with pytest.raises(ValueError, match="node account replaced"):
+            read_reports(*args, preparation=True, preparation_accounts=pins, now=now)
+
+
+@pytest.mark.parametrize(
+    "fault", [None, "old", "future", "before-original", "same-pod", "scope", "source"]
+)
+@pytest.mark.parametrize("original_request", [True, False])
+def test_identity_refresh_requires_current_matching_node_and_original(fault, original_request):
+    from scripts.runtime_node_identity import NodeReauthentication, reauthenticated
+
+    now = datetime.now(UTC)
+    original_end = now - timedelta(minutes=14)
+    fresh_end = now - timedelta(minutes=1)
+    receipt = {
+        "reporter_pod_uid": "first",
+        "scope_id": "approved",
+        "start_input": {"request_uid": "request"},
+    }
+    fresh = {**receipt, "reporter_pod_uid": "second"}
+    if original_request:
+        receipt.pop("start_input")
+        receipt["request"] = {"action": "StartOriginalSession", "request_uid": "request"}
+    reviewed = dict(receipt)
+    if fault == "old":
+        fresh_end = now - timedelta(minutes=10, microseconds=1)
+    elif fault == "future":
+        fresh_end = now + timedelta(seconds=1)
+    elif fault == "before-original":
+        original_end = now
+    elif fault == "same-pod":
+        fresh["reporter_pod_uid"] = "first"
+    elif fault == "scope":
+        fresh["scope_id"] = "different"
+    elif fault == "source":
+        if original_request:
+            reviewed["reporter_pod_uid"] = "other"
+        else:
+            fresh["start_input"] = {"request_uid": "other"}
+    witness = NodeReauthentication(fresh, fresh_end, reviewed)
+    assert reauthenticated(receipt, witness, original_end, now) is (fault is None)

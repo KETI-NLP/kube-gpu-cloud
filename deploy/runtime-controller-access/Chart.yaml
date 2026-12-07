@@ -1,0 +1,4 @@
+apiVersion: v2
+name: runtime-controller-access
+description: Scoped Kubernetes identities for the runtime controller and its observer
+version: 0.1.0

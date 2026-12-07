@@ -1,5 +1,6 @@
 """Current authorization, durable one-send intent and model-independent JSON results."""
 
+import logging
 import re
 from datetime import timedelta
 
@@ -14,9 +15,15 @@ from gpu_platform.application.credits import public
 from gpu_platform.application.service import Service
 from gpu_platform.application.serving_backends import ServingBackendService
 from gpu_platform.application.serving_invocations import ServingInvocationService, invocation_view
+from gpu_platform.application.serving_metering import ServingMeteringService
 from gpu_platform.application.user_serving import user_intent_revoked
 from gpu_platform.domain.models import Problem
-from gpu_platform.domain.serving_backends import backend_revision
+from gpu_platform.domain.serving_backends import EngineHTTPStatusError, backend_revision
+from gpu_platform.domain.serving_metering import (
+    context,
+    invocation_metering_blocker,
+    requires_nvidia_metering,
+)
 
 
 def live_user(u, actor, deployment, group, invocation=None):
@@ -61,6 +68,73 @@ def witness(value, group, now):
             "UserServingWitnessChanged", 409, "현재 그룹의 신선한 양 rank 증거가 필요합니다."
         )
     return w.model_dump(mode="json")
+
+
+def current_open_allocations(report, candidate, heads):
+    if candidate is None or candidate["body_hash"] != report["body_hash"] or len(heads) != 2:
+        return False
+    pinned = {
+        p["rank"]: p for p in candidate["snapshot"]["provenance"] if p["kind"] == "allocation"
+    }
+    ranks = {r["rank"]: r for r in report["body"]["ranks"]}
+    if set(pinned) != {0, 1} or {r["rank"] for r, _ in heads} != {0, 1}:
+        return False
+    for row, _ in heads:
+        previous = pinned[row["rank"]]
+        allocation = ranks[row["rank"]]
+        raw = row["raw"]
+        if (
+            row["ended_at"] is not None
+            or any(row[k] != previous[k] for k in ("allocation_id", "generation"))
+            or any(
+                raw[k] != previous[k] for k in ("session_id", "registration_digest", "source_id")
+            )
+            or raw["sequence"] < previous["sequence"]
+            or (
+                raw["sequence"] == previous["sequence"]
+                and raw["head_hash"] != previous["head_hash"]
+            )
+            or any(
+                row[k] != allocation[k]
+                for k in ("node_uid", "pod_uid", "started_at", "gpu", "cpu", "memory")
+            )
+            or "containerd://" + row["container_id"] != allocation["container_id"]
+        ):
+            return False
+    return True
+
+
+def check_invocation_metering(u, actor, group, observed):
+    runtime = group["binding"]["user_runtime"]
+    if not requires_nvidia_metering(runtime):
+        return
+    sources = u.serving_metering.sources(group["id"])
+    meter = {
+        "group_id": str(group["id"]),
+        "context_hash": context(group),
+        "sources": sources,
+        "latest_report": u.serving_metering.latest(group["id"]),
+    }
+    leader = observed["leader_uid"]
+    worker = next(uid for uid in observed["pod_uids"] if uid != leader)
+    reason = invocation_metering_blocker(
+        group, (leader, worker), u.serving_observations.assessment(group), meter
+    )
+    if not reason:
+        report = meter["latest_report"]
+        candidate = u.serving_metering.candidate(group["id"], report["sequence"])
+        heads = u.allocation_authority.project_heads(group, lock=True)
+        if not current_open_allocations(report, candidate, heads):
+            reason = "SignedAllocationChanged"
+    if reason:
+        raise Problem(
+            "UserServingMeteringNotReady",
+            409,
+            "두 노드의 GPU 사용 기록을 기다립니다.",
+            details={"reason": reason},
+        )
+    for source in sources:
+        ServingMeteringService.active(u, actor, source)
 
 
 def descriptor(catalog, profile_id, group):
@@ -234,10 +308,13 @@ class UserInvocationService(ServingInvocationService):
                     "ServingInvocationUnresolved", 409, "진행 중 또는 미확정 요청이 있습니다."
                 )
         try:
-            observed = engine.witness(group)
+            observe = getattr(engine, "invocation_witness", engine.witness)
+            observed = observe(group)
         except Exception:
             raise Problem(
-                "UserServingWitnessUnavailable", 503, "현재 사용자 실행 신원을 확인할 수 없습니다."
+                "UserServingWitnessUnavailable",
+                503,
+                "현재 실행 신원과 준비 상태를 확인할 수 없습니다.",
             ) from None
         with self.uow() as u:
             actor, d = self.access(u, credential, deployment_id, lock=True)
@@ -260,6 +337,7 @@ class UserInvocationService(ServingInvocationService):
                 raise Problem(
                     "ServingInvocationUnresolved", 409, "진행 중 또는 미확정 요청이 있습니다."
                 )
+            check_invocation_metering(u, actor, group, observed)
             deadline = min(group["deadline"], now + timedelta(seconds=30))
             row = u.serving_invocations.issue(actor, group, key, digest, observed, deadline, now)
             u.serving_backends.bind(row["id"], registration["id"])
@@ -271,12 +349,21 @@ class UserInvocationService(ServingInvocationService):
                 {"group_id": str(group["id"])},
             )
             u.commit()
+        phase = "backend_call"
         try:
-            output = bounded_json(
-                engine.complete(group, str(row["id"]), body["payload"], deadline, observed), 65536
-            )
+            result = engine.complete(group, str(row["id"]), body["payload"], deadline, observed)
+            phase = "response_validation"
+            output = bounded_json(result, 65536)
+            phase = "post_call_witness"
             after = engine.witness(group)
-        except Exception:
+        except Exception as error:
+            logging.getLogger(__name__).warning(
+                "Invocation %s outcome unknown at %s (%s, HTTP %s)",
+                row["id"],
+                phase,
+                type(error).__name__,
+                error.status_code if isinstance(error, EngineHTTPStatusError) else "n/a",
+            )
             return self.failed(credential, deployment_id, row, "Unknown", "RuntimeOutcomeUnknown")
         try:
             with self.uow() as u:

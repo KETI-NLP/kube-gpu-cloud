@@ -1,0 +1,4 @@
+apiVersion: v2
+name: gpu-allocator-discovery
+version: 0.1.0
+description: Discover one full GPU through the installed allocator before a DRA trial.

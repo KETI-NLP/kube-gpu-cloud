@@ -1,0 +1,12 @@
+enforce: false
+scopeNamespace: ""
+writerServiceAccount: ""
+pools: []
+claims: []
+worker:
+  enabled: false
+  image: ""
+  node: ""
+  storageClass: ""
+  endpoints: []
+  plan: {}

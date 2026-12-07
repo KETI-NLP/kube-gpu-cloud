@@ -5,13 +5,18 @@ The Go hash representation is specific to the pinned upstream struct and spew co
 """
 
 import base64
+import hashlib
 import json
 import re
-
-from gpu_platform_evidence.node_observation import require, shape, uuid
+from uuid import UUID
 
 FORMAT = "kubelet-device-manager-v2-k8s-v1.35.5"
 MAX_WIRE = 1024 * 1024
+
+
+def require(condition):
+    if not condition:
+        raise ValueError("Invalid node observation contract")
 
 
 def unique(pairs):
@@ -48,7 +53,7 @@ def ids(value):
 
 
 def validate_data(data):
-    shape(data, "PodDeviceEntries RegisteredDevices")
+    require(type(data) is dict and set(data) == {"PodDeviceEntries", "RegisteredDevices"})
     entries, devices = data["PodDeviceEntries"], data["RegisteredDevices"]
     require(entries is None or type(entries) is list and len(entries) <= 2048)
     require(devices is None or type(devices) is dict and len(devices) <= 64)
@@ -57,8 +62,11 @@ def validate_data(data):
         ids(values)
     seen = set()
     for entry in entries or []:
-        shape(entry, "PodUID ContainerName ResourceName DeviceIDs AllocResp")
-        uuid(entry["PodUID"])
+        require(
+            type(entry) is dict
+            and set(entry) == {"PodUID", "ContainerName", "ResourceName", "DeviceIDs", "AllocResp"}
+        )
+        require(type(entry["PodUID"]) is str and str(UUID(entry["PodUID"])) == entry["PodUID"])
         text(entry["ContainerName"])
         text(entry["ResourceName"])
         key = tuple(entry[k] for k in ("PodUID", "ContainerName", "ResourceName"))
@@ -117,7 +125,7 @@ def decode(encoded):
     wire = unbase64(encoded, MAX_WIRE)
     require(bool(wire))
     value = json.loads(wire.decode("utf-8"), object_pairs_hook=unique)
-    shape(value, "Data Checksum")
+    require(type(value) is dict and set(value) == {"Data", "Checksum"})
     require(type(value["Checksum"]) is int and 0 <= value["Checksum"] < 2**32)
     require(checksum(value["Data"]) == value["Checksum"])
     return value
@@ -142,3 +150,42 @@ def project(encoded):
         ),
         "registered": {k: sorted(v or []) for k, v in (data["RegisteredDevices"] or {}).items()},
     }
+
+
+def allocation_response(encoded, pod_uid, container_name, device_uuid):
+    """Identify the enrolled GPU's plugin response in one checksum-verified snapshot."""
+    data = decode(encoded)["Data"]
+    resource = "nvidia.com/gpu"
+    if device_uuid not in ((data["RegisteredDevices"] or {}).get(resource) or []):
+        return None
+    result = None
+    for entry in data["PodDeviceEntries"] or []:
+        devices = {d for values in (entry["DeviceIDs"] or {}).values() for d in values or []}
+        target = (entry["PodUID"], entry["ContainerName"], entry["ResourceName"]) == (
+            pod_uid,
+            container_name,
+            resource,
+        )
+        if target:
+            if devices != {device_uuid} or not entry["AllocResp"]:
+                return None
+            result = unbase64(entry["AllocResp"], 65536)
+        elif device_uuid in devices:
+            return None
+    return result
+
+
+def allocation_response_digest(encoded, pod_uid, container_name, device_uuid):
+    response = allocation_response(encoded, pod_uid, container_name, device_uuid)
+    return hashlib.sha256(response).hexdigest() if response is not None else None
+
+
+def unassigned(inventory, pod_uid, container_name, device_uuid):
+    """Check a projected, checksum-verified kubelet map for both member and device."""
+    resource = "nvidia.com/gpu"
+    return device_uuid in inventory["registered"].get(resource, []) and not any(
+        device_uuid in entry["device_ids"]
+        or (entry["pod_uid"], entry["container_name"], entry["resource_name"])
+        == (pod_uid, container_name, resource)
+        for entry in inventory["entries"]
+    )

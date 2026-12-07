@@ -12,8 +12,23 @@ from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.node_observation import sha, uuid
 
 
-def name(deployment):
-    return "gp-s1-" + str(UUID(deployment))
+def name(deployment, scope=None):
+    base = "gp-s1-" + str(UUID(str(deployment)))
+    return base if scope is None else base + "." + str(UUID(str(scope)))
+
+
+def start_pod_name(template_name, spec, attempt):
+    pins = [
+        item
+        for container in spec.get("containers", [])
+        for item in container.get("env", [])
+        if item["name"] == "GP_START_ATTEMPT"
+    ]
+    if not pins:
+        return template_name
+    if pins != [{"name": "GP_START_ATTEMPT", "value": attempt}] or str(UUID(attempt)) != attempt:
+        raise ValueError("start Pod template belongs to a different attempt")
+    return "gp-start-" + attempt
 
 
 def check(condition):
@@ -21,7 +36,7 @@ def check(condition):
         raise ValueError("S1PublicationMismatch")
 
 
-def request(placement, boots):
+def request(placement, boots, attempts=None):
     runtime = placement["runtime"]
     nodes = runtime["nodes"]
     check(len(nodes) == len(boots) == 2 and {n["uid"] for n in nodes} == boots.keys())
@@ -37,6 +52,12 @@ def request(placement, boots):
     for node, boot in boots.items():
         uuid(node)
         uuid(boot)
+    if attempts is not None:
+        check(isinstance(attempts, dict) and attempts.keys() == boots.keys())
+        for attempt in attempts.values():
+            uuid(attempt)
+        check(len(set(attempts.values())) == 2)
+        expected["attempts"] = dict(attempts)
     return expected
 
 
@@ -45,6 +66,27 @@ def read_request(get, namespace, request_uid, expected):
     check(re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", namespace))
     resource = name(expected["deployment_id"])
     obj = get(f"/api/v1/namespaces/{namespace}/configmaps/{resource}")
+    if obj["metadata"]["uid"] != request_uid:
+        # A sealed deployment record stays at its original name and UID. Only
+        # a fresh approved workspace can address a second publication.
+        check(
+            obj["kind"] == "ConfigMap"
+            and obj["metadata"]["namespace"] == namespace
+            and obj["metadata"]["name"] == resource
+            and not obj["metadata"].get("deletionTimestamp")
+            and obj.get("immutable") is True
+            and set(obj["data"]) == {"request.json", "result.json"}
+        )
+        previous = json.loads(obj["data"]["request.json"])
+        check(
+            previous["deployment_id"] == expected["deployment_id"]
+            and previous["cluster_uid"] == expected["cluster_uid"]
+            and previous["scope_id"] != expected["scope_id"]
+            and previous["namespace_uid"] != expected["namespace_uid"]
+            and set(previous["attempts"].values()).isdisjoint(expected["attempts"].values())
+        )
+        resource = name(expected["deployment_id"], expected["scope_id"])
+        obj = get(f"/api/v1/namespaces/{namespace}/configmaps/{resource}")
     meta = obj["metadata"]
     check(
         obj["kind"] == "ConfigMap"
@@ -58,8 +100,8 @@ def read_request(get, namespace, request_uid, expected):
     return obj
 
 
-def status(get, namespace, request_uid, placement, boots):
-    expected = request(placement, boots)
+def status(get, namespace, request_uid, placement, boots, attempts=None):
+    expected = request(placement, boots, attempts)
     obj = read_request(get, namespace, request_uid, expected)
     data = obj["data"]
     if set(data) == {"request.json"}:
@@ -78,6 +120,8 @@ def status(get, namespace, request_uid, placement, boots):
         )
         uuid(row["attempt_id"])
         check(row["boot_id"] == boots[uid])
+        if attempts is not None:
+            check(row["attempt_id"] == attempts[uid])
         for field in ("header_sha256", "event_head", "originals_sha256"):
             sha(row[field])
     check(len({r["attempt_id"] for r in receipts.values()}) == 2)
@@ -88,8 +132,7 @@ def status(get, namespace, request_uid, placement, boots):
     }
 
 
-def publish(kube, namespace, request_uid, placement, originals):
-    deployment = placement["deployment_id"]
+def publish(kube, namespace, request_uid, placement, originals, *, attempts=None):
     runtime = placement["runtime"]
     nodes = {node["uid"]: node for node in runtime["nodes"]}
     check(len(nodes) == len(originals) == 2 and nodes.keys() == originals.keys())
@@ -121,8 +164,11 @@ def publish(kube, namespace, request_uid, placement, originals):
             "originals_sha256": report["originals_sha256"],
         }
     check(len({r["attempt_id"] for r in receipts.values()}) == 2)
-    resource = name(deployment)
-    expected = request(placement, {uid: receipt["boot_id"] for uid, receipt in receipts.items()})
+    expected = request(
+        placement, {uid: receipt["boot_id"] for uid, receipt in receipts.items()}, attempts
+    )
+    if attempts is not None:
+        check({uid: row["attempt_id"] for uid, row in receipts.items()} == attempts)
     payload = canonical(
         {"profile": "gpu-platform-original-s1-pair/v1", **expected, "receipts": receipts}
     ).decode()
@@ -162,7 +208,7 @@ def publish(kube, namespace, request_uid, placement, originals):
             [
                 "patch",
                 "configmap",
-                resource,
+                obj["metadata"]["name"],
                 "-n",
                 namespace,
                 "--type=json",
@@ -187,6 +233,7 @@ def main():
         "--boots", type=Path, required=True, help="Expected boot IDs keyed by node UID"
     )
     parser.add_argument("--namespace", required=True)
+    parser.add_argument("--attempts", type=Path, help="Declared original attempt IDs by node UID")
     parser.add_argument("--request-uid", required=True)
     parser.add_argument("--kubeconfig")
     args = parser.parse_args()
@@ -203,7 +250,8 @@ def main():
 
     placement = json.loads(args.placement.read_bytes())["profile"]
     boots = json.loads(args.boots.read_bytes())
-    print(json.dumps(status(get, args.namespace, args.request_uid, placement, boots)))
+    attempts = json.loads(args.attempts.read_bytes()) if args.attempts else None
+    print(json.dumps(status(get, args.namespace, args.request_uid, placement, boots, attempts)))
 
 
 if __name__ == "__main__":

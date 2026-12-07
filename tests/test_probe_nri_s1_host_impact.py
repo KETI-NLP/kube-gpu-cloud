@@ -224,3 +224,45 @@ def test_receipt_rejects_changed_pinned_helper_identity(tmp_path):
 def test_helper_contract_constants_are_the_current_node_import_pins():
     assert impact.HELPER_IMAGE_ID == node_verification.HELPER_IMAGE_ID
     assert impact.HELPER_CONTAINER == node_verification.HELPER_CONTAINER
+
+
+@pytest.mark.parametrize("managed", [False, True])
+def test_pinned_bundle_selects_original_management_record_for_native_node(tmp_path, managed):
+    value = scenario(tmp_path)
+    recorded = run(value, Runner(value["responses"]))
+    row = json.loads(value["output"].read_bytes())
+    management = value["target"]
+    native = dict(management, server="https://kubernetes.default.svc:443", ca_sha256="a" * 64)
+    value["target_file"].write_text(json.dumps(native))
+    pair = dict(
+        profile="gpu-platform-runtime-host-inputs/v1",
+        nodes={native["node_uid"]: dict(native=native, management=management, receipt=row)},
+    )
+    if managed:
+        binding = dict(request={"scope_id": str(uuid4())}, request_uid=str(uuid4()))
+        pair = dict(
+            profile="gpu-platform-nvidia-host-inputs/v1",
+            **binding,
+            observer_inputs=dict(pair, **binding),
+        )
+    value["output"].write_text(json.dumps(pair))
+
+    def read(sha):
+        return impact.verify_host_impact_receipt(
+            value["output"], target_file=value["target_file"], host_inputs_sha=sha
+        )
+
+    sha = impact.digest(pair)
+    assert read(sha) == recorded
+    with pytest.raises(ValueError, match="BundleMismatch"):
+        read("0" * 64)
+    if managed:
+        wrong = dict(pair, request_uid=str(uuid4()))
+        value["output"].write_text(json.dumps(wrong))
+        with pytest.raises(ValueError, match="BundleMismatch"):
+            read(impact.digest(wrong))
+        value["output"].write_text(json.dumps(pair))
+    for key in ("boot_id", "node_uid", "trial_namespace_uid"):
+        value["target_file"].write_text(json.dumps(dict(native, **{key: str(uuid4())})))
+        with pytest.raises(ValueError, match="TargetMismatch"):
+            read(sha)

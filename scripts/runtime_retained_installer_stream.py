@@ -162,7 +162,7 @@ class ReplyStore:
         self.reply_hashes.append(hashlib.sha256(raw).hexdigest())
 
 
-def relay(child, incoming, outgoing, store):
+def relay(child, incoming, outgoing, store, *, preparation_body_limit=None):
     """Same Popen/pipe, no reconnect/resend. Responses stay even after output loss.
 
     Input is NOT journaled: the two bootstrap lines may contain credentials.
@@ -204,6 +204,39 @@ def relay(child, incoming, outgoing, store):
         raw, buffered = buffered.split(b"\n", 1)
         return raw + b"\n"
 
+    def write_child(raw):
+        require(os.getpid() == owner and not failure.is_set())
+        store.current()
+        view = memoryview(raw)
+        while view:
+            require(not failure.is_set() and not finished.is_set())
+            if not select.select([], [child.stdin.fileno()], [], 0.1)[1]:
+                continue
+            try:
+                count = os.write(child.stdin.fileno(), view)
+            except BlockingIOError:
+                continue
+            require(count > 0)
+            view = view[count:]
+
+    def forward_body(size):
+        # line() may already hold the body and part of the following command.
+        nonlocal buffered
+        while size:
+            require(not failure.is_set() and not finished.is_set())
+            limit = min(size, 65536)
+            if buffered:
+                chunk, buffered = buffered[:limit], buffered[limit:]
+            elif input_fd is None:
+                chunk = incoming.read(limit)
+            else:
+                if not select.select([input_fd], [], [], 0.1)[0]:
+                    continue
+                chunk = os.read(input_fd, limit)
+            require(chunk)
+            write_child(chunk)
+            size -= len(chunk)
+
     def feed():
         try:
             lines = 0
@@ -213,19 +246,15 @@ def relay(child, incoming, outgoing, store):
                 if not raw:
                     break
                 require(len(raw) <= maximum and raw.endswith(b"\n"))
-                require(os.getpid() == owner and not failure.is_set())
-                store.current()
-                view = memoryview(raw)
-                while view:
-                    require(not failure.is_set() and not finished.is_set())
-                    if not select.select([], [child.stdin.fileno()], [], 0.1)[1]:
-                        continue
-                    try:
-                        count = os.write(child.stdin.fileno(), view)
-                    except BlockingIOError:
-                        continue
-                    require(count > 0)
-                    view = view[count:]
+                size = 0
+                if preparation_body_limit is not None and raw.startswith(b"bind-template "):
+                    length = raw[len(b"bind-template ") : -1]
+                    require(0 < len(length) <= 8 and length.isdigit() and length[0] != ord("0"))
+                    size = int(length)
+                    require(size <= preparation_body_limit)
+                write_child(raw)
+                if size:
+                    forward_body(size)
                 lines += 1
         except BaseException:
             input_errors.append("OriginalInputUncertain")
@@ -281,7 +310,7 @@ def relay(child, incoming, outgoing, store):
         raise  # Original child is never killed/restarted/adopted here.
 
 
-def remote_main(config, launcher, *, authentication_token=None):
+def remote_main(config, launcher, *, authentication_token=None, preparation_body_limit=None):
     """Exact root host namespace over existing SSH, before private bootstrap."""
     require(set(config) == {"boot_id", "prefix", "manifest_sha256", "session", "stage"})
     require(os.geteuid() == os.getuid() == os.getgid() == 0)
@@ -349,4 +378,10 @@ def remote_main(config, launcher, *, authentication_token=None):
             physical_authority=False,
         ),
     )
-    return relay(child, sys.stdin.buffer, sys.stdout.buffer, store)
+    return relay(
+        child,
+        sys.stdin.buffer,
+        sys.stdout.buffer,
+        store,
+        preparation_body_limit=preparation_body_limit,
+    )

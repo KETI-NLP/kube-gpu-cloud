@@ -203,6 +203,10 @@ def _plan_options(options):
             "api_ca_sha256",
         )
     }
+    if "stage_termination_receipt" in options:
+        values["stage_termination_receipt"] = options["stage_termination_receipt"]
+    if "host_inputs_sha" in options:
+        values["host_inputs_sha"] = options["host_inputs_sha"]
     if "identity_profile" in options:
         values["identity_profile"] = options["identity_profile"]
     if "capture_budget_seconds" in options:
@@ -1471,7 +1475,9 @@ def _current_plan(journal):
     return plan
 
 
-def create_next_object(api, journal, *, expected_subject, expected_event_head=None):
+def create_next_object(
+    api, journal, *, expected_subject, expected_event_head=None, submit_stage=None
+):
     check(
         expected_subject == journal.header["expected_subject"], "LiveSessionLifecycleSubjectChanged"
     )
@@ -1496,12 +1502,19 @@ def create_next_object(api, journal, *, expected_subject, expected_event_head=No
     before, before_digest = _target_snapshot(api, journal.target, journal.expected_runtime)
     _inventory(api, journal, states)
     item = plan[index]
-    _authority(api, expected_subject, verb="create", item=item)
+    if submit_stage is None:
+        _authority(api, expected_subject, verb="create", item=item)
+    else:
+        check(index == STAGE_INDEX and item["kind"] == "Job", "DelegatedStageExpected")
     check(
         journal.begin_create(index, expected_event_head=expected_event_head) == "IntentDurable",
         "LiveSessionLifecycleCreateIntentNotNew",
     )
-    response = api.request("POST", _collection_path(item), item)
+    response = (
+        api.request("POST", _collection_path(item), item)
+        if submit_stage is None
+        else submit_stage(item)
+    )
     check(
         journal.record_create_response(index, response) == "ResponseDurable",
         "LiveSessionLifecycleCreateResponseNotNew",
@@ -1765,14 +1778,16 @@ def observe_stage(api, journal, *, expected_subject, expected_event_head=None):
         resource=("", "pods"),
         namespace=journal.target["system_namespace"],
     )
-    _authority(
-        api,
-        expected_subject,
-        verb="get",
-        resource=("", "pods"),
-        namespace=journal.target["system_namespace"],
-        subresource="log",
-    )
+    status_receipt = journal.options.get("stage_termination_receipt", False)
+    if not status_receipt:
+        _authority(
+            api,
+            expected_subject,
+            verb="get",
+            resource=("", "pods"),
+            namespace=journal.target["system_namespace"],
+            subresource="log",
+        )
     job = api.request("GET", _path(journal.plan[STAGE_INDEX]))
     safe_job = _safe_response(journal.plan[STAGE_INDEX], job)
     check(safe_job["uid"] == state["current"]["uid"], "LiveSessionLifecycleUIDChanged")
@@ -1814,7 +1829,13 @@ def observe_stage(api, journal, *, expected_subject, expected_event_head=None):
     )
     container = statuses[0]
     terminated = container.get("state", {}).get("terminated", {})
-    logs = api.logs_scoped(journal.target["system_namespace"], metadata.get("name"), "source-stage")
+    logs = (
+        terminated.get("message", "")
+        if status_receipt
+        else api.logs_scoped(
+            journal.target["system_namespace"], metadata.get("name"), "source-stage"
+        )
+    )
     check(type(logs) is str and len(logs.encode()) <= 65536, "LiveSessionLifecycleStageLogInvalid")
     lines = [line for line in logs.splitlines() if line]
     try:
@@ -1876,7 +1897,7 @@ def observe_stage(api, journal, *, expected_subject, expected_event_head=None):
     return {"terminal_observed": True, "stage_accepted": accepted, "evidence": evidence}
 
 
-def _coordinator_final(api, journal, pod, *, require_terminal=True):
+def _coordinator_final(api, journal, pod, *, require_terminal=True, read_receipt=None):
     init_statuses = pod.get("status", {}).get("initContainerStatuses", [])
     coordinators = [row for row in init_statuses if row.get("name") == "socket-coordinator"]
     check(len(coordinators) <= 1, "LiveSessionLifecycleSessionPodInvalid")
@@ -1886,11 +1907,17 @@ def _coordinator_final(api, journal, pod, *, require_terminal=True):
     terminated = coordinator.get("state", {}).get("terminated", {})
     if require_terminal and not terminated:
         return None
-    logs = api.logs_scoped(
-        journal.target["system_namespace"],
-        journal.plan[SESSION_INDEX]["metadata"]["name"],
-        "socket-coordinator",
-    )
+    if read_receipt is None:
+        logs = api.logs_scoped(
+            journal.target["system_namespace"],
+            journal.plan[SESSION_INDEX]["metadata"]["name"],
+            "socket-coordinator",
+        )
+    else:
+        receipt = read_receipt()
+        if receipt is None:
+            return None
+        logs = canonical(receipt).decode()
     check(
         type(logs) is str and len(logs.encode()) <= 65536,
         "LiveSessionLifecycleCoordinatorLogInvalid",
@@ -1968,7 +1995,9 @@ def _coordinator_final(api, journal, pod, *, require_terminal=True):
     return {"result": result, "status": coordinator, "terminated": terminated, "logs": logs}
 
 
-def observe_session_ready(api, journal, *, expected_subject, expected_event_head=None):
+def observe_session_ready(
+    api, journal, *, expected_subject, expected_event_head=None, read_receipt=None
+):
     """Read-only in-flight synchronization barrier, not a terminal/authority fact.
 
     Unlike ObserveSession, do not wait for the bounded observer to finish before
@@ -1992,14 +2021,15 @@ def observe_session_ready(api, journal, *, expected_subject, expected_event_head
     before, before_digest = _target_snapshot(api, journal.target, journal.expected_runtime)
     item = journal.plan[SESSION_INDEX]
     _authority(api, expected_subject, verb="get", item=item)
-    _authority(
-        api,
-        expected_subject,
-        verb="get",
-        resource=("", "pods"),
-        namespace=journal.target["system_namespace"],
-        subresource="log",
-    )
+    if read_receipt is None:
+        _authority(
+            api,
+            expected_subject,
+            verb="get",
+            resource=("", "pods"),
+            namespace=journal.target["system_namespace"],
+            subresource="log",
+        )
 
     def live(pod):
         safe = _safe_response(item, pod)
@@ -2024,7 +2054,12 @@ def observe_session_ready(api, journal, *, expected_subject, expected_event_head
 
     pod = api.request("GET", _path(item))
     active = live(pod)
-    report = _coordinator_final(api, journal, pod, require_terminal=False) if active else None
+    if active and read_receipt is not None:
+        report = _coordinator_final(
+            api, journal, pod, require_terminal=False, read_receipt=read_receipt
+        )
+    else:
+        report = _coordinator_final(api, journal, pod, require_terminal=False) if active else None
     ready = (
         active
         and report is not None

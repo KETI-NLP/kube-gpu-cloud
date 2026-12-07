@@ -135,6 +135,52 @@ class ServingScopeService:
             actor, _ = self.access(u, credential, project_id)
             return scope_view(u, u.serving_scopes.get(actor.tenant_id, project_id, scope_id))
 
+    def installation(self, credential, project_id, scope_id, revision):
+        """Return the approved create plan after the provisioner's initial CREATE was rejected."""
+        with self.uow() as u:
+            actor, _ = self.access(u, credential, project_id)
+            row = u.serving_scopes.get(actor.tenant_id, project_id, scope_id, lock=True)
+            if row["revision"] != revision:
+                raise Problem("RevisionMismatch", 412, "실행 범위 revision이 변경되었습니다.")
+            if (
+                not u.serving_scopes.current_approver(row)
+                or u.credit_management.now() >= row["expires_at"]
+            ):
+                raise Problem(
+                    "ServingScopeApprovalInactive", 409, "유효한 실행 범위 승인이 필요합니다."
+                )
+            objects = sorted(u.serving_scopes.objects(scope_id), key=lambda obj: obj["ordinal"])
+            if (
+                row["state"] != "Failed"
+                or not objects
+                or objects[0]["logical_key"] != "namespace"
+                or objects[0]["error_code"] != "CreateRejected"
+                or any(obj["observed_uid"] is not None for obj in objects)
+                or any(obj["state"] != "Planned" for obj in objects[1:])
+                or u.serving_scopes.active_commands(scope_id)
+            ):
+                raise Problem(
+                    "ServingScopeNotInstallable",
+                    409,
+                    "최초 네임스페이스 생성이 거절된 범위만 설치할 수 있습니다.",
+                )
+            try:
+                verify_stored_plan(row, objects)
+            except ValueError:
+                raise Problem(
+                    "ServingScopePlanChanged", 409, "원래 실행 범위 계획을 확인하세요."
+                ) from None
+            return public(
+                dict(
+                    scope_id=scope_id,
+                    revision=revision,
+                    cluster_uid=row["cluster_uid"],
+                    plan_sha256=row["plan_sha256"],
+                    expires_at=row["expires_at"],
+                    manifests=[obj["desired_body"] for obj in objects],
+                )
+            )
+
     def listing(self, credential, project_id, after=None, limit=50):
         with self.uow() as u:
             actor, _ = self.access(u, credential, project_id)

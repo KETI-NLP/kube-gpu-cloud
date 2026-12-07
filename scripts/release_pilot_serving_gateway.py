@@ -24,6 +24,7 @@ from gpu_platform_contracts.serving_gateway import (  # noqa: E402
     ControlTLSPeer,
     IdentityTLSPeer,
     ServingControlGatewayBindingV2,
+    ServingControllerPeer,
 )
 from gpu_platform_evidence import canonical, digest  # noqa: E402
 from psycopg.conninfo import conninfo_to_dict, make_conninfo  # noqa: E402
@@ -110,7 +111,7 @@ def names(plan):
 
 def validate(plan):
     require(
-        set(plan)
+        set(plan) - {"controller_peer"}
         == {
             "contract",
             "cluster_uid",
@@ -166,6 +167,20 @@ def validate(plan):
             and pin["key"][0] in {"Namespace", "Service", "ConfigMap", "Node"}
         )
         require(str(UUID(pin["uid"])) == pin["uid"])
+    if "controller_peer" in plan:
+        peer = ServingControllerPeer.model_validate(plan["controller_peer"])
+        require(
+            peer.namespace.name
+            not in {
+                namespace,
+                plan["execution_namespace"]["name"],
+                plan["product_namespace"]["name"],
+            }
+        )
+        require(
+            {"key": ["Namespace", "", peer.namespace.name], "uid": str(peer.namespace.uid)}
+            in plan["pins"]
+        )
     require(set(plan["peer_pods"]) == {"database", "identity"})
     for peer in ("database", "identity"):
         pod = plan["peer_pods"][peer]
@@ -188,6 +203,10 @@ def host(address):
 
 
 def bootstrap_policy(plan):
+    sources = [host(plan["frontend_address"])]
+    if "controller_peer" in plan:
+        validate(plan)
+        sources.append(ServingControllerPeer.model_validate(plan["controller_peer"]).network_peer())
     egress = [
         {
             "to": [
@@ -218,7 +237,7 @@ def bootstrap_policy(plan):
             "policyTypes": ["Ingress", "Egress"],
             "ingress": [
                 {
-                    "from": [host(plan["frontend_address"])],
+                    "from": sources,
                     "ports": [{"protocol": "TCP", "port": 8443}],
                 }
             ],
@@ -239,9 +258,9 @@ def process(plan, role):
         restart="Always",
         route_identity="gpu-platform-route",
         database_role=role,
+        control_node=plan["node"]["name"],
     )
     del spec["initContainers"]
-    spec["nodeName"] = plan["node"]["name"]
     selected = sorted(files(role) - {"config.json"})
     spec["volumes"][0] = {
         "name": "private-inputs",
@@ -563,7 +582,7 @@ def initial(plan, role_inputs, api_tls, engine_tls, startup_source):
 
 
 def namespace_reads(plan):
-    """GET only this gateway namespace; a namespaced Role cannot grant this read."""
+    """Grant named namespace reads for the registered gateway and controller peer."""
     validate(plan)
     resource_name = "gateway-namespace-read-" + UUID(plan["gateway_id"]).hex[:12]
     return [
@@ -576,7 +595,12 @@ def namespace_reads(plan):
                 {
                     "apiGroups": [""],
                     "resources": ["namespaces"],
-                    "resourceNames": [plan["namespace"]],
+                    "resourceNames": [plan["namespace"]]
+                    + (
+                        [plan["controller_peer"]["namespace"]["name"]]
+                        if "controller_peer" in plan
+                        else []
+                    ),
                     "verbs": ["get"],
                 }
             ],
@@ -666,6 +690,10 @@ def prepare_inputs(original_data, release_raw, api_tls, engine_ca, plan):
 def binding(plan, namespace, account, api_pod, api_tls, engine_tls):
     chosen = names(plan)
     require(namespace["metadata"]["name"] == plan["namespace"])
+    api_ca = base64.b64decode(api_tls["data"]["ca.crt"], validate=True)
+    api_ca_sha = hashlib.sha256(api_ca).hexdigest()
+    api_secret = api_tls["metadata"].get("name", chosen["tls"])
+    require(api_secret in {chosen["tls"], chosen["tls"] + "-" + api_ca_sha[:12]})
     value = {
         "contract": "user-serving-control-gateway-binding-v2",
         "gateway_id": plan["gateway_id"],
@@ -683,10 +711,14 @@ def binding(plan, namespace, account, api_pod, api_tls, engine_tls):
             "frontend_address": plan["frontend_address"],
             "listen_port": 8443,
             "server_name": "gpu-platform-api." + plan["namespace"] + ".svc.cluster.local",
-            "ca_sha256": hashlib.sha256(base64.b64decode(api_tls["data"]["ca.crt"])).hexdigest(),
-            "tls_secret": {"name": chosen["tls"], "uid": api_tls["metadata"]["uid"]},
+            "ca_sha256": api_ca_sha,
+            "tls_secret": {"name": api_secret, "uid": api_tls["metadata"]["uid"]},
             "tls_resource_version": api_tls["metadata"]["resourceVersion"],
-            **{k: plan[k] for k in ("database", "kubernetes", "identity")},
+            **{
+                k: plan[k]
+                for k in ("database", "kubernetes", "identity", "controller_peer")
+                if k in plan
+            },
         },
     }
     return ServingControlGatewayBindingV2.model_validate(value).model_dump(mode="json")

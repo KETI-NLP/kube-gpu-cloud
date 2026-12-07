@@ -1,0 +1,5 @@
+apiVersion: v2
+name: gpu-platform-session-start-policy
+description: Constrain a batch starter to its two approved node request Pods
+type: application
+version: 0.1.0

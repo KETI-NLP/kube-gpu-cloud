@@ -43,11 +43,16 @@ class ServingIncidentPreNativeService:
         plan = ServingIncidentService.plan(u, d, g, w)
         incident = u.serving_incidents.latest(g["id"])
         custody = u.serving_incidents.custody(g["id"])
-        check(
-            incident is not None
-            and custody is not None
-            and u.serving_incidents.resolution(g["id"]) is None
-        )
+        check(incident is not None and u.serving_incidents.resolution(g["id"]) is None)
+        # Finishing an invocation frees its slot. Its recorded issue still rules
+        # out non-acquisition, including workloads using the stock NVIDIA runtime.
+        if u.serving_invocations.ever_issued(g["id"]):
+            raise Problem(
+                "IncidentHasIssuedInvocation",
+                409,
+                "호출 이력이 있는 그룹은 실행 전 복구 대상이 아닙니다.",
+            )
+        check(custody is not None)
         incident, custody = incident["body"], custody["body"]
         # Distinct closed loss scope; never coerce transport exit0 to terminal.
         check(custody["custody"]["profile"] in {TERMINAL_CUSTODY_PROFILE, LOSS_CUSTODY_PROFILE})
@@ -74,9 +79,7 @@ class ServingIncidentPreNativeService:
             )
             source = candidate["release_source"]
             scope = dict(
-                profile=LOSS_PROFILE
-                if original.get("terminal_status") == "OriginalTerminalLost"
-                else PROFILE,
+                profile=LOSS_PROFILE if "terminal_status" in original else PROFILE,
                 incident_id=incident["id"],
                 request_sha256=digest(incident),
                 plan_sha256=plan["plan_sha256"],
@@ -168,15 +171,19 @@ class ServingIncidentPreNativeService:
             _, d, g, w = UserServingRecoveryService.locked(u, credential, deployment_id)
             row = u.serving_incidents.pre_native_probe(g["id"])
             receipt = row["body"] if row else None
+            reason = {}
             try:
                 inputs = self.inputs(u, d, g, w)
-            except Problem:
+            except Problem as error:
                 inputs = []
+                if error.code == "IncidentHasIssuedInvocation":
+                    reason = {"ineligible_reason": error.code}
             return dict(
                 inputs=inputs,
                 probe=receipt,
                 probe_current=self.current(inputs, receipt),
                 termination_verified=False,
+                **reason,
                 **pending_authority(),
             )
 

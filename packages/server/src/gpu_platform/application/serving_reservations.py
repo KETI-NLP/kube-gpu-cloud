@@ -64,7 +64,13 @@ class ServingReservations:
             }
             wid, _ = u.workloads.create(owner, spec, coordinator="serving-reservation")
             w = u.workloads.get(owner, wid, lock=True)
-            grant = reserve_resources(u, owner, w, spec["limits"]["max_allocated_ms"])
+            grant = reserve_resources(
+                u,
+                owner,
+                w,
+                spec["limits"]["max_allocated_ms"],
+                successor_id=row["id"] if row["profile"] == PROFILE else None,
+            )
             row = u.serving.reserve(row, w, grant)
             response = draft_view(row)
             u.operations.remember(actor, row["project_id"], action, key, digest, response)

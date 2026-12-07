@@ -1,6 +1,7 @@
 """Real temporary S1/files/CAS; root/PID1/unit/cgroup/job positives are TEST."""
 
 import copy
+import hashlib
 import json
 import os
 from concurrent.futures import ThreadPoolExecutor
@@ -9,13 +10,17 @@ from dataclasses import asdict, replace
 from types import SimpleNamespace
 
 import pytest
+from gpu_platform_agent import incident_host_session_stop as host_session
+from gpu_platform_agent import incident_native_retirement as retirement
 from gpu_platform_agent import runtime_gpu_host_runtime as runtime
 from gpu_platform_agent import runtime_node_parent_stop as module
 from gpu_platform_agent import runtime_sandbox_kernel as kernel
 from gpu_platform_agent.nri_s1_install_journal import S1InstallJournal
 from gpu_platform_agent.runtime_gpu_host_plan import GPUHostRecoveryPlan
 from gpu_platform_agent.systemd_private_manager import PrivateSystemdManager
-from gpu_platform_evidence import canonical
+from gpu_platform_evidence import canonical, digest
+from gpu_platform_evidence import incident_host_only_closure as teardown
+from gpu_platform_evidence import incident_pre_native_closure as closure
 from test_runtime_gpu_host_bootstrap import inputs, journal_args, plan
 
 
@@ -198,6 +203,107 @@ def test_exact_empty_node_parent_job_same_S1_not_GPU_return_and_readonly_restart
         assert not reader.host_status()["unknown_request_outcome"]
     finally:
         reader.close()
+
+
+def test_host_session_requires_the_exact_completed_original_parent_stop(ready):
+    s = ready
+    reader = S1InstallJournal(**journal_args(s.value), read_only=True)
+    try:
+        original_head = reader.host_status()["event_head"]
+        with pytest.raises(ValueError):
+            host_session.checked_history(reader, original_head)
+        s.owner.stop()
+        current_head = reader.host_status()["event_head"]
+        with pytest.raises(ValueError):
+            host_session.checked_history(reader, original_head)
+        with pytest.raises(ValueError):
+            host_session.checked_history(s.journal, current_head)
+        receipt = host_session.checked_history(reader, current_head)
+        assert receipt["response"]["job"] == receipt["job"]
+        assert receipt["response"]["result"] == "done"
+    finally:
+        reader.close()
+
+
+def test_central_host_only_replay_on_original_s1(ready):
+    if ready.termination != "original-exit0":
+        pytest.skip("the creator-stop profile is outside the closed 11-event profile")
+    result = ready.owner.stop()
+    raw = (ready.journal.directory / "s1-install.sqlite").read_bytes()
+    scope, events = closure.read_store(raw, host_history=True)
+    head = ready.journal.host_status()["event_head"]
+    assert teardown.replay(events, scope, head) == result["job"]
+    prefix = events[:5]
+    parent, creator = teardown.unanswered_daemon(prefix, scope, prefix[-1][3])
+    assert parent == events[1][1]["response"]
+    assert creator == events[3][1]["response"]
+    with pytest.raises(ValueError):
+        teardown.unanswered_daemon(events[:6], scope, events[5][3])
+    with pytest.raises(ValueError):
+        teardown.unanswered_daemon(prefix, scope, head)
+    seq, body, previous, _ = prefix[-1]
+    forged = dict(body, response={"exit_code": 0})
+    forged_head = digest({"body": forged, "previous_hash": previous})
+    with pytest.raises(ValueError):
+        teardown.unanswered_daemon(
+            [*prefix[:-1], (seq, forged, previous, forged_head)], scope, forged_head
+        )
+    state = dict(
+        event_head=prefix[-1][3],
+        unknown_request_outcome=True,
+        operations={
+            "parent": {"response": parent},
+            "creator": {"response": creator},
+            "daemon": {"response": None},
+        },
+    )
+    marker = {"S1_head": prefix[-1][3]}
+    assert not retirement.state_matches(state, marker)
+    assert retirement.state_matches(state, marker, interrupted=True)
+    with pytest.raises(ValueError):
+        closure.header(raw)
+    for index, key, changed in (
+        (4, "phase", "HostCRIIntent"),
+        (7, "response", {"exit_code": 9}),
+        (10, "response", dict(result["job"], result="timeout")),
+    ):
+        forged = [copy.deepcopy(row[1]) for row in events]
+        forged[index][key] = changed
+        replayed = []
+        prev = "0" * 64
+        for seq, body in enumerate(forged, 1):
+            tail = digest({"body": body, "previous_hash": prev})
+            replayed.append((seq, body, prev, tail))
+            prev = tail
+        with pytest.raises(ValueError):
+            teardown.replay(replayed, scope, prev)
+
+
+def test_host_session_preservation_keeps_bytes_and_rejects_changed_handles(tmp_path, monkeypatch):
+    original = b"SQLite format 3\x00original"
+    path = tmp_path / "s1-install.sqlite"
+    path.write_bytes(original)
+    path.chmod(0o600)
+    intent = {
+        "boot_id": "test-boot",
+        "native_attempt_id": "test-attempt",
+        "S1_head": "a" * 64,
+        "S1_metadata_sha256": hashlib.sha256(original).hexdigest(),
+    }
+    worker = SimpleNamespace(original=SimpleNamespace(sha256="b" * 64))
+    inventory = [{"fd": 32, "inode": 42, "kind": "pidfd"}]
+    monkeypatch.setattr(host_session, "handle_inventory", lambda _: copy.deepcopy(inventory))
+    with host_session.opened(str(tmp_path), directory=True) as directory:
+        host_session.route.save_at(directory, host_session.INTENT, canonical(intent))
+        result = host_session.preserve_evidence(directory, worker, intent, lambda: None)
+        assert result["preserved"] and not result["stop_dispatched"]
+        assert host_session.preserve_evidence(directory, worker, intent, lambda: None) == result
+        inventory[0]["inode"] += 1
+        with pytest.raises(ValueError):
+            host_session.preserve_evidence(directory, worker, intent, lambda: None)
+    assert path.read_bytes() == (tmp_path / host_session.PRESERVED_S1).read_bytes() == original
+    manifest = json.loads((tmp_path / host_session.PRESERVED_HANDLES).read_bytes())
+    assert manifest["handles"][0]["inode"] == 42 and not manifest["settlement_authorized"]
 
 
 @pytest.mark.parametrize(

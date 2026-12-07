@@ -1,0 +1,5 @@
+apiVersion: v2
+name: gpu-platform-central-recovery
+description: Install the host-only incident verifier in an existing platform API
+type: application
+version: 0.1.0

@@ -50,7 +50,7 @@ from test_runtime_kubelet_resources import custody
 from scripts import runtime_first_kubelet as module
 
 
-def test_retire_unstarted_route_requires_observed_exit_and_never_changes_a_started_route(
+def test_retire_unstarted_route_requires_observed_exit_and_denies_missing_frontend_proof(
     driver, monkeypatch
 ):
     owner, _, _ = driver
@@ -70,6 +70,51 @@ def test_retire_unstarted_route_requires_observed_exit_and_never_changes_a_start
     owner.start_attempted = True
     with pytest.raises(ValueError):
         owner.retire_unstarted_route()
+    assert calls == [owner.route_directory]
+
+
+def test_retire_route_after_frontend_exits_before_publication(driver, monkeypatch):
+    from types import SimpleNamespace
+
+    owner, _, _ = driver
+    owner.activation_attempted = owner.start_attempted = True
+    monkeypatch.setattr(owner, "observe_activation", lambda: {"original_process_exited": True})
+    calls = []
+
+    def reject():
+        raise ValueError("FrontendPublicationUncertain")
+
+    monkeypatch.setattr(module, "OriginalKubeletManager", SimpleNamespace)
+    owner.manager = SimpleNamespace(require_exit_before_publication=reject)
+    monkeypatch.setattr(
+        module, "retire", lambda path: calls.append(path) or {"route_leaf_absent": True}
+    )
+    with pytest.raises(ValueError, match="FrontendPublicationUncertain"):
+        owner.retire_unstarted_route()
+    assert not calls
+
+    owner.manager.require_exit_before_publication = lambda: None
+    assert owner.retire_unstarted_route() == {"route_leaf_absent": True}
+    assert calls == [owner.route_directory]
+
+
+def test_stopped_route_can_be_restored_without_a_live_replacement(driver, monkeypatch):
+    from types import SimpleNamespace
+
+    owner, _, _ = driver
+    owner.activation_attempted = owner.start_attempted = True
+    monkeypatch.setattr(owner, "observe_activation", lambda: {"original_process_exited": True})
+    calls = []
+    monkeypatch.setattr(
+        module, "retire", lambda path: calls.append(path) or {"route_leaf_absent": True}
+    )
+    owner.manager = SimpleNamespace(observe=lambda: False)
+    with pytest.raises(ValueError):
+        owner.retire_stopped_route()
+    assert not calls
+
+    owner.manager = SimpleNamespace(observe=lambda: True)
+    assert owner.retire_stopped_route() == {"route_leaf_absent": True}
     assert calls == [owner.route_directory]
 
 
@@ -385,6 +430,33 @@ def test_same_original_observation_and_minimal_restore_are_not_admission(driver,
     value.close()
 
 
+def test_restore_observes_same_pidfd_until_delayed_exit(driver, monkeypatch):
+    value, _, _ = driver
+    monkeypatch.setattr(module, "run", lambda *args, **kwargs: 0)
+    value.activate()
+    calls = []
+    pending = {"signal_intent_durable": True, "original_process_exited": False}
+    exited = pending | {"original_process_exited": True}
+    observations = iter((pending, exited))
+
+    def restore_once(path, handle):
+        calls.append(("signal", path, handle.fd))
+        return pending
+
+    def observe_exit(path, direction, fd):
+        calls.append((direction, path, fd))
+        return next(observations)
+
+    monkeypatch.setattr(module, "restore", restore_once)
+    monkeypatch.setattr(module, "observe", observe_exit)
+    assert value.restore(value.kubelet) == exited
+    assert calls == [
+        (operation, value.route_directory, value.kubelet.fd)
+        for operation in ("signal", "restore", "restore")
+    ]
+    assert not value.restoration_checked
+
+
 def test_actual_handoff_is_required_before_publication(driver, monkeypatch):
     value, _, _ = driver
     monkeypatch.setattr(module, "run", lambda *args, **kwargs: 0)
@@ -498,6 +570,69 @@ def test_start_loss_retains_original_manager_and_never_restarts(driver, monkeypa
     with pytest.raises(ValueError):
         value.close()
     assert value.manager is original and value.stop_frontend() is False
+
+
+def test_uncertain_preface_write_does_not_repeat_start_and_allows_original_restore(
+    driver, monkeypatch
+):
+    from gpu_platform_agent import runtime_kubelet_images
+
+    original, _, construct = driver
+
+    class TESTImage:
+        state = "ready"
+        parent_identity = original.custody.actor
+
+        def current(self):
+            pass
+
+    class TESTHandoff:
+        def __init__(self, *_):
+            pass
+
+        def bind(self, *_):
+            pass
+
+        def current(self):
+            pass
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr(runtime_kubelet_images, "PreparedKubeletChild", TESTImage)
+    owner = construct(image_child=TESTImage())
+    monkeypatch.setattr(module, "run", lambda *_a, **_kw: 0)
+    owner.activate()
+    monkeypatch.setattr(module, "OriginalKubeletRouteHandoff", TESTHandoff)
+    monkeypatch.setattr(
+        module, "OriginalKubeletManager", lambda *_a, **_kw: pytest.fail("launched a manager")
+    )
+    held = owner.kubelet
+    writes = []
+
+    def partial_write(listener, kubelet):
+        assert listener is owner.route_listener.socket and kubelet is held
+        writes.append(kubelet.fd)
+        raise OSError("TEST unknown transport write result")
+
+    monkeypatch.setattr(module, "accept_startup_connection", partial_write)
+    try:
+        with pytest.raises(OSError, match="unknown transport write result"):
+            owner.start(held)
+        assert owner.start_attempted and owner.fresh is held and owner.manager is None
+        with pytest.raises(ValueError):
+            owner.start(held)
+        assert writes == [held.fd]
+        assert owner.stop_frontend()
+        monkeypatch.setattr(owner, "observe_activation", lambda: {"original_process_exited": True})
+        monkeypatch.setattr(module, "retire", lambda path: {"retired": path})
+        assert owner.retire_unstarted_route() == {"retired": owner.route_directory}
+        monkeypatch.setattr(module, "restore", lambda _path, held: {"restore": held.fd})
+        assert owner.restore(held) == {"restore": held.fd}
+    finally:
+        monkeypatch.setattr(module, "check_ready", lambda *_args: {})
+        owner.restored_ready(object(), held)
+        owner.close()
 
 
 @pytest.mark.parametrize("lost", [False, True])

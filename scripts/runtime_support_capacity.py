@@ -95,7 +95,7 @@ def _text(value):
     return format(value.normalize(), "f")
 
 
-def portfolio(holders):
+def portfolio(holders, *, collector_spec=None):
     """All permitted source-stage/session/publisher phases; no fake Group IDs."""
     from scripts.render_live_observation_publisher import capacity_spec as publisher_spec
     from scripts.render_nri_s1_live_session import capacity_specs as nri_specs
@@ -111,6 +111,12 @@ def portfolio(holders):
     stage, session, publisher = (
         pod_usage(p) for p in (templates["stage"], templates["session"], publisher_spec())
     )
+    # The DRA export Jobs run one at a time, but may overlap either node's
+    # observer/publisher. Use the rendered Job's Pod resources, including init.
+    collector = projection(collector_spec) if collector_spec is not None else None
+    fixed = list(usage.values())
+    if collector is not None:
+        fixed.append(pod_usage(collector))
     phases = {
         "absent": [],
         "stage": [stage],
@@ -120,7 +126,7 @@ def portfolio(holders):
     rows = []
     nodes = sorted(holders)
     for values in itertools.product(phases, repeat=2):
-        total = _sum([*usage.values(), *(u for p in values for u in phases[p])])
+        total = _sum([*fixed, *(u for p in values for u in phases[p])])
         rows.append(
             dict(
                 phases=dict(zip(nodes, values, strict=True)),
@@ -128,7 +134,7 @@ def portfolio(holders):
             )
         )
     maximum = {k: _text(max(Decimal(r["usage"][k]) for r in rows)) for k in KEYS}
-    return dict(
+    plan = dict(
         profile=PROFILE,
         namespace=next(iter(namespaces)),
         holders=json.loads(canonical(holders)),
@@ -137,11 +143,14 @@ def portfolio(holders):
         snapshot_is_not_reservation=True,
         admission_or_GPU_or_accounting_authority=False,
     )
+    if collector is not None:
+        plan["collector_spec"] = collector
+    return plan
 
 
 def assess(plan, quota, *, held=None):
     """Current aggregate plus remaining plan. Never subtract an unknown Pod."""
-    check(plan == portfolio(plan["holders"]))
+    check(plan == portfolio(plan["holders"], collector_spec=plan.get("collector_spec")))
     check(quota.get("apiVersion") == "v1" and quota.get("kind") == "ResourceQuota")
     check(
         quota["metadata"]["namespace"] == plan["namespace"]
@@ -223,7 +232,8 @@ class OriginalSupportCapacity:
     def __init__(self, plan, originals, read_state, namespace_uid, quota_uid):
         from scripts.runtime_installer_transport import OriginalInstallerTransport
 
-        check(plan == portfolio(plan["holders"]) and set(originals) == set(plan["holders"]))
+        check(plan == portfolio(plan["holders"], collector_spec=plan.get("collector_spec")))
+        check(set(originals) == set(plan["holders"]))
         check(
             all(type(p) is OriginalInstallerTransport for p in originals.values())
             and callable(read_state)

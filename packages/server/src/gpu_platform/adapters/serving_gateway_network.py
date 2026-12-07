@@ -78,9 +78,16 @@ def policies(group, binding, *, gateway_name, client_name, dns_pod_labels):
             ip = ip_address(str(address))
             return {"ipBlock": {"cidr": f"{ip}/{ip.max_prefixlen}"}}
 
+        sources = [host(c.frontend_address)]
+        if isinstance(b, ServingControlGatewayBindingV2) and c.controller_peer:
+            peer = c.controller_peer
+            require(str(peer.deployment_id) == str(group.get("deployment_id")))
+            require(str(peer.scope_id) == str(group["binding"].get("scope_id")))
+            require(peer.namespace.name not in (ns, b.namespace.name))
+            sources.append(peer.network_peer())
         client_policy["spec"]["ingress"] = [
             {
-                "from": [host(c.frontend_address)],
+                "from": sources,
                 "ports": [{"protocol": "TCP", "port": c.listen_port}],
             }
         ]
@@ -117,6 +124,15 @@ def check_gateway(get, group):
         return obj
 
     base = "/api/v1/namespaces/" + b.namespace.name
+    if isinstance(b, ServingControlGatewayBindingV2) and b.control_plane.controller_peer:
+        peer = b.control_plane.controller_peer
+        require(str(peer.deployment_id) == str(group.get("deployment_id")))
+        require(str(peer.scope_id) == str(group["binding"].get("scope_id")))
+        require(peer.namespace.name not in (ns, b.namespace.name))
+        controller_ns = pinned(
+            "/api/v1/namespaces/" + peer.namespace.name, peer.namespace, "Namespace"
+        )
+        require(controller_ns.get("status", {}).get("phase") == "Active")
     gateway_ns = pinned(base, b.namespace, "Namespace")
     require(
         gateway_ns.get("status", {}).get("phase") == "Active"

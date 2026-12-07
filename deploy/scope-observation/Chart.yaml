@@ -1,0 +1,4 @@
+apiVersion: v2
+name: gpu-platform-scope-observation
+version: 0.1.0
+description: Allow the existing scope worker to read the objects of one installed scope

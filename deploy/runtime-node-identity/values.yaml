@@ -8,5 +8,11 @@ workloadNamespaceUID: ""
 nodes: {}
 
 s1Reader: ""
+s1Attempts: {}
 
 preparation: {}
+originalStart: {}
+startDelivery: {}
+retainedAccounts: {}
+defaultRuntimeStart: false
+refreshIdentity: false

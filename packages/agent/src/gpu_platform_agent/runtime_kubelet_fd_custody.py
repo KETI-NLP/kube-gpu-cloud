@@ -20,20 +20,32 @@ from gpu_platform_evidence.node_observation import sha, shape, uuid
 
 from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle, socket_peer_handle
 from gpu_platform_agent.runtime_cri_transport import receive, send
+from gpu_platform_agent.runtime_failure_diagnostic import (
+    failure_diagnostic,
+    validate_failure_diagnostic,
+)
 from gpu_platform_agent.runtime_gpu_host_plan import identity
 from gpu_platform_agent.runtime_host_owned_command import _Custody
-from gpu_platform_agent.runtime_kubelet_frontend import primary_pin
+from gpu_platform_agent.runtime_kubelet_frontend import primary_pin, primary_socket_pins
 from gpu_platform_agent.runtime_sandbox_rpc import DaemonGRPCSocketPin
 from gpu_platform_agent.scoped_runc import DirectoryPin, opened, path_parts
 
 PROFILE = "gpu-platform-original-frontend-resource-custody/v1"
 METADATA_PROFILE = "gpu-platform-original-frontend-metadata/v1"
+REJECTION_PROFILE = "gpu-platform-original-frontend-startup-rejected/v1"
 LIMIT = 16384
+STARTUP_WIRE_TIMEOUT = 20
 
 
 def check(value):
     if not value:
         raise ValueError("RuntimeOriginalFrontendCustodyRejected")
+
+
+class OriginalFrontendStartupRejected(ValueError):
+    def __init__(self, diagnostic):
+        super().__init__("RuntimeOriginalKubeletStartupRejected")
+        self.diagnostic = validate_failure_diagnostic(diagnostic)
 
 
 def metadata_summary_valid(value):
@@ -101,7 +113,7 @@ def authenticated(channel, held):
 
 
 @contextmanager
-def bounded_wire(channel):
+def bounded_wire(channel, *, timeout=5):
     # Exclusively used publication wire, never listener/primary. Reconstruct
     # a dup wrapper's Python timeout metadata without changing its actual OFD.
     flags = fcntl.fcntl(channel.fileno(), fcntl.F_GETFL)
@@ -110,7 +122,7 @@ def bounded_wire(channel):
         channel.setblocking(False)
         previous = 0.0
     try:
-        channel.settimeout(5)
+        channel.settimeout(timeout)
         yield
     finally:
         channel.settimeout(previous)
@@ -126,9 +138,7 @@ def resource_record(resources):
     primary = resources.primary
     peer = primary_pin(primary)[-1]
     path = primary[0].getpeername()
-    path_parts(path)
-    parent = DirectoryPin.capture(path.rsplit("/", 1)[0])
-    leaf = DaemonGRPCSocketPin.capture(path, parent)
+    parent, leaf = primary_socket_pins(path)
     # Descriptor numbers are process-local: NEVER serialized as receiver FDs.
     record = dict(
         kubelet=dict(identity=value["kubelet"]["identity"]),
@@ -141,7 +151,18 @@ def resource_record(resources):
     return json.loads(canonical(record))
 
 
-def publish_resources(resources, custody, channel, manager):
+def publish_startup_rejection(channel, manager, error):
+    """Report failure before the original child has attempted any FD publication."""
+    diagnostic = failure_diagnostic(error)
+    with bounded_wire(channel):
+        authenticated(channel, manager)
+        send(channel, dict(profile=REJECTION_PROFILE, failure=diagnostic), LIMIT)
+        with receive(channel, LIMIT) as (answer, fds):
+            check(not fds and answer == {"rejection_received": digest(diagnostic)})
+        authenticated(channel, manager)
+
+
+def publish_resources(resources, custody, channel, manager, *, before_send=None):
     """One send/ACK, no creation or permission authority in either direction."""
     check(type(custody) is _Custody and resources.custody is custody)
     custody.current()
@@ -149,9 +170,11 @@ def publish_resources(resources, custody, channel, manager):
     record = resource_record(resources)
     nonce = str(uuid4())
     query = dict(profile=PROFILE, nonce=nonce, resources=record)
-    with bounded_wire(channel):
+    with bounded_wire(channel, timeout=STARTUP_WIRE_TIMEOUT):
         custody.current()
         authenticated(channel, manager)
+        if before_send is not None:
+            before_send()
         send(
             channel,
             query,
@@ -205,12 +228,9 @@ class RetainedFrontendResources:
             check(identity(record["primary_origin"]["identity"]) == peer)
             origin = record["primary_origin"]
             check(origin["path"] == primary[0].getpeername())
-            origin_parent = DirectoryPin.capture(origin["path"].rsplit("/", 1)[0])
+            origin_parent, origin_leaf = primary_socket_pins(origin["path"])
             check(origin["parent_pin"] == asdict(origin_parent))
-            check(
-                origin["socket_pin"]
-                == asdict(DaemonGRPCSocketPin.capture(origin["path"], origin_parent))
-            )
+            check(origin["socket_pin"] == asdict(origin_leaf))
             check(record["listener"]["path"] == path)
             check(record["listener"]["parent_pin"] == asdict(parent_pin))
             info = os.fstat(fds[0])
@@ -273,12 +293,10 @@ class RetainedFrontendResources:
             parent.matches(fd)
             DaemonGRPCSocketPin(**r["socket_pin"]).matches(fd, path.rsplit("/", 1)[1])
         origin = self.record["primary_origin"]
-        path_parts(origin["path"])
-        with opened(origin["path"].rsplit("/", 1)[0], directory=True) as fd:
-            DirectoryPin(**origin["parent_pin"]).matches(fd)
-            DaemonGRPCSocketPin(**origin["socket_pin"]).matches(
-                fd, origin["path"].rsplit("/", 1)[1]
-            )
+        check(
+            primary_socket_pins(origin["path"])
+            == (DirectoryPin(**origin["parent_pin"]), DaemonGRPCSocketPin(**origin["socket_pin"]))
+        )
         self.custody.current()
 
     def inherited(self):
@@ -323,8 +341,17 @@ class OriginalFrontendCustodian:
             self.attempted = True  # Before receiving: uncertain publication never retries.
             self.custody.current()
             authenticated(channel, self.publisher)
-            with bounded_wire(channel):
+            # The connected child still checks host entry, TLS identity and
+            # original descriptors before sending the one initial packet.
+            with bounded_wire(channel, timeout=STARTUP_WIRE_TIMEOUT):
                 with receive(channel, LIMIT) as (value, fds):
+                    if value.get("profile") == REJECTION_PROFILE:
+                        shape(value, "profile failure")
+                        check(not fds)
+                        rejected = OriginalFrontendStartupRejected(value["failure"])
+                        authenticated(channel, self.publisher)
+                        send(channel, {"rejection_received": digest(rejected.diagnostic)}, LIMIT)
+                        raise rejected
                     shape(value, "profile nonce resources")
                     check(value["profile"] == PROFILE)
                     uuid(value["nonce"])

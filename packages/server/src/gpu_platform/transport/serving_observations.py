@@ -106,6 +106,30 @@ def register_serving_observations(app, service, run, token, key):
             )
         )
 
+    @app.get(path + ":candidate")
+    def live_candidate(
+        deployment_id: UUID,
+        group_id: UUID,
+        lws_uid: UUID,
+        pod_uid: UUID,
+        boot_id: UUID,
+        rank: int = Query(ge=0, le=1),
+        container_id: str = Query(pattern=r"^[a-f0-9]{64}$"),
+        authorization: str | None = Header(None),
+    ):
+        return run(
+            lambda: manager.live_candidate(
+                token(authorization),
+                deployment_id,
+                group_id,
+                lws_uid,
+                rank,
+                pod_uid,
+                container_id,
+                boot_id,
+            )
+        )
+
     @app.get(path, response_model=ServingObservationLinkPage)
     def page(
         deployment_id: UUID,

@@ -183,6 +183,7 @@ source = { editable = "packages/cli" }
 dependencies = [
     { name = "gpu-platform-client" },
     { name = "gpu-platform-contracts" },
+    { name = "gpu-platform-evidence" },
     { name = "pydantic" },
     { name = "typer" },
 ]
@@ -191,6 +192,7 @@ dependencies = [
 requires-dist = [
     { name = "gpu-platform-client", editable = "packages/client" },
     { name = "gpu-platform-contracts", editable = "packages/contracts" },
+    { name = "gpu-platform-evidence", editable = "packages/evidence" },
     { name = "pydantic", specifier = ">=2.12,<3" },
     { name = "typer", specifier = ">=0.21,<1" },
 ]

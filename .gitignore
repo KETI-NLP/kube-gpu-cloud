@@ -13,5 +13,6 @@ build/
 .env.*
 !*.example
 *kubeconfig*
+.kube/
 test_cluster.yaml
 kube_config.yaml

@@ -5,7 +5,10 @@ from gpu_platform_contracts.incident_custody import IncidentCustodyInput
 from gpu_platform_contracts.serving_drain import ServingDrainInput
 from gpu_platform_contracts.serving_gateway import ServingRoute
 from gpu_platform_contracts.serving_incidents import (
+    ServingCpuReuseInput,
+    ServingGpuQuotaReleaseInput,
     ServingIncidentInput,
+    ServingIncidentReadmitInput,
     ServingIncidentReplanInput,
     ServingIncidentResolveInput,
 )
@@ -18,6 +21,7 @@ from gpu_platform_contracts.user_invocations import UserInvocationInput
 
 from gpu_platform.application.serving_drains import ServingDrainService
 from gpu_platform.application.serving_incident_custody import ServingIncidentCustodyService
+from gpu_platform.application.serving_incident_device_epoch import DeviceEpochService
 from gpu_platform.application.serving_incident_resolution import ServingIncidentResolutionService
 from gpu_platform.application.serving_incidents import ServingIncidentService
 from gpu_platform.application.user_invocations import UserBackendService, UserInvocationService
@@ -52,6 +56,86 @@ def register_user_serving(app, service, run, token, key, catalog):
     ):
         return run(
             lambda: ServingIncidentCustodyService(service.uow).retain(
+                token(authorization),
+                deployment_id,
+                body.model_dump(mode="json"),
+                revision_header(if_match),
+                key(idempotency_key),
+            )
+        )
+
+    @app.get(path + "/incident/device-epochs")
+    def device_epochs(deployment_id: UUID, authorization: str | None = Header(default=None)):
+        return run(
+            lambda: DeviceEpochService(service.uow, catalog).read(
+                token(authorization), deployment_id
+            )
+        )
+
+    @app.post(path + "/incident/device-epochs")
+    def retain_device_epoch(
+        deployment_id: UUID, body: dict, authorization: str | None = Header(default=None)
+    ):
+        return run(
+            lambda: DeviceEpochService(service.uow, catalog).retain(
+                token(authorization), deployment_id, body
+            )
+        )
+
+    @app.get(path + "/incident/readmission")
+    def readmission(deployment_id: UUID, authorization: str | None = Header(default=None)):
+        return run(
+            lambda: ServingIncidentResolutionService(service.uow, catalog).read_readmission(
+                token(authorization), deployment_id
+            )
+        )
+
+    @app.post(path + "/incident:readmit")
+    def readmit_incident(
+        deployment_id: UUID,
+        body: ServingIncidentReadmitInput,
+        authorization: str | None = Header(default=None),
+        idempotency_key: str | None = Header(default=None),
+        if_match: str | None = Header(default=None),
+    ):
+        return run(
+            lambda: ServingIncidentResolutionService(service.uow, catalog).readmit(
+                token(authorization),
+                deployment_id,
+                body.model_dump(mode="json"),
+                revision_header(if_match),
+                key(idempotency_key),
+            )
+        )
+
+    @app.post(path + "/incident:release-gpu-quota")
+    def release_incident_gpu_quota(
+        deployment_id: UUID,
+        body: ServingGpuQuotaReleaseInput,
+        authorization: str | None = Header(default=None),
+        idempotency_key: str | None = Header(default=None),
+        if_match: str | None = Header(default=None),
+    ):
+        return run(
+            lambda: ServingIncidentResolutionService(service.uow, catalog).release_gpu_quota(
+                token(authorization),
+                deployment_id,
+                body.model_dump(mode="json"),
+                revision_header(if_match),
+                key(idempotency_key),
+            )
+        )
+
+    @app.post(path + "/incident:approve-cpu-reuse")
+    def approve_incident_cpu_reuse(
+        deployment_id: UUID,
+        body: ServingCpuReuseInput,
+        authorization: str | None = Header(default=None),
+        idempotency_key: str | None = Header(default=None),
+        if_match: str | None = Header(default=None),
+    ):
+        return run(
+            lambda: ServingIncidentResolutionService(service.uow, catalog).approve_cpu_reuse(
                 token(authorization),
                 deployment_id,
                 body.model_dump(mode="json"),

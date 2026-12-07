@@ -2,10 +2,12 @@
 
 import json
 from datetime import UTC
+from typing import Any
 from uuid import uuid4
 
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.allocation_authority import registration, verify
+from gpu_platform_evidence.dra_claim import same_opening, verified_proof
 from psycopg.types.json import Jsonb
 
 from gpu_platform.domain.models import Problem
@@ -22,6 +24,26 @@ class AllocationAuthority:
     def register(self, registered, token_hash, expected, actor=None, project_id=None):
         registration(registered)
         r = registered["registration"]
+        binding = registered.get("serving_scope")
+        if binding and (
+            actor is None
+            or not self.c.execute(
+                """SELECT 1 FROM control.serving_deployments d JOIN control.user_serving_scopes s
+                   ON s.tenant_id=d.tenant_id AND s.project_id=d.project_id
+                   WHERE d.id=%s AND s.id=%s AND d.tenant_id=%s AND d.project_id=%s
+                   AND d.state='Draft' AND d.profile='user-lws-v1' AND s.state='Ready'
+                   AND s.plan->>'contract'='user-serving-scope-plan-dra-v1' AND s.expires_at>clock_timestamp()
+                   AND s.cluster_uid=%s FOR SHARE OF d,s""",
+                (
+                    binding["deployment_id"],
+                    binding["scope_id"],
+                    actor.tenant_id,
+                    project_id,
+                    r["scope"]["cluster_uid"],
+                ),
+            ).fetchone()
+        ):
+            _problem("DRARegistrationScopeChanged")
         self.c.execute("SELECT pg_advisory_xact_lock(681954059)")
         old = self.c.execute(
             "SELECT * FROM control.allocation_authority_sources WHERE id=%s FOR UPDATE",
@@ -33,6 +55,8 @@ class AllocationAuthority:
                     _problem("SourceCustodyMismatch", 404)
             elif old["tenant_id"] != actor.tenant_id or old["project_id"] != project_id:
                 _problem("SourceCustodyMismatch", 404)
+        if old and old["body"].get("serving_scope") != binding:
+            _problem("DRARegistrationScopeChanged")
         if (old["revision"] if old else 0) != expected or r["revision"] != expected + 1:
             _problem("RevisionMismatch", 412)
         if old and (
@@ -167,6 +191,28 @@ class AllocationAuthority:
     def append(self, source, envelope):
         value = verify(envelope, source["body"])
         sid, seq = value["session_id"], value["sequence"]
+        binding = source["body"].get("serving_scope")
+        if binding:
+            allocation = value["allocation"]
+            if not self.c.execute(
+                """SELECT 1 FROM control.serving_groups WHERE id=%s AND attempt_id=%s
+                   AND tenant_id=%s AND project_id=%s AND deployment_id=%s
+                   AND binding->'user_runtime'->>'scope_id'=%s
+                   AND binding->'user_runtime'->'scope_resource_budget'->'claim_template'->>'uid' IS NOT NULL
+                   AND binding->'user_runtime'->>'cluster_uid'=%s
+                   AND binding->'user_runtime'->'nodes' @> %s""",
+                (
+                    allocation["group_id"],
+                    allocation["attempt_id"],
+                    source["tenant_id"],
+                    source["project_id"],
+                    binding["deployment_id"],
+                    binding["scope_id"],
+                    source["body"]["registration"]["scope"]["cluster_uid"],
+                    Jsonb([dict(rank=allocation["rank"], uid=allocation["node_uid"])]),
+                ),
+            ).fetchone():
+                _problem("DRARegistrationScopeChanged")
         if not self.c.execute(
             "SELECT 1 FROM control.allocation_authority_sessions WHERE id=%s", (sid,)
         ).fetchone():
@@ -237,6 +283,16 @@ class AllocationAuthority:
                 (sid,),
             )
             return receipt
+        if "dra" in value and seq == 2:
+            prior = self.c.execute(
+                "SELECT raw FROM control.allocation_authority_snapshots WHERE session_id=%s AND sequence=1",
+                (sid,),
+            ).fetchone()
+            if not prior or session["head_sequence"] != 1 or session["conflict"]:
+                _problem("DRAOriginalOpeningRequired")
+            opening = json.loads(bytes(prior["raw"]))
+            if not same_opening(opening, value):
+                _problem("DRAOriginalOpeningChanged")
         head, head_hash, conflict = (
             session["head_sequence"],
             session["head_hash"],
@@ -290,6 +346,18 @@ class AllocationAuthority:
         return receipt
 
     def current(self, group, *, lock=False):
+        return [allocation for allocation, _ in self._verified_heads(group, lock=lock)]
+
+    def project_heads(self, group, *, lock=False):
+        """Verified allocations and signed observation times in the project's custody."""
+        return self._verified_heads(group, project_only=True, lock=lock)
+
+    def _verified_heads(self, group, *, lock=False, project_only=False):
+        params = [group["id"], group["attempt_id"]]
+        custody = ""
+        if project_only:
+            custody = " AND a.tenant_id=%s AND a.project_id=%s"
+            params.extend((group["tenant_id"], group["project_id"]))
         rows = self.c.execute(
             """SELECT x.*,s.head_sequence,s.head_hash,s.maximum_sequence,s.conflict,
             a.id source_id,a.epoch source_epoch,a.revision source_revision,a.revoked,
@@ -301,12 +369,15 @@ class AllocationAuthority:
               ON r.source_id=s.source_id AND r.epoch=s.epoch
             WHERE x.group_id=%s AND x.attempt_id=%s AND x.sequence=s.head_sequence
               AND s.maximum_sequence=s.head_sequence AND NOT s.conflict AND NOT a.revoked
-              AND x.receipt->>'decision'='Accepted'
-            ORDER BY x.rank,x.session_id"""
+              AND x.receipt->>'decision'='Accepted'"""
+            + custody
+            + " ORDER BY x.rank,x.session_id"
             + (" FOR SHARE OF s,a" if lock else ""),
-            (group["id"], group["attempt_id"]),
+            params,
         ).fetchall()
         result = []
+        runtime = (group.get("binding") or {}).get("user_runtime") or {}
+        dra_required = bool((runtime.get("scope_resource_budget") or {}).get("claim_template"))
         for row in rows:
             envelope = json.loads(bytes(row["envelope"]))
             value = verify(envelope, row["source_body"])
@@ -330,11 +401,145 @@ class AllocationAuthority:
                 or receipt["execution_enabled"] is not False
             ):
                 _problem("AllocationAuthorityReceiptChanged")
+            if dra_required != ("dra" in value):
+                continue
             source = row["source_body"]["registration"]
             allocation = value["allocation"]
             result.append(
+                (
+                    {
+                        **allocation,
+                        "source": {
+                            "source_id": source["source_id"],
+                            "epoch": source["epoch"],
+                            "revision": source["revision"],
+                            "profile": source["profile"],
+                            "principal": source["principal"],
+                            "public_key": source["public_key"],
+                            "authority_binding": source["authority_binding"],
+                            "capabilities": source["capabilities"],
+                            "current": True,
+                            "revoked": False,
+                            "scope": source["scope"],
+                            "created_at": row["registered_at"].astimezone(UTC).isoformat(),
+                        },
+                        "raw": {
+                            "source_id": source["source_id"],
+                            "source_epoch": source["epoch"],
+                            "source_revision": source["revision"],
+                            "registration_digest": digest(row["source_body"]),
+                            "session_id": value["session_id"],
+                            "sequence": value["sequence"],
+                            "raw_hash": digest(value),
+                            "envelope_hash": digest(envelope),
+                            "head_hash": row["head_hash"],
+                            "receipt_hash": digest(receipt),
+                            "decision": receipt["decision"],
+                            "signature_verified": True,
+                            "current_head": True,
+                        },
+                    },
+                    value["observed_at"],
+                )
+            )
+        return result
+
+    def has_group_snapshots(self, group_id) -> bool:
+        row = self.c.execute(
+            """SELECT 1 FROM control.allocation_authority_snapshots
+               WHERE group_id=%s LIMIT 1""",
+            (group_id,),
+        ).fetchone()
+        return row is not None
+
+    def dra_closed_returns(self, group, *, lock=False):
+        """Re-verify DRA opening (seq=1) and signed Unprepare terminal (seq=2) snapshots."""
+        runtime = (group.get("binding") or {}).get("user_runtime") or {}
+        scope_id = runtime.get("scope_id")
+        if not scope_id or not (runtime.get("scope_resource_budget") or {}).get("claim_template"):
+            return []
+        rows = self.c.execute(
+            """SELECT x.*,s.head_sequence,s.head_hash,s.maximum_sequence,s.conflict,
+            a.id source_id,a.epoch source_epoch,a.revision source_revision,a.revoked,
+            a.body source_body,r.registered_at
+            FROM control.allocation_authority_snapshots x
+            JOIN control.allocation_authority_sessions s ON s.id=x.session_id
+            JOIN control.allocation_authority_sources a ON a.id=s.source_id AND a.epoch=s.epoch
+            JOIN control.allocation_authority_registrations r
+              ON r.source_id=s.source_id AND r.epoch=s.epoch
+            WHERE x.group_id=%s AND x.attempt_id=%s AND a.tenant_id=%s AND a.project_id=%s
+              AND s.head_sequence=2 AND s.maximum_sequence=2 AND NOT s.conflict AND NOT a.revoked
+              AND x.sequence IN (1, 2) AND x.receipt->>'decision'='Accepted'
+            ORDER BY x.rank,x.session_id,x.sequence"""
+            + (" FOR SHARE OF s,a" if lock else ""),
+            (group["id"], group["attempt_id"], group["tenant_id"], group["project_id"]),
+        ).fetchall()
+        by_session: dict[Any, list[dict[str, Any]]] = {}
+        for row in rows:
+            by_session.setdefault(row["session_id"], []).append(row)
+        expected_scope = {"scope_id": str(scope_id), "deployment_id": str(group["deployment_id"])}
+        result = []
+        for session_rows in by_session.values():
+            if [r["sequence"] for r in session_rows] != [1, 2]:
+                continue
+            verified: list[Any] = []
+            for row in session_rows:
+                source_body = row["source_body"]
+                if source_body.get("serving_scope") != expected_scope:
+                    verified = []
+                    break
+                envelope = json.loads(bytes(row["envelope"]))
+                value = verify(envelope, source_body)
+                receipt = row["receipt"]
+                if (
+                    bytes(row["envelope"]) != canonical(envelope)
+                    or bytes(row["raw"]) != canonical(value)
+                    or row["snapshot_hash"] != digest(value)
+                    or receipt["decision"] != "Accepted"
+                    or receipt["snapshot_hash"] != row["snapshot_hash"]
+                    or receipt["envelope_hash"] != digest(envelope)
+                    or receipt["source_id"] != str(row["source_id"])
+                    or receipt["epoch"] != str(row["source_epoch"])
+                    or receipt["registration_revision"] != source_body["registration"]["revision"]
+                    or receipt["registration_digest"] != digest(source_body)
+                    or "dra" not in value
+                ):
+                    _problem("AllocationAuthorityReceiptChanged")
+                verified.append((row, envelope, value, receipt))
+            if len(verified) != 2:
+                continue
+            (_, _, opening, _), (term_row, term_env, terminal, term_receipt) = verified
+            if (
+                not same_opening(opening, terminal)
+                or terminal["session_id"] != opening["session_id"]
+                or term_row["head_hash"] != term_row["snapshot_hash"]
+            ):
+                _problem("DRAOriginalOpeningChanged")
+            source_body = term_row["source_body"]
+            source = source_body["registration"]
+            dra_key = source_body.get("dra_public_key")
+            identity = terminal["dra"]["identity"]
+            verified_proof(terminal["dra"], identity, dra_key, closed=True)
+            allocation = terminal["allocation"]
+            if allocation.get("ended_at") is None:
+                continue
+            result.append(
                 {
-                    **allocation,
+                    "rank": allocation["rank"],
+                    "node_uid": allocation["node_uid"],
+                    "boot_id": allocation["boot_id"],
+                    "pod_uid": allocation["pod_uid"],
+                    "container_id": allocation["container_id"],
+                    "claim_uid": identity["claimUID"],
+                    "device_uuid": identity["deviceUUID"],
+                    "started_at": allocation["started_at"],
+                    "ended_at": allocation["ended_at"],
+                    "observed_at": terminal["observed_at"],
+                    "session_id": terminal["session_id"],
+                    "sequence": terminal["sequence"],
+                    "opening_hash": digest(opening),
+                    "terminal_hash": digest(terminal),
+                    "dra_public_key": dra_key,
                     "source": {
                         "source_id": source["source_id"],
                         "epoch": source["epoch"],
@@ -347,20 +552,20 @@ class AllocationAuthority:
                         "current": True,
                         "revoked": False,
                         "scope": source["scope"],
-                        "created_at": row["registered_at"].astimezone(UTC).isoformat(),
+                        "created_at": term_row["registered_at"].astimezone(UTC).isoformat(),
                     },
                     "raw": {
                         "source_id": source["source_id"],
                         "source_epoch": source["epoch"],
                         "source_revision": source["revision"],
-                        "registration_digest": digest(row["source_body"]),
-                        "session_id": value["session_id"],
-                        "sequence": value["sequence"],
-                        "raw_hash": digest(value),
-                        "envelope_hash": digest(envelope),
-                        "head_hash": row["head_hash"],
-                        "receipt_hash": digest(receipt),
-                        "decision": receipt["decision"],
+                        "registration_digest": digest(source_body),
+                        "session_id": terminal["session_id"],
+                        "sequence": terminal["sequence"],
+                        "raw_hash": digest(terminal),
+                        "envelope_hash": digest(term_env),
+                        "head_hash": term_row["head_hash"],
+                        "receipt_hash": digest(term_receipt),
+                        "decision": term_receipt["decision"],
                         "signature_verified": True,
                         "current_head": True,
                     },

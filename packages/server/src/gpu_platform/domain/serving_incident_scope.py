@@ -12,6 +12,12 @@ def registered_scope(group, rows, gpu_count):
     active: dict[str, dict[str, list]] = {"allocation": {}, "release": {}}
     for kind in ("allocation", "release"):
         for row in rows[kind]:
+            source_scope = row["body"].get("serving_scope")
+            if source_scope and source_scope != {
+                "deployment_id": str(group["deployment_id"]),
+                "scope_id": runtime.get("scope_id"),
+            }:
+                continue
             registration = row["body"]["registration"]
             pin = dict(
                 source_id=str(row["id"]),
@@ -26,6 +32,11 @@ def registered_scope(group, rows, gpu_count):
     candidates, reasons = [], []
     for node in nodes:
         pairs = [active[kind].get(str(node["uid"]), []) for kind in ("allocation", "release")]
+        # A deployment-specific DRA source is the allocation authority for its scoped
+        # claim. Retain all heads for review; ambiguity among scoped sources fails closed.
+        scoped = [pair for pair in pairs[0] if pair[0]["body"].get("serving_scope")]
+        if scoped:
+            pairs[0] = scoped
         reason = None
         if any(len(values) != 1 for values in pairs):
             reason = "ExactlyOneCurrentSourcePairRequired"

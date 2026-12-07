@@ -1,0 +1,4 @@
+apiVersion: v2
+name: runtime-compact-observer
+version: 0.1.0
+description: Start a node observer with its publisher after source staging.

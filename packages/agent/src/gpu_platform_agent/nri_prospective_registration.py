@@ -10,6 +10,7 @@ import argparse
 import json
 import re
 import sys
+from uuid import UUID, uuid5
 
 from gpu_platform_evidence import canonical
 
@@ -311,8 +312,19 @@ def current_scheduled_lws_snapshot(
     )
 
 
+def compact_install_ids(request_uid, node_uid):
+    """Public names for one node of one S1 request, available before scheduling."""
+    _uuid(request_uid, "InvalidS1RequestUID")
+    _uuid(node_uid, "InvalidLiveNodeIdentity")
+    ticket = UUID(request_uid)
+    return {
+        purpose: str(uuid5(ticket, f"compact-observer/{node_uid}/{purpose}"))
+        for purpose in ("source", "publisher")
+    }
+
+
 def prepare_prospective_registration(
-    directory, *, cluster_uid, build_digest, principal, **snapshot
+    directory, *, cluster_uid, build_digest, principal, s1_request_uid=None, **snapshot
 ):
     """FIRST-only sealed source, scoped to real scheduled identities from caller GETs."""
     path_parts(str(directory))
@@ -335,8 +347,11 @@ def prepare_prospective_registration(
         execution_enabled=False,
     )
     validate_prospective_binding(binding)
+    source = None
+    if s1_request_uid is not None:
+        source = compact_install_ids(s1_request_uid, current["node"]["uid"])["source"]
     return {
-        **_seal_registration(directory, binding, build_digest, principal),
+        **_seal_registration(directory, binding, build_digest, principal, source_id=source),
         "binding_contract": PROSPECTIVE_CONTRACT,
         "observation_phase": "Scheduled",
         "historical_coverage": False,

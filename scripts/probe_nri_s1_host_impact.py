@@ -182,13 +182,48 @@ def _validate_snapshot(value, *, path, expected_type):
     return value
 
 
-def verify_host_impact_receipt(path, *, target_file=None):
+def verify_host_impact_receipt(path, *, target_file=None, host_inputs_sha=None):
     path = Path(path)
     check(path.is_absolute() and ".." not in path.parts, "S1HostImpactReceiptInvalid")
     try:
-        receipt = json.loads(read_private(path, maximum=65536))
+        receipt = json.loads(read_private(path, maximum=1048576 if host_inputs_sha else 65536))
     except (json.JSONDecodeError, UnicodeDecodeError) as error:
         raise ValueError("S1HostImpactReceiptInvalid") from error
+    target = load_target(target_file) if target_file is not None else None
+    if host_inputs_sha is None:
+        return verify_host_record(receipt, target)
+
+    return host_record_for_target(receipt, target, host_inputs_sha)
+
+
+def host_record_for_target(receipt, target, host_inputs_sha):
+    """Select the original management observation for the exact native target."""
+    check(target is not None and digest(receipt) == host_inputs_sha, "S1HostInputBundleMismatch")
+    if receipt.get("profile") == "gpu-platform-nvidia-host-inputs/v1":
+        observed = receipt.get("observer_inputs")
+        check(
+            type(observed) is dict
+            and observed.get("request") == receipt["request"]
+            and observed.get("request_uid") == receipt["request_uid"]
+            and observed.get("profile") == "gpu-platform-runtime-host-inputs/v1",
+            "S1HostInputBundleMismatch",
+        )
+        receipt = observed
+    check(
+        receipt.get("profile") == "gpu-platform-runtime-host-inputs/v1", "S1HostInputBundleMismatch"
+    )
+    node = receipt["nodes"].get(target["node_uid"])
+    check(node is not None and node["native"] == target, "S1HostInputTargetMismatch")
+    management = node["management"]
+    check(
+        management.keys() == target.keys()
+        and all(management[k] == target[k] for k in target if k not in {"server", "ca_sha256"}),
+        "S1HostInputTargetMismatch",
+    )
+    return verify_host_record(node["receipt"], management)
+
+
+def verify_host_record(receipt, target=None):
     expected = {
         "contract",
         "target_digest",
@@ -322,8 +357,7 @@ def verify_host_impact_receipt(path, *, target_file=None):
         ),
         "S1HostImpactReceiptInvalid",
     )
-    if target_file is not None:
-        target = load_target(target_file)
+    if target is not None:
         check(
             receipt["target_digest"] == digest(target)
             and receipt["cluster_uid"] == target["cluster_uid"]

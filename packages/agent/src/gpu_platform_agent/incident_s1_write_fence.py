@@ -205,6 +205,11 @@ def seal(journal, remote, original_ready):
     retirement._local(journal)
     view = remote.view()
     marker = retirement._body(journal.header, view, original_ready)
+    interrupted = retirement.interrupted_reference(view, marker)
+    if interrupted is not None:
+        from gpu_platform_agent.incident_interrupted_session import verify_reference
+
+        verify_reference(journal, original_ready, marker, interrupted)
     shown = retirement.status(journal)
     check(shown["marker"] == marker)
     with opened(str(journal.directory), directory=True) as parent:
@@ -217,7 +222,7 @@ def seal(journal, remote, original_ready):
                 # one which has not yet acquired its transaction lock.
                 lease_current()
                 state = journal.host_read()
-                check(state["operations"] == {} and state["event_head"] == marker["S1_head"])
+                check(retirement.state_matches(state, marker, interrupted=interrupted is not None))
                 before = flags(fd)
                 intent = _stored(parent, INTENT)
                 stored_result = _stored(parent, RESULT)
