@@ -6,6 +6,7 @@ from typing import Annotated
 
 import typer
 
+from gpu_platform_cli.cluster_bootstrap import register_cluster_bootstrap_cli
 from gpu_platform_cli.cluster_config import register_kubeconfig_cli
 
 
@@ -15,6 +16,7 @@ def register_access_cli(app, connection, emit):
     app.add_typer(cluster, name="cluster")
     cluster.add_typer(access, name="access")
     register_kubeconfig_cli(access, connection, emit)
+    register_cluster_bootstrap_cli(cluster, emit)
 
     @access.command("request")
     def request(ctx: typer.Context, file: Path, key: Annotated[str, typer.Option()]):

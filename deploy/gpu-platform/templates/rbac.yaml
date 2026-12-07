@@ -1,0 +1,11 @@
+{{- range $component := list "api" "worker" "serving-scope-worker" "user-serving-worker" }}
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ printf "%s-%s" $.Release.Name $component }}
+  labels:
+    {{- include "gpu-platform.labels" $ | nindent 4 }}
+    app.kubernetes.io/component: {{ $component }}
+automountServiceAccountToken: false
+---
+{{- end }}

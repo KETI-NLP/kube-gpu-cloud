@@ -93,9 +93,11 @@ def target(plan, claim):
 
 def allocation(plan):
     pool = plan["identity"]["pool"]
+    device = plan["identity"].get("device", "gpu-0")
+    check(isinstance(device, str) and bool(device))
     return {
         "devices": {
-            "results": [dict(request="gpu", driver="gpu.nvidia.com", pool=pool, device="gpu-0")]
+            "results": [dict(request="gpu", driver="gpu.nvidia.com", pool=pool, device=device)]
         },
         "nodeSelector": {
             "nodeSelectorTerms": [
@@ -413,12 +415,15 @@ def run(kube, plan, directory):
             and sliced["spec"]["pool"]["name"] == sliced["spec"]["nodeName"] == identity["pool"]
             and sliced["spec"]["driver"] == "gpu.nvidia.com"
         )
-        (device,) = sliced["spec"]["devices"]
-        check(
-            device["name"] == "gpu-0"
-            and device["attributes"]["uuid"]["string"] == hw["gpu_uuid"]
-            and device["attributes"]["type"]["string"] == "gpu"
-        )
+        target_device = identity.get("device", "gpu-0")
+        matching = [
+            dev
+            for dev in sliced["spec"]["devices"]
+            if dev["name"] == target_device
+            and dev["attributes"]["uuid"]["string"] == hw["gpu_uuid"]
+            and dev["attributes"]["type"]["string"] == "gpu"
+        ]
+        check(len(matching) == 1)
     before = kube.request("GET", path)
     pod = target(plan, before)
     status = before.get("status", {})

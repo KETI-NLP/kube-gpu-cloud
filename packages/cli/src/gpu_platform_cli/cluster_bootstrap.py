@@ -1,0 +1,203 @@
+"""Official CLI commands: ``gpuctl cluster preflight`` and ``gpuctl cluster bootstrap``."""
+
+from __future__ import annotations
+
+import json
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+from typing import Annotated, Any
+
+import typer
+
+from gpu_platform_cli.cluster_preflight import render_bootstrap_values, run_preflight
+
+
+def _default_chart_path() -> Path:
+    here = Path(__file__).resolve()
+    for parent in here.parents:
+        candidate = parent / "deploy/gpu-platform"
+        if (candidate / "Chart.yaml").is_file():
+            return candidate
+    return Path("deploy/gpu-platform")
+
+
+def _resolve_helm(explicit: str | None) -> str:
+    if explicit:
+        return explicit
+    found = shutil.which("helm")
+    if found:
+        return found
+    raise FileNotFoundError("helm binary not found on PATH; pass --helm /path/to/helm")
+
+
+def run_bootstrap(
+    *,
+    kubeconfig: Path,
+    context: str | None,
+    namespace: str,
+    release: str,
+    chart: Path,
+    helm_bin: str,
+    image_repository: str,
+    image_tag: str,
+    image_digest: str,
+    image_pull_policy: str,
+    image_pull_secrets: list[str],
+    storage_class: str | None,
+    oidc_issuer_url: str,
+    external_dsn_secret: str,
+    apply: bool,
+    allow_unready: bool,
+) -> dict[str, Any]:
+    """Run preflight, synthesize cluster values, and execute Helm dry-run or install."""
+    preflight = run_preflight(kubeconfig, context=context)
+    if not preflight["ready"] and not allow_unready:
+        return {
+            "contract": "gpu-platform-cluster-bootstrap/v1",
+            "applied": False,
+            "dry_run": not apply,
+            "blocked_by_preflight": True,
+            "preflight": preflight,
+        }
+    values = render_bootstrap_values(
+        preflight,
+        image_repository=image_repository,
+        image_tag=image_tag,
+        image_digest=image_digest,
+        image_pull_policy=image_pull_policy,
+        image_pull_secrets=image_pull_secrets,
+        storage_class=storage_class,
+        oidc_issuer_url=oidc_issuer_url,
+        external_dsn_secret=external_dsn_secret,
+    )
+    with tempfile.TemporaryDirectory(prefix="gp-bootstrap-") as tmp:
+        values_file = Path(tmp) / "values.json"
+        values_file.write_text(json.dumps(values, indent=2) + "\n")
+        cmd = [
+            helm_bin,
+            "upgrade",
+            "--install",
+            release,
+            str(chart),
+            "--namespace",
+            namespace,
+            "--create-namespace",
+            "--kubeconfig",
+            str(kubeconfig),
+            "-f",
+            str(values_file),
+        ]
+        if context:
+            cmd.extend(["--kube-context", context])
+        if not apply:
+            cmd.append("--dry-run")
+        proc = subprocess.run(cmd, capture_output=True, text=True)
+        if proc.returncode != 0:
+            raise RuntimeError(f"helm failed (rc={proc.returncode}): {proc.stderr.strip()}")
+    rendered_docs = [
+        line.strip() for line in proc.stdout.splitlines() if line.startswith(("kind:", "  name:"))
+    ]
+    return {
+        "contract": "gpu-platform-cluster-bootstrap/v1",
+        "applied": apply,
+        "dry_run": not apply,
+        "blocked_by_preflight": False,
+        "release": release,
+        "namespace": namespace,
+        "chart": str(chart),
+        "preflight": preflight,
+        "values": values,
+        "helm_summary_lines": rendered_docs[:40],
+    }
+
+
+def register_cluster_bootstrap_cli(cluster: typer.Typer, emit) -> None:
+    @cluster.command("preflight")
+    def preflight_cmd(
+        kubeconfig: Annotated[Path, typer.Option(help="Path to target cluster kubeconfig.")],
+        context: Annotated[str | None, typer.Option(help="Optional kubeconfig context.")] = None,
+        write_values: Annotated[
+            Path | None, typer.Option(help="Optional output path for generated Helm values file.")
+        ] = None,
+        image_repository: Annotated[
+            str, typer.Option()
+        ] = "ghcr.io/gpu-platform/gpu-platform-runtime",
+        image_tag: Annotated[str, typer.Option()] = "v1.0.0-rc1",
+        image_digest: Annotated[str, typer.Option()] = "",
+        storage_class: Annotated[str | None, typer.Option()] = None,
+    ) -> None:
+        try:
+            report = run_preflight(kubeconfig, context=context)
+        except (OSError, RuntimeError, ValueError) as exc:
+            typer.echo(json.dumps({"error": str(exc)}), err=True)
+            raise typer.Exit(2) from None
+        if write_values is not None:
+            values = render_bootstrap_values(
+                report,
+                image_repository=image_repository,
+                image_tag=image_tag,
+                image_digest=image_digest,
+                storage_class=storage_class,
+            )
+            write_values.write_text(json.dumps(values, indent=2) + "\n")
+            report["values_written_to"] = str(write_values)
+        emit(report)
+        if not report["ready"]:
+            raise typer.Exit(2)
+
+    @cluster.command("bootstrap")
+    def bootstrap_cmd(
+        kubeconfig: Annotated[Path, typer.Option(help="Path to target cluster kubeconfig.")],
+        context: Annotated[str | None, typer.Option(help="Optional kubeconfig context.")] = None,
+        namespace: Annotated[str, typer.Option()] = "gpu-platform",
+        release: Annotated[str, typer.Option()] = "gpu-platform",
+        chart: Annotated[Path | None, typer.Option()] = None,
+        helm: Annotated[str | None, typer.Option(help="Path to helm binary.")] = None,
+        image_repository: Annotated[
+            str, typer.Option()
+        ] = "ghcr.io/gpu-platform/gpu-platform-runtime",
+        image_tag: Annotated[str, typer.Option()] = "v1.0.0-rc1",
+        image_digest: Annotated[str, typer.Option()] = "",
+        image_pull_policy: Annotated[str, typer.Option()] = "IfNotPresent",
+        image_pull_secret: Annotated[list[str] | None, typer.Option()] = None,
+        storage_class: Annotated[str | None, typer.Option()] = None,
+        oidc_issuer_url: Annotated[str, typer.Option()] = "",
+        external_dsn_secret: Annotated[str, typer.Option()] = "",
+        apply: Annotated[
+            bool, typer.Option("--apply", help="Apply Helm install/upgrade (default is dry-run).")
+        ] = False,
+        allow_unready: Annotated[
+            bool,
+            typer.Option(
+                "--allow-unready", help="Allow dry-run rendering even if preflight checks fail."
+            ),
+        ] = False,
+    ) -> None:
+        try:
+            helm_bin = _resolve_helm(helm)
+            result = run_bootstrap(
+                kubeconfig=kubeconfig,
+                context=context,
+                namespace=namespace,
+                release=release,
+                chart=chart or _default_chart_path(),
+                helm_bin=helm_bin,
+                image_repository=image_repository,
+                image_tag=image_tag,
+                image_digest=image_digest,
+                image_pull_policy=image_pull_policy,
+                image_pull_secrets=list(image_pull_secret or []),
+                storage_class=storage_class,
+                oidc_issuer_url=oidc_issuer_url,
+                external_dsn_secret=external_dsn_secret,
+                apply=apply,
+                allow_unready=allow_unready,
+            )
+        except (FileNotFoundError, OSError, RuntimeError, ValueError) as exc:
+            typer.echo(json.dumps({"error": str(exc)}), err=True)
+            raise typer.Exit(2) from None
+        emit(result)
+        if result.get("blocked_by_preflight"):
+            raise typer.Exit(2)

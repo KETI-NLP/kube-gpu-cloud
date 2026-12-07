@@ -10,7 +10,7 @@
 | 역할 | 노드 | 아키텍처 | GPU / 런타임 | 비고 |
 |---|---|---|---|---|
 | 컨트롤 플레인 | `workstation2` | `linux/amd64` | CPU 전용 | API/Worker/Postgres/OIDC/Gateway 호스팅 |
-| GPU 워커 1 | `workstation1` | `linux/amd64` | NVIDIA RTX 4090 (1 GPU), `RuntimeClass: nvidia` | NVIDIA DRA 드라이버 `gp-dra-meter-amd64` |
+| GPU 워커 1 | `workstation1` | `linux/amd64` | NVIDIA TITAN RTX (1 GPU), `RuntimeClass: nvidia` | NVIDIA DRA 드라이버 `gp-dra-meter-amd64` |
 | GPU 워커 2 | `spark-6bd6` | `linux/arm64` | NVIDIA GB10 (1 GPU), `RuntimeClass: nvidia` | NVIDIA DRA 드라이버 `gp-dra-meter-arm64` |
 
 ### 1.2 플랫폼 스택 및 검증 버전
@@ -40,6 +40,27 @@
 ---
 
 ## 2. 운영자 표준 절차 (Operator Runbooks)
+
+### 2.0 임의 클러스터 온보딩 (`gpuctl cluster preflight` / `bootstrap`)
+새로운 Kubernetes 클러스터(RKE2, K3s, kubeadm, EKS, GKE, AKS 등)에 온보딩할 때는 `kubeconfig`만으로 사전 진단과 배포용 `values.json` 자동 생성을 수행할 수 있습니다.
+1. **클러스터 전제조건 검사 및 환경 자동 감지 (읽기 전용)**
+   ```bash
+   gpuctl cluster preflight --kubeconfig /path/to/kubeconfig --write-values cluster-values.json
+   ```
+   - Kubernetes >= v1.34, `resource.k8s.io/v1` (DRA), `admissionregistration.k8s.io/v1` (VAP), LeaderWorkerSet, Volcano, `gpu.nvidia.com` DeviceClass, `nvidia` RuntimeClass, GPU 노드(단일·멀티-GPU `gpu-0..gpu-N` `ResourceSlice`), StorageClass, CRI 소켓(`/run/containerd/containerd.sock` / `/run/k3s/containerd/containerd.sock` / `/run/crio/crio.sock`), DNS Pod 라벨, API 엔드포인트를 자동 판별합니다.
+   - 부족한 애드온이 있으면 `missing_prerequisites`와 설치 명령을 안내하고 종료 코드 `2`를 반환합니다.
+2. **범용 통합 Helm 차트 (`deploy/gpu-platform/`) 드라이런 및 설치**
+   ```bash
+   # 드라이런 (기본값, 클러스터 변경 0)
+   gpuctl cluster bootstrap --kubeconfig /path/to/kubeconfig \
+     --namespace gpu-platform \
+     --image-repository ghcr.io/your-org/gpu-platform-runtime \
+     --image-digest sha256:<digest> \
+     --image-pull-secret regcred
+
+   # 실제 설치 (`--apply`, 외부 관리형 DB/OIDC 연동 시 --external-dsn-secret / --oidc-issuer-url 지정)
+   gpuctl cluster bootstrap --kubeconfig /path/to/kubeconfig --namespace gpu-platform --apply
+   ```
 
 ### 2.1 Helm 릴리스 및 사전 게이트 검증
 1. **계측기 준비 Job 사전 검증 (`scripts/verify_meter_workload_gate.py`)**

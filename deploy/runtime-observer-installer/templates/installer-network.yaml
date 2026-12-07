@@ -12,8 +12,8 @@ spec:
   ingress: []
   egress:
     - to:
-        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
-          podSelector: {matchLabels: {k8s-app: kube-dns}}
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: {{ default "kube-system" $.Values.dnsNamespace | quote }}}}
+          podSelector: {matchLabels: {{ default (dict "k8s-app" "kube-dns") $.Values.dnsPodLabels | toJson }}}
       ports: [{protocol: UDP, port: 53}, {protocol: TCP, port: 53}]
     {{- range $api.spec.clusterIPs }}
     - to: [{ipBlock: {cidr: {{ printf "%s/%s" . (ternary "128" "32" (contains ":" .)) | quote }}}}]

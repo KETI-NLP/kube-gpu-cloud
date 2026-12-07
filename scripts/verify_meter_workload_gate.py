@@ -116,7 +116,9 @@ def mutate_approved_workload(approved, workspace):
 
     direct_node = copy.deepcopy(approved)
     pod_spec = direct_node["spec"]["template"]["spec"] if is_job else direct_node["spec"]
-    pod_spec["nodeName"] = "workstation1"
+    pod_spec["nodeName"] = (pod_spec.get("nodeSelector") or {}).get(
+        "kubernetes.io/hostname", "direct-node-target"
+    )
     cases.append(("direct-node-name", direct_node))
 
     wrong_ns = copy.deepcopy(approved)

@@ -1,0 +1,106 @@
+{{- $components := list
+  (dict "name" "api" "role" "api" "cfg" .Values.controlPlane.api "hasService" true)
+  (dict "name" "worker" "role" "worker" "cfg" .Values.controlPlane.worker "hasService" false)
+  (dict "name" "serving-scope-worker" "role" "serving-scope-worker" "cfg" .Values.controlPlane.servingScopeWorker "hasService" false)
+  (dict "name" "user-serving-worker" "role" "user-serving-worker" "cfg" .Values.controlPlane.userServingWorker "hasService" false)
+}}
+{{- range $comp := $components }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ printf "%s-%s" $.Release.Name $comp.name }}
+  labels:
+    {{- include "gpu-platform.labels" $ | nindent 4 }}
+    app.kubernetes.io/component: {{ $comp.name }}
+spec:
+  replicas: {{ $comp.cfg.replicas }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: {{ $.Release.Name }}
+      app.kubernetes.io/component: {{ $comp.name }}
+  template:
+    metadata:
+      labels:
+        {{- include "gpu-platform.labels" $ | nindent 8 }}
+        app.kubernetes.io/component: {{ $comp.name }}
+    spec:
+      serviceAccountName: {{ printf "%s-%s" $.Release.Name $comp.name }}
+      automountServiceAccountToken: false
+      {{- with $.Values.image.pullSecrets }}
+      imagePullSecrets:
+        {{- range . }}
+        - name: {{ . | quote }}
+        {{- end }}
+      {{- end }}
+      {{- with $.Values.controlPlane.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with $.Values.controlPlane.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: product
+          image: {{ include "gpu-platform.image" $ | quote }}
+          imagePullPolicy: {{ $.Values.image.pullPolicy | quote }}
+          command: ["gpu-platform-server", {{ $comp.role | quote }}, "--config", "/runtime/config.json"]
+          {{- if $comp.hasService }}
+          ports:
+            - name: https
+              containerPort: {{ $.Values.controlPlane.api.port }}
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: https
+              scheme: HTTPS
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          {{- end }}
+          resources:
+            {{- toYaml $comp.cfg.resources | nindent 12 }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          volumeMounts:
+            - name: runtime
+              mountPath: /runtime
+              readOnly: true
+            - name: cluster-profile
+              mountPath: /etc/gpu-platform/cluster-profile
+              readOnly: true
+      volumes:
+        - name: runtime
+          secret:
+            secretName: {{ $.Values.controlPlane.privateInputsSecret | quote }}
+            defaultMode: 0440
+        - name: cluster-profile
+          configMap:
+            name: {{ $.Release.Name }}-cluster-profile
+---
+{{- if $comp.hasService }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $.Release.Name }}-api
+  labels:
+    {{- include "gpu-platform.labels" $ | nindent 4 }}
+    app.kubernetes.io/component: api
+spec:
+  selector:
+    app.kubernetes.io/instance: {{ $.Release.Name }}
+    app.kubernetes.io/component: api
+  ports:
+    - name: https
+      port: {{ $.Values.controlPlane.api.port }}
+      targetPort: https
+---
+{{- end }}
+{{- end }}

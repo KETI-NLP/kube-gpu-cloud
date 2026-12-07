@@ -6,4 +6,5 @@ relays: {}
 # For a node-owned start, bind relay replay to the reviewed Kubernetes request.
 # Supply deploymentID, requestUID and scopeID at upgrade time.
 relayStartRequest: {}
+criSocket: /run/k3s/containerd/containerd.sock
 criObservation: {}

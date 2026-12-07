@@ -1,0 +1,69 @@
+global:
+  # Auto-populated by `gpuctl cluster preflight --write-values` or overridden per cluster.
+  criSocket: /run/containerd/containerd.sock
+  dnsNamespace: kube-system
+  # Empty defaults to {k8s-app: kube-dns} in templates without Helm map deep-merge bleed.
+  dnsPodLabels: {}
+  # Optional explicit Kubernetes API endpoints fallback when rendering offline with `helm template`.
+  apiEndpoints: []
+  runtimeClassName: nvidia
+  storageClassName: ""
+
+image:
+  repository: ghcr.io/gpu-platform/gpu-platform-runtime
+  tag: v1.0.0-rc1
+  # When set (e.g. sha256:...), takes precedence over tag for immutable pinning.
+  digest: ""
+  pullPolicy: IfNotPresent
+  pullSecrets: []
+
+controlPlane:
+  nodeSelector: {}
+  tolerations: []
+  privateInputsSecret: gpu-platform-private-inputs
+  api:
+    replicas: 1
+    port: 8443
+    resources:
+      requests: {cpu: 100m, memory: 256Mi}
+      limits: {cpu: "1", memory: 1Gi}
+  worker:
+    replicas: 1
+    resources:
+      requests: {cpu: 100m, memory: 256Mi}
+      limits: {cpu: "1", memory: 1Gi}
+  servingScopeWorker:
+    replicas: 1
+    resources:
+      requests: {cpu: 100m, memory: 256Mi}
+      limits: {cpu: "1", memory: 1Gi}
+  userServingWorker:
+    replicas: 0
+    resources:
+      requests: {cpu: 100m, memory: 256Mi}
+      limits: {cpu: "1", memory: 1Gi}
+
+database:
+  bundled: true
+  image: docker.io/library/postgres:16-alpine
+  databaseName: gpu_platform
+  username: gpu_platform
+  credentialsSecret: gpu-platform-db-credentials
+  externalDsnSecret: ""
+  storageClassName: ""
+  storageSize: 10Gi
+  resources:
+    requests: {cpu: 100m, memory: 256Mi}
+    limits: {cpu: "1", memory: 1Gi}
+
+oidc:
+  bundled: false
+  issuerUrl: ""
+  port: 8444
+
+networkPolicy:
+  enabled: true
+
+gpuPool:
+  # Auto-discovered list of {name, arch, gpuCount, devices: [gpu-0, ...]}
+  nodes: []

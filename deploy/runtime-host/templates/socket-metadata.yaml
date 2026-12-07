@@ -46,5 +46,5 @@ spec:
             - {name: endpoint, mountPath: /endpoint, readOnly: true}
       volumes:
         - name: endpoint
-          hostPath: {path: /run/k3s/containerd/containerd.sock, type: Socket}
+          hostPath: {path: {{ default (default "/run/k3s/containerd/containerd.sock" $.Values.criSocket) $row.criSocket | quote }}, type: Socket}
 {{- end }}

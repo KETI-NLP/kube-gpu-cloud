@@ -1,0 +1,55 @@
+{{- if .Values.networkPolicy.enabled }}
+{{- $endpoints := lookup "v1" "Endpoints" "default" "kubernetes" }}
+{{- $targets := list }}
+{{- if and $endpoints $endpoints.subsets }}
+{{- range $endpoints.subsets }}
+{{- $addresses := .addresses }}
+{{- range .ports }}{{- if and (eq .name "https") (eq .protocol "TCP") }}
+{{- $port := .port }}
+{{- range $addresses }}
+{{- $targets = append $targets (dict "ip" .ip "port" $port) }}
+{{- end }}{{- end }}{{- end }}{{- end }}
+{{- else if .Values.global.apiEndpoints }}
+{{- $targets = .Values.global.apiEndpoints }}
+{{- end }}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ .Release.Name }}-control-plane
+  labels:
+    {{- include "gpu-platform.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/instance: {{ .Release.Name }}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/instance: {{ .Release.Name }}
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: {{ .Values.global.dnsNamespace | quote }}
+          podSelector:
+            matchLabels:
+              {{- $dnsLabels := .Values.global.dnsPodLabels }}
+              {{- if not $dnsLabels }}{{- $dnsLabels = dict "k8s-app" "kube-dns" }}{{- end }}
+              {{- toYaml $dnsLabels | nindent 14 }}
+      ports:
+        - {protocol: UDP, port: 53}
+        - {protocol: TCP, port: 53}
+    - to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/instance: {{ .Release.Name }}
+    {{- range $targets }}
+    - to:
+        - ipBlock:
+            cidr: {{ printf "%s/%s" .ip (ternary "128" "32" (contains ":" .ip)) | quote }}
+      ports:
+        - {protocol: TCP, port: {{ .port }}}
+    {{- end }}
+{{- end }}

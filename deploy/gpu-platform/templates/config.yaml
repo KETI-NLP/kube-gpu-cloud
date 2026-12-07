@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-cluster-profile
+  labels:
+    {{- include "gpu-platform.labels" . | nindent 4 }}
+data:
+  cluster-profile.json: |
+    {{ dict
+      "contract" "gpu-platform-cluster-profile/v1"
+      "criSocket" .Values.global.criSocket
+      "dnsNamespace" .Values.global.dnsNamespace
+      "dnsPodLabels" .Values.global.dnsPodLabels
+      "runtimeClassName" .Values.global.runtimeClassName
+      "storageClassName" (include "gpu-platform.storageClass" .)
+      "oidcIssuerUrl" .Values.oidc.issuerUrl
+      "gpuPoolNodes" .Values.gpuPool.nodes
+      | toPrettyJson | nindent 4 }}
