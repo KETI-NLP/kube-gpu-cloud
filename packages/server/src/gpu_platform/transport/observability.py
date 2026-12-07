@@ -26,7 +26,7 @@ PROMETHEUS_CONTENT_TYPE = "text/plain; version=0.0.4; charset=utf-8"
 BYPASS_RATE_LIMIT_PATHS = frozenset(
     {"/health/ready", "/metrics", "/ui", "/ui/auth/config", "/version"}
 )
-PLATFORM_VERSION = "1.1.0"
+PLATFORM_VERSION = "1.2.0"
 
 
 def normalize_path(path: str) -> str:
@@ -49,6 +49,8 @@ class MetricsRegistry:
         self._openai_requests: int = 0
         self._openai_prompt_tokens: int = 0
         self._openai_completion_tokens: int = 0
+        self._autopilot_ticks: int = 0
+        self._workspaces_reclaimed: int = 0
         self._started_at: float = time.time()
 
     def observe_request(self, method: str, path: str, status: int, duration_s: float) -> None:
@@ -71,6 +73,14 @@ class MetricsRegistry:
             self._openai_requests += 1
             self._openai_prompt_tokens += max(0, int(prompt_tokens))
             self._openai_completion_tokens += max(0, int(completion_tokens))
+
+    def inc_autopilot_ticks(self) -> None:
+        with self._lock:
+            self._autopilot_ticks += 1
+
+    def inc_workspaces_reclaimed(self, count: int = 1) -> None:
+        with self._lock:
+            self._workspaces_reclaimed += max(0, int(count))
 
     def render(self, db_snapshot: dict[str, Any] | None = None) -> str:
         lines: list[str] = [
@@ -113,6 +123,12 @@ class MetricsRegistry:
                     "# TYPE gpu_platform_openai_tokens_total counter",
                     f'gpu_platform_openai_tokens_total{{type="prompt"}} {self._openai_prompt_tokens}',
                     f'gpu_platform_openai_tokens_total{{type="completion"}} {self._openai_completion_tokens}',
+                    "# HELP gpu_platform_autopilot_ticks_total Total autonomous Autopilot control cycles completed.",
+                    "# TYPE gpu_platform_autopilot_ticks_total counter",
+                    f"gpu_platform_autopilot_ticks_total {self._autopilot_ticks}",
+                    "# HELP gpu_platform_workspaces_reclaimed_total Total interactive GPU workspaces auto-reclaimed for idleness.",
+                    "# TYPE gpu_platform_workspaces_reclaimed_total counter",
+                    f"gpu_platform_workspaces_reclaimed_total {self._workspaces_reclaimed}",
                 ]
             )
 
@@ -459,6 +475,11 @@ def register_observability_routes(
                     "openai_inference_gateway",
                     "scale_to_zero",
                     "dcgm_xid_self_healing",
+                    "interactive_gpu_workspaces",
+                    "idle_workspace_reclaim",
+                    "dynamic_gpu_rate_card",
+                    "monthly_chargeback_reports",
+                    "autonomous_autopilot_loop",
                 ],
             },
             headers={"Cache-Control": "no-store"},

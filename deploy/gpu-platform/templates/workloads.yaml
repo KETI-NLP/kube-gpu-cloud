@@ -117,6 +117,18 @@ spec:
             - name: GPU_PLATFORM_BUDGET_WEBHOOK_URL
               value: {{ $.Values.controlPlane.api.budgetAlerts.webhookUrl | quote }}
             {{- end }}
+            {{- if $.Values.controlPlane.api.billing.rateCardJson }}
+            - name: GPU_PLATFORM_RATE_CARD_JSON
+              value: {{ $.Values.controlPlane.api.billing.rateCardJson | quote }}
+            {{- end }}
+            - name: GPU_PLATFORM_AUTOPILOT_ENABLED
+              value: {{ $.Values.controlPlane.api.autopilot.enabled | quote }}
+            - name: GPU_PLATFORM_AUTOPILOT_INTERVAL_S
+              value: {{ $.Values.controlPlane.api.autopilot.intervalSeconds | quote }}
+            {{- if $.Values.controlPlane.api.autopilot.dcgmUrl }}
+            - name: GPU_PLATFORM_DCGM_URL
+              value: {{ $.Values.controlPlane.api.autopilot.dcgmUrl | quote }}
+            {{- end }}
           ports:
             - name: https
               containerPort: {{ $.Values.controlPlane.api.port }}

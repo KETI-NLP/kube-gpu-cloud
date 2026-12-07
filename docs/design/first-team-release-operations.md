@@ -24,7 +24,7 @@
 ### 1.3 검증된 실환경 컨테이너 이미지 다이제스트 (2026-12-07)
 | 컴포넌트 | 네임스페이스 | 이미지 및 다이제스트 |
 |---|---|---|
-| Control API / Worker / Scope Worker (`v1.1.0`) | `gpu-platform-pilot-release-v0829-r2` | `127.0.0.1:31547/gpu-platform/pilot-runtime@sha256:d47af3da37af635eddaf988d49f9b4b1145b71035e32e16d3788a7c24166eff2` (`release.json` `sha256:4db87fedbd489df72846a95f209b426096d868c513f5c2e4f5d14385af351397`, CAS 롤아웃 영수증 `1dbd4d99d530cae96b45b7a7604c10140c3778fcc93b3cef638e4caaad6fbc62`; 직전 `v1.0.0` GA `sha256:5e010e7c...`) |
+| Control API / Worker / Scope Worker (`v1.2.0`) | `gpu-platform-pilot-release-v0829-r2` | `127.0.0.1:31547/gpu-platform/pilot-runtime@sha256:0eea391e4f6dffb52de1ab071834f5973ca3e01112ad9f88890bf65b688fe3e4` (`release.json` `sha256:b0beca342daa508b1d50ae392a0da0a54b63e72bc4d1fd90facd6c62d47febbd`, CAS 롤아웃 영수증 `dd51329fd2cc6be9549e9acecfb190bd5888d4a3e5d1301ce1f0552f637f50d1`; 직전 `v1.1.0` `sha256:d47af3da...`) |
 | Pilot OIDC Issuer | `gpu-platform-pilot-release-v0829-r2` | `docker.io/library/gpu-platform-pilot-runtime:local-v0829-operating-ceaac8780d3a` (`sha256:d87aaa67dabfc7c95638880599953053cb85282cf866c4f4b5d93e5d6a021cb8`) |
 | PostgreSQL 16 | `gpu-platform-pilot-release-v0829-r2` | `docker.io/library/postgres:16-alpine` (`sha256:fff3594bf464bea0f502788874403882d8bbbe618b3250f8649e7e42fd118020`) |
 | Serving Gateway / User Serving Worker | `gpu-platform-serving-gateway-v0829-r2` | `docker.io/library/gpu-platform-pilot-runtime:local-v0829-terminal-loss-67e6b3277a95` (`sha256:f4005f7c46327377e00556e0e982f467c0870728a0e92b937cb446da884bf3d2`) |

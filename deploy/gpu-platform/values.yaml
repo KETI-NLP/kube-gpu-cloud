@@ -11,7 +11,7 @@ global:
 
 image:
   repository: ghcr.io/gpu-platform/gpu-platform-runtime
-  tag: v1.1.0
+  tag: v1.2.0
   # When set (e.g. sha256:...), takes precedence over tag for immutable pinning.
   digest: ""
   pullPolicy: IfNotPresent
@@ -49,6 +49,13 @@ controlPlane:
       scaleToZeroIdleSeconds: 900
     budgetAlerts:
       webhookUrl: ""
+    billing:
+      # Optional JSON map of {GPU_SKU: microcredits_per_gpu_hour}.
+      rateCardJson: ""
+    autopilot:
+      enabled: false
+      intervalSeconds: 60
+      dcgmUrl: ""
     resources:
       requests: {cpu: 100m, memory: 256Mi}
       limits: {cpu: "1", memory: 1Gi}
