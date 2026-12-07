@@ -26,7 +26,7 @@ PROMETHEUS_CONTENT_TYPE = "text/plain; version=0.0.4; charset=utf-8"
 BYPASS_RATE_LIMIT_PATHS = frozenset(
     {"/health/ready", "/metrics", "/ui", "/ui/auth/config", "/version"}
 )
-PLATFORM_VERSION = "1.0.0"
+PLATFORM_VERSION = "1.1.0"
 
 
 def normalize_path(path: str) -> str:
@@ -46,6 +46,9 @@ class MetricsRegistry:
         self._duration_inf: int = 0
         self._duration_sum: float = 0.0
         self._rate_limited: int = 0
+        self._openai_requests: int = 0
+        self._openai_prompt_tokens: int = 0
+        self._openai_completion_tokens: int = 0
         self._started_at: float = time.time()
 
     def observe_request(self, method: str, path: str, status: int, duration_s: float) -> None:
@@ -62,6 +65,12 @@ class MetricsRegistry:
     def inc_rate_limited(self) -> None:
         with self._lock:
             self._rate_limited += 1
+
+    def observe_openai_tokens(self, prompt_tokens: int, completion_tokens: int) -> None:
+        with self._lock:
+            self._openai_requests += 1
+            self._openai_prompt_tokens += max(0, int(prompt_tokens))
+            self._openai_completion_tokens += max(0, int(completion_tokens))
 
     def render(self, db_snapshot: dict[str, Any] | None = None) -> str:
         lines: list[str] = [
@@ -97,6 +106,13 @@ class MetricsRegistry:
                     "# HELP gpu_platform_rate_limited_total Total HTTP 429 responses from global rate limiter.",
                     "# TYPE gpu_platform_rate_limited_total counter",
                     f"gpu_platform_rate_limited_total {self._rate_limited}",
+                    "# HELP gpu_platform_openai_requests_total Total OpenAI-compatible gateway inference requests.",
+                    "# TYPE gpu_platform_openai_requests_total counter",
+                    f"gpu_platform_openai_requests_total {self._openai_requests}",
+                    "# HELP gpu_platform_openai_tokens_total Total metered LLM tokens processed by OpenAI gateway.",
+                    "# TYPE gpu_platform_openai_tokens_total counter",
+                    f'gpu_platform_openai_tokens_total{{type="prompt"}} {self._openai_prompt_tokens}',
+                    f'gpu_platform_openai_tokens_total{{type="completion"}} {self._openai_completion_tokens}',
                 ]
             )
 
@@ -438,6 +454,11 @@ def register_observability_routes(
                     "sse_events",
                     "interactive_ui_oidc_sso",
                     "checkpoint_safe_preemption",
+                    "fair_share_borrow_reclaim",
+                    "budget_webhook_alerts",
+                    "openai_inference_gateway",
+                    "scale_to_zero",
+                    "dcgm_xid_self_healing",
                 ],
             },
             headers={"Cache-Control": "no-store"},

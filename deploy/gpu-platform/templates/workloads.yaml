@@ -107,6 +107,16 @@ spec:
             - name: GPU_PLATFORM_UI_OIDC_SCOPE
               value: {{ default "openid profile email" $.Values.controlPlane.api.uiOidc.scope | quote }}
             {{- end }}
+            - name: GPU_PLATFORM_SCALE_TO_ZERO_IDLE_S
+              value: {{ $.Values.controlPlane.api.openaiGateway.scaleToZeroIdleSeconds | quote }}
+            {{- if $.Values.controlPlane.api.openaiGateway.backendsJson }}
+            - name: GPU_PLATFORM_OPENAI_BACKENDS_JSON
+              value: {{ $.Values.controlPlane.api.openaiGateway.backendsJson | quote }}
+            {{- end }}
+            {{- if $.Values.controlPlane.api.budgetAlerts.webhookUrl }}
+            - name: GPU_PLATFORM_BUDGET_WEBHOOK_URL
+              value: {{ $.Values.controlPlane.api.budgetAlerts.webhookUrl | quote }}
+            {{- end }}
           ports:
             - name: https
               containerPort: {{ $.Values.controlPlane.api.port }}

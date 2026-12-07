@@ -17,6 +17,8 @@ from psycopg_pool import PoolTimeout
 
 from gpu_platform.application.cluster_sessions import validate_cluster_signers
 from gpu_platform.application.credits import CreditService
+from gpu_platform.application.fair_share import register_fair_share_routes
+from gpu_platform.application.gpu_health import register_gpu_health_routes
 from gpu_platform.application.service import Service
 from gpu_platform.domain.models import Problem
 from gpu_platform.domain.profiles import PROFILES
@@ -44,6 +46,10 @@ from gpu_platform.transport.observability import (
 from gpu_platform.transport.observation_archive import register_observation_archive
 from gpu_platform.transport.observation_review import register_observation_review
 from gpu_platform.transport.observations import register_observations
+from gpu_platform.transport.openai_gateway import (
+    ScaleToZeroTracker,
+    register_openai_gateway_routes,
+)
 from gpu_platform.transport.pod_logs import register_pod_logs
 from gpu_platform.transport.private_headers import PrivateHeaders
 from gpu_platform.transport.reader_providers import register_reader_providers
@@ -217,6 +223,7 @@ def create_app(
     metrics_token: str | None = None,
     metrics_cache_ttl_s: float | None = None,
     span_exporter: OtlpSpanExporter | None = None,
+    openai_tracker: ScaleToZeroTracker | None = None,
 ) -> FastAPI:
     if profile not in {"local", "pilot"} or len(cursor_secret) < 32:
         raise RuntimeError("Explicit supported profile and cursor key >=32 required")
@@ -617,4 +624,14 @@ def create_app(
         metrics_cache_ttl_s=metrics_cache_ttl_s,
     )
     register_audit_export_route(app, service, service.uow, run, token)
+    register_fair_share_routes(app, service.uow, run, token)
+    register_gpu_health_routes(app, service.uow, run, token)
+    register_openai_gateway_routes(
+        app,
+        service,
+        run,
+        token,
+        tracker=openai_tracker,
+        metrics_registry=metrics_registry,
+    )
     return app
