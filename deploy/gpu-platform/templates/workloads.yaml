@@ -46,6 +46,29 @@ spec:
         runAsGroup: 10001
         fsGroup: 10001
         seccompProfile: {type: RuntimeDefault}
+      initContainers:
+        - name: materialize-private-inputs
+          image: {{ include "gpu-platform.image" $ | quote }}
+          imagePullPolicy: {{ $.Values.image.pullPolicy | quote }}
+          command: ["sh", "-eu", "-c"]
+          args:
+            - |
+              umask 077
+              for f in /input/*; do
+                [ -e "$f" ] || continue
+                cp -L "$f" "/runtime/$(basename "$f")"
+              done
+              chmod 0400 /runtime/*
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          volumeMounts:
+            - name: private-inputs
+              mountPath: /input
+              readOnly: true
+            - name: runtime
+              mountPath: /runtime
       containers:
         - name: product
           image: {{ include "gpu-platform.image" $ | quote }}
@@ -77,10 +100,14 @@ spec:
               mountPath: /etc/gpu-platform/cluster-profile
               readOnly: true
       volumes:
-        - name: runtime
+        - name: private-inputs
           secret:
             secretName: {{ $.Values.controlPlane.privateInputsSecret | quote }}
             defaultMode: 0440
+        - name: runtime
+          emptyDir:
+            medium: Memory
+            sizeLimit: 16Mi
         - name: cluster-profile
           configMap:
             name: {{ $.Release.Name }}-cluster-profile

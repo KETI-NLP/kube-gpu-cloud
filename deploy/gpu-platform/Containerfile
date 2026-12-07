@@ -1,0 +1,26 @@
+# Standalone multi-arch (linux/amd64, linux/arm64) runtime image for the Shared GPU Platform.
+# Build from the repository root after generating wheels into dist/wheels/ and dist/release.json.
+ARG PYTHON_BASE=python:3.12-slim
+FROM ${PYTHON_BASE}
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+RUN groupadd --gid 10001 gpuplatform \
+    && useradd --uid 10001 --gid 10001 --create-home --shell /usr/sbin/nologin gpuplatform
+
+COPY dist/wheels/ /opt/gpu-platform-release/product-wheels/
+COPY --chmod=644 dist/release.json /opt/gpu-platform-release/release.json
+
+RUN python -m pip install --no-cache-dir /opt/gpu-platform-release/product-wheels/*.whl \
+    && python -m pip check
+
+ARG SOURCE_REVISION=unknown
+ARG RELEASE_VERSION=v1.0.0-rc1
+LABEL org.opencontainers.image.title="gpu-platform-runtime" \
+      org.opencontainers.image.revision="${SOURCE_REVISION}" \
+      org.opencontainers.image.version="${RELEASE_VERSION}"
+
+USER 10001:10001
+ENTRYPOINT []
+CMD ["gpu-platform-server", "--help"]

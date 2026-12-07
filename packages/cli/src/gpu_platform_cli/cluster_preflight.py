@@ -210,6 +210,11 @@ def analyze_cluster(snapshot: dict[str, Any]) -> dict[str, Any]:
             "arch": arch,
             "ready": _node_ready(node),
             "control_plane": _is_control_plane(node),
+            "control_plane_label_value": (
+                str(labels["node-role.kubernetes.io/control-plane"])
+                if "node-role.kubernetes.io/control-plane" in labels
+                else None
+            ),
             "gpu_count": gpu_count,
             "dra_devices": dra_devs,
         }
@@ -405,7 +410,29 @@ def render_bootstrap_values(
     """Synthesize cluster-tailored values for the universal ``deploy/gpu-platform`` Helm chart."""
     detected = analysis["detected"]
     chosen_sc = storage_class or detected.get("default_storage_class") or ""
-    control_arches = sorted({n["arch"] for n in detected.get("control_plane_nodes") or []})
+    non_gpu_control_nodes = [
+        n for n in (detected.get("control_plane_nodes") or []) if n.get("gpu_count", 0) == 0
+    ]
+    control_arches = sorted({n["arch"] for n in non_gpu_control_nodes})
+    control_node_selector: dict[str, str] = {}
+    control_tolerations: list[dict[str, str]] = []
+    if non_gpu_control_nodes:
+        cp_vals = {
+            n["control_plane_label_value"]
+            for n in non_gpu_control_nodes
+            if n.get("control_plane_label_value") is not None
+        }
+        if len(cp_vals) == 1:
+            control_node_selector["node-role.kubernetes.io/control-plane"] = next(iter(cp_vals))
+        if len(control_arches) == 1:
+            control_node_selector["kubernetes.io/arch"] = control_arches[0]
+        control_tolerations.append(
+            {
+                "key": "node-role.kubernetes.io/control-plane",
+                "operator": "Exists",
+                "effect": "NoSchedule",
+            }
+        )
     values: dict[str, Any] = {
         "global": {
             "criSocket": detected["cri_socket"],
@@ -425,9 +452,8 @@ def render_bootstrap_values(
             "pullSecrets": list(image_pull_secrets or []),
         },
         "controlPlane": {
-            "nodeSelector": (
-                {"kubernetes.io/arch": control_arches[0]} if len(control_arches) == 1 else {}
-            ),
+            "nodeSelector": control_node_selector,
+            "tolerations": control_tolerations,
             "api": {"replicas": 1},
             "worker": {"replicas": 1},
             "servingScopeWorker": {"replicas": 1},

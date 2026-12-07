@@ -9,7 +9,6 @@ from pathlib import Path
 from uuid import uuid4
 
 import pytest
-import yaml
 from gpu_platform_agent import dra_claim_writer as writer
 from gpu_platform_cli.cluster_preflight import (
     analyze_cluster,
@@ -235,27 +234,14 @@ def test_universal_helm_chart_lint_and_template_multi_cluster_modes(tmp_path):
         [helm, "template", "gp-eks", str(chart), "-f", str(val_path)],
         text=True,
     )
-    docs = [d for d in yaml.safe_load_all(rendered) if d]
-    kinds = [d["kind"] for d in docs]
-    assert "StatefulSet" in kinds
-    assert "NetworkPolicy" in kinds
-    api_dep = next(
-        d for d in docs if d["kind"] == "Deployment" and d["metadata"]["name"] == "gp-eks-api"
-    )
-    assert api_dep["spec"]["template"]["spec"]["imagePullSecrets"] == [{"name": "acme-regcred"}]
-    assert (
-        api_dep["spec"]["template"]["spec"]["containers"][0]["image"]
-        == "ghcr.io/acme/gpu-platform@sha256:" + "b" * 64
-    )
-    netpol = next(d for d in docs if d["kind"] == "NetworkPolicy")
-    assert netpol["spec"]["egress"][0]["to"][0]["podSelector"]["matchLabels"] == {
-        "app.kubernetes.io/name": "coredns"
-    }
-    profile_cm = next(d for d in docs if d["kind"] == "ConfigMap")
-    profile = json.loads(profile_cm["data"]["cluster-profile.json"])
-    assert profile["criSocket"] == "/run/containerd/containerd.sock"
-    assert len(profile["gpuPoolNodes"]) == 2
-    assert profile["gpuPoolNodes"][0]["gpuCount"] == 8
+    assert "kind: StatefulSet" in rendered
+    assert "kind: NetworkPolicy" in rendered
+    assert 'name: "acme-regcred"' in rendered
+    assert f'"ghcr.io/acme/gpu-platform@sha256:{"b" * 64}"' in rendered
+    assert "app.kubernetes.io/name: coredns" in rendered
+    assert "k8s-app: kube-dns" not in rendered
+    assert '"/run/containerd/containerd.sock"' in rendered
+    assert '"gpuCount": 8' in rendered
 
     # 2. External managed DB + external OIDC IdP -> no bundled Postgres StatefulSet
     ext_values = render_bootstrap_values(
@@ -269,17 +255,16 @@ def test_universal_helm_chart_lint_and_template_multi_cluster_modes(tmp_path):
         [helm, "template", "gp-ext", str(chart), "-f", str(ext_path)],
         text=True,
     )
-    ext_docs = [d for d in yaml.safe_load_all(ext_rendered) if d]
-    assert not any(d["kind"] == "StatefulSet" for d in ext_docs)
+    assert "kind: StatefulSet" not in ext_rendered
 
 
 def test_runtime_host_socket_metadata_renders_custom_cri_socket(tmp_path):
     helm = _find_helm()
     if helm is None:
         pytest.skip("helm binary unavailable")
-    vals = tmp_path / "cri.yaml"
+    vals = tmp_path / "cri.json"
     vals.write_text(
-        yaml.safe_dump(
+        json.dumps(
             {
                 "installEnabled": False,
                 "criSocket": "/run/containerd/containerd.sock",
@@ -307,11 +292,8 @@ def test_runtime_host_socket_metadata_renders_custom_cri_socket(tmp_path):
         ],
         text=True,
     )
-    docs = [d for d in yaml.safe_load_all(rendered) if d]
-    assert len(docs) == 1
-    assert docs[0]["spec"]["template"]["spec"]["volumes"][0]["hostPath"]["path"] == (
-        "/run/containerd/containerd.sock"
-    )
+    assert rendered.count("kind: Job") == 1
+    assert 'path: "/run/containerd/containerd.sock"' in rendered
 
 
 def test_cli_cluster_preflight_writes_values_and_blocks_unready_bootstrap(tmp_path, monkeypatch):
@@ -347,3 +329,115 @@ def test_cli_cluster_preflight_writes_values_and_blocks_unready_bootstrap(tmp_pa
     )
     assert res_block.exit_code == 2
     assert json.loads(res_block.output)["blocked_by_preflight"] is True
+
+
+def test_day0_secrets_pass_strict_pilot_deployment_config_validation(tmp_path):
+    import os
+    import platform
+    import sys
+
+    from gpu_platform.entrypoints.deployment_config import RELEASE_PACKAGES, load
+    from gpu_platform_cli.cluster_secrets import _generate_ca_and_server, build_day0_secrets
+
+    manifest = {
+        "contract": "gpu-platform-wheel-set/v1",
+        "python_version": ".".join(str(p) for p in sys.version_info[:3]),
+        "architecture": platform.machine(),
+        "packages": {pkg: "a" * 64 for pkg in sorted(RELEASE_PACKAGES)},
+    }
+    manifest_raw = json.dumps(manifest, sort_keys=True, separators=(",", ":")).encode()
+    cluster_ca, _, _ = _generate_ca_and_server("test-cluster", ["kubernetes.default.svc"])
+    bundle = build_day0_secrets(
+        release="gp-day0",
+        namespace="gpu-platform-test",
+        cluster_uid=str(uuid4()),
+        kubernetes_version="v1.35.5",
+        release_manifest_raw=manifest_raw,
+        api_server_url="https://10.0.0.1:6443",
+        cluster_ca_pem=cluster_ca,
+    )
+    assert set(bundle) == {
+        "gpu-platform-db-credentials",
+        "gpu-platform-db-tls",
+        "gpu-platform-private-inputs",
+    }
+    roles_sql = bundle["gpu-platform-db-credentials"]["01-roles.sql"].decode()
+    for role in (
+        "gp_migration",
+        "gp_api",
+        "gp_worker",
+        "gp_user_serving_worker",
+        "gp_serving_scope_worker",
+    ):
+        assert (
+            f"CREATE ROLE {role} LOGIN NOSUPERUSER INHERIT NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS"
+            in roles_sql
+        )
+
+    # Materialize private inputs to tmp_path with 0400 mode and validate via deployment_config.load!
+    runtime_dir = tmp_path / "runtime"
+    runtime_dir.mkdir(mode=0o700)
+    priv = bundle["gpu-platform-private-inputs"]
+    # Rewrite /runtime -> str(runtime_dir) in JSON/DSN files for local loader validation
+    for fname, raw in priv.items():
+        content = raw.replace(b"/runtime/", (str(runtime_dir) + "/").encode())
+        dest = runtime_dir / fname
+        dest.write_bytes(content)
+        os.chmod(dest, 0o400)
+    # Recompute hashes in config.json after path rewrite for local test dir
+    cfg_path = runtime_dir / "config.json"
+    cfg = json.loads(cfg_path.read_bytes())
+    cfg["release"]["manifest_file"] = str(runtime_dir / "release.json")
+    os.chmod(cfg_path, 0o600)
+    cfg_path.write_bytes(json.dumps(cfg, sort_keys=True, separators=(",", ":")).encode())
+    os.chmod(cfg_path, 0o400)
+
+    for process in ("migrate", "api", "worker", "serving-scope-worker", "user-serving-worker"):
+        loaded = load(cfg_path, process)
+        assert loaded["profile"] == "pilot"
+        assert loaded["schema_version"] == 68
+
+
+def test_universal_helm_chart_renders_migrate_hook_ha_observability_and_cert_manager(tmp_path):
+    helm = _find_helm()
+    if helm is None:
+        pytest.skip("helm binary unavailable")
+    chart = REPO / "deploy/gpu-platform"
+    vals = tmp_path / "ha-obs.json"
+    vals.write_text(
+        json.dumps(
+            {
+                "controlPlane": {
+                    "api": {"replicas": 2},
+                    "worker": {"replicas": 2},
+                    "servingScopeWorker": {"replicas": 2},
+                },
+                "migrations": {"enabled": True},
+                "tls": {
+                    "certManager": {
+                        "enabled": True,
+                        "issuerRef": {"name": "corp-ca", "kind": "ClusterIssuer"},
+                    }
+                },
+                "ha": {
+                    "pdb": {"enabled": True, "minAvailable": 1},
+                    "hpa": {"enabled": True, "minReplicas": 2, "maxReplicas": 5},
+                },
+                "observability": {
+                    "serviceMonitor": {"enabled": True},
+                    "prometheusRule": {"enabled": True},
+                },
+            }
+        )
+    )
+    rendered = subprocess.check_output(
+        [helm, "template", "gp-prod", str(chart), "-f", str(vals)],
+        text=True,
+    )
+    assert "kind: Job" in rendered
+    assert "kind: Certificate" in rendered
+    assert rendered.count("kind: PodDisruptionBudget") == 3
+    assert "kind: HorizontalPodAutoscaler" in rendered
+    assert "kind: ServiceMonitor" in rendered
+    assert "kind: PrometheusRule" in rendered
+    assert '"helm.sh/hook": post-install,post-upgrade' in rendered

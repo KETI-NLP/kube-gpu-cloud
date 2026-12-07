@@ -58,9 +58,14 @@
      --image-digest sha256:<digest> \
      --image-pull-secret regcred
 
-   # 실제 설치 (`--apply`, 외부 관리형 DB/OIDC 연동 시 --external-dsn-secret / --oidc-issuer-url 지정)
-   gpuctl cluster bootstrap --kubeconfig /path/to/kubeconfig --namespace gpu-platform --apply
+   # 실제 설치 (`--apply`, 최초 설치 시 `--init-secrets --release-manifest <release.json>`로 TLS·DB 역할·설정 시크릿 자동 멱등 생성 및 68개 DB 마이그레이션 Hook Job 자동 실행)
+   gpuctl cluster bootstrap --kubeconfig /path/to/kubeconfig \
+     --namespace gpu-platform \
+     --init-secrets --release-manifest /path/to/release.json \
+     --apply
    ```
+   - 프로덕션 확장 옵션: `deploy/gpu-platform/values.yaml`에서 `tls.certManager.enabled=true`(자동 TLS 인증서 회전), `ha.pdb.enabled=true` / `ha.hpa.enabled=true`(다중 레플리카 고가용성), `observability.serviceMonitor.enabled=true` / `observability.prometheusRule.enabled=true`(Prometheus 메트릭·알림), `database.bundled=false` + `externalDsnSecret` 및 `oidc.issuerUrl`(외부 관리형 DB/IdP)을 지원합니다.
+   - 멀티아키텍처(`linux/amd64`, `linux/arm64`) 표준 OCI 이미지는 `deploy/gpu-platform/Containerfile`과 `.github/workflows/release-images.yml`로 빌드·배포합니다.
 
 ### 2.1 Helm 릴리스 및 사전 게이트 검증
 1. **계측기 준비 Job 사전 검증 (`scripts/verify_meter_workload_gate.py`)**

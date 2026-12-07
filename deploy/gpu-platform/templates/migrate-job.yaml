@@ -1,0 +1,112 @@
+{{- if .Values.migrations.enabled }}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ .Release.Name }}-migrate
+  labels:
+    {{- include "gpu-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: migration
+  annotations:
+    "helm.sh/hook": post-install,post-upgrade
+    "helm.sh/hook-weight": "-5"
+    "helm.sh/hook-delete-policy": before-hook-creation
+spec:
+  backoffLimit: {{ .Values.migrations.backoffLimit }}
+  activeDeadlineSeconds: {{ .Values.migrations.activeDeadlineSeconds }}
+  template:
+    metadata:
+      labels:
+        {{- include "gpu-platform.labels" . | nindent 8 }}
+        app.kubernetes.io/component: migration
+    spec:
+      automountServiceAccountToken: false
+      restartPolicy: OnFailure
+      {{- with .Values.image.pullSecrets }}
+      imagePullSecrets:
+        {{- range . }}
+        - name: {{ . | quote }}
+        {{- end }}
+      {{- end }}
+      {{- with .Values.controlPlane.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.controlPlane.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      initContainers:
+        - name: materialize-private-inputs
+          image: {{ include "gpu-platform.image" . | quote }}
+          imagePullPolicy: {{ .Values.image.pullPolicy | quote }}
+          command: ["sh", "-eu", "-c"]
+          args:
+            - |
+              umask 077
+              for f in /input/*; do
+                [ -e "$f" ] || continue
+                cp -L "$f" "/runtime/$(basename "$f")"
+              done
+              chmod 0400 /runtime/*
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          volumeMounts:
+            - name: private-inputs
+              mountPath: /input
+              readOnly: true
+            - name: runtime
+              mountPath: /runtime
+      containers:
+        - name: migrate
+          image: {{ include "gpu-platform.image" . | quote }}
+          imagePullPolicy: {{ .Values.image.pullPolicy | quote }}
+          command: ["python", "-c"]
+          args:
+            - |
+              import json, socket, subprocess, sys, time
+              from psycopg.conninfo import conninfo_to_dict
+              cfg = json.load(open("/runtime/config.json"))
+              dsn = open(cfg["database"]["dsn_files"]["migration"]).read().strip()
+              info = conninfo_to_dict(dsn)
+              host, port = info["host"], int(info.get("port", 5432))
+              for _ in range(60):
+                  try:
+                      with socket.create_connection((host, port), timeout=2):
+                          break
+                  except OSError:
+                      time.sleep(2)
+              else:
+                  sys.exit("postgres endpoint not reachable")
+              subprocess.run(
+                  ["gpu-platform-server", "migrate", "--config", "/runtime/config.json"],
+                  check=True,
+              )
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {cpu: "1", memory: 512Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          volumeMounts:
+            - name: runtime
+              mountPath: /runtime
+              readOnly: true
+      volumes:
+        - name: private-inputs
+          secret:
+            secretName: {{ .Values.controlPlane.privateInputsSecret | quote }}
+            defaultMode: 0440
+        - name: runtime
+          emptyDir:
+            medium: Memory
+            sizeLimit: 16Mi
+{{- end }}

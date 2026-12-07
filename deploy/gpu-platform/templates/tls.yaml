@@ -1,0 +1,19 @@
+{{- if .Values.tls.certManager.enabled }}
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: {{ .Release.Name }}-api-tls
+  labels:
+    {{- include "gpu-platform.labels" . | nindent 4 }}
+spec:
+  secretName: {{ .Release.Name }}-api-cert-manager-tls
+  duration: {{ .Values.tls.certManager.duration | quote }}
+  renewBefore: {{ .Values.tls.certManager.renewBefore | quote }}
+  dnsNames:
+    - {{ printf "%s-api" .Release.Name | quote }}
+    - {{ printf "%s-api.%s.svc" .Release.Name .Release.Namespace | quote }}
+    - {{ printf "%s-api.%s.svc.cluster.local" .Release.Name .Release.Namespace | quote }}
+  issuerRef:
+    name: {{ required "tls.certManager.issuerRef.name required when certManager is enabled" .Values.tls.certManager.issuerRef.name | quote }}
+    kind: {{ default "ClusterIssuer" .Values.tls.certManager.issuerRef.kind | quote }}
+{{- end }}

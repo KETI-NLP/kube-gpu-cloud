@@ -12,6 +12,7 @@ from typing import Annotated, Any
 import typer
 
 from gpu_platform_cli.cluster_preflight import render_bootstrap_values, run_preflight
+from gpu_platform_cli.cluster_secrets import ensure_day0_secrets
 
 
 def _default_chart_path() -> Path:
@@ -50,6 +51,8 @@ def run_bootstrap(
     external_dsn_secret: str,
     apply: bool,
     allow_unready: bool,
+    init_secrets: bool = False,
+    release_manifest: Path | None = None,
 ) -> dict[str, Any]:
     """Run preflight, synthesize cluster values, and execute Helm dry-run or install."""
     preflight = run_preflight(kubeconfig, context=context)
@@ -61,6 +64,20 @@ def run_bootstrap(
             "blocked_by_preflight": True,
             "preflight": preflight,
         }
+    secret_summary: dict[str, Any] | None = None
+    if init_secrets:
+        if release_manifest is None:
+            raise ValueError("--init-secrets requires --release-manifest /path/to/release.json")
+        secret_summary = ensure_day0_secrets(
+            kubeconfig=kubeconfig,
+            context=context,
+            namespace=namespace,
+            release=release,
+            preflight=preflight,
+            release_manifest_raw=release_manifest.read_bytes(),
+            oidc_issuer_url=oidc_issuer_url,
+            apply=apply,
+        )
     values = render_bootstrap_values(
         preflight,
         image_repository=image_repository,
@@ -99,7 +116,7 @@ def run_bootstrap(
     rendered_docs = [
         line.strip() for line in proc.stdout.splitlines() if line.startswith(("kind:", "  name:"))
     ]
-    return {
+    out = {
         "contract": "gpu-platform-cluster-bootstrap/v1",
         "applied": apply,
         "dry_run": not apply,
@@ -111,6 +128,9 @@ def run_bootstrap(
         "values": values,
         "helm_summary_lines": rendered_docs[:40],
     }
+    if secret_summary is not None:
+        out["secrets"] = secret_summary
+    return out
 
 
 def register_cluster_bootstrap_cli(cluster: typer.Typer, emit) -> None:
@@ -168,6 +188,17 @@ def register_cluster_bootstrap_cli(cluster: typer.Typer, emit) -> None:
         apply: Annotated[
             bool, typer.Option("--apply", help="Apply Helm install/upgrade (default is dry-run).")
         ] = False,
+        init_secrets: Annotated[
+            bool,
+            typer.Option(
+                "--init-secrets",
+                help="Idempotently synthesize Day-0 TLS/DB/config Secrets if absent.",
+            ),
+        ] = False,
+        release_manifest: Annotated[
+            Path | None,
+            typer.Option(help="Path to release.json (required with --init-secrets)."),
+        ] = None,
         allow_unready: Annotated[
             bool,
             typer.Option(
@@ -194,6 +225,8 @@ def register_cluster_bootstrap_cli(cluster: typer.Typer, emit) -> None:
                 external_dsn_secret=external_dsn_secret,
                 apply=apply,
                 allow_unready=allow_unready,
+                init_secrets=init_secrets,
+                release_manifest=release_manifest,
             )
         except (FileNotFoundError, OSError, RuntimeError, ValueError) as exc:
             typer.echo(json.dumps({"error": str(exc)}), err=True)

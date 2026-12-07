@@ -1,0 +1,109 @@
+{{- if .Values.ha.pdb.enabled }}
+{{- range $comp := list
+  (dict "name" "api" "replicas" .Values.controlPlane.api.replicas)
+  (dict "name" "worker" "replicas" .Values.controlPlane.worker.replicas)
+  (dict "name" "serving-scope-worker" "replicas" .Values.controlPlane.servingScopeWorker.replicas)
+}}
+{{- if ge (int $comp.replicas) 2 }}
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ printf "%s-%s" $.Release.Name $comp.name }}
+  labels:
+    {{- include "gpu-platform.labels" $ | nindent 4 }}
+    app.kubernetes.io/component: {{ $comp.name }}
+spec:
+  minAvailable: {{ $.Values.ha.pdb.minAvailable }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: {{ $.Release.Name }}
+      app.kubernetes.io/component: {{ $comp.name }}
+---
+{{- end }}
+{{- end }}
+{{- end }}
+{{- if .Values.ha.hpa.enabled }}
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: {{ .Release.Name }}-api
+  labels:
+    {{- include "gpu-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: api
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: {{ .Release.Name }}-api
+  minReplicas: {{ .Values.ha.hpa.minReplicas }}
+  maxReplicas: {{ .Values.ha.hpa.maxReplicas }}
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: {{ .Values.ha.hpa.targetCPUUtilizationPercentage }}
+---
+{{- end }}
+{{- if .Values.observability.serviceMonitor.enabled }}
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: {{ .Release.Name }}-api
+  labels:
+    {{- include "gpu-platform.labels" . | nindent 4 }}
+    {{- with .Values.observability.serviceMonitor.labels }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: {{ .Release.Name }}
+      app.kubernetes.io/component: api
+  endpoints:
+    - port: https
+      scheme: https
+      path: /health/ready
+      interval: {{ .Values.observability.serviceMonitor.interval | quote }}
+      scrapeTimeout: {{ .Values.observability.serviceMonitor.scrapeTimeout | quote }}
+      tlsConfig:
+        insecureSkipVerify: true
+---
+{{- end }}
+{{- if .Values.observability.prometheusRule.enabled }}
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: {{ .Release.Name }}-alerts
+  labels:
+    {{- include "gpu-platform.labels" . | nindent 4 }}
+    {{- with .Values.observability.prometheusRule.labels }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+spec:
+  groups:
+    - name: gpu-platform.rules
+      rules:
+        - alert: GpuPlatformApiUnavailable
+          expr: kube_deployment_status_replicas_available{namespace={{ .Release.Namespace | quote }},deployment={{ printf "%s-api" .Release.Name | quote }}} < 1
+          for: 2m
+          labels:
+            severity: critical
+          annotations:
+            summary: "GPU Platform API has zero available replicas"
+        - alert: GpuPlatformWorkerCrashLooping
+          expr: rate(kube_pod_container_status_restarts_total{namespace={{ .Release.Namespace | quote }},pod=~{{ printf "%s-.*worker.*" .Release.Name | quote }}}[10m]) > 0
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: "GPU Platform worker container is restarting"
+        - alert: GpuPlatformPostgresUnavailable
+          expr: kube_statefulset_status_replicas_ready{namespace={{ .Release.Namespace | quote }},statefulset={{ printf "%s-postgres" .Release.Name | quote }}} < 1
+          for: 2m
+          labels:
+            severity: critical
+          annotations:
+            summary: "GPU Platform PostgreSQL StatefulSet is not ready"
+{{- end }}

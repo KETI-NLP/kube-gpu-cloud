@@ -51,14 +51,47 @@ spec:
         runAsGroup: 70
         fsGroup: 70
         seccompProfile: {type: RuntimeDefault}
+      initContainers:
+        - name: prepare-db-tls
+          image: {{ .Values.database.image | quote }}
+          imagePullPolicy: IfNotPresent
+          command: ["sh", "-eu", "-c"]
+          args:
+            - |
+              cp /tls-in/db.crt /tls/db.crt
+              cp /tls-in/db.key /tls/db.key
+              cp /tls-in/db-ca.pem /tls/db-ca.pem
+              chmod 0644 /tls/db.crt /tls/db-ca.pem
+              chmod 0600 /tls/db.key
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          volumeMounts:
+            - name: tls-in
+              mountPath: /tls-in
+              readOnly: true
+            - name: tls
+              mountPath: /tls
       containers:
         - name: postgres
           image: {{ .Values.database.image | quote }}
           imagePullPolicy: IfNotPresent
+          args:
+            - -c
+            - ssl=on
+            - -c
+            - ssl_cert_file=/tls/db.crt
+            - -c
+            - ssl_key_file=/tls/db.key
+            - -c
+            - ssl_ca_file=/tls/db-ca.pem
           ports:
             - name: postgres
               containerPort: 5432
           env:
+            - name: PGDATA
+              value: /var/lib/postgresql/data/pgdata
             - name: POSTGRES_DB
               value: {{ .Values.database.databaseName | quote }}
             - name: POSTGRES_USER
@@ -81,6 +114,28 @@ spec:
           volumeMounts:
             - name: data
               mountPath: /var/lib/postgresql/data
+            - name: tls
+              mountPath: /tls
+              readOnly: true
+            - name: init-roles
+              mountPath: /docker-entrypoint-initdb.d
+              readOnly: true
+      volumes:
+        - name: tls-in
+          secret:
+            secretName: {{ .Values.database.tlsSecret | quote }}
+            defaultMode: 0440
+        - name: tls
+          emptyDir:
+            medium: Memory
+            sizeLimit: 4Mi
+        - name: init-roles
+          secret:
+            secretName: {{ .Values.database.credentialsSecret | quote }}
+            items:
+              - key: 01-roles.sql
+                path: 01-roles.sql
+            defaultMode: 0440
   volumeClaimTemplates:
     - metadata:
         name: data
