@@ -26,7 +26,7 @@ PROMETHEUS_CONTENT_TYPE = "text/plain; version=0.0.4; charset=utf-8"
 BYPASS_RATE_LIMIT_PATHS = frozenset(
     {"/health/ready", "/metrics", "/ui", "/ui/auth/config", "/version"}
 )
-PLATFORM_VERSION = "1.2.0"
+PLATFORM_VERSION = "1.3.0"
 
 
 def normalize_path(path: str) -> str:
@@ -51,6 +51,9 @@ class MetricsRegistry:
         self._openai_completion_tokens: int = 0
         self._autopilot_ticks: int = 0
         self._workspaces_reclaimed: int = 0
+        self._mig_quotes: int = 0
+        self._fleet_bursts: int = 0
+        self._cache_warm_models: int = 0
         self._started_at: float = time.time()
 
     def observe_request(self, method: str, path: str, status: int, duration_s: float) -> None:
@@ -81,6 +84,18 @@ class MetricsRegistry:
     def inc_workspaces_reclaimed(self, count: int = 1) -> None:
         with self._lock:
             self._workspaces_reclaimed += max(0, int(count))
+
+    def inc_mig_quotes(self) -> None:
+        with self._lock:
+            self._mig_quotes += 1
+
+    def inc_fleet_bursts(self) -> None:
+        with self._lock:
+            self._fleet_bursts += 1
+
+    def set_cache_warm_models(self, count: int) -> None:
+        with self._lock:
+            self._cache_warm_models = max(0, int(count))
 
     def render(self, db_snapshot: dict[str, Any] | None = None) -> str:
         lines: list[str] = [
@@ -129,6 +144,15 @@ class MetricsRegistry:
                     "# HELP gpu_platform_workspaces_reclaimed_total Total interactive GPU workspaces auto-reclaimed for idleness.",
                     "# TYPE gpu_platform_workspaces_reclaimed_total counter",
                     f"gpu_platform_workspaces_reclaimed_total {self._workspaces_reclaimed}",
+                    "# HELP gpu_platform_mig_quotes_total Total MIG and fractional GPU slice quotes computed.",
+                    "# TYPE gpu_platform_mig_quotes_total counter",
+                    f"gpu_platform_mig_quotes_total {self._mig_quotes}",
+                    "# HELP gpu_platform_fleet_bursts_total Total multi-cluster hybrid cloud burst routing decisions.",
+                    "# TYPE gpu_platform_fleet_bursts_total counter",
+                    f"gpu_platform_fleet_bursts_total {self._fleet_bursts}",
+                    "# HELP gpu_platform_cache_warm_models Number of pre-warmed models currently cached on GPU nodes.",
+                    "# TYPE gpu_platform_cache_warm_models gauge",
+                    f"gpu_platform_cache_warm_models {self._cache_warm_models}",
                 ]
             )
 
@@ -480,6 +504,10 @@ def register_observability_routes(
                     "dynamic_gpu_rate_card",
                     "monthly_chargeback_reports",
                     "autonomous_autopilot_loop",
+                    "mig_fractional_gpu",
+                    "prefix_aware_lora_router",
+                    "topology_cache_gang_placement",
+                    "hybrid_cloud_fleet_burst",
                 ],
             },
             headers={"Cache-Control": "no-store"},

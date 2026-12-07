@@ -21,8 +21,11 @@ from gpu_platform.application.billing_reports import register_billing_report_rou
 from gpu_platform.application.cluster_sessions import validate_cluster_signers
 from gpu_platform.application.credits import CreditService
 from gpu_platform.application.fair_share import register_fair_share_routes
+from gpu_platform.application.fleet_broker import register_fleet_broker_routes
 from gpu_platform.application.gpu_health import register_gpu_health_routes
+from gpu_platform.application.mig_fractional import register_mig_routes
 from gpu_platform.application.service import Service
+from gpu_platform.application.topology_cache import register_topology_cache_routes
 from gpu_platform.application.workspaces import WorkspaceManager, register_workspace_routes
 from gpu_platform.domain.models import Problem
 from gpu_platform.domain.profiles import PROFILES
@@ -658,4 +661,7 @@ def create_app(
         )
     )
     register_autopilot_routes(app, service.uow, run, token, controller=ap)
+    register_mig_routes(app, service.uow, run, token, metrics_registry=metrics_registry)
+    register_topology_cache_routes(app, service.uow, run, token, metrics_registry=metrics_registry)
+    register_fleet_broker_routes(app, service.uow, run, token, metrics_registry=metrics_registry)
     return app

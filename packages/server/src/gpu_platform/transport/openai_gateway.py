@@ -1,8 +1,10 @@
 """OpenAI-compatible Inference Gateway (/v1/models, /v1/chat/completions, /v1/embeddings)
-with exact token metering and Scale-to-Zero activity tracking."""
+with Prefix-Cache Aware multi-replica routing, circuit breaking, LoRA multi-tenancy,
+token metering, and Scale-to-Zero activity tracking."""
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import threading
@@ -10,7 +12,7 @@ import time
 import urllib.error
 import urllib.request
 from collections.abc import Callable, Iterator
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 from fastapi import Header, Request
@@ -26,6 +28,70 @@ class ModelBackend:
     microcredits_per_1k_completion: int = 30
     replicas: int = 1
     owned_by: str = "gpu-platform"
+    upstream_urls: list[str] = field(default_factory=list)
+    lora_adapters: dict[str, dict[str, Any]] = field(default_factory=dict)
+
+    def replica_endpoints(self) -> list[str]:
+        urls = [u.rstrip("/") for u in self.upstream_urls if u.strip()]
+        if urls:
+            return urls
+        return [self.upstream_url.rstrip("/")]
+
+
+def extract_prompt_prefix(body: dict[str, Any], *, max_chars: int = 512) -> str:
+    """Extract stable prompt prefix (system + first user message) for KV-Cache affinity hashing."""
+    messages = body.get("messages")
+    if isinstance(messages, list):
+        parts: list[str] = []
+        for msg in messages[:2]:
+            if isinstance(msg, dict):
+                role = str(msg.get("role", ""))
+                content = msg.get("content", "")
+                if isinstance(content, str):
+                    parts.append(f"{role}:{content}")
+        return "|".join(parts)[:max_chars]
+    inp = body.get("input", "")
+    return str(inp)[:max_chars]
+
+
+class PrefixAwareRouter:
+    """Rendezvous consistent-hash router maximizing KV-Cache hits with per-replica circuit breaking."""
+
+    def __init__(self, *, failure_threshold: int = 2, cooldown_seconds: float = 30.0) -> None:
+        self._lock = threading.Lock()
+        self._failures: dict[str, int] = {}
+        self._open_until: dict[str, float] = {}
+        self.failure_threshold = max(1, failure_threshold)
+        self.cooldown_seconds = max(1.0, cooldown_seconds)
+
+    def rank_replicas(
+        self, endpoints: list[str], prefix_key: str, *, now: float | None = None
+    ) -> tuple[list[str], str]:
+        ts = time.monotonic() if now is None else now
+        prefix_hash = hashlib.sha256(prefix_key.encode("utf-8")).hexdigest()[:16]
+        with self._lock:
+            healthy = [ep for ep in endpoints if self._open_until.get(ep, 0.0) <= ts]
+        candidates = healthy if healthy else list(endpoints)
+        # Rendezvous hashing: score(ep, prefix_hash) = sha256(prefix_hash + "|" + ep)
+        ranked = sorted(
+            candidates,
+            key=lambda ep: hashlib.sha256(f"{prefix_hash}|{ep}".encode()).hexdigest(),
+            reverse=True,
+        )
+        return ranked, prefix_hash
+
+    def record_success(self, endpoint: str) -> None:
+        with self._lock:
+            self._failures[endpoint] = 0
+            self._open_until.pop(endpoint, None)
+
+    def record_failure(self, endpoint: str, *, now: float | None = None) -> None:
+        ts = time.monotonic() if now is None else now
+        with self._lock:
+            count = self._failures.get(endpoint, 0) + 1
+            self._failures[endpoint] = count
+            if count >= self.failure_threshold:
+                self._open_until[endpoint] = ts + self.cooldown_seconds
 
 
 class ScaleToZeroTracker:
@@ -38,6 +104,7 @@ class ScaleToZeroTracker:
         idle_timeout_seconds: float | None = None,
         wake_hook: Callable[[ModelBackend], bool] | None = None,
         scale_down_hook: Callable[[ModelBackend], bool] | None = None,
+        router: PrefixAwareRouter | None = None,
     ) -> None:
         self._lock = threading.Lock()
         self._backends: dict[str, ModelBackend] = dict(backends or {})
@@ -49,11 +116,13 @@ class ScaleToZeroTracker:
         self._last_active: dict[str, float] = {}
         self._wake_hook = wake_hook
         self._scale_down_hook = scale_down_hook
+        self.router = router if router is not None else PrefixAwareRouter()
         self.wake_count: int = 0
         self.scale_down_count: int = 0
         self.prompt_tokens_total: int = 0
         self.completion_tokens_total: int = 0
         self.requests_total: int = 0
+        self._adapter_tokens: dict[str, dict[str, int]] = {}
 
     def register(self, backend: ModelBackend) -> None:
         with self._lock:
@@ -68,6 +137,20 @@ class ScaleToZeroTracker:
     def get(self, model_id: str) -> ModelBackend | None:
         with self._lock:
             return self._backends.get(model_id)
+
+    def resolve_model_and_adapter(
+        self, requested_model: str
+    ) -> tuple[ModelBackend | None, str | None, dict[str, Any] | None]:
+        """Resolve `base-model` or `base-model:lora-adapter` to (backend, adapter_name, adapter_cfg)."""
+        with self._lock:
+            if requested_model in self._backends:
+                return self._backends[requested_model], None, None
+            if ":" in requested_model:
+                base_id, adapter_name = requested_model.split(":", 1)
+                backend = self._backends.get(base_id)
+                if backend is not None and adapter_name in backend.lora_adapters:
+                    return backend, adapter_name, backend.lora_adapters[adapter_name]
+        return None, None, None
 
     def touch_and_ensure_awake(
         self, model_id: str, *, now: float | None = None
@@ -88,11 +171,26 @@ class ScaleToZeroTracker:
                 self.wake_count += 1
         return backend
 
-    def record_usage(self, prompt_tokens: int, completion_tokens: int) -> None:
+    def record_usage(
+        self, prompt_tokens: int, completion_tokens: int, *, adapter_key: str | None = None
+    ) -> None:
+        p = max(0, int(prompt_tokens))
+        c = max(0, int(completion_tokens))
         with self._lock:
             self.requests_total += 1
-            self.prompt_tokens_total += max(0, int(prompt_tokens))
-            self.completion_tokens_total += max(0, int(completion_tokens))
+            self.prompt_tokens_total += p
+            self.completion_tokens_total += c
+            if adapter_key:
+                entry = self._adapter_tokens.setdefault(
+                    adapter_key, {"requests": 0, "prompt_tokens": 0, "completion_tokens": 0}
+                )
+                entry["requests"] += 1
+                entry["prompt_tokens"] += p
+                entry["completion_tokens"] += c
+
+    def adapter_usage(self) -> dict[str, dict[str, int]]:
+        with self._lock:
+            return {k: dict(v) for k, v in self._adapter_tokens.items()}
 
     def reconcile_idle(self, *, now: float | None = None) -> list[str]:
         """Scale down active models that have been idle longer than `idle_timeout_seconds`."""
@@ -140,39 +238,50 @@ def load_backends_from_env() -> dict[str, ModelBackend]:
     out: dict[str, ModelBackend] = {}
     if isinstance(items, list):
         for item in items:
-            if (
-                not isinstance(item, dict)
-                or not item.get("model_id")
-                or not item.get("upstream_url")
-            ):
+            if not isinstance(item, dict) or not item.get("model_id"):
+                continue
+            urls = [str(u).rstrip("/") for u in (item.get("upstream_urls") or []) if u]
+            primary = str(item.get("upstream_url") or (urls[0] if urls else "")).rstrip("/")
+            if not primary:
                 continue
             b = ModelBackend(
                 model_id=str(item["model_id"]),
-                upstream_url=str(item["upstream_url"]).rstrip("/"),
+                upstream_url=primary,
+                upstream_urls=urls,
                 api_key=str(item.get("api_key", "")),
                 microcredits_per_1k_prompt=int(item.get("microcredits_per_1k_prompt", 10)),
                 microcredits_per_1k_completion=int(item.get("microcredits_per_1k_completion", 30)),
                 replicas=int(item.get("replicas", 1)),
                 owned_by=str(item.get("owned_by", "gpu-platform")),
+                lora_adapters=dict(item.get("lora_adapters") or {}),
             )
             out[b.model_id] = b
     return out
 
 
-def estimate_microcredits(backend: ModelBackend, prompt_tokens: int, completion_tokens: int) -> int:
+def estimate_microcredits(
+    backend: ModelBackend,
+    prompt_tokens: int,
+    completion_tokens: int,
+    *,
+    surcharge_pct: int = 0,
+) -> int:
     p_cost = (max(0, prompt_tokens) * backend.microcredits_per_1k_prompt + 999) // 1000
     c_cost = (max(0, completion_tokens) * backend.microcredits_per_1k_completion + 999) // 1000
-    return max(0, p_cost + c_cost)
+    base = max(0, p_cost + c_cost)
+    if surcharge_pct > 0 and base > 0:
+        return (base * (100 + surcharge_pct) + 99) // 100
+    return base
 
 
-def _forward_json(
-    backend: ModelBackend, path: str, body: dict[str, Any], timeout_s: float = 60.0
+def _forward_json_to_endpoint(
+    endpoint: str, api_key: str, path: str, body: dict[str, Any], timeout_s: float = 60.0
 ) -> dict[str, Any]:
     headers = {"Content-Type": "application/json"}
-    if backend.api_key:
-        headers["Authorization"] = f"Bearer {backend.api_key}"
+    if api_key:
+        headers["Authorization"] = f"Bearer {api_key}"
     req = urllib.request.Request(
-        f"{backend.upstream_url}{path}",
+        f"{endpoint}{path}",
         data=json.dumps(body).encode("utf-8"),
         method="POST",
         headers=headers,
@@ -198,20 +307,33 @@ def register_openai_gateway_routes(
         credential = token_parser(authorization)
         run(lambda: service.me(credential))
         now_ts = int(time.time())
-        data = [
-            {
-                "id": b.model_id,
-                "object": "model",
-                "created": now_ts,
-                "owned_by": b.owned_by,
-                "gpu_platform": {
-                    "replicas": b.replicas,
-                    "microcredits_per_1k_prompt": b.microcredits_per_1k_prompt,
-                    "microcredits_per_1k_completion": b.microcredits_per_1k_completion,
-                },
-            }
-            for b in gw.list_backends()
-        ]
+        data: list[dict[str, Any]] = []
+        for b in gw.list_backends():
+            data.append(
+                {
+                    "id": b.model_id,
+                    "object": "model",
+                    "created": now_ts,
+                    "owned_by": b.owned_by,
+                    "gpu_platform": {
+                        "replicas": b.replicas,
+                        "replica_endpoints": len(b.replica_endpoints()),
+                        "lora_adapters": sorted(b.lora_adapters.keys()),
+                        "microcredits_per_1k_prompt": b.microcredits_per_1k_prompt,
+                        "microcredits_per_1k_completion": b.microcredits_per_1k_completion,
+                    },
+                }
+            )
+            for adapter_name in sorted(b.lora_adapters.keys()):
+                data.append(
+                    {
+                        "id": f"{b.model_id}:{adapter_name}",
+                        "object": "model",
+                        "created": now_ts,
+                        "owned_by": b.owned_by,
+                        "parent": b.model_id,
+                    }
+                )
         return JSONResponse({"object": "list", "data": data})
 
     @app.post("/v1/chat/completions", include_in_schema=False)
@@ -225,8 +347,8 @@ def register_openai_gateway_routes(
                 {"error": {"message": "Invalid JSON body", "type": "invalid_request_error"}},
                 status_code=400,
             )
-        model_id = str(body.get("model", "")).strip()
-        if not model_id or not isinstance(body.get("messages"), list):
+        requested_model = str(body.get("model", "")).strip()
+        if not requested_model or not isinstance(body.get("messages"), list):
             return JSONResponse(
                 {
                     "error": {
@@ -237,28 +359,56 @@ def register_openai_gateway_routes(
                 status_code=400,
             )
 
-        backend = gw.touch_and_ensure_awake(model_id)
-        if backend is None:
+        resolved, adapter_name, adapter_cfg = gw.resolve_model_and_adapter(requested_model)
+        if resolved is None:
             return JSONResponse(
                 {
                     "error": {
-                        "message": f"Model '{model_id}' is not registered or failed to wake.",
+                        "message": f"Model '{requested_model}' is not registered.",
                         "type": "invalid_request_error",
                         "code": "model_not_found",
                     }
                 },
                 status_code=404,
             )
+        backend = gw.touch_and_ensure_awake(resolved.model_id)
+        if backend is None:
+            return JSONResponse(
+                {
+                    "error": {
+                        "message": f"Model '{requested_model}' failed to wake from Scale-to-Zero.",
+                        "type": "api_error",
+                    }
+                },
+                status_code=503,
+            )
+
+        prefix = extract_prompt_prefix(body)
+        ranked, prefix_hash = gw.router.rank_replicas(backend.replica_endpoints(), prefix)
+        adapter_key = f"{backend.model_id}:{adapter_name}" if adapter_name else None
+        surcharge_pct = int((adapter_cfg or {}).get("surcharge_pct", 0))
 
         is_stream = bool(body.get("stream", False))
         if not is_stream:
-            try:
-                upstream = _forward_json(backend, "/v1/chat/completions", body)
-            except (urllib.error.URLError, OSError, json.JSONDecodeError) as exc:
+            last_exc: Exception | None = None
+            chosen_ep = ranked[0]
+            upstream: dict[str, Any] | None = None
+            for ep in ranked:
+                try:
+                    upstream = _forward_json_to_endpoint(
+                        ep, backend.api_key, "/v1/chat/completions", body
+                    )
+                    gw.router.record_success(ep)
+                    chosen_ep = ep
+                    break
+                except (urllib.error.URLError, OSError, json.JSONDecodeError) as exc:
+                    gw.router.record_failure(ep)
+                    last_exc = exc
+            if upstream is None:
                 return JSONResponse(
                     {
                         "error": {
-                            "message": f"Upstream inference backend unavailable: {exc}",
+                            "message": f"All upstream inference replicas unavailable: {last_exc}",
                             "type": "api_error",
                         }
                     },
@@ -267,26 +417,30 @@ def register_openai_gateway_routes(
             usage = upstream.get("usage") or {}
             p_tok = int(usage.get("prompt_tokens", 0))
             c_tok = int(usage.get("completion_tokens", 0))
-            gw.record_usage(p_tok, c_tok)
+            gw.record_usage(p_tok, c_tok, adapter_key=adapter_key)
             if metrics_registry is not None:
                 metrics_registry.observe_openai_tokens(p_tok, c_tok)
-            est_uc = estimate_microcredits(backend, p_tok, c_tok)
-            return JSONResponse(
-                upstream,
-                headers={
-                    "X-GPU-Platform-Prompt-Tokens": str(p_tok),
-                    "X-GPU-Platform-Completion-Tokens": str(c_tok),
-                    "X-GPU-Platform-Estimated-Microcredits": str(est_uc),
-                },
-            )
+            est_uc = estimate_microcredits(backend, p_tok, c_tok, surcharge_pct=surcharge_pct)
+            resp_headers = {
+                "X-GPU-Platform-Prompt-Tokens": str(p_tok),
+                "X-GPU-Platform-Completion-Tokens": str(c_tok),
+                "X-GPU-Platform-Estimated-Microcredits": str(est_uc),
+                "X-GPU-Platform-Replica-Url": chosen_ep,
+                "X-GPU-Platform-Prefix-Hash": prefix_hash,
+            }
+            if adapter_name:
+                resp_headers["X-GPU-Platform-LoRA-Adapter"] = adapter_name
+            return JSONResponse(upstream, headers=resp_headers)
 
-        # Streaming SSE passthrough with token extraction from final chunk
+        # Streaming SSE passthrough on highest-affinity healthy replica
+        target_ep = ranked[0]
+
         def _stream_chunks() -> Iterator[bytes]:
             headers = {"Content-Type": "application/json", "Accept": "text/event-stream"}
             if backend.api_key:
                 headers["Authorization"] = f"Bearer {backend.api_key}"
             req = urllib.request.Request(
-                f"{backend.upstream_url}/v1/chat/completions",
+                f"{target_ep}/v1/chat/completions",
                 data=json.dumps(body).encode("utf-8"),
                 method="POST",
                 headers=headers,
@@ -295,6 +449,7 @@ def register_openai_gateway_routes(
             c_tok = 0
             try:
                 with urllib.request.urlopen(req, timeout=120.0) as resp:
+                    gw.router.record_success(target_ep)
                     for raw_line in resp:
                         line = raw_line.decode("utf-8", errors="ignore").strip()
                         if line.startswith("data: ") and line != "data: [DONE]":
@@ -311,15 +466,23 @@ def register_openai_gateway_routes(
                             except json.JSONDecodeError:
                                 pass
                         yield raw_line
+            except OSError:
+                gw.router.record_failure(target_ep)
             finally:
-                gw.record_usage(p_tok, c_tok)
+                gw.record_usage(p_tok, c_tok, adapter_key=adapter_key)
                 if metrics_registry is not None:
                     metrics_registry.observe_openai_tokens(p_tok, c_tok)
 
+        stream_headers = {
+            "Cache-Control": "no-cache",
+            "X-Accel-Buffering": "no",
+            "X-GPU-Platform-Replica-Url": target_ep,
+            "X-GPU-Platform-Prefix-Hash": prefix_hash,
+        }
+        if adapter_name:
+            stream_headers["X-GPU-Platform-LoRA-Adapter"] = adapter_name
         return StreamingResponse(
-            _stream_chunks(),
-            media_type="text/event-stream",
-            headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+            _stream_chunks(), media_type="text/event-stream", headers=stream_headers
         )
 
     @app.post("/v1/embeddings", include_in_schema=False)
@@ -333,16 +496,27 @@ def register_openai_gateway_routes(
                 {"error": {"message": "Invalid JSON body", "type": "invalid_request_error"}},
                 status_code=400,
             )
-        model_id = str(body.get("model", "")).strip()
-        backend = gw.touch_and_ensure_awake(model_id)
+        requested_model = str(body.get("model", "")).strip()
+        resolved, _adapter_name, _cfg = gw.resolve_model_and_adapter(requested_model)
+        backend = gw.touch_and_ensure_awake(resolved.model_id) if resolved is not None else None
         if backend is None:
             return JSONResponse(
-                {"error": {"message": f"Model '{model_id}' not found", "code": "model_not_found"}},
+                {
+                    "error": {
+                        "message": f"Model '{requested_model}' not found",
+                        "code": "model_not_found",
+                    }
+                },
                 status_code=404,
             )
+        ranked, prefix_hash = gw.router.rank_replicas(
+            backend.replica_endpoints(), extract_prompt_prefix(body)
+        )
         try:
-            upstream = _forward_json(backend, "/v1/embeddings", body)
+            upstream = _forward_json_to_endpoint(ranked[0], backend.api_key, "/v1/embeddings", body)
+            gw.router.record_success(ranked[0])
         except (urllib.error.URLError, OSError, json.JSONDecodeError) as exc:
+            gw.router.record_failure(ranked[0])
             return JSONResponse(
                 {"error": {"message": f"Upstream backend unavailable: {exc}", "type": "api_error"}},
                 status_code=502,
@@ -358,6 +532,8 @@ def register_openai_gateway_routes(
             headers={
                 "X-GPU-Platform-Prompt-Tokens": str(p_tok),
                 "X-GPU-Platform-Estimated-Microcredits": str(est_uc),
+                "X-GPU-Platform-Replica-Url": ranked[0],
+                "X-GPU-Platform-Prefix-Hash": prefix_hash,
             },
         )
 
