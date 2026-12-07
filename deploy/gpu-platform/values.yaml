@@ -50,6 +50,12 @@ migrations:
 
 database:
   bundled: true
+  cnpg:
+    enabled: false
+    instances: 3
+    imageName: ghcr.io/cloudnative-pg/postgresql:16.4
+    storageSize: 50Gi
+    backupRetentionPolicy: 14d
   image: docker.io/library/postgres:16-alpine
   databaseName: gpu_platform
   username: postgres
@@ -91,6 +97,8 @@ observability:
     enabled: false
     interval: 30s
     scrapeTimeout: 10s
+    caSecret: ""
+    caSecretKey: api-ca.pem
     labels: {}
   prometheusRule:
     enabled: false

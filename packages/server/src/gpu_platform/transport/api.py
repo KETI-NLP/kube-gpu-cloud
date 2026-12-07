@@ -28,11 +28,18 @@ from gpu_platform.transport.authority_sources import register_authority_sources
 from gpu_platform.transport.checkpoints import register_checkpoints
 from gpu_platform.transport.cluster_access import register_cluster_access
 from gpu_platform.transport.credits import register_credits
+from gpu_platform.transport.dashboard import register_dashboard_route
 from gpu_platform.transport.execution_objects import register_execution_objects
 from gpu_platform.transport.inventory import register_inventory
 from gpu_platform.transport.investigations import register_investigations
 from gpu_platform.transport.invocation_recovery import register_invocation_recovery
 from gpu_platform.transport.kubernetes_reader import register_kubernetes_reader, status_response
+from gpu_platform.transport.observability import (
+    MetricsRegistry,
+    ObservabilityMiddleware,
+    default_rate_limiter,
+    register_observability_routes,
+)
 from gpu_platform.transport.observation_archive import register_observation_archive
 from gpu_platform.transport.observation_review import register_observation_review
 from gpu_platform.transport.observations import register_observations
@@ -204,6 +211,7 @@ def create_app(
     readiness=None,
     serving_usage_candidates=None,
     serving_release_candidates=None,
+    rate_limiter=None,
 ) -> FastAPI:
     if profile not in {"local", "pilot"} or len(cursor_secret) < 32:
         raise RuntimeError("Explicit supported profile and cursor key >=32 required")
@@ -216,9 +224,15 @@ def create_app(
             app.state.follow_calls.close()
 
     app = FastAPI(title="GPU Platform local development API", version="0.1.0", lifespan=lifespan)
+    metrics_registry = MetricsRegistry()
+    active_limiter = default_rate_limiter() if rate_limiter is None else rate_limiter
+    app.state.metrics_registry = metrics_registry
     app.add_middleware(BodyLimit, incident_pre_native_limit=MAX_REQUEST_BYTES)
     app.add_middleware(PrivateHeaders)
     app.add_middleware(RequestCredential)
+    app.add_middleware(ObservabilityMiddleware, registry=metrics_registry, limiter=active_limiter)
+    register_observability_routes(app, metrics_registry, service.uow, run)
+    register_dashboard_route(app)
 
     @app.exception_handler(Problem)
     async def problem_handler(request, error):

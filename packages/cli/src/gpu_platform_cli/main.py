@@ -14,6 +14,7 @@ from gpu_platform_cli.access_leases import register_access_cli
 from gpu_platform_cli.cluster_config import private_token
 from gpu_platform_cli.credentials import CredentialManager, register_auth_cli
 from gpu_platform_cli.credits import register_credit_cli
+from gpu_platform_cli.formatting import format_table
 from gpu_platform_cli.observations import register_observation_cli
 from gpu_platform_cli.recovery import register_recovery_cli
 from gpu_platform_cli.serving import register_serving_cli
@@ -48,11 +49,13 @@ def options(
         Path | None, typer.Option(envvar="GPU_PLATFORM_CREDENTIAL_CONTEXT")
     ] = None,
 ):
-    if output != "json":
-        raise typer.BadParameter("Only json output is supported")
+    if output not in {"json", "table"}:
+        raise typer.BadParameter("Only json or table output is supported")
+    _OUTPUT_FORMAT[0] = output
     ctx.obj = {
         "url": url,
         "token_file": token_file,
+        "output": output,
         "ca_file": ca_file,
         "ca_sha256": ca_sha256,
         "connect_address": connect_address,
@@ -124,7 +127,13 @@ def connection(ctx):
         raise typer.Exit(2) from None
 
 
+_OUTPUT_FORMAT = ["json"]
+
+
 def emit(value):
+    if _OUTPUT_FORMAT[0] == "table":
+        typer.echo(format_table(value))
+        return
     typer.echo(json.dumps(value, ensure_ascii=False, indent=2))
 
 

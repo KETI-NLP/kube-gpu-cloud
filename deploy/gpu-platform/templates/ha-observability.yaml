@@ -64,11 +64,19 @@ spec:
   endpoints:
     - port: https
       scheme: https
-      path: /health/ready
+      path: /metrics
       interval: {{ .Values.observability.serviceMonitor.interval | quote }}
       scrapeTimeout: {{ .Values.observability.serviceMonitor.scrapeTimeout | quote }}
       tlsConfig:
+        {{- if .Values.observability.serviceMonitor.caSecret }}
+        ca:
+          secret:
+            name: {{ .Values.observability.serviceMonitor.caSecret | quote }}
+            key: {{ default "api-ca.pem" .Values.observability.serviceMonitor.caSecretKey | quote }}
+        serverName: {{ printf "%s-api.%s.svc.cluster.local" .Release.Name .Release.Namespace | quote }}
+        {{- else }}
         insecureSkipVerify: true
+        {{- end }}
 ---
 {{- end }}
 {{- if .Values.observability.prometheusRule.enabled }}

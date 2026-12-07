@@ -24,7 +24,7 @@
 ### 1.3 검증된 실환경 컨테이너 이미지 다이제스트 (2026-12-07)
 | 컴포넌트 | 네임스페이스 | 이미지 및 다이제스트 |
 |---|---|---|
-| Control API / Worker / Scope Worker (`v1.0.0-rc1`) | `gpu-platform-pilot-release-v0829-r2` | `127.0.0.1:31547/gpu-platform/pilot-runtime@sha256:68dbd6bff61bbef903bfc5bf268f4e13b6db1b01f473a5744723a459780a8e1e` (`release.json` `sha256:2f8408b5e278276d1d9e688e192e828db7ab9ea091f9f79a1f4c48f608561bbc`, CAS 롤아웃 영수증 `e3ef991076d0aa00daaee204a58f1ea073d484277eb43efdf0e031bfaf360b10`) |
+| Control API / Worker / Scope Worker (`v1.0.0-rc2`) | `gpu-platform-pilot-release-v0829-r2` | `127.0.0.1:31547/gpu-platform/pilot-runtime@sha256:e613be5d7f176255e5aac999364ce3522d4dedcd93add2dbd70c1d2768a67bd0` (`release.json` `sha256:46f9d17237d5d122edda26930ca8d0b97e7491bc0529a6a2ce4e79d8ae9ecedc`, CAS 롤아웃 영수증 `9c730b4717695a87aea812c4a35e397c1638a96a3adf2e75fe8ff2b7edda57bc`; 직전 `v1.0.0-rc1` `sha256:68dbd6bf...`) |
 | Pilot OIDC Issuer | `gpu-platform-pilot-release-v0829-r2` | `docker.io/library/gpu-platform-pilot-runtime:local-v0829-operating-ceaac8780d3a` (`sha256:d87aaa67dabfc7c95638880599953053cb85282cf866c4f4b5d93e5d6a021cb8`) |
 | PostgreSQL 16 | `gpu-platform-pilot-release-v0829-r2` | `docker.io/library/postgres:16-alpine` (`sha256:fff3594bf464bea0f502788874403882d8bbbe618b3250f8649e7e42fd118020`) |
 | Serving Gateway / User Serving Worker | `gpu-platform-serving-gateway-v0829-r2` | `docker.io/library/gpu-platform-pilot-runtime:local-v0829-terminal-loss-67e6b3277a95` (`sha256:f4005f7c46327377e00556e0e982f467c0870728a0e92b937cb446da884bf3d2`) |
@@ -32,10 +32,14 @@
 | DRA Lifecycle Plugin (`arm64`) | `gpu-operator` | `127.0.0.1:31547/gpu-platform/dra-lifecycle@sha256:aae9e536d0e0a32120c9df8f105180134efb34c4ef5611d4d97b380c395a04e4` |
 | Runtime Relay (`amd64` / `arm64`) | `gpu-platform-pilot-system-v0201` | `docker.io/library/python@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b` |
 
-### 1.4 동시성 및 타임아웃 경계
-- 2-노드 이기종 풀(`workstation1` + `spark-6bd6`) 기준 동시 GPU 할당 최대 2 GPU (노드당 1 GPU).
-- 추론 정산 승인 창: 생성 시점으로부터 최대 10분 (`control.serving_settlements`).
-- 범위 한정 클러스터 접근 리스(`AccessLease`): 60초–3,600초 TTL, 프로필 `workload-observer` / `project-observer`, 취소 시 `revocation_generation` 증가로 즉시 재발급 차단.
+### 1.4 동시성, 속도 제한 및 관측성 (`v1.0.0-rc2`)
+- **2-노드 이기종 실클러스터**: `workstation1` + `spark-6bd6` 동시 GPU 할당 최대 2 GPU (노드당 1 GPU).
+- **80-GPU(10노드 × 8-GPU) 부하 벤치마크 검증**: 16 스레드 100건 동시 제출 시 `reserved=80/80`, `queued=20` (`QuotaUnavailable`), `5xx=0`, `wall=0.87s`, `p50=129.7ms`, `p95=210.1ms` (`tests/test_platform_v2_usability_and_scale.py`).
+- **네이티브 Prometheus `/metrics` 및 전역 속도 제한**: API 서버가 `GET /metrics`로 HTTP 요청 수/지연 히스토그램, Rate-Limit 차단 건수, 실 DB KPI(`gpu_platform_reservations_active`, `gpu_platform_credit_holds_unknown`, `gpu_platform_credit_charged_microcredits_total` 등)를 노출합니다. 전역 토큰 버킷 속도 제한(`GPU_PLATFORM_RATE_LIMIT_RPM=600`, `GPU_PLATFORM_RATE_LIMIT_BURST=120`, `0` 설정 시 비활성화)은 크리덴셜 해시/IP별로 독립 적용되며 `/health/ready`, `/metrics`, `/ui`는 우회합니다.
+- **내장 웹 대시보드 (`GET /ui`) 및 CLI 테이블 출력 (`--output table`)**: 별도 프론트엔드 빌드 없이 `https://<api>/ui`에서 Bearer 토큰(메모리 전용, strict CSP)으로 크레딧 잔액·원장·서빙 배포·실시간 Prometheus 지표를 조회할 수 있으며, `gpuctl --output table <command>`로 가독성 높은 표 출력을 지원합니다.
+- **외부 HA PostgreSQL (CloudNativePG)**: `deploy/gpu-platform/`에서 `database.bundled=false`, `database.cnpg.enabled=true`로 3노드 HA `postgresql.cnpg.io/v1` `Cluster`를 선언적으로 배포할 수 있으며, `observability.serviceMonitor.caSecret`으로 CA 검증 Prometheus 스크래핑을 지원합니다.
+- **추론 정산 승인 창**: 생성 시점으로부터 최대 10분 (`control.serving_settlements`).
+- **범위 한정 클러스터 접근 리스(`AccessLease`)**: 60초–3,600초 TTL, 프로필 `workload-observer` / `project-observer`, 취소 시 `revocation_generation` 증가로 즉시 재발급 차단.
 
 ---
 

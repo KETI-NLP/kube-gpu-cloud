@@ -1,0 +1,31 @@
+{{- if .Values.database.cnpg.enabled }}
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: {{ .Release.Name }}-pg-ha
+  labels:
+    {{- include "gpu-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: postgres-ha
+spec:
+  instances: {{ .Values.database.cnpg.instances }}
+  imageName: {{ .Values.database.cnpg.imageName | quote }}
+  bootstrap:
+    initdb:
+      database: {{ .Values.database.databaseName | quote }}
+      owner: gp_migration
+  storage:
+    size: {{ .Values.database.cnpg.storageSize | quote }}
+    {{- $sc := include "gpu-platform.storageClass" . }}
+    {{- if $sc }}
+    storageClass: {{ $sc | quote }}
+    {{- end }}
+  certificates:
+    serverCASecret: {{ .Values.database.tlsSecret | quote }}
+    serverTLSSecret: {{ .Values.database.tlsSecret | quote }}
+  monitoring:
+    enablePodMonitor: {{ .Values.observability.serviceMonitor.enabled }}
+  postgresql:
+    parameters:
+      max_connections: "300"
+      shared_buffers: "256MB"
+{{- end }}
