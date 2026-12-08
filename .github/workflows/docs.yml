@@ -34,9 +34,26 @@ jobs:
       - name: Install MkDocs Material
         run: pip install --no-cache-dir "mkdocs-material>=9.5,<10"
 
-      - name: Validate design links and build documentation site
+      - name: Validate product docs and build documentation site
         run: |
-          python3 scripts/check_design.py
+          python3 -c '
+          import re
+          from pathlib import Path
+          root = Path(".")
+          mk = (root / "mkdocs.yml").read_text()
+          for nf in re.findall(r":\s+([A-Za-z0-9_./-]+\.md)\s*$", mk, re.M):
+              assert (root / "docs" / nf).exists(), f"Missing nav page: docs/{nf}"
+          for p in [root / "README.md", root / "README_EN.md", root / "docs/index.md", *sorted((root / "docs/guide").glob("*.md")), *sorted((root / "docs/reference").glob("*.md")), *sorted((root / "docs/architecture").glob("*.md"))]:
+              if not p.exists():
+                  continue
+              text = p.read_text()
+              assert text.count("```") % 2 == 0, f"Unbalanced fences in {p}"
+              for target in re.findall(r"\[[^\]]*\]\(([^)]+)\)", text):
+                  if re.match(r"^[a-z]+://", target) or target.startswith("#"):
+                      continue
+                  assert (p.parent / target.split("#")[0]).exists(), f"Broken link in {p}: {target}"
+          print("Product docs validation passed!")
+          '
           mkdocs build --site-dir site
 
       - name: Configure GitHub Pages

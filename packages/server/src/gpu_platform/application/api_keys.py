@@ -31,6 +31,8 @@ VALID_SCOPES = frozenset(
         "artifacts:write",
         "telemetry:read",
         "telemetry:write",
+        "sweeps:manage",
+        "compliance:read",
         "ops:admin",
         "*",
     }
@@ -54,6 +56,8 @@ class ScopedApiKeyRecord:
     expires_at: str
     revoked: bool = False
     revoked_at: str | None = None
+    rpm_limit: int = 0
+    tpm_limit: int = 0
 
     def public_dict(self) -> dict[str, Any]:
         return {
@@ -68,6 +72,8 @@ class ScopedApiKeyRecord:
             "expires_at": self.expires_at,
             "revoked": self.revoked,
             "revoked_at": self.revoked_at,
+            "rpm_limit": self.rpm_limit,
+            "tpm_limit": self.tpm_limit,
         }
 
     def to_storage(self) -> dict[str, Any]:
@@ -90,6 +96,8 @@ class ScopedApiKeyRecord:
             expires_at=str(data["expires_at"]),
             revoked=bool(data.get("revoked", False)),
             revoked_at=str(data["revoked_at"]) if data.get("revoked_at") else None,
+            rpm_limit=int(data.get("rpm_limit", 0)),
+            tpm_limit=int(data.get("tpm_limit", 0)),
         )
 
 
@@ -115,6 +123,8 @@ class ScopedApiKeyStore:
         scopes: list[str],
         project_id: str | None = None,
         ttl_days: int = 30,
+        rpm_limit: int = 0,
+        tpm_limit: int = 0,
     ) -> tuple[ScopedApiKeyRecord, str]:
         if not name.strip():
             raise ValueError("API key name is required")
@@ -123,6 +133,8 @@ class ScopedApiKeyStore:
             raise ValueError(f"Invalid scopes {norm_scopes}; allowed: {sorted(VALID_SCOPES)}")
         if not (1 <= ttl_days <= 365):
             raise ValueError("ttl_days must be between 1 and 365")
+        if rpm_limit < 0 or tpm_limit < 0:
+            raise ValueError("rpm_limit and tpm_limit must be non-negative")
 
         raw_secret = f"gp_sk_{secrets.token_hex(24)}"
         key_hash = hashlib.sha256(raw_secret.encode("utf-8")).hexdigest()
@@ -138,6 +150,8 @@ class ScopedApiKeyStore:
             project_id=project_id,
             created_at=now.isoformat(),
             expires_at=(now + timedelta(days=ttl_days)).isoformat(),
+            rpm_limit=int(rpm_limit),
+            tpm_limit=int(tpm_limit),
         )
         with self._lock:
             self._store.put(_NS_KEYS, rec.id, rec.to_storage(), tenant_id=rec.tenant_id)
@@ -204,6 +218,8 @@ class ScopedApiKeyStore:
             scopes=list(old.scopes),
             project_id=old.project_id,
             ttl_days=ttl_days,
+            rpm_limit=old.rpm_limit,
+            tpm_limit=old.tpm_limit,
         )
 
 
@@ -270,6 +286,8 @@ def register_api_key_routes(
                 scopes=[str(s) for s in (body.get("scopes") or ["inference:only"])],
                 project_id=str(body["project_id"]) if body.get("project_id") else None,
                 ttl_days=int(body.get("ttl_days", 30)),
+                rpm_limit=int(body.get("rpm_limit", 0)),
+                tpm_limit=int(body.get("tpm_limit", 0)),
             )
         except (ValueError, TypeError) as exc:
             return JSONResponse(

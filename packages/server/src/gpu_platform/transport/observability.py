@@ -26,7 +26,7 @@ PROMETHEUS_CONTENT_TYPE = "text/plain; version=0.0.4; charset=utf-8"
 BYPASS_RATE_LIMIT_PATHS = frozenset(
     {"/health/ready", "/metrics", "/ui", "/ui/auth/config", "/version"}
 )
-PLATFORM_VERSION = "2.0.0"
+PLATFORM_VERSION = "2.1.0"
 
 
 def normalize_path(path: str) -> str:
@@ -59,6 +59,7 @@ class MetricsRegistry:
         self._calendar_reservations: int = 0
         self._registered_artifacts: int = 0
         self._anomalies_detected: int = 0
+        self._openai_cache_hits: int = 0
         self._started_at: float = time.time()
 
     def observe_request(self, method: str, path: str, status: int, duration_s: float) -> None:
@@ -121,6 +122,10 @@ class MetricsRegistry:
     def inc_anomalies_detected(self, count: int = 1) -> None:
         with self._lock:
             self._anomalies_detected += max(0, int(count))
+
+    def inc_openai_cache_hits(self) -> None:
+        with self._lock:
+            self._openai_cache_hits += 1
 
     def slo_snapshot(self) -> dict[str, Any]:
         with self._lock:
@@ -208,6 +213,9 @@ class MetricsRegistry:
                     "# HELP gpu_platform_anomalies_detected_total Total cost spike and zombie GPU anomalies detected.",
                     "# TYPE gpu_platform_anomalies_detected_total counter",
                     f"gpu_platform_anomalies_detected_total {self._anomalies_detected}",
+                    "# HELP gpu_platform_openai_cache_hits_total Total zero-cost OpenAI prompt cache hits.",
+                    "# TYPE gpu_platform_openai_cache_hits_total counter",
+                    f"gpu_platform_openai_cache_hits_total {self._openai_cache_hits}",
                 ]
             )
 
@@ -575,6 +583,12 @@ def register_observability_routes(
             "gpu_calendar_reservations",
             "shared_artifact_registry",
             "telemetry_logs_anomaly_breaker",
+            "openai_prompt_cache_fallback_tpm",
+            "sweeps_early_stop_backfill_elastic",
+            "dynamic_netpol_confidential_compliance_bundle",
+            "gitops_crds_chaos_drill",
+            "carbon_aware_finops",
+            "python_sdk_gpuctl_doctor",
         ]
         if ui_active:
             features.extend(["interactive_ui_oidc_sso", "blueprint_catalog_ui_allinone"])

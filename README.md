@@ -1,6 +1,8 @@
 # Kube GPU Cloud (`KETI-NLP/kube-gpu-cloud`)
 
-[![Release](https://img.shields.io/badge/release-v2.0.0-blue)](docs/releases/v2.0.0.md)
+> **[English README](README_EN.md)** · **[Documentation Portal (GitHub Pages)](https://keti-nlp.github.io/kube-gpu-cloud/)**
+
+[![Release](https://img.shields.io/badge/release-v2.1.0-blue)](docs/releases/v2.1.0.md)
 [![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-009688)](https://keti-nlp.github.io/kube-gpu-cloud/)
 [![Kubernetes](https://img.shields.io/badge/kubernetes-%3E%3D1.34%20(DRA)-326CE5)](docs/architecture/overview.md)
 [![Python](https://img.shields.io/badge/python-3.12-3776AB)](docs/guide/quickstart.md)
@@ -140,6 +142,7 @@ helm install kube-gpu-cloud deploy/gpu-platform \
 - [ML 연구자 가이드 (Workspaces, Training, Calendar, Registry)](docs/guide/researcher-guide.md)
 - [AI 앱 개발자 가이드 (OpenAI Gateway, Scoped Keys, LoRA, Guardrails)](docs/guide/ai-developer-guide.md)
 - [실전 쿡북 (PyTorch 텔레메트리, RAG 백엔드, CI/CD, Webhook 검증, Chargeback 자동화)](docs/guide/cookbook.md)
+- [v2.1 고급 기능 가이드 (OpenAI 캐시/폴백/TPM·RPM, 스윕/Backfill, NetPol/SOC2 번들, 탄소 FinOps, `GpuCloud` SDK, GitOps CRDs)](docs/guide/v2-1-advanced.md)
 - [운영자 설치·운영 가이드 (Helm Full/Headless, HA, Maintenance, DLQ, Bursting)](docs/guide/operator-deployment.md)
 - [FinOps·멀티테넌시·보안 가이드 (Org/Team OIDC, Fair-Share, Chargeback, SIEM)](docs/guide/finops-and-security.md)
 - [트러블슈팅 & 에러 코드 FAQ](docs/guide/troubleshooting.md)
@@ -153,5 +156,5 @@ helm install kube-gpu-cloud deploy/gpu-platform \
 - [환경 변수 & Helm 설정 레퍼런스](docs/reference/configuration.md)
 
 ### 릴리스 노트 & 엔지니어링 기록
-- **릴리스 노트**: [v2.0.0](docs/releases/v2.0.0.md) · [v1.5.0](docs/releases/v1.5.0.md) · [v1.4.0](docs/releases/v1.4.0.md) · [v1.3.0](docs/releases/v1.3.0.md) · [v1.2.0](docs/releases/v1.2.0.md) · [v1.1.0](docs/releases/v1.1.0.md) · [v1.0.0](docs/releases/v1.0.0.md)
+- **릴리스 노트**: [v2.1.0](docs/releases/v2.1.0.md) · [v2.0.0](docs/releases/v2.0.0.md) · [v1.5.0](docs/releases/v1.5.0.md) · [v1.4.0](docs/releases/v1.4.0.md) · [v1.3.0](docs/releases/v1.3.0.md) · [v1.2.0](docs/releases/v1.2.0.md) · [v1.1.0](docs/releases/v1.1.0.md) · [v1.0.0](docs/releases/v1.0.0.md)
 - **운영 매트릭스 및 개발 상태**: [첫 팀 배포판 운영 가이드](docs/design/first-team-release-operations.md) · [현재 개발 상태](docs/design/status.md) · [이전 개발 이력 아카이브](docs/development-log-archive.md)

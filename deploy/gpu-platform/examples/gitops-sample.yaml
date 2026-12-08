@@ -1,0 +1,41 @@
+# Declarative GitOps (ArgoCD / Flux) sample manifests for Kube GPU Cloud v2.1+
+apiVersion: platform.keti-nlp.io/v1alpha1
+kind: GpuWorkspace
+metadata:
+  name: llm-research-vscode
+  namespace: gpu-platform
+spec:
+  projectId: "00000000-0000-0000-0000-000000000001"
+  ide: vscode
+  gpus: 1
+  idleTimeoutMinutes: 45
+  confidentialGpu: false
+---
+apiVersion: platform.keti-nlp.io/v1alpha1
+kind: GpuReservation
+metadata:
+  name: qwen-72b-dpo-window
+  namespace: gpu-platform
+spec:
+  title: "Qwen2.5-72B DPO Stage-2"
+  projectId: "00000000-0000-0000-0000-000000000001"
+  gpuSku: "NVIDIA-H100-80GB"
+  gpuCount: 8
+  startAt: "2026-12-20T00:00:00Z"
+  endAt: "2026-12-20T12:00:00Z"
+---
+apiVersion: platform.keti-nlp.io/v1alpha1
+kind: ModelArtifact
+metadata:
+  name: llama-3-8b-instruct
+  namespace: gpu-platform
+spec:
+  kind: model
+  name: llama-3-8b-instruct
+  version: "1.0.0"
+  sourceUri: "hf://meta-llama/Llama-3-8B-Instruct"
+  sha256: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  sizeGib: 16.1
+  syncNodes:
+    - gpu-node-01
+    - gpu-node-02

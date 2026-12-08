@@ -40,6 +40,7 @@ nav:
       - ML 연구자 가이드: guide/researcher-guide.md
       - AI 앱 개발자 가이드: guide/ai-developer-guide.md
       - 실전 쿡북 (Cookbook): guide/cookbook.md
+      - v2.1 고급 기능 (캐시·스윕·컴플라이언스·GitOps): guide/v2-1-advanced.md
       - 운영자 설치·운영 가이드: guide/operator-deployment.md
       - FinOps · 멀티테넌시 · 보안: guide/finops-and-security.md
       - 트러블슈팅 & FAQ: guide/troubleshooting.md
@@ -53,6 +54,7 @@ nav:
       - REST & OpenAI API 레퍼런스: reference/api-reference.md
       - 환경 변수 & Helm 설정: reference/configuration.md
   - 릴리스 노트:
+      - v2.1.0: releases/v2.1.0.md
       - v2.0.0: releases/v2.0.0.md
       - v1.5.0: releases/v1.5.0.md
       - v1.4.0: releases/v1.4.0.md

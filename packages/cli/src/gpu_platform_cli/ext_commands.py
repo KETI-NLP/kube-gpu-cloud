@@ -30,6 +30,12 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
     tel_app = typer.Typer(
         no_args_is_help=True, help="Inspect GPU telemetry, logs & cost/zombie anomalies."
     )
+    sweeps_app = typer.Typer(
+        no_args_is_help=True, help="Manage hyperparameter sweeps, early-stopping & backfill."
+    )
+    comp_app = typer.Typer(
+        no_args_is_help=True, help="Generate NetworkPolicy isolation & SOC2/ISO27001 bundles."
+    )
 
     app.add_typer(keys_app, name="keys")
     app.add_typer(blueprints_app, name="blueprints")
@@ -41,6 +47,43 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
     app.add_typer(cal_app, name="calendar")
     app.add_typer(art_app, name="artifacts")
     app.add_typer(tel_app, name="telemetry")
+    app.add_typer(sweeps_app, name="sweeps")
+    app.add_typer(comp_app, name="compliance")
+
+    @app.command(
+        "doctor", help="Diagnose API connectivity, TLS, auth/scopes, storage backend, and SLO."
+    )
+    def doctor(ctx: typer.Context):
+        checks: list[dict[str, object]] = []
+        with connection(ctx) as client:
+            for name, method, path in (
+                ("health_ready", "GET", "/health/ready"),
+                ("server_version", "GET", "/version"),
+                ("monitoring_slo", "GET", "/api/v1/monitoring/slo"),
+            ):
+                resp = client.http.request(method, path)
+                ok = 200 <= resp.status_code < 300
+                detail: object = resp.status_code
+                if ok:
+                    try:
+                        body = resp.json()
+                        if name == "server_version":
+                            detail = f"v{body.get('version')} mode={body.get('mode')} store={body.get('state_store_backend')}"
+                        elif name == "monitoring_slo":
+                            detail = f"slo_healthy={body.get('slo_healthy')} avail={body.get('availability_observed')}"
+                        else:
+                            detail = "ready"
+                    except Exception:
+                        detail = "ok"
+                checks.append(
+                    {"check": name, "passed": ok, "status": resp.status_code, "detail": detail}
+                )
+        emit({"healthy": all(c["passed"] for c in checks), "url": ctx.obj["url"], "checks": checks})
+
+    @app.command("chaos-drill", help="Run non-destructive control-plane chaos resilience drill.")
+    def chaos_drill(ctx: typer.Context):
+        with connection(ctx) as client:
+            emit(client.request("POST", "/api/v1/ops/chaos/drill"))
 
     @app.command("version", help="Show server release version, mode (full/headless), and features.")
     def server_version(ctx: typer.Context):
@@ -418,5 +461,76 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
                     "POST",
                     "/api/v1/telemetry/evaluate-anomalies",
                     json={"baseline_hourly_microcredits": baseline},
+                )
+            )
+
+    # --- Hyperparameter Sweeps & Backfill ---
+    @sweeps_app.command("list")
+    def sweeps_list(ctx: typer.Context):
+        with connection(ctx) as client:
+            emit(client.request("GET", "/api/v1/sweeps"))
+
+    @sweeps_app.command("backfill")
+    def sweeps_backfill(ctx: typer.Context, idle_gpus: Annotated[int, typer.Option()] = 4):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "POST", "/api/v1/sweeps/backfill-plan", json={"idle_cluster_gpus": idle_gpus}
+                )
+            )
+
+    # --- Compliance, NetworkPolicy & Carbon FinOps ---
+    @comp_app.command("bundle")
+    def compliance_bundle(
+        ctx: typer.Context,
+        framework: Annotated[str, typer.Option()] = "SOC2-Type2",
+    ):
+        with connection(ctx) as client:
+            emit(client.request("POST", "/api/v1/compliance/bundle", json={"framework": framework}))
+
+    @comp_app.command("netpol")
+    def compliance_netpol(
+        ctx: typer.Context,
+        workload_id: Annotated[str, typer.Option()],
+        namespace: Annotated[str, typer.Option()] = "gpu-platform",
+        confidential_gpu: Annotated[bool, typer.Option("--confidential-gpu")] = False,
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "POST",
+                    "/api/v1/security/network-policy/render",
+                    json={
+                        "namespace": namespace,
+                        "workload_id": workload_id,
+                        "confidential_gpu": confidential_gpu,
+                    },
+                )
+            )
+
+    @billing_app.command("carbon")
+    def billing_carbon(
+        ctx: typer.Context,
+        gpus: Annotated[int, typer.Option()] = 1,
+        hours: Annotated[float, typer.Option()] = 1.0,
+        gpu_sku: Annotated[str, typer.Option()] = "NVIDIA-H100-80GB",
+        region: Annotated[str, typer.Option()] = "kr-seoul",
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "POST",
+                    "/api/v1/finops/carbon-report",
+                    json={
+                        "region": region,
+                        "workloads": [
+                            {
+                                "workload_id": "cli-estimate",
+                                "gpu_sku": gpu_sku,
+                                "gpus": gpus,
+                                "duration_hours": hours,
+                            }
+                        ],
+                    },
                 )
             )

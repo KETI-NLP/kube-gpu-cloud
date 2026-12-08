@@ -1,0 +1,115 @@
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: gpuworkspaces.platform.keti-nlp.io
+spec:
+  group: platform.keti-nlp.io
+  names:
+    kind: GpuWorkspace
+    listKind: GpuWorkspaceList
+    plural: gpuworkspaces
+    singular: gpuworkspace
+    shortNames: [gws]
+  scope: Namespaced
+  versions:
+    - name: v1alpha1
+      served: true
+      storage: true
+      schema:
+        openAPIV3Schema:
+          type: object
+          properties:
+            spec:
+              type: object
+              required: [projectId, ide, gpus]
+              properties:
+                projectId: { type: string }
+                ide: { type: string, enum: [jupyterlab, vscode] }
+                gpus: { type: integer, minimum: 1, maximum: 8 }
+                image: { type: string }
+                idleTimeoutMinutes: { type: integer, minimum: 5, maximum: 1440, default: 30 }
+                confidentialGpu: { type: boolean, default: false }
+            status:
+              type: object
+              properties:
+                state: { type: string }
+                proxyUrl: { type: string }
+                snapshotUri: { type: string }
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: gpureservations.platform.keti-nlp.io
+spec:
+  group: platform.keti-nlp.io
+  names:
+    kind: GpuReservation
+    listKind: GpuReservationList
+    plural: gpureservations
+    singular: gpureservation
+    shortNames: [gres]
+  scope: Namespaced
+  versions:
+    - name: v1alpha1
+      served: true
+      storage: true
+      schema:
+        openAPIV3Schema:
+          type: object
+          properties:
+            spec:
+              type: object
+              required: [title, gpuSku, gpuCount, startAt, endAt]
+              properties:
+                title: { type: string }
+                projectId: { type: string }
+                gpuSku: { type: string }
+                gpuCount: { type: integer, minimum: 1 }
+                startAt: { type: string, format: date-time }
+                endAt: { type: string, format: date-time }
+            status:
+              type: object
+              properties:
+                state: { type: string }
+                reservationId: { type: string }
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: modelartifacts.platform.keti-nlp.io
+spec:
+  group: platform.keti-nlp.io
+  names:
+    kind: ModelArtifact
+    listKind: ModelArtifactList
+    plural: modelartifacts
+    singular: modelartifact
+    shortNames: [mart]
+  scope: Namespaced
+  versions:
+    - name: v1alpha1
+      served: true
+      storage: true
+      schema:
+        openAPIV3Schema:
+          type: object
+          properties:
+            spec:
+              type: object
+              required: [kind, name, version, sourceUri, sha256]
+              properties:
+                kind: { type: string, enum: [model, dataset] }
+                name: { type: string }
+                version: { type: string }
+                sourceUri: { type: string }
+                sha256: { type: string, pattern: "^[0-9a-fA-F]{64}$" }
+                sizeGib: { type: number, minimum: 0 }
+                syncNodes:
+                  type: array
+                  items: { type: string }
+            status:
+              type: object
+              properties:
+                artifactId: { type: string }
+                sharedPvcPath: { type: string }
+                deduplicatedFrom: { type: string }

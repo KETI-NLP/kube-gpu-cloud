@@ -22,7 +22,9 @@ from gpu_platform.application.autopilot import AutopilotController, register_aut
 from gpu_platform.application.billing_reports import register_billing_report_routes
 from gpu_platform.application.blueprints import register_blueprint_routes
 from gpu_platform.application.calendar_reservations import register_calendar_reservation_routes
+from gpu_platform.application.chaos_carbon import register_chaos_carbon_routes
 from gpu_platform.application.cluster_sessions import validate_cluster_signers
+from gpu_platform.application.compliance_netpol import register_compliance_netpol_routes
 from gpu_platform.application.credits import CreditService
 from gpu_platform.application.fair_share import register_fair_share_routes
 from gpu_platform.application.finops_slo import register_finops_slo_routes
@@ -34,6 +36,7 @@ from gpu_platform.application.org_teams import register_org_team_routes
 from gpu_platform.application.security_guardrails import register_security_guardrail_routes
 from gpu_platform.application.service import Service
 from gpu_platform.application.state_store import PlatformStateStore, resolve_state_store
+from gpu_platform.application.sweeps_elastic import register_sweep_elastic_routes
 from gpu_platform.application.telemetry_anomaly import register_telemetry_anomaly_routes
 from gpu_platform.application.topology_cache import register_topology_cache_routes
 from gpu_platform.application.workspaces import WorkspaceManager, register_workspace_routes
@@ -743,4 +746,7 @@ def create_app(
         webhook_hub=wh_hub,
         metrics_registry=metrics_registry,
     )
+    register_sweep_elastic_routes(app, service.uow, run, token, state_store=active_state_store)
+    register_compliance_netpol_routes(app, service.uow, run, token)
+    register_chaos_carbon_routes(app, service.uow, run, token)
     return app

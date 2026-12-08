@@ -1,0 +1,85 @@
+# Kube GPU Cloud (`KETI-NLP/kube-gpu-cloud`)
+
+> **[한국어 문서 (Korean README)](README.md)** · **[Documentation Portal (GitHub Pages)](https://keti-nlp.github.io/kube-gpu-cloud/)**
+
+[![Release](https://img.shields.io/badge/release-v2.1.0-blue)](docs/releases/v2.1.0.md)
+[![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-009688)](https://keti-nlp.github.io/kube-gpu-cloud/)
+[![Kubernetes](https://img.shields.io/badge/kubernetes-%3E%3D1.34%20(DRA)-326CE5)](docs/architecture/overview.md)
+[![Python](https://img.shields.io/badge/python-3.12-3776AB)](docs/guide/quickstart.md)
+[![Helm](https://img.shields.io/badge/helm-deploy%2Fgpu--platform-0F1689)](docs/guide/operator-deployment.md)
+
+**Kube GPU Cloud** is an open-source, enterprise **Shared GPU Cloud Platform on Kubernetes**.  
+It transforms on-premise and hybrid Kubernetes GPU clusters into a multi-tenant AI cloud with **NVIDIA DRA**, **Volcano Gang Scheduling**, **LeaderWorkerSet Serving**, **OpenAI-compatible LLM Gateway**, **MIG/Fractional Slicing**, **Append-Only Credit Accounting**, **Zero-SSH Operations**, and **Optional Headless CLI/API Mode**.
+
+---
+
+## Why Kube GPU Cloud?
+
+- **Headless-First (Optional Browser UI)**: Disable `/ui` completely (`GPU_PLATFORM_UI_ENABLED=false`) for zero-HTML CLI/API-only deployments, or enable the built-in zero-dependency Web Console with OIDC PKCE SSO.
+- **Drop-In OpenAI Gateway Pro**: `/v1/chat/completions`, `/v1/embeddings`, Prefix-Cache Rendezvous routing, Multi-Tenant LoRA (`base:adapter`), zero-cost Prompt Response Caching, Model Fallback Chains, Per-Key RPM/TPM quotas, Scale-to-Zero, and PII/Secret Guardrails.
+- **Maximize Cluster GPU Utilization**: Hierarchical Fair-Share borrow/reclaim, Advance GPU Calendar Reservations, NVIDIA MIG/MPS slicing, NVLink/InfiniBand/Model-Cache Gang placement, Hyperparameter Sweeps with Median Early-Stopping, Idle GPU Backfill, and Elastic Training scaling.
+- **Enterprise FinOps & Carbon Sustainability**: Dynamic GPU SKU/Off-Peak/Spot/MIG Rate Cards, Monthly Chargeback CSV/JSON, MIG Right-Sizing Advisor, Cost-Spike & Zombie-GPU Circuit Breakers, and Regional Carbon/Energy (`kWh`, `kgCO2e`) FinOps reporting.
+- **Zero-Trust Security & Compliance**: Zero-SSH Kubernetes/Helm operations, Least-Privilege 5-Role PostgreSQL separation, Operator CIDR IP Allowlist middleware, Container Image Supply-Chain Gate (`@sha256` pinning), Dynamic per-workload `NetworkPolicy` + NVIDIA Confidential GPU overlays, SHA-256 tamper-evident SIEM Audit Chains, and 1-Click signed SOC2/ISO27001 Compliance Bundles.
+- **GitOps & Autonomous Operations**: Declarative Kubernetes CRDs (`GpuWorkspace`, `GpuReservation`, `ModelArtifact`), PostgreSQL `platform_ext` multi-replica durability (+ SQLite WAL), DCGM XID self-healing, Maintenance Window checkpoint-safe drains, HMAC Webhook Retry/DLQ, Chaos Resilience Drills, and Hybrid On-Prem → Cloud Bursting.
+
+---
+
+## 60-Second Quickstart
+
+### 1) Install CLI & High-Level Python SDK
+```bash
+git clone https://github.com/KETI-NLP/kube-gpu-cloud.git
+cd kube-gpu-cloud
+pip install -e packages/contracts -e packages/client -e packages/cli
+
+export GPU_PLATFORM_URL="https://gpu.your-org.internal"
+export GPU_PLATFORM_API_KEY="gp_sk_..."
+
+gpuctl doctor          # 1-command connectivity, auth, storage & SLO diagnostics
+gpuctl version         # Inspect release version, full/headless mode, and features
+```
+
+### 2) Use the 5-Line Python SDK (`GpuCloud`)
+```python
+from gpu_platform_client.sdk import GpuCloud
+
+with GpuCloud() as gpu:
+    print(gpu.version()["version"], gpu.slo()["slo_healthy"])
+    bundle = gpu.export_compliance_bundle(framework="SOC2-Type2")
+    carbon = gpu.carbon_report([{"workload_id": "train-1", "gpu_sku": "NVIDIA-H100-80GB", "gpus": 4, "duration_hours": 8}])
+    print("Bundle SHA-256:", bundle["bundle_sha256"], "CO2e (kg):", carbon["total_carbon_kg_co2e"])
+```
+
+### 3) Call In-House LLMs with the Official OpenAI SDK
+```python
+from openai import OpenAI
+
+client = OpenAI(base_url="https://gpu.your-org.internal/v1", api_key="gp_sk_...")
+resp = client.chat.completions.create(
+    model="llama-3-8b:finance-lora",
+    temperature=0.0,  # Enables zero-cost prompt response caching on repeat queries!
+    messages=[{"role": "user", "content": "Summarize our GPU utilization."}],
+)
+print(resp.choices[0].message.content)
+```
+
+### 4) Deploy on Any Kubernetes Cluster (`>= 1.34`) via Helm
+```bash
+gpuctl cluster preflight --kubeconfig ~/.kube/config --write-values cluster-values.json
+
+helm install kube-gpu-cloud deploy/gpu-platform \
+  -n gpu-platform --create-namespace \
+  -f cluster-values.json \
+  --set image.tag=v2.1.0 \
+  --set controlPlane.api.ui.enabled=true   # Set false for Headless API/CLI-only mode
+```
+
+---
+
+## Documentation Index
+
+- **Guides**: [Quickstart](docs/guide/quickstart.md) · [ML Researcher](docs/guide/researcher-guide.md) · [AI Developer](docs/guide/ai-developer-guide.md) · [End-to-End Cookbook](docs/guide/cookbook.md) · [v2.1 Advanced Features](docs/guide/v2-1-advanced.md) · [Operator Deployment](docs/guide/operator-deployment.md) · [FinOps & Security](docs/guide/finops-and-security.md) · [Troubleshooting](docs/guide/troubleshooting.md) · [Contributing](docs/guide/contributing.md)
+- **Architecture & Security**: [System Architecture](docs/architecture/overview.md) · [Security Model & Threat Mitigations](docs/architecture/security-model.md)
+- **References**: [`gpuctl` CLI](docs/reference/cli-reference.md) · [REST & OpenAI API](docs/reference/api-reference.md) · [Environment & Helm Config](docs/reference/configuration.md)
+- **GitOps CRDs**: [CRDs (`platform.keti-nlp.io/v1alpha1`)](deploy/gpu-platform/crds/gpu-platform-crds.yaml) · [ArgoCD/Flux Sample](deploy/gpu-platform/examples/gitops-sample.yaml)
+- **Releases**: [v2.1.0](docs/releases/v2.1.0.md) · [v2.0.0](docs/releases/v2.0.0.md) · [v1.5.0](docs/releases/v1.5.0.md) · [v1.4.0](docs/releases/v1.4.0.md) · [v1.3.0](docs/releases/v1.3.0.md) · [v1.2.0](docs/releases/v1.2.0.md) · [v1.1.0](docs/releases/v1.1.0.md) · [v1.0.0](docs/releases/v1.0.0.md)
