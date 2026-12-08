@@ -1,0 +1,51 @@
+site_name: Kube GPU Cloud
+site_description: Enterprise Shared GPU Cloud Platform on Kubernetes (DRA, Volcano, LWS, OpenAI Gateway, MIG/Fractional, FinOps, Multi-Cluster)
+site_url: https://keti-nlp.github.io/kube-gpu-cloud/
+repo_url: https://github.com/KETI-NLP/kube-gpu-cloud
+repo_name: KETI-NLP/kube-gpu-cloud
+
+theme:
+  name: material
+  language: ko
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.suggest
+    - search.highlight
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+
+nav:
+  - 홈: index.md
+  - 시작하기 & 가이드:
+      - 5분 퀵스타트: guide/quickstart.md
+      - ML 연구자 가이드: guide/researcher-guide.md
+      - AI 앱 개발자 가이드: guide/ai-developer-guide.md
+      - 운영자 설치·운영 가이드: guide/operator-deployment.md
+      - FinOps · 멀티테넌시 · 보안: guide/finops-and-security.md
+      - 트러블슈팅 & FAQ: guide/troubleshooting.md
+  - 아키텍처:
+      - 시스템 아키텍처 개요: architecture/overview.md
+      - 첫 팀 배포판 운영 매트릭스: design/first-team-release-operations.md
+  - 레퍼런스:
+      - gpuctl CLI 레퍼런스: reference/cli-reference.md
+      - REST & OpenAI API 레퍼런스: reference/api-reference.md
+      - 환경 변수 & Helm 설정: reference/configuration.md
+  - 릴리스 노트:
+      - v2.0.0: releases/v2.0.0.md
+      - v1.5.0: releases/v1.5.0.md
+      - v1.4.0: releases/v1.4.0.md
+      - v1.3.0: releases/v1.3.0.md
+      - v1.2.0: releases/v1.2.0.md
+      - v1.1.0: releases/v1.1.0.md
+      - v1.0.0: releases/v1.0.0.md

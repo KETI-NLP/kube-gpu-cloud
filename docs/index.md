@@ -1,0 +1,11 @@
+# Kube GPU Cloud 문서 포털
+
+**Kube GPU Cloud** (`KETI-NLP/kube-gpu-cloud`, `v2.0.0`) 공식 문서에 오신 것을 환영합니다.  
+역할에 맞는 가이드를 선택해 시작하세요.
+
+- **처음 써보기 (5분 완성)**: [5분 퀵스타트](guide/quickstart.md)
+- **ML 연구자 · 엔지니어**: [연구자 가이드](guide/researcher-guide.md) (Workspaces, 분산 학습, 캘린더 예약, 아티팩트 레지스트리)
+- **AI 앱 개발자**: [AI 앱 개발자 가이드](guide/ai-developer-guide.md) (Scoped API Key, OpenAI SDK, LoRA, PII 가드레일)
+- **플랫폼 · 인프라 운영자**: [운영자 설치·운영 가이드](guide/operator-deployment.md) (Helm Full/Headless, `platform_ext`, HA, 유지보수, DLQ)
+- **FinOps · 보안 관리자**: [FinOps & 보안 가이드](guide/finops-and-security.md) (Org/Team OIDC, Fair-Share, Chargeback, SIEM)
+- **아키텍처 & 레퍼런스**: [시스템 아키텍처](architecture/overview.md) · [`gpuctl` CLI](reference/cli-reference.md) · [REST & OpenAI API](reference/api-reference.md) · [환경 변수 & Helm 설정](reference/configuration.md) · [트러블슈팅](guide/troubleshooting.md)
