@@ -4,6 +4,14 @@ site_url: https://keti-nlp.github.io/kube-gpu-cloud/
 repo_url: https://github.com/KETI-NLP/kube-gpu-cloud
 repo_name: KETI-NLP/kube-gpu-cloud
 
+exclude_docs: |
+  adr/
+  evidence/
+  handoff/
+  design/
+  !design/first-team-release-operations.md
+  development-log-archive.md
+
 theme:
   name: material
   language: ko
@@ -31,11 +39,14 @@ nav:
       - 5분 퀵스타트: guide/quickstart.md
       - ML 연구자 가이드: guide/researcher-guide.md
       - AI 앱 개발자 가이드: guide/ai-developer-guide.md
+      - 실전 쿡북 (Cookbook): guide/cookbook.md
       - 운영자 설치·운영 가이드: guide/operator-deployment.md
       - FinOps · 멀티테넌시 · 보안: guide/finops-and-security.md
       - 트러블슈팅 & FAQ: guide/troubleshooting.md
-  - 아키텍처:
+      - 로컬 개발 & 기여 가이드: guide/contributing.md
+  - 아키텍처 & 보안:
       - 시스템 아키텍처 개요: architecture/overview.md
+      - 보안 모델 & 위협 대응: architecture/security-model.md
       - 첫 팀 배포판 운영 매트릭스: design/first-team-release-operations.md
   - 레퍼런스:
       - gpuctl CLI 레퍼런스: reference/cli-reference.md

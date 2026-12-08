@@ -1,6 +1,7 @@
 # Kube GPU Cloud (`KETI-NLP/kube-gpu-cloud`)
 
 [![Release](https://img.shields.io/badge/release-v2.0.0-blue)](docs/releases/v2.0.0.md)
+[![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-009688)](https://keti-nlp.github.io/kube-gpu-cloud/)
 [![Kubernetes](https://img.shields.io/badge/kubernetes-%3E%3D1.34%20(DRA)-326CE5)](docs/architecture/overview.md)
 [![Python](https://img.shields.io/badge/python-3.12-3776AB)](docs/guide/quickstart.md)
 [![Helm](https://img.shields.io/badge/helm-deploy%2Fgpu--platform-0F1689)](docs/guide/operator-deployment.md)
@@ -138,12 +139,15 @@ helm install kube-gpu-cloud deploy/gpu-platform \
 - [5분 퀵스타트 (Quickstart)](docs/guide/quickstart.md)
 - [ML 연구자 가이드 (Workspaces, Training, Calendar, Registry)](docs/guide/researcher-guide.md)
 - [AI 앱 개발자 가이드 (OpenAI Gateway, Scoped Keys, LoRA, Guardrails)](docs/guide/ai-developer-guide.md)
+- [실전 쿡북 (PyTorch 텔레메트리, RAG 백엔드, CI/CD, Webhook 검증, Chargeback 자동화)](docs/guide/cookbook.md)
 - [운영자 설치·운영 가이드 (Helm Full/Headless, HA, Maintenance, DLQ, Bursting)](docs/guide/operator-deployment.md)
 - [FinOps·멀티테넌시·보안 가이드 (Org/Team OIDC, Fair-Share, Chargeback, SIEM)](docs/guide/finops-and-security.md)
 - [트러블슈팅 & 에러 코드 FAQ](docs/guide/troubleshooting.md)
+- [로컬 개발 · 테스트 · 기여 가이드](docs/guide/contributing.md)
 
 ### 아키텍처 & 레퍼런스 (`docs/architecture/`, `docs/reference/`)
 - [시스템 아키텍처 개요](docs/architecture/overview.md)
+- [보안 모델 & 위협 대응 상세서](docs/architecture/security-model.md)
 - [`gpuctl` CLI 전체 레퍼런스](docs/reference/cli-reference.md)
 - [REST & OpenAI API 전체 레퍼런스](docs/reference/api-reference.md)
 - [환경 변수 & Helm 설정 레퍼런스](docs/reference/configuration.md)

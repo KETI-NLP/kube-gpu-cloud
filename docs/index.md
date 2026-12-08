@@ -8,4 +8,6 @@
 - **AI 앱 개발자**: [AI 앱 개발자 가이드](guide/ai-developer-guide.md) (Scoped API Key, OpenAI SDK, LoRA, PII 가드레일)
 - **플랫폼 · 인프라 운영자**: [운영자 설치·운영 가이드](guide/operator-deployment.md) (Helm Full/Headless, `platform_ext`, HA, 유지보수, DLQ)
 - **FinOps · 보안 관리자**: [FinOps & 보안 가이드](guide/finops-and-security.md) (Org/Team OIDC, Fair-Share, Chargeback, SIEM)
-- **아키텍처 & 레퍼런스**: [시스템 아키텍처](architecture/overview.md) · [`gpuctl` CLI](reference/cli-reference.md) · [REST & OpenAI API](reference/api-reference.md) · [환경 변수 & Helm 설정](reference/configuration.md) · [트러블슈팅](guide/troubleshooting.md)
+- **실전 코드 레시피**: [End-to-End 쿡북 (PyTorch · RAG · CI/CD · Webhook · Chargeback)](guide/cookbook.md)
+- **아키텍처 & 보안**: [시스템 아키텍처](architecture/overview.md) · [보안 모델 & 위협 대응](architecture/security-model.md)
+- **레퍼런스 & 개발**: [`gpuctl` CLI](reference/cli-reference.md) · [REST & OpenAI API](reference/api-reference.md) · [환경 변수 & Helm 설정](reference/configuration.md) · [트러블슈팅](guide/troubleshooting.md) · [로컬 개발 & 기여](guide/contributing.md)
