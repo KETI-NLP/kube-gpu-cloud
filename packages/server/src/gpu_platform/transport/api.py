@@ -33,6 +33,7 @@ from gpu_platform.application.finops_slo import register_finops_slo_routes
 from gpu_platform.application.fleet_broker import register_fleet_broker_routes
 from gpu_platform.application.gitops_operator import register_gitops_operator_routes
 from gpu_platform.application.gpu_health import register_gpu_health_routes
+from gpu_platform.application.iam_policy import register_iam_policy_routes
 from gpu_platform.application.mig_fractional import register_mig_routes
 from gpu_platform.application.ops_hub import register_ops_hub_routes
 from gpu_platform.application.org_teams import register_org_team_routes
@@ -777,4 +778,12 @@ def create_app(
         metrics_registry=metrics_registry,
     )
     register_cluster_optimizer_routes(app, service.uow, run, token, state_store=active_state_store)
+    register_iam_policy_routes(
+        app,
+        service.uow,
+        run,
+        token,
+        state_store=active_state_store,
+        metrics_registry=metrics_registry,
+    )
     return app

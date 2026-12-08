@@ -4,7 +4,7 @@ from gpu_platform_client.integrations import GpuCloudExperimentTracker, GpuCloud
 from gpu_platform_client.mcp_server import GpuCloudMcpServer
 from gpu_platform_client.sdk import GpuCloud
 
-__version__ = "2.3.0"
+__version__ = "2.4.0"
 __all__ = [
     "GpuCloud",
     "GpuCloudExperimentTracker",

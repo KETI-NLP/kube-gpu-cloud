@@ -317,3 +317,67 @@ class GpuCloud:
 
     def evaluate_node_burnin(self, sample: dict[str, Any]) -> dict[str, Any]:
         return self._client.request("POST", "/api/v1/nodes/burn-in/evaluate", json=sample)
+
+    def list_iam_roles(self) -> list[dict[str, Any]]:
+        return list(self._client.request("GET", "/api/v1/iam/roles").get("items") or [])
+
+    def upsert_iam_policy(
+        self, *, name: str, statements: list[dict[str, Any]], description: str = ""
+    ) -> dict[str, Any]:
+        return self._client.request(
+            "POST",
+            "/api/v1/iam/policies",
+            json={"name": name, "statements": statements, "description": description},
+        )
+
+    def bind_iam_principal(
+        self,
+        *,
+        principal: str,
+        preset_roles: list[str] | None = None,
+        custom_policy_ids: list[str] | None = None,
+        permission_boundary_policy_id: str | None = None,
+    ) -> dict[str, Any]:
+        return self._client.request(
+            "POST",
+            "/api/v1/iam/bindings",
+            json={
+                "principal": principal,
+                "preset_roles": preset_roles or [],
+                "custom_policy_ids": custom_policy_ids or [],
+                "permission_boundary_policy_id": permission_boundary_policy_id,
+            },
+        )
+
+    def evaluate_iam(
+        self,
+        *,
+        principals: list[str],
+        action: str,
+        resource: str = "*",
+        context: dict[str, Any] | None = None,
+        extra_roles: list[str] | None = None,
+    ) -> dict[str, Any]:
+        return self._client.request(
+            "POST",
+            "/api/v1/iam/evaluate",
+            json={
+                "principals": principals,
+                "action": action,
+                "resource": resource,
+                "context": context or {},
+                "extra_roles": extra_roles,
+            },
+        )
+
+    def list_partitions(self) -> list[dict[str, Any]]:
+        return list(self._client.request("GET", "/api/v1/scheduler/partitions").get("items") or [])
+
+    def simulate_scheduler(
+        self, *, algorithms: list[str], cluster_nodes: list[dict[str, Any]]
+    ) -> dict[str, Any]:
+        return self._client.request(
+            "POST",
+            "/api/v1/scheduler/simulate",
+            json={"algorithms": algorithms, "cluster_nodes": cluster_nodes},
+        )

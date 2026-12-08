@@ -124,6 +124,32 @@ MCP_TOOLS: list[dict[str, Any]] = [
             },
         },
     },
+    {
+        "name": "gpu_scheduler_simulate",
+        "description": "Dry-run compare multiple scheduling algorithms (easy_backfill, tiresias_las, deadline_edf, drf, fifo) on the live queue.",
+        "inputSchema": {
+            "type": "object",
+            "required": ["cluster_nodes"],
+            "properties": {
+                "algorithms": {"type": "array", "items": {"type": "string"}},
+                "cluster_nodes": {"type": "array", "items": {"type": "object"}},
+            },
+        },
+    },
+    {
+        "name": "gpu_iam_evaluate",
+        "description": "Dry-run evaluate Hybrid IAM decision (Allow/Deny) for principals, action, resource ARN, and ABAC context.",
+        "inputSchema": {
+            "type": "object",
+            "required": ["principals", "action"],
+            "properties": {
+                "principals": {"type": "array", "items": {"type": "string"}},
+                "action": {"type": "string"},
+                "resource": {"type": "string", "default": "*"},
+                "context": {"type": "object"},
+            },
+        },
+    },
 ]
 
 
@@ -179,6 +205,21 @@ class GpuCloudMcpServer:
             )
         if name == "gpu_node_burnin":
             return self._sdk.evaluate_node_burnin(arguments)
+        if name == "gpu_scheduler_simulate":
+            return self._sdk.simulate_scheduler(
+                algorithms=list(
+                    arguments.get("algorithms")
+                    or ["fifo", "priority", "easy_backfill", "tiresias_las"]
+                ),
+                cluster_nodes=list(arguments.get("cluster_nodes") or []),
+            )
+        if name == "gpu_iam_evaluate":
+            return self._sdk.evaluate_iam(
+                principals=[str(p) for p in (arguments.get("principals") or [])],
+                action=str(arguments["action"]),
+                resource=str(arguments.get("resource", "*")),
+                context=dict(arguments.get("context") or {}),
+            )
         raise ValueError(f"Unknown MCP tool '{name}'")
 
     def handle_request(self, message: dict[str, Any]) -> dict[str, Any] | None:
@@ -195,7 +236,7 @@ class GpuCloudMcpServer:
                 "result": {
                     "protocolVersion": MCP_PROTOCOL_VERSION,
                     "capabilities": {"tools": {}},
-                    "serverInfo": {"name": "kube-gpu-cloud-mcp", "version": "2.3.0"},
+                    "serverInfo": {"name": "kube-gpu-cloud-mcp", "version": "2.4.0"},
                 },
             }
         if method == "tools/list":

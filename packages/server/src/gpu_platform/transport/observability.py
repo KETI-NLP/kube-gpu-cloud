@@ -26,7 +26,7 @@ PROMETHEUS_CONTENT_TYPE = "text/plain; version=0.0.4; charset=utf-8"
 BYPASS_RATE_LIMIT_PATHS = frozenset(
     {"/health/ready", "/metrics", "/ui", "/ui/auth/config", "/version"}
 )
-PLATFORM_VERSION = "2.3.0"
+PLATFORM_VERSION = "2.4.0"
 
 
 def normalize_path(path: str) -> str:
@@ -63,6 +63,8 @@ class MetricsRegistry:
         self._preemptions_total: int = 0
         self._dag_nodes_completed: int = 0
         self._oom_retries_total: int = 0
+        self._iam_denials_total: int = 0
+        self._backfill_dispatches_total: int = 0
         self._started_at: float = time.time()
 
     def observe_request(self, method: str, path: str, status: int, duration_s: float) -> None:
@@ -141,6 +143,14 @@ class MetricsRegistry:
     def inc_oom_retries(self) -> None:
         with self._lock:
             self._oom_retries_total += 1
+
+    def inc_iam_denials(self) -> None:
+        with self._lock:
+            self._iam_denials_total += 1
+
+    def inc_backfill_dispatches(self) -> None:
+        with self._lock:
+            self._backfill_dispatches_total += 1
 
     def slo_snapshot(self) -> dict[str, Any]:
         with self._lock:
@@ -240,6 +250,12 @@ class MetricsRegistry:
                     "# HELP gpu_platform_oom_retries_total Total CUDA OOM automatic mitigation retries triggered.",
                     "# TYPE gpu_platform_oom_retries_total counter",
                     f"gpu_platform_oom_retries_total {self._oom_retries_total}",
+                    "# HELP gpu_platform_iam_denials_total Total Hybrid IAM policy evaluations returning Deny.",
+                    "# TYPE gpu_platform_iam_denials_total counter",
+                    f"gpu_platform_iam_denials_total {self._iam_denials_total}",
+                    "# HELP gpu_platform_backfill_dispatches_total Total jobs dispatched via EASY Backfilling without delaying head job.",
+                    "# TYPE gpu_platform_backfill_dispatches_total counter",
+                    f"gpu_platform_backfill_dispatches_total {self._backfill_dispatches_total}",
                 ]
             )
 
@@ -630,6 +646,11 @@ def register_observability_routes(
             "gpu_defrag_planner",
             "team_quota_lending",
             "node_burnin_straggler_validator",
+            "hybrid_iam_preset_and_custom_policies",
+            "iam_permission_boundary_and_4_eyes",
+            "slurm_style_partitions_and_scoped_preemption",
+            "easy_backfill_tiresias_edf_gavel_multifactor",
+            "scheduler_what_if_simulator",
         ]
         if ui_active:
             features.extend(["interactive_ui_oidc_sso", "blueprint_catalog_ui_allinone"])

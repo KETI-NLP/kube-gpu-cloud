@@ -2,7 +2,7 @@
 
 > **[English README](README_EN.md)** · **[Documentation Portal (GitHub Pages)](https://keti-nlp.github.io/kube-gpu-cloud/)**
 
-[![Release](https://img.shields.io/badge/release-v2.3.0-blue)](docs/releases/v2.3.0.md)
+[![Release](https://img.shields.io/badge/release-v2.4.0-blue)](docs/releases/v2.4.0.md)
 [![CI Quality](https://github.com/KETI-NLP/kube-gpu-cloud/actions/workflows/ci-quality.yml/badge.svg)](https://github.com/KETI-NLP/kube-gpu-cloud/actions/workflows/ci-quality.yml)
 [![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-009688)](https://keti-nlp.github.io/kube-gpu-cloud/)
 [![Kubernetes](https://img.shields.io/badge/kubernetes-%3E%3D1.34%20(DRA)-326CE5)](docs/architecture/overview.md)
@@ -126,11 +126,12 @@ helm install kube-gpu-cloud deploy/gpu-platform \
 
 ---
 
-## 핵심 기능 한눈에 보기 (`v2.3.0`)
+## 핵심 기능 한눈에 보기 (`v2.4.0`)
 
 | 영역 | 주요 기능 |
 |---|---|
-| **지능형 스케줄링 & 워크플로** | **선택형 스케줄링 알고리즘(`FIFO`/`Priority`/`DRF`/`Fair-Share Decay`/`SJF Fast-Lane`) & `Bin-Pack` vs `Spread`**, **긴급 큐 점프(Expedite + 월간 패스)**, **최우선 선점 → 체크포인트 일시정지 → 자동 재개(`Preempt & Auto-Resume` + 면역 시간)**, **기아 방지 에이징 & Queue ETA 설명기**, **승인 게이트 & 1-클릭 실험 재현(Replay)**, **DAG 의존성 파이프라인(`after_ok`/`after_fail`, OOM 자동 배치 축소/SKU 승격)**, **Slurm 스타일 Job Array(`0-99%8`)**, NVIDIA DRA·Volcano·LWS·MIG/MPS·사전 예약 캘린더·스윕/Backfill/Elastic |
+| **지능형 스케줄링 & 워크플로** | **10종 선택형 스케줄링 알고리즘(`FIFO`/`Priority`/`DRF`/`Fair-Share Decay`/`SJF Fast-Lane`/`EASY Backfill`/`Tiresias 2D-LAS`/`Deadline EDF`/`Gavel 이기종 친화도`/`Multifactor`) + What-If 시뮬레이터**, **Slurm 스타일 Partition(큐)**, **긴급 큐 점프(Expedite + 월간 패스)**, **단계적 선점(`spot→borrowed→own_team→cross_team`) → 체크포인트 자동 재개**, **4-Eyes 자가 승인 차단 & 1-클릭 Replay**, **DAG 파이프라인(OOM 자동 복구)**, **Job Array(`0-99%8`)**, GPU 디프래그·쿼터 대여·노드 번인/스트래글러 검증 |
+| **하이브리드 IAM & 보안** | **7개 프리셋 Managed Role + AWS 스타일 커스텀 정책(`Explicit Deny > Allow > Default Deny`, ABAC 조건, Permission Boundary, 권한 상승 방지)**, Zero-SSH, Scoped API Keys(`gp_sk_...`), CIDR IP Allowlist, 이미지 공급망 게이트(`@sha256`), 동적 `NetworkPolicy` + Confidential GPU, SIEM 감사 해시체인 & 1-클릭 SOC2/ISO27001 번들 |
 | **LLM 추론 게이트웨이 Pro** | OpenAI 호환 API(`/v1/models`, `/v1/chat/completions`, `/v1/embeddings`, **50% 할인 비동기 `/v1/batches`**), **Redis 분산 0원 프롬프트 캐시 & 키별 RPM/TPM 쿼터**, 모델 폴백 체인, **Canary/Shadow A-B 모델 라우팅 및 자동 승격/롤백 평가**, Prefix-Cache Rendezvous 라우터, 멀티테넌트 LoRA(`base:adapter`), Scale-to-Zero, PII/시크릿 가드레일 |
 | **멀티테넌시 & FinOps** | Org→Team→Project 계층 및 OIDC 그룹 자동 역할 매핑, 계층적 Fair-Share 탄력 차용·체크포인트 안전 회수, GPU SKU·야간/주말(30%)·스팟(40%)·MIG 비율 요금표, 월간 Chargeback JSON/CSV, MIG 적정 크기 어드바이저, 비용 급증·좀비 GPU 탐지, **탄소 인지(kWh/kgCO2e) FinOps 리포트** |
 | **보안 & 컴플라이언스** | Zero-SSH 원칙, SHA-256 해시 저장 Scoped API Keys(`gp_sk_...`), 운영자 CIDR IP Allowlist 강제 미들웨어, 컨테이너 이미지 공급망 정책 게이트(`@sha256` 강제·`:latest` 차단), 동적 `NetworkPolicy` + Confidential GPU(`nvidia-cc`), 변조 방지 SHA-256 SIEM 감사 해시체인, **1-클릭 서명 SOC2/ISO27001 감사 번들**, 단기 `AccessLease` |
@@ -146,6 +147,7 @@ helm install kube-gpu-cloud deploy/gpu-platform \
 - [ML 연구자 가이드 (Workspaces, Training, Calendar, Registry)](docs/guide/researcher-guide.md)
 - [AI 앱 개발자 가이드 (OpenAI Gateway, Scoped Keys, LoRA, Guardrails)](docs/guide/ai-developer-guide.md)
 - [실전 쿡북 (PyTorch 텔레메트리, RAG 백엔드, CI/CD, Webhook 검증, Chargeback 자동화)](docs/guide/cookbook.md)
+- [지능형 스케줄러 10종 & 하이브리드 IAM 가이드 (EASY Backfill, Tiresias, EDF, Gavel, 7 프리셋 역할, AWS 스타일 정책)](docs/guide/iam-and-scheduler.md)
 - [v2.1 고급 기능 가이드 (OpenAI 캐시/폴백/TPM·RPM, 스윕/Backfill, NetPol/SOC2 번들, 탄소 FinOps, `GpuCloud` SDK, GitOps CRDs)](docs/guide/v2-1-advanced.md)
 - [운영자 설치·운영 가이드 (Helm Full/Headless, HA, Maintenance, DLQ, Bursting)](docs/guide/operator-deployment.md)
 - [FinOps·멀티테넌시·보안 가이드 (Org/Team OIDC, Fair-Share, Chargeback, SIEM)](docs/guide/finops-and-security.md)
@@ -160,5 +162,5 @@ helm install kube-gpu-cloud deploy/gpu-platform \
 - [환경 변수 & Helm 설정 레퍼런스](docs/reference/configuration.md)
 
 ### 릴리스 노트 & 엔지니어링 기록
-- **릴리스 노트**: [v2.3.0](docs/releases/v2.3.0.md) · [v2.2.0](docs/releases/v2.2.0.md) · [v2.1.0](docs/releases/v2.1.0.md) · [v2.0.0](docs/releases/v2.0.0.md) · [v1.5.0](docs/releases/v1.5.0.md) · [v1.4.0](docs/releases/v1.4.0.md) · [v1.3.0](docs/releases/v1.3.0.md) · [v1.2.0](docs/releases/v1.2.0.md) · [v1.1.0](docs/releases/v1.1.0.md) · [v1.0.0](docs/releases/v1.0.0.md)
+- **릴리스 노트**: [v2.4.0](docs/releases/v2.4.0.md) · [v2.3.0](docs/releases/v2.3.0.md) · [v2.2.0](docs/releases/v2.2.0.md) · [v2.1.0](docs/releases/v2.1.0.md) · [v2.0.0](docs/releases/v2.0.0.md) · [v1.5.0](docs/releases/v1.5.0.md) · [v1.4.0](docs/releases/v1.4.0.md) · [v1.3.0](docs/releases/v1.3.0.md) · [v1.2.0](docs/releases/v1.2.0.md) · [v1.1.0](docs/releases/v1.1.0.md) · [v1.0.0](docs/releases/v1.0.0.md)
 - **운영 매트릭스 및 개발 상태**: [첫 팀 배포판 운영 가이드](docs/design/first-team-release-operations.md) · [현재 개발 상태](docs/design/status.md) · [이전 개발 이력 아카이브](docs/development-log-archive.md)

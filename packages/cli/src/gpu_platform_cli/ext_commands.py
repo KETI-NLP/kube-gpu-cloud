@@ -60,6 +60,10 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
         no_args_is_help=True,
         help="Run GPU defragmentation planning, team quota lending & node burn-in/straggler checks.",
     )
+    iam_app = typer.Typer(
+        no_args_is_help=True,
+        help="Manage Hybrid IAM preset roles, AWS-style custom policies, bindings & dry-run evaluation.",
+    )
 
     app.add_typer(keys_app, name="keys")
     app.add_typer(blueprints_app, name="blueprints")
@@ -79,6 +83,7 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
     app.add_typer(sched_app, name="scheduler")
     app.add_typer(wf_app, name="workflows")
     app.add_typer(opt_app, name="optimizer")
+    app.add_typer(iam_app, name="iam")
 
     @app.command(
         "doctor", help="Diagnose API connectivity, TLS, auth/scopes, storage backend, and SLO."
@@ -788,6 +793,37 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
         with connection(ctx) as client:
             emit(client.request("POST", f"/api/v1/scheduler/jobs/{job_id}/replay", json={}))
 
+    @sched_app.command("partitions")
+    def sched_partitions(ctx: typer.Context):
+        with connection(ctx) as client:
+            emit(client.request("GET", "/api/v1/scheduler/partitions"))
+
+    @sched_app.command("simulate")
+    def sched_simulate(
+        ctx: typer.Context,
+        free_gpus: Annotated[int, typer.Option()] = 4,
+        total_gpus: Annotated[int, typer.Option()] = 8,
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "POST",
+                    "/api/v1/scheduler/simulate",
+                    json={
+                        "algorithms": [
+                            "fifo",
+                            "priority",
+                            "easy_backfill",
+                            "tiresias_las",
+                            "deadline_edf",
+                        ],
+                        "cluster_nodes": [
+                            {"node": "sim-1", "total_gpus": total_gpus, "free_gpus": free_gpus}
+                        ],
+                    },
+                )
+            )
+
     # --- DAG Pipelines & Job Arrays ---
     @wf_app.command("dags")
     def wf_list_dags(ctx: typer.Context):
@@ -820,3 +856,41 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
     def opt_burnin_list(ctx: typer.Context):
         with connection(ctx) as client:
             emit(client.request("GET", "/api/v1/nodes/burn-in"))
+
+    # --- Hybrid IAM (Preset Roles + AWS-Style Custom Policies) ---
+    @iam_app.command("roles")
+    def iam_roles(ctx: typer.Context):
+        with connection(ctx) as client:
+            emit(client.request("GET", "/api/v1/iam/roles"))
+
+    @iam_app.command("policies")
+    def iam_policies(ctx: typer.Context):
+        with connection(ctx) as client:
+            emit(client.request("GET", "/api/v1/iam/policies"))
+
+    @iam_app.command("bindings")
+    def iam_bindings(ctx: typer.Context):
+        with connection(ctx) as client:
+            emit(client.request("GET", "/api/v1/iam/bindings"))
+
+    @iam_app.command("eval")
+    def iam_eval(
+        ctx: typer.Context,
+        principal: Annotated[list[str], typer.Option("--principal")],
+        action: Annotated[str, typer.Option()],
+        resource: Annotated[str, typer.Option()] = "*",
+        role: Annotated[list[str] | None, typer.Option("--role")] = None,
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "POST",
+                    "/api/v1/iam/evaluate",
+                    json={
+                        "principals": principal,
+                        "action": action,
+                        "resource": resource,
+                        "extra_roles": role,
+                    },
+                )
+            )

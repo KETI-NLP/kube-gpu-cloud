@@ -12,15 +12,38 @@ from uuid import uuid4
 from fastapi import Header, Query, Request
 from fastapi.responses import JSONResponse
 
+from gpu_platform.application.advanced_scheduler import (
+    DEFAULT_MULTIFACTOR_WEIGHTS,
+    DEFAULT_PARTITIONS,
+    compute_deadline_urgency,
+    compute_easy_backfill_shadow_window,
+    compute_heterogeneity_affinity_score,
+    preemption_victim_bucket,
+)
 from gpu_platform.application.state_store import MemoryStateStore, PlatformStateStore
 from gpu_platform.transport.enforcement import authenticate_actor_or_api_key
 
 _NS_POLICY = "v2_3_sched_policy"
 _NS_JOBS = "v2_3_priority_queue"
 _NS_DECAY = "v2_3_team_usage_decay"
+_NS_PARTITIONS = "v2_4_sched_partitions"
 
-SUPPORTED_ALGORITHMS = frozenset({"fifo", "priority", "drf", "fair_share_decay", "sjf_fast_lane"})
+SUPPORTED_ALGORITHMS = frozenset(
+    {
+        "fifo",
+        "priority",
+        "drf",
+        "fair_share_decay",
+        "sjf_fast_lane",
+        "easy_backfill",
+        "tiresias_las",
+        "deadline_edf",
+        "heterogeneity_affinity",
+        "multifactor",
+    }
+)
 SUPPORTED_PLACEMENTS = frozenset({"bin_pack", "spread"})
+SUPPORTED_PREEMPTION_SCOPES = frozenset({"spot_only", "borrowed_and_own_team", "any_with_approval"})
 TIER_BASE_SCORE: dict[str, float] = {
     "emergency": 1000.0,
     "high": 500.0,
@@ -34,6 +57,7 @@ DEFAULT_POLICY: dict[str, Any] = {
     "aging_points_per_minute": 1.5,
     "fair_share_half_life_hours": 24.0,
     "preemption_enabled": True,
+    "preemption_scope": "borrowed_and_own_team",
     "preemption_immunity_seconds": 600,
     "require_checkpoint_for_preemption": True,
     "fast_lane_max_gpus": 2,
@@ -41,7 +65,9 @@ DEFAULT_POLICY: dict[str, Any] = {
     "approval_gpu_threshold": 8,
     "approval_cost_threshold_uc": 500_000,
     "require_emergency_approval": False,
+    "require_four_eyes_approval": False,
     "monthly_expedite_quota": 3,
+    "multifactor_weights": dict(DEFAULT_MULTIFACTOR_WEIGHTS),
 }
 
 
@@ -108,13 +134,91 @@ class PluggableSchedulerEngine:
             "preemption_enabled",
             "require_checkpoint_for_preemption",
             "require_emergency_approval",
+            "require_four_eyes_approval",
         ):
             if bool_key in updates:
                 policy[bool_key] = bool(updates[bool_key])
+        if "preemption_scope" in updates:
+            pscope = str(updates["preemption_scope"]).strip().lower()
+            if pscope not in SUPPORTED_PREEMPTION_SCOPES:
+                raise ValueError(
+                    f"Unsupported preemption_scope '{pscope}'; choose from {sorted(SUPPORTED_PREEMPTION_SCOPES)}"
+                )
+            policy["preemption_scope"] = pscope
+        if "multifactor_weights" in updates and isinstance(updates["multifactor_weights"], dict):
+            w = dict(policy.get("multifactor_weights") or DEFAULT_MULTIFACTOR_WEIGHTS)
+            for k, v in updates["multifactor_weights"].items():
+                if k in DEFAULT_MULTIFACTOR_WEIGHTS:
+                    w[k] = float(v)
+            policy["multifactor_weights"] = w
         policy["updated_at"] = datetime.now(UTC).isoformat()
         with self._lock:
             self._store.put(_NS_POLICY, tenant_id, policy, tenant_id=tenant_id)
         return policy
+
+    # --- Slurm-Style Partitions (Queues) ---
+    def _partition_key(self, tenant_id: str, name: str) -> str:
+        return f"{tenant_id}::{name.strip()}"
+
+    def list_partitions(self, tenant_id: str) -> list[dict[str, Any]]:
+        merged: dict[str, dict[str, Any]] = {k: dict(v) for k, v in DEFAULT_PARTITIONS.items()}
+        for row in self._store.list(_NS_PARTITIONS, tenant_id=tenant_id):
+            merged[str(row["name"])] = row
+        return [merged[k] for k in sorted(merged)]
+
+    def get_partition(self, tenant_id: str, name: str) -> dict[str, Any] | None:
+        stored = self._store.get(_NS_PARTITIONS, self._partition_key(tenant_id, name))
+        if stored is not None:
+            return stored
+        default = DEFAULT_PARTITIONS.get(name.strip())
+        return dict(default) if default is not None else None
+
+    def upsert_partition(
+        self,
+        *,
+        tenant_id: str,
+        name: str,
+        algorithm: str = "priority",
+        placement_strategy: str = "bin_pack",
+        allowed_groups: list[str] | None = None,
+        max_gpus: int = 16,
+        max_minutes: int = 1440,
+        preemptible_default: bool = True,
+        preemption_scope: str = "borrowed_and_own_team",
+        gpu_skus: list[str] | None = None,
+        description: str = "",
+    ) -> dict[str, Any]:
+        pname = name.strip()
+        if not pname:
+            raise ValueError("partition name is required")
+        alg = algorithm.strip().lower()
+        if alg not in SUPPORTED_ALGORITHMS:
+            raise ValueError(f"Unsupported algorithm '{alg}'")
+        ps = placement_strategy.strip().lower()
+        if ps not in SUPPORTED_PLACEMENTS:
+            raise ValueError(f"Unsupported placement_strategy '{ps}'")
+        pscope = preemption_scope.strip().lower()
+        if pscope not in SUPPORTED_PREEMPTION_SCOPES:
+            raise ValueError(f"Unsupported preemption_scope '{pscope}'")
+        doc: dict[str, Any] = {
+            "name": pname,
+            "tenant_id": tenant_id,
+            "description": description.strip(),
+            "algorithm": alg,
+            "placement_strategy": ps,
+            "allowed_groups": [str(g) for g in (allowed_groups or ["*"])],
+            "max_gpus": max(1, int(max_gpus)),
+            "max_minutes": max(1, int(max_minutes)),
+            "preemptible_default": bool(preemptible_default),
+            "preemption_scope": pscope,
+            "gpu_skus": [str(s) for s in (gpu_skus or ["NVIDIA-H100-80GB"])],
+            "updated_at": datetime.now(UTC).isoformat(),
+        }
+        with self._lock:
+            self._store.put(
+                _NS_PARTITIONS, self._partition_key(tenant_id, pname), doc, tenant_id=tenant_id
+            )
+        return doc
 
     # --- Team Historical Usage Decay & Expedite Pass Tracking ---
     def _decay_key(self, tenant_id: str, team_id: str) -> str:
@@ -176,6 +280,12 @@ class PluggableSchedulerEngine:
         preemptible: bool | None = None,
         checkpoint_ready: bool = True,
         gpu_sku: str = "NVIDIA-H100-80GB",
+        partition: str | None = None,
+        caller_groups: list[str] | None = None,
+        deadline_at: str | None = None,
+        workload_profile: str = "llm_bf16",
+        attained_gpu_minutes: float = 0.0,
+        is_borrowed_quota: bool = False,
         replay_manifest: dict[str, Any] | None = None,
         now_ts: float | None = None,
     ) -> dict[str, Any]:
@@ -191,6 +301,27 @@ class PluggableSchedulerEngine:
 
         policy = self.get_policy(tenant_id)
         ts = time.time() if now_ts is None else float(now_ts)
+        part_name = partition.strip() if partition else None
+        part_doc = self.get_partition(tenant_id, part_name) if part_name else None
+        if part_name and part_doc is None:
+            raise ValueError(f"Unknown partition '{part_name}'")
+        if part_doc is not None:
+            allowed_g = set(part_doc.get("allowed_groups") or ["*"])
+            if "*" not in allowed_g:
+                cg = set(caller_groups or [])
+                if not (cg & allowed_g):
+                    raise PermissionError(
+                        f"Partition '{part_name}' restricted to groups {sorted(allowed_g)}"
+                    )
+            if gpus > int(part_doc["max_gpus"]):
+                raise ValueError(
+                    f"Partition '{part_name}' max_gpus={part_doc['max_gpus']} exceeded (got {gpus})"
+                )
+            if estimated_minutes > float(part_doc["max_minutes"]):
+                raise ValueError(
+                    f"Partition '{part_name}' max_minutes={part_doc['max_minutes']} exceeded"
+                )
+
         needs_approval = (
             (policy["approval_gpu_threshold"] > 0 and gpus >= policy["approval_gpu_threshold"])
             or (
@@ -199,7 +330,15 @@ class PluggableSchedulerEngine:
             )
             or (tier == "emergency" and bool(policy["require_emergency_approval"]))
         )
-        is_preemptible = (tier in {"spot", "normal"}) if preemptible is None else bool(preemptible)
+        default_preempt = (
+            bool(part_doc["preemptible_default"])
+            if part_doc is not None
+            else (tier in {"spot", "normal"})
+        )
+        is_preemptible = default_preempt if preemptible is None else bool(preemptible)
+        _urg, slack_min, deadline_feasible = compute_deadline_urgency(
+            deadline_at, estimated_minutes=estimated_minutes, now_ts=ts
+        )
         job_id = f"job_{uuid4().hex[:16]}"
         manifest = dict(replay_manifest or {})
         manifest.setdefault("gpu_sku", gpu_sku)
@@ -215,15 +354,22 @@ class PluggableSchedulerEngine:
             "name": name.strip(),
             "project_id": project_id,
             "team_id": team_id,
+            "partition": part_name or "default",
             "gpus": int(gpus),
             "cpus": int(cpus),
             "memory_gib": float(memory_gib),
             "gpu_sku": gpu_sku,
+            "workload_profile": workload_profile.strip().lower(),
             "priority_tier": tier,
             "expedited": False,
             "expedite_reason": "",
             "estimated_minutes": float(estimated_minutes),
             "estimated_microcredits": int(estimated_microcredits),
+            "deadline_at": deadline_at,
+            "deadline_slack_minutes": slack_min,
+            "deadline_feasible": deadline_feasible,
+            "attained_gpu_minutes": max(0.0, float(attained_gpu_minutes)),
+            "is_borrowed_quota": bool(is_borrowed_quota),
             "preemptible": is_preemptible,
             "checkpoint_ready": bool(checkpoint_ready),
             "last_checkpoint_id": f"ckpt-{job_id}-init" if checkpoint_ready else None,
@@ -263,16 +409,28 @@ class PluggableSchedulerEngine:
         approver_id: str,
         approved: bool,
         note: str = "",
+        force_admin: bool = False,
     ) -> dict[str, Any]:
+        policy = self.get_policy(tenant_id)
         with self._lock:
             doc = self._store.get(_NS_JOBS, job_id)
             if doc is None or str(doc.get("tenant_id")) != tenant_id:
                 raise KeyError("JobNotFound")
             if doc["state"] != "PendingApproval":
                 raise ValueError(f"Job is in state '{doc['state']}', not PendingApproval")
+            if (
+                approved
+                and bool(policy.get("require_four_eyes_approval", False))
+                and not force_admin
+                and str(doc.get("owner_id")) == str(approver_id)
+            ):
+                raise PermissionError(
+                    "SelfApprovalForbidden: 4-Eyes policy requires a different approver than the job submitter"
+                )
             doc["approval_status"] = "approved" if approved else "rejected"
             doc["approved_by"] = approver_id
             doc["approval_note"] = note
+            doc["force_admin_override"] = bool(force_admin)
             doc["state"] = "Queued" if approved else "Rejected"
             self._store.put(_NS_JOBS, job_id, doc, tenant_id=tenant_id)
             return doc
@@ -434,6 +592,88 @@ class PluggableSchedulerEngine:
                 "aging_bonus": aging_bonus,
                 "resumed_bonus": resumed_bonus,
             }
+        elif alg == "tiresias_las":
+            # 2D Least-Attained-Service: prioritizes jobs with least GPU-minutes consumed so far (abuse-proof)
+            attained = float(job.get("attained_gpu_minutes", 0.0))
+            las_score = round(1000.0 / (1.0 + attained / 15.0), 3)
+            total = las_score + tier_score * 0.4 + aging_bonus + resumed_bonus + expedite_bonus
+            detail = {
+                "algorithm": alg,
+                "attained_gpu_minutes": attained,
+                "las_score": las_score,
+                "aging_bonus": aging_bonus,
+                "resumed_bonus": resumed_bonus,
+            }
+        elif alg == "deadline_edf":
+            urg, slack_min, feasible = compute_deadline_urgency(
+                job.get("deadline_at"),
+                estimated_minutes=float(job["estimated_minutes"]),
+                now_ts=now_ts,
+            )
+            total = urg + tier_score * 0.5 + aging_bonus + resumed_bonus + expedite_bonus
+            detail = {
+                "algorithm": alg,
+                "deadline_urgency": urg,
+                "slack_minutes": slack_min,
+                "deadline_feasible": feasible,
+                "aging_bonus": aging_bonus,
+            }
+        elif alg == "heterogeneity_affinity":
+            aff_score, best_sku, gain = compute_heterogeneity_affinity_score(
+                str(job.get("workload_profile", "llm_bf16")),
+                target_gpu_sku=str(job.get("gpu_sku", "NVIDIA-H100-80GB")),
+            )
+            total = aff_score + tier_score * 0.5 + aging_bonus + resumed_bonus + expedite_bonus
+            detail = {
+                "algorithm": alg,
+                "workload_profile": job.get("workload_profile", "llm_bf16"),
+                "target_gpu_sku": job.get("gpu_sku", "NVIDIA-H100-80GB"),
+                "recommended_gpu_sku": best_sku,
+                "throughput_gain": gain,
+                "affinity_score": aff_score,
+            }
+        elif alg == "multifactor":
+            w = dict(policy.get("multifactor_weights") or DEFAULT_MULTIFACTOR_WEIGHTS)
+            eff_usage = self.effective_team_usage(
+                str(job["tenant_id"]),
+                str(job["team_id"]),
+                half_life_hours=float(policy["fair_share_half_life_hours"]),
+                now_ts=now_ts,
+            )
+            fs_component = 1000.0 / (1.0 + eff_usage / 10.0)
+            urg, _slack, _feas = compute_deadline_urgency(
+                job.get("deadline_at"),
+                estimated_minutes=float(job["estimated_minutes"]),
+                now_ts=now_ts,
+            )
+            size_component = float(job["gpus"]) * 25.0
+            total = (
+                w.get("w_age", 1.5) * wait_min
+                + w.get("w_fairshare", 0.8) * fs_component
+                + w.get("w_tier", 1.0) * tier_score
+                + w.get("w_deadline", 1.2) * urg
+                + w.get("w_size", 0.25) * size_component
+                + resumed_bonus
+                + expedite_bonus
+            )
+            detail = {
+                "algorithm": alg,
+                "weights": w,
+                "fair_share_component": round(fs_component, 2),
+                "deadline_component": round(urg, 2),
+                "size_component": round(size_component, 2),
+                "wait_minutes": round(wait_min, 2),
+            }
+        elif alg == "easy_backfill":
+            # Primary queue order is Priority + Aging; EASY Backfilling occurs in dispatch_tick
+            total = tier_score + aging_bonus + resumed_bonus + expedite_bonus
+            detail = {
+                "algorithm": alg,
+                "tier_score": tier_score,
+                "aging_bonus": aging_bonus,
+                "resumed_bonus": resumed_bonus,
+                "backfill_enabled": True,
+            }
         else:  # "priority"
             total = tier_score + aging_bonus + resumed_bonus + expedite_bonus
             detail = {
@@ -544,49 +784,74 @@ class PluggableSchedulerEngine:
 
         dispatched: list[dict[str, Any]] = []
         preempted: list[dict[str, Any]] = []
+        preemption_notifications: list[dict[str, Any]] = []
+        backfilled: list[dict[str, Any]] = []
         still_waiting: list[str] = []
+
+        is_easy_backfill = str(policy["algorithm"]) == "easy_backfill"
+        shadow_window_min: float | None = None
+        head_blocked_job_id: str | None = None
 
         for entry in ranked:
             job = self.get_job(entry["job_id"], tenant_id=tenant_id)
             if job is None or job["state"] not in {"Queued", "PausedByPreemption"}:
                 continue
             needed = int(job["gpus"])
+            is_backfill_candidate = head_blocked_job_id is not None and is_easy_backfill
+            if is_backfill_candidate:
+                # EASY Backfill rule: only backfill if job finishes before head-of-line shadow start time
+                if shadow_window_min is None or float(job["estimated_minutes"]) > shadow_window_min:
+                    still_waiting.append(job["id"])
+                    continue
+
             alloc = self._select_nodes(
                 nodes, gpus_needed=needed, strategy=str(policy["placement_strategy"])
             )
 
-            # Attempt checkpoint-safe preemption when higher-priority job cannot fit
-            if alloc is None and bool(policy["preemption_enabled"]):
+            # Attempt checkpoint-safe SCOPED preemption when higher-priority job cannot fit
+            if alloc is None and not is_backfill_candidate and bool(policy["preemption_enabled"]):
                 req_rank = TIER_BASE_SCORE.get(str(job["priority_tier"]), 200.0)
+                req_team = str(job.get("team_id", "default"))
+                pscope = str(policy.get("preemption_scope", "borrowed_and_own_team"))
                 running = self.list_jobs(tenant_id, state="Running")
-                victims = [
-                    r
-                    for r in running
-                    if bool(r.get("preemptible", True))
-                    and TIER_BASE_SCORE.get(str(r["priority_tier"]), 200.0) < req_rank
-                    and float(r.get("immune_until", 0.0)) <= ts
-                    and (
-                        not bool(policy["require_checkpoint_for_preemption"])
-                        or bool(r.get("checkpoint_ready"))
+                scored_victims: list[tuple[int, float, float, dict[str, Any]]] = []
+                for r in running:
+                    if not bool(r.get("preemptible", True)):
+                        continue
+                    if TIER_BASE_SCORE.get(str(r["priority_tier"]), 200.0) >= req_rank:
+                        continue
+                    if float(r.get("immune_until", 0.0)) > ts:
+                        continue
+                    if bool(policy["require_checkpoint_for_preemption"]) and not bool(
+                        r.get("checkpoint_ready")
+                    ):
+                        continue
+                    bucket = preemption_victim_bucket(
+                        r, requester_team=req_team, preemption_scope=pscope
                     )
-                ]
-                victims.sort(
-                    key=lambda r: (
-                        TIER_BASE_SCORE.get(str(r["priority_tier"]), 200.0),
-                        -float(r.get("started_at_ts") or 0.0),
+                    if bucket is None:
+                        continue
+                    scored_victims.append(
+                        (
+                            bucket,
+                            TIER_BASE_SCORE.get(str(r["priority_tier"]), 200.0),
+                            -float(r.get("started_at_ts") or 0.0),
+                            r,
+                        )
                     )
-                )
+                scored_victims.sort(key=lambda item: (item[0], item[1], item[2]))
                 deficit = needed - sum(n["free_gpus"] for n in nodes)
-                chosen_victims: list[dict[str, Any]] = []
+                chosen_victims: list[tuple[int, dict[str, Any]]] = []
                 freed = 0
-                for v in victims:
-                    chosen_victims.append(v)
+                for bucket, _tr, _st, v in scored_victims:
+                    chosen_victims.append((bucket, v))
                     freed += int(v["gpus"])
                     if freed >= deficit:
                         break
                 if freed >= deficit:
+                    bucket_names = {0: "spot", 1: "borrowed", 2: "own_team", 3: "cross_team"}
                     node_by_name = {n["node"]: n for n in nodes}
-                    for v in chosen_victims:
+                    for bucket, v in chosen_victims:
                         for an in v.get("assigned_nodes") or []:
                             target = node_by_name.get(str(an["node"]))
                             if target is not None:
@@ -602,11 +867,24 @@ class PluggableSchedulerEngine:
                             self._store.put(_NS_JOBS, v["id"], v, tenant_id=tenant_id)
                         if self._metrics is not None and hasattr(self._metrics, "inc_preemptions"):
                             self._metrics.inc_preemptions()
-                        preempted.append(
+                        preempt_ev = {
+                            "victim_job_id": v["id"],
+                            "victim_team": v["team_id"],
+                            "victim_owner": v["owner_id"],
+                            "preemption_bucket": bucket_names.get(bucket, "spot"),
+                            "preempted_by": job["id"],
+                            "freed_gpus": v["gpus"],
+                            "saved_checkpoint_id": v["last_checkpoint_id"],
+                        }
+                        preempted.append(preempt_ev)
+                        preemption_notifications.append(
                             {
+                                "recipient_owner_id": v["owner_id"],
                                 "victim_job_id": v["id"],
-                                "preempted_by": job["id"],
-                                "freed_gpus": v["gpus"],
+                                "message": (
+                                    f"Job '{v['name']}' paused by higher-priority job '{job['name']}'; "
+                                    f"auto-resume queued from checkpoint {v['last_checkpoint_id']}."
+                                ),
                                 "saved_checkpoint_id": v["last_checkpoint_id"],
                             }
                         )
@@ -616,6 +894,15 @@ class PluggableSchedulerEngine:
 
             if alloc is None:
                 still_waiting.append(job["id"])
+                if is_easy_backfill and head_blocked_job_id is None:
+                    head_blocked_job_id = job["id"]
+                    running_now = self.list_jobs(tenant_id, state="Running")
+                    shadow_window_min = compute_easy_backfill_shadow_window(
+                        running_now,
+                        head_gpus_needed=needed,
+                        current_free_gpus=sum(n["free_gpus"] for n in nodes),
+                        now_ts=ts,
+                    )
                 continue
 
             was_resumed = job["state"] == "PausedByPreemption"
@@ -630,23 +917,116 @@ class PluggableSchedulerEngine:
                 job["immune_until"] = ts + float(policy["preemption_immunity_seconds"])
             with self._lock:
                 self._store.put(_NS_JOBS, job["id"], job, tenant_id=tenant_id)
-            dispatched.append(
-                {
-                    "job_id": job["id"],
-                    "name": job["name"],
-                    "priority_tier": job["priority_tier"],
-                    "resumed_from_checkpoint": job["last_checkpoint_id"] if was_resumed else None,
-                    "assigned_nodes": assigned,
-                }
-            )
+            disp_item = {
+                "job_id": job["id"],
+                "name": job["name"],
+                "priority_tier": job["priority_tier"],
+                "backfilled": is_backfill_candidate,
+                "resumed_from_checkpoint": job["last_checkpoint_id"] if was_resumed else None,
+                "assigned_nodes": assigned,
+            }
+            dispatched.append(disp_item)
+            if is_backfill_candidate:
+                backfilled.append(disp_item)
+                if self._metrics is not None and hasattr(self._metrics, "inc_backfill_dispatches"):
+                    self._metrics.inc_backfill_dispatches()
 
         return {
             "algorithm": policy["algorithm"],
             "placement_strategy": policy["placement_strategy"],
             "dispatched": dispatched,
+            "backfilled": backfilled,
+            "easy_backfill_shadow_window_minutes": shadow_window_min,
             "preempted": preempted,
+            "preemption_notifications": preemption_notifications,
             "still_waiting": still_waiting,
             "remaining_nodes": nodes,
+        }
+
+    # --- What-If Policy Simulator (Non-Destructive Dry-Run Comparison) ---
+    def simulate_policies(
+        self,
+        tenant_id: str,
+        *,
+        algorithms: list[str],
+        cluster_nodes: list[dict[str, Any]],
+        now_ts: float | None = None,
+    ) -> dict[str, Any]:
+        ts = time.time() if now_ts is None else float(now_ts)
+        base_policy = self.get_policy(tenant_id)
+        all_jobs = self.list_jobs(tenant_id)
+        running = [j for j in all_jobs if j["state"] == "Running"]
+        waiting = [j for j in all_jobs if j["state"] in {"Queued", "PausedByPreemption"}]
+        tot_g = max(1, sum(int(n["total_gpus"]) for n in cluster_nodes))
+        init_free = sum(int(n.get("free_gpus", n["total_gpus"])) for n in cluster_nodes)
+
+        comparisons: list[dict[str, Any]] = []
+        for raw_alg in algorithms:
+            alg = str(raw_alg).strip().lower()
+            if alg not in SUPPORTED_ALGORITHMS:
+                raise ValueError(f"Unsupported algorithm '{alg}'")
+            sim_pol = dict(base_policy, algorithm=alg)
+            ranked: list[tuple[float, float, dict[str, Any]]] = []
+            for j in waiting:
+                sc, _bd = self._score_job(
+                    j,
+                    policy=sim_pol,
+                    running_jobs=running,
+                    cluster_totals=(tot_g, tot_g * 16, tot_g * 128.0),
+                    now_ts=ts,
+                )
+                ranked.append((sc, -float(j["submitted_at_ts"]), j))
+            ranked.sort(key=lambda item: (item[0], item[1]), reverse=True)
+
+            free = init_free
+            dispatched_ids: list[str] = []
+            backfilled_ids: list[str] = []
+            head_blocked = False
+            shadow_win = 0.0
+            for _sc, _tie, j in ranked:
+                need = int(j["gpus"])
+                if not head_blocked and need <= free:
+                    free -= need
+                    dispatched_ids.append(j["id"])
+                elif alg == "easy_backfill":
+                    if not head_blocked:
+                        head_blocked = True
+                        shadow_win = compute_easy_backfill_shadow_window(
+                            running, head_gpus_needed=need, current_free_gpus=free, now_ts=ts
+                        )
+                    elif need <= free and float(j["estimated_minutes"]) <= shadow_win:
+                        free -= need
+                        dispatched_ids.append(j["id"])
+                        backfilled_ids.append(j["id"])
+                else:
+                    head_blocked = True
+
+            used_after = tot_g - free
+            util_pct = round((used_after / tot_g) * 100.0, 1)
+            comparisons.append(
+                {
+                    "algorithm": alg,
+                    "top_order": [j["id"] for _s, _t, j in ranked],
+                    "dispatched_count": len(dispatched_ids),
+                    "backfilled_count": len(backfilled_ids),
+                    "projected_gpu_utilization_pct": util_pct,
+                }
+            )
+
+        best = (
+            max(
+                comparisons,
+                key=lambda c: (c["projected_gpu_utilization_pct"], c["dispatched_count"]),
+            )["algorithm"]
+            if comparisons
+            else base_policy["algorithm"]
+        )
+        return {
+            "waiting_jobs_evaluated": len(waiting),
+            "cluster_total_gpus": tot_g,
+            "initial_free_gpus": init_free,
+            "recommended_algorithm": best,
+            "comparisons": comparisons,
         }
 
     def complete_job(
@@ -853,7 +1233,17 @@ def register_scheduling_policy_routes(
                 preemptible=body.get("preemptible"),
                 checkpoint_ready=bool(body.get("checkpoint_ready", True)),
                 gpu_sku=str(body.get("gpu_sku", "NVIDIA-H100-80GB")),
+                partition=body.get("partition"),
+                caller_groups=body.get("caller_groups"),
+                deadline_at=body.get("deadline_at"),
+                workload_profile=str(body.get("workload_profile", "llm_bf16")),
+                attained_gpu_minutes=float(body.get("attained_gpu_minutes", 0.0)),
+                is_borrowed_quota=bool(body.get("is_borrowed_quota", False)),
                 replay_manifest=body.get("replay_manifest"),
+            )
+        except PermissionError as exc:
+            return JSONResponse(
+                {"error": {"code": "PartitionAccessDenied", "message": str(exc)}}, status_code=403
             )
         except (KeyError, ValueError, TypeError) as exc:
             return JSONResponse(
@@ -901,10 +1291,15 @@ def register_scheduling_policy_routes(
                 approver_id=owner,
                 approved=bool(body.get("approved", True)),
                 note=str(body.get("note", "")),
+                force_admin=bool(body.get("force_admin", False)),
             )
         except KeyError:
             return JSONResponse(
                 {"error": {"code": "NotFound", "message": "Job not found"}}, status_code=404
+            )
+        except PermissionError as exc:
+            return JSONResponse(
+                {"error": {"code": "SelfApprovalForbidden", "message": str(exc)}}, status_code=403
             )
         except (ValueError, TypeError) as exc:
             return JSONResponse(
@@ -1047,5 +1442,77 @@ def register_scheduling_policy_routes(
                 {"error": {"code": "InvalidInput", "message": str(exc)}}, status_code=422
             )
         return JSONResponse(doc, status_code=201)
+
+    @app.get("/api/v1/scheduler/partitions", include_in_schema=False)
+    def list_partitions_route(authorization: str | None = Header(default=None)):
+        tid, _owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="monitoring:read",
+        )
+        return JSONResponse({"items": eng.list_partitions(tid)})
+
+    @app.post("/api/v1/scheduler/partitions", include_in_schema=False)
+    async def upsert_partition_route(
+        request: Request, authorization: str | None = Header(default=None)
+    ):
+        tid, _owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="ops:admin",
+        )
+        try:
+            body = await request.json()
+            doc = eng.upsert_partition(
+                tenant_id=tid,
+                name=str(body["name"]),
+                algorithm=str(body.get("algorithm", "priority")),
+                placement_strategy=str(body.get("placement_strategy", "bin_pack")),
+                allowed_groups=body.get("allowed_groups"),
+                max_gpus=int(body.get("max_gpus", 16)),
+                max_minutes=int(body.get("max_minutes", 1440)),
+                preemptible_default=bool(body.get("preemptible_default", True)),
+                preemption_scope=str(body.get("preemption_scope", "borrowed_and_own_team")),
+                gpu_skus=body.get("gpu_skus"),
+                description=str(body.get("description", "")),
+            )
+        except (KeyError, ValueError, TypeError) as exc:
+            return JSONResponse(
+                {"error": {"code": "InvalidInput", "message": str(exc)}}, status_code=422
+            )
+        return JSONResponse(doc, status_code=201)
+
+    @app.post("/api/v1/scheduler/simulate", include_in_schema=False)
+    async def simulate_sched_route(
+        request: Request, authorization: str | None = Header(default=None)
+    ):
+        tid, _owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="monitoring:read",
+        )
+        try:
+            body = await request.json()
+            algs = list(
+                body.get("algorithms") or ["fifo", "priority", "easy_backfill", "tiresias_las"]
+            )
+            nodes = list(body.get("cluster_nodes") or [])
+            if not nodes:
+                raise ValueError("cluster_nodes list is required")
+            res = eng.simulate_policies(tid, algorithms=algs, cluster_nodes=nodes)
+        except (KeyError, ValueError, TypeError) as exc:
+            return JSONResponse(
+                {"error": {"code": "InvalidInput", "message": str(exc)}}, status_code=422
+            )
+        return JSONResponse(res)
 
     return eng
