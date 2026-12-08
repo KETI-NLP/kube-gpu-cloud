@@ -181,6 +181,19 @@ DASHBOARD_HTML = """<!DOCTYPE html>
   </section>
 
   <section>
+    <h2><span>GPU Calendar Reservations &amp; Shared Model/Dataset Registry</span><span class="mono" id="v2SummaryText">v2.0 Enterprise</span></h2>
+    <div class="row-form">
+      <input id="calTitle" type="text" placeholder="Reservation title (e.g. Llama3-70B-run)" style="width:210px;" />
+      <select id="calSku"><option value="NVIDIA-H100-80GB">H100-80GB</option><option value="NVIDIA-A100-80GB">A100-80GB</option><option value="NVIDIA-GB10">GB10</option></select>
+      <input id="calGpus" type="number" min="1" max="16" value="2" style="width:72px;" />
+      <button id="bookCalBtn">Reserve 2h Slot</button>
+      <button id="refreshArtifactsBtn" class="secondary">Load Model/Dataset Registry</button>
+      <button id="scanAnomaliesBtn" class="secondary">Scan Cost &amp; Zombie Anomalies</button>
+    </div>
+    <div class="logbox" id="v2PanelLog">Book future GPU calendar slots, inspect SHA-256 verified models/datasets, or scan live telemetry anomalies &amp; logs.</div>
+  </section>
+
+  <section>
     <h2><span>Operator Tamper-Evident Audit Chain (/api/v1/audit/export)</span><span class="mono" id="auditHeadText">Operator only</span></h2>
     <div class="row-form">
       <button id="loadAuditBtn" class="secondary">Verify &amp; Load Audit Chain</button>
@@ -666,6 +679,47 @@ async function toggleSse() {
   }
 }
 
+async function bookCalendarSlot() {
+  const tok = $("tokenInput").value.trim();
+  if (!tok) { $("v2PanelLog").textContent = "Connect with Bearer token first."; return; }
+  const start = new Date(Date.now() + 3600000).toISOString();
+  const end = new Date(Date.now() + 10800000).toISOString();
+  const res = await fetch("/api/v1/reservations/calendar", {
+    method: "POST",
+    headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      title: $("calTitle").value.trim() || "Scheduled GPU Run",
+      gpu_sku: $("calSku").value,
+      gpu_count: parseInt($("calGpus").value || "2", 10),
+      start_at: start,
+      end_at: end,
+      project_id: $("projectInput").value.trim() || "default",
+    }),
+  });
+  const data = await res.json();
+  $("v2PanelLog").textContent = JSON.stringify(data, null, 2);
+}
+
+async function loadArtifactRegistry() {
+  const tok = $("tokenInput").value.trim();
+  if (!tok) { $("v2PanelLog").textContent = "Connect with Bearer token first."; return; }
+  const res = await fetch("/api/v1/artifacts", { headers: { Authorization: "Bearer " + tok } });
+  const data = await res.json();
+  $("v2PanelLog").textContent = JSON.stringify(data, null, 2);
+}
+
+async function scanAnomalies() {
+  const tok = $("tokenInput").value.trim();
+  if (!tok) { $("v2PanelLog").textContent = "Connect with Bearer token first."; return; }
+  const res = await fetch("/api/v1/telemetry/evaluate-anomalies", {
+    method: "POST",
+    headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json" },
+    body: JSON.stringify({}),
+  });
+  const data = await res.json();
+  $("v2PanelLog").textContent = JSON.stringify(data, null, 2);
+}
+
 $("oidcLoginBtn").addEventListener("click", startOidcLogin);
 $("connectBtn").addEventListener("click", connectAndLoad);
 $("refreshMetricsBtn").addEventListener("click", loadPublicStatus);
@@ -674,6 +728,9 @@ $("downloadCsvBtn").addEventListener("click", downloadChargebackCsv);
 $("quoteMigBtn").addEventListener("click", quoteMig);
 $("createKeyBtn").addEventListener("click", createScopedKey);
 $("previewBpBtn").addEventListener("click", previewBlueprint);
+$("bookCalBtn").addEventListener("click", bookCalendarSlot);
+$("refreshArtifactsBtn").addEventListener("click", loadArtifactRegistry);
+$("scanAnomaliesBtn").addEventListener("click", scanAnomalies);
 $("submitWorkloadBtn").addEventListener("click", submitWorkload);
 $("requestLeaseBtn").addEventListener("click", requestLease);
 $("loadAuditBtn").addEventListener("click", loadAuditChain);

@@ -20,6 +20,16 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
     billing_app = typer.Typer(
         no_args_is_help=True, help="Inspect GPU rate card & Chargeback reports."
     )
+    orgs_app = typer.Typer(no_args_is_help=True, help="Manage Orgs, Teams & OIDC group RBAC sync.")
+    cal_app = typer.Typer(
+        no_args_is_help=True, help="Book & inspect advance GPU calendar reservations."
+    )
+    art_app = typer.Typer(
+        no_args_is_help=True, help="Manage shared Model & Dataset artifact registry."
+    )
+    tel_app = typer.Typer(
+        no_args_is_help=True, help="Inspect GPU telemetry, logs & cost/zombie anomalies."
+    )
 
     app.add_typer(keys_app, name="keys")
     app.add_typer(blueprints_app, name="blueprints")
@@ -27,6 +37,10 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
     app.add_typer(maint_app, name="maintenance")
     app.add_typer(ws_app, name="workspaces")
     app.add_typer(billing_app, name="billing")
+    app.add_typer(orgs_app, name="orgs")
+    app.add_typer(cal_app, name="calendar")
+    app.add_typer(art_app, name="artifacts")
+    app.add_typer(tel_app, name="telemetry")
 
     @app.command("version", help="Show server release version, mode (full/headless), and features.")
     def server_version(ctx: typer.Context):
@@ -230,3 +244,179 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
                 typer.echo(resp.text, nl=False)
             else:
                 emit(client.request("GET", "/api/v1/billing/report", params=params))
+
+    # --- Orgs, Teams & OIDC Group RBAC ---
+    @orgs_app.command("list")
+    def orgs_list(ctx: typer.Context):
+        with connection(ctx) as client:
+            emit(client.request("GET", "/api/v1/orgs"))
+
+    @orgs_app.command("create")
+    def orgs_create(
+        ctx: typer.Context,
+        name: Annotated[str, typer.Option()],
+        gpu_quota: Annotated[int, typer.Option()] = 8,
+        budget: Annotated[int, typer.Option()] = 10_000_000,
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "POST",
+                    "/api/v1/orgs",
+                    json={
+                        "name": name,
+                        "gpu_quota": gpu_quota,
+                        "monthly_budget_microcredits": budget,
+                    },
+                )
+            )
+
+    @orgs_app.command("oidc-resolve")
+    def orgs_oidc_resolve(
+        ctx: typer.Context,
+        group: Annotated[list[str], typer.Option("--group", help="OIDC group claim (repeatable).")],
+    ):
+        with connection(ctx) as client:
+            emit(client.request("POST", "/api/v1/orgs/oidc-resolve", json={"groups": group}))
+
+    # --- GPU Calendar Reservations ---
+    @cal_app.command("list")
+    def cal_list(ctx: typer.Context, all_items: Annotated[bool, typer.Option("--all")] = False):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "GET",
+                    "/api/v1/reservations/calendar",
+                    params={"include_cancelled": str(all_items).lower()},
+                )
+            )
+
+    @cal_app.command("book")
+    def cal_book(
+        ctx: typer.Context,
+        title: Annotated[str, typer.Option()],
+        gpus: Annotated[int, typer.Option()],
+        start_at: Annotated[str, typer.Option()],
+        end_at: Annotated[str, typer.Option()],
+        gpu_sku: Annotated[str, typer.Option()] = "NVIDIA-H100-80GB",
+        project_id: Annotated[str, typer.Option()] = "default",
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "POST",
+                    "/api/v1/reservations/calendar",
+                    json={
+                        "title": title,
+                        "gpu_count": gpus,
+                        "gpu_sku": gpu_sku,
+                        "start_at": start_at,
+                        "end_at": end_at,
+                        "project_id": project_id,
+                    },
+                )
+            )
+
+    @cal_app.command("availability")
+    def cal_avail(
+        ctx: typer.Context,
+        start_at: Annotated[str, typer.Option()],
+        end_at: Annotated[str, typer.Option()],
+        gpu_sku: Annotated[str, typer.Option()] = "NVIDIA-H100-80GB",
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "GET",
+                    "/api/v1/reservations/calendar/availability",
+                    params={"gpu_sku": gpu_sku, "start_at": start_at, "end_at": end_at},
+                )
+            )
+
+    @cal_app.command("cancel")
+    def cal_cancel(ctx: typer.Context, reservation_id: str):
+        with connection(ctx) as client:
+            emit(client.request("POST", f"/api/v1/reservations/calendar/{reservation_id}/cancel"))
+
+    # --- Shared Model & Dataset Artifact Registry ---
+    @art_app.command("list")
+    def art_list(
+        ctx: typer.Context,
+        kind: Annotated[str | None, typer.Option()] = None,
+        tag: Annotated[str | None, typer.Option()] = None,
+    ):
+        params = {}
+        if kind:
+            params["kind"] = kind
+        if tag:
+            params["tag"] = tag
+        with connection(ctx) as client:
+            emit(client.request("GET", "/api/v1/artifacts", params=params or None))
+
+    @art_app.command("register")
+    def art_register(
+        ctx: typer.Context,
+        name: Annotated[str, typer.Option()],
+        version: Annotated[str, typer.Option()],
+        source_uri: Annotated[str, typer.Option()],
+        sha256: Annotated[str, typer.Option()],
+        kind: Annotated[str, typer.Option()] = "model",
+        size_gib: Annotated[float, typer.Option()] = 0.0,
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "POST",
+                    "/api/v1/artifacts",
+                    json={
+                        "kind": kind,
+                        "name": name,
+                        "version": version,
+                        "source_uri": source_uri,
+                        "sha256": sha256,
+                        "size_gib": size_gib,
+                    },
+                )
+            )
+
+    @art_app.command("sync-nodes")
+    def art_sync(
+        ctx: typer.Context,
+        artifact_id: str,
+        node: Annotated[list[str], typer.Option("--node", help="Target GPU node (repeatable).")],
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "POST", f"/api/v1/artifacts/{artifact_id}/sync-nodes", json={"nodes": node}
+                )
+            )
+
+    # --- Real-Time Telemetry, Logs & Anomalies ---
+    @tel_app.command("show")
+    def tel_show(ctx: typer.Context, workload_id: str):
+        with connection(ctx) as client:
+            emit(client.request("GET", f"/api/v1/telemetry/workloads/{workload_id}"))
+
+    @tel_app.command("logs")
+    def tel_logs(ctx: typer.Context, workload_id: str, tail: Annotated[int, typer.Option()] = 50):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "GET", f"/api/v1/telemetry/workloads/{workload_id}/logs", params={"tail": tail}
+                )
+            )
+
+    @tel_app.command("anomalies")
+    def tel_anomalies(
+        ctx: typer.Context,
+        baseline: Annotated[int, typer.Option()] = 50_000,
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "POST",
+                    "/api/v1/telemetry/evaluate-anomalies",
+                    json={"baseline_hourly_microcredits": baseline},
+                )
+            )

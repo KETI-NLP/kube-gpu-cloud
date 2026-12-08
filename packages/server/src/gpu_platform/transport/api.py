@@ -17,9 +17,11 @@ from gpu_platform_contracts.incident_pre_native import MAX_REQUEST_BYTES
 from psycopg_pool import PoolTimeout
 
 from gpu_platform.application.api_keys import ScopedApiKeyStore, register_api_key_routes
+from gpu_platform.application.artifact_registry import register_artifact_registry_routes
 from gpu_platform.application.autopilot import AutopilotController, register_autopilot_routes
 from gpu_platform.application.billing_reports import register_billing_report_routes
 from gpu_platform.application.blueprints import register_blueprint_routes
+from gpu_platform.application.calendar_reservations import register_calendar_reservation_routes
 from gpu_platform.application.cluster_sessions import validate_cluster_signers
 from gpu_platform.application.credits import CreditService
 from gpu_platform.application.fair_share import register_fair_share_routes
@@ -28,9 +30,11 @@ from gpu_platform.application.fleet_broker import register_fleet_broker_routes
 from gpu_platform.application.gpu_health import register_gpu_health_routes
 from gpu_platform.application.mig_fractional import register_mig_routes
 from gpu_platform.application.ops_hub import register_ops_hub_routes
+from gpu_platform.application.org_teams import register_org_team_routes
 from gpu_platform.application.security_guardrails import register_security_guardrail_routes
 from gpu_platform.application.service import Service
 from gpu_platform.application.state_store import PlatformStateStore, resolve_state_store
+from gpu_platform.application.telemetry_anomaly import register_telemetry_anomaly_routes
 from gpu_platform.application.topology_cache import register_topology_cache_routes
 from gpu_platform.application.workspaces import WorkspaceManager, register_workspace_routes
 from gpu_platform.domain.models import Problem
@@ -692,7 +696,7 @@ def create_app(
     )
     register_autopilot_routes(app, service.uow, run, token, controller=ap)
     register_mig_routes(app, service.uow, run, token, metrics_registry=metrics_registry)
-    register_ops_hub_routes(
+    _mm, wh_hub = register_ops_hub_routes(
         app,
         service.uow,
         run,
@@ -700,7 +704,7 @@ def create_app(
         state_store=active_state_store,
         metrics_registry=metrics_registry,
     )
-    register_topology_cache_routes(
+    model_cache_mgr = register_topology_cache_routes(
         app,
         service.uow,
         run,
@@ -712,4 +716,31 @@ def create_app(
     register_security_guardrail_routes(app, service.uow, run, token)
     register_finops_slo_routes(app, service.uow, run, token, metrics_registry=metrics_registry)
     register_blueprint_routes(app, service.uow, run, token)
+    register_org_team_routes(app, service.uow, run, token, state_store=active_state_store)
+    register_calendar_reservation_routes(
+        app,
+        service.uow,
+        run,
+        token,
+        state_store=active_state_store,
+        metrics_registry=metrics_registry,
+    )
+    register_artifact_registry_routes(
+        app,
+        service.uow,
+        run,
+        token,
+        state_store=active_state_store,
+        model_cache=model_cache_mgr,
+        metrics_registry=metrics_registry,
+    )
+    register_telemetry_anomaly_routes(
+        app,
+        service.uow,
+        run,
+        token,
+        state_store=active_state_store,
+        webhook_hub=wh_hub,
+        metrics_registry=metrics_registry,
+    )
     return app

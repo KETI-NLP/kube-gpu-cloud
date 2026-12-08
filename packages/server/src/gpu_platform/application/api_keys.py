@@ -26,6 +26,11 @@ VALID_SCOPES = frozenset(
         "fleet:read",
         "blueprints:read",
         "monitoring:read",
+        "calendar:book",
+        "artifacts:read",
+        "artifacts:write",
+        "telemetry:read",
+        "telemetry:write",
         "ops:admin",
         "*",
     }

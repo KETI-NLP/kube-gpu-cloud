@@ -26,7 +26,7 @@ PROMETHEUS_CONTENT_TYPE = "text/plain; version=0.0.4; charset=utf-8"
 BYPASS_RATE_LIMIT_PATHS = frozenset(
     {"/health/ready", "/metrics", "/ui", "/ui/auth/config", "/version"}
 )
-PLATFORM_VERSION = "1.5.0"
+PLATFORM_VERSION = "2.0.0"
 
 
 def normalize_path(path: str) -> str:
@@ -56,6 +56,9 @@ class MetricsRegistry:
         self._cache_warm_models: int = 0
         self._guardrail_redactions: int = 0
         self._webhook_dlq_pending: int = 0
+        self._calendar_reservations: int = 0
+        self._registered_artifacts: int = 0
+        self._anomalies_detected: int = 0
         self._started_at: float = time.time()
 
     def observe_request(self, method: str, path: str, status: int, duration_s: float) -> None:
@@ -106,6 +109,18 @@ class MetricsRegistry:
     def set_webhook_dlq_pending(self, count: int) -> None:
         with self._lock:
             self._webhook_dlq_pending = max(0, int(count))
+
+    def set_calendar_reservations(self, count: int) -> None:
+        with self._lock:
+            self._calendar_reservations = max(0, int(count))
+
+    def set_registered_artifacts(self, count: int) -> None:
+        with self._lock:
+            self._registered_artifacts = max(0, int(count))
+
+    def inc_anomalies_detected(self, count: int = 1) -> None:
+        with self._lock:
+            self._anomalies_detected += max(0, int(count))
 
     def slo_snapshot(self) -> dict[str, Any]:
         with self._lock:
@@ -184,6 +199,15 @@ class MetricsRegistry:
                     "# HELP gpu_platform_webhook_dlq_pending Pending failed webhook deliveries awaiting DLQ replay.",
                     "# TYPE gpu_platform_webhook_dlq_pending gauge",
                     f"gpu_platform_webhook_dlq_pending {self._webhook_dlq_pending}",
+                    "# HELP gpu_platform_calendar_reservations_active Confirmed advance GPU calendar reservations.",
+                    "# TYPE gpu_platform_calendar_reservations_active gauge",
+                    f"gpu_platform_calendar_reservations_active {self._calendar_reservations}",
+                    "# HELP gpu_platform_registered_artifacts_total Shared models and datasets registered in artifact catalog.",
+                    "# TYPE gpu_platform_registered_artifacts_total gauge",
+                    f"gpu_platform_registered_artifacts_total {self._registered_artifacts}",
+                    "# HELP gpu_platform_anomalies_detected_total Total cost spike and zombie GPU anomalies detected.",
+                    "# TYPE gpu_platform_anomalies_detected_total counter",
+                    f"gpu_platform_anomalies_detected_total {self._anomalies_detected}",
                 ]
             )
 
@@ -547,6 +571,10 @@ def register_observability_routes(
             "enforcing_security_middleware",
             "optional_headless_ui",
             "blueprint_catalog",
+            "org_team_oidc_rbac",
+            "gpu_calendar_reservations",
+            "shared_artifact_registry",
+            "telemetry_logs_anomaly_breaker",
         ]
         if ui_active:
             features.extend(["interactive_ui_oidc_sso", "blueprint_catalog_ui_allinone"])
