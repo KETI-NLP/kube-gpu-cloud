@@ -2,7 +2,8 @@
 
 > **[English README](README_EN.md)** · **[Documentation Portal (GitHub Pages)](https://keti-nlp.github.io/kube-gpu-cloud/)**
 
-[![Release](https://img.shields.io/badge/release-v2.1.0-blue)](docs/releases/v2.1.0.md)
+[![Release](https://img.shields.io/badge/release-v2.2.0-blue)](docs/releases/v2.2.0.md)
+[![CI Quality](https://github.com/KETI-NLP/kube-gpu-cloud/actions/workflows/ci-quality.yml/badge.svg)](https://github.com/KETI-NLP/kube-gpu-cloud/actions/workflows/ci-quality.yml)
 [![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-009688)](https://keti-nlp.github.io/kube-gpu-cloud/)
 [![Kubernetes](https://img.shields.io/badge/kubernetes-%3E%3D1.34%20(DRA)-326CE5)](docs/architecture/overview.md)
 [![Python](https://img.shields.io/badge/python-3.12-3776AB)](docs/guide/quickstart.md)
@@ -12,8 +13,11 @@
 한정된 고가 GPU를 여러 조직·팀·연구자가 충돌 없이 나눠 쓰고(Fair-Share·사전 예약·MIG 분할), **OpenAI 호환 추론 API**와 **원클릭 GPU 워크스페이스**를 제공하며, **Append-Only 정산 원장·보안 가드레일·자가 치유**까지 SSH 없이 Kubernetes API와 Helm만으로 완결합니다.
 
 > [!TIP]
+> **GPU 없이 3분 만에 로컬 체험해 보세요! (`v2.2.0` Zero-GPU Demo)**  
+> `docker compose -f docker-compose.demo.yml up --build` 한 줄로 PostgreSQL 16 + Redis 7 + Fake-GPU Control Plane + Mock vLLM + `/ui` 콘솔 전체를 노트북에서 바로 띄울 수 있습니다.
+>
 > **웹 UI가 필요 없으신가요?**  
-> 브라우저 콘솔(`/ui`)은 **완전 선택형**입니다. `GPU_PLATFORM_UI_ENABLED=false` (Helm `controlPlane.api.ui.enabled=false`)로 배포하면 HTML 표면이 전혀 없는 **순수 헤드리스 API/CLI 전용 플랫폼**으로 동작하며, `gpuctl` CLI와 REST API로 모든 기능을 100% 사용할 수 있습니다.
+> 브라우저 콘솔(`/ui`)은 **완전 선택형**입니다. `GPU_PLATFORM_UI_ENABLED=false` (Helm `controlPlane.api.ui.enabled=false`)로 배포하면 HTML 표면이 전혀 없는 **순수 헤드리스 API/CLI 전용 플랫폼**으로 동작하며, `gpuctl` CLI·REST API·MCP 서버(`gpuctl mcp-serve`)로 모든 기능을 100% 사용할 수 있습니다.
 
 ---
 
@@ -122,16 +126,16 @@ helm install kube-gpu-cloud deploy/gpu-platform \
 
 ---
 
-## 핵심 기능 한눈에 보기 (`v2.0.0`)
+## 핵심 기능 한눈에 보기 (`v2.2.0`)
 
 | 영역 | 주요 기능 |
 |---|---|
-| **스케줄링 & 하드웨어** | NVIDIA DRA (`resource.k8s.io/v1`), Volcano 다중 노드 분산 학습, LeaderWorkerSet 추론, NVIDIA MIG(`1g.10gb`..`7g.192gb`) & Fractional MPS 분할, NVLink/InfiniBand/랙 토폴로지 인지 Gang 배치, 공유 모델 캐시 프리워밍, GPU 사전 예약 캘린더 |
-| **LLM 추론 게이트웨이** | OpenAI 호환 API(`/v1/models`, `/v1/chat/completions`, `/v1/embeddings`), Prefix-Cache 인지 Rendezvous 다중 레플리카 라우터, 서킷 브레이커, 멀티테넌트 LoRA(`base:adapter`), Scale-to-Zero, 토큰 계측 및 PII/시크릿 가드레일 |
-| **멀티테넌시 & FinOps** | Org→Team→Project 계층 및 OIDC 그룹 자동 역할 매핑, 계층적 Fair-Share 탄력 차용·체크포인트 안전 회수, GPU SKU·야간/주말(30%)·스팟(40%)·MIG 비율 요금표, 월간 Chargeback JSON/CSV, MIG 적정 크기 어드바이저, 비용 급증·좀비 GPU 탐지 |
-| **보안 & 컴플라이언스** | Zero-SSH 원칙, SHA-256 해시 저장 Scoped API Keys(`gp_sk_...`), 운영자 CIDR IP Allowlist 강제 미들웨어, 컨테이너 이미지 공급망 정책 게이트(`@sha256` 강제·`:latest` 차단), 변조 방지 SHA-256 SIEM 감사 해시체인, 단기 범위 한정 `AccessLease` |
-| **자율 운영 & 관측성** | PostgreSQL `platform_ext` 다중 레플리카 영속화(+ SQLite WAL), 네이티브 Prometheus `/metrics`(TTL 캐시·인증), W3C `traceparent`/OTLP 추적, 실시간 API SLO/에러 버짓, DCGM XID/ECC 자가 치유, 유지보수 창 안전 드레인, HMAC Webhook + 재시도/DLQ, 하이브리드 클라우드 버스팅 |
-| **개발자 경험 (DX)** | 원클릭 GPU 워크스페이스(JupyterLab/VS Code + 유휴 자동 스냅샷 회수), 공유 모델·데이터셋 아티팩트 레지스트리(SHA-256 중복 제거), 검증된 블루프린트 앱스토어, 실시간 JSON/SSE 로그·텔레메트리, 헤드리스 `gpuctl` 풀 패리티 & 선택형 All-in-One `/ui` 콘솔 |
+| **스케줄링 & 하드웨어** | NVIDIA DRA (`resource.k8s.io/v1`), Volcano 다중 노드 분산 학습, LeaderWorkerSet 추론, NVIDIA MIG(`1g.10gb`..`7g.192gb`) & Fractional MPS 분할, NVLink/InfiniBand/랙 토폴로지 인지 Gang 배치, 공유 모델 캐시 프리워밍, GPU 사전 예약 캘린더, 하이퍼파라미터 스윕(중앙값 조기 종료)·유휴 GPU Backfill·Elastic Scaling |
+| **LLM 추론 게이트웨이 Pro** | OpenAI 호환 API(`/v1/models`, `/v1/chat/completions`, `/v1/embeddings`, **50% 할인 비동기 `/v1/batches`**), **Redis 분산 0원 프롬프트 캐시 & 키별 RPM/TPM 쿼터**, 모델 폴백 체인, **Canary/Shadow A-B 모델 라우팅 및 자동 승격/롤백 평가**, Prefix-Cache Rendezvous 라우터, 멀티테넌트 LoRA(`base:adapter`), Scale-to-Zero, PII/시크릿 가드레일 |
+| **멀티테넌시 & FinOps** | Org→Team→Project 계층 및 OIDC 그룹 자동 역할 매핑, 계층적 Fair-Share 탄력 차용·체크포인트 안전 회수, GPU SKU·야간/주말(30%)·스팟(40%)·MIG 비율 요금표, 월간 Chargeback JSON/CSV, MIG 적정 크기 어드바이저, 비용 급증·좀비 GPU 탐지, **탄소 인지(kWh/kgCO2e) FinOps 리포트** |
+| **보안 & 컴플라이언스** | Zero-SSH 원칙, SHA-256 해시 저장 Scoped API Keys(`gp_sk_...`), 운영자 CIDR IP Allowlist 강제 미들웨어, 컨테이너 이미지 공급망 정책 게이트(`@sha256` 강제·`:latest` 차단), 동적 `NetworkPolicy` + Confidential GPU(`nvidia-cc`), 변조 방지 SHA-256 SIEM 감사 해시체인, **1-클릭 서명 SOC2/ISO27001 감사 번들**, 단기 `AccessLease` |
+| **자율 운영 & 관측성** | **GitOps CRD Reconciler**(`GpuWorkspace`/`GpuReservation`/`ModelArtifact`), PostgreSQL `platform_ext` 다중 레플리카 영속화(+ SQLite WAL), **GPU 마이크로 프로파일링 병목 자동 진단**(DataLoader I/O vs NCCL vs VRAM), 네이티브 Prometheus `/metrics`(TTL 캐시·인증), W3C `traceparent`/OTLP 추적, 실시간 API SLO, DCGM XID 자가 치유, 유지보수 안전 드레인, HMAC Webhook/DLQ, 4-프로브 카오스 훈련, 하이브리드 버스팅 |
+| **개발자 & AI 에이전트 DX** | **네이티브 JSON-RPC 2.0 MCP 서버(`gpuctl mcp-serve`)**, **3분 Zero-GPU 로컬 샌드박스(`docker-compose.demo.yml`)**, **`GpuCloud` 5줄 SDK + LangChain/ExperimentTracker 어댑터**, 원클릭 GPU 워크스페이스(**Pod 프로비저너 훅 & 인증 리버스 프록시 `/workspaces/{id}/proxy/`**), 공유 모델·데이터셋 아티팩트 레지스트리, 검증된 블루프린트, 헤드리스 `gpuctl`(`doctor` 포함) & 선택형 `/ui` 콘솔 |
 
 ---
 
@@ -156,5 +160,5 @@ helm install kube-gpu-cloud deploy/gpu-platform \
 - [환경 변수 & Helm 설정 레퍼런스](docs/reference/configuration.md)
 
 ### 릴리스 노트 & 엔지니어링 기록
-- **릴리스 노트**: [v2.1.0](docs/releases/v2.1.0.md) · [v2.0.0](docs/releases/v2.0.0.md) · [v1.5.0](docs/releases/v1.5.0.md) · [v1.4.0](docs/releases/v1.4.0.md) · [v1.3.0](docs/releases/v1.3.0.md) · [v1.2.0](docs/releases/v1.2.0.md) · [v1.1.0](docs/releases/v1.1.0.md) · [v1.0.0](docs/releases/v1.0.0.md)
+- **릴리스 노트**: [v2.2.0](docs/releases/v2.2.0.md) · [v2.1.0](docs/releases/v2.1.0.md) · [v2.0.0](docs/releases/v2.0.0.md) · [v1.5.0](docs/releases/v1.5.0.md) · [v1.4.0](docs/releases/v1.4.0.md) · [v1.3.0](docs/releases/v1.3.0.md) · [v1.2.0](docs/releases/v1.2.0.md) · [v1.1.0](docs/releases/v1.1.0.md) · [v1.0.0](docs/releases/v1.0.0.md)
 - **운영 매트릭스 및 개발 상태**: [첫 팀 배포판 운영 가이드](docs/design/first-team-release-operations.md) · [현재 개발 상태](docs/design/status.md) · [이전 개발 이력 아카이브](docs/development-log-archive.md)

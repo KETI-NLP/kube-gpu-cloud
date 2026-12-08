@@ -1,0 +1,21 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+
+COPY packages/ /app/packages/
+COPY deploy/demo/start_demo.py /app/start_demo.py
+
+RUN pip install --no-cache-dir \
+    /app/packages/contracts \
+    /app/packages/evidence \
+    /app/packages/training-sdk \
+    /app/packages/client \
+    /app/packages/cli \
+    /app/packages/server
+
+EXPOSE 8000
+
+ENV GPU_PLATFORM_UI_ENABLED=true
+ENV GPU_PLATFORM_RELEASE_VERSION=v2.2.0
+
+CMD ["python", "/app/start_demo.py"]

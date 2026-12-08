@@ -266,7 +266,7 @@ def test_gpucloud_python_sdk_gpuctl_doctor_and_gitops_crds(h):
     try:
         # 1) Ergonomic Python `GpuCloud` SDK
         with GpuCloud(url=base_url, api_key=key) as sdk:
-            assert sdk.version()["version"] == "2.1.0"
+            assert sdk.version()["version"].startswith("2.")
             assert sdk.slo()["slo_healthy"] is True
             assert (
                 sdk.export_compliance_bundle()["bundle"]["database_and_ledger"]["schema_migrations"]

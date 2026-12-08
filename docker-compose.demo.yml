@@ -1,0 +1,41 @@
+# Kube GPU Cloud v2.2.0 — 3-Minute Zero-GPU Local Sandbox Demo
+# Usage:
+#   docker compose -f docker-compose.demo.yml up --build
+# Then open http://localhost:8000/ui and paste the printed Demo Operator Key!
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: gpu_platform
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d gpu_platform"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  kube-gpu-cloud:
+    build:
+      context: .
+      dockerfile: deploy/demo/Dockerfile.demo
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    ports:
+      - "8000:8000"
+    environment:
+      GPU_PLATFORM_DATABASE_URL: postgresql://postgres:postgres@postgres:5432/gpu_platform
+      GPU_PLATFORM_PORT: "8000"
+      GPU_PLATFORM_UI_ENABLED: "true"
+      GPU_PLATFORM_OPENAI_REDIS_URL: redis://redis:6379/0
+      GPU_PLATFORM_RATE_LIMIT_REDIS_URL: redis://redis:6379/0
+      GPU_PLATFORM_RELEASE_VERSION: v2.2.0

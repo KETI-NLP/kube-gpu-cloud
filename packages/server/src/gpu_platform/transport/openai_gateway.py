@@ -7,9 +7,11 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import socket
 import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
@@ -60,14 +62,67 @@ def extract_prompt_prefix(body: dict[str, Any], *, max_chars: int = 512) -> str:
     return str(inp)[:max_chars]
 
 
-class PromptResponseCache:
-    """Bounded TTL cache for exact/normalized non-streaming OpenAI chat responses (0 GPU cost on hit)."""
+def _resp2_cmd(redis_url: str, *args: str, timeout_s: float = 0.5) -> str | None:
+    """Minimal zero-dependency RESP2 command helper for cross-replica Redis cache & quota sync."""
+    parsed = urllib.parse.urlparse(redis_url)
+    host = parsed.hostname or "127.0.0.1"
+    port = parsed.port or 6379
+    encoded = [f"*{len(args)}\r\n".encode()]
+    for a in args:
+        b = a.encode("utf-8")
+        encoded.append(f"${len(b)}\r\n".encode() + b + b"\r\n")
+    with socket.create_connection((host, port), timeout=timeout_s) as sock:
+        sock.settimeout(timeout_s)
+        if parsed.password:
+            pw = parsed.password.encode("utf-8")
+            auth = f"*2\r\n$4\r\nAUTH\r\n${len(pw)}\r\n".encode() + pw + b"\r\n"
+            sock.sendall(auth)
+            sock.recv(1024)
+        sock.sendall(b"".join(encoded))
+        head = b""
+        while b"\r\n" not in head:
+            chunk = sock.recv(4096)
+            if not chunk:
+                return None
+            head += chunk
+        prefix, rest = head.split(b"\r\n", 1)
+        if prefix.startswith((b"+", b":")):
+            return prefix[1:].decode("utf-8", "replace")
+        if prefix.startswith(b"$"):
+            n = int(prefix[1:])
+            if n < 0:
+                return None
+            while len(rest) < n + 2:
+                chunk = sock.recv(4096)
+                if not chunk:
+                    break
+                rest += chunk
+            return rest[:n].decode("utf-8", "replace")
+        return None
 
-    def __init__(self, *, max_entries: int = 512, ttl_seconds: float = 300.0) -> None:
+
+class PromptResponseCache:
+    """Bounded TTL cache for exact/normalized OpenAI chat responses with optional Redis cross-replica sharing."""
+
+    def __init__(
+        self,
+        *,
+        max_entries: int = 512,
+        ttl_seconds: float = 300.0,
+        redis_url: str | None = None,
+    ) -> None:
         self._lock = threading.Lock()
         self._entries: dict[str, tuple[float, dict[str, Any]]] = {}
         self.max_entries = max(16, int(max_entries))
         self.ttl_seconds = max(0.0, float(ttl_seconds))
+        self._redis_url = (
+            redis_url
+            if redis_url is not None
+            else (
+                os.environ.get("GPU_PLATFORM_OPENAI_REDIS_URL", "").strip()
+                or os.environ.get("GPU_PLATFORM_RATE_LIMIT_REDIS_URL", "").strip()
+            )
+        )
         self.hits_total: int = 0
 
     @staticmethod
@@ -84,6 +139,15 @@ class PromptResponseCache:
     def get(self, key: str, *, now: float | None = None) -> dict[str, Any] | None:
         if self.ttl_seconds <= 0:
             return None
+        if self._redis_url:
+            try:
+                raw = _resp2_cmd(self._redis_url, "GET", f"gp:oai:cache:{key}")
+                if raw is not None:
+                    with self._lock:
+                        self.hits_total += 1
+                    return json.loads(raw)
+            except Exception:
+                pass
         ts = time.monotonic() if now is None else now
         with self._lock:
             entry = self._entries.get(key)
@@ -99,6 +163,17 @@ class PromptResponseCache:
     def put(self, key: str, payload: dict[str, Any], *, now: float | None = None) -> None:
         if self.ttl_seconds <= 0:
             return
+        if self._redis_url:
+            try:
+                _resp2_cmd(
+                    self._redis_url,
+                    "SETEX",
+                    f"gp:oai:cache:{key}",
+                    str(max(1, int(self.ttl_seconds))),
+                    json.dumps(payload, separators=(",", ":")),
+                )
+            except Exception:
+                pass
         ts = time.monotonic() if now is None else now
         encoded = json.loads(json.dumps(payload))
         with self._lock:
@@ -109,11 +184,19 @@ class PromptResponseCache:
 
 
 class PerKeyQuotaLimiter:
-    """Sliding 60-second per-API-key RPM and TPM quota enforcer."""
+    """Sliding 60-second per-API-key RPM and TPM quota enforcer with optional Redis cross-replica sync."""
 
-    def __init__(self) -> None:
+    def __init__(self, *, redis_url: str | None = None) -> None:
         self._lock = threading.Lock()
         self._events: dict[str, list[tuple[float, int]]] = {}
+        self._redis_url = (
+            redis_url
+            if redis_url is not None
+            else (
+                os.environ.get("GPU_PLATFORM_OPENAI_REDIS_URL", "").strip()
+                or os.environ.get("GPU_PLATFORM_RATE_LIMIT_REDIS_URL", "").strip()
+            )
+        )
 
     def check_and_record(
         self,
@@ -126,6 +209,29 @@ class PerKeyQuotaLimiter:
     ) -> tuple[bool, str]:
         if rpm_limit <= 0 and tpm_limit <= 0:
             return True, ""
+        if self._redis_url:
+            try:
+                minute_bucket = int(time.time() // 60)
+                if rpm_limit > 0:
+                    rk = f"gp:oai:rpm:{key_id}:{minute_bucket}"
+                    val = int(_resp2_cmd(self._redis_url, "INCR", rk) or "0")
+                    if val == 1:
+                        _resp2_cmd(self._redis_url, "EXPIRE", rk, "65")
+                    if val > rpm_limit:
+                        return False, f"API key RPM limit exceeded ({rpm_limit}/min)"
+                if tpm_limit > 0:
+                    tk = f"gp:oai:tpm:{key_id}:{minute_bucket}"
+                    tval = int(
+                        _resp2_cmd(self._redis_url, "INCRBY", tk, str(max(1, estimated_tokens)))
+                        or "0"
+                    )
+                    if tval == max(1, estimated_tokens):
+                        _resp2_cmd(self._redis_url, "EXPIRE", tk, "65")
+                    if tval > tpm_limit:
+                        return False, f"API key TPM limit exceeded ({tpm_limit}/min)"
+                return True, ""
+            except Exception:
+                pass
         ts = time.monotonic() if now is None else now
         cutoff = ts - 60.0
         with self._lock:

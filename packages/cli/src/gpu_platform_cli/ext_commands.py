@@ -1,7 +1,9 @@
-"""First-class CLI parity commands for v1.1-v1.5 platform extensions (100% headless API/CLI usable)."""
+"""First-class CLI parity commands for v1.1-v2.2 platform extensions (100% headless API/CLI usable)."""
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
 from typing import Annotated
 
 import typer
@@ -36,6 +38,16 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
     comp_app = typer.Typer(
         no_args_is_help=True, help="Generate NetworkPolicy isolation & SOC2/ISO27001 bundles."
     )
+    gitops_app = typer.Typer(
+        no_args_is_help=True,
+        help="Reconcile declarative Kubernetes CRDs (GpuWorkspace, GpuReservation, ModelArtifact).",
+    )
+    batches_app = typer.Typer(
+        no_args_is_help=True, help="Manage 50%-discounted OpenAI Batch API jobs (/v1/batches)."
+    )
+    canary_app = typer.Typer(
+        no_args_is_help=True, help="Manage Canary / Shadow A-B model traffic rules & evaluations."
+    )
 
     app.add_typer(keys_app, name="keys")
     app.add_typer(blueprints_app, name="blueprints")
@@ -49,6 +61,9 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
     app.add_typer(tel_app, name="telemetry")
     app.add_typer(sweeps_app, name="sweeps")
     app.add_typer(comp_app, name="compliance")
+    app.add_typer(gitops_app, name="gitops")
+    app.add_typer(batches_app, name="batches")
+    app.add_typer(canary_app, name="canary")
 
     @app.command(
         "doctor", help="Diagnose API connectivity, TLS, auth/scopes, storage backend, and SLO."
@@ -464,6 +479,30 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
                 )
             )
 
+    @tel_app.command("diagnose")
+    def tel_diagnose(
+        ctx: typer.Context,
+        workload_id: Annotated[str, typer.Option()],
+        gpu_util: Annotated[float, typer.Option("--gpu-util")] = 35.0,
+        vram_pct: Annotated[float, typer.Option("--vram-pct")] = 55.0,
+        dataloader_pct: Annotated[float, typer.Option("--dataloader-pct")] = 0.0,
+        nccl_wait_pct: Annotated[float, typer.Option("--nccl-wait-pct")] = 0.0,
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "POST",
+                    "/api/v1/telemetry/diagnose-bottleneck",
+                    json={
+                        "workload_id": workload_id,
+                        "gpu_util_pct": gpu_util,
+                        "vram_used_pct": vram_pct,
+                        "dataloader_time_pct": dataloader_pct,
+                        "nccl_wait_pct": nccl_wait_pct,
+                    },
+                )
+            )
+
     # --- Hyperparameter Sweeps & Backfill ---
     @sweeps_app.command("list")
     def sweeps_list(ctx: typer.Context):
@@ -534,3 +573,96 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
                     },
                 )
             )
+
+    # --- GitOps CRD Reconciler ---
+    @gitops_app.command("apply")
+    def gitops_apply(
+        ctx: typer.Context,
+        file: Annotated[
+            Path, typer.Option("-f", "--file", help="Path to a JSON CRD manifest or list.")
+        ],
+    ):
+        raw = json.loads(file.read_text(encoding="utf-8"))
+        payload = (
+            raw
+            if isinstance(raw, dict) and "manifests" in raw
+            else {"manifests": raw if isinstance(raw, list) else [raw]}
+        )
+        with connection(ctx) as client:
+            emit(client.request("POST", "/api/v1/gitops/reconcile", json=payload))
+
+    # --- OpenAI Batch API (/v1/batches) ---
+    @batches_app.command("list")
+    def batches_list(ctx: typer.Context):
+        with connection(ctx) as client:
+            emit(client.request("GET", "/v1/batches"))
+
+    @batches_app.command("get")
+    def batches_get(ctx: typer.Context, batch_id: str):
+        with connection(ctx) as client:
+            emit(client.request("GET", f"/v1/batches/{batch_id}"))
+
+    @batches_app.command("process")
+    def batches_process(ctx: typer.Context, batch_id: str):
+        with connection(ctx) as client:
+            emit(client.request("POST", f"/v1/batches/{batch_id}/process"))
+
+    @batches_app.command("cancel")
+    def batches_cancel(ctx: typer.Context, batch_id: str):
+        with connection(ctx) as client:
+            emit(client.request("POST", f"/v1/batches/{batch_id}/cancel"))
+
+    # --- Canary / Shadow A-B Model Routing ---
+    @canary_app.command("list")
+    def canary_list(ctx: typer.Context):
+        with connection(ctx) as client:
+            emit(client.request("GET", "/api/v1/openai/canary"))
+
+    @canary_app.command("set")
+    def canary_set(
+        ctx: typer.Context,
+        primary_model: Annotated[str, typer.Option()],
+        canary_model: Annotated[str, typer.Option()],
+        weight: Annotated[int, typer.Option(min=0, max=100)] = 10,
+        shadow: Annotated[bool, typer.Option("--shadow")] = False,
+        max_error_rate: Annotated[float, typer.Option()] = 0.05,
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "POST",
+                    "/api/v1/openai/canary",
+                    json={
+                        "primary_model": primary_model,
+                        "canary_model": canary_model,
+                        "canary_weight_pct": weight,
+                        "shadow_mode": shadow,
+                        "max_error_rate": max_error_rate,
+                    },
+                )
+            )
+
+    @canary_app.command("evaluate")
+    def canary_evaluate(ctx: typer.Context, primary_model: Annotated[str, typer.Option()]):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "POST",
+                    "/api/v1/openai/canary/evaluate",
+                    json={"primary_model": primary_model},
+                )
+            )
+
+    # --- Native JSON-RPC 2.0 MCP Server (stdio) ---
+    @app.command(
+        "mcp-serve",
+        help="Start zero-dependency JSON-RPC 2.0 MCP server over stdio for Claude/Gemini/Cursor.",
+    )
+    def mcp_serve(ctx: typer.Context):
+        from gpu_platform_client.mcp_server import GpuCloudMcpServer
+        from gpu_platform_client.sdk import GpuCloud
+
+        url = ctx.obj.get("url")
+        token = ctx.obj.get("api_key") or ctx.obj.get("token")
+        with GpuCloud(url=url, api_key=token) as sdk:
+            GpuCloudMcpServer(sdk).serve_stdio()

@@ -26,7 +26,7 @@ PROMETHEUS_CONTENT_TYPE = "text/plain; version=0.0.4; charset=utf-8"
 BYPASS_RATE_LIMIT_PATHS = frozenset(
     {"/health/ready", "/metrics", "/ui", "/ui/auth/config", "/version"}
 )
-PLATFORM_VERSION = "2.1.0"
+PLATFORM_VERSION = "2.2.0"
 
 
 def normalize_path(path: str) -> str:
@@ -589,6 +589,14 @@ def register_observability_routes(
             "gitops_crds_chaos_drill",
             "carbon_aware_finops",
             "python_sdk_gpuctl_doctor",
+            "gitops_crd_operator",
+            "redis_openai_cache_tpm",
+            "openai_batches_canary",
+            "gpu_bottleneck_profiler",
+            "mcp_agent_server",
+            "workspace_http_proxy",
+            "zero_gpu_demo_sandbox",
+            "ecosystem_adapters",
         ]
         if ui_active:
             features.extend(["interactive_ui_oidc_sso", "blueprint_catalog_ui_allinone"])

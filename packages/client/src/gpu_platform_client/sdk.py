@@ -166,3 +166,65 @@ class GpuCloud:
 
     def run_chaos_drill(self) -> dict[str, Any]:
         return self._client.request("POST", "/api/v1/ops/chaos/drill")
+
+    def reconcile_gitops(self, manifests: list[dict[str, Any]]) -> dict[str, Any]:
+        return self._client.request(
+            "POST", "/api/v1/gitops/reconcile", json={"manifests": manifests}
+        )
+
+    def diagnose_bottleneck(self, sample: dict[str, Any]) -> dict[str, Any]:
+        return self._client.request("POST", "/api/v1/telemetry/diagnose-bottleneck", json=sample)
+
+    def create_batch(
+        self,
+        *,
+        model: str,
+        requests: list[dict[str, Any]],
+        completion_window: str = "24h",
+        metadata: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        return self._client.request(
+            "POST",
+            "/v1/batches",
+            json={
+                "model": model,
+                "requests": requests,
+                "completion_window": completion_window,
+                "metadata": metadata or {},
+            },
+        )
+
+    def list_batches(self) -> list[dict[str, Any]]:
+        return list(self._client.request("GET", "/v1/batches").get("data") or [])
+
+    def get_batch(self, batch_id: str) -> dict[str, Any]:
+        return self._client.request("GET", f"/v1/batches/{batch_id}")
+
+    def cancel_batch(self, batch_id: str) -> dict[str, Any]:
+        return self._client.request("POST", f"/v1/batches/{batch_id}/cancel")
+
+    def upsert_canary(
+        self,
+        *,
+        primary_model: str,
+        canary_model: str,
+        canary_weight_pct: int = 10,
+        shadow_mode: bool = False,
+        max_error_rate: float = 0.05,
+    ) -> dict[str, Any]:
+        return self._client.request(
+            "POST",
+            "/api/v1/openai/canary",
+            json={
+                "primary_model": primary_model,
+                "canary_model": canary_model,
+                "canary_weight_pct": canary_weight_pct,
+                "shadow_mode": shadow_mode,
+                "max_error_rate": max_error_rate,
+            },
+        )
+
+    def evaluate_canary(self, primary_model: str) -> dict[str, Any]:
+        return self._client.request(
+            "POST", "/api/v1/openai/canary/evaluate", json={"primary_model": primary_model}
+        )

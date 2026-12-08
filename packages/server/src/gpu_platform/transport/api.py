@@ -21,6 +21,7 @@ from gpu_platform.application.artifact_registry import register_artifact_registr
 from gpu_platform.application.autopilot import AutopilotController, register_autopilot_routes
 from gpu_platform.application.billing_reports import register_billing_report_routes
 from gpu_platform.application.blueprints import register_blueprint_routes
+from gpu_platform.application.bottleneck_profiler import register_bottleneck_profiler_routes
 from gpu_platform.application.calendar_reservations import register_calendar_reservation_routes
 from gpu_platform.application.chaos_carbon import register_chaos_carbon_routes
 from gpu_platform.application.cluster_sessions import validate_cluster_signers
@@ -29,6 +30,7 @@ from gpu_platform.application.credits import CreditService
 from gpu_platform.application.fair_share import register_fair_share_routes
 from gpu_platform.application.finops_slo import register_finops_slo_routes
 from gpu_platform.application.fleet_broker import register_fleet_broker_routes
+from gpu_platform.application.gitops_operator import register_gitops_operator_routes
 from gpu_platform.application.gpu_health import register_gpu_health_routes
 from gpu_platform.application.mig_fractional import register_mig_routes
 from gpu_platform.application.ops_hub import register_ops_hub_routes
@@ -67,6 +69,7 @@ from gpu_platform.transport.observability import (
 from gpu_platform.transport.observation_archive import register_observation_archive
 from gpu_platform.transport.observation_review import register_observation_review
 from gpu_platform.transport.observations import register_observations
+from gpu_platform.transport.openai_batches import register_openai_batch_canary_routes
 from gpu_platform.transport.openai_gateway import (
     ScaleToZeroTracker,
     register_openai_gateway_routes,
@@ -749,4 +752,9 @@ def create_app(
     register_sweep_elastic_routes(app, service.uow, run, token, state_store=active_state_store)
     register_compliance_netpol_routes(app, service.uow, run, token)
     register_chaos_carbon_routes(app, service.uow, run, token)
+    register_gitops_operator_routes(app, service.uow, run, token)
+    register_bottleneck_profiler_routes(app, service.uow, run, token)
+    register_openai_batch_canary_routes(
+        app, service.uow, run, token, state_store=active_state_store
+    )
     return app

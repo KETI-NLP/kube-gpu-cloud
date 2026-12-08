@@ -1,0 +1,48 @@
+name: CI Quality Gates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-type-contract-helm:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install workspace packages and dev tools
+        run: |
+          python -m pip install --upgrade pip
+          pip install ruff mypy pytest httpx fastapi uvicorn "psycopg[binary,pool]" pydantic "PyJWT[crypto]" typer
+          pip install -e packages/contracts -e packages/evidence -e packages/training-sdk -e packages/client -e packages/cli -e packages/server
+
+      - name: Ruff format check
+        run: ruff format --check packages tests scripts
+
+      - name: Ruff lint check
+        run: ruff check packages tests scripts
+
+      - name: Mypy strict static type check
+        run: mypy packages
+
+      - name: OpenAPI and Proto contract check
+        run: |
+          python scripts/openapi.py --check
+          python scripts/podresources_proto.py --check
+          python scripts/nri_proto.py --check
+
+      - name: Install Helm and lint chart
+        uses: azure/setup-helm@v4
+        with:
+          version: v3.16.4
+
+      - name: Helm lint
+        run: helm lint deploy/gpu-platform

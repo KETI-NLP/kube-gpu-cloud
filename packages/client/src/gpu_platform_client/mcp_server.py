@@ -1,0 +1,200 @@
+"""Zero-dependency JSON-RPC 2.0 Model Context Protocol (MCP) server for AI Agents (Claude/Gemini/Cursor)."""
+
+from __future__ import annotations
+
+import json
+import sys
+from typing import Any
+
+from gpu_platform_client.sdk import GpuCloud
+
+MCP_PROTOCOL_VERSION = "2024-11-05"
+
+MCP_TOOLS: list[dict[str, Any]] = [
+    {
+        "name": "gpu_cluster_status",
+        "description": "Inspect Kube GPU Cloud version, headless/full mode, durable store backend, and live API SLO health.",
+        "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
+    },
+    {
+        "name": "gpu_blueprints_preview",
+        "description": "List verified GPU blueprints or estimate peak vs off-peak+spot microcredit savings for a blueprint.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "blueprint_id": {"type": "string"},
+                "gpus": {"type": "integer", "minimum": 1},
+                "hours": {"type": "number", "minimum": 0.1},
+            },
+        },
+    },
+    {
+        "name": "gpu_calendar_book",
+        "description": "Reserve GPU capacity in advance on the cluster calendar with sweep-line conflict protection.",
+        "inputSchema": {
+            "type": "object",
+            "required": ["title", "gpu_count", "start_at", "end_at"],
+            "properties": {
+                "title": {"type": "string"},
+                "gpu_sku": {"type": "string", "default": "NVIDIA-H100-80GB"},
+                "gpu_count": {"type": "integer", "minimum": 1},
+                "start_at": {"type": "string"},
+                "end_at": {"type": "string"},
+                "project_id": {"type": "string", "default": "default"},
+            },
+        },
+    },
+    {
+        "name": "gpu_diagnose_bottleneck",
+        "description": "Classify GPU training/inference bottleneck (DataLoader I/O vs NCCL vs VRAM vs Compute) and get tuning steps.",
+        "inputSchema": {
+            "type": "object",
+            "required": ["workload_id", "gpu_util_pct"],
+            "properties": {
+                "workload_id": {"type": "string"},
+                "gpu_util_pct": {"type": "number"},
+                "vram_used_pct": {"type": "number"},
+                "dataloader_time_pct": {"type": "number"},
+                "nccl_wait_pct": {"type": "number"},
+            },
+        },
+    },
+    {
+        "name": "gpu_carbon_estimate",
+        "description": "Compute GPU energy consumption (kWh) and CO2e carbon footprint with green-region comparison.",
+        "inputSchema": {
+            "type": "object",
+            "required": ["workloads"],
+            "properties": {
+                "region": {"type": "string", "default": "kr-seoul"},
+                "workloads": {"type": "array", "items": {"type": "object"}},
+            },
+        },
+    },
+    {
+        "name": "gpu_compliance_bundle",
+        "description": "Generate a tamper-evident SHA-256 signed SOC2/ISO27001 compliance audit bundle.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"framework": {"type": "string", "default": "SOC2-Type2"}},
+        },
+    },
+    {
+        "name": "gpu_chaos_drill",
+        "description": "Run a non-destructive 4-probe control-plane resilience drill (DB 68, state store, audit chain, SLO).",
+        "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
+    },
+]
+
+
+class GpuCloudMcpServer:
+    """Stateless JSON-RPC 2.0 MCP handler delegating tool invocations to `GpuCloud` SDK."""
+
+    def __init__(self, sdk: GpuCloud) -> None:
+        self._sdk = sdk
+
+    def _call_tool(self, name: str, arguments: dict[str, Any]) -> dict[str, Any]:
+        if name == "gpu_cluster_status":
+            return {"version": self._sdk.version(), "slo": self._sdk.slo()}
+        if name == "gpu_blueprints_preview":
+            bp_id = str(arguments.get("blueprint_id", "")).strip()
+            if not bp_id:
+                return {"items": self._sdk.blueprints()}
+            return self._sdk.preview_blueprint(
+                bp_id,
+                gpus=int(arguments["gpus"]) if arguments.get("gpus") is not None else None,
+                hours=float(arguments["hours"]) if arguments.get("hours") is not None else None,
+            )
+        if name == "gpu_calendar_book":
+            return self._sdk.book_calendar(
+                title=str(arguments["title"]),
+                gpu_count=int(arguments["gpu_count"]),
+                start_at=str(arguments["start_at"]),
+                end_at=str(arguments["end_at"]),
+                gpu_sku=str(arguments.get("gpu_sku", "NVIDIA-H100-80GB")),
+                project_id=str(arguments.get("project_id", "default")),
+            )
+        if name == "gpu_diagnose_bottleneck":
+            return self._sdk.diagnose_bottleneck(arguments)
+        if name == "gpu_carbon_estimate":
+            return self._sdk.carbon_report(
+                list(arguments.get("workloads") or []),
+                region=str(arguments.get("region", "kr-seoul")),
+            )
+        if name == "gpu_compliance_bundle":
+            return self._sdk.export_compliance_bundle(
+                framework=str(arguments.get("framework", "SOC2-Type2"))
+            )
+        if name == "gpu_chaos_drill":
+            return self._sdk.run_chaos_drill()
+        raise ValueError(f"Unknown MCP tool '{name}'")
+
+    def handle_request(self, message: dict[str, Any]) -> dict[str, Any] | None:
+        req_id = message.get("id")
+        method = str(message.get("method", ""))
+        params = dict(message.get("params") or {})
+
+        if method == "notifications/initialized":
+            return None
+        if method == "initialize":
+            return {
+                "jsonrpc": "2.0",
+                "id": req_id,
+                "result": {
+                    "protocolVersion": MCP_PROTOCOL_VERSION,
+                    "capabilities": {"tools": {}},
+                    "serverInfo": {"name": "kube-gpu-cloud-mcp", "version": "2.2.0"},
+                },
+            }
+        if method == "tools/list":
+            return {"jsonrpc": "2.0", "id": req_id, "result": {"tools": MCP_TOOLS}}
+        if method == "tools/call":
+            tool_name = str(params.get("name", ""))
+            args = dict(params.get("arguments") or {})
+            try:
+                data = self._call_tool(tool_name, args)
+                return {
+                    "jsonrpc": "2.0",
+                    "id": req_id,
+                    "result": {
+                        "content": [{"type": "text", "text": json.dumps(data, indent=2)}],
+                        "isError": False,
+                    },
+                }
+            except Exception as exc:
+                return {
+                    "jsonrpc": "2.0",
+                    "id": req_id,
+                    "result": {
+                        "content": [{"type": "text", "text": str(exc)}],
+                        "isError": True,
+                    },
+                }
+        return {
+            "jsonrpc": "2.0",
+            "id": req_id,
+            "error": {"code": -32601, "message": f"Method not found: {method}"},
+        }
+
+    def serve_stdio(self) -> None:
+        for raw_line in sys.stdin:
+            line = raw_line.strip()
+            if not line:
+                continue
+            try:
+                msg = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            resp = self.handle_request(msg)
+            if resp is not None:
+                sys.stdout.write(json.dumps(resp) + "\n")
+                sys.stdout.flush()
+
+
+def main() -> None:
+    with GpuCloud() as sdk:
+        GpuCloudMcpServer(sdk).serve_stdio()
+
+
+if __name__ == "__main__":
+    main()

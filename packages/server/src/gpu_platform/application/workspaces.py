@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import threading
 import time
+import urllib.request
 from collections.abc import Callable
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
@@ -12,7 +13,7 @@ from typing import Any
 from uuid import UUID, uuid4
 
 from fastapi import Header, Query, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 
 from gpu_platform.application.state_store import MemoryStateStore, PlatformStateStore
 from gpu_platform.transport.enforcement import authenticate_actor_or_api_key
@@ -45,6 +46,7 @@ class WorkspaceRecord:
     snapshot_uri: str | None = None
     reclaim_reason: str | None = None
     stopped_at: str | None = None
+    upstream_url: str | None = None
 
     @classmethod
     def from_storage(cls, data: dict[str, Any]) -> WorkspaceRecord:
@@ -66,6 +68,7 @@ class WorkspaceRecord:
             snapshot_uri=str(data["snapshot_uri"]) if data.get("snapshot_uri") else None,
             reclaim_reason=str(data["reclaim_reason"]) if data.get("reclaim_reason") else None,
             stopped_at=str(data["stopped_at"]) if data.get("stopped_at") else None,
+            upstream_url=str(data["upstream_url"]) if data.get("upstream_url") else None,
         )
 
 
@@ -125,6 +128,7 @@ class WorkspaceManager:
         proxy_base_url: str = "/workspaces",
         snapshot_hook: Callable[[WorkspaceRecord], str] | None = None,
         reclaim_hook: Callable[[WorkspaceRecord], bool] | None = None,
+        pod_provisioner: Callable[[WorkspaceRecord, dict[str, Any]], str | None] | None = None,
         state_store: PlatformStateStore | None = None,
     ) -> None:
         self._lock = threading.Lock()
@@ -134,6 +138,7 @@ class WorkspaceManager:
         self.proxy_base_url = proxy_base_url.rstrip("/")
         self._snapshot_hook = snapshot_hook
         self._reclaim_hook = reclaim_hook
+        self._pod_provisioner = pod_provisioner
         self.reclaimed_total: int = 0
 
     @property
@@ -151,6 +156,7 @@ class WorkspaceManager:
         image: str | None = None,
         idle_timeout_minutes: int = 30,
         idle_gpu_util_threshold_pct: float = 5.0,
+        upstream_url: str | None = None,
         now: float | None = None,
     ) -> WorkspaceRecord:
         if ide not in SUPPORTED_IDES:
@@ -172,11 +178,17 @@ class WorkspaceManager:
             idle_timeout_minutes=idle_timeout_minutes,
             idle_gpu_util_threshold_pct=float(idle_gpu_util_threshold_pct),
             state="Running",
-            proxy_url=f"{self.proxy_base_url}/{ws_id}/",
+            proxy_url=f"{self.proxy_base_url}/{ws_id}/proxy/",
             created_at=datetime.now(UTC).isoformat(),
             last_active_mono=ts,
             last_gpu_util_pct=100.0,
+            upstream_url=upstream_url,
         )
+        if self._pod_provisioner is not None and not rec.upstream_url:
+            manifest = render_workspace_pod_manifest(rec, namespace=f"gp-project-{project_id[:8]}")
+            provisioned_url = self._pod_provisioner(rec, manifest)
+            if provisioned_url:
+                rec.upstream_url = provisioned_url
         with self._lock:
             self._store.put(_NS_WORKSPACES, ws_id, asdict(rec), tenant_id=rec.tenant_id)
         return rec
@@ -417,5 +429,59 @@ def register_workspace_routes(
             )
         stopped = mgr.stop(workspace_id, reason="UserStopped")
         return JSONResponse(asdict(stopped) if stopped is not None else {})
+
+    @app.api_route(
+        "/workspaces/{workspace_id}/proxy/{subpath:path}",
+        methods=["GET", "POST"],
+        include_in_schema=False,
+    )
+    async def proxy_workspace_http(
+        workspace_id: str,
+        subpath: str,
+        request: Request,
+        authorization: str | None = Header(default=None),
+    ):
+        tid, _owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="workspaces:launch",
+        )
+        ws = mgr.get(workspace_id)
+        if ws is None or ws.tenant_id != tid or ws.state != "Running":
+            return JSONResponse(
+                {"error": {"code": "NotFound", "message": "Running workspace not found"}},
+                status_code=404,
+            )
+        if not ws.upstream_url:
+            return JSONResponse(
+                {
+                    "error": {
+                        "code": "WorkspaceUpstreamNotConfigured",
+                        "message": "Workspace pod upstream URL is not provisioned.",
+                    }
+                },
+                status_code=503,
+            )
+        target = f"{ws.upstream_url.rstrip('/')}/{subpath.lstrip('/')}"
+        raw_body = await request.body() if request.method == "POST" else None
+        req = urllib.request.Request(
+            target,
+            data=raw_body,
+            method=request.method,
+            headers={"X-GPU-Workspace-Id": ws.id, "X-GPU-Tenant-Id": tid},
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=15.0) as resp:
+                content = resp.read()
+                ctype = resp.headers.get("Content-Type", "text/plain")
+                return Response(content=content, status_code=resp.status, media_type=ctype)
+        except Exception as exc:
+            return JSONResponse(
+                {"error": {"code": "WorkspaceProxyError", "message": str(exc)[:200]}},
+                status_code=502,
+            )
 
     return mgr

@@ -1,3 +1,14 @@
 """GPU platform client package."""
 
-__version__ = "0.1.0"
+from gpu_platform_client.integrations import GpuCloudExperimentTracker, GpuCloudLangChainAdapter
+from gpu_platform_client.mcp_server import GpuCloudMcpServer
+from gpu_platform_client.sdk import GpuCloud
+
+__version__ = "2.2.0"
+__all__ = [
+    "GpuCloud",
+    "GpuCloudExperimentTracker",
+    "GpuCloudLangChainAdapter",
+    "GpuCloudMcpServer",
+    "__version__",
+]

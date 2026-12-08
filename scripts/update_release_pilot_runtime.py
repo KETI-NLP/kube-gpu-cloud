@@ -911,6 +911,7 @@ def run(args, *, runner=subprocess.run, sleeper=time.sleep) -> dict:
             "v1.5.0",
             "v2.0.0",
             "v2.1.0",
+            "v2.2.0",
         }
         and args.expected_current_image != args.desired_image
         and (
