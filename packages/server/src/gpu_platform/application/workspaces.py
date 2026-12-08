@@ -14,6 +14,11 @@ from uuid import UUID, uuid4
 from fastapi import Header, Query, Request
 from fastapi.responses import JSONResponse
 
+from gpu_platform.application.state_store import MemoryStateStore, PlatformStateStore
+from gpu_platform.transport.enforcement import authenticate_actor_or_api_key
+
+_NS_WORKSPACES = "workspaces"
+
 SUPPORTED_IDES = frozenset({"jupyterlab", "vscode"})
 DEFAULT_IDE_IMAGES = {
     "jupyterlab": "ghcr.io/gpu-platform/workspace-jupyterlab:v1.2.0",
@@ -40,6 +45,28 @@ class WorkspaceRecord:
     snapshot_uri: str | None = None
     reclaim_reason: str | None = None
     stopped_at: str | None = None
+
+    @classmethod
+    def from_storage(cls, data: dict[str, Any]) -> WorkspaceRecord:
+        return cls(
+            id=str(data["id"]),
+            tenant_id=str(data["tenant_id"]),
+            project_id=str(data["project_id"]),
+            owner_id=str(data["owner_id"]),
+            ide=str(data["ide"]),
+            image=str(data["image"]),
+            gpus=int(data["gpus"]),
+            idle_timeout_minutes=int(data["idle_timeout_minutes"]),
+            idle_gpu_util_threshold_pct=float(data["idle_gpu_util_threshold_pct"]),
+            state=str(data["state"]),
+            proxy_url=str(data["proxy_url"]),
+            created_at=str(data["created_at"]),
+            last_active_mono=float(data.get("last_active_mono", time.monotonic())),
+            last_gpu_util_pct=float(data.get("last_gpu_util_pct", 0.0)),
+            snapshot_uri=str(data["snapshot_uri"]) if data.get("snapshot_uri") else None,
+            reclaim_reason=str(data["reclaim_reason"]) if data.get("reclaim_reason") else None,
+            stopped_at=str(data["stopped_at"]) if data.get("stopped_at") else None,
+        )
 
 
 def render_workspace_pod_manifest(
@@ -98,13 +125,20 @@ class WorkspaceManager:
         proxy_base_url: str = "/workspaces",
         snapshot_hook: Callable[[WorkspaceRecord], str] | None = None,
         reclaim_hook: Callable[[WorkspaceRecord], bool] | None = None,
+        state_store: PlatformStateStore | None = None,
     ) -> None:
         self._lock = threading.Lock()
-        self._workspaces: dict[str, WorkspaceRecord] = {}
+        self._store: PlatformStateStore = (
+            state_store if state_store is not None else MemoryStateStore()
+        )
         self.proxy_base_url = proxy_base_url.rstrip("/")
         self._snapshot_hook = snapshot_hook
         self._reclaim_hook = reclaim_hook
         self.reclaimed_total: int = 0
+
+    @property
+    def backend_name(self) -> str:
+        return self._store.backend_name
 
     def launch(
         self,
@@ -144,41 +178,46 @@ class WorkspaceManager:
             last_gpu_util_pct=100.0,
         )
         with self._lock:
-            self._workspaces[ws_id] = rec
+            self._store.put(_NS_WORKSPACES, ws_id, asdict(rec), tenant_id=rec.tenant_id)
         return rec
 
     def list_for_tenant(
         self, tenant_id: str, *, project_id: str | None = None
     ) -> list[dict[str, Any]]:
-        with self._lock:
-            items = [
-                asdict(ws)
-                for ws in self._workspaces.values()
-                if ws.tenant_id == tenant_id and (project_id is None or ws.project_id == project_id)
-            ]
-        return sorted(items, key=lambda item: item["created_at"], reverse=True)
+        rows = self._store.list(_NS_WORKSPACES, tenant_id=tenant_id)
+        items = [
+            r for r in rows if project_id is None or str(r.get("project_id", "")) == project_id
+        ]
+        return sorted(items, key=lambda item: str(item.get("created_at", "")), reverse=True)
 
     def get(self, workspace_id: str) -> WorkspaceRecord | None:
-        with self._lock:
-            return self._workspaces.get(workspace_id)
+        raw = self._store.get(_NS_WORKSPACES, workspace_id)
+        return WorkspaceRecord.from_storage(raw) if raw is not None else None
 
     def record_activity(
         self, workspace_id: str, *, gpu_util_pct: float, now: float | None = None
     ) -> WorkspaceRecord | None:
         ts = time.monotonic() if now is None else now
         with self._lock:
-            ws = self._workspaces.get(workspace_id)
-            if ws is None or ws.state != "Running":
+            raw = self._store.get(_NS_WORKSPACES, workspace_id)
+            if raw is None:
+                return None
+            ws = WorkspaceRecord.from_storage(raw)
+            if ws.state != "Running":
                 return ws
             ws.last_gpu_util_pct = float(gpu_util_pct)
             if gpu_util_pct >= ws.idle_gpu_util_threshold_pct:
                 ws.last_active_mono = ts
+            self._store.put(_NS_WORKSPACES, ws.id, asdict(ws), tenant_id=ws.tenant_id)
             return ws
 
     def stop(self, workspace_id: str, *, reason: str = "UserStopped") -> WorkspaceRecord | None:
         with self._lock:
-            ws = self._workspaces.get(workspace_id)
-            if ws is None or ws.state != "Running":
+            raw = self._store.get(_NS_WORKSPACES, workspace_id)
+            if raw is None:
+                return None
+            ws = WorkspaceRecord.from_storage(raw)
+            if ws.state != "Running":
                 return ws
         snap_uri = (
             self._snapshot_hook(ws)
@@ -192,22 +231,24 @@ class WorkspaceManager:
             ws.reclaim_reason = reason
             ws.state = "Stopped"
             ws.stopped_at = datetime.now(UTC).isoformat()
+            self._store.put(_NS_WORKSPACES, ws.id, asdict(ws), tenant_id=ws.tenant_id)
         return ws
 
     def reconcile_idle(self, *, now: float | None = None) -> list[dict[str, Any]]:
         """Auto-snapshot and reclaim Running workspaces whose GPU stayed idle past timeout."""
         ts = time.monotonic() if now is None else now
         candidates: list[WorkspaceRecord] = []
-        with self._lock:
-            for ws in self._workspaces.values():
-                if ws.state != "Running":
-                    continue
-                idle_sec = ts - ws.last_active_mono
-                if (
-                    ws.last_gpu_util_pct < ws.idle_gpu_util_threshold_pct
-                    and idle_sec >= ws.idle_timeout_minutes * 60.0
-                ):
-                    candidates.append(ws)
+        rows = self._store.list(_NS_WORKSPACES)
+        for raw in rows:
+            ws = WorkspaceRecord.from_storage(raw)
+            if ws.state != "Running":
+                continue
+            idle_sec = ts - ws.last_active_mono
+            if (
+                ws.last_gpu_util_pct < ws.idle_gpu_util_threshold_pct
+                and idle_sec >= ws.idle_timeout_minutes * 60.0
+            ):
+                candidates.append(ws)
 
         reclaimed: list[dict[str, Any]] = []
         for ws in candidates:
@@ -224,6 +265,7 @@ class WorkspaceManager:
                 ws.reclaim_reason = "IdleGpuReclaimed"
                 ws.state = "Reclaimed"
                 ws.stopped_at = datetime.now(UTC).isoformat()
+                self._store.put(_NS_WORKSPACES, ws.id, asdict(ws), tenant_id=ws.tenant_id)
                 self.reclaimed_total += 1
             reclaimed.append(
                 {
@@ -237,14 +279,15 @@ class WorkspaceManager:
         return reclaimed
 
     def stats(self) -> dict[str, int]:
-        with self._lock:
-            active = sum(1 for ws in self._workspaces.values() if ws.state == "Running")
-            active_gpus = sum(ws.gpus for ws in self._workspaces.values() if ws.state == "Running")
-            return {
-                "active_workspaces": active,
-                "active_workspace_gpus": active_gpus,
-                "reclaimed_total": self.reclaimed_total,
-            }
+        rows = self._store.list(_NS_WORKSPACES)
+        active = sum(1 for r in rows if r.get("state") == "Running")
+        active_gpus = sum(int(r.get("gpus", 0)) for r in rows if r.get("state") == "Running")
+        reclaimed_rows = sum(1 for r in rows if r.get("state") == "Reclaimed")
+        return {
+            "active_workspaces": active,
+            "active_workspace_gpus": active_gpus,
+            "reclaimed_total": max(self.reclaimed_total, reclaimed_rows),
+        }
 
 
 def register_workspace_routes(
@@ -254,8 +297,9 @@ def register_workspace_routes(
     token_parser,
     *,
     manager: WorkspaceManager | None = None,
+    state_store: PlatformStateStore | None = None,
 ) -> WorkspaceManager:
-    mgr = manager if manager is not None else WorkspaceManager()
+    mgr = manager if manager is not None else WorkspaceManager(state_store=state_store)
     app.state.workspace_manager = mgr
 
     @app.post("/api/v1/workspaces", include_in_schema=False)
@@ -277,12 +321,23 @@ def register_workspace_routes(
             )
 
         def _auth() -> tuple[str, str]:
+            key_store = getattr(app.state, "api_key_store", None)
+            if credential.startswith("gp_sk_") and key_store is not None:
+                return authenticate_actor_or_api_key(
+                    uow_factory,
+                    run,
+                    token_parser,
+                    authorization,
+                    api_key_store=key_store,
+                    required_scope="workspaces:launch",
+                    project_id=str(pid),
+                )
             with uow_factory() as u:
                 actor = u.identity.authenticate(hashlib.sha256(credential.encode()).hexdigest())
                 u.identity.authorize(actor, pid, "submit")
                 return str(actor.tenant_id), str(actor.id)
 
-        tenant_id, owner_id = run(_auth)
+        tenant_id, owner_id = _auth() if credential.startswith("gp_sk_") else run(_auth)
         try:
             ws = mgr.launch(
                 tenant_id=tenant_id,
@@ -308,16 +363,17 @@ def register_workspace_routes(
         project_id: str | None = Query(default=None),
         authorization: str | None = Header(default=None),
     ):
-        credential = token_parser(authorization)
-
-        def _tenant() -> str:
-            with uow_factory() as u:
-                actor = u.identity.authenticate(hashlib.sha256(credential.encode()).hexdigest())
-                return str(actor.tenant_id)
-
-        tid = run(_tenant)
+        tid, _owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="workspaces:launch",
+            project_id=project_id,
+        )
         items = mgr.list_for_tenant(tid, project_id=project_id)
-        return JSONResponse({"items": items, "stats": mgr.stats()})
+        return JSONResponse({"items": items, "stats": mgr.stats(), "backend": mgr.backend_name})
 
     @app.post("/api/v1/workspaces/{workspace_id}/heartbeat", include_in_schema=False)
     async def heartbeat_workspace(
@@ -325,14 +381,14 @@ def register_workspace_routes(
         request: Request,
         authorization: str | None = Header(default=None),
     ):
-        credential = token_parser(authorization)
-
-        def _tenant() -> str:
-            with uow_factory() as u:
-                actor = u.identity.authenticate(hashlib.sha256(credential.encode()).hexdigest())
-                return str(actor.tenant_id)
-
-        tid = run(_tenant)
+        tid, _owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="workspaces:launch",
+        )
         ws = mgr.get(workspace_id)
         if ws is None or ws.tenant_id != tid:
             return JSONResponse(
@@ -346,14 +402,14 @@ def register_workspace_routes(
 
     @app.post("/api/v1/workspaces/{workspace_id}/stop", include_in_schema=False)
     def stop_workspace(workspace_id: str, authorization: str | None = Header(default=None)):
-        credential = token_parser(authorization)
-
-        def _tenant() -> str:
-            with uow_factory() as u:
-                actor = u.identity.authenticate(hashlib.sha256(credential.encode()).hexdigest())
-                return str(actor.tenant_id)
-
-        tid = run(_tenant)
+        tid, _owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="workspaces:launch",
+        )
         ws = mgr.get(workspace_id)
         if ws is None or ws.tenant_id != tid:
             return JSONResponse(

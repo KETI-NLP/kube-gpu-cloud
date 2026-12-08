@@ -12,6 +12,10 @@ from typing import Any
 from fastapi import Header, Request
 from fastapi.responses import JSONResponse
 
+from gpu_platform.application.state_store import MemoryStateStore, PlatformStateStore
+
+_NS_MODEL_CACHE = "model_cache"
+
 
 @dataclass(frozen=True)
 class TopologyNode:
@@ -33,6 +37,7 @@ def plan_gang_placement(
     required_arch: str | None = None,
     required_sku: str | None = None,
     preferred_model_cache: str | None = None,
+    excluded_nodes: set[str] | None = None,
 ) -> dict[str, Any]:
     """Select the highest-locality Gang node group (NVLink > InfiniBand > Rack + Cache Affinity).
 
@@ -42,11 +47,13 @@ def plan_gang_placement(
     if needed_gpus < 1 or gpus_per_node < 1 or needed_gpus % gpus_per_node != 0:
         raise ValueError("needed_gpus must be a positive multiple of gpus_per_node")
     nodes_needed = needed_gpus // gpus_per_node
+    excluded = excluded_nodes or set()
 
     eligible = [
         n
         for n in nodes
-        if n.free_gpus >= gpus_per_node
+        if n.name not in excluded
+        and n.free_gpus >= gpus_per_node
         and (required_arch is None or n.arch == required_arch)
         and (required_sku is None or n.gpu_sku == required_sku)
     ]
@@ -56,6 +63,7 @@ def plan_gang_placement(
             "reason": "InsufficientEligibleTopologyNodes",
             "nodes_needed": nodes_needed,
             "eligible_count": len(eligible),
+            "excluded_maintenance_nodes": sorted(n.name for n in nodes if n.name in excluded),
             "selected_nodes": [],
         }
 
@@ -132,6 +140,7 @@ def plan_gang_placement(
         "gpus_per_node": gpus_per_node,
         "nodes_needed": nodes_needed,
         "selected_nodes": selected_names,
+        "excluded_maintenance_nodes": sorted(n.name for n in nodes if n.name in excluded),
         "score_breakdown": best_breakdown,
         "kubernetes_affinity": k8s_affinity,
     }
@@ -148,11 +157,17 @@ class CachedModelEntry:
 
 
 class ModelCacheManager:
-    """Tracks shared read-only model/dataset pre-warming cache state across GPU nodes."""
+    """Durable shared read-only model/dataset pre-warming cache state across GPU nodes."""
 
-    def __init__(self) -> None:
+    def __init__(self, *, state_store: PlatformStateStore | None = None) -> None:
         self._lock = threading.Lock()
-        self._entries: dict[tuple[str, str], CachedModelEntry] = {}
+        self._store: PlatformStateStore = (
+            state_store if state_store is not None else MemoryStateStore()
+        )
+
+    @property
+    def backend_name(self) -> str:
+        return self._store.backend_name
 
     def warm(
         self,
@@ -179,26 +194,30 @@ class ModelCacheManager:
                     size_gib=max(0.0, float(size_gib)),
                     updated_at=ts,
                 )
-                self._entries[(entry.model_uri, entry.node_name)] = entry
+                self._store.put(
+                    _NS_MODEL_CACHE,
+                    f"{entry.model_uri}::{entry.node_name}",
+                    asdict(entry),
+                )
                 results.append(asdict(entry))
         return results
 
     def warm_nodes_for(self, model_uri: str) -> set[str]:
-        with self._lock:
-            return {
-                e.node_name
-                for e in self._entries.values()
-                if e.model_uri == model_uri and e.state == "Warm"
-            }
+        rows = self._store.list(_NS_MODEL_CACHE)
+        return {
+            str(e["node_name"])
+            for e in rows
+            if e.get("model_uri") == model_uri and e.get("state") == "Warm"
+        }
 
     def status(self) -> dict[str, Any]:
-        with self._lock:
-            items = [asdict(e) for e in self._entries.values()]
-            warm_models = {e.model_uri for e in self._entries.values() if e.state == "Warm"}
+        items = self._store.list(_NS_MODEL_CACHE)
+        warm_models = {str(e["model_uri"]) for e in items if e.get("state") == "Warm"}
         return {
             "warm_model_count": len(warm_models),
             "total_node_entries": len(items),
-            "items": sorted(items, key=lambda x: (x["model_uri"], x["node_name"])),
+            "backend": self.backend_name,
+            "items": sorted(items, key=lambda x: (str(x["model_uri"]), str(x["node_name"]))),
         }
 
 
@@ -209,19 +228,21 @@ def register_topology_cache_routes(
     token_parser,
     *,
     cache_manager: ModelCacheManager | None = None,
+    state_store: PlatformStateStore | None = None,
     metrics_registry=None,
 ) -> ModelCacheManager:
-    mgr = cache_manager if cache_manager is not None else ModelCacheManager()
+    mgr = cache_manager if cache_manager is not None else ModelCacheManager(state_store=state_store)
     app.state.model_cache = mgr
 
-    def _auth(authorization: str | None) -> None:
+    def _auth(authorization: str | None) -> str:
         credential = token_parser(authorization)
 
-        def _check() -> None:
+        def _check() -> str:
             with uow_factory() as u:
-                u.identity.authenticate(hashlib.sha256(credential.encode()).hexdigest())
+                actor = u.identity.authenticate(hashlib.sha256(credential.encode()).hexdigest())
+                return str(actor.tenant_id)
 
-        run(_check)
+        return run(_check)
 
     @app.post("/api/v1/cache/warm", include_in_schema=False)
     async def warm_model_cache(request: Request, authorization: str | None = Header(default=None)):
@@ -252,11 +273,17 @@ def register_topology_cache_routes(
     async def plan_placement_endpoint(
         request: Request, authorization: str | None = Header(default=None)
     ):
-        _auth(authorization)
+        tenant_id = _auth(authorization)
         try:
             body = await request.json()
             pref_model = body.get("preferred_model_cache")
             warm_set = mgr.warm_nodes_for(str(pref_model)) if pref_model else set()
+            maint_mgr = getattr(app.state, "maintenance_manager", None)
+            excluded = (
+                maint_mgr.active_maintenance_nodes(tenant_id=tenant_id)
+                if maint_mgr is not None
+                else set()
+            )
             nodes = []
             for raw in body.get("nodes") or []:
                 cached = set(raw.get("cached_models") or [])
@@ -281,6 +308,7 @@ def register_topology_cache_routes(
                 required_arch=body.get("required_arch"),
                 required_sku=body.get("required_sku"),
                 preferred_model_cache=str(pref_model) if pref_model else None,
+                excluded_nodes=excluded,
             )
         except (KeyError, ValueError, TypeError) as exc:
             return JSONResponse(

@@ -26,7 +26,7 @@ PROMETHEUS_CONTENT_TYPE = "text/plain; version=0.0.4; charset=utf-8"
 BYPASS_RATE_LIMIT_PATHS = frozenset(
     {"/health/ready", "/metrics", "/ui", "/ui/auth/config", "/version"}
 )
-PLATFORM_VERSION = "1.4.0"
+PLATFORM_VERSION = "1.5.0"
 
 
 def normalize_path(path: str) -> str:
@@ -55,6 +55,7 @@ class MetricsRegistry:
         self._fleet_bursts: int = 0
         self._cache_warm_models: int = 0
         self._guardrail_redactions: int = 0
+        self._webhook_dlq_pending: int = 0
         self._started_at: float = time.time()
 
     def observe_request(self, method: str, path: str, status: int, duration_s: float) -> None:
@@ -101,6 +102,10 @@ class MetricsRegistry:
     def inc_guardrail_redactions(self) -> None:
         with self._lock:
             self._guardrail_redactions += 1
+
+    def set_webhook_dlq_pending(self, count: int) -> None:
+        with self._lock:
+            self._webhook_dlq_pending = max(0, int(count))
 
     def slo_snapshot(self) -> dict[str, Any]:
         with self._lock:
@@ -176,6 +181,9 @@ class MetricsRegistry:
                     "# HELP gpu_platform_guardrail_redactions_total Total OpenAI prompts redacted or blocked by PII/secret guardrail.",
                     "# TYPE gpu_platform_guardrail_redactions_total counter",
                     f"gpu_platform_guardrail_redactions_total {self._guardrail_redactions}",
+                    "# HELP gpu_platform_webhook_dlq_pending Pending failed webhook deliveries awaiting DLQ replay.",
+                    "# TYPE gpu_platform_webhook_dlq_pending gauge",
+                    f"gpu_platform_webhook_dlq_pending {self._webhook_dlq_pending}",
                 ]
             )
 
@@ -504,40 +512,52 @@ def register_observability_routes(
 
     @app.get("/version", include_in_schema=False)
     def platform_version():
+        ui_active = bool(getattr(app.state, "ui_enabled", True))
+        state_store = getattr(app.state, "state_store", None)
+        backend = getattr(state_store, "backend_name", "memory")
+        features = [
+            "prometheus_metrics",
+            "metrics_ttl_cache",
+            "distributed_rate_limit",
+            "w3c_tracing_otlp",
+            "audit_hash_chain_siem",
+            "sse_events",
+            "checkpoint_safe_preemption",
+            "fair_share_borrow_reclaim",
+            "budget_webhook_alerts",
+            "openai_inference_gateway",
+            "scale_to_zero",
+            "dcgm_xid_self_healing",
+            "interactive_gpu_workspaces",
+            "idle_workspace_reclaim",
+            "dynamic_gpu_rate_card",
+            "monthly_chargeback_reports",
+            "autonomous_autopilot_loop",
+            "mig_fractional_gpu",
+            "prefix_aware_lora_router",
+            "topology_cache_gang_placement",
+            "hybrid_cloud_fleet_burst",
+            "scoped_api_keys",
+            "image_supply_chain_policy",
+            "openai_pii_guardrail",
+            "finops_efficiency_slo",
+            "maintenance_drain_webhook_hub",
+            "durable_extension_state_store",
+            "webhook_retry_dlq",
+            "enforcing_security_middleware",
+            "optional_headless_ui",
+            "blueprint_catalog",
+        ]
+        if ui_active:
+            features.extend(["interactive_ui_oidc_sso", "blueprint_catalog_ui_allinone"])
         return JSONResponse(
             {
                 "version": PLATFORM_VERSION,
                 "release_version": os.environ.get("GPU_PLATFORM_RELEASE_VERSION", PLATFORM_VERSION),
-                "features": [
-                    "prometheus_metrics",
-                    "metrics_ttl_cache",
-                    "distributed_rate_limit",
-                    "w3c_tracing_otlp",
-                    "audit_hash_chain_siem",
-                    "sse_events",
-                    "interactive_ui_oidc_sso",
-                    "checkpoint_safe_preemption",
-                    "fair_share_borrow_reclaim",
-                    "budget_webhook_alerts",
-                    "openai_inference_gateway",
-                    "scale_to_zero",
-                    "dcgm_xid_self_healing",
-                    "interactive_gpu_workspaces",
-                    "idle_workspace_reclaim",
-                    "dynamic_gpu_rate_card",
-                    "monthly_chargeback_reports",
-                    "autonomous_autopilot_loop",
-                    "mig_fractional_gpu",
-                    "prefix_aware_lora_router",
-                    "topology_cache_gang_placement",
-                    "hybrid_cloud_fleet_burst",
-                    "scoped_api_keys",
-                    "image_supply_chain_policy",
-                    "openai_pii_guardrail",
-                    "finops_efficiency_slo",
-                    "maintenance_drain_webhook_hub",
-                    "blueprint_catalog_ui_allinone",
-                ],
+                "mode": "full" if ui_active else "headless",
+                "ui_enabled": ui_active,
+                "state_store_backend": backend,
+                "features": features,
             },
             headers={"Cache-Control": "no-store"},
         )

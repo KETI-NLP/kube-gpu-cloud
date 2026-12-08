@@ -19,6 +19,9 @@ from fastapi import Header, Request
 from fastapi.responses import JSONResponse, StreamingResponse
 
 from gpu_platform.application.security_guardrails import apply_openai_guardrail
+from gpu_platform.application.state_store import PlatformStateStore
+
+_NS_OPENAI_USAGE = "openai_usage"
 
 
 @dataclass
@@ -107,9 +110,11 @@ class ScaleToZeroTracker:
         wake_hook: Callable[[ModelBackend], bool] | None = None,
         scale_down_hook: Callable[[ModelBackend], bool] | None = None,
         router: PrefixAwareRouter | None = None,
+        state_store: PlatformStateStore | None = None,
     ) -> None:
         self._lock = threading.Lock()
         self._backends: dict[str, ModelBackend] = dict(backends or {})
+        self._store = state_store
         self.idle_timeout_seconds = (
             float(os.environ.get("GPU_PLATFORM_SCALE_TO_ZERO_IDLE_S", "900"))
             if idle_timeout_seconds is None
@@ -125,6 +130,12 @@ class ScaleToZeroTracker:
         self.completion_tokens_total: int = 0
         self.requests_total: int = 0
         self._adapter_tokens: dict[str, dict[str, int]] = {}
+        if self._store is not None:
+            saved = self._store.get(_NS_OPENAI_USAGE, "totals")
+            if saved is not None:
+                self.requests_total = int(saved.get("requests_total", 0))
+                self.prompt_tokens_total = int(saved.get("prompt_tokens_total", 0))
+                self.completion_tokens_total = int(saved.get("completion_tokens_total", 0))
 
     def register(self, backend: ModelBackend) -> None:
         with self._lock:
@@ -189,6 +200,19 @@ class ScaleToZeroTracker:
                 entry["requests"] += 1
                 entry["prompt_tokens"] += p
                 entry["completion_tokens"] += c
+
+        if self._store is not None:
+            self._store.increment(
+                _NS_OPENAI_USAGE,
+                "totals",
+                {"requests_total": 1, "prompt_tokens_total": p, "completion_tokens_total": c},
+            )
+            if adapter_key:
+                self._store.increment(
+                    _NS_OPENAI_USAGE,
+                    f"adapter:{adapter_key}",
+                    {"requests": 1, "prompt_tokens": p, "completion_tokens": c},
+                )
 
     def adapter_usage(self) -> dict[str, dict[str, int]]:
         with self._lock:
@@ -302,8 +326,13 @@ def register_openai_gateway_routes(
     metrics_registry=None,
     api_key_store=None,
     guardrail_mode: str | None = None,
+    state_store: PlatformStateStore | None = None,
 ) -> ScaleToZeroTracker:
-    gw = tracker if tracker is not None else ScaleToZeroTracker(load_backends_from_env())
+    gw = (
+        tracker
+        if tracker is not None
+        else ScaleToZeroTracker(load_backends_from_env(), state_store=state_store)
+    )
     app.state.openai_gateway = gw
 
     def _authenticate_inference(authorization: str | None) -> None:

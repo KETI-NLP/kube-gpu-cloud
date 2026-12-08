@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import hashlib
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
 from typing import Any
@@ -12,6 +11,7 @@ from fastapi.responses import JSONResponse
 
 from gpu_platform.application.billing_reports import quote_gpu_cost
 from gpu_platform.application.mig_fractional import quote_slice_cost
+from gpu_platform.transport.enforcement import authenticate_actor_or_api_key
 
 
 @dataclass(frozen=True)
@@ -144,13 +144,14 @@ def preview_blueprint_cost(
 
 def register_blueprint_routes(app, uow_factory, run, token_parser) -> None:
     def _auth(authorization: str | None) -> None:
-        credential = token_parser(authorization)
-
-        def _check() -> None:
-            with uow_factory() as u:
-                u.identity.authenticate(hashlib.sha256(credential.encode()).hexdigest())
-
-        run(_check)
+        authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="blueprints:read",
+        )
 
     @app.get("/api/v1/blueprints", include_in_schema=False)
     def list_blueprints(authorization: str | None = Header(default=None)):

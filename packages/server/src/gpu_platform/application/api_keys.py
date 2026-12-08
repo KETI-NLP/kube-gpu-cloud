@@ -1,4 +1,4 @@
-"""Scoped API Keys (gp_sk_...) with SHA-256 storage, rotation, revocation, and operator CIDR guard."""
+"""Scoped API Keys (gp_sk_...) with durable SHA-256 storage, rotation, revocation, and operator CIDR guard."""
 
 from __future__ import annotations
 
@@ -7,13 +7,15 @@ import ipaddress
 import os
 import secrets
 import threading
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from datetime import UTC, datetime, timedelta
 from typing import Any
 from uuid import uuid4
 
 from fastapi import Header, Request
 from fastapi.responses import JSONResponse
+
+from gpu_platform.application.state_store import MemoryStateStore, PlatformStateStore
 
 VALID_SCOPES = frozenset(
     {
@@ -22,9 +24,15 @@ VALID_SCOPES = frozenset(
         "workspaces:launch",
         "billing:read",
         "fleet:read",
+        "blueprints:read",
+        "monitoring:read",
+        "ops:admin",
         "*",
     }
 )
+
+_NS_KEYS = "api_keys"
+_NS_HASH_INDEX = "api_keys_by_hash"
 
 
 @dataclass
@@ -57,14 +65,41 @@ class ScopedApiKeyRecord:
             "revoked_at": self.revoked_at,
         }
 
+    def to_storage(self) -> dict[str, Any]:
+        data = asdict(self)
+        data["scopes"] = list(self.scopes)
+        return data
+
+    @classmethod
+    def from_storage(cls, data: dict[str, Any]) -> ScopedApiKeyRecord:
+        return cls(
+            id=str(data["id"]),
+            tenant_id=str(data["tenant_id"]),
+            owner_id=str(data["owner_id"]),
+            name=str(data["name"]),
+            prefix=str(data["prefix"]),
+            key_hash=str(data["key_hash"]),
+            scopes=tuple(str(s) for s in data.get("scopes", [])),
+            project_id=str(data["project_id"]) if data.get("project_id") else None,
+            created_at=str(data["created_at"]),
+            expires_at=str(data["expires_at"]),
+            revoked=bool(data.get("revoked", False)),
+            revoked_at=str(data["revoked_at"]) if data.get("revoked_at") else None,
+        )
+
 
 class ScopedApiKeyStore:
-    """In-memory SHA-256-hashed scoped API key manager (plaintext returned once at creation)."""
+    """Durable SHA-256-hashed scoped API key manager (plaintext returned once at creation)."""
 
-    def __init__(self) -> None:
+    def __init__(self, *, state_store: PlatformStateStore | None = None) -> None:
         self._lock = threading.Lock()
-        self._by_id: dict[str, ScopedApiKeyRecord] = {}
-        self._by_hash: dict[str, str] = {}
+        self._store: PlatformStateStore = (
+            state_store if state_store is not None else MemoryStateStore()
+        )
+
+    @property
+    def backend_name(self) -> str:
+        return self._store.backend_name
 
     def create(
         self,
@@ -100,8 +135,8 @@ class ScopedApiKeyStore:
             expires_at=(now + timedelta(days=ttl_days)).isoformat(),
         )
         with self._lock:
-            self._by_id[rec.id] = rec
-            self._by_hash[key_hash] = rec.id
+            self._store.put(_NS_KEYS, rec.id, rec.to_storage(), tenant_id=rec.tenant_id)
+            self._store.put(_NS_HASH_INDEX, key_hash, {"id": rec.id}, tenant_id=rec.tenant_id)
         return rec, raw_secret
 
     def verify(
@@ -115,10 +150,14 @@ class ScopedApiKeyStore:
         if not raw_token.startswith("gp_sk_"):
             return None
         digest = hashlib.sha256(raw_token.encode("utf-8")).hexdigest()
-        with self._lock:
-            kid = self._by_hash.get(digest)
-            rec = self._by_id.get(kid) if kid else None
-        if rec is None or rec.revoked:
+        idx = self._store.get(_NS_HASH_INDEX, digest)
+        if idx is None or not idx.get("id"):
+            return None
+        raw_rec = self._store.get(_NS_KEYS, str(idx["id"]))
+        if raw_rec is None:
+            return None
+        rec = ScopedApiKeyRecord.from_storage(raw_rec)
+        if rec.revoked:
             return None
         ts = datetime.now(UTC) if now is None else now
         if datetime.fromisoformat(rec.expires_at) <= ts:
@@ -130,17 +169,21 @@ class ScopedApiKeyStore:
         return rec
 
     def list_for_tenant(self, tenant_id: str) -> list[dict[str, Any]]:
-        with self._lock:
-            items = [r.public_dict() for r in self._by_id.values() if r.tenant_id == tenant_id]
+        rows = self._store.list(_NS_KEYS, tenant_id=tenant_id)
+        items = [ScopedApiKeyRecord.from_storage(r).public_dict() for r in rows]
         return sorted(items, key=lambda x: x["created_at"], reverse=True)
 
     def revoke(self, key_id: str, *, tenant_id: str) -> ScopedApiKeyRecord | None:
         with self._lock:
-            rec = self._by_id.get(key_id)
-            if rec is None or rec.tenant_id != tenant_id:
+            raw_rec = self._store.get(_NS_KEYS, key_id)
+            if raw_rec is None:
+                return None
+            rec = ScopedApiKeyRecord.from_storage(raw_rec)
+            if rec.tenant_id != tenant_id:
                 return None
             rec.revoked = True
             rec.revoked_at = datetime.now(UTC).isoformat()
+            self._store.put(_NS_KEYS, rec.id, rec.to_storage(), tenant_id=rec.tenant_id)
             return rec
 
     def rotate(
@@ -161,11 +204,13 @@ class ScopedApiKeyStore:
 
 def is_ip_in_allowlist(client_ip: str | None, *, cidrs_csv: str | None = None) -> bool:
     """Validate peer IP against optional comma-separated CIDR allowlist."""
-    raw = (
-        cidrs_csv
-        if cidrs_csv is not None
-        else os.environ.get("GPU_PLATFORM_ADMIN_ALLOWED_CIDRS", "")
-    ).strip()
+    if cidrs_csv is not None:
+        raw = cidrs_csv.strip()
+    else:
+        raw = (
+            os.environ.get("GPU_PLATFORM_ADMIN_ALLOWED_CIDRS", "").strip()
+            or os.environ.get("GPU_PLATFORM_OPERATOR_IP_ALLOWLIST", "").strip()
+        )
     if not raw:
         return True
     if not client_ip:
@@ -193,8 +238,9 @@ def register_api_key_routes(
     token_parser,
     *,
     store: ScopedApiKeyStore | None = None,
+    state_store: PlatformStateStore | None = None,
 ) -> ScopedApiKeyStore:
-    mgr = store if store is not None else ScopedApiKeyStore()
+    mgr = store if store is not None else ScopedApiKeyStore(state_store=state_store)
     app.state.api_key_store = mgr
 
     def _auth_actor(authorization: str | None) -> tuple[str, str]:
@@ -229,7 +275,7 @@ def register_api_key_routes(
     @app.get("/api/v1/api-keys", include_in_schema=False)
     def list_api_keys(authorization: str | None = Header(default=None)):
         tid, _owner = _auth_actor(authorization)
-        return JSONResponse({"items": mgr.list_for_tenant(tid)})
+        return JSONResponse({"items": mgr.list_for_tenant(tid), "backend": mgr.backend_name})
 
     @app.post("/api/v1/api-keys/{key_id}/rotate", include_in_schema=False)
     def rotate_api_key(key_id: str, authorization: str | None = Header(default=None)):
@@ -243,6 +289,7 @@ def register_api_key_routes(
         return JSONResponse({**rec.public_dict(), "api_key": plaintext})
 
     @app.post("/api/v1/api-keys/{key_id}/revoke", include_in_schema=False)
+    @app.delete("/api/v1/api-keys/{key_id}", include_in_schema=False)
     def revoke_api_key(key_id: str, authorization: str | None = Header(default=None)):
         tid, _owner = _auth_actor(authorization)
         rec = mgr.revoke(key_id, tenant_id=tid)

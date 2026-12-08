@@ -11,7 +11,7 @@ global:
 
 image:
   repository: ghcr.io/gpu-platform/gpu-platform-runtime
-  tag: v1.4.0
+  tag: v1.5.0
   # When set (e.g. sha256:...), takes precedence over tag for immutable pinning.
   digest: ""
   pullPolicy: IfNotPresent
@@ -38,6 +38,9 @@ controlPlane:
       # Optional OTLP/HTTP endpoint (e.g. http://otel-collector.monitoring:4318/v1/traces).
       otlpEndpoint: ""
       structuredLogs: true
+    ui:
+      # Set enabled: false for pure headless API/CLI-only deployments (disables GET /ui & /ui/auth/config).
+      enabled: true
     uiOidc:
       # Optional public OIDC PKCE settings for browser SSO inside GET /ui.
       issuer: ""
@@ -60,6 +63,12 @@ controlPlane:
       allowedRegistries: "ghcr.io/gpu-platform/,nvcr.io/nvidia/,127.0.0.1:31547/"
       piiGuardrailMode: "redact"
       adminAllowedCidrs: ""
+      enforceImagePolicy: false
+      trustProxyHeaders: false
+    stateStore:
+      # Optional: sqlite:///var/lib/gpu-platform/state.db or leave empty to auto-use PostgreSQL platform_ext.
+      url: ""
+      autoInitPostgres: false
     resources:
       requests: {cpu: 100m, memory: 256Mi}
       limits: {cpu: "1", memory: 1Gi}

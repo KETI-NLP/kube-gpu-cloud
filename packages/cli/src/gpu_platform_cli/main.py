@@ -15,6 +15,7 @@ from gpu_platform_cli.auth_login import register_login_cli
 from gpu_platform_cli.cluster_config import private_token
 from gpu_platform_cli.credentials import CredentialManager, register_auth_cli
 from gpu_platform_cli.credits import register_credit_cli
+from gpu_platform_cli.ext_commands import register_extension_cli
 from gpu_platform_cli.formatting import format_table
 from gpu_platform_cli.observations import register_observation_cli
 from gpu_platform_cli.recovery import register_recovery_cli
@@ -49,6 +50,10 @@ def options(
     credential_context: Annotated[
         Path | None, typer.Option(envvar="GPU_PLATFORM_CREDENTIAL_CONTEXT")
     ] = None,
+    api_key: Annotated[
+        str | None,
+        typer.Option(envvar="GPU_PLATFORM_API_KEY", help="Optional scoped API key (gp_sk_...)."),
+    ] = None,
 ):
     if output not in {"json", "table"}:
         raise typer.BadParameter("Only json or table output is supported")
@@ -61,6 +66,7 @@ def options(
         "ca_sha256": ca_sha256,
         "connect_address": connect_address,
         "credential_context": credential_context,
+        "api_key": api_key,
     }
 
 
@@ -89,7 +95,9 @@ def connection(ctx):
             else None
         )
         try:
-            if ctx.obj.get("credential_context") is not None:
+            if ctx.obj.get("api_key"):
+                token = str(ctx.obj["api_key"]).strip()
+            elif ctx.obj.get("credential_context") is not None:
                 token = CredentialManager(ctx.obj["credential_context"]).access_token()
             else:
                 token = (
@@ -653,6 +661,7 @@ register_workload_plans(workload, emit)
 register_user_workloads(app, connection, emit)
 register_auth_cli(app, emit)
 register_login_cli(app, emit)
+register_extension_cli(app, connection, emit)
 
 if __name__ == "__main__":
     app()

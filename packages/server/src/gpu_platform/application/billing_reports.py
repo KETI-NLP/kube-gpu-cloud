@@ -15,6 +15,8 @@ from uuid import UUID
 from fastapi import Header, Query
 from fastapi.responses import JSONResponse, PlainTextResponse
 
+from gpu_platform.transport.enforcement import authenticate_actor_or_api_key
+
 MONTH_RE = re.compile(r"^([0-9]{4})-(0[1-9]|1[0-2])$")
 
 # Default microcredits per GPU-hour by hardware SKU (overridable via GPU_PLATFORM_RATE_CARD_JSON)
@@ -244,13 +246,14 @@ def format_chargeback_csv(report: dict[str, Any]) -> str:
 def register_billing_report_routes(app, uow_factory, run, token_parser) -> None:
     @app.get("/api/v1/billing/rate-card", include_in_schema=False)
     def get_rate_card(authorization: str | None = Header(default=None)):
-        credential = token_parser(authorization)
-
-        def _auth() -> None:
-            with uow_factory() as u:
-                u.identity.authenticate(hashlib.sha256(credential.encode()).hexdigest())
-
-        run(_auth)
+        authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="billing:read",
+        )
         return JSONResponse(
             {
                 "skus_microcredits_per_gpu_hour": load_rate_card(),
@@ -275,20 +278,42 @@ def register_billing_report_routes(app, uow_factory, run, token_parser) -> None:
                 {"error": {"code": "InvalidInput", "message": str(exc)}}, status_code=422
             )
 
-        def _load() -> dict[str, Any]:
-            with uow_factory() as u:
-                actor = u.identity.authenticate(hashlib.sha256(credential.encode()).hexdigest())
-                allowed: set[str] | None = None
-                try:
-                    u.identity.require_admin(actor)
-                except Exception:
-                    allowed = {str(p["id"]) for p in u.identity.projects(actor)}
-                tid = actor.tenant_id
-            return generate_monthly_chargeback(
-                uow_factory, tenant_id=tid, month=target_month, allowed_project_ids=allowed
+        key_store = getattr(app.state, "api_key_store", None)
+        if credential.startswith("gp_sk_") and key_store is not None:
+            tid_str, _owner = authenticate_actor_or_api_key(
+                uow_factory,
+                run,
+                token_parser,
+                authorization,
+                api_key_store=key_store,
+                required_scope="billing:read",
             )
+            rec = key_store.verify(credential, required_scope="billing:read")
+            allowed_from_key = {rec.project_id} if rec and rec.project_id else None
+            report = run(
+                lambda: generate_monthly_chargeback(
+                    uow_factory,
+                    tenant_id=UUID(tid_str),
+                    month=target_month,
+                    allowed_project_ids=allowed_from_key,
+                )
+            )
+        else:
 
-        report = run(_load)
+            def _load() -> dict[str, Any]:
+                with uow_factory() as u:
+                    actor = u.identity.authenticate(hashlib.sha256(credential.encode()).hexdigest())
+                    allowed: set[str] | None = None
+                    try:
+                        u.identity.require_admin(actor)
+                    except Exception:
+                        allowed = {str(p["id"]) for p in u.identity.projects(actor)}
+                    tid = actor.tenant_id
+                return generate_monthly_chargeback(
+                    uow_factory, tenant_id=tid, month=target_month, allowed_project_ids=allowed
+                )
+
+            report = run(_load)
         if fmt == "csv":
             csv_body = format_chargeback_csv(report)
             return PlainTextResponse(

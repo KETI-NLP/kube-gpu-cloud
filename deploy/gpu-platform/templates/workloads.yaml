@@ -99,7 +99,9 @@ spec:
             - name: OTEL_EXPORTER_OTLP_ENDPOINT
               value: {{ $.Values.controlPlane.api.tracing.otlpEndpoint | quote }}
             {{- end }}
-            {{- if and $.Values.controlPlane.api.uiOidc.issuer $.Values.controlPlane.api.uiOidc.clientId }}
+            - name: GPU_PLATFORM_UI_ENABLED
+              value: {{ $.Values.controlPlane.api.ui.enabled | quote }}
+            {{- if and $.Values.controlPlane.api.ui.enabled $.Values.controlPlane.api.uiOidc.issuer $.Values.controlPlane.api.uiOidc.clientId }}
             - name: GPU_PLATFORM_UI_OIDC_ISSUER
               value: {{ $.Values.controlPlane.api.uiOidc.issuer | quote }}
             - name: GPU_PLATFORM_UI_OIDC_CLIENT_ID
@@ -133,10 +135,20 @@ spec:
               value: {{ $.Values.controlPlane.api.security.allowedRegistries | quote }}
             - name: GPU_PLATFORM_PII_GUARDRAIL_MODE
               value: {{ $.Values.controlPlane.api.security.piiGuardrailMode | quote }}
+            - name: GPU_PLATFORM_ENFORCE_IMAGE_POLICY
+              value: {{ $.Values.controlPlane.api.security.enforceImagePolicy | quote }}
+            - name: GPU_PLATFORM_TRUST_PROXY_HEADERS
+              value: {{ $.Values.controlPlane.api.security.trustProxyHeaders | quote }}
             {{- if $.Values.controlPlane.api.security.adminAllowedCidrs }}
             - name: GPU_PLATFORM_ADMIN_ALLOWED_CIDRS
               value: {{ $.Values.controlPlane.api.security.adminAllowedCidrs | quote }}
             {{- end }}
+            {{- if $.Values.controlPlane.api.stateStore.url }}
+            - name: GPU_PLATFORM_STATE_STORE_URL
+              value: {{ $.Values.controlPlane.api.stateStore.url | quote }}
+            {{- end }}
+            - name: GPU_PLATFORM_AUTO_INIT_EXTENSIONS
+              value: {{ $.Values.controlPlane.api.stateStore.autoInitPostgres | quote }}
           ports:
             - name: https
               containerPort: {{ $.Values.controlPlane.api.port }}

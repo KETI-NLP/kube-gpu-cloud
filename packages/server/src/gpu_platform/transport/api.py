@@ -30,6 +30,7 @@ from gpu_platform.application.mig_fractional import register_mig_routes
 from gpu_platform.application.ops_hub import register_ops_hub_routes
 from gpu_platform.application.security_guardrails import register_security_guardrail_routes
 from gpu_platform.application.service import Service
+from gpu_platform.application.state_store import PlatformStateStore, resolve_state_store
 from gpu_platform.application.topology_cache import register_topology_cache_routes
 from gpu_platform.application.workspaces import WorkspaceManager, register_workspace_routes
 from gpu_platform.domain.models import Problem
@@ -44,6 +45,7 @@ from gpu_platform.transport.checkpoints import register_checkpoints
 from gpu_platform.transport.cluster_access import register_cluster_access
 from gpu_platform.transport.credits import register_credits
 from gpu_platform.transport.dashboard import register_dashboard_route
+from gpu_platform.transport.enforcement import PolicyEnforcementMiddleware
 from gpu_platform.transport.execution_objects import register_execution_objects
 from gpu_platform.transport.inventory import register_inventory
 from gpu_platform.transport.investigations import register_investigations
@@ -240,6 +242,10 @@ def create_app(
     autopilot_controller: AutopilotController | None = None,
     api_key_store: ScopedApiKeyStore | None = None,
     pii_guardrail_mode: str | None = None,
+    ui_enabled: bool | None = None,
+    state_store: PlatformStateStore | None = None,
+    enforce_image_policy: bool | None = None,
+    operator_allowed_cidrs: str | None = None,
 ) -> FastAPI:
     if profile not in {"local", "pilot"} or len(cursor_secret) < 32:
         raise RuntimeError("Explicit supported profile and cursor key >=32 required")
@@ -260,14 +266,23 @@ def create_app(
     metrics_registry = MetricsRegistry()
     active_limiter = default_rate_limiter() if rate_limiter is None else rate_limiter
     active_exporter = OtlpSpanExporter() if span_exporter is None else span_exporter
+    active_state_store = (
+        state_store if state_store is not None else resolve_state_store(service.uow)
+    )
     app.state.metrics_registry = metrics_registry
     app.state.span_exporter = active_exporter
+    app.state.state_store = active_state_store
     app.add_middleware(BodyLimit, incident_pre_native_limit=MAX_REQUEST_BYTES)
     app.add_middleware(PrivateHeaders)
     app.add_middleware(RequestCredential)
+    app.add_middleware(
+        PolicyEnforcementMiddleware,
+        operator_cidrs=operator_allowed_cidrs,
+        enforce_image_policy=enforce_image_policy,
+    )
     app.add_middleware(ObservabilityMiddleware, registry=metrics_registry, limiter=active_limiter)
     app.add_middleware(TracingMiddleware, exporter=active_exporter)
-    register_dashboard_route(app)
+    register_dashboard_route(app, enabled=ui_enabled)
 
     @app.exception_handler(Problem)
     async def problem_handler(request, error):
@@ -647,7 +662,9 @@ def create_app(
     register_audit_export_route(app, service, service.uow, run, token)
     register_fair_share_routes(app, service.uow, run, token)
     register_gpu_health_routes(app, service.uow, run, token)
-    key_store = register_api_key_routes(app, service.uow, run, token, store=api_key_store)
+    key_store = register_api_key_routes(
+        app, service.uow, run, token, store=api_key_store, state_store=active_state_store
+    )
     gw = register_openai_gateway_routes(
         app,
         service,
@@ -657,8 +674,11 @@ def create_app(
         metrics_registry=metrics_registry,
         api_key_store=key_store,
         guardrail_mode=pii_guardrail_mode,
+        state_store=active_state_store,
     )
-    ws_mgr = register_workspace_routes(app, service.uow, run, token, manager=workspace_manager)
+    ws_mgr = register_workspace_routes(
+        app, service.uow, run, token, manager=workspace_manager, state_store=active_state_store
+    )
     register_billing_report_routes(app, service.uow, run, token)
     ap = (
         autopilot_controller
@@ -672,10 +692,24 @@ def create_app(
     )
     register_autopilot_routes(app, service.uow, run, token, controller=ap)
     register_mig_routes(app, service.uow, run, token, metrics_registry=metrics_registry)
-    register_topology_cache_routes(app, service.uow, run, token, metrics_registry=metrics_registry)
+    register_ops_hub_routes(
+        app,
+        service.uow,
+        run,
+        token,
+        state_store=active_state_store,
+        metrics_registry=metrics_registry,
+    )
+    register_topology_cache_routes(
+        app,
+        service.uow,
+        run,
+        token,
+        state_store=active_state_store,
+        metrics_registry=metrics_registry,
+    )
     register_fleet_broker_routes(app, service.uow, run, token, metrics_registry=metrics_registry)
     register_security_guardrail_routes(app, service.uow, run, token)
     register_finops_slo_routes(app, service.uow, run, token, metrics_registry=metrics_registry)
-    register_ops_hub_routes(app, service.uow, run, token)
     register_blueprint_routes(app, service.uow, run, token)
     return app

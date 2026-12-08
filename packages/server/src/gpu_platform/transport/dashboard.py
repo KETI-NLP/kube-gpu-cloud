@@ -711,7 +711,20 @@ def _dashboard_csp() -> str:
     )
 
 
-def register_dashboard_route(app) -> None:
+def is_ui_enabled(explicit: bool | None = None) -> bool:
+    """Return whether the browser Web Console (/ui) is enabled (set GPU_PLATFORM_UI_ENABLED=false for headless API/CLI mode)."""
+    if explicit is not None:
+        return bool(explicit)
+    raw = os.environ.get("GPU_PLATFORM_UI_ENABLED", "true").strip().lower()
+    return raw not in {"false", "0", "no", "off"}
+
+
+def register_dashboard_route(app, *, enabled: bool | None = None) -> bool:
+    active = is_ui_enabled(enabled)
+    app.state.ui_enabled = active
+    if not active:
+        return False
+
     @app.get("/ui/auth/config", include_in_schema=False)
     async def dashboard_auth_config():
         return JSONResponse(_ui_oidc_config(), headers={"Cache-Control": "no-store"})
@@ -726,3 +739,5 @@ def register_dashboard_route(app) -> None:
                 "Cache-Control": "no-store",
             },
         )
+
+    return True

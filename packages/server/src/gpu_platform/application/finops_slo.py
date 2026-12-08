@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import hashlib
 from typing import Any
 
 from fastapi import Header, Request
@@ -10,6 +9,7 @@ from fastapi.responses import JSONResponse
 
 from gpu_platform.application.billing_reports import load_rate_card
 from gpu_platform.application.mig_fractional import MIG_PROFILES
+from gpu_platform.transport.enforcement import authenticate_actor_or_api_key
 
 
 def analyze_gpu_efficiency(samples: list[dict[str, Any]]) -> dict[str, Any]:
@@ -124,13 +124,14 @@ def compute_slo_report(
 
 def register_finops_slo_routes(app, uow_factory, run, token_parser, *, metrics_registry) -> None:
     def _auth(authorization: str | None) -> None:
-        credential = token_parser(authorization)
-
-        def _check() -> None:
-            with uow_factory() as u:
-                u.identity.authenticate(hashlib.sha256(credential.encode()).hexdigest())
-
-        run(_check)
+        authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="monitoring:read",
+        )
 
     @app.post("/api/v1/finops/efficiency", include_in_schema=False)
     async def finops_efficiency(request: Request, authorization: str | None = Header(default=None)):

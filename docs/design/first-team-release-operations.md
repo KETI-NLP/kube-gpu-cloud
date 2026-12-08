@@ -24,7 +24,7 @@
 ### 1.3 검증된 실환경 컨테이너 이미지 다이제스트 (2026-12-07)
 | 컴포넌트 | 네임스페이스 | 이미지 및 다이제스트 |
 |---|---|---|
-| Control API / Worker / Scope Worker (`v1.4.0`) | `gpu-platform-pilot-release-v0829-r2` | `127.0.0.1:31547/gpu-platform/pilot-runtime@sha256:ceda9f90e3d1e1764b262449f85b6ec1290d32a11a43ccac357aefde424fb974` (`release.json` `sha256:149240fb3bbce68cac6733e5d4652aef4a1237f8b311a3f8aabe698fa857c16a`, CAS 롤아웃 영수증 `f3f9b19788c71b4cab47b64ddba719f7137d97af6da61d655463b6048a39b907`; 직전 `v1.3.0` `sha256:341a305c...`) |
+| Control API / Worker / Scope Worker (`v1.5.0`) | `gpu-platform-pilot-release-v0829-r2` | `127.0.0.1:31547/gpu-platform/pilot-runtime@sha256:df2d06eee4be1e3c0ac2b1bf521f9b9c6f303f62ddfece258800fdd50bfff5ea` (`release.json` `sha256:7af516bd9d4a62f41119890f5c52eb3520e3118b7ad594a35e27ee5bf28c8a21`, CAS 롤아웃 영수증 `4697692a7c603c935847084da8358a490bf8988b3eeabe5221c3b899efbdd772`, `platform_ext.kv_records` PostgreSQL 영속화 활성; 직전 `v1.4.0` `sha256:ceda9f90...`) |
 | Pilot OIDC Issuer | `gpu-platform-pilot-release-v0829-r2` | `docker.io/library/gpu-platform-pilot-runtime:local-v0829-operating-ceaac8780d3a` (`sha256:d87aaa67dabfc7c95638880599953053cb85282cf866c4f4b5d93e5d6a021cb8`) |
 | PostgreSQL 16 | `gpu-platform-pilot-release-v0829-r2` | `docker.io/library/postgres:16-alpine` (`sha256:fff3594bf464bea0f502788874403882d8bbbe618b3250f8649e7e42fd118020`) |
 | Serving Gateway / User Serving Worker | `gpu-platform-serving-gateway-v0829-r2` | `docker.io/library/gpu-platform-pilot-runtime:local-v0829-terminal-loss-67e6b3277a95` (`sha256:f4005f7c46327377e00556e0e982f467c0870728a0e92b937cb446da884bf3d2`) |
