@@ -381,3 +381,50 @@ class GpuCloud:
             "/api/v1/scheduler/simulate",
             json={"algorithms": algorithms, "cluster_nodes": cluster_nodes},
         )
+
+    def route_pd_disaggregated(self, payload: dict[str, Any]) -> dict[str, Any]:
+        return self._client.request("POST", "/api/v1/serving/route-pd", json=payload)
+
+    def autoscale_slo(self, payload: dict[str, Any]) -> dict[str, Any]:
+        return self._client.request("POST", "/api/v1/serving/autoscale-slo", json=payload)
+
+    def semantic_cache_put(
+        self, *, model: str, prompt: str, response_text: str, estimated_microcredits: int = 50
+    ) -> dict[str, Any]:
+        return self._client.request(
+            "POST",
+            "/api/v1/serving/semantic-cache/put",
+            json={
+                "model": model,
+                "prompt": prompt,
+                "response_text": response_text,
+                "estimated_microcredits": estimated_microcredits,
+            },
+        )
+
+    def semantic_cache_lookup(
+        self, *, model: str, prompt: str, threshold: float = 0.72
+    ) -> dict[str, Any]:
+        return self._client.request(
+            "POST",
+            "/api/v1/serving/semantic-cache/lookup",
+            json={"model": model, "prompt": prompt, "threshold": threshold},
+        )
+
+    def plan_3d_parallel(self, spec: dict[str, Any]) -> dict[str, Any]:
+        return self._client.request("POST", "/api/v1/training/plan-3d-parallel", json=spec)
+
+    def optimize_goodput(self, spec: dict[str, Any]) -> dict[str, Any]:
+        return self._client.request("POST", "/api/v1/training/goodput-scale", json=spec)
+
+    def young_daly_checkpoint(self, spec: dict[str, Any]) -> dict[str, Any]:
+        return self._client.request("POST", "/api/v1/training/checkpoint-interval", json=spec)
+
+    def optimize_temporal_shift(self, spec: dict[str, Any]) -> dict[str, Any]:
+        return self._client.request("POST", "/api/v1/finops/temporal-shift", json=spec)
+
+    def optimize_spot_arbitrage(self, spec: dict[str, Any]) -> dict[str, Any]:
+        return self._client.request("POST", "/api/v1/finops/spot-arbitrage", json=spec)
+
+    def detect_drift(self, spec: dict[str, Any]) -> dict[str, Any]:
+        return self._client.request("POST", "/api/v1/telemetry/detect-drift", json=spec)

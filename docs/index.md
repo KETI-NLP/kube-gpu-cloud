@@ -1,9 +1,10 @@
 # Kube GPU Cloud 문서 포털
 
-**Kube GPU Cloud** (`KETI-NLP/kube-gpu-cloud`, `v2.4.0`) 공식 문서에 오신 것을 환영합니다.  
+**Kube GPU Cloud** (`KETI-NLP/kube-gpu-cloud`, `v2.5.0`) 공식 문서에 오신 것을 환영합니다.  
 역할에 맞는 가이드를 선택해 시작하세요.
 
-- **NEW (`v2.4.0`)**: [지능형 스케줄러 10종(EASY Backfill·Tiresias·Deadline EDF·Gavel·Multifactor·What-If 시뮬레이터) & 하이브리드 IAM(7 프리셋 역할 + AWS 스타일 커스텀 정책·4-Eyes·Permission Boundary)](guide/iam-and-scheduler.md) ([v2.4.0 릴리스 노트](releases/v2.4.0.md))
+- **NEW (`v2.5.0`)**: [AI 시스템 SOTA 알고리즘 9종 — P/D 분리·KV-Cache 라우팅, 시맨틱 캐시, Holt SLO 오토스케일러, 자동 3D 병렬화(`TP×PP×DP+ZeRO`), Pollux Goodput, Young-Daly 체크포인트, 시계열 전기요금/탄소 시프팅, 스팟 차익거래, CUSUM/MAD 사전 장애 탐지](releases/v2.5.0.md)
+- **스케줄러 & IAM (`v2.4.0`)**: [지능형 스케줄러 10종 & 하이브리드 IAM(7 프리셋 역할 + AWS 스타일 정책·4-Eyes·Permission Boundary)](guide/iam-and-scheduler.md)
 - **GPU 없이 3분 로컬 체험**: 저장소 루트에서 `docker compose -f docker-compose.demo.yml up --build` 실행 후 `http://localhost:8000/ui` 접속 ([v2.2.0 릴리스 노트](releases/v2.2.0.md))
 - **처음 써보기 (5분 완성)**: [5분 퀵스타트](guide/quickstart.md)
 - **v2.1–v2.2 고급 기능**: [OpenAI 캐시/폴백/Batch/Canary·GitOps Operator·병목 프로파일러·MCP 서버·SOC2 번들·탄소 FinOps·`GpuCloud` SDK](guide/v2-1-advanced.md)

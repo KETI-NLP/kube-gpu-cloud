@@ -150,6 +150,60 @@ MCP_TOOLS: list[dict[str, Any]] = [
             },
         },
     },
+    {
+        "name": "gpu_plan_3d_parallel",
+        "description": "Compute OOM-safe optimal (TP, PP, DP, ZeRO stage, activation checkpointing) and MFU for LLM training.",
+        "inputSchema": {
+            "type": "object",
+            "required": ["model_params_b"],
+            "properties": {
+                "model_params_b": {"type": "number"},
+                "nodes": {"type": "integer", "default": 1},
+                "gpus_per_node": {"type": "integer", "default": 8},
+                "gpu_sku": {"type": "string", "default": "NVIDIA-H100-80GB"},
+                "precision": {"type": "string", "default": "bf16"},
+            },
+        },
+    },
+    {
+        "name": "gpu_young_daly_checkpoint",
+        "description": "Calculate mathematically optimal Young-Daly checkpoint interval from write time and MTBF/preemption rate.",
+        "inputSchema": {
+            "type": "object",
+            "required": ["checkpoint_write_minutes"],
+            "properties": {
+                "checkpoint_write_minutes": {"type": "number"},
+                "mtbf_hours": {"type": "number"},
+                "hourly_preemption_rate": {"type": "number"},
+            },
+        },
+    },
+    {
+        "name": "gpu_temporal_shift",
+        "description": "Optimize batch/training execution hours before a deadline against hourly electricity tariffs and grid CO2e.",
+        "inputSchema": {
+            "type": "object",
+            "required": ["duration_hours", "deadline_hours"],
+            "properties": {
+                "duration_hours": {"type": "integer"},
+                "deadline_hours": {"type": "integer"},
+                "gpus": {"type": "integer", "default": 4},
+                "carbon_weight": {"type": "number", "default": 0.5},
+            },
+        },
+    },
+    {
+        "name": "gpu_detect_drift",
+        "description": "Run CUSUM + Robust MAD Z-Score pre-failure thermal/NCCL drift or training loss spike detection.",
+        "inputSchema": {
+            "type": "object",
+            "required": ["values"],
+            "properties": {
+                "metric_name": {"type": "string", "default": "gpu_temp_c"},
+                "values": {"type": "array", "items": {"type": "number"}},
+            },
+        },
+    },
 ]
 
 
@@ -220,6 +274,14 @@ class GpuCloudMcpServer:
                 resource=str(arguments.get("resource", "*")),
                 context=dict(arguments.get("context") or {}),
             )
+        if name == "gpu_plan_3d_parallel":
+            return self._sdk.plan_3d_parallel(arguments)
+        if name == "gpu_young_daly_checkpoint":
+            return self._sdk.young_daly_checkpoint(arguments)
+        if name == "gpu_temporal_shift":
+            return self._sdk.optimize_temporal_shift(arguments)
+        if name == "gpu_detect_drift":
+            return self._sdk.detect_drift(arguments)
         raise ValueError(f"Unknown MCP tool '{name}'")
 
     def handle_request(self, message: dict[str, Any]) -> dict[str, Any] | None:
@@ -236,7 +298,7 @@ class GpuCloudMcpServer:
                 "result": {
                     "protocolVersion": MCP_PROTOCOL_VERSION,
                     "capabilities": {"tools": {}},
-                    "serverInfo": {"name": "kube-gpu-cloud-mcp", "version": "2.4.0"},
+                    "serverInfo": {"name": "kube-gpu-cloud-mcp", "version": "2.5.0"},
                 },
             }
         if method == "tools/list":

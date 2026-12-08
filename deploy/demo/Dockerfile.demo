@@ -16,6 +16,6 @@ RUN pip install --no-cache-dir \
 EXPOSE 8000
 
 ENV GPU_PLATFORM_UI_ENABLED=true
-ENV GPU_PLATFORM_RELEASE_VERSION=v2.4.0
+ENV GPU_PLATFORM_RELEASE_VERSION=v2.5.0
 
 CMD ["python", "/app/start_demo.py"]

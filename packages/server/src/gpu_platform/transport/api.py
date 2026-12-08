@@ -29,6 +29,7 @@ from gpu_platform.application.cluster_sessions import validate_cluster_signers
 from gpu_platform.application.compliance_netpol import register_compliance_netpol_routes
 from gpu_platform.application.credits import CreditService
 from gpu_platform.application.fair_share import register_fair_share_routes
+from gpu_platform.application.finops_and_drift import register_finops_drift_routes
 from gpu_platform.application.finops_slo import register_finops_slo_routes
 from gpu_platform.application.fleet_broker import register_fleet_broker_routes
 from gpu_platform.application.gitops_operator import register_gitops_operator_routes
@@ -40,10 +41,12 @@ from gpu_platform.application.org_teams import register_org_team_routes
 from gpu_platform.application.scheduling_policy import register_scheduling_policy_routes
 from gpu_platform.application.security_guardrails import register_security_guardrail_routes
 from gpu_platform.application.service import Service
+from gpu_platform.application.serving_intelligence import register_serving_intelligence_routes
 from gpu_platform.application.state_store import PlatformStateStore, resolve_state_store
 from gpu_platform.application.sweeps_elastic import register_sweep_elastic_routes
 from gpu_platform.application.telemetry_anomaly import register_telemetry_anomaly_routes
 from gpu_platform.application.topology_cache import register_topology_cache_routes
+from gpu_platform.application.training_algorithms import register_training_algorithm_routes
 from gpu_platform.application.workflows_dag import register_workflow_dag_routes
 from gpu_platform.application.workspaces import WorkspaceManager, register_workspace_routes
 from gpu_platform.domain.models import Problem
@@ -786,4 +789,14 @@ def create_app(
         state_store=active_state_store,
         metrics_registry=metrics_registry,
     )
+    register_serving_intelligence_routes(
+        app,
+        service.uow,
+        run,
+        token,
+        state_store=active_state_store,
+        metrics_registry=metrics_registry,
+    )
+    register_training_algorithm_routes(app, service.uow, run, token)
+    register_finops_drift_routes(app, service.uow, run, token, metrics_registry=metrics_registry)
     return app

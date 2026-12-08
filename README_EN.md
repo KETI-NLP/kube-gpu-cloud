@@ -2,7 +2,7 @@
 
 > **[한국어 문서 (Korean README)](README.md)** · **[Documentation Portal (GitHub Pages)](https://keti-nlp.github.io/kube-gpu-cloud/)**
 
-[![Release](https://img.shields.io/badge/release-v2.4.0-blue)](docs/releases/v2.4.0.md)
+[![Release](https://img.shields.io/badge/release-v2.5.0-blue)](docs/releases/v2.5.0.md)
 [![CI Quality](https://github.com/KETI-NLP/kube-gpu-cloud/actions/workflows/ci-quality.yml/badge.svg)](https://github.com/KETI-NLP/kube-gpu-cloud/actions/workflows/ci-quality.yml)
 [![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-009688)](https://keti-nlp.github.io/kube-gpu-cloud/)
 [![Kubernetes](https://img.shields.io/badge/kubernetes-%3E%3D1.34%20(DRA)-326CE5)](docs/architecture/overview.md)
@@ -19,6 +19,7 @@ It transforms on-premise and hybrid Kubernetes GPU clusters into a multi-tenant 
 - **Headless-First (Optional Browser UI)**: Disable `/ui` completely (`GPU_PLATFORM_UI_ENABLED=false`) for zero-HTML CLI/API-only deployments, or enable the built-in zero-dependency Web Console with OIDC PKCE SSO.
 - **Drop-In OpenAI Gateway Pro**: `/v1/chat/completions`, `/v1/embeddings`, **50%-discounted asynchronous `/v1/batches`**, Prefix-Cache Rendezvous routing, Multi-Tenant LoRA (`base:adapter`), **distributed Redis cross-replica Prompt Response Caching & Per-Key RPM/TPM quotas**, **Canary/Shadow A-B Model Routing**, Model Fallback Chains, Scale-to-Zero, and PII/Secret Guardrails.
 - **Autonomous GitOps, Diagnostics & AI-Agent Control**: Live GitOps CRD Reconciler (`GpuWorkspace`, `GpuReservation`, `ModelArtifact`), **GPU Micro-Profiling Bottleneck Auto-Diagnostics** (DataLoader I/O vs NCCL vs VRAM), **Zero-Dependency JSON-RPC 2.0 MCP Server** (`gpuctl mcp-serve`) for Claude/Gemini/Cursor, Authenticated Workspace Reverse Proxy (`/workspaces/{id}/proxy/`), **3-Minute Zero-GPU Local Sandbox** (`docker compose -f docker-compose.demo.yml up --build`), and LangChain / ExperimentTracker ecosystem adapters.
+- **Paper-Grade AI Systems Algorithms (`v2.5.0`)**: **KV-Cache Pressure + Prefix + P/D Disaggregated Routing (DistServe/Splitwise)**, **Multilingual Semantic Prompt Similarity Cache**, **TTFT/TPOT Holt Predictive Autoscaler**, **Auto 3D Parallelism (`TP×PP×DP+ZeRO`) VRAM/MFU Planner**, **Pollux Goodput Elastic Scaler**, **Young-Daly Optimal Checkpoint Interval**, **Carbon & TOU Tariff Temporal Shifting**, **SkyPilot Expected-Cost Spot Arbitrage**, and **CUSUM/MAD Pre-Failure Drift & Loss-Spike Detection**.
 - **Intelligent Pluggable Scheduler & Hybrid IAM (`v2.4.0`)**: 10 scheduling algorithms (`FIFO`, `Priority`, `DRF`, `Fair-Share Decay`, `SJF Fast-Lane`, **`EASY Backfill`**, **`Tiresias 2D-LAS`**, **`Deadline EDF`**, **`Gavel Heterogeneity Affinity`**, **`Multifactor`**) + **What-If Policy Simulator**; **Slurm-Style Partitions**; **Scoped Preemption (`spot → borrowed → own_team → cross_team`)**; **4-Eyes Self-Approval Protection**; and **Hybrid IAM (7 Preset Managed Roles + AWS-Style Custom Policies with `Explicit Deny > Allow > Default Deny`, ABAC & Permission Boundaries)**.
 - **Maximize Cluster GPU Utilization**: Hierarchical Fair-Share borrow/reclaim, Advance GPU Calendar Reservations, NVIDIA MIG/MPS slicing, NVLink/InfiniBand/Model-Cache Gang placement, Hyperparameter Sweeps with Median Early-Stopping, Idle GPU Backfill, and Elastic Training scaling.
 - **Enterprise FinOps & Carbon Sustainability**: Dynamic GPU SKU/Off-Peak/Spot/MIG Rate Cards, Monthly Chargeback CSV/JSON, MIG Right-Sizing Advisor, Cost-Spike & Zombie-GPU Circuit Breakers, and Regional Carbon/Energy (`kWh`, `kgCO2e`) FinOps reporting.
@@ -73,7 +74,7 @@ gpuctl cluster preflight --kubeconfig ~/.kube/config --write-values cluster-valu
 helm install kube-gpu-cloud deploy/gpu-platform \
   -n gpu-platform --create-namespace \
   -f cluster-values.json \
-  --set image.tag=v2.4.0 \
+  --set image.tag=v2.5.0 \
   --set controlPlane.api.ui.enabled=true   # Set false for Headless API/CLI-only mode
 ```
 
@@ -86,4 +87,4 @@ helm install kube-gpu-cloud deploy/gpu-platform \
 - **References**: [`gpuctl` CLI](docs/reference/cli-reference.md) · [REST & OpenAI API](docs/reference/api-reference.md) · [Environment & Helm Config](docs/reference/configuration.md)
 - **GitOps CRDs**: [CRDs (`platform.keti-nlp.io/v1alpha1`)](deploy/gpu-platform/crds/gpu-platform-crds.yaml) · [ArgoCD/Flux Sample](deploy/gpu-platform/examples/gitops-sample.yaml)
 - **Zero-GPU Sandbox**: [docker-compose.demo.yml](docker-compose.demo.yml) (`docker compose -f docker-compose.demo.yml up --build`)
-- **Releases**: [v2.4.0](docs/releases/v2.4.0.md) · [v2.3.0](docs/releases/v2.3.0.md) · [v2.2.0](docs/releases/v2.2.0.md) · [v2.1.0](docs/releases/v2.1.0.md) · [v2.0.0](docs/releases/v2.0.0.md) · [v1.5.0](docs/releases/v1.5.0.md) · [v1.4.0](docs/releases/v1.4.0.md) · [v1.3.0](docs/releases/v1.3.0.md) · [v1.2.0](docs/releases/v1.2.0.md) · [v1.1.0](docs/releases/v1.1.0.md) · [v1.0.0](docs/releases/v1.0.0.md)
+- **Releases**: [v2.5.0](docs/releases/v2.5.0.md) · [v2.4.0](docs/releases/v2.4.0.md) · [v2.3.0](docs/releases/v2.3.0.md) · [v2.2.0](docs/releases/v2.2.0.md) · [v2.1.0](docs/releases/v2.1.0.md) · [v2.0.0](docs/releases/v2.0.0.md) · [v1.5.0](docs/releases/v1.5.0.md) · [v1.4.0](docs/releases/v1.4.0.md) · [v1.3.0](docs/releases/v1.3.0.md) · [v1.2.0](docs/releases/v1.2.0.md) · [v1.1.0](docs/releases/v1.1.0.md) · [v1.0.0](docs/releases/v1.0.0.md)

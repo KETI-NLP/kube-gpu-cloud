@@ -2,7 +2,7 @@
 
 > **[English README](README_EN.md)** · **[Documentation Portal (GitHub Pages)](https://keti-nlp.github.io/kube-gpu-cloud/)**
 
-[![Release](https://img.shields.io/badge/release-v2.4.0-blue)](docs/releases/v2.4.0.md)
+[![Release](https://img.shields.io/badge/release-v2.5.0-blue)](docs/releases/v2.5.0.md)
 [![CI Quality](https://github.com/KETI-NLP/kube-gpu-cloud/actions/workflows/ci-quality.yml/badge.svg)](https://github.com/KETI-NLP/kube-gpu-cloud/actions/workflows/ci-quality.yml)
 [![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-009688)](https://keti-nlp.github.io/kube-gpu-cloud/)
 [![Kubernetes](https://img.shields.io/badge/kubernetes-%3E%3D1.34%20(DRA)-326CE5)](docs/architecture/overview.md)
@@ -126,9 +126,11 @@ helm install kube-gpu-cloud deploy/gpu-platform \
 
 ---
 
-## 핵심 기능 한눈에 보기 (`v2.4.0`)
+## 핵심 기능 한눈에 보기 (`v2.5.0`)
 
 | 영역 | 주요 기능 |
+|---|---|
+| **AI 시스템 SOTA 알고리즘** | **P/D 분리·KV-Cache 압력 라우팅(DistServe)**, **한/영 시맨틱 프롬프트 유사도 캐시**, **TTFT/TPOT Holt 예측 오토스케일러**, **자동 3D 병렬화(`TP×PP×DP+ZeRO`) VRAM/MFU 플래너**, **Pollux Goodput 탄력 스케일러**, **Young-Daly 최적 체크포인트 주기**, **시간대별 전기요금·탄소 Temporal Shifting**, **SkyPilot 기대 비용 스팟 차익거래**, **CUSUM/MAD 사전 장애·Loss Spike 탐지기** |
 |---|---|
 | **지능형 스케줄링 & 워크플로** | **10종 선택형 스케줄링 알고리즘(`FIFO`/`Priority`/`DRF`/`Fair-Share Decay`/`SJF Fast-Lane`/`EASY Backfill`/`Tiresias 2D-LAS`/`Deadline EDF`/`Gavel 이기종 친화도`/`Multifactor`) + What-If 시뮬레이터**, **Slurm 스타일 Partition(큐)**, **긴급 큐 점프(Expedite + 월간 패스)**, **단계적 선점(`spot→borrowed→own_team→cross_team`) → 체크포인트 자동 재개**, **4-Eyes 자가 승인 차단 & 1-클릭 Replay**, **DAG 파이프라인(OOM 자동 복구)**, **Job Array(`0-99%8`)**, GPU 디프래그·쿼터 대여·노드 번인/스트래글러 검증 |
 | **하이브리드 IAM & 보안** | **7개 프리셋 Managed Role + AWS 스타일 커스텀 정책(`Explicit Deny > Allow > Default Deny`, ABAC 조건, Permission Boundary, 권한 상승 방지)**, Zero-SSH, Scoped API Keys(`gp_sk_...`), CIDR IP Allowlist, 이미지 공급망 게이트(`@sha256`), 동적 `NetworkPolicy` + Confidential GPU, SIEM 감사 해시체인 & 1-클릭 SOC2/ISO27001 번들 |
@@ -162,5 +164,5 @@ helm install kube-gpu-cloud deploy/gpu-platform \
 - [환경 변수 & Helm 설정 레퍼런스](docs/reference/configuration.md)
 
 ### 릴리스 노트 & 엔지니어링 기록
-- **릴리스 노트**: [v2.4.0](docs/releases/v2.4.0.md) · [v2.3.0](docs/releases/v2.3.0.md) · [v2.2.0](docs/releases/v2.2.0.md) · [v2.1.0](docs/releases/v2.1.0.md) · [v2.0.0](docs/releases/v2.0.0.md) · [v1.5.0](docs/releases/v1.5.0.md) · [v1.4.0](docs/releases/v1.4.0.md) · [v1.3.0](docs/releases/v1.3.0.md) · [v1.2.0](docs/releases/v1.2.0.md) · [v1.1.0](docs/releases/v1.1.0.md) · [v1.0.0](docs/releases/v1.0.0.md)
+- **릴리스 노트**: [v2.5.0](docs/releases/v2.5.0.md) · [v2.4.0](docs/releases/v2.4.0.md) · [v2.3.0](docs/releases/v2.3.0.md) · [v2.2.0](docs/releases/v2.2.0.md) · [v2.1.0](docs/releases/v2.1.0.md) · [v2.0.0](docs/releases/v2.0.0.md) · [v1.5.0](docs/releases/v1.5.0.md) · [v1.4.0](docs/releases/v1.4.0.md) · [v1.3.0](docs/releases/v1.3.0.md) · [v1.2.0](docs/releases/v1.2.0.md) · [v1.1.0](docs/releases/v1.1.0.md) · [v1.0.0](docs/releases/v1.0.0.md)
 - **운영 매트릭스 및 개발 상태**: [첫 팀 배포판 운영 가이드](docs/design/first-team-release-operations.md) · [현재 개발 상태](docs/design/status.md) · [이전 개발 이력 아카이브](docs/development-log-archive.md)

@@ -500,7 +500,7 @@ def test_v2_4_sdk_mcp_and_cli_parity(h):
         base_url = f"http://127.0.0.1:{port}"
         with GpuCloud(url=base_url, api_key=h.operator) as sdk:
             ver = sdk.version()
-            assert ver["version"] == "2.4.0"
+            assert ver["version"].startswith("2.")
             for feat in (
                 "hybrid_iam_preset_and_custom_policies",
                 "iam_permission_boundary_and_4_eyes",

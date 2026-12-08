@@ -26,7 +26,7 @@ PROMETHEUS_CONTENT_TYPE = "text/plain; version=0.0.4; charset=utf-8"
 BYPASS_RATE_LIMIT_PATHS = frozenset(
     {"/health/ready", "/metrics", "/ui", "/ui/auth/config", "/version"}
 )
-PLATFORM_VERSION = "2.4.0"
+PLATFORM_VERSION = "2.5.0"
 
 
 def normalize_path(path: str) -> str:
@@ -65,6 +65,8 @@ class MetricsRegistry:
         self._oom_retries_total: int = 0
         self._iam_denials_total: int = 0
         self._backfill_dispatches_total: int = 0
+        self._semantic_cache_hits_total: int = 0
+        self._drift_alerts_total: int = 0
         self._started_at: float = time.time()
 
     def observe_request(self, method: str, path: str, status: int, duration_s: float) -> None:
@@ -151,6 +153,14 @@ class MetricsRegistry:
     def inc_backfill_dispatches(self) -> None:
         with self._lock:
             self._backfill_dispatches_total += 1
+
+    def inc_semantic_cache_hits(self) -> None:
+        with self._lock:
+            self._semantic_cache_hits_total += 1
+
+    def inc_drift_alerts(self) -> None:
+        with self._lock:
+            self._drift_alerts_total += 1
 
     def slo_snapshot(self) -> dict[str, Any]:
         with self._lock:
@@ -256,6 +266,12 @@ class MetricsRegistry:
                     "# HELP gpu_platform_backfill_dispatches_total Total jobs dispatched via EASY Backfilling without delaying head job.",
                     "# TYPE gpu_platform_backfill_dispatches_total counter",
                     f"gpu_platform_backfill_dispatches_total {self._backfill_dispatches_total}",
+                    "# HELP gpu_platform_semantic_cache_hits_total Total 0-cost semantic similarity prompt cache hits.",
+                    "# TYPE gpu_platform_semantic_cache_hits_total counter",
+                    f"gpu_platform_semantic_cache_hits_total {self._semantic_cache_hits_total}",
+                    "# HELP gpu_platform_drift_alerts_total Total CUSUM/MAD pre-failure drift or loss spike alerts triggered.",
+                    "# TYPE gpu_platform_drift_alerts_total counter",
+                    f"gpu_platform_drift_alerts_total {self._drift_alerts_total}",
                 ]
             )
 
@@ -651,6 +667,13 @@ def register_observability_routes(
             "slurm_style_partitions_and_scoped_preemption",
             "easy_backfill_tiresias_edf_gavel_multifactor",
             "scheduler_what_if_simulator",
+            "kv_prefix_pd_disaggregated_routing",
+            "semantic_prompt_similarity_cache",
+            "slo_predictive_holt_autoscaler",
+            "auto_3d_parallelism_vram_mfu_planner",
+            "pollux_goodput_and_young_daly_checkpoint",
+            "temporal_carbon_shift_and_spot_arbitrage",
+            "cusum_mad_prefailure_drift_detector",
         ]
         if ui_active:
             features.extend(["interactive_ui_oidc_sso", "blueprint_catalog_ui_allinone"])

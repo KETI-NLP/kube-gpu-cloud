@@ -64,6 +64,10 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
         no_args_is_help=True,
         help="Manage Hybrid IAM preset roles, AWS-style custom policies, bindings & dry-run evaluation.",
     )
+    train_app = typer.Typer(
+        no_args_is_help=True,
+        help="Plan 3D parallelism (TPxPPxDP+ZeRO), Pollux Goodput scaling & Young-Daly checkpoint intervals.",
+    )
 
     app.add_typer(keys_app, name="keys")
     app.add_typer(blueprints_app, name="blueprints")
@@ -84,6 +88,7 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
     app.add_typer(wf_app, name="workflows")
     app.add_typer(opt_app, name="optimizer")
     app.add_typer(iam_app, name="iam")
+    app.add_typer(train_app, name="training")
 
     @app.command(
         "doctor", help="Diagnose API connectivity, TLS, auth/scopes, storage backend, and SLO."
@@ -891,6 +896,70 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
                         "action": action,
                         "resource": resource,
                         "extra_roles": role,
+                    },
+                )
+            )
+
+    # --- Distributed Training Algorithms (3D Parallel, Pollux Goodput, Young-Daly) ---
+    @train_app.command("plan-3d")
+    def train_plan_3d(
+        ctx: typer.Context,
+        params_b: Annotated[float, typer.Option("--params-b")],
+        nodes: Annotated[int, typer.Option()] = 1,
+        gpus_per_node: Annotated[int, typer.Option()] = 8,
+        gpu_sku: Annotated[str, typer.Option()] = "NVIDIA-H100-80GB",
+        precision: Annotated[str, typer.Option()] = "bf16",
+        mode: Annotated[str, typer.Option()] = "full_ft",
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "POST",
+                    "/api/v1/training/plan-3d-parallel",
+                    json={
+                        "model_params_b": params_b,
+                        "nodes": nodes,
+                        "gpus_per_node": gpus_per_node,
+                        "gpu_sku": gpu_sku,
+                        "precision": precision,
+                        "training_mode": mode,
+                    },
+                )
+            )
+
+    @train_app.command("checkpoint-interval")
+    def train_ckpt_interval(
+        ctx: typer.Context,
+        write_minutes: Annotated[float, typer.Option("--write-minutes")],
+        mtbf_hours: Annotated[float, typer.Option("--mtbf-hours")] = 48.0,
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "POST",
+                    "/api/v1/training/checkpoint-interval",
+                    json={"checkpoint_write_minutes": write_minutes, "mtbf_hours": mtbf_hours},
+                )
+            )
+
+    @billing_app.command("temporal-shift")
+    def billing_temporal_shift(
+        ctx: typer.Context,
+        duration_hours: Annotated[int, typer.Option()],
+        deadline_hours: Annotated[int, typer.Option()] = 24,
+        gpus: Annotated[int, typer.Option()] = 4,
+        carbon_weight: Annotated[float, typer.Option()] = 0.5,
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "POST",
+                    "/api/v1/finops/temporal-shift",
+                    json={
+                        "duration_hours": duration_hours,
+                        "deadline_hours": deadline_hours,
+                        "gpus": gpus,
+                        "carbon_weight": carbon_weight,
                     },
                 )
             )
