@@ -1,8 +1,9 @@
 # Kube GPU Cloud 문서 포털
 
-**Kube GPU Cloud** (`KETI-NLP/kube-gpu-cloud`, `v2.2.0`) 공식 문서에 오신 것을 환영합니다.  
+**Kube GPU Cloud** (`KETI-NLP/kube-gpu-cloud`, `v2.3.0`) 공식 문서에 오신 것을 환영합니다.  
 역할에 맞는 가이드를 선택해 시작하세요.
 
+- **NEW (`v2.3.0`)**: [선택형 스케줄링 정책(FIFO/Priority/DRF/Fair-Share Decay/Fast-Lane) · 긴급 큐 점프 & 선점-자동재개 · DAG/Job Array · OOM 자동 복구 · 디프래그/쿼터 대여/번인 검증](releases/v2.3.0.md)
 - **GPU 없이 3분 로컬 체험**: 저장소 루트에서 `docker compose -f docker-compose.demo.yml up --build` 실행 후 `http://localhost:8000/ui` 접속 ([v2.2.0 릴리스 노트](releases/v2.2.0.md))
 - **처음 써보기 (5분 완성)**: [5분 퀵스타트](guide/quickstart.md)
 - **v2.1–v2.2 고급 기능**: [OpenAI 캐시/폴백/Batch/Canary·GitOps Operator·병목 프로파일러·MCP 서버·SOC2 번들·탄소 FinOps·`GpuCloud` SDK](guide/v2-1-advanced.md)

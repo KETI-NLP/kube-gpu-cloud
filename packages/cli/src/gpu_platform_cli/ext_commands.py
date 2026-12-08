@@ -48,6 +48,18 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
     canary_app = typer.Typer(
         no_args_is_help=True, help="Manage Canary / Shadow A-B model traffic rules & evaluations."
     )
+    sched_app = typer.Typer(
+        no_args_is_help=True,
+        help="Configure pluggable scheduling policies, priority queue, expedite, preempt/resume & replay.",
+    )
+    wf_app = typer.Typer(
+        no_args_is_help=True,
+        help="Manage DAG dependency pipelines, OOM auto-mitigation & Slurm-style Job Arrays.",
+    )
+    opt_app = typer.Typer(
+        no_args_is_help=True,
+        help="Run GPU defragmentation planning, team quota lending & node burn-in/straggler checks.",
+    )
 
     app.add_typer(keys_app, name="keys")
     app.add_typer(blueprints_app, name="blueprints")
@@ -64,6 +76,9 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
     app.add_typer(gitops_app, name="gitops")
     app.add_typer(batches_app, name="batches")
     app.add_typer(canary_app, name="canary")
+    app.add_typer(sched_app, name="scheduler")
+    app.add_typer(wf_app, name="workflows")
+    app.add_typer(opt_app, name="optimizer")
 
     @app.command(
         "doctor", help="Diagnose API connectivity, TLS, auth/scopes, storage backend, and SLO."
@@ -666,3 +681,142 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
         token = ctx.obj.get("api_key") or ctx.obj.get("token")
         with GpuCloud(url=url, api_key=token) as sdk:
             GpuCloudMcpServer(sdk).serve_stdio()
+
+    # --- Pluggable Scheduler, Priority Queue, Expedite, Explainer & Replay ---
+    @sched_app.command("policy")
+    def sched_policy(
+        ctx: typer.Context,
+        algorithm: Annotated[str | None, typer.Option()] = None,
+        placement: Annotated[str | None, typer.Option()] = None,
+        preemption: Annotated[bool | None, typer.Option("--preemption/--no-preemption")] = None,
+    ):
+        with connection(ctx) as client:
+            if algorithm is None and placement is None and preemption is None:
+                emit(client.request("GET", "/api/v1/scheduler/policy"))
+            else:
+                payload: dict[str, object] = {}
+                if algorithm is not None:
+                    payload["algorithm"] = algorithm
+                if placement is not None:
+                    payload["placement_strategy"] = placement
+                if preemption is not None:
+                    payload["preemption_enabled"] = preemption
+                emit(client.request("PUT", "/api/v1/scheduler/policy", json=payload))
+
+    @sched_app.command("queue")
+    def sched_queue(ctx: typer.Context, total_gpus: Annotated[int, typer.Option()] = 8):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "GET", "/api/v1/scheduler/queue", params={"cluster_total_gpus": total_gpus}
+                )
+            )
+
+    @sched_app.command("submit")
+    def sched_submit(
+        ctx: typer.Context,
+        name: Annotated[str, typer.Option()],
+        gpus: Annotated[int, typer.Option(min=1)] = 1,
+        priority: Annotated[str, typer.Option()] = "normal",
+        team: Annotated[str, typer.Option()] = "default",
+        minutes: Annotated[float, typer.Option()] = 60.0,
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "POST",
+                    "/api/v1/scheduler/jobs",
+                    json={
+                        "name": name,
+                        "gpus": gpus,
+                        "priority_tier": priority,
+                        "team_id": team,
+                        "estimated_minutes": minutes,
+                    },
+                )
+            )
+
+    @sched_app.command("expedite")
+    def sched_expedite(
+        ctx: typer.Context,
+        job_id: str,
+        reason: Annotated[str, typer.Option(help="Audit reason for urgent queue jump.")],
+        force_admin: Annotated[bool, typer.Option("--force-admin")] = False,
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "POST",
+                    f"/api/v1/scheduler/jobs/{job_id}/expedite",
+                    json={"reason": reason, "force_admin": force_admin},
+                )
+            )
+
+    @sched_app.command("explain")
+    def sched_explain(
+        ctx: typer.Context,
+        job_id: str,
+        free_gpus: Annotated[int, typer.Option()] = 0,
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "GET",
+                    f"/api/v1/scheduler/jobs/{job_id}/explain",
+                    params={"cluster_free_gpus": free_gpus},
+                )
+            )
+
+    @sched_app.command("approve")
+    def sched_approve(
+        ctx: typer.Context,
+        job_id: str,
+        reject: Annotated[bool, typer.Option("--reject")] = False,
+        note: Annotated[str, typer.Option()] = "",
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "POST",
+                    f"/api/v1/scheduler/jobs/{job_id}/approval",
+                    json={"approved": not reject, "note": note},
+                )
+            )
+
+    @sched_app.command("replay")
+    def sched_replay(ctx: typer.Context, job_id: str):
+        with connection(ctx) as client:
+            emit(client.request("POST", f"/api/v1/scheduler/jobs/{job_id}/replay", json={}))
+
+    # --- DAG Pipelines & Job Arrays ---
+    @wf_app.command("dags")
+    def wf_list_dags(ctx: typer.Context):
+        with connection(ctx) as client:
+            emit(client.request("GET", "/api/v1/workflows/dags"))
+
+    @wf_app.command("array-create")
+    def wf_array_create(
+        ctx: typer.Context,
+        name: Annotated[str, typer.Option()],
+        spec: Annotated[str, typer.Option(help="Slurm-style array spec, e.g. '0-15%4'.")],
+        gpus_per_task: Annotated[int, typer.Option(min=1)] = 1,
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "POST",
+                    "/api/v1/workflows/arrays",
+                    json={"name": name, "array_spec": spec, "gpus_per_task": gpus_per_task},
+                )
+            )
+
+    # --- Defrag, Quota Lending & Node Burn-In ---
+    @opt_app.command("loans")
+    def opt_loans(ctx: typer.Context):
+        with connection(ctx) as client:
+            emit(client.request("GET", "/api/v1/quotas/lend"))
+
+    @opt_app.command("burn-in-list")
+    def opt_burnin_list(ctx: typer.Context):
+        with connection(ctx) as client:
+            emit(client.request("GET", "/api/v1/nodes/burn-in"))

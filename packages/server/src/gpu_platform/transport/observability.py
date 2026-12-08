@@ -26,7 +26,7 @@ PROMETHEUS_CONTENT_TYPE = "text/plain; version=0.0.4; charset=utf-8"
 BYPASS_RATE_LIMIT_PATHS = frozenset(
     {"/health/ready", "/metrics", "/ui", "/ui/auth/config", "/version"}
 )
-PLATFORM_VERSION = "2.2.0"
+PLATFORM_VERSION = "2.3.0"
 
 
 def normalize_path(path: str) -> str:
@@ -60,6 +60,9 @@ class MetricsRegistry:
         self._registered_artifacts: int = 0
         self._anomalies_detected: int = 0
         self._openai_cache_hits: int = 0
+        self._preemptions_total: int = 0
+        self._dag_nodes_completed: int = 0
+        self._oom_retries_total: int = 0
         self._started_at: float = time.time()
 
     def observe_request(self, method: str, path: str, status: int, duration_s: float) -> None:
@@ -126,6 +129,18 @@ class MetricsRegistry:
     def inc_openai_cache_hits(self) -> None:
         with self._lock:
             self._openai_cache_hits += 1
+
+    def inc_preemptions(self) -> None:
+        with self._lock:
+            self._preemptions_total += 1
+
+    def inc_dag_nodes_completed(self) -> None:
+        with self._lock:
+            self._dag_nodes_completed += 1
+
+    def inc_oom_retries(self) -> None:
+        with self._lock:
+            self._oom_retries_total += 1
 
     def slo_snapshot(self) -> dict[str, Any]:
         with self._lock:
@@ -216,6 +231,15 @@ class MetricsRegistry:
                     "# HELP gpu_platform_openai_cache_hits_total Total zero-cost OpenAI prompt cache hits.",
                     "# TYPE gpu_platform_openai_cache_hits_total counter",
                     f"gpu_platform_openai_cache_hits_total {self._openai_cache_hits}",
+                    "# HELP gpu_platform_preemptions_total Total priority checkpoint-safe GPU preemptions executed.",
+                    "# TYPE gpu_platform_preemptions_total counter",
+                    f"gpu_platform_preemptions_total {self._preemptions_total}",
+                    "# HELP gpu_platform_dag_nodes_completed_total Total DAG workflow pipeline nodes completed.",
+                    "# TYPE gpu_platform_dag_nodes_completed_total counter",
+                    f"gpu_platform_dag_nodes_completed_total {self._dag_nodes_completed}",
+                    "# HELP gpu_platform_oom_retries_total Total CUDA OOM automatic mitigation retries triggered.",
+                    "# TYPE gpu_platform_oom_retries_total counter",
+                    f"gpu_platform_oom_retries_total {self._oom_retries_total}",
                 ]
             )
 
@@ -597,6 +621,15 @@ def register_observability_routes(
             "workspace_http_proxy",
             "zero_gpu_demo_sandbox",
             "ecosystem_adapters",
+            "pluggable_scheduling_policies",
+            "priority_expedite_preempt_resume",
+            "queue_aging_and_eta_explainer",
+            "approval_gate_and_job_replay",
+            "dag_pipelines_and_job_arrays",
+            "oom_auto_mitigation",
+            "gpu_defrag_planner",
+            "team_quota_lending",
+            "node_burnin_straggler_validator",
         ]
         if ui_active:
             features.extend(["interactive_ui_oidc_sso", "blueprint_catalog_ui_allinone"])

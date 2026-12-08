@@ -228,3 +228,92 @@ class GpuCloud:
         return self._client.request(
             "POST", "/api/v1/openai/canary/evaluate", json={"primary_model": primary_model}
         )
+
+    def set_scheduler_policy(self, **policy_updates: Any) -> dict[str, Any]:
+        return self._client.request("PUT", "/api/v1/scheduler/policy", json=policy_updates)
+
+    def get_scheduler_policy(self) -> dict[str, Any]:
+        return self._client.request("GET", "/api/v1/scheduler/policy")
+
+    def submit_scheduled_job(self, **job_spec: Any) -> dict[str, Any]:
+        return self._client.request("POST", "/api/v1/scheduler/jobs", json=job_spec)
+
+    def expedite_job(
+        self, job_id: str, *, reason: str, force_admin: bool = False
+    ) -> dict[str, Any]:
+        return self._client.request(
+            "POST",
+            f"/api/v1/scheduler/jobs/{job_id}/expedite",
+            json={"reason": reason, "force_admin": force_admin},
+        )
+
+    def explain_job(self, job_id: str, *, cluster_free_gpus: int = 0) -> dict[str, Any]:
+        return self._client.request(
+            "GET",
+            f"/api/v1/scheduler/jobs/{job_id}/explain",
+            params={"cluster_free_gpus": cluster_free_gpus},
+        )
+
+    def dispatch_scheduler(self, cluster_nodes: list[dict[str, Any]]) -> dict[str, Any]:
+        return self._client.request(
+            "POST", "/api/v1/scheduler/dispatch", json={"cluster_nodes": cluster_nodes}
+        )
+
+    def create_dag(self, *, name: str, nodes: list[dict[str, Any]]) -> dict[str, Any]:
+        return self._client.request(
+            "POST", "/api/v1/workflows/dags", json={"name": name, "nodes": nodes}
+        )
+
+    def create_job_array(
+        self,
+        *,
+        name: str,
+        array_spec: str,
+        gpus_per_task: int = 1,
+        command_template: str = "",
+    ) -> dict[str, Any]:
+        return self._client.request(
+            "POST",
+            "/api/v1/workflows/arrays",
+            json={
+                "name": name,
+                "array_spec": array_spec,
+                "gpus_per_task": gpus_per_task,
+                "command_template": command_template,
+            },
+        )
+
+    def plan_defrag(
+        self, nodes: list[dict[str, Any]], *, target_gang_gpus: int = 4
+    ) -> dict[str, Any]:
+        return self._client.request(
+            "POST",
+            "/api/v1/optimizer/defrag-plan",
+            json={"nodes": nodes, "target_gang_gpus": target_gang_gpus},
+        )
+
+    def lend_quota(
+        self,
+        *,
+        from_team: str,
+        to_team: str,
+        gpu_count: int,
+        start_at: str,
+        end_at: str,
+        lender_base_quota: int | None = None,
+        reason: str = "",
+    ) -> dict[str, Any]:
+        payload: dict[str, Any] = {
+            "from_team": from_team,
+            "to_team": to_team,
+            "gpu_count": gpu_count,
+            "start_at": start_at,
+            "end_at": end_at,
+            "reason": reason,
+        }
+        if lender_base_quota is not None:
+            payload["lender_base_quota"] = lender_base_quota
+        return self._client.request("POST", "/api/v1/quotas/lend", json=payload)
+
+    def evaluate_node_burnin(self, sample: dict[str, Any]) -> dict[str, Any]:
+        return self._client.request("POST", "/api/v1/nodes/burn-in/evaluate", json=sample)

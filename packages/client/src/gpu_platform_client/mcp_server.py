@@ -84,6 +84,46 @@ MCP_TOOLS: list[dict[str, Any]] = [
         "description": "Run a non-destructive 4-probe control-plane resilience drill (DB 68, state store, audit chain, SLO).",
         "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
     },
+    {
+        "name": "gpu_queue_explain",
+        "description": "Explain why a scheduled GPU job is waiting, its queue position, score breakdown, and ETA.",
+        "inputSchema": {
+            "type": "object",
+            "required": ["job_id"],
+            "properties": {
+                "job_id": {"type": "string"},
+                "cluster_free_gpus": {"type": "integer", "default": 0},
+            },
+        },
+    },
+    {
+        "name": "gpu_defrag_plan",
+        "description": "Compute GPU cluster fragmentation score and checkpoint-safe defragmentation migrations for a target Gang size.",
+        "inputSchema": {
+            "type": "object",
+            "required": ["nodes"],
+            "properties": {
+                "nodes": {"type": "array", "items": {"type": "object"}},
+                "target_gang_gpus": {"type": "integer", "default": 4},
+            },
+        },
+    },
+    {
+        "name": "gpu_node_burnin",
+        "description": "Validate GPU node GEMM/NCCL/HBM/thermal burn-in and detect straggler GPUs before pool admission.",
+        "inputSchema": {
+            "type": "object",
+            "required": ["node", "fp16_tflops", "nccl_busbw_gbps", "hbm_bw_gbps"],
+            "properties": {
+                "node": {"type": "string"},
+                "gpu_sku": {"type": "string", "default": "NVIDIA-H100-80GB"},
+                "fp16_tflops": {"type": "number"},
+                "nccl_busbw_gbps": {"type": "number"},
+                "hbm_bw_gbps": {"type": "number"},
+                "max_temp_c": {"type": "number", "default": 65.0},
+            },
+        },
+    },
 ]
 
 
@@ -127,6 +167,18 @@ class GpuCloudMcpServer:
             )
         if name == "gpu_chaos_drill":
             return self._sdk.run_chaos_drill()
+        if name == "gpu_queue_explain":
+            return self._sdk.explain_job(
+                str(arguments["job_id"]),
+                cluster_free_gpus=int(arguments.get("cluster_free_gpus", 0)),
+            )
+        if name == "gpu_defrag_plan":
+            return self._sdk.plan_defrag(
+                list(arguments.get("nodes") or []),
+                target_gang_gpus=int(arguments.get("target_gang_gpus", 4)),
+            )
+        if name == "gpu_node_burnin":
+            return self._sdk.evaluate_node_burnin(arguments)
         raise ValueError(f"Unknown MCP tool '{name}'")
 
     def handle_request(self, message: dict[str, Any]) -> dict[str, Any] | None:
@@ -143,7 +195,7 @@ class GpuCloudMcpServer:
                 "result": {
                     "protocolVersion": MCP_PROTOCOL_VERSION,
                     "capabilities": {"tools": {}},
-                    "serverInfo": {"name": "kube-gpu-cloud-mcp", "version": "2.2.0"},
+                    "serverInfo": {"name": "kube-gpu-cloud-mcp", "version": "2.3.0"},
                 },
             }
         if method == "tools/list":
