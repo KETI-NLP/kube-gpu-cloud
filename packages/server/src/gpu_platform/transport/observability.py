@@ -26,7 +26,7 @@ PROMETHEUS_CONTENT_TYPE = "text/plain; version=0.0.4; charset=utf-8"
 BYPASS_RATE_LIMIT_PATHS = frozenset(
     {"/health/ready", "/metrics", "/ui", "/ui/auth/config", "/version"}
 )
-PLATFORM_VERSION = "1.3.0"
+PLATFORM_VERSION = "1.4.0"
 
 
 def normalize_path(path: str) -> str:
@@ -54,6 +54,7 @@ class MetricsRegistry:
         self._mig_quotes: int = 0
         self._fleet_bursts: int = 0
         self._cache_warm_models: int = 0
+        self._guardrail_redactions: int = 0
         self._started_at: float = time.time()
 
     def observe_request(self, method: str, path: str, status: int, duration_s: float) -> None:
@@ -96,6 +97,25 @@ class MetricsRegistry:
     def set_cache_warm_models(self, count: int) -> None:
         with self._lock:
             self._cache_warm_models = max(0, int(count))
+
+    def inc_guardrail_redactions(self) -> None:
+        with self._lock:
+            self._guardrail_redactions += 1
+
+    def slo_snapshot(self) -> dict[str, Any]:
+        with self._lock:
+            total = sum(self._requests.values())
+            err_5xx = sum(c for (_m, _p, st), c in self._requests.items() if st.startswith("5"))
+            p95_target = self._duration_inf * 0.95
+            p95_le = LATENCY_BUCKETS[-1]
+            if self._duration_inf == 0:
+                p95_le = 0.0
+            else:
+                for bound in LATENCY_BUCKETS:
+                    if self._duration_buckets[bound] >= p95_target:
+                        p95_le = bound
+                        break
+            return {"total_requests": total, "errors_5xx": err_5xx, "p95_bucket_le": p95_le}
 
     def render(self, db_snapshot: dict[str, Any] | None = None) -> str:
         lines: list[str] = [
@@ -153,6 +173,9 @@ class MetricsRegistry:
                     "# HELP gpu_platform_cache_warm_models Number of pre-warmed models currently cached on GPU nodes.",
                     "# TYPE gpu_platform_cache_warm_models gauge",
                     f"gpu_platform_cache_warm_models {self._cache_warm_models}",
+                    "# HELP gpu_platform_guardrail_redactions_total Total OpenAI prompts redacted or blocked by PII/secret guardrail.",
+                    "# TYPE gpu_platform_guardrail_redactions_total counter",
+                    f"gpu_platform_guardrail_redactions_total {self._guardrail_redactions}",
                 ]
             )
 
@@ -508,6 +531,12 @@ def register_observability_routes(
                     "prefix_aware_lora_router",
                     "topology_cache_gang_placement",
                     "hybrid_cloud_fleet_burst",
+                    "scoped_api_keys",
+                    "image_supply_chain_policy",
+                    "openai_pii_guardrail",
+                    "finops_efficiency_slo",
+                    "maintenance_drain_webhook_hub",
+                    "blueprint_catalog_ui_allinone",
                 ],
             },
             headers={"Cache-Control": "no-store"},

@@ -129,6 +129,14 @@ spec:
             - name: GPU_PLATFORM_DCGM_URL
               value: {{ $.Values.controlPlane.api.autopilot.dcgmUrl | quote }}
             {{- end }}
+            - name: GPU_PLATFORM_ALLOWED_REGISTRIES
+              value: {{ $.Values.controlPlane.api.security.allowedRegistries | quote }}
+            - name: GPU_PLATFORM_PII_GUARDRAIL_MODE
+              value: {{ $.Values.controlPlane.api.security.piiGuardrailMode | quote }}
+            {{- if $.Values.controlPlane.api.security.adminAllowedCidrs }}
+            - name: GPU_PLATFORM_ADMIN_ALLOWED_CIDRS
+              value: {{ $.Values.controlPlane.api.security.adminAllowedCidrs | quote }}
+            {{- end }}
           ports:
             - name: https
               containerPort: {{ $.Values.controlPlane.api.port }}

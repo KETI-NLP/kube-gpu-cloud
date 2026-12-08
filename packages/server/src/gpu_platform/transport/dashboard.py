@@ -1,4 +1,5 @@
-"""Plug-and-play interactive zero-dependency Web Console with browser OIDC PKCE SSO at GET /ui."""
+"""All-in-One zero-dependency Web Console with browser OIDC PKCE SSO, Workspaces, Fair-Share,
+Chargeback CSV, MIG Estimator, Scoped API Keys, Blueprints, SLO, Audit Chain, and SSE at GET /ui."""
 
 from __future__ import annotations
 
@@ -23,7 +24,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
   header { display: flex; justify-content: space-between; align-items: center; padding: 14px 24px; background: var(--panel); border-bottom: 1px solid var(--border); }
   header h1 { margin: 0; font-size: 18px; letter-spacing: -0.02em; }
   .badge { font-size: 12px; padding: 3px 9px; border-radius: 999px; background: #1d2a4d; color: var(--accent); border: 1px solid var(--border); }
-  main { max-width: 1280px; margin: 0 auto; padding: 20px 24px 56px; }
+  main { max-width: 1320px; margin: 0 auto; padding: 20px 24px 64px; }
   .connect { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 14px; }
   .row-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
   input, select, button { font: inherit; border-radius: 7px; border: 1px solid var(--border); padding: 8px 11px; }
@@ -33,10 +34,10 @@ DASHBOARD_HTML = """<!DOCTYPE html>
   button.danger { background: rgba(255,92,119,0.18); color: var(--bad); border: 1px solid rgba(255,92,119,0.45); padding: 4px 9px; font-size: 12px; }
   button.okbtn { background: rgba(46,204,113,0.18); color: var(--ok); border: 1px solid rgba(46,204,113,0.45); padding: 4px 9px; font-size: 12px; }
   button:hover { opacity: 0.92; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 18px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 18px; }
   .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
   .card .label { color: var(--muted); font-size: 12px; margin-bottom: 6px; }
-  .card .value { font-size: 24px; font-weight: 700; }
+  .card .value { font-size: 23px; font-weight: 700; }
   .card .sub { color: var(--muted); font-size: 12px; margin-top: 4px; }
   section { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 18px; }
   section h2 { margin: 0 0 12px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
@@ -57,6 +58,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
   <h1>GPU Platform Console</h1>
   <div style="display:flex;gap:8px;align-items:center;">
     <button id="oidcLoginBtn" class="okbtn" style="display:none;">Sign in with OIDC SSO</button>
+    <span class="badge" id="sloBadge">SLO: -</span>
     <span class="badge" id="sseBadge">SSE: idle</span>
     <span class="badge" id="healthBadge">Checking /health/ready...</span>
   </div>
@@ -71,34 +73,77 @@ DASHBOARD_HTML = """<!DOCTYPE html>
       <button id="refreshMetricsBtn" class="secondary">Refresh Metrics</button>
     </div>
   </div>
-  <div class="status" id="statusLine">Read-only Prometheus metrics load automatically. Sign in with OIDC SSO or paste a short-lived Bearer token to manage workloads, AccessLeases, credit ledgers, and signed audit trails.</div>
+  <div class="status" id="statusLine">All-in-One GPU Console: Workloads, Workspaces, Fair-Share, Chargeback CSV, MIG Estimator, Blueprints, Scoped API Keys, Audit Chain &amp; Live SSE.</div>
 
   <div class="grid">
     <div class="card"><div class="label">Active GPU Reservations</div><div class="value" id="mActive">-</div><div class="sub">Held / Bound</div></div>
     <div class="card"><div class="label">Settled Serving Groups</div><div class="value" id="mSettled">-</div><div class="sub">Verified DRA return</div></div>
     <div class="card"><div class="label">Total Charged Credits</div><div class="value" id="mCharged">-</div><div class="sub">microcredits (append-only)</div></div>
     <div class="card"><div class="label">Unknown Incident Holds</div><div class="value" id="mUnknown">-</div><div class="sub" id="mUnknownSub">-</div></div>
+    <div class="card"><div class="label">Borrowable Cluster GPUs</div><div class="value" id="mBorrowable">-</div><div class="sub" id="mAutopilotSub">Fair-Share &amp; Autopilot</div></div>
   </div>
 
   <section>
-    <h2><span>Identity &amp; Project Credit Balance</span><span class="mono" id="whoamiText">Not connected</span></h2>
-    <div class="grid" style="margin-bottom:0;">
+    <h2><span>Identity, Credit Balance &amp; Monthly Chargeback</span><span class="mono" id="whoamiText">Not connected</span></h2>
+    <div class="grid" style="margin-bottom:12px;">
       <div class="card"><div class="label">Available Microcredits</div><div class="value" id="bAvail">-</div></div>
       <div class="card"><div class="label">Charged Microcredits</div><div class="value" id="bCharged">-</div></div>
       <div class="card"><div class="label">Held Microcredits</div><div class="value" id="bHeld">-</div></div>
       <div class="card"><div class="label">Reserved GPU Units</div><div class="value" id="bGpu">-</div></div>
     </div>
+    <div class="row-form" style="margin-bottom:0;">
+      <input id="chargebackMonth" type="text" placeholder="YYYY-MM (blank = current)" style="width:180px;" />
+      <button id="downloadCsvBtn" class="secondary">Download Chargeback CSV</button>
+      <span class="mono" style="color:var(--muted);" id="chargebackMsg">Uses GET /api/v1/billing/report?fmt=csv</span>
+    </div>
   </section>
 
   <section>
-    <h2><span>Workloads (Submit &amp; Cancel)</span><span class="mono" id="workloadsCount">0 items</span></h2>
+    <h2><span>One-Click GPU Workspaces (JupyterLab / VS Code + Idle Reclaim)</span><span class="mono" id="wsCount">0 active</span></h2>
+    <div class="row-form">
+      <select id="wsIde"><option value="jupyterlab">JupyterLab</option><option value="vscode">VS Code Web</option></select>
+      <input id="wsGpus" type="number" min="1" max="8" value="1" style="width:80px;" />
+      <input id="wsIdle" type="number" min="5" max="1440" value="30" style="width:110px;" title="Idle timeout (min)" />
+      <button id="launchWsBtn">Launch GPU Workspace</button>
+      <span class="mono" style="color:var(--muted);" id="wsActionMsg">Auto-snapshots &amp; reclaims GPU after idle timeout</span>
+    </div>
+    <table>
+      <thead><tr><th>Workspace ID</th><th>IDE</th><th>GPUs</th><th>State</th><th>Proxy / Snapshot</th><th>Action</th></tr></thead>
+      <tbody id="wsBody"><tr><td colspan="6" style="color:var(--muted);">Connect to launch or inspect GPU workspaces.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span>Workloads &amp; Verified Blueprints (App Store)</span><span class="mono" id="workloadsCount">0 items</span></h2>
     <div class="row-form">
       <button id="submitWorkloadBtn">Submit 1-GPU Workload</button>
-      <span class="mono" style="color:var(--muted);" id="workloadActionMsg">Uses POST /api/v1/workloads with auto Idempotency-Key &amp; W3C traceparent</span>
+      <select id="bpSelect"></select>
+      <button id="previewBpBtn" class="secondary">Simulate Blueprint Cost</button>
+      <span class="mono" style="color:var(--muted);" id="workloadActionMsg">Peak vs Off-Peak/Spot estimator + W3C traceparent</span>
     </div>
     <table>
       <thead><tr><th>Workload ID</th><th>Phase / Desired</th><th>Outcome / Wait</th><th>Created At</th><th>Action</th></tr></thead>
       <tbody id="workloadsBody"><tr><td colspan="5" style="color:var(--muted);">Connect with Bearer token and Project UUID to manage workloads.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span>MIG / Fractional GPU Slice Estimator &amp; Scoped API Keys</span><span class="mono" id="keysCount">0 keys</span></h2>
+    <div class="row-form">
+      <select id="migSku"><option value="NVIDIA-H100-80GB">NVIDIA-H100-80GB</option><option value="NVIDIA-A100-80GB">NVIDIA-A100-80GB</option><option value="NVIDIA-TITAN-RTX">NVIDIA-TITAN-RTX</option></select>
+      <select id="migProfile"><option value="1g.10gb">MIG 1g.10gb (1/7)</option><option value="2g.20gb">MIG 2g.20gb (2/7)</option><option value="3g.40gb">MIG 3g.40gb (3/7)</option><option value="frac:0.25">Fractional 0.25 GPU</option><option value="frac:0.5">Fractional 0.50 GPU</option></select>
+      <button id="quoteMigBtn" class="secondary">Quote 1hr Slice</button>
+      <span class="mono" style="color:var(--muted);" id="migQuoteMsg">-</span>
+    </div>
+    <div class="row-form">
+      <input id="apiKeyName" type="text" placeholder="API Key name (e.g. llm-app)" style="width:200px;" />
+      <select id="apiKeyScope"><option value="inference:only">inference:only</option><option value="workloads:submit">workloads:submit</option><option value="workspaces:launch">workspaces:launch</option><option value="*">all (*)</option></select>
+      <button id="createKeyBtn">Create Scoped API Key</button>
+      <span class="mono" style="color:var(--ok);" id="newKeyOut"></span>
+    </div>
+    <table>
+      <thead><tr><th>Name</th><th>Prefix</th><th>Scopes</th><th>Expires At</th><th>State</th><th>Action</th></tr></thead>
+      <tbody id="keysBody"><tr><td colspan="6" style="color:var(--muted);">Connect to manage scoped API keys.</td></tr></tbody>
     </table>
   </section>
 
@@ -171,7 +216,6 @@ async function initOidcSso() {
     oidcCfg = await res.json();
     if (!oidcCfg || !oidcCfg.enabled) return;
     $("oidcLoginBtn").style.display = "inline-block";
-    // Handle PKCE OAuth redirect callback (?code=...&state=...)
     const params = new URLSearchParams(window.location.search);
     const code = params.get("code");
     const state = params.get("state");
@@ -315,6 +359,42 @@ async function connectAndLoad() {
         $("projectInput").value = projectId;
       }
     }
+    const [fs, slo, bps, keys, wsData] = await Promise.all([
+      apiReq("GET", "/api/v1/fair-share", tok).catch(() => ({})),
+      apiReq("GET", "/api/v1/monitoring/slo", tok).catch(() => ({})),
+      apiReq("GET", "/api/v1/blueprints", tok).catch(() => ({ items: [] })),
+      apiReq("GET", "/api/v1/api-keys", tok).catch(() => ({ items: [] })),
+      apiReq("GET", "/api/v1/workspaces", tok).catch(() => ({ items: [], stats: {} })),
+    ]);
+    $("mBorrowable").textContent = fs.cluster_borrowable_gpus ?? "-";
+    if (slo.availability_observed !== undefined) {
+      $("sloBadge").textContent = `SLO: ${(slo.availability_observed * 100).toFixed(2)}% (budget ${slo.error_budget_remaining_pct}%)`;
+    }
+    const bpItems = bps.items || [];
+    if (bpItems.length) {
+      $("bpSelect").innerHTML = bpItems.map((b) => `<option value="${esc(b.id)}">${esc(b.title)}</option>`).join("");
+    }
+    const wsItems = wsData.items || [];
+    $("wsCount").textContent = `${wsData.stats?.active_workspaces ?? 0} active / ${wsItems.length} total`;
+    $("wsBody").innerHTML = wsItems.length
+      ? wsItems.map((w) => `<tr>
+          <td class="mono">${esc(w.id)}</td><td>${esc(w.ide)}</td><td>${esc(w.gpus)}</td>
+          <td><span class="pill ${pillClass(w.state)}">${esc(w.state)}</span></td>
+          <td class="mono">${esc(w.snapshot_uri || w.proxy_url)}</td>
+          <td>${w.state === "Running" ? `<button class="danger" data-stop-ws="${esc(w.id)}">Stop</button>` : "-"}</td>
+        </tr>`).join("")
+      : '<tr><td colspan="6" style="color:var(--muted);">No workspaces launched yet.</td></tr>';
+
+    const keyItems = keys.items || [];
+    $("keysCount").textContent = `${keyItems.length} keys`;
+    $("keysBody").innerHTML = keyItems.length
+      ? keyItems.map((k) => `<tr>
+          <td>${esc(k.name)}</td><td class="mono">${esc(k.prefix)}...</td><td class="mono">${esc((k.scopes || []).join(","))}</td>
+          <td class="mono">${esc(k.expires_at)}</td><td><span class="pill ${k.revoked ? "bad" : "ok"}">${k.revoked ? "Revoked" : "Active"}</span></td>
+          <td>${!k.revoked ? `<button class="danger" data-revoke-key="${esc(k.id)}">Revoke</button>` : "-"}</td>
+        </tr>`).join("")
+      : '<tr><td colspan="6" style="color:var(--muted);">No scoped API keys created.</td></tr>';
+
     if (!projectId) {
       $("statusLine").textContent = "Connected! Enter a Project UUID to load project resources.";
       return;
@@ -350,8 +430,7 @@ async function connectAndLoad() {
     $("leasesCount").textContent = `${lItems.length} items`;
     $("leasesBody").innerHTML = lItems.length
       ? lItems.map((l) => `<tr>
-          <td class="mono">${esc(l.id)}</td>
-          <td>${esc(l.profile)}</td>
+          <td class="mono">${esc(l.id)}</td><td>${esc(l.profile)}</td>
           <td><span class="pill ${pillClass(l.state)}">${esc(l.state)}</span></td>
           <td class="mono">${esc(l.expires_at || "-")}</td>
           <td style="display:flex;gap:6px;">
@@ -377,6 +456,87 @@ async function connectAndLoad() {
     await loadPublicStatus();
   } catch (err) {
     $("statusLine").textContent = `Error: ${err.message}`;
+  }
+}
+
+async function launchWorkspace() {
+  const tok = $("tokenInput").value.trim();
+  const projectId = $("projectInput").value.trim();
+  if (!tok || !projectId) { $("wsActionMsg").textContent = "Connect with token and Project UUID first."; return; }
+  try {
+    const ws = await apiReq("POST", "/api/v1/workspaces", tok, {
+      project_id: projectId,
+      ide: $("wsIde").value,
+      gpus: Number($("wsGpus").value || 1),
+      idle_timeout_minutes: Number($("wsIdle").value || 30),
+    });
+    $("wsActionMsg").textContent = `Launched ${ws.ide} (${ws.proxy_url})`;
+    await connectAndLoad();
+  } catch (err) {
+    $("wsActionMsg").textContent = `Error: ${err.message}`;
+  }
+}
+
+async function downloadChargebackCsv() {
+  const tok = $("tokenInput").value.trim();
+  if (!tok) { $("chargebackMsg").textContent = "Enter Bearer token first."; return; }
+  const month = $("chargebackMonth").value.trim();
+  const url = "/api/v1/billing/report?fmt=csv" + (month ? `&month=${encodeURIComponent(month)}` : "");
+  try {
+    const res = await fetch(url, { headers: { Authorization: "Bearer " + tok } });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const blob = new Blob([await res.text()], { type: "text/csv" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `gpu-platform-chargeback-${month || "current"}.csv`;
+    a.click();
+    $("chargebackMsg").textContent = "CSV downloaded.";
+  } catch (err) {
+    $("chargebackMsg").textContent = `Error: ${err.message}`;
+  }
+}
+
+async function quoteMig() {
+  const tok = $("tokenInput").value.trim();
+  if (!tok) { $("migQuoteMsg").textContent = "Enter Bearer token first."; return; }
+  const raw = $("migProfile").value;
+  const payload = { gpu_sku: $("migSku").value, duration_seconds: 3600 };
+  if (raw.startsWith("frac:")) payload.fractional_share = Number(raw.slice(5));
+  else payload.mig_profile = raw;
+  try {
+    const q = await apiReq("POST", "/api/v1/gpu/quote-slice", tok, payload);
+    $("migQuoteMsg").textContent = `1hr estimate: ${q.estimated_microcredits.toLocaleString()} uC (full GPU: ${q.full_gpu_microcredits.toLocaleString()} uC)`;
+  } catch (err) {
+    $("migQuoteMsg").textContent = `Error: ${err.message}`;
+  }
+}
+
+async function createScopedKey() {
+  const tok = $("tokenInput").value.trim();
+  if (!tok) return;
+  try {
+    const res = await apiReq("POST", "/api/v1/api-keys", tok, {
+      name: $("apiKeyName").value.trim() || "console-key",
+      scopes: [$("apiKeyScope").value],
+      project_id: $("projectInput").value.trim() || null,
+    });
+    $("newKeyOut").textContent = `Copy once: ${res.api_key}`;
+    await connectAndLoad();
+  } catch (err) {
+    $("newKeyOut").textContent = `Error: ${err.message}`;
+  }
+}
+
+async function previewBlueprint() {
+  const tok = $("tokenInput").value.trim();
+  const bpId = $("bpSelect").value;
+  if (!tok || !bpId) return;
+  try {
+    const p = await apiReq("POST", `/api/v1/blueprints/${encodeURIComponent(bpId)}/preview`, tok, {});
+    const c = p.cost_comparison;
+    $("workloadActionMsg").textContent = `${p.blueprint.title}: Peak ${c.weekday_peak_microcredits.toLocaleString()} uC vs Off-Peak/Spot ${c.off_peak_spot_microcredits.toLocaleString()} uC (save ${c.savings_pct}%)`;
+  } catch (err) {
+    $("workloadActionMsg").textContent = `Error: ${err.message}`;
   }
 }
 
@@ -447,6 +607,12 @@ document.addEventListener("click", async (ev) => {
     } else if (btn.dataset.revokeLease) {
       await apiReq("POST", `/api/v1/access-leases/${encodeURIComponent(btn.dataset.revokeLease)}/revoke`, tok, { reason: "revoked-from-ui" }, "ui-revoke");
       await connectAndLoad();
+    } else if (btn.dataset.stopWs) {
+      await apiReq("POST", `/api/v1/workspaces/${encodeURIComponent(btn.dataset.stopWs)}/stop`, tok);
+      await connectAndLoad();
+    } else if (btn.dataset.revokeKey) {
+      await apiReq("POST", `/api/v1/api-keys/${encodeURIComponent(btn.dataset.revokeKey)}/revoke`, tok);
+      await connectAndLoad();
     }
   } catch (err) {
     $("statusLine").textContent = `Action error: ${err.message}`;
@@ -503,6 +669,11 @@ async function toggleSse() {
 $("oidcLoginBtn").addEventListener("click", startOidcLogin);
 $("connectBtn").addEventListener("click", connectAndLoad);
 $("refreshMetricsBtn").addEventListener("click", loadPublicStatus);
+$("launchWsBtn").addEventListener("click", launchWorkspace);
+$("downloadCsvBtn").addEventListener("click", downloadChargebackCsv);
+$("quoteMigBtn").addEventListener("click", quoteMig);
+$("createKeyBtn").addEventListener("click", createScopedKey);
+$("previewBpBtn").addEventListener("click", previewBlueprint);
 $("submitWorkloadBtn").addEventListener("click", submitWorkload);
 $("requestLeaseBtn").addEventListener("click", requestLease);
 $("loadAuditBtn").addEventListener("click", loadAuditChain);

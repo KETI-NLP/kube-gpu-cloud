@@ -11,7 +11,7 @@ global:
 
 image:
   repository: ghcr.io/gpu-platform/gpu-platform-runtime
-  tag: v1.3.0
+  tag: v1.4.0
   # When set (e.g. sha256:...), takes precedence over tag for immutable pinning.
   digest: ""
   pullPolicy: IfNotPresent
@@ -56,6 +56,10 @@ controlPlane:
       enabled: false
       intervalSeconds: 60
       dcgmUrl: ""
+    security:
+      allowedRegistries: "ghcr.io/gpu-platform/,nvcr.io/nvidia/,127.0.0.1:31547/"
+      piiGuardrailMode: "redact"
+      adminAllowedCidrs: ""
     resources:
       requests: {cpu: 100m, memory: 256Mi}
       limits: {cpu: "1", memory: 1Gi}

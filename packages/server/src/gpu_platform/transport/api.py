@@ -16,14 +16,19 @@ from fastapi.responses import JSONResponse
 from gpu_platform_contracts.incident_pre_native import MAX_REQUEST_BYTES
 from psycopg_pool import PoolTimeout
 
+from gpu_platform.application.api_keys import ScopedApiKeyStore, register_api_key_routes
 from gpu_platform.application.autopilot import AutopilotController, register_autopilot_routes
 from gpu_platform.application.billing_reports import register_billing_report_routes
+from gpu_platform.application.blueprints import register_blueprint_routes
 from gpu_platform.application.cluster_sessions import validate_cluster_signers
 from gpu_platform.application.credits import CreditService
 from gpu_platform.application.fair_share import register_fair_share_routes
+from gpu_platform.application.finops_slo import register_finops_slo_routes
 from gpu_platform.application.fleet_broker import register_fleet_broker_routes
 from gpu_platform.application.gpu_health import register_gpu_health_routes
 from gpu_platform.application.mig_fractional import register_mig_routes
+from gpu_platform.application.ops_hub import register_ops_hub_routes
+from gpu_platform.application.security_guardrails import register_security_guardrail_routes
 from gpu_platform.application.service import Service
 from gpu_platform.application.topology_cache import register_topology_cache_routes
 from gpu_platform.application.workspaces import WorkspaceManager, register_workspace_routes
@@ -233,6 +238,8 @@ def create_app(
     openai_tracker: ScaleToZeroTracker | None = None,
     workspace_manager: WorkspaceManager | None = None,
     autopilot_controller: AutopilotController | None = None,
+    api_key_store: ScopedApiKeyStore | None = None,
+    pii_guardrail_mode: str | None = None,
 ) -> FastAPI:
     if profile not in {"local", "pilot"} or len(cursor_secret) < 32:
         raise RuntimeError("Explicit supported profile and cursor key >=32 required")
@@ -640,6 +647,7 @@ def create_app(
     register_audit_export_route(app, service, service.uow, run, token)
     register_fair_share_routes(app, service.uow, run, token)
     register_gpu_health_routes(app, service.uow, run, token)
+    key_store = register_api_key_routes(app, service.uow, run, token, store=api_key_store)
     gw = register_openai_gateway_routes(
         app,
         service,
@@ -647,6 +655,8 @@ def create_app(
         token,
         tracker=openai_tracker,
         metrics_registry=metrics_registry,
+        api_key_store=key_store,
+        guardrail_mode=pii_guardrail_mode,
     )
     ws_mgr = register_workspace_routes(app, service.uow, run, token, manager=workspace_manager)
     register_billing_report_routes(app, service.uow, run, token)
@@ -664,4 +674,8 @@ def create_app(
     register_mig_routes(app, service.uow, run, token, metrics_registry=metrics_registry)
     register_topology_cache_routes(app, service.uow, run, token, metrics_registry=metrics_registry)
     register_fleet_broker_routes(app, service.uow, run, token, metrics_registry=metrics_registry)
+    register_security_guardrail_routes(app, service.uow, run, token)
+    register_finops_slo_routes(app, service.uow, run, token, metrics_registry=metrics_registry)
+    register_ops_hub_routes(app, service.uow, run, token)
+    register_blueprint_routes(app, service.uow, run, token)
     return app

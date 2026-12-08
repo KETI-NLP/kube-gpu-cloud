@@ -18,6 +18,8 @@ from typing import Any
 from fastapi import Header, Request
 from fastapi.responses import JSONResponse, StreamingResponse
 
+from gpu_platform.application.security_guardrails import apply_openai_guardrail
+
 
 @dataclass
 class ModelBackend:
@@ -298,14 +300,26 @@ def register_openai_gateway_routes(
     *,
     tracker: ScaleToZeroTracker | None = None,
     metrics_registry=None,
+    api_key_store=None,
+    guardrail_mode: str | None = None,
 ) -> ScaleToZeroTracker:
     gw = tracker if tracker is not None else ScaleToZeroTracker(load_backends_from_env())
     app.state.openai_gateway = gw
 
+    def _authenticate_inference(authorization: str | None) -> None:
+        credential = token_parser(authorization)
+        if credential.startswith("gp_sk_") and api_key_store is not None:
+            rec = api_key_store.verify(credential, required_scope="inference:only")
+            if rec is not None:
+                return
+            from gpu_platform.domain.models import Problem
+
+            raise Problem("Unauthenticated", 401, "유효하지 않거나 권한이 없는 API Key입니다.")
+        run(lambda: service.me(credential))
+
     @app.get("/v1/models", include_in_schema=False)
     def list_openai_models(authorization: str | None = Header(default=None)):
-        credential = token_parser(authorization)
-        run(lambda: service.me(credential))
+        _authenticate_inference(authorization)
         now_ts = int(time.time())
         data: list[dict[str, Any]] = []
         for b in gw.list_backends():
@@ -338,14 +352,35 @@ def register_openai_gateway_routes(
 
     @app.post("/v1/chat/completions", include_in_schema=False)
     async def chat_completions(request: Request, authorization: str | None = Header(default=None)):
-        credential = token_parser(authorization)
-        run(lambda: service.me(credential))
+        _authenticate_inference(authorization)
         try:
             body = await request.json()
         except Exception:
             return JSONResponse(
                 {"error": {"message": "Invalid JSON body", "type": "invalid_request_error"}},
                 status_code=400,
+            )
+        active_guardrail = (
+            os.environ.get("GPU_PLATFORM_PII_GUARDRAIL_MODE", "redact").strip().lower()
+            if guardrail_mode is None
+            else guardrail_mode.strip().lower()
+        )
+        body, guardrail_findings, guardrail_blocked = apply_openai_guardrail(
+            body, mode=active_guardrail
+        )
+        if guardrail_findings and metrics_registry is not None:
+            metrics_registry.inc_guardrail_redactions()
+        if guardrail_blocked:
+            return JSONResponse(
+                {
+                    "error": {
+                        "message": f"Prompt blocked by PII/secret guardrail: {guardrail_findings}",
+                        "type": "invalid_request_error",
+                        "code": "pii_secret_blocked",
+                    }
+                },
+                status_code=400,
+                headers={"X-GPU-Platform-Guardrail-Findings": ",".join(guardrail_findings)},
             )
         requested_model = str(body.get("model", "")).strip()
         if not requested_model or not isinstance(body.get("messages"), list):
@@ -430,6 +465,8 @@ def register_openai_gateway_routes(
             }
             if adapter_name:
                 resp_headers["X-GPU-Platform-LoRA-Adapter"] = adapter_name
+            if guardrail_findings:
+                resp_headers["X-GPU-Platform-Guardrail-Findings"] = ",".join(guardrail_findings)
             return JSONResponse(upstream, headers=resp_headers)
 
         # Streaming SSE passthrough on highest-affinity healthy replica
@@ -487,8 +524,7 @@ def register_openai_gateway_routes(
 
     @app.post("/v1/embeddings", include_in_schema=False)
     async def embeddings(request: Request, authorization: str | None = Header(default=None)):
-        credential = token_parser(authorization)
-        run(lambda: service.me(credential))
+        _authenticate_inference(authorization)
         try:
             body = await request.json()
         except Exception:
