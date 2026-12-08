@@ -24,6 +24,7 @@ from gpu_platform.application.blueprints import register_blueprint_routes
 from gpu_platform.application.bottleneck_profiler import register_bottleneck_profiler_routes
 from gpu_platform.application.calendar_reservations import register_calendar_reservation_routes
 from gpu_platform.application.chaos_carbon import register_chaos_carbon_routes
+from gpu_platform.application.chatops_federation import register_chatops_federation_routes
 from gpu_platform.application.cluster_optimizer import register_cluster_optimizer_routes
 from gpu_platform.application.cluster_sessions import validate_cluster_signers
 from gpu_platform.application.compliance_netpol import register_compliance_netpol_routes
@@ -35,7 +36,9 @@ from gpu_platform.application.fleet_broker import register_fleet_broker_routes
 from gpu_platform.application.gitops_operator import register_gitops_operator_routes
 from gpu_platform.application.gpu_health import register_gpu_health_routes
 from gpu_platform.application.iam_policy import register_iam_policy_routes
+from gpu_platform.application.k8s_actuation import register_k8s_actuation_routes
 from gpu_platform.application.mig_fractional import register_mig_routes
+from gpu_platform.application.nextgen_workloads import register_nextgen_workload_routes
 from gpu_platform.application.ops_hub import register_ops_hub_routes
 from gpu_platform.application.org_teams import register_org_team_routes
 from gpu_platform.application.scheduling_policy import register_scheduling_policy_routes
@@ -799,4 +802,21 @@ def create_app(
     )
     register_training_algorithm_routes(app, service.uow, run, token)
     register_finops_drift_routes(app, service.uow, run, token, metrics_registry=metrics_registry)
+    register_k8s_actuation_routes(app, service.uow, run, token, state_store=active_state_store)
+    register_nextgen_workload_routes(
+        app,
+        service.uow,
+        run,
+        token,
+        state_store=active_state_store,
+        metrics_registry=metrics_registry,
+    )
+    register_chatops_federation_routes(
+        app,
+        service.uow,
+        run,
+        token,
+        state_store=active_state_store,
+        metrics_registry=metrics_registry,
+    )
     return app

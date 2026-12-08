@@ -193,6 +193,29 @@ DASHBOARD_HTML = """<!DOCTYPE html>
     <div class="logbox" id="v2PanelLog">Book future GPU calendar slots, inspect SHA-256 verified models/datasets, or scan live telemetry anomalies &amp; logs.</div>
   </section>
 
+  <section id="v3ControlCenter">
+    <h2><span>v3.0 AI Operating System Control Center (Scheduler · 3D/GRPO · Hybrid IAM · Federation)</span><span class="mono" id="v3Badge">v3.0.0</span></h2>
+    <div class="row-form">
+      <input id="v3ParamsB" type="number" min="1" max="1000" value="70" style="width:76px;" title="Model Parameters (B)" />
+      <input id="v3Nodes" type="number" min="1" max="64" value="2" style="width:64px;" title="Nodes" />
+      <select id="v3Sku"><option value="NVIDIA-H100-80GB">H100-80GB</option><option value="NVIDIA-H200-141GB">H200-141GB</option><option value="NVIDIA-A100-80GB">A100-80GB</option></select>
+      <button id="plan3dBtn">Plan 3D Parallel</button>
+      <button id="planGrpoBtn" class="secondary">Plan GRPO Colocation</button>
+      <button id="simSchedBtn" class="secondary">Run Scheduler What-If</button>
+      <button id="loadPartitionsBtn" class="secondary">GPU Heatmap &amp; Partitions</button>
+    </div>
+    <div class="row-form" style="margin-top:8px;">
+      <input id="iamPrincipal" type="text" value="user:alice" placeholder="Principal (user:alice)" style="width:150px;" />
+      <select id="iamRole"><option value="researcher">researcher</option><option value="team_lead">team_lead</option><option value="org_admin">org_admin</option><option value="ai_agent_mcp">ai_agent_mcp</option><option value="auditor_finops">auditor_finops</option><option value="platform_admin">platform_admin</option></select>
+      <input id="iamAction" type="text" value="jobs:submit" placeholder="Action (jobs:submit)" style="width:150px;" />
+      <button id="evalIamBtn">Dry-Run IAM Check</button>
+      <input id="approveJobId" type="text" placeholder="Pending job_id" style="width:160px;" />
+      <button id="approveJobBtn" class="secondary">Approve (4-Eyes)</button>
+    </div>
+    <div id="v3GpuHeatmap" style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;"></div>
+    <div class="logbox" id="v3ControlLog">Use the v3.0 Control Center to compute 3D Parallelism/GRPO plans, simulate 10 scheduling algorithms, inspect GPU partitions, run Hybrid IAM dry-runs, or approve queued jobs.</div>
+  </section>
+
   <section>
     <h2><span>Operator Tamper-Evident Audit Chain (/api/v1/audit/export)</span><span class="mono" id="auditHeadText">Operator only</span></h2>
     <div class="row-form">
@@ -720,6 +743,71 @@ async function scanAnomalies() {
   $("v2PanelLog").textContent = JSON.stringify(data, null, 2);
 }
 
+async function v3ApiCall(path, method, payload) {
+  const tok = $("tokenInput").value.trim();
+  if (!tok) { $("v3ControlLog").textContent = "Connect with Bearer token first."; return null; }
+  const opts = { method, headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json" } };
+  if (payload !== undefined) opts.body = JSON.stringify(payload);
+  const res = await fetch(path, opts);
+  const data = await res.json();
+  $("v3ControlLog").textContent = JSON.stringify(data, null, 2);
+  return data;
+}
+
+async function runPlan3d() {
+  await v3ApiCall("/api/v1/training/plan-3d-parallel", "POST", {
+    model_params_b: parseFloat($("v3ParamsB").value || "70"),
+    nodes: parseInt($("v3Nodes").value || "2", 10),
+    gpus_per_node: 8,
+    gpu_sku: $("v3Sku").value,
+  });
+}
+
+async function runPlanGrpo() {
+  await v3ApiCall("/api/v1/ai-workloads/grpo-plan", "POST", {
+    actor_params_b: parseFloat($("v3ParamsB").value || "70"),
+    total_gpus: parseInt($("v3Nodes").value || "2", 10) * 8,
+    gpu_sku: $("v3Sku").value,
+    colocated_sleep_wake: true,
+  });
+}
+
+async function runSimSched() {
+  await v3ApiCall("/api/v1/scheduler/simulate", "POST", {
+    algorithms: ["fifo", "priority", "easy_backfill", "tiresias_las", "deadline_edf", "heterogeneity_affinity"],
+    cluster_nodes: [{ node: "gpu-node-01", total_gpus: 8, free_gpus: 4 }],
+  });
+}
+
+async function loadPartitionsHeatmap() {
+  const data = await v3ApiCall("/api/v1/scheduler/partitions", "GET");
+  if (!data || !data.items) return;
+  const box = $("v3GpuHeatmap");
+  box.innerHTML = "";
+  for (const p of data.items) {
+    const card = document.createElement("div");
+    card.style.cssText = "padding:8px 12px;border:1px solid #334155;border-radius:8px;background:#0f172a;font-size:12px;";
+    card.textContent = `${p.name} · alg=${p.algorithm} · max=${p.max_gpus}GPU · scope=${p.preemption_scope}`;
+    box.appendChild(card);
+  }
+}
+
+async function runEvalIam() {
+  await v3ApiCall("/api/v1/iam/evaluate", "POST", {
+    principals: [$("iamPrincipal").value.trim() || "user:alice"],
+    extra_roles: [$("iamRole").value],
+    action: $("iamAction").value.trim() || "jobs:submit",
+    resource: "*",
+    context: { gpus: 2, priority_tier: "normal" },
+  });
+}
+
+async function runApproveJob() {
+  const jid = $("approveJobId").value.trim();
+  if (!jid) { $("v3ControlLog").textContent = "Enter a PendingApproval job_id first."; return; }
+  await v3ApiCall(`/api/v1/scheduler/jobs/${encodeURIComponent(jid)}/approval`, "POST", { approved: true, note: "Approved via v3.0 /ui Inbox" });
+}
+
 $("oidcLoginBtn").addEventListener("click", startOidcLogin);
 $("connectBtn").addEventListener("click", connectAndLoad);
 $("refreshMetricsBtn").addEventListener("click", loadPublicStatus);
@@ -731,6 +819,12 @@ $("previewBpBtn").addEventListener("click", previewBlueprint);
 $("bookCalBtn").addEventListener("click", bookCalendarSlot);
 $("refreshArtifactsBtn").addEventListener("click", loadArtifactRegistry);
 $("scanAnomaliesBtn").addEventListener("click", scanAnomalies);
+$("plan3dBtn").addEventListener("click", runPlan3d);
+$("planGrpoBtn").addEventListener("click", runPlanGrpo);
+$("simSchedBtn").addEventListener("click", runSimSched);
+$("loadPartitionsBtn").addEventListener("click", loadPartitionsHeatmap);
+$("evalIamBtn").addEventListener("click", runEvalIam);
+$("approveJobBtn").addEventListener("click", runApproveJob);
 $("submitWorkloadBtn").addEventListener("click", submitWorkload);
 $("requestLeaseBtn").addEventListener("click", requestLease);
 $("loadAuditBtn").addEventListener("click", loadAuditChain);

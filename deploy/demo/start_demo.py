@@ -10,7 +10,6 @@ import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import uvicorn
-
 from gpu_platform.adapters.postgres.bootstrap import create_tokens, seed
 from gpu_platform.adapters.postgres.database import Database, migrate
 from gpu_platform.application.service import Service
@@ -99,7 +98,7 @@ def main() -> None:
             )
         )
         print("=" * 72, flush=True)
-        print(" Kube GPU Cloud v2.5.0 — Zero-GPU Local Sandbox Ready!", flush=True)
+        print(" Kube GPU Cloud v3.0.0 — Zero-GPU Local Sandbox Ready!", flush=True)
         print(f" Web Console (/ui): http://localhost:{port}/ui", flush=True)
         print(f" OpenAPI Docs:      http://localhost:{port}/docs", flush=True)
         print(f" Prometheus:        http://localhost:{port}/metrics", flush=True)

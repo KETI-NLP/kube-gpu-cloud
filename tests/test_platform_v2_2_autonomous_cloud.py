@@ -520,7 +520,7 @@ def test_mcp_server_ecosystem_adapters_cli_and_demo_ci_assets(h):
         base_url = f"http://127.0.0.1:{port}"
         with GpuCloud(url=base_url, api_key=h.operator) as sdk:
             ver = sdk.version()
-            assert ver["version"].startswith("2.")
+            assert ver["version"].startswith(("2.", "3."))
             for feat in (
                 "gitops_crd_operator",
                 "redis_openai_cache_tpm",
@@ -537,7 +537,7 @@ def test_mcp_server_ecosystem_adapters_cli_and_demo_ci_assets(h):
             mcp = GpuCloudMcpServer(sdk)
             init_resp = mcp.handle_request({"jsonrpc": "2.0", "id": 1, "method": "initialize"})
             assert init_resp is not None
-            assert init_resp["result"]["serverInfo"]["version"].startswith("2.")
+            assert init_resp["result"]["serverInfo"]["version"].startswith(("2.", "3."))
 
             tools_resp = mcp.handle_request({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
             assert tools_resp is not None

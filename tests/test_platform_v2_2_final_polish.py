@@ -199,7 +199,7 @@ def test_ui_browser_oidc_sso_config_and_dynamic_csp(h, monkeypatch):
     r_ver = h.client.get("/version")
     assert r_ver.status_code == 200
     ver = r_ver.json()
-    assert ver["version"].startswith(("1.", "2."))
+    assert ver["version"].startswith(("1.", "2.", "3."))
     assert "w3c_tracing_otlp" in ver["features"]
     assert "checkpoint_safe_preemption" in ver["features"]
 

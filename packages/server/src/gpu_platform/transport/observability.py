@@ -26,7 +26,7 @@ PROMETHEUS_CONTENT_TYPE = "text/plain; version=0.0.4; charset=utf-8"
 BYPASS_RATE_LIMIT_PATHS = frozenset(
     {"/health/ready", "/metrics", "/ui", "/ui/auth/config", "/version"}
 )
-PLATFORM_VERSION = "2.5.0"
+PLATFORM_VERSION = "3.0.0"
 
 
 def normalize_path(path: str) -> str:
@@ -67,6 +67,9 @@ class MetricsRegistry:
         self._backfill_dispatches_total: int = 0
         self._semantic_cache_hits_total: int = 0
         self._drift_alerts_total: int = 0
+        self._model_promotions_total: int = 0
+        self._sandbox_leases_total: int = 0
+        self._federation_routes_total: int = 0
         self._started_at: float = time.time()
 
     def observe_request(self, method: str, path: str, status: int, duration_s: float) -> None:
@@ -161,6 +164,18 @@ class MetricsRegistry:
     def inc_drift_alerts(self) -> None:
         with self._lock:
             self._drift_alerts_total += 1
+
+    def inc_model_promotions(self) -> None:
+        with self._lock:
+            self._model_promotions_total += 1
+
+    def inc_sandbox_leases(self) -> None:
+        with self._lock:
+            self._sandbox_leases_total += 1
+
+    def inc_federation_routes(self) -> None:
+        with self._lock:
+            self._federation_routes_total += 1
 
     def slo_snapshot(self) -> dict[str, Any]:
         with self._lock:
@@ -272,6 +287,15 @@ class MetricsRegistry:
                     "# HELP gpu_platform_drift_alerts_total Total CUSUM/MAD pre-failure drift or loss spike alerts triggered.",
                     "# TYPE gpu_platform_drift_alerts_total counter",
                     f"gpu_platform_drift_alerts_total {self._drift_alerts_total}",
+                    "# HELP gpu_platform_model_promotions_total Total Model Factory candidates automatically promoted to Canary.",
+                    "# TYPE gpu_platform_model_promotions_total counter",
+                    f"gpu_platform_model_promotions_total {self._model_promotions_total}",
+                    "# HELP gpu_platform_sandbox_leases_total Total isolated warm Agent Sandbox leases granted.",
+                    "# TYPE gpu_platform_sandbox_leases_total counter",
+                    f"gpu_platform_sandbox_leases_total {self._sandbox_leases_total}",
+                    "# HELP gpu_platform_federation_routes_total Total global multi-cluster federation routing decisions.",
+                    "# TYPE gpu_platform_federation_routes_total counter",
+                    f"gpu_platform_federation_routes_total {self._federation_routes_total}",
                 ]
             )
 
@@ -674,6 +698,12 @@ def register_observability_routes(
             "pollux_goodput_and_young_daly_checkpoint",
             "temporal_carbon_shift_and_spot_arbitrage",
             "cusum_mad_prefailure_drift_detector",
+            "k8s_live_dcgm_actuation_taint_bridge",
+            "grpo_rlhf_colocation_planner",
+            "model_factory_promotion_gate",
+            "warm_isolated_agent_sandbox_pool",
+            "v3_interactive_control_center_ui",
+            "bidirectional_chatops_and_multicluster_federation",
         ]
         if ui_active:
             features.extend(["interactive_ui_oidc_sso", "blueprint_catalog_ui_allinone"])

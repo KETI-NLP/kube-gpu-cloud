@@ -1,0 +1,56 @@
+name: Publish Packages & Helm OCI Chart
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build-wheels-and-helm-oci:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build Python distribution wheels
+        run: |
+          python -m pip install --upgrade pip build
+          mkdir -p dist
+          for pkg in contracts evidence training-sdk client cli server; do
+            python -m build --wheel --outdir dist "packages/$pkg"
+          done
+          ls -lh dist/
+
+      - name: Upload wheel artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: kube-gpu-cloud-wheels
+          path: dist/*.whl
+
+      - name: Install Helm
+        uses: azure/setup-helm@v4
+        with:
+          version: v3.16.4
+
+      - name: Package & lint Helm chart
+        run: |
+          helm lint deploy/gpu-platform
+          helm package deploy/gpu-platform --destination dist/
+
+      - name: Push Helm OCI chart to GHCR
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$GHCR_TOKEN" | helm registry login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          helm push dist/gpu-platform-*.tgz oci://ghcr.io/keti-nlp/charts

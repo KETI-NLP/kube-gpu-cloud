@@ -204,6 +204,33 @@ MCP_TOOLS: list[dict[str, Any]] = [
             },
         },
     },
+    {
+        "name": "gpu_plan_grpo",
+        "description": "Plan GRPO / PPO-RLHF multi-role GPU colocation (sleep-wake vs split pools) and identify rollout vs train bottlenecks.",
+        "inputSchema": {
+            "type": "object",
+            "required": ["actor_params_b"],
+            "properties": {
+                "actor_params_b": {"type": "number"},
+                "algorithm": {"type": "string", "default": "grpo"},
+                "total_gpus": {"type": "integer", "default": 8},
+                "group_size": {"type": "integer", "default": 8},
+            },
+        },
+    },
+    {
+        "name": "gpu_federation_route",
+        "description": "Route a GPU job across federated on-prem & cloud clusters optimizing dataset locality, tariff & carbon.",
+        "inputSchema": {
+            "type": "object",
+            "required": ["gpus"],
+            "properties": {
+                "gpus": {"type": "integer"},
+                "gpu_sku": {"type": "string"},
+                "dataset_name": {"type": "string"},
+            },
+        },
+    },
 ]
 
 
@@ -282,6 +309,10 @@ class GpuCloudMcpServer:
             return self._sdk.optimize_temporal_shift(arguments)
         if name == "gpu_detect_drift":
             return self._sdk.detect_drift(arguments)
+        if name == "gpu_plan_grpo":
+            return self._sdk.plan_grpo(arguments)
+        if name == "gpu_federation_route":
+            return self._sdk.route_federated_job(arguments)
         raise ValueError(f"Unknown MCP tool '{name}'")
 
     def handle_request(self, message: dict[str, Any]) -> dict[str, Any] | None:
@@ -298,7 +329,7 @@ class GpuCloudMcpServer:
                 "result": {
                     "protocolVersion": MCP_PROTOCOL_VERSION,
                     "capabilities": {"tools": {}},
-                    "serverInfo": {"name": "kube-gpu-cloud-mcp", "version": "2.5.0"},
+                    "serverInfo": {"name": "kube-gpu-cloud-mcp", "version": "3.0.0"},
                 },
             }
         if method == "tools/list":

@@ -428,3 +428,53 @@ class GpuCloud:
 
     def detect_drift(self, spec: dict[str, Any]) -> dict[str, Any]:
         return self._client.request("POST", "/api/v1/telemetry/detect-drift", json=spec)
+
+    def ingest_dcgm_actuation(
+        self,
+        *,
+        metrics_text: str,
+        temp_history_by_node: dict[str, list[float]] | None = None,
+        dry_run: bool = True,
+    ) -> dict[str, Any]:
+        return self._client.request(
+            "POST",
+            "/api/v1/actuation/dcgm-ingest",
+            json={
+                "metrics_text": metrics_text,
+                "temp_history_by_node": temp_history_by_node,
+                "dry_run": dry_run,
+            },
+        )
+
+    def plan_grpo(self, spec: dict[str, Any]) -> dict[str, Any]:
+        return self._client.request("POST", "/api/v1/ai-workloads/grpo-plan", json=spec)
+
+    def create_model_factory(self, spec: dict[str, Any]) -> dict[str, Any]:
+        return self._client.request("POST", "/api/v1/ai-workloads/model-factory", json=spec)
+
+    def evaluate_model_factory_gate(self, run_id: str, scores: dict[str, float]) -> dict[str, Any]:
+        return self._client.request(
+            "POST",
+            f"/api/v1/ai-workloads/model-factory/{run_id}/evaluate-gate",
+            json={"scores": scores},
+        )
+
+    def ensure_sandbox_pool(self, *, pool_size: int = 4, ttl_seconds: int = 300) -> dict[str, Any]:
+        return self._client.request(
+            "POST",
+            "/api/v1/ai-workloads/sandboxes/pool",
+            json={"pool_size": pool_size, "ttl_seconds": ttl_seconds},
+        )
+
+    def acquire_sandbox(self, *, agent_id: str, task_id: str = "") -> dict[str, Any]:
+        return self._client.request(
+            "POST",
+            "/api/v1/ai-workloads/sandboxes/acquire",
+            json={"agent_id": agent_id, "task_id": task_id},
+        )
+
+    def register_federated_cluster(self, spec: dict[str, Any]) -> dict[str, Any]:
+        return self._client.request("POST", "/api/v1/federation/clusters", json=spec)
+
+    def route_federated_job(self, spec: dict[str, Any]) -> dict[str, Any]:
+        return self._client.request("POST", "/api/v1/federation/route", json=spec)

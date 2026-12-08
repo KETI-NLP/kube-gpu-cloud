@@ -66,7 +66,15 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
     )
     train_app = typer.Typer(
         no_args_is_help=True,
-        help="Plan 3D parallelism (TPxPPxDP+ZeRO), Pollux Goodput scaling & Young-Daly checkpoint intervals.",
+        help="Plan 3D parallelism (TPxPPxDP+ZeRO), Pollux Goodput, Young-Daly & GRPO/RLHF colocation.",
+    )
+    fed_app = typer.Typer(
+        no_args_is_help=True,
+        help="Manage multi-cluster GPU federation and global dataset/carbon-aware routing.",
+    )
+    sbx_app = typer.Typer(
+        no_args_is_help=True,
+        help="Manage warm isolated Agent Sandbox pools for coding/RL evaluation.",
     )
 
     app.add_typer(keys_app, name="keys")
@@ -89,6 +97,8 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
     app.add_typer(opt_app, name="optimizer")
     app.add_typer(iam_app, name="iam")
     app.add_typer(train_app, name="training")
+    app.add_typer(fed_app, name="federation")
+    app.add_typer(sbx_app, name="sandboxes")
 
     @app.command(
         "doctor", help="Diagnose API connectivity, TLS, auth/scopes, storage backend, and SLO."
@@ -961,5 +971,68 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
                         "gpus": gpus,
                         "carbon_weight": carbon_weight,
                     },
+                )
+            )
+
+    @train_app.command("plan-grpo")
+    def train_plan_grpo(
+        ctx: typer.Context,
+        params_b: Annotated[float, typer.Option("--params-b")],
+        gpus: Annotated[int, typer.Option()] = 8,
+        group_size: Annotated[int, typer.Option()] = 8,
+        algorithm: Annotated[str, typer.Option()] = "grpo",
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "POST",
+                    "/api/v1/ai-workloads/grpo-plan",
+                    json={
+                        "actor_params_b": params_b,
+                        "total_gpus": gpus,
+                        "group_size": group_size,
+                        "algorithm": algorithm,
+                    },
+                )
+            )
+
+    @fed_app.command("clusters")
+    def fed_clusters(ctx: typer.Context):
+        with connection(ctx) as client:
+            emit(client.request("GET", "/api/v1/federation/clusters"))
+
+    @fed_app.command("route")
+    def fed_route(
+        ctx: typer.Context,
+        gpus: Annotated[int, typer.Option()] = 4,
+        gpu_sku: Annotated[str | None, typer.Option()] = None,
+        dataset: Annotated[str | None, typer.Option()] = None,
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "POST",
+                    "/api/v1/federation/route",
+                    json={"gpus": gpus, "gpu_sku": gpu_sku, "dataset_name": dataset},
+                )
+            )
+
+    @sbx_app.command("list")
+    def sbx_list(ctx: typer.Context):
+        with connection(ctx) as client:
+            emit(client.request("GET", "/api/v1/ai-workloads/sandboxes"))
+
+    @sbx_app.command("acquire")
+    def sbx_acquire(
+        ctx: typer.Context,
+        agent_id: Annotated[str, typer.Option()] = "cli-agent",
+        task_id: Annotated[str, typer.Option()] = "",
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "POST",
+                    "/api/v1/ai-workloads/sandboxes/acquire",
+                    json={"agent_id": agent_id, "task_id": task_id},
                 )
             )
