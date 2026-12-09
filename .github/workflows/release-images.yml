@@ -112,6 +112,7 @@ jobs:
           image: ghcr.io/${{ steps.meta.outputs.owner }}/gpu-platform-runtime@${{ steps.build.outputs.digest }}
           format: cyclonedx-json
           output-file: dist/sbom.cdx.json
+          upload-release-assets: false
 
       - name: Attest SBOM and GitHub build provenance
         if: github.event_name == 'push' || inputs.push == true
