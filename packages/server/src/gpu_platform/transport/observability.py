@@ -35,7 +35,7 @@ BYPASS_RATE_LIMIT_PATHS = frozenset(
         "/api/v1/extensions/openapi.json",
     }
 )
-PLATFORM_VERSION = "3.5.0"
+PLATFORM_VERSION = "3.6.0"
 
 
 def normalize_path(path: str) -> str:
@@ -98,6 +98,9 @@ class MetricsRegistry:
         self._team_budget_blocks_total: int = 0
         self._slurm_migrations_total: int = 0
         self._eval_runs_total: int = 0
+        self._copilot_queries_total: int = 0
+        self._teams_bootstrapped_total: int = 0
+        self._checkpoints_pruned_total: int = 0
         self._started_at: float = time.time()
 
     def observe_request(self, method: str, path: str, status: int, duration_s: float) -> None:
@@ -277,6 +280,18 @@ class MetricsRegistry:
         with self._lock:
             self._eval_runs_total += 1
 
+    def inc_copilot_queries(self) -> None:
+        with self._lock:
+            self._copilot_queries_total += 1
+
+    def inc_teams_bootstrapped(self) -> None:
+        with self._lock:
+            self._teams_bootstrapped_total += 1
+
+    def inc_checkpoints_pruned(self, count: int = 1) -> None:
+        with self._lock:
+            self._checkpoints_pruned_total += max(0, int(count))
+
     def slo_snapshot(self) -> dict[str, Any]:
         with self._lock:
             total = sum(self._requests.values())
@@ -450,6 +465,15 @@ class MetricsRegistry:
                     "# HELP gpu_platform_eval_runs_total Total model and prompt A/B evaluation harness runs completed.",
                     "# TYPE gpu_platform_eval_runs_total counter",
                     f"gpu_platform_eval_runs_total {self._eval_runs_total}",
+                    "# HELP gpu_platform_copilot_queries_total Total air-gapped natural-language copilot queries handled.",
+                    "# TYPE gpu_platform_copilot_queries_total counter",
+                    f"gpu_platform_copilot_queries_total {self._copilot_queries_total}",
+                    "# HELP gpu_platform_teams_bootstrapped_total Total teams provisioned via 1-click onboarding bootstrapper.",
+                    "# TYPE gpu_platform_teams_bootstrapped_total counter",
+                    f"gpu_platform_teams_bootstrapped_total {self._teams_bootstrapped_total}",
+                    "# HELP gpu_platform_checkpoints_pruned_total Total obsolete checkpoints pruned by retention policies.",
+                    "# TYPE gpu_platform_checkpoints_pruned_total counter",
+                    f"gpu_platform_checkpoints_pruned_total {self._checkpoints_pruned_total}",
                     "# HELP gpu_platform_federation_routes_total Total global multi-cluster federation routing decisions.",
                     "# TYPE gpu_platform_federation_routes_total counter",
                     f"gpu_platform_federation_routes_total {self._federation_routes_total}",
@@ -885,6 +909,11 @@ def register_observability_routes(
             "team_monthly_hard_budget_caps_and_daily_ops_digest",
             "slurm_sbatch_one_click_migration_and_env_recipes",
             "model_and_prompt_ab_eval_harness_canary_gate",
+            "ui_v36_role_tabs_ctrlk_palette_and_ko_en_i18n",
+            "air_gapped_natural_language_copilot_ko_en",
+            "smart_submit_cost_carbon_advisor",
+            "workspace_zero_ssh_ide_connect_profiles",
+            "checkpoint_catalog_retention_resume_and_team_bootstrap",
         ]
         if ui_active:
             features.extend(["interactive_ui_oidc_sso", "blueprint_catalog_ui_allinone"])

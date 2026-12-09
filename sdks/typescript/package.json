@@ -1,6 +1,6 @@
 {
   "name": "@keti-nlp/kube-gpu-cloud-sdk",
-  "version": "3.5.0",
+  "version": "3.6.0",
   "description": "Zero-dependency TypeScript/Node.js SDK for Kube GPU Cloud (OpenAI/Anthropic/Responses, LLMOps Flywheel, Governance, Capacity ROI).",
   "type": "module",
   "main": "index.ts",

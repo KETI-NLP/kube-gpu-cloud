@@ -128,4 +128,23 @@ export class KubeGpuCloud {
   runModelEval(spec: Record<string, unknown>) {
     return this.request("POST", "/api/v1/evals/runs", spec);
   }
+
+  askCopilot(query: string) {
+    return this.request("POST", "/api/v1/copilot/query", { query });
+  }
+
+  smartSubmitAdvisor(spec: Record<string, unknown>) {
+    return this.request("POST", "/api/v1/advisor/submit-plan", spec);
+  }
+
+  workspaceConnectProfile(workspaceId: string, ide = "vscode", localPort = 8888) {
+    return this.request("POST", `/api/v1/workspaces/${workspaceId}/connect-profile`, {
+      ide,
+      local_port: localPort,
+    });
+  }
+
+  bootstrapTeam(spec: Record<string, unknown>) {
+    return this.request("POST", "/api/v1/onboarding/bootstrap-team", spec);
+  }
 }

@@ -1,9 +1,10 @@
 # Kube GPU Cloud 문서 포털
 
-**Kube GPU Cloud** (`KETI-NLP/kube-gpu-cloud`, `v3.5.0`) 공식 문서에 오신 것을 환영합니다.  
+**Kube GPU Cloud** (`KETI-NLP/kube-gpu-cloud`, `v3.6.0`) 공식 문서에 오신 것을 환영합니다.  
 역할에 맞는 가이드를 선택해 시작하세요.
 
-- **NEW (`v3.5.0` Autonomous Telemetry Ops, Researcher Migration & Eval Harness)**: [Zero-SSH 라이브 텔레메트리 수집기(Helm CronJob)·실시간 NOC SSE 스트림(`/stream`)·Idle-GPU Auto-Reaper(리컨사일러 연동), 팀 월간 하드 예산 캡(`402` 차단/Spot 강등) & 일간 클러스터 다이제스트, Slurm `#SBATCH` 1-Click 마이그레이션(`gpuctl import-slurm`), SHA-256 캐시 커스텀 환경 레시피/Rootless Kaniko, 모델·프롬프트 A/B Eval 하네스 & Canary 게이트, Helm `values.schema.json` & 올그린 CI(193 확장 API)](releases/v3.5.0.md)
+- **NEW (`v3.6.0` Everyday UX & Zero-Friction Developer Suite)**: [`/ui` 역할별 5대 탭·`Ctrl+K` Command Palette·한/영 전환 토글, 폐쇄망 한/영 자연어 코파일럿(`gpuctl ask`), 스마트 제출 비용·탄소 어드바이저(`gpuctl estimate`), Zero-SSH IDE 연결 프로파일(`gpuctl connect` — VS Code/Cursor/`.devcontainer`), 체크포인트 카탈로그·자동 보존 Prune·1-Click 재개/모델 승격, 6단계 일괄 1-Click 팀 온보딩(`gpuctl init-team`, 201 확장 API)](releases/v3.6.0.md)
+- **Autonomous Telemetry Ops, Researcher Migration & Eval Harness (`v3.5.0`)**: [Zero-SSH 라이브 텔레메트리 수집기(Helm CronJob)·실시간 NOC SSE 스트림(`/stream`)·Idle-GPU Auto-Reaper(리컨사일러 연동), 팀 월간 하드 예산 캡(`402` 차단/Spot 강등) & 일간 클러스터 다이제스트, Slurm `#SBATCH` 1-Click 마이그레이션(`gpuctl import-slurm`), SHA-256 캐시 커스텀 환경 레시피/Rootless Kaniko, 모델·프롬프트 A/B Eval 하네스 & Canary 게이트, Helm `values.schema.json` & 올그린 CI(193 확장 API)](releases/v3.5.0.md)
 - **Live Cluster Monitoring & Observability Console (`v3.4.0`)**: [실시간 노드·GPU 히트맵 & SVG 스파크라인 콘솔(`/ui`), 인클러스터 K8s 노드 라이브 폴러(`/api/v1/cluster-monitor/poll-k8s`), 할당-유휴 좀비 GPU 레이더(`/idle-radar`), 내장 경보 센터(`Active→Ack→Resolved`), 120-포인트 시계열 이력, Prometheus 5대 게이지, `gpuctl monitor`·SDK·MCP 및 레거시 `v1.1`~`v1.3` Scoped API Key 통합 지원(180 확장 API)](releases/v3.4.0.md)
 - **Production Hardening & Multimodal (`v3.3.0`)**: [Anthropic `/v1/messages` 네이티브 SSE 스트리밍, Whisper 음성(`/v1/audio/transcriptions`)·Flux 이미지(`/v1/images/generations`) 멀티모달 게이트웨이, 통합 백그라운드 자율 리컨사일러 데몬, Helm 14-패널 Grafana v3.3 대시보드 & 경보, 크로스-테넌트 보안 침투 & 전 버전(`v1.1`~`v3.3`) 346/346 통합 인증](releases/v3.3.0.md)
 - **LLMOps Flywheel & Governance (`v3.2.0`)**: [프로덕션 프롬프트 레지스트리·트레이스·1-Click SFT/DPO 데이터 플라이휠, 에이전트 Tool 보안 가드레일·JSON Schema 검증·상태 저장형 `/v1/responses`, 데이터셋 PII/중복 감사·Model-Data 계보 그래프, GPU CronJobs·Buy-vs-Burst ROI 플래너·서명된 DR 백업/복원, 공개 `/status` & 무의존 TypeScript SDK](releases/v3.2.0.md)

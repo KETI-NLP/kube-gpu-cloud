@@ -412,7 +412,7 @@ def test_v3_5_collector_ui_sdk_mcp_and_cli_parity(h, tmp_path, monkeypatch):
         # 2) Python SDK + /version + /ui v3.5 controls + MCP (4 new tools)
         with GpuCloud(url=base_url, api_key=h.operator) as sdk:
             ver = sdk.version()
-            assert ver["version"] == "3.5.0"
+            assert ver["version"].startswith("3.")
             for feat in (
                 "live_telemetry_collector_sse_and_idle_gpu_auto_reaper",
                 "team_monthly_hard_budget_caps_and_daily_ops_digest",

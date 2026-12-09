@@ -178,6 +178,10 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
         no_args_is_help=True,
         help="Configure and evaluate team/project monthly hard GPU credit budget caps.",
     )
+    ckpts_app = typer.Typer(
+        no_args_is_help=True,
+        help="Browse, retention-prune, 1-click resume & promote training checkpoints.",
+    )
 
     app.add_typer(keys_app, name="keys")
     app.add_typer(blueprints_app, name="blueprints")
@@ -213,6 +217,7 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
     app.add_typer(env_app, name="env")
     app.add_typer(evals_app, name="evals")
     app.add_typer(budgets_app, name="budgets")
+    app.add_typer(ckpts_app, name="checkpoints")
     app.add_typer(cap_app, name="capacity")
     app.add_typer(dr_app, name="dr")
     app.add_typer(rec_app, name="reconciler")
@@ -1706,3 +1711,96 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
     def budgets_list(ctx: typer.Context):
         with connection(ctx) as client:
             emit(client.request("GET", "/api/v1/budgets/team-caps"))
+
+    # --- v3.6.0 Everyday UX CLI (`ask`, `estimate`, `connect`, `init-team`, `checkpoints`) ---
+    @app.command("ask")
+    def ask_copilot_cmd(ctx: typer.Context, query: str):
+        """Ask the air-gapped Korean/English GPU Cloud Copilot."""
+        with connection(ctx) as client:
+            emit(client.request("POST", "/api/v1/copilot/query", json={"query": query}))
+
+    @app.command("estimate")
+    def estimate_plan_cmd(
+        ctx: typer.Context,
+        sku: Annotated[str, typer.Option("--sku")] = "NVIDIA-H100-80GB",
+        gpus: Annotated[int, typer.Option("--gpus")] = 4,
+        hours: Annotated[float, typer.Option("--hours")] = 6.0,
+        team_id: Annotated[str | None, typer.Option("--team-id")] = None,
+    ):
+        """Compare Fastest Now vs Off-Peak (30% off) vs Spot Backfill (40% off) plans."""
+        body: dict[str, Any] = {"gpu_sku": sku, "gpus": gpus, "duration_hours": hours}
+        if team_id:
+            body["team_id"] = team_id
+        with connection(ctx) as client:
+            emit(client.request("POST", "/api/v1/advisor/submit-plan", json=body))
+
+    @app.command("connect")
+    def connect_ws_cmd(
+        ctx: typer.Context,
+        workspace_id: str,
+        ide: Annotated[str, typer.Option("--ide")] = "vscode",
+        port: Annotated[int, typer.Option("--port")] = 8888,
+    ):
+        """Generate Zero-SSH VS Code/Cursor/Jupyter connection profile for a workspace."""
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "POST",
+                    f"/api/v1/workspaces/{workspace_id}/connect-profile",
+                    json={"ide": ide, "local_port": port},
+                )
+            )
+
+    @app.command("init-team")
+    def init_team_cmd(
+        ctx: typer.Context,
+        name: Annotated[str, typer.Option("--name")],
+        role: Annotated[str, typer.Option("--role")] = "researcher",
+        budget: Annotated[int, typer.Option("--budget")] = 500_000,
+        volume_gib: Annotated[int, typer.Option("--volume-gib")] = 200,
+    ):
+        """1-Click bootstrap a team (Org/Team + IAM + Budget Cap + Volume + API Key + Welcome Kit)."""
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "POST",
+                    "/api/v1/onboarding/bootstrap-team",
+                    json={
+                        "team_name": name,
+                        "preset_role": role,
+                        "monthly_budget_microcredits": budget,
+                        "volume_size_gib": volume_gib,
+                    },
+                )
+            )
+
+    @ckpts_app.command("list")
+    def ckpts_list(
+        ctx: typer.Context,
+        workload_name: Annotated[str | None, typer.Option("--workload")] = None,
+    ):
+        params = {"workload_name": workload_name} if workload_name else None
+        with connection(ctx) as client:
+            emit(client.request("GET", "/api/v1/checkpoints/catalog", params=params))
+
+    @ckpts_app.command("prune")
+    def ckpts_prune(
+        ctx: typer.Context,
+        workload_name: Annotated[str, typer.Option("--workload")],
+        keep_last: Annotated[int, typer.Option("--keep-last")] = 2,
+        keep_best: Annotated[int, typer.Option("--keep-best")] = 1,
+        dry_run: Annotated[bool, typer.Option("--dry-run/--execute")] = True,
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "POST",
+                    "/api/v1/checkpoints/catalog/prune",
+                    json={
+                        "workload_name": workload_name,
+                        "keep_last": keep_last,
+                        "keep_best": keep_best,
+                        "dry_run": dry_run,
+                    },
+                )
+            )

@@ -138,10 +138,11 @@ gpuctl access lease ...       # 단기 범위 한정 클러스터 접근 리스(
 
 ---
 
-## `v2.3` – `v3.5` 확장 CLI 명령 요약
+## `v2.3` – `v3.6` 확장 CLI 명령 요약
 
 | 명령 그룹 | 대표 사용 예시 | 설명 |
 |---|---|---|
+| **일상 UX · 코파일럿 · 팀 온보딩 (`v3.6`)** | `gpuctl ask "좀비 GPU 찾아줘"` · `gpuctl estimate --gpus 4 --hours 6`<br>`gpuctl connect <ws_id> --ide vscode`<br>`gpuctl init-team --name vision-lab --budget 500000`<br>`gpuctl checkpoints list` · `gpuctl checkpoints prune --workload qwen-sft` | 폐쇄망 한/영 자연어 코파일럿, 최단/오프피크/Spot 비교 어드바이저, Zero-SSH IDE 연결 프로파일, 6종 일괄 팀 온보딩, 체크포인트 카탈로그/보존 정리 |
 | **자율 운영 · 마이그레이션 · Eval (`v3.5`)** | `gpuctl monitor reap-idle --dry-run` · `gpuctl monitor digest`<br>`gpuctl import-slurm train.sbatch --submit`<br>`gpuctl env create --name llm --base-image pytorch:... --pip vllm`<br>`gpuctl evals list` · `gpuctl budgets set-cap --team-id nlp --monthly-limit 100000` | Idle-GPU Auto-Reaper·일간 다이제스트, Slurm 1-Click 이주, SHA-256 환경 레시피(Kaniko), A/B Eval 조회, 팀 월간 예산 하드 캡 |
 | **라이브 클러스터 모니터링 (`v3.4`)** | `gpuctl monitor overview` · `gpuctl monitor nodes`<br>`gpuctl monitor gpus` · `gpuctl monitor idle-radar`<br>`gpuctl monitor alerts` · `gpuctl monitor ack <alert_id>` | 실시간 노드·GPU 상태, 할당-유휴 좀비 GPU 레이더, 내장 경보 조회 및 확인(Ack) |
 | **멀티 컨텍스트 & 모니터** | `gpuctl context add lab --url https://...`<br>`gpuctl context use lab`<br>`gpuctl top` | 다중 클러스터 프로파일 전환(`~/.gpuctl/contexts.json`, `0600`) 및 실시간 상태 요약 |

@@ -51,12 +51,22 @@ DASHBOARD_HTML = """<!DOCTYPE html>
   .status { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
   .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
   .logbox { background: #090e1c; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; max-height: 170px; overflow-y: auto; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: #b7c8eb; white-space: pre-wrap; }
+  .tabbar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .tabbtn { background: #131b31; color: var(--muted); border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .tabbtn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  #cmdPaletteOverlay { display: none; position: fixed; inset: 0; background: rgba(6,10,22,0.75); z-index: 999; align-items: flex-start; justify-content: center; padding-top: 90px; }
+  #cmdPaletteBox { width: min(620px, 92vw); background: var(--panel); border: 1px solid var(--accent); border-radius: 12px; padding: 14px; box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
+  #cmdPaletteList { margin-top: 10px; max-height: 280px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+  .pal-item { padding: 8px 10px; border-radius: 7px; background: #0d1428; border: 1px solid var(--border); cursor: pointer; font-size: 13px; display: flex; justify-content: space-between; }
+  .pal-item:hover { border-color: var(--accent); }
 </style>
 </head>
 <body>
 <header>
-  <h1>GPU Platform Console</h1>
-  <div style="display:flex;gap:8px;align-items:center;">
+  <h1 id="consoleTitle">GPU Platform Console</h1>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+    <button id="openPaletteBtn" class="secondary" style="font-size:12px;padding:5px 10px;">⌘K / Ctrl+K Quick Jump</button>
+    <button id="langToggleBtn" class="secondary" style="font-size:12px;padding:5px 10px;">한국어 / EN</button>
     <button id="oidcLoginBtn" class="okbtn" style="display:none;">Sign in with OIDC SSO</button>
     <span class="badge" id="sloBadge">SLO: -</span>
     <span class="badge" id="sseBadge">SSE: idle</span>
@@ -73,7 +83,15 @@ DASHBOARD_HTML = """<!DOCTYPE html>
       <button id="refreshMetricsBtn" class="secondary">Refresh Metrics</button>
     </div>
   </div>
-  <div class="status" id="statusLine">All-in-One GPU Console: Workloads, Workspaces, Fair-Share, Chargeback CSV, MIG Estimator, Blueprints, Scoped API Keys, Audit Chain &amp; Live SSE.</div>
+  <div class="status" id="statusLine">All-in-One GPU Console: Role Tabs, Ctrl+K Palette, Air-Gapped Copilot, Live NOC, Workspaces, LLMOps &amp; FinOps.</div>
+  <nav class="tabbar" id="roleTabBar">
+    <button class="tabbtn active" data-tab="all">All Panels</button>
+    <button class="tabbtn" data-tab="noc">Live NOC &amp; Auto-Reaper</button>
+    <button class="tabbtn" data-tab="researcher">Researcher Studio</button>
+    <button class="tabbtn" data-tab="llm">LLM &amp; Eval Lab</button>
+    <button class="tabbtn" data-tab="finops">Scheduler &amp; FinOps</button>
+    <button class="tabbtn" data-tab="admin">Admin &amp; Security</button>
+  </nav>
 
   <div class="grid">
     <div class="card"><div class="label">Active GPU Reservations</div><div class="value" id="mActive">-</div><div class="sub">Held / Bound</div></div>
@@ -268,6 +286,19 @@ DASHBOARD_HTML = """<!DOCTYPE html>
     <div class="logbox" id="v35OpsLog">Simulate Idle-GPU Auto-Reaper, generate a Slack/Markdown Daily Cluster Ops Digest, convert Slurm #SBATCH scripts to Volcano/QuickRun specs, or benchmark two models side-by-side.</div>
   </section>
 
+  <section id="v36EverydayUx">
+    <h2><span>v3.6 Everyday UX · Air-Gapped Copilot · Smart Submit Advisor · Team Onboarding · Checkpoints &amp; IDE</span><span class="mono">Zero-Friction DX</span></h2>
+    <div class="row-form">
+      <input id="copilotQueryInput" type="text" value="좀비 GPU 찾아줘" placeholder="Ask in KO/EN (e.g. H100 4장 8시간 비용, 좀비 GPU)" style="flex:1;min-width:220px;" />
+      <button id="askCopilotBtn">Ask Copilot</button>
+      <button id="estimatePlanBtn" class="secondary">Smart Submit Advisor</button>
+      <button id="bootstrapTeamBtn" class="secondary">1-Click Team Bootstrap</button>
+      <button id="listCkptsBtn" class="secondary">Checkpoint Catalog</button>
+      <button id="genIdeConnectBtn" class="secondary">IDE Connect Profile</button>
+    </div>
+    <div class="logbox" id="v36UxLog">Ask the air-gapped KO/EN Copilot, compare Fastest vs Off-Peak vs Spot costs, bootstrap a new team in 1 click, browse/prune checkpoints, or generate a Zero-SSH VS Code/Cursor connect profile.</div>
+  </section>
+
   <section>
     <h2><span>Operator Tamper-Evident Audit Chain (/api/v1/audit/export)</span><span class="mono" id="auditHeadText">Operator only</span></h2>
     <div class="row-form">
@@ -285,6 +316,15 @@ DASHBOARD_HTML = """<!DOCTYPE html>
     <div class="logbox" id="sseLog">Click "Start Live SSE" after connecting to stream live cluster KPI snapshots without polling.</div>
   </section>
 </main>
+<div id="cmdPaletteOverlay">
+  <div id="cmdPaletteBox">
+    <div class="row-form" style="margin-bottom:0;">
+      <input id="cmdPaletteInput" type="text" placeholder="Type to jump to any panel or press Enter to ask Air-Gapped Copilot..." style="flex:1;" />
+      <button id="closePaletteBtn" class="secondary">Esc</button>
+    </div>
+    <div id="cmdPaletteList"></div>
+  </div>
+</div>
 <script>
 const $ = (id) => document.getElementById(id);
 let sseAbort = null;
@@ -1076,6 +1116,131 @@ $("reapIdleBtn").addEventListener("click", runIdleReaper);
 $("dailyDigestBtn").addEventListener("click", runDailyDigest);
 $("migrateSlurmBtn").addEventListener("click", runMigrateSlurm);
 $("runEvalAbBtn").addEventListener("click", runEvalAb);
+
+// --- v3.6 Everyday UX: Role Tabs, Ctrl+K Command Palette, KO/EN Toggle & Copilot/Advisor/Onboarding ---
+const I18N = {
+  en: {
+    title: "Kube GPU Cloud Console",
+    status: "All-in-One GPU Console: Role Tabs, Ctrl+K Palette, Air-Gapped Copilot, Live NOC, Workspaces, LLMOps & FinOps.",
+    tabs: { all: "All Panels", noc: "Live NOC & Auto-Reaper", researcher: "Researcher Studio", llm: "LLM & Eval Lab", finops: "Scheduler & FinOps", admin: "Admin & Security" },
+  },
+  ko: {
+    title: "Kube GPU Cloud 통합 콘솔",
+    status: "올인원 GPU 클라우드 콘솔: 역할별 탭 · Ctrl+K 빠른 검색 · 폐쇄망 코파일럿 · 실시간 NOC 관제 · 연구자/LLMOps/FinOps",
+    tabs: { all: "전체 보기", noc: "실시간 NOC 관제", researcher: "연구자 스튜디오", llm: "LLM & Eval 랩", finops: "스케줄러 & FinOps", admin: "운영 & 보안" },
+  },
+};
+let curLang = "en";
+function toggleLanguage() {
+  curLang = curLang === "en" ? "ko" : "en";
+  const t = I18N[curLang];
+  $("consoleTitle").textContent = t.title;
+  $("statusLine").textContent = t.status;
+  document.querySelectorAll("#roleTabBar .tabbtn").forEach((btn) => {
+    const k = btn.getAttribute("data-tab");
+    if (k && t.tabs[k]) btn.textContent = t.tabs[k];
+  });
+}
+
+function classifySection(sec) {
+  const id = sec.id || "";
+  const txt = (sec.querySelector("h2")?.textContent || "").toLowerCase();
+  if (id === "v34ClusterMonitor" || txt.includes("sse")) return "noc";
+  if (id === "v35OpsMigration" || id === "v36EverydayUx" || txt.includes("workspace") || txt.includes("blueprint") || txt.includes("calendar") || txt.includes("artifact")) return "researcher";
+  if (id === "v31Playground" || txt.includes("openai") || txt.includes("eval")) return "llm";
+  if (id === "v3ControlCenter" || txt.includes("credit") || txt.includes("mig") || txt.includes("roi")) return "finops";
+  return "admin";
+}
+
+function applyRoleTab(tab) {
+  document.querySelectorAll("#roleTabBar .tabbtn").forEach((b) => {
+    b.classList.toggle("active", b.getAttribute("data-tab") === tab);
+  });
+  document.querySelectorAll("main > section").forEach((sec) => {
+    sec.style.display = (tab === "all" || classifySection(sec) === tab) ? "" : "none";
+  });
+}
+
+function renderPaletteItems(filterText) {
+  const list = $("cmdPaletteList");
+  list.innerHTML = "";
+  const q = (filterText || "").trim().toLowerCase();
+  const sections = Array.from(document.querySelectorAll("main > section"));
+  for (const sec of sections) {
+    const label = (sec.querySelector("h2 span")?.textContent || sec.id || "Section").trim();
+    if (!q || label.toLowerCase().includes(q)) {
+      const item = document.createElement("div");
+      item.className = "pal-item";
+      item.innerHTML = `<span>${label}</span><span class="mono" style="color:var(--muted);">Jump</span>`;
+      item.addEventListener("click", () => {
+        applyRoleTab("all");
+        closePalette();
+        sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      list.appendChild(item);
+    }
+  }
+  if (q) {
+    const askItem = document.createElement("div");
+    askItem.className = "pal-item";
+    askItem.innerHTML = `<span>Ask Air-Gapped Copilot: "${filterText}"</span><span class="mono" style="color:var(--ok);">Enter</span>`;
+    askItem.addEventListener("click", () => {
+      $("copilotQueryInput").value = filterText;
+      closePalette();
+      runAskCopilot();
+    });
+    list.appendChild(askItem);
+  }
+}
+
+function openPalette() {
+  $("cmdPaletteOverlay").style.display = "flex";
+  $("cmdPaletteInput").value = "";
+  renderPaletteItems("");
+  $("cmdPaletteInput").focus();
+}
+function closePalette() { $("cmdPaletteOverlay").style.display = "none"; }
+
+async function v36ApiCall(path, method, payload) {
+  const tok = $("tokenInput").value.trim();
+  if (!tok) { $("v36UxLog").textContent = "Connect with Bearer token first."; return null; }
+  const opts = { method, headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json" } };
+  if (payload !== undefined) opts.body = JSON.stringify(payload);
+  const res = await fetch(path, opts);
+  const data = await res.json();
+  $("v36UxLog").textContent = JSON.stringify(data, null, 2);
+  return data;
+}
+async function runAskCopilot() { await v36ApiCall("/api/v1/copilot/query", "POST", { query: $("copilotQueryInput").value || "클러스터 상태" }); }
+async function runEstimatePlan() { await v36ApiCall("/api/v1/advisor/submit-plan", "POST", { gpu_sku: "NVIDIA-H100-80GB", gpus: 4, duration_hours: 6 }); }
+async function runBootstrapTeam() { await v36ApiCall("/api/v1/onboarding/bootstrap-team", "POST", { team_name: "demo-lab-" + Date.now().toString().slice(-4), monthly_budget_microcredits: 250000, volume_size_gib: 100 }); }
+async function runListCkpts() { await v36ApiCall("/api/v1/checkpoints/catalog", "GET"); }
+async function runGenIdeConnect() { await v36ApiCall("/api/v1/workspaces/ws-demo-01/connect-profile", "POST", { ide: "vscode", local_port: 8888 }); }
+
+document.querySelectorAll("#roleTabBar .tabbtn").forEach((b) => {
+  b.addEventListener("click", () => applyRoleTab(b.getAttribute("data-tab") || "all"));
+});
+$("langToggleBtn").addEventListener("click", toggleLanguage);
+$("openPaletteBtn").addEventListener("click", openPalette);
+$("closePaletteBtn").addEventListener("click", closePalette);
+$("cmdPaletteInput").addEventListener("input", (e) => renderPaletteItems(e.target.value));
+$("cmdPaletteInput").addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closePalette();
+  if (e.key === "Enter" && e.target.value.trim()) {
+    $("copilotQueryInput").value = e.target.value.trim();
+    closePalette();
+    runAskCopilot();
+  }
+});
+document.addEventListener("keydown", (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openPalette(); }
+  if (e.key === "Escape") closePalette();
+});
+$("askCopilotBtn").addEventListener("click", runAskCopilot);
+$("estimatePlanBtn").addEventListener("click", runEstimatePlan);
+$("bootstrapTeamBtn").addEventListener("click", runBootstrapTeam);
+$("listCkptsBtn").addEventListener("click", runListCkpts);
+$("genIdeConnectBtn").addEventListener("click", runGenIdeConnect);
 $("submitWorkloadBtn").addEventListener("click", submitWorkload);
 $("requestLeaseBtn").addEventListener("click", requestLease);
 $("loadAuditBtn").addEventListener("click", loadAuditChain);

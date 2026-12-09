@@ -582,7 +582,7 @@ def register_migration_and_eval_routes(
             token_parser,
             authorization,
             api_key_store=getattr(app.state, "api_key_store", None),
-            required_scope="workloads:write",
+            required_scope="workloads:submit",
         )
         body = await request.json()
         try:
@@ -623,7 +623,7 @@ def register_migration_and_eval_routes(
             token_parser,
             authorization,
             api_key_store=getattr(app.state, "api_key_store", None),
-            required_scope="workloads:write",
+            required_scope="workloads:submit",
         )
         body = await request.json()
         try:
@@ -680,7 +680,7 @@ def register_migration_and_eval_routes(
             token_parser,
             authorization,
             api_key_store=getattr(app.state, "api_key_store", None),
-            required_scope="workloads:write",
+            required_scope="workloads:submit",
         )
         if not env_mgr.delete_recipe(tid, env_id):
             return JSONResponse(
@@ -699,7 +699,7 @@ def register_migration_and_eval_routes(
             token_parser,
             authorization,
             api_key_store=getattr(app.state, "api_key_store", None),
-            required_scope="workloads:write",
+            required_scope="workloads:submit",
         )
         body = await request.json()
         try:

@@ -844,3 +844,91 @@ class GpuCloud:
 
     def list_model_evals(self) -> list[dict[str, Any]]:
         return list(self._client.request("GET", "/api/v1/evals/runs").get("items") or [])
+
+    # --- v3.6.0 Everyday UX: Copilot, Smart Submit Advisor, Team Bootstrap, Checkpoints & IDE Connect ---
+    def ask_copilot(self, query: str) -> dict[str, Any]:
+        return self._client.request("POST", "/api/v1/copilot/query", json={"query": query})
+
+    def smart_submit_advisor(
+        self,
+        *,
+        gpu_sku: str = "NVIDIA-H100-80GB",
+        gpus: int = 4,
+        duration_hours: float = 6.0,
+        team_id: str | None = None,
+    ) -> dict[str, Any]:
+        body: dict[str, Any] = {
+            "gpu_sku": gpu_sku,
+            "gpus": gpus,
+            "duration_hours": duration_hours,
+        }
+        if team_id:
+            body["team_id"] = team_id
+        return self._client.request("POST", "/api/v1/advisor/submit-plan", json=body)
+
+    def workspace_connect_profile(
+        self,
+        workspace_id: str,
+        *,
+        ide: str = "vscode",
+        local_port: int = 8888,
+        namespace: str = "gpu-platform",
+    ) -> dict[str, Any]:
+        return self._client.request(
+            "POST",
+            f"/api/v1/workspaces/{workspace_id}/connect-profile",
+            json={"ide": ide, "local_port": local_port, "namespace": namespace},
+        )
+
+    def register_checkpoint(self, spec: dict[str, Any]) -> dict[str, Any]:
+        return self._client.request("POST", "/api/v1/checkpoints/catalog", json=spec)
+
+    def list_checkpoints(self, *, workload_name: str | None = None) -> list[dict[str, Any]]:
+        params = {"workload_name": workload_name} if workload_name else None
+        return list(
+            self._client.request("GET", "/api/v1/checkpoints/catalog", params=params).get("items")
+            or []
+        )
+
+    def prune_checkpoints(
+        self,
+        *,
+        workload_name: str,
+        keep_last: int = 2,
+        keep_best: int = 1,
+        dry_run: bool = False,
+    ) -> dict[str, Any]:
+        return self._client.request(
+            "POST",
+            "/api/v1/checkpoints/catalog/prune",
+            json={
+                "workload_name": workload_name,
+                "keep_last": keep_last,
+                "keep_best": keep_best,
+                "dry_run": dry_run,
+            },
+        )
+
+    def resume_checkpoint(
+        self, checkpoint_id: str, *, gpus: int = 2, auto_submit: bool = True
+    ) -> dict[str, Any]:
+        return self._client.request(
+            "POST",
+            f"/api/v1/checkpoints/catalog/{checkpoint_id}/resume",
+            json={"gpus": gpus, "auto_submit": auto_submit},
+        )
+
+    def promote_checkpoint_model(
+        self, checkpoint_id: str, *, model_name: str | None = None, version: str | None = None
+    ) -> dict[str, Any]:
+        body: dict[str, Any] = {}
+        if model_name:
+            body["model_name"] = model_name
+        if version:
+            body["version"] = version
+        return self._client.request(
+            "POST", f"/api/v1/checkpoints/catalog/{checkpoint_id}/promote-model", json=body
+        )
+
+    def bootstrap_team(self, spec: dict[str, Any]) -> dict[str, Any]:
+        return self._client.request("POST", "/api/v1/onboarding/bootstrap-team", json=spec)

@@ -426,6 +426,63 @@ MCP_TOOLS: list[dict[str, Any]] = [
             },
         },
     },
+    {
+        "name": "gpu_ask_copilot",
+        "description": "Ask the air-gapped Korean/English GPU Cloud Copilot (cluster status, zombie GPUs, cost estimate, 3D parallelism, budgets, checkpoints).",
+        "inputSchema": {
+            "type": "object",
+            "required": ["query"],
+            "properties": {"query": {"type": "string"}},
+        },
+    },
+    {
+        "name": "gpu_smart_submit_advisor",
+        "description": "Compare Fastest Now vs Off-Peak (30% off) vs Spot Backfill (40% off) GPU execution plans with live team budget check.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "gpu_sku": {"type": "string", "default": "NVIDIA-H100-80GB"},
+                "gpus": {"type": "integer", "default": 4},
+                "duration_hours": {"type": "number", "default": 6.0},
+                "team_id": {"type": "string"},
+            },
+        },
+    },
+    {
+        "name": "gpu_workspace_connect_profile",
+        "description": "Generate Zero-SSH VS Code Remote / Cursor / .devcontainer / kubectl port-forward connection profile for a GPU workspace.",
+        "inputSchema": {
+            "type": "object",
+            "required": ["workspace_id"],
+            "properties": {
+                "workspace_id": {"type": "string"},
+                "ide": {"type": "string", "default": "vscode"},
+                "local_port": {"type": "integer", "default": 8888},
+            },
+        },
+    },
+    {
+        "name": "gpu_checkpoint_catalog",
+        "description": "List tracked training checkpoints (with is_best flags) for a tenant or specific workload.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"workload_name": {"type": "string"}},
+        },
+    },
+    {
+        "name": "gpu_bootstrap_team",
+        "description": "1-Click provision a new team (Org/Team + IAM role + Monthly Budget Cap + RWX Volume + Scoped API Key + Welcome Kit).",
+        "inputSchema": {
+            "type": "object",
+            "required": ["team_name"],
+            "properties": {
+                "team_name": {"type": "string"},
+                "preset_role": {"type": "string", "default": "researcher"},
+                "monthly_budget_microcredits": {"type": "integer", "default": 500000},
+                "volume_size_gib": {"type": "integer", "default": 200},
+            },
+        },
+    },
 ]
 
 
@@ -586,6 +643,31 @@ class GpuCloudMcpServer:
                 candidates=list(arguments.get("candidates") or []),
                 cases=list(arguments.get("cases") or []),
             )
+        if name == "gpu_ask_copilot":
+            return self._sdk.ask_copilot(str(arguments["query"]))
+        if name == "gpu_smart_submit_advisor":
+            return self._sdk.smart_submit_advisor(
+                gpu_sku=str(arguments.get("gpu_sku", "NVIDIA-H100-80GB")),
+                gpus=int(arguments.get("gpus", 4)),
+                duration_hours=float(arguments.get("duration_hours", 6.0)),
+                team_id=str(arguments["team_id"]) if arguments.get("team_id") else None,
+            )
+        if name == "gpu_workspace_connect_profile":
+            return self._sdk.workspace_connect_profile(
+                str(arguments["workspace_id"]),
+                ide=str(arguments.get("ide", "vscode")),
+                local_port=int(arguments.get("local_port", 8888)),
+            )
+        if name == "gpu_checkpoint_catalog":
+            return {
+                "items": self._sdk.list_checkpoints(
+                    workload_name=str(arguments["workload_name"])
+                    if arguments.get("workload_name")
+                    else None
+                )
+            }
+        if name == "gpu_bootstrap_team":
+            return self._sdk.bootstrap_team(arguments)
         raise ValueError(f"Unknown MCP tool '{name}'")
 
     def handle_request(self, message: dict[str, Any]) -> dict[str, Any] | None:
@@ -602,7 +684,7 @@ class GpuCloudMcpServer:
                 "result": {
                     "protocolVersion": MCP_PROTOCOL_VERSION,
                     "capabilities": {"tools": {}},
-                    "serverInfo": {"name": "kube-gpu-cloud-mcp", "version": "3.5.0"},
+                    "serverInfo": {"name": "kube-gpu-cloud-mcp", "version": "3.6.0"},
                 },
             }
         if method == "tools/list":
