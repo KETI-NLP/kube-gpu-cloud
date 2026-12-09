@@ -1,0 +1,93 @@
+/**
+ * Zero-dependency TypeScript SDK for Kube GPU Cloud v3.2.0+.
+ * Uses native Fetch API (Node 20+, Deno, Bun, Edge runtimes).
+ */
+
+export interface KubeGpuCloudOptions {
+  baseUrl: string;
+  apiKey?: string;
+}
+
+export class KubeGpuCloud {
+  private readonly baseUrl: string;
+  private readonly apiKey: string;
+
+  constructor(options: KubeGpuCloudOptions) {
+    this.baseUrl = options.baseUrl.replace(/\/+$/, "");
+    this.apiKey = (options.apiKey ?? "").trim();
+  }
+
+  private async request<T = Record<string, unknown>>(
+    method: string,
+    path: string,
+    body?: unknown
+  ): Promise<T> {
+    const headers: Record<string, string> = { Accept: "application/json" };
+    if (this.apiKey) headers["Authorization"] = `Bearer ${this.apiKey}`;
+    if (body !== undefined) headers["Content-Type"] = "application/json";
+    const res = await fetch(`${this.baseUrl}${path}`, {
+      method,
+      headers,
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+    });
+    const text = await res.text();
+    const data = text ? (JSON.parse(text) as T) : ({} as T);
+    if (!res.ok) {
+      throw new Error(`KubeGpuCloud HTTP ${res.status}: ${text}`);
+    }
+    return data;
+  }
+
+  version() {
+    return this.request("GET", "/version");
+  }
+
+  status() {
+    return this.request("GET", "/status");
+  }
+
+  deployHfModel(modelRef: string, gpuSku = "NVIDIA-H100-80GB") {
+    return this.request("POST", "/api/v1/quick/deploy-model", {
+      model_ref: modelRef,
+      gpu_sku: gpuSku,
+    });
+  }
+
+  createResponse(spec: Record<string, unknown>) {
+    return this.request("POST", "/v1/responses", spec);
+  }
+
+  anthropicMessages(spec: Record<string, unknown>) {
+    return this.request("POST", "/v1/messages", spec);
+  }
+
+  rerank(query: string, documents: string[], topN?: number) {
+    return this.request("POST", "/v1/rerank", {
+      query,
+      documents,
+      ...(topN !== undefined ? { top_n: topN } : {}),
+    });
+  }
+
+  exportFlywheelDataset(format: "sft" | "dpo" | "grpo" = "dpo") {
+    return this.request("POST", "/api/v1/llmops/flywheel/export-dataset", { format });
+  }
+
+  evaluateToolGuardrail(toolName: string, args: Record<string, unknown> = {}) {
+    return this.request("POST", "/api/v1/guardrails/tools/evaluate", {
+      tool_name: toolName,
+      arguments: args,
+    });
+  }
+
+  auditDataset(datasetName: string, records: string[]) {
+    return this.request("POST", "/api/v1/datasets/audit", {
+      dataset_name: datasetName,
+      records,
+    });
+  }
+
+  planCapacityRoi(spec: Record<string, unknown>) {
+    return this.request("POST", "/api/v1/capacity/roi-plan", spec);
+  }
+}

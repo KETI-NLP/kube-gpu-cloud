@@ -30,11 +30,12 @@ BYPASS_RATE_LIMIT_PATHS = frozenset(
         "/ui",
         "/ui/auth/config",
         "/version",
+        "/status",
         "/api/v1/extensions/docs",
         "/api/v1/extensions/openapi.json",
     }
 )
-PLATFORM_VERSION = "3.1.0"
+PLATFORM_VERSION = "3.2.0"
 
 
 def normalize_path(path: str) -> str:
@@ -82,6 +83,10 @@ class MetricsRegistry:
         self._anthropic_messages_total: int = 0
         self._rerank_requests_total: int = 0
         self._key_budget_blocks_total: int = 0
+        self._flywheel_exports_total: int = 0
+        self._tool_guardrail_blocks_total: int = 0
+        self._responses_api_total: int = 0
+        self._cronjob_triggers_total: int = 0
         self._started_at: float = time.time()
 
     def observe_request(self, method: str, path: str, status: int, duration_s: float) -> None:
@@ -204,6 +209,22 @@ class MetricsRegistry:
     def inc_key_budget_blocks(self) -> None:
         with self._lock:
             self._key_budget_blocks_total += 1
+
+    def inc_flywheel_exports(self) -> None:
+        with self._lock:
+            self._flywheel_exports_total += 1
+
+    def inc_tool_guardrail_blocks(self) -> None:
+        with self._lock:
+            self._tool_guardrail_blocks_total += 1
+
+    def inc_responses_api(self) -> None:
+        with self._lock:
+            self._responses_api_total += 1
+
+    def inc_cronjob_triggers(self) -> None:
+        with self._lock:
+            self._cronjob_triggers_total += 1
 
     def slo_snapshot(self) -> dict[str, Any]:
         with self._lock:
@@ -333,6 +354,18 @@ class MetricsRegistry:
                     "# HELP gpu_platform_key_budget_blocks_total Total requests blocked by API Key hard budget caps.",
                     "# TYPE gpu_platform_key_budget_blocks_total counter",
                     f"gpu_platform_key_budget_blocks_total {self._key_budget_blocks_total}",
+                    "# HELP gpu_platform_flywheel_exports_total Total production LLM trace datasets exported via Data Flywheel.",
+                    "# TYPE gpu_platform_flywheel_exports_total counter",
+                    f"gpu_platform_flywheel_exports_total {self._flywheel_exports_total}",
+                    "# HELP gpu_platform_tool_guardrail_blocks_total Total agent tool calls denied or held for HITL approval.",
+                    "# TYPE gpu_platform_tool_guardrail_blocks_total counter",
+                    f"gpu_platform_tool_guardrail_blocks_total {self._tool_guardrail_blocks_total}",
+                    "# HELP gpu_platform_responses_api_total Total stateful /v1/responses API requests handled.",
+                    "# TYPE gpu_platform_responses_api_total counter",
+                    f"gpu_platform_responses_api_total {self._responses_api_total}",
+                    "# HELP gpu_platform_cronjob_triggers_total Total recurring GPU CronJob executions dispatched.",
+                    "# TYPE gpu_platform_cronjob_triggers_total counter",
+                    f"gpu_platform_cronjob_triggers_total {self._cronjob_triggers_total}",
                     "# HELP gpu_platform_federation_routes_total Total global multi-cluster federation routing decisions.",
                     "# TYPE gpu_platform_federation_routes_total counter",
                     f"gpu_platform_federation_routes_total {self._federation_routes_total}",
@@ -750,6 +783,12 @@ def register_observability_routes(
             "anthropic_messages_rerank_and_key_hard_budget",
             "air_gapped_experiment_tracker_and_diff",
             "self_service_notifications_quota_requests_and_ext_docs",
+            "llmops_traces_prompt_registry_and_data_flywheel",
+            "agent_tool_guardrails_json_schema_and_stateful_responses",
+            "dataset_pii_dedup_audit_and_model_lineage_graph",
+            "gpu_cronjobs_and_buy_vs_burst_capacity_roi",
+            "signed_tenant_dr_export_import",
+            "public_status_page_and_typescript_sdk",
         ]
         if ui_active:
             features.extend(["interactive_ui_oidc_sso", "blueprint_catalog_ui_allinone"])

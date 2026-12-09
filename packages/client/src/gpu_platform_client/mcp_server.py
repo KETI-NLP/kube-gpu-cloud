@@ -288,6 +288,53 @@ MCP_TOOLS: list[dict[str, Any]] = [
             },
         },
     },
+    {
+        "name": "gpu_flywheel_export",
+        "description": "Export annotated production LLM traces into a ready-to-train SFT, DPO, or GRPO JSONL dataset.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "format": {"type": "string", "default": "dpo"},
+                "model": {"type": "string"},
+            },
+        },
+    },
+    {
+        "name": "gpu_eval_tool_guardrail",
+        "description": "Evaluate an AI agent tool/function call against security policy (Allow / Deny / RequireApproval HITL).",
+        "inputSchema": {
+            "type": "object",
+            "required": ["tool_name"],
+            "properties": {
+                "tool_name": {"type": "string"},
+                "arguments": {"type": "object"},
+            },
+        },
+    },
+    {
+        "name": "gpu_audit_dataset",
+        "description": "Pre-training audit of dataset records for exact/near duplicates and PII leaks before GPU training.",
+        "inputSchema": {
+            "type": "object",
+            "required": ["dataset_name", "records"],
+            "properties": {
+                "dataset_name": {"type": "string"},
+                "records": {"type": "array", "items": {"type": "string"}},
+            },
+        },
+    },
+    {
+        "name": "gpu_capacity_roi",
+        "description": "Calculate Buy-On-Prem vs Cloud-Burst GPU capacity ROI, monthly TCO, and Break-Even months.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "gpu_sku": {"type": "string", "default": "NVIDIA-H100-80GB"},
+                "gpu_count": {"type": "integer", "default": 8},
+                "expected_utilization_pct": {"type": "number", "default": 75.0},
+            },
+        },
+    },
 ]
 
 
@@ -388,6 +435,23 @@ class GpuCloudMcpServer:
             )
         if name == "gpu_request_quota":
             return self._sdk.request_quota(arguments)
+        if name == "gpu_flywheel_export":
+            return self._sdk.export_flywheel_dataset(
+                export_format=str(arguments.get("format", "dpo")),
+                model=str(arguments["model"]) if arguments.get("model") else None,
+            )
+        if name == "gpu_eval_tool_guardrail":
+            return self._sdk.evaluate_tool_guardrail(
+                str(arguments["tool_name"]),
+                arguments=dict(arguments.get("arguments") or {}),
+            )
+        if name == "gpu_audit_dataset":
+            return self._sdk.audit_dataset(
+                str(arguments["dataset_name"]),
+                [str(x) for x in list(arguments.get("records") or [])],
+            )
+        if name == "gpu_capacity_roi":
+            return self._sdk.plan_capacity_roi(arguments)
         raise ValueError(f"Unknown MCP tool '{name}'")
 
     def handle_request(self, message: dict[str, Any]) -> dict[str, Any] | None:
@@ -404,7 +468,7 @@ class GpuCloudMcpServer:
                 "result": {
                     "protocolVersion": MCP_PROTOCOL_VERSION,
                     "capabilities": {"tools": {}},
-                    "serverInfo": {"name": "kube-gpu-cloud-mcp", "version": "3.1.0"},
+                    "serverInfo": {"name": "kube-gpu-cloud-mcp", "version": "3.2.0"},
                 },
             }
         if method == "tools/list":

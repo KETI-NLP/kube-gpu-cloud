@@ -615,3 +615,52 @@ class GpuCloud:
 
     def subscribe_notifications(self, spec: dict[str, Any]) -> dict[str, Any]:
         return self._client.request("POST", "/api/v1/notifications/subscriptions", json=spec)
+
+    # --- v3.2.0 LLMOps Flywheel, Tool Guardrails, Governance, Capacity ROI & DR ---
+    def register_prompt(self, spec: dict[str, Any]) -> dict[str, Any]:
+        return self._client.request("POST", "/api/v1/llmops/prompts", json=spec)
+
+    def record_llm_trace(self, spec: dict[str, Any]) -> dict[str, Any]:
+        return self._client.request("POST", "/api/v1/llmops/traces", json=spec)
+
+    def add_trace_feedback(self, trace_id: str, spec: dict[str, Any]) -> dict[str, Any]:
+        return self._client.request("POST", f"/api/v1/llmops/traces/{trace_id}/feedback", json=spec)
+
+    def export_flywheel_dataset(
+        self, *, export_format: str = "dpo", model: str | None = None
+    ) -> dict[str, Any]:
+        body: dict[str, Any] = {"format": export_format}
+        if model:
+            body["model"] = model
+        return self._client.request("POST", "/api/v1/llmops/flywheel/export-dataset", json=body)
+
+    def evaluate_tool_guardrail(
+        self, tool_name: str, arguments: dict[str, Any] | None = None
+    ) -> dict[str, Any]:
+        return self._client.request(
+            "POST",
+            "/api/v1/guardrails/tools/evaluate",
+            json={"tool_name": tool_name, "arguments": arguments or {}},
+        )
+
+    def create_stateful_response(self, spec: dict[str, Any]) -> dict[str, Any]:
+        return self._client.request("POST", "/v1/responses", json=spec)
+
+    def audit_dataset(self, dataset_name: str, records: list[str]) -> dict[str, Any]:
+        return self._client.request(
+            "POST",
+            "/api/v1/datasets/audit",
+            json={"dataset_name": dataset_name, "records": records},
+        )
+
+    def trace_lineage(self, node_id: str) -> dict[str, Any]:
+        return self._client.request("GET", f"/api/v1/lineage/trace/{node_id}")
+
+    def create_cronjob(self, spec: dict[str, Any]) -> dict[str, Any]:
+        return self._client.request("POST", "/api/v1/cronjobs", json=spec)
+
+    def plan_capacity_roi(self, spec: dict[str, Any]) -> dict[str, Any]:
+        return self._client.request("POST", "/api/v1/capacity/roi-plan", json=spec)
+
+    def export_dr_bundle(self) -> dict[str, Any]:
+        return self._client.request("POST", "/api/v1/dr/export", json={})

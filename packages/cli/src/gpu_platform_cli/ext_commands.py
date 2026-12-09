@@ -130,6 +130,30 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
         no_args_is_help=True,
         help="Submit and approve self-service temporary GPU/budget quota increase requests.",
     )
+    llmops_app = typer.Typer(
+        no_args_is_help=True,
+        help="Manage prompt registry, LLM traces & 1-click SFT/DPO/GRPO Data Flywheel exports.",
+    )
+    guard_app = typer.Typer(
+        no_args_is_help=True,
+        help="Configure and evaluate AI agent tool-call security guardrails.",
+    )
+    lineage_app = typer.Typer(
+        no_args_is_help=True,
+        help="Trace end-to-end Model-Data governance lineage graphs.",
+    )
+    cron_app = typer.Typer(
+        no_args_is_help=True,
+        help="Schedule and trigger recurring green-window GPU CronJobs.",
+    )
+    cap_app = typer.Typer(
+        no_args_is_help=True,
+        help="Compute Buy-On-Prem vs Cloud-Burst GPU capacity ROI and break-even months.",
+    )
+    dr_app = typer.Typer(
+        no_args_is_help=True,
+        help="Export and restore signed tenant DR configuration snapshots.",
+    )
 
     app.add_typer(keys_app, name="keys")
     app.add_typer(blueprints_app, name="blueprints")
@@ -158,6 +182,12 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
     app.add_typer(sec_app, name="secrets")
     app.add_typer(exp_app, name="experiments")
     app.add_typer(qreq_app, name="quota-requests")
+    app.add_typer(llmops_app, name="llmops")
+    app.add_typer(guard_app, name="guardrails")
+    app.add_typer(lineage_app, name="lineage")
+    app.add_typer(cron_app, name="cronjobs")
+    app.add_typer(cap_app, name="capacity")
+    app.add_typer(dr_app, name="dr")
 
     @app.command(
         "doctor", help="Diagnose API connectivity, TLS, auth/scopes, storage backend, and SLO."
@@ -1404,3 +1434,79 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
                     json={"decision": decision, "note": note},
                 )
             )
+
+    # --- v3.2.0 LLMOps Flywheel, Tool Guardrails, Lineage, CronJobs, Capacity ROI & DR ---
+    @llmops_app.command("prompts")
+    def llmops_prompts(ctx: typer.Context):
+        with connection(ctx) as client:
+            emit(client.request("GET", "/api/v1/llmops/prompts"))
+
+    @llmops_app.command("export-flywheel")
+    def llmops_export_flywheel(
+        ctx: typer.Context,
+        fmt: Annotated[str, typer.Option("--format")] = "dpo",
+        model: Annotated[str | None, typer.Option()] = None,
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "POST",
+                    "/api/v1/llmops/flywheel/export-dataset",
+                    json={"format": fmt, "model": model},
+                )
+            )
+
+    @guard_app.command("eval-tool")
+    def guard_eval_tool(
+        ctx: typer.Context,
+        tool_name: str,
+        args_json: Annotated[str, typer.Option("--args-json")] = "{}",
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "POST",
+                    "/api/v1/guardrails/tools/evaluate",
+                    json={"tool_name": tool_name, "arguments": json.loads(args_json)},
+                )
+            )
+
+    @lineage_app.command("trace")
+    def lineage_trace(ctx: typer.Context, node_id: str):
+        with connection(ctx) as client:
+            emit(client.request("GET", f"/api/v1/lineage/trace/{node_id}"))
+
+    @cron_app.command("list")
+    def cron_list(ctx: typer.Context):
+        with connection(ctx) as client:
+            emit(client.request("GET", "/api/v1/cronjobs"))
+
+    @cron_app.command("trigger")
+    def cron_trigger(ctx: typer.Context, cronjob_id: str):
+        with connection(ctx) as client:
+            emit(client.request("POST", f"/api/v1/cronjobs/{cronjob_id}/trigger", json={}))
+
+    @cap_app.command("roi")
+    def cap_roi(
+        ctx: typer.Context,
+        gpu_sku: Annotated[str, typer.Option("--gpu-sku")] = "NVIDIA-H100-80GB",
+        gpus: Annotated[int, typer.Option("--gpus")] = 8,
+        utilization: Annotated[float, typer.Option("--utilization")] = 75.0,
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "POST",
+                    "/api/v1/capacity/roi-plan",
+                    json={
+                        "gpu_sku": gpu_sku,
+                        "gpu_count": gpus,
+                        "expected_utilization_pct": utilization,
+                    },
+                )
+            )
+
+    @dr_app.command("export")
+    def dr_export(ctx: typer.Context):
+        with connection(ctx) as client:
+            emit(client.request("POST", "/api/v1/dr/export", json={}))

@@ -230,6 +230,19 @@ DASHBOARD_HTML = """<!DOCTYPE html>
     <div class="logbox" id="v31DxLog">Deploy any hf:// model with auto-quantization &amp; TP sizing, test Anthropic /v1/messages or RAG /v1/rerank directly, or diagnose failed workload logs.</div>
   </section>
 
+  <section id="v32Governance">
+    <h2><span>v3.2 LLMOps Flywheel · Agent Tool Guardrails · Capacity ROI</span><a href="/status" target="_blank" style="color:#60a5fa;font-size:13px;">Public /status ↗</a></h2>
+    <div class="row-form">
+      <input id="roiGpus" type="number" value="8" min="1" style="width:80px;" />
+      <input id="roiUtil" type="number" value="75" min="1" max="100" style="width:90px;" />
+      <button id="calcRoiBtn">Calculate Buy-vs-Burst ROI</button>
+      <input id="toolCheckName" type="text" value="deploy_production" style="width:170px;" />
+      <button id="evalToolBtn" class="secondary">Test Tool Guardrail</button>
+      <button id="exportDrBtn" class="secondary">Export Signed DR Bundle</button>
+    </div>
+    <div class="logbox" id="v32GovLog">Compare On-Prem Buy vs Cloud Burst Break-Even ROI, test Agent Tool-Call HITL/Deny guardrails, or export a signed tenant DR snapshot.</div>
+  </section>
+
   <section>
     <h2><span>Operator Tamper-Evident Audit Chain (/api/v1/audit/export)</span><span class="mono" id="auditHeadText">Operator only</span></h2>
     <div class="row-form">
@@ -865,6 +878,36 @@ async function runDiagSample() {
   });
 }
 
+async function v32ApiCall(path, method, payload) {
+  const tok = $("tokenInput").value.trim();
+  if (!tok) { $("v32GovLog").textContent = "Connect with Bearer token first."; return null; }
+  const opts = { method, headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json" } };
+  if (payload !== undefined) opts.body = JSON.stringify(payload);
+  const res = await fetch(path, opts);
+  const data = await res.json();
+  $("v32GovLog").textContent = JSON.stringify(data, null, 2);
+  return data;
+}
+
+async function runCalcRoi() {
+  await v32ApiCall("/api/v1/capacity/roi-plan", "POST", {
+    gpu_sku: $("v3Sku").value,
+    gpu_count: parseInt($("roiGpus").value || "8", 10),
+    expected_utilization_pct: parseFloat($("roiUtil").value || "75"),
+  });
+}
+
+async function runEvalTool() {
+  await v32ApiCall("/api/v1/guardrails/tools/evaluate", "POST", {
+    tool_name: $("toolCheckName").value.trim() || "deploy_production",
+    arguments: { target: "prod-cluster" },
+  });
+}
+
+async function runExportDr() {
+  await v32ApiCall("/api/v1/dr/export", "POST", {});
+}
+
 $("oidcLoginBtn").addEventListener("click", startOidcLogin);
 $("connectBtn").addEventListener("click", connectAndLoad);
 $("refreshMetricsBtn").addEventListener("click", loadPublicStatus);
@@ -886,6 +929,9 @@ $("hfDeployBtn").addEventListener("click", runHfDeploy);
 $("pgAnthropicBtn").addEventListener("click", runPgAnthropic);
 $("pgRerankBtn").addEventListener("click", runPgRerank);
 $("diagOomBtn").addEventListener("click", runDiagSample);
+$("calcRoiBtn").addEventListener("click", runCalcRoi);
+$("evalToolBtn").addEventListener("click", runEvalTool);
+$("exportDrBtn").addEventListener("click", runExportDr);
 $("submitWorkloadBtn").addEventListener("click", submitWorkload);
 $("requestLeaseBtn").addEventListener("click", requestLease);
 $("loadAuditBtn").addEventListener("click", loadAuditChain);
