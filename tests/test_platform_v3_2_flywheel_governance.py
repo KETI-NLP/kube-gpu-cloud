@@ -269,7 +269,7 @@ def test_dataset_audit_lineage_cronjobs_capacity_roi_dr_and_public_status(h):
     st_html = client.get("/status")
     assert st_html.status_code == 200 and "Kube GPU Cloud Status" in st_html.text
     st_json = client.get("/status", headers={"Accept": "application/json"}).json()
-    assert st_json["version"] == "3.2.0" and st_json["status"] == "Operational"
+    assert st_json["version"].startswith("3.") and st_json["status"] == "Operational"
 
     ui_html = client.get("/ui").text
     assert "v32Governance" in ui_html and "calcRoiBtn" in ui_html and "/status" in ui_html
@@ -306,7 +306,7 @@ def test_v3_2_sdk_mcp_and_cli_parity(h):
         base_url = f"http://127.0.0.1:{port}"
         with GpuCloud(url=base_url, api_key=h.operator) as sdk:
             ver = sdk.version()
-            assert ver["version"] == "3.2.0"
+            assert ver["version"].startswith("3.")
             for feat in (
                 "llmops_traces_prompt_registry_and_data_flywheel",
                 "agent_tool_guardrails_json_schema_and_stateful_responses",

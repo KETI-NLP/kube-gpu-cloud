@@ -42,6 +42,9 @@ from gpu_platform.application.iam_policy import register_iam_policy_routes
 from gpu_platform.application.k8s_actuation import register_k8s_actuation_routes
 from gpu_platform.application.llmops_flywheel import register_llmops_flywheel_routes
 from gpu_platform.application.mig_fractional import register_mig_routes
+from gpu_platform.application.multimodal_and_reconciler import (
+    register_multimodal_and_reconciler_routes,
+)
 from gpu_platform.application.nextgen_workloads import register_nextgen_workload_routes
 from gpu_platform.application.ops_hub import register_ops_hub_routes
 from gpu_platform.application.org_teams import register_org_team_routes
@@ -857,7 +860,14 @@ def create_app(
         state_store=active_state_store,
         signing_secret=cursor_secret,
         metrics_registry=metrics_registry,
-        platform_version="3.2.0",
+        platform_version="3.3.0",
+    )
+    register_multimodal_and_reconciler_routes(
+        app,
+        service.uow,
+        run,
+        token,
+        metrics_registry=metrics_registry,
     )
     register_self_service_and_docs_routes(
         app,
@@ -865,6 +875,6 @@ def create_app(
         run,
         token,
         state_store=active_state_store,
-        platform_version="3.2.0",
+        platform_version="3.3.0",
     )
     return app

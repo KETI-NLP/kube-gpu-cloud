@@ -35,7 +35,7 @@ BYPASS_RATE_LIMIT_PATHS = frozenset(
         "/api/v1/extensions/openapi.json",
     }
 )
-PLATFORM_VERSION = "3.2.0"
+PLATFORM_VERSION = "3.3.0"
 
 
 def normalize_path(path: str) -> str:
@@ -87,6 +87,8 @@ class MetricsRegistry:
         self._tool_guardrail_blocks_total: int = 0
         self._responses_api_total: int = 0
         self._cronjob_triggers_total: int = 0
+        self._multimodal_requests_total: int = 0
+        self._reconciler_cycles_total: int = 0
         self._started_at: float = time.time()
 
     def observe_request(self, method: str, path: str, status: int, duration_s: float) -> None:
@@ -225,6 +227,14 @@ class MetricsRegistry:
     def inc_cronjob_triggers(self) -> None:
         with self._lock:
             self._cronjob_triggers_total += 1
+
+    def inc_multimodal_requests(self) -> None:
+        with self._lock:
+            self._multimodal_requests_total += 1
+
+    def inc_reconciler_cycles(self) -> None:
+        with self._lock:
+            self._reconciler_cycles_total += 1
 
     def slo_snapshot(self) -> dict[str, Any]:
         with self._lock:
@@ -366,6 +376,12 @@ class MetricsRegistry:
                     "# HELP gpu_platform_cronjob_triggers_total Total recurring GPU CronJob executions dispatched.",
                     "# TYPE gpu_platform_cronjob_triggers_total counter",
                     f"gpu_platform_cronjob_triggers_total {self._cronjob_triggers_total}",
+                    "# HELP gpu_platform_multimodal_requests_total Total multimodal (/v1/audio/transcriptions, /v1/images/generations) requests.",
+                    "# TYPE gpu_platform_multimodal_requests_total counter",
+                    f"gpu_platform_multimodal_requests_total {self._multimodal_requests_total}",
+                    "# HELP gpu_platform_reconciler_cycles_total Total autonomous background reconciler cycles completed.",
+                    "# TYPE gpu_platform_reconciler_cycles_total counter",
+                    f"gpu_platform_reconciler_cycles_total {self._reconciler_cycles_total}",
                     "# HELP gpu_platform_federation_routes_total Total global multi-cluster federation routing decisions.",
                     "# TYPE gpu_platform_federation_routes_total counter",
                     f"gpu_platform_federation_routes_total {self._federation_routes_total}",
@@ -789,6 +805,10 @@ def register_observability_routes(
             "gpu_cronjobs_and_buy_vs_burst_capacity_roi",
             "signed_tenant_dr_export_import",
             "public_status_page_and_typescript_sdk",
+            "anthropic_native_sse_streaming",
+            "multimodal_audio_whisper_and_image_flux_gateway",
+            "autonomous_background_reconciler_daemon",
+            "enterprise_grafana_v3_observability_and_cross_tenant_hardening",
         ]
         if ui_active:
             features.extend(["interactive_ui_oidc_sso", "blueprint_catalog_ui_allinone"])

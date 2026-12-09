@@ -147,6 +147,27 @@ spec:
             severity: warning
           annotations:
             summary: "GPU Platform global rate limiter is rejecting >1 req/s with HTTP 429"
+        - alert: GpuPlatformPrefailureDriftDetected
+          expr: increase(gpu_platform_drift_alerts_total{namespace={{ .Release.Namespace | quote }}}[15m]) > 0
+          for: 1m
+          labels:
+            severity: warning
+          annotations:
+            summary: "CUSUM/MAD pre-failure GPU thermal/NCCL drift or training loss spike detected"
+        - alert: GpuPlatformAgentToolGuardrailBlocks
+          expr: increase(gpu_platform_tool_guardrail_blocks_total{namespace={{ .Release.Namespace | quote }}}[10m]) >= 5
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: "AI agent tool-call security guardrail blocked or held >=5 dangerous invocations"
+        - alert: GpuPlatformKeyHardBudgetCapTriggered
+          expr: increase(gpu_platform_key_budget_blocks_total{namespace={{ .Release.Namespace | quote }}}[15m]) > 0
+          for: 1m
+          labels:
+            severity: info
+          annotations:
+            summary: "One or more Scoped API Keys hit their hard microcredit spend cap (HTTP 402)"
 ---
 {{- end }}
 {{- if .Values.observability.grafanaDashboard.enabled }}
@@ -165,7 +186,7 @@ data:
       "title": "GPU Platform Overview ({{ .Release.Name }})",
       "uid": "gpu-platform-{{ .Release.Name }}",
       "schemaVersion": 39,
-      "version": 1,
+      "version": 3,
       "refresh": "15s",
       "panels": [
         {"id": 1, "type": "stat", "title": "Active GPU Reservations", "gridPos": {"x": 0, "y": 0, "w": 6, "h": 4}, "targets": [{"expr": "gpu_platform_reservations_active"}]},
@@ -174,8 +195,14 @@ data:
         {"id": 4, "type": "stat", "title": "DB Metrics Scrape OK", "gridPos": {"x": 18, "y": 0, "w": 6, "h": 4}, "targets": [{"expr": "gpu_platform_db_scrape_ok"}]},
         {"id": 5, "type": "timeseries", "title": "HTTP Request Rate by Status", "gridPos": {"x": 0, "y": 4, "w": 12, "h": 8}, "targets": [{"expr": "sum by (status) (rate(gpu_platform_http_requests_total[5m]))"}]},
         {"id": 6, "type": "timeseries", "title": "API Latency P95 (s)", "gridPos": {"x": 12, "y": 4, "w": 12, "h": 8}, "targets": [{"expr": "histogram_quantile(0.95, sum by (le) (rate(gpu_platform_http_request_duration_seconds_bucket[5m])))"}]},
-        {"id": 7, "type": "timeseries", "title": "Rate Limited Requests (429/s)", "gridPos": {"x": 0, "y": 12, "w": 12, "h": 7}, "targets": [{"expr": "rate(gpu_platform_rate_limited_total[5m])"}]},
-        {"id": 8, "type": "timeseries", "title": "Settled GPU Milliseconds", "gridPos": {"x": 12, "y": 12, "w": 12, "h": 7}, "targets": [{"expr": "gpu_platform_ledger_settled_gpu_ms_total"}]}
+        {"id": 7, "type": "timeseries", "title": "LLM Gateway Traffic (OpenAI / Anthropic / Rerank / Responses / Multimodal)", "gridPos": {"x": 0, "y": 12, "w": 12, "h": 7}, "targets": [{"expr": "rate(gpu_platform_openai_requests_total[5m])"}, {"expr": "rate(gpu_platform_anthropic_messages_total[5m])"}, {"expr": "rate(gpu_platform_rerank_requests_total[5m])"}, {"expr": "rate(gpu_platform_responses_api_total[5m])"}, {"expr": "rate(gpu_platform_multimodal_requests_total[5m])"}]},
+        {"id": 8, "type": "timeseries", "title": "Scheduler Preemptions & EASY Backfill Dispatches", "gridPos": {"x": 12, "y": 12, "w": 12, "h": 7}, "targets": [{"expr": "gpu_platform_preemptions_total"}, {"expr": "gpu_platform_backfill_dispatches_total"}]},
+        {"id": 9, "type": "stat", "title": "Semantic & Prompt Cache Hits", "gridPos": {"x": 0, "y": 19, "w": 6, "h": 4}, "targets": [{"expr": "gpu_platform_openai_cache_hits_total + gpu_platform_semantic_cache_hits_total"}]},
+        {"id": 10, "type": "stat", "title": "CUSUM/MAD Drift Alerts", "gridPos": {"x": 6, "y": 19, "w": 6, "h": 4}, "targets": [{"expr": "gpu_platform_drift_alerts_total"}]},
+        {"id": 11, "type": "stat", "title": "Tool Guardrail & Key Budget Blocks", "gridPos": {"x": 12, "y": 19, "w": 6, "h": 4}, "targets": [{"expr": "gpu_platform_tool_guardrail_blocks_total + gpu_platform_key_budget_blocks_total"}]},
+        {"id": 12, "type": "stat", "title": "Autonomous Reconciler Cycles", "gridPos": {"x": 18, "y": 19, "w": 6, "h": 4}, "targets": [{"expr": "gpu_platform_reconciler_cycles_total"}]},
+        {"id": 13, "type": "timeseries", "title": "Rate Limited Requests (429/s)", "gridPos": {"x": 0, "y": 23, "w": 12, "h": 7}, "targets": [{"expr": "rate(gpu_platform_rate_limited_total[5m])"}]},
+        {"id": 14, "type": "timeseries", "title": "Settled GPU Milliseconds & Flywheel Exports", "gridPos": {"x": 12, "y": 23, "w": 12, "h": 7}, "targets": [{"expr": "gpu_platform_ledger_settled_gpu_ms_total"}, {"expr": "gpu_platform_flywheel_exports_total"}]}
       ]
     }
 {{- end }}

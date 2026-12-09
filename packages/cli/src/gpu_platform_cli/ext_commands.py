@@ -154,6 +154,14 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
         no_args_is_help=True,
         help="Export and restore signed tenant DR configuration snapshots.",
     )
+    rec_app = typer.Typer(
+        no_args_is_help=True,
+        help="Inspect and trigger the autonomous background reconciler daemon.",
+    )
+    mm_app = typer.Typer(
+        no_args_is_help=True,
+        help="Invoke multimodal audio transcription (Whisper) and image generation (Flux/SDXL).",
+    )
 
     app.add_typer(keys_app, name="keys")
     app.add_typer(blueprints_app, name="blueprints")
@@ -188,6 +196,8 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
     app.add_typer(cron_app, name="cronjobs")
     app.add_typer(cap_app, name="capacity")
     app.add_typer(dr_app, name="dr")
+    app.add_typer(rec_app, name="reconciler")
+    app.add_typer(mm_app, name="multimodal")
 
     @app.command(
         "doctor", help="Diagnose API connectivity, TLS, auth/scopes, storage backend, and SLO."
@@ -1510,3 +1520,29 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
     def dr_export(ctx: typer.Context):
         with connection(ctx) as client:
             emit(client.request("POST", "/api/v1/dr/export", json={}))
+
+    @rec_app.command("status")
+    def rec_status(ctx: typer.Context):
+        with connection(ctx) as client:
+            emit(client.request("GET", "/api/v1/reconciler/status"))
+
+    @rec_app.command("run-once")
+    def rec_run_once(ctx: typer.Context):
+        with connection(ctx) as client:
+            emit(client.request("POST", "/api/v1/reconciler/run-once", json={}))
+
+    @mm_app.command("generate-image")
+    def mm_gen_image(
+        ctx: typer.Context,
+        prompt: str,
+        model: Annotated[str, typer.Option()] = "flux-1-schnell",
+        size: Annotated[str, typer.Option()] = "1024x1024",
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "POST",
+                    "/v1/images/generations",
+                    json={"prompt": prompt, "model": model, "size": size},
+                )
+            )

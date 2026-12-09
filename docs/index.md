@@ -1,9 +1,10 @@
 # Kube GPU Cloud 문서 포털
 
-**Kube GPU Cloud** (`KETI-NLP/kube-gpu-cloud`, `v3.2.0`) 공식 문서에 오신 것을 환영합니다.  
+**Kube GPU Cloud** (`KETI-NLP/kube-gpu-cloud`, `v3.3.0`) 공식 문서에 오신 것을 환영합니다.  
 역할에 맞는 가이드를 선택해 시작하세요.
 
-- **NEW (`v3.2.0` LLMOps Flywheel & Governance)**: [프로덕션 프롬프트 레지스트리·트레이스·1-Click SFT/DPO 데이터 플라이휠, 에이전트 Tool 보안 가드레일·JSON Schema 검증·상태 저장형 `/v1/responses`, 데이터셋 PII/중복 감사·Model-Data 계보 그래프, GPU CronJobs·Buy-vs-Burst ROI 플래너·서명된 DR 백업/복원, 공개 `/status` & 무의존 TypeScript SDK](releases/v3.2.0.md)
+- **NEW (`v3.3.0` Production Hardening & Multimodal)**: [Anthropic `/v1/messages` 네이티브 SSE 스트리밍, Whisper 음성(`/v1/audio/transcriptions`)·Flux 이미지(`/v1/images/generations`) 멀티모달 게이트웨이, 통합 백그라운드 자율 리컨사일러 데몬, Helm 14-패널 Grafana v3.3 대시보드 & 경보, 크로스-테넌트 보안 침투 & 전 버전(`v1.1`~`v3.3`) 346/346 통합 인증](releases/v3.3.0.md)
+- **LLMOps Flywheel & Governance (`v3.2.0`)**: [프로덕션 프롬프트 레지스트리·트레이스·1-Click SFT/DPO 데이터 플라이휠, 에이전트 Tool 보안 가드레일·JSON Schema 검증·상태 저장형 `/v1/responses`, 데이터셋 PII/중복 감사·Model-Data 계보 그래프, GPU CronJobs·Buy-vs-Burst ROI 플래너·서명된 DR 백업/복원, 공개 `/status` & 무의존 TypeScript SDK](releases/v3.2.0.md)
 - **Commercial DX (`v3.1.0`)**: [원커맨드 `gpuctl run`/`deploy hf://...`/`context`/`top`, 공유 볼륨 & 암호화 시크릿 금고(로그 자동 마스킹), 실패 원인 자동 진단기, Anthropic `/v1/messages` & RAG `/v1/rerank` + API Key 하드 예산 캡, 폐쇄망 실험 추적 & Diff, 개인 알림·4-Eyes 임시 쿼터 요청, 165개 확장 API 전용 Swagger(`/api/v1/extensions/docs`)](releases/v3.1.0.md)
 - **Autonomous AI OS (`v3.0.0`)**: [라이브 DCGM→K8s Node Taint 액추에이션, GRPO/RLHF 배치 플래너, Model Factory 자동 Canary 승격 게이트, 격리형 Warm Agent Sandbox 풀, 선택형 `/ui` v3 Control Center, 양방향 ChatOps & 멀티클러스터 페더레이션, Helm OCI 자동 배포](releases/v3.0.0.md)
 - **AI 알고리즘 (`v2.5.0`)**: [AI 시스템 SOTA 알고리즘 9종 — P/D 분리·KV-Cache 라우팅, 시맨틱 캐시, Holt SLO 오토스케일러, 자동 3D 병렬화(`TP×PP×DP+ZeRO`), Pollux Goodput, Young-Daly 체크포인트, 시계열 전기요금/탄소 시프팅, 스팟 차익거래, CUSUM/MAD 사전 장애 탐지](releases/v2.5.0.md)

@@ -664,3 +664,41 @@ class GpuCloud:
 
     def export_dr_bundle(self) -> dict[str, Any]:
         return self._client.request("POST", "/api/v1/dr/export", json={})
+
+    # --- v3.3.0 Multimodal AI Gateway & Autonomous Background Reconciler ---
+    def transcribe_audio(
+        self,
+        *,
+        audio_base64: str = "",
+        file_name: str = "audio.wav",
+        language: str = "ko",
+        model: str = "whisper-large-v3-turbo",
+    ) -> dict[str, Any]:
+        return self._client.request(
+            "POST",
+            "/v1/audio/transcriptions",
+            json={
+                "model": model,
+                "language": language,
+                "file_name": file_name,
+                "audio_base64": audio_base64,
+            },
+        )
+
+    def generate_image(
+        self, *, prompt: str, model: str = "flux-1-schnell", size: str = "1024x1024", n: int = 1
+    ) -> dict[str, Any]:
+        return self._client.request(
+            "POST",
+            "/v1/images/generations",
+            json={"model": model, "prompt": prompt, "size": size, "n": n},
+        )
+
+    def reconciler_status(self) -> dict[str, Any]:
+        return self._client.request("GET", "/api/v1/reconciler/status")
+
+    def run_reconciler_once(self, *, now_iso: str | None = None) -> dict[str, Any]:
+        body: dict[str, Any] = {}
+        if now_iso:
+            body["now_iso"] = now_iso
+        return self._client.request("POST", "/api/v1/reconciler/run-once", json=body)

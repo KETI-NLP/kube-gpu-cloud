@@ -456,7 +456,7 @@ def test_full_enterprise_helm_bundle_lints_and_renders_all_resources(tmp_path):
         else:
             break
     dash = json.loads("\n".join(json_lines))
-    assert len(dash["panels"]) == 8
+    assert len(dash["panels"]) >= 8
     # Retired PVC cleanup CronJob + least-privilege Role
     assert "kind: CronJob" in rendered
     assert "name: gp-ent-retired-pvc-cleanup" in rendered

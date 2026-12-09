@@ -2,17 +2,19 @@
 
 from __future__ import annotations
 
+import json
 import math
 import re
 import threading
 import time
 from collections import Counter
+from collections.abc import Iterator
 from datetime import UTC, datetime
 from typing import Any
 from uuid import uuid4
 
 from fastapi import Header, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 
 from gpu_platform.application.org_teams import authenticate_actor_or_api_key
 from gpu_platform.application.state_store import MemoryStateStore, PlatformStateStore
@@ -480,8 +482,52 @@ def register_gateway_and_experiment_routes(
         reply_text = f"[{backend_info}] Processed via Kube GPU Cloud Anthropic Gateway: {last_user_msg[:180]}"
         if metrics_registry is not None and hasattr(metrics_registry, "inc_anthropic_messages"):
             metrics_registry.inc_anthropic_messages()
+        msg_id = f"msg_{uuid4().hex[:20]}"
+        if bool(body.get("stream", False)):
+
+            def _sse_stream() -> Iterator[str]:
+                start_ev = {
+                    "type": "message_start",
+                    "message": {
+                        "id": msg_id,
+                        "type": "message",
+                        "role": "assistant",
+                        "model": model,
+                        "content": [],
+                        "usage": {"input_tokens": input_tokens, "output_tokens": 0},
+                    },
+                }
+                yield f"event: message_start\ndata: {json.dumps(start_ev)}\n\n"
+                yield (
+                    "event: content_block_start\n"
+                    f"data: {json.dumps({'type': 'content_block_start', 'index': 0, 'content_block': {'type': 'text', 'text': ''}})}\n\n"
+                )
+                words = reply_text.split(" ")
+                for idx, w in enumerate(words):
+                    piece = w if idx == 0 else f" {w}"
+                    delta_ev = {
+                        "type": "content_block_delta",
+                        "index": 0,
+                        "delta": {"type": "text_delta", "text": piece},
+                    }
+                    yield f"event: content_block_delta\ndata: {json.dumps(delta_ev)}\n\n"
+                yield f"event: content_block_stop\ndata: {json.dumps({'type': 'content_block_stop', 'index': 0})}\n\n"
+                msg_delta = {
+                    "type": "message_delta",
+                    "delta": {"stop_reason": "end_turn", "stop_sequence": None},
+                    "usage": {"output_tokens": output_tokens},
+                }
+                yield f"event: message_delta\ndata: {json.dumps(msg_delta)}\n\n"
+                yield f"event: message_stop\ndata: {json.dumps({'type': 'message_stop'})}\n\n"
+
+            return StreamingResponse(
+                _sse_stream(),
+                media_type="text/event-stream",
+                headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+            )
+
         return {
-            "id": f"msg_{uuid4().hex[:20]}",
+            "id": msg_id,
             "type": "message",
             "role": "assistant",
             "model": model,

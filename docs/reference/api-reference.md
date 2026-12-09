@@ -94,3 +94,20 @@
 | `POST` / `GET` | `/api/v1/ops/maintenance-windows` | Admin (CIDR 보호) | 유지보수 창 등록 및 목록/제외 노드 조회 |
 | `POST` / `GET` / `DELETE` | `/api/v1/ops/webhooks` (`/{id}`, `/publish`) | Admin (CIDR 보호) | 이벤트 Webhook 구독 관리 및 발행 |
 | `GET` / `POST` | `/api/v1/ops/webhooks/dlq` (`/{id}/replay`) | Admin (CIDR 보호) | Webhook Dead-Letter Queue 조회 및 재전송 |
+
+
+---
+
+## `v2.3` – `v3.3` 확장 API 카탈로그 (169+ 엔드포인트)
+
+> [!TIP]
+> 실행 중인 서버에서 **`GET /api/v1/extensions/docs`**(인터랙티브 탐색기) 또는 **`GET /api/v1/extensions/openapi.json`**(OpenAPI 3.1 JSON)을 열면 코어 `/openapi.json` 계약에 영향 없이 전체 169+ 확장 엔드포인트를 실시간으로 확인할 수 있습니다.  
+> 공개 서비스 상태는 무인증 **`GET /status`**(HTML/JSON), TypeScript 클라이언트는 **`sdks/typescript/`**를 참고하세요.
+
+| 도메인 | 주요 엔드포인트 | 설명 |
+|---|---|---|
+| **멀티모달 & 차세대 LLM 게이트웨이** | `POST /v1/messages` (JSON & SSE `stream: true`)<br>`POST /v1/responses`, `GET /v1/responses/{id}`<br>`POST /v1/rerank`<br>`POST /v1/audio/transcriptions`<br>`POST /v1/images/generations`<br>`PUT /api/v1/api-keys/{id}/budget` | Anthropic Messages(Claude Code/Cursor 네이티브 SSE), 상태 저장형 Responses, 한/영 RAG 리랭커, Whisper 음성 인식, Flux/SDXL 이미지 생성, API Key 하드 예산 캡(`402`) |
+| **상용급 DX · 볼륨 · 시크릿 · 진단** | `POST/GET /api/v1/volumes`, `/{id}/snapshot`<br>`POST/GET /api/v1/secrets`, `/redact`<br>`POST /api/v1/quick/run`, `/{id}/clone`<br>`POST /api/v1/quick/deploy-model`<br>`POST /api/v1/diagnostics/analyze-failure` | RWX 공유 볼륨, HKDF+HMAC 암호화 시크릿 금고 + 로그 마스킹, 1-Click 코드 실행/복제, `hf://` 1-Click 자동 서빙, OOM/XID/NCCL 실패 원인 자동 진단 |
+| **지능형 스케줄러 & 하이브리드 IAM** | `PUT/GET /api/v1/scheduler/policy`, `/partitions`, `/simulate`<br>`POST /api/v1/scheduler/jobs`, `/{id}/expedite`, `/approval`, `/replay`<br>`GET /api/v1/iam/roles`, `POST /api/v1/iam/policies`, `/evaluate` | 10종 스케줄러(EASY Backfill·Tiresias·EDF·Gavel 등), Slurm 파티션, 4-Eyes 승인, 하이브리드 IAM(7 프리셋 + AWS 정책 + Permission Boundary) |
+| **AI 시스템 알고리즘 & 차세대 워크로드** | `POST /api/v1/serving/route-pd`, `/semantic-cache/*`, `/autoscale-slo`<br>`POST /api/v1/training/plan-3d-parallel`, `/goodput-scale`, `/checkpoint-interval`<br>`POST /api/v1/ai-workloads/grpo-plan`, `/model-factory`, `/sandboxes/*` | DistServe P/D 분리, 시맨틱 캐시, Holt SLO, 3D 병렬화, Pollux, Young-Daly, GRPO/RLHF 배치, Model Factory 자동 Canary 승격, 격리형 Warm Agent Sandbox |
+| **LLMOps · AI 거버넌스 · 용량 · DR · 자율 운영** | `POST/GET /api/v1/llmops/prompts`, `/traces`, `/flywheel/export-dataset`<br>`POST /api/v1/guardrails/tools/evaluate`, `/validate-json`<br>`POST /api/v1/datasets/audit`, `GET /api/v1/lineage/trace/{id}`<br>`POST /api/v1/cronjobs`, `/capacity/roi-plan`, `/dr/export`, `/dr/import`<br>`POST /api/v1/actuation/dcgm-ingest`, `GET /api/v1/reconciler/status`, `POST /api/v1/reconciler/run-once`<br>`POST /api/v1/quota-requests`, `/notifications/subscriptions`, `/billing/executive-summary` | 프롬프트 레지스트리, SFT/DPO 데이터 플라이휠, Tool 가드레일(HITL), 데이터셋 PII/중복 감사, 계보 그래프, GPU CronJobs, Buy-vs-Burst ROI, HMAC DR 백업/복원, DCGM→K8s Node Taint, 백그라운드 자율 리컨사일러 |

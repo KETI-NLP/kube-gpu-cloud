@@ -51,7 +51,7 @@ def test_optional_headless_ui_toggle_and_helm_render(h):
         assert client.get("/ui").status_code == 404
         assert client.get("/ui/auth/config").status_code == 404
         ver = client.get("/version").json()
-        assert ver["version"].startswith(("1.5.", "2."))
+        assert ver["version"].startswith(("1.5.", "2.", "3."))
         assert ver["mode"] == "headless"
         assert ver["ui_enabled"] is False
         assert "interactive_ui_oidc_sso" not in ver["features"]

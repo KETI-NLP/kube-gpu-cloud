@@ -134,3 +134,18 @@ gpuctl credit grant / entries # 크레딧 부여 및 원장 조회
 gpuctl quota show / update    # 프로젝트 쿼터 관리
 gpuctl access lease ...       # 단기 범위 한정 클러스터 접근 리스(AccessLease)
 ```
+
+
+---
+
+## `v2.3` – `v3.3` 확장 CLI 명령 요약
+
+| 명령 그룹 | 대표 사용 예시 | 설명 |
+|---|---|---|
+| **멀티 컨텍스트 & 모니터** | `gpuctl context add lab --url https://...`<br>`gpuctl context use lab`<br>`gpuctl top` | 다중 클러스터 프로파일 전환(`~/.gpuctl/contexts.json`, `0600`) 및 실시간 상태 요약 |
+| **1-Click 실행 & 모델 서빙** | `gpuctl run --gpus 2 -- python train.py`<br>`gpuctl run --clone <run_id> --gpus 4`<br>`gpuctl deploy hf://Qwen/Qwen2.5-72B-Instruct` | `.gpignore`·환경캐시 기반 즉시 실행/복제 및 Hugging Face 자동 FP8/TP 서빙 배포 |
+| **스토리지·시크릿·진단** | `gpuctl volumes create --name hf-cache --size-gib 500`<br>`gpuctl secrets set HF_TOKEN --value hf_...`<br>`gpuctl diagnose --logs-file err.log` | RWX 공유 볼륨/스냅샷, 암호화 시크릿 금고(자동 마스킹), OOM/XID/NCCL 실패 자동 진단 |
+| **지능형 스케줄러 & IAM** | `gpuctl scheduler partitions`<br>`gpuctl scheduler simulate`<br>`gpuctl iam roles` · `gpuctl iam eval` | 10종 스케줄링 알고리즘·파티션·What-If 시뮬레이션·7 프리셋 + AWS 스타일 하이브리드 IAM |
+| **AI 학습·GRPO·페더레이션** | `gpuctl training plan-3d --params-b 70`<br>`gpuctl training plan-grpo --params-b 32`<br>`gpuctl federation route --gpus 8` | 3D 병렬화(`TP×PP×DP+ZeRO`), GRPO/RLHF 동거 배치, 멀티클러스터 글로벌 라우팅 |
+| **LLMOps · 거버넌스 · 용량** | `gpuctl experiments diff <run_a> <run_b>`<br>`gpuctl llmops export-flywheel --format dpo`<br>`gpuctl guardrails eval-tool deploy_production`<br>`gpuctl capacity roi --gpus 8 --utilization 85`<br>`gpuctl dr export` | 폐쇄망 실험 Diff, 프로덕션 DPO 데이터 플라이휠, 에이전트 Tool 가드레일, Buy-vs-Burst ROI, 서명된 DR 백업 |
+| **자율 리컨사일러 & 멀티모달** | `gpuctl reconciler status` · `gpuctl reconciler run-once`<br>`gpuctl multimodal generate-image "H100 rack"`<br>`gpuctl mcp-serve` | 백그라운드 자율 조정 데몬 조회/실행, Flux/SDXL 이미지 생성, AI 에이전트용 MCP 서버 |

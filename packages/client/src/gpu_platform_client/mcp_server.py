@@ -335,6 +335,24 @@ MCP_TOOLS: list[dict[str, Any]] = [
             },
         },
     },
+    {
+        "name": "gpu_reconciler_status",
+        "description": "Inspect autonomous background reconciler daemon health, cycle count, and last automated actions.",
+        "inputSchema": {"type": "object", "properties": {}},
+    },
+    {
+        "name": "gpu_generate_image",
+        "description": "Generate images via the in-house multimodal Flux/SDXL gateway (/v1/images/generations).",
+        "inputSchema": {
+            "type": "object",
+            "required": ["prompt"],
+            "properties": {
+                "prompt": {"type": "string"},
+                "model": {"type": "string", "default": "flux-1-schnell"},
+                "size": {"type": "string", "default": "1024x1024"},
+            },
+        },
+    },
 ]
 
 
@@ -452,6 +470,14 @@ class GpuCloudMcpServer:
             )
         if name == "gpu_capacity_roi":
             return self._sdk.plan_capacity_roi(arguments)
+        if name == "gpu_reconciler_status":
+            return self._sdk.reconciler_status()
+        if name == "gpu_generate_image":
+            return self._sdk.generate_image(
+                prompt=str(arguments["prompt"]),
+                model=str(arguments.get("model", "flux-1-schnell")),
+                size=str(arguments.get("size", "1024x1024")),
+            )
         raise ValueError(f"Unknown MCP tool '{name}'")
 
     def handle_request(self, message: dict[str, Any]) -> dict[str, Any] | None:
@@ -468,7 +494,7 @@ class GpuCloudMcpServer:
                 "result": {
                     "protocolVersion": MCP_PROTOCOL_VERSION,
                     "capabilities": {"tools": {}},
-                    "serverInfo": {"name": "kube-gpu-cloud-mcp", "version": "3.2.0"},
+                    "serverInfo": {"name": "kube-gpu-cloud-mcp", "version": "3.3.0"},
                 },
             }
         if method == "tools/list":
