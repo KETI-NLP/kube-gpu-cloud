@@ -167,4 +167,28 @@ export class KubeGpuCloud {
   generateInvoice(spec: Record<string, unknown>) {
     return this.request("POST", "/api/v1/billing/invoices/generate", spec);
   }
+
+  matchGpu(spec: Record<string, unknown>) {
+    return this.request("POST", "/api/v1/allocator/match", spec);
+  }
+
+  allocateGpu(spec: Record<string, unknown>) {
+    return this.request("POST", "/api/v1/allocator/allocate", spec);
+  }
+
+  releaseGpuAllocation(allocationId: string) {
+    return this.request("POST", `/api/v1/allocator/release/${allocationId}`, {});
+  }
+
+  k8sApplyManifest(manifest: Record<string, unknown>, namespace = "default", dryRun = true) {
+    return this.request("POST", "/api/v1/execution/k8s/apply", {
+      manifest,
+      namespace,
+      dry_run: dryRun,
+    });
+  }
+
+  storageStats() {
+    return this.request("GET", "/api/v1/ops/storage/stats");
+  }
 }

@@ -35,7 +35,7 @@ BYPASS_RATE_LIMIT_PATHS = frozenset(
         "/api/v1/extensions/openapi.json",
     }
 )
-PLATFORM_VERSION = "3.7.0"
+PLATFORM_VERSION = "4.0.0"
 
 
 def normalize_path(path: str) -> str:
@@ -105,6 +105,10 @@ class MetricsRegistry:
         self._hosted_apps_total: int = 0
         self._batch_chunks_completed_total: int = 0
         self._invoices_issued_total: int = 0
+        self._smart_allocations_total: int = 0
+        self._k8s_actuations_total: int = 0
+        self._upstream_proxy_calls_total: int = 0
+        self._storage_gc_pruned_total: int = 0
         self._started_at: float = time.time()
 
     def observe_request(self, method: str, path: str, status: int, duration_s: float) -> None:
@@ -312,6 +316,22 @@ class MetricsRegistry:
         with self._lock:
             self._invoices_issued_total += 1
 
+    def inc_smart_allocations(self) -> None:
+        with self._lock:
+            self._smart_allocations_total += 1
+
+    def inc_k8s_actuations(self) -> None:
+        with self._lock:
+            self._k8s_actuations_total += 1
+
+    def inc_upstream_proxy_calls(self) -> None:
+        with self._lock:
+            self._upstream_proxy_calls_total += 1
+
+    def inc_storage_gc_pruned(self, count: int = 1) -> None:
+        with self._lock:
+            self._storage_gc_pruned_total += max(0, int(count))
+
     def slo_snapshot(self) -> dict[str, Any]:
         with self._lock:
             total = sum(self._requests.values())
@@ -506,6 +526,18 @@ class MetricsRegistry:
                     "# HELP gpu_platform_invoices_issued_total Total official cost-center monthly invoices issued.",
                     "# TYPE gpu_platform_invoices_issued_total counter",
                     f"gpu_platform_invoices_issued_total {self._invoices_issued_total}",
+                    "# HELP gpu_platform_smart_allocations_total Total workload-aware intelligent auto-GPU allocations.",
+                    "# TYPE gpu_platform_smart_allocations_total counter",
+                    f"gpu_platform_smart_allocations_total {self._smart_allocations_total}",
+                    "# HELP gpu_platform_k8s_actuations_total Total real Kubernetes execution actuator operations.",
+                    "# TYPE gpu_platform_k8s_actuations_total counter",
+                    f"gpu_platform_k8s_actuations_total {self._k8s_actuations_total}",
+                    "# HELP gpu_platform_upstream_proxy_calls_total Total real upstream inference proxy calls forwarded.",
+                    "# TYPE gpu_platform_upstream_proxy_calls_total counter",
+                    f"gpu_platform_upstream_proxy_calls_total {self._upstream_proxy_calls_total}",
+                    "# HELP gpu_platform_storage_gc_pruned_total Total expired extension records pruned by storage retention GC.",
+                    "# TYPE gpu_platform_storage_gc_pruned_total counter",
+                    f"gpu_platform_storage_gc_pruned_total {self._storage_gc_pruned_total}",
                     "# HELP gpu_platform_federation_routes_total Total global multi-cluster federation routing decisions.",
                     "# TYPE gpu_platform_federation_routes_total counter",
                     f"gpu_platform_federation_routes_total {self._federation_routes_total}",
@@ -951,6 +983,10 @@ def register_observability_routes(
             "distributed_gpu_batch_map_reduce_pipeline",
             "multi_model_vram_bin_packing_and_lora_hotswap",
             "shareable_snapshots_smart_slots_and_cost_center_invoices",
+            "intelligent_workload_aware_smart_gpu_allocator",
+            "real_k8s_zero_ssh_execution_actuator",
+            "real_upstream_inference_proxy_bridge",
+            "platform_ext_storage_index_and_retention_gc",
         ]
         if ui_active:
             features.extend(["interactive_ui_oidc_sso", "blueprint_catalog_ui_allinone"])

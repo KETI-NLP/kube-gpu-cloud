@@ -703,12 +703,39 @@ def register_migration_and_eval_routes(
         )
         body = await request.json()
         try:
+            eval_candidates = list(body.get("candidates") or [])
+            eval_cases = list(body.get("cases") or [])
+            upstream_reg = getattr(app.state, "upstream_proxy_registry", None)
+            if upstream_reg is not None and upstream_reg.resolve_channel(tid, "eval") is not None:
+                enriched: list[dict[str, Any]] = []
+                for cand in eval_candidates:
+                    c_copy = dict(cand)
+                    prov = dict(c_copy.get("outputs") or {})
+                    for idx, case in enumerate(eval_cases):
+                        cid = str(case.get("id") or f"case-{idx + 1}")
+                        if cid not in prov:
+                            proxied, up_resp, _meta = upstream_reg.forward_json(
+                                tenant_id=tid,
+                                channel="eval",
+                                payload={
+                                    "model": c_copy.get("model", "qwen2.5-72b-instruct"),
+                                    "system_prompt": c_copy.get("system_prompt", ""),
+                                    "prompt": case.get("prompt", ""),
+                                    "case_id": cid,
+                                },
+                                metrics_registry=metrics_registry,
+                            )
+                            if proxied and isinstance(up_resp, dict) and "output" in up_resp:
+                                prov[cid] = str(up_resp["output"])
+                    c_copy["outputs"] = prov
+                    enriched.append(c_copy)
+                eval_candidates = enriched
             rec = eval_mgr.run_eval(
                 tenant_id=tid,
                 owner_id=owner,
                 name=str(body.get("name", "ab-model-eval")),
-                candidates=list(body.get("candidates") or []),
-                cases=list(body.get("cases") or []),
+                candidates=eval_candidates,
+                cases=eval_cases,
                 min_quality_for_promotion=float(body.get("min_quality_for_promotion", 0.80)),
                 metrics_registry=metrics_registry,
             )

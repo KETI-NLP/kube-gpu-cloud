@@ -989,3 +989,59 @@ class GpuCloud:
 
     def generate_invoice(self, spec: dict[str, Any]) -> dict[str, Any]:
         return self._client.request("POST", "/api/v1/billing/invoices/generate", json=spec)
+
+    # --- v4.0.0 Intelligent Auto-GPU Allocator & Real Execution Engine ---
+    def match_gpu(self, spec: dict[str, Any]) -> dict[str, Any]:
+        return self._client.request("POST", "/api/v1/allocator/match", json=spec)
+
+    def allocate_gpu(self, spec: dict[str, Any]) -> dict[str, Any]:
+        return self._client.request("POST", "/api/v1/allocator/allocate", json=spec)
+
+    def release_gpu_allocation(self, allocation_id: str) -> dict[str, Any]:
+        return self._client.request("POST", f"/api/v1/allocator/release/{allocation_id}", json={})
+
+    def list_gpu_allocations(self, *, status: str | None = None) -> list[dict[str, Any]]:
+        params = {"status": status} if status else None
+        return list(
+            self._client.request("GET", "/api/v1/allocator/allocations", params=params).get("items")
+            or []
+        )
+
+    def k8s_apply_manifest(
+        self, manifest: dict[str, Any], *, namespace: str = "default", dry_run: bool | None = None
+    ) -> dict[str, Any]:
+        body: dict[str, Any] = {"manifest": manifest, "namespace": namespace}
+        if dry_run is not None:
+            body["dry_run"] = dry_run
+        return self._client.request("POST", "/api/v1/execution/k8s/apply", json=body)
+
+    def k8s_evict_pod(
+        self, pod_name: str, *, namespace: str = "default", dry_run: bool | None = None
+    ) -> dict[str, Any]:
+        body: dict[str, Any] = {"pod_name": pod_name, "namespace": namespace}
+        if dry_run is not None:
+            body["dry_run"] = dry_run
+        return self._client.request("POST", "/api/v1/execution/k8s/evict-pod", json=body)
+
+    def k8s_execution_journal(self, *, limit: int = 50) -> dict[str, Any]:
+        return self._client.request("GET", "/api/v1/execution/k8s/journal", params={"limit": limit})
+
+    def set_upstreams(self, upstreams: dict[str, Any]) -> dict[str, Any]:
+        return self._client.request(
+            "PUT", "/api/v1/execution/upstreams", json={"upstreams": upstreams}
+        )
+
+    def probe_upstreams(self, *, channel: str | None = None) -> dict[str, Any]:
+        body = {"channel": channel} if channel else {}
+        return self._client.request("POST", "/api/v1/execution/upstreams/probe", json=body)
+
+    def storage_stats(self) -> dict[str, Any]:
+        return self._client.request("GET", "/api/v1/ops/storage/stats")
+
+    def storage_gc(
+        self, *, retention_days: int = 30, namespaces: list[str] | None = None, dry_run: bool = True
+    ) -> dict[str, Any]:
+        body: dict[str, Any] = {"retention_days": retention_days, "dry_run": dry_run}
+        if namespaces is not None:
+            body["namespaces"] = namespaces
+        return self._client.request("POST", "/api/v1/ops/storage/gc", json=body)

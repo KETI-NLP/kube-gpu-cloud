@@ -326,7 +326,7 @@ def test_v2_5_sdk_mcp_and_cli_parity(h):
         base_url = f"http://127.0.0.1:{port}"
         with GpuCloud(url=base_url, api_key=h.operator) as sdk:
             ver = sdk.version()
-            assert ver["version"].startswith(("2.", "3."))
+            assert ver["version"].startswith(("2.", "3.", "4."))
             for feat in (
                 "kv_prefix_pd_disaggregated_routing",
                 "semantic_prompt_similarity_cache",

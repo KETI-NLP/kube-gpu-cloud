@@ -346,6 +346,67 @@ def run_airgapped_copilot(
     if metrics_registry is not None and hasattr(metrics_registry, "inc_copilot_queries"):
         metrics_registry.inc_copilot_queries()
 
+    # Intent 0 (v4.0.0): Workload-Aware Smart GPU Auto-Matcher / Allocator
+    if any(
+        k in low
+        for k in (
+            "적절한 gpu",
+            "적합한 gpu",
+            "할당",
+            "allocate",
+            "match gpu",
+            "best gpu",
+            "추천 gpu",
+        )
+    ):
+        alloc_mgr = getattr(app_state, "smart_gpu_allocator_manager", None)
+        cm = getattr(app_state, "cluster_monitor_manager", None)
+        if alloc_mgr is not None:
+            m_b = re.search(r"(\d+(?:\.\d+)?)\s*b\b", low)
+            m_vram = re.search(r"(\d+(?:\.\d+)?)\s*(?:gb|gib)", low)
+            wtype = "inference"
+            if any(k in low for k in ("lora", "qlora", "파인튜닝", "finetun")):
+                wtype = "finetuning_lora"
+            elif any(k in low for k in ("학습", "train", "pretrain", "sft")):
+                wtype = "training"
+            elif any(k in low for k in ("임베딩", "embed")):
+                wtype = "embedding"
+            prec = (
+                "int4"
+                if any(k in low for k in ("int4", "awq", "gptq", "4bit"))
+                else ("fp8" if "fp8" in low else "bf16")
+            )
+            obj = (
+                "min_cost"
+                if any(k in low for k in ("저렴", "최소 비용", "cheap", "min_cost"))
+                else (
+                    "max_performance"
+                    if any(k in low for k in ("성능", "빠른", "max_perf"))
+                    else "balanced"
+                )
+            )
+            match_res = alloc_mgr.match(
+                tenant_id=tenant_id,
+                cluster_monitor_manager=cm,
+                workload_type=wtype,
+                model_params_b=float(m_b.group(1)) if m_b else (None if m_vram else 14.0),
+                required_vram_gib=float(m_vram.group(1)) if m_vram else None,
+                precision=prec,
+                objective=obj,
+            )
+            best = match_res.get("best_match")
+            return {
+                "intent": "smart_gpu_allocator",
+                "query": q,
+                "summary": match_res["explanation_ko"]
+                if re.search(r"[가-힣]", q)
+                else match_res["explanation_en"],
+                "suggested_cli": best["cli_command"]
+                if best
+                else "gpuctl allocate --workload-type inference --params-b 14",
+                "data": match_res,
+            }
+
     # Intent 1: Idle / Zombie GPUs
     if any(k in low for k in ("좀비", "유휴", "zombie", "idle", "낭비", "waste")):
         cm = getattr(app_state, "cluster_monitor_manager", None)

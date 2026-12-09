@@ -547,6 +547,70 @@ MCP_TOOLS: list[dict[str, Any]] = [
             },
         },
     },
+    {
+        "name": "gpu_smart_allocate_gpu",
+        "description": "Analyze workload memory (VRAM) and compute (TFLOPS) from model specs or explicit requirements, select the best live cluster GPU (full GPU, MIG slice, or NVLink gang), and optionally claim it atomically.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "workload_type": {
+                    "type": "string",
+                    "enum": [
+                        "training",
+                        "finetuning_lora",
+                        "inference",
+                        "embedding",
+                        "batch_vision",
+                    ],
+                    "default": "inference",
+                },
+                "model_params_b": {"type": "number"},
+                "precision": {"type": "string", "default": "bf16"},
+                "required_vram_gib": {"type": "number"},
+                "required_tflops": {"type": "number"},
+                "gpus": {"type": "integer"},
+                "objective": {
+                    "type": "string",
+                    "enum": ["balanced", "min_cost", "max_performance", "min_fragmentation"],
+                    "default": "balanced",
+                },
+                "claim": {"type": "boolean", "default": False},
+                "workload_name": {"type": "string", "default": "mcp-smart-gpu-job"},
+            },
+        },
+    },
+    {
+        "name": "gpu_k8s_apply_manifest",
+        "description": "Validate and apply a Kubernetes Deployment/Job/PVC/Service manifest via the Zero-SSH execution actuator (with safe dry_run default).",
+        "inputSchema": {
+            "type": "object",
+            "required": ["manifest"],
+            "properties": {
+                "manifest": {"type": "object"},
+                "namespace": {"type": "string", "default": "default"},
+                "dry_run": {"type": "boolean", "default": True},
+            },
+        },
+    },
+    {
+        "name": "gpu_upstream_probe",
+        "description": "Probe configured real upstream inference servers (anthropic/rerank/whisper/image/eval) for reachability and latency.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"channel": {"type": "string"}},
+        },
+    },
+    {
+        "name": "gpu_storage_gc",
+        "description": "Inspect or run retention garbage collection on platform_ext operational history tables.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "retention_days": {"type": "integer", "default": 30},
+                "dry_run": {"type": "boolean", "default": True},
+            },
+        },
+    },
 ]
 
 
@@ -753,6 +817,24 @@ class GpuCloudMcpServer:
             )
         if name == "gpu_generate_invoice":
             return self._sdk.generate_invoice(arguments)
+        if name == "gpu_smart_allocate_gpu":
+            spec = {k: v for k, v in arguments.items() if k != "claim"}
+            if bool(arguments.get("claim", False)):
+                return self._sdk.allocate_gpu(spec)
+            return self._sdk.match_gpu(spec)
+        if name == "gpu_k8s_apply_manifest":
+            return self._sdk.k8s_apply_manifest(
+                dict(arguments.get("manifest") or {}),
+                namespace=str(arguments.get("namespace", "default")),
+                dry_run=bool(arguments.get("dry_run", True)),
+            )
+        if name == "gpu_upstream_probe":
+            return self._sdk.probe_upstreams(channel=arguments.get("channel"))
+        if name == "gpu_storage_gc":
+            return self._sdk.storage_gc(
+                retention_days=int(arguments.get("retention_days", 30)),
+                dry_run=bool(arguments.get("dry_run", True)),
+            )
         raise ValueError(f"Unknown MCP tool '{name}'")
 
     def handle_request(self, message: dict[str, Any]) -> dict[str, Any] | None:
@@ -769,7 +851,7 @@ class GpuCloudMcpServer:
                 "result": {
                     "protocolVersion": MCP_PROTOCOL_VERSION,
                     "capabilities": {"tools": {}},
-                    "serverInfo": {"name": "kube-gpu-cloud-mcp", "version": "3.7.0"},
+                    "serverInfo": {"name": "kube-gpu-cloud-mcp", "version": "4.0.0"},
                 },
             }
         if method == "tools/list":

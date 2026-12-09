@@ -194,6 +194,14 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
         no_args_is_help=True,
         help="Generate official cost-center invoices and 4-Eyes credit top-up requests.",
     )
+    exec_app = typer.Typer(
+        no_args_is_help=True,
+        help="Operate Zero-SSH K8s execution actuator & real upstream inference proxy bridges.",
+    )
+    storage_app = typer.Typer(
+        no_args_is_help=True,
+        help="Inspect extension storage stats and run retention garbage collection.",
+    )
 
     app.add_typer(keys_app, name="keys")
     app.add_typer(blueprints_app, name="blueprints")
@@ -233,6 +241,8 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
     app.add_typer(apps_app, name="apps")
     app.add_typer(auto_app, name="automations")
     app.add_typer(inv_app, name="invoices")
+    app.add_typer(exec_app, name="execution")
+    app.add_typer(storage_app, name="storage")
     app.add_typer(cap_app, name="capacity")
     app.add_typer(dr_app, name="dr")
     app.add_typer(rec_app, name="reconciler")
@@ -1873,3 +1883,76 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
     def inv_list(ctx: typer.Context):
         with connection(ctx) as client:
             emit(client.request("GET", "/api/v1/billing/invoices"))
+
+    # --- v4.0.0 Intelligent Auto-GPU Allocator & Real Execution Engine CLI ---
+    @app.command(
+        "allocate",
+        help="Match or atomically allocate the best live cluster GPU(s) for a workload.",
+    )
+    def cli_smart_allocate(
+        ctx: typer.Context,
+        workload_type: Annotated[str, typer.Option("--workload-type")] = "inference",
+        params_b: Annotated[float | None, typer.Option("--params-b")] = None,
+        vram: Annotated[float | None, typer.Option("--vram")] = None,
+        tflops: Annotated[float | None, typer.Option("--tflops")] = None,
+        gpus: Annotated[int | None, typer.Option("--gpus")] = None,
+        precision: Annotated[str, typer.Option("--precision")] = "bf16",
+        objective: Annotated[str, typer.Option("--objective")] = "balanced",
+        name: Annotated[str, typer.Option("--name")] = "cli-smart-gpu-job",
+        dry_run: Annotated[bool, typer.Option("--dry-run/--claim")] = True,
+    ):
+        body: dict[str, Any] = {
+            "workload_type": workload_type,
+            "precision": precision,
+            "objective": objective,
+            "workload_name": name,
+        }
+        if params_b is not None:
+            body["model_params_b"] = params_b
+        if vram is not None:
+            body["required_vram_gib"] = vram
+        if tflops is not None:
+            body["required_tflops"] = tflops
+        if gpus is not None:
+            body["gpus"] = gpus
+        path = "/api/v1/allocator/match" if dry_run else "/api/v1/allocator/allocate"
+        with connection(ctx) as client:
+            emit(client.request("POST", path, json=body))
+
+    @exec_app.command("journal")
+    def exec_journal(ctx: typer.Context, limit: Annotated[int, typer.Option("--limit")] = 20):
+        with connection(ctx) as client:
+            emit(client.request("GET", "/api/v1/execution/k8s/journal", params={"limit": limit}))
+
+    @exec_app.command("upstreams")
+    def exec_upstreams(ctx: typer.Context):
+        with connection(ctx) as client:
+            emit(client.request("GET", "/api/v1/execution/upstreams"))
+
+    @exec_app.command("probe")
+    def exec_probe(
+        ctx: typer.Context, channel: Annotated[str | None, typer.Option("--channel")] = None
+    ):
+        body = {"channel": channel} if channel else {}
+        with connection(ctx) as client:
+            emit(client.request("POST", "/api/v1/execution/upstreams/probe", json=body))
+
+    @storage_app.command("stats")
+    def storage_stats(ctx: typer.Context):
+        with connection(ctx) as client:
+            emit(client.request("GET", "/api/v1/ops/storage/stats"))
+
+    @storage_app.command("gc")
+    def storage_gc(
+        ctx: typer.Context,
+        retention_days: Annotated[int, typer.Option("--retention-days")] = 30,
+        dry_run: Annotated[bool, typer.Option("--dry-run/--execute")] = True,
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "POST",
+                    "/api/v1/ops/storage/gc",
+                    json={"retention_days": retention_days, "dry_run": dry_run},
+                )
+            )

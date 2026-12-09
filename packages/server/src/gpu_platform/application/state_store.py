@@ -9,6 +9,7 @@ Supports three storage backends without altering core SQL migrations 001..068:
 
 from __future__ import annotations
 
+import builtins
 import json
 import os
 import sqlite3
@@ -35,6 +36,8 @@ CREATE TABLE IF NOT EXISTS {EXTENSION_SCHEMA}.{EXTENSION_TABLE} (
 );
 CREATE INDEX IF NOT EXISTS idx_platform_ext_kv_ns_tenant
     ON {EXTENSION_SCHEMA}.{EXTENSION_TABLE} (namespace, tenant_id);
+CREATE INDEX IF NOT EXISTS idx_platform_ext_kv_ns_updated
+    ON {EXTENSION_SCHEMA}.{EXTENSION_TABLE} (namespace, updated_at);
 """
 
 
@@ -103,14 +106,15 @@ class MemoryStateStore:
 
     def __init__(self) -> None:
         self._lock = threading.Lock()
-        self._data: dict[tuple[str, str], tuple[str, dict[str, Any]]] = {}
+        self._data: dict[tuple[str, str], tuple[str, dict[str, Any], str]] = {}
 
     def put(
         self, namespace: str, key: str, payload: dict[str, Any], *, tenant_id: str = ""
     ) -> None:
         encoded = json.loads(json.dumps(payload))
+        now_iso = datetime.now(UTC).isoformat()
         with self._lock:
-            self._data[(namespace, key)] = (tenant_id, encoded)
+            self._data[(namespace, key)] = (tenant_id, encoded, now_iso)
 
     def get(self, namespace: str, key: str) -> dict[str, Any] | None:
         with self._lock:
@@ -125,7 +129,7 @@ class MemoryStateStore:
         with self._lock:
             out = [
                 json.loads(json.dumps(val))
-                for (ns, _k), (tid, val) in self._data.items()
+                for (ns, _k), (tid, val, _ts) in self._data.items()
                 if ns == namespace and (tenant_id is None or tid == tenant_id)
             ]
         return out
@@ -133,13 +137,52 @@ class MemoryStateStore:
     def increment(
         self, namespace: str, key: str, deltas: dict[str, int], *, tenant_id: str = ""
     ) -> dict[str, Any]:
+        now_iso = datetime.now(UTC).isoformat()
         with self._lock:
-            cur_tid, cur = self._data.get((namespace, key), (tenant_id, {}))
+            cur_tid, cur, _ts = self._data.get((namespace, key), (tenant_id, {}, now_iso))
             updated = dict(cur)
             for field, delta in deltas.items():
                 updated[field] = int(updated.get(field, 0)) + int(delta)
-            self._data[(namespace, key)] = (tenant_id or cur_tid, updated)
+            self._data[(namespace, key)] = (tenant_id or cur_tid, updated, now_iso)
             return dict(updated)
+
+    def set_updated_at_for_test(self, namespace: str, key: str, updated_at_iso: str) -> None:
+        with self._lock:
+            item = self._data.get((namespace, key))
+            if item is not None:
+                self._data[(namespace, key)] = (item[0], item[1], updated_at_iso)
+
+    def namespace_stats(self) -> builtins.list[dict[str, Any]]:
+        buckets: dict[str, dict[str, Any]] = {}
+        with self._lock:
+            for (ns, _k), (_tid, _val, ts) in self._data.items():
+                b = buckets.setdefault(
+                    ns,
+                    {
+                        "namespace": ns,
+                        "records": 0,
+                        "oldest_updated_at": ts,
+                        "newest_updated_at": ts,
+                    },
+                )
+                b["records"] += 1
+                if ts < b["oldest_updated_at"]:
+                    b["oldest_updated_at"] = ts
+                if ts > b["newest_updated_at"]:
+                    b["newest_updated_at"] = ts
+        return sorted(buckets.values(), key=lambda x: (-int(x["records"]), str(x["namespace"])))
+
+    def prune_older_than(self, namespace: str, cutoff_iso: str, *, dry_run: bool = False) -> int:
+        with self._lock:
+            to_remove = [
+                (ns, k)
+                for (ns, k), (_tid, _val, ts) in self._data.items()
+                if ns == namespace and ts < cutoff_iso
+            ]
+            if not dry_run:
+                for key_pair in to_remove:
+                    self._data.pop(key_pair, None)
+            return len(to_remove)
 
 
 class SqliteStateStore:
@@ -169,6 +212,9 @@ class SqliteStateStore:
             )
             self._conn.execute(
                 "CREATE INDEX IF NOT EXISTS idx_kv_ns_tenant ON kv_records (namespace, tenant_id)"
+            )
+            self._conn.execute(
+                "CREATE INDEX IF NOT EXISTS idx_kv_ns_updated ON kv_records (namespace, updated_at)"
             )
             self._conn.commit()
 
@@ -251,6 +297,41 @@ class SqliteStateStore:
             )
             self._conn.commit()
             return dict(cur)
+
+    def namespace_stats(self) -> builtins.list[dict[str, Any]]:
+        with self._lock:
+            rows = self._conn.execute(
+                """
+                SELECT namespace, COUNT(*), MIN(updated_at), MAX(updated_at)
+                FROM kv_records
+                GROUP BY namespace
+                ORDER BY COUNT(*) DESC, namespace ASC
+                """
+            ).fetchall()
+        return [
+            {
+                "namespace": str(r[0]),
+                "records": int(r[1]),
+                "oldest_updated_at": str(r[2]) if r[2] is not None else None,
+                "newest_updated_at": str(r[3]) if r[3] is not None else None,
+            }
+            for r in rows
+        ]
+
+    def prune_older_than(self, namespace: str, cutoff_iso: str, *, dry_run: bool = False) -> int:
+        with self._lock:
+            if dry_run:
+                row = self._conn.execute(
+                    "SELECT COUNT(*) FROM kv_records WHERE namespace = ? AND updated_at < ?",
+                    (namespace, cutoff_iso),
+                ).fetchone()
+                return int(row[0]) if row is not None else 0
+            cur = self._conn.execute(
+                "DELETE FROM kv_records WHERE namespace = ? AND updated_at < ?",
+                (namespace, cutoff_iso),
+            )
+            self._conn.commit()
+            return max(0, int(cur.rowcount))
 
 
 class PostgresStateStore:
@@ -351,6 +432,59 @@ class PostgresStateStore:
             )
             u.conn.commit()
             return cur
+
+    def namespace_stats(self) -> builtins.list[dict[str, Any]]:
+        with self._uow_factory() as u:
+            rows = u.conn.execute(
+                f"""
+                SELECT namespace, COUNT(*) AS cnt, MIN(updated_at) AS oldest_ts, MAX(updated_at) AS newest_ts
+                FROM {EXTENSION_SCHEMA}.{EXTENSION_TABLE}
+                GROUP BY namespace
+                ORDER BY cnt DESC, namespace ASC
+                """
+            ).fetchall()
+        out: list[dict[str, Any]] = []
+        for r in rows:
+            if isinstance(r, dict):
+                ns, cnt, oldest, newest = r["namespace"], r["cnt"], r["oldest_ts"], r["newest_ts"]
+            else:
+                ns, cnt, oldest, newest = r[0], r[1], r[2], r[3]
+            out.append(
+                {
+                    "namespace": str(ns),
+                    "records": int(cnt),
+                    "oldest_updated_at": oldest.isoformat()
+                    if hasattr(oldest, "isoformat")
+                    else (str(oldest) if oldest else None),
+                    "newest_updated_at": newest.isoformat()
+                    if hasattr(newest, "isoformat")
+                    else (str(newest) if newest else None),
+                }
+            )
+        return out
+
+    def prune_older_than(self, namespace: str, cutoff_iso: str, *, dry_run: bool = False) -> int:
+        with self._uow_factory() as u:
+            if dry_run:
+                row = u.conn.execute(
+                    f"""
+                    SELECT COUNT(*) AS cnt FROM {EXTENSION_SCHEMA}.{EXTENSION_TABLE}
+                    WHERE namespace = %s AND updated_at < %s::timestamptz
+                    """,
+                    (namespace, cutoff_iso),
+                ).fetchone()
+                if row is None:
+                    return 0
+                return int(row["cnt"] if isinstance(row, dict) else row[0])
+            cur = u.conn.execute(
+                f"""
+                DELETE FROM {EXTENSION_SCHEMA}.{EXTENSION_TABLE}
+                WHERE namespace = %s AND updated_at < %s::timestamptz
+                """,
+                (namespace, cutoff_iso),
+            )
+            u.conn.commit()
+            return max(0, int(cur.rowcount))
 
 
 def _postgres_extension_ready(uow_factory, *, auto_init: bool = False) -> bool:

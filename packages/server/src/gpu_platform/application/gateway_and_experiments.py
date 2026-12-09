@@ -479,6 +479,25 @@ def register_gateway_and_experiment_routes(
             if backend is not None:
                 backend_info = f"{backend.model_id}" + (f":{adapter}" if adapter else "")
 
+        # v4.0.0 Real Upstream Proxy Bridge (Anthropic-compatible vLLM / LiteLLM / Claude backend)
+        upstream_reg = getattr(app.state, "upstream_proxy_registry", None)
+        if upstream_reg is not None and not bool(body.get("stream", False)):
+            proxied, up_resp, up_meta = upstream_reg.forward_json(
+                tenant_id=tid,
+                channel="anthropic",
+                payload=body,
+                metrics_registry=metrics_registry,
+            )
+            if proxied and isinstance(up_resp, dict):
+                if metrics_registry is not None and hasattr(
+                    metrics_registry, "inc_anthropic_messages"
+                ):
+                    metrics_registry.inc_anthropic_messages()
+                up_resp.setdefault("meta", {})
+                if isinstance(up_resp["meta"], dict):
+                    up_resp["meta"]["upstream_proxy"] = up_meta
+                return up_resp
+
         reply_text = f"[{backend_info}] Processed via Kube GPU Cloud Anthropic Gateway: {last_user_msg[:180]}"
         if metrics_registry is not None and hasattr(metrics_registry, "inc_anthropic_messages"):
             metrics_registry.inc_anthropic_messages()
@@ -595,6 +614,26 @@ def register_gateway_and_experiment_routes(
 
         top_n = int(body["top_n"]) if body.get("top_n") is not None else None
         return_docs = bool(body.get("return_documents", True))
+
+        # v4.0.0 Real Upstream Proxy Bridge (TEI / vLLM / Jina / Cohere Reranker)
+        upstream_reg = getattr(app.state, "upstream_proxy_registry", None)
+        if upstream_reg is not None:
+            proxied, up_resp, up_meta = upstream_reg.forward_json(
+                tenant_id=tid,
+                channel="rerank",
+                payload=body,
+                metrics_registry=metrics_registry,
+            )
+            if proxied and isinstance(up_resp, dict):
+                if metrics_registry is not None and hasattr(
+                    metrics_registry, "inc_rerank_requests"
+                ):
+                    metrics_registry.inc_rerank_requests()
+                up_resp.setdefault("meta", {})
+                if isinstance(up_resp["meta"], dict):
+                    up_resp["meta"]["upstream_proxy"] = up_meta
+                return up_resp
+
         results = score_rerank_documents(
             query=query, documents=docs, top_n=top_n, return_documents=return_docs
         )

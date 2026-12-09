@@ -384,7 +384,7 @@ def test_v3_4_sdk_mcp_and_cli_parity(h):
         base_url = f"http://127.0.0.1:{port}"
         with GpuCloud(url=base_url, api_key=h.operator) as sdk:
             ver = sdk.version()
-            assert ver["version"].startswith("3.")
+            assert ver["version"].startswith(("3.", "4."))
             for feat in (
                 "live_cluster_node_gpu_monitor_and_k8s_poller",
                 "allocated_but_idle_gpu_zombie_radar",

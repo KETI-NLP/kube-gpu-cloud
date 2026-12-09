@@ -311,6 +311,30 @@ DASHBOARD_HTML = """<!DOCTYPE html>
     <div class="logbox" id="v37Log">Bin-pack LLM + Embedding + Reranker + Whisper onto minimal GPUs, find conflict-free off-peak calendar slots, deploy an in-house Gradio/Streamlit demo app, generate a SHA-256 invoice, or test IF-THEN automation rules.</div>
   </section>
 
+  <section id="v40SmartAllocator">
+    <h2><span>v4.0 Intelligent Auto-GPU Allocator &amp; Real Execution Engine · K8s Actuator · Upstream Proxy · Storage GC</span><span class="mono">Smart Allocator</span></h2>
+    <div class="row-form">
+      <select id="v40WorkloadType">
+        <option value="finetuning_lora">LoRA Fine-Tuning</option>
+        <option value="training">Full Training</option>
+        <option value="inference">LLM Inference</option>
+        <option value="embedding">Embedding</option>
+      </select>
+      <input id="v40ParamsB" type="number" value="14" step="1" style="width:90px;" title="Model Params (B)" />
+      <select id="v40Objective">
+        <option value="balanced">Balanced</option>
+        <option value="min_cost">Min Cost</option>
+        <option value="max_performance">Max Performance</option>
+        <option value="min_fragmentation">Min Fragmentation</option>
+      </select>
+      <button id="v40MatchGpuBtn">Auto-Match Best GPU</button>
+      <button id="v40AllocGpuBtn" class="okbtn">Allocate Live GPU</button>
+      <button id="v40K8sJournalBtn" class="secondary">K8s Execution Journal</button>
+      <button id="v40StorageStatsBtn" class="secondary">Storage Stats &amp; GC</button>
+    </div>
+    <div class="logbox" id="v40Log">Automatically calculate VRAM &amp; TFLOPS from model/workload physics, match and atomically allocate the best live cluster GPU (including MIG slices &amp; NVLink gangs), or inspect the Zero-SSH K8s actuator journal and extension storage GC stats.</div>
+  </section>
+
   <section>
     <h2><span>Operator Tamper-Evident Audit Chain (/api/v1/audit/export)</span><span class="mono" id="auditHeadText">Operator only</span></h2>
     <div class="row-form">
@@ -1158,7 +1182,7 @@ function classifySection(sec) {
   const id = sec.id || "";
   const txt = (sec.querySelector("h2")?.textContent || "").toLowerCase();
   if (id === "v34ClusterMonitor" || txt.includes("sse")) return "noc";
-  if (id === "v35OpsMigration" || id === "v36EverydayUx" || txt.includes("workspace") || txt.includes("blueprint") || txt.includes("calendar") || txt.includes("artifact")) return "researcher";
+  if (id === "v35OpsMigration" || id === "v36EverydayUx" || id === "v40SmartAllocator" || txt.includes("workspace") || txt.includes("blueprint") || txt.includes("calendar") || txt.includes("artifact")) return "researcher";
   if (id === "v31Playground" || txt.includes("openai") || txt.includes("eval")) return "llm";
   if (id === "v3ControlCenter" || txt.includes("credit") || txt.includes("mig") || txt.includes("roi")) return "finops";
   return "admin";
@@ -1277,6 +1301,30 @@ $("v37SlotsBtn").addEventListener("click", () => v37ApiCall("/api/v1/reservation
 $("v37DeployAppBtn").addEventListener("click", () => v37ApiCall("/api/v1/apps", "POST", { name: "ui-gradio-demo", framework: "gradio", gpu_count: 1, scale_to_zero_idle_min: 15 }));
 $("v37InvoiceBtn").addEventListener("click", () => v37ApiCall("/api/v1/billing/invoices/generate", "POST", { team_id: "nlp-core", cost_center: "CC-2026-AI", grant_code: "KETI-RND-01", line_items: [{ description: "H100 Training", gpu_sku: "NVIDIA-H100-80GB", gpu_hours: 48, unit_microcredits: 3100 }] }));
 $("v37EvalAutoBtn").addEventListener("click", () => v37ApiCall("/api/v1/automations/evaluate", "POST", { event_type: "gpu.telemetry", metrics: { gpu_temp_c: 86 }, dry_run: true }));
+
+async function v40ApiCall(path, method, payload) {
+  const tok = $("tokenInput").value.trim();
+  if (!tok) { $("v40Log").textContent = "Connect with Bearer token first."; return null; }
+  const opts = { method, headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json" } };
+  if (payload !== undefined) opts.body = JSON.stringify(payload);
+  const res = await fetch(path, opts);
+  const data = await res.json();
+  $("v40Log").textContent = JSON.stringify(data, null, 2);
+  return data;
+}
+$("v40MatchGpuBtn").addEventListener("click", () => v40ApiCall("/api/v1/allocator/match", "POST", {
+  workload_type: $("v40WorkloadType").value,
+  model_params_b: parseFloat($("v40ParamsB").value || "14"),
+  objective: $("v40Objective").value,
+}));
+$("v40AllocGpuBtn").addEventListener("click", () => v40ApiCall("/api/v1/allocator/allocate", "POST", {
+  workload_name: "ui-smart-alloc",
+  workload_type: $("v40WorkloadType").value,
+  model_params_b: parseFloat($("v40ParamsB").value || "14"),
+  objective: $("v40Objective").value,
+}));
+$("v40K8sJournalBtn").addEventListener("click", () => v40ApiCall("/api/v1/execution/k8s/journal", "GET"));
+$("v40StorageStatsBtn").addEventListener("click", () => v40ApiCall("/api/v1/ops/storage/stats", "GET"));
 $("submitWorkloadBtn").addEventListener("click", submitWorkload);
 $("requestLeaseBtn").addEventListener("click", requestLease);
 $("loadAuditBtn").addEventListener("click", loadAuditChain);

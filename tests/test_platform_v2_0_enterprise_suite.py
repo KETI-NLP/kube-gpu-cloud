@@ -363,7 +363,7 @@ def test_v2_0_headless_cli_parity_and_ui_panel(h):
 
     with TestClient(app) as client:
         ver = client.get("/version").json()
-        assert ver["version"].startswith(("2.", "3."))
+        assert ver["version"].startswith(("2.", "3.", "4."))
         assert "gpu_calendar_reservations" in ver["features"]
         ui_html = client.get("/ui").text
         assert (

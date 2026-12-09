@@ -1,0 +1,1207 @@
+"""v4.0.0 Intelligent Workload-Aware Auto-GPU Matcher & Live Cluster Allocator.
+
+Bridges two critical capabilities into one atomic decision & allocation engine:
+1. Workload Physics Estimator:
+   Accepts either explicit resource requests (`required_vram_gib`, `required_tflops`, `gpus`) OR a
+   high-level ML workload description (`workload_type`: training | finetuning_lora | inference |
+   embedding | batch_vision, `model_params_b`, `precision`, `batch_size`, `seq_len`,
+   `kv_cache_concurrency`) and calculates exact VRAM breakdown, compute TFLOPS, memory-bandwidth
+   pressure, multi-GPU needs, and MIG slice candidacy.
+2. Live Cluster-Aware Best-Fit Matcher & Atomic Allocator:
+   Reads real-time per-node / per-GPU inventory from `ClusterMonitorManager`, filters out unhealthy,
+   cordoned, quarantined, overheated, XID/ECC-faulty, or already allocated GPUs (with full rejection
+   audit), scores every eligible MIG-slice / full-GPU / same-node NVLink gang candidate across 5
+   dimensions (`vram_fit`, `compute_bw`, `topology`, `health_thermal`, `cost_efficiency`), and
+   atomically claims/releases the winning GPUs while persisting `AllocationRecord` state.
+"""
+
+from __future__ import annotations
+
+import math
+import threading
+from datetime import UTC, datetime
+from typing import Any
+from uuid import uuid4
+
+from fastapi import Header, Request
+from fastapi.responses import JSONResponse
+
+from gpu_platform.application.org_teams import authenticate_actor_or_api_key
+from gpu_platform.application.state_store import MemoryStateStore, PlatformStateStore
+
+_NS_SMART_ALLOCATIONS = "v4_0_smart_allocations"
+
+# Hardware physics profiles for common NVIDIA data-center & workstation GPUs
+GPU_HARDWARE_SPECS: dict[str, dict[str, Any]] = {
+    "NVIDIA-H200-141GB": {
+        "vram_gib": 141.0,
+        "fp16_tflops": 989.0,
+        "fp8_tflops": 1979.0,
+        "hbm_gbps": 4800.0,
+        "nvlink_gbps": 900.0,
+        "mig_supported": True,
+        "hourly_microcredits": 4200,
+        "tdp_w": 700.0,
+        "tier": "flagship",
+    },
+    "NVIDIA-H100-80GB": {
+        "vram_gib": 80.0,
+        "fp16_tflops": 989.0,
+        "fp8_tflops": 1979.0,
+        "hbm_gbps": 3350.0,
+        "nvlink_gbps": 900.0,
+        "mig_supported": True,
+        "hourly_microcredits": 3100,
+        "tdp_w": 700.0,
+        "tier": "flagship",
+    },
+    "NVIDIA-A100-80GB": {
+        "vram_gib": 80.0,
+        "fp16_tflops": 312.0,
+        "fp8_tflops": 312.0,
+        "hbm_gbps": 2039.0,
+        "nvlink_gbps": 600.0,
+        "mig_supported": True,
+        "hourly_microcredits": 1850,
+        "tdp_w": 400.0,
+        "tier": "datacenter",
+    },
+    "NVIDIA-A100-40GB": {
+        "vram_gib": 40.0,
+        "fp16_tflops": 312.0,
+        "fp8_tflops": 312.0,
+        "hbm_gbps": 1555.0,
+        "nvlink_gbps": 600.0,
+        "mig_supported": True,
+        "hourly_microcredits": 1350,
+        "tdp_w": 400.0,
+        "tier": "datacenter",
+    },
+    "NVIDIA-L40S-48GB": {
+        "vram_gib": 48.0,
+        "fp16_tflops": 362.0,
+        "fp8_tflops": 733.0,
+        "hbm_gbps": 864.0,
+        "nvlink_gbps": 0.0,
+        "mig_supported": False,
+        "hourly_microcredits": 1150,
+        "tdp_w": 350.0,
+        "tier": "midrange",
+    },
+    "NVIDIA-L4-24GB": {
+        "vram_gib": 24.0,
+        "fp16_tflops": 121.0,
+        "fp8_tflops": 242.0,
+        "hbm_gbps": 300.0,
+        "nvlink_gbps": 0.0,
+        "mig_supported": False,
+        "hourly_microcredits": 520,
+        "tdp_w": 72.0,
+        "tier": "entry",
+    },
+    "NVIDIA-RTX-4090-24GB": {
+        "vram_gib": 24.0,
+        "fp16_tflops": 165.0,
+        "fp8_tflops": 330.0,
+        "hbm_gbps": 1008.0,
+        "nvlink_gbps": 0.0,
+        "mig_supported": False,
+        "hourly_microcredits": 650,
+        "tdp_w": 450.0,
+        "tier": "workstation",
+    },
+    "NVIDIA-A10G-24GB": {
+        "vram_gib": 24.0,
+        "fp16_tflops": 125.0,
+        "fp8_tflops": 125.0,
+        "hbm_gbps": 600.0,
+        "nvlink_gbps": 0.0,
+        "mig_supported": False,
+        "hourly_microcredits": 600,
+        "tdp_w": 150.0,
+        "tier": "entry",
+    },
+    "NVIDIA-T4-16GB": {
+        "vram_gib": 16.0,
+        "fp16_tflops": 65.0,
+        "fp8_tflops": 65.0,
+        "hbm_gbps": 300.0,
+        "nvlink_gbps": 0.0,
+        "mig_supported": False,
+        "hourly_microcredits": 320,
+        "tdp_w": 70.0,
+        "tier": "entry",
+    },
+}
+
+MIG_SLICE_PROFILES: list[dict[str, Any]] = [
+    {"profile": "1g.10gb", "vram_gib": 10.0, "compute_fraction": 1.0 / 7.0, "cost_fraction": 0.18},
+    {"profile": "2g.20gb", "vram_gib": 20.0, "compute_fraction": 2.0 / 7.0, "cost_fraction": 0.34},
+    {"profile": "3g.40gb", "vram_gib": 40.0, "compute_fraction": 3.0 / 7.0, "cost_fraction": 0.52},
+]
+
+_BYTES_PER_PARAM: dict[str, float] = {
+    "fp32": 4.0,
+    "bf16": 2.0,
+    "fp16": 2.0,
+    "fp8": 1.0,
+    "int8": 1.0,
+    "int4": 0.55,
+    "awq": 0.55,
+    "gptq": 0.55,
+}
+
+_OBJECTIVE_WEIGHTS: dict[str, dict[str, float]] = {
+    "balanced": {
+        "vram_fit": 0.30,
+        "compute_bw": 0.25,
+        "topology": 0.15,
+        "health_thermal": 0.15,
+        "cost_efficiency": 0.15,
+    },
+    "min_cost": {
+        "vram_fit": 0.25,
+        "compute_bw": 0.10,
+        "topology": 0.10,
+        "health_thermal": 0.15,
+        "cost_efficiency": 0.40,
+    },
+    "max_performance": {
+        "vram_fit": 0.15,
+        "compute_bw": 0.40,
+        "topology": 0.25,
+        "health_thermal": 0.15,
+        "cost_efficiency": 0.05,
+    },
+    "min_fragmentation": {
+        "vram_fit": 0.45,
+        "compute_bw": 0.15,
+        "topology": 0.15,
+        "health_thermal": 0.15,
+        "cost_efficiency": 0.10,
+    },
+}
+
+
+def resolve_gpu_spec(gpu_sku: str, vram_override_gib: float | None = None) -> dict[str, Any]:
+    """Lookup hardware physics spec for a GPU SKU string (exact or substring match)."""
+    sku = str(gpu_sku or "NVIDIA-H100-80GB").strip()
+    if sku in GPU_HARDWARE_SPECS:
+        spec = dict(GPU_HARDWARE_SPECS[sku])
+    else:
+        up = sku.upper()
+        matched = None
+        for key, val in GPU_HARDWARE_SPECS.items():
+            token = key.split("-")[1]  # e.g. H200, H100, A100, L40S, L4, RTX, A10G, T4
+            if token in up:
+                if token == "A100" and "40" in up and "40" not in key:
+                    continue
+                matched = val
+                break
+        spec = dict(
+            matched
+            if matched is not None
+            else {
+                "vram_gib": 80.0,
+                "fp16_tflops": 300.0,
+                "fp8_tflops": 300.0,
+                "hbm_gbps": 1500.0,
+                "nvlink_gbps": 0.0,
+                "mig_supported": False,
+                "hourly_microcredits": 1800,
+                "tdp_w": 350.0,
+                "tier": "generic",
+            }
+        )
+    if vram_override_gib is not None and float(vram_override_gib) > 0:
+        spec["vram_gib"] = float(vram_override_gib)
+    spec["gpu_sku"] = sku
+    return spec
+
+
+def estimate_workload_requirements(
+    *,
+    workload_type: str = "inference",
+    model_params_b: float | None = None,
+    precision: str = "bf16",
+    batch_size: int = 1,
+    seq_len: int = 4096,
+    kv_cache_concurrency: int = 4,
+    optimizer: str = "adamw",
+    required_vram_gib: float | None = None,
+    required_tflops: float | None = None,
+    gpus: int | None = None,
+    require_nvlink: bool | None = None,
+    allow_mig: bool = True,
+) -> dict[str, Any]:
+    """Derive exact VRAM, compute TFLOPS, bandwidth pressure, and multi-GPU needs from workload physics or explicit request."""
+    wtype = str(workload_type or "inference").strip().lower()
+    if wtype not in {"training", "finetuning_lora", "inference", "embedding", "batch_vision"}:
+        raise ValueError(
+            "workload_type must be one of: training, finetuning_lora, inference, embedding, batch_vision"
+        )
+    prec = str(precision or "bf16").strip().lower()
+    bpp = _BYTES_PER_PARAM.get(prec, 2.0)
+    bs = max(1, int(batch_size))
+    s_len = max(128, int(seq_len))
+    conc = max(1, int(kv_cache_concurrency))
+    opt = str(optimizer or "adamw").strip().lower()
+
+    # Path A: Explicit resource request without model_params_b
+    if model_params_b is None and required_vram_gib is not None:
+        req_vram = max(1.0, float(required_vram_gib))
+        req_tf = (
+            max(10.0, float(required_tflops))
+            if required_tflops is not None
+            else round(max(40.0, req_vram * (8.0 if wtype == "training" else 3.5)), 1)
+        )
+        req_gpus = (
+            max(1, int(gpus)) if gpus is not None else max(1, int(math.ceil(req_vram / 74.0)))
+        )
+        nvlink_needed = (
+            bool(require_nvlink)
+            if require_nvlink is not None
+            else (req_gpus >= 2 and wtype in {"training", "finetuning_lora"})
+        )
+        mig_eligible = bool(allow_mig and req_gpus == 1 and req_vram <= 36.0 and not nvlink_needed)
+        mig_hint = _pick_mig_profile(req_vram) if mig_eligible else None
+        return {
+            "mode": "explicit",
+            "workload_type": wtype,
+            "precision": prec,
+            "model_params_b": None,
+            "vram_breakdown_gib": {
+                "weights_gib": round(req_vram * 0.65, 2),
+                "activations_or_kv_gib": round(req_vram * 0.25, 2),
+                "optimizer_and_grads_gib": 0.0,
+                "runtime_overhead_gib": round(req_vram * 0.10, 2),
+            },
+            "required_vram_gib": round(req_vram, 2),
+            "required_tflops": round(req_tf, 1),
+            "bandwidth_intensity": "compute_bound" if wtype == "training" else "memory_bound",
+            "recommended_gpus": req_gpus,
+            "require_nvlink": nvlink_needed,
+            "mig_eligible": mig_eligible,
+            "mig_profile_hint": mig_hint,
+        }
+
+    # Path B: Physics-based ML workload estimation
+    params = max(0.1, float(model_params_b if model_params_b is not None else 7.0))
+    # 1B params * bpp bytes = bpp * 1e9 / 1024^3 ~= bpp * 0.9313 GiB
+    weights_gib = params * bpp * 0.9313
+
+    if wtype == "training":
+        # Full pretraining / SFT: FP32 master weights + gradients + AdamW states (12-16 bytes/param) + activations
+        opt_factor = 14.0 if opt == "adamw" else (8.0 if "8bit" in opt else 6.0)
+        opt_grads_gib = params * opt_factor * 0.9313
+        act_kv_gib = params * 0.35 * bs * (s_len / 2048.0)
+        overhead_gib = max(2.5, (weights_gib + opt_grads_gib) * 0.08)
+        # 6 * N * tokens_per_sec proxy -> target TFLOPS scales strongly with params & batch
+        calc_tflops = max(120.0, params * 45.0 * (1.0 + 0.15 * math.log2(bs + 1)))
+        bw_intensity = "compute_bound"
+    elif wtype == "finetuning_lora":
+        # Frozen base weights + ~2% trainable LoRA adapters + activations (with gradient checkpointing)
+        opt_grads_gib = params * 0.65 * 0.9313
+        act_kv_gib = params * 0.22 * bs * (s_len / 2048.0)
+        overhead_gib = max(2.0, weights_gib * 0.12)
+        calc_tflops = max(80.0, params * 18.0 * (1.0 + 0.1 * math.log2(bs + 1)))
+        bw_intensity = "balanced"
+    elif wtype == "embedding":
+        opt_grads_gib = 0.0
+        act_kv_gib = max(0.8, params * 0.18 * bs * (s_len / 512.0))
+        overhead_gib = max(1.0, weights_gib * 0.12)
+        calc_tflops = max(35.0, params * 12.0 * (1.0 + 0.1 * bs))
+        bw_intensity = "balanced"
+    elif wtype == "batch_vision":
+        opt_grads_gib = 0.0
+        act_kv_gib = max(2.0, 0.75 * bs * (s_len / 1024.0))
+        overhead_gib = max(1.5, weights_gib * 0.15)
+        calc_tflops = max(90.0, params * 24.0 + bs * 8.0)
+        bw_intensity = "compute_bound"
+    else:  # inference
+        opt_grads_gib = 0.0
+        # KV cache scales with params^0.75 * seq_len * concurrency * precision
+        kv_bytes = 0.00018 * (params**0.75) * s_len * conc * max(1.0, bpp / 2.0)
+        act_kv_gib = max(1.2, kv_bytes)
+        overhead_gib = max(1.5, (weights_gib + act_kv_gib) * 0.12)
+        calc_tflops = max(45.0, params * 11.0 * (1.0 + 0.2 * math.log2(conc + 1)))
+        bw_intensity = "memory_bound"
+
+    total_vram = weights_gib + opt_grads_gib + act_kv_gib + overhead_gib
+    if required_vram_gib is not None:
+        total_vram = max(total_vram, float(required_vram_gib))
+    req_tf = float(required_tflops) if required_tflops is not None else calc_tflops
+
+    # Determine GPU count: fit within 74 GiB usable on 80GB class GPUs by default (or 1 if <=130GB and H200 exists)
+    if gpus is not None and int(gpus) >= 1:
+        req_gpus = int(gpus)
+    elif total_vram <= 74.0:
+        req_gpus = 1
+    elif total_vram <= 132.0 and wtype == "inference":
+        # Can fit on 1x H200-141GB OR 2x 80GB; start with 1 and let matcher evaluate both 1x H200 & 2x 80GB!
+        req_gpus = 1
+    else:
+        raw_n = math.ceil(total_vram / 70.0)
+        # Round up to power of 2 for tensor/FSDP parallelism (2, 4, 8, ...)
+        req_gpus = 1
+        while req_gpus < raw_n:
+            req_gpus *= 2
+
+    nvlink_needed = (
+        bool(require_nvlink)
+        if require_nvlink is not None
+        else (req_gpus >= 2 and wtype in {"training", "finetuning_lora", "inference"})
+    )
+    mig_eligible = bool(allow_mig and req_gpus == 1 and total_vram <= 36.0 and not nvlink_needed)
+    mig_hint = _pick_mig_profile(total_vram) if mig_eligible else None
+
+    return {
+        "mode": "workload_physics",
+        "workload_type": wtype,
+        "precision": prec,
+        "model_params_b": round(params, 2),
+        "batch_size": bs,
+        "seq_len": s_len,
+        "kv_cache_concurrency": conc,
+        "vram_breakdown_gib": {
+            "weights_gib": round(weights_gib, 2),
+            "activations_or_kv_gib": round(act_kv_gib, 2),
+            "optimizer_and_grads_gib": round(opt_grads_gib, 2),
+            "runtime_overhead_gib": round(overhead_gib, 2),
+        },
+        "required_vram_gib": round(total_vram, 2),
+        "required_tflops": round(req_tf, 1),
+        "bandwidth_intensity": bw_intensity,
+        "recommended_gpus": req_gpus,
+        "require_nvlink": nvlink_needed,
+        "mig_eligible": mig_eligible,
+        "mig_profile_hint": mig_hint,
+    }
+
+
+def _pick_mig_profile(req_vram_gib: float) -> str | None:
+    for sl in MIG_SLICE_PROFILES:
+        if float(sl["vram_gib"]) >= req_vram_gib:
+            return str(sl["profile"])
+    return None
+
+
+def _score_candidate(
+    *,
+    profile: dict[str, Any],
+    total_vram_gib: float,
+    eff_tflops: float,
+    eff_hbm_gbps: float,
+    has_nvlink: bool,
+    same_node: bool,
+    avg_temp_c: float,
+    hourly_cost_uc: float,
+    is_mig: bool,
+    objective: str,
+) -> tuple[float, dict[str, float]]:
+    weights = _OBJECTIVE_WEIGHTS.get(objective, _OBJECTIVE_WEIGHTS["balanced"])
+    req_vram = max(1.0, float(profile["required_vram_gib"]))
+    req_tf = max(10.0, float(profile["required_tflops"]))
+    bw_int = str(profile.get("bandwidth_intensity", "balanced"))
+    need_nvlink = bool(profile.get("require_nvlink", False))
+
+    # 1. VRAM Best-Fit: ideal headroom is 1.10x .. 1.35x required VRAM; penalize huge overprovisioning (waste)
+    ratio = total_vram_gib / req_vram
+    if ratio < 1.0:
+        vram_score = 0.0
+    elif 1.05 <= ratio <= 1.45:
+        vram_score = 100.0
+    elif ratio < 1.05:
+        vram_score = 86.0  # tight fit, slightly higher OOM risk
+    else:
+        # Gradual decay for over-allocation (e.g., putting 8GB job on 141GB H200 -> waste!)
+        vram_score = max(18.0, 100.0 - (ratio - 1.45) * 14.0)
+    if is_mig and profile.get("mig_eligible"):
+        vram_score = min(100.0, vram_score + 6.0)
+
+    # 2. Compute & Memory Bandwidth Fit
+    tf_ratio = eff_tflops / req_tf
+    tf_score = (
+        min(100.0, 55.0 + 45.0 * min(1.5, tf_ratio) / 1.5)
+        if tf_ratio >= 0.7
+        else max(25.0, tf_ratio * 75.0)
+    )
+    hbm_score = min(100.0, (eff_hbm_gbps / 3350.0) * 100.0)
+    if bw_int == "memory_bound":
+        compute_bw_score = 0.45 * tf_score + 0.55 * hbm_score
+    elif bw_int == "compute_bound":
+        compute_bw_score = 0.75 * tf_score + 0.25 * hbm_score
+    else:
+        compute_bw_score = 0.60 * tf_score + 0.40 * hbm_score
+
+    # 3. Topology Score (same-node NVLink gang > same-node PCIe > multi-node)
+    if same_node and has_nvlink:
+        topo_score = 100.0
+    elif same_node and not need_nvlink:
+        topo_score = 88.0
+    elif same_node and need_nvlink:
+        topo_score = 52.0
+    else:
+        topo_score = 45.0 if not need_nvlink else 30.0
+
+    # 4. Health & Thermal Headroom (cooler GPUs score higher)
+    if avg_temp_c <= 0.0:
+        health_score = 92.0  # telemetry unknown/idle
+    elif avg_temp_c <= 55.0:
+        health_score = 100.0
+    elif avg_temp_c <= 70.0:
+        health_score = 90.0 - (avg_temp_c - 55.0) * 1.0
+    else:
+        health_score = max(40.0, 75.0 - (avg_temp_c - 70.0) * 2.5)
+
+    # 5. Cost Efficiency (microcredits/hr relative to a 4500 uC/hr flagship baseline)
+    cost_score = max(10.0, min(100.0, 100.0 - (hourly_cost_uc / 65.0)))
+
+    breakdown = {
+        "vram_fit": round(vram_score, 1),
+        "compute_bw": round(compute_bw_score, 1),
+        "topology": round(topo_score, 1),
+        "health_thermal": round(health_score, 1),
+        "cost_efficiency": round(cost_score, 1),
+    }
+    total = sum(breakdown[k] * weights[k] for k in weights)
+    return round(total, 2), breakdown
+
+
+class SmartGpuAllocatorManager:
+    """Live cluster-aware best-fit GPU matcher & atomic allocator."""
+
+    def __init__(self, *, state_store: PlatformStateStore | None = None) -> None:
+        self._lock = threading.Lock()
+        self._store: PlatformStateStore = (
+            state_store if state_store is not None else MemoryStateStore()
+        )
+
+    def match(
+        self,
+        *,
+        tenant_id: str,
+        cluster_monitor_manager=None,
+        workload_type: str = "inference",
+        model_params_b: float | None = None,
+        precision: str = "bf16",
+        batch_size: int = 1,
+        seq_len: int = 4096,
+        kv_cache_concurrency: int = 4,
+        optimizer: str = "adamw",
+        required_vram_gib: float | None = None,
+        required_tflops: float | None = None,
+        gpus: int | None = None,
+        require_nvlink: bool | None = None,
+        allow_mig: bool = True,
+        objective: str = "balanced",
+        preferred_sku: str | None = None,
+        override_nodes: list[dict[str, Any]] | None = None,
+    ) -> dict[str, Any]:
+        obj = str(objective or "balanced").strip().lower()
+        if obj not in _OBJECTIVE_WEIGHTS:
+            raise ValueError(
+                f"objective must be one of: {', '.join(sorted(_OBJECTIVE_WEIGHTS.keys()))}"
+            )
+
+        profile = estimate_workload_requirements(
+            workload_type=workload_type,
+            model_params_b=model_params_b,
+            precision=precision,
+            batch_size=batch_size,
+            seq_len=seq_len,
+            kv_cache_concurrency=kv_cache_concurrency,
+            optimizer=optimizer,
+            required_vram_gib=required_vram_gib,
+            required_tflops=required_tflops,
+            gpus=gpus,
+            require_nvlink=require_nvlink,
+            allow_mig=allow_mig,
+        )
+
+        # Read live nodes from ClusterMonitorManager (or override_nodes for what-if simulation)
+        if override_nodes is not None:
+            raw_nodes = list(override_nodes)
+            inventory_source = "simulation_override"
+        elif cluster_monitor_manager is not None:
+            raw_nodes = list(cluster_monitor_manager.get_raw_state(tenant_id).get("nodes") or [])
+            inventory_source = "live_cluster_monitor"
+        else:
+            raw_nodes = []
+            inventory_source = "empty"
+
+        req_vram = float(profile["required_vram_gib"])
+        req_gpus = int(profile["recommended_gpus"])
+        explicit_gpus = gpus is not None
+        pref_sku_up = preferred_sku.strip().upper() if preferred_sku else ""
+
+        rejected: list[dict[str, Any]] = []
+        candidates: list[dict[str, Any]] = []
+        free_gpus_flat: list[dict[str, Any]] = []
+
+        for node in raw_nodes:
+            node_name = str(node.get("node", "unknown"))
+            if not bool(node.get("ready", True)):
+                rejected.append({"node": node_name, "gpu_index": None, "reason": "node_not_ready"})
+                continue
+            if bool(node.get("cordoned", False)):
+                rejected.append({"node": node_name, "gpu_index": None, "reason": "node_cordoned"})
+                continue
+            if bool(node.get("quarantined", False)):
+                rejected.append(
+                    {"node": node_name, "gpu_index": None, "reason": "node_quarantined"}
+                )
+                continue
+
+            healthy_free_on_node: list[dict[str, Any]] = []
+            for idx, g in enumerate(list(node.get("gpus") or [])):
+                g_idx = int(g.get("gpu_index", idx))
+                g_sku = str(g.get("gpu_sku", "NVIDIA-H100-80GB"))
+                temp_c = float(g.get("temp_c", 0.0))
+                xids = g.get("xid_errors") or []
+                ecc = int(g.get("ecc_dbe", 0))
+                health = str(g.get("health_state", "IdleFree"))
+                allocated = bool(g.get("allocated", False))
+
+                if allocated:
+                    rejected.append(
+                        {
+                            "node": node_name,
+                            "gpu_index": g_idx,
+                            "gpu_sku": g_sku,
+                            "reason": "already_allocated",
+                        }
+                    )
+                    continue
+                if xids or ecc > 0 or health == "CriticalFault" or temp_c >= 85.0:
+                    rejected.append(
+                        {
+                            "node": node_name,
+                            "gpu_index": g_idx,
+                            "gpu_sku": g_sku,
+                            "reason": f"unhealthy_gpu(health={health},temp={temp_c}C,xids={len(xids)},ecc={ecc})",
+                        }
+                    )
+                    continue
+                if pref_sku_up and pref_sku_up not in g_sku.upper():
+                    rejected.append(
+                        {
+                            "node": node_name,
+                            "gpu_index": g_idx,
+                            "gpu_sku": g_sku,
+                            "reason": "sku_filter_mismatch",
+                        }
+                    )
+                    continue
+
+                spec = resolve_gpu_spec(g_sku, vram_override_gib=g.get("vram_total_gib"))
+                nvlink_gbps = float(g.get("nvlink_gbps", 0.0)) or float(spec["nvlink_gbps"])
+                entry = {
+                    "node": node_name,
+                    "gpu_index": g_idx,
+                    "gpu_sku": g_sku,
+                    "spec": spec,
+                    "vram_gib": float(spec["vram_gib"]),
+                    "temp_c": temp_c,
+                    "nvlink_gbps": nvlink_gbps,
+                }
+                healthy_free_on_node.append(entry)
+                free_gpus_flat.append(entry)
+
+            if not healthy_free_on_node:
+                continue
+
+            # Group free GPUs on this node by SKU for homogeneous single/multi-GPU candidates
+            by_sku: dict[str, list[dict[str, Any]]] = {}
+            for item in healthy_free_on_node:
+                by_sku.setdefault(str(item["gpu_sku"]), []).append(item)
+
+            for sku_name, sku_gpus in by_sku.items():
+                # Sort coolest first for best thermal margin
+                sku_gpus.sort(key=lambda x: (float(x["temp_c"]), int(x["gpu_index"])))
+                spec = sku_gpus[0]["spec"]
+                per_gpu_vram = float(spec["vram_gib"])
+                per_gpu_tf = float(
+                    spec["fp8_tflops"]
+                    if profile["precision"] in {"fp8", "int8", "int4", "awq", "gptq"}
+                    else spec["fp16_tflops"]
+                )
+                per_gpu_hbm = float(spec["hbm_gbps"])
+                hourly_uc = float(spec["hourly_microcredits"])
+                has_nvlink = any(float(x["nvlink_gbps"]) > 0 for x in sku_gpus)
+
+                # Candidate 1: Single-GPU MIG slice (prevents wasting full 80GB H100/A100 on small workloads!)
+                if (
+                    allow_mig
+                    and profile["mig_eligible"]
+                    and not explicit_gpus
+                    and bool(spec.get("mig_supported", False))
+                    and per_gpu_vram >= 40.0
+                ):
+                    mig_prof = _pick_mig_profile(req_vram)
+                    if mig_prof is not None:
+                        sl = next(s for s in MIG_SLICE_PROFILES if s["profile"] == mig_prof)
+                        chosen = sku_gpus[0]
+                        slice_cost = round(hourly_uc * float(sl["cost_fraction"]), 1)
+                        score, breakdown = _score_candidate(
+                            profile=profile,
+                            total_vram_gib=float(sl["vram_gib"]),
+                            eff_tflops=per_gpu_tf * float(sl["compute_fraction"]),
+                            eff_hbm_gbps=per_gpu_hbm * float(sl["compute_fraction"]),
+                            has_nvlink=False,
+                            same_node=True,
+                            avg_temp_c=float(chosen["temp_c"]),
+                            hourly_cost_uc=slice_cost,
+                            is_mig=True,
+                            objective=obj,
+                        )
+                        candidates.append(
+                            _build_candidate_dict(
+                                node=node_name,
+                                gpus=[chosen],
+                                gpu_sku=sku_name,
+                                allocation_mode="mig_slice",
+                                mig_profile=mig_prof,
+                                total_vram_gib=float(sl["vram_gib"]),
+                                effective_tflops=round(
+                                    per_gpu_tf * float(sl["compute_fraction"]), 1
+                                ),
+                                effective_hbm_gbps=round(
+                                    per_gpu_hbm * float(sl["compute_fraction"]), 1
+                                ),
+                                nvlink_enabled=False,
+                                estimated_hourly_microcredits=int(round(slice_cost)),
+                                score=score,
+                                score_breakdown=breakdown,
+                                profile=profile,
+                            )
+                        )
+
+                # Candidate 2: Same-node full GPU(s) — compute minimal GPU count on this SKU to fit VRAM
+                needed_on_sku = max(
+                    req_gpus, int(math.ceil(req_vram / max(1.0, per_gpu_vram * 0.94)))
+                )
+                if explicit_gpus:
+                    needed_on_sku = max(
+                        int(gpus or 1), int(math.ceil(req_vram / max(1.0, per_gpu_vram * 0.95)))
+                    )
+                if needed_on_sku <= len(sku_gpus):
+                    chosen_list = sku_gpus[:needed_on_sku]
+                    tot_vram = per_gpu_vram * needed_on_sku
+                    if tot_vram >= req_vram:
+                        avg_t = sum(float(x["temp_c"]) for x in chosen_list) / needed_on_sku
+                        tot_cost = hourly_uc * needed_on_sku
+                        score, breakdown = _score_candidate(
+                            profile=profile,
+                            total_vram_gib=tot_vram,
+                            eff_tflops=per_gpu_tf * needed_on_sku,
+                            eff_hbm_gbps=per_gpu_hbm * needed_on_sku,
+                            has_nvlink=has_nvlink if needed_on_sku > 1 else True,
+                            same_node=True,
+                            avg_temp_c=avg_t,
+                            hourly_cost_uc=tot_cost,
+                            is_mig=False,
+                            objective=obj,
+                        )
+                        candidates.append(
+                            _build_candidate_dict(
+                                node=node_name,
+                                gpus=chosen_list,
+                                gpu_sku=sku_name,
+                                allocation_mode="full_gpu"
+                                if needed_on_sku == 1
+                                else "same_node_gang",
+                                mig_profile="",
+                                total_vram_gib=round(tot_vram, 2),
+                                effective_tflops=round(per_gpu_tf * needed_on_sku, 1),
+                                effective_hbm_gbps=round(per_gpu_hbm * needed_on_sku, 1),
+                                nvlink_enabled=bool(has_nvlink and needed_on_sku > 1),
+                                estimated_hourly_microcredits=int(round(tot_cost)),
+                                score=score,
+                                score_breakdown=breakdown,
+                                profile=profile,
+                            )
+                        )
+                else:
+                    rejected.append(
+                        {
+                            "node": node_name,
+                            "gpu_index": None,
+                            "gpu_sku": sku_name,
+                            "reason": f"insufficient_same_node_vram_or_gpus(need={needed_on_sku},free={len(sku_gpus)},req_vram={req_vram}GiB)",
+                        }
+                    )
+
+        # Fallback: Multi-node gang across homogeneous SKU if no single node could satisfy VRAM/GPU count
+        if not candidates and len(free_gpus_flat) >= 2:
+            by_sku_all: dict[str, list[dict[str, Any]]] = {}
+            for item in free_gpus_flat:
+                by_sku_all.setdefault(str(item["gpu_sku"]), []).append(item)
+            for sku_name, items in by_sku_all.items():
+                spec = items[0]["spec"]
+                per_gpu_vram = float(spec["vram_gib"])
+                needed = max(req_gpus, int(math.ceil(req_vram / max(1.0, per_gpu_vram * 0.94))))
+                if needed <= len(items):
+                    chosen_list = sorted(items, key=lambda x: (str(x["node"]), float(x["temp_c"])))[
+                        :needed
+                    ]
+                    tot_vram = per_gpu_vram * needed
+                    per_gpu_tf = float(spec["fp16_tflops"])
+                    per_gpu_hbm = float(spec["hbm_gbps"])
+                    tot_cost = float(spec["hourly_microcredits"]) * needed
+                    avg_t = sum(float(x["temp_c"]) for x in chosen_list) / needed
+                    score, breakdown = _score_candidate(
+                        profile=profile,
+                        total_vram_gib=tot_vram,
+                        eff_tflops=per_gpu_tf * needed,
+                        eff_hbm_gbps=per_gpu_hbm * needed,
+                        has_nvlink=False,
+                        same_node=False,
+                        avg_temp_c=avg_t,
+                        hourly_cost_uc=tot_cost,
+                        is_mig=False,
+                        objective=obj,
+                    )
+                    nodes_used = sorted({str(x["node"]) for x in chosen_list})
+                    candidates.append(
+                        _build_candidate_dict(
+                            node=",".join(nodes_used),
+                            gpus=chosen_list,
+                            gpu_sku=sku_name,
+                            allocation_mode="multi_node_gang",
+                            mig_profile="",
+                            total_vram_gib=round(tot_vram, 2),
+                            effective_tflops=round(per_gpu_tf * needed, 1),
+                            effective_hbm_gbps=round(per_gpu_hbm * needed, 1),
+                            nvlink_enabled=False,
+                            estimated_hourly_microcredits=int(round(tot_cost)),
+                            score=score,
+                            score_breakdown=breakdown,
+                            profile=profile,
+                        )
+                    )
+
+        candidates.sort(
+            key=lambda c: (
+                -float(c["score"]),
+                int(c["estimated_hourly_microcredits"]),
+                str(c["node"]),
+            )
+        )
+        best = candidates[0] if candidates else None
+
+        if best is not None:
+            mode_label = (
+                f"MIG {best['mig_profile']}"
+                if best["mig_profile"]
+                else f"{best['gpu_count']}x {best['gpu_sku']}"
+            )
+            exp_ko = (
+                f"요청 작업({profile['workload_type']}, 필요 VRAM {req_vram} GiB / 연산 {profile['required_tflops']} TFLOPS)에 "
+                f"가장 적합한 자원으로 노드 '{best['node']}'의 {mode_label} (GPU {best['gpu_indices']}, 점수 {best['score']}/100, "
+                f"시간당 {best['estimated_hourly_microcredits']} µC)을 선정했습니다."
+            )
+            exp_en = (
+                f"Selected {mode_label} on node '{best['node']}' (GPUs {best['gpu_indices']}, score {best['score']}/100, "
+                f"{best['estimated_hourly_microcredits']} uC/hr) as the optimal fit for {profile['workload_type']} "
+                f"requiring {req_vram} GiB VRAM and {profile['required_tflops']} TFLOPS."
+            )
+        else:
+            exp_ko = (
+                f"현재 클러스터에서 필요 VRAM {req_vram} GiB ({req_gpus} GPU)을 충족하는 가용/정상 GPU가 없습니다 "
+                f"(제외된 후보 {len(rejected)}건)."
+            )
+            exp_en = (
+                f"No healthy free GPU candidate satisfies {req_vram} GiB VRAM ({req_gpus} GPU) "
+                f"in current cluster inventory ({len(rejected)} candidate(s) rejected)."
+            )
+
+        return {
+            "matched": best is not None,
+            "objective": obj,
+            "inventory_source": inventory_source,
+            "workload_profile": profile,
+            "best_match": best,
+            "alternatives": candidates[1:5],
+            "total_candidates_evaluated": len(candidates),
+            "rejected_candidates": rejected[:30],
+            "explanation_ko": exp_ko,
+            "explanation_en": exp_en,
+        }
+
+    def allocate(
+        self,
+        *,
+        tenant_id: str,
+        owner: str,
+        cluster_monitor_manager=None,
+        quick_run_manager=None,
+        metrics_registry=None,
+        workload_name: str = "smart-gpu-job",
+        team: str = "",
+        auto_submit: bool = False,
+        command: list[str] | None = None,
+        **match_kwargs: Any,
+    ) -> dict[str, Any]:
+        """Atomically match, claim live GPU(s) in ClusterMonitorManager, and persist AllocationRecord."""
+        with self._lock:
+            result = self.match(
+                tenant_id=tenant_id,
+                cluster_monitor_manager=cluster_monitor_manager,
+                **match_kwargs,
+            )
+            best = result.get("best_match")
+            if best is None:
+                return {
+                    "allocated": False,
+                    "reason": "NoEligibleGpuFound",
+                    **result,
+                }
+
+            alloc_id = f"alloc_{uuid4().hex[:12]}"
+            pod_name = f"{workload_name.strip().lower().replace(' ', '-')[:28]}-{alloc_id[-6:]}"
+            now_iso = datetime.now(UTC).isoformat()
+
+            # Atomically mark selected GPUs allocated in ClusterMonitorManager live state
+            claimed_live = False
+            if cluster_monitor_manager is not None and match_kwargs.get("override_nodes") is None:
+                state = cluster_monitor_manager.get_raw_state(tenant_id)
+                nodes = list(state.get("nodes") or [])
+                target_pairs = {
+                    (str(item["node"]), int(item["gpu_index"]))
+                    for item in list(best.get("placements") or [])
+                }
+                for n in nodes:
+                    n_name = str(n.get("node", ""))
+                    for g in list(n.get("gpus") or []):
+                        if (n_name, int(g.get("gpu_index", 0))) in target_pairs:
+                            g["allocated"] = True
+                            g["pod_name"] = pod_name
+                            g["team"] = team.strip() or "default"
+                            g["owner"] = owner
+                            g["idle_minutes"] = 0.0
+                            g["sm_util_pct"] = max(float(g.get("sm_util_pct", 0.0)), 15.0)
+                            g["vram_used_gib"] = min(
+                                float(g.get("vram_total_gib", 80.0)),
+                                round(
+                                    float(result["workload_profile"]["required_vram_gib"])
+                                    / max(1, len(target_pairs)),
+                                    2,
+                                ),
+                            )
+                            if best.get("mig_profile"):
+                                g["mig_profile"] = str(best["mig_profile"])
+                            claimed_live = True
+                if claimed_live:
+                    cluster_monitor_manager.ingest_snapshot(
+                        tenant_id=tenant_id,
+                        nodes=nodes,
+                        events=list(state.get("events") or []),
+                        pending_queue_depth=int(state.get("pending_queue_depth", 0)),
+                        metrics_registry=metrics_registry,
+                    )
+
+            submitted_run = None
+            if auto_submit and quick_run_manager is not None:
+                submitted_run = quick_run_manager.submit_quick_run(
+                    tenant_id=tenant_id,
+                    owner=owner,
+                    command=list(command or ["python", "train.py"]),
+                    gpus=int(best["gpu_count"]),
+                    gpu_sku=str(best["gpu_sku"]),
+                    name=workload_name.strip() or pod_name,
+                )
+
+            rec: dict[str, Any] = {
+                "id": alloc_id,
+                "tenant_id": tenant_id,
+                "owner": owner,
+                "team": team.strip() or "default",
+                "workload_name": workload_name.strip() or pod_name,
+                "pod_name": pod_name,
+                "status": "Active",
+                "claimed_live_inventory": claimed_live,
+                "objective": result["objective"],
+                "node": best["node"],
+                "gpu_indices": best["gpu_indices"],
+                "placements": best["placements"],
+                "gpu_sku": best["gpu_sku"],
+                "gpu_count": best["gpu_count"],
+                "allocation_mode": best["allocation_mode"],
+                "mig_profile": best["mig_profile"],
+                "total_vram_gib": best["total_vram_gib"],
+                "score": best["score"],
+                "score_breakdown": best["score_breakdown"],
+                "estimated_hourly_microcredits": best["estimated_hourly_microcredits"],
+                "workload_profile": result["workload_profile"],
+                "k8s_affinity_patch": best["k8s_affinity_patch"],
+                "cli_command": best["cli_command"],
+                "submitted_run": submitted_run,
+                "explanation_ko": result["explanation_ko"],
+                "explanation_en": result["explanation_en"],
+                "created_at": now_iso,
+                "released_at": None,
+            }
+            self._store.put(_NS_SMART_ALLOCATIONS, alloc_id, rec, tenant_id=tenant_id)
+
+        if metrics_registry is not None and hasattr(metrics_registry, "inc_smart_allocations"):
+            metrics_registry.inc_smart_allocations()
+        return {"allocated": True, "allocation": rec, "alternatives": result["alternatives"]}
+
+    def release(
+        self,
+        *,
+        tenant_id: str,
+        allocation_id: str,
+        cluster_monitor_manager=None,
+        metrics_registry=None,
+    ) -> dict[str, Any]:
+        """Release a previously claimed GPU allocation and return GPU(s) to live free pool."""
+        with self._lock:
+            rec = self._store.get(_NS_SMART_ALLOCATIONS, allocation_id)
+            if rec is None or rec.get("tenant_id") != tenant_id:
+                raise KeyError(f"Allocation '{allocation_id}' not found")
+            if rec.get("status") == "Released":
+                return rec
+
+            freed_live = 0
+            if cluster_monitor_manager is not None:
+                state = cluster_monitor_manager.get_raw_state(tenant_id)
+                nodes = list(state.get("nodes") or [])
+                target_pairs = {
+                    (str(item["node"]), int(item["gpu_index"]))
+                    for item in list(rec.get("placements") or [])
+                }
+                pod_name = str(rec.get("pod_name", ""))
+                for n in nodes:
+                    n_name = str(n.get("node", ""))
+                    for g in list(n.get("gpus") or []):
+                        if (n_name, int(g.get("gpu_index", 0))) in target_pairs and (
+                            not pod_name or g.get("pod_name") == pod_name
+                        ):
+                            g["allocated"] = False
+                            g["pod_name"] = ""
+                            g["team"] = ""
+                            g["owner"] = ""
+                            g["sm_util_pct"] = 0.0
+                            g["vram_used_gib"] = 0.0
+                            g["mig_profile"] = ""
+                            freed_live += 1
+                if freed_live > 0:
+                    cluster_monitor_manager.ingest_snapshot(
+                        tenant_id=tenant_id,
+                        nodes=nodes,
+                        events=list(state.get("events") or []),
+                        pending_queue_depth=int(state.get("pending_queue_depth", 0)),
+                        metrics_registry=metrics_registry,
+                    )
+
+            rec["status"] = "Released"
+            rec["released_at"] = datetime.now(UTC).isoformat()
+            rec["freed_live_gpus"] = freed_live
+            self._store.put(_NS_SMART_ALLOCATIONS, allocation_id, rec, tenant_id=tenant_id)
+            return rec
+
+    def list_allocations(
+        self, tenant_id: str, *, status: str | None = None
+    ) -> list[dict[str, Any]]:
+        rows = self._store.list(_NS_SMART_ALLOCATIONS, tenant_id=tenant_id)
+        if status:
+            st = status.strip().lower()
+            rows = [r for r in rows if str(r.get("status", "")).lower() == st]
+        rows.sort(key=lambda r: str(r.get("created_at", "")), reverse=True)
+        return rows
+
+
+def _build_candidate_dict(
+    *,
+    node: str,
+    gpus: list[dict[str, Any]],
+    gpu_sku: str,
+    allocation_mode: str,
+    mig_profile: str,
+    total_vram_gib: float,
+    effective_tflops: float,
+    effective_hbm_gbps: float,
+    nvlink_enabled: bool,
+    estimated_hourly_microcredits: int,
+    score: float,
+    score_breakdown: dict[str, float],
+    profile: dict[str, Any],
+) -> dict[str, Any]:
+    placements = [{"node": str(g["node"]), "gpu_index": int(g["gpu_index"])} for g in gpus]
+    gpu_indices = [int(g["gpu_index"]) for g in gpus]
+    resource_key = f"nvidia.com/mig-{mig_profile}" if mig_profile else "nvidia.com/gpu"
+    resource_qty = 1 if mig_profile else len(gpus)
+    k8s_affinity = {
+        "nodeSelector": {"kubernetes.io/hostname": str(gpus[0]["node"])} if "," not in node else {},
+        "resources": {"limits": {resource_key: resource_qty}},
+        "annotations": {
+            "gpu-platform.io/allocator-mode": allocation_mode,
+            "gpu-platform.io/selected-gpu-indices": ",".join(str(i) for i in gpu_indices),
+            "gpu-platform.io/estimated-vram-gib": str(profile["required_vram_gib"]),
+        },
+    }
+    cli_cmd = (
+        f"gpuctl allocate --workload-type {profile['workload_type']} "
+        f"--vram {profile['required_vram_gib']} --gpus {len(gpus)} --sku {gpu_sku}"
+    )
+    return {
+        "node": node,
+        "gpu_indices": gpu_indices,
+        "placements": placements,
+        "gpu_count": len(gpus),
+        "gpu_sku": gpu_sku,
+        "allocation_mode": allocation_mode,
+        "mig_profile": mig_profile,
+        "total_vram_gib": total_vram_gib,
+        "effective_tflops": effective_tflops,
+        "effective_hbm_gbps": effective_hbm_gbps,
+        "nvlink_enabled": nvlink_enabled,
+        "estimated_hourly_microcredits": estimated_hourly_microcredits,
+        "score": score,
+        "score_breakdown": score_breakdown,
+        "k8s_affinity_patch": k8s_affinity,
+        "cli_command": cli_cmd,
+    }
+
+
+def register_smart_gpu_allocator_routes(
+    app,
+    uow_factory,
+    run,
+    token_parser,
+    *,
+    state_store: PlatformStateStore | None = None,
+    metrics_registry=None,
+) -> SmartGpuAllocatorManager:
+    mgr = SmartGpuAllocatorManager(state_store=state_store)
+    app.state.smart_gpu_allocator_manager = mgr
+
+    def _parse_match_kwargs(body: dict[str, Any]) -> dict[str, Any]:
+        return {
+            "workload_type": str(body.get("workload_type", "inference")),
+            "model_params_b": float(body["model_params_b"])
+            if body.get("model_params_b") is not None
+            else None,
+            "precision": str(body.get("precision", "bf16")),
+            "batch_size": int(body.get("batch_size", 1)),
+            "seq_len": int(body.get("seq_len", 4096)),
+            "kv_cache_concurrency": int(body.get("kv_cache_concurrency", 4)),
+            "optimizer": str(body.get("optimizer", "adamw")),
+            "required_vram_gib": float(body["required_vram_gib"])
+            if body.get("required_vram_gib") is not None
+            else None,
+            "required_tflops": float(body["required_tflops"])
+            if body.get("required_tflops") is not None
+            else None,
+            "gpus": int(body["gpus"]) if body.get("gpus") is not None else None,
+            "require_nvlink": bool(body["require_nvlink"])
+            if body.get("require_nvlink") is not None
+            else None,
+            "allow_mig": bool(body.get("allow_mig", True)),
+            "objective": str(body.get("objective", "balanced")),
+            "preferred_sku": str(body["preferred_sku"]) if body.get("preferred_sku") else None,
+            "override_nodes": body.get("override_nodes"),
+        }
+
+    @app.post("/api/v1/allocator/match", include_in_schema=False)
+    async def smart_allocator_match_route(
+        request: Request, authorization: str | None = Header(default=None)
+    ):
+        """Dry-run workload physics estimation & live cluster best-fit GPU matching."""
+        tid, _owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="monitoring:read",
+        )
+        body = await request.json()
+        try:
+            return mgr.match(
+                tenant_id=tid,
+                cluster_monitor_manager=getattr(app.state, "cluster_monitor_manager", None),
+                **_parse_match_kwargs(body),
+            )
+        except ValueError as exc:
+            return JSONResponse(
+                {"error": {"code": "InvalidInput", "message": str(exc)}}, status_code=422
+            )
+
+    @app.post("/api/v1/allocator/allocate", include_in_schema=False)
+    async def smart_allocator_allocate_route(
+        request: Request, authorization: str | None = Header(default=None)
+    ):
+        """Atomically match and claim the most suitable GPU(s) on the live cluster."""
+        tid, owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="workloads:submit",
+        )
+        body = await request.json()
+        try:
+            out = mgr.allocate(
+                tenant_id=tid,
+                owner=owner,
+                cluster_monitor_manager=getattr(app.state, "cluster_monitor_manager", None),
+                quick_run_manager=getattr(app.state, "quick_run_manager", None),
+                metrics_registry=metrics_registry,
+                workload_name=str(body.get("workload_name", "smart-gpu-job")),
+                team=str(body.get("team", "")),
+                auto_submit=bool(body.get("auto_submit", False)),
+                command=body.get("command"),
+                **_parse_match_kwargs(body),
+            )
+            status_code = 201 if out.get("allocated") else 409
+            return JSONResponse(out, status_code=status_code)
+        except ValueError as exc:
+            return JSONResponse(
+                {"error": {"code": "InvalidInput", "message": str(exc)}}, status_code=422
+            )
+
+    @app.post("/api/v1/allocator/release/{allocation_id}", include_in_schema=False)
+    def smart_allocator_release_route(
+        allocation_id: str, authorization: str | None = Header(default=None)
+    ):
+        """Release a smart GPU allocation back to the live free pool."""
+        tid, _owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="workloads:submit",
+        )
+        try:
+            return mgr.release(
+                tenant_id=tid,
+                allocation_id=allocation_id,
+                cluster_monitor_manager=getattr(app.state, "cluster_monitor_manager", None),
+                metrics_registry=metrics_registry,
+            )
+        except KeyError as exc:
+            return JSONResponse(
+                {"error": {"code": "NotFound", "message": str(exc)}}, status_code=404
+            )
+
+    @app.get("/api/v1/allocator/allocations", include_in_schema=False)
+    def smart_allocator_list_route(
+        status: str | None = None, authorization: str | None = Header(default=None)
+    ):
+        """List active and historical smart GPU allocations."""
+        tid, _owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="monitoring:read",
+        )
+        return {"items": mgr.list_allocations(tid, status=status)}
+
+    return mgr

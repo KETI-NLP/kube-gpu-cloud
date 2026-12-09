@@ -153,6 +153,20 @@ class BackgroundReconcilerDaemon:
                 )
                 if r_res.get("executed"):
                     actions["idle_gpus_reaped"] = int(r_res.get("reaped_count", 0))
+
+            # 5) Optional platform_ext storage retention GC (only deletes when env retention > 0)
+            gc_mgr = getattr(self._app.state, "storage_gc_manager", None)
+            st_store = getattr(self._app.state, "state_store", None)
+            gc_days = int(os.environ.get("GPU_PLATFORM_STORAGE_GC_RETENTION_DAYS", "0") or 0)
+            if gc_mgr is not None and st_store is not None and gc_days > 0:
+                gc_res = gc_mgr.run_gc(
+                    st_store,
+                    retention_days=gc_days,
+                    dry_run=False,
+                    now=ref,
+                    metrics_registry=getattr(self._app.state, "metrics_registry", None),
+                )
+                actions["storage_gc_pruned"] = int(gc_res.get("total_pruned", 0))
         except Exception as exc:
             err = str(exc)
 
@@ -272,6 +286,28 @@ def register_multimodal_and_reconciler_routes(
         if blocked is not None:
             return blocked
 
+        # v4.0.0 Real Upstream Proxy Bridge (faster-whisper / Whisper server)
+        upstream_reg = getattr(app.state, "upstream_proxy_registry", None)
+        if upstream_reg is not None:
+            proxied, up_resp, up_meta = upstream_reg.forward_json(
+                tenant_id=tid,
+                channel="whisper",
+                payload={
+                    "model": model,
+                    "language": language,
+                    "file_name": file_name,
+                    "audio_base64": audio_b64 if "application/json" in ctype else "",
+                },
+                metrics_registry=metrics_registry,
+            )
+            if proxied and isinstance(up_resp, dict):
+                if metrics_registry is not None and hasattr(
+                    metrics_registry, "inc_multimodal_requests"
+                ):
+                    metrics_registry.inc_multimodal_requests()
+                up_resp["upstream_proxy"] = up_meta
+                return up_resp
+
         if metrics_registry is not None and hasattr(metrics_registry, "inc_multimodal_requests"):
             metrics_registry.inc_multimodal_requests()
         audio_hash = hashlib.sha256(f"{file_name}:{raw_len}".encode()).hexdigest()[:12]
@@ -321,6 +357,29 @@ def register_multimodal_and_reconciler_routes(
         safe_prompt = (
             str(vault.redact_text(tid, prompt)["redacted_text"]) if vault is not None else prompt
         )
+
+        # v4.0.0 Real Upstream Proxy Bridge (Flux / SDXL / ComfyUI server)
+        upstream_reg = getattr(app.state, "upstream_proxy_registry", None)
+        if upstream_reg is not None:
+            proxied, up_resp, up_meta = upstream_reg.forward_json(
+                tenant_id=tid,
+                channel="image",
+                payload={
+                    "model": model,
+                    "prompt": safe_prompt,
+                    "size": size,
+                    "n": n,
+                    "response_format": resp_fmt,
+                },
+                metrics_registry=metrics_registry,
+            )
+            if proxied and isinstance(up_resp, dict):
+                if metrics_registry is not None and hasattr(
+                    metrics_registry, "inc_multimodal_requests"
+                ):
+                    metrics_registry.inc_multimodal_requests()
+                up_resp["upstream_proxy"] = up_meta
+                return up_resp
 
         items: list[dict[str, Any]] = []
         for idx in range(n):

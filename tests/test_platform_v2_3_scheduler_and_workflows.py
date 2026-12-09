@@ -465,7 +465,7 @@ def test_v2_3_sdk_mcp_tools_and_gpuctl_cli_parity(h):
         base_url = f"http://127.0.0.1:{port}"
         with GpuCloud(url=base_url, api_key=h.operator) as sdk:
             ver = sdk.version()
-            assert ver["version"].startswith(("2.", "3."))
+            assert ver["version"].startswith(("2.", "3.", "4."))
             for feat in (
                 "pluggable_scheduling_policies",
                 "priority_expedite_preempt_resume",

@@ -1,9 +1,10 @@
 # Kube GPU Cloud 문서 포털
 
-**Kube GPU Cloud** (`KETI-NLP/kube-gpu-cloud`, `v3.7.0`) 공식 문서에 오신 것을 환영합니다.  
+**Kube GPU Cloud** (`KETI-NLP/kube-gpu-cloud`, `v4.0.0`) 공식 문서에 오신 것을 환영합니다.  
 역할에 맞는 가이드를 선택해 시작하세요.
 
-- **NEW (`v3.7.0` Freedom, Versatility & Everyday Power)**: [No-Code `IF-THEN` 이벤트 자동화 룰, 사내 커스텀 블루프린트 마켓, 사내 AI 데모 앱 호스팅(Gradio/Streamlit/ComfyUI + Scale-to-Zero), 분산 GPU 배치 Map-Reduce, 멀티모델 VRAM Bin-Packing & LoRA 핫스왑, 1-Click 공유 스냅샷/Fork, 캘린더 스마트 빈 슬롯 추천, 과제별 공식 인보이스(인쇄용 HTML + SHA-256) & 4-Eyes 크레딧 Top-Up 승인(223 확장 API)](releases/v3.7.0.md)
+- **NEW (`v4.0.0` Intelligent Auto-Allocator & Real Execution Engine)**: [워크로드 VRAM·TFLOPS 물리 계산 + 라이브 클러스터 Best-Fit 자동 GPU 매칭/원자적 할당(`gpuctl allocate` · MCP `gpu_smart_allocate_gpu` · MIG/NVLink 자동 선택 · 폐쇄망 코파일럿 연동), Zero-SSH 실 Kubernetes 액추에이터(`/api/v1/execution/k8s/*`), 실 업스트림 추론 프록시 브리지(`/api/v1/execution/upstreams`), `platform_ext` 복합 인덱스 및 보존 기간 GC(`/api/v1/ops/storage/*`, 234 확장 API)](releases/v4.0.0.md)
+- **Freedom, Versatility & Everyday Power (`v3.7.0`)**: [No-Code `IF-THEN` 이벤트 자동화 룰, 사내 커스텀 블루프린트 마켓, 사내 AI 데모 앱 호스팅(Gradio/Streamlit/ComfyUI + Scale-to-Zero), 분산 GPU 배치 Map-Reduce, 멀티모델 VRAM Bin-Packing & LoRA 핫스왑, 1-Click 공유 스냅샷/Fork, 캘린더 스마트 빈 슬롯 추천, 과제별 공식 인보이스(인쇄용 HTML + SHA-256) & 4-Eyes 크레딧 Top-Up 승인(223 확장 API)](releases/v3.7.0.md)
 - **Everyday UX & Zero-Friction Developer Suite (`v3.6.0`)**: [`/ui` 역할별 5대 탭·`Ctrl+K` Command Palette·한/영 전환 토글, 폐쇄망 한/영 자연어 코파일럿(`gpuctl ask`), 스마트 제출 비용·탄소 어드바이저(`gpuctl estimate`), Zero-SSH IDE 연결 프로파일(`gpuctl connect` — VS Code/Cursor/`.devcontainer`), 체크포인트 카탈로그·자동 보존 Prune·1-Click 재개/모델 승격, 6단계 일괄 1-Click 팀 온보딩(`gpuctl init-team`, 201 확장 API)](releases/v3.6.0.md)
 - **Autonomous Telemetry Ops, Researcher Migration & Eval Harness (`v3.5.0`)**: [Zero-SSH 라이브 텔레메트리 수집기(Helm CronJob)·실시간 NOC SSE 스트림(`/stream`)·Idle-GPU Auto-Reaper(리컨사일러 연동), 팀 월간 하드 예산 캡(`402` 차단/Spot 강등) & 일간 클러스터 다이제스트, Slurm `#SBATCH` 1-Click 마이그레이션(`gpuctl import-slurm`), SHA-256 캐시 커스텀 환경 레시피/Rootless Kaniko, 모델·프롬프트 A/B Eval 하네스 & Canary 게이트, Helm `values.schema.json` & 올그린 CI(193 확장 API)](releases/v3.5.0.md)
 - **Live Cluster Monitoring & Observability Console (`v3.4.0`)**: [실시간 노드·GPU 히트맵 & SVG 스파크라인 콘솔(`/ui`), 인클러스터 K8s 노드 라이브 폴러(`/api/v1/cluster-monitor/poll-k8s`), 할당-유휴 좀비 GPU 레이더(`/idle-radar`), 내장 경보 센터(`Active→Ack→Resolved`), 120-포인트 시계열 이력, Prometheus 5대 게이지, `gpuctl monitor`·SDK·MCP 및 레거시 `v1.1`~`v1.3` Scoped API Key 통합 지원(180 확장 API)](releases/v3.4.0.md)
