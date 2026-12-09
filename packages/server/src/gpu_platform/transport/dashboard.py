@@ -299,6 +299,18 @@ DASHBOARD_HTML = """<!DOCTYPE html>
     <div class="logbox" id="v36UxLog">Ask the air-gapped KO/EN Copilot, compare Fastest vs Off-Peak vs Spot costs, bootstrap a new team in 1 click, browse/prune checkpoints, or generate a Zero-SSH VS Code/Cursor connect profile.</div>
   </section>
 
+  <section id="v37FreedomSuite">
+    <h2><span>v3.7 Freedom &amp; Versatility · IF-THEN Rules · AI App Hosting · VRAM Bin-Packing · Smart Slots · Invoices</span><span class="mono">Extensible Platform</span></h2>
+    <div class="row-form">
+      <button id="v37PackBtn">Pack Multi-Model VRAM</button>
+      <button id="v37SlotsBtn" class="secondary">Find Smart Free Slots</button>
+      <button id="v37DeployAppBtn" class="secondary">Deploy Gradio Demo App</button>
+      <button id="v37InvoiceBtn" class="secondary">Generate Official Invoice</button>
+      <button id="v37EvalAutoBtn" class="secondary">Evaluate IF-THEN Rules</button>
+    </div>
+    <div class="logbox" id="v37Log">Bin-pack LLM + Embedding + Reranker + Whisper onto minimal GPUs, find conflict-free off-peak calendar slots, deploy an in-house Gradio/Streamlit demo app, generate a SHA-256 invoice, or test IF-THEN automation rules.</div>
+  </section>
+
   <section>
     <h2><span>Operator Tamper-Evident Audit Chain (/api/v1/audit/export)</span><span class="mono" id="auditHeadText">Operator only</span></h2>
     <div class="row-form">
@@ -1241,6 +1253,30 @@ $("estimatePlanBtn").addEventListener("click", runEstimatePlan);
 $("bootstrapTeamBtn").addEventListener("click", runBootstrapTeam);
 $("listCkptsBtn").addEventListener("click", runListCkpts);
 $("genIdeConnectBtn").addEventListener("click", runGenIdeConnect);
+
+async function v37ApiCall(path, method, payload) {
+  const tok = $("tokenInput").value.trim();
+  if (!tok) { $("v37Log").textContent = "Connect with Bearer token first."; return null; }
+  const opts = { method, headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json" } };
+  if (payload !== undefined) opts.body = JSON.stringify(payload);
+  const res = await fetch(path, opts);
+  const data = await res.json();
+  $("v37Log").textContent = JSON.stringify(data, null, 2);
+  return data;
+}
+$("v37PackBtn").addEventListener("click", () => v37ApiCall("/api/v1/serving-fleet/pack", "POST", {
+  gpu_sku: "NVIDIA-H100-80GB",
+  models: [
+    { name: "llama3-8b", kind: "llm", vram_gib: 16, kv_cache_gib: 12 },
+    { name: "bge-m3", kind: "embedding", vram_gib: 4, kv_cache_gib: 2 },
+    { name: "bge-reranker", kind: "reranker", vram_gib: 4, kv_cache_gib: 1 },
+    { name: "whisper-v3-turbo", kind: "audio", vram_gib: 6, kv_cache_gib: 2 },
+  ],
+}));
+$("v37SlotsBtn").addEventListener("click", () => v37ApiCall("/api/v1/reservations/calendar/find-slots", "POST", { gpu_sku: "NVIDIA-H100-80GB", gpu_count: 4, duration_hours: 4 }));
+$("v37DeployAppBtn").addEventListener("click", () => v37ApiCall("/api/v1/apps", "POST", { name: "ui-gradio-demo", framework: "gradio", gpu_count: 1, scale_to_zero_idle_min: 15 }));
+$("v37InvoiceBtn").addEventListener("click", () => v37ApiCall("/api/v1/billing/invoices/generate", "POST", { team_id: "nlp-core", cost_center: "CC-2026-AI", grant_code: "KETI-RND-01", line_items: [{ description: "H100 Training", gpu_sku: "NVIDIA-H100-80GB", gpu_hours: 48, unit_microcredits: 3100 }] }));
+$("v37EvalAutoBtn").addEventListener("click", () => v37ApiCall("/api/v1/automations/evaluate", "POST", { event_type: "gpu.telemetry", metrics: { gpu_temp_c: 86 }, dry_run: true }));
 $("submitWorkloadBtn").addEventListener("click", submitWorkload);
 $("requestLeaseBtn").addEventListener("click", requestLease);
 $("loadAuditBtn").addEventListener("click", loadAuditChain);

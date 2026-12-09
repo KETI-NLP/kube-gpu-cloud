@@ -147,4 +147,24 @@ export class KubeGpuCloud {
   bootstrapTeam(spec: Record<string, unknown>) {
     return this.request("POST", "/api/v1/onboarding/bootstrap-team", spec);
   }
+
+  deployApp(spec: Record<string, unknown>) {
+    return this.request("POST", "/api/v1/apps", spec);
+  }
+
+  packServingModels(models: Array<Record<string, unknown>>, gpuSku = "NVIDIA-H100-80GB") {
+    return this.request("POST", "/api/v1/serving-fleet/pack", { models, gpu_sku: gpuSku });
+  }
+
+  findCalendarSlots(gpuSku = "NVIDIA-H100-80GB", gpuCount = 4, durationHours = 4) {
+    return this.request("POST", "/api/v1/reservations/calendar/find-slots", {
+      gpu_sku: gpuSku,
+      gpu_count: gpuCount,
+      duration_hours: durationHours,
+    });
+  }
+
+  generateInvoice(spec: Record<string, unknown>) {
+    return this.request("POST", "/api/v1/billing/invoices/generate", spec);
+  }
 }

@@ -182,6 +182,18 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
         no_args_is_help=True,
         help="Browse, retention-prune, 1-click resume & promote training checkpoints.",
     )
+    apps_app = typer.Typer(
+        no_args_is_help=True,
+        help="Deploy & manage in-house AI demo apps (Gradio/Streamlit/ComfyUI/FastAPI) with Scale-to-Zero.",
+    )
+    auto_app = typer.Typer(
+        no_args_is_help=True,
+        help="Manage No-Code IF-THEN event automation rules.",
+    )
+    inv_app = typer.Typer(
+        no_args_is_help=True,
+        help="Generate official cost-center invoices and 4-Eyes credit top-up requests.",
+    )
 
     app.add_typer(keys_app, name="keys")
     app.add_typer(blueprints_app, name="blueprints")
@@ -218,6 +230,9 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
     app.add_typer(evals_app, name="evals")
     app.add_typer(budgets_app, name="budgets")
     app.add_typer(ckpts_app, name="checkpoints")
+    app.add_typer(apps_app, name="apps")
+    app.add_typer(auto_app, name="automations")
+    app.add_typer(inv_app, name="invoices")
     app.add_typer(cap_app, name="capacity")
     app.add_typer(dr_app, name="dr")
     app.add_typer(rec_app, name="reconciler")
@@ -554,6 +569,28 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
     def cal_cancel(ctx: typer.Context, reservation_id: str):
         with connection(ctx) as client:
             emit(client.request("POST", f"/api/v1/reservations/calendar/{reservation_id}/cancel"))
+
+    @cal_app.command("find-slots")
+    def cal_find_slots(
+        ctx: typer.Context,
+        gpu_sku: Annotated[str, typer.Option("--sku")] = "NVIDIA-H100-80GB",
+        gpus: Annotated[int, typer.Option("--gpus")] = 4,
+        hours: Annotated[int, typer.Option("--hours")] = 4,
+        auto_book: Annotated[bool, typer.Option("--auto-book")] = False,
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "POST",
+                    "/api/v1/reservations/calendar/find-slots",
+                    json={
+                        "gpu_sku": gpu_sku,
+                        "gpu_count": gpus,
+                        "duration_hours": hours,
+                        "auto_book": auto_book,
+                    },
+                )
+            )
 
     # --- Shared Model & Dataset Artifact Registry ---
     @art_app.command("list")
@@ -1804,3 +1841,35 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
                     },
                 )
             )
+
+    # --- v3.7.0 Freedom & Versatility CLI (`apps`, `automations`, `invoices`) ---
+    @apps_app.command("deploy")
+    def apps_deploy(
+        ctx: typer.Context,
+        name: Annotated[str, typer.Option("--name")],
+        framework: Annotated[str, typer.Option("--framework")] = "gradio",
+        gpus: Annotated[int, typer.Option("--gpus")] = 1,
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "POST",
+                    "/api/v1/apps",
+                    json={"name": name, "framework": framework, "gpu_count": gpus},
+                )
+            )
+
+    @apps_app.command("list")
+    def apps_list(ctx: typer.Context):
+        with connection(ctx) as client:
+            emit(client.request("GET", "/api/v1/apps"))
+
+    @auto_app.command("list")
+    def auto_list(ctx: typer.Context):
+        with connection(ctx) as client:
+            emit(client.request("GET", "/api/v1/automations/rules"))
+
+    @inv_app.command("list")
+    def inv_list(ctx: typer.Context):
+        with connection(ctx) as client:
+            emit(client.request("GET", "/api/v1/billing/invoices"))

@@ -35,6 +35,10 @@ from gpu_platform.application.fair_share import register_fair_share_routes
 from gpu_platform.application.finops_and_drift import register_finops_drift_routes
 from gpu_platform.application.finops_slo import register_finops_slo_routes
 from gpu_platform.application.fleet_broker import register_fleet_broker_routes
+from gpu_platform.application.fleet_packing_and_convenience import (
+    register_fleet_packing_and_convenience_routes,
+)
+from gpu_platform.application.freedom_and_apps import register_freedom_and_apps_routes
 from gpu_platform.application.gateway_and_experiments import register_gateway_and_experiment_routes
 from gpu_platform.application.gitops_operator import register_gitops_operator_routes
 from gpu_platform.application.governance_and_capacity import register_governance_and_capacity_routes
@@ -864,7 +868,7 @@ def create_app(
         state_store=active_state_store,
         signing_secret=cursor_secret,
         metrics_registry=metrics_registry,
-        platform_version="3.6.0",
+        platform_version="3.7.0",
     )
     register_multimodal_and_reconciler_routes(
         app,
@@ -905,12 +909,28 @@ def create_app(
         state_store=active_state_store,
         metrics_registry=metrics_registry,
     )
+    register_freedom_and_apps_routes(
+        app,
+        service.uow,
+        run,
+        token,
+        state_store=active_state_store,
+        metrics_registry=metrics_registry,
+    )
+    register_fleet_packing_and_convenience_routes(
+        app,
+        service.uow,
+        run,
+        token,
+        state_store=active_state_store,
+        metrics_registry=metrics_registry,
+    )
     register_self_service_and_docs_routes(
         app,
         service.uow,
         run,
         token,
         state_store=active_state_store,
-        platform_version="3.6.0",
+        platform_version="3.7.0",
     )
     return app

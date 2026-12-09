@@ -483,6 +483,70 @@ MCP_TOOLS: list[dict[str, Any]] = [
             },
         },
     },
+    {
+        "name": "gpu_eval_automation_rules",
+        "description": "Evaluate an event payload against tenant IF-THEN automation rules (with optional dry_run).",
+        "inputSchema": {
+            "type": "object",
+            "required": ["event_type", "metrics"],
+            "properties": {
+                "event_type": {"type": "string"},
+                "metrics": {"type": "object"},
+                "dry_run": {"type": "boolean", "default": True},
+            },
+        },
+    },
+    {
+        "name": "gpu_deploy_app",
+        "description": "Deploy an in-house Gradio/Streamlit/ComfyUI/FastAPI AI demo app with authenticated share URL and Scale-to-Zero.",
+        "inputSchema": {
+            "type": "object",
+            "required": ["name"],
+            "properties": {
+                "name": {"type": "string"},
+                "framework": {"type": "string", "default": "gradio"},
+                "gpu_count": {"type": "integer", "default": 1},
+            },
+        },
+    },
+    {
+        "name": "gpu_pack_serving_models",
+        "description": "Bin-pack heterogeneous serving models (LLM + Embedding + Reranker + Whisper) onto minimal GPUs by VRAM budget.",
+        "inputSchema": {
+            "type": "object",
+            "required": ["models"],
+            "properties": {
+                "gpu_sku": {"type": "string", "default": "NVIDIA-H100-80GB"},
+                "models": {"type": "array", "items": {"type": "object"}},
+            },
+        },
+    },
+    {
+        "name": "gpu_find_calendar_slots",
+        "description": "Find TOP conflict-free GPU calendar reservation slots ranked by earliest availability and off-peak 30% discount.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "gpu_sku": {"type": "string", "default": "NVIDIA-H100-80GB"},
+                "gpu_count": {"type": "integer", "default": 4},
+                "duration_hours": {"type": "integer", "default": 4},
+            },
+        },
+    },
+    {
+        "name": "gpu_generate_invoice",
+        "description": "Generate an official SHA-256 verified cost-center monthly GPU invoice with VAT, discounts, rollover, and printable HTML.",
+        "inputSchema": {
+            "type": "object",
+            "required": ["team_id", "cost_center"],
+            "properties": {
+                "team_id": {"type": "string"},
+                "cost_center": {"type": "string"},
+                "grant_code": {"type": "string"},
+                "line_items": {"type": "array", "items": {"type": "object"}},
+            },
+        },
+    },
 ]
 
 
@@ -668,6 +732,27 @@ class GpuCloudMcpServer:
             }
         if name == "gpu_bootstrap_team":
             return self._sdk.bootstrap_team(arguments)
+        if name == "gpu_eval_automation_rules":
+            return self._sdk.evaluate_automation_rules(
+                event_type=str(arguments["event_type"]),
+                metrics=dict(arguments.get("metrics") or {}),
+                dry_run=bool(arguments.get("dry_run", True)),
+            )
+        if name == "gpu_deploy_app":
+            return self._sdk.deploy_hosted_app(arguments)
+        if name == "gpu_pack_serving_models":
+            return self._sdk.pack_serving_models(
+                models=list(arguments.get("models") or []),
+                gpu_sku=str(arguments.get("gpu_sku", "NVIDIA-H100-80GB")),
+            )
+        if name == "gpu_find_calendar_slots":
+            return self._sdk.find_calendar_slots(
+                gpu_sku=str(arguments.get("gpu_sku", "NVIDIA-H100-80GB")),
+                gpu_count=int(arguments.get("gpu_count", 4)),
+                duration_hours=int(arguments.get("duration_hours", 4)),
+            )
+        if name == "gpu_generate_invoice":
+            return self._sdk.generate_invoice(arguments)
         raise ValueError(f"Unknown MCP tool '{name}'")
 
     def handle_request(self, message: dict[str, Any]) -> dict[str, Any] | None:
@@ -684,7 +769,7 @@ class GpuCloudMcpServer:
                 "result": {
                     "protocolVersion": MCP_PROTOCOL_VERSION,
                     "capabilities": {"tools": {}},
-                    "serverInfo": {"name": "kube-gpu-cloud-mcp", "version": "3.6.0"},
+                    "serverInfo": {"name": "kube-gpu-cloud-mcp", "version": "3.7.0"},
                 },
             }
         if method == "tools/list":

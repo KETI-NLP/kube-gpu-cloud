@@ -35,7 +35,7 @@ BYPASS_RATE_LIMIT_PATHS = frozenset(
         "/api/v1/extensions/openapi.json",
     }
 )
-PLATFORM_VERSION = "3.6.0"
+PLATFORM_VERSION = "3.7.0"
 
 
 def normalize_path(path: str) -> str:
@@ -101,6 +101,10 @@ class MetricsRegistry:
         self._copilot_queries_total: int = 0
         self._teams_bootstrapped_total: int = 0
         self._checkpoints_pruned_total: int = 0
+        self._automation_triggers_total: int = 0
+        self._hosted_apps_total: int = 0
+        self._batch_chunks_completed_total: int = 0
+        self._invoices_issued_total: int = 0
         self._started_at: float = time.time()
 
     def observe_request(self, method: str, path: str, status: int, duration_s: float) -> None:
@@ -292,6 +296,22 @@ class MetricsRegistry:
         with self._lock:
             self._checkpoints_pruned_total += max(0, int(count))
 
+    def inc_automation_triggers(self, count: int = 1) -> None:
+        with self._lock:
+            self._automation_triggers_total += max(0, int(count))
+
+    def inc_hosted_apps(self) -> None:
+        with self._lock:
+            self._hosted_apps_total += 1
+
+    def inc_batch_chunks_completed(self, count: int = 1) -> None:
+        with self._lock:
+            self._batch_chunks_completed_total += max(0, int(count))
+
+    def inc_invoices_issued(self) -> None:
+        with self._lock:
+            self._invoices_issued_total += 1
+
     def slo_snapshot(self) -> dict[str, Any]:
         with self._lock:
             total = sum(self._requests.values())
@@ -474,6 +494,18 @@ class MetricsRegistry:
                     "# HELP gpu_platform_checkpoints_pruned_total Total obsolete checkpoints pruned by retention policies.",
                     "# TYPE gpu_platform_checkpoints_pruned_total counter",
                     f"gpu_platform_checkpoints_pruned_total {self._checkpoints_pruned_total}",
+                    "# HELP gpu_platform_automation_triggers_total Total IF-THEN event automation rule executions.",
+                    "# TYPE gpu_platform_automation_triggers_total counter",
+                    f"gpu_platform_automation_triggers_total {self._automation_triggers_total}",
+                    "# HELP gpu_platform_hosted_apps_total Total in-house AI demo apps deployed.",
+                    "# TYPE gpu_platform_hosted_apps_total counter",
+                    f"gpu_platform_hosted_apps_total {self._hosted_apps_total}",
+                    "# HELP gpu_platform_batch_chunks_completed_total Total distributed GPU batch Map-Reduce chunks completed.",
+                    "# TYPE gpu_platform_batch_chunks_completed_total counter",
+                    f"gpu_platform_batch_chunks_completed_total {self._batch_chunks_completed_total}",
+                    "# HELP gpu_platform_invoices_issued_total Total official cost-center monthly invoices issued.",
+                    "# TYPE gpu_platform_invoices_issued_total counter",
+                    f"gpu_platform_invoices_issued_total {self._invoices_issued_total}",
                     "# HELP gpu_platform_federation_routes_total Total global multi-cluster federation routing decisions.",
                     "# TYPE gpu_platform_federation_routes_total counter",
                     f"gpu_platform_federation_routes_total {self._federation_routes_total}",
@@ -914,6 +946,11 @@ def register_observability_routes(
             "smart_submit_cost_carbon_advisor",
             "workspace_zero_ssh_ide_connect_profiles",
             "checkpoint_catalog_retention_resume_and_team_bootstrap",
+            "no_code_if_then_automation_rules_and_custom_blueprints",
+            "in_house_ai_demo_app_hosting_with_scale_to_zero",
+            "distributed_gpu_batch_map_reduce_pipeline",
+            "multi_model_vram_bin_packing_and_lora_hotswap",
+            "shareable_snapshots_smart_slots_and_cost_center_invoices",
         ]
         if ui_active:
             features.extend(["interactive_ui_oidc_sso", "blueprint_catalog_ui_allinone"])

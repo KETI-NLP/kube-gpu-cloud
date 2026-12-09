@@ -932,3 +932,60 @@ class GpuCloud:
 
     def bootstrap_team(self, spec: dict[str, Any]) -> dict[str, Any]:
         return self._client.request("POST", "/api/v1/onboarding/bootstrap-team", json=spec)
+
+    # --- v3.7.0 Freedom & Versatility: Automation Rules, Custom Blueprints, Apps, Batch, VRAM Packing, Shares, Smart Slots & Invoices ---
+    def create_automation_rule(self, spec: dict[str, Any]) -> dict[str, Any]:
+        return self._client.request("POST", "/api/v1/automations/rules", json=spec)
+
+    def evaluate_automation_rules(
+        self, *, event_type: str, metrics: dict[str, Any], dry_run: bool = False
+    ) -> dict[str, Any]:
+        return self._client.request(
+            "POST",
+            "/api/v1/automations/evaluate",
+            json={"event_type": event_type, "metrics": metrics, "dry_run": dry_run},
+        )
+
+    def create_custom_blueprint(self, spec: dict[str, Any]) -> dict[str, Any]:
+        return self._client.request("POST", "/api/v1/blueprints/custom", json=spec)
+
+    def deploy_hosted_app(self, spec: dict[str, Any]) -> dict[str, Any]:
+        return self._client.request("POST", "/api/v1/apps", json=spec)
+
+    def list_hosted_apps(self) -> list[dict[str, Any]]:
+        return list(self._client.request("GET", "/api/v1/apps").get("items") or [])
+
+    def submit_batch_job(self, spec: dict[str, Any]) -> dict[str, Any]:
+        return self._client.request("POST", "/api/v1/batch-jobs", json=spec)
+
+    def pack_serving_models(
+        self, *, models: list[dict[str, Any]], gpu_sku: str = "NVIDIA-H100-80GB"
+    ) -> dict[str, Any]:
+        return self._client.request(
+            "POST", "/api/v1/serving-fleet/pack", json={"models": models, "gpu_sku": gpu_sku}
+        )
+
+    def create_share_snapshot(self, spec: dict[str, Any]) -> dict[str, Any]:
+        return self._client.request("POST", "/api/v1/shares", json=spec)
+
+    def find_calendar_slots(
+        self,
+        *,
+        gpu_sku: str = "NVIDIA-H100-80GB",
+        gpu_count: int = 4,
+        duration_hours: int = 4,
+        auto_book: bool = False,
+    ) -> dict[str, Any]:
+        return self._client.request(
+            "POST",
+            "/api/v1/reservations/calendar/find-slots",
+            json={
+                "gpu_sku": gpu_sku,
+                "gpu_count": gpu_count,
+                "duration_hours": duration_hours,
+                "auto_book": auto_book,
+            },
+        )
+
+    def generate_invoice(self, spec: dict[str, Any]) -> dict[str, Any]:
+        return self._client.request("POST", "/api/v1/billing/invoices/generate", json=spec)
