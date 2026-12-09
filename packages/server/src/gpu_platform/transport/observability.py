@@ -24,9 +24,17 @@ UUID_SEGMENT_RE = re.compile(
 LATENCY_BUCKETS = (0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1.0, 2.5, 5.0)
 PROMETHEUS_CONTENT_TYPE = "text/plain; version=0.0.4; charset=utf-8"
 BYPASS_RATE_LIMIT_PATHS = frozenset(
-    {"/health/ready", "/metrics", "/ui", "/ui/auth/config", "/version"}
+    {
+        "/health/ready",
+        "/metrics",
+        "/ui",
+        "/ui/auth/config",
+        "/version",
+        "/api/v1/extensions/docs",
+        "/api/v1/extensions/openapi.json",
+    }
 )
-PLATFORM_VERSION = "3.0.0"
+PLATFORM_VERSION = "3.1.0"
 
 
 def normalize_path(path: str) -> str:
@@ -70,6 +78,10 @@ class MetricsRegistry:
         self._model_promotions_total: int = 0
         self._sandbox_leases_total: int = 0
         self._federation_routes_total: int = 0
+        self._hf_deployments_total: int = 0
+        self._anthropic_messages_total: int = 0
+        self._rerank_requests_total: int = 0
+        self._key_budget_blocks_total: int = 0
         self._started_at: float = time.time()
 
     def observe_request(self, method: str, path: str, status: int, duration_s: float) -> None:
@@ -176,6 +188,22 @@ class MetricsRegistry:
     def inc_federation_routes(self) -> None:
         with self._lock:
             self._federation_routes_total += 1
+
+    def inc_hf_deployments(self) -> None:
+        with self._lock:
+            self._hf_deployments_total += 1
+
+    def inc_anthropic_messages(self) -> None:
+        with self._lock:
+            self._anthropic_messages_total += 1
+
+    def inc_rerank_requests(self) -> None:
+        with self._lock:
+            self._rerank_requests_total += 1
+
+    def inc_key_budget_blocks(self) -> None:
+        with self._lock:
+            self._key_budget_blocks_total += 1
 
     def slo_snapshot(self) -> dict[str, Any]:
         with self._lock:
@@ -293,6 +321,18 @@ class MetricsRegistry:
                     "# HELP gpu_platform_sandbox_leases_total Total isolated warm Agent Sandbox leases granted.",
                     "# TYPE gpu_platform_sandbox_leases_total counter",
                     f"gpu_platform_sandbox_leases_total {self._sandbox_leases_total}",
+                    "# HELP gpu_platform_hf_deployments_total Total 1-click Hugging Face model deployments registered.",
+                    "# TYPE gpu_platform_hf_deployments_total counter",
+                    f"gpu_platform_hf_deployments_total {self._hf_deployments_total}",
+                    "# HELP gpu_platform_anthropic_messages_total Total Anthropic Messages API (/v1/messages) requests.",
+                    "# TYPE gpu_platform_anthropic_messages_total counter",
+                    f"gpu_platform_anthropic_messages_total {self._anthropic_messages_total}",
+                    "# HELP gpu_platform_rerank_requests_total Total RAG reranker (/v1/rerank) requests.",
+                    "# TYPE gpu_platform_rerank_requests_total counter",
+                    f"gpu_platform_rerank_requests_total {self._rerank_requests_total}",
+                    "# HELP gpu_platform_key_budget_blocks_total Total requests blocked by API Key hard budget caps.",
+                    "# TYPE gpu_platform_key_budget_blocks_total counter",
+                    f"gpu_platform_key_budget_blocks_total {self._key_budget_blocks_total}",
                     "# HELP gpu_platform_federation_routes_total Total global multi-cluster federation routing decisions.",
                     "# TYPE gpu_platform_federation_routes_total counter",
                     f"gpu_platform_federation_routes_total {self._federation_routes_total}",
@@ -704,6 +744,12 @@ def register_observability_routes(
             "warm_isolated_agent_sandbox_pool",
             "v3_interactive_control_center_ui",
             "bidirectional_chatops_and_multicluster_federation",
+            "shared_volumes_and_encrypted_secrets_vault",
+            "one_click_quick_run_clone_and_hf_deploy",
+            "failure_root_cause_auto_diagnoser",
+            "anthropic_messages_rerank_and_key_hard_budget",
+            "air_gapped_experiment_tracker_and_diff",
+            "self_service_notifications_quota_requests_and_ext_docs",
         ]
         if ui_active:
             features.extend(["interactive_ui_oidc_sso", "blueprint_catalog_ui_allinone"])

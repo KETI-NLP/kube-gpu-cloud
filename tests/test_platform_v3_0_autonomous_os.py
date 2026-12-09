@@ -271,7 +271,7 @@ def test_v3_0_sdk_mcp_and_cli_parity(h):
         base_url = f"http://127.0.0.1:{port}"
         with GpuCloud(url=base_url, api_key=h.operator) as sdk:
             ver = sdk.version()
-            assert ver["version"] == "3.0.0"
+            assert ver["version"].startswith("3.")
             for feat in (
                 "k8s_live_dcgm_actuation_taint_bridge",
                 "grpo_rlhf_colocation_planner",

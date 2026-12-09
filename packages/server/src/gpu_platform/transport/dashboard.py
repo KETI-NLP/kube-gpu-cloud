@@ -216,6 +216,20 @@ DASHBOARD_HTML = """<!DOCTYPE html>
     <div class="logbox" id="v3ControlLog">Use the v3.0 Control Center to compute 3D Parallelism/GRPO plans, simulate 10 scheduling algorithms, inspect GPU partitions, run Hybrid IAM dry-runs, or approve queued jobs.</div>
   </section>
 
+  <section id="v31Playground">
+    <h2><span>v3.1 Commercial DX: LLM Playground · 1-Click HF Deploy · Failure Diagnoser</span><a href="/api/v1/extensions/docs" target="_blank" style="color:#60a5fa;font-size:13px;">Extensions API Docs ↗</a></h2>
+    <div class="row-form">
+      <input id="hfDeployRef" type="text" value="hf://Qwen/Qwen2.5-72B-Instruct" style="width:260px;" />
+      <button id="hfDeployBtn">1-Click HF Deploy</button>
+      <input id="pgModel" type="text" value="qwen2.5-72b-instruct" placeholder="Model ID" style="width:180px;" />
+      <input id="pgPrompt" type="text" value="Summarize our H100 cluster utilization." style="width:260px;" />
+      <button id="pgAnthropicBtn" class="secondary">Test /v1/messages (Anthropic)</button>
+      <button id="pgRerankBtn" class="secondary">Test /v1/rerank</button>
+      <button id="diagOomBtn" class="secondary">Diagnose Sample Failure</button>
+    </div>
+    <div class="logbox" id="v31DxLog">Deploy any hf:// model with auto-quantization &amp; TP sizing, test Anthropic /v1/messages or RAG /v1/rerank directly, or diagnose failed workload logs.</div>
+  </section>
+
   <section>
     <h2><span>Operator Tamper-Evident Audit Chain (/api/v1/audit/export)</span><span class="mono" id="auditHeadText">Operator only</span></h2>
     <div class="row-form">
@@ -808,6 +822,49 @@ async function runApproveJob() {
   await v3ApiCall(`/api/v1/scheduler/jobs/${encodeURIComponent(jid)}/approval`, "POST", { approved: true, note: "Approved via v3.0 /ui Inbox" });
 }
 
+async function v31ApiCall(path, method, payload) {
+  const tok = $("tokenInput").value.trim();
+  if (!tok) { $("v31DxLog").textContent = "Connect with Bearer token first."; return null; }
+  const opts = { method, headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json" } };
+  if (payload !== undefined) opts.body = JSON.stringify(payload);
+  const res = await fetch(path, opts);
+  const data = await res.json();
+  $("v31DxLog").textContent = JSON.stringify(data, null, 2);
+  return data;
+}
+
+async function runHfDeploy() {
+  await v31ApiCall("/api/v1/quick/deploy-model", "POST", {
+    model_ref: $("hfDeployRef").value.trim() || "hf://Qwen/Qwen2.5-72B-Instruct",
+    gpu_sku: $("v3Sku").value,
+  });
+}
+
+async function runPgAnthropic() {
+  await v31ApiCall("/v1/messages", "POST", {
+    model: $("pgModel").value.trim() || "qwen2.5-72b-instruct",
+    max_tokens: 128,
+    messages: [{ role: "user", content: $("pgPrompt").value.trim() || "Hello" }],
+  });
+}
+
+async function runPgRerank() {
+  await v31ApiCall("/v1/rerank", "POST", {
+    model: "bge-reranker-v2-m3",
+    query: $("pgPrompt").value.trim() || "H100 utilization",
+    documents: ["H100 cluster average GPU utilization is 87%.", "Cafeteria menu for Friday."],
+    top_n: 2,
+  });
+}
+
+async function runDiagSample() {
+  await v31ApiCall("/api/v1/diagnostics/analyze-failure", "POST", {
+    job_id: "sample-train-job",
+    exit_code: 137,
+    log_lines: ["RuntimeError: CUDA out of memory. Tried to allocate 2.00 GiB"],
+  });
+}
+
 $("oidcLoginBtn").addEventListener("click", startOidcLogin);
 $("connectBtn").addEventListener("click", connectAndLoad);
 $("refreshMetricsBtn").addEventListener("click", loadPublicStatus);
@@ -825,6 +882,10 @@ $("simSchedBtn").addEventListener("click", runSimSched);
 $("loadPartitionsBtn").addEventListener("click", loadPartitionsHeatmap);
 $("evalIamBtn").addEventListener("click", runEvalIam);
 $("approveJobBtn").addEventListener("click", runApproveJob);
+$("hfDeployBtn").addEventListener("click", runHfDeploy);
+$("pgAnthropicBtn").addEventListener("click", runPgAnthropic);
+$("pgRerankBtn").addEventListener("click", runPgRerank);
+$("diagOomBtn").addEventListener("click", runDiagSample);
 $("submitWorkloadBtn").addEventListener("click", submitWorkload);
 $("requestLeaseBtn").addEventListener("click", requestLease);
 $("loadAuditBtn").addEventListener("click", loadAuditChain);

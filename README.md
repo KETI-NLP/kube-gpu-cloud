@@ -2,7 +2,7 @@
 
 > **[English README](README_EN.md)** · **[Documentation Portal (GitHub Pages)](https://keti-nlp.github.io/kube-gpu-cloud/)**
 
-[![Release](https://img.shields.io/badge/release-v3.0.0-blue)](docs/releases/v3.0.0.md)
+[![Release](https://img.shields.io/badge/release-v3.1.0-blue)](docs/releases/v3.1.0.md)
 [![CI Quality](https://github.com/KETI-NLP/kube-gpu-cloud/actions/workflows/ci-quality.yml/badge.svg)](https://github.com/KETI-NLP/kube-gpu-cloud/actions/workflows/ci-quality.yml)
 [![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-009688)](https://keti-nlp.github.io/kube-gpu-cloud/)
 [![Kubernetes](https://img.shields.io/badge/kubernetes-%3E%3D1.34%20(DRA)-326CE5)](docs/architecture/overview.md)
@@ -126,10 +126,11 @@ helm install kube-gpu-cloud deploy/gpu-platform \
 
 ---
 
-## 핵심 기능 한눈에 보기 (`v3.0.0`)
+## 핵심 기능 한눈에 보기 (`v3.1.0`)
 
 | 영역 | 주요 기능 |
 |---|---|
+| **상용급 개발자 DX (`v3.1.0`)** | **원커맨드 `gpuctl run`/복제(`--clone`)**, **1-Click `gpuctl deploy hf://...`(VRAM·FP8/AWQ·TP 자동 산정 + `/v1` 즉시 등록)**, **`gpuctl context` 멀티 프로파일 & `gpuctl top`**, **공유 영구 볼륨(`volumes` RWX/스냅샷)**, **암호화 시크릿 금고(`secrets` + 로그 자동 마스킹)**, **실패 Job 원인 자동 진단기(`diagnose`: OOM/XID/NCCL/NaN → 해결 커맨드)**, **Anthropic `/v1/messages` & RAG `/v1/rerank` + API Key 하드 예산 캡(`402`)**, **폐쇄망 내장 실험 추적기(Run 메트릭·Diff)**, **개인 알림 구독·4-Eyes 임시 쿼터 증설·145개 확장 API 탐색기(`/api/v1/extensions/docs`) & `/ui` LLM Playground** |
 | **자율 AI OS (`v3.0.0`)** | **라이브 NVIDIA DCGM Prometheus 파서 → K8s Node Cordon/Taint 액추에이션 브리지**, **GRPO/PPO-RLHF 멀티롤 배치 플래너**, **Model Factory 벤치마크 게이트 → 자동 Canary 승격**, **격리형 Warm Agent Sandbox 풀(Egress 차단)**, **선택형 `/ui` v3 Control Center(3D/GRPO·What-If·IAM 시뮬레이터·4-Eyes 승인함)**, **양방향 ChatOps(Slack/Discord 4-Eyes 승인 버튼)**, **멀티클러스터 페더레이션 글로벌 라우터(데이터 로컬리티·요금·탄소)**, **GitHub Actions Wheel & Helm OCI (`ghcr.io`) 자동 배포** |
 | **AI 시스템 SOTA 알고리즘** | **P/D 분리·KV-Cache 압력 라우팅(DistServe)**, **한/영 시맨틱 프롬프트 유사도 캐시**, **TTFT/TPOT Holt 예측 오토스케일러**, **자동 3D 병렬화(`TP×PP×DP+ZeRO`) VRAM/MFU 플래너**, **Pollux Goodput 탄력 스케일러**, **Young-Daly 최적 체크포인트 주기**, **시간대별 전기요금·탄소 Temporal Shifting**, **SkyPilot 기대 비용 스팟 차익거래**, **CUSUM/MAD 사전 장애·Loss Spike 탐지기** |
 | **지능형 스케줄링 & 워크플로** | **10종 선택형 스케줄링 알고리즘(`FIFO`/`Priority`/`DRF`/`Fair-Share Decay`/`SJF Fast-Lane`/`EASY Backfill`/`Tiresias 2D-LAS`/`Deadline EDF`/`Gavel 이기종 친화도`/`Multifactor`) + What-If 시뮬레이터**, **Slurm 스타일 Partition(큐)**, **긴급 큐 점프(Expedite + 월간 패스)**, **단계적 선점(`spot→borrowed→own_team→cross_team`) → 체크포인트 자동 재개**, **4-Eyes 자가 승인 차단 & 1-클릭 Replay**, **DAG 파이프라인(OOM 자동 복구)**, **Job Array(`0-99%8`)**, GPU 디프래그·쿼터 대여·노드 번인/스트래글러 검증 |
@@ -164,5 +165,5 @@ helm install kube-gpu-cloud deploy/gpu-platform \
 - [환경 변수 & Helm 설정 레퍼런스](docs/reference/configuration.md)
 
 ### 릴리스 노트 & 엔지니어링 기록
-- **릴리스 노트**: [v3.0.0](docs/releases/v3.0.0.md) · [v2.5.0](docs/releases/v2.5.0.md) · [v2.4.0](docs/releases/v2.4.0.md) · [v2.3.0](docs/releases/v2.3.0.md) · [v2.2.0](docs/releases/v2.2.0.md) · [v2.1.0](docs/releases/v2.1.0.md) · [v2.0.0](docs/releases/v2.0.0.md) · [v1.5.0](docs/releases/v1.5.0.md) · [v1.4.0](docs/releases/v1.4.0.md) · [v1.3.0](docs/releases/v1.3.0.md) · [v1.2.0](docs/releases/v1.2.0.md) · [v1.1.0](docs/releases/v1.1.0.md) · [v1.0.0](docs/releases/v1.0.0.md)
+- **릴리스 노트**: [v3.1.0](docs/releases/v3.1.0.md) · [v3.0.0](docs/releases/v3.0.0.md) · [v2.5.0](docs/releases/v2.5.0.md) · [v2.4.0](docs/releases/v2.4.0.md) · [v2.3.0](docs/releases/v2.3.0.md) · [v2.2.0](docs/releases/v2.2.0.md) · [v2.1.0](docs/releases/v2.1.0.md) · [v2.0.0](docs/releases/v2.0.0.md) · [v1.5.0](docs/releases/v1.5.0.md) · [v1.4.0](docs/releases/v1.4.0.md) · [v1.3.0](docs/releases/v1.3.0.md) · [v1.2.0](docs/releases/v1.2.0.md) · [v1.1.0](docs/releases/v1.1.0.md) · [v1.0.0](docs/releases/v1.0.0.md)
 - **운영 매트릭스 및 개발 상태**: [첫 팀 배포판 운영 가이드](docs/design/first-team-release-operations.md) · [현재 개발 상태](docs/design/status.md) · [이전 개발 이력 아카이브](docs/development-log-archive.md)

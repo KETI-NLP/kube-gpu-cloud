@@ -1,9 +1,10 @@
 # Kube GPU Cloud 문서 포털
 
-**Kube GPU Cloud** (`KETI-NLP/kube-gpu-cloud`, `v3.0.0`) 공식 문서에 오신 것을 환영합니다.  
+**Kube GPU Cloud** (`KETI-NLP/kube-gpu-cloud`, `v3.1.0`) 공식 문서에 오신 것을 환영합니다.  
 역할에 맞는 가이드를 선택해 시작하세요.
 
-- **NEW (`v3.0.0` Autonomous AI OS)**: [라이브 DCGM→K8s Node Taint 액추에이션, GRPO/RLHF 배치 플래너, Model Factory 자동 Canary 승격 게이트, 격리형 Warm Agent Sandbox 풀, 선택형 `/ui` v3 Control Center, 양방향 ChatOps & 멀티클러스터 페더레이션, Helm OCI 자동 배포](releases/v3.0.0.md)
+- **NEW (`v3.1.0` Commercial DX)**: [원커맨드 `gpuctl run`/`deploy hf://...`/`context`/`top`, 공유 볼륨 & 암호화 시크릿 금고(로그 자동 마스킹), 실패 원인 자동 진단기, Anthropic `/v1/messages` & RAG `/v1/rerank` + API Key 하드 예산 캡, 폐쇄망 실험 추적 & Diff, 개인 알림·4-Eyes 임시 쿼터 요청, 145개 확장 API 전용 Swagger(`/api/v1/extensions/docs`)](releases/v3.1.0.md)
+- **Autonomous AI OS (`v3.0.0`)**: [라이브 DCGM→K8s Node Taint 액추에이션, GRPO/RLHF 배치 플래너, Model Factory 자동 Canary 승격 게이트, 격리형 Warm Agent Sandbox 풀, 선택형 `/ui` v3 Control Center, 양방향 ChatOps & 멀티클러스터 페더레이션, Helm OCI 자동 배포](releases/v3.0.0.md)
 - **AI 알고리즘 (`v2.5.0`)**: [AI 시스템 SOTA 알고리즘 9종 — P/D 분리·KV-Cache 라우팅, 시맨틱 캐시, Holt SLO 오토스케일러, 자동 3D 병렬화(`TP×PP×DP+ZeRO`), Pollux Goodput, Young-Daly 체크포인트, 시계열 전기요금/탄소 시프팅, 스팟 차익거래, CUSUM/MAD 사전 장애 탐지](releases/v2.5.0.md)
 - **스케줄러 & IAM (`v2.4.0`)**: [지능형 스케줄러 10종 & 하이브리드 IAM(7 프리셋 역할 + AWS 스타일 정책·4-Eyes·Permission Boundary)](guide/iam-and-scheduler.md)
 - **GPU 없이 3분 로컬 체험**: 저장소 루트에서 `docker compose -f docker-compose.demo.yml up --build` 실행 후 `http://localhost:8000/ui` 접속 ([v2.2.0 릴리스 노트](releases/v2.2.0.md))

@@ -3,10 +3,44 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Any
 
 import typer
+
+
+def _context_store_path() -> Path:
+    custom = os.environ.get("GPU_PLATFORM_CONTEXT_FILE", "").strip()
+    if custom:
+        return Path(custom)
+    return Path.home() / ".gpuctl" / "contexts.json"
+
+
+def _load_contexts() -> dict[str, Any]:
+    path = _context_store_path()
+    if not path.is_file():
+        return {"current": "", "contexts": {}}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if isinstance(data, dict):
+            return {
+                "current": str(data.get("current", "")),
+                "contexts": dict(data.get("contexts") or {}),
+            }
+    except Exception:
+        pass
+    return {"current": "", "contexts": {}}
+
+
+def _save_contexts(data: dict[str, Any]) -> None:
+    path = _context_store_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, indent=2), encoding="utf-8")
+    try:
+        path.chmod(0o600)
+    except OSError:
+        pass
 
 
 def register_extension_cli(app: typer.Typer, connection, emit) -> None:
@@ -76,6 +110,26 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
         no_args_is_help=True,
         help="Manage warm isolated Agent Sandbox pools for coding/RL evaluation.",
     )
+    ctx_app = typer.Typer(
+        no_args_is_help=True,
+        help="Switch between named GPU cluster contexts (~/.gpuctl/contexts.json).",
+    )
+    vol_app = typer.Typer(
+        no_args_is_help=True,
+        help="Manage shared persistent volumes (RWX/ROX/RWO) and snapshots.",
+    )
+    sec_app = typer.Typer(
+        no_args_is_help=True,
+        help="Manage encrypted project secrets (HF_TOKEN, WANDB_API_KEY, etc.).",
+    )
+    exp_app = typer.Typer(
+        no_args_is_help=True,
+        help="Air-gapped built-in experiment tracking, metric logging, and run diffs.",
+    )
+    qreq_app = typer.Typer(
+        no_args_is_help=True,
+        help="Submit and approve self-service temporary GPU/budget quota increase requests.",
+    )
 
     app.add_typer(keys_app, name="keys")
     app.add_typer(blueprints_app, name="blueprints")
@@ -99,6 +153,11 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
     app.add_typer(train_app, name="training")
     app.add_typer(fed_app, name="federation")
     app.add_typer(sbx_app, name="sandboxes")
+    app.add_typer(ctx_app, name="context")
+    app.add_typer(vol_app, name="volumes")
+    app.add_typer(sec_app, name="secrets")
+    app.add_typer(exp_app, name="experiments")
+    app.add_typer(qreq_app, name="quota-requests")
 
     @app.command(
         "doctor", help="Diagnose API connectivity, TLS, auth/scopes, storage backend, and SLO."
@@ -1034,5 +1093,314 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
                     "POST",
                     "/api/v1/ai-workloads/sandboxes/acquire",
                     json={"agent_id": agent_id, "task_id": task_id},
+                )
+            )
+
+    # --- v3.1.0 Multi-Context Profile Manager ---
+    @ctx_app.command("add")
+    def ctx_add(
+        name: Annotated[str, typer.Argument(help="Context profile name, e.g. prod or lab.")],
+        url: Annotated[str, typer.Option("--url")],
+        api_key: Annotated[str, typer.Option("--api-key")] = "",
+        use: Annotated[bool, typer.Option("--use")] = True,
+    ):
+        data = _load_contexts()
+        data["contexts"][name] = {
+            "url": url.rstrip("/"),
+            "api_key_set": bool(api_key),
+            "api_key": api_key,
+        }
+        if use or not data["current"]:
+            data["current"] = name
+        _save_contexts(data)
+        emit({"current": data["current"], "saved": name, "url": url.rstrip("/")})
+
+    @ctx_app.command("use")
+    def ctx_use(name: Annotated[str, typer.Argument()]):
+        data = _load_contexts()
+        if name not in data["contexts"]:
+            raise typer.BadParameter(f"Unknown context '{name}'")
+        data["current"] = name
+        _save_contexts(data)
+        emit({"current": name, "url": data["contexts"][name]["url"]})
+
+    @ctx_app.command("list")
+    def ctx_list():
+        data = _load_contexts()
+        items = [
+            {
+                "name": k,
+                "active": k == data["current"],
+                "url": v.get("url", ""),
+                "api_key_set": bool(v.get("api_key")),
+            }
+            for k, v in sorted(data["contexts"].items())
+        ]
+        emit({"current": data["current"], "items": items})
+
+    @ctx_app.command("delete")
+    def ctx_delete(name: Annotated[str, typer.Argument()]):
+        data = _load_contexts()
+        existed = data["contexts"].pop(name, None) is not None
+        if data["current"] == name:
+            data["current"] = next(iter(data["contexts"].keys()), "")
+        _save_contexts(data)
+        emit({"deleted": existed, "current": data["current"]})
+
+    # --- v3.1.0 Live Terminal Overview (`gpuctl top`) ---
+    @app.command(
+        "top",
+        help="Show live cluster overview (version, SLO, partitions, quick runs & workspaces).",
+    )
+    def cli_top(ctx: typer.Context):
+        with connection(ctx) as client:
+            ver = client.request("GET", "/version")
+            slo = client.request("GET", "/api/v1/monitoring/slo")
+            parts = client.request("GET", "/api/v1/scheduler/partitions")
+            runs = client.request("GET", "/api/v1/quick/runs")
+            emit(
+                {
+                    "version": ver.get("version"),
+                    "mode": ver.get("mode"),
+                    "slo_healthy": slo.get("slo_healthy"),
+                    "partitions": len(parts.get("items") or []),
+                    "quick_runs": len(runs.get("items") or []),
+                    "partition_summary": [
+                        {
+                            "name": p.get("name"),
+                            "algorithm": p.get("algorithm"),
+                            "max_gpus": p.get("max_gpus"),
+                        }
+                        for p in (parts.get("items") or [])
+                    ],
+                }
+            )
+
+    # --- v3.1.0 1-Click Local Run / Clone (`gpuctl run`) ---
+    @app.command("run", help="1-Click execute local code on GPUs or clone an existing run.")
+    def cli_quick_run(
+        ctx: typer.Context,
+        command: Annotated[
+            list[str] | None, typer.Argument(help="Command to execute, e.g. python train.py")
+        ] = None,
+        gpus: Annotated[int, typer.Option("--gpus")] = 1,
+        gpu_sku: Annotated[str, typer.Option("--gpu-sku")] = "NVIDIA-H100-80GB",
+        clone: Annotated[
+            str | None, typer.Option("--clone", help="Clone an existing run_id.")
+        ] = None,
+        pkg: Annotated[
+            list[str] | None, typer.Option("--pkg", help="Declarative pip/uv package.")
+        ] = None,
+        secret: Annotated[
+            list[str] | None, typer.Option("--secret", help="Secret name to inject.")
+        ] = None,
+        volume: Annotated[
+            list[str] | None, typer.Option("--volume", help="Volume ID to mount.")
+        ] = None,
+        name: Annotated[str, typer.Option("--name")] = "",
+    ):
+        with connection(ctx) as client:
+            if clone:
+                body: dict[str, Any] = {"gpus": gpus}
+                if command:
+                    body["command"] = list(command)
+                if name:
+                    body["name"] = name
+                emit(client.request("POST", f"/api/v1/quick/runs/{clone}/clone", json=body))
+                return
+            cmd_list = list(command or ["python", "train.py"])
+            emit(
+                client.request(
+                    "POST",
+                    "/api/v1/quick/run",
+                    json={
+                        "name": name,
+                        "command": cmd_list,
+                        "gpus": gpus,
+                        "gpu_sku": gpu_sku,
+                        "env_packages": list(pkg or []),
+                        "secret_names": list(secret or []),
+                        "volume_ids": list(volume or []),
+                    },
+                )
+            )
+
+    # --- v3.1.0 1-Click Hugging Face Model Deploy (`gpuctl deploy`) ---
+    @app.command(
+        "deploy",
+        help="1-Click deploy a Hugging Face model (hf://org/model) to OpenAI + Anthropic endpoints.",
+    )
+    def cli_deploy_hf(
+        ctx: typer.Context,
+        model_ref: Annotated[str, typer.Argument(help="e.g. hf://Qwen/Qwen2.5-72B-Instruct")],
+        gpu_sku: Annotated[str, typer.Option("--gpu-sku")] = "NVIDIA-H100-80GB",
+        quantization: Annotated[str, typer.Option("--quantization")] = "auto",
+        engine: Annotated[str, typer.Option("--engine")] = "vllm",
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "POST",
+                    "/api/v1/quick/deploy-model",
+                    json={
+                        "model_ref": model_ref,
+                        "gpu_sku": gpu_sku,
+                        "quantization": quantization,
+                        "engine": engine,
+                    },
+                )
+            )
+
+    # --- v3.1.0 Failed Job Root-Cause Auto-Diagnoser (`gpuctl diagnose`) ---
+    @app.command(
+        "diagnose",
+        help="Analyze failed GPU workload logs/events and suggest immediate fix commands.",
+    )
+    def cli_diagnose(
+        ctx: typer.Context,
+        log_text: Annotated[str, typer.Option("--log-text", help="Failure log snippet.")] = "",
+        logs_file: Annotated[Path | None, typer.Option("--logs-file")] = None,
+        exit_code: Annotated[int | None, typer.Option("--exit-code")] = None,
+        job_id: Annotated[str, typer.Option("--job-id")] = "",
+    ):
+        lines: list[str] = []
+        if logs_file and logs_file.is_file():
+            lines.extend(logs_file.read_text(encoding="utf-8").splitlines()[-100:])
+        if log_text:
+            lines.extend(log_text.splitlines())
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "POST",
+                    "/api/v1/diagnostics/analyze-failure",
+                    json={"job_id": job_id, "exit_code": exit_code, "log_lines": lines},
+                )
+            )
+
+    # --- v3.1.0 Shared Volumes ---
+    @vol_app.command("list")
+    def vol_list(ctx: typer.Context):
+        with connection(ctx) as client:
+            emit(client.request("GET", "/api/v1/volumes"))
+
+    @vol_app.command("create")
+    def vol_create(
+        ctx: typer.Context,
+        name: Annotated[str, typer.Option()],
+        size_gib: Annotated[int, typer.Option("--size-gib")] = 100,
+        access_mode: Annotated[str, typer.Option("--access-mode")] = "RWX",
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "POST",
+                    "/api/v1/volumes",
+                    json={"name": name, "size_gib": size_gib, "access_mode": access_mode},
+                )
+            )
+
+    @vol_app.command("snapshot")
+    def vol_snapshot(
+        ctx: typer.Context,
+        volume_id: str,
+        label: Annotated[str, typer.Option()] = "",
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "POST", f"/api/v1/volumes/{volume_id}/snapshot", json={"label": label}
+                )
+            )
+
+    # --- v3.1.0 Encrypted Secrets Vault ---
+    @sec_app.command("list")
+    def sec_list(ctx: typer.Context):
+        with connection(ctx) as client:
+            emit(client.request("GET", "/api/v1/secrets"))
+
+    @sec_app.command("set")
+    def sec_set(
+        ctx: typer.Context,
+        name: str,
+        value: Annotated[str, typer.Option("--value")],
+        description: Annotated[str, typer.Option()] = "",
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "POST",
+                    "/api/v1/secrets",
+                    json={"name": name, "value": value, "description": description},
+                )
+            )
+
+    @sec_app.command("delete")
+    def sec_delete(ctx: typer.Context, name: str):
+        with connection(ctx) as client:
+            emit(client.request("DELETE", f"/api/v1/secrets/{name}"))
+
+    # --- v3.1.0 Air-Gapped Experiments ---
+    @exp_app.command("list")
+    def exp_list(ctx: typer.Context):
+        with connection(ctx) as client:
+            emit(client.request("GET", "/api/v1/experiments/runs"))
+
+    @exp_app.command("diff")
+    def exp_diff(
+        ctx: typer.Context,
+        run_a: str,
+        run_b: str,
+        metric: Annotated[str, typer.Option()] = "eval_loss",
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "POST",
+                    "/api/v1/experiments/diff",
+                    json={"run_a_id": run_a, "run_b_id": run_b, "primary_metric": metric},
+                )
+            )
+
+    # --- v3.1.0 Self-Service Quota Requests ---
+    @qreq_app.command("list")
+    def qreq_list(ctx: typer.Context):
+        with connection(ctx) as client:
+            emit(client.request("GET", "/api/v1/quota-requests"))
+
+    @qreq_app.command("request")
+    def qreq_submit(
+        ctx: typer.Context,
+        team_id: Annotated[str, typer.Option()] = "default-team",
+        extra_gpus: Annotated[int, typer.Option("--extra-gpus")] = 4,
+        duration_hours: Annotated[int, typer.Option("--duration-hours")] = 72,
+        justification: Annotated[str, typer.Option()] = "Paper deadline training burst",
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "POST",
+                    "/api/v1/quota-requests",
+                    json={
+                        "team_id": team_id,
+                        "extra_gpus": extra_gpus,
+                        "duration_hours": duration_hours,
+                        "justification": justification,
+                    },
+                )
+            )
+
+    @qreq_app.command("decide")
+    def qreq_decide(
+        ctx: typer.Context,
+        request_id: str,
+        decision: Annotated[str, typer.Option()] = "approve",
+        note: Annotated[str, typer.Option()] = "",
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "POST",
+                    f"/api/v1/quota-requests/{request_id}/decide",
+                    json={"decision": decision, "note": note},
                 )
             )

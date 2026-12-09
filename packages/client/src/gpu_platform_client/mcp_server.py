@@ -231,6 +231,63 @@ MCP_TOOLS: list[dict[str, Any]] = [
             },
         },
     },
+    {
+        "name": "gpu_deploy_hf_model",
+        "description": "1-Click deploy a Hugging Face model (hf://org/model) with auto VRAM/quantization/TP sizing and OpenAI+Anthropic gateway registration.",
+        "inputSchema": {
+            "type": "object",
+            "required": ["model_ref"],
+            "properties": {
+                "model_ref": {"type": "string"},
+                "gpu_sku": {"type": "string", "default": "NVIDIA-H100-80GB"},
+                "quantization": {"type": "string", "default": "auto"},
+                "engine": {"type": "string", "default": "vllm"},
+            },
+        },
+    },
+    {
+        "name": "gpu_diagnose_failure",
+        "description": "Analyze failed GPU job logs, exit code & Pod events (OOM/NCCL/XID/NaN/Auth) and return actionable root cause + fix command.",
+        "inputSchema": {
+            "type": "object",
+            "required": ["log_lines"],
+            "properties": {
+                "job_id": {"type": "string"},
+                "exit_code": {"type": "integer"},
+                "pod_events": {"type": "array", "items": {"type": "string"}},
+                "log_lines": {"type": "array", "items": {"type": "string"}},
+            },
+        },
+    },
+    {
+        "name": "gpu_experiment_diff",
+        "description": "Compare two air-gapped experiment runs (changed hyperparams, metric deltas, and winning checkpoint).",
+        "inputSchema": {
+            "type": "object",
+            "required": ["run_a_id", "run_b_id"],
+            "properties": {
+                "run_a_id": {"type": "string"},
+                "run_b_id": {"type": "string"},
+                "primary_metric": {"type": "string", "default": "eval_loss"},
+                "lower_is_better": {"type": "boolean", "default": True},
+            },
+        },
+    },
+    {
+        "name": "gpu_request_quota",
+        "description": "Submit a self-service temporary GPU or credit quota increase request for manager approval.",
+        "inputSchema": {
+            "type": "object",
+            "required": ["justification"],
+            "properties": {
+                "team_id": {"type": "string", "default": "default-team"},
+                "extra_gpus": {"type": "integer", "default": 4},
+                "extra_microcredits": {"type": "integer", "default": 0},
+                "duration_hours": {"type": "integer", "default": 72},
+                "justification": {"type": "string"},
+            },
+        },
+    },
 ]
 
 
@@ -313,6 +370,24 @@ class GpuCloudMcpServer:
             return self._sdk.plan_grpo(arguments)
         if name == "gpu_federation_route":
             return self._sdk.route_federated_job(arguments)
+        if name == "gpu_deploy_hf_model":
+            return self._sdk.deploy_hf_model(
+                str(arguments["model_ref"]),
+                gpu_sku=str(arguments.get("gpu_sku", "NVIDIA-H100-80GB")),
+                quantization=str(arguments.get("quantization", "auto")),
+                engine=str(arguments.get("engine", "vllm")),
+            )
+        if name == "gpu_diagnose_failure":
+            return self._sdk.diagnose_failure(arguments)
+        if name == "gpu_experiment_diff":
+            return self._sdk.diff_experiment_runs(
+                str(arguments["run_a_id"]),
+                str(arguments["run_b_id"]),
+                primary_metric=str(arguments.get("primary_metric", "eval_loss")),
+                lower_is_better=bool(arguments.get("lower_is_better", True)),
+            )
+        if name == "gpu_request_quota":
+            return self._sdk.request_quota(arguments)
         raise ValueError(f"Unknown MCP tool '{name}'")
 
     def handle_request(self, message: dict[str, Any]) -> dict[str, Any] | None:
@@ -329,7 +404,7 @@ class GpuCloudMcpServer:
                 "result": {
                     "protocolVersion": MCP_PROTOCOL_VERSION,
                     "capabilities": {"tools": {}},
-                    "serverInfo": {"name": "kube-gpu-cloud-mcp", "version": "3.0.0"},
+                    "serverInfo": {"name": "kube-gpu-cloud-mcp", "version": "3.1.0"},
                 },
             }
         if method == "tools/list":

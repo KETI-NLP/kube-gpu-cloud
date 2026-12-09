@@ -29,10 +29,12 @@ from gpu_platform.application.cluster_optimizer import register_cluster_optimize
 from gpu_platform.application.cluster_sessions import validate_cluster_signers
 from gpu_platform.application.compliance_netpol import register_compliance_netpol_routes
 from gpu_platform.application.credits import CreditService
+from gpu_platform.application.dx_volumes_secrets import register_dx_volumes_secrets_routes
 from gpu_platform.application.fair_share import register_fair_share_routes
 from gpu_platform.application.finops_and_drift import register_finops_drift_routes
 from gpu_platform.application.finops_slo import register_finops_slo_routes
 from gpu_platform.application.fleet_broker import register_fleet_broker_routes
+from gpu_platform.application.gateway_and_experiments import register_gateway_and_experiment_routes
 from gpu_platform.application.gitops_operator import register_gitops_operator_routes
 from gpu_platform.application.gpu_health import register_gpu_health_routes
 from gpu_platform.application.iam_policy import register_iam_policy_routes
@@ -43,6 +45,7 @@ from gpu_platform.application.ops_hub import register_ops_hub_routes
 from gpu_platform.application.org_teams import register_org_team_routes
 from gpu_platform.application.scheduling_policy import register_scheduling_policy_routes
 from gpu_platform.application.security_guardrails import register_security_guardrail_routes
+from gpu_platform.application.self_service_and_docs import register_self_service_and_docs_routes
 from gpu_platform.application.service import Service
 from gpu_platform.application.serving_intelligence import register_serving_intelligence_routes
 from gpu_platform.application.state_store import PlatformStateStore, resolve_state_store
@@ -818,5 +821,29 @@ def create_app(
         token,
         state_store=active_state_store,
         metrics_registry=metrics_registry,
+    )
+    register_dx_volumes_secrets_routes(
+        app,
+        service.uow,
+        run,
+        token,
+        state_store=active_state_store,
+        master_secret=cursor_secret,
+        metrics_registry=metrics_registry,
+    )
+    register_gateway_and_experiment_routes(
+        app,
+        service.uow,
+        run,
+        token,
+        state_store=active_state_store,
+        metrics_registry=metrics_registry,
+    )
+    register_self_service_and_docs_routes(
+        app,
+        service.uow,
+        run,
+        token,
+        state_store=active_state_store,
     )
     return app

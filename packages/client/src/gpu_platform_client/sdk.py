@@ -478,3 +478,140 @@ class GpuCloud:
 
     def route_federated_job(self, spec: dict[str, Any]) -> dict[str, Any]:
         return self._client.request("POST", "/api/v1/federation/route", json=spec)
+
+    # --- v3.1.0 Commercial DX, LLM Gateway v3, Air-Gapped Experiments & Self-Service ---
+    def create_volume(self, spec: dict[str, Any]) -> dict[str, Any]:
+        return self._client.request("POST", "/api/v1/volumes", json=spec)
+
+    def list_volumes(self) -> list[dict[str, Any]]:
+        return list(self._client.request("GET", "/api/v1/volumes").get("items") or [])
+
+    def snapshot_volume(self, volume_id: str, *, label: str = "") -> dict[str, Any]:
+        return self._client.request(
+            "POST", f"/api/v1/volumes/{volume_id}/snapshot", json={"label": label}
+        )
+
+    def set_secret(self, name: str, value: str, *, description: str = "") -> dict[str, Any]:
+        return self._client.request(
+            "POST",
+            "/api/v1/secrets",
+            json={"name": name, "value": value, "description": description},
+        )
+
+    def list_secrets(self) -> list[dict[str, Any]]:
+        return list(self._client.request("GET", "/api/v1/secrets").get("items") or [])
+
+    def quick_run(self, spec: dict[str, Any]) -> dict[str, Any]:
+        return self._client.request("POST", "/api/v1/quick/run", json=spec)
+
+    def clone_run(self, run_id: str, overrides: dict[str, Any] | None = None) -> dict[str, Any]:
+        return self._client.request(
+            "POST", f"/api/v1/quick/runs/{run_id}/clone", json=overrides or {}
+        )
+
+    def deploy_hf_model(
+        self,
+        model_ref: str,
+        *,
+        gpu_sku: str = "NVIDIA-H100-80GB",
+        quantization: str = "auto",
+        engine: str = "vllm",
+        params_b: float | None = None,
+    ) -> dict[str, Any]:
+        body: dict[str, Any] = {
+            "model_ref": model_ref,
+            "gpu_sku": gpu_sku,
+            "quantization": quantization,
+            "engine": engine,
+        }
+        if params_b is not None:
+            body["params_b"] = params_b
+        return self._client.request("POST", "/api/v1/quick/deploy-model", json=body)
+
+    def diagnose_failure(self, spec: dict[str, Any]) -> dict[str, Any]:
+        return self._client.request("POST", "/api/v1/diagnostics/analyze-failure", json=spec)
+
+    def anthropic_messages(
+        self,
+        *,
+        model: str,
+        messages: list[dict[str, Any]],
+        max_tokens: int = 256,
+        system: str = "",
+    ) -> dict[str, Any]:
+        return self._client.request(
+            "POST",
+            "/v1/messages",
+            json={
+                "model": model,
+                "messages": messages,
+                "max_tokens": max_tokens,
+                "system": system,
+            },
+        )
+
+    def rerank(
+        self,
+        *,
+        query: str,
+        documents: list[str],
+        model: str = "bge-reranker-v2-m3",
+        top_n: int | None = None,
+    ) -> dict[str, Any]:
+        body: dict[str, Any] = {"model": model, "query": query, "documents": documents}
+        if top_n is not None:
+            body["top_n"] = top_n
+        return self._client.request("POST", "/v1/rerank", json=body)
+
+    def set_key_budget(
+        self, key_id: str, budget_limit_microcredits: int, *, reset_spent: bool = False
+    ) -> dict[str, Any]:
+        return self._client.request(
+            "PUT",
+            f"/api/v1/keys/{key_id}/budget",
+            json={
+                "budget_limit_microcredits": budget_limit_microcredits,
+                "reset_spent": reset_spent,
+            },
+        )
+
+    def create_experiment_run(self, spec: dict[str, Any]) -> dict[str, Any]:
+        return self._client.request("POST", "/api/v1/experiments/runs", json=spec)
+
+    def log_experiment_metrics(self, run_id: str, spec: dict[str, Any]) -> dict[str, Any]:
+        return self._client.request("POST", f"/api/v1/experiments/runs/{run_id}/metrics", json=spec)
+
+    def diff_experiment_runs(
+        self,
+        run_a_id: str,
+        run_b_id: str,
+        *,
+        primary_metric: str = "eval_loss",
+        lower_is_better: bool = True,
+    ) -> dict[str, Any]:
+        return self._client.request(
+            "POST",
+            "/api/v1/experiments/diff",
+            json={
+                "run_a_id": run_a_id,
+                "run_b_id": run_b_id,
+                "primary_metric": primary_metric,
+                "lower_is_better": lower_is_better,
+            },
+        )
+
+    def request_quota(self, spec: dict[str, Any]) -> dict[str, Any]:
+        return self._client.request("POST", "/api/v1/quota-requests", json=spec)
+
+    def decide_quota_request(
+        self, request_id: str, *, decision: str, note: str = "", approver: str | None = None
+    ) -> dict[str, Any]:
+        body: dict[str, Any] = {"decision": decision, "note": note}
+        if approver:
+            body["approver"] = approver
+        return self._client.request(
+            "POST", f"/api/v1/quota-requests/{request_id}/decide", json=body
+        )
+
+    def subscribe_notifications(self, spec: dict[str, Any]) -> dict[str, Any]:
+        return self._client.request("POST", "/api/v1/notifications/subscriptions", json=spec)
