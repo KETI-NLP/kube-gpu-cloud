@@ -11,7 +11,7 @@ global:
 
 image:
   repository: ghcr.io/gpu-platform/gpu-platform-runtime
-  tag: v3.4.0
+  tag: v3.5.0
   # When set (e.g. sha256:...), takes precedence over tag for immutable pinning.
   digest: ""
   pullPolicy: IfNotPresent
@@ -166,6 +166,14 @@ observability:
     enabled: false
     labels:
       grafana_dashboard: "1"
+  telemetryCollector:
+    enabled: false
+    schedule: "*/1 * * * *"
+    apiUrl: ""
+    dcgmExporterUrl: ""
+    verifyTls: true
+    apiKeySecret: gpu-platform-telemetry-key
+    apiKeySecretKey: api-key
 
 maintenance:
   retiredPvcCleanup:

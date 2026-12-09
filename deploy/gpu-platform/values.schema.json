@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "title": "Kube GPU Cloud Helm Chart Values",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["global", "image", "controlPlane", "database"],
+  "properties": {
+    "global": {
+      "type": "object",
+      "properties": {
+        "criSocket": { "type": "string", "minLength": 1 },
+        "dnsNamespace": { "type": "string", "minLength": 1 },
+        "dnsPodLabels": { "type": "object" },
+        "apiEndpoints": { "type": "array", "items": { "type": "string" } },
+        "runtimeClassName": { "type": "string" },
+        "storageClassName": { "type": "string" }
+      }
+    },
+    "image": {
+      "type": "object",
+      "required": ["repository", "tag"],
+      "properties": {
+        "repository": { "type": "string", "minLength": 1 },
+        "tag": { "type": "string", "minLength": 1 },
+        "digest": { "type": "string" },
+        "pullPolicy": { "type": "string", "enum": ["Always", "IfNotPresent", "Never"] },
+        "pullSecrets": { "type": "array" }
+      }
+    },
+    "controlPlane": {
+      "type": "object",
+      "properties": {
+        "api": {
+          "type": "object",
+          "properties": {
+            "replicas": { "type": "integer", "minimum": 0 },
+            "port": { "type": "integer", "minimum": 1, "maximum": 65535 },
+            "ui": {
+              "type": "object",
+              "properties": {
+                "enabled": { "type": "boolean" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "observability": {
+      "type": "object",
+      "properties": {
+        "serviceMonitor": {
+          "type": "object",
+          "properties": { "enabled": { "type": "boolean" } }
+        },
+        "prometheusRule": {
+          "type": "object",
+          "properties": { "enabled": { "type": "boolean" } }
+        },
+        "grafanaDashboard": {
+          "type": "object",
+          "properties": { "enabled": { "type": "boolean" } }
+        },
+        "telemetryCollector": {
+          "type": "object",
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "schedule": { "type": "string", "minLength": 5 },
+            "apiUrl": { "type": "string" },
+            "dcgmExporterUrl": { "type": "string" },
+            "verifyTls": { "type": "boolean" },
+            "apiKeySecret": { "type": "string" },
+            "apiKeySecretKey": { "type": "string" }
+          }
+        }
+      }
+    },
+    "networkPolicy": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" }
+      }
+    }
+  }
+}

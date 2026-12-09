@@ -111,6 +111,7 @@ class BackgroundReconcilerDaemon:
             "expired_quota_requests": 0,
             "cronjobs_triggered": 0,
             "autopilot_ticked": False,
+            "idle_gpus_reaped": 0,
         }
         err: str | None = None
         try:
@@ -137,6 +138,21 @@ class BackgroundReconcilerDaemon:
             if ap is not None and hasattr(ap, "tick"):
                 ap.tick()
                 actions["autopilot_ticked"] = True
+
+            # 4) Enforce Idle-GPU Auto-Reaper policy if enabled for tenant
+            reaper = getattr(self._app.state, "idle_reaper_manager", None)
+            cm = getattr(self._app.state, "cluster_monitor_manager", None)
+            if reaper is not None and cm is not None and tenant_id:
+                r_res = reaper.evaluate_and_reap(
+                    tenant_id=tenant_id,
+                    cluster_monitor_manager=cm,
+                    notification_manager=getattr(
+                        self._app.state, "notification_preference_manager", None
+                    ),
+                    metrics_registry=getattr(self._app.state, "metrics_registry", None),
+                )
+                if r_res.get("executed"):
+                    actions["idle_gpus_reaped"] = int(r_res.get("reaped_count", 0))
         except Exception as exc:
             err = str(exc)
 

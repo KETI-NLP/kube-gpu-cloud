@@ -2,7 +2,7 @@
 
 > **[English README](README_EN.md)** · **[Documentation Portal (GitHub Pages)](https://keti-nlp.github.io/kube-gpu-cloud/)**
 
-[![Release](https://img.shields.io/badge/release-v3.4.0-blue)](docs/releases/v3.4.0.md)
+[![Release](https://img.shields.io/badge/release-v3.5.0-blue)](docs/releases/v3.5.0.md)
 [![CI Quality](https://github.com/KETI-NLP/kube-gpu-cloud/actions/workflows/ci-quality.yml/badge.svg)](https://github.com/KETI-NLP/kube-gpu-cloud/actions/workflows/ci-quality.yml)
 [![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-009688)](https://keti-nlp.github.io/kube-gpu-cloud/)
 [![Kubernetes](https://img.shields.io/badge/kubernetes-%3E%3D1.34%20(DRA)-326CE5)](docs/architecture/overview.md)
@@ -126,10 +126,11 @@ helm install kube-gpu-cloud deploy/gpu-platform \
 
 ---
 
-## 핵심 기능 한눈에 보기 (`v3.4.0`)
+## 핵심 기능 한눈에 보기 (`v3.5.0`)
 
 | 영역 | 주요 기능 |
 |---|---|
+| **자율 텔레메트리 운영 · Slurm 마이그레이션 · Eval 하네스 (`v3.5.0`)** | **Zero-SSH 라이브 텔레메트리 수집기(Helm CronJob) & 실시간 NOC SSE 스트림(`/api/v1/cluster-monitor/stream` + `/ui` Auto-Refresh)**, **Idle-GPU Auto-Reaper(유휴 경고→자동 회수, 리컨사일러 통합)**, **팀 월간 하드 예산 캡(`402` 차단/Spot 강등) & 일간 클러스터 다이제스트**, **Slurm `#SBATCH` 1-Click 마이그레이션(`gpuctl import-slurm`, Volcano/QuickRun 자동 변환)**, **SHA-256 캐시 커스텀 환경 레시피(Dockerfile + Rootless Kaniko Job)**, **모델·프롬프트 A/B Eval 하네스 & Canary 승격 게이트**, **Helm `values.schema.json` & 올그린 CI(193 확장 API)** |
 | **라이브 클러스터 모니터링 & 관측 콘솔 (`v3.4.0`)** | **노드·GPU 텔레메트리 통합 수집 & DCGM Prometheus 병합(`/api/v1/cluster-monitor/*`)**, **인클러스터 K8s 노드 라이브 폴러(`/poll-k8s`)**, **할당-유휴 좀비 GPU 레이더(`/idle-radar` + 시간당 낭비 µC 추정)**, **내장 경보 센터(`NodeNotReady`/`XID`/`ECC`/`고온`/`유휴 낭비`, `Active→Ack→Resolved`)**, **120-포인트 시계열 이력 & Prometheus 5대 게이지**, **선택형 `/ui` Node×GPU 히트맵·SVG 스파크라인 콘솔**, **`gpuctl monitor`·Python/TS SDK·MCP 도구 3종**, **레거시 `v1.1`~`v1.3` 모듈 Scoped API Key(`gp_sk_...`) 전면 통합(180 확장 API)** |
 | **멀티모달 · 자율 리컨사일러 · 엔터프라이즈 하드닝 (`v3.3.0`)** | **Anthropic `/v1/messages` 네이티브 SSE 스트리밍(`content_block_delta`)**, **Whisper 음성 인식(`/v1/audio/transcriptions`) & Flux/SDXL 이미지 생성(`/v1/images/generations`)**, **통합 백그라운드 자율 리컨사일러(`BackgroundReconcilerDaemon`: 쿼터 자동 만료 + GPU CronJob 자동 실행 + Autopilot)**, **Helm 14-패널 Grafana v3.3 대시보드 & Prometheus 경보**, **크로스-테넌트 보안 침투 검증 & `v1.1`~`v3.3` 전 버전 346/346 통합 인증(169 확장 API)** |
 | **LLMOps · AI 거버넌스 · 용량 OS (`v3.2.0`)** | **버전형 프롬프트 레지스트리(Production/Canary 롤백) & 프로덕션 트레이스 → 1-Click SFT/DPO/GRPO 데이터 플라이휠**, **에이전트 Tool-Call 보안 가드레일(Deny/HITL 승인/SSRF·위험 인자 차단)**, **JSON Schema 검증·자동 복구 & 상태 저장형 `/v1/responses`**, **데이터셋 PII/중복 사전 감사 & End-to-End Model-Data 계보 그래프**, **저탄소 GPU CronJobs**, **하드웨어 Buy-vs-Burst ROI 손익분기 플래너**, **HMAC 서명 테넌트 DR 백업/복원**, **공개 상태 페이지 `/status` & 무의존 TypeScript SDK (`sdks/typescript`)** |
@@ -168,5 +169,5 @@ helm install kube-gpu-cloud deploy/gpu-platform \
 - [환경 변수 & Helm 설정 레퍼런스](docs/reference/configuration.md)
 
 ### 릴리스 노트 & 엔지니어링 기록
-- **릴리스 노트**: [v3.4.0](docs/releases/v3.4.0.md) · [v3.3.0](docs/releases/v3.3.0.md) · [v3.2.0](docs/releases/v3.2.0.md) · [v3.1.0](docs/releases/v3.1.0.md) · [v3.0.0](docs/releases/v3.0.0.md) · [v2.5.0](docs/releases/v2.5.0.md) · [v2.4.0](docs/releases/v2.4.0.md) · [v2.3.0](docs/releases/v2.3.0.md) · [v2.2.0](docs/releases/v2.2.0.md) · [v2.1.0](docs/releases/v2.1.0.md) · [v2.0.0](docs/releases/v2.0.0.md) · [v1.5.0](docs/releases/v1.5.0.md) · [v1.4.0](docs/releases/v1.4.0.md) · [v1.3.0](docs/releases/v1.3.0.md) · [v1.2.0](docs/releases/v1.2.0.md) · [v1.1.0](docs/releases/v1.1.0.md) · [v1.0.0](docs/releases/v1.0.0.md)
+- **릴리스 노트**: [v3.5.0](docs/releases/v3.5.0.md) · [v3.4.0](docs/releases/v3.4.0.md) · [v3.3.0](docs/releases/v3.3.0.md) · [v3.2.0](docs/releases/v3.2.0.md) · [v3.1.0](docs/releases/v3.1.0.md) · [v3.0.0](docs/releases/v3.0.0.md) · [v2.5.0](docs/releases/v2.5.0.md) · [v2.4.0](docs/releases/v2.4.0.md) · [v2.3.0](docs/releases/v2.3.0.md) · [v2.2.0](docs/releases/v2.2.0.md) · [v2.1.0](docs/releases/v2.1.0.md) · [v2.0.0](docs/releases/v2.0.0.md) · [v1.5.0](docs/releases/v1.5.0.md) · [v1.4.0](docs/releases/v1.4.0.md) · [v1.3.0](docs/releases/v1.3.0.md) · [v1.2.0](docs/releases/v1.2.0.md) · [v1.1.0](docs/releases/v1.1.0.md) · [v1.0.0](docs/releases/v1.0.0.md)
 - **운영 매트릭스 및 개발 상태**: [첫 팀 배포판 운영 가이드](docs/design/first-team-release-operations.md) · [현재 개발 상태](docs/design/status.md) · [이전 개발 이력 아카이브](docs/development-log-archive.md)

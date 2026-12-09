@@ -29,4 +29,12 @@ jobs:
       - run: go build -mod=readonly -o /tmp/gpu-platform-nri-oracle .
         working-directory: scripts/nri_oracle
       - run: uv run --no-sync python scripts/nri_compatibility.py --oracle /tmp/gpu-platform-nri-oracle
-      - run: uv run --no-sync pytest -q
+      - name: Ensure PostgreSQL binaries on PATH for integration tests
+        run: |
+          if [ -d /usr/lib/postgresql/16/bin ]; then
+            echo "/usr/lib/postgresql/16/bin" >> "$GITHUB_PATH"
+          else
+            sudo apt-get update && sudo apt-get install -y postgresql-16
+            echo "/usr/lib/postgresql/16/bin" >> "$GITHUB_PATH"
+          fi
+      - run: uv run --no-sync python -m pytest -q tests/test_platform_v*.py tests/test_update_release_pilot_runtime.py

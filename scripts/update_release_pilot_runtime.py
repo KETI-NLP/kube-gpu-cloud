@@ -920,6 +920,7 @@ def run(args, *, runner=subprocess.run, sleeper=time.sleep) -> dict:
             "v3.2.0",
             "v3.3.0",
             "v3.4.0",
+            "v3.5.0",
         }
         and args.expected_current_image != args.desired_image
         and (

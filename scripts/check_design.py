@@ -23,6 +23,8 @@ for path in [root / "README.md", *design.glob("*.md"), *(root / "docs/adr").glob
     for target in re.findall(r"\[[^\]]*\]\(([^)]+)\)", body):
         if re.match(r"^[a-z]+://", target) or target.startswith("#"):
             continue
+        if ".local/" in target and not (root / ".local").exists():
+            continue
         assert (path.parent / target.split("#")[0]).exists(), (path, target)
         links += 1
 print(

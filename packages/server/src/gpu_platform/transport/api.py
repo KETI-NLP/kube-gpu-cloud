@@ -43,6 +43,7 @@ from gpu_platform.application.iam_policy import register_iam_policy_routes
 from gpu_platform.application.k8s_actuation import register_k8s_actuation_routes
 from gpu_platform.application.llmops_flywheel import register_llmops_flywheel_routes
 from gpu_platform.application.mig_fractional import register_mig_routes
+from gpu_platform.application.migration_and_evals import register_migration_and_eval_routes
 from gpu_platform.application.multimodal_and_reconciler import (
     register_multimodal_and_reconciler_routes,
 )
@@ -57,6 +58,7 @@ from gpu_platform.application.serving_intelligence import register_serving_intel
 from gpu_platform.application.state_store import PlatformStateStore, resolve_state_store
 from gpu_platform.application.sweeps_elastic import register_sweep_elastic_routes
 from gpu_platform.application.telemetry_anomaly import register_telemetry_anomaly_routes
+from gpu_platform.application.telemetry_ops import register_telemetry_ops_routes
 from gpu_platform.application.topology_cache import register_topology_cache_routes
 from gpu_platform.application.training_algorithms import register_training_algorithm_routes
 from gpu_platform.application.workflows_dag import register_workflow_dag_routes
@@ -861,7 +863,7 @@ def create_app(
         state_store=active_state_store,
         signing_secret=cursor_secret,
         metrics_registry=metrics_registry,
-        platform_version="3.4.0",
+        platform_version="3.5.0",
     )
     register_multimodal_and_reconciler_routes(
         app,
@@ -878,12 +880,28 @@ def create_app(
         state_store=active_state_store,
         metrics_registry=metrics_registry,
     )
+    register_telemetry_ops_routes(
+        app,
+        service.uow,
+        run,
+        token,
+        state_store=active_state_store,
+        metrics_registry=metrics_registry,
+    )
+    register_migration_and_eval_routes(
+        app,
+        service.uow,
+        run,
+        token,
+        state_store=active_state_store,
+        metrics_registry=metrics_registry,
+    )
     register_self_service_and_docs_routes(
         app,
         service.uow,
         run,
         token,
         state_store=active_state_store,
-        platform_version="3.4.0",
+        platform_version="3.5.0",
     )
     return app

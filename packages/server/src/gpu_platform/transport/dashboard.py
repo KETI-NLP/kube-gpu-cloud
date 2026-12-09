@@ -250,10 +250,22 @@ DASHBOARD_HTML = """<!DOCTYPE html>
       <button id="sampleClusterMonBtn" class="secondary">Ingest Sample Telemetry</button>
       <button id="loadIdleRadarBtn" class="secondary">Scan Idle-GPU Radar</button>
       <button id="loadAlertsBtn" class="secondary">Load Active Alerts</button>
+      <button id="nocLiveToggleBtn" class="secondary">Start Live NOC Auto-Refresh</button>
     </div>
     <div id="v34GpuGrid" style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;"></div>
     <svg id="v34SparklineSvg" viewBox="0 0 360 56" width="360" height="56" style="background:#0f172a;border:1px solid #334155;border-radius:8px;margin-bottom:8px;display:block;"></svg>
     <div class="logbox" id="v34MonitorLog">Click "Refresh Live Monitor" or "Ingest Sample Telemetry" to inspect per-GPU temperature, power, SM utilization, allocated-but-idle zombie pods, and cluster alerts.</div>
+  </section>
+
+  <section id="v35OpsMigration">
+    <h2><span>v3.5 Auto-Reaper · Daily Digest · Slurm 1-Click Migration · Model A/B Eval Harness</span><span class="mono">Autonomous Ops</span></h2>
+    <div class="row-form">
+      <button id="reapIdleBtn">Run Idle-GPU Auto-Reaper (Dry-Run)</button>
+      <button id="dailyDigestBtn" class="secondary">Generate Daily Ops Digest</button>
+      <button id="migrateSlurmBtn" class="secondary">Convert Sample Slurm sbatch</button>
+      <button id="runEvalAbBtn" class="secondary">Run A/B Model Eval Harness</button>
+    </div>
+    <div class="logbox" id="v35OpsLog">Simulate Idle-GPU Auto-Reaper, generate a Slack/Markdown Daily Cluster Ops Digest, convert Slurm #SBATCH scripts to Volcano/QuickRun specs, or benchmark two models side-by-side.</div>
   </section>
 
   <section>
@@ -986,6 +998,51 @@ async function ingestSampleClusterMon() {
 async function loadIdleRadar() { await v34ApiCall("/api/v1/cluster-monitor/idle-radar", "GET"); }
 async function loadClusterAlerts() { await v34ApiCall("/api/v1/cluster-monitor/alerts", "GET"); }
 
+let nocTimer = null;
+function toggleNocLive() {
+  if (nocTimer) {
+    clearInterval(nocTimer);
+    nocTimer = null;
+    $("nocLiveToggleBtn").textContent = "Start Live NOC Auto-Refresh";
+    return;
+  }
+  $("nocLiveToggleBtn").textContent = "Stop Live NOC Auto-Refresh (5s)";
+  refreshClusterMonitor();
+  nocTimer = setInterval(refreshClusterMonitor, 5000);
+}
+
+async function v35ApiCall(path, method, payload) {
+  const tok = $("tokenInput").value.trim();
+  if (!tok) { $("v35OpsLog").textContent = "Connect with Bearer token first."; return null; }
+  const opts = { method, headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json" } };
+  if (payload !== undefined) opts.body = JSON.stringify(payload);
+  const res = await fetch(path, opts);
+  const data = await res.json();
+  $("v35OpsLog").textContent = JSON.stringify(data, null, 2);
+  return data;
+}
+
+async function runIdleReaper() { await v35ApiCall("/api/v1/cluster-monitor/reap-idle", "POST", { force: true, dry_run: true }); }
+async function runDailyDigest() { await v35ApiCall("/api/v1/cluster-monitor/daily-digest", "POST", { dispatch: false }); }
+async function runMigrateSlurm() {
+  await v35ApiCall("/api/v1/migrate/slurm", "POST", {
+    script_text: "#!/bin/bash\\n#SBATCH --job-name=llama3-sft\\n#SBATCH --partition=gpu\\n#SBATCH --nodes=2\\n#SBATCH --gres=gpu:h100:4\\n#SBATCH --time=06:00:00\\nsrun torchrun train.py --epochs 3",
+  });
+}
+async function runEvalAb() {
+  await v35ApiCall("/api/v1/evals/runs", "POST", {
+    name: "ui-ab-eval",
+    candidates: [
+      { name: "base-8b", model: "llama-3-8b", cost_per_1k_microcredits: 60 },
+      { name: "ft-72b", model: "qwen2.5-72b-instruct:lora", cost_per_1k_microcredits: 180 },
+    ],
+    cases: [
+      { id: "c1", prompt: "Return GPU status JSON", expected: "ok", expect_json: true },
+      { id: "c2", prompt: "Explain DRA scheduling", expected: "DRA scheduling", required_keywords: ["dra"] },
+    ],
+  });
+}
+
 $("oidcLoginBtn").addEventListener("click", startOidcLogin);
 $("connectBtn").addEventListener("click", connectAndLoad);
 $("refreshMetricsBtn").addEventListener("click", loadPublicStatus);
@@ -1014,6 +1071,11 @@ $("refreshClusterMonBtn").addEventListener("click", refreshClusterMonitor);
 $("sampleClusterMonBtn").addEventListener("click", ingestSampleClusterMon);
 $("loadIdleRadarBtn").addEventListener("click", loadIdleRadar);
 $("loadAlertsBtn").addEventListener("click", loadClusterAlerts);
+$("nocLiveToggleBtn").addEventListener("click", toggleNocLive);
+$("reapIdleBtn").addEventListener("click", runIdleReaper);
+$("dailyDigestBtn").addEventListener("click", runDailyDigest);
+$("migrateSlurmBtn").addEventListener("click", runMigrateSlurm);
+$("runEvalAbBtn").addEventListener("click", runEvalAb);
 $("submitWorkloadBtn").addEventListener("click", submitWorkload);
 $("requestLeaseBtn").addEventListener("click", requestLease);
 $("loadAuditBtn").addEventListener("click", loadAuditChain);

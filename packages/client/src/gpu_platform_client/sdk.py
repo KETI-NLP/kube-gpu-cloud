@@ -743,3 +743,104 @@ class GpuCloud:
         return list(
             self._client.request("GET", "/api/v1/cluster-monitor/history").get("points") or []
         )
+
+    # --- v3.5.0 Auto-Reaper, Team Budget Caps, Daily Digest, Slurm Migration, Env Recipes & Eval Harness ---
+    def set_idle_reaper_policy(self, **policy: Any) -> dict[str, Any]:
+        return self._client.request("PUT", "/api/v1/cluster-monitor/reaper-policy", json=policy)
+
+    def reap_idle_gpus(self, *, dry_run: bool | None = None, force: bool = False) -> dict[str, Any]:
+        body: dict[str, Any] = {"force": force}
+        if dry_run is not None:
+            body["dry_run"] = dry_run
+        return self._client.request("POST", "/api/v1/cluster-monitor/reap-idle", json=body)
+
+    def daily_cluster_digest(self, *, dispatch: bool = False) -> dict[str, Any]:
+        return self._client.request(
+            "POST", "/api/v1/cluster-monitor/daily-digest", json={"dispatch": dispatch}
+        )
+
+    def set_team_budget_cap(
+        self,
+        *,
+        team_id: str,
+        monthly_limit_microcredits: int,
+        warn_pct: float = 80.0,
+        action_on_exceed: str = "block",
+    ) -> dict[str, Any]:
+        return self._client.request(
+            "PUT",
+            "/api/v1/budgets/team-caps",
+            json={
+                "team_id": team_id,
+                "monthly_limit_microcredits": monthly_limit_microcredits,
+                "warn_pct": warn_pct,
+                "action_on_exceed": action_on_exceed,
+            },
+        )
+
+    def evaluate_team_budget_cap(
+        self, *, team_id: str, estimated_cost_microcredits: int = 0
+    ) -> dict[str, Any]:
+        return self._client.request(
+            "POST",
+            "/api/v1/budgets/team-caps/evaluate",
+            json={
+                "team_id": team_id,
+                "estimated_cost_microcredits": estimated_cost_microcredits,
+            },
+        )
+
+    def migrate_slurm_script(
+        self, script_text: str, *, auto_submit: bool = False
+    ) -> dict[str, Any]:
+        return self._client.request(
+            "POST",
+            "/api/v1/migrate/slurm",
+            json={"script_text": script_text, "auto_submit": auto_submit},
+        )
+
+    def create_environment(
+        self,
+        *,
+        name: str,
+        base_image: str,
+        pip_packages: list[str] | None = None,
+        apt_packages: list[str] | None = None,
+        env_vars: dict[str, str] | None = None,
+    ) -> dict[str, Any]:
+        return self._client.request(
+            "POST",
+            "/api/v1/environments",
+            json={
+                "name": name,
+                "base_image": base_image,
+                "pip_packages": pip_packages or [],
+                "apt_packages": apt_packages or [],
+                "env_vars": env_vars or {},
+            },
+        )
+
+    def list_environments(self) -> list[dict[str, Any]]:
+        return list(self._client.request("GET", "/api/v1/environments").get("items") or [])
+
+    def run_model_eval(
+        self,
+        *,
+        name: str,
+        candidates: list[dict[str, Any]],
+        cases: list[dict[str, Any]],
+        min_quality_for_promotion: float = 0.80,
+    ) -> dict[str, Any]:
+        return self._client.request(
+            "POST",
+            "/api/v1/evals/runs",
+            json={
+                "name": name,
+                "candidates": candidates,
+                "cases": cases,
+                "min_quality_for_promotion": min_quality_for_promotion,
+            },
+        )
+
+    def list_model_evals(self) -> list[dict[str, Any]]:
+        return list(self._client.request("GET", "/api/v1/evals/runs").get("items") or [])

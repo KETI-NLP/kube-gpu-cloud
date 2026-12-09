@@ -35,7 +35,7 @@ BYPASS_RATE_LIMIT_PATHS = frozenset(
         "/api/v1/extensions/openapi.json",
     }
 )
-PLATFORM_VERSION = "3.4.0"
+PLATFORM_VERSION = "3.5.0"
 
 
 def normalize_path(path: str) -> str:
@@ -94,6 +94,10 @@ class MetricsRegistry:
         self._cluster_avg_sm_util_pct: float = 0.0
         self._cluster_power_watts: float = 0.0
         self._cluster_active_alerts: int = 0
+        self._idle_gpus_reaped_total: int = 0
+        self._team_budget_blocks_total: int = 0
+        self._slurm_migrations_total: int = 0
+        self._eval_runs_total: int = 0
         self._started_at: float = time.time()
 
     def observe_request(self, method: str, path: str, status: int, duration_s: float) -> None:
@@ -257,6 +261,22 @@ class MetricsRegistry:
             self._cluster_power_watts = round(max(0.0, float(total_power_watts)), 2)
             self._cluster_active_alerts = max(0, int(active_alerts))
 
+    def inc_idle_gpus_reaped(self, count: int = 1) -> None:
+        with self._lock:
+            self._idle_gpus_reaped_total += max(0, int(count))
+
+    def inc_team_budget_blocks(self) -> None:
+        with self._lock:
+            self._team_budget_blocks_total += 1
+
+    def inc_slurm_migrations(self) -> None:
+        with self._lock:
+            self._slurm_migrations_total += 1
+
+    def inc_eval_runs(self) -> None:
+        with self._lock:
+            self._eval_runs_total += 1
+
     def slo_snapshot(self) -> dict[str, Any]:
         with self._lock:
             total = sum(self._requests.values())
@@ -418,6 +438,18 @@ class MetricsRegistry:
                     "# HELP gpu_platform_cluster_monitor_active_alerts Active unacknowledged Cluster Monitor alerts.",
                     "# TYPE gpu_platform_cluster_monitor_active_alerts gauge",
                     f"gpu_platform_cluster_monitor_active_alerts {self._cluster_active_alerts}",
+                    "# HELP gpu_platform_idle_gpus_reaped_total Total idle zombie GPUs reclaimed by Idle-GPU Auto-Reaper.",
+                    "# TYPE gpu_platform_idle_gpus_reaped_total counter",
+                    f"gpu_platform_idle_gpus_reaped_total {self._idle_gpus_reaped_total}",
+                    "# HELP gpu_platform_team_budget_blocks_total Total submissions blocked by team monthly hard budget caps.",
+                    "# TYPE gpu_platform_team_budget_blocks_total counter",
+                    f"gpu_platform_team_budget_blocks_total {self._team_budget_blocks_total}",
+                    "# HELP gpu_platform_slurm_migrations_total Total Slurm sbatch scripts migrated via 1-click converter.",
+                    "# TYPE gpu_platform_slurm_migrations_total counter",
+                    f"gpu_platform_slurm_migrations_total {self._slurm_migrations_total}",
+                    "# HELP gpu_platform_eval_runs_total Total model and prompt A/B evaluation harness runs completed.",
+                    "# TYPE gpu_platform_eval_runs_total counter",
+                    f"gpu_platform_eval_runs_total {self._eval_runs_total}",
                     "# HELP gpu_platform_federation_routes_total Total global multi-cluster federation routing decisions.",
                     "# TYPE gpu_platform_federation_routes_total counter",
                     f"gpu_platform_federation_routes_total {self._federation_routes_total}",
@@ -849,6 +881,10 @@ def register_observability_routes(
             "allocated_but_idle_gpu_zombie_radar",
             "cluster_timeseries_history_and_alert_center",
             "ui_v34_live_cluster_monitor_svg_console",
+            "live_telemetry_collector_sse_and_idle_gpu_auto_reaper",
+            "team_monthly_hard_budget_caps_and_daily_ops_digest",
+            "slurm_sbatch_one_click_migration_and_env_recipes",
+            "model_and_prompt_ab_eval_harness_canary_gate",
         ]
         if ui_active:
             features.extend(["interactive_ui_oidc_sso", "blueprint_catalog_ui_allinone"])

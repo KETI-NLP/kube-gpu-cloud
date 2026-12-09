@@ -106,4 +106,26 @@ export class KubeGpuCloud {
   ingestClusterTelemetry(snapshot: Record<string, unknown>) {
     return this.request("POST", "/api/v1/cluster-monitor/ingest", snapshot);
   }
+
+  reapIdleGpus(dryRun = true, force = true) {
+    return this.request("POST", "/api/v1/cluster-monitor/reap-idle", {
+      dry_run: dryRun,
+      force,
+    });
+  }
+
+  dailyClusterDigest(dispatch = false) {
+    return this.request("POST", "/api/v1/cluster-monitor/daily-digest", { dispatch });
+  }
+
+  migrateSlurmScript(scriptText: string, autoSubmit = false) {
+    return this.request("POST", "/api/v1/migrate/slurm", {
+      script_text: scriptText,
+      auto_submit: autoSubmit,
+    });
+  }
+
+  runModelEval(spec: Record<string, unknown>) {
+    return this.request("POST", "/api/v1/evals/runs", spec);
+  }
 }

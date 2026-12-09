@@ -1,0 +1,85 @@
+{{- if .Values.observability.telemetryCollector.enabled }}
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: gpu-platform-telemetry-collector
+  labels:
+    {{- include "gpu-platform.labels" . | nindent 4 }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: {{ .Release.Name }}-gpu-platform-telemetry-reader
+  labels:
+    {{- include "gpu-platform.labels" . | nindent 4 }}
+rules:
+  - apiGroups: [""]
+    resources: ["nodes"]
+    verbs: ["get", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: {{ .Release.Name }}-gpu-platform-telemetry-reader
+  labels:
+    {{- include "gpu-platform.labels" . | nindent 4 }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: {{ .Release.Name }}-gpu-platform-telemetry-reader
+subjects:
+  - kind: ServiceAccount
+    name: gpu-platform-telemetry-collector
+    namespace: {{ .Release.Namespace }}
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: gpu-platform-telemetry-collector
+  labels:
+    {{- include "gpu-platform.labels" . | nindent 4 }}
+spec:
+  schedule: {{ .Values.observability.telemetryCollector.schedule | quote }}
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          labels:
+            {{- include "gpu-platform.labels" . | nindent 12 }}
+            app.kubernetes.io/component: telemetry-collector
+        spec:
+          serviceAccountName: gpu-platform-telemetry-collector
+          automountServiceAccountToken: true
+          restartPolicy: OnFailure
+          containers:
+            - name: collector
+              image: {{ include "gpu-platform.image" . | quote }}
+              imagePullPolicy: {{ .Values.image.pullPolicy }}
+              command: ["python", "-m", "gpu_platform.entrypoints.telemetry_collector"]
+              env:
+                - name: GPU_PLATFORM_URL
+                  value: {{ .Values.observability.telemetryCollector.apiUrl | default (printf "https://gpu-platform-api:%v" .Values.controlPlane.api.port) | quote }}
+                - name: GPU_PLATFORM_DCGM_EXPORTER_URL
+                  value: {{ .Values.observability.telemetryCollector.dcgmExporterUrl | quote }}
+                - name: GPU_PLATFORM_VERIFY_TLS
+                  value: {{ .Values.observability.telemetryCollector.verifyTls | quote }}
+                - name: GPU_PLATFORM_API_KEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: {{ .Values.observability.telemetryCollector.apiKeySecret | quote }}
+                      key: {{ .Values.observability.telemetryCollector.apiKeySecretKey | quote }}
+              securityContext:
+                allowPrivilegeEscalation: false
+                runAsNonRoot: true
+                readOnlyRootFilesystem: true
+              resources:
+                requests:
+                  cpu: 25m
+                  memory: 64Mi
+                limits:
+                  cpu: 200m
+                  memory: 256Mi
+{{- end }}

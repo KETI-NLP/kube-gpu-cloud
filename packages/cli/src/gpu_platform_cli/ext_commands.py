@@ -166,6 +166,18 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
         no_args_is_help=True,
         help="Inspect live cluster nodes, per-GPU telemetry, allocated-but-idle GPU radar & alerts.",
     )
+    env_app = typer.Typer(
+        no_args_is_help=True,
+        help="Manage deterministic ML Environment Recipes (Dockerfile + Rootless Kaniko Jobs).",
+    )
+    evals_app = typer.Typer(
+        no_args_is_help=True,
+        help="Run A/B model and prompt evaluation harnesses with Canary promotion gates.",
+    )
+    budgets_app = typer.Typer(
+        no_args_is_help=True,
+        help="Configure and evaluate team/project monthly hard GPU credit budget caps.",
+    )
 
     app.add_typer(keys_app, name="keys")
     app.add_typer(blueprints_app, name="blueprints")
@@ -198,6 +210,9 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
     app.add_typer(guard_app, name="guardrails")
     app.add_typer(lineage_app, name="lineage")
     app.add_typer(cron_app, name="cronjobs")
+    app.add_typer(env_app, name="env")
+    app.add_typer(evals_app, name="evals")
+    app.add_typer(budgets_app, name="budgets")
     app.add_typer(cap_app, name="capacity")
     app.add_typer(dr_app, name="dr")
     app.add_typer(rec_app, name="reconciler")
@@ -1596,3 +1611,98 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
     def mon_ack(ctx: typer.Context, alert_id: str):
         with connection(ctx) as client:
             emit(client.request("POST", f"/api/v1/cluster-monitor/alerts/{alert_id}/ack", json={}))
+
+    # --- v3.5.0 Auto-Reaper, Digest, Slurm Migration, Env Recipes, Evals & Team Budgets ---
+    @mon_app.command("reap-idle")
+    def mon_reap_idle(
+        ctx: typer.Context,
+        dry_run: Annotated[bool, typer.Option("--dry-run/--execute")] = True,
+        force: Annotated[bool, typer.Option("--force")] = True,
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "POST",
+                    "/api/v1/cluster-monitor/reap-idle",
+                    json={"dry_run": dry_run, "force": force},
+                )
+            )
+
+    @mon_app.command("digest")
+    def mon_digest(
+        ctx: typer.Context,
+        dispatch: Annotated[bool, typer.Option("--dispatch")] = False,
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "POST", "/api/v1/cluster-monitor/daily-digest", json={"dispatch": dispatch}
+                )
+            )
+
+    @app.command("import-slurm")
+    def import_slurm_cmd(
+        ctx: typer.Context,
+        script_file: Annotated[Path, typer.Argument(help="Path to Slurm .sh sbatch script.")],
+        auto_submit: Annotated[bool, typer.Option("--submit")] = False,
+    ):
+        text = script_file.read_text(encoding="utf-8")
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "POST",
+                    "/api/v1/migrate/slurm",
+                    json={"script_text": text, "auto_submit": auto_submit},
+                )
+            )
+
+    @env_app.command("create")
+    def env_create(
+        ctx: typer.Context,
+        name: Annotated[str, typer.Option()],
+        base_image: Annotated[str, typer.Option()],
+        pip: Annotated[list[str] | None, typer.Option("--pip")] = None,
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "POST",
+                    "/api/v1/environments",
+                    json={"name": name, "base_image": base_image, "pip_packages": pip or []},
+                )
+            )
+
+    @env_app.command("list")
+    def env_list(ctx: typer.Context):
+        with connection(ctx) as client:
+            emit(client.request("GET", "/api/v1/environments"))
+
+    @evals_app.command("list")
+    def evals_list(ctx: typer.Context):
+        with connection(ctx) as client:
+            emit(client.request("GET", "/api/v1/evals/runs"))
+
+    @budgets_app.command("set-cap")
+    def budgets_set_cap(
+        ctx: typer.Context,
+        team_id: Annotated[str, typer.Option()],
+        monthly_limit: Annotated[int, typer.Option()],
+        action: Annotated[str, typer.Option()] = "block",
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "PUT",
+                    "/api/v1/budgets/team-caps",
+                    json={
+                        "team_id": team_id,
+                        "monthly_limit_microcredits": monthly_limit,
+                        "action_on_exceed": action,
+                    },
+                )
+            )
+
+    @budgets_app.command("list")
+    def budgets_list(ctx: typer.Context):
+        with connection(ctx) as client:
+            emit(client.request("GET", "/api/v1/budgets/team-caps"))

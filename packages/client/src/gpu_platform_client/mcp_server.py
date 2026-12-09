@@ -377,6 +377,55 @@ MCP_TOOLS: list[dict[str, Any]] = [
             "properties": {"status": {"type": "string"}},
         },
     },
+    {
+        "name": "gpu_reap_idle_gpus",
+        "description": "Evaluate or execute the Idle-GPU Auto-Reaper policy to reclaim zombie allocated GPUs.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "dry_run": {"type": "boolean", "default": True},
+                "force": {"type": "boolean", "default": True},
+            },
+        },
+    },
+    {
+        "name": "gpu_migrate_slurm",
+        "description": "Convert a Slurm #SBATCH script into Kube GPU Cloud Partition/Volcano/QuickRun specs with cost estimate.",
+        "inputSchema": {
+            "type": "object",
+            "required": ["script_text"],
+            "properties": {
+                "script_text": {"type": "string"},
+                "auto_submit": {"type": "boolean", "default": False},
+            },
+        },
+    },
+    {
+        "name": "gpu_create_environment",
+        "description": "Create or cache-reuse a deterministic ML Environment Recipe (Dockerfile + Rootless Kaniko Job manifest).",
+        "inputSchema": {
+            "type": "object",
+            "required": ["name", "base_image"],
+            "properties": {
+                "name": {"type": "string"},
+                "base_image": {"type": "string"},
+                "pip_packages": {"type": "array", "items": {"type": "string"}},
+            },
+        },
+    },
+    {
+        "name": "gpu_run_model_eval",
+        "description": "Run an A/B model and prompt evaluation harness with quality/JSON/latency/cost leaderboard and Canary promotion gate.",
+        "inputSchema": {
+            "type": "object",
+            "required": ["name", "candidates", "cases"],
+            "properties": {
+                "name": {"type": "string"},
+                "candidates": {"type": "array", "items": {"type": "object"}},
+                "cases": {"type": "array", "items": {"type": "object"}},
+            },
+        },
+    },
 ]
 
 
@@ -515,6 +564,28 @@ class GpuCloudMcpServer:
                     status=str(arguments["status"]) if arguments.get("status") else None
                 )
             }
+        if name == "gpu_reap_idle_gpus":
+            return self._sdk.reap_idle_gpus(
+                dry_run=bool(arguments.get("dry_run", True)),
+                force=bool(arguments.get("force", True)),
+            )
+        if name == "gpu_migrate_slurm":
+            return self._sdk.migrate_slurm_script(
+                str(arguments["script_text"]),
+                auto_submit=bool(arguments.get("auto_submit", False)),
+            )
+        if name == "gpu_create_environment":
+            return self._sdk.create_environment(
+                name=str(arguments["name"]),
+                base_image=str(arguments["base_image"]),
+                pip_packages=list(arguments.get("pip_packages") or []),
+            )
+        if name == "gpu_run_model_eval":
+            return self._sdk.run_model_eval(
+                name=str(arguments["name"]),
+                candidates=list(arguments.get("candidates") or []),
+                cases=list(arguments.get("cases") or []),
+            )
         raise ValueError(f"Unknown MCP tool '{name}'")
 
     def handle_request(self, message: dict[str, Any]) -> dict[str, Any] | None:
@@ -531,7 +602,7 @@ class GpuCloudMcpServer:
                 "result": {
                     "protocolVersion": MCP_PROTOCOL_VERSION,
                     "capabilities": {"tools": {}},
-                    "serverInfo": {"name": "kube-gpu-cloud-mcp", "version": "3.4.0"},
+                    "serverInfo": {"name": "kube-gpu-cloud-mcp", "version": "3.5.0"},
                 },
             }
         if method == "tools/list":
