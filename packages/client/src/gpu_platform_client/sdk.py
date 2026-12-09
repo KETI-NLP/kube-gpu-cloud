@@ -702,3 +702,44 @@ class GpuCloud:
         if now_iso:
             body["now_iso"] = now_iso
         return self._client.request("POST", "/api/v1/reconciler/run-once", json=body)
+
+    # --- v3.4.0 Live Cluster Monitor, Idle-GPU Radar & Alert Center ---
+    def ingest_cluster_telemetry(self, snapshot: dict[str, Any]) -> dict[str, Any]:
+        return self._client.request("POST", "/api/v1/cluster-monitor/ingest", json=snapshot)
+
+    def cluster_monitor_overview(self) -> dict[str, Any]:
+        return self._client.request("GET", "/api/v1/cluster-monitor/overview")
+
+    def cluster_monitor_nodes(self) -> list[dict[str, Any]]:
+        return list(self._client.request("GET", "/api/v1/cluster-monitor/nodes").get("items") or [])
+
+    def cluster_monitor_gpus(self) -> list[dict[str, Any]]:
+        return list(self._client.request("GET", "/api/v1/cluster-monitor/gpus").get("items") or [])
+
+    def cluster_idle_radar(
+        self, *, max_sm_util_pct: float = 5.0, min_idle_minutes: float = 15.0
+    ) -> dict[str, Any]:
+        return self._client.request(
+            "GET",
+            "/api/v1/cluster-monitor/idle-radar",
+            params={"max_sm_util_pct": max_sm_util_pct, "min_idle_minutes": min_idle_minutes},
+        )
+
+    def cluster_monitor_alerts(self, *, status: str | None = None) -> list[dict[str, Any]]:
+        params = {"status": status} if status else None
+        return list(
+            self._client.request("GET", "/api/v1/cluster-monitor/alerts", params=params).get(
+                "items"
+            )
+            or []
+        )
+
+    def ack_cluster_alert(self, alert_id: str) -> dict[str, Any]:
+        return self._client.request(
+            "POST", f"/api/v1/cluster-monitor/alerts/{alert_id}/ack", json={}
+        )
+
+    def cluster_monitor_history(self) -> list[dict[str, Any]]:
+        return list(
+            self._client.request("GET", "/api/v1/cluster-monitor/history").get("points") or []
+        )

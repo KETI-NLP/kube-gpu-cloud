@@ -238,13 +238,24 @@ def register_gpu_health_routes(app, uow_factory, run, token_parser) -> None:
     ):
         """Operator-only DCGM XID/ECC/thermal health evaluation endpoint."""
         credential = token_parser(authorization)
+        if (
+            credential.startswith("gp_sk_")
+            and getattr(app.state, "api_key_store", None) is not None
+        ):
+            rec = app.state.api_key_store.verify(credential, required_scope="ops:admin")
+            if rec is None:
+                return JSONResponse(
+                    {"error": {"code": "Forbidden", "message": "ops:admin scope required"}},
+                    status_code=403,
+                )
+        else:
 
-        def _auth() -> None:
-            with uow_factory() as u:
-                actor = u.identity.authenticate(hashlib.sha256(credential.encode()).hexdigest())
-                u.identity.require_admin(actor)
+            def _auth() -> None:
+                with uow_factory() as u:
+                    actor = u.identity.authenticate(hashlib.sha256(credential.encode()).hexdigest())
+                    u.identity.require_admin(actor)
 
-        run(_auth)
+            run(_auth)
         try:
             body = await request.json()
         except Exception:

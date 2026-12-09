@@ -138,10 +138,11 @@ gpuctl access lease ...       # 단기 범위 한정 클러스터 접근 리스(
 
 ---
 
-## `v2.3` – `v3.3` 확장 CLI 명령 요약
+## `v2.3` – `v3.4` 확장 CLI 명령 요약
 
 | 명령 그룹 | 대표 사용 예시 | 설명 |
 |---|---|---|
+| **라이브 클러스터 모니터링 (`v3.4`)** | `gpuctl monitor overview` · `gpuctl monitor nodes`<br>`gpuctl monitor gpus` · `gpuctl monitor idle-radar`<br>`gpuctl monitor alerts` · `gpuctl monitor ack <alert_id>` | 실시간 노드·GPU 상태, 할당-유휴 좀비 GPU 레이더, 내장 경보 조회 및 확인(Ack) |
 | **멀티 컨텍스트 & 모니터** | `gpuctl context add lab --url https://...`<br>`gpuctl context use lab`<br>`gpuctl top` | 다중 클러스터 프로파일 전환(`~/.gpuctl/contexts.json`, `0600`) 및 실시간 상태 요약 |
 | **1-Click 실행 & 모델 서빙** | `gpuctl run --gpus 2 -- python train.py`<br>`gpuctl run --clone <run_id> --gpus 4`<br>`gpuctl deploy hf://Qwen/Qwen2.5-72B-Instruct` | `.gpignore`·환경캐시 기반 즉시 실행/복제 및 Hugging Face 자동 FP8/TP 서빙 배포 |
 | **스토리지·시크릿·진단** | `gpuctl volumes create --name hf-cache --size-gib 500`<br>`gpuctl secrets set HF_TOKEN --value hf_...`<br>`gpuctl diagnose --logs-file err.log` | RWX 공유 볼륨/스냅샷, 암호화 시크릿 금고(자동 마스킹), OOM/XID/NCCL 실패 자동 진단 |

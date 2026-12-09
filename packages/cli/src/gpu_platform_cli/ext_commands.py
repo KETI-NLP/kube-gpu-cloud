@@ -162,6 +162,10 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
         no_args_is_help=True,
         help="Invoke multimodal audio transcription (Whisper) and image generation (Flux/SDXL).",
     )
+    mon_app = typer.Typer(
+        no_args_is_help=True,
+        help="Inspect live cluster nodes, per-GPU telemetry, allocated-but-idle GPU radar & alerts.",
+    )
 
     app.add_typer(keys_app, name="keys")
     app.add_typer(blueprints_app, name="blueprints")
@@ -198,6 +202,7 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
     app.add_typer(dr_app, name="dr")
     app.add_typer(rec_app, name="reconciler")
     app.add_typer(mm_app, name="multimodal")
+    app.add_typer(mon_app, name="monitor")
 
     @app.command(
         "doctor", help="Diagnose API connectivity, TLS, auth/scopes, storage backend, and SLO."
@@ -1546,3 +1551,48 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
                     json={"prompt": prompt, "model": model, "size": size},
                 )
             )
+
+    # --- v3.4.0 Live Cluster Monitor CLI (`gpuctl monitor`) ---
+    @mon_app.command("overview")
+    def mon_overview(ctx: typer.Context):
+        with connection(ctx) as client:
+            emit(client.request("GET", "/api/v1/cluster-monitor/overview"))
+
+    @mon_app.command("nodes")
+    def mon_nodes(ctx: typer.Context):
+        with connection(ctx) as client:
+            emit(client.request("GET", "/api/v1/cluster-monitor/nodes"))
+
+    @mon_app.command("gpus")
+    def mon_gpus(ctx: typer.Context):
+        with connection(ctx) as client:
+            emit(client.request("GET", "/api/v1/cluster-monitor/gpus"))
+
+    @mon_app.command("idle-radar")
+    def mon_idle_radar(
+        ctx: typer.Context,
+        max_sm: Annotated[float, typer.Option("--max-sm")] = 5.0,
+        min_idle_minutes: Annotated[float, typer.Option("--min-idle-minutes")] = 15.0,
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "GET",
+                    "/api/v1/cluster-monitor/idle-radar",
+                    params={"max_sm_util_pct": max_sm, "min_idle_minutes": min_idle_minutes},
+                )
+            )
+
+    @mon_app.command("alerts")
+    def mon_alerts(
+        ctx: typer.Context,
+        status: Annotated[str | None, typer.Option()] = None,
+    ):
+        with connection(ctx) as client:
+            params = {"status": status} if status else None
+            emit(client.request("GET", "/api/v1/cluster-monitor/alerts", params=params))
+
+    @mon_app.command("ack")
+    def mon_ack(ctx: typer.Context, alert_id: str):
+        with connection(ctx) as client:
+            emit(client.request("POST", f"/api/v1/cluster-monitor/alerts/{alert_id}/ack", json={}))

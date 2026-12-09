@@ -236,6 +236,16 @@ def register_topology_cache_routes(
 
     def _auth(authorization: str | None) -> str:
         credential = token_parser(authorization)
+        if (
+            credential.startswith("gp_sk_")
+            and getattr(app.state, "api_key_store", None) is not None
+        ):
+            from gpu_platform.domain.models import Problem
+
+            rec = app.state.api_key_store.verify(credential, required_scope="fleet:read")
+            if rec is None:
+                raise Problem("Forbidden", 403, "fleet:read API key scope required")
+            return str(rec.tenant_id)
 
         def _check() -> str:
             with uow_factory() as u:

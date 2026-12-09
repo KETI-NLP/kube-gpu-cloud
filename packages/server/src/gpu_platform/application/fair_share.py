@@ -361,9 +361,20 @@ def register_fair_share_routes(app, uow_factory, run, token_parser) -> None:
         credential = token_parser(authorization)
 
         def _load() -> dict[str, Any]:
-            with uow_factory() as u:
-                actor = u.identity.authenticate(hashlib.sha256(credential.encode()).hexdigest())
-                tid = actor.tenant_id
+            if (
+                credential.startswith("gp_sk_")
+                and getattr(app.state, "api_key_store", None) is not None
+            ):
+                from gpu_platform.domain.models import Problem
+
+                rec = app.state.api_key_store.verify(credential, required_scope="billing:read")
+                if rec is None:
+                    raise Problem("Forbidden", 403, "billing:read API key scope required")
+                tid = UUID(str(rec.tenant_id))
+            else:
+                with uow_factory() as u:
+                    actor = u.identity.authenticate(hashlib.sha256(credential.encode()).hexdigest())
+                    tid = actor.tenant_id
             share = compute_fair_share(uow_factory, tenant_id=tid)
             alerts = evaluate_budget_alerts(uow_factory, tenant_id=tid)
             return {**share, "budget_alerts": alerts}

@@ -25,6 +25,7 @@ from gpu_platform.application.bottleneck_profiler import register_bottleneck_pro
 from gpu_platform.application.calendar_reservations import register_calendar_reservation_routes
 from gpu_platform.application.chaos_carbon import register_chaos_carbon_routes
 from gpu_platform.application.chatops_federation import register_chatops_federation_routes
+from gpu_platform.application.cluster_monitor import register_cluster_monitor_routes
 from gpu_platform.application.cluster_optimizer import register_cluster_optimizer_routes
 from gpu_platform.application.cluster_sessions import validate_cluster_signers
 from gpu_platform.application.compliance_netpol import register_compliance_netpol_routes
@@ -860,7 +861,7 @@ def create_app(
         state_store=active_state_store,
         signing_secret=cursor_secret,
         metrics_registry=metrics_registry,
-        platform_version="3.3.0",
+        platform_version="3.4.0",
     )
     register_multimodal_and_reconciler_routes(
         app,
@@ -869,12 +870,20 @@ def create_app(
         token,
         metrics_registry=metrics_registry,
     )
+    register_cluster_monitor_routes(
+        app,
+        service.uow,
+        run,
+        token,
+        state_store=active_state_store,
+        metrics_registry=metrics_registry,
+    )
     register_self_service_and_docs_routes(
         app,
         service.uow,
         run,
         token,
         state_store=active_state_store,
-        platform_version="3.3.0",
+        platform_version="3.4.0",
     )
     return app

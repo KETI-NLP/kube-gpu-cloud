@@ -353,6 +353,30 @@ MCP_TOOLS: list[dict[str, Any]] = [
             },
         },
     },
+    {
+        "name": "gpu_cluster_monitor_overview",
+        "description": "Inspect live cluster GPU overview (ready nodes, allocated/free GPUs, avg SM util, temperature, power kW, active alerts).",
+        "inputSchema": {"type": "object", "properties": {}},
+    },
+    {
+        "name": "gpu_idle_gpu_radar",
+        "description": "Scan for allocated-but-idle zombie GPUs wasting cluster capacity and microcredits per hour.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "max_sm_util_pct": {"type": "number", "default": 5.0},
+                "min_idle_minutes": {"type": "number", "default": 15.0},
+            },
+        },
+    },
+    {
+        "name": "gpu_cluster_alerts",
+        "description": "List active or acknowledged GPU cluster monitoring alerts (XID, ECC, HighTemp, IdleWaste, NodeNotReady).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"status": {"type": "string"}},
+        },
+    },
 ]
 
 
@@ -478,6 +502,19 @@ class GpuCloudMcpServer:
                 model=str(arguments.get("model", "flux-1-schnell")),
                 size=str(arguments.get("size", "1024x1024")),
             )
+        if name == "gpu_cluster_monitor_overview":
+            return self._sdk.cluster_monitor_overview()
+        if name == "gpu_idle_gpu_radar":
+            return self._sdk.cluster_idle_radar(
+                max_sm_util_pct=float(arguments.get("max_sm_util_pct", 5.0)),
+                min_idle_minutes=float(arguments.get("min_idle_minutes", 15.0)),
+            )
+        if name == "gpu_cluster_alerts":
+            return {
+                "items": self._sdk.cluster_monitor_alerts(
+                    status=str(arguments["status"]) if arguments.get("status") else None
+                )
+            }
         raise ValueError(f"Unknown MCP tool '{name}'")
 
     def handle_request(self, message: dict[str, Any]) -> dict[str, Any] | None:
@@ -494,7 +531,7 @@ class GpuCloudMcpServer:
                 "result": {
                     "protocolVersion": MCP_PROTOCOL_VERSION,
                     "capabilities": {"tools": {}},
-                    "serverInfo": {"name": "kube-gpu-cloud-mcp", "version": "3.3.0"},
+                    "serverInfo": {"name": "kube-gpu-cloud-mcp", "version": "3.4.0"},
                 },
             }
         if method == "tools/list":

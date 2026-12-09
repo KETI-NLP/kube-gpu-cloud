@@ -35,7 +35,7 @@ BYPASS_RATE_LIMIT_PATHS = frozenset(
         "/api/v1/extensions/openapi.json",
     }
 )
-PLATFORM_VERSION = "3.3.0"
+PLATFORM_VERSION = "3.4.0"
 
 
 def normalize_path(path: str) -> str:
@@ -89,6 +89,11 @@ class MetricsRegistry:
         self._cronjob_triggers_total: int = 0
         self._multimodal_requests_total: int = 0
         self._reconciler_cycles_total: int = 0
+        self._cluster_gpus_total: int = 0
+        self._cluster_gpus_allocated: int = 0
+        self._cluster_avg_sm_util_pct: float = 0.0
+        self._cluster_power_watts: float = 0.0
+        self._cluster_active_alerts: int = 0
         self._started_at: float = time.time()
 
     def observe_request(self, method: str, path: str, status: int, duration_s: float) -> None:
@@ -236,6 +241,22 @@ class MetricsRegistry:
         with self._lock:
             self._reconciler_cycles_total += 1
 
+    def set_cluster_monitor_gauges(
+        self,
+        *,
+        total_gpus: int,
+        allocated_gpus: int,
+        avg_sm_util_pct: float,
+        total_power_watts: float,
+        active_alerts: int,
+    ) -> None:
+        with self._lock:
+            self._cluster_gpus_total = max(0, int(total_gpus))
+            self._cluster_gpus_allocated = max(0, int(allocated_gpus))
+            self._cluster_avg_sm_util_pct = round(max(0.0, float(avg_sm_util_pct)), 2)
+            self._cluster_power_watts = round(max(0.0, float(total_power_watts)), 2)
+            self._cluster_active_alerts = max(0, int(active_alerts))
+
     def slo_snapshot(self) -> dict[str, Any]:
         with self._lock:
             total = sum(self._requests.values())
@@ -382,6 +403,21 @@ class MetricsRegistry:
                     "# HELP gpu_platform_reconciler_cycles_total Total autonomous background reconciler cycles completed.",
                     "# TYPE gpu_platform_reconciler_cycles_total counter",
                     f"gpu_platform_reconciler_cycles_total {self._reconciler_cycles_total}",
+                    "# HELP gpu_platform_cluster_monitor_gpus_total Total physical GPUs observed by Cluster Monitor.",
+                    "# TYPE gpu_platform_cluster_monitor_gpus_total gauge",
+                    f"gpu_platform_cluster_monitor_gpus_total {self._cluster_gpus_total}",
+                    "# HELP gpu_platform_cluster_monitor_gpus_allocated Currently allocated GPUs observed by Cluster Monitor.",
+                    "# TYPE gpu_platform_cluster_monitor_gpus_allocated gauge",
+                    f"gpu_platform_cluster_monitor_gpus_allocated {self._cluster_gpus_allocated}",
+                    "# HELP gpu_platform_cluster_monitor_avg_sm_util_pct Average SM GPU utilization percent across cluster.",
+                    "# TYPE gpu_platform_cluster_monitor_avg_sm_util_pct gauge",
+                    f"gpu_platform_cluster_monitor_avg_sm_util_pct {self._cluster_avg_sm_util_pct}",
+                    "# HELP gpu_platform_cluster_monitor_power_watts Total GPU power draw in watts across cluster.",
+                    "# TYPE gpu_platform_cluster_monitor_power_watts gauge",
+                    f"gpu_platform_cluster_monitor_power_watts {self._cluster_power_watts}",
+                    "# HELP gpu_platform_cluster_monitor_active_alerts Active unacknowledged Cluster Monitor alerts.",
+                    "# TYPE gpu_platform_cluster_monitor_active_alerts gauge",
+                    f"gpu_platform_cluster_monitor_active_alerts {self._cluster_active_alerts}",
                     "# HELP gpu_platform_federation_routes_total Total global multi-cluster federation routing decisions.",
                     "# TYPE gpu_platform_federation_routes_total counter",
                     f"gpu_platform_federation_routes_total {self._federation_routes_total}",
@@ -809,6 +845,10 @@ def register_observability_routes(
             "multimodal_audio_whisper_and_image_flux_gateway",
             "autonomous_background_reconciler_daemon",
             "enterprise_grafana_v3_observability_and_cross_tenant_hardening",
+            "live_cluster_node_gpu_monitor_and_k8s_poller",
+            "allocated_but_idle_gpu_zombie_radar",
+            "cluster_timeseries_history_and_alert_center",
+            "ui_v34_live_cluster_monitor_svg_console",
         ]
         if ui_active:
             features.extend(["interactive_ui_oidc_sso", "blueprint_catalog_ui_allinone"])

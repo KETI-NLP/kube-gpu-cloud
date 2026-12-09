@@ -182,6 +182,15 @@ def pack_gpu_slices(physical_gpus: int, requested_shares: list[float]) -> dict[s
 def register_mig_routes(app, uow_factory, run, token_parser, *, metrics_registry=None) -> None:
     def _auth(authorization: str | None) -> None:
         credential = token_parser(authorization)
+        if (
+            credential.startswith("gp_sk_")
+            and getattr(app.state, "api_key_store", None) is not None
+        ):
+            from gpu_platform.domain.models import Problem
+
+            if app.state.api_key_store.verify(credential, required_scope="fleet:read") is None:
+                raise Problem("Forbidden", 403, "fleet:read API key scope required")
+            return
 
         def _check() -> None:
             with uow_factory() as u:

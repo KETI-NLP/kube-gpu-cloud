@@ -185,6 +185,15 @@ def register_autopilot_routes(
 
     def _require_admin(authorization: str | None) -> None:
         credential = token_parser(authorization)
+        if (
+            credential.startswith("gp_sk_")
+            and getattr(app.state, "api_key_store", None) is not None
+        ):
+            from gpu_platform.domain.models import Problem
+
+            if app.state.api_key_store.verify(credential, required_scope="ops:admin") is None:
+                raise Problem("Forbidden", 403, "ops:admin API key scope required")
+            return
 
         def _check() -> None:
             with uow_factory() as u:

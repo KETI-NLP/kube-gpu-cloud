@@ -243,6 +243,19 @@ DASHBOARD_HTML = """<!DOCTYPE html>
     <div class="logbox" id="v32GovLog">Compare On-Prem Buy vs Cloud Burst Break-Even ROI, test Agent Tool-Call HITL/Deny guardrails, or export a signed tenant DR snapshot.</div>
   </section>
 
+  <section id="v34ClusterMonitor">
+    <h2><span>v3.4 Live Cluster Monitor · Node &amp; GPU Heatmap · Idle-GPU Radar · Alert Center</span><span class="mono" id="v34ClusterKpi">No snapshot yet</span></h2>
+    <div class="row-form">
+      <button id="refreshClusterMonBtn">Refresh Live Monitor</button>
+      <button id="sampleClusterMonBtn" class="secondary">Ingest Sample Telemetry</button>
+      <button id="loadIdleRadarBtn" class="secondary">Scan Idle-GPU Radar</button>
+      <button id="loadAlertsBtn" class="secondary">Load Active Alerts</button>
+    </div>
+    <div id="v34GpuGrid" style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;"></div>
+    <svg id="v34SparklineSvg" viewBox="0 0 360 56" width="360" height="56" style="background:#0f172a;border:1px solid #334155;border-radius:8px;margin-bottom:8px;display:block;"></svg>
+    <div class="logbox" id="v34MonitorLog">Click "Refresh Live Monitor" or "Ingest Sample Telemetry" to inspect per-GPU temperature, power, SM utilization, allocated-but-idle zombie pods, and cluster alerts.</div>
+  </section>
+
   <section>
     <h2><span>Operator Tamper-Evident Audit Chain (/api/v1/audit/export)</span><span class="mono" id="auditHeadText">Operator only</span></h2>
     <div class="row-form">
@@ -908,6 +921,71 @@ async function runExportDr() {
   await v32ApiCall("/api/v1/dr/export", "POST", {});
 }
 
+async function v34ApiCall(path, method, payload) {
+  const tok = $("tokenInput").value.trim();
+  if (!tok) { $("v34MonitorLog").textContent = "Connect with Bearer token first."; return null; }
+  const opts = { method, headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json" } };
+  if (payload !== undefined) opts.body = JSON.stringify(payload);
+  const res = await fetch(path, opts);
+  const data = await res.json();
+  $("v34MonitorLog").textContent = JSON.stringify(data, null, 2);
+  return data;
+}
+
+function renderV34Heatmap(gpus) {
+  const grid = $("v34GpuGrid");
+  grid.innerHTML = "";
+  const colors = { Healthy: "#064e3b", IdleWarning: "#78350f", ThermalWarning: "#7c2d12", CriticalFault: "#7f1d1d", IdleFree: "#1e293b" };
+  for (const g of gpus || []) {
+    const card = document.createElement("div");
+    const bg = colors[g.health_state] || "#1e293b";
+    card.style.cssText = `padding:8px 10px;border:1px solid #334155;border-radius:8px;background:${bg};font-size:12px;`;
+    card.textContent = `${g.node}/gpu-${g.gpu_index} [${g.health_state}] SM:${g.sm_util_pct}% ${g.temp_c}C ${g.power_w}W`;
+    grid.appendChild(card);
+  }
+}
+
+function renderV34Sparkline(points) {
+  const svg = $("v34SparklineSvg");
+  if (!svg || !points || points.length === 0) return;
+  const coords = points.map((pt, i) => {
+    const x = points.length === 1 ? 180 : Math.round((i / (points.length - 1)) * 340) + 10;
+    const y = Math.round(50 - (Math.min(100, Math.max(0, Number(pt.avg_sm_util_pct || 0))) / 100) * 44);
+    return `${x},${y}`;
+  }).join(" ");
+  svg.innerHTML = `<polyline fill="none" stroke="#38bdf8" stroke-width="2" points="${coords}" />`;
+}
+
+async function refreshClusterMonitor() {
+  const ov = await v34ApiCall("/api/v1/cluster-monitor/overview", "GET");
+  if (!ov) return;
+  $("v34ClusterKpi").textContent = `Nodes:${ov.ready_nodes}/${ov.total_nodes} · GPUs:${ov.allocated_gpus}/${ov.total_gpus} · SM:${ov.avg_sm_util_pct}% · ${ov.total_power_kw}kW · Alerts:${ov.active_alerts_count}`;
+  const gpus = await v34ApiCall("/api/v1/cluster-monitor/gpus", "GET");
+  if (gpus && gpus.items) renderV34Heatmap(gpus.items);
+  const hist = await v34ApiCall("/api/v1/cluster-monitor/history", "GET");
+  if (hist && hist.points) renderV34Sparkline(hist.points);
+}
+
+async function ingestSampleClusterMon() {
+  await v34ApiCall("/api/v1/cluster-monitor/ingest", "POST", {
+    pending_queue_depth: 2,
+    nodes: [
+      {
+        node: "gpu-h100-01", ready: true, cpu_util_pct: 52, ram_util_pct: 64,
+        gpus: [
+          { gpu_index: 0, gpu_sku: "NVIDIA-H100-80GB", temp_c: 64, power_w: 480, sm_util_pct: 91, vram_used_gib: 68, allocated: true, pod_name: "train-70b-0", team: "nlp" },
+          { gpu_index: 1, gpu_sku: "NVIDIA-H100-80GB", temp_c: 41, power_w: 85, sm_util_pct: 1.5, vram_used_gib: 24, allocated: true, idle_minutes: 45, pod_name: "jupyter-zombie", team: "vision" },
+          { gpu_index: 2, gpu_sku: "NVIDIA-H100-80GB", temp_c: 34, power_w: 65, sm_util_pct: 0, vram_used_gib: 0, allocated: false },
+        ],
+      },
+    ],
+  });
+  await refreshClusterMonitor();
+}
+
+async function loadIdleRadar() { await v34ApiCall("/api/v1/cluster-monitor/idle-radar", "GET"); }
+async function loadClusterAlerts() { await v34ApiCall("/api/v1/cluster-monitor/alerts", "GET"); }
+
 $("oidcLoginBtn").addEventListener("click", startOidcLogin);
 $("connectBtn").addEventListener("click", connectAndLoad);
 $("refreshMetricsBtn").addEventListener("click", loadPublicStatus);
@@ -932,6 +1010,10 @@ $("diagOomBtn").addEventListener("click", runDiagSample);
 $("calcRoiBtn").addEventListener("click", runCalcRoi);
 $("evalToolBtn").addEventListener("click", runEvalTool);
 $("exportDrBtn").addEventListener("click", runExportDr);
+$("refreshClusterMonBtn").addEventListener("click", refreshClusterMonitor);
+$("sampleClusterMonBtn").addEventListener("click", ingestSampleClusterMon);
+$("loadIdleRadarBtn").addEventListener("click", loadIdleRadar);
+$("loadAlertsBtn").addEventListener("click", loadClusterAlerts);
 $("submitWorkloadBtn").addEventListener("click", submitWorkload);
 $("requestLeaseBtn").addEventListener("click", requestLease);
 $("loadAuditBtn").addEventListener("click", loadAuditChain);

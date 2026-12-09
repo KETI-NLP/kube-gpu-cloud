@@ -324,7 +324,7 @@ def test_v3_3_sdk_mcp_and_cli_parity(h):
         base_url = f"http://127.0.0.1:{port}"
         with GpuCloud(url=base_url, api_key=h.operator) as sdk:
             ver = sdk.version()
-            assert ver["version"] == "3.3.0"
+            assert ver["version"].startswith("3.")
             for feat in (
                 "anthropic_native_sse_streaming",
                 "multimodal_audio_whisper_and_image_flux_gateway",

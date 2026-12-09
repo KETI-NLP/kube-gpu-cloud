@@ -90,4 +90,20 @@ export class KubeGpuCloud {
   planCapacityRoi(spec: Record<string, unknown>) {
     return this.request("POST", "/api/v1/capacity/roi-plan", spec);
   }
+
+  clusterMonitorOverview() {
+    return this.request("GET", "/api/v1/cluster-monitor/overview");
+  }
+
+  clusterIdleRadar() {
+    return this.request("GET", "/api/v1/cluster-monitor/idle-radar");
+  }
+
+  clusterMonitorAlerts() {
+    return this.request("GET", "/api/v1/cluster-monitor/alerts");
+  }
+
+  ingestClusterTelemetry(snapshot: Record<string, unknown>) {
+    return this.request("POST", "/api/v1/cluster-monitor/ingest", snapshot);
+  }
 }

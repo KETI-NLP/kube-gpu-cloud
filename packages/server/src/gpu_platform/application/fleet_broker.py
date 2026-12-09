@@ -116,12 +116,21 @@ def register_fleet_broker_routes(
         request: Request, authorization: str | None = Header(default=None)
     ):
         credential = token_parser(authorization)
+        if (
+            credential.startswith("gp_sk_")
+            and getattr(app.state, "api_key_store", None) is not None
+        ):
+            from gpu_platform.domain.models import Problem
 
-        def _auth() -> None:
-            with uow_factory() as u:
-                u.identity.authenticate(hashlib.sha256(credential.encode()).hexdigest())
+            if app.state.api_key_store.verify(credential, required_scope="fleet:read") is None:
+                raise Problem("Forbidden", 403, "fleet:read API key scope required")
+        else:
 
-        run(_auth)
+            def _auth() -> None:
+                with uow_factory() as u:
+                    u.identity.authenticate(hashlib.sha256(credential.encode()).hexdigest())
+
+            run(_auth)
         try:
             body = await request.json()
             clusters = [
