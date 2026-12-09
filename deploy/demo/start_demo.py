@@ -8,11 +8,13 @@ import secrets
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 
 import uvicorn
 from gpu_platform.adapters.postgres.bootstrap import create_tokens, seed
 from gpu_platform.adapters.postgres.database import Database, migrate
 from gpu_platform.application.service import Service
+from gpu_platform.application.state_store import init_platform_extensions
 from gpu_platform.transport.api import create_app
 from gpu_platform.transport.openai_gateway import ModelBackend
 
@@ -70,23 +72,24 @@ def main() -> None:
     for attempt in range(30):
         try:
             migrate(dsn)
+            init_platform_extensions(dsn)
             break
         except Exception:
             if attempt == 29:
                 raise
             time.sleep(1.0)
 
+    tokens = create_tokens(Path("/tmp/gp-demo-tokens"))
+    seed(dsn, tokens, "local")
+
     db = Database(dsn, max_size=8)
     try:
-        with db.uow() as u:
-            seeded = seed(u.conn)
-            tokens = create_tokens(u.conn, seeded)
         _start_mock_vllm(8001)
         service = Service(db.uow)
         app = create_app(
             service,
             lambda fn: fn(),
-            cursor_secret=os.environ.get("GPU_PLATFORM_CURSOR_SECRET", secrets.token_hex(32)),
+            os.environ.get("GPU_PLATFORM_CURSOR_SECRET", secrets.token_hex(32)),
             profile="local",
         )
         # Register demo mock vLLM backend so /v1/chat/completions & /v1/batches work immediately.
@@ -100,10 +103,12 @@ def main() -> None:
         print("=" * 72, flush=True)
         print(" Kube GPU Cloud v3.3.0 — Zero-GPU Local Sandbox Ready!", flush=True)
         print(f" Web Console (/ui): http://localhost:{port}/ui", flush=True)
+        print(f" Public Status:     http://localhost:{port}/status", flush=True)
+        print(f" Extensions Docs:   http://localhost:{port}/api/v1/extensions/docs", flush=True)
         print(f" OpenAPI Docs:      http://localhost:{port}/docs", flush=True)
         print(f" Prometheus:        http://localhost:{port}/metrics", flush=True)
         print(f" Demo Operator Key: {tokens['operator']}", flush=True)
-        print(f" Demo Member Key:   {tokens['member']}", flush=True)
+        print(f" Demo Member Key:   {tokens['alice']}", flush=True)
         print("=" * 72, flush=True)
         uvicorn.run(app, host="0.0.0.0", port=port, access_log=False)
     finally:
