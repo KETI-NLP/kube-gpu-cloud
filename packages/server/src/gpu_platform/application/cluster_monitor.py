@@ -77,11 +77,157 @@ def _parse_k8s_cpu_cores(raw: Any) -> float:
     if not s:
         return 0.0
     try:
+        if s.endswith("n"):
+            return round(float(s[:-1]) / 1_000_000_000.0, 4)
+        if s.endswith("u"):
+            return round(float(s[:-1]) / 1_000_000.0, 4)
         if s.endswith("m"):
-            return round(float(s[:-1]) / 1000.0, 1)
-        return round(float(s), 1)
+            return round(float(s[:-1]) / 1000.0, 3)
+        return round(float(s), 2)
     except ValueError:
         return 0.0
+
+
+def _resolve_k8s_credentials() -> tuple[str, str, str, ssl.SSLContext] | None:
+    """Resolve in-cluster Kubernetes API credentials (standard SA mount OR hardened /runtime/route.token)."""
+    host = os.environ.get("KUBERNETES_SERVICE_HOST", "").strip()
+    port = os.environ.get("KUBERNETES_SERVICE_PORT", "443").strip()
+    if not host:
+        return None
+    token_candidates = [
+        Path(os.environ.get("GPU_PLATFORM_K8S_TOKEN_PATH", "").strip())
+        if os.environ.get("GPU_PLATFORM_K8S_TOKEN_PATH", "").strip()
+        else None,
+        Path("/var/run/secrets/kubernetes.io/serviceaccount/token"),
+        Path("/runtime/route.token"),
+    ]
+    token_path = next((p for p in token_candidates if p is not None and p.is_file()), None)
+    if token_path is None:
+        return None
+    ca_candidates = [
+        Path(os.environ.get("GPU_PLATFORM_K8S_CA_PATH", "").strip())
+        if os.environ.get("GPU_PLATFORM_K8S_CA_PATH", "").strip()
+        else None,
+        Path("/var/run/secrets/kubernetes.io/serviceaccount/ca.crt"),
+        Path("/runtime/cluster-ca.pem"),
+    ]
+    ca_path = next((p for p in ca_candidates if p is not None and p.is_file()), None)
+    token = token_path.read_text(encoding="utf-8").strip()
+    ctx = (
+        ssl.create_default_context(cafile=str(ca_path))
+        if ca_path is not None
+        else ssl.create_default_context()
+    )
+    return host, port, token, ctx
+
+
+def _k8s_get_text(
+    host: str, port: str, token: str, ctx: ssl.SSLContext, path: str, *, timeout_s: float = 3.5
+) -> str:
+    req = urllib.request.Request(
+        f"https://{host}:{port}{path}",
+        headers={"Authorization": f"Bearer {token}", "Accept": "*/*"},
+        method="GET",
+    )
+    with urllib.request.urlopen(req, context=ctx, timeout=timeout_s) as resp:
+        return resp.read().decode("utf-8", errors="replace")
+
+
+def _parse_dcgm_per_gpu_metrics(text: str) -> dict[tuple[str, int], dict[str, Any]]:
+    """Parse Prometheus text from nvidia-dcgm-exporter into per-(node, gpu_index) live metrics."""
+    out: dict[tuple[str, int], dict[str, Any]] = {}
+    for raw_line in text.splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or not line.startswith("DCGM_FI_DEV_"):
+            continue
+        brace_open = line.find("{")
+        brace_close = line.rfind("}")
+        if brace_open < 0 or brace_close < 0:
+            continue
+        metric_name = line[:brace_open].strip()
+        labels_str = line[brace_open + 1 : brace_close]
+        val_str = line[brace_close + 1 :].strip().split()[0]
+        try:
+            val = float(val_str)
+        except ValueError:
+            continue
+        labels: dict[str, str] = {}
+        for part in labels_str.split(","):
+            if "=" in part:
+                k, v = part.split("=", 1)
+                labels[k.strip()] = v.strip().strip('"')
+        hostname = labels.get("Hostname") or labels.get("node") or ""
+        if not hostname:
+            continue
+        try:
+            gpu_idx = int(labels.get("gpu", "0"))
+        except ValueError:
+            gpu_idx = 0
+        rec = out.setdefault(
+            (hostname, gpu_idx),
+            {
+                "node": hostname,
+                "gpu_index": gpu_idx,
+                "uuid": labels.get("UUID", ""),
+                "pci_bus_id": labels.get("pci_bus_id", ""),
+                "model_name": labels.get("modelName", ""),
+                "driver_version": labels.get("DCGM_FI_DRIVER_VERSION", ""),
+            },
+        )
+        if metric_name == "DCGM_FI_DEV_GPU_TEMP":
+            rec["temp_c"] = round(val, 1)
+        elif metric_name == "DCGM_FI_DEV_POWER_USAGE":
+            rec["power_w"] = round(val, 1)
+        elif metric_name == "DCGM_FI_DEV_GPU_UTIL":
+            rec["sm_util_pct"] = round(val, 1)
+        elif metric_name == "DCGM_FI_DEV_FB_USED":
+            rec["vram_used_mib"] = val
+        elif metric_name == "DCGM_FI_DEV_FB_FREE":
+            rec["vram_free_mib"] = val
+        elif metric_name == "DCGM_FI_DEV_XID_ERRORS" and val > 0:
+            rec.setdefault("xid_errors", []).append(int(val))
+        elif metric_name in {"DCGM_FI_DEV_ECC_DBE_VOL_TOTAL", "DCGM_FI_DEV_ECC_DBE_AGG_TOTAL"}:
+            rec["ecc_dbe"] = max(int(rec.get("ecc_dbe", 0)), int(val))
+    return out
+
+
+def _scrape_in_cluster_dcgm(
+    host: str, port: str, token: str, ctx: ssl.SSLContext, *, timeout_s: float = 2.5
+) -> dict[tuple[str, int], dict[str, Any]]:
+    """Scrape live nvidia-dcgm-exporter pods in gpu-operator namespace via K8s API pod proxy (Zero-SSH)."""
+    combined: dict[tuple[str, int], dict[str, Any]] = {}
+    try:
+        pods_json = json.loads(
+            _k8s_get_text(
+                host,
+                port,
+                token,
+                ctx,
+                "/api/v1/namespaces/gpu-operator/pods?labelSelector=app=nvidia-dcgm-exporter",
+                timeout_s=timeout_s,
+            )
+        )
+    except Exception:
+        return combined
+
+    for p in list(pods_json.get("items") or []):
+        pname = str((p.get("metadata") or {}).get("name", ""))
+        phase = str((p.get("status") or {}).get("phase", ""))
+        if not pname or phase != "Running":
+            continue
+        try:
+            txt = _k8s_get_text(
+                host,
+                port,
+                token,
+                ctx,
+                f"/api/v1/namespaces/gpu-operator/pods/{pname}:9400/proxy/metrics",
+                timeout_s=timeout_s,
+            )
+            combined.update(_parse_dcgm_per_gpu_metrics(txt))
+        except Exception:
+            continue
+    return combined
 
 
 def _infer_nvlink_fabric(gpu_sku: str, gpu_count: int) -> str:
@@ -112,30 +258,13 @@ def _infer_vram_gib(gpu_sku: str) -> float:
 
 def poll_in_cluster_k8s_pods(*, namespace: str | None = None, timeout_s: float = 3.0) -> dict[str, Any]:
     """Read live Kubernetes Pods grouped by node via in-cluster ServiceAccount (Zero-SSH, read-only)."""
-    host = os.environ.get("KUBERNETES_SERVICE_HOST", "").strip()
-    port = os.environ.get("KUBERNETES_SERVICE_PORT", "443").strip()
-    token_path = Path("/var/run/secrets/kubernetes.io/serviceaccount/token")
-    ca_path = Path("/var/run/secrets/kubernetes.io/serviceaccount/ca.crt")
-    ns_path = Path("/var/run/secrets/kubernetes.io/serviceaccount/namespace")
-    if not host or not token_path.is_file():
+    creds = _resolve_k8s_credentials()
+    if creds is None:
         return {"in_cluster": False, "ok": False, "pods_by_node": {}}
-
-    target_ns = namespace or (ns_path.read_text(encoding="utf-8").strip() if ns_path.is_file() else "")
-    token = token_path.read_text(encoding="utf-8").strip()
-    ctx = (
-        ssl.create_default_context(cafile=str(ca_path))
-        if ca_path.is_file()
-        else ssl.create_default_context()
-    )
-    path = f"/api/v1/namespaces/{target_ns}/pods" if target_ns else "/api/v1/pods"
-    req = urllib.request.Request(
-        f"https://{host}:{port}{path}",
-        headers={"Authorization": f"Bearer {token}", "Accept": "application/json"},
-        method="GET",
-    )
+    host, port, token, ctx = creds
+    path = f"/api/v1/namespaces/{namespace}/pods" if namespace else "/api/v1/pods"
     try:
-        with urllib.request.urlopen(req, context=ctx, timeout=timeout_s) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
+        data = json.loads(_k8s_get_text(host, port, token, ctx, path, timeout_s=timeout_s))
     except Exception as exc:
         return {"in_cluster": True, "ok": False, "reason": str(exc), "pods_by_node": {}}
 
@@ -602,13 +731,10 @@ def build_sample_topology_nodes(*, tick: int = 0) -> list[dict[str, Any]]:
     ]
 
 
-def poll_in_cluster_k8s_nodes(*, timeout_s: float = 3.0) -> dict[str, Any]:
-    """Read live Kubernetes Node inventory via in-cluster ServiceAccount (Zero-SSH, read-only)."""
-    host = os.environ.get("KUBERNETES_SERVICE_HOST", "").strip()
-    port = os.environ.get("KUBERNETES_SERVICE_PORT", "443").strip()
-    token_path = Path("/var/run/secrets/kubernetes.io/serviceaccount/token")
-    ca_path = Path("/var/run/secrets/kubernetes.io/serviceaccount/ca.crt")
-    if not host or not token_path.is_file():
+def poll_in_cluster_k8s_nodes(*, timeout_s: float = 3.5) -> dict[str, Any]:
+    """Read live Kubernetes Nodes, DRA ResourceSlices/Claims, Metrics-Server CPU/RAM, Pods & DCGM GPU telemetry (Zero-SSH, read-only)."""
+    creds = _resolve_k8s_credentials()
+    if creds is None:
         return {
             "in_cluster": False,
             "ok": False,
@@ -616,21 +742,9 @@ def poll_in_cluster_k8s_nodes(*, timeout_s: float = 3.0) -> dict[str, Any]:
             "nodes": [],
         }
 
-    token = token_path.read_text(encoding="utf-8").strip()
-    ctx = (
-        ssl.create_default_context(cafile=str(ca_path))
-        if ca_path.is_file()
-        else ssl.create_default_context()
-    )
-    url = f"https://{host}:{port}/api/v1/nodes"
-    req = urllib.request.Request(
-        url,
-        headers={"Authorization": f"Bearer {token}", "Accept": "application/json"},
-        method="GET",
-    )
+    host, port, token, ctx = creds
     try:
-        with urllib.request.urlopen(req, context=ctx, timeout=timeout_s) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
+        data = json.loads(_k8s_get_text(host, port, token, ctx, "/api/v1/nodes", timeout_s=timeout_s))
     except urllib.error.HTTPError as exc:
         return {
             "in_cluster": True,
@@ -647,8 +761,83 @@ def poll_in_cluster_k8s_nodes(*, timeout_s: float = 3.0) -> dict[str, Any]:
             "nodes": [],
         }
 
+    # 1) Live Pods across all namespaces
     pods_res = poll_in_cluster_k8s_pods(timeout_s=timeout_s)
     pods_by_node = pods_res.get("pods_by_node") or {}
+
+    # 2) Real NVIDIA DRA ResourceSlices (resource.k8s.io/v1)
+    dra_by_node: dict[str, list[dict[str, Any]]] = {}
+    try:
+        slices_data = json.loads(
+            _k8s_get_text(host, port, token, ctx, "/apis/resource.k8s.io/v1/resourceslices", timeout_s=timeout_s)
+        )
+        for sl in list(slices_data.get("items") or []):
+            sp = sl.get("spec") or {}
+            driver = str(sp.get("driver", ""))
+            n_name = str(sp.get("nodeName") or "").strip()
+            if not n_name or "nvidia" not in driver.lower():
+                continue
+            for dev in list(sp.get("devices") or []):
+                attrs = dev.get("attributes") or {}
+                cap = dev.get("capacity") or {}
+                mem_raw = (cap.get("memory") or {}).get("value")
+                dra_by_node.setdefault(n_name, []).append(
+                    {
+                        "name": str(dev.get("name", "")),
+                        "product_name": str((attrs.get("productName") or {}).get("string") or ""),
+                        "architecture": str((attrs.get("architecture") or {}).get("string") or ""),
+                        "addressing_mode": str((attrs.get("addressingMode") or {}).get("string") or ""),
+                        "driver_version": str((attrs.get("driverVersion") or {}).get("version") or ""),
+                        "cuda_cc": str((attrs.get("cudaComputeCapability") or {}).get("version") or ""),
+                        "pci_bus_id": str((attrs.get("resource.kubernetes.io/pciBusID") or {}).get("string") or ""),
+                        "uuid": str((attrs.get("uuid") or {}).get("string") or ""),
+                        "memory_gib": _parse_k8s_memory_gib(mem_raw) if mem_raw else 0.0,
+                    }
+                )
+    except Exception:
+        pass
+
+    # 3) Real DRA ResourceClaims (which pod currently holds a DRA GPU)
+    dra_claims_by_device: dict[tuple[str, str], dict[str, str]] = {}
+    try:
+        claims_data = json.loads(
+            _k8s_get_text(host, port, token, ctx, "/apis/resource.k8s.io/v1/resourceclaims", timeout_s=timeout_s)
+        )
+        for cl in list(claims_data.get("items") or []):
+            cmeta = cl.get("metadata") or {}
+            cstat = cl.get("status") or {}
+            alloc_res = ((cstat.get("allocation") or {}).get("devices") or {}).get("results") or []
+            reserved_for = list(cstat.get("reservedFor") or [])
+            pod_owner = str(reserved_for[0].get("name", "")) if reserved_for else str(cmeta.get("name", ""))
+            ns_owner = str(cmeta.get("namespace", ""))
+            for r in alloc_res:
+                pool = str(r.get("pool") or "")
+                dev_name = str(r.get("device") or "")
+                if pool and dev_name:
+                    dra_claims_by_device[(pool, dev_name)] = {"pod": pod_owner, "namespace": ns_owner}
+    except Exception:
+        pass
+
+    # 4) Real Node CPU/RAM Utilization (metrics.k8s.io/v1beta1/nodes)
+    metrics_by_node: dict[str, dict[str, float]] = {}
+    try:
+        nm_data = json.loads(
+            _k8s_get_text(host, port, token, ctx, "/apis/metrics.k8s.io/v1beta1/nodes", timeout_s=timeout_s)
+        )
+        for nm in list(nm_data.get("items") or []):
+            n_name = str((nm.get("metadata") or {}).get("name", ""))
+            usage = nm.get("usage") or {}
+            if n_name:
+                metrics_by_node[n_name] = {
+                    "cpu_used": _parse_k8s_cpu_cores(usage.get("cpu")),
+                    "mem_used_gib": _parse_k8s_memory_gib(usage.get("memory")),
+                }
+    except Exception:
+        pass
+
+    # 5) Real Live DCGM Exporter Telemetry via K8s API Pod Proxy
+    dcgm_by_slot = _scrape_in_cluster_dcgm(host, port, token, ctx, timeout_s=2.5)
+    dcgm_active = len(dcgm_by_slot) > 0
 
     parsed_nodes: list[dict[str, Any]] = []
     for item in list(data.get("items") or []):
@@ -661,69 +850,156 @@ def poll_in_cluster_k8s_nodes(*, timeout_s: float = 3.0) -> dict[str, Any]:
             if isinstance(c, dict)
         }
         alloc = status.get("allocatable") or {}
-        gpu_cap = int(alloc.get("nvidia.com/gpu", 0) or 0)
         labels = meta.get("labels") or {}
         node_name = str(meta.get("name", "unknown"))
-        sku = str(labels.get("nvidia.com/gpu.product") or "NVIDIA-GPU")
-        vram_gib = _infer_vram_gib(sku)
+        cpu_cores = _parse_k8s_cpu_cores(alloc.get("cpu"))
+        memory_gib = _parse_k8s_memory_gib(alloc.get("memory"))
+        nm = metrics_by_node.get(node_name) or {}
+        cpu_pct = round(min(100.0, (nm.get("cpu_used", 0.0) / max(0.1, cpu_cores)) * 100.0), 1) if nm else 0.0
+        ram_pct = round(min(100.0, (nm.get("mem_used_gib", 0.0) / max(0.1, memory_gib)) * 100.0), 1) if nm else 0.0
+
         zone = str(
             labels.get("topology.kubernetes.io/zone")
             or labels.get("failure-domain.beta.kubernetes.io/zone")
-            or "zone-default"
+            or ("gpu-compute" if (dra_by_node.get(node_name) or int(alloc.get("nvidia.com/gpu", 0) or 0) > 0) else "control-plane")
         )
-        rack = str(labels.get("topology.kubernetes.io/rack") or labels.get("rack") or "rack-default")
+        machine = str(labels.get("nvidia.com/gpu.machine") or "").strip()
+        is_cp = labels.get("node-role.kubernetes.io/control-plane") == "true"
+        rack = str(
+            labels.get("topology.kubernetes.io/rack")
+            or labels.get("rack")
+            or (machine if machine else ("control-plane" if is_cp else "lan-node"))
+        )
         node_info = status.get("nodeInfo") or {}
+        arch = str(node_info.get("architecture") or labels.get("kubernetes.io/arch") or "")
         internal_ip = ""
         for addr in list(status.get("addresses") or []):
             if isinstance(addr, dict) and addr.get("type") == "InternalIP":
                 internal_ip = str(addr.get("address", ""))
                 break
+
         node_pods = list(pods_by_node.get(node_name) or [])
-        gpu_pods = [p for p in node_pods if int(p.get("gpus_requested", 0)) > 0]
-        gpus_list = []
-        pod_cursor = 0
-        for i in range(gpu_cap):
-            pod_name = ""
-            if pod_cursor < len(gpu_pods):
-                pod_name = str(gpu_pods[pod_cursor].get("name", ""))
-                pod_cursor += 1
-            gpus_list.append(
-                {
-                    "gpu_index": i,
-                    "gpu_sku": sku,
-                    "temp_c": 0.0,
-                    "power_w": 0.0,
-                    "tdp_w": 350.0,
-                    "sm_util_pct": 0.0,
-                    "vram_used_gib": 0.0,
-                    "vram_total_gib": vram_gib,
-                    "allocated": bool(pod_name),
-                    "pod_name": pod_name,
-                    "xid_errors": [],
-                    "ecc_dbe": 0,
-                }
-            )
+        running_pods = [p for p in node_pods if p.get("phase") == "Running"]
+        gpu_pods = [p for p in running_pods if int(p.get("gpus_requested", 0)) > 0]
+
+        # Build GPU list from REAL DRA ResourceSlices first, falling back to legacy nvidia.com/gpu
+        dra_devs = list(dra_by_node.get(node_name) or [])
+        gpus_list: list[dict[str, Any]] = []
+        if dra_devs:
+            for idx, dev in enumerate(dra_devs):
+                dcgm = dcgm_by_slot.get((node_name, idx)) or {}
+                sku = str(dev.get("product_name") or labels.get("nvidia.com/gpu.product") or "NVIDIA-GPU").replace(" ", "-")
+                # VRAM: DCGM FB_USED+FB_FREE > DRA capacity.memory > NFD gpu.memory label > Unified ATS system memory
+                dcgm_used_gib = round(float(dcgm.get("vram_used_mib", 0.0)) / 1024.0, 2)
+                dcgm_free_gib = round(float(dcgm.get("vram_free_mib", 0.0)) / 1024.0, 2)
+                if dcgm_used_gib + dcgm_free_gib > 0.5:
+                    vram_tot = round(dcgm_used_gib + dcgm_free_gib, 1)
+                elif float(dev.get("memory_gib", 0.0)) > 0:
+                    vram_tot = round(float(dev["memory_gib"]), 1)
+                elif labels.get("nvidia.com/gpu.memory"):
+                    vram_tot = round(float(labels["nvidia.com/gpu.memory"]) / 1024.0, 1)
+                elif dev.get("addressing_mode") == "ATS" and memory_gib > 0:
+                    vram_tot = round(memory_gib, 1)
+                else:
+                    vram_tot = _infer_vram_gib(sku)
+
+                claim = dra_claims_by_device.get((node_name, dev["name"]))
+                pod_name = claim["pod"] if claim else ""
+                team_ns = claim["namespace"] if claim else ""
+                gpus_list.append(
+                    {
+                        "gpu_index": idx,
+                        "gpu_sku": sku,
+                        "architecture": dev.get("architecture", ""),
+                        "driver_version": dcgm.get("driver_version") or dev.get("driver_version", ""),
+                        "uuid": dcgm.get("uuid") or dev.get("uuid", ""),
+                        "pci_bus_id": dcgm.get("pci_bus_id") or dev.get("pci_bus_id", ""),
+                        "temp_c": float(dcgm.get("temp_c", 0.0)),
+                        "power_w": float(dcgm.get("power_w", 0.0)),
+                        "tdp_w": 280.0 if "TITAN" in sku.upper() else (140.0 if "GB10" in sku.upper() else 350.0),
+                        "sm_util_pct": float(dcgm.get("sm_util_pct", 0.0)),
+                        "vram_used_gib": dcgm_used_gib,
+                        "vram_total_gib": vram_tot,
+                        "allocated": bool(pod_name),
+                        "pod_name": pod_name,
+                        "team": team_ns,
+                        "xid_errors": list(dcgm.get("xid_errors") or []),
+                        "ecc_dbe": int(dcgm.get("ecc_dbe", 0)),
+                    }
+                )
+        else:
+            gpu_cap = int(alloc.get("nvidia.com/gpu", 0) or 0)
+            sku = str(labels.get("nvidia.com/gpu.product") or "NVIDIA-GPU")
+            vram_gib = _infer_vram_gib(sku)
+            pod_cursor = 0
+            for i in range(gpu_cap):
+                dcgm = dcgm_by_slot.get((node_name, i)) or {}
+                pod_name = ""
+                if pod_cursor < len(gpu_pods):
+                    pod_name = str(gpu_pods[pod_cursor].get("name", ""))
+                    pod_cursor += 1
+                gpus_list.append(
+                    {
+                        "gpu_index": i,
+                        "gpu_sku": sku,
+                        "temp_c": float(dcgm.get("temp_c", 0.0)),
+                        "power_w": float(dcgm.get("power_w", 0.0)),
+                        "tdp_w": 350.0,
+                        "sm_util_pct": float(dcgm.get("sm_util_pct", 0.0)),
+                        "vram_used_gib": round(float(dcgm.get("vram_used_mib", 0.0)) / 1024.0, 2),
+                        "vram_total_gib": vram_gib,
+                        "allocated": bool(pod_name),
+                        "pod_name": pod_name,
+                        "xid_errors": list(dcgm.get("xid_errors") or []),
+                        "ecc_dbe": int(dcgm.get("ecc_dbe", 0)),
+                    }
+                )
+
+        has_rdma = labels.get("feature.node.kubernetes.io/rdma.available") == "true"
+        interconnect = {
+            "protocol": "RDMA / RoCEv2" if has_rdma else "Ethernet LAN",
+            "switch_id": "sw-rdma-fabric-01" if has_rdma else "sw-eth-lan-01",
+            "link_speed_gbps": 200.0 if has_rdma else 10.0,
+            "rails": 1,
+            "rdma_enabled": has_rdma,
+            "tx_gbps": 0.0,
+            "rx_gbps": 0.0,
+        }
+        if not gpus_list:
+            nv_label = "Control Plane / CPU-Only" if is_cp else "CPU-Only"
+            intra_mode = "cpu_only"
+        elif any(d.get("addressing_mode") == "ATS" for d in dra_devs):
+            nv_label = "Blackwell Unified ATS"
+            intra_mode = "pcie_dual_socket"
+        else:
+            nv_label = _infer_nvlink_fabric(gpus_list[0]["gpu_sku"], len(gpus_list))
+            intra_mode = "nvswitch_full_mesh" if len(gpus_list) >= 4 and "NVSWITCH" in nv_label.upper() else "pcie_dual_socket"
+
         parsed_nodes.append(
             {
                 "node": node_name,
                 "zone": zone,
-                "rack": rack,
+                "rack": f"{rack} ({arch})" if arch else rack,
                 "ready": conds.get("Ready") == "True",
                 "cordoned": bool(spec.get("unschedulable", False)),
                 "k8s_version": str(node_info.get("kubeletVersion", "")),
-                "cpu_cores": _parse_k8s_cpu_cores(alloc.get("cpu")),
-                "memory_gib": _parse_k8s_memory_gib(alloc.get("memory")),
+                "cpu_cores": cpu_cores,
+                "memory_gib": memory_gib,
                 "internal_ip": internal_ip,
-                "nvlink_fabric": _infer_nvlink_fabric(sku, gpu_cap),
-                "cpu_util_pct": 0.0,
-                "ram_util_pct": 0.0,
-                "pods": node_pods[:30],
+                "nvlink_fabric": nv_label,
+                "intra_mode": intra_mode,
+                "interconnect": interconnect,
+                "cpu_util_pct": cpu_pct,
+                "ram_util_pct": ram_pct,
+                "pods": running_pods[:30],
                 "gpus": gpus_list,
             }
         )
     return {
         "in_cluster": True,
         "ok": True,
+        "dcgm_live": dcgm_active,
+        "dra_nodes": len(dra_by_node),
         "nodes_discovered": len(parsed_nodes),
         "nodes": parsed_nodes,
     }
@@ -759,6 +1035,7 @@ class ClusterMonitorManager:
         dcgm_metrics_text: str | None = None,
         events: list[dict[str, Any]] | None = None,
         pending_queue_depth: int = 0,
+        data_source: str = "telemetry_live",
         metrics_registry=None,
         notification_manager=None,
     ) -> dict[str, Any]:
@@ -775,6 +1052,10 @@ class ClusterMonitorManager:
                     "node": n_name,
                     "gpu_index": int(g.get("gpu_index", idx)),
                     "gpu_sku": str(g.get("gpu_sku", "NVIDIA-H100-80GB")),
+                    "architecture": str(g.get("architecture", "")),
+                    "driver_version": str(g.get("driver_version", "")),
+                    "uuid": str(g.get("uuid", "")),
+                    "pci_bus_id": str(g.get("pci_bus_id", "")),
                     "temp_c": round(float(g.get("temp_c", 0.0)), 1),
                     "power_w": round(float(g.get("power_w", 0.0)), 1),
                     "tdp_w": round(float(g.get("tdp_w", 700.0)), 1),
@@ -873,6 +1154,7 @@ class ClusterMonitorManager:
 
         state = {
             "tenant_id": tenant_id,
+            "data_source": data_source,
             "nodes": sorted(node_map.values(), key=lambda x: str(x["node"])),
             "events": norm_events,
             "pending_queue_depth": max(0, int(pending_queue_depth)),
@@ -1170,32 +1452,25 @@ class ClusterMonitorManager:
         state = self.get_raw_state(tenant_id)
         stored_nodes = [dict(n) for n in list(state.get("nodes") or [])]
         k8s_info: dict[str, Any] = {"in_cluster": False, "ok": False, "nodes_discovered": 0}
-        source = "telemetry_live" if stored_nodes else "empty"
+        stored_src = str(state.get("data_source") or ("telemetry_live" if stored_nodes else "empty"))
+        source = stored_src
 
         node_by_name: dict[str, dict[str, Any]] = {str(n["node"]): dict(n) for n in stored_nodes}
 
-        if include_k8s_live:
+        if include_k8s_live and stored_src != "simulated_demo":
             polled = poll_in_cluster_k8s_nodes()
             k8s_info = {
                 "in_cluster": bool(polled.get("in_cluster", False)),
                 "ok": bool(polled.get("ok", False)),
+                "dcgm_live": bool(polled.get("dcgm_live", False)),
+                "dra_nodes": int(polled.get("dra_nodes", 0)),
                 "nodes_discovered": int(polled.get("nodes_discovered", 0)),
                 "reason": polled.get("reason", ""),
             }
             if polled.get("ok") and polled.get("nodes"):
-                for kn in list(polled["nodes"]):
-                    kname = str(kn["node"])
-                    if kname not in node_by_name:
-                        node_by_name[kname] = dict(kn)
-                    else:
-                        existing = node_by_name[kname]
-                        existing["k8s_version"] = existing.get("k8s_version") or kn.get("k8s_version", "")
-                        existing["cpu_cores"] = existing.get("cpu_cores") or kn.get("cpu_cores", 0.0)
-                        existing["memory_gib"] = existing.get("memory_gib") or kn.get("memory_gib", 0.0)
-                        existing["internal_ip"] = existing.get("internal_ip") or kn.get("internal_ip", "")
-                        if not existing.get("pods") and kn.get("pods"):
-                            existing["pods"] = kn["pods"]
-                source = "hybrid" if stored_nodes else "k8s_live"
+                # Real K8s nodes are authoritative when running live inside a cluster!
+                node_by_name = {str(kn["node"]): dict(kn) for kn in list(polled["nodes"])}
+                source = "k8s_dra_dcgm_live" if polled.get("dcgm_live") else "k8s_live"
 
         # Merge active Smart GPU Allocator reservations onto exact (node, gpu_index) slots
         active_allocs: list[dict[str, Any]] = []
@@ -1353,6 +1628,7 @@ class ClusterMonitorManager:
             "cluster": {
                 "name": os.environ.get("GPU_PLATFORM_CLUSTER_NAME", "kube-gpu-cloud"),
                 "source": source,
+                "is_simulated": source == "simulated_demo",
                 "synced_at": datetime.now(UTC).isoformat(),
                 "active_smart_allocations": len(active_allocs),
                 **overview,
@@ -1369,15 +1645,40 @@ class ClusterMonitorManager:
         tenant_id: str,
         *,
         auto_bootstrap: bool = False,
+        prefer_k8s_live: bool = True,
         metrics_registry=None,
     ) -> dict[str, Any]:
-        """Advance telemetry history by 1 live tick (or backfill 12 points if newly bootstrapped) for real-time streaming."""
+        """Poll real K8s+DRA+Metrics+DCGM hardware telemetry when in-cluster, or advance demo/local telemetry."""
         state = self.get_raw_state(tenant_id)
+        stored_src = str(state.get("data_source") or "")
         nodes = list(state.get("nodes") or [])
         hist = self.history(tenant_id)
 
+        # 1) REAL-HARDWARE-FIRST: Always poll real live Kubernetes + DRA + Metrics-Server + DCGM when in-cluster
+        #    (unless the user explicitly switched to simulated_demo sandbox mode!)
+        if prefer_k8s_live and stored_src != "simulated_demo":
+            polled = poll_in_cluster_k8s_nodes()
+            if polled.get("ok") and polled.get("nodes"):
+                live_src = "k8s_dra_dcgm_live" if polled.get("dcgm_live") else "k8s_live"
+                # If switching from old stale demo nodes to real K8s nodes, reset stale demo history
+                if nodes and any(str(n.get("node", "")).startswith("gpu-node-h100-") for n in nodes):
+                    with self._lock:
+                        self._store.put(
+                            _NS_CLUSTER_HISTORY,
+                            tenant_id,
+                            {"tenant_id": tenant_id, "points": []},
+                            tenant_id=tenant_id,
+                        )
+                ing = self.ingest_snapshot(
+                    tenant_id=tenant_id,
+                    nodes=polled["nodes"],
+                    data_source=live_src,
+                    metrics_registry=metrics_registry,
+                )
+                return ing["overview"]
+
         if not nodes and auto_bootstrap:
-            # Backfill 12 clean historical samples spaced 15s apart so Grafana-style charts render smooth curves immediately
+            # Outside K8s (e.g., Zero-GPU local demo / tests): backfill 12 demo samples clearly tagged simulated_demo
             now = datetime.now(UTC)
             pts: list[dict[str, Any]] = []
             last_nodes: list[dict[str, Any]] = []
@@ -1424,6 +1725,7 @@ class ClusterMonitorManager:
                 tenant_id=tenant_id,
                 nodes=last_nodes,
                 pending_queue_depth=2,
+                data_source="simulated_demo",
                 metrics_registry=metrics_registry,
             )
             return ing["overview"]
@@ -1824,15 +2126,24 @@ def register_cluster_monitor_routes(
             if k8s_res.get("ok") and k8s_res.get("nodes"):
                 has_gpu_nodes = any(len(n.get("gpus") or []) > 0 for n in k8s_res["nodes"])
                 if has_gpu_nodes or mode == "k8s" or not seed_demo_if_empty:
+                    live_src = "k8s_dra_dcgm_live" if k8s_res.get("dcgm_live") else "k8s_live"
+                    with mgr._lock:
+                        mgr._store.put(
+                            _NS_CLUSTER_HISTORY,
+                            tid,
+                            {"tenant_id": tid, "points": []},
+                            tenant_id=tid,
+                        )
                     mgr.ingest_snapshot(
                         tenant_id=tid,
                         nodes=k8s_res["nodes"],
+                        data_source=live_src,
                         metrics_registry=metrics_registry,
                         notification_manager=getattr(
                             app.state, "notification_preference_manager", None
                         ),
                     )
-                    synced_source = "k8s_live"
+                    synced_source = live_src
 
         if mode == "demo" or (seed_demo_if_empty and synced_source == "none"):
             tick = len(mgr.history(tid))
@@ -1840,6 +2151,7 @@ def register_cluster_monitor_routes(
                 tenant_id=tid,
                 nodes=build_sample_topology_nodes(tick=tick),
                 pending_queue_depth=max(0, 3 - (tick % 3)),
+                data_source="simulated_demo",
                 metrics_registry=metrics_registry,
                 notification_manager=getattr(app.state, "notification_preference_manager", None),
             )

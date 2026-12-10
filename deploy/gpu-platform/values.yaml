@@ -11,7 +11,7 @@ global:
 
 image:
   repository: ghcr.io/gpu-platform/gpu-platform-runtime
-  tag: v4.3.0
+  tag: v4.4.0
   # When set (e.g. sha256:...), takes precedence over tag for immutable pinning.
   digest: ""
   pullPolicy: IfNotPresent
@@ -186,6 +186,10 @@ maintenance:
 
 networkPolicy:
   enabled: true
+
+telemetryRbac:
+  enabled: false
+  serviceAccountName: "default"
 
 gpuPool:
   # Auto-discovered list of {name, arch, gpuCount, devices: [gpu-0, ...]}

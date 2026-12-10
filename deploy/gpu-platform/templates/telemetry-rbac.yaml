@@ -1,0 +1,29 @@
+{{- if .Values.telemetryRbac.enabled }}
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: {{ include "gpu-platform.fullname" . }}-telemetry-readonly
+rules:
+  - apiGroups: [""]
+    resources: ["nodes", "pods"]
+    verbs: ["get", "list"]
+  - apiGroups: ["resource.k8s.io"]
+    resources: ["resourceslices", "resourceclaims"]
+    verbs: ["get", "list"]
+  - apiGroups: ["metrics.k8s.io"]
+    resources: ["nodes"]
+    verbs: ["get", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: {{ include "gpu-platform.fullname" . }}-telemetry-readonly
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: {{ include "gpu-platform.fullname" . }}-telemetry-readonly
+subjects:
+  - kind: ServiceAccount
+    name: {{ .Values.telemetryRbac.serviceAccountName | default "default" }}
+    namespace: {{ .Release.Namespace }}
+{{- end }}

@@ -436,6 +436,59 @@ DASHBOARD_HTML = """<!DOCTYPE html>
   [data-theme="dark"] .matrix-cell.NV4 { color: #93c5fd; }
   .fabric-legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; font-size: 11px; color: var(--muted); align-items: center; }
   .legend-line { display: inline-block; width: 22px; height: 3px; vertical-align: middle; margin-right: 5px; border-radius: 2px; }
+
+  /* v4.4.0 Commercial UX: Hover Chart Tooltip, Visual Cards, Presets, Verdict Banners, Checklist, Password Toggle */
+  #chartTooltip {
+    position: fixed; pointer-events: none; z-index: 250; display: none;
+    background: var(--surface); color: var(--text);
+    border: 1px solid var(--border-strong); border-radius: 9px;
+    padding: 8px 11px; font-size: 12px; box-shadow: var(--shadow-lg);
+    min-width: 165px; line-height: 1.45;
+  }
+  .preset-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .preset-chip {
+    background: var(--bg); color: var(--text); border: 1px solid var(--border-strong);
+    border-radius: 999px; padding: 4px 11px; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .preset-chip:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+  .visual-area { margin: 10px 0; }
+  .verdict-banner {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--bg); margin-bottom: 10px;
+  }
+  .verdict-banner.allow { background: var(--ok-soft); border-color: rgba(22,163,74,0.35); color: var(--ok); }
+  .verdict-banner.deny { background: var(--bad-soft); border-color: rgba(220,38,38,0.35); color: var(--bad); }
+  .verdict-banner.warn { background: var(--warn-soft); border-color: rgba(217,119,6,0.35); color: var(--warn); }
+  details.raw-json { margin-top: 10px; }
+  details.raw-json > summary {
+    cursor: pointer; font-size: 12px; font-weight: 600; color: var(--muted);
+    user-select: none; padding: 4px 0;
+  }
+  details.raw-json > summary:hover { color: var(--text); }
+  .pw-wrap { position: relative; display: flex; align-items: center; width: 100%; }
+  .pw-wrap input { width: 100%; padding-right: 34px; }
+  .pw-eye {
+    position: absolute; right: 6px; background: transparent; border: none;
+    color: var(--muted); padding: 3px 5px; font-size: 13px; cursor: pointer;
+  }
+  .pw-eye:hover { color: var(--text); }
+  .checklist-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 8px; }
+  .check-item {
+    display: flex; align-items: center; gap: 8px; padding: 9px 11px;
+    border-radius: 9px; border: 1px solid var(--border); background: var(--bg);
+    font-size: 12px; font-weight: 600; cursor: pointer; text-align: left; color: var(--text);
+  }
+  .check-item:hover { border-color: var(--accent); }
+  .check-item.done { background: var(--ok-soft); border-color: rgba(22,163,74,0.3); color: var(--ok); }
+  .pal-item.selected { border-color: var(--accent); background: var(--accent-soft); }
+  .sim-banner {
+    display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    padding: 8px 12px; border-radius: 9px; margin-bottom: 12px;
+    background: var(--warn-soft); border: 1px solid rgba(217,119,6,0.35); color: var(--warn);
+    font-size: 12px; font-weight: 600;
+  }
+  .sim-banner.open { display: flex; }
   .live-pulse {
     display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600;
     padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border);
@@ -649,6 +702,24 @@ DASHBOARD_HTML = """<!DOCTYPE html>
           <button class="tabbtn" data-tab="admin" data-jump="iam">Users &amp; IAM Admin</button>
         </nav>
 
+        <!-- v4.4.0 Interactive Quickstart Onboarding Checklist -->
+        <section class="panel" id="onboardingChecklist" style="padding:14px 16px;">
+          <div class="panel-head" style="margin-bottom:10px;">
+            <div>
+              <h3 data-i18n="onboard_title">Quickstart Guide</h3>
+              <div class="panel-desc" id="onboardProgress">Complete these steps to get the most out of your GPU cluster</div>
+            </div>
+            <button id="dismissChecklistBtn" class="ghost" style="font-size:12px;">Dismiss ✕</button>
+          </div>
+          <div class="checklist-grid">
+            <button type="button" class="check-item" id="chkAuth" data-jump="users"><span>○</span><span data-i18n="chk_auth">1. Sign in as Admin</span></button>
+            <button type="button" class="check-item" id="chkStream" data-jump="telemetry"><span>○</span><span data-i18n="chk_stream">2. Live Hardware Telemetry</span></button>
+            <button type="button" class="check-item" id="chkTopo" data-jump="topology"><span>○</span><span data-i18n="chk_topo">3. Inspect Fabric Topology</span></button>
+            <button type="button" class="check-item" id="chkAlloc" data-jump="compute"><span>○</span><span data-i18n="chk_alloc">4. Match or Allocate a GPU</span></button>
+            <button type="button" class="check-item" id="chkTeam" data-jump="iam"><span>○</span><span data-i18n="chk_team">5. Issue Scoped API Key / User</span></button>
+          </div>
+        </section>
+
         <div class="kpi-grid">
           <div class="kpi-card"><div class="kpi-label">Active GPU Reservations</div><div class="kpi-value" id="mActive">-</div><div class="kpi-sub">Held / Bound GPUs</div></div>
           <div class="kpi-card"><div class="kpi-label">Settled Serving Groups</div><div class="kpi-value" id="mSettled">-</div><div class="kpi-sub">Verified DRA return</div></div>
@@ -693,8 +764,8 @@ DASHBOARD_HTML = """<!DOCTYPE html>
               <div class="panel-desc" id="ovTopoMeta">Real-time node fabric, GPU slot occupancy, VRAM &amp; thermal health</div>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button id="ovSyncK8sBtn" class="secondary" style="padding:5px 10px;font-size:12px;">☸ Sync K8s</button>
-              <button id="ovLoadDemoBtn" class="secondary" style="padding:5px 10px;font-size:12px;">✦ Reload Fabric</button>
+              <button id="ovSyncK8sBtn" class="secondary" style="padding:5px 10px;font-size:12px;">☸ Live Cluster</button>
+              <button id="ovLoadDemoBtn" class="secondary" style="padding:5px 10px;font-size:12px;">✦ Demo Sandbox</button>
               <button data-jump="topology" class="secondary" style="padding:5px 10px;font-size:12px;">🕸️ Fabric Graph</button>
               <button data-jump="telemetry" style="padding:5px 10px;font-size:12px;">📈 Live Telemetry →</button>
             </div>
@@ -724,8 +795,15 @@ DASHBOARD_HTML = """<!DOCTYPE html>
 
         <section class="panel" id="v40SmartAllocator">
           <div class="panel-head">
-            <h3>Intelligent Workload-Aware Auto-GPU Allocator</h3>
+            <h3 data-i18n="hdr_smart_alloc">Intelligent Workload-Aware Auto-GPU Allocator</h3>
             <span class="badge">Live Cluster Best-Fit</span>
+          </div>
+          <div class="preset-chips" id="v40PresetChips">
+            <button type="button" class="preset-chip" data-preset="training:70:max_performance">⚡ Llama-3 70B Full Train</button>
+            <button type="button" class="preset-chip" data-preset="finetuning_lora:14:balanced">🎯 Qwen 14B LoRA</button>
+            <button type="button" class="preset-chip" data-preset="inference:32:balanced">💬 DeepSeek-R1 32B Serving</button>
+            <button type="button" class="preset-chip" data-preset="embedding:1:min_cost">🔎 BGE-M3 Embedding</button>
+            <button type="button" class="preset-chip" data-preset="batch_vision:7:min_cost">🖼️ Vision Batch</button>
           </div>
           <div class="row-form">
             <select id="v40WorkloadType">
@@ -744,10 +822,25 @@ DASHBOARD_HTML = """<!DOCTYPE html>
             </select>
             <button id="v40MatchGpuBtn">Auto-Match Best GPU</button>
             <button id="v40AllocGpuBtn" class="okbtn">Allocate Live GPU</button>
-            <button id="v40ListAllocsBtn" class="secondary">Active Allocations</button>
+            <button id="v40ListAllocsBtn" class="secondary">↻ Refresh Allocations</button>
           </div>
           <div id="v40VisualCard" class="score-card" style="display:none;"></div>
-          <div class="logbox" id="v40Log">Select a workload type and model size (B) to automatically compute VRAM/TFLOPS and match the optimal healthy GPU (MIG slice, single GPU, or NVLink gang).</div>
+          <div id="v40CandidatesWrap" class="visual-area"></div>
+          <details class="raw-json">
+            <summary>Raw Allocator JSON</summary>
+            <div class="logbox" id="v40Log">Select a workload preset or parameters above to compute VRAM/TFLOPS and match the optimal healthy GPU.</div>
+          </details>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h3>Active Live GPU Allocations</h3>
+            <span class="mono" id="v40AllocsCount">0 active</span>
+          </div>
+          <table>
+            <thead><tr><th>Allocation ID</th><th>Workload</th><th>Placement (Node / GPU)</th><th>SKU / Mode</th><th>Score / Cost</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="v40AllocsBody"><tr><td colspan="7" style="color:var(--muted);">No live smart GPU allocations yet. Click "Allocate Live GPU" above.</td></tr></tbody>
+          </table>
         </section>
       </div>
 
@@ -877,7 +970,11 @@ DASHBOARD_HTML = """<!DOCTYPE html>
             <button id="diagOomBtn" class="secondary">Diagnose Sample OOM</button>
             <button id="runEvalAbBtn" class="secondary">Run A/B Model Eval</button>
           </div>
-          <div class="logbox" id="v31DxLog">Deploy a Hugging Face model or invoke /v1/messages and /v1/rerank directly.</div>
+          <div id="v31VisualArea" class="visual-area"></div>
+          <details class="raw-json">
+            <summary>Raw API JSON</summary>
+            <div class="logbox" id="v31DxLog">Deploy a Hugging Face model or invoke /v1/messages and /v1/rerank directly.</div>
+          </details>
         </section>
       </div>
 
@@ -913,19 +1010,30 @@ DASHBOARD_HTML = """<!DOCTYPE html>
             <input id="approveJobId" type="text" placeholder="PendingApproval job_id" style="width:200px;" />
             <button id="approveJobBtn" class="okbtn">4-Eyes Approve Job</button>
           </div>
-          <div class="logbox" id="v3ControlLog">Simulate scheduling policies, inspect Slurm-style partitions, or calculate optimal 3D parallelism &amp; GRPO plans.</div>
+          <div id="schedVisualArea" class="visual-area"></div>
+          <details class="raw-json">
+            <summary>Raw Scheduler JSON</summary>
+            <div class="logbox" id="v3ControlLog">Simulate scheduling policies, inspect Slurm-style partitions, or calculate optimal 3D parallelism &amp; GRPO plans.</div>
+          </details>
         </section>
 
         <section class="panel">
           <div class="panel-head">
             <h3>Advance GPU Calendar Reservations</h3>
-            <span class="mono" id="calMsg">Sweep-line conflict validation</span>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="mono" id="calMsg">Sweep-line conflict validation</span>
+              <button id="refreshCalBtn" class="secondary" style="padding:4px 9px;font-size:12px;">↻ Refresh</button>
+            </div>
           </div>
           <div class="row-form">
             <input id="calTitle" type="text" value="Distributed Training Window" style="width:220px;" />
             <input id="calGpus" type="number" value="4" min="1" max="64" style="width:76px;" />
             <button id="bookCalBtn">Reserve 2h Slot</button>
           </div>
+          <table>
+            <thead><tr><th>Title</th><th>GPUs</th><th>Window</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="calTableBody"><tr><td colspan="5" style="color:var(--muted);">No upcoming calendar reservations.</td></tr></tbody>
+          </table>
         </section>
       </div>
 
@@ -1017,9 +1125,14 @@ DASHBOARD_HTML = """<!DOCTYPE html>
               <button type="button" class="topo-view-btn" data-tview="cards">📋 Node &amp; GPU Cards</button>
               <button type="button" class="topo-view-btn" data-tview="matrix">▦ topo -m Matrix</button>
             </div>
-            <button id="syncK8sTopoBtn" class="secondary">☸ Sync K8s</button>
-            <button id="syncDemoTopoBtn" class="secondary">✦ Reload Multi-Rack</button>
+            <button id="syncK8sTopoBtn" class="okbtn" style="padding:7px 12px;font-size:12px;">☸ Live Cluster</button>
+            <button id="syncDemoTopoBtn" class="secondary" style="padding:7px 11px;font-size:12px;">✦ Demo Sandbox</button>
           </div>
+        </div>
+
+        <div class="sim-banner" id="simModeBanner">
+          <span>⚠ Simulated Multi-Rack Sandbox Mode — Showing synthetic H100/L40S demo nodes (not real cluster hardware).</span>
+          <button type="button" id="switchRealClusterBtn" class="okbtn" style="padding:4px 10px;font-size:12px;">Switch to Real K8s Cluster</button>
         </div>
 
         <section class="panel" id="v42TopologyPanel">
@@ -1103,12 +1216,30 @@ DASHBOARD_HTML = """<!DOCTYPE html>
 
         <section class="panel" id="v34ClusterMonitor">
           <div class="panel-head">
-            <h3>Per-GPU Health Status Grid</h3>
+            <h3>Active Cluster Alerts</h3>
             <span class="mono" id="v34ClusterKpi">Nodes: - · GPUs: - · SM: -%</span>
           </div>
-          <div id="v34GpuGrid" class="gpu-heatmap"></div>
+          <table>
+            <thead><tr><th>Severity</th><th>Target</th><th>Rule</th><th>Message</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="alertsTableBody"><tr><td colspan="6" style="color:var(--muted);">No active cluster alerts — all nodes healthy.</td></tr></tbody>
+          </table>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h3>Idle-GPU Zombie Radar &amp; Waste Estimator</h3>
+            <span class="mono" id="idleRadarSummary">0 zombie GPUs</span>
+          </div>
+          <table>
+            <thead><tr><th>Node / GPU</th><th>SKU</th><th>Pod / Workload</th><th>Owner / Team</th><th>Idle / SM</th><th>Est. Waste</th></tr></thead>
+            <tbody id="idleRadarBody"><tr><td colspan="6" style="color:var(--muted);">No idle allocated zombie GPUs detected.</td></tr></tbody>
+          </table>
+          <div id="v34GpuGrid" class="gpu-heatmap" style="margin-top:14px;"></div>
           <svg id="v34SparklineSvg" viewBox="0 0 360 56" width="360" height="56" style="display:none;"></svg>
-          <div class="logbox" id="v34MonitorLog" style="margin-top:10px;">Select an action above to inspect Active Alerts, Idle-GPU Zombie Radar, or Cost Anomalies.</div>
+          <details class="raw-json">
+            <summary>Raw Telemetry &amp; Alerts JSON</summary>
+            <div class="logbox" id="v34MonitorLog">Select an action above to inspect Active Alerts, Idle-GPU Zombie Radar, or Cost Anomalies.</div>
+          </details>
         </section>
 
         <section class="panel" id="v35OpsMigration">
@@ -1178,7 +1309,11 @@ DASHBOARD_HTML = """<!DOCTYPE html>
             <button id="evalToolBtn" class="secondary">Test Tool Guardrail</button>
             <button id="exportDrBtn" class="secondary">Export Signed DR</button>
           </div>
-          <div class="logbox" id="v32GovLog">Calculate 3-year Buy-vs-Burst ROI, test AI agent tool-call guardrails, or export an HMAC-signed tenant DR bundle.</div>
+          <div id="finopsVisualArea" class="visual-area"></div>
+          <details class="raw-json">
+            <summary>Raw Governance JSON</summary>
+            <div class="logbox" id="v32GovLog">Calculate 3-year Buy-vs-Burst ROI, test AI agent tool-call guardrails, or export an HMAC-signed tenant DR bundle.</div>
+          </details>
         </section>
 
         <section class="panel">
@@ -1216,7 +1351,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
             <input id="newUserUsername" type="text" placeholder="username (e.g. alice)" style="width:140px;" />
             <input id="newUserDisplayName" type="text" placeholder="Display Name" style="width:140px;" />
             <input id="newUserEmail" type="email" placeholder="alice@org.internal" style="width:170px;" />
-            <input id="newUserPassword" type="password" placeholder="Password (>= 8 chars)" style="width:155px;" />
+            <div class="pw-wrap" style="width:170px;"><input id="newUserPassword" type="password" placeholder="Password (>= 8 chars)" /><button type="button" class="pw-eye" data-toggle-pw="newUserPassword" title="Show/Hide Password">👁</button></div>
             <select id="newUserRole">
               <option value="Researcher">Researcher</option>
               <option value="SeniorResearcher">SeniorResearcher</option>
@@ -1267,7 +1402,11 @@ DASHBOARD_HTML = """<!DOCTYPE html>
             <button id="evalIamBtn">Evaluate IAM Policy</button>
             <button id="loadIamRolesBtn" class="secondary">List 7 Preset Roles</button>
           </div>
-          <div class="logbox" id="iamSimLog">Dry-run evaluate Explicit Deny &gt; Allow &gt; Default Deny rules for any principal and action.</div>
+          <div id="iamVisualArea" class="visual-area"></div>
+          <details class="raw-json">
+            <summary>Raw IAM Evaluation JSON</summary>
+            <div class="logbox" id="iamSimLog">Dry-run evaluate Explicit Deny &gt; Allow &gt; Default Deny rules for any principal and action.</div>
+          </details>
         </section>
 
         <!-- Scoped API Keys -->
@@ -1289,6 +1428,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
             </select>
             <button id="createKeyBtn">Create Scoped Key</button>
             <span class="mono" style="color:var(--ok);" id="newKeyOut"></span>
+            <button type="button" id="copyKeyBtn" class="secondary" style="display:none;padding:4px 9px;font-size:12px;">📋 Copy Key</button>
           </div>
           <table>
             <thead><tr><th>Name</th><th>Prefix</th><th>Scopes</th><th>Expires</th><th>Status</th><th>Action</th></tr></thead>
@@ -1404,8 +1544,8 @@ DASHBOARD_HTML = """<!DOCTYPE html>
         No administrator account exists yet. Create your initial <strong>PlatformSuperAdmin</strong> ID &amp; password below to unlock the console.
       </div>
       <div class="field"><label>Username</label><input id="loginUsername" type="text" placeholder="admin" autocomplete="username" /></div>
-      <div class="field"><label>Password <span id="pwHintText" style="font-weight:400;color:var(--muted);"></span></label><input id="loginPassword" type="password" placeholder="••••••••" autocomplete="current-password" /></div>
-      <div class="field" id="loginPasswordConfirmField" style="display:none;"><label>Confirm Password</label><input id="loginPasswordConfirm" type="password" placeholder="Re-enter password (min 8 chars)" autocomplete="new-password" /></div>
+      <div class="field"><label>Password <span id="pwHintText" style="font-weight:400;color:var(--muted);"></span></label><div class="pw-wrap"><input id="loginPassword" type="password" placeholder="••••••••" autocomplete="current-password" /><button type="button" class="pw-eye" data-toggle-pw="loginPassword" title="Show/Hide Password">👁</button></div></div>
+      <div class="field" id="loginPasswordConfirmField" style="display:none;"><label>Confirm Password</label><div class="pw-wrap"><input id="loginPasswordConfirm" type="password" placeholder="Re-enter password (min 8 chars)" autocomplete="new-password" /><button type="button" class="pw-eye" data-toggle-pw="loginPasswordConfirm" title="Show/Hide Password">👁</button></div></div>
       <div class="field" id="loginEmailField" style="display:none;"><label>Email (Optional)</label><input id="loginEmail" type="email" placeholder="admin@org.internal" /></div>
       <div style="display:flex;gap:8px;margin-top:6px;">
         <button id="localLoginSubmitBtn" style="flex:1;">Sign In</button>
@@ -1440,6 +1580,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
   </div>
 </div>
 
+<div id="chartTooltip"></div>
 <div id="toastContainer"></div>
 
 <script>
@@ -1527,6 +1668,12 @@ function navigateTo(pageId) {
     } else if (!lastTopologyData) {
       refreshClusterTopology(true);
     }
+  }
+  if (pageId === "topology") markChecklistStep("topo");
+  if (getToken()) {
+    if (pageId === "noc") { loadAlertsTable(true); loadIdleRadarTable(true); }
+    if (pageId === "compute") { loadSmartAllocations(true); }
+    if (pageId === "scheduler") { loadCalendarTable(true); }
   }
 }
 
@@ -1871,6 +2018,9 @@ async function syncAuthenticatedData() {
   }
   await loadPublicStatus();
   await loadClusterList();
+  markChecklistStep("auth");
+  if ((keys.items || []).length > 0) markChecklistStep("team");
+  updateOnboardingChecklist();
   startTelemetryStream();
   return true;
 }
@@ -1992,14 +2142,16 @@ async function createUserAccount() {
   }
 }
 
-// --- Smart GPU Allocator Visual Renderer ---
+// --- Smart GPU Allocator Visual Renderer + Candidates Table + Active Allocations ---
 function renderAllocatorCard(data) {
   const card = $("v40VisualCard");
-  if (!data) { card.style.display = "none"; return; }
+  const candWrap = $("v40CandidatesWrap");
+  if (!data) { card.style.display = "none"; if (candWrap) candWrap.innerHTML = ""; return; }
   const match = data.best_match || data.allocation;
   if (!match) {
     card.style.display = "block";
-    card.innerHTML = `<strong>No Eligible GPU Found</strong><div class="page-sub">${esc(data.explanation_ko || data.explanation_en || "Ingest cluster telemetry in Cluster NOC first.")}</div>`;
+    card.innerHTML = `<strong>No Eligible GPU Found</strong><div class="page-sub">${esc(data.explanation_ko || data.explanation_en || "No healthy free GPU satisfies this requirement right now.")}</div>`;
+    if (candWrap) candWrap.innerHTML = "";
     return;
   }
   const bd = match.score_breakdown || {};
@@ -2024,6 +2176,234 @@ function renderAllocatorCard(data) {
       ${dims.map(([k, v]) => `<div><div style="display:flex;justify-content:space-between;font-size:11px;"><span>${k}</span><strong>${v}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, Math.max(0, v))}%"></div></div></div>`).join("")}
     </div>
   `;
+  const alts = [match, ...(data.alternatives || [])].slice(0, 4);
+  if (candWrap && alts.length > 1) {
+    candWrap.innerHTML = `<table>
+      <thead><tr><th>Rank</th><th>Node</th><th>GPU / Mode</th><th>VRAM</th><th>Score</th><th>Est. Cost</th></tr></thead>
+      <tbody>${alts.map((c, idx) => `<tr>
+        <td><span class="pill ${idx === 0 ? "ok" : "warn"}">#${idx + 1}</span></td>
+        <td class="mono">${esc(c.node)}</td>
+        <td><strong>${esc(c.gpu_sku)}</strong> ${c.mig_profile ? `<span class="mig-chip">MIG ${esc(c.mig_profile)}</span>` : `×${esc(c.gpu_count || 1)}`}</td>
+        <td class="mono">${esc(c.total_vram_gib)} GiB</td>
+        <td><strong>${esc(c.score)}</strong>/100</td>
+        <td class="mono">${esc(c.estimated_hourly_microcredits)} µC/hr</td>
+      </tr>`).join("")}</tbody></table>`;
+  } else if (candWrap) {
+    candWrap.innerHTML = "";
+  }
+  markChecklistStep("alloc");
+}
+
+async function loadSmartAllocations(silent = false) {
+  const tok = getToken();
+  if (!tok) { if (!silent) openLoginModal(); return; }
+  try {
+    const res = await apiReq("GET", "/api/v1/allocator/allocations", tok);
+    const items = res.items || [];
+    const activeCnt = items.filter((a) => a.status === "Active").length;
+    if ($("v40AllocsCount")) $("v40AllocsCount").textContent = `${activeCnt} active / ${items.length} total`;
+    if ($("v40AllocsBody")) {
+      $("v40AllocsBody").innerHTML = items.length
+        ? items.map((a) => `<tr>
+            <td class="mono">${esc(a.id)}</td>
+            <td><strong>${esc(a.workload_name || "-")}</strong><div class="mono" style="color:var(--muted);">${esc(a.workload_type || "")}</div></td>
+            <td class="mono">${esc(a.node)} / GPU ${esc(JSON.stringify(a.gpu_indices || []))}</td>
+            <td>${esc(a.gpu_sku)}${a.mig_profile ? ` <span class="mig-chip">MIG ${esc(a.mig_profile)}</span>` : ""}</td>
+            <td class="mono">${esc(a.score)}/100 · ${esc(a.estimated_hourly_microcredits)} µC/hr</td>
+            <td><span class="pill ${a.status === "Active" ? "ok" : "warn"}">${esc(a.status)}</span></td>
+            <td>${a.status === "Active" ? `<button class="danger" data-release-alloc="${esc(a.id)}">Release GPU</button>` : "-"}</td>
+          </tr>`).join("")
+        : '<tr><td colspan="7" style="color:var(--muted);">No live smart GPU allocations yet. Pick a preset above and click "Allocate Live GPU".</td></tr>';
+    }
+    if (activeCnt > 0) markChecklistStep("alloc");
+  } catch (err) {
+    if (!silent) showToast(err.message, "bad");
+  }
+}
+
+async function loadAlertsTable(silent = false) {
+  const tok = getToken();
+  if (!tok) { if (!silent) openLoginModal(); return; }
+  try {
+    const res = await apiReq("GET", "/api/v1/cluster-monitor/alerts", tok);
+    const items = res.items || [];
+    if ($("v34MonitorLog")) $("v34MonitorLog").textContent = JSON.stringify(res, null, 2);
+    if ($("alertsTableBody")) {
+      $("alertsTableBody").innerHTML = items.length
+        ? items.map((a) => `<tr>
+            <td><span class="pill ${a.severity === "critical" ? "bad" : "warn"}">${esc(a.severity)}</span></td>
+            <td class="mono">${esc(a.target)}</td>
+            <td><strong>${esc(a.rule)}</strong></td>
+            <td>${esc(a.message)}</td>
+            <td><span class="pill ${a.status === "Resolved" ? "ok" : (a.status === "Acknowledged" ? "warn" : "bad")}">${esc(a.status)}</span></td>
+            <td style="display:flex;gap:5px;">
+              ${a.status === "Active" ? `<button class="secondary" style="padding:3px 8px;font-size:11px;" data-ack-alert="${esc(a.id)}">Ack</button>` : ""}
+              ${a.status !== "Resolved" ? `<button class="okbtn" data-resolve-alert="${esc(a.id)}">Resolve</button>` : "-"}
+            </td>
+          </tr>`).join("")
+        : '<tr><td colspan="6" style="color:var(--ok);">✓ No active cluster alerts — all nodes &amp; GPUs healthy.</td></tr>';
+    }
+  } catch (err) {
+    if (!silent) showToast(err.message, "bad");
+  }
+}
+
+async function loadIdleRadarTable(silent = false) {
+  const tok = getToken();
+  if (!tok) { if (!silent) openLoginModal(); return; }
+  try {
+    const res = await apiReq("GET", "/api/v1/cluster-monitor/idle-radar", tok);
+    const items = res.items || [];
+    if ($("v34MonitorLog")) $("v34MonitorLog").textContent = JSON.stringify(res, null, 2);
+    if ($("idleRadarSummary")) {
+      $("idleRadarSummary").textContent = `${items.length} zombie GPU(s) · Est. Waste ${Number(res.estimated_total_waste_microcredits_per_hr || 0).toLocaleString()} µC/hr`;
+    }
+    if ($("idleRadarBody")) {
+      $("idleRadarBody").innerHTML = items.length
+        ? items.map((g) => `<tr>
+            <td class="mono">${esc(g.node)}/gpu-${esc(g.gpu_index)}</td>
+            <td>${esc(g.gpu_sku)}</td>
+            <td class="mono">${esc(g.pod_name || "-")}</td>
+            <td>${esc(g.owner || "-")} <span class="mono" style="color:var(--muted);">(${esc(g.team || "-")})</span></td>
+            <td class="mono"><span class="pill warn">${esc(g.idle_minutes)}m idle</span> · SM ${esc(g.sm_util_pct)}%</td>
+            <td class="mono" style="color:var(--bad);font-weight:700;">${Number(g.estimated_waste_microcredits_per_hr || 0).toLocaleString()} µC/hr</td>
+          </tr>`).join("")
+        : '<tr><td colspan="6" style="color:var(--ok);">✓ Zero idle zombie GPUs detected right now.</td></tr>';
+    }
+  } catch (err) {
+    if (!silent) showToast(err.message, "bad");
+  }
+}
+
+async function loadCalendarTable(silent = false) {
+  const tok = getToken();
+  if (!tok) { if (!silent) openLoginModal(); return; }
+  try {
+    const res = await apiReq("GET", "/api/v1/reservations/calendar", tok);
+    const items = res.items || [];
+    if ($("calTableBody")) {
+      $("calTableBody").innerHTML = items.length
+        ? items.map((r) => `<tr>
+            <td><strong>${esc(r.title)}</strong><div class="mono" style="color:var(--muted);">${esc(r.id)}</div></td>
+            <td class="mono">${esc(r.gpu_count)} GPUs</td>
+            <td class="mono">${esc(String(r.start_at || "").slice(0, 16).replace("T", " "))} → ${esc(String(r.end_at || "").slice(11, 16))}</td>
+            <td><span class="pill ${r.status === "Cancelled" ? "bad" : "ok"}">${esc(r.status || "Scheduled")}</span></td>
+            <td>${r.status !== "Cancelled" ? `<button class="danger" data-cancel-cal="${esc(r.id)}">Cancel</button>` : "-"}</td>
+          </tr>`).join("")
+        : '<tr><td colspan="5" style="color:var(--muted);">No upcoming GPU calendar reservations.</td></tr>';
+    }
+  } catch (err) {
+    if (!silent) showToast(err.message, "bad");
+  }
+}
+
+function renderLlmVisual(kind, data) {
+  const box = $("v31VisualArea");
+  if (!box || !data) return;
+  if (kind === "messages") {
+    const reply = (data.content || []).map((c) => c.text || "").join("") || data.text || JSON.stringify(data);
+    box.innerHTML = `<div class="chat-feed" style="max-height:220px;">
+      <div class="chat-msg user">${esc($("pgPrompt").value)}</div>
+      <div class="chat-msg bot"><strong>${esc(data.model || $("pgModel").value)}</strong> · <span class="mono" style="color:var(--muted);">${esc(data.usage?.input_tokens ?? "-")} in / ${esc(data.usage?.output_tokens ?? "-")} out tokens</span><div style="margin-top:5px;">${esc(reply)}</div></div>
+    </div>`;
+  } else if (kind === "rerank") {
+    const rows = data.results || [];
+    box.innerHTML = `<div class="score-card"><strong>RAG Rerank Relevance Scores</strong>
+      <div class="score-bars" style="grid-template-columns:1fr;margin-top:8px;">
+        ${rows.map((r, i) => `<div><div style="display:flex;justify-content:space-between;font-size:12px;"><span>#${i + 1} · ${esc(r.document?.text || ("Doc " + r.index))}</span><strong>${(Number(r.relevance_score || 0) * 100).toFixed(1)}%</strong></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, Math.round(Number(r.relevance_score || 0) * 100))}%"></div></div></div>`).join("")}
+      </div></div>`;
+  } else if (kind === "oom") {
+    const rec = (data.recommendations || [])[0] || data.suggested_fix || "Reduce micro-batch size or enable ZeRO-3 / activation checkpointing.";
+    box.innerHTML = `<div class="verdict-banner warn"><div><strong>Failure Diagnosis: ${esc(data.category || data.root_cause || "OOM Detected")}</strong><div style="font-size:12px;margin-top:2px;">${esc(data.summary || rec)}</div></div><span class="badge warn">Exit ${esc(data.exit_code ?? 137)}</span></div>
+      ${data.suggested_command ? `<div class="chat-cli">${esc(data.suggested_command)}</div>` : ""}`;
+  } else if (kind === "eval") {
+    const cands = data.candidate_results || data.results || [];
+    box.innerHTML = `<div class="verdict-banner allow"><div><strong>A/B Eval Winner: ${esc(data.winner || (cands[0]?.name || "Completed"))}</strong></div><span class="badge ok">${esc(data.status || "Completed")}</span></div>
+      ${cands.length ? `<table><thead><tr><th>Candidate</th><th>Model</th><th>Pass Rate</th><th>Avg Latency</th><th>Cost</th></tr></thead><tbody>${cands.map((c) => `<tr><td><strong>${esc(c.name)}</strong></td><td class="mono">${esc(c.model)}</td><td class="mono">${esc(c.pass_rate_pct ?? c.score ?? "-")}%</td><td class="mono">${esc(c.avg_latency_ms ?? "-")} ms</td><td class="mono">${esc(c.estimated_cost_microcredits ?? "-")} µC</td></tr>`).join("")}</tbody></table>` : ""}`;
+  } else if (kind === "deploy") {
+    box.innerHTML = `<div class="verdict-banner allow"><div><strong>HF Model Deployment Ready: ${esc(data.model_name || data.model_ref || "Deployed")}</strong><div style="font-size:12px;">Quant: ${esc(data.quantization || "auto")} · TP=${esc(data.tensor_parallel_size || 1)} · Est. VRAM ${esc(data.estimated_vram_gib || "-")} GiB</div></div><span class="badge ok">Registered /v1</span></div>`;
+  }
+}
+
+function renderSchedVisual(kind, data) {
+  const box = $("schedVisualArea");
+  if (!box || !data) return;
+  if (kind === "3d") {
+    box.innerHTML = `<div class="kpi-grid" style="margin-bottom:0;">
+      <div class="kpi-card" style="padding:10px 12px;"><div class="kpi-label">3D Parallelism</div><div class="kpi-value" style="font-size:18px;">TP${esc(data.tp)} × PP${esc(data.pp)} × DP${esc(data.dp)}</div><div class="kpi-sub">ZeRO Stage ${esc(data.zero_stage ?? 2)}</div></div>
+      <div class="kpi-card" style="padding:10px 12px;"><div class="kpi-label">VRAM / GPU</div><div class="kpi-value" style="font-size:18px;">${esc(data.estimated_vram_per_gpu_gib ?? data.vram_per_gpu_gib ?? "-")} GiB</div><div class="kpi-sub">${esc(data.fits_in_vram === false ? "Exceeds VRAM" : "Fits cleanly")}</div></div>
+      <div class="kpi-card" style="padding:10px 12px;"><div class="kpi-label">Est. MFU</div><div class="kpi-value" style="font-size:18px;">${esc(data.estimated_mfu_pct ?? "-")}%</div><div class="kpi-sub">${esc(data.gpu_sku || "")}</div></div>
+    </div>`;
+  } else if (kind === "sim") {
+    const algos = data.comparisons || data.algorithms || [];
+    const rows = Array.isArray(algos) ? algos : Object.entries(algos).map(([k, v]) => ({ algorithm: k, ...v }));
+    box.innerHTML = rows.length ? `<table><thead><tr><th>Algorithm</th><th>Avg Wait (h)</th><th>Makespan (h)</th><th>Utilization</th></tr></thead><tbody>${rows.map((r) => `<tr><td><strong>${esc(r.algorithm || r.name)}</strong></td><td class="mono">${esc(r.avg_wait_hours ?? r.avg_wait_time ?? "-")}</td><td class="mono">${esc(r.makespan_hours ?? r.makespan ?? "-")}</td><td class="mono">${esc(r.gpu_utilization_pct ?? r.utilization_pct ?? "-")}%</td></tr>`).join("")}</tbody></table>` : "";
+  } else if (kind === "partitions") {
+    const parts = data.items || data.partitions || [];
+    box.innerHTML = parts.length ? `<table><thead><tr><th>Partition</th><th>Algorithm</th><th>Max GPUs</th><th>Preemptible</th></tr></thead><tbody>${parts.map((p) => `<tr><td><strong>${esc(p.name)}</strong></td><td class="mono">${esc(p.algorithm || p.scheduler_algorithm)}</td><td class="mono">${esc(p.max_gpus_per_job ?? "-")}</td><td>${p.allow_preemption ? "Yes" : "No"}</td></tr>`).join("")}</tbody></table>` : "";
+  } else if (kind === "grpo") {
+    box.innerHTML = `<div class="verdict-banner allow"><div><strong>GRPO / RLHF Colocation Plan</strong><div style="font-size:12px;">Actor/Rollout GPUs: ${esc(data.rollout_gpus ?? data.actor_gpus ?? "-")} · Ref/Critic GPUs: ${esc(data.ref_gpus ?? "-")} · Mode: ${esc(data.colocation_strategy || "hybrid")}</div></div><span class="badge ok">${esc(data.total_gpus ?? "-")} GPUs</span></div>`;
+  }
+}
+
+function renderFinopsVisual(kind, data) {
+  const box = $("finopsVisualArea");
+  if (!box || !data) return;
+  if (kind === "roi") {
+    box.innerHTML = `<div class="kpi-grid" style="margin-bottom:0;">
+      <div class="kpi-card" style="padding:10px 12px;"><div class="kpi-label">Recommendation</div><div class="kpi-value" style="font-size:18px;">${esc(data.recommendation || "Buy On-Prem")}</div></div>
+      <div class="kpi-card" style="padding:10px 12px;"><div class="kpi-label">Break-Even</div><div class="kpi-value" style="font-size:18px;">${esc(data.break_even_months ?? "-")} mo</div></div>
+      <div class="kpi-card" style="padding:10px 12px;"><div class="kpi-label">3-Yr Savings</div><div class="kpi-value" style="font-size:18px;color:var(--ok);">${esc(data.savings_pct ?? "-")}%</div></div>
+    </div>`;
+  } else if (kind === "tool") {
+    const decision = String(data.decision || (data.allowed ? "allow" : "deny")).toLowerCase();
+    const cls = decision.includes("allow") ? "allow" : (decision.includes("hitl") || decision.includes("approv") ? "warn" : "deny");
+    box.innerHTML = `<div class="verdict-banner ${cls}"><div><strong>Guardrail Decision: ${esc(decision.toUpperCase())}</strong><div style="font-size:12px;">${esc(data.reason || "Evaluated against tenant agent tool policy.")}</div></div><span class="badge">${esc(data.tool_name || "")}</span></div>`;
+  } else if (kind === "dr") {
+    box.innerHTML = `<div class="verdict-banner allow"><div><strong>Signed DR Snapshot Exported</strong><div class="mono" style="font-size:11px;">HMAC-SHA256: ${esc(String(data.signature || data.hmac_sha256 || "").slice(0, 28))}…</div></div><span class="badge ok">Verified</span></div>`;
+  }
+}
+
+function renderIamVisual(kind, data) {
+  const box = $("iamVisualArea");
+  if (!box || !data) return;
+  if (kind === "eval") {
+    const ok = !!data.allowed;
+    box.innerHTML = `<div class="verdict-banner ${ok ? "allow" : "deny"}"><div><strong>IAM Decision: ${ok ? "ALLOW ✓" : "DENY ✕"}</strong><div style="font-size:12px;">${esc(data.reason || (ok ? "Matched allow policy statement." : "Denied by explicit deny or default deny."))}</div></div><span class="mono">${esc(data.matched_rule || data.effect || "")}</span></div>`;
+  } else if (kind === "roles") {
+    const roles = data.roles || data.items || [];
+    const list = Array.isArray(roles) ? roles : Object.entries(roles).map(([k, v]) => ({ name: k, ...(typeof v === "object" ? v : { description: v }) }));
+    box.innerHTML = list.length ? `<table><thead><tr><th>Preset Role</th><th>Description / Permissions</th></tr></thead><tbody>${list.map((r) => `<tr><td><span class="badge">${esc(r.name || r.id)}</span></td><td style="font-size:12px;">${esc(r.description || (r.actions || r.scopes || []).join(", "))}</td></tr>`).join("")}</tbody></table>` : "";
+  }
+}
+
+// --- Onboarding Quickstart Checklist State ---
+const checklistState = { auth: false, stream: false, topo: false, alloc: false, team: false };
+function markChecklistStep(key) {
+  if (!key || !(key in checklistState)) return;
+  checklistState[key] = true;
+  updateOnboardingChecklist();
+}
+function updateOnboardingChecklist() {
+  const card = $("onboardingChecklist");
+  if (!card) return;
+  if (localStorage.getItem("gp_checklist_dismissed") === "1") { card.style.display = "none"; return; }
+  const map = { auth: "chkAuth", stream: "chkStream", topo: "chkTopo", alloc: "chkAlloc", team: "chkTeam" };
+  let doneCount = 0;
+  for (const [k, id] of Object.entries(map)) {
+    const el = $(id);
+    if (!el) continue;
+    const isDone = !!checklistState[k];
+    if (isDone) doneCount += 1;
+    el.classList.toggle("done", isDone);
+    const ico = el.querySelector("span");
+    if (ico) ico.textContent = isDone ? "✓" : "○";
+  }
+  if ($("onboardProgress")) {
+    $("onboardProgress").textContent = curLang === "ko"
+      ? `${doneCount}/5 단계 완료 — 각 항목을 클릭하면 바로 이동합니다`
+      : `${doneCount}/5 steps completed — click any step to jump straight there`;
+  }
 }
 
 // --- v4.3.0 Auto-Streaming Telemetry (Grafana/Prometheus UX) & Visual SVG Fabric Topology ---
@@ -2108,6 +2488,7 @@ async function startTelemetryStream() {
           history: telemetryHistory.slice(-getWindowLimit()),
         };
         if ($("nocLiveLabel")) $("nocLiveLabel").textContent = `Streaming · ${sec}s · #${ev.seq}`;
+        markChecklistStep("stream");
         renderClusterTopology(merged);
       }
     }
@@ -2126,6 +2507,43 @@ async function startTelemetryStream() {
   }
 }
 
+const chartDataStore = {};
+
+function bindChartHover(svgId) {
+  const svg = $(svgId);
+  if (!svg || svg.dataset.hoverBound) return;
+  svg.dataset.hoverBound = "1";
+  svg.addEventListener("mousemove", (ev) => {
+    const st = chartDataStore[svgId];
+    if (!st || !st.points || !st.points.length) return;
+    const rect = svg.getBoundingClientRect();
+    const relX = ((ev.clientX - rect.left) / Math.max(1, rect.width)) * st.W;
+    const frac = Math.min(1, Math.max(0, (relX - st.padL) / Math.max(1, st.plotW)));
+    const idx = st.points.length === 1 ? 0 : Math.round(frac * (st.points.length - 1));
+    const pt = st.points[idx];
+    const cx = st.points.length === 1 ? st.padL + st.plotW / 2 : st.padL + (idx / (st.points.length - 1)) * st.plotW;
+    const ch = svg.querySelector(".hover-crosshair");
+    if (ch) { ch.setAttribute("x1", cx.toFixed(1)); ch.setAttribute("x2", cx.toFixed(1)); ch.setAttribute("opacity", "0.85"); }
+    const tip = $("chartTooltip");
+    if (tip) {
+      const ts = String(pt.ts || "").slice(11, 19);
+      const rows = st.seriesList.map((s) => {
+        const val = pt[s.key] ?? 0;
+        return `<div style="display:flex;justify-content:space-between;gap:12px;"><span><span class="legend-dot" style="background:${s.color};"></span>${esc(s.label || s.key)}</span><strong>${esc(val)}${esc(s.unit ?? st.unit)}</strong></div>`;
+      }).join("");
+      tip.innerHTML = `<div class="mono" style="color:var(--muted);margin-bottom:4px;">${esc(ts)} UTC</div>${rows}`;
+      tip.style.display = "block";
+      tip.style.left = Math.min(window.innerWidth - 210, ev.clientX + 14) + "px";
+      tip.style.top = Math.max(12, ev.clientY - 24) + "px";
+    }
+  });
+  svg.addEventListener("mouseleave", () => {
+    const ch = svg.querySelector(".hover-crosshair");
+    if (ch) ch.setAttribute("opacity", "0");
+    if ($("chartTooltip")) $("chartTooltip").style.display = "none";
+  });
+}
+
 function renderSvgTimeSeries(svgId, points, seriesList, opts = {}) {
   const svg = $(svgId);
   if (!svg) return;
@@ -2133,6 +2551,8 @@ function renderSvgTimeSeries(svgId, points, seriesList, opts = {}) {
   const plotW = W - padL - padR, plotH = H - padT - padB;
   const maxY = opts.maxY || 100;
   const unit = opts.unit || "";
+  chartDataStore[svgId] = { points: points || [], seriesList, W, H, padL, plotW, unit };
+  bindChartHover(svgId);
   if (!points || points.length === 0) {
     svg.innerHTML = `<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="var(--muted)" font-size="11">Connecting to live telemetry stream…</text>`;
     return;
@@ -2172,7 +2592,8 @@ function renderSvgTimeSeries(svgId, points, seriesList, opts = {}) {
   const xLabels = `<text x="${padL}" y="${H - 5}" fill="var(--muted)" font-size="9">${esc(firstTs)}</text>`
     + `<text x="${(padL + plotW/2).toFixed(1)}" y="${H - 5}" text-anchor="middle" fill="var(--muted)" font-size="9">${esc(midTs)}</text>`
     + `<text x="${W - padR}" y="${H - 5}" text-anchor="end" fill="var(--muted)" font-size="9">${esc(lastTs)}</text>`;
-  svg.innerHTML = gridLines + threshLines + paths + xLabels;
+  const crosshair = `<line class="hover-crosshair" x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="3 3" opacity="0" />`;
+  svg.innerHTML = gridLines + threshLines + paths + crosshair + xLabels;
 }
 
 function renderMonitoringCharts(points, cluster) {
@@ -2188,30 +2609,30 @@ function renderMonitoringCharts(points, cluster) {
   }
 
   renderSvgTimeSeries("chartSmSvg", pts, [
-    { key: "avg_sm_util_pct", color: "var(--accent)", area: true },
+    { key: "avg_sm_util_pct", label: "Avg SM", unit: "%", color: "var(--accent)", area: true },
   ], { maxY: 100, unit: "%", thresholds: [{ value: 5, color: "var(--warn)" }, { value: 80, color: "var(--ok)" }] });
 
   renderSvgTimeSeries("chartVramSvg", pts, [
-    { key: "vram_util_pct", color: "#8b5cf6", area: true },
+    { key: "vram_util_pct", label: "VRAM Util", unit: "%", color: "#8b5cf6", area: true },
   ], { maxY: 100, unit: "%" });
 
   renderSvgTimeSeries("chartThermalSvg", pts, [
-    { key: "avg_temp_c", color: "#ea580c", area: false },
-    { key: "total_power_kw", color: "var(--accent)", scale: 10, area: false },
+    { key: "avg_temp_c", label: "Avg Temp", unit: "°C", color: "#ea580c", area: false },
+    { key: "total_power_kw", label: "Power", unit: " kW", color: "var(--accent)", scale: 10, area: false },
   ], { maxY: 100, unit: "", thresholds: [{ value: 82, color: "var(--bad)" }] });
 
   const maxGpus = Math.max(4, Number(last.total_gpus || cluster?.total_gpus || 8));
   renderSvgTimeSeries("chartAllocSvg", pts, [
-    { key: "allocated_gpus", color: "var(--ok)", area: true },
-    { key: "warning_gpus", color: "var(--warn)", area: false },
-    { key: "pending_queue_depth", color: "var(--muted)", area: false },
+    { key: "allocated_gpus", label: "Allocated", unit: " GPU", color: "var(--ok)", area: true },
+    { key: "warning_gpus", label: "Warnings", unit: "", color: "var(--warn)", area: false },
+    { key: "pending_queue_depth", label: "Queue", unit: "", color: "var(--muted)", area: false },
   ], { maxY: maxGpus, unit: "" });
 
   const maxBw = Math.max(400, ...pts.map((p) => Math.max(Number(p.ib_tx_gbps || 0), Number(p.ib_rx_gbps || 0), Number(p.nvlink_agg_gbps || 0) / 5)));
   renderSvgTimeSeries("chartNetSvg", pts, [
-    { key: "ib_tx_gbps", color: "#7c3aed", area: true },
-    { key: "ib_rx_gbps", color: "#0ea5e9", area: false },
-    { key: "nvlink_agg_gbps", color: "#10b981", scale: 0.2, area: false },
+    { key: "ib_tx_gbps", label: "IB TX", unit: " Gbps", color: "#7c3aed", area: true },
+    { key: "ib_rx_gbps", label: "IB RX", unit: " Gbps", color: "#0ea5e9", area: false },
+    { key: "nvlink_agg_gbps", label: "NVLink", unit: " GB/s", color: "#10b981", scale: 0.2, area: false },
   ], { width: 760, height: 145, maxY: Math.ceil(maxBw / 100) * 100, unit: "G" });
 }
 
@@ -2339,7 +2760,16 @@ function renderVisualFabricSvg(topo) {
     // Draw Intra-Node Interconnect Bus & Links above/between the GPU chips!
     let wiringSvg = "";
     const busY = p.y + 78;
-    if (mode === "nvswitch_full_mesh") {
+    if (gpus.length === 0) {
+      wiringSvg += `<rect x="${p.x + 14}" y="${busY + 8}" width="${nodeW - 28}" height="148" rx="10" fill="var(--bg)" stroke="var(--border-strong)" stroke-dasharray="5 4" stroke-width="1.3" />`
+        + `<text x="${p.cx}" y="${busY + 56}" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">☸ ${esc(n.nvlink_fabric || "Control Plane / CPU Node")}</text>`
+        + `<text x="${p.cx}" y="${busY + 78}" text-anchor="middle" fill="var(--muted)" font-size="10.5">CPU ${esc(n.cpu_cores || "-")} cores (${esc(n.cpu_util_pct)}%) · RAM ${esc(n.memory_gib || "-")} GiB (${esc(n.ram_util_pct)}%)</text>`
+        + `<text x="${p.cx}" y="${busY + 102}" text-anchor="middle" fill="var(--ok)" font-size="10.5" font-weight="600">${esc((n.pods || []).length)} Running Pods (${esc(n.k8s_version || "K8s")})</text>`;
+    } else if (gpus.length === 1) {
+      wiringSvg += `<rect x="${p.x + 14}" y="${busY}" width="${nodeW - 28}" height="24" rx="7" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.4" />`
+        + `<text x="${p.cx}" y="${busY + 15}" text-anchor="middle" fill="var(--ok)" font-size="10.5" font-weight="700">⚡ ${esc(n.nvlink_fabric || "PCIe GPU Bus")} · Live DRA/DCGM</text>`
+        + `<line x1="${gpuCenters[0].cx}" y1="${busY + 24}" x2="${gpuCenters[0].cx}" y2="${gpuCenters[0].topY}" stroke="var(--ok)" stroke-width="2.5" />`;
+    } else if (mode === "nvswitch_full_mesh") {
       // Glowing NVSwitch 4.0 Crossbar Bus + vertical NVLink 900GB/s traces + active peer bridge
       wiringSvg += `<rect x="${p.x + 14}" y="${busY}" width="${nodeW - 28}" height="24" rx="7" fill="rgba(37,99,235,0.14)" stroke="#2563eb" stroke-width="1.6" />`
         + `<text x="${p.cx}" y="${busY + 15}" text-anchor="middle" fill="#2563eb" font-size="10.5" font-weight="700">⚡ NVSwitch 4.0 Full-Mesh · 900 GB/s NVLink</text>`;
@@ -2533,6 +2963,9 @@ function showTopologyInspector(kind, objA, objB) {
         <span>NVLink: <strong>${esc(gpuObj.nvlink_gbps || 0)} GB/s</strong></span>
         <span>ECC DBE: <strong>${esc(gpuObj.ecc_dbe || 0)}</strong></span>
         <span>XID Errors: <strong>${esc((gpuObj.xid_errors || []).join(", ") || "None")}</strong></span>
+        ${gpuObj.architecture ? `<span>Arch: <strong>${esc(gpuObj.architecture)}</strong></span>` : ""}
+        ${gpuObj.driver_version ? `<span>Driver: <strong class="mono">${esc(gpuObj.driver_version)}</strong></span>` : ""}
+        ${gpuObj.pci_bus_id ? `<span>PCIe: <strong class="mono">${esc(gpuObj.pci_bus_id)}</strong></span>` : ""}
       </div>
       <div class="page-sub" style="margin-top:8px;">
         Workload: <span class="mono">${esc(gpuObj.pod_name || "Unallocated (Available)")}</span>
@@ -2605,9 +3038,15 @@ function renderClusterTopology(topo) {
   if (!topo) return;
   lastTopologyData = topo;
   const c = topo.cluster || {};
+  const isSim = !!c.is_simulated || c.source === "simulated_demo";
   $("topoClusterName").textContent = c.name || "kube-gpu-cloud";
-  $("topoSourceBadge").textContent = c.source || "streaming";
-  $("topoSourceBadge").className = "badge " + (c.source === "k8s_live" || c.source === "hybrid" || c.source === "telemetry_live" ? "ok" : "");
+  const srcLabel = c.source === "k8s_dra_dcgm_live"
+    ? "● LIVE K8S + DRA + DCGM"
+    : (c.source === "k8s_live" ? "● LIVE K8S CLUSTER" : (isSim ? "⚠ SIMULATED DEMO" : (c.source || "streaming")));
+  $("topoSourceBadge").textContent = srcLabel;
+  $("topoSourceBadge").className = "badge " + (isSim ? "warn" : "ok");
+  $("simModeBanner")?.classList.toggle("open", isSim);
+  markChecklistStep("stream");
   $("topoStatNodes").textContent = `${c.ready_nodes ?? 0}/${c.total_nodes ?? 0}`;
   $("topoStatGpus").textContent = `${c.allocated_gpus ?? 0}/${c.total_gpus ?? 0} (${c.free_gpus ?? 0} free)`;
   $("topoStatSm").textContent = `${c.avg_sm_util_pct ?? 0}%`;
@@ -2877,6 +3316,11 @@ async function createScopedKey() {
       project_id: $("projectInput").value.trim() || null,
     });
     $("newKeyOut").textContent = `Copy once: ${res.api_key}`;
+    if ($("copyKeyBtn")) {
+      $("copyKeyBtn").style.display = "inline-flex";
+      $("copyKeyBtn").dataset.keyVal = res.api_key || "";
+    }
+    markChecklistStep("team");
     showToast(`Created scoped key '${res.name}'`, "ok");
     const keys = await apiReq("GET", "/api/v1/api-keys", tok).catch(() => ({ items: [] }));
     renderKeysTable(keys.items || []);
@@ -2999,32 +3443,41 @@ async function toggleSse() {
   }
 }
 
-// --- Command Palette & i18n ---
+// --- Command Palette (Arrow Keys + Quick Actions) & Persisted i18n (v4.4.0) ---
 const I18N = {
   en: {
     title: "Kube GPU Cloud Console",
     langBtn: "한국어",
-    search: "Search pages, resources, or ask Copilot…",
+    search: "Search pages, actions, or ask Copilot…",
     grp_obs: "Observability", grp_compute: "Compute & AI", grp_sched: "Scheduling & FinOps", grp_admin: "Administration",
     nav_overview: "Overview", nav_telemetry: "Live Telemetry", nav_topology: "Fabric Topology", nav_noc: "Alerts & Ops",
     nav_compute: "Smart GPU Allocator", nav_jobs: "Workloads & Jobs", nav_workspaces: "Workspaces & Apps",
     nav_llm: "LLM & Eval Lab", nav_scheduler: "Scheduler & Calendar", nav_finops: "FinOps & Billing",
-    nav_users: "Users & Directory", nav_iam: "IAM, Keys & Audit", hdr_overview: "Cluster Overview",
+    nav_users: "Users & Directory", nav_iam: "IAM, Keys & Audit",
+    hdr_overview: "Cluster Overview", hdr_smart_alloc: "Smart GPU Allocator & Workload Fit",
+    onboard_title: "Quickstart Onboarding Checklist",
+    chk_auth: "Sign in as Admin", chk_stream: "Live Telemetry Streaming",
+    chk_topo: "Inspect Fabric Topology", chk_alloc: "Run Smart GPU Match", chk_team: "Create User / Scoped Key",
   },
   ko: {
     title: "Kube GPU Cloud 통합 콘솔",
     langBtn: "EN",
-    search: "페이지·리소스 검색 또는 코파일럿에게 바로 질문…",
+    search: "페이지·빠른 실행 검색 또는 코파일럿에게 바로 질문…",
     grp_obs: "모니터링 · 관제", grp_compute: "컴퓨트 · AI", grp_sched: "스케줄링 · 비용", grp_admin: "관리 · 보안",
     nav_overview: "개요 대시보드", nav_telemetry: "실시간 텔레메트리", nav_topology: "패브릭 토폴로지", nav_noc: "경보 · 운영",
     nav_compute: "스마트 GPU 할당", nav_jobs: "워크로드 & 작업", nav_workspaces: "워크스페이스 & 앱",
     nav_llm: "LLM & Eval 랩", nav_scheduler: "스케줄러 & 예약", nav_finops: "FinOps & 정산",
-    nav_users: "사용자 디렉터리", nav_iam: "권한(IAM) · 키 · 감사", hdr_overview: "클러스터 개요 대시보드",
+    nav_users: "사용자 디렉터리", nav_iam: "권한(IAM) · 키 · 감사",
+    hdr_overview: "클러스터 개요 대시보드", hdr_smart_alloc: "스마트 GPU 자동 추천 & 할당",
+    onboard_title: "빠른 시작 온보딩 체크리스트",
+    chk_auth: "관리자 로그인", chk_stream: "실시간 텔레메트리 연결",
+    chk_topo: "패브릭 토폴로지 확인", chk_alloc: "스마트 GPU 최적 매칭", chk_team: "팀원 / API 키 발급",
   },
 };
 
-function toggleLanguage() {
-  curLang = curLang === "en" ? "ko" : "en";
+function applyLanguage(lang) {
+  curLang = lang === "ko" ? "ko" : "en";
+  localStorage.setItem("gp_lang", curLang);
   const t = I18N[curLang];
   $("consoleTitle").textContent = t.title;
   $("langToggleBtn").textContent = t.langBtn;
@@ -3034,34 +3487,96 @@ function toggleLanguage() {
     if (k && t[k]) el.textContent = t[k];
   });
   $("pageBreadcrumb").textContent = PAGE_TITLES[activePage][curLang];
+  updateOnboardingChecklist();
+}
+
+function toggleLanguage() {
+  applyLanguage(curLang === "en" ? "ko" : "en");
+}
+
+let palEntries = [];
+let palActiveIdx = 0;
+
+function getPaletteQuickActions() {
+  return [
+    {
+      label: curLang === "ko" ? "⚡ 빠른 실행: 실제 K8s 클러스터 동기화" : "⚡ Action: Sync Live Kubernetes Cluster",
+      hint: "K8s + DCGM",
+      run: () => { navigateTo("topology"); syncClusterTopology("k8s"); },
+    },
+    {
+      label: curLang === "ko" ? "⚡ 빠른 실행: 다크 / 라이트 테마 전환" : "⚡ Action: Toggle Dark / Light Theme",
+      hint: "Theme",
+      run: () => applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"),
+    },
+    {
+      label: curLang === "ko" ? "⚡ 빠른 실행: 언어 전환 (한국어 / EN)" : "⚡ Action: Switch Language (EN / 한국어)",
+      hint: "i18n",
+      run: () => toggleLanguage(),
+    },
+    {
+      label: curLang === "ko" ? "⚡ 빠른 실행: 좀비 GPU 탐지 스캔" : "⚡ Action: Scan Idle Zombie GPUs",
+      hint: "Ops",
+      run: () => { navigateTo("noc"); loadIdleRadarTable(false); },
+    },
+    {
+      label: curLang === "ko" ? "⚡ 빠른 실행: 스마트 GPU 최적 매칭" : "⚡ Action: Auto-Match Best GPU",
+      hint: "Allocator",
+      run: () => { navigateTo("compute"); $("v40MatchGpuBtn")?.click(); },
+    },
+  ];
+}
+
+function updatePaletteHighlight() {
+  const nodes = $("cmdPaletteList").querySelectorAll(".pal-item");
+  nodes.forEach((n, i) => {
+    n.classList.toggle("active", i === palActiveIdx);
+    if (i === palActiveIdx) n.scrollIntoView({ block: "nearest" });
+  });
 }
 
 function renderPaletteItems(filterText) {
   const list = $("cmdPaletteList");
   list.innerHTML = "";
+  palEntries = [];
+  palActiveIdx = 0;
   const q = (filterText || "").trim().toLowerCase();
+
+  for (const act of getPaletteQuickActions()) {
+    if (!q || act.label.toLowerCase().includes(q) || act.hint.toLowerCase().includes(q)) {
+      palEntries.push(act);
+    }
+  }
   for (const [pageId, labels] of Object.entries(PAGE_TITLES)) {
     const label = `${labels.en} · ${labels.ko}`;
     if (!q || label.toLowerCase().includes(q) || pageId.includes(q)) {
-      const item = document.createElement("div");
-      item.className = "pal-item";
-      item.innerHTML = `<span>${esc(label)}</span><span class="mono" style="color:var(--muted);">Open</span>`;
-      item.addEventListener("click", () => { closePalette(); navigateTo(pageId); });
-      list.appendChild(item);
+      palEntries.push({
+        label,
+        hint: "Page",
+        run: () => navigateTo(pageId),
+      });
     }
   }
   if (q) {
-    const askItem = document.createElement("div");
-    askItem.className = "pal-item";
-    askItem.innerHTML = `<span>🤖 Ask Air-Gapped Copilot: "${esc(filterText)}"</span><span class="mono" style="color:var(--ok);">Enter</span>`;
-    askItem.addEventListener("click", () => {
-      closePalette();
-      $("rightSidebar").classList.remove("collapsed");
-      switchRightTab("copilot");
-      askCopilot(filterText);
+    palEntries.push({
+      label: `🤖 Ask Air-Gapped Copilot: "${filterText}"`,
+      hint: "Copilot",
+      run: () => {
+        $("rightSidebar").classList.remove("collapsed");
+        switchRightTab("copilot");
+        askCopilot(filterText);
+      },
     });
-    list.appendChild(askItem);
   }
+
+  palEntries.forEach((entry, idx) => {
+    const item = document.createElement("div");
+    item.className = "pal-item" + (idx === 0 ? " active" : "");
+    item.innerHTML = `<span>${esc(entry.label)}</span><span class="mono" style="color:var(--muted);">${esc(entry.hint)}</span>`;
+    item.addEventListener("mouseenter", () => { palActiveIdx = idx; updatePaletteHighlight(); });
+    item.addEventListener("click", () => { closePalette(); entry.run(); });
+    list.appendChild(item);
+  });
 }
 
 function openPalette() {
@@ -3077,10 +3592,27 @@ function switchRightTab(tab) {
   document.querySelectorAll(".right-pane").forEach((p) => p.classList.toggle("active", p.id === "rtab-" + tab));
 }
 
+// Persist & restore accordion group states and right drawer state
+function saveNavCollapsedState() {
+  const collapsed = [...document.querySelectorAll(".nav-group.collapsed")].map((g) => g.getAttribute("data-group")).filter(Boolean);
+  localStorage.setItem("gp_nav_collapsed", JSON.stringify(collapsed));
+}
+try {
+  const savedCollapsed = JSON.parse(localStorage.getItem("gp_nav_collapsed") || "[]");
+  if (Array.isArray(savedCollapsed)) {
+    savedCollapsed.forEach((gid) => document.querySelector(`.nav-group[data-group="${gid}"]`)?.classList.add("collapsed"));
+  }
+} catch (_) {}
+if (localStorage.getItem("gp_right_collapsed") === "1") {
+  $("rightSidebar")?.classList.add("collapsed");
+}
+applyLanguage(localStorage.getItem("gp_lang") || "en");
+
 // --- Wire Event Listeners ---
 document.querySelectorAll("[data-toggle-group]").forEach((btn) => {
   btn.addEventListener("click", () => {
     btn.closest(".nav-group")?.classList.toggle("collapsed");
+    saveNavCollapsedState();
   });
 });
 document.querySelectorAll("#leftNav .nav-item").forEach((btn) => {
@@ -3114,7 +3646,28 @@ document.querySelectorAll(".modal-tab").forEach((btn) => {
 });
 
 $("mobileMenuBtn").addEventListener("click", () => $("leftSidebar").classList.toggle("mobile-open"));
-$("rightDrawerBtn").addEventListener("click", () => $("rightSidebar").classList.toggle("collapsed"));
+$("rightDrawerBtn").addEventListener("click", () => {
+  const isCol = $("rightSidebar").classList.toggle("collapsed");
+  localStorage.setItem("gp_right_collapsed", isCol ? "1" : "0");
+});
+$("dismissChecklistBtn")?.addEventListener("click", () => {
+  localStorage.setItem("gp_checklist_dismissed", "1");
+  if ($("onboardingChecklist")) $("onboardingChecklist").style.display = "none";
+});
+$("switchRealClusterBtn")?.addEventListener("click", () => syncClusterTopology("k8s"));
+$("copyKeyBtn")?.addEventListener("click", () => {
+  const val = $("copyKeyBtn").dataset.keyVal || "";
+  if (val) { navigator.clipboard?.writeText(val); showToast("API key copied to clipboard!", "ok"); }
+});
+document.querySelectorAll("#v40PresetChips .preset-chip").forEach((chip) => {
+  chip.addEventListener("click", () => {
+    document.querySelectorAll("#v40PresetChips .preset-chip").forEach((c) => c.classList.toggle("active", c === chip));
+    if (chip.dataset.wtype) $("v40WorkloadType").value = chip.dataset.wtype;
+    if (chip.dataset.params) $("v40ParamsB").value = chip.dataset.params;
+    if (chip.dataset.obj) $("v40Objective").value = chip.dataset.obj;
+    $("v40MatchGpuBtn")?.click();
+  });
+});
 $("themeToggleBtn").addEventListener("click", () => applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"));
 $("langToggleBtn").addEventListener("click", toggleLanguage);
 $("authOpenBtn").addEventListener("click", () => openLoginModal("local"));
@@ -3136,13 +3689,30 @@ $("openPaletteBtn").addEventListener("click", openPalette);
 $("closePaletteBtn").addEventListener("click", closePalette);
 $("cmdPaletteInput").addEventListener("input", (e) => renderPaletteItems(e.target.value));
 $("cmdPaletteInput").addEventListener("keydown", (e) => {
-  if (e.key === "Escape") closePalette();
-  if (e.key === "Enter" && e.target.value.trim()) {
-    const q = e.target.value.trim();
-    closePalette();
-    $("rightSidebar").classList.remove("collapsed");
-    switchRightTab("copilot");
-    askCopilot(q);
+  if (e.key === "Escape") { closePalette(); return; }
+  if (e.key === "ArrowDown") {
+    e.preventDefault();
+    if (palEntries.length) { palActiveIdx = (palActiveIdx + 1) % palEntries.length; updatePaletteHighlight(); }
+    return;
+  }
+  if (e.key === "ArrowUp") {
+    e.preventDefault();
+    if (palEntries.length) { palActiveIdx = (palActiveIdx - 1 + palEntries.length) % palEntries.length; updatePaletteHighlight(); }
+    return;
+  }
+  if (e.key === "Enter") {
+    e.preventDefault();
+    if (palEntries[palActiveIdx]) {
+      const target = palEntries[palActiveIdx];
+      closePalette();
+      target.run();
+    } else if (e.target.value.trim()) {
+      const q = e.target.value.trim();
+      closePalette();
+      $("rightSidebar").classList.remove("collapsed");
+      switchRightTab("copilot");
+      askCopilot(q);
+    }
   }
 });
 document.addEventListener("keydown", (e) => {
@@ -3192,8 +3762,9 @@ $("bookCalBtn").addEventListener("click", async () => {
     title: $("calTitle").value.trim() || "GPU Reservation", gpu_count: Number($("calGpus").value || 4),
     start_at: now.toISOString(), end_at: end.toISOString(),
   }, null);
-  if (res) { $("calMsg").textContent = `Reserved ${res.id} (${res.gpu_count} GPUs)`; showToast("Calendar slot reserved!", "ok"); }
+  if (res) { $("calMsg").textContent = `Reserved ${res.id} (${res.gpu_count} GPUs)`; showToast("Calendar slot reserved!", "ok"); loadCalendarTable(true); }
 });
+$("refreshCalBtn")?.addEventListener("click", () => loadCalendarTable(false));
 $("refreshArtifactsBtn").addEventListener("click", async () => {
   const res = await callAndLog("/api/v1/artifacts", "GET", undefined, null);
   if (res) {
@@ -3206,30 +3777,69 @@ $("refreshArtifactsBtn").addEventListener("click", async () => {
 });
 $("scanAnomaliesBtn").addEventListener("click", () => callAndLog("/api/v1/telemetry/evaluate-anomalies", "POST", {}, "v34MonitorLog"));
 
-$("plan3dBtn").addEventListener("click", () => callAndLog("/api/v1/training/plan-3d-parallel", "POST", { model_params_b: Number($("v3ParamsB").value || 70), nodes: Number($("v3Nodes").value || 2), gpu_sku: $("v3Sku").value }, "v3ControlLog"));
-$("planGrpoBtn").addEventListener("click", () => callAndLog("/api/v1/ai-workloads/grpo-plan", "POST", { model_params_b: Number($("v3ParamsB").value || 70), nodes: Number($("v3Nodes").value || 2), gpu_sku: $("v3Sku").value }, "v3ControlLog"));
-$("simSchedBtn").addEventListener("click", () => callAndLog("/api/v1/scheduler/simulate", "POST", { cluster_gpus: 16, jobs: [{ id: "j1", gpus: 8, duration_hours: 4, priority: 10 }, { id: "j2", gpus: 2, duration_hours: 1, priority: 5 }] }, "v3ControlLog"));
-$("loadPartitionsBtn").addEventListener("click", () => callAndLog("/api/v1/scheduler/partitions", "GET", undefined, "v3ControlLog"));
+$("plan3dBtn").addEventListener("click", async () => {
+  const res = await callAndLog("/api/v1/training/plan-3d-parallel", "POST", { model_params_b: Number($("v3ParamsB").value || 70), nodes: Number($("v3Nodes").value || 2), gpu_sku: $("v3Sku").value }, "v3ControlLog");
+  renderSchedVisual("3d", res);
+});
+$("planGrpoBtn").addEventListener("click", async () => {
+  const res = await callAndLog("/api/v1/ai-workloads/grpo-plan", "POST", { model_params_b: Number($("v3ParamsB").value || 70), nodes: Number($("v3Nodes").value || 2), gpu_sku: $("v3Sku").value }, "v3ControlLog");
+  renderSchedVisual("grpo", res);
+});
+$("simSchedBtn").addEventListener("click", async () => {
+  const res = await callAndLog("/api/v1/scheduler/simulate", "POST", { cluster_gpus: 16, jobs: [{ id: "j1", gpus: 8, duration_hours: 4, priority: 10 }, { id: "j2", gpus: 2, duration_hours: 1, priority: 5 }] }, "v3ControlLog");
+  renderSchedVisual("sim", res);
+});
+$("loadPartitionsBtn").addEventListener("click", async () => {
+  const res = await callAndLog("/api/v1/scheduler/partitions", "GET", undefined, "v3ControlLog");
+  renderSchedVisual("partitions", res);
+});
 $("approveJobBtn").addEventListener("click", () => {
   const jid = $("approveJobId").value.trim();
   if (!jid) { showToast("Enter a PendingApproval job_id first.", "bad"); return; }
   callAndLog(`/api/v1/scheduler/jobs/${encodeURIComponent(jid)}/approval`, "POST", { approved: true, note: "Approved via Console" }, "v3ControlLog");
 });
 
-$("evalIamBtn").addEventListener("click", () => callAndLog("/api/v1/iam/evaluate", "POST", {
-  principals: [$("iamPrincipal").value.trim() || "user:alice"], extra_roles: [$("iamRole").value],
-  action: $("iamAction").value.trim() || "jobs:submit", resource: "*", context: { gpus: 2, priority_tier: "normal" },
-}, "iamSimLog"));
-$("loadIamRolesBtn").addEventListener("click", () => callAndLog("/api/v1/iam/roles", "GET", undefined, "iamSimLog"));
+$("evalIamBtn").addEventListener("click", async () => {
+  const res = await callAndLog("/api/v1/iam/evaluate", "POST", {
+    principals: [$("iamPrincipal").value.trim() || "user:alice"], extra_roles: [$("iamRole").value],
+    action: $("iamAction").value.trim() || "jobs:submit", resource: "*", context: { gpus: 2, priority_tier: "normal" },
+  }, "iamSimLog");
+  renderIamVisual("eval", res);
+});
+$("loadIamRolesBtn").addEventListener("click", async () => {
+  const res = await callAndLog("/api/v1/iam/roles", "GET", undefined, "iamSimLog");
+  renderIamVisual("roles", res);
+});
 
-$("hfDeployBtn").addEventListener("click", () => callAndLog("/api/v1/quick/deploy-model", "POST", { model_ref: $("hfDeployRef").value.trim() || "hf://Qwen/Qwen2.5-72B-Instruct", gpu_sku: $("v3Sku").value }, "v31DxLog"));
-$("pgAnthropicBtn").addEventListener("click", () => callAndLog("/v1/messages", "POST", { model: $("pgModel").value.trim() || "qwen2.5-72b-instruct", max_tokens: 128, messages: [{ role: "user", content: $("pgPrompt").value.trim() || "Hello" }] }, "v31DxLog"));
-$("pgRerankBtn").addEventListener("click", () => callAndLog("/v1/rerank", "POST", { model: "bge-reranker-v2-m3", query: $("pgPrompt").value.trim() || "H100 utilization", documents: ["H100 cluster average GPU utilization is 87%.", "Cafeteria menu for Friday."], top_n: 2 }, "v31DxLog"));
-$("diagOomBtn").addEventListener("click", () => callAndLog("/api/v1/diagnostics/analyze-failure", "POST", { job_id: "sample-train-job", exit_code: 137, log_lines: ["RuntimeError: CUDA out of memory. Tried to allocate 2.00 GiB"] }, "v31DxLog"));
+$("hfDeployBtn").addEventListener("click", async () => {
+  const res = await callAndLog("/api/v1/quick/deploy-model", "POST", { model_ref: $("hfDeployRef").value.trim() || "hf://Qwen/Qwen2.5-72B-Instruct", gpu_sku: $("v3Sku").value }, "v31DxLog");
+  renderLlmVisual("deploy", res);
+});
+$("pgAnthropicBtn").addEventListener("click", async () => {
+  const res = await callAndLog("/v1/messages", "POST", { model: $("pgModel").value.trim() || "qwen2.5-72b-instruct", max_tokens: 128, messages: [{ role: "user", content: $("pgPrompt").value.trim() || "Hello" }] }, "v31DxLog");
+  renderLlmVisual("messages", res);
+});
+$("pgRerankBtn").addEventListener("click", async () => {
+  const res = await callAndLog("/v1/rerank", "POST", { model: "bge-reranker-v2-m3", query: $("pgPrompt").value.trim() || "H100 utilization", documents: ["H100 cluster average GPU utilization is 87%.", "Cafeteria menu for Friday."], top_n: 2 }, "v31DxLog");
+  renderLlmVisual("rerank", res);
+});
+$("diagOomBtn").addEventListener("click", async () => {
+  const res = await callAndLog("/api/v1/diagnostics/analyze-failure", "POST", { job_id: "sample-train-job", exit_code: 137, log_lines: ["RuntimeError: CUDA out of memory. Tried to allocate 2.00 GiB"] }, "v31DxLog");
+  renderLlmVisual("oom", res);
+});
 
-$("calcRoiBtn").addEventListener("click", () => callAndLog("/api/v1/capacity/roi-plan", "POST", { gpu_sku: $("v3Sku").value, gpu_count: Number($("roiGpus").value || 8), expected_utilization_pct: Number($("roiUtil").value || 75) }, "v32GovLog"));
-$("evalToolBtn").addEventListener("click", () => callAndLog("/api/v1/guardrails/tools/evaluate", "POST", { tool_name: $("toolCheckName").value.trim() || "deploy_production", arguments: { target: "prod-cluster" } }, "v32GovLog"));
-$("exportDrBtn").addEventListener("click", () => callAndLog("/api/v1/dr/export", "POST", {}, "v32GovLog"));
+$("calcRoiBtn").addEventListener("click", async () => {
+  const res = await callAndLog("/api/v1/capacity/roi-plan", "POST", { gpu_sku: $("v3Sku").value, gpu_count: Number($("roiGpus").value || 8), expected_utilization_pct: Number($("roiUtil").value || 75) }, "v32GovLog");
+  renderFinopsVisual("roi", res);
+});
+$("evalToolBtn").addEventListener("click", async () => {
+  const res = await callAndLog("/api/v1/guardrails/tools/evaluate", "POST", { tool_name: $("toolCheckName").value.trim() || "deploy_production", arguments: { target: "prod-cluster" } }, "v32GovLog");
+  renderFinopsVisual("tool", res);
+});
+$("exportDrBtn").addEventListener("click", async () => {
+  const res = await callAndLog("/api/v1/dr/export", "POST", {}, "v32GovLog");
+  renderFinopsVisual("dr", res);
+});
 
 $("refreshClusterMonBtn").addEventListener("click", refreshClusterMonitor);
 $("sampleClusterMonBtn").addEventListener("click", ingestSampleClusterMon);
@@ -3240,18 +3850,21 @@ $("ovLoadDemoBtn").addEventListener("click", () => syncClusterTopology("demo"));
 $("nocRefreshInterval").addEventListener("change", (e) => setNocAutoRefresh(e.target.value));
 $("topoStatusFilter").addEventListener("change", () => renderClusterTopology(lastTopologyData));
 $("topoSkuFilter").addEventListener("change", () => renderClusterTopology(lastTopologyData));
-$("loadIdleRadarBtn").addEventListener("click", () => callAndLog("/api/v1/cluster-monitor/idle-radar", "GET", undefined, "v34MonitorLog"));
-$("loadAlertsBtn").addEventListener("click", () => callAndLog("/api/v1/cluster-monitor/alerts", "GET", undefined, "v34MonitorLog"));
+$("loadIdleRadarBtn").addEventListener("click", () => loadIdleRadarTable(false));
+$("loadAlertsBtn").addEventListener("click", () => loadAlertsTable(false));
 $("nocLiveToggleBtn").addEventListener("click", toggleNocLive);
 
 $("reapIdleBtn").addEventListener("click", () => callAndLog("/api/v1/cluster-monitor/reap-idle", "POST", { force: true, dry_run: true }, "v35OpsLog"));
 $("dailyDigestBtn").addEventListener("click", () => callAndLog("/api/v1/cluster-monitor/daily-digest", "POST", { dispatch: false }, "v35OpsLog"));
 $("migrateSlurmBtn").addEventListener("click", () => callAndLog("/api/v1/migrate/slurm", "POST", { script_text: "#!/bin/bash\\n#SBATCH --job-name=llama3-sft\\n#SBATCH --partition=gpu\\n#SBATCH --nodes=2\\n#SBATCH --gres=gpu:h100:4\\n#SBATCH --time=06:00:00\\nsrun torchrun train.py --epochs 3" }, "v36UxLog"));
-$("runEvalAbBtn").addEventListener("click", () => callAndLog("/api/v1/evals/runs", "POST", {
-  name: "ui-ab-eval",
-  candidates: [{ name: "base-8b", model: "llama-3-8b", cost_per_1k_microcredits: 60 }, { name: "ft-72b", model: "qwen2.5-72b-instruct:lora", cost_per_1k_microcredits: 180 }],
-  cases: [{ id: "c1", prompt: "Return GPU status JSON", expected: "ok", expect_json: true }, { id: "c2", prompt: "Explain DRA scheduling", expected: "DRA scheduling", required_keywords: ["dra"] }],
-}, "v31DxLog"));
+$("runEvalAbBtn").addEventListener("click", async () => {
+  const res = await callAndLog("/api/v1/evals/runs", "POST", {
+    name: "ui-ab-eval",
+    candidates: [{ name: "base-8b", model: "llama-3-8b", cost_per_1k_microcredits: 60 }, { name: "ft-72b", model: "qwen2.5-72b-instruct:lora", cost_per_1k_microcredits: 180 }],
+    cases: [{ id: "c1", prompt: "Return GPU status JSON", expected: "ok", expect_json: true }, { id: "c2", prompt: "Explain DRA scheduling", expected: "DRA scheduling", required_keywords: ["dra"] }],
+  }, "v31DxLog");
+  renderLlmVisual("eval", res);
+});
 
 $("askCopilotBtn").addEventListener("click", () => askCopilot($("copilotQueryInput").value));
 $("estimatePlanBtn").addEventListener("click", () => callAndLog("/api/v1/advisor/submit-plan", "POST", { gpu_sku: "NVIDIA-H100-80GB", gpus: 4, duration_hours: 6 }, "v36UxLog"));
@@ -3281,20 +3894,47 @@ $("v40AllocGpuBtn").addEventListener("click", async () => {
   if (data && data.allocated) {
     showToast(`Allocated ${data.allocation.gpu_sku} (${data.allocation.id})`, "ok");
     refreshClusterTopology(true);
+    loadSmartAllocations(true);
   }
 });
-$("v40ListAllocsBtn").addEventListener("click", () => callAndLog("/api/v1/allocator/allocations", "GET", undefined, "v40Log"));
+$("v40ListAllocsBtn").addEventListener("click", () => loadSmartAllocations(false));
 $("v40K8sJournalBtn").addEventListener("click", () => callAndLog("/api/v1/execution/k8s/journal", "GET", undefined, "v35OpsLog"));
 $("v40StorageStatsBtn").addEventListener("click", () => callAndLog("/api/v1/ops/storage/stats", "GET", undefined, "v35OpsLog"));
 
-// Delegated table row actions (Stop WS, Revoke Key, Cancel Workload, Approve/Revoke Lease, Suspend/Delete User)
+// Delegated actions (Password eye toggle, Stop WS, Revoke Key, Release GPU, Ack/Resolve Alert, Cancel Calendar, Workloads/Leases/Users)
 document.body.addEventListener("click", async (e) => {
   const btn = e.target.closest("button");
   if (!btn) return;
+  if (btn.dataset.togglePw) {
+    const inp = $(btn.dataset.togglePw);
+    if (inp) {
+      const show = inp.type === "password";
+      inp.type = show ? "text" : "password";
+      btn.textContent = show ? "🙈" : "👁";
+    }
+    return;
+  }
   const tok = getToken();
   if (!tok) return;
   try {
-    if (btn.dataset.revokeKey) {
+    if (btn.dataset.releaseAlloc) {
+      await apiReq("POST", `/api/v1/allocator/release/${encodeURIComponent(btn.dataset.releaseAlloc)}`, tok, {});
+      showToast("Smart GPU allocation released.", "ok");
+      await loadSmartAllocations(true);
+      refreshClusterTopology(true);
+    } else if (btn.dataset.ackAlert) {
+      await apiReq("POST", `/api/v1/cluster-monitor/alerts/${encodeURIComponent(btn.dataset.ackAlert)}/ack`, tok, {});
+      showToast("Alert acknowledged.", "ok");
+      await loadAlertsTable(true);
+    } else if (btn.dataset.resolveAlert) {
+      await apiReq("POST", `/api/v1/cluster-monitor/alerts/${encodeURIComponent(btn.dataset.resolveAlert)}/resolve`, tok, {});
+      showToast("Alert resolved.", "ok");
+      await loadAlertsTable(true);
+    } else if (btn.dataset.cancelCal) {
+      await apiReq("POST", `/api/v1/reservations/calendar/${encodeURIComponent(btn.dataset.cancelCal)}/cancel`, tok, {});
+      showToast("Calendar reservation cancelled.", "ok");
+      await loadCalendarTable(true);
+    } else if (btn.dataset.revokeKey) {
       await apiReq("POST", `/api/v1/api-keys/${encodeURIComponent(btn.dataset.revokeKey)}/revoke`, tok, {});
       showToast("API key revoked.", "ok");
       const keys = await apiReq("GET", "/api/v1/api-keys", tok);

@@ -101,7 +101,7 @@ def main() -> None:
             )
         )
         print("=" * 72, flush=True)
-        print(" Kube GPU Cloud v4.3.0 — Zero-GPU Local Sandbox Ready!", flush=True)
+        print(" Kube GPU Cloud v4.4.0 — Zero-GPU Local Sandbox Ready!", flush=True)
         print(f" Web Console (/ui): http://localhost:{port}/ui", flush=True)
         print(f" Public Status:     http://localhost:{port}/status", flush=True)
         print(f" Extensions Docs:   http://localhost:{port}/api/v1/extensions/docs", flush=True)

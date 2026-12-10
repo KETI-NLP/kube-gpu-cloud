@@ -2,7 +2,7 @@
 
 > **[English README](README_EN.md)** · **[Documentation Portal (GitHub Pages)](https://keti-nlp.github.io/kube-gpu-cloud/)**
 
-[![Release](https://img.shields.io/badge/release-v4.3.0-blue)](docs/releases/v4.3.0.md)
+[![Release](https://img.shields.io/badge/release-v4.4.0-blue)](docs/releases/v4.4.0.md)
 [![CI Quality](https://github.com/KETI-NLP/kube-gpu-cloud/actions/workflows/ci-quality.yml/badge.svg)](https://github.com/KETI-NLP/kube-gpu-cloud/actions/workflows/ci-quality.yml)
 [![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-009688)](https://keti-nlp.github.io/kube-gpu-cloud/)
 [![Kubernetes](https://img.shields.io/badge/kubernetes-%3E%3D1.34%20(DRA)-326CE5)](docs/architecture/overview.md)
@@ -126,10 +126,11 @@ helm install kube-gpu-cloud deploy/gpu-platform \
 
 ---
 
-## 핵심 기능 한눈에 보기 (`v4.3.0`)
+## 핵심 기능 한눈에 보기 (`v4.4.0`)
 
 | 영역 | 주요 기능 |
 |---|---|
+| **실제 K8s+DRA+DCGM 실시간 하드웨어 연동 · 상용급 UX/UI 대개편 (`v4.4.0`)** | **실제 K8s 노드·NVIDIA DRA `ResourceSlice`/`ResourceClaim`·`metrics-server`·라이브 `nvidia-dcgm-exporter` 프록시 통합 수집**(`● LIVE K8S + DRA + DCGM` vs `⚠ SIMULATED DEMO` 투명 배너, 0-GPU 컨트롤플레인·단일 GPU·이기종 GPU 자동 시각화), **5대 차트 Grafana 호버 크로스헤어·툴팁**, **JSON 대신 원클릭 액션 테이블(경보 Ack/Resolve · 좀비 GPU 레이더 · 프리셋 칩 & 할당 해제 · 캘린더 취소 · LLM/스케줄러/FinOps/IAM 시각 카드)**, **Overview 온보딩 체크리스트 · 영속 KO/EN 다국어 · 방향키 `⌘K` 커맨드 팔레트** |
 | **라이브 스트리밍 관제 · 패브릭 토폴로지 SVG · 그룹형 콘솔 (`v4.3.0`)** | **상단 클러스터 선택 즉시 Grafana/Prometheus 스타일 SSE 실시간 스트리밍(`/api/v1/cluster-monitor/stream/telemetry`, 균형 2×2 + IB/NVLink 대역폭 차트, `5m/15m/1h` 시간창)**, **인터랙티브 SVG 패브릭 토폴로지 다이어그램(노드 간 `InfiniBand NDR 400G RDMA` vs `Ethernet 100G` 링크·대역폭 + 노드 내부 `NVSwitch 900GB/s` / 페어 `NVLink 600GB/s` / 듀얼 소켓 `PCIe Gen5` 배선 + `nvidia-smi topo -m` 매트릭스)**, **좌측 아코디언 그룹 사이드바 & 11개 전용 서브페이지 분리 (`gpuctl monitor clusters`, 총 246 확장 API)** |
 | **자동 온보딩 · 클러스터 구성도 · 실시간 모니터링 (`v4.2.0`)** | **최초 관리자 미등록 시 즉시 관리자 생성 화면 자동 오픈 & 로그인 게이트(`/ui`, 비밀번호 확인 포함)**, **인터랙티브 클러스터 구성도(`Cluster → Zone/Rack → Node → GPU/NVLink/MIG/Pod`, Smart Allocator 실시간 병합, `/api/v1/cluster-monitor/topology|sync`, `gpuctl monitor topology`)**, **Zero-CDN 실시간 4대 시계열 SVG 모니터링 차트(SM%·VRAM·온도/전력·할당/경고/큐 + `5s/15s/30s` 자동 갱신, 총 244 확장 API)** |
 | **3-Pane 상용 콘솔 & 사용자/권한 관리 허브 (`v4.1.0`)** | **GCP/Azure/Notion 스타일 3-Pane `/ui` 콘솔(라이트/다크 테마 전환 · 좌측 8대 도메인 네비게이션 사이드바 · 우측 접이식 AI 코파일럿 채팅/Live SSE/JSON 인스펙터 · 전용 로그인 모달)**, **PBKDF2-SHA256 로컬 사용자 계정·로그인/즉시 로그아웃 폐기·최초 관리자 부트스트랩(`/api/v1/auth/*`)**, **7대 프리셋 역할 기반 사용자 CRUD & IAM 자동 바인딩(`/api/v1/users/*`, `gpuctl users`, 총 242 확장 API)** |
@@ -175,5 +176,5 @@ helm install kube-gpu-cloud deploy/gpu-platform \
 - [환경 변수 & Helm 설정 레퍼런스](docs/reference/configuration.md)
 
 ### 릴리스 노트 & 엔지니어링 기록
-- **릴리스 노트**: [v4.3.0](docs/releases/v4.3.0.md) · [v4.2.0](docs/releases/v4.2.0.md) · [v4.1.0](docs/releases/v4.1.0.md) · [v4.0.0](docs/releases/v4.0.0.md) · [v3.7.0](docs/releases/v3.7.0.md) · [v3.6.0](docs/releases/v3.6.0.md) · [v3.5.0](docs/releases/v3.5.0.md) · [v3.4.0](docs/releases/v3.4.0.md) · [v3.3.0](docs/releases/v3.3.0.md) · [v3.2.0](docs/releases/v3.2.0.md) · [v3.1.0](docs/releases/v3.1.0.md) · [v3.0.0](docs/releases/v3.0.0.md) · [v2.5.0](docs/releases/v2.5.0.md) · [v2.4.0](docs/releases/v2.4.0.md) · [v2.3.0](docs/releases/v2.3.0.md) · [v2.2.0](docs/releases/v2.2.0.md) · [v2.1.0](docs/releases/v2.1.0.md) · [v2.0.0](docs/releases/v2.0.0.md) · [v1.5.0](docs/releases/v1.5.0.md) · [v1.4.0](docs/releases/v1.4.0.md) · [v1.3.0](docs/releases/v1.3.0.md) · [v1.2.0](docs/releases/v1.2.0.md) · [v1.1.0](docs/releases/v1.1.0.md) · [v1.0.0](docs/releases/v1.0.0.md)
+- **릴리스 노트**: [v4.4.0](docs/releases/v4.4.0.md) · [v4.3.0](docs/releases/v4.3.0.md) · [v4.2.0](docs/releases/v4.2.0.md) · [v4.1.0](docs/releases/v4.1.0.md) · [v4.0.0](docs/releases/v4.0.0.md) · [v3.7.0](docs/releases/v3.7.0.md) · [v3.6.0](docs/releases/v3.6.0.md) · [v3.5.0](docs/releases/v3.5.0.md) · [v3.4.0](docs/releases/v3.4.0.md) · [v3.3.0](docs/releases/v3.3.0.md) · [v3.2.0](docs/releases/v3.2.0.md) · [v3.1.0](docs/releases/v3.1.0.md) · [v3.0.0](docs/releases/v3.0.0.md) · [v2.5.0](docs/releases/v2.5.0.md) · [v2.4.0](docs/releases/v2.4.0.md) · [v2.3.0](docs/releases/v2.3.0.md) · [v2.2.0](docs/releases/v2.2.0.md) · [v2.1.0](docs/releases/v2.1.0.md) · [v2.0.0](docs/releases/v2.0.0.md) · [v1.5.0](docs/releases/v1.5.0.md) · [v1.4.0](docs/releases/v1.4.0.md) · [v1.3.0](docs/releases/v1.3.0.md) · [v1.2.0](docs/releases/v1.2.0.md) · [v1.1.0](docs/releases/v1.1.0.md) · [v1.0.0](docs/releases/v1.0.0.md)
 - **운영 매트릭스 및 개발 상태**: [첫 팀 배포판 운영 가이드](docs/design/first-team-release-operations.md) · [현재 개발 상태](docs/design/status.md) · [이전 개발 이력 아카이브](docs/development-log-archive.md)

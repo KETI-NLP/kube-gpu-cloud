@@ -1,8 +1,9 @@
 # Kube GPU Cloud 문서 포털
 
-**Kube GPU Cloud** (`KETI-NLP/kube-gpu-cloud`, `v4.3.0`) 공식 문서에 오신 것을 환영합니다.  
+**Kube GPU Cloud** (`KETI-NLP/kube-gpu-cloud`, `v4.4.0`) 공식 문서에 오신 것을 환영합니다.  
 역할에 맞는 가이드를 선택해 시작하세요.
 
+- **NEW (`v4.4.0` Real Live K8s + DRA + DCGM Telemetry & Commercial UX/UI Overhaul)**: [실제 K8s 노드·NVIDIA DRA·`metrics-server`·라이브 DCGM 텔레메트리 실시간 연동, Grafana 호버 크로스헤어 툴팁, 원클릭 액션 테이블(경보 Ack/Resolve · 할당 해제 · 캘린더 취소 · 프리셋 칩), 온보딩 체크리스트, 영속 KO/EN i18n & 방향키 `⌘K` 커맨드 팔레트](releases/v4.4.0.md)
 - **NEW (`v4.3.0` Live Streaming Telemetry, Visual Fabric Topology & Grouped Console)**: [클러스터 선택 즉시 Grafana/Prometheus 스타일 SSE 실시간 스트리밍(2×2 + IB/NVLink 차트), 인터랙티브 SVG 패브릭 구성도(InfiniBand NDR 400G / Ethernet 100G + NVSwitch / Pairwise NVLink / Dual-NUMA PCIe + `nvidia-smi topo -m` 매트릭스) 및 좌측 아코디언 그룹 11개 전용 서브페이지(`/api/v1/cluster-monitor/clusters|stream/telemetry`, 246 확장 API)](releases/v4.3.0.md)
 - **Auto-Onboarding, Cluster Topology & Real-Time Monitoring (`v4.2.0`)**: [최초 접속 즉시 관리자 생성·로그인 게이트, 인터랙티브 클러스터 구성도(`Cluster → Zone/Rack → Node → GPU/NVLink/MIG/Pod` + K8s/Smart Allocator 실시간 병합), Zero-CDN 4대 시계열 SVG 모니터링 차트(`/api/v1/cluster-monitor/topology|sync`, `gpuctl monitor topology`, 244 확장 API)](releases/v4.2.0.md)
 - **Enterprise 3-Pane Console & User/IAM Hub (`v4.1.0`)**: [GCP/Azure/Notion 스타일 3-Pane 웹 콘솔(라이트·다크 테마 전환, 좌측 8대 도메인 사이드바, 우측 AI 코파일럿 채팅·Live SSE·JSON 인스펙터, 전용 로그인 모달) 및 PBKDF2 로컬 사용자·세션·7대 역할 RBAC 디렉터리(`/api/v1/auth/*`, `/api/v1/users/*`, `gpuctl users`, 242 확장 API)](releases/v4.1.0.md)

@@ -79,6 +79,13 @@
       "properties": {
         "enabled": { "type": "boolean" }
       }
+    },
+    "telemetryRbac": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "serviceAccountName": { "type": "string" }
+      }
     }
   }
 }

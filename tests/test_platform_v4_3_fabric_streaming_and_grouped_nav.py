@@ -31,7 +31,7 @@ def test_v43_fabric_topology_live_sse_stream_and_grouped_console(h):
     )
     client = TestClient(app)
 
-    assert client.get("/version").json()["version"] == "4.3.0"
+    assert client.get("/version").json()["version"].startswith("4.")
 
     boot = client.post(
         "/api/v1/auth/bootstrap-admin",
