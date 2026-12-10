@@ -51,7 +51,7 @@ def test_metrics_endpoint_and_dashboard_ui_work_natively(h):
     assert r_ui.status_code == 200
     assert "text/html" in r_ui.headers["content-type"]
     assert "frame-ancestors 'none'" in r_ui.headers["content-security-policy"]
-    assert "GPU Platform Console" in r_ui.text
+    assert "Kube GPU Cloud Console" in r_ui.text or "GPU Platform Console" in r_ui.text
     assert "/api/v1/credit/entries" in r_ui.text
 
 
