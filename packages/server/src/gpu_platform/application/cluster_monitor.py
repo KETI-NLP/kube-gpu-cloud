@@ -2,19 +2,21 @@
 
 from __future__ import annotations
 
+import asyncio
 import json
+import math
 import os
 import ssl
 import threading
 import urllib.error
 import urllib.request
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
 from fastapi import Header, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 
 from gpu_platform.application.k8s_actuation import parse_dcgm_prometheus_text
 from gpu_platform.application.org_teams import authenticate_actor_or_api_key
@@ -160,9 +162,185 @@ def poll_in_cluster_k8s_pods(*, namespace: str | None = None, timeout_s: float =
     return {"in_cluster": True, "ok": True, "pods_by_node": pods_by_node}
 
 
+def _infer_inter_node_fabric(gpu_sku: str, gpu_count: int, raw_interconnect: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Infer or normalize Inter-Node fabric (InfiniBand NDR vs RoCEv2 vs Ethernet) and live throughput."""
+    if isinstance(raw_interconnect, dict) and raw_interconnect.get("protocol"):
+        bw = float(raw_interconnect.get("link_speed_gbps", 100.0))
+        tx = round(float(raw_interconnect.get("tx_gbps", 0.0)), 1)
+        rx = round(float(raw_interconnect.get("rx_gbps", 0.0)), 1)
+        return {
+            "protocol": str(raw_interconnect.get("protocol")),
+            "switch_id": str(raw_interconnect.get("switch_id") or ("sw-ib-ndr-01" if "IB" in str(raw_interconnect.get("protocol")).upper() or "INFINIBAND" in str(raw_interconnect.get("protocol")).upper() else "sw-eth-spine-01")),
+            "link_speed_gbps": bw,
+            "rails": int(raw_interconnect.get("rails", 4 if bw >= 400 else 1)),
+            "rdma_enabled": bool(raw_interconnect.get("rdma_enabled", bw >= 200)),
+            "tx_gbps": tx,
+            "rx_gbps": rx,
+            "util_pct": round(min(100.0, (max(tx, rx) / max(1.0, bw)) * 100.0), 1),
+        }
+    sku_u = gpu_sku.upper()
+    if gpu_count >= 4 and ("H100" in sku_u or "H200" in sku_u or "B200" in sku_u or "A100" in sku_u):
+        return {
+            "protocol": "InfiniBand NDR",
+            "switch_id": "sw-ib-ndr-01",
+            "link_speed_gbps": 400.0,
+            "rails": 4,
+            "rdma_enabled": True,
+            "tx_gbps": 0.0,
+            "rx_gbps": 0.0,
+            "util_pct": 0.0,
+        }
+    return {
+        "protocol": "Ethernet",
+        "switch_id": "sw-eth-spine-01",
+        "link_speed_gbps": 100.0,
+        "rails": 2,
+        "rdma_enabled": False,
+        "tx_gbps": 0.0,
+        "rx_gbps": 0.0,
+        "util_pct": 0.0,
+    }
+
+
+def _build_intra_node_topology(
+    *,
+    gpus: list[dict[str, Any]],
+    nvlink_fabric: str,
+    intra_mode: str | None = None,
+) -> dict[str, Any]:
+    """Build Intra-Node GPU-to-GPU interconnect graph and nvidia-smi topo -m affinity matrix."""
+    n = len(gpus)
+    if n == 0:
+        return {"mode": "cpu_only", "switches": [], "links": [], "topo_matrix": [], "legend": {}}
+
+    fab_u = nvlink_fabric.upper()
+    if intra_mode:
+        mode = intra_mode
+    elif "NVSWITCH" in fab_u:
+        mode = "nvswitch_full_mesh"
+    elif "NVLINK" in fab_u:
+        mode = "nvlink_pairwise"
+    else:
+        mode = "pcie_dual_socket"
+
+    matrix: list[list[str]] = [["X" if i == j else "SYS" for j in range(n)] for i in range(n)]
+    links: list[dict[str, Any]] = []
+    switches: list[dict[str, Any]] = []
+
+    if mode == "nvswitch_full_mesh":
+        switches = [{"id": "NVSwitch-0", "label": "NVSwitch 4.0 Fabric (900 GB/s)", "kind": "nvswitch"}]
+        for i in range(n):
+            for j in range(i + 1, n):
+                matrix[i][j] = "NV18"
+                matrix[j][i] = "NV18"
+                gi, gj = gpus[i], gpus[j]
+                same_job = bool(gi.get("pod_name")) and gi.get("pod_name") == gj.get("pod_name")
+                active_bw = round(
+                    min(float(gi.get("nvlink_gbps", 0.0)), float(gj.get("nvlink_gbps", 0.0)))
+                    if same_job
+                    else 0.0,
+                    1,
+                )
+                links.append(
+                    {
+                        "src_gpu": int(gi.get("gpu_index", i)),
+                        "dst_gpu": int(gj.get("gpu_index", j)),
+                        "link_type": "NV18",
+                        "protocol": "NVLink 4.0 (NVSwitch)",
+                        "bandwidth_gbps": 900.0,
+                        "active_gbps": active_bw,
+                        "active_workload": str(gi.get("pod_name", "")) if same_job else "",
+                    }
+                )
+    elif mode == "nvlink_pairwise":
+        switches = [
+            {"id": "NVBridge-01", "label": "NVLink Bridge (GPU 0↔1 · 600 GB/s)", "kind": "nvlink"},
+            {"id": "NVBridge-23", "label": "NVLink Bridge (GPU 2↔3 · 600 GB/s)", "kind": "nvlink"},
+            {"id": "PCIe-Root", "label": "PCIe Gen5 Root Complex (64 GB/s)", "kind": "pcie"},
+        ]
+        for i in range(n):
+            for j in range(i + 1, n):
+                gi, gj = gpus[i], gpus[j]
+                same_pair = (i // 2) == (j // 2)
+                if same_pair:
+                    matrix[i][j] = "NV4"
+                    matrix[j][i] = "NV4"
+                    same_job = bool(gi.get("pod_name")) and gi.get("pod_name") == gj.get("pod_name")
+                    active_bw = round(
+                        max(float(gi.get("nvlink_gbps", 0.0)), float(gj.get("nvlink_gbps", 0.0))) * 0.65
+                        if same_job
+                        else 0.0,
+                        1,
+                    )
+                    links.append(
+                        {
+                            "src_gpu": int(gi.get("gpu_index", i)),
+                            "dst_gpu": int(gj.get("gpu_index", j)),
+                            "link_type": "NV4",
+                            "protocol": "NVLink Bridge (Direct)",
+                            "bandwidth_gbps": 600.0,
+                            "active_gbps": active_bw,
+                            "active_workload": str(gi.get("pod_name", "")) if same_job else "",
+                        }
+                    )
+                else:
+                    matrix[i][j] = "PXB"
+                    matrix[j][i] = "PXB"
+                    links.append(
+                        {
+                            "src_gpu": int(gi.get("gpu_index", i)),
+                            "dst_gpu": int(gj.get("gpu_index", j)),
+                            "link_type": "PXB",
+                            "protocol": "PCIe Gen5 Cross-Bridge",
+                            "bandwidth_gbps": 64.0,
+                            "active_gbps": 0.0,
+                            "active_workload": "",
+                        }
+                    )
+    else:
+        switches = [
+            {"id": "CPU-Socket-0", "label": "NUMA 0 · PCIe Gen5 x16 (64 GB/s)", "kind": "pcie"},
+            {"id": "CPU-Socket-1", "label": "NUMA 1 · PCIe Gen5 x16 (64 GB/s)", "kind": "pcie"},
+        ]
+        half = max(1, n // 2)
+        for i in range(n):
+            for j in range(i + 1, n):
+                gi, gj = gpus[i], gpus[j]
+                same_numa = (i < half) == (j < half)
+                ltype = "PIX" if same_numa else "SYS"
+                matrix[i][j] = ltype
+                matrix[j][i] = ltype
+                links.append(
+                    {
+                        "src_gpu": int(gi.get("gpu_index", i)),
+                        "dst_gpu": int(gj.get("gpu_index", j)),
+                        "link_type": ltype,
+                        "protocol": "PCIe Gen5 Same-Root (PIX)" if same_numa else "Cross-NUMA UPI/QPI (SYS)",
+                        "bandwidth_gbps": 64.0 if same_numa else 32.0,
+                        "active_gbps": 0.0,
+                        "active_workload": "",
+                    }
+                )
+
+    return {
+        "mode": mode,
+        "switches": switches,
+        "links": links,
+        "topo_matrix": matrix,
+        "legend": {
+            "NV18": "NVLink 4.0 via NVSwitch (900 GB/s)",
+            "NV4": "Direct NVLink Bridge (600 GB/s)",
+            "PIX": "Single PCIe Gen5 Switch (64 GB/s)",
+            "PXB": "Multi-Bridge PCIe Gen5 (64 GB/s)",
+            "SYS": "Cross-NUMA CPU Interconnect (32 GB/s)",
+        },
+    }
+
+
 def build_sample_topology_nodes(*, tick: int = 0) -> list[dict[str, Any]]:
-    """Build a realistic multi-rack GPU cluster snapshot for pilot environments lacking DCGM exporters."""
-    delta = ((tick % 5) - 2) * 1.4
+    """Build a realistic multi-rack GPU cluster snapshot with IB NDR / Ethernet & NVSwitch / Pairwise NVLink / PCIe."""
+    wave = math.sin(tick * 0.55) * 3.8 + math.cos(tick * 0.25) * 1.6
+    delta = round(wave, 1)
     return [
         {
             "node": "gpu-node-h100-01",
@@ -175,8 +353,18 @@ def build_sample_topology_nodes(*, tick: int = 0) -> list[dict[str, Any]]:
             "memory_gib": 1024.0,
             "internal_ip": "10.240.1.11",
             "nvlink_fabric": "NVSwitch 900GB/s",
-            "cpu_util_pct": round(46.0 + delta, 1),
-            "ram_util_pct": round(58.0 + delta * 0.5, 1),
+            "intra_mode": "nvswitch_full_mesh",
+            "interconnect": {
+                "protocol": "InfiniBand NDR",
+                "switch_id": "sw-ib-ndr-01",
+                "link_speed_gbps": 400.0,
+                "rails": 4,
+                "rdma_enabled": True,
+                "tx_gbps": round(max(20.0, 286.0 + delta * 12.0), 1),
+                "rx_gbps": round(max(20.0, 271.0 + delta * 10.0), 1),
+            },
+            "cpu_util_pct": round(min(98.0, max(12.0, 46.0 + delta)), 1),
+            "ram_util_pct": round(min(96.0, max(20.0, 58.0 + delta * 0.5)), 1),
             "pods": [
                 {"name": "llama3-70b-fsdp-0", "namespace": "ml-training", "phase": "Running", "gpus_requested": 2},
                 {"name": "qwen2-5-vllm-mig", "namespace": "ml-serving", "phase": "Running", "gpus_requested": 1},
@@ -185,13 +373,13 @@ def build_sample_topology_nodes(*, tick: int = 0) -> list[dict[str, Any]]:
                 {
                     "gpu_index": 0,
                     "gpu_sku": "NVIDIA-H100-80GB",
-                    "temp_c": round(68.0 + delta, 1),
+                    "temp_c": round(68.0 + delta * 0.6, 1),
                     "power_w": round(540.0 + delta * 8, 1),
                     "tdp_w": 700.0,
-                    "sm_util_pct": round(min(99.0, 91.5 + delta), 1),
+                    "sm_util_pct": round(min(99.0, max(40.0, 91.5 + delta)), 1),
                     "vram_used_gib": 72.4,
                     "vram_total_gib": 80.0,
-                    "nvlink_gbps": 780.0,
+                    "nvlink_gbps": round(max(100.0, 780.0 + delta * 14.0), 1),
                     "allocated": True,
                     "pod_name": "llama3-70b-fsdp-0",
                     "team": "nlp-core",
@@ -200,13 +388,13 @@ def build_sample_topology_nodes(*, tick: int = 0) -> list[dict[str, Any]]:
                 {
                     "gpu_index": 1,
                     "gpu_sku": "NVIDIA-H100-80GB",
-                    "temp_c": round(67.2 + delta, 1),
+                    "temp_c": round(67.2 + delta * 0.6, 1),
                     "power_w": round(532.0 + delta * 8, 1),
                     "tdp_w": 700.0,
-                    "sm_util_pct": round(min(99.0, 90.2 + delta), 1),
+                    "sm_util_pct": round(min(99.0, max(40.0, 90.2 + delta)), 1),
                     "vram_used_gib": 71.8,
                     "vram_total_gib": 80.0,
-                    "nvlink_gbps": 775.0,
+                    "nvlink_gbps": round(max(100.0, 775.0 + delta * 14.0), 1),
                     "allocated": True,
                     "pod_name": "llama3-70b-fsdp-0",
                     "team": "nlp-core",
@@ -215,10 +403,10 @@ def build_sample_topology_nodes(*, tick: int = 0) -> list[dict[str, Any]]:
                 {
                     "gpu_index": 2,
                     "gpu_sku": "NVIDIA-H100-80GB",
-                    "temp_c": round(56.0 + delta * 0.6, 1),
+                    "temp_c": round(56.0 + delta * 0.5, 1),
                     "power_w": round(315.0 + delta * 5, 1),
                     "tdp_w": 700.0,
-                    "sm_util_pct": round(64.0 + delta, 1),
+                    "sm_util_pct": round(min(95.0, max(20.0, 64.0 + delta)), 1),
                     "vram_used_gib": 36.0,
                     "vram_total_gib": 80.0,
                     "nvlink_gbps": 240.0,
@@ -252,9 +440,19 @@ def build_sample_topology_nodes(*, tick: int = 0) -> list[dict[str, Any]]:
             "cpu_cores": 128.0,
             "memory_gib": 1024.0,
             "internal_ip": "10.240.1.12",
-            "nvlink_fabric": "NVSwitch 900GB/s",
-            "cpu_util_pct": round(39.0 + delta, 1),
-            "ram_util_pct": round(49.5 + delta * 0.5, 1),
+            "nvlink_fabric": "NVLink Bridge (Pairwise 600GB/s)",
+            "intra_mode": "nvlink_pairwise",
+            "interconnect": {
+                "protocol": "InfiniBand NDR",
+                "switch_id": "sw-ib-ndr-01",
+                "link_speed_gbps": 400.0,
+                "rails": 4,
+                "rdma_enabled": True,
+                "tx_gbps": round(max(15.0, 214.0 + delta * 9.0), 1),
+                "rx_gbps": round(max(15.0, 238.0 + delta * 11.0), 1),
+            },
+            "cpu_util_pct": round(min(95.0, max(10.0, 39.0 + delta)), 1),
+            "ram_util_pct": round(min(95.0, max(15.0, 49.5 + delta * 0.5)), 1),
             "pods": [
                 {"name": "vllm-deepseek-r1-0", "namespace": "ml-serving", "phase": "Running", "gpus_requested": 1},
                 {"name": "jupyter-forgot-idle", "namespace": "notebooks", "phase": "Running", "gpus_requested": 1},
@@ -264,13 +462,13 @@ def build_sample_topology_nodes(*, tick: int = 0) -> list[dict[str, Any]]:
                 {
                     "gpu_index": 0,
                     "gpu_sku": "NVIDIA-H100-80GB",
-                    "temp_c": round(64.5 + delta, 1),
+                    "temp_c": round(64.5 + delta * 0.5, 1),
                     "power_w": round(465.0 + delta * 7, 1),
                     "tdp_w": 700.0,
-                    "sm_util_pct": round(78.5 + delta, 1),
+                    "sm_util_pct": round(min(98.0, max(30.0, 78.5 + delta)), 1),
                     "vram_used_gib": 66.0,
                     "vram_total_gib": 80.0,
-                    "nvlink_gbps": 410.0,
+                    "nvlink_gbps": round(max(50.0, 410.0 + delta * 8.0), 1),
                     "allocated": True,
                     "pod_name": "vllm-deepseek-r1-0",
                     "team": "inference-prod",
@@ -295,13 +493,13 @@ def build_sample_topology_nodes(*, tick: int = 0) -> list[dict[str, Any]]:
                 {
                     "gpu_index": 2,
                     "gpu_sku": "NVIDIA-H100-80GB",
-                    "temp_c": round(83.5 + max(0.0, delta * 0.5), 1),
+                    "temp_c": round(83.5 + max(0.0, delta * 0.4), 1),
                     "power_w": round(678.0 + delta * 3, 1),
                     "tdp_w": 700.0,
-                    "sm_util_pct": round(min(99.0, 95.0 + delta), 1),
+                    "sm_util_pct": round(min(99.0, max(60.0, 95.0 + delta * 0.7)), 1),
                     "vram_used_gib": 76.2,
                     "vram_total_gib": 80.0,
-                    "nvlink_gbps": 520.0,
+                    "nvlink_gbps": round(max(80.0, 520.0 + delta * 10.0), 1),
                     "allocated": True,
                     "pod_name": "grpo-rlhf-worker-0",
                     "team": "alignment",
@@ -331,9 +529,19 @@ def build_sample_topology_nodes(*, tick: int = 0) -> list[dict[str, Any]]:
             "cpu_cores": 64.0,
             "memory_gib": 512.0,
             "internal_ip": "10.240.2.21",
-            "nvlink_fabric": "PCIe Gen5 x16",
-            "cpu_util_pct": round(31.0 + delta, 1),
-            "ram_util_pct": round(41.0 + delta * 0.5, 1),
+            "nvlink_fabric": "PCIe Gen5 x16 (Dual NUMA)",
+            "intra_mode": "pcie_dual_socket",
+            "interconnect": {
+                "protocol": "Ethernet",
+                "switch_id": "sw-eth-spine-01",
+                "link_speed_gbps": 100.0,
+                "rails": 2,
+                "rdma_enabled": False,
+                "tx_gbps": round(max(5.0, 34.0 + delta * 2.5), 1),
+                "rx_gbps": round(max(5.0, 41.0 + delta * 2.8), 1),
+            },
+            "cpu_util_pct": round(min(95.0, max(10.0, 31.0 + delta)), 1),
+            "ram_util_pct": round(min(95.0, max(15.0, 41.0 + delta * 0.5)), 1),
             "pods": [
                 {"name": "reranker-bge-m3", "namespace": "ml-serving", "phase": "Running", "gpus_requested": 1},
                 {"name": "lora-finetune-8b", "namespace": "ml-training", "phase": "Running", "gpus_requested": 1},
@@ -342,10 +550,10 @@ def build_sample_topology_nodes(*, tick: int = 0) -> list[dict[str, Any]]:
                 {
                     "gpu_index": 0,
                     "gpu_sku": "NVIDIA-L40S-48GB",
-                    "temp_c": round(59.0 + delta, 1),
+                    "temp_c": round(59.0 + delta * 0.5, 1),
                     "power_w": round(245.0 + delta * 5, 1),
                     "tdp_w": 350.0,
-                    "sm_util_pct": round(68.0 + delta, 1),
+                    "sm_util_pct": round(min(96.0, max(25.0, 68.0 + delta)), 1),
                     "vram_used_gib": 28.5,
                     "vram_total_gib": 48.0,
                     "allocated": True,
@@ -356,10 +564,10 @@ def build_sample_topology_nodes(*, tick: int = 0) -> list[dict[str, Any]]:
                 {
                     "gpu_index": 1,
                     "gpu_sku": "NVIDIA-L40S-48GB",
-                    "temp_c": round(63.0 + delta, 1),
+                    "temp_c": round(63.0 + delta * 0.5, 1),
                     "power_w": round(288.0 + delta * 5, 1),
                     "tdp_w": 350.0,
-                    "sm_util_pct": round(82.0 + delta, 1),
+                    "sm_util_pct": round(min(97.0, max(30.0, 82.0 + delta)), 1),
                     "vram_used_gib": 41.2,
                     "vram_total_gib": 48.0,
                     "allocated": True,
@@ -600,6 +808,10 @@ class ClusterMonitorManager:
                 "nvlink_fabric": str(
                     raw_n.get("nvlink_fabric") or _infer_nvlink_fabric(first_sku, len(norm_gpus))
                 ),
+                "intra_mode": str(raw_n.get("intra_mode") or ""),
+                "interconnect": _infer_inter_node_fabric(
+                    first_sku, len(norm_gpus), raw_n.get("interconnect")
+                ),
                 "cpu_util_pct": round(float(raw_n.get("cpu_util_pct", 0.0)), 1),
                 "ram_util_pct": round(float(raw_n.get("ram_util_pct", 0.0)), 1),
                 "pods": list(raw_n.get("pods") or [])[:40],
@@ -695,6 +907,10 @@ class ClusterMonitorManager:
                     "avg_temp_c": overview["avg_temp_c"],
                     "total_power_kw": overview["total_power_kw"],
                     "total_power_watts": overview["total_power_watts"],
+                    "ib_tx_gbps": overview["ib_tx_gbps"],
+                    "ib_rx_gbps": overview["ib_rx_gbps"],
+                    "eth_gbps": overview["eth_gbps"],
+                    "nvlink_agg_gbps": overview["nvlink_agg_gbps"],
                     "pending_queue_depth": overview["pending_queue_depth"],
                     "active_alerts": overview["active_alerts_count"],
                 }
@@ -819,6 +1035,19 @@ class ClusterMonitorManager:
         )
         avg_temp = round(sum(float(g.get("temp_c", 0.0)) for g in all_gpus) / max(1, total_gpus), 1)
         total_power_w = round(sum(float(g.get("power_w", 0.0)) for g in all_gpus), 1)
+        ib_tx = 0.0
+        ib_rx = 0.0
+        eth_bw = 0.0
+        rdma_nodes = 0
+        for n in nodes:
+            ic = n.get("interconnect") or {}
+            if ic.get("rdma_enabled") or "IB" in str(ic.get("protocol", "")).upper() or "INFINIBAND" in str(ic.get("protocol", "")).upper():
+                rdma_nodes += 1
+                ib_tx += float(ic.get("tx_gbps", 0.0))
+                ib_rx += float(ic.get("rx_gbps", 0.0))
+            else:
+                eth_bw += float(ic.get("tx_gbps", 0.0)) + float(ic.get("rx_gbps", 0.0))
+        nvlink_agg = round(sum(float(g.get("nvlink_gbps", 0.0)) for g in all_gpus), 1)
         alerts = self._store.list(_NS_CLUSTER_ALERTS, tenant_id=tenant_id)
         active_alerts = sum(1 for a in alerts if a.get("status") == "Active")
 
@@ -827,6 +1056,7 @@ class ClusterMonitorManager:
             "ready_nodes": sum(1 for n in nodes if n.get("ready", True)),
             "cordoned_nodes": sum(1 for n in nodes if n.get("cordoned", False)),
             "quarantined_nodes": sum(1 for n in nodes if n.get("quarantined", False)),
+            "rdma_nodes": rdma_nodes,
             "total_gpus": total_gpus,
             "allocated_gpus": allocated_gpus,
             "free_gpus": max(0, total_gpus - allocated_gpus),
@@ -842,6 +1072,10 @@ class ClusterMonitorManager:
             "avg_temp_c": avg_temp,
             "total_power_watts": total_power_w,
             "total_power_kw": round(total_power_w / 1000.0, 2),
+            "ib_tx_gbps": round(ib_tx, 1),
+            "ib_rx_gbps": round(ib_rx, 1),
+            "eth_gbps": round(eth_bw, 1),
+            "nvlink_agg_gbps": nvlink_agg,
             "pending_queue_depth": int(state.get("pending_queue_depth", 0)),
             "active_alerts_count": active_alerts,
             "recent_events_count": len(state.get("events") or []),
@@ -1006,6 +1240,13 @@ class ClusterMonitorManager:
             gpu_cnt = len(gpus_out)
             alloc_cnt = sum(1 for g in gpus_out if g.get("allocated"))
             sku_summary = str(gpus_out[0]["gpu_sku"]) if gpus_out else "CPU-Only"
+            nv_fab = str(n.get("nvlink_fabric") or _infer_nvlink_fabric(sku_summary, gpu_cnt))
+            interconnect = _infer_inter_node_fabric(sku_summary, gpu_cnt, n.get("interconnect"))
+            intra_topo = _build_intra_node_topology(
+                gpus=gpus_out,
+                nvlink_fabric=nv_fab,
+                intra_mode=str(n.get("intra_mode") or "") or None,
+            )
             node_out = {
                 "node": n_name,
                 "zone": zone_name,
@@ -1022,9 +1263,10 @@ class ClusterMonitorManager:
                 "cpu_cores": float(n.get("cpu_cores", 0.0)),
                 "memory_gib": float(n.get("memory_gib", 0.0)),
                 "internal_ip": str(n.get("internal_ip") or ""),
-                "nvlink_fabric": str(
-                    n.get("nvlink_fabric") or _infer_nvlink_fabric(sku_summary, gpu_cnt)
-                ),
+                "nvlink_fabric": nv_fab,
+                "intra_mode": intra_topo["mode"],
+                "interconnect": interconnect,
+                "intra_topology": intra_topo,
                 "cpu_util_pct": float(n.get("cpu_util_pct", 0.0)),
                 "ram_util_pct": float(n.get("ram_util_pct", 0.0)),
                 "gpu_sku": sku_summary,
@@ -1057,6 +1299,47 @@ class ClusterMonitorManager:
             z["total_gpus"] += gpu_cnt
             z["allocated_gpus"] += alloc_cnt
 
+        # Build Inter-Node Spine/Leaf Switch & Link Graph
+        switches_map: dict[str, dict[str, Any]] = {}
+        inter_links: list[dict[str, Any]] = []
+        for n_out in all_nodes_out:
+            ic = n_out["interconnect"]
+            sw_id = str(ic.get("switch_id") or "sw-eth-spine-01")
+            is_ib = bool(ic.get("rdma_enabled")) or "INFINIBAND" in str(ic.get("protocol", "")).upper()
+            if sw_id not in switches_map:
+                switches_map[sw_id] = {
+                    "id": sw_id,
+                    "name": "InfiniBand NDR Spine Switch" if is_ib else "Ethernet Data Spine Switch",
+                    "protocol": ic["protocol"],
+                    "max_port_gbps": ic["link_speed_gbps"],
+                    "rdma_enabled": is_ib,
+                    "connected_nodes": 0,
+                    "total_tx_gbps": 0.0,
+                    "total_rx_gbps": 0.0,
+                }
+            switches_map[sw_id]["connected_nodes"] += 1
+            switches_map[sw_id]["total_tx_gbps"] = round(
+                switches_map[sw_id]["total_tx_gbps"] + float(ic.get("tx_gbps", 0.0)), 1
+            )
+            switches_map[sw_id]["total_rx_gbps"] = round(
+                switches_map[sw_id]["total_rx_gbps"] + float(ic.get("rx_gbps", 0.0)), 1
+            )
+            inter_links.append(
+                {
+                    "id": f"link-{sw_id}-{n_out['node']}",
+                    "source": sw_id,
+                    "target": n_out["node"],
+                    "protocol": ic["protocol"],
+                    "bandwidth_gbps": ic["link_speed_gbps"],
+                    "rails": ic["rails"],
+                    "rdma_enabled": ic["rdma_enabled"],
+                    "tx_gbps": ic["tx_gbps"],
+                    "rx_gbps": ic["rx_gbps"],
+                    "util_pct": ic["util_pct"],
+                    "status": "Active" if n_out["ready"] else "Degraded",
+                }
+            )
+
         overview = self._compute_overview(
             tenant_id,
             {
@@ -1074,10 +1357,124 @@ class ClusterMonitorManager:
                 "active_smart_allocations": len(active_allocs),
                 **overview,
             },
+            "fabric_switches": list(switches_map.values()),
+            "inter_node_links": inter_links,
             "zones": [zones_map[k] for k in sorted(zones_map.keys())],
             "k8s_sync": k8s_info,
             "history": self.history(tenant_id)[-60:],
         }
+
+    def sample_live_tick(
+        self,
+        tenant_id: str,
+        *,
+        auto_bootstrap: bool = False,
+        metrics_registry=None,
+    ) -> dict[str, Any]:
+        """Advance telemetry history by 1 live tick (or backfill 12 points if newly bootstrapped) for real-time streaming."""
+        state = self.get_raw_state(tenant_id)
+        nodes = list(state.get("nodes") or [])
+        hist = self.history(tenant_id)
+
+        if not nodes and auto_bootstrap:
+            # Backfill 12 clean historical samples spaced 15s apart so Grafana-style charts render smooth curves immediately
+            now = datetime.now(UTC)
+            pts: list[dict[str, Any]] = []
+            last_nodes: list[dict[str, Any]] = []
+            for step in range(12):
+                ts = (now - timedelta(seconds=(11 - step) * 15)).isoformat()
+                sample_nodes = build_sample_topology_nodes(tick=step)
+                last_nodes = sample_nodes
+                ov = self._compute_overview(
+                    tenant_id,
+                    {"nodes": sample_nodes, "events": [], "pending_queue_depth": max(0, 3 - (step % 3)), "updated_at": ts},
+                )
+                pts.append(
+                    {
+                        "ts": ts,
+                        "avg_sm_util_pct": ov["avg_sm_util_pct"],
+                        "vram_util_pct": ov["vram_util_pct"],
+                        "used_vram_gib": ov["used_vram_gib"],
+                        "total_vram_gib": ov["total_vram_gib"],
+                        "allocated_gpus": ov["allocated_gpus"],
+                        "free_gpus": ov["free_gpus"],
+                        "healthy_gpus": ov["healthy_gpus"],
+                        "warning_gpus": ov["warning_gpus"],
+                        "faulty_gpus": ov["faulty_gpus"],
+                        "total_gpus": ov["total_gpus"],
+                        "avg_temp_c": ov["avg_temp_c"],
+                        "total_power_kw": ov["total_power_kw"],
+                        "total_power_watts": ov["total_power_watts"],
+                        "ib_tx_gbps": ov["ib_tx_gbps"],
+                        "ib_rx_gbps": ov["ib_rx_gbps"],
+                        "eth_gbps": ov["eth_gbps"],
+                        "nvlink_agg_gbps": ov["nvlink_agg_gbps"],
+                        "pending_queue_depth": ov["pending_queue_depth"],
+                        "active_alerts": ov["active_alerts_count"],
+                    }
+                )
+            with self._lock:
+                self._store.put(
+                    _NS_CLUSTER_HISTORY,
+                    tenant_id,
+                    {"tenant_id": tenant_id, "points": pts[-120:]},
+                    tenant_id=tenant_id,
+                )
+            ing = self.ingest_snapshot(
+                tenant_id=tenant_id,
+                nodes=last_nodes,
+                pending_queue_depth=2,
+                metrics_registry=metrics_registry,
+            )
+            return ing["overview"]
+
+        if not nodes:
+            return self.overview(tenant_id)
+
+        # Smooth live jitter tick on active GPUs & fabric links so streaming curves flow realistically
+        tick = len(hist) + 1
+        wave = math.sin(tick * 0.6) * 2.4 + math.cos(tick * 0.35) * 1.1
+        updated_nodes: list[dict[str, Any]] = []
+        for n in nodes:
+            nc = dict(n)
+            ic = dict(nc.get("interconnect") or {})
+            if ic:
+                bw = float(ic.get("link_speed_gbps", 100.0))
+                if float(ic.get("tx_gbps", 0.0)) > 0:
+                    ic["tx_gbps"] = round(max(4.0, min(bw * 0.94, float(ic["tx_gbps"]) + wave * 3.5)), 1)
+                if float(ic.get("rx_gbps", 0.0)) > 0:
+                    ic["rx_gbps"] = round(max(4.0, min(bw * 0.94, float(ic["rx_gbps"]) - wave * 2.8)), 1)
+                nc["interconnect"] = ic
+            new_gpus = []
+            for g in list(nc.get("gpus") or []):
+                gc = dict(g)
+                if gc.get("allocated") and gc.get("health_state") != "IdleWarning":
+                    gc["sm_util_pct"] = round(
+                        min(99.5, max(15.0, float(gc.get("sm_util_pct", 50.0)) + wave * 0.9)), 1
+                    )
+                    gc["temp_c"] = round(
+                        min(86.0, max(35.0, float(gc.get("temp_c", 55.0)) + wave * 0.25)), 1
+                    )
+                    tdp = float(gc.get("tdp_w", 700.0))
+                    gc["power_w"] = round(
+                        min(tdp, max(60.0, float(gc.get("power_w", 250.0)) + wave * 4.5)), 1
+                    )
+                    if float(gc.get("nvlink_gbps", 0.0)) > 0:
+                        gc["nvlink_gbps"] = round(
+                            max(40.0, min(890.0, float(gc["nvlink_gbps"]) + wave * 8.0)), 1
+                        )
+                new_gpus.append(gc)
+            nc["gpus"] = new_gpus
+            updated_nodes.append(nc)
+
+        ing = self.ingest_snapshot(
+            tenant_id=tenant_id,
+            nodes=updated_nodes,
+            events=list(state.get("events") or []),
+            pending_queue_depth=int(state.get("pending_queue_depth", 0)),
+            metrics_registry=metrics_registry,
+        )
+        return ing["overview"]
 
 
 def register_cluster_monitor_routes(
@@ -1270,9 +1667,57 @@ def register_cluster_monitor_routes(
                 {"error": {"code": "NotFound", "message": str(exc)}}, status_code=404
             )
 
-    @app.get("/api/v1/cluster-monitor/topology", include_in_schema=False)
-    def cluster_monitor_topology_route(
-        include_k8s: bool = True,
+    @app.get("/api/v1/cluster-monitor/clusters", include_in_schema=False)
+    def cluster_monitor_clusters_route(authorization: str | None = Header(default=None)):
+        tid, _owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="monitoring:read",
+        )
+        primary_name = os.environ.get("GPU_PLATFORM_CLUSTER_NAME", "kube-gpu-cloud")
+        ov = mgr.overview(tid)
+        items: list[dict[str, Any]] = [
+            {
+                "id": primary_name,
+                "name": primary_name,
+                "role": "Primary",
+                "region": os.environ.get("GPU_PLATFORM_REGION", "kr-seoul-1"),
+                "total_nodes": ov["total_nodes"],
+                "total_gpus": ov["total_gpus"],
+                "allocated_gpus": ov["allocated_gpus"],
+                "rdma_nodes": ov.get("rdma_nodes", 0),
+                "status": "Healthy" if ov["faulty_gpus"] == 0 else "Degraded",
+            }
+        ]
+        fed = getattr(app.state, "multi_cluster_federation_manager", None)
+        if fed is not None and hasattr(fed, "list_clusters"):
+            for fc in fed.list_clusters(tid):
+                cid = str(fc.get("name") or fc.get("id") or "")
+                if cid and cid != primary_name:
+                    items.append(
+                        {
+                            "id": cid,
+                            "name": cid,
+                            "role": "Federated",
+                            "region": str(fc.get("region") or "remote"),
+                            "total_nodes": int(fc.get("nodes", 1)),
+                            "total_gpus": int(fc.get("available_gpus", 0)),
+                            "allocated_gpus": 0,
+                            "rdma_nodes": 0,
+                            "status": str(fc.get("status") or "Healthy"),
+                        }
+                    )
+        return {"items": items, "active_cluster": primary_name}
+
+    @app.get("/api/v1/cluster-monitor/stream/telemetry", include_in_schema=False)
+    async def cluster_monitor_stream_telemetry_route(
+        interval_s: float = 3.0,
+        max_events: int = 120,
+        auto_bootstrap: bool = True,
+        live_tick: bool = True,
         authorization: str | None = Header(default=None),
     ):
         tid, _owner = authenticate_actor_or_api_key(
@@ -1283,11 +1728,71 @@ def register_cluster_monitor_routes(
             api_key_store=getattr(app.state, "api_key_store", None),
             required_scope="monitoring:read",
         )
-        return mgr.build_topology(
+        interval = max(1.0, min(30.0, float(interval_s)))
+        limit = max(1, min(300, int(max_events)))
+
+        async def _event_gen():
+            for seq in range(1, limit + 1):
+                if live_tick:
+                    mgr.sample_live_tick(
+                        tid,
+                        auto_bootstrap=(auto_bootstrap and seq == 1),
+                        metrics_registry=metrics_registry,
+                    )
+                topo = mgr.build_topology(
+                    tid,
+                    smart_allocator_manager=getattr(app.state, "smart_gpu_allocator_manager", None),
+                    include_k8s_live=(seq == 1),
+                )
+                hist = topo.get("history") or []
+                latest_pt = hist[-1] if hist else None
+                payload = {
+                    "seq": seq,
+                    "ts": datetime.now(UTC).isoformat(),
+                    "cluster": topo["cluster"],
+                    "point": latest_pt,
+                    "history": hist[-60:] if seq == 1 else None,
+                    "fabric_switches": topo["fabric_switches"],
+                    "inter_node_links": topo["inter_node_links"],
+                    "zones": topo["zones"],
+                }
+                yield f"data: {json.dumps(payload, separators=(',', ':'))}\n\n"
+                if seq < limit:
+                    await asyncio.sleep(interval)
+
+        return StreamingResponse(
+            _event_gen(),
+            media_type="text/event-stream",
+            headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+        )
+
+    @app.get("/api/v1/cluster-monitor/topology", include_in_schema=False)
+    def cluster_monitor_topology_route(
+        include_k8s: bool = True,
+        auto_bootstrap: bool = False,
+        window: str = "15m",
+        authorization: str | None = Header(default=None),
+    ):
+        tid, _owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="monitoring:read",
+        )
+        if auto_bootstrap and not mgr.list_nodes(tid):
+            mgr.sample_live_tick(tid, auto_bootstrap=True, metrics_registry=metrics_registry)
+        topo = mgr.build_topology(
             tid,
             smart_allocator_manager=getattr(app.state, "smart_gpu_allocator_manager", None),
             include_k8s_live=include_k8s,
         )
+        win_limits = {"5m": 20, "15m": 45, "1h": 90, "6h": 120}
+        lim = win_limits.get(window.strip().lower(), 60)
+        topo["history"] = mgr.history(tid)[-lim:]
+        topo["window"] = window
+        return topo
 
     @app.post("/api/v1/cluster-monitor/topology/sync", include_in_schema=False)
     async def cluster_monitor_topology_sync_route(

@@ -1098,3 +1098,9 @@ class GpuCloud:
             "/api/v1/cluster-monitor/topology/sync",
             json={"mode": mode, "seed_demo_if_empty": seed_demo_if_empty},
         )
+
+    # --- v4.3.0 Multi-Cluster Selector & Live Fabric Telemetry ---
+    def list_monitored_clusters(self) -> list[dict[str, Any]]:
+        return list(
+            self._client.request("GET", "/api/v1/cluster-monitor/clusters").get("items") or []
+        )

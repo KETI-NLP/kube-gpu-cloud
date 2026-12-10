@@ -1727,6 +1727,11 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
                 )
             )
 
+    @mon_app.command("clusters")
+    def mon_clusters(ctx: typer.Context):
+        with connection(ctx) as client:
+            emit(client.request("GET", "/api/v1/cluster-monitor/clusters"))
+
     @app.command("import-slurm")
     def import_slurm_cmd(
         ctx: typer.Context,

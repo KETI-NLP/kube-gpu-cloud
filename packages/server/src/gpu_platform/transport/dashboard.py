@@ -136,8 +136,25 @@ DASHBOARD_HTML = """<!DOCTYPE html>
     overflow-y: auto;
     transition: transform 0.2s ease;
   }
-  .nav-group { padding: 12px 10px 4px; }
-  .nav-group-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); padding: 0 10px 6px; }
+  .nav-group { padding: 8px 10px 2px; }
+  .nav-group-toggle {
+    width: 100%; background: transparent; border: none; color: var(--muted);
+    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+    padding: 6px 10px; border-radius: 7px; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-group-toggle:hover { background: var(--surface-hover); color: var(--text); }
+  .nav-chevron { transition: transform 0.16s ease; font-size: 11px; opacity: 0.8; }
+  .nav-group.collapsed .nav-chevron { transform: rotate(-90deg); }
+  .nav-group-items { display: flex; flex-direction: column; gap: 2px; padding-top: 2px; }
+  .nav-group.collapsed .nav-group-items { display: none; }
+  .nav-item.sub { padding-left: 16px; font-size: 13px; }
+  .cluster-select {
+    background: var(--bg); color: var(--text); border: 1px solid var(--border-strong);
+    border-radius: 8px; padding: 5px 10px; font-size: 12px; font-weight: 600;
+    max-width: 230px; cursor: pointer;
+  }
+  .cluster-select:focus { outline: none; border-color: var(--accent); }
   .nav-item {
     width: 100%; text-align: left; background: transparent; color: var(--text);
     border: none; border-radius: 8px; padding: 8px 10px; margin-bottom: 2px;
@@ -376,16 +393,49 @@ DASHBOARD_HTML = """<!DOCTYPE html>
   }
   .topo-inspector.open { display: block; }
 
-  .chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; margin-bottom: 14px; }
+  .chart-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+  @media (max-width: 920px) { .chart-grid { grid-template-columns: 1fr; } }
   .chart-card {
     background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
   }
+  .chart-card.wide { grid-column: 1 / -1; }
   .chart-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; gap: 8px; }
   .chart-title { font-size: 13px; font-weight: 600; }
   .chart-val { font-size: 14px; font-weight: 700; color: var(--accent); }
-  .chart-svg { width: 100%; height: 145px; display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+  .chart-svg { width: 100%; height: 158px; display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
   .chart-legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; font-size: 11px; color: var(--muted); }
   .legend-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 4px; }
+  .time-pills { display: inline-flex; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 2px; gap: 2px; }
+  .time-pill {
+    background: transparent; border: none; color: var(--muted); font-size: 11px; font-weight: 600;
+    padding: 4px 9px; border-radius: 6px; cursor: pointer;
+  }
+  .time-pill.active { background: var(--surface); color: var(--accent); box-shadow: var(--shadow); }
+  .topo-view-tabs { display: inline-flex; background: var(--bg); border: 1px solid var(--border); border-radius: 9px; padding: 3px; gap: 3px; }
+  .topo-view-btn {
+    background: transparent; border: none; color: var(--muted); font-size: 12px; font-weight: 600;
+    padding: 5px 11px; border-radius: 7px; cursor: pointer;
+  }
+  .topo-view-btn.active { background: var(--surface); color: var(--accent); box-shadow: var(--shadow); }
+  .fabric-svg-wrap {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px; overflow-x: auto;
+  }
+  .fabric-svg { width: 100%; min-width: 760px; height: auto; display: block; }
+  .fabric-clickable { cursor: pointer; transition: opacity 0.12s; }
+  .fabric-clickable:hover { opacity: 0.88; }
+  .matrix-table { width: auto; min-width: 420px; border-collapse: separate; border-spacing: 4px; }
+  .matrix-table th, .matrix-table td { text-align: center; padding: 8px 12px; border-radius: 7px; border: none; font-size: 12px; font-weight: 700; }
+  .matrix-cell.X { background: var(--bg); color: var(--muted); }
+  .matrix-cell.NV18 { background: rgba(124,58,237,0.18); color: #6d28d9; border: 1px solid rgba(124,58,237,0.35); }
+  .matrix-cell.NV4 { background: rgba(37,99,235,0.16); color: #1d4ed8; border: 1px solid rgba(37,99,235,0.32); }
+  .matrix-cell.PIX { background: var(--ok-soft); color: var(--ok); border: 1px solid rgba(22,163,74,0.3); }
+  .matrix-cell.PXB { background: var(--warn-soft); color: var(--warn); border: 1px solid rgba(217,119,6,0.3); }
+  .matrix-cell.SYS { background: var(--surface-hover); color: var(--muted); border: 1px solid var(--border); }
+  [data-theme="dark"] .matrix-cell.NV18 { color: #c4b5fd; }
+  [data-theme="dark"] .matrix-cell.NV4 { color: #93c5fd; }
+  .fabric-legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; font-size: 11px; color: var(--muted); align-items: center; }
+  .legend-line { display: inline-block; width: 22px; height: 3px; vertical-align: middle; margin-right: 5px; border-radius: 2px; }
   .live-pulse {
     display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600;
     padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border);
@@ -480,6 +530,9 @@ DASHBOARD_HTML = """<!DOCTYPE html>
       <div class="brand-mark">G</div>
       <span id="consoleTitle">Kube GPU Cloud Console</span>
     </div>
+    <select id="globalClusterSelect" class="cluster-select" title="Active GPU Cluster">
+      <option value="kube-gpu-cloud">☸ kube-gpu-cloud (Primary)</option>
+    </select>
     <span class="breadcrumb" id="pageBreadcrumb">Overview</span>
   </div>
 
@@ -502,28 +555,54 @@ DASHBOARD_HTML = """<!DOCTYPE html>
 <!-- 3-Pane Application Shell -->
 <div class="shell">
 
-  <!-- Left Domain Navigation Sidebar -->
+  <!-- Left Collapsible Grouped Navigation Sidebar -->
   <aside class="left-sidebar" id="leftSidebar">
     <nav id="leftNav">
-      <div class="nav-group">
-        <div class="nav-group-label" data-i18n="grp_platform">Platform</div>
+      <div class="nav-group" style="padding-bottom:6px;">
         <button class="nav-item active" data-page="overview"><span class="nav-ico">📊</span><span data-i18n="nav_overview">Overview</span></button>
-        <button class="nav-item" data-page="compute"><span class="nav-ico">⚡</span><span data-i18n="nav_compute">Smart GPU &amp; Jobs</span></button>
-        <button class="nav-item" data-page="workspaces"><span class="nav-ico">💻</span><span data-i18n="nav_workspaces">Workspaces &amp; Apps</span></button>
       </div>
-      <div class="nav-group">
-        <div class="nav-group-label" data-i18n="grp_ai">AI &amp; Scheduling</div>
-        <button class="nav-item" data-page="llm"><span class="nav-ico">🤖</span><span data-i18n="nav_llm">LLM &amp; Eval Lab</span></button>
-        <button class="nav-item" data-page="scheduler"><span class="nav-ico">🗓️</span><span data-i18n="nav_scheduler">Scheduler &amp; Calendar</span></button>
+
+      <div class="nav-group" data-group="observability">
+        <button type="button" class="nav-group-toggle" data-toggle-group="observability">
+          <span data-i18n="grp_obs">Observability</span><span class="nav-chevron">▾</span>
+        </button>
+        <div class="nav-group-items">
+          <button class="nav-item sub" data-page="telemetry"><span class="nav-ico">📈</span><span data-i18n="nav_telemetry">Live Telemetry</span></button>
+          <button class="nav-item sub" data-page="topology"><span class="nav-ico">🕸️</span><span data-i18n="nav_topology">Fabric Topology</span></button>
+          <button class="nav-item sub" data-page="noc"><span class="nav-ico">🚨</span><span data-i18n="nav_noc">Alerts &amp; Ops</span></button>
+        </div>
       </div>
-      <div class="nav-group">
-        <div class="nav-group-label" data-i18n="grp_ops">Operations &amp; Cost</div>
-        <button class="nav-item" data-page="noc"><span class="nav-ico">📡</span><span data-i18n="nav_noc">Monitoring &amp; Topology</span></button>
-        <button class="nav-item" data-page="finops"><span class="nav-ico">💳</span><span data-i18n="nav_finops">FinOps &amp; Billing</span></button>
+
+      <div class="nav-group" data-group="compute">
+        <button type="button" class="nav-group-toggle" data-toggle-group="compute">
+          <span data-i18n="grp_compute">Compute &amp; AI</span><span class="nav-chevron">▾</span>
+        </button>
+        <div class="nav-group-items">
+          <button class="nav-item sub" data-page="compute"><span class="nav-ico">⚡</span><span data-i18n="nav_compute">Smart GPU Allocator</span></button>
+          <button class="nav-item sub" data-page="jobs"><span class="nav-ico">🚀</span><span data-i18n="nav_jobs">Workloads &amp; Jobs</span></button>
+          <button class="nav-item sub" data-page="workspaces"><span class="nav-ico">💻</span><span data-i18n="nav_workspaces">Workspaces &amp; Apps</span></button>
+          <button class="nav-item sub" data-page="llm"><span class="nav-ico">🤖</span><span data-i18n="nav_llm">LLM &amp; Eval Lab</span></button>
+        </div>
       </div>
-      <div class="nav-group">
-        <div class="nav-group-label" data-i18n="grp_admin">Administration</div>
-        <button class="nav-item" data-page="iam"><span class="nav-ico">🛡️</span><span data-i18n="nav_iam">Users, Teams &amp; IAM</span></button>
+
+      <div class="nav-group" data-group="scheduling">
+        <button type="button" class="nav-group-toggle" data-toggle-group="scheduling">
+          <span data-i18n="grp_sched">Scheduling &amp; FinOps</span><span class="nav-chevron">▾</span>
+        </button>
+        <div class="nav-group-items">
+          <button class="nav-item sub" data-page="scheduler"><span class="nav-ico">🗓️</span><span data-i18n="nav_scheduler">Scheduler &amp; Calendar</span></button>
+          <button class="nav-item sub" data-page="finops"><span class="nav-ico">💳</span><span data-i18n="nav_finops">FinOps &amp; Billing</span></button>
+        </div>
+      </div>
+
+      <div class="nav-group" data-group="admin">
+        <button type="button" class="nav-group-toggle" data-toggle-group="admin">
+          <span data-i18n="grp_admin">Administration</span><span class="nav-chevron">▾</span>
+        </button>
+        <div class="nav-group-items">
+          <button class="nav-item sub" data-page="users"><span class="nav-ico">👥</span><span data-i18n="nav_users">Users &amp; Directory</span></button>
+          <button class="nav-item sub" data-page="iam"><span class="nav-ico">🛡️</span><span data-i18n="nav_iam">IAM, Keys &amp; Audit</span></button>
+        </div>
       </div>
     </nav>
 
@@ -585,11 +664,11 @@ DASHBOARD_HTML = """<!DOCTYPE html>
               <span class="panel-desc">Jump to daily workflows</span>
             </div>
             <div class="row-form" style="margin-bottom:0;">
-              <button data-jump="compute">⚡ Smart GPU Allocator</button>
-              <button data-jump="noc" class="secondary">📡 Monitoring &amp; Topology</button>
+              <button data-jump="telemetry">📈 Live Telemetry Stream</button>
+              <button data-jump="topology" class="secondary">🕸️ Fabric Topology Graph</button>
+              <button data-jump="compute" class="secondary">⚡ Smart GPU Allocator</button>
               <button data-jump="workspaces" class="secondary">💻 Launch Workspace</button>
-              <button data-jump="llm" class="secondary">🤖 Deploy HF Model</button>
-              <button data-jump="iam" class="secondary">🛡️ Manage Users &amp; IAM</button>
+              <button data-jump="users" class="secondary">👥 Manage Users</button>
               <a href="/status" target="_blank" style="text-decoration:none;"><button type="button" class="secondary">Public /status ↗</button></a>
             </div>
           </div>
@@ -615,8 +694,9 @@ DASHBOARD_HTML = """<!DOCTYPE html>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
               <button id="ovSyncK8sBtn" class="secondary" style="padding:5px 10px;font-size:12px;">☸ Sync K8s</button>
-              <button id="ovLoadDemoBtn" class="secondary" style="padding:5px 10px;font-size:12px;">✦ Demo Topology</button>
-              <button data-jump="noc" style="padding:5px 10px;font-size:12px;">Open Full Monitoring →</button>
+              <button id="ovLoadDemoBtn" class="secondary" style="padding:5px 10px;font-size:12px;">✦ Reload Fabric</button>
+              <button data-jump="topology" class="secondary" style="padding:5px 10px;font-size:12px;">🕸️ Fabric Graph</button>
+              <button data-jump="telemetry" style="padding:5px 10px;font-size:12px;">📈 Live Telemetry →</button>
             </div>
           </div>
           <div class="kpi-grid" style="margin-bottom:10px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));">
@@ -632,13 +712,14 @@ DASHBOARD_HTML = """<!DOCTYPE html>
         </section>
       </div>
 
-      <!-- ==================== PAGE 2: SMART GPU & JOBS ==================== -->
+      <!-- ==================== PAGE 2A: SMART GPU ALLOCATOR ==================== -->
       <div class="page-view" id="page-compute">
         <div class="page-header">
           <div>
-            <h2>Smart GPU Allocator &amp; Compute Jobs</h2>
-            <div class="page-sub">Workload physics VRAM/TFLOPS matching, atomic GPU claiming, workloads, Slurm migration &amp; checkpoints.</div>
+            <h2>Smart GPU Allocator</h2>
+            <div class="page-sub">Workload physics VRAM/TFLOPS/HBM matching, 5-dimension scoring &amp; atomic GPU/MIG/NVLink claiming.</div>
           </div>
+          <button data-jump="jobs" class="secondary">🚀 View Workloads &amp; Jobs →</button>
         </div>
 
         <section class="panel" id="v40SmartAllocator">
@@ -668,6 +749,16 @@ DASHBOARD_HTML = """<!DOCTYPE html>
           <div id="v40VisualCard" class="score-card" style="display:none;"></div>
           <div class="logbox" id="v40Log">Select a workload type and model size (B) to automatically compute VRAM/TFLOPS and match the optimal healthy GPU (MIG slice, single GPU, or NVLink gang).</div>
         </section>
+      </div>
+
+      <!-- ==================== PAGE 2B: WORKLOADS & JOBS ==================== -->
+      <div class="page-view" id="page-jobs">
+        <div class="page-header">
+          <div>
+            <h2>Workloads, Blueprints, Checkpoints &amp; Slurm Migration</h2>
+            <div class="page-sub">Submit &amp; manage GPU workloads, simulate peak vs spot blueprint costs, manage checkpoints &amp; convert Slurm #SBATCH scripts.</div>
+          </div>
+        </div>
 
         <section class="panel">
           <div class="panel-head">
@@ -838,36 +929,136 @@ DASHBOARD_HTML = """<!DOCTYPE html>
         </section>
       </div>
 
-      <!-- ==================== PAGE 6: MONITORING & CLUSTER TOPOLOGY ==================== -->
-      <div class="page-view" id="page-noc">
+      <!-- ==================== PAGE 6A: LIVE TELEMETRY STREAMING (GRAFANA STYLE) ==================== -->
+      <div class="page-view" id="page-telemetry">
         <div class="page-header">
           <div>
-            <h2>Real-Time Cluster Monitoring &amp; Interactive Topology</h2>
-            <div class="page-sub">Visual Cluster → Zone/Rack → Node → GPU/NVLink/MIG/Pod architecture map, live 4-metric SVG charts, zombie GPU auto-reaper &amp; K8s ops.</div>
+            <h2>Live Cluster Telemetry &amp; Metrics Stream</h2>
+            <div class="page-sub">Auto-streaming Prometheus/Grafana-style GPU compute, VRAM, thermal/power &amp; InfiniBand/NVLink throughput dashboard.</div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-            <span class="live-pulse" id="nocLiveDot"><span class="live-pulse-dot"></span><span id="nocLiveLabel">Manual</span></span>
-            <select id="nocRefreshInterval" title="Auto-refresh interval" style="padding:6px 9px;font-size:12px;">
-              <option value="0">Refresh: Off</option>
-              <option value="5">Auto: 5s</option>
-              <option value="15">Auto: 15s</option>
-              <option value="30">Auto: 30s</option>
+            <span class="live-pulse" id="nocLiveDot"><span class="live-pulse-dot"></span><span id="nocLiveLabel">Connecting…</span></span>
+            <div class="time-pills" id="telemetryWindowPills">
+              <button type="button" class="time-pill" data-win="5m">5m</button>
+              <button type="button" class="time-pill active" data-win="15m">15m</button>
+              <button type="button" class="time-pill" data-win="1h">1h</button>
+            </div>
+            <select id="nocRefreshInterval" title="Live telemetry stream cadence" style="padding:5px 9px;font-size:12px;">
+              <option value="2">Stream: 2s</option>
+              <option value="3" selected>Stream: 3s</option>
+              <option value="5">Stream: 5s</option>
+              <option value="10">Stream: 10s</option>
+              <option value="0">Paused</option>
             </select>
-            <button id="refreshClusterMonBtn">↻ Refresh</button>
-            <button id="syncK8sTopoBtn" class="secondary">☸ Sync Live K8s</button>
-            <button id="syncDemoTopoBtn" class="secondary">✦ Demo Multi-Rack</button>
+            <button id="refreshClusterMonBtn" class="secondary">↻ Sync Now</button>
             <button id="nocLiveToggleBtn" class="secondary" style="display:none;">Start Live NOC Auto-Refresh</button>
           </div>
         </div>
 
-        <!-- v4.2.0 Panel A: Interactive Cluster Topology Map -->
-        <section class="panel" id="v42TopologyPanel">
+        <section class="panel" id="v42MonitoringCharts">
           <div class="panel-head">
             <div>
-              <h3>Interactive Cluster Topology Map</h3>
-              <div class="panel-desc">Click any Node or GPU slot to inspect live hardware specs, NVLink fabric, MIG slices, ECC/Xid health &amp; assigned workloads</div>
+              <h3>Real-Time Cluster Telemetry Charts</h3>
+              <div class="panel-desc">Automatically streams on cluster selection — zero manual refresh required</div>
             </div>
-            <div class="row-form" style="margin-bottom:0;">
+            <span class="mono" id="v42ChartSamples">0 samples</span>
+          </div>
+          <div class="chart-grid">
+            <div class="chart-card">
+              <div class="chart-head"><span class="chart-title">GPU Compute Utilization (SM %)</span><span class="chart-val" id="chSmVal">-</span></div>
+              <svg class="chart-svg" id="chartSmSvg" viewBox="0 0 380 158" preserveAspectRatio="none"></svg>
+              <div class="chart-legend"><span><span class="legend-dot" style="background:var(--accent);"></span>Avg SM %</span><span><span class="legend-dot" style="background:var(--ok);"></span>80% High Load</span><span><span class="legend-dot" style="background:var(--warn);"></span>5% Zombie Threshold</span></div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-head"><span class="chart-title">Cluster VRAM Usage (GiB / %)</span><span class="chart-val" id="chVramVal">-</span></div>
+              <svg class="chart-svg" id="chartVramSvg" viewBox="0 0 380 158" preserveAspectRatio="none"></svg>
+              <div class="chart-legend"><span><span class="legend-dot" style="background:#8b5cf6;"></span>VRAM Utilization %</span></div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-head"><span class="chart-title">Thermal (°C) &amp; Power Draw (kW)</span><span class="chart-val" id="chThermVal">-</span></div>
+              <svg class="chart-svg" id="chartThermalSvg" viewBox="0 0 380 158" preserveAspectRatio="none"></svg>
+              <div class="chart-legend"><span><span class="legend-dot" style="background:#ea580c;"></span>Avg Temp (°C)</span><span><span class="legend-dot" style="background:var(--accent);"></span>Power (kW ×10)</span><span><span class="legend-dot" style="background:var(--bad);"></span>82°C Thermal Warn</span></div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-head"><span class="chart-title">GPU Allocation, Warnings &amp; Queue</span><span class="chart-val" id="chAllocVal">-</span></div>
+              <svg class="chart-svg" id="chartAllocSvg" viewBox="0 0 380 158" preserveAspectRatio="none"></svg>
+              <div class="chart-legend"><span><span class="legend-dot" style="background:var(--ok);"></span>Allocated GPUs</span><span><span class="legend-dot" style="background:var(--warn);"></span>Warnings/Faults</span><span><span class="legend-dot" style="background:var(--muted);"></span>Queue Depth</span></div>
+            </div>
+            <div class="chart-card wide">
+              <div class="chart-head"><span class="chart-title">Inter-Node InfiniBand / Ethernet &amp; Intra-Node NVLink Throughput</span><span class="chart-val" id="chNetVal">-</span></div>
+              <svg class="chart-svg" id="chartNetSvg" viewBox="0 0 760 145" preserveAspectRatio="none"></svg>
+              <div class="chart-legend"><span><span class="legend-dot" style="background:#7c3aed;"></span>IB NDR TX (Gbps)</span><span><span class="legend-dot" style="background:#0ea5e9;"></span>IB NDR RX (Gbps)</span><span><span class="legend-dot" style="background:#10b981;"></span>NVLink Agg (GB/s ÷ 5)</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h3>Live Per-Node Telemetry Breakdown</h3>
+            <span class="panel-desc">Updated continuously from active telemetry stream</span>
+          </div>
+          <table>
+            <thead><tr><th>Node</th><th>Inter-Node Fabric</th><th>Intra-Node GPU Bus</th><th>GPUs</th><th>Avg SM</th><th>Temp / Power</th><th>Status</th></tr></thead>
+            <tbody id="telemetryNodesBody"><tr><td colspan="7" style="color:var(--muted);">Connecting to live telemetry stream…</td></tr></tbody>
+          </table>
+        </section>
+      </div>
+
+      <!-- ==================== PAGE 6B: FABRIC TOPOLOGY GRAPH ==================== -->
+      <div class="page-view" id="page-topology">
+        <div class="page-header">
+          <div>
+            <h2>Cluster Fabric &amp; GPU Interconnect Topology</h2>
+            <div class="page-sub">Visual Inter-Node InfiniBand NDR / Ethernet switch wiring, bandwidth links, Intra-Node NVSwitch / Pairwise NVLink / PCIe graph &amp; nvidia-smi topo -m matrix.</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <div class="topo-view-tabs" id="topoViewTabs">
+              <button type="button" class="topo-view-btn active" data-tview="graph">🗺️ Visual Fabric Graph</button>
+              <button type="button" class="topo-view-btn" data-tview="cards">📋 Node &amp; GPU Cards</button>
+              <button type="button" class="topo-view-btn" data-tview="matrix">▦ topo -m Matrix</button>
+            </div>
+            <button id="syncK8sTopoBtn" class="secondary">☸ Sync K8s</button>
+            <button id="syncDemoTopoBtn" class="secondary">✦ Reload Multi-Rack</button>
+          </div>
+        </div>
+
+        <section class="panel" id="v42TopologyPanel">
+          <div class="topo-banner" id="topoClusterBanner">
+            <div>
+              <strong id="topoClusterName">kube-gpu-cloud</strong>
+              <span class="badge" id="topoSourceBadge" style="margin-left:6px;">streaming</span>
+            </div>
+            <div class="topo-stats">
+              <span>Nodes: <strong id="topoStatNodes">-</strong></span>
+              <span>GPUs: <strong id="topoStatGpus">-</strong></span>
+              <span>SM Util: <strong id="topoStatSm">-</strong></span>
+              <span>VRAM: <strong id="topoStatVram">-</strong></span>
+              <span>Power: <strong id="topoStatPower">-</strong></span>
+              <span>Avg Temp: <strong id="topoStatTemp">-</strong></span>
+              <span>IB RDMA: <strong id="topoStatIb">-</strong></span>
+              <span>Smart Allocs: <strong id="topoStatAllocs">-</strong></span>
+            </div>
+          </div>
+
+          <!-- View 1: Visual Architectural SVG Fabric Graph (Inter-Node IB/Eth + Intra-Node NVSwitch/NVLink/PCIe) -->
+          <div id="topoView-graph">
+            <div class="fabric-svg-wrap" id="fabricSvgWrap">
+              <div style="padding:24px;text-align:center;color:var(--muted);">Loading visual cluster fabric graph…</div>
+            </div>
+            <div class="fabric-legend">
+              <span><span class="legend-line" style="background:#7c3aed;height:4px;"></span>InfiniBand NDR 400 Gbps (RDMA)</span>
+              <span><span class="legend-line" style="border-top:2px dashed #0d9488;background:transparent;"></span>Ethernet 100 Gbps</span>
+              <span><span class="legend-line" style="background:#2563eb;height:3px;"></span>NVSwitch / NVLink (600–900 GB/s)</span>
+              <span><span class="legend-line" style="background:#64748b;height:2px;"></span>PCIe Gen5 x16 (64 GB/s)</span>
+              <span><span class="legend-dot" style="background:var(--ok);"></span>Healthy</span>
+              <span><span class="legend-dot" style="background:var(--warn);"></span>Idle/Thermal Warn</span>
+              <span><span class="legend-dot" style="background:var(--border-strong);"></span>Free GPU</span>
+            </div>
+          </div>
+
+          <!-- View 2: Filterable Node & GPU Cards -->
+          <div id="topoView-cards" style="display:none;">
+            <div class="row-form" style="margin-bottom:10px;">
               <select id="topoStatusFilter" style="padding:5px 9px;font-size:12px;">
                 <option value="all">Filter: All GPUs</option>
                 <option value="allocated">Allocated Only</option>
@@ -878,80 +1069,46 @@ DASHBOARD_HTML = """<!DOCTYPE html>
                 <option value="all">All SKUs</option>
               </select>
             </div>
+            <div id="topoDiagram" class="topo-zones"></div>
           </div>
 
-          <div class="topo-banner" id="topoClusterBanner">
-            <div>
-              <strong id="topoClusterName">kube-gpu-cloud</strong>
-              <span class="badge" id="topoSourceBadge" style="margin-left:6px;">waiting</span>
+          <!-- View 3: nvidia-smi topo -m Affinity Matrix -->
+          <div id="topoView-matrix" style="display:none;">
+            <div class="row-form">
+              <label style="font-size:12px;font-weight:600;color:var(--muted);">Select Node:</label>
+              <select id="topoMatrixNodeSelect"></select>
+              <span class="mono" id="topoMatrixMeta" style="color:var(--muted);"></span>
             </div>
-            <div class="topo-stats">
-              <span>Nodes: <strong id="topoStatNodes">-</strong></span>
-              <span>GPUs: <strong id="topoStatGpus">-</strong></span>
-              <span>SM Util: <strong id="topoStatSm">-</strong></span>
-              <span>VRAM: <strong id="topoStatVram">-</strong></span>
-              <span>Power: <strong id="topoStatPower">-</strong></span>
-              <span>Avg Temp: <strong id="topoStatTemp">-</strong></span>
-              <span>Smart Allocs: <strong id="topoStatAllocs">-</strong></span>
-            </div>
-          </div>
-
-          <div id="topoDiagram" class="topo-zones">
-            <div style="padding:18px;text-align:center;color:var(--muted);border:1px dashed var(--border-strong);border-radius:10px;">
-              Click <strong>☸ Sync Live K8s</strong> to discover real Kubernetes nodes or <strong>✦ Demo Multi-Rack</strong> to inspect a 3-node H100/L40S NVSwitch &amp; MIG cluster.
-            </div>
+            <div id="topoMatrixWrap" style="overflow-x:auto;"></div>
           </div>
 
           <div id="topoInspector" class="topo-inspector"></div>
         </section>
+      </div>
 
-        <!-- v4.2.0 Panel B: Real-Time 4-Metric Monitoring Charts -->
-        <section class="panel" id="v42MonitoringCharts">
-          <div class="panel-head">
-            <div>
-              <h3>Real-Time Cluster Telemetry Charts</h3>
-              <div class="panel-desc">Zero-CDN inline SVG time-series with threshold markers (82°C thermal warning, 5% zombie-idle band)</div>
-            </div>
-            <span class="mono" id="v42ChartSamples">0 samples</span>
+      <!-- ==================== PAGE 6C: ALERTS, ZOMBIE RADAR & AUTONOMOUS OPS ==================== -->
+      <div class="page-view" id="page-noc">
+        <div class="page-header">
+          <div>
+            <h2>Health Alerts, Zombie GPU Radar &amp; Autonomous Ops</h2>
+            <div class="page-sub">Per-GPU health heatmap, active cluster alerts, idle-GPU auto-reaper, Zero-SSH K8s execution journal &amp; PostgreSQL storage GC.</div>
           </div>
-          <div class="chart-grid">
-            <div class="chart-card">
-              <div class="chart-head"><span class="chart-title">GPU Compute Utilization (SM %)</span><span class="chart-val" id="chSmVal">-</span></div>
-              <svg class="chart-svg" id="chartSmSvg" viewBox="0 0 380 145" preserveAspectRatio="none"></svg>
-              <div class="chart-legend"><span><span class="legend-dot" style="background:var(--accent);"></span>Avg SM %</span><span><span class="legend-dot" style="background:var(--warn);"></span>5% Idle Threshold</span></div>
-            </div>
-            <div class="chart-card">
-              <div class="chart-head"><span class="chart-title">Cluster VRAM Usage (GiB / %)</span><span class="chart-val" id="chVramVal">-</span></div>
-              <svg class="chart-svg" id="chartVramSvg" viewBox="0 0 380 145" preserveAspectRatio="none"></svg>
-              <div class="chart-legend"><span><span class="legend-dot" style="background:#8b5cf6;"></span>VRAM Utilization %</span></div>
-            </div>
-            <div class="chart-card">
-              <div class="chart-head"><span class="chart-title">Thermal (°C) &amp; Power Draw (kW)</span><span class="chart-val" id="chThermVal">-</span></div>
-              <svg class="chart-svg" id="chartThermalSvg" viewBox="0 0 380 145" preserveAspectRatio="none"></svg>
-              <div class="chart-legend"><span><span class="legend-dot" style="background:#ea580c;"></span>Avg Temp (°C)</span><span><span class="legend-dot" style="background:var(--accent);"></span>Power (kW)</span><span><span class="legend-dot" style="background:var(--bad);"></span>82°C Warn</span></div>
-            </div>
-            <div class="chart-card">
-              <div class="chart-head"><span class="chart-title">GPU Allocation &amp; Health State</span><span class="chart-val" id="chAllocVal">-</span></div>
-              <svg class="chart-svg" id="chartAllocSvg" viewBox="0 0 380 145" preserveAspectRatio="none"></svg>
-              <div class="chart-legend"><span><span class="legend-dot" style="background:var(--ok);"></span>Allocated GPUs</span><span><span class="legend-dot" style="background:var(--warn);"></span>Warnings/Faults</span><span><span class="legend-dot" style="background:var(--muted);"></span>Queue Depth</span></div>
-            </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="loadAlertsBtn" class="secondary">↻ Refresh Alerts</button>
+            <button id="loadIdleRadarBtn" class="secondary">🧟 Zombie GPU Radar</button>
+            <button id="scanAnomaliesBtn" class="secondary">Scan Anomalies</button>
+            <button id="sampleClusterMonBtn" class="secondary">Ingest Sample Telemetry</button>
           </div>
-        </section>
+        </div>
 
         <section class="panel" id="v34ClusterMonitor">
           <div class="panel-head">
-            <h3>Live Per-GPU Health Heatmap, Zombie Radar &amp; Alerts</h3>
+            <h3>Per-GPU Health Status Grid</h3>
             <span class="mono" id="v34ClusterKpi">Nodes: - · GPUs: - · SM: -%</span>
           </div>
-          <div class="row-form">
-            <button id="sampleClusterMonBtn" class="secondary">Ingest Sample Telemetry</button>
-            <button id="loadIdleRadarBtn" class="secondary">Idle-GPU Zombie Radar</button>
-            <button id="loadAlertsBtn" class="secondary">Active Alerts</button>
-            <button id="scanAnomaliesBtn" class="secondary">Scan Cost &amp; Zombie Anomalies</button>
-          </div>
           <div id="v34GpuGrid" class="gpu-heatmap"></div>
-          <svg id="v34SparklineSvg" viewBox="0 0 360 56" width="360" height="56"></svg>
-          <div class="logbox" id="v34MonitorLog">Click "Refresh" or "Demo Multi-Rack" to inspect live per-GPU health, zombie radar, and alerts.</div>
+          <svg id="v34SparklineSvg" viewBox="0 0 360 56" width="360" height="56" style="display:none;"></svg>
+          <div class="logbox" id="v34MonitorLog" style="margin-top:10px;">Select an action above to inspect Active Alerts, Idle-GPU Zombie Radar, or Cost Anomalies.</div>
         </section>
 
         <section class="panel" id="v35OpsMigration">
@@ -1036,12 +1193,12 @@ DASHBOARD_HTML = """<!DOCTYPE html>
         </section>
       </div>
 
-      <!-- ==================== PAGE 8: USERS, TEAMS & IAM ==================== -->
-      <div class="page-view" id="page-iam">
+      <!-- ==================== PAGE 8A: USERS & DIRECTORY ==================== -->
+      <div class="page-view" id="page-users">
         <div class="page-header">
           <div>
-            <h2>Users, Teams, Hybrid IAM &amp; Security Audit</h2>
-            <div class="page-sub">Manage local user accounts, 7 Preset Managed Roles, AWS-style custom IAM policies, scoped API keys, leases &amp; SIEM audit chain.</div>
+            <h2>Users &amp; Role Directory</h2>
+            <div class="page-sub">Create local user accounts, assign 7 Preset Managed Roles, suspend/activate sessions &amp; bootstrap new teams.</div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button id="refreshUsersBtn" class="secondary">↻ Refresh Directory</button>
@@ -1077,6 +1234,17 @@ DASHBOARD_HTML = """<!DOCTYPE html>
             <tbody id="usersBody"><tr><td colspan="7" style="color:var(--muted);">Sign in as an admin and click "Refresh Directory" to manage users.</td></tr></tbody>
           </table>
         </section>
+      </div>
+
+      <!-- ==================== PAGE 8B: IAM, API KEYS & SECURITY AUDIT ==================== -->
+      <div class="page-view" id="page-iam">
+        <div class="page-header">
+          <div>
+            <h2>Hybrid IAM Policies, API Keys &amp; Security Audit</h2>
+            <div class="page-sub">Simulate AWS-style IAM policies, issue scoped API keys (gp_sk_…), manage access leases &amp; verify SIEM audit hash chains.</div>
+          </div>
+          <button data-jump="users" class="secondary">👥 Users &amp; Directory →</button>
+        </div>
 
         <!-- Hybrid IAM Policy Simulator & Preset Roles -->
         <section class="panel">
@@ -1329,24 +1497,36 @@ function setToken(tok) {
 // --- Navigation (Left Sidebar & Breadcrumbs) ---
 const PAGE_TITLES = {
   overview: { en: "Overview", ko: "개요 대시보드" },
-  compute: { en: "Smart GPU & Jobs", ko: "스마트 GPU & 작업" },
+  telemetry: { en: "Live Telemetry", ko: "실시간 텔레메트리" },
+  topology: { en: "Fabric Topology", ko: "패브릭 토폴로지 구성도" },
+  noc: { en: "Alerts & Ops", ko: "경보 · 좀비 GPU · 운영" },
+  compute: { en: "Smart GPU Allocator", ko: "스마트 GPU 자동 할당" },
+  jobs: { en: "Workloads & Jobs", ko: "워크로드 & 작업 관리" },
   workspaces: { en: "Workspaces & Apps", ko: "워크스페이스 & 앱" },
   llm: { en: "LLM & Eval Lab", ko: "LLM & Eval 랩" },
   scheduler: { en: "Scheduler & Calendar", ko: "스케줄러 & 예약" },
-  noc: { en: "Monitoring & Topology", ko: "모니터링 & 클러스터 구성도" },
   finops: { en: "FinOps & Billing", ko: "FinOps & 정산" },
-  iam: { en: "Users, Teams & IAM", ko: "사용자 · 팀 · 권한(IAM)" },
+  users: { en: "Users & Directory", ko: "사용자 디렉터리" },
+  iam: { en: "IAM, Keys & Audit", ko: "권한(IAM) · API 키 · 감사" },
 };
 
 function navigateTo(pageId) {
   if (!PAGE_TITLES[pageId]) pageId = "overview";
   activePage = pageId;
   document.querySelectorAll(".page-view").forEach((el) => el.classList.toggle("active", el.id === "page-" + pageId));
-  document.querySelectorAll("#leftNav .nav-item").forEach((btn) => btn.classList.toggle("active", btn.getAttribute("data-page") === pageId));
+  document.querySelectorAll("#leftNav .nav-item").forEach((btn) => {
+    const isAct = btn.getAttribute("data-page") === pageId;
+    btn.classList.toggle("active", isAct);
+    if (isAct) btn.closest(".nav-group")?.classList.remove("collapsed");
+  });
   $("pageBreadcrumb").textContent = PAGE_TITLES[pageId][curLang] || PAGE_TITLES[pageId].en;
   $("leftSidebar").classList.remove("mobile-open");
-  if ((pageId === "noc" || pageId === "overview") && getToken()) {
-    refreshClusterTopology(true);
+  if (["overview", "telemetry", "topology", "noc"].includes(pageId) && getToken()) {
+    if (!telemetryAbort && Number($("nocRefreshInterval")?.value || "3") > 0) {
+      startTelemetryStream();
+    } else if (!lastTopologyData) {
+      refreshClusterTopology(true);
+    }
   }
 }
 
@@ -1564,6 +1744,7 @@ async function doLocalAuth(endpoint) {
 }
 
 async function doLogout() {
+  stopTelemetryStream();
   const tok = getToken();
   if (tok) await fetch("/api/v1/auth/logout", { method: "POST", headers: { Authorization: "Bearer " + tok } }).catch(() => {});
   setToken("");
@@ -1689,7 +1870,8 @@ async function syncAuthenticatedData() {
     renderDepsTable(deps.items || []);
   }
   await loadPublicStatus();
-  await refreshClusterTopology(true);
+  await loadClusterList();
+  startTelemetryStream();
   return true;
 }
 
@@ -1844,25 +2026,122 @@ function renderAllocatorCard(data) {
   `;
 }
 
-// --- v4.2.0 Interactive Cluster Topology Map & Real-Time 4-Chart Monitoring ---
+// --- v4.3.0 Auto-Streaming Telemetry (Grafana/Prometheus UX) & Visual SVG Fabric Topology ---
 let lastTopologyData = null;
+let telemetryAbort = null;
+let telemetryHistory = [];
+let telemetryWindow = "15m";
+let topoViewMode = "graph";
+
+function getWindowLimit() {
+  if (telemetryWindow === "5m") return 20;
+  if (telemetryWindow === "1h") return 90;
+  return 45;
+}
+
+async function loadClusterList() {
+  const tok = getToken();
+  if (!tok) return;
+  try {
+    const res = await apiReq("GET", "/api/v1/cluster-monitor/clusters", tok);
+    const items = res.items || [];
+    if (items.length) {
+      $("globalClusterSelect").innerHTML = items.map((c) =>
+        `<option value="${esc(c.id)}">☸ ${esc(c.name)} (${esc(c.role)} · ${esc(c.total_gpus || 0)} GPUs)</option>`
+      ).join("");
+    }
+  } catch (_) {}
+}
+
+function stopTelemetryStream() {
+  if (telemetryAbort) {
+    telemetryAbort.abort();
+    telemetryAbort = null;
+  }
+  if (nocTimer) { clearInterval(nocTimer); nocTimer = null; }
+  $("nocLiveDot")?.classList.remove("on");
+  if ($("nocLiveLabel")) $("nocLiveLabel").textContent = "Paused";
+}
+
+async function startTelemetryStream() {
+  const tok = getToken();
+  if (!tok) return;
+  const sec = Number($("nocRefreshInterval")?.value || "3");
+  stopTelemetryStream();
+  if (sec <= 0) {
+    await refreshClusterTopology(true);
+    return;
+  }
+  telemetryAbort = new AbortController();
+  const signal = telemetryAbort.signal;
+  $("nocLiveDot")?.classList.add("on");
+  if ($("nocLiveLabel")) $("nocLiveLabel").textContent = `Streaming · ${sec}s`;
+
+  const url = `/api/v1/cluster-monitor/stream/telemetry?interval_s=${encodeURIComponent(sec)}&max_events=240&auto_bootstrap=true&live_tick=true`;
+  try {
+    const res = await fetch(url, { headers: { Authorization: "Bearer " + tok }, signal });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const reader = res.body.getReader();
+    const dec = new TextDecoder();
+    let buf = "";
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true });
+      const frames = buf.split("\\n\\n");
+      buf = frames.pop() || "";
+      for (const frame of frames) {
+        const line = frame.split("\\n").find((l) => l.startsWith("data: "));
+        if (!line) continue;
+        const ev = JSON.parse(line.slice(6));
+        if (Array.isArray(ev.history) && ev.history.length) {
+          telemetryHistory = ev.history.slice(-120);
+        } else if (ev.point) {
+          telemetryHistory.push(ev.point);
+          if (telemetryHistory.length > 120) telemetryHistory = telemetryHistory.slice(-120);
+        }
+        const merged = {
+          cluster: ev.cluster,
+          fabric_switches: ev.fabric_switches || [],
+          inter_node_links: ev.inter_node_links || [],
+          zones: ev.zones || [],
+          history: telemetryHistory.slice(-getWindowLimit()),
+        };
+        if ($("nocLiveLabel")) $("nocLiveLabel").textContent = `Streaming · ${sec}s · #${ev.seq}`;
+        renderClusterTopology(merged);
+      }
+    }
+    // Stream ended gracefully after max_events -> reconnect seamlessly if still active
+    if (!signal.aborted && Number($("nocRefreshInterval")?.value || "3") > 0 && getToken()) {
+      setTimeout(() => startTelemetryStream(), 800);
+    }
+  } catch (err) {
+    if (err.name === "AbortError") return;
+    $("nocLiveDot")?.classList.remove("on");
+    if ($("nocLiveLabel")) $("nocLiveLabel").textContent = "Reconnecting…";
+    await refreshClusterTopology(true);
+    if (!signal.aborted && Number($("nocRefreshInterval")?.value || "3") > 0 && getToken()) {
+      setTimeout(() => startTelemetryStream(), 4000);
+    }
+  }
+}
 
 function renderSvgTimeSeries(svgId, points, seriesList, opts = {}) {
   const svg = $(svgId);
   if (!svg) return;
-  const W = 380, H = 145, padL = 34, padR = 10, padT = 12, padB = 20;
+  const W = opts.width || 380, H = opts.height || 158, padL = 38, padR = 12, padT = 12, padB = 22;
   const plotW = W - padL - padR, plotH = H - padT - padB;
   const maxY = opts.maxY || 100;
   const unit = opts.unit || "";
   if (!points || points.length === 0) {
-    svg.innerHTML = `<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="var(--muted)" font-size="11">Waiting for telemetry samples…</text>`;
+    svg.innerHTML = `<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="var(--muted)" font-size="11">Connecting to live telemetry stream…</text>`;
     return;
   }
   const gridLines = [0, 0.25, 0.5, 0.75, 1.0].map((frac) => {
     const y = (padT + plotH * (1 - frac)).toFixed(1);
     const val = Math.round(maxY * frac);
     return `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="var(--border)" stroke-width="1" />`
-      + `<text x="${padL - 4}" y="${Number(y) + 3}" text-anchor="end" fill="var(--muted)" font-size="9">${val}${unit}</text>`;
+      + `<text x="${padL - 5}" y="${Number(y) + 3}" text-anchor="end" fill="var(--muted)" font-size="9">${val}${unit}</text>`;
   }).join("");
 
   const threshLines = (opts.thresholds || []).map((th) => {
@@ -1882,27 +2161,31 @@ function renderSvgTimeSeries(svgId, points, seriesList, opts = {}) {
     const areaPts = s.area && coords.length > 1
       ? `<polygon fill="${s.color}" fill-opacity="0.14" points="${coords[0][0]},${padT+plotH} ${polyPts} ${coords[coords.length-1][0]},${padT+plotH}" />`
       : "";
-    const dots = coords.length <= 16
-      ? coords.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.6" fill="${s.color}" />`).join("")
-      : "";
-    return `${areaPts}<polyline fill="none" stroke="${s.color}" stroke-width="2.2" stroke-linejoin="round" points="${polyPts}" />${dots}`;
+    const lastPt = coords[coords.length - 1];
+    const endDot = lastPt ? `<circle cx="${lastPt[0]}" cy="${lastPt[1]}" r="3.2" fill="${s.color}" />` : "";
+    return `${areaPts}<polyline fill="none" stroke="${s.color}" stroke-width="2.2" stroke-linejoin="round" points="${polyPts}" />${endDot}`;
   }).join("");
 
   const firstTs = String(points[0].ts || "").slice(11, 19);
-  const lastTs = String(points[points.length - 1].ts || "").slice(11, 19);
-  const xLabels = `<text x="${padL}" y="${H - 4}" fill="var(--muted)" font-size="9">${esc(firstTs)}</text>`
-    + `<text x="${W - padR}" y="${H - 4}" text-anchor="end" fill="var(--muted)" font-size="9">${esc(lastTs)}</text>`;
+  const midTs = String(points[Math.floor(n / 2)]?.ts || "").slice(11, 19);
+  const lastTs = String(points[n - 1].ts || "").slice(11, 19);
+  const xLabels = `<text x="${padL}" y="${H - 5}" fill="var(--muted)" font-size="9">${esc(firstTs)}</text>`
+    + `<text x="${(padL + plotW/2).toFixed(1)}" y="${H - 5}" text-anchor="middle" fill="var(--muted)" font-size="9">${esc(midTs)}</text>`
+    + `<text x="${W - padR}" y="${H - 5}" text-anchor="end" fill="var(--muted)" font-size="9">${esc(lastTs)}</text>`;
   svg.innerHTML = gridLines + threshLines + paths + xLabels;
 }
 
 function renderMonitoringCharts(points, cluster) {
-  const pts = points || [];
-  $("v42ChartSamples").textContent = `${pts.length} sample${pts.length === 1 ? "" : "s"}`;
+  const pts = (points || []).slice(-getWindowLimit());
+  $("v42ChartSamples").textContent = `${pts.length} samples · window ${telemetryWindow}`;
   const last = pts[pts.length - 1] || cluster || {};
   $("chSmVal").textContent = `${last.avg_sm_util_pct ?? 0}%`;
   $("chVramVal").textContent = `${last.used_vram_gib ?? 0} / ${last.total_vram_gib ?? 0} GiB (${last.vram_util_pct ?? 0}%)`;
   $("chThermVal").textContent = `${last.avg_temp_c ?? 0}°C · ${last.total_power_kw ?? 0} kW`;
   $("chAllocVal").textContent = `${last.allocated_gpus ?? 0} / ${last.total_gpus ?? 0} GPUs`;
+  if ($("chNetVal")) {
+    $("chNetVal").textContent = `IB ${last.ib_tx_gbps ?? 0}↑ / ${last.ib_rx_gbps ?? 0}↓ Gbps · NVLink ${last.nvlink_agg_gbps ?? 0} GB/s`;
+  }
 
   renderSvgTimeSeries("chartSmSvg", pts, [
     { key: "avg_sm_util_pct", color: "var(--accent)", area: true },
@@ -1923,12 +2206,319 @@ function renderMonitoringCharts(points, cluster) {
     { key: "warning_gpus", color: "var(--warn)", area: false },
     { key: "pending_queue_depth", color: "var(--muted)", area: false },
   ], { maxY: maxGpus, unit: "" });
+
+  const maxBw = Math.max(400, ...pts.map((p) => Math.max(Number(p.ib_tx_gbps || 0), Number(p.ib_rx_gbps || 0), Number(p.nvlink_agg_gbps || 0) / 5)));
+  renderSvgTimeSeries("chartNetSvg", pts, [
+    { key: "ib_tx_gbps", color: "#7c3aed", area: true },
+    { key: "ib_rx_gbps", color: "#0ea5e9", area: false },
+    { key: "nvlink_agg_gbps", color: "#10b981", scale: 0.2, area: false },
+  ], { width: 760, height: 145, maxY: Math.ceil(maxBw / 100) * 100, unit: "G" });
 }
 
-function showTopologyInspector(kind, nodeObj, gpuObj) {
+function renderTelemetryNodesTable(allNodes) {
+  const tb = $("telemetryNodesBody");
+  if (!tb) return;
+  if (!allNodes.length) {
+    tb.innerHTML = '<tr><td colspan="7" style="color:var(--muted);">No nodes reporting telemetry.</td></tr>';
+    return;
+  }
+  tb.innerHTML = allNodes.map((n) => {
+    const ic = n.interconnect || {};
+    const isIb = ic.rdma_enabled || String(ic.protocol || "").toUpperCase().includes("INFINIBAND");
+    return `<tr>
+      <td><strong>${esc(n.node)}</strong><div class="mono" style="color:var(--muted);">${esc(n.zone)} / ${esc(n.rack)}</div></td>
+      <td><span class="badge" style="${isIb ? "background:rgba(124,58,237,0.14);color:#7c3aed;" : ""}">${esc(ic.protocol || "Ethernet")} ${esc(ic.link_speed_gbps || 100)}G</span><div class="mono" style="color:var(--muted);margin-top:2px;">↑${esc(ic.tx_gbps ?? 0)}G · ↓${esc(ic.rx_gbps ?? 0)}G</div></td>
+      <td><span class="mono">${esc(n.nvlink_fabric || "PCIe")}</span></td>
+      <td class="mono">${esc(n.allocated_gpus)}/${esc(n.gpu_count)}</td>
+      <td class="mono"><strong>${esc(n.avg_sm_util_pct)}%</strong></td>
+      <td class="mono">${esc(n.avg_temp_c)}°C · ${(Number(n.total_power_watts || 0)/1000).toFixed(2)}kW</td>
+      <td><span class="pill ${pillClass(n.status)}">${esc(n.status)}</span></td>
+    </tr>`;
+  }).join("");
+}
+
+function switchTopoView(view) {
+  topoViewMode = view;
+  document.querySelectorAll(".topo-view-btn").forEach((b) => b.classList.toggle("active", b.getAttribute("data-tview") === view));
+  $("topoView-graph").style.display = view === "graph" ? "" : "none";
+  $("topoView-cards").style.display = view === "cards" ? "" : "none";
+  $("topoView-matrix").style.display = view === "matrix" ? "" : "none";
+  if (lastTopologyData) {
+    if (view === "graph") renderVisualFabricSvg(lastTopologyData);
+    if (view === "matrix") renderTopoMatrix(lastTopologyData);
+  }
+}
+
+function renderVisualFabricSvg(topo) {
+  const wrap = $("fabricSvgWrap");
+  if (!wrap) return;
+  const allNodes = (topo?.zones || []).flatMap((z) => z.nodes || []);
+  const switches = topo?.fabric_switches || [];
+  const links = topo?.inter_node_links || [];
+  if (!allNodes.length) {
+    wrap.innerHTML = '<div style="padding:24px;text-align:center;color:var(--muted);">No cluster nodes discovered yet. Streaming auto-bootstrap will populate nodes automatically, or click <strong>☸ Sync K8s</strong>.</div>';
+    return;
+  }
+
+  const nodeW = 310, nodeGap = 24, padX = 20;
+  const totalW = Math.max(960, allNodes.length * nodeW + Math.max(0, allNodes.length - 1) * nodeGap + padX * 2);
+  const swY = 18, swH = 58, nodeY = 166, nodeH = 330, totalH = nodeY + nodeH + 22;
+
+  const swPos = {};
+  const swW = 290;
+  const swTotalW = switches.length * swW + Math.max(0, switches.length - 1) * 44;
+  const swStartX = Math.max(padX, (totalW - swTotalW) / 2);
+  switches.forEach((sw, i) => {
+    const x = swStartX + i * (swW + 44);
+    swPos[sw.id] = { x, y: swY, cx: x + swW / 2, bottomY: swY + swH, sw };
+  });
+
+  const nodePos = {};
+  const nodesTotalW = allNodes.length * nodeW + Math.max(0, allNodes.length - 1) * nodeGap;
+  const nodeStartX = Math.max(padX, (totalW - nodesTotalW) / 2);
+  allNodes.forEach((n, i) => {
+    const x = nodeStartX + i * (nodeW + nodeGap);
+    nodePos[n.node] = { x, y: nodeY, cx: x + nodeW / 2, topY: nodeY, node: n };
+  });
+
+  // 1) Draw Spine Switches
+  const swSvg = switches.map((sw) => {
+    const p = swPos[sw.id];
+    const isIb = sw.rdma_enabled || String(sw.protocol || "").toUpperCase().includes("INFINIBAND");
+    const stroke = isIb ? "#7c3aed" : "#0d9488";
+    const fill = isIb ? "rgba(124,58,237,0.10)" : "rgba(13,148,136,0.10)";
+    return `<g class="fabric-clickable" data-svg-switch="${esc(sw.id)}">
+      <rect x="${p.x}" y="${p.y}" width="${swW}" height="${swH}" rx="11" fill="${fill}" stroke="${stroke}" stroke-width="2" />
+      <text x="${p.cx}" y="${p.y + 22}" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">${isIb ? "⚡" : "🌐"} ${esc(sw.name)}</text>
+      <text x="${p.cx}" y="${p.y + 40}" text-anchor="middle" fill="${stroke}" font-size="11" font-weight="600">${esc(sw.protocol)} · ${esc(sw.max_port_gbps)} Gbps · ${esc(sw.connected_nodes)} Nodes</text>
+      <text x="${p.cx}" y="${p.y + 53}" text-anchor="middle" fill="var(--muted)" font-size="10">Aggregate: ↑${esc(sw.total_tx_gbps)} Gbps · ↓${esc(sw.total_rx_gbps)} Gbps</text>
+    </g>`;
+  }).join("");
+
+  // 2) Draw Inter-Node Fabric Links (IB NDR vs Ethernet) with Bandwidth Pill Badges
+  const linkSvg = links.map((lk) => {
+    const s = swPos[lk.source], t = nodePos[lk.target];
+    if (!s || !t) return "";
+    const isIb = lk.rdma_enabled || String(lk.protocol || "").toUpperCase().includes("INFINIBAND");
+    const color = isIb ? "#7c3aed" : "#0d9488";
+    const dash = isIb ? "" : 'stroke-dasharray="7 5"';
+    const width = isIb ? 3.4 : 2.2;
+    const midY = (s.bottomY + t.topY) / 2;
+    const midX = (s.cx + t.cx) / 2;
+    const d = `M ${s.cx} ${s.bottomY} C ${s.cx} ${midY}, ${t.cx} ${midY}, ${t.cx} ${t.topY}`;
+    const label = `${isIb ? "IB NDR" : "Eth"} ${lk.bandwidth_gbps}G · ↑${lk.tx_gbps}G ↓${lk.rx_gbps}G`;
+    return `<g class="fabric-clickable" data-svg-link="${esc(lk.id)}">
+      <path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" ${dash} />
+      <circle cx="${s.cx}" cy="${s.bottomY}" r="3.5" fill="${color}" />
+      <circle cx="${t.cx}" cy="${t.topY}" r="3.5" fill="${color}" />
+      <rect x="${midX - 78}" y="${midY - 12}" width="156" height="22" rx="11" fill="var(--surface)" stroke="${color}" stroke-width="1.2" />
+      <text x="${midX}" y="${midY + 3}" text-anchor="middle" fill="${color}" font-size="10" font-weight="700">${esc(label)}</text>
+    </g>`;
+  }).join("");
+
+  // 3) Draw Structural Node Chassis + Intra-Node GPU Interconnect Wiring (NVSwitch / Pairwise NVLink / Dual-NUMA PCIe)
+  const nodesSvg = allNodes.map((n) => {
+    const p = nodePos[n.node];
+    const gpus = n.gpus || [];
+    const intra = n.intra_topology || { mode: "pcie_dual_socket", links: [] };
+    const mode = intra.mode || "pcie_dual_socket";
+    const statusColor = n.ready ? "var(--ok)" : "var(--bad)";
+
+    // Compute GPU chip positions inside this node (up to 4 across cleanly, or 2 rows if > 4)
+    const cols = Math.min(4, Math.max(1, gpus.length));
+    const chipW = Math.floor((nodeW - 24 - (cols - 1) * 8) / cols);
+    const chipH = 112;
+    const gpuTopY = p.y + 132;
+    const gpuCenters = gpus.map((g, idx) => {
+      const col = idx % cols;
+      const gx = p.x + 12 + col * (chipW + 8);
+      const gy = gpuTopY + Math.floor(idx / cols) * (chipH + 10);
+      return { g, x: gx, y: gy, cx: gx + chipW / 2, topY: gy, bottomY: gy + chipH };
+    });
+
+    // Draw Intra-Node Interconnect Bus & Links above/between the GPU chips!
+    let wiringSvg = "";
+    const busY = p.y + 78;
+    if (mode === "nvswitch_full_mesh") {
+      // Glowing NVSwitch 4.0 Crossbar Bus + vertical NVLink 900GB/s traces + active peer bridge
+      wiringSvg += `<rect x="${p.x + 14}" y="${busY}" width="${nodeW - 28}" height="24" rx="7" fill="rgba(37,99,235,0.14)" stroke="#2563eb" stroke-width="1.6" />`
+        + `<text x="${p.cx}" y="${busY + 15}" text-anchor="middle" fill="#2563eb" font-size="10.5" font-weight="700">⚡ NVSwitch 4.0 Full-Mesh · 900 GB/s NVLink</text>`;
+      for (const gc of gpuCenters) {
+        const isActive = Number(gc.g.nvlink_gbps || 0) > 0;
+        const cStroke = isActive ? "#2563eb" : "var(--border-strong)";
+        wiringSvg += `<line x1="${gc.cx}" y1="${busY + 24}" x2="${gc.cx}" y2="${gc.topY}" stroke="${cStroke}" stroke-width="${isActive ? 3 : 1.6}" />`;
+        if (isActive) {
+          wiringSvg += `<text x="${gc.cx}" y="${busY + 42}" text-anchor="middle" fill="#2563eb" font-size="8.5" font-weight="700">${esc(gc.g.nvlink_gbps)}G</text>`;
+        }
+      }
+      // Highlight active peer link between GPUs running the same job
+      const activeLinks = (intra.links || []).filter((l) => Number(l.active_gbps || 0) > 0);
+      for (const al of activeLinks.slice(0, 2)) {
+        const g1 = gpuCenters.find((c) => c.g.gpu_index === al.src_gpu);
+        const g2 = gpuCenters.find((c) => c.g.gpu_index === al.dst_gpu);
+        if (g1 && g2) {
+          const arcY = g1.bottomY + 18;
+          wiringSvg += `<path d="M ${g1.cx} ${g1.bottomY} Q ${(g1.cx + g2.cx)/2} ${arcY + 12}, ${g2.cx} ${g2.bottomY}" fill="none" stroke="#7c3aed" stroke-width="2.4" />`
+            + `<text x="${(g1.cx + g2.cx)/2}" y="${arcY + 13}" text-anchor="middle" fill="#7c3aed" font-size="9" font-weight="700">NVLink ${esc(al.active_gbps)} GB/s (${esc(al.active_workload)})</text>`;
+        }
+      }
+    } else if (mode === "nvlink_pairwise") {
+      // PCIe Root Bus at top + Direct NVLink Bridges between (GPU0<->GPU1) and (GPU2<->GPU3)
+      wiringSvg += `<rect x="${p.x + 14}" y="${busY}" width="${nodeW - 28}" height="20" rx="6" fill="var(--bg)" stroke="var(--border-strong)" stroke-width="1.2" />`
+        + `<text x="${p.cx}" y="${busY + 13}" text-anchor="middle" fill="var(--muted)" font-size="9.5" font-weight="600">PCIe Gen5 Cross-Bridge (PXB · 64 GB/s)</text>`;
+      for (const gc of gpuCenters) {
+        wiringSvg += `<line x1="${gc.cx}" y1="${busY + 20}" x2="${gc.cx}" y2="${gc.topY}" stroke="var(--border-strong)" stroke-width="1.4" stroke-dasharray="3 2" />`;
+      }
+      // Draw direct NVLink bridge arcs for pairs (0-1) and (2-3)
+      for (let pair = 0; pair < gpuCenters.length - 1; pair += 2) {
+        const g1 = gpuCenters[pair], g2 = gpuCenters[pair + 1];
+        const midX = (g1.cx + g2.cx) / 2;
+        const bY = g1.topY - 12;
+        wiringSvg += `<path d="M ${g1.cx} ${g1.topY} Q ${midX} ${bY - 10}, ${g2.cx} ${g2.topY}" fill="none" stroke="#2563eb" stroke-width="3" />`
+          + `<rect x="${midX - 38}" y="${bY - 16}" width="76" height="15" rx="7" fill="var(--surface)" stroke="#2563eb" stroke-width="1.1" />`
+          + `<text x="${midX}" y="${bY - 5}" text-anchor="middle" fill="#2563eb" font-size="8.5" font-weight="700">NVLink 600G</text>`;
+      }
+    } else {
+      // Dual-Socket PCIe Gen5 (NUMA 0 -> GPU0,1 | NUMA 1 -> GPU2,3) + Cross-NUMA SYS link
+      const halfW = (nodeW - 44) / 2;
+      const s0X = p.x + 14, s1X = p.x + 30 + halfW;
+      wiringSvg += `<rect x="${s0X}" y="${busY}" width="${halfW}" height="22" rx="6" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.3" />`
+        + `<text x="${s0X + halfW/2}" y="${busY + 14}" text-anchor="middle" fill="var(--ok)" font-size="9.5" font-weight="700">CPU0 / PCIe5 (PIX 64G)</text>`
+        + `<rect x="${s1X}" y="${busY}" width="${halfW}" height="22" rx="6" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.3" />`
+        + `<text x="${s1X + halfW/2}" y="${busY + 14}" text-anchor="middle" fill="var(--ok)" font-size="9.5" font-weight="700">CPU1 / PCIe5 (PIX 64G)</text>`
+        + `<line x1="${s0X + halfW}" y1="${busY + 11}" x2="${s1X}" y2="${busY + 11}" stroke="var(--muted)" stroke-width="2" stroke-dasharray="3 2" />`;
+      const half = Math.max(1, Math.floor(gpuCenters.length / 2));
+      gpuCenters.forEach((gc, idx) => {
+        const srcX = idx < half ? (s0X + halfW / 2) : (s1X + halfW / 2);
+        wiringSvg += `<line x1="${srcX}" y1="${busY + 22}" x2="${gc.cx}" y2="${gc.topY}" stroke="#64748b" stroke-width="1.6" />`;
+      });
+    }
+
+    // Draw GPU Chips inside the Node Chassis
+    const chipsSvg = gpuCenters.map((gc) => {
+      const g = gc.g;
+      const hColor = g.health_state === "Healthy" ? "var(--ok)" : (g.health_state === "CriticalFault" ? "var(--bad)" : (g.health_state === "IdleFree" ? "var(--border-strong)" : "var(--warn)"));
+      const smW = Math.round(((chipW - 12) * Math.min(100, Math.max(0, Number(g.sm_util_pct || 0)))) / 100);
+      const vrW = Math.round(((chipW - 12) * Math.min(100, Math.max(0, Number(g.vram_util_pct || 0)))) / 100);
+      const podLbl = g.allocated ? String(g.pod_name || "alloc").slice(0, 10) : "Free";
+      return `<g class="fabric-clickable" data-svg-node="${esc(n.node)}" data-svg-gpu="${esc(g.gpu_index)}">
+        <rect x="${gc.x}" y="${gc.y}" width="${chipW}" height="${chipH}" rx="8" fill="var(--bg)" stroke="var(--border-strong)" stroke-width="1.2" />
+        <rect x="${gc.x}" y="${gc.y}" width="${chipW}" height="5" rx="3" fill="${hColor}" />
+        <text x="${gc.x + 6}" y="${gc.y + 19}" fill="var(--text)" font-size="10.5" font-weight="700">GPU ${esc(g.gpu_index)}</text>
+        <text x="${gc.x + chipW - 5}" y="${gc.y + 19}" text-anchor="end" fill="var(--muted)" font-size="9">${esc(g.temp_c)}°C</text>
+        <text x="${gc.x + 6}" y="${gc.y + 34}" fill="var(--muted)" font-size="8.5">SM ${esc(g.sm_util_pct)}%</text>
+        <rect x="${gc.x + 6}" y="${gc.y + 38}" width="${chipW - 12}" height="5" rx="2.5" fill="var(--border)" />
+        <rect x="${gc.x + 6}" y="${gc.y + 38}" width="${smW}" height="5" rx="2.5" fill="var(--accent)" />
+        <text x="${gc.x + 6}" y="${gc.y + 56}" fill="var(--muted)" font-size="8.5">VR ${esc(g.vram_used_gib)}G</text>
+        <rect x="${gc.x + 6}" y="${gc.y + 60}" width="${chipW - 12}" height="5" rx="2.5" fill="var(--border)" />
+        <rect x="${gc.x + 6}" y="${gc.y + 60}" width="${vrW}" height="5" rx="2.5" fill="#8b5cf6" />
+        <text x="${gc.x + 6}" y="${gc.y + 80}" fill="var(--muted)" font-size="8.5">${esc(g.power_w)}W${g.mig_profile ? " · MIG" : ""}</text>
+        <text x="${gc.x + 6}" y="${gc.y + 98}" fill="${g.allocated ? "var(--text)" : "var(--ok)"}" font-size="8.5" font-weight="600">${g.allocated ? "▶ " : "● "}${esc(podLbl)}</text>
+      </g>`;
+    }).join("");
+
+    const ic = n.interconnect || {};
+    return `<g>
+      <rect class="fabric-clickable" data-svg-node="${esc(n.node)}" x="${p.x}" y="${p.y}" width="${nodeW}" height="${nodeH}" rx="12" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.6" />
+      <circle cx="${p.x + 18}" cy="${p.y + 22}" r="4.5" fill="${statusColor}" />
+      <text class="fabric-clickable" data-svg-node="${esc(n.node)}" x="${p.x + 28}" y="${p.y + 26}" fill="var(--text)" font-size="13" font-weight="700">${esc(n.node)}</text>
+      <text x="${p.x + nodeW - 12}" y="${p.y + 26}" text-anchor="end" fill="var(--muted)" font-size="10" font-weight="600">${esc(n.zone)} · ${esc(n.rack)}</text>
+      <text x="${p.x + 14}" y="${p.y + 44}" fill="var(--muted)" font-size="10">CPU ${esc(n.cpu_cores || "-")}c (${esc(n.cpu_util_pct)}%) · RAM ${esc(n.memory_gib || "-")}G · ${esc(n.internal_ip || "")}</text>
+      <text x="${p.x + 14}" y="${p.y + 60}" fill="var(--accent)" font-size="10" font-weight="600">${esc(n.gpu_sku.replace("NVIDIA-", ""))} ×${esc(n.gpu_count)} · ${esc(ic.protocol || "Eth")} ${esc(ic.link_speed_gbps || 100)}G</text>
+      ${wiringSvg}
+      ${chipsSvg}
+      <text x="${p.x + 14}" y="${p.y + nodeH - 14}" fill="var(--muted)" font-size="9.5">Pods: ${esc((n.pods || []).map((x) => x.name).slice(0, 2).join(", ") || "None")} · ${(Number(n.total_power_watts || 0)/1000).toFixed(2)} kW</text>
+    </g>`;
+  }).join("");
+
+  wrap.innerHTML = `<svg class="fabric-svg" viewBox="0 0 ${totalW} ${totalH}" xmlns="http://www.w3.org/2000/svg">${swSvg}${linkSvg}${nodesSvg}</svg>`;
+
+  // Wire click events for Switches, Links, Nodes & GPUs
+  wrap.querySelectorAll("[data-svg-switch]").forEach((el) => {
+    el.addEventListener("click", () => {
+      const sw = switches.find((s) => s.id === el.getAttribute("data-svg-switch"));
+      if (sw) showTopologyInspector("switch", sw, null);
+    });
+  });
+  wrap.querySelectorAll("[data-svg-link]").forEach((el) => {
+    el.addEventListener("click", () => {
+      const lk = links.find((l) => l.id === el.getAttribute("data-svg-link"));
+      if (lk) showTopologyInspector("link", lk, null);
+    });
+  });
+  wrap.querySelectorAll("[data-svg-node]").forEach((el) => {
+    el.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      const nName = el.getAttribute("data-svg-node");
+      const gIdx = el.getAttribute("data-svg-gpu");
+      const nObj = allNodes.find((x) => x.node === nName);
+      if (!nObj) return;
+      if (gIdx !== null) {
+        const gObj = (nObj.gpus || []).find((g) => String(g.gpu_index) === gIdx);
+        showTopologyInspector("gpu", nObj, gObj);
+      } else {
+        showTopologyInspector("node", nObj, null);
+      }
+    });
+  });
+}
+
+function renderTopoMatrix(topo) {
+  const sel = $("topoMatrixNodeSelect");
+  const wrap = $("topoMatrixWrap");
+  if (!sel || !wrap) return;
+  const allNodes = (topo?.zones || []).flatMap((z) => z.nodes || []);
+  if (!allNodes.length) {
+    wrap.innerHTML = '<div style="color:var(--muted);padding:12px;">No cluster nodes loaded.</div>';
+    return;
+  }
+  const prev = sel.value;
+  sel.innerHTML = allNodes.map((n) => `<option value="${esc(n.node)}" ${n.node === prev ? "selected" : ""}>${esc(n.node)} (${esc(n.nvlink_fabric)})</option>`).join("");
+  const curNode = allNodes.find((n) => n.node === sel.value) || allNodes[0];
+  const intra = curNode.intra_topology || {};
+  const mat = intra.topo_matrix || [];
+  const ic = curNode.interconnect || {};
+  $("topoMatrixMeta").textContent = `Inter-Node: ${ic.protocol || "Eth"} ${ic.link_speed_gbps || 100} Gbps · Intra-Node: ${curNode.nvlink_fabric}`;
+
+  const hdr = "<tr><th>GPU</th>" + mat.map((_, j) => `<th>GPU${j}</th>`).join("") + "</tr>";
+  const rows = mat.map((row, i) => `<tr><th>GPU${i}</th>` + row.map((cell) => `<td class="matrix-cell ${esc(cell)}">${esc(cell)}</td>`).join("") + "</tr>").join("");
+  const leg = Object.entries(intra.legend || {}).map(([k, v]) => `<span class="badge" style="margin-right:6px;">${esc(k)} = ${esc(v)}</span>`).join("");
+  wrap.innerHTML = `<table class="matrix-table"><thead>${hdr}</thead><tbody>${rows}</tbody></table><div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;">${leg}</div>`;
+}
+
+function showTopologyInspector(kind, objA, objB) {
   const box = $("topoInspector");
   box.classList.add("open");
-  if (kind === "gpu" && gpuObj) {
+  if (kind === "switch" && objA) {
+    box.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+        <div><strong>Spine Switch Inspector: ${esc(objA.name)}</strong> <span class="badge">${esc(objA.protocol)}</span></div>
+        <span class="pill ok">${objA.rdma_enabled ? "RDMA Enabled" : "Standard Eth"}</span>
+      </div>
+      <div class="topo-stats">
+        <span>Switch ID: <strong class="mono">${esc(objA.id)}</strong></span>
+        <span>Port Speed: <strong>${esc(objA.max_port_gbps)} Gbps</strong></span>
+        <span>Connected Nodes: <strong>${esc(objA.connected_nodes)}</strong></span>
+        <span>Aggregate TX: <strong>${esc(objA.total_tx_gbps)} Gbps</strong></span>
+        <span>Aggregate RX: <strong>${esc(objA.total_rx_gbps)} Gbps</strong></span>
+      </div>
+    `;
+  } else if (kind === "link" && objA) {
+    box.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+        <div><strong>Fabric Link: ${esc(objA.source)} ↔ ${esc(objA.target)}</strong> <span class="badge">${esc(objA.protocol)}</span></div>
+        <span class="pill ${objA.status === "Active" ? "ok" : "warn"}">${esc(objA.status)}</span>
+      </div>
+      <div class="topo-stats">
+        <span>Link Capacity: <strong>${esc(objA.bandwidth_gbps)} Gbps (${esc(objA.rails)} rails)</strong></span>
+        <span>RDMA: <strong>${objA.rdma_enabled ? "Yes (GPUDirect RDMA)" : "No"}</strong></span>
+        <span>Live TX: <strong>${esc(objA.tx_gbps)} Gbps</strong></span>
+        <span>Live RX: <strong>${esc(objA.rx_gbps)} Gbps</strong></span>
+        <span>Link Util: <strong>${esc(objA.util_pct)}%</strong></span>
+      </div>
+    `;
+  } else if (kind === "gpu" && objB) {
+    const nodeObj = objA, gpuObj = objB;
     const vPct = gpuObj.vram_util_pct ?? 0;
     box.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
@@ -1952,7 +2542,9 @@ function showTopologyInspector(kind, nodeObj, gpuObj) {
         ${gpuObj.smart_allocation_id ? ` · Smart Alloc: <span class="mono">${esc(gpuObj.smart_allocation_id)}</span>` : ""}
       </div>
     `;
-  } else if (nodeObj) {
+  } else if (objA) {
+    const nodeObj = objA;
+    const ic = nodeObj.interconnect || {};
     const podsHtml = (nodeObj.pods || []).length
       ? nodeObj.pods.map((p) => `<span class="pod-chip">${esc(p.namespace || "default")}/${esc(p.name)} (${esc(p.phase)}, ${esc(p.gpus_requested || 0)} GPU)</span>`).join("")
       : '<span class="page-sub">No pods reported on this node.</span>';
@@ -1964,10 +2556,10 @@ function showTopologyInspector(kind, nodeObj, gpuObj) {
       <div class="topo-stats">
         <span>K8s: <strong>${esc(nodeObj.k8s_version || "-")}</strong></span>
         <span>IP: <strong class="mono">${esc(nodeObj.internal_ip || "-")}</strong></span>
-        <span>CPU: <strong>${esc(nodeObj.cpu_cores || "-")} cores (${esc(nodeObj.cpu_util_pct)}%)</strong></span>
-        <span>RAM: <strong>${esc(nodeObj.memory_gib || "-")} GiB (${esc(nodeObj.ram_util_pct)}%)</strong></span>
-        <span>Fabric: <strong>${esc(nodeObj.nvlink_fabric || "-")}</strong></span>
-        <span>GPUs: <strong>${esc(nodeObj.allocated_gpus)}/${esc(nodeObj.gpu_count)} allocated</strong></span>
+        <span>CPU: <strong>${esc(nodeObj.cpu_cores || "-")}c (${esc(nodeObj.cpu_util_pct)}%)</strong></span>
+        <span>RAM: <strong>${esc(nodeObj.memory_gib || "-")}G (${esc(nodeObj.ram_util_pct)}%)</strong></span>
+        <span>Inter-Node: <strong>${esc(ic.protocol || "Eth")} ${esc(ic.link_speed_gbps || 100)}G (↑${esc(ic.tx_gbps ?? 0)}G/↓${esc(ic.rx_gbps ?? 0)}G)</strong></span>
+        <span>Intra-Node: <strong>${esc(nodeObj.nvlink_fabric || "-")}</strong></span>
       </div>
       <div class="pod-strip">${podsHtml}</div>
     `;
@@ -1978,7 +2570,7 @@ function renderOverviewTopologySummary(topo) {
   const c = topo?.cluster || {};
   const zones = topo?.zones || [];
   const allNodes = zones.flatMap((z) => z.nodes || []);
-  $("ovTopoMeta").textContent = `Cluster: ${c.name || "kube-gpu-cloud"} · Source: ${c.source || "empty"} · Active Smart Allocations: ${c.active_smart_allocations ?? 0}`;
+  $("ovTopoMeta").textContent = `Cluster: ${c.name || "kube-gpu-cloud"} · IB RDMA Nodes: ${c.rdma_nodes ?? 0}/${c.total_nodes ?? 0} · IB ${c.ib_tx_gbps ?? 0}↑/${c.ib_rx_gbps ?? 0}↓ Gbps · Active Smart Allocs: ${c.active_smart_allocations ?? 0}`;
   $("ovTopoNodes").textContent = `${c.ready_nodes ?? 0}/${c.total_nodes ?? 0}`;
   $("ovTopoGpus").textContent = `${c.allocated_gpus ?? 0}/${c.total_gpus ?? 0}`;
   $("ovTopoSm").textContent = `${c.avg_sm_util_pct ?? 0}%`;
@@ -1987,23 +2579,25 @@ function renderOverviewTopologySummary(topo) {
 
   const wrap = $("ovMiniNodes");
   if (!allNodes.length) {
-    wrap.innerHTML = '<div class="mini-node-card" style="color:var(--muted);">No cluster nodes discovered yet. Click <strong>Sync K8s</strong> or <strong>Demo Topology</strong> above.</div>';
+    wrap.innerHTML = '<div class="mini-node-card" style="color:var(--muted);">Connecting to live cluster telemetry stream…</div>';
     return;
   }
-  wrap.innerHTML = allNodes.map((n) => `
-    <div class="mini-node-card" data-jump-noc="${esc(n.node)}">
+  wrap.innerHTML = allNodes.map((n) => {
+    const ic = n.interconnect || {};
+    return `
+    <div class="mini-node-card" data-jump-topo="${esc(n.node)}">
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <strong><span class="status-dot ${esc(n.status)}" style="margin-right:5px;"></span>${esc(n.node)}</strong>
         <span class="mono" style="color:var(--muted);">${esc(n.allocated_gpus)}/${esc(n.gpu_count)}</span>
       </div>
-      <div style="color:var(--muted);font-size:11px;margin-top:2px;">${esc(n.zone)} · ${esc(n.nvlink_fabric)}</div>
+      <div style="color:var(--muted);font-size:11px;margin-top:2px;">${esc(ic.protocol || "Eth")} ${esc(ic.link_speed_gbps || 100)}G · ${esc(n.nvlink_fabric)}</div>
       <div class="mini-gpu-dots">
         ${(n.gpus || []).map((g) => `<span class="mini-gpu-dot ${esc(g.health_state || "IdleFree")}" title="gpu-${esc(g.gpu_index)} ${esc(g.gpu_sku)} (${esc(g.health_state)}, SM ${esc(g.sm_util_pct)}%)"></span>`).join("")}
       </div>
-    </div>
-  `).join("");
-  wrap.querySelectorAll("[data-jump-noc]").forEach((el) => {
-    el.addEventListener("click", () => navigateTo("noc"));
+    </div>`;
+  }).join("");
+  wrap.querySelectorAll("[data-jump-topo]").forEach((el) => {
+    el.addEventListener("click", () => navigateTo("topology"));
   });
 }
 
@@ -2012,17 +2606,17 @@ function renderClusterTopology(topo) {
   lastTopologyData = topo;
   const c = topo.cluster || {};
   $("topoClusterName").textContent = c.name || "kube-gpu-cloud";
-  $("topoSourceBadge").textContent = c.source || "empty";
-  $("topoSourceBadge").className = "badge " + (c.source === "k8s_live" || c.source === "hybrid" ? "ok" : "");
+  $("topoSourceBadge").textContent = c.source || "streaming";
+  $("topoSourceBadge").className = "badge " + (c.source === "k8s_live" || c.source === "hybrid" || c.source === "telemetry_live" ? "ok" : "");
   $("topoStatNodes").textContent = `${c.ready_nodes ?? 0}/${c.total_nodes ?? 0}`;
   $("topoStatGpus").textContent = `${c.allocated_gpus ?? 0}/${c.total_gpus ?? 0} (${c.free_gpus ?? 0} free)`;
   $("topoStatSm").textContent = `${c.avg_sm_util_pct ?? 0}%`;
   $("topoStatVram").textContent = `${c.used_vram_gib ?? 0}/${c.total_vram_gib ?? 0} GiB`;
   $("topoStatPower").textContent = `${c.total_power_kw ?? 0} kW`;
   $("topoStatTemp").textContent = `${c.avg_temp_c ?? 0}°C`;
+  if ($("topoStatIb")) $("topoStatIb").textContent = `${c.rdma_nodes ?? 0} Nodes (${c.ib_tx_gbps ?? 0}G↑)`;
   $("topoStatAllocs").textContent = String(c.active_smart_allocations ?? 0);
 
-  // Populate SKU filter options dynamically
   const allNodes = (topo.zones || []).flatMap((z) => z.nodes || []);
   const skus = [...new Set(allNodes.flatMap((n) => (n.gpus || []).map((g) => g.gpu_sku)).filter(Boolean))];
   const curSku = $("topoSkuFilter").value || "all";
@@ -2032,9 +2626,7 @@ function renderClusterTopology(topo) {
   const skuFilter = $("topoSkuFilter").value || "all";
   const diagram = $("topoDiagram");
   if (!(topo.zones || []).length) {
-    diagram.innerHTML = `<div style="padding:18px;text-align:center;color:var(--muted);border:1px dashed var(--border-strong);border-radius:10px;">
-      No cluster nodes loaded yet${topo.k8s_sync?.reason ? ` (${esc(topo.k8s_sync.reason)})` : ""}. Click <strong>☸ Sync Live K8s</strong> or <strong>✦ Demo Multi-Rack</strong> above.
-    </div>`;
+    diagram.innerHTML = '<div style="padding:18px;text-align:center;color:var(--muted);border:1px dashed var(--border-strong);border-radius:10px;">Connecting to cluster nodes…</div>';
   } else {
     diagram.innerHTML = "";
     for (const z of topo.zones) {
@@ -2049,6 +2641,7 @@ function renderClusterTopology(topo) {
       `;
       const nodesGrid = zDiv.querySelector(".topo-nodes");
       for (const n of z.nodes || []) {
+        const ic = n.interconnect || {};
         const filteredGpus = (n.gpus || []).filter((g) => {
           if (skuFilter !== "all" && g.gpu_sku !== skuFilter) return false;
           if (statusFilter === "allocated" && !g.allocated) return false;
@@ -2066,8 +2659,7 @@ function renderClusterTopology(topo) {
           <div class="topo-node-meta">
             <span>CPU ${esc(n.cpu_cores || "-")}c (${esc(n.cpu_util_pct)}%)</span>
             <span>RAM ${esc(n.memory_gib || "-")}G (${esc(n.ram_util_pct)}%)</span>
-            ${n.internal_ip ? `<span class="mono">${esc(n.internal_ip)}</span>` : ""}
-            ${n.k8s_version ? `<span class="mono">${esc(n.k8s_version)}</span>` : ""}
+            <span>${esc(ic.protocol || "Eth")} ${esc(ic.link_speed_gbps || 100)}G</span>
           </div>
           <div class="fabric-bar">
             <span>⚡ ${esc(n.nvlink_fabric || "PCIe")}</span>
@@ -2116,12 +2708,14 @@ function renderClusterTopology(topo) {
     }
   }
 
+  if (topoViewMode === "graph") renderVisualFabricSvg(topo);
+  if (topoViewMode === "matrix") renderTopoMatrix(topo);
   renderOverviewTopologySummary(topo);
-  renderMonitoringCharts(topo.history || [], c);
-  // Keep legacy heatmap & sparkline synchronized too
+  renderMonitoringCharts(topo.history || telemetryHistory, c);
+  renderTelemetryNodesTable(allNodes);
   const allGpus = allNodes.flatMap((n) => n.gpus || []);
   renderV34Heatmap(allGpus);
-  renderV34Sparkline(topo.history || []);
+  renderV34Sparkline(topo.history || telemetryHistory);
   $("v34ClusterKpi").textContent = `Nodes:${c.ready_nodes ?? 0}/${c.total_nodes ?? 0} · GPUs:${c.allocated_gpus ?? 0}/${c.total_gpus ?? 0} · SM:${c.avg_sm_util_pct ?? 0}% · ${c.total_power_kw ?? 0}kW · Alerts:${c.active_alerts_count ?? 0}`;
 }
 
@@ -2129,7 +2723,12 @@ async function refreshClusterTopology(silent = false) {
   const tok = getToken();
   if (!tok) { if (!silent) openLoginModal(); return null; }
   try {
-    const topo = await apiReq("GET", "/api/v1/cluster-monitor/topology?include_k8s=true", tok);
+    const topo = await apiReq(
+      "GET",
+      `/api/v1/cluster-monitor/topology?include_k8s=true&auto_bootstrap=true&window=${encodeURIComponent(telemetryWindow)}`,
+      tok
+    );
+    if (Array.isArray(topo.history) && topo.history.length) telemetryHistory = topo.history.slice(-120);
     renderClusterTopology(topo);
     return topo;
   } catch (err) {
@@ -2146,6 +2745,7 @@ async function syncClusterTopology(mode) {
       mode,
       seed_demo_if_empty: mode === "demo",
     });
+    if (Array.isArray(topo.history) && topo.history.length) telemetryHistory = topo.history.slice(-120);
     renderClusterTopology(topo);
     const src = topo.sync_result?.synced_source || topo.cluster?.source || "ok";
     showToast(`Cluster topology synced (${src})`, "ok");
@@ -2184,9 +2784,7 @@ function renderV34Sparkline(points) {
 }
 
 async function refreshClusterMonitor() {
-  const ov = await callAndLog("/api/v1/cluster-monitor/overview", "GET", undefined, "v34MonitorLog");
-  if (!ov) return;
-  await refreshClusterTopology(true);
+  await refreshClusterTopology(false);
 }
 
 async function ingestSampleClusterMon() {
@@ -2205,28 +2803,21 @@ async function ingestSampleClusterMon() {
 }
 
 function setNocAutoRefresh(seconds) {
-  if (nocTimer) { clearInterval(nocTimer); nocTimer = null; }
   const sec = Number(seconds || 0);
   if (sec <= 0) {
-    $("nocLiveDot").classList.remove("on");
-    $("nocLiveLabel").textContent = "Manual";
-    $("nocLiveToggleBtn").textContent = "Start Live NOC Auto-Refresh";
+    stopTelemetryStream();
     return;
   }
-  $("nocLiveDot").classList.add("on");
-  $("nocLiveLabel").textContent = `Live · ${sec}s`;
-  $("nocLiveToggleBtn").textContent = `Stop Live NOC Auto-Refresh (${sec}s)`;
-  refreshClusterTopology(true);
-  nocTimer = setInterval(() => refreshClusterTopology(true), sec * 1000);
+  startTelemetryStream();
 }
 
 function toggleNocLive() {
-  if (nocTimer) {
+  if (telemetryAbort) {
     $("nocRefreshInterval").value = "0";
-    setNocAutoRefresh(0);
+    stopTelemetryStream();
   } else {
-    $("nocRefreshInterval").value = "5";
-    setNocAutoRefresh(5);
+    $("nocRefreshInterval").value = "3";
+    startTelemetryStream();
   }
 }
 
@@ -2414,19 +3005,21 @@ const I18N = {
     title: "Kube GPU Cloud Console",
     langBtn: "한국어",
     search: "Search pages, resources, or ask Copilot…",
-    grp_platform: "Platform", grp_ai: "AI & Scheduling", grp_ops: "Operations & Cost", grp_admin: "Administration",
-    nav_overview: "Overview", nav_compute: "Smart GPU & Jobs", nav_workspaces: "Workspaces & Apps",
-    nav_llm: "LLM & Eval Lab", nav_scheduler: "Scheduler & Calendar", nav_noc: "Monitoring & Topology",
-    nav_finops: "FinOps & Billing", nav_iam: "Users, Teams & IAM", hdr_overview: "Cluster Overview",
+    grp_obs: "Observability", grp_compute: "Compute & AI", grp_sched: "Scheduling & FinOps", grp_admin: "Administration",
+    nav_overview: "Overview", nav_telemetry: "Live Telemetry", nav_topology: "Fabric Topology", nav_noc: "Alerts & Ops",
+    nav_compute: "Smart GPU Allocator", nav_jobs: "Workloads & Jobs", nav_workspaces: "Workspaces & Apps",
+    nav_llm: "LLM & Eval Lab", nav_scheduler: "Scheduler & Calendar", nav_finops: "FinOps & Billing",
+    nav_users: "Users & Directory", nav_iam: "IAM, Keys & Audit", hdr_overview: "Cluster Overview",
   },
   ko: {
     title: "Kube GPU Cloud 통합 콘솔",
     langBtn: "EN",
     search: "페이지·리소스 검색 또는 코파일럿에게 바로 질문…",
-    grp_platform: "플랫폼", grp_ai: "AI · 스케줄링", grp_ops: "관제 · 비용", grp_admin: "관리 · 보안",
-    nav_overview: "개요 대시보드", nav_compute: "스마트 GPU & 작업", nav_workspaces: "워크스페이스 & 앱",
-    nav_llm: "LLM & Eval 랩", nav_scheduler: "스케줄러 & 예약", nav_noc: "모니터링 & 클러스터 구성도",
-    nav_finops: "FinOps & 정산", nav_iam: "사용자 · 팀 · 권한(IAM)", hdr_overview: "클러스터 개요 대시보드",
+    grp_obs: "모니터링 · 관제", grp_compute: "컴퓨트 · AI", grp_sched: "스케줄링 · 비용", grp_admin: "관리 · 보안",
+    nav_overview: "개요 대시보드", nav_telemetry: "실시간 텔레메트리", nav_topology: "패브릭 토폴로지", nav_noc: "경보 · 운영",
+    nav_compute: "스마트 GPU 할당", nav_jobs: "워크로드 & 작업", nav_workspaces: "워크스페이스 & 앱",
+    nav_llm: "LLM & Eval 랩", nav_scheduler: "스케줄러 & 예약", nav_finops: "FinOps & 정산",
+    nav_users: "사용자 디렉터리", nav_iam: "권한(IAM) · 키 · 감사", hdr_overview: "클러스터 개요 대시보드",
   },
 };
 
@@ -2485,11 +3078,33 @@ function switchRightTab(tab) {
 }
 
 // --- Wire Event Listeners ---
+document.querySelectorAll("[data-toggle-group]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    btn.closest(".nav-group")?.classList.toggle("collapsed");
+  });
+});
 document.querySelectorAll("#leftNav .nav-item").forEach((btn) => {
   btn.addEventListener("click", () => navigateTo(btn.getAttribute("data-page")));
 });
 document.querySelectorAll("[data-jump]").forEach((btn) => {
   btn.addEventListener("click", () => navigateTo(btn.getAttribute("data-jump")));
+});
+document.querySelectorAll(".topo-view-btn").forEach((btn) => {
+  btn.addEventListener("click", () => switchTopoView(btn.getAttribute("data-tview")));
+});
+document.querySelectorAll("#telemetryWindowPills .time-pill").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    telemetryWindow = btn.getAttribute("data-win") || "15m";
+    document.querySelectorAll("#telemetryWindowPills .time-pill").forEach((b) => b.classList.toggle("active", b === btn));
+    if (lastTopologyData) renderMonitoringCharts(telemetryHistory, lastTopologyData.cluster);
+  });
+});
+$("globalClusterSelect").addEventListener("change", () => {
+  showToast(`Switched cluster to ${$("globalClusterSelect").value}`, "info");
+  startTelemetryStream();
+});
+$("topoMatrixNodeSelect")?.addEventListener("change", () => {
+  if (lastTopologyData) renderTopoMatrix(lastTopologyData);
 });
 document.querySelectorAll(".rtab").forEach((btn) => {
   btn.addEventListener("click", () => switchRightTab(btn.getAttribute("data-rtab")));

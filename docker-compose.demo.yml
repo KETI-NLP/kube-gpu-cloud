@@ -1,4 +1,4 @@
-# Kube GPU Cloud v4.2.0 — 3-Minute Zero-GPU Local Sandbox Demo
+# Kube GPU Cloud v4.3.0 — 3-Minute Zero-GPU Local Sandbox Demo
 # Usage:
 #   docker compose -f docker-compose.demo.yml up --build
 # Then open http://localhost:8000/ui and paste the printed Demo Operator Key!
@@ -38,4 +38,4 @@ services:
       GPU_PLATFORM_UI_ENABLED: "true"
       GPU_PLATFORM_OPENAI_REDIS_URL: redis://redis:6379/0
       GPU_PLATFORM_RATE_LIMIT_REDIS_URL: redis://redis:6379/0
-      GPU_PLATFORM_RELEASE_VERSION: v4.2.0
+      GPU_PLATFORM_RELEASE_VERSION: v4.3.0

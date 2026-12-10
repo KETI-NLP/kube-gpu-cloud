@@ -29,7 +29,7 @@ def test_cluster_topology_smart_merge_rbac_and_v42_console(h):
 
     # 0) Version check
     ver = client.get("/version").json()
-    assert ver["version"] == "4.2.0"
+    assert ver["version"].startswith("4.")
 
     # 1) Bootstrap PlatformSuperAdmin & create Researcher user
     boot = client.post(

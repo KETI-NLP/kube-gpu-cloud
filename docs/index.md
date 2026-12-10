@@ -1,9 +1,10 @@
 # Kube GPU Cloud 문서 포털
 
-**Kube GPU Cloud** (`KETI-NLP/kube-gpu-cloud`, `v4.2.0`) 공식 문서에 오신 것을 환영합니다.  
+**Kube GPU Cloud** (`KETI-NLP/kube-gpu-cloud`, `v4.3.0`) 공식 문서에 오신 것을 환영합니다.  
 역할에 맞는 가이드를 선택해 시작하세요.
 
-- **NEW (`v4.2.0` Auto-Onboarding, Cluster Topology & Real-Time Monitoring)**: [최초 접속 즉시 관리자 생성·로그인 게이트, 인터랙티브 클러스터 구성도(`Cluster → Zone/Rack → Node → GPU/NVLink/MIG/Pod` + K8s/Smart Allocator 실시간 병합), Zero-CDN 4대 시계열 SVG 모니터링 차트(`/api/v1/cluster-monitor/topology|sync`, `gpuctl monitor topology`, 244 확장 API)](releases/v4.2.0.md)
+- **NEW (`v4.3.0` Live Streaming Telemetry, Visual Fabric Topology & Grouped Console)**: [클러스터 선택 즉시 Grafana/Prometheus 스타일 SSE 실시간 스트리밍(2×2 + IB/NVLink 차트), 인터랙티브 SVG 패브릭 구성도(InfiniBand NDR 400G / Ethernet 100G + NVSwitch / Pairwise NVLink / Dual-NUMA PCIe + `nvidia-smi topo -m` 매트릭스) 및 좌측 아코디언 그룹 11개 전용 서브페이지(`/api/v1/cluster-monitor/clusters|stream/telemetry`, 246 확장 API)](releases/v4.3.0.md)
+- **Auto-Onboarding, Cluster Topology & Real-Time Monitoring (`v4.2.0`)**: [최초 접속 즉시 관리자 생성·로그인 게이트, 인터랙티브 클러스터 구성도(`Cluster → Zone/Rack → Node → GPU/NVLink/MIG/Pod` + K8s/Smart Allocator 실시간 병합), Zero-CDN 4대 시계열 SVG 모니터링 차트(`/api/v1/cluster-monitor/topology|sync`, `gpuctl monitor topology`, 244 확장 API)](releases/v4.2.0.md)
 - **Enterprise 3-Pane Console & User/IAM Hub (`v4.1.0`)**: [GCP/Azure/Notion 스타일 3-Pane 웹 콘솔(라이트·다크 테마 전환, 좌측 8대 도메인 사이드바, 우측 AI 코파일럿 채팅·Live SSE·JSON 인스펙터, 전용 로그인 모달) 및 PBKDF2 로컬 사용자·세션·7대 역할 RBAC 디렉터리(`/api/v1/auth/*`, `/api/v1/users/*`, `gpuctl users`, 242 확장 API)](releases/v4.1.0.md)
 - **Intelligent Auto-Allocator & Real Execution Engine (`v4.0.0`)**: [워크로드 VRAM·TFLOPS 물리 계산 + 라이브 클러스터 Best-Fit 자동 GPU 매칭/원자적 할당(`gpuctl allocate` · MCP `gpu_smart_allocate_gpu` · MIG/NVLink 자동 선택 · 폐쇄망 코파일럿 연동), Zero-SSH 실 Kubernetes 액추에이터(`/api/v1/execution/k8s/*`), 실 업스트림 추론 프록시 브리지(`/api/v1/execution/upstreams`), `platform_ext` 복합 인덱스 및 보존 기간 GC(`/api/v1/ops/storage/*`, 234 확장 API)](releases/v4.0.0.md)
 - **Freedom, Versatility & Everyday Power (`v3.7.0`)**: [No-Code `IF-THEN` 이벤트 자동화 룰, 사내 커스텀 블루프린트 마켓, 사내 AI 데모 앱 호스팅(Gradio/Streamlit/ComfyUI + Scale-to-Zero), 분산 GPU 배치 Map-Reduce, 멀티모델 VRAM Bin-Packing & LoRA 핫스왑, 1-Click 공유 스냅샷/Fork, 캘린더 스마트 빈 슬롯 추천, 과제별 공식 인보이스(인쇄용 HTML + SHA-256) & 4-Eyes 크레딧 Top-Up 승인(223 확장 API)](releases/v3.7.0.md)
