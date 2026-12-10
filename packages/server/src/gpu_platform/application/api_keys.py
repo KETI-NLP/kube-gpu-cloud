@@ -266,6 +266,15 @@ def register_api_key_routes(
 
     def _auth_actor(authorization: str | None) -> tuple[str, str]:
         credential = token_parser(authorization)
+        if credential.startswith("gp_sk_"):
+            rec = mgr.verify(credential, required_scope="ops:admin")
+            if rec is not None:
+                return rec.tenant_id, rec.owner_id
+            from gpu_platform.domain.models import Problem
+
+            raise Problem(
+                "Forbidden", 403, "API key lacks required 'ops:admin' scope or is invalid"
+            )
 
         def _check() -> tuple[str, str]:
             with uow_factory() as u:

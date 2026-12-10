@@ -13,34 +13,37 @@ DASHBOARD_HTML = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>GPU Platform Console</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b8cff'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' font-weight='700' fill='white'%3EG%3C/text%3E%3C/svg%3E" />
+<title>Kube GPU Cloud Console</title>
 <style>
   :root {
     --bg: #0b1020; --panel: #131b31; --border: #233056; --text: #e6ecf8;
     --muted: #8fa1c7; --accent: #5b8cff; --ok: #2ecc71; --warn: #f5a623; --bad: #ff5c77;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; background: var(--bg); color: var(--text); }
-  header { display: flex; justify-content: space-between; align-items: center; padding: 14px 24px; background: var(--panel); border-bottom: 1px solid var(--border); }
+  body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
+  header { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; padding: 14px 24px; background: var(--panel); border-bottom: 1px solid var(--border); }
   header h1 { margin: 0; font-size: 18px; letter-spacing: -0.02em; }
   .badge { font-size: 12px; padding: 3px 9px; border-radius: 999px; background: #1d2a4d; color: var(--accent); border: 1px solid var(--border); }
   main { max-width: 1320px; margin: 0 auto; padding: 20px 24px 64px; }
   .connect { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 14px; }
+  .connect-actions { display: flex; flex-wrap: wrap; gap: 8px; }
   .row-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
-  input, select, button { font: inherit; border-radius: 7px; border: 1px solid var(--border); padding: 8px 11px; }
+  input, select, button { font: inherit; border-radius: 7px; border: 1px solid var(--border); padding: 8px 11px; max-width: 100%; }
   input, select { background: #0d1428; color: var(--text); }
   button { background: var(--accent); color: #fff; font-weight: 600; cursor: pointer; border: none; }
   button.secondary { background: #1d2a4d; color: var(--text); border: 1px solid var(--border); }
   button.danger { background: rgba(255,92,119,0.18); color: var(--bad); border: 1px solid rgba(255,92,119,0.45); padding: 4px 9px; font-size: 12px; }
   button.okbtn { background: rgba(46,204,113,0.18); color: var(--ok); border: 1px solid rgba(46,204,113,0.45); padding: 4px 9px; font-size: 12px; }
+  .row-form button.okbtn { padding: 8px 11px; font-size: inherit; }
   button:hover { opacity: 0.92; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 18px; }
-  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; min-width: 0; }
   .card .label { color: var(--muted); font-size: 12px; margin-bottom: 6px; }
   .card .value { font-size: 23px; font-weight: 700; }
   .card .sub { color: var(--muted); font-size: 12px; margin-top: 4px; }
-  section { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 18px; }
-  section h2 { margin: 0 0 12px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+  section { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 18px; overflow-x: auto; }
+  section h2 { margin: 0 0 12px; font-size: 15px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: space-between; align-items: center; }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
   th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
   th { color: var(--muted); font-weight: 600; }
@@ -50,20 +53,31 @@ DASHBOARD_HTML = """<!DOCTYPE html>
   .pill.bad { background: rgba(255,92,119,0.16); color: var(--bad); }
   .status { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
   .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
-  .logbox { background: #090e1c; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; max-height: 170px; overflow-y: auto; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: #b7c8eb; white-space: pre-wrap; }
+  .logbox { background: #090e1c; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; max-height: 170px; overflow-y: auto; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: #b7c8eb; white-space: pre-wrap; word-break: break-word; }
   .tabbar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
   .tabbtn { background: #131b31; color: var(--muted); border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; }
   .tabbtn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  #v34SparklineSvg { max-width: 100%; height: auto; }
   #cmdPaletteOverlay { display: none; position: fixed; inset: 0; background: rgba(6,10,22,0.75); z-index: 999; align-items: flex-start; justify-content: center; padding-top: 90px; }
   #cmdPaletteBox { width: min(620px, 92vw); background: var(--panel); border: 1px solid var(--accent); border-radius: 12px; padding: 14px; box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
   #cmdPaletteList { margin-top: 10px; max-height: 280px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
   .pal-item { padding: 8px 10px; border-radius: 7px; background: #0d1428; border: 1px solid var(--border); cursor: pointer; font-size: 13px; display: flex; justify-content: space-between; }
   .pal-item:hover { border-color: var(--accent); }
+  @media (max-width: 768px) {
+    header { padding: 12px 14px; }
+    main { padding: 14px 12px 48px; }
+    .connect { grid-template-columns: 1fr; padding: 12px; }
+    .connect-actions button { flex: 1 1 auto; }
+    .grid { grid-template-columns: 1fr; }
+    section { padding: 12px; }
+    table { display: block; overflow-x: auto; white-space: nowrap; }
+    .row-form input, .row-form select { min-width: 0 !important; flex: 1 1 140px; }
+  }
 </style>
 </head>
 <body>
 <header>
-  <h1 id="consoleTitle">GPU Platform Console</h1>
+  <h1 id="consoleTitle">Kube GPU Cloud Console</h1>
   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
     <button id="openPaletteBtn" class="secondary" style="font-size:12px;padding:5px 10px;">⌘K / Ctrl+K Quick Jump</button>
     <button id="langToggleBtn" class="secondary" style="font-size:12px;padding:5px 10px;">한국어 / EN</button>
@@ -77,7 +91,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
   <div class="connect">
     <input id="tokenInput" type="password" placeholder="Bearer OIDC Token (memory only — use OIDC SSO or gpuctl login)" autocomplete="off" />
     <input id="projectInput" type="text" placeholder="Project UUID (auto-filled on connect)" />
-    <div style="display:flex;gap:8px;">
+    <div class="connect-actions">
       <button id="connectBtn">Connect &amp; Load</button>
       <button id="sseToggleBtn" class="secondary">Start Live SSE</button>
       <button id="refreshMetricsBtn" class="secondary">Refresh Metrics</button>
@@ -677,7 +691,7 @@ async function quoteMig() {
 
 async function createScopedKey() {
   const tok = $("tokenInput").value.trim();
-  if (!tok) return;
+  if (!tok) { $("newKeyOut").textContent = "Enter Bearer token or ops:admin API key first."; return; }
   try {
     const res = await apiReq("POST", "/api/v1/api-keys", tok, {
       name: $("apiKeyName").value.trim() || "console-key",
@@ -685,7 +699,16 @@ async function createScopedKey() {
       project_id: $("projectInput").value.trim() || null,
     });
     $("newKeyOut").textContent = `Copy once: ${res.api_key}`;
-    await connectAndLoad();
+    const keys = await apiReq("GET", "/api/v1/api-keys", tok).catch(() => ({ items: [] }));
+    const keyItems = keys.items || [];
+    $("keysCount").textContent = `${keyItems.length} keys`;
+    $("keysBody").innerHTML = keyItems.length
+      ? keyItems.map((k) => `<tr>
+          <td>${esc(k.name)}</td><td class="mono">${esc(k.prefix)}...</td><td class="mono">${esc((k.scopes || []).join(","))}</td>
+          <td class="mono">${esc(k.expires_at)}</td><td><span class="pill ${k.revoked ? "bad" : "ok"}">${k.revoked ? "Revoked" : "Active"}</span></td>
+          <td>${!k.revoked ? `<button class="danger" data-revoke-key="${esc(k.id)}">Revoke</button>` : "-"}</td>
+        </tr>`).join("")
+      : '<tr><td colspan="6" style="color:var(--muted);">No scoped API keys created.</td></tr>';
   } catch (err) {
     $("newKeyOut").textContent = `Error: ${err.message}`;
   }
@@ -693,9 +716,16 @@ async function createScopedKey() {
 
 async function previewBlueprint() {
   const tok = $("tokenInput").value.trim();
-  const bpId = $("bpSelect").value;
-  if (!tok || !bpId) return;
+  if (!tok) { $("workloadActionMsg").textContent = "Enter Bearer token first."; return; }
   try {
+    let bpId = $("bpSelect").value;
+    if (!bpId) {
+      const bps = await apiReq("GET", "/api/v1/blueprints", tok);
+      const bpItems = bps.items || [];
+      if (!bpItems.length) { $("workloadActionMsg").textContent = "No blueprints available."; return; }
+      $("bpSelect").innerHTML = bpItems.map((b) => `<option value="${esc(b.id)}">${esc(b.title)}</option>`).join("");
+      bpId = $("bpSelect").value;
+    }
     const p = await apiReq("POST", `/api/v1/blueprints/${encodeURIComponent(bpId)}/preview`, tok, {});
     const c = p.cost_comparison;
     $("workloadActionMsg").textContent = `${p.blueprint.title}: Peak ${c.weekday_peak_microcredits.toLocaleString()} uC vs Off-Peak/Spot ${c.off_peak_spot_microcredits.toLocaleString()} uC (save ${c.savings_pct}%)`;
@@ -1178,14 +1208,15 @@ function toggleLanguage() {
   });
 }
 
-function classifySection(sec) {
+function sectionTabs(sec) {
   const id = sec.id || "";
   const txt = (sec.querySelector("h2")?.textContent || "").toLowerCase();
-  if (id === "v34ClusterMonitor" || txt.includes("sse")) return "noc";
-  if (id === "v35OpsMigration" || id === "v36EverydayUx" || id === "v40SmartAllocator" || txt.includes("workspace") || txt.includes("blueprint") || txt.includes("calendar") || txt.includes("artifact")) return "researcher";
-  if (id === "v31Playground" || txt.includes("openai") || txt.includes("eval")) return "llm";
-  if (id === "v3ControlCenter" || txt.includes("credit") || txt.includes("mig") || txt.includes("roi")) return "finops";
-  return "admin";
+  if (id === "v35OpsMigration") return ["noc", "researcher"];
+  if (id === "v34ClusterMonitor" || txt.includes("sse")) return ["noc"];
+  if (id === "v36EverydayUx" || id === "v40SmartAllocator" || txt.includes("workspace") || txt.includes("blueprint") || txt.includes("calendar") || txt.includes("artifact")) return ["researcher"];
+  if (id === "v31Playground" || txt.includes("openai") || txt.includes("eval")) return ["llm"];
+  if (id === "v3ControlCenter" || txt.includes("credit") || txt.includes("mig") || txt.includes("roi")) return ["finops"];
+  return ["admin"];
 }
 
 function applyRoleTab(tab) {
@@ -1193,7 +1224,7 @@ function applyRoleTab(tab) {
     b.classList.toggle("active", b.getAttribute("data-tab") === tab);
   });
   document.querySelectorAll("main > section").forEach((sec) => {
-    sec.style.display = (tab === "all" || classifySection(sec) === tab) ? "" : "none";
+    sec.style.display = (tab === "all" || sectionTabs(sec).includes(tab)) ? "" : "none";
   });
 }
 
@@ -1355,6 +1386,7 @@ def _dashboard_csp() -> str:
             connect = f"'self' {parsed.scheme}://{parsed.netloc}"
     return (
         "default-src 'self'; "
+        "img-src 'self' data:; "
         "script-src 'unsafe-inline'; "
         "style-src 'unsafe-inline'; "
         f"connect-src {connect}; "

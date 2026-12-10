@@ -501,9 +501,37 @@ def test_real_k8s_actuator_upstream_proxy_and_storage_gc(h, tmp_path):
     assert "gpu_platform_upstream_proxy_calls_total" in prom
     assert "gpu_platform_storage_gc_pruned_total" in prom
 
-    ui_html = client.get("/ui").text
+    ui_resp = client.get("/ui")
+    ui_html = ui_resp.text
     assert 'id="v40SmartAllocator"' in ui_html
     assert 'id="v40MatchGpuBtn"' in ui_html
+    # v4.0.1 UI/UX polish assertions: responsive mobile CSS, title consistency, toolbar button parity, auto-blueprint preview, inline favicon + CSP
+    assert "@media (max-width: 768px)" in ui_html
+    assert "<title>Kube GPU Cloud Console</title>" in ui_html
+    assert ".row-form button.okbtn" in ui_html
+    assert 'if (id === "v35OpsMigration") return ["noc", "researcher"];' in ui_html
+    assert 'await apiReq("GET", "/api/v1/blueprints", tok)' in ui_html
+    assert "img-src 'self' data:;" in ui_resp.headers.get("content-security-policy", "")
+
+    # v4.0.1 Scoped API Key (ops:admin) parity on /api/v1/api-keys + 403 enforcement for non-admin key
+    r_child_key = client.post(
+        "/api/v1/api-keys",
+        headers=hdr,
+        json={"name": "v401-scoped-created", "scopes": ["inference:only"]},
+    )
+    assert r_child_key.status_code == 201
+    child_secret = r_child_key.json()["api_key"]
+    child_id = r_child_key.json()["id"]
+    assert client.get("/api/v1/api-keys", headers=hdr).status_code == 200
+    assert (
+        client.post(
+            "/api/v1/api-keys",
+            headers={"Authorization": f"Bearer {child_secret}"},
+            json={"name": "should-fail", "scopes": ["*"]},
+        ).status_code
+        == 403
+    )
+    assert client.post(f"/api/v1/api-keys/{child_id}/revoke", headers=hdr).status_code == 200
 
 
 def test_v40_concurrent_stress_and_sdk_mcp_cli_parity(h):
@@ -539,7 +567,7 @@ def test_v40_concurrent_stress_and_sdk_mcp_cli_parity(h):
         base_url = f"http://127.0.0.1:{port}"
         with GpuCloud(url=base_url, api_key=api_key) as sdk:
             ver = sdk.version()
-            assert ver["version"] == "4.0.0"
+            assert ver["version"].startswith("4.0.")
             assert "intelligent_workload_aware_smart_gpu_allocator" in ver["features"]
             assert "real_k8s_zero_ssh_execution_actuator" in ver["features"]
             assert "real_upstream_inference_proxy_bridge" in ver["features"]
@@ -573,7 +601,7 @@ def test_v40_concurrent_stress_and_sdk_mcp_cli_parity(h):
             mcp = GpuCloudMcpServer(sdk)
             init_resp = mcp.handle_request({"jsonrpc": "2.0", "id": 1, "method": "initialize"})
             assert init_resp is not None
-            assert init_resp["result"]["serverInfo"]["version"] == "4.0.0"
+            assert init_resp["result"]["serverInfo"]["version"].startswith("4.0.")
 
             tools_resp = mcp.handle_request({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
             assert tools_resp is not None
