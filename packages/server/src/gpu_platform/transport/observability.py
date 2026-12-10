@@ -35,7 +35,7 @@ BYPASS_RATE_LIMIT_PATHS = frozenset(
         "/api/v1/extensions/openapi.json",
     }
 )
-PLATFORM_VERSION = "4.0.1"
+PLATFORM_VERSION = "4.1.0"
 
 
 def normalize_path(path: str) -> str:
@@ -109,6 +109,7 @@ class MetricsRegistry:
         self._k8s_actuations_total: int = 0
         self._upstream_proxy_calls_total: int = 0
         self._storage_gc_pruned_total: int = 0
+        self._user_logins_total: int = 0
         self._started_at: float = time.time()
 
     def observe_request(self, method: str, path: str, status: int, duration_s: float) -> None:
@@ -332,6 +333,10 @@ class MetricsRegistry:
         with self._lock:
             self._storage_gc_pruned_total += max(0, int(count))
 
+    def inc_user_logins(self) -> None:
+        with self._lock:
+            self._user_logins_total += 1
+
     def slo_snapshot(self) -> dict[str, Any]:
         with self._lock:
             total = sum(self._requests.values())
@@ -538,6 +543,9 @@ class MetricsRegistry:
                     "# HELP gpu_platform_storage_gc_pruned_total Total expired extension records pruned by storage retention GC.",
                     "# TYPE gpu_platform_storage_gc_pruned_total counter",
                     f"gpu_platform_storage_gc_pruned_total {self._storage_gc_pruned_total}",
+                    "# HELP gpu_platform_user_logins_total Total local console user authentications.",
+                    "# TYPE gpu_platform_user_logins_total counter",
+                    f"gpu_platform_user_logins_total {self._user_logins_total}",
                     "# HELP gpu_platform_federation_routes_total Total global multi-cluster federation routing decisions.",
                     "# TYPE gpu_platform_federation_routes_total counter",
                     f"gpu_platform_federation_routes_total {self._federation_routes_total}",
@@ -987,6 +995,8 @@ def register_observability_routes(
             "real_k8s_zero_ssh_execution_actuator",
             "real_upstream_inference_proxy_bridge",
             "platform_ext_storage_index_and_retention_gc",
+            "enterprise_3pane_light_dark_console_ui",
+            "local_user_accounts_pbkdf2_auth_and_rbac_directory",
         ]
         if ui_active:
             features.extend(["interactive_ui_oidc_sso", "blueprint_catalog_ui_allinone"])

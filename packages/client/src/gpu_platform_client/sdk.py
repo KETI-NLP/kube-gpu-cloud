@@ -1045,3 +1045,39 @@ class GpuCloud:
         if namespaces is not None:
             body["namespaces"] = namespaces
         return self._client.request("POST", "/api/v1/ops/storage/gc", json=body)
+
+    # --- v4.1.0 Local User Accounts & RBAC Directory ---
+    def auth_me(self) -> dict[str, Any]:
+        return self._client.request("GET", "/api/v1/auth/me")
+
+    def list_users(self) -> list[dict[str, Any]]:
+        return list(self._client.request("GET", "/api/v1/users").get("items") or [])
+
+    def create_user(
+        self,
+        *,
+        username: str,
+        password: str,
+        role: str = "Researcher",
+        display_name: str = "",
+        email: str = "",
+        team_id: str = "default",
+    ) -> dict[str, Any]:
+        return self._client.request(
+            "POST",
+            "/api/v1/users",
+            json={
+                "username": username,
+                "password": password,
+                "role": role,
+                "display_name": display_name,
+                "email": email,
+                "team_id": team_id,
+            },
+        )
+
+    def update_user(self, user_id: str, **updates: Any) -> dict[str, Any]:
+        return self._client.request("PATCH", f"/api/v1/users/{user_id}", json=updates)
+
+    def delete_user(self, user_id: str) -> dict[str, Any]:
+        return self._client.request("DELETE", f"/api/v1/users/{user_id}")

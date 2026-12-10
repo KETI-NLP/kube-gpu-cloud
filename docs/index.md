@@ -1,9 +1,10 @@
 # Kube GPU Cloud 문서 포털
 
-**Kube GPU Cloud** (`KETI-NLP/kube-gpu-cloud`, `v4.0.0`) 공식 문서에 오신 것을 환영합니다.  
+**Kube GPU Cloud** (`KETI-NLP/kube-gpu-cloud`, `v4.1.0`) 공식 문서에 오신 것을 환영합니다.  
 역할에 맞는 가이드를 선택해 시작하세요.
 
-- **NEW (`v4.0.0` Intelligent Auto-Allocator & Real Execution Engine)**: [워크로드 VRAM·TFLOPS 물리 계산 + 라이브 클러스터 Best-Fit 자동 GPU 매칭/원자적 할당(`gpuctl allocate` · MCP `gpu_smart_allocate_gpu` · MIG/NVLink 자동 선택 · 폐쇄망 코파일럿 연동), Zero-SSH 실 Kubernetes 액추에이터(`/api/v1/execution/k8s/*`), 실 업스트림 추론 프록시 브리지(`/api/v1/execution/upstreams`), `platform_ext` 복합 인덱스 및 보존 기간 GC(`/api/v1/ops/storage/*`, 234 확장 API)](releases/v4.0.0.md)
+- **NEW (`v4.1.0` Enterprise 3-Pane Console & User/IAM Hub)**: [GCP/Azure/Notion 스타일 3-Pane 웹 콘솔(라이트·다크 테마 전환, 좌측 8대 도메인 사이드바, 우측 AI 코파일럿 채팅·Live SSE·JSON 인스펙터, 전용 로그인 모달) 및 PBKDF2 로컬 사용자·세션·7대 역할 RBAC 디렉터리(`/api/v1/auth/*`, `/api/v1/users/*`, `gpuctl users`, 242 확장 API)](releases/v4.1.0.md)
+- **Intelligent Auto-Allocator & Real Execution Engine (`v4.0.0`)**: [워크로드 VRAM·TFLOPS 물리 계산 + 라이브 클러스터 Best-Fit 자동 GPU 매칭/원자적 할당(`gpuctl allocate` · MCP `gpu_smart_allocate_gpu` · MIG/NVLink 자동 선택 · 폐쇄망 코파일럿 연동), Zero-SSH 실 Kubernetes 액추에이터(`/api/v1/execution/k8s/*`), 실 업스트림 추론 프록시 브리지(`/api/v1/execution/upstreams`), `platform_ext` 복합 인덱스 및 보존 기간 GC(`/api/v1/ops/storage/*`, 234 확장 API)](releases/v4.0.0.md)
 - **Freedom, Versatility & Everyday Power (`v3.7.0`)**: [No-Code `IF-THEN` 이벤트 자동화 룰, 사내 커스텀 블루프린트 마켓, 사내 AI 데모 앱 호스팅(Gradio/Streamlit/ComfyUI + Scale-to-Zero), 분산 GPU 배치 Map-Reduce, 멀티모델 VRAM Bin-Packing & LoRA 핫스왑, 1-Click 공유 스냅샷/Fork, 캘린더 스마트 빈 슬롯 추천, 과제별 공식 인보이스(인쇄용 HTML + SHA-256) & 4-Eyes 크레딧 Top-Up 승인(223 확장 API)](releases/v3.7.0.md)
 - **Everyday UX & Zero-Friction Developer Suite (`v3.6.0`)**: [`/ui` 역할별 5대 탭·`Ctrl+K` Command Palette·한/영 전환 토글, 폐쇄망 한/영 자연어 코파일럿(`gpuctl ask`), 스마트 제출 비용·탄소 어드바이저(`gpuctl estimate`), Zero-SSH IDE 연결 프로파일(`gpuctl connect` — VS Code/Cursor/`.devcontainer`), 체크포인트 카탈로그·자동 보존 Prune·1-Click 재개/모델 승격, 6단계 일괄 1-Click 팀 온보딩(`gpuctl init-team`, 201 확장 API)](releases/v3.6.0.md)
 - **Autonomous Telemetry Ops, Researcher Migration & Eval Harness (`v3.5.0`)**: [Zero-SSH 라이브 텔레메트리 수집기(Helm CronJob)·실시간 NOC SSE 스트림(`/stream`)·Idle-GPU Auto-Reaper(리컨사일러 연동), 팀 월간 하드 예산 캡(`402` 차단/Spot 강등) & 일간 클러스터 다이제스트, Slurm `#SBATCH` 1-Click 마이그레이션(`gpuctl import-slurm`), SHA-256 캐시 커스텀 환경 레시피/Rootless Kaniko, 모델·프롬프트 A/B Eval 하네스 & Canary 게이트, Helm `values.schema.json` & 올그린 CI(193 확장 API)](releases/v3.5.0.md)

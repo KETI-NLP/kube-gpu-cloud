@@ -202,6 +202,10 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
         no_args_is_help=True,
         help="Inspect extension storage stats and run retention garbage collection.",
     )
+    users_app = typer.Typer(
+        no_args_is_help=True,
+        help="Manage local user accounts and role-scoped RBAC directory.",
+    )
 
     app.add_typer(keys_app, name="keys")
     app.add_typer(blueprints_app, name="blueprints")
@@ -243,6 +247,7 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
     app.add_typer(inv_app, name="invoices")
     app.add_typer(exec_app, name="execution")
     app.add_typer(storage_app, name="storage")
+    app.add_typer(users_app, name="users")
     app.add_typer(cap_app, name="capacity")
     app.add_typer(dr_app, name="dr")
     app.add_typer(rec_app, name="reconciler")
@@ -1954,5 +1959,34 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
                     "POST",
                     "/api/v1/ops/storage/gc",
                     json={"retention_days": retention_days, "dry_run": dry_run},
+                )
+            )
+
+    @users_app.command("list")
+    def users_list(ctx: typer.Context):
+        with connection(ctx) as client:
+            emit(client.request("GET", "/api/v1/users"))
+
+    @users_app.command("create")
+    def users_create(
+        ctx: typer.Context,
+        username: Annotated[str, typer.Option("--username")],
+        password: Annotated[str, typer.Option("--password")],
+        role: Annotated[str, typer.Option("--role")] = "Researcher",
+        email: Annotated[str, typer.Option("--email")] = "",
+        team_id: Annotated[str, typer.Option("--team")] = "default",
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "POST",
+                    "/api/v1/users",
+                    json={
+                        "username": username,
+                        "password": password,
+                        "role": role,
+                        "email": email,
+                        "team_id": team_id,
+                    },
                 )
             )

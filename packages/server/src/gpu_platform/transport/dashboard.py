@@ -1,5 +1,15 @@
-"""All-in-One zero-dependency Web Console with browser OIDC PKCE SSO, Workspaces, Fair-Share,
-Chargeback CSV, MIG Estimator, Scoped API Keys, Blueprints, SLO, Audit Chain, and SSE at GET /ui."""
+"""Kube GPU Cloud v4.1.0 Enterprise 3-Pane Web Console (GCP/Azure/Notion-inspired UX).
+
+Features:
+- Light & Dark themes (persisted in localStorage, zero external CDN dependencies).
+- 3-Pane Application Shell: Slim Top Bar, Left Domain Navigation Sidebar (8 views, zero version clutter),
+  Spacious Central Dashboard with structured cards/tables/progress bars, and Collapsible Right Utility Sidebar
+  (AI Copilot Chat, Live SSE Feed, and API JSON Inspector).
+- Dedicated Login & Session Management: Local ID/Password (+ first-time admin setup), OIDC PKCE SSO,
+  and Scoped API Key (gp_sk_...) login, plus full Users, Teams & Hybrid IAM Administration Hub.
+- Strict CSP (`frame-ancestors 'none'`, `img-src 'self' data:`) and 100% optional headless mode
+  (`GPU_PLATFORM_UI_ENABLED=false` returns 404).
+"""
 
 from __future__ import annotations
 
@@ -9,447 +19,1155 @@ import urllib.parse
 from fastapi.responses import HTMLResponse, JSONResponse
 
 DASHBOARD_HTML = """<!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="light">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b8cff'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' font-weight='700' fill='white'%3EG%3C/text%3E%3C/svg%3E" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' font-weight='700' fill='white'%3EG%3C/text%3E%3C/svg%3E" />
 <title>Kube GPU Cloud Console</title>
 <style>
-  :root {
-    --bg: #0b1020; --panel: #131b31; --border: #233056; --text: #e6ecf8;
-    --muted: #8fa1c7; --accent: #5b8cff; --ok: #2ecc71; --warn: #f5a623; --bad: #ff5c77;
+  :root, [data-theme="light"] {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --sidebar: #f1f5f9;
+    --surface-hover: #f1f5f9;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text: #0f172a;
+    --muted: #64748b;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --ok: #16a34a;
+    --ok-soft: #f0fdf4;
+    --warn: #d97706;
+    --warn-soft: #fffbeb;
+    --bad: #dc2626;
+    --bad-soft: #fef2f2;
+    --code-bg: #f8fafc;
+    --code-text: #1e293b;
+    --shadow: 0 1px 3px rgba(15,23,42,0.06), 0 1px 2px rgba(15,23,42,0.04);
+    --shadow-lg: 0 20px 50px rgba(15,23,42,0.16);
   }
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #111827;
+    --sidebar: #0f172a;
+    --surface-hover: #1e293b;
+    --border: #1e293b;
+    --border-strong: #334155;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --accent-soft: rgba(59,130,246,0.16);
+    --ok: #22c55e;
+    --ok-soft: rgba(34,197,94,0.14);
+    --warn: #f59e0b;
+    --warn-soft: rgba(245,158,11,0.15);
+    --bad: #f43f5e;
+    --bad-soft: rgba(244,63,94,0.15);
+    --code-bg: #090e1a;
+    --code-text: #cbd5e1;
+    --shadow: 0 1px 3px rgba(0,0,0,0.35);
+    --shadow-lg: 0 24px 60px rgba(0,0,0,0.65);
+  }
+
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
-  header { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; padding: 14px 24px; background: var(--panel); border-bottom: 1px solid var(--border); }
-  header h1 { margin: 0; font-size: 18px; letter-spacing: -0.02em; }
-  .badge { font-size: 12px; padding: 3px 9px; border-radius: 999px; background: #1d2a4d; color: var(--accent); border: 1px solid var(--border); }
-  main { max-width: 1320px; margin: 0 auto; padding: 20px 24px 64px; }
-  .connect { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 14px; }
-  .connect-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.5;
+    overflow: hidden;
+  }
+
+  /* --- Top Bar (GCP/Notion slim bar) --- */
+  .topbar {
+    height: 56px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    gap: 12px;
+    position: relative;
+    z-index: 40;
+  }
+  .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 15px; letter-spacing: -0.02em; white-space: nowrap; }
+  .brand-mark {
+    width: 28px; height: 28px; border-radius: 7px;
+    background: var(--accent); color: #fff;
+    display: grid; place-items: center; font-weight: 800; font-size: 14px;
+    flex-shrink: 0;
+  }
+  .breadcrumb { color: var(--muted); font-size: 13px; border-left: 1px solid var(--border); padding-left: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .search-trigger {
+    flex: 1; max-width: 420px; min-width: 140px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--bg); color: var(--muted);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 6px 12px; font-size: 13px; cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .search-trigger:hover { border-color: var(--accent); color: var(--text); }
+  .kbd { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; padding: 1px 6px; border-radius: 5px; background: var(--surface); border: 1px solid var(--border); color: var(--muted); }
+  .topbar-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+  /* --- 3-Pane Shell --- */
+  .shell { display: flex; height: calc(100vh - 56px); width: 100%; overflow: hidden; position: relative; }
+
+  /* Left Navigation Sidebar */
+  .left-sidebar {
+    width: 244px; flex-shrink: 0;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    display: flex; flex-direction: column;
+    overflow-y: auto;
+    transition: transform 0.2s ease;
+  }
+  .nav-group { padding: 12px 10px 4px; }
+  .nav-group-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); padding: 0 10px 6px; }
+  .nav-item {
+    width: 100%; text-align: left; background: transparent; color: var(--text);
+    border: none; border-radius: 8px; padding: 8px 10px; margin-bottom: 2px;
+    display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 500;
+    cursor: pointer; transition: background 0.12s, color 0.12s;
+  }
+  .nav-item:hover { background: var(--surface-hover); }
+  .nav-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .nav-ico { width: 18px; text-align: center; font-size: 14px; opacity: 0.85; flex-shrink: 0; }
+  .nav-pill { margin-left: auto; font-size: 11px; padding: 1px 6px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--muted); }
+
+  .sidebar-footer {
+    margin-top: auto; padding: 12px;
+    border-top: 1px solid var(--border);
+    background: var(--sidebar);
+  }
+  .user-box {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px; border-radius: 9px;
+    background: var(--surface); border: 1px solid var(--border);
+  }
+  .avatar {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent);
+    display: grid; place-items: center; font-weight: 700; font-size: 13px; flex-shrink: 0;
+  }
+  .user-meta { min-width: 0; flex: 1; }
+  .user-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .user-role { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Center Workspace */
+  .workspace {
+    flex: 1; min-width: 0;
+    overflow-y: auto;
+    padding: 22px 26px 72px;
+    background: var(--bg);
+  }
+  .workspace-inner { max-width: 1180px; margin: 0 auto; }
+  .page-view { display: none; }
+  .page-view.active { display: block; animation: fadeIn 0.14s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+
+  .page-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+  .page-header h2 { margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.02em; }
+  .page-sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
+
+  /* Right Utility Sidebar */
+  .right-sidebar {
+    width: 348px; flex-shrink: 0;
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+    display: flex; flex-direction: column;
+    overflow: hidden;
+    transition: width 0.18s ease;
+  }
+  .right-sidebar.collapsed { width: 0; border-left: none; }
+  .right-tabs { display: flex; border-bottom: 1px solid var(--border); padding: 8px 10px 0; gap: 4px; background: var(--sidebar); }
+  .rtab {
+    flex: 1; background: transparent; color: var(--muted);
+    border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0;
+    padding: 7px 6px; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .rtab.active { color: var(--accent); border-bottom-color: var(--accent); background: var(--surface); }
+  .right-pane { display: none; flex: 1; overflow-y: auto; padding: 14px; flex-direction: column; gap: 10px; }
+  .right-pane.active { display: flex; }
+
+  /* Copilot Chat */
+  .chat-feed { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-right: 2px; }
+  .chat-msg { padding: 10px 12px; border-radius: 10px; font-size: 13px; line-height: 1.45; }
+  .chat-msg.user { background: var(--accent); color: #fff; align-self: flex-end; max-width: 90%; }
+  .chat-msg.bot { background: var(--bg); border: 1px solid var(--border); color: var(--text); align-self: flex-start; width: 100%; }
+  .chat-cli { margin-top: 6px; padding: 6px 8px; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--accent); word-break: break-all; }
+  .chat-input-bar { display: flex; gap: 6px; border-top: 1px solid var(--border); padding-top: 10px; }
+
+  /* Cards, Grids, Forms, Tables */
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .kpi-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 11px;
+    padding: 14px 16px; box-shadow: var(--shadow); min-width: 0;
+  }
+  .kpi-label { font-size: 12px; font-weight: 500; color: var(--muted); margin-bottom: 4px; }
+  .kpi-value { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+  .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  .panel {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 18px; margin-bottom: 16px; box-shadow: var(--shadow); overflow-x: auto;
+  }
+  .panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px; }
+  .panel-head h3 { margin: 0; font-size: 15px; font-weight: 600; }
+  .panel-desc { font-size: 12px; color: var(--muted); }
+  .split-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; }
+
   .row-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
-  input, select, button { font: inherit; border-radius: 7px; border: 1px solid var(--border); padding: 8px 11px; max-width: 100%; }
-  input, select { background: #0d1428; color: var(--text); }
-  button { background: var(--accent); color: #fff; font-weight: 600; cursor: pointer; border: none; }
-  button.secondary { background: #1d2a4d; color: var(--text); border: 1px solid var(--border); }
-  button.danger { background: rgba(255,92,119,0.18); color: var(--bad); border: 1px solid rgba(255,92,119,0.45); padding: 4px 9px; font-size: 12px; }
-  button.okbtn { background: rgba(46,204,113,0.18); color: var(--ok); border: 1px solid rgba(46,204,113,0.45); padding: 4px 9px; font-size: 12px; }
-  .row-form button.okbtn { padding: 8px 11px; font-size: inherit; }
+  input, select, textarea {
+    font: inherit; font-size: 13px; border-radius: 8px;
+    border: 1px solid var(--border-strong); padding: 7px 11px;
+    background: var(--surface); color: var(--text); max-width: 100%;
+    transition: border-color 0.15s;
+  }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+  button {
+    font: inherit; font-size: 13px; font-weight: 600; border-radius: 8px;
+    padding: 7px 13px; cursor: pointer; border: 1px solid transparent;
+    background: var(--accent); color: #fff;
+    transition: background 0.12s, opacity 0.12s, border-color 0.12s;
+  }
   button:hover { opacity: 0.92; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 18px; }
-  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; min-width: 0; }
-  .card .label { color: var(--muted); font-size: 12px; margin-bottom: 6px; }
-  .card .value { font-size: 23px; font-weight: 700; }
-  .card .sub { color: var(--muted); font-size: 12px; margin-top: 4px; }
-  section { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 18px; overflow-x: auto; }
-  section h2 { margin: 0 0 12px; font-size: 15px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: space-between; align-items: center; }
-  table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
-  th { color: var(--muted); font-weight: 600; }
+  button.secondary { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
+  button.secondary:hover { background: var(--surface-hover); }
+  button.ghost { background: transparent; color: var(--muted); border-color: transparent; padding: 6px 8px; }
+  button.ghost:hover { background: var(--surface-hover); color: var(--text); }
+  button.danger { background: var(--bad-soft); color: var(--bad); border-color: rgba(220,38,38,0.3); padding: 4px 9px; font-size: 12px; }
+  button.okbtn { background: var(--ok-soft); color: var(--ok); border-color: rgba(22,163,74,0.35); padding: 4px 9px; font-size: 12px; }
+  .row-form button.okbtn { padding: 7px 13px; font-size: 13px; }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .badge.ok { background: var(--ok-soft); color: var(--ok); }
+  .badge.warn { background: var(--warn-soft); color: var(--warn); }
+  .badge.bad { background: var(--bad-soft); color: var(--bad); }
+
   .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
-  .pill.ok { background: rgba(46,204,113,0.16); color: var(--ok); }
-  .pill.warn { background: rgba(245,166,35,0.16); color: var(--warn); }
-  .pill.bad { background: rgba(255,92,119,0.16); color: var(--bad); }
-  .status { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+  .pill.ok { background: var(--ok-soft); color: var(--ok); }
+  .pill.warn { background: var(--warn-soft); color: var(--warn); }
+  .pill.bad { background: var(--bad-soft); color: var(--bad); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; background: var(--bg); }
+  tr:hover td { background: var(--surface-hover); }
+
   .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
-  .logbox { background: #090e1c; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; max-height: 170px; overflow-y: auto; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: #b7c8eb; white-space: pre-wrap; word-break: break-word; }
+  .logbox {
+    background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px;
+    padding: 10px 12px; max-height: 220px; overflow: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px;
+    color: var(--code-text); white-space: pre-wrap; word-break: break-word;
+  }
+
+  /* Visual Allocator Score Bars & GPU Cards */
+  .score-card {
+    border: 1px solid var(--border); border-radius: 10px; padding: 14px;
+    background: var(--bg); margin-bottom: 12px;
+  }
+  .score-bars { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 10px; }
+  .bar-track { height: 7px; border-radius: 999px; background: var(--border); overflow: hidden; margin-top: 4px; }
+  .bar-fill { height: 100%; border-radius: 999px; background: var(--accent); transition: width 0.25s ease; }
+  .gpu-heatmap { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin: 10px 0; }
+  .gpu-tile {
+    padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border);
+    background: var(--bg); font-size: 12px;
+  }
+  .gpu-tile.Healthy { border-left: 4px solid var(--ok); }
+  .gpu-tile.IdleWarning { border-left: 4px solid var(--warn); }
+  .gpu-tile.ThermalWarning { border-left: 4px solid #ea580c; }
+  .gpu-tile.CriticalFault { border-left: 4px solid var(--bad); }
+  .gpu-tile.IdleFree { border-left: 4px solid var(--muted); }
+  #v34SparklineSvg { max-width: 100%; height: auto; background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; display: block; margin-bottom: 10px; }
+
+  /* Role Quick Tabs (preserved for compatibility + quick filtering) */
   .tabbar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
-  .tabbtn { background: #131b31; color: var(--muted); border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .tabbtn { background: var(--surface); color: var(--muted); border: 1px solid var(--border); padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; }
   .tabbtn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-  #v34SparklineSvg { max-width: 100%; height: auto; }
-  #cmdPaletteOverlay { display: none; position: fixed; inset: 0; background: rgba(6,10,22,0.75); z-index: 999; align-items: flex-start; justify-content: center; padding-top: 90px; }
-  #cmdPaletteBox { width: min(620px, 92vw); background: var(--panel); border: 1px solid var(--accent); border-radius: 12px; padding: 14px; box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
-  #cmdPaletteList { margin-top: 10px; max-height: 280px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
-  .pal-item { padding: 8px 10px; border-radius: 7px; background: #0d1428; border: 1px solid var(--border); cursor: pointer; font-size: 13px; display: flex; justify-content: space-between; }
-  .pal-item:hover { border-color: var(--accent); }
+
+  /* Modals (Login & Command Palette) */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(15,23,42,0.58); backdrop-filter: blur(3px);
+    z-index: 100; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-card {
+    width: min(460px, 95vw); background: var(--surface);
+    border: 1px solid var(--border); border-radius: 14px;
+    padding: 22px; box-shadow: var(--shadow-lg);
+  }
+  .modal-tabs { display: flex; gap: 6px; margin: 12px 0 16px; background: var(--bg); padding: 4px; border-radius: 9px; }
+  .modal-tab { flex: 1; background: transparent; color: var(--muted); border: none; padding: 7px; border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .modal-tab.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+  .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+  .field label { font-size: 12px; font-weight: 600; color: var(--muted); }
+
+  #cmdPaletteOverlay { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.58); backdrop-filter: blur(2px); z-index: 120; align-items: flex-start; justify-content: center; padding-top: 84px; }
+  #cmdPaletteBox { width: min(600px, 94vw); background: var(--surface); border: 1px solid var(--accent); border-radius: 13px; padding: 14px; box-shadow: var(--shadow-lg); }
+  #cmdPaletteList { margin-top: 10px; max-height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
+  .pal-item { padding: 9px 12px; border-radius: 8px; background: var(--bg); border: 1px solid var(--border); cursor: pointer; font-size: 13px; display: flex; justify-content: space-between; align-items: center; }
+  .pal-item:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+  /* Toast Stack */
+  #toastContainer { position: fixed; bottom: 18px; right: 18px; z-index: 200; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+  .toast {
+    pointer-events: auto; background: var(--surface); color: var(--text);
+    border: 1px solid var(--border-strong); border-left: 4px solid var(--accent);
+    border-radius: 9px; padding: 10px 14px; font-size: 13px; box-shadow: var(--shadow-lg);
+    max-width: 360px;
+  }
+  .toast.ok { border-left-color: var(--ok); }
+  .toast.bad { border-left-color: var(--bad); }
+
+  .mobile-only { display: none; }
+  @media (max-width: 1024px) {
+    .right-sidebar { position: fixed; right: 0; top: 56px; bottom: 0; z-index: 60; box-shadow: var(--shadow-lg); }
+    .right-sidebar.collapsed { transform: translateX(100%); width: 320px; }
+  }
   @media (max-width: 768px) {
-    header { padding: 12px 14px; }
-    main { padding: 14px 12px 48px; }
-    .connect { grid-template-columns: 1fr; padding: 12px; }
-    .connect-actions button { flex: 1 1 auto; }
-    .grid { grid-template-columns: 1fr; }
-    section { padding: 12px; }
+    .mobile-only { display: inline-flex; }
+    .breadcrumb, #sloBadge, #sseBadge { display: none; }
+    .left-sidebar { position: fixed; left: 0; top: 56px; bottom: 0; z-index: 70; transform: translateX(-100%); box-shadow: var(--shadow-lg); }
+    .left-sidebar.mobile-open { transform: translateX(0); }
+    .workspace { padding: 14px 12px 56px; }
+    .split-2 { grid-template-columns: 1fr; }
+    .kpi-grid { grid-template-columns: 1fr 1fr; }
     table { display: block; overflow-x: auto; white-space: nowrap; }
-    .row-form input, .row-form select { min-width: 0 !important; flex: 1 1 140px; }
+    .row-form input, .row-form select { min-width: 0 !important; flex: 1 1 130px; }
   }
 </style>
 </head>
 <body>
-<header>
-  <h1 id="consoleTitle">Kube GPU Cloud Console</h1>
-  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-    <button id="openPaletteBtn" class="secondary" style="font-size:12px;padding:5px 10px;">⌘K / Ctrl+K Quick Jump</button>
-    <button id="langToggleBtn" class="secondary" style="font-size:12px;padding:5px 10px;">한국어 / EN</button>
-    <button id="oidcLoginBtn" class="okbtn" style="display:none;">Sign in with OIDC SSO</button>
+
+<!-- Top Navigation Bar -->
+<header class="topbar">
+  <div class="topbar-left">
+    <button id="mobileMenuBtn" class="ghost mobile-only" title="Menu">☰</button>
+    <div class="brand">
+      <div class="brand-mark">G</div>
+      <span id="consoleTitle">Kube GPU Cloud Console</span>
+    </div>
+    <span class="breadcrumb" id="pageBreadcrumb">Overview</span>
+  </div>
+
+  <button id="openPaletteBtn" class="search-trigger" type="button">
+    <span id="searchPlaceholder">Search pages, resources, or ask Copilot…</span>
+    <span class="kbd">⌘K</span>
+  </button>
+
+  <div class="topbar-right">
     <span class="badge" id="sloBadge">SLO: -</span>
     <span class="badge" id="sseBadge">SSE: idle</span>
-    <span class="badge" id="healthBadge">Checking /health/ready...</span>
+    <span class="badge ok" id="healthBadge">Checking…</span>
+    <button id="themeToggleBtn" class="secondary" style="padding:5px 9px;font-size:12px;" title="Toggle Light / Dark Theme">🌙 Dark</button>
+    <button id="langToggleBtn" class="secondary" style="padding:5px 9px;font-size:12px;">한국어</button>
+    <button id="rightDrawerBtn" class="secondary" style="padding:5px 9px;font-size:12px;">Copilot ▸</button>
+    <button id="authOpenBtn" style="padding:5px 12px;font-size:12px;">Sign In</button>
   </div>
 </header>
-<main>
-  <div class="connect">
-    <input id="tokenInput" type="password" placeholder="Bearer OIDC Token (memory only — use OIDC SSO or gpuctl login)" autocomplete="off" />
-    <input id="projectInput" type="text" placeholder="Project UUID (auto-filled on connect)" />
-    <div class="connect-actions">
-      <button id="connectBtn">Connect &amp; Load</button>
-      <button id="sseToggleBtn" class="secondary">Start Live SSE</button>
-      <button id="refreshMetricsBtn" class="secondary">Refresh Metrics</button>
+
+<!-- 3-Pane Application Shell -->
+<div class="shell">
+
+  <!-- Left Domain Navigation Sidebar -->
+  <aside class="left-sidebar" id="leftSidebar">
+    <nav id="leftNav">
+      <div class="nav-group">
+        <div class="nav-group-label" data-i18n="grp_platform">Platform</div>
+        <button class="nav-item active" data-page="overview"><span class="nav-ico">📊</span><span data-i18n="nav_overview">Overview</span></button>
+        <button class="nav-item" data-page="compute"><span class="nav-ico">⚡</span><span data-i18n="nav_compute">Smart GPU &amp; Jobs</span></button>
+        <button class="nav-item" data-page="workspaces"><span class="nav-ico">💻</span><span data-i18n="nav_workspaces">Workspaces &amp; Apps</span></button>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label" data-i18n="grp_ai">AI &amp; Scheduling</div>
+        <button class="nav-item" data-page="llm"><span class="nav-ico">🤖</span><span data-i18n="nav_llm">LLM &amp; Eval Lab</span></button>
+        <button class="nav-item" data-page="scheduler"><span class="nav-ico">🗓️</span><span data-i18n="nav_scheduler">Scheduler &amp; Calendar</span></button>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label" data-i18n="grp_ops">Operations &amp; Cost</div>
+        <button class="nav-item" data-page="noc"><span class="nav-ico">📡</span><span data-i18n="nav_noc">Cluster NOC &amp; Ops</span></button>
+        <button class="nav-item" data-page="finops"><span class="nav-ico">💳</span><span data-i18n="nav_finops">FinOps &amp; Billing</span></button>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label" data-i18n="grp_admin">Administration</div>
+        <button class="nav-item" data-page="iam"><span class="nav-ico">🛡️</span><span data-i18n="nav_iam">Users, Teams &amp; IAM</span></button>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-box">
+        <div class="avatar" id="userAvatar">?</div>
+        <div class="user-meta">
+          <div class="user-name" id="sidebarUserName">Not Signed In</div>
+          <div class="user-role" id="sidebarUserRole">Guest (Read-Only)</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;margin-top:8px;">
+        <button id="sidebarLoginBtn" class="secondary" style="flex:1;padding:5px 8px;font-size:12px;">Sign In</button>
+        <button id="sidebarLogoutBtn" class="danger" style="display:none;flex:1;padding:5px 8px;font-size:12px;">Sign Out</button>
+      </div>
     </div>
+  </aside>
+
+  <!-- Central Workspace -->
+  <main class="workspace" id="mainWorkspace">
+    <div class="workspace-inner">
+
+      <!-- ==================== PAGE 1: OVERVIEW ==================== -->
+      <div class="page-view active" id="page-overview">
+        <div class="page-header">
+          <div>
+            <h2 data-i18n="hdr_overview">Cluster Overview</h2>
+            <div class="page-sub" id="statusLine">Real-time GPU capacity, ledger accounting, smart allocation &amp; multi-tenant governance.</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="refreshMetricsBtn" class="secondary">↻ Refresh KPIs</button>
+            <button id="sseToggleBtn" class="secondary">● Live SSE</button>
+            <button data-jump="compute">⚡ Auto-Allocate GPU</button>
+          </div>
+        </div>
+
+        <!-- Quick Role Jump Bar (also satisfies roleTabBar compatibility) -->
+        <nav class="tabbar" id="roleTabBar">
+          <button class="tabbtn active" data-tab="all" data-jump="overview">Overview</button>
+          <button class="tabbtn" data-tab="noc" data-jump="noc">Live NOC &amp; Auto-Reaper</button>
+          <button class="tabbtn" data-tab="researcher" data-jump="compute">Researcher Studio</button>
+          <button class="tabbtn" data-tab="llm" data-jump="llm">LLM &amp; Eval Lab</button>
+          <button class="tabbtn" data-tab="finops" data-jump="finops">Scheduler &amp; FinOps</button>
+          <button class="tabbtn" data-tab="admin" data-jump="iam">Users &amp; IAM Admin</button>
+        </nav>
+
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-label">Active GPU Reservations</div><div class="kpi-value" id="mActive">-</div><div class="kpi-sub">Held / Bound GPUs</div></div>
+          <div class="kpi-card"><div class="kpi-label">Settled Serving Groups</div><div class="kpi-value" id="mSettled">-</div><div class="kpi-sub">Verified DRA return</div></div>
+          <div class="kpi-card"><div class="kpi-label">Total Charged Credits</div><div class="kpi-value" id="mCharged">-</div><div class="kpi-sub">microcredits (append-only)</div></div>
+          <div class="kpi-card"><div class="kpi-label">Unknown Incident Holds</div><div class="kpi-value" id="mUnknown">-</div><div class="kpi-sub" id="mUnknownSub">-</div></div>
+          <div class="kpi-card"><div class="kpi-label">Borrowable Cluster GPUs</div><div class="kpi-value" id="mBorrowable">-</div><div class="kpi-sub" id="mAutopilotSub">Fair-Share &amp; Autopilot</div></div>
+        </div>
+
+        <div class="split-2">
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Quick Actions</h3>
+              <span class="panel-desc">Jump to daily workflows</span>
+            </div>
+            <div class="row-form" style="margin-bottom:0;">
+              <button data-jump="compute">⚡ Smart GPU Allocator</button>
+              <button data-jump="workspaces" class="secondary">💻 Launch Workspace</button>
+              <button data-jump="llm" class="secondary">🤖 Deploy HF Model</button>
+              <button data-jump="noc" class="secondary">📡 Live Cluster Heatmap</button>
+              <button data-jump="iam" class="secondary">🛡️ Manage Users &amp; IAM</button>
+              <a href="/status" target="_blank" style="text-decoration:none;"><button type="button" class="secondary">Public /status ↗</button></a>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Active Session &amp; Identity</h3>
+              <span class="mono" id="whoamiText">Not connected</span>
+            </div>
+            <div class="kpi-grid" style="margin-bottom:0;grid-template-columns:repeat(2,1fr);">
+              <div class="kpi-card" style="padding:10px 12px;"><div class="kpi-label">Available µC</div><div class="kpi-value" style="font-size:18px;" id="bAvail">-</div></div>
+              <div class="kpi-card" style="padding:10px 12px;"><div class="kpi-label">Reserved GPUs</div><div class="kpi-value" style="font-size:18px;" id="bGpu">-</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== PAGE 2: SMART GPU & JOBS ==================== -->
+      <div class="page-view" id="page-compute">
+        <div class="page-header">
+          <div>
+            <h2>Smart GPU Allocator &amp; Compute Jobs</h2>
+            <div class="page-sub">Workload physics VRAM/TFLOPS matching, atomic GPU claiming, workloads, Slurm migration &amp; checkpoints.</div>
+          </div>
+        </div>
+
+        <section class="panel" id="v40SmartAllocator">
+          <div class="panel-head">
+            <h3>Intelligent Workload-Aware Auto-GPU Allocator</h3>
+            <span class="badge">Live Cluster Best-Fit</span>
+          </div>
+          <div class="row-form">
+            <select id="v40WorkloadType">
+              <option value="finetuning_lora">LoRA Fine-Tuning</option>
+              <option value="training">Full Training</option>
+              <option value="inference">LLM Inference</option>
+              <option value="embedding">Embedding</option>
+              <option value="batch_vision">Batch Vision</option>
+            </select>
+            <input id="v40ParamsB" type="number" value="14" step="1" style="width:95px;" title="Model Params (B)" placeholder="Params (B)" />
+            <select id="v40Objective">
+              <option value="balanced">Balanced</option>
+              <option value="min_cost">Min Cost</option>
+              <option value="max_performance">Max Performance</option>
+              <option value="min_fragmentation">Min Fragmentation</option>
+            </select>
+            <button id="v40MatchGpuBtn">Auto-Match Best GPU</button>
+            <button id="v40AllocGpuBtn" class="okbtn">Allocate Live GPU</button>
+            <button id="v40ListAllocsBtn" class="secondary">Active Allocations</button>
+          </div>
+          <div id="v40VisualCard" class="score-card" style="display:none;"></div>
+          <div class="logbox" id="v40Log">Select a workload type and model size (B) to automatically compute VRAM/TFLOPS and match the optimal healthy GPU (MIG slice, single GPU, or NVLink gang).</div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h3>GPU Workloads &amp; Blueprint Cost Simulator</h3>
+            <span class="mono" id="workloadsCount">0 items</span>
+          </div>
+          <div class="row-form">
+            <select id="bpSelect" style="min-width:210px;"></select>
+            <button id="previewBpBtn" class="secondary">Simulate Blueprint Cost</button>
+            <button id="submitWorkloadBtn">Submit Workload</button>
+            <span class="mono" style="color:var(--muted);" id="workloadActionMsg">Peak vs Off-Peak/Spot estimator</span>
+          </div>
+          <table>
+            <thead><tr><th>Workload ID</th><th>Phase / Desired</th><th>Outcome / Wait</th><th>Created</th><th>Action</th></tr></thead>
+            <tbody id="workloadsBody"><tr><td colspan="5" style="color:var(--muted);">Sign in and select a Project UUID to inspect workloads.</td></tr></tbody>
+          </table>
+        </section>
+
+        <section class="panel" id="v36EverydayUx">
+          <div class="panel-head">
+            <h3>Smart Submit Advisor, Checkpoints &amp; Slurm Migration</h3>
+            <span class="panel-desc">Cost/Carbon advisor, checkpoint retention &amp; Slurm #SBATCH converter</span>
+          </div>
+          <div class="row-form">
+            <input id="copilotQueryInput" type="text" value="Qwen 14B LoRA 학습할 가장 적절한 GPU 할당해줘" placeholder="Ask Copilot in KO/EN…" style="flex:1;min-width:200px;" />
+            <button id="askCopilotBtn">Ask Copilot</button>
+            <button id="estimatePlanBtn" class="secondary">Smart Submit Advisor</button>
+            <button id="listCkptsBtn" class="secondary">Checkpoint Catalog</button>
+            <button id="migrateSlurmBtn" class="secondary">Convert Slurm sbatch</button>
+          </div>
+          <div class="logbox" id="v36UxLog">Use Smart Submit Advisor to compare Fastest vs Off-Peak (30% off) vs Spot (40% off), browse checkpoints, or convert Slurm scripts.</div>
+        </section>
+      </div>
+
+      <!-- ==================== PAGE 3: WORKSPACES & APPS ==================== -->
+      <div class="page-view" id="page-workspaces">
+        <div class="page-header">
+          <div>
+            <h2>Workspaces, Zero-SSH IDE &amp; AI Demo Apps</h2>
+            <div class="page-sub">Launch JupyterLab / VS Code GPU pods, generate Zero-SSH IDE profiles, and host Gradio/Streamlit apps with Scale-to-Zero.</div>
+          </div>
+        </div>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h3>Interactive GPU Workspaces</h3>
+            <span class="mono" id="wsCount">0 active</span>
+          </div>
+          <div class="row-form">
+            <select id="wsIde"><option value="jupyter">JupyterLab</option><option value="vscode">VS Code Server</option></select>
+            <input id="wsGpus" type="number" value="1" min="1" max="8" style="width:76px;" />
+            <input id="wsIdle" type="number" value="30" min="5" max="1440" style="width:92px;" title="Idle timeout (min)" />
+            <button id="launchWsBtn">Launch Workspace</button>
+            <button id="genIdeConnectBtn" class="secondary">Generate Zero-SSH IDE Profile</button>
+            <span class="mono" style="color:var(--muted);" id="wsActionMsg">Auto-snapshot on idle reclaim</span>
+          </div>
+          <table>
+            <thead><tr><th>Workspace ID</th><th>IDE</th><th>GPUs</th><th>State</th><th>Proxy / Snapshot</th><th>Action</th></tr></thead>
+            <tbody id="wsBody"><tr><td colspan="6" style="color:var(--muted);">No workspaces launched yet.</td></tr></tbody>
+          </table>
+        </section>
+
+        <section class="panel" id="v37FreedomSuite">
+          <div class="panel-head">
+            <h3>AI Demo App Hosting &amp; Freedom Suite</h3>
+            <span class="panel-desc">Gradio/Streamlit hosting, multi-model VRAM packing, smart slots, official invoices &amp; IF-THEN rules</span>
+          </div>
+          <div class="row-form">
+            <button id="v37DeployAppBtn">Deploy Gradio Demo App</button>
+            <button id="v37PackBtn" class="secondary">Pack Multi-Model VRAM</button>
+            <button id="v37SlotsBtn" class="secondary">Find Smart Free Slots</button>
+            <button id="v37InvoiceBtn" class="secondary">Generate Official Invoice</button>
+            <button id="v37EvalAutoBtn" class="secondary">Evaluate IF-THEN Rules</button>
+          </div>
+          <div class="logbox" id="v37Log">Deploy in-house Gradio/Streamlit apps with Scale-to-Zero, pack multiple serving models onto minimal GPUs, or evaluate IF-THEN automation rules.</div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h3>Shared Model &amp; Dataset Artifact Registry</h3>
+            <span class="mono" id="artMsg">SHA-256 verified artifacts</span>
+          </div>
+          <div class="row-form">
+            <button id="refreshArtifactsBtn" class="secondary">Load Artifact Registry</button>
+          </div>
+          <table>
+            <thead><tr><th>Name</th><th>Kind</th><th>Version</th><th>Size (GB)</th><th>SHA-256</th></tr></thead>
+            <tbody id="artBody"><tr><td colspan="5" style="color:var(--muted);">Click "Load Artifact Registry" to inspect shared models &amp; datasets.</td></tr></tbody>
+          </table>
+        </section>
+      </div>
+
+      <!-- ==================== PAGE 4: LLM & EVAL LAB ==================== -->
+      <div class="page-view" id="page-llm">
+        <div class="page-header">
+          <div>
+            <h2>LLM Gateway, HF 1-Click Deploy &amp; Eval Lab</h2>
+            <div class="page-sub">Deploy Hugging Face models, test Anthropic /v1/messages &amp; RAG /v1/rerank, benchmark models A/B, and diagnose failures.</div>
+          </div>
+        </div>
+
+        <section class="panel" id="v31Playground">
+          <div class="panel-head">
+            <h3>1-Click HF Deploy &amp; Interactive LLM / Rerank Playground</h3>
+            <span class="badge">OpenAI + Anthropic + Rerank</span>
+          </div>
+          <div class="row-form">
+            <input id="hfDeployRef" type="text" value="hf://Qwen/Qwen2.5-72B-Instruct" style="min-width:250px;flex:1;" />
+            <button id="hfDeployBtn">1-Click Deploy HF Model</button>
+          </div>
+          <div class="row-form">
+            <input id="pgModel" type="text" value="qwen2.5-72b-instruct" style="width:190px;" />
+            <input id="pgPrompt" type="text" value="Explain H100 MIG slicing in 1 sentence." style="flex:1;min-width:220px;" />
+            <button id="pgAnthropicBtn">Send /v1/messages</button>
+            <button id="pgRerankBtn" class="secondary">Test /v1/rerank</button>
+            <button id="diagOomBtn" class="secondary">Diagnose Sample OOM</button>
+            <button id="runEvalAbBtn" class="secondary">Run A/B Model Eval</button>
+          </div>
+          <div class="logbox" id="v31DxLog">Deploy a Hugging Face model or invoke /v1/messages and /v1/rerank directly.</div>
+        </section>
+      </div>
+
+      <!-- ==================== PAGE 5: SCHEDULER & CALENDAR ==================== -->
+      <div class="page-view" id="page-scheduler">
+        <div class="page-header">
+          <div>
+            <h2>Scheduler Policies, Parallelism Planners &amp; GPU Calendar</h2>
+            <div class="page-sub">3D parallelism (TP×PP×DP+ZeRO), GRPO/RLHF colocation, What-If algorithm simulation, partitions &amp; advance reservations.</div>
+          </div>
+        </div>
+
+        <section class="panel" id="v3ControlCenter">
+          <div class="panel-head">
+            <h3>Scheduler &amp; Parallelism Control Center</h3>
+            <span class="badge">10 Algorithms + Partitions</span>
+          </div>
+          <div class="row-form">
+            <input id="v3ParamsB" type="number" value="70" min="1" max="1000" style="width:88px;" title="Model Params (B)" />
+            <input id="v3Nodes" type="number" value="2" min="1" max="128" style="width:74px;" title="Nodes" />
+            <select id="v3Sku">
+              <option value="NVIDIA-H100-80GB">NVIDIA-H100-80GB</option>
+              <option value="NVIDIA-H200-141GB">NVIDIA-H200-141GB</option>
+              <option value="NVIDIA-A100-80GB">NVIDIA-A100-80GB</option>
+              <option value="NVIDIA-L40S-48GB">NVIDIA-L40S-48GB</option>
+            </select>
+            <button id="plan3dBtn">Plan 3D Parallelism</button>
+            <button id="planGrpoBtn" class="secondary">Plan GRPO/RLHF</button>
+            <button id="simSchedBtn" class="secondary">What-If Simulator</button>
+            <button id="loadPartitionsBtn" class="secondary">Load Partitions</button>
+          </div>
+          <div class="row-form">
+            <input id="approveJobId" type="text" placeholder="PendingApproval job_id" style="width:200px;" />
+            <button id="approveJobBtn" class="okbtn">4-Eyes Approve Job</button>
+          </div>
+          <div class="logbox" id="v3ControlLog">Simulate scheduling policies, inspect Slurm-style partitions, or calculate optimal 3D parallelism &amp; GRPO plans.</div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h3>Advance GPU Calendar Reservations</h3>
+            <span class="mono" id="calMsg">Sweep-line conflict validation</span>
+          </div>
+          <div class="row-form">
+            <input id="calTitle" type="text" value="Distributed Training Window" style="width:220px;" />
+            <input id="calGpus" type="number" value="4" min="1" max="64" style="width:76px;" />
+            <button id="bookCalBtn">Reserve 2h Slot</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== PAGE 6: CLUSTER NOC & OPS ==================== -->
+      <div class="page-view" id="page-noc">
+        <div class="page-header">
+          <div>
+            <h2>Cluster NOC, Live Telemetry &amp; Execution Ops</h2>
+            <div class="page-sub">Per-GPU health heatmap, time-series sparkline, zombie GPU auto-reaper, K8s execution journal &amp; storage GC.</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="refreshClusterMonBtn">↻ Refresh Monitor</button>
+            <button id="nocLiveToggleBtn" class="secondary">Start Live NOC Auto-Refresh</button>
+          </div>
+        </div>
+
+        <section class="panel" id="v34ClusterMonitor">
+          <div class="panel-head">
+            <h3>Live Cluster Node &amp; GPU Heatmap</h3>
+            <span class="mono" id="v34ClusterKpi">Nodes: - · GPUs: - · SM: -%</span>
+          </div>
+          <div class="row-form">
+            <button id="sampleClusterMonBtn" class="secondary">Ingest Sample Telemetry</button>
+            <button id="loadIdleRadarBtn" class="secondary">Idle-GPU Zombie Radar</button>
+            <button id="loadAlertsBtn" class="secondary">Active Alerts</button>
+            <button id="scanAnomaliesBtn" class="secondary">Scan Cost &amp; Zombie Anomalies</button>
+          </div>
+          <div id="v34GpuGrid" class="gpu-heatmap"></div>
+          <svg id="v34SparklineSvg" viewBox="0 0 360 56" width="360" height="56"></svg>
+          <div class="logbox" id="v34MonitorLog">Click "Refresh Monitor" or "Ingest Sample Telemetry" to view live per-GPU health, SM utilization, and alerts.</div>
+        </section>
+
+        <section class="panel" id="v35OpsMigration">
+          <div class="panel-head">
+            <h3>Autonomous Ops, K8s Execution Actuator &amp; Storage GC</h3>
+            <span class="panel-desc">Idle-GPU Auto-Reaper, Daily Digest, Zero-SSH K8s Journal &amp; platform_ext GC</span>
+          </div>
+          <div class="row-form">
+            <button id="reapIdleBtn">Run Idle-GPU Auto-Reaper (Dry-Run)</button>
+            <button id="dailyDigestBtn" class="secondary">Generate Daily Ops Digest</button>
+            <button id="v40K8sJournalBtn" class="secondary">K8s Execution Journal</button>
+            <button id="v40StorageStatsBtn" class="secondary">Storage Stats &amp; GC</button>
+          </div>
+          <div class="logbox" id="v35OpsLog">Evaluate Idle-GPU Auto-Reaper policies, inspect the K8s actuator audit journal, or check PostgreSQL extension storage stats.</div>
+        </section>
+      </div>
+
+      <!-- ==================== PAGE 7: FINOPS & BILLING ==================== -->
+      <div class="page-view" id="page-finops">
+        <div class="page-header">
+          <div>
+            <h2>FinOps, Credit Accounting &amp; Capacity ROI</h2>
+            <div class="page-sub">Append-only credit balances, monthly chargeback CSV, MIG fractional quotes, Buy-vs-Burst ROI &amp; DR snapshots.</div>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-label">Charged Microcredits</div><div class="kpi-value" id="bCharged">-</div></div>
+          <div class="kpi-card"><div class="kpi-label">Held Microcredits</div><div class="kpi-value" id="bHeld">-</div></div>
+        </div>
+
+        <div class="split-2">
+          <section class="panel">
+            <div class="panel-head">
+              <h3>Monthly Chargeback Export</h3>
+              <span class="mono" id="chargebackMsg">GET /api/v1/billing/report</span>
+            </div>
+            <div class="row-form">
+              <input id="chargebackMonth" type="text" placeholder="YYYY-MM (blank = current)" style="width:190px;" />
+              <button id="downloadCsvBtn">Download Chargeback CSV</button>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h3>MIG &amp; Fractional GPU Estimator</h3>
+              <span class="mono" id="migQuoteMsg">Hourly slice estimator</span>
+            </div>
+            <div class="row-form">
+              <select id="migSku"><option value="NVIDIA-H100-80GB">H100-80GB</option><option value="NVIDIA-A100-80GB">A100-80GB</option><option value="NVIDIA-L40S-48GB">L40S-48GB</option></select>
+              <select id="migProfile"><option value="1g.10gb">MIG 1g.10gb</option><option value="2g.20gb">MIG 2g.20gb</option><option value="3g.40gb">MIG 3g.40gb</option><option value="frac:0.25">MPS 25%</option></select>
+              <button id="quoteMigBtn">Quote 1hr Slice</button>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel" id="v32Governance">
+          <div class="panel-head">
+            <h3>Capacity ROI Planner, Tool Guardrails &amp; Signed DR Backup</h3>
+            <span class="panel-desc">Buy-On-Prem vs Cloud-Burst break-even &amp; HMAC-signed DR export</span>
+          </div>
+          <div class="row-form">
+            <input id="roiGpus" type="number" value="8" min="1" max="512" style="width:82px;" title="GPUs" />
+            <input id="roiUtil" type="number" value="75" min="5" max="100" style="width:82px;" title="Util %" />
+            <button id="calcRoiBtn">Plan Buy vs Burst ROI</button>
+            <input id="toolCheckName" type="text" value="deploy_production" style="width:170px;" />
+            <button id="evalToolBtn" class="secondary">Test Tool Guardrail</button>
+            <button id="exportDrBtn" class="secondary">Export Signed DR</button>
+          </div>
+          <div class="logbox" id="v32GovLog">Calculate 3-year Buy-vs-Burst ROI, test AI agent tool-call guardrails, or export an HMAC-signed tenant DR bundle.</div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h3>Credit Ledger Entries (Append-Only)</h3>
+            <span class="mono" id="entriesCount">0 items</span>
+          </div>
+          <table>
+            <thead><tr><th>Kind</th><th>Amount (µC)</th><th>Created</th><th>Reference</th><th>Reason</th></tr></thead>
+            <tbody id="entriesBody"><tr><td colspan="5" style="color:var(--muted);">No ledger entries loaded.</td></tr></tbody>
+          </table>
+        </section>
+      </div>
+
+      <!-- ==================== PAGE 8: USERS, TEAMS & IAM ==================== -->
+      <div class="page-view" id="page-iam">
+        <div class="page-header">
+          <div>
+            <h2>Users, Teams, Hybrid IAM &amp; Security Audit</h2>
+            <div class="page-sub">Manage local user accounts, 7 Preset Managed Roles, AWS-style custom IAM policies, scoped API keys, leases &amp; SIEM audit chain.</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="refreshUsersBtn" class="secondary">↻ Refresh Directory</button>
+            <button id="bootstrapTeamBtn">⚡ 1-Click Team Bootstrap</button>
+          </div>
+        </div>
+
+        <!-- Local User Account Directory (NEW v4.1.0) -->
+        <section class="panel" id="v41UserManagement">
+          <div class="panel-head">
+            <h3>User Accounts &amp; Role Assignment</h3>
+            <span class="mono" id="usersCount">0 users</span>
+          </div>
+          <div class="row-form">
+            <input id="newUserUsername" type="text" placeholder="username (e.g. alice)" style="width:140px;" />
+            <input id="newUserDisplayName" type="text" placeholder="Display Name" style="width:140px;" />
+            <input id="newUserEmail" type="email" placeholder="alice@org.internal" style="width:170px;" />
+            <input id="newUserPassword" type="password" placeholder="Password (>= 8 chars)" style="width:155px;" />
+            <select id="newUserRole">
+              <option value="Researcher">Researcher</option>
+              <option value="SeniorResearcher">SeniorResearcher</option>
+              <option value="TeamLead">TeamLead</option>
+              <option value="InferenceAppDev">InferenceAppDev</option>
+              <option value="FinOpsAuditor">FinOpsAuditor</option>
+              <option value="ClusterOpsAdmin">ClusterOpsAdmin</option>
+              <option value="PlatformSuperAdmin">PlatformSuperAdmin</option>
+            </select>
+            <input id="newUserTeam" type="text" value="nlp-core" placeholder="Team ID" style="width:110px;" />
+            <button id="createUserBtn">+ Create User</button>
+          </div>
+          <table>
+            <thead><tr><th>User</th><th>Email</th><th>Role</th><th>Team</th><th>Status</th><th>Last Login</th><th>Actions</th></tr></thead>
+            <tbody id="usersBody"><tr><td colspan="7" style="color:var(--muted);">Sign in as an admin and click "Refresh Directory" to manage users.</td></tr></tbody>
+          </table>
+        </section>
+
+        <!-- Hybrid IAM Policy Simulator & Preset Roles -->
+        <section class="panel">
+          <div class="panel-head">
+            <h3>Hybrid IAM Roles &amp; Live Permission Simulator</h3>
+            <span class="badge">7 Preset Roles + AWS-Style Policies</span>
+          </div>
+          <div class="row-form">
+            <input id="iamPrincipal" type="text" value="user:alice" style="width:145px;" />
+            <select id="iamRole">
+              <option value="researcher">researcher</option>
+              <option value="senior_researcher">senior_researcher</option>
+              <option value="team_lead">team_lead</option>
+              <option value="inference_app_dev">inference_app_dev</option>
+              <option value="cluster_ops_admin">cluster_ops_admin</option>
+              <option value="finops_auditor">finops_auditor</option>
+              <option value="platform_super_admin">platform_super_admin</option>
+            </select>
+            <input id="iamAction" type="text" value="jobs:submit" style="width:145px;" />
+            <button id="evalIamBtn">Evaluate IAM Policy</button>
+            <button id="loadIamRolesBtn" class="secondary">List 7 Preset Roles</button>
+          </div>
+          <div class="logbox" id="iamSimLog">Dry-run evaluate Explicit Deny &gt; Allow &gt; Default Deny rules for any principal and action.</div>
+        </section>
+
+        <!-- Scoped API Keys -->
+        <section class="panel">
+          <div class="panel-head">
+            <h3>Scoped API Keys (gp_sk_…)</h3>
+            <span class="mono" id="keysCount">0 keys</span>
+          </div>
+          <div class="row-form">
+            <input id="apiKeyName" type="text" value="ci-inference-key" placeholder="Key name" style="width:170px;" />
+            <select id="apiKeyScope">
+              <option value="inference:only">inference:only</option>
+              <option value="workloads:submit">workloads:submit</option>
+              <option value="workspaces:launch">workspaces:launch</option>
+              <option value="monitoring:read">monitoring:read</option>
+              <option value="billing:read">billing:read</option>
+              <option value="ops:admin">ops:admin</option>
+              <option value="*">* (Full Tenant)</option>
+            </select>
+            <button id="createKeyBtn">Create Scoped Key</button>
+            <span class="mono" style="color:var(--ok);" id="newKeyOut"></span>
+          </div>
+          <table>
+            <thead><tr><th>Name</th><th>Prefix</th><th>Scopes</th><th>Expires</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="keysBody"><tr><td colspan="6" style="color:var(--muted);">No scoped API keys loaded.</td></tr></tbody>
+          </table>
+        </section>
+
+        <!-- Access Leases & Serving Deployments -->
+        <div class="split-2">
+          <section class="panel">
+            <div class="panel-head">
+              <h3>Short-Lived Access Leases</h3>
+              <span class="mono" id="leasesCount">0 items</span>
+            </div>
+            <div class="row-form">
+              <button id="requestLeaseBtn" class="secondary">Request Lease</button>
+            </div>
+            <table>
+              <thead><tr><th>Lease ID</th><th>Profile</th><th>State</th><th>Expires</th><th>Actions</th></tr></thead>
+              <tbody id="leasesBody"><tr><td colspan="5" style="color:var(--muted);">No access leases found.</td></tr></tbody>
+            </table>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h3>Serving Deployments</h3>
+              <span class="mono" id="depsCount">0 items</span>
+            </div>
+            <table>
+              <thead><tr><th>Deployment ID</th><th>State</th><th>Replicas / GPUs</th><th>Created</th></tr></thead>
+              <tbody id="depsBody"><tr><td colspan="4" style="color:var(--muted);">No serving deployments.</td></tr></tbody>
+            </table>
+          </section>
+        </div>
+
+        <!-- Tamper-Evident Audit Chain -->
+        <section class="panel">
+          <div class="panel-head">
+            <h3>Tamper-Evident SIEM Audit Chain (/api/v1/audit/export)</h3>
+            <span class="mono" id="auditHeadText">Operator only</span>
+          </div>
+          <div class="row-form">
+            <button id="loadAuditBtn" class="secondary">Verify &amp; Load Audit Chain</button>
+            <span class="mono" style="color:var(--muted);" id="auditCountText">-</span>
+          </div>
+          <table>
+            <thead><tr><th>Action</th><th>Actor</th><th>Target</th><th>Created At</th><th>Event SHA-256</th></tr></thead>
+            <tbody id="auditBody"><tr><td colspan="5" style="color:var(--muted);">Click "Verify &amp; Load Audit Chain" with an operator token.</td></tr></tbody>
+          </table>
+        </section>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Right Collapsible Utility Sidebar (Copilot Chat + Live Feed + JSON Inspector) -->
+  <aside class="right-sidebar" id="rightSidebar">
+    <div class="right-tabs">
+      <button class="rtab active" data-rtab="copilot">🤖 Copilot</button>
+      <button class="rtab" data-rtab="feed">📡 Live Feed</button>
+      <button class="rtab" data-rtab="inspector">🔍 Inspector</button>
+    </div>
+
+    <div class="right-pane active" id="rtab-copilot">
+      <div class="chat-feed" id="copilotChatFeed">
+        <div class="chat-msg bot">
+          <strong>Air-Gapped GPU Copilot</strong><br/>
+          Ask in Korean or English — e.g. <em>"Qwen 14B LoRA 학습할 가장 적절한 GPU 할당해줘"</em>, <em>"좀비 GPU 찾아줘"</em>, or <em>"H100 4장 8시간 비용"</em>.
+        </div>
+      </div>
+      <div class="chat-input-bar">
+        <input id="rightCopilotInput" type="text" placeholder="Ask Copilot (KO/EN)…" style="flex:1;" />
+        <button id="rightCopilotSendBtn">Send</button>
+      </div>
+    </div>
+
+    <div class="right-pane" id="rtab-feed">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="font-size:13px;">Live Event Stream (SSE)</strong>
+        <span class="mono" id="sseCount">0 events</span>
+      </div>
+      <div class="logbox" id="sseLog" style="flex:1;max-height:none;">Click "Live SSE" on Overview after connecting to stream live cluster KPI snapshots without polling.</div>
+    </div>
+
+    <div class="right-pane" id="rtab-inspector">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="mono" id="inspectorMeta">Last API Response</span>
+        <button id="copyInspectorBtn" class="secondary" style="padding:4px 8px;font-size:11px;">Copy JSON</button>
+      </div>
+      <div class="logbox" id="inspectorBody" style="flex:1;max-height:none;">Run any action in the console to inspect its structured JSON response here.</div>
+    </div>
+  </aside>
+
+</div>
+
+<!-- Dedicated Login & Session Modal -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div class="brand"><div class="brand-mark">G</div><span>Sign in to Kube GPU Cloud</span></div>
+      <button id="closeLoginModalBtn" class="ghost" title="Close">✕</button>
+    </div>
+    <div class="page-sub" style="margin-top:4px;">Choose Local Account, OIDC Enterprise SSO, or Scoped API Key.</div>
+
+    <div class="modal-tabs">
+      <button class="modal-tab active" data-ltab="local">Account (ID / PW)</button>
+      <button class="modal-tab" data-ltab="token">API Key / Token</button>
+    </div>
+
+    <div id="ltab-local">
+      <div id="bootstrapBanner" style="display:none;padding:9px 11px;border-radius:8px;background:var(--accent-soft);color:var(--accent);font-size:12px;margin-bottom:12px;">
+        First-time setup detected: create your initial <strong>PlatformSuperAdmin</strong> account below.
+      </div>
+      <div class="field"><label>Username</label><input id="loginUsername" type="text" placeholder="admin" autocomplete="username" /></div>
+      <div class="field"><label>Password</label><input id="loginPassword" type="password" placeholder="••••••••" autocomplete="current-password" /></div>
+      <div class="field" id="loginEmailField" style="display:none;"><label>Email (Optional)</label><input id="loginEmail" type="email" placeholder="admin@org.internal" /></div>
+      <div style="display:flex;gap:8px;margin-top:6px;">
+        <button id="localLoginSubmitBtn" style="flex:1;">Sign In</button>
+        <button id="bootstrapAdminBtn" class="okbtn" style="display:none;flex:1;padding:8px 12px;font-size:13px;">Create First Admin</button>
+      </div>
+      <div style="margin-top:10px;text-align:center;">
+        <button id="oidcLoginBtn" class="secondary" style="display:none;width:100%;">Sign in with OIDC SSO</button>
+      </div>
+    </div>
+
+    <div id="ltab-token" style="display:none;">
+      <div class="field"><label>Bearer Token / Scoped API Key (gp_sk_…)</label><input id="tokenInput" type="password" placeholder="gp_sk_... or OIDC Bearer token" autocomplete="off" /></div>
+      <div class="field"><label>Project UUID (Optional — auto-filled on OIDC connect)</label><input id="projectInput" type="text" placeholder="Auto-filled on connect" /></div>
+      <button id="connectBtn" style="width:100%;">Connect &amp; Load</button>
+    </div>
+
+    <div class="mono" id="loginModalMsg" style="margin-top:10px;color:var(--muted);"></div>
   </div>
-  <div class="status" id="statusLine">All-in-One GPU Console: Role Tabs, Ctrl+K Palette, Air-Gapped Copilot, Live NOC, Workspaces, LLMOps &amp; FinOps.</div>
-  <nav class="tabbar" id="roleTabBar">
-    <button class="tabbtn active" data-tab="all">All Panels</button>
-    <button class="tabbtn" data-tab="noc">Live NOC &amp; Auto-Reaper</button>
-    <button class="tabbtn" data-tab="researcher">Researcher Studio</button>
-    <button class="tabbtn" data-tab="llm">LLM &amp; Eval Lab</button>
-    <button class="tabbtn" data-tab="finops">Scheduler &amp; FinOps</button>
-    <button class="tabbtn" data-tab="admin">Admin &amp; Security</button>
-  </nav>
+</div>
 
-  <div class="grid">
-    <div class="card"><div class="label">Active GPU Reservations</div><div class="value" id="mActive">-</div><div class="sub">Held / Bound</div></div>
-    <div class="card"><div class="label">Settled Serving Groups</div><div class="value" id="mSettled">-</div><div class="sub">Verified DRA return</div></div>
-    <div class="card"><div class="label">Total Charged Credits</div><div class="value" id="mCharged">-</div><div class="sub">microcredits (append-only)</div></div>
-    <div class="card"><div class="label">Unknown Incident Holds</div><div class="value" id="mUnknown">-</div><div class="sub" id="mUnknownSub">-</div></div>
-    <div class="card"><div class="label">Borrowable Cluster GPUs</div><div class="value" id="mBorrowable">-</div><div class="sub" id="mAutopilotSub">Fair-Share &amp; Autopilot</div></div>
-  </div>
-
-  <section>
-    <h2><span>Identity, Credit Balance &amp; Monthly Chargeback</span><span class="mono" id="whoamiText">Not connected</span></h2>
-    <div class="grid" style="margin-bottom:12px;">
-      <div class="card"><div class="label">Available Microcredits</div><div class="value" id="bAvail">-</div></div>
-      <div class="card"><div class="label">Charged Microcredits</div><div class="value" id="bCharged">-</div></div>
-      <div class="card"><div class="label">Held Microcredits</div><div class="value" id="bHeld">-</div></div>
-      <div class="card"><div class="label">Reserved GPU Units</div><div class="value" id="bGpu">-</div></div>
-    </div>
-    <div class="row-form" style="margin-bottom:0;">
-      <input id="chargebackMonth" type="text" placeholder="YYYY-MM (blank = current)" style="width:180px;" />
-      <button id="downloadCsvBtn" class="secondary">Download Chargeback CSV</button>
-      <span class="mono" style="color:var(--muted);" id="chargebackMsg">Uses GET /api/v1/billing/report?fmt=csv</span>
-    </div>
-  </section>
-
-  <section>
-    <h2><span>One-Click GPU Workspaces (JupyterLab / VS Code + Idle Reclaim)</span><span class="mono" id="wsCount">0 active</span></h2>
-    <div class="row-form">
-      <select id="wsIde"><option value="jupyterlab">JupyterLab</option><option value="vscode">VS Code Web</option></select>
-      <input id="wsGpus" type="number" min="1" max="8" value="1" style="width:80px;" />
-      <input id="wsIdle" type="number" min="5" max="1440" value="30" style="width:110px;" title="Idle timeout (min)" />
-      <button id="launchWsBtn">Launch GPU Workspace</button>
-      <span class="mono" style="color:var(--muted);" id="wsActionMsg">Auto-snapshots &amp; reclaims GPU after idle timeout</span>
-    </div>
-    <table>
-      <thead><tr><th>Workspace ID</th><th>IDE</th><th>GPUs</th><th>State</th><th>Proxy / Snapshot</th><th>Action</th></tr></thead>
-      <tbody id="wsBody"><tr><td colspan="6" style="color:var(--muted);">Connect to launch or inspect GPU workspaces.</td></tr></tbody>
-    </table>
-  </section>
-
-  <section>
-    <h2><span>Workloads &amp; Verified Blueprints (App Store)</span><span class="mono" id="workloadsCount">0 items</span></h2>
-    <div class="row-form">
-      <button id="submitWorkloadBtn">Submit 1-GPU Workload</button>
-      <select id="bpSelect"></select>
-      <button id="previewBpBtn" class="secondary">Simulate Blueprint Cost</button>
-      <span class="mono" style="color:var(--muted);" id="workloadActionMsg">Peak vs Off-Peak/Spot estimator + W3C traceparent</span>
-    </div>
-    <table>
-      <thead><tr><th>Workload ID</th><th>Phase / Desired</th><th>Outcome / Wait</th><th>Created At</th><th>Action</th></tr></thead>
-      <tbody id="workloadsBody"><tr><td colspan="5" style="color:var(--muted);">Connect with Bearer token and Project UUID to manage workloads.</td></tr></tbody>
-    </table>
-  </section>
-
-  <section>
-    <h2><span>MIG / Fractional GPU Slice Estimator &amp; Scoped API Keys</span><span class="mono" id="keysCount">0 keys</span></h2>
-    <div class="row-form">
-      <select id="migSku"><option value="NVIDIA-H100-80GB">NVIDIA-H100-80GB</option><option value="NVIDIA-A100-80GB">NVIDIA-A100-80GB</option><option value="NVIDIA-TITAN-RTX">NVIDIA-TITAN-RTX</option></select>
-      <select id="migProfile"><option value="1g.10gb">MIG 1g.10gb (1/7)</option><option value="2g.20gb">MIG 2g.20gb (2/7)</option><option value="3g.40gb">MIG 3g.40gb (3/7)</option><option value="frac:0.25">Fractional 0.25 GPU</option><option value="frac:0.5">Fractional 0.50 GPU</option></select>
-      <button id="quoteMigBtn" class="secondary">Quote 1hr Slice</button>
-      <span class="mono" style="color:var(--muted);" id="migQuoteMsg">-</span>
-    </div>
-    <div class="row-form">
-      <input id="apiKeyName" type="text" placeholder="API Key name (e.g. llm-app)" style="width:200px;" />
-      <select id="apiKeyScope"><option value="inference:only">inference:only</option><option value="workloads:submit">workloads:submit</option><option value="workspaces:launch">workspaces:launch</option><option value="*">all (*)</option></select>
-      <button id="createKeyBtn">Create Scoped API Key</button>
-      <span class="mono" style="color:var(--ok);" id="newKeyOut"></span>
-    </div>
-    <table>
-      <thead><tr><th>Name</th><th>Prefix</th><th>Scopes</th><th>Expires At</th><th>State</th><th>Action</th></tr></thead>
-      <tbody id="keysBody"><tr><td colspan="6" style="color:var(--muted);">Connect to manage scoped API keys.</td></tr></tbody>
-    </table>
-  </section>
-
-  <section>
-    <h2><span>Cluster Access Leases (Request / Approve / Revoke)</span><span class="mono" id="leasesCount">0 items</span></h2>
-    <div class="row-form">
-      <select id="leaseProfile">
-        <option value="workload-observer">workload-observer</option>
-        <option value="project-observer">project-observer</option>
-      </select>
-      <input id="leaseTtl" type="number" min="60" max="3600" value="300" style="width:110px;" />
-      <input id="leaseReason" type="text" value="interactive-console-inspection" placeholder="Reason" style="flex:1;min-width:180px;" />
-      <button id="requestLeaseBtn">Request Lease</button>
-    </div>
-    <table>
-      <thead><tr><th>Lease ID</th><th>Profile</th><th>State</th><th>Expires At</th><th>Actions</th></tr></thead>
-      <tbody id="leasesBody"><tr><td colspan="5" style="color:var(--muted);">Connect with Bearer token and Project UUID to view AccessLeases.</td></tr></tbody>
-    </table>
-  </section>
-
-  <section>
-    <h2><span>Recent Credit Ledger Entries</span><span class="mono" id="entriesCount">0 items</span></h2>
-    <table>
-      <thead><tr><th>Kind</th><th>Amount (uC)</th><th>Created At</th><th>Workload / Entry ID</th><th>Reason</th></tr></thead>
-      <tbody id="entriesBody"><tr><td colspan="5" style="color:var(--muted);">Connect with Bearer token and Project UUID to view ledger entries.</td></tr></tbody>
-    </table>
-  </section>
-
-  <section>
-    <h2><span>Serving Deployments</span><span class="mono" id="depsCount">0 items</span></h2>
-    <table>
-      <thead><tr><th>Deployment ID</th><th>State</th><th>Replicas / GPUs</th><th>Created At</th></tr></thead>
-      <tbody id="depsBody"><tr><td colspan="4" style="color:var(--muted);">Connect with Bearer token and Project UUID to view serving deployments.</td></tr></tbody>
-    </table>
-  </section>
-
-  <section>
-    <h2><span>GPU Calendar Reservations &amp; Shared Model/Dataset Registry</span><span class="mono" id="v2SummaryText">v2.0 Enterprise</span></h2>
-    <div class="row-form">
-      <input id="calTitle" type="text" placeholder="Reservation title (e.g. Llama3-70B-run)" style="width:210px;" />
-      <select id="calSku"><option value="NVIDIA-H100-80GB">H100-80GB</option><option value="NVIDIA-A100-80GB">A100-80GB</option><option value="NVIDIA-GB10">GB10</option></select>
-      <input id="calGpus" type="number" min="1" max="16" value="2" style="width:72px;" />
-      <button id="bookCalBtn">Reserve 2h Slot</button>
-      <button id="refreshArtifactsBtn" class="secondary">Load Model/Dataset Registry</button>
-      <button id="scanAnomaliesBtn" class="secondary">Scan Cost &amp; Zombie Anomalies</button>
-    </div>
-    <div class="logbox" id="v2PanelLog">Book future GPU calendar slots, inspect SHA-256 verified models/datasets, or scan live telemetry anomalies &amp; logs.</div>
-  </section>
-
-  <section id="v3ControlCenter">
-    <h2><span>v3.0 AI Operating System Control Center (Scheduler · 3D/GRPO · Hybrid IAM · Federation)</span><span class="mono" id="v3Badge">v3.0.0</span></h2>
-    <div class="row-form">
-      <input id="v3ParamsB" type="number" min="1" max="1000" value="70" style="width:76px;" title="Model Parameters (B)" />
-      <input id="v3Nodes" type="number" min="1" max="64" value="2" style="width:64px;" title="Nodes" />
-      <select id="v3Sku"><option value="NVIDIA-H100-80GB">H100-80GB</option><option value="NVIDIA-H200-141GB">H200-141GB</option><option value="NVIDIA-A100-80GB">A100-80GB</option></select>
-      <button id="plan3dBtn">Plan 3D Parallel</button>
-      <button id="planGrpoBtn" class="secondary">Plan GRPO Colocation</button>
-      <button id="simSchedBtn" class="secondary">Run Scheduler What-If</button>
-      <button id="loadPartitionsBtn" class="secondary">GPU Heatmap &amp; Partitions</button>
-    </div>
-    <div class="row-form" style="margin-top:8px;">
-      <input id="iamPrincipal" type="text" value="user:alice" placeholder="Principal (user:alice)" style="width:150px;" />
-      <select id="iamRole"><option value="researcher">researcher</option><option value="team_lead">team_lead</option><option value="org_admin">org_admin</option><option value="ai_agent_mcp">ai_agent_mcp</option><option value="auditor_finops">auditor_finops</option><option value="platform_admin">platform_admin</option></select>
-      <input id="iamAction" type="text" value="jobs:submit" placeholder="Action (jobs:submit)" style="width:150px;" />
-      <button id="evalIamBtn">Dry-Run IAM Check</button>
-      <input id="approveJobId" type="text" placeholder="Pending job_id" style="width:160px;" />
-      <button id="approveJobBtn" class="secondary">Approve (4-Eyes)</button>
-    </div>
-    <div id="v3GpuHeatmap" style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;"></div>
-    <div class="logbox" id="v3ControlLog">Use the v3.0 Control Center to compute 3D Parallelism/GRPO plans, simulate 10 scheduling algorithms, inspect GPU partitions, run Hybrid IAM dry-runs, or approve queued jobs.</div>
-  </section>
-
-  <section id="v31Playground">
-    <h2><span>v3.1 Commercial DX: LLM Playground · 1-Click HF Deploy · Failure Diagnoser</span><a href="/api/v1/extensions/docs" target="_blank" style="color:#60a5fa;font-size:13px;">Extensions API Docs ↗</a></h2>
-    <div class="row-form">
-      <input id="hfDeployRef" type="text" value="hf://Qwen/Qwen2.5-72B-Instruct" style="width:260px;" />
-      <button id="hfDeployBtn">1-Click HF Deploy</button>
-      <input id="pgModel" type="text" value="qwen2.5-72b-instruct" placeholder="Model ID" style="width:180px;" />
-      <input id="pgPrompt" type="text" value="Summarize our H100 cluster utilization." style="width:260px;" />
-      <button id="pgAnthropicBtn" class="secondary">Test /v1/messages (Anthropic)</button>
-      <button id="pgRerankBtn" class="secondary">Test /v1/rerank</button>
-      <button id="diagOomBtn" class="secondary">Diagnose Sample Failure</button>
-    </div>
-    <div class="logbox" id="v31DxLog">Deploy any hf:// model with auto-quantization &amp; TP sizing, test Anthropic /v1/messages or RAG /v1/rerank directly, or diagnose failed workload logs.</div>
-  </section>
-
-  <section id="v32Governance">
-    <h2><span>v3.2 LLMOps Flywheel · Agent Tool Guardrails · Capacity ROI</span><a href="/status" target="_blank" style="color:#60a5fa;font-size:13px;">Public /status ↗</a></h2>
-    <div class="row-form">
-      <input id="roiGpus" type="number" value="8" min="1" style="width:80px;" />
-      <input id="roiUtil" type="number" value="75" min="1" max="100" style="width:90px;" />
-      <button id="calcRoiBtn">Calculate Buy-vs-Burst ROI</button>
-      <input id="toolCheckName" type="text" value="deploy_production" style="width:170px;" />
-      <button id="evalToolBtn" class="secondary">Test Tool Guardrail</button>
-      <button id="exportDrBtn" class="secondary">Export Signed DR Bundle</button>
-    </div>
-    <div class="logbox" id="v32GovLog">Compare On-Prem Buy vs Cloud Burst Break-Even ROI, test Agent Tool-Call HITL/Deny guardrails, or export a signed tenant DR snapshot.</div>
-  </section>
-
-  <section id="v34ClusterMonitor">
-    <h2><span>v3.4 Live Cluster Monitor · Node &amp; GPU Heatmap · Idle-GPU Radar · Alert Center</span><span class="mono" id="v34ClusterKpi">No snapshot yet</span></h2>
-    <div class="row-form">
-      <button id="refreshClusterMonBtn">Refresh Live Monitor</button>
-      <button id="sampleClusterMonBtn" class="secondary">Ingest Sample Telemetry</button>
-      <button id="loadIdleRadarBtn" class="secondary">Scan Idle-GPU Radar</button>
-      <button id="loadAlertsBtn" class="secondary">Load Active Alerts</button>
-      <button id="nocLiveToggleBtn" class="secondary">Start Live NOC Auto-Refresh</button>
-    </div>
-    <div id="v34GpuGrid" style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;"></div>
-    <svg id="v34SparklineSvg" viewBox="0 0 360 56" width="360" height="56" style="background:#0f172a;border:1px solid #334155;border-radius:8px;margin-bottom:8px;display:block;"></svg>
-    <div class="logbox" id="v34MonitorLog">Click "Refresh Live Monitor" or "Ingest Sample Telemetry" to inspect per-GPU temperature, power, SM utilization, allocated-but-idle zombie pods, and cluster alerts.</div>
-  </section>
-
-  <section id="v35OpsMigration">
-    <h2><span>v3.5 Auto-Reaper · Daily Digest · Slurm 1-Click Migration · Model A/B Eval Harness</span><span class="mono">Autonomous Ops</span></h2>
-    <div class="row-form">
-      <button id="reapIdleBtn">Run Idle-GPU Auto-Reaper (Dry-Run)</button>
-      <button id="dailyDigestBtn" class="secondary">Generate Daily Ops Digest</button>
-      <button id="migrateSlurmBtn" class="secondary">Convert Sample Slurm sbatch</button>
-      <button id="runEvalAbBtn" class="secondary">Run A/B Model Eval Harness</button>
-    </div>
-    <div class="logbox" id="v35OpsLog">Simulate Idle-GPU Auto-Reaper, generate a Slack/Markdown Daily Cluster Ops Digest, convert Slurm #SBATCH scripts to Volcano/QuickRun specs, or benchmark two models side-by-side.</div>
-  </section>
-
-  <section id="v36EverydayUx">
-    <h2><span>v3.6 Everyday UX · Air-Gapped Copilot · Smart Submit Advisor · Team Onboarding · Checkpoints &amp; IDE</span><span class="mono">Zero-Friction DX</span></h2>
-    <div class="row-form">
-      <input id="copilotQueryInput" type="text" value="좀비 GPU 찾아줘" placeholder="Ask in KO/EN (e.g. H100 4장 8시간 비용, 좀비 GPU)" style="flex:1;min-width:220px;" />
-      <button id="askCopilotBtn">Ask Copilot</button>
-      <button id="estimatePlanBtn" class="secondary">Smart Submit Advisor</button>
-      <button id="bootstrapTeamBtn" class="secondary">1-Click Team Bootstrap</button>
-      <button id="listCkptsBtn" class="secondary">Checkpoint Catalog</button>
-      <button id="genIdeConnectBtn" class="secondary">IDE Connect Profile</button>
-    </div>
-    <div class="logbox" id="v36UxLog">Ask the air-gapped KO/EN Copilot, compare Fastest vs Off-Peak vs Spot costs, bootstrap a new team in 1 click, browse/prune checkpoints, or generate a Zero-SSH VS Code/Cursor connect profile.</div>
-  </section>
-
-  <section id="v37FreedomSuite">
-    <h2><span>v3.7 Freedom &amp; Versatility · IF-THEN Rules · AI App Hosting · VRAM Bin-Packing · Smart Slots · Invoices</span><span class="mono">Extensible Platform</span></h2>
-    <div class="row-form">
-      <button id="v37PackBtn">Pack Multi-Model VRAM</button>
-      <button id="v37SlotsBtn" class="secondary">Find Smart Free Slots</button>
-      <button id="v37DeployAppBtn" class="secondary">Deploy Gradio Demo App</button>
-      <button id="v37InvoiceBtn" class="secondary">Generate Official Invoice</button>
-      <button id="v37EvalAutoBtn" class="secondary">Evaluate IF-THEN Rules</button>
-    </div>
-    <div class="logbox" id="v37Log">Bin-pack LLM + Embedding + Reranker + Whisper onto minimal GPUs, find conflict-free off-peak calendar slots, deploy an in-house Gradio/Streamlit demo app, generate a SHA-256 invoice, or test IF-THEN automation rules.</div>
-  </section>
-
-  <section id="v40SmartAllocator">
-    <h2><span>v4.0 Intelligent Auto-GPU Allocator &amp; Real Execution Engine · K8s Actuator · Upstream Proxy · Storage GC</span><span class="mono">Smart Allocator</span></h2>
-    <div class="row-form">
-      <select id="v40WorkloadType">
-        <option value="finetuning_lora">LoRA Fine-Tuning</option>
-        <option value="training">Full Training</option>
-        <option value="inference">LLM Inference</option>
-        <option value="embedding">Embedding</option>
-      </select>
-      <input id="v40ParamsB" type="number" value="14" step="1" style="width:90px;" title="Model Params (B)" />
-      <select id="v40Objective">
-        <option value="balanced">Balanced</option>
-        <option value="min_cost">Min Cost</option>
-        <option value="max_performance">Max Performance</option>
-        <option value="min_fragmentation">Min Fragmentation</option>
-      </select>
-      <button id="v40MatchGpuBtn">Auto-Match Best GPU</button>
-      <button id="v40AllocGpuBtn" class="okbtn">Allocate Live GPU</button>
-      <button id="v40K8sJournalBtn" class="secondary">K8s Execution Journal</button>
-      <button id="v40StorageStatsBtn" class="secondary">Storage Stats &amp; GC</button>
-    </div>
-    <div class="logbox" id="v40Log">Automatically calculate VRAM &amp; TFLOPS from model/workload physics, match and atomically allocate the best live cluster GPU (including MIG slices &amp; NVLink gangs), or inspect the Zero-SSH K8s actuator journal and extension storage GC stats.</div>
-  </section>
-
-  <section>
-    <h2><span>Operator Tamper-Evident Audit Chain (/api/v1/audit/export)</span><span class="mono" id="auditHeadText">Operator only</span></h2>
-    <div class="row-form">
-      <button id="loadAuditBtn" class="secondary">Verify &amp; Load Audit Chain</button>
-      <span class="mono" style="color:var(--muted);" id="auditCountText">-</span>
-    </div>
-    <table>
-      <thead><tr><th>Action</th><th>Actor</th><th>Target</th><th>Created At</th><th>Event SHA-256</th></tr></thead>
-      <tbody id="auditBody"><tr><td colspan="5" style="color:var(--muted);">Click "Verify &amp; Load Audit Chain" with an operator Bearer token.</td></tr></tbody>
-    </table>
-  </section>
-
-  <section>
-    <h2><span>Live Event Stream (SSE /api/v1/events/stream)</span><span class="mono" id="sseCount">0 events</span></h2>
-    <div class="logbox" id="sseLog">Click "Start Live SSE" after connecting to stream live cluster KPI snapshots without polling.</div>
-  </section>
-</main>
+<!-- Command Palette Modal (Cmd/Ctrl+K) -->
 <div id="cmdPaletteOverlay">
   <div id="cmdPaletteBox">
     <div class="row-form" style="margin-bottom:0;">
-      <input id="cmdPaletteInput" type="text" placeholder="Type to jump to any panel or press Enter to ask Air-Gapped Copilot..." style="flex:1;" />
+      <input id="cmdPaletteInput" type="text" placeholder="Type to jump to any page or press Enter to ask Air-Gapped Copilot…" style="flex:1;" />
       <button id="closePaletteBtn" class="secondary">Esc</button>
     </div>
     <div id="cmdPaletteList"></div>
   </div>
 </div>
+
+<div id="toastContainer"></div>
+
 <script>
 const $ = (id) => document.getElementById(id);
 let sseAbort = null;
 let sseEvents = 0;
 let oidcCfg = null;
+let nocTimer = null;
+let activePage = "overview";
+let curLang = "en";
 
-function b64url(bytes) {
-  let str = "";
-  for (const b of bytes) str += String.fromCharCode(b);
-  return btoa(str).replace(/\\+/g, "-").replace(/\\//g, "_").replace(/=+$/, "");
+// --- Theme Management (Light / Dark) ---
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  localStorage.setItem("gp_ui_theme", theme);
+  $("themeToggleBtn").textContent = theme === "dark" ? "☀️ Light" : "🌙 Dark";
+}
+applyTheme(localStorage.getItem("gp_ui_theme") || "light");
+
+// --- Toast & Inspector Helpers ---
+function showToast(msg, kind = "info") {
+  const el = document.createElement("div");
+  el.className = "toast " + kind;
+  el.textContent = msg;
+  $("toastContainer").appendChild(el);
+  setTimeout(() => el.remove(), 3600);
 }
 
-async function initOidcSso() {
+function updateInspector(label, status, data) {
+  $("inspectorMeta").textContent = `${label} · HTTP ${status}`;
+  $("inspectorBody").textContent = typeof data === "string" ? data : JSON.stringify(data, null, 2);
+}
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+}
+
+function pillClass(val) {
+  if (["Settled", "Succeeded", "Grant", "Approved", "Ready", "Running", "Active"].includes(val)) return "ok";
+  if (["Charge", "Unknown", "Held", "IncidentDisposition", "Pending", "Queued", "Preparing", "Requested"].includes(val)) return "warn";
+  return "bad";
+}
+
+function getToken() {
+  return ($("tokenInput").value || sessionStorage.getItem("gp_access_token") || "").trim();
+}
+
+function setToken(tok) {
+  const clean = (tok || "").trim();
+  $("tokenInput").value = clean;
+  if (clean) sessionStorage.setItem("gp_access_token", clean);
+  else sessionStorage.removeItem("gp_access_token");
+}
+
+// --- Navigation (Left Sidebar & Breadcrumbs) ---
+const PAGE_TITLES = {
+  overview: { en: "Overview", ko: "개요 대시보드" },
+  compute: { en: "Smart GPU & Jobs", ko: "스마트 GPU & 작업" },
+  workspaces: { en: "Workspaces & Apps", ko: "워크스페이스 & 앱" },
+  llm: { en: "LLM & Eval Lab", ko: "LLM & Eval 랩" },
+  scheduler: { en: "Scheduler & Calendar", ko: "스케줄러 & 예약" },
+  noc: { en: "Cluster NOC & Ops", ko: "클러스터 NOC 관제" },
+  finops: { en: "FinOps & Billing", ko: "FinOps & 정산" },
+  iam: { en: "Users, Teams & IAM", ko: "사용자 · 팀 · 권한(IAM)" },
+};
+
+function navigateTo(pageId) {
+  if (!PAGE_TITLES[pageId]) pageId = "overview";
+  activePage = pageId;
+  document.querySelectorAll(".page-view").forEach((el) => el.classList.toggle("active", el.id === "page-" + pageId));
+  document.querySelectorAll("#leftNav .nav-item").forEach((btn) => btn.classList.toggle("active", btn.getAttribute("data-page") === pageId));
+  $("pageBreadcrumb").textContent = PAGE_TITLES[pageId][curLang] || PAGE_TITLES[pageId].en;
+  $("leftSidebar").classList.remove("mobile-open");
+}
+
+// Compatibility helper for v3.6/v4.0 tests
+function sectionTabs(sec) {
+  const id = sec.id || "";
+  if (id === "v35OpsMigration") return ["noc", "researcher"];
+  if (id === "v34ClusterMonitor") return ["noc"];
+  if (id === "v36EverydayUx" || id === "v40SmartAllocator") return ["researcher"];
+  if (id === "v31Playground") return ["llm"];
+  if (id === "v3ControlCenter" || id === "v32Governance") return ["finops"];
+  return ["admin"];
+}
+
+// --- Core HTTP Helper ---
+function makeKey(prefix) {
+  const rnd = (crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + "-" + Math.random().toString(16).slice(2);
+  return `${prefix}-${rnd}`.slice(0, 120);
+}
+
+async function apiReq(method, path, token, bodyObj, idempPrefix) {
+  const headers = { Accept: "application/json" };
+  if (token) headers.Authorization = "Bearer " + token;
+  if (bodyObj !== undefined) headers["Content-Type"] = "application/json";
+  if (idempPrefix) headers["Idempotency-Key"] = makeKey(idempPrefix);
+  const res = await fetch(path, {
+    method,
+    headers,
+    body: bodyObj !== undefined ? JSON.stringify(bodyObj) : undefined,
+  });
+  const body = await res.json().catch(() => ({}));
+  updateInspector(`${method} ${path}`, res.status, body);
+  if (!res.ok) throw new Error(`${res.status} ${body?.error?.code || "Error"}: ${body?.error?.message || ""}`);
+  return body;
+}
+
+async function callAndLog(path, method, payload, logElId) {
+  const tok = getToken();
+  if (!tok) {
+    if (logElId && $(logElId)) $(logElId).textContent = "Please sign in first (click Sign In at top right).";
+    showToast("Sign in first to execute this action.", "bad");
+    openLoginModal();
+    return null;
+  }
   try {
-    const res = await fetch("/ui/auth/config");
-    if (!res.ok) return;
-    oidcCfg = await res.json();
-    if (!oidcCfg || !oidcCfg.enabled) return;
-    $("oidcLoginBtn").style.display = "inline-block";
-    const params = new URLSearchParams(window.location.search);
-    const code = params.get("code");
-    const state = params.get("state");
-    if (code && state && state === sessionStorage.getItem("gp_pkce_state")) {
-      const verifier = sessionStorage.getItem("gp_pkce_verifier") || "";
-      sessionStorage.removeItem("gp_pkce_state");
-      sessionStorage.removeItem("gp_pkce_verifier");
-      window.history.replaceState({}, document.title, window.location.pathname);
-      const disc = await (await fetch(oidcCfg.issuer.replace(/\\/$/, "") + "/.well-known/openid-configuration")).json();
-      const form = new URLSearchParams({
-        grant_type: "authorization_code",
-        client_id: oidcCfg.client_id,
-        code,
-        redirect_uri: window.location.origin + window.location.pathname,
-        code_verifier: verifier,
-      });
-      const tokRes = await fetch(disc.token_endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: form.toString(),
-      });
-      const tok = await tokRes.json();
-      if (tok.access_token) {
-        $("tokenInput").value = tok.access_token;
-        $("statusLine").textContent = "Authenticated via browser OIDC PKCE SSO.";
-        await connectAndLoad();
-      }
-    }
+    const data = await apiReq(method, path, tok, payload);
+    if (logElId && $(logElId)) $(logElId).textContent = JSON.stringify(data, null, 2);
+    return data;
   } catch (err) {
-    $("statusLine").textContent = `OIDC SSO init error: ${err.message}`;
+    if (logElId && $(logElId)) $(logElId).textContent = `Error: ${err.message}`;
+    showToast(err.message, "bad");
+    return null;
   }
 }
 
-async function startOidcLogin() {
-  if (!oidcCfg || !oidcCfg.enabled) return;
-  const disc = await (await fetch(oidcCfg.issuer.replace(/\\/$/, "") + "/.well-known/openid-configuration")).json();
-  const rnd = new Uint8Array(32);
-  crypto.getRandomValues(rnd);
-  const verifier = b64url(rnd);
-  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier));
-  const challenge = b64url(new Uint8Array(digest));
-  const state = b64url(crypto.getRandomValues(new Uint8Array(16)));
-  sessionStorage.setItem("gp_pkce_verifier", verifier);
-  sessionStorage.setItem("gp_pkce_state", state);
-  const q = new URLSearchParams({
-    response_type: "code",
-    client_id: oidcCfg.client_id,
-    redirect_uri: window.location.origin + window.location.pathname,
-    scope: oidcCfg.scope || "openid profile email",
-    state,
-    code_challenge: challenge,
-    code_challenge_method: "S256",
-  });
-  window.location.assign(`${disc.authorization_endpoint}?${q.toString()}`);
-}
-
+// --- Public Status & Metrics ---
 function parseProm(text) {
   const out = {};
   for (const line of text.split("\\n")) {
@@ -460,9 +1178,12 @@ function parseProm(text) {
   return out;
 }
 
-function makeKey(prefix) {
-  const rnd = (crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + "-" + Math.random().toString(16).slice(2);
-  return `${prefix}-${rnd}`.slice(0, 120);
+function updateKpis(k) {
+  $("mActive").textContent = k.active_reservations ?? "-";
+  $("mSettled").textContent = k.settled_groups ?? "-";
+  $("mCharged").textContent = Number(k.charged_microcredits ?? 0).toLocaleString();
+  $("mUnknown").textContent = k.unknown_holds ?? "-";
+  $("mUnknownSub").textContent = `${Number(k.unknown_hold_microcredits ?? 0).toLocaleString()} uC held`;
 }
 
 async function loadPublicStatus() {
@@ -490,93 +1211,178 @@ async function loadPublicStatus() {
   } catch (_) {}
 }
 
-function updateKpis(k) {
-  $("mActive").textContent = k.active_reservations ?? "-";
-  $("mSettled").textContent = k.settled_groups ?? "-";
-  $("mCharged").textContent = Number(k.charged_microcredits ?? 0).toLocaleString();
-  $("mUnknown").textContent = k.unknown_holds ?? "-";
-  $("mUnknownSub").textContent = `${Number(k.unknown_hold_microcredits ?? 0).toLocaleString()} uC held`;
+// --- Login Modal, Local Auth, OIDC PKCE SSO & Session Profile ---
+function openLoginModal(tab = "local") {
+  $("loginModal").classList.add("open");
+  switchLoginTab(tab);
+  checkAuthStatus();
+}
+function closeLoginModal() { $("loginModal").classList.remove("open"); }
+
+function switchLoginTab(tab) {
+  document.querySelectorAll(".modal-tab").forEach((b) => b.classList.toggle("active", b.getAttribute("data-ltab") === tab));
+  $("ltab-local").style.display = tab === "local" ? "" : "none";
+  $("ltab-token").style.display = tab === "token" ? "" : "none";
 }
 
-async function apiReq(method, path, tok, bodyObj, idempPrefix) {
-  const headers = { Authorization: "Bearer " + tok };
-  if (bodyObj !== undefined) headers["Content-Type"] = "application/json";
-  if (idempPrefix) headers["Idempotency-Key"] = makeKey(idempPrefix);
-  const res = await fetch(path, {
-    method,
-    headers,
-    body: bodyObj !== undefined ? JSON.stringify(bodyObj) : undefined,
-  });
-  const body = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(`${res.status} ${body?.error?.code || "Error"}: ${body?.error?.message || ""}`);
-  return body;
-}
-
-function pillClass(val) {
-  if (["Settled", "Succeeded", "Grant", "Approved", "Ready", "Running", "Active"].includes(val)) return "ok";
-  if (["Charge", "Unknown", "Held", "IncidentDisposition", "Pending", "Queued", "Preparing", "Requested"].includes(val)) return "warn";
-  return "bad";
-}
-
-function esc(s) {
-  return String(s ?? "").replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-}
-
-async function connectAndLoad() {
-  const tok = $("tokenInput").value.trim();
-  if (!tok) { $("statusLine").textContent = "Please enter a Bearer token."; return; }
-  $("statusLine").textContent = "Loading...";
+async function checkAuthStatus() {
   try {
-    const me = await apiReq("GET", "/api/v1/me", tok);
-    $("whoamiText").textContent = `${me.subject || me.id} (${me.auth_mode || "oidc"})`;
-    let projectId = $("projectInput").value.trim();
-    if (!projectId) {
-      const projList = await apiReq("GET", "/api/v1/projects", tok).catch(() => ({ items: [] }));
-      if (Array.isArray(projList.items) && projList.items.length > 0) {
-        projectId = projList.items[0].id || projList.items[0].project_id || "";
-        $("projectInput").value = projectId;
+    const res = await fetch("/api/v1/auth/status");
+    if (!res.ok) return;
+    const st = await res.json();
+    const boot = !!st.bootstrap_allowed;
+    $("bootstrapBanner").style.display = boot ? "block" : "none";
+    $("bootstrapAdminBtn").style.display = boot ? "block" : "none";
+    $("loginEmailField").style.display = boot ? "flex" : "none";
+    $("localLoginSubmitBtn").style.display = boot ? "none" : "block";
+  } catch (_) {}
+}
+
+function updateUserBadge(prof) {
+  if (!prof || !prof.authenticated) {
+    $("userAvatar").textContent = "?";
+    $("sidebarUserName").textContent = "Not Signed In";
+    $("sidebarUserRole").textContent = "Guest (Read-Only)";
+    $("whoamiText").textContent = "Not connected";
+    $("sidebarLoginBtn").style.display = "";
+    $("sidebarLogoutBtn").style.display = "none";
+    $("authOpenBtn").textContent = "Sign In";
+    return;
+  }
+  const name = prof.display_name || prof.username || "User";
+  $("userAvatar").textContent = name.slice(0, 2).toUpperCase();
+  $("sidebarUserName").textContent = name;
+  $("sidebarUserRole").textContent = `${prof.role || "Member"} · ${prof.auth_type || "session"}`;
+  $("whoamiText").textContent = `${prof.username || name} (${prof.role || prof.auth_type})`;
+  $("sidebarLoginBtn").style.display = "none";
+  $("sidebarLogoutBtn").style.display = "";
+  $("authOpenBtn").textContent = name;
+}
+
+async function doLocalAuth(endpoint) {
+  const username = $("loginUsername").value.trim();
+  const password = $("loginPassword").value;
+  if (!username || !password) { $("loginModalMsg").textContent = "Enter username and password."; return; }
+  $("loginModalMsg").textContent = "Signing in…";
+  try {
+    const payload = { username, password };
+    if (endpoint.includes("bootstrap")) payload.email = $("loginEmail").value.trim();
+    const res = await apiReq("POST", endpoint, null, payload);
+    setToken(res.access_token);
+    updateUserBadge({ authenticated: true, auth_type: "local_user", ...res.user });
+    $("loginModalMsg").textContent = "";
+    closeLoginModal();
+    showToast(`Signed in as ${res.user.display_name} (${res.user.role})`, "ok");
+    await syncAuthenticatedData();
+  } catch (err) {
+    $("loginModalMsg").textContent = err.message;
+  }
+}
+
+async function doLogout() {
+  const tok = getToken();
+  if (tok) await fetch("/api/v1/auth/logout", { method: "POST", headers: { Authorization: "Bearer " + tok } }).catch(() => {});
+  setToken("");
+  updateUserBadge(null);
+  showToast("Signed out cleanly.", "info");
+}
+
+function b64url(bytes) {
+  return btoa(String.fromCharCode(...bytes)).replace(/\\+/g, "-").replace(/\\//g, "_").replace(/=+$/, "");
+}
+
+async function initOidcSso() {
+  try {
+    const res = await fetch("/ui/auth/config");
+    if (!res.ok) return;
+    oidcCfg = await res.json();
+    if (!oidcCfg || !oidcCfg.enabled) return;
+    $("oidcLoginBtn").style.display = "inline-block";
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get("code");
+    const state = params.get("state");
+    if (code && state && state === sessionStorage.getItem("gp_pkce_state")) {
+      const verifier = sessionStorage.getItem("gp_pkce_verifier") || "";
+      sessionStorage.removeItem("gp_pkce_state");
+      sessionStorage.removeItem("gp_pkce_verifier");
+      window.history.replaceState({}, document.title, window.location.pathname);
+      const disc = await (await fetch(oidcCfg.issuer.replace(/\\/$/, "") + "/.well-known/openid-configuration")).json();
+      const form = new URLSearchParams({
+        grant_type: "authorization_code", client_id: oidcCfg.client_id, code,
+        redirect_uri: window.location.origin + window.location.pathname, code_verifier: verifier,
+      });
+      const tokRes = await fetch(disc.token_endpoint, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: form.toString() });
+      const tok = await tokRes.json();
+      if (tok.access_token) {
+        setToken(tok.access_token);
+        showToast("Authenticated via OIDC PKCE SSO.", "ok");
+        await syncAuthenticatedData();
       }
     }
-    const [fs, slo, bps, keys, wsData] = await Promise.all([
-      apiReq("GET", "/api/v1/fair-share", tok).catch(() => ({})),
-      apiReq("GET", "/api/v1/monitoring/slo", tok).catch(() => ({})),
-      apiReq("GET", "/api/v1/blueprints", tok).catch(() => ({ items: [] })),
-      apiReq("GET", "/api/v1/api-keys", tok).catch(() => ({ items: [] })),
-      apiReq("GET", "/api/v1/workspaces", tok).catch(() => ({ items: [], stats: {} })),
-    ]);
-    $("mBorrowable").textContent = fs.cluster_borrowable_gpus ?? "-";
-    if (slo.availability_observed !== undefined) {
-      $("sloBadge").textContent = `SLO: ${(slo.availability_observed * 100).toFixed(2)}% (budget ${slo.error_budget_remaining_pct}%)`;
-    }
-    const bpItems = bps.items || [];
-    if (bpItems.length) {
-      $("bpSelect").innerHTML = bpItems.map((b) => `<option value="${esc(b.id)}">${esc(b.title)}</option>`).join("");
-    }
-    const wsItems = wsData.items || [];
-    $("wsCount").textContent = `${wsData.stats?.active_workspaces ?? 0} active / ${wsItems.length} total`;
-    $("wsBody").innerHTML = wsItems.length
-      ? wsItems.map((w) => `<tr>
-          <td class="mono">${esc(w.id)}</td><td>${esc(w.ide)}</td><td>${esc(w.gpus)}</td>
-          <td><span class="pill ${pillClass(w.state)}">${esc(w.state)}</span></td>
-          <td class="mono">${esc(w.snapshot_uri || w.proxy_url)}</td>
-          <td>${w.state === "Running" ? `<button class="danger" data-stop-ws="${esc(w.id)}">Stop</button>` : "-"}</td>
-        </tr>`).join("")
-      : '<tr><td colspan="6" style="color:var(--muted);">No workspaces launched yet.</td></tr>';
+  } catch (_) {}
+}
 
-    const keyItems = keys.items || [];
-    $("keysCount").textContent = `${keyItems.length} keys`;
-    $("keysBody").innerHTML = keyItems.length
-      ? keyItems.map((k) => `<tr>
-          <td>${esc(k.name)}</td><td class="mono">${esc(k.prefix)}...</td><td class="mono">${esc((k.scopes || []).join(","))}</td>
-          <td class="mono">${esc(k.expires_at)}</td><td><span class="pill ${k.revoked ? "bad" : "ok"}">${k.revoked ? "Revoked" : "Active"}</span></td>
-          <td>${!k.revoked ? `<button class="danger" data-revoke-key="${esc(k.id)}">Revoke</button>` : "-"}</td>
-        </tr>`).join("")
-      : '<tr><td colspan="6" style="color:var(--muted);">No scoped API keys created.</td></tr>';
+async function startOidcLogin() {
+  if (!oidcCfg || !oidcCfg.enabled) return;
+  const disc = await (await fetch(oidcCfg.issuer.replace(/\\/$/, "") + "/.well-known/openid-configuration")).json();
+  const rnd = new Uint8Array(32); crypto.getRandomValues(rnd);
+  const verifier = b64url(rnd);
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier));
+  const challenge = b64url(new Uint8Array(digest));
+  const state = b64url(crypto.getRandomValues(new Uint8Array(16)));
+  sessionStorage.setItem("gp_pkce_verifier", verifier);
+  sessionStorage.setItem("gp_pkce_state", state);
+  const q = new URLSearchParams({
+    response_type: "code", client_id: oidcCfg.client_id,
+    redirect_uri: window.location.origin + window.location.pathname,
+    scope: oidcCfg.scope || "openid profile email", state,
+    code_challenge: challenge, code_challenge_method: "S256",
+  });
+  window.location.assign(`${disc.authorization_endpoint}?${q.toString()}`);
+}
 
-    if (!projectId) {
-      $("statusLine").textContent = "Connected! Enter a Project UUID to load project resources.";
-      return;
+// --- Sync Authenticated Console Data ---
+async function syncAuthenticatedData() {
+  const tok = getToken();
+  if (!tok) return;
+  try {
+    const authMe = await apiReq("GET", "/api/v1/auth/me", tok);
+    updateUserBadge(authMe);
+    closeLoginModal();
+  } catch (err) {
+    $("loginModalMsg").textContent = `Authentication failed: ${err.message}`;
+    showToast(`Auth failed: ${err.message}`, "bad");
+    return;
+  }
+
+  const [fs, slo, bps, keys, wsData] = await Promise.all([
+    apiReq("GET", "/api/v1/fair-share", tok).catch(() => ({})),
+    apiReq("GET", "/api/v1/monitoring/slo", tok).catch(() => ({})),
+    apiReq("GET", "/api/v1/blueprints", tok).catch(() => ({ items: [] })),
+    apiReq("GET", "/api/v1/api-keys", tok).catch(() => ({ items: [] })),
+    apiReq("GET", "/api/v1/workspaces", tok).catch(() => ({ items: [], stats: {} })),
+  ]);
+  $("mBorrowable").textContent = fs.cluster_borrowable_gpus ?? "-";
+  if (slo.availability_observed !== undefined) {
+    $("sloBadge").textContent = `SLO: ${(slo.availability_observed * 100).toFixed(2)}%`;
+  }
+  const bpItems = bps.items || [];
+  if (bpItems.length) {
+    $("bpSelect").innerHTML = bpItems.map((b) => `<option value="${esc(b.id)}">${esc(b.title)}</option>`).join("");
+  }
+  renderKeysTable(keys.items || []);
+  renderWorkspacesTable(wsData);
+  await loadUsersDirectory(true);
+
+  let projectId = $("projectInput").value.trim();
+  if (!projectId) {
+    const projList = await apiReq("GET", "/api/v1/projects", tok).catch(() => ({ items: [] }));
+    if (Array.isArray(projList.items) && projList.items.length > 0) {
+      projectId = projList.items[0].id || projList.items[0].project_id || "";
+      $("projectInput").value = projectId;
     }
+  }
+  if (projectId) {
     const q = `project_id=${encodeURIComponent(projectId)}`;
     const [bal, usage, workloads, leases, entries, deps] = await Promise.all([
       apiReq("GET", `/api/v1/credit/balances?${q}`, tok).catch(() => ({})),
@@ -586,78 +1392,318 @@ async function connectAndLoad() {
       apiReq("GET", `/api/v1/credit/entries?${q}&limit=25`, tok).catch(() => ({ items: [] })),
       apiReq("GET", `/api/v1/serving-deployments?${q}&limit=25`, tok).catch(() => ({ items: [] })),
     ]);
-
     $("bAvail").textContent = Number(bal.available_microcredits || 0).toLocaleString();
     $("bCharged").textContent = Number(bal.charged_microcredits || 0).toLocaleString();
     $("bHeld").textContent = Number(bal.held_microcredits || 0).toLocaleString();
     $("bGpu").textContent = usage.reserved_gpu_units ?? "-";
+    renderWorkloadsTable(workloads.items || []);
+    renderLeasesTable(leases.items || []);
+    renderEntriesTable(entries.items || []);
+    renderDepsTable(deps.items || []);
+  }
+  await loadPublicStatus();
+}
 
-    const wItems = workloads.items || [];
-    $("workloadsCount").textContent = `${wItems.length} items`;
-    $("workloadsBody").innerHTML = wItems.length
-      ? wItems.map((w) => `<tr>
-          <td class="mono">${esc(w.id)}</td>
-          <td><span class="pill ${pillClass(w.phase)}">${esc(w.phase)}</span> <span class="mono">${esc(w.desired || "")}</span></td>
-          <td class="mono">${esc(w.outcome || w.wait_reason || "-")}</td>
-          <td class="mono">${esc(w.created_at)}</td>
-          <td>${w.phase !== "Finished" ? `<button class="danger" data-cancel-workload="${esc(w.id)}">Cancel</button>` : "-"}</td>
-        </tr>`).join("")
-      : '<tr><td colspan="5" style="color:var(--muted);">No workloads found.</td></tr>';
+function renderWorkspacesTable(wsData) {
+  const items = wsData.items || [];
+  $("wsCount").textContent = `${wsData.stats?.active_workspaces ?? 0} active / ${items.length} total`;
+  $("wsBody").innerHTML = items.length
+    ? items.map((w) => `<tr>
+        <td class="mono">${esc(w.id)}</td><td>${esc(w.ide)}</td><td>${esc(w.gpus)}</td>
+        <td><span class="pill ${pillClass(w.state)}">${esc(w.state)}</span></td>
+        <td class="mono">${esc(w.snapshot_uri || w.proxy_url)}</td>
+        <td>${w.state === "Running" ? `<button class="danger" data-stop-ws="${esc(w.id)}">Stop</button>` : "-"}</td>
+      </tr>`).join("")
+    : '<tr><td colspan="6" style="color:var(--muted);">No workspaces launched yet.</td></tr>';
+}
 
-    const lItems = leases.items || [];
-    $("leasesCount").textContent = `${lItems.length} items`;
-    $("leasesBody").innerHTML = lItems.length
-      ? lItems.map((l) => `<tr>
-          <td class="mono">${esc(l.id)}</td><td>${esc(l.profile)}</td>
-          <td><span class="pill ${pillClass(l.state)}">${esc(l.state)}</span></td>
-          <td class="mono">${esc(l.expires_at || "-")}</td>
+function renderKeysTable(keyItems) {
+  $("keysCount").textContent = `${keyItems.length} keys`;
+  $("keysBody").innerHTML = keyItems.length
+    ? keyItems.map((k) => `<tr>
+        <td>${esc(k.name)}</td><td class="mono">${esc(k.prefix)}…</td><td class="mono">${esc((k.scopes || []).join(", "))}</td>
+        <td class="mono">${esc(String(k.expires_at || "").slice(0, 10))}</td>
+        <td><span class="pill ${k.revoked ? "bad" : "ok"}">${k.revoked ? "Revoked" : "Active"}</span></td>
+        <td>${!k.revoked ? `<button class="danger" data-revoke-key="${esc(k.id)}">Revoke</button>` : "-"}</td>
+      </tr>`).join("")
+    : '<tr><td colspan="6" style="color:var(--muted);">No scoped API keys created.</td></tr>';
+}
+
+function renderWorkloadsTable(wItems) {
+  $("workloadsCount").textContent = `${wItems.length} items`;
+  $("workloadsBody").innerHTML = wItems.length
+    ? wItems.map((w) => `<tr>
+        <td class="mono">${esc(w.id)}</td>
+        <td><span class="pill ${pillClass(w.phase)}">${esc(w.phase)}</span> <span class="mono">${esc(w.desired || "")}</span></td>
+        <td class="mono">${esc(w.outcome || w.wait_reason || "-")}</td>
+        <td class="mono">${esc(w.created_at)}</td>
+        <td>${w.phase !== "Finished" ? `<button class="danger" data-cancel-workload="${esc(w.id)}">Cancel</button>` : "-"}</td>
+      </tr>`).join("")
+    : '<tr><td colspan="5" style="color:var(--muted);">No workloads found.</td></tr>';
+}
+
+function renderLeasesTable(lItems) {
+  $("leasesCount").textContent = `${lItems.length} items`;
+  $("leasesBody").innerHTML = lItems.length
+    ? lItems.map((l) => `<tr>
+        <td class="mono">${esc(l.id)}</td><td>${esc(l.profile)}</td>
+        <td><span class="pill ${pillClass(l.state)}">${esc(l.state)}</span></td>
+        <td class="mono">${esc(l.expires_at || "-")}</td>
+        <td style="display:flex;gap:6px;">
+          ${l.state === "Requested" ? `<button class="okbtn" data-approve-lease="${esc(l.id)}">Approve</button>` : ""}
+          ${["Requested", "Approved"].includes(l.state) ? `<button class="danger" data-revoke-lease="${esc(l.id)}">Revoke</button>` : "-"}
+        </td>
+      </tr>`).join("")
+    : '<tr><td colspan="5" style="color:var(--muted);">No access leases found.</td></tr>';
+}
+
+function renderEntriesTable(eItems) {
+  $("entriesCount").textContent = `${eItems.length} items`;
+  $("entriesBody").innerHTML = eItems.length
+    ? eItems.map((e) => `<tr><td><span class="pill ${pillClass(e.kind)}">${esc(e.kind)}</span></td><td class="mono">${esc(e.amount_microcredits)}</td><td class="mono">${esc(e.created_at)}</td><td class="mono">${esc(e.workload_id || e.id)}</td><td>${esc(e.reason || "")}</td></tr>`).join("")
+    : '<tr><td colspan="5" style="color:var(--muted);">No ledger entries.</td></tr>';
+}
+
+function renderDepsTable(dItems) {
+  $("depsCount").textContent = `${dItems.length} items`;
+  $("depsBody").innerHTML = dItems.length
+    ? dItems.map((d) => `<tr><td class="mono">${esc(d.id)}</td><td><span class="pill ${pillClass(d.state)}">${esc(d.state)}</span></td><td>${esc(d.plan?.replicas ?? "-")} / ${esc(d.plan?.gpus_per_replica ?? "-")}</td><td class="mono">${esc(d.created_at)}</td></tr>`).join("")
+    : '<tr><td colspan="4" style="color:var(--muted);">No serving deployments.</td></tr>';
+}
+
+// --- Users & IAM Management (v4.1.0) ---
+async function loadUsersDirectory(silent = false) {
+  const tok = getToken();
+  if (!tok) { if (!silent) openLoginModal(); return; }
+  try {
+    const data = await apiReq("GET", "/api/v1/users", tok);
+    const items = data.items || [];
+    $("usersCount").textContent = `${items.length} users`;
+    $("usersBody").innerHTML = items.length
+      ? items.map((u) => `<tr>
+          <td><strong>${esc(u.display_name)}</strong><div class="mono" style="color:var(--muted);">@${esc(u.username)}</div></td>
+          <td class="mono">${esc(u.email || "-")}</td>
+          <td><span class="badge">${esc(u.role)}</span></td>
+          <td class="mono">${esc(u.team_id)}</td>
+          <td><span class="pill ${u.status === "Active" ? "ok" : "bad"}">${esc(u.status)}</span></td>
+          <td class="mono">${esc(u.last_login_at ? u.last_login_at.slice(0, 19).replace("T", " ") : "Never")}</td>
           <td style="display:flex;gap:6px;">
-            ${l.state === "Requested" ? `<button class="okbtn" data-approve-lease="${esc(l.id)}">Approve</button>` : ""}
-            ${["Requested", "Approved"].includes(l.state) ? `<button class="danger" data-revoke-lease="${esc(l.id)}">Revoke</button>` : "-"}
+            <button class="secondary" style="padding:4px 8px;font-size:11px;" data-toggle-user="${esc(u.id)}" data-cur-status="${esc(u.status)}">${u.status === "Active" ? "Suspend" : "Activate"}</button>
+            <button class="danger" data-delete-user="${esc(u.id)}">Delete</button>
           </td>
         </tr>`).join("")
-      : '<tr><td colspan="5" style="color:var(--muted);">No access leases found.</td></tr>';
-
-    const eItems = entries.items || [];
-    $("entriesCount").textContent = `${eItems.length} items`;
-    $("entriesBody").innerHTML = eItems.length
-      ? eItems.map((e) => `<tr><td><span class="pill ${pillClass(e.kind)}">${esc(e.kind)}</span></td><td class="mono">${esc(e.amount_microcredits)}</td><td class="mono">${esc(e.created_at)}</td><td class="mono">${esc(e.workload_id || e.id)}</td><td>${esc(e.reason || "")}</td></tr>`).join("")
-      : '<tr><td colspan="5" style="color:var(--muted);">No ledger entries.</td></tr>';
-
-    const dItems = deps.items || [];
-    $("depsCount").textContent = `${dItems.length} items`;
-    $("depsBody").innerHTML = dItems.length
-      ? dItems.map((d) => `<tr><td class="mono">${esc(d.id)}</td><td><span class="pill ${pillClass(d.state)}">${esc(d.state)}</span></td><td>${esc(d.plan?.replicas ?? "-")} / ${esc(d.plan?.gpus_per_replica ?? "-")}</td><td class="mono">${esc(d.created_at)}</td></tr>`).join("")
-      : '<tr><td colspan="4" style="color:var(--muted);">No serving deployments.</td></tr>';
-
-    $("statusLine").textContent = "Connected and synced with live API.";
-    await loadPublicStatus();
+      : '<tr><td colspan="7" style="color:var(--muted);">No local user accounts yet. Create one above.</td></tr>';
   } catch (err) {
-    $("statusLine").textContent = `Error: ${err.message}`;
+    if (!silent) showToast(err.message, "bad");
   }
 }
 
-async function launchWorkspace() {
-  const tok = $("tokenInput").value.trim();
-  const projectId = $("projectInput").value.trim();
-  if (!tok || !projectId) { $("wsActionMsg").textContent = "Connect with token and Project UUID first."; return; }
+async function createUserAccount() {
+  const tok = getToken();
+  if (!tok) { openLoginModal(); return; }
   try {
-    const ws = await apiReq("POST", "/api/v1/workspaces", tok, {
-      project_id: projectId,
-      ide: $("wsIde").value,
-      gpus: Number($("wsGpus").value || 1),
-      idle_timeout_minutes: Number($("wsIdle").value || 30),
+    const res = await apiReq("POST", "/api/v1/users", tok, {
+      username: $("newUserUsername").value.trim(),
+      display_name: $("newUserDisplayName").value.trim(),
+      email: $("newUserEmail").value.trim(),
+      password: $("newUserPassword").value,
+      role: $("newUserRole").value,
+      team_id: $("newUserTeam").value.trim() || "default",
     });
-    $("wsActionMsg").textContent = `Launched ${ws.ide} (${ws.proxy_url})`;
-    await connectAndLoad();
+    $("newUserUsername").value = "";
+    $("newUserDisplayName").value = "";
+    $("newUserEmail").value = "";
+    $("newUserPassword").value = "";
+    showToast(`Created user @${res.username} (${res.role})`, "ok");
+    await loadUsersDirectory(true);
   } catch (err) {
-    $("wsActionMsg").textContent = `Error: ${err.message}`;
+    showToast(err.message, "bad");
+  }
+}
+
+// --- Smart GPU Allocator Visual Renderer ---
+function renderAllocatorCard(data) {
+  const card = $("v40VisualCard");
+  if (!data) { card.style.display = "none"; return; }
+  const match = data.best_match || data.allocation;
+  if (!match) {
+    card.style.display = "block";
+    card.innerHTML = `<strong>No Eligible GPU Found</strong><div class="page-sub">${esc(data.explanation_ko || data.explanation_en || "Ingest cluster telemetry in Cluster NOC first.")}</div>`;
+    return;
+  }
+  const bd = match.score_breakdown || {};
+  const dims = [
+    ["VRAM Fit", bd.vram_fit ?? 0],
+    ["Compute & HBM", bd.compute_bw ?? 0],
+    ["NVLink / Topology", bd.topology ?? 0],
+    ["Thermal & Health", bd.health_thermal ?? 0],
+    ["Cost Efficiency", bd.cost_efficiency ?? 0],
+  ];
+  card.style.display = "block";
+  card.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <div>
+        <strong>${esc(match.gpu_sku)}</strong> on <span class="mono">${esc(match.node)}</span>
+        (GPU ${esc(JSON.stringify(match.gpu_indices || []))}${match.mig_profile ? ` · MIG ${esc(match.mig_profile)}` : ""})
+      </div>
+      <span class="badge ok">Score ${esc(match.score)} / 100 · ${esc(match.estimated_hourly_microcredits)} µC/hr</span>
+    </div>
+    <div class="page-sub" style="margin-top:4px;">${esc(data.explanation_ko || match.explanation_ko || "")}</div>
+    <div class="score-bars">
+      ${dims.map(([k, v]) => `<div><div style="display:flex;justify-content:space-between;font-size:11px;"><span>${k}</span><strong>${v}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, Math.max(0, v))}%"></div></div></div>`).join("")}
+    </div>
+  `;
+}
+
+// --- Cluster Monitor Heatmap & Sparkline ---
+function renderV34Heatmap(gpus) {
+  const grid = $("v34GpuGrid");
+  grid.innerHTML = "";
+  for (const g of gpus || []) {
+    const tile = document.createElement("div");
+    tile.className = `gpu-tile ${g.health_state || "IdleFree"}`;
+    tile.innerHTML = `
+      <div style="display:flex;justify-content:space-between;font-weight:600;margin-bottom:4px;">
+        <span class="mono">${esc(g.node)}/gpu-${esc(g.gpu_index)}</span>
+        <span class="pill ${g.health_state === "Healthy" ? "ok" : (g.health_state === "CriticalFault" ? "bad" : "warn")}">${esc(g.health_state)}</span>
+      </div>
+      <div style="color:var(--muted);">SM ${esc(g.sm_util_pct)}% · ${esc(g.temp_c)}°C · ${esc(g.power_w)}W</div>
+    `;
+    grid.appendChild(tile);
+  }
+}
+
+function renderV34Sparkline(points) {
+  const svg = $("v34SparklineSvg");
+  if (!svg || !points || points.length === 0) return;
+  const coords = points.map((pt, i) => {
+    const x = points.length === 1 ? 180 : Math.round((i / (points.length - 1)) * 340) + 10;
+    const y = Math.round(50 - (Math.min(100, Math.max(0, Number(pt.avg_sm_util_pct || 0))) / 100) * 44);
+    return `${x},${y}`;
+  }).join(" ");
+  svg.innerHTML = `<polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="${coords}" />`;
+}
+
+async function refreshClusterMonitor() {
+  const ov = await callAndLog("/api/v1/cluster-monitor/overview", "GET", undefined, "v34MonitorLog");
+  if (!ov) return;
+  $("v34ClusterKpi").textContent = `Nodes:${ov.ready_nodes}/${ov.total_nodes} · GPUs:${ov.allocated_gpus}/${ov.total_gpus} · SM:${ov.avg_sm_util_pct}% · ${ov.total_power_kw}kW · Alerts:${ov.active_alerts_count}`;
+  const tok = getToken();
+  const gpus = await apiReq("GET", "/api/v1/cluster-monitor/gpus", tok).catch(() => null);
+  if (gpus && gpus.items) renderV34Heatmap(gpus.items);
+  const hist = await apiReq("GET", "/api/v1/cluster-monitor/history", tok).catch(() => null);
+  if (hist && hist.points) renderV34Sparkline(hist.points);
+}
+
+async function ingestSampleClusterMon() {
+  const res = await callAndLog("/api/v1/cluster-monitor/ingest", "POST", {
+    pending_queue_depth: 2,
+    nodes: [{
+      node: "gpu-h100-01", ready: true, cpu_util_pct: 52, ram_util_pct: 64,
+      gpus: [
+        { gpu_index: 0, gpu_sku: "NVIDIA-H100-80GB", temp_c: 64, power_w: 480, sm_util_pct: 91, vram_used_gib: 68, allocated: true, pod_name: "train-70b-0", team: "nlp" },
+        { gpu_index: 1, gpu_sku: "NVIDIA-H100-80GB", temp_c: 41, power_w: 85, sm_util_pct: 1.5, vram_used_gib: 24, allocated: true, idle_minutes: 45, pod_name: "jupyter-zombie", team: "vision" },
+        { gpu_index: 2, gpu_sku: "NVIDIA-H100-80GB", temp_c: 34, power_w: 65, sm_util_pct: 0, vram_used_gib: 0, allocated: false },
+      ],
+    }],
+  }, "v34MonitorLog");
+  if (res) { showToast("Sample cluster telemetry ingested.", "ok"); await refreshClusterMonitor(); }
+}
+
+function toggleNocLive() {
+  if (nocTimer) {
+    clearInterval(nocTimer); nocTimer = null;
+    $("nocLiveToggleBtn").textContent = "Start Live NOC Auto-Refresh";
+    return;
+  }
+  $("nocLiveToggleBtn").textContent = "Stop Live NOC Auto-Refresh (5s)";
+  refreshClusterMonitor();
+  nocTimer = setInterval(refreshClusterMonitor, 5000);
+}
+
+// --- Copilot Chat (Right Sidebar + Compute Panel) ---
+async function askCopilot(queryText) {
+  const q = (queryText || "").trim();
+  if (!q) return;
+  const feed = $("copilotChatFeed");
+  const uMsg = document.createElement("div");
+  uMsg.className = "chat-msg user";
+  uMsg.textContent = q;
+  feed.appendChild(uMsg);
+  feed.scrollTop = feed.scrollHeight;
+
+  const data = await callAndLog("/api/v1/copilot/query", "POST", { query: q }, "v36UxLog");
+  const bMsg = document.createElement("div");
+  bMsg.className = "chat-msg bot";
+  if (data) {
+    bMsg.innerHTML = `<strong>[${esc(data.intent)}]</strong> ${esc(data.summary || "")}` +
+      (data.suggested_cli ? `<div class="chat-cli">${esc(data.suggested_cli)}</div>` : "");
+  } else {
+    bMsg.textContent = "Sign in first to query the Air-Gapped Copilot.";
+  }
+  feed.appendChild(bMsg);
+  feed.scrollTop = feed.scrollHeight;
+}
+
+// --- Action Handlers ---
+async function previewBlueprint() {
+  const tok = getToken();
+  if (!tok) { $("workloadActionMsg").textContent = "Enter Bearer token first."; openLoginModal(); return; }
+  try {
+    let bpId = $("bpSelect").value;
+    if (!bpId) {
+      const bps = await apiReq("GET", "/api/v1/blueprints", tok);
+      const bpItems = bps.items || [];
+      if (!bpItems.length) { $("workloadActionMsg").textContent = "No blueprints available."; return; }
+      $("bpSelect").innerHTML = bpItems.map((b) => `<option value="${esc(b.id)}">${esc(b.title)}</option>`).join("");
+      bpId = $("bpSelect").value;
+    }
+    const p = await apiReq("POST", `/api/v1/blueprints/${encodeURIComponent(bpId)}/preview`, tok, {});
+    const c = p.cost_comparison;
+    $("workloadActionMsg").textContent = `${p.blueprint.title}: Peak ${c.weekday_peak_microcredits.toLocaleString()} µC vs Off-Peak/Spot ${c.off_peak_spot_microcredits.toLocaleString()} µC (save ${c.savings_pct}%)`;
+    showToast("Blueprint cost preview updated.", "ok");
+  } catch (err) {
+    $("workloadActionMsg").textContent = `Error: ${err.message}`;
+  }
+}
+
+async function createScopedKey() {
+  const tok = getToken();
+  if (!tok) { $("newKeyOut").textContent = "Sign in first."; openLoginModal(); return; }
+  try {
+    const res = await apiReq("POST", "/api/v1/api-keys", tok, {
+      name: $("apiKeyName").value.trim() || "console-key",
+      scopes: [$("apiKeyScope").value],
+      project_id: $("projectInput").value.trim() || null,
+    });
+    $("newKeyOut").textContent = `Copy once: ${res.api_key}`;
+    showToast(`Created scoped key '${res.name}'`, "ok");
+    const keys = await apiReq("GET", "/api/v1/api-keys", tok).catch(() => ({ items: [] }));
+    renderKeysTable(keys.items || []);
+  } catch (err) {
+    $("newKeyOut").textContent = `Error: ${err.message}`;
+    showToast(err.message, "bad");
+  }
+}
+
+async function quoteMig() {
+  const tok = getToken();
+  if (!tok) { $("migQuoteMsg").textContent = "Sign in first."; openLoginModal(); return; }
+  const raw = $("migProfile").value;
+  const payload = { gpu_sku: $("migSku").value, duration_seconds: 3600 };
+  if (raw.startsWith("frac:")) payload.fractional_share = Number(raw.slice(5));
+  else payload.mig_profile = raw;
+  try {
+    const q = await apiReq("POST", "/api/v1/gpu/quote-slice", tok, payload);
+    $("migQuoteMsg").textContent = `1hr estimate: ${q.estimated_microcredits.toLocaleString()} µC (full GPU: ${q.full_gpu_microcredits.toLocaleString()} µC)`;
+  } catch (err) {
+    $("migQuoteMsg").textContent = `Error: ${err.message}`;
   }
 }
 
 async function downloadChargebackCsv() {
-  const tok = $("tokenInput").value.trim();
-  if (!tok) { $("chargebackMsg").textContent = "Enter Bearer token first."; return; }
+  const tok = getToken();
+  if (!tok) { $("chargebackMsg").textContent = "Sign in first."; openLoginModal(); return; }
   const month = $("chargebackMonth").value.trim();
   const url = "/api/v1/billing/report?fmt=csv" + (month ? `&month=${encodeURIComponent(month)}` : "");
   try {
@@ -674,587 +1720,143 @@ async function downloadChargebackCsv() {
   }
 }
 
-async function quoteMig() {
-  const tok = $("tokenInput").value.trim();
-  if (!tok) { $("migQuoteMsg").textContent = "Enter Bearer token first."; return; }
-  const raw = $("migProfile").value;
-  const payload = { gpu_sku: $("migSku").value, duration_seconds: 3600 };
-  if (raw.startsWith("frac:")) payload.fractional_share = Number(raw.slice(5));
-  else payload.mig_profile = raw;
+async function launchWorkspace() {
+  const tok = getToken();
+  const projectId = $("projectInput").value.trim() || "default";
+  if (!tok) { openLoginModal(); return; }
   try {
-    const q = await apiReq("POST", "/api/v1/gpu/quote-slice", tok, payload);
-    $("migQuoteMsg").textContent = `1hr estimate: ${q.estimated_microcredits.toLocaleString()} uC (full GPU: ${q.full_gpu_microcredits.toLocaleString()} uC)`;
-  } catch (err) {
-    $("migQuoteMsg").textContent = `Error: ${err.message}`;
-  }
-}
-
-async function createScopedKey() {
-  const tok = $("tokenInput").value.trim();
-  if (!tok) { $("newKeyOut").textContent = "Enter Bearer token or ops:admin API key first."; return; }
-  try {
-    const res = await apiReq("POST", "/api/v1/api-keys", tok, {
-      name: $("apiKeyName").value.trim() || "console-key",
-      scopes: [$("apiKeyScope").value],
-      project_id: $("projectInput").value.trim() || null,
+    const ws = await apiReq("POST", "/api/v1/workspaces", tok, {
+      project_id: projectId, ide: $("wsIde").value,
+      gpus: Number($("wsGpus").value || 1), idle_timeout_minutes: Number($("wsIdle").value || 30),
     });
-    $("newKeyOut").textContent = `Copy once: ${res.api_key}`;
-    const keys = await apiReq("GET", "/api/v1/api-keys", tok).catch(() => ({ items: [] }));
-    const keyItems = keys.items || [];
-    $("keysCount").textContent = `${keyItems.length} keys`;
-    $("keysBody").innerHTML = keyItems.length
-      ? keyItems.map((k) => `<tr>
-          <td>${esc(k.name)}</td><td class="mono">${esc(k.prefix)}...</td><td class="mono">${esc((k.scopes || []).join(","))}</td>
-          <td class="mono">${esc(k.expires_at)}</td><td><span class="pill ${k.revoked ? "bad" : "ok"}">${k.revoked ? "Revoked" : "Active"}</span></td>
-          <td>${!k.revoked ? `<button class="danger" data-revoke-key="${esc(k.id)}">Revoke</button>` : "-"}</td>
-        </tr>`).join("")
-      : '<tr><td colspan="6" style="color:var(--muted);">No scoped API keys created.</td></tr>';
+    $("wsActionMsg").textContent = `Launched ${ws.ide} (${ws.proxy_url})`;
+    showToast(`Launched ${ws.ide} workspace`, "ok");
+    const wsData = await apiReq("GET", "/api/v1/workspaces", tok).catch(() => ({ items: [] }));
+    renderWorkspacesTable(wsData);
   } catch (err) {
-    $("newKeyOut").textContent = `Error: ${err.message}`;
-  }
-}
-
-async function previewBlueprint() {
-  const tok = $("tokenInput").value.trim();
-  if (!tok) { $("workloadActionMsg").textContent = "Enter Bearer token first."; return; }
-  try {
-    let bpId = $("bpSelect").value;
-    if (!bpId) {
-      const bps = await apiReq("GET", "/api/v1/blueprints", tok);
-      const bpItems = bps.items || [];
-      if (!bpItems.length) { $("workloadActionMsg").textContent = "No blueprints available."; return; }
-      $("bpSelect").innerHTML = bpItems.map((b) => `<option value="${esc(b.id)}">${esc(b.title)}</option>`).join("");
-      bpId = $("bpSelect").value;
-    }
-    const p = await apiReq("POST", `/api/v1/blueprints/${encodeURIComponent(bpId)}/preview`, tok, {});
-    const c = p.cost_comparison;
-    $("workloadActionMsg").textContent = `${p.blueprint.title}: Peak ${c.weekday_peak_microcredits.toLocaleString()} uC vs Off-Peak/Spot ${c.off_peak_spot_microcredits.toLocaleString()} uC (save ${c.savings_pct}%)`;
-  } catch (err) {
-    $("workloadActionMsg").textContent = `Error: ${err.message}`;
+    $("wsActionMsg").textContent = `Error: ${err.message}`;
   }
 }
 
 async function loadAuditChain() {
-  const tok = $("tokenInput").value.trim();
-  if (!tok) { $("statusLine").textContent = "Enter operator Bearer token first."; return; }
+  const tok = getToken();
+  if (!tok) { openLoginModal(); return; }
   try {
     const audit = await apiReq("GET", "/api/v1/audit/export?limit=25", tok);
-    $("auditHeadText").textContent = `head=${String(audit.chain_head_sha256 || "").slice(0, 16)}...`;
+    $("auditHeadText").textContent = `head=${String(audit.chain_head_sha256 || "").slice(0, 16)}…`;
     $("auditCountText").textContent = `${audit.count} hash-chained records verified`;
     const recs = (audit.records || []).slice(-25).reverse();
     $("auditBody").innerHTML = recs.length
-      ? recs.map((r) => `<tr><td><span class="pill ok">${esc(r.event.action)}</span></td><td class="mono">${esc(r.event.actor_id)}</td><td class="mono">${esc(r.event.target_id)}</td><td class="mono">${esc(r.event.created_at)}</td><td class="mono">${esc(r.event_hash.slice(0, 16))}...</td></tr>`).join("")
+      ? recs.map((r) => `<tr><td><span class="pill ok">${esc(r.event.action)}</span></td><td class="mono">${esc(r.event.actor_id)}</td><td class="mono">${esc(r.event.target_id)}</td><td class="mono">${esc(r.event.created_at)}</td><td class="mono">${esc(r.event_hash.slice(0, 16))}…</td></tr>`).join("")
       : '<tr><td colspan="5" style="color:var(--muted);">No audit records yet.</td></tr>';
   } catch (err) {
     $("auditCountText").textContent = `Error: ${err.message}`;
   }
 }
 
-async function submitWorkload() {
-  const tok = $("tokenInput").value.trim();
-  const projectId = $("projectInput").value.trim();
-  if (!tok || !projectId) { $("statusLine").textContent = "Connect with token and Project UUID first."; return; }
-  try {
-    const res = await apiReq("POST", "/api/v1/workloads", tok, { project_id: projectId }, "ui-submit");
-    $("workloadActionMsg").textContent = `Submitted workload ${res.workload_id || res.id || "ok"}`;
-    await connectAndLoad();
-  } catch (err) {
-    $("workloadActionMsg").textContent = `Submit error: ${err.message}`;
-  }
-}
-
-async function requestLease() {
-  const tok = $("tokenInput").value.trim();
-  const projectId = $("projectInput").value.trim();
-  if (!tok || !projectId) { $("statusLine").textContent = "Connect with token and Project UUID first."; return; }
-  try {
-    await apiReq(
-      "POST",
-      "/api/v1/access-leases",
-      tok,
-      {
-        project_id: projectId,
-        profile: $("leaseProfile").value,
-        ttl_seconds: Number($("leaseTtl").value || 300),
-        reason: $("leaseReason").value.trim() || "ui-request",
-      },
-      "ui-lease-req",
-    );
-    await connectAndLoad();
-  } catch (err) {
-    $("statusLine").textContent = `Lease request error: ${err.message}`;
-  }
-}
-
-document.addEventListener("click", async (ev) => {
-  const btn = ev.target.closest("button");
-  if (!btn) return;
-  const tok = $("tokenInput").value.trim();
-  if (!tok) return;
-  try {
-    if (btn.dataset.cancelWorkload) {
-      await apiReq("POST", `/api/v1/workloads/${encodeURIComponent(btn.dataset.cancelWorkload)}/cancel`, tok, { reason: "cancelled-from-ui" }, "ui-cancel");
-      await connectAndLoad();
-    } else if (btn.dataset.approveLease) {
-      await apiReq("POST", `/api/v1/access-leases/${encodeURIComponent(btn.dataset.approveLease)}/approve`, tok, { reason: "approved-from-ui" }, "ui-approve");
-      await connectAndLoad();
-    } else if (btn.dataset.revokeLease) {
-      await apiReq("POST", `/api/v1/access-leases/${encodeURIComponent(btn.dataset.revokeLease)}/revoke`, tok, { reason: "revoked-from-ui" }, "ui-revoke");
-      await connectAndLoad();
-    } else if (btn.dataset.stopWs) {
-      await apiReq("POST", `/api/v1/workspaces/${encodeURIComponent(btn.dataset.stopWs)}/stop`, tok);
-      await connectAndLoad();
-    } else if (btn.dataset.revokeKey) {
-      await apiReq("POST", `/api/v1/api-keys/${encodeURIComponent(btn.dataset.revokeKey)}/revoke`, tok);
-      await connectAndLoad();
-    }
-  } catch (err) {
-    $("statusLine").textContent = `Action error: ${err.message}`;
-  }
-});
-
 async function toggleSse() {
   if (sseAbort) {
-    sseAbort.abort();
-    sseAbort = null;
-    $("sseToggleBtn").textContent = "Start Live SSE";
+    sseAbort.abort(); sseAbort = null;
     $("sseBadge").textContent = "SSE: stopped";
+    $("sseToggleBtn").textContent = "● Live SSE";
     return;
   }
-  const tok = $("tokenInput").value.trim();
-  if (!tok) { $("statusLine").textContent = "Enter Bearer token before starting SSE."; return; }
-  const projectId = $("projectInput").value.trim();
-  const url = `/api/v1/events/stream?interval_s=3&max_events=100` + (projectId ? `&project_id=${encodeURIComponent(projectId)}` : "");
+  const tok = getToken();
+  if (!tok) { openLoginModal(); return; }
   sseAbort = new AbortController();
-  $("sseToggleBtn").textContent = "Stop Live SSE";
-  $("sseBadge").textContent = "SSE: streaming";
-  $("sseLog").textContent = "";
+  $("sseBadge").textContent = "SSE: connecting…";
+  $("sseToggleBtn").textContent = "■ Stop SSE";
+  const proj = $("projectInput").value.trim();
+  const url = "/api/v1/events/stream?interval_s=3&max_events=60" + (proj ? `&project_id=${encodeURIComponent(proj)}` : "");
   try {
     const res = await fetch(url, { headers: { Authorization: "Bearer " + tok }, signal: sseAbort.signal });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    $("sseBadge").textContent = "SSE: live";
     const reader = res.body.getReader();
-    const decoder = new TextDecoder();
+    const dec = new TextDecoder();
     let buf = "";
     while (true) {
       const { value, done } = await reader.read();
       if (done) break;
-      buf += decoder.decode(value, { stream: true });
-      const frames = buf.split("\\n\\n");
-      buf = frames.pop() || "";
+      buf += dec.decode(value, { stream: true });
+      const frames = buf.split("\\n\\n"); buf = frames.pop() || "";
       for (const frame of frames) {
-        const dataLine = frame.split("\\n").find((l) => l.startsWith("data: "));
-        if (!dataLine) continue;
-        const ev = JSON.parse(dataLine.slice(6));
+        const line = frame.split("\\n").find((l) => l.startsWith("data: "));
+        if (!line) continue;
+        const ev = JSON.parse(line.slice(6));
         sseEvents += 1;
         $("sseCount").textContent = `${sseEvents} events`;
         if (ev.metrics) updateKpis(ev.metrics);
-        $("sseLog").textContent = `[#${ev.seq}] ${new Date(ev.timestamp * 1000).toLocaleTimeString()} active_gpu=${ev.metrics?.active_reservations} charged=${ev.metrics?.charged_microcredits} unknown_holds=${ev.metrics?.unknown_holds}\\n` + $("sseLog").textContent;
+        $("sseLog").textContent = `[#${ev.seq}] active=${ev.metrics?.active_reservations} settled=${ev.metrics?.settled_groups} charged=${ev.metrics?.charged_microcredits}uC\\n` + $("sseLog").textContent.slice(0, 2000);
       }
     }
   } catch (err) {
-    if (err.name !== "AbortError") $("statusLine").textContent = `SSE error: ${err.message}`;
+    if (err.name !== "AbortError") $("sseLog").textContent = `SSE error: ${err.message}`;
   } finally {
     sseAbort = null;
-    $("sseToggleBtn").textContent = "Start Live SSE";
     $("sseBadge").textContent = "SSE: idle";
+    $("sseToggleBtn").textContent = "● Live SSE";
   }
 }
 
-async function bookCalendarSlot() {
-  const tok = $("tokenInput").value.trim();
-  if (!tok) { $("v2PanelLog").textContent = "Connect with Bearer token first."; return; }
-  const start = new Date(Date.now() + 3600000).toISOString();
-  const end = new Date(Date.now() + 10800000).toISOString();
-  const res = await fetch("/api/v1/reservations/calendar", {
-    method: "POST",
-    headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      title: $("calTitle").value.trim() || "Scheduled GPU Run",
-      gpu_sku: $("calSku").value,
-      gpu_count: parseInt($("calGpus").value || "2", 10),
-      start_at: start,
-      end_at: end,
-      project_id: $("projectInput").value.trim() || "default",
-    }),
-  });
-  const data = await res.json();
-  $("v2PanelLog").textContent = JSON.stringify(data, null, 2);
-}
-
-async function loadArtifactRegistry() {
-  const tok = $("tokenInput").value.trim();
-  if (!tok) { $("v2PanelLog").textContent = "Connect with Bearer token first."; return; }
-  const res = await fetch("/api/v1/artifacts", { headers: { Authorization: "Bearer " + tok } });
-  const data = await res.json();
-  $("v2PanelLog").textContent = JSON.stringify(data, null, 2);
-}
-
-async function scanAnomalies() {
-  const tok = $("tokenInput").value.trim();
-  if (!tok) { $("v2PanelLog").textContent = "Connect with Bearer token first."; return; }
-  const res = await fetch("/api/v1/telemetry/evaluate-anomalies", {
-    method: "POST",
-    headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json" },
-    body: JSON.stringify({}),
-  });
-  const data = await res.json();
-  $("v2PanelLog").textContent = JSON.stringify(data, null, 2);
-}
-
-async function v3ApiCall(path, method, payload) {
-  const tok = $("tokenInput").value.trim();
-  if (!tok) { $("v3ControlLog").textContent = "Connect with Bearer token first."; return null; }
-  const opts = { method, headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json" } };
-  if (payload !== undefined) opts.body = JSON.stringify(payload);
-  const res = await fetch(path, opts);
-  const data = await res.json();
-  $("v3ControlLog").textContent = JSON.stringify(data, null, 2);
-  return data;
-}
-
-async function runPlan3d() {
-  await v3ApiCall("/api/v1/training/plan-3d-parallel", "POST", {
-    model_params_b: parseFloat($("v3ParamsB").value || "70"),
-    nodes: parseInt($("v3Nodes").value || "2", 10),
-    gpus_per_node: 8,
-    gpu_sku: $("v3Sku").value,
-  });
-}
-
-async function runPlanGrpo() {
-  await v3ApiCall("/api/v1/ai-workloads/grpo-plan", "POST", {
-    actor_params_b: parseFloat($("v3ParamsB").value || "70"),
-    total_gpus: parseInt($("v3Nodes").value || "2", 10) * 8,
-    gpu_sku: $("v3Sku").value,
-    colocated_sleep_wake: true,
-  });
-}
-
-async function runSimSched() {
-  await v3ApiCall("/api/v1/scheduler/simulate", "POST", {
-    algorithms: ["fifo", "priority", "easy_backfill", "tiresias_las", "deadline_edf", "heterogeneity_affinity"],
-    cluster_nodes: [{ node: "gpu-node-01", total_gpus: 8, free_gpus: 4 }],
-  });
-}
-
-async function loadPartitionsHeatmap() {
-  const data = await v3ApiCall("/api/v1/scheduler/partitions", "GET");
-  if (!data || !data.items) return;
-  const box = $("v3GpuHeatmap");
-  box.innerHTML = "";
-  for (const p of data.items) {
-    const card = document.createElement("div");
-    card.style.cssText = "padding:8px 12px;border:1px solid #334155;border-radius:8px;background:#0f172a;font-size:12px;";
-    card.textContent = `${p.name} · alg=${p.algorithm} · max=${p.max_gpus}GPU · scope=${p.preemption_scope}`;
-    box.appendChild(card);
-  }
-}
-
-async function runEvalIam() {
-  await v3ApiCall("/api/v1/iam/evaluate", "POST", {
-    principals: [$("iamPrincipal").value.trim() || "user:alice"],
-    extra_roles: [$("iamRole").value],
-    action: $("iamAction").value.trim() || "jobs:submit",
-    resource: "*",
-    context: { gpus: 2, priority_tier: "normal" },
-  });
-}
-
-async function runApproveJob() {
-  const jid = $("approveJobId").value.trim();
-  if (!jid) { $("v3ControlLog").textContent = "Enter a PendingApproval job_id first."; return; }
-  await v3ApiCall(`/api/v1/scheduler/jobs/${encodeURIComponent(jid)}/approval`, "POST", { approved: true, note: "Approved via v3.0 /ui Inbox" });
-}
-
-async function v31ApiCall(path, method, payload) {
-  const tok = $("tokenInput").value.trim();
-  if (!tok) { $("v31DxLog").textContent = "Connect with Bearer token first."; return null; }
-  const opts = { method, headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json" } };
-  if (payload !== undefined) opts.body = JSON.stringify(payload);
-  const res = await fetch(path, opts);
-  const data = await res.json();
-  $("v31DxLog").textContent = JSON.stringify(data, null, 2);
-  return data;
-}
-
-async function runHfDeploy() {
-  await v31ApiCall("/api/v1/quick/deploy-model", "POST", {
-    model_ref: $("hfDeployRef").value.trim() || "hf://Qwen/Qwen2.5-72B-Instruct",
-    gpu_sku: $("v3Sku").value,
-  });
-}
-
-async function runPgAnthropic() {
-  await v31ApiCall("/v1/messages", "POST", {
-    model: $("pgModel").value.trim() || "qwen2.5-72b-instruct",
-    max_tokens: 128,
-    messages: [{ role: "user", content: $("pgPrompt").value.trim() || "Hello" }],
-  });
-}
-
-async function runPgRerank() {
-  await v31ApiCall("/v1/rerank", "POST", {
-    model: "bge-reranker-v2-m3",
-    query: $("pgPrompt").value.trim() || "H100 utilization",
-    documents: ["H100 cluster average GPU utilization is 87%.", "Cafeteria menu for Friday."],
-    top_n: 2,
-  });
-}
-
-async function runDiagSample() {
-  await v31ApiCall("/api/v1/diagnostics/analyze-failure", "POST", {
-    job_id: "sample-train-job",
-    exit_code: 137,
-    log_lines: ["RuntimeError: CUDA out of memory. Tried to allocate 2.00 GiB"],
-  });
-}
-
-async function v32ApiCall(path, method, payload) {
-  const tok = $("tokenInput").value.trim();
-  if (!tok) { $("v32GovLog").textContent = "Connect with Bearer token first."; return null; }
-  const opts = { method, headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json" } };
-  if (payload !== undefined) opts.body = JSON.stringify(payload);
-  const res = await fetch(path, opts);
-  const data = await res.json();
-  $("v32GovLog").textContent = JSON.stringify(data, null, 2);
-  return data;
-}
-
-async function runCalcRoi() {
-  await v32ApiCall("/api/v1/capacity/roi-plan", "POST", {
-    gpu_sku: $("v3Sku").value,
-    gpu_count: parseInt($("roiGpus").value || "8", 10),
-    expected_utilization_pct: parseFloat($("roiUtil").value || "75"),
-  });
-}
-
-async function runEvalTool() {
-  await v32ApiCall("/api/v1/guardrails/tools/evaluate", "POST", {
-    tool_name: $("toolCheckName").value.trim() || "deploy_production",
-    arguments: { target: "prod-cluster" },
-  });
-}
-
-async function runExportDr() {
-  await v32ApiCall("/api/v1/dr/export", "POST", {});
-}
-
-async function v34ApiCall(path, method, payload) {
-  const tok = $("tokenInput").value.trim();
-  if (!tok) { $("v34MonitorLog").textContent = "Connect with Bearer token first."; return null; }
-  const opts = { method, headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json" } };
-  if (payload !== undefined) opts.body = JSON.stringify(payload);
-  const res = await fetch(path, opts);
-  const data = await res.json();
-  $("v34MonitorLog").textContent = JSON.stringify(data, null, 2);
-  return data;
-}
-
-function renderV34Heatmap(gpus) {
-  const grid = $("v34GpuGrid");
-  grid.innerHTML = "";
-  const colors = { Healthy: "#064e3b", IdleWarning: "#78350f", ThermalWarning: "#7c2d12", CriticalFault: "#7f1d1d", IdleFree: "#1e293b" };
-  for (const g of gpus || []) {
-    const card = document.createElement("div");
-    const bg = colors[g.health_state] || "#1e293b";
-    card.style.cssText = `padding:8px 10px;border:1px solid #334155;border-radius:8px;background:${bg};font-size:12px;`;
-    card.textContent = `${g.node}/gpu-${g.gpu_index} [${g.health_state}] SM:${g.sm_util_pct}% ${g.temp_c}C ${g.power_w}W`;
-    grid.appendChild(card);
-  }
-}
-
-function renderV34Sparkline(points) {
-  const svg = $("v34SparklineSvg");
-  if (!svg || !points || points.length === 0) return;
-  const coords = points.map((pt, i) => {
-    const x = points.length === 1 ? 180 : Math.round((i / (points.length - 1)) * 340) + 10;
-    const y = Math.round(50 - (Math.min(100, Math.max(0, Number(pt.avg_sm_util_pct || 0))) / 100) * 44);
-    return `${x},${y}`;
-  }).join(" ");
-  svg.innerHTML = `<polyline fill="none" stroke="#38bdf8" stroke-width="2" points="${coords}" />`;
-}
-
-async function refreshClusterMonitor() {
-  const ov = await v34ApiCall("/api/v1/cluster-monitor/overview", "GET");
-  if (!ov) return;
-  $("v34ClusterKpi").textContent = `Nodes:${ov.ready_nodes}/${ov.total_nodes} · GPUs:${ov.allocated_gpus}/${ov.total_gpus} · SM:${ov.avg_sm_util_pct}% · ${ov.total_power_kw}kW · Alerts:${ov.active_alerts_count}`;
-  const gpus = await v34ApiCall("/api/v1/cluster-monitor/gpus", "GET");
-  if (gpus && gpus.items) renderV34Heatmap(gpus.items);
-  const hist = await v34ApiCall("/api/v1/cluster-monitor/history", "GET");
-  if (hist && hist.points) renderV34Sparkline(hist.points);
-}
-
-async function ingestSampleClusterMon() {
-  await v34ApiCall("/api/v1/cluster-monitor/ingest", "POST", {
-    pending_queue_depth: 2,
-    nodes: [
-      {
-        node: "gpu-h100-01", ready: true, cpu_util_pct: 52, ram_util_pct: 64,
-        gpus: [
-          { gpu_index: 0, gpu_sku: "NVIDIA-H100-80GB", temp_c: 64, power_w: 480, sm_util_pct: 91, vram_used_gib: 68, allocated: true, pod_name: "train-70b-0", team: "nlp" },
-          { gpu_index: 1, gpu_sku: "NVIDIA-H100-80GB", temp_c: 41, power_w: 85, sm_util_pct: 1.5, vram_used_gib: 24, allocated: true, idle_minutes: 45, pod_name: "jupyter-zombie", team: "vision" },
-          { gpu_index: 2, gpu_sku: "NVIDIA-H100-80GB", temp_c: 34, power_w: 65, sm_util_pct: 0, vram_used_gib: 0, allocated: false },
-        ],
-      },
-    ],
-  });
-  await refreshClusterMonitor();
-}
-
-async function loadIdleRadar() { await v34ApiCall("/api/v1/cluster-monitor/idle-radar", "GET"); }
-async function loadClusterAlerts() { await v34ApiCall("/api/v1/cluster-monitor/alerts", "GET"); }
-
-let nocTimer = null;
-function toggleNocLive() {
-  if (nocTimer) {
-    clearInterval(nocTimer);
-    nocTimer = null;
-    $("nocLiveToggleBtn").textContent = "Start Live NOC Auto-Refresh";
-    return;
-  }
-  $("nocLiveToggleBtn").textContent = "Stop Live NOC Auto-Refresh (5s)";
-  refreshClusterMonitor();
-  nocTimer = setInterval(refreshClusterMonitor, 5000);
-}
-
-async function v35ApiCall(path, method, payload) {
-  const tok = $("tokenInput").value.trim();
-  if (!tok) { $("v35OpsLog").textContent = "Connect with Bearer token first."; return null; }
-  const opts = { method, headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json" } };
-  if (payload !== undefined) opts.body = JSON.stringify(payload);
-  const res = await fetch(path, opts);
-  const data = await res.json();
-  $("v35OpsLog").textContent = JSON.stringify(data, null, 2);
-  return data;
-}
-
-async function runIdleReaper() { await v35ApiCall("/api/v1/cluster-monitor/reap-idle", "POST", { force: true, dry_run: true }); }
-async function runDailyDigest() { await v35ApiCall("/api/v1/cluster-monitor/daily-digest", "POST", { dispatch: false }); }
-async function runMigrateSlurm() {
-  await v35ApiCall("/api/v1/migrate/slurm", "POST", {
-    script_text: "#!/bin/bash\\n#SBATCH --job-name=llama3-sft\\n#SBATCH --partition=gpu\\n#SBATCH --nodes=2\\n#SBATCH --gres=gpu:h100:4\\n#SBATCH --time=06:00:00\\nsrun torchrun train.py --epochs 3",
-  });
-}
-async function runEvalAb() {
-  await v35ApiCall("/api/v1/evals/runs", "POST", {
-    name: "ui-ab-eval",
-    candidates: [
-      { name: "base-8b", model: "llama-3-8b", cost_per_1k_microcredits: 60 },
-      { name: "ft-72b", model: "qwen2.5-72b-instruct:lora", cost_per_1k_microcredits: 180 },
-    ],
-    cases: [
-      { id: "c1", prompt: "Return GPU status JSON", expected: "ok", expect_json: true },
-      { id: "c2", prompt: "Explain DRA scheduling", expected: "DRA scheduling", required_keywords: ["dra"] },
-    ],
-  });
-}
-
-$("oidcLoginBtn").addEventListener("click", startOidcLogin);
-$("connectBtn").addEventListener("click", connectAndLoad);
-$("refreshMetricsBtn").addEventListener("click", loadPublicStatus);
-$("launchWsBtn").addEventListener("click", launchWorkspace);
-$("downloadCsvBtn").addEventListener("click", downloadChargebackCsv);
-$("quoteMigBtn").addEventListener("click", quoteMig);
-$("createKeyBtn").addEventListener("click", createScopedKey);
-$("previewBpBtn").addEventListener("click", previewBlueprint);
-$("bookCalBtn").addEventListener("click", bookCalendarSlot);
-$("refreshArtifactsBtn").addEventListener("click", loadArtifactRegistry);
-$("scanAnomaliesBtn").addEventListener("click", scanAnomalies);
-$("plan3dBtn").addEventListener("click", runPlan3d);
-$("planGrpoBtn").addEventListener("click", runPlanGrpo);
-$("simSchedBtn").addEventListener("click", runSimSched);
-$("loadPartitionsBtn").addEventListener("click", loadPartitionsHeatmap);
-$("evalIamBtn").addEventListener("click", runEvalIam);
-$("approveJobBtn").addEventListener("click", runApproveJob);
-$("hfDeployBtn").addEventListener("click", runHfDeploy);
-$("pgAnthropicBtn").addEventListener("click", runPgAnthropic);
-$("pgRerankBtn").addEventListener("click", runPgRerank);
-$("diagOomBtn").addEventListener("click", runDiagSample);
-$("calcRoiBtn").addEventListener("click", runCalcRoi);
-$("evalToolBtn").addEventListener("click", runEvalTool);
-$("exportDrBtn").addEventListener("click", runExportDr);
-$("refreshClusterMonBtn").addEventListener("click", refreshClusterMonitor);
-$("sampleClusterMonBtn").addEventListener("click", ingestSampleClusterMon);
-$("loadIdleRadarBtn").addEventListener("click", loadIdleRadar);
-$("loadAlertsBtn").addEventListener("click", loadClusterAlerts);
-$("nocLiveToggleBtn").addEventListener("click", toggleNocLive);
-$("reapIdleBtn").addEventListener("click", runIdleReaper);
-$("dailyDigestBtn").addEventListener("click", runDailyDigest);
-$("migrateSlurmBtn").addEventListener("click", runMigrateSlurm);
-$("runEvalAbBtn").addEventListener("click", runEvalAb);
-
-// --- v3.6 Everyday UX: Role Tabs, Ctrl+K Command Palette, KO/EN Toggle & Copilot/Advisor/Onboarding ---
+// --- Command Palette & i18n ---
 const I18N = {
   en: {
     title: "Kube GPU Cloud Console",
-    status: "All-in-One GPU Console: Role Tabs, Ctrl+K Palette, Air-Gapped Copilot, Live NOC, Workspaces, LLMOps & FinOps.",
-    tabs: { all: "All Panels", noc: "Live NOC & Auto-Reaper", researcher: "Researcher Studio", llm: "LLM & Eval Lab", finops: "Scheduler & FinOps", admin: "Admin & Security" },
+    langBtn: "한국어",
+    search: "Search pages, resources, or ask Copilot…",
+    grp_platform: "Platform", grp_ai: "AI & Scheduling", grp_ops: "Operations & Cost", grp_admin: "Administration",
+    nav_overview: "Overview", nav_compute: "Smart GPU & Jobs", nav_workspaces: "Workspaces & Apps",
+    nav_llm: "LLM & Eval Lab", nav_scheduler: "Scheduler & Calendar", nav_noc: "Cluster NOC & Ops",
+    nav_finops: "FinOps & Billing", nav_iam: "Users, Teams & IAM", hdr_overview: "Cluster Overview",
   },
   ko: {
     title: "Kube GPU Cloud 통합 콘솔",
-    status: "올인원 GPU 클라우드 콘솔: 역할별 탭 · Ctrl+K 빠른 검색 · 폐쇄망 코파일럿 · 실시간 NOC 관제 · 연구자/LLMOps/FinOps",
-    tabs: { all: "전체 보기", noc: "실시간 NOC 관제", researcher: "연구자 스튜디오", llm: "LLM & Eval 랩", finops: "스케줄러 & FinOps", admin: "운영 & 보안" },
+    langBtn: "EN",
+    search: "페이지·리소스 검색 또는 코파일럿에게 바로 질문…",
+    grp_platform: "플랫폼", grp_ai: "AI · 스케줄링", grp_ops: "관제 · 비용", grp_admin: "관리 · 보안",
+    nav_overview: "개요 대시보드", nav_compute: "스마트 GPU & 작업", nav_workspaces: "워크스페이스 & 앱",
+    nav_llm: "LLM & Eval 랩", nav_scheduler: "스케줄러 & 예약", nav_noc: "클러스터 NOC 관제",
+    nav_finops: "FinOps & 정산", nav_iam: "사용자 · 팀 · 권한(IAM)", hdr_overview: "클러스터 개요 대시보드",
   },
 };
-let curLang = "en";
+
 function toggleLanguage() {
   curLang = curLang === "en" ? "ko" : "en";
   const t = I18N[curLang];
   $("consoleTitle").textContent = t.title;
-  $("statusLine").textContent = t.status;
-  document.querySelectorAll("#roleTabBar .tabbtn").forEach((btn) => {
-    const k = btn.getAttribute("data-tab");
-    if (k && t.tabs[k]) btn.textContent = t.tabs[k];
+  $("langToggleBtn").textContent = t.langBtn;
+  $("searchPlaceholder").textContent = t.search;
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const k = el.getAttribute("data-i18n");
+    if (k && t[k]) el.textContent = t[k];
   });
-}
-
-function sectionTabs(sec) {
-  const id = sec.id || "";
-  const txt = (sec.querySelector("h2")?.textContent || "").toLowerCase();
-  if (id === "v35OpsMigration") return ["noc", "researcher"];
-  if (id === "v34ClusterMonitor" || txt.includes("sse")) return ["noc"];
-  if (id === "v36EverydayUx" || id === "v40SmartAllocator" || txt.includes("workspace") || txt.includes("blueprint") || txt.includes("calendar") || txt.includes("artifact")) return ["researcher"];
-  if (id === "v31Playground" || txt.includes("openai") || txt.includes("eval")) return ["llm"];
-  if (id === "v3ControlCenter" || txt.includes("credit") || txt.includes("mig") || txt.includes("roi")) return ["finops"];
-  return ["admin"];
-}
-
-function applyRoleTab(tab) {
-  document.querySelectorAll("#roleTabBar .tabbtn").forEach((b) => {
-    b.classList.toggle("active", b.getAttribute("data-tab") === tab);
-  });
-  document.querySelectorAll("main > section").forEach((sec) => {
-    sec.style.display = (tab === "all" || sectionTabs(sec).includes(tab)) ? "" : "none";
-  });
+  $("pageBreadcrumb").textContent = PAGE_TITLES[activePage][curLang];
 }
 
 function renderPaletteItems(filterText) {
   const list = $("cmdPaletteList");
   list.innerHTML = "";
   const q = (filterText || "").trim().toLowerCase();
-  const sections = Array.from(document.querySelectorAll("main > section"));
-  for (const sec of sections) {
-    const label = (sec.querySelector("h2 span")?.textContent || sec.id || "Section").trim();
-    if (!q || label.toLowerCase().includes(q)) {
+  for (const [pageId, labels] of Object.entries(PAGE_TITLES)) {
+    const label = `${labels.en} · ${labels.ko}`;
+    if (!q || label.toLowerCase().includes(q) || pageId.includes(q)) {
       const item = document.createElement("div");
       item.className = "pal-item";
-      item.innerHTML = `<span>${label}</span><span class="mono" style="color:var(--muted);">Jump</span>`;
-      item.addEventListener("click", () => {
-        applyRoleTab("all");
-        closePalette();
-        sec.scrollIntoView({ behavior: "smooth", block: "start" });
-      });
+      item.innerHTML = `<span>${esc(label)}</span><span class="mono" style="color:var(--muted);">Open</span>`;
+      item.addEventListener("click", () => { closePalette(); navigateTo(pageId); });
       list.appendChild(item);
     }
   }
   if (q) {
     const askItem = document.createElement("div");
     askItem.className = "pal-item";
-    askItem.innerHTML = `<span>Ask Air-Gapped Copilot: "${filterText}"</span><span class="mono" style="color:var(--ok);">Enter</span>`;
+    askItem.innerHTML = `<span>🤖 Ask Air-Gapped Copilot: "${esc(filterText)}"</span><span class="mono" style="color:var(--ok);">Enter</span>`;
     askItem.addEventListener("click", () => {
-      $("copilotQueryInput").value = filterText;
       closePalette();
-      runAskCopilot();
+      $("rightSidebar").classList.remove("collapsed");
+      switchRightTab("copilot");
+      askCopilot(filterText);
     });
     list.appendChild(askItem);
   }
@@ -1268,100 +1870,231 @@ function openPalette() {
 }
 function closePalette() { $("cmdPaletteOverlay").style.display = "none"; }
 
-async function v36ApiCall(path, method, payload) {
-  const tok = $("tokenInput").value.trim();
-  if (!tok) { $("v36UxLog").textContent = "Connect with Bearer token first."; return null; }
-  const opts = { method, headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json" } };
-  if (payload !== undefined) opts.body = JSON.stringify(payload);
-  const res = await fetch(path, opts);
-  const data = await res.json();
-  $("v36UxLog").textContent = JSON.stringify(data, null, 2);
-  return data;
+function switchRightTab(tab) {
+  document.querySelectorAll(".rtab").forEach((b) => b.classList.toggle("active", b.getAttribute("data-rtab") === tab));
+  document.querySelectorAll(".right-pane").forEach((p) => p.classList.toggle("active", p.id === "rtab-" + tab));
 }
-async function runAskCopilot() { await v36ApiCall("/api/v1/copilot/query", "POST", { query: $("copilotQueryInput").value || "클러스터 상태" }); }
-async function runEstimatePlan() { await v36ApiCall("/api/v1/advisor/submit-plan", "POST", { gpu_sku: "NVIDIA-H100-80GB", gpus: 4, duration_hours: 6 }); }
-async function runBootstrapTeam() { await v36ApiCall("/api/v1/onboarding/bootstrap-team", "POST", { team_name: "demo-lab-" + Date.now().toString().slice(-4), monthly_budget_microcredits: 250000, volume_size_gib: 100 }); }
-async function runListCkpts() { await v36ApiCall("/api/v1/checkpoints/catalog", "GET"); }
-async function runGenIdeConnect() { await v36ApiCall("/api/v1/workspaces/ws-demo-01/connect-profile", "POST", { ide: "vscode", local_port: 8888 }); }
 
-document.querySelectorAll("#roleTabBar .tabbtn").forEach((b) => {
-  b.addEventListener("click", () => applyRoleTab(b.getAttribute("data-tab") || "all"));
+// --- Wire Event Listeners ---
+document.querySelectorAll("#leftNav .nav-item").forEach((btn) => {
+  btn.addEventListener("click", () => navigateTo(btn.getAttribute("data-page")));
 });
+document.querySelectorAll("[data-jump]").forEach((btn) => {
+  btn.addEventListener("click", () => navigateTo(btn.getAttribute("data-jump")));
+});
+document.querySelectorAll(".rtab").forEach((btn) => {
+  btn.addEventListener("click", () => switchRightTab(btn.getAttribute("data-rtab")));
+});
+document.querySelectorAll(".modal-tab").forEach((btn) => {
+  btn.addEventListener("click", () => switchLoginTab(btn.getAttribute("data-ltab")));
+});
+
+$("mobileMenuBtn").addEventListener("click", () => $("leftSidebar").classList.toggle("mobile-open"));
+$("rightDrawerBtn").addEventListener("click", () => $("rightSidebar").classList.toggle("collapsed"));
+$("themeToggleBtn").addEventListener("click", () => applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"));
 $("langToggleBtn").addEventListener("click", toggleLanguage);
+$("authOpenBtn").addEventListener("click", () => openLoginModal("local"));
+$("sidebarLoginBtn").addEventListener("click", () => openLoginModal("local"));
+$("sidebarLogoutBtn").addEventListener("click", doLogout);
+$("closeLoginModalBtn").addEventListener("click", closeLoginModal);
+$("localLoginSubmitBtn").addEventListener("click", () => doLocalAuth("/api/v1/auth/login"));
+$("bootstrapAdminBtn").addEventListener("click", () => doLocalAuth("/api/v1/auth/bootstrap-admin"));
+$("oidcLoginBtn").addEventListener("click", startOidcLogin);
+$("connectBtn").addEventListener("click", () => { setToken($("tokenInput").value); syncAuthenticatedData(); });
+
 $("openPaletteBtn").addEventListener("click", openPalette);
 $("closePaletteBtn").addEventListener("click", closePalette);
 $("cmdPaletteInput").addEventListener("input", (e) => renderPaletteItems(e.target.value));
 $("cmdPaletteInput").addEventListener("keydown", (e) => {
   if (e.key === "Escape") closePalette();
   if (e.key === "Enter" && e.target.value.trim()) {
-    $("copilotQueryInput").value = e.target.value.trim();
+    const q = e.target.value.trim();
     closePalette();
-    runAskCopilot();
+    $("rightSidebar").classList.remove("collapsed");
+    switchRightTab("copilot");
+    askCopilot(q);
   }
 });
 document.addEventListener("keydown", (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openPalette(); }
-  if (e.key === "Escape") closePalette();
+  if (e.key === "Escape") { closePalette(); closeLoginModal(); }
 });
-$("askCopilotBtn").addEventListener("click", runAskCopilot);
-$("estimatePlanBtn").addEventListener("click", runEstimatePlan);
-$("bootstrapTeamBtn").addEventListener("click", runBootstrapTeam);
-$("listCkptsBtn").addEventListener("click", runListCkpts);
-$("genIdeConnectBtn").addEventListener("click", runGenIdeConnect);
 
-async function v37ApiCall(path, method, payload) {
-  const tok = $("tokenInput").value.trim();
-  if (!tok) { $("v37Log").textContent = "Connect with Bearer token first."; return null; }
-  const opts = { method, headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json" } };
-  if (payload !== undefined) opts.body = JSON.stringify(payload);
-  const res = await fetch(path, opts);
-  const data = await res.json();
-  $("v37Log").textContent = JSON.stringify(data, null, 2);
-  return data;
-}
-$("v37PackBtn").addEventListener("click", () => v37ApiCall("/api/v1/serving-fleet/pack", "POST", {
-  gpu_sku: "NVIDIA-H100-80GB",
-  models: [
-    { name: "llama3-8b", kind: "llm", vram_gib: 16, kv_cache_gib: 12 },
-    { name: "bge-m3", kind: "embedding", vram_gib: 4, kv_cache_gib: 2 },
-    { name: "bge-reranker", kind: "reranker", vram_gib: 4, kv_cache_gib: 1 },
-    { name: "whisper-v3-turbo", kind: "audio", vram_gib: 6, kv_cache_gib: 2 },
-  ],
-}));
-$("v37SlotsBtn").addEventListener("click", () => v37ApiCall("/api/v1/reservations/calendar/find-slots", "POST", { gpu_sku: "NVIDIA-H100-80GB", gpu_count: 4, duration_hours: 4 }));
-$("v37DeployAppBtn").addEventListener("click", () => v37ApiCall("/api/v1/apps", "POST", { name: "ui-gradio-demo", framework: "gradio", gpu_count: 1, scale_to_zero_idle_min: 15 }));
-$("v37InvoiceBtn").addEventListener("click", () => v37ApiCall("/api/v1/billing/invoices/generate", "POST", { team_id: "nlp-core", cost_center: "CC-2026-AI", grant_code: "KETI-RND-01", line_items: [{ description: "H100 Training", gpu_sku: "NVIDIA-H100-80GB", gpu_hours: 48, unit_microcredits: 3100 }] }));
-$("v37EvalAutoBtn").addEventListener("click", () => v37ApiCall("/api/v1/automations/evaluate", "POST", { event_type: "gpu.telemetry", metrics: { gpu_temp_c: 86 }, dry_run: true }));
+$("rightCopilotSendBtn").addEventListener("click", () => {
+  const q = $("rightCopilotInput").value.trim();
+  $("rightCopilotInput").value = "";
+  askCopilot(q);
+});
+$("rightCopilotInput").addEventListener("keydown", (e) => { if (e.key === "Enter") $("rightCopilotSendBtn").click(); });
+$("copyInspectorBtn").addEventListener("click", () => {
+  navigator.clipboard?.writeText($("inspectorBody").textContent || "");
+  showToast("Copied JSON to clipboard.", "ok");
+});
 
-async function v40ApiCall(path, method, payload) {
-  const tok = $("tokenInput").value.trim();
-  if (!tok) { $("v40Log").textContent = "Connect with Bearer token first."; return null; }
-  const opts = { method, headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json" } };
-  if (payload !== undefined) opts.body = JSON.stringify(payload);
-  const res = await fetch(path, opts);
-  const data = await res.json();
-  $("v40Log").textContent = JSON.stringify(data, null, 2);
-  return data;
-}
-$("v40MatchGpuBtn").addEventListener("click", () => v40ApiCall("/api/v1/allocator/match", "POST", {
-  workload_type: $("v40WorkloadType").value,
-  model_params_b: parseFloat($("v40ParamsB").value || "14"),
-  objective: $("v40Objective").value,
-}));
-$("v40AllocGpuBtn").addEventListener("click", () => v40ApiCall("/api/v1/allocator/allocate", "POST", {
-  workload_name: "ui-smart-alloc",
-  workload_type: $("v40WorkloadType").value,
-  model_params_b: parseFloat($("v40ParamsB").value || "14"),
-  objective: $("v40Objective").value,
-}));
-$("v40K8sJournalBtn").addEventListener("click", () => v40ApiCall("/api/v1/execution/k8s/journal", "GET"));
-$("v40StorageStatsBtn").addEventListener("click", () => v40ApiCall("/api/v1/ops/storage/stats", "GET"));
-$("submitWorkloadBtn").addEventListener("click", submitWorkload);
-$("requestLeaseBtn").addEventListener("click", requestLease);
-$("loadAuditBtn").addEventListener("click", loadAuditChain);
+// Core & Extension Action Buttons
+$("refreshMetricsBtn").addEventListener("click", loadPublicStatus);
 $("sseToggleBtn").addEventListener("click", toggleSse);
+$("launchWsBtn").addEventListener("click", launchWorkspace);
+$("downloadCsvBtn").addEventListener("click", downloadChargebackCsv);
+$("quoteMigBtn").addEventListener("click", quoteMig);
+$("createKeyBtn").addEventListener("click", createScopedKey);
+$("previewBpBtn").addEventListener("click", previewBlueprint);
+$("loadAuditBtn").addEventListener("click", loadAuditChain);
+$("refreshUsersBtn").addEventListener("click", () => loadUsersDirectory(false));
+$("createUserBtn").addEventListener("click", createUserAccount);
+
+$("submitWorkloadBtn").addEventListener("click", async () => {
+  const tok = getToken(); const pid = $("projectInput").value.trim();
+  if (!tok || !pid) { $("workloadActionMsg").textContent = "Connect with token and Project UUID first."; return; }
+  const res = await apiReq("POST", "/api/v1/workloads", tok, { project_id: pid }, "ui-submit").catch((e) => { showToast(e.message, "bad"); return null; });
+  if (res) { $("workloadActionMsg").textContent = `Submitted workload ${res.workload_id || res.id || "ok"}`; await syncAuthenticatedData(); }
+});
+$("requestLeaseBtn").addEventListener("click", async () => {
+  const tok = getToken(); const pid = $("projectInput").value.trim();
+  if (!tok || !pid) { showToast("Connect with Project UUID first.", "bad"); return; }
+  const res = await apiReq("POST", "/api/v1/access-leases", tok, { project_id: pid, profile: "read-only" }, "ui-lease").catch((e) => { showToast(e.message, "bad"); return null; });
+  if (res) { showToast("Requested AccessLease.", "ok"); await syncAuthenticatedData(); }
+});
+$("bookCalBtn").addEventListener("click", async () => {
+  const now = new Date(Date.now() + 3600000);
+  const end = new Date(now.getTime() + 7200000);
+  const res = await callAndLog("/api/v1/reservations/calendar", "POST", {
+    title: $("calTitle").value.trim() || "GPU Reservation", gpu_count: Number($("calGpus").value || 4),
+    start_at: now.toISOString(), end_at: end.toISOString(),
+  }, null);
+  if (res) { $("calMsg").textContent = `Reserved ${res.id} (${res.gpu_count} GPUs)`; showToast("Calendar slot reserved!", "ok"); }
+});
+$("refreshArtifactsBtn").addEventListener("click", async () => {
+  const res = await callAndLog("/api/v1/artifacts", "GET", undefined, null);
+  if (res) {
+    const items = res.items || [];
+    $("artMsg").textContent = `${items.length} registered artifacts`;
+    $("artBody").innerHTML = items.length
+      ? items.map((a) => `<tr><td>${esc(a.name)}</td><td>${esc(a.kind)}</td><td class="mono">${esc(a.version)}</td><td>${esc(a.size_gb)}</td><td class="mono">${esc(String(a.sha256 || "").slice(0, 14))}…</td></tr>`).join("")
+      : '<tr><td colspan="5" style="color:var(--muted);">No shared artifacts registered yet.</td></tr>';
+  }
+});
+$("scanAnomaliesBtn").addEventListener("click", () => callAndLog("/api/v1/telemetry/evaluate-anomalies", "POST", {}, "v34MonitorLog"));
+
+$("plan3dBtn").addEventListener("click", () => callAndLog("/api/v1/training/plan-3d-parallel", "POST", { model_params_b: Number($("v3ParamsB").value || 70), nodes: Number($("v3Nodes").value || 2), gpu_sku: $("v3Sku").value }, "v3ControlLog"));
+$("planGrpoBtn").addEventListener("click", () => callAndLog("/api/v1/ai-workloads/grpo-plan", "POST", { model_params_b: Number($("v3ParamsB").value || 70), nodes: Number($("v3Nodes").value || 2), gpu_sku: $("v3Sku").value }, "v3ControlLog"));
+$("simSchedBtn").addEventListener("click", () => callAndLog("/api/v1/scheduler/simulate", "POST", { cluster_gpus: 16, jobs: [{ id: "j1", gpus: 8, duration_hours: 4, priority: 10 }, { id: "j2", gpus: 2, duration_hours: 1, priority: 5 }] }, "v3ControlLog"));
+$("loadPartitionsBtn").addEventListener("click", () => callAndLog("/api/v1/scheduler/partitions", "GET", undefined, "v3ControlLog"));
+$("approveJobBtn").addEventListener("click", () => {
+  const jid = $("approveJobId").value.trim();
+  if (!jid) { showToast("Enter a PendingApproval job_id first.", "bad"); return; }
+  callAndLog(`/api/v1/scheduler/jobs/${encodeURIComponent(jid)}/approval`, "POST", { approved: true, note: "Approved via Console" }, "v3ControlLog");
+});
+
+$("evalIamBtn").addEventListener("click", () => callAndLog("/api/v1/iam/evaluate", "POST", {
+  principals: [$("iamPrincipal").value.trim() || "user:alice"], extra_roles: [$("iamRole").value],
+  action: $("iamAction").value.trim() || "jobs:submit", resource: "*", context: { gpus: 2, priority_tier: "normal" },
+}, "iamSimLog"));
+$("loadIamRolesBtn").addEventListener("click", () => callAndLog("/api/v1/iam/roles", "GET", undefined, "iamSimLog"));
+
+$("hfDeployBtn").addEventListener("click", () => callAndLog("/api/v1/quick/deploy-model", "POST", { model_ref: $("hfDeployRef").value.trim() || "hf://Qwen/Qwen2.5-72B-Instruct", gpu_sku: $("v3Sku").value }, "v31DxLog"));
+$("pgAnthropicBtn").addEventListener("click", () => callAndLog("/v1/messages", "POST", { model: $("pgModel").value.trim() || "qwen2.5-72b-instruct", max_tokens: 128, messages: [{ role: "user", content: $("pgPrompt").value.trim() || "Hello" }] }, "v31DxLog"));
+$("pgRerankBtn").addEventListener("click", () => callAndLog("/v1/rerank", "POST", { model: "bge-reranker-v2-m3", query: $("pgPrompt").value.trim() || "H100 utilization", documents: ["H100 cluster average GPU utilization is 87%.", "Cafeteria menu for Friday."], top_n: 2 }, "v31DxLog"));
+$("diagOomBtn").addEventListener("click", () => callAndLog("/api/v1/diagnostics/analyze-failure", "POST", { job_id: "sample-train-job", exit_code: 137, log_lines: ["RuntimeError: CUDA out of memory. Tried to allocate 2.00 GiB"] }, "v31DxLog"));
+
+$("calcRoiBtn").addEventListener("click", () => callAndLog("/api/v1/capacity/roi-plan", "POST", { gpu_sku: $("v3Sku").value, gpu_count: Number($("roiGpus").value || 8), expected_utilization_pct: Number($("roiUtil").value || 75) }, "v32GovLog"));
+$("evalToolBtn").addEventListener("click", () => callAndLog("/api/v1/guardrails/tools/evaluate", "POST", { tool_name: $("toolCheckName").value.trim() || "deploy_production", arguments: { target: "prod-cluster" } }, "v32GovLog"));
+$("exportDrBtn").addEventListener("click", () => callAndLog("/api/v1/dr/export", "POST", {}, "v32GovLog"));
+
+$("refreshClusterMonBtn").addEventListener("click", refreshClusterMonitor);
+$("sampleClusterMonBtn").addEventListener("click", ingestSampleClusterMon);
+$("loadIdleRadarBtn").addEventListener("click", () => callAndLog("/api/v1/cluster-monitor/idle-radar", "GET", undefined, "v34MonitorLog"));
+$("loadAlertsBtn").addEventListener("click", () => callAndLog("/api/v1/cluster-monitor/alerts", "GET", undefined, "v34MonitorLog"));
+$("nocLiveToggleBtn").addEventListener("click", toggleNocLive);
+
+$("reapIdleBtn").addEventListener("click", () => callAndLog("/api/v1/cluster-monitor/reap-idle", "POST", { force: true, dry_run: true }, "v35OpsLog"));
+$("dailyDigestBtn").addEventListener("click", () => callAndLog("/api/v1/cluster-monitor/daily-digest", "POST", { dispatch: false }, "v35OpsLog"));
+$("migrateSlurmBtn").addEventListener("click", () => callAndLog("/api/v1/migrate/slurm", "POST", { script_text: "#!/bin/bash\\n#SBATCH --job-name=llama3-sft\\n#SBATCH --partition=gpu\\n#SBATCH --nodes=2\\n#SBATCH --gres=gpu:h100:4\\n#SBATCH --time=06:00:00\\nsrun torchrun train.py --epochs 3" }, "v36UxLog"));
+$("runEvalAbBtn").addEventListener("click", () => callAndLog("/api/v1/evals/runs", "POST", {
+  name: "ui-ab-eval",
+  candidates: [{ name: "base-8b", model: "llama-3-8b", cost_per_1k_microcredits: 60 }, { name: "ft-72b", model: "qwen2.5-72b-instruct:lora", cost_per_1k_microcredits: 180 }],
+  cases: [{ id: "c1", prompt: "Return GPU status JSON", expected: "ok", expect_json: true }, { id: "c2", prompt: "Explain DRA scheduling", expected: "DRA scheduling", required_keywords: ["dra"] }],
+}, "v31DxLog"));
+
+$("askCopilotBtn").addEventListener("click", () => askCopilot($("copilotQueryInput").value));
+$("estimatePlanBtn").addEventListener("click", () => callAndLog("/api/v1/advisor/submit-plan", "POST", { gpu_sku: "NVIDIA-H100-80GB", gpus: 4, duration_hours: 6 }, "v36UxLog"));
+$("bootstrapTeamBtn").addEventListener("click", async () => {
+  const res = await callAndLog("/api/v1/onboarding/bootstrap-team", "POST", { team_name: "demo-lab-" + Date.now().toString().slice(-4), monthly_budget_microcredits: 250000, volume_size_gib: 100 }, "iamSimLog");
+  if (res) showToast(`Bootstrapped team '${res.team?.name || "ok"}'`, "ok");
+});
+$("listCkptsBtn").addEventListener("click", () => callAndLog("/api/v1/checkpoints/catalog", "GET", undefined, "v36UxLog"));
+$("genIdeConnectBtn").addEventListener("click", () => callAndLog("/api/v1/workspaces/ws-demo-01/connect-profile", "POST", { ide: "vscode", local_port: 8888 }, "v37Log"));
+
+$("v37PackBtn").addEventListener("click", () => callAndLog("/api/v1/serving-fleet/pack", "POST", {
+  gpu_sku: "NVIDIA-H100-80GB",
+  models: [{ name: "llama3-8b", kind: "llm", vram_gib: 16, kv_cache_gib: 12 }, { name: "bge-m3", kind: "embedding", vram_gib: 4, kv_cache_gib: 2 }, { name: "bge-reranker", kind: "reranker", vram_gib: 4, kv_cache_gib: 1 }, { name: "whisper-v3-turbo", kind: "audio", vram_gib: 6, kv_cache_gib: 2 }],
+}, "v37Log"));
+$("v37SlotsBtn").addEventListener("click", () => callAndLog("/api/v1/reservations/calendar/find-slots", "POST", { gpu_sku: "NVIDIA-H100-80GB", gpu_count: 4, duration_hours: 4 }, "v37Log"));
+$("v37DeployAppBtn").addEventListener("click", () => callAndLog("/api/v1/apps", "POST", { name: "ui-gradio-demo", framework: "gradio", gpu_count: 1, scale_to_zero_idle_min: 15 }, "v37Log"));
+$("v37InvoiceBtn").addEventListener("click", () => callAndLog("/api/v1/billing/invoices/generate", "POST", { team_id: "nlp-core", cost_center: "CC-2026-AI", grant_code: "KETI-RND-01", line_items: [{ description: "H100 Training", gpu_sku: "NVIDIA-H100-80GB", gpu_hours: 48, unit_microcredits: 3100 }] }, "v37Log"));
+$("v37EvalAutoBtn").addEventListener("click", () => callAndLog("/api/v1/automations/evaluate", "POST", { event_type: "gpu.telemetry", metrics: { gpu_temp_c: 86 }, dry_run: true }, "v37Log"));
+
+$("v40MatchGpuBtn").addEventListener("click", async () => {
+  const data = await callAndLog("/api/v1/allocator/match", "POST", { workload_type: $("v40WorkloadType").value, model_params_b: parseFloat($("v40ParamsB").value || "14"), objective: $("v40Objective").value }, "v40Log");
+  renderAllocatorCard(data);
+});
+$("v40AllocGpuBtn").addEventListener("click", async () => {
+  const data = await callAndLog("/api/v1/allocator/allocate", "POST", { workload_name: "ui-smart-alloc", workload_type: $("v40WorkloadType").value, model_params_b: parseFloat($("v40ParamsB").value || "14"), objective: $("v40Objective").value }, "v40Log");
+  renderAllocatorCard(data);
+  if (data && data.allocated) showToast(`Allocated ${data.allocation.gpu_sku} (${data.allocation.id})`, "ok");
+});
+$("v40ListAllocsBtn").addEventListener("click", () => callAndLog("/api/v1/allocator/allocations", "GET", undefined, "v40Log"));
+$("v40K8sJournalBtn").addEventListener("click", () => callAndLog("/api/v1/execution/k8s/journal", "GET", undefined, "v35OpsLog"));
+$("v40StorageStatsBtn").addEventListener("click", () => callAndLog("/api/v1/ops/storage/stats", "GET", undefined, "v35OpsLog"));
+
+// Delegated table row actions (Stop WS, Revoke Key, Cancel Workload, Approve/Revoke Lease, Suspend/Delete User)
+document.body.addEventListener("click", async (e) => {
+  const btn = e.target.closest("button");
+  if (!btn) return;
+  const tok = getToken();
+  if (!tok) return;
+  try {
+    if (btn.dataset.revokeKey) {
+      await apiReq("POST", `/api/v1/api-keys/${encodeURIComponent(btn.dataset.revokeKey)}/revoke`, tok, {});
+      showToast("API key revoked.", "ok");
+      const keys = await apiReq("GET", "/api/v1/api-keys", tok);
+      renderKeysTable(keys.items || []);
+    } else if (btn.dataset.stopWs) {
+      await apiReq("POST", `/api/v1/workspaces/${encodeURIComponent(btn.dataset.stopWs)}/stop`, tok, {});
+      showToast("Workspace stopped & snapshotted.", "ok");
+      const wsData = await apiReq("GET", "/api/v1/workspaces", tok);
+      renderWorkspacesTable(wsData);
+    } else if (btn.dataset.cancelWorkload) {
+      await apiReq("POST", `/api/v1/workloads/${encodeURIComponent(btn.dataset.cancelWorkload)}/cancel`, tok, {}, "ui-cancel");
+      await syncAuthenticatedData();
+    } else if (btn.dataset.approveLease) {
+      await apiReq("POST", `/api/v1/access-leases/${encodeURIComponent(btn.dataset.approveLease)}/approve`, tok, {}, "ui-approve");
+      await syncAuthenticatedData();
+    } else if (btn.dataset.revokeLease) {
+      await apiReq("POST", `/api/v1/access-leases/${encodeURIComponent(btn.dataset.revokeLease)}/revoke`, tok, {}, "ui-revoke");
+      await syncAuthenticatedData();
+    } else if (btn.dataset.toggleUser) {
+      const nextSt = btn.dataset.curStatus === "Active" ? "Suspended" : "Active";
+      await apiReq("PATCH", `/api/v1/users/${encodeURIComponent(btn.dataset.toggleUser)}`, tok, { status: nextSt });
+      showToast(`User status updated to ${nextSt}.`, "ok");
+      await loadUsersDirectory(true);
+    } else if (btn.dataset.deleteUser) {
+      await apiReq("DELETE", `/api/v1/users/${encodeURIComponent(btn.dataset.deleteUser)}`, tok);
+      showToast("User deleted.", "ok");
+      await loadUsersDirectory(true);
+    }
+  } catch (err) {
+    showToast(err.message, "bad");
+  }
+});
+
+// Boot sequence
 loadPublicStatus();
 initOidcSso();
+if (sessionStorage.getItem("gp_access_token")) {
+  $("tokenInput").value = sessionStorage.getItem("gp_access_token");
+  syncAuthenticatedData();
+}
 </script>
 </body>
 </html>

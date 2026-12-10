@@ -567,7 +567,7 @@ def test_v40_concurrent_stress_and_sdk_mcp_cli_parity(h):
         base_url = f"http://127.0.0.1:{port}"
         with GpuCloud(url=base_url, api_key=api_key) as sdk:
             ver = sdk.version()
-            assert ver["version"].startswith("4.0.")
+            assert ver["version"].startswith("4.")
             assert "intelligent_workload_aware_smart_gpu_allocator" in ver["features"]
             assert "real_k8s_zero_ssh_execution_actuator" in ver["features"]
             assert "real_upstream_inference_proxy_bridge" in ver["features"]
@@ -601,7 +601,7 @@ def test_v40_concurrent_stress_and_sdk_mcp_cli_parity(h):
             mcp = GpuCloudMcpServer(sdk)
             init_resp = mcp.handle_request({"jsonrpc": "2.0", "id": 1, "method": "initialize"})
             assert init_resp is not None
-            assert init_resp["result"]["serverInfo"]["version"].startswith("4.0.")
+            assert init_resp["result"]["serverInfo"]["version"].startswith("4.")
 
             tools_resp = mcp.handle_request({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
             assert tools_resp is not None
