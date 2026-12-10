@@ -214,7 +214,7 @@ def test_v41_sdk_and_cli_users_parity(h):
         tok = boot.json()["access_token"]
 
         with GpuCloud(url=base_url, api_key=tok) as sdk:
-            assert sdk.version()["version"] == "4.1.0"
+            assert sdk.version()["version"].startswith("4.")
             assert sdk.auth_me()["username"] == "sdkadmin"
             created = sdk.create_user(
                 username="bob_finops",

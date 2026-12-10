@@ -851,7 +851,7 @@ class GpuCloudMcpServer:
                 "result": {
                     "protocolVersion": MCP_PROTOCOL_VERSION,
                     "capabilities": {"tools": {}},
-                    "serverInfo": {"name": "kube-gpu-cloud-mcp", "version": "4.1.0"},
+                    "serverInfo": {"name": "kube-gpu-cloud-mcp", "version": "4.2.0"},
                 },
             }
         if method == "tools/list":

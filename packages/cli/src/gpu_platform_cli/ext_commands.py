@@ -1697,6 +1697,36 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
                 )
             )
 
+    # --- v4.2.0 Interactive Cluster Topology CLI (`gpuctl monitor topology`) ---
+    @mon_app.command("topology")
+    def mon_topology(
+        ctx: typer.Context,
+        include_k8s: Annotated[bool, typer.Option("--include-k8s/--no-k8s")] = True,
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "GET",
+                    "/api/v1/cluster-monitor/topology",
+                    params={"include_k8s": str(include_k8s).lower()},
+                )
+            )
+
+    @mon_app.command("topology-sync")
+    def mon_topology_sync(
+        ctx: typer.Context,
+        mode: Annotated[str, typer.Option("--mode")] = "auto",
+        seed_demo_if_empty: Annotated[bool, typer.Option("--seed-demo")] = False,
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.request(
+                    "POST",
+                    "/api/v1/cluster-monitor/topology/sync",
+                    json={"mode": mode, "seed_demo_if_empty": seed_demo_if_empty},
+                )
+            )
+
     @app.command("import-slurm")
     def import_slurm_cmd(
         ctx: typer.Context,

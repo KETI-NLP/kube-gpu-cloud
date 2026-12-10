@@ -1081,3 +1081,20 @@ class GpuCloud:
 
     def delete_user(self, user_id: str) -> dict[str, Any]:
         return self._client.request("DELETE", f"/api/v1/users/{user_id}")
+
+    # --- v4.2.0 Cluster Topology & Real-Time Monitoring ---
+    def cluster_topology(self, *, include_k8s: bool = True) -> dict[str, Any]:
+        return self._client.request(
+            "GET",
+            "/api/v1/cluster-monitor/topology",
+            params={"include_k8s": str(include_k8s).lower()},
+        )
+
+    def sync_cluster_topology(
+        self, *, mode: str = "auto", seed_demo_if_empty: bool = False
+    ) -> dict[str, Any]:
+        return self._client.request(
+            "POST",
+            "/api/v1/cluster-monitor/topology/sync",
+            json={"mode": mode, "seed_demo_if_empty": seed_demo_if_empty},
+        )
