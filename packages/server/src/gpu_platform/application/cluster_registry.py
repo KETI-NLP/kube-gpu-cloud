@@ -368,7 +368,7 @@ def kubeconfig_http_get(
     server = str(conn["server"]).rstrip("/")
     url = f"{server}/{path.lstrip('/')}"
     headers: dict[str, str] = {
-        "Accept": "application/json" if expect_json else "text/plain",
+        "Accept": "application/json" if expect_json else "text/plain, */*",
     }
     if conn.get("token"):
         headers["Authorization"] = f"Bearer {conn['token']}"
@@ -484,6 +484,307 @@ def test_kubeconfig_connection(conn: dict[str, Any], *, timeout: float = 6.0) ->
             "error": str(exc),
             "latency_ms": round((time.monotonic() - t0) * 1000.0, 1),
             "checked_at": _now_iso(),
+        }
+
+
+# ---------------------------------------------------------------------------
+# v4.11.0 Multi-Cluster Remote Kubeconfig Live Pollers (Topology/Services/Storage/Logs)
+# ---------------------------------------------------------------------------
+
+
+def _safe_remote_get(conn: dict[str, Any], path: str, *, timeout: float = 6.0) -> dict[str, Any]:
+    try:
+        res = kubeconfig_http_get(conn, path, timeout=timeout, expect_json=True)
+        return res if isinstance(res, dict) else {}
+    except Exception:
+        return {}
+
+
+def poll_remote_cluster_topology(conn: dict[str, Any], *, timeout: float = 6.0) -> dict[str, Any]:
+    """Poll real Nodes, DRA ResourceSlices, Metrics-Server & Pods from a registered kubeconfig cluster."""
+    nodes_doc = _safe_remote_get(conn, "/api/v1/nodes", timeout=timeout)
+    slices_doc = _safe_remote_get(conn, "/apis/resource.k8s.io/v1/resourceslices", timeout=timeout)
+    metrics_doc = _safe_remote_get(conn, "/apis/metrics.k8s.io/v1beta1/nodes", timeout=timeout)
+    pods_doc = _safe_remote_get(conn, "/api/v1/pods", timeout=timeout)
+
+    metrics_by_node: dict[str, dict[str, Any]] = {}
+    for m in metrics_doc.get("items") or []:
+        mname = str((m.get("metadata") or {}).get("name") or "")
+        if mname:
+            metrics_by_node[mname] = m.get("usage") or {}
+
+    dra_by_node: dict[str, list[dict[str, Any]]] = {}
+    for sl in slices_doc.get("items") or []:
+        spec = sl.get("spec") or {}
+        if "nvidia" not in str(spec.get("driver") or "").lower():
+            continue
+        nname = str(spec.get("nodeName") or "")
+        if not nname:
+            continue
+        for dev in spec.get("devices") or []:
+            attrs = dev.get("attributes") or {}
+            caps = dev.get("capacity") or {}
+            prod = str(((attrs.get("productName") or {}).get("string")) or "NVIDIA-GPU")
+            mem_raw = ((caps.get("memory") or {}).get("value")) or "0"
+            vram_gib = 0.0
+            try:
+                ms = str(mem_raw)
+                if ms.endswith("Mi"):
+                    vram_gib = round(float(ms[:-2]) / 1024.0, 1)
+                elif ms.endswith("Gi"):
+                    vram_gib = round(float(ms[:-2]), 1)
+                elif ms.isdigit():
+                    vram_gib = round(float(ms) / (1024.0**3), 1)
+            except Exception:
+                vram_gib = 0.0
+            dra_by_node.setdefault(nname, []).append(
+                {
+                    "gpu_index": len(dra_by_node.get(nname, [])),
+                    "gpu_sku": prod.replace(" ", "-"),
+                    "total_vram_gib": vram_gib or 24.0,
+                    "used_vram_gib": 0.0,
+                    "sm_util_pct": 0.0,
+                    "temp_c": 0.0,
+                    "power_watts": 0.0,
+                    "status": "IdleFree",
+                    "allocated": False,
+                    "workload": None,
+                }
+            )
+
+    pods_by_node: dict[str, list[str]] = {}
+    for p in pods_doc.get("items") or []:
+        nname = str((p.get("spec") or {}).get("nodeName") or "")
+        pname = str((p.get("metadata") or {}).get("name") or "")
+        if nname and pname and str((p.get("status") or {}).get("phase") or "") == "Running":
+            pods_by_node.setdefault(nname, []).append(pname)
+
+    zones_map: dict[str, list[dict[str, Any]]] = {}
+    total_nodes = 0
+    ready_nodes = 0
+    total_gpus = 0
+    allocated_gpus = 0
+    total_vram = 0.0
+
+    for n in nodes_doc.get("items") or []:
+        total_nodes += 1
+        meta = n.get("metadata") or {}
+        labels = meta.get("labels") or {}
+        nname = str(meta.get("name") or f"node-{total_nodes}")
+        zone = str(labels.get("topology.kubernetes.io/zone") or "remote-zone")
+        status_obj = n.get("status") or {}
+        conds = {c.get("type"): c.get("status") for c in (status_obj.get("conditions") or [])}
+        is_ready = conds.get("Ready") == "True"
+        if is_ready:
+            ready_nodes += 1
+        cap = status_obj.get("capacity") or {}
+        n_gpus = list(dra_by_node.get(nname, []))
+        if not n_gpus:
+            classic_cnt = int(str(cap.get("nvidia.com/gpu") or "0") or 0)
+            sku_lbl = str(labels.get("nvidia.com/gpu.product") or "NVIDIA-GPU")
+            for idx in range(classic_cnt):
+                n_gpus.append(
+                    {
+                        "gpu_index": idx,
+                        "gpu_sku": sku_lbl,
+                        "total_vram_gib": 80.0 if "H100" in sku_lbl or "A100" in sku_lbl else 24.0,
+                        "used_vram_gib": 0.0,
+                        "sm_util_pct": 0.0,
+                        "temp_c": 0.0,
+                        "power_watts": 0.0,
+                        "status": "IdleFree",
+                        "allocated": False,
+                        "workload": None,
+                    }
+                )
+        total_gpus += len(n_gpus)
+        total_vram += sum(float(g.get("total_vram_gib", 0.0)) for g in n_gpus)
+        ip = ""
+        for addr in status_obj.get("addresses") or []:
+            if addr.get("type") == "InternalIP":
+                ip = str(addr.get("address") or "")
+                break
+        node_info = status_obj.get("nodeInfo") or {}
+        zones_map.setdefault(zone, []).append(
+            {
+                "node": nname,
+                "zone": zone,
+                "rack": str(labels.get("topology.kubernetes.io/rack") or "remote"),
+                "status": "Ready" if is_ready else "NotReady",
+                "ip": ip,
+                "kubelet_version": str(node_info.get("kubeletVersion") or ""),
+                "arch": str(node_info.get("architecture") or ""),
+                "cpu_cores": int(str(cap.get("cpu") or "0").rstrip("m") or 0),
+                "cpu_util_pct": 0.0,
+                "ram_gib": round(float(str(cap.get("memory") or "0Ki").rstrip("Ki") or 0) / (1024 * 1024), 1)
+                if str(cap.get("memory") or "").endswith("Ki")
+                else 0.0,
+                "ram_util_pct": 0.0,
+                "gpus": n_gpus,
+                "running_pods": pods_by_node.get(nname, [])[:12],
+                "interconnect": {
+                    "type": "Ethernet (Remote Kubeconfig)",
+                    "rdma_enabled": False,
+                    "bandwidth_gbps": 0.0,
+                    "probe_observed": False,
+                },
+            }
+        )
+
+    zones_out = [
+        {
+            "zone": z,
+            "node_count": len(ns),
+            "total_gpus": sum(len(x["gpus"]) for x in ns),
+            "allocated_gpus": sum(1 for x in ns for g in x["gpus"] if g.get("allocated")),
+            "nodes": ns,
+        }
+        for z, ns in sorted(zones_map.items())
+    ]
+
+    return {
+        "cluster": {
+            "id": conn.get("id"),
+            "name": conn.get("name") or conn.get("context") or "remote-cluster",
+            "server": conn.get("server"),
+            "source": "kubeconfig_remote_live",
+            "is_simulated": False,
+            "total_nodes": total_nodes,
+            "ready_nodes": ready_nodes,
+            "total_gpus": total_gpus,
+            "allocated_gpus": allocated_gpus,
+            "free_gpus": max(0, total_gpus - allocated_gpus),
+            "avg_sm_util_pct": 0.0,
+            "used_vram_gib": 0.0,
+            "total_vram_gib": round(total_vram, 1),
+            "total_power_kw": 0.0,
+            "avg_temp_c": 0.0,
+            "rdma_nodes": 0,
+            "ib_tx_gbps": 0.0,
+            "active_smart_allocations": 0,
+        },
+        "zones": zones_out,
+        "fabric": {
+            "inter_node": "Remote Kubeconfig Cluster (Ethernet/Unprobed)",
+            "rdma_nodes": 0,
+            "switches": [
+                {
+                    "id": "sw-remote-eth",
+                    "name": f"Remote Cluster LAN ({conn.get('name') or conn.get('context')})",
+                    "kind": "ethernet",
+                    "speed_gbps": 0.0,
+                    "node_count": total_nodes,
+                }
+            ],
+        },
+        "history": [],
+        "fetched_at": _now_iso(),
+    }
+
+
+def poll_remote_cluster_services(conn: dict[str, Any], *, timeout: float = 6.0) -> dict[str, Any]:
+    """Poll real K8s services/workloads placement from a registered kubeconfig cluster."""
+    from gpu_platform.application.cluster_services_storage import build_services_inventory
+
+    pods = _safe_remote_get(conn, "/api/v1/pods", timeout=timeout).get("items") or []
+    services = _safe_remote_get(conn, "/api/v1/services", timeout=timeout).get("items") or []
+    deployments = _safe_remote_get(conn, "/apis/apps/v1/deployments", timeout=timeout).get("items") or []
+    statefulsets = _safe_remote_get(conn, "/apis/apps/v1/statefulsets", timeout=timeout).get("items") or []
+    daemonsets = _safe_remote_get(conn, "/apis/apps/v1/daemonsets", timeout=timeout).get("items") or []
+    inv = build_services_inventory(
+        pods=pods,
+        services=services,
+        deployments=deployments,
+        statefulsets=statefulsets,
+        daemonsets=daemonsets,
+        source=f"kubeconfig_remote:{conn.get('name') or conn.get('id')}",
+    )
+    inv["cluster_id"] = conn.get("id")
+    inv["cluster_name"] = conn.get("name")
+    return inv
+
+
+def poll_remote_cluster_storage(conn: dict[str, Any], *, timeout: float = 6.0) -> dict[str, Any]:
+    """Poll real Longhorn disks, PVCs, PVs & StorageClasses from a registered kubeconfig cluster."""
+    from gpu_platform.application.cluster_services_storage import build_storage_inventory
+
+    lh_nodes = _safe_remote_get(conn, "/apis/longhorn.io/v1beta2/nodes", timeout=timeout).get("items") or []
+    pvcs = _safe_remote_get(conn, "/api/v1/persistentvolumeclaims", timeout=timeout).get("items") or []
+    pvs = _safe_remote_get(conn, "/api/v1/persistentvolumes", timeout=timeout).get("items") or []
+    scs = _safe_remote_get(conn, "/apis/storage.k8s.io/v1/storageclasses", timeout=timeout).get("items") or []
+    k8s_nodes = _safe_remote_get(conn, "/api/v1/nodes", timeout=timeout).get("items") or []
+    inv = build_storage_inventory(
+        longhorn_nodes=lh_nodes,
+        pvcs=pvcs,
+        pvs=pvs,
+        storage_classes=scs,
+        k8s_nodes=k8s_nodes,
+        source=f"kubeconfig_remote:{conn.get('name') or conn.get('id')}",
+    )
+    inv["cluster_id"] = conn.get("id")
+    inv["cluster_name"] = conn.get("name")
+    return inv
+
+
+def poll_remote_cluster_pod_logs(
+    conn: dict[str, Any],
+    *,
+    namespace: str,
+    pod_name: str,
+    container: str | None = None,
+    tail_lines: int = 120,
+    previous: bool = False,
+    timeout: float = 8.0,
+) -> dict[str, Any]:
+    """Fetch read-only pod logs from a registered external kubeconfig cluster."""
+    from gpu_platform.application.cluster_services_storage import validate_k8s_resource_name
+
+    ns = validate_k8s_resource_name(namespace, "namespace")
+    pod = validate_k8s_resource_name(pod_name, "pod_name")
+    tail = max(1, min(1000, int(tail_lines)))
+    cont = validate_k8s_resource_name(container, "container") if container else None
+    if not cont:
+        try:
+            pod_obj = kubeconfig_http_get(
+                conn, f"/api/v1/namespaces/{ns}/pods/{pod}", timeout=min(timeout, 4.0), expect_json=True
+            )
+            c_list = list(((pod_obj.get("spec") or {}).get("containers")) or [])
+            if c_list and c_list[0].get("name"):
+                cont = str(c_list[0]["name"])
+        except Exception:
+            pass
+    qs: dict[str, Any] = {"tailLines": tail, "timestamps": "true"}
+    if cont:
+        qs["container"] = cont
+    if previous:
+        qs["previous"] = "true"
+    path = f"/api/v1/namespaces/{ns}/pods/{pod}/log?{urllib.parse.urlencode(qs)}"
+    try:
+        text = str(kubeconfig_http_get(conn, path, timeout=timeout, expect_json=False))
+        lines = text.splitlines()
+        return {
+            "ok": True,
+            "source": f"kubeconfig_remote:{conn.get('name') or conn.get('id')}",
+            "cluster_id": conn.get("id"),
+            "namespace": ns,
+            "pod": pod,
+            "container": cont,
+            "tail_lines": tail,
+            "line_count": len(lines),
+            "logs": text[-65536:],
+            "fetched_at": _now_iso(),
+        }
+    except Exception as exc:
+        return {
+            "ok": False,
+            "source": f"kubeconfig_remote:{conn.get('name') or conn.get('id')}",
+            "cluster_id": conn.get("id"),
+            "namespace": ns,
+            "pod": pod,
+            "error": str(exc),
+            "line_count": 0,
+            "logs": "",
+            "fetched_at": _now_iso(),
         }
 
 

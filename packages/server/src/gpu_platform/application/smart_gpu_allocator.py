@@ -1430,9 +1430,12 @@ def register_smart_gpu_allocator_routes(
                 owner_id=owner,
                 user_account_manager=getattr(app.state, "user_account_manager", None),
                 team_budget_cap_manager=getattr(app.state, "team_budget_cap_manager", None),
+                smart_allocator_manager=mgr,
+                scheduling_policy_engine=getattr(app.state, "scheduler_engine", None),
                 gpus=int(req_gpus) if req_gpus is not None else 1,
                 gpu_sku=str(body.get("preferred_sku") or "") or None,
                 duration_hours=float(body.get("duration_hours", 1.0)),
+                estimated_microcredits=int(body.get("estimated_microcredits", 0)),
             )
             if not ok_gr and viol is not None:
                 return JSONResponse(
@@ -1452,6 +1455,19 @@ def register_smart_gpu_allocator_routes(
                 command=body.get("command"),
                 **_parse_match_kwargs(body),
             )
+            if out.get("allocated") and gr_mgr is not None:
+                est_uc = int(
+                    body.get("estimated_microcredits")
+                    or ((out.get("allocation") or {}).get("estimated_hourly_microcredits") or 0)
+                )
+                if est_uc > 0:
+                    gr_mgr.record_spend(
+                        tenant_id=tid,
+                        owner_id=owner,
+                        amount_microcredits=est_uc,
+                        user_account_manager=getattr(app.state, "user_account_manager", None),
+                        team_budget_cap_manager=getattr(app.state, "team_budget_cap_manager", None),
+                    )
             status_code = 201 if out.get("allocated") else 409
             return JSONResponse(out, status_code=status_code)
         except ValueError as exc:

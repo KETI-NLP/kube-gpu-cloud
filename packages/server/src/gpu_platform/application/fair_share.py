@@ -370,7 +370,25 @@ def register_fair_share_routes(app, uow_factory, run, token_parser) -> None:
                 rec = app.state.api_key_store.verify(credential, required_scope="billing:read")
                 if rec is None:
                     raise Problem("Forbidden", 403, "billing:read API key scope required")
-                tid = UUID(str(rec.tenant_id))
+                try:
+                    tid = UUID(str(rec.tenant_id))
+                except ValueError:
+                    with uow_factory() as u:
+                        row = u.conn.execute(
+                            "SELECT id FROM control.tenants ORDER BY id ASC LIMIT 1"
+                        ).fetchone()
+                    if row is None:
+                        return {
+                            "tenant_id": str(rec.tenant_id),
+                            "tenant_gpu_cap": 0,
+                            "total_used_gpu": 0,
+                            "total_borrowed_gpu": 0,
+                            "total_idle_guaranteed_gpu": 0,
+                            "cluster_borrowable_gpus": 0,
+                            "projects": [],
+                            "budget_alerts": [],
+                        }
+                    tid = UUID(str(row["id"]))
             else:
                 with uow_factory() as u:
                     actor = u.identity.authenticate(hashlib.sha256(credential.encode()).hexdigest())

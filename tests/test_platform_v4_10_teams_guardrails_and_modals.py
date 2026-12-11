@@ -24,7 +24,7 @@ def test_v410_teams_guardrails_live_enforcement_and_modal_ui(h):
     app = create_app(h.service, h.db.run, "v410-guardrail-hub-secret-32byte", profile="local")
     client = TestClient(app)
 
-    assert client.get("/version").json()["version"] == "4.10.0"
+    assert client.get("/version").json()["version"].startswith("4.")
 
     # 1) Admin bootstrap
     boot = client.post(

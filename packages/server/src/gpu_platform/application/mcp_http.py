@@ -23,7 +23,7 @@ from fastapi.responses import JSONResponse, Response
 from gpu_platform.application.org_teams import authenticate_actor_or_api_key
 
 MCP_PROTOCOL_VERSION = "2025-03-26"
-MCP_SERVER_VERSION = "4.10.0"
+MCP_SERVER_VERSION = "4.11.0"
 
 MCP_AGENT_INSTRUCTIONS = (
     "You are connected to Kube GPU Cloud, an enterprise Kubernetes GPU platform. "
@@ -60,18 +60,29 @@ MCP_TOOLS: list[dict[str, Any]] = [
             "[Step 1 — Discovery] Inspect real-time cluster hardware topology: every node's CPU/RAM, "
             "observed network link (Ethernet speed vs active InfiniBand RDMA), exact GPU SKUs, VRAM, "
             "SM utilization, temperature, power draw, MIG slices, and free GPU count. "
-            "Call this before matching or allocating GPUs."
+            "Optionally pass `cluster_id` (from `gpu_list_clusters`) to inspect a registered external kubeconfig cluster."
         ),
-        "inputSchema": {"type": "object", "properties": {}},
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "cluster_id": {"type": "string", "description": "Optional registered cluster_id (blank = primary local cluster)"},
+            },
+        },
     },
     {
         "name": "gpu_cluster_services",
         "description": (
             "[Observability] Discover where cluster platform services (Container Registry, Longhorn Storage, "
             "PostgreSQL, Prometheus/DCGM Monitoring, DRA/Volcano GPU Schedulers, and user AI workloads) "
-            "are running on which physical nodes, along with pod names and service ports."
+            "are running on which physical nodes, along with pod names and service ports. "
+            "Optionally pass `cluster_id` for a registered kubeconfig cluster."
         ),
-        "inputSchema": {"type": "object", "properties": {}},
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "cluster_id": {"type": "string", "description": "Optional registered cluster_id"},
+            },
+        },
     },
     {
         "name": "gpu_cluster_storage",
@@ -80,13 +91,19 @@ MCP_TOOLS: list[dict[str, Any]] = [
             "schedulable free GiB, active DiskPressure flags, namespace PVC usage, and Released/Orphan PVs. "
             "Always call this before requesting large datasets, checkpoints, or >50 GiB storage jobs."
         ),
-        "inputSchema": {"type": "object", "properties": {}},
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "cluster_id": {"type": "string", "description": "Optional registered cluster_id"},
+            },
+        },
     },
     {
         "name": "gpu_get_pod_logs",
         "description": (
             "[Zero-SSH Debugging] Fetch read-only tail logs from any Kubernetes pod without SSH access. "
-            "Use pod names discovered via `gpu_cluster_services` to diagnose crashes, OOMs, or startup status."
+            "Use pod names discovered via `gpu_cluster_services` to diagnose crashes, OOMs, or startup status. "
+            "Pass optional `cluster_id` to read logs from a registered external kubeconfig cluster."
         ),
         "inputSchema": {
             "type": "object",
@@ -96,6 +113,7 @@ MCP_TOOLS: list[dict[str, Any]] = [
                 "tail_lines": {"type": "integer", "default": 120, "description": "Number of trailing log lines (1-1000)"},
                 "container": {"type": "string", "description": "Optional container name for multi-container pods"},
                 "previous": {"type": "boolean", "default": False, "description": "If true, fetch logs from previous terminated container"},
+                "cluster_id": {"type": "string", "description": "Optional registered cluster_id"},
             },
             "required": ["namespace", "pod_name"],
         },
@@ -132,9 +150,11 @@ MCP_TOOLS: list[dict[str, Any]] = [
     {
         "name": "gpu_smart_allocate_gpu",
         "description": (
-            "[Step 2 — Allocate GPU] Atomically match AND claim the most suitable GPU(s) on the live cluster "
-            "for a workload, returning an `allocation.id` and topology/storage evidence. "
-            "Remember to release the allocation via `gpu_release_gpu_allocation` when the task finishes."
+            "[Step 2 — Reserve & Claim GPU] Atomically match AND reserve the most suitable GPU(s) on the cluster "
+            "inventory (subject to your Guardrail max_gpus_per_job, max_concurrent_gpus, allowed_skus & budget). "
+            "Note: by default (`auto_submit=false`) this reserves the GPU slot logically; set `auto_submit=true` "
+            "(or follow up with `gpu_submit_scheduler_job` / `gpu_deploy_hf_model`) to launch execution. "
+            "Always release via `gpu_release_gpu_allocation` when done."
         ),
         "inputSchema": {
             "type": "object",
@@ -151,6 +171,7 @@ MCP_TOOLS: list[dict[str, Any]] = [
                 "required_storage_gib": {"type": "number"},
                 "required_gpus": {"type": "integer"},
                 "objective": {"type": "string", "default": "balanced"},
+                "auto_submit": {"type": "boolean", "default": False, "description": "If true, also submit a quick-run job on the claimed GPU"},
             },
         },
     },
@@ -565,11 +586,14 @@ async def _dispatch_tool_in_process(
         if name == "gpu_list_clusters":
             return await _req("GET", "/api/v1/clusters")
         if name == "gpu_cluster_topology":
-            return await _req("GET", "/api/v1/cluster-monitor/topology")
+            qs = f"?cluster_id={urllib.parse.quote(str(args['cluster_id']))}" if args.get("cluster_id") else ""
+            return await _req("GET", f"/api/v1/cluster-monitor/topology{qs}")
         if name == "gpu_cluster_services":
-            return await _req("GET", "/api/v1/cluster-monitor/services")
+            qs = f"?cluster_id={urllib.parse.quote(str(args['cluster_id']))}" if args.get("cluster_id") else ""
+            return await _req("GET", f"/api/v1/cluster-monitor/services{qs}")
         if name == "gpu_cluster_storage":
-            return await _req("GET", "/api/v1/cluster-monitor/storage")
+            qs = f"?cluster_id={urllib.parse.quote(str(args['cluster_id']))}" if args.get("cluster_id") else ""
+            return await _req("GET", f"/api/v1/cluster-monitor/storage{qs}")
         if name == "gpu_get_pod_logs":
             ns = urllib.parse.quote(str(args["namespace"]), safe="")
             pod = urllib.parse.quote(str(args["pod_name"]), safe="")
@@ -578,6 +602,7 @@ async def _dispatch_tool_in_process(
                     "tail_lines": int(args.get("tail_lines", 120)),
                     "previous": str(bool(args.get("previous", False))).lower(),
                     **({"container": str(args["container"])} if args.get("container") else {}),
+                    **({"cluster_id": str(args["cluster_id"])} if args.get("cluster_id") else {}),
                 }
             )
             return await _req("GET", f"/api/v1/cluster-monitor/pods/{ns}/{pod}/logs?{qs}")

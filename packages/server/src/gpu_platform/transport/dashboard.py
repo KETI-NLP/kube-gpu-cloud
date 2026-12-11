@@ -4543,13 +4543,19 @@ function renderClusterTopology(topo) {
   $("v34ClusterKpi").textContent = `Nodes:${c.ready_nodes ?? 0}/${c.total_nodes ?? 0} · GPUs:${c.allocated_gpus ?? 0}/${c.total_gpus ?? 0} · SM:${c.avg_sm_util_pct ?? 0}% · ${c.total_power_kw ?? 0}kW · Alerts:${c.active_alerts_count ?? 0}`;
 }
 
+function getSelectedClusterParam(prefix = "&") {
+  const val = ($("globalClusterSelect")?.value || "").trim();
+  if (!val || val === "kube-gpu-cloud" || val === "in-cluster-local") return "";
+  return `${prefix}cluster_id=${encodeURIComponent(val)}`;
+}
+
 async function refreshClusterTopology(silent = false) {
   const tok = getToken();
   if (!tok) { if (!silent) openLoginModal(); return null; }
   try {
     const topo = await apiReq(
       "GET",
-      `/api/v1/cluster-monitor/topology?include_k8s=true&auto_bootstrap=true&window=${encodeURIComponent(telemetryWindow)}`,
+      `/api/v1/cluster-monitor/topology?include_k8s=true&auto_bootstrap=true&window=${encodeURIComponent(telemetryWindow)}${getSelectedClusterParam("&")}`,
       tok
     );
     if (Array.isArray(topo.history) && topo.history.length) telemetryHistory = topo.history.slice(-120);
@@ -5047,7 +5053,9 @@ $("closeDrilldownBtn")?.addEventListener("click", () => {
   selectedDrillGpu = null;
 });
 $("globalClusterSelect").addEventListener("change", () => {
-  showToast(`Switched cluster to ${$("globalClusterSelect").value}`, "info");
+  showToast(`Switched active cluster to ${$("globalClusterSelect").value}`, "ok");
+  refreshClusterTopology(true);
+  loadClusterServicesAndStorage(true);
   startTelemetryStream();
 });
 $("topoMatrixNodeSelect")?.addEventListener("change", () => {
@@ -5745,9 +5753,10 @@ async function loadClusterServicesAndStorage(silent = false) {
   const tok = getToken();
   if (!tok) { if (!silent) openLoginModal(); return; }
   try {
+    const cq = getSelectedClusterParam("?");
     const [svc, stor] = await Promise.all([
-      apiReq("GET", "/api/v1/cluster-monitor/services", tok),
-      apiReq("GET", "/api/v1/cluster-monitor/storage", tok),
+      apiReq("GET", `/api/v1/cluster-monitor/services${cq}`, tok),
+      apiReq("GET", `/api/v1/cluster-monitor/storage${cq}`, tok),
     ]);
     lastServicesData = svc;
     lastStorageData = stor;
@@ -5801,7 +5810,7 @@ async function fetchPodLogs() {
   const tail = Number($("podLogTail")?.value || 120);
   if ($("podLogPre")) $("podLogPre").textContent = "Fetching live logs from Kubernetes API…";
   try {
-    const res = await apiReq("GET", `/api/v1/cluster-monitor/pods/${encodeURIComponent(curPodLogTarget.ns)}/${encodeURIComponent(curPodLogTarget.pod)}/logs?tail_lines=${tail}`, tok);
+    const res = await apiReq("GET", `/api/v1/cluster-monitor/pods/${encodeURIComponent(curPodLogTarget.ns)}/${encodeURIComponent(curPodLogTarget.pod)}/logs?tail_lines=${tail}${getSelectedClusterParam("&")}`, tok);
     curPodLogRaw = res.ok ? (res.logs || "") : `Error: ${res.error || "Unable to fetch pod logs"}`;
     if ($("podLogMeta")) {
       $("podLogMeta").textContent = res.ok

@@ -2760,11 +2760,21 @@ def register_cluster_monitor_routes(
             headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
         )
 
+    def _resolve_remote_conn(tid: str, cluster_id: str | None) -> dict[str, Any] | None:
+        cid = (cluster_id or "").strip()
+        if not cid or cid in {"in-cluster-local", os.environ.get("GPU_PLATFORM_CLUSTER_NAME", "kube-gpu-cloud")}:
+            return None
+        reg = getattr(app.state, "cluster_registry", None)
+        if reg is None or not hasattr(reg, "get_decrypted_connection"):
+            return None
+        return reg.get_decrypted_connection(tid, cid)
+
     @app.get("/api/v1/cluster-monitor/topology", include_in_schema=False)
     def cluster_monitor_topology_route(
         include_k8s: bool = True,
         auto_bootstrap: bool = False,
         window: str = "15m",
+        cluster_id: str | None = None,
         authorization: str | None = Header(default=None),
     ):
         tid, _owner = authenticate_actor_or_api_key(
@@ -2775,6 +2785,13 @@ def register_cluster_monitor_routes(
             api_key_store=getattr(app.state, "api_key_store", None),
             required_scope="monitoring:read",
         )
+        remote_conn = _resolve_remote_conn(tid, cluster_id)
+        if remote_conn is not None:
+            from gpu_platform.application.cluster_registry import poll_remote_cluster_topology
+
+            topo = poll_remote_cluster_topology(remote_conn)
+            topo["window"] = window
+            return topo
         if auto_bootstrap and not mgr.list_nodes(tid):
             mgr.sample_live_tick(tid, auto_bootstrap=True, metrics_registry=metrics_registry)
         topo = mgr.build_topology(
@@ -2917,9 +2934,10 @@ def register_cluster_monitor_routes(
         category: str | None = None,
         node: str | None = None,
         q: str | None = None,
+        cluster_id: str | None = None,
         authorization: str | None = Header(default=None),
     ):
-        authenticate_actor_or_api_key(
+        tid, _owner = authenticate_actor_or_api_key(
             uow_factory,
             run,
             token_parser,
@@ -2927,9 +2945,15 @@ def register_cluster_monitor_routes(
             api_key_store=getattr(app.state, "api_key_store", None),
             required_scope="monitoring:read",
         )
-        from gpu_platform.application.cluster_services_storage import poll_in_cluster_services
+        remote_conn = _resolve_remote_conn(tid, cluster_id)
+        if remote_conn is not None:
+            from gpu_platform.application.cluster_registry import poll_remote_cluster_services
 
-        inv = poll_in_cluster_services()
+            inv = poll_remote_cluster_services(remote_conn)
+        else:
+            from gpu_platform.application.cluster_services_storage import poll_in_cluster_services
+
+            inv = poll_in_cluster_services()
         items = list(inv.get("items") or [])
         if category and category.strip().lower() not in {"all", ""}:
             cat_f = category.strip().lower()
@@ -2952,9 +2976,10 @@ def register_cluster_monitor_routes(
 
     @app.get("/api/v1/cluster-monitor/storage", include_in_schema=False)
     def cluster_monitor_storage_route(
+        cluster_id: str | None = None,
         authorization: str | None = Header(default=None),
     ):
-        authenticate_actor_or_api_key(
+        tid, _owner = authenticate_actor_or_api_key(
             uow_factory,
             run,
             token_parser,
@@ -2962,6 +2987,11 @@ def register_cluster_monitor_routes(
             api_key_store=getattr(app.state, "api_key_store", None),
             required_scope="monitoring:read",
         )
+        remote_conn = _resolve_remote_conn(tid, cluster_id)
+        if remote_conn is not None:
+            from gpu_platform.application.cluster_registry import poll_remote_cluster_storage
+
+            return poll_remote_cluster_storage(remote_conn)
         from gpu_platform.application.cluster_services_storage import poll_in_cluster_storage
 
         return poll_in_cluster_storage()
@@ -2972,9 +3002,10 @@ def register_cluster_monitor_routes(
         pod_name: str,
         container: str | None = None,
         tail_lines: int = 120,
+        cluster_id: str | None = None,
         authorization: str | None = Header(default=None),
     ):
-        authenticate_actor_or_api_key(
+        tid, _owner = authenticate_actor_or_api_key(
             uow_factory,
             run,
             token_parser,
@@ -2982,9 +3013,20 @@ def register_cluster_monitor_routes(
             api_key_store=getattr(app.state, "api_key_store", None),
             required_scope="monitoring:read",
         )
-        from gpu_platform.application.cluster_services_storage import poll_in_cluster_pod_logs
-
+        remote_conn = _resolve_remote_conn(tid, cluster_id)
         try:
+            if remote_conn is not None:
+                from gpu_platform.application.cluster_registry import poll_remote_cluster_pod_logs
+
+                return poll_remote_cluster_pod_logs(
+                    remote_conn,
+                    namespace=namespace,
+                    pod_name=pod_name,
+                    container=container,
+                    tail_lines=tail_lines,
+                )
+            from gpu_platform.application.cluster_services_storage import poll_in_cluster_pod_logs
+
             return poll_in_cluster_pod_logs(
                 namespace=namespace,
                 pod_name=pod_name,

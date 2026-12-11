@@ -290,14 +290,42 @@ def register_billing_report_routes(app, uow_factory, run, token_parser) -> None:
             )
             rec = key_store.verify(credential, required_scope="billing:read")
             allowed_from_key = {rec.project_id} if rec and rec.project_id else None
-            report = run(
-                lambda: generate_monthly_chargeback(
+
+            def _load_key() -> dict[str, Any]:
+                try:
+                    tid_uuid = UUID(tid_str)
+                except ValueError:
+                    with uow_factory() as u:
+                        row = u.conn.execute(
+                            "SELECT id FROM control.tenants ORDER BY id ASC LIMIT 1"
+                        ).fetchone()
+                    if row is None:
+                        start, end = _month_bounds(target_month)
+                        return {
+                            "month": target_month,
+                            "period_start": start.isoformat(),
+                            "period_end": end.isoformat(),
+                            "tenant_id": tid_str,
+                            "totals": {
+                                "projects": 0,
+                                "settled_attempts": 0,
+                                "settled_gpu_ms": 0,
+                                "settled_gpu_hours": 0.0,
+                                "charged_microcredits": 0,
+                                "granted_microcredits": 0,
+                                "unknown_hold_microcredits": 0,
+                            },
+                            "items": [],
+                        }
+                    tid_uuid = UUID(str(row["id"]))
+                return generate_monthly_chargeback(
                     uow_factory,
-                    tenant_id=UUID(tid_str),
+                    tenant_id=tid_uuid,
                     month=target_month,
                     allowed_project_ids=allowed_from_key,
                 )
-            )
+
+            report = run(_load_key)
         else:
 
             def _load() -> dict[str, Any]:

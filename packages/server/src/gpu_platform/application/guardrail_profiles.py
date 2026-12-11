@@ -25,6 +25,7 @@ from gpu_platform.application.state_store import MemoryStateStore, PlatformState
 
 _NS_GUARDRAILS = "v4_10_guardrail_profiles"
 _NS_TEAMS_GOV = "v4_10_team_governance"
+_NS_USER_SPEND = "v4_11_user_budget_spend"
 _SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9\-_]{1,48}$")
 
 
@@ -358,6 +359,7 @@ class GuardrailProfileManager:
         )
         profile = self.get_profile(tenant_id, guardrail_id) if guardrail_id else None
         personal_budget = int(user_rec.get("monthly_budget_microcredits", 0)) if user_rec else 0
+        personal_spent = self.get_user_monthly_spend(tenant_id, username)
 
         team_budget_limit = int(team_rec.get("monthly_budget_microcredits", 0)) if team_rec else 0
         team_budget_spent = int(team_rec.get("spent_microcredits", 0)) if team_rec else 0
@@ -365,7 +367,7 @@ class GuardrailProfileManager:
             for cap in team_budget_cap_manager.list_caps(tenant_id):
                 if cap.get("team_id") == team_id:
                     team_budget_limit = max(team_budget_limit, int(cap.get("monthly_limit_microcredits", 0)))
-                    team_budget_spent = int(cap.get("spent_microcredits", 0))
+                    team_budget_spent = max(team_budget_spent, int(cap.get("spent_microcredits", 0)))
 
         return {
             "owner_id": owner_id,
@@ -376,10 +378,103 @@ class GuardrailProfileManager:
             "guardrail_id": profile["id"] if profile else None,
             "guardrail": profile,
             "personal_budget_microcredits": personal_budget,
+            "personal_spent_microcredits": personal_spent,
             "team_budget_microcredits": team_budget_limit,
             "team_spent_microcredits": team_budget_spent,
             "team_exceed_action": str(team_rec.get("exceed_action", "block")) if team_rec else "block",
         }
+
+    def _month_key(self) -> str:
+        return datetime.now(UTC).strftime("%Y-%m")
+
+    def get_user_monthly_spend(self, tenant_id: str, username: str) -> int:
+        key = f"{tenant_id}::{username}::{self._month_key()}"
+        rec = self._store.get(_NS_USER_SPEND, key)
+        return int(rec.get("spent_microcredits", 0)) if rec else 0
+
+    def record_spend(
+        self,
+        *,
+        tenant_id: str,
+        owner_id: str,
+        amount_microcredits: int,
+        user_account_manager=None,
+        team_budget_cap_manager=None,
+    ) -> dict[str, Any]:
+        amt = max(0, int(amount_microcredits))
+        if amt == 0:
+            return {"recorded": 0}
+        eff = self.resolve_effective(
+            tenant_id=tenant_id,
+            owner_id=owner_id,
+            user_account_manager=user_account_manager,
+            team_budget_cap_manager=team_budget_cap_manager,
+        )
+        username = str(eff["username"])
+        team_id = str(eff["team_id"])
+        mk = self._month_key()
+        with self._lock:
+            ukey = f"{tenant_id}::{username}::{mk}"
+            urec = self._store.get(_NS_USER_SPEND, ukey) or {
+                "tenant_id": tenant_id,
+                "username": username,
+                "month": mk,
+                "spent_microcredits": 0,
+            }
+            urec["spent_microcredits"] = int(urec.get("spent_microcredits", 0)) + amt
+            urec["updated_at"] = _now_iso()
+            self._store.put(_NS_USER_SPEND, ukey, urec, tenant_id=tenant_id)
+
+            tkey = self._tkey(tenant_id, team_id)
+            trec = self._store.get(_NS_TEAMS_GOV, tkey)
+            if trec is not None:
+                trec["spent_microcredits"] = int(trec.get("spent_microcredits", 0)) + amt
+                trec["updated_at"] = _now_iso()
+                self._store.put(_NS_TEAMS_GOV, tkey, trec, tenant_id=tenant_id)
+
+        if team_budget_cap_manager is not None and hasattr(team_budget_cap_manager, "record_spend"):
+            try:
+                team_budget_cap_manager.record_spend(
+                    tenant_id=tenant_id, team_id=team_id, amount_microcredits=amt
+                )
+            except Exception:
+                pass
+        return {
+            "recorded": amt,
+            "username": username,
+            "team_id": team_id,
+            "personal_spent_microcredits": int(urec["spent_microcredits"]),
+        }
+
+    def compute_active_gpus(
+        self,
+        *,
+        tenant_id: str,
+        owner_id: str,
+        smart_allocator_manager=None,
+        scheduling_policy_engine=None,
+    ) -> int:
+        """Count caller's currently claimed/queued/running GPUs across Allocator and Scheduler."""
+        username = owner_id[5:] if owner_id.startswith("user:") else owner_id
+        owner_aliases = {owner_id, username, f"user:{username}"}
+        total = 0
+        if smart_allocator_manager is not None and hasattr(smart_allocator_manager, "list_allocations"):
+            try:
+                for alloc in smart_allocator_manager.list_allocations(tenant_id, status="Allocated"):
+                    if str(alloc.get("owner") or "") in owner_aliases:
+                        total += max(1, int(alloc.get("gpu_count", 1)))
+            except Exception:
+                pass
+        if scheduling_policy_engine is not None and hasattr(scheduling_policy_engine, "list_jobs"):
+            try:
+                for job in scheduling_policy_engine.list_jobs(tenant_id):
+                    if str(job.get("owner_id") or "") in owner_aliases and str(
+                        job.get("state") or ""
+                    ) in {"Queued", "Running", "PendingApproval", "PausedByPreemption"}:
+                        total += max(1, int(job.get("gpus", 1)))
+            except Exception:
+                pass
+        return total
 
     def check_action(
         self,
@@ -388,6 +483,8 @@ class GuardrailProfileManager:
         owner_id: str,
         user_account_manager=None,
         team_budget_cap_manager=None,
+        smart_allocator_manager=None,
+        scheduling_policy_engine=None,
         gpus: int | None = None,
         gpu_sku: str | None = None,
         duration_hours: float | None = None,
@@ -395,7 +492,7 @@ class GuardrailProfileManager:
         mcp_tool: str | None = None,
         estimated_microcredits: int = 0,
     ) -> tuple[bool, dict[str, Any] | None]:
-        """Enforce effective Guardrail & Team Budget. Admins bypass user guardrails unless explicitly bound."""
+        """Enforce effective Guardrail (including max_concurrent_gpus & personal/team budget)."""
         eff = self.resolve_effective(
             tenant_id=tenant_id,
             owner_id=owner_id,
@@ -427,6 +524,29 @@ class GuardrailProfileManager:
                         f"of {gr['max_gpus_per_job']} GPU(s) per job."
                     ),
                 }
+            if gpus is not None and int(gr.get("max_concurrent_gpus", 0)) > 0:
+                active = self.compute_active_gpus(
+                    tenant_id=tenant_id,
+                    owner_id=owner_id,
+                    smart_allocator_manager=smart_allocator_manager,
+                    scheduling_policy_engine=scheduling_policy_engine,
+                )
+                max_conc = int(gr["max_concurrent_gpus"])
+                if active + int(gpus) > max_conc:
+                    return False, {
+                        "code": "GuardrailViolation",
+                        "status_code": 403,
+                        "guardrail_id": gr["id"],
+                        "guardrail_name": gr["name"],
+                        "rule": "max_concurrent_gpus",
+                        "active_gpus": active,
+                        "requested_gpus": int(gpus),
+                        "max_concurrent_gpus": max_conc,
+                        "message": (
+                            f"Active ({active}) + requested ({gpus}) GPUs exceeds Guardrail '{gr['name']}' "
+                            f"concurrent limit of {max_conc} GPU(s)."
+                        ),
+                    }
             allowed_skus = list(gr.get("allowed_skus") or [])
             if gpu_sku and allowed_skus and gpu_sku not in allowed_skus:
                 return False, {
@@ -461,6 +581,28 @@ class GuardrailProfileManager:
                     "rule": "allow_urgent_expedite",
                     "message": f"Urgent priority is not enabled under Guardrail '{gr['name']}'.",
                 }
+        # Personal monthly budget cap enforcement (explicit user override, or guardrail monthly budget)
+        personal_lim = int(eff.get("personal_budget_microcredits") or 0)
+        if personal_lim <= 0 and gr is not None:
+            personal_lim = int(gr.get("monthly_budget_microcredits") or 0)
+        personal_spent = int(eff.get("personal_spent_microcredits") or 0)
+        if personal_lim > 0 and (
+            (estimated_microcredits > 0 and (personal_spent + int(estimated_microcredits)) > personal_lim)
+            or (gpus is not None and personal_spent >= personal_lim)
+        ):
+            return False, {
+                "code": "BudgetCapExceeded",
+                "status_code": 402,
+                "username": eff["username"],
+                "rule": "personal_monthly_budget",
+                "spent_microcredits": personal_spent,
+                "estimated_microcredits": int(estimated_microcredits),
+                "limit_microcredits": personal_lim,
+                "message": (
+                    f"Personal monthly budget cap exceeded for '{eff['username']}' "
+                    f"({personal_spent} + {estimated_microcredits} > {personal_lim} µC)."
+                ),
+            }
         # Team hard budget cap enforcement
         team_lim = int(eff.get("team_budget_microcredits") or 0)
         team_spent = int(eff.get("team_spent_microcredits") or 0)
@@ -521,6 +663,12 @@ def register_guardrail_profile_routes(
             owner_id=owner,
             user_account_manager=getattr(app.state, "user_account_manager", None),
             team_budget_cap_manager=getattr(app.state, "team_budget_cap_manager", None),
+        )
+        eff["active_gpus"] = mgr.compute_active_gpus(
+            tenant_id=tid,
+            owner_id=owner,
+            smart_allocator_manager=getattr(app.state, "smart_gpu_allocator_manager", None),
+            scheduling_policy_engine=getattr(app.state, "scheduler_engine", None),
         )
         return JSONResponse(eff)
 

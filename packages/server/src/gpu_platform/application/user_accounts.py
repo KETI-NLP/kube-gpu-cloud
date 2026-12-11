@@ -698,7 +698,11 @@ def register_user_account_routes(
                 role=str(body.get("role", "Researcher")),
                 team_id=str(body.get("team_id", "default")),
                 guardrail_id=body.get("guardrail_id"),
-                monthly_budget_microcredits=int(body.get("monthly_budget_microcredits", 0) or 0),
+                monthly_budget_microcredits=int(
+                    body.get("monthly_budget_microcredits")
+                    if body.get("monthly_budget_microcredits") is not None
+                    else (body.get("personal_budget_microcredits") or 0)
+                ),
                 iam_manager=getattr(app.state, "iam_policy_manager", None),
             )
             return JSONResponse(user, status_code=201)
@@ -732,7 +736,12 @@ def register_user_account_routes(
                 monthly_budget_microcredits=(
                     int(body["monthly_budget_microcredits"])
                     if "monthly_budget_microcredits" in body and body["monthly_budget_microcredits"] is not None
-                    else None
+                    else (
+                        int(body["personal_budget_microcredits"])
+                        if "personal_budget_microcredits" in body
+                        and body["personal_budget_microcredits"] is not None
+                        else None
+                    )
                 ),
                 status=body.get("status"),
                 api_key_store=getattr(app.state, "api_key_store", None),

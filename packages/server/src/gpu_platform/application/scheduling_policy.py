@@ -1218,6 +1218,7 @@ def register_scheduling_policy_routes(
         )
         try:
             body = await request.json()
+            est_uc = int(body.get("estimated_microcredits", 0))
             gr_mgr = getattr(app.state, "guardrail_profile_manager", None)
             if gr_mgr is not None:
                 ok_gr, viol = gr_mgr.check_action(
@@ -1225,11 +1226,13 @@ def register_scheduling_policy_routes(
                     owner_id=owner,
                     user_account_manager=getattr(app.state, "user_account_manager", None),
                     team_budget_cap_manager=getattr(app.state, "team_budget_cap_manager", None),
+                    smart_allocator_manager=getattr(app.state, "smart_gpu_allocator_manager", None),
+                    scheduling_policy_engine=eng,
                     gpus=int(body.get("gpus", 1)),
                     gpu_sku=str(body.get("gpu_sku") or "") or None,
                     duration_hours=float(body.get("estimated_minutes", 60.0)) / 60.0,
                     priority_tier=str(body.get("priority_tier", "normal")),
-                    estimated_microcredits=int(body.get("estimated_microcredits", 0)),
+                    estimated_microcredits=est_uc,
                 )
                 if not ok_gr and viol is not None:
                     return JSONResponse(
@@ -1247,7 +1250,7 @@ def register_scheduling_policy_routes(
                 memory_gib=float(body.get("memory_gib", 32.0)),
                 priority_tier=str(body.get("priority_tier", "normal")),
                 estimated_minutes=float(body.get("estimated_minutes", 60.0)),
-                estimated_microcredits=int(body.get("estimated_microcredits", 0)),
+                estimated_microcredits=est_uc,
                 preemptible=body.get("preemptible"),
                 checkpoint_ready=bool(body.get("checkpoint_ready", True)),
                 gpu_sku=str(body.get("gpu_sku", "NVIDIA-H100-80GB")),
@@ -1259,6 +1262,14 @@ def register_scheduling_policy_routes(
                 is_borrowed_quota=bool(body.get("is_borrowed_quota", False)),
                 replay_manifest=body.get("replay_manifest"),
             )
+            if gr_mgr is not None and est_uc > 0:
+                gr_mgr.record_spend(
+                    tenant_id=tid,
+                    owner_id=owner,
+                    amount_microcredits=est_uc,
+                    user_account_manager=getattr(app.state, "user_account_manager", None),
+                    team_budget_cap_manager=getattr(app.state, "team_budget_cap_manager", None),
+                )
         except PermissionError as exc:
             return JSONResponse(
                 {"error": {"code": "PartitionAccessDenied", "message": str(exc)}}, status_code=403
