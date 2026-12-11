@@ -2683,6 +2683,27 @@ def register_cluster_monitor_routes(
                             "status": str(fc.get("status") or "Healthy"),
                         }
                     )
+        reg = getattr(app.state, "cluster_registry", None)
+        if reg is not None and hasattr(reg, "list_clusters"):
+            for rc in reg.list_clusters(tid):
+                if rc.get("is_builtin"):
+                    continue
+                cid = str(rc.get("id") or "")
+                if cid and all(x["id"] != cid for x in items):
+                    items.append(
+                        {
+                            "id": cid,
+                            "name": str(rc.get("name") or cid),
+                            "role": "Kubeconfig",
+                            "region": str(rc.get("context") or "external"),
+                            "server": str(rc.get("server") or ""),
+                            "total_nodes": int(rc.get("node_count") or 0),
+                            "total_gpus": int(rc.get("gpu_count") or 0),
+                            "allocated_gpus": 0,
+                            "rdma_nodes": 0,
+                            "status": str(rc.get("status") or "Registered"),
+                        }
+                    )
         return {"items": items, "active_cluster": primary_name}
 
     @app.get("/api/v1/cluster-monitor/stream/telemetry", include_in_schema=False)

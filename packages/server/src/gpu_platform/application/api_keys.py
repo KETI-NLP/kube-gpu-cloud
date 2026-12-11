@@ -162,7 +162,7 @@ class ScopedApiKeyStore:
         self,
         raw_token: str,
         *,
-        required_scope: str,
+        required_scope: str | None = None,
         project_id: str | None = None,
         now: datetime | None = None,
     ) -> ScopedApiKeyRecord | None:
@@ -181,7 +181,7 @@ class ScopedApiKeyStore:
         ts = datetime.now(UTC) if now is None else now
         if datetime.fromisoformat(rec.expires_at) <= ts:
             return None
-        if "*" not in rec.scopes and required_scope not in rec.scopes:
+        if required_scope and "*" not in rec.scopes and required_scope not in rec.scopes:
             return None
         if rec.project_id is not None and project_id is not None and rec.project_id != project_id:
             return None
@@ -264,35 +264,82 @@ def register_api_key_routes(
     mgr = store if store is not None else ScopedApiKeyStore(state_store=state_store)
     app.state.api_key_store = mgr
 
-    def _auth_actor(authorization: str | None) -> tuple[str, str]:
+    def _auth_caller(authorization: str | None) -> tuple[str, str, set[str], bool]:
+        """Return (tenant_id, owner_id, effective_scopes, is_admin).
+
+        - Admins (OIDC/core actors or keys with '*' / 'ops:admin') manage all tenant keys.
+        - Logged-in local users (Researcher, TeamLead, InferenceAppDev, etc.) may self-issue,
+          list, rotate, and revoke THEIR OWN API keys strictly within their role's scopes
+          (zero privilege escalation).
+        - Non-admin machine API keys cannot mint new keys (403).
+        """
         credential = token_parser(authorization)
         if credential.startswith("gp_sk_"):
-            rec = mgr.verify(credential, required_scope="ops:admin")
-            if rec is not None:
-                return rec.tenant_id, rec.owner_id
+            rec = mgr.verify(credential, required_scope=None)
+            if rec is None:
+                from gpu_platform.domain.models import Problem
+
+                raise Problem("Forbidden", 403, "API key is invalid, revoked, or expired")
+            scopes = set(rec.scopes)
+            is_admin = "*" in scopes or "ops:admin" in scopes
+            if is_admin:
+                return rec.tenant_id, rec.owner_id, scopes, True
+            user_mgr = getattr(app.state, "user_account_manager", None)
+            user_prof = (
+                user_mgr.lookup_session_user(raw_token=credential, tenant_id=rec.tenant_id)
+                if user_mgr is not None and hasattr(user_mgr, "lookup_session_user")
+                else None
+            )
+            if user_prof is not None:
+                return rec.tenant_id, rec.owner_id, set(user_prof.get("scopes") or scopes), False
             from gpu_platform.domain.models import Problem
 
             raise Problem(
-                "Forbidden", 403, "API key lacks required 'ops:admin' scope or is invalid"
+                "Forbidden", 403, "API key lacks required 'ops:admin' scope or user session"
             )
 
-        def _check() -> tuple[str, str]:
+        def _check() -> tuple[str, str, set[str], bool]:
             with uow_factory() as u:
                 actor = u.identity.authenticate(hashlib.sha256(credential.encode()).hexdigest())
-                return str(actor.tenant_id), str(actor.id)
+                return str(actor.tenant_id), str(actor.id), {"*"}, True
 
         return run(_check)
 
     @app.post("/api/v1/api-keys", include_in_schema=False)
     async def create_api_key(request: Request, authorization: str | None = Header(default=None)):
-        tid, owner = _auth_actor(authorization)
+        tid, owner, caller_scopes, is_admin = _auth_caller(authorization)
         try:
             body = await request.json()
+            raw_scopes = body.get("scopes")
+            if raw_scopes is None:
+                req_scopes = (
+                    ["inference:only"]
+                    if is_admin
+                    else sorted(s for s in caller_scopes if s not in {"*", "ops:admin"})
+                    or ["monitoring:read"]
+                )
+            else:
+                req_scopes = [str(s).strip() for s in raw_scopes if str(s).strip()]
+            if not is_admin:
+                forbidden = [
+                    s for s in req_scopes if s in {"*", "ops:admin"} or s not in caller_scopes
+                ]
+                if forbidden:
+                    return JSONResponse(
+                        {
+                            "error": {
+                                "code": "PrivilegeEscalationDenied",
+                                "message": f"Requested scopes exceed your role permissions: {', '.join(forbidden)}",
+                                "allowed_scopes": sorted(caller_scopes),
+                            }
+                        },
+                        status_code=403,
+                    )
             rec, plaintext = mgr.create(
                 tenant_id=tid,
                 owner_id=owner,
                 name=str(body.get("name", "")),
-                scopes=[str(s) for s in (body.get("scopes") or ["inference:only"])],
+                scopes=req_scopes,
                 project_id=str(body["project_id"]) if body.get("project_id") else None,
                 ttl_days=int(body.get("ttl_days", 30)),
                 rpm_limit=int(body.get("rpm_limit", 0)),
@@ -306,12 +353,26 @@ def register_api_key_routes(
 
     @app.get("/api/v1/api-keys", include_in_schema=False)
     def list_api_keys(authorization: str | None = Header(default=None)):
-        tid, _owner = _auth_actor(authorization)
-        return JSONResponse({"items": mgr.list_for_tenant(tid), "backend": mgr.backend_name})
+        tid, owner, _caller_scopes, is_admin = _auth_caller(authorization)
+        items = mgr.list_for_tenant(tid)
+        if not is_admin:
+            items = [
+                it
+                for it in items
+                if it.get("owner_id") == owner and not str(it.get("name", "")).startswith("session:")
+            ]
+        return JSONResponse({"items": items, "backend": mgr.backend_name})
 
     @app.post("/api/v1/api-keys/{key_id}/rotate", include_in_schema=False)
     def rotate_api_key(key_id: str, authorization: str | None = Header(default=None)):
-        tid, _owner = _auth_actor(authorization)
+        tid, owner, _caller_scopes, is_admin = _auth_caller(authorization)
+        if not is_admin:
+            existing = next((it for it in mgr.list_for_tenant(tid) if it.get("id") == key_id), None)
+            if existing is not None and existing.get("owner_id") != owner:
+                return JSONResponse(
+                    {"error": {"code": "Forbidden", "message": "Cannot rotate another user's API key"}},
+                    status_code=403,
+                )
         rotated = mgr.rotate(key_id, tenant_id=tid)
         if rotated is None:
             return JSONResponse(
@@ -323,7 +384,14 @@ def register_api_key_routes(
     @app.post("/api/v1/api-keys/{key_id}/revoke", include_in_schema=False)
     @app.delete("/api/v1/api-keys/{key_id}", include_in_schema=False)
     def revoke_api_key(key_id: str, authorization: str | None = Header(default=None)):
-        tid, _owner = _auth_actor(authorization)
+        tid, owner, _caller_scopes, is_admin = _auth_caller(authorization)
+        if not is_admin:
+            existing = next((it for it in mgr.list_for_tenant(tid) if it.get("id") == key_id), None)
+            if existing is not None and existing.get("owner_id") != owner:
+                return JSONResponse(
+                    {"error": {"code": "Forbidden", "message": "Cannot revoke another user's API key"}},
+                    status_code=403,
+                )
         rec = mgr.revoke(key_id, tenant_id=tid)
         if rec is None:
             return JSONResponse(

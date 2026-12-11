@@ -611,6 +611,78 @@ MCP_TOOLS: list[dict[str, Any]] = [
             },
         },
     },
+    {
+        "name": "gpu_list_clusters",
+        "description": "[Step 1 — Discovery] List all registered Kubernetes GPU clusters (in-cluster + kubeconfig) with health, K8s version, node count, and GPU count.",
+        "inputSchema": {"type": "object", "properties": {}},
+    },
+    {
+        "name": "gpu_cluster_topology",
+        "description": "[Step 1 — Discovery] Inspect real-time cluster hardware topology (nodes, GPU SKUs, VRAM, NVLink/PCIe/Ethernet interconnect, free GPUs).",
+        "inputSchema": {"type": "object", "properties": {}},
+    },
+    {
+        "name": "gpu_cluster_services",
+        "description": "[Observability] Discover where cluster platform services (Registry, Longhorn, Prometheus, DCGM, Schedulers, Workloads) run across physical nodes.",
+        "inputSchema": {"type": "object", "properties": {}},
+    },
+    {
+        "name": "gpu_cluster_storage",
+        "description": "[Step 1 — Storage Check] Inspect per-node Longhorn physical disk free GiB, DiskPressure flags, PVCs, and orphan PVs before large jobs.",
+        "inputSchema": {"type": "object", "properties": {}},
+    },
+    {
+        "name": "gpu_get_pod_logs",
+        "description": "[Zero-SSH Debugging] Fetch read-only tail logs of any Kubernetes pod without SSH.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "namespace": {"type": "string"},
+                "pod_name": {"type": "string"},
+                "tail_lines": {"type": "integer", "default": 120},
+                "container": {"type": "string"},
+            },
+            "required": ["namespace", "pod_name"],
+        },
+    },
+    {
+        "name": "gpu_smart_match_gpu",
+        "description": "[Step 2 — Dry-Run Sizing] Calculate VRAM/TFLOPS/storage GiB requirements and rank live cluster GPU candidates without allocating yet.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "workload_type": {"type": "string", "default": "inference"},
+                "model_params_b": {"type": "number"},
+                "precision": {"type": "string", "default": "bf16"},
+                "required_storage_gib": {"type": "number"},
+                "objective": {"type": "string", "default": "balanced"},
+            },
+        },
+    },
+    {
+        "name": "gpu_release_gpu_allocation",
+        "description": "[Step 4 — Cleanup] Atomically release a previously allocated Smart GPU claim by allocation_id.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"allocation_id": {"type": "string"}},
+            "required": ["allocation_id"],
+        },
+    },
+    {
+        "name": "gpu_submit_scheduler_job",
+        "description": "[Step 3 — Enqueue Job] Submit a prioritized GPU job (normal/urgent/preemptible) to the scheduler queue.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "name": {"type": "string"},
+                "gpus": {"type": "integer", "default": 1},
+                "gpu_sku": {"type": "string", "default": "NVIDIA-GB10"},
+                "priority_tier": {"type": "string", "default": "normal"},
+                "estimated_minutes": {"type": "number", "default": 60},
+            },
+            "required": ["name"],
+        },
+    },
 ]
 
 
@@ -835,6 +907,33 @@ class GpuCloudMcpServer:
                 retention_days=int(arguments.get("retention_days", 30)),
                 dry_run=bool(arguments.get("dry_run", True)),
             )
+        if name == "gpu_list_clusters":
+            return {"items": self._sdk.list_registered_clusters()}
+        if name == "gpu_cluster_topology":
+            return self._sdk.cluster_topology()
+        if name == "gpu_cluster_services":
+            return self._sdk.list_cluster_services()
+        if name == "gpu_cluster_storage":
+            return self._sdk.get_cluster_storage()
+        if name == "gpu_get_pod_logs":
+            return self._sdk.get_pod_logs(
+                str(arguments["namespace"]),
+                str(arguments["pod_name"]),
+                container=arguments.get("container"),
+                tail_lines=int(arguments.get("tail_lines", 120)),
+            )
+        if name == "gpu_smart_match_gpu":
+            return self._sdk.match_gpu(dict(arguments))
+        if name == "gpu_release_gpu_allocation":
+            return self._sdk.release_gpu_allocation(str(arguments["allocation_id"]))
+        if name == "gpu_submit_scheduler_job":
+            return self._sdk.submit_scheduled_job(
+                name=str(arguments["name"]),
+                gpus=int(arguments.get("gpus", 1)),
+                gpu_sku=str(arguments.get("gpu_sku", "NVIDIA-GB10")),
+                priority_tier=str(arguments.get("priority_tier", "normal")),
+                estimated_minutes=float(arguments.get("estimated_minutes", 60)),
+            )
         raise ValueError(f"Unknown MCP tool '{name}'")
 
     def handle_request(self, message: dict[str, Any]) -> dict[str, Any] | None:
@@ -851,7 +950,12 @@ class GpuCloudMcpServer:
                 "result": {
                     "protocolVersion": MCP_PROTOCOL_VERSION,
                     "capabilities": {"tools": {}},
-                    "serverInfo": {"name": "kube-gpu-cloud-mcp", "version": "4.7.0"},
+                    "serverInfo": {"name": "kube-gpu-cloud-mcp", "version": "4.8.0"},
+                    "instructions": (
+                        "Recommended autonomous GPU workflow: 1) gpu_list_clusters + gpu_cluster_topology + gpu_cluster_storage "
+                        "2) gpu_smart_match_gpu -> gpu_smart_allocate_gpu 3) gpu_submit_scheduler_job / gpu_get_pod_logs "
+                        "4) gpu_release_gpu_allocation when done."
+                    ),
                 },
             }
         if method == "tools/list":

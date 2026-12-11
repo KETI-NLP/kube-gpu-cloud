@@ -1141,3 +1141,46 @@ class GpuCloud:
             f"/api/v1/cluster-monitor/pods/{namespace}/{pod_name}/logs",
             params=params,
         )
+
+    # --- v4.8.0 Multi-Cluster Kubeconfig Registry & Remote HTTP MCP ---
+    def list_registered_clusters(self) -> list[dict[str, Any]]:
+        return list(self._client.request("GET", "/api/v1/clusters").get("items") or [])
+
+    def test_kubeconfig(
+        self, kubeconfig: str, *, context: str | None = None
+    ) -> dict[str, Any]:
+        payload: dict[str, Any] = {"kubeconfig": kubeconfig}
+        if context:
+            payload["context"] = context
+        return self._client.request("POST", "/api/v1/clusters/test", json=payload)
+
+    def register_cluster_kubeconfig(
+        self,
+        kubeconfig: str,
+        *,
+        name: str | None = None,
+        context: str | None = None,
+        description: str = "",
+        set_default: bool = False,
+        verify_connection: bool = True,
+    ) -> dict[str, Any]:
+        payload: dict[str, Any] = {
+            "kubeconfig": kubeconfig,
+            "description": description,
+            "set_default": set_default,
+            "verify_connection": verify_connection,
+        }
+        if name:
+            payload["name"] = name
+        if context:
+            payload["context"] = context
+        return self._client.request("POST", "/api/v1/clusters", json=payload)
+
+    def test_saved_cluster(self, cluster_id: str) -> dict[str, Any]:
+        return self._client.request("POST", f"/api/v1/clusters/{cluster_id}/test", json={})
+
+    def delete_registered_cluster(self, cluster_id: str) -> dict[str, Any]:
+        return self._client.request("DELETE", f"/api/v1/clusters/{cluster_id}")
+
+    def get_mcp_info(self) -> dict[str, Any]:
+        return self._client.request("GET", "/mcp/info")

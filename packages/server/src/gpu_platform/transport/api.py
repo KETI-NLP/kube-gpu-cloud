@@ -27,6 +27,7 @@ from gpu_platform.application.chaos_carbon import register_chaos_carbon_routes
 from gpu_platform.application.chatops_federation import register_chatops_federation_routes
 from gpu_platform.application.cluster_monitor import register_cluster_monitor_routes
 from gpu_platform.application.cluster_optimizer import register_cluster_optimizer_routes
+from gpu_platform.application.cluster_registry import register_cluster_registry_routes
 from gpu_platform.application.cluster_sessions import validate_cluster_signers
 from gpu_platform.application.compliance_netpol import register_compliance_netpol_routes
 from gpu_platform.application.credits import CreditService
@@ -46,6 +47,7 @@ from gpu_platform.application.gpu_health import register_gpu_health_routes
 from gpu_platform.application.iam_policy import register_iam_policy_routes
 from gpu_platform.application.k8s_actuation import register_k8s_actuation_routes
 from gpu_platform.application.llmops_flywheel import register_llmops_flywheel_routes
+from gpu_platform.application.mcp_http import register_mcp_http_routes
 from gpu_platform.application.mig_fractional import register_mig_routes
 from gpu_platform.application.migration_and_evals import register_migration_and_eval_routes
 from gpu_platform.application.multimodal_and_reconciler import (
@@ -871,7 +873,7 @@ def create_app(
         state_store=active_state_store,
         signing_secret=cursor_secret,
         metrics_registry=metrics_registry,
-        platform_version="4.7.0",
+        platform_version="4.8.0",
     )
     register_multimodal_and_reconciler_routes(
         app,
@@ -952,12 +954,26 @@ def create_app(
         state_store=active_state_store,
         metrics_registry=metrics_registry,
     )
+    register_cluster_registry_routes(
+        app,
+        service.uow,
+        run,
+        token,
+        state_store=active_state_store,
+        master_secret=cursor_secret,
+    )
+    register_mcp_http_routes(
+        app,
+        service.uow,
+        run,
+        token,
+    )
     register_self_service_and_docs_routes(
         app,
         service.uow,
         run,
         token,
         state_store=active_state_store,
-        platform_version="4.7.0",
+        platform_version="4.8.0",
     )
     return app

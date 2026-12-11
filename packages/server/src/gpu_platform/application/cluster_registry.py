@@ -1,0 +1,800 @@
+"""v4.8.0 Multi-Cluster Kubeconfig Registry, Encrypted Credential Store & Live K8s Connector.
+
+Allows platform administrators to register external or additional Kubernetes GPU clusters via
+kubeconfig YAML/JSON upload or paste (UI, API, CLI), test live connectivity before saving,
+store credentials encrypted at rest (HKDF-CTR + HMAC-SHA256, zero plaintext leakage), and
+switch active clusters across Telemetry, Topology, Services/Storage, Pod Logs, and MCP tools.
+"""
+
+from __future__ import annotations
+
+import base64
+import hashlib
+import hmac
+import json
+import os
+import re
+import secrets
+import ssl
+import tempfile
+import threading
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+from uuid import uuid4
+
+from fastapi import Header, Request
+from fastapi.responses import JSONResponse
+
+from gpu_platform.application.org_teams import authenticate_actor_or_api_key
+from gpu_platform.application.state_store import MemoryStateStore, PlatformStateStore
+
+_NS_CLUSTERS = "v4_8_cluster_registry"
+BUILTIN_CLUSTER_ID = "in-cluster-local"
+_CLUSTER_ID_RE = re.compile(r"^[a-z0-9][a-z0-9\-_.]{0,62}$")
+
+
+def _now_iso() -> str:
+    return datetime.now(UTC).isoformat()
+
+
+# ---------------------------------------------------------------------------
+# Zero-dependency HKDF-CTR + HMAC-SHA256 encryption (matches dx_volumes_secrets)
+# ---------------------------------------------------------------------------
+
+
+def _derive_keystream(master_key: bytes, nonce: bytes, length: int) -> bytes:
+    out = bytearray()
+    counter = 0
+    while len(out) < length:
+        block = hmac.new(master_key, nonce + counter.to_bytes(4, "big"), hashlib.sha256).digest()
+        out.extend(block)
+        counter += 1
+    return bytes(out[:length])
+
+
+def encrypt_blob(master_key: bytes, plaintext: str) -> str:
+    nonce = secrets.token_bytes(16)
+    raw = plaintext.encode("utf-8")
+    ks = _derive_keystream(master_key, nonce, len(raw))
+    ct = bytes(a ^ b for a, b in zip(raw, ks, strict=True))
+    mac = hmac.new(master_key, nonce + ct, hashlib.sha256).digest()
+    return base64.urlsafe_b64encode(nonce + mac + ct).decode("ascii")
+
+
+def decrypt_blob(master_key: bytes, token: str) -> str:
+    blob = base64.urlsafe_b64decode(token.encode("ascii"))
+    if len(blob) < 48:
+        raise ValueError("Corrupted encrypted cluster credential")
+    nonce, mac, ct = blob[:16], blob[16:48], blob[48:]
+    expected = hmac.new(master_key, nonce + ct, hashlib.sha256).digest()
+    if not hmac.compare_digest(mac, expected):
+        raise ValueError("Cluster credential MAC verification failed")
+    ks = _derive_keystream(master_key, nonce, len(ct))
+    return bytes(a ^ b for a, b in zip(ct, ks, strict=True)).decode("utf-8")
+
+
+# ---------------------------------------------------------------------------
+# Zero-dependency Kubeconfig YAML / JSON Parser
+# ---------------------------------------------------------------------------
+
+
+def _parse_scalar(raw: str) -> Any:
+    s = raw.strip()
+    if not s or s in {"null", "~"}:
+        return None
+    if (s.startswith('"') and s.endswith('"')) or (s.startswith("'") and s.endswith("'")):
+        return s[1:-1]
+    low = s.lower()
+    if low == "true":
+        return True
+    if low == "false":
+        return False
+    if s == "{}":
+        return {}
+    if s == "[]":
+        return []
+    if re.fullmatch(r"-?\d+", s):
+        try:
+            return int(s)
+        except ValueError:
+            pass
+    return s
+
+
+def _strip_yaml_comment(line: str) -> str:
+    in_s = False
+    in_d = False
+    for idx, ch in enumerate(line):
+        if ch == "'" and not in_d:
+            in_s = not in_s
+        elif ch == '"' and not in_s:
+            in_d = not in_d
+        elif ch == "#" and not in_s and not in_d:
+            if idx == 0 or line[idx - 1].isspace():
+                return line[:idx]
+    return line
+
+
+def _parse_yaml_block(lines: list[tuple[int, str]], start: int, min_indent: int) -> tuple[Any, int]:
+    """Minimal, deterministic YAML parser sufficient for all standard kubeconfig files."""
+    if start >= len(lines):
+        return {}, start
+    first_indent, first_text = lines[start]
+    if first_text.startswith("- ") or first_text == "-":
+        items: list[Any] = []
+        idx = start
+        while idx < len(lines):
+            ind, txt = lines[idx]
+            if ind < min_indent or ind != first_indent or not (txt.startswith("- ") or txt == "-"):
+                break
+            rest = txt[2:].strip() if txt.startswith("- ") else ""
+            idx += 1
+            if not rest:
+                if idx < len(lines) and lines[idx][0] > ind:
+                    val, idx = _parse_yaml_block(lines, idx, lines[idx][0])
+                    items.append(val)
+                else:
+                    items.append(None)
+            elif ":" in rest and not rest.startswith(("'", '"', "http://", "https://")):
+                k, _, v = rest.partition(":")
+                item_dict: dict[str, Any] = {}
+                key = k.strip().strip('"').strip("'")
+                val_str = v.strip()
+                if val_str:
+                    item_dict[key] = _parse_scalar(val_str)
+                elif idx < len(lines) and lines[idx][0] > ind + 1:
+                    sub, idx = _parse_yaml_block(lines, idx, lines[idx][0])
+                    item_dict[key] = sub
+                else:
+                    item_dict[key] = None
+                # Collect sibling keys indented deeper than '-'
+                while idx < len(lines) and lines[idx][0] > ind:
+                    sub_ind, sub_txt = lines[idx]
+                    if sub_txt.startswith("- "):
+                        break
+                    sk, sep, sv = sub_txt.partition(":")
+                    if not sep:
+                        idx += 1
+                        continue
+                    skey = sk.strip().strip('"').strip("'")
+                    sval = sv.strip()
+                    idx += 1
+                    if sval:
+                        item_dict[skey] = _parse_scalar(sval)
+                    elif idx < len(lines) and lines[idx][0] > sub_ind:
+                        sub_v, idx = _parse_yaml_block(lines, idx, lines[idx][0])
+                        item_dict[skey] = sub_v
+                    else:
+                        item_dict[skey] = None
+                items.append(item_dict)
+            else:
+                items.append(_parse_scalar(rest))
+        return items, idx
+
+    mapping: dict[str, Any] = {}
+    idx = start
+    while idx < len(lines):
+        ind, txt = lines[idx]
+        if ind < min_indent:
+            break
+        if ind > first_indent:
+            # Unexpected over-indented line; skip gracefully
+            idx += 1
+            continue
+        if txt.startswith("- "):
+            break
+        k, sep, v = txt.partition(":")
+        if not sep:
+            idx += 1
+            continue
+        key = k.strip().strip('"').strip("'")
+        val_str = v.strip()
+        idx += 1
+        if val_str:
+            mapping[key] = _parse_scalar(val_str)
+        elif idx < len(lines) and (
+            lines[idx][0] > ind
+            or (lines[idx][0] == ind and (lines[idx][1].startswith("- ") or lines[idx][1] == "-"))
+        ):
+            sub, idx = _parse_yaml_block(lines, idx, lines[idx][0])
+            mapping[key] = sub
+        else:
+            mapping[key] = None
+    return mapping, idx
+
+
+def parse_kubeconfig_document(raw_text: str) -> dict[str, Any]:
+    """Parse a kubeconfig string (JSON or YAML) into a Python dict."""
+    text = str(raw_text or "").strip()
+    if not text:
+        raise ValueError("kubeconfig content is empty")
+    if text.startswith("{"):
+        doc = json.loads(text)
+        if not isinstance(doc, dict):
+            raise ValueError("kubeconfig JSON root must be an object")
+        return doc
+    try:
+        import yaml  # type: ignore[import-untyped]
+
+        loaded = yaml.safe_load(text)
+        if isinstance(loaded, dict):
+            return loaded
+    except Exception:
+        pass
+    prepared: list[tuple[int, str]] = []
+    for raw_line in text.splitlines():
+        cleaned = _strip_yaml_comment(raw_line).rstrip()
+        if not cleaned.strip() or cleaned.strip() in {"---", "..."}:
+            continue
+        indent = len(cleaned) - len(cleaned.lstrip(" "))
+        prepared.append((indent, cleaned.lstrip(" ")))
+    if not prepared:
+        raise ValueError("kubeconfig contains no valid YAML keys")
+    parsed, _ = _parse_yaml_block(prepared, 0, prepared[0][0])
+    if not isinstance(parsed, dict):
+        raise ValueError("kubeconfig root must be a YAML mapping")
+    return parsed
+
+
+def extract_kubeconfig_connection(
+    raw_text: str, *, context_name: str | None = None
+) -> dict[str, Any]:
+    """Extract normalized connection settings & credentials from a kubeconfig YAML/JSON."""
+    doc = parse_kubeconfig_document(raw_text)
+    clusters_list = doc.get("clusters") or []
+    contexts_list = doc.get("contexts") or []
+    users_list = doc.get("users") or []
+    if not isinstance(clusters_list, list) or not clusters_list:
+        raise ValueError("kubeconfig must define at least one entry under 'clusters'")
+
+    clusters_by_name: dict[str, dict[str, Any]] = {}
+    for item in clusters_list:
+        if isinstance(item, dict) and item.get("name"):
+            raw_c = item.get("cluster")
+            clusters_by_name[str(item["name"])] = dict(raw_c) if isinstance(raw_c, dict) else {}
+
+    users_by_name: dict[str, dict[str, Any]] = {}
+    for item in users_list:
+        if isinstance(item, dict) and item.get("name"):
+            raw_u = item.get("user")
+            users_by_name[str(item["name"])] = dict(raw_u) if isinstance(raw_u, dict) else {}
+
+    contexts_by_name: dict[str, dict[str, Any]] = {}
+    for item in contexts_list:
+        if isinstance(item, dict) and item.get("name"):
+            raw_ctx = item.get("context")
+            contexts_by_name[str(item["name"])] = dict(raw_ctx) if isinstance(raw_ctx, dict) else {}
+
+    available_contexts = list(contexts_by_name.keys())
+    chosen_ctx = (context_name or "").strip() or str(doc.get("current-context") or "").strip()
+    if chosen_ctx and chosen_ctx not in contexts_by_name:
+        if contexts_by_name:
+            raise ValueError(
+                f"Context '{chosen_ctx}' not found in kubeconfig (available: {', '.join(available_contexts)})"
+            )
+    if not chosen_ctx and available_contexts:
+        chosen_ctx = available_contexts[0]
+
+    ctx_def = contexts_by_name.get(chosen_ctx, {})
+    cluster_ref = str(ctx_def.get("cluster") or next(iter(clusters_by_name.keys())))
+    user_ref = str(ctx_def.get("user") or (next(iter(users_by_name.keys())) if users_by_name else ""))
+    default_ns = str(ctx_def.get("namespace") or "default")
+
+    cluster_cfg = clusters_by_name.get(cluster_ref)
+    if not cluster_cfg:
+        raise ValueError(f"Cluster '{cluster_ref}' referenced by context '{chosen_ctx}' not found")
+    server = str(cluster_cfg.get("server") or "").strip().rstrip("/")
+    parsed_url = urllib.parse.urlparse(server)
+    if parsed_url.scheme not in {"https", "http"} or not parsed_url.netloc:
+        raise ValueError(f"Invalid Kubernetes API server URL in kubeconfig: '{server}'")
+
+    user_cfg = users_by_name.get(user_ref, {})
+    ca_data = str(cluster_cfg.get("certificate-authority-data") or "").strip()
+    insecure = bool(cluster_cfg.get("insecure-skip-tls-verify", False))
+    token = str(user_cfg.get("token") or "").strip()
+    client_cert_data = str(user_cfg.get("client-certificate-data") or "").strip()
+    client_key_data = str(user_cfg.get("client-key-data") or "").strip()
+    username = str(user_cfg.get("username") or "").strip()
+    password = str(user_cfg.get("password") or "").strip()
+
+    if client_cert_data and client_key_data:
+        auth_mode = "client-cert"
+    elif token:
+        auth_mode = "bearer-token"
+    elif username and password:
+        auth_mode = "basic"
+    else:
+        auth_mode = "none"
+
+    return {
+        "server": server,
+        "context": chosen_ctx or cluster_ref,
+        "cluster_ref": cluster_ref,
+        "user_ref": user_ref,
+        "default_namespace": default_ns,
+        "available_contexts": available_contexts or [cluster_ref],
+        "auth_mode": auth_mode,
+        "ca_data": ca_data,
+        "insecure_skip_tls_verify": insecure,
+        "token": token,
+        "client_cert_data": client_cert_data,
+        "client_key_data": client_key_data,
+        "username": username,
+        "password": password,
+    }
+
+
+# ---------------------------------------------------------------------------
+# Live Kubernetes HTTP Client using Extracted Kubeconfig Credentials
+# ---------------------------------------------------------------------------
+
+
+def _b64_decode_pem(data: str) -> bytes:
+    cleaned = "".join(str(data or "").split())
+    return base64.b64decode(cleaned)
+
+
+def kubeconfig_http_get(
+    conn: dict[str, Any],
+    path: str,
+    *,
+    timeout: float = 6.0,
+    expect_json: bool = True,
+) -> Any:
+    """Perform a read-only GET against a registered Kubernetes cluster using its kubeconfig credentials."""
+    server = str(conn["server"]).rstrip("/")
+    url = f"{server}/{path.lstrip('/')}"
+    headers: dict[str, str] = {
+        "Accept": "application/json" if expect_json else "text/plain",
+    }
+    if conn.get("token"):
+        headers["Authorization"] = f"Bearer {conn['token']}"
+    elif conn.get("username") and conn.get("password"):
+        raw = f"{conn['username']}:{conn['password']}".encode()
+        headers["Authorization"] = f"Basic {base64.b64encode(raw).decode('ascii')}"
+
+    with tempfile.TemporaryDirectory(prefix="gp-kc-") as td:
+        os.chmod(td, 0o700)
+        ctx: ssl.SSLContext | None = None
+        if url.startswith("https://"):
+            if conn.get("insecure_skip_tls_verify"):
+                ctx = ssl._create_unverified_context()
+            elif conn.get("ca_data"):
+                ca_path = Path(td) / "ca.crt"
+                ca_path.write_bytes(_b64_decode_pem(str(conn["ca_data"])))
+                os.chmod(ca_path, 0o600)
+                ctx = ssl.create_default_context(cafile=str(ca_path))
+            else:
+                ctx = ssl.create_default_context()
+            if conn.get("client_cert_data") and conn.get("client_key_data"):
+                cert_path = Path(td) / "client.crt"
+                key_path = Path(td) / "client.key"
+                cert_path.write_bytes(_b64_decode_pem(str(conn["client_cert_data"])))
+                key_path.write_bytes(_b64_decode_pem(str(conn["client_key_data"])))
+                os.chmod(cert_path, 0o600)
+                os.chmod(key_path, 0o600)
+                ctx.load_cert_chain(certfile=str(cert_path), keyfile=str(key_path))
+
+        req = urllib.request.Request(url, headers=headers, method="GET")
+        with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
+            body = resp.read().decode("utf-8", errors="replace")
+            return json.loads(body) if expect_json else body
+
+
+def test_kubeconfig_connection(conn: dict[str, Any], *, timeout: float = 6.0) -> dict[str, Any]:
+    """Verify live reachability of a Kubernetes cluster (/version + /api/v1/nodes + DRA GPU count)."""
+    t0 = time.monotonic()
+    try:
+        ver = kubeconfig_http_get(conn, "/version", timeout=timeout, expect_json=True)
+        k8s_version = str((ver or {}).get("gitVersion") or "unknown")
+        nodes_doc = kubeconfig_http_get(conn, "/api/v1/nodes", timeout=timeout, expect_json=True)
+        items = (nodes_doc or {}).get("items") or []
+        node_names: list[str] = []
+        gpu_count = 0
+        for n in items:
+            meta = n.get("metadata") or {}
+            if meta.get("name"):
+                node_names.append(str(meta["name"]))
+            cap = (n.get("status") or {}).get("capacity") or {}
+            for k in ("nvidia.com/gpu", "amd.com/gpu"):
+                if cap.get(k):
+                    try:
+                        gpu_count += int(str(cap[k]))
+                    except ValueError:
+                        pass
+        # Also inspect NVIDIA DRA ResourceSlices if classic capacity is 0
+        if gpu_count == 0:
+            try:
+                slices_doc = kubeconfig_http_get(
+                    conn, "/apis/resource.k8s.io/v1/resourceslices", timeout=timeout, expect_json=True
+                )
+                for sl in (slices_doc or {}).get("items") or []:
+                    spec = sl.get("spec") or {}
+                    if "nvidia" in str(spec.get("driver") or "").lower():
+                        gpu_count += len(spec.get("devices") or [])
+            except Exception:
+                pass
+        latency_ms = round((time.monotonic() - t0) * 1000.0, 1)
+        return {
+            "ok": True,
+            "status": "Connected",
+            "server": conn["server"],
+            "context": conn["context"],
+            "available_contexts": conn["available_contexts"],
+            "auth_mode": conn["auth_mode"],
+            "k8s_version": k8s_version,
+            "node_count": len(items),
+            "gpu_count": gpu_count,
+            "node_names": node_names,
+            "latency_ms": latency_ms,
+            "checked_at": _now_iso(),
+        }
+    except urllib.error.HTTPError as exc:
+        return {
+            "ok": False,
+            "status": f"HTTP {exc.code}",
+            "server": conn["server"],
+            "context": conn["context"],
+            "available_contexts": conn["available_contexts"],
+            "auth_mode": conn["auth_mode"],
+            "error": f"Kubernetes API HTTP {exc.code}: {exc.reason}",
+            "latency_ms": round((time.monotonic() - t0) * 1000.0, 1),
+            "checked_at": _now_iso(),
+        }
+    except Exception as exc:
+        return {
+            "ok": False,
+            "status": "Unreachable",
+            "server": conn["server"],
+            "context": conn["context"],
+            "available_contexts": conn["available_contexts"],
+            "auth_mode": conn["auth_mode"],
+            "error": str(exc),
+            "latency_ms": round((time.monotonic() - t0) * 1000.0, 1),
+            "checked_at": _now_iso(),
+        }
+
+
+# ---------------------------------------------------------------------------
+# ClusterRegistryManager (Multi-Tenant, Encrypted at Rest)
+# ---------------------------------------------------------------------------
+
+
+class ClusterRegistryManager:
+    def __init__(
+        self,
+        *,
+        state_store: PlatformStateStore | None = None,
+        master_secret: str | None = None,
+    ) -> None:
+        self._store: PlatformStateStore = state_store or MemoryStateStore()
+        seed = (
+            master_secret
+            or os.environ.get("GPU_PLATFORM_SECRETS_KEY")
+            or "kube-gpu-cloud-default-cluster-registry-key-v48"
+        )
+        self._master_key = hashlib.sha256(f"cluster-registry::{seed}".encode()).digest()
+        self._lock = threading.Lock()
+
+    def _public_record(self, rec: dict[str, Any]) -> dict[str, Any]:
+        return {
+            "id": rec["id"],
+            "name": rec["name"],
+            "description": rec.get("description", ""),
+            "server": rec["server"],
+            "context": rec["context"],
+            "default_namespace": rec.get("default_namespace", "default"),
+            "available_contexts": list(rec.get("available_contexts") or []),
+            "auth_mode": rec.get("auth_mode", "none"),
+            "has_ca": bool(rec.get("has_ca")),
+            "insecure_skip_tls_verify": bool(rec.get("insecure_skip_tls_verify")),
+            "is_default": bool(rec.get("is_default")),
+            "is_builtin": False,
+            "status": rec.get("status", "Registered"),
+            "k8s_version": rec.get("k8s_version"),
+            "node_count": rec.get("node_count", 0),
+            "gpu_count": rec.get("gpu_count", 0),
+            "node_names": list(rec.get("node_names") or []),
+            "latency_ms": rec.get("latency_ms"),
+            "last_error": rec.get("last_error"),
+            "last_checked_at": rec.get("last_checked_at"),
+            "created_at": rec.get("created_at"),
+            "created_by": rec.get("created_by"),
+        }
+
+    def builtin_cluster_summary(self) -> dict[str, Any]:
+        in_cluster = bool(os.environ.get("KUBERNETES_SERVICE_HOST"))
+        host = os.environ.get("KUBERNETES_SERVICE_HOST", "")
+        port = os.environ.get("KUBERNETES_SERVICE_PORT", "443")
+        return {
+            "id": BUILTIN_CLUSTER_ID,
+            "name": "Local In-Cluster Kubernetes",
+            "description": "Automatic read-only in-cluster ServiceAccount connection where this control plane runs.",
+            "server": f"https://{host}:{port}" if host else "in-cluster://auto",
+            "context": "in-cluster",
+            "default_namespace": "default",
+            "available_contexts": ["in-cluster"],
+            "auth_mode": "service-account",
+            "has_ca": in_cluster,
+            "insecure_skip_tls_verify": False,
+            "is_default": True,
+            "is_builtin": True,
+            "status": "Connected (In-Cluster)" if in_cluster else "Local / Dev Mode",
+            "k8s_version": None,
+            "node_count": None,
+            "gpu_count": None,
+            "node_names": [],
+            "latency_ms": None,
+            "last_error": None,
+            "last_checked_at": None,
+            "created_at": None,
+            "created_by": "system",
+        }
+
+    def list_clusters(self, tenant_id: str) -> list[dict[str, Any]]:
+        rows = self._store.list(_NS_CLUSTERS, tenant_id=tenant_id)
+        custom = [self._public_record(r) for r in rows]
+        custom.sort(key=lambda x: (not x["is_default"], str(x["name"]).lower()))
+        builtin = self.builtin_cluster_summary()
+        if any(c["is_default"] for c in custom):
+            builtin["is_default"] = False
+        return [builtin, *custom]
+
+    def register_cluster(
+        self,
+        *,
+        tenant_id: str,
+        owner_id: str,
+        kubeconfig: str,
+        name: str | None = None,
+        context_name: str | None = None,
+        description: str = "",
+        set_default: bool = False,
+        verify_connection: bool = True,
+    ) -> tuple[dict[str, Any], dict[str, Any] | None]:
+        conn = extract_kubeconfig_connection(kubeconfig, context_name=context_name)
+        display_name = (name or "").strip() or conn["context"] or conn["cluster_ref"]
+        slug = re.sub(r"[^a-z0-9\-_.]+", "-", display_name.lower()).strip("-._")[:48]
+        cid = f"cls-{slug or 'k8s'}-{uuid4().hex[:6]}"
+        if not _CLUSTER_ID_RE.match(cid):
+            cid = f"cls-{uuid4().hex[:10]}"
+
+        probe_res: dict[str, Any] | None = None
+        if verify_connection:
+            probe_res = test_kubeconfig_connection(conn)
+
+        secret_payload = json.dumps(
+            {
+                "server": conn["server"],
+                "context": conn["context"],
+                "default_namespace": conn["default_namespace"],
+                "ca_data": conn["ca_data"],
+                "insecure_skip_tls_verify": conn["insecure_skip_tls_verify"],
+                "token": conn["token"],
+                "client_cert_data": conn["client_cert_data"],
+                "client_key_data": conn["client_key_data"],
+                "username": conn["username"],
+                "password": conn["password"],
+            },
+            separators=(",", ":"),
+        )
+        encrypted = encrypt_blob(self._master_key, secret_payload)
+
+        with self._lock:
+            if set_default:
+                for prev in self._store.list(_NS_CLUSTERS, tenant_id=tenant_id):
+                    if prev.get("is_default"):
+                        prev["is_default"] = False
+                        self._store.put(_NS_CLUSTERS, prev["id"], prev, tenant_id=tenant_id)
+
+            rec: dict[str, Any] = {
+                "id": cid,
+                "tenant_id": tenant_id,
+                "name": display_name,
+                "description": description.strip(),
+                "server": conn["server"],
+                "context": conn["context"],
+                "default_namespace": conn["default_namespace"],
+                "available_contexts": conn["available_contexts"],
+                "auth_mode": conn["auth_mode"],
+                "has_ca": bool(conn["ca_data"]),
+                "insecure_skip_tls_verify": bool(conn["insecure_skip_tls_verify"]),
+                "is_default": bool(set_default),
+                "encrypted_credentials": encrypted,
+                "status": probe_res["status"] if probe_res else "Registered (Unverified)",
+                "k8s_version": probe_res.get("k8s_version") if probe_res else None,
+                "node_count": probe_res.get("node_count", 0) if probe_res else 0,
+                "gpu_count": probe_res.get("gpu_count", 0) if probe_res else 0,
+                "node_names": probe_res.get("node_names", []) if probe_res else [],
+                "latency_ms": probe_res.get("latency_ms") if probe_res else None,
+                "last_error": probe_res.get("error") if probe_res else None,
+                "last_checked_at": probe_res.get("checked_at") if probe_res else None,
+                "created_at": _now_iso(),
+                "created_by": owner_id,
+            }
+            self._store.put(_NS_CLUSTERS, cid, rec, tenant_id=tenant_id)
+        return self._public_record(rec), probe_res
+
+    def get_decrypted_connection(self, tenant_id: str, cluster_id: str) -> dict[str, Any] | None:
+        rec = self._store.get(_NS_CLUSTERS, cluster_id)
+        if rec is None or rec.get("tenant_id") != tenant_id:
+            return None
+        raw = decrypt_blob(self._master_key, str(rec["encrypted_credentials"]))
+        data = json.loads(raw)
+        return {
+            **data,
+            "id": rec["id"],
+            "name": rec["name"],
+            "available_contexts": rec.get("available_contexts", []),
+            "auth_mode": rec.get("auth_mode", "none"),
+        }
+
+    def test_saved_cluster(self, tenant_id: str, cluster_id: str) -> dict[str, Any]:
+        if cluster_id == BUILTIN_CLUSTER_ID:
+            b = self.builtin_cluster_summary()
+            return {"ok": True, "cluster": b, "probe": {"status": b["status"], "server": b["server"]}}
+        conn = self.get_decrypted_connection(tenant_id, cluster_id)
+        if conn is None:
+            raise KeyError(f"Cluster '{cluster_id}' not found")
+        probe = test_kubeconfig_connection(conn)
+        with self._lock:
+            rec = self._store.get(_NS_CLUSTERS, cluster_id)
+            if rec is not None and rec.get("tenant_id") == tenant_id:
+                rec["status"] = probe["status"]
+                rec["k8s_version"] = probe.get("k8s_version", rec.get("k8s_version"))
+                rec["node_count"] = probe.get("node_count", rec.get("node_count", 0))
+                rec["gpu_count"] = probe.get("gpu_count", rec.get("gpu_count", 0))
+                rec["node_names"] = probe.get("node_names", rec.get("node_names", []))
+                rec["latency_ms"] = probe.get("latency_ms")
+                rec["last_error"] = probe.get("error")
+                rec["last_checked_at"] = probe.get("checked_at")
+                self._store.put(_NS_CLUSTERS, cluster_id, rec, tenant_id=tenant_id)
+                pub = self._public_record(rec)
+            else:
+                pub = {"id": cluster_id}
+        return {"ok": bool(probe.get("ok")), "cluster": pub, "probe": probe}
+
+    def delete_cluster(self, tenant_id: str, cluster_id: str) -> bool:
+        if cluster_id == BUILTIN_CLUSTER_ID:
+            raise ValueError("Cannot delete built-in local in-cluster entry")
+        with self._lock:
+            rec = self._store.get(_NS_CLUSTERS, cluster_id)
+            if rec is None or rec.get("tenant_id") != tenant_id:
+                return False
+            self._store.delete(_NS_CLUSTERS, cluster_id)
+            return True
+
+
+def register_cluster_registry_routes(
+    app,
+    uow_factory,
+    run,
+    token_parser,
+    *,
+    state_store: PlatformStateStore | None = None,
+    master_secret: str | None = None,
+) -> ClusterRegistryManager:
+    mgr = ClusterRegistryManager(state_store=state_store, master_secret=master_secret)
+    app.state.cluster_registry = mgr
+
+    @app.get("/api/v1/clusters", include_in_schema=False)
+    def list_registered_clusters_route(authorization: str | None = Header(default=None)):
+        tid, _owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="monitoring:read",
+        )
+        items = mgr.list_clusters(tid)
+        return JSONResponse({"items": items, "count": len(items)})
+
+    @app.post("/api/v1/clusters/test", include_in_schema=False)
+    async def test_kubeconfig_route(
+        request: Request, authorization: str | None = Header(default=None)
+    ):
+        authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="ops:admin",
+        )
+        try:
+            body = await request.json()
+            conn = extract_kubeconfig_connection(
+                str(body.get("kubeconfig", "")),
+                context_name=body.get("context"),
+            )
+        except (ValueError, TypeError) as exc:
+            return JSONResponse(
+                {"ok": False, "error": {"code": "InvalidKubeconfig", "message": str(exc)}},
+                status_code=422,
+            )
+        probe = test_kubeconfig_connection(conn)
+        return JSONResponse(probe, status_code=200)
+
+    @app.post("/api/v1/clusters", include_in_schema=False)
+    async def register_cluster_kubeconfig_route(
+        request: Request, authorization: str | None = Header(default=None)
+    ):
+        tid, owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="ops:admin",
+        )
+        try:
+            body = await request.json()
+            rec, probe = mgr.register_cluster(
+                tenant_id=tid,
+                owner_id=owner,
+                kubeconfig=str(body.get("kubeconfig", "")),
+                name=body.get("name"),
+                context_name=body.get("context"),
+                description=str(body.get("description", "")),
+                set_default=bool(body.get("set_default", False)),
+                verify_connection=bool(body.get("verify_connection", True)),
+            )
+        except (ValueError, TypeError) as exc:
+            return JSONResponse(
+                {"error": {"code": "InvalidKubeconfig", "message": str(exc)}},
+                status_code=422,
+            )
+        return JSONResponse({"cluster": rec, "probe": probe}, status_code=201)
+
+    @app.post("/api/v1/clusters/{cluster_id}/test", include_in_schema=False)
+    def test_saved_cluster_route(
+        cluster_id: str, authorization: str | None = Header(default=None)
+    ):
+        tid, _owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="monitoring:read",
+        )
+        try:
+            res = mgr.test_saved_cluster(tid, cluster_id)
+        except KeyError as exc:
+            return JSONResponse(
+                {"error": {"code": "ClusterNotFound", "message": str(exc)}}, status_code=404
+            )
+        return JSONResponse(res)
+
+    @app.delete("/api/v1/clusters/{cluster_id}", include_in_schema=False)
+    def delete_cluster_route(
+        cluster_id: str, authorization: str | None = Header(default=None)
+    ):
+        tid, _owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="ops:admin",
+        )
+        try:
+            deleted = mgr.delete_cluster(tid, cluster_id)
+        except ValueError as exc:
+            return JSONResponse(
+                {"error": {"code": "InvalidOperation", "message": str(exc)}}, status_code=400
+            )
+        if not deleted:
+            return JSONResponse(
+                {"error": {"code": "ClusterNotFound", "message": f"Cluster '{cluster_id}' not found"}},
+                status_code=404,
+            )
+        return JSONResponse({"deleted": True, "cluster_id": cluster_id})
+
+    return mgr

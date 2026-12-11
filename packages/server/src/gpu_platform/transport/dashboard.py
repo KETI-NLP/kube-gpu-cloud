@@ -746,6 +746,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
     <nav id="leftNav">
       <div class="nav-group" style="padding-bottom:6px;">
         <button class="nav-item active" data-page="overview"><span class="nav-ico">📊</span><span data-i18n="nav_overview">Overview</span></button>
+        <button class="nav-item" data-page="connect"><span class="nav-ico">🔌</span><span data-i18n="nav_connect">Connect AI Agent (MCP)</span></button>
       </div>
 
       <div class="nav-group" data-group="observability">
@@ -787,6 +788,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
           <span data-i18n="grp_admin">Administration</span><span class="nav-chevron">▾</span>
         </button>
         <div class="nav-group-items">
+          <button class="nav-item sub" data-page="clusters"><span class="nav-ico">☸️</span><span data-i18n="nav_clusters">Clusters (Kubeconfig)</span></button>
           <button class="nav-item sub" data-page="users"><span class="nav-ico">👥</span><span data-i18n="nav_users">Users &amp; Directory</span></button>
           <button class="nav-item sub" data-page="iam"><span class="nav-ico">🛡️</span><span data-i18n="nav_iam">IAM, Keys &amp; Audit</span></button>
         </div>
@@ -858,11 +860,11 @@ DASHBOARD_HTML = """<!DOCTYPE html>
             <button id="dismissChecklistBtn" class="ghost" style="font-size:12px;">Dismiss ✕</button>
           </div>
           <div class="checklist-grid">
-            <button type="button" class="check-item" id="chkAuth" data-jump="users"><span>○</span><span data-i18n="chk_auth">1. Sign in as Admin</span></button>
-            <button type="button" class="check-item" id="chkStream" data-jump="telemetry"><span>○</span><span data-i18n="chk_stream">2. Live Hardware Telemetry</span></button>
-            <button type="button" class="check-item" id="chkTopo" data-jump="topology"><span>○</span><span data-i18n="chk_topo">3. Inspect Fabric Topology</span></button>
-            <button type="button" class="check-item" id="chkAlloc" data-jump="compute"><span>○</span><span data-i18n="chk_alloc">4. Match or Allocate a GPU</span></button>
-            <button type="button" class="check-item" id="chkTeam" data-jump="iam"><span>○</span><span data-i18n="chk_team">5. Issue Scoped API Key / User</span></button>
+            <button type="button" class="check-item" id="chkAuth" data-jump="users"><span>○</span><span data-i18n="chk_auth">1. Sign in / Admin Setup</span></button>
+            <button type="button" class="check-item" id="chkStream" data-jump="clusters"><span>○</span><span data-i18n="chk_stream">2. Register Cluster (Kubeconfig)</span></button>
+            <button type="button" class="check-item" id="chkTopo" data-jump="users"><span>○</span><span data-i18n="chk_topo">3. Create Users &amp; Roles</span></button>
+            <button type="button" class="check-item" id="chkTeam" data-jump="connect"><span>○</span><span data-i18n="chk_team">4. Connect AI Agent (Key &amp; MCP)</span></button>
+            <button type="button" class="check-item" id="chkAlloc" data-jump="compute"><span>○</span><span data-i18n="chk_alloc">5. Match or Allocate a GPU</span></button>
           </div>
         </section>
 
@@ -881,11 +883,12 @@ DASHBOARD_HTML = """<!DOCTYPE html>
               <span class="panel-desc">Jump to daily workflows</span>
             </div>
             <div class="row-form" style="margin-bottom:0;">
-              <button data-jump="telemetry">📈 Live Telemetry Stream</button>
+              <button data-jump="clusters">☸️ Register Cluster (Kubeconfig)</button>
+              <button data-jump="connect" class="secondary">🔌 Connect AI Agent (MCP)</button>
+              <button data-jump="telemetry" class="secondary">📈 Live Telemetry Stream</button>
               <button data-jump="topology" class="secondary">🕸️ Fabric Topology Graph</button>
               <button data-jump="services" class="secondary">🧩 Services &amp; Storage</button>
               <button data-jump="compute" class="secondary">⚡ Smart GPU Allocator</button>
-              <button data-jump="workspaces" class="secondary">💻 Launch Workspace</button>
               <button data-jump="users" class="secondary">👥 Manage Users</button>
               <a href="/status" target="_blank" style="text-decoration:none;"><button type="button" class="secondary">Public /status ↗</button></a>
             </div>
@@ -1864,6 +1867,141 @@ DASHBOARD_HTML = """<!DOCTYPE html>
         </section>
       </div>
 
+      <!-- ==================== PAGE 8C: CLUSTERS & KUBECONFIG MANAGEMENT (v4.8.0) ==================== -->
+      <div class="page-view" id="page-clusters">
+        <div class="page-header">
+          <div>
+            <h2>Kubernetes Clusters &amp; Kubeconfig Registration</h2>
+            <div class="page-sub">Upload or paste a kubeconfig YAML/JSON to connect external or additional Kubernetes GPU clusters. Credentials are encrypted at rest (HKDF + HMAC-SHA256) and never re-exposed.</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="refreshClustersBtn" class="secondary">↻ Refresh Clusters</button>
+            <button data-jump="users" class="secondary">Next: Create Users →</button>
+          </div>
+        </div>
+
+        <section class="panel" id="kubeconfigRegisterPanel">
+          <div class="panel-head">
+            <div>
+              <h3>Register Cluster via Kubeconfig</h3>
+              <div class="panel-desc">Supports standard kubectl, RKE2, k3s, kubeadm, EKS, GKE, and AKS kubeconfig files (client-cert or bearer-token).</div>
+            </div>
+            <span class="badge ok">Encrypted at Rest</span>
+          </div>
+          <div class="row-form">
+            <input id="clusterNameInput" type="text" placeholder="Cluster Display Name (e.g. prod-h100-seoul)" style="width:240px;" />
+            <input id="clusterContextInput" type="text" placeholder="Context (blank = current-context)" style="width:220px;" />
+            <input id="clusterDescInput" type="text" placeholder="Description / Rack / Location (optional)" style="flex:1;min-width:180px;" />
+          </div>
+          <div class="row-form" style="align-items:center;">
+            <label style="font-size:12px;font-weight:600;color:var(--muted);">Upload kubeconfig file:</label>
+            <input id="kubeconfigFileInput" type="file" accept=".yaml,.yml,.conf,.kubeconfig,.json,.txt" style="max-width:280px;" />
+            <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;"><input id="clusterVerifyChk" type="checkbox" checked /> Verify live K8s API on save</label>
+            <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;"><input id="clusterDefaultChk" type="checkbox" /> Set as default</label>
+          </div>
+          <div class="field" style="margin-bottom:10px;">
+            <label>Kubeconfig YAML / JSON Content</label>
+            <textarea id="kubeconfigInput" rows="7" placeholder="apiVersion: v1&#10;kind: Config&#10;clusters:&#10;- name: my-gpu-cluster&#10;  cluster:&#10;    server: https://10.0.0.10:6443&#10;    certificate-authority-data: ...&#10;contexts: ...&#10;users: ..." style="width:100%;font-family:ui-monospace,monospace;font-size:11.5px;padding:10px;border-radius:9px;border:1px solid var(--border);background:var(--bg);color:var(--text);"></textarea>
+          </div>
+          <div class="row-form" style="margin-bottom:8px;">
+            <button id="testKubeconfigBtn" class="secondary">🔌 Test Connection First</button>
+            <button id="registerClusterBtn">+ Register Cluster</button>
+          </div>
+          <div id="clusterTestResult" class="visual-area"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h3>Registered Kubernetes Clusters</h3>
+            <span class="mono" id="clustersCount">1 cluster</span>
+          </div>
+          <table>
+            <thead><tr><th>Cluster</th><th>API Server / Context</th><th>Auth</th><th>K8s / Nodes / GPUs</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="clustersTableBody"><tr><td colspan="6" style="color:var(--muted);">Loading registered clusters…</td></tr></tbody>
+          </table>
+        </section>
+      </div>
+
+      <!-- ==================== PAGE 9: CONNECT AI AGENT (MCP URL, KEY & CLI) (v4.8.0) ==================== -->
+      <div class="page-view" id="page-connect">
+        <div class="page-header">
+          <div>
+            <h2>Connect AI Agent — Remote MCP URL, Personal API Key &amp; CLI</h2>
+            <div class="page-sub">Generate a personal role-scoped API key (self-service for every user) and copy/download ready-to-paste MCP config for Antigravity, Cursor, Claude Desktop, Gemini CLI, or gpuctl.</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="testLiveMcpBtn" class="secondary">🧪 Test Live POST /mcp</button>
+            <button data-jump="compute">⚡ Smart GPU Allocator →</button>
+          </div>
+        </div>
+
+        <section class="panel" id="mcpKeySection">
+          <div class="panel-head">
+            <div>
+              <h3>Step 1 — Generate Your Personal AI Agent API Key</h3>
+              <div class="panel-desc" id="mcpUserRoleSummary">Every logged-in user can issue personal keys strictly within their own role permissions (zero privilege escalation).</div>
+            </div>
+            <span class="badge ok" id="mcpAuthRoleBadge">Self-Service</span>
+          </div>
+          <div class="row-form">
+            <input id="mcpKeyName" type="text" value="my-ai-agent-mcp" placeholder="Key label (e.g. cursor-agent)" style="width:200px;" />
+            <select id="mcpKeyScopeSelect" style="min-width:260px;">
+              <option value="__role_all__">All Scopes Allowed by My Role (Recommended)</option>
+              <option value="inference:only">Inference Only (LLM Gateway)</option>
+              <option value="monitoring:read">Read-Only Cluster Monitoring</option>
+            </select>
+            <input id="mcpKeyTtlDays" type="number" value="90" min="1" max="365" style="width:88px;" title="TTL (days)" />
+            <button id="createMcpKeyBtn">🔑 Generate Agent API Key</button>
+          </div>
+          <div id="mcpIssuedKeyBanner" class="visual-area"></div>
+        </section>
+
+        <section class="panel" id="mcpConfigSection">
+          <div class="panel-head">
+            <div>
+              <h3>Step 2 — Copy or Download AI Agent MCP Configuration</h3>
+              <div class="panel-desc">Remote Streamable HTTP MCP works out-of-the-box with URL + Bearer API Key (no local CLI install required).</div>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+              <span class="mono" style="font-size:12px;color:var(--accent);" id="mcpRemoteUrlText">/mcp</span>
+              <button type="button" id="copyMcpUrlBtn" class="secondary" style="padding:4px 9px;font-size:11.5px;">📋 Copy MCP URL</button>
+            </div>
+          </div>
+
+          <div class="topo-view-tabs" id="mcpClientTabs" style="margin-bottom:10px;">
+            <button type="button" class="topo-view-btn active" data-mcpclient="cursor">⚡ Antigravity / Cursor / Windsurf</button>
+            <button type="button" class="topo-view-btn" data-mcpclient="claude">🤖 Claude Desktop (Remote)</button>
+            <button type="button" class="topo-view-btn" data-mcpclient="gemini">✨ Gemini CLI / Claude Code</button>
+            <button type="button" class="topo-view-btn" data-mcpclient="stdio">💻 Local gpuctl (stdio)</button>
+            <button type="button" class="topo-view-btn" data-mcpclient="curl">🔧 cURL / Python SDK</button>
+          </div>
+
+          <pre id="mcpConfigCode" class="log-viewer-pre" style="min-height:190px;max-height:320px;"></pre>
+          <div class="row-form" style="margin-top:10px;margin-bottom:0;">
+            <button type="button" id="copyMcpConfigBtn">📋 Copy Config</button>
+            <button type="button" id="downloadMcpConfigBtn" class="secondary">⬇️ Download mcp_config.json</button>
+            <span class="mono" style="font-size:11.5px;color:var(--muted);" id="mcpLiveTestMsg">Click "Test Live POST /mcp" above to verify JSON-RPC 2.0 handshake</span>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Step 3 — Available MCP Tools &amp; Autonomous Agent Workflow</h3>
+              <div class="panel-desc">Every tool includes rich workflow descriptions so AI agents discover clusters, check storage, match/allocate GPUs, read pod logs, and release claims autonomously.</div>
+            </div>
+            <span class="mono" id="mcpToolsCount">0 tools</span>
+          </div>
+          <div class="row-form">
+            <input id="mcpToolSearch" type="text" placeholder="Search MCP tools (e.g. allocate, topology, storage, logs, calendar)…" style="flex:1;min-width:220px;" />
+          </div>
+          <table>
+            <thead><tr><th>MCP Tool Name</th><th>Agent Description &amp; Recommended Workflow</th></tr></thead>
+            <tbody id="mcpToolsTableBody"><tr><td colspan="2" style="color:var(--muted);">Loading MCP tool catalog from /mcp/info…</td></tr></tbody>
+          </table>
+        </section>
+      </div>
+
     </div>
   </main>
 
@@ -2063,8 +2201,10 @@ const PAGE_TITLES = {
   llm: { en: "LLM & Eval Lab", ko: "LLM & Eval 랩" },
   scheduler: { en: "Scheduler & Calendar", ko: "스케줄러 & 예약" },
   finops: { en: "FinOps & Billing", ko: "FinOps & 정산" },
+  clusters: { en: "Clusters (Kubeconfig)", ko: "클러스터 등록 (Kubeconfig)" },
   users: { en: "Users & Directory", ko: "사용자 디렉터리" },
   iam: { en: "IAM, Keys & Audit", ko: "권한(IAM) · API 키 · 감사" },
+  connect: { en: "Connect AI Agent (MCP)", ko: "AI 에이전트 연결 (MCP & 키)" },
 };
 
 function navigateTo(pageId) {
@@ -2092,6 +2232,10 @@ function navigateTo(pageId) {
     if (pageId === "noc") { loadAlertsTable(true); loadIdleRadarTable(true); }
     if (pageId === "compute") { loadSmartAllocations(true); }
     if (pageId === "scheduler") { loadCalendarTable(true); loadSchedulerQueue(true); }
+    if (pageId === "clusters") { loadRegisteredClusters(true); }
+    if (pageId === "connect") { loadMcpConnectHub(true); }
+  } else if (pageId === "connect") {
+    loadMcpConnectHub(true);
   }
 }
 
@@ -2252,7 +2396,11 @@ async function bootAuthGate() {
   }
 }
 
+let lastAuthMe = null;
+
 function updateUserBadge(prof) {
+  lastAuthMe = prof && prof.authenticated ? prof : null;
+  if (typeof syncMcpScopeOptions === "function") syncMcpScopeOptions();
   if (!prof || !prof.authenticated) {
     $("userAvatar").textContent = "?";
     $("sidebarUserName").textContent = "Not Signed In";
@@ -5273,6 +5421,338 @@ document.body.addEventListener("click", (e) => {
   if (chip) { showServiceInspector(chip.dataset.inspectSvc, "svcInspector"); return; }
   const row = e.target.closest("[data-inspect-svc-list]");
   if (row) { showServiceInspector(row.dataset.inspectSvcList, "svcListInspector"); return; }
+});
+
+// --- v4.8.0 Clusters (Kubeconfig) Management & AI Agent MCP Connect Hub ---
+let issuedMcpKey = "";
+let curMcpClientTab = "cursor";
+let cachedMcpTools = [];
+
+function getMcpEndpointUrl() {
+  return window.location.origin.replace(/\\/$/, "") + "/mcp";
+}
+
+function getPlatformBaseUrl() {
+  return window.location.origin.replace(/\\/$/, "");
+}
+
+function syncMcpScopeOptions() {
+  const sel = $("mcpKeyScopeSelect");
+  if (!sel) return;
+  const role = lastAuthMe?.role || "Guest";
+  const scopes = Array.isArray(lastAuthMe?.scopes) ? lastAuthMe.scopes : [];
+  if ($("mcpAuthRoleBadge")) $("mcpAuthRoleBadge").textContent = lastAuthMe ? `Role: ${role}` : "Sign in to generate key";
+  if ($("mcpUserRoleSummary")) {
+    $("mcpUserRoleSummary").textContent = lastAuthMe
+      ? `Signed in as ${lastAuthMe.username || lastAuthMe.id} (${role}) · Allowed scopes: ${scopes.join(", ") || "role default"}`
+      : "Sign in with your account to generate a personal role-scoped API key for your AI Agent.";
+  }
+  const opts = [
+    { v: "__role_all__", label: `All Scopes Allowed by ${role} (Recommended)` },
+  ];
+  const common = [
+    ["workloads:submit,monitoring:read,inference:only", "Compute + Monitoring + Inference (Standard Agent)"],
+    ["inference:only", "Inference Only (LLM Gateway)"],
+    ["monitoring:read", "Read-Only Cluster Monitoring & Pod Logs"],
+  ];
+  const isAdmin = !!lastAuthMe?.is_admin || scopes.includes("*") || scopes.includes("ops:admin");
+  for (const [val, label] of common) {
+    const parts = val.split(",");
+    if (!lastAuthMe || isAdmin || parts.every((p) => scopes.includes(p))) {
+      opts.push({ v: val, label });
+    }
+  }
+  sel.innerHTML = opts.map((o) => `<option value="${esc(o.v)}">${esc(o.label)}</option>`).join("");
+}
+
+function buildMcpConfigText(tab) {
+  const mcpUrl = getMcpEndpointUrl();
+  const baseUrl = getPlatformBaseUrl();
+  const key = issuedMcpKey || "<YOUR_GP_SK_API_KEY>";
+  if (tab === "cursor") {
+    return JSON.stringify({
+      mcpServers: {
+        "kube-gpu-cloud": {
+          url: mcpUrl,
+          headers: { Authorization: `Bearer ${key}` },
+        },
+      },
+    }, null, 2);
+  }
+  if (tab === "claude") {
+    return JSON.stringify({
+      mcpServers: {
+        "kube-gpu-cloud": {
+          transport: "streamable-http",
+          url: mcpUrl,
+          headers: { Authorization: `Bearer ${key}` },
+        },
+      },
+    }, null, 2);
+  }
+  if (tab === "gemini") {
+    return JSON.stringify({
+      mcpServers: {
+        "kube-gpu-cloud": {
+          httpUrl: mcpUrl,
+          headers: { Authorization: `Bearer ${key}` },
+        },
+      },
+    }, null, 2);
+  }
+  if (tab === "stdio") {
+    return JSON.stringify({
+      mcpServers: {
+        "kube-gpu-cloud": {
+          command: "gpuctl",
+          args: ["mcp-serve"],
+          env: {
+            GPU_PLATFORM_BASE_URL: baseUrl,
+            GPU_PLATFORM_API_KEY: key,
+          },
+        },
+      },
+    }, null, 2);
+  }
+  return [
+    `# 1) Test MCP initialize + tools/list over Streamable HTTP`,
+    `curl -s ${mcpUrl} \\\\`,
+    `  -H "Authorization: Bearer ${key}" \\\\`,
+    `  -H "Content-Type: application/json" \\\\`,
+    `  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'`,
+    ``,
+    `# 2) Python SDK (GpuCloud)`,
+    `from gpu_platform_client import GpuCloud`,
+    `with GpuCloud(base_url="${baseUrl}", api_key="${key}") as gpu:`,
+    `    print(gpu.list_registered_clusters())`,
+    `    print(gpu.match_gpu({"workload_type": "inference", "model_params_b": 14}))`,
+  ].join("\\n");
+}
+
+function renderMcpConfigSnippet() {
+  if ($("mcpRemoteUrlText")) $("mcpRemoteUrlText").textContent = getMcpEndpointUrl();
+  if ($("mcpConfigCode")) $("mcpConfigCode").textContent = buildMcpConfigText(curMcpClientTab);
+}
+
+function renderMcpToolsTable() {
+  const tb = $("mcpToolsTableBody");
+  if (!tb) return;
+  const q = ($("mcpToolSearch")?.value || "").trim().toLowerCase();
+  const list = cachedMcpTools.filter((t) => !q || t.name.toLowerCase().includes(q) || (t.description || "").toLowerCase().includes(q));
+  if ($("mcpToolsCount")) $("mcpToolsCount").textContent = `${list.length} of ${cachedMcpTools.length} tools`;
+  tb.innerHTML = list.length
+    ? list.map((t) => `<tr><td class="mono"><strong>${esc(t.name)}</strong></td><td style="font-size:12px;">${esc(t.description || "")}</td></tr>`).join("")
+    : '<tr><td colspan="2" style="color:var(--muted);">No MCP tools matched your filter.</td></tr>';
+}
+
+async function loadMcpConnectHub(silent = false) {
+  syncMcpScopeOptions();
+  renderMcpConfigSnippet();
+  try {
+    const r = await fetch("/mcp/info", { headers: { Accept: "application/json" } });
+    if (r.ok) {
+      const info = await r.json();
+      cachedMcpTools = info.tools || [];
+      renderMcpToolsTable();
+    }
+  } catch (err) {
+    if (!silent) showToast(err.message, "bad");
+  }
+}
+
+async function loadRegisteredClusters(silent = false) {
+  const tok = getToken();
+  if (!tok) { if (!silent) openLoginModal(); return; }
+  try {
+    const res = await apiReq("GET", "/api/v1/clusters", tok);
+    const items = res.items || [];
+    if ($("clustersCount")) $("clustersCount").textContent = `${items.length} cluster${items.length === 1 ? "" : "s"}`;
+    const tb = $("clustersTableBody");
+    if (!tb) return;
+    tb.innerHTML = items.length
+      ? items.map((c) => {
+          const okSt = String(c.status || "").toLowerCase().includes("connect") || String(c.status || "").toLowerCase().includes("ready");
+          const nodesInfo = c.is_builtin
+            ? "Auto (In-Cluster)"
+            : `${esc(c.k8s_version || "-")} · ${esc(c.node_count ?? 0)} nodes · ${esc(c.gpu_count ?? 0)} GPUs`;
+          return `<tr>
+            <td><strong>${esc(c.name)}</strong> ${c.is_default ? '<span class="badge ok">Default</span>' : ""} ${c.is_builtin ? '<span class="badge">Built-in</span>' : ""}<div class="mono" style="color:var(--muted);font-size:11px;">${esc(c.id)}</div></td>
+            <td class="mono" style="font-size:11.5px;">${esc(c.server)}<div style="color:var(--muted);">ctx: ${esc(c.context)}</div></td>
+            <td><span class="badge">${esc(c.auth_mode || "none")}</span></td>
+            <td class="mono" style="font-size:11.5px;">${nodesInfo}${c.latency_ms ? ` (${esc(c.latency_ms)}ms)` : ""}</td>
+            <td><span class="pill ${okSt ? "ok" : "warn"}">${esc(c.status || "Registered")}</span>${c.last_error ? `<div style="font-size:10.5px;color:var(--bad);max-width:220px;overflow:hidden;text-overflow:ellipsis;">${esc(c.last_error)}</div>` : ""}</td>
+            <td style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="secondary" style="padding:3px 8px;font-size:11px;" data-test-cluster="${esc(c.id)}">🔌 Test</button>
+              ${!c.is_builtin ? `<button type="button" class="danger" style="padding:3px 8px;font-size:11px;" data-delete-cluster="${esc(c.id)}">Remove</button>` : ""}
+            </td>
+          </tr>`;
+        }).join("")
+      : '<tr><td colspan="6" style="color:var(--muted);">No clusters found.</td></tr>';
+  } catch (err) {
+    if (!silent) showToast(err.message, "bad");
+  }
+}
+
+$("kubeconfigFileInput")?.addEventListener("change", async (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  const text = await file.text();
+  if ($("kubeconfigInput")) $("kubeconfigInput").value = text;
+  if ($("clusterNameInput") && !$("clusterNameInput").value.trim()) {
+    $("clusterNameInput").value = file.name.replace(/\\.(ya?ml|conf|kubeconfig|json|txt)$/i, "");
+  }
+  showToast(`Loaded ${file.name} (${text.length} bytes)`, "ok");
+});
+
+$("testKubeconfigBtn")?.addEventListener("click", async () => {
+  const kc = ($("kubeconfigInput")?.value || "").trim();
+  if (!kc) { showToast("Paste or upload a kubeconfig file first.", "bad"); return; }
+  const res = await callAndLog("/api/v1/clusters/test", "POST", {
+    kubeconfig: kc,
+    context: ($("clusterContextInput")?.value || "").trim() || undefined,
+  }, null);
+  const box = $("clusterTestResult");
+  if (box && res) {
+    const ok = !!res.ok;
+    box.innerHTML = `<div class="verdict-banner ${ok ? "allow" : "deny"}">
+      <div><strong>${ok ? "✓ Connected to Kubernetes Cluster" : "✕ Connection Failed (" + esc(res.status || "Error") + ")"}</strong>
+        <div class="mono" style="font-size:11.5px;">Server: ${esc(res.server || "-")} · Context: ${esc(res.context || "-")} · Auth: ${esc(res.auth_mode || "-")}${ok ? ` · K8s ${esc(res.k8s_version)} · ${esc(res.node_count)} nodes · ${esc(res.gpu_count)} GPUs (${esc(res.latency_ms)}ms)` : ` · ${esc(res.error || "")}`}</div>
+      </div>
+      <span class="badge ${ok ? "ok" : "bad"}">${ok ? "Reachable" : "Failed"}</span>
+    </div>`;
+  }
+});
+
+$("registerClusterBtn")?.addEventListener("click", async () => {
+  const kc = ($("kubeconfigInput")?.value || "").trim();
+  if (!kc) { showToast("Paste or upload a kubeconfig file first.", "bad"); return; }
+  const res = await callAndLog("/api/v1/clusters", "POST", {
+    name: ($("clusterNameInput")?.value || "").trim() || undefined,
+    context: ($("clusterContextInput")?.value || "").trim() || undefined,
+    description: ($("clusterDescInput")?.value || "").trim(),
+    kubeconfig: kc,
+    verify_connection: !!$("clusterVerifyChk")?.checked,
+    set_default: !!$("clusterDefaultChk")?.checked,
+  }, null);
+  if (res && res.cluster) {
+    showToast(`Registered cluster '${res.cluster.name}' (${res.cluster.status})`, "ok");
+    if ($("kubeconfigInput")) $("kubeconfigInput").value = "";
+    if ($("clusterNameInput")) $("clusterNameInput").value = "";
+    await loadRegisteredClusters(true);
+    await loadClusterList();
+  }
+});
+$("refreshClustersBtn")?.addEventListener("click", () => loadRegisteredClusters(false));
+
+$("createMcpKeyBtn")?.addEventListener("click", async () => {
+  const tok = getToken();
+  if (!tok) { openLoginModal(); return; }
+  const selVal = $("mcpKeyScopeSelect")?.value || "__role_all__";
+  const payload = {
+    name: ($("mcpKeyName")?.value || "").trim() || "my-ai-agent-mcp",
+    ttl_days: Number($("mcpKeyTtlDays")?.value || 90),
+  };
+  if (selVal !== "__role_all__") {
+    payload.scopes = selVal.split(",").map((s) => s.trim()).filter(Boolean);
+  }
+  const res = await callAndLog("/api/v1/api-keys", "POST", payload, null);
+  if (res && res.api_key) {
+    issuedMcpKey = res.api_key;
+    renderMcpConfigSnippet();
+    if ($("mcpIssuedKeyBanner")) {
+      $("mcpIssuedKeyBanner").innerHTML = `<div class="verdict-banner allow">
+        <div style="overflow:hidden;"><strong>🔑 Personal Agent API Key Created (shown once &amp; injected into config below)</strong>
+          <div class="mono" style="font-size:11.5px;word-break:break-all;margin-top:3px;">${esc(res.api_key)}</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px;">Scopes: ${esc((res.scopes || []).join(", "))}</div>
+        </div>
+        <button type="button" class="secondary" data-copy-text="${esc(res.api_key)}">📋 Copy Key</button>
+      </div>`;
+    }
+    showToast("Personal AI Agent API Key generated and applied to MCP config!", "ok");
+    markChecklistStep("team");
+  }
+});
+
+document.querySelectorAll("#mcpClientTabs .topo-view-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    curMcpClientTab = btn.getAttribute("data-mcpclient") || "cursor";
+    document.querySelectorAll("#mcpClientTabs .topo-view-btn").forEach((b) => b.classList.toggle("active", b === btn));
+    renderMcpConfigSnippet();
+  });
+});
+$("copyMcpUrlBtn")?.addEventListener("click", () => {
+  navigator.clipboard?.writeText(getMcpEndpointUrl());
+  showToast("Copied Remote MCP URL!", "ok");
+});
+$("copyMcpConfigBtn")?.addEventListener("click", () => {
+  navigator.clipboard?.writeText($("mcpConfigCode")?.textContent || "");
+  showToast("Copied MCP client configuration!", "ok");
+});
+$("downloadMcpConfigBtn")?.addEventListener("click", () => {
+  const txt = $("mcpConfigCode")?.textContent || "";
+  const isJson = curMcpClientTab !== "curl";
+  const blob = new Blob([txt], { type: isJson ? "application/json" : "text/plain" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = isJson ? `kube-gpu-cloud-mcp-${curMcpClientTab}.json` : "kube-gpu-cloud-mcp-example.sh";
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast("Downloaded MCP configuration file!", "ok");
+});
+$("testLiveMcpBtn")?.addEventListener("click", async () => {
+  const tok = issuedMcpKey || getToken();
+  if (!tok) { openLoginModal(); return; }
+  try {
+    const r1 = await fetch("/mcp", {
+      method: "POST",
+      headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-03-26", clientInfo: { name: "console-tester", version: "4.8.0" } } }),
+    });
+    const d1 = await r1.json();
+    const r2 = await fetch("/mcp", {
+      method: "POST",
+      headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/list" }),
+    });
+    const d2 = await r2.json();
+    const tcnt = (d2?.result?.tools || []).length;
+    if ($("mcpLiveTestMsg")) {
+      $("mcpLiveTestMsg").style.color = r1.ok && r2.ok ? "var(--ok)" : "var(--bad)";
+      $("mcpLiveTestMsg").textContent = r1.ok && r2.ok
+        ? `✓ Live POST /mcp OK · ${d1?.result?.serverInfo?.name} v${d1?.result?.serverInfo?.version} · ${tcnt} tools ready`
+        : `✕ MCP test failed (HTTP ${r1.status}/${r2.status})`;
+    }
+    showToast(`Live POST /mcp verified (${tcnt} tools)!`, "ok");
+  } catch (err) {
+    showToast(err.message, "bad");
+  }
+});
+$("mcpToolSearch")?.addEventListener("input", renderMcpToolsTable);
+
+document.body.addEventListener("click", async (e) => {
+  const btn = e.target.closest("button");
+  if (!btn) return;
+  if (btn.dataset.copyText) {
+    navigator.clipboard?.writeText(btn.dataset.copyText);
+    showToast("Copied to clipboard!", "ok");
+    return;
+  }
+  const tok = getToken();
+  if (!tok) return;
+  try {
+    if (btn.dataset.testCluster) {
+      const res = await apiReq("POST", `/api/v1/clusters/${encodeURIComponent(btn.dataset.testCluster)}/test`, tok, {});
+      showToast(res.ok ? `Cluster reachable (${res.probe?.status || "OK"})` : `Cluster test failed: ${res.probe?.error || "unreachable"}`, res.ok ? "ok" : "bad");
+      await loadRegisteredClusters(true);
+    } else if (btn.dataset.deleteCluster) {
+      await apiReq("DELETE", `/api/v1/clusters/${encodeURIComponent(btn.dataset.deleteCluster)}`, tok);
+      showToast("Cluster removed.", "ok");
+      await loadRegisteredClusters(true);
+      await loadClusterList();
+    }
+  } catch (err) {
+    showToast(err.message, "bad");
+  }
 });
 
 // Boot sequence: load public status, initialize OIDC, and run Auto-Onboarding / Login Gate

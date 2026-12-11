@@ -1,7 +1,9 @@
 # Kube GPU Cloud 문서 포털
 
-**Kube GPU Cloud** (`KETI-NLP/kube-gpu-cloud`, `v4.7.0`) 공식 문서에 오신 것을 환영합니다.  
+**Kube GPU Cloud** (`KETI-NLP/kube-gpu-cloud`, `v4.8.0`) 공식 문서에 오신 것을 환영합니다.  
 역할에 맞는 가이드를 선택해 시작하세요.
+
+- **NEW (`v4.8.0` Kubeconfig Cluster Registry, Self-Service Keys & Remote HTTP `/mcp`)**: [UI/API/CLI `kubeconfig` 멀티클러스터 등록·암호화 저장·연결 테스트(`/api/v1/clusters/*`), 일반 유저 권한 범위 내 셀프서비스 개인 API 키 발급, 서버 내장 원격 Streamable HTTP MCP(`POST /mcp`·`GET /mcp/info`) 및 AI 에이전트 원클릭 연결 허브(`Connect AI Agent`)](releases/v4.8.0.md)
 
 - **NEW (`v4.7.0` Visual GPU Reservation Calendar, Live Queue Board & Zero-SSH Pod Log Viewer)**: [주간 타임라인·월간 그리드·리스트 3-View 비주얼 GPU 예약 캘린더(빈 슬롯 클릭 예약 + 오프피크 30% + 스마트 빈 슬롯), 실시간 스케줄러 큐 & 1-Click 승인/긴급 점프 보드, Zero-SSH 읽기 전용 파드 로그 모달(`/api/v1/cluster-monitor/pods/{ns}/{pod}/logs`), 실측 SKU 자동 동기화 및 전 페이지 시각 카드 UX 개선](releases/v4.7.0.md)
 

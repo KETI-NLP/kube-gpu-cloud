@@ -1,0 +1,906 @@
+"""v4.8.0 Server-Native Streamable HTTP MCP Endpoint (`POST /mcp`, `GET /mcp/info`).
+
+Allows any MCP-compatible AI Agent (Claude Desktop, Cursor, Antigravity, Windsurf, Gemini CLI,
+Claude Code, or custom agents) to connect directly using ONLY:
+  1) Remote MCP URL: `https://<host>/mcp`
+  2) User's personal Scoped API Key: `Authorization: Bearer gp_sk_...`
+
+Every tool call executes in-process via ASGI forwarding the caller's exact Bearer token so
+all RBAC roles, scoped API keys, multi-tenant isolation, IAM policies, and audit trails are
+strictly enforced without requiring any local CLI installation.
+"""
+
+from __future__ import annotations
+
+import json
+import urllib.parse
+from typing import Any
+
+import httpx
+from fastapi import Header, Request
+from fastapi.responses import JSONResponse, Response
+
+from gpu_platform.application.org_teams import authenticate_actor_or_api_key
+
+MCP_PROTOCOL_VERSION = "2025-03-26"
+MCP_SERVER_VERSION = "4.8.0"
+
+MCP_AGENT_INSTRUCTIONS = (
+    "You are connected to Kube GPU Cloud, an enterprise Kubernetes GPU platform. "
+    "Recommended autonomous compute workflow:\n"
+    "1) Discovery: Call `gpu_list_clusters` and `gpu_cluster_topology` to see real GPU models "
+    "(e.g., NVIDIA-GB10, NVIDIA-TITAN-RTX, H100), free GPUs, VRAM, and interconnect (NVLink vs 1G LAN). "
+    "Call `gpu_cluster_storage` before large training/dataset jobs to verify schedulable disk space and avoid DiskPressure nodes.\n"
+    "2) Optimal Sizing & Allocation: Call `gpu_smart_match_gpu` (dry-run) to inspect top candidate nodes "
+    "with physics-computed VRAM/TFLOPS/storage requirements, then call `gpu_smart_allocate_gpu` to atomically claim the optimal GPU.\n"
+    "3) Execution & Monitoring: Submit queued workloads via `gpu_submit_scheduler_job`, deploy models via `gpu_deploy_hf_model`, "
+    "inspect service placement via `gpu_cluster_services`, and debug pods Zero-SSH via `gpu_get_pod_logs`.\n"
+    "4) Cleanup: Always release claimed GPUs with `gpu_release_gpu_allocation` once finished, or check `gpu_idle_gpu_radar` for wasted GPUs."
+)
+
+# ---------------------------------------------------------------------------
+# Unified Agent-Ready MCP Tool Catalog (56 tools: 8 core v4.8 + 48 platform tools)
+# ---------------------------------------------------------------------------
+
+MCP_TOOLS: list[dict[str, Any]] = [
+    # --- Core Discovery, Storage, Logs, Smart Allocation & Scheduling (v4.8.0) ---
+    {
+        "name": "gpu_list_clusters",
+        "description": (
+            "[Step 1 — Discovery] List all Kubernetes GPU clusters registered in Kube GPU Cloud "
+            "(both the automatic local in-cluster Kubernetes and any external kubeconfig clusters), "
+            "including connection health, Kubernetes version, node count, and GPU count. "
+            "Call this first to understand what clusters are available."
+        ),
+        "inputSchema": {"type": "object", "properties": {}},
+    },
+    {
+        "name": "gpu_cluster_topology",
+        "description": (
+            "[Step 1 — Discovery] Inspect real-time cluster hardware topology: every node's CPU/RAM, "
+            "observed network link (Ethernet speed vs active InfiniBand RDMA), exact GPU SKUs, VRAM, "
+            "SM utilization, temperature, power draw, MIG slices, and free GPU count. "
+            "Call this before matching or allocating GPUs."
+        ),
+        "inputSchema": {"type": "object", "properties": {}},
+    },
+    {
+        "name": "gpu_cluster_services",
+        "description": (
+            "[Observability] Discover where cluster platform services (Container Registry, Longhorn Storage, "
+            "PostgreSQL, Prometheus/DCGM Monitoring, DRA/Volcano GPU Schedulers, and user AI workloads) "
+            "are running on which physical nodes, along with pod names and service ports."
+        ),
+        "inputSchema": {"type": "object", "properties": {}},
+    },
+    {
+        "name": "gpu_cluster_storage",
+        "description": (
+            "[Step 1 — Storage Check] Inspect real per-node physical disk capacity (Longhorn/local storage), "
+            "schedulable free GiB, active DiskPressure flags, namespace PVC usage, and Released/Orphan PVs. "
+            "Always call this before requesting large datasets, checkpoints, or >50 GiB storage jobs."
+        ),
+        "inputSchema": {"type": "object", "properties": {}},
+    },
+    {
+        "name": "gpu_get_pod_logs",
+        "description": (
+            "[Zero-SSH Debugging] Fetch read-only tail logs from any Kubernetes pod without SSH access. "
+            "Use pod names discovered via `gpu_cluster_services` to diagnose crashes, OOMs, or startup status."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "namespace": {"type": "string", "description": "Kubernetes namespace (e.g., 'default', 'gpu-operator')"},
+                "pod_name": {"type": "string", "description": "Exact pod name"},
+                "tail_lines": {"type": "integer", "default": 120, "description": "Number of trailing log lines (1-1000)"},
+                "container": {"type": "string", "description": "Optional container name for multi-container pods"},
+                "previous": {"type": "boolean", "default": False, "description": "If true, fetch logs from previous terminated container"},
+            },
+            "required": ["namespace", "pod_name"],
+        },
+    },
+    {
+        "name": "gpu_smart_match_gpu",
+        "description": (
+            "[Step 2 — Dry-Run Sizing] Calculate exact VRAM, TFLOPS, HBM bandwidth, and storage GiB requirements "
+            "for a workload (or explicit resource request) and rank live cluster GPU candidates WITHOUT allocating yet. "
+            "Respects NVLink/PCIe/Ethernet topology and excludes unhealthy or DiskPressure nodes. "
+            "Call `gpu_smart_allocate_gpu` next to claim the recommended GPU."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "workload_type": {
+                    "type": "string",
+                    "default": "inference",
+                    "description": "training | finetuning_lora | inference | embedding | batch_vision",
+                },
+                "model_params_b": {"type": "number", "description": "Model size in billions of parameters (e.g., 7, 14, 32, 70)"},
+                "precision": {"type": "string", "default": "bf16", "description": "bf16 | fp16 | fp8 | int4 | fp32"},
+                "required_vram_gib": {"type": "number", "description": "Optional explicit VRAM requirement in GiB"},
+                "required_storage_gib": {"type": "number", "description": "Optional explicit disk/dataset/checkpoint storage in GiB"},
+                "required_gpus": {"type": "integer", "description": "Optional explicit GPU count"},
+                "objective": {
+                    "type": "string",
+                    "default": "balanced",
+                    "description": "balanced | min_cost | max_perf | green | pack_mig",
+                },
+            },
+        },
+    },
+    {
+        "name": "gpu_smart_allocate_gpu",
+        "description": (
+            "[Step 2 — Allocate GPU] Atomically match AND claim the most suitable GPU(s) on the live cluster "
+            "for a workload, returning an `allocation.id` and topology/storage evidence. "
+            "Remember to release the allocation via `gpu_release_gpu_allocation` when the task finishes."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "workload_name": {"type": "string", "default": "agent-job", "description": "Human-readable workload label"},
+                "workload_type": {
+                    "type": "string",
+                    "default": "inference",
+                    "description": "training | finetuning_lora | inference | embedding | batch_vision",
+                },
+                "model_params_b": {"type": "number", "description": "Model size in billions of parameters"},
+                "precision": {"type": "string", "default": "bf16"},
+                "required_vram_gib": {"type": "number"},
+                "required_storage_gib": {"type": "number"},
+                "required_gpus": {"type": "integer"},
+                "objective": {"type": "string", "default": "balanced"},
+            },
+        },
+    },
+    {
+        "name": "gpu_release_gpu_allocation",
+        "description": (
+            "[Step 4 — Cleanup] Atomically release a previously allocated Smart GPU claim by its `allocation_id`, "
+            "returning the GPU capacity back to the cluster pool immediately."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "allocation_id": {"type": "string", "description": "The allocation.id returned by gpu_smart_allocate_gpu"},
+            },
+            "required": ["allocation_id"],
+        },
+    },
+    {
+        "name": "gpu_submit_scheduler_job",
+        "description": (
+            "[Step 3 — Enqueue Job] Submit a prioritized GPU job to the intelligent scheduler queue "
+            "(supports normal, urgent, and preemptible priority tiers, partition routing, and 4-eyes approval gates)."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "name": {"type": "string", "description": "Job name"},
+                "gpus": {"type": "integer", "default": 1},
+                "gpu_sku": {"type": "string", "default": "NVIDIA-GB10"},
+                "priority_tier": {"type": "string", "default": "normal", "description": "normal | urgent | preemptible"},
+                "estimated_minutes": {"type": "number", "default": 60},
+                "team_id": {"type": "string", "default": "default"},
+            },
+            "required": ["name"],
+        },
+    },
+    # --- Full Platform MCP Tools (48 tools synced with stdio MCP) ---
+    {
+        "name": "gpu_cluster_status",
+        "description": "Get live GPU cluster health, platform version, SLO, and Fair-Share borrowable GPU capacity.",
+        "inputSchema": {"type": "object", "properties": {}},
+    },
+    {
+        "name": "gpu_cluster_monitor_overview",
+        "description": "Get live cluster monitoring summary: ready nodes, total/allocated/free GPUs, average SM%, VRAM, temperature, power draw, and active alerts.",
+        "inputSchema": {"type": "object", "properties": {}},
+    },
+    {
+        "name": "gpu_idle_gpu_radar",
+        "description": "Detect allocated-but-idle zombie GPUs wasting budget (SM% below threshold) with estimated hourly microcredit waste.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "sm_threshold_pct": {"type": "number", "default": 5.0},
+                "min_idle_minutes": {"type": "number", "default": 30.0},
+            },
+        },
+    },
+    {
+        "name": "gpu_cluster_alerts",
+        "description": "List active or resolved cluster alerts (NodeNotReady, DiskPressure, XID, ECC, ThermalWarning, IdleGpuWaste).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"status": {"type": "string", "description": "Active | Acknowledged | Resolved"}},
+        },
+    },
+    {
+        "name": "gpu_ask_copilot",
+        "description": "Ask the air-gapped natural-language GPU Copilot in Korean or English to inspect zombies, estimate cost, plan parallelism, or allocate GPUs.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"query": {"type": "string", "description": "Natural-language question in KO or EN"}},
+            "required": ["query"],
+        },
+    },
+    {
+        "name": "gpu_smart_submit_advisor",
+        "description": "Compare Fastest vs Off-Peak (-30%) vs Spot (-40%) job submission cost, wait time, and carbon footprint.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "gpu_sku": {"type": "string", "default": "NVIDIA-GB10"},
+                "gpus": {"type": "integer", "default": 1},
+                "duration_hours": {"type": "number", "default": 4.0},
+                "team_id": {"type": "string", "default": "default"},
+            },
+        },
+    },
+    {
+        "name": "gpu_find_calendar_slots",
+        "description": "Scan upcoming GPU reservation calendar and recommend conflict-free earliest and cheapest off-peak (-30%) time windows.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "gpu_sku": {"type": "string", "default": "NVIDIA-GB10"},
+                "gpu_count": {"type": "integer", "default": 1},
+                "duration_hours": {"type": "integer", "default": 4},
+                "lookahead_days": {"type": "integer", "default": 3},
+                "auto_book": {"type": "boolean", "default": False},
+            },
+        },
+    },
+    {
+        "name": "gpu_calendar_book",
+        "description": "Reserve dedicated GPUs in advance on the sweep-line conflict-checked GPU calendar.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "title": {"type": "string"},
+                "gpu_count": {"type": "integer", "default": 1},
+                "gpu_sku": {"type": "string", "default": "NVIDIA-GB10"},
+                "start_at": {"type": "string", "description": "ISO-8601 UTC start timestamp"},
+                "end_at": {"type": "string", "description": "ISO-8601 UTC end timestamp"},
+            },
+            "required": ["title", "gpu_count", "start_at", "end_at"],
+        },
+    },
+    {
+        "name": "gpu_deploy_hf_model",
+        "description": "1-Click Hugging Face model deploy: auto-calculates VRAM, FP8/AWQ quantization, and TP degree, and registers the model in the OpenAI /v1 gateway.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "model_ref": {"type": "string", "description": "e.g. hf://Qwen/Qwen2.5-14B-Instruct"},
+                "gpu_sku": {"type": "string", "default": "NVIDIA-GB10"},
+                "max_context_len": {"type": "integer", "default": 8192},
+            },
+            "required": ["model_ref"],
+        },
+    },
+    {
+        "name": "gpu_diagnose_failure",
+        "description": "Automatically diagnose failed training/inference jobs (CUDA OOM, NVIDIA XID, NCCL timeout, NaN loss, HF auth) and return concrete fix commands.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "job_id": {"type": "string"},
+                "exit_code": {"type": "integer", "default": 1},
+                "log_lines": {"type": "array", "items": {"type": "string"}},
+            },
+            "required": ["job_id", "log_lines"],
+        },
+    },
+    {
+        "name": "gpu_plan_3d_parallel",
+        "description": "Compute optimal 3D parallelism (TP × PP × DP + ZeRO stage), VRAM breakdown, and estimated MFU for distributed LLM training.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "model_params_b": {"type": "number"},
+                "nodes": {"type": "integer", "default": 1},
+                "gpus_per_node": {"type": "integer", "default": 1},
+                "gpu_sku": {"type": "string", "default": "NVIDIA-GB10"},
+            },
+            "required": ["model_params_b"],
+        },
+    },
+    {
+        "name": "gpu_plan_grpo",
+        "description": "Plan GRPO / PPO-RLHF multi-role (actor, rollout, reference, reward) GPU colocation layout.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "model_params_b": {"type": "number"},
+                "nodes": {"type": "integer", "default": 2},
+                "gpu_sku": {"type": "string", "default": "NVIDIA-H100-80GB"},
+            },
+            "required": ["model_params_b"],
+        },
+    },
+    {
+        "name": "gpu_scheduler_simulate",
+        "description": "Run a non-destructive What-If simulation comparing all 10 scheduling algorithms (FIFO, DRF, EASY Backfill, Tiresias, EDF, Gavel, etc.).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "cluster_gpus": {"type": "integer", "default": 8},
+                "jobs": {"type": "array", "items": {"type": "object"}},
+            },
+        },
+    },
+    {
+        "name": "gpu_queue_explain",
+        "description": "Explain why a scheduler job is at its current queue position with score breakdown and ETA.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"job_id": {"type": "string"}},
+            "required": ["job_id"],
+        },
+    },
+    {
+        "name": "gpu_iam_evaluate",
+        "description": "Dry-run evaluate Hybrid IAM policies (Explicit Deny > Allow > Default Deny) for a principal and action.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "principals": {"type": "array", "items": {"type": "string"}},
+                "action": {"type": "string"},
+                "resource": {"type": "string", "default": "*"},
+            },
+            "required": ["principals", "action"],
+        },
+    },
+    {
+        "name": "gpu_blueprints_preview",
+        "description": "Preview curated workload blueprints and estimate Peak vs Off-Peak vs Spot microcredit costs.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "blueprint_id": {"type": "string"},
+                "duration_hours": {"type": "number", "default": 2.0},
+            },
+        },
+    },
+    {
+        "name": "gpu_pack_serving_models",
+        "description": "Bin-pack multiple inference models (LLM, embedding, reranker, audio) onto minimal GPUs to save up to 75% GPU cost.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "gpu_sku": {"type": "string", "default": "NVIDIA-GB10"},
+                "models": {"type": "array", "items": {"type": "object"}},
+            },
+            "required": ["models"],
+        },
+    },
+    {
+        "name": "gpu_deploy_app",
+        "description": "Host an internal Gradio/Streamlit/FastAPI AI demo app with automatic Scale-to-Zero on idle.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "name": {"type": "string"},
+                "framework": {"type": "string", "default": "gradio"},
+                "gpu_count": {"type": "integer", "default": 1},
+                "scale_to_zero_idle_min": {"type": "integer", "default": 15},
+            },
+            "required": ["name"],
+        },
+    },
+    {
+        "name": "gpu_workspace_connect_profile",
+        "description": "Generate Zero-SSH IDE connect profile (VS Code Remote, Cursor, .devcontainer, kubectl port-forward) for a GPU workspace.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "workspace_id": {"type": "string"},
+                "ide": {"type": "string", "default": "vscode"},
+                "local_port": {"type": "integer", "default": 8888},
+            },
+            "required": ["workspace_id"],
+        },
+    },
+    {
+        "name": "gpu_checkpoint_catalog",
+        "description": "List saved training checkpoints in the catalog with size, metric score, and retention status.",
+        "inputSchema": {"type": "object", "properties": {}},
+    },
+    {
+        "name": "gpu_migrate_slurm",
+        "description": "Convert a Slurm #SBATCH batch script into a Kube GPU Cloud Volcano/QuickRun workload spec.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "script_text": {"type": "string"},
+                "auto_submit": {"type": "boolean", "default": False},
+            },
+            "required": ["script_text"],
+        },
+    },
+    {
+        "name": "gpu_reap_idle_gpus",
+        "description": "Run Idle-GPU Auto-Reaper policy (defaults to safe dry_run=true) to identify or reclaim zombie GPU allocations.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "dry_run": {"type": "boolean", "default": True},
+                "force": {"type": "boolean", "default": False},
+            },
+        },
+    },
+    {
+        "name": "gpu_carbon_estimate",
+        "description": "Generate carbon-aware FinOps report (kWh and kgCO2e) across GPU workloads.",
+        "inputSchema": {"type": "object", "properties": {}},
+    },
+    {
+        "name": "gpu_capacity_roi",
+        "description": "Calculate 3-year Buy-On-Prem vs Cloud-Burst break-even ROI for a target GPU fleet.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "gpu_sku": {"type": "string", "default": "NVIDIA-H100-80GB"},
+                "gpu_count": {"type": "integer", "default": 8},
+                "expected_utilization_pct": {"type": "number", "default": 75.0},
+            },
+        },
+    },
+    {
+        "name": "gpu_generate_invoice",
+        "description": "Generate an official SHA-256 signed cost-center monthly GPU invoice.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "team_id": {"type": "string"},
+                "cost_center": {"type": "string", "default": "CC-AI"},
+                "line_items": {"type": "array", "items": {"type": "object"}},
+            },
+            "required": ["team_id"],
+        },
+    },
+    {
+        "name": "gpu_k8s_apply_manifest",
+        "description": "Apply a Kubernetes manifest via the Zero-SSH in-cluster actuator (defaults to safe dry_run=true; requires ops:admin).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "manifest": {"type": "object"},
+                "dry_run": {"type": "boolean", "default": True},
+            },
+            "required": ["manifest"],
+        },
+    },
+    {
+        "name": "gpu_storage_gc",
+        "description": "Inspect platform_ext PostgreSQL storage stats and optionally prune expired records (dry_run=true default).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "dry_run": {"type": "boolean", "default": True},
+                "retention_days": {"type": "integer", "default": 30},
+            },
+        },
+    },
+    {
+        "name": "gpu_diagnose_bottleneck",
+        "description": "Diagnose GPU training bottlenecks (DataLoader I/O vs NCCL vs VRAM saturation) from utilization telemetry.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "sm_util_pct": {"type": "number"},
+                "hbm_util_pct": {"type": "number"},
+                "pcie_rx_gbps": {"type": "number", "default": 12.0},
+            },
+            "required": ["sm_util_pct", "hbm_util_pct"],
+        },
+    },
+    {
+        "name": "gpu_defrag_plan",
+        "description": "Analyze cluster GPU fragmentation and recommend minimal migrations to free contiguous multi-GPU nodes.",
+        "inputSchema": {"type": "object", "properties": {}},
+    },
+    {
+        "name": "gpu_eval_tool_guardrail",
+        "description": "Test AI Agent tool-call security guardrails (Allow / Deny / HITL) before executing sensitive actions.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "tool_name": {"type": "string"},
+                "arguments": {"type": "object"},
+            },
+            "required": ["tool_name"],
+        },
+    },
+    {
+        "name": "gpu_run_model_eval",
+        "description": "Run an A/B evaluation harness comparing two candidate LLM models on accuracy, JSON validity, and microcredit cost.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "name": {"type": "string", "default": "agent-ab-eval"},
+                "candidates": {"type": "array", "items": {"type": "object"}},
+                "cases": {"type": "array", "items": {"type": "object"}},
+            },
+            "required": ["candidates", "cases"],
+        },
+    },
+    {
+        "name": "gpu_bootstrap_team",
+        "description": "1-Click provision a new team (Org/Team, budget cap, shared volume, scoped API key, welcome kit; requires ops:admin).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "team_name": {"type": "string"},
+                "monthly_budget_microcredits": {"type": "integer", "default": 250000},
+                "volume_size_gib": {"type": "integer", "default": 100},
+            },
+            "required": ["team_name"],
+        },
+    },
+]
+
+
+async def _dispatch_tool_in_process(
+    app,
+    authorization: str,
+    name: str,
+    args: dict[str, Any],
+) -> tuple[Any, bool]:
+    """Execute an MCP tool call in-process against the FastAPI ASGI app with caller's Bearer token."""
+    headers = {"Authorization": authorization, "Accept": "application/json"}
+    transport = httpx.ASGITransport(app=app)
+    async with httpx.AsyncClient(transport=transport, base_url="http://in-process") as client:
+        async def _req(method: str, path: str, json_body: dict[str, Any] | None = None) -> tuple[Any, bool]:
+            r = await client.request(method, path, headers=headers, json=json_body)
+            try:
+                data = r.json()
+            except Exception:
+                data = {"text": r.text, "status_code": r.status_code}
+            return data, r.status_code >= 400
+
+        if name == "gpu_list_clusters":
+            return await _req("GET", "/api/v1/clusters")
+        if name == "gpu_cluster_topology":
+            return await _req("GET", "/api/v1/cluster-monitor/topology")
+        if name == "gpu_cluster_services":
+            return await _req("GET", "/api/v1/cluster-monitor/services")
+        if name == "gpu_cluster_storage":
+            return await _req("GET", "/api/v1/cluster-monitor/storage")
+        if name == "gpu_get_pod_logs":
+            ns = urllib.parse.quote(str(args["namespace"]), safe="")
+            pod = urllib.parse.quote(str(args["pod_name"]), safe="")
+            qs = urllib.parse.urlencode(
+                {
+                    "tail_lines": int(args.get("tail_lines", 120)),
+                    "previous": str(bool(args.get("previous", False))).lower(),
+                    **({"container": str(args["container"])} if args.get("container") else {}),
+                }
+            )
+            return await _req("GET", f"/api/v1/cluster-monitor/pods/{ns}/{pod}/logs?{qs}")
+        if name == "gpu_smart_match_gpu":
+            return await _req("POST", "/api/v1/allocator/match", args)
+        if name == "gpu_smart_allocate_gpu":
+            return await _req("POST", "/api/v1/allocator/allocate", args)
+        if name == "gpu_release_gpu_allocation":
+            aid = urllib.parse.quote(str(args["allocation_id"]), safe="")
+            return await _req("POST", f"/api/v1/allocator/release/{aid}", {})
+        if name == "gpu_submit_scheduler_job":
+            return await _req("POST", "/api/v1/scheduler/jobs", args)
+        if name == "gpu_cluster_status":
+            ver, _ = await _req("GET", "/version")
+            fs, _ = await _req("GET", "/api/v1/fair-share")
+            slo, _ = await _req("GET", "/api/v1/monitoring/slo")
+            return {"version": ver, "fair_share": fs, "slo": slo}, False
+        if name == "gpu_cluster_monitor_overview":
+            return await _req("GET", "/api/v1/cluster-monitor/overview")
+        if name == "gpu_idle_gpu_radar":
+            qs = urllib.parse.urlencode(
+                {
+                    "sm_threshold_pct": args.get("sm_threshold_pct", 5.0),
+                    "min_idle_minutes": args.get("min_idle_minutes", 30.0),
+                }
+            )
+            return await _req("GET", f"/api/v1/cluster-monitor/idle-radar?{qs}")
+        if name == "gpu_cluster_alerts":
+            qs = f"?status={urllib.parse.quote(str(args['status']))}" if args.get("status") else ""
+            return await _req("GET", f"/api/v1/cluster-monitor/alerts{qs}")
+        if name == "gpu_ask_copilot":
+            return await _req("POST", "/api/v1/copilot/query", {"query": str(args["query"])})
+        if name == "gpu_smart_submit_advisor":
+            return await _req("POST", "/api/v1/advisor/submit-plan", args)
+        if name == "gpu_find_calendar_slots":
+            return await _req("POST", "/api/v1/reservations/calendar/find-slots", args)
+        if name == "gpu_calendar_book":
+            return await _req("POST", "/api/v1/reservations/calendar", args)
+        if name == "gpu_deploy_hf_model":
+            return await _req("POST", "/api/v1/quick/deploy-model", args)
+        if name == "gpu_diagnose_failure":
+            return await _req("POST", "/api/v1/diagnostics/analyze-failure", args)
+        if name == "gpu_plan_3d_parallel":
+            return await _req("POST", "/api/v1/training/plan-3d-parallel", args)
+        if name == "gpu_plan_grpo":
+            return await _req("POST", "/api/v1/ai-workloads/grpo-plan", args)
+        if name == "gpu_scheduler_simulate":
+            return await _req("POST", "/api/v1/scheduler/simulate", args)
+        if name == "gpu_queue_explain":
+            jid = urllib.parse.quote(str(args["job_id"]), safe="")
+            return await _req("GET", f"/api/v1/scheduler/jobs/{jid}/explain")
+        if name == "gpu_iam_evaluate":
+            return await _req("POST", "/api/v1/iam/evaluate", args)
+        if name == "gpu_blueprints_preview":
+            if args.get("blueprint_id"):
+                bid = urllib.parse.quote(str(args["blueprint_id"]), safe="")
+                return await _req("POST", f"/api/v1/blueprints/{bid}/preview", args)
+            return await _req("GET", "/api/v1/blueprints")
+        if name == "gpu_pack_serving_models":
+            return await _req("POST", "/api/v1/serving-fleet/pack", args)
+        if name == "gpu_deploy_app":
+            return await _req("POST", "/api/v1/apps", args)
+        if name == "gpu_workspace_connect_profile":
+            wid = urllib.parse.quote(str(args["workspace_id"]), safe="")
+            return await _req("POST", f"/api/v1/workspaces/{wid}/connect-profile", args)
+        if name == "gpu_checkpoint_catalog":
+            return await _req("GET", "/api/v1/checkpoints/catalog")
+        if name == "gpu_migrate_slurm":
+            return await _req("POST", "/api/v1/migrate/slurm", args)
+        if name == "gpu_reap_idle_gpus":
+            return await _req("POST", "/api/v1/cluster-monitor/reap-idle", args)
+        if name == "gpu_carbon_estimate":
+            return await _req("GET", "/api/v1/finops/carbon-report")
+        if name == "gpu_capacity_roi":
+            return await _req("POST", "/api/v1/capacity/roi-plan", args)
+        if name == "gpu_generate_invoice":
+            return await _req("POST", "/api/v1/billing/invoices/generate", args)
+        if name == "gpu_k8s_apply_manifest":
+            return await _req("POST", "/api/v1/execution/k8s/apply", args)
+        if name == "gpu_storage_gc":
+            if args.get("dry_run", True):
+                return await _req("GET", "/api/v1/ops/storage/stats")
+            return await _req("POST", "/api/v1/ops/storage/gc", args)
+        if name == "gpu_diagnose_bottleneck":
+            return await _req("POST", "/api/v1/telemetry/diagnose-bottleneck", args)
+        if name == "gpu_defrag_plan":
+            return await _req("POST", "/api/v1/cluster/defrag/plan", args)
+        if name == "gpu_eval_tool_guardrail":
+            return await _req("POST", "/api/v1/guardrails/tools/evaluate", args)
+        if name == "gpu_run_model_eval":
+            return await _req("POST", "/api/v1/evals/runs", args)
+        if name == "gpu_bootstrap_team":
+            return await _req("POST", "/api/v1/onboarding/bootstrap-team", args)
+
+    return {"error": f"Unknown MCP tool: {name}"}, True
+
+
+MCP_RESOURCES = [
+    {
+        "uri": "gpu://workflow-guide",
+        "name": "Autonomous GPU Cloud Agent Workflow Guide",
+        "mimeType": "text/plain",
+        "description": "Step-by-step guide for AI agents discovering clusters, matching/allocating GPUs, checking logs, and releasing claims.",
+    },
+    {
+        "uri": "gpu://clusters",
+        "name": "Registered Kubernetes GPU Clusters",
+        "mimeType": "application/json",
+        "description": "Live list of registered Kubernetes clusters and health status.",
+    },
+    {
+        "uri": "gpu://topology",
+        "name": "Live Cluster Hardware & GPU Topology",
+        "mimeType": "application/json",
+        "description": "Real-time node, GPU, VRAM, interconnect, and free GPU slots.",
+    },
+    {
+        "uri": "gpu://storage",
+        "name": "Live Storage & DiskPressure Inventory",
+        "mimeType": "application/json",
+        "description": "Per-node physical disk capacity, schedulable free GiB, and DiskPressure alerts.",
+    },
+]
+
+
+def register_mcp_http_routes(app, uow_factory, run, token_parser) -> None:
+    """Register remote Streamable HTTP MCP endpoints (`GET /mcp/info`, `POST /mcp`)."""
+
+    @app.get("/mcp/info", include_in_schema=True, tags=["mcp"])
+    def mcp_discovery_info(request: Request):
+        """Public discovery metadata for AI Agents & MCP clients (zero secrets)."""
+        base = str(request.base_url).rstrip("/")
+        mcp_url = f"{base}/mcp"
+        return JSONResponse(
+            {
+                "name": "kube-gpu-cloud-mcp",
+                "version": MCP_SERVER_VERSION,
+                "protocolVersion": MCP_PROTOCOL_VERSION,
+                "endpoint": mcp_url,
+                "transports": ["streamable-http", "stdio"],
+                "auth": {
+                    "type": "bearer",
+                    "header": "Authorization: Bearer <gp_sk_...>",
+                    "self_service_key_endpoint": f"{base}/api/v1/api-keys",
+                },
+                "tool_count": len(MCP_TOOLS),
+                "tools": [{"name": t["name"], "description": t["description"]} for t in MCP_TOOLS],
+                "instructions": MCP_AGENT_INSTRUCTIONS,
+                "client_configs": {
+                    "cursor_antigravity": {
+                        "mcpServers": {
+                            "kube-gpu-cloud": {
+                                "url": mcp_url,
+                                "headers": {"Authorization": "Bearer <YOUR_API_KEY>"},
+                            }
+                        }
+                    },
+                    "claude_desktop_stdio": {
+                        "mcpServers": {
+                            "kube-gpu-cloud": {
+                                "command": "gpuctl",
+                                "args": ["mcp-serve"],
+                                "env": {
+                                    "GPU_PLATFORM_BASE_URL": base,
+                                    "GPU_PLATFORM_API_KEY": "<YOUR_API_KEY>",
+                                },
+                            }
+                        }
+                    },
+                },
+            }
+        )
+
+    @app.post("/mcp", include_in_schema=True, tags=["mcp"])
+    async def mcp_streamable_http_endpoint(
+        request: Request,
+        authorization: str | None = Header(default=None),
+    ):
+        """MCP Streamable HTTP JSON-RPC 2.0 endpoint authenticated by user Bearer token or Scoped API Key."""
+        if not authorization or not authorization.startswith("Bearer "):
+            return JSONResponse(
+                {
+                    "jsonrpc": "2.0",
+                    "id": None,
+                    "error": {
+                        "code": -32001,
+                        "message": "Missing Authorization: Bearer <gp_sk_...> header",
+                    },
+                },
+                status_code=401,
+                headers={"WWW-Authenticate": 'Bearer realm="kube-gpu-cloud-mcp"'},
+            )
+        # Validate caller credential (works for local user sessions, scoped API keys, and OIDC tokens)
+        authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="monitoring:read",
+        )
+        try:
+            msg = await request.json()
+        except Exception:
+            return JSONResponse(
+                {"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": "Parse error"}},
+                status_code=400,
+            )
+
+        if not isinstance(msg, dict):
+            return JSONResponse(
+                {"jsonrpc": "2.0", "id": None, "error": {"code": -32600, "message": "Invalid Request"}},
+                status_code=400,
+            )
+
+        req_id = msg.get("id")
+        method = str(msg.get("method") or "")
+        params = msg.get("params") or {}
+
+        if method in {"notifications/initialized", "notifications/cancelled"}:
+            return Response(status_code=202)
+        if method == "ping":
+            return JSONResponse({"jsonrpc": "2.0", "id": req_id, "result": {}})
+        if method == "initialize":
+            return JSONResponse(
+                {
+                    "jsonrpc": "2.0",
+                    "id": req_id,
+                    "result": {
+                        "protocolVersion": MCP_PROTOCOL_VERSION,
+                        "capabilities": {"tools": {}, "resources": {}},
+                        "serverInfo": {
+                            "name": "kube-gpu-cloud-mcp",
+                            "version": MCP_SERVER_VERSION,
+                        },
+                        "instructions": MCP_AGENT_INSTRUCTIONS,
+                    },
+                }
+            )
+        if method == "tools/list":
+            return JSONResponse({"jsonrpc": "2.0", "id": req_id, "result": {"tools": MCP_TOOLS}})
+        if method == "tools/call":
+            tname = str(params.get("name") or "")
+            targs = params.get("arguments") or {}
+            if not isinstance(targs, dict):
+                targs = {}
+            try:
+                data, is_err = await _dispatch_tool_in_process(app, authorization, tname, targs)
+                return JSONResponse(
+                    {
+                        "jsonrpc": "2.0",
+                        "id": req_id,
+                        "result": {
+                            "content": [
+                                {"type": "text", "text": json.dumps(data, ensure_ascii=False, indent=2)}
+                            ],
+                            "isError": is_err,
+                        },
+                    }
+                )
+            except Exception as exc:
+                return JSONResponse(
+                    {
+                        "jsonrpc": "2.0",
+                        "id": req_id,
+                        "result": {
+                            "content": [{"type": "text", "text": f"Tool execution error: {exc}"}],
+                            "isError": True,
+                        },
+                    }
+                )
+        if method == "resources/list":
+            return JSONResponse(
+                {"jsonrpc": "2.0", "id": req_id, "result": {"resources": MCP_RESOURCES}}
+            )
+        if method == "resources/read":
+            uri = str(params.get("uri") or "")
+            if uri == "gpu://workflow-guide":
+                return JSONResponse(
+                    {
+                        "jsonrpc": "2.0",
+                        "id": req_id,
+                        "result": {
+                            "contents": [
+                                {"uri": uri, "mimeType": "text/plain", "text": MCP_AGENT_INSTRUCTIONS}
+                            ]
+                        },
+                    }
+                )
+            uri_map = {
+                "gpu://clusters": "gpu_list_clusters",
+                "gpu://topology": "gpu_cluster_topology",
+                "gpu://storage": "gpu_cluster_storage",
+            }
+            if uri in uri_map:
+                data, _ = await _dispatch_tool_in_process(app, authorization, uri_map[uri], {})
+                return JSONResponse(
+                    {
+                        "jsonrpc": "2.0",
+                        "id": req_id,
+                        "result": {
+                            "contents": [
+                                {
+                                    "uri": uri,
+                                    "mimeType": "application/json",
+                                    "text": json.dumps(data, ensure_ascii=False, indent=2),
+                                }
+                            ]
+                        },
+                    }
+                )
+            return JSONResponse(
+                {
+                    "jsonrpc": "2.0",
+                    "id": req_id,
+                    "error": {"code": -32602, "message": f"Unknown resource URI: {uri}"},
+                }
+            )
+
+        return JSONResponse(
+            {
+                "jsonrpc": "2.0",
+                "id": req_id,
+                "error": {"code": -32601, "message": f"Method not found: {method}"},
+            }
+        )
