@@ -1,7 +1,9 @@
 # Kube GPU Cloud 문서 포털
 
-**Kube GPU Cloud** (`KETI-NLP/kube-gpu-cloud`, `v4.6.0`) 공식 문서에 오신 것을 환영합니다.  
+**Kube GPU Cloud** (`KETI-NLP/kube-gpu-cloud`, `v4.7.0`) 공식 문서에 오신 것을 환영합니다.  
 역할에 맞는 가이드를 선택해 시작하세요.
+
+- **NEW (`v4.7.0` Visual GPU Reservation Calendar, Live Queue Board & Zero-SSH Pod Log Viewer)**: [주간 타임라인·월간 그리드·리스트 3-View 비주얼 GPU 예약 캘린더(빈 슬롯 클릭 예약 + 오프피크 30% + 스마트 빈 슬롯), 실시간 스케줄러 큐 & 1-Click 승인/긴급 점프 보드, Zero-SSH 읽기 전용 파드 로그 모달(`/api/v1/cluster-monitor/pods/{ns}/{pod}/logs`), 실측 SKU 자동 동기화 및 전 페이지 시각 카드 UX 개선](releases/v4.7.0.md)
 
 - **NEW (`v4.6.0` Cluster Services Placement Map & Storage-Aware Scheduling)**: [레지스트리·스토리지·모니터링·스케줄러 실시간 노드별 배치 맵(`/api/v1/cluster-monitor/services`), Longhorn 물리 디스크·`DiskPressure` 경보·미회수 PV 관제(`/api/v1/cluster-monitor/storage`), 작업당 GPU·CPU·RAM·스토리지(GiB) 통합 스케줄링](releases/v4.6.0.md)
 - **NEW (`v4.5.1` Zero-Guesswork Observed Topology & Node Probe DaemonSet)**: [추측 IB/10G 제거, 실제 `ACTIVE+LinkUp` IB/RDMA 및 `carrier=1` 이더넷 실측 프로브 데몬셋(`gpu-platform-node-probe`)·1GbE 스케줄러 반영](releases/v4.5.1.md)

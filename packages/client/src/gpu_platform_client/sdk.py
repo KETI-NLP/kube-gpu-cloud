@@ -1124,3 +1124,20 @@ class GpuCloud:
 
     def get_cluster_storage(self) -> dict[str, Any]:
         return self._client.request("GET", "/api/v1/cluster-monitor/storage")
+
+    def get_pod_logs(
+        self,
+        namespace: str,
+        pod_name: str,
+        *,
+        container: str | None = None,
+        tail_lines: int = 120,
+    ) -> dict[str, Any]:
+        params: dict[str, Any] = {"tail_lines": tail_lines}
+        if container:
+            params["container"] = container
+        return self._client.request(
+            "GET",
+            f"/api/v1/cluster-monitor/pods/{namespace}/{pod_name}/logs",
+            params=params,
+        )

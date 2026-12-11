@@ -5,7 +5,7 @@ metadata:
   name: {{ include "gpu-platform.fullname" . }}-telemetry-readonly
 rules:
   - apiGroups: [""]
-    resources: ["nodes", "pods", "services", "persistentvolumeclaims", "persistentvolumes"]
+    resources: ["nodes", "pods", "pods/log", "services", "persistentvolumeclaims", "persistentvolumes"]
     verbs: ["get", "list"]
   - apiGroups: ["apps"]
     resources: ["deployments", "daemonsets", "statefulsets"]

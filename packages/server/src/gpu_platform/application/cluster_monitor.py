@@ -2945,4 +2945,32 @@ def register_cluster_monitor_routes(
 
         return poll_in_cluster_storage()
 
+    @app.get("/api/v1/cluster-monitor/pods/{namespace}/{pod_name}/logs", include_in_schema=False)
+    def cluster_monitor_pod_logs_route(
+        namespace: str,
+        pod_name: str,
+        container: str | None = None,
+        tail_lines: int = 120,
+        authorization: str | None = Header(default=None),
+    ):
+        authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="monitoring:read",
+        )
+        from gpu_platform.application.cluster_services_storage import poll_in_cluster_pod_logs
+
+        try:
+            return poll_in_cluster_pod_logs(
+                namespace=namespace,
+                pod_name=pod_name,
+                container=container,
+                tail_lines=tail_lines,
+            )
+        except ValueError as exc:
+            return JSONResponse(status_code=400, content={"error": {"code": "BadRequest", "message": str(exc)}})
+
     return mgr

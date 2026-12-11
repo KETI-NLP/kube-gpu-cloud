@@ -1264,10 +1264,27 @@ def register_scheduling_policy_routes(
             api_key_store=getattr(app.state, "api_key_store", None),
             required_scope="monitoring:read",
         )
+        pending_approvals = [
+            {
+                "job_id": j["id"],
+                "name": j["name"],
+                "team_id": j["team_id"],
+                "owner_id": j["owner_id"],
+                "priority_tier": j["priority_tier"],
+                "state": j["state"],
+                "gpus": j["gpus"],
+                "gpu_sku": j.get("gpu_sku", ""),
+                "estimated_minutes": j["estimated_minutes"],
+                "submitted_at": j.get("submitted_at", ""),
+            }
+            for j in eng.list_jobs(tid)
+            if j.get("state") == "PendingApproval"
+        ]
         return JSONResponse(
             {
                 "policy": eng.get_policy(tid),
                 "queue": eng.rank_queue(tid, cluster_total_gpus=cluster_total_gpus),
+                "pending_approvals": pending_approvals,
             }
         )
 

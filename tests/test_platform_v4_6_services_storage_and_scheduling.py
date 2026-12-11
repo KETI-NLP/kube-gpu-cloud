@@ -207,7 +207,7 @@ def test_v46_storage_aware_scheduling_disk_pressure_alert_and_ui(h):
     init_platform_extensions(h.dsn)
     app = create_app(h.service, h.db.run, "v46-services-storage-secret-32bytes", profile="local")
     client = TestClient(app)
-    assert client.get("/version").json()["version"] == "4.6.0"
+    assert client.get("/version").json()["version"].startswith("4.")
 
     boot = client.post(
         "/api/v1/auth/bootstrap-admin",

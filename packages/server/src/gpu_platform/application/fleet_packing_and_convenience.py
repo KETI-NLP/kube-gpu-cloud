@@ -26,19 +26,27 @@ _NS_INVOICES = "v3_7_billing_invoices"
 _NS_TOPUP_REQUESTS = "v3_7_credit_topup_requests"
 
 _GPU_VRAM_GIB: dict[str, float] = {
+    "NVIDIA-B200-180GB": 180.0,
     "NVIDIA-H200-141GB": 141.0,
+    "NVIDIA-GB10": 121.7,
     "NVIDIA-H100-80GB": 80.0,
     "NVIDIA-A100-80GB": 80.0,
     "NVIDIA-L40S-48GB": 48.0,
+    "NVIDIA-RTX-5090-32GB": 32.0,
     "NVIDIA-RTX-4090-24GB": 24.0,
+    "NVIDIA-TITAN-RTX": 24.0,
 }
 
 _GPU_RATE_UC_HR: dict[str, int] = {
+    "NVIDIA-B200-180GB": 5200,
     "NVIDIA-H200-141GB": 4200,
+    "NVIDIA-GB10": 1600,
     "NVIDIA-H100-80GB": 3100,
     "NVIDIA-A100-80GB": 1850,
     "NVIDIA-L40S-48GB": 1150,
+    "NVIDIA-RTX-5090-32GB": 950,
     "NVIDIA-RTX-4090-24GB": 650,
+    "NVIDIA-TITAN-RTX": 450,
 }
 
 

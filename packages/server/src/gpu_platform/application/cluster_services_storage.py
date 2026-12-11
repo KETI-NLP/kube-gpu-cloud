@@ -13,6 +13,8 @@
 from __future__ import annotations
 
 import json
+import re
+import urllib.parse
 from datetime import UTC, datetime
 from typing import Any
 
@@ -674,3 +676,87 @@ def poll_in_cluster_storage(*, timeout_s: float = 3.5) -> dict[str, Any]:
         pvcs=_get_items("/api/v1/persistentvolumeclaims"),
         source="k8s_longhorn_live" if lh_nodes else "k8s_live",
     )
+
+
+_K8S_NAME_RE = re.compile(r"^[a-z0-9]([-a-z0-9.]*[a-z0-9])?$")
+
+
+def validate_k8s_resource_name(val: str, field: str) -> str:
+    clean = str(val or "").strip()
+    if not clean or len(clean) > 253 or not _K8S_NAME_RE.match(clean):
+        raise ValueError(f"Invalid Kubernetes {field}: '{clean}'")
+    return clean
+
+
+def poll_in_cluster_pod_logs(
+    *,
+    namespace: str,
+    pod_name: str,
+    container: str | None = None,
+    tail_lines: int = 120,
+    timeout_s: float = 4.0,
+) -> dict[str, Any]:
+    """Read recent container logs from a Kubernetes Pod via in-cluster API (Zero-SSH, strictly read-only)."""
+    ns = validate_k8s_resource_name(namespace, "namespace")
+    pod = validate_k8s_resource_name(pod_name, "pod_name")
+    tail = max(1, min(500, int(tail_lines)))
+    cont = validate_k8s_resource_name(container, "container") if (container and container.strip()) else ""
+
+    creds = _resolve_k8s_credentials()
+    if creds is None:
+        return {
+            "ok": False,
+            "in_cluster": False,
+            "namespace": ns,
+            "pod": pod,
+            "container": cont,
+            "tail_lines": tail,
+            "logs": "",
+            "reason": "Not running inside a Kubernetes cluster.",
+            "fetched_at": datetime.now(UTC).isoformat(),
+        }
+    host, port, token, ctx = creds
+    # If container not specified, check pod spec for first container name to handle multi-container pods cleanly
+    if not cont:
+        try:
+            pod_obj = json.loads(
+                _k8s_get_text(host, port, token, ctx, f"/api/v1/namespaces/{ns}/pods/{pod}", timeout_s=timeout_s)
+            )
+            c_list = list(((pod_obj.get("spec") or {}).get("containers")) or [])
+            if c_list and c_list[0].get("name"):
+                cont = str(c_list[0]["name"])
+        except Exception:
+            pass
+
+    q_params: dict[str, Any] = {"tailLines": tail, "timestamps": "true"}
+    if cont:
+        q_params["container"] = cont
+    qs = urllib.parse.urlencode(q_params)
+    path = f"/api/v1/namespaces/{ns}/pods/{pod}/log?{qs}"
+    try:
+        raw_logs = _k8s_get_text(host, port, token, ctx, path, timeout_s=timeout_s)
+        lines = raw_logs.splitlines()
+        return {
+            "ok": True,
+            "in_cluster": True,
+            "namespace": ns,
+            "pod": pod,
+            "container": cont,
+            "tail_lines": tail,
+            "line_count": len(lines),
+            "logs": raw_logs[-65536:],
+            "fetched_at": datetime.now(UTC).isoformat(),
+        }
+    except Exception as exc:
+        return {
+            "ok": False,
+            "in_cluster": True,
+            "namespace": ns,
+            "pod": pod,
+            "container": cont,
+            "tail_lines": tail,
+            "line_count": 0,
+            "logs": "",
+            "reason": str(exc),
+            "fetched_at": datetime.now(UTC).isoformat(),
+        }

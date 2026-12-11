@@ -570,6 +570,84 @@ DASHBOARD_HTML = """<!DOCTYPE html>
   }
   .disk-card.pressure { border-color: rgba(220,38,38,0.55); background: var(--bad-soft); }
 
+  /* v4.7.0 Overview Infra Strip, Visual GPU Calendar & Pod Log Viewer */
+  .infra-strip {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
+    padding: 10px 14px; border-radius: 11px;
+    background: var(--surface); border: 1px solid var(--border);
+    align-items: center; justify-content: space-between;
+  }
+  .infra-pills { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .infra-pill {
+    display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+    border-radius: 8px; background: var(--bg); border: 1px solid var(--border);
+    font-size: 12px; color: var(--text); cursor: pointer; transition: border-color .15s;
+  }
+  .infra-pill:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .infra-pill.warn { border-color: rgba(220,38,38,0.45); background: var(--bad-soft); color: var(--bad); }
+  .cal-toolbar {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    justify-content: space-between; margin-bottom: 12px;
+  }
+  .cal-week-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); }
+  .cal-week-grid {
+    display: grid; grid-template-columns: 62px repeat(7, minmax(112px, 1fr));
+    min-width: 840px; font-size: 11.5px;
+  }
+  .cal-day-head {
+    padding: 8px 6px; text-align: center; font-weight: 700;
+    border-bottom: 1px solid var(--border); border-left: 1px solid var(--border);
+    background: var(--surface); position: sticky; top: 0; z-index: 2;
+  }
+  .cal-day-head.today { color: var(--accent); background: var(--accent-soft); }
+  .cal-hour-label {
+    padding: 6px 8px; font-family: ui-monospace, monospace; font-size: 10.5px;
+    color: var(--muted); border-bottom: 1px solid var(--border);
+    background: var(--surface); display: flex; align-items: flex-start; justify-content: flex-end;
+  }
+  .cal-slot-cell {
+    min-height: 40px; padding: 3px 4px; border-bottom: 1px solid var(--border);
+    border-left: 1px solid var(--border); cursor: pointer; position: relative;
+    transition: background .12s;
+  }
+  .cal-slot-cell.offpeak { background: rgba(16, 185, 129, 0.06); }
+  .cal-slot-cell:hover { background: var(--accent-soft); }
+  .cal-event-pill {
+    display: block; padding: 3px 6px; border-radius: 6px; margin-bottom: 2px;
+    background: var(--accent); color: #fff; font-size: 10.5px; font-weight: 600;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .cal-event-pill.cancelled { background: var(--muted); text-decoration: line-through; opacity: .65; }
+  .cal-month-grid {
+    display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
+    border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--bg);
+  }
+  .cal-month-head {
+    padding: 7px 6px; text-align: center; font-size: 11px; font-weight: 700;
+    color: var(--muted); background: var(--surface); border-bottom: 1px solid var(--border);
+  }
+  .cal-day-cell {
+    min-height: 82px; padding: 6px; border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border); cursor: pointer; font-size: 11.5px;
+  }
+  .cal-day-cell:hover { background: var(--accent-soft); }
+  .cal-day-cell.muted { opacity: .45; }
+  .cal-day-cell.today { background: var(--accent-soft); }
+  .cal-smart-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .cal-smart-card {
+    padding: 10px 12px; border-radius: 9px; background: var(--bg);
+    border: 1px solid var(--border); font-size: 12px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .cal-smart-card.offpeak { border-color: rgba(16,185,129,0.55); background: rgba(16,185,129,0.06); }
+  .modal-card.wide { width: min(880px, 96vw); max-height: 88vh; display: flex; flex-direction: column; }
+  .log-viewer-pre {
+    flex: 1; min-height: 280px; max-height: 60vh; overflow: auto;
+    margin: 0; padding: 12px 14px; border-radius: 9px;
+    background: #0b1120; color: #e2e8f0; border: 1px solid var(--border);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px;
+    line-height: 1.5; white-space: pre-wrap; word-break: break-all;
+  }
+
   /* Role Quick Tabs (preserved for compatibility + quick filtering) */
   .tabbar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
   .tabbtn { background: var(--surface); color: var(--muted); border: 1px solid var(--border); padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; }
@@ -748,8 +826,8 @@ DASHBOARD_HTML = """<!DOCTYPE html>
           </div>
         </div>
 
-        <!-- Quick Role Jump Bar (also satisfies roleTabBar compatibility) -->
-        <nav class="tabbar" id="roleTabBar">
+        <!-- Quick Role Jump Bar (kept in DOM for backward test compatibility; left sidebar is primary nav) -->
+        <nav class="tabbar" id="roleTabBar" style="display:none;">
           <button class="tabbtn active" data-tab="all" data-jump="overview">Overview</button>
           <button class="tabbtn" data-tab="noc" data-jump="noc">Live NOC &amp; Auto-Reaper</button>
           <button class="tabbtn" data-tab="researcher" data-jump="compute">Researcher Studio</button>
@@ -757,6 +835,18 @@ DASHBOARD_HTML = """<!DOCTYPE html>
           <button class="tabbtn" data-tab="finops" data-jump="finops">Scheduler &amp; FinOps</button>
           <button class="tabbtn" data-tab="admin" data-jump="iam">Users &amp; IAM Admin</button>
         </nav>
+
+        <!-- v4.7.0 Live Infrastructure Status Strip -->
+        <div class="infra-strip" id="ovInfraStrip">
+          <div class="infra-pills">
+            <button type="button" class="infra-pill" data-jump="topology">🖥️ Nodes &amp; GPUs: <strong id="ovInfGpus">-</strong></button>
+            <button type="button" class="infra-pill" data-jump="services">💾 Storage Free: <strong id="ovInfStorage">-</strong></button>
+            <button type="button" class="infra-pill" id="ovInfPressurePill" data-jump="services">⚠️ DiskPressure: <strong id="ovInfPressure">-</strong></button>
+            <button type="button" class="infra-pill" data-jump="services">🧩 Active Services: <strong id="ovInfServices">-</strong></button>
+            <button type="button" class="infra-pill" data-jump="topology">🌐 Fabric: <strong id="ovInfNet">-</strong></button>
+          </div>
+          <span class="mono" style="font-size:11px;color:var(--muted);" id="ovInfSource">Live K8s Telemetry</span>
+        </div>
 
         <!-- v4.4.0 Interactive Quickstart Onboarding Checklist -->
         <section class="panel" id="onboardingChecklist" style="padding:14px 16px;">
@@ -940,7 +1030,11 @@ DASHBOARD_HTML = """<!DOCTYPE html>
             <button id="listCkptsBtn" class="secondary">Checkpoint Catalog</button>
             <button id="migrateSlurmBtn" class="secondary">Convert Slurm sbatch</button>
           </div>
-          <div class="logbox" id="v36UxLog">Use Smart Submit Advisor to compare Fastest vs Off-Peak (30% off) vs Spot (40% off), browse checkpoints, or convert Slurm scripts.</div>
+          <div id="v36VisualArea" class="visual-area"></div>
+          <details class="raw-json">
+            <summary>Raw Advisor / Slurm JSON</summary>
+            <div class="logbox" id="v36UxLog">Use Smart Submit Advisor to compare Fastest vs Off-Peak (30% off) vs Spot (40% off), browse checkpoints, or convert Slurm scripts.</div>
+          </details>
         </section>
       </div>
 
@@ -984,7 +1078,11 @@ DASHBOARD_HTML = """<!DOCTYPE html>
             <button id="v37InvoiceBtn" class="secondary">Generate Official Invoice</button>
             <button id="v37EvalAutoBtn" class="secondary">Evaluate IF-THEN Rules</button>
           </div>
-          <div class="logbox" id="v37Log">Deploy in-house Gradio/Streamlit apps with Scale-to-Zero, pack multiple serving models onto minimal GPUs, or evaluate IF-THEN automation rules.</div>
+          <div id="v37VisualArea" class="visual-area"></div>
+          <details class="raw-json">
+            <summary>Raw Suite JSON</summary>
+            <div class="logbox" id="v37Log">Deploy in-house Gradio/Streamlit apps with Scale-to-Zero, pack multiple serving models onto minimal GPUs, or evaluate IF-THEN automation rules.</div>
+          </details>
         </section>
 
         <section class="panel">
@@ -1075,22 +1173,96 @@ DASHBOARD_HTML = """<!DOCTYPE html>
           </details>
         </section>
 
-        <section class="panel">
+        <section class="panel" id="gpuCalendarPanel">
           <div class="panel-head">
-            <h3>Advance GPU Calendar Reservations</h3>
-            <div style="display:flex;gap:8px;align-items:center;">
+            <div>
+              <h3>Visual GPU Reservation Calendar</h3>
+              <div class="panel-desc">Click any empty time slot or day to pre-fill booking · Green night bands = Off-Peak 30% discount</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
               <span class="mono" id="calMsg">Sweep-line conflict validation</span>
+              <div class="topo-view-tabs" id="calViewTabs">
+                <button type="button" class="topo-view-btn active" data-cview="week">📅 Week Timeline</button>
+                <button type="button" class="topo-view-btn" data-cview="month">🗓️ Month Grid</button>
+                <button type="button" class="topo-view-btn" data-cview="list">📋 List View</button>
+              </div>
               <button id="refreshCalBtn" class="secondary" style="padding:4px 9px;font-size:12px;">↻ Refresh</button>
             </div>
           </div>
+
           <div class="row-form">
-            <input id="calTitle" type="text" value="Distributed Training Window" style="width:220px;" />
-            <input id="calGpus" type="number" value="4" min="1" max="64" style="width:76px;" />
-            <button id="bookCalBtn">Reserve 2h Slot</button>
+            <input id="calTitle" type="text" value="Distributed Training Window" style="width:200px;" placeholder="Reservation title" />
+            <input id="calStartInput" type="datetime-local" style="width:190px;" title="Start Date &amp; Time" />
+            <select id="calDurationHrs" title="Duration" style="width:94px;">
+              <option value="1">1 hour</option>
+              <option value="2" selected>2 hours</option>
+              <option value="4">4 hours</option>
+              <option value="8">8 hours</option>
+              <option value="24">24 hours</option>
+            </select>
+            <input id="calGpus" type="number" value="1" min="1" max="64" style="width:68px;" title="GPU Count" />
+            <select id="calSku" style="min-width:155px;" title="GPU SKU">
+              <option value="NVIDIA-GB10">NVIDIA-GB10</option>
+              <option value="NVIDIA-TITAN-RTX">NVIDIA-TITAN-RTX</option>
+              <option value="NVIDIA-H100-80GB">NVIDIA-H100-80GB</option>
+              <option value="NVIDIA-A100-80GB">NVIDIA-A100-80GB</option>
+            </select>
+            <button id="bookCalBtn">Reserve Slot</button>
+            <button id="calFindSlotsBtn" class="secondary">✨ Find Smart Free Slots</button>
+          </div>
+
+          <div id="calSmartSlotsArea"></div>
+
+          <div class="cal-toolbar" id="calNavBar">
+            <div style="display:flex;gap:6px;align-items:center;">
+              <button type="button" id="calPrevBtn" class="secondary" style="padding:4px 10px;font-size:12px;">◀ Prev</button>
+              <button type="button" id="calTodayBtn" class="secondary" style="padding:4px 10px;font-size:12px;">Today</button>
+              <button type="button" id="calNextBtn" class="secondary" style="padding:4px 10px;font-size:12px;">Next ▶</button>
+            </div>
+            <strong id="calRangeLabel" class="mono" style="font-size:12.5px;">This Week</strong>
+            <span class="mono" style="font-size:11px;color:var(--ok);">● Shaded 00:00–06:00 UTC = Off-Peak (-30%)</span>
+          </div>
+
+          <div id="calView-week">
+            <div class="cal-week-wrap"><div class="cal-week-grid" id="calWeekGrid"></div></div>
+          </div>
+
+          <div id="calView-month" style="display:none;">
+            <div class="cal-month-grid" id="calMonthGrid"></div>
+          </div>
+
+          <div id="calView-list" style="display:none;">
+            <table>
+              <thead><tr><th>Title</th><th>GPUs</th><th>Window</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody id="calTableBody"><tr><td colspan="5" style="color:var(--muted);">No upcoming calendar reservations.</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel" id="schedQueuePanel">
+          <div class="panel-head">
+            <div>
+              <h3>Live Scheduler Queue &amp; 1-Click Approval Board</h3>
+              <div class="panel-desc">Submit prioritized jobs, expedite urgent runs to the front of the queue, or approve PendingApproval jobs in 1 click.</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="mono" id="schedQueueCount">0 jobs</span>
+              <button id="refreshQueueBtn" class="secondary" style="padding:4px 9px;font-size:12px;">↻ Refresh Queue</button>
+            </div>
+          </div>
+          <div class="row-form">
+            <input id="schedJobName" type="text" value="qwen-lora-run" placeholder="Job name" style="width:180px;" />
+            <input id="schedJobGpus" type="number" value="1" min="1" max="64" style="width:72px;" title="GPUs" />
+            <select id="schedJobPriority" style="width:130px;">
+              <option value="normal">Normal</option>
+              <option value="urgent">Urgent (High)</option>
+              <option value="preemptible">Preemptible (Spot)</option>
+            </select>
+            <button id="submitSchedJobBtn">+ Enqueue Scheduler Job</button>
           </div>
           <table>
-            <thead><tr><th>Title</th><th>GPUs</th><th>Window</th><th>Status</th><th>Action</th></tr></thead>
-            <tbody id="calTableBody"><tr><td colspan="5" style="color:var(--muted);">No upcoming calendar reservations.</td></tr></tbody>
+            <thead><tr><th>Pos / Job</th><th>Priority</th><th>GPUs / Est</th><th>Score / State</th><th>1-Click Actions</th></tr></thead>
+            <tbody id="schedQueueBody"><tr><td colspan="5" style="color:var(--muted);">No queued or pending-approval scheduler jobs.</td></tr></tbody>
           </table>
         </section>
       </div>
@@ -1459,7 +1631,11 @@ DASHBOARD_HTML = """<!DOCTYPE html>
             <button id="v40K8sJournalBtn" class="secondary">K8s Execution Journal</button>
             <button id="v40StorageStatsBtn" class="secondary">Storage Stats &amp; GC</button>
           </div>
-          <div class="logbox" id="v35OpsLog">Evaluate Idle-GPU Auto-Reaper policies, inspect the K8s actuator audit journal, or check PostgreSQL extension storage stats.</div>
+          <div id="v35VisualArea" class="visual-area"></div>
+          <details class="raw-json">
+            <summary>Raw Ops &amp; Storage JSON</summary>
+            <div class="logbox" id="v35OpsLog">Evaluate Idle-GPU Auto-Reaper policies, inspect the K8s actuator audit journal, or check PostgreSQL extension storage stats.</div>
+          </details>
         </section>
       </div>
 
@@ -1486,6 +1662,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
             <div class="row-form">
               <input id="chargebackMonth" type="text" placeholder="YYYY-MM (blank = current)" style="width:190px;" />
               <button id="downloadCsvBtn">Download Chargeback CSV</button>
+              <button id="finopsInvoiceBtn" class="secondary">Generate Official Invoice</button>
             </div>
           </section>
 
@@ -1730,6 +1907,31 @@ DASHBOARD_HTML = """<!DOCTYPE html>
 
 </div>
 
+<!-- Zero-SSH Read-Only Pod Log Viewer Modal (v4.7.0) -->
+<div class="modal-overlay" id="podLogModal">
+  <div class="modal-card wide">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+      <div>
+        <strong id="podLogTitle" style="font-size:15px;">📜 Pod Logs</strong>
+        <div class="mono" id="podLogMeta" style="font-size:11.5px;color:var(--muted);">Read-only Kubernetes pod log stream</div>
+      </div>
+      <button id="closePodLogBtn" class="ghost" title="Close">✕</button>
+    </div>
+    <div class="row-form" style="margin-bottom:10px;">
+      <select id="podLogTail" style="width:120px;">
+        <option value="50">Last 50 lines</option>
+        <option value="120" selected>Last 120 lines</option>
+        <option value="300">Last 300 lines</option>
+        <option value="500">Last 500 lines</option>
+      </select>
+      <input id="podLogSearch" type="text" placeholder="Filter log lines (error, warn, timeout…)" style="flex:1;min-width:180px;" />
+      <button id="refreshPodLogBtn" class="secondary">↻ Refresh</button>
+      <button id="copyPodLogBtn" class="secondary">📋 Copy</button>
+    </div>
+    <pre id="podLogPre" class="log-viewer-pre">Select a pod in Services &amp; Storage to stream logs…</pre>
+  </div>
+</div>
+
 <!-- Dedicated Login & First-Time Admin Setup Modal -->
 <div class="modal-overlay" id="loginModal">
   <div class="modal-card">
@@ -1885,10 +2087,11 @@ function navigateTo(pageId) {
   }
   if (pageId === "topology") markChecklistStep("topo");
   if (getToken()) {
+    if (pageId === "overview") { if (!lastServicesData || !lastStorageData) loadClusterServicesAndStorage(true); }
     if (pageId === "services") { loadClusterServicesAndStorage(true); }
     if (pageId === "noc") { loadAlertsTable(true); loadIdleRadarTable(true); }
     if (pageId === "compute") { loadSmartAllocations(true); }
-    if (pageId === "scheduler") { loadCalendarTable(true); }
+    if (pageId === "scheduler") { loadCalendarTable(true); loadSchedulerQueue(true); }
   }
 }
 
@@ -2203,6 +2406,7 @@ async function syncAuthenticatedData() {
   renderKeysTable(keys.items || []);
   renderWorkspacesTable(wsData);
   await loadUsersDirectory(true);
+  loadClusterServicesAndStorage(true);
 
   let projectId = $("projectInput").value.trim();
   if (!projectId) {
@@ -2499,16 +2703,152 @@ async function loadIdleRadarTable(silent = false) {
   }
 }
 
+let calViewMode = "week";
+let calAnchorDate = new Date();
+let lastCalendarItems = [];
+
+function toLocalDatetimeValue(dt) {
+  const d = new Date(dt.getTime() - dt.getTimezoneOffset() * 60000);
+  return d.toISOString().slice(0, 16);
+}
+
+function initCalendarDefaults() {
+  const inp = $("calStartInput");
+  if (inp && !inp.value) {
+    const nextHr = new Date(Date.now() + 3600000);
+    nextHr.setMinutes(0, 0, 0);
+    inp.value = toLocalDatetimeValue(nextHr);
+  }
+}
+
+function switchCalView(view) {
+  calViewMode = view || "week";
+  document.querySelectorAll("#calViewTabs .topo-view-btn").forEach((b) => b.classList.toggle("active", b.getAttribute("data-cview") === calViewMode));
+  ["week", "month", "list"].forEach((v) => {
+    const el = $("calView-" + v);
+    if (el) el.style.display = v === calViewMode ? "" : "none";
+  });
+  if ($("calNavBar")) $("calNavBar").style.display = calViewMode === "list" ? "none" : "flex";
+  renderVisualCalendar(lastCalendarItems);
+}
+
+function getMonday(d) {
+  const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const day = x.getDay();
+  const diff = (day === 0 ? -6 : 1) - day;
+  x.setDate(x.getDate() + diff);
+  return x;
+}
+
+function renderCalendarWeek(items) {
+  const grid = $("calWeekGrid");
+  if (!grid) return;
+  const mon = getMonday(calAnchorDate);
+  const days = Array.from({ length: 7 }, (_, i) => new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i));
+  const todayStr = new Date().toDateString();
+  const dayNames = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+  if ($("calRangeLabel")) {
+    $("calRangeLabel").textContent = `${days[0].toISOString().slice(0, 10)} → ${days[6].toISOString().slice(0, 10)}`;
+  }
+  let html = '<div class="cal-day-head" style="border-left:none;">Time</div>';
+  days.forEach((d, idx) => {
+    const isToday = d.toDateString() === todayStr;
+    html += `<div class="cal-day-head ${isToday ? "today" : ""}">${dayNames[idx]}<div class="mono" style="font-size:10px;font-weight:500;">${d.getMonth() + 1}/${d.getDate()}</div></div>`;
+  });
+  // 12 two-hour blocks across 24 hours
+  for (let hr = 0; hr < 24; hr += 2) {
+    html += `<div class="cal-hour-label">${String(hr).padStart(2, "0")}:00</div>`;
+    for (const d of days) {
+      const slotStart = new Date(d.getFullYear(), d.getMonth(), d.getDate(), hr, 0, 0);
+      const slotEnd = new Date(d.getFullYear(), d.getMonth(), d.getDate(), hr + 2, 0, 0);
+      const isOffpeak = slotStart.getUTCHours() < 6 || slotStart.getUTCDay() === 0 || slotStart.getUTCDay() === 6;
+      const overlapping = items.filter((r) => {
+        const rs = new Date(r.start_at);
+        const re = new Date(r.end_at);
+        return !isNaN(rs) && !isNaN(re) && rs < slotEnd && re > slotStart;
+      });
+      const pills = overlapping.map((r) => `<span class="cal-event-pill ${r.status === "Cancelled" ? "cancelled" : ""}" title="${esc(r.title)} · ${esc(r.gpu_count)} GPU (${esc(r.gpu_sku || "")})">${esc(r.title)} (${esc(r.gpu_count)}G)</span>`).join("");
+      html += `<div class="cal-slot-cell ${isOffpeak ? "offpeak" : ""}" data-cal-slot="${esc(toLocalDatetimeValue(slotStart))}" title="Click to pre-fill ${esc(slotStart.toLocaleString())}">${pills}</div>`;
+    }
+  }
+  grid.innerHTML = html;
+}
+
+function renderCalendarMonth(items) {
+  const grid = $("calMonthGrid");
+  if (!grid) return;
+  const year = calAnchorDate.getFullYear();
+  const month = calAnchorDate.getMonth();
+  const first = new Date(year, month, 1);
+  const startDay = (first.getDay() + 6) % 7; // Mon=0
+  const startDate = new Date(year, month, 1 - startDay);
+  const todayStr = new Date().toDateString();
+  if ($("calRangeLabel")) {
+    $("calRangeLabel").textContent = `${year}-${String(month + 1).padStart(2, "0")}`;
+  }
+  const heads = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+  let html = heads.map((h) => `<div class="cal-month-head">${h}</div>`).join("");
+  for (let i = 0; i < 42; i++) {
+    const d = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate() + i);
+    const dayStart = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 0, 0, 0);
+    const dayEnd = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1, 0, 0, 0);
+    const dayEvents = items.filter((r) => {
+      const rs = new Date(r.start_at);
+      const re = new Date(r.end_at);
+      return !isNaN(rs) && !isNaN(re) && rs < dayEnd && re > dayStart;
+    });
+    const prefill = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 10, 0, 0);
+    const pills = dayEvents.slice(0, 3).map((r) => `<span class="cal-event-pill ${r.status === "Cancelled" ? "cancelled" : ""}">${esc(r.title)} (${esc(r.gpu_count)}G)</span>`).join("");
+    const more = dayEvents.length > 3 ? `<div class="mono" style="font-size:10px;color:var(--muted);">+${dayEvents.length - 3} more</div>` : "";
+    html += `<div class="cal-day-cell ${d.getMonth() !== month ? "muted" : ""} ${d.toDateString() === todayStr ? "today" : ""}" data-cal-slot="${esc(toLocalDatetimeValue(prefill))}">
+      <div style="font-weight:700;margin-bottom:4px;">${d.getDate()}</div>${pills}${more}
+    </div>`;
+  }
+  grid.innerHTML = html;
+}
+
+function renderVisualCalendar(items) {
+  initCalendarDefaults();
+  if (calViewMode === "week") renderCalendarWeek(items || []);
+  else if (calViewMode === "month") renderCalendarMonth(items || []);
+}
+
+function renderSmartSlotCards(res) {
+  const box = $("calSmartSlotsArea");
+  if (!box) return;
+  const slots = res?.recommended_slots || [];
+  if (!slots.length) {
+    box.innerHTML = '<div style="margin-bottom:10px;font-size:12px;color:var(--muted);">No conflict-free slots matched the requested GPU count &amp; window.</div>';
+    return;
+  }
+  box.innerHTML = `<div class="cal-smart-grid">${slots.map((s) => {
+    const isOff = Number(s.off_peak_discount_pct || 0) > 0;
+    const stLocal = toLocalDatetimeValue(new Date(s.start_at));
+    return `<div class="cal-smart-card ${isOff ? "offpeak" : ""}">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>${isOff ? "🌙 Off-Peak (-30%)" : "⚡ Earliest Slot"}</strong>
+        <span class="badge ${isOff ? "ok" : ""}">${esc(s.estimated_microcredits)} µC</span>
+      </div>
+      <div class="mono" style="font-size:11px;">${esc(String(s.start_at).slice(0, 16).replace("T", " "))} → ${esc(String(s.end_at).slice(11, 16))} UTC</div>
+      <div style="font-size:11px;color:var(--muted);">Available: ${esc(s.available_gpus)} GPUs · ${esc(res.gpu_sku)}</div>
+      <button type="button" class="secondary" style="padding:4px 8px;font-size:11.5px;" data-book-smart-start="${esc(s.start_at)}" data-book-smart-end="${esc(s.end_at)}" data-book-smart-local="${esc(stLocal)}">Book This Slot</button>
+    </div>`;
+  }).join("")}</div>`;
+}
+
 async function loadCalendarTable(silent = false) {
   const tok = getToken();
   if (!tok) { if (!silent) openLoginModal(); return; }
   try {
     const res = await apiReq("GET", "/api/v1/reservations/calendar", tok);
     const items = res.items || [];
+    lastCalendarItems = items;
+    if ($("calMsg")) $("calMsg").textContent = `${items.filter((x) => x.status !== "Cancelled").length} active reservations`;
+    renderVisualCalendar(items);
     if ($("calTableBody")) {
       $("calTableBody").innerHTML = items.length
         ? items.map((r) => `<tr>
-            <td><strong>${esc(r.title)}</strong><div class="mono" style="color:var(--muted);">${esc(r.id)}</div></td>
+            <td><strong>${esc(r.title)}</strong><div class="mono" style="color:var(--muted);">${esc(r.id)} · ${esc(r.gpu_sku || "")}</div></td>
             <td class="mono">${esc(r.gpu_count)} GPUs</td>
             <td class="mono">${esc(String(r.start_at || "").slice(0, 16).replace("T", " "))} → ${esc(String(r.end_at || "").slice(11, 16))}</td>
             <td><span class="pill ${r.status === "Cancelled" ? "bad" : "ok"}">${esc(r.status || "Scheduled")}</span></td>
@@ -2516,6 +2856,44 @@ async function loadCalendarTable(silent = false) {
           </tr>`).join("")
         : '<tr><td colspan="5" style="color:var(--muted);">No upcoming GPU calendar reservations.</td></tr>';
     }
+  } catch (err) {
+    if (!silent) showToast(err.message, "bad");
+  }
+}
+
+async function loadSchedulerQueue(silent = false) {
+  const tok = getToken();
+  if (!tok) { if (!silent) openLoginModal(); return; }
+  try {
+    const res = await apiReq("GET", "/api/v1/scheduler/queue", tok);
+    const pending = res.pending_approvals || [];
+    const queued = res.queue || [];
+    const total = pending.length + queued.length;
+    if ($("schedQueueCount")) $("schedQueueCount").textContent = `${pending.length} pending approval · ${queued.length} queued`;
+    const tb = $("schedQueueBody");
+    if (!tb) return;
+    if (!total) {
+      tb.innerHTML = '<tr><td colspan="5" style="color:var(--muted);">No queued or pending-approval scheduler jobs. Submit one above to test queue scoring &amp; 1-click expedite/approval.</td></tr>';
+      return;
+    }
+    const pendingRows = pending.map((j) => `<tr>
+      <td><span class="pill warn">Approval</span> <strong>${esc(j.name)}</strong><div class="mono" style="color:var(--muted);">${esc(j.job_id)}</div></td>
+      <td><span class="badge">${esc(j.priority_tier)}</span></td>
+      <td class="mono">${esc(j.gpus)} GPU · ${esc(j.estimated_minutes)}m</td>
+      <td><span class="pill warn">PendingApproval</span></td>
+      <td style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="okbtn" data-approve-qjob="${esc(j.job_id)}">✓ Approve</button>
+        <button type="button" class="danger" data-reject-qjob="${esc(j.job_id)}">✕ Reject</button>
+      </td>
+    </tr>`);
+    const queuedRows = queued.map((j) => `<tr>
+      <td><span class="badge">#${esc(j.position)}</span> <strong>${esc(j.name)}</strong><div class="mono" style="color:var(--muted);">${esc(j.job_id)}</div></td>
+      <td><span class="badge ${j.expedited || j.priority_tier === "urgent" ? "ok" : ""}">${esc(j.priority_tier)}${j.expedited ? " ⚡" : ""}</span></td>
+      <td class="mono">${esc(j.gpus)} GPU · ${esc(j.estimated_minutes)}m</td>
+      <td class="mono"><strong>${esc(Number(j.score || 0).toFixed(2))}</strong> · ${esc(j.state)}</td>
+      <td>${!j.expedited ? `<button type="button" class="secondary" data-expedite-qjob="${esc(j.job_id)}">⚡ Expedite</button>` : '<span class="mono" style="color:var(--ok);">Expedited</span>'}</td>
+    </tr>`);
+    tb.innerHTML = [...pendingRows, ...queuedRows].join("");
   } catch (err) {
     if (!silent) showToast(err.message, "bad");
   }
@@ -3419,6 +3797,51 @@ function renderOverviewTopologySummary(topo) {
   });
 }
 
+function syncClusterSkusToSelects(allNodes) {
+  const detected = [...new Set((allNodes || []).flatMap((n) => (n.gpus || []).map((g) => g.gpu_sku)).filter(Boolean))];
+  if (!detected.length) return;
+  ["v3Sku", "migSku", "calSku"].forEach((id) => {
+    const sel = $(id);
+    if (!sel) return;
+    const prev = sel.value;
+    const existing = [...sel.options].map((o) => o.value);
+    const merged = [...detected, ...existing.filter((x) => !detected.includes(x))];
+    sel.innerHTML = merged.map((sku) => {
+      const isLive = detected.includes(sku);
+      return `<option value="${esc(sku)}">${esc(sku)}${isLive ? " (cluster)" : ""}</option>`;
+    }).join("");
+    if (detected.includes(prev)) sel.value = prev;
+    else sel.value = detected[0];
+  });
+}
+
+function updateOverviewInfraStrip() {
+  const c = lastTopologyData?.cluster || {};
+  const ts = lastStorageData?.summary || {};
+  const ss = lastServicesData?.summary || {};
+  if ($("ovInfGpus") && c.total_nodes !== undefined) {
+    $("ovInfGpus").textContent = `${c.ready_nodes ?? 0}/${c.total_nodes ?? 0} nodes · ${c.free_gpus ?? 0}/${c.total_gpus ?? 0} GPU free`;
+  }
+  if ($("ovInfNet") && c.total_nodes !== undefined) {
+    const rdma = Number(c.rdma_nodes || 0);
+    $("ovInfNet").textContent = rdma > 0 ? `${rdma} RDMA + LAN` : "Ethernet LAN (No IB)";
+  }
+  if ($("ovInfStorage") && ts.schedulable_available_gib !== undefined) {
+    $("ovInfStorage").textContent = `${ts.schedulable_available_gib} / ${ts.total_storage_gib} GiB`;
+  }
+  if ($("ovInfPressure") && ts.disk_pressure_disks !== undefined) {
+    const dp = Number(ts.disk_pressure_disks || 0);
+    $("ovInfPressure").textContent = dp > 0 ? `${dp} disks` : "0 (OK)";
+    $("ovInfPressurePill")?.classList.toggle("warn", dp > 0);
+  }
+  if ($("ovInfServices") && ss.active_workloads !== undefined) {
+    $("ovInfServices").textContent = `${ss.active_workloads} running`;
+  }
+  if ($("ovInfSource") && c.source) {
+    $("ovInfSource").textContent = c.source === "k8s_dra_dcgm_live" ? "● LIVE K8S + DRA + DCGM" : c.source;
+  }
+}
+
 function renderClusterTopology(topo) {
   if (!topo) return;
   lastTopologyData = topo;
@@ -3442,6 +3865,8 @@ function renderClusterTopology(topo) {
   $("topoStatAllocs").textContent = String(c.active_smart_allocations ?? 0);
 
   const allNodes = (topo.zones || []).flatMap((z) => z.nodes || []);
+  syncClusterSkusToSelects(allNodes);
+  updateOverviewInfraStrip();
   const skus = [...new Set(allNodes.flatMap((n) => (n.gpus || []).map((g) => g.gpu_sku)).filter(Boolean))];
   const curSku = $("topoSkuFilter").value || "all";
   $("topoSkuFilter").innerHTML = '<option value="all">All SKUs</option>' + skus.map((s) => `<option value="${esc(s)}" ${s === curSku ? "selected" : ""}>${esc(s)}</option>`).join("");
@@ -4164,15 +4589,61 @@ $("requestLeaseBtn").addEventListener("click", async () => {
   if (res) { showToast("Requested AccessLease.", "ok"); await syncAuthenticatedData(); }
 });
 $("bookCalBtn").addEventListener("click", async () => {
-  const now = new Date(Date.now() + 3600000);
-  const end = new Date(now.getTime() + 7200000);
+  initCalendarDefaults();
+  const startRaw = $("calStartInput")?.value;
+  const startDt = startRaw ? new Date(startRaw) : new Date(Date.now() + 3600000);
+  const durHrs = Math.max(1, Number($("calDurationHrs")?.value || 2));
+  const endDt = new Date(startDt.getTime() + durHrs * 3600000);
   const res = await callAndLog("/api/v1/reservations/calendar", "POST", {
-    title: $("calTitle").value.trim() || "GPU Reservation", gpu_count: Number($("calGpus").value || 4),
-    start_at: now.toISOString(), end_at: end.toISOString(),
+    title: $("calTitle").value.trim() || "GPU Reservation",
+    gpu_sku: $("calSku")?.value || "NVIDIA-H100-80GB",
+    gpu_count: Number($("calGpus").value || 1),
+    start_at: startDt.toISOString(),
+    end_at: endDt.toISOString(),
   }, null);
-  if (res) { $("calMsg").textContent = `Reserved ${res.id} (${res.gpu_count} GPUs)`; showToast("Calendar slot reserved!", "ok"); loadCalendarTable(true); }
+  if (res) {
+    $("calMsg").textContent = `Reserved ${res.id} (${res.gpu_count} GPUs · ${durHrs}h)`;
+    showToast("Calendar slot reserved!", "ok");
+    loadCalendarTable(true);
+  }
 });
+$("calFindSlotsBtn")?.addEventListener("click", async () => {
+  const res = await callAndLog("/api/v1/reservations/calendar/find-slots", "POST", {
+    gpu_sku: $("calSku")?.value || "NVIDIA-H100-80GB",
+    gpu_count: Number($("calGpus")?.value || 1),
+    duration_hours: Number($("calDurationHrs")?.value || 2),
+  }, null);
+  if (res) renderSmartSlotCards(res);
+});
+document.querySelectorAll("#calViewTabs .topo-view-btn").forEach((btn) => {
+  btn.addEventListener("click", () => switchCalView(btn.getAttribute("data-cview")));
+});
+$("calPrevBtn")?.addEventListener("click", () => {
+  if (calViewMode === "month") calAnchorDate = new Date(calAnchorDate.getFullYear(), calAnchorDate.getMonth() - 1, 1);
+  else calAnchorDate = new Date(calAnchorDate.getTime() - 7 * 86400000);
+  renderVisualCalendar(lastCalendarItems);
+});
+$("calNextBtn")?.addEventListener("click", () => {
+  if (calViewMode === "month") calAnchorDate = new Date(calAnchorDate.getFullYear(), calAnchorDate.getMonth() + 1, 1);
+  else calAnchorDate = new Date(calAnchorDate.getTime() + 7 * 86400000);
+  renderVisualCalendar(lastCalendarItems);
+});
+$("calTodayBtn")?.addEventListener("click", () => { calAnchorDate = new Date(); renderVisualCalendar(lastCalendarItems); });
 $("refreshCalBtn")?.addEventListener("click", () => loadCalendarTable(false));
+$("refreshQueueBtn")?.addEventListener("click", () => loadSchedulerQueue(false));
+$("submitSchedJobBtn")?.addEventListener("click", async () => {
+  const res = await callAndLog("/api/v1/scheduler/jobs", "POST", {
+    name: $("schedJobName")?.value.trim() || "gpu-job-" + Date.now().toString().slice(-4),
+    gpus: Number($("schedJobGpus")?.value || 1),
+    gpu_sku: $("calSku")?.value || $("v3Sku")?.value || "NVIDIA-H100-80GB",
+    priority_tier: $("schedJobPriority")?.value || "normal",
+    estimated_minutes: 60,
+  }, "v3ControlLog");
+  if (res) {
+    showToast(`Enqueued ${res.name} (${res.state})`, "ok");
+    loadSchedulerQueue(true);
+  }
+});
 $("refreshArtifactsBtn").addEventListener("click", async () => {
   const res = await callAndLog("/api/v1/artifacts", "GET", undefined, null);
   if (res) {
@@ -4262,9 +4733,77 @@ $("loadIdleRadarBtn").addEventListener("click", () => loadIdleRadarTable(false))
 $("loadAlertsBtn").addEventListener("click", () => loadAlertsTable(false));
 $("nocLiveToggleBtn").addEventListener("click", toggleNocLive);
 
-$("reapIdleBtn").addEventListener("click", () => callAndLog("/api/v1/cluster-monitor/reap-idle", "POST", { force: true, dry_run: true }, "v35OpsLog"));
-$("dailyDigestBtn").addEventListener("click", () => callAndLog("/api/v1/cluster-monitor/daily-digest", "POST", { dispatch: false }, "v35OpsLog"));
-$("migrateSlurmBtn").addEventListener("click", () => callAndLog("/api/v1/migrate/slurm", "POST", { script_text: "#!/bin/bash\\n#SBATCH --job-name=llama3-sft\\n#SBATCH --partition=gpu\\n#SBATCH --nodes=2\\n#SBATCH --gres=gpu:h100:4\\n#SBATCH --time=06:00:00\\nsrun torchrun train.py --epochs 3" }, "v36UxLog"));
+function renderJobsVisual(kind, data) {
+  const box = $("v36VisualArea");
+  if (!box || !data) return;
+  if (kind === "plan") {
+    const opts = data.options || data.plans || [];
+    box.innerHTML = opts.length
+      ? `<div class="cal-smart-grid">${opts.map((o) => `<div class="cal-smart-card">
+          <div style="display:flex;justify-content:space-between;"><strong>${esc(o.mode || o.name || "Plan")}</strong><span class="badge ok">${esc(o.estimated_microcredits ?? o.cost_microcredits ?? "-")} µC</span></div>
+          <div style="font-size:11.5px;color:var(--muted);">Savings: ${esc(o.discount_pct ?? o.savings_pct ?? 0)}% · Wait: ${esc(o.estimated_wait_min ?? 0)}m</div>
+        </div>`).join("")}</div>`
+      : `<div class="verdict-banner allow"><div><strong>Smart Submit Plan Ready</strong><div class="mono" style="font-size:11px;">${esc(data.recommendation || JSON.stringify(data).slice(0, 140))}</div></div></div>`;
+  } else if (kind === "ckpts") {
+    const items = data.items || data.checkpoints || [];
+    box.innerHTML = items.length
+      ? `<table><thead><tr><th>Checkpoint</th><th>Job</th><th>Size</th><th>Status</th></tr></thead><tbody>${items.map((c) => `<tr><td class="mono">${esc(c.id || c.name)}</td><td>${esc(c.job_id || "-")}</td><td class="mono">${esc(c.size_gib ?? "-")} GiB</td><td><span class="pill ok">${esc(c.status || "Ready")}</span></td></tr>`).join("")}</tbody></table>`
+      : '<div style="font-size:12px;color:var(--muted);">No checkpoints recorded yet in catalog.</div>';
+  } else if (kind === "slurm") {
+    const sp = data.workload_spec || data.converted || data;
+    box.innerHTML = `<div class="verdict-banner allow"><div><strong>Slurm #SBATCH Converted</strong><div class="mono" style="font-size:11.5px;">Job: ${esc(sp.job_name || sp.name || "llama3-sft")} · GPUs: ${esc(sp.gpus ?? sp.gpu_count ?? 4)} · Partition: ${esc(sp.partition || "gpu")}</div></div><span class="badge ok">Ready to Submit</span></div>`;
+  }
+}
+
+function renderFreedomVisual(kind, data) {
+  const box = $("v37VisualArea");
+  if (!box || !data) return;
+  if (kind === "app") {
+    box.innerHTML = `<div class="verdict-banner allow"><div><strong>Demo App Deployed: ${esc(data.name || "app")}</strong><div class="mono" style="font-size:11.5px;">URL: ${esc(data.url || data.proxy_url || "/apps/" + (data.id || ""))} · Scale-to-Zero: ${esc(data.scale_to_zero_idle_min ?? 15)}m</div></div><span class="badge ok">${esc(data.status || "Running")}</span></div>`;
+  } else if (kind === "pack") {
+    const bins = data.gpus || data.bins || data.placements || [];
+    box.innerHTML = `<div class="verdict-banner allow"><div><strong>Multi-Model Packing Result</strong><div class="mono" style="font-size:11.5px;">GPUs Needed: ${esc(data.gpus_required ?? bins.length)} · Savings: ${esc(data.gpu_savings_pct ?? data.savings_pct ?? 0)}% · SKU: ${esc(data.gpu_sku || "")}</div></div><span class="badge ok">Bin-Packed</span></div>`;
+  } else if (kind === "slots") {
+    const slots = data.recommended_slots || [];
+    box.innerHTML = `<div class="verdict-banner allow"><div><strong>Found ${slots.length} Conflict-Free Slots</strong><div class="mono" style="font-size:11.5px;">${slots[0] ? `${esc(String(slots[0].start_at).slice(0, 16))} (${esc(slots[0].estimated_microcredits)} µC)` : "See Scheduler Calendar for interactive booking"}</div></div><button type="button" class="secondary" data-jump="scheduler">Open Calendar ↗</button></div>`;
+  } else if (kind === "invoice") {
+    box.innerHTML = `<div class="verdict-banner allow"><div><strong>Official Invoice Issued: ${esc(data.invoice_id || data.id || "")}</strong><div class="mono" style="font-size:11.5px;">Total: ${esc(data.total_microcredits ?? "-")} µC · SHA-256: ${esc(String(data.sha256 || "").slice(0, 18))}…</div></div><span class="badge ok">Verified</span></div>`;
+  } else if (kind === "auto") {
+    const matched = data.triggered_rules || data.matched || [];
+    box.innerHTML = `<div class="verdict-banner allow"><div><strong>IF-THEN Automation Evaluation</strong><div class="mono" style="font-size:11.5px;">Triggered: ${esc(Array.isArray(matched) ? matched.length : matched)} rules (dry-run)</div></div><span class="badge">Evaluated</span></div>`;
+  } else if (kind === "ide") {
+    box.innerHTML = `<div class="verdict-banner allow"><div><strong>Zero-SSH IDE Connect Profile</strong><div class="mono" style="font-size:11.5px;">IDE: ${esc(data.ide || "vscode")} · Local Port: ${esc(data.local_port || 8888)}</div></div><span class="badge ok">Profile Ready</span></div>`;
+  }
+}
+
+function renderOpsVisual(kind, data) {
+  const box = $("v35VisualArea");
+  if (!box || !data) return;
+  if (kind === "reap") {
+    const cands = data.reaped || data.candidates || [];
+    box.innerHTML = `<div class="verdict-banner allow"><div><strong>Idle-GPU Auto-Reaper (${data.dry_run ? "Dry-Run" : "Applied"})</strong><div class="mono" style="font-size:11.5px;">Candidates: ${esc(Array.isArray(cands) ? cands.length : cands)} · Reclaimed GPUs: ${esc(data.reclaimed_gpus ?? 0)}</div></div><span class="badge">Auto-Reaper</span></div>`;
+  } else if (kind === "digest") {
+    box.innerHTML = `<div class="verdict-banner allow"><div><strong>Daily Ops Digest Generated</strong><div class="mono" style="font-size:11.5px;">${esc(data.headline || data.summary || "Cluster health, alerts & cost digest ready.")}</div></div><span class="badge ok">Digest</span></div>`;
+  } else if (kind === "journal") {
+    const items = data.items || data.entries || [];
+    box.innerHTML = `<div class="verdict-banner allow"><div><strong>Zero-SSH K8s Actuator Journal</strong><div class="mono" style="font-size:11.5px;">${items.length} audit entries recorded</div></div><span class="badge">K8s Journal</span></div>`;
+  } else if (kind === "storage") {
+    box.innerHTML = `<div class="verdict-banner allow"><div><strong>Extension Storage &amp; GC Stats</strong><div class="mono" style="font-size:11.5px;">Backend: ${esc(data.backend || "postgres")} · Keys: ${esc(data.total_keys ?? data.count ?? "-")}</div></div><span class="badge ok">Healthy</span></div>`;
+  }
+}
+
+$("reapIdleBtn").addEventListener("click", async () => {
+  const res = await callAndLog("/api/v1/cluster-monitor/reap-idle", "POST", { force: true, dry_run: true }, "v35OpsLog");
+  renderOpsVisual("reap", res);
+});
+$("dailyDigestBtn").addEventListener("click", async () => {
+  const res = await callAndLog("/api/v1/cluster-monitor/daily-digest", "POST", { dispatch: false }, "v35OpsLog");
+  renderOpsVisual("digest", res);
+});
+$("migrateSlurmBtn").addEventListener("click", async () => {
+  const res = await callAndLog("/api/v1/migrate/slurm", "POST", { script_text: "#!/bin/bash\\n#SBATCH --job-name=llama3-sft\\n#SBATCH --partition=gpu\\n#SBATCH --nodes=2\\n#SBATCH --gres=gpu:h100:4\\n#SBATCH --time=06:00:00\\nsrun torchrun train.py --epochs 3" }, "v36UxLog");
+  renderJobsVisual("slurm", res);
+});
 $("runEvalAbBtn").addEventListener("click", async () => {
   const res = await callAndLog("/api/v1/evals/runs", "POST", {
     name: "ui-ab-eval",
@@ -4275,22 +4814,52 @@ $("runEvalAbBtn").addEventListener("click", async () => {
 });
 
 $("askCopilotBtn").addEventListener("click", () => askCopilot($("copilotQueryInput").value));
-$("estimatePlanBtn").addEventListener("click", () => callAndLog("/api/v1/advisor/submit-plan", "POST", { gpu_sku: "NVIDIA-H100-80GB", gpus: 4, duration_hours: 6 }, "v36UxLog"));
+$("estimatePlanBtn").addEventListener("click", async () => {
+  const res = await callAndLog("/api/v1/advisor/submit-plan", "POST", { gpu_sku: $("v3Sku")?.value || "NVIDIA-H100-80GB", gpus: 4, duration_hours: 6 }, "v36UxLog");
+  renderJobsVisual("plan", res);
+});
 $("bootstrapTeamBtn").addEventListener("click", async () => {
   const res = await callAndLog("/api/v1/onboarding/bootstrap-team", "POST", { team_name: "demo-lab-" + Date.now().toString().slice(-4), monthly_budget_microcredits: 250000, volume_size_gib: 100 }, "iamSimLog");
   if (res) showToast(`Bootstrapped team '${res.team?.name || "ok"}'`, "ok");
 });
-$("listCkptsBtn").addEventListener("click", () => callAndLog("/api/v1/checkpoints/catalog", "GET", undefined, "v36UxLog"));
-$("genIdeConnectBtn").addEventListener("click", () => callAndLog("/api/v1/workspaces/ws-demo-01/connect-profile", "POST", { ide: "vscode", local_port: 8888 }, "v37Log"));
+$("listCkptsBtn").addEventListener("click", async () => {
+  const res = await callAndLog("/api/v1/checkpoints/catalog", "GET", undefined, "v36UxLog");
+  renderJobsVisual("ckpts", res);
+});
+$("genIdeConnectBtn").addEventListener("click", async () => {
+  const res = await callAndLog("/api/v1/workspaces/ws-demo-01/connect-profile", "POST", { ide: "vscode", local_port: 8888 }, "v37Log");
+  renderFreedomVisual("ide", res);
+});
 
-$("v37PackBtn").addEventListener("click", () => callAndLog("/api/v1/serving-fleet/pack", "POST", {
-  gpu_sku: "NVIDIA-H100-80GB",
-  models: [{ name: "llama3-8b", kind: "llm", vram_gib: 16, kv_cache_gib: 12 }, { name: "bge-m3", kind: "embedding", vram_gib: 4, kv_cache_gib: 2 }, { name: "bge-reranker", kind: "reranker", vram_gib: 4, kv_cache_gib: 1 }, { name: "whisper-v3-turbo", kind: "audio", vram_gib: 6, kv_cache_gib: 2 }],
-}, "v37Log"));
-$("v37SlotsBtn").addEventListener("click", () => callAndLog("/api/v1/reservations/calendar/find-slots", "POST", { gpu_sku: "NVIDIA-H100-80GB", gpu_count: 4, duration_hours: 4 }, "v37Log"));
-$("v37DeployAppBtn").addEventListener("click", () => callAndLog("/api/v1/apps", "POST", { name: "ui-gradio-demo", framework: "gradio", gpu_count: 1, scale_to_zero_idle_min: 15 }, "v37Log"));
-$("v37InvoiceBtn").addEventListener("click", () => callAndLog("/api/v1/billing/invoices/generate", "POST", { team_id: "nlp-core", cost_center: "CC-2026-AI", grant_code: "KETI-RND-01", line_items: [{ description: "H100 Training", gpu_sku: "NVIDIA-H100-80GB", gpu_hours: 48, unit_microcredits: 3100 }] }, "v37Log"));
-$("v37EvalAutoBtn").addEventListener("click", () => callAndLog("/api/v1/automations/evaluate", "POST", { event_type: "gpu.telemetry", metrics: { gpu_temp_c: 86 }, dry_run: true }, "v37Log"));
+$("v37PackBtn").addEventListener("click", async () => {
+  const res = await callAndLog("/api/v1/serving-fleet/pack", "POST", {
+    gpu_sku: $("v3Sku")?.value || "NVIDIA-H100-80GB",
+    models: [{ name: "llama3-8b", kind: "llm", vram_gib: 16, kv_cache_gib: 12 }, { name: "bge-m3", kind: "embedding", vram_gib: 4, kv_cache_gib: 2 }, { name: "bge-reranker", kind: "reranker", vram_gib: 4, kv_cache_gib: 1 }, { name: "whisper-v3-turbo", kind: "audio", vram_gib: 6, kv_cache_gib: 2 }],
+  }, "v37Log");
+  renderFreedomVisual("pack", res);
+});
+$("v37SlotsBtn").addEventListener("click", async () => {
+  const res = await callAndLog("/api/v1/reservations/calendar/find-slots", "POST", { gpu_sku: $("calSku")?.value || "NVIDIA-H100-80GB", gpu_count: 1, duration_hours: 4 }, "v37Log");
+  renderFreedomVisual("slots", res);
+});
+$("v37DeployAppBtn").addEventListener("click", async () => {
+  const res = await callAndLog("/api/v1/apps", "POST", { name: "ui-gradio-demo", framework: "gradio", gpu_count: 1, scale_to_zero_idle_min: 15 }, "v37Log");
+  renderFreedomVisual("app", res);
+});
+$("v37InvoiceBtn").addEventListener("click", async () => {
+  const res = await callAndLog("/api/v1/billing/invoices/generate", "POST", { team_id: "nlp-core", cost_center: "CC-2026-AI", grant_code: "KETI-RND-01", line_items: [{ description: "GPU Training", gpu_sku: $("v3Sku")?.value || "NVIDIA-H100-80GB", gpu_hours: 48, unit_microcredits: 3100 }] }, "v37Log");
+  renderFreedomVisual("invoice", res);
+});
+$("finopsInvoiceBtn")?.addEventListener("click", async () => {
+  const res = await callAndLog("/api/v1/billing/invoices/generate", "POST", { team_id: "nlp-core", cost_center: "CC-2026-AI", grant_code: "KETI-RND-01", line_items: [{ description: "Monthly GPU Compute", gpu_sku: $("v3Sku")?.value || "NVIDIA-H100-80GB", gpu_hours: 48, unit_microcredits: 3100 }] }, "v32GovLog");
+  if (res && $("finopsVisualArea")) {
+    $("finopsVisualArea").innerHTML = `<div class="verdict-banner allow"><div><strong>Official Invoice Generated: ${esc(res.invoice_id || res.id || "")}</strong><div class="mono" style="font-size:11.5px;">Total: ${esc(res.total_microcredits ?? "-")} µC · SHA-256: ${esc(String(res.sha256 || "").slice(0, 20))}…</div></div><span class="badge ok">Verified</span></div>`;
+  }
+});
+$("v37EvalAutoBtn").addEventListener("click", async () => {
+  const res = await callAndLog("/api/v1/automations/evaluate", "POST", { event_type: "gpu.telemetry", metrics: { gpu_temp_c: 86 }, dry_run: true }, "v37Log");
+  renderFreedomVisual("auto", res);
+});
 
 $("v40MatchGpuBtn").addEventListener("click", async () => {
   const payload = { workload_type: $("v40WorkloadType").value, model_params_b: parseFloat($("v40ParamsB").value || "14"), objective: $("v40Objective").value };
@@ -4312,8 +4881,14 @@ $("v40AllocGpuBtn").addEventListener("click", async () => {
   }
 });
 $("v40ListAllocsBtn").addEventListener("click", () => loadSmartAllocations(false));
-$("v40K8sJournalBtn").addEventListener("click", () => callAndLog("/api/v1/execution/k8s/journal", "GET", undefined, "v35OpsLog"));
-$("v40StorageStatsBtn").addEventListener("click", () => callAndLog("/api/v1/ops/storage/stats", "GET", undefined, "v35OpsLog"));
+$("v40K8sJournalBtn").addEventListener("click", async () => {
+  const res = await callAndLog("/api/v1/execution/k8s/journal", "GET", undefined, "v35OpsLog");
+  renderOpsVisual("journal", res);
+});
+$("v40StorageStatsBtn").addEventListener("click", async () => {
+  const res = await callAndLog("/api/v1/ops/storage/stats", "GET", undefined, "v35OpsLog");
+  renderOpsVisual("storage", res);
+});
 
 // Delegated actions (Password eye toggle, Stop WS, Revoke Key, Release GPU, Ack/Resolve Alert, Cancel Calendar, Workloads/Leases/Users)
 document.body.addEventListener("click", async (e) => {
@@ -4356,6 +4931,34 @@ document.body.addEventListener("click", async (e) => {
       await apiReq("POST", `/api/v1/reservations/calendar/${encodeURIComponent(btn.dataset.cancelCal)}/cancel`, tok, {});
       showToast("Calendar reservation cancelled.", "ok");
       await loadCalendarTable(true);
+    } else if (btn.dataset.bookSmartStart) {
+      const res = await apiReq("POST", "/api/v1/reservations/calendar", tok, {
+        title: $("calTitle")?.value.trim() || "Smart Slot Reservation",
+        gpu_sku: $("calSku")?.value || "NVIDIA-H100-80GB",
+        gpu_count: Number($("calGpus")?.value || 1),
+        start_at: btn.dataset.bookSmartStart,
+        end_at: btn.dataset.bookSmartEnd,
+      });
+      if (res) {
+        if ($("calStartInput") && btn.dataset.bookSmartLocal) $("calStartInput").value = btn.dataset.bookSmartLocal;
+        showToast(`Booked smart slot (${res.id})!`, "ok");
+        await loadCalendarTable(true);
+      }
+    } else if (btn.dataset.approveQjob) {
+      await apiReq("POST", `/api/v1/scheduler/jobs/${encodeURIComponent(btn.dataset.approveQjob)}/approval`, tok, { approved: true, note: "1-Click Console Approval", force_admin: true });
+      showToast("Job approved!", "ok");
+      await loadSchedulerQueue(true);
+    } else if (btn.dataset.rejectQjob) {
+      await apiReq("POST", `/api/v1/scheduler/jobs/${encodeURIComponent(btn.dataset.rejectQjob)}/approval`, tok, { approved: false, note: "Rejected via Console", force_admin: true });
+      showToast("Job rejected.", "ok");
+      await loadSchedulerQueue(true);
+    } else if (btn.dataset.expediteQjob) {
+      await apiReq("POST", `/api/v1/scheduler/jobs/${encodeURIComponent(btn.dataset.expediteQjob)}/expedite`, tok, { reason: "Expedited via Console" });
+      showToast("Job expedited to front of queue!", "ok");
+      await loadSchedulerQueue(true);
+    } else if (btn.dataset.viewPodLog) {
+      const [ns, pod] = btn.dataset.viewPodLog.split("/");
+      if (ns && pod) openPodLogModal(ns, pod);
     } else if (btn.dataset.revokeKey) {
       await apiReq("POST", `/api/v1/api-keys/${encodeURIComponent(btn.dataset.revokeKey)}/revoke`, tok, {});
       showToast("API key revoked.", "ok");
@@ -4410,10 +5013,11 @@ function showServiceInspector(svcId, targetElId = "svcInspector") {
   if (!it) return;
   box.classList.add("open");
   const podsHtml = (it.pods || []).length
-    ? `<table><thead><tr><th>Pod Name</th><th>Node</th><th>Pod IP</th><th>Phase</th><th>Restarts</th></tr></thead><tbody>${it.pods.map((p) => `<tr>
+    ? `<table><thead><tr><th>Pod Name</th><th>Node</th><th>Pod IP</th><th>Phase</th><th>Restarts</th><th>Logs</th></tr></thead><tbody>${it.pods.map((p) => `<tr>
         <td class="mono">${esc(p.name)}</td><td class="mono"><strong>${esc(p.node || "-")}</strong></td>
         <td class="mono">${esc(p.pod_ip || "-")}</td><td><span class="pill ${p.ready ? "ok" : "warn"}">${esc(p.phase)}</span></td>
-        <td class="mono">${esc(p.restarts)}</td></tr>`).join("")}</tbody></table>`
+        <td class="mono">${esc(p.restarts)}</td>
+        <td><button type="button" class="secondary" style="padding:3px 8px;font-size:11px;" data-view-pod-log="${esc(it.namespace)}/${esc(p.name)}">📜 Logs</button></td></tr>`).join("")}</tbody></table>`
     : '<div class="page-sub">No running pods matched this resource.</div>';
   box.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
@@ -4583,10 +5187,73 @@ async function loadClusterServicesAndStorage(silent = false) {
     renderServicesPlacementBoard(svc, stor);
     renderServicesTable();
     renderStoragePanels(stor);
+    updateOverviewInfraStrip();
   } catch (err) {
     if (!silent) showToast(err.message, "bad");
   }
 }
+
+// --- v4.7.0 Zero-SSH Read-Only Pod Log Viewer + Calendar Slot Click ---
+let curPodLogTarget = { ns: "", pod: "" };
+let curPodLogRaw = "";
+
+function renderFilteredPodLogs() {
+  const pre = $("podLogPre");
+  if (!pre) return;
+  const q = ($("podLogSearch")?.value || "").trim().toLowerCase();
+  if (!q) { pre.textContent = curPodLogRaw || "(empty log output)"; return; }
+  const filtered = curPodLogRaw.split("\\n").filter((l) => l.toLowerCase().includes(q));
+  pre.textContent = filtered.length ? filtered.join("\\n") : `(no log lines matching "${q}")`;
+}
+
+async function fetchPodLogs() {
+  const tok = getToken();
+  if (!tok || !curPodLogTarget.ns || !curPodLogTarget.pod) return;
+  const tail = Number($("podLogTail")?.value || 120);
+  if ($("podLogPre")) $("podLogPre").textContent = "Fetching live logs from Kubernetes API…";
+  try {
+    const res = await apiReq("GET", `/api/v1/cluster-monitor/pods/${encodeURIComponent(curPodLogTarget.ns)}/${encodeURIComponent(curPodLogTarget.pod)}/logs?tail_lines=${tail}`, tok);
+    curPodLogRaw = res.ok ? (res.logs || "") : `Error: ${res.error || "Unable to fetch pod logs"}`;
+    if ($("podLogMeta")) {
+      $("podLogMeta").textContent = res.ok
+        ? `${res.namespace}/${res.pod} · ${res.line_count} lines · source: ${res.source}`
+        : `${res.namespace}/${res.pod} · ${res.error || "unavailable"}`;
+    }
+    renderFilteredPodLogs();
+  } catch (err) {
+    curPodLogRaw = `Error fetching logs: ${err.message}`;
+    renderFilteredPodLogs();
+  }
+}
+
+function openPodLogModal(ns, pod) {
+  curPodLogTarget = { ns, pod };
+  if ($("podLogTitle")) $("podLogTitle").textContent = `📜 ${pod}`;
+  if ($("podLogMeta")) $("podLogMeta").textContent = `Namespace: ${ns} · Loading…`;
+  if ($("podLogSearch")) $("podLogSearch").value = "";
+  $("podLogModal")?.classList.add("open");
+  fetchPodLogs();
+}
+
+$("closePodLogBtn")?.addEventListener("click", () => $("podLogModal")?.classList.remove("open"));
+$("podLogModal")?.addEventListener("click", (e) => { if (e.target === $("podLogModal")) $("podLogModal").classList.remove("open"); });
+$("podLogTail")?.addEventListener("change", fetchPodLogs);
+$("refreshPodLogBtn")?.addEventListener("click", fetchPodLogs);
+$("podLogSearch")?.addEventListener("input", renderFilteredPodLogs);
+$("copyPodLogBtn")?.addEventListener("click", () => {
+  navigator.clipboard?.writeText($("podLogPre")?.textContent || "");
+  showToast("Pod logs copied to clipboard.", "ok");
+});
+
+document.body.addEventListener("click", (e) => {
+  const slot = e.target.closest("[data-cal-slot]");
+  if (slot && $("calStartInput")) {
+    $("calStartInput").value = slot.dataset.calSlot;
+    $("calStartInput").focus();
+    showToast(`Selected start time: ${slot.dataset.calSlot.replace("T", " ")}`, "ok");
+    return;
+  }
+});
 
 document.querySelectorAll("#svcViewTabs .topo-view-btn").forEach((btn) => {
   btn.addEventListener("click", () => switchSvcView(btn.getAttribute("data-sview")));
@@ -4609,6 +5276,7 @@ document.body.addEventListener("click", (e) => {
 });
 
 // Boot sequence: load public status, initialize OIDC, and run Auto-Onboarding / Login Gate
+initCalendarDefaults();
 loadPublicStatus();
 initOidcSso();
 bootAuthGate();
