@@ -492,7 +492,7 @@ def test_kubeconfig_connection(conn: dict[str, Any], *, timeout: float = 6.0) ->
 # ---------------------------------------------------------------------------
 
 
-def _safe_remote_get(conn: dict[str, Any], path: str, *, timeout: float = 6.0) -> dict[str, Any]:
+def _safe_remote_get(conn: dict[str, Any], path: str, *, timeout: float = 3.5) -> dict[str, Any]:
     try:
         res = kubeconfig_http_get(conn, path, timeout=timeout, expect_json=True)
         return res if isinstance(res, dict) else {}
@@ -500,9 +500,58 @@ def _safe_remote_get(conn: dict[str, Any], path: str, *, timeout: float = 6.0) -
         return {}
 
 
-def poll_remote_cluster_topology(conn: dict[str, Any], *, timeout: float = 6.0) -> dict[str, Any]:
-    """Poll real Nodes, DRA ResourceSlices, Metrics-Server & Pods from a registered kubeconfig cluster."""
-    nodes_doc = _safe_remote_get(conn, "/api/v1/nodes", timeout=timeout)
+def _remote_get_or_error(
+    conn: dict[str, Any], path: str, *, timeout: float = 3.5
+) -> tuple[dict[str, Any], str | None]:
+    """Fetch a primary K8s resource or return (empty, error_message) immediately for fail-fast polling."""
+    try:
+        res = kubeconfig_http_get(conn, path, timeout=timeout, expect_json=True)
+        return (res if isinstance(res, dict) else {}), None
+    except Exception as exc:
+        return {}, str(exc)
+
+
+_UNREACHABLE_HINT = (
+    "Verify remote Kubernetes API reachability (firewall/subnet) and API pod Egress NetworkPolicy (TCP 443/6443)."
+)
+
+
+def poll_remote_cluster_topology(conn: dict[str, Any], *, timeout: float = 3.5) -> dict[str, Any]:
+    """Poll real Nodes, DRA ResourceSlices, Metrics-Server & Pods from a registered kubeconfig cluster (fail-fast)."""
+    nodes_doc, err = _remote_get_or_error(conn, "/api/v1/nodes", timeout=timeout)
+    if err is not None:
+        return {
+            "cluster": {
+                "id": conn.get("id"),
+                "name": conn.get("name") or conn.get("context") or "remote-cluster",
+                "server": conn.get("server"),
+                "source": "kubeconfig_remote_unreachable",
+                "is_simulated": False,
+                "unreachable": True,
+                "error": err,
+                "hint": _UNREACHABLE_HINT,
+                "total_nodes": 0,
+                "ready_nodes": 0,
+                "total_gpus": 0,
+                "allocated_gpus": 0,
+                "free_gpus": 0,
+                "avg_sm_util_pct": 0.0,
+                "used_vram_gib": 0.0,
+                "total_vram_gib": 0.0,
+                "total_power_kw": 0.0,
+                "avg_temp_c": 0.0,
+                "rdma_nodes": 0,
+                "ib_tx_gbps": 0.0,
+                "active_smart_allocations": 0,
+            },
+            "unreachable": True,
+            "error": err,
+            "hint": _UNREACHABLE_HINT,
+            "zones": [],
+            "fabric": {"inter_node": "Unreachable Remote Cluster", "rdma_nodes": 0, "switches": []},
+            "history": [],
+            "fetched_at": _now_iso(),
+        }
     slices_doc = _safe_remote_get(conn, "/apis/resource.k8s.io/v1/resourceslices", timeout=timeout)
     metrics_doc = _safe_remote_get(conn, "/apis/metrics.k8s.io/v1beta1/nodes", timeout=timeout)
     pods_doc = _safe_remote_get(conn, "/api/v1/pods", timeout=timeout)
@@ -682,11 +731,27 @@ def poll_remote_cluster_topology(conn: dict[str, Any], *, timeout: float = 6.0) 
     }
 
 
-def poll_remote_cluster_services(conn: dict[str, Any], *, timeout: float = 6.0) -> dict[str, Any]:
-    """Poll real K8s services/workloads placement from a registered kubeconfig cluster."""
+def poll_remote_cluster_services(conn: dict[str, Any], *, timeout: float = 3.5) -> dict[str, Any]:
+    """Poll real K8s services/workloads placement from a registered kubeconfig cluster (fail-fast)."""
     from gpu_platform.application.cluster_services_storage import build_services_inventory
 
-    pods = _safe_remote_get(conn, "/api/v1/pods", timeout=timeout).get("items") or []
+    pods_doc, err = _remote_get_or_error(conn, "/api/v1/pods", timeout=timeout)
+    if err is not None:
+        inv = build_services_inventory(
+            pods=[],
+            services=[],
+            deployments=[],
+            statefulsets=[],
+            daemonsets=[],
+            source=f"kubeconfig_remote_unreachable:{conn.get('name') or conn.get('id')}",
+        )
+        inv["cluster_id"] = conn.get("id")
+        inv["cluster_name"] = conn.get("name")
+        inv["unreachable"] = True
+        inv["error"] = err
+        inv["hint"] = _UNREACHABLE_HINT
+        return inv
+    pods = pods_doc.get("items") or []
     services = _safe_remote_get(conn, "/api/v1/services", timeout=timeout).get("items") or []
     deployments = _safe_remote_get(conn, "/apis/apps/v1/deployments", timeout=timeout).get("items") or []
     statefulsets = _safe_remote_get(conn, "/apis/apps/v1/statefulsets", timeout=timeout).get("items") or []
@@ -701,18 +766,35 @@ def poll_remote_cluster_services(conn: dict[str, Any], *, timeout: float = 6.0) 
     )
     inv["cluster_id"] = conn.get("id")
     inv["cluster_name"] = conn.get("name")
+    inv["unreachable"] = False
     return inv
 
 
-def poll_remote_cluster_storage(conn: dict[str, Any], *, timeout: float = 6.0) -> dict[str, Any]:
-    """Poll real Longhorn disks, PVCs, PVs & StorageClasses from a registered kubeconfig cluster."""
+def poll_remote_cluster_storage(conn: dict[str, Any], *, timeout: float = 3.5) -> dict[str, Any]:
+    """Poll real Longhorn disks, PVCs, PVs & StorageClasses from a registered kubeconfig cluster (fail-fast)."""
     from gpu_platform.application.cluster_services_storage import build_storage_inventory
 
+    nodes_doc, err = _remote_get_or_error(conn, "/api/v1/nodes", timeout=timeout)
+    if err is not None:
+        inv = build_storage_inventory(
+            longhorn_nodes=[],
+            pvcs=[],
+            pvs=[],
+            storage_classes=[],
+            k8s_nodes=[],
+            source=f"kubeconfig_remote_unreachable:{conn.get('name') or conn.get('id')}",
+        )
+        inv["cluster_id"] = conn.get("id")
+        inv["cluster_name"] = conn.get("name")
+        inv["unreachable"] = True
+        inv["error"] = err
+        inv["hint"] = _UNREACHABLE_HINT
+        return inv
+    k8s_nodes = nodes_doc.get("items") or []
     lh_nodes = _safe_remote_get(conn, "/apis/longhorn.io/v1beta2/nodes", timeout=timeout).get("items") or []
     pvcs = _safe_remote_get(conn, "/api/v1/persistentvolumeclaims", timeout=timeout).get("items") or []
     pvs = _safe_remote_get(conn, "/api/v1/persistentvolumes", timeout=timeout).get("items") or []
     scs = _safe_remote_get(conn, "/apis/storage.k8s.io/v1/storageclasses", timeout=timeout).get("items") or []
-    k8s_nodes = _safe_remote_get(conn, "/api/v1/nodes", timeout=timeout).get("items") or []
     inv = build_storage_inventory(
         longhorn_nodes=lh_nodes,
         pvcs=pvcs,
@@ -723,6 +805,7 @@ def poll_remote_cluster_storage(conn: dict[str, Any], *, timeout: float = 6.0) -
     )
     inv["cluster_id"] = conn.get("id")
     inv["cluster_name"] = conn.get("name")
+    inv["unreachable"] = False
     return inv
 
 
@@ -1012,7 +1095,7 @@ def register_cluster_registry_routes(
 
     @app.get("/api/v1/clusters", include_in_schema=False)
     def list_registered_clusters_route(authorization: str | None = Header(default=None)):
-        tid, _owner = authenticate_actor_or_api_key(
+        tid, owner = authenticate_actor_or_api_key(
             uow_factory,
             run,
             token_parser,
@@ -1021,6 +1104,15 @@ def register_cluster_registry_routes(
             required_scope="monitoring:read",
         )
         items = mgr.list_clusters(tid)
+        gr_mgr = getattr(app.state, "guardrail_profile_manager", None)
+        if gr_mgr is not None and hasattr(gr_mgr, "filter_allowed_clusters"):
+            items = gr_mgr.filter_allowed_clusters(
+                tenant_id=tid,
+                owner_id=owner,
+                clusters=items,
+                user_account_manager=getattr(app.state, "user_account_manager", None),
+                team_budget_cap_manager=getattr(app.state, "team_budget_cap_manager", None),
+            )
         return JSONResponse({"items": items, "count": len(items)})
 
     @app.post("/api/v1/clusters/test", include_in_schema=False)

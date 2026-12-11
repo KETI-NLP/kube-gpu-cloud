@@ -1232,6 +1232,8 @@ def register_scheduling_policy_routes(
                     gpu_sku=str(body.get("gpu_sku") or "") or None,
                     duration_hours=float(body.get("estimated_minutes", 60.0)) / 60.0,
                     priority_tier=str(body.get("priority_tier", "normal")),
+                    cluster_id=str(body.get("cluster_id") or "").strip() or "in-cluster-local",
+                    cluster_action="submit",
                     estimated_microcredits=est_uc,
                 )
                 if not ok_gr and viol is not None:

@@ -11,7 +11,7 @@ global:
 
 image:
   repository: ghcr.io/gpu-platform/gpu-platform-runtime
-  tag: v4.11.0
+  tag: v4.12.0
   # When set (e.g. sha256:...), takes precedence over tag for immutable pinning.
   digest: ""
   pullPolicy: IfNotPresent
@@ -186,6 +186,8 @@ maintenance:
 
 networkPolicy:
   enabled: true
+  # Optional list of external Kubernetes cluster API CIDRs (e.g. ["10.0.0.185/32"]) allowed on TCP 443 & 6443.
+  externalClustersEgressCidrs: []
 
 telemetryRbac:
   enabled: false

@@ -2760,6 +2760,22 @@ def register_cluster_monitor_routes(
             headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
         )
 
+    def _check_cluster_read(tid: str, owner: str, cluster_id: str | None) -> JSONResponse | None:
+        gr_mgr = getattr(app.state, "guardrail_profile_manager", None)
+        if gr_mgr is None or not hasattr(gr_mgr, "check_cluster_access"):
+            return None
+        ok_cls, viol = gr_mgr.check_cluster_access(
+            tenant_id=tid,
+            owner_id=owner,
+            cluster_id=cluster_id,
+            action="read",
+            user_account_manager=getattr(app.state, "user_account_manager", None),
+            team_budget_cap_manager=getattr(app.state, "team_budget_cap_manager", None),
+        )
+        if not ok_cls and viol is not None:
+            return JSONResponse({"error": viol}, status_code=int(viol.get("status_code", 403)))
+        return None
+
     def _resolve_remote_conn(tid: str, cluster_id: str | None) -> dict[str, Any] | None:
         cid = (cluster_id or "").strip()
         if not cid or cid in {"in-cluster-local", os.environ.get("GPU_PLATFORM_CLUSTER_NAME", "kube-gpu-cloud")}:
@@ -2777,7 +2793,7 @@ def register_cluster_monitor_routes(
         cluster_id: str | None = None,
         authorization: str | None = Header(default=None),
     ):
-        tid, _owner = authenticate_actor_or_api_key(
+        tid, owner = authenticate_actor_or_api_key(
             uow_factory,
             run,
             token_parser,
@@ -2785,6 +2801,9 @@ def register_cluster_monitor_routes(
             api_key_store=getattr(app.state, "api_key_store", None),
             required_scope="monitoring:read",
         )
+        denied = _check_cluster_read(tid, owner, cluster_id)
+        if denied is not None:
+            return denied
         remote_conn = _resolve_remote_conn(tid, cluster_id)
         if remote_conn is not None:
             from gpu_platform.application.cluster_registry import poll_remote_cluster_topology
@@ -2937,7 +2956,7 @@ def register_cluster_monitor_routes(
         cluster_id: str | None = None,
         authorization: str | None = Header(default=None),
     ):
-        tid, _owner = authenticate_actor_or_api_key(
+        tid, owner = authenticate_actor_or_api_key(
             uow_factory,
             run,
             token_parser,
@@ -2945,6 +2964,9 @@ def register_cluster_monitor_routes(
             api_key_store=getattr(app.state, "api_key_store", None),
             required_scope="monitoring:read",
         )
+        denied = _check_cluster_read(tid, owner, cluster_id)
+        if denied is not None:
+            return denied
         remote_conn = _resolve_remote_conn(tid, cluster_id)
         if remote_conn is not None:
             from gpu_platform.application.cluster_registry import poll_remote_cluster_services
@@ -2979,7 +3001,7 @@ def register_cluster_monitor_routes(
         cluster_id: str | None = None,
         authorization: str | None = Header(default=None),
     ):
-        tid, _owner = authenticate_actor_or_api_key(
+        tid, owner = authenticate_actor_or_api_key(
             uow_factory,
             run,
             token_parser,
@@ -2987,6 +3009,9 @@ def register_cluster_monitor_routes(
             api_key_store=getattr(app.state, "api_key_store", None),
             required_scope="monitoring:read",
         )
+        denied = _check_cluster_read(tid, owner, cluster_id)
+        if denied is not None:
+            return denied
         remote_conn = _resolve_remote_conn(tid, cluster_id)
         if remote_conn is not None:
             from gpu_platform.application.cluster_registry import poll_remote_cluster_storage
@@ -3005,7 +3030,7 @@ def register_cluster_monitor_routes(
         cluster_id: str | None = None,
         authorization: str | None = Header(default=None),
     ):
-        tid, _owner = authenticate_actor_or_api_key(
+        tid, owner = authenticate_actor_or_api_key(
             uow_factory,
             run,
             token_parser,
@@ -3013,6 +3038,9 @@ def register_cluster_monitor_routes(
             api_key_store=getattr(app.state, "api_key_store", None),
             required_scope="monitoring:read",
         )
+        denied = _check_cluster_read(tid, owner, cluster_id)
+        if denied is not None:
+            return denied
         remote_conn = _resolve_remote_conn(tid, cluster_id)
         try:
             if remote_conn is not None:

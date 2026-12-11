@@ -1,7 +1,9 @@
 # Kube GPU Cloud 문서 포털
 
-**Kube GPU Cloud** (`KETI-NLP/kube-gpu-cloud`, `v4.11.0`) 공식 문서에 오신 것을 환영합니다.  
+**Kube GPU Cloud** (`KETI-NLP/kube-gpu-cloud`, `v4.12.0`) 공식 문서에 오신 것을 환영합니다.  
 역할에 맞는 가이드를 선택해 시작하세요.
+
+- **NEW (`v4.12.0` Multi-Cluster Per-Cluster RBAC, Spinner/Toast UX & Remote Fail-Fast)**: [유저/가드레일별 허용 클러스터(`allowed_clusters`) 및 클러스터별 역할 오버라이드(`cluster_roles`: 조회 전용 `Viewer`/`Researcher`/`Deny`, 전 구간 `403 ClusterAccessDenied`), 전역 토스트 알림·인라인 로딩 스피너·원격 `Unreachable` 3.5초 Fail-Fast & Helm `externalClustersEgressCidrs`](releases/v4.12.0.md)
 
 - **NEW (`v4.11.0` True Multi-Cluster Remote Kubeconfig Polling & Strict Guardrail Closure)**: [등록된 외부 `kubeconfig` 클러스터 실시간 토폴로지·서비스·스토리지·Zero-SSH 파드 로그 폴링(`?cluster_id=...` 및 원격 `/mcp` 지원), 할당기·스케줄러 합산 `max_concurrent_gpus` 차단(`403`) 및 자동 지출 집계 `personal_budget_microcredits` 개인 예산 상한(`402`) 완결](releases/v4.11.0.md)
 

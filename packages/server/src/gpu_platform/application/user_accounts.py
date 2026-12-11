@@ -91,6 +91,11 @@ ROLE_SCOPE_MAP: dict[str, list[str]] = {
         "fleet:read",
         "telemetry:read",
     ],
+    "Viewer": [
+        "monitoring:read",
+        "telemetry:read",
+        "blueprints:read",
+    ],
 }
 
 _PRESET_ROLE_IAM_ID: dict[str, str] = {
@@ -101,6 +106,7 @@ _PRESET_ROLE_IAM_ID: dict[str, str] = {
     "Researcher": "researcher",
     "InferenceAppDev": "inference_app_dev",
     "FinOpsAuditor": "finops_auditor",
+    "Viewer": "finops_auditor",
 }
 
 
@@ -120,6 +126,42 @@ def _verify_password(password: str, salt_b64: str, hash_b64: str) -> bool:
     return hmac.compare_digest(actual, expected)
 
 
+def _normalize_allowed_clusters(raw: Any) -> list[str]:
+    if raw is None:
+        return []
+    if isinstance(raw, str):
+        items = [x.strip() for x in raw.split(",") if x.strip()]
+    elif isinstance(raw, list):
+        items = [str(x).strip() for x in raw if str(x).strip()]
+    else:
+        raise ValueError("allowed_clusters must be a list of cluster IDs or comma-separated string")
+    dedup: list[str] = []
+    for x in items:
+        if x not in dedup:
+            dedup.append(x)
+    return dedup
+
+
+def _normalize_cluster_roles(raw: Any) -> dict[str, str]:
+    if raw is None:
+        return {}
+    if not isinstance(raw, dict):
+        raise ValueError("cluster_roles must be a map of {cluster_id: role_name}")
+    out: dict[str, str] = {}
+    for cid_raw, r_raw in raw.items():
+        cid = str(cid_raw).strip()
+        rname = str(r_raw).strip()
+        if not cid or not rname:
+            continue
+        if rname not in ROLE_SCOPE_MAP and rname not in {"Deny", "None"}:
+            raise ValueError(
+                f"Unknown cluster role '{rname}' for cluster '{cid}'. "
+                f"Allowed: {', '.join(sorted(ROLE_SCOPE_MAP))}, Deny"
+            )
+        out[cid] = rname
+    return out
+
+
 def _public_user(rec: dict[str, Any]) -> dict[str, Any]:
     return {
         "id": rec["id"],
@@ -132,6 +174,8 @@ def _public_user(rec: dict[str, Any]) -> dict[str, Any]:
         "team_id": rec.get("team_id") or "default",
         "guardrail_id": rec.get("guardrail_id") or None,
         "monthly_budget_microcredits": int(rec.get("monthly_budget_microcredits", 0)),
+        "allowed_clusters": list(rec.get("allowed_clusters") or []),
+        "cluster_roles": dict(rec.get("cluster_roles") or {}),
         "status": rec.get("status") or "Active",
         "created_at": rec.get("created_at"),
         "updated_at": rec.get("updated_at"),
@@ -178,6 +222,8 @@ class UserAccountManager:
         team_id: str = "default",
         guardrail_id: str | None = None,
         monthly_budget_microcredits: int = 0,
+        allowed_clusters: list[str] | None = None,
+        cluster_roles: dict[str, str] | None = None,
         iam_manager=None,
     ) -> dict[str, Any]:
         uname = username.strip().lower()
@@ -190,6 +236,9 @@ class UserAccountManager:
             raise ValueError(
                 f"Unknown role '{clean_role}'. Allowed: {', '.join(sorted(ROLE_SCOPE_MAP))}"
             )
+
+        clean_clusters = _normalize_allowed_clusters(allowed_clusters)
+        clean_cluster_roles = _normalize_cluster_roles(cluster_roles)
 
         with self._lock:
             existing_idx = self._store.get(_NS_USER_INDEX, uname)
@@ -209,6 +258,8 @@ class UserAccountManager:
                 "team_id": team_id.strip() or "default",
                 "guardrail_id": (guardrail_id or "").strip() or None,
                 "monthly_budget_microcredits": max(0, int(monthly_budget_microcredits or 0)),
+                "allowed_clusters": clean_clusters,
+                "cluster_roles": clean_cluster_roles,
                 "status": "Active",
                 "password_salt": salt_b64,
                 "password_hash": hash_b64,
@@ -367,6 +418,8 @@ class UserAccountManager:
         team_id: str | None = None,
         guardrail_id: str | None = None,
         monthly_budget_microcredits: int | None = None,
+        allowed_clusters: list[str] | None = None,
+        cluster_roles: dict[str, str] | None = None,
         status: str | None = None,
         api_key_store=None,
         iam_manager=None,
@@ -390,6 +443,10 @@ class UserAccountManager:
                 rec["guardrail_id"] = guardrail_id.strip() or None
             if monthly_budget_microcredits is not None:
                 rec["monthly_budget_microcredits"] = max(0, int(monthly_budget_microcredits))
+            if allowed_clusters is not None:
+                rec["allowed_clusters"] = _normalize_allowed_clusters(allowed_clusters)
+            if cluster_roles is not None:
+                rec["cluster_roles"] = _normalize_cluster_roles(cluster_roles)
             if status is not None:
                 st = status.strip()
                 if st not in {"Active", "Suspended"}:
@@ -703,6 +760,8 @@ def register_user_account_routes(
                     if body.get("monthly_budget_microcredits") is not None
                     else (body.get("personal_budget_microcredits") or 0)
                 ),
+                allowed_clusters=body.get("allowed_clusters"),
+                cluster_roles=body.get("cluster_roles"),
                 iam_manager=getattr(app.state, "iam_policy_manager", None),
             )
             return JSONResponse(user, status_code=201)
@@ -743,6 +802,8 @@ def register_user_account_routes(
                         else None
                     )
                 ),
+                allowed_clusters=body.get("allowed_clusters") if "allowed_clusters" in body else None,
+                cluster_roles=body.get("cluster_roles") if "cluster_roles" in body else None,
                 status=body.get("status"),
                 api_key_store=getattr(app.state, "api_key_store", None),
                 iam_manager=getattr(app.state, "iam_policy_manager", None),

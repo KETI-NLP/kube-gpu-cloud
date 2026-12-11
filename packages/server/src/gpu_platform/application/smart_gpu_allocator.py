@@ -1435,6 +1435,8 @@ def register_smart_gpu_allocator_routes(
                 gpus=int(req_gpus) if req_gpus is not None else 1,
                 gpu_sku=str(body.get("preferred_sku") or "") or None,
                 duration_hours=float(body.get("duration_hours", 1.0)),
+                cluster_id=str(body.get("cluster_id") or "").strip() or "in-cluster-local",
+                cluster_action="submit",
                 estimated_microcredits=int(body.get("estimated_microcredits", 0)),
             )
             if not ok_gr and viol is not None:

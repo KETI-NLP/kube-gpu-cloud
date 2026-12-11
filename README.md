@@ -2,7 +2,7 @@
 
 > **[English README](README_EN.md)** · **[Documentation Portal (GitHub Pages)](https://keti-nlp.github.io/kube-gpu-cloud/)**
 
-[![Release](https://img.shields.io/badge/release-v4.11.0-blue)](docs/releases/v4.11.0.md)
+[![Release](https://img.shields.io/badge/release-v4.12.0-blue)](docs/releases/v4.12.0.md)
 [![CI Quality](https://github.com/KETI-NLP/kube-gpu-cloud/actions/workflows/ci-quality.yml/badge.svg)](https://github.com/KETI-NLP/kube-gpu-cloud/actions/workflows/ci-quality.yml)
 [![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-009688)](https://keti-nlp.github.io/kube-gpu-cloud/)
 [![Kubernetes](https://img.shields.io/badge/kubernetes-%3E%3D1.34%20(DRA)-326CE5)](docs/architecture/overview.md)
@@ -126,10 +126,11 @@ helm install kube-gpu-cloud deploy/gpu-platform \
 
 ---
 
-## 핵심 기능 한눈에 보기 (`v4.11.0`)
+## 핵심 기능 한눈에 보기 (`v4.12.0`)
 
 | 영역 | 주요 기능 |
 |---|---|
+| **멀티클러스터별 접근 권한·역할 오버라이드 & 스피너/토스트·Fail-Fast UX (`v4.12.0`)** | **사용자·가드레일별 허용 클러스터(`allowed_clusters`) 및 클러스터별 역할 오버라이드(`cluster_roles`: 예 `Prod=Viewer(조회 전용)` · `Dev=Researcher` · `Deny`)를 `/api/v1/clusters` 자동 필터링·모니터링·할당기·스케줄러·원격 HTTP `/mcp` 전 구간 실시간 강제(`403 ClusterAccessDenied`)** + **전역 우측 상단 토스트 알림 센터(`#toastContainer`) · 비동기 버튼 인라인 로딩 스피너(`withBusyButton`) · 원격 `Unreachable` 클러스터 3.5초 Fail-Fast & Helm `externalClustersEgressCidrs` 지원** |
 | **멀티클러스터 원격 `kubeconfig` 실시간 폴링 & 엄격 가드레일 완결 (`v4.11.0`)** | **상단 클러스터 전환(`?cluster_id=...`) 및 원격 HTTP `/mcp` 도구 4종(`gpu_cluster_topology`/`services`/`storage`/`get_pod_logs`)에서 암호화 저장된 외부 `kubeconfig` 클러스터의 토폴로지·서비스 배치·스토리지·Zero-SSH 파드 로그를 실시간 직접 폴링** + **동시 실행 GPU 상한(`max_concurrent_gpus`, 할당기+스케줄러 합산 교차 차단 `403`) 및 개인 월간 예산 상한(`personal_budget_microcredits`, 자동 지출 집계·예산 소진 시 `0 µC` 우회까지 `402 BudgetCapExceeded` 차단)** |
 | **3계층 통합 거버넌스(팀·OpenRouter 스타일 가드레일·모달 기반 유저 관리) & 무모킹 실환경 E2E (`v4.10.0`)** | **OpenRouter 스타일 재사용 가드레일 프로필(`/api/v1/guardrails/profiles`, 기본 프리셋 3종 + 커스텀: 최대 GPU/작업·허용 SKU·월간 예산·최대 시간·위험 MCP 도구 차단·긴급 점프 제어)** + **팀 월간 예산/초과 정책(`402 차단`/`Spot 강등`) 통합 허브(`/api/v1/teams/governance`)** + **Smart GPU Allocator · 스케줄러 · 원격 HTTP `/mcp` 실시간 강제 적용(`403 GuardrailViolation`)** + **상용급 모달 기반 `Users, Teams & Guardrails` 3-탭 허브(`#createUserModal`/`#editUserModal`/`#teamModal`/`#guardrailModal`)** |
 | **역할 맞춤형 Admin/User UX · 셀프 비밀번호 변경 · 1-Click 초대장 & 내 MCP 키 관리 (`v4.9.0`)** | **역할 인식 콘솔(`applyRoleAwareUi`)**: 일반 연구자(`Researcher` 등) 로그인 시 관리자 전용 메뉴(`Administration`) 자동 숨김으로 `403` 혼선 제거 + 관리자 Day-0 vs 연구자 Day-1 맞춤 배너(`#personaBanner`)·체크리스트 자동 전환 + **본인 비밀번호 변경(`POST /api/v1/auth/change-password`) & 내 계정/권한 모달(`#accountModal`)** + **관리자 유저 생성 시 임시 비밀번호 자동 생성(`🎲 Gen PW`) 및 1-Click 웰컴 초대장 복사(`#userWelcomeInviteCard`)** + **`Connect AI Agent (MCP)` 내 본인 개인 키 목록/회전/폐기 테이블(`#myMcpKeysBody`)** + **한/영 다국어(`I18N`) & `⌘K` 전면 정렬** |
@@ -183,5 +184,5 @@ helm install kube-gpu-cloud deploy/gpu-platform \
 - [환경 변수 & Helm 설정 레퍼런스](docs/reference/configuration.md)
 
 ### 릴리스 노트 & 엔지니어링 기록
-- **릴리스 노트**: [v4.11.0](docs/releases/v4.11.0.md) · [v4.10.0](docs/releases/v4.10.0.md) · [v4.9.0](docs/releases/v4.9.0.md) · [v4.8.0](docs/releases/v4.8.0.md) · [v4.7.0](docs/releases/v4.7.0.md) · [v4.6.0](docs/releases/v4.6.0.md) · [v4.5.1](docs/releases/v4.5.1.md) · [v4.5.0](docs/releases/v4.5.0.md) · [v4.4.0](docs/releases/v4.4.0.md) · [v4.3.0](docs/releases/v4.3.0.md) · [v4.2.0](docs/releases/v4.2.0.md) · [v4.1.0](docs/releases/v4.1.0.md) · [v4.0.0](docs/releases/v4.0.0.md) · [v3.7.0](docs/releases/v3.7.0.md) · [v3.6.0](docs/releases/v3.6.0.md) · [v3.5.0](docs/releases/v3.5.0.md) · [v3.4.0](docs/releases/v3.4.0.md) · [v3.3.0](docs/releases/v3.3.0.md) · [v3.2.0](docs/releases/v3.2.0.md) · [v3.1.0](docs/releases/v3.1.0.md) · [v3.0.0](docs/releases/v3.0.0.md) · [v2.5.0](docs/releases/v2.5.0.md) · [v2.4.0](docs/releases/v2.4.0.md) · [v2.3.0](docs/releases/v2.3.0.md) · [v2.2.0](docs/releases/v2.2.0.md) · [v2.1.0](docs/releases/v2.1.0.md) · [v2.0.0](docs/releases/v2.0.0.md) · [v1.5.0](docs/releases/v1.5.0.md) · [v1.4.0](docs/releases/v1.4.0.md) · [v1.3.0](docs/releases/v1.3.0.md) · [v1.2.0](docs/releases/v1.2.0.md) · [v1.1.0](docs/releases/v1.1.0.md) · [v1.0.0](docs/releases/v1.0.0.md)
+- **릴리스 노트**: [v4.12.0](docs/releases/v4.12.0.md) · [v4.11.0](docs/releases/v4.11.0.md) · [v4.10.0](docs/releases/v4.10.0.md) · [v4.9.0](docs/releases/v4.9.0.md) · [v4.8.0](docs/releases/v4.8.0.md) · [v4.7.0](docs/releases/v4.7.0.md) · [v4.6.0](docs/releases/v4.6.0.md) · [v4.5.1](docs/releases/v4.5.1.md) · [v4.5.0](docs/releases/v4.5.0.md) · [v4.4.0](docs/releases/v4.4.0.md) · [v4.3.0](docs/releases/v4.3.0.md) · [v4.2.0](docs/releases/v4.2.0.md) · [v4.1.0](docs/releases/v4.1.0.md) · [v4.0.0](docs/releases/v4.0.0.md) · [v3.7.0](docs/releases/v3.7.0.md) · [v3.6.0](docs/releases/v3.6.0.md) · [v3.5.0](docs/releases/v3.5.0.md) · [v3.4.0](docs/releases/v3.4.0.md) · [v3.3.0](docs/releases/v3.3.0.md) · [v3.2.0](docs/releases/v3.2.0.md) · [v3.1.0](docs/releases/v3.1.0.md) · [v3.0.0](docs/releases/v3.0.0.md) · [v2.5.0](docs/releases/v2.5.0.md) · [v2.4.0](docs/releases/v2.4.0.md) · [v2.3.0](docs/releases/v2.3.0.md) · [v2.2.0](docs/releases/v2.2.0.md) · [v2.1.0](docs/releases/v2.1.0.md) · [v2.0.0](docs/releases/v2.0.0.md) · [v1.5.0](docs/releases/v1.5.0.md) · [v1.4.0](docs/releases/v1.4.0.md) · [v1.3.0](docs/releases/v1.3.0.md) · [v1.2.0](docs/releases/v1.2.0.md) · [v1.1.0](docs/releases/v1.1.0.md) · [v1.0.0](docs/releases/v1.0.0.md)
 - **운영 매트릭스 및 개발 상태**: [첫 팀 배포판 운영 가이드](docs/design/first-team-release-operations.md) · [현재 개발 상태](docs/design/status.md) · [이전 개발 이력 아카이브](docs/development-log-archive.md)

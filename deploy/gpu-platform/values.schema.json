@@ -77,7 +77,8 @@
     "networkPolicy": {
       "type": "object",
       "properties": {
-        "enabled": { "type": "boolean" }
+        "enabled": { "type": "boolean" },
+        "externalClustersEgressCidrs": { "type": "array", "items": { "type": "string" } }
       }
     },
     "telemetryRbac": {

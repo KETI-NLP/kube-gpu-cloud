@@ -677,16 +677,37 @@ DASHBOARD_HTML = """<!DOCTYPE html>
   .pal-item { padding: 9px 12px; border-radius: 8px; background: var(--bg); border: 1px solid var(--border); cursor: pointer; font-size: 13px; display: flex; justify-content: space-between; align-items: center; }
   .pal-item:hover { border-color: var(--accent); background: var(--accent-soft); }
 
-  /* Toast Stack */
-  #toastContainer { position: fixed; bottom: 18px; right: 18px; z-index: 200; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+  /* Toast Stack & Busy Spinners (v4.12.0) */
+  #toastContainer { position: fixed; top: 66px; right: 18px; z-index: 999; display: flex; flex-direction: column; gap: 8px; pointer-events: none; max-width: 390px; }
   .toast {
     pointer-events: auto; background: var(--surface); color: var(--text);
     border: 1px solid var(--border-strong); border-left: 4px solid var(--accent);
-    border-radius: 9px; padding: 10px 14px; font-size: 13px; box-shadow: var(--shadow-lg);
-    max-width: 360px;
+    border-radius: 10px; padding: 11px 14px; font-size: 13px; box-shadow: var(--shadow-lg);
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+    animation: gpToastIn 0.2s ease-out;
   }
   .toast.ok { border-left-color: var(--ok); }
+  .toast.warn { border-left-color: var(--warn); }
   .toast.bad { border-left-color: var(--bad); }
+  .toast-body { display: flex; align-items: flex-start; gap: 8px; line-height: 1.4; word-break: break-word; }
+  .toast-close { background: transparent; border: none; color: var(--muted); cursor: pointer; padding: 0 2px; font-size: 14px; line-height: 1; }
+  .toast-close:hover { color: var(--text); background: transparent; }
+  @keyframes gpToastIn { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: translateX(0); } }
+  @keyframes gpSpin { to { transform: rotate(360deg); } }
+  .gp-spinner {
+    display: inline-block; width: 13px; height: 13px; border-radius: 50%;
+    border: 2px solid currentColor; border-top-color: transparent;
+    animation: gpSpin 0.7s linear infinite; vertical-align: -2px; flex-shrink: 0;
+  }
+  button.btn-busy { opacity: 0.78; cursor: wait; pointer-events: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+  .cluster-perm-box {
+    border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;
+    background: var(--bg); max-height: 150px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px;
+  }
+  .cluster-perm-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px;
+  }
+  .cluster-perm-row select { padding: 3px 6px; font-size: 11.5px; width: auto; min-width: 126px; }
 
   .mobile-only { display: none; }
   @media (max-width: 1024px) {
@@ -2156,6 +2177,10 @@ DASHBOARD_HTML = """<!DOCTYPE html>
         <input id="newUserBudget" type="number" value="0" min="0" step="10000" />
       </div>
     </div>
+    <div class="field">
+      <label>Multi-Cluster Access &amp; Per-Cluster Role (blank = All Clusters / Inherit Guardrail)</label>
+      <div id="createUserClustersBox" class="cluster-perm-box"></div>
+    </div>
     <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px;">
       <button type="button" id="cancelCreateUserBtn" class="secondary">Cancel</button>
       <button type="button" id="createUserBtn">+ Create User &amp; Generate Invite</button>
@@ -2193,6 +2218,10 @@ DASHBOARD_HTML = """<!DOCTYPE html>
     <div class="field">
       <label>Account Status</label>
       <select id="editUserStatus"><option value="Active">Active</option><option value="Suspended">Suspended</option></select>
+    </div>
+    <div class="field">
+      <label>Multi-Cluster Access &amp; Per-Cluster Role</label>
+      <div id="editUserClustersBox" class="cluster-perm-box"></div>
     </div>
     <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px;">
       <button type="button" id="cancelEditUserBtn" class="secondary">Cancel</button>
@@ -2253,6 +2282,10 @@ DASHBOARD_HTML = """<!DOCTYPE html>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
       <div class="field"><label>Monthly Budget (µC)</label><input id="grMonthlyBudget" type="number" value="100000" min="0" step="10000" /></div>
       <div class="field"><label>Allowed SKUs (comma, blank=Any)</label><input id="grAllowedSkus" type="text" placeholder="NVIDIA-GB10, NVIDIA-TITAN-RTX" /></div>
+    </div>
+    <div class="field">
+      <label>Allowed Clusters (leave all unchecked = Any Cluster)</label>
+      <div id="grAllowedClustersBox" class="cluster-perm-box"></div>
     </div>
     <div class="field">
       <label>Blocked MCP / High-Risk Tools (comma-separated)</label>
@@ -2393,13 +2426,96 @@ function applyTheme(theme) {
 }
 applyTheme(localStorage.getItem("gp_ui_theme") || "light");
 
-// --- Toast & Inspector Helpers ---
-function showToast(msg, kind = "info") {
+// --- Toast, Busy Spinner & Multi-Cluster Access Helpers (v4.12.0) ---
+let lastRegisteredClusters = [];
+function showToast(msg, kind = "info", durationMs = 4500) {
+  const host = $("toastContainer");
+  if (!host) return null;
   const el = document.createElement("div");
   el.className = "toast " + kind;
-  el.textContent = msg;
-  $("toastContainer").appendChild(el);
-  setTimeout(() => el.remove(), 3600);
+  const icon = kind === "ok" ? "✅" : kind === "bad" ? "❌" : kind === "warn" ? "⚠️" : kind === "loading" ? '<span class="gp-spinner"></span>' : "ℹ️";
+  el.innerHTML = `<div class="toast-body"><span>${icon}</span><span>${esc(msg)}</span></div><button type="button" class="toast-close" title="Dismiss">✕</button>`;
+  const closeBtn = el.querySelector(".toast-close");
+  if (closeBtn) closeBtn.addEventListener("click", () => el.remove());
+  host.appendChild(el);
+  if (durationMs > 0) {
+    setTimeout(() => { if (el.parentNode) el.remove(); }, durationMs);
+  }
+  return el;
+}
+
+async function withBusyButton(btnEl, busyText, fn) {
+  if (!btnEl) return await fn();
+  if (btnEl.classList.contains("btn-busy")) return null;
+  const origHtml = btnEl.innerHTML;
+  const origDisabled = btnEl.disabled;
+  btnEl.disabled = true;
+  btnEl.classList.add("btn-busy");
+  btnEl.innerHTML = `<span class="gp-spinner"></span><span>${esc(busyText)}</span>`;
+  try {
+    return await fn();
+  } finally {
+    btnEl.disabled = origDisabled;
+    btnEl.classList.remove("btn-busy");
+    btnEl.innerHTML = origHtml;
+  }
+}
+
+async function ensureClustersLoadedForPickers() {
+  if (lastRegisteredClusters.length > 0) return lastRegisteredClusters;
+  const tok = getToken();
+  if (!tok) return [];
+  try {
+    const res = await apiReq("GET", "/api/v1/clusters", tok);
+    lastRegisteredClusters = res.items || [];
+  } catch (_) {}
+  return lastRegisteredClusters;
+}
+
+function renderClusterAccessPicker(containerId, selectedClusters = [], clusterRoles = {}, showRoleSelect = true) {
+  const box = $(containerId);
+  if (!box) return;
+  const clusters = lastRegisteredClusters.length
+    ? lastRegisteredClusters
+    : [{ id: "in-cluster-local", name: "Local In-Cluster Kubernetes", status: "Connected" }];
+  const selSet = new Set((selectedClusters || []).filter((x) => x && x !== "*"));
+  const roleMap = clusterRoles || {};
+  const roleOpts = ["", "Viewer", "Researcher", "SeniorResearcher", "TeamLead", "ClusterOpsAdmin", "Deny"];
+  box.innerHTML = clusters.map((c) => {
+    const cid = String(c.id || "in-cluster-local");
+    const checked = selSet.has(cid) || (cid in roleMap);
+    const curRole = roleMap[cid] || "";
+    const roleHtml = showRoleSelect
+      ? `<select data-cluster-role="${esc(cid)}">${roleOpts.map((r) => `<option value="${esc(r)}" ${r === curRole ? "selected" : ""}>${r ? (r === "Deny" ? "🚫 Deny" : r) : "Default Role"}</option>`).join("")}</select>`
+      : "";
+    return `<div class="cluster-perm-row">
+      <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;margin:0;font-weight:500;">
+        <input type="checkbox" data-cluster-allow="${esc(cid)}" ${checked ? "checked" : ""} />
+        <span>${esc(c.name || cid)}</span>
+        <span class="mono" style="font-size:10.5px;color:var(--muted);">(${esc(cid)})</span>
+      </label>
+      ${roleHtml}
+    </div>`;
+  }).join("");
+}
+
+function readClusterAccessPicker(containerId) {
+  const box = $(containerId);
+  if (!box) return { allowed_clusters: [], cluster_roles: {} };
+  const allowed = [];
+  const roles = {};
+  box.querySelectorAll("input[data-cluster-allow]").forEach((cb) => {
+    if (cb.checked) allowed.push(cb.getAttribute("data-cluster-allow"));
+  });
+  box.querySelectorAll("select[data-cluster-role]").forEach((sel) => {
+    const cid = sel.getAttribute("data-cluster-role");
+    const r = (sel.value || "").trim();
+    if (cid && r) {
+      roles[cid] = r;
+      if (r !== "Deny" && !allowed.includes(cid)) allowed.push(cid);
+    }
+  });
+  return { allowed_clusters: allowed, cluster_roles: roles };
 }
 
 function updateInspector(label, status, data) {
@@ -3080,59 +3196,65 @@ function switchUtgTab(tab) {
 async function createUserAccount() {
   const tok = getToken();
   if (!tok) { openLoginModal(); return; }
-  try {
-    const rawPw = $("newUserPassword").value;
-    const uname = $("newUserUsername").value.trim();
-    const roleVal = $("newUserRole").value;
-    const teamVal = $("newUserTeam").value.trim() || "default";
-    const grVal = $("newUserGuardrail")?.value || "";
-    const budVal = Number($("newUserBudget")?.value || 0);
-    const res = await apiReq("POST", "/api/v1/users", tok, {
-      username: uname,
-      display_name: $("newUserDisplayName").value.trim(),
-      email: $("newUserEmail").value.trim(),
-      password: rawPw,
-      role: roleVal,
-      team_id: teamVal,
-      guardrail_id: grVal || null,
-      monthly_budget_microcredits: budVal,
-    });
-    $("newUserUsername").value = "";
-    $("newUserDisplayName").value = "";
-    $("newUserEmail").value = "";
-    $("newUserPassword").value = "";
-    if ($("newUserBudget")) $("newUserBudget").value = "0";
-    $("createUserModal")?.classList.remove("open");
-    showToast(`Created user @${res.username} (${res.role})`, "ok");
-    const consoleUrl = window.location.origin + window.location.pathname;
-    const mcpUrl = getMcpEndpointUrl();
-    const inviteText = [
-      `[Kube GPU Cloud Account Ready]`,
-      `- Console URL: ${consoleUrl}`,
-      `- Username: ${res.username}`,
-      `- Temporary Password: ${rawPw}`,
-      `- Role / Team: ${res.role} / ${teamVal}`,
-      `- Guardrail: ${grVal || "Team Default"}`,
-      `- Remote MCP URL: ${mcpUrl}`,
-      ``,
-      `Quick Start:`,
-      `1. Sign in at ${consoleUrl}`,
-      `2. Click your profile (bottom-left) to change your temporary password`,
-      `3. Open "Connect AI Agent (MCP)" to generate your personal API key & download mcp_config.json`,
-    ].join("\\n");
-    if ($("userWelcomeInviteCard")) {
-      $("userWelcomeInviteCard").innerHTML = `<div class="verdict-banner allow">
-        <div style="overflow:hidden;">
-          <strong>✉️ User Welcome Kit Ready for @${esc(res.username)} (${esc(res.role)})</strong>
-          <div class="mono" style="font-size:11px;margin-top:4px;white-space:pre-wrap;word-break:break-all;">${esc(inviteText)}</div>
-        </div>
-        <button type="button" class="secondary" data-copy-text="${esc(inviteText)}">📋 Copy Invite</button>
-      </div>`;
+  await withBusyButton($("createUserBtn"), "Creating user…", async () => {
+    try {
+      const rawPw = $("newUserPassword").value;
+      const uname = $("newUserUsername").value.trim();
+      const roleVal = $("newUserRole").value;
+      const teamVal = $("newUserTeam").value.trim() || "default";
+      const grVal = $("newUserGuardrail")?.value || "";
+      const budVal = Number($("newUserBudget")?.value || 0);
+      const clsPerm = readClusterAccessPicker("createUserClustersBox");
+      const res = await apiReq("POST", "/api/v1/users", tok, {
+        username: uname,
+        display_name: $("newUserDisplayName").value.trim(),
+        email: $("newUserEmail").value.trim(),
+        password: rawPw,
+        role: roleVal,
+        team_id: teamVal,
+        guardrail_id: grVal || null,
+        monthly_budget_microcredits: budVal,
+        allowed_clusters: clsPerm.allowed_clusters,
+        cluster_roles: clsPerm.cluster_roles,
+      });
+      $("newUserUsername").value = "";
+      $("newUserDisplayName").value = "";
+      $("newUserEmail").value = "";
+      $("newUserPassword").value = "";
+      if ($("newUserBudget")) $("newUserBudget").value = "0";
+      $("createUserModal")?.classList.remove("open");
+      showToast(`Created user @${res.username} (${res.role})`, "ok");
+      const consoleUrl = window.location.origin + window.location.pathname;
+      const mcpUrl = getMcpEndpointUrl();
+      const inviteText = [
+        `[Kube GPU Cloud Account Ready]`,
+        `- Console URL: ${consoleUrl}`,
+        `- Username: ${res.username}`,
+        `- Temporary Password: ${rawPw}`,
+        `- Role / Team: ${res.role} / ${teamVal}`,
+        `- Guardrail: ${grVal || "Team Default"}`,
+        `- Allowed Clusters: ${(res.allowed_clusters && res.allowed_clusters.length) ? res.allowed_clusters.join(", ") : "All (*)"}`,
+        `- Remote MCP URL: ${mcpUrl}`,
+        ``,
+        `Quick Start:`,
+        `1. Sign in at ${consoleUrl}`,
+        `2. Click your profile (bottom-left) to change your temporary password`,
+        `3. Open "Connect AI Agent (MCP)" to generate your personal API key & download mcp_config.json`,
+      ].join("\\n");
+      if ($("userWelcomeInviteCard")) {
+        $("userWelcomeInviteCard").innerHTML = `<div class="verdict-banner allow">
+          <div style="overflow:hidden;">
+            <strong>✉️ User Welcome Kit Ready for @${esc(res.username)} (${esc(res.role)})</strong>
+            <div class="mono" style="font-size:11px;margin-top:4px;white-space:pre-wrap;word-break:break-all;">${esc(inviteText)}</div>
+          </div>
+          <button type="button" class="secondary" data-copy-text="${esc(inviteText)}">📋 Copy Invite</button>
+        </div>`;
+      }
+      await Promise.all([loadUsersDirectory(true), loadTeamsAndGuardrails(true)]);
+    } catch (err) {
+      showToast(err.message, "bad");
     }
-    await Promise.all([loadUsersDirectory(true), loadTeamsAndGuardrails(true)]);
-  } catch (err) {
-    showToast(err.message, "bad");
-  }
+  });
 }
 
 // --- Smart GPU Allocator Visual Renderer + Candidates Table + Active Allocations ---
@@ -4558,6 +4680,9 @@ async function refreshClusterTopology(silent = false) {
       `/api/v1/cluster-monitor/topology?include_k8s=true&auto_bootstrap=true&window=${encodeURIComponent(telemetryWindow)}${getSelectedClusterParam("&")}`,
       tok
     );
+    if (topo && topo.unreachable) {
+      showToast(`Cluster '${topo.cluster?.name || "remote"}' unreachable: ${topo.error || "timeout"} — ${topo.hint || ""}`, "warn", 7000);
+    }
     if (Array.isArray(topo.history) && topo.history.length) telemetryHistory = topo.history.slice(-120);
     renderClusterTopology(topo);
     return topo;
@@ -5052,11 +5177,16 @@ $("closeDrilldownBtn")?.addEventListener("click", () => {
   selectedDrillNode = null;
   selectedDrillGpu = null;
 });
-$("globalClusterSelect").addEventListener("change", () => {
-  showToast(`Switched active cluster to ${$("globalClusterSelect").value}`, "ok");
-  refreshClusterTopology(true);
-  loadClusterServicesAndStorage(true);
-  startTelemetryStream();
+$("globalClusterSelect").addEventListener("change", async () => {
+  const cname = $("globalClusterSelect").selectedOptions?.[0]?.textContent || $("globalClusterSelect").value;
+  const wt = showToast(`Loading cluster '${cname}'…`, "loading", 0);
+  try {
+    await Promise.allSettled([refreshClusterTopology(true), loadClusterServicesAndStorage(true)]);
+    startTelemetryStream();
+  } finally {
+    if (wt) wt.remove();
+  }
+  showToast(`Switched active cluster to ${cname}`, "ok", 3500);
 });
 $("topoMatrixNodeSelect")?.addEventListener("change", () => {
   if (lastTopologyData) renderTopoMatrix(lastTopologyData);
@@ -6174,6 +6304,7 @@ async function loadRegisteredClusters(silent = false) {
   try {
     const res = await apiReq("GET", "/api/v1/clusters", tok);
     const items = res.items || [];
+    lastRegisteredClusters = items;
     if ($("clustersCount")) $("clustersCount").textContent = `${items.length} cluster${items.length === 1 ? "" : "s"}`;
     const tb = $("clustersTableBody");
     if (!tb) return;
@@ -6215,71 +6346,104 @@ $("kubeconfigFileInput")?.addEventListener("change", async (e) => {
 $("testKubeconfigBtn")?.addEventListener("click", async () => {
   const kc = ($("kubeconfigInput")?.value || "").trim();
   if (!kc) { showToast("Paste or upload a kubeconfig file first.", "bad"); return; }
-  const res = await callAndLog("/api/v1/clusters/test", "POST", {
-    kubeconfig: kc,
-    context: ($("clusterContextInput")?.value || "").trim() || undefined,
-  }, null);
-  const box = $("clusterTestResult");
-  if (box && res) {
-    const ok = !!res.ok;
-    box.innerHTML = `<div class="verdict-banner ${ok ? "allow" : "deny"}">
-      <div><strong>${ok ? "✓ Connected to Kubernetes Cluster" : "✕ Connection Failed (" + esc(res.status || "Error") + ")"}</strong>
-        <div class="mono" style="font-size:11.5px;">Server: ${esc(res.server || "-")} · Context: ${esc(res.context || "-")} · Auth: ${esc(res.auth_mode || "-")}${ok ? ` · K8s ${esc(res.k8s_version)} · ${esc(res.node_count)} nodes · ${esc(res.gpu_count)} GPUs (${esc(res.latency_ms)}ms)` : ` · ${esc(res.error || "")}`}</div>
-      </div>
-      <span class="badge ${ok ? "ok" : "bad"}">${ok ? "Reachable" : "Failed"}</span>
-    </div>`;
-  }
+  await withBusyButton($("testKubeconfigBtn"), "Testing K8s connection…", async () => {
+    const waitToast = showToast("Testing Kubernetes API connection…", "loading", 0);
+    try {
+      const res = await callAndLog("/api/v1/clusters/test", "POST", {
+        kubeconfig: kc,
+        context: ($("clusterContextInput")?.value || "").trim() || undefined,
+      }, null);
+      if (waitToast) waitToast.remove();
+      const box = $("clusterTestResult");
+      if (box && res) {
+        const ok = !!res.ok;
+        box.innerHTML = `<div class="verdict-banner ${ok ? "allow" : "deny"}">
+          <div><strong>${ok ? "✓ Connected to Kubernetes Cluster" : "✕ Connection Failed (" + esc(res.status || "Error") + ")"}</strong>
+            <div class="mono" style="font-size:11.5px;">Server: ${esc(res.server || "-")} · Context: ${esc(res.context || "-")} · Auth: ${esc(res.auth_mode || "-")}${ok ? ` · K8s ${esc(res.k8s_version)} · ${esc(res.node_count)} nodes · ${esc(res.gpu_count)} GPUs (${esc(res.latency_ms)}ms)` : ` · ${esc(res.error || "")}`}</div>
+          </div>
+          <span class="badge ${ok ? "ok" : "bad"}">${ok ? "Reachable" : "Failed"}</span>
+        </div>`;
+        showToast(
+          ok
+            ? `Cluster reachable! K8s ${res.k8s_version} · ${res.node_count} nodes · ${res.gpu_count} GPUs (${res.latency_ms}ms)`
+            : `Connection failed (${res.status || "Error"}): ${res.error || "Check network/firewall & Egress NetworkPolicy"}`,
+          ok ? "ok" : "bad",
+          6000
+        );
+      }
+    } finally {
+      if (waitToast) waitToast.remove();
+    }
+  });
 });
 
 $("registerClusterBtn")?.addEventListener("click", async () => {
   const kc = ($("kubeconfigInput")?.value || "").trim();
   if (!kc) { showToast("Paste or upload a kubeconfig file first.", "bad"); return; }
-  const res = await callAndLog("/api/v1/clusters", "POST", {
-    name: ($("clusterNameInput")?.value || "").trim() || undefined,
-    context: ($("clusterContextInput")?.value || "").trim() || undefined,
-    description: ($("clusterDescInput")?.value || "").trim(),
-    kubeconfig: kc,
-    verify_connection: !!$("clusterVerifyChk")?.checked,
-    set_default: !!$("clusterDefaultChk")?.checked,
-  }, null);
-  if (res && res.cluster) {
-    showToast(`Registered cluster '${res.cluster.name}' (${res.cluster.status})`, "ok");
-    if ($("kubeconfigInput")) $("kubeconfigInput").value = "";
-    if ($("clusterNameInput")) $("clusterNameInput").value = "";
-    await loadRegisteredClusters(true);
-    await loadClusterList();
-  }
+  await withBusyButton($("registerClusterBtn"), "Verifying & Registering…", async () => {
+    const waitToast = showToast("Verifying kubeconfig & encrypting credentials…", "loading", 0);
+    try {
+      const res = await callAndLog("/api/v1/clusters", "POST", {
+        name: ($("clusterNameInput")?.value || "").trim() || undefined,
+        context: ($("clusterContextInput")?.value || "").trim() || undefined,
+        description: ($("clusterDescInput")?.value || "").trim(),
+        kubeconfig: kc,
+        verify_connection: !!$("clusterVerifyChk")?.checked,
+        set_default: !!$("clusterDefaultChk")?.checked,
+      }, null);
+      if (waitToast) waitToast.remove();
+      if (res && res.cluster) {
+        const st = String(res.cluster.status || "Registered");
+        const isConn = st.toLowerCase().includes("connect");
+        showToast(
+          isConn
+            ? `Cluster '${res.cluster.name}' registered & connected (${res.cluster.node_count} nodes, ${res.cluster.gpu_count} GPUs)!`
+            : `Cluster '${res.cluster.name}' saved (${st}${res.cluster.last_error ? ": " + res.cluster.last_error : ""}). Check firewall or Egress NetworkPolicy.`,
+          isConn ? "ok" : "warn",
+          6500
+        );
+        if ($("kubeconfigInput")) $("kubeconfigInput").value = "";
+        if ($("clusterNameInput")) $("clusterNameInput").value = "";
+        await loadRegisteredClusters(true);
+        await loadClusterList();
+      }
+    } finally {
+      if (waitToast) waitToast.remove();
+    }
+  });
 });
 $("refreshClustersBtn")?.addEventListener("click", () => loadRegisteredClusters(false));
 
 $("createMcpKeyBtn")?.addEventListener("click", async () => {
   const tok = getToken();
   if (!tok) { openLoginModal(); return; }
-  const selVal = $("mcpKeyScopeSelect")?.value || "__role_all__";
-  const payload = {
-    name: ($("mcpKeyName")?.value || "").trim() || "my-ai-agent-mcp",
-    ttl_days: Number($("mcpKeyTtlDays")?.value || 90),
-  };
-  if (selVal !== "__role_all__") {
-    payload.scopes = selVal.split(",").map((s) => s.trim()).filter(Boolean);
-  }
-  const res = await callAndLog("/api/v1/api-keys", "POST", payload, null);
-  if (res && res.api_key) {
-    issuedMcpKey = res.api_key;
-    renderMcpConfigSnippet();
-    if ($("mcpIssuedKeyBanner")) {
-      $("mcpIssuedKeyBanner").innerHTML = `<div class="verdict-banner allow">
-        <div style="overflow:hidden;"><strong>🔑 Personal Agent API Key Created (shown once &amp; injected into config below)</strong>
-          <div class="mono" style="font-size:11.5px;word-break:break-all;margin-top:3px;">${esc(res.api_key)}</div>
-          <div style="font-size:11px;color:var(--muted);margin-top:2px;">Scopes: ${esc((res.scopes || []).join(", "))}</div>
-        </div>
-        <button type="button" class="secondary" data-copy-text="${esc(res.api_key)}">📋 Copy Key</button>
-      </div>`;
+  await withBusyButton($("createMcpKeyBtn"), "Generating key…", async () => {
+    const selVal = $("mcpKeyScopeSelect")?.value || "__role_all__";
+    const payload = {
+      name: ($("mcpKeyName")?.value || "").trim() || "my-ai-agent-mcp",
+      ttl_days: Number($("mcpKeyTtlDays")?.value || 90),
+    };
+    if (selVal !== "__role_all__") {
+      payload.scopes = selVal.split(",").map((s) => s.trim()).filter(Boolean);
     }
-    showToast("Personal AI Agent API Key generated and applied to MCP config!", "ok");
-    markChecklistStep("team");
-    await loadMyMcpKeys(true);
-  }
+    const res = await callAndLog("/api/v1/api-keys", "POST", payload, null);
+    if (res && res.api_key) {
+      issuedMcpKey = res.api_key;
+      renderMcpConfigSnippet();
+      if ($("mcpIssuedKeyBanner")) {
+        $("mcpIssuedKeyBanner").innerHTML = `<div class="verdict-banner allow">
+          <div style="overflow:hidden;"><strong>🔑 Personal Agent API Key Created (shown once &amp; injected into config below)</strong>
+            <div class="mono" style="font-size:11.5px;word-break:break-all;margin-top:3px;">${esc(res.api_key)}</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px;">Scopes: ${esc((res.scopes || []).join(", "))}</div>
+          </div>
+          <button type="button" class="secondary" data-copy-text="${esc(res.api_key)}">📋 Copy Key</button>
+        </div>`;
+      }
+      showToast("Personal AI Agent API Key generated and applied to MCP config!", "ok");
+      markChecklistStep("team");
+      await loadMyMcpKeys(true);
+    }
+  });
 });
 
 document.querySelectorAll("#mcpClientTabs .topo-view-btn").forEach((btn) => {
@@ -6354,9 +6518,11 @@ document.body.addEventListener("click", async (e) => {
   if (!tok) return;
   try {
     if (btn.dataset.testCluster) {
-      const res = await apiReq("POST", `/api/v1/clusters/${encodeURIComponent(btn.dataset.testCluster)}/test`, tok, {});
-      showToast(res.ok ? `Cluster reachable (${res.probe?.status || "OK"})` : `Cluster test failed: ${res.probe?.error || "unreachable"}`, res.ok ? "ok" : "bad");
-      await loadRegisteredClusters(true);
+      await withBusyButton(btn, "Testing…", async () => {
+        const res = await apiReq("POST", `/api/v1/clusters/${encodeURIComponent(btn.dataset.testCluster)}/test`, tok, {});
+        showToast(res.ok ? `Cluster reachable (${res.probe?.k8s_version || "OK"} · ${res.probe?.latency_ms || "-"}ms)` : `Cluster test failed: ${res.probe?.error || "unreachable"}`, res.ok ? "ok" : "bad", 5500);
+        await loadRegisteredClusters(true);
+      });
     } else if (btn.dataset.deleteCluster) {
       await apiReq("DELETE", `/api/v1/clusters/${encodeURIComponent(btn.dataset.deleteCluster)}`, tok);
       showToast("Cluster removed.", "ok");
@@ -6386,9 +6552,11 @@ document.querySelectorAll("#utgTabs .topo-view-btn").forEach((b) => {
 });
 $("userSearchInput")?.addEventListener("input", renderUsersTable);
 $("newUserRole")?.addEventListener("change", updateCreateUserRolePreview);
-$("openCreateUserModalBtn")?.addEventListener("click", () => {
+$("openCreateUserModalBtn")?.addEventListener("click", async () => {
   if (!getToken()) { openLoginModal(); return; }
   loadTeamsAndGuardrails(true);
+  await ensureClustersLoadedForPickers();
+  renderClusterAccessPicker("createUserClustersBox", [], {}, true);
   updateCreateUserRolePreview();
   $("createUserModal")?.classList.add("open");
   $("newUserUsername")?.focus();
@@ -6401,20 +6569,25 @@ $("editUserModal")?.addEventListener("click", (e) => { if (e.target === $("editU
 $("saveEditUserBtn")?.addEventListener("click", async () => {
   const uid = $("editUserId")?.value;
   if (!uid) return;
-  try {
-    await apiReq("PATCH", `/api/v1/users/${encodeURIComponent(uid)}`, getToken(), {
-      role: $("editUserRole")?.value,
-      team_id: $("editUserTeam")?.value.trim() || "default",
-      guardrail_id: $("editUserGuardrail")?.value || "",
-      monthly_budget_microcredits: Number($("editUserBudget")?.value || 0),
-      status: $("editUserStatus")?.value,
-    });
-    $("editUserModal")?.classList.remove("open");
-    showToast("User role, team & guardrail updated!", "ok");
-    await Promise.all([loadUsersDirectory(true), loadTeamsAndGuardrails(true)]);
-  } catch (err) {
-    showToast(err.message, "bad");
-  }
+  await withBusyButton($("saveEditUserBtn"), "Saving…", async () => {
+    try {
+      const clsPerm = readClusterAccessPicker("editUserClustersBox");
+      await apiReq("PATCH", `/api/v1/users/${encodeURIComponent(uid)}`, getToken(), {
+        role: $("editUserRole")?.value,
+        team_id: $("editUserTeam")?.value.trim() || "default",
+        guardrail_id: $("editUserGuardrail")?.value || "",
+        monthly_budget_microcredits: Number($("editUserBudget")?.value || 0),
+        allowed_clusters: clsPerm.allowed_clusters,
+        cluster_roles: clsPerm.cluster_roles,
+        status: $("editUserStatus")?.value,
+      });
+      $("editUserModal")?.classList.remove("open");
+      showToast("User role, cluster access & guardrail updated!", "ok");
+      await Promise.all([loadUsersDirectory(true), loadTeamsAndGuardrails(true)]);
+    } catch (err) {
+      showToast(err.message, "bad");
+    }
+  });
 });
 
 $("openTeamModalBtn")?.addEventListener("click", () => {
@@ -6429,25 +6602,29 @@ $("openTeamModalBtn")?.addEventListener("click", () => {
 ["closeTeamModalBtn", "cancelTeamModalBtn"].forEach((id) => $(id)?.addEventListener("click", () => $("teamModal")?.classList.remove("open")));
 $("teamModal")?.addEventListener("click", (e) => { if (e.target === $("teamModal")) $("teamModal").classList.remove("open"); });
 $("saveTeamBtn")?.addEventListener("click", async () => {
-  try {
-    await apiReq("POST", "/api/v1/teams/governance", getToken(), {
-      team_id: $("teamIdInput")?.value.trim(),
-      display_name: $("teamNameInput")?.value.trim(),
-      description: $("teamDescInput")?.value.trim(),
-      monthly_budget_microcredits: Number($("teamBudgetInput")?.value || 0),
-      exceed_action: $("teamExceedInput")?.value || "block",
-      default_guardrail_id: $("teamDefaultGuardrail")?.value || "gr-standard-researcher",
-    });
-    $("teamModal")?.classList.remove("open");
-    showToast("Team budget & default guardrail saved!", "ok");
-    await loadTeamsAndGuardrails(true);
-  } catch (err) {
-    showToast(err.message, "bad");
-  }
+  await withBusyButton($("saveTeamBtn"), "Saving team…", async () => {
+    try {
+      await apiReq("POST", "/api/v1/teams/governance", getToken(), {
+        team_id: $("teamIdInput")?.value.trim(),
+        display_name: $("teamNameInput")?.value.trim(),
+        description: $("teamDescInput")?.value.trim(),
+        monthly_budget_microcredits: Number($("teamBudgetInput")?.value || 0),
+        exceed_action: $("teamExceedInput")?.value || "block",
+        default_guardrail_id: $("teamDefaultGuardrail")?.value || "gr-standard-researcher",
+      });
+      $("teamModal")?.classList.remove("open");
+      showToast("Team budget & default guardrail saved!", "ok");
+      await loadTeamsAndGuardrails(true);
+    } catch (err) {
+      showToast(err.message, "bad");
+    }
+  });
 });
 
-$("openGuardrailModalBtn")?.addEventListener("click", () => {
+$("openGuardrailModalBtn")?.addEventListener("click", async () => {
   if (!getToken()) { openLoginModal(); return; }
+  await ensureClustersLoadedForPickers();
+  renderClusterAccessPicker("grAllowedClustersBox", [], {}, false);
   if ($("grEditId")) $("grEditId").value = "";
   if ($("guardrailModalTitle")) $("guardrailModalTitle").textContent = "Create Guardrail Profile";
   if ($("grNameInput")) $("grNameInput").value = "";
@@ -6466,6 +6643,7 @@ $("openGuardrailModalBtn")?.addEventListener("click", () => {
 $("guardrailModal")?.addEventListener("click", (e) => { if (e.target === $("guardrailModal")) $("guardrailModal").classList.remove("open"); });
 $("saveGuardrailBtn")?.addEventListener("click", async () => {
   const editId = ($("grEditId")?.value || "").trim();
+  const grCls = readClusterAccessPicker("grAllowedClustersBox");
   const payload = {
     name: $("grNameInput")?.value.trim(),
     badge: $("grBadgeInput")?.value.trim() || "🛡️ Custom",
@@ -6475,18 +6653,21 @@ $("saveGuardrailBtn")?.addEventListener("click", async () => {
     max_duration_hours: Number($("grMaxHours")?.value || 12),
     monthly_budget_microcredits: Number($("grMonthlyBudget")?.value || 0),
     allowed_skus: ($("grAllowedSkus")?.value || "").split(",").map((s) => s.trim()).filter(Boolean),
+    allowed_clusters: grCls.allowed_clusters,
     blocked_mcp_tools: ($("grBlockedTools")?.value || "").split(",").map((s) => s.trim()).filter(Boolean),
     allow_urgent_expedite: !!$("grAllowUrgent")?.checked,
   };
-  try {
-    if (editId) await apiReq("PUT", `/api/v1/guardrails/profiles/${encodeURIComponent(editId)}`, getToken(), payload);
-    else await apiReq("POST", "/api/v1/guardrails/profiles", getToken(), payload);
-    $("guardrailModal")?.classList.remove("open");
-    showToast("Guardrail profile saved!", "ok");
-    await loadTeamsAndGuardrails(true);
-  } catch (err) {
-    showToast(err.message, "bad");
-  }
+  await withBusyButton($("saveGuardrailBtn"), "Saving…", async () => {
+    try {
+      if (editId) await apiReq("PUT", `/api/v1/guardrails/profiles/${encodeURIComponent(editId)}`, getToken(), payload);
+      else await apiReq("POST", "/api/v1/guardrails/profiles", getToken(), payload);
+      $("guardrailModal")?.classList.remove("open");
+      showToast("Guardrail profile saved!", "ok");
+      await loadTeamsAndGuardrails(true);
+    } catch (err) {
+      showToast(err.message, "bad");
+    }
+  });
 });
 
 document.body.addEventListener("click", async (e) => {
@@ -6497,6 +6678,8 @@ document.body.addEventListener("click", async (e) => {
       const u = lastUsersList.find((x) => x.id === btn.dataset.editUser);
       if (!u) return;
       syncGuardrailSelects();
+      await ensureClustersLoadedForPickers();
+      renderClusterAccessPicker("editUserClustersBox", u.allowed_clusters || [], u.cluster_roles || {}, true);
       if ($("editUserId")) $("editUserId").value = u.id;
       if ($("editUserModalTitle")) $("editUserModalTitle").textContent = `Edit @${u.username}`;
       if ($("editUserRole")) $("editUserRole").value = u.role || "Researcher";
@@ -6523,6 +6706,8 @@ document.body.addEventListener("click", async (e) => {
     } else if (btn.dataset.editGuardrail) {
       const g = lastGuardrailsList.find((x) => x.id === btn.dataset.editGuardrail);
       if (!g) return;
+      await ensureClustersLoadedForPickers();
+      renderClusterAccessPicker("grAllowedClustersBox", g.allowed_clusters || [], {}, false);
       if ($("grEditId")) $("grEditId").value = g.id;
       if ($("guardrailModalTitle")) $("guardrailModalTitle").textContent = `Edit Guardrail: ${g.name}`;
       if ($("grNameInput")) $("grNameInput").value = g.name || "";

@@ -52,4 +52,12 @@ spec:
       ports:
         - {protocol: TCP, port: {{ .port }}}
     {{- end }}
+    {{- range .Values.networkPolicy.externalClustersEgressCidrs }}
+    - to:
+        - ipBlock:
+            cidr: {{ . | quote }}
+      ports:
+        - {protocol: TCP, port: 443}
+        - {protocol: TCP, port: 6443}
+    {{- end }}
 {{- end }}

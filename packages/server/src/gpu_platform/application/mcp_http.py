@@ -23,7 +23,7 @@ from fastapi.responses import JSONResponse, Response
 from gpu_platform.application.org_teams import authenticate_actor_or_api_key
 
 MCP_PROTOCOL_VERSION = "2025-03-26"
-MCP_SERVER_VERSION = "4.11.0"
+MCP_SERVER_VERSION = "4.12.0"
 
 MCP_AGENT_INSTRUCTIONS = (
     "You are connected to Kube GPU Cloud, an enterprise Kubernetes GPU platform. "
@@ -160,6 +160,7 @@ MCP_TOOLS: list[dict[str, Any]] = [
             "type": "object",
             "properties": {
                 "workload_name": {"type": "string", "default": "agent-job", "description": "Human-readable workload label"},
+                "cluster_id": {"type": "string", "description": "Optional target cluster ID (default: in-cluster-local). Subject to per-cluster RBAC."},
                 "workload_type": {
                     "type": "string",
                     "default": "inference",
@@ -199,6 +200,7 @@ MCP_TOOLS: list[dict[str, Any]] = [
             "type": "object",
             "properties": {
                 "name": {"type": "string", "description": "Job name"},
+                "cluster_id": {"type": "string", "description": "Optional target cluster ID (default: in-cluster-local). Subject to per-cluster RBAC."},
                 "gpus": {"type": "integer", "default": 1},
                 "gpu_sku": {"type": "string", "default": "NVIDIA-GB10"},
                 "priority_tier": {"type": "string", "default": "normal", "description": "normal | urgent | preemptible"},
@@ -851,12 +853,17 @@ def register_mcp_http_routes(app, uow_factory, run, token_parser) -> None:
                 targs = {}
             gr_mgr = getattr(app.state, "guardrail_profile_manager", None)
             if gr_mgr is not None:
+                mcp_cid = str(targs.get("cluster_id") or "").strip() or None
+                mcp_submit_tools = {"gpu_smart_allocate_gpu", "gpu_submit_scheduler_job", "gpu_k8s_apply_manifest"}
+                mcp_c_action = "submit" if tname in mcp_submit_tools else "read"
                 ok_gr, viol = gr_mgr.check_action(
                     tenant_id=tid,
                     owner_id=owner,
                     user_account_manager=getattr(app.state, "user_account_manager", None),
                     team_budget_cap_manager=getattr(app.state, "team_budget_cap_manager", None),
                     mcp_tool=tname,
+                    cluster_id=mcp_cid if mcp_cid is not None else ("in-cluster-local" if tname in mcp_submit_tools else None),
+                    cluster_action=mcp_c_action,
                 )
                 if not ok_gr and viol is not None:
                     return JSONResponse(

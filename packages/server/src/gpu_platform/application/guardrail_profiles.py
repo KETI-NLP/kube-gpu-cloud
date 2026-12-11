@@ -145,6 +145,7 @@ class GuardrailProfileManager:
         max_duration_hours: int = 24,
         monthly_budget_microcredits: int = 100000,
         allowed_skus: list[str] | None = None,
+        allowed_clusters: list[str] | None = None,
         blocked_mcp_tools: list[str] | None = None,
         allow_urgent_expedite: bool = False,
     ) -> dict[str, Any]:
@@ -158,6 +159,7 @@ class GuardrailProfileManager:
         if not _SLUG_RE.match(pid):
             raise ValueError(f"Invalid guardrail id '{pid}'")
         skus = [str(s).strip() for s in (allowed_skus or []) if str(s).strip()]
+        clusters = [str(c).strip() for c in (allowed_clusters or []) if str(c).strip()]
         blocked = [str(t).strip() for t in (blocked_mcp_tools or []) if str(t).strip()]
         now = _now_iso()
         with self._lock:
@@ -173,6 +175,7 @@ class GuardrailProfileManager:
                 "max_duration_hours": max(1, int(max_duration_hours)),
                 "monthly_budget_microcredits": max(0, int(monthly_budget_microcredits)),
                 "allowed_skus": skus,
+                "allowed_clusters": clusters,
                 "blocked_mcp_tools": blocked,
                 "allow_urgent_expedite": bool(allow_urgent_expedite),
                 "is_preset": bool(prev.get("is_preset", False)) if prev else False,
@@ -369,6 +372,11 @@ class GuardrailProfileManager:
                     team_budget_limit = max(team_budget_limit, int(cap.get("monthly_limit_microcredits", 0)))
                     team_budget_spent = max(team_budget_spent, int(cap.get("spent_microcredits", 0)))
 
+        user_clusters = list(user_rec.get("allowed_clusters") or []) if user_rec else []
+        user_cluster_roles = dict(user_rec.get("cluster_roles") or {}) if user_rec else {}
+        gr_clusters = list(profile.get("allowed_clusters") or []) if profile else []
+        eff_clusters = user_clusters if user_clusters else (gr_clusters if gr_clusters else ["*"])
+
         return {
             "owner_id": owner_id,
             "username": username,
@@ -377,12 +385,130 @@ class GuardrailProfileManager:
             "team_id": team_id,
             "guardrail_id": profile["id"] if profile else None,
             "guardrail": profile,
+            "allowed_clusters": eff_clusters,
+            "cluster_roles": user_cluster_roles,
             "personal_budget_microcredits": personal_budget,
             "personal_spent_microcredits": personal_spent,
             "team_budget_microcredits": team_budget_limit,
             "team_spent_microcredits": team_budget_spent,
             "team_exceed_action": str(team_rec.get("exceed_action", "block")) if team_rec else "block",
         }
+
+    def check_cluster_access(
+        self,
+        *,
+        tenant_id: str,
+        owner_id: str,
+        cluster_id: str | None,
+        action: str = "read",
+        user_account_manager=None,
+        team_budget_cap_manager=None,
+    ) -> tuple[bool, dict[str, Any] | None]:
+        """Verify caller's multi-cluster access & per-cluster role override (`403 ClusterAccessDenied`)."""
+        raw_cid = (cluster_id or "").strip()
+        local_aliases = {"", "in-cluster", "in-cluster-local", "kube-gpu-cloud"}
+        cid = "in-cluster-local" if raw_cid in local_aliases else raw_cid
+        cid_aliases = {"in-cluster", "in-cluster-local"} if cid == "in-cluster-local" else {cid}
+        eff = self.resolve_effective(
+            tenant_id=tenant_id,
+            owner_id=owner_id,
+            user_account_manager=user_account_manager,
+            team_budget_cap_manager=team_budget_cap_manager,
+        )
+        if eff["is_admin"]:
+            return True, None
+        cluster_roles: dict[str, str] = dict(eff.get("cluster_roles") or {})
+        allowed_clusters: list[str] = list(eff.get("allowed_clusters") or ["*"])
+
+        override_role = None
+        for alias in cid_aliases:
+            if alias in cluster_roles:
+                override_role = cluster_roles[alias]
+                break
+        if override_role in {"Deny", "None"}:
+            return False, {
+                "code": "ClusterAccessDenied",
+                "status_code": 403,
+                "cluster_id": cid,
+                "rule": "cluster_role_denied",
+                "message": f"Access to cluster '{cid}' is explicitly denied for user '{eff['username']}'.",
+            }
+        has_allow = (
+            "*" in allowed_clusters
+            or any(a in allowed_clusters for a in cid_aliases)
+            or override_role is not None
+        )
+        if not has_allow:
+            return False, {
+                "code": "ClusterAccessDenied",
+                "status_code": 403,
+                "cluster_id": cid,
+                "allowed_clusters": allowed_clusters,
+                "rule": "allowed_clusters",
+                "message": (
+                    f"Cluster '{cid}' is outside allowed clusters for '{eff['username']}' "
+                    f"(allowed: {', '.join(allowed_clusters)})."
+                ),
+            }
+        effective_role = override_role or str(eff.get("role") or "Viewer")
+        from gpu_platform.application.user_accounts import ROLE_SCOPE_MAP
+
+        scopes = set(ROLE_SCOPE_MAP.get(effective_role, ["monitoring:read"]))
+        if "*" in scopes:
+            return True, None
+        req_scope = {
+            "read": "monitoring:read",
+            "submit": "workloads:submit",
+            "admin": "ops:admin",
+        }.get(action, "monitoring:read")
+        if req_scope not in scopes:
+            return False, {
+                "code": "ClusterAccessDenied",
+                "status_code": 403,
+                "cluster_id": cid,
+                "effective_role": effective_role,
+                "required_scope": req_scope,
+                "rule": "cluster_role_scope",
+                "message": (
+                    f"Role '{effective_role}' on cluster '{cid}' does not allow '{action}' "
+                    f"(requires '{req_scope}')."
+                ),
+            }
+        return True, None
+
+    def filter_allowed_clusters(
+        self,
+        *,
+        tenant_id: str,
+        owner_id: str,
+        clusters: list[dict[str, Any]],
+        user_account_manager=None,
+        team_budget_cap_manager=None,
+    ) -> list[dict[str, Any]]:
+        """Filter cluster list to only those readable by the caller and annotate effective_role."""
+        eff = self.resolve_effective(
+            tenant_id=tenant_id,
+            owner_id=owner_id,
+            user_account_manager=user_account_manager,
+            team_budget_cap_manager=team_budget_cap_manager,
+        )
+        if eff["is_admin"]:
+            return [{**c, "effective_role": eff["role"]} for c in clusters]
+        out: list[dict[str, Any]] = []
+        cluster_roles: dict[str, str] = dict(eff.get("cluster_roles") or {})
+        for c in clusters:
+            cid = str(c.get("id") or "in-cluster")
+            ok, _ = self.check_cluster_access(
+                tenant_id=tenant_id,
+                owner_id=owner_id,
+                cluster_id=cid,
+                action="read",
+                user_account_manager=user_account_manager,
+                team_budget_cap_manager=team_budget_cap_manager,
+            )
+            if ok:
+                out.append({**c, "effective_role": cluster_roles.get(cid) or eff["role"]})
+        return out
 
     def _month_key(self) -> str:
         return datetime.now(UTC).strftime("%Y-%m")
@@ -490,9 +616,22 @@ class GuardrailProfileManager:
         duration_hours: float | None = None,
         priority_tier: str | None = None,
         mcp_tool: str | None = None,
+        cluster_id: str | None = None,
+        cluster_action: str = "submit",
         estimated_microcredits: int = 0,
     ) -> tuple[bool, dict[str, Any] | None]:
-        """Enforce effective Guardrail (including max_concurrent_gpus & personal/team budget)."""
+        """Enforce effective Guardrail (including multi-cluster RBAC, max_concurrent_gpus & personal/team budget)."""
+        if cluster_id is not None:
+            ok_cls, cls_viol = self.check_cluster_access(
+                tenant_id=tenant_id,
+                owner_id=owner_id,
+                cluster_id=cluster_id,
+                action=cluster_action,
+                user_account_manager=user_account_manager,
+                team_budget_cap_manager=team_budget_cap_manager,
+            )
+            if not ok_cls and cls_viol is not None:
+                return False, cls_viol
         eff = self.resolve_effective(
             tenant_id=tenant_id,
             owner_id=owner_id,
@@ -697,6 +836,7 @@ def register_guardrail_profile_routes(
                 max_duration_hours=int(body.get("max_duration_hours", 24)),
                 monthly_budget_microcredits=int(body.get("monthly_budget_microcredits", 100000)),
                 allowed_skus=body.get("allowed_skus") or [],
+                allowed_clusters=body.get("allowed_clusters") or [],
                 blocked_mcp_tools=body.get("blocked_mcp_tools") or [],
                 allow_urgent_expedite=bool(body.get("allow_urgent_expedite", False)),
             )
@@ -731,6 +871,7 @@ def register_guardrail_profile_routes(
                 max_duration_hours=int(body.get("max_duration_hours", 24)),
                 monthly_budget_microcredits=int(body.get("monthly_budget_microcredits", 100000)),
                 allowed_skus=body.get("allowed_skus") or [],
+                allowed_clusters=body.get("allowed_clusters") or [],
                 blocked_mcp_tools=body.get("blocked_mcp_tools") or [],
                 allow_urgent_expedite=bool(body.get("allow_urgent_expedite", False)),
             )
