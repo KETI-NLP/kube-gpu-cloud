@@ -55,6 +55,7 @@ nav:
       - REST & OpenAI API 레퍼런스: reference/api-reference.md
       - 환경 변수 & Helm 설정: reference/configuration.md
   - 릴리스 노트:
+      - v4.5.1: releases/v4.5.1.md
       - v4.5.0: releases/v4.5.0.md
       - v4.4.0: releases/v4.4.0.md
       - v4.3.0: releases/v4.3.0.md

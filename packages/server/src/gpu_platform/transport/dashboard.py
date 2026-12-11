@@ -1687,6 +1687,13 @@ function esc(s) {
   return String(s ?? "").replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 }
 
+function fmtNicBadge(ic) {
+  const proto = ic?.protocol || "Ethernet";
+  const spd = Number(ic?.link_speed_gbps || 0);
+  const iface = ic?.interface ? ` ${ic.interface}` : "";
+  return spd > 0 ? `${proto}${iface} ${spd}G` : `${proto}${iface}`;
+}
+
 function pillClass(val) {
   if (["Settled", "Succeeded", "Grant", "Approved", "Ready", "Running", "Active"].includes(val)) return "ok";
   if (["Charge", "Unknown", "Held", "IncidentDisposition", "Pending", "Queued", "Preparing", "Requested"].includes(val)) return "warn";
@@ -2543,7 +2550,7 @@ async function openServerGpuDrilldown(nodeName, gpuIndex = null) {
         <span>Compute: <strong>${esc(gObj.fp16_tflops ?? "-")} FP16 / ${esc(gObj.fp8_tflops ?? "-")} FP8 TFLOPS</strong></span>
         <span>Mem BW: <strong>${esc(gObj.mem_bw_gbps ?? "-")} GB/s</strong></span>
         <span>PCIe / NUMA: <strong class="mono">${esc(gObj.pcie_root || gObj.pci_bus_id || "-")}${gObj.numa_node !== undefined && gObj.numa_node !== null ? ` · NUMA ${gObj.numa_node}` : ""}</strong></span>
-        <span>Fabric: <strong>${esc(ic.protocol || "Ethernet")} ${esc(ic.link_speed_gbps || 10)}G${ic.rdma_enabled ? " (RDMA)" : ""}</strong></span>
+        <span>Fabric: <strong>${esc(fmtNicBadge(ic))}${ic.rdma_enabled ? " (RDMA)" : ""}${ic.observed ? " · ● Probed" : " · ○ Unprobed"}</strong></span>
         <span>Topology Source: <strong class="mono">${esc(intra.discovery_source || "k8s_dra_pcie_numa")}</strong></span>
         <span>Workload: <strong class="mono">${esc(gObj.pod_name || "Available for Scheduler")}</strong></span>
       `;
@@ -2574,7 +2581,7 @@ async function openServerGpuDrilldown(nodeName, gpuIndex = null) {
         <span>IP: <strong class="mono">${esc(curNode.internal_ip || "-")}</strong></span>
         <span>CPU: <strong>${esc(curNode.cpu_cores || "-")} cores (${esc(lastH.cpu_util_pct ?? 0)}%)</strong></span>
         <span>RAM: <strong>${esc(curNode.memory_gib || "-")} GiB (${esc(lastH.ram_util_pct ?? 0)}%)</strong></span>
-        <span>Fabric: <strong>${esc(ic.protocol || "Ethernet")} ${esc(ic.link_speed_gbps || 10)}G</strong></span>
+        <span>Fabric: <strong>${esc(fmtNicBadge(ic))}${ic.observed ? " · ● Probed" : " · ○ Unprobed"}</strong></span>
       `;
       $("drillUtilTitle").textContent = `${nodeName} Host CPU & RAM Utilization (%)`;
       $("drillUtilVal").textContent = `CPU ${lastH.cpu_util_pct ?? 0}% · RAM ${lastH.ram_util_pct ?? 0}%`;
@@ -2632,7 +2639,7 @@ function renderServerCardsGrid(allNodes) {
           <strong><span class="status-dot ${esc(n.status)}" style="margin-right:5px;"></span>${esc(n.node)}</strong>
           <div class="mono" style="font-size:10px;color:var(--muted);margin-top:2px;">${esc(n.internal_ip || "-")} · CPU ${esc(n.cpu_util_pct)}% · RAM ${esc(n.ram_util_pct)}%</div>
         </div>
-        <span class="badge">${esc(ic.protocol || "Eth")} ${esc(ic.link_speed_gbps || 10)}G</span>
+        <span class="badge">${esc(fmtNicBadge(ic))}</span>
       </div>
       <div class="server-gpu-list">${gpusHtml}</div>
     </div>`;
@@ -2882,7 +2889,7 @@ function renderTelemetryNodesTable(allNodes) {
     const isIb = ic.rdma_enabled || String(ic.protocol || "").toUpperCase().includes("INFINIBAND");
     return `<tr style="cursor:pointer;" data-open-drill="${esc(n.node)}">
       <td><strong>${esc(n.node)}</strong><div class="mono" style="color:var(--muted);">${esc(n.zone)} / ${esc(n.rack)}</div></td>
-      <td><span class="badge" style="${isIb ? "background:rgba(124,58,237,0.14);color:#7c3aed;" : ""}">${esc(ic.protocol || "Ethernet")} ${esc(ic.link_speed_gbps || 100)}G</span><div class="mono" style="color:var(--muted);margin-top:2px;">↑${esc(ic.tx_gbps ?? 0)}G · ↓${esc(ic.rx_gbps ?? 0)}G</div></td>
+      <td><span class="badge" style="${isIb ? "background:rgba(124,58,237,0.14);color:#7c3aed;" : ""}">${esc(fmtNicBadge(ic))}</span><div class="mono" style="color:var(--muted);margin-top:2px;">${ic.observed ? "● Probed" : "○ Unprobed"}${ic.tx_gbps || ic.rx_gbps ? ` · ↑${esc(ic.tx_gbps ?? 0)}G ↓${esc(ic.rx_gbps ?? 0)}G` : ""}</div></td>
       <td><span class="mono">${esc(n.nvlink_fabric || "PCIe")}</span></td>
       <td class="mono">${esc(n.allocated_gpus)}/${esc(n.gpu_count)}</td>
       <td class="mono"><strong>${esc(n.avg_sm_util_pct)}%</strong></td>
@@ -2945,7 +2952,7 @@ function renderVisualFabricSvg(topo) {
     return `<g class="fabric-clickable" data-svg-switch="${esc(sw.id)}">
       <rect x="${p.x}" y="${p.y}" width="${swW}" height="${swH}" rx="11" fill="${fill}" stroke="${stroke}" stroke-width="2" />
       <text x="${p.cx}" y="${p.y + 22}" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">${isIb ? "⚡" : "🌐"} ${esc(sw.name)}</text>
-      <text x="${p.cx}" y="${p.y + 40}" text-anchor="middle" fill="${stroke}" font-size="11" font-weight="600">${esc(sw.protocol)} · ${esc(sw.max_port_gbps)} Gbps · ${esc(sw.connected_nodes)} Nodes</text>
+      <text x="${p.cx}" y="${p.y + 40}" text-anchor="middle" fill="${stroke}" font-size="11" font-weight="600">${esc(sw.protocol)}${Number(sw.max_port_gbps || 0) > 0 ? ` · ${esc(sw.max_port_gbps)} Gbps` : " · Unprobed"} · ${esc(sw.connected_nodes)} Nodes</text>
       <text x="${p.cx}" y="${p.y + 53}" text-anchor="middle" fill="var(--muted)" font-size="10">Aggregate: ↑${esc(sw.total_tx_gbps)} Gbps · ↓${esc(sw.total_rx_gbps)} Gbps</text>
     </g>`;
   }).join("");
@@ -2961,7 +2968,9 @@ function renderVisualFabricSvg(topo) {
     const midY = (s.bottomY + t.topY) / 2;
     const midX = (s.cx + t.cx) / 2;
     const d = `M ${s.cx} ${s.bottomY} C ${s.cx} ${midY}, ${t.cx} ${midY}, ${t.cx} ${t.topY}`;
-    const label = `${isIb ? "IB NDR" : "Eth"} ${lk.bandwidth_gbps}G · ↑${lk.tx_gbps}G ↓${lk.rx_gbps}G`;
+    const spdTxt = Number(lk.bandwidth_gbps || 0) > 0 ? `${lk.bandwidth_gbps}G` : "Unprobed";
+    const ifaceTxt = lk.interface ? ` (${lk.interface})` : "";
+    const label = `${isIb ? "IB/RDMA" : "Eth"}${ifaceTxt} ${spdTxt}` + ((lk.tx_gbps || lk.rx_gbps) ? ` · ↑${lk.tx_gbps}G ↓${lk.rx_gbps}G` : "");
     return `<g class="fabric-clickable" data-svg-link="${esc(lk.id)}">
       <path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" ${dash} />
       <circle cx="${s.cx}" cy="${s.bottomY}" r="3.5" fill="${color}" />
@@ -3088,7 +3097,7 @@ function renderVisualFabricSvg(topo) {
       <text class="fabric-clickable" data-svg-node="${esc(n.node)}" x="${p.x + 28}" y="${p.y + 26}" fill="var(--text)" font-size="13" font-weight="700">${esc(n.node)}</text>
       <text x="${p.x + nodeW - 12}" y="${p.y + 26}" text-anchor="end" fill="var(--muted)" font-size="10" font-weight="600">${esc(n.zone)} · ${esc(n.rack)}</text>
       <text x="${p.x + 14}" y="${p.y + 44}" fill="var(--muted)" font-size="10">CPU ${esc(n.cpu_cores || "-")}c (${esc(n.cpu_util_pct)}%) · RAM ${esc(n.memory_gib || "-")}G · ${esc(n.internal_ip || "")}</text>
-      <text x="${p.x + 14}" y="${p.y + 60}" fill="var(--accent)" font-size="10" font-weight="600">${esc(n.gpu_sku.replace("NVIDIA-", ""))} ×${esc(n.gpu_count)} · ${esc(ic.protocol || "Eth")} ${esc(ic.link_speed_gbps || 100)}G</text>
+      <text x="${p.x + 14}" y="${p.y + 60}" fill="var(--accent)" font-size="10" font-weight="600">${esc(n.gpu_sku.replace("NVIDIA-", ""))} ×${esc(n.gpu_count)} · ${esc(fmtNicBadge(ic))}</text>
       ${wiringSvg}
       ${chipsSvg}
       <text x="${p.x + 14}" y="${p.y + nodeH - 14}" fill="var(--muted)" font-size="9.5">Pods: ${esc((n.pods || []).map((x) => x.name).slice(0, 2).join(", ") || "None")} · ${(Number(n.total_power_watts || 0)/1000).toFixed(2)} kW</text>
@@ -3142,7 +3151,7 @@ function renderTopoMatrix(topo) {
   const intra = curNode.intra_topology || {};
   const mat = intra.topo_matrix || [];
   const ic = curNode.interconnect || {};
-  $("topoMatrixMeta").textContent = `Inter-Node: ${ic.protocol || "Eth"} ${ic.link_speed_gbps || 100} Gbps · Intra-Node: ${curNode.nvlink_fabric}`;
+  $("topoMatrixMeta").textContent = `Inter-Node: ${fmtNicBadge(ic)} · Intra-Node: ${curNode.nvlink_fabric}`;
 
   const hdr = "<tr><th>GPU</th>" + mat.map((_, j) => `<th>GPU${j}</th>`).join("") + "</tr>";
   const rows = mat.map((row, i) => `<tr><th>GPU${i}</th>` + row.map((cell) => `<td class="matrix-cell ${esc(cell)}">${esc(cell)}</td>`).join("") + "</tr>").join("");
@@ -3228,7 +3237,7 @@ function showTopologyInspector(kind, objA, objB) {
         <span>IP: <strong class="mono">${esc(nodeObj.internal_ip || "-")}</strong></span>
         <span>CPU: <strong>${esc(nodeObj.cpu_cores || "-")}c (${esc(nodeObj.cpu_util_pct)}%)</strong></span>
         <span>RAM: <strong>${esc(nodeObj.memory_gib || "-")}G (${esc(nodeObj.ram_util_pct)}%)</strong></span>
-        <span>Inter-Node: <strong>${esc(ic.protocol || "Eth")} ${esc(ic.link_speed_gbps || 100)}G (↑${esc(ic.tx_gbps ?? 0)}G/↓${esc(ic.rx_gbps ?? 0)}G)</strong></span>
+        <span>Inter-Node: <strong>${esc(fmtNicBadge(ic))}${ic.observed ? " (● Probed)" : " (○ Unprobed)"}</strong></span>
         <span>Intra-Node: <strong>${esc(nodeObj.nvlink_fabric || "-")}</strong></span>
       </div>
       <div class="pod-strip">${podsHtml}</div>
@@ -3260,7 +3269,7 @@ function renderOverviewTopologySummary(topo) {
         <strong><span class="status-dot ${esc(n.status)}" style="margin-right:5px;"></span>${esc(n.node)}</strong>
         <span class="mono" style="color:var(--muted);">${esc(n.allocated_gpus)}/${esc(n.gpu_count)}</span>
       </div>
-      <div style="color:var(--muted);font-size:11px;margin-top:2px;">${esc(ic.protocol || "Eth")} ${esc(ic.link_speed_gbps || 100)}G · ${esc(n.nvlink_fabric)}</div>
+      <div style="color:var(--muted);font-size:11px;margin-top:2px;">${esc(fmtNicBadge(ic))} · ${esc(n.nvlink_fabric)}</div>
       <div class="mini-gpu-dots">
         ${(n.gpus || []).map((g) => `<span class="mini-gpu-dot ${esc(g.health_state || "IdleFree")}" title="gpu-${esc(g.gpu_index)} ${esc(g.gpu_sku)} (${esc(g.health_state)}, SM ${esc(g.sm_util_pct)}%)"></span>`).join("")}
       </div>
@@ -3335,7 +3344,7 @@ function renderClusterTopology(topo) {
           <div class="topo-node-meta">
             <span>CPU ${esc(n.cpu_cores || "-")}c (${esc(n.cpu_util_pct)}%)</span>
             <span>RAM ${esc(n.memory_gib || "-")}G (${esc(n.ram_util_pct)}%)</span>
-            <span>${esc(ic.protocol || "Eth")} ${esc(ic.link_speed_gbps || 100)}G</span>
+            <span>${esc(fmtNicBadge(ic))}</span>
           </div>
           <div class="fabric-bar">
             <span>⚡ ${esc(n.nvlink_fabric || "PCIe")}</span>

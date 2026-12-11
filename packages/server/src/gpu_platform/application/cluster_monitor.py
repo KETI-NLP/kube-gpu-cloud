@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import asyncio
+import base64
+import ipaddress
 import json
 import math
 import os
@@ -25,6 +27,7 @@ from gpu_platform.application.state_store import MemoryStateStore, PlatformState
 _NS_CLUSTER_STATE = "v3_4_cluster_monitor_state"
 _NS_CLUSTER_HISTORY = "v3_4_cluster_monitor_history"
 _NS_NODE_HISTORY = "v4_5_cluster_node_history"
+_NS_NODE_PROBES = "v4_5_1_node_hardware_probes"
 _NS_CLUSTER_ALERTS = "v3_4_cluster_monitor_alerts"
 
 _SKU_HOURLY_MICROCREDITS: dict[str, int] = {
@@ -407,40 +410,121 @@ def poll_in_cluster_k8s_pods(*, namespace: str | None = None, timeout_s: float =
     return {"in_cluster": True, "ok": True, "pods_by_node": pods_by_node}
 
 
+def _extract_sa_namespace(token: str) -> str:
+    """Resolve current pod namespace from env, SA file, or JWT claim without external dependencies."""
+    env_ns = os.environ.get("POD_NAMESPACE", "").strip()
+    if env_ns:
+        return env_ns
+    ns_file = Path("/var/run/secrets/kubernetes.io/serviceaccount/namespace")
+    if ns_file.exists():
+        val = ns_file.read_text(encoding="utf-8").strip()
+        if val:
+            return val
+    try:
+        parts = token.split(".")
+        if len(parts) >= 2:
+            pad = "=" * (-len(parts[1]) % 4)
+            claims = json.loads(base64.urlsafe_b64decode(parts[1] + pad).decode("utf-8"))
+            ns = str(
+                claims.get("kubernetes.io/serviceaccount/namespace")
+                or (claims.get("kubernetes.io") or {}).get("namespace")
+                or ""
+            ).strip()
+            if ns:
+                return ns
+    except Exception:
+        pass
+    return ""
+
+
+def _load_in_cluster_node_probes(
+    host: str, port: str, token: str, ctx: ssl.SSLContext, *, timeout_s: float = 2.0
+) -> dict[str, dict[str, Any]]:
+    """Read real per-node hardware/network probes from ConfigMap `gpu-platform-node-probes` (Zero-Guesswork)."""
+    ns = _extract_sa_namespace(token)
+    if not ns:
+        return {}
+    cm_name = os.environ.get("GPU_PLATFORM_NODE_PROBES_CONFIGMAP", "gpu-platform-node-probes").strip()
+    if not cm_name:
+        return {}
+    try:
+        cm = json.loads(
+            _k8s_get_text(host, port, token, ctx, f"/api/v1/namespaces/{ns}/configmaps/{cm_name}", timeout_s=timeout_s)
+        )
+    except Exception:
+        return {}
+    out: dict[str, dict[str, Any]] = {}
+    for k, raw_val in dict(cm.get("data") or {}).items():
+        try:
+            rec = json.loads(str(raw_val))
+            if isinstance(rec, dict):
+                node_key = str(rec.get("node") or k).strip()
+                if node_key:
+                    out[node_key] = rec
+        except Exception:
+            continue
+    return out
+
+
+def _subnet_from_ip(ip_cidr: str) -> str:
+    """Normalize an IPv4 CIDR or bare IP into a /24 subnet label for L2/L3 switch grouping."""
+    s = str(ip_cidr or "").strip()
+    if not s:
+        return ""
+    try:
+        if "/" in s:
+            net = ipaddress.ip_interface(s).network
+            return str(net)
+        net = ipaddress.ip_network(f"{s}/24", strict=False)
+        return str(net)
+    except ValueError:
+        return ""
+
+
 def _infer_inter_node_fabric(gpu_sku: str, gpu_count: int, raw_interconnect: dict[str, Any] | None = None) -> dict[str, Any]:
-    """Infer or normalize Inter-Node fabric (InfiniBand NDR vs RoCEv2 vs Ethernet) and live throughput."""
+    """Normalize Inter-Node fabric strictly from observed probe/input data — NEVER fabricate fake IB or 10G/100G."""
     if isinstance(raw_interconnect, dict) and raw_interconnect.get("protocol"):
-        bw = float(raw_interconnect.get("link_speed_gbps", 100.0))
-        tx = round(float(raw_interconnect.get("tx_gbps", 0.0)), 1)
-        rx = round(float(raw_interconnect.get("rx_gbps", 0.0)), 1)
+        bw = float(raw_interconnect.get("link_speed_gbps", 0.0) or 0.0)
+        tx = round(float(raw_interconnect.get("tx_gbps", 0.0) or 0.0), 1)
+        rx = round(float(raw_interconnect.get("rx_gbps", 0.0) or 0.0), 1)
+        proto = str(raw_interconnect.get("protocol"))
+        proto_u = proto.upper()
+        is_rdma = bool(
+            raw_interconnect.get(
+                "rdma_enabled",
+                "INFINIBAND" in proto_u or "ROCE" in proto_u or "RDMA" in proto_u,
+            )
+        )
+        subnet = str(raw_interconnect.get("subnet_cidr") or "")
+        default_sw = (
+            "sw-ib-ndr-01"
+            if is_rdma
+            else (f"sw-eth-{subnet.replace('/', '_')}" if subnet else "sw-eth-lan-01")
+        )
         return {
-            "protocol": str(raw_interconnect.get("protocol")),
-            "switch_id": str(raw_interconnect.get("switch_id") or ("sw-ib-ndr-01" if "IB" in str(raw_interconnect.get("protocol")).upper() or "INFINIBAND" in str(raw_interconnect.get("protocol")).upper() else "sw-eth-spine-01")),
+            "protocol": proto,
+            "interface": str(raw_interconnect.get("interface") or ""),
+            "subnet_cidr": subnet,
+            "switch_id": str(raw_interconnect.get("switch_id") or default_sw),
+            "switch_name": str(raw_interconnect.get("switch_name") or ""),
             "link_speed_gbps": bw,
             "rails": int(raw_interconnect.get("rails", 4 if bw >= 400 else 1)),
-            "rdma_enabled": bool(raw_interconnect.get("rdma_enabled", bw >= 200)),
+            "rdma_enabled": is_rdma,
+            "observed": bool(raw_interconnect.get("observed", bw > 0)),
             "tx_gbps": tx,
             "rx_gbps": rx,
-            "util_pct": round(min(100.0, (max(tx, rx) / max(1.0, bw)) * 100.0), 1),
-        }
-    sku_u = gpu_sku.upper()
-    if gpu_count >= 4 and ("H100" in sku_u or "H200" in sku_u or "B200" in sku_u or "A100" in sku_u):
-        return {
-            "protocol": "InfiniBand NDR",
-            "switch_id": "sw-ib-ndr-01",
-            "link_speed_gbps": 400.0,
-            "rails": 4,
-            "rdma_enabled": True,
-            "tx_gbps": 0.0,
-            "rx_gbps": 0.0,
-            "util_pct": 0.0,
+            "util_pct": round(min(100.0, (max(tx, rx) / max(1.0, bw)) * 100.0), 1) if bw > 0 else 0.0,
         }
     return {
-        "protocol": "Ethernet",
-        "switch_id": "sw-eth-spine-01",
-        "link_speed_gbps": 100.0,
-        "rails": 2,
+        "protocol": "Ethernet (Unprobed)",
+        "interface": "",
+        "subnet_cidr": "",
+        "switch_id": "sw-eth-unprobed",
+        "switch_name": "Cluster LAN (NIC Speed Unprobed)",
+        "link_speed_gbps": 0.0,
+        "rails": 1,
         "rdma_enabled": False,
+        "observed": False,
         "tx_gbps": 0.0,
         "rx_gbps": 0.0,
         "util_pct": 0.0,
@@ -1093,6 +1177,9 @@ def poll_in_cluster_k8s_nodes(*, timeout_s: float = 3.5) -> dict[str, Any]:
     dcgm_by_slot = _scrape_in_cluster_dcgm(host, port, token, ctx, timeout_s=2.5)
     dcgm_active = len(dcgm_by_slot) > 0
 
+    # 6) Real Host-Network / Sysfs / nvidia-smi Node Probes from ConfigMap `gpu-platform-node-probes`
+    probes_by_node = _load_in_cluster_node_probes(host, port, token, ctx, timeout_s=2.0)
+
     parsed_nodes: list[dict[str, Any]] = []
     for item in list(data.get("items") or []):
         meta = item.get("metadata") or {}
@@ -1217,25 +1304,66 @@ def poll_in_cluster_k8s_nodes(*, timeout_s: float = 3.5) -> dict[str, Any]:
                     }
                 )
 
-        has_rdma = labels.get("feature.node.kubernetes.io/rdma.available") == "true"
-        interconnect = {
-            "protocol": "RDMA / RoCEv2" if has_rdma else "Ethernet LAN",
-            "switch_id": "sw-rdma-fabric-01" if has_rdma else "sw-eth-lan-01",
-            "link_speed_gbps": 200.0 if has_rdma else 10.0,
-            "rails": 1,
-            "rdma_enabled": has_rdma,
-            "tx_gbps": 0.0,
-            "rx_gbps": 0.0,
-        }
+        # Build Inter-Node fabric strictly from REAL host-network probe (ZERO guessing from NFD labels!)
+        node_probe = probes_by_node.get(node_name) or {}
+        probe_ic = node_probe.get("interconnect") if isinstance(node_probe.get("interconnect"), dict) else None
+        subnet_guess = _subnet_from_ip(internal_ip)
+        if probe_ic and probe_ic.get("protocol"):
+            sub = str(probe_ic.get("subnet_cidr") or subnet_guess)
+            is_rdma = bool(probe_ic.get("rdma_enabled", False))
+            bw_g = float(probe_ic.get("link_speed_gbps", 0.0) or 0.0)
+            iface = str(probe_ic.get("interface") or "")
+            interconnect = {
+                "protocol": str(probe_ic["protocol"]),
+                "interface": iface,
+                "subnet_cidr": sub,
+                "switch_id": str(
+                    probe_ic.get("switch_id")
+                    or ("sw-rdma-active-01" if is_rdma else f"sw-eth-{sub.replace('/', '_') or 'lan'}")
+                ),
+                "switch_name": str(
+                    probe_ic.get("switch_name")
+                    or (
+                        f"Active RDMA Switch ({probe_ic['protocol']})"
+                        if is_rdma
+                        else (f"Ethernet LAN ({sub})" if sub else "Ethernet LAN")
+                    )
+                ),
+                "link_speed_gbps": bw_g,
+                "rails": int(probe_ic.get("rails", 1)),
+                "rdma_enabled": is_rdma,
+                "observed": True,
+                "tx_gbps": float(probe_ic.get("tx_gbps", 0.0) or 0.0),
+                "rx_gbps": float(probe_ic.get("rx_gbps", 0.0) or 0.0),
+            }
+        else:
+            interconnect = {
+                "protocol": "Ethernet (Unprobed)",
+                "interface": "",
+                "subnet_cidr": subnet_guess,
+                "switch_id": f"sw-eth-{subnet_guess.replace('/', '_')}" if subnet_guess else "sw-eth-unprobed",
+                "switch_name": f"Ethernet LAN ({subnet_guess} · Unprobed)" if subnet_guess else "Cluster LAN (Unprobed)",
+                "link_speed_gbps": 0.0,
+                "rails": 1,
+                "rdma_enabled": False,
+                "observed": False,
+                "tx_gbps": 0.0,
+                "rx_gbps": 0.0,
+            }
+
         if not gpus_list:
             nv_label = "Control Plane / CPU-Only" if is_cp else "CPU-Only"
             intra_mode = "cpu_only"
-        elif any(d.get("addressing_mode") == "ATS" for d in dra_devs):
-            nv_label = "Blackwell Unified ATS"
-            intra_mode = "pcie_dual_socket"
+        elif len(gpus_list) == 1:
+            if any(d.get("addressing_mode") == "ATS" for d in dra_devs):
+                nv_label = "Single GPU · Unified Memory (ATS)"
+                intra_mode = "single_gpu_unified"
+            else:
+                nv_label = "Single GPU · PCIe Direct"
+                intra_mode = "single_gpu_pcie"
         else:
             nv_label = _infer_nvlink_fabric(gpus_list[0]["gpu_sku"], len(gpus_list))
-            intra_mode = "nvswitch_full_mesh" if len(gpus_list) >= 4 and "NVSWITCH" in nv_label.upper() else "pcie_dual_socket"
+            intra_mode = ""
 
         parsed_nodes.append(
             {
@@ -1250,6 +1378,8 @@ def poll_in_cluster_k8s_nodes(*, timeout_s: float = 3.5) -> dict[str, Any]:
                 "internal_ip": internal_ip,
                 "nvlink_fabric": nv_label,
                 "intra_mode": intra_mode,
+                "observed_topo_matrix": node_probe.get("topo_matrix") if node_probe.get("observed") else None,
+                "nic_affinity": node_probe.get("nic_affinity") or {},
                 "interconnect": interconnect,
                 "cpu_util_pct": cpu_pct,
                 "ram_util_pct": ram_pct,
@@ -1814,6 +1944,30 @@ class ClusterMonitorManager:
             "current_node": cur_node,
         }
 
+    def save_node_probe(self, *, tenant_id: str, node: str, probe: dict[str, Any]) -> dict[str, Any]:
+        """Persist observed sysfs NIC / active IB port / nvidia-smi topo -m probe for a node."""
+        n_name = str(node or probe.get("node") or "").strip()
+        if not n_name:
+            raise ValueError("node name is required")
+        rec = {
+            "node": n_name,
+            "tenant_id": tenant_id,
+            "interconnect": probe.get("interconnect"),
+            "topo_matrix": probe.get("topo_matrix") or [],
+            "nic_affinity": probe.get("nic_affinity") or {},
+            "gpu_specs": probe.get("gpu_specs") or [],
+            "observed": True,
+            "probed_at": datetime.now(UTC).isoformat(),
+        }
+        with self._lock:
+            self._store.put(_NS_NODE_PROBES, f"{tenant_id}::{n_name}", rec, tenant_id=tenant_id)
+        return rec
+
+    def list_node_probes(self, tenant_id: str) -> list[dict[str, Any]]:
+        rows = self._store.list(_NS_NODE_PROBES, tenant_id=tenant_id)
+        rows.sort(key=lambda r: str(r.get("node", "")))
+        return rows
+
     def list_events(self, tenant_id: str) -> list[dict[str, Any]]:
         return list(self.get_raw_state(tenant_id).get("events") or [])
 
@@ -1868,6 +2022,22 @@ class ClusterMonitorManager:
                 # Real K8s nodes are authoritative when running live inside a cluster!
                 node_by_name = {str(kn["node"]): dict(kn) for kn in list(polled["nodes"])}
                 source = "k8s_dra_dcgm_live" if polled.get("dcgm_live") else "k8s_live"
+
+        # Merge any direct host probes persisted via POST /api/v1/cluster-monitor/nodes/probe
+        saved_probes = {
+            str(p.get("node", "")): p
+            for p in self._store.list(_NS_NODE_PROBES, tenant_id=tenant_id)
+            if p.get("node")
+        }
+        for n_name, p_rec in saved_probes.items():
+            if n_name in node_by_name:
+                cur_ic = node_by_name[n_name].get("interconnect") or {}
+                if not cur_ic.get("observed") and isinstance(p_rec.get("interconnect"), dict):
+                    node_by_name[n_name]["interconnect"] = dict(p_rec["interconnect"])
+                if not node_by_name[n_name].get("observed_topo_matrix") and p_rec.get("topo_matrix"):
+                    node_by_name[n_name]["observed_topo_matrix"] = p_rec["topo_matrix"]
+                if not node_by_name[n_name].get("nic_affinity") and p_rec.get("nic_affinity"):
+                    node_by_name[n_name]["nic_affinity"] = p_rec["nic_affinity"]
 
         # Merge active Smart GPU Allocator reservations onto exact (node, gpu_index) slots
         active_allocs: list[dict[str, Any]] = []
@@ -1973,24 +2143,39 @@ class ClusterMonitorManager:
             z["total_gpus"] += gpu_cnt
             z["allocated_gpus"] += alloc_cnt
 
-        # Build Inter-Node Spine/Leaf Switch & Link Graph
+        # Build Inter-Node Spine/Leaf Switch & Link Graph (honest: IB/RDMA only if observed!)
         switches_map: dict[str, dict[str, Any]] = {}
         inter_links: list[dict[str, Any]] = []
         for n_out in all_nodes_out:
             ic = n_out["interconnect"]
-            sw_id = str(ic.get("switch_id") or "sw-eth-spine-01")
+            sw_id = str(ic.get("switch_id") or "sw-eth-lan-01")
             is_ib = bool(ic.get("rdma_enabled")) or "INFINIBAND" in str(ic.get("protocol", "")).upper()
             if sw_id not in switches_map:
+                subnet = str(ic.get("subnet_cidr") or "")
+                sw_name = str(ic.get("switch_name") or "").strip()
+                if not sw_name:
+                    if is_ib:
+                        sw_name = f"InfiniBand / RDMA Switch ({ic['protocol']})"
+                    elif subnet:
+                        sw_name = f"Ethernet LAN ({subnet})"
+                    elif not ic.get("observed", True) or float(ic.get("link_speed_gbps", 0.0)) <= 0:
+                        sw_name = "Ethernet LAN (Speed Unprobed)"
+                    else:
+                        sw_name = "Ethernet Data Switch"
                 switches_map[sw_id] = {
                     "id": sw_id,
-                    "name": "InfiniBand NDR Spine Switch" if is_ib else "Ethernet Data Spine Switch",
+                    "name": sw_name,
                     "protocol": ic["protocol"],
                     "max_port_gbps": ic["link_speed_gbps"],
                     "rdma_enabled": is_ib,
+                    "observed": bool(ic.get("observed", True)),
                     "connected_nodes": 0,
                     "total_tx_gbps": 0.0,
                     "total_rx_gbps": 0.0,
                 }
+            switches_map[sw_id]["max_port_gbps"] = max(
+                float(switches_map[sw_id]["max_port_gbps"]), float(ic.get("link_speed_gbps", 0.0))
+            )
             switches_map[sw_id]["connected_nodes"] += 1
             switches_map[sw_id]["total_tx_gbps"] = round(
                 switches_map[sw_id]["total_tx_gbps"] + float(ic.get("tx_gbps", 0.0)), 1
@@ -2004,9 +2189,12 @@ class ClusterMonitorManager:
                     "source": sw_id,
                     "target": n_out["node"],
                     "protocol": ic["protocol"],
+                    "interface": ic.get("interface", ""),
+                    "subnet_cidr": ic.get("subnet_cidr", ""),
                     "bandwidth_gbps": ic["link_speed_gbps"],
                     "rails": ic["rails"],
                     "rdma_enabled": ic["rdma_enabled"],
+                    "observed": bool(ic.get("observed", True)),
                     "tx_gbps": ic["tx_gbps"],
                     "rx_gbps": ic["rx_gbps"],
                     "util_pct": ic["util_pct"],
@@ -2582,5 +2770,41 @@ def register_cluster_monitor_routes(
         win_limits = {"15m": 30, "1h": 90, "6h": 180, "24h": 240}
         lim = win_limits.get(window.strip().lower(), 90)
         return mgr.node_history(tid, node_name, limit=lim, gpu_index=gpu_index)
+
+    @app.post("/api/v1/cluster-monitor/nodes/probe", include_in_schema=False)
+    async def cluster_monitor_save_node_probe_route(
+        request: Request,
+        authorization: str | None = Header(default=None),
+    ):
+        tid, _owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="ops:admin",
+        )
+        body = await request.json()
+        node_name = str(body.get("node") or body.get("hostname") or "").strip()
+        try:
+            rec = mgr.save_node_probe(tenant_id=tid, node=node_name, probe=body)
+        except ValueError as exc:
+            return JSONResponse(status_code=400, content={"error": {"code": "BadRequest", "message": str(exc)}})
+        return JSONResponse(status_code=201, content=rec)
+
+    @app.get("/api/v1/cluster-monitor/nodes/probes", include_in_schema=False)
+    def cluster_monitor_list_node_probes_route(
+        authorization: str | None = Header(default=None),
+    ):
+        tid, _owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="monitoring:read",
+        )
+        items = mgr.list_node_probes(tid)
+        return {"items": items, "count": len(items)}
 
     return mgr

@@ -564,15 +564,18 @@ def _score_candidate(
     elif same_node and need_nvlink:
         topo_score = 52.0
     else:
-        # Multi-node placement: reward real RDMA / InfiniBand / high-speed links
+        # Multi-node placement: reward real RDMA / InfiniBand; realistically penalize 1 GbE LAN!
         if inter_node_rdma and inter_node_gbps >= 400.0:
             topo_score = 84.0 if not need_nvlink else 74.0
         elif inter_node_rdma and inter_node_gbps >= 100.0:
             topo_score = 76.0 if not need_nvlink else 64.0
         elif inter_node_gbps >= 100.0:
             topo_score = 58.0 if not need_nvlink else 46.0
+        elif inter_node_gbps >= 10.0:
+            topo_score = 44.0 if not need_nvlink else 32.0
         else:
-            topo_score = 44.0 if not need_nvlink else 30.0
+            # 1 GbE LAN or unprobed link: strong bottleneck for cross-node AllReduce
+            topo_score = 28.0 if not need_nvlink else 18.0
 
     # 4. Health & Thermal Headroom (cooler GPUs score higher)
     if avg_temp_c <= 0.0:
@@ -739,8 +742,8 @@ class SmartGpuAllocatorManager:
                     "numa_node": g.get("numa_node"),
                     "addressing_mode": str(g.get("addressing_mode") or ""),
                     "rdma_enabled": bool(node_ic.get("rdma_enabled", False)),
-                    "link_speed_gbps": float(node_ic.get("link_speed_gbps", 10.0) or 10.0),
-                    "interconnect_protocol": str(node_ic.get("protocol") or "Ethernet"),
+                    "link_speed_gbps": float(node_ic.get("link_speed_gbps", 0.0) or 0.0),
+                    "interconnect_protocol": str(node_ic.get("protocol") or "Ethernet (Unprobed)"),
                 }
                 healthy_free_on_node.append(entry)
                 free_gpus_flat.append(entry)
@@ -879,9 +882,10 @@ class SmartGpuAllocatorManager:
                                 topology_evidence={
                                     "intra_link_code": gang_min_link,
                                     "discovery_source": node_topo_src,
-                                    "interconnect_protocol": str(node_ic_meta.get("protocol") or "Ethernet"),
-                                    "link_speed_gbps": float(node_ic_meta.get("link_speed_gbps", 10.0) or 10.0),
+                                    "interconnect_protocol": str(node_ic_meta.get("protocol") or "Ethernet (Unprobed)"),
+                                    "link_speed_gbps": float(node_ic_meta.get("link_speed_gbps", 0.0) or 0.0),
                                     "rdma_enabled": bool(node_ic_meta.get("rdma_enabled", False)),
+                                    "network_observed": bool(node_ic_meta.get("observed", False)),
                                     "pcie_roots": sorted({str(x.get("pcie_root")) for x in chosen_list if x.get("pcie_root")}),
                                     "numa_nodes": sorted({int(x["numa_node"]) for x in chosen_list if x.get("numa_node") is not None}),
                                 },

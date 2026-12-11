@@ -2,5 +2,5 @@ apiVersion: v2
 name: gpu-platform
 description: Universal cluster-agnostic Helm chart for the Shared GPU Platform control plane, workers, database, and network policies.
 type: application
-version: 4.5.0
-appVersion: "4.5.0"
+version: 4.5.1
+appVersion: "4.5.1"

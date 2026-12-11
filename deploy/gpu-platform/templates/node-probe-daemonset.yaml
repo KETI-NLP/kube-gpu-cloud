@@ -1,0 +1,160 @@
+{{- if .Values.nodeProbe.enabled }}
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ include "gpu-platform.fullname" . }}-node-probe
+  namespace: {{ .Values.nodeProbe.namespace | default .Release.Namespace }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Values.nodeProbe.configMapName | default "gpu-platform-node-probes" }}
+  namespace: {{ .Release.Namespace }}
+data: {}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: {{ include "gpu-platform.fullname" . }}-node-probe-writer
+  namespace: {{ .Release.Namespace }}
+rules:
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    resourceNames: ["{{ .Values.nodeProbe.configMapName | default "gpu-platform-node-probes" }}"]
+    verbs: ["get", "patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: {{ include "gpu-platform.fullname" . }}-node-probe-writer
+  namespace: {{ .Release.Namespace }}
+subjects:
+  - kind: ServiceAccount
+    name: {{ include "gpu-platform.fullname" . }}-node-probe
+    namespace: {{ .Values.nodeProbe.namespace | default .Release.Namespace }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: {{ include "gpu-platform.fullname" . }}-node-probe-writer
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: {{ include "gpu-platform.fullname" . }}-node-probe
+  namespace: {{ .Values.nodeProbe.namespace | default .Release.Namespace }}
+  labels:
+    app.kubernetes.io/component: node-probe
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: node-probe
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/component: node-probe
+    spec:
+      serviceAccountName: {{ include "gpu-platform.fullname" . }}-node-probe
+      hostNetwork: true
+      tolerations:
+        - operator: Exists
+      containers:
+        - name: probe
+          image: {{ .Values.nodeProbe.image | default "curlimages/curl:8.11.1" }}
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          env:
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
+            - name: TARGET_NAMESPACE
+              value: {{ .Release.Namespace | quote }}
+            - name: PROBE_CM_NAME
+              value: {{ .Values.nodeProbe.configMapName | default "gpu-platform-node-probes" | quote }}
+            - name: PROBE_INTERVAL_S
+              value: {{ .Values.nodeProbe.intervalSeconds | default 60 | quote }}
+          command:
+            - /bin/sh
+            - -c
+            - |
+              set -u
+              TOKEN_PATH="/var/run/secrets/kubernetes.io/serviceaccount/token"
+              CA_PATH="/var/run/secrets/kubernetes.io/serviceaccount/ca.crt"
+              API_URL="https://${KUBERNETES_SERVICE_HOST}:${KUBERNETES_SERVICE_PORT}/api/v1/namespaces/${TARGET_NAMESPACE}/configmaps/${PROBE_CM_NAME}"
+              while true; do
+                IB_PORTS=0
+                IB_MAX_GBPS=0
+                IB_IFACE=""
+                IB_LAYER="InfiniBand"
+                if [ -d /sys/class/infiniband ]; then
+                  for p in /sys/class/infiniband/*/ports/*; do
+                    [ -d "$p" ] || continue
+                    ST=$(cat "$p/state" 2>/dev/null || true)
+                    PH=$(cat "$p/phys_state" 2>/dev/null || true)
+                    case "$ST" in *ACTIVE*) ;; *) continue ;; esac
+                    case "$PH" in *LinkUp*) ;; *) continue ;; esac
+                    RT=$(cat "$p/rate" 2>/dev/null | cut -d' ' -f1 | cut -d'.' -f1)
+                    if [ -n "$RT" ] && [ "$RT" -gt 0 ] 2>/dev/null; then
+                      IB_PORTS=$((IB_PORTS + 1))
+                      if [ "$RT" -gt "$IB_MAX_GBPS" ]; then
+                        IB_MAX_GBPS="$RT"
+                        IB_IFACE=$(basename "$(dirname "$(dirname "$p")")")
+                        LY=$(cat "$p/link_layer" 2>/dev/null || true)
+                        [ -n "$LY" ] && IB_LAYER="$LY"
+                      fi
+                    fi
+                  done
+                fi
+
+                ETH_MAX_MBPS=0
+                ETH_IFACE=""
+                for d in /sys/class/net/*; do
+                  [ -d "$d" ] || continue
+                  N=$(basename "$d")
+                  case "$N" in lo|cali*|veth*|flannel*|vxlan*|cni*|docker*|br-*|virbr*) continue ;; esac
+                  OP=$(cat "$d/operstate" 2>/dev/null || true)
+                  [ "$OP" = "up" ] || continue
+                  CA=$(cat "$d/carrier" 2>/dev/null || echo "1")
+                  [ "$CA" = "1" ] || continue
+                  SP=$(cat "$d/speed" 2>/dev/null || echo "0")
+                  if [ "$SP" -gt "$ETH_MAX_MBPS" ] 2>/dev/null; then
+                    ETH_MAX_MBPS="$SP"
+                    ETH_IFACE="$N"
+                  fi
+                done
+
+                NOW=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+                if [ "$IB_PORTS" -gt 0 ] && [ "$IB_MAX_GBPS" -gt 0 ]; then
+                  PROTO="InfiniBand"
+                  case "$IB_LAYER" in *Ethernet*|*ETH*) PROTO="RoCEv2 RDMA" ;; esac
+                  REC="{\"node\":\"${NODE_NAME}\",\"probed_at\":\"${NOW}\",\"interconnect\":{\"protocol\":\"${PROTO}\",\"interface\":\"${IB_IFACE}\",\"link_speed_gbps\":${IB_MAX_GBPS},\"rails\":${IB_PORTS},\"rdma_enabled\":true,\"observed\":true}}"
+                elif [ "$ETH_MAX_MBPS" -gt 0 ]; then
+                  GBPS=$(awk -v m="$ETH_MAX_MBPS" 'BEGIN{printf "%.2f", m/1000.0}' 2>/dev/null || echo "$((ETH_MAX_MBPS / 1000))")
+                  REC="{\"node\":\"${NODE_NAME}\",\"probed_at\":\"${NOW}\",\"interconnect\":{\"protocol\":\"Ethernet\",\"interface\":\"${ETH_IFACE}\",\"link_speed_gbps\":${GBPS},\"rails\":1,\"rdma_enabled\":false,\"observed\":true}}"
+                else
+                  REC="{\"node\":\"${NODE_NAME}\",\"probed_at\":\"${NOW}\",\"interconnect\":{\"protocol\":\"Ethernet (Unprobed)\",\"interface\":\"\",\"link_speed_gbps\":0,\"rails\":1,\"rdma_enabled\":false,\"observed\":false}}"
+                fi
+
+                ESC_REC=$(printf '%s' "$REC" | sed 's/\\/\\\\/g; s/"/\\"/g')
+                PATCH="{\"data\":{\"${NODE_NAME}\":\"${ESC_REC}\"}}"
+                TOK=$(cat "$TOKEN_PATH")
+                curl -sS --fail --cacert "$CA_PATH" \
+                  -X PATCH \
+                  -H "Authorization: Bearer ${TOK}" \
+                  -H "Content-Type: application/strategic-merge-patch+json" \
+                  -d "$PATCH" \
+                  "$API_URL" >/dev/null 2>&1 || true
+                sleep "${PROBE_INTERVAL_S}"
+              done
+          resources:
+            requests:
+              cpu: 5m
+              memory: 16Mi
+            limits:
+              cpu: 50m
+              memory: 64Mi
+{{- end }}

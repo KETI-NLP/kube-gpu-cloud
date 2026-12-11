@@ -23,69 +23,105 @@ from gpu_platform.application.cluster_monitor import (
 )
 
 
-def probe_local_gpu_topology() -> dict[str, Any]:
-    """Probe real local host GPU interconnect (`nvidia-smi topo -m`) and NIC/RDMA speeds from sysfs."""
-    topo: dict[str, Any] = {"observed": False, "topo_matrix": [], "nic_affinity": {}}
-    try:
-        proc = subprocess.run(
-            ["nvidia-smi", "topo", "-m"],
-            capture_output=True,
-            text=True,
-            timeout=5.0,
-            check=False,
-        )
-        if proc.returncode == 0 and proc.stdout.strip():
-            topo = parse_nvidia_smi_topo_matrix(proc.stdout)
-    except Exception:
-        pass
+def probe_local_gpu_topology(
+    *,
+    sys_net_root: Path | None = None,
+    sys_ib_root: Path | None = None,
+    run_nvidia_smi: bool = True,
+) -> dict[str, Any]:
+    """Probe real local host GPU interconnect (`nvidia-smi topo -m`) and ACTIVE NIC/RDMA speeds from sysfs.
 
-    # Probe real InfiniBand / RoCE RDMA port rates from /sys/class/infiniband
+    Strictly requires:
+      - InfiniBand / RoCE RDMA ports: `state` contains `ACTIVE` AND `phys_state` contains `LinkUp`
+      - Ethernet NICs: `operstate == "up"`, `carrier == "1"`, and `speed > 0`
+    """
+    topo: dict[str, Any] = {"observed": False, "topo_matrix": [], "nic_affinity": {}}
+    if run_nvidia_smi:
+        try:
+            proc = subprocess.run(
+                ["nvidia-smi", "topo", "-m"],
+                capture_output=True,
+                text=True,
+                timeout=5.0,
+                check=False,
+            )
+            if proc.returncode == 0 and proc.stdout.strip():
+                topo = parse_nvidia_smi_topo_matrix(proc.stdout)
+        except Exception:
+            pass
+
+    # 1) Probe ONLY physically ACTIVE + LinkUp InfiniBand / RoCE RDMA ports
     ib_gbps = 0.0
     ib_ports = 0
-    ib_root = Path("/sys/class/infiniband")
+    ib_layer = "InfiniBand"
+    ib_iface = ""
+    ib_root = sys_ib_root if sys_ib_root is not None else Path("/sys/class/infiniband")
     if ib_root.exists():
-        for rate_file in ib_root.glob("*/ports/*/rate"):
+        for port_dir in sorted(ib_root.glob("*/ports/*")):
             try:
-                raw = rate_file.read_text(encoding="utf-8", errors="ignore").strip()
-                # e.g. "200 Gb/sec (4X HDR)" or "400 Gb/sec (4X NDR)"
-                val = float(raw.split()[0])
+                state_txt = (port_dir / "state").read_text(encoding="utf-8", errors="ignore").strip().upper()
+                phys_txt = (port_dir / "phys_state").read_text(encoding="utf-8", errors="ignore").strip().upper()
+                if "ACTIVE" not in state_txt or "LINKUP" not in phys_txt:
+                    continue
+                rate_raw = (port_dir / "rate").read_text(encoding="utf-8", errors="ignore").strip()
+                val = float(rate_raw.split()[0])
                 if val > 0:
                     ib_gbps = max(ib_gbps, val)
                     ib_ports += 1
+                    ib_iface = port_dir.parent.parent.name
+                    layer_file = port_dir / "link_layer"
+                    if layer_file.exists():
+                        ly = layer_file.read_text(encoding="utf-8", errors="ignore").strip()
+                        if ly:
+                            ib_layer = ly
             except Exception:
                 continue
 
-    # Probe real Ethernet NIC speeds from /sys/class/net/*/speed (in Mbps -> Gbps)
+    # 2) Probe ONLY physically UP + carrier=1 Ethernet NICs from /sys/class/net
     eth_gbps = 0.0
-    net_root = Path("/sys/class/net")
+    eth_iface = ""
+    net_root = sys_net_root if sys_net_root is not None else Path("/sys/class/net")
     if net_root.exists():
-        for dev in net_root.iterdir():
-            if dev.name in {"lo"} or dev.name.startswith(("veth", "cali", "flannel", "cni", "docker", "br-")):
+        for dev in sorted(net_root.iterdir()):
+            if dev.name in {"lo"} or dev.name.startswith(
+                ("veth", "cali", "flannel", "vxlan", "cni", "docker", "br-", "virbr")
+            ):
                 continue
             try:
-                oper = (dev / "operstate").read_text(encoding="utf-8", errors="ignore").strip()
+                oper = (dev / "operstate").read_text(encoding="utf-8", errors="ignore").strip().lower()
                 if oper != "up":
+                    continue
+                carrier_f = dev / "carrier"
+                if carrier_f.exists() and carrier_f.read_text(encoding="utf-8", errors="ignore").strip() != "1":
                     continue
                 spd_mbps = int((dev / "speed").read_text(encoding="utf-8", errors="ignore").strip())
                 if spd_mbps > 0:
-                    eth_gbps = max(eth_gbps, round(spd_mbps / 1000.0, 1))
+                    g = round(spd_mbps / 1000.0, 2)
+                    if g > eth_gbps:
+                        eth_gbps = g
+                        eth_iface = dev.name
             except Exception:
                 continue
 
     interconnect = None
-    if ib_gbps > 0:
+    if ib_ports > 0 and ib_gbps > 0:
+        proto = "InfiniBand" if "INFINIBAND" in ib_layer.upper() else "RoCEv2 RDMA"
         interconnect = {
-            "protocol": "InfiniBand / RDMA" if ib_gbps >= 200 else "RoCEv2 RDMA",
+            "protocol": proto,
+            "interface": ib_iface,
             "link_speed_gbps": ib_gbps,
-            "rails": max(1, ib_ports),
+            "rails": ib_ports,
             "rdma_enabled": True,
+            "observed": True,
         }
     elif eth_gbps > 0:
         interconnect = {
             "protocol": "Ethernet",
+            "interface": eth_iface,
             "link_speed_gbps": eth_gbps,
             "rails": 1,
             "rdma_enabled": False,
+            "observed": True,
         }
 
     return {
