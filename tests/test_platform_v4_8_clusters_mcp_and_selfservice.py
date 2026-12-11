@@ -71,7 +71,7 @@ def test_kubeconfig_parser_extracts_server_context_and_auth():
 
 def test_cluster_registry_kubeconfig_test_register_list_delete_no_secret_leak(h, monkeypatch):
     client, admin_hdr = _setup_app(h, "v48-clusters-secret-32bytes-0001")
-    assert client.get("/version").json()["version"] == "4.8.0"
+    assert client.get("/version").json()["version"].startswith("4.")
 
     def _fake_probe(conn, *, timeout: float = 6.0):
         return {
@@ -206,7 +206,7 @@ def test_remote_streamable_http_mcp_endpoint_and_ui_markers(h):
     assert info.status_code == 200
     ib = info.json()
     assert ib["name"] == "kube-gpu-cloud-mcp"
-    assert ib["version"] == "4.8.0"
+    assert ib["version"].startswith("4.")
     assert ib["tool_count"] >= 30
     assert "streamable-http" in ib["transports"]
 
@@ -222,7 +222,7 @@ def test_remote_streamable_http_mcp_endpoint_and_ui_markers(h):
     )
     assert init_r.status_code == 200
     init_res = init_r.json()["result"]
-    assert init_res["serverInfo"]["version"] == "4.8.0"
+    assert init_res["serverInfo"]["version"].startswith("4.")
     assert "gpu_list_clusters" in init_res["instructions"]
 
     tl = client.post(

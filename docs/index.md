@@ -1,7 +1,9 @@
 # Kube GPU Cloud 문서 포털
 
-**Kube GPU Cloud** (`KETI-NLP/kube-gpu-cloud`, `v4.8.0`) 공식 문서에 오신 것을 환영합니다.  
+**Kube GPU Cloud** (`KETI-NLP/kube-gpu-cloud`, `v4.9.0`) 공식 문서에 오신 것을 환영합니다.  
 역할에 맞는 가이드를 선택해 시작하세요.
+
+- **NEW (`v4.9.0` Role-Aware Admin/User Lifecycle UX & Self-Service Account Security)**: [역할 인식 사이드바(일반 유저 관리자 메뉴 자동 숨김)·Admin Day-0 vs Researcher Day-1 맞춤 대시보드, 본인 비밀번호 변경(`POST /api/v1/auth/change-password`) & 내 계정 모달, 관리자 임시 비밀번호 자동 생성·1-Click 웰컴 초대장 복사, `Connect AI Agent` 내 본인 MCP 키 관리(회전/폐기) 및 한/영 `i18n`·`⌘K` 완비](releases/v4.9.0.md)
 
 - **NEW (`v4.8.0` Kubeconfig Cluster Registry, Self-Service Keys & Remote HTTP `/mcp`)**: [UI/API/CLI `kubeconfig` 멀티클러스터 등록·암호화 저장·연결 테스트(`/api/v1/clusters/*`), 일반 유저 권한 범위 내 셀프서비스 개인 API 키 발급, 서버 내장 원격 Streamable HTTP MCP(`POST /mcp`·`GET /mcp/info`) 및 AI 에이전트 원클릭 연결 허브(`Connect AI Agent`)](releases/v4.8.0.md)
 

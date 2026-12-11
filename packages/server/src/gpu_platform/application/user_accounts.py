@@ -413,6 +413,34 @@ class UserAccountManager:
         )
         return {"user": _public_user(rec), "sessions_revoked": revoked}
 
+    def change_own_password(
+        self,
+        *,
+        tenant_id: str,
+        user_id: str,
+        current_password: str,
+        new_password: str,
+    ) -> dict[str, Any]:
+        """Allow any authenticated local user to change their own password after verifying current_password."""
+        if len(new_password) < 8:
+            raise ValueError("new_password must be at least 8 characters")
+        if current_password == new_password:
+            raise ValueError("new_password must be different from current_password")
+        with self._lock:
+            rec = self._store.get(_NS_USERS, user_id)
+            if rec is None or rec.get("tenant_id") != tenant_id:
+                raise KeyError(f"User '{user_id}' not found")
+            if not _verify_password(
+                current_password, str(rec["password_salt"]), str(rec["password_hash"])
+            ):
+                raise PermissionError("Current password is incorrect")
+            salt_b64, hash_b64 = _hash_password(new_password)
+            rec["password_salt"] = salt_b64
+            rec["password_hash"] = hash_b64
+            rec["updated_at"] = datetime.now(UTC).isoformat()
+            self._store.put(_NS_USERS, user_id, rec, tenant_id=tenant_id)
+        return {"changed": True, "user": _public_user(rec)}
+
     def delete_user(
         self, *, tenant_id: str, user_id: str, actor_owner: str = "", api_key_store=None
     ) -> bool:
@@ -513,6 +541,59 @@ def register_user_account_routes(
             api_key_store=getattr(app.state, "api_key_store", None),
         )
         return {"logged_out": True, "session_revoked": revoked}
+
+    @app.post("/api/v1/auth/change-password", include_in_schema=False)
+    async def change_own_password_route(
+        request: Request, authorization: str | None = Header(default=None)
+    ):
+        """Self-service password change for any logged-in local user (Admin or Researcher)."""
+        tid, _owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="monitoring:read",
+        )
+        raw = (
+            authorization[7:].strip()
+            if authorization and authorization.startswith("Bearer ")
+            else ""
+        )
+        user_prof = (
+            mgr.lookup_session_user(raw_token=raw, tenant_id=tid)
+            if raw.startswith("gp_sk_")
+            else None
+        )
+        if user_prof is None:
+            return JSONResponse(
+                {
+                    "error": {
+                        "code": "LocalSessionRequired",
+                        "message": "Password change is only available for logged-in local user accounts.",
+                    }
+                },
+                status_code=400,
+            )
+        try:
+            body = await request.json()
+            res = mgr.change_own_password(
+                tenant_id=tid,
+                user_id=str(user_prof["id"]),
+                current_password=str(body.get("current_password", "")),
+                new_password=str(body.get("new_password", "")),
+            )
+        except PermissionError as exc:
+            return JSONResponse(
+                {"error": {"code": "InvalidCurrentPassword", "message": str(exc)}},
+                status_code=401,
+            )
+        except (ValueError, KeyError, TypeError) as exc:
+            return JSONResponse(
+                {"error": {"code": "InvalidInput", "message": str(exc)}},
+                status_code=422,
+            )
+        return JSONResponse(res)
 
     @app.get("/api/v1/auth/me", include_in_schema=False)
     def auth_me_route(authorization: str | None = Header(default=None)):

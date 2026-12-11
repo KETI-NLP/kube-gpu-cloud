@@ -796,12 +796,13 @@ DASHBOARD_HTML = """<!DOCTYPE html>
     </nav>
 
     <div class="sidebar-footer">
-      <div class="user-box">
+      <div class="user-box" id="openAccountModalBtn" style="cursor:pointer;padding:6px;border-radius:8px;transition:background .15s;" title="My Account &amp; Change Password">
         <div class="avatar" id="userAvatar">?</div>
         <div class="user-meta">
           <div class="user-name" id="sidebarUserName">Not Signed In</div>
           <div class="user-role" id="sidebarUserRole">Guest (Read-Only)</div>
         </div>
+        <span style="font-size:13px;color:var(--muted);" title="Account Settings">⚙</span>
       </div>
       <div style="display:flex;gap:6px;margin-top:8px;">
         <button id="sidebarLoginBtn" class="secondary" style="flex:1;padding:5px 8px;font-size:12px;">Sign In</button>
@@ -848,6 +849,15 @@ DASHBOARD_HTML = """<!DOCTYPE html>
             <button type="button" class="infra-pill" data-jump="topology">🌐 Fabric: <strong id="ovInfNet">-</strong></button>
           </div>
           <span class="mono" style="font-size:11px;color:var(--muted);" id="ovInfSource">Live K8s Telemetry</span>
+        </div>
+
+        <!-- v4.9.0 Role-Aware Welcome Persona Banner (Admin Day-0 vs Researcher Day-1) -->
+        <div id="personaBanner" class="verdict-banner allow" style="display:none;margin-bottom:14px;">
+          <div>
+            <strong id="personaBannerTitle">Welcome to Kube GPU Cloud</strong>
+            <div id="personaBannerSub" style="font-size:12px;margin-top:2px;">Role-tailored workspace ready.</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;" id="personaBannerActions"></div>
         </div>
 
         <!-- v4.4.0 Interactive Quickstart Onboarding Checklist -->
@@ -1738,6 +1748,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
             <input id="newUserDisplayName" type="text" placeholder="Display Name" style="width:140px;" />
             <input id="newUserEmail" type="email" placeholder="alice@org.internal" style="width:170px;" />
             <div class="pw-wrap" style="width:170px;"><input id="newUserPassword" type="password" placeholder="Password (>= 8 chars)" /><button type="button" class="pw-eye" data-toggle-pw="newUserPassword" title="Show/Hide Password">👁</button></div>
+            <button type="button" id="genUserPwBtn" class="secondary" title="Generate a strong temporary password">🎲 Gen PW</button>
             <select id="newUserRole">
               <option value="Researcher">Researcher</option>
               <option value="SeniorResearcher">SeniorResearcher</option>
@@ -1750,6 +1761,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
             <input id="newUserTeam" type="text" value="nlp-core" placeholder="Team ID" style="width:110px;" />
             <button id="createUserBtn">+ Create User</button>
           </div>
+          <div id="userWelcomeInviteCard" class="visual-area" style="margin-bottom:10px;"></div>
           <table>
             <thead><tr><th>User</th><th>Email</th><th>Role</th><th>Team</th><th>Status</th><th>Last Login</th><th>Actions</th></tr></thead>
             <tbody id="usersBody"><tr><td colspan="7" style="color:var(--muted);">Sign in as an admin and click "Refresh Directory" to manage users.</td></tr></tbody>
@@ -1954,6 +1966,16 @@ DASHBOARD_HTML = """<!DOCTYPE html>
             <button id="createMcpKeyBtn">🔑 Generate Agent API Key</button>
           </div>
           <div id="mcpIssuedKeyBanner" class="visual-area"></div>
+          <div style="margin-top:12px;" id="myMcpKeysSection">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong style="font-size:12.5px;">My Active Personal API Keys</strong>
+              <button type="button" id="refreshMyKeysBtn" class="secondary" style="padding:3px 8px;font-size:11px;">↻ Refresh My Keys</button>
+            </div>
+            <table>
+              <thead><tr><th>Name</th><th>Prefix</th><th>Scopes</th><th>Expires</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody id="myMcpKeysBody"><tr><td colspan="6" style="color:var(--muted);">Sign in to view and manage your personal AI Agent API keys.</td></tr></tbody>
+            </table>
+          </div>
         </section>
 
         <section class="panel" id="mcpConfigSection">
@@ -2043,6 +2065,30 @@ DASHBOARD_HTML = """<!DOCTYPE html>
     </div>
   </aside>
 
+</div>
+
+<!-- My Account, Role Scopes & Self-Service Password Change Modal (v4.9.0) -->
+<div class="modal-overlay" id="accountModal">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <div class="brand"><div class="brand-mark">👤</div><span>My Account &amp; Security</span></div>
+      <button id="closeAccountModalBtn" class="ghost" title="Close">✕</button>
+    </div>
+    <div id="accountProfileSummary" style="padding:10px 12px;border-radius:9px;background:var(--bg);border:1px solid var(--border);margin-bottom:12px;font-size:12.5px;">
+      Sign in to inspect your account, role, and permitted scopes.
+    </div>
+    <div id="accountChangePwForm">
+      <strong style="font-size:13px;display:block;margin-bottom:8px;">🔐 Change My Password</strong>
+      <div class="field"><label>Current Password</label><div class="pw-wrap"><input id="chgCurPw" type="password" placeholder="Current password" autocomplete="current-password" /><button type="button" class="pw-eye" data-toggle-pw="chgCurPw" title="Show/Hide">👁</button></div></div>
+      <div class="field"><label>New Password (min 8 chars)</label><div class="pw-wrap"><input id="chgNewPw" type="password" placeholder="New password" autocomplete="new-password" /><button type="button" class="pw-eye" data-toggle-pw="chgNewPw" title="Show/Hide">👁</button></div></div>
+      <div class="field"><label>Confirm New Password</label><div class="pw-wrap"><input id="chgConfirmPw" type="password" placeholder="Re-enter new password" autocomplete="new-password" /><button type="button" class="pw-eye" data-toggle-pw="chgConfirmPw" title="Show/Hide">👁</button></div></div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" id="changePwSubmitBtn" style="flex:1;">Update Password</button>
+        <button type="button" id="accountJumpMcpBtn" class="secondary">🔌 My MCP Keys</button>
+      </div>
+      <div id="changePwMsg" class="mono" style="font-size:11.5px;margin-top:8px;"></div>
+    </div>
+  </div>
 </div>
 
 <!-- Zero-SSH Read-Only Pod Log Viewer Modal (v4.7.0) -->
@@ -2401,6 +2447,7 @@ let lastAuthMe = null;
 function updateUserBadge(prof) {
   lastAuthMe = prof && prof.authenticated ? prof : null;
   if (typeof syncMcpScopeOptions === "function") syncMcpScopeOptions();
+  if (typeof applyRoleAwareUi === "function") applyRoleAwareUi(lastAuthMe);
   if (!prof || !prof.authenticated) {
     $("userAvatar").textContent = "?";
     $("sidebarUserName").textContent = "Not Signed In";
@@ -2690,19 +2737,47 @@ async function createUserAccount() {
   const tok = getToken();
   if (!tok) { openLoginModal(); return; }
   try {
+    const rawPw = $("newUserPassword").value;
+    const uname = $("newUserUsername").value.trim();
+    const roleVal = $("newUserRole").value;
+    const teamVal = $("newUserTeam").value.trim() || "default";
     const res = await apiReq("POST", "/api/v1/users", tok, {
-      username: $("newUserUsername").value.trim(),
+      username: uname,
       display_name: $("newUserDisplayName").value.trim(),
       email: $("newUserEmail").value.trim(),
-      password: $("newUserPassword").value,
-      role: $("newUserRole").value,
-      team_id: $("newUserTeam").value.trim() || "default",
+      password: rawPw,
+      role: roleVal,
+      team_id: teamVal,
     });
     $("newUserUsername").value = "";
     $("newUserDisplayName").value = "";
     $("newUserEmail").value = "";
     $("newUserPassword").value = "";
     showToast(`Created user @${res.username} (${res.role})`, "ok");
+    const consoleUrl = window.location.origin + window.location.pathname;
+    const mcpUrl = getMcpEndpointUrl();
+    const inviteText = [
+      `[Kube GPU Cloud Account Ready]`,
+      `- Console URL: ${consoleUrl}`,
+      `- Username: ${res.username}`,
+      `- Temporary Password: ${rawPw}`,
+      `- Role / Team: ${res.role} / ${teamVal}`,
+      `- Remote MCP URL: ${mcpUrl}`,
+      ``,
+      `Quick Start:`,
+      `1. Sign in at ${consoleUrl}`,
+      `2. Click your profile (bottom-left) to change your temporary password`,
+      `3. Open "Connect AI Agent (MCP)" to generate your personal API key & download mcp_config.json`,
+    ].join("\\n");
+    if ($("userWelcomeInviteCard")) {
+      $("userWelcomeInviteCard").innerHTML = `<div class="verdict-banner allow">
+        <div style="overflow:hidden;">
+          <strong>✉️ User Welcome Kit Ready for @${esc(res.username)} (${esc(res.role)})</strong>
+          <div class="mono" style="font-size:11px;margin-top:4px;white-space:pre-wrap;word-break:break-all;">${esc(inviteText)}</div>
+        </div>
+        <button type="button" class="secondary" data-copy-text="${esc(inviteText)}">📋 Copy Invite</button>
+      </div>`;
+    }
     await loadUsersDirectory(true);
   } catch (err) {
     showToast(err.message, "bad");
@@ -4412,32 +4487,32 @@ const I18N = {
     langBtn: "한국어",
     search: "Search pages, actions, or ask Copilot…",
     grp_obs: "Observability", grp_compute: "Compute & AI", grp_sched: "Scheduling & FinOps", grp_admin: "Administration",
-    nav_overview: "Overview", nav_telemetry: "Live Telemetry", nav_topology: "Fabric Topology", nav_services: "Services & Storage", nav_noc: "Alerts & Ops",
+    nav_overview: "Overview", nav_connect: "Connect AI Agent (MCP)", nav_telemetry: "Live Telemetry", nav_topology: "Fabric Topology", nav_services: "Services & Storage", nav_noc: "Alerts & Ops",
     nav_compute: "Smart GPU Allocator", nav_jobs: "Workloads & Jobs", nav_workspaces: "Workspaces & Apps",
     nav_llm: "LLM & Eval Lab", nav_scheduler: "Scheduler & Calendar", nav_finops: "FinOps & Billing",
-    nav_users: "Users & Directory", nav_iam: "IAM, Keys & Audit",
+    nav_clusters: "Clusters (Kubeconfig)", nav_users: "Users & Directory", nav_iam: "IAM, Keys & Audit",
     hdr_overview: "Cluster Overview", hdr_smart_alloc: "Smart GPU Allocator & Workload Fit",
     hdr_server_gpus: "Servers & Per-GPU Status (Click any Server or GPU for Recent Util & VRAM)",
     hdr_services: "Cluster Services Placement & Storage",
     onboard_title: "Quickstart Onboarding Checklist",
-    chk_auth: "Sign in as Admin", chk_stream: "Live Telemetry Streaming",
-    chk_topo: "Inspect Fabric Topology", chk_alloc: "Run Smart GPU Match", chk_team: "Create User / Scoped Key",
+    chk_auth: "1. Sign in / Admin Setup", chk_stream: "2. Register Cluster (Kubeconfig)",
+    chk_topo: "3. Create Users & Roles", chk_team: "4. Connect AI Agent (Key & MCP)", chk_alloc: "5. Match or Allocate GPU",
   },
   ko: {
     title: "Kube GPU Cloud 통합 콘솔",
     langBtn: "EN",
     search: "페이지·빠른 실행 검색 또는 코파일럿에게 바로 질문…",
     grp_obs: "모니터링 · 관제", grp_compute: "컴퓨트 · AI", grp_sched: "스케줄링 · 비용", grp_admin: "관리 · 보안",
-    nav_overview: "개요 대시보드", nav_telemetry: "실시간 텔레메트리", nav_topology: "패브릭 토폴로지", nav_services: "서비스 · 스토리지", nav_noc: "경보 · 운영",
+    nav_overview: "개요 대시보드", nav_connect: "AI 에이전트 연결 (MCP)", nav_telemetry: "실시간 텔레메트리", nav_topology: "패브릭 토폴로지", nav_services: "서비스 · 스토리지", nav_noc: "경보 · 운영",
     nav_compute: "스마트 GPU 할당", nav_jobs: "워크로드 & 작업", nav_workspaces: "워크스페이스 & 앱",
     nav_llm: "LLM & Eval 랩", nav_scheduler: "스케줄러 & 예약", nav_finops: "FinOps & 정산",
-    nav_users: "사용자 디렉터리", nav_iam: "권한(IAM) · 키 · 감사",
+    nav_clusters: "클러스터 등록 (Kubeconfig)", nav_users: "사용자 디렉터리", nav_iam: "권한(IAM) · 키 · 감사",
     hdr_overview: "클러스터 개요 대시보드", hdr_smart_alloc: "스마트 GPU 자동 추천 & 할당",
     hdr_server_gpus: "서버별 GPU 사용 현황 (서버 또는 GPU 클릭 시 최근 Util·VRAM 그래프 표시)",
     hdr_services: "클러스터 서비스 배치도 · 스토리지 관제",
     onboard_title: "빠른 시작 온보딩 체크리스트",
-    chk_auth: "관리자 로그인", chk_stream: "실시간 텔레메트리 연결",
-    chk_topo: "패브릭 토폴로지 확인", chk_alloc: "스마트 GPU 최적 매칭", chk_team: "팀원 / API 키 발급",
+    chk_auth: "1. 로그인 / 계정 확인", chk_stream: "2. 클러스터 등록 (Kubeconfig)",
+    chk_topo: "3. 사용자 생성 및 권한 부여", chk_team: "4. AI 에이전트 연결 (키 & MCP)", chk_alloc: "5. 스마트 GPU 매칭 / 할당",
   },
 };
 
@@ -4465,6 +4540,21 @@ let palActiveIdx = 0;
 
 function getPaletteQuickActions() {
   return [
+    {
+      label: curLang === "ko" ? "🔌 빠른 실행: AI 에이전트 연결 (MCP URL & 개인 키 발급)" : "🔌 Action: Connect AI Agent (MCP URL & Personal Key)",
+      hint: "MCP",
+      run: () => navigateTo("connect"),
+    },
+    {
+      label: curLang === "ko" ? "☸️ 빠른 실행: Kubeconfig 클러스터 등록" : "☸️ Action: Register Kubernetes Cluster (Kubeconfig)",
+      hint: "Admin",
+      run: () => navigateTo("clusters"),
+    },
+    {
+      label: curLang === "ko" ? "🔐 빠른 실행: 내 계정 · 비밀번호 변경" : "🔐 Action: My Account & Change Password",
+      hint: "Security",
+      run: () => openAccountModal(),
+    },
     {
       label: curLang === "ko" ? "⚡ 빠른 실행: 실제 K8s 클러스터 동기화" : "⚡ Action: Sync Live Kubernetes Cluster",
       hint: "K8s + DCGM",
@@ -5548,6 +5638,7 @@ function renderMcpToolsTable() {
 async function loadMcpConnectHub(silent = false) {
   syncMcpScopeOptions();
   renderMcpConfigSnippet();
+  loadMyMcpKeys(true);
   try {
     const r = await fetch("/mcp/info", { headers: { Accept: "application/json" } });
     if (r.ok) {
@@ -5559,6 +5650,163 @@ async function loadMcpConnectHub(silent = false) {
     if (!silent) showToast(err.message, "bad");
   }
 }
+
+async function loadMyMcpKeys(silent = false) {
+  const tok = getToken();
+  const tb = $("myMcpKeysBody");
+  if (!tb) return;
+  if (!tok) {
+    tb.innerHTML = '<tr><td colspan="6" style="color:var(--muted);">Sign in to view and manage your personal AI Agent API keys.</td></tr>';
+    return;
+  }
+  try {
+    const res = await apiReq("GET", "/api/v1/api-keys", tok);
+    const items = (res.items || []).filter((k) => !String(k.name || "").startsWith("session:"));
+    tb.innerHTML = items.length
+      ? items.map((k) => `<tr>
+          <td><strong>${esc(k.name)}</strong></td>
+          <td class="mono">${esc(k.prefix || "")}…</td>
+          <td class="mono" style="font-size:11px;">${esc((k.scopes || []).join(", "))}</td>
+          <td class="mono" style="font-size:11px;">${esc(String(k.expires_at || "").slice(0, 10))}</td>
+          <td><span class="pill ${k.revoked ? "bad" : "ok"}">${k.revoked ? "Revoked" : "Active"}</span></td>
+          <td style="display:flex;gap:5px;flex-wrap:wrap;">
+            ${!k.revoked ? `<button type="button" class="secondary" style="padding:3px 7px;font-size:11px;" data-rotate-my-key="${esc(k.id)}">↻ Rotate</button><button type="button" class="danger" style="padding:3px 7px;font-size:11px;" data-revoke-my-key="${esc(k.id)}">Revoke</button>` : "-"}
+          </td>
+        </tr>`).join("")
+      : '<tr><td colspan="6" style="color:var(--muted);">No personal AI Agent API keys yet. Click "Generate Agent API Key" above to create one!</td></tr>';
+  } catch (err) {
+    if (!silent) showToast(err.message, "bad");
+  }
+}
+
+// --- v4.9.0 Role-Aware Console UX, My Account & Password Change, Admin Welcome Kit ---
+function applyRoleAwareUi(prof) {
+  const adminGrp = document.querySelector('#leftNav .nav-group[data-group="admin"]');
+  const banner = $("personaBanner");
+  if (!prof || !prof.authenticated) {
+    if (adminGrp) adminGrp.style.display = "";
+    if (banner) banner.style.display = "none";
+    return;
+  }
+  const isAdmin = !!prof.is_admin || (prof.scopes || []).includes("*") || (prof.scopes || []).includes("ops:admin");
+  // Hide Administration group for non-admin users so Researchers never hit 403 dead-ends
+  if (adminGrp) adminGrp.style.display = isAdmin ? "" : "none";
+  if (!isAdmin && ["clusters", "users", "iam"].includes(activePage)) {
+    navigateTo("overview");
+  }
+  // Tailor Overview persona welcome banner & checklist steps to Admin Day-0 vs User Day-1
+  if (banner) {
+    banner.style.display = "flex";
+    const uname = prof.display_name || prof.username || prof.id;
+    if (isAdmin) {
+      $("personaBannerTitle").textContent = curLang === "ko"
+        ? `🛡️ 관리자 모드 — ${uname} (${prof.role || "Admin"})`
+        : `🛡️ Admin Control Mode — ${uname} (${prof.role || "Admin"})`;
+      $("personaBannerSub").textContent = curLang === "ko"
+        ? "클러스터 Kubeconfig 등록 → 팀원 계정 생성 & 초대장 전달 → 권한/예산 관제까지 한 번에 설정할 수 있습니다."
+        : "Register Kubernetes clusters via Kubeconfig, create team users with 1-click welcome invites, and govern GPU budgets.";
+      $("personaBannerActions").innerHTML = `
+        <button type="button" class="secondary" data-jump="clusters">☸️ Register Cluster</button>
+        <button type="button" class="secondary" data-jump="users">👥 Create User</button>
+        <button type="button" class="secondary" data-jump="connect">🔌 MCP Setup</button>`;
+    } else {
+      $("personaBannerTitle").textContent = curLang === "ko"
+        ? `🚀 연구자 / 개발자 워크스페이스 — ${uname} (${prof.role || "User"})`
+        : `🚀 Researcher / Developer Workspace — ${uname} (${prof.role || "User"})`;
+      $("personaBannerSub").textContent = curLang === "ko"
+        ? "개인 AI 에이전트용 MCP 키를 발급받아 Cursor/Claude/Antigravity에 연결하거나, 바로 최적 GPU를 할당·예약해 보세요."
+        : "Generate your personal role-scoped MCP key for Cursor/Claude/Antigravity, or match, reserve & launch GPU workloads immediately.";
+      $("personaBannerActions").innerHTML = `
+        <button type="button" data-jump="connect">🔌 Get My MCP Key</button>
+        <button type="button" class="secondary" data-jump="compute">⚡ Smart GPU Match</button>
+        <button type="button" class="secondary" data-open-account="1">🔐 Change Password</button>`;
+      // Retarget checklist steps 2 & 3 for non-admin users so they never point to admin-only screens
+      if ($("chkStream")) {
+        $("chkStream").setAttribute("data-jump", "connect");
+        const sp = $("chkStream").querySelector("[data-i18n]");
+        if (sp) sp.textContent = curLang === "ko" ? "2. 개인 AI 에이전트 MCP 키 발급" : "2. Get Personal MCP Key & URL";
+      }
+      if ($("chkTopo")) {
+        $("chkTopo").setAttribute("data-jump", "telemetry");
+        const sp = $("chkTopo").querySelector("[data-i18n]");
+        if (sp) sp.textContent = curLang === "ko" ? "3. 실시간 GPU · 스토리지 확인" : "3. Check Live GPUs & Storage";
+      }
+      if ($("chkTeam")) {
+        $("chkTeam").setAttribute("data-jump", "scheduler");
+        const sp = $("chkTeam").querySelector("[data-i18n]");
+        if (sp) sp.textContent = curLang === "ko" ? "4. GPU 캘린더 예약 / 작업 등록" : "4. Reserve GPU Calendar / Queue";
+      }
+    }
+  }
+}
+
+function openAccountModal() {
+  const modal = $("accountModal");
+  if (!modal) return;
+  if (!getToken() || !lastAuthMe) {
+    openLoginModal();
+    return;
+  }
+  const p = lastAuthMe;
+  const scopes = (p.scopes || []).map((s) => `<span class="badge" style="margin:2px 3px 2px 0;">${esc(s)}</span>`).join("");
+  if ($("accountProfileSummary")) {
+    $("accountProfileSummary").innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <strong>${esc(p.display_name || p.username || p.id)}</strong>
+        <span class="badge ok">${esc(p.role || "User")}</span>
+      </div>
+      <div class="mono" style="font-size:11.5px;color:var(--muted);margin-bottom:6px;">@${esc(p.username || p.id)} · Team: ${esc(p.team_id || "default")} · Auth: ${esc(p.auth_type || "local")}</div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:3px;">Permitted Scopes:</div>
+      <div>${scopes || '<span class="mono">role default</span>'}</div>
+    `;
+  }
+  const isLocal = p.auth_type === "local_user";
+  if ($("accountChangePwForm")) $("accountChangePwForm").style.display = isLocal ? "" : "none";
+  if ($("chgCurPw")) $("chgCurPw").value = "";
+  if ($("chgNewPw")) $("chgNewPw").value = "";
+  if ($("chgConfirmPw")) $("chgConfirmPw").value = "";
+  if ($("changePwMsg")) $("changePwMsg").textContent = "";
+  modal.classList.add("open");
+}
+
+$("openAccountModalBtn")?.addEventListener("click", openAccountModal);
+$("closeAccountModalBtn")?.addEventListener("click", () => $("accountModal")?.classList.remove("open"));
+$("accountModal")?.addEventListener("click", (e) => { if (e.target === $("accountModal")) $("accountModal").classList.remove("open"); });
+$("accountJumpMcpBtn")?.addEventListener("click", () => { $("accountModal")?.classList.remove("open"); navigateTo("connect"); });
+$("refreshMyKeysBtn")?.addEventListener("click", () => loadMyMcpKeys(false));
+
+$("changePwSubmitBtn")?.addEventListener("click", async () => {
+  const cur = $("chgCurPw")?.value || "";
+  const nw = $("chgNewPw")?.value || "";
+  const cf = $("chgConfirmPw")?.value || "";
+  const msg = $("changePwMsg");
+  if (nw.length < 8) { if (msg) { msg.style.color = "var(--bad)"; msg.textContent = "New password must be at least 8 characters."; } return; }
+  if (nw !== cf) { if (msg) { msg.style.color = "var(--bad)"; msg.textContent = "New password confirmation does not match."; } return; }
+  try {
+    await apiReq("POST", "/api/v1/auth/change-password", getToken(), { current_password: cur, new_password: nw });
+    if (msg) { msg.style.color = "var(--ok)"; msg.textContent = "✓ Password updated successfully!"; }
+    showToast("Password updated successfully!", "ok");
+    if ($("chgCurPw")) $("chgCurPw").value = "";
+    if ($("chgNewPw")) $("chgNewPw").value = "";
+    if ($("chgConfirmPw")) $("chgConfirmPw").value = "";
+  } catch (err) {
+    if (msg) { msg.style.color = "var(--bad)"; msg.textContent = err.message; }
+    showToast(err.message, "bad");
+  }
+});
+
+$("genUserPwBtn")?.addEventListener("click", () => {
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%";
+  const bytes = new Uint8Array(14);
+  crypto.getRandomValues(bytes);
+  const pw = Array.from(bytes, (b) => chars[b % chars.length]).join("");
+  const inp = $("newUserPassword");
+  if (inp) {
+    inp.value = pw;
+    inp.type = "text";
+  }
+  showToast("Generated strong 14-char temporary password.", "ok");
+});
 
 async function loadRegisteredClusters(silent = false) {
   const tok = getToken();
@@ -5670,6 +5918,7 @@ $("createMcpKeyBtn")?.addEventListener("click", async () => {
     }
     showToast("Personal AI Agent API Key generated and applied to MCP config!", "ok");
     markChecklistStep("team");
+    await loadMyMcpKeys(true);
   }
 });
 
@@ -5737,6 +5986,10 @@ document.body.addEventListener("click", async (e) => {
     showToast("Copied to clipboard!", "ok");
     return;
   }
+  if (btn.dataset.openAccount) {
+    openAccountModal();
+    return;
+  }
   const tok = getToken();
   if (!tok) return;
   try {
@@ -5749,6 +6002,18 @@ document.body.addEventListener("click", async (e) => {
       showToast("Cluster removed.", "ok");
       await loadRegisteredClusters(true);
       await loadClusterList();
+    } else if (btn.dataset.rotateMyKey) {
+      const res = await apiReq("POST", `/api/v1/api-keys/${encodeURIComponent(btn.dataset.rotateMyKey)}/rotate`, tok, {});
+      if (res && res.api_key) {
+        issuedMcpKey = res.api_key;
+        renderMcpConfigSnippet();
+        showToast("API key rotated & injected into MCP config!", "ok");
+      }
+      await loadMyMcpKeys(true);
+    } else if (btn.dataset.revokeMyKey) {
+      await apiReq("POST", `/api/v1/api-keys/${encodeURIComponent(btn.dataset.revokeMyKey)}/revoke`, tok, {});
+      showToast("Personal API key revoked.", "ok");
+      await loadMyMcpKeys(true);
     }
   } catch (err) {
     showToast(err.message, "bad");

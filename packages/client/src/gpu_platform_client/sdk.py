@@ -1184,3 +1184,10 @@ class GpuCloud:
 
     def get_mcp_info(self) -> dict[str, Any]:
         return self._client.request("GET", "/mcp/info")
+
+    def change_password(self, *, current_password: str, new_password: str) -> dict[str, Any]:
+        return self._client.request(
+            "POST",
+            "/api/v1/auth/change-password",
+            json={"current_password": current_password, "new_password": new_password},
+        )
