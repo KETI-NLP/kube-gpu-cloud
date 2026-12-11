@@ -8,6 +8,7 @@ import json
 import os
 from datetime import UTC, datetime
 from typing import Any
+from uuid import UUID
 
 from fastapi import Header, Request
 from fastapi.responses import JSONResponse
@@ -109,16 +110,29 @@ def build_compliance_bundle(
 ) -> dict[str, Any]:
     """Assemble a SHA-256 tamper-evident compliance evidence bundle (SOC2 / ISO27001)."""
     with uow_factory() as u:
-        audit_rows = u.conn.execute(
-            """
-            SELECT id, action, actor_id, target_id, created_at
-            FROM control.audit
-            WHERE tenant_id = %s
-            ORDER BY created_at ASC
-            LIMIT %s
-            """,
-            (tenant_id, max(1, min(int(audit_limit), 1000))),
-        ).fetchall()
+        audit_tid: str | None = None
+        try:
+            audit_tid = str(UUID(str(tenant_id)))
+        except ValueError:
+            t_row = u.conn.execute(
+                "SELECT id FROM control.tenants ORDER BY id ASC LIMIT 1"
+            ).fetchone()
+            if t_row is not None:
+                audit_tid = str(t_row["id"])
+        audit_rows = (
+            u.conn.execute(
+                """
+                SELECT id, action, actor_id, target_id, created_at
+                FROM control.audit
+                WHERE tenant_id = %s
+                ORDER BY created_at ASC
+                LIMIT %s
+                """,
+                (audit_tid, max(1, min(int(audit_limit), 1000))),
+            ).fetchall()
+            if audit_tid is not None
+            else []
+        )
         ledger = u.conn.execute(
             """
             SELECT

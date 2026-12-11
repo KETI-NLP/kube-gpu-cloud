@@ -586,8 +586,10 @@ class GuardrailProfileManager:
         total = 0
         if smart_allocator_manager is not None and hasattr(smart_allocator_manager, "list_allocations"):
             try:
-                for alloc in smart_allocator_manager.list_allocations(tenant_id, status="Allocated"):
-                    if str(alloc.get("owner") or "") in owner_aliases:
+                for alloc in smart_allocator_manager.list_allocations(tenant_id):
+                    if str(alloc.get("status") or "") in {"Active", "Allocated"} and str(
+                        alloc.get("owner") or ""
+                    ) in owner_aliases:
                         total += max(1, int(alloc.get("gpu_count", 1)))
             except Exception:
                 pass

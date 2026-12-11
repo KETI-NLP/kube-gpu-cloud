@@ -393,8 +393,8 @@ def estimate_workload_requirements(
         req_gpus = int(gpus)
     elif total_vram <= 74.0:
         req_gpus = 1
-    elif total_vram <= 132.0 and wtype == "inference":
-        # Can fit on 1x H200-141GB OR 2x 80GB; start with 1 and let matcher evaluate both 1x H200 & 2x 80GB!
+    elif total_vram <= 132.0 and wtype in {"inference", "finetuning_lora"}:
+        # Can fit on 1x GB10-122GB / H200-141GB / B200-180GB OR 2x 80GB; let matcher evaluate per SKU!
         req_gpus = 1
     else:
         raw_n = math.ceil(total_vram / 70.0)
@@ -905,12 +905,13 @@ class SmartGpuAllocatorManager:
                         )
 
                 # Candidate 2: Same-node full GPU(s) — compute minimal GPU count on this SKU to fit VRAM
-                needed_on_sku = max(
-                    req_gpus, int(math.ceil(req_vram / max(1.0, per_gpu_vram * 0.94)))
-                )
                 if explicit_gpus:
                     needed_on_sku = max(
                         int(gpus or 1), int(math.ceil(req_vram / max(1.0, per_gpu_vram * 0.95)))
+                    )
+                else:
+                    needed_on_sku = max(
+                        1, int(math.ceil(req_vram / max(1.0, per_gpu_vram * 0.94)))
                     )
                 if needed_on_sku <= len(sku_gpus):
                     chosen_list, gang_topo_score, gang_min_link = _select_topology_optimal_gang(

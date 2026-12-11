@@ -312,7 +312,12 @@ def test_v412_multicluster_rbac_failfast_and_ux(h):
         srv_prod.shutdown()
         srv_prod.server_close()
 
-    # 5) Verify /ui serves v4.12.0 Toast, Spinner & Multi-Cluster RBAC UI markers
+    # 5) Non-UUID local tenant calling POST /api/v1/compliance/bundle -> 200 (never 503!)
+    soc_r = client.post("/api/v1/compliance/bundle", headers=admin_hdr, json={"framework": "SOC2"})
+    assert soc_r.status_code == 200, soc_r.text
+    assert soc_r.json()["bundle"]["framework"] == "SOC2"
+
+    # 6) Verify /ui serves v4.12.0 Toast, Spinner & Multi-Cluster RBAC UI markers
     ui_html = client.get("/ui").text
     for marker in [
         "toastContainer",
