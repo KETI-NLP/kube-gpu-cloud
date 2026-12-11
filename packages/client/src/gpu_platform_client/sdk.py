@@ -1104,3 +1104,23 @@ class GpuCloud:
         return list(
             self._client.request("GET", "/api/v1/cluster-monitor/clusters").get("items") or []
         )
+
+    # --- v4.6.0 Cluster Services Placement & Real Storage / DiskPressure ---
+    def list_cluster_services(
+        self,
+        *,
+        category: str | None = None,
+        node: str | None = None,
+        q: str | None = None,
+    ) -> dict[str, Any]:
+        params = {}
+        if category:
+            params["category"] = category
+        if node:
+            params["node"] = node
+        if q:
+            params["q"] = q
+        return self._client.request("GET", "/api/v1/cluster-monitor/services", params=params)
+
+    def get_cluster_storage(self) -> dict[str, Any]:
+        return self._client.request("GET", "/api/v1/cluster-monitor/storage")

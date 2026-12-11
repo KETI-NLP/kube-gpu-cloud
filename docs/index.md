@@ -1,8 +1,9 @@
 # Kube GPU Cloud 문서 포털
 
-**Kube GPU Cloud** (`KETI-NLP/kube-gpu-cloud`, `v4.5.1`) 공식 문서에 오신 것을 환영합니다.  
+**Kube GPU Cloud** (`KETI-NLP/kube-gpu-cloud`, `v4.6.0`) 공식 문서에 오신 것을 환영합니다.  
 역할에 맞는 가이드를 선택해 시작하세요.
 
+- **NEW (`v4.6.0` Cluster Services Placement Map & Storage-Aware Scheduling)**: [레지스트리·스토리지·모니터링·스케줄러 실시간 노드별 배치 맵(`/api/v1/cluster-monitor/services`), Longhorn 물리 디스크·`DiskPressure` 경보·미회수 PV 관제(`/api/v1/cluster-monitor/storage`), 작업당 GPU·CPU·RAM·스토리지(GiB) 통합 스케줄링](releases/v4.6.0.md)
 - **NEW (`v4.5.1` Zero-Guesswork Observed Topology & Node Probe DaemonSet)**: [추측 IB/10G 제거, 실제 `ACTIVE+LinkUp` IB/RDMA 및 `carrier=1` 이더넷 실측 프로브 데몬셋(`gpu-platform-node-probe`)·1GbE 스케줄러 반영](releases/v4.5.1.md)
 - **NEW (`v4.5.0` Topology-Aware Scheduler & Per-Server/GPU Grafana Drill-Down)**: [프로메테우스+그라파나식 차분한 `30s` 주기 + 서버/GPU 클릭 드릴다운 시계열(`/api/v1/cluster-monitor/nodes/{node}/history`), 실측 `nvidia-smi topo -m`·DRA `pcieRoot`/`numaNode`·RDMA 토폴로지를 `SmartGpuAllocator` 최적 배치에 직결](releases/v4.5.0.md)
 - **NEW (`v4.4.0` Real Live K8s + DRA + DCGM Telemetry & Commercial UX/UI Overhaul)**: [실제 K8s 노드·NVIDIA DRA·`metrics-server`·라이브 DCGM 텔레메트리 실시간 연동, Grafana 호버 크로스헤어 툴팁, 원클릭 액션 테이블(경보 Ack/Resolve · 할당 해제 · 캘린더 취소 · 프리셋 칩), 온보딩 체크리스트, 영속 KO/EN i18n & 방향키 `⌘K` 커맨드 팔레트](releases/v4.4.0.md)

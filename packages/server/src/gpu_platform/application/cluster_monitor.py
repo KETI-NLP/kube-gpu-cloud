@@ -1180,6 +1180,51 @@ def poll_in_cluster_k8s_nodes(*, timeout_s: float = 3.5) -> dict[str, Any]:
     # 6) Real Host-Network / Sysfs / nvidia-smi Node Probes from ConfigMap `gpu-platform-node-probes`
     probes_by_node = _load_in_cluster_node_probes(host, port, token, ctx, timeout_s=2.0)
 
+    # 7) Real Longhorn per-node physical disk status (storageMaximum / storageAvailable / DiskPressure)
+    lh_disks_by_node: dict[str, dict[str, Any]] = {}
+    try:
+        lh_raw = None
+        for lh_path in ("/apis/longhorn.io/v1beta2/nodes", "/apis/longhorn.io/v1beta1/nodes"):
+            try:
+                lh_raw = json.loads(_k8s_get_text(host, port, token, ctx, lh_path, timeout_s=2.0))
+                break
+            except Exception:
+                continue
+        if isinstance(lh_raw, dict):
+            for ln in list(lh_raw.get("items") or []):
+                ln_name = str((ln.get("metadata") or {}).get("name") or "").strip()
+                if not ln_name:
+                    continue
+                d_list: list[dict[str, Any]] = []
+                for dk, dv in sorted(((ln.get("status") or {}).get("diskStatus") or {}).items()):
+                    mx = round(float(dv.get("storageMaximum", 0) or 0) / (1024**3), 1)
+                    av = round(float(dv.get("storageAvailable", 0) or 0) / (1024**3), 1)
+                    sc_b = round(float(dv.get("storageScheduled", 0) or 0) / (1024**3), 1)
+                    cond_map = {c.get("type"): c for c in list(dv.get("conditions") or []) if isinstance(c, dict)}
+                    sc_c = cond_map.get("Schedulable") or {}
+                    is_sc = str(sc_c.get("status", "True")) == "True"
+                    rsn = str(sc_c.get("reason") or "")
+                    d_list.append(
+                        {
+                            "name": str(dv.get("diskName") or dk),
+                            "path": str(dv.get("diskPath") or ""),
+                            "max_gib": mx,
+                            "available_gib": av,
+                            "scheduled_gib": sc_b,
+                            "schedulable": is_sc,
+                            "disk_pressure": (not is_sc) and ("pressure" in rsn.lower() or "pressure" in str(sc_c.get("message", "")).lower()),
+                        }
+                    )
+                lh_disks_by_node[ln_name] = {
+                    "storage_total_gib": round(sum(d["max_gib"] for d in d_list), 1),
+                    "storage_available_gib": round(sum(d["available_gib"] for d in d_list), 1),
+                    "storage_schedulable_gib": round(sum(d["available_gib"] for d in d_list if d["schedulable"]), 1),
+                    "disk_pressure": any(d["disk_pressure"] for d in d_list),
+                    "disks": d_list,
+                }
+    except Exception:
+        pass
+
     parsed_nodes: list[dict[str, Any]] = []
     for item in list(data.get("items") or []):
         meta = item.get("metadata") or {}
@@ -1365,6 +1410,14 @@ def poll_in_cluster_k8s_nodes(*, timeout_s: float = 3.5) -> dict[str, Any]:
             nv_label = _infer_nvlink_fabric(gpus_list[0]["gpu_sku"], len(gpus_list))
             intra_mode = ""
 
+        ephem_gib = round(_parse_k8s_memory_gib(alloc.get("ephemeral-storage")), 1)
+        lh_st = lh_disks_by_node.get(node_name)
+        st_tot = float(lh_st["storage_total_gib"]) if lh_st else ephem_gib
+        st_avail = float(lh_st["storage_available_gib"]) if lh_st else ephem_gib
+        st_sched = float(lh_st["storage_schedulable_gib"]) if lh_st else (0.0 if conds.get("DiskPressure") == "True" else ephem_gib)
+        st_press = bool(lh_st["disk_pressure"]) if lh_st else (conds.get("DiskPressure") == "True")
+        st_disks = list(lh_st["disks"]) if lh_st else []
+
         parsed_nodes.append(
             {
                 "node": node_name,
@@ -1375,6 +1428,11 @@ def poll_in_cluster_k8s_nodes(*, timeout_s: float = 3.5) -> dict[str, Any]:
                 "k8s_version": str(node_info.get("kubeletVersion", "")),
                 "cpu_cores": cpu_cores,
                 "memory_gib": memory_gib,
+                "storage_total_gib": st_tot,
+                "storage_available_gib": st_avail,
+                "storage_schedulable_gib": st_sched,
+                "disk_pressure": st_press,
+                "disks": st_disks,
                 "internal_ip": internal_ip,
                 "nvlink_fabric": nv_label,
                 "intra_mode": intra_mode,
@@ -1486,6 +1544,20 @@ class ClusterMonitorManager:
                 "k8s_version": str(raw_n.get("k8s_version") or ""),
                 "cpu_cores": round(float(raw_n.get("cpu_cores", 0.0)), 1),
                 "memory_gib": round(float(raw_n.get("memory_gib", 0.0)), 1),
+                "storage_total_gib": round(float(raw_n.get("storage_total_gib", 0.0) or 0.0), 1),
+                "storage_available_gib": round(float(raw_n.get("storage_available_gib", 0.0) or 0.0), 1),
+                "storage_schedulable_gib": round(
+                    float(
+                        raw_n.get(
+                            "storage_schedulable_gib",
+                            raw_n.get("storage_available_gib", 0.0) or 0.0,
+                        )
+                        or 0.0
+                    ),
+                    1,
+                ),
+                "disk_pressure": bool(raw_n.get("disk_pressure", False)),
+                "disks": list(raw_n.get("disks") or []),
                 "internal_ip": str(raw_n.get("internal_ip") or ""),
                 "nvlink_fabric": str(
                     raw_n.get("nvlink_fabric") or _infer_nvlink_fabric(first_sku, len(norm_gpus))
@@ -1702,6 +1774,13 @@ class ClusterMonitorManager:
             n_name = str(n["node"])
             if not n.get("ready", True):
                 _emit("NodeNotReady", "critical", n_name, f"Node '{n_name}' is NotReady.")
+            if bool(n.get("disk_pressure", False)):
+                _emit(
+                    "NodeDiskPressure",
+                    "warning",
+                    n_name,
+                    f"Node '{n_name}' has DiskPressure (schedulable free={n.get('storage_schedulable_gib', 0.0)} GiB).",
+                )
             for g in n.get("gpus") or []:
                 tgt = f"{n_name}/gpu-{g['gpu_index']}"
                 if g.get("xid_errors"):
@@ -2106,6 +2185,11 @@ class ClusterMonitorManager:
                 "k8s_version": str(n.get("k8s_version") or ""),
                 "cpu_cores": float(n.get("cpu_cores", 0.0)),
                 "memory_gib": float(n.get("memory_gib", 0.0)),
+                "storage_total_gib": float(n.get("storage_total_gib", 0.0)),
+                "storage_available_gib": float(n.get("storage_available_gib", 0.0)),
+                "storage_schedulable_gib": float(n.get("storage_schedulable_gib", 0.0)),
+                "disk_pressure": bool(n.get("disk_pressure", False)),
+                "disks": list(n.get("disks") or []),
                 "internal_ip": str(n.get("internal_ip") or ""),
                 "nvlink_fabric": nv_fab,
                 "intra_mode": intra_topo["mode"],
@@ -2806,5 +2890,59 @@ def register_cluster_monitor_routes(
         )
         items = mgr.list_node_probes(tid)
         return {"items": items, "count": len(items)}
+
+    @app.get("/api/v1/cluster-monitor/services", include_in_schema=False)
+    def cluster_monitor_services_route(
+        category: str | None = None,
+        node: str | None = None,
+        q: str | None = None,
+        authorization: str | None = Header(default=None),
+    ):
+        authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="monitoring:read",
+        )
+        from gpu_platform.application.cluster_services_storage import poll_in_cluster_services
+
+        inv = poll_in_cluster_services()
+        items = list(inv.get("items") or [])
+        if category and category.strip().lower() not in {"all", ""}:
+            cat_f = category.strip().lower()
+            items = [i for i in items if i.get("category") == cat_f]
+        if node and node.strip().lower() not in {"all", ""}:
+            node_f = node.strip()
+            items = [i for i in items if node_f in (i.get("nodes") or [])]
+        if q and q.strip():
+            ql = q.strip().lower()
+            items = [
+                i
+                for i in items
+                if ql in str(i.get("name", "")).lower()
+                or ql in str(i.get("namespace", "")).lower()
+                or ql in " ".join(i.get("images") or []).lower()
+            ]
+        inv["items"] = items
+        inv["filtered_count"] = len(items)
+        return inv
+
+    @app.get("/api/v1/cluster-monitor/storage", include_in_schema=False)
+    def cluster_monitor_storage_route(
+        authorization: str | None = Header(default=None),
+    ):
+        authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="monitoring:read",
+        )
+        from gpu_platform.application.cluster_services_storage import poll_in_cluster_storage
+
+        return poll_in_cluster_storage()
 
     return mgr

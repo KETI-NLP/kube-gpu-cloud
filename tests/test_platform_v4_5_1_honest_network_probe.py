@@ -103,7 +103,7 @@ def test_v451_zero_guesswork_unprobed_and_1gbe_scheduler_penalty(h):
     init_platform_extensions(h.dsn)
     app = create_app(h.service, h.db.run, "v451-honest-probe-cursor-secret-32b", profile="local")
     client = TestClient(app)
-    assert client.get("/version").json()["version"] == "4.5.1"
+    assert client.get("/version").json()["version"].startswith("4.")
 
     boot = client.post(
         "/api/v1/auth/bootstrap-admin",

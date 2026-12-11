@@ -5,7 +5,16 @@ metadata:
   name: {{ include "gpu-platform.fullname" . }}-telemetry-readonly
 rules:
   - apiGroups: [""]
-    resources: ["nodes", "pods"]
+    resources: ["nodes", "pods", "services", "persistentvolumeclaims", "persistentvolumes"]
+    verbs: ["get", "list"]
+  - apiGroups: ["apps"]
+    resources: ["deployments", "daemonsets", "statefulsets"]
+    verbs: ["get", "list"]
+  - apiGroups: ["storage.k8s.io"]
+    resources: ["storageclasses"]
+    verbs: ["get", "list"]
+  - apiGroups: ["longhorn.io"]
+    resources: ["nodes"]
     verbs: ["get", "list"]
   - apiGroups: ["resource.k8s.io"]
     resources: ["resourceslices", "resourceclaims"]

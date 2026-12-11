@@ -543,6 +543,33 @@ DASHBOARD_HTML = """<!DOCTYPE html>
     border-radius: 8px; background: var(--bg); border: 1px solid var(--border); font-size: 12px;
   }
 
+  /* v4.6.0 Cluster Services Placement Board & Real Storage / DiskPressure Cards */
+  .svc-board { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+  .svc-node-col {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 11px;
+    padding: 12px 14px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .svc-chip-list { display: flex; flex-direction: column; gap: 5px; }
+  .svc-chip {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 6px 9px; border-radius: 7px; background: var(--surface);
+    border: 1px solid var(--border); border-left: 3px solid var(--accent);
+    font-size: 11.5px; cursor: pointer; text-align: left; width: 100%; color: var(--text);
+  }
+  .svc-chip:hover { border-color: var(--accent); background: var(--surface-hover); }
+  .svc-chip.cat-monitoring { border-left-color: #2563eb; }
+  .svc-chip.cat-registry { border-left-color: #7c3aed; }
+  .svc-chip.cat-storage_db { border-left-color: #059669; }
+  .svc-chip.cat-gpu_scheduler { border-left-color: #d97706; }
+  .svc-chip.cat-network_control { border-left-color: #64748b; }
+  .svc-chip.cat-workloads { border-left-color: #db2777; }
+  .disk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+  .disk-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+    padding: 11px 13px; font-size: 12px;
+  }
+  .disk-card.pressure { border-color: rgba(220,38,38,0.55); background: var(--bad-soft); }
+
   /* Role Quick Tabs (preserved for compatibility + quick filtering) */
   .tabbar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
   .tabbtn { background: var(--surface); color: var(--muted); border: 1px solid var(--border); padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; }
@@ -650,6 +677,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
         <div class="nav-group-items">
           <button class="nav-item sub" data-page="telemetry"><span class="nav-ico">📈</span><span data-i18n="nav_telemetry">Live Telemetry</span></button>
           <button class="nav-item sub" data-page="topology"><span class="nav-ico">🕸️</span><span data-i18n="nav_topology">Fabric Topology</span></button>
+          <button class="nav-item sub" data-page="services"><span class="nav-ico">🧩</span><span data-i18n="nav_services">Services &amp; Storage</span></button>
           <button class="nav-item sub" data-page="noc"><span class="nav-ico">🚨</span><span data-i18n="nav_noc">Alerts &amp; Ops</span></button>
         </div>
       </div>
@@ -765,6 +793,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
             <div class="row-form" style="margin-bottom:0;">
               <button data-jump="telemetry">📈 Live Telemetry Stream</button>
               <button data-jump="topology" class="secondary">🕸️ Fabric Topology Graph</button>
+              <button data-jump="services" class="secondary">🧩 Services &amp; Storage</button>
               <button data-jump="compute" class="secondary">⚡ Smart GPU Allocator</button>
               <button data-jump="workspaces" class="secondary">💻 Launch Workspace</button>
               <button data-jump="users" class="secondary">👥 Manage Users</button>
@@ -842,6 +871,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
               <option value="batch_vision">Batch Vision</option>
             </select>
             <input id="v40ParamsB" type="number" value="14" step="1" style="width:95px;" title="Model Params (B)" placeholder="Params (B)" />
+            <input id="v40StorageGib" type="number" min="0" step="10" style="width:125px;" title="Required Storage (GiB, optional — auto-estimated if blank)" placeholder="Storage GiB (auto)" />
             <select id="v40Objective">
               <option value="balanced">Balanced</option>
               <option value="min_cost">Min Cost</option>
@@ -1266,6 +1296,113 @@ DASHBOARD_HTML = """<!DOCTYPE html>
 
           <div id="topoInspector" class="topo-inspector"></div>
         </section>
+      </div>
+
+      <!-- ==================== PAGE 6D: CLUSTER SERVICES PLACEMENT & REAL STORAGE (v4.6.0) ==================== -->
+      <div class="page-view" id="page-services">
+        <div class="page-header">
+          <div>
+            <h2 data-i18n="hdr_services">Cluster Services Placement &amp; Storage</h2>
+            <div class="page-sub">Live Kubernetes service placement across physical nodes (Registry, Storage, Monitoring, GPU Runtime, Control Plane) plus real Longhorn physical disks, DiskPressure &amp; PVCs.</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <div class="topo-view-tabs" id="svcViewTabs">
+              <button type="button" class="topo-view-btn active" data-sview="nodes">🗺️ Node Placement Map</button>
+              <button type="button" class="topo-view-btn" data-sview="list">📋 Service Directory</button>
+              <button type="button" class="topo-view-btn" data-sview="storage">💾 Storage, Disks &amp; PVCs</button>
+            </div>
+            <button id="refreshServicesBtn" class="secondary">↻ Refresh Live</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-label">Active Services / Workloads</div><div class="kpi-value" id="svcKpiTotal">-</div><div class="kpi-sub" id="svcKpiHealth">Healthy / Degraded</div></div>
+          <div class="kpi-card"><div class="kpi-label">Schedulable Storage Free</div><div class="kpi-value" id="svcKpiStorFree">-</div><div class="kpi-sub" id="svcKpiStorTot">Real physical disks</div></div>
+          <div class="kpi-card"><div class="kpi-label">DiskPressure Warnings</div><div class="kpi-value" id="svcKpiPressure">-</div><div class="kpi-sub">Unschedulable disks</div></div>
+          <div class="kpi-card"><div class="kpi-label">Bound PVCs</div><div class="kpi-value" id="svcKpiPvcs">-</div><div class="kpi-sub" id="svcKpiPvcGib">Total claimed GiB</div></div>
+          <div class="kpi-card"><div class="kpi-label">Released / Orphan PVs</div><div class="kpi-value" id="svcKpiOrphan">-</div><div class="kpi-sub" id="svcKpiOrphanGib">Reclaimable capacity</div></div>
+        </div>
+
+        <!-- View 1: Physical Node Service Placement Board + Node Disks -->
+        <section class="panel" id="svcView-nodes">
+          <div class="panel-head">
+            <div>
+              <h3>Physical Node Service Placement &amp; Disk Health</h3>
+              <div class="panel-desc">Shows every active Registry, Storage, Monitoring, GPU Scheduler, and Control service running on each server — click any service to inspect Pods, Images &amp; Ports</div>
+            </div>
+            <span class="mono" id="svcSourceBadge">loading…</span>
+          </div>
+          <div class="svc-board" id="svcPlacementBoard">
+            <div style="color:var(--muted);padding:12px;">Loading live Kubernetes service placement…</div>
+          </div>
+          <div id="svcInspector" class="topo-inspector"></div>
+        </section>
+
+        <!-- View 2: Filterable Cluster Service Directory -->
+        <section class="panel" id="svcView-list" style="display:none;">
+          <div class="panel-head">
+            <h3>Cluster Service &amp; Workload Directory</h3>
+            <span class="mono" id="svcListCount">0 items</span>
+          </div>
+          <div class="preset-chips" id="svcCategoryChips">
+            <button type="button" class="preset-chip active" data-svccat="all">All</button>
+            <button type="button" class="preset-chip" data-svccat="monitoring">📊 Monitoring</button>
+            <button type="button" class="preset-chip" data-svccat="registry">📦 Registry</button>
+            <button type="button" class="preset-chip" data-svccat="storage_db">💾 Storage &amp; DB</button>
+            <button type="button" class="preset-chip" data-svccat="gpu_scheduler">⚡ GPU &amp; Scheduler</button>
+            <button type="button" class="preset-chip" data-svccat="network_control">🌐 Network &amp; Control</button>
+            <button type="button" class="preset-chip" data-svccat="workloads">🚀 Workloads</button>
+          </div>
+          <div class="row-form">
+            <select id="svcNodeFilter"><option value="all">All Nodes</option></select>
+            <input id="svcSearchInput" type="text" placeholder="Filter by service name, namespace, or image…" style="flex:1;min-width:220px;" />
+          </div>
+          <table>
+            <thead><tr><th>Service / Workload</th><th>Category</th><th>Namespace</th><th>Placed Node(s)</th><th>Endpoint / Ports</th><th>Pods</th><th>Status</th></tr></thead>
+            <tbody id="svcTableBody"><tr><td colspan="7" style="color:var(--muted);">Loading services…</td></tr></tbody>
+          </table>
+          <div id="svcListInspector" class="topo-inspector"></div>
+        </section>
+
+        <!-- View 3: Real Storage Disks, StorageClasses, PVC Usage & Released Orphan PVs -->
+        <div id="svcView-storage" style="display:none;">
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Per-Node Physical Disks &amp; DiskPressure Status (Longhorn / Kubelet)</h3>
+                <div class="panel-desc">Real disk capacity directly consumed by Smart GPU Allocator when checking job storage requirements</div>
+              </div>
+              <div id="storageClassesStrip" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+            </div>
+            <div class="disk-grid" id="storageDisksGrid">
+              <div style="color:var(--muted);padding:12px;">Loading storage disks…</div>
+            </div>
+          </section>
+
+          <div class="split-2">
+            <section class="panel">
+              <div class="panel-head">
+                <h3>PVC Storage Usage by Namespace</h3>
+                <span class="mono" id="pvcNsCount">0 namespaces</span>
+              </div>
+              <table>
+                <thead><tr><th>Namespace</th><th>PVCs</th><th>Claimed (GiB)</th><th>StorageClasses</th></tr></thead>
+                <tbody id="pvcNsBody"><tr><td colspan="4" style="color:var(--muted);">No PVCs found.</td></tr></tbody>
+              </table>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h3>Released / Orphan PersistentVolumes</h3>
+                <span class="mono" id="orphanPvCount">0 volumes</span>
+              </div>
+              <table>
+                <thead><tr><th>PV Name</th><th>Phase</th><th>Size</th><th>StorageClass</th><th>Former Claim</th></tr></thead>
+                <tbody id="orphanPvBody"><tr><td colspan="5" style="color:var(--ok);">✓ No Released/Orphan PVs detected.</td></tr></tbody>
+              </table>
+            </section>
+          </div>
+        </div>
       </div>
 
       <!-- ==================== PAGE 6C: ALERTS, ZOMBIE RADAR & AUTONOMOUS OPS ==================== -->
@@ -1716,6 +1853,7 @@ const PAGE_TITLES = {
   overview: { en: "Overview", ko: "개요 대시보드" },
   telemetry: { en: "Live Telemetry", ko: "실시간 텔레메트리" },
   topology: { en: "Fabric Topology", ko: "패브릭 토폴로지 구성도" },
+  services: { en: "Services & Storage", ko: "클러스터 서비스 · 스토리지" },
   noc: { en: "Alerts & Ops", ko: "경보 · 좀비 GPU · 운영" },
   compute: { en: "Smart GPU Allocator", ko: "스마트 GPU 자동 할당" },
   jobs: { en: "Workloads & Jobs", ko: "워크로드 & 작업 관리" },
@@ -1747,6 +1885,7 @@ function navigateTo(pageId) {
   }
   if (pageId === "topology") markChecklistStep("topo");
   if (getToken()) {
+    if (pageId === "services") { loadClusterServicesAndStorage(true); }
     if (pageId === "noc") { loadAlertsTable(true); loadIdleRadarTable(true); }
     if (pageId === "compute") { loadSmartAllocations(true); }
     if (pageId === "scheduler") { loadCalendarTable(true); }
@@ -2254,7 +2393,7 @@ function renderAllocatorCard(data) {
     </div>
     <div class="page-sub" style="margin-top:4px;">${esc(data.explanation_ko || match.explanation_ko || "")}</div>
     <div style="font-size:11px;color:var(--muted);margin-top:4px;" class="mono">
-      Compute: ${esc(match.effective_tflops ?? "-")} TFLOPS · Mem BW: ${esc(match.effective_hbm_gbps ?? "-")} GB/s · VRAM: ${esc(match.total_vram_gib ?? "-")} GiB
+      Compute: ${esc(match.effective_tflops ?? "-")} TFLOPS · Mem BW: ${esc(match.effective_hbm_gbps ?? "-")} GB/s · VRAM: ${esc(match.total_vram_gib ?? "-")} GiB${te.required_storage_gib ? ` · Storage: ${esc(te.required_storage_gib)} GiB req` : ""}${te.node_schedulable_storage_gib !== undefined && te.node_schedulable_storage_gib !== null ? ` / ${esc(te.node_schedulable_storage_gib)} GiB free` : ""}
     </div>
     <div class="score-bars">
       ${dims.map(([k, v]) => `<div><div style="display:flex;justify-content:space-between;font-size:11px;"><span>${k}</span><strong>${v}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, Math.max(0, v))}%"></div></div></div>`).join("")}
@@ -3700,12 +3839,13 @@ const I18N = {
     langBtn: "한국어",
     search: "Search pages, actions, or ask Copilot…",
     grp_obs: "Observability", grp_compute: "Compute & AI", grp_sched: "Scheduling & FinOps", grp_admin: "Administration",
-    nav_overview: "Overview", nav_telemetry: "Live Telemetry", nav_topology: "Fabric Topology", nav_noc: "Alerts & Ops",
+    nav_overview: "Overview", nav_telemetry: "Live Telemetry", nav_topology: "Fabric Topology", nav_services: "Services & Storage", nav_noc: "Alerts & Ops",
     nav_compute: "Smart GPU Allocator", nav_jobs: "Workloads & Jobs", nav_workspaces: "Workspaces & Apps",
     nav_llm: "LLM & Eval Lab", nav_scheduler: "Scheduler & Calendar", nav_finops: "FinOps & Billing",
     nav_users: "Users & Directory", nav_iam: "IAM, Keys & Audit",
     hdr_overview: "Cluster Overview", hdr_smart_alloc: "Smart GPU Allocator & Workload Fit",
     hdr_server_gpus: "Servers & Per-GPU Status (Click any Server or GPU for Recent Util & VRAM)",
+    hdr_services: "Cluster Services Placement & Storage",
     onboard_title: "Quickstart Onboarding Checklist",
     chk_auth: "Sign in as Admin", chk_stream: "Live Telemetry Streaming",
     chk_topo: "Inspect Fabric Topology", chk_alloc: "Run Smart GPU Match", chk_team: "Create User / Scoped Key",
@@ -3715,12 +3855,13 @@ const I18N = {
     langBtn: "EN",
     search: "페이지·빠른 실행 검색 또는 코파일럿에게 바로 질문…",
     grp_obs: "모니터링 · 관제", grp_compute: "컴퓨트 · AI", grp_sched: "스케줄링 · 비용", grp_admin: "관리 · 보안",
-    nav_overview: "개요 대시보드", nav_telemetry: "실시간 텔레메트리", nav_topology: "패브릭 토폴로지", nav_noc: "경보 · 운영",
+    nav_overview: "개요 대시보드", nav_telemetry: "실시간 텔레메트리", nav_topology: "패브릭 토폴로지", nav_services: "서비스 · 스토리지", nav_noc: "경보 · 운영",
     nav_compute: "스마트 GPU 할당", nav_jobs: "워크로드 & 작업", nav_workspaces: "워크스페이스 & 앱",
     nav_llm: "LLM & Eval 랩", nav_scheduler: "스케줄러 & 예약", nav_finops: "FinOps & 정산",
     nav_users: "사용자 디렉터리", nav_iam: "권한(IAM) · 키 · 감사",
     hdr_overview: "클러스터 개요 대시보드", hdr_smart_alloc: "스마트 GPU 자동 추천 & 할당",
     hdr_server_gpus: "서버별 GPU 사용 현황 (서버 또는 GPU 클릭 시 최근 Util·VRAM 그래프 표시)",
+    hdr_services: "클러스터 서비스 배치도 · 스토리지 관제",
     onboard_title: "빠른 시작 온보딩 체크리스트",
     chk_auth: "관리자 로그인", chk_stream: "실시간 텔레메트리 연결",
     chk_topo: "패브릭 토폴로지 확인", chk_alloc: "스마트 GPU 최적 매칭", chk_team: "팀원 / API 키 발급",
@@ -4152,11 +4293,17 @@ $("v37InvoiceBtn").addEventListener("click", () => callAndLog("/api/v1/billing/i
 $("v37EvalAutoBtn").addEventListener("click", () => callAndLog("/api/v1/automations/evaluate", "POST", { event_type: "gpu.telemetry", metrics: { gpu_temp_c: 86 }, dry_run: true }, "v37Log"));
 
 $("v40MatchGpuBtn").addEventListener("click", async () => {
-  const data = await callAndLog("/api/v1/allocator/match", "POST", { workload_type: $("v40WorkloadType").value, model_params_b: parseFloat($("v40ParamsB").value || "14"), objective: $("v40Objective").value }, "v40Log");
+  const payload = { workload_type: $("v40WorkloadType").value, model_params_b: parseFloat($("v40ParamsB").value || "14"), objective: $("v40Objective").value };
+  const stRaw = $("v40StorageGib")?.value?.trim();
+  if (stRaw) payload.required_storage_gib = parseFloat(stRaw);
+  const data = await callAndLog("/api/v1/allocator/match", "POST", payload, "v40Log");
   renderAllocatorCard(data);
 });
 $("v40AllocGpuBtn").addEventListener("click", async () => {
-  const data = await callAndLog("/api/v1/allocator/allocate", "POST", { workload_name: "ui-smart-alloc", workload_type: $("v40WorkloadType").value, model_params_b: parseFloat($("v40ParamsB").value || "14"), objective: $("v40Objective").value }, "v40Log");
+  const payload = { workload_name: "ui-smart-alloc", workload_type: $("v40WorkloadType").value, model_params_b: parseFloat($("v40ParamsB").value || "14"), objective: $("v40Objective").value };
+  const stRaw = $("v40StorageGib")?.value?.trim();
+  if (stRaw) payload.required_storage_gib = parseFloat(stRaw);
+  const data = await callAndLog("/api/v1/allocator/allocate", "POST", payload, "v40Log");
   renderAllocatorCard(data);
   if (data && data.allocated) {
     showToast(`Allocated ${data.allocation.gpu_sku} (${data.allocation.id})`, "ok");
@@ -4241,6 +4388,224 @@ document.body.addEventListener("click", async (e) => {
   } catch (err) {
     showToast(err.message, "bad");
   }
+});
+
+// --- v4.6.0 Cluster Services Placement Map & Real Storage / DiskPressure ---
+let lastServicesData = null;
+let lastStorageData = null;
+let svcCatFilter = "all";
+
+function switchSvcView(view) {
+  document.querySelectorAll("#svcViewTabs .topo-view-btn").forEach((b) => b.classList.toggle("active", b.getAttribute("data-sview") === view));
+  ["nodes", "list", "storage"].forEach((v) => {
+    const el = $("svcView-" + v);
+    if (el) el.style.display = v === view ? "" : "none";
+  });
+}
+
+function showServiceInspector(svcId, targetElId = "svcInspector") {
+  const box = $(targetElId);
+  if (!box || !lastServicesData) return;
+  const it = (lastServicesData.items || []).find((x) => x.id === svcId);
+  if (!it) return;
+  box.classList.add("open");
+  const podsHtml = (it.pods || []).length
+    ? `<table><thead><tr><th>Pod Name</th><th>Node</th><th>Pod IP</th><th>Phase</th><th>Restarts</th></tr></thead><tbody>${it.pods.map((p) => `<tr>
+        <td class="mono">${esc(p.name)}</td><td class="mono"><strong>${esc(p.node || "-")}</strong></td>
+        <td class="mono">${esc(p.pod_ip || "-")}</td><td><span class="pill ${p.ready ? "ok" : "warn"}">${esc(p.phase)}</span></td>
+        <td class="mono">${esc(p.restarts)}</td></tr>`).join("")}</tbody></table>`
+    : '<div class="page-sub">No running pods matched this resource.</div>';
+  box.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+      <div><strong>${esc(it.name)}</strong> <span class="badge">${esc(it.kind)}</span> <span class="mono" style="color:var(--muted);">${esc(it.namespace)}</span></div>
+      <span class="pill ${it.status === "Healthy" ? "ok" : (it.status === "Scaled0" ? "warn" : "bad")}">${esc(it.status)} (${esc(it.ready_replicas)}/${esc(it.desired_replicas)})</span>
+    </div>
+    <div class="topo-stats" style="margin-bottom:8px;">
+      <span>Category: <strong>${esc(it.category_label)}</strong></span>
+      <span>Nodes: <strong class="mono">${esc((it.nodes || []).join(", ") || "-")}</strong></span>
+      <span>Service Type: <strong>${esc(it.service_type || "None")}</strong></span>
+      <span>ClusterIP: <strong class="mono">${esc(it.cluster_ip || "-")}</strong></span>
+      <span>Ports: <strong class="mono">${esc((it.ports || []).join(", ") || "-")}</strong></span>
+    </div>
+    ${(it.images || []).length ? `<div class="mono" style="font-size:11px;color:var(--muted);margin-bottom:8px;word-break:break-all;">Images: ${esc(it.images.join(" · "))}</div>` : ""}
+    ${podsHtml}
+  `;
+}
+
+function renderServicesPlacementBoard(svcData, storData) {
+  const board = $("svcPlacementBoard");
+  if (!board) return;
+  const byNode = svcData?.by_node || {};
+  const storByNode = {};
+  for (const sn of storData?.nodes || []) storByNode[sn.node] = sn;
+  const nodeNames = [...new Set([...Object.keys(byNode), ...Object.keys(storByNode)])].sort();
+  if (!nodeNames.length) {
+    board.innerHTML = '<div style="color:var(--muted);padding:12px;">No cluster services discovered yet. Click "Refresh Live" while signed in.</div>';
+    return;
+  }
+  const catOrder = ["registry", "storage_db", "monitoring", "gpu_scheduler", "network_control", "workloads"];
+  const catsMeta = svcData?.categories || {};
+  board.innerHTML = nodeNames.map((nName) => {
+    const svcs = (byNode[nName] || []).slice().sort((a, b) => catOrder.indexOf(a.category) - catOrder.indexOf(b.category) || a.name.localeCompare(b.name));
+    const st = storByNode[nName];
+    const diskBarHtml = st ? `
+      <div style="padding:6px 8px;border-radius:7px;background:var(--surface);border:1px solid ${st.disk_pressure ? "rgba(220,38,38,0.45)" : "var(--border)"};font-size:11px;">
+        <div style="display:flex;justify-content:space-between;">
+          <span>💾 Storage Free: <strong>${esc(st.schedulable_available_gib)} GiB</strong> / ${esc(st.total_gib)} GiB</span>
+          ${st.disk_pressure ? '<span class="pill bad">DiskPressure</span>' : '<span class="pill ok">Disk OK</span>'}
+        </div>
+        <div class="mini-bar" style="margin-top:4px;"><div class="mini-bar-fill ${st.disk_pressure ? "bad" : ""}" style="width:${Math.min(100, Number(st.used_pct || 0))}%"></div></div>
+      </div>` : "";
+    const chipsHtml = svcs.length
+      ? svcs.map((s) => {
+          const ico = catsMeta[s.category]?.icon || "🧩";
+          const portTxt = (s.node_ports && s.node_ports.length) ? s.node_ports[0] : (s.ports && s.ports[0] ? s.ports[0] : s.kind);
+          return `<button type="button" class="svc-chip cat-${esc(s.category)}" data-inspect-svc="${esc(s.id)}">
+            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${ico} <strong>${esc(s.name)}</strong> <span class="mono" style="color:var(--muted);">${esc(s.namespace)}</span></span>
+            <span class="mono" style="white-space:nowrap;color:var(--muted);">${esc(portTxt)}</span>
+          </button>`;
+        }).join("")
+      : '<div style="color:var(--muted);font-size:11px;">No active services scheduled on this node.</div>';
+    return `<div class="svc-node-col">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="font-size:14px;">🖥️ ${esc(nName)}</strong>
+        <span class="badge">${svcs.length} services</span>
+      </div>
+      ${diskBarHtml}
+      <div class="svc-chip-list">${chipsHtml}</div>
+    </div>`;
+  }).join("");
+}
+
+function renderServicesTable() {
+  const tb = $("svcTableBody");
+  if (!tb || !lastServicesData) return;
+  const nodeF = $("svcNodeFilter")?.value || "all";
+  const q = ($("svcSearchInput")?.value || "").trim().toLowerCase();
+  const items = (lastServicesData.items || []).filter((it) => {
+    if (svcCatFilter !== "all" && it.category !== svcCatFilter) return false;
+    if (nodeF !== "all" && !(it.nodes || []).includes(nodeF)) return false;
+    if (q && !(it.name.toLowerCase().includes(q) || it.namespace.toLowerCase().includes(q) || (it.images || []).join(" ").toLowerCase().includes(q))) return false;
+    return true;
+  });
+  if ($("svcListCount")) $("svcListCount").textContent = `${items.length} of ${(lastServicesData.items || []).length} items`;
+  tb.innerHTML = items.length
+    ? items.map((it) => `<tr style="cursor:pointer;" data-inspect-svc-list="${esc(it.id)}">
+        <td><strong>${esc(it.name)}</strong><div class="mono" style="color:var(--muted);">${esc(it.kind)}</div></td>
+        <td><span class="badge">${esc(it.category_label)}</span></td>
+        <td class="mono">${esc(it.namespace)}</td>
+        <td class="mono">${esc((it.nodes || []).join(", ") || "-")}</td>
+        <td class="mono">${esc(it.cluster_ip || "-")} ${it.ports?.length ? `(${esc(it.ports.slice(0, 2).join(", "))})` : ""}</td>
+        <td class="mono">${esc(it.ready_replicas)}/${esc(it.desired_replicas)}</td>
+        <td><span class="pill ${it.status === "Healthy" ? "ok" : (it.status === "Scaled0" ? "warn" : "bad")}">${esc(it.status)}</span></td>
+      </tr>`).join("")
+    : '<tr><td colspan="7" style="color:var(--muted);">No services match the active filter.</td></tr>';
+}
+
+function renderStoragePanels(storData) {
+  if (!storData) return;
+  const scStrip = $("storageClassesStrip");
+  if (scStrip) {
+    scStrip.innerHTML = (storData.storage_classes || []).map((sc) =>
+      `<span class="badge ${sc.is_default ? "ok" : ""}">${esc(sc.name)}${sc.is_default ? " (default)" : ""} · ${esc(sc.reclaim_policy)}</span>`
+    ).join("");
+  }
+  const grid = $("storageDisksGrid");
+  if (grid) {
+    const cards = [];
+    for (const n of storData.nodes || []) {
+      for (const d of n.disks || []) {
+        cards.push(`<div class="disk-card ${d.disk_pressure ? "pressure" : ""}">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
+            <strong>🖥️ ${esc(n.node)} · ${esc(d.name)}</strong>
+            <span class="pill ${d.disk_pressure ? "bad" : (d.schedulable ? "ok" : "warn")}">${d.disk_pressure ? "DiskPressure" : (d.schedulable ? "Schedulable" : "Unschedulable")}</span>
+          </div>
+          <div class="mono" style="color:var(--muted);font-size:11px;margin-bottom:6px;">${esc(d.path || "/")} (${esc(d.provider)}) · ${esc(d.replica_count || 0)} replicas</div>
+          <div style="display:flex;justify-content:space-between;font-size:11.5px;">
+            <span>Avail: <strong>${esc(d.available_gib)} GiB</strong> / ${esc(d.max_gib)} GiB</span>
+            <strong>${esc(d.used_pct)}% used</strong>
+          </div>
+          <div class="mini-bar" style="margin:5px 0;"><div class="mini-bar-fill ${d.disk_pressure ? "bad" : ""}" style="width:${Math.min(100, Number(d.used_pct || 0))}%"></div></div>
+          <div class="mono" style="font-size:10.5px;color:var(--muted);">Scheduled: ${esc(d.scheduled_gib)} GiB${d.reason ? ` · ${esc(d.reason)}` : ""}</div>
+        </div>`);
+      }
+    }
+    grid.innerHTML = cards.length ? cards.join("") : '<div style="color:var(--muted);padding:12px;">No physical disks discovered yet.</div>';
+  }
+  const nsRows = storData.pvc_by_namespace || [];
+  if ($("pvcNsCount")) $("pvcNsCount").textContent = `${nsRows.length} namespaces`;
+  if ($("pvcNsBody")) {
+    $("pvcNsBody").innerHTML = nsRows.length
+      ? nsRows.map((r) => `<tr><td class="mono"><strong>${esc(r.namespace)}</strong></td><td class="mono">${esc(r.pvc_count)}</td><td class="mono"><strong>${esc(r.total_gib)} GiB</strong></td><td class="mono">${esc((r.storage_classes || []).join(", "))}</td></tr>`).join("")
+      : '<tr><td colspan="4" style="color:var(--muted);">No PersistentVolumeClaims found.</td></tr>';
+  }
+  const orphs = storData.orphan_pvs || [];
+  if ($("orphanPvCount")) $("orphanPvCount").textContent = `${orphs.length} volumes`;
+  if ($("orphanPvBody")) {
+    $("orphanPvBody").innerHTML = orphs.length
+      ? orphs.map((p) => `<tr><td class="mono">${esc(p.name)}</td><td><span class="pill warn">${esc(p.phase)}</span></td><td class="mono"><strong>${esc(p.capacity_gib)} GiB</strong></td><td class="mono">${esc(p.storage_class)}</td><td class="mono">${esc(p.former_claim || "-")}</td></tr>`).join("")
+      : '<tr><td colspan="5" style="color:var(--ok);">✓ No Released/Orphan PVs wasting space.</td></tr>';
+  }
+}
+
+async function loadClusterServicesAndStorage(silent = false) {
+  const tok = getToken();
+  if (!tok) { if (!silent) openLoginModal(); return; }
+  try {
+    const [svc, stor] = await Promise.all([
+      apiReq("GET", "/api/v1/cluster-monitor/services", tok),
+      apiReq("GET", "/api/v1/cluster-monitor/storage", tok),
+    ]);
+    lastServicesData = svc;
+    lastStorageData = stor;
+    const ss = svc.summary || {};
+    const ts = stor.summary || {};
+    if ($("svcSourceBadge")) $("svcSourceBadge").textContent = `${svc.source || "k8s"} · ${stor.source || "storage"}`;
+    if ($("svcKpiTotal")) $("svcKpiTotal").textContent = String(ss.active_workloads ?? 0);
+    if ($("svcKpiHealth")) $("svcKpiHealth").textContent = `${ss.healthy_workloads ?? 0} healthy · ${ss.degraded_workloads ?? 0} degraded`;
+    if ($("svcKpiStorFree")) $("svcKpiStorFree").textContent = `${ts.schedulable_available_gib ?? 0} GiB`;
+    if ($("svcKpiStorTot")) $("svcKpiStorTot").textContent = `of ${ts.total_storage_gib ?? 0} GiB total (${ts.used_pct ?? 0}% used)`;
+    if ($("svcKpiPressure")) {
+      $("svcKpiPressure").textContent = String(ts.disk_pressure_disks ?? 0);
+      $("svcKpiPressure").style.color = (ts.disk_pressure_disks || 0) > 0 ? "var(--bad)" : "var(--ok)";
+    }
+    if ($("svcKpiPvcs")) $("svcKpiPvcs").textContent = String(ts.bound_pvcs ?? 0);
+    if ($("svcKpiPvcGib")) $("svcKpiPvcGib").textContent = `${ts.total_pvc_gib ?? 0} GiB claimed`;
+    if ($("svcKpiOrphan")) $("svcKpiOrphan").textContent = String(ts.orphan_pv_count ?? 0);
+    if ($("svcKpiOrphanGib")) $("svcKpiOrphanGib").textContent = `${ts.orphan_pv_gib ?? 0} GiB reclaimable`;
+
+    const nodeSel = $("svcNodeFilter");
+    if (nodeSel) {
+      const curN = nodeSel.value || "all";
+      const nList = Object.keys(svc.by_node || {}).sort();
+      nodeSel.innerHTML = '<option value="all">All Nodes</option>' + nList.map((n) => `<option value="${esc(n)}" ${n === curN ? "selected" : ""}>${esc(n)}</option>`).join("");
+    }
+    renderServicesPlacementBoard(svc, stor);
+    renderServicesTable();
+    renderStoragePanels(stor);
+  } catch (err) {
+    if (!silent) showToast(err.message, "bad");
+  }
+}
+
+document.querySelectorAll("#svcViewTabs .topo-view-btn").forEach((btn) => {
+  btn.addEventListener("click", () => switchSvcView(btn.getAttribute("data-sview")));
+});
+document.querySelectorAll("#svcCategoryChips .preset-chip").forEach((chip) => {
+  chip.addEventListener("click", () => {
+    svcCatFilter = chip.getAttribute("data-svccat") || "all";
+    document.querySelectorAll("#svcCategoryChips .preset-chip").forEach((c) => c.classList.toggle("active", c === chip));
+    renderServicesTable();
+  });
+});
+$("svcNodeFilter")?.addEventListener("change", renderServicesTable);
+$("svcSearchInput")?.addEventListener("input", renderServicesTable);
+$("refreshServicesBtn")?.addEventListener("click", () => loadClusterServicesAndStorage(false));
+document.body.addEventListener("click", (e) => {
+  const chip = e.target.closest("[data-inspect-svc]");
+  if (chip) { showServiceInspector(chip.dataset.inspectSvc, "svcInspector"); return; }
+  const row = e.target.closest("[data-inspect-svc-list]");
+  if (row) { showServiceInspector(row.dataset.inspectSvcList, "svcListInspector"); return; }
 });
 
 // Boot sequence: load public status, initialize OIDC, and run Auto-Onboarding / Login Gate

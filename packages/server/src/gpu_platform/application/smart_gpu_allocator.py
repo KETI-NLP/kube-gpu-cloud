@@ -275,6 +275,9 @@ def estimate_workload_requirements(
     optimizer: str = "adamw",
     required_vram_gib: float | None = None,
     required_tflops: float | None = None,
+    required_storage_gib: float | None = None,
+    required_cpu_cores: float | None = None,
+    required_ram_gib: float | None = None,
     gpus: int | None = None,
     require_nvlink: bool | None = None,
     allow_mig: bool = True,
@@ -323,6 +326,14 @@ def estimate_workload_requirements(
             },
             "required_vram_gib": round(req_vram, 2),
             "required_tflops": round(req_tf, 1),
+            "required_storage_gib": round(
+                float(required_storage_gib)
+                if required_storage_gib is not None
+                else max(10.0, req_vram * (2.5 if wtype == "training" else 1.2)),
+                1,
+            ),
+            "required_cpu_cores": float(required_cpu_cores) if required_cpu_cores is not None else None,
+            "required_ram_gib": float(required_ram_gib) if required_ram_gib is not None else None,
             "bandwidth_intensity": "compute_bound" if wtype == "training" else "memory_bound",
             "recommended_gpus": req_gpus,
             "require_nvlink": nvlink_needed,
@@ -399,6 +410,14 @@ def estimate_workload_requirements(
     )
     mig_eligible = bool(allow_mig and req_gpus == 1 and total_vram <= 36.0 and not nvlink_needed)
     mig_hint = _pick_mig_profile(total_vram) if mig_eligible else None
+    if required_storage_gib is not None:
+        est_storage_gib = max(0.0, float(required_storage_gib))
+    elif wtype == "training":
+        est_storage_gib = max(20.0, weights_gib * 4.5 + 30.0)
+    elif wtype == "finetuning_lora":
+        est_storage_gib = max(15.0, weights_gib * 2.2 + 15.0)
+    else:
+        est_storage_gib = max(10.0, weights_gib * 1.4 + 5.0)
 
     return {
         "mode": "workload_physics",
@@ -416,6 +435,9 @@ def estimate_workload_requirements(
         },
         "required_vram_gib": round(total_vram, 2),
         "required_tflops": round(req_tf, 1),
+        "required_storage_gib": round(est_storage_gib, 1),
+        "required_cpu_cores": float(required_cpu_cores) if required_cpu_cores is not None else None,
+        "required_ram_gib": float(required_ram_gib) if required_ram_gib is not None else None,
         "bandwidth_intensity": bw_intensity,
         "recommended_gpus": req_gpus,
         "require_nvlink": nvlink_needed,
@@ -624,6 +646,9 @@ class SmartGpuAllocatorManager:
         optimizer: str = "adamw",
         required_vram_gib: float | None = None,
         required_tflops: float | None = None,
+        required_storage_gib: float | None = None,
+        required_cpu_cores: float | None = None,
+        required_ram_gib: float | None = None,
         gpus: int | None = None,
         require_nvlink: bool | None = None,
         allow_mig: bool = True,
@@ -647,6 +672,9 @@ class SmartGpuAllocatorManager:
             optimizer=optimizer,
             required_vram_gib=required_vram_gib,
             required_tflops=required_tflops,
+            required_storage_gib=required_storage_gib,
+            required_cpu_cores=required_cpu_cores,
+            required_ram_gib=required_ram_gib,
             gpus=gpus,
             require_nvlink=require_nvlink,
             allow_mig=allow_mig,
@@ -665,6 +693,9 @@ class SmartGpuAllocatorManager:
 
         req_vram = float(profile["required_vram_gib"])
         req_gpus = int(profile["recommended_gpus"])
+        req_storage = float(profile.get("required_storage_gib") or 0.0)
+        req_cpu = profile.get("required_cpu_cores")
+        req_ram = profile.get("required_ram_gib")
         explicit_gpus = gpus is not None
         pref_sku_up = preferred_sku.strip().upper() if preferred_sku else ""
 
@@ -683,6 +714,49 @@ class SmartGpuAllocatorManager:
             if bool(node.get("quarantined", False)):
                 rejected.append(
                     {"node": node_name, "gpu_index": None, "reason": "node_quarantined"}
+                )
+                continue
+            # Storage, CPU & RAM host capacity checks (v4.6.0)
+            has_storage_telemetry = (
+                float(node.get("storage_total_gib", 0.0) or 0.0) > 0.0
+                or float(node.get("storage_available_gib", 0.0) or 0.0) > 0.0
+                or bool(node.get("disks"))
+                or bool(node.get("disk_pressure"))
+            )
+            node_sched_storage = float(
+                node.get(
+                    "storage_schedulable_gib",
+                    node.get("storage_available_gib", 0.0) or 0.0,
+                )
+                or 0.0
+            )
+            if has_storage_telemetry and req_storage > 0.0 and node_sched_storage < req_storage:
+                rejected.append(
+                    {
+                        "node": node_name,
+                        "gpu_index": None,
+                        "reason": f"insufficient_storage(need={req_storage}GiB,schedulable_avail={node_sched_storage}GiB,disk_pressure={bool(node.get('disk_pressure', False))})",
+                    }
+                )
+                continue
+            node_cpu = float(node.get("cpu_cores", 0.0) or 0.0)
+            if req_cpu is not None and node_cpu > 0.0 and node_cpu < float(req_cpu):
+                rejected.append(
+                    {
+                        "node": node_name,
+                        "gpu_index": None,
+                        "reason": f"insufficient_cpu(need={req_cpu}c,node={node_cpu}c)",
+                    }
+                )
+                continue
+            node_ram = float(node.get("memory_gib", 0.0) or 0.0)
+            if req_ram is not None and node_ram > 0.0 and node_ram < float(req_ram):
+                rejected.append(
+                    {
+                        "node": node_name,
+                        "gpu_index": None,
+                        "reason": f"insufficient_ram(need={req_ram}GiB,node={node_ram}GiB)",
+                    }
                 )
                 continue
 
@@ -886,6 +960,9 @@ class SmartGpuAllocatorManager:
                                     "link_speed_gbps": float(node_ic_meta.get("link_speed_gbps", 0.0) or 0.0),
                                     "rdma_enabled": bool(node_ic_meta.get("rdma_enabled", False)),
                                     "network_observed": bool(node_ic_meta.get("observed", False)),
+                                    "required_storage_gib": req_storage,
+                                    "node_schedulable_storage_gib": round(node_sched_storage, 1) if has_storage_telemetry else None,
+                                    "disk_pressure": bool(node.get("disk_pressure", False)),
                                     "pcie_roots": sorted({str(x.get("pcie_root")) for x in chosen_list if x.get("pcie_root")}),
                                     "numa_nodes": sorted({int(x["numa_node"]) for x in chosen_list if x.get("numa_node") is not None}),
                                 },
@@ -1286,6 +1363,15 @@ def register_smart_gpu_allocator_routes(
             else None,
             "required_tflops": float(body["required_tflops"])
             if body.get("required_tflops") is not None
+            else None,
+            "required_storage_gib": float(body["required_storage_gib"])
+            if body.get("required_storage_gib") is not None
+            else None,
+            "required_cpu_cores": float(body["required_cpu_cores"])
+            if body.get("required_cpu_cores") is not None
+            else None,
+            "required_ram_gib": float(body["required_ram_gib"])
+            if body.get("required_ram_gib") is not None
             else None,
             "gpus": int(body["gpus"]) if body.get("gpus") is not None else None,
             "require_nvlink": bool(body["require_nvlink"])
