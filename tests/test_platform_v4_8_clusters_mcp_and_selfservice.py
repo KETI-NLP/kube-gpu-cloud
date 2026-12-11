@@ -65,6 +65,19 @@ def test_kubeconfig_parser_extracts_server_context_and_auth():
     assert conn["token"] == "super-secret-k8s-bearer-token-9999"
     assert "prod-h100-ctx" in conn["available_contexts"]
 
+    # Also verify Rancher / Go YAML multi-line backslash-continued quoted base64 values
+    rancher_yaml = (
+        'apiVersion: v1\nkind: Config\ncurrent-context: "local"\nclusters:\n'
+        '- name: "local"\n  cluster:\n    server: "https://10.1.92.12:6443"\n'
+        '    certificate-authority-data: "LS0tLS1CRUdJTi\\\n'
+        '      BDRVJUSUZJQ0FURS0tLS0tCg=="\n'
+        'contexts:\n- name: "local"\n  context:\n    cluster: "local"\n    user: "u1"\n'
+        'users:\n- name: "u1"\n  user:\n    token: "tok-123"\n'
+    )
+    rconn = extract_kubeconfig_connection(rancher_yaml)
+    assert rconn["ca_data"] == "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCg=="
+    assert rconn["token"] == "tok-123"
+
     with pytest.raises(ValueError):
         extract_kubeconfig_connection("apiVersion: v1\nkind: Config\nclusters: []")
 

@@ -1422,6 +1422,23 @@ def register_smart_gpu_allocator_routes(
             required_scope="workloads:submit",
         )
         body = await request.json()
+        gr_mgr = getattr(app.state, "guardrail_profile_manager", None)
+        if gr_mgr is not None:
+            req_gpus = body.get("required_gpus")
+            ok_gr, viol = gr_mgr.check_action(
+                tenant_id=tid,
+                owner_id=owner,
+                user_account_manager=getattr(app.state, "user_account_manager", None),
+                team_budget_cap_manager=getattr(app.state, "team_budget_cap_manager", None),
+                gpus=int(req_gpus) if req_gpus is not None else 1,
+                gpu_sku=str(body.get("preferred_sku") or "") or None,
+                duration_hours=float(body.get("duration_hours", 1.0)),
+            )
+            if not ok_gr and viol is not None:
+                return JSONResponse(
+                    {"allocated": False, "error": viol},
+                    status_code=int(viol.get("status_code", 403)),
+                )
         try:
             out = mgr.allocate(
                 tenant_id=tid,

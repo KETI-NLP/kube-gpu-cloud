@@ -130,6 +130,8 @@ def _public_user(rec: dict[str, Any]) -> dict[str, Any]:
         "role": rec["role"],
         "scopes": list(ROLE_SCOPE_MAP.get(rec["role"], ["monitoring:read"])),
         "team_id": rec.get("team_id") or "default",
+        "guardrail_id": rec.get("guardrail_id") or None,
+        "monthly_budget_microcredits": int(rec.get("monthly_budget_microcredits", 0)),
         "status": rec.get("status") or "Active",
         "created_at": rec.get("created_at"),
         "updated_at": rec.get("updated_at"),
@@ -174,6 +176,8 @@ class UserAccountManager:
         email: str = "",
         role: str = "Researcher",
         team_id: str = "default",
+        guardrail_id: str | None = None,
+        monthly_budget_microcredits: int = 0,
         iam_manager=None,
     ) -> dict[str, Any]:
         uname = username.strip().lower()
@@ -203,6 +207,8 @@ class UserAccountManager:
                 "email": email.strip(),
                 "role": clean_role,
                 "team_id": team_id.strip() or "default",
+                "guardrail_id": (guardrail_id or "").strip() or None,
+                "monthly_budget_microcredits": max(0, int(monthly_budget_microcredits or 0)),
                 "status": "Active",
                 "password_salt": salt_b64,
                 "password_hash": hash_b64,
@@ -359,6 +365,8 @@ class UserAccountManager:
         email: str | None = None,
         role: str | None = None,
         team_id: str | None = None,
+        guardrail_id: str | None = None,
+        monthly_budget_microcredits: int | None = None,
         status: str | None = None,
         api_key_store=None,
         iam_manager=None,
@@ -378,6 +386,10 @@ class UserAccountManager:
                 rec["role"] = clean_role
             if team_id is not None:
                 rec["team_id"] = team_id.strip() or "default"
+            if guardrail_id is not None:
+                rec["guardrail_id"] = guardrail_id.strip() or None
+            if monthly_budget_microcredits is not None:
+                rec["monthly_budget_microcredits"] = max(0, int(monthly_budget_microcredits))
             if status is not None:
                 st = status.strip()
                 if st not in {"Active", "Suspended"}:
@@ -685,6 +697,8 @@ def register_user_account_routes(
                 email=str(body.get("email", "")),
                 role=str(body.get("role", "Researcher")),
                 team_id=str(body.get("team_id", "default")),
+                guardrail_id=body.get("guardrail_id"),
+                monthly_budget_microcredits=int(body.get("monthly_budget_microcredits", 0) or 0),
                 iam_manager=getattr(app.state, "iam_policy_manager", None),
             )
             return JSONResponse(user, status_code=201)
@@ -714,6 +728,12 @@ def register_user_account_routes(
                 email=body.get("email"),
                 role=body.get("role"),
                 team_id=body.get("team_id"),
+                guardrail_id=body.get("guardrail_id"),
+                monthly_budget_microcredits=(
+                    int(body["monthly_budget_microcredits"])
+                    if "monthly_budget_microcredits" in body and body["monthly_budget_microcredits"] is not None
+                    else None
+                ),
                 status=body.get("status"),
                 api_key_store=getattr(app.state, "api_key_store", None),
                 iam_manager=getattr(app.state, "iam_policy_manager", None),

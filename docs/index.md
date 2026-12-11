@@ -1,7 +1,9 @@
 # Kube GPU Cloud 문서 포털
 
-**Kube GPU Cloud** (`KETI-NLP/kube-gpu-cloud`, `v4.9.0`) 공식 문서에 오신 것을 환영합니다.  
+**Kube GPU Cloud** (`KETI-NLP/kube-gpu-cloud`, `v4.10.0`) 공식 문서에 오신 것을 환영합니다.  
 역할에 맞는 가이드를 선택해 시작하세요.
+
+- **NEW (`v4.10.0` 3-Layer Teams, OpenRouter-Style Guardrails & Modal User Hub)**: [팀 월간 예산 + OpenRouter 스타일 재사용 가드레일(최대 GPU/허용 SKU/위험 MCP 도구 차단/예산 상한) + 모달 기반 `Users, Teams & Guardrails` 3-탭 허브 + 할당기/스케줄러/원격 `/mcp` 실시간 강제 적용 & 무모킹 실클러스터 Day-0→Day-1 E2E 검증](releases/v4.10.0.md)
 
 - **NEW (`v4.9.0` Role-Aware Admin/User Lifecycle UX & Self-Service Account Security)**: [역할 인식 사이드바(일반 유저 관리자 메뉴 자동 숨김)·Admin Day-0 vs Researcher Day-1 맞춤 대시보드, 본인 비밀번호 변경(`POST /api/v1/auth/change-password`) & 내 계정 모달, 관리자 임시 비밀번호 자동 생성·1-Click 웰컴 초대장 복사, `Connect AI Agent` 내 본인 MCP 키 관리(회전/폐기) 및 한/영 `i18n`·`⌘K` 완비](releases/v4.9.0.md)
 

@@ -1,0 +1,685 @@
+"""v4.10.0 OpenRouter-Style Guardrail Profiles & Unified Team Budget Governance.
+
+Simplifies GPU cloud governance into 3 clean layers:
+  1) Team (organizational unit + monthly budget cap + default guardrail),
+  2) Guardrail Profile (reusable safety preset: max GPUs/job, max concurrent GPUs,
+     allowed GPU SKUs, max duration, monthly per-user budget, blocked MCP tools, expedite permission),
+  3) User + Role (assigned to 1 Team + 1 Guardrail, automatically inherited by personal MCP API keys).
+
+Enforced in real time across SmartGpuAllocator, Scheduler job submission, and Remote HTTP MCP (`/mcp`).
+"""
+
+from __future__ import annotations
+
+import re
+import threading
+from datetime import UTC, datetime
+from typing import Any
+from uuid import uuid4
+
+from fastapi import Header, Request
+from fastapi.responses import JSONResponse
+
+from gpu_platform.application.org_teams import authenticate_actor_or_api_key
+from gpu_platform.application.state_store import MemoryStateStore, PlatformStateStore
+
+_NS_GUARDRAILS = "v4_10_guardrail_profiles"
+_NS_TEAMS_GOV = "v4_10_team_governance"
+_SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9\-_]{1,48}$")
+
+
+def _now_iso() -> str:
+    return datetime.now(UTC).isoformat()
+
+
+DEFAULT_GUARDRAIL_PRESETS: list[dict[str, Any]] = [
+    {
+        "id": "gr-standard-researcher",
+        "name": "Standard Researcher",
+        "badge": "🟢 Standard",
+        "description": "Balanced everyday defaults for ML researchers (up to 2 GPUs/job, dangerous cluster ops blocked).",
+        "max_gpus_per_job": 2,
+        "max_concurrent_gpus": 4,
+        "max_duration_hours": 24,
+        "monthly_budget_microcredits": 200000,
+        "allowed_skus": [],
+        "blocked_mcp_tools": [
+            "gpu_k8s_apply_manifest",
+            "gpu_reap_idle_gpus",
+            "gpu_bootstrap_team",
+            "gpu_storage_gc",
+        ],
+        "allow_urgent_expedite": False,
+        "is_preset": True,
+    },
+    {
+        "id": "gr-intern-sandbox",
+        "name": "Intern / Sandbox (Strict)",
+        "badge": "🟡 Strict",
+        "description": "Tight safety rail for interns, guests, and evaluation sandboxes (1 GPU max, 4h max, strict budget).",
+        "max_gpus_per_job": 1,
+        "max_concurrent_gpus": 1,
+        "max_duration_hours": 4,
+        "monthly_budget_microcredits": 30000,
+        "allowed_skus": [],
+        "blocked_mcp_tools": [
+            "gpu_k8s_apply_manifest",
+            "gpu_reap_idle_gpus",
+            "gpu_bootstrap_team",
+            "gpu_storage_gc",
+            "gpu_generate_invoice",
+        ],
+        "allow_urgent_expedite": False,
+        "is_preset": True,
+    },
+    {
+        "id": "gr-heavy-training",
+        "name": "Heavy Training / Team Lead",
+        "badge": "🔵 High Capacity",
+        "description": "Multi-GPU training rail for senior researchers and team leads (up to 8 GPUs/job, urgent expedite allowed).",
+        "max_gpus_per_job": 8,
+        "max_concurrent_gpus": 16,
+        "max_duration_hours": 168,
+        "monthly_budget_microcredits": 1000000,
+        "allowed_skus": [],
+        "blocked_mcp_tools": ["gpu_k8s_apply_manifest"],
+        "allow_urgent_expedite": True,
+        "is_preset": True,
+    },
+]
+
+
+class GuardrailProfileManager:
+    """Manages OpenRouter-style Guardrail Profiles & unified Team Budgets per tenant."""
+
+    def __init__(self, *, state_store: PlatformStateStore | None = None) -> None:
+        self._store: PlatformStateStore = state_store or MemoryStateStore()
+        self._lock = threading.Lock()
+
+    def _gkey(self, tenant_id: str, profile_id: str) -> str:
+        return f"{tenant_id}::{profile_id}"
+
+    def _tkey(self, tenant_id: str, team_id: str) -> str:
+        return f"{tenant_id}::{team_id}"
+
+    def ensure_presets(self, tenant_id: str) -> None:
+        with self._lock:
+            existing = self._store.list(_NS_GUARDRAILS, tenant_id=tenant_id)
+            existing_ids = {str(r.get("id")) for r in existing}
+            now = _now_iso()
+            for preset in DEFAULT_GUARDRAIL_PRESETS:
+                if preset["id"] not in existing_ids:
+                    rec = {
+                        **preset,
+                        "tenant_id": tenant_id,
+                        "created_at": now,
+                        "updated_at": now,
+                    }
+                    self._store.put(
+                        _NS_GUARDRAILS, self._gkey(tenant_id, preset["id"]), rec, tenant_id=tenant_id
+                    )
+
+    def list_profiles(self, tenant_id: str) -> list[dict[str, Any]]:
+        self.ensure_presets(tenant_id)
+        rows = self._store.list(_NS_GUARDRAILS, tenant_id=tenant_id)
+        return sorted(rows, key=lambda r: (not bool(r.get("is_preset")), str(r.get("name", "")).lower()))
+
+    def get_profile(self, tenant_id: str, profile_id: str) -> dict[str, Any] | None:
+        self.ensure_presets(tenant_id)
+        rec = self._store.get(_NS_GUARDRAILS, self._gkey(tenant_id, profile_id))
+        if rec is None or rec.get("tenant_id") != tenant_id:
+            return None
+        return dict(rec)
+
+    def upsert_profile(
+        self,
+        *,
+        tenant_id: str,
+        name: str,
+        profile_id: str | None = None,
+        description: str = "",
+        badge: str = "🛡️ Custom",
+        max_gpus_per_job: int = 2,
+        max_concurrent_gpus: int = 4,
+        max_duration_hours: int = 24,
+        monthly_budget_microcredits: int = 100000,
+        allowed_skus: list[str] | None = None,
+        blocked_mcp_tools: list[str] | None = None,
+        allow_urgent_expedite: bool = False,
+    ) -> dict[str, Any]:
+        clean_name = str(name or "").strip()
+        if not clean_name:
+            raise ValueError("Guardrail name is required")
+        pid = (profile_id or "").strip()
+        if not pid:
+            slug = re.sub(r"[^a-z0-9\-_]+", "-", clean_name.lower()).strip("-_")[:36]
+            pid = f"gr-{slug or 'custom'}-{uuid4().hex[:5]}"
+        if not _SLUG_RE.match(pid):
+            raise ValueError(f"Invalid guardrail id '{pid}'")
+        skus = [str(s).strip() for s in (allowed_skus or []) if str(s).strip()]
+        blocked = [str(t).strip() for t in (blocked_mcp_tools or []) if str(t).strip()]
+        now = _now_iso()
+        with self._lock:
+            prev = self._store.get(_NS_GUARDRAILS, self._gkey(tenant_id, pid))
+            rec: dict[str, Any] = {
+                "id": pid,
+                "tenant_id": tenant_id,
+                "name": clean_name,
+                "badge": str(badge or "🛡️ Custom").strip(),
+                "description": str(description or "").strip(),
+                "max_gpus_per_job": max(1, int(max_gpus_per_job)),
+                "max_concurrent_gpus": max(1, int(max_concurrent_gpus)),
+                "max_duration_hours": max(1, int(max_duration_hours)),
+                "monthly_budget_microcredits": max(0, int(monthly_budget_microcredits)),
+                "allowed_skus": skus,
+                "blocked_mcp_tools": blocked,
+                "allow_urgent_expedite": bool(allow_urgent_expedite),
+                "is_preset": bool(prev.get("is_preset", False)) if prev else False,
+                "created_at": str(prev.get("created_at", now)) if prev else now,
+                "updated_at": now,
+            }
+            self._store.put(_NS_GUARDRAILS, self._gkey(tenant_id, pid), rec, tenant_id=tenant_id)
+        return rec
+
+    def delete_profile(self, tenant_id: str, profile_id: str) -> bool:
+        with self._lock:
+            key = self._gkey(tenant_id, profile_id)
+            rec = self._store.get(_NS_GUARDRAILS, key)
+            if rec is None or rec.get("tenant_id") != tenant_id:
+                return False
+            if rec.get("is_preset"):
+                raise ValueError("Built-in guardrail presets can be edited but not deleted")
+            self._store.delete(_NS_GUARDRAILS, key)
+            return True
+
+    # --- Unified Teams & Budgets ---
+
+    def list_teams(
+        self,
+        tenant_id: str,
+        *,
+        user_account_manager=None,
+        team_budget_cap_manager=None,
+    ) -> list[dict[str, Any]]:
+        rows = self._store.list(_NS_TEAMS_GOV, tenant_id=tenant_id)
+        by_id: dict[str, dict[str, Any]] = {str(r["team_id"]): dict(r) for r in rows}
+
+        # Sync spend from TeamBudgetCapManager if present
+        if team_budget_cap_manager is not None and hasattr(team_budget_cap_manager, "list_caps"):
+            for cap in team_budget_cap_manager.list_caps(tenant_id):
+                tid_name = str(cap.get("team_id") or "")
+                if not tid_name:
+                    continue
+                if tid_name not in by_id:
+                    by_id[tid_name] = {
+                        "team_id": tid_name,
+                        "tenant_id": tenant_id,
+                        "display_name": tid_name,
+                        "description": "",
+                        "default_guardrail_id": "gr-standard-researcher",
+                        "monthly_budget_microcredits": int(cap.get("monthly_limit_microcredits", 0)),
+                        "spent_microcredits": int(cap.get("spent_microcredits", 0)),
+                        "exceed_action": str(cap.get("exceed_action", "block")),
+                        "created_at": cap.get("updated_at") or _now_iso(),
+                        "updated_at": cap.get("updated_at") or _now_iso(),
+                    }
+                else:
+                    by_id[tid_name]["spent_microcredits"] = int(cap.get("spent_microcredits", 0))
+
+        # Count team members from UserAccountManager
+        member_counts: dict[str, int] = {}
+        if user_account_manager is not None and hasattr(user_account_manager, "list_users"):
+            for u in user_account_manager.list_users(tenant_id):
+                ut = str(u.get("team_id") or "default")
+                member_counts[ut] = member_counts.get(ut, 0) + 1
+                if ut not in by_id:
+                    by_id[ut] = {
+                        "team_id": ut,
+                        "tenant_id": tenant_id,
+                        "display_name": ut,
+                        "description": "Auto-discovered from active user accounts",
+                        "default_guardrail_id": "gr-standard-researcher",
+                        "monthly_budget_microcredits": 0,
+                        "spent_microcredits": 0,
+                        "exceed_action": "block",
+                        "created_at": _now_iso(),
+                        "updated_at": _now_iso(),
+                    }
+
+        out: list[dict[str, Any]] = []
+        for tid_name, rec in sorted(by_id.items()):
+            lim = int(rec.get("monthly_budget_microcredits", 0))
+            spent = int(rec.get("spent_microcredits", 0))
+            pct = round((spent / lim) * 100.0, 1) if lim > 0 else 0.0
+            out.append(
+                {
+                    **rec,
+                    "member_count": member_counts.get(tid_name, 0),
+                    "utilization_pct": pct,
+                }
+            )
+        return out
+
+    def get_team(self, tenant_id: str, team_id: str) -> dict[str, Any] | None:
+        rec = self._store.get(_NS_TEAMS_GOV, self._tkey(tenant_id, team_id))
+        if rec is None or rec.get("tenant_id") != tenant_id:
+            return None
+        return dict(rec)
+
+    def upsert_team(
+        self,
+        *,
+        tenant_id: str,
+        team_id: str,
+        display_name: str = "",
+        description: str = "",
+        default_guardrail_id: str = "gr-standard-researcher",
+        monthly_budget_microcredits: int = 250000,
+        exceed_action: str = "block",
+        team_budget_cap_manager=None,
+    ) -> dict[str, Any]:
+        clean_tid = str(team_id or "").strip().lower()
+        if not _SLUG_RE.match(clean_tid):
+            raise ValueError(
+                "team_id must be 2-49 lowercase alphanumeric, hyphen, or underscore characters"
+            )
+        action = str(exceed_action or "block").strip().lower()
+        if action not in {"block", "downgrade_to_spot", "warn_only"}:
+            raise ValueError("exceed_action must be 'block', 'downgrade_to_spot', or 'warn_only'")
+        lim = max(0, int(monthly_budget_microcredits))
+        now = _now_iso()
+        with self._lock:
+            prev = self._store.get(_NS_TEAMS_GOV, self._tkey(tenant_id, clean_tid))
+            rec: dict[str, Any] = {
+                "team_id": clean_tid,
+                "tenant_id": tenant_id,
+                "display_name": (display_name or "").strip() or clean_tid,
+                "description": (description or "").strip(),
+                "default_guardrail_id": (default_guardrail_id or "").strip() or "gr-standard-researcher",
+                "monthly_budget_microcredits": lim,
+                "spent_microcredits": int(prev.get("spent_microcredits", 0)) if prev else 0,
+                "exceed_action": action,
+                "created_at": str(prev.get("created_at", now)) if prev else now,
+                "updated_at": now,
+            }
+            self._store.put(_NS_TEAMS_GOV, self._tkey(tenant_id, clean_tid), rec, tenant_id=tenant_id)
+        if team_budget_cap_manager is not None and lim > 0 and hasattr(team_budget_cap_manager, "set_cap"):
+            try:
+                team_budget_cap_manager.set_cap(
+                    tenant_id=tenant_id,
+                    team_id=clean_tid,
+                    monthly_limit_microcredits=lim,
+                    exceed_action=action if action != "warn_only" else "block",
+                )
+            except Exception:
+                pass
+        return rec
+
+    def delete_team(self, tenant_id: str, team_id: str) -> bool:
+        with self._lock:
+            key = self._tkey(tenant_id, team_id)
+            rec = self._store.get(_NS_TEAMS_GOV, key)
+            if rec is None or rec.get("tenant_id") != tenant_id:
+                return False
+            self._store.delete(_NS_TEAMS_GOV, key)
+            return True
+
+    # --- Real-Time Guardrail Resolution & Enforcement ---
+
+    def resolve_effective(
+        self,
+        *,
+        tenant_id: str,
+        owner_id: str,
+        user_account_manager=None,
+        team_budget_cap_manager=None,
+    ) -> dict[str, Any]:
+        """Resolve the effective Guardrail + Team/Personal Budget for an authenticated actor."""
+        username = owner_id[5:] if owner_id.startswith("user:") else owner_id
+        user_rec: dict[str, Any] | None = None
+        if user_account_manager is not None and hasattr(user_account_manager, "list_users"):
+            for u in user_account_manager.list_users(tenant_id):
+                if u.get("username") == username or u.get("id") == owner_id:
+                    user_rec = u
+                    break
+
+        role = str(user_rec.get("role", "")) if user_rec else ""
+        is_admin = role in {"PlatformSuperAdmin", "ClusterOpsAdmin"} or user_rec is None
+        team_id = str(user_rec.get("team_id") or "default") if user_rec else "default"
+        team_rec = self.get_team(tenant_id, team_id)
+        guardrail_id = (
+            str(user_rec.get("guardrail_id") or "").strip()
+            if user_rec and user_rec.get("guardrail_id")
+            else (
+                str(team_rec.get("default_guardrail_id") or "").strip()
+                if team_rec
+                else ""
+            )
+        )
+        profile = self.get_profile(tenant_id, guardrail_id) if guardrail_id else None
+        personal_budget = int(user_rec.get("monthly_budget_microcredits", 0)) if user_rec else 0
+
+        team_budget_limit = int(team_rec.get("monthly_budget_microcredits", 0)) if team_rec else 0
+        team_budget_spent = int(team_rec.get("spent_microcredits", 0)) if team_rec else 0
+        if team_budget_cap_manager is not None and hasattr(team_budget_cap_manager, "list_caps"):
+            for cap in team_budget_cap_manager.list_caps(tenant_id):
+                if cap.get("team_id") == team_id:
+                    team_budget_limit = max(team_budget_limit, int(cap.get("monthly_limit_microcredits", 0)))
+                    team_budget_spent = int(cap.get("spent_microcredits", 0))
+
+        return {
+            "owner_id": owner_id,
+            "username": username,
+            "role": role or ("Admin" if is_admin else "User"),
+            "is_admin": is_admin,
+            "team_id": team_id,
+            "guardrail_id": profile["id"] if profile else None,
+            "guardrail": profile,
+            "personal_budget_microcredits": personal_budget,
+            "team_budget_microcredits": team_budget_limit,
+            "team_spent_microcredits": team_budget_spent,
+            "team_exceed_action": str(team_rec.get("exceed_action", "block")) if team_rec else "block",
+        }
+
+    def check_action(
+        self,
+        *,
+        tenant_id: str,
+        owner_id: str,
+        user_account_manager=None,
+        team_budget_cap_manager=None,
+        gpus: int | None = None,
+        gpu_sku: str | None = None,
+        duration_hours: float | None = None,
+        priority_tier: str | None = None,
+        mcp_tool: str | None = None,
+        estimated_microcredits: int = 0,
+    ) -> tuple[bool, dict[str, Any] | None]:
+        """Enforce effective Guardrail & Team Budget. Admins bypass user guardrails unless explicitly bound."""
+        eff = self.resolve_effective(
+            tenant_id=tenant_id,
+            owner_id=owner_id,
+            user_account_manager=user_account_manager,
+            team_budget_cap_manager=team_budget_cap_manager,
+        )
+        if eff["is_admin"]:
+            return True, None
+        gr = eff.get("guardrail")
+        if gr is not None:
+            if mcp_tool and mcp_tool in (gr.get("blocked_mcp_tools") or []):
+                return False, {
+                    "code": "GuardrailViolation",
+                    "status_code": 403,
+                    "guardrail_id": gr["id"],
+                    "guardrail_name": gr["name"],
+                    "rule": "blocked_mcp_tools",
+                    "message": f"Guardrail '{gr['name']}' blocks MCP tool '{mcp_tool}' for your account/team.",
+                }
+            if gpus is not None and int(gpus) > int(gr.get("max_gpus_per_job", 999)):
+                return False, {
+                    "code": "GuardrailViolation",
+                    "status_code": 403,
+                    "guardrail_id": gr["id"],
+                    "guardrail_name": gr["name"],
+                    "rule": "max_gpus_per_job",
+                    "message": (
+                        f"Requested {gpus} GPU(s) exceeds Guardrail '{gr['name']}' limit "
+                        f"of {gr['max_gpus_per_job']} GPU(s) per job."
+                    ),
+                }
+            allowed_skus = list(gr.get("allowed_skus") or [])
+            if gpu_sku and allowed_skus and gpu_sku not in allowed_skus:
+                return False, {
+                    "code": "GuardrailViolation",
+                    "status_code": 403,
+                    "guardrail_id": gr["id"],
+                    "guardrail_name": gr["name"],
+                    "rule": "allowed_skus",
+                    "message": (
+                        f"GPU SKU '{gpu_sku}' is not permitted by Guardrail '{gr['name']}' "
+                        f"(allowed: {', '.join(allowed_skus)})."
+                    ),
+                }
+            if duration_hours is not None and float(duration_hours) > float(gr.get("max_duration_hours", 9999)):
+                return False, {
+                    "code": "GuardrailViolation",
+                    "status_code": 403,
+                    "guardrail_id": gr["id"],
+                    "guardrail_name": gr["name"],
+                    "rule": "max_duration_hours",
+                    "message": (
+                        f"Requested duration {duration_hours}h exceeds Guardrail '{gr['name']}' limit "
+                        f"of {gr['max_duration_hours']}h."
+                    ),
+                }
+            if priority_tier == "urgent" and not bool(gr.get("allow_urgent_expedite", False)):
+                return False, {
+                    "code": "GuardrailViolation",
+                    "status_code": 403,
+                    "guardrail_id": gr["id"],
+                    "guardrail_name": gr["name"],
+                    "rule": "allow_urgent_expedite",
+                    "message": f"Urgent priority is not enabled under Guardrail '{gr['name']}'.",
+                }
+        # Team hard budget cap enforcement
+        team_lim = int(eff.get("team_budget_microcredits") or 0)
+        team_spent = int(eff.get("team_spent_microcredits") or 0)
+        if (
+            team_lim > 0
+            and eff.get("team_exceed_action") == "block"
+            and (team_spent + max(0, int(estimated_microcredits))) > team_lim
+        ):
+            return False, {
+                "code": "BudgetCapExceeded",
+                "status_code": 402,
+                "team_id": eff["team_id"],
+                "rule": "team_monthly_budget",
+                "message": (
+                    f"Team '{eff['team_id']}' monthly budget cap exceeded "
+                    f"({team_spent}/{team_lim} µC)."
+                ),
+            }
+        return True, None
+
+
+def register_guardrail_profile_routes(
+    app,
+    uow_factory,
+    run,
+    token_parser,
+    *,
+    state_store: PlatformStateStore | None = None,
+) -> GuardrailProfileManager:
+    mgr = GuardrailProfileManager(state_store=state_store)
+    app.state.guardrail_profile_manager = mgr
+
+    @app.get("/api/v1/guardrails/profiles", include_in_schema=False)
+    def list_guardrail_profiles_route(authorization: str | None = Header(default=None)):
+        tid, _owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="monitoring:read",
+        )
+        items = mgr.list_profiles(tid)
+        return JSONResponse({"items": items, "count": len(items)})
+
+    @app.get("/api/v1/guardrails/effective", include_in_schema=False)
+    def get_effective_guardrail_route(authorization: str | None = Header(default=None)):
+        tid, owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="monitoring:read",
+        )
+        eff = mgr.resolve_effective(
+            tenant_id=tid,
+            owner_id=owner,
+            user_account_manager=getattr(app.state, "user_account_manager", None),
+            team_budget_cap_manager=getattr(app.state, "team_budget_cap_manager", None),
+        )
+        return JSONResponse(eff)
+
+    @app.post("/api/v1/guardrails/profiles", include_in_schema=False)
+    async def create_guardrail_profile_route(
+        request: Request, authorization: str | None = Header(default=None)
+    ):
+        tid, _owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="ops:admin",
+        )
+        try:
+            body = await request.json()
+            rec = mgr.upsert_profile(
+                tenant_id=tid,
+                profile_id=body.get("id"),
+                name=str(body.get("name", "")),
+                description=str(body.get("description", "")),
+                badge=str(body.get("badge", "🛡️ Custom")),
+                max_gpus_per_job=int(body.get("max_gpus_per_job", 2)),
+                max_concurrent_gpus=int(body.get("max_concurrent_gpus", 4)),
+                max_duration_hours=int(body.get("max_duration_hours", 24)),
+                monthly_budget_microcredits=int(body.get("monthly_budget_microcredits", 100000)),
+                allowed_skus=body.get("allowed_skus") or [],
+                blocked_mcp_tools=body.get("blocked_mcp_tools") or [],
+                allow_urgent_expedite=bool(body.get("allow_urgent_expedite", False)),
+            )
+        except (ValueError, TypeError) as exc:
+            return JSONResponse(
+                {"error": {"code": "InvalidInput", "message": str(exc)}}, status_code=422
+            )
+        return JSONResponse(rec, status_code=201)
+
+    @app.put("/api/v1/guardrails/profiles/{profile_id}", include_in_schema=False)
+    async def update_guardrail_profile_route(
+        profile_id: str, request: Request, authorization: str | None = Header(default=None)
+    ):
+        tid, _owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="ops:admin",
+        )
+        try:
+            body = await request.json()
+            rec = mgr.upsert_profile(
+                tenant_id=tid,
+                profile_id=profile_id,
+                name=str(body.get("name", profile_id)),
+                description=str(body.get("description", "")),
+                badge=str(body.get("badge", "🛡️ Custom")),
+                max_gpus_per_job=int(body.get("max_gpus_per_job", 2)),
+                max_concurrent_gpus=int(body.get("max_concurrent_gpus", 4)),
+                max_duration_hours=int(body.get("max_duration_hours", 24)),
+                monthly_budget_microcredits=int(body.get("monthly_budget_microcredits", 100000)),
+                allowed_skus=body.get("allowed_skus") or [],
+                blocked_mcp_tools=body.get("blocked_mcp_tools") or [],
+                allow_urgent_expedite=bool(body.get("allow_urgent_expedite", False)),
+            )
+        except (ValueError, TypeError) as exc:
+            return JSONResponse(
+                {"error": {"code": "InvalidInput", "message": str(exc)}}, status_code=422
+            )
+        return JSONResponse(rec)
+
+    @app.delete("/api/v1/guardrails/profiles/{profile_id}", include_in_schema=False)
+    def delete_guardrail_profile_route(
+        profile_id: str, authorization: str | None = Header(default=None)
+    ):
+        tid, _owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="ops:admin",
+        )
+        try:
+            ok = mgr.delete_profile(tid, profile_id)
+        except ValueError as exc:
+            return JSONResponse(
+                {"error": {"code": "PresetProtected", "message": str(exc)}}, status_code=400
+            )
+        if not ok:
+            return JSONResponse(
+                {"error": {"code": "NotFound", "message": "Guardrail profile not found"}},
+                status_code=404,
+            )
+        return JSONResponse({"deleted": True, "id": profile_id})
+
+    @app.get("/api/v1/teams/governance", include_in_schema=False)
+    def list_teams_governance_route(authorization: str | None = Header(default=None)):
+        tid, _owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="monitoring:read",
+        )
+        items = mgr.list_teams(
+            tid,
+            user_account_manager=getattr(app.state, "user_account_manager", None),
+            team_budget_cap_manager=getattr(app.state, "team_budget_cap_manager", None),
+        )
+        return JSONResponse({"items": items, "count": len(items)})
+
+    @app.post("/api/v1/teams/governance", include_in_schema=False)
+    async def upsert_team_governance_route(
+        request: Request, authorization: str | None = Header(default=None)
+    ):
+        tid, _owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="ops:admin",
+        )
+        try:
+            body = await request.json()
+            rec = mgr.upsert_team(
+                tenant_id=tid,
+                team_id=str(body.get("team_id", "")),
+                display_name=str(body.get("display_name", "")),
+                description=str(body.get("description", "")),
+                default_guardrail_id=str(body.get("default_guardrail_id", "gr-standard-researcher")),
+                monthly_budget_microcredits=int(body.get("monthly_budget_microcredits", 250000)),
+                exceed_action=str(body.get("exceed_action", "block")),
+                team_budget_cap_manager=getattr(app.state, "team_budget_cap_manager", None),
+            )
+        except (ValueError, TypeError) as exc:
+            return JSONResponse(
+                {"error": {"code": "InvalidInput", "message": str(exc)}}, status_code=422
+            )
+        return JSONResponse(rec, status_code=201)
+
+    @app.delete("/api/v1/teams/governance/{team_id}", include_in_schema=False)
+    def delete_team_governance_route(
+        team_id: str, authorization: str | None = Header(default=None)
+    ):
+        tid, _owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="ops:admin",
+        )
+        if not mgr.delete_team(tid, team_id):
+            return JSONResponse(
+                {"error": {"code": "NotFound", "message": "Team not found"}}, status_code=404
+            )
+        return JSONResponse({"deleted": True, "team_id": team_id})
+
+    return mgr

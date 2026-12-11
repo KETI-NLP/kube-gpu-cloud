@@ -1724,49 +1724,84 @@ DASHBOARD_HTML = """<!DOCTYPE html>
         </section>
       </div>
 
-      <!-- ==================== PAGE 8A: USERS & DIRECTORY ==================== -->
+      <!-- ==================== PAGE 8A: USERS, TEAMS & GUARDRAILS HUB (v4.10.0) ==================== -->
       <div class="page-view" id="page-users">
         <div class="page-header">
           <div>
-            <h2>Users &amp; Role Directory</h2>
-            <div class="page-sub">Create local user accounts, assign 7 Preset Managed Roles, suspend/activate sessions &amp; bootstrap new teams.</div>
+            <h2>Users, Teams &amp; Guardrails</h2>
+            <div class="page-sub">Simple 3-layer governance: assign each user a Role, Team (monthly budget), and reusable OpenRouter-style Guardrail (max GPUs, SKUs &amp; MCP tool safety).</div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button id="refreshUsersBtn" class="secondary">↻ Refresh Directory</button>
-            <button id="bootstrapTeamBtn">⚡ 1-Click Team Bootstrap</button>
+            <button id="refreshUsersBtn" class="secondary">↻ Refresh</button>
+            <button id="bootstrapTeamBtn" class="secondary">⚡ 1-Click Team Bootstrap</button>
+            <button id="openCreateUserModalBtn">+ Create User</button>
           </div>
         </div>
 
-        <!-- Local User Account Directory (NEW v4.1.0) -->
-        <section class="panel" id="v41UserManagement">
-          <div class="panel-head">
-            <h3>User Accounts &amp; Role Assignment</h3>
-            <span class="mono" id="usersCount">0 users</span>
-          </div>
-          <div class="row-form">
-            <input id="newUserUsername" type="text" placeholder="username (e.g. alice)" style="width:140px;" />
-            <input id="newUserDisplayName" type="text" placeholder="Display Name" style="width:140px;" />
-            <input id="newUserEmail" type="email" placeholder="alice@org.internal" style="width:170px;" />
-            <div class="pw-wrap" style="width:170px;"><input id="newUserPassword" type="password" placeholder="Password (>= 8 chars)" /><button type="button" class="pw-eye" data-toggle-pw="newUserPassword" title="Show/Hide Password">👁</button></div>
-            <button type="button" id="genUserPwBtn" class="secondary" title="Generate a strong temporary password">🎲 Gen PW</button>
-            <select id="newUserRole">
-              <option value="Researcher">Researcher</option>
-              <option value="SeniorResearcher">SeniorResearcher</option>
-              <option value="TeamLead">TeamLead</option>
-              <option value="InferenceAppDev">InferenceAppDev</option>
-              <option value="FinOpsAuditor">FinOpsAuditor</option>
-              <option value="ClusterOpsAdmin">ClusterOpsAdmin</option>
-              <option value="PlatformSuperAdmin">PlatformSuperAdmin</option>
-            </select>
-            <input id="newUserTeam" type="text" value="nlp-core" placeholder="Team ID" style="width:110px;" />
-            <button id="createUserBtn">+ Create User</button>
-          </div>
-          <div id="userWelcomeInviteCard" class="visual-area" style="margin-bottom:10px;"></div>
-          <table>
-            <thead><tr><th>User</th><th>Email</th><th>Role</th><th>Team</th><th>Status</th><th>Last Login</th><th>Actions</th></tr></thead>
-            <tbody id="usersBody"><tr><td colspan="7" style="color:var(--muted);">Sign in as an admin and click "Refresh Directory" to manage users.</td></tr></tbody>
-          </table>
-        </section>
+        <div class="topo-view-tabs" id="utgTabs" style="margin-bottom:14px;">
+          <button type="button" class="topo-view-btn active" data-utg="users">👤 Users &amp; Roles</button>
+          <button type="button" class="topo-view-btn" data-utg="teams">🏢 Teams &amp; Budgets</button>
+          <button type="button" class="topo-view-btn" data-utg="guardrails">🚧 Guardrails (OpenRouter Style)</button>
+        </div>
+
+        <div id="userWelcomeInviteCard" class="visual-area" style="margin-bottom:12px;"></div>
+
+        <!-- TAB 1: USERS -->
+        <div id="utgView-users">
+          <section class="panel" id="v41UserManagement">
+            <div class="panel-head">
+              <div>
+                <h3>User Accounts &amp; Assigned Guardrails</h3>
+                <div class="panel-desc">Click "+ Create User" to invite a teammate via modal, or "Edit" on any row to update role, team, guardrail, or personal budget.</div>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <input id="userSearchInput" type="text" placeholder="Filter users by name, role, team…" style="width:210px;padding:5px 9px;font-size:12px;" />
+                <span class="mono" id="usersCount">0 users</span>
+              </div>
+            </div>
+            <table>
+              <thead><tr><th>User</th><th>Role</th><th>Team</th><th>Guardrail</th><th>Budget Cap</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="usersBody"><tr><td colspan="7" style="color:var(--muted);">Sign in as an admin to manage users, teams &amp; guardrails.</td></tr></tbody>
+            </table>
+          </section>
+        </div>
+
+        <!-- TAB 2: TEAMS & BUDGETS -->
+        <div id="utgView-teams" style="display:none;">
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Teams &amp; Monthly Budget Caps</h3>
+                <div class="panel-desc">Group users into teams with a shared monthly credit ceiling (Block 402 or Downgrade to Spot) and default Guardrail.</div>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <span class="mono" id="teamsGovCount">0 teams</span>
+                <button type="button" id="openTeamModalBtn">+ Create / Edit Team</button>
+              </div>
+            </div>
+            <table>
+              <thead><tr><th>Team</th><th>Members</th><th>Default Guardrail</th><th>Monthly Budget / Spend</th><th>Exceed Policy</th><th>Actions</th></tr></thead>
+              <tbody id="teamsGovBody"><tr><td colspan="6" style="color:var(--muted);">No teams configured yet. Click "+ Create / Edit Team" to set team budgets.</td></tr></tbody>
+            </table>
+          </section>
+        </div>
+
+        <!-- TAB 3: GUARDRAILS (OPENROUTER STYLE) -->
+        <div id="utgView-guardrails" style="display:none;">
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Reusable Guardrail Profiles (OpenRouter Style)</h3>
+                <div class="panel-desc">Define once, attach to any Team or User — automatically enforced across Smart GPU Allocator, Scheduler Queue, and Remote MCP API keys.</div>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <span class="mono" id="guardrailsCount">3 presets</span>
+                <button type="button" id="openGuardrailModalBtn">+ New Guardrail</button>
+              </div>
+            </div>
+            <div id="guardrailsCardsGrid" class="disk-grid"></div>
+          </section>
+        </div>
       </div>
 
       <!-- ==================== PAGE 8B: IAM, API KEYS & SECURITY AUDIT ==================== -->
@@ -2067,6 +2102,172 @@ DASHBOARD_HTML = """<!DOCTYPE html>
 
 </div>
 
+<!-- Create User Modal (v4.10.0) -->
+<div class="modal-overlay" id="createUserModal">
+  <div class="modal-card" style="width:min(540px,95vw);">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <div class="brand"><div class="brand-mark">+</div><span>Create New User &amp; Assign Guardrail</span></div>
+      <button id="closeCreateUserModalBtn" class="ghost" title="Close">✕</button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div class="field"><label>Username *</label><input id="newUserUsername" type="text" placeholder="e.g. alice" /></div>
+      <div class="field"><label>Display Name</label><input id="newUserDisplayName" type="text" placeholder="Alice Kim" /></div>
+    </div>
+    <div class="field"><label>Email</label><input id="newUserEmail" type="email" placeholder="alice@org.internal" /></div>
+    <div class="field">
+      <label>Temporary Password (>= 8 chars) *</label>
+      <div style="display:flex;gap:6px;">
+        <div class="pw-wrap" style="flex:1;"><input id="newUserPassword" type="password" placeholder="Temporary password" /><button type="button" class="pw-eye" data-toggle-pw="newUserPassword" title="Show/Hide">👁</button></div>
+        <button type="button" id="genUserPwBtn" class="secondary">🎲 Gen PW</button>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div class="field">
+        <label>Role (Permissions)</label>
+        <select id="newUserRole">
+          <option value="Researcher">Researcher</option>
+          <option value="SeniorResearcher">SeniorResearcher</option>
+          <option value="TeamLead">TeamLead</option>
+          <option value="InferenceAppDev">InferenceAppDev</option>
+          <option value="FinOpsAuditor">FinOpsAuditor</option>
+          <option value="ClusterOpsAdmin">ClusterOpsAdmin</option>
+          <option value="PlatformSuperAdmin">PlatformSuperAdmin</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Team</label>
+        <input id="newUserTeam" type="text" value="nlp-core" list="knownTeamsDatalist" placeholder="Team ID (e.g. nlp-core)" />
+        <datalist id="knownTeamsDatalist"><option value="nlp-core"></option><option value="vision-lab"></option><option value="default"></option></datalist>
+      </div>
+    </div>
+    <div id="createUserRolePreview" style="padding:7px 10px;border-radius:7px;background:var(--bg);border:1px solid var(--border);font-size:11.5px;color:var(--muted);margin-bottom:10px;"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div class="field">
+        <label>Guardrail Profile</label>
+        <select id="newUserGuardrail">
+          <option value="">Inherit from Team Default</option>
+          <option value="gr-standard-researcher">🟢 Standard Researcher</option>
+          <option value="gr-intern-sandbox">🟡 Intern / Sandbox (Strict)</option>
+          <option value="gr-heavy-training">🔵 Heavy Training / Team Lead</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Personal Budget Override (µC, 0=Team)</label>
+        <input id="newUserBudget" type="number" value="0" min="0" step="10000" />
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px;">
+      <button type="button" id="cancelCreateUserBtn" class="secondary">Cancel</button>
+      <button type="button" id="createUserBtn">+ Create User &amp; Generate Invite</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit User Modal (v4.10.0) -->
+<div class="modal-overlay" id="editUserModal">
+  <div class="modal-card" style="width:min(500px,95vw);">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <div class="brand"><div class="brand-mark">✎</div><span id="editUserModalTitle">Edit User</span></div>
+      <button id="closeEditUserModalBtn" class="ghost" title="Close">✕</button>
+    </div>
+    <input type="hidden" id="editUserId" />
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div class="field">
+        <label>Role</label>
+        <select id="editUserRole">
+          <option value="Researcher">Researcher</option>
+          <option value="SeniorResearcher">SeniorResearcher</option>
+          <option value="TeamLead">TeamLead</option>
+          <option value="InferenceAppDev">InferenceAppDev</option>
+          <option value="FinOpsAuditor">FinOpsAuditor</option>
+          <option value="ClusterOpsAdmin">ClusterOpsAdmin</option>
+          <option value="PlatformSuperAdmin">PlatformSuperAdmin</option>
+        </select>
+      </div>
+      <div class="field"><label>Team</label><input id="editUserTeam" type="text" list="knownTeamsDatalist" /></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div class="field"><label>Guardrail Profile</label><select id="editUserGuardrail"><option value="">Inherit from Team Default</option></select></div>
+      <div class="field"><label>Personal Budget (µC, 0=Team)</label><input id="editUserBudget" type="number" value="0" min="0" step="10000" /></div>
+    </div>
+    <div class="field">
+      <label>Account Status</label>
+      <select id="editUserStatus"><option value="Active">Active</option><option value="Suspended">Suspended</option></select>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px;">
+      <button type="button" id="cancelEditUserBtn" class="secondary">Cancel</button>
+      <button type="button" id="saveEditUserBtn">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- Team & Budget Modal (v4.10.0) -->
+<div class="modal-overlay" id="teamModal">
+  <div class="modal-card" style="width:min(480px,95vw);">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <div class="brand"><div class="brand-mark">🏢</div><span>Create / Configure Team &amp; Budget</span></div>
+      <button id="closeTeamModalBtn" class="ghost" title="Close">✕</button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div class="field"><label>Team ID (slug) *</label><input id="teamIdInput" type="text" placeholder="e.g. nlp-core" /></div>
+      <div class="field"><label>Display Name</label><input id="teamNameInput" type="text" placeholder="NLP Core Research" /></div>
+    </div>
+    <div class="field"><label>Description</label><input id="teamDescInput" type="text" placeholder="LLM pretraining &amp; fine-tuning team" /></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div class="field"><label>Monthly Budget Cap (µC, 0=Unlimited)</label><input id="teamBudgetInput" type="number" value="250000" min="0" step="10000" /></div>
+      <div class="field">
+        <label>When Budget Exceeded</label>
+        <select id="teamExceedInput">
+          <option value="block">Hard Block (HTTP 402)</option>
+          <option value="downgrade_to_spot">Downgrade to Spot (-40%)</option>
+          <option value="warn_only">Warn Only</option>
+        </select>
+      </div>
+    </div>
+    <div class="field"><label>Default Team Guardrail</label><select id="teamDefaultGuardrail"></select></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px;">
+      <button type="button" id="cancelTeamModalBtn" class="secondary">Cancel</button>
+      <button type="button" id="saveTeamBtn">Save Team</button>
+    </div>
+  </div>
+</div>
+
+<!-- OpenRouter-Style Guardrail Modal (v4.10.0) -->
+<div class="modal-overlay" id="guardrailModal">
+  <div class="modal-card" style="width:min(540px,95vw);">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <div class="brand"><div class="brand-mark">🚧</div><span id="guardrailModalTitle">Create Guardrail Profile</span></div>
+      <button id="closeGuardrailModalBtn" class="ghost" title="Close">✕</button>
+    </div>
+    <input type="hidden" id="grEditId" />
+    <div style="display:grid;grid-template-columns:2fr 1fr;gap:10px;">
+      <div class="field"><label>Guardrail Name *</label><input id="grNameInput" type="text" placeholder="e.g. Intern TITAN-RTX Only" /></div>
+      <div class="field"><label>Badge</label><input id="grBadgeInput" type="text" value="🛡️ Custom" /></div>
+    </div>
+    <div class="field"><label>Description</label><input id="grDescInput" type="text" placeholder="Limits interns to 1 GPU, 4h max, blocks k8s ops" /></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+      <div class="field"><label>Max GPUs / Job</label><input id="grMaxGpusJob" type="number" value="1" min="1" max="64" /></div>
+      <div class="field"><label>Max Concurrent GPUs</label><input id="grMaxConcurrent" type="number" value="2" min="1" max="128" /></div>
+      <div class="field"><label>Max Duration (hrs)</label><input id="grMaxHours" type="number" value="12" min="1" max="720" /></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div class="field"><label>Monthly Budget (µC)</label><input id="grMonthlyBudget" type="number" value="100000" min="0" step="10000" /></div>
+      <div class="field"><label>Allowed SKUs (comma, blank=Any)</label><input id="grAllowedSkus" type="text" placeholder="NVIDIA-GB10, NVIDIA-TITAN-RTX" /></div>
+    </div>
+    <div class="field">
+      <label>Blocked MCP / High-Risk Tools (comma-separated)</label>
+      <input id="grBlockedTools" type="text" value="gpu_k8s_apply_manifest, gpu_reap_idle_gpus, gpu_bootstrap_team" />
+    </div>
+    <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;margin-bottom:10px;cursor:pointer;">
+      <input id="grAllowUrgent" type="checkbox" /> Allow Urgent Priority / Queue Expedite
+    </label>
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button type="button" id="cancelGuardrailModalBtn" class="secondary">Cancel</button>
+      <button type="button" id="saveGuardrailBtn">Save Guardrail</button>
+    </div>
+  </div>
+</div>
+
 <!-- My Account, Role Scopes & Self-Service Password Change Modal (v4.9.0) -->
 <div class="modal-overlay" id="accountModal">
   <div class="modal-card">
@@ -2279,6 +2480,7 @@ function navigateTo(pageId) {
     if (pageId === "compute") { loadSmartAllocations(true); }
     if (pageId === "scheduler") { loadCalendarTable(true); loadSchedulerQueue(true); }
     if (pageId === "clusters") { loadRegisteredClusters(true); }
+    if (pageId === "users") { loadUsersDirectory(true); loadTeamsAndGuardrails(true); }
     if (pageId === "connect") { loadMcpConnectHub(true); }
   } else if (pageId === "connect") {
     loadMcpConnectHub(true);
@@ -2706,31 +2908,173 @@ function renderDepsTable(dItems) {
     : '<tr><td colspan="4" style="color:var(--muted);">No serving deployments.</td></tr>';
 }
 
-// --- Users & IAM Management (v4.1.0) ---
+// --- Users, Teams & OpenRouter-Style Guardrails Hub (v4.10.0) ---
+let lastUsersList = [];
+let lastTeamsGovList = [];
+let lastGuardrailsList = [];
+
+const ROLE_CAPABILITY_SUMMARY = {
+  Researcher: "Can submit GPU jobs, launch workspaces, book calendar slots, use LLM Gateway & self-issue personal MCP keys. Cannot access Admin pages.",
+  SeniorResearcher: "Same as Researcher + higher priority / multi-node parallelism planning & model evals. Cannot access Admin pages.",
+  TeamLead: "Can manage team workloads, approve team requests & review FinOps chargeback. Cannot register clusters or manage global IAM.",
+  InferenceAppDev: "Scoped to LLM Gateway (/v1/*), Demo App Hosting & read-only monitoring. Ideal for app/agent developers.",
+  FinOpsAuditor: "Read-only access to billing, chargeback CSV, invoices, carbon reports & audit exports.",
+  ClusterOpsAdmin: "Full cluster operations: register Kubeconfig clusters, manage alerts/reaper/storage & approve 4-eyes jobs.",
+  PlatformSuperAdmin: "Unrestricted platform administrator: clusters, users, teams, guardrails, IAM policies & full cluster control.",
+};
+
+function updateCreateUserRolePreview() {
+  const el = $("createUserRolePreview");
+  const r = $("newUserRole")?.value || "Researcher";
+  if (el) el.textContent = `Role Capabilities (${r}): ${ROLE_CAPABILITY_SUMMARY[r] || ""}`;
+}
+
+function renderUsersTable() {
+  const tb = $("usersBody");
+  if (!tb) return;
+  const q = ($("userSearchInput")?.value || "").trim().toLowerCase();
+  const grMap = Object.fromEntries(lastGuardrailsList.map((g) => [g.id, g]));
+  const items = lastUsersList.filter((u) => {
+    if (!q) return true;
+    return [u.username, u.display_name, u.email, u.role, u.team_id, u.guardrail_id].join(" ").toLowerCase().includes(q);
+  });
+  if ($("usersCount")) $("usersCount").textContent = `${items.length} users`;
+  tb.innerHTML = items.length
+    ? items.map((u) => {
+        const gr = u.guardrail_id ? grMap[u.guardrail_id] : null;
+        const grLabel = gr ? `${gr.badge || "🛡️"} ${gr.name}` : (u.guardrail_id || "Team Default");
+        const bud = Number(u.monthly_budget_microcredits || 0) > 0 ? `${Number(u.monthly_budget_microcredits).toLocaleString()} µC` : "Team Cap";
+        return `<tr>
+          <td><strong>${esc(u.display_name)}</strong><div class="mono" style="color:var(--muted);font-size:11px;">@${esc(u.username)}${u.email ? ` · ${esc(u.email)}` : ""}</div></td>
+          <td><span class="badge">${esc(u.role)}</span></td>
+          <td class="mono">${esc(u.team_id)}</td>
+          <td><span class="badge">${esc(grLabel)}</span></td>
+          <td class="mono" style="font-size:11.5px;">${esc(bud)}</td>
+          <td><span class="pill ${u.status === "Active" ? "ok" : "bad"}">${esc(u.status)}</span></td>
+          <td style="display:flex;gap:5px;flex-wrap:wrap;">
+            <button type="button" class="secondary" style="padding:3px 8px;font-size:11px;" data-edit-user="${esc(u.id)}">✎ Edit</button>
+            <button type="button" class="secondary" style="padding:3px 8px;font-size:11px;" data-toggle-user="${esc(u.id)}" data-cur-status="${esc(u.status)}">${u.status === "Active" ? "Suspend" : "Activate"}</button>
+            <button type="button" class="danger" style="padding:3px 8px;font-size:11px;" data-delete-user="${esc(u.id)}">Delete</button>
+          </td>
+        </tr>`;
+      }).join("")
+    : '<tr><td colspan="7" style="color:var(--muted);">No users matched. Click "+ Create User" above to invite a teammate.</td></tr>';
+}
+
 async function loadUsersDirectory(silent = false) {
   const tok = getToken();
   if (!tok) { if (!silent) openLoginModal(); return; }
   try {
     const data = await apiReq("GET", "/api/v1/users", tok);
-    const items = data.items || [];
-    $("usersCount").textContent = `${items.length} users`;
-    $("usersBody").innerHTML = items.length
-      ? items.map((u) => `<tr>
-          <td><strong>${esc(u.display_name)}</strong><div class="mono" style="color:var(--muted);">@${esc(u.username)}</div></td>
-          <td class="mono">${esc(u.email || "-")}</td>
-          <td><span class="badge">${esc(u.role)}</span></td>
-          <td class="mono">${esc(u.team_id)}</td>
-          <td><span class="pill ${u.status === "Active" ? "ok" : "bad"}">${esc(u.status)}</span></td>
-          <td class="mono">${esc(u.last_login_at ? u.last_login_at.slice(0, 19).replace("T", " ") : "Never")}</td>
-          <td style="display:flex;gap:6px;">
-            <button class="secondary" style="padding:4px 8px;font-size:11px;" data-toggle-user="${esc(u.id)}" data-cur-status="${esc(u.status)}">${u.status === "Active" ? "Suspend" : "Activate"}</button>
-            <button class="danger" data-delete-user="${esc(u.id)}">Delete</button>
-          </td>
-        </tr>`).join("")
-      : '<tr><td colspan="7" style="color:var(--muted);">No local user accounts yet. Create one above.</td></tr>';
+    lastUsersList = data.items || [];
+    renderUsersTable();
   } catch (err) {
     if (!silent) showToast(err.message, "bad");
   }
+}
+
+function syncGuardrailSelects() {
+  const opts = lastGuardrailsList.map((g) => `<option value="${esc(g.id)}">${esc(g.badge || "🛡️")} ${esc(g.name)} (≤${esc(g.max_gpus_per_job)} GPU)</option>`).join("");
+  ["newUserGuardrail", "editUserGuardrail"].forEach((id) => {
+    const sel = $(id);
+    if (!sel) return;
+    const prev = sel.value;
+    sel.innerHTML = '<option value="">Inherit from Team Default</option>' + opts;
+    if (prev) sel.value = prev;
+  });
+  const tsel = $("teamDefaultGuardrail");
+  if (tsel) {
+    const prev = tsel.value;
+    tsel.innerHTML = opts || '<option value="gr-standard-researcher">🟢 Standard Researcher</option>';
+    if (prev) tsel.value = prev;
+  }
+  const dl = $("knownTeamsDatalist");
+  if (dl && lastTeamsGovList.length) {
+    dl.innerHTML = lastTeamsGovList.map((t) => `<option value="${esc(t.team_id)}"></option>`).join("");
+  }
+}
+
+function renderTeamsGovTable() {
+  const tb = $("teamsGovBody");
+  if (!tb) return;
+  if ($("teamsGovCount")) $("teamsGovCount").textContent = `${lastTeamsGovList.length} teams`;
+  const grMap = Object.fromEntries(lastGuardrailsList.map((g) => [g.id, g]));
+  tb.innerHTML = lastTeamsGovList.length
+    ? lastTeamsGovList.map((t) => {
+        const lim = Number(t.monthly_budget_microcredits || 0);
+        const sp = Number(t.spent_microcredits || 0);
+        const pct = Math.min(100, Number(t.utilization_pct || 0));
+        const gr = grMap[t.default_guardrail_id];
+        return `<tr>
+          <td><strong>${esc(t.display_name || t.team_id)}</strong><div class="mono" style="color:var(--muted);font-size:11px;">${esc(t.team_id)}${t.description ? ` · ${esc(t.description)}` : ""}</div></td>
+          <td class="mono">${esc(t.member_count ?? 0)} users</td>
+          <td><span class="badge">${esc(gr ? `${gr.badge || "🛡️"} ${gr.name}` : (t.default_guardrail_id || "-"))}</span></td>
+          <td>
+            <div class="mono" style="font-size:11.5px;">${sp.toLocaleString()} / ${lim > 0 ? lim.toLocaleString() + " µC" : "Unlimited"} ${lim > 0 ? `(${pct}%)` : ""}</div>
+            ${lim > 0 ? `<div class="mini-bar" style="margin-top:4px;"><div class="mini-bar-fill ${pct >= 90 ? "bad" : ""}" style="width:${pct}%"></div></div>` : ""}
+          </td>
+          <td><span class="pill ${t.exceed_action === "block" ? "warn" : "ok"}">${esc(t.exceed_action || "block")}</span></td>
+          <td style="display:flex;gap:5px;">
+            <button type="button" class="secondary" style="padding:3px 8px;font-size:11px;" data-edit-team="${esc(t.team_id)}">✎ Edit</button>
+            <button type="button" class="danger" style="padding:3px 8px;font-size:11px;" data-delete-team="${esc(t.team_id)}">Delete</button>
+          </td>
+        </tr>`;
+      }).join("")
+    : '<tr><td colspan="6" style="color:var(--muted);">No teams configured yet. Click "+ Create / Edit Team".</td></tr>';
+}
+
+function renderGuardrailsCards() {
+  const grid = $("guardrailsCardsGrid");
+  if (!grid) return;
+  if ($("guardrailsCount")) $("guardrailsCount").textContent = `${lastGuardrailsList.length} profiles`;
+  grid.innerHTML = lastGuardrailsList.length
+    ? lastGuardrailsList.map((g) => `<div class="disk-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
+          <strong>${esc(g.badge || "🛡️")} ${esc(g.name)}</strong>
+          ${g.is_preset ? '<span class="badge ok">Preset</span>' : '<span class="badge">Custom</span>'}
+        </div>
+        <div style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">${esc(g.description || "Reusable GPU & MCP safety guardrail")}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;">
+          <span class="badge">Max ${esc(g.max_gpus_per_job)} GPU/job</span>
+          <span class="badge">Max ${esc(g.max_duration_hours)}h</span>
+          <span class="badge">${Number(g.monthly_budget_microcredits || 0) > 0 ? Number(g.monthly_budget_microcredits).toLocaleString() + " µC/mo" : "Unlimited µC"}</span>
+          <span class="badge">${(g.allowed_skus || []).length ? "SKUs: " + esc(g.allowed_skus.join(", ")) : "All SKUs"}</span>
+          <span class="badge ${g.allow_urgent_expedite ? "ok" : ""}">${g.allow_urgent_expedite ? "Urgent OK" : "No Urgent"}</span>
+        </div>
+        <div class="mono" style="font-size:10.5px;color:var(--muted);margin-bottom:8px;">Blocked MCP tools: ${(g.blocked_mcp_tools || []).length ? esc(g.blocked_mcp_tools.join(", ")) : "None"}</div>
+        <div style="display:flex;gap:6px;justify-content:flex-end;">
+          <button type="button" class="secondary" style="padding:3px 9px;font-size:11px;" data-edit-guardrail="${esc(g.id)}">✎ Edit</button>
+          ${!g.is_preset ? `<button type="button" class="danger" style="padding:3px 9px;font-size:11px;" data-delete-guardrail="${esc(g.id)}">Delete</button>` : ""}
+        </div>
+      </div>`).join("")
+    : '<div style="color:var(--muted);padding:12px;">Loading guardrail profiles…</div>';
+}
+
+async function loadTeamsAndGuardrails(silent = false) {
+  const tok = getToken();
+  if (!tok) return;
+  try {
+    const [grRes, tmRes] = await Promise.all([
+      apiReq("GET", "/api/v1/guardrails/profiles", tok),
+      apiReq("GET", "/api/v1/teams/governance", tok),
+    ]);
+    lastGuardrailsList = grRes.items || [];
+    lastTeamsGovList = tmRes.items || [];
+    syncGuardrailSelects();
+    renderTeamsGovTable();
+    renderGuardrailsCards();
+    renderUsersTable();
+  } catch (err) {
+    if (!silent) showToast(err.message, "bad");
+  }
+}
+
+function switchUtgTab(tab) {
+  document.querySelectorAll("#utgTabs .topo-view-btn").forEach((b) => b.classList.toggle("active", b.getAttribute("data-utg") === tab));
+  ["users", "teams", "guardrails"].forEach((t) => {
+    const el = $("utgView-" + t);
+    if (el) el.style.display = t === tab ? "" : "none";
+  });
 }
 
 async function createUserAccount() {
@@ -2741,6 +3085,8 @@ async function createUserAccount() {
     const uname = $("newUserUsername").value.trim();
     const roleVal = $("newUserRole").value;
     const teamVal = $("newUserTeam").value.trim() || "default";
+    const grVal = $("newUserGuardrail")?.value || "";
+    const budVal = Number($("newUserBudget")?.value || 0);
     const res = await apiReq("POST", "/api/v1/users", tok, {
       username: uname,
       display_name: $("newUserDisplayName").value.trim(),
@@ -2748,11 +3094,15 @@ async function createUserAccount() {
       password: rawPw,
       role: roleVal,
       team_id: teamVal,
+      guardrail_id: grVal || null,
+      monthly_budget_microcredits: budVal,
     });
     $("newUserUsername").value = "";
     $("newUserDisplayName").value = "";
     $("newUserEmail").value = "";
     $("newUserPassword").value = "";
+    if ($("newUserBudget")) $("newUserBudget").value = "0";
+    $("createUserModal")?.classList.remove("open");
     showToast(`Created user @${res.username} (${res.role})`, "ok");
     const consoleUrl = window.location.origin + window.location.pathname;
     const mcpUrl = getMcpEndpointUrl();
@@ -2762,6 +3112,7 @@ async function createUserAccount() {
       `- Username: ${res.username}`,
       `- Temporary Password: ${rawPw}`,
       `- Role / Team: ${res.role} / ${teamVal}`,
+      `- Guardrail: ${grVal || "Team Default"}`,
       `- Remote MCP URL: ${mcpUrl}`,
       ``,
       `Quick Start:`,
@@ -2778,7 +3129,7 @@ async function createUserAccount() {
         <button type="button" class="secondary" data-copy-text="${esc(inviteText)}">📋 Copy Invite</button>
       </div>`;
     }
-    await loadUsersDirectory(true);
+    await Promise.all([loadUsersDirectory(true), loadTeamsAndGuardrails(true)]);
   } catch (err) {
     showToast(err.message, "bad");
   }
@@ -6014,6 +6365,172 @@ document.body.addEventListener("click", async (e) => {
       await apiReq("POST", `/api/v1/api-keys/${encodeURIComponent(btn.dataset.revokeMyKey)}/revoke`, tok, {});
       showToast("Personal API key revoked.", "ok");
       await loadMyMcpKeys(true);
+    }
+  } catch (err) {
+    showToast(err.message, "bad");
+  }
+});
+
+// --- v4.10.0 Users, Teams & Guardrails Modal Event Wiring ---
+document.querySelectorAll("#utgTabs .topo-view-btn").forEach((b) => {
+  b.addEventListener("click", () => switchUtgTab(b.getAttribute("data-utg")));
+});
+$("userSearchInput")?.addEventListener("input", renderUsersTable);
+$("newUserRole")?.addEventListener("change", updateCreateUserRolePreview);
+$("openCreateUserModalBtn")?.addEventListener("click", () => {
+  if (!getToken()) { openLoginModal(); return; }
+  loadTeamsAndGuardrails(true);
+  updateCreateUserRolePreview();
+  $("createUserModal")?.classList.add("open");
+  $("newUserUsername")?.focus();
+});
+["closeCreateUserModalBtn", "cancelCreateUserBtn"].forEach((id) => $(id)?.addEventListener("click", () => $("createUserModal")?.classList.remove("open")));
+$("createUserModal")?.addEventListener("click", (e) => { if (e.target === $("createUserModal")) $("createUserModal").classList.remove("open"); });
+
+["closeEditUserModalBtn", "cancelEditUserBtn"].forEach((id) => $(id)?.addEventListener("click", () => $("editUserModal")?.classList.remove("open")));
+$("editUserModal")?.addEventListener("click", (e) => { if (e.target === $("editUserModal")) $("editUserModal").classList.remove("open"); });
+$("saveEditUserBtn")?.addEventListener("click", async () => {
+  const uid = $("editUserId")?.value;
+  if (!uid) return;
+  try {
+    await apiReq("PATCH", `/api/v1/users/${encodeURIComponent(uid)}`, getToken(), {
+      role: $("editUserRole")?.value,
+      team_id: $("editUserTeam")?.value.trim() || "default",
+      guardrail_id: $("editUserGuardrail")?.value || "",
+      monthly_budget_microcredits: Number($("editUserBudget")?.value || 0),
+      status: $("editUserStatus")?.value,
+    });
+    $("editUserModal")?.classList.remove("open");
+    showToast("User role, team & guardrail updated!", "ok");
+    await Promise.all([loadUsersDirectory(true), loadTeamsAndGuardrails(true)]);
+  } catch (err) {
+    showToast(err.message, "bad");
+  }
+});
+
+$("openTeamModalBtn")?.addEventListener("click", () => {
+  if (!getToken()) { openLoginModal(); return; }
+  syncGuardrailSelects();
+  if ($("teamIdInput")) { $("teamIdInput").value = ""; $("teamIdInput").disabled = false; }
+  if ($("teamNameInput")) $("teamNameInput").value = "";
+  if ($("teamDescInput")) $("teamDescInput").value = "";
+  if ($("teamBudgetInput")) $("teamBudgetInput").value = "250000";
+  $("teamModal")?.classList.add("open");
+});
+["closeTeamModalBtn", "cancelTeamModalBtn"].forEach((id) => $(id)?.addEventListener("click", () => $("teamModal")?.classList.remove("open")));
+$("teamModal")?.addEventListener("click", (e) => { if (e.target === $("teamModal")) $("teamModal").classList.remove("open"); });
+$("saveTeamBtn")?.addEventListener("click", async () => {
+  try {
+    await apiReq("POST", "/api/v1/teams/governance", getToken(), {
+      team_id: $("teamIdInput")?.value.trim(),
+      display_name: $("teamNameInput")?.value.trim(),
+      description: $("teamDescInput")?.value.trim(),
+      monthly_budget_microcredits: Number($("teamBudgetInput")?.value || 0),
+      exceed_action: $("teamExceedInput")?.value || "block",
+      default_guardrail_id: $("teamDefaultGuardrail")?.value || "gr-standard-researcher",
+    });
+    $("teamModal")?.classList.remove("open");
+    showToast("Team budget & default guardrail saved!", "ok");
+    await loadTeamsAndGuardrails(true);
+  } catch (err) {
+    showToast(err.message, "bad");
+  }
+});
+
+$("openGuardrailModalBtn")?.addEventListener("click", () => {
+  if (!getToken()) { openLoginModal(); return; }
+  if ($("grEditId")) $("grEditId").value = "";
+  if ($("guardrailModalTitle")) $("guardrailModalTitle").textContent = "Create Guardrail Profile";
+  if ($("grNameInput")) $("grNameInput").value = "";
+  if ($("grBadgeInput")) $("grBadgeInput").value = "🛡️ Custom";
+  if ($("grDescInput")) $("grDescInput").value = "";
+  if ($("grMaxGpusJob")) $("grMaxGpusJob").value = "1";
+  if ($("grMaxConcurrent")) $("grMaxConcurrent").value = "2";
+  if ($("grMaxHours")) $("grMaxHours").value = "12";
+  if ($("grMonthlyBudget")) $("grMonthlyBudget").value = "100000";
+  if ($("grAllowedSkus")) $("grAllowedSkus").value = "";
+  if ($("grBlockedTools")) $("grBlockedTools").value = "gpu_k8s_apply_manifest, gpu_reap_idle_gpus, gpu_bootstrap_team";
+  if ($("grAllowUrgent")) $("grAllowUrgent").checked = false;
+  $("guardrailModal")?.classList.add("open");
+});
+["closeGuardrailModalBtn", "cancelGuardrailModalBtn"].forEach((id) => $(id)?.addEventListener("click", () => $("guardrailModal")?.classList.remove("open")));
+$("guardrailModal")?.addEventListener("click", (e) => { if (e.target === $("guardrailModal")) $("guardrailModal").classList.remove("open"); });
+$("saveGuardrailBtn")?.addEventListener("click", async () => {
+  const editId = ($("grEditId")?.value || "").trim();
+  const payload = {
+    name: $("grNameInput")?.value.trim(),
+    badge: $("grBadgeInput")?.value.trim() || "🛡️ Custom",
+    description: $("grDescInput")?.value.trim() || "",
+    max_gpus_per_job: Number($("grMaxGpusJob")?.value || 1),
+    max_concurrent_gpus: Number($("grMaxConcurrent")?.value || 2),
+    max_duration_hours: Number($("grMaxHours")?.value || 12),
+    monthly_budget_microcredits: Number($("grMonthlyBudget")?.value || 0),
+    allowed_skus: ($("grAllowedSkus")?.value || "").split(",").map((s) => s.trim()).filter(Boolean),
+    blocked_mcp_tools: ($("grBlockedTools")?.value || "").split(",").map((s) => s.trim()).filter(Boolean),
+    allow_urgent_expedite: !!$("grAllowUrgent")?.checked,
+  };
+  try {
+    if (editId) await apiReq("PUT", `/api/v1/guardrails/profiles/${encodeURIComponent(editId)}`, getToken(), payload);
+    else await apiReq("POST", "/api/v1/guardrails/profiles", getToken(), payload);
+    $("guardrailModal")?.classList.remove("open");
+    showToast("Guardrail profile saved!", "ok");
+    await loadTeamsAndGuardrails(true);
+  } catch (err) {
+    showToast(err.message, "bad");
+  }
+});
+
+document.body.addEventListener("click", async (e) => {
+  const btn = e.target.closest("button");
+  if (!btn || !getToken()) return;
+  try {
+    if (btn.dataset.editUser) {
+      const u = lastUsersList.find((x) => x.id === btn.dataset.editUser);
+      if (!u) return;
+      syncGuardrailSelects();
+      if ($("editUserId")) $("editUserId").value = u.id;
+      if ($("editUserModalTitle")) $("editUserModalTitle").textContent = `Edit @${u.username}`;
+      if ($("editUserRole")) $("editUserRole").value = u.role || "Researcher";
+      if ($("editUserTeam")) $("editUserTeam").value = u.team_id || "default";
+      if ($("editUserGuardrail")) $("editUserGuardrail").value = u.guardrail_id || "";
+      if ($("editUserBudget")) $("editUserBudget").value = String(u.monthly_budget_microcredits || 0);
+      if ($("editUserStatus")) $("editUserStatus").value = u.status || "Active";
+      $("editUserModal")?.classList.add("open");
+    } else if (btn.dataset.editTeam) {
+      const t = lastTeamsGovList.find((x) => x.team_id === btn.dataset.editTeam);
+      if (!t) return;
+      syncGuardrailSelects();
+      if ($("teamIdInput")) { $("teamIdInput").value = t.team_id; $("teamIdInput").disabled = true; }
+      if ($("teamNameInput")) $("teamNameInput").value = t.display_name || t.team_id;
+      if ($("teamDescInput")) $("teamDescInput").value = t.description || "";
+      if ($("teamBudgetInput")) $("teamBudgetInput").value = String(t.monthly_budget_microcredits || 0);
+      if ($("teamExceedInput")) $("teamExceedInput").value = t.exceed_action || "block";
+      if ($("teamDefaultGuardrail")) $("teamDefaultGuardrail").value = t.default_guardrail_id || "gr-standard-researcher";
+      $("teamModal")?.classList.add("open");
+    } else if (btn.dataset.deleteTeam) {
+      await apiReq("DELETE", `/api/v1/teams/governance/${encodeURIComponent(btn.dataset.deleteTeam)}`, getToken());
+      showToast("Team deleted.", "ok");
+      await loadTeamsAndGuardrails(true);
+    } else if (btn.dataset.editGuardrail) {
+      const g = lastGuardrailsList.find((x) => x.id === btn.dataset.editGuardrail);
+      if (!g) return;
+      if ($("grEditId")) $("grEditId").value = g.id;
+      if ($("guardrailModalTitle")) $("guardrailModalTitle").textContent = `Edit Guardrail: ${g.name}`;
+      if ($("grNameInput")) $("grNameInput").value = g.name || "";
+      if ($("grBadgeInput")) $("grBadgeInput").value = g.badge || "🛡️ Custom";
+      if ($("grDescInput")) $("grDescInput").value = g.description || "";
+      if ($("grMaxGpusJob")) $("grMaxGpusJob").value = String(g.max_gpus_per_job || 1);
+      if ($("grMaxConcurrent")) $("grMaxConcurrent").value = String(g.max_concurrent_gpus || 2);
+      if ($("grMaxHours")) $("grMaxHours").value = String(g.max_duration_hours || 12);
+      if ($("grMonthlyBudget")) $("grMonthlyBudget").value = String(g.monthly_budget_microcredits || 0);
+      if ($("grAllowedSkus")) $("grAllowedSkus").value = (g.allowed_skus || []).join(", ");
+      if ($("grBlockedTools")) $("grBlockedTools").value = (g.blocked_mcp_tools || []).join(", ");
+      if ($("grAllowUrgent")) $("grAllowUrgent").checked = !!g.allow_urgent_expedite;
+      $("guardrailModal")?.classList.add("open");
+    } else if (btn.dataset.deleteGuardrail) {
+      await apiReq("DELETE", `/api/v1/guardrails/profiles/${encodeURIComponent(btn.dataset.deleteGuardrail)}`, getToken());
+      showToast("Guardrail profile deleted.", "ok");
+      await loadTeamsAndGuardrails(true);
     }
   } catch (err) {
     showToast(err.message, "bad");

@@ -35,7 +35,7 @@ BYPASS_RATE_LIMIT_PATHS = frozenset(
         "/api/v1/extensions/openapi.json",
     }
 )
-PLATFORM_VERSION = "4.9.0"
+PLATFORM_VERSION = "4.10.0"
 
 
 def normalize_path(path: str) -> str:

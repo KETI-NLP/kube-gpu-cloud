@@ -1191,3 +1191,19 @@ class GpuCloud:
             "/api/v1/auth/change-password",
             json={"current_password": current_password, "new_password": new_password},
         )
+
+    # --- v4.10.0 OpenRouter-Style Guardrail Profiles & Team Governance ---
+    def list_guardrail_profiles(self) -> list[dict[str, Any]]:
+        return list(self._client.request("GET", "/api/v1/guardrails/profiles").get("items") or [])
+
+    def get_effective_guardrail(self) -> dict[str, Any]:
+        return self._client.request("GET", "/api/v1/guardrails/effective")
+
+    def upsert_guardrail_profile(self, spec: dict[str, Any]) -> dict[str, Any]:
+        return self._client.request("POST", "/api/v1/guardrails/profiles", json=spec)
+
+    def list_teams_governance(self) -> list[dict[str, Any]]:
+        return list(self._client.request("GET", "/api/v1/teams/governance").get("items") or [])
+
+    def upsert_team_governance(self, spec: dict[str, Any]) -> dict[str, Any]:
+        return self._client.request("POST", "/api/v1/teams/governance", json=spec)

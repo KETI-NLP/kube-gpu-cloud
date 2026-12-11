@@ -1218,6 +1218,24 @@ def register_scheduling_policy_routes(
         )
         try:
             body = await request.json()
+            gr_mgr = getattr(app.state, "guardrail_profile_manager", None)
+            if gr_mgr is not None:
+                ok_gr, viol = gr_mgr.check_action(
+                    tenant_id=tid,
+                    owner_id=owner,
+                    user_account_manager=getattr(app.state, "user_account_manager", None),
+                    team_budget_cap_manager=getattr(app.state, "team_budget_cap_manager", None),
+                    gpus=int(body.get("gpus", 1)),
+                    gpu_sku=str(body.get("gpu_sku") or "") or None,
+                    duration_hours=float(body.get("estimated_minutes", 60.0)) / 60.0,
+                    priority_tier=str(body.get("priority_tier", "normal")),
+                    estimated_microcredits=int(body.get("estimated_microcredits", 0)),
+                )
+                if not ok_gr and viol is not None:
+                    return JSONResponse(
+                        {"error": viol},
+                        status_code=int(viol.get("status_code", 403)),
+                    )
             doc = eng.submit_job(
                 tenant_id=tid,
                 owner_id=owner,

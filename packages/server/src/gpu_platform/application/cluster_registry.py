@@ -226,8 +226,21 @@ def parse_kubeconfig_document(raw_text: str) -> dict[str, Any]:
             return loaded
     except Exception:
         pass
+    # Pre-process YAML double-quoted backslash line continuations (used by Rancher / Go YAML v2/v3
+    # for long certificate-authority-data / client-certificate-data / client-key-data values).
+    raw_lines = text.splitlines()
+    joined_lines: list[str] = []
+    i = 0
+    while i < len(raw_lines):
+        cur = raw_lines[i]
+        while cur.rstrip().endswith("\\") and i + 1 < len(raw_lines):
+            cur = cur.rstrip()[:-1] + raw_lines[i + 1].lstrip()
+            i += 1
+        joined_lines.append(cur)
+        i += 1
+
     prepared: list[tuple[int, str]] = []
-    for raw_line in text.splitlines():
+    for raw_line in joined_lines:
         cleaned = _strip_yaml_comment(raw_line).rstrip()
         if not cleaned.strip() or cleaned.strip() in {"---", "..."}:
             continue
@@ -346,7 +359,12 @@ def kubeconfig_http_get(
     timeout: float = 6.0,
     expect_json: bool = True,
 ) -> Any:
-    """Perform a read-only GET against a registered Kubernetes cluster using its kubeconfig credentials."""
+    """Perform a read-only GET against a registered Kubernetes cluster using its kubeconfig credentials.
+
+    Uses in-memory `ssl.create_default_context(cadata=...)` so hardened readOnlyRootFilesystem
+    containers with no writable `/tmp` work cleanly for CA + bearer-token / basic kubeconfigs.
+    Falls back to `/dev/shm` when writing short-lived 0600 client-cert PEMs if `/tmp` is read-only.
+    """
     server = str(conn["server"]).rstrip("/")
     url = f"{server}/{path.lstrip('/')}"
     headers: dict[str, str] = {
@@ -358,32 +376,41 @@ def kubeconfig_http_get(
         raw = f"{conn['username']}:{conn['password']}".encode()
         headers["Authorization"] = f"Basic {base64.b64encode(raw).decode('ascii')}"
 
-    with tempfile.TemporaryDirectory(prefix="gp-kc-") as td:
-        os.chmod(td, 0o700)
-        ctx: ssl.SSLContext | None = None
-        if url.startswith("https://"):
-            if conn.get("insecure_skip_tls_verify"):
-                ctx = ssl._create_unverified_context()
-            elif conn.get("ca_data"):
-                ca_path = Path(td) / "ca.crt"
-                ca_path.write_bytes(_b64_decode_pem(str(conn["ca_data"])))
-                os.chmod(ca_path, 0o600)
-                ctx = ssl.create_default_context(cafile=str(ca_path))
-            else:
-                ctx = ssl.create_default_context()
-            if conn.get("client_cert_data") and conn.get("client_key_data"):
-                cert_path = Path(td) / "client.crt"
-                key_path = Path(td) / "client.key"
-                cert_path.write_bytes(_b64_decode_pem(str(conn["client_cert_data"])))
-                key_path.write_bytes(_b64_decode_pem(str(conn["client_key_data"])))
-                os.chmod(cert_path, 0o600)
-                os.chmod(key_path, 0o600)
-                ctx.load_cert_chain(certfile=str(cert_path), keyfile=str(key_path))
+    ctx: ssl.SSLContext | None = None
+    if url.startswith("https://"):
+        if conn.get("insecure_skip_tls_verify"):
+            ctx = ssl._create_unverified_context()
+        elif conn.get("ca_data"):
+            ca_pem = _b64_decode_pem(str(conn["ca_data"])).decode("utf-8", errors="replace")
+            ctx = ssl.create_default_context(cadata=ca_pem)
+        else:
+            ctx = ssl.create_default_context()
 
-        req = urllib.request.Request(url, headers=headers, method="GET")
-        with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
-            body = resp.read().decode("utf-8", errors="replace")
-            return json.loads(body) if expect_json else body
+    has_client_cert = bool(conn.get("client_cert_data") and conn.get("client_key_data"))
+    if ctx is not None and has_client_cert:
+        tmp_base = None
+        for cand in (os.environ.get("TMPDIR"), "/tmp", "/dev/shm"):
+            if cand and os.path.isdir(cand) and os.access(cand, os.W_OK):
+                tmp_base = cand
+                break
+        with tempfile.TemporaryDirectory(prefix="gp-kc-", dir=tmp_base) as td:
+            os.chmod(td, 0o700)
+            cert_path = Path(td) / "client.crt"
+            key_path = Path(td) / "client.key"
+            cert_path.write_bytes(_b64_decode_pem(str(conn["client_cert_data"])))
+            key_path.write_bytes(_b64_decode_pem(str(conn["client_key_data"])))
+            os.chmod(cert_path, 0o600)
+            os.chmod(key_path, 0o600)
+            ctx.load_cert_chain(certfile=str(cert_path), keyfile=str(key_path))
+            req = urllib.request.Request(url, headers=headers, method="GET")
+            with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
+                body = resp.read().decode("utf-8", errors="replace")
+                return json.loads(body) if expect_json else body
+
+    req = urllib.request.Request(url, headers=headers, method="GET")
+    with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
+        body = resp.read().decode("utf-8", errors="replace")
+        return json.loads(body) if expect_json else body
 
 
 def test_kubeconfig_connection(conn: dict[str, Any], *, timeout: float = 6.0) -> dict[str, Any]:
