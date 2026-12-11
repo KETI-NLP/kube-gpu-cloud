@@ -515,6 +515,34 @@ DASHBOARD_HTML = """<!DOCTYPE html>
   }
   .guest-link:hover { color: var(--text); }
 
+  /* v4.5.0 Per-Server Compact Cards & Click-to-Drill-Down Grafana Panel */
+  .server-cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 12px; }
+  .server-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 11px;
+    padding: 12px 14px; transition: border-color .15s, box-shadow .15s; cursor: pointer;
+  }
+  .server-card:hover { border-color: var(--accent); }
+  .server-card.selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+  .server-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+  .server-gpu-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+  .server-gpu-btn {
+    width: 100%; text-align: left; background: var(--surface); color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;
+    cursor: pointer; font-size: 12px; display: flex; flex-direction: column; gap: 4px;
+    transition: border-color .15s, background .15s;
+  }
+  .server-gpu-btn:hover { border-color: var(--accent); background: var(--surface-hover); }
+  .server-gpu-btn.selected { border-color: var(--accent); background: var(--accent-soft); }
+  .drilldown-panel {
+    display: none; margin-top: 14px; padding: 14px 16px; border-radius: 12px;
+    background: var(--surface); border: 1px solid var(--accent); box-shadow: var(--shadow);
+  }
+  .drilldown-panel.open { display: block; }
+  .drilldown-specs {
+    display: flex; flex-wrap: wrap; gap: 10px 16px; padding: 8px 12px; margin: 10px 0 12px;
+    border-radius: 8px; background: var(--bg); border: 1px solid var(--border); font-size: 12px;
+  }
+
   /* Role Quick Tabs (preserved for compatibility + quick filtering) */
   .tabbar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
   .tabbtn { background: var(--surface); color: var(--muted); border: 1px solid var(--border); padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; }
@@ -1047,27 +1075,68 @@ DASHBOARD_HTML = """<!DOCTYPE html>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <span class="live-pulse" id="nocLiveDot"><span class="live-pulse-dot"></span><span id="nocLiveLabel">Connecting…</span></span>
             <div class="time-pills" id="telemetryWindowPills">
-              <button type="button" class="time-pill" data-win="5m">5m</button>
-              <button type="button" class="time-pill active" data-win="15m">15m</button>
-              <button type="button" class="time-pill" data-win="1h">1h</button>
+              <button type="button" class="time-pill" data-win="15m">15m</button>
+              <button type="button" class="time-pill active" data-win="1h">1h</button>
+              <button type="button" class="time-pill" data-win="6h">6h</button>
+              <button type="button" class="time-pill" data-win="24h">24h</button>
             </div>
-            <select id="nocRefreshInterval" title="Live telemetry stream cadence" style="padding:5px 9px;font-size:12px;">
-              <option value="2">Stream: 2s</option>
-              <option value="3" selected>Stream: 3s</option>
-              <option value="5">Stream: 5s</option>
-              <option value="10">Stream: 10s</option>
-              <option value="0">Paused</option>
+            <select id="nocRefreshInterval" title="Prometheus/Grafana refresh cadence" style="padding:5px 9px;font-size:12px;">
+              <option value="0">Manual (Off)</option>
+              <option value="15">Refresh: 15s</option>
+              <option value="30" selected>Refresh: 30s</option>
+              <option value="60">Refresh: 1m</option>
+              <option value="300">Refresh: 5m</option>
+              <option value="3">Live SSE: 3s</option>
             </select>
-            <button id="refreshClusterMonBtn" class="secondary">↻ Sync Now</button>
+            <button id="refreshClusterMonBtn" class="secondary">↻ Refresh Now</button>
             <button id="nocLiveToggleBtn" class="secondary" style="display:none;">Start Live NOC Auto-Refresh</button>
           </div>
         </div>
 
+        <!-- v4.5.0 Per-Server GPU Status Cards + Click-to-Drill-Down Grafana Panel -->
+        <section class="panel" id="v45ServerDrilldownSection">
+          <div class="panel-head">
+            <div>
+              <h3 data-i18n="hdr_server_gpus">Servers &amp; Per-GPU Status (Click any Server or GPU for Recent Util &amp; VRAM)</h3>
+              <div class="panel-desc">Compact Prometheus/Grafana overview per node — click any GPU slot to inspect its recent SM Util%, VRAM GiB, Temp, Power &amp; scheduler hardware profile</div>
+            </div>
+            <span class="mono" id="v45ServerCount">-</span>
+          </div>
+          <div class="server-cards-grid" id="serverCardsGrid">
+            <div style="color:var(--muted);font-size:12px;padding:12px;">Loading server GPU inventory…</div>
+          </div>
+          <div class="drilldown-panel" id="gpuDrilldownPanel">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <div>
+                <strong id="drillTitle" style="font-size:14px;">GPU Drill-Down</strong>
+                <span class="badge" id="drillBadge" style="margin-left:6px;">-</span>
+              </div>
+              <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                <div id="drillGpuTabs" class="time-pills"></div>
+                <button type="button" id="closeDrilldownBtn" class="ghost" style="font-size:12px;">Close ✕</button>
+              </div>
+            </div>
+            <div class="drilldown-specs" id="drillSpecs"></div>
+            <div class="chart-grid">
+              <div class="chart-card">
+                <div class="chart-head"><span class="chart-title" id="drillUtilTitle">GPU Compute (SM %) &amp; VRAM Usage (%)</span><span class="chart-val" id="drillUtilVal">-</span></div>
+                <svg class="chart-svg" id="drillUtilSvg" viewBox="0 0 380 158" preserveAspectRatio="none"></svg>
+                <div class="chart-legend" id="drillUtilLegend"><span><span class="legend-dot" style="background:var(--accent);"></span>SM Util %</span><span><span class="legend-dot" style="background:#8b5cf6;"></span>VRAM Util %</span></div>
+              </div>
+              <div class="chart-card">
+                <div class="chart-head"><span class="chart-title" id="drillThermTitle">Temperature (°C) &amp; Power Draw (W)</span><span class="chart-val" id="drillThermVal">-</span></div>
+                <svg class="chart-svg" id="drillThermSvg" viewBox="0 0 380 158" preserveAspectRatio="none"></svg>
+                <div class="chart-legend" id="drillThermLegend"><span><span class="legend-dot" style="background:#ea580c;"></span>Temp (°C)</span><span><span class="legend-dot" style="background:#10b981;"></span>Power (W ÷ 4)</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section class="panel" id="v42MonitoringCharts">
           <div class="panel-head">
             <div>
-              <h3>Real-Time Cluster Telemetry Charts</h3>
-              <div class="panel-desc">Automatically streams on cluster selection — zero manual refresh required</div>
+              <h3>Cluster Aggregate Telemetry History</h3>
+              <div class="panel-desc">Recent cluster-wide trends (Prometheus/Grafana cadence) — hover any chart for exact timestamp values</div>
             </div>
             <span class="mono" id="v42ChartSamples">0 samples</span>
           </div>
@@ -2162,16 +2231,24 @@ function renderAllocatorCard(data) {
     ["Thermal & Health", bd.health_thermal ?? 0],
     ["Cost Efficiency", bd.cost_efficiency ?? 0],
   ];
+  const te = match.topology_evidence || {};
+  const topoChip = te.intra_link_code
+    ? `<span class="badge" style="margin-left:6px;">🕸️ ${esc(te.intra_link_code)} · ${esc(te.interconnect_protocol || "PCIe")} ${esc(te.link_speed_gbps || "")}${te.link_speed_gbps ? "G" : ""} (${esc(te.discovery_source || "topology")})</span>`
+    : "";
   card.style.display = "block";
   card.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
       <div>
         <strong>${esc(match.gpu_sku)}</strong> on <span class="mono">${esc(match.node)}</span>
         (GPU ${esc(JSON.stringify(match.gpu_indices || []))}${match.mig_profile ? ` · MIG ${esc(match.mig_profile)}` : ""})
+        ${topoChip}
       </div>
       <span class="badge ok">Score ${esc(match.score)} / 100 · ${esc(match.estimated_hourly_microcredits)} µC/hr</span>
     </div>
     <div class="page-sub" style="margin-top:4px;">${esc(data.explanation_ko || match.explanation_ko || "")}</div>
+    <div style="font-size:11px;color:var(--muted);margin-top:4px;" class="mono">
+      Compute: ${esc(match.effective_tflops ?? "-")} TFLOPS · Mem BW: ${esc(match.effective_hbm_gbps ?? "-")} GB/s · VRAM: ${esc(match.total_vram_gib ?? "-")} GiB
+    </div>
     <div class="score-bars">
       ${dims.map(([k, v]) => `<div><div style="display:flex;justify-content:space-between;font-size:11px;"><span>${k}</span><strong>${v}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, Math.max(0, v))}%"></div></div></div>`).join("")}
     </div>
@@ -2179,12 +2256,13 @@ function renderAllocatorCard(data) {
   const alts = [match, ...(data.alternatives || [])].slice(0, 4);
   if (candWrap && alts.length > 1) {
     candWrap.innerHTML = `<table>
-      <thead><tr><th>Rank</th><th>Node</th><th>GPU / Mode</th><th>VRAM</th><th>Score</th><th>Est. Cost</th></tr></thead>
+      <thead><tr><th>Rank</th><th>Node</th><th>GPU / Mode</th><th>VRAM / Perf</th><th>Topology Link</th><th>Score</th><th>Est. Cost</th></tr></thead>
       <tbody>${alts.map((c, idx) => `<tr>
         <td><span class="pill ${idx === 0 ? "ok" : "warn"}">#${idx + 1}</span></td>
         <td class="mono">${esc(c.node)}</td>
         <td><strong>${esc(c.gpu_sku)}</strong> ${c.mig_profile ? `<span class="mig-chip">MIG ${esc(c.mig_profile)}</span>` : `×${esc(c.gpu_count || 1)}`}</td>
-        <td class="mono">${esc(c.total_vram_gib)} GiB</td>
+        <td class="mono">${esc(c.total_vram_gib)} GiB · ${esc(c.effective_tflops ?? "-")} TF</td>
+        <td class="mono">${esc(c.topology_evidence?.intra_link_code || (c.nvlink_enabled ? "NVLink" : "PCIe"))}</td>
         <td><strong>${esc(c.score)}</strong>/100</td>
         <td class="mono">${esc(c.estimated_hourly_microcredits)} µC/hr</td>
       </tr>`).join("")}</tbody></table>`;
@@ -2406,17 +2484,159 @@ function updateOnboardingChecklist() {
   }
 }
 
-// --- v4.3.0 Auto-Streaming Telemetry (Grafana/Prometheus UX) & Visual SVG Fabric Topology ---
+// --- v4.5.0 Calm Prometheus/Grafana Telemetry Polling + Per-Server/GPU Drill-Down ---
 let lastTopologyData = null;
 let telemetryAbort = null;
 let telemetryHistory = [];
-let telemetryWindow = "15m";
+let telemetryWindow = "1h";
 let topoViewMode = "graph";
+let selectedDrillNode = null;
+let selectedDrillGpu = null;
 
 function getWindowLimit() {
-  if (telemetryWindow === "5m") return 20;
-  if (telemetryWindow === "1h") return 90;
-  return 45;
+  if (telemetryWindow === "15m") return 30;
+  if (telemetryWindow === "6h") return 180;
+  if (telemetryWindow === "24h") return 240;
+  return 90;
+}
+
+async function openServerGpuDrilldown(nodeName, gpuIndex = null) {
+  const tok = getToken();
+  if (!tok || !nodeName) return;
+  selectedDrillNode = nodeName;
+  selectedDrillGpu = gpuIndex;
+  const panel = $("gpuDrilldownPanel");
+  if (panel) panel.classList.add("open");
+  // Highlight active server/GPU card
+  document.querySelectorAll(".server-card").forEach((c) => c.classList.toggle("selected", c.dataset.serverCard === nodeName));
+  document.querySelectorAll(".server-gpu-btn").forEach((b) => {
+    const match = b.dataset.drillNode === nodeName && (gpuIndex === null ? b.dataset.drillGpu === "0" : Number(b.dataset.drillGpu) === Number(gpuIndex));
+    b.classList.toggle("selected", match);
+  });
+
+  try {
+    const data = await apiReq(
+      "GET",
+      `/api/v1/cluster-monitor/nodes/${encodeURIComponent(nodeName)}/history?window=${encodeURIComponent(telemetryWindow)}`,
+      tok
+    );
+    const curNode = data.current_node || (lastTopologyData?.zones || []).flatMap((z) => z.nodes || []).find((n) => n.node === nodeName) || {};
+    const gpus = curNode.gpus || [];
+    const gpuTabsEl = $("drillGpuTabs");
+    if (gpuTabsEl) {
+      gpuTabsEl.innerHTML = gpus.length
+        ? gpus.map((g) => `<button type="button" class="time-pill ${Number(gpuIndex ?? 0) === Number(g.gpu_index) ? "active" : ""}" data-open-drill="${esc(nodeName)}" data-drill-gpu="${esc(g.gpu_index)}">GPU ${esc(g.gpu_index)}</button>`).join("")
+        : `<span class="badge">CPU / Control Plane</span>`;
+    }
+    const ic = curNode.interconnect || {};
+    const intra = curNode.intra_topology || {};
+    if (gpus.length > 0) {
+      const targetIdx = gpuIndex !== null ? Number(gpuIndex) : Number(gpus[0].gpu_index ?? 0);
+      selectedDrillGpu = targetIdx;
+      const gObj = gpus.find((g) => Number(g.gpu_index) === targetIdx) || gpus[0];
+      const gSeries = (data.gpu_series && data.gpu_series[String(targetIdx)]) || [];
+      $("drillTitle").textContent = `${nodeName} / GPU ${targetIdx} · ${gObj.gpu_sku || "GPU"}`;
+      $("drillBadge").textContent = `${gObj.health_state || "IdleFree"} · ${gSeries.length} samples (${telemetryWindow})`;
+      $("drillSpecs").innerHTML = `
+        <span>Arch: <strong>${esc(gObj.architecture || "-")}</strong>${gObj.cuda_cc ? ` (CC ${esc(gObj.cuda_cc)})` : ""}</span>
+        <span>VRAM: <strong>${esc(gObj.vram_used_gib ?? 0)} / ${esc(gObj.vram_total_gib ?? "-")} GiB</strong>${gObj.addressing_mode ? ` (${esc(gObj.addressing_mode)})` : ""}</span>
+        <span>Compute: <strong>${esc(gObj.fp16_tflops ?? "-")} FP16 / ${esc(gObj.fp8_tflops ?? "-")} FP8 TFLOPS</strong></span>
+        <span>Mem BW: <strong>${esc(gObj.mem_bw_gbps ?? "-")} GB/s</strong></span>
+        <span>PCIe / NUMA: <strong class="mono">${esc(gObj.pcie_root || gObj.pci_bus_id || "-")}${gObj.numa_node !== undefined && gObj.numa_node !== null ? ` · NUMA ${gObj.numa_node}` : ""}</strong></span>
+        <span>Fabric: <strong>${esc(ic.protocol || "Ethernet")} ${esc(ic.link_speed_gbps || 10)}G${ic.rdma_enabled ? " (RDMA)" : ""}</strong></span>
+        <span>Topology Source: <strong class="mono">${esc(intra.discovery_source || "k8s_dra_pcie_numa")}</strong></span>
+        <span>Workload: <strong class="mono">${esc(gObj.pod_name || "Available for Scheduler")}</strong></span>
+      `;
+      const lastPt = gSeries[gSeries.length - 1] || gObj;
+      $("drillUtilTitle").textContent = `GPU ${targetIdx} Compute (SM %) & VRAM Usage (%)`;
+      $("drillUtilVal").textContent = `SM ${lastPt.sm_util_pct ?? 0}% · VRAM ${lastPt.vram_used_gib ?? 0}/${lastPt.vram_total_gib ?? gObj.vram_total_gib ?? "-"} GiB (${lastPt.vram_util_pct ?? 0}%)`;
+      $("drillUtilLegend").innerHTML = `<span><span class="legend-dot" style="background:var(--accent);"></span>SM Util %</span><span><span class="legend-dot" style="background:#8b5cf6;"></span>VRAM Util %</span>`;
+      renderSvgTimeSeries("drillUtilSvg", gSeries, [
+        { key: "sm_util_pct", label: "SM Util", unit: "%", color: "var(--accent)", area: true },
+        { key: "vram_util_pct", label: "VRAM", unit: "%", color: "#8b5cf6", area: false },
+      ], { maxY: 100, unit: "%" });
+
+      const maxW = Math.max(100, Number(gObj.tdp_w || 350));
+      const pScale = 100 / maxW;
+      $("drillThermTitle").textContent = `GPU ${targetIdx} Temperature (°C) & Power (W)`;
+      $("drillThermVal").textContent = `${lastPt.temp_c ?? 0}°C · ${lastPt.power_w ?? 0}W / ${gObj.tdp_w ?? "-"}W`;
+      $("drillThermLegend").innerHTML = `<span><span class="legend-dot" style="background:#ea580c;"></span>Temp (°C)</span><span><span class="legend-dot" style="background:#10b981;"></span>Power (W)</span>`;
+      renderSvgTimeSeries("drillThermSvg", gSeries, [
+        { key: "temp_c", label: "Temp", unit: "°C", color: "#ea580c", area: false },
+        { key: "power_w", label: "Power", unit: "W", color: "#10b981", scale: pScale, area: true },
+      ], { maxY: 100, unit: "", thresholds: [{ value: 82, color: "var(--bad)" }] });
+    } else {
+      const hSeries = data.host_series || [];
+      const lastH = hSeries[hSeries.length - 1] || curNode;
+      $("drillTitle").textContent = `${nodeName} · Host CPU & Memory (Control Plane / 0 GPU)`;
+      $("drillBadge").textContent = `${curNode.status || "Ready"} · ${hSeries.length} samples (${telemetryWindow})`;
+      $("drillSpecs").innerHTML = `
+        <span>IP: <strong class="mono">${esc(curNode.internal_ip || "-")}</strong></span>
+        <span>CPU: <strong>${esc(curNode.cpu_cores || "-")} cores (${esc(lastH.cpu_util_pct ?? 0)}%)</strong></span>
+        <span>RAM: <strong>${esc(curNode.memory_gib || "-")} GiB (${esc(lastH.ram_util_pct ?? 0)}%)</strong></span>
+        <span>Fabric: <strong>${esc(ic.protocol || "Ethernet")} ${esc(ic.link_speed_gbps || 10)}G</strong></span>
+      `;
+      $("drillUtilTitle").textContent = `${nodeName} Host CPU & RAM Utilization (%)`;
+      $("drillUtilVal").textContent = `CPU ${lastH.cpu_util_pct ?? 0}% · RAM ${lastH.ram_util_pct ?? 0}%`;
+      $("drillUtilLegend").innerHTML = `<span><span class="legend-dot" style="background:var(--accent);"></span>CPU %</span><span><span class="legend-dot" style="background:#8b5cf6;"></span>RAM %</span>`;
+      renderSvgTimeSeries("drillUtilSvg", hSeries, [
+        { key: "cpu_util_pct", label: "CPU", unit: "%", color: "var(--accent)", area: true },
+        { key: "ram_util_pct", label: "RAM", unit: "%", color: "#8b5cf6", area: false },
+      ], { maxY: 100, unit: "%" });
+      $("drillThermTitle").textContent = `GPU Accelerators`;
+      $("drillThermVal").textContent = `0 GPUs (Control Plane)`;
+      $("drillThermLegend").innerHTML = `<span>No GPUs installed on this control-plane host</span>`;
+      $("drillThermSvg").innerHTML = `<text x="190" y="82" text-anchor="middle" fill="var(--muted)" font-size="11">Control Plane / CPU-only node (0 GPUs)</text>`;
+    }
+  } catch (err) {
+    showToast(`Failed to load node history: ${err.message}`, "bad");
+  }
+}
+
+function renderServerCardsGrid(allNodes) {
+  const grid = $("serverCardsGrid");
+  if (!grid) return;
+  if ($("v45ServerCount")) $("v45ServerCount").textContent = `${allNodes.length} server(s)`;
+  if (!allNodes.length) {
+    grid.innerHTML = '<div style="color:var(--muted);font-size:12px;padding:12px;">No servers reporting telemetry yet.</div>';
+    return;
+  }
+  grid.innerHTML = allNodes.map((n) => {
+    const ic = n.interconnect || {};
+    const gpus = n.gpus || [];
+    const isSel = selectedDrillNode === n.node;
+    const gpusHtml = gpus.length
+      ? gpus.map((g) => {
+          const gSel = isSel && Number(selectedDrillGpu ?? 0) === Number(g.gpu_index);
+          const shortSku = String(g.gpu_sku || "GPU").replace("NVIDIA-", "");
+          const vPct = g.vram_util_pct ?? (g.vram_total_gib > 0 ? Math.round((g.vram_used_gib / g.vram_total_gib) * 100) : 0);
+          return `<button type="button" class="server-gpu-btn ${gSel ? "selected" : ""}" data-open-drill="${esc(n.node)}" data-drill-node="${esc(n.node)}" data-drill-gpu="${esc(g.gpu_index)}">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <span><strong class="mono">GPU ${esc(g.gpu_index)}</strong> · ${esc(shortSku)}</span>
+              <span class="pill ${g.health_state === "Healthy" ? "ok" : (g.health_state === "CriticalFault" ? "bad" : "warn")}">${esc(g.allocated ? (g.pod_name || "Active") : "Free")}</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);">
+              <span>SM <strong style="color:var(--text);">${esc(g.sm_util_pct)}%</strong> · VRAM <strong style="color:var(--text);">${esc(g.vram_used_gib)}/${esc(g.vram_total_gib)}G</strong></span>
+              <span>${esc(g.temp_c)}°C · ${esc(g.power_w)}W</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+              <div class="mini-bar"><div class="mini-bar-fill" style="width:${Math.min(100, Number(g.sm_util_pct || 0))}%"></div></div>
+              <div class="mini-bar"><div class="mini-bar-fill vram" style="width:${Math.min(100, Number(vPct || 0))}%"></div></div>
+            </div>
+          </button>`;
+        }).join("")
+      : `<div class="mono" style="font-size:11px;color:var(--muted);padding:6px 0;">Control Plane / CPU-only (click to inspect CPU &amp; RAM history)</div>`;
+    return `<div class="server-card ${isSel ? "selected" : ""}" data-server-card="${esc(n.node)}" data-open-drill="${esc(n.node)}">
+      <div class="server-card-head">
+        <div>
+          <strong><span class="status-dot ${esc(n.status)}" style="margin-right:5px;"></span>${esc(n.node)}</strong>
+          <div class="mono" style="font-size:10px;color:var(--muted);margin-top:2px;">${esc(n.internal_ip || "-")} · CPU ${esc(n.cpu_util_pct)}% · RAM ${esc(n.ram_util_pct)}%</div>
+        </div>
+        <span class="badge">${esc(ic.protocol || "Eth")} ${esc(ic.link_speed_gbps || 10)}G</span>
+      </div>
+      <div class="server-gpu-list">${gpusHtml}</div>
+    </div>`;
+  }).join("");
 }
 
 async function loadClusterList() {
@@ -2446,16 +2666,34 @@ function stopTelemetryStream() {
 async function startTelemetryStream() {
   const tok = getToken();
   if (!tok) return;
-  const sec = Number($("nocRefreshInterval")?.value || "3");
+  const sec = Number($("nocRefreshInterval")?.value || "30");
   stopTelemetryStream();
+  // Always load an immediate fresh snapshot on start
+  await refreshClusterTopology(true);
+  markChecklistStep("stream");
+  if (selectedDrillNode) openServerGpuDrilldown(selectedDrillNode, selectedDrillGpu);
   if (sec <= 0) {
-    await refreshClusterTopology(true);
+    if ($("nocLiveLabel")) $("nocLiveLabel").textContent = "Manual";
     return;
   }
+  // Calm Grafana/Prometheus interval polling for 15s / 30s / 1m / 5m (low overhead!)
+  if (sec >= 15) {
+    $("nocLiveDot")?.classList.add("on");
+    if ($("nocLiveLabel")) $("nocLiveLabel").textContent = `Auto · ${sec >= 60 ? (sec / 60) + "m" : sec + "s"}`;
+    nocTimer = setInterval(async () => {
+      if (!getToken()) { stopTelemetryStream(); return; }
+      await refreshClusterTopology(true);
+      if (selectedDrillNode && $("gpuDrilldownPanel")?.classList.contains("open")) {
+        openServerGpuDrilldown(selectedDrillNode, selectedDrillGpu);
+      }
+    }, sec * 1000);
+    return;
+  }
+  // Optional fast 3s Live SSE mode when explicitly selected
   telemetryAbort = new AbortController();
   const signal = telemetryAbort.signal;
   $("nocLiveDot")?.classList.add("on");
-  if ($("nocLiveLabel")) $("nocLiveLabel").textContent = `Streaming · ${sec}s`;
+  if ($("nocLiveLabel")) $("nocLiveLabel").textContent = `Live SSE · ${sec}s`;
 
   const url = `/api/v1/cluster-monitor/stream/telemetry?interval_s=${encodeURIComponent(sec)}&max_events=240&auto_bootstrap=true&live_tick=true`;
   try {
@@ -2475,10 +2713,10 @@ async function startTelemetryStream() {
         if (!line) continue;
         const ev = JSON.parse(line.slice(6));
         if (Array.isArray(ev.history) && ev.history.length) {
-          telemetryHistory = ev.history.slice(-120);
+          telemetryHistory = ev.history.slice(-240);
         } else if (ev.point) {
           telemetryHistory.push(ev.point);
-          if (telemetryHistory.length > 120) telemetryHistory = telemetryHistory.slice(-120);
+          if (telemetryHistory.length > 240) telemetryHistory = telemetryHistory.slice(-240);
         }
         const merged = {
           cluster: ev.cluster,
@@ -2487,13 +2725,12 @@ async function startTelemetryStream() {
           zones: ev.zones || [],
           history: telemetryHistory.slice(-getWindowLimit()),
         };
-        if ($("nocLiveLabel")) $("nocLiveLabel").textContent = `Streaming · ${sec}s · #${ev.seq}`;
+        if ($("nocLiveLabel")) $("nocLiveLabel").textContent = `Live SSE · ${sec}s · #${ev.seq}`;
         markChecklistStep("stream");
         renderClusterTopology(merged);
       }
     }
-    // Stream ended gracefully after max_events -> reconnect seamlessly if still active
-    if (!signal.aborted && Number($("nocRefreshInterval")?.value || "3") > 0 && getToken()) {
+    if (!signal.aborted && Number($("nocRefreshInterval")?.value || "0") === 3 && getToken()) {
       setTimeout(() => startTelemetryStream(), 800);
     }
   } catch (err) {
@@ -2501,9 +2738,6 @@ async function startTelemetryStream() {
     $("nocLiveDot")?.classList.remove("on");
     if ($("nocLiveLabel")) $("nocLiveLabel").textContent = "Reconnecting…";
     await refreshClusterTopology(true);
-    if (!signal.aborted && Number($("nocRefreshInterval")?.value || "3") > 0 && getToken()) {
-      setTimeout(() => startTelemetryStream(), 4000);
-    }
   }
 }
 
@@ -2646,7 +2880,7 @@ function renderTelemetryNodesTable(allNodes) {
   tb.innerHTML = allNodes.map((n) => {
     const ic = n.interconnect || {};
     const isIb = ic.rdma_enabled || String(ic.protocol || "").toUpperCase().includes("INFINIBAND");
-    return `<tr>
+    return `<tr style="cursor:pointer;" data-open-drill="${esc(n.node)}">
       <td><strong>${esc(n.node)}</strong><div class="mono" style="color:var(--muted);">${esc(n.zone)} / ${esc(n.rack)}</div></td>
       <td><span class="badge" style="${isIb ? "background:rgba(124,58,237,0.14);color:#7c3aed;" : ""}">${esc(ic.protocol || "Ethernet")} ${esc(ic.link_speed_gbps || 100)}G</span><div class="mono" style="color:var(--muted);margin-top:2px;">↑${esc(ic.tx_gbps ?? 0)}G · ↓${esc(ic.rx_gbps ?? 0)}G</div></td>
       <td><span class="mono">${esc(n.nvlink_fabric || "PCIe")}</span></td>
@@ -2953,19 +3187,22 @@ function showTopologyInspector(kind, objA, objB) {
     box.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
         <div><strong>GPU Inspector: ${esc(nodeObj.node)} / gpu-${esc(gpuObj.gpu_index)}</strong> <span class="badge">${esc(gpuObj.gpu_sku)}</span></div>
-        <span class="pill ${gpuObj.health_state === "Healthy" ? "ok" : (gpuObj.health_state === "CriticalFault" ? "bad" : "warn")}">${esc(gpuObj.health_state)}</span>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button type="button" class="secondary" style="padding:4px 9px;font-size:11px;" data-jump-drill="${esc(nodeObj.node)}" data-drill-gpu="${esc(gpuObj.gpu_index)}">📈 View GPU History</button>
+          <span class="pill ${gpuObj.health_state === "Healthy" ? "ok" : (gpuObj.health_state === "CriticalFault" ? "bad" : "warn")}">${esc(gpuObj.health_state)}</span>
+        </div>
       </div>
       <div class="topo-stats">
         <span>SM Util: <strong>${esc(gpuObj.sm_util_pct)}%</strong></span>
         <span>VRAM: <strong>${esc(gpuObj.vram_used_gib)} / ${esc(gpuObj.vram_total_gib)} GiB (${esc(vPct)}%)</strong></span>
+        <span>Compute: <strong>${esc(gpuObj.fp16_tflops ?? "-")} FP16 / ${esc(gpuObj.fp8_tflops ?? "-")} FP8 TF</strong></span>
+        <span>Mem BW: <strong>${esc(gpuObj.mem_bw_gbps ?? "-")} GB/s</strong></span>
         <span>Temp: <strong>${esc(gpuObj.temp_c)}°C</strong></span>
         <span>Power: <strong>${esc(gpuObj.power_w)} / ${esc(gpuObj.tdp_w)}W</strong></span>
-        <span>NVLink: <strong>${esc(gpuObj.nvlink_gbps || 0)} GB/s</strong></span>
-        <span>ECC DBE: <strong>${esc(gpuObj.ecc_dbe || 0)}</strong></span>
-        <span>XID Errors: <strong>${esc((gpuObj.xid_errors || []).join(", ") || "None")}</strong></span>
-        ${gpuObj.architecture ? `<span>Arch: <strong>${esc(gpuObj.architecture)}</strong></span>` : ""}
+        ${gpuObj.architecture ? `<span>Arch: <strong>${esc(gpuObj.architecture)}</strong>${gpuObj.cuda_cc ? ` (CC ${esc(gpuObj.cuda_cc)})` : ""}</span>` : ""}
+        ${gpuObj.addressing_mode ? `<span>Mem Mode: <strong>${esc(gpuObj.addressing_mode)}</strong></span>` : ""}
         ${gpuObj.driver_version ? `<span>Driver: <strong class="mono">${esc(gpuObj.driver_version)}</strong></span>` : ""}
-        ${gpuObj.pci_bus_id ? `<span>PCIe: <strong class="mono">${esc(gpuObj.pci_bus_id)}</strong></span>` : ""}
+        ${gpuObj.pcie_root || gpuObj.pci_bus_id ? `<span>PCIe: <strong class="mono">${esc(gpuObj.pcie_root || gpuObj.pci_bus_id)}</strong></span>` : ""}
       </div>
       <div class="page-sub" style="margin-top:8px;">
         Workload: <span class="mono">${esc(gpuObj.pod_name || "Unallocated (Available)")}</span>
@@ -3151,6 +3388,7 @@ function renderClusterTopology(topo) {
   if (topoViewMode === "matrix") renderTopoMatrix(topo);
   renderOverviewTopologySummary(topo);
   renderMonitoringCharts(topo.history || telemetryHistory, c);
+  renderServerCardsGrid(allNodes);
   renderTelemetryNodesTable(allNodes);
   const allGpus = allNodes.flatMap((n) => n.gpus || []);
   renderV34Heatmap(allGpus);
@@ -3224,6 +3462,9 @@ function renderV34Sparkline(points) {
 
 async function refreshClusterMonitor() {
   await refreshClusterTopology(false);
+  if (selectedDrillNode && $("gpuDrilldownPanel")?.classList.contains("open")) {
+    await openServerGpuDrilldown(selectedDrillNode, selectedDrillGpu);
+  }
 }
 
 async function ingestSampleClusterMon() {
@@ -3455,6 +3696,7 @@ const I18N = {
     nav_llm: "LLM & Eval Lab", nav_scheduler: "Scheduler & Calendar", nav_finops: "FinOps & Billing",
     nav_users: "Users & Directory", nav_iam: "IAM, Keys & Audit",
     hdr_overview: "Cluster Overview", hdr_smart_alloc: "Smart GPU Allocator & Workload Fit",
+    hdr_server_gpus: "Servers & Per-GPU Status (Click any Server or GPU for Recent Util & VRAM)",
     onboard_title: "Quickstart Onboarding Checklist",
     chk_auth: "Sign in as Admin", chk_stream: "Live Telemetry Streaming",
     chk_topo: "Inspect Fabric Topology", chk_alloc: "Run Smart GPU Match", chk_team: "Create User / Scoped Key",
@@ -3469,6 +3711,7 @@ const I18N = {
     nav_llm: "LLM & Eval 랩", nav_scheduler: "스케줄러 & 예약", nav_finops: "FinOps & 정산",
     nav_users: "사용자 디렉터리", nav_iam: "권한(IAM) · 키 · 감사",
     hdr_overview: "클러스터 개요 대시보드", hdr_smart_alloc: "스마트 GPU 자동 추천 & 할당",
+    hdr_server_gpus: "서버별 GPU 사용 현황 (서버 또는 GPU 클릭 시 최근 Util·VRAM 그래프 표시)",
     onboard_title: "빠른 시작 온보딩 체크리스트",
     chk_auth: "관리자 로그인", chk_stream: "실시간 텔레메트리 연결",
     chk_topo: "패브릭 토폴로지 확인", chk_alloc: "스마트 GPU 최적 매칭", chk_team: "팀원 / API 키 발급",
@@ -3626,10 +3869,18 @@ document.querySelectorAll(".topo-view-btn").forEach((btn) => {
 });
 document.querySelectorAll("#telemetryWindowPills .time-pill").forEach((btn) => {
   btn.addEventListener("click", () => {
-    telemetryWindow = btn.getAttribute("data-win") || "15m";
+    telemetryWindow = btn.getAttribute("data-win") || "1h";
     document.querySelectorAll("#telemetryWindowPills .time-pill").forEach((b) => b.classList.toggle("active", b === btn));
     if (lastTopologyData) renderMonitoringCharts(telemetryHistory, lastTopologyData.cluster);
+    if (selectedDrillNode && $("gpuDrilldownPanel")?.classList.contains("open")) {
+      openServerGpuDrilldown(selectedDrillNode, selectedDrillGpu);
+    }
   });
+});
+$("closeDrilldownBtn")?.addEventListener("click", () => {
+  $("gpuDrilldownPanel")?.classList.remove("open");
+  selectedDrillNode = null;
+  selectedDrillGpu = null;
 });
 $("globalClusterSelect").addEventListener("change", () => {
   showToast(`Switched cluster to ${$("globalClusterSelect").value}`, "info");
@@ -3662,9 +3913,16 @@ $("copyKeyBtn")?.addEventListener("click", () => {
 document.querySelectorAll("#v40PresetChips .preset-chip").forEach((chip) => {
   chip.addEventListener("click", () => {
     document.querySelectorAll("#v40PresetChips .preset-chip").forEach((c) => c.classList.toggle("active", c === chip));
-    if (chip.dataset.wtype) $("v40WorkloadType").value = chip.dataset.wtype;
-    if (chip.dataset.params) $("v40ParamsB").value = chip.dataset.params;
-    if (chip.dataset.obj) $("v40Objective").value = chip.dataset.obj;
+    if (chip.dataset.preset) {
+      const [wt, pb, ob] = chip.dataset.preset.split(":");
+      if (wt) $("v40WorkloadType").value = wt;
+      if (pb) $("v40ParamsB").value = pb;
+      if (ob) $("v40Objective").value = ob;
+    } else {
+      if (chip.dataset.wtype) $("v40WorkloadType").value = chip.dataset.wtype;
+      if (chip.dataset.params) $("v40ParamsB").value = chip.dataset.params;
+      if (chip.dataset.obj) $("v40Objective").value = chip.dataset.obj;
+    }
     $("v40MatchGpuBtn")?.click();
   });
 });
@@ -3903,6 +4161,14 @@ $("v40StorageStatsBtn").addEventListener("click", () => callAndLog("/api/v1/ops/
 
 // Delegated actions (Password eye toggle, Stop WS, Revoke Key, Release GPU, Ack/Resolve Alert, Cancel Calendar, Workloads/Leases/Users)
 document.body.addEventListener("click", async (e) => {
+  const drillEl = e.target.closest("[data-open-drill], [data-jump-drill]");
+  if (drillEl) {
+    const targetNode = drillEl.dataset.openDrill || drillEl.dataset.jumpDrill;
+    const targetGpu = drillEl.dataset.drillGpu !== undefined ? Number(drillEl.dataset.drillGpu) : null;
+    if (drillEl.dataset.jumpDrill) navigateTo("telemetry");
+    openServerGpuDrilldown(targetNode, targetGpu);
+    return;
+  }
   const btn = e.target.closest("button");
   if (!btn) return;
   if (btn.dataset.togglePw) {

@@ -17,6 +17,7 @@ Bridges two critical capabilities into one atomic decision & allocation engine:
 
 from __future__ import annotations
 
+import itertools
 import math
 import threading
 from datetime import UTC, datetime
@@ -33,6 +34,17 @@ _NS_SMART_ALLOCATIONS = "v4_0_smart_allocations"
 
 # Hardware physics profiles for common NVIDIA data-center & workstation GPUs
 GPU_HARDWARE_SPECS: dict[str, dict[str, Any]] = {
+    "NVIDIA-B200-192GB": {
+        "vram_gib": 192.0,
+        "fp16_tflops": 2250.0,
+        "fp8_tflops": 4500.0,
+        "hbm_gbps": 8000.0,
+        "nvlink_gbps": 1800.0,
+        "mig_supported": True,
+        "hourly_microcredits": 5800,
+        "tdp_w": 1000.0,
+        "tier": "flagship",
+    },
     "NVIDIA-H200-141GB": {
         "vram_gib": 141.0,
         "fp16_tflops": 989.0,
@@ -99,6 +111,28 @@ GPU_HARDWARE_SPECS: dict[str, dict[str, Any]] = {
         "tdp_w": 72.0,
         "tier": "entry",
     },
+    "NVIDIA-GB10": {
+        "vram_gib": 121.7,
+        "fp16_tflops": 250.0,
+        "fp8_tflops": 500.0,
+        "hbm_gbps": 273.0,
+        "nvlink_gbps": 0.0,
+        "mig_supported": False,
+        "hourly_microcredits": 900,
+        "tdp_w": 140.0,
+        "tier": "blackwell_unified",
+    },
+    "NVIDIA-RTX-5090-32GB": {
+        "vram_gib": 32.0,
+        "fp16_tflops": 419.0,
+        "fp8_tflops": 838.0,
+        "hbm_gbps": 1792.0,
+        "nvlink_gbps": 0.0,
+        "mig_supported": False,
+        "hourly_microcredits": 820,
+        "tdp_w": 575.0,
+        "tier": "workstation",
+    },
     "NVIDIA-RTX-4090-24GB": {
         "vram_gib": 24.0,
         "fp16_tflops": 165.0,
@@ -108,6 +142,17 @@ GPU_HARDWARE_SPECS: dict[str, dict[str, Any]] = {
         "mig_supported": False,
         "hourly_microcredits": 650,
         "tdp_w": 450.0,
+        "tier": "workstation",
+    },
+    "NVIDIA-TITAN-RTX": {
+        "vram_gib": 24.0,
+        "fp16_tflops": 130.0,
+        "fp8_tflops": 130.0,
+        "hbm_gbps": 672.0,
+        "nvlink_gbps": 100.0,
+        "mig_supported": False,
+        "hourly_microcredits": 420,
+        "tdp_w": 280.0,
         "tier": "workstation",
     },
     "NVIDIA-A10G-24GB": {
@@ -386,6 +431,76 @@ def _pick_mig_profile(req_vram_gib: float) -> str | None:
     return None
 
 
+def _link_affinity_score(code: str) -> float:
+    """Convert an nvidia-smi topo -m pairwise link code into a 0..100 scheduler affinity score."""
+    c = str(code or "").upper().strip()
+    if c.startswith("NV"):
+        try:
+            lanes = int(c[2:]) if len(c) > 2 else 4
+        except ValueError:
+            lanes = 4
+        return 100.0 if lanes >= 12 else 95.0
+    if c == "PIX":
+        return 86.0
+    if c == "PXB":
+        return 78.0
+    if c == "PHB":
+        return 74.0
+    if c == "NODE":
+        return 70.0
+    if c == "SYS":
+        return 54.0
+    return 72.0
+
+
+def _select_topology_optimal_gang(
+    sku_gpus: list[dict[str, Any]],
+    needed: int,
+    topo_matrix: list[list[str]] | None,
+) -> tuple[list[dict[str, Any]], float, str]:
+    """Select the highest-affinity subset of `needed` free GPUs using the real topo_matrix / DRA PCIe tree."""
+    if needed <= 1 or len(sku_gpus) <= 1:
+        chosen = sku_gpus[:needed]
+        return chosen, 94.0, "SINGLE_GPU"
+
+    # Cap combinatorial search cleanly for very large nodes
+    pool = sku_gpus[: min(len(sku_gpus), 16)]
+
+    def _pair_code(a: dict[str, Any], b: dict[str, Any]) -> str:
+        ia, ib = int(a["gpu_index"]), int(b["gpu_index"])
+        if topo_matrix and ia < len(topo_matrix) and ib < len(topo_matrix[ia]):
+            return str(topo_matrix[ia][ib]).upper()
+        if a.get("pcie_root") and a.get("pcie_root") == b.get("pcie_root"):
+            return "PIX"
+        if a.get("numa_node") is not None and a.get("numa_node") == b.get("numa_node"):
+            return "PHB"
+        if float(a.get("nvlink_gbps", 0.0)) > 0 and float(b.get("nvlink_gbps", 0.0)) > 0:
+            return "NV18" if float(a.get("nvlink_gbps", 0.0)) >= 800 else "NV4"
+        return "PXB"
+
+    best_combo: list[dict[str, Any]] = pool[:needed]
+    best_key: tuple[float, float, float] = (-1.0, -1.0, -999.0)
+    best_min_code = "PXB"
+
+    for combo in itertools.combinations(pool, needed):
+        pair_scores: list[tuple[float, str]] = []
+        for i in range(len(combo)):
+            for j in range(i + 1, len(combo)):
+                code = _pair_code(combo[i], combo[j])
+                pair_scores.append((_link_affinity_score(code), code))
+        min_sc, min_code = min(pair_scores, key=lambda x: x[0])
+        avg_sc = sum(x[0] for x in pair_scores) / max(1, len(pair_scores))
+        avg_temp = sum(float(g.get("temp_c", 0.0)) for g in combo) / needed
+        # Bottleneck link governs AllReduce collective speed, tie-break by average link & cooler temp
+        cand_key = (round(min_sc, 2), round(avg_sc, 2), -round(avg_temp, 2))
+        if cand_key > best_key:
+            best_key = cand_key
+            best_combo = list(combo)
+            best_min_code = min_code
+
+    return best_combo, round(0.65 * best_key[0] + 0.35 * best_key[1], 1), best_min_code
+
+
 def _score_candidate(
     *,
     profile: dict[str, Any],
@@ -398,6 +513,9 @@ def _score_candidate(
     hourly_cost_uc: float,
     is_mig: bool,
     objective: str,
+    topology_affinity_score: float | None = None,
+    inter_node_rdma: bool = False,
+    inter_node_gbps: float = 0.0,
 ) -> tuple[float, dict[str, float]]:
     weights = _OBJECTIVE_WEIGHTS.get(objective, _OBJECTIVE_WEIGHTS["balanced"])
     req_vram = max(1.0, float(profile["required_vram_gib"]))
@@ -434,15 +552,27 @@ def _score_candidate(
     else:
         compute_bw_score = 0.60 * tf_score + 0.40 * hbm_score
 
-    # 3. Topology Score (same-node NVLink gang > same-node PCIe > multi-node)
-    if same_node and has_nvlink:
+    # 3. Topology Score driven by REAL observed topo_matrix / DRA PCIe+NUMA / RDMA fabric
+    if same_node and topology_affinity_score is not None:
+        topo_score = float(topology_affinity_score)
+        if need_nvlink and not has_nvlink:
+            topo_score = min(topo_score, 62.0)
+    elif same_node and has_nvlink:
         topo_score = 100.0
     elif same_node and not need_nvlink:
         topo_score = 88.0
     elif same_node and need_nvlink:
         topo_score = 52.0
     else:
-        topo_score = 45.0 if not need_nvlink else 30.0
+        # Multi-node placement: reward real RDMA / InfiniBand / high-speed links
+        if inter_node_rdma and inter_node_gbps >= 400.0:
+            topo_score = 84.0 if not need_nvlink else 74.0
+        elif inter_node_rdma and inter_node_gbps >= 100.0:
+            topo_score = 76.0 if not need_nvlink else 64.0
+        elif inter_node_gbps >= 100.0:
+            topo_score = 58.0 if not need_nvlink else 46.0
+        else:
+            topo_score = 44.0 if not need_nvlink else 30.0
 
     # 4. Health & Thermal Headroom (cooler GPUs score higher)
     if avg_temp_c <= 0.0:
@@ -596,6 +726,7 @@ class SmartGpuAllocatorManager:
 
                 spec = resolve_gpu_spec(g_sku, vram_override_gib=g.get("vram_total_gib"))
                 nvlink_gbps = float(g.get("nvlink_gbps", 0.0)) or float(spec["nvlink_gbps"])
+                node_ic = node.get("interconnect") or {}
                 entry = {
                     "node": node_name,
                     "gpu_index": g_idx,
@@ -604,12 +735,32 @@ class SmartGpuAllocatorManager:
                     "vram_gib": float(spec["vram_gib"]),
                     "temp_c": temp_c,
                     "nvlink_gbps": nvlink_gbps,
+                    "pcie_root": str(g.get("pcie_root") or ""),
+                    "numa_node": g.get("numa_node"),
+                    "addressing_mode": str(g.get("addressing_mode") or ""),
+                    "rdma_enabled": bool(node_ic.get("rdma_enabled", False)),
+                    "link_speed_gbps": float(node_ic.get("link_speed_gbps", 10.0) or 10.0),
+                    "interconnect_protocol": str(node_ic.get("protocol") or "Ethernet"),
                 }
                 healthy_free_on_node.append(entry)
                 free_gpus_flat.append(entry)
 
             if not healthy_free_on_node:
                 continue
+
+            # Resolve this node's canonical intra-node topology matrix (observed nvidia-smi topo -m or DRA PCIe/NUMA)
+            node_topo_matrix = (
+                node.get("observed_topo_matrix")
+                or (node.get("intra_topology") or {}).get("topo_matrix")
+            )
+            node_topo_src = (
+                "nvidia_smi_topo"
+                if node.get("observed_topo_matrix")
+                else str((node.get("intra_topology") or {}).get("discovery_source") or (
+                    "k8s_dra_pcie_numa" if any(x.get("pcie_root") or x.get("numa_node") is not None for x in healthy_free_on_node) else "sku_heuristic"
+                ))
+            )
+            node_ic_meta = node.get("interconnect") or {}
 
             # Group free GPUs on this node by SKU for homogeneous single/multi-GPU candidates
             by_sku: dict[str, list[dict[str, Any]]] = {}
@@ -628,7 +779,6 @@ class SmartGpuAllocatorManager:
                 )
                 per_gpu_hbm = float(spec["hbm_gbps"])
                 hourly_uc = float(spec["hourly_microcredits"])
-                has_nvlink = any(float(x["nvlink_gbps"]) > 0 for x in sku_gpus)
 
                 # Candidate 1: Single-GPU MIG slice (prevents wasting full 80GB H100/A100 on small workloads!)
                 if (
@@ -686,7 +836,12 @@ class SmartGpuAllocatorManager:
                         int(gpus or 1), int(math.ceil(req_vram / max(1.0, per_gpu_vram * 0.95)))
                     )
                 if needed_on_sku <= len(sku_gpus):
-                    chosen_list = sku_gpus[:needed_on_sku]
+                    chosen_list, gang_topo_score, gang_min_link = _select_topology_optimal_gang(
+                        sku_gpus, needed_on_sku, node_topo_matrix
+                    )
+                    gang_has_nvlink = (
+                        gang_min_link.startswith("NV") if needed_on_sku > 1 else True
+                    )
                     tot_vram = per_gpu_vram * needed_on_sku
                     if tot_vram >= req_vram:
                         avg_t = sum(float(x["temp_c"]) for x in chosen_list) / needed_on_sku
@@ -696,12 +851,13 @@ class SmartGpuAllocatorManager:
                             total_vram_gib=tot_vram,
                             eff_tflops=per_gpu_tf * needed_on_sku,
                             eff_hbm_gbps=per_gpu_hbm * needed_on_sku,
-                            has_nvlink=has_nvlink if needed_on_sku > 1 else True,
+                            has_nvlink=gang_has_nvlink,
                             same_node=True,
                             avg_temp_c=avg_t,
                             hourly_cost_uc=tot_cost,
                             is_mig=False,
                             objective=obj,
+                            topology_affinity_score=gang_topo_score,
                         )
                         candidates.append(
                             _build_candidate_dict(
@@ -715,11 +871,20 @@ class SmartGpuAllocatorManager:
                                 total_vram_gib=round(tot_vram, 2),
                                 effective_tflops=round(per_gpu_tf * needed_on_sku, 1),
                                 effective_hbm_gbps=round(per_gpu_hbm * needed_on_sku, 1),
-                                nvlink_enabled=bool(has_nvlink and needed_on_sku > 1),
+                                nvlink_enabled=bool(gang_has_nvlink and needed_on_sku > 1),
                                 estimated_hourly_microcredits=int(round(tot_cost)),
                                 score=score,
                                 score_breakdown=breakdown,
                                 profile=profile,
+                                topology_evidence={
+                                    "intra_link_code": gang_min_link,
+                                    "discovery_source": node_topo_src,
+                                    "interconnect_protocol": str(node_ic_meta.get("protocol") or "Ethernet"),
+                                    "link_speed_gbps": float(node_ic_meta.get("link_speed_gbps", 10.0) or 10.0),
+                                    "rdma_enabled": bool(node_ic_meta.get("rdma_enabled", False)),
+                                    "pcie_roots": sorted({str(x.get("pcie_root")) for x in chosen_list if x.get("pcie_root")}),
+                                    "numa_nodes": sorted({int(x["numa_node"]) for x in chosen_list if x.get("numa_node") is not None}),
+                                },
                             )
                         )
                 else:
@@ -742,14 +907,23 @@ class SmartGpuAllocatorManager:
                 per_gpu_vram = float(spec["vram_gib"])
                 needed = max(req_gpus, int(math.ceil(req_vram / max(1.0, per_gpu_vram * 0.94))))
                 if needed <= len(items):
-                    chosen_list = sorted(items, key=lambda x: (str(x["node"]), float(x["temp_c"])))[
-                        :needed
-                    ]
+                    # Prefer RDMA-enabled & highest-speed inter-node fabrics first!
+                    chosen_list = sorted(
+                        items,
+                        key=lambda x: (
+                            0 if x.get("rdma_enabled") else 1,
+                            -float(x.get("link_speed_gbps", 0.0)),
+                            str(x["node"]),
+                            float(x["temp_c"]),
+                        ),
+                    )[:needed]
                     tot_vram = per_gpu_vram * needed
                     per_gpu_tf = float(spec["fp16_tflops"])
                     per_gpu_hbm = float(spec["hbm_gbps"])
                     tot_cost = float(spec["hourly_microcredits"]) * needed
                     avg_t = sum(float(x["temp_c"]) for x in chosen_list) / needed
+                    all_rdma = all(bool(x.get("rdma_enabled")) for x in chosen_list)
+                    min_link_gbps = min(float(x.get("link_speed_gbps", 10.0)) for x in chosen_list)
                     score, breakdown = _score_candidate(
                         profile=profile,
                         total_vram_gib=tot_vram,
@@ -761,6 +935,8 @@ class SmartGpuAllocatorManager:
                         hourly_cost_uc=tot_cost,
                         is_mig=False,
                         objective=obj,
+                        inter_node_rdma=all_rdma,
+                        inter_node_gbps=min_link_gbps,
                     )
                     nodes_used = sorted({str(x["node"]) for x in chosen_list})
                     candidates.append(
@@ -778,6 +954,14 @@ class SmartGpuAllocatorManager:
                             score=score,
                             score_breakdown=breakdown,
                             profile=profile,
+                            topology_evidence={
+                                "intra_link_code": "RDMA_FABRIC" if all_rdma else "ETH_FABRIC",
+                                "discovery_source": "inter_node_fabric",
+                                "interconnect_protocol": str(chosen_list[0].get("interconnect_protocol") or "Ethernet"),
+                                "link_speed_gbps": min_link_gbps,
+                                "rdma_enabled": all_rdma,
+                                "nodes_spanned": nodes_used,
+                            },
                         )
                     )
 
@@ -898,6 +1082,7 @@ class SmartGpuAllocatorManager:
                         nodes=nodes,
                         events=list(state.get("events") or []),
                         pending_queue_depth=int(state.get("pending_queue_depth", 0)),
+                        data_source=str(state.get("data_source") or "telemetry_live"),
                         metrics_registry=metrics_registry,
                     )
 
@@ -993,6 +1178,7 @@ class SmartGpuAllocatorManager:
                         nodes=nodes,
                         events=list(state.get("events") or []),
                         pending_queue_depth=int(state.get("pending_queue_depth", 0)),
+                        data_source=str(state.get("data_source") or "telemetry_live"),
                         metrics_registry=metrics_registry,
                     )
 
@@ -1028,6 +1214,7 @@ def _build_candidate_dict(
     score: float,
     score_breakdown: dict[str, float],
     profile: dict[str, Any],
+    topology_evidence: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     placements = [{"node": str(g["node"]), "gpu_index": int(g["gpu_index"])} for g in gpus]
     gpu_indices = [int(g["gpu_index"]) for g in gpus]
@@ -1061,6 +1248,7 @@ def _build_candidate_dict(
         "estimated_hourly_microcredits": estimated_hourly_microcredits,
         "score": score,
         "score_breakdown": score_breakdown,
+        "topology_evidence": topology_evidence or {},
         "k8s_affinity_patch": k8s_affinity,
         "cli_command": cli_cmd,
     }

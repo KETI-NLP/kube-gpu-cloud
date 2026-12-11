@@ -24,15 +24,131 @@ from gpu_platform.application.state_store import MemoryStateStore, PlatformState
 
 _NS_CLUSTER_STATE = "v3_4_cluster_monitor_state"
 _NS_CLUSTER_HISTORY = "v3_4_cluster_monitor_history"
+_NS_NODE_HISTORY = "v4_5_cluster_node_history"
 _NS_CLUSTER_ALERTS = "v3_4_cluster_monitor_alerts"
 
 _SKU_HOURLY_MICROCREDITS: dict[str, int] = {
+    "NVIDIA-B200-192GB": 5800,
     "NVIDIA-H200-141GB": 4200,
     "NVIDIA-H100-80GB": 3100,
     "NVIDIA-A100-80GB": 1850,
     "NVIDIA-L40S-48GB": 1150,
+    "NVIDIA-GB10": 900,
+    "NVIDIA-RTX-5090-32GB": 820,
     "NVIDIA-RTX-4090-24GB": 650,
+    "NVIDIA-TITAN-RTX": 420,
 }
+
+# Canonical GPU compute & memory performance metadata (shared by Topology UI & SmartGpuAllocator)
+GPU_PERF_CATALOG: dict[str, dict[str, Any]] = {
+    "NVIDIA-B200-192GB": {"fp16_tflops": 2250.0, "fp8_tflops": 4500.0, "mem_bw_gbps": 8000.0, "nvlink_gbps": 1800.0, "tier": "flagship"},
+    "NVIDIA-H200-141GB": {"fp16_tflops": 989.0, "fp8_tflops": 1979.0, "mem_bw_gbps": 4800.0, "nvlink_gbps": 900.0, "tier": "flagship"},
+    "NVIDIA-H100-80GB": {"fp16_tflops": 989.0, "fp8_tflops": 1979.0, "mem_bw_gbps": 3350.0, "nvlink_gbps": 900.0, "tier": "flagship"},
+    "NVIDIA-A100-80GB": {"fp16_tflops": 312.0, "fp8_tflops": 312.0, "mem_bw_gbps": 2039.0, "nvlink_gbps": 600.0, "tier": "datacenter"},
+    "NVIDIA-A100-40GB": {"fp16_tflops": 312.0, "fp8_tflops": 312.0, "mem_bw_gbps": 1555.0, "nvlink_gbps": 600.0, "tier": "datacenter"},
+    "NVIDIA-L40S-48GB": {"fp16_tflops": 362.0, "fp8_tflops": 733.0, "mem_bw_gbps": 864.0, "nvlink_gbps": 0.0, "tier": "midrange"},
+    "NVIDIA-L4-24GB": {"fp16_tflops": 121.0, "fp8_tflops": 242.0, "mem_bw_gbps": 300.0, "nvlink_gbps": 0.0, "tier": "edge"},
+    "NVIDIA-GB10": {"fp16_tflops": 250.0, "fp8_tflops": 500.0, "mem_bw_gbps": 273.0, "nvlink_gbps": 0.0, "tier": "blackwell_unified"},
+    "NVIDIA-RTX-5090-32GB": {"fp16_tflops": 419.0, "fp8_tflops": 838.0, "mem_bw_gbps": 1792.0, "nvlink_gbps": 0.0, "tier": "workstation"},
+    "NVIDIA-RTX-4090-24GB": {"fp16_tflops": 165.0, "fp8_tflops": 330.0, "mem_bw_gbps": 1008.0, "nvlink_gbps": 0.0, "tier": "workstation"},
+    "NVIDIA-TITAN-RTX": {"fp16_tflops": 130.0, "fp8_tflops": 130.0, "mem_bw_gbps": 672.0, "nvlink_gbps": 100.0, "tier": "workstation"},
+}
+
+
+def lookup_gpu_perf(sku: str) -> dict[str, Any]:
+    """Resolve canonical compute/memory performance profile for any NVIDIA GPU SKU string."""
+    if sku in GPU_PERF_CATALOG:
+        return dict(GPU_PERF_CATALOG[sku])
+    u = sku.upper().replace(" ", "-")
+    for key, val in GPU_PERF_CATALOG.items():
+        if key in u or u in key:
+            return dict(val)
+    if "GB10" in u:
+        return dict(GPU_PERF_CATALOG["NVIDIA-GB10"])
+    if "TITAN" in u:
+        return dict(GPU_PERF_CATALOG["NVIDIA-TITAN-RTX"])
+    if "B200" in u or "GB200" in u:
+        return dict(GPU_PERF_CATALOG["NVIDIA-B200-192GB"])
+    if "H200" in u:
+        return dict(GPU_PERF_CATALOG["NVIDIA-H200-141GB"])
+    if "H100" in u:
+        return dict(GPU_PERF_CATALOG["NVIDIA-H100-80GB"])
+    if "A100" in u:
+        return dict(GPU_PERF_CATALOG["NVIDIA-A100-80GB"])
+    if "L40" in u:
+        return dict(GPU_PERF_CATALOG["NVIDIA-L40S-48GB"])
+    if "5090" in u:
+        return dict(GPU_PERF_CATALOG["NVIDIA-RTX-5090-32GB"])
+    if "4090" in u:
+        return dict(GPU_PERF_CATALOG["NVIDIA-RTX-4090-24GB"])
+    if "L4" in u:
+        return dict(GPU_PERF_CATALOG["NVIDIA-L4-24GB"])
+    return {"fp16_tflops": 120.0, "fp8_tflops": 120.0, "mem_bw_gbps": 500.0, "nvlink_gbps": 0.0, "tier": "generic"}
+
+
+def parse_nvidia_smi_topo_matrix(text: str) -> dict[str, Any]:
+    """Parse real `nvidia-smi topo -m` stdout into pairwise GPU matrix and GPU-to-NIC RDMA affinity."""
+    lines = [ln.rstrip() for ln in text.splitlines() if ln.strip()]
+    header_cols: list[str] = []
+    gpu_rows: list[tuple[str, list[str]]] = []
+    for ln in lines:
+        stripped = ln.strip()
+        if stripped.startswith("Legend:"):
+            break
+        parts = stripped.split()
+        if not header_cols and parts and parts[0].startswith("GPU0"):
+            header_cols = parts
+            continue
+        if header_cols and parts and parts[0].startswith("GPU") and parts[0][3:].isdigit():
+            gpu_rows.append((parts[0], parts[1:]))
+
+    n_gpus = len(gpu_rows)
+    if n_gpus == 0:
+        return {"observed": False, "topo_matrix": [], "nic_affinity": {}}
+
+    gpu_col_indices = [i for i, col in enumerate(header_cols) if col.startswith("GPU") and col[3:].isdigit()]
+    nic_col_indices = [
+        (i, col) for i, col in enumerate(header_cols) if col.startswith("NIC") or col.startswith("mlx")
+    ]
+    matrix: list[list[str]] = []
+    nic_affinity: dict[str, dict[str, str]] = {}
+    for r_idx, (row_name, vals) in enumerate(gpu_rows):
+        row_cells: list[str] = []
+        for c_idx in gpu_col_indices[:n_gpus]:
+            cell = vals[c_idx] if c_idx < len(vals) else ("X" if c_idx == r_idx else "SYS")
+            row_cells.append(cell)
+        matrix.append(row_cells)
+        if nic_col_indices:
+            nic_map: dict[str, str] = {}
+            for c_idx, nic_name in nic_col_indices:
+                if c_idx < len(vals):
+                    nic_map[nic_name] = vals[c_idx]
+            nic_affinity[row_name] = nic_map
+    return {"observed": True, "topo_matrix": matrix, "nic_affinity": nic_affinity}
+
+
+def _link_code_meta(code: str) -> tuple[str, float]:
+    """Map an nvidia-smi topo -m link token to (protocol_label, nominal_gbps)."""
+    c = code.upper().strip()
+    if c.startswith("NV"):
+        try:
+            lanes = int(c[2:]) if len(c) > 2 else 4
+        except ValueError:
+            lanes = 4
+        if lanes >= 16:
+            return f"NVLink 4.0 / NVSwitch ({c})", 900.0
+        if lanes >= 8:
+            return f"NVLink High-Speed ({c})", 600.0
+        return f"NVLink Direct ({c})", float(max(100, lanes * 50))
+    if c == "PIX":
+        return "PCIe Same Switch (PIX)", 64.0
+    if c == "PXB":
+        return "PCIe Multi-Bridge (PXB)", 64.0
+    if c == "PHB":
+        return "PCIe Host Bridge / Same NUMA (PHB)", 48.0
+    if c == "NODE":
+        return "Same NUMA Node (NODE)", 40.0
+    return "Cross-NUMA CPU Interconnect (SYS)", 32.0
 
 
 def _classify_gpu_health(gpu: dict[str, Any]) -> str:
@@ -336,13 +452,150 @@ def _build_intra_node_topology(
     gpus: list[dict[str, Any]],
     nvlink_fabric: str,
     intra_mode: str | None = None,
+    observed_topo_matrix: list[list[str]] | None = None,
+    nic_affinity: dict[str, dict[str, str]] | None = None,
 ) -> dict[str, Any]:
-    """Build Intra-Node GPU-to-GPU interconnect graph and nvidia-smi topo -m affinity matrix."""
+    """Build Intra-Node GPU-to-GPU interconnect graph and nvidia-smi topo -m affinity matrix.
+
+    Priority order (honest, observed-first):
+      1) Real `observed_topo_matrix` from `nvidia-smi topo -m` (node collector)
+      2) Single-GPU exact hardware topology (unified ATS vs discrete PCIe)
+      3) Real Kubernetes DRA `pcie_root` / `numa_node` topology derivation
+      4) Fallback SKU/fabric topology model (for multi-GPU simulated/unprobed nodes)
+    """
     n = len(gpus)
     if n == 0:
-        return {"mode": "cpu_only", "switches": [], "links": [], "topo_matrix": [], "legend": {}}
+        return {
+            "mode": "cpu_only",
+            "discovery_source": "k8s_node_status",
+            "switches": [],
+            "links": [],
+            "topo_matrix": [],
+            "nic_affinity": {},
+            "legend": {},
+        }
 
+    legend = {
+        "NV18": "NVLink 4.0 via NVSwitch (900 GB/s)",
+        "NV4": "Direct NVLink Bridge (600 GB/s)",
+        "PIX": "Single PCIe Switch (64 GB/s)",
+        "PXB": "Multi-Bridge PCIe (64 GB/s)",
+        "PHB": "Same PCIe Host Bridge / NUMA (48 GB/s)",
+        "NODE": "Same NUMA Node (40 GB/s)",
+        "SYS": "Cross-NUMA CPU Interconnect (32 GB/s)",
+    }
+
+    # 1) Ground-truth matrix from `nvidia-smi topo -m`
+    if observed_topo_matrix and len(observed_topo_matrix) == n and all(len(r) == n for r in observed_topo_matrix):
+        links_obs: list[dict[str, Any]] = []
+        has_nv = False
+        all_nv = n > 1
+        for i in range(n):
+            for j in range(i + 1, n):
+                code = str(observed_topo_matrix[i][j]).upper()
+                proto, bw = _link_code_meta(code)
+                if code.startswith("NV"):
+                    has_nv = True
+                else:
+                    all_nv = False
+                gi, gj = gpus[i], gpus[j]
+                same_job = bool(gi.get("pod_name")) and gi.get("pod_name") == gj.get("pod_name")
+                links_obs.append(
+                    {
+                        "src_gpu": int(gi.get("gpu_index", i)),
+                        "dst_gpu": int(gj.get("gpu_index", j)),
+                        "link_type": code,
+                        "protocol": proto,
+                        "bandwidth_gbps": bw,
+                        "active_gbps": round(min(bw, float(gi.get("nvlink_gbps", 0.0))), 1) if same_job else 0.0,
+                        "active_workload": str(gi.get("pod_name", "")) if same_job else "",
+                    }
+                )
+        obs_mode = (
+            "single_gpu_pcie"
+            if n == 1
+            else ("nvswitch_full_mesh" if all_nv else ("nvlink_pairwise" if has_nv else "pcie_dual_socket"))
+        )
+        return {
+            "mode": obs_mode,
+            "discovery_source": "nvidia_smi_topo",
+            "switches": [
+                {
+                    "id": "Observed-Fabric-0",
+                    "label": f"Observed nvidia-smi topo -m ({obs_mode})",
+                    "kind": "nvswitch" if all_nv else ("nvlink" if has_nv else "pcie"),
+                }
+            ],
+            "links": links_obs,
+            "topo_matrix": observed_topo_matrix,
+            "nic_affinity": dict(nic_affinity or {}),
+            "legend": legend,
+        }
+
+    # 2) Single-GPU node (e.g., spark-6bd6 GB10 Unified ATS or workstation1 TITAN RTX PCIe)
+    if n == 1:
+        g0 = gpus[0]
+        addr_mode = str(g0.get("addressing_mode") or "").upper()
+        pcie_root = str(g0.get("pcie_root") or g0.get("pci_bus_id") or "PCIe Root 0")
+        numa = g0.get("numa_node")
+        is_unified = addr_mode == "ATS" or "GB10" in str(g0.get("gpu_sku", "")).upper()
+        sw_label = (
+            f"Unified Memory Coherent Fabric (ATS · {pcie_root})"
+            if is_unified
+            else f"PCIe Root {pcie_root}" + (f" · NUMA {numa}" if numa is not None else "")
+        )
+        return {
+            "mode": "single_gpu_unified" if is_unified else "single_gpu_pcie",
+            "discovery_source": "k8s_dra_pcie_numa" if (g0.get("pcie_root") or g0.get("pci_bus_id")) else "k8s_node_status",
+            "switches": [{"id": "Host-Root-0", "label": sw_label, "kind": "nvlink" if is_unified else "pcie"}],
+            "links": [],
+            "topo_matrix": [["X"]],
+            "nic_affinity": dict(nic_affinity or {}),
+            "legend": legend,
+        }
+
+    # 3) Multi-GPU DRA `pcie_root` / `numa_node` derivation when real DRA metadata exists (and not explicitly NVSwitch/NVLink)
     fab_u = nvlink_fabric.upper()
+    has_dra_pcie = any(g.get("pcie_root") or g.get("numa_node") is not None for g in gpus)
+    if has_dra_pcie and not intra_mode and "NVSWITCH" not in fab_u and "NVLINK" not in fab_u:
+        matrix_dra: list[list[str]] = [["X" if i == j else "SYS" for j in range(n)] for i in range(n)]
+        links_dra: list[dict[str, Any]] = []
+        roots = sorted({str(g.get("pcie_root") or f"numa-{g.get('numa_node', 0)}") for g in gpus})
+        switches_dra = [
+            {"id": f"PCIe-{idx}", "label": f"DRA PCIe Root {r} (64 GB/s)", "kind": "pcie"}
+            for idx, r in enumerate(roots)
+        ]
+        for i in range(n):
+            for j in range(i + 1, n):
+                gi, gj = gpus[i], gpus[j]
+                same_root = bool(gi.get("pcie_root")) and gi.get("pcie_root") == gj.get("pcie_root")
+                same_numa = gi.get("numa_node") is not None and gi.get("numa_node") == gj.get("numa_node")
+                code = "PIX" if same_root else ("PHB" if same_numa else "SYS")
+                proto, bw = _link_code_meta(code)
+                matrix_dra[i][j] = code
+                matrix_dra[j][i] = code
+                links_dra.append(
+                    {
+                        "src_gpu": int(gi.get("gpu_index", i)),
+                        "dst_gpu": int(gj.get("gpu_index", j)),
+                        "link_type": code,
+                        "protocol": proto,
+                        "bandwidth_gbps": bw,
+                        "active_gbps": 0.0,
+                        "active_workload": "",
+                    }
+                )
+        return {
+            "mode": "pcie_dual_socket",
+            "discovery_source": "k8s_dra_pcie_numa",
+            "switches": switches_dra,
+            "links": links_dra,
+            "topo_matrix": matrix_dra,
+            "nic_affinity": dict(nic_affinity or {}),
+            "legend": legend,
+        }
+
+    # 4) Fallback SKU/fabric topology model
     if intra_mode:
         mode = intra_mode
     elif "NVSWITCH" in fab_u:
@@ -453,16 +706,12 @@ def _build_intra_node_topology(
 
     return {
         "mode": mode,
+        "discovery_source": "sku_heuristic",
         "switches": switches,
         "links": links,
         "topo_matrix": matrix,
-        "legend": {
-            "NV18": "NVLink 4.0 via NVSwitch (900 GB/s)",
-            "NV4": "Direct NVLink Bridge (600 GB/s)",
-            "PIX": "Single PCIe Gen5 Switch (64 GB/s)",
-            "PXB": "Multi-Bridge PCIe Gen5 (64 GB/s)",
-            "SYS": "Cross-NUMA CPU Interconnect (32 GB/s)",
-        },
+        "nic_affinity": dict(nic_affinity or {}),
+        "legend": legend,
     }
 
 
@@ -781,6 +1030,8 @@ def poll_in_cluster_k8s_nodes(*, timeout_s: float = 3.5) -> dict[str, Any]:
                 attrs = dev.get("attributes") or {}
                 cap = dev.get("capacity") or {}
                 mem_raw = (cap.get("memory") or {}).get("value")
+                numa_attr = attrs.get("resource.kubernetes.io/numaNode") or {}
+                numa_val = numa_attr.get("int") if "int" in numa_attr else None
                 dra_by_node.setdefault(n_name, []).append(
                     {
                         "name": str(dev.get("name", "")),
@@ -788,8 +1039,11 @@ def poll_in_cluster_k8s_nodes(*, timeout_s: float = 3.5) -> dict[str, Any]:
                         "architecture": str((attrs.get("architecture") or {}).get("string") or ""),
                         "addressing_mode": str((attrs.get("addressingMode") or {}).get("string") or ""),
                         "driver_version": str((attrs.get("driverVersion") or {}).get("version") or ""),
+                        "cuda_driver_version": str((attrs.get("cudaDriverVersion") or {}).get("version") or ""),
                         "cuda_cc": str((attrs.get("cudaComputeCapability") or {}).get("version") or ""),
                         "pci_bus_id": str((attrs.get("resource.kubernetes.io/pciBusID") or {}).get("string") or ""),
+                        "pcie_root": str((attrs.get("resource.kubernetes.io/pcieRoot") or {}).get("string") or ""),
+                        "numa_node": int(numa_val) if numa_val is not None else None,
                         "uuid": str((attrs.get("uuid") or {}).get("string") or ""),
                         "memory_gib": _parse_k8s_memory_gib(mem_raw) if mem_raw else 0.0,
                     }
@@ -906,14 +1160,22 @@ def poll_in_cluster_k8s_nodes(*, timeout_s: float = 3.5) -> dict[str, Any]:
                 claim = dra_claims_by_device.get((node_name, dev["name"]))
                 pod_name = claim["pod"] if claim else ""
                 team_ns = claim["namespace"] if claim else ""
+                perf = lookup_gpu_perf(sku)
                 gpus_list.append(
                     {
                         "gpu_index": idx,
                         "gpu_sku": sku,
                         "architecture": dev.get("architecture", ""),
+                        "addressing_mode": dev.get("addressing_mode", ""),
+                        "cuda_cc": dev.get("cuda_cc", ""),
                         "driver_version": dcgm.get("driver_version") or dev.get("driver_version", ""),
                         "uuid": dcgm.get("uuid") or dev.get("uuid", ""),
                         "pci_bus_id": dcgm.get("pci_bus_id") or dev.get("pci_bus_id", ""),
+                        "pcie_root": dev.get("pcie_root", ""),
+                        "numa_node": dev.get("numa_node"),
+                        "fp16_tflops": perf["fp16_tflops"],
+                        "fp8_tflops": perf["fp8_tflops"],
+                        "mem_bw_gbps": perf["mem_bw_gbps"],
                         "temp_c": float(dcgm.get("temp_c", 0.0)),
                         "power_w": float(dcgm.get("power_w", 0.0)),
                         "tdp_w": 280.0 if "TITAN" in sku.upper() else (140.0 if "GB10" in sku.upper() else 350.0),
@@ -1048,14 +1310,23 @@ class ClusterMonitorManager:
                 continue
             norm_gpus: list[dict[str, Any]] = []
             for idx, g in enumerate(list(raw_n.get("gpus") or [])):
+                sku_str = str(g.get("gpu_sku", "NVIDIA-H100-80GB"))
+                perf = lookup_gpu_perf(sku_str)
                 g_obj: dict[str, Any] = {
                     "node": n_name,
                     "gpu_index": int(g.get("gpu_index", idx)),
-                    "gpu_sku": str(g.get("gpu_sku", "NVIDIA-H100-80GB")),
+                    "gpu_sku": sku_str,
                     "architecture": str(g.get("architecture", "")),
+                    "addressing_mode": str(g.get("addressing_mode", "")),
+                    "cuda_cc": str(g.get("cuda_cc", "")),
                     "driver_version": str(g.get("driver_version", "")),
                     "uuid": str(g.get("uuid", "")),
                     "pci_bus_id": str(g.get("pci_bus_id", "")),
+                    "pcie_root": str(g.get("pcie_root", "")),
+                    "numa_node": g.get("numa_node"),
+                    "fp16_tflops": float(g.get("fp16_tflops") or perf["fp16_tflops"]),
+                    "fp8_tflops": float(g.get("fp8_tflops") or perf["fp8_tflops"]),
+                    "mem_bw_gbps": float(g.get("mem_bw_gbps") or perf["mem_bw_gbps"]),
                     "temp_c": round(float(g.get("temp_c", 0.0)), 1),
                     "power_w": round(float(g.get("power_w", 0.0)), 1),
                     "tdp_w": round(float(g.get("tdp_w", 700.0)), 1),
@@ -1090,6 +1361,8 @@ class ClusterMonitorManager:
                     raw_n.get("nvlink_fabric") or _infer_nvlink_fabric(first_sku, len(norm_gpus))
                 ),
                 "intra_mode": str(raw_n.get("intra_mode") or ""),
+                "observed_topo_matrix": raw_n.get("observed_topo_matrix"),
+                "nic_affinity": raw_n.get("nic_affinity") or {},
                 "interconnect": _infer_inter_node_fabric(
                     first_sku, len(norm_gpus), raw_n.get("interconnect")
                 ),
@@ -1200,9 +1473,46 @@ class ClusterMonitorManager:
             self._store.put(
                 _NS_CLUSTER_HISTORY,
                 tenant_id,
-                {"tenant_id": tenant_id, "points": pts[-120:]},
+                {"tenant_id": tenant_id, "points": pts[-240:]},
                 tenant_id=tenant_id,
             )
+            # Persist per-node & per-GPU time-series points for Grafana-style click-to-drill-down (v4.5.0)
+            nodes_list: list[dict[str, Any]] = list(state.get("nodes") or [])  # type: ignore[call-overload]
+            for n_rec in nodes_list:
+                n_key = f"{tenant_id}::{n_rec['node']}"
+                nh = self._store.get(_NS_NODE_HISTORY, n_key) or {"points": []}
+                n_pts: list[dict[str, Any]] = list(nh.get("points") or [])
+                gpu_samples: list[dict[str, Any]] = []
+                for g_rec in list(n_rec.get("gpus") or []):
+                    vt = float(g_rec.get("vram_total_gib", 0.0) or 0.0)
+                    vu = float(g_rec.get("vram_used_gib", 0.0) or 0.0)
+                    gpu_samples.append(
+                        {
+                            "gpu_index": int(g_rec.get("gpu_index", 0)),
+                            "gpu_sku": str(g_rec.get("gpu_sku", "")),
+                            "sm_util_pct": float(g_rec.get("sm_util_pct", 0.0)),
+                            "vram_used_gib": round(vu, 2),
+                            "vram_total_gib": round(vt, 2),
+                            "vram_util_pct": round((vu / vt) * 100.0, 1) if vt > 0 else 0.0,
+                            "temp_c": float(g_rec.get("temp_c", 0.0)),
+                            "power_w": float(g_rec.get("power_w", 0.0)),
+                            "allocated": bool(g_rec.get("allocated", False)),
+                        }
+                    )
+                n_pts.append(
+                    {
+                        "ts": now_iso,
+                        "cpu_util_pct": float(n_rec.get("cpu_util_pct", 0.0)),
+                        "ram_util_pct": float(n_rec.get("ram_util_pct", 0.0)),
+                        "gpus": gpu_samples,
+                    }
+                )
+                self._store.put(
+                    _NS_NODE_HISTORY,
+                    n_key,
+                    {"tenant_id": tenant_id, "node": n_rec["node"], "points": n_pts[-240:]},
+                    tenant_id=tenant_id,
+                )
 
         if metrics_registry is not None and hasattr(metrics_registry, "set_cluster_monitor_gauges"):
             metrics_registry.set_cluster_monitor_gauges(
@@ -1417,6 +1727,93 @@ class ClusterMonitorManager:
         rec = self._store.get(_NS_CLUSTER_HISTORY, tenant_id) or {}
         return list(rec.get("points") or [])
 
+    def node_history(
+        self,
+        tenant_id: str,
+        node_name: str,
+        *,
+        limit: int = 90,
+        gpu_index: int | None = None,
+    ) -> dict[str, Any]:
+        """Return recent Prometheus/Grafana-style per-server & per-GPU time-series history."""
+        n_key = f"{tenant_id}::{node_name}"
+        rec = self._store.get(_NS_NODE_HISTORY, n_key) or {}
+        raw_pts: list[dict[str, Any]] = list(rec.get("points") or [])[-max(1, int(limit)) :]
+
+        # Current live snapshot for this node (for hardware specs + fallback single point)
+        state = self.get_raw_state(tenant_id)
+        cur_node = next(
+            (n for n in (state.get("nodes") or []) if str(n.get("node", "")) == node_name),
+            None,
+        )
+        if not raw_pts and cur_node is not None:
+            raw_pts = [
+                {
+                    "ts": str(state.get("updated_at") or datetime.now(UTC).isoformat()),
+                    "cpu_util_pct": float(cur_node.get("cpu_util_pct", 0.0)),
+                    "ram_util_pct": float(cur_node.get("ram_util_pct", 0.0)),
+                    "gpus": [
+                        {
+                            "gpu_index": int(g.get("gpu_index", 0)),
+                            "gpu_sku": str(g.get("gpu_sku", "")),
+                            "sm_util_pct": float(g.get("sm_util_pct", 0.0)),
+                            "vram_used_gib": float(g.get("vram_used_gib", 0.0)),
+                            "vram_total_gib": float(g.get("vram_total_gib", 0.0)),
+                            "vram_util_pct": round(
+                                (float(g.get("vram_used_gib", 0.0)) / max(0.1, float(g.get("vram_total_gib", 1.0))))
+                                * 100.0,
+                                1,
+                            )
+                            if float(g.get("vram_total_gib", 0.0)) > 0
+                            else 0.0,
+                            "temp_c": float(g.get("temp_c", 0.0)),
+                            "power_w": float(g.get("power_w", 0.0)),
+                            "allocated": bool(g.get("allocated", False)),
+                        }
+                        for g in list(cur_node.get("gpus") or [])
+                    ],
+                }
+            ]
+
+        # Pivot into per-GPU series for instant click-to-drill-down charts
+        gpu_series: dict[str, list[dict[str, Any]]] = {}
+        host_series: list[dict[str, Any]] = []
+        for pt in raw_pts:
+            ts = str(pt.get("ts") or "")
+            host_series.append(
+                {
+                    "ts": ts,
+                    "cpu_util_pct": float(pt.get("cpu_util_pct", 0.0)),
+                    "ram_util_pct": float(pt.get("ram_util_pct", 0.0)),
+                }
+            )
+            for gs in list(pt.get("gpus") or []):
+                idx = int(gs.get("gpu_index", 0))
+                if gpu_index is not None and idx != int(gpu_index):
+                    continue
+                gpu_series.setdefault(str(idx), []).append(
+                    {
+                        "ts": ts,
+                        "gpu_index": idx,
+                        "gpu_sku": str(gs.get("gpu_sku", "")),
+                        "sm_util_pct": float(gs.get("sm_util_pct", 0.0)),
+                        "vram_used_gib": float(gs.get("vram_used_gib", 0.0)),
+                        "vram_total_gib": float(gs.get("vram_total_gib", 0.0)),
+                        "vram_util_pct": float(gs.get("vram_util_pct", 0.0)),
+                        "temp_c": float(gs.get("temp_c", 0.0)),
+                        "power_w": float(gs.get("power_w", 0.0)),
+                        "allocated": bool(gs.get("allocated", False)),
+                    }
+                )
+
+        return {
+            "node": node_name,
+            "sample_count": len(raw_pts),
+            "host_series": host_series,
+            "gpu_series": gpu_series,
+            "current_node": cur_node,
+        }
+
     def list_events(self, tenant_id: str) -> list[dict[str, Any]]:
         return list(self.get_raw_state(tenant_id).get("events") or [])
 
@@ -1521,6 +1918,8 @@ class ClusterMonitorManager:
                 gpus=gpus_out,
                 nvlink_fabric=nv_fab,
                 intra_mode=str(n.get("intra_mode") or "") or None,
+                observed_topo_matrix=n.get("observed_topo_matrix"),
+                nic_affinity=n.get("nic_affinity"),
             )
             node_out = {
                 "node": n_name,
@@ -2164,5 +2563,24 @@ def register_cluster_monitor_routes(
         )
         topo["sync_result"] = {"mode": mode, "synced_source": synced_source, "k8s": k8s_res}
         return topo
+
+    @app.get("/api/v1/cluster-monitor/nodes/{node_name}/history", include_in_schema=False)
+    def cluster_monitor_node_history_route(
+        node_name: str,
+        window: str = "1h",
+        gpu_index: int | None = None,
+        authorization: str | None = Header(default=None),
+    ):
+        tid, _owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="monitoring:read",
+        )
+        win_limits = {"15m": 30, "1h": 90, "6h": 180, "24h": 240}
+        lim = win_limits.get(window.strip().lower(), 90)
+        return mgr.node_history(tid, node_name, limit=lim, gpu_index=gpu_index)
 
     return mgr
