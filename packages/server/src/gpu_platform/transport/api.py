@@ -874,7 +874,7 @@ def create_app(
         state_store=active_state_store,
         signing_secret=cursor_secret,
         metrics_registry=metrics_registry,
-        platform_version="4.12.0",
+        platform_version="4.13.0",
     )
     register_multimodal_and_reconciler_routes(
         app,
@@ -982,6 +982,6 @@ def create_app(
         run,
         token,
         state_store=active_state_store,
-        platform_version="4.12.0",
+        platform_version="4.13.0",
     )
     return app

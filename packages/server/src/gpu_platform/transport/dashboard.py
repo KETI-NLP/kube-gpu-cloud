@@ -113,15 +113,16 @@ DASHBOARD_HTML = """<!DOCTYPE html>
   }
   .breadcrumb { color: var(--muted); font-size: 13px; border-left: 1px solid var(--border); padding-left: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .search-trigger {
-    flex: 1; max-width: 420px; min-width: 140px;
-    display: flex; align-items: center; justify-content: space-between;
+    flex: 1; max-width: 380px; min-width: 150px; height: 34px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
     background: var(--bg); color: var(--muted);
     border: 1px solid var(--border); border-radius: 8px;
-    padding: 6px 12px; font-size: 13px; cursor: pointer;
-    transition: border-color 0.15s;
+    padding: 0 11px; font-size: 12.5px; cursor: pointer;
+    transition: border-color 0.15s; white-space: nowrap; overflow: hidden;
   }
+  .search-trigger > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
   .search-trigger:hover { border-color: var(--accent); color: var(--text); }
-  .kbd { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; padding: 1px 6px; border-radius: 5px; background: var(--surface); border: 1px solid var(--border); color: var(--muted); }
+  .kbd { flex-shrink: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; padding: 1px 6px; border-radius: 5px; background: var(--surface); border: 1px solid var(--border); color: var(--muted); }
   .topbar-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
   /* --- 3-Pane Shell --- */
@@ -230,7 +231,9 @@ DASHBOARD_HTML = """<!DOCTYPE html>
   .chat-input-bar { display: flex; gap: 6px; border-top: 1px solid var(--border); padding-top: 10px; }
 
   /* Cards, Grids, Forms, Tables */
-  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .alloc-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .alloc-form-grid .field { margin-bottom: 0; }
   .kpi-card {
     background: var(--surface); border: 1px solid var(--border); border-radius: 11px;
     padding: 14px 16px; box-shadow: var(--shadow); min-width: 0;
@@ -421,7 +424,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
     background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
     padding: 12px; overflow-x: auto;
   }
-  .fabric-svg { width: 100%; min-width: 760px; height: auto; display: block; }
+  .fabric-svg { width: 100%; height: auto; display: block; }
   .fabric-clickable { cursor: pointer; transition: opacity 0.12s; }
   .fabric-clickable:hover { opacity: 0.88; }
   .matrix-table { width: auto; min-width: 420px; border-collapse: separate; border-spacing: 4px; }
@@ -544,12 +547,12 @@ DASHBOARD_HTML = """<!DOCTYPE html>
   }
 
   /* v4.6.0 Cluster Services Placement Board & Real Storage / DiskPressure Cards */
-  .svc-board { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+  .svc-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(295px, 1fr)); gap: 12px; }
   .svc-node-col {
     background: var(--bg); border: 1px solid var(--border); border-radius: 11px;
     padding: 12px 14px; display: flex; flex-direction: column; gap: 8px;
   }
-  .svc-chip-list { display: flex; flex-direction: column; gap: 5px; }
+  .svc-chip-list { display: flex; flex-direction: column; gap: 5px; max-height: 360px; overflow-y: auto; padding-right: 4px; }
   .svc-chip {
     display: flex; justify-content: space-between; align-items: center; gap: 8px;
     padding: 6px 9px; border-radius: 7px; background: var(--surface);
@@ -749,8 +752,8 @@ DASHBOARD_HTML = """<!DOCTYPE html>
   </button>
 
   <div class="topbar-right">
-    <span class="badge" id="sloBadge">SLO: -</span>
-    <span class="badge" id="sseBadge">SSE: idle</span>
+    <span class="badge" id="sloBadge" style="display:none;">SLO: -</span>
+    <span class="badge" id="sseBadge" style="display:none;">SSE: idle</span>
     <span class="badge ok" id="healthBadge">Checking…</span>
     <button id="themeToggleBtn" class="secondary" style="padding:5px 9px;font-size:12px;" title="Toggle Light / Dark Theme">🌙 Dark</button>
     <button id="langToggleBtn" class="secondary" style="padding:5px 9px;font-size:12px;">한국어</button>
@@ -968,10 +971,10 @@ DASHBOARD_HTML = """<!DOCTYPE html>
       <div class="page-view" id="page-compute">
         <div class="page-header">
           <div>
-            <h2>Smart GPU Allocator</h2>
-            <div class="page-sub">Workload physics VRAM/TFLOPS/HBM matching, 5-dimension scoring &amp; atomic GPU/MIG/NVLink claiming.</div>
+            <h2 data-i18n="hdr_compute_title">Smart GPU Allocator</h2>
+            <div class="page-sub" data-i18n="sub_compute">Workload physics VRAM/TFLOPS/HBM matching, 5-dimension scoring &amp; atomic GPU/MIG/NVLink claiming.</div>
           </div>
-          <button data-jump="jobs" class="secondary">🚀 View Workloads &amp; Jobs →</button>
+          <button data-jump="jobs" class="secondary" data-i18n="btn_view_jobs">🚀 View Workloads &amp; Jobs →</button>
         </div>
 
         <section class="panel" id="v40SmartAllocator">
@@ -986,25 +989,39 @@ DASHBOARD_HTML = """<!DOCTYPE html>
             <button type="button" class="preset-chip" data-preset="embedding:1:min_cost">🔎 BGE-M3 Embedding</button>
             <button type="button" class="preset-chip" data-preset="batch_vision:7:min_cost">🖼️ Vision Batch</button>
           </div>
-          <div class="row-form">
-            <select id="v40WorkloadType">
-              <option value="finetuning_lora">LoRA Fine-Tuning</option>
-              <option value="training">Full Training</option>
-              <option value="inference">LLM Inference</option>
-              <option value="embedding">Embedding</option>
-              <option value="batch_vision">Batch Vision</option>
-            </select>
-            <input id="v40ParamsB" type="number" value="14" step="1" style="width:95px;" title="Model Params (B)" placeholder="Params (B)" />
-            <input id="v40StorageGib" type="number" min="0" step="10" style="width:125px;" title="Required Storage (GiB, optional — auto-estimated if blank)" placeholder="Storage GiB (auto)" />
-            <select id="v40Objective">
-              <option value="balanced">Balanced</option>
-              <option value="min_cost">Min Cost</option>
-              <option value="max_performance">Max Performance</option>
-              <option value="min_fragmentation">Min Fragmentation</option>
-            </select>
-            <button id="v40MatchGpuBtn">Auto-Match Best GPU</button>
-            <button id="v40AllocGpuBtn" class="okbtn">Allocate Live GPU</button>
-            <button id="v40ListAllocsBtn" class="secondary">↻ Refresh Allocations</button>
+          <div class="alloc-form-grid">
+            <div class="field">
+              <label data-i18n="lbl_workload_type">Workload Type</label>
+              <select id="v40WorkloadType">
+                <option value="finetuning_lora">LoRA Fine-Tuning</option>
+                <option value="training">Full Training</option>
+                <option value="inference">LLM Inference</option>
+                <option value="embedding">Embedding</option>
+                <option value="batch_vision">Batch Vision</option>
+              </select>
+            </div>
+            <div class="field">
+              <label data-i18n="lbl_model_size">Model Size (Billion Params)</label>
+              <input id="v40ParamsB" type="number" value="14" step="1" min="0.5" title="Model Params (B)" placeholder="e.g. 14 or 32" />
+            </div>
+            <div class="field">
+              <label data-i18n="lbl_req_storage">Required Storage (GiB, optional)</label>
+              <input id="v40StorageGib" type="number" min="0" step="10" title="Required Storage (GiB, optional — auto-estimated if blank)" placeholder="Auto (e.g. 200)" />
+            </div>
+            <div class="field">
+              <label data-i18n="lbl_objective">Optimization Objective</label>
+              <select id="v40Objective">
+                <option value="balanced">Balanced</option>
+                <option value="min_cost">Min Cost</option>
+                <option value="max_performance">Max Performance</option>
+                <option value="min_fragmentation">Min Fragmentation</option>
+              </select>
+            </div>
+          </div>
+          <div class="row-form" style="margin-bottom:8px;">
+            <button id="v40MatchGpuBtn" data-i18n="btn_match_gpu">Auto-Match Best GPU</button>
+            <button id="v40AllocGpuBtn" class="okbtn" data-i18n="btn_alloc_gpu">Allocate Live GPU</button>
+            <button id="v40ListAllocsBtn" class="secondary" data-i18n="btn_refresh_allocs">↻ Refresh Allocations</button>
           </div>
           <div id="v40VisualCard" class="score-card" style="display:none;"></div>
           <div id="v40CandidatesWrap" class="visual-area"></div>
@@ -1030,7 +1047,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
       <div class="page-view" id="page-jobs">
         <div class="page-header">
           <div>
-            <h2>Workloads, Blueprints, Checkpoints &amp; Slurm Migration</h2>
+            <h2 data-i18n="hdr_jobs_title">Workloads, Blueprints, Checkpoints &amp; Slurm Migration</h2>
             <div class="page-sub">Submit &amp; manage GPU workloads, simulate peak vs spot blueprint costs, manage checkpoints &amp; convert Slurm #SBATCH scripts.</div>
           </div>
         </div>
@@ -1305,7 +1322,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
       <div class="page-view" id="page-telemetry">
         <div class="page-header">
           <div>
-            <h2>Live Cluster Telemetry &amp; Metrics Stream</h2>
+            <h2 data-i18n="hdr_telemetry_title">Live Cluster Telemetry &amp; Metrics Stream</h2>
             <div class="page-sub">Auto-streaming Prometheus/Grafana-style GPU compute, VRAM, thermal/power &amp; InfiniBand/NVLink throughput dashboard.</div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
@@ -1421,7 +1438,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
       <div class="page-view" id="page-topology">
         <div class="page-header">
           <div>
-            <h2>Cluster Fabric &amp; GPU Interconnect Topology</h2>
+            <h2 data-i18n="hdr_topology_title">Cluster Fabric &amp; GPU Interconnect Topology</h2>
             <div class="page-sub">Visual Inter-Node InfiniBand NDR / Ethernet switch wiring, bandwidth links, Intra-Node NVSwitch / Pairwise NVLink / PCIe graph &amp; nvidia-smi topo -m matrix.</div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
@@ -1749,13 +1766,13 @@ DASHBOARD_HTML = """<!DOCTYPE html>
       <div class="page-view" id="page-users">
         <div class="page-header">
           <div>
-            <h2>Users, Teams &amp; Guardrails</h2>
-            <div class="page-sub">Simple 3-layer governance: assign each user a Role, Team (monthly budget), and reusable OpenRouter-style Guardrail (max GPUs, SKUs &amp; MCP tool safety).</div>
+            <h2 data-i18n="hdr_users_title">Users, Teams &amp; Guardrails</h2>
+            <div class="page-sub" data-i18n="sub_users">Simple 3-layer governance: assign each user a Role, Team (monthly budget), Cluster Access &amp; reusable OpenRouter-style Guardrail.</div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button id="refreshUsersBtn" class="secondary">↻ Refresh</button>
             <button id="bootstrapTeamBtn" class="secondary">⚡ 1-Click Team Bootstrap</button>
-            <button id="openCreateUserModalBtn">+ Create User</button>
+            <button id="openCreateUserModalBtn" data-i18n="btn_create_user">+ Create User</button>
           </div>
         </div>
 
@@ -1781,8 +1798,8 @@ DASHBOARD_HTML = """<!DOCTYPE html>
               </div>
             </div>
             <table>
-              <thead><tr><th>User</th><th>Role</th><th>Team</th><th>Guardrail</th><th>Budget Cap</th><th>Status</th><th>Actions</th></tr></thead>
-              <tbody id="usersBody"><tr><td colspan="7" style="color:var(--muted);">Sign in as an admin to manage users, teams &amp; guardrails.</td></tr></tbody>
+              <thead><tr><th>User</th><th>Role</th><th>Team</th><th>Clusters</th><th>Guardrail</th><th>Budget Cap</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="usersBody"><tr><td colspan="8" style="color:var(--muted);">Sign in as an admin to manage users, teams &amp; guardrails.</td></tr></tbody>
             </table>
           </section>
         </div>
@@ -1939,7 +1956,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
       <div class="page-view" id="page-clusters">
         <div class="page-header">
           <div>
-            <h2>Kubernetes Clusters &amp; Kubeconfig Registration</h2>
+            <h2 data-i18n="hdr_clusters_title">Kubernetes Clusters &amp; Kubeconfig Registration</h2>
             <div class="page-sub">Upload or paste a kubeconfig YAML/JSON to connect external or additional Kubernetes GPU clusters. Credentials are encrypted at rest (HKDF + HMAC-SHA256) and never re-exposed.</div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -1994,11 +2011,11 @@ DASHBOARD_HTML = """<!DOCTYPE html>
       <div class="page-view" id="page-connect">
         <div class="page-header">
           <div>
-            <h2>Connect AI Agent — Remote MCP URL, Personal API Key &amp; CLI</h2>
-            <div class="page-sub">Generate a personal role-scoped API key (self-service for every user) and copy/download ready-to-paste MCP config for Antigravity, Cursor, Claude Desktop, Gemini CLI, or gpuctl.</div>
+            <h2 data-i18n="hdr_connect_title">Connect AI Agent — Remote MCP URL, Personal API Key &amp; CLI</h2>
+            <div class="page-sub" data-i18n="sub_connect">Generate a personal role-scoped API key (self-service for every user) and copy/download ready-to-paste MCP config for Antigravity, Cursor, Claude Desktop, Gemini CLI, or gpuctl.</div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button id="testLiveMcpBtn" class="secondary">🧪 Test Live POST /mcp</button>
+            <button id="testLiveMcpBtn" class="secondary">▶ Test Live POST /mcp</button>
             <button data-jump="compute">⚡ Smart GPU Allocator →</button>
           </div>
         </div>
@@ -2006,7 +2023,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
         <section class="panel" id="mcpKeySection">
           <div class="panel-head">
             <div>
-              <h3>Step 1 — Generate Your Personal AI Agent API Key</h3>
+              <h3 data-i18n="hdr_mcp_step1">Step 1 — Generate Your Personal AI Agent API Key</h3>
               <div class="panel-desc" id="mcpUserRoleSummary">Every logged-in user can issue personal keys strictly within their own role permissions (zero privilege escalation).</div>
             </div>
             <span class="badge ok" id="mcpAuthRoleBadge">Self-Service</span>
@@ -2019,25 +2036,15 @@ DASHBOARD_HTML = """<!DOCTYPE html>
               <option value="monitoring:read">Read-Only Cluster Monitoring</option>
             </select>
             <input id="mcpKeyTtlDays" type="number" value="90" min="1" max="365" style="width:88px;" title="TTL (days)" />
-            <button id="createMcpKeyBtn">🔑 Generate Agent API Key</button>
+            <button id="createMcpKeyBtn" data-i18n="btn_gen_mcp_key">🔑 Generate Agent API Key</button>
           </div>
           <div id="mcpIssuedKeyBanner" class="visual-area"></div>
-          <div style="margin-top:12px;" id="myMcpKeysSection">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-              <strong style="font-size:12.5px;">My Active Personal API Keys</strong>
-              <button type="button" id="refreshMyKeysBtn" class="secondary" style="padding:3px 8px;font-size:11px;">↻ Refresh My Keys</button>
-            </div>
-            <table>
-              <thead><tr><th>Name</th><th>Prefix</th><th>Scopes</th><th>Expires</th><th>Status</th><th>Action</th></tr></thead>
-              <tbody id="myMcpKeysBody"><tr><td colspan="6" style="color:var(--muted);">Sign in to view and manage your personal AI Agent API keys.</td></tr></tbody>
-            </table>
-          </div>
         </section>
 
         <section class="panel" id="mcpConfigSection">
           <div class="panel-head">
             <div>
-              <h3>Step 2 — Copy or Download AI Agent MCP Configuration</h3>
+              <h3 data-i18n="hdr_mcp_step2">Step 2 — Copy or Download AI Agent MCP Configuration</h3>
               <div class="panel-desc">Remote Streamable HTTP MCP works out-of-the-box with URL + Bearer API Key (no local CLI install required).</div>
             </div>
             <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
@@ -2054,12 +2061,31 @@ DASHBOARD_HTML = """<!DOCTYPE html>
             <button type="button" class="topo-view-btn" data-mcpclient="curl">🔧 cURL / Python SDK</button>
           </div>
 
-          <pre id="mcpConfigCode" class="log-viewer-pre" style="min-height:190px;max-height:320px;"></pre>
+          <pre id="mcpConfigCode" class="log-viewer-pre" style="min-height:175px;max-height:290px;"></pre>
           <div class="row-form" style="margin-top:10px;margin-bottom:0;">
             <button type="button" id="copyMcpConfigBtn">📋 Copy Config</button>
-            <button type="button" id="downloadMcpConfigBtn" class="secondary">⬇️ Download mcp_config.json</button>
+            <button type="button" id="downloadMcpConfigBtn" class="secondary">⬇ Download mcp_config.json</button>
             <span class="mono" style="font-size:11.5px;color:var(--muted);" id="mcpLiveTestMsg">Click "Test Live POST /mcp" above to verify JSON-RPC 2.0 handshake</span>
           </div>
+        </section>
+
+        <section class="panel" id="myMcpKeysSection">
+          <div class="panel-head">
+            <div>
+              <h3 data-i18n="hdr_my_keys">My Active Personal API Keys</h3>
+              <div class="panel-desc">Shows your active personal agent keys (revoked keys &amp; internal browser sessions are hidden by default).</div>
+            </div>
+            <div style="display:flex;gap:10px;align-items:center;">
+              <label style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--muted);cursor:pointer;margin:0;">
+                <input type="checkbox" id="showAllMcpKeysChk" /> Show revoked / sessions
+              </label>
+              <button type="button" id="refreshMyKeysBtn" class="secondary" style="padding:3px 9px;font-size:11.5px;">↻ Refresh</button>
+            </div>
+          </div>
+          <table>
+            <thead><tr><th>Name</th><th>Prefix</th><th>Scopes</th><th>Expires</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="myMcpKeysBody"><tr><td colspan="6" style="color:var(--muted);">Sign in to view and manage your personal AI Agent API keys.</td></tr></tbody>
+          </table>
         </section>
 
         <section class="panel">
@@ -3060,21 +3086,29 @@ function renderUsersTable() {
         const gr = u.guardrail_id ? grMap[u.guardrail_id] : null;
         const grLabel = gr ? `${gr.badge || "🛡️"} ${gr.name}` : (u.guardrail_id || "Team Default");
         const bud = Number(u.monthly_budget_microcredits || 0) > 0 ? `${Number(u.monthly_budget_microcredits).toLocaleString()} µC` : "Team Cap";
+        const clsList = Array.isArray(u.allowed_clusters) && u.allowed_clusters.length ? u.allowed_clusters : ["*"];
+        const cRoles = u.cluster_roles || {};
+        const clsBadges = clsList[0] === "*" && Object.keys(cRoles).length === 0
+          ? '<span class="badge">All (*)</span>'
+          : clsList.map((cid) => `<span class="badge" style="margin:1px;">${esc(cid)}${cRoles[cid] ? `:${esc(cRoles[cid])}` : ""}</span>`).join("");
         return `<tr>
           <td><strong>${esc(u.display_name)}</strong><div class="mono" style="color:var(--muted);font-size:11px;">@${esc(u.username)}${u.email ? ` · ${esc(u.email)}` : ""}</div></td>
           <td><span class="badge">${esc(u.role)}</span></td>
           <td class="mono">${esc(u.team_id)}</td>
+          <td>${clsBadges}</td>
           <td><span class="badge">${esc(grLabel)}</span></td>
           <td class="mono" style="font-size:11.5px;">${esc(bud)}</td>
           <td><span class="pill ${u.status === "Active" ? "ok" : "bad"}">${esc(u.status)}</span></td>
-          <td style="display:flex;gap:5px;flex-wrap:wrap;">
-            <button type="button" class="secondary" style="padding:3px 8px;font-size:11px;" data-edit-user="${esc(u.id)}">✎ Edit</button>
-            <button type="button" class="secondary" style="padding:3px 8px;font-size:11px;" data-toggle-user="${esc(u.id)}" data-cur-status="${esc(u.status)}">${u.status === "Active" ? "Suspend" : "Activate"}</button>
-            <button type="button" class="danger" style="padding:3px 8px;font-size:11px;" data-delete-user="${esc(u.id)}">Delete</button>
+          <td style="white-space:nowrap;">
+            <div style="display:inline-flex;gap:5px;flex-wrap:nowrap;">
+              <button type="button" class="secondary" style="padding:3px 8px;font-size:11px;" data-edit-user="${esc(u.id)}">✎ Edit</button>
+              <button type="button" class="secondary" style="padding:3px 8px;font-size:11px;" data-toggle-user="${esc(u.id)}" data-cur-status="${esc(u.status)}">${u.status === "Active" ? "Suspend" : "Activate"}</button>
+              <button type="button" class="danger" style="padding:3px 8px;font-size:11px;" data-delete-user="${esc(u.id)}">Delete</button>
+            </div>
           </td>
         </tr>`;
       }).join("")
-    : '<tr><td colspan="7" style="color:var(--muted);">No users matched. Click "+ Create User" above to invite a teammate.</td></tr>';
+    : '<tr><td colspan="8" style="color:var(--muted);">No users matched. Click "+ Create User" above to invite a teammate.</td></tr>';
 }
 
 async function loadUsersDirectory(silent = false) {
@@ -4304,16 +4338,21 @@ function renderVisualFabricSvg(topo) {
     }).join("");
 
     const ic = n.interconnect || {};
+    const shortZone = String(n.zone || "cluster").slice(0, 14);
+    const shortArch = String(n.arch || (String(n.rack || "").includes("arm64") ? "arm64" : (String(n.rack || "").includes("amd64") ? "amd64" : ""))).slice(0, 8);
+    const rightMeta = shortArch ? `${shortZone} · ${shortArch}` : shortZone;
+    const rawPods = (n.pods || []).map((x) => x.name).slice(0, 2).join(", ") || "None";
+    const clippedPods = rawPods.length > 34 ? rawPods.slice(0, 33) + "…" : rawPods;
     return `<g>
       <rect class="fabric-clickable" data-svg-node="${esc(n.node)}" x="${p.x}" y="${p.y}" width="${nodeW}" height="${nodeH}" rx="12" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.6" />
       <circle cx="${p.x + 18}" cy="${p.y + 22}" r="4.5" fill="${statusColor}" />
-      <text class="fabric-clickable" data-svg-node="${esc(n.node)}" x="${p.x + 28}" y="${p.y + 26}" fill="var(--text)" font-size="13" font-weight="700">${esc(n.node)}</text>
-      <text x="${p.x + nodeW - 12}" y="${p.y + 26}" text-anchor="end" fill="var(--muted)" font-size="10" font-weight="600">${esc(n.zone)} · ${esc(n.rack)}</text>
+      <text class="fabric-clickable" data-svg-node="${esc(n.node)}" x="${p.x + 28}" y="${p.y + 26}" fill="var(--text)" font-size="13" font-weight="700">${esc(String(n.node || "").slice(0, 18))}</text>
+      <text x="${p.x + nodeW - 12}" y="${p.y + 25}" text-anchor="end" fill="var(--muted)" font-size="9.5" font-weight="600">${esc(rightMeta)}</text>
       <text x="${p.x + 14}" y="${p.y + 44}" fill="var(--muted)" font-size="10">CPU ${esc(n.cpu_cores || "-")}c (${esc(n.cpu_util_pct)}%) · RAM ${esc(n.memory_gib || "-")}G · ${esc(n.internal_ip || "")}</text>
       <text x="${p.x + 14}" y="${p.y + 60}" fill="var(--accent)" font-size="10" font-weight="600">${esc(n.gpu_sku.replace("NVIDIA-", ""))} ×${esc(n.gpu_count)} · ${esc(fmtNicBadge(ic))}</text>
       ${wiringSvg}
       ${chipsSvg}
-      <text x="${p.x + 14}" y="${p.y + nodeH - 14}" fill="var(--muted)" font-size="9.5">Pods: ${esc((n.pods || []).map((x) => x.name).slice(0, 2).join(", ") || "None")} · ${(Number(n.total_power_watts || 0)/1000).toFixed(2)} kW</text>
+      <text x="${p.x + 14}" y="${p.y + nodeH - 14}" fill="var(--muted)" font-size="9.5">Pods: ${esc(clippedPods)} · ${(Number(n.total_power_watts || 0)/1000).toFixed(2)} kW</text>
     </g>`;
   }).join("");
 
@@ -4974,6 +5013,18 @@ const I18N = {
     nav_llm: "LLM & Eval Lab", nav_scheduler: "Scheduler & Calendar", nav_finops: "FinOps & Billing",
     nav_clusters: "Clusters (Kubeconfig)", nav_users: "Users & Directory", nav_iam: "IAM, Keys & Audit",
     hdr_overview: "Cluster Overview", hdr_smart_alloc: "Smart GPU Allocator & Workload Fit",
+    hdr_compute_title: "Smart GPU Allocator", sub_compute: "Workload physics VRAM/TFLOPS/HBM matching, 5-dimension scoring & atomic GPU/MIG/NVLink claiming.",
+    btn_view_jobs: "🚀 View Workloads & Jobs →", lbl_workload_type: "Workload Type", lbl_model_size: "Model Size (Billion Params)", lbl_req_storage: "Required Storage (GiB, optional)", lbl_objective: "Optimization Objective",
+    btn_match_gpu: "Auto-Match Best GPU", btn_alloc_gpu: "Allocate Live GPU", btn_refresh_allocs: "↻ Refresh Allocations",
+    hdr_connect_title: "Connect AI Agent — Remote MCP URL, Personal API Key & CLI",
+    sub_connect: "Generate a personal role-scoped API key (self-service for every user) and copy/download ready-to-paste MCP config for Antigravity, Cursor, Claude Desktop, Gemini CLI, or gpuctl.",
+    hdr_mcp_step1: "Step 1 — Generate Your Personal AI Agent API Key", hdr_mcp_step2: "Step 2 — Copy or Download AI Agent MCP Configuration", hdr_my_keys: "My Active Personal API Keys",
+    btn_gen_mcp_key: "🔑 Generate Agent API Key",
+    hdr_users_title: "Users, Teams & Guardrails", sub_users: "Simple 3-layer governance: assign each user a Role, Team (monthly budget), Cluster Access & reusable OpenRouter-style Guardrail.", btn_create_user: "+ Create User",
+    hdr_jobs_title: "Workloads, Blueprints, Checkpoints & Slurm Migration",
+    hdr_telemetry_title: "Live Cluster Telemetry & Metrics Stream",
+    hdr_topology_title: "Cluster Fabric & GPU Interconnect Topology",
+    hdr_clusters_title: "Kubernetes Clusters & Kubeconfig Registration",
     hdr_server_gpus: "Servers & Per-GPU Status (Click any Server or GPU for Recent Util & VRAM)",
     hdr_services: "Cluster Services Placement & Storage",
     onboard_title: "Quickstart Onboarding Checklist",
@@ -4983,13 +5034,25 @@ const I18N = {
   ko: {
     title: "Kube GPU Cloud 통합 콘솔",
     langBtn: "EN",
-    search: "페이지·빠른 실행 검색 또는 코파일럿에게 바로 질문…",
+    search: "검색 · 빠른 실행 · 코파일럿…",
     grp_obs: "모니터링 · 관제", grp_compute: "컴퓨트 · AI", grp_sched: "스케줄링 · 비용", grp_admin: "관리 · 보안",
     nav_overview: "개요 대시보드", nav_connect: "AI 에이전트 연결 (MCP)", nav_telemetry: "실시간 텔레메트리", nav_topology: "패브릭 토폴로지", nav_services: "서비스 · 스토리지", nav_noc: "경보 · 운영",
     nav_compute: "스마트 GPU 할당", nav_jobs: "워크로드 & 작업", nav_workspaces: "워크스페이스 & 앱",
     nav_llm: "LLM & Eval 랩", nav_scheduler: "스케줄러 & 예약", nav_finops: "FinOps & 정산",
     nav_clusters: "클러스터 등록 (Kubeconfig)", nav_users: "사용자 디렉터리", nav_iam: "권한(IAM) · 키 · 감사",
     hdr_overview: "클러스터 개요 대시보드", hdr_smart_alloc: "스마트 GPU 자동 추천 & 할당",
+    hdr_compute_title: "스마트 GPU 자동 할당기", sub_compute: "모델 크기·워크로드 기반 VRAM/TFLOPS/스토리지 물리 계산 및 최적 GPU 자동 매칭·할당.",
+    btn_view_jobs: "🚀 워크로드 & 작업 보기 →", lbl_workload_type: "워크로드 유형", lbl_model_size: "모델 크기 (B 파라미터)", lbl_req_storage: "필요 스토리지 (GiB, 선택)", lbl_objective: "최적화 기준",
+    btn_match_gpu: "최적 GPU 자동 매칭", btn_alloc_gpu: "실시간 GPU 할당", btn_refresh_allocs: "↻ 할당 목록 새로고침",
+    hdr_connect_title: "AI 에이전트 연결 — 원격 MCP URL · 개인 API 키 · CLI",
+    sub_connect: "본인 권한 범위 내 개인 API 키를 발급받고 Antigravity · Cursor · Claude · Gemini CLI용 MCP 설정을 원클릭으로 복사하세요.",
+    hdr_mcp_step1: "1단계 — 개인 AI 에이전트 API 키 발급", hdr_mcp_step2: "2단계 — AI 에이전트 MCP 설정 복사 / 다운로드", hdr_my_keys: "내 활성 개인 API 키 목록",
+    btn_gen_mcp_key: "🔑 에이전트 API 키 발급",
+    hdr_users_title: "사용자 · 팀 예산 · 가드레일 통합 관리", sub_users: "역할(Role) · 팀(월간 예산) · 멀티클러스터 접근 권한 · OpenRouter 스타일 가드레일을 한 곳에서 관리합니다.", btn_create_user: "+ 사용자 생성",
+    hdr_jobs_title: "워크로드 · 블루프린트 · 체크포인트 · Slurm 변환",
+    hdr_telemetry_title: "실시간 클러스터 텔레메트리 & 메트릭 스트림",
+    hdr_topology_title: "클러스터 패브릭 & GPU 인터커넥트 토폴로지",
+    hdr_clusters_title: "Kubernetes 클러스터 & Kubeconfig 등록",
     hdr_server_gpus: "서버별 GPU 사용 현황 (서버 또는 GPU 클릭 시 최근 Util·VRAM 그래프 표시)",
     hdr_services: "클러스터 서비스 배치도 · 스토리지 관제",
     onboard_title: "빠른 시작 온보딩 체크리스트",
@@ -5141,7 +5204,7 @@ try {
     savedCollapsed.forEach((gid) => document.querySelector(`.nav-group[data-group="${gid}"]`)?.classList.add("collapsed"));
   }
 } catch (_) {}
-if (localStorage.getItem("gp_right_collapsed") === "1") {
+if (localStorage.getItem("gp_right_collapsed") !== "0") {
   $("rightSidebar")?.classList.add("collapsed");
 }
 applyLanguage(localStorage.getItem("gp_lang") || "en");
@@ -6151,19 +6214,25 @@ async function loadMyMcpKeys(silent = false) {
   }
   try {
     const res = await apiReq("GET", "/api/v1/api-keys", tok);
-    const items = (res.items || []).filter((k) => !String(k.name || "").startsWith("session:"));
+    const showAll = !!$("showAllMcpKeysChk")?.checked;
+    const items = (res.items || []).filter((k) => {
+      const nm = String(k.name || "");
+      const isSess = nm.startsWith("session:") || nm.startsWith("console-session:");
+      if (!showAll && (isSess || k.revoked)) return false;
+      return true;
+    });
     tb.innerHTML = items.length
       ? items.map((k) => `<tr>
           <td><strong>${esc(k.name)}</strong></td>
           <td class="mono">${esc(k.prefix || "")}…</td>
-          <td class="mono" style="font-size:11px;">${esc((k.scopes || []).join(", "))}</td>
-          <td class="mono" style="font-size:11px;">${esc(String(k.expires_at || "").slice(0, 10))}</td>
+          <td class="mono" style="font-size:11px;max-width:260px;overflow:hidden;text-overflow:ellipsis;">${esc((k.scopes || []).join(", "))}</td>
+          <td class="mono" style="font-size:11px;white-space:nowrap;">${esc(String(k.expires_at || "").slice(0, 10))}</td>
           <td><span class="pill ${k.revoked ? "bad" : "ok"}">${k.revoked ? "Revoked" : "Active"}</span></td>
-          <td style="display:flex;gap:5px;flex-wrap:wrap;">
-            ${!k.revoked ? `<button type="button" class="secondary" style="padding:3px 7px;font-size:11px;" data-rotate-my-key="${esc(k.id)}">↻ Rotate</button><button type="button" class="danger" style="padding:3px 7px;font-size:11px;" data-revoke-my-key="${esc(k.id)}">Revoke</button>` : "-"}
+          <td style="white-space:nowrap;">
+            ${!k.revoked ? `<div style="display:inline-flex;gap:5px;flex-wrap:nowrap;"><button type="button" class="secondary" style="padding:3px 7px;font-size:11px;" data-rotate-my-key="${esc(k.id)}">↻ Rotate</button><button type="button" class="danger" style="padding:3px 7px;font-size:11px;" data-revoke-my-key="${esc(k.id)}">Revoke</button></div>` : "-"}
           </td>
         </tr>`).join("")
-      : '<tr><td colspan="6" style="color:var(--muted);">No personal AI Agent API keys yet. Click "Generate Agent API Key" above to create one!</td></tr>';
+      : '<tr><td colspan="6" style="color:var(--muted);">No active personal AI Agent API keys yet. Click "Generate Agent API Key" above to create one!</td></tr>';
   } catch (err) {
     if (!silent) showToast(err.message, "bad");
   }
@@ -6264,6 +6333,7 @@ $("closeAccountModalBtn")?.addEventListener("click", () => $("accountModal")?.cl
 $("accountModal")?.addEventListener("click", (e) => { if (e.target === $("accountModal")) $("accountModal").classList.remove("open"); });
 $("accountJumpMcpBtn")?.addEventListener("click", () => { $("accountModal")?.classList.remove("open"); navigateTo("connect"); });
 $("refreshMyKeysBtn")?.addEventListener("click", () => loadMyMcpKeys(false));
+$("showAllMcpKeysChk")?.addEventListener("change", () => loadMyMcpKeys(true));
 
 $("changePwSubmitBtn")?.addEventListener("click", async () => {
   const cur = $("chgCurPw")?.value || "";
@@ -6321,7 +6391,7 @@ async function loadRegisteredClusters(silent = false) {
             <td class="mono" style="font-size:11.5px;">${nodesInfo}${c.latency_ms ? ` (${esc(c.latency_ms)}ms)` : ""}</td>
             <td><span class="pill ${okSt ? "ok" : "warn"}">${esc(c.status || "Registered")}</span>${c.last_error ? `<div style="font-size:10.5px;color:var(--bad);max-width:220px;overflow:hidden;text-overflow:ellipsis;">${esc(c.last_error)}</div>` : ""}</td>
             <td style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button type="button" class="secondary" style="padding:3px 8px;font-size:11px;" data-test-cluster="${esc(c.id)}">🔌 Test</button>
+              <button type="button" class="secondary" style="padding:3px 8px;font-size:11px;" data-test-cluster="${esc(c.id)}">▶ Test</button>
               ${!c.is_builtin ? `<button type="button" class="danger" style="padding:3px 8px;font-size:11px;" data-delete-cluster="${esc(c.id)}">Remove</button>` : ""}
             </td>
           </tr>`;
