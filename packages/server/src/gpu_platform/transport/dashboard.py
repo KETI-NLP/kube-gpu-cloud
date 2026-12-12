@@ -725,6 +725,38 @@ DASHBOARD_HTML = """<!DOCTYPE html>
   }
   .cluster-perm-row select { padding: 3px 6px; font-size: 11.5px; width: auto; min-width: 126px; }
 
+  /* v4.15.0 Persistent Multi-Cluster Switcher Strip */
+  .mc-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 11px;
+    padding: 8px 12px; margin-bottom: 14px; box-shadow: var(--shadow-sm);
+  }
+  .mc-bar-pills { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; flex: 1; min-width: 0; }
+  .mc-bar-label { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-right: 4px; }
+  .mc-pill {
+    display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px;
+    border: 1px solid var(--border-strong); background: var(--bg); color: var(--text);
+    font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.14s ease;
+  }
+  .mc-pill:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .mc-pill.active {
+    border-color: var(--accent); background: var(--accent); color: #fff;
+    box-shadow: 0 1px 4px rgba(37, 99, 235, 0.25);
+  }
+  .mc-pill.active .mc-pill-meta { color: rgba(255, 255, 255, 0.86); }
+  .mc-pill.unreach { border-color: rgba(220, 38, 38, 0.45); }
+  .mc-pill-meta { font-size: 11px; font-weight: 500; color: var(--muted); }
+  .mc-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex-shrink: 0; background: var(--ok); }
+  .mc-dot.warn { background: var(--warn); }
+  .mc-dot.err { background: var(--bad); }
+  .mc-bar-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .mc-empty-card {
+    grid-column: 1 / -1; width: 100%;
+    padding: 24px 18px; text-align: center; border: 1.5px dashed var(--border-strong);
+    border-radius: 12px; background: var(--bg); color: var(--muted);
+  }
+  .mc-empty-card h4 { margin: 0 0 6px; color: var(--text); font-size: 14.5px; }
+
   .mobile-only { display: none; }
   @media (max-width: 1024px) {
     .right-sidebar { position: fixed; right: 0; top: 56px; bottom: 0; z-index: 60; box-shadow: var(--shadow-lg); }
@@ -754,7 +786,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
       <span id="consoleTitle">Kube GPU Cloud Console</span>
     </div>
     <select id="globalClusterSelect" class="cluster-select" title="Active GPU Cluster">
-      <option value="kube-gpu-cloud">☸ kube-gpu-cloud (Primary)</option>
+      <option value="">☸ No Cluster Registered</option>
     </select>
     <span class="breadcrumb" id="pageBreadcrumb">Overview</span>
   </div>
@@ -851,6 +883,8 @@ DASHBOARD_HTML = """<!DOCTYPE html>
   <!-- Central Workspace -->
   <main class="workspace" id="mainWorkspace">
     <div class="workspace-inner">
+      <!-- v4.15.0 Persistent Multi-Cluster Switcher Bar (All Admin-Registered Clusters) -->
+      <div id="multiClusterBar" class="mc-bar" style="display:none;"></div>
 
       <!-- ==================== PAGE 1: OVERVIEW ==================== -->
       <div class="page-view active" id="page-overview">
@@ -1042,7 +1076,6 @@ DASHBOARD_HTML = """<!DOCTYPE html>
               <label data-i18n="lbl_target_cluster">Target Cluster</label>
               <select id="v40TargetCluster">
                 <option value="auto">✨ Auto — Best Eligible Cluster</option>
-                <option value="in-cluster-local">☸ Local In-Cluster Kubernetes</option>
               </select>
             </div>
             <div class="field">
@@ -1141,6 +1174,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
             <span class="mono" id="wsCount">0 active</span>
           </div>
           <div class="row-form">
+            <select id="wsTargetCluster" title="Target Cluster" style="min-width:168px;"><option value="">Active Cluster</option></select>
             <select id="wsIde"><option value="jupyter">JupyterLab</option><option value="vscode">VS Code Server</option></select>
             <input id="wsGpus" type="number" value="1" min="1" max="8" style="width:76px;" />
             <input id="wsIdle" type="number" value="30" min="5" max="1440" style="width:92px;" title="Idle timeout (min)" />
@@ -1339,6 +1373,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
             </div>
           </div>
           <div class="row-form">
+            <select id="schedJobCluster" title="Target Cluster" style="min-width:168px;"><option value="">Active Cluster</option></select>
             <input id="schedJobName" type="text" value="qwen-lora-run" placeholder="Job name" style="width:180px;" />
             <input id="schedJobGpus" type="number" value="1" min="1" max="64" style="width:72px;" title="GPUs" />
             <select id="schedJobPriority" style="width:130px;">
@@ -1497,8 +1532,8 @@ DASHBOARD_HTML = """<!DOCTYPE html>
         <section class="panel" id="v42TopologyPanel">
           <div class="topo-banner" id="topoClusterBanner">
             <div>
-              <strong id="topoClusterName">kube-gpu-cloud</strong>
-              <span class="badge" id="topoSourceBadge" style="margin-left:6px;">streaming</span>
+              <strong id="topoClusterName">No Cluster Selected</strong>
+              <span class="badge" id="topoSourceBadge" style="margin-left:6px;">waiting</span>
             </div>
             <div class="topo-stats">
               <span>Nodes: <strong id="topoStatNodes">-</strong></span>
@@ -2538,14 +2573,16 @@ async function ensureClustersLoadedForPickers() {
 function renderClusterAccessPicker(containerId, selectedClusters = [], clusterRoles = {}, showRoleSelect = true) {
   const box = $(containerId);
   if (!box) return;
-  const clusters = lastRegisteredClusters.length
-    ? lastRegisteredClusters
-    : [{ id: "in-cluster-local", name: "Local In-Cluster Kubernetes", status: "Connected" }];
+  const clusters = lastRegisteredClusters || [];
+  if (!clusters.length) {
+    box.innerHTML = '<div style="font-size:12px;color:var(--muted);padding:4px 2px;">No clusters registered yet — register clusters in <strong>Clusters (Kubeconfig)</strong> first.</div>';
+    return;
+  }
   const selSet = new Set((selectedClusters || []).filter((x) => x && x !== "*"));
   const roleMap = clusterRoles || {};
   const roleOpts = ["", "Viewer", "Researcher", "SeniorResearcher", "TeamLead", "ClusterOpsAdmin", "Deny"];
   box.innerHTML = clusters.map((c) => {
-    const cid = String(c.id || "in-cluster-local");
+    const cid = String(c.id || "");
     const checked = selSet.has(cid) || (cid in roleMap);
     const curRole = roleMap[cid] || "";
     const roleHtml = showRoleSelect
@@ -3025,7 +3062,7 @@ function renderWorkspacesTable(wsData) {
   $("wsCount").textContent = `${wsData.stats?.active_workspaces ?? 0} active / ${items.length} total`;
   $("wsBody").innerHTML = items.length
     ? items.map((w) => `<tr>
-        <td class="mono">${esc(w.id)}</td><td>${esc(w.ide)}</td><td>${esc(w.gpus)}</td>
+        <td class="mono">${esc(w.id)}${w.cluster_id ? `<div><span class="badge">${esc(w.cluster_id)}</span></div>` : ""}</td><td>${esc(w.ide)}</td><td>${esc(w.gpus)}</td>
         <td><span class="pill ${pillClass(w.state)}">${esc(w.state)}</span></td>
         <td class="mono">${esc(w.snapshot_uri || w.proxy_url)}</td>
         <td>${w.state === "Running" ? `<button class="danger" data-stop-ws="${esc(w.id)}">Stop</button>` : "-"}</td>
@@ -3447,7 +3484,7 @@ async function loadIdleRadarTable(silent = false) {
   const tok = getToken();
   if (!tok) { if (!silent) openLoginModal(); return; }
   try {
-    const res = await apiReq("GET", "/api/v1/cluster-monitor/idle-radar", tok);
+    const res = await apiReq("GET", `/api/v1/cluster-monitor/idle-radar${getSelectedClusterParam("?")}`, tok);
     const items = res.items || [];
     if ($("v34MonitorLog")) $("v34MonitorLog").textContent = JSON.stringify(res, null, 2);
     if ($("idleRadarSummary")) {
@@ -3810,7 +3847,7 @@ async function openServerGpuDrilldown(nodeName, gpuIndex = null) {
   try {
     const data = await apiReq(
       "GET",
-      `/api/v1/cluster-monitor/nodes/${encodeURIComponent(nodeName)}/history?window=${encodeURIComponent(telemetryWindow)}`,
+      `/api/v1/cluster-monitor/nodes/${encodeURIComponent(nodeName)}/history?window=${encodeURIComponent(telemetryWindow)}${getSelectedClusterParam("&")}`,
       tok
     );
     const curNode = data.current_node || (lastTopologyData?.zones || []).flatMap((z) => z.nodes || []).find((n) => n.node === nodeName) || {};
@@ -3932,6 +3969,102 @@ function renderServerCardsGrid(allNodes) {
   }).join("");
 }
 
+let lastFleetClusters = [];
+
+function renderMultiClusterBar(clusters, activeCid) {
+  const bar = $("multiClusterBar");
+  if (!bar) return;
+  if (!getToken()) {
+    bar.style.display = "none";
+    return;
+  }
+  bar.style.display = "flex";
+  if (!clusters.length) {
+    bar.innerHTML = `
+      <div class="mc-bar-pills">
+        <span class="mc-bar-label">Clusters</span>
+        <span style="font-size:12.5px;color:var(--muted);">No Kubernetes clusters registered yet — register your first cluster via kubeconfig to monitor &amp; schedule GPUs.</span>
+      </div>
+      <div class="mc-bar-actions">
+        <button type="button" data-jump="clusters" style="padding:5px 11px;font-size:12px;">☸️ Register Cluster</button>
+      </div>`;
+    return;
+  }
+  const pillsHtml = clusters.map((c) => {
+    const cid = String(c.id || "");
+    const isAct = cid === activeCid;
+    const stLow = String(c.status || "").toLowerCase();
+    const isUnreach = stLow.includes("unreach") || stLow.includes("fail") || stLow.includes("error");
+    const isConn = stLow.includes("connect") || stLow.includes("health") || stLow.includes("ready");
+    const dotCls = isUnreach ? "err" : (isConn ? "" : "warn");
+    const gpuMeta = isUnreach
+      ? "Unreachable"
+      : `${c.free_gpus ?? 0}/${c.total_gpus ?? 0} GPUs`;
+    return `<button type="button" class="mc-pill ${isAct ? "active" : ""} ${isUnreach ? "unreach" : ""}" data-switch-fleet-cluster="${esc(cid)}" title="${esc(c.server || c.id)} (${esc(c.status || "Registered")})">
+      <span class="mc-dot ${dotCls}"></span>
+      <span>${esc(c.name || cid)}</span>
+      ${c.is_default ? '<span class="mc-pill-meta">★</span>' : ""}
+      <span class="mc-pill-meta">${esc(gpuMeta)}</span>
+    </button>`;
+  }).join("");
+  bar.innerHTML = `
+    <div class="mc-bar-pills">
+      <span class="mc-bar-label">Clusters (${clusters.length})</span>
+      ${pillsHtml}
+    </div>
+    <div class="mc-bar-actions">
+      <button type="button" class="secondary" data-jump="overview" style="padding:4px 9px;font-size:11.5px;">📊 Fleet</button>
+      <button type="button" class="secondary" data-jump="clusters" style="padding:4px 9px;font-size:11.5px;">+ Add Cluster</button>
+    </div>`;
+}
+
+function syncClusterSelectControls(clusters, preferredCid = "") {
+  const globalSel = $("globalClusterSelect");
+  const prevGlobal = preferredCid || (globalSel?.value || "").trim();
+  let chosenCid = "";
+  if (clusters.length) {
+    if (prevGlobal && clusters.some((c) => String(c.id) === prevGlobal)) {
+      chosenCid = prevGlobal;
+    } else {
+      const def = clusters.find((c) => c.is_default) || clusters[0];
+      chosenCid = String(def.id || "");
+    }
+    if (globalSel) {
+      globalSel.innerHTML = clusters.map((c) => {
+        const stTag = String(c.status || "").toLowerCase().includes("unreach") ? "⚠ Unreachable" : `${c.free_gpus ?? 0}/${c.total_gpus ?? 0} free`;
+        return `<option value="${esc(c.id)}">☸ ${esc(c.name)} (${esc(stTag)})</option>`;
+      }).join("");
+      globalSel.value = chosenCid;
+    }
+  } else if (globalSel) {
+    globalSel.innerHTML = '<option value="">☸ No Cluster Registered</option>';
+    globalSel.value = "";
+  }
+
+  if ($("v40TargetCluster")) {
+    const prev = $("v40TargetCluster").value || "auto";
+    const opts = ['<option value="auto">✨ Auto — Best Eligible Cluster (Failover)</option>'].concat(
+      clusters.map((c) => `<option value="${esc(c.id)}">☸ ${esc(c.name)} (${esc(c.free_gpus ?? 0)}/${esc(c.total_gpus ?? 0)} free · ${esc(c.effective_role || "User")})</option>`)
+    );
+    $("v40TargetCluster").innerHTML = opts.join("");
+    if ([...$("v40TargetCluster").options].some((o) => o.value === prev)) $("v40TargetCluster").value = prev;
+  }
+
+  ["schedJobCluster", "wsTargetCluster"].forEach((id) => {
+    const el = $(id);
+    if (!el) return;
+    const prev = el.value || "";
+    const opts = ['<option value="">Active Cluster</option>'].concat(
+      clusters.map((c) => `<option value="${esc(c.id)}">☸ ${esc(c.name)} (${esc(c.free_gpus ?? 0)}/${esc(c.total_gpus ?? 0)} free)</option>`)
+    );
+    el.innerHTML = opts.join("");
+    if (prev && [...el.options].some((o) => o.value === prev)) el.value = prev;
+  });
+
+  renderMultiClusterBar(clusters, chosenCid);
+  return chosenCid;
+}
+
 async function loadFleetOverview(silent = true) {
   const tok = getToken();
   const grid = $("fleetOverviewGrid");
@@ -3939,33 +4072,33 @@ async function loadFleetOverview(silent = true) {
   try {
     const res = await apiReq("GET", "/api/v1/clusters/fleet-summary", tok);
     const clusters = res.clusters || [];
+    lastFleetClusters = clusters;
     const sum = res.summary || {};
     if ($("fleetOverviewSummary")) {
-      $("fleetOverviewSummary").textContent = `${sum.total_clusters || clusters.length} permitted cluster(s) · ${sum.healthy_clusters ?? 0} healthy · ${sum.free_gpus ?? 0}/${sum.total_gpus ?? 0} GPUs free · ${sum.queued_jobs ?? 0} queued · ${sum.paused_jobs ?? 0} paused`;
+      $("fleetOverviewSummary").textContent = clusters.length
+        ? `${sum.total_clusters || clusters.length} registered cluster(s) · ${sum.healthy_clusters ?? 0} reachable · ${sum.free_gpus ?? 0}/${sum.total_gpus ?? 0} GPUs free · ${sum.queued_jobs ?? 0} queued · ${sum.paused_jobs ?? 0} paused`
+        : "No Kubernetes clusters registered yet. Register your first cluster via kubeconfig.";
     }
-    const activeCid = ($("globalClusterSelect")?.value || "in-cluster-local").trim();
-    if ($("v40TargetCluster")) {
-      const prev = $("v40TargetCluster").value || "auto";
-      const opts = ['<option value="auto">✨ Auto — Best Eligible Cluster (Failover)</option>'].concat(
-        clusters.map((c) => `<option value="${esc(c.id)}">☸ ${esc(c.name)} (${esc(c.free_gpus)}/${esc(c.total_gpus)} free · ${esc(c.effective_role)})</option>`)
-      );
-      $("v40TargetCluster").innerHTML = opts.join("");
-      if ([...$("v40TargetCluster").options].some((o) => o.value === prev)) $("v40TargetCluster").value = prev;
-    }
+    const activeCid = syncClusterSelectControls(clusters);
     if (!clusters.length) {
-      grid.innerHTML = '<div style="color:var(--muted);font-size:12px;">No clusters available for your account.</div>';
+      grid.innerHTML = `<div class="mc-empty-card" style="grid-column:1/-1;">
+        <h4>☸️ No Clusters Registered Yet</h4>
+        <div style="font-size:12.5px;margin-bottom:10px;">Register one or more Kubernetes clusters using kubeconfig (upload or paste) to enable live telemetry, fabric topology, smart GPU allocation &amp; multi-cluster scheduling.</div>
+        <button type="button" data-jump="clusters">☸️ Register First Cluster (Kubeconfig)</button>
+      </div>`;
       return;
     }
     grid.innerHTML = clusters.map((c) => {
-      const isUnreach = c.status === "Unreachable";
-      const isActive = c.id === activeCid || (activeCid === "kube-gpu-cloud" && c.id === "in-cluster-local");
+      const stLow = String(c.status || "").toLowerCase();
+      const isUnreach = stLow.includes("unreach") || stLow.includes("fail") || stLow.includes("error");
+      const isActive = c.id === activeCid;
       const statusPill = isUnreach
         ? '<span class="pill err">Unreachable</span>'
         : '<span class="pill ok">Connected</span>';
-      const skuText = (c.gpu_skus && c.gpu_skus.length) ? c.gpu_skus.join(", ") : (isUnreach ? "Network timeout" : "Auto-probed");
+      const skuText = (c.gpu_skus && c.gpu_skus.length) ? c.gpu_skus.join(", ") : (isUnreach ? (c.last_error || "Network timeout") : (c.server || "Auto-probed"));
       return `<div class="fleet-card ${isActive ? "active-cls" : ""} ${isUnreach ? "unreachable" : ""}">
         <div class="fleet-card-head">
-          <div class="fleet-card-title" title="${esc(c.id)}">☸ ${esc(c.name)}</div>
+          <div class="fleet-card-title" title="${esc(c.server || c.id)}">☸ ${esc(c.name)} ${c.is_default ? '<span class="badge ok" style="font-size:10px;">Default</span>' : ""}</div>
           ${statusPill}
         </div>
         <div class="fleet-metrics">
@@ -3974,12 +4107,15 @@ async function loadFleetOverview(silent = true) {
           <div class="fleet-metric-box"><div class="fleet-metric-lbl">Queue / Paused</div><div class="fleet-metric-val">${esc(c.queued_jobs || 0)} / ${esc(c.paused_jobs || 0)}</div></div>
         </div>
         <div style="font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:6px;">
-          <span class="mono" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(skuText)}</span>
+          <span class="mono" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(skuText)}">${esc(skuText)}</span>
           ${c.disk_pressure_nodes ? `<span style="color:var(--bad);font-weight:700;">⚠ DP:${esc(c.disk_pressure_nodes)}</span>` : ""}
         </div>
         <div class="fleet-card-foot">
           <span>Role: <strong style="color:var(--primary);">${esc(c.effective_role)}</strong></span>
-          <button type="button" class="secondary" style="padding:3px 9px;font-size:11px;" data-switch-fleet-cluster="${esc(c.id)}">${isActive ? "✓ Active" : "Switch →"}</button>
+          <div style="display:flex;gap:5px;">
+            <button type="button" class="secondary" style="padding:3px 9px;font-size:11px;" data-monitor-cluster="${esc(c.id)}">📈 Monitor</button>
+            <button type="button" class="secondary" style="padding:3px 9px;font-size:11px;" data-switch-fleet-cluster="${esc(c.id)}">${isActive ? "✓ Active" : "Select"}</button>
+          </div>
         </div>
       </div>`;
     }).join("");
@@ -3991,16 +4127,7 @@ async function loadFleetOverview(silent = true) {
 async function loadClusterList() {
   const tok = getToken();
   if (!tok) return;
-  try {
-    const res = await apiReq("GET", "/api/v1/cluster-monitor/clusters", tok);
-    const items = res.items || [];
-    if (items.length) {
-      $("globalClusterSelect").innerHTML = items.map((c) =>
-        `<option value="${esc(c.id)}">☸ ${esc(c.name)} (${esc(c.role)} · ${esc(c.total_gpus || 0)} GPUs)</option>`
-      ).join("");
-    }
-  } catch (_) {}
-  loadFleetOverview(true);
+  await loadFleetOverview(true);
 }
 
 function stopTelemetryStream() {
@@ -4705,8 +4832,35 @@ function renderClusterTopology(topo) {
   const statusFilter = $("topoStatusFilter").value || "all";
   const skuFilter = $("topoSkuFilter").value || "all";
   const diagram = $("topoDiagram");
+  if (topo.empty_cluster_registry) {
+    const emptyHtml = `<div class="mc-empty-card">
+      <h4>☸️ No Kubernetes Cluster Registered Yet</h4>
+      <div style="font-size:12.5px;margin-bottom:10px;">Upload or paste a cluster kubeconfig in <strong>Clusters (Kubeconfig)</strong> to start live telemetry &amp; topology monitoring.</div>
+      <button type="button" data-jump="clusters">☸️ Register First Cluster</button>
+    </div>`;
+    diagram.innerHTML = emptyHtml;
+    if ($("fabricSvgWrap")) $("fabricSvgWrap").innerHTML = emptyHtml;
+    if ($("serverCardsGrid")) $("serverCardsGrid").innerHTML = emptyHtml;
+    if ($("ovMiniNodes")) $("ovMiniNodes").innerHTML = emptyHtml;
+    if ($("telemetryNodesBody")) $("telemetryNodesBody").innerHTML = '<tr><td colspan="7" style="color:var(--muted);">No cluster registered yet.</td></tr>';
+    return;
+  }
+  if (topo.unreachable) {
+    const unreachHtml = `<div class="mc-empty-card" style="border-color:rgba(220,38,38,0.45);">
+      <h4 style="color:var(--bad);">⚠ Cluster Unreachable: ${esc(c.name || c.id || "Cluster")}</h4>
+      <div class="mono" style="font-size:11.5px;margin-bottom:6px;">${esc(c.server || "")} — ${esc(topo.error || "Connection timed out")}</div>
+      <div style="font-size:12px;margin-bottom:10px;">${esc(topo.hint || "Verify network routing, firewall, or kubeconfig credentials.")}</div>
+      <button type="button" class="secondary" data-jump="clusters">☸️ Manage Clusters</button>
+    </div>`;
+    diagram.innerHTML = unreachHtml;
+    if ($("fabricSvgWrap")) $("fabricSvgWrap").innerHTML = unreachHtml;
+    if ($("serverCardsGrid")) $("serverCardsGrid").innerHTML = unreachHtml;
+    if ($("ovMiniNodes")) $("ovMiniNodes").innerHTML = unreachHtml;
+    if ($("telemetryNodesBody")) $("telemetryNodesBody").innerHTML = `<tr><td colspan="7" style="color:var(--bad);">Cluster unreachable: ${esc(topo.error || "timeout")}</td></tr>`;
+    return;
+  }
   if (!(topo.zones || []).length) {
-    diagram.innerHTML = '<div style="padding:18px;text-align:center;color:var(--muted);border:1px dashed var(--border-strong);border-radius:10px;">Connecting to cluster nodes…</div>';
+    diagram.innerHTML = '<div style="padding:18px;text-align:center;color:var(--muted);border:1px dashed var(--border-strong);border-radius:10px;">No nodes reporting on this cluster yet.</div>';
   } else {
     diagram.innerHTML = "";
     for (const z of topo.zones) {
@@ -4802,7 +4956,7 @@ function renderClusterTopology(topo) {
 
 function getSelectedClusterParam(prefix = "&") {
   const val = ($("globalClusterSelect")?.value || "").trim();
-  if (!val || val === "kube-gpu-cloud" || val === "in-cluster-local") return "";
+  if (!val) return "";
   return `${prefix}cluster_id=${encodeURIComponent(val)}`;
 }
 
@@ -4812,11 +4966,11 @@ async function refreshClusterTopology(silent = false) {
   try {
     const topo = await apiReq(
       "GET",
-      `/api/v1/cluster-monitor/topology?include_k8s=true&auto_bootstrap=true&window=${encodeURIComponent(telemetryWindow)}${getSelectedClusterParam("&")}`,
+      `/api/v1/cluster-monitor/topology?include_k8s=true&auto_bootstrap=false&window=${encodeURIComponent(telemetryWindow)}${getSelectedClusterParam("&")}`,
       tok
     );
-    if (topo && topo.unreachable) {
-      showToast(`Cluster '${topo.cluster?.name || "remote"}' unreachable: ${topo.error || "timeout"} — ${topo.hint || ""}`, "warn", 7000);
+    if (topo && topo.unreachable && !silent) {
+      showToast(`Cluster '${topo.cluster?.name || "remote"}' unreachable: ${topo.error || "timeout"} — ${topo.hint || ""}`, "warn", 6500);
     }
     if (Array.isArray(topo.history) && topo.history.length) telemetryHistory = topo.history.slice(-120);
     renderClusterTopology(topo);
@@ -5023,10 +5177,13 @@ async function launchWorkspace() {
   const projectId = $("projectInput").value.trim() || "default";
   if (!tok) { openLoginModal(); return; }
   try {
-    const ws = await apiReq("POST", "/api/v1/workspaces", tok, {
+    const targetCid = ($("wsTargetCluster")?.value || $("globalClusterSelect")?.value || "").trim();
+    const wsPayload = {
       project_id: projectId, ide: $("wsIde").value,
       gpus: Number($("wsGpus").value || 1), idle_timeout_minutes: Number($("wsIdle").value || 30),
-    });
+    };
+    if (targetCid) wsPayload.cluster_id = targetCid;
+    const ws = await apiReq("POST", "/api/v1/workspaces", tok, wsPayload);
     $("wsActionMsg").textContent = `Launched ${ws.ide} (${ws.proxy_url})`;
     showToast(`Launched ${ws.ide} workspace`, "ok");
     const wsData = await apiReq("GET", "/api/v1/workspaces", tok).catch(() => ({ items: [] }));
@@ -5337,12 +5494,15 @@ $("closeDrilldownBtn")?.addEventListener("click", () => {
   selectedDrillGpu = null;
 });
 $("globalClusterSelect").addEventListener("change", async () => {
-  const cname = $("globalClusterSelect").selectedOptions?.[0]?.textContent || $("globalClusterSelect").value;
+  const activeCid = ($("globalClusterSelect").value || "").trim();
+  const cname = $("globalClusterSelect").selectedOptions?.[0]?.textContent || activeCid;
+  renderMultiClusterBar(lastFleetClusters, activeCid);
   const wt = showToast(`Loading cluster '${cname}'…`, "loading", 0);
   try {
     await Promise.allSettled([
       refreshClusterTopology(true),
       loadClusterServicesAndStorage(true),
+      loadIdleRadarTable(true),
       loadFleetOverview(true),
       loadSmartAllocations(true),
       loadSchedulerQueue(true),
@@ -5525,13 +5685,16 @@ $("calTodayBtn")?.addEventListener("click", () => { calAnchorDate = new Date(); 
 $("refreshCalBtn")?.addEventListener("click", () => loadCalendarTable(false));
 $("refreshQueueBtn")?.addEventListener("click", () => loadSchedulerQueue(false));
 $("submitSchedJobBtn")?.addEventListener("click", async () => {
-  const res = await callAndLog("/api/v1/scheduler/jobs", "POST", {
+  const targetCid = ($("schedJobCluster")?.value || $("globalClusterSelect")?.value || "").trim();
+  const payload = {
     name: $("schedJobName")?.value.trim() || "gpu-job-" + Date.now().toString().slice(-4),
     gpus: Number($("schedJobGpus")?.value || 1),
     gpu_sku: $("calSku")?.value || $("v3Sku")?.value || "NVIDIA-H100-80GB",
     priority_tier: $("schedJobPriority")?.value || "normal",
     estimated_minutes: 60,
-  }, "v3ControlLog");
+  };
+  if (targetCid) payload.cluster_id = targetCid;
+  const res = await callAndLog("/api/v1/scheduler/jobs", "POST", payload, "v3ControlLog");
   if (res) {
     showToast(`Enqueued ${res.name} (${res.state})`, "ok");
     loadSchedulerQueue(true);
@@ -5807,6 +5970,22 @@ document.body.addEventListener("click", async (e) => {
   }
   const btn = e.target.closest("button");
   if (!btn) return;
+  if (btn.dataset.monitorCluster) {
+    const cid = btn.dataset.monitorCluster;
+    const sel = $("globalClusterSelect");
+    if (sel) {
+      if (![...sel.options].some((o) => o.value === cid)) {
+        const opt = document.createElement("option");
+        opt.value = cid;
+        opt.textContent = `☸ ${cid}`;
+        sel.appendChild(opt);
+      }
+      sel.value = cid;
+      sel.dispatchEvent(new Event("change"));
+    }
+    navigateTo("telemetry");
+    return;
+  }
   if (btn.dataset.switchFleetCluster) {
     const cid = btn.dataset.switchFleetCluster;
     const sel = $("globalClusterSelect");
@@ -5963,8 +6142,24 @@ function renderServicesPlacementBoard(svcData, storData) {
   const storByNode = {};
   for (const sn of storData?.nodes || []) storByNode[sn.node] = sn;
   const nodeNames = [...new Set([...Object.keys(byNode), ...Object.keys(storByNode)])].sort();
+  if (svcData?.empty_cluster_registry || storData?.empty_cluster_registry) {
+    board.innerHTML = `<div class="mc-empty-card" style="grid-column:1/-1;">
+      <h4>☸️ No Kubernetes Cluster Registered Yet</h4>
+      <div style="font-size:12.5px;margin-bottom:10px;">Register a cluster via kubeconfig in <strong>Clusters (Kubeconfig)</strong> to inspect services placement &amp; Longhorn/PVC storage.</div>
+      <button type="button" data-jump="clusters">☸️ Register First Cluster</button>
+    </div>`;
+    return;
+  }
+  if (svcData?.unreachable || storData?.unreachable) {
+    board.innerHTML = `<div class="mc-empty-card" style="grid-column:1/-1;border-color:rgba(220,38,38,0.45);">
+      <h4 style="color:var(--bad);">⚠ Cluster Unreachable: ${esc(svcData?.cluster_name || storData?.cluster_name || "Cluster")}</h4>
+      <div class="mono" style="font-size:11.5px;margin-bottom:6px;">${esc(svcData?.error || storData?.error || "Connection timed out")}</div>
+      <div style="font-size:12px;">${esc(svcData?.hint || storData?.hint || "")}</div>
+    </div>`;
+    return;
+  }
   if (!nodeNames.length) {
-    board.innerHTML = '<div style="color:var(--muted);padding:12px;">No cluster services discovered yet. Click "Refresh Live" while signed in.</div>';
+    board.innerHTML = '<div style="color:var(--muted);padding:12px;">No cluster services discovered on this cluster yet.</div>';
     return;
   }
   const catOrder = ["registry", "storage_db", "monitoring", "gpu_scheduler", "network_control", "workloads"];
@@ -6511,22 +6706,22 @@ async function loadRegisteredClusters(silent = false) {
     tb.innerHTML = items.length
       ? items.map((c) => {
           const okSt = String(c.status || "").toLowerCase().includes("connect") || String(c.status || "").toLowerCase().includes("ready");
-          const nodesInfo = c.is_builtin
-            ? "Auto (In-Cluster)"
-            : `${esc(c.k8s_version || "-")} · ${esc(c.node_count ?? 0)} nodes · ${esc(c.gpu_count ?? 0)} GPUs`;
+          const nodesInfo = `${esc(c.k8s_version || "-")} · ${esc(c.node_count ?? 0)} nodes · ${esc(c.gpu_count ?? 0)} GPUs`;
           return `<tr>
-            <td><strong>${esc(c.name)}</strong> ${c.is_default ? '<span class="badge ok">Default</span>' : ""} ${c.is_builtin ? '<span class="badge">Built-in</span>' : ""}<div class="mono" style="color:var(--muted);font-size:11px;">${esc(c.id)}</div></td>
+            <td><strong>${esc(c.name)}</strong> ${c.is_default ? '<span class="badge ok">Default</span>' : ""}<div class="mono" style="color:var(--muted);font-size:11px;">${esc(c.id)}</div></td>
             <td class="mono" style="font-size:11.5px;">${esc(c.server)}<div style="color:var(--muted);">ctx: ${esc(c.context)}</div></td>
             <td><span class="badge">${esc(c.auth_mode || "none")}</span></td>
             <td class="mono" style="font-size:11.5px;">${nodesInfo}${c.latency_ms ? ` (${esc(c.latency_ms)}ms)` : ""}</td>
-            <td><span class="pill ${okSt ? "ok" : "warn"}">${esc(c.status || "Registered")}</span>${c.last_error ? `<div style="font-size:10.5px;color:var(--bad);max-width:220px;overflow:hidden;text-overflow:ellipsis;">${esc(c.last_error)}</div>` : ""}</td>
-            <td style="display:flex;gap:6px;flex-wrap:wrap;">
+            <td><span class="pill ${okSt ? "ok" : "warn"}">${esc(c.status || "Registered")}</span>${c.last_error ? `<div style="font-size:10.5px;color:var(--bad);max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="${esc(c.last_error)}">${esc(c.last_error)}</div>` : ""}</td>
+            <td style="display:flex;gap:5px;flex-wrap:wrap;">
               <button type="button" class="secondary" style="padding:3px 8px;font-size:11px;" data-test-cluster="${esc(c.id)}">▶ Test</button>
-              ${!c.is_builtin ? `<button type="button" class="danger" style="padding:3px 8px;font-size:11px;" data-delete-cluster="${esc(c.id)}">Remove</button>` : ""}
+              <button type="button" class="secondary" style="padding:3px 8px;font-size:11px;" data-monitor-cluster="${esc(c.id)}">📈 Monitor</button>
+              ${!c.is_default ? `<button type="button" class="secondary" style="padding:3px 8px;font-size:11px;" data-default-cluster="${esc(c.id)}">★ Default</button>` : ""}
+              <button type="button" class="danger" style="padding:3px 8px;font-size:11px;" data-delete-cluster="${esc(c.id)}">Remove</button>
             </td>
           </tr>`;
         }).join("")
-      : '<tr><td colspan="6" style="color:var(--muted);">No clusters found.</td></tr>';
+      : '<tr><td colspan="6" style="color:var(--muted);padding:16px;text-align:center;">No Kubernetes clusters registered yet. Upload or paste your first kubeconfig below to connect a cluster.</td></tr>';
   } catch (err) {
     if (!silent) showToast(err.message, "bad");
   }
@@ -6720,9 +6915,15 @@ document.body.addEventListener("click", async (e) => {
     if (btn.dataset.testCluster) {
       await withBusyButton(btn, "Testing…", async () => {
         const res = await apiReq("POST", `/api/v1/clusters/${encodeURIComponent(btn.dataset.testCluster)}/test`, tok, {});
-        showToast(res.ok ? `Cluster reachable (${res.probe?.k8s_version || "OK"} · ${res.probe?.latency_ms || "-"}ms)` : `Cluster test failed: ${res.probe?.error || "unreachable"}`, res.ok ? "ok" : "bad", 5500);
+        showToast(res.ok ? `Cluster reachable (${res.probe?.k8s_version || "OK"} · ${res.probe?.latency_ms || "-"}ms)` : `Cluster test failed: ${res.probe?.error || "unreachable"}${res.probe?.hint ? " — " + res.probe.hint : ""}`, res.ok ? "ok" : "bad", 6500);
         await loadRegisteredClusters(true);
+        await loadClusterList();
       });
+    } else if (btn.dataset.defaultCluster) {
+      await apiReq("POST", `/api/v1/clusters/${encodeURIComponent(btn.dataset.defaultCluster)}/default`, tok, {});
+      showToast("Updated default cluster.", "ok");
+      await loadRegisteredClusters(true);
+      await loadClusterList();
     } else if (btn.dataset.deleteCluster) {
       await apiReq("DELETE", `/api/v1/clusters/${encodeURIComponent(btn.dataset.deleteCluster)}`, tok);
       showToast("Cluster removed.", "ok");

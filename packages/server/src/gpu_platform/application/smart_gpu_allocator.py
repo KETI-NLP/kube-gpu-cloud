@@ -1593,23 +1593,27 @@ def register_smart_gpu_allocator_routes(
             "override_nodes": body.get("override_nodes"),
         }
 
+    def _default_cluster_id(tid: str) -> str:
+        reg = getattr(app.state, "cluster_registry", None)
+        if reg is not None and hasattr(reg, "get_default_cluster"):
+            d = reg.get_default_cluster(tid)
+            if d and d.get("id"):
+                return str(d["id"])
+        return "in-cluster-local"
+
     def _collect_eligible_clusters(
         tid: str, owner: str, action: str = "submit"
     ) -> list[dict[str, Any]]:
-        """Enumerate all registered + ingested clusters where caller passes multi-cluster RBAC."""
+        """Enumerate ONLY Admin-registered + non-empty ingested clusters where caller passes multi-cluster RBAC."""
         cm = getattr(app.state, "cluster_monitor_manager", None)
         reg = getattr(app.state, "cluster_registry", None)
         gr_mgr = getattr(app.state, "guardrail_profile_manager", None)
-        by_id: dict[str, dict[str, Any]] = {
-            "in-cluster-local": {
-                "id": "in-cluster-local",
-                "name": "Local In-Cluster Kubernetes",
-                "status": "Connected",
-            }
-        }
+        by_id: dict[str, dict[str, Any]] = {}
         if reg is not None and hasattr(reg, "list_clusters"):
             for c in reg.list_clusters(tid):
-                cid = str(c.get("id") or "in-cluster-local")
+                cid = str(c.get("id") or "")
+                if not cid:
+                    continue
                 by_id[cid] = {
                     "id": cid,
                     "name": str(c.get("name") or cid),
@@ -1617,7 +1621,8 @@ def register_smart_gpu_allocator_routes(
                 }
         if cm is not None and hasattr(cm, "list_ingested_cluster_ids"):
             for cid in cm.list_ingested_cluster_ids(tid):
-                by_id.setdefault(cid, {"id": cid, "name": cid, "status": "Connected"})
+                if cid:
+                    by_id.setdefault(cid, {"id": cid, "name": cid, "status": "Connected"})
         out: list[dict[str, Any]] = []
         for cid, info in by_id.items():
             if gr_mgr is not None and hasattr(gr_mgr, "check_cluster_access"):
@@ -1741,7 +1746,7 @@ def register_smart_gpu_allocator_routes(
                 gpus=int(req_gpus) if req_gpus is not None else 1,
                 gpu_sku=pref_sku_val,
                 duration_hours=float(body.get("duration_hours", 1.0)),
-                cluster_id=None if is_auto else (raw_cid or "in-cluster-local"),
+                cluster_id=None if is_auto else (raw_cid or _default_cluster_id(tid)),
                 cluster_action="submit",
                 estimated_microcredits=int(body.get("estimated_microcredits", 0)),
             )
@@ -1801,7 +1806,7 @@ def register_smart_gpu_allocator_routes(
                     team=str(body.get("team", "")),
                     auto_submit=bool(body.get("auto_submit", False)),
                     command=body.get("command"),
-                    cluster_id=raw_cid or "in-cluster-local",
+                    cluster_id=raw_cid or _default_cluster_id(tid),
                     allowed_skus=eff_allowed_skus,
                     **_parse_match_kwargs(body),
                 )

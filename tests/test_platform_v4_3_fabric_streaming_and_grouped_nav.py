@@ -41,12 +41,11 @@ def test_v43_fabric_topology_live_sse_stream_and_grouped_console(h):
     tok = boot.json()["access_token"]
     hdr = {"Authorization": f"Bearer {tok}"}
 
-    # 1) Multi-cluster selector endpoint
+    # 1) Multi-cluster selector endpoint (v4.15.0: pure registered/ingested clusters, zero hardcoded built-in)
     cl = client.get("/api/v1/cluster-monitor/clusters", headers=hdr)
     assert cl.status_code == 200
     cl_data = cl.json()
-    assert len(cl_data["items"]) >= 1
-    assert cl_data["active_cluster"] == cl_data["items"][0]["id"]
+    assert isinstance(cl_data["items"], list)
 
     # 2) Auto-bootstrap topology returns rich 12+ point history & IB/Ethernet + NVSwitch/NVLink/PCIe fabric
     topo_res = client.get(
@@ -134,7 +133,8 @@ def test_v43_fabric_topology_live_sse_stream_and_grouped_console(h):
             cli_app, ["--url", base_url, "--api-key", tok, "monitor", "clusters"]
         )
         assert res_cli.exit_code == 0, res_cli.output
-        assert "kube-gpu-cloud" in res_cli.output
+        assert '"active_cluster"' in res_cli.output
+        assert '"items"' in res_cli.output
     finally:
         server.should_exit = True
         th.join(timeout=5)

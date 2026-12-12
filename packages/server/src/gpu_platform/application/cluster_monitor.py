@@ -1491,8 +1491,10 @@ class ClusterMonitorManager:
 
     def list_ingested_cluster_ids(self, tenant_id: str) -> list[str]:
         rows = self._store.list(_NS_CLUSTER_STATE, tenant_id=tenant_id)
-        cids: list[str] = ["in-cluster-local"]
+        cids: list[str] = []
         for r in rows:
+            if not list(r.get("nodes") or []):
+                continue
             cid = self._normalize_cluster_id(r.get("cluster_id"))
             if cid not in cids:
                 cids.append(cid)
@@ -1703,10 +1705,14 @@ class ClusterMonitorManager:
                 {"tenant_id": tenant_id, "cluster_id": norm_cid, "points": pts[-240:]},
                 tenant_id=tenant_id,
             )
-            # Persist per-node & per-GPU time-series points for Grafana-style click-to-drill-down (v4.5.0)
+            # Persist per-node & per-GPU time-series points for Grafana-style click-to-drill-down (v4.5.0+)
             nodes_list: list[dict[str, Any]] = list(state.get("nodes") or [])  # type: ignore[call-overload]
             for n_rec in nodes_list:
-                n_key = f"{tenant_id}::{n_rec['node']}"
+                n_key = (
+                    f"{tenant_id}::{n_rec['node']}"
+                    if norm_cid == "in-cluster-local"
+                    else f"{tenant_id}::{norm_cid}::{n_rec['node']}"
+                )
                 nh = self._store.get(_NS_NODE_HISTORY, n_key) or {"points": []}
                 n_pts: list[dict[str, Any]] = list(nh.get("points") or [])
                 gpu_samples: list[dict[str, Any]] = []
@@ -1908,14 +1914,14 @@ class ClusterMonitorManager:
             "updated_at": state.get("updated_at"),
         }
 
-    def overview(self, tenant_id: str) -> dict[str, Any]:
-        return self._compute_overview(tenant_id, self.get_raw_state(tenant_id))
+    def overview(self, tenant_id: str, cluster_id: str | None = None) -> dict[str, Any]:
+        return self._compute_overview(tenant_id, self.get_raw_state(tenant_id, cluster_id=cluster_id))
 
-    def list_nodes(self, tenant_id: str) -> list[dict[str, Any]]:
-        return list(self.get_raw_state(tenant_id).get("nodes") or [])
+    def list_nodes(self, tenant_id: str, cluster_id: str | None = None) -> list[dict[str, Any]]:
+        return list(self.get_raw_state(tenant_id, cluster_id=cluster_id).get("nodes") or [])
 
-    def list_gpus(self, tenant_id: str) -> list[dict[str, Any]]:
-        nodes = self.list_nodes(tenant_id)
+    def list_gpus(self, tenant_id: str, cluster_id: str | None = None) -> list[dict[str, Any]]:
+        nodes = self.list_nodes(tenant_id, cluster_id=cluster_id)
         return [g for n in nodes for g in (n.get("gpus") or [])]
 
     def idle_gpu_radar(
@@ -1924,8 +1930,9 @@ class ClusterMonitorManager:
         *,
         max_sm_util_pct: float = 5.0,
         min_idle_minutes: float = 15.0,
+        cluster_id: str | None = None,
     ) -> dict[str, Any]:
-        gpus = self.list_gpus(tenant_id)
+        gpus = self.list_gpus(tenant_id, cluster_id=cluster_id)
         idle_items: list[dict[str, Any]] = []
         total_waste_uc_hr = 0
         for g in gpus:
@@ -1957,8 +1964,8 @@ class ClusterMonitorManager:
             "items": idle_items,
         }
 
-    def history(self, tenant_id: str) -> list[dict[str, Any]]:
-        rec = self._store.get(_NS_CLUSTER_HISTORY, tenant_id) or {}
+    def history(self, tenant_id: str, cluster_id: str | None = None) -> list[dict[str, Any]]:
+        rec = self._store.get(_NS_CLUSTER_HISTORY, self._state_key(tenant_id, cluster_id)) or {}
         return list(rec.get("points") or [])
 
     def node_history(
@@ -1968,14 +1975,20 @@ class ClusterMonitorManager:
         *,
         limit: int = 90,
         gpu_index: int | None = None,
+        cluster_id: str | None = None,
     ) -> dict[str, Any]:
         """Return recent Prometheus/Grafana-style per-server & per-GPU time-series history."""
-        n_key = f"{tenant_id}::{node_name}"
+        norm_cid = self._normalize_cluster_id(cluster_id)
+        n_key = (
+            f"{tenant_id}::{node_name}"
+            if norm_cid == "in-cluster-local"
+            else f"{tenant_id}::{norm_cid}::{node_name}"
+        )
         rec = self._store.get(_NS_NODE_HISTORY, n_key) or {}
         raw_pts: list[dict[str, Any]] = list(rec.get("points") or [])[-max(1, int(limit)) :]
 
         # Current live snapshot for this node (for hardware specs + fallback single point)
-        state = self.get_raw_state(tenant_id)
+        state = self.get_raw_state(tenant_id, cluster_id=cluster_id)
         cur_node = next(
             (n for n in (state.get("nodes") or []) if str(n.get("node", "")) == node_name),
             None,
@@ -2072,8 +2085,8 @@ class ClusterMonitorManager:
         rows.sort(key=lambda r: str(r.get("node", "")))
         return rows
 
-    def list_events(self, tenant_id: str) -> list[dict[str, Any]]:
-        return list(self.get_raw_state(tenant_id).get("events") or [])
+    def list_events(self, tenant_id: str, cluster_id: str | None = None) -> list[dict[str, Any]]:
+        return list(self.get_raw_state(tenant_id, cluster_id=cluster_id).get("events") or [])
 
     def list_alerts(self, tenant_id: str, *, status: str | None = None) -> list[dict[str, Any]]:
         rows = self._store.list(_NS_CLUSTER_ALERTS, tenant_id=tenant_id)
@@ -2100,11 +2113,14 @@ class ClusterMonitorManager:
         self,
         tenant_id: str,
         *,
+        cluster_id: str | None = None,
+        cluster_meta: dict[str, Any] | None = None,
         smart_allocator_manager=None,
         include_k8s_live: bool = False,
     ) -> dict[str, Any]:
         """Build hierarchical Cluster -> Zone/Rack -> Node -> GPU/MIG/Pod topology map."""
-        state = self.get_raw_state(tenant_id)
+        norm_cid = self._normalize_cluster_id(cluster_id)
+        state = self.get_raw_state(tenant_id, cluster_id=cluster_id)
         stored_nodes = [dict(n) for n in list(state.get("nodes") or [])]
         k8s_info: dict[str, Any] = {"in_cluster": False, "ok": False, "nodes_discovered": 0}
         stored_src = str(state.get("data_source") or ("telemetry_live" if stored_nodes else "empty"))
@@ -2112,7 +2128,7 @@ class ClusterMonitorManager:
 
         node_by_name: dict[str, dict[str, Any]] = {str(n["node"]): dict(n) for n in stored_nodes}
 
-        if include_k8s_live and stored_src != "simulated_demo":
+        if include_k8s_live and stored_src != "simulated_demo" and norm_cid == "in-cluster-local":
             polled = poll_in_cluster_k8s_nodes()
             k8s_info = {
                 "in_cluster": bool(polled.get("in_cluster", False)),
@@ -2143,11 +2159,16 @@ class ClusterMonitorManager:
                 if not node_by_name[n_name].get("nic_affinity") and p_rec.get("nic_affinity"):
                     node_by_name[n_name]["nic_affinity"] = p_rec["nic_affinity"]
 
-        # Merge active Smart GPU Allocator reservations onto exact (node, gpu_index) slots
+        # Merge active Smart GPU Allocator reservations onto exact (node, gpu_index) slots for this cluster
         active_allocs: list[dict[str, Any]] = []
         alloc_by_slot: dict[tuple[str, int], dict[str, Any]] = {}
         if smart_allocator_manager is not None and hasattr(smart_allocator_manager, "list_allocations"):
-            active_allocs = smart_allocator_manager.list_allocations(tenant_id, status="Active")
+            all_active = smart_allocator_manager.list_allocations(tenant_id, status="Active")
+            active_allocs = [
+                a
+                for a in all_active
+                if self._normalize_cluster_id(a.get("cluster_id")) == norm_cid
+            ]
             for a in active_allocs:
                 for p in list(a.get("placements") or []):
                     alloc_by_slot[(str(p.get("node", "")), int(p.get("gpu_index", 0)))] = a
@@ -2320,9 +2341,15 @@ class ClusterMonitorManager:
                 "updated_at": state.get("updated_at") or datetime.now(UTC).isoformat(),
             },
         )
+        cls_id = (cluster_meta or {}).get("id") or (cluster_id or "")
+        cls_name = (cluster_meta or {}).get("name") or (
+            str(cluster_id) if cluster_id else os.environ.get("GPU_PLATFORM_CLUSTER_NAME", "kube-gpu-cloud")
+        )
         return {
             "cluster": {
-                "name": os.environ.get("GPU_PLATFORM_CLUSTER_NAME", "kube-gpu-cloud"),
+                "id": cls_id,
+                "name": cls_name,
+                "server": (cluster_meta or {}).get("server", ""),
                 "source": source,
                 "is_simulated": source == "simulated_demo",
                 "synced_at": datetime.now(UTC).isoformat(),
@@ -2333,7 +2360,7 @@ class ClusterMonitorManager:
             "inter_node_links": inter_links,
             "zones": [zones_map[k] for k in sorted(zones_map.keys())],
             "k8s_sync": k8s_info,
-            "history": self.history(tenant_id)[-60:],
+            "history": self.history(tenant_id, cluster_id=cluster_id)[-60:],
         }
 
     def sample_live_tick(
@@ -2532,9 +2559,115 @@ def register_cluster_monitor_routes(
             polled["overview"] = ing["overview"]
         return polled
 
+    def _permitted_registered_clusters(tid: str, owner: str) -> list[dict[str, Any]]:
+        reg = getattr(app.state, "cluster_registry", None)
+        if reg is None or not hasattr(reg, "list_clusters"):
+            return []
+        items = list(reg.list_clusters(tid))
+        gr_mgr = getattr(app.state, "guardrail_profile_manager", None)
+        if gr_mgr is not None and hasattr(gr_mgr, "filter_allowed_clusters"):
+            items = gr_mgr.filter_allowed_clusters(
+                tenant_id=tid,
+                owner_id=owner,
+                clusters=items,
+                user_account_manager=getattr(app.state, "user_account_manager", None),
+                team_budget_cap_manager=getattr(app.state, "team_budget_cap_manager", None),
+            )
+        return items
+
+    def _resolve_cluster_context(
+        tid: str, owner: str, cluster_id: str | None
+    ) -> tuple[str | None, dict[str, Any] | None, dict[str, Any] | None, bool]:
+        """Resolve (effective_cluster_id, decrypted_kubeconfig_conn, public_meta, is_empty_registry)."""
+        reg = getattr(app.state, "cluster_registry", None)
+        all_reg = list(reg.list_clusters(tid)) if (reg is not None and hasattr(reg, "list_clusters")) else []
+        req = (cluster_id or "").strip()
+        if req:
+            meta = next((c for c in all_reg if str(c.get("id")) == req), None)
+            conn = (
+                reg.get_decrypted_connection(tid, req)
+                if (reg is not None and hasattr(reg, "get_decrypted_connection"))
+                else None
+            )
+            return req, conn, meta, (len(all_reg) == 0)
+        permitted = _permitted_registered_clusters(tid, owner)
+        if permitted:
+            chosen = next((c for c in permitted if c.get("is_default")), permitted[0])
+            cid = str(chosen["id"])
+            conn = (
+                reg.get_decrypted_connection(tid, cid)
+                if (reg is not None and hasattr(reg, "get_decrypted_connection"))
+                else None
+            )
+            return cid, conn, chosen, False
+        return None, None, None, (len(all_reg) == 0)
+
+    def _empty_topology_payload(window: str) -> dict[str, Any]:
+        return {
+            "empty_cluster_registry": True,
+            "cluster": {
+                "id": "",
+                "name": "No Cluster Registered",
+                "server": "",
+                "source": "no_cluster_registered",
+                "is_simulated": False,
+                "total_nodes": 0,
+                "ready_nodes": 0,
+                "cordoned_nodes": 0,
+                "quarantined_nodes": 0,
+                "rdma_nodes": 0,
+                "total_gpus": 0,
+                "allocated_gpus": 0,
+                "free_gpus": 0,
+                "healthy_gpus": 0,
+                "warning_gpus": 0,
+                "faulty_gpus": 0,
+                "total_vram_gib": 0.0,
+                "used_vram_gib": 0.0,
+                "vram_util_pct": 0.0,
+                "avg_sm_util_pct": 0.0,
+                "avg_temp_c": 0.0,
+                "total_power_watts": 0.0,
+                "total_power_kw": 0.0,
+                "ib_tx_gbps": 0.0,
+                "ib_rx_gbps": 0.0,
+                "eth_gbps": 0.0,
+                "nvlink_agg_gbps": 0.0,
+                "pending_queue_depth": 0,
+                "active_alerts_count": 0,
+                "active_smart_allocations": 0,
+            },
+            "fabric_switches": [],
+            "inter_node_links": [],
+            "zones": [],
+            "history": [],
+            "window": window,
+        }
+
+    def _check_cluster_read(tid: str, owner: str, cluster_id: str | None) -> JSONResponse | None:
+        if not cluster_id:
+            return None
+        gr_mgr = getattr(app.state, "guardrail_profile_manager", None)
+        if gr_mgr is None or not hasattr(gr_mgr, "check_cluster_access"):
+            return None
+        ok_cls, viol = gr_mgr.check_cluster_access(
+            tenant_id=tid,
+            owner_id=owner,
+            cluster_id=cluster_id,
+            action="read",
+            user_account_manager=getattr(app.state, "user_account_manager", None),
+            team_budget_cap_manager=getattr(app.state, "team_budget_cap_manager", None),
+        )
+        if not ok_cls and viol is not None:
+            return JSONResponse({"error": viol}, status_code=int(viol.get("status_code", 403)))
+        return None
+
     @app.get("/api/v1/cluster-monitor/overview", include_in_schema=False)
-    def cluster_monitor_overview_route(authorization: str | None = Header(default=None)):
-        tid, _owner = authenticate_actor_or_api_key(
+    def cluster_monitor_overview_route(
+        cluster_id: str | None = None,
+        authorization: str | None = Header(default=None),
+    ):
+        tid, owner = authenticate_actor_or_api_key(
             uow_factory,
             run,
             token_parser,
@@ -2542,11 +2675,18 @@ def register_cluster_monitor_routes(
             api_key_store=getattr(app.state, "api_key_store", None),
             required_scope="monitoring:read",
         )
-        return mgr.overview(tid)
+        eff_cid, _conn, _meta, _empty = _resolve_cluster_context(tid, owner, cluster_id)
+        denied = _check_cluster_read(tid, owner, eff_cid)
+        if denied is not None:
+            return denied
+        return mgr.overview(tid, cluster_id=eff_cid)
 
     @app.get("/api/v1/cluster-monitor/nodes", include_in_schema=False)
-    def cluster_monitor_nodes_route(authorization: str | None = Header(default=None)):
-        tid, _owner = authenticate_actor_or_api_key(
+    def cluster_monitor_nodes_route(
+        cluster_id: str | None = None,
+        authorization: str | None = Header(default=None),
+    ):
+        tid, owner = authenticate_actor_or_api_key(
             uow_factory,
             run,
             token_parser,
@@ -2554,11 +2694,18 @@ def register_cluster_monitor_routes(
             api_key_store=getattr(app.state, "api_key_store", None),
             required_scope="monitoring:read",
         )
-        return {"items": mgr.list_nodes(tid)}
+        eff_cid, _conn, _meta, _empty = _resolve_cluster_context(tid, owner, cluster_id)
+        denied = _check_cluster_read(tid, owner, eff_cid)
+        if denied is not None:
+            return denied
+        return {"items": mgr.list_nodes(tid, cluster_id=eff_cid), "cluster_id": eff_cid or ""}
 
     @app.get("/api/v1/cluster-monitor/gpus", include_in_schema=False)
-    def cluster_monitor_gpus_route(authorization: str | None = Header(default=None)):
-        tid, _owner = authenticate_actor_or_api_key(
+    def cluster_monitor_gpus_route(
+        cluster_id: str | None = None,
+        authorization: str | None = Header(default=None),
+    ):
+        tid, owner = authenticate_actor_or_api_key(
             uow_factory,
             run,
             token_parser,
@@ -2566,15 +2713,20 @@ def register_cluster_monitor_routes(
             api_key_store=getattr(app.state, "api_key_store", None),
             required_scope="monitoring:read",
         )
-        return {"items": mgr.list_gpus(tid)}
+        eff_cid, _conn, _meta, _empty = _resolve_cluster_context(tid, owner, cluster_id)
+        denied = _check_cluster_read(tid, owner, eff_cid)
+        if denied is not None:
+            return denied
+        return {"items": mgr.list_gpus(tid, cluster_id=eff_cid), "cluster_id": eff_cid or ""}
 
     @app.get("/api/v1/cluster-monitor/idle-radar", include_in_schema=False)
     def cluster_monitor_idle_radar_route(
         max_sm_util_pct: float = 5.0,
         min_idle_minutes: float = 15.0,
+        cluster_id: str | None = None,
         authorization: str | None = Header(default=None),
     ):
-        tid, _owner = authenticate_actor_or_api_key(
+        tid, owner = authenticate_actor_or_api_key(
             uow_factory,
             run,
             token_parser,
@@ -2582,13 +2734,23 @@ def register_cluster_monitor_routes(
             api_key_store=getattr(app.state, "api_key_store", None),
             required_scope="monitoring:read",
         )
+        eff_cid, _conn, _meta, _empty = _resolve_cluster_context(tid, owner, cluster_id)
+        denied = _check_cluster_read(tid, owner, eff_cid)
+        if denied is not None:
+            return denied
         return mgr.idle_gpu_radar(
-            tid, max_sm_util_pct=max_sm_util_pct, min_idle_minutes=min_idle_minutes
+            tid,
+            max_sm_util_pct=max_sm_util_pct,
+            min_idle_minutes=min_idle_minutes,
+            cluster_id=eff_cid,
         )
 
     @app.get("/api/v1/cluster-monitor/history", include_in_schema=False)
-    def cluster_monitor_history_route(authorization: str | None = Header(default=None)):
-        tid, _owner = authenticate_actor_or_api_key(
+    def cluster_monitor_history_route(
+        cluster_id: str | None = None,
+        authorization: str | None = Header(default=None),
+    ):
+        tid, owner = authenticate_actor_or_api_key(
             uow_factory,
             run,
             token_parser,
@@ -2596,11 +2758,18 @@ def register_cluster_monitor_routes(
             api_key_store=getattr(app.state, "api_key_store", None),
             required_scope="monitoring:read",
         )
-        return {"points": mgr.history(tid)}
+        eff_cid, _conn, _meta, _empty = _resolve_cluster_context(tid, owner, cluster_id)
+        denied = _check_cluster_read(tid, owner, eff_cid)
+        if denied is not None:
+            return denied
+        return {"points": mgr.history(tid, cluster_id=eff_cid), "cluster_id": eff_cid or ""}
 
     @app.get("/api/v1/cluster-monitor/events", include_in_schema=False)
-    def cluster_monitor_events_route(authorization: str | None = Header(default=None)):
-        tid, _owner = authenticate_actor_or_api_key(
+    def cluster_monitor_events_route(
+        cluster_id: str | None = None,
+        authorization: str | None = Header(default=None),
+    ):
+        tid, owner = authenticate_actor_or_api_key(
             uow_factory,
             run,
             token_parser,
@@ -2608,7 +2777,11 @@ def register_cluster_monitor_routes(
             api_key_store=getattr(app.state, "api_key_store", None),
             required_scope="monitoring:read",
         )
-        return {"items": mgr.list_events(tid)}
+        eff_cid, _conn, _meta, _empty = _resolve_cluster_context(tid, owner, cluster_id)
+        denied = _check_cluster_read(tid, owner, eff_cid)
+        if denied is not None:
+            return denied
+        return {"items": mgr.list_events(tid, cluster_id=eff_cid), "cluster_id": eff_cid or ""}
 
     @app.get("/api/v1/cluster-monitor/alerts", include_in_schema=False)
     def cluster_monitor_alerts_route(
@@ -2668,7 +2841,8 @@ def register_cluster_monitor_routes(
 
     @app.get("/api/v1/cluster-monitor/clusters", include_in_schema=False)
     def cluster_monitor_clusters_route(authorization: str | None = Header(default=None)):
-        tid, _owner = authenticate_actor_or_api_key(
+        """Return ONLY permitted Admin-registered clusters (zero hardcoded built-in local cluster)."""
+        tid, owner = authenticate_actor_or_api_key(
             uow_factory,
             run,
             token_parser,
@@ -2676,71 +2850,170 @@ def register_cluster_monitor_routes(
             api_key_store=getattr(app.state, "api_key_store", None),
             required_scope="monitoring:read",
         )
-        primary_name = os.environ.get("GPU_PLATFORM_CLUSTER_NAME", "kube-gpu-cloud")
-        ov = mgr.overview(tid)
-        items: list[dict[str, Any]] = [
-            {
-                "id": primary_name,
-                "name": primary_name,
-                "role": "Primary",
-                "region": os.environ.get("GPU_PLATFORM_REGION", "kr-seoul-1"),
-                "total_nodes": ov["total_nodes"],
-                "total_gpus": ov["total_gpus"],
-                "allocated_gpus": ov["allocated_gpus"],
-                "rdma_nodes": ov.get("rdma_nodes", 0),
-                "status": "Healthy" if ov["faulty_gpus"] == 0 else "Degraded",
-            }
-        ]
+        items: list[dict[str, Any]] = []
+        active_cid = ""
+        for rc in _permitted_registered_clusters(tid, owner):
+            cid = str(rc.get("id") or "")
+            if not cid:
+                continue
+            ov = mgr.overview(tid, cluster_id=cid)
+            tot_nodes = ov["total_nodes"] or int(rc.get("node_count") or 0)
+            tot_gpus = ov["total_gpus"] or int(rc.get("gpu_count") or 0)
+            items.append(
+                {
+                    "id": cid,
+                    "name": str(rc.get("name") or cid),
+                    "role": "Kubeconfig",
+                    "region": str(rc.get("context") or "default"),
+                    "server": str(rc.get("server") or ""),
+                    "is_default": bool(rc.get("is_default", False)),
+                    "total_nodes": tot_nodes,
+                    "total_gpus": tot_gpus,
+                    "allocated_gpus": ov["allocated_gpus"],
+                    "free_gpus": max(0, tot_gpus - ov["allocated_gpus"]),
+                    "rdma_nodes": ov.get("rdma_nodes", 0),
+                    "status": str(rc.get("status") or "Registered"),
+                    "last_error": rc.get("last_error"),
+                }
+            )
+            if rc.get("is_default") and not active_cid:
+                active_cid = cid
+
+        # Include explicitly ingested snapshot clusters (e.g. API simulation / unit tests) if non-empty,
+        # never resurrecting legacy 'in-cluster-local' when Admin has registered clusters!
+        has_registered = len(items) > 0
+        for cid in mgr.list_ingested_cluster_ids(tid):
+            if cid == "in-cluster-local" and has_registered:
+                continue
+            if cid and all(x["id"] != cid for x in items):
+                if _check_cluster_read(tid, owner, cid) is not None:
+                    continue
+                ov = mgr.overview(tid, cluster_id=cid)
+                items.append(
+                    {
+                        "id": cid,
+                        "name": cid,
+                        "role": "Ingested",
+                        "region": "snapshot",
+                        "server": "snapshot://ingested",
+                        "is_default": False,
+                        "total_nodes": ov["total_nodes"],
+                        "total_gpus": ov["total_gpus"],
+                        "allocated_gpus": ov["allocated_gpus"],
+                        "free_gpus": ov["free_gpus"],
+                        "rdma_nodes": ov.get("rdma_nodes", 0),
+                        "status": "Healthy" if ov["faulty_gpus"] == 0 else "Degraded",
+                    }
+                )
+
         fed = getattr(app.state, "multi_cluster_federation_manager", None)
         if fed is not None and hasattr(fed, "list_clusters"):
             for fc in fed.list_clusters(tid):
                 cid = str(fc.get("name") or fc.get("id") or "")
-                if cid and cid != primary_name:
+                if cid and all(x["id"] != cid for x in items):
                     items.append(
                         {
                             "id": cid,
                             "name": cid,
                             "role": "Federated",
                             "region": str(fc.get("region") or "remote"),
+                            "is_default": False,
                             "total_nodes": int(fc.get("nodes", 1)),
                             "total_gpus": int(fc.get("available_gpus", 0)),
                             "allocated_gpus": 0,
+                            "free_gpus": int(fc.get("available_gpus", 0)),
                             "rdma_nodes": 0,
                             "status": str(fc.get("status") or "Healthy"),
                         }
                     )
-        reg = getattr(app.state, "cluster_registry", None)
-        if reg is not None and hasattr(reg, "list_clusters"):
-            for rc in reg.list_clusters(tid):
-                if rc.get("is_builtin"):
-                    continue
-                cid = str(rc.get("id") or "")
-                if cid and all(x["id"] != cid for x in items):
-                    items.append(
+        if not active_cid and items:
+            active_cid = str(items[0]["id"])
+        return {"items": items, "active_cluster": active_cid}
+
+    def _poll_and_cache_registered_topology(
+        tid: str,
+        cid: str,
+        remote_conn: dict[str, Any],
+        reg_meta: dict[str, Any] | None,
+        *,
+        window: str,
+    ) -> dict[str, Any]:
+        from gpu_platform.application.cluster_registry import poll_remote_cluster_topology
+
+        win_limits = {"5m": 20, "15m": 45, "1h": 90, "6h": 120, "24h": 240}
+        lim = win_limits.get(window.strip().lower(), 60)
+        polled = poll_remote_cluster_topology(remote_conn)
+        if polled.get("unreachable"):
+            polled["window"] = window
+            polled.setdefault("fabric_switches", [])
+            polled.setdefault("inter_node_links", [])
+            return polled
+
+        meta = dict(
+            reg_meta
+            or {"id": cid, "name": remote_conn.get("name") or cid, "server": remote_conn.get("server") or ""}
+        )
+        if polled.get("_local_enriched_nodes"):
+            live_src = "kubeconfig_dcgm_live" if polled.get("_local_dcgm_live") else "kubeconfig_k8s_live"
+            mgr.ingest_snapshot(
+                tenant_id=tid,
+                cluster_id=cid,
+                nodes=polled["_local_enriched_nodes"],
+                data_source=live_src,
+                metrics_registry=metrics_registry,
+                notification_manager=getattr(app.state, "notification_preference_manager", None),
+            )
+        else:
+            flat_nodes: list[dict[str, Any]] = []
+            for z in list(polled.get("zones") or []):
+                for n in list(z.get("nodes") or []):
+                    flat_nodes.append(
                         {
-                            "id": cid,
-                            "name": str(rc.get("name") or cid),
-                            "role": "Kubeconfig",
-                            "region": str(rc.get("context") or "external"),
-                            "server": str(rc.get("server") or ""),
-                            "total_nodes": int(rc.get("node_count") or 0),
-                            "total_gpus": int(rc.get("gpu_count") or 0),
-                            "allocated_gpus": 0,
-                            "rdma_nodes": 0,
-                            "status": str(rc.get("status") or "Registered"),
+                            "node": n.get("node"),
+                            "zone": n.get("zone") or z.get("zone") or "default-zone",
+                            "rack": n.get("rack") or "rack-01",
+                            "ready": n.get("status") == "Ready",
+                            "internal_ip": n.get("ip") or "",
+                            "k8s_version": n.get("kubelet_version") or "",
+                            "cpu_cores": float(n.get("cpu_cores") or 0.0),
+                            "memory_gib": float(n.get("ram_gib") or 0.0),
+                            "cpu_util_pct": float(n.get("cpu_util_pct") or 0.0),
+                            "ram_util_pct": float(n.get("ram_util_pct") or 0.0),
+                            "disk_pressure": bool(n.get("disk_pressure", False)),
+                            "pods": list(n.get("running_pods") or []),
+                            "gpus": list(n.get("gpus") or []),
                         }
                     )
-        return {"items": items, "active_cluster": primary_name}
+            if flat_nodes:
+                mgr.ingest_snapshot(
+                    tenant_id=tid,
+                    cluster_id=cid,
+                    nodes=flat_nodes,
+                    data_source="kubeconfig_remote_live",
+                    metrics_registry=metrics_registry,
+                    notification_manager=getattr(app.state, "notification_preference_manager", None),
+                )
+        topo = mgr.build_topology(
+            tid,
+            cluster_id=cid,
+            cluster_meta=meta,
+            smart_allocator_manager=getattr(app.state, "smart_gpu_allocator_manager", None),
+            include_k8s_live=False,
+        )
+        topo["history"] = mgr.history(tid, cluster_id=cid)[-lim:]
+        topo["window"] = window
+        return topo
 
     @app.get("/api/v1/cluster-monitor/stream/telemetry", include_in_schema=False)
     async def cluster_monitor_stream_telemetry_route(
         interval_s: float = 3.0,
         max_events: int = 120,
-        auto_bootstrap: bool = True,
+        auto_bootstrap: bool = False,
         live_tick: bool = True,
+        cluster_id: str | None = None,
         authorization: str | None = Header(default=None),
     ):
-        tid, _owner = authenticate_actor_or_api_key(
+        tid, owner = authenticate_actor_or_api_key(
             uow_factory,
             run,
             token_parser,
@@ -2748,22 +3021,36 @@ def register_cluster_monitor_routes(
             api_key_store=getattr(app.state, "api_key_store", None),
             required_scope="monitoring:read",
         )
+        eff_cid, remote_conn, reg_meta, empty_reg = _resolve_cluster_context(tid, owner, cluster_id)
+        denied = _check_cluster_read(tid, owner, eff_cid or cluster_id)
+        if denied is not None:
+            return denied
         interval = max(1.0, min(30.0, float(interval_s)))
         limit = max(1, min(300, int(max_events)))
 
         async def _event_gen():
             for seq in range(1, limit + 1):
-                if live_tick:
-                    mgr.sample_live_tick(
-                        tid,
-                        auto_bootstrap=(auto_bootstrap and seq == 1),
-                        metrics_registry=metrics_registry,
+                if remote_conn is not None and eff_cid is not None:
+                    topo = _poll_and_cache_registered_topology(
+                        tid, eff_cid, remote_conn, reg_meta, window="15m"
                     )
-                topo = mgr.build_topology(
-                    tid,
-                    smart_allocator_manager=getattr(app.state, "smart_gpu_allocator_manager", None),
-                    include_k8s_live=(seq == 1),
-                )
+                elif empty_reg and not mgr.list_nodes(tid, cluster_id=eff_cid) and not auto_bootstrap:
+                    topo = _empty_topology_payload("15m")
+                else:
+                    if live_tick:
+                        mgr.sample_live_tick(
+                            tid,
+                            auto_bootstrap=(auto_bootstrap and seq == 1),
+                            prefer_k8s_live=False,
+                            metrics_registry=metrics_registry,
+                        )
+                    topo = mgr.build_topology(
+                        tid,
+                        cluster_id=eff_cid,
+                        cluster_meta=reg_meta,
+                        smart_allocator_manager=getattr(app.state, "smart_gpu_allocator_manager", None),
+                        include_k8s_live=False,
+                    )
                 hist = topo.get("history") or []
                 latest_pt = hist[-1] if hist else None
                 payload = {
@@ -2772,9 +3059,9 @@ def register_cluster_monitor_routes(
                     "cluster": topo["cluster"],
                     "point": latest_pt,
                     "history": hist[-60:] if seq == 1 else None,
-                    "fabric_switches": topo["fabric_switches"],
-                    "inter_node_links": topo["inter_node_links"],
-                    "zones": topo["zones"],
+                    "fabric_switches": topo.get("fabric_switches") or [],
+                    "inter_node_links": topo.get("inter_node_links") or [],
+                    "zones": topo.get("zones") or [],
                 }
                 yield f"data: {json.dumps(payload, separators=(',', ':'))}\n\n"
                 if seq < limit:
@@ -2785,31 +3072,6 @@ def register_cluster_monitor_routes(
             media_type="text/event-stream",
             headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
         )
-
-    def _check_cluster_read(tid: str, owner: str, cluster_id: str | None) -> JSONResponse | None:
-        gr_mgr = getattr(app.state, "guardrail_profile_manager", None)
-        if gr_mgr is None or not hasattr(gr_mgr, "check_cluster_access"):
-            return None
-        ok_cls, viol = gr_mgr.check_cluster_access(
-            tenant_id=tid,
-            owner_id=owner,
-            cluster_id=cluster_id,
-            action="read",
-            user_account_manager=getattr(app.state, "user_account_manager", None),
-            team_budget_cap_manager=getattr(app.state, "team_budget_cap_manager", None),
-        )
-        if not ok_cls and viol is not None:
-            return JSONResponse({"error": viol}, status_code=int(viol.get("status_code", 403)))
-        return None
-
-    def _resolve_remote_conn(tid: str, cluster_id: str | None) -> dict[str, Any] | None:
-        cid = (cluster_id or "").strip()
-        if not cid or cid in {"in-cluster-local", os.environ.get("GPU_PLATFORM_CLUSTER_NAME", "kube-gpu-cloud")}:
-            return None
-        reg = getattr(app.state, "cluster_registry", None)
-        if reg is None or not hasattr(reg, "get_decrypted_connection"):
-            return None
-        return reg.get_decrypted_connection(tid, cid)
 
     @app.get("/api/v1/cluster-monitor/topology", include_in_schema=False)
     def cluster_monitor_topology_route(
@@ -2827,26 +3089,35 @@ def register_cluster_monitor_routes(
             api_key_store=getattr(app.state, "api_key_store", None),
             required_scope="monitoring:read",
         )
-        denied = _check_cluster_read(tid, owner, cluster_id)
+        eff_cid, remote_conn, reg_meta, empty_reg = _resolve_cluster_context(tid, owner, cluster_id)
+        denied = _check_cluster_read(tid, owner, eff_cid or cluster_id)
         if denied is not None:
             return denied
-        remote_conn = _resolve_remote_conn(tid, cluster_id)
-        if remote_conn is not None:
-            from gpu_platform.application.cluster_registry import poll_remote_cluster_topology
-
-            topo = poll_remote_cluster_topology(remote_conn)
-            topo["window"] = window
-            return topo
-        if auto_bootstrap and not mgr.list_nodes(tid):
-            mgr.sample_live_tick(tid, auto_bootstrap=True, metrics_registry=metrics_registry)
+        if remote_conn is not None and eff_cid is not None:
+            return _poll_and_cache_registered_topology(
+                tid, eff_cid, remote_conn, reg_meta, window=window
+            )
+        win_limits = {"5m": 20, "15m": 45, "1h": 90, "6h": 120, "24h": 240}
+        lim = win_limits.get(window.strip().lower(), 60)
+        has_ingested = bool(mgr.list_nodes(tid, cluster_id=eff_cid))
+        if empty_reg and not has_ingested:
+            if auto_bootstrap and not include_k8s:
+                mgr.sample_live_tick(
+                    tid,
+                    auto_bootstrap=True,
+                    prefer_k8s_live=False,
+                    metrics_registry=metrics_registry,
+                )
+            else:
+                return _empty_topology_payload(window)
         topo = mgr.build_topology(
             tid,
+            cluster_id=eff_cid,
+            cluster_meta=reg_meta,
             smart_allocator_manager=getattr(app.state, "smart_gpu_allocator_manager", None),
-            include_k8s_live=include_k8s,
+            include_k8s_live=False,
         )
-        win_limits = {"5m": 20, "15m": 45, "1h": 90, "6h": 120}
-        lim = win_limits.get(window.strip().lower(), 60)
-        topo["history"] = mgr.history(tid)[-lim:]
+        topo["history"] = mgr.history(tid, cluster_id=eff_cid)[-lim:]
         topo["window"] = window
         return topo
 
@@ -2924,9 +3195,10 @@ def register_cluster_monitor_routes(
         node_name: str,
         window: str = "1h",
         gpu_index: int | None = None,
+        cluster_id: str | None = None,
         authorization: str | None = Header(default=None),
     ):
-        tid, _owner = authenticate_actor_or_api_key(
+        tid, owner = authenticate_actor_or_api_key(
             uow_factory,
             run,
             token_parser,
@@ -2934,9 +3206,13 @@ def register_cluster_monitor_routes(
             api_key_store=getattr(app.state, "api_key_store", None),
             required_scope="monitoring:read",
         )
+        eff_cid, _conn, _meta, _empty = _resolve_cluster_context(tid, owner, cluster_id)
+        denied = _check_cluster_read(tid, owner, eff_cid)
+        if denied is not None:
+            return denied
         win_limits = {"15m": 30, "1h": 90, "6h": 180, "24h": 240}
         lim = win_limits.get(window.strip().lower(), 90)
-        return mgr.node_history(tid, node_name, limit=lim, gpu_index=gpu_index)
+        return mgr.node_history(tid, node_name, limit=lim, gpu_index=gpu_index, cluster_id=eff_cid)
 
     @app.post("/api/v1/cluster-monitor/nodes/probe", include_in_schema=False)
     async def cluster_monitor_save_node_probe_route(
@@ -2990,14 +3266,21 @@ def register_cluster_monitor_routes(
             api_key_store=getattr(app.state, "api_key_store", None),
             required_scope="monitoring:read",
         )
-        denied = _check_cluster_read(tid, owner, cluster_id)
+        eff_cid, remote_conn, _meta, empty_reg = _resolve_cluster_context(tid, owner, cluster_id)
+        denied = _check_cluster_read(tid, owner, eff_cid or cluster_id)
         if denied is not None:
             return denied
-        remote_conn = _resolve_remote_conn(tid, cluster_id)
         if remote_conn is not None:
             from gpu_platform.application.cluster_registry import poll_remote_cluster_services
 
             inv = poll_remote_cluster_services(remote_conn)
+        elif empty_reg:
+            from gpu_platform.application.cluster_services_storage import build_services_inventory
+
+            inv = build_services_inventory(
+                pods=[], services=[], deployments=[], statefulsets=[], daemonsets=[], source="no_cluster_registered"
+            )
+            inv["empty_cluster_registry"] = True
         else:
             from gpu_platform.application.cluster_services_storage import poll_in_cluster_services
 
@@ -3035,14 +3318,22 @@ def register_cluster_monitor_routes(
             api_key_store=getattr(app.state, "api_key_store", None),
             required_scope="monitoring:read",
         )
-        denied = _check_cluster_read(tid, owner, cluster_id)
+        eff_cid, remote_conn, _meta, empty_reg = _resolve_cluster_context(tid, owner, cluster_id)
+        denied = _check_cluster_read(tid, owner, eff_cid or cluster_id)
         if denied is not None:
             return denied
-        remote_conn = _resolve_remote_conn(tid, cluster_id)
         if remote_conn is not None:
             from gpu_platform.application.cluster_registry import poll_remote_cluster_storage
 
             return poll_remote_cluster_storage(remote_conn)
+        if empty_reg:
+            from gpu_platform.application.cluster_services_storage import build_storage_inventory
+
+            inv = build_storage_inventory(
+                longhorn_nodes=[], pvcs=[], pvs=[], storage_classes=[], k8s_nodes=[], source="no_cluster_registered"
+            )
+            inv["empty_cluster_registry"] = True
+            return inv
         from gpu_platform.application.cluster_services_storage import poll_in_cluster_storage
 
         return poll_in_cluster_storage()
@@ -3064,10 +3355,10 @@ def register_cluster_monitor_routes(
             api_key_store=getattr(app.state, "api_key_store", None),
             required_scope="monitoring:read",
         )
-        denied = _check_cluster_read(tid, owner, cluster_id)
+        eff_cid, remote_conn, _meta, empty_reg = _resolve_cluster_context(tid, owner, cluster_id)
+        denied = _check_cluster_read(tid, owner, eff_cid or cluster_id)
         if denied is not None:
             return denied
-        remote_conn = _resolve_remote_conn(tid, cluster_id)
         try:
             if remote_conn is not None:
                 from gpu_platform.application.cluster_registry import poll_remote_cluster_pod_logs
@@ -3078,6 +3369,17 @@ def register_cluster_monitor_routes(
                     pod_name=pod_name,
                     container=container,
                     tail_lines=tail_lines,
+                )
+            if empty_reg:
+                return JSONResponse(
+                    {
+                        "ok": False,
+                        "empty_cluster_registry": True,
+                        "error": "No Kubernetes cluster registered. Register a cluster via kubeconfig first.",
+                        "logs": "",
+                        "line_count": 0,
+                    },
+                    status_code=400,
                 )
             from gpu_platform.application.cluster_services_storage import poll_in_cluster_pod_logs
 

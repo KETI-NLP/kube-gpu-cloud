@@ -514,22 +514,97 @@ def _remote_get_or_error(
 _UNREACHABLE_HINT = (
     "Verify remote Kubernetes API reachability (firewall/subnet) and API pod Egress NetworkPolicy (TCP 443/6443)."
 )
+_LOOPBACK_HINT = (
+    "Detected loopback address (127.0.0.1/localhost) in kubeconfig server URL. "
+    "Inside a Kubernetes Pod, 127.0.0.1 points to the Pod itself — replace it with the cluster's routable node/VIP IP "
+    "(e.g. https://<node-ip>:6443) and verify Egress NetworkPolicy (TCP 443/6443)."
+)
+_LOCAL_KUBE_SYSTEM_UID_CACHE: dict[str, Any] = {"uid": None, "checked": False}
+
+
+def _get_in_cluster_kube_system_uid() -> str | None:
+    if _LOCAL_KUBE_SYSTEM_UID_CACHE["checked"]:
+        val = _LOCAL_KUBE_SYSTEM_UID_CACHE["uid"]
+        return str(val) if val else None
+    _LOCAL_KUBE_SYSTEM_UID_CACHE["checked"] = True
+    try:
+        host = os.environ.get("KUBERNETES_SERVICE_HOST", "").strip()
+        port = os.environ.get("KUBERNETES_SERVICE_PORT", "443").strip()
+        tok_path = Path("/var/run/secrets/kubernetes.io/serviceaccount/token")
+        ca_path = Path("/var/run/secrets/kubernetes.io/serviceaccount/ca.crt")
+        if not host or not tok_path.exists():
+            return None
+        token = tok_path.read_text(encoding="utf-8").strip()
+        ctx = ssl.create_default_context(cafile=str(ca_path)) if ca_path.exists() else ssl._create_unverified_context()
+        req = urllib.request.Request(
+            f"https://{host}:{port}/api/v1/namespaces/kube-system",
+            headers={"Authorization": f"Bearer {token}", "Accept": "application/json"},
+        )
+        with urllib.request.urlopen(req, context=ctx, timeout=2.0) as resp:
+            doc = json.loads(resp.read().decode("utf-8"))
+            uid = str((doc.get("metadata") or {}).get("uid") or "").strip() or None
+            _LOCAL_KUBE_SYSTEM_UID_CACHE["uid"] = uid
+            return uid
+    except Exception:
+        return None
+
+
+def _parse_k8s_cpu_cores(raw: Any) -> float:
+    s = str(raw or "").strip()
+    if not s:
+        return 0.0
+    try:
+        if s.endswith("n"):
+            return float(s[:-1]) / 1e9
+        if s.endswith("u"):
+            return float(s[:-1]) / 1e6
+        if s.endswith("m"):
+            return float(s[:-1]) / 1000.0
+        return float(s)
+    except Exception:
+        return 0.0
+
+
+def _parse_k8s_mem_gib(raw: Any) -> float:
+    s = str(raw or "").strip()
+    if not s:
+        return 0.0
+    try:
+        if s.endswith("Ki"):
+            return float(s[:-2]) / (1024.0 * 1024.0)
+        if s.endswith("Mi"):
+            return float(s[:-2]) / 1024.0
+        if s.endswith("Gi"):
+            return float(s[:-2])
+        if s.endswith("Ti"):
+            return float(s[:-2]) * 1024.0
+        if s.endswith("K"):
+            return float(s[:-1]) / 1e6
+        if s.endswith("M"):
+            return float(s[:-1]) / 1e3
+        if s.endswith("G"):
+            return float(s[:-1])
+        return float(s) / (1024.0**3)
+    except Exception:
+        return 0.0
 
 
 def poll_remote_cluster_topology(conn: dict[str, Any], *, timeout: float = 3.5) -> dict[str, Any]:
     """Poll real Nodes, DRA ResourceSlices, Metrics-Server & Pods from a registered kubeconfig cluster (fail-fast)."""
     nodes_doc, err = _remote_get_or_error(conn, "/api/v1/nodes", timeout=timeout)
+    srv = str(conn.get("server") or "")
+    hint = _LOOPBACK_HINT if ("127.0.0.1" in srv or "localhost" in srv) else _UNREACHABLE_HINT
     if err is not None:
         return {
             "cluster": {
                 "id": conn.get("id"),
                 "name": conn.get("name") or conn.get("context") or "remote-cluster",
-                "server": conn.get("server"),
+                "server": srv,
                 "source": "kubeconfig_remote_unreachable",
                 "is_simulated": False,
                 "unreachable": True,
                 "error": err,
-                "hint": _UNREACHABLE_HINT,
+                "hint": hint,
                 "total_nodes": 0,
                 "ready_nodes": 0,
                 "total_gpus": 0,
@@ -546,12 +621,40 @@ def poll_remote_cluster_topology(conn: dict[str, Any], *, timeout: float = 3.5) 
             },
             "unreachable": True,
             "error": err,
-            "hint": _UNREACHABLE_HINT,
+            "hint": hint,
             "zones": [],
-            "fabric": {"inter_node": "Unreachable Remote Cluster", "rdma_nodes": 0, "switches": []},
+            "fabric": {"inter_node": "Unreachable Registered Cluster", "rdma_nodes": 0, "switches": []},
             "history": [],
             "fetched_at": _now_iso(),
         }
+
+    # If this registered kubeconfig points to the same Kubernetes cluster where DCGM & node probes live,
+    # seamlessly enrich with full live DRA + DCGM + hardware probe telemetry!
+    local_uid = _get_in_cluster_kube_system_uid()
+    if local_uid:
+        ks_doc = _safe_remote_get(conn, "/api/v1/namespaces/kube-system", timeout=min(timeout, 2.0))
+        remote_uid = str((ks_doc.get("metadata") or {}).get("uid") or "").strip()
+        if remote_uid and remote_uid == local_uid:
+            try:
+                from gpu_platform.application.cluster_monitor import poll_in_cluster_k8s_nodes
+
+                live_res = poll_in_cluster_k8s_nodes()
+                if live_res.get("ok") and live_res.get("nodes"):
+                    return {
+                        "_local_enriched_nodes": live_res["nodes"],
+                        "_local_dcgm_live": bool(live_res.get("dcgm_live")),
+                        "cluster": {
+                            "id": conn.get("id"),
+                            "name": conn.get("name") or conn.get("context") or "registered-cluster",
+                            "server": srv,
+                            "source": "kubeconfig_dcgm_live" if live_res.get("dcgm_live") else "kubeconfig_k8s_live",
+                            "is_simulated": False,
+                        },
+                        "fetched_at": _now_iso(),
+                    }
+            except Exception:
+                pass
+
     slices_doc = _safe_remote_get(conn, "/apis/resource.k8s.io/v1/resourceslices", timeout=timeout)
     metrics_doc = _safe_remote_get(conn, "/apis/metrics.k8s.io/v1beta1/nodes", timeout=timeout)
     pods_doc = _safe_remote_get(conn, "/api/v1/pods", timeout=timeout)
@@ -586,27 +689,47 @@ def poll_remote_cluster_topology(conn: dict[str, Any], *, timeout: float = 3.5) 
                     vram_gib = round(float(ms) / (1024.0**3), 1)
             except Exception:
                 vram_gib = 0.0
+            vram_val = vram_gib or 24.0
             dra_by_node.setdefault(nname, []).append(
                 {
+                    "node": nname,
                     "gpu_index": len(dra_by_node.get(nname, [])),
                     "gpu_sku": prod.replace(" ", "-"),
-                    "total_vram_gib": vram_gib or 24.0,
+                    "total_vram_gib": vram_val,
+                    "vram_total_gib": vram_val,
                     "used_vram_gib": 0.0,
+                    "vram_used_gib": 0.0,
                     "sm_util_pct": 0.0,
                     "temp_c": 0.0,
                     "power_watts": 0.0,
+                    "power_w": 0.0,
                     "status": "IdleFree",
+                    "health_state": "IdleFree",
                     "allocated": False,
+                    "pod_name": "",
                     "workload": None,
                 }
             )
 
     pods_by_node: dict[str, list[str]] = {}
+    gpu_pods_by_node: dict[str, list[str]] = {}
     for p in pods_doc.get("items") or []:
-        nname = str((p.get("spec") or {}).get("nodeName") or "")
+        spec = p.get("spec") or {}
+        nname = str(spec.get("nodeName") or "")
         pname = str((p.get("metadata") or {}).get("name") or "")
         if nname and pname and str((p.get("status") or {}).get("phase") or "") == "Running":
             pods_by_node.setdefault(nname, []).append(pname)
+            has_gpu_req = bool(spec.get("resourceClaims"))
+            if not has_gpu_req:
+                for c_spec in spec.get("containers") or []:
+                    res = c_spec.get("resources") or {}
+                    lim = res.get("limits") or {}
+                    req = res.get("requests") or {}
+                    if int(str(lim.get("nvidia.com/gpu") or req.get("nvidia.com/gpu") or "0") or 0) > 0:
+                        has_gpu_req = True
+                        break
+            if has_gpu_req:
+                gpu_pods_by_node.setdefault(nname, []).append(pname)
 
     zones_map: dict[str, list[dict[str, Any]]] = {}
     total_nodes = 0
@@ -620,7 +743,7 @@ def poll_remote_cluster_topology(conn: dict[str, Any], *, timeout: float = 3.5) 
         meta = n.get("metadata") or {}
         labels = meta.get("labels") or {}
         nname = str(meta.get("name") or f"node-{total_nodes}")
-        zone = str(labels.get("topology.kubernetes.io/zone") or "remote-zone")
+        zone = str(labels.get("topology.kubernetes.io/zone") or "default-zone")
         status_obj = n.get("status") or {}
         conds = {c.get("type"): c.get("status") for c in (status_obj.get("conditions") or [])}
         is_ready = conds.get("Ready") == "True"
@@ -631,48 +754,70 @@ def poll_remote_cluster_topology(conn: dict[str, Any], *, timeout: float = 3.5) 
         if not n_gpus:
             classic_cnt = int(str(cap.get("nvidia.com/gpu") or "0") or 0)
             sku_lbl = str(labels.get("nvidia.com/gpu.product") or "NVIDIA-GPU")
+            vram_est = 80.0 if ("H100" in sku_lbl or "A100" in sku_lbl) else 24.0
             for idx in range(classic_cnt):
                 n_gpus.append(
                     {
+                        "node": nname,
                         "gpu_index": idx,
                         "gpu_sku": sku_lbl,
-                        "total_vram_gib": 80.0 if "H100" in sku_lbl or "A100" in sku_lbl else 24.0,
+                        "total_vram_gib": vram_est,
+                        "vram_total_gib": vram_est,
                         "used_vram_gib": 0.0,
+                        "vram_used_gib": 0.0,
                         "sm_util_pct": 0.0,
                         "temp_c": 0.0,
                         "power_watts": 0.0,
+                        "power_w": 0.0,
                         "status": "IdleFree",
+                        "health_state": "IdleFree",
                         "allocated": False,
+                        "pod_name": "",
                         "workload": None,
                     }
                 )
+        node_gpu_pods = list(gpu_pods_by_node.get(nname, []))
+        for idx, g_item in enumerate(n_gpus):
+            if idx < len(node_gpu_pods):
+                g_item["allocated"] = True
+                g_item["pod_name"] = node_gpu_pods[idx]
+                g_item["workload"] = node_gpu_pods[idx]
+                g_item["status"] = "Healthy"
+                g_item["health_state"] = "Healthy"
+                allocated_gpus += 1
         total_gpus += len(n_gpus)
-        total_vram += sum(float(g.get("total_vram_gib", 0.0)) for g in n_gpus)
+        total_vram += sum(float(g.get("vram_total_gib", 0.0)) for g in n_gpus)
         ip = ""
         for addr in status_obj.get("addresses") or []:
             if addr.get("type") == "InternalIP":
                 ip = str(addr.get("address") or "")
                 break
         node_info = status_obj.get("nodeInfo") or {}
+        cpu_cap = max(0.0, _parse_k8s_cpu_cores(cap.get("cpu")))
+        ram_cap = round(max(0.0, _parse_k8s_mem_gib(cap.get("memory"))), 1)
+        m_usage = metrics_by_node.get(nname) or {}
+        cpu_used = _parse_k8s_cpu_cores(m_usage.get("cpu"))
+        ram_used = _parse_k8s_mem_gib(m_usage.get("memory"))
+        cpu_pct = round(min(100.0, (cpu_used / cpu_cap) * 100.0), 1) if cpu_cap > 0 else 0.0
+        ram_pct = round(min(100.0, (ram_used / ram_cap) * 100.0), 1) if ram_cap > 0 else 0.0
         zones_map.setdefault(zone, []).append(
             {
                 "node": nname,
                 "zone": zone,
-                "rack": str(labels.get("topology.kubernetes.io/rack") or "remote"),
+                "rack": str(labels.get("topology.kubernetes.io/rack") or "rack-01"),
                 "status": "Ready" if is_ready else "NotReady",
                 "ip": ip,
                 "kubelet_version": str(node_info.get("kubeletVersion") or ""),
                 "arch": str(node_info.get("architecture") or ""),
-                "cpu_cores": int(str(cap.get("cpu") or "0").rstrip("m") or 0),
-                "cpu_util_pct": 0.0,
-                "ram_gib": round(float(str(cap.get("memory") or "0Ki").rstrip("Ki") or 0) / (1024 * 1024), 1)
-                if str(cap.get("memory") or "").endswith("Ki")
-                else 0.0,
-                "ram_util_pct": 0.0,
+                "cpu_cores": int(round(cpu_cap)),
+                "cpu_util_pct": cpu_pct,
+                "ram_gib": ram_cap,
+                "ram_util_pct": ram_pct,
+                "disk_pressure": conds.get("DiskPressure") == "True",
                 "gpus": n_gpus,
                 "running_pods": pods_by_node.get(nname, [])[:12],
                 "interconnect": {
-                    "type": "Ethernet (Remote Kubeconfig)",
+                    "type": "Ethernet (Kubeconfig)",
                     "rdma_enabled": False,
                     "bandwidth_gbps": 0.0,
                     "probe_observed": False,
@@ -948,13 +1093,34 @@ class ClusterRegistryManager:
         }
 
     def list_clusters(self, tenant_id: str) -> list[dict[str, Any]]:
+        """Return ONLY Admin-registered kubeconfig clusters (v4.15.0: zero hardcoded built-in cluster)."""
         rows = self._store.list(_NS_CLUSTERS, tenant_id=tenant_id)
         custom = [self._public_record(r) for r in rows]
         custom.sort(key=lambda x: (not x["is_default"], str(x["name"]).lower()))
-        builtin = self.builtin_cluster_summary()
-        if any(c["is_default"] for c in custom):
-            builtin["is_default"] = False
-        return [builtin, *custom]
+        return custom
+
+    def get_default_cluster(self, tenant_id: str) -> dict[str, Any] | None:
+        items = self.list_clusters(tenant_id)
+        if not items:
+            return None
+        for c in items:
+            if c.get("is_default"):
+                return c
+        return items[0]
+
+    def set_default_cluster(self, tenant_id: str, cluster_id: str) -> dict[str, Any]:
+        with self._lock:
+            target = self._store.get(_NS_CLUSTERS, cluster_id)
+            if target is None or target.get("tenant_id") != tenant_id:
+                raise KeyError(f"Cluster '{cluster_id}' not found")
+            for prev in self._store.list(_NS_CLUSTERS, tenant_id=tenant_id):
+                want = prev["id"] == cluster_id
+                if bool(prev.get("is_default")) != want:
+                    prev["is_default"] = want
+                    self._store.put(_NS_CLUSTERS, prev["id"], prev, tenant_id=tenant_id)
+            target["is_default"] = True
+            self._store.put(_NS_CLUSTERS, cluster_id, target, tenant_id=tenant_id)
+            return self._public_record(target)
 
     def register_cluster(
         self,
@@ -978,6 +1144,8 @@ class ClusterRegistryManager:
         probe_res: dict[str, Any] | None = None
         if verify_connection:
             probe_res = test_kubeconfig_connection(conn)
+            if not probe_res.get("ok") and ("127.0.0.1" in conn["server"] or "localhost" in conn["server"]):
+                probe_res["hint"] = _LOOPBACK_HINT
 
         secret_payload = json.dumps(
             {
@@ -997,8 +1165,10 @@ class ClusterRegistryManager:
         encrypted = encrypt_blob(self._master_key, secret_payload)
 
         with self._lock:
-            if set_default:
-                for prev in self._store.list(_NS_CLUSTERS, tenant_id=tenant_id):
+            existing = self._store.list(_NS_CLUSTERS, tenant_id=tenant_id)
+            effective_default = bool(set_default) or (len(existing) == 0)
+            if effective_default:
+                for prev in existing:
                     if prev.get("is_default"):
                         prev["is_default"] = False
                         self._store.put(_NS_CLUSTERS, prev["id"], prev, tenant_id=tenant_id)
@@ -1015,7 +1185,7 @@ class ClusterRegistryManager:
                 "auth_mode": conn["auth_mode"],
                 "has_ca": bool(conn["ca_data"]),
                 "insecure_skip_tls_verify": bool(conn["insecure_skip_tls_verify"]),
-                "is_default": bool(set_default),
+                "is_default": effective_default,
                 "encrypted_credentials": encrypted,
                 "status": probe_res["status"] if probe_res else "Registered (Unverified)",
                 "k8s_version": probe_res.get("k8s_version") if probe_res else None,
@@ -1046,13 +1216,12 @@ class ClusterRegistryManager:
         }
 
     def test_saved_cluster(self, tenant_id: str, cluster_id: str) -> dict[str, Any]:
-        if cluster_id == BUILTIN_CLUSTER_ID:
-            b = self.builtin_cluster_summary()
-            return {"ok": True, "cluster": b, "probe": {"status": b["status"], "server": b["server"]}}
         conn = self.get_decrypted_connection(tenant_id, cluster_id)
         if conn is None:
             raise KeyError(f"Cluster '{cluster_id}' not found")
         probe = test_kubeconfig_connection(conn)
+        if not probe.get("ok") and ("127.0.0.1" in str(conn.get("server") or "") or "localhost" in str(conn.get("server") or "")):
+            probe["hint"] = _LOOPBACK_HINT
         with self._lock:
             rec = self._store.get(_NS_CLUSTERS, cluster_id)
             if rec is not None and rec.get("tenant_id") == tenant_id:
@@ -1071,13 +1240,18 @@ class ClusterRegistryManager:
         return {"ok": bool(probe.get("ok")), "cluster": pub, "probe": probe}
 
     def delete_cluster(self, tenant_id: str, cluster_id: str) -> bool:
-        if cluster_id == BUILTIN_CLUSTER_ID:
-            raise ValueError("Cannot delete built-in local in-cluster entry")
         with self._lock:
             rec = self._store.get(_NS_CLUSTERS, cluster_id)
             if rec is None or rec.get("tenant_id") != tenant_id:
                 return False
+            was_default = bool(rec.get("is_default"))
             self._store.delete(_NS_CLUSTERS, cluster_id)
+            if was_default:
+                remaining = self._store.list(_NS_CLUSTERS, tenant_id=tenant_id)
+                remaining.sort(key=lambda x: str(x.get("name", "")).lower())
+                if remaining:
+                    remaining[0]["is_default"] = True
+                    self._store.put(_NS_CLUSTERS, remaining[0]["id"], remaining[0], tenant_id=tenant_id)
             return True
 
 
@@ -1128,11 +1302,17 @@ def register_cluster_registry_routes(
         )
         items = mgr.list_clusters(tid)
         cm = getattr(app.state, "cluster_monitor_manager", None)
-        # Also include any simulated/ingested cluster IDs not yet in kubeconfig registry
-        known_ids = {str(c.get("id") or "in-cluster-local") for c in items}
+        # Include any explicitly ingested non-empty telemetry snapshot clusters ONLY for non-builtin IDs
+        # (never resurrect legacy 'in-cluster-local' when Admin manages clusters via kubeconfig!)
+        known_ids = {str(c.get("id") or "") for c in items}
         if cm is not None and hasattr(cm, "list_ingested_cluster_ids"):
             for cid in cm.list_ingested_cluster_ids(tid):
-                if cid not in known_ids:
+                if cid == BUILTIN_CLUSTER_ID and items:
+                    continue
+                if cid and cid not in known_ids:
+                    raw_nodes = list(cm.get_raw_state(tid, cluster_id=cid).get("nodes") or [])
+                    if not raw_nodes:
+                        continue
                     items.append(
                         {
                             "id": cid,
@@ -1213,6 +1393,11 @@ def register_cluster_registry_routes(
                 {
                     "id": cid,
                     "name": str(c.get("name") or cid),
+                    "server": str(c.get("server") or ""),
+                    "context": str(c.get("context") or ""),
+                    "k8s_version": c.get("k8s_version"),
+                    "latency_ms": c.get("latency_ms"),
+                    "last_error": c.get("last_error"),
                     "status": st,
                     "is_default": bool(c.get("is_default", False)),
                     "effective_role": str(c.get("effective_role") or "Researcher"),
@@ -1321,6 +1506,26 @@ def register_cluster_registry_routes(
                 {"error": {"code": "ClusterNotFound", "message": str(exc)}}, status_code=404
             )
         return JSONResponse(res)
+
+    @app.post("/api/v1/clusters/{cluster_id}/default", include_in_schema=False)
+    def set_default_cluster_route(
+        cluster_id: str, authorization: str | None = Header(default=None)
+    ):
+        tid, _owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="ops:admin",
+        )
+        try:
+            rec = mgr.set_default_cluster(tid, cluster_id)
+        except KeyError as exc:
+            return JSONResponse(
+                {"error": {"code": "ClusterNotFound", "message": str(exc)}}, status_code=404
+            )
+        return JSONResponse({"cluster": rec})
 
     @app.delete("/api/v1/clusters/{cluster_id}", include_in_schema=False)
     def delete_cluster_route(

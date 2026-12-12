@@ -134,15 +134,16 @@ def test_cluster_registry_kubeconfig_test_register_list_delete_no_secret_leak(h,
     assert "super-secret-k8s-bearer-token-9999" not in reg.text
     assert "encrypted_credentials" not in reg.text
 
-    # 3) Appears in /api/v1/clusters AND /api/v1/cluster-monitor/clusters
+    # 3) Appears in /api/v1/clusters AND /api/v1/cluster-monitor/clusters (v4.15.0: zero hardcoded built-in cluster!)
     lst = client.get("/api/v1/clusters", headers=admin_hdr).json()["items"]
-    assert any(c["id"] == BUILTIN_CLUSTER_ID for c in lst)
+    assert all(not c.get("is_builtin") for c in lst)
+    assert all(c["id"] != BUILTIN_CLUSTER_ID for c in lst)
     assert any(c["id"] == cid and c["is_default"] is True for c in lst)
     mon_cls = client.get("/api/v1/cluster-monitor/clusters", headers=admin_hdr).json()["items"]
     assert any(c["id"] == cid and c["role"] == "Kubeconfig" for c in mon_cls)
 
-    # 4) Built-in cannot be deleted; custom cluster can be deleted
-    assert client.delete(f"/api/v1/clusters/{BUILTIN_CLUSTER_ID}", headers=admin_hdr).status_code == 400
+    # 4) Every registered cluster can be deleted cleanly (no synthetic undeletable built-in)
+    assert client.delete(f"/api/v1/clusters/{BUILTIN_CLUSTER_ID}", headers=admin_hdr).status_code == 404
     assert client.delete(f"/api/v1/clusters/{cid}", headers=admin_hdr).status_code == 200
 
 
@@ -272,7 +273,8 @@ def test_remote_streamable_http_mcp_endpoint_and_ui_markers(h):
     assert call_r.status_code == 200
     c_res = call_r.json()["result"]
     assert c_res["isError"] is False
-    assert BUILTIN_CLUSTER_ID in c_res["content"][0]["text"]
+    assert '"items"' in c_res["content"][0]["text"]
+    assert BUILTIN_CLUSTER_ID not in c_res["content"][0]["text"]
 
     # Read MCP resource gpu://workflow-guide
     res_r = client.post(

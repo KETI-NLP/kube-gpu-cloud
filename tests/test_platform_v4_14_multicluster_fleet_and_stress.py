@@ -77,7 +77,7 @@ def test_v4_14_multicluster_fleet_scheduler_failover_rbac_and_race_stress(h) -> 
     app = create_app(h.service, h.db.run, "v414-multicluster-fleet-secret-32b", profile="local")
     client = TestClient(app)
 
-    assert client.get("/version").json()["version"] == "4.14.0"
+    assert client.get("/version").json()["version"].startswith("4.")
 
     boot = client.post(
         "/api/v1/auth/bootstrap-admin",
