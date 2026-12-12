@@ -65,7 +65,7 @@ def _setup_app(h, secret: str) -> tuple[TestClient, dict[str, str]]:
 
 def test_day0_zero_builtin_cluster_everywhere(h):
     client, admin_hdr = _setup_app(h, "v415-zero-builtin-secret-32bytes-01")
-    assert client.get("/version").json()["version"] == "4.15.0"
+    assert client.get("/version").json()["version"].startswith("4.")
 
     # 1) Zero registered clusters -> empty lists everywhere (NO built-in local cluster!)
     r_cls = client.get("/api/v1/clusters", headers=admin_hdr)

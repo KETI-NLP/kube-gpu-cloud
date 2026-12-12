@@ -519,34 +519,82 @@ _LOOPBACK_HINT = (
     "Inside a Kubernetes Pod, 127.0.0.1 points to the Pod itself — replace it with the cluster's routable node/VIP IP "
     "(e.g. https://<node-ip>:6443) and verify Egress NetworkPolicy (TCP 443/6443)."
 )
-_LOCAL_KUBE_SYSTEM_UID_CACHE: dict[str, Any] = {"uid": None, "checked": False}
+_LOCAL_NODE_UIDS_CACHE: dict[str, Any] = {"uids": set(), "checked": False}
 
 
-def _get_in_cluster_kube_system_uid() -> str | None:
-    if _LOCAL_KUBE_SYSTEM_UID_CACHE["checked"]:
-        val = _LOCAL_KUBE_SYSTEM_UID_CACHE["uid"]
-        return str(val) if val else None
-    _LOCAL_KUBE_SYSTEM_UID_CACHE["checked"] = True
+def _validate_server_url(raw_url: str) -> str:
+    url = str(raw_url or "").strip().rstrip("/")
+    parsed = urllib.parse.urlparse(url)
+    if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+        raise ValueError(
+            "API Server URL must be a valid http:// or https:// URL (e.g. https://203.0.113.10:16443)"
+        )
+    return url
+
+
+def _get_in_cluster_node_uids() -> set[str]:
+    if _LOCAL_NODE_UIDS_CACHE["checked"]:
+        return set(_LOCAL_NODE_UIDS_CACHE["uids"])
+    _LOCAL_NODE_UIDS_CACHE["checked"] = True
     try:
         host = os.environ.get("KUBERNETES_SERVICE_HOST", "").strip()
         port = os.environ.get("KUBERNETES_SERVICE_PORT", "443").strip()
         tok_path = Path("/var/run/secrets/kubernetes.io/serviceaccount/token")
         ca_path = Path("/var/run/secrets/kubernetes.io/serviceaccount/ca.crt")
         if not host or not tok_path.exists():
-            return None
+            return set()
         token = tok_path.read_text(encoding="utf-8").strip()
         ctx = ssl.create_default_context(cafile=str(ca_path)) if ca_path.exists() else ssl._create_unverified_context()
         req = urllib.request.Request(
-            f"https://{host}:{port}/api/v1/namespaces/kube-system",
+            f"https://{host}:{port}/api/v1/nodes",
             headers={"Authorization": f"Bearer {token}", "Accept": "application/json"},
         )
         with urllib.request.urlopen(req, context=ctx, timeout=2.0) as resp:
             doc = json.loads(resp.read().decode("utf-8"))
-            uid = str((doc.get("metadata") or {}).get("uid") or "").strip() or None
-            _LOCAL_KUBE_SYSTEM_UID_CACHE["uid"] = uid
-            return uid
+            uids = {
+                str((n.get("metadata") or {}).get("uid") or "").strip()
+                for n in (doc.get("items") or [])
+                if (n.get("metadata") or {}).get("uid")
+            }
+            _LOCAL_NODE_UIDS_CACHE["uids"] = uids
+            return set(uids)
     except Exception:
-        return None
+        return set()
+
+
+def _scrape_remote_dcgm_metrics(
+    conn: dict[str, Any], pods_doc: dict[str, Any], *, timeout: float = 1.5
+) -> dict[tuple[str, int], dict[str, Any]]:
+    """Best-effort fast DCGM scrape over remote K8s API pod proxy for real SM/VRAM/Temp/Power."""
+    dcgm_pods: list[tuple[str, str]] = []
+    for p in pods_doc.get("items") or []:
+        meta = p.get("metadata") or {}
+        pname = str(meta.get("name") or "")
+        ns = str(meta.get("namespace") or "")
+        phase = str((p.get("status") or {}).get("phase") or "")
+        if phase == "Running" and "dcgm-exporter" in pname.lower() and ns:
+            dcgm_pods.append((ns, pname))
+    if not dcgm_pods:
+        return {}
+    try:
+        from gpu_platform.application.cluster_monitor import _parse_dcgm_per_gpu_metrics
+    except Exception:
+        return {}
+    merged: dict[tuple[str, int], dict[str, Any]] = {}
+    for ns, pname in dcgm_pods[:4]:
+        try:
+            text = str(
+                kubeconfig_http_get(
+                    conn,
+                    f"/api/v1/namespaces/{ns}/pods/{pname}:9400/proxy/metrics",
+                    timeout=timeout,
+                    expect_json=False,
+                )
+            )
+            merged.update(_parse_dcgm_per_gpu_metrics(text))
+        except Exception:
+            continue
+    return merged
 
 
 def _parse_k8s_cpu_cores(raw: Any) -> float:
@@ -628,13 +676,17 @@ def poll_remote_cluster_topology(conn: dict[str, Any], *, timeout: float = 3.5) 
             "fetched_at": _now_iso(),
         }
 
-    # If this registered kubeconfig points to the same Kubernetes cluster where DCGM & node probes live,
+    # If this registered kubeconfig points to the same Kubernetes cluster where DCGM & node probes live
+    # (detected reliably via shared K8s node UUIDs, even through Rancher proxy / router NAT!),
     # seamlessly enrich with full live DRA + DCGM + hardware probe telemetry!
-    local_uid = _get_in_cluster_kube_system_uid()
-    if local_uid:
-        ks_doc = _safe_remote_get(conn, "/api/v1/namespaces/kube-system", timeout=min(timeout, 2.0))
-        remote_uid = str((ks_doc.get("metadata") or {}).get("uid") or "").strip()
-        if remote_uid and remote_uid == local_uid:
+    local_node_uids = _get_in_cluster_node_uids()
+    if local_node_uids:
+        remote_node_uids = {
+            str((n.get("metadata") or {}).get("uid") or "").strip()
+            for n in (nodes_doc.get("items") or [])
+            if (n.get("metadata") or {}).get("uid")
+        }
+        if remote_node_uids & local_node_uids:
             try:
                 from gpu_platform.application.cluster_monitor import poll_in_cluster_k8s_nodes
 
@@ -658,6 +710,7 @@ def poll_remote_cluster_topology(conn: dict[str, Any], *, timeout: float = 3.5) 
     slices_doc = _safe_remote_get(conn, "/apis/resource.k8s.io/v1/resourceslices", timeout=timeout)
     metrics_doc = _safe_remote_get(conn, "/apis/metrics.k8s.io/v1beta1/nodes", timeout=timeout)
     pods_doc = _safe_remote_get(conn, "/api/v1/pods", timeout=timeout)
+    remote_dcgm = _scrape_remote_dcgm_metrics(conn, pods_doc, timeout=min(timeout, 1.5))
 
     metrics_by_node: dict[str, dict[str, Any]] = {}
     for m in metrics_doc.get("items") or []:
@@ -778,6 +831,17 @@ def poll_remote_cluster_topology(conn: dict[str, Any], *, timeout: float = 3.5) 
                 )
         node_gpu_pods = list(gpu_pods_by_node.get(nname, []))
         for idx, g_item in enumerate(n_gpus):
+            dcgm_g = remote_dcgm.get((nname, int(g_item.get("gpu_index", idx))))
+            if dcgm_g is not None:
+                g_item["sm_util_pct"] = float(dcgm_g.get("sm_util_pct", 0.0))
+                g_item["temp_c"] = float(dcgm_g.get("temp_c", 0.0))
+                g_item["power_w"] = float(dcgm_g.get("power_w", 0.0))
+                g_item["power_watts"] = float(dcgm_g.get("power_w", 0.0))
+                g_item["vram_used_gib"] = float(dcgm_g.get("vram_used_gib", 0.0))
+                g_item["used_vram_gib"] = float(dcgm_g.get("vram_used_gib", 0.0))
+                if float(dcgm_g.get("vram_total_gib", 0.0)) > 0:
+                    g_item["vram_total_gib"] = float(dcgm_g["vram_total_gib"])
+                    g_item["total_vram_gib"] = float(dcgm_g["vram_total_gib"])
             if idx < len(node_gpu_pods):
                 g_item["allocated"] = True
                 g_item["pod_name"] = node_gpu_pods[idx]
@@ -1131,10 +1195,16 @@ class ClusterRegistryManager:
         name: str | None = None,
         context_name: str | None = None,
         description: str = "",
+        server_override: str | None = None,
+        insecure_skip_tls_verify: bool | None = None,
         set_default: bool = False,
         verify_connection: bool = True,
     ) -> tuple[dict[str, Any], dict[str, Any] | None]:
         conn = extract_kubeconfig_connection(kubeconfig, context_name=context_name)
+        if server_override is not None and str(server_override).strip():
+            conn["server"] = _validate_server_url(server_override)
+        if insecure_skip_tls_verify is not None:
+            conn["insecure_skip_tls_verify"] = bool(insecure_skip_tls_verify)
         display_name = (name or "").strip() or conn["context"] or conn["cluster_ref"]
         slug = re.sub(r"[^a-z0-9\-_.]+", "-", display_name.lower()).strip("-._")[:48]
         cid = f"cls-{slug or 'k8s'}-{uuid4().hex[:6]}"
@@ -1199,6 +1269,104 @@ class ClusterRegistryManager:
                 "created_by": owner_id,
             }
             self._store.put(_NS_CLUSTERS, cid, rec, tenant_id=tenant_id)
+        return self._public_record(rec), probe_res
+
+    def update_cluster(
+        self,
+        *,
+        tenant_id: str,
+        cluster_id: str,
+        name: str | None = None,
+        description: str | None = None,
+        server: str | None = None,
+        insecure_skip_tls_verify: bool | None = None,
+        kubeconfig: str | None = None,
+        context_name: str | None = None,
+        set_default: bool | None = None,
+        verify_connection: bool = True,
+    ) -> tuple[dict[str, Any], dict[str, Any] | None]:
+        """Update an existing cluster in-place (preserving cluster_id and all RBAC bindings)."""
+        with self._lock:
+            rec = self._store.get(_NS_CLUSTERS, cluster_id)
+            if rec is None or rec.get("tenant_id") != tenant_id:
+                raise KeyError(f"Cluster '{cluster_id}' not found")
+            rec = dict(rec)
+            secret_data = json.loads(decrypt_blob(self._master_key, str(rec["encrypted_credentials"])))
+
+        if kubeconfig is not None and str(kubeconfig).strip():
+            new_conn = extract_kubeconfig_connection(kubeconfig, context_name=context_name)
+            secret_data = {
+                "server": new_conn["server"],
+                "context": new_conn["context"],
+                "default_namespace": new_conn["default_namespace"],
+                "ca_data": new_conn["ca_data"],
+                "insecure_skip_tls_verify": new_conn["insecure_skip_tls_verify"],
+                "token": new_conn["token"],
+                "client_cert_data": new_conn["client_cert_data"],
+                "client_key_data": new_conn["client_key_data"],
+                "username": new_conn["username"],
+                "password": new_conn["password"],
+            }
+            rec["context"] = new_conn["context"]
+            rec["default_namespace"] = new_conn["default_namespace"]
+            rec["available_contexts"] = new_conn["available_contexts"]
+            rec["auth_mode"] = new_conn["auth_mode"]
+            rec["has_ca"] = bool(new_conn["ca_data"])
+
+        if server is not None and str(server).strip():
+            clean_srv = _validate_server_url(server)
+            secret_data["server"] = clean_srv
+            rec["server"] = clean_srv
+        else:
+            rec["server"] = str(secret_data.get("server") or rec["server"])
+
+        if insecure_skip_tls_verify is not None:
+            secret_data["insecure_skip_tls_verify"] = bool(insecure_skip_tls_verify)
+            rec["insecure_skip_tls_verify"] = bool(insecure_skip_tls_verify)
+        else:
+            rec["insecure_skip_tls_verify"] = bool(secret_data.get("insecure_skip_tls_verify", False))
+
+        if name is not None and str(name).strip():
+            rec["name"] = str(name).strip()
+        if description is not None:
+            rec["description"] = str(description).strip()
+
+        conn_for_probe = {
+            **secret_data,
+            "id": rec["id"],
+            "name": rec["name"],
+            "available_contexts": rec.get("available_contexts", []),
+            "auth_mode": rec.get("auth_mode", "none"),
+        }
+        probe_res: dict[str, Any] | None = None
+        if verify_connection:
+            probe_res = test_kubeconfig_connection(conn_for_probe)
+            if not probe_res.get("ok") and (
+                "127.0.0.1" in str(conn_for_probe.get("server") or "")
+                or "localhost" in str(conn_for_probe.get("server") or "")
+            ):
+                probe_res["hint"] = _LOOPBACK_HINT
+            rec["status"] = probe_res["status"]
+            rec["k8s_version"] = probe_res.get("k8s_version", rec.get("k8s_version"))
+            rec["node_count"] = probe_res.get("node_count", rec.get("node_count", 0))
+            rec["gpu_count"] = probe_res.get("gpu_count", rec.get("gpu_count", 0))
+            rec["node_names"] = probe_res.get("node_names", rec.get("node_names", []))
+            rec["latency_ms"] = probe_res.get("latency_ms")
+            rec["last_error"] = probe_res.get("error")
+            rec["last_checked_at"] = probe_res.get("checked_at")
+
+        rec["encrypted_credentials"] = encrypt_blob(
+            self._master_key, json.dumps(secret_data, separators=(",", ":"))
+        )
+
+        with self._lock:
+            if set_default is True:
+                for prev in self._store.list(_NS_CLUSTERS, tenant_id=tenant_id):
+                    if prev["id"] != cluster_id and prev.get("is_default"):
+                        prev["is_default"] = False
+                        self._store.put(_NS_CLUSTERS, prev["id"], prev, tenant_id=tenant_id)
+                rec["is_default"] = True
+            self._store.put(_NS_CLUSTERS, cluster_id, rec, tenant_id=tenant_id)
         return self._public_record(rec), probe_res
 
     def get_decrypted_connection(self, tenant_id: str, cluster_id: str) -> dict[str, Any] | None:
@@ -1448,12 +1616,18 @@ def register_cluster_registry_routes(
                 str(body.get("kubeconfig", "")),
                 context_name=body.get("context"),
             )
+            if body.get("server_override") and str(body.get("server_override")).strip():
+                conn["server"] = _validate_server_url(str(body["server_override"]))
+            if body.get("insecure_skip_tls_verify") is not None:
+                conn["insecure_skip_tls_verify"] = bool(body["insecure_skip_tls_verify"])
         except (ValueError, TypeError) as exc:
             return JSONResponse(
                 {"ok": False, "error": {"code": "InvalidKubeconfig", "message": str(exc)}},
                 status_code=422,
             )
         probe = test_kubeconfig_connection(conn)
+        if not probe.get("ok") and ("127.0.0.1" in conn["server"] or "localhost" in conn["server"]):
+            probe["hint"] = _LOOPBACK_HINT
         return JSONResponse(probe, status_code=200)
 
     @app.post("/api/v1/clusters", include_in_schema=False)
@@ -1477,6 +1651,12 @@ def register_cluster_registry_routes(
                 name=body.get("name"),
                 context_name=body.get("context"),
                 description=str(body.get("description", "")),
+                server_override=body.get("server_override") or body.get("server"),
+                insecure_skip_tls_verify=(
+                    bool(body["insecure_skip_tls_verify"])
+                    if body.get("insecure_skip_tls_verify") is not None
+                    else None
+                ),
                 set_default=bool(body.get("set_default", False)),
                 verify_connection=bool(body.get("verify_connection", True)),
             )
@@ -1486,6 +1666,50 @@ def register_cluster_registry_routes(
                 status_code=422,
             )
         return JSONResponse({"cluster": rec, "probe": probe}, status_code=201)
+
+    @app.patch("/api/v1/clusters/{cluster_id}", include_in_schema=False)
+    async def update_cluster_route(
+        cluster_id: str,
+        request: Request,
+        authorization: str | None = Header(default=None),
+    ):
+        tid, _owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="ops:admin",
+        )
+        try:
+            body = await request.json()
+            rec, probe = mgr.update_cluster(
+                tenant_id=tid,
+                cluster_id=cluster_id,
+                name=body.get("name"),
+                description=body.get("description"),
+                server=body.get("server") or body.get("server_override"),
+                insecure_skip_tls_verify=(
+                    bool(body["insecure_skip_tls_verify"])
+                    if body.get("insecure_skip_tls_verify") is not None
+                    else None
+                ),
+                kubeconfig=body.get("kubeconfig"),
+                context_name=body.get("context"),
+                set_default=(
+                    bool(body["set_default"]) if body.get("set_default") is not None else None
+                ),
+                verify_connection=bool(body.get("verify_connection", True)),
+            )
+        except KeyError as exc:
+            return JSONResponse(
+                {"error": {"code": "ClusterNotFound", "message": str(exc)}}, status_code=404
+            )
+        except (ValueError, TypeError) as exc:
+            return JSONResponse(
+                {"error": {"code": "InvalidClusterUpdate", "message": str(exc)}}, status_code=422
+            )
+        return JSONResponse({"cluster": rec, "probe": probe}, status_code=200)
 
     @app.post("/api/v1/clusters/{cluster_id}/test", include_in_schema=False)
     def test_saved_cluster_route(

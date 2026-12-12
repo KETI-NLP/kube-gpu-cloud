@@ -2056,6 +2056,10 @@ DASHBOARD_HTML = """<!DOCTYPE html>
             <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;"><input id="clusterVerifyChk" type="checkbox" checked /> Verify live K8s API on save</label>
             <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;"><input id="clusterDefaultChk" type="checkbox" /> Set as default</label>
           </div>
+          <div class="row-form" style="align-items:center;">
+            <input id="clusterServerOverrideInput" type="text" placeholder="API Server URL Override (auto-detected from kubeconfig; edit for router port-forwarding e.g. https://<router-ip>:16443)" style="flex:1;min-width:280px;font-family:ui-monospace,monospace;font-size:12px;" />
+            <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;white-space:nowrap;" title="Use when router port-forwarding or NAT IP is not listed in K8s API certificate SAN"><input id="clusterInsecureTlsChk" type="checkbox" /> Skip TLS Verify (NAT / Port-Forward)</label>
+          </div>
           <div class="field" style="margin-bottom:10px;">
             <label>Kubeconfig YAML / JSON Content</label>
             <textarea id="kubeconfigInput" rows="7" placeholder="apiVersion: v1&#10;kind: Config&#10;clusters:&#10;- name: my-gpu-cluster&#10;  cluster:&#10;    server: https://10.0.0.10:6443&#10;    certificate-authority-data: ...&#10;contexts: ...&#10;users: ..." style="width:100%;font-family:ui-monospace,monospace;font-size:11.5px;padding:10px;border-radius:9px;border:1px solid var(--border);background:var(--bg);color:var(--text);"></textarea>
@@ -2282,6 +2286,39 @@ DASHBOARD_HTML = """<!DOCTYPE html>
     <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px;">
       <button type="button" id="cancelCreateUserBtn" class="secondary">Cancel</button>
       <button type="button" id="createUserBtn">+ Create User &amp; Generate Invite</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Cluster Modal (v4.16.0 — Preserve cluster_id & RBAC while editing API URL / TLS / Name) -->
+<div class="modal-overlay" id="editClusterModal">
+  <div class="modal-card" style="width:min(540px,95vw);">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <div class="brand"><div class="brand-mark">☸</div><span id="editClusterModalTitle">Edit Cluster Connection</span></div>
+      <button id="closeEditClusterModalBtn" class="ghost" title="Close">✕</button>
+    </div>
+    <input type="hidden" id="editClusterId" />
+    <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">Update API Server URL (e.g. router port-forwarding), TLS verification, or display name in-place without changing the Cluster ID or breaking User/Team RBAC mappings.</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div class="field"><label>Display Name *</label><input id="editClusterName" type="text" placeholder="Cluster name" /></div>
+      <div class="field"><label>Description</label><input id="editClusterDesc" type="text" placeholder="Optional note / rack / location" /></div>
+    </div>
+    <div class="field">
+      <label>API Server URL (https://host:port) *</label>
+      <input id="editClusterServer" type="text" placeholder="https://203.0.113.10:16443" style="font-family:ui-monospace,monospace;font-size:12px;" />
+    </div>
+    <div class="row-form" style="margin-bottom:10px;">
+      <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;cursor:pointer;"><input id="editClusterInsecureTls" type="checkbox" /> Skip TLS Verify (NAT / Port-Forwarding SAN mismatch)</label>
+      <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;cursor:pointer;"><input id="editClusterDefault" type="checkbox" /> Set as Default Cluster</label>
+    </div>
+    <details style="margin-bottom:12px;border:1px solid var(--border);border-radius:8px;padding:8px 10px;background:var(--bg);">
+      <summary style="cursor:pointer;font-size:12px;font-weight:600;color:var(--muted);">Optional: Replace Kubeconfig Credentials (Cert / Token Rotation)</summary>
+      <textarea id="editClusterKubeconfig" rows="4" placeholder="Leave blank to keep existing encrypted credentials…" style="width:100%;margin-top:8px;font-family:ui-monospace,monospace;font-size:11px;padding:8px;border-radius:7px;border:1px solid var(--border);background:var(--surface);color:var(--text);"></textarea>
+    </details>
+    <div id="editClusterProbeBox" class="visual-area" style="margin-bottom:8px;"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button type="button" id="cancelEditClusterBtn" class="secondary">Cancel</button>
+      <button type="button" id="saveEditClusterBtn">🔌 Test &amp; Save Cluster</button>
     </div>
   </div>
 </div>
@@ -6709,12 +6746,13 @@ async function loadRegisteredClusters(silent = false) {
           const nodesInfo = `${esc(c.k8s_version || "-")} · ${esc(c.node_count ?? 0)} nodes · ${esc(c.gpu_count ?? 0)} GPUs`;
           return `<tr>
             <td><strong>${esc(c.name)}</strong> ${c.is_default ? '<span class="badge ok">Default</span>' : ""}<div class="mono" style="color:var(--muted);font-size:11px;">${esc(c.id)}</div></td>
-            <td class="mono" style="font-size:11.5px;">${esc(c.server)}<div style="color:var(--muted);">ctx: ${esc(c.context)}</div></td>
+            <td class="mono" style="font-size:11.5px;">${esc(c.server)}${c.insecure_skip_tls_verify ? ' <span class="badge warn" title="TLS verify skipped">TLS-Skip</span>' : ""}<div style="color:var(--muted);">ctx: ${esc(c.context)}</div></td>
             <td><span class="badge">${esc(c.auth_mode || "none")}</span></td>
             <td class="mono" style="font-size:11.5px;">${nodesInfo}${c.latency_ms ? ` (${esc(c.latency_ms)}ms)` : ""}</td>
             <td><span class="pill ${okSt ? "ok" : "warn"}">${esc(c.status || "Registered")}</span>${c.last_error ? `<div style="font-size:10.5px;color:var(--bad);max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="${esc(c.last_error)}">${esc(c.last_error)}</div>` : ""}</td>
             <td style="display:flex;gap:5px;flex-wrap:wrap;">
               <button type="button" class="secondary" style="padding:3px 8px;font-size:11px;" data-test-cluster="${esc(c.id)}">▶ Test</button>
+              <button type="button" class="secondary" style="padding:3px 8px;font-size:11px;" data-edit-cluster="${esc(c.id)}">✏️ Edit</button>
               <button type="button" class="secondary" style="padding:3px 8px;font-size:11px;" data-monitor-cluster="${esc(c.id)}">📈 Monitor</button>
               ${!c.is_default ? `<button type="button" class="secondary" style="padding:3px 8px;font-size:11px;" data-default-cluster="${esc(c.id)}">★ Default</button>` : ""}
               <button type="button" class="danger" style="padding:3px 8px;font-size:11px;" data-delete-cluster="${esc(c.id)}">Remove</button>
@@ -6727,6 +6765,28 @@ async function loadRegisteredClusters(silent = false) {
   }
 }
 
+function extractServerFromKubeconfigText(txt) {
+  const m = String(txt || "").match(/server\\s*:\\s*["']?(https?:\\/\\/[^\\s"']+)["']?/i);
+  return m ? m[1].trim() : "";
+}
+
+function autoFillClusterServerPreview(txt) {
+  const srv = extractServerFromKubeconfigText(txt);
+  const inp = $("clusterServerOverrideInput");
+  if (srv && inp && (!inp.value.trim() || inp.dataset.autoFilled === "1")) {
+    inp.value = srv;
+    inp.dataset.autoFilled = "1";
+  }
+}
+
+$("clusterServerOverrideInput")?.addEventListener("input", () => {
+  if ($("clusterServerOverrideInput")) $("clusterServerOverrideInput").dataset.autoFilled = "0";
+});
+
+$("kubeconfigInput")?.addEventListener("input", (e) => {
+  autoFillClusterServerPreview(e.target.value);
+});
+
 $("kubeconfigFileInput")?.addEventListener("change", async (e) => {
   const file = e.target.files?.[0];
   if (!file) return;
@@ -6735,6 +6795,7 @@ $("kubeconfigFileInput")?.addEventListener("change", async (e) => {
   if ($("clusterNameInput") && !$("clusterNameInput").value.trim()) {
     $("clusterNameInput").value = file.name.replace(/\\.(ya?ml|conf|kubeconfig|json|txt)$/i, "");
   }
+  autoFillClusterServerPreview(text);
   showToast(`Loaded ${file.name} (${text.length} bytes)`, "ok");
 });
 
@@ -6744,9 +6805,12 @@ $("testKubeconfigBtn")?.addEventListener("click", async () => {
   await withBusyButton($("testKubeconfigBtn"), "Testing K8s connection…", async () => {
     const waitToast = showToast("Testing Kubernetes API connection…", "loading", 0);
     try {
+      const srvOv = ($("clusterServerOverrideInput")?.value || "").trim();
       const res = await callAndLog("/api/v1/clusters/test", "POST", {
         kubeconfig: kc,
         context: ($("clusterContextInput")?.value || "").trim() || undefined,
+        server_override: srvOv || undefined,
+        insecure_skip_tls_verify: $("clusterInsecureTlsChk")?.checked ? true : undefined,
       }, null);
       if (waitToast) waitToast.remove();
       const box = $("clusterTestResult");
@@ -6778,11 +6842,14 @@ $("registerClusterBtn")?.addEventListener("click", async () => {
   await withBusyButton($("registerClusterBtn"), "Verifying & Registering…", async () => {
     const waitToast = showToast("Verifying kubeconfig & encrypting credentials…", "loading", 0);
     try {
+      const srvOv = ($("clusterServerOverrideInput")?.value || "").trim();
       const res = await callAndLog("/api/v1/clusters", "POST", {
         name: ($("clusterNameInput")?.value || "").trim() || undefined,
         context: ($("clusterContextInput")?.value || "").trim() || undefined,
         description: ($("clusterDescInput")?.value || "").trim(),
         kubeconfig: kc,
+        server_override: srvOv || undefined,
+        insecure_skip_tls_verify: $("clusterInsecureTlsChk")?.checked ? true : undefined,
         verify_connection: !!$("clusterVerifyChk")?.checked,
         set_default: !!$("clusterDefaultChk")?.checked,
       }, null);
@@ -6793,12 +6860,17 @@ $("registerClusterBtn")?.addEventListener("click", async () => {
         showToast(
           isConn
             ? `Cluster '${res.cluster.name}' registered & connected (${res.cluster.node_count} nodes, ${res.cluster.gpu_count} GPUs)!`
-            : `Cluster '${res.cluster.name}' saved (${st}${res.cluster.last_error ? ": " + res.cluster.last_error : ""}). Check firewall or Egress NetworkPolicy.`,
+            : `Cluster '${res.cluster.name}' saved (${st}${res.cluster.last_error ? ": " + res.cluster.last_error : ""}). Use ✏️ Edit to update API Server URL or TLS.`,
           isConn ? "ok" : "warn",
           6500
         );
         if ($("kubeconfigInput")) $("kubeconfigInput").value = "";
         if ($("clusterNameInput")) $("clusterNameInput").value = "";
+        if ($("clusterServerOverrideInput")) {
+          $("clusterServerOverrideInput").value = "";
+          $("clusterServerOverrideInput").dataset.autoFilled = "0";
+        }
+        if ($("clusterInsecureTlsChk")) $("clusterInsecureTlsChk").checked = false;
         await loadRegisteredClusters(true);
         await loadClusterList();
       }
@@ -6808,6 +6880,75 @@ $("registerClusterBtn")?.addEventListener("click", async () => {
   });
 });
 $("refreshClustersBtn")?.addEventListener("click", () => loadRegisteredClusters(false));
+
+function openEditClusterModal(cid) {
+  const c = (lastRegisteredClusters || []).find((x) => x.id === cid);
+  if (!c) { showToast("Cluster not found — refreshing list.", "warn"); loadRegisteredClusters(true); return; }
+  if ($("editClusterId")) $("editClusterId").value = c.id;
+  if ($("editClusterModalTitle")) $("editClusterModalTitle").textContent = `Edit Cluster · ${c.name}`;
+  if ($("editClusterName")) $("editClusterName").value = c.name || "";
+  if ($("editClusterDesc")) $("editClusterDesc").value = c.description || "";
+  if ($("editClusterServer")) $("editClusterServer").value = c.server || "";
+  if ($("editClusterInsecureTls")) $("editClusterInsecureTls").checked = !!c.insecure_skip_tls_verify;
+  if ($("editClusterDefault")) $("editClusterDefault").checked = !!c.is_default;
+  if ($("editClusterKubeconfig")) $("editClusterKubeconfig").value = "";
+  if ($("editClusterProbeBox")) $("editClusterProbeBox").innerHTML = "";
+  $("editClusterModal")?.classList.add("open");
+}
+
+$("closeEditClusterModalBtn")?.addEventListener("click", () => $("editClusterModal")?.classList.remove("open"));
+$("cancelEditClusterBtn")?.addEventListener("click", () => $("editClusterModal")?.classList.remove("open"));
+$("editClusterModal")?.addEventListener("click", (e) => {
+  if (e.target === $("editClusterModal")) $("editClusterModal").classList.remove("open");
+});
+
+$("saveEditClusterBtn")?.addEventListener("click", async () => {
+  const cid = ($("editClusterId")?.value || "").trim();
+  const srv = ($("editClusterServer")?.value || "").trim();
+  if (!cid || !srv) { showToast("API Server URL is required.", "bad"); return; }
+  await withBusyButton($("saveEditClusterBtn"), "Testing & Saving…", async () => {
+    const wt = showToast("Updating cluster endpoint & verifying connection…", "loading", 0);
+    try {
+      const payload = {
+        name: ($("editClusterName")?.value || "").trim() || undefined,
+        description: ($("editClusterDesc")?.value || "").trim(),
+        server: srv,
+        insecure_skip_tls_verify: !!$("editClusterInsecureTls")?.checked,
+        set_default: !!$("editClusterDefault")?.checked,
+        verify_connection: true,
+      };
+      const replKc = ($("editClusterKubeconfig")?.value || "").trim();
+      if (replKc) payload.kubeconfig = replKc;
+      const res = await callAndLog(`/api/v1/clusters/${encodeURIComponent(cid)}`, "PATCH", payload, null);
+      if (wt) wt.remove();
+      if (res && res.cluster) {
+        const ok = !!res.probe?.ok;
+        if ($("editClusterProbeBox")) {
+          $("editClusterProbeBox").innerHTML = `<div class="verdict-banner ${ok ? "allow" : "deny"}">
+            <div><strong>${ok ? "✓ Saved & Connected" : "⚠ Saved, but Connection Failed (" + esc(res.cluster.status) + ")"}</strong>
+              <div class="mono" style="font-size:11px;">${esc(res.cluster.server)}${ok ? ` · K8s ${esc(res.cluster.k8s_version)} · ${esc(res.cluster.node_count)} nodes · ${esc(res.cluster.gpu_count)} GPUs (${esc(res.cluster.latency_ms)}ms)` : ` · ${esc(res.cluster.last_error || "")}`}</div>
+            </div>
+          </div>`;
+        }
+        showToast(
+          ok
+            ? `Cluster '${res.cluster.name}' updated & connected (${res.cluster.node_count} nodes, ${res.cluster.gpu_count} GPUs)!`
+            : `Cluster '${res.cluster.name}' updated (${res.cluster.status}: ${res.cluster.last_error || "unreachable"})`,
+          ok ? "ok" : "warn",
+          6000
+        );
+        await loadRegisteredClusters(true);
+        await loadClusterList();
+        if (ok) {
+          $("editClusterModal")?.classList.remove("open");
+          refreshClusterTopology(true);
+        }
+      }
+    } finally {
+      if (wt) wt.remove();
+    }
+  });
+});
 
 $("createMcpKeyBtn")?.addEventListener("click", async () => {
   const tok = getToken();
@@ -6912,7 +7053,9 @@ document.body.addEventListener("click", async (e) => {
   const tok = getToken();
   if (!tok) return;
   try {
-    if (btn.dataset.testCluster) {
+    if (btn.dataset.editCluster) {
+      openEditClusterModal(btn.dataset.editCluster);
+    } else if (btn.dataset.testCluster) {
       await withBusyButton(btn, "Testing…", async () => {
         const res = await apiReq("POST", `/api/v1/clusters/${encodeURIComponent(btn.dataset.testCluster)}/test`, tok, {});
         showToast(res.ok ? `Cluster reachable (${res.probe?.k8s_version || "OK"} · ${res.probe?.latency_ms || "-"}ms)` : `Cluster test failed: ${res.probe?.error || "unreachable"}${res.probe?.hint ? " — " + res.probe.hint : ""}`, res.ok ? "ok" : "bad", 6500);
