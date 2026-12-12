@@ -32,6 +32,7 @@ VALID_SCOPES = frozenset(
         "telemetry:read",
         "telemetry:write",
         "sweeps:manage",
+        "approvals:manage",
         "compliance:read",
         "ops:admin",
         "*",

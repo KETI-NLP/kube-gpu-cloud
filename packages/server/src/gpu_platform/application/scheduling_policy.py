@@ -410,6 +410,7 @@ class PluggableSchedulerEngine:
         approved: bool,
         note: str = "",
         force_admin: bool = False,
+        enforce_four_eyes: bool = False,
     ) -> dict[str, Any]:
         policy = self.get_policy(tenant_id)
         with self._lock:
@@ -420,7 +421,7 @@ class PluggableSchedulerEngine:
                 raise ValueError(f"Job is in state '{doc['state']}', not PendingApproval")
             if (
                 approved
-                and bool(policy.get("require_four_eyes_approval", False))
+                and (enforce_four_eyes or bool(policy.get("require_four_eyes_approval", False)))
                 and not force_admin
                 and str(doc.get("owner_id")) == str(approver_id)
             ):
@@ -1218,7 +1219,37 @@ def register_scheduling_policy_routes(
         )
         try:
             body = await request.json()
-            est_uc = int(body.get("estimated_microcredits", 0))
+            req_gpus = int(body.get("gpus", 1))
+            req_minutes = float(
+                body.get("estimated_minutes")
+                if body.get("estimated_minutes") is not None
+                else float(body.get("estimated_hours", 1.0)) * 60.0
+            )
+            req_sku = str(body.get("gpu_sku", "NVIDIA-H100-80GB"))
+            raw_est_uc = int(
+                body.get("estimated_microcredits")
+                if body.get("estimated_microcredits") is not None
+                else (body.get("estimated_cost_microcredits") or 0)
+            )
+            if raw_est_uc <= 0:
+                sku_up = req_sku.upper()
+                hr_rate = (
+                    1200
+                    if "H100" in sku_up or "B200" in sku_up
+                    else (
+                        900
+                        if "GB10" in sku_up or "A100" in sku_up
+                        else (350 if "TITAN" in sku_up else 500)
+                    )
+                )
+                est_uc = max(1, int(round(max(1, req_gpus) * (max(1.0, req_minutes) / 60.0) * hr_rate)))
+            else:
+                est_uc = raw_est_uc
+            req_priority = (
+                "urgent"
+                if bool(body.get("expedite", False))
+                else str(body.get("priority_tier", "normal"))
+            )
             gr_mgr = getattr(app.state, "guardrail_profile_manager", None)
             if gr_mgr is not None:
                 ok_gr, viol = gr_mgr.check_action(
@@ -1228,10 +1259,10 @@ def register_scheduling_policy_routes(
                     team_budget_cap_manager=getattr(app.state, "team_budget_cap_manager", None),
                     smart_allocator_manager=getattr(app.state, "smart_gpu_allocator_manager", None),
                     scheduling_policy_engine=eng,
-                    gpus=int(body.get("gpus", 1)),
+                    gpus=req_gpus,
                     gpu_sku=str(body.get("gpu_sku") or "") or None,
-                    duration_hours=float(body.get("estimated_minutes", 60.0)) / 60.0,
-                    priority_tier=str(body.get("priority_tier", "normal")),
+                    duration_hours=req_minutes / 60.0,
+                    priority_tier=req_priority,
                     cluster_id=str(body.get("cluster_id") or "").strip() or "in-cluster-local",
                     cluster_action="submit",
                     estimated_microcredits=est_uc,
@@ -1247,15 +1278,15 @@ def register_scheduling_policy_routes(
                 name=str(body["name"]),
                 project_id=str(body.get("project_id", "default")),
                 team_id=str(body.get("team_id", "default")),
-                gpus=int(body.get("gpus", 1)),
+                gpus=req_gpus,
                 cpus=int(body.get("cpus", 4)),
                 memory_gib=float(body.get("memory_gib", 32.0)),
-                priority_tier=str(body.get("priority_tier", "normal")),
-                estimated_minutes=float(body.get("estimated_minutes", 60.0)),
+                priority_tier=req_priority,
+                estimated_minutes=req_minutes,
                 estimated_microcredits=est_uc,
                 preemptible=body.get("preemptible"),
                 checkpoint_ready=bool(body.get("checkpoint_ready", True)),
-                gpu_sku=str(body.get("gpu_sku", "NVIDIA-H100-80GB")),
+                gpu_sku=req_sku,
                 partition=body.get("partition"),
                 caller_groups=body.get("caller_groups"),
                 deadline_at=body.get("deadline_at"),
@@ -1323,14 +1354,29 @@ def register_scheduling_policy_routes(
     async def approve_sched_job(
         job_id: str, request: Request, authorization: str | None = Header(default=None)
     ):
+        ks = getattr(app.state, "api_key_store", None)
+        raw = (
+            authorization[7:].strip()
+            if authorization and authorization.startswith("Bearer ")
+            else ""
+        )
+        req_scope = "ops:admin"
+        if raw.startswith("gp_sk_") and ks is not None:
+            if ks.verify(raw, required_scope="approvals:manage") is not None:
+                req_scope = "approvals:manage"
         tid, owner = authenticate_actor_or_api_key(
             uow_factory,
             run,
             token_parser,
             authorization,
-            api_key_store=getattr(app.state, "api_key_store", None),
-            required_scope="ops:admin",
+            api_key_store=ks,
+            required_scope=req_scope,
         )
+        is_superadmin = not raw.startswith("gp_sk_")
+        if raw.startswith("gp_sk_") and ks is not None:
+            krec = ks.verify(raw)
+            if krec is not None and "*" in (krec.scopes or []):
+                is_superadmin = True
         try:
             body = await request.json()
             doc = eng.decide_approval(
@@ -1339,7 +1385,8 @@ def register_scheduling_policy_routes(
                 approver_id=owner,
                 approved=bool(body.get("approved", True)),
                 note=str(body.get("note", "")),
-                force_admin=bool(body.get("force_admin", False)),
+                force_admin=bool(body.get("force_admin", False)) if is_superadmin else False,
+                enforce_four_eyes=not is_superadmin,
             )
         except KeyError:
             return JSONResponse(
@@ -1464,6 +1511,54 @@ def register_scheduling_policy_routes(
                 {"error": {"code": "InvalidInput", "message": str(exc)}}, status_code=422
             )
         return JSONResponse(res)
+
+    @app.post("/api/v1/scheduler/jobs/{job_id}/cancel", include_in_schema=False)
+    def cancel_sched_job(job_id: str, authorization: str | None = Header(default=None)):
+        tid, owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="workloads:submit",
+        )
+        rec = eng._store.get(_NS_JOBS, job_id)
+        if rec is None or str(rec.get("tenant_id")) != tid:
+            return JSONResponse(
+                {"error": {"code": "NotFound", "message": "Job not found"}}, status_code=404
+            )
+        job_owner = str(rec.get("owner_id") or "")
+        uname = owner[5:] if owner.startswith("user:") else owner
+        owner_aliases = {owner, uname, f"user:{uname}"}
+        is_priv = False
+        raw = (
+            authorization[7:].strip()
+            if authorization and authorization.startswith("Bearer ")
+            else ""
+        )
+        ks = getattr(app.state, "api_key_store", None)
+        if not raw.startswith("gp_sk_"):
+            is_priv = True
+        elif ks is not None:
+            krec = ks.verify(raw)
+            if krec is not None and any(
+                s in (krec.scopes or []) for s in ("*", "ops:admin", "approvals:manage")
+            ):
+                is_priv = True
+        if job_owner and job_owner not in owner_aliases and not is_priv:
+            return JSONResponse(
+                {
+                    "error": {
+                        "code": "OwnershipViolation",
+                        "message": "Only the job owner or an authorized admin/lead may cancel this job.",
+                    }
+                },
+                status_code=403,
+            )
+        rec["state"] = "Cancelled"
+        rec["completed_at_ts"] = time.time()
+        eng._store.put(_NS_JOBS, job_id, rec, tenant_id=tid)
+        return JSONResponse(rec)
 
     @app.post("/api/v1/scheduler/jobs/{job_id}/replay", include_in_schema=False)
     async def replay_sched_job(

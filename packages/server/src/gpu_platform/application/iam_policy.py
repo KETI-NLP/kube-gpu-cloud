@@ -467,6 +467,30 @@ class HybridIamEngine:
                     cond_failures.extend(reasons)
         return explicit_deny, explicit_allow, matched, cond_failures
 
+    def check_explicit_deny(
+        self,
+        *,
+        tenant_id: str,
+        owner_id: str,
+        action: str,
+        resource: str = "*",
+    ) -> str | None:
+        """Fast runtime check for AWS-style Explicit Deny statements bound to a principal."""
+        username = owner_id[5:] if owner_id.startswith("user:") else owner_id
+        principals = list(dict.fromkeys([owner_id, f"user:{username}", username]))
+        id_stmts, _ = self._collect_statements(tenant_id, principals)
+        for st in id_stmts:
+            if st.get("effect") != "Deny":
+                continue
+            if not _pattern_matches(st["actions"], action):
+                continue
+            if not _pattern_matches(st["resources"], resource):
+                continue
+            ok, _ = _conditions_satisfied(st.get("conditions") or {}, {"actor_id": owner_id})
+            if ok:
+                return f"Deny:{st.get('id', 'policy')}"
+        return None
+
     def evaluate(
         self,
         *,
@@ -575,6 +599,10 @@ def register_iam_policy_routes(
         else HybridIamEngine(state_store=state_store, metrics_registry=metrics_registry)
     )
     app.state.iam_engine = eng
+    app.state.iam_policy_manager = eng
+    ks = getattr(app.state, "api_key_store", None)
+    if ks is not None:
+        ks._iam_deny_checker = eng.check_explicit_deny
 
     @app.get("/api/v1/iam/roles", include_in_schema=False)
     def list_preset_roles_route(authorization: str | None = Header(default=None)):
@@ -657,9 +685,12 @@ def register_iam_policy_routes(
         )
         try:
             body = await request.json()
+            principal_val = body.get("principal") or body.get("principal_id")
+            if not principal_val:
+                raise KeyError("principal")
             doc = eng.bind_principal(
                 tenant_id=tid,
-                principal=str(body["principal"]),
+                principal=str(principal_val),
                 preset_roles=body.get("preset_roles"),
                 custom_policy_ids=body.get("custom_policy_ids"),
                 permission_boundary_policy_id=body.get("permission_boundary_policy_id"),

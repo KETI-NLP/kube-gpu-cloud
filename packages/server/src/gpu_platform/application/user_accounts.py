@@ -44,7 +44,7 @@ ROLE_SCOPE_MAP: dict[str, list[str]] = {
         "blueprints:read",
     ],
     "TeamLead": [
-        "ops:admin",
+        "approvals:manage",
         "workloads:submit",
         "workspaces:launch",
         "calendar:book",
@@ -407,6 +407,12 @@ class UserAccountManager:
         rows.sort(key=lambda r: str(r.get("created_at", "")))
         return [_public_user(r) for r in rows]
 
+    def get_user(self, tenant_id: str, user_id: str) -> dict[str, Any] | None:
+        rec = self._store.get(_NS_USERS, user_id)
+        if rec is None or str(rec.get("tenant_id", "")) != tenant_id:
+            return None
+        return _public_user(rec)
+
     def update_user(
         self,
         *,
@@ -734,6 +740,46 @@ def register_user_account_routes(
         )
         return {"items": mgr.list_users(tid), "available_roles": ROLE_SCOPE_MAP}
 
+    def _check_role_escalation(
+        authorization: str | None,
+        target_role: str | None,
+        *,
+        existing_role: str | None = None,
+    ) -> JSONResponse | None:
+        """Prevent non-superadmin callers from creating/promoting/deleting users with higher scopes."""
+        ks = getattr(app.state, "api_key_store", None)
+        raw = (
+            authorization[7:].strip()
+            if authorization and authorization.startswith("Bearer ")
+            else ""
+        )
+        if not raw.startswith("gp_sk_") or ks is None:
+            return None
+        krec = ks.verify(raw)
+        if krec is None:
+            return None
+        caller_scopes = set(krec.scopes or [])
+        if "*" in caller_scopes:
+            return None
+        for chk_role in (target_role, existing_role):
+            if not chk_role:
+                continue
+            role_scopes = set(ROLE_SCOPE_MAP.get(chk_role, []))
+            if "*" in role_scopes or not role_scopes.issubset(caller_scopes):
+                return JSONResponse(
+                    {
+                        "error": {
+                            "code": "PrivilegeEscalationDenied",
+                            "message": (
+                                f"Caller lacks required privileges to manage role '{chk_role}' "
+                                "(PlatformSuperAdmin '*' scope required)."
+                            ),
+                        }
+                    },
+                    status_code=403,
+                )
+        return None
+
     @app.post("/api/v1/users", include_in_schema=False)
     async def create_user_route(request: Request, authorization: str | None = Header(default=None)):
         tid, _owner = authenticate_actor_or_api_key(
@@ -745,6 +791,10 @@ def register_user_account_routes(
             required_scope="ops:admin",
         )
         body = await request.json()
+        target_role = str(body.get("role", "Researcher"))
+        esc_err = _check_role_escalation(authorization, target_role)
+        if esc_err is not None:
+            return esc_err
         try:
             user = mgr.create_user(
                 tenant_id=tid,
@@ -752,7 +802,7 @@ def register_user_account_routes(
                 password=str(body.get("password", "")),
                 display_name=str(body.get("display_name", "")),
                 email=str(body.get("email", "")),
-                role=str(body.get("role", "Researcher")),
+                role=target_role,
                 team_id=str(body.get("team_id", "default")),
                 guardrail_id=body.get("guardrail_id"),
                 monthly_budget_microcredits=int(
@@ -783,6 +833,14 @@ def register_user_account_routes(
             required_scope="ops:admin",
         )
         body = await request.json()
+        existing_u = mgr.get_user(tid, user_id)
+        esc_err = _check_role_escalation(
+            authorization,
+            body.get("role"),
+            existing_role=str(existing_u.get("role", "")) if existing_u else None,
+        )
+        if esc_err is not None:
+            return esc_err
         try:
             return mgr.update_user(
                 tenant_id=tid,
@@ -856,6 +914,14 @@ def register_user_account_routes(
             api_key_store=getattr(app.state, "api_key_store", None),
             required_scope="ops:admin",
         )
+        existing_u = mgr.get_user(tid, user_id)
+        esc_err = _check_role_escalation(
+            authorization,
+            None,
+            existing_role=str(existing_u.get("role", "")) if existing_u else None,
+        )
+        if esc_err is not None:
+            return esc_err
         try:
             ok = mgr.delete_user(
                 tenant_id=tid,

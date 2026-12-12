@@ -543,6 +543,12 @@ def register_openai_gateway_routes(
                 return rec
             from gpu_platform.domain.models import Problem
 
+            if api_key_store.verify(credential) is not None:
+                raise Problem(
+                    "Forbidden",
+                    403,
+                    "Scoped API key lacks required scope 'inference:only'.",
+                )
             raise Problem("Unauthenticated", 401, "유효하지 않거나 권한이 없는 API Key입니다.")
         run(lambda: service.me(credential))
         return None

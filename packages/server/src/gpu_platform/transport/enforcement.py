@@ -202,6 +202,19 @@ def authenticate_actor_or_api_key(
                 403,
                 f"Scoped API key is invalid, revoked, expired, or lacks scope '{required_scope}'.",
             )
+        deny_checker = getattr(api_key_store, "_iam_deny_checker", None)
+        if callable(deny_checker) and "*" not in (rec.scopes or []):
+            denied_by = deny_checker(
+                tenant_id=rec.tenant_id,
+                owner_id=rec.owner_id,
+                action=required_scope,
+            )
+            if denied_by:
+                raise Problem(
+                    "ExplicitDenyByIamPolicy",
+                    403,
+                    f"Action '{required_scope}' is explicitly denied by bound IAM policy ({denied_by}).",
+                )
         return rec.tenant_id, rec.owner_id
 
     def _check() -> tuple[str, str]:

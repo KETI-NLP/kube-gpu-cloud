@@ -654,6 +654,7 @@ class SmartGpuAllocatorManager:
         allow_mig: bool = True,
         objective: str = "balanced",
         preferred_sku: str | None = None,
+        allowed_skus: list[str] | None = None,
         override_nodes: list[dict[str, Any]] | None = None,
     ) -> dict[str, Any]:
         obj = str(objective or "balanced").strip().lower()
@@ -698,6 +699,7 @@ class SmartGpuAllocatorManager:
         req_ram = profile.get("required_ram_gib")
         explicit_gpus = gpus is not None
         pref_sku_up = preferred_sku.strip().upper() if preferred_sku else ""
+        allowed_skus_up = [s.strip().upper() for s in (allowed_skus or []) if str(s).strip()]
 
         rejected: list[dict[str, Any]] = []
         candidates: list[dict[str, Any]] = []
@@ -787,6 +789,18 @@ class SmartGpuAllocatorManager:
                             "gpu_index": g_idx,
                             "gpu_sku": g_sku,
                             "reason": f"unhealthy_gpu(health={health},temp={temp_c}C,xids={len(xids)},ecc={ecc})",
+                        }
+                    )
+                    continue
+                if allowed_skus_up and not any(
+                    a == g_sku.upper() or a in g_sku.upper() for a in allowed_skus_up
+                ):
+                    rejected.append(
+                        {
+                            "node": node_name,
+                            "gpu_index": g_idx,
+                            "gpu_sku": g_sku,
+                            "reason": "guardrail_sku_disallowed",
                         }
                     )
                     continue
@@ -1380,7 +1394,8 @@ def register_smart_gpu_allocator_routes(
             else None,
             "allow_mig": bool(body.get("allow_mig", True)),
             "objective": str(body.get("objective", "balanced")),
-            "preferred_sku": str(body["preferred_sku"]) if body.get("preferred_sku") else None,
+            "preferred_sku": str(body.get("preferred_sku") or body.get("preferred_gpu_sku") or "")
+            or None,
             "override_nodes": body.get("override_nodes"),
         }
 
@@ -1424,8 +1439,10 @@ def register_smart_gpu_allocator_routes(
         )
         body = await request.json()
         gr_mgr = getattr(app.state, "guardrail_profile_manager", None)
+        eff_allowed_skus: list[str] | None = None
         if gr_mgr is not None:
             req_gpus = body.get("required_gpus")
+            pref_sku_val = str(body.get("preferred_sku") or body.get("preferred_gpu_sku") or "") or None
             ok_gr, viol = gr_mgr.check_action(
                 tenant_id=tid,
                 owner_id=owner,
@@ -1434,7 +1451,7 @@ def register_smart_gpu_allocator_routes(
                 smart_allocator_manager=mgr,
                 scheduling_policy_engine=getattr(app.state, "scheduler_engine", None),
                 gpus=int(req_gpus) if req_gpus is not None else 1,
-                gpu_sku=str(body.get("preferred_sku") or "") or None,
+                gpu_sku=pref_sku_val,
                 duration_hours=float(body.get("duration_hours", 1.0)),
                 cluster_id=str(body.get("cluster_id") or "").strip() or "in-cluster-local",
                 cluster_action="submit",
@@ -1445,6 +1462,16 @@ def register_smart_gpu_allocator_routes(
                     {"allocated": False, "error": viol},
                     status_code=int(viol.get("status_code", 403)),
                 )
+            eff_gr = gr_mgr.resolve_effective(
+                tenant_id=tid,
+                owner_id=owner,
+                user_account_manager=getattr(app.state, "user_account_manager", None),
+                team_budget_cap_manager=getattr(app.state, "team_budget_cap_manager", None),
+            )
+            if not eff_gr.get("is_admin") and eff_gr.get("guardrail"):
+                skus_list = list(eff_gr["guardrail"].get("allowed_skus") or [])
+                if skus_list:
+                    eff_allowed_skus = skus_list
         try:
             out = mgr.allocate(
                 tenant_id=tid,
@@ -1456,8 +1483,34 @@ def register_smart_gpu_allocator_routes(
                 team=str(body.get("team", "")),
                 auto_submit=bool(body.get("auto_submit", False)),
                 command=body.get("command"),
+                allowed_skus=eff_allowed_skus,
                 **_parse_match_kwargs(body),
             )
+            if (
+                not out.get("allocated")
+                and eff_allowed_skus
+                and any(
+                    r.get("reason") == "guardrail_sku_disallowed"
+                    for r in (out.get("rejected_candidates") or [])
+                )
+            ):
+                return JSONResponse(
+                    {
+                        "allocated": False,
+                        "error": {
+                            "code": "GuardrailViolation",
+                            "status_code": 403,
+                            "rule": "allowed_skus",
+                            "allowed_skus": eff_allowed_skus,
+                            "message": (
+                                "Matching GPU SKU(s) are not permitted by your Guardrail "
+                                f"(allowed: {', '.join(eff_allowed_skus)})."
+                            ),
+                        },
+                        "rejected_candidates": out.get("rejected_candidates") or [],
+                    },
+                    status_code=403,
+                )
             if out.get("allocated") and gr_mgr is not None:
                 est_uc = int(
                     body.get("estimated_microcredits")
@@ -1478,12 +1531,8 @@ def register_smart_gpu_allocator_routes(
                 {"error": {"code": "InvalidInput", "message": str(exc)}}, status_code=422
             )
 
-    @app.post("/api/v1/allocator/release/{allocation_id}", include_in_schema=False)
-    def smart_allocator_release_route(
-        allocation_id: str, authorization: str | None = Header(default=None)
-    ):
-        """Release a smart GPU allocation back to the live free pool."""
-        tid, _owner = authenticate_actor_or_api_key(
+    def _release_allocation_with_ownership(allocation_id: str, authorization: str | None):
+        tid, owner = authenticate_actor_or_api_key(
             uow_factory,
             run,
             token_parser,
@@ -1491,6 +1540,41 @@ def register_smart_gpu_allocator_routes(
             api_key_store=getattr(app.state, "api_key_store", None),
             required_scope="workloads:submit",
         )
+        # Ownership check: only allocation owner or admin ('*' / 'ops:admin') may release
+        existing = mgr._store.get(_NS_SMART_ALLOCATIONS, allocation_id)
+        if existing is None or str(existing.get("tenant_id")) != tid:
+            return JSONResponse(
+                {"error": {"code": "NotFound", "message": f"Allocation '{allocation_id}' not found"}},
+                status_code=404,
+            )
+        alloc_owner = str(existing.get("owner") or "")
+        uname = owner[5:] if owner.startswith("user:") else owner
+        owner_aliases = {owner, uname, f"user:{uname}"}
+        is_priv_admin = False
+        raw = (
+            authorization[7:].strip()
+            if authorization and authorization.startswith("Bearer ")
+            else ""
+        )
+        ks = getattr(app.state, "api_key_store", None)
+        if not raw.startswith("gp_sk_"):
+            is_priv_admin = True
+        elif ks is not None:
+            krec = ks.verify(raw)
+            if krec is not None and (
+                "*" in (krec.scopes or []) or "ops:admin" in (krec.scopes or [])
+            ):
+                is_priv_admin = True
+        if alloc_owner and alloc_owner not in owner_aliases and not is_priv_admin:
+            return JSONResponse(
+                {
+                    "error": {
+                        "code": "OwnershipViolation",
+                        "message": "Only the allocation owner or a platform admin may release this GPU allocation.",
+                    }
+                },
+                status_code=403,
+            )
         try:
             return mgr.release(
                 tenant_id=tid,
@@ -1502,6 +1586,20 @@ def register_smart_gpu_allocator_routes(
             return JSONResponse(
                 {"error": {"code": "NotFound", "message": str(exc)}}, status_code=404
             )
+
+    @app.post("/api/v1/allocator/release/{allocation_id}", include_in_schema=False)
+    def smart_allocator_release_route(
+        allocation_id: str, authorization: str | None = Header(default=None)
+    ):
+        """Release a smart GPU allocation back to the live free pool."""
+        return _release_allocation_with_ownership(allocation_id, authorization)
+
+    @app.delete("/api/v1/allocator/allocations/{allocation_id}", include_in_schema=False)
+    def smart_allocator_delete_route(
+        allocation_id: str, authorization: str | None = Header(default=None)
+    ):
+        """RESTful alias to release a smart GPU allocation back to the live free pool."""
+        return _release_allocation_with_ownership(allocation_id, authorization)
 
     @app.get("/api/v1/allocator/allocations", include_in_schema=False)
     def smart_allocator_list_route(

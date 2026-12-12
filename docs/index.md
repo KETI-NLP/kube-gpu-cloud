@@ -1,7 +1,9 @@
 # Kube GPU Cloud 문서 포털
 
-**Kube GPU Cloud** (`KETI-NLP/kube-gpu-cloud`, `v4.13.0`) 공식 문서에 오신 것을 환영합니다.  
+**Kube GPU Cloud** (`KETI-NLP/kube-gpu-cloud`, `v4.13.1`) 공식 문서에 오신 것을 환영합니다.  
 역할에 맞는 가이드를 선택해 시작하세요.
+
+- **NEW (`v4.13.1` Multi-Persona RBAC, Ownership Isolation & Live IAM Hardening)**: [실환경 8대 역할 적대적 컴퓨팅 테스트로 발견한 6대 보안·거버넌스 결함 전면 수정 — 권한 상승 차단(`403`)·타인 자원 소유권 보호(`403 OwnershipViolation`)·`SmartGpuAllocator` `allowed_skus` 강제·스케줄러 자동 비용 추정(`402` 예산 우회 차단)·AWS 커스텀 IAM `Explicit Deny` 전 API 실시간 강제·OpenAI `403` 정렬](releases/v4.13.1.md)
 
 - **NEW (`v4.13.0` Human-Centered UI/UX Visual Overhaul)**: [실화면 1440×900 스크린샷 감사 기반 7대 시각·UX 전면 개선 — 상단바 1줄 고정, Copilot 기본 접힘(+320px), 5-KPI 1행 정렬, 토폴로지 SVG 텍스트 겹침 0, `Connect AI Agent` 상단 Step 2 JSON & 폐기/세션 키 숨김, `Smart GPU Allocator` 라벨 폼, `Services` 3열 스크롤 카드, `Users` 클러스터 배지·가로 액션 & 한/영 `I18N` 확장](releases/v4.13.0.md)
 

@@ -837,10 +837,16 @@ def register_guardrail_profile_routes(
                 max_concurrent_gpus=int(body.get("max_concurrent_gpus", 4)),
                 max_duration_hours=int(body.get("max_duration_hours", 24)),
                 monthly_budget_microcredits=int(body.get("monthly_budget_microcredits", 100000)),
-                allowed_skus=body.get("allowed_skus") or [],
+                allowed_skus=body.get("allowed_skus")
+                if body.get("allowed_skus") is not None
+                else (body.get("allowed_gpu_skus") or []),
                 allowed_clusters=body.get("allowed_clusters") or [],
                 blocked_mcp_tools=body.get("blocked_mcp_tools") or [],
-                allow_urgent_expedite=bool(body.get("allow_urgent_expedite", False)),
+                allow_urgent_expedite=bool(
+                    body.get("allow_urgent_expedite")
+                    if "allow_urgent_expedite" in body
+                    else body.get("allow_expedite", False)
+                ),
             )
         except (ValueError, TypeError) as exc:
             return JSONResponse(
@@ -872,10 +878,16 @@ def register_guardrail_profile_routes(
                 max_concurrent_gpus=int(body.get("max_concurrent_gpus", 4)),
                 max_duration_hours=int(body.get("max_duration_hours", 24)),
                 monthly_budget_microcredits=int(body.get("monthly_budget_microcredits", 100000)),
-                allowed_skus=body.get("allowed_skus") or [],
+                allowed_skus=body.get("allowed_skus")
+                if body.get("allowed_skus") is not None
+                else (body.get("allowed_gpu_skus") or []),
                 allowed_clusters=body.get("allowed_clusters") or [],
                 blocked_mcp_tools=body.get("blocked_mcp_tools") or [],
-                allow_urgent_expedite=bool(body.get("allow_urgent_expedite", False)),
+                allow_urgent_expedite=bool(
+                    body.get("allow_urgent_expedite")
+                    if "allow_urgent_expedite" in body
+                    else body.get("allow_expedite", False)
+                ),
             )
         except (ValueError, TypeError) as exc:
             return JSONResponse(
@@ -939,6 +951,13 @@ def register_guardrail_profile_routes(
         )
         try:
             body = await request.json()
+            raw_action = str(
+                body.get("exceed_action")
+                if body.get("exceed_action") is not None
+                else body.get("overage_policy", "block")
+            ).strip().lower()
+            if raw_action == "downgrade_spot":
+                raw_action = "downgrade_to_spot"
             rec = mgr.upsert_team(
                 tenant_id=tid,
                 team_id=str(body.get("team_id", "")),
@@ -946,7 +965,7 @@ def register_guardrail_profile_routes(
                 description=str(body.get("description", "")),
                 default_guardrail_id=str(body.get("default_guardrail_id", "gr-standard-researcher")),
                 monthly_budget_microcredits=int(body.get("monthly_budget_microcredits", 250000)),
-                exceed_action=str(body.get("exceed_action", "block")),
+                exceed_action=raw_action,
                 team_budget_cap_manager=getattr(app.state, "team_budget_cap_manager", None),
             )
         except (ValueError, TypeError) as exc:

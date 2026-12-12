@@ -317,6 +317,17 @@ def register_workspace_routes(
     @app.post("/api/v1/workspaces", include_in_schema=False)
     async def launch_workspace(request: Request, authorization: str | None = Header(default=None)):
         credential = token_parser(authorization)
+        key_store = getattr(app.state, "api_key_store", None)
+        # Always authenticate & enforce scope BEFORE request body validation (defense-in-depth)
+        if credential.startswith("gp_sk_") and key_store is not None:
+            tenant_id, owner_id = authenticate_actor_or_api_key(
+                uow_factory,
+                run,
+                token_parser,
+                authorization,
+                api_key_store=key_store,
+                required_scope="workspaces:launch",
+            )
         try:
             body = await request.json()
         except Exception:
@@ -333,7 +344,6 @@ def register_workspace_routes(
             )
 
         def _auth() -> tuple[str, str]:
-            key_store = getattr(app.state, "api_key_store", None)
             if credential.startswith("gp_sk_") and key_store is not None:
                 return authenticate_actor_or_api_key(
                     uow_factory,
@@ -414,7 +424,7 @@ def register_workspace_routes(
 
     @app.post("/api/v1/workspaces/{workspace_id}/stop", include_in_schema=False)
     def stop_workspace(workspace_id: str, authorization: str | None = Header(default=None)):
-        tid, _owner = authenticate_actor_or_api_key(
+        tid, owner = authenticate_actor_or_api_key(
             uow_factory,
             run,
             token_parser,
@@ -426,6 +436,31 @@ def register_workspace_routes(
         if ws is None or ws.tenant_id != tid:
             return JSONResponse(
                 {"error": {"code": "NotFound", "message": "Workspace not found"}}, status_code=404
+            )
+        uname = owner[5:] if owner.startswith("user:") else owner
+        owner_aliases = {owner, uname, f"user:{uname}"}
+        is_priv = False
+        raw = (
+            authorization[7:].strip()
+            if authorization and authorization.startswith("Bearer ")
+            else ""
+        )
+        ks = getattr(app.state, "api_key_store", None)
+        if not raw.startswith("gp_sk_"):
+            is_priv = True
+        elif ks is not None:
+            krec = ks.verify(raw)
+            if krec is not None and ("*" in (krec.scopes or []) or "ops:admin" in (krec.scopes or [])):
+                is_priv = True
+        if ws.owner_id and ws.owner_id not in owner_aliases and not is_priv:
+            return JSONResponse(
+                {
+                    "error": {
+                        "code": "OwnershipViolation",
+                        "message": "Only the workspace owner or a platform admin may stop this workspace.",
+                    }
+                },
+                status_code=403,
             )
         stopped = mgr.stop(workspace_id, reason="UserStopped")
         return JSONResponse(asdict(stopped) if stopped is not None else {})
