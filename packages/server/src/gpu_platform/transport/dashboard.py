@@ -234,6 +234,19 @@ DASHBOARD_HTML = """<!DOCTYPE html>
   .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; margin-bottom: 18px; }
   .alloc-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-bottom: 12px; }
   .alloc-form-grid .field { margin-bottom: 0; }
+  /* Multi-Cluster Fleet Overview Grid (v4.14.0) */
+  .fleet-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 12px; }
+  .fleet-card { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; background: var(--surface); transition: border-color .15s, box-shadow .15s; display: flex; flex-direction: column; gap: 8px; }
+  .fleet-card:hover { border-color: var(--primary); box-shadow: 0 2px 8px rgba(26,115,232,.08); }
+  .fleet-card.active-cls { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+  .fleet-card.unreachable { border-color: rgba(217,48,37,.45); background: rgba(217,48,37,.03); }
+  .fleet-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .fleet-card-title { font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fleet-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; font-size: 11.5px; }
+  .fleet-metric-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 7px; padding: 6px 8px; }
+  .fleet-metric-lbl { font-size: 10px; color: var(--muted); }
+  .fleet-metric-val { font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; margin-top: 2px; }
+  .fleet-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: auto; padding-top: 4px; border-top: 1px dashed var(--border); font-size: 11px; color: var(--muted); }
   .kpi-card {
     background: var(--surface); border: 1px solid var(--border); border-radius: 11px;
     padding: 14px 16px; box-shadow: var(--shadow); min-width: 0;
@@ -902,6 +915,23 @@ DASHBOARD_HTML = """<!DOCTYPE html>
           </div>
         </section>
 
+        <!-- v4.14.0 Multi-Cluster Fleet Overview Board -->
+        <section class="panel" id="fleetOverviewPanel" style="padding:14px 16px;">
+          <div class="panel-head" style="margin-bottom:10px;">
+            <div>
+              <h3 data-i18n="hdr_fleet_overview">Multi-Cluster Fleet Overview</h3>
+              <div class="panel-desc" id="fleetOverviewSummary">Compare live GPU availability, DiskPressure, queues &amp; your effective role across every permitted cluster</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <button type="button" id="refreshFleetBtn" class="secondary" style="padding:4px 10px;font-size:12px;">↻ Refresh Fleet</button>
+              <button type="button" data-jump="clusters" class="secondary" style="padding:4px 10px;font-size:12px;">+ Manage Clusters</button>
+            </div>
+          </div>
+          <div id="fleetOverviewGrid" class="fleet-grid">
+            <div style="color:var(--muted);font-size:12px;">Sign in to inspect multi-cluster fleet status.</div>
+          </div>
+        </section>
+
         <div class="kpi-grid">
           <div class="kpi-card"><div class="kpi-label">Active GPU Reservations</div><div class="kpi-value" id="mActive">-</div><div class="kpi-sub">Held / Bound GPUs</div></div>
           <div class="kpi-card"><div class="kpi-label">Settled Serving Groups</div><div class="kpi-value" id="mSettled">-</div><div class="kpi-sub">Verified DRA return</div></div>
@@ -1007,6 +1037,13 @@ DASHBOARD_HTML = """<!DOCTYPE html>
             <div class="field">
               <label data-i18n="lbl_req_storage">Required Storage (GiB, optional)</label>
               <input id="v40StorageGib" type="number" min="0" step="10" title="Required Storage (GiB, optional — auto-estimated if blank)" placeholder="Auto (e.g. 200)" />
+            </div>
+            <div class="field">
+              <label data-i18n="lbl_target_cluster">Target Cluster</label>
+              <select id="v40TargetCluster">
+                <option value="auto">✨ Auto — Best Eligible Cluster</option>
+                <option value="in-cluster-local">☸ Local In-Cluster Kubernetes</option>
+              </select>
             </div>
             <div class="field">
               <label data-i18n="lbl_objective">Optimization Objective</label>
@@ -3363,7 +3400,7 @@ async function loadSmartAllocations(silent = false) {
     if ($("v40AllocsBody")) {
       $("v40AllocsBody").innerHTML = items.length
         ? items.map((a) => `<tr>
-            <td class="mono">${esc(a.id)}</td>
+            <td class="mono">${esc(a.id)}<div><span class="badge">${esc(a.cluster_id || "in-cluster-local")}</span></div></td>
             <td><strong>${esc(a.workload_name || "-")}</strong><div class="mono" style="color:var(--muted);">${esc(a.workload_type || "")}</div></td>
             <td class="mono">${esc(a.node)} / GPU ${esc(JSON.stringify(a.gpu_indices || []))}</td>
             <td>${esc(a.gpu_sku)}${a.mig_profile ? ` <span class="mig-chip">MIG ${esc(a.mig_profile)}</span>` : ""}</td>
@@ -3595,19 +3632,21 @@ async function loadSchedulerQueue(silent = false) {
   const tok = getToken();
   if (!tok) { if (!silent) openLoginModal(); return; }
   try {
-    const res = await apiReq("GET", "/api/v1/scheduler/queue", tok);
+    const activeCid = ($("globalClusterSelect")?.value || "").trim();
+    const qs = activeCid && activeCid !== "all" ? `?cluster_id=${encodeURIComponent(activeCid)}` : "";
+    const res = await apiReq("GET", `/api/v1/scheduler/queue${qs}`, tok);
     const pending = res.pending_approvals || [];
     const queued = res.queue || [];
     const total = pending.length + queued.length;
-    if ($("schedQueueCount")) $("schedQueueCount").textContent = `${pending.length} pending approval · ${queued.length} queued`;
+    if ($("schedQueueCount")) $("schedQueueCount").textContent = `${pending.length} pending approval · ${queued.length} queued (${activeCid || "all"})`;
     const tb = $("schedQueueBody");
     if (!tb) return;
     if (!total) {
-      tb.innerHTML = '<tr><td colspan="5" style="color:var(--muted);">No queued or pending-approval scheduler jobs. Submit one above to test queue scoring &amp; 1-click expedite/approval.</td></tr>';
+      tb.innerHTML = '<tr><td colspan="5" style="color:var(--muted);">No queued or pending-approval scheduler jobs on this cluster. Submit one above to test queue scoring &amp; 1-click expedite/approval.</td></tr>';
       return;
     }
     const pendingRows = pending.map((j) => `<tr>
-      <td><span class="pill warn">Approval</span> <strong>${esc(j.name)}</strong><div class="mono" style="color:var(--muted);">${esc(j.job_id)}</div></td>
+      <td><span class="pill warn">Approval</span> <strong>${esc(j.name)}</strong> <span class="badge">${esc(j.cluster_id || "in-cluster-local")}</span><div class="mono" style="color:var(--muted);">${esc(j.job_id)}</div></td>
       <td><span class="badge">${esc(j.priority_tier)}</span></td>
       <td class="mono">${esc(j.gpus)} GPU · ${esc(j.estimated_minutes)}m</td>
       <td><span class="pill warn">PendingApproval</span></td>
@@ -3617,10 +3656,10 @@ async function loadSchedulerQueue(silent = false) {
       </td>
     </tr>`);
     const queuedRows = queued.map((j) => `<tr>
-      <td><span class="badge">#${esc(j.position)}</span> <strong>${esc(j.name)}</strong><div class="mono" style="color:var(--muted);">${esc(j.job_id)}</div></td>
+      <td><span class="badge">#${esc(j.position)}</span> <strong>${esc(j.name)}</strong> <span class="badge">${esc(j.cluster_id || "in-cluster-local")}</span><div class="mono" style="color:var(--muted);">${esc(j.job_id)}</div></td>
       <td><span class="badge ${j.expedited || j.priority_tier === "urgent" ? "ok" : ""}">${esc(j.priority_tier)}${j.expedited ? " ⚡" : ""}</span></td>
       <td class="mono">${esc(j.gpus)} GPU · ${esc(j.estimated_minutes)}m</td>
-      <td class="mono"><strong>${esc(Number(j.score || 0).toFixed(2))}</strong> · ${esc(j.state)}</td>
+      <td class="mono"><strong>${esc(Number(j.score || 0).toFixed(2))}</strong> · ${j.state === "PausedByPreemption" ? '<span class="pill warn">⏸ Paused (Auto-Resume)</span>' : esc(j.state)}</td>
       <td>${!j.expedited ? `<button type="button" class="secondary" data-expedite-qjob="${esc(j.job_id)}">⚡ Expedite</button>` : '<span class="mono" style="color:var(--ok);">Expedited</span>'}</td>
     </tr>`);
     tb.innerHTML = [...pendingRows, ...queuedRows].join("");
@@ -3893,6 +3932,62 @@ function renderServerCardsGrid(allNodes) {
   }).join("");
 }
 
+async function loadFleetOverview(silent = true) {
+  const tok = getToken();
+  const grid = $("fleetOverviewGrid");
+  if (!tok || !grid) return;
+  try {
+    const res = await apiReq("GET", "/api/v1/clusters/fleet-summary", tok);
+    const clusters = res.clusters || [];
+    const sum = res.summary || {};
+    if ($("fleetOverviewSummary")) {
+      $("fleetOverviewSummary").textContent = `${sum.total_clusters || clusters.length} permitted cluster(s) · ${sum.healthy_clusters ?? 0} healthy · ${sum.free_gpus ?? 0}/${sum.total_gpus ?? 0} GPUs free · ${sum.queued_jobs ?? 0} queued · ${sum.paused_jobs ?? 0} paused`;
+    }
+    const activeCid = ($("globalClusterSelect")?.value || "in-cluster-local").trim();
+    if ($("v40TargetCluster")) {
+      const prev = $("v40TargetCluster").value || "auto";
+      const opts = ['<option value="auto">✨ Auto — Best Eligible Cluster (Failover)</option>'].concat(
+        clusters.map((c) => `<option value="${esc(c.id)}">☸ ${esc(c.name)} (${esc(c.free_gpus)}/${esc(c.total_gpus)} free · ${esc(c.effective_role)})</option>`)
+      );
+      $("v40TargetCluster").innerHTML = opts.join("");
+      if ([...$("v40TargetCluster").options].some((o) => o.value === prev)) $("v40TargetCluster").value = prev;
+    }
+    if (!clusters.length) {
+      grid.innerHTML = '<div style="color:var(--muted);font-size:12px;">No clusters available for your account.</div>';
+      return;
+    }
+    grid.innerHTML = clusters.map((c) => {
+      const isUnreach = c.status === "Unreachable";
+      const isActive = c.id === activeCid || (activeCid === "kube-gpu-cloud" && c.id === "in-cluster-local");
+      const statusPill = isUnreach
+        ? '<span class="pill err">Unreachable</span>'
+        : '<span class="pill ok">Connected</span>';
+      const skuText = (c.gpu_skus && c.gpu_skus.length) ? c.gpu_skus.join(", ") : (isUnreach ? "Network timeout" : "Auto-probed");
+      return `<div class="fleet-card ${isActive ? "active-cls" : ""} ${isUnreach ? "unreachable" : ""}">
+        <div class="fleet-card-head">
+          <div class="fleet-card-title" title="${esc(c.id)}">☸ ${esc(c.name)}</div>
+          ${statusPill}
+        </div>
+        <div class="fleet-metrics">
+          <div class="fleet-metric-box"><div class="fleet-metric-lbl">GPUs Free</div><div class="fleet-metric-val">${esc(c.free_gpus)} / ${esc(c.total_gpus)}</div></div>
+          <div class="fleet-metric-box"><div class="fleet-metric-lbl">VRAM</div><div class="fleet-metric-val">${esc(c.total_vram_gib || 0)} GiB</div></div>
+          <div class="fleet-metric-box"><div class="fleet-metric-lbl">Queue / Paused</div><div class="fleet-metric-val">${esc(c.queued_jobs || 0)} / ${esc(c.paused_jobs || 0)}</div></div>
+        </div>
+        <div style="font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:6px;">
+          <span class="mono" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(skuText)}</span>
+          ${c.disk_pressure_nodes ? `<span style="color:var(--bad);font-weight:700;">⚠ DP:${esc(c.disk_pressure_nodes)}</span>` : ""}
+        </div>
+        <div class="fleet-card-foot">
+          <span>Role: <strong style="color:var(--primary);">${esc(c.effective_role)}</strong></span>
+          <button type="button" class="secondary" style="padding:3px 9px;font-size:11px;" data-switch-fleet-cluster="${esc(c.id)}">${isActive ? "✓ Active" : "Switch →"}</button>
+        </div>
+      </div>`;
+    }).join("");
+  } catch (err) {
+    if (!silent) showToast(err.message, "bad");
+  }
+}
+
 async function loadClusterList() {
   const tok = getToken();
   if (!tok) return;
@@ -3905,6 +4000,7 @@ async function loadClusterList() {
       ).join("");
     }
   } catch (_) {}
+  loadFleetOverview(true);
 }
 
 function stopTelemetryStream() {
@@ -5014,7 +5110,7 @@ const I18N = {
     nav_clusters: "Clusters (Kubeconfig)", nav_users: "Users & Directory", nav_iam: "IAM, Keys & Audit",
     hdr_overview: "Cluster Overview", hdr_smart_alloc: "Smart GPU Allocator & Workload Fit",
     hdr_compute_title: "Smart GPU Allocator", sub_compute: "Workload physics VRAM/TFLOPS/HBM matching, 5-dimension scoring & atomic GPU/MIG/NVLink claiming.",
-    btn_view_jobs: "🚀 View Workloads & Jobs →", lbl_workload_type: "Workload Type", lbl_model_size: "Model Size (Billion Params)", lbl_req_storage: "Required Storage (GiB, optional)", lbl_objective: "Optimization Objective",
+    btn_view_jobs: "🚀 View Workloads & Jobs →", hdr_fleet_overview: "Multi-Cluster Fleet Overview", lbl_target_cluster: "Target Cluster", lbl_workload_type: "Workload Type", lbl_model_size: "Model Size (Billion Params)", lbl_req_storage: "Required Storage (GiB, optional)", lbl_objective: "Optimization Objective",
     btn_match_gpu: "Auto-Match Best GPU", btn_alloc_gpu: "Allocate Live GPU", btn_refresh_allocs: "↻ Refresh Allocations",
     hdr_connect_title: "Connect AI Agent — Remote MCP URL, Personal API Key & CLI",
     sub_connect: "Generate a personal role-scoped API key (self-service for every user) and copy/download ready-to-paste MCP config for Antigravity, Cursor, Claude Desktop, Gemini CLI, or gpuctl.",
@@ -5042,7 +5138,7 @@ const I18N = {
     nav_clusters: "클러스터 등록 (Kubeconfig)", nav_users: "사용자 디렉터리", nav_iam: "권한(IAM) · 키 · 감사",
     hdr_overview: "클러스터 개요 대시보드", hdr_smart_alloc: "스마트 GPU 자동 추천 & 할당",
     hdr_compute_title: "스마트 GPU 자동 할당기", sub_compute: "모델 크기·워크로드 기반 VRAM/TFLOPS/스토리지 물리 계산 및 최적 GPU 자동 매칭·할당.",
-    btn_view_jobs: "🚀 워크로드 & 작업 보기 →", lbl_workload_type: "워크로드 유형", lbl_model_size: "모델 크기 (B 파라미터)", lbl_req_storage: "필요 스토리지 (GiB, 선택)", lbl_objective: "최적화 기준",
+    btn_view_jobs: "🚀 워크로드 & 작업 보기 →", hdr_fleet_overview: "멀티클러스터 통합 플릿 현황", lbl_target_cluster: "대상 클러스터", lbl_workload_type: "워크로드 유형", lbl_model_size: "모델 크기 (B 파라미터)", lbl_req_storage: "필요 스토리지 (GiB, 선택)", lbl_objective: "최적화 기준",
     btn_match_gpu: "최적 GPU 자동 매칭", btn_alloc_gpu: "실시간 GPU 할당", btn_refresh_allocs: "↻ 할당 목록 새로고침",
     hdr_connect_title: "AI 에이전트 연결 — 원격 MCP URL · 개인 API 키 · CLI",
     sub_connect: "본인 권한 범위 내 개인 API 키를 발급받고 Antigravity · Cursor · Claude · Gemini CLI용 MCP 설정을 원클릭으로 복사하세요.",
@@ -5244,13 +5340,20 @@ $("globalClusterSelect").addEventListener("change", async () => {
   const cname = $("globalClusterSelect").selectedOptions?.[0]?.textContent || $("globalClusterSelect").value;
   const wt = showToast(`Loading cluster '${cname}'…`, "loading", 0);
   try {
-    await Promise.allSettled([refreshClusterTopology(true), loadClusterServicesAndStorage(true)]);
+    await Promise.allSettled([
+      refreshClusterTopology(true),
+      loadClusterServicesAndStorage(true),
+      loadFleetOverview(true),
+      loadSmartAllocations(true),
+      loadSchedulerQueue(true),
+    ]);
     startTelemetryStream();
   } finally {
     if (wt) wt.remove();
   }
   showToast(`Switched active cluster to ${cname}`, "ok", 3500);
 });
+$("refreshFleetBtn")?.addEventListener("click", () => loadFleetOverview(false));
 $("topoMatrixNodeSelect")?.addEventListener("change", () => {
   if (lastTopologyData) renderTopoMatrix(lastTopologyData);
 });
@@ -5652,22 +5755,34 @@ $("v37EvalAutoBtn").addEventListener("click", async () => {
 });
 
 $("v40MatchGpuBtn").addEventListener("click", async () => {
-  const payload = { workload_type: $("v40WorkloadType").value, model_params_b: parseFloat($("v40ParamsB").value || "14"), objective: $("v40Objective").value };
+  const payload = {
+    workload_type: $("v40WorkloadType").value,
+    model_params_b: parseFloat($("v40ParamsB").value || "14"),
+    objective: $("v40Objective").value,
+    cluster_id: $("v40TargetCluster")?.value || "auto",
+  };
   const stRaw = $("v40StorageGib")?.value?.trim();
   if (stRaw) payload.required_storage_gib = parseFloat(stRaw);
   const data = await callAndLog("/api/v1/allocator/match", "POST", payload, "v40Log");
   renderAllocatorCard(data);
 });
 $("v40AllocGpuBtn").addEventListener("click", async () => {
-  const payload = { workload_name: "ui-smart-alloc", workload_type: $("v40WorkloadType").value, model_params_b: parseFloat($("v40ParamsB").value || "14"), objective: $("v40Objective").value };
+  const payload = {
+    workload_name: "ui-smart-alloc",
+    workload_type: $("v40WorkloadType").value,
+    model_params_b: parseFloat($("v40ParamsB").value || "14"),
+    objective: $("v40Objective").value,
+    cluster_id: $("v40TargetCluster")?.value || "auto",
+  };
   const stRaw = $("v40StorageGib")?.value?.trim();
   if (stRaw) payload.required_storage_gib = parseFloat(stRaw);
   const data = await callAndLog("/api/v1/allocator/allocate", "POST", payload, "v40Log");
   renderAllocatorCard(data);
   if (data && data.allocated) {
-    showToast(`Allocated ${data.allocation.gpu_sku} (${data.allocation.id})`, "ok");
+    showToast(`Allocated ${data.allocation.gpu_sku} on ${data.allocation.cluster_id || "cluster"} (${data.allocation.id})`, "ok");
     refreshClusterTopology(true);
     loadSmartAllocations(true);
+    loadFleetOverview(true);
   }
 });
 $("v40ListAllocsBtn").addEventListener("click", () => loadSmartAllocations(false));
@@ -5692,6 +5807,21 @@ document.body.addEventListener("click", async (e) => {
   }
   const btn = e.target.closest("button");
   if (!btn) return;
+  if (btn.dataset.switchFleetCluster) {
+    const cid = btn.dataset.switchFleetCluster;
+    const sel = $("globalClusterSelect");
+    if (sel) {
+      if (![...sel.options].some((o) => o.value === cid)) {
+        const opt = document.createElement("option");
+        opt.value = cid;
+        opt.textContent = `☸ ${cid}`;
+        sel.appendChild(opt);
+      }
+      sel.value = cid;
+      sel.dispatchEvent(new Event("change"));
+    }
+    return;
+  }
   if (btn.dataset.togglePw) {
     const inp = $(btn.dataset.togglePw);
     if (inp) {

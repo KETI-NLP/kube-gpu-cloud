@@ -655,6 +655,8 @@ class SmartGpuAllocatorManager:
         objective: str = "balanced",
         preferred_sku: str | None = None,
         allowed_skus: list[str] | None = None,
+        cluster_id: str | None = None,
+        cluster_registry_manager=None,
         override_nodes: list[dict[str, Any]] | None = None,
     ) -> dict[str, Any]:
         obj = str(objective or "balanced").strip().lower()
@@ -662,6 +664,12 @@ class SmartGpuAllocatorManager:
             raise ValueError(
                 f"objective must be one of: {', '.join(sorted(_OBJECTIVE_WEIGHTS.keys()))}"
             )
+
+        norm_cid = (
+            "in-cluster-local"
+            if str(cluster_id or "").strip() in {"", "in-cluster", "in-cluster-local", "kube-gpu-cloud"}
+            else str(cluster_id).strip()
+        )
 
         profile = estimate_workload_requirements(
             workload_type=workload_type,
@@ -681,13 +689,32 @@ class SmartGpuAllocatorManager:
             allow_mig=allow_mig,
         )
 
-        # Read live nodes from ClusterMonitorManager (or override_nodes for what-if simulation)
+        # Read per-cluster live/ingested nodes from ClusterMonitorManager or remote ClusterRegistry
+        cluster_unreachable = False
         if override_nodes is not None:
             raw_nodes = list(override_nodes)
             inventory_source = "simulation_override"
         elif cluster_monitor_manager is not None:
-            raw_nodes = list(cluster_monitor_manager.get_raw_state(tenant_id).get("nodes") or [])
-            inventory_source = "live_cluster_monitor"
+            raw_state = cluster_monitor_manager.get_raw_state(tenant_id, cluster_id=norm_cid)
+            raw_nodes = list(raw_state.get("nodes") or [])
+            inventory_source = (
+                "live_cluster_monitor" if norm_cid == "in-cluster-local" else f"cluster_snapshot:{norm_cid}"
+            )
+            if (
+                not raw_nodes
+                and norm_cid != "in-cluster-local"
+                and cluster_registry_manager is not None
+                and hasattr(cluster_registry_manager, "poll_remote_cluster_topology")
+            ):
+                remote_topo = cluster_registry_manager.poll_remote_cluster_topology(
+                    tenant_id, norm_cid
+                )
+                if remote_topo.get("unreachable"):
+                    cluster_unreachable = True
+                    inventory_source = f"remote_unreachable:{norm_cid}"
+                else:
+                    raw_nodes = list(remote_topo.get("nodes") or [])
+                    inventory_source = f"remote_k8s_live:{norm_cid}"
         else:
             raw_nodes = []
             inventory_source = "empty"
@@ -1098,6 +1125,8 @@ class SmartGpuAllocatorManager:
 
         return {
             "matched": best is not None,
+            "cluster_id": norm_cid,
+            "cluster_unreachable": cluster_unreachable,
             "objective": obj,
             "inventory_source": inventory_source,
             "workload_profile": profile,
@@ -1109,11 +1138,13 @@ class SmartGpuAllocatorManager:
             "explanation_en": exp_en,
         }
 
-    def allocate(
+    def _claim_and_persist_locked(
         self,
         *,
         tenant_id: str,
         owner: str,
+        cluster_id: str,
+        result: dict[str, Any],
         cluster_monitor_manager=None,
         quick_run_manager=None,
         metrics_registry=None,
@@ -1121,113 +1152,259 @@ class SmartGpuAllocatorManager:
         team: str = "",
         auto_submit: bool = False,
         command: list[str] | None = None,
+        override_nodes=None,
+    ) -> dict[str, Any]:
+        best = result.get("best_match")
+        if best is None:
+            return {
+                "allocated": False,
+                "reason": "NoEligibleGpuFound",
+                **result,
+            }
+
+        alloc_id = f"alloc_{uuid4().hex[:12]}"
+        pod_name = f"{workload_name.strip().lower().replace(' ', '-')[:28]}-{alloc_id[-6:]}"
+        now_iso = datetime.now(UTC).isoformat()
+
+        claimed_live = False
+        if cluster_monitor_manager is not None and override_nodes is None:
+            state = cluster_monitor_manager.get_raw_state(tenant_id, cluster_id=cluster_id)
+            nodes = list(state.get("nodes") or [])
+            target_pairs = {
+                (str(item["node"]), int(item["gpu_index"]))
+                for item in list(best.get("placements") or [])
+            }
+            for n in nodes:
+                n_name = str(n.get("node", ""))
+                for g in list(n.get("gpus") or []):
+                    if (n_name, int(g.get("gpu_index", 0))) in target_pairs:
+                        g["allocated"] = True
+                        g["pod_name"] = pod_name
+                        g["team"] = team.strip() or "default"
+                        g["owner"] = owner
+                        g["idle_minutes"] = 0.0
+                        g["sm_util_pct"] = max(float(g.get("sm_util_pct", 0.0)), 15.0)
+                        g["vram_used_gib"] = min(
+                            float(g.get("vram_total_gib", 80.0)),
+                            round(
+                                float(result["workload_profile"]["required_vram_gib"])
+                                / max(1, len(target_pairs)),
+                                2,
+                            ),
+                        )
+                        if best.get("mig_profile"):
+                            g["mig_profile"] = str(best["mig_profile"])
+                        claimed_live = True
+            if claimed_live:
+                cluster_monitor_manager.ingest_snapshot(
+                    tenant_id=tenant_id,
+                    cluster_id=cluster_id,
+                    nodes=nodes,
+                    events=list(state.get("events") or []),
+                    pending_queue_depth=int(state.get("pending_queue_depth", 0)),
+                    data_source=str(state.get("data_source") or "telemetry_live"),
+                    metrics_registry=metrics_registry,
+                )
+
+        submitted_run = None
+        if auto_submit and quick_run_manager is not None:
+            submitted_run = quick_run_manager.submit_quick_run(
+                tenant_id=tenant_id,
+                owner=owner,
+                command=list(command or ["python", "train.py"]),
+                gpus=int(best["gpu_count"]),
+                gpu_sku=str(best["gpu_sku"]),
+                name=workload_name.strip() or pod_name,
+            )
+
+        rec: dict[str, Any] = {
+            "id": alloc_id,
+            "tenant_id": tenant_id,
+            "cluster_id": cluster_id,
+            "owner": owner,
+            "team": team.strip() or "default",
+            "workload_name": workload_name.strip() or pod_name,
+            "pod_name": pod_name,
+            "status": "Active",
+            "claimed_live_inventory": claimed_live,
+            "objective": result["objective"],
+            "node": best["node"],
+            "gpu_indices": best["gpu_indices"],
+            "placements": best["placements"],
+            "gpu_sku": best["gpu_sku"],
+            "gpu_count": best["gpu_count"],
+            "allocation_mode": best["allocation_mode"],
+            "mig_profile": best["mig_profile"],
+            "total_vram_gib": best["total_vram_gib"],
+            "score": best["score"],
+            "score_breakdown": best["score_breakdown"],
+            "estimated_hourly_microcredits": best["estimated_hourly_microcredits"],
+            "workload_profile": result["workload_profile"],
+            "k8s_affinity_patch": best["k8s_affinity_patch"],
+            "cli_command": best["cli_command"],
+            "submitted_run": submitted_run,
+            "explanation_ko": result["explanation_ko"],
+            "explanation_en": result["explanation_en"],
+            "created_at": now_iso,
+            "released_at": None,
+        }
+        self._store.put(_NS_SMART_ALLOCATIONS, alloc_id, rec, tenant_id=tenant_id)
+        if metrics_registry is not None and hasattr(metrics_registry, "inc_smart_allocations"):
+            metrics_registry.inc_smart_allocations()
+        return {
+            "allocated": True,
+            "cluster_id": cluster_id,
+            "allocation": rec,
+            "alternatives": result.get("alternatives") or [],
+        }
+
+    def allocate(
+        self,
+        *,
+        tenant_id: str,
+        owner: str,
+        cluster_monitor_manager=None,
+        cluster_registry_manager=None,
+        quick_run_manager=None,
+        metrics_registry=None,
+        workload_name: str = "smart-gpu-job",
+        team: str = "",
+        auto_submit: bool = False,
+        command: list[str] | None = None,
+        cluster_id: str | None = None,
         **match_kwargs: Any,
     ) -> dict[str, Any]:
         """Atomically match, claim live GPU(s) in ClusterMonitorManager, and persist AllocationRecord."""
+        norm_cid = (
+            "in-cluster-local"
+            if str(cluster_id or "").strip() in {"", "in-cluster", "in-cluster-local", "kube-gpu-cloud"}
+            else str(cluster_id).strip()
+        )
         with self._lock:
             result = self.match(
                 tenant_id=tenant_id,
                 cluster_monitor_manager=cluster_monitor_manager,
+                cluster_registry_manager=cluster_registry_manager,
+                cluster_id=norm_cid,
                 **match_kwargs,
             )
-            best = result.get("best_match")
-            if best is None:
+            return self._claim_and_persist_locked(
+                tenant_id=tenant_id,
+                owner=owner,
+                cluster_id=norm_cid,
+                result=result,
+                cluster_monitor_manager=cluster_monitor_manager,
+                quick_run_manager=quick_run_manager,
+                metrics_registry=metrics_registry,
+                workload_name=workload_name,
+                team=team,
+                auto_submit=auto_submit,
+                command=command,
+                override_nodes=match_kwargs.get("override_nodes"),
+            )
+
+    def allocate_across_clusters(
+        self,
+        *,
+        tenant_id: str,
+        owner: str,
+        candidate_clusters: list[dict[str, Any]],
+        cluster_monitor_manager=None,
+        cluster_registry_manager=None,
+        quick_run_manager=None,
+        metrics_registry=None,
+        workload_name: str = "smart-gpu-job",
+        team: str = "",
+        auto_submit: bool = False,
+        command: list[str] | None = None,
+        dry_run: bool = False,
+        **match_kwargs: Any,
+    ) -> dict[str, Any]:
+        """Atomically evaluate all permitted healthy clusters and claim the global Best-Fit GPU(s)."""
+        with self._lock:
+            evaluated: list[dict[str, Any]] = []
+            rejected_clusters: list[dict[str, Any]] = []
+            best_tuple: tuple[float, str, dict[str, Any]] | None = None
+            all_rejected_candidates: list[dict[str, Any]] = []
+
+            for c_info in candidate_clusters:
+                cid = str(c_info.get("id") or "in-cluster-local")
+                c_status = str(c_info.get("status") or "Connected")
+                if c_status == "Unreachable":
+                    rejected_clusters.append(
+                        {"cluster_id": cid, "name": c_info.get("name", cid), "reason": "cluster_unreachable"}
+                    )
+                    continue
+                res = self.match(
+                    tenant_id=tenant_id,
+                    cluster_monitor_manager=cluster_monitor_manager,
+                    cluster_registry_manager=cluster_registry_manager,
+                    cluster_id=cid,
+                    **match_kwargs,
+                )
+                if res.get("cluster_unreachable"):
+                    rejected_clusters.append(
+                        {"cluster_id": cid, "name": c_info.get("name", cid), "reason": "cluster_unreachable"}
+                    )
+                    continue
+                for r in res.get("rejected_candidates") or []:
+                    all_rejected_candidates.append({**r, "cluster_id": cid})
+                bm = res.get("best_match")
+                evaluated.append(
+                    {
+                        "cluster_id": cid,
+                        "name": c_info.get("name", cid),
+                        "matched": bm is not None,
+                        "score": float(bm["score"]) if bm is not None else 0.0,
+                        "node": bm.get("node") if bm is not None else None,
+                        "gpu_sku": bm.get("gpu_sku") if bm is not None else None,
+                    }
+                )
+                if bm is not None:
+                    sc = float(bm["score"])
+                    if best_tuple is None or sc > best_tuple[0]:
+                        best_tuple = (sc, cid, res)
+
+            if best_tuple is None:
                 return {
                     "allocated": False,
+                    "matched": False,
                     "reason": "NoEligibleGpuFound",
-                    **result,
+                    "evaluated_clusters": evaluated,
+                    "rejected_clusters": rejected_clusters,
+                    "rejected_candidates": all_rejected_candidates[:40],
+                    "explanation_ko": "허용된 모든 정상 클러스터에서 조건을 만족하는 가용 GPU를 찾지 못했습니다.",
+                    "explanation_en": "No eligible free GPU found across any permitted healthy cluster.",
                 }
 
-            alloc_id = f"alloc_{uuid4().hex[:12]}"
-            pod_name = f"{workload_name.strip().lower().replace(' ', '-')[:28]}-{alloc_id[-6:]}"
-            now_iso = datetime.now(UTC).isoformat()
-
-            # Atomically mark selected GPUs allocated in ClusterMonitorManager live state
-            claimed_live = False
-            if cluster_monitor_manager is not None and match_kwargs.get("override_nodes") is None:
-                state = cluster_monitor_manager.get_raw_state(tenant_id)
-                nodes = list(state.get("nodes") or [])
-                target_pairs = {
-                    (str(item["node"]), int(item["gpu_index"]))
-                    for item in list(best.get("placements") or [])
+            _, win_cid, win_res = best_tuple
+            failover_used = len(rejected_clusters) > 0
+            if dry_run:
+                return {
+                    **win_res,
+                    "cluster_id": win_cid,
+                    "failover_used": failover_used,
+                    "evaluated_clusters": evaluated,
+                    "rejected_clusters": rejected_clusters,
                 }
-                for n in nodes:
-                    n_name = str(n.get("node", ""))
-                    for g in list(n.get("gpus") or []):
-                        if (n_name, int(g.get("gpu_index", 0))) in target_pairs:
-                            g["allocated"] = True
-                            g["pod_name"] = pod_name
-                            g["team"] = team.strip() or "default"
-                            g["owner"] = owner
-                            g["idle_minutes"] = 0.0
-                            g["sm_util_pct"] = max(float(g.get("sm_util_pct", 0.0)), 15.0)
-                            g["vram_used_gib"] = min(
-                                float(g.get("vram_total_gib", 80.0)),
-                                round(
-                                    float(result["workload_profile"]["required_vram_gib"])
-                                    / max(1, len(target_pairs)),
-                                    2,
-                                ),
-                            )
-                            if best.get("mig_profile"):
-                                g["mig_profile"] = str(best["mig_profile"])
-                            claimed_live = True
-                if claimed_live:
-                    cluster_monitor_manager.ingest_snapshot(
-                        tenant_id=tenant_id,
-                        nodes=nodes,
-                        events=list(state.get("events") or []),
-                        pending_queue_depth=int(state.get("pending_queue_depth", 0)),
-                        data_source=str(state.get("data_source") or "telemetry_live"),
-                        metrics_registry=metrics_registry,
-                    )
-
-            submitted_run = None
-            if auto_submit and quick_run_manager is not None:
-                submitted_run = quick_run_manager.submit_quick_run(
-                    tenant_id=tenant_id,
-                    owner=owner,
-                    command=list(command or ["python", "train.py"]),
-                    gpus=int(best["gpu_count"]),
-                    gpu_sku=str(best["gpu_sku"]),
-                    name=workload_name.strip() or pod_name,
-                )
-
-            rec: dict[str, Any] = {
-                "id": alloc_id,
-                "tenant_id": tenant_id,
-                "owner": owner,
-                "team": team.strip() or "default",
-                "workload_name": workload_name.strip() or pod_name,
-                "pod_name": pod_name,
-                "status": "Active",
-                "claimed_live_inventory": claimed_live,
-                "objective": result["objective"],
-                "node": best["node"],
-                "gpu_indices": best["gpu_indices"],
-                "placements": best["placements"],
-                "gpu_sku": best["gpu_sku"],
-                "gpu_count": best["gpu_count"],
-                "allocation_mode": best["allocation_mode"],
-                "mig_profile": best["mig_profile"],
-                "total_vram_gib": best["total_vram_gib"],
-                "score": best["score"],
-                "score_breakdown": best["score_breakdown"],
-                "estimated_hourly_microcredits": best["estimated_hourly_microcredits"],
-                "workload_profile": result["workload_profile"],
-                "k8s_affinity_patch": best["k8s_affinity_patch"],
-                "cli_command": best["cli_command"],
-                "submitted_run": submitted_run,
-                "explanation_ko": result["explanation_ko"],
-                "explanation_en": result["explanation_en"],
-                "created_at": now_iso,
-                "released_at": None,
-            }
-            self._store.put(_NS_SMART_ALLOCATIONS, alloc_id, rec, tenant_id=tenant_id)
-
-        if metrics_registry is not None and hasattr(metrics_registry, "inc_smart_allocations"):
-            metrics_registry.inc_smart_allocations()
-        return {"allocated": True, "allocation": rec, "alternatives": result["alternatives"]}
+            out = self._claim_and_persist_locked(
+                tenant_id=tenant_id,
+                owner=owner,
+                cluster_id=win_cid,
+                result=win_res,
+                cluster_monitor_manager=cluster_monitor_manager,
+                quick_run_manager=quick_run_manager,
+                metrics_registry=metrics_registry,
+                workload_name=workload_name,
+                team=team,
+                auto_submit=auto_submit,
+                command=command,
+                override_nodes=match_kwargs.get("override_nodes"),
+            )
+            out["failover_used"] = failover_used
+            out["evaluated_clusters"] = evaluated
+            out["rejected_clusters"] = rejected_clusters
+            return out
 
     def release(
         self,
@@ -1245,9 +1422,10 @@ class SmartGpuAllocatorManager:
             if rec.get("status") == "Released":
                 return rec
 
+            alloc_cid = str(rec.get("cluster_id") or "in-cluster-local")
             freed_live = 0
             if cluster_monitor_manager is not None:
-                state = cluster_monitor_manager.get_raw_state(tenant_id)
+                state = cluster_monitor_manager.get_raw_state(tenant_id, cluster_id=alloc_cid)
                 nodes = list(state.get("nodes") or [])
                 target_pairs = {
                     (str(item["node"]), int(item["gpu_index"]))
@@ -1271,6 +1449,7 @@ class SmartGpuAllocatorManager:
                 if freed_live > 0:
                     cluster_monitor_manager.ingest_snapshot(
                         tenant_id=tenant_id,
+                        cluster_id=alloc_cid,
                         nodes=nodes,
                         events=list(state.get("events") or []),
                         pending_queue_depth=int(state.get("pending_queue_depth", 0)),
@@ -1285,12 +1464,27 @@ class SmartGpuAllocatorManager:
             return rec
 
     def list_allocations(
-        self, tenant_id: str, *, status: str | None = None
+        self,
+        tenant_id: str,
+        *,
+        status: str | None = None,
+        cluster_id: str | None = None,
     ) -> list[dict[str, Any]]:
         rows = self._store.list(_NS_SMART_ALLOCATIONS, tenant_id=tenant_id)
         if status:
             st = status.strip().lower()
             rows = [r for r in rows if str(r.get("status", "")).lower() == st]
+        if cluster_id and cluster_id.strip() not in {"", "all", "*"}:
+            norm = (
+                "in-cluster-local"
+                if cluster_id.strip() in {"in-cluster", "in-cluster-local", "kube-gpu-cloud"}
+                else cluster_id.strip()
+            )
+            rows = [
+                r
+                for r in rows
+                if str(r.get("cluster_id") or "in-cluster-local") == norm
+            ]
         rows.sort(key=lambda r: str(r.get("created_at", "")), reverse=True)
         return rows
 
@@ -1399,12 +1593,53 @@ def register_smart_gpu_allocator_routes(
             "override_nodes": body.get("override_nodes"),
         }
 
+    def _collect_eligible_clusters(
+        tid: str, owner: str, action: str = "submit"
+    ) -> list[dict[str, Any]]:
+        """Enumerate all registered + ingested clusters where caller passes multi-cluster RBAC."""
+        cm = getattr(app.state, "cluster_monitor_manager", None)
+        reg = getattr(app.state, "cluster_registry", None)
+        gr_mgr = getattr(app.state, "guardrail_profile_manager", None)
+        by_id: dict[str, dict[str, Any]] = {
+            "in-cluster-local": {
+                "id": "in-cluster-local",
+                "name": "Local In-Cluster Kubernetes",
+                "status": "Connected",
+            }
+        }
+        if reg is not None and hasattr(reg, "list_clusters"):
+            for c in reg.list_clusters(tid):
+                cid = str(c.get("id") or "in-cluster-local")
+                by_id[cid] = {
+                    "id": cid,
+                    "name": str(c.get("name") or cid),
+                    "status": str(c.get("status") or "Connected"),
+                }
+        if cm is not None and hasattr(cm, "list_ingested_cluster_ids"):
+            for cid in cm.list_ingested_cluster_ids(tid):
+                by_id.setdefault(cid, {"id": cid, "name": cid, "status": "Connected"})
+        out: list[dict[str, Any]] = []
+        for cid, info in by_id.items():
+            if gr_mgr is not None and hasattr(gr_mgr, "check_cluster_access"):
+                ok_c, _ = gr_mgr.check_cluster_access(
+                    tenant_id=tid,
+                    owner_id=owner,
+                    cluster_id=cid,
+                    action=action,
+                    user_account_manager=getattr(app.state, "user_account_manager", None),
+                    team_budget_cap_manager=getattr(app.state, "team_budget_cap_manager", None),
+                )
+                if not ok_c:
+                    continue
+            out.append(info)
+        return out
+
     @app.post("/api/v1/allocator/match", include_in_schema=False)
     async def smart_allocator_match_route(
         request: Request, authorization: str | None = Header(default=None)
     ):
-        """Dry-run workload physics estimation & live cluster best-fit GPU matching."""
-        tid, _owner = authenticate_actor_or_api_key(
+        """Dry-run workload physics estimation & live/multi-cluster best-fit GPU matching."""
+        tid, owner = authenticate_actor_or_api_key(
             uow_factory,
             run,
             token_parser,
@@ -1413,10 +1648,61 @@ def register_smart_gpu_allocator_routes(
             required_scope="monitoring:read",
         )
         body = await request.json()
+        raw_cid = str(body.get("cluster_id") or "").strip()
+        gr_mgr = getattr(app.state, "guardrail_profile_manager", None)
+        eff_allowed_skus: list[str] | None = None
+        if gr_mgr is not None:
+            eff_gr = gr_mgr.resolve_effective(
+                tenant_id=tid,
+                owner_id=owner,
+                user_account_manager=getattr(app.state, "user_account_manager", None),
+                team_budget_cap_manager=getattr(app.state, "team_budget_cap_manager", None),
+            )
+            if not eff_gr.get("is_admin") and eff_gr.get("guardrail"):
+                skus_list = list(eff_gr["guardrail"].get("allowed_skus") or [])
+                if skus_list:
+                    eff_allowed_skus = skus_list
         try:
+            if raw_cid.lower() == "auto":
+                eligible = _collect_eligible_clusters(tid, owner, action="read")
+                if not eligible:
+                    return JSONResponse(
+                        {
+                            "matched": False,
+                            "error": {
+                                "code": "ClusterAccessDenied",
+                                "message": "No clusters permitted for your account.",
+                            },
+                        },
+                        status_code=403,
+                    )
+                return mgr.allocate_across_clusters(
+                    tenant_id=tid,
+                    owner=owner,
+                    candidate_clusters=eligible,
+                    cluster_monitor_manager=getattr(app.state, "cluster_monitor_manager", None),
+                    cluster_registry_manager=getattr(app.state, "cluster_registry", None),
+                    allowed_skus=eff_allowed_skus,
+                    dry_run=True,
+                    **_parse_match_kwargs(body),
+                )
+            if raw_cid and gr_mgr is not None and hasattr(gr_mgr, "check_cluster_access"):
+                ok_c, viol_c = gr_mgr.check_cluster_access(
+                    tenant_id=tid,
+                    owner_id=owner,
+                    cluster_id=raw_cid,
+                    action="read",
+                    user_account_manager=getattr(app.state, "user_account_manager", None),
+                    team_budget_cap_manager=getattr(app.state, "team_budget_cap_manager", None),
+                )
+                if not ok_c and viol_c is not None:
+                    return JSONResponse({"matched": False, "error": viol_c}, status_code=403)
             return mgr.match(
                 tenant_id=tid,
                 cluster_monitor_manager=getattr(app.state, "cluster_monitor_manager", None),
+                cluster_registry_manager=getattr(app.state, "cluster_registry", None),
+                cluster_id=raw_cid or "in-cluster-local",
+                allowed_skus=eff_allowed_skus,
                 **_parse_match_kwargs(body),
             )
         except ValueError as exc:
@@ -1428,7 +1714,7 @@ def register_smart_gpu_allocator_routes(
     async def smart_allocator_allocate_route(
         request: Request, authorization: str | None = Header(default=None)
     ):
-        """Atomically match and claim the most suitable GPU(s) on the live cluster."""
+        """Atomically match and claim the most suitable GPU(s) on the target or auto-selected cluster."""
         tid, owner = authenticate_actor_or_api_key(
             uow_factory,
             run,
@@ -1438,6 +1724,8 @@ def register_smart_gpu_allocator_routes(
             required_scope="workloads:submit",
         )
         body = await request.json()
+        raw_cid = str(body.get("cluster_id") or "").strip()
+        is_auto = raw_cid.lower() == "auto"
         gr_mgr = getattr(app.state, "guardrail_profile_manager", None)
         eff_allowed_skus: list[str] | None = None
         if gr_mgr is not None:
@@ -1453,7 +1741,7 @@ def register_smart_gpu_allocator_routes(
                 gpus=int(req_gpus) if req_gpus is not None else 1,
                 gpu_sku=pref_sku_val,
                 duration_hours=float(body.get("duration_hours", 1.0)),
-                cluster_id=str(body.get("cluster_id") or "").strip() or "in-cluster-local",
+                cluster_id=None if is_auto else (raw_cid or "in-cluster-local"),
                 cluster_action="submit",
                 estimated_microcredits=int(body.get("estimated_microcredits", 0)),
             )
@@ -1473,19 +1761,50 @@ def register_smart_gpu_allocator_routes(
                 if skus_list:
                     eff_allowed_skus = skus_list
         try:
-            out = mgr.allocate(
-                tenant_id=tid,
-                owner=owner,
-                cluster_monitor_manager=getattr(app.state, "cluster_monitor_manager", None),
-                quick_run_manager=getattr(app.state, "quick_run_manager", None),
-                metrics_registry=metrics_registry,
-                workload_name=str(body.get("workload_name", "smart-gpu-job")),
-                team=str(body.get("team", "")),
-                auto_submit=bool(body.get("auto_submit", False)),
-                command=body.get("command"),
-                allowed_skus=eff_allowed_skus,
-                **_parse_match_kwargs(body),
-            )
+            if is_auto:
+                eligible = _collect_eligible_clusters(tid, owner, action="submit")
+                if not eligible:
+                    return JSONResponse(
+                        {
+                            "allocated": False,
+                            "error": {
+                                "code": "ClusterAccessDenied",
+                                "message": "No clusters allow workload submission for your account.",
+                            },
+                        },
+                        status_code=403,
+                    )
+                out = mgr.allocate_across_clusters(
+                    tenant_id=tid,
+                    owner=owner,
+                    candidate_clusters=eligible,
+                    cluster_monitor_manager=getattr(app.state, "cluster_monitor_manager", None),
+                    cluster_registry_manager=getattr(app.state, "cluster_registry", None),
+                    quick_run_manager=getattr(app.state, "quick_run_manager", None),
+                    metrics_registry=metrics_registry,
+                    workload_name=str(body.get("workload_name", "smart-gpu-job")),
+                    team=str(body.get("team", "")),
+                    auto_submit=bool(body.get("auto_submit", False)),
+                    command=body.get("command"),
+                    allowed_skus=eff_allowed_skus,
+                    **_parse_match_kwargs(body),
+                )
+            else:
+                out = mgr.allocate(
+                    tenant_id=tid,
+                    owner=owner,
+                    cluster_monitor_manager=getattr(app.state, "cluster_monitor_manager", None),
+                    cluster_registry_manager=getattr(app.state, "cluster_registry", None),
+                    quick_run_manager=getattr(app.state, "quick_run_manager", None),
+                    metrics_registry=metrics_registry,
+                    workload_name=str(body.get("workload_name", "smart-gpu-job")),
+                    team=str(body.get("team", "")),
+                    auto_submit=bool(body.get("auto_submit", False)),
+                    command=body.get("command"),
+                    cluster_id=raw_cid or "in-cluster-local",
+                    allowed_skus=eff_allowed_skus,
+                    **_parse_match_kwargs(body),
+                )
             if (
                 not out.get("allocated")
                 and eff_allowed_skus
@@ -1603,9 +1922,11 @@ def register_smart_gpu_allocator_routes(
 
     @app.get("/api/v1/allocator/allocations", include_in_schema=False)
     def smart_allocator_list_route(
-        status: str | None = None, authorization: str | None = Header(default=None)
+        status: str | None = None,
+        cluster_id: str | None = None,
+        authorization: str | None = Header(default=None),
     ):
-        """List active and historical smart GPU allocations."""
+        """List active and historical smart GPU allocations (optionally filtered by cluster_id)."""
         tid, _owner = authenticate_actor_or_api_key(
             uow_factory,
             run,
@@ -1614,6 +1935,6 @@ def register_smart_gpu_allocator_routes(
             api_key_store=getattr(app.state, "api_key_store", None),
             required_scope="monitoring:read",
         )
-        return {"items": mgr.list_allocations(tid, status=status)}
+        return {"items": mgr.list_allocations(tid, status=status, cluster_id=cluster_id)}
 
     return mgr

@@ -60,6 +60,7 @@ class CalendarReservation:
     state: str  # Confirmed | Cancelled
     created_at: str
     cancelled_at: str | None = None
+    cluster_id: str = "in-cluster-local"
 
 
 class ReservationConflictError(Exception):
@@ -253,6 +254,19 @@ def register_calendar_reservation_routes(
         )
         try:
             body = await request.json()
+            req_cid = str(body.get("cluster_id") or "").strip() or "in-cluster-local"
+            gr_mgr = getattr(app.state, "guardrail_profile_manager", None)
+            if gr_mgr is not None and hasattr(gr_mgr, "check_cluster_access"):
+                ok_c, viol_c = gr_mgr.check_cluster_access(
+                    tenant_id=tid,
+                    owner_id=owner,
+                    cluster_id=req_cid,
+                    action="submit",
+                    user_account_manager=getattr(app.state, "user_account_manager", None),
+                    team_budget_cap_manager=getattr(app.state, "team_budget_cap_manager", None),
+                )
+                if not ok_c and viol_c is not None:
+                    return JSONResponse({"error": viol_c}, status_code=403)
             rec, forecast = mgr.book(
                 tenant_id=tid,
                 project_id=str(body.get("project_id", "default")),
@@ -268,6 +282,8 @@ def register_calendar_reservation_routes(
                     else None
                 ),
             )
+            rec.cluster_id = req_cid
+            mgr._store.put(_NS_CALENDAR, rec.id, asdict(rec), tenant_id=tid)
         except ReservationConflictError as exc:
             return JSONResponse(
                 {
@@ -289,6 +305,7 @@ def register_calendar_reservation_routes(
     @app.get("/api/v1/reservations/calendar", include_in_schema=False)
     def list_calendar_reservations(
         include_cancelled: bool = Query(default=False),
+        cluster_id: str | None = Query(default=None),
         authorization: str | None = Header(default=None),
     ):
         tid, _owner = authenticate_actor_or_api_key(
@@ -299,9 +316,20 @@ def register_calendar_reservation_routes(
             api_key_store=getattr(app.state, "api_key_store", None),
             required_scope="calendar:book",
         )
+        items = mgr.list_for_tenant(tid, include_cancelled=include_cancelled)
+        if cluster_id and cluster_id.strip() not in {"", "all", "*"}:
+            norm = (
+                "in-cluster-local"
+                if cluster_id.strip() in {"in-cluster", "in-cluster-local", "kube-gpu-cloud"}
+                else cluster_id.strip()
+            )
+            items = [
+                r for r in items if str(r.get("cluster_id") or "in-cluster-local") == norm
+            ]
         return JSONResponse(
             {
-                "items": mgr.list_for_tenant(tid, include_cancelled=include_cancelled),
+                "items": items,
+                "cluster_id": cluster_id or "all",
                 "backend": mgr.backend_name,
             }
         )

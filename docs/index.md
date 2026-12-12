@@ -1,7 +1,9 @@
 # Kube GPU Cloud 문서 포털
 
-**Kube GPU Cloud** (`KETI-NLP/kube-gpu-cloud`, `v4.13.1`) 공식 문서에 오신 것을 환영합니다.  
+**Kube GPU Cloud** (`KETI-NLP/kube-gpu-cloud`, `v4.14.0`) 공식 문서에 오신 것을 환영합니다.  
 역할에 맞는 가이드를 선택해 시작하세요.
+
+- **NEW (`v4.14.0` True Multi-Cluster Fleet Scheduler, Auto-Placement & Fleet Overview UI)**: [`SmartGpuAllocator` `cluster_id="auto"` 크로스-클러스터 최적 배치·장애 클러스터 자동 우회, 클러스터별 독립 스케줄러 큐·선점/체크포인트 자동 재개·RBAC 페일오버(`POST /api/v1/scheduler/failover`)·리컨사일러 자동 디스패치, `Workspaces`/`Calendar`/`K8s Execution` 멀티클러스터 RBAC 통일, `Overview` Multi-Cluster Fleet Overview 보드 & 4-클러스터/20-스레드 Race Condition 대규모 검증](releases/v4.14.0.md)
 
 - **NEW (`v4.13.1` Multi-Persona RBAC, Ownership Isolation & Live IAM Hardening)**: [실환경 8대 역할 적대적 컴퓨팅 테스트로 발견한 6대 보안·거버넌스 결함 전면 수정 — 권한 상승 차단(`403`)·타인 자원 소유권 보호(`403 OwnershipViolation`)·`SmartGpuAllocator` `allowed_skus` 강제·스케줄러 자동 비용 추정(`402` 예산 우회 차단)·AWS 커스텀 IAM `Explicit Deny` 전 API 실시간 강제·OpenAI `403` 정렬](releases/v4.13.1.md)
 

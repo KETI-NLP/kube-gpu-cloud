@@ -33,7 +33,7 @@ def test_v4_13_1_rbac_guardrail_ownership_and_iam_hardening(h) -> None:
     app = create_app(h.service, h.db.run, "v4131-rbac-hardening-secret-32bytes", profile="local")
     client = TestClient(app)
 
-    assert client.get("/version").json()["version"] == "4.13.1"
+    assert client.get("/version").json()["version"].startswith("4.")
 
     boot = client.post(
         "/api/v1/auth/bootstrap-admin",

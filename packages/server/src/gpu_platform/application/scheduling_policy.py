@@ -286,6 +286,7 @@ class PluggableSchedulerEngine:
         workload_profile: str = "llm_bf16",
         attained_gpu_minutes: float = 0.0,
         is_borrowed_quota: bool = False,
+        cluster_id: str = "in-cluster-local",
         replay_manifest: dict[str, Any] | None = None,
         now_ts: float | None = None,
     ) -> dict[str, Any]:
@@ -347,9 +348,15 @@ class PluggableSchedulerEngine:
         manifest.setdefault("memory_gib", float(memory_gib))
         manifest.setdefault("captured_at", datetime.now(UTC).isoformat())
 
+        norm_cid = (
+            "in-cluster-local"
+            if str(cluster_id or "").strip() in {"", "in-cluster", "in-cluster-local", "kube-gpu-cloud"}
+            else str(cluster_id).strip()
+        )
         doc: dict[str, Any] = {
             "id": job_id,
             "tenant_id": tenant_id,
+            "cluster_id": norm_cid,
             "owner_id": owner_id,
             "name": name.strip(),
             "project_id": project_id,
@@ -394,12 +401,75 @@ class PluggableSchedulerEngine:
             return None
         return doc
 
-    def list_jobs(self, tenant_id: str, *, state: str | None = None) -> list[dict[str, Any]]:
+    def list_jobs(
+        self,
+        tenant_id: str,
+        *,
+        state: str | None = None,
+        cluster_id: str | None = None,
+    ) -> list[dict[str, Any]]:
         rows = self._store.list(_NS_JOBS, tenant_id=tenant_id)
         if state:
             rows = [r for r in rows if r.get("state") == state]
+        if cluster_id and cluster_id.strip() not in {"", "all", "*"}:
+            norm = (
+                "in-cluster-local"
+                if cluster_id.strip() in {"in-cluster", "in-cluster-local", "kube-gpu-cloud"}
+                else cluster_id.strip()
+            )
+            rows = [r for r in rows if str(r.get("cluster_id") or "in-cluster-local") == norm]
         rows.sort(key=lambda r: float(r.get("submitted_at_ts", 0.0)))
         return rows
+
+    def failover_cluster_jobs(
+        self,
+        tenant_id: str,
+        *,
+        from_cluster_id: str,
+        to_cluster_id: str,
+        guardrail_profile_manager=None,
+        user_account_manager=None,
+        team_budget_cap_manager=None,
+    ) -> dict[str, Any]:
+        """Safely migrate Queued/PausedByPreemption jobs from a down/congested cluster to a healthy cluster."""
+        moved: list[str] = []
+        skipped_unauthorized: list[dict[str, Any]] = []
+        with self._lock:
+            candidates = self.list_jobs(tenant_id, cluster_id=from_cluster_id)
+            for j in candidates:
+                if j.get("state") not in {"Queued", "PausedByPreemption"}:
+                    continue
+                if guardrail_profile_manager is not None and hasattr(
+                    guardrail_profile_manager, "check_cluster_access"
+                ):
+                    ok_c, viol_c = guardrail_profile_manager.check_cluster_access(
+                        tenant_id=tenant_id,
+                        owner_id=str(j.get("owner_id") or ""),
+                        cluster_id=to_cluster_id,
+                        action="submit",
+                        user_account_manager=user_account_manager,
+                        team_budget_cap_manager=team_budget_cap_manager,
+                    )
+                    if not ok_c:
+                        skipped_unauthorized.append(
+                            {
+                                "job_id": j["id"],
+                                "owner_id": j.get("owner_id"),
+                                "reason": (viol_c or {}).get("message", "ClusterAccessDenied"),
+                            }
+                        )
+                        continue
+                j["failover_from_cluster_id"] = from_cluster_id
+                j["cluster_id"] = to_cluster_id
+                self._store.put(_NS_JOBS, j["id"], j, tenant_id=tenant_id)
+                moved.append(j["id"])
+        return {
+            "from_cluster_id": from_cluster_id,
+            "to_cluster_id": to_cluster_id,
+            "moved_count": len(moved),
+            "moved_job_ids": moved,
+            "skipped_unauthorized": skipped_unauthorized,
+        }
 
     def decide_approval(
         self,
@@ -693,11 +763,12 @@ class PluggableSchedulerEngine:
         cluster_total_gpus: int = 8,
         cluster_total_cpus: int = 128,
         cluster_total_memory_gib: float = 1024.0,
+        cluster_id: str | None = None,
         now_ts: float | None = None,
     ) -> list[dict[str, Any]]:
         ts = time.time() if now_ts is None else float(now_ts)
         policy = self.get_policy(tenant_id)
-        all_jobs = self.list_jobs(tenant_id)
+        all_jobs = self.list_jobs(tenant_id, cluster_id=cluster_id)
         running = [j for j in all_jobs if j["state"] == "Running"]
         waiting = [j for j in all_jobs if j["state"] in {"Queued", "PausedByPreemption"}]
         ranked: list[tuple[float, float, dict[str, Any], dict[str, Any]]] = []
@@ -717,6 +788,7 @@ class PluggableSchedulerEngine:
                 {
                     "position": pos,
                     "job_id": job["id"],
+                    "cluster_id": str(job.get("cluster_id") or "in-cluster-local"),
                     "name": job["name"],
                     "team_id": job["team_id"],
                     "priority_tier": job["priority_tier"],
@@ -768,6 +840,7 @@ class PluggableSchedulerEngine:
         tenant_id: str,
         *,
         cluster_nodes: list[dict[str, Any]],
+        cluster_id: str | None = None,
         now_ts: float | None = None,
     ) -> dict[str, Any]:
         ts = time.time() if now_ts is None else float(now_ts)
@@ -781,7 +854,12 @@ class PluggableSchedulerEngine:
             for n in cluster_nodes
         ]
         tot_g = sum(n["total_gpus"] for n in nodes)
-        ranked = self.rank_queue(tenant_id, cluster_total_gpus=max(1, tot_g), now_ts=ts)
+        ranked = self.rank_queue(
+            tenant_id,
+            cluster_total_gpus=max(1, tot_g),
+            cluster_id=cluster_id,
+            now_ts=ts,
+        )
 
         dispatched: list[dict[str, Any]] = []
         preempted: list[dict[str, Any]] = []
@@ -814,7 +892,7 @@ class PluggableSchedulerEngine:
                 req_rank = TIER_BASE_SCORE.get(str(job["priority_tier"]), 200.0)
                 req_team = str(job.get("team_id", "default"))
                 pscope = str(policy.get("preemption_scope", "borrowed_and_own_team"))
-                running = self.list_jobs(tenant_id, state="Running")
+                running = self.list_jobs(tenant_id, state="Running", cluster_id=cluster_id)
                 scored_victims: list[tuple[int, float, float, dict[str, Any]]] = []
                 for r in running:
                     if not bool(r.get("preemptible", True)):
@@ -1064,8 +1142,14 @@ class PluggableSchedulerEngine:
                 {"node": a["node"], "total_gpus": int(a["gpus"]), "free_gpus": int(a["gpus"])}
                 for a in assigned
             ]
+        job_cid = str(doc.get("cluster_id") or "in-cluster-local")
         auto_resume = (
-            self.dispatch_tick(tenant_id, cluster_nodes=nodes_for_resume, now_ts=ts)
+            self.dispatch_tick(
+                tenant_id,
+                cluster_nodes=nodes_for_resume,
+                cluster_id=job_cid,
+                now_ts=ts,
+            )
             if nodes_for_resume
             else None
         )
@@ -1293,6 +1377,7 @@ def register_scheduling_policy_routes(
                 workload_profile=str(body.get("workload_profile", "llm_bf16")),
                 attained_gpu_minutes=float(body.get("attained_gpu_minutes", 0.0)),
                 is_borrowed_quota=bool(body.get("is_borrowed_quota", False)),
+                cluster_id=str(body.get("cluster_id") or "").strip() or "in-cluster-local",
                 replay_manifest=body.get("replay_manifest"),
             )
             if gr_mgr is not None and est_uc > 0:
@@ -1316,6 +1401,7 @@ def register_scheduling_policy_routes(
     @app.get("/api/v1/scheduler/queue", include_in_schema=False)
     def get_sched_queue(
         cluster_total_gpus: int = Query(default=8, ge=1),
+        cluster_id: str | None = Query(default=None),
         authorization: str | None = Header(default=None),
     ):
         tid, _owner = authenticate_actor_or_api_key(
@@ -1329,6 +1415,7 @@ def register_scheduling_policy_routes(
         pending_approvals = [
             {
                 "job_id": j["id"],
+                "cluster_id": str(j.get("cluster_id") or "in-cluster-local"),
                 "name": j["name"],
                 "team_id": j["team_id"],
                 "owner_id": j["owner_id"],
@@ -1339,13 +1426,16 @@ def register_scheduling_policy_routes(
                 "estimated_minutes": j["estimated_minutes"],
                 "submitted_at": j.get("submitted_at", ""),
             }
-            for j in eng.list_jobs(tid)
+            for j in eng.list_jobs(tid, cluster_id=cluster_id)
             if j.get("state") == "PendingApproval"
         ]
         return JSONResponse(
             {
+                "cluster_id": cluster_id or "all",
                 "policy": eng.get_policy(tid),
-                "queue": eng.rank_queue(tid, cluster_total_gpus=cluster_total_gpus),
+                "queue": eng.rank_queue(
+                    tid, cluster_total_gpus=cluster_total_gpus, cluster_id=cluster_id
+                ),
                 "pending_approvals": pending_approvals,
             }
         )
@@ -1472,10 +1562,56 @@ def register_scheduling_policy_routes(
         )
         try:
             body = await request.json()
+            cid = str(body.get("cluster_id") or "").strip() or None
             nodes = list(body.get("cluster_nodes") or [])
             if not nodes:
+                cm = getattr(app.state, "cluster_monitor_manager", None)
+                if cm is not None:
+                    st_nodes = list(cm.get_raw_state(tid, cluster_id=cid).get("nodes") or [])
+                    for n in st_nodes:
+                        if not bool(n.get("ready", True)) or bool(n.get("cordoned", False)):
+                            continue
+                        glist = list(n.get("gpus") or [])
+                        tot = len(glist)
+                        if tot > 0:
+                            free = sum(1 for g in glist if not bool(g.get("allocated", False)))
+                            nodes.append({"node": n["node"], "total_gpus": tot, "free_gpus": free})
+            if not nodes:
                 raise ValueError("cluster_nodes list is required")
-            res = eng.dispatch_tick(tid, cluster_nodes=nodes)
+            res = eng.dispatch_tick(tid, cluster_nodes=nodes, cluster_id=cid)
+        except (KeyError, ValueError, TypeError) as exc:
+            return JSONResponse(
+                {"error": {"code": "InvalidInput", "message": str(exc)}}, status_code=422
+            )
+        return JSONResponse(res)
+
+    @app.post("/api/v1/scheduler/failover", include_in_schema=False)
+    async def failover_sched_jobs_route(
+        request: Request, authorization: str | None = Header(default=None)
+    ):
+        """Migrate Queued/PausedByPreemption jobs from an unavailable cluster to a healthy cluster (RBAC-checked)."""
+        tid, _owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="ops:admin",
+        )
+        try:
+            body = await request.json()
+            from_cid = str(body.get("from_cluster_id") or "").strip()
+            to_cid = str(body.get("to_cluster_id") or "").strip()
+            if not from_cid or not to_cid or from_cid == to_cid:
+                raise ValueError("Distinct from_cluster_id and to_cluster_id are required")
+            res = eng.failover_cluster_jobs(
+                tid,
+                from_cluster_id=from_cid,
+                to_cluster_id=to_cid,
+                guardrail_profile_manager=getattr(app.state, "guardrail_profile_manager", None),
+                user_account_manager=getattr(app.state, "user_account_manager", None),
+                team_budget_cap_manager=getattr(app.state, "team_budget_cap_manager", None),
+            )
         except (KeyError, ValueError, TypeError) as exc:
             return JSONResponse(
                 {"error": {"code": "InvalidInput", "message": str(exc)}}, status_code=422

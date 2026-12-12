@@ -1464,23 +1464,45 @@ class ClusterMonitorManager:
             state_store if state_store is not None else MemoryStateStore()
         )
 
-    def _default_state(self, tenant_id: str) -> dict[str, Any]:
+    @staticmethod
+    def _normalize_cluster_id(cluster_id: str | None) -> str:
+        raw = str(cluster_id or "").strip()
+        if raw in {"", "in-cluster", "in-cluster-local", "kube-gpu-cloud"}:
+            return "in-cluster-local"
+        return raw
+
+    def _state_key(self, tenant_id: str, cluster_id: str | None = None) -> str:
+        cid = self._normalize_cluster_id(cluster_id)
+        return tenant_id if cid == "in-cluster-local" else f"{tenant_id}::{cid}"
+
+    def _default_state(self, tenant_id: str, cluster_id: str | None = None) -> dict[str, Any]:
         return {
             "tenant_id": tenant_id,
+            "cluster_id": self._normalize_cluster_id(cluster_id),
             "nodes": [],
             "events": [],
             "pending_queue_depth": 0,
             "updated_at": None,
         }
 
-    def get_raw_state(self, tenant_id: str) -> dict[str, Any]:
-        saved = self._store.get(_NS_CLUSTER_STATE, tenant_id)
-        return saved if saved is not None else self._default_state(tenant_id)
+    def get_raw_state(self, tenant_id: str, cluster_id: str | None = None) -> dict[str, Any]:
+        saved = self._store.get(_NS_CLUSTER_STATE, self._state_key(tenant_id, cluster_id))
+        return saved if saved is not None else self._default_state(tenant_id, cluster_id)
+
+    def list_ingested_cluster_ids(self, tenant_id: str) -> list[str]:
+        rows = self._store.list(_NS_CLUSTER_STATE, tenant_id=tenant_id)
+        cids: list[str] = ["in-cluster-local"]
+        for r in rows:
+            cid = self._normalize_cluster_id(r.get("cluster_id"))
+            if cid not in cids:
+                cids.append(cid)
+        return cids
 
     def ingest_snapshot(
         self,
         *,
         tenant_id: str,
+        cluster_id: str | None = None,
         nodes: list[dict[str, Any]] | None = None,
         dcgm_metrics_text: str | None = None,
         events: list[dict[str, Any]] | None = None,
@@ -1627,8 +1649,11 @@ class ClusterMonitorManager:
                 }
             )
 
+        norm_cid = self._normalize_cluster_id(cluster_id)
+        state_key = self._state_key(tenant_id, norm_cid)
         state = {
             "tenant_id": tenant_id,
+            "cluster_id": norm_cid,
             "data_source": data_source,
             "nodes": sorted(node_map.values(), key=lambda x: str(x["node"])),
             "events": norm_events,
@@ -1637,7 +1662,7 @@ class ClusterMonitorManager:
         }
 
         with self._lock:
-            self._store.put(_NS_CLUSTER_STATE, tenant_id, state, tenant_id=tenant_id)
+            self._store.put(_NS_CLUSTER_STATE, state_key, state, tenant_id=tenant_id)
             new_alerts = self._evaluate_alerts_locked(
                 tenant_id=tenant_id,
                 state=state,
@@ -1646,7 +1671,7 @@ class ClusterMonitorManager:
             )
             overview = self._compute_overview(tenant_id, state)
             # Append to ring-buffer time-series history (keep last 120 points)
-            hist_rec = self._store.get(_NS_CLUSTER_HISTORY, tenant_id) or {"points": []}
+            hist_rec = self._store.get(_NS_CLUSTER_HISTORY, state_key) or {"points": []}
             pts: list[dict[str, Any]] = list(hist_rec.get("points") or [])
             pts.append(
                 {
@@ -1674,8 +1699,8 @@ class ClusterMonitorManager:
             )
             self._store.put(
                 _NS_CLUSTER_HISTORY,
-                tenant_id,
-                {"tenant_id": tenant_id, "points": pts[-240:]},
+                state_key,
+                {"tenant_id": tenant_id, "cluster_id": norm_cid, "points": pts[-240:]},
                 tenant_id=tenant_id,
             )
             # Persist per-node & per-GPU time-series points for Grafana-style click-to-drill-down (v4.5.0)
@@ -2477,6 +2502,7 @@ def register_cluster_monitor_routes(
         body = await request.json()
         res = mgr.ingest_snapshot(
             tenant_id=tid,
+            cluster_id=body.get("cluster_id"),
             nodes=body.get("nodes"),
             dcgm_metrics_text=body.get("dcgm_metrics_text"),
             events=body.get("events"),

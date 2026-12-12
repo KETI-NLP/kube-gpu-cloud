@@ -529,6 +529,19 @@ def register_real_execution_engine_routes(
             required_scope="ops:admin",
         )
         body = await request.json()
+        req_cid = str(body.get("cluster_id") or "").strip() or "in-cluster-local"
+        gr_mgr = getattr(app.state, "guardrail_profile_manager", None)
+        if gr_mgr is not None and hasattr(gr_mgr, "check_cluster_access"):
+            ok_c, viol_c = gr_mgr.check_cluster_access(
+                tenant_id=tid,
+                owner_id=owner,
+                cluster_id=req_cid,
+                action="admin",
+                user_account_manager=getattr(app.state, "user_account_manager", None),
+                team_budget_cap_manager=getattr(app.state, "team_budget_cap_manager", None),
+            )
+            if not ok_c and viol_c is not None:
+                return JSONResponse({"ok": False, "error": viol_c}, status_code=403)
         try:
             rec = actuator.apply_manifest(
                 tenant_id=tid,
@@ -557,6 +570,19 @@ def register_real_execution_engine_routes(
             required_scope="ops:admin",
         )
         body = await request.json()
+        req_cid = str(body.get("cluster_id") or "").strip() or "in-cluster-local"
+        gr_mgr = getattr(app.state, "guardrail_profile_manager", None)
+        if gr_mgr is not None and hasattr(gr_mgr, "check_cluster_access"):
+            ok_c, viol_c = gr_mgr.check_cluster_access(
+                tenant_id=tid,
+                owner_id=owner,
+                cluster_id=req_cid,
+                action="admin",
+                user_account_manager=getattr(app.state, "user_account_manager", None),
+                team_budget_cap_manager=getattr(app.state, "team_budget_cap_manager", None),
+            )
+            if not ok_c and viol_c is not None:
+                return JSONResponse({"ok": False, "error": viol_c}, status_code=403)
         try:
             rec = actuator.evict_pod(
                 tenant_id=tid,

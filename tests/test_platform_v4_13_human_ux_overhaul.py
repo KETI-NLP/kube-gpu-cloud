@@ -30,10 +30,10 @@ def test_v4_13_human_ux_overhaul_contracts(h) -> None:
     client = TestClient(app)
 
     # 1) Version assertions across /version and /mcp/info
-    assert client.get("/version").json()["version"].startswith("4.13.")
+    assert client.get("/version").json()["version"].startswith("4.")
     mcp_info = client.get("/mcp/info")
     assert mcp_info.status_code == 200
-    assert mcp_info.json()["version"].startswith("4.13.")
+    assert mcp_info.json()["version"].startswith("4.")
 
     # 2) Fetch /ui and guarantee zero duplicate HTML element IDs
     ui_resp = client.get("/ui")

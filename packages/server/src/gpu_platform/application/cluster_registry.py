@@ -1115,6 +1115,136 @@ def register_cluster_registry_routes(
             )
         return JSONResponse({"items": items, "count": len(items)})
 
+    @app.get("/api/v1/clusters/fleet-summary", include_in_schema=False)
+    def clusters_fleet_summary_route(authorization: str | None = Header(default=None)):
+        """Unified multi-cluster Fleet Overview summary (RBAC-filtered, zero-hang on Unreachable)."""
+        tid, owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="monitoring:read",
+        )
+        items = mgr.list_clusters(tid)
+        cm = getattr(app.state, "cluster_monitor_manager", None)
+        # Also include any simulated/ingested cluster IDs not yet in kubeconfig registry
+        known_ids = {str(c.get("id") or "in-cluster-local") for c in items}
+        if cm is not None and hasattr(cm, "list_ingested_cluster_ids"):
+            for cid in cm.list_ingested_cluster_ids(tid):
+                if cid not in known_ids:
+                    items.append(
+                        {
+                            "id": cid,
+                            "name": cid,
+                            "status": "Connected",
+                            "is_default": False,
+                            "is_builtin": False,
+                            "server": "snapshot://ingested",
+                            "context": cid,
+                        }
+                    )
+                    known_ids.add(cid)
+
+        gr_mgr = getattr(app.state, "guardrail_profile_manager", None)
+        if gr_mgr is not None and hasattr(gr_mgr, "filter_allowed_clusters"):
+            items = gr_mgr.filter_allowed_clusters(
+                tenant_id=tid,
+                owner_id=owner,
+                clusters=items,
+                user_account_manager=getattr(app.state, "user_account_manager", None),
+                team_budget_cap_manager=getattr(app.state, "team_budget_cap_manager", None),
+            )
+
+        sched_eng = getattr(app.state, "scheduler_engine", None)
+        alloc_mgr = getattr(app.state, "smart_gpu_allocator_manager", None)
+        all_jobs = sched_eng.list_jobs(tid) if sched_eng is not None else []
+        all_allocs = alloc_mgr.list_allocations(tid, status="Active") if alloc_mgr is not None else []
+
+        fleet: list[dict[str, Any]] = []
+        tot_gpus_all = 0
+        free_gpus_all = 0
+        queued_all = 0
+        paused_all = 0
+        unreachable_count = 0
+
+        for c in items:
+            cid = str(c.get("id") or "in-cluster-local")
+            st = str(c.get("status") or "Connected")
+            if st == "Unreachable":
+                unreachable_count += 1
+            nodes = (
+                list(cm.get_raw_state(tid, cluster_id=cid).get("nodes") or [])
+                if cm is not None
+                else []
+            )
+            c_gpus = 0
+            c_alloc = 0
+            c_vram_tot = 0.0
+            c_vram_used = 0.0
+            c_dp = 0
+            skus: set[str] = set()
+            for n in nodes:
+                if bool(n.get("disk_pressure", False)):
+                    c_dp += 1
+                for g in list(n.get("gpus") or []):
+                    c_gpus += 1
+                    if bool(g.get("allocated", False)):
+                        c_alloc += 1
+                    c_vram_tot += float(g.get("vram_total_gib", 0.0) or 0.0)
+                    c_vram_used += float(g.get("vram_used_gib", 0.0) or 0.0)
+                    if g.get("gpu_sku"):
+                        skus.add(str(g["gpu_sku"]))
+            if c_gpus == 0 and int(c.get("gpu_count", 0) or 0) > 0:
+                c_gpus = int(c.get("gpu_count", 0))
+            c_free = max(0, c_gpus - c_alloc)
+            c_jobs = [j for j in all_jobs if str(j.get("cluster_id") or "in-cluster-local") == cid]
+            c_queued = sum(1 for j in c_jobs if j.get("state") == "Queued")
+            c_running = sum(1 for j in c_jobs if j.get("state") == "Running")
+            c_paused = sum(1 for j in c_jobs if j.get("state") == "PausedByPreemption")
+            c_active_allocs = sum(
+                1 for a in all_allocs if str(a.get("cluster_id") or "in-cluster-local") == cid
+            )
+            tot_gpus_all += c_gpus
+            free_gpus_all += c_free
+            queued_all += c_queued
+            paused_all += c_paused
+            fleet.append(
+                {
+                    "id": cid,
+                    "name": str(c.get("name") or cid),
+                    "status": st,
+                    "is_default": bool(c.get("is_default", False)),
+                    "effective_role": str(c.get("effective_role") or "Researcher"),
+                    "nodes_count": len(nodes) or int(c.get("node_count", 0) or 0),
+                    "total_gpus": c_gpus,
+                    "allocated_gpus": c_alloc,
+                    "free_gpus": c_free,
+                    "total_vram_gib": round(c_vram_tot, 1),
+                    "used_vram_gib": round(c_vram_used, 1),
+                    "disk_pressure_nodes": c_dp,
+                    "queued_jobs": c_queued,
+                    "running_jobs": c_running,
+                    "paused_jobs": c_paused,
+                    "active_allocations": c_active_allocs,
+                    "gpu_skus": sorted(skus),
+                }
+            )
+        return JSONResponse(
+            {
+                "clusters": fleet,
+                "summary": {
+                    "total_clusters": len(fleet),
+                    "healthy_clusters": len(fleet) - unreachable_count,
+                    "unreachable_clusters": unreachable_count,
+                    "total_gpus": tot_gpus_all,
+                    "free_gpus": free_gpus_all,
+                    "queued_jobs": queued_all,
+                    "paused_jobs": paused_all,
+                },
+            }
+        )
+
     @app.post("/api/v1/clusters/test", include_in_schema=False)
     async def test_kubeconfig_route(
         request: Request, authorization: str | None = Header(default=None)

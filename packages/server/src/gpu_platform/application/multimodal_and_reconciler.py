@@ -167,6 +167,41 @@ class BackgroundReconcilerDaemon:
                     metrics_registry=getattr(self._app.state, "metrics_registry", None),
                 )
                 actions["storage_gc_pruned"] = int(gc_res.get("total_pruned", 0))
+
+            # 6) Autonomous Multi-Cluster Scheduler Dispatch & Paused-Job Auto-Resume (v4.14.0)
+            sched_eng = getattr(self._app.state, "scheduler_engine", None)
+            if sched_eng is not None and cm is not None and tenant_id:
+                dispatched_total = 0
+                cids = (
+                    cm.list_ingested_cluster_ids(tenant_id)
+                    if hasattr(cm, "list_ingested_cluster_ids")
+                    else ["in-cluster-local"]
+                )
+                for cid in cids:
+                    waiting = [
+                        j
+                        for j in sched_eng.list_jobs(tenant_id, cluster_id=cid)
+                        if j.get("state") in {"Queued", "PausedByPreemption"}
+                    ]
+                    if not waiting:
+                        continue
+                    raw_st = cm.get_raw_state(tenant_id, cluster_id=cid)
+                    c_nodes: list[dict[str, Any]] = []
+                    for n in list(raw_st.get("nodes") or []):
+                        if not bool(n.get("ready", True)) or bool(n.get("cordoned", False)):
+                            continue
+                        glist = list(n.get("gpus") or [])
+                        if glist:
+                            free_g = sum(1 for g in glist if not bool(g.get("allocated", False)))
+                            c_nodes.append(
+                                {"node": n["node"], "total_gpus": len(glist), "free_gpus": free_g}
+                            )
+                    if c_nodes:
+                        d_res = sched_eng.dispatch_tick(
+                            tenant_id, cluster_nodes=c_nodes, cluster_id=cid
+                        )
+                        dispatched_total += len(d_res.get("dispatched") or [])
+                actions["scheduler_dispatched"] = dispatched_total
         except Exception as exc:
             err = str(exc)
 

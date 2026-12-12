@@ -47,6 +47,7 @@ class WorkspaceRecord:
     reclaim_reason: str | None = None
     stopped_at: str | None = None
     upstream_url: str | None = None
+    cluster_id: str = "in-cluster-local"
 
     @classmethod
     def from_storage(cls, data: dict[str, Any]) -> WorkspaceRecord:
@@ -69,6 +70,7 @@ class WorkspaceRecord:
             reclaim_reason=str(data["reclaim_reason"]) if data.get("reclaim_reason") else None,
             stopped_at=str(data["stopped_at"]) if data.get("stopped_at") else None,
             upstream_url=str(data["upstream_url"]) if data.get("upstream_url") else None,
+            cluster_id=str(data.get("cluster_id") or "in-cluster-local"),
         )
 
 
@@ -157,6 +159,7 @@ class WorkspaceManager:
         idle_timeout_minutes: int = 30,
         idle_gpu_util_threshold_pct: float = 5.0,
         upstream_url: str | None = None,
+        cluster_id: str = "in-cluster-local",
         now: float | None = None,
     ) -> WorkspaceRecord:
         if ide not in SUPPORTED_IDES:
@@ -167,6 +170,11 @@ class WorkspaceManager:
             raise ValueError("idle_timeout_minutes must be between 1 and 1440")
         ws_id = str(uuid4())
         ts = time.monotonic() if now is None else now
+        norm_cid = (
+            "in-cluster-local"
+            if str(cluster_id or "").strip() in {"", "in-cluster", "in-cluster-local", "kube-gpu-cloud"}
+            else str(cluster_id).strip()
+        )
         rec = WorkspaceRecord(
             id=ws_id,
             tenant_id=tenant_id,
@@ -183,6 +191,7 @@ class WorkspaceManager:
             last_active_mono=ts,
             last_gpu_util_pct=100.0,
             upstream_url=upstream_url,
+            cluster_id=norm_cid,
         )
         if self._pod_provisioner is not None and not rec.upstream_url:
             manifest = render_workspace_pod_manifest(rec, namespace=f"gp-project-{project_id[:8]}")
@@ -360,6 +369,19 @@ def register_workspace_routes(
                 return str(actor.tenant_id), str(actor.id)
 
         tenant_id, owner_id = _auth() if credential.startswith("gp_sk_") else run(_auth)
+        req_cid = str(body.get("cluster_id") or "").strip() or "in-cluster-local"
+        gr_mgr = getattr(app.state, "guardrail_profile_manager", None)
+        if gr_mgr is not None and hasattr(gr_mgr, "check_cluster_access"):
+            ok_c, viol_c = gr_mgr.check_cluster_access(
+                tenant_id=tenant_id,
+                owner_id=owner_id,
+                cluster_id=req_cid,
+                action="submit",
+                user_account_manager=getattr(app.state, "user_account_manager", None),
+                team_budget_cap_manager=getattr(app.state, "team_budget_cap_manager", None),
+            )
+            if not ok_c and viol_c is not None:
+                return JSONResponse({"error": viol_c}, status_code=403)
         try:
             ws = mgr.launch(
                 tenant_id=tenant_id,
@@ -370,6 +392,7 @@ def register_workspace_routes(
                 image=body.get("image"),
                 idle_timeout_minutes=int(body.get("idle_timeout_minutes", 30)),
                 idle_gpu_util_threshold_pct=float(body.get("idle_gpu_util_threshold_pct", 5.0)),
+                cluster_id=req_cid,
             )
         except (ValueError, TypeError) as exc:
             return JSONResponse(
