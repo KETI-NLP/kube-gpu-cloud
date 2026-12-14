@@ -152,7 +152,7 @@ def test_v420_apex_deadline_shield_and_lossless_downshift() -> None:
 
 def test_v420_scheduler_engine_ui_and_mcp_e2e(h) -> None:
     assert "apex_throughput_flow" in SUPPORTED_ALGORITHMS
-    assert len(SUPPORTED_ALGORITHMS) == 12
+    assert len(SUPPORTED_ALGORITHMS) == 4
 
     eng = PluggableSchedulerEngine(state_store=MemoryStateStore())
     eng.set_policy("t1", {"algorithm": "apex_throughput_flow"})
@@ -188,10 +188,10 @@ def test_v420_scheduler_engine_ui_and_mcp_e2e(h) -> None:
     )
     assert boot.status_code == 201
     tok = boot.json()["access_token"]
-    assert client.get("/version").json()["version"] == "4.22.0"
+    assert client.get("/version").json()["version"] == "4.23.0"
     ui = client.get("/ui").text
     assert 'value="apex_throughput_flow"' in ui
-    assert "12 Algorithms + Partitions" in ui
+    assert "4 Core Algorithms + Partitions" in ui
 
     mcp_res = client.post(
         "/mcp",

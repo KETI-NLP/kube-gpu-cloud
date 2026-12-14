@@ -366,4 +366,4 @@ def test_v418_mcp_auto_rbac_budget_cap_defrag_simulate_and_calendar_read(h) -> N
 
     # 6) Version check
     ver = client.get("/version").json()
-    assert ver["version"] == "4.22.0"
+    assert ver["version"] == "4.23.0"

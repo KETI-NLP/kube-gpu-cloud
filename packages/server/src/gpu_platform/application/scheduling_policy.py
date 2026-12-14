@@ -17,10 +17,7 @@ from gpu_platform.application.advanced_scheduler import (
     DEFAULT_PARTITIONS,
     compute_apex_throughput_flow_score,
     compute_deadline_urgency,
-    compute_easy_backfill_shadow_window,
     compute_empirical_bayes_bias,
-    compute_heterogeneity_affinity_score,
-    compute_rightsize_efficiency,
     match_apex_bipartite_batch,
     plan_apex_v3_turbo_actions,
     preemption_victim_bucket,
@@ -34,22 +31,26 @@ _NS_DECAY = "v2_3_team_usage_decay"
 _NS_PARTITIONS = "v2_4_sched_partitions"
 _NS_PREDICTOR = "v4_22_online_predictor"
 
+# Core 4 non-overlapping scheduling algorithms (v4.23.0 — 8 superseded legacy algorithms pruned!)
 SUPPORTED_ALGORITHMS = frozenset(
     {
-        "fifo",
-        "priority",
-        "drf",
-        "fair_share_decay",
-        "sjf_fast_lane",
-        "easy_backfill",
-        "tiresias_las",
-        "deadline_edf",
-        "heterogeneity_affinity",
-        "efficiency_rightsize",
         "apex_throughput_flow",
-        "multifactor",
+        "drf",
+        "deadline_edf",
+        "fifo",
     }
 )
+# Safe automatic DB-read migration map for any tenant policy persisted before v4.23.0
+LEGACY_ALGORITHM_MIGRATION_MAP: dict[str, str] = {
+    "priority": "apex_throughput_flow",
+    "sjf_fast_lane": "apex_throughput_flow",
+    "tiresias_las": "apex_throughput_flow",
+    "easy_backfill": "apex_throughput_flow",
+    "heterogeneity_affinity": "apex_throughput_flow",
+    "efficiency_rightsize": "apex_throughput_flow",
+    "multifactor": "apex_throughput_flow",
+    "fair_share_decay": "drf",
+}
 SUPPORTED_PLACEMENTS = frozenset({"bin_pack", "spread"})
 SUPPORTED_PREEMPTION_SCOPES = frozenset({"spot_only", "borrowed_and_own_team", "any_with_approval"})
 TIER_BASE_SCORE: dict[str, float] = {
@@ -60,7 +61,7 @@ TIER_BASE_SCORE: dict[str, float] = {
 }
 
 DEFAULT_POLICY: dict[str, Any] = {
-    "algorithm": "priority",
+    "algorithm": "apex_throughput_flow",
     "placement_strategy": "bin_pack",
     "aging_points_per_minute": 1.5,
     "fair_share_half_life_hours": 24.0,
@@ -100,6 +101,9 @@ class PluggableSchedulerEngine:
         merged = dict(DEFAULT_POLICY)
         if stored:
             merged.update(stored)
+        raw_alg = str(merged.get("algorithm") or "apex_throughput_flow").strip().lower()
+        if raw_alg not in SUPPORTED_ALGORITHMS:
+            merged["algorithm"] = LEGACY_ALGORITHM_MIGRATION_MAP.get(raw_alg, "apex_throughput_flow")
         merged["tenant_id"] = tenant_id
         return merged
 
@@ -171,13 +175,21 @@ class PluggableSchedulerEngine:
     def list_partitions(self, tenant_id: str) -> list[dict[str, Any]]:
         merged: dict[str, dict[str, Any]] = {k: dict(v) for k, v in DEFAULT_PARTITIONS.items()}
         for row in self._store.list(_NS_PARTITIONS, tenant_id=tenant_id):
-            merged[str(row["name"])] = row
+            migrated = dict(row)
+            raw_alg = str(migrated.get("algorithm") or "apex_throughput_flow").strip().lower()
+            if raw_alg not in SUPPORTED_ALGORITHMS:
+                migrated["algorithm"] = LEGACY_ALGORITHM_MIGRATION_MAP.get(raw_alg, "apex_throughput_flow")
+            merged[str(migrated["name"])] = migrated
         return [merged[k] for k in sorted(merged)]
 
     def get_partition(self, tenant_id: str, name: str) -> dict[str, Any] | None:
         stored = self._store.get(_NS_PARTITIONS, self._partition_key(tenant_id, name))
         if stored is not None:
-            return stored
+            migrated = dict(stored)
+            raw_alg = str(migrated.get("algorithm") or "apex_throughput_flow").strip().lower()
+            if raw_alg not in SUPPORTED_ALGORITHMS:
+                migrated["algorithm"] = LEGACY_ALGORITHM_MIGRATION_MAP.get(raw_alg, "apex_throughput_flow")
+            return migrated
         default = DEFAULT_PARTITIONS.get(name.strip())
         return dict(default) if default is not None else None
 
@@ -186,7 +198,7 @@ class PluggableSchedulerEngine:
         *,
         tenant_id: str,
         name: str,
-        algorithm: str = "priority",
+        algorithm: str = "apex_throughput_flow",
         placement_strategy: str = "bin_pack",
         allowed_groups: list[str] | None = None,
         max_gpus: int = 16,
@@ -712,7 +724,7 @@ class PluggableSchedulerEngine:
         tier_score = TIER_BASE_SCORE.get(str(job["priority_tier"]), 200.0)
 
         if alg == "fifo":
-            # Earlier submissions score higher; expedite still jumps ahead
+            # Strict submission order; expedite still jumps ahead
             base = max(0.0, 100_000.0 - (float(job["submitted_at_ts"]) % 100_000.0))
             total = base + expedite_bonus * 1000.0 + resumed_bonus * 10.0
             detail: dict[str, Any] = {
@@ -731,57 +743,13 @@ class PluggableSchedulerEngine:
                 team_c / max(1, tot_c),
                 team_m / max(1.0, tot_m),
             )
-            # Lower dominant share => higher fairness priority
+            # Lower dominant share => higher strict multi-resource fairness priority
             drf_score = round((1.0 - min(1.0, dominant_share)) * 1000.0, 3)
             total = drf_score + tier_score * 0.5 + aging_bonus + resumed_bonus + expedite_bonus
             detail = {
                 "algorithm": alg,
                 "dominant_share": round(dominant_share, 4),
                 "drf_score": drf_score,
-                "aging_bonus": aging_bonus,
-                "resumed_bonus": resumed_bonus,
-            }
-        elif alg == "fair_share_decay":
-            eff_usage = self.effective_team_usage(
-                str(job["tenant_id"]),
-                str(job["team_id"]),
-                half_life_hours=float(policy["fair_share_half_life_hours"]),
-                now_ts=now_ts,
-            )
-            fs_score = round(1000.0 / (1.0 + eff_usage / 10.0), 3)
-            total = fs_score + tier_score * 0.5 + aging_bonus + resumed_bonus + expedite_bonus
-            detail = {
-                "algorithm": alg,
-                "decayed_team_gpu_hours": round(eff_usage, 3),
-                "fair_share_score": fs_score,
-                "aging_bonus": aging_bonus,
-                "resumed_bonus": resumed_bonus,
-            }
-        elif alg == "sjf_fast_lane":
-            is_fast = int(job["gpus"]) <= int(policy["fast_lane_max_gpus"]) and float(
-                job["estimated_minutes"]
-            ) <= float(policy["fast_lane_max_minutes"])
-            fast_bonus = 600.0 if is_fast else 0.0
-            sjf_score = round(300.0 / (1.0 + float(job["estimated_minutes"]) / 30.0), 3)
-            total = (
-                tier_score + fast_bonus + sjf_score + aging_bonus + resumed_bonus + expedite_bonus
-            )
-            detail = {
-                "algorithm": alg,
-                "fast_lane_qualified": is_fast,
-                "sjf_score": sjf_score,
-                "aging_bonus": aging_bonus,
-                "resumed_bonus": resumed_bonus,
-            }
-        elif alg == "tiresias_las":
-            # 2D Least-Attained-Service: prioritizes jobs with least GPU-minutes consumed so far (abuse-proof)
-            attained = float(job.get("attained_gpu_minutes", 0.0))
-            las_score = round(1000.0 / (1.0 + attained / 15.0), 3)
-            total = las_score + tier_score * 0.4 + aging_bonus + resumed_bonus + expedite_bonus
-            detail = {
-                "algorithm": alg,
-                "attained_gpu_minutes": attained,
-                "las_score": las_score,
                 "aging_bonus": aging_bonus,
                 "resumed_bonus": resumed_bonus,
             }
@@ -799,47 +767,7 @@ class PluggableSchedulerEngine:
                 "deadline_feasible": feasible,
                 "aging_bonus": aging_bonus,
             }
-        elif alg == "heterogeneity_affinity":
-            aff_score, best_sku, gain = compute_heterogeneity_affinity_score(
-                str(job.get("workload_profile", "llm_bf16")),
-                target_gpu_sku=str(job.get("gpu_sku", "NVIDIA-H100-80GB")),
-            )
-            total = aff_score + tier_score * 0.5 + aging_bonus + resumed_bonus + expedite_bonus
-            detail = {
-                "algorithm": alg,
-                "workload_profile": job.get("workload_profile", "llm_bf16"),
-                "target_gpu_sku": job.get("gpu_sku", "NVIDIA-H100-80GB"),
-                "recommended_gpu_sku": best_sku,
-                "throughput_gain": gain,
-                "affinity_score": aff_score,
-            }
-        elif alg == "efficiency_rightsize":
-            rs = compute_rightsize_efficiency(
-                workload_profile=str(job.get("workload_profile", "llm_bf16")),
-                target_gpu_sku=str(job.get("gpu_sku", "NVIDIA-H100-80GB")),
-                estimated_minutes=float(job.get("estimated_minutes", 60.0)),
-                expected_sm_util_pct=job.get("expected_sm_util_pct"),
-                max_acceptable_slowdown_pct=float(job.get("max_acceptable_slowdown_pct", 25.0)),
-            )
-            total = (
-                float(rs["scheduler_priority_score"])
-                + tier_score * 0.45
-                + aging_bonus
-                + resumed_bonus
-                + expedite_bonus
-            )
-            detail = {
-                "algorithm": alg,
-                "rightsize_score": rs["rightsize_score"],
-                "scheduler_priority_score": rs["scheduler_priority_score"],
-                "expected_sm_util_pct": rs["expected_sm_util_pct"],
-                "estimated_minutes": rs["estimated_minutes"],
-                "slowdown_vs_fastest_pct": rs["slowdown_vs_fastest_pct"],
-                "time_saved_over_cheapest_min": rs["time_saved_over_cheapest_min"],
-                "downshift_recommended": rs["downshift_recommended"],
-                "reason_ko": rs["reason_ko"],
-            }
-        elif alg == "apex_throughput_flow":
+        else:  # "apex_throughput_flow" (default universal SOTA scheduler)
             hl_h = float(policy["fair_share_half_life_hours"])
             eff_usage = self.effective_team_usage(
                 str(job["tenant_id"]),
@@ -872,63 +800,12 @@ class PluggableSchedulerEngine:
             )
             total = float(apex["bipartite_utility"]) + resumed_bonus + expedite_bonus
             detail = {
-                "algorithm": alg,
+                "algorithm": "apex_throughput_flow",
                 **apex,
                 "calibrated_minutes": cal_min,
                 "runtime_bias_factor": bias_factor,
                 "calibrated_sm_util_pct": cal_sm,
                 "team_fair_share_deficit": round(deficit, 4) if deficit is not None else None,
-                "resumed_bonus": resumed_bonus,
-                "expedite_bonus": expedite_bonus,
-            }
-        elif alg == "multifactor":
-            w = dict(policy.get("multifactor_weights") or DEFAULT_MULTIFACTOR_WEIGHTS)
-            eff_usage = self.effective_team_usage(
-                str(job["tenant_id"]),
-                str(job["team_id"]),
-                half_life_hours=float(policy["fair_share_half_life_hours"]),
-                now_ts=now_ts,
-            )
-            fs_component = 1000.0 / (1.0 + eff_usage / 10.0)
-            urg, _slack, _feas = compute_deadline_urgency(
-                job.get("deadline_at"),
-                estimated_minutes=float(job["estimated_minutes"]),
-                now_ts=now_ts,
-            )
-            size_component = float(job["gpus"]) * 25.0
-            total = (
-                w.get("w_age", 1.5) * wait_min
-                + w.get("w_fairshare", 0.8) * fs_component
-                + w.get("w_tier", 1.0) * tier_score
-                + w.get("w_deadline", 1.2) * urg
-                + w.get("w_size", 0.25) * size_component
-                + resumed_bonus
-                + expedite_bonus
-            )
-            detail = {
-                "algorithm": alg,
-                "weights": w,
-                "fair_share_component": round(fs_component, 2),
-                "deadline_component": round(urg, 2),
-                "size_component": round(size_component, 2),
-                "wait_minutes": round(wait_min, 2),
-            }
-        elif alg == "easy_backfill":
-            # Primary queue order is Priority + Aging; EASY Backfilling occurs in dispatch_tick
-            total = tier_score + aging_bonus + resumed_bonus + expedite_bonus
-            detail = {
-                "algorithm": alg,
-                "tier_score": tier_score,
-                "aging_bonus": aging_bonus,
-                "resumed_bonus": resumed_bonus,
-                "backfill_enabled": True,
-            }
-        else:  # "priority"
-            total = tier_score + aging_bonus + resumed_bonus + expedite_bonus
-            detail = {
-                "algorithm": "priority",
-                "tier_score": tier_score,
-                "aging_bonus": aging_bonus,
                 "resumed_bonus": resumed_bonus,
                 "expedite_bonus": expedite_bonus,
             }
@@ -1127,10 +1004,6 @@ class PluggableSchedulerEngine:
                 now_ts=ts,
             )
 
-        is_easy_backfill = str(policy["algorithm"]) == "easy_backfill"
-        shadow_window_min: float | None = None
-        head_blocked_job_id: str | None = None
-
         for entry in ranked:
             if str(entry["job_id"]) in bipartite_dispatched_ids:
                 continue
@@ -1138,19 +1011,13 @@ class PluggableSchedulerEngine:
             if job is None or job["state"] not in {"Queued", "PausedByPreemption"}:
                 continue
             needed = int(job["gpus"])
-            is_backfill_candidate = head_blocked_job_id is not None and is_easy_backfill
-            if is_backfill_candidate:
-                # EASY Backfill rule: only backfill if job finishes before head-of-line shadow start time
-                if shadow_window_min is None or float(job["estimated_minutes"]) > shadow_window_min:
-                    still_waiting.append(job["id"])
-                    continue
 
             alloc = self._select_nodes(
                 nodes, gpus_needed=needed, strategy=str(policy["placement_strategy"])
             )
 
             # Attempt checkpoint-safe SCOPED preemption when higher-priority job cannot fit
-            if alloc is None and not is_backfill_candidate and bool(policy["preemption_enabled"]):
+            if alloc is None and bool(policy["preemption_enabled"]):
                 req_rank = TIER_BASE_SCORE.get(str(job["priority_tier"]), 200.0)
                 req_team = str(job.get("team_id", "default"))
                 pscope = str(policy.get("preemption_scope", "borrowed_and_own_team"))
@@ -1235,15 +1102,6 @@ class PluggableSchedulerEngine:
 
             if alloc is None:
                 still_waiting.append(job["id"])
-                if is_easy_backfill and head_blocked_job_id is None:
-                    head_blocked_job_id = job["id"]
-                    running_now = self.list_jobs(tenant_id, state="Running")
-                    shadow_window_min = compute_easy_backfill_shadow_window(
-                        running_now,
-                        head_gpus_needed=needed,
-                        current_free_gpus=sum(n["free_gpus"] for n in nodes),
-                        now_ts=ts,
-                    )
                 continue
 
             was_resumed = job["state"] == "PausedByPreemption"
@@ -1262,22 +1120,17 @@ class PluggableSchedulerEngine:
                 "job_id": job["id"],
                 "name": job["name"],
                 "priority_tier": job["priority_tier"],
-                "backfilled": is_backfill_candidate,
+                "backfilled": False,
                 "resumed_from_checkpoint": job["last_checkpoint_id"] if was_resumed else None,
                 "assigned_nodes": assigned,
             }
             dispatched.append(disp_item)
-            if is_backfill_candidate:
-                backfilled.append(disp_item)
-                if self._metrics is not None and hasattr(self._metrics, "inc_backfill_dispatches"):
-                    self._metrics.inc_backfill_dispatches()
 
         return {
             "algorithm": policy["algorithm"],
             "placement_strategy": policy["placement_strategy"],
             "dispatched": dispatched,
             "backfilled": backfilled,
-            "easy_backfill_shadow_window_minutes": shadow_window_min,
             "preempted": preempted,
             "preemption_notifications": preemption_notifications,
             "still_waiting": still_waiting,
@@ -1324,22 +1177,15 @@ class PluggableSchedulerEngine:
             dispatched_ids: list[str] = []
             backfilled_ids: list[str] = []
             head_blocked = False
-            shadow_win = 0.0
             for _sc, _tie, j in ranked:
                 need = int(j["gpus"])
                 if not head_blocked and need <= free:
                     free -= need
                     dispatched_ids.append(j["id"])
-                elif alg == "easy_backfill":
-                    if not head_blocked:
-                        head_blocked = True
-                        shadow_win = compute_easy_backfill_shadow_window(
-                            running, head_gpus_needed=need, current_free_gpus=free, now_ts=ts
-                        )
-                    elif need <= free and float(j["estimated_minutes"]) <= shadow_win:
-                        free -= need
-                        dispatched_ids.append(j["id"])
-                        backfilled_ids.append(j["id"])
+                elif alg != "fifo" and need <= free:
+                    free -= need
+                    dispatched_ids.append(j["id"])
+                    backfilled_ids.append(j["id"])
                 else:
                     head_blocked = True
 
@@ -2059,7 +1905,7 @@ def register_scheduling_policy_routes(
             doc = eng.upsert_partition(
                 tenant_id=tid,
                 name=str(body["name"]),
-                algorithm=str(body.get("algorithm", "priority")),
+                algorithm=str(body.get("algorithm", "apex_throughput_flow")),
                 placement_strategy=str(body.get("placement_strategy", "bin_pack")),
                 allowed_groups=body.get("allowed_groups"),
                 max_gpus=int(body.get("max_gpus", 16)),
@@ -2092,12 +1938,10 @@ def register_scheduling_policy_routes(
             algs = list(
                 body.get("algorithms")
                 or [
-                    "fifo",
-                    "priority",
-                    "easy_backfill",
-                    "tiresias_las",
-                    "efficiency_rightsize",
                     "apex_throughput_flow",
+                    "drf",
+                    "deadline_edf",
+                    "fifo",
                 ]
             )
             nodes = list(body.get("cluster_nodes") or [])

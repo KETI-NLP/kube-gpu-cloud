@@ -226,42 +226,6 @@ _BYTES_PER_PARAM: dict[str, float] = {
 }
 
 _OBJECTIVE_WEIGHTS: dict[str, dict[str, float]] = {
-    "balanced": {
-        "vram_fit": 0.30,
-        "compute_bw": 0.25,
-        "topology": 0.15,
-        "health_thermal": 0.15,
-        "cost_efficiency": 0.15,
-    },
-    "min_cost": {
-        "vram_fit": 0.25,
-        "compute_bw": 0.10,
-        "topology": 0.10,
-        "health_thermal": 0.15,
-        "cost_efficiency": 0.40,
-    },
-    "max_performance": {
-        "vram_fit": 0.15,
-        "compute_bw": 0.40,
-        "topology": 0.25,
-        "health_thermal": 0.15,
-        "cost_efficiency": 0.05,
-    },
-    "min_fragmentation": {
-        "vram_fit": 0.45,
-        "compute_bw": 0.15,
-        "topology": 0.15,
-        "health_thermal": 0.15,
-        "cost_efficiency": 0.10,
-    },
-    "efficiency_rightsize": {
-        "rightsize_efficiency": 0.45,
-        "vram_fit": 0.20,
-        "compute_bw": 0.10,
-        "topology": 0.10,
-        "health_thermal": 0.05,
-        "cost_efficiency": 0.10,
-    },
     "apex_throughput_flow": {
         "rightsize_efficiency": 0.35,
         "compute_bw": 0.25,
@@ -270,10 +234,41 @@ _OBJECTIVE_WEIGHTS: dict[str, dict[str, float]] = {
         "health_thermal": 0.05,
         "cost_efficiency": 0.08,
     },
+    "max_performance": {
+        "vram_fit": 0.15,
+        "compute_bw": 0.40,
+        "topology": 0.25,
+        "health_thermal": 0.15,
+        "cost_efficiency": 0.05,
+    },
+    "min_cost": {
+        "vram_fit": 0.25,
+        "compute_bw": 0.10,
+        "topology": 0.10,
+        "health_thermal": 0.15,
+        "cost_efficiency": 0.40,
+    },
+    "min_fragmentation": {
+        "vram_fit": 0.45,
+        "compute_bw": 0.15,
+        "topology": 0.15,
+        "health_thermal": 0.15,
+        "cost_efficiency": 0.10,
+    },
 }
 
 
 _OBJECTIVE_ALIASES: dict[str, str] = {
+    "balanced": "apex_throughput_flow",
+    "efficiency_rightsize": "apex_throughput_flow",
+    "rightsize": "apex_throughput_flow",
+    "opportunity_cost": "apex_throughput_flow",
+    "smart_rightsize": "apex_throughput_flow",
+    "auto_rightsize": "apex_throughput_flow",
+    "apex": "apex_throughput_flow",
+    "sota": "apex_throughput_flow",
+    "comparative_flow": "apex_throughput_flow",
+    "max_throughput_flow": "apex_throughput_flow",
     "max_perf": "max_performance",
     "performance": "max_performance",
     "pack_mig": "min_fragmentation",
@@ -281,14 +276,6 @@ _OBJECTIVE_ALIASES: dict[str, str] = {
     "green": "min_cost",
     "cost": "min_cost",
     "cheapest": "min_cost",
-    "rightsize": "efficiency_rightsize",
-    "opportunity_cost": "efficiency_rightsize",
-    "smart_rightsize": "efficiency_rightsize",
-    "auto_rightsize": "efficiency_rightsize",
-    "apex": "apex_throughput_flow",
-    "sota": "apex_throughput_flow",
-    "comparative_flow": "apex_throughput_flow",
-    "max_throughput_flow": "apex_throughput_flow",
 }
 
 
@@ -611,7 +598,7 @@ def _score_candidate(
     fp8_emulated: bool = False,
     rightsize_score: float | None = None,
 ) -> tuple[float, dict[str, float]]:
-    weights = _OBJECTIVE_WEIGHTS.get(objective, _OBJECTIVE_WEIGHTS["balanced"])
+    weights = _OBJECTIVE_WEIGHTS.get(objective, _OBJECTIVE_WEIGHTS["apex_throughput_flow"])
     req_vram = max(1.0, float(profile["required_vram_gib"]))
     req_tf = max(10.0, float(profile["required_tflops"]))
     bw_int = str(profile.get("bandwidth_intensity", "balanced"))
@@ -696,7 +683,7 @@ def _score_candidate(
     elif "rightsize_efficiency" in weights:
         breakdown["rightsize_efficiency"] = 70.0
     total = sum(breakdown[k] * weights[k] for k in weights)
-    if gpu_count == 1 and not is_mig and objective in {"balanced", "min_fragmentation", "min_cost", "efficiency_rightsize", "apex_throughput_flow"}:
+    if gpu_count == 1 and not is_mig and objective in {"apex_throughput_flow", "min_fragmentation", "min_cost"}:
         total = min(100.0, total + 5.0)
     if fp8_emulated:
         total = max(5.0, total - 28.0)
@@ -756,7 +743,7 @@ class SmartGpuAllocatorManager:
         gpus: int | None = None,
         require_nvlink: bool | None = None,
         allow_mig: bool = True,
-        objective: str = "balanced",
+        objective: str = "apex_throughput_flow",
         preferred_sku: str | None = None,
         allowed_skus: list[str] | None = None,
         max_gpus_per_job: int | None = None,
@@ -768,7 +755,7 @@ class SmartGpuAllocatorManager:
         cluster_registry_manager=None,
         override_nodes: list[dict[str, Any]] | None = None,
     ) -> dict[str, Any]:
-        raw_obj = str(objective or "balanced").strip().lower()
+        raw_obj = str(objective or "apex_throughput_flow").strip().lower()
         obj = _OBJECTIVE_ALIASES.get(raw_obj, raw_obj)
         if obj not in _OBJECTIVE_WEIGHTS:
             raise ValueError(
@@ -1347,13 +1334,13 @@ class SmartGpuAllocatorManager:
             )
             rs_note_ko = (
                 f" ({best['rightsize_analysis']['reason_ko']})"
-                if obj in {"efficiency_rightsize", "apex_throughput_flow"}
+                if obj == "apex_throughput_flow"
                 and isinstance(best.get("rightsize_analysis"), dict)
                 else ""
             )
             rs_note_en = (
                 f" ({best['rightsize_analysis']['reason_en']})"
-                if obj in {"efficiency_rightsize", "apex_throughput_flow"}
+                if obj == "apex_throughput_flow"
                 and isinstance(best.get("rightsize_analysis"), dict)
                 else ""
             )
@@ -1894,7 +1881,7 @@ def register_smart_gpu_allocator_routes(
             if body.get("require_nvlink") is not None
             else None,
             "allow_mig": bool(body.get("allow_mig", True)),
-            "objective": str(body.get("objective", "balanced")),
+            "objective": str(body.get("objective", "apex_throughput_flow")),
             "estimated_minutes": float(body["estimated_minutes"])
             if body.get("estimated_minutes") is not None
             else None,

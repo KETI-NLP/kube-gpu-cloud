@@ -571,8 +571,8 @@ MCP_TOOLS: list[dict[str, Any]] = [
                 "gpus": {"type": "integer"},
                 "objective": {
                     "type": "string",
-                    "enum": ["balanced", "min_cost", "max_performance", "min_fragmentation"],
-                    "default": "balanced",
+                    "enum": ["apex_throughput_flow", "max_performance", "min_cost", "min_fragmentation"],
+                    "default": "apex_throughput_flow",
                 },
                 "claim": {"type": "boolean", "default": False},
                 "workload_name": {"type": "string", "default": "mcp-smart-gpu-job"},
@@ -655,7 +655,7 @@ MCP_TOOLS: list[dict[str, Any]] = [
                 "model_params_b": {"type": "number"},
                 "precision": {"type": "string", "default": "bf16"},
                 "required_storage_gib": {"type": "number"},
-                "objective": {"type": "string", "default": "balanced"},
+                "objective": {"type": "string", "default": "apex_throughput_flow"},
             },
         },
     },
@@ -950,7 +950,7 @@ class GpuCloudMcpServer:
                 "result": {
                     "protocolVersion": MCP_PROTOCOL_VERSION,
                     "capabilities": {"tools": {}},
-                    "serverInfo": {"name": "kube-gpu-cloud-mcp", "version": "4.22.0"},
+                    "serverInfo": {"name": "kube-gpu-cloud-mcp", "version": "4.23.0"},
                     "instructions": (
                         "Recommended autonomous GPU workflow: 1) gpu_list_clusters + gpu_cluster_topology + gpu_cluster_storage "
                         "2) gpu_smart_match_gpu -> gpu_smart_allocate_gpu 3) gpu_submit_scheduler_job / gpu_get_pod_logs "

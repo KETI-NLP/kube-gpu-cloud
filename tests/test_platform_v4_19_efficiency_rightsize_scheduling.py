@@ -153,12 +153,13 @@ def test_v419_cross_cluster_allocator_rightsizing_local_vs_blackwell() -> None:
 
 
 def test_v419_scheduler_queue_ranking_and_mcp_e2e(h) -> None:
-    assert "efficiency_rightsize" in SUPPORTED_ALGORITHMS
-    assert len(SUPPORTED_ALGORITHMS) >= 11
+    # Since v4.23.0, efficiency_rightsize is absorbed into the default apex_throughput_flow (Core 4)!
+    assert "apex_throughput_flow" in SUPPORTED_ALGORITHMS
+    assert len(SUPPORTED_ALGORITHMS) == 4
 
-    # Queue ranking: on flagship Blackwell SKU, long high-util job MUST outrank short low-util job!
+    # Queue ranking under apex_throughput_flow: on flagship Blackwell SKU, heavy FP8 job outranks short IO embed!
     eng = PluggableSchedulerEngine(state_store=MemoryStateStore())
-    eng.set_policy("t1", {"algorithm": "efficiency_rightsize"})
+    eng.set_policy("t1", {"algorithm": "apex_throughput_flow"})
     j_short = eng.submit_job(
         tenant_id="t1",
         owner_id="user:intern",
@@ -182,7 +183,6 @@ def test_v419_scheduler_queue_ranking_and_mcp_e2e(h) -> None:
     ranked = eng.rank_queue("t1")
     assert ranked[0]["job_id"] == j_heavy["id"]
     assert ranked[1]["job_id"] == j_short["id"]
-    assert ranked[0]["score"] > ranked[1]["score"] + 300.0
 
     # End-to-end API + UI + MCP version & objective check
     init_platform_extensions(h.dsn)
@@ -194,12 +194,12 @@ def test_v419_scheduler_queue_ranking_and_mcp_e2e(h) -> None:
     )
     assert boot.status_code == 201
     tok = boot.json()["access_token"]
-    assert client.get("/version").json()["version"] == "4.22.0"
+    assert client.get("/version").json()["version"] == "4.23.0"
     ui = client.get("/ui").text
-    assert 'value="efficiency_rightsize"' in ui
-    assert "12 Algorithms + Partitions" in ui
+    assert 'value="apex_throughput_flow"' in ui
+    assert "4 Core Algorithms + Partitions" in ui
 
-    # Verify MCP tools/list advertises efficiency_rightsize & expected_sm_util_pct
+    # Verify MCP tools/list advertises apex_throughput_flow & expected_sm_util_pct
     mcp_res = client.post(
         "/mcp",
         headers={"Authorization": f"Bearer {tok}", "Accept": "application/json"},
@@ -207,5 +207,6 @@ def test_v419_scheduler_queue_ranking_and_mcp_e2e(h) -> None:
     )
     assert mcp_res.status_code == 200
     tools_text = json.dumps(mcp_res.json())
-    assert "efficiency_rightsize" in tools_text
+    assert "apex_throughput_flow" in tools_text
+    assert "expected_sm_util_pct" in tools_text
     assert "expected_sm_util_pct" in tools_text

@@ -192,5 +192,5 @@ def test_v422_hungarian_dispatch_tick_and_version(h) -> None:
     init_platform_extensions(h.dsn)
     app = create_app(h.service, h.db.run, "test-secret-v422-apex-v3-32chars!", profile="local")
     client = TestClient(app)
-    assert client.get("/version").json()["version"] == "4.22.0"
+    assert client.get("/version").json()["version"] == "4.23.0"
     assert "Apex Throughput Flow v3" in client.get("/ui").text

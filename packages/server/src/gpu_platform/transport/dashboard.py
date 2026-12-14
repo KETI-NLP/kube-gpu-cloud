@@ -1081,12 +1081,10 @@ DASHBOARD_HTML = """<!DOCTYPE html>
             <div class="field">
               <label data-i18n="lbl_objective">Optimization Objective</label>
               <select id="v40Objective">
-                <option value="balanced">Balanced</option>
-                <option value="apex_throughput_flow">🚀 Apex Throughput Flow v3 (Hungarian + Online Learning + Turbo)</option>
-                <option value="efficiency_rightsize">🎯 Efficiency Right-Size (Duration · Util · Slowdown)</option>
-                <option value="min_cost">Min Cost</option>
-                <option value="max_performance">Max Performance</option>
-                <option value="min_fragmentation">Min Fragmentation</option>
+                <option value="apex_throughput_flow" selected>🚀 Apex Throughput Flow v3 (Default · Optimal)</option>
+                <option value="max_performance">⚡ Max Performance</option>
+                <option value="min_cost">💰 Min Cost</option>
+                <option value="min_fragmentation">🧩 Min Fragmentation (MIG Pack)</option>
               </select>
             </div>
             <div class="field">
@@ -1278,7 +1276,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
         <section class="panel" id="v3ControlCenter">
           <div class="panel-head">
             <h3>Scheduler &amp; Parallelism Control Center</h3>
-            <span class="badge">12 Algorithms + Partitions</span>
+            <span class="badge">4 Core Algorithms + Partitions</span>
           </div>
           <div class="row-form">
             <input id="v3ParamsB" type="number" value="70" min="1" max="1000" style="width:88px;" title="Model Params (B)" />

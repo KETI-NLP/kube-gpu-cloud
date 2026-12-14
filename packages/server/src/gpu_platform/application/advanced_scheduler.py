@@ -400,12 +400,12 @@ DEFAULT_MULTIFACTOR_WEIGHTS: dict[str, float] = {
     "w_size": 0.25,
 }
 
-# Built-in Slurm-style Partitions (Queues) binding algorithm, OIDC groups, limits & preemption scope
+# Built-in Slurm-style Partitions (Queues) binding Core 4 algorithms, OIDC groups, limits & preemption scope
 DEFAULT_PARTITIONS: dict[str, dict[str, Any]] = {
     "debug-fast": {
         "name": "debug-fast",
-        "description": "Fast-lane interactive debugging queue (<= 2 GPUs, <= 30 min, non-preemptible).",
-        "algorithm": "sjf_fast_lane",
+        "description": "Fast-lane interactive debugging queue (<= 2 GPUs, <= 30 min, APEX v3 Hungarian + MPS).",
+        "algorithm": "apex_throughput_flow",
         "placement_strategy": "spread",
         "allowed_groups": ["*"],
         "max_gpus": 2,
@@ -416,8 +416,8 @@ DEFAULT_PARTITIONS: dict[str, dict[str, Any]] = {
     },
     "train-shared": {
         "name": "train-shared",
-        "description": "General multi-team training queue with Fair-Share Decay + EASY Backfilling.",
-        "algorithm": "easy_backfill",
+        "description": "General multi-team training queue powered by APEX v3 (Hungarian + Online Learning + Gang Defrag).",
+        "algorithm": "apex_throughput_flow",
         "placement_strategy": "bin_pack",
         "allowed_groups": ["*"],
         "max_gpus": 16,
@@ -428,7 +428,7 @@ DEFAULT_PARTITIONS: dict[str, dict[str, Any]] = {
     },
     "h100-vip": {
         "name": "h100-vip",
-        "description": "High-priority H100/H200 queue with Deadline EDF and 4-Eyes approval enforcement.",
+        "description": "High-priority H100/H200 queue with Strict Deadline EDF and 4-Eyes approval enforcement.",
         "algorithm": "deadline_edf",
         "placement_strategy": "bin_pack",
         "allowed_groups": ["llm-core-team", "org-admins", "platform-admins"],
@@ -440,8 +440,8 @@ DEFAULT_PARTITIONS: dict[str, dict[str, Any]] = {
     },
     "spot-backfill": {
         "name": "spot-backfill",
-        "description": "40%-discounted preemptible backfill queue auto-resuming from checkpoints.",
-        "algorithm": "tiresias_las",
+        "description": "40%-discounted preemptible backfill queue with APEX v3 checkpoint auto-resume.",
+        "algorithm": "apex_throughput_flow",
         "placement_strategy": "bin_pack",
         "allowed_groups": ["*"],
         "max_gpus": 32,
