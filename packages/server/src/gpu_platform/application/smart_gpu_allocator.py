@@ -1619,8 +1619,11 @@ def register_smart_gpu_allocator_routes(
                     "name": str(c.get("name") or cid),
                     "status": str(c.get("status") or "Connected"),
                 }
+        has_registered = len(by_id) > 0
         if cm is not None and hasattr(cm, "list_ingested_cluster_ids"):
             for cid in cm.list_ingested_cluster_ids(tid):
+                if cid == "in-cluster-local" and has_registered:
+                    continue
                 if cid:
                     by_id.setdefault(cid, {"id": cid, "name": cid, "status": "Connected"})
         out: list[dict[str, Any]] = []

@@ -52,6 +52,8 @@ GPU_PERF_CATALOG: dict[str, dict[str, Any]] = {
     "NVIDIA-L40S-48GB": {"fp16_tflops": 362.0, "fp8_tflops": 733.0, "mem_bw_gbps": 864.0, "nvlink_gbps": 0.0, "tier": "midrange"},
     "NVIDIA-L4-24GB": {"fp16_tflops": 121.0, "fp8_tflops": 242.0, "mem_bw_gbps": 300.0, "nvlink_gbps": 0.0, "tier": "edge"},
     "NVIDIA-GB10": {"fp16_tflops": 250.0, "fp8_tflops": 500.0, "mem_bw_gbps": 273.0, "nvlink_gbps": 0.0, "tier": "blackwell_unified"},
+    "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition": {"fp16_tflops": 504.0, "fp8_tflops": 1008.0, "mem_bw_gbps": 1792.0, "nvlink_gbps": 0.0, "tier": "datacenter_blackwell"},
+    "Tesla-V100-SXM2-32GB": {"fp16_tflops": 125.0, "fp8_tflops": 125.0, "mem_bw_gbps": 900.0, "nvlink_gbps": 300.0, "tier": "datacenter_sxm"},
     "NVIDIA-RTX-5090-32GB": {"fp16_tflops": 419.0, "fp8_tflops": 838.0, "mem_bw_gbps": 1792.0, "nvlink_gbps": 0.0, "tier": "workstation"},
     "NVIDIA-RTX-4090-24GB": {"fp16_tflops": 165.0, "fp8_tflops": 330.0, "mem_bw_gbps": 1008.0, "nvlink_gbps": 0.0, "tier": "workstation"},
     "NVIDIA-TITAN-RTX": {"fp16_tflops": 130.0, "fp8_tflops": 130.0, "mem_bw_gbps": 672.0, "nvlink_gbps": 100.0, "tier": "workstation"},
@@ -68,6 +70,10 @@ def lookup_gpu_perf(sku: str) -> dict[str, Any]:
             return dict(val)
     if "GB10" in u:
         return dict(GPU_PERF_CATALOG["NVIDIA-GB10"])
+    if "PRO-6000" in u or "RTX-6000-BLACKWELL" in u:
+        return dict(GPU_PERF_CATALOG["NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition"])
+    if "V100" in u and "SXM" in u:
+        return dict(GPU_PERF_CATALOG["Tesla-V100-SXM2-32GB"])
     if "TITAN" in u:
         return dict(GPU_PERF_CATALOG["NVIDIA-TITAN-RTX"])
     if "B200" in u or "GB200" in u:
@@ -359,6 +365,8 @@ def _infer_nvlink_fabric(gpu_sku: str, gpu_count: int) -> str:
         return "NVSwitch 600GB/s" if gpu_count >= 4 else "NVLink 3.0 (600GB/s)"
     if "B200" in sku_u or "GB200" in sku_u:
         return "NVLink 5.0 (1800GB/s)"
+    if "V100" in sku_u and "SXM" in sku_u:
+        return "NVLink 2.0 Cube-Mesh (300GB/s)" if gpu_count >= 4 else "NVLink 2.0 (300GB/s)"
     return "PCIe Gen5 x16"
 
 
@@ -562,6 +570,8 @@ def _build_intra_node_topology(
     legend = {
         "NV18": "NVLink 4.0 via NVSwitch (900 GB/s)",
         "NV4": "Direct NVLink Bridge (600 GB/s)",
+        "NV2": "NVLink 2.0 Dual-Link (100 GB/s)",
+        "NV1": "NVLink 2.0 Single-Link (50 GB/s)",
         "PIX": "Single PCIe Switch (64 GB/s)",
         "PXB": "Multi-Bridge PCIe (64 GB/s)",
         "PHB": "Same PCIe Host Bridge / NUMA (48 GB/s)",
@@ -684,6 +694,8 @@ def _build_intra_node_topology(
         mode = intra_mode
     elif "NVSWITCH" in fab_u:
         mode = "nvswitch_full_mesh"
+    elif "CUBE-MESH" in fab_u:
+        mode = "nvlink_cube_mesh"
     elif "NVLINK" in fab_u:
         mode = "nvlink_pairwise"
     else:
@@ -716,6 +728,41 @@ def _build_intra_node_topology(
                         "bandwidth_gbps": 900.0,
                         "active_gbps": active_bw,
                         "active_workload": str(gi.get("pod_name", "")) if same_job else "",
+                    }
+                )
+    elif mode == "nvlink_cube_mesh":
+        # NVIDIA DGX-1 Hybrid Cube-Mesh (8x V100-SXM2 NVLink 2.0, 300 GB/s per GPU)
+        switches = [
+            {"id": "NVCube-Q0", "label": "NVLink 2.0 Quad 0 (GPU 0–3 · 300 GB/s)", "kind": "nvlink"},
+            {"id": "NVCube-Q1", "label": "NVLink 2.0 Quad 1 (GPU 4–7 · 300 GB/s)", "kind": "nvlink"},
+        ]
+        nv2_pairs = {(0, 3), (1, 2), (4, 7), (5, 6)}
+        nv1_pairs = {
+            (0, 1), (0, 2), (1, 3), (2, 3),
+            (4, 5), (4, 6), (5, 7), (6, 7),
+            (0, 4), (1, 5), (2, 6), (3, 7),
+        }
+        for i in range(n):
+            for j in range(i + 1, n):
+                gi, gj = gpus[i], gpus[j]
+                pair = (i, j)
+                if pair in nv2_pairs:
+                    ltype, proto, bw = "NV2", "NVLink 2.0 Dual-Link (Cube-Mesh)", 100.0
+                elif pair in nv1_pairs:
+                    ltype, proto, bw = "NV1", "NVLink 2.0 Single-Link (Cube-Mesh)", 50.0
+                else:
+                    ltype, proto, bw = "SYS", "Cross-NUMA PCIe/QPI", 32.0
+                matrix[i][j] = ltype
+                matrix[j][i] = ltype
+                links.append(
+                    {
+                        "src_gpu": int(gi.get("gpu_index", i)),
+                        "dst_gpu": int(gj.get("gpu_index", j)),
+                        "link_type": ltype,
+                        "protocol": proto,
+                        "bandwidth_gbps": bw,
+                        "active_gbps": 0.0,
+                        "active_workload": "",
                     }
                 )
     elif mode == "nvlink_pairwise":

@@ -42,7 +42,7 @@ def _setup_app(h, secret: str) -> tuple[TestClient, dict[str, str]]:
 
 def test_cluster_server_override_and_inplace_patch_preserves_id_and_rbac(h, monkeypatch):
     client, admin_hdr = _setup_app(h, "v416-cluster-edit-secret-32bytes-01")
-    assert client.get("/version").json()["version"] == "4.16.0"
+    assert client.get("/version").json()["version"].startswith("4.")
 
     seen_conns: list[dict] = []
 

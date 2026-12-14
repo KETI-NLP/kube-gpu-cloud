@@ -743,11 +743,25 @@ def poll_remote_cluster_topology(conn: dict[str, Any], *, timeout: float = 3.5) 
             except Exception:
                 vram_gib = 0.0
             vram_val = vram_gib or 24.0
+            numa_attr = attrs.get("resource.kubernetes.io/numaNode") or {}
+            numa_val = numa_attr.get("int") if "int" in numa_attr else None
+            mig_prof = str((attrs.get("profile") or {}).get("string") or "")
+            if not mig_prof and str((attrs.get("type") or {}).get("string") or "").lower() == "mig":
+                mig_prof = f"mig-{int(round(vram_val))}g"
             dra_by_node.setdefault(nname, []).append(
                 {
                     "node": nname,
                     "gpu_index": len(dra_by_node.get(nname, [])),
                     "gpu_sku": prod.replace(" ", "-"),
+                    "architecture": str((attrs.get("architecture") or {}).get("string") or ""),
+                    "addressing_mode": str((attrs.get("addressingMode") or {}).get("string") or ""),
+                    "driver_version": str((attrs.get("driverVersion") or {}).get("version") or ""),
+                    "cuda_cc": str((attrs.get("cudaComputeCapability") or {}).get("version") or ""),
+                    "uuid": str((attrs.get("uuid") or {}).get("string") or ""),
+                    "pci_bus_id": str((attrs.get("resource.kubernetes.io/pciBusID") or {}).get("string") or ""),
+                    "pcie_root": str((attrs.get("resource.kubernetes.io/pcieRoot") or {}).get("string") or ""),
+                    "numa_node": int(numa_val) if numa_val is not None else None,
+                    "mig_profile": mig_prof,
                     "total_vram_gib": vram_val,
                     "vram_total_gib": vram_val,
                     "used_vram_gib": 0.0,

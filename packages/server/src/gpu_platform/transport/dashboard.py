@@ -4429,9 +4429,23 @@ function renderVisualFabricSvg(topo) {
     return;
   }
 
-  const nodeW = 310, nodeGap = 24, padX = 20;
-  const totalW = Math.max(960, allNodes.length * nodeW + Math.max(0, allNodes.length - 1) * nodeGap + padX * 2);
-  const swY = 18, swH = 58, nodeY = 166, nodeH = 330, totalH = nodeY + nodeH + 22;
+  // Compute adaptive per-node widths so 6-GPU and 8-GPU nodes have generous room (never squished!)
+  const nodeGap = 24, padX = 20;
+  const nodeWidths = allNodes.map((n) => {
+    const gc = (n.gpus || []).length;
+    if (gc >= 5) return 388;
+    if (gc >= 3) return 348;
+    return 304;
+  });
+  const nodesTotalW = nodeWidths.reduce((a, b) => a + b, 0) + Math.max(0, allNodes.length - 1) * nodeGap;
+  const totalW = Math.max(980, nodesTotalW + padX * 2);
+  const maxRows = allNodes.reduce((mx, n) => {
+    const gc = (n.gpus || []).length;
+    return Math.max(mx, gc > 4 ? 2 : 1);
+  }, 1);
+  const swY = 18, swH = 58, nodeY = 160;
+  const nodeH = maxRows === 2 ? 320 : 254;
+  const totalH = nodeY + nodeH + 22;
 
   const swPos = {};
   const swW = 290;
@@ -4443,11 +4457,11 @@ function renderVisualFabricSvg(topo) {
   });
 
   const nodePos = {};
-  const nodesTotalW = allNodes.length * nodeW + Math.max(0, allNodes.length - 1) * nodeGap;
-  const nodeStartX = Math.max(padX, (totalW - nodesTotalW) / 2);
+  let curNodeX = Math.max(padX, (totalW - nodesTotalW) / 2);
   allNodes.forEach((n, i) => {
-    const x = nodeStartX + i * (nodeW + nodeGap);
-    nodePos[n.node] = { x, y: nodeY, cx: x + nodeW / 2, topY: nodeY, node: n };
+    const w = nodeWidths[i];
+    nodePos[n.node] = { x: curNodeX, y: nodeY, w, cx: curNodeX + w / 2, topY: nodeY, node: n };
+    curNodeX += w + nodeGap;
   });
 
   // 1) Draw Spine Switches
@@ -4487,113 +4501,191 @@ function renderVisualFabricSvg(topo) {
     </g>`;
   }).join("");
 
-  // 3) Draw Structural Node Chassis + Intra-Node GPU Interconnect Wiring (NVSwitch / Pairwise NVLink / Dual-NUMA PCIe)
+  // 3) Draw Structural Node Chassis + Clean GPU-to-GPU Interconnect Wiring + Minimal Click-to-Inspect Chips (v4.17.0)
   const nodesSvg = allNodes.map((n) => {
     const p = nodePos[n.node];
+    const nodeW = p.w;
     const gpus = n.gpus || [];
     const intra = n.intra_topology || { mode: "pcie_dual_socket", links: [] };
     const mode = intra.mode || "pcie_dual_socket";
     const statusColor = n.ready ? "var(--ok)" : "var(--bad)";
 
-    // Compute GPU chip positions inside this node (up to 4 across cleanly, or 2 rows if > 4)
-    const cols = Math.min(4, Math.max(1, gpus.length));
-    const chipW = Math.floor((nodeW - 24 - (cols - 1) * 8) / cols);
-    const chipH = 112;
-    const gpuTopY = p.y + 132;
+    // Balanced grid: 1-4 GPUs -> 1 row; 5-6 GPUs -> 2x3; 7-8 GPUs -> 2x4
+    const cols = gpus.length <= 4 ? Math.max(1, gpus.length) : Math.ceil(gpus.length / 2);
+    const colGap = gpus.length >= 7 ? 10 : 12;
+    const rowGap = 34; // clean vertical channel for GPU-to-GPU interconnect bridges & badges
+    const chipW = Math.min(132, Math.floor((nodeW - 28 - (cols - 1) * colGap) / cols));
+    const chipH = 54;
+    const gridW = cols * chipW + (cols - 1) * colGap;
+    const gridStartX = p.x + Math.floor((nodeW - gridW) / 2);
+    const gpuTopY = p.y + 124;
     const gpuCenters = gpus.map((g, idx) => {
       const col = idx % cols;
-      const gx = p.x + 12 + col * (chipW + 8);
-      const gy = gpuTopY + Math.floor(idx / cols) * (chipH + 10);
-      return { g, x: gx, y: gy, cx: gx + chipW / 2, topY: gy, bottomY: gy + chipH };
+      const row = Math.floor(idx / cols);
+      const gx = gridStartX + col * (chipW + colGap);
+      const gy = gpuTopY + row * (chipH + rowGap);
+      return { g, idx, row, col, x: gx, y: gy, cx: gx + chipW / 2, cy: gy + chipH / 2, topY: gy, bottomY: gy + chipH, leftX: gx, rightX: gx + chipW };
     });
 
-    // Draw Intra-Node Interconnect Bus & Links above/between the GPU chips!
+    // Draw Intra-Node Interconnect Bus & Explicit GPU-to-GPU Links
     let wiringSvg = "";
-    const busY = p.y + 78;
+    const busY = p.y + 76;
     if (gpus.length === 0) {
-      wiringSvg += `<rect x="${p.x + 14}" y="${busY + 8}" width="${nodeW - 28}" height="148" rx="10" fill="var(--bg)" stroke="var(--border-strong)" stroke-dasharray="5 4" stroke-width="1.3" />`
-        + `<text x="${p.cx}" y="${busY + 56}" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">☸ ${esc(n.nvlink_fabric || "Control Plane / CPU Node")}</text>`
-        + `<text x="${p.cx}" y="${busY + 78}" text-anchor="middle" fill="var(--muted)" font-size="10.5">CPU ${esc(n.cpu_cores || "-")} cores (${esc(n.cpu_util_pct)}%) · RAM ${esc(n.memory_gib || "-")} GiB (${esc(n.ram_util_pct)}%)</text>`
-        + `<text x="${p.cx}" y="${busY + 102}" text-anchor="middle" fill="var(--ok)" font-size="10.5" font-weight="600">${esc((n.pods || []).length)} Running Pods (${esc(n.k8s_version || "K8s")})</text>`;
+      wiringSvg += `<rect x="${p.x + 14}" y="${busY + 4}" width="${nodeW - 28}" height="${nodeH - 118}" rx="10" fill="var(--bg)" stroke="var(--border-strong)" stroke-dasharray="5 4" stroke-width="1.3" />`
+        + `<text x="${p.cx}" y="${busY + 48}" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">☸ ${esc(n.nvlink_fabric || "Control Plane / CPU Node")}</text>`
+        + `<text x="${p.cx}" y="${busY + 70}" text-anchor="middle" fill="var(--muted)" font-size="10.5">CPU ${esc(n.cpu_cores || "-")} cores (${esc(n.cpu_util_pct)}%) · RAM ${esc(n.memory_gib || "-")} GiB (${esc(n.ram_util_pct)}%)</text>`
+        + `<text x="${p.cx}" y="${busY + 94}" text-anchor="middle" fill="var(--ok)" font-size="10.5" font-weight="600">${esc((n.pods || []).length)} Running Pods (${esc(n.k8s_version || "K8s")})</text>`;
     } else if (gpus.length === 1) {
-      wiringSvg += `<rect x="${p.x + 14}" y="${busY}" width="${nodeW - 28}" height="24" rx="7" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.4" />`
-        + `<text x="${p.cx}" y="${busY + 15}" text-anchor="middle" fill="var(--ok)" font-size="10.5" font-weight="700">⚡ ${esc(n.nvlink_fabric || "PCIe GPU Bus")} · Live DRA/DCGM</text>`
-        + `<line x1="${gpuCenters[0].cx}" y1="${busY + 24}" x2="${gpuCenters[0].cx}" y2="${gpuCenters[0].topY}" stroke="var(--ok)" stroke-width="2.5" />`;
-    } else if (mode === "nvswitch_full_mesh") {
-      // Glowing NVSwitch 4.0 Crossbar Bus + vertical NVLink 900GB/s traces + active peer bridge
-      wiringSvg += `<rect x="${p.x + 14}" y="${busY}" width="${nodeW - 28}" height="24" rx="7" fill="rgba(37,99,235,0.14)" stroke="#2563eb" stroke-width="1.6" />`
-        + `<text x="${p.cx}" y="${busY + 15}" text-anchor="middle" fill="#2563eb" font-size="10.5" font-weight="700">⚡ NVSwitch 4.0 Full-Mesh · 900 GB/s NVLink</text>`;
-      for (const gc of gpuCenters) {
-        const isActive = Number(gc.g.nvlink_gbps || 0) > 0;
-        const cStroke = isActive ? "#2563eb" : "var(--border-strong)";
-        wiringSvg += `<line x1="${gc.cx}" y1="${busY + 24}" x2="${gc.cx}" y2="${gc.topY}" stroke="${cStroke}" stroke-width="${isActive ? 3 : 1.6}" />`;
-        if (isActive) {
-          wiringSvg += `<text x="${gc.cx}" y="${busY + 42}" text-anchor="middle" fill="#2563eb" font-size="8.5" font-weight="700">${esc(gc.g.nvlink_gbps)}G</text>`;
+      const rawSwLbl = String((intra.switches && intra.switches[0]?.label) || n.nvlink_fabric || "PCIe GPU Bus")
+        .replace(/Unified Memory Coherent Fabric \\(ATS[^)]*\\)/i, "Unified Memory Fabric (ATS)");
+      const swLbl = rawSwLbl.length > 35 ? `${rawSwLbl.slice(0, 34)}…` : rawSwLbl;
+      wiringSvg += `<rect x="${p.x + 14}" y="${busY}" width="${nodeW - 28}" height="24" rx="7" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.3" />`
+        + `<text x="${p.cx}" y="${busY + 15}" text-anchor="middle" fill="var(--ok)" font-size="10" font-weight="700">⚡ ${esc(swLbl)}</text>`
+        + `<line x1="${gpuCenters[0].cx}" y1="${busY + 24}" x2="${gpuCenters[0].cx}" y2="${gpuCenters[0].topY}" stroke="var(--ok)" stroke-width="2.2" />`;
+    } else if (mode === "nvlink_cube_mesh") {
+      // NVIDIA DGX-1 Hybrid Cube-Mesh (8x V100-SXM2 NVLink 2.0 300 GB/s)
+      wiringSvg += `<rect x="${p.x + 14}" y="${busY}" width="${nodeW - 28}" height="24" rx="7" fill="rgba(37,99,235,0.13)" stroke="#2563eb" stroke-width="1.5" />`
+        + `<text x="${p.cx}" y="${busY + 15}" text-anchor="middle" fill="#2563eb" font-size="10.5" font-weight="700">⚡ NVLink 2.0 Hybrid Cube-Mesh · 300 GB/s</text>`;
+      // Drop lines from crossbar to top row
+      gpuCenters.filter((gc) => gc.row === 0).forEach((gc) => {
+        wiringSvg += `<line x1="${gc.cx}" y1="${busY + 24}" x2="${gc.cx}" y2="${gc.topY}" stroke="#2563eb" stroke-width="2" />`;
+      });
+      // Horizontal NVLink intra-quad connectors within each row
+      for (let r = 0; r < 2; r++) {
+        const rowGpus = gpuCenters.filter((gc) => gc.row === r);
+        for (let c = 0; c < rowGpus.length - 1; c++) {
+          const a = rowGpus[c], b = rowGpus[c + 1];
+          wiringSvg += `<line x1="${a.rightX}" y1="${a.cy}" x2="${b.leftX}" y2="${b.cy}" stroke="#2563eb" stroke-width="2.6" />`;
         }
       }
-      // Highlight active peer link between GPUs running the same job
-      const activeLinks = (intra.links || []).filter((l) => Number(l.active_gbps || 0) > 0);
-      for (const al of activeLinks.slice(0, 2)) {
-        const g1 = gpuCenters.find((c) => c.g.gpu_index === al.src_gpu);
-        const g2 = gpuCenters.find((c) => c.g.gpu_index === al.dst_gpu);
-        if (g1 && g2) {
-          const arcY = g1.bottomY + 18;
-          wiringSvg += `<path d="M ${g1.cx} ${g1.bottomY} Q ${(g1.cx + g2.cx)/2} ${arcY + 12}, ${g2.cx} ${g2.bottomY}" fill="none" stroke="#7c3aed" stroke-width="2.4" />`
-            + `<text x="${(g1.cx + g2.cx)/2}" y="${arcY + 13}" text-anchor="middle" fill="#7c3aed" font-size="9" font-weight="700">NVLink ${esc(al.active_gbps)} GB/s (${esc(al.active_workload)})</text>`;
-        }
+      // Vertical NVLink cross-quad bridges (0<->4, 1<->5, 2<->6, 3<->7) + centered pill badge
+      const row0 = gpuCenters.filter((gc) => gc.row === 0);
+      const row1 = gpuCenters.filter((gc) => gc.row === 1);
+      for (let c = 0; c < Math.min(row0.length, row1.length); c++) {
+        wiringSvg += `<line x1="${row0[c].cx}" y1="${row0[c].bottomY}" x2="${row1[c].cx}" y2="${row1[c].topY}" stroke="#7c3aed" stroke-width="2.2" />`;
+      }
+      if (row0.length && row1.length) {
+        const midY = (row0[0].bottomY + row1[0].topY) / 2;
+        wiringSvg += `<rect x="${p.cx - 86}" y="${midY - 9}" width="172" height="18" rx="9" fill="var(--surface)" stroke="#7c3aed" stroke-width="1.1" />`
+          + `<text x="${p.cx}" y="${midY + 3}" text-anchor="middle" fill="#7c3aed" font-size="9" font-weight="700">NV2 100G (Quad) · NV1 50G (Cross)</text>`;
+      }
+    } else if (mode === "nvswitch_full_mesh") {
+      wiringSvg += `<rect x="${p.x + 14}" y="${busY}" width="${nodeW - 28}" height="24" rx="7" fill="rgba(37,99,235,0.14)" stroke="#2563eb" stroke-width="1.6" />`
+        + `<text x="${p.cx}" y="${busY + 15}" text-anchor="middle" fill="#2563eb" font-size="10.5" font-weight="700">⚡ ${esc(n.nvlink_fabric || "NVSwitch Full-Mesh · 900 GB/s")}</text>`;
+      const row0 = gpuCenters.filter((gc) => gc.row === 0);
+      const row1 = gpuCenters.filter((gc) => gc.row === 1);
+      row0.forEach((gc) => {
+        wiringSvg += `<line x1="${gc.cx}" y1="${busY + 24}" x2="${gc.cx}" y2="${gc.topY}" stroke="#2563eb" stroke-width="2.2" />`;
+      });
+      if (row1.length) {
+        const midY = (row0[0].bottomY + row1[0].topY) / 2;
+        wiringSvg += `<line x1="${row0[0].cx}" y1="${midY}" x2="${row0[row0.length - 1].cx}" y2="${midY}" stroke="#2563eb" stroke-width="2.2" />`;
+        row0.forEach((gc) => { wiringSvg += `<line x1="${gc.cx}" y1="${gc.bottomY}" x2="${gc.cx}" y2="${midY}" stroke="#2563eb" stroke-width="1.8" />`; });
+        row1.forEach((gc) => { wiringSvg += `<line x1="${gc.cx}" y1="${midY}" x2="${gc.cx}" y2="${gc.topY}" stroke="#2563eb" stroke-width="1.8" />`; });
+        wiringSvg += `<rect x="${p.cx - 66}" y="${midY - 9}" width="132" height="18" rx="9" fill="var(--surface)" stroke="#2563eb" stroke-width="1.1" />`
+          + `<text x="${p.cx}" y="${midY + 3}" text-anchor="middle" fill="#2563eb" font-size="9" font-weight="700">NV18 All-to-All · 900 GB/s</text>`;
       }
     } else if (mode === "nvlink_pairwise") {
-      // PCIe Root Bus at top + Direct NVLink Bridges between (GPU0<->GPU1) and (GPU2<->GPU3)
-      wiringSvg += `<rect x="${p.x + 14}" y="${busY}" width="${nodeW - 28}" height="20" rx="6" fill="var(--bg)" stroke="var(--border-strong)" stroke-width="1.2" />`
-        + `<text x="${p.cx}" y="${busY + 13}" text-anchor="middle" fill="var(--muted)" font-size="9.5" font-weight="600">PCIe Gen5 Cross-Bridge (PXB · 64 GB/s)</text>`;
+      wiringSvg += `<rect x="${p.x + 14}" y="${busY}" width="${nodeW - 28}" height="22" rx="6" fill="var(--bg)" stroke="var(--border-strong)" stroke-width="1.2" />`
+        + `<text x="${p.cx}" y="${busY + 14}" text-anchor="middle" fill="var(--muted)" font-size="9.5" font-weight="600">PCIe Gen5 Cross-Bridge (PXB · 64 GB/s)</text>`;
       for (const gc of gpuCenters) {
-        wiringSvg += `<line x1="${gc.cx}" y1="${busY + 20}" x2="${gc.cx}" y2="${gc.topY}" stroke="var(--border-strong)" stroke-width="1.4" stroke-dasharray="3 2" />`;
+        if (gc.row === 0) wiringSvg += `<line x1="${gc.cx}" y1="${busY + 22}" x2="${gc.cx}" y2="${gc.topY}" stroke="var(--border-strong)" stroke-width="1.4" stroke-dasharray="3 2" />`;
       }
-      // Draw direct NVLink bridge arcs for pairs (0-1) and (2-3)
       for (let pair = 0; pair < gpuCenters.length - 1; pair += 2) {
         const g1 = gpuCenters[pair], g2 = gpuCenters[pair + 1];
-        const midX = (g1.cx + g2.cx) / 2;
-        const bY = g1.topY - 12;
-        wiringSvg += `<path d="M ${g1.cx} ${g1.topY} Q ${midX} ${bY - 10}, ${g2.cx} ${g2.topY}" fill="none" stroke="#2563eb" stroke-width="3" />`
-          + `<rect x="${midX - 38}" y="${bY - 16}" width="76" height="15" rx="7" fill="var(--surface)" stroke="#2563eb" stroke-width="1.1" />`
-          + `<text x="${midX}" y="${bY - 5}" text-anchor="middle" fill="#2563eb" font-size="8.5" font-weight="700">NVLink 600G</text>`;
+        if (g1.row === g2.row) {
+          const midX = (g1.cx + g2.cx) / 2;
+          const bY = g1.topY - 8;
+          wiringSvg += `<path d="M ${g1.cx} ${g1.topY} Q ${midX} ${bY - 10}, ${g2.cx} ${g2.topY}" fill="none" stroke="#2563eb" stroke-width="2.6" />`
+            + `<rect x="${midX - 36}" y="${bY - 15}" width="72" height="14" rx="7" fill="var(--surface)" stroke="#2563eb" stroke-width="1.1" />`
+            + `<text x="${midX}" y="${bY - 5}" text-anchor="middle" fill="#2563eb" font-size="8.5" font-weight="700">NV4 600G</text>`;
+        }
       }
     } else {
-      // Dual-Socket PCIe Gen5 (NUMA 0 -> GPU0,1 | NUMA 1 -> GPU2,3) + Cross-NUMA SYS link
-      const halfW = (nodeW - 44) / 2;
-      const s0X = p.x + 14, s1X = p.x + 30 + halfW;
-      wiringSvg += `<rect x="${s0X}" y="${busY}" width="${halfW}" height="22" rx="6" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.3" />`
-        + `<text x="${s0X + halfW/2}" y="${busY + 14}" text-anchor="middle" fill="var(--ok)" font-size="9.5" font-weight="700">CPU0 / PCIe5 (PIX 64G)</text>`
-        + `<rect x="${s1X}" y="${busY}" width="${halfW}" height="22" rx="6" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.3" />`
-        + `<text x="${s1X + halfW/2}" y="${busY + 14}" text-anchor="middle" fill="var(--ok)" font-size="9.5" font-weight="700">CPU1 / PCIe5 (PIX 64G)</text>`
-        + `<line x1="${s0X + halfW}" y1="${busY + 11}" x2="${s1X}" y2="${busY + 11}" stroke="var(--muted)" stroke-width="2" stroke-dasharray="3 2" />`;
-      const half = Math.max(1, Math.floor(gpuCenters.length / 2));
-      gpuCenters.forEach((gc, idx) => {
-        const srcX = idx < half ? (s0X + halfW / 2) : (s1X + halfW / 2);
-        wiringSvg += `<line x1="${srcX}" y1="${busY + 22}" x2="${gc.cx}" y2="${gc.topY}" stroke="#64748b" stroke-width="1.6" />`;
-      });
+      // Multi-GPU PCIe Gen5 / DRA PCIe Root & NUMA Topology (e.g. blackwell 6x RTX PRO 6000)
+      const isDra = intra.discovery_source === "k8s_dra_pcie_numa";
+      const numaSet = [...new Set(gpus.map((g) => g.numa_node).filter((x) => x !== null && x !== undefined))];
+      const draSwitches = (intra.switches || []).map((s) => String(s.label || s.id || "").replace("DRA PCIe Root ", "DRA ").replace(" (64 GB/s)", ""));
+      const singleNuma = isDra && numaSet.length === 1;
+      const singleRoot = singleNuma && draSwitches.length <= 1;
+      const halfW = Math.floor((nodeW - 64) / 2);
+      const s0X = p.x + 14, s1X = p.x + nodeW - 14 - halfW;
+      const sysMidX = (s0X + halfW + s1X) / 2;
+      if (singleRoot) {
+        const rootLbl = draSwitches[0] ? `${draSwitches[0]} · NUMA ${numaSet[0]} (PIX 64G)` : `DRA PCIe5 Root · NUMA ${numaSet[0]} (PIX 64G)`;
+        wiringSvg += `<rect x="${p.x + 14}" y="${busY}" width="${nodeW - 28}" height="24" rx="7" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.3" />`
+          + `<text x="${p.cx}" y="${busY + 15}" text-anchor="middle" fill="var(--ok)" font-size="10" font-weight="700">⚡ ${esc(rootLbl)}</text>`;
+      } else {
+        const leftLbl = singleNuma
+          ? `${draSwitches[0] || "DRA Root 0"} · N${numaSet[0]} (PIX)`
+          : `${isDra ? "DRA " : ""}NUMA ${numaSet[0] ?? 0} · PCIe5 (PIX 64G)`;
+        const rightLbl = singleNuma
+          ? `${draSwitches[1] || "DRA Root 1"} · N${numaSet[0]} (PIX)`
+          : `${isDra ? "DRA " : ""}NUMA ${numaSet[1] ?? 1} · PCIe5 (PIX 64G)`;
+        const bridgeLbl = singleNuma ? "PHB 48G" : "SYS 32G";
+        wiringSvg += `<rect x="${s0X}" y="${busY}" width="${halfW}" height="24" rx="6" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.3" />`
+          + `<text x="${s0X + halfW/2}" y="${busY + 15}" text-anchor="middle" fill="var(--ok)" font-size="9.5" font-weight="700">${esc(leftLbl)}</text>`
+          + `<rect x="${s1X}" y="${busY}" width="${halfW}" height="24" rx="6" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.3" />`
+          + `<text x="${s1X + halfW/2}" y="${busY + 15}" text-anchor="middle" fill="var(--ok)" font-size="9.5" font-weight="700">${esc(rightLbl)}</text>`
+          + `<line x1="${s0X + halfW}" y1="${busY + 12}" x2="${s1X}" y2="${busY + 12}" stroke="#64748b" stroke-width="2" stroke-dasharray="3 2" />`
+          + `<text x="${sysMidX}" y="${busY + 8}" text-anchor="middle" fill="var(--muted)" font-size="8" font-weight="700">${bridgeLbl}</text>`;
+      }
+
+      const row0 = gpuCenters.filter((gc) => gc.row === 0);
+      const row1 = gpuCenters.filter((gc) => gc.row === 1);
+      if (row1.length === 0) {
+        // Single row: connect cleanly to root bus(es) + horizontal PIX/PHB links
+        const half = Math.max(1, Math.floor(row0.length / 2));
+        row0.forEach((gc, idx) => {
+          const srcX = singleRoot ? gc.cx : (idx < half ? (s0X + halfW / 2) : (s1X + halfW / 2));
+          wiringSvg += `<line x1="${srcX}" y1="${busY + 24}" x2="${gc.cx}" y2="${gc.topY}" stroke="${singleRoot ? "var(--ok)" : "#64748b"}" stroke-width="1.6" />`;
+        });
+        for (let c = 0; c < row0.length - 1; c++) {
+          const sameDom = singleRoot || ((c < half) === (c + 1 < half));
+          wiringSvg += `<line x1="${row0[c].rightX}" y1="${row0[c].cy}" x2="${row0[c + 1].leftX}" y2="${row0[c + 1].cy}" stroke="${sameDom ? "var(--ok)" : "#94a3b8"}" stroke-width="${sameDom ? 2 : 1.4}" ${sameDom ? "" : 'stroke-dasharray="3 2"'} />`;
+        }
+      } else {
+        // 2 rows (e.g. 6 GPUs): clean bus trunks & honest peer badges
+        row0.forEach((gc) => {
+          wiringSvg += `<line x1="${gc.cx}" y1="${busY + 24}" x2="${gc.cx}" y2="${gc.topY}" stroke="var(--ok)" stroke-width="1.6" />`;
+        });
+        for (let c = 0; c < row0.length - 1; c++) {
+          wiringSvg += `<line x1="${row0[c].rightX}" y1="${row0[c].cy}" x2="${row0[c + 1].leftX}" y2="${row0[c + 1].cy}" stroke="var(--ok)" stroke-width="2" />`;
+        }
+        for (let c = 0; c < row1.length - 1; c++) {
+          wiringSvg += `<line x1="${row1[c].rightX}" y1="${row1[c].cy}" x2="${row1[c + 1].leftX}" y2="${row1[c + 1].cy}" stroke="var(--ok)" stroke-width="2" />`;
+        }
+        const midY = (row0[0].bottomY + row1[0].topY) / 2;
+        for (let c = 0; c < Math.min(row0.length, row1.length); c++) {
+          wiringSvg += `<line x1="${row0[c].cx}" y1="${row0[c].bottomY}" x2="${row1[c].cx}" y2="${row1[c].topY}" stroke="${singleRoot ? "var(--ok)" : "#94a3b8"}" stroke-width="1.5" ${singleRoot ? "" : 'stroke-dasharray="4 3"'} />`;
+        }
+        const peerBadge = singleRoot
+          ? "Shared PCIe Root: PIX 64G (All Peers)"
+          : (singleNuma ? "Same Root: PIX 64G · Host Bridge: PHB 48G" : "Intra-Group: PIX 64G · Cross: SYS 32G");
+        const badgeW = singleRoot ? 186 : 196;
+        wiringSvg += `<rect x="${p.cx - badgeW / 2}" y="${midY - 9}" width="${badgeW}" height="18" rx="9" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.1" />`
+          + `<text x="${p.cx}" y="${midY + 3}" text-anchor="middle" fill="var(--muted)" font-size="9" font-weight="700">${peerBadge}</text>`;
+      }
     }
 
-    // Draw GPU Chips inside the Node Chassis
+    // Minimal, Clean Architectural GPU Chips (NO noisy SM/VR/W bars — click any GPU to inspect full live metrics!)
     const chipsSvg = gpuCenters.map((gc) => {
       const g = gc.g;
+      const isMig = !!g.mig_profile;
       const hColor = g.health_state === "Healthy" ? "var(--ok)" : (g.health_state === "CriticalFault" ? "var(--bad)" : (g.health_state === "IdleFree" ? "var(--border-strong)" : "var(--warn)"));
-      const smW = Math.round(((chipW - 12) * Math.min(100, Math.max(0, Number(g.sm_util_pct || 0)))) / 100);
-      const vrW = Math.round(((chipW - 12) * Math.min(100, Math.max(0, Number(g.vram_util_pct || 0)))) / 100);
-      const podLbl = g.allocated ? String(g.pod_name || "alloc").slice(0, 10) : "Free";
+      const stateTxt = g.allocated ? "Active" : (isMig ? "MIG" : "Free");
+      const stateFill = g.allocated ? "var(--accent)" : (isMig ? "#7c3aed" : "var(--ok)");
+      const vramLbl = `${Number(g.vram_total_gib || 0).toFixed(Number(g.vram_total_gib || 0) % 1 ? 1 : 0)}G`;
+      const numaLbl = g.numa_node !== null && g.numa_node !== undefined ? ` · N${g.numa_node}` : "";
+      const chipAction = isMig ? "slice" : (chipW >= 104 ? "inspect ↗" : "↗");
       return `<g class="fabric-clickable" data-svg-node="${esc(n.node)}" data-svg-gpu="${esc(g.gpu_index)}">
-        <rect x="${gc.x}" y="${gc.y}" width="${chipW}" height="${chipH}" rx="8" fill="var(--bg)" stroke="var(--border-strong)" stroke-width="1.2" />
-        <rect x="${gc.x}" y="${gc.y}" width="${chipW}" height="5" rx="3" fill="${hColor}" />
-        <text x="${gc.x + 6}" y="${gc.y + 19}" fill="var(--text)" font-size="10.5" font-weight="700">GPU ${esc(g.gpu_index)}</text>
-        <text x="${gc.x + chipW - 5}" y="${gc.y + 19}" text-anchor="end" fill="var(--muted)" font-size="9">${esc(g.temp_c)}°C</text>
-        <text x="${gc.x + 6}" y="${gc.y + 34}" fill="var(--muted)" font-size="8.5">SM ${esc(g.sm_util_pct)}%</text>
-        <rect x="${gc.x + 6}" y="${gc.y + 38}" width="${chipW - 12}" height="5" rx="2.5" fill="var(--border)" />
-        <rect x="${gc.x + 6}" y="${gc.y + 38}" width="${smW}" height="5" rx="2.5" fill="var(--accent)" />
-        <text x="${gc.x + 6}" y="${gc.y + 56}" fill="var(--muted)" font-size="8.5">VR ${esc(g.vram_used_gib)}G</text>
-        <rect x="${gc.x + 6}" y="${gc.y + 60}" width="${chipW - 12}" height="5" rx="2.5" fill="var(--border)" />
-        <rect x="${gc.x + 6}" y="${gc.y + 60}" width="${vrW}" height="5" rx="2.5" fill="#8b5cf6" />
-        <text x="${gc.x + 6}" y="${gc.y + 80}" fill="var(--muted)" font-size="8.5">${esc(g.power_w)}W${g.mig_profile ? " · MIG" : ""}</text>
-        <text x="${gc.x + 6}" y="${gc.y + 98}" fill="${g.allocated ? "var(--text)" : "var(--ok)"}" font-size="8.5" font-weight="600">${g.allocated ? "▶ " : "● "}${esc(podLbl)}</text>
+        <title>Click to inspect ${esc(n.node)}/GPU ${esc(g.gpu_index)} (${esc(g.gpu_sku)}) — SM ${esc(g.sm_util_pct)}% · VRAM ${esc(g.vram_used_gib)}/${esc(g.vram_total_gib)}G · ${esc(g.temp_c)}°C · ${esc(g.power_w)}W</title>
+        <rect x="${gc.x}" y="${gc.y}" width="${chipW}" height="${chipH}" rx="8" fill="var(--bg)" stroke="${g.allocated ? "var(--accent)" : "var(--border-strong)"}" stroke-width="${g.allocated ? 1.5 : 1.2}" />
+        <rect x="${gc.x}" y="${gc.y}" width="${chipW}" height="4" rx="2" fill="${hColor}" />
+        <text x="${gc.x + 7}" y="${gc.y + 21}" fill="var(--text)" font-size="11" font-weight="700">GPU ${esc(g.gpu_index)}</text>
+        <text x="${gc.x + chipW - 7}" y="${gc.y + 21}" text-anchor="end" fill="${stateFill}" font-size="9" font-weight="700">● ${esc(stateTxt)}</text>
+        <text x="${gc.x + 7}" y="${gc.y + 40}" fill="var(--muted)" font-size="9.5" font-weight="600">${esc(vramLbl)}${esc(numaLbl)}</text>
+        <text x="${gc.x + chipW - 7}" y="${gc.y + 40}" text-anchor="end" fill="var(--muted)" font-size="8.5">${chipAction}</text>
       </g>`;
     }).join("");
 
@@ -4601,18 +4693,21 @@ function renderVisualFabricSvg(topo) {
     const shortZone = String(n.zone || "cluster").slice(0, 14);
     const shortArch = String(n.arch || (String(n.rack || "").includes("arm64") ? "arm64" : (String(n.rack || "").includes("amd64") ? "amd64" : ""))).slice(0, 8);
     const rightMeta = shortArch ? `${shortZone} · ${shortArch}` : shortZone;
-    const rawPods = (n.pods || []).map((x) => x.name).slice(0, 2).join(", ") || "None";
-    const clippedPods = rawPods.length > 34 ? rawPods.slice(0, 33) + "…" : rawPods;
+    const skuShort = String(n.gpu_sku || "CPU-Only").replace("NVIDIA-", "").replace("-Server-Edition", "");
+    const clippedSku = skuShort.length > 26 ? skuShort.slice(0, 25) + "…" : skuShort;
+    const footerHint = gpus.length > 0
+      ? `Click any GPU for live SM/VRAM/Temp/Links · ${esc(n.nvlink_fabric || "PCIe")}`
+      : `Click node to inspect ${esc((n.pods || []).length)} pods`;
     return `<g>
       <rect class="fabric-clickable" data-svg-node="${esc(n.node)}" x="${p.x}" y="${p.y}" width="${nodeW}" height="${nodeH}" rx="12" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.6" />
       <circle cx="${p.x + 18}" cy="${p.y + 22}" r="4.5" fill="${statusColor}" />
       <text class="fabric-clickable" data-svg-node="${esc(n.node)}" x="${p.x + 28}" y="${p.y + 26}" fill="var(--text)" font-size="13" font-weight="700">${esc(String(n.node || "").slice(0, 18))}</text>
       <text x="${p.x + nodeW - 12}" y="${p.y + 25}" text-anchor="end" fill="var(--muted)" font-size="9.5" font-weight="600">${esc(rightMeta)}</text>
       <text x="${p.x + 14}" y="${p.y + 44}" fill="var(--muted)" font-size="10">CPU ${esc(n.cpu_cores || "-")}c (${esc(n.cpu_util_pct)}%) · RAM ${esc(n.memory_gib || "-")}G · ${esc(n.internal_ip || "")}</text>
-      <text x="${p.x + 14}" y="${p.y + 60}" fill="var(--accent)" font-size="10" font-weight="600">${esc(n.gpu_sku.replace("NVIDIA-", ""))} ×${esc(n.gpu_count)} · ${esc(fmtNicBadge(ic))}</text>
+      <text x="${p.x + 14}" y="${p.y + 60}" fill="var(--accent)" font-size="10" font-weight="600">${esc(clippedSku)} ×${esc(n.gpu_count)} · ${esc(fmtNicBadge(ic))}</text>
       ${wiringSvg}
       ${chipsSvg}
-      <text x="${p.x + 14}" y="${p.y + nodeH - 14}" fill="var(--muted)" font-size="9.5">Pods: ${esc(clippedPods)} · ${(Number(n.total_power_watts || 0)/1000).toFixed(2)} kW</text>
+      <text x="${p.x + 14}" y="${p.y + nodeH - 12}" fill="var(--muted)" font-size="9">${footerHint}</text>
     </g>`;
   }).join("");
 
@@ -4705,6 +4800,19 @@ function showTopologyInspector(kind, objA, objB) {
   } else if (kind === "gpu" && objB) {
     const nodeObj = objA, gpuObj = objB;
     const vPct = gpuObj.vram_util_pct ?? 0;
+    const peerLinks = ((nodeObj.intra_topology || {}).links || []).filter(
+      (lk) => Number(lk.src_gpu) === Number(gpuObj.gpu_index) || Number(lk.dst_gpu) === Number(gpuObj.gpu_index)
+    );
+    const linksHtml = peerLinks.length
+      ? `<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+          <span style="font-size:11px;font-weight:700;color:var(--muted);">GPU-to-GPU Links:</span>
+          ${peerLinks.map((lk) => {
+            const peer = Number(lk.src_gpu) === Number(gpuObj.gpu_index) ? lk.dst_gpu : lk.src_gpu;
+            const isNv = String(lk.link_type || "").startsWith("NV");
+            return `<span class="badge ${isNv ? "ok" : ""}" title="${esc(lk.protocol || "")}">↔ GPU ${esc(peer)} · <strong>${esc(lk.link_type)}</strong> (${esc(lk.bandwidth_gbps)} GB/s)</span>`;
+          }).join("")}
+        </div>`
+      : "";
     box.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
         <div><strong>GPU Inspector: ${esc(nodeObj.node)} / gpu-${esc(gpuObj.gpu_index)}</strong> <span class="badge">${esc(gpuObj.gpu_sku)}</span></div>
@@ -4724,7 +4832,9 @@ function showTopologyInspector(kind, objA, objB) {
         ${gpuObj.addressing_mode ? `<span>Mem Mode: <strong>${esc(gpuObj.addressing_mode)}</strong></span>` : ""}
         ${gpuObj.driver_version ? `<span>Driver: <strong class="mono">${esc(gpuObj.driver_version)}</strong></span>` : ""}
         ${gpuObj.pcie_root || gpuObj.pci_bus_id ? `<span>PCIe: <strong class="mono">${esc(gpuObj.pcie_root || gpuObj.pci_bus_id)}</strong></span>` : ""}
+        ${gpuObj.numa_node !== null && gpuObj.numa_node !== undefined ? `<span>NUMA: <strong>Node ${esc(gpuObj.numa_node)}</strong></span>` : ""}
       </div>
+      ${linksHtml}
       <div class="page-sub" style="margin-top:8px;">
         Workload: <span class="mono">${esc(gpuObj.pod_name || "Unallocated (Available)")}</span>
         · Team: <span class="mono">${esc(gpuObj.team || "-")}</span>
