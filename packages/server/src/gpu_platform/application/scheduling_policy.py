@@ -20,6 +20,7 @@ from gpu_platform.application.advanced_scheduler import (
     compute_empirical_bayes_bias,
     match_apex_bipartite_batch,
     plan_apex_v3_turbo_actions,
+    plan_apex_v4_surgical_spot_preemptions,
     preemption_victim_bucket,
 )
 from gpu_platform.application.state_store import MemoryStateStore, PlatformStateStore
@@ -931,7 +932,7 @@ class PluggableSchedulerEngine:
         backfilled: list[dict[str, Any]] = []
         still_waiting: list[str] = []
 
-        # APEX v3 Global Optimal Hungarian Bipartite + Turbo Plan when heterogeneous GPU SKUs are provided
+        # APEX v4 Surgical Spot Preemption + Global Optimal Hungarian Bipartite + Turbo Plan
         bipartite_dispatched_ids: set[str] = set()
         apex_v3_turbo_plan: dict[str, list[dict[str, Any]]] | None = None
         if str(policy["algorithm"]) == "apex_throughput_flow" and any("gpu_sku" in n for n in nodes):
@@ -947,13 +948,70 @@ class PluggableSchedulerEngine:
                     cal_copy["expected_sm_util_pct"] = csm
                     calibrated_waiting.append(cal_copy)
             running_docs = self.list_jobs(tenant_id, state="Running", cluster_id=cluster_id)
+            node_by_name = {n["node"]: n for n in nodes}
+
+            # APEX v4: Execute surgical spot-only preemptions BEFORE Hungarian matching to unlock
+            # starving >=4-GPU gangs, tight deadlines (incl. fast-slot upgrades), & short high-tier jobs!
+            if bool(policy["preemption_enabled"]) and waiting_docs and running_docs:
+                spot_actions = plan_apex_v4_surgical_spot_preemptions(
+                    queued_jobs=calibrated_waiting,
+                    running_jobs=running_docs,
+                    cluster_nodes=nodes,
+                    now_ts=ts,
+                    require_checkpoint=bool(policy["require_checkpoint_for_preemption"]),
+                )
+                run_by_id = {str(r["id"]): r for r in running_docs}
+                for act in spot_actions:
+                    v = run_by_id.get(str(act["victim_job_id"]))
+                    if v is None or v["state"] != "Running":
+                        continue
+                    for an in v.get("assigned_nodes") or []:
+                        target = node_by_name.get(str(an["node"]))
+                        if target is not None:
+                            target["free_gpus"] = min(
+                                target["total_gpus"], target["free_gpus"] + int(an["gpus"])
+                            )
+                    v["state"] = "PausedByPreemption"
+                    v["preemption_count"] = int(v.get("preemption_count", 0)) + 1
+                    v["last_checkpoint_id"] = f"ckpt-{v['id']}-preempt-{v['preemption_count']}"
+                    v["assigned_nodes"] = []
+                    v["paused_by_job_id"] = str(act["preempted_by"])
+                    with self._lock:
+                        self._store.put(_NS_JOBS, v["id"], v, tenant_id=tenant_id)
+                    if self._metrics is not None and hasattr(self._metrics, "inc_preemptions"):
+                        self._metrics.inc_preemptions()
+                    preempted.append(
+                        {
+                            "victim_job_id": v["id"],
+                            "victim_team": v["team_id"],
+                            "victim_owner": v["owner_id"],
+                            "preemption_bucket": "spot",
+                            "preemption_reason": act["reason"],
+                            "preempted_by": act["preempted_by"],
+                            "freed_gpus": v["gpus"],
+                            "saved_checkpoint_id": v["last_checkpoint_id"],
+                        }
+                    )
+                    preemption_notifications.append(
+                        {
+                            "recipient_owner_id": v["owner_id"],
+                            "victim_job_id": v["id"],
+                            "message": (
+                                f"Spot job '{v['name']}' checkpoint-paused ({act['reason']}) for job '{act['preempted_by']}'; "
+                                f"auto-resume queued from {v['last_checkpoint_id']}."
+                            ),
+                            "saved_checkpoint_id": v["last_checkpoint_id"],
+                        }
+                    )
+                if spot_actions:
+                    running_docs = self.list_jobs(tenant_id, state="Running", cluster_id=cluster_id)
+
             active_teams = {str(j.get("team_id", "default")) for j in [*waiting_docs, *running_docs]}
             hl_h = float(policy["fair_share_half_life_hours"])
             team_usage_map = {
                 t: self.effective_team_usage(tenant_id, t, half_life_hours=hl_h, now_ts=ts)
                 for t in active_teams
             }
-            node_by_name = {n["node"]: n for n in nodes}
             doc_by_id = {str(d["id"]): d for d in waiting_docs}
             bipartite_matches = match_apex_bipartite_batch(
                 calibrated_waiting,
@@ -988,7 +1046,7 @@ class PluggableSchedulerEngine:
                         "priority_tier": m_job["priority_tier"],
                         "backfilled": False,
                         "bipartite_matched": True,
-                        "apex_version": "v3",
+                        "apex_version": "v4",
                         "matching_solver": m_detail.get("matching_solver", "hungarian_exact"),
                         "bipartite_utility": m_detail["bipartite_utility"],
                         "resumed_from_checkpoint": m_job["last_checkpoint_id"] if was_resumed else None,
