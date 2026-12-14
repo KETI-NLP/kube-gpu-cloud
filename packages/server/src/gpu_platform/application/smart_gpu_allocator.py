@@ -27,6 +27,12 @@ from uuid import uuid4
 from fastapi import Header, Request
 from fastapi.responses import JSONResponse
 
+from gpu_platform.application.advanced_scheduler import (
+    DEFAULT_ESTIMATED_MINUTES,
+    DEFAULT_EXPECTED_SM_UTIL_PCT,
+    compute_rightsize_efficiency,
+    infer_workload_profile_key,
+)
 from gpu_platform.application.org_teams import authenticate_actor_or_api_key
 from gpu_platform.application.state_store import MemoryStateStore, PlatformStateStore
 
@@ -247,6 +253,14 @@ _OBJECTIVE_WEIGHTS: dict[str, dict[str, float]] = {
         "health_thermal": 0.15,
         "cost_efficiency": 0.10,
     },
+    "efficiency_rightsize": {
+        "rightsize_efficiency": 0.45,
+        "vram_fit": 0.20,
+        "compute_bw": 0.10,
+        "topology": 0.10,
+        "health_thermal": 0.05,
+        "cost_efficiency": 0.10,
+    },
 }
 
 
@@ -258,6 +272,10 @@ _OBJECTIVE_ALIASES: dict[str, str] = {
     "green": "min_cost",
     "cost": "min_cost",
     "cheapest": "min_cost",
+    "rightsize": "efficiency_rightsize",
+    "opportunity_cost": "efficiency_rightsize",
+    "smart_rightsize": "efficiency_rightsize",
+    "auto_rightsize": "efficiency_rightsize",
 }
 
 
@@ -578,6 +596,7 @@ def _score_candidate(
     inter_node_gbps: float = 0.0,
     gpu_count: int = 1,
     fp8_emulated: bool = False,
+    rightsize_score: float | None = None,
 ) -> tuple[float, dict[str, float]]:
     weights = _OBJECTIVE_WEIGHTS.get(objective, _OBJECTIVE_WEIGHTS["balanced"])
     req_vram = max(1.0, float(profile["required_vram_gib"]))
@@ -659,8 +678,12 @@ def _score_candidate(
         "health_thermal": round(health_score, 1),
         "cost_efficiency": round(cost_score, 1),
     }
+    if rightsize_score is not None:
+        breakdown["rightsize_efficiency"] = round(float(rightsize_score), 1)
+    elif "rightsize_efficiency" in weights:
+        breakdown["rightsize_efficiency"] = 70.0
     total = sum(breakdown[k] * weights[k] for k in weights)
-    if gpu_count == 1 and not is_mig and objective in {"balanced", "min_fragmentation", "min_cost"}:
+    if gpu_count == 1 and not is_mig and objective in {"balanced", "min_fragmentation", "min_cost", "efficiency_rightsize"}:
         total = min(100.0, total + 5.0)
     if fp8_emulated:
         total = max(5.0, total - 28.0)
@@ -724,6 +747,10 @@ class SmartGpuAllocatorManager:
         preferred_sku: str | None = None,
         allowed_skus: list[str] | None = None,
         max_gpus_per_job: int | None = None,
+        estimated_minutes: float | None = None,
+        expected_sm_util_pct: float | None = None,
+        max_acceptable_slowdown_pct: float = 25.0,
+        fleet_available_skus: list[str] | None = None,
         cluster_id: str | None = None,
         cluster_registry_manager=None,
         override_nodes: list[dict[str, Any]] | None = None,
@@ -814,6 +841,32 @@ class SmartGpuAllocatorManager:
         explicit_gpus = gpus is not None
         pref_sku_up = preferred_sku.strip().upper() if preferred_sku else ""
         allowed_skus_up = [s.strip().upper() for s in (allowed_skus or []) if str(s).strip()]
+
+        # Duration & utilization parameters for Amdahl's Law Right-Sizing (v4.19.0)
+        eff_est_minutes = (
+            float(estimated_minutes)
+            if estimated_minutes is not None
+            else float(DEFAULT_ESTIMATED_MINUTES.get(profile["workload_type"], 45.0))
+        )
+        eff_sm_util_pct = (
+            float(expected_sm_util_pct)
+            if expected_sm_util_pct is not None
+            else float(DEFAULT_EXPECTED_SM_UTIL_PCT.get(profile["workload_type"], 50.0))
+        )
+        wf_profile_key = infer_workload_profile_key(profile["workload_type"], profile["precision"])
+        profile["estimated_minutes"] = round(eff_est_minutes, 1)
+        profile["expected_sm_util_pct"] = round(eff_sm_util_pct, 1)
+        profile["max_acceptable_slowdown_pct"] = round(float(max_acceptable_slowdown_pct), 1)
+        local_cluster_skus = sorted(
+            {
+                str(g.get("gpu_sku"))
+                for n in raw_nodes
+                if bool(n.get("ready", True)) and not bool(n.get("cordoned", False))
+                for g in list(n.get("gpus") or [])
+                if not bool(g.get("allocated", False)) and g.get("gpu_sku")
+            }
+        )
+        rightsize_sku_pool = sorted(set(list(fleet_available_skus or []) + local_cluster_skus))
 
         rejected: list[dict[str, Any]] = []
         candidates: list[dict[str, Any]] = []
@@ -1001,6 +1054,15 @@ class SmartGpuAllocatorManager:
                         sl = next(s for s in MIG_SLICE_PROFILES if s["profile"] == mig_prof)
                         chosen = sku_gpus[0]
                         slice_cost = round(hourly_uc * float(sl["cost_fraction"]), 1)
+                        rs_mig = compute_rightsize_efficiency(
+                            workload_profile=wf_profile_key,
+                            target_gpu_sku=sku_name,
+                            estimated_minutes=eff_est_minutes,
+                            expected_sm_util_pct=eff_sm_util_pct,
+                            available_skus=rightsize_sku_pool,
+                            max_acceptable_slowdown_pct=max_acceptable_slowdown_pct,
+                            target_is_mig=True,
+                        )
                         score, breakdown = _score_candidate(
                             profile=profile,
                             total_vram_gib=float(sl["vram_gib"]),
@@ -1014,6 +1076,7 @@ class SmartGpuAllocatorManager:
                             objective=obj,
                             gpu_count=1,
                             fp8_emulated=fp8_emulated,
+                            rightsize_score=float(rs_mig["rightsize_score"]),
                         )
                         candidates.append(
                             _build_candidate_dict(
@@ -1034,6 +1097,7 @@ class SmartGpuAllocatorManager:
                                 score=score,
                                 score_breakdown=breakdown,
                                 profile=profile,
+                                rightsize_analysis=rs_mig,
                             )
                         )
 
@@ -1088,6 +1152,16 @@ class SmartGpuAllocatorManager:
                     if tot_vram >= req_vram:
                         avg_t = sum(float(x["temp_c"]) for x in chosen_list) / needed_on_sku
                         tot_cost = hourly_uc * needed_on_sku
+                        chosen_is_mig = needed_on_sku == 1 and float(chosen_list[0]["vram_gib"]) < float(spec["vram_gib"]) * 0.65
+                        rs_full = compute_rightsize_efficiency(
+                            workload_profile=wf_profile_key,
+                            target_gpu_sku=sku_name,
+                            estimated_minutes=eff_est_minutes,
+                            expected_sm_util_pct=eff_sm_util_pct,
+                            available_skus=rightsize_sku_pool,
+                            max_acceptable_slowdown_pct=max_acceptable_slowdown_pct,
+                            target_is_mig=chosen_is_mig,
+                        )
                         score, breakdown = _score_candidate(
                             profile=profile,
                             total_vram_gib=tot_vram,
@@ -1102,6 +1176,7 @@ class SmartGpuAllocatorManager:
                             topology_affinity_score=gang_topo_score,
                             gpu_count=needed_on_sku,
                             fp8_emulated=fp8_emulated,
+                            rightsize_score=float(rs_full["rightsize_score"]),
                         )
                         candidates.append(
                             _build_candidate_dict(
@@ -1134,6 +1209,7 @@ class SmartGpuAllocatorManager:
                                     "numa_nodes": sorted({int(x["numa_node"]) for x in chosen_list if x.get("numa_node") is not None}),
                                     "fp8_emulated": fp8_emulated,
                                 },
+                                rightsize_analysis=rs_full,
                             )
                         )
 
@@ -1224,15 +1300,25 @@ class SmartGpuAllocatorManager:
                 if best["mig_profile"]
                 else f"{best['gpu_count']}x {best['gpu_sku']}"
             )
+            rs_note_ko = (
+                f" ({best['rightsize_analysis']['reason_ko']})"
+                if obj == "efficiency_rightsize" and isinstance(best.get("rightsize_analysis"), dict)
+                else ""
+            )
+            rs_note_en = (
+                f" ({best['rightsize_analysis']['reason_en']})"
+                if obj == "efficiency_rightsize" and isinstance(best.get("rightsize_analysis"), dict)
+                else ""
+            )
             exp_ko = (
                 f"요청 작업({profile['workload_type']}, 필요 VRAM {req_vram} GiB / 연산 {profile['required_tflops']} TFLOPS)에 "
                 f"가장 적합한 자원으로 노드 '{best['node']}'의 {mode_label} (GPU {best['gpu_indices']}, 점수 {best['score']}/100, "
-                f"시간당 {best['estimated_hourly_microcredits']} µC)을 선정했습니다."
+                f"시간당 {best['estimated_hourly_microcredits']} µC)을 선정했습니다.{rs_note_ko}"
             )
             exp_en = (
                 f"Selected {mode_label} on node '{best['node']}' (GPUs {best['gpu_indices']}, score {best['score']}/100, "
                 f"{best['estimated_hourly_microcredits']} uC/hr) as the optimal fit for {profile['workload_type']} "
-                f"requiring {req_vram} GiB VRAM and {profile['required_tflops']} TFLOPS."
+                f"requiring {req_vram} GiB VRAM and {profile['required_tflops']} TFLOPS.{rs_note_en}"
             )
         else:
             exp_ko = (
@@ -1469,6 +1555,26 @@ class SmartGpuAllocatorManager:
             best_tuple: tuple[float, str, dict[str, Any]] | None = None
             all_rejected_candidates: list[dict[str, Any]] = []
 
+            # Pre-collect global free SKU envelope across all eligible healthy clusters for cross-cluster Right-Sizing
+            fleet_skus_union: set[str] = set(match_kwargs.get("fleet_available_skus") or [])
+            if cluster_monitor_manager is not None and match_kwargs.get("override_nodes") is None:
+                for c_info in candidate_clusters:
+                    cid_pre = str(c_info.get("id") or "in-cluster-local")
+                    if str(c_info.get("status") or "Connected") == "Unreachable":
+                        continue
+                    claimed_pre = self._active_claimed_slots(tenant_id, cid_pre)
+                    st_pre = cluster_monitor_manager.get_raw_state(tenant_id, cluster_id=cid_pre)
+                    for n_pre in list(st_pre.get("nodes") or []):
+                        if not bool(n_pre.get("ready", True)) or bool(n_pre.get("cordoned", False)):
+                            continue
+                        nn_pre = str(n_pre.get("node", ""))
+                        for idx_p, g_pre in enumerate(list(n_pre.get("gpus") or [])):
+                            gi_pre = int(g_pre.get("gpu_index", idx_p))
+                            if not bool(g_pre.get("allocated", False)) and (nn_pre, gi_pre) not in claimed_pre:
+                                if g_pre.get("gpu_sku"):
+                                    fleet_skus_union.add(str(g_pre["gpu_sku"]))
+            match_kwargs_with_fleet = {**match_kwargs, "fleet_available_skus": sorted(fleet_skus_union)}
+
             for c_info in candidate_clusters:
                 cid = str(c_info.get("id") or "in-cluster-local")
                 c_status = str(c_info.get("status") or "Connected")
@@ -1482,7 +1588,7 @@ class SmartGpuAllocatorManager:
                     cluster_monitor_manager=cluster_monitor_manager,
                     cluster_registry_manager=cluster_registry_manager,
                     cluster_id=cid,
-                    **match_kwargs,
+                    **match_kwargs_with_fleet,
                 )
                 if res.get("cluster_unreachable"):
                     rejected_clusters.append(
@@ -1653,6 +1759,7 @@ def _build_candidate_dict(
     score_breakdown: dict[str, float],
     profile: dict[str, Any],
     topology_evidence: dict[str, Any] | None = None,
+    rightsize_analysis: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     placements = [{"node": str(g["node"]), "gpu_index": int(g["gpu_index"])} for g in gpus]
     gpu_indices = [int(g["gpu_index"]) for g in gpus]
@@ -1687,6 +1794,7 @@ def _build_candidate_dict(
         "score": score,
         "score_breakdown": score_breakdown,
         "topology_evidence": topology_evidence or {},
+        "rightsize_analysis": rightsize_analysis or {},
         "k8s_affinity_patch": k8s_affinity,
         "cli_command": cli_cmd,
     }
@@ -1740,6 +1848,13 @@ def register_smart_gpu_allocator_routes(
             else None,
             "allow_mig": bool(body.get("allow_mig", True)),
             "objective": str(body.get("objective", "balanced")),
+            "estimated_minutes": float(body["estimated_minutes"])
+            if body.get("estimated_minutes") is not None
+            else None,
+            "expected_sm_util_pct": float(body["expected_sm_util_pct"])
+            if body.get("expected_sm_util_pct") is not None
+            else None,
+            "max_acceptable_slowdown_pct": float(body.get("max_acceptable_slowdown_pct", 25.0)),
             "preferred_sku": str(body.get("preferred_sku") or body.get("preferred_gpu_sku") or "")
             or None,
             "override_nodes": body.get("override_nodes"),

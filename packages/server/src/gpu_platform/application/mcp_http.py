@@ -23,7 +23,7 @@ from fastapi.responses import JSONResponse, Response
 from gpu_platform.application.org_teams import authenticate_actor_or_api_key
 
 MCP_PROTOCOL_VERSION = "2025-03-26"
-MCP_SERVER_VERSION = "4.18.0"
+MCP_SERVER_VERSION = "4.19.0"
 
 MCP_AGENT_INSTRUCTIONS = (
     "You are connected to Kube GPU Cloud, an enterprise Kubernetes GPU platform. "
@@ -144,10 +144,13 @@ MCP_TOOLS: list[dict[str, Any]] = [
                 "required_vram_gib": {"type": "number", "description": "Optional explicit VRAM requirement in GiB"},
                 "required_storage_gib": {"type": "number", "description": "Optional explicit disk/dataset/checkpoint storage in GiB"},
                 "required_gpus": {"type": "integer", "description": "Optional explicit minimum GPU count (hard floor)"},
+                "estimated_minutes": {"type": "number", "description": "Optional expected runtime in minutes (used by efficiency_rightsize to weigh absolute time saved vs flagship opportunity cost)"},
+                "expected_sm_util_pct": {"type": "number", "description": "Optional expected GPU SM utilization % (e.g. 25 for embedding/IO-bound, 88 for LLM training; used by Amdahl right-sizing)"},
+                "max_acceptable_slowdown_pct": {"type": "number", "default": 25.0, "description": "Max slowdown % tolerated when downshifting to a lower-tier GPU under efficiency_rightsize"},
                 "objective": {
                     "type": "string",
                     "default": "balanced",
-                    "description": "balanced | min_cost | max_performance | min_fragmentation (aliases: max_perf, pack_mig, green)",
+                    "description": "balanced | min_cost | max_performance | min_fragmentation | efficiency_rightsize (aliases: max_perf, pack_mig, green, rightsize)",
                 },
             },
         },
@@ -176,10 +179,13 @@ MCP_TOOLS: list[dict[str, Any]] = [
                 "required_vram_gib": {"type": "number"},
                 "required_storage_gib": {"type": "number"},
                 "required_gpus": {"type": "integer", "description": "Optional explicit minimum GPU count (hard floor)"},
+                "estimated_minutes": {"type": "number", "description": "Optional expected runtime in minutes (used by efficiency_rightsize to weigh absolute time saved vs flagship opportunity cost)"},
+                "expected_sm_util_pct": {"type": "number", "description": "Optional expected GPU SM utilization % (e.g. 25 for embedding/IO-bound, 88 for LLM training; used by Amdahl right-sizing)"},
+                "max_acceptable_slowdown_pct": {"type": "number", "default": 25.0, "description": "Max slowdown % tolerated when downshifting to a lower-tier GPU under efficiency_rightsize"},
                 "objective": {
                     "type": "string",
                     "default": "balanced",
-                    "description": "balanced | min_cost | max_performance | min_fragmentation (aliases: max_perf, pack_mig, green)",
+                    "description": "balanced | min_cost | max_performance | min_fragmentation | efficiency_rightsize (aliases: max_perf, pack_mig, green, rightsize)",
                 },
                 "auto_submit": {"type": "boolean", "default": False, "description": "If true, also submit a quick-run job on the claimed GPU"},
             },
@@ -214,6 +220,8 @@ MCP_TOOLS: list[dict[str, Any]] = [
                 "gpu_sku": {"type": "string", "default": "NVIDIA-GB10"},
                 "priority_tier": {"type": "string", "default": "normal", "description": "emergency | high | normal | spot (aliases: urgent -> high, preemptible -> spot)"},
                 "estimated_minutes": {"type": "number", "default": 60},
+                "expected_sm_util_pct": {"type": "number", "description": "Optional expected GPU SM utilization % for efficiency_rightsize scheduling"},
+                "max_acceptable_slowdown_pct": {"type": "number", "default": 25.0, "description": "Max acceptable slowdown % on lower-tier GPU"},
                 "team_id": {"type": "string", "default": "default"},
             },
             "required": ["name"],
@@ -355,7 +363,7 @@ MCP_TOOLS: list[dict[str, Any]] = [
     },
     {
         "name": "gpu_scheduler_simulate",
-        "description": "Run a non-destructive What-If simulation comparing scheduling algorithms (fifo, priority, easy_backfill, tiresias_las, drf, edf, gavel) across live or custom cluster_nodes.",
+        "description": "Run a non-destructive What-If simulation comparing scheduling algorithms (fifo, priority, easy_backfill, tiresias_las, efficiency_rightsize, drf, edf, heterogeneity_affinity, multifactor) across live or custom cluster_nodes.",
         "inputSchema": {
             "type": "object",
             "properties": {

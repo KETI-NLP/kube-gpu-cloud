@@ -1082,10 +1082,19 @@ DASHBOARD_HTML = """<!DOCTYPE html>
               <label data-i18n="lbl_objective">Optimization Objective</label>
               <select id="v40Objective">
                 <option value="balanced">Balanced</option>
+                <option value="efficiency_rightsize">🎯 Efficiency Right-Size (Duration · Util · Slowdown)</option>
                 <option value="min_cost">Min Cost</option>
                 <option value="max_performance">Max Performance</option>
                 <option value="min_fragmentation">Min Fragmentation</option>
               </select>
+            </div>
+            <div class="field">
+              <label>Est. Runtime (min, optional)</label>
+              <input id="v40EstMinutes" type="number" min="1" step="5" title="Expected runtime in minutes for Right-Sizing" placeholder="Auto (e.g. 15 or 360)" />
+            </div>
+            <div class="field">
+              <label>Expected SM Util % (optional)</label>
+              <input id="v40ExpectedUtil" type="number" min="5" max="100" step="5" title="Expected GPU compute utilization % (Amdahl Right-Sizing)" placeholder="Auto (e.g. 25 or 88)" />
             </div>
           </div>
           <div class="row-form" style="margin-bottom:8px;">
@@ -1268,7 +1277,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
         <section class="panel" id="v3ControlCenter">
           <div class="panel-head">
             <h3>Scheduler &amp; Parallelism Control Center</h3>
-            <span class="badge">10 Algorithms + Partitions</span>
+            <span class="badge">11 Algorithms + Partitions</span>
           </div>
           <div class="row-form">
             <input id="v3ParamsB" type="number" value="70" min="1" max="1000" style="width:88px;" title="Model Params (B)" />
@@ -3416,6 +3425,7 @@ function renderAllocatorCard(data) {
   }
   const bd = match.score_breakdown || {};
   const dims = [
+    ...(bd.rightsize_efficiency !== undefined ? [["Right-Size Efficiency", bd.rightsize_efficiency]] : []),
     ["VRAM Fit", bd.vram_fit ?? 0],
     ["Compute & HBM", bd.compute_bw ?? 0],
     ["NVLink / Topology", bd.topology ?? 0],
@@ -3423,6 +3433,10 @@ function renderAllocatorCard(data) {
     ["Cost Efficiency", bd.cost_efficiency ?? 0],
   ];
   const te = match.topology_evidence || {};
+  const rs = match.rightsize_analysis || {};
+  const rsChip = rs && rs.time_on_target_min
+    ? `<span class="badge ${rs.downshift_recommended ? "ok" : ""}" style="margin-left:6px;">🎯 ${rs.downshift_recommended ? "Right-Sized" : "Flagship Justified"} · ~${esc(rs.time_on_target_min)}m (SM ${esc(rs.expected_sm_util_pct)}% · ${rs.time_saved_over_cheapest_min > 0 ? `saves ${esc(rs.time_saved_over_cheapest_min)}m` : `+${esc(rs.time_diff_vs_fastest_min)}m vs top`})</span>`
+    : "";
   const topoChip = te.intra_link_code
     ? `<span class="badge" style="margin-left:6px;">🕸️ ${esc(te.intra_link_code)} · ${esc(te.interconnect_protocol || "PCIe")} ${esc(te.link_speed_gbps || "")}${te.link_speed_gbps ? "G" : ""} (${esc(te.discovery_source || "topology")})</span>`
     : "";
@@ -3432,7 +3446,7 @@ function renderAllocatorCard(data) {
       <div>
         <strong>${esc(match.gpu_sku)}</strong> on <span class="mono">${esc(match.node)}</span>
         (GPU ${esc(JSON.stringify(match.gpu_indices || []))}${match.mig_profile ? ` · MIG ${esc(match.mig_profile)}` : ""})
-        ${topoChip}
+        ${topoChip}${rsChip}
       </div>
       <span class="badge ok">Score ${esc(match.score)} / 100 · ${esc(match.estimated_hourly_microcredits)} µC/hr</span>
     </div>
@@ -6073,6 +6087,10 @@ $("v40MatchGpuBtn").addEventListener("click", async () => {
   };
   const stRaw = $("v40StorageGib")?.value?.trim();
   if (stRaw) payload.required_storage_gib = parseFloat(stRaw);
+  const emRaw = $("v40EstMinutes")?.value?.trim();
+  if (emRaw) payload.estimated_minutes = parseFloat(emRaw);
+  const utRaw = $("v40ExpectedUtil")?.value?.trim();
+  if (utRaw) payload.expected_sm_util_pct = parseFloat(utRaw);
   const data = await callAndLog("/api/v1/allocator/match", "POST", payload, "v40Log");
   renderAllocatorCard(data);
 });
@@ -6086,6 +6104,10 @@ $("v40AllocGpuBtn").addEventListener("click", async () => {
   };
   const stRaw = $("v40StorageGib")?.value?.trim();
   if (stRaw) payload.required_storage_gib = parseFloat(stRaw);
+  const emRaw2 = $("v40EstMinutes")?.value?.trim();
+  if (emRaw2) payload.estimated_minutes = parseFloat(emRaw2);
+  const utRaw2 = $("v40ExpectedUtil")?.value?.trim();
+  if (utRaw2) payload.expected_sm_util_pct = parseFloat(utRaw2);
   const data = await callAndLog("/api/v1/allocator/allocate", "POST", payload, "v40Log");
   renderAllocatorCard(data);
   if (data && data.allocated) {

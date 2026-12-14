@@ -18,6 +18,7 @@ from gpu_platform.application.advanced_scheduler import (
     compute_deadline_urgency,
     compute_easy_backfill_shadow_window,
     compute_heterogeneity_affinity_score,
+    compute_rightsize_efficiency,
     preemption_victim_bucket,
 )
 from gpu_platform.application.state_store import MemoryStateStore, PlatformStateStore
@@ -39,6 +40,7 @@ SUPPORTED_ALGORITHMS = frozenset(
         "tiresias_las",
         "deadline_edf",
         "heterogeneity_affinity",
+        "efficiency_rightsize",
         "multifactor",
     }
 )
@@ -284,6 +286,8 @@ class PluggableSchedulerEngine:
         caller_groups: list[str] | None = None,
         deadline_at: str | None = None,
         workload_profile: str = "llm_bf16",
+        expected_sm_util_pct: float | None = None,
+        max_acceptable_slowdown_pct: float = 25.0,
         attained_gpu_minutes: float = 0.0,
         is_borrowed_quota: bool = False,
         cluster_id: str = "in-cluster-local",
@@ -371,6 +375,8 @@ class PluggableSchedulerEngine:
             "expedited": False,
             "expedite_reason": "",
             "estimated_minutes": float(estimated_minutes),
+            "expected_sm_util_pct": float(expected_sm_util_pct) if expected_sm_util_pct is not None else None,
+            "max_acceptable_slowdown_pct": float(max_acceptable_slowdown_pct),
             "estimated_microcredits": int(estimated_microcredits),
             "deadline_at": deadline_at,
             "deadline_slack_minutes": slack_min,
@@ -702,6 +708,32 @@ class PluggableSchedulerEngine:
                 "recommended_gpu_sku": best_sku,
                 "throughput_gain": gain,
                 "affinity_score": aff_score,
+            }
+        elif alg == "efficiency_rightsize":
+            rs = compute_rightsize_efficiency(
+                workload_profile=str(job.get("workload_profile", "llm_bf16")),
+                target_gpu_sku=str(job.get("gpu_sku", "NVIDIA-H100-80GB")),
+                estimated_minutes=float(job.get("estimated_minutes", 60.0)),
+                expected_sm_util_pct=job.get("expected_sm_util_pct"),
+                max_acceptable_slowdown_pct=float(job.get("max_acceptable_slowdown_pct", 25.0)),
+            )
+            total = (
+                float(rs["scheduler_priority_score"])
+                + tier_score * 0.45
+                + aging_bonus
+                + resumed_bonus
+                + expedite_bonus
+            )
+            detail = {
+                "algorithm": alg,
+                "rightsize_score": rs["rightsize_score"],
+                "scheduler_priority_score": rs["scheduler_priority_score"],
+                "expected_sm_util_pct": rs["expected_sm_util_pct"],
+                "estimated_minutes": rs["estimated_minutes"],
+                "slowdown_vs_fastest_pct": rs["slowdown_vs_fastest_pct"],
+                "time_saved_over_cheapest_min": rs["time_saved_over_cheapest_min"],
+                "downshift_recommended": rs["downshift_recommended"],
+                "reason_ko": rs["reason_ko"],
             }
         elif alg == "multifactor":
             w = dict(policy.get("multifactor_weights") or DEFAULT_MULTIFACTOR_WEIGHTS)
@@ -1396,6 +1428,8 @@ def register_scheduling_policy_routes(
                 caller_groups=body.get("caller_groups"),
                 deadline_at=body.get("deadline_at"),
                 workload_profile=str(body.get("workload_profile") or ("llm_fp16" if "V100" in req_sku.upper() else "llm_bf16")),
+                expected_sm_util_pct=float(body["expected_sm_util_pct"]) if body.get("expected_sm_util_pct") is not None else None,
+                max_acceptable_slowdown_pct=float(body.get("max_acceptable_slowdown_pct", 25.0)),
                 attained_gpu_minutes=float(body.get("attained_gpu_minutes", 0.0)),
                 is_borrowed_quota=bool(body.get("is_borrowed_quota", False)),
                 cluster_id=req_cid,
@@ -1812,7 +1846,8 @@ def register_scheduling_policy_routes(
         try:
             body = await request.json()
             algs = list(
-                body.get("algorithms") or ["fifo", "priority", "easy_backfill", "tiresias_las"]
+                body.get("algorithms")
+                or ["fifo", "priority", "easy_backfill", "tiresias_las", "efficiency_rightsize"]
             )
             nodes = list(body.get("cluster_nodes") or [])
             if not nodes and body.get("cluster_gpus"):
