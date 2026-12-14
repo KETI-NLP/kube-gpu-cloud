@@ -18,9 +18,11 @@ from gpu_platform.application.advanced_scheduler import (
     compute_apex_throughput_flow_score,
     compute_deadline_urgency,
     compute_easy_backfill_shadow_window,
+    compute_empirical_bayes_bias,
     compute_heterogeneity_affinity_score,
     compute_rightsize_efficiency,
     match_apex_bipartite_batch,
+    plan_apex_v3_turbo_actions,
     preemption_victim_bucket,
 )
 from gpu_platform.application.state_store import MemoryStateStore, PlatformStateStore
@@ -30,6 +32,7 @@ _NS_POLICY = "v2_3_sched_policy"
 _NS_JOBS = "v2_3_priority_queue"
 _NS_DECAY = "v2_3_team_usage_decay"
 _NS_PARTITIONS = "v2_4_sched_partitions"
+_NS_PREDICTOR = "v4_22_online_predictor"
 
 SUPPORTED_ALGORITHMS = frozenset(
     {
@@ -267,6 +270,66 @@ class PluggableSchedulerEngine:
         elapsed = max(0.0, now_ts - float(doc.get("last_ts", now_ts)))
         return float(doc.get("decayed_gpu_hours", 0.0)) * math.pow(0.5, elapsed / half_life_s)
 
+    # --- APEX v3 Closed-Loop Empirical-Bayes Online Runtime & SM-Util Predictor ---
+    def _predictor_user_key(self, tenant_id: str, owner_id: str) -> str:
+        return f"{tenant_id}::user::{owner_id}"
+
+    def _predictor_profile_key(self, tenant_id: str, workload_profile: str) -> str:
+        return f"{tenant_id}::prof::{workload_profile.strip().lower()}"
+
+    def record_job_completion_telemetry(
+        self,
+        *,
+        tenant_id: str,
+        owner_id: str,
+        workload_profile: str,
+        estimated_minutes: float,
+        actual_minutes: float,
+        observed_sm_util_pct: float | None = None,
+    ) -> dict[str, Any]:
+        """Record observed job runtime & SM util into durable Empirical-Bayes predictor."""
+        ratio = max(0.25, min(4.0, float(actual_minutes) / max(1.0, float(estimated_minutes))))
+        ukey = self._predictor_user_key(tenant_id, owner_id)
+        with self._lock:
+            udoc = self._store.get(_NS_PREDICTOR, ukey) or {"owner_id": owner_id, "log_ratios": []}
+            hist = [float(x) for x in (udoc.get("log_ratios") or [])]
+            hist.append(round(math.log(ratio), 5))
+            if len(hist) > 24:
+                hist = hist[-24:]
+            bias = compute_empirical_bayes_bias(hist)
+            udoc["log_ratios"] = hist
+            udoc["bias_factor"] = bias
+            udoc["samples"] = len(hist)
+            self._store.put(_NS_PREDICTOR, ukey, udoc, tenant_id=tenant_id)
+
+            prof_sm: float | None = None
+            if observed_sm_util_pct is not None:
+                pkey = self._predictor_profile_key(tenant_id, workload_profile)
+                pdoc = self._store.get(_NS_PREDICTOR, pkey) or {"workload_profile": workload_profile, "ewma_sm_pct": float(observed_sm_util_pct)}
+                prev_sm = float(pdoc.get("ewma_sm_pct", float(observed_sm_util_pct)))
+                prof_sm = round(0.65 * prev_sm + 0.35 * max(5.0, min(99.0, float(observed_sm_util_pct))), 2)
+                pdoc["ewma_sm_pct"] = prof_sm
+                pdoc["samples"] = int(pdoc.get("samples", 0)) + 1
+                self._store.put(_NS_PREDICTOR, pkey, pdoc, tenant_id=tenant_id)
+        return {"owner_id": owner_id, "bias_factor": bias, "samples": len(hist), "learned_sm_pct": prof_sm}
+
+    def calibrate_job_estimates(self, tenant_id: str, job: dict[str, Any]) -> tuple[float, float | None, float]:
+        """Return (calibrated_minutes, calibrated_sm_util_pct, bias_factor) via Empirical-Bayes predictor."""
+        owner_id = str(job.get("owner_id", "unknown"))
+        udoc = self._store.get(_NS_PREDICTOR, self._predictor_user_key(tenant_id, owner_id))
+        bias = compute_empirical_bayes_bias([float(x) for x in (udoc.get("log_ratios") or [])]) if udoc else 1.0
+        cal_min = round(max(3.0, float(job.get("estimated_minutes", 60.0)) * bias), 2)
+        raw_sm = job.get("expected_sm_util_pct")
+        cal_sm = float(raw_sm) if raw_sm is not None else None
+        if cal_sm is None or abs(cal_sm - 55.0) < 1e-3:
+            pdoc = self._store.get(
+                _NS_PREDICTOR,
+                self._predictor_profile_key(tenant_id, str(job.get("workload_profile", "llm_bf16"))),
+            )
+            if pdoc is not None and pdoc.get("ewma_sm_pct") is not None:
+                cal_sm = float(pdoc["ewma_sm_pct"])
+        return cal_min, cal_sm, bias
+
     # --- Job Submission, Approval Gate & Replay ---
     def submit_job(
         self,
@@ -293,6 +356,8 @@ class PluggableSchedulerEngine:
         max_acceptable_slowdown_pct: float = 25.0,
         attained_gpu_minutes: float = 0.0,
         is_borrowed_quota: bool = False,
+        elastic: bool = False,
+        allow_mps_colocation: bool = False,
         cluster_id: str = "in-cluster-local",
         replay_manifest: dict[str, Any] | None = None,
         now_ts: float | None = None,
@@ -386,6 +451,8 @@ class PluggableSchedulerEngine:
             "deadline_feasible": deadline_feasible,
             "attained_gpu_minutes": max(0.0, float(attained_gpu_minutes)),
             "is_borrowed_quota": bool(is_borrowed_quota),
+            "elastic": bool(elastic),
+            "allow_mps_colocation": bool(allow_mps_colocation),
             "preemptible": is_preemptible,
             "checkpoint_ready": bool(checkpoint_ready),
             "last_checkpoint_id": f"ckpt-{job_id}-init" if checkpoint_ready else None,
@@ -788,11 +855,12 @@ class PluggableSchedulerEngine:
                 half_life_hours=hl_h,
                 now_ts=now_ts,
             )
+            cal_min, cal_sm, bias_factor = self.calibrate_job_estimates(str(job["tenant_id"]), job)
             apex = compute_apex_throughput_flow_score(
                 workload_profile=str(job.get("workload_profile", "llm_bf16")),
                 target_gpu_sku=str(job.get("gpu_sku", "NVIDIA-H100-80GB")),
-                estimated_minutes=float(job.get("estimated_minutes", 60.0)),
-                expected_sm_util_pct=job.get("expected_sm_util_pct"),
+                estimated_minutes=cal_min,
+                expected_sm_util_pct=cal_sm,
                 priority_tier=str(job.get("priority_tier", "normal")),
                 wait_minutes=wait_min,
                 team_effective_usage=eff_usage,
@@ -806,6 +874,9 @@ class PluggableSchedulerEngine:
             detail = {
                 "algorithm": alg,
                 **apex,
+                "calibrated_minutes": cal_min,
+                "runtime_bias_factor": bias_factor,
+                "calibrated_sm_util_pct": cal_sm,
                 "team_fair_share_deficit": round(deficit, 4) if deficit is not None else None,
                 "resumed_bonus": resumed_bonus,
                 "expedite_bonus": expedite_bonus,
@@ -983,14 +1054,21 @@ class PluggableSchedulerEngine:
         backfilled: list[dict[str, Any]] = []
         still_waiting: list[str] = []
 
-        # APEX v2 Global Regret-Aware Bipartite Pass when heterogeneous GPU SKUs are provided
+        # APEX v3 Global Optimal Hungarian Bipartite + Turbo Plan when heterogeneous GPU SKUs are provided
         bipartite_dispatched_ids: set[str] = set()
+        apex_v3_turbo_plan: dict[str, list[dict[str, Any]]] | None = None
         if str(policy["algorithm"]) == "apex_throughput_flow" and any("gpu_sku" in n for n in nodes):
             waiting_docs: list[dict[str, Any]] = []
+            calibrated_waiting: list[dict[str, Any]] = []
             for entry in ranked:
                 jdoc = self.get_job(entry["job_id"], tenant_id=tenant_id)
                 if jdoc is not None and jdoc["state"] in {"Queued", "PausedByPreemption"}:
                     waiting_docs.append(jdoc)
+                    cmin, csm, _bf = self.calibrate_job_estimates(tenant_id, jdoc)
+                    cal_copy = dict(jdoc)
+                    cal_copy["estimated_minutes"] = cmin
+                    cal_copy["expected_sm_util_pct"] = csm
+                    calibrated_waiting.append(cal_copy)
             running_docs = self.list_jobs(tenant_id, state="Running", cluster_id=cluster_id)
             active_teams = {str(j.get("team_id", "default")) for j in [*waiting_docs, *running_docs]}
             hl_h = float(policy["fair_share_half_life_hours"])
@@ -999,17 +1077,21 @@ class PluggableSchedulerEngine:
                 for t in active_teams
             }
             node_by_name = {n["node"]: n for n in nodes}
+            doc_by_id = {str(d["id"]): d for d in waiting_docs}
             bipartite_matches = match_apex_bipartite_batch(
-                waiting_docs,
+                calibrated_waiting,
                 nodes,
                 team_usage_map=team_usage_map,
                 running_jobs=running_docs,
                 now_ts=ts,
             )
-            for m_job, m_nd, m_detail in bipartite_matches:
+            for m_cal_job, m_nd, m_detail in bipartite_matches:
+                m_job = doc_by_id.get(str(m_cal_job["id"]))
                 target_nd = node_by_name.get(str(m_nd["node"]))
+                if m_job is None or target_nd is None:
+                    continue
                 needed = int(m_job["gpus"])
-                if target_nd is None or int(target_nd["free_gpus"]) < needed:
+                if int(target_nd["free_gpus"]) < needed:
                     continue
                 was_resumed = m_job["state"] == "PausedByPreemption"
                 target_nd["free_gpus"] -= needed
@@ -1029,12 +1111,21 @@ class PluggableSchedulerEngine:
                         "priority_tier": m_job["priority_tier"],
                         "backfilled": False,
                         "bipartite_matched": True,
-                        "apex_version": "v2",
+                        "apex_version": "v3",
+                        "matching_solver": m_detail.get("matching_solver", "hungarian_exact"),
                         "bipartite_utility": m_detail["bipartite_utility"],
                         "resumed_from_checkpoint": m_job["last_checkpoint_id"] if was_resumed else None,
                         "assigned_nodes": bipartite_assigned,
                     }
                 )
+            still_q = [d for d in waiting_docs if str(d["id"]) not in bipartite_dispatched_ids]
+            running_after = self.list_jobs(tenant_id, state="Running", cluster_id=cluster_id)
+            apex_v3_turbo_plan = plan_apex_v3_turbo_actions(
+                queued_jobs=still_q,
+                running_jobs=running_after,
+                cluster_nodes=nodes,
+                now_ts=ts,
+            )
 
         is_easy_backfill = str(policy["algorithm"]) == "easy_backfill"
         shadow_window_min: float | None = None
@@ -1191,6 +1282,7 @@ class PluggableSchedulerEngine:
             "preemption_notifications": preemption_notifications,
             "still_waiting": still_waiting,
             "remaining_nodes": nodes,
+            **({"apex_v3_turbo_plan": apex_v3_turbo_plan} if apex_v3_turbo_plan is not None else {}),
         }
 
     # --- What-If Policy Simulator (Non-Destructive Dry-Run Comparison) ---
@@ -1285,6 +1377,8 @@ class PluggableSchedulerEngine:
         *,
         tenant_id: str,
         cluster_nodes: list[dict[str, Any]] | None = None,
+        actual_minutes: float | None = None,
+        observed_sm_util_pct: float | None = None,
         now_ts: float | None = None,
     ) -> dict[str, Any]:
         ts = time.time() if now_ts is None else float(now_ts)
@@ -1298,13 +1392,24 @@ class PluggableSchedulerEngine:
             doc["assigned_nodes"] = []
             self._store.put(_NS_JOBS, job_id, doc, tenant_id=tenant_id)
 
-        run_hours = max(0.05, (ts - float(doc.get("started_at_ts") or ts)) / 3600.0)
+        elapsed_min = max(1.0, (ts - float(doc.get("started_at_ts") or ts)) / 60.0)
+        obs_min = float(actual_minutes) if actual_minutes is not None else elapsed_min
+        run_hours = max(0.05, obs_min / 60.0)
         self.record_team_usage(
             tenant_id=tenant_id,
             team_id=str(doc["team_id"]),
             gpu_hours=run_hours * int(doc["gpus"]),
             now_ts=ts,
         )
+        if actual_minutes is not None or doc.get("started_at_ts") is not None:
+            self.record_job_completion_telemetry(
+                tenant_id=tenant_id,
+                owner_id=str(doc.get("owner_id", "unknown")),
+                workload_profile=str(doc.get("workload_profile", "llm_bf16")),
+                estimated_minutes=float(doc.get("estimated_minutes", 60.0)),
+                actual_minutes=obs_min,
+                observed_sm_util_pct=observed_sm_util_pct,
+            )
 
         # Auto-resume paused jobs on freed nodes when cluster_nodes provided (or reconstructed from assigned)
         nodes_for_resume = cluster_nodes

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import math
+import statistics
 from datetime import UTC, datetime
 from typing import Any
 
@@ -731,7 +733,7 @@ def compute_apex_throughput_flow_score(
         2,
     )
     return {
-        "apex_version": "v2",
+        "apex_version": "v3",
         "target_gpu_sku": canon_target,
         "effective_speed": round(spd, 3),
         "effective_runtime_min": round(eff_rem_min, 1),
@@ -754,6 +756,303 @@ def compute_apex_throughput_flow_score(
     }
 
 
+def solve_hungarian_max_weight(weight_matrix: list[list[float]]) -> list[tuple[int, int]]:
+    """Exact Kuhn-Munkres (Hungarian) maximum-weight bipartite matching in O(n^3) (APEX v3, v4.22.0).
+
+    Returns list of (row_idx, col_idx) pairs maximizing sum(weight_matrix[i][j]).
+    Entries <= -1e12 are treated as forbidden edges; rectangular matrices are auto-padded.
+    """
+    n_rows = len(weight_matrix)
+    if n_rows == 0:
+        return []
+    n_cols = len(weight_matrix[0])
+    if n_cols == 0:
+        return []
+
+    n = max(n_rows, n_cols)
+    neg_inf = -1e12
+    finite_vals = [w for row in weight_matrix for w in row if w > neg_inf]
+    if not finite_vals:
+        return []
+    max_w = max(finite_vals)
+    forbid_cost = max_w + 1e7
+
+    cost: list[list[float]] = [[max_w] * (n + 1) for _ in range(n + 1)]
+    for i in range(n_rows):
+        for j in range(n_cols):
+            w = weight_matrix[i][j]
+            cost[i + 1][j + 1] = forbid_cost if w <= neg_inf else (max_w - w)
+        for j in range(n_cols, n):
+            cost[i + 1][j + 1] = max_w
+    for i in range(n_rows, n):
+        for j in range(n):
+            cost[i + 1][j + 1] = max_w
+
+    u = [0.0] * (n + 1)
+    v = [0.0] * (n + 1)
+    p = [0] * (n + 1)
+    way = [0] * (n + 1)
+
+    for i in range(1, n + 1):
+        p[0] = i
+        j0 = 0
+        minv = [float("inf")] * (n + 1)
+        used = [False] * (n + 1)
+        while True:
+            used[j0] = True
+            i0 = p[j0]
+            delta = float("inf")
+            j1 = 0
+            row_cost = cost[i0]
+            for j in range(1, n + 1):
+                if not used[j]:
+                    cur = row_cost[j] - u[i0] - v[j]
+                    if cur < minv[j]:
+                        minv[j] = cur
+                        way[j] = j0
+                    if minv[j] < delta:
+                        delta = minv[j]
+                        j1 = j
+            for j in range(n + 1):
+                if used[j]:
+                    u[p[j]] += delta
+                    v[j] -= delta
+                else:
+                    minv[j] -= delta
+            j0 = j1
+            if p[j0] == 0:
+                break
+        while True:
+            j1 = way[j0]
+            p[j0] = p[j1]
+            j0 = j1
+            if j0 == 0:
+                break
+
+    pairs: list[tuple[int, int]] = []
+    for j in range(1, n_cols + 1):
+        i = p[j]
+        if 1 <= i <= n_rows and weight_matrix[i - 1][j - 1] > neg_inf:
+            pairs.append((i - 1, j - 1))
+    return pairs
+
+
+def compute_empirical_bayes_bias(log_ratios: list[float]) -> float:
+    """Compute Empirical-Bayes shrinked runtime calibration multiplier from observed log(actual/estimated).
+
+    Applies a deadband (|mean| < 0.22) and 1.5*SE significance check so unbiased/accurate users stay at 1.0x
+    while systematically biased estimators (e.g., chronic 2.5x under-estimators) are smoothly calibrated.
+    """
+    if len(log_ratios) < 3:
+        return 1.0
+    mean_l = statistics.mean(log_ratios)
+    if abs(mean_l) < 0.22:
+        return 1.0
+    sd = statistics.stdev(log_ratios) if len(log_ratios) >= 2 else 0.5
+    se = sd / math.sqrt(len(log_ratios))
+    if abs(mean_l) <= 1.5 * se:
+        return 1.0
+    shrink = min(0.85, len(log_ratios) / (len(log_ratios) + 3.0))
+    return round(max(0.25, min(4.0, math.exp(mean_l * shrink))), 4)
+
+
+def plan_apex_v3_turbo_actions(
+    *,
+    queued_jobs: list[dict[str, Any]],
+    running_jobs: list[dict[str, Any]],
+    cluster_nodes: list[dict[str, Any]],
+    now_ts: float = 0.0,
+) -> dict[str, list[dict[str, Any]]]:
+    """Compute APEX v3 Turbo structural throughput optimizations (v4.22.0).
+
+    Produces 4 safe, explainable action lists:
+      1) defrag_migrations: relocate checkpoint-ready 1-GPU jobs off multi-GPU nodes to unlock waiting >=4-GPU gangs.
+      2) mps_colocations: pair waiting low-SM (<=35%) small-VRAM jobs onto compatible busy GPUs (VRAM<=85%, SM<=78%).
+      3) elastic_equivalences: map blocked elastic >=4-GPU jobs onto 1x/2x idle flagship Blackwell when no FP8 job waits.
+      4) upgrade_migrations: promote slow-SKU 1-GPU jobs onto idle flagship Blackwell when >=25m wall time is saved.
+    """
+    defrag_migrations: list[dict[str, Any]] = []
+    mps_colocations: list[dict[str, Any]] = []
+    elastic_equivalences: list[dict[str, Any]] = []
+    upgrade_migrations: list[dict[str, Any]] = []
+
+    nodes: list[dict[str, Any]] = [
+        {
+            "node": str(n.get("node", "node")),
+            "total_gpus": int(n.get("total_gpus", 0)),
+            "free_gpus": int(n.get("free_gpus", n.get("total_gpus", 0))),
+            "gpu_sku": str(n.get("gpu_sku") or "NVIDIA-H100-80GB"),
+            "vram_gib": float(n.get("vram_gib") or (95.6 if "BLACKWELL" in str(n.get("gpu_sku", "")).upper() else 32.0)),
+            "is_mig": bool(n.get("is_mig", False)),
+        }
+        for n in cluster_nodes
+    ]
+    node_by_name = {n["node"]: n for n in nodes}
+
+    # 1) Active Defrag Migration for waiting >=4-GPU gang jobs
+    waiting_gangs = [
+        q for q in queued_jobs
+        if int(q.get("gpus", 1)) >= 4
+        and not any(n["free_gpus"] >= int(q.get("gpus", 1)) for n in nodes)
+    ]
+    if waiting_gangs:
+        for gj in sorted(waiting_gangs, key=lambda j: float(j.get("submitted_at_ts", now_ts))):
+            g_need = int(gj.get("gpus", 4))
+            target_nodes = [n for n in nodes if n["total_gpus"] >= g_need and n["free_gpus"] < g_need]
+            for tn in target_nodes:
+                need_more = g_need - tn["free_gpus"]
+                other_free = [n for n in nodes if n["node"] != tn["node"] and n["free_gpus"] > 0]
+                movable = [
+                    r for r in running_jobs
+                    if int(r.get("gpus", 1)) == 1
+                    and bool(r.get("checkpoint_ready", True))
+                    and any(str(a.get("node")) == tn["node"] for a in (r.get("assigned_nodes") or []))
+                ]
+                if 0 < need_more <= len(movable) and sum(n["free_gpus"] for n in other_free) >= need_more:
+                    plan_moves: list[dict[str, Any]] = []
+                    rem_free = {n["node"]: n["free_gpus"] for n in other_free}
+                    for mj in movable[:need_more]:
+                        dest = next((n for n in other_free if rem_free[n["node"]] > 0), None)
+                        if dest is None:
+                            break
+                        rem_free[dest["node"]] -= 1
+                        plan_moves.append(
+                            {
+                                "victim_job_id": mj["id"],
+                                "from_node": tn["node"],
+                                "to_node": dest["node"],
+                                "to_sku": dest["gpu_sku"],
+                                "unblocks_gang_job_id": gj["id"],
+                                "reason": f"Defragment {tn['node']} (+{need_more} GPU) to launch {g_need}-GPU gang job '{gj.get('name', gj['id'])}'.",
+                            }
+                        )
+                    if len(plan_moves) == need_more:
+                        defrag_migrations.extend(plan_moves)
+                        break
+
+    # 2) Proactive Safe CUDA MPS Spatial Co-Location for low-SM (<=35%) small-VRAM jobs
+    for q in queued_jobs:
+        if int(q.get("gpus", 1)) != 1:
+            continue
+        q_sm_raw = q.get("expected_sm_util_pct")
+        q_sm = float(q_sm_raw) if q_sm_raw is not None else 55.0
+        q_vram = float(q.get("req_vram_gib") or min(16.0, float(q.get("memory_gib", 16.0)) * 0.4))
+        mps_allowed = bool(q.get("allow_mps_colocation", False)) or (q_sm <= 35.0 and q_vram <= 18.0)
+        if not mps_allowed or q_sm > 35.0:
+            continue
+        for r in running_jobs:
+            if int(r.get("gpus", 1)) != 1 or not (r.get("assigned_nodes") or []):
+                continue
+            r_sm_raw = r.get("expected_sm_util_pct")
+            r_sm = float(r_sm_raw) if r_sm_raw is not None else 55.0
+            r_vram = float(r.get("req_vram_gib") or min(16.0, float(r.get("memory_gib", 16.0)) * 0.4))
+            r_node_name = str(r["assigned_nodes"][0].get("node", ""))
+            nd = node_by_name.get(r_node_name)
+            if nd is None or r_sm > 35.0:
+                continue
+            if (q_vram + r_vram) <= nd["vram_gib"] * 0.85 and (q_sm + r_sm) <= 78.0:
+                mps_colocations.append(
+                    {
+                        "queued_job_id": q["id"],
+                        "partner_job_id": r["id"],
+                        "node": nd["node"],
+                        "gpu_sku": nd["gpu_sku"],
+                        "combined_vram_gib": round(q_vram + r_vram, 1),
+                        "combined_sm_util_pct": round(q_sm + r_sm, 1),
+                        "reason": (
+                            f"Safe CUDA MPS co-location on {nd['node']} ({nd['gpu_sku']}): "
+                            f"VRAM {round(q_vram + r_vram, 1)}/{nd['vram_gib']} GiB (<=85%), SM {round(q_sm + r_sm, 1)}% (<=78%)."
+                        ),
+                    }
+                )
+                break
+
+    # 3) Smart Cross-SKU Elastic Equivalence (only when no FP8 job is waiting for Blackwell!)
+    fp8_waiting = any("fp8" in str(q.get("workload_profile", "")).lower() for q in queued_jobs)
+    if not fp8_waiting:
+        flagship_nodes = [
+            n for n in nodes
+            if (not n["is_mig"]) and resolve_sku_gain_and_tier("llm_bf16", n["gpu_sku"])[1] >= 0.70 and n["free_gpus"] > 0
+        ]
+        for q in queued_jobs:
+            q_gpus = int(q.get("gpus", 1))
+            if not bool(q.get("elastic", False)) or q_gpus < 4:
+                continue
+            if any(n["free_gpus"] >= q_gpus for n in nodes):
+                continue
+            wait_min = max(0.0, (now_ts - float(q.get("submitted_at_ts", now_ts))) / 60.0) if now_ts > 0 else 45.0
+            for fn in flagship_nodes:
+                if fn["free_gpus"] >= 2:
+                    elastic_equivalences.append(
+                        {
+                            "job_id": q["id"],
+                            "requested_gpus": q_gpus,
+                            "elastic_node": fn["node"],
+                            "elastic_gpu_sku": fn["gpu_sku"],
+                            "elastic_gpus": 2,
+                            "reason": f"Cross-SKU elastic equivalence: 2x {fn['gpu_sku']} replaces waiting for {q_gpus}x lower-tier GPUs.",
+                        }
+                    )
+                    break
+                if fn["free_gpus"] >= 1 and wait_min >= 45.0:
+                    elastic_equivalences.append(
+                        {
+                            "job_id": q["id"],
+                            "requested_gpus": q_gpus,
+                            "elastic_node": fn["node"],
+                            "elastic_gpu_sku": fn["gpu_sku"],
+                            "elastic_gpus": 1,
+                            "reason": f"Cross-SKU elastic equivalence after {round(wait_min, 1)}m wait: 1x {fn['gpu_sku']} replaces {q_gpus}x lower-tier GPUs.",
+                        }
+                    )
+                    break
+
+    # 4) Opportunistic Upgrade Migration to Idle Flagship GPU (when queue is empty!)
+    if not queued_jobs:
+        idle_flagships = [
+            n for n in nodes
+            if (not n["is_mig"]) and n["free_gpus"] > 0 and resolve_sku_gain_and_tier("llm_fp8", n["gpu_sku"])[1] >= 0.70
+        ]
+        for fn in idle_flagships:
+            for r in running_jobs:
+                if int(r.get("gpus", 1)) != 1 or not bool(r.get("checkpoint_ready", True)):
+                    continue
+                cur_nodes = r.get("assigned_nodes") or []
+                if not cur_nodes:
+                    continue
+                cur_nd = node_by_name.get(str(cur_nodes[0].get("node", "")))
+                if cur_nd is None or cur_nd["node"] == fn["node"]:
+                    continue
+                wf = str(r.get("workload_profile", "llm_bf16"))
+                u = max(0.08, min(0.98, float(r.get("expected_sm_util_pct") or 70.0) / 100.0))
+                cur_g = resolve_sku_gain_and_tier(wf, cur_nd["gpu_sku"])[0]
+                new_g = resolve_sku_gain_and_tier(wf, fn["gpu_sku"])[0]
+                cur_spd = 1.0 / ((1.0 - u) + u / max(0.2, cur_g))
+                new_spd = 1.0 / ((1.0 - u) + u / max(0.2, new_g))
+                est_rem = max(10.0, float(r.get("estimated_minutes", 60.0)) - float(r.get("attained_gpu_minutes", 0.0)))
+                saved_min = (est_rem / max(0.25, cur_spd)) - ((est_rem + 2.0) / max(0.25, new_spd))
+                if saved_min >= 25.0:
+                    upgrade_migrations.append(
+                        {
+                            "job_id": r["id"],
+                            "from_node": cur_nd["node"],
+                            "from_sku": cur_nd["gpu_sku"],
+                            "to_node": fn["node"],
+                            "to_sku": fn["gpu_sku"],
+                            "estimated_minutes_saved": round(saved_min, 1),
+                            "reason": f"Opportunistic upgrade onto idle {fn['gpu_sku']} saves ~{round(saved_min, 1)}m wall time.",
+                        }
+                    )
+                    break
+
+    return {
+        "defrag_migrations": defrag_migrations,
+        "mps_colocations": mps_colocations,
+        "elastic_equivalences": elastic_equivalences,
+        "upgrade_migrations": upgrade_migrations,
+    }
+
+
 def match_apex_bipartite_batch(
     queued_jobs: list[dict[str, Any]],
     cluster_nodes: list[dict[str, Any]],
@@ -762,10 +1061,12 @@ def match_apex_bipartite_batch(
     running_jobs: list[dict[str, Any]] | None = None,
     now_ts: float = 0.0,
     enable_speculative_defer: bool = True,
+    use_hungarian_exact: bool = True,
 ) -> list[tuple[dict[str, Any], dict[str, Any], dict[str, Any]]]:
-    """Global Regret-Aware Bipartite Matching (`apex_throughput_flow` v2, v4.21.0).
+    """Global Optimal Bipartite Matching (`apex_throughput_flow` v3, v4.22.0).
 
-    Jointly matches (queued_job, node) pairs using fleet-wide marginal regret, deadline-safe scoring,
+    Upgrades APEX v2 with Exact Kuhn-Munkres (Hungarian) maximum-weight assignment for 1-GPU batches
+    across heterogeneous GPU slots, combined with fleet-wide marginal regret, deadline-safe scoring,
     relative sliding-window team fair-share deficit, soft gang anti-fragmentation, and optional
     queue-bounded speculative anti-mismatch deferral when node ETA metadata is available.
     """
@@ -792,7 +1093,6 @@ def match_apex_bipartite_batch(
     remaining = list(queued_jobs)
     matches: list[tuple[dict[str, Any], dict[str, Any], dict[str, Any]]] = []
 
-    # Track running GPU counts per team (updated as matches are assigned in this batch)
     team_running_gpus: dict[str, int] = {}
     for r in running:
         tid = str(r.get("team_id", "default"))
@@ -815,7 +1115,6 @@ def match_apex_bipartite_batch(
         return max(-1.0, min(1.0, (fair_share - actual_share) / max(0.05, fair_share)))
 
     while remaining:
-        # Detect nodes needed by waiting >=4-GPU gang jobs for work-conserving soft anti-fragmentation
         gang_reserved_nodes: set[str] = set()
         for q in remaining:
             q_gpus = int(q.get("gpus", 1))
@@ -824,6 +1123,95 @@ def match_apex_bipartite_batch(
                 for nd in all_nodes_state:
                     if nd["total_gpus"] >= q_gpus and nd["free_gpus"] < q_gpus:
                         gang_reserved_nodes.add(nd["node"])
+
+        # APEX v3 Exact Kuhn-Munkres (Hungarian) Path: when all ready jobs are 1-GPU and >=2 free slots exist!
+        free_slot_refs: list[dict[str, Any]] = []
+        for nd in all_nodes_state:
+            for _ in range(max(0, int(nd["free_gpus"]))):
+                free_slot_refs.append(nd)
+        ready_1gpu = [j for j in remaining if int(j.get("gpus", 1)) == 1]
+        ready_multi = [
+            j for j in remaining
+            if int(j.get("gpus", 1)) >= 2
+            and any(nd["free_gpus"] >= int(j.get("gpus", 1)) for nd in all_nodes_state)
+        ]
+
+        if use_hungarian_exact and len(ready_1gpu) >= 2 and len(free_slot_refs) >= 2 and not ready_multi:
+            neg_inf = -1e12
+            wmat: list[list[float]] = []
+            details_grid: list[list[dict[str, Any] | None]] = []
+            for job in ready_1gpu:
+                wait_min = max(0.0, (now_ts - float(job.get("submitted_at_ts", now_ts))) / 60.0) if now_ts > 0 else 0.0
+                team_id = str(job.get("team_id", "default"))
+                deficit = _compute_deficit(team_id)
+                wf_prof = str(job.get("workload_profile", "llm_bf16"))
+                fit_nodes = [nd for nd in all_nodes_state if nd["free_gpus"] >= 1]
+                has_non_gang_alt = any(nd["node"] not in gang_reserved_nodes for nd in fit_nodes)
+                fastest_sku = max(
+                    fleet_skus,
+                    key=lambda s: resolve_sku_gain_and_tier(wf_prof, s)[0],
+                    default="NVIDIA-H100-80GB",
+                )
+                fast_etas = [
+                    0.0 if nd["free_gpus"] >= 1 else nd["eta_free_minutes"]
+                    for nd in all_nodes_state
+                    if nd["total_gpus"] >= 1
+                    and resolve_sku_gain_and_tier(wf_prof, nd["gpu_sku"])[2]
+                    == resolve_sku_gain_and_tier(wf_prof, fastest_sku)[2]
+                    and (nd["free_gpus"] >= 1 or nd["eta_free_minutes"] is not None)
+                ]
+                fleet_best_wait = min(fast_etas) if fast_etas else None
+                row_w: list[float] = []
+                row_d: list[dict[str, Any] | None] = []
+                for nd in free_slot_refs:
+                    detail = compute_apex_throughput_flow_score(
+                        workload_profile=wf_prof,
+                        target_gpu_sku=nd["gpu_sku"],
+                        estimated_minutes=float(job.get("estimated_minutes", 60.0)),
+                        expected_sm_util_pct=job.get("expected_sm_util_pct"),
+                        priority_tier=str(job.get("priority_tier", "normal")),
+                        wait_minutes=wait_min,
+                        team_effective_usage=float(usage.get(team_id, 0.0)),
+                        team_fair_share_deficit=deficit,
+                        attained_gpu_minutes=float(job.get("attained_gpu_minutes", 0.0)),
+                        deadline_iso=job.get("deadline_at"),
+                        now_ts=now_ts,
+                        available_skus=fleet_skus,
+                        gpus=1,
+                        nvlink_enabled=nd["nvlink_enabled"],
+                        target_is_mig=nd["is_mig"],
+                        node_is_gang_reserved=nd["node"] in gang_reserved_nodes,
+                        has_non_gang_alternative=has_non_gang_alt,
+                        fleet_best_wait_min=fleet_best_wait if enable_speculative_defer else None,
+                        queue_depth=len(remaining),
+                    )
+                    if enable_speculative_defer and detail["speculative_defer_recommended"]:
+                        row_w.append(neg_inf)
+                        row_d.append(None)
+                    else:
+                        detail["matching_solver"] = "hungarian_exact"
+                        row_w.append(max(1.0, float(detail["bipartite_utility"]) + 1000.0))
+                        row_d.append(detail)
+                wmat.append(row_w)
+                details_grid.append(row_d)
+
+            pairs = solve_hungarian_max_weight(wmat)
+            if not pairs:
+                break
+            matched_ids: set[Any] = set()
+            for ri, ci in pairs:
+                win_job = ready_1gpu[ri]
+                win_nd = free_slot_refs[ci]
+                win_detail = details_grid[ri][ci]
+                if win_detail is None or win_nd["free_gpus"] < 1:
+                    continue
+                win_nd["free_gpus"] -= 1
+                win_team = str(win_job.get("team_id", "default"))
+                team_running_gpus[win_team] = team_running_gpus.get(win_team, 0) + 1
+                matches.append((win_job, win_nd, win_detail))
+                matched_ids.add(win_job.get("id"))
+            remaining = [j for j in remaining if j.get("id") not in matched_ids]
+            break
 
         best: tuple[float, dict[str, Any], dict[str, Any], dict[str, Any]] | None = None
         for job in remaining:
@@ -838,7 +1226,6 @@ def match_apex_bipartite_batch(
                 continue
             has_non_gang_alt = any(nd["node"] not in gang_reserved_nodes for nd in fit_nodes)
 
-            # Earliest ETA on the fastest SKU node in the fleet (for speculative anti-mismatch deferral)
             fastest_sku = max(
                 fleet_skus,
                 key=lambda s: resolve_sku_gain_and_tier(wf_prof, s)[0],
@@ -878,6 +1265,7 @@ def match_apex_bipartite_batch(
                 )
                 if enable_speculative_defer and detail["speculative_defer_recommended"]:
                     continue
+                detail["matching_solver"] = "bipartite_mixed"
                 u_val = float(detail["bipartite_utility"])
                 if best is None or u_val > best[0]:
                     best = (u_val, job, nd, detail)

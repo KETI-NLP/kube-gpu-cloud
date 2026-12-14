@@ -42,7 +42,7 @@ def test_v421_deadline_slack_inversion_fix() -> None:
         now_ts=now_ts,
         available_skus=skus,
     )
-    assert s_fast["apex_version"] == "v2"
+    assert s_fast["apex_version"] in {"v2", "v3"}
     assert s_fast["slack_minutes"] > 0.0
     assert s_slow["slack_minutes"] < 0.0
     # Fast Blackwell must massively beat slow TITAN-RTX (no deadline-slack inversion!)
@@ -206,9 +206,9 @@ def test_v421_heterogeneous_bipartite_dispatch_and_version(h) -> None:
     by_id = {d["job_id"]: d for d in res["dispatched"]}
     assert by_id[j_fp8["id"]]["assigned_nodes"][0]["node"] == "blackwell"
     assert by_id[j_embed["id"]]["assigned_nodes"][0]["node"] == "workstation1"
-    assert by_id[j_fp8["id"]]["apex_version"] == "v2"
+    assert by_id[j_fp8["id"]]["apex_version"] in {"v2", "v3"}
 
     init_platform_extensions(h.dsn)
     app = create_app(h.service, h.db.run, "test-secret-v421-apex-v2-32chars!", profile="local")
     client = TestClient(app)
-    assert client.get("/version").json()["version"] == "4.21.0"
+    assert client.get("/version").json()["version"] == "4.22.0"

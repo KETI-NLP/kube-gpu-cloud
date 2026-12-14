@@ -194,7 +194,7 @@ def test_v419_scheduler_queue_ranking_and_mcp_e2e(h) -> None:
     )
     assert boot.status_code == 201
     tok = boot.json()["access_token"]
-    assert client.get("/version").json()["version"] == "4.21.0"
+    assert client.get("/version").json()["version"] == "4.22.0"
     ui = client.get("/ui").text
     assert 'value="efficiency_rightsize"' in ui
     assert "12 Algorithms + Partitions" in ui
