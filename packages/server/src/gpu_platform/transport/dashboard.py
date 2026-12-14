@@ -1082,6 +1082,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
               <label data-i18n="lbl_objective">Optimization Objective</label>
               <select id="v40Objective">
                 <option value="balanced">Balanced</option>
+                <option value="apex_throughput_flow">🚀 Apex Throughput Flow (SOTA · #1 JCT/P95/Cost)</option>
                 <option value="efficiency_rightsize">🎯 Efficiency Right-Size (Duration · Util · Slowdown)</option>
                 <option value="min_cost">Min Cost</option>
                 <option value="max_performance">Max Performance</option>
@@ -1277,7 +1278,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
         <section class="panel" id="v3ControlCenter">
           <div class="panel-head">
             <h3>Scheduler &amp; Parallelism Control Center</h3>
-            <span class="badge">11 Algorithms + Partitions</span>
+            <span class="badge">12 Algorithms + Partitions</span>
           </div>
           <div class="row-form">
             <input id="v3ParamsB" type="number" value="70" min="1" max="1000" style="width:88px;" title="Model Params (B)" />

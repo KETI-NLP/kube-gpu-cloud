@@ -30,6 +30,7 @@ from fastapi.responses import JSONResponse
 from gpu_platform.application.advanced_scheduler import (
     DEFAULT_ESTIMATED_MINUTES,
     DEFAULT_EXPECTED_SM_UTIL_PCT,
+    compute_apex_throughput_flow_score,
     compute_rightsize_efficiency,
     infer_workload_profile_key,
 )
@@ -261,6 +262,14 @@ _OBJECTIVE_WEIGHTS: dict[str, dict[str, float]] = {
         "health_thermal": 0.05,
         "cost_efficiency": 0.10,
     },
+    "apex_throughput_flow": {
+        "rightsize_efficiency": 0.35,
+        "compute_bw": 0.25,
+        "vram_fit": 0.15,
+        "topology": 0.12,
+        "health_thermal": 0.05,
+        "cost_efficiency": 0.08,
+    },
 }
 
 
@@ -276,6 +285,10 @@ _OBJECTIVE_ALIASES: dict[str, str] = {
     "opportunity_cost": "efficiency_rightsize",
     "smart_rightsize": "efficiency_rightsize",
     "auto_rightsize": "efficiency_rightsize",
+    "apex": "apex_throughput_flow",
+    "sota": "apex_throughput_flow",
+    "comparative_flow": "apex_throughput_flow",
+    "max_throughput_flow": "apex_throughput_flow",
 }
 
 
@@ -683,7 +696,7 @@ def _score_candidate(
     elif "rightsize_efficiency" in weights:
         breakdown["rightsize_efficiency"] = 70.0
     total = sum(breakdown[k] * weights[k] for k in weights)
-    if gpu_count == 1 and not is_mig and objective in {"balanced", "min_fragmentation", "min_cost", "efficiency_rightsize"}:
+    if gpu_count == 1 and not is_mig and objective in {"balanced", "min_fragmentation", "min_cost", "efficiency_rightsize", "apex_throughput_flow"}:
         total = min(100.0, total + 5.0)
     if fp8_emulated:
         total = max(5.0, total - 28.0)
@@ -1063,6 +1076,18 @@ class SmartGpuAllocatorManager:
                             max_acceptable_slowdown_pct=max_acceptable_slowdown_pct,
                             target_is_mig=True,
                         )
+                        apex_mig = compute_apex_throughput_flow_score(
+                            workload_profile=wf_profile_key,
+                            target_gpu_sku=sku_name,
+                            estimated_minutes=eff_est_minutes,
+                            expected_sm_util_pct=eff_sm_util_pct,
+                            available_skus=rightsize_sku_pool,
+                            gpus=1,
+                            nvlink_enabled=False,
+                            target_is_mig=True,
+                        )
+                        rs_mig["apex_score_100"] = apex_mig["allocator_score_100"]
+                        rs_mig["lossless_downshift"] = apex_mig["lossless_downshift"]
                         score, breakdown = _score_candidate(
                             profile=profile,
                             total_vram_gib=float(sl["vram_gib"]),
@@ -1076,7 +1101,11 @@ class SmartGpuAllocatorManager:
                             objective=obj,
                             gpu_count=1,
                             fp8_emulated=fp8_emulated,
-                            rightsize_score=float(rs_mig["rightsize_score"]),
+                            rightsize_score=float(
+                                apex_mig["allocator_score_100"]
+                                if obj == "apex_throughput_flow"
+                                else rs_mig["rightsize_score"]
+                            ),
                         )
                         candidates.append(
                             _build_candidate_dict(
@@ -1162,6 +1191,18 @@ class SmartGpuAllocatorManager:
                             max_acceptable_slowdown_pct=max_acceptable_slowdown_pct,
                             target_is_mig=chosen_is_mig,
                         )
+                        apex_full = compute_apex_throughput_flow_score(
+                            workload_profile=wf_profile_key,
+                            target_gpu_sku=sku_name,
+                            estimated_minutes=eff_est_minutes,
+                            expected_sm_util_pct=eff_sm_util_pct,
+                            available_skus=rightsize_sku_pool,
+                            gpus=needed_on_sku,
+                            nvlink_enabled=bool(gang_has_nvlink and needed_on_sku > 1),
+                            target_is_mig=chosen_is_mig,
+                        )
+                        rs_full["apex_score_100"] = apex_full["allocator_score_100"]
+                        rs_full["lossless_downshift"] = apex_full["lossless_downshift"]
                         score, breakdown = _score_candidate(
                             profile=profile,
                             total_vram_gib=tot_vram,
@@ -1176,7 +1217,11 @@ class SmartGpuAllocatorManager:
                             topology_affinity_score=gang_topo_score,
                             gpu_count=needed_on_sku,
                             fp8_emulated=fp8_emulated,
-                            rightsize_score=float(rs_full["rightsize_score"]),
+                            rightsize_score=float(
+                                apex_full["allocator_score_100"]
+                                if obj == "apex_throughput_flow"
+                                else rs_full["rightsize_score"]
+                            ),
                         )
                         candidates.append(
                             _build_candidate_dict(
@@ -1302,12 +1347,14 @@ class SmartGpuAllocatorManager:
             )
             rs_note_ko = (
                 f" ({best['rightsize_analysis']['reason_ko']})"
-                if obj == "efficiency_rightsize" and isinstance(best.get("rightsize_analysis"), dict)
+                if obj in {"efficiency_rightsize", "apex_throughput_flow"}
+                and isinstance(best.get("rightsize_analysis"), dict)
                 else ""
             )
             rs_note_en = (
                 f" ({best['rightsize_analysis']['reason_en']})"
-                if obj == "efficiency_rightsize" and isinstance(best.get("rightsize_analysis"), dict)
+                if obj in {"efficiency_rightsize", "apex_throughput_flow"}
+                and isinstance(best.get("rightsize_analysis"), dict)
                 else ""
             )
             exp_ko = (

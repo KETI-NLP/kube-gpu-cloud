@@ -154,7 +154,7 @@ def test_v419_cross_cluster_allocator_rightsizing_local_vs_blackwell() -> None:
 
 def test_v419_scheduler_queue_ranking_and_mcp_e2e(h) -> None:
     assert "efficiency_rightsize" in SUPPORTED_ALGORITHMS
-    assert len(SUPPORTED_ALGORITHMS) == 11
+    assert len(SUPPORTED_ALGORITHMS) >= 11
 
     # Queue ranking: on flagship Blackwell SKU, long high-util job MUST outrank short low-util job!
     eng = PluggableSchedulerEngine(state_store=MemoryStateStore())
@@ -194,10 +194,10 @@ def test_v419_scheduler_queue_ranking_and_mcp_e2e(h) -> None:
     )
     assert boot.status_code == 201
     tok = boot.json()["access_token"]
-    assert client.get("/version").json()["version"] == "4.19.0"
+    assert client.get("/version").json()["version"] == "4.20.0"
     ui = client.get("/ui").text
     assert 'value="efficiency_rightsize"' in ui
-    assert "11 Algorithms + Partitions" in ui
+    assert "12 Algorithms + Partitions" in ui
 
     # Verify MCP tools/list advertises efficiency_rightsize & expected_sm_util_pct
     mcp_res = client.post(

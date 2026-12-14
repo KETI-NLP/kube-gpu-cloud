@@ -15,6 +15,7 @@ from fastapi.responses import JSONResponse
 from gpu_platform.application.advanced_scheduler import (
     DEFAULT_MULTIFACTOR_WEIGHTS,
     DEFAULT_PARTITIONS,
+    compute_apex_throughput_flow_score,
     compute_deadline_urgency,
     compute_easy_backfill_shadow_window,
     compute_heterogeneity_affinity_score,
@@ -41,6 +42,7 @@ SUPPORTED_ALGORITHMS = frozenset(
         "deadline_edf",
         "heterogeneity_affinity",
         "efficiency_rightsize",
+        "apex_throughput_flow",
         "multifactor",
     }
 )
@@ -734,6 +736,32 @@ class PluggableSchedulerEngine:
                 "time_saved_over_cheapest_min": rs["time_saved_over_cheapest_min"],
                 "downshift_recommended": rs["downshift_recommended"],
                 "reason_ko": rs["reason_ko"],
+            }
+        elif alg == "apex_throughput_flow":
+            eff_usage = self.effective_team_usage(
+                str(job["tenant_id"]),
+                str(job["team_id"]),
+                half_life_hours=float(policy["fair_share_half_life_hours"]),
+                now_ts=now_ts,
+            )
+            apex = compute_apex_throughput_flow_score(
+                workload_profile=str(job.get("workload_profile", "llm_bf16")),
+                target_gpu_sku=str(job.get("gpu_sku", "NVIDIA-H100-80GB")),
+                estimated_minutes=float(job.get("estimated_minutes", 60.0)),
+                expected_sm_util_pct=job.get("expected_sm_util_pct"),
+                priority_tier=str(job.get("priority_tier", "normal")),
+                wait_minutes=wait_min,
+                team_effective_usage=eff_usage,
+                deadline_iso=job.get("deadline_at"),
+                now_ts=now_ts,
+                gpus=int(job.get("gpus", 1)),
+            )
+            total = float(apex["bipartite_utility"]) + resumed_bonus + expedite_bonus
+            detail = {
+                "algorithm": alg,
+                **apex,
+                "resumed_bonus": resumed_bonus,
+                "expedite_bonus": expedite_bonus,
             }
         elif alg == "multifactor":
             w = dict(policy.get("multifactor_weights") or DEFAULT_MULTIFACTOR_WEIGHTS)
@@ -1847,7 +1875,14 @@ def register_scheduling_policy_routes(
             body = await request.json()
             algs = list(
                 body.get("algorithms")
-                or ["fifo", "priority", "easy_backfill", "tiresias_las", "efficiency_rightsize"]
+                or [
+                    "fifo",
+                    "priority",
+                    "easy_backfill",
+                    "tiresias_las",
+                    "efficiency_rightsize",
+                    "apex_throughput_flow",
+                ]
             )
             nodes = list(body.get("cluster_nodes") or [])
             if not nodes and body.get("cluster_gpus"):

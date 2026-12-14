@@ -23,7 +23,7 @@ from fastapi.responses import JSONResponse, Response
 from gpu_platform.application.org_teams import authenticate_actor_or_api_key
 
 MCP_PROTOCOL_VERSION = "2025-03-26"
-MCP_SERVER_VERSION = "4.19.0"
+MCP_SERVER_VERSION = "4.20.0"
 
 MCP_AGENT_INSTRUCTIONS = (
     "You are connected to Kube GPU Cloud, an enterprise Kubernetes GPU platform. "
@@ -150,7 +150,7 @@ MCP_TOOLS: list[dict[str, Any]] = [
                 "objective": {
                     "type": "string",
                     "default": "balanced",
-                    "description": "balanced | min_cost | max_performance | min_fragmentation | efficiency_rightsize (aliases: max_perf, pack_mig, green, rightsize)",
+                    "description": "balanced | min_cost | max_performance | min_fragmentation | efficiency_rightsize | apex_throughput_flow (aliases: max_perf, pack_mig, green, rightsize, apex, sota)",
                 },
             },
         },
@@ -185,7 +185,7 @@ MCP_TOOLS: list[dict[str, Any]] = [
                 "objective": {
                     "type": "string",
                     "default": "balanced",
-                    "description": "balanced | min_cost | max_performance | min_fragmentation | efficiency_rightsize (aliases: max_perf, pack_mig, green, rightsize)",
+                    "description": "balanced | min_cost | max_performance | min_fragmentation | efficiency_rightsize | apex_throughput_flow (aliases: max_perf, pack_mig, green, rightsize, apex, sota)",
                 },
                 "auto_submit": {"type": "boolean", "default": False, "description": "If true, also submit a quick-run job on the claimed GPU"},
             },
@@ -363,7 +363,7 @@ MCP_TOOLS: list[dict[str, Any]] = [
     },
     {
         "name": "gpu_scheduler_simulate",
-        "description": "Run a non-destructive What-If simulation comparing scheduling algorithms (fifo, priority, easy_backfill, tiresias_las, efficiency_rightsize, drf, edf, heterogeneity_affinity, multifactor) across live or custom cluster_nodes.",
+        "description": "Run a non-destructive What-If simulation comparing scheduling algorithms (fifo, priority, easy_backfill, tiresias_las, efficiency_rightsize, apex_throughput_flow, drf, edf, heterogeneity_affinity, multifactor) across live or custom cluster_nodes.",
         "inputSchema": {
             "type": "object",
             "properties": {
