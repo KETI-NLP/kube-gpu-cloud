@@ -20,6 +20,7 @@ from gpu_platform.application.advanced_scheduler import (
     compute_easy_backfill_shadow_window,
     compute_heterogeneity_affinity_score,
     compute_rightsize_efficiency,
+    match_apex_bipartite_batch,
     preemption_victim_bucket,
 )
 from gpu_platform.application.state_store import MemoryStateStore, PlatformStateStore
@@ -592,6 +593,39 @@ class PluggableSchedulerEngine:
             replay_manifest=manifest,
         )
 
+    def _team_fair_share_deficit(
+        self,
+        tenant_id: str,
+        team_id: str,
+        *,
+        running_jobs: list[dict[str, Any]],
+        waiting_jobs: list[dict[str, Any]] | None = None,
+        half_life_hours: float,
+        now_ts: float,
+    ) -> float | None:
+        """Relative sliding-window fair-share deficit in [-1.0, +1.0] (+1 = underserved, -1 = whale)."""
+        active_teams = {team_id} | {str(r.get("team_id", "default")) for r in running_jobs}
+        if waiting_jobs:
+            active_teams |= {str(w.get("team_id", "default")) for w in waiting_jobs}
+        if len(active_teams) <= 1:
+            return None
+        fair_share = 1.0 / len(active_teams)
+        tot_run = sum(int(r.get("gpus", 1)) for r in running_jobs)
+        run_share = (
+            sum(int(r.get("gpus", 1)) for r in running_jobs if str(r.get("team_id", "default")) == team_id)
+            / tot_run
+            if tot_run > 0
+            else fair_share
+        )
+        usages = {
+            t: self.effective_team_usage(tenant_id, t, half_life_hours=half_life_hours, now_ts=now_ts)
+            for t in active_teams
+        }
+        tot_hist = sum(usages.values())
+        hist_share = (usages.get(team_id, 0.0) / tot_hist) if tot_hist > 1e-6 else fair_share
+        actual_share = 0.45 * run_share + 0.55 * hist_share
+        return max(-1.0, min(1.0, (fair_share - actual_share) / max(0.05, fair_share)))
+
     # --- Multi-Algorithm Queue Scoring & Ranking ---
     def _score_job(
         self,
@@ -601,6 +635,7 @@ class PluggableSchedulerEngine:
         running_jobs: list[dict[str, Any]],
         cluster_totals: tuple[int, int, float],
         now_ts: float,
+        waiting_jobs: list[dict[str, Any]] | None = None,
     ) -> tuple[float, dict[str, Any]]:
         alg = str(policy["algorithm"])
         wait_min = max(0.0, (now_ts - float(job["submitted_at_ts"])) / 60.0)
@@ -738,10 +773,19 @@ class PluggableSchedulerEngine:
                 "reason_ko": rs["reason_ko"],
             }
         elif alg == "apex_throughput_flow":
+            hl_h = float(policy["fair_share_half_life_hours"])
             eff_usage = self.effective_team_usage(
                 str(job["tenant_id"]),
                 str(job["team_id"]),
-                half_life_hours=float(policy["fair_share_half_life_hours"]),
+                half_life_hours=hl_h,
+                now_ts=now_ts,
+            )
+            deficit = self._team_fair_share_deficit(
+                str(job["tenant_id"]),
+                str(job["team_id"]),
+                running_jobs=running_jobs,
+                waiting_jobs=waiting_jobs,
+                half_life_hours=hl_h,
                 now_ts=now_ts,
             )
             apex = compute_apex_throughput_flow_score(
@@ -752,6 +796,8 @@ class PluggableSchedulerEngine:
                 priority_tier=str(job.get("priority_tier", "normal")),
                 wait_minutes=wait_min,
                 team_effective_usage=eff_usage,
+                team_fair_share_deficit=deficit,
+                attained_gpu_minutes=float(job.get("attained_gpu_minutes", 0.0)),
                 deadline_iso=job.get("deadline_at"),
                 now_ts=now_ts,
                 gpus=int(job.get("gpus", 1)),
@@ -760,6 +806,7 @@ class PluggableSchedulerEngine:
             detail = {
                 "algorithm": alg,
                 **apex,
+                "team_fair_share_deficit": round(deficit, 4) if deficit is not None else None,
                 "resumed_bonus": resumed_bonus,
                 "expedite_bonus": expedite_bonus,
             }
@@ -839,6 +886,7 @@ class PluggableSchedulerEngine:
                 running_jobs=running,
                 cluster_totals=(cluster_total_gpus, cluster_total_cpus, cluster_total_memory_gib),
                 now_ts=ts,
+                waiting_jobs=waiting,
             )
             ranked.append((score, -float(job["submitted_at_ts"]), job, breakdown))
         ranked.sort(key=lambda item: (item[0], item[1]), reverse=True)
@@ -910,6 +958,14 @@ class PluggableSchedulerEngine:
                 "node": str(n["node"]),
                 "total_gpus": int(n["total_gpus"]),
                 "free_gpus": int(n.get("free_gpus", n["total_gpus"])),
+                **({"gpu_sku": str(n["gpu_sku"])} if n.get("gpu_sku") else {}),
+                **({"nvlink_enabled": bool(n["nvlink_enabled"])} if "nvlink_enabled" in n else {}),
+                **({"is_mig": bool(n["is_mig"])} if "is_mig" in n else {}),
+                **(
+                    {"eta_free_minutes": float(n["eta_free_minutes"])}
+                    if n.get("eta_free_minutes") is not None
+                    else {}
+                ),
             }
             for n in cluster_nodes
         ]
@@ -927,11 +983,66 @@ class PluggableSchedulerEngine:
         backfilled: list[dict[str, Any]] = []
         still_waiting: list[str] = []
 
+        # APEX v2 Global Regret-Aware Bipartite Pass when heterogeneous GPU SKUs are provided
+        bipartite_dispatched_ids: set[str] = set()
+        if str(policy["algorithm"]) == "apex_throughput_flow" and any("gpu_sku" in n for n in nodes):
+            waiting_docs: list[dict[str, Any]] = []
+            for entry in ranked:
+                jdoc = self.get_job(entry["job_id"], tenant_id=tenant_id)
+                if jdoc is not None and jdoc["state"] in {"Queued", "PausedByPreemption"}:
+                    waiting_docs.append(jdoc)
+            running_docs = self.list_jobs(tenant_id, state="Running", cluster_id=cluster_id)
+            active_teams = {str(j.get("team_id", "default")) for j in [*waiting_docs, *running_docs]}
+            hl_h = float(policy["fair_share_half_life_hours"])
+            team_usage_map = {
+                t: self.effective_team_usage(tenant_id, t, half_life_hours=hl_h, now_ts=ts)
+                for t in active_teams
+            }
+            node_by_name = {n["node"]: n for n in nodes}
+            bipartite_matches = match_apex_bipartite_batch(
+                waiting_docs,
+                nodes,
+                team_usage_map=team_usage_map,
+                running_jobs=running_docs,
+                now_ts=ts,
+            )
+            for m_job, m_nd, m_detail in bipartite_matches:
+                target_nd = node_by_name.get(str(m_nd["node"]))
+                needed = int(m_job["gpus"])
+                if target_nd is None or int(target_nd["free_gpus"]) < needed:
+                    continue
+                was_resumed = m_job["state"] == "PausedByPreemption"
+                target_nd["free_gpus"] -= needed
+                bipartite_assigned = [{"node": target_nd["node"], "gpus": needed}]
+                m_job["state"] = "Running"
+                m_job["assigned_nodes"] = bipartite_assigned
+                m_job["started_at_ts"] = ts
+                if was_resumed:
+                    m_job["immune_until"] = ts + float(policy["preemption_immunity_seconds"])
+                with self._lock:
+                    self._store.put(_NS_JOBS, m_job["id"], m_job, tenant_id=tenant_id)
+                bipartite_dispatched_ids.add(str(m_job["id"]))
+                dispatched.append(
+                    {
+                        "job_id": m_job["id"],
+                        "name": m_job["name"],
+                        "priority_tier": m_job["priority_tier"],
+                        "backfilled": False,
+                        "bipartite_matched": True,
+                        "apex_version": "v2",
+                        "bipartite_utility": m_detail["bipartite_utility"],
+                        "resumed_from_checkpoint": m_job["last_checkpoint_id"] if was_resumed else None,
+                        "assigned_nodes": bipartite_assigned,
+                    }
+                )
+
         is_easy_backfill = str(policy["algorithm"]) == "easy_backfill"
         shadow_window_min: float | None = None
         head_blocked_job_id: str | None = None
 
         for entry in ranked:
+            if str(entry["job_id"]) in bipartite_dispatched_ids:
+                continue
             job = self.get_job(entry["job_id"], tenant_id=tenant_id)
             if job is None or job["state"] not in {"Queued", "PausedByPreemption"}:
                 continue
