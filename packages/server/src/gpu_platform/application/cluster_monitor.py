@@ -52,8 +52,8 @@ GPU_PERF_CATALOG: dict[str, dict[str, Any]] = {
     "NVIDIA-L40S-48GB": {"fp16_tflops": 362.0, "fp8_tflops": 733.0, "mem_bw_gbps": 864.0, "nvlink_gbps": 0.0, "tier": "midrange"},
     "NVIDIA-L4-24GB": {"fp16_tflops": 121.0, "fp8_tflops": 242.0, "mem_bw_gbps": 300.0, "nvlink_gbps": 0.0, "tier": "edge"},
     "NVIDIA-GB10": {"fp16_tflops": 250.0, "fp8_tflops": 500.0, "mem_bw_gbps": 273.0, "nvlink_gbps": 0.0, "tier": "blackwell_unified"},
-    "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition": {"fp16_tflops": 504.0, "fp8_tflops": 1008.0, "mem_bw_gbps": 1792.0, "nvlink_gbps": 0.0, "tier": "datacenter_blackwell"},
-    "Tesla-V100-SXM2-32GB": {"fp16_tflops": 125.0, "fp8_tflops": 125.0, "mem_bw_gbps": 900.0, "nvlink_gbps": 300.0, "tier": "datacenter_sxm"},
+    "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition": {"fp16_tflops": 504.0, "fp8_tflops": 1008.0, "mem_bw_gbps": 1792.0, "nvlink_gbps": 0.0, "tdp_w": 600.0, "tier": "datacenter_blackwell"},
+    "Tesla-V100-SXM2-32GB": {"fp16_tflops": 125.0, "fp8_tflops": 0.0, "mem_bw_gbps": 900.0, "nvlink_gbps": 300.0, "tdp_w": 300.0, "tier": "datacenter_sxm"},
     "NVIDIA-RTX-5090-32GB": {"fp16_tflops": 419.0, "fp8_tflops": 838.0, "mem_bw_gbps": 1792.0, "nvlink_gbps": 0.0, "tier": "workstation"},
     "NVIDIA-RTX-4090-24GB": {"fp16_tflops": 165.0, "fp8_tflops": 330.0, "mem_bw_gbps": 1008.0, "nvlink_gbps": 0.0, "tier": "workstation"},
     "NVIDIA-TITAN-RTX": {"fp16_tflops": 130.0, "fp8_tflops": 130.0, "mem_bw_gbps": 672.0, "nvlink_gbps": 100.0, "tier": "workstation"},
@@ -1583,16 +1583,16 @@ class ClusterMonitorManager:
                     "pci_bus_id": str(g.get("pci_bus_id", "")),
                     "pcie_root": str(g.get("pcie_root", "")),
                     "numa_node": g.get("numa_node"),
-                    "fp16_tflops": float(g.get("fp16_tflops") or perf["fp16_tflops"]),
-                    "fp8_tflops": float(g.get("fp8_tflops") or perf["fp8_tflops"]),
+                    "fp16_tflops": float(g.get("fp16_tflops") if g.get("fp16_tflops") is not None else perf["fp16_tflops"]),
+                    "fp8_tflops": float(g.get("fp8_tflops") if g.get("fp8_tflops") is not None else perf["fp8_tflops"]),
                     "mem_bw_gbps": float(g.get("mem_bw_gbps") or perf["mem_bw_gbps"]),
                     "temp_c": round(float(g.get("temp_c", 0.0)), 1),
                     "power_w": round(float(g.get("power_w", 0.0)), 1),
-                    "tdp_w": round(float(g.get("tdp_w", 700.0)), 1),
+                    "tdp_w": round(float(g.get("tdp_w") or perf.get("tdp_w") or 350.0), 1),
                     "sm_util_pct": round(float(g.get("sm_util_pct", 0.0)), 1),
                     "vram_used_gib": round(float(g.get("vram_used_gib", 0.0)), 2),
                     "vram_total_gib": round(float(g.get("vram_total_gib", 80.0)), 2),
-                    "nvlink_gbps": round(float(g.get("nvlink_gbps", 0.0)), 1),
+                    "nvlink_gbps": round(float(g.get("nvlink_gbps") or perf.get("nvlink_gbps") or 0.0), 1),
                     "mig_profile": str(g.get("mig_profile", "")),
                     "allocated": bool(g.get("allocated", bool(g.get("pod_name")))),
                     "pod_name": str(g.get("pod_name", "")),
@@ -1644,6 +1644,32 @@ class ClusterMonitorManager:
                 "pods": list(raw_n.get("pods") or [])[:40],
                 "gpus": norm_gpus,
             }
+
+        # Preserve active persisted Smart GPU Allocations on snapshot ingestion so live K8s syncs NEVER flap allocated_gpus to 0!
+        if data_source != "simulated_demo":
+            norm_ing_cid = self._normalize_cluster_id(cluster_id)
+            active_slots: dict[tuple[str, int], dict[str, Any]] = {}
+            for a_rec in self._store.list("v4_0_smart_allocations", tenant_id=tenant_id):
+                if str(a_rec.get("status", "")).lower() != "active":
+                    continue
+                if self._normalize_cluster_id(a_rec.get("cluster_id")) != norm_ing_cid:
+                    continue
+                for pl in list(a_rec.get("placements") or []):
+                    pn = str(pl.get("node") or a_rec.get("node") or "")
+                    if pn:
+                        active_slots[(pn, int(pl.get("gpu_index", 0)))] = a_rec
+            if active_slots:
+                for n_name, n_obj in node_map.items():
+                    for g_obj in list(n_obj.get("gpus") or []):
+                        s_rec = active_slots.get((n_name, int(g_obj.get("gpu_index", 0))))
+                        if s_rec is not None:
+                            g_obj["allocated"] = True
+                            g_obj["pod_name"] = g_obj.get("pod_name") or str(s_rec.get("pod_name") or s_rec.get("workload_name") or "")
+                            g_obj["owner"] = g_obj.get("owner") or str(s_rec.get("owner") or "")
+                            g_obj["team"] = g_obj.get("team") or str(s_rec.get("team") or "default")
+                            if s_rec.get("mig_profile") and not g_obj.get("mig_profile"):
+                                g_obj["mig_profile"] = str(s_rec["mig_profile"])
+                            g_obj["health_state"] = _classify_gpu_health(g_obj)
 
         # Merge raw Prometheus dcgm-exporter metrics if supplied!
         if dcgm_metrics_text and dcgm_metrics_text.strip():
@@ -1962,7 +1988,38 @@ class ClusterMonitorManager:
         }
 
     def overview(self, tenant_id: str, cluster_id: str | None = None) -> dict[str, Any]:
-        return self._compute_overview(tenant_id, self.get_raw_state(tenant_id, cluster_id=cluster_id))
+        raw = self.get_raw_state(tenant_id, cluster_id=cluster_id)
+        norm_cid = self._normalize_cluster_id(cluster_id)
+        active_slots: dict[tuple[str, int], dict[str, Any]] = {}
+        for a_rec in self._store.list("v4_0_smart_allocations", tenant_id=tenant_id):
+            if str(a_rec.get("status", "")).lower() != "active":
+                continue
+            if self._normalize_cluster_id(a_rec.get("cluster_id")) != norm_cid:
+                continue
+            for pl in list(a_rec.get("placements") or []):
+                pn = str(pl.get("node") or a_rec.get("node") or "")
+                if pn:
+                    active_slots[(pn, int(pl.get("gpu_index", 0)))] = a_rec
+        if active_slots and raw.get("nodes"):
+            raw = dict(raw)
+            merged_nodes: list[dict[str, Any]] = []
+            for n in list(raw.get("nodes") or []):
+                n_copy = dict(n)
+                n_name = str(n_copy.get("node", ""))
+                g_out: list[dict[str, Any]] = []
+                for g in list(n_copy.get("gpus") or []):
+                    g_copy = dict(g)
+                    s_rec = active_slots.get((n_name, int(g_copy.get("gpu_index", 0))))
+                    if s_rec is not None:
+                        g_copy["allocated"] = True
+                        g_copy["pod_name"] = g_copy.get("pod_name") or str(s_rec.get("pod_name") or "")
+                        g_copy["owner"] = g_copy.get("owner") or str(s_rec.get("owner") or "")
+                        g_copy["health_state"] = _classify_gpu_health(g_copy)
+                    g_out.append(g_copy)
+                n_copy["gpus"] = g_out
+                merged_nodes.append(n_copy)
+            raw["nodes"] = merged_nodes
+        return self._compute_overview(tenant_id, raw)
 
     def list_nodes(self, tenant_id: str, cluster_id: str | None = None) -> list[dict[str, Any]]:
         return list(self.get_raw_state(tenant_id, cluster_id=cluster_id).get("nodes") or [])
@@ -3026,6 +3083,9 @@ def register_cluster_monitor_routes(
                             "memory_gib": float(n.get("ram_gib") or 0.0),
                             "cpu_util_pct": float(n.get("cpu_util_pct") or 0.0),
                             "ram_util_pct": float(n.get("ram_util_pct") or 0.0),
+                            "storage_total_gib": float(n.get("storage_total_gib") or 0.0),
+                            "storage_available_gib": float(n.get("storage_available_gib") or 0.0),
+                            "storage_schedulable_gib": float(n.get("storage_schedulable_gib") or 0.0),
                             "disk_pressure": bool(n.get("disk_pressure", False)),
                             "pods": list(n.get("running_pods") or []),
                             "gpus": list(n.get("gpus") or []),

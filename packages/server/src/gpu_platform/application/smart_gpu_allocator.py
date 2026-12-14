@@ -122,6 +122,28 @@ GPU_HARDWARE_SPECS: dict[str, dict[str, Any]] = {
         "tdp_w": 140.0,
         "tier": "blackwell_unified",
     },
+    "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition": {
+        "vram_gib": 96.0,
+        "fp16_tflops": 500.0,
+        "fp8_tflops": 1000.0,
+        "hbm_gbps": 1792.0,
+        "nvlink_gbps": 0.0,
+        "mig_supported": True,
+        "hourly_microcredits": 1400,
+        "tdp_w": 600.0,
+        "tier": "datacenter_blackwell",
+    },
+    "Tesla-V100-SXM2-32GB": {
+        "vram_gib": 32.0,
+        "fp16_tflops": 125.0,
+        "fp8_tflops": 0.0,
+        "hbm_gbps": 900.0,
+        "nvlink_gbps": 300.0,
+        "mig_supported": False,
+        "hourly_microcredits": 750,
+        "tdp_w": 300.0,
+        "tier": "datacenter_sxm",
+    },
     "NVIDIA-RTX-5090-32GB": {
         "vram_gib": 32.0,
         "fp16_tflops": 419.0,
@@ -228,6 +250,17 @@ _OBJECTIVE_WEIGHTS: dict[str, dict[str, float]] = {
 }
 
 
+_OBJECTIVE_ALIASES: dict[str, str] = {
+    "max_perf": "max_performance",
+    "performance": "max_performance",
+    "pack_mig": "min_fragmentation",
+    "bin_pack": "min_fragmentation",
+    "green": "min_cost",
+    "cost": "min_cost",
+    "cheapest": "min_cost",
+}
+
+
 def resolve_gpu_spec(gpu_sku: str, vram_override_gib: float | None = None) -> dict[str, Any]:
     """Lookup hardware physics spec for a GPU SKU string (exact or substring match)."""
     sku = str(gpu_sku or "NVIDIA-H100-80GB").strip()
@@ -236,13 +269,18 @@ def resolve_gpu_spec(gpu_sku: str, vram_override_gib: float | None = None) -> di
     else:
         up = sku.upper()
         matched = None
-        for key, val in GPU_HARDWARE_SPECS.items():
-            token = key.split("-")[1]  # e.g. H200, H100, A100, L40S, L4, RTX, A10G, T4
-            if token in up:
-                if token == "A100" and "40" in up and "40" not in key:
-                    continue
-                matched = val
-                break
+        if "6000" in up and ("BLACKWELL" in up or "PRO" in up):
+            matched = GPU_HARDWARE_SPECS["NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition"]
+        elif "V100" in up:
+            matched = GPU_HARDWARE_SPECS["Tesla-V100-SXM2-32GB"]
+        else:
+            for key, val in GPU_HARDWARE_SPECS.items():
+                token = key.split("-")[1]  # e.g. H200, H100, A100, L40S, L4, RTX, A10G, T4
+                if token in up:
+                    if token == "A100" and "40" in up and "40" not in key:
+                        continue
+                    matched = val
+                    break
         spec = dict(
             matched
             if matched is not None
@@ -538,6 +576,8 @@ def _score_candidate(
     topology_affinity_score: float | None = None,
     inter_node_rdma: bool = False,
     inter_node_gbps: float = 0.0,
+    gpu_count: int = 1,
+    fp8_emulated: bool = False,
 ) -> tuple[float, dict[str, float]]:
     weights = _OBJECTIVE_WEIGHTS.get(objective, _OBJECTIVE_WEIGHTS["balanced"])
     req_vram = max(1.0, float(profile["required_vram_gib"]))
@@ -620,6 +660,10 @@ def _score_candidate(
         "cost_efficiency": round(cost_score, 1),
     }
     total = sum(breakdown[k] * weights[k] for k in weights)
+    if gpu_count == 1 and not is_mig and objective in {"balanced", "min_fragmentation", "min_cost"}:
+        total = min(100.0, total + 5.0)
+    if fp8_emulated:
+        total = max(5.0, total - 28.0)
     return round(total, 2), breakdown
 
 
@@ -631,6 +675,30 @@ class SmartGpuAllocatorManager:
         self._store: PlatformStateStore = (
             state_store if state_store is not None else MemoryStateStore()
         )
+
+    @staticmethod
+    def _norm_cid(cluster_id: str | None) -> str:
+        raw = str(cluster_id or "").strip()
+        if raw in {"", "in-cluster", "in-cluster-local", "kube-gpu-cloud"}:
+            return "in-cluster-local"
+        return raw
+
+    def _active_claimed_slots(
+        self, tenant_id: str, cluster_id: str | None
+    ) -> dict[tuple[str, int], dict[str, Any]]:
+        """Authoritative map of (node, gpu_index) -> Active AllocationRecord from persisted store."""
+        norm_cid = self._norm_cid(cluster_id)
+        claimed: dict[tuple[str, int], dict[str, Any]] = {}
+        for rec in self._store.list(_NS_SMART_ALLOCATIONS, tenant_id=tenant_id):
+            if str(rec.get("status", "")).lower() != "active":
+                continue
+            if self._norm_cid(rec.get("cluster_id")) != norm_cid:
+                continue
+            for p in list(rec.get("placements") or []):
+                n_name = str(p.get("node") or rec.get("node") or "")
+                if n_name:
+                    claimed[(n_name, int(p.get("gpu_index", 0)))] = rec
+        return claimed
 
     def match(
         self,
@@ -655,21 +723,19 @@ class SmartGpuAllocatorManager:
         objective: str = "balanced",
         preferred_sku: str | None = None,
         allowed_skus: list[str] | None = None,
+        max_gpus_per_job: int | None = None,
         cluster_id: str | None = None,
         cluster_registry_manager=None,
         override_nodes: list[dict[str, Any]] | None = None,
     ) -> dict[str, Any]:
-        obj = str(objective or "balanced").strip().lower()
+        raw_obj = str(objective or "balanced").strip().lower()
+        obj = _OBJECTIVE_ALIASES.get(raw_obj, raw_obj)
         if obj not in _OBJECTIVE_WEIGHTS:
             raise ValueError(
                 f"objective must be one of: {', '.join(sorted(_OBJECTIVE_WEIGHTS.keys()))}"
             )
 
-        norm_cid = (
-            "in-cluster-local"
-            if str(cluster_id or "").strip() in {"", "in-cluster", "in-cluster-local", "kube-gpu-cloud"}
-            else str(cluster_id).strip()
-        )
+        norm_cid = self._norm_cid(cluster_id)
 
         profile = estimate_workload_requirements(
             workload_type=workload_type,
@@ -718,6 +784,27 @@ class SmartGpuAllocatorManager:
         else:
             raw_nodes = []
             inventory_source = "empty"
+
+        # Overlay authoritative persisted Active allocations so live K8s syncs can NEVER cause double-booking!
+        claimed_slots = {} if override_nodes is not None else self._active_claimed_slots(tenant_id, norm_cid)
+        if claimed_slots:
+            merged_nodes: list[dict[str, Any]] = []
+            for raw_n in raw_nodes:
+                n_copy = dict(raw_n)
+                n_name = str(n_copy.get("node", ""))
+                g_copies: list[dict[str, Any]] = []
+                for idx, raw_g in enumerate(list(n_copy.get("gpus") or [])):
+                    g_copy = dict(raw_g)
+                    g_idx = int(g_copy.get("gpu_index", idx))
+                    slot_rec = claimed_slots.get((n_name, g_idx))
+                    if slot_rec is not None:
+                        g_copy["allocated"] = True
+                        g_copy["pod_name"] = g_copy.get("pod_name") or str(slot_rec.get("pod_name") or "")
+                        g_copy["owner"] = g_copy.get("owner") or str(slot_rec.get("owner") or "")
+                    g_copies.append(g_copy)
+                n_copy["gpus"] = g_copies
+                merged_nodes.append(n_copy)
+            raw_nodes = merged_nodes
 
         req_vram = float(profile["required_vram_gib"])
         req_gpus = int(profile["recommended_gpus"])
@@ -886,14 +973,17 @@ class SmartGpuAllocatorManager:
                 by_sku.setdefault(str(item["gpu_sku"]), []).append(item)
 
             for sku_name, sku_gpus in by_sku.items():
-                # Sort coolest first for best thermal margin
-                sku_gpus.sort(key=lambda x: (float(x["temp_c"]), int(x["gpu_index"])))
+                # Sort by descending VRAM (handling heterogeneous full+MIG nodes like blackwell!), then coolest first
+                sku_gpus.sort(key=lambda x: (-float(x["vram_gib"]), float(x["temp_c"]), int(x["gpu_index"])))
                 spec = sku_gpus[0]["spec"]
-                per_gpu_vram = float(spec["vram_gib"])
-                per_gpu_tf = float(
-                    spec["fp8_tflops"]
-                    if profile["precision"] in {"fp8", "int8", "int4", "awq", "gptq"}
-                    else spec["fp16_tflops"]
+                per_gpu_vram = float(sku_gpus[0]["vram_gib"])
+                wants_fp8 = profile["precision"] in {"fp8", "int8", "int4", "awq", "gptq"}
+                raw_fp8_tf = float(spec.get("fp8_tflops", 0.0))
+                fp8_emulated = bool(wants_fp8 and raw_fp8_tf <= 0.0)
+                per_gpu_tf = (
+                    float(spec["fp16_tflops"]) * 0.45
+                    if fp8_emulated
+                    else (raw_fp8_tf if wants_fp8 else float(spec["fp16_tflops"]))
                 )
                 per_gpu_hbm = float(spec["hbm_gbps"])
                 hourly_uc = float(spec["hourly_microcredits"])
@@ -922,6 +1012,8 @@ class SmartGpuAllocatorManager:
                             hourly_cost_uc=slice_cost,
                             is_mig=True,
                             objective=obj,
+                            gpu_count=1,
+                            fp8_emulated=fp8_emulated,
                         )
                         candidates.append(
                             _build_candidate_dict(
@@ -945,23 +1037,54 @@ class SmartGpuAllocatorManager:
                             )
                         )
 
-                # Candidate 2: Same-node full GPU(s) — compute minimal GPU count on this SKU to fit VRAM
-                if explicit_gpus:
-                    needed_on_sku = max(
-                        int(gpus or 1), int(math.ceil(req_vram / max(1.0, per_gpu_vram * 0.95)))
+                # Candidate 2: Same-node GPU(s) — accurate cumulative VRAM sum (handles heterogeneous full + MIG GPUs!)
+                min_cnt = max(1, int(gpus or 1)) if explicit_gpus else 1
+                cum_vram = 0.0
+                needed_on_sku = 0
+                for idx_s, g_item in enumerate(sku_gpus, start=1):
+                    cum_vram += float(g_item["vram_gib"])
+                    if idx_s >= min_cnt and cum_vram >= req_vram:
+                        needed_on_sku = idx_s
+                        break
+                if needed_on_sku == 0:
+                    est_need = max(min_cnt, int(math.ceil(req_vram / max(1.0, per_gpu_vram * 0.94))))
+                    rejected.append(
+                        {
+                            "node": node_name,
+                            "gpu_index": None,
+                            "gpu_sku": sku_name,
+                            "reason": f"insufficient_same_node_vram_or_gpus(need={est_need},free={len(sku_gpus)},free_vram={round(cum_vram, 1)}GiB,req_vram={req_vram}GiB)",
+                        }
                     )
-                else:
-                    needed_on_sku = max(
-                        1, int(math.ceil(req_vram / max(1.0, per_gpu_vram * 0.94)))
+                    continue
+                if max_gpus_per_job is not None and needed_on_sku > int(max_gpus_per_job):
+                    rejected.append(
+                        {
+                            "node": node_name,
+                            "gpu_index": None,
+                            "gpu_sku": sku_name,
+                            "reason": f"guardrail_max_gpus_per_job(need={needed_on_sku},limit={max_gpus_per_job})",
+                        }
                     )
+                    continue
                 if needed_on_sku <= len(sku_gpus):
+                    # When node has heterogeneous VRAM (e.g. full 95.6G + MIG 23.6G), restrict topology pool to GPUs that satisfy VRAM
+                    eligible_pool = sku_gpus
+                    if len({round(float(x["vram_gib"]), 1) for x in sku_gpus}) > 1:
+                        if needed_on_sku == 1:
+                            fit_singles = [x for x in sku_gpus if float(x["vram_gib"]) >= req_vram]
+                            if fit_singles:
+                                fit_singles.sort(key=lambda x: (float(x["vram_gib"]), float(x["temp_c"]), int(x["gpu_index"])))
+                                eligible_pool = [fit_singles[0]]
+                        else:
+                            eligible_pool = sku_gpus[:needed_on_sku]
                     chosen_list, gang_topo_score, gang_min_link = _select_topology_optimal_gang(
-                        sku_gpus, needed_on_sku, node_topo_matrix
+                        eligible_pool, needed_on_sku, node_topo_matrix
                     )
                     gang_has_nvlink = (
                         gang_min_link.startswith("NV") if needed_on_sku > 1 else True
                     )
-                    tot_vram = per_gpu_vram * needed_on_sku
+                    tot_vram = sum(float(x["vram_gib"]) for x in chosen_list)
                     if tot_vram >= req_vram:
                         avg_t = sum(float(x["temp_c"]) for x in chosen_list) / needed_on_sku
                         tot_cost = hourly_uc * needed_on_sku
@@ -977,6 +1100,8 @@ class SmartGpuAllocatorManager:
                             is_mig=False,
                             objective=obj,
                             topology_affinity_score=gang_topo_score,
+                            gpu_count=needed_on_sku,
+                            fp8_emulated=fp8_emulated,
                         )
                         candidates.append(
                             _build_candidate_dict(
@@ -1007,18 +1132,10 @@ class SmartGpuAllocatorManager:
                                     "disk_pressure": bool(node.get("disk_pressure", False)),
                                     "pcie_roots": sorted({str(x.get("pcie_root")) for x in chosen_list if x.get("pcie_root")}),
                                     "numa_nodes": sorted({int(x["numa_node"]) for x in chosen_list if x.get("numa_node") is not None}),
+                                    "fp8_emulated": fp8_emulated,
                                 },
                             )
                         )
-                else:
-                    rejected.append(
-                        {
-                            "node": node_name,
-                            "gpu_index": None,
-                            "gpu_sku": sku_name,
-                            "reason": f"insufficient_same_node_vram_or_gpus(need={needed_on_sku},free={len(sku_gpus)},req_vram={req_vram}GiB)",
-                        }
-                    )
 
         # Fallback: Multi-node gang across homogeneous SKU if no single node could satisfy VRAM/GPU count
         if not candidates and len(free_gpus_flat) >= 2:
@@ -1028,7 +1145,9 @@ class SmartGpuAllocatorManager:
             for sku_name, items in by_sku_all.items():
                 spec = items[0]["spec"]
                 per_gpu_vram = float(spec["vram_gib"])
-                needed = max(req_gpus, int(math.ceil(req_vram / max(1.0, per_gpu_vram * 0.94))))
+                needed = max(int(gpus or 1) if explicit_gpus else req_gpus, int(math.ceil(req_vram / max(1.0, per_gpu_vram * 0.94))))
+                if max_gpus_per_job is not None and needed > int(max_gpus_per_job):
+                    continue
                 if needed <= len(items):
                     # Prefer RDMA-enabled & highest-speed inter-node fabrics first!
                     chosen_list = sorted(
@@ -1096,6 +1215,8 @@ class SmartGpuAllocatorManager:
             )
         )
         best = candidates[0] if candidates else None
+        if best is not None:
+            profile["recommended_gpus"] = max(int(profile.get("recommended_gpus", 1)), int(best["gpu_count"]))
 
         if best is not None:
             mode_label = (
@@ -1153,6 +1274,7 @@ class SmartGpuAllocatorManager:
         auto_submit: bool = False,
         command: list[str] | None = None,
         override_nodes=None,
+        pre_claim_validator=None,
     ) -> dict[str, Any]:
         best = result.get("best_match")
         if best is None:
@@ -1162,6 +1284,31 @@ class SmartGpuAllocatorManager:
                 **result,
             }
 
+        if pre_claim_validator is not None:
+            viol = pre_claim_validator(best, cluster_id)
+            if viol is not None:
+                return {
+                    "allocated": False,
+                    "error": viol,
+                    "status_code_override": int(viol.get("status_code", 403)),
+                }
+
+        # Belt-and-suspenders atomic double-booking guard against persisted Active allocations
+        target_pairs = {
+            (str(item["node"]), int(item["gpu_index"]))
+            for item in list(best.get("placements") or [])
+        }
+        if override_nodes is None:
+            existing_slots = self._active_claimed_slots(tenant_id, cluster_id)
+            conflicts = [pair for pair in target_pairs if pair in existing_slots]
+            if conflicts:
+                return {
+                    "allocated": False,
+                    "reason": "GpuSlotAlreadyClaimed",
+                    "conflicts": [{"node": n, "gpu_index": i} for n, i in conflicts],
+                    **result,
+                }
+
         alloc_id = f"alloc_{uuid4().hex[:12]}"
         pod_name = f"{workload_name.strip().lower().replace(' ', '-')[:28]}-{alloc_id[-6:]}"
         now_iso = datetime.now(UTC).isoformat()
@@ -1170,10 +1317,6 @@ class SmartGpuAllocatorManager:
         if cluster_monitor_manager is not None and override_nodes is None:
             state = cluster_monitor_manager.get_raw_state(tenant_id, cluster_id=cluster_id)
             nodes = list(state.get("nodes") or [])
-            target_pairs = {
-                (str(item["node"]), int(item["gpu_index"]))
-                for item in list(best.get("placements") or [])
-            }
             for n in nodes:
                 n_name = str(n.get("node", ""))
                 for g in list(n.get("gpus") or []):
@@ -1272,14 +1415,11 @@ class SmartGpuAllocatorManager:
         auto_submit: bool = False,
         command: list[str] | None = None,
         cluster_id: str | None = None,
+        pre_claim_validator=None,
         **match_kwargs: Any,
     ) -> dict[str, Any]:
         """Atomically match, claim live GPU(s) in ClusterMonitorManager, and persist AllocationRecord."""
-        norm_cid = (
-            "in-cluster-local"
-            if str(cluster_id or "").strip() in {"", "in-cluster", "in-cluster-local", "kube-gpu-cloud"}
-            else str(cluster_id).strip()
-        )
+        norm_cid = self._norm_cid(cluster_id)
         with self._lock:
             result = self.match(
                 tenant_id=tenant_id,
@@ -1301,6 +1441,7 @@ class SmartGpuAllocatorManager:
                 auto_submit=auto_submit,
                 command=command,
                 override_nodes=match_kwargs.get("override_nodes"),
+                pre_claim_validator=pre_claim_validator,
             )
 
     def allocate_across_clusters(
@@ -1318,6 +1459,7 @@ class SmartGpuAllocatorManager:
         auto_submit: bool = False,
         command: list[str] | None = None,
         dry_run: bool = False,
+        pre_claim_validator=None,
         **match_kwargs: Any,
     ) -> dict[str, Any]:
         """Atomically evaluate all permitted healthy clusters and claim the global Best-Fit GPU(s)."""
@@ -1400,6 +1542,7 @@ class SmartGpuAllocatorManager:
                 auto_submit=auto_submit,
                 command=command,
                 override_nodes=match_kwargs.get("override_nodes"),
+                pre_claim_validator=pre_claim_validator,
             )
             out["failover_used"] = failover_used
             out["evaluated_clusters"] = evaluated
@@ -1423,20 +1566,27 @@ class SmartGpuAllocatorManager:
                 return rec
 
             alloc_cid = str(rec.get("cluster_id") or "in-cluster-local")
+            placements = list(rec.get("placements") or [])
+            # Persist Released status FIRST so ingest_snapshot() does not re-overlay this released allocation!
+            rec["status"] = "Released"
+            rec["released_at"] = datetime.now(UTC).isoformat()
+            rec["freed_live_gpus"] = len(placements)
+            self._store.put(_NS_SMART_ALLOCATIONS, allocation_id, rec, tenant_id=tenant_id)
+
             freed_live = 0
             if cluster_monitor_manager is not None:
                 state = cluster_monitor_manager.get_raw_state(tenant_id, cluster_id=alloc_cid)
                 nodes = list(state.get("nodes") or [])
                 target_pairs = {
                     (str(item["node"]), int(item["gpu_index"]))
-                    for item in list(rec.get("placements") or [])
+                    for item in placements
                 }
                 pod_name = str(rec.get("pod_name", ""))
                 for n in nodes:
                     n_name = str(n.get("node", ""))
                     for g in list(n.get("gpus") or []):
                         if (n_name, int(g.get("gpu_index", 0))) in target_pairs and (
-                            not pod_name or g.get("pod_name") == pod_name
+                            not pod_name or not g.get("pod_name") or g.get("pod_name") == pod_name
                         ):
                             g["allocated"] = False
                             g["pod_name"] = ""
@@ -1457,9 +1607,7 @@ class SmartGpuAllocatorManager:
                         metrics_registry=metrics_registry,
                     )
 
-            rec["status"] = "Released"
-            rec["released_at"] = datetime.now(UTC).isoformat()
-            rec["freed_live_gpus"] = freed_live
+            rec["freed_live_gpus"] = max(freed_live, len(placements))
             self._store.put(_NS_SMART_ALLOCATIONS, allocation_id, rec, tenant_id=tenant_id)
             return rec
 
@@ -1582,7 +1730,11 @@ def register_smart_gpu_allocator_routes(
             "required_ram_gib": float(body["required_ram_gib"])
             if body.get("required_ram_gib") is not None
             else None,
-            "gpus": int(body["gpus"]) if body.get("gpus") is not None else None,
+            "gpus": (
+                int(body["gpus"])
+                if body.get("gpus") is not None
+                else (int(body["required_gpus"]) if body.get("required_gpus") is not None else None)
+            ),
             "require_nvlink": bool(body["require_nvlink"])
             if body.get("require_nvlink") is not None
             else None,
@@ -1659,6 +1811,7 @@ def register_smart_gpu_allocator_routes(
         raw_cid = str(body.get("cluster_id") or "").strip()
         gr_mgr = getattr(app.state, "guardrail_profile_manager", None)
         eff_allowed_skus: list[str] | None = None
+        eff_max_gpus_per_job: int | None = None
         if gr_mgr is not None:
             eff_gr = gr_mgr.resolve_effective(
                 tenant_id=tid,
@@ -1670,6 +1823,8 @@ def register_smart_gpu_allocator_routes(
                 skus_list = list(eff_gr["guardrail"].get("allowed_skus") or [])
                 if skus_list:
                     eff_allowed_skus = skus_list
+                if eff_gr["guardrail"].get("max_gpus_per_job") is not None:
+                    eff_max_gpus_per_job = int(eff_gr["guardrail"]["max_gpus_per_job"])
         try:
             if raw_cid.lower() == "auto":
                 eligible = _collect_eligible_clusters(tid, owner, action="read")
@@ -1691,6 +1846,7 @@ def register_smart_gpu_allocator_routes(
                     cluster_monitor_manager=getattr(app.state, "cluster_monitor_manager", None),
                     cluster_registry_manager=getattr(app.state, "cluster_registry", None),
                     allowed_skus=eff_allowed_skus,
+                    max_gpus_per_job=eff_max_gpus_per_job,
                     dry_run=True,
                     **_parse_match_kwargs(body),
                 )
@@ -1709,8 +1865,9 @@ def register_smart_gpu_allocator_routes(
                 tenant_id=tid,
                 cluster_monitor_manager=getattr(app.state, "cluster_monitor_manager", None),
                 cluster_registry_manager=getattr(app.state, "cluster_registry", None),
-                cluster_id=raw_cid or "in-cluster-local",
+                cluster_id=raw_cid or _default_cluster_id(tid),
                 allowed_skus=eff_allowed_skus,
+                max_gpus_per_job=eff_max_gpus_per_job,
                 **_parse_match_kwargs(body),
             )
         except ValueError as exc:
@@ -1736,8 +1893,10 @@ def register_smart_gpu_allocator_routes(
         is_auto = raw_cid.lower() == "auto"
         gr_mgr = getattr(app.state, "guardrail_profile_manager", None)
         eff_allowed_skus: list[str] | None = None
+        eff_max_gpus_per_job: int | None = None
+        resolved_team = str(body.get("team") or body.get("team_id") or "").strip()
         if gr_mgr is not None:
-            req_gpus = body.get("required_gpus")
+            req_gpus = body.get("gpus") if body.get("gpus") is not None else body.get("required_gpus")
             pref_sku_val = str(body.get("preferred_sku") or body.get("preferred_gpu_sku") or "") or None
             ok_gr, viol = gr_mgr.check_action(
                 tenant_id=tid,
@@ -1764,10 +1923,39 @@ def register_smart_gpu_allocator_routes(
                 user_account_manager=getattr(app.state, "user_account_manager", None),
                 team_budget_cap_manager=getattr(app.state, "team_budget_cap_manager", None),
             )
+            if not resolved_team or resolved_team == "default":
+                resolved_team = str(eff_gr.get("team_id") or "default")
             if not eff_gr.get("is_admin") and eff_gr.get("guardrail"):
                 skus_list = list(eff_gr["guardrail"].get("allowed_skus") or [])
                 if skus_list:
                     eff_allowed_skus = skus_list
+                if eff_gr["guardrail"].get("max_gpus_per_job") is not None:
+                    eff_max_gpus_per_job = int(eff_gr["guardrail"]["max_gpus_per_job"])
+
+        def _pre_claim_guardrail_check(best_cand: dict[str, Any], win_cid: str) -> dict[str, Any] | None:
+            if gr_mgr is None:
+                return None
+            dur_h = max(0.25, float(body.get("duration_hours", 1.0)))
+            est_uc = int(
+                body.get("estimated_microcredits")
+                or round(float(best_cand.get("estimated_hourly_microcredits") or 0) * dur_h)
+            )
+            ok_post, viol_post = gr_mgr.check_action(
+                tenant_id=tid,
+                owner_id=owner,
+                user_account_manager=getattr(app.state, "user_account_manager", None),
+                team_budget_cap_manager=getattr(app.state, "team_budget_cap_manager", None),
+                smart_allocator_manager=mgr,
+                scheduling_policy_engine=getattr(app.state, "scheduler_engine", None),
+                gpus=int(best_cand.get("gpu_count") or 1),
+                gpu_sku=str(best_cand.get("gpu_sku") or "") or None,
+                duration_hours=dur_h,
+                cluster_id=win_cid,
+                cluster_action="submit",
+                estimated_microcredits=est_uc,
+            )
+            return None if ok_post else viol_post
+
         try:
             if is_auto:
                 eligible = _collect_eligible_clusters(tid, owner, action="submit")
@@ -1791,10 +1979,12 @@ def register_smart_gpu_allocator_routes(
                     quick_run_manager=getattr(app.state, "quick_run_manager", None),
                     metrics_registry=metrics_registry,
                     workload_name=str(body.get("workload_name", "smart-gpu-job")),
-                    team=str(body.get("team", "")),
+                    team=resolved_team or "default",
                     auto_submit=bool(body.get("auto_submit", False)),
                     command=body.get("command"),
                     allowed_skus=eff_allowed_skus,
+                    max_gpus_per_job=eff_max_gpus_per_job,
+                    pre_claim_validator=_pre_claim_guardrail_check,
                     **_parse_match_kwargs(body),
                 )
             else:
@@ -1806,13 +1996,18 @@ def register_smart_gpu_allocator_routes(
                     quick_run_manager=getattr(app.state, "quick_run_manager", None),
                     metrics_registry=metrics_registry,
                     workload_name=str(body.get("workload_name", "smart-gpu-job")),
-                    team=str(body.get("team", "")),
+                    team=resolved_team or "default",
                     auto_submit=bool(body.get("auto_submit", False)),
                     command=body.get("command"),
                     cluster_id=raw_cid or _default_cluster_id(tid),
                     allowed_skus=eff_allowed_skus,
+                    max_gpus_per_job=eff_max_gpus_per_job,
+                    pre_claim_validator=_pre_claim_guardrail_check,
                     **_parse_match_kwargs(body),
                 )
+            if not out.get("allocated") and out.get("error") and out.get("status_code_override"):
+                sc_ov = int(out.pop("status_code_override"))
+                return JSONResponse(out, status_code=sc_ov)
             if (
                 not out.get("allocated")
                 and eff_allowed_skus

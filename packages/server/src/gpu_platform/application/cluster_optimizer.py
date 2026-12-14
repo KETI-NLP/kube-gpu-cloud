@@ -348,7 +348,7 @@ def register_cluster_optimizer_routes(
 
     @app.post("/api/v1/optimizer/defrag-plan", include_in_schema=False)
     async def defrag_plan_route(request: Request, authorization: str | None = Header(default=None)):
-        authenticate_actor_or_api_key(
+        tid, _owner = authenticate_actor_or_api_key(
             uow_factory,
             run,
             token_parser,
@@ -358,8 +358,45 @@ def register_cluster_optimizer_routes(
         )
         try:
             body = await request.json()
+            nodes = list(body.get("nodes") or [])
+            if not nodes:
+                cm = getattr(app.state, "cluster_monitor_manager", None)
+                reg = getattr(app.state, "cluster_registry", None)
+                cids = [str(body["cluster_id"])] if body.get("cluster_id") else (
+                    [str(c["id"]) for c in reg.list_clusters(tid)]
+                    if (reg is not None and hasattr(reg, "list_clusters"))
+                    else []
+                )
+                if not cids and cm is not None and hasattr(cm, "list_ingested_cluster_ids"):
+                    cids = list(cm.list_ingested_cluster_ids(tid))
+                if not cids:
+                    cids = ["in-cluster-local"]
+                if cm is not None:
+                    for cid_item in cids:
+                        for n in list(cm.get_raw_state(tid, cluster_id=cid_item).get("nodes") or []):
+                            glist = list(n.get("gpus") or [])
+                            if not glist:
+                                continue
+                            used = sum(1 for g in glist if bool(g.get("allocated", False)))
+                            jobs_on_node = [
+                                {
+                                    "job_id": str(g.get("pod_name") or f"gpu-{g.get('gpu_index', 0)}"),
+                                    "gpus": 1,
+                                    "preemptible": True,
+                                }
+                                for g in glist
+                                if bool(g.get("allocated", False))
+                            ]
+                            nodes.append(
+                                {
+                                    "node": str(n.get("node", "node")),
+                                    "total_gpus": len(glist),
+                                    "free_gpus": max(0, len(glist) - used),
+                                    "jobs": jobs_on_node,
+                                }
+                            )
             plan = compute_defrag_plan(
-                list(body.get("nodes") or []),
+                nodes,
                 target_gang_gpus=int(body.get("target_gang_gpus", 4)),
             )
         except (KeyError, ValueError, TypeError) as exc:

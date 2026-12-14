@@ -871,8 +871,15 @@ def poll_remote_cluster_topology(conn: dict[str, Any], *, timeout: float = 3.5) 
                 ip = str(addr.get("address") or "")
                 break
         node_info = status_obj.get("nodeInfo") or {}
+        alloc_obj = status_obj.get("allocatable") or {}
         cpu_cap = max(0.0, _parse_k8s_cpu_cores(cap.get("cpu")))
         ram_cap = round(max(0.0, _parse_k8s_mem_gib(cap.get("memory"))), 1)
+        ephem_cap_gib = round(max(0.0, _parse_k8s_mem_gib(cap.get("ephemeral-storage"))), 1)
+        ephem_alloc_gib = round(max(0.0, _parse_k8s_mem_gib(alloc_obj.get("ephemeral-storage"))), 1)
+        st_total_gib = ephem_cap_gib or ephem_alloc_gib
+        st_avail_gib = ephem_alloc_gib or ephem_cap_gib
+        has_disk_pressure = conds.get("DiskPressure") == "True"
+        st_sched_gib = 0.0 if has_disk_pressure else st_avail_gib
         m_usage = metrics_by_node.get(nname) or {}
         cpu_used = _parse_k8s_cpu_cores(m_usage.get("cpu"))
         ram_used = _parse_k8s_mem_gib(m_usage.get("memory"))
@@ -891,7 +898,10 @@ def poll_remote_cluster_topology(conn: dict[str, Any], *, timeout: float = 3.5) 
                 "cpu_util_pct": cpu_pct,
                 "ram_gib": ram_cap,
                 "ram_util_pct": ram_pct,
-                "disk_pressure": conds.get("DiskPressure") == "True",
+                "storage_total_gib": st_total_gib,
+                "storage_available_gib": st_avail_gib,
+                "storage_schedulable_gib": st_sched_gib,
+                "disk_pressure": has_disk_pressure,
                 "gpus": n_gpus,
                 "running_pods": pods_by_node.get(nname, [])[:12],
                 "interconnect": {

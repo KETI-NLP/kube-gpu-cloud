@@ -1329,13 +1329,34 @@ def register_scheduling_policy_routes(
                 est_uc = max(1, int(round(max(1, req_gpus) * (max(1.0, req_minutes) / 60.0) * hr_rate)))
             else:
                 est_uc = raw_est_uc
-            req_priority = (
-                "urgent"
+            raw_priority = (
+                "high"
                 if bool(body.get("expedite", False))
-                else str(body.get("priority_tier", "normal"))
+                else str(body.get("priority_tier", "normal")).strip().lower()
             )
+            priority_aliases = {
+                "urgent": "high",
+                "preemptible": "spot",
+                "low": "spot",
+                "critical": "emergency",
+            }
+            req_priority = priority_aliases.get(raw_priority, raw_priority)
+            req_cid = str(body.get("cluster_id") or "").strip()
+            if not req_cid or req_cid.lower() == "auto":
+                reg = getattr(app.state, "cluster_registry", None)
+                d_cls = reg.get_default_cluster(tid) if (reg is not None and hasattr(reg, "get_default_cluster")) else None
+                req_cid = str(d_cls["id"]) if (d_cls and d_cls.get("id")) else "in-cluster-local"
+            resolved_team_id = str(body.get("team_id") or "").strip()
             gr_mgr = getattr(app.state, "guardrail_profile_manager", None)
             if gr_mgr is not None:
+                if not resolved_team_id or resolved_team_id == "default":
+                    eff_gr = gr_mgr.resolve_effective(
+                        tenant_id=tid,
+                        owner_id=owner,
+                        user_account_manager=getattr(app.state, "user_account_manager", None),
+                        team_budget_cap_manager=getattr(app.state, "team_budget_cap_manager", None),
+                    )
+                    resolved_team_id = str(eff_gr.get("team_id") or "default")
                 ok_gr, viol = gr_mgr.check_action(
                     tenant_id=tid,
                     owner_id=owner,
@@ -1347,7 +1368,7 @@ def register_scheduling_policy_routes(
                     gpu_sku=str(body.get("gpu_sku") or "") or None,
                     duration_hours=req_minutes / 60.0,
                     priority_tier=req_priority,
-                    cluster_id=str(body.get("cluster_id") or "").strip() or "in-cluster-local",
+                    cluster_id=req_cid,
                     cluster_action="submit",
                     estimated_microcredits=est_uc,
                 )
@@ -1361,7 +1382,7 @@ def register_scheduling_policy_routes(
                 owner_id=owner,
                 name=str(body["name"]),
                 project_id=str(body.get("project_id", "default")),
-                team_id=str(body.get("team_id", "default")),
+                team_id=resolved_team_id or "default",
                 gpus=req_gpus,
                 cpus=int(body.get("cpus", 4)),
                 memory_gib=float(body.get("memory_gib", 32.0)),
@@ -1374,10 +1395,10 @@ def register_scheduling_policy_routes(
                 partition=body.get("partition"),
                 caller_groups=body.get("caller_groups"),
                 deadline_at=body.get("deadline_at"),
-                workload_profile=str(body.get("workload_profile", "llm_bf16")),
+                workload_profile=str(body.get("workload_profile") or ("llm_fp16" if "V100" in req_sku.upper() else "llm_bf16")),
                 attained_gpu_minutes=float(body.get("attained_gpu_minutes", 0.0)),
                 is_borrowed_quota=bool(body.get("is_borrowed_quota", False)),
-                cluster_id=str(body.get("cluster_id") or "").strip() or "in-cluster-local",
+                cluster_id=req_cid,
                 replay_manifest=body.get("replay_manifest"),
             )
             if gr_mgr is not None and est_uc > 0:
@@ -1529,7 +1550,7 @@ def register_scheduling_policy_routes(
     @app.get("/api/v1/scheduler/jobs/{job_id}/explain", include_in_schema=False)
     def explain_sched_job(
         job_id: str,
-        cluster_free_gpus: int = Query(default=0, ge=0),
+        cluster_free_gpus: int | None = Query(default=None, ge=0),
         authorization: str | None = Header(default=None),
     ):
         tid, _owner = authenticate_actor_or_api_key(
@@ -1540,8 +1561,17 @@ def register_scheduling_policy_routes(
             api_key_store=getattr(app.state, "api_key_store", None),
             required_scope="monitoring:read",
         )
+        eff_free = cluster_free_gpus
+        if eff_free is None:
+            eff_free = 0
+            cm = getattr(app.state, "cluster_monitor_manager", None)
+            if cm is not None:
+                job_obj = eng._store.get(_NS_JOBS, job_id)
+                j_cid = str(job_obj.get("cluster_id") or "") if isinstance(job_obj, dict) else ""
+                ov = cm.overview(tid, cluster_id=j_cid or None)
+                eff_free = int(ov.get("free_gpus", 0) or 0)
         try:
-            res = eng.explain_job(job_id, tenant_id=tid, cluster_free_gpus=cluster_free_gpus)
+            res = eng.explain_job(job_id, tenant_id=tid, cluster_free_gpus=eff_free)
         except KeyError:
             return JSONResponse(
                 {"error": {"code": "NotFound", "message": "Job not found"}}, status_code=404
@@ -1785,9 +1815,44 @@ def register_scheduling_policy_routes(
                 body.get("algorithms") or ["fifo", "priority", "easy_backfill", "tiresias_las"]
             )
             nodes = list(body.get("cluster_nodes") or [])
+            if not nodes and body.get("cluster_gpus"):
+                nodes = [{"node": "sim-cluster-0", "total_gpus": int(body["cluster_gpus"])}]
+            if not nodes:
+                cm = getattr(app.state, "cluster_monitor_manager", None)
+                reg = getattr(app.state, "cluster_registry", None)
+                cids = [str(body["cluster_id"])] if body.get("cluster_id") else (
+                    [str(c["id"]) for c in reg.list_clusters(tid)]
+                    if (reg is not None and hasattr(reg, "list_clusters"))
+                    else []
+                )
+                if not cids and cm is not None and hasattr(cm, "list_ingested_cluster_ids"):
+                    cids = list(cm.list_ingested_cluster_ids(tid))
+                if not cids:
+                    cids = ["in-cluster-local"]
+                if cm is not None:
+                    for cid_item in cids:
+                        for n in list(cm.get_raw_state(tid, cluster_id=cid_item).get("nodes") or []):
+                            glist = list(n.get("gpus") or [])
+                            if glist:
+                                nodes.append(
+                                    {
+                                        "node": f"{cid_item}:{n['node']}",
+                                        "total_gpus": len(glist),
+                                        "free_gpus": sum(1 for g in glist if not bool(g.get("allocated", False))),
+                                    }
+                                )
             if not nodes:
                 raise ValueError("cluster_nodes list is required")
-            res = eng.simulate_policies(tid, algorithms=algs, cluster_nodes=nodes)
+            # Normalize shorthand {"name": ..., "gpus": N} entries into {"node": ..., "total_gpus": N}
+            norm_nodes = []
+            for n in nodes:
+                nd = dict(n)
+                if "node" not in nd and "name" in nd:
+                    nd["node"] = nd["name"]
+                if "total_gpus" not in nd and "gpus" in nd:
+                    nd["total_gpus"] = int(nd["gpus"])
+                norm_nodes.append(nd)
+            res = eng.simulate_policies(tid, algorithms=algs, cluster_nodes=norm_nodes)
         except (KeyError, ValueError, TypeError) as exc:
             return JSONResponse(
                 {"error": {"code": "InvalidInput", "message": str(exc)}}, status_code=422

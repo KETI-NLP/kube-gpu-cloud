@@ -681,26 +681,27 @@ def register_fleet_packing_and_convenience_routes(
     async def find_calendar_slots_route(
         request: Request, authorization: str | None = Header(default=None)
     ):
+        body = await request.json()
+        want_book = bool(body.get("auto_book", False))
         tid, owner = authenticate_actor_or_api_key(
             uow_factory,
             run,
             token_parser,
             authorization,
             api_key_store=getattr(app.state, "api_key_store", None),
-            required_scope="calendar:book",
+            required_scope="calendar:book" if want_book else "monitoring:read",
         )
-        body = await request.json()
         cal = app.state.calendar_manager
         res = find_smart_calendar_slots(
             calendar_manager=cal,
             tenant_id=tid,
             gpu_sku=str(body.get("gpu_sku", "NVIDIA-H100-80GB")),
-            gpu_count=int(body.get("gpu_count", 4)),
+            gpu_count=int(body.get("gpu_count") if body.get("gpu_count") is not None else body.get("gpus", 4)),
             duration_hours=int(body.get("duration_hours", 4)),
             lookahead_days=int(body.get("lookahead_days", 3)),
             top_k=int(body.get("top_k", 3)),
         )
-        if bool(body.get("auto_book", False)) and res["recommended_slots"]:
+        if want_book and res["recommended_slots"]:
             slot = res["recommended_slots"][0]
             booked, _avail = cal.book(
                 tenant_id=tid,

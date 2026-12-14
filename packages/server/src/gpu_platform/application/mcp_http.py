@@ -23,7 +23,7 @@ from fastapi.responses import JSONResponse, Response
 from gpu_platform.application.org_teams import authenticate_actor_or_api_key
 
 MCP_PROTOCOL_VERSION = "2025-03-26"
-MCP_SERVER_VERSION = "4.17.0"
+MCP_SERVER_VERSION = "4.18.0"
 
 MCP_AGENT_INSTRUCTIONS = (
     "You are connected to Kube GPU Cloud, an enterprise Kubernetes GPU platform. "
@@ -129,6 +129,11 @@ MCP_TOOLS: list[dict[str, Any]] = [
         "inputSchema": {
             "type": "object",
             "properties": {
+                "cluster_id": {
+                    "type": "string",
+                    "default": "auto",
+                    "description": "Target cluster ID or 'auto' to rank across all permitted healthy clusters.",
+                },
                 "workload_type": {
                     "type": "string",
                     "default": "inference",
@@ -138,11 +143,11 @@ MCP_TOOLS: list[dict[str, Any]] = [
                 "precision": {"type": "string", "default": "bf16", "description": "bf16 | fp16 | fp8 | int4 | fp32"},
                 "required_vram_gib": {"type": "number", "description": "Optional explicit VRAM requirement in GiB"},
                 "required_storage_gib": {"type": "number", "description": "Optional explicit disk/dataset/checkpoint storage in GiB"},
-                "required_gpus": {"type": "integer", "description": "Optional explicit GPU count"},
+                "required_gpus": {"type": "integer", "description": "Optional explicit minimum GPU count (hard floor)"},
                 "objective": {
                     "type": "string",
                     "default": "balanced",
-                    "description": "balanced | min_cost | max_perf | green | pack_mig",
+                    "description": "balanced | min_cost | max_performance | min_fragmentation (aliases: max_perf, pack_mig, green)",
                 },
             },
         },
@@ -160,7 +165,7 @@ MCP_TOOLS: list[dict[str, Any]] = [
             "type": "object",
             "properties": {
                 "workload_name": {"type": "string", "default": "agent-job", "description": "Human-readable workload label"},
-                "cluster_id": {"type": "string", "description": "Optional target cluster ID (default: in-cluster-local). Subject to per-cluster RBAC."},
+                "cluster_id": {"type": "string", "default": "auto", "description": "Target cluster ID or 'auto' to pick the optimal permitted healthy cluster (subject to per-cluster RBAC)."},
                 "workload_type": {
                     "type": "string",
                     "default": "inference",
@@ -170,8 +175,12 @@ MCP_TOOLS: list[dict[str, Any]] = [
                 "precision": {"type": "string", "default": "bf16"},
                 "required_vram_gib": {"type": "number"},
                 "required_storage_gib": {"type": "number"},
-                "required_gpus": {"type": "integer"},
-                "objective": {"type": "string", "default": "balanced"},
+                "required_gpus": {"type": "integer", "description": "Optional explicit minimum GPU count (hard floor)"},
+                "objective": {
+                    "type": "string",
+                    "default": "balanced",
+                    "description": "balanced | min_cost | max_performance | min_fragmentation (aliases: max_perf, pack_mig, green)",
+                },
                 "auto_submit": {"type": "boolean", "default": False, "description": "If true, also submit a quick-run job on the claimed GPU"},
             },
         },
@@ -200,10 +209,10 @@ MCP_TOOLS: list[dict[str, Any]] = [
             "type": "object",
             "properties": {
                 "name": {"type": "string", "description": "Job name"},
-                "cluster_id": {"type": "string", "description": "Optional target cluster ID (default: in-cluster-local). Subject to per-cluster RBAC."},
+                "cluster_id": {"type": "string", "description": "Optional target cluster ID (defaults to tenant default cluster). Subject to per-cluster RBAC."},
                 "gpus": {"type": "integer", "default": 1},
                 "gpu_sku": {"type": "string", "default": "NVIDIA-GB10"},
-                "priority_tier": {"type": "string", "default": "normal", "description": "normal | urgent | preemptible"},
+                "priority_tier": {"type": "string", "default": "normal", "description": "emergency | high | normal | spot (aliases: urgent -> high, preemptible -> spot)"},
                 "estimated_minutes": {"type": "number", "default": 60},
                 "team_id": {"type": "string", "default": "default"},
             },
@@ -346,12 +355,18 @@ MCP_TOOLS: list[dict[str, Any]] = [
     },
     {
         "name": "gpu_scheduler_simulate",
-        "description": "Run a non-destructive What-If simulation comparing all 10 scheduling algorithms (FIFO, DRF, EASY Backfill, Tiresias, EDF, Gavel, etc.).",
+        "description": "Run a non-destructive What-If simulation comparing scheduling algorithms (fifo, priority, easy_backfill, tiresias_las, drf, edf, gavel) across live or custom cluster_nodes.",
         "inputSchema": {
             "type": "object",
             "properties": {
-                "cluster_gpus": {"type": "integer", "default": 8},
-                "jobs": {"type": "array", "items": {"type": "object"}},
+                "cluster_id": {"type": "string", "description": "Optional cluster ID to auto-populate live nodes"},
+                "cluster_nodes": {
+                    "type": "array",
+                    "items": {"type": "object"},
+                    "description": "Optional list of {node, total_gpus} (defaults to live cluster fleet)",
+                },
+                "cluster_gpus": {"type": "integer", "description": "Optional shorthand total GPUs for synthetic simulation"},
+                "algorithms": {"type": "array", "items": {"type": "string"}},
             },
         },
     },
@@ -691,7 +706,7 @@ async def _dispatch_tool_in_process(
         if name == "gpu_diagnose_bottleneck":
             return await _req("POST", "/api/v1/telemetry/diagnose-bottleneck", args)
         if name == "gpu_defrag_plan":
-            return await _req("POST", "/api/v1/cluster/defrag/plan", args)
+            return await _req("POST", "/api/v1/optimizer/defrag-plan", args)
         if name == "gpu_eval_tool_guardrail":
             return await _req("POST", "/api/v1/guardrails/tools/evaluate", args)
         if name == "gpu_run_model_eval":
@@ -854,15 +869,27 @@ def register_mcp_http_routes(app, uow_factory, run, token_parser) -> None:
             gr_mgr = getattr(app.state, "guardrail_profile_manager", None)
             if gr_mgr is not None:
                 mcp_cid = str(targs.get("cluster_id") or "").strip() or None
+                mcp_is_auto = (mcp_cid or "").lower() == "auto"
                 mcp_submit_tools = {"gpu_smart_allocate_gpu", "gpu_submit_scheduler_job", "gpu_k8s_apply_manifest"}
                 mcp_c_action = "submit" if tname in mcp_submit_tools else "read"
+                # For cluster_id="auto" or smart allocator auto-routing, defer per-cluster RBAC to the allocator's eligible cluster filter
+                if mcp_is_auto:
+                    eff_check_cid = None
+                elif mcp_cid is not None:
+                    eff_check_cid = mcp_cid
+                elif tname in mcp_submit_tools:
+                    reg = getattr(app.state, "cluster_registry", None)
+                    d_cls = reg.get_default_cluster(tid) if (reg is not None and hasattr(reg, "get_default_cluster")) else None
+                    eff_check_cid = str(d_cls["id"]) if (d_cls and d_cls.get("id")) else "in-cluster-local"
+                else:
+                    eff_check_cid = None
                 ok_gr, viol = gr_mgr.check_action(
                     tenant_id=tid,
                     owner_id=owner,
                     user_account_manager=getattr(app.state, "user_account_manager", None),
                     team_budget_cap_manager=getattr(app.state, "team_budget_cap_manager", None),
                     mcp_tool=tname,
-                    cluster_id=mcp_cid if mcp_cid is not None else ("in-cluster-local" if tname in mcp_submit_tools else None),
+                    cluster_id=eff_check_cid,
                     cluster_action=mcp_c_action,
                 )
                 if not ok_gr and viol is not None:

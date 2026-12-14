@@ -64,7 +64,7 @@ def test_v100_sxm2_cube_mesh_and_blackwell_dra_pcie_topology():
 
 def test_v417_clean_topology_ui_markers_and_version(h):
     client, _ = _setup_app(h, "v417-topo-ui-secret-32bytes-00001")
-    assert client.get("/version").json()["version"] == "4.17.0"
+    assert client.get("/version").json()["version"] == "4.18.0"
     html = client.get("/ui").text
     assert 'mode === "nvlink_cube_mesh"' in html
     assert "NV2 100G (Quad) · NV1 50G (Cross)" in html
