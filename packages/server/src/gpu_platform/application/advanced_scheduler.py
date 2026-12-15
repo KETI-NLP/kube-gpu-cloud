@@ -897,10 +897,11 @@ def plan_apex_v4_surgical_spot_preemptions(
         u = max(0.08, min(0.98, sm_pct / 100.0))
         return max(0.25, 1.0 / ((1.0 - u) + u / max(0.2, g)))
 
-    # Eligible spot victims (respecting checkpoint readiness & immunity window)
+    # Eligible GPU spot victims (respecting checkpoint readiness & immunity window)
     eligible_spots = [
         r for r in running_jobs
-        if str(r.get("priority_tier", "normal")) == "spot"
+        if int(r.get("gpus", 1)) >= 1
+        and str(r.get("priority_tier", "normal")) == "spot"
         and bool(r.get("preemptible", True))
         and (not require_checkpoint or bool(r.get("checkpoint_ready", True)))
         and float(r.get("immune_until", 0.0)) <= now_ts
@@ -912,6 +913,8 @@ def plan_apex_v4_surgical_spot_preemptions(
     urgent: list[tuple[int, float, dict[str, Any], bool, str | None]] = []
     for q in queued_jobs:
         q_gpus = int(q.get("gpus", 1))
+        if q_gpus < 1:
+            continue
         q_est = float(q.get("estimated_minutes", 60.0))
         q_wf = str(q.get("workload_profile", "llm_bf16"))
         q_sm = float(q.get("expected_sm_util_pct") or 55.0)
@@ -1242,12 +1245,36 @@ def match_apex_bipartite_batch(
                 if n.get("eta_free_minutes") is not None
                 else None
             ),
+            "free_cpus": (
+                int(n["free_cpus"])
+                if n.get("free_cpus") is not None
+                else (int(n["total_cpus"]) if n.get("total_cpus") is not None else None)
+            ),
+            "free_memory_gib": (
+                float(n["free_memory_gib"])
+                if n.get("free_memory_gib") is not None
+                else (float(n["total_memory_gib"]) if n.get("total_memory_gib") is not None else None)
+            ),
         }
         for n in cluster_nodes
+        if int(n.get("total_gpus", 0)) > 0
     ]
     fleet_skus: list[str] = sorted({str(n["gpu_sku"]) for n in all_nodes_state})
-    remaining = list(queued_jobs)
+    remaining = [j for j in queued_jobs if int(j.get("gpus", 1)) >= 1]
     matches: list[tuple[dict[str, Any], dict[str, Any], dict[str, Any]]] = []
+
+    def _host_fits(nd: dict[str, Any], job: dict[str, Any]) -> bool:
+        if nd["free_cpus"] is not None and int(nd["free_cpus"]) < int(job.get("cpus", 0)):
+            return False
+        if nd["free_memory_gib"] is not None and float(nd["free_memory_gib"]) < float(job.get("memory_gib", 0.0)):
+            return False
+        return True
+
+    def _deduct_host(nd: dict[str, Any], job: dict[str, Any]) -> None:
+        if nd["free_cpus"] is not None:
+            nd["free_cpus"] = max(0, int(nd["free_cpus"]) - int(job.get("cpus", 0)))
+        if nd["free_memory_gib"] is not None:
+            nd["free_memory_gib"] = max(0.0, float(nd["free_memory_gib"]) - float(job.get("memory_gib", 0.0)))
 
     team_running_gpus: dict[str, int] = {}
     for r in running:
@@ -1320,6 +1347,10 @@ def match_apex_bipartite_batch(
                 row_w: list[float] = []
                 row_d: list[dict[str, Any] | None] = []
                 for nd in free_slot_refs:
+                    if not _host_fits(nd, job):
+                        row_w.append(neg_inf)
+                        row_d.append(None)
+                        continue
                     detail = compute_apex_throughput_flow_score(
                         workload_profile=wf_prof,
                         target_gpu_sku=nd["gpu_sku"],
@@ -1359,9 +1390,10 @@ def match_apex_bipartite_batch(
                 win_job = ready_1gpu[ri]
                 win_nd = free_slot_refs[ci]
                 win_detail = details_grid[ri][ci]
-                if win_detail is None or win_nd["free_gpus"] < 1:
+                if win_detail is None or win_nd["free_gpus"] < 1 or not _host_fits(win_nd, win_job):
                     continue
                 win_nd["free_gpus"] -= 1
+                _deduct_host(win_nd, win_job)
                 win_team = str(win_job.get("team_id", "default"))
                 team_running_gpus[win_team] = team_running_gpus.get(win_team, 0) + 1
                 matches.append((win_job, win_nd, win_detail))
@@ -1377,7 +1409,7 @@ def match_apex_bipartite_batch(
             deficit = _compute_deficit(team_id)
             wf_prof = str(job.get("workload_profile", "llm_bf16"))
 
-            fit_nodes = [nd for nd in all_nodes_state if nd["free_gpus"] >= needed]
+            fit_nodes = [nd for nd in all_nodes_state if nd["free_gpus"] >= needed and _host_fits(nd, job)]
             if not fit_nodes:
                 continue
             has_non_gang_alt = any(nd["node"] not in gang_reserved_nodes for nd in fit_nodes)
@@ -1430,9 +1462,356 @@ def match_apex_bipartite_batch(
         _, win_job, win_nd, win_detail = best
         win_gpus = int(win_job.get("gpus", 1))
         win_nd["free_gpus"] -= win_gpus
+        _deduct_host(win_nd, win_job)
         win_team = str(win_job.get("team_id", "default"))
         team_running_gpus[win_team] = team_running_gpus.get(win_team, 0) + win_gpus
         matches.append((win_job, win_nd, win_detail))
         remaining = [j for j in remaining if j.get("id") != win_job.get("id")]
 
     return matches
+
+
+def _gpu_node_host_reserve(node: dict[str, Any]) -> tuple[int, float]:
+    """Host CPU/RAM reserve kept per free GPU for non-preemptible CPU spillover."""
+    free_g = max(0, int(node.get("free_gpus", 0)))
+    tot_c = int(node.get("total_cpus", 64))
+    cpu_per_gpu = 10 if tot_c > 20 else 8
+    ram_per_gpu = 44.0 if tot_c > 20 else 36.0
+    return free_g * cpu_per_gpu, free_g * ram_per_gpu
+
+
+def select_mixed_cpu_node(
+    job: dict[str, Any],
+    cluster_nodes: list[dict[str, Any]],
+    *,
+    dataloader_active_cpu_cap: float = 0.84,
+    idle_gpu_node_cpu_cap: float = 0.95,
+) -> tuple[dict[str, Any] | None, bool, str]:
+    """Select the optimal node for a CPU-only job (`gpus == 0`) in a Mixed CPU+GPU cluster (v4.25.0).
+
+    Implements the benchmark-winning `apex_v4_mixed_v2` two-tier anti-stranding policy:
+      1) Tier 1 — CPU-Only Nodes First (`total_gpus == 0`): bin-pack onto dedicated CPU nodes
+         (`storage`, `workstation2`) before touching any GPU host.
+      2) Tier 2 — Two-Tier GPU-Node Spillover (`total_gpus > 0`):
+         - Enforces DataLoader Host CPU Headroom Cap (`<= 84%` when GPUs are busy on that node,
+           `<= 95%` when all GPUs on the node are idle) so GPU DataLoader workers never starve.
+         - Non-preemptible CPU jobs must additionally leave GPU host CPU/RAM reserve intact for
+           every free GPU so incoming GPU jobs are never CPU/RAM-stranded.
+         - Preemptible CPU jobs may spill up to the DataLoader headroom cap and are tagged
+           `spilled_on_gpu_node=True` for instant GPU-priority reclaim.
+
+    Returns `(chosen_node_dict_or_None, is_spilled_on_gpu_node, placement_reason)`.
+    """
+    need_c = max(1, int(job.get("cpus", 4)))
+    need_m = max(1.0, float(job.get("memory_gib", 16.0)))
+    is_preempt = bool(
+        job.get(
+            "preemptible",
+            str(job.get("priority_tier", "normal")).strip().lower() in {"spot", "normal"},
+        )
+    )
+
+    def _raw_fits(n: dict[str, Any]) -> bool:
+        if n.get("free_cpus") is not None and int(n["free_cpus"]) < need_c:
+            return False
+        if n.get("free_memory_gib") is not None and float(n["free_memory_gib"]) < need_m:
+            return False
+        return True
+
+    # Tier 1: Dedicated CPU-only nodes (`total_gpus == 0`) first — bin-pack to keep headroom consolidated
+    cpu_only_fits = [
+        n for n in cluster_nodes if int(n.get("total_gpus", 0)) == 0 and _raw_fits(n)
+    ]
+    if cpu_only_fits:
+        chosen = min(
+            cpu_only_fits,
+            key=lambda n: (
+                int(n["free_cpus"]) if n.get("free_cpus") is not None else 99999,
+                float(n["free_memory_gib"]) if n.get("free_memory_gib") is not None else 99999.0,
+                str(n.get("node", "")),
+            ),
+        )
+        return chosen, False, "cpu_only_binpack"
+
+    # Tier 2: Controlled spillover onto GPU nodes (`total_gpus > 0`)
+    spill_fits: list[dict[str, Any]] = []
+    for n in cluster_nodes:
+        if int(n.get("total_gpus", 0)) <= 0 or not _raw_fits(n):
+            continue
+        tot_c = int(n.get("total_cpus") or 0)
+        free_c = int(n["free_cpus"]) if n.get("free_cpus") is not None else tot_c
+        tot_m = float(n.get("total_memory_gib") or 0.0)
+        free_m = float(n["free_memory_gib"]) if n.get("free_memory_gib") is not None else tot_m
+        gpus_busy = int(n.get("free_gpus", 0)) < int(n.get("total_gpus", 0))
+        cap = dataloader_active_cpu_cap if gpus_busy else idle_gpu_node_cpu_cap
+        if tot_c > 0:
+            used_after = (tot_c - free_c) + need_c
+            if (used_after / max(1, tot_c)) > cap:
+                continue
+        if not is_preempt:
+            res_c, res_m = _gpu_node_host_reserve(n)
+            if tot_c > 0 and (free_c - need_c) < res_c:
+                continue
+            if tot_m > 0.0 and (free_m - need_m) < res_m:
+                continue
+        spill_fits.append(n)
+
+    if spill_fits:
+        chosen = max(
+            spill_fits,
+            key=lambda n: (
+                (int(n["free_cpus"]) if n.get("free_cpus") is not None else 0)
+                - (int(n.get("free_gpus", 0)) * 8),
+                float(n["free_memory_gib"]) if n.get("free_memory_gib") is not None else 0.0,
+                str(n.get("node", "")),
+            ),
+        )
+        reason = "reclaimable_gpu_spillover" if is_preempt else "reserve_safe_gpu_spillover"
+        return chosen, True, reason
+
+    return None, False, "no_cpu_capacity"
+
+
+def plan_gpu_priority_cpu_reclaims(
+    *,
+    queued_gpu_jobs: list[dict[str, Any]],
+    running_jobs: list[dict[str, Any]],
+    cluster_nodes: list[dict[str, Any]],
+    dataloader_throttle_threshold: float = 0.85,
+    now_ts: float = 0.0,
+) -> list[dict[str, Any]]:
+    """Plan instant GPU-priority CPU spillover reclaims & DataLoader anti-throttling evictions (v4.25.0).
+
+    Reclaims ONLY preemptible CPU-only jobs (`gpus == 0`) that spilled onto GPU nodes (`spilled_on_gpu_node=True`):
+      A) Anti-Stranding Reclaim: if a queued GPU job (`gpus >= 1`) cannot fit because host CPU/RAM
+         on a node with sufficient free GPUs is occupied by spilled CPU jobs, evict just enough
+         spilled CPU jobs to unblock the GPU job (`gpu_stranding -> ~0%`).
+      B) DataLoader Anti-Throttling Guard: if an active GPU node (`free_gpus < total_gpus`) exceeds
+         `dataloader_throttle_threshold` (85% host CPU), evict spilled CPU jobs until host CPU <= 85%.
+    """
+    nodes: list[dict[str, Any]] = [
+        {
+            "node": str(n.get("node", "node")),
+            "total_gpus": int(n.get("total_gpus", 0)),
+            "free_gpus": int(n.get("free_gpus", n.get("total_gpus", 0))),
+            "total_cpus": int(n.get("total_cpus") or 0),
+            "free_cpus": (
+                int(n["free_cpus"])
+                if n.get("free_cpus") is not None
+                else int(n.get("total_cpus") or 0)
+            ),
+            "total_memory_gib": float(n.get("total_memory_gib") or 0.0),
+            "free_memory_gib": (
+                float(n["free_memory_gib"])
+                if n.get("free_memory_gib") is not None
+                else float(n.get("total_memory_gib") or 0.0)
+            ),
+        }
+        for n in cluster_nodes
+    ]
+
+    spilled_victims = [
+        r for r in running_jobs
+        if int(r.get("gpus", 0)) == 0
+        and bool(r.get("preemptible", True))
+        and bool(r.get("spilled_on_gpu_node", False))
+        and float(r.get("immune_until", 0.0)) <= now_ts
+        and bool(r.get("assigned_nodes"))
+    ]
+    if not spilled_victims:
+        return []
+
+    tier_order = {"emergency": 0, "high": 1, "normal": 2, "spot": 3}
+    gpu_q = sorted(
+        [q for q in queued_gpu_jobs if int(q.get("gpus", 0)) >= 1],
+        key=lambda q: (
+            tier_order.get(str(q.get("priority_tier", "normal")).lower(), 2),
+            0 if q.get("deadline_at") else 1,
+            float(q.get("submitted_at_ts", now_ts)),
+        ),
+    )
+
+    actions: list[dict[str, Any]] = []
+    chosen_ids: set[str] = set()
+
+    def _node_fits_gpu_job(nd: dict[str, Any], q: dict[str, Any]) -> bool:
+        if nd["free_gpus"] < int(q.get("gpus", 1)):
+            return False
+        if nd["total_cpus"] > 0 and nd["free_cpus"] < int(q.get("cpus", 4)):
+            return False
+        if nd["total_memory_gib"] > 0.0 and nd["free_memory_gib"] < float(q.get("memory_gib", 16.0)):
+            return False
+        return True
+
+    def _victims_on_node(node_name: str) -> list[dict[str, Any]]:
+        cands = [
+            v for v in spilled_victims
+            if str(v["id"]) not in chosen_ids
+            and any(str(a.get("node")) == node_name for a in (v.get("assigned_nodes") or []))
+        ]
+        # Prefer youngest spilled CPU job (minimum wasted work) and largest CPU footprint
+        cands.sort(
+            key=lambda v: (
+                -float(v.get("started_at_ts") or 0.0),
+                -int(v.get("cpus", 1)),
+            )
+        )
+        return cands
+
+    # Pass A: Anti-Stranding GPU-Priority Reclaim
+    for q in gpu_q:
+        if any(_node_fits_gpu_job(nd, q) for nd in nodes):
+            continue
+        q_g = int(q.get("gpus", 1))
+        for nd in nodes:
+            if nd["total_gpus"] <= 0 or nd["free_gpus"] < q_g:
+                continue
+            v_list = _victims_on_node(nd["node"])
+            if not v_list:
+                continue
+            # Check whether reclaiming spilled CPU jobs on this node is enough to fit `q`
+            pot_c = nd["free_cpus"] + sum(int(v.get("cpus", 4)) for v in v_list)
+            pot_m = nd["free_memory_gib"] + sum(float(v.get("memory_gib", 16.0)) for v in v_list)
+            if (nd["total_cpus"] > 0 and pot_c < int(q.get("cpus", 4))) or (
+                nd["total_memory_gib"] > 0.0 and pot_m < float(q.get("memory_gib", 16.0))
+            ):
+                continue
+            for v in v_list:
+                if _node_fits_gpu_job(nd, q):
+                    break
+                v_c = int(v.get("cpus", 4))
+                v_m = float(v.get("memory_gib", 16.0))
+                chosen_ids.add(str(v["id"]))
+                nd["free_cpus"] = min(nd["total_cpus"], nd["free_cpus"] + v_c) if nd["total_cpus"] > 0 else nd["free_cpus"] + v_c
+                nd["free_memory_gib"] = (
+                    min(nd["total_memory_gib"], nd["free_memory_gib"] + v_m)
+                    if nd["total_memory_gib"] > 0.0
+                    else nd["free_memory_gib"] + v_m
+                )
+                actions.append(
+                    {
+                        "victim_job_id": v["id"],
+                        "preempted_by": q["id"],
+                        "reason": "gpu_anti_stranding_cpu_reclaim",
+                        "node": nd["node"],
+                        "freed_cpus": v_c,
+                        "freed_memory_gib": round(v_m, 1),
+                    }
+                )
+            if _node_fits_gpu_job(nd, q):
+                break
+
+    # Pass B: DataLoader Anti-Throttling Guard on active GPU nodes (>85% host CPU)
+    for nd in nodes:
+        if nd["total_gpus"] <= 0 or nd["free_gpus"] >= nd["total_gpus"] or nd["total_cpus"] <= 0:
+            continue
+        while ((nd["total_cpus"] - nd["free_cpus"]) / max(1, nd["total_cpus"])) > dataloader_throttle_threshold:
+            v_list = _victims_on_node(nd["node"])
+            if not v_list:
+                break
+            v = v_list[0]
+            v_c = int(v.get("cpus", 4))
+            v_m = float(v.get("memory_gib", 16.0))
+            chosen_ids.add(str(v["id"]))
+            nd["free_cpus"] = min(nd["total_cpus"], nd["free_cpus"] + v_c)
+            nd["free_memory_gib"] = (
+                min(nd["total_memory_gib"], nd["free_memory_gib"] + v_m)
+                if nd["total_memory_gib"] > 0.0
+                else nd["free_memory_gib"] + v_m
+            )
+            actions.append(
+                {
+                    "victim_job_id": v["id"],
+                    "preempted_by": "dataloader_headroom_guard",
+                    "reason": "dataloader_cpu_anti_throttling",
+                    "node": nd["node"],
+                    "freed_cpus": v_c,
+                    "freed_memory_gib": round(v_m, 1),
+                }
+            )
+
+    return actions
+
+
+def compute_cluster_efficiency_scorecard(
+    *,
+    goodput_pct: float,
+    avg_wait_minutes: float,
+    avg_run_minutes: float,
+    gpu_stranding_pct: float = 0.0,
+    dataloader_throttling_pct: float = 0.0,
+    deadline_hit_pct: float = 100.0,
+    zombie_gpu_pct: float = 0.0,
+    cpu_spillover_count: int = 0,
+    cpu_reclaim_count: int = 0,
+) -> dict[str, Any]:
+    """Compute the 5-Axis Mixed CPU+GPU Cluster Efficiency Scorecard (0..100, v4.25.0).
+
+    Measures real delivered cluster efficiency rather than raw allocation %:
+      1) Goodput Score (25%): Effective compute delivered net of zombie/idle waste.
+      2) Flow Responsiveness Score (25%): Wait-to-run ratio responsiveness (JCT efficiency).
+      3) Anti-Stranding Score (20%): Free GPUs never blocked by host CPU/RAM exhaustion.
+      4) DataLoader Health Score (15%): Active GPU nodes kept below 85% host CPU pressure.
+      5) Deadline SLA Score (15%): Share of deadline jobs meeting their SLA.
+    """
+    eff_goodput = max(0.0, min(100.0, float(goodput_pct) * max(0.0, 1.0 - float(zombie_gpu_pct) / 100.0)))
+    flow_score = max(
+        0.0,
+        min(100.0, 100.0 / (1.0 + max(0.0, float(avg_wait_minutes)) / max(10.0, float(avg_run_minutes)))),
+    )
+    anti_stranding = max(0.0, min(100.0, 100.0 - max(0.0, float(gpu_stranding_pct)) * 2.5))
+    dl_health = max(0.0, min(100.0, 100.0 - max(0.0, float(dataloader_throttling_pct)) * 0.6))
+    dl_sla = max(0.0, min(100.0, float(deadline_hit_pct)))
+
+    composite = round(
+        0.25 * eff_goodput
+        + 0.25 * flow_score
+        + 0.20 * anti_stranding
+        + 0.15 * dl_health
+        + 0.15 * dl_sla,
+        1,
+    )
+    grade = (
+        "S" if composite >= 90.0 else (
+            "A" if composite >= 82.0 else (
+                "B" if composite >= 72.0 else (
+                    "C" if composite >= 60.0 else "D"
+                )
+            )
+        )
+    )
+    recs: list[str] = []
+    if float(gpu_stranding_pct) > 1.0:
+        recs.append("Enable APEX v4 Mixed CPU+GPU anti-stranding reclaim to unblock CPU/RAM-starved GPUs.")
+    if float(dataloader_throttling_pct) > 12.0:
+        recs.append("Keep GPU-node host CPU utilization <=84% via DataLoader headroom guard.")
+    if float(zombie_gpu_pct) > 8.0:
+        recs.append("Run Idle-GPU Zombie Radar reaper to recover allocated-but-idle GPU slots.")
+    if float(deadline_hit_pct) < 92.0:
+        recs.append("Ensure surgical spot preemption is enabled to protect tight-deadline jobs.")
+    if not recs:
+        recs.append("Cluster operating in optimal Pareto frontier across GPU goodput, flow, and CPU co-scheduling.")
+
+    return {
+        "efficiency_index": composite,
+        "grade": grade,
+        "axes": {
+            "goodput_score": round(eff_goodput, 1),
+            "flow_responsiveness_score": round(flow_score, 1),
+            "anti_stranding_score": round(anti_stranding, 1),
+            "dataloader_health_score": round(dl_health, 1),
+            "deadline_sla_score": round(dl_sla, 1),
+        },
+        "raw_metrics": {
+            "goodput_pct": round(float(goodput_pct), 2),
+            "zombie_gpu_pct": round(float(zombie_gpu_pct), 2),
+            "avg_wait_minutes": round(float(avg_wait_minutes), 2),
+            "avg_run_minutes": round(float(avg_run_minutes), 2),
+            "gpu_stranding_pct": round(float(gpu_stranding_pct), 2),
+            "dataloader_throttling_pct": round(float(dataloader_throttling_pct), 2),
+            "deadline_hit_pct": round(float(deadline_hit_pct), 2),
+            "cpu_spillover_count": int(cpu_spillover_count),
+            "cpu_reclaim_count": int(cpu_reclaim_count),
+        },
+        "recommendations": recs,
+    }

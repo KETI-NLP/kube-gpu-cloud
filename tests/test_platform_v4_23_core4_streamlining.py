@@ -120,7 +120,7 @@ def test_v423_core4_allocator_objectives_and_ui_mcp_surface(h) -> None:
     )
     assert boot.status_code == 201
     tok = boot.json()["access_token"]
-    assert client.get("/version").json()["version"] == "4.24.0"
+    assert client.get("/version").json()["version"] == "4.25.0"
 
     # UI #v40Objective dropdown has strictly 4 options and defaults to apex_throughput_flow
     ui = client.get("/ui").text

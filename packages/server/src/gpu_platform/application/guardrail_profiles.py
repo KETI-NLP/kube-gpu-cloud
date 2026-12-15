@@ -665,7 +665,7 @@ class GuardrailProfileManager:
                         f"of {gr['max_gpus_per_job']} GPU(s) per job."
                     ),
                 }
-            if gpus is not None and int(gr.get("max_concurrent_gpus", 0)) > 0:
+            if gpus is not None and int(gpus) > 0 and int(gr.get("max_concurrent_gpus", 0)) > 0:
                 active = self.compute_active_gpus(
                     tenant_id=tenant_id,
                     owner_id=owner_id,

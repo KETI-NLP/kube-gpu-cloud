@@ -939,6 +939,7 @@ def run(args, *, runner=subprocess.run, sleeper=time.sleep) -> dict:
             "v4.22.0",
             "v4.23.0",
             "v4.24.0",
+            "v4.25.0",
             "v4.16.0",
             "v4.15.0",
             "v4.14.0",

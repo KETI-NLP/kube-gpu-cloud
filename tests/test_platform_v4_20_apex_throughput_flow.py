@@ -188,7 +188,7 @@ def test_v420_scheduler_engine_ui_and_mcp_e2e(h) -> None:
     )
     assert boot.status_code == 201
     tok = boot.json()["access_token"]
-    assert client.get("/version").json()["version"] == "4.24.0"
+    assert client.get("/version").json()["version"] == "4.25.0"
     ui = client.get("/ui").text
     assert 'value="apex_throughput_flow"' in ui
     assert "4 Core Algorithms + Partitions" in ui

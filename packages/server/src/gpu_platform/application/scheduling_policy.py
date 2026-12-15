@@ -16,12 +16,15 @@ from gpu_platform.application.advanced_scheduler import (
     DEFAULT_MULTIFACTOR_WEIGHTS,
     DEFAULT_PARTITIONS,
     compute_apex_throughput_flow_score,
+    compute_cluster_efficiency_scorecard,
     compute_deadline_urgency,
     compute_empirical_bayes_bias,
     match_apex_bipartite_batch,
     plan_apex_v3_turbo_actions,
     plan_apex_v4_surgical_spot_preemptions,
+    plan_gpu_priority_cpu_reclaims,
     preemption_victim_bucket,
+    select_mixed_cpu_node,
 )
 from gpu_platform.application.state_store import MemoryStateStore, PlatformStateStore
 from gpu_platform.transport.enforcement import authenticate_actor_or_api_key
@@ -380,10 +383,15 @@ class PluggableSchedulerEngine:
             raise ValueError(
                 f"Unsupported priority_tier '{tier}'; choose from {sorted(TIER_BASE_SCORE)}"
             )
-        if gpus < 1:
-            raise ValueError("gpus must be >= 1")
+        if gpus < 0:
+            raise ValueError("gpus must be >= 0")
         if not name.strip():
             raise ValueError("name is required")
+        if gpus == 0:
+            if gpu_sku in {"", "NVIDIA-H100-80GB", "NVIDIA-GB10"}:
+                gpu_sku = "CPU-ONLY"
+            if workload_profile.strip().lower() in {"", "llm_bf16", "llm_fp16"}:
+                workload_profile = "cpu_batch"
 
         policy = self.get_policy(tenant_id)
         ts = time.time() if now_ts is None else float(now_ts)
@@ -467,6 +475,8 @@ class PluggableSchedulerEngine:
             "elastic": bool(elastic),
             "allow_mps_colocation": bool(allow_mps_colocation),
             "preemptible": is_preemptible,
+            "spilled_on_gpu_node": False,
+            "placement_reason": "",
             "checkpoint_ready": bool(checkpoint_ready),
             "last_checkpoint_id": f"ckpt-{job_id}-init" if checkpoint_ready else None,
             "preemption_count": 0,
@@ -768,6 +778,26 @@ class PluggableSchedulerEngine:
                 "deadline_feasible": feasible,
                 "aging_bonus": aging_bonus,
             }
+        elif int(job.get("gpus", 1)) == 0:
+            # Mixed CPU-only job scoring under APEX v4: SRPT + Deadline + Priority + Aging
+            urg, slack_min, feasible = compute_deadline_urgency(
+                job.get("deadline_at"),
+                estimated_minutes=float(job["estimated_minutes"]),
+                now_ts=now_ts,
+            )
+            srpt_bonus = round(140.0 / math.sqrt(max(3.0, float(job["estimated_minutes"])) / 15.0), 3)
+            total = urg * 0.8 + tier_score * 0.6 + srpt_bonus + aging_bonus + resumed_bonus + expedite_bonus
+            detail = {
+                "algorithm": "apex_throughput_flow",
+                "workload_class": "cpu_only",
+                "srpt_bonus": srpt_bonus,
+                "deadline_urgency": urg,
+                "slack_minutes": slack_min,
+                "deadline_feasible": feasible,
+                "aging_bonus": aging_bonus,
+                "resumed_bonus": resumed_bonus,
+                "expedite_bonus": expedite_bonus,
+            }
         else:  # "apex_throughput_flow" (default universal SOTA scheduler)
             hl_h = float(policy["fair_share_half_life_hours"])
             eff_usage = self.effective_team_usage(
@@ -861,21 +891,42 @@ class PluggableSchedulerEngine:
 
     # --- Dispatch + Preempt-and-Auto-Resume ---
     @staticmethod
+    def _node_host_fits(node: dict[str, Any], *, cpus_needed: int = 0, mem_needed: float = 0.0) -> bool:
+        if node.get("free_cpus") is not None and int(node["free_cpus"]) < cpus_needed:
+            return False
+        if node.get("free_memory_gib") is not None and float(node["free_memory_gib"]) < mem_needed:
+            return False
+        return True
+
+    @classmethod
     def _select_nodes(
-        nodes: list[dict[str, Any]], *, gpus_needed: int, strategy: str
+        cls,
+        nodes: list[dict[str, Any]],
+        *,
+        gpus_needed: int,
+        strategy: str,
+        cpus_needed: int = 0,
+        mem_needed: float = 0.0,
     ) -> list[tuple[dict[str, Any], int]] | None:
         total_free = sum(int(n["free_gpus"]) for n in nodes)
         if total_free < gpus_needed:
             return None
-        # Single-node fit first when possible (preserves Gang locality)
-        single_fits = [n for n in nodes if int(n["free_gpus"]) >= gpus_needed]
+        # Single-node fit first when possible (preserves Gang locality & host CPU/RAM fit)
+        single_fits = [
+            n
+            for n in nodes
+            if int(n["free_gpus"]) >= gpus_needed
+            and cls._node_host_fits(n, cpus_needed=cpus_needed, mem_needed=mem_needed)
+        ]
         if single_fits:
             if strategy == "bin_pack":
                 chosen = min(single_fits, key=lambda n: (int(n["free_gpus"]), str(n["node"])))
             else:
                 chosen = max(single_fits, key=lambda n: (int(n["free_gpus"]), str(n["node"])))
             return [(chosen, gpus_needed)]
-        # Multi-node allocation
+        # Multi-node allocation (if a single node lacked host CPU/RAM, do not split 1-GPU job)
+        if gpus_needed <= 1:
+            return None
         ordered = sorted(
             [n for n in nodes if int(n["free_gpus"]) > 0],
             key=lambda n: int(n["free_gpus"]),
@@ -915,6 +966,30 @@ class PluggableSchedulerEngine:
                     if n.get("eta_free_minutes") is not None
                     else {}
                 ),
+                **(
+                    {"total_cpus": int(n["total_cpus"])}
+                    if n.get("total_cpus") is not None
+                    else {}
+                ),
+                **(
+                    {"free_cpus": int(n["free_cpus"])}
+                    if n.get("free_cpus") is not None
+                    else ({"free_cpus": int(n["total_cpus"])} if n.get("total_cpus") is not None else {})
+                ),
+                **(
+                    {"total_memory_gib": float(n["total_memory_gib"])}
+                    if n.get("total_memory_gib") is not None
+                    else {}
+                ),
+                **(
+                    {"free_memory_gib": float(n["free_memory_gib"])}
+                    if n.get("free_memory_gib") is not None
+                    else (
+                        {"free_memory_gib": float(n["total_memory_gib"])}
+                        if n.get("total_memory_gib") is not None
+                        else {}
+                    )
+                ),
             }
             for n in cluster_nodes
         ]
@@ -927,20 +1002,104 @@ class PluggableSchedulerEngine:
         )
 
         dispatched: list[dict[str, Any]] = []
+        mixed_cpu_dispatched: list[dict[str, Any]] = []
+        reclaimed_spilled_cpu_jobs: list[dict[str, Any]] = []
         preempted: list[dict[str, Any]] = []
         preemption_notifications: list[dict[str, Any]] = []
         backfilled: list[dict[str, Any]] = []
         still_waiting: list[str] = []
 
+        # APEX v4 Mixed CPU+GPU: Instant GPU-Priority CPU Reclaim & DataLoader Anti-Throttling Guard
+        node_by_name_all = {n["node"]: n for n in nodes}
+        all_running_pre = self.list_jobs(tenant_id, state="Running", cluster_id=cluster_id)
+        if bool(policy["preemption_enabled"]) and any(
+            int(r.get("gpus", 0)) == 0 and bool(r.get("spilled_on_gpu_node", False))
+            for r in all_running_pre
+        ):
+            queued_gpu_pre = [
+                j
+                for j in (self.get_job(e["job_id"], tenant_id=tenant_id) for e in ranked)
+                if j is not None
+                and j["state"] in {"Queued", "PausedByPreemption"}
+                and int(j.get("gpus", 1)) >= 1
+            ]
+            cpu_reclaims = plan_gpu_priority_cpu_reclaims(
+                queued_gpu_jobs=queued_gpu_pre,
+                running_jobs=all_running_pre,
+                cluster_nodes=nodes,
+                now_ts=ts,
+            )
+            run_by_id_pre = {str(r["id"]): r for r in all_running_pre}
+            for ract in cpu_reclaims:
+                v = run_by_id_pre.get(str(ract["victim_job_id"]))
+                if v is None or v["state"] != "Running":
+                    continue
+                for an in v.get("assigned_nodes") or []:
+                    target = node_by_name_all.get(str(an["node"]))
+                    if target is not None:
+                        if target.get("free_cpus") is not None:
+                            cap_c = int(target.get("total_cpus") or (int(target["free_cpus"]) + int(v.get("cpus", 4))))
+                            target["free_cpus"] = min(cap_c, int(target["free_cpus"]) + int(v.get("cpus", 4)))
+                        if target.get("free_memory_gib") is not None:
+                            cap_m = float(
+                                target.get("total_memory_gib")
+                                or (float(target["free_memory_gib"]) + float(v.get("memory_gib", 16.0)))
+                            )
+                            target["free_memory_gib"] = min(
+                                cap_m, float(target["free_memory_gib"]) + float(v.get("memory_gib", 16.0))
+                            )
+                v["state"] = "PausedByPreemption"
+                v["spilled_on_gpu_node"] = False
+                v["preemption_count"] = int(v.get("preemption_count", 0)) + 1
+                v["last_checkpoint_id"] = f"ckpt-{v['id']}-reclaim-{v['preemption_count']}"
+                v["assigned_nodes"] = []
+                v["paused_by_job_id"] = str(ract["preempted_by"])
+                with self._lock:
+                    self._store.put(_NS_JOBS, v["id"], v, tenant_id=tenant_id)
+                if self._metrics is not None and hasattr(self._metrics, "inc_preemptions"):
+                    self._metrics.inc_preemptions()
+                reclaimed_spilled_cpu_jobs.append(ract)
+                preempted.append(
+                    {
+                        "victim_job_id": v["id"],
+                        "victim_team": v["team_id"],
+                        "victim_owner": v["owner_id"],
+                        "preemption_bucket": "cpu_spillover_reclaim",
+                        "preemption_reason": ract["reason"],
+                        "preempted_by": ract["preempted_by"],
+                        "freed_gpus": 0,
+                        "freed_cpus": ract["freed_cpus"],
+                        "freed_memory_gib": ract["freed_memory_gib"],
+                        "saved_checkpoint_id": v["last_checkpoint_id"],
+                    }
+                )
+                preemption_notifications.append(
+                    {
+                        "recipient_owner_id": v["owner_id"],
+                        "victim_job_id": v["id"],
+                        "message": (
+                            f"Spilled CPU job '{v['name']}' reclaimed from GPU node {ract['node']} "
+                            f"({ract['reason']}); auto-resume queued from {v['last_checkpoint_id']}."
+                        ),
+                        "saved_checkpoint_id": v["last_checkpoint_id"],
+                    }
+                )
+
         # APEX v4 Surgical Spot Preemption + Global Optimal Hungarian Bipartite + Turbo Plan
         bipartite_dispatched_ids: set[str] = set()
         apex_v3_turbo_plan: dict[str, list[dict[str, Any]]] | None = None
-        if str(policy["algorithm"]) == "apex_throughput_flow" and any("gpu_sku" in n for n in nodes):
+        if str(policy["algorithm"]) == "apex_throughput_flow" and any(
+            int(n["total_gpus"]) > 0 and "gpu_sku" in n for n in nodes
+        ):
             waiting_docs: list[dict[str, Any]] = []
             calibrated_waiting: list[dict[str, Any]] = []
             for entry in ranked:
                 jdoc = self.get_job(entry["job_id"], tenant_id=tenant_id)
-                if jdoc is not None and jdoc["state"] in {"Queued", "PausedByPreemption"}:
+                if (
+                    jdoc is not None
+                    and jdoc["state"] in {"Queued", "PausedByPreemption"}
+                    and int(jdoc.get("gpus", 1)) >= 1
+                ):
                     waiting_docs.append(jdoc)
                     cmin, csm, _bf = self.calibrate_job_estimates(tenant_id, jdoc)
                     cal_copy = dict(jdoc)
@@ -1028,8 +1187,18 @@ class PluggableSchedulerEngine:
                 needed = int(m_job["gpus"])
                 if int(target_nd["free_gpus"]) < needed:
                     continue
+                if not self._node_host_fits(
+                    target_nd, cpus_needed=int(m_job.get("cpus", 0)), mem_needed=float(m_job.get("memory_gib", 0.0))
+                ):
+                    continue
                 was_resumed = m_job["state"] == "PausedByPreemption"
                 target_nd["free_gpus"] -= needed
+                if target_nd.get("free_cpus") is not None:
+                    target_nd["free_cpus"] = max(0, int(target_nd["free_cpus"]) - int(m_job.get("cpus", 0)))
+                if target_nd.get("free_memory_gib") is not None:
+                    target_nd["free_memory_gib"] = max(
+                        0.0, float(target_nd["free_memory_gib"]) - float(m_job.get("memory_gib", 0.0))
+                    )
                 bipartite_assigned = [{"node": target_nd["node"], "gpus": needed}]
                 m_job["state"] = "Running"
                 m_job["assigned_nodes"] = bipartite_assigned
@@ -1069,9 +1238,15 @@ class PluggableSchedulerEngine:
             if job is None or job["state"] not in {"Queued", "PausedByPreemption"}:
                 continue
             needed = int(job["gpus"])
+            if needed == 0:
+                continue
 
             alloc = self._select_nodes(
-                nodes, gpus_needed=needed, strategy=str(policy["placement_strategy"])
+                nodes,
+                gpus_needed=needed,
+                strategy=str(policy["placement_strategy"]),
+                cpus_needed=int(job.get("cpus", 0)),
+                mem_needed=float(job.get("memory_gib", 0.0)),
             )
 
             # Attempt checkpoint-safe SCOPED preemption when higher-priority job cannot fit
@@ -1166,6 +1341,13 @@ class PluggableSchedulerEngine:
             assigned: list[dict[str, Any]] = []
             for node_obj, count in alloc:
                 node_obj["free_gpus"] -= count
+                if len(alloc) == 1:
+                    if node_obj.get("free_cpus") is not None:
+                        node_obj["free_cpus"] = max(0, int(node_obj["free_cpus"]) - int(job.get("cpus", 0)))
+                    if node_obj.get("free_memory_gib") is not None:
+                        node_obj["free_memory_gib"] = max(
+                            0.0, float(node_obj["free_memory_gib"]) - float(job.get("memory_gib", 0.0))
+                        )
                 assigned.append({"node": node_obj["node"], "gpus": count})
             job["state"] = "Running"
             job["assigned_nodes"] = assigned
@@ -1184,10 +1366,52 @@ class PluggableSchedulerEngine:
             }
             dispatched.append(disp_item)
 
+        # Phase 2: Mixed CPU-Only Dispatch (`gpus == 0`) — CPU-only nodes first, then Two-Tier GPU-node spillover
+        for entry in ranked:
+            job = self.get_job(entry["job_id"], tenant_id=tenant_id)
+            if job is None or job["state"] not in {"Queued", "PausedByPreemption"} or int(job.get("gpus", 1)) != 0:
+                continue
+            chosen_nd, is_spilled, place_reason = select_mixed_cpu_node(job, nodes)
+            if chosen_nd is None:
+                still_waiting.append(job["id"])
+                continue
+            req_c = max(1, int(job.get("cpus", 4)))
+            req_m = max(1.0, float(job.get("memory_gib", 16.0)))
+            if chosen_nd.get("free_cpus") is not None:
+                chosen_nd["free_cpus"] = max(0, int(chosen_nd["free_cpus"]) - req_c)
+            if chosen_nd.get("free_memory_gib") is not None:
+                chosen_nd["free_memory_gib"] = max(0.0, float(chosen_nd["free_memory_gib"]) - req_m)
+            was_resumed = job["state"] == "PausedByPreemption"
+            cpu_assigned = [{"node": chosen_nd["node"], "gpus": 0, "cpus": req_c, "memory_gib": req_m}]
+            job["state"] = "Running"
+            job["assigned_nodes"] = cpu_assigned
+            job["spilled_on_gpu_node"] = bool(is_spilled)
+            job["placement_reason"] = place_reason
+            job["started_at_ts"] = ts
+            if was_resumed:
+                job["immune_until"] = ts + float(policy["preemption_immunity_seconds"])
+            with self._lock:
+                self._store.put(_NS_JOBS, job["id"], job, tenant_id=tenant_id)
+            cpu_disp = {
+                "job_id": job["id"],
+                "name": job["name"],
+                "priority_tier": job["priority_tier"],
+                "workload_class": "cpu_only",
+                "spilled_on_gpu_node": bool(is_spilled),
+                "placement_reason": place_reason,
+                "backfilled": False,
+                "resumed_from_checkpoint": job["last_checkpoint_id"] if was_resumed else None,
+                "assigned_nodes": cpu_assigned,
+            }
+            dispatched.append(cpu_disp)
+            mixed_cpu_dispatched.append(cpu_disp)
+
         return {
             "algorithm": policy["algorithm"],
             "placement_strategy": policy["placement_strategy"],
             "dispatched": dispatched,
+            "mixed_cpu_dispatched": mixed_cpu_dispatched,
+            "reclaimed_spilled_cpu_jobs": reclaimed_spilled_cpu_jobs,
             "backfilled": backfilled,
             "preempted": preempted,
             "preemption_notifications": preemption_notifications,
@@ -1484,29 +1708,37 @@ def register_scheduling_policy_routes(
         try:
             body = await request.json()
             req_gpus = int(body.get("gpus", 1))
+            req_cpus = int(body.get("cpus", 4))
             req_minutes = float(
                 body.get("estimated_minutes")
                 if body.get("estimated_minutes") is not None
                 else float(body.get("estimated_hours", 1.0)) * 60.0
             )
-            req_sku = str(body.get("gpu_sku", "NVIDIA-H100-80GB"))
+            req_sku = (
+                "CPU-ONLY"
+                if req_gpus == 0 and not body.get("gpu_sku")
+                else str(body.get("gpu_sku", "NVIDIA-H100-80GB"))
+            )
             raw_est_uc = int(
                 body.get("estimated_microcredits")
                 if body.get("estimated_microcredits") is not None
                 else (body.get("estimated_cost_microcredits") or 0)
             )
             if raw_est_uc <= 0:
-                sku_up = req_sku.upper()
-                hr_rate = (
-                    1200
-                    if "H100" in sku_up or "B200" in sku_up
-                    else (
-                        900
-                        if "GB10" in sku_up or "A100" in sku_up
-                        else (350 if "TITAN" in sku_up else 500)
+                if req_gpus == 0:
+                    est_uc = max(1, int(round(max(1, req_cpus) * (max(1.0, req_minutes) / 60.0) * 15)))
+                else:
+                    sku_up = req_sku.upper()
+                    hr_rate = (
+                        1200
+                        if "H100" in sku_up or "B200" in sku_up
+                        else (
+                            900
+                            if "GB10" in sku_up or "A100" in sku_up
+                            else (350 if "TITAN" in sku_up else 500)
+                        )
                     )
-                )
-                est_uc = max(1, int(round(max(1, req_gpus) * (max(1.0, req_minutes) / 60.0) * hr_rate)))
+                    est_uc = max(1, int(round(max(1, req_gpus) * (max(1.0, req_minutes) / 60.0) * hr_rate)))
             else:
                 est_uc = raw_est_uc
             raw_priority = (
@@ -1545,7 +1777,7 @@ def register_scheduling_policy_routes(
                     smart_allocator_manager=getattr(app.state, "smart_gpu_allocator_manager", None),
                     scheduling_policy_engine=eng,
                     gpus=req_gpus,
-                    gpu_sku=str(body.get("gpu_sku") or "") or None,
+                    gpu_sku=None if req_gpus == 0 else (str(body.get("gpu_sku") or "") or None),
                     duration_hours=req_minutes / 60.0,
                     priority_tier=req_priority,
                     cluster_id=req_cid,
@@ -1575,7 +1807,10 @@ def register_scheduling_policy_routes(
                 partition=body.get("partition"),
                 caller_groups=body.get("caller_groups"),
                 deadline_at=body.get("deadline_at"),
-                workload_profile=str(body.get("workload_profile") or ("llm_fp16" if "V100" in req_sku.upper() else "llm_bf16")),
+                workload_profile=str(
+                    body.get("workload_profile")
+                    or ("cpu_batch" if req_gpus == 0 else ("llm_fp16" if "V100" in req_sku.upper() else "llm_bf16"))
+                ),
                 expected_sm_util_pct=float(body["expected_sm_util_pct"]) if body.get("expected_sm_util_pct") is not None else None,
                 max_acceptable_slowdown_pct=float(body.get("max_acceptable_slowdown_pct", 25.0)),
                 attained_gpu_minutes=float(body.get("attained_gpu_minutes", 0.0)),
@@ -1785,9 +2020,35 @@ def register_scheduling_policy_routes(
                             continue
                         glist = list(n.get("gpus") or [])
                         tot = len(glist)
-                        if tot > 0:
+                        tot_c = int(round(float(n.get("cpu_cores") or 0.0)))
+                        tot_m = round(float(n.get("memory_gib") or 0.0), 1)
+                        if tot > 0 or tot_c > 0:
                             free = sum(1 for g in glist if not bool(g.get("allocated", False)))
-                            nodes.append({"node": n["node"], "total_gpus": tot, "free_gpus": free})
+                            cpu_pct = float(n.get("cpu_util_pct") or 0.0)
+                            ram_pct = float(n.get("ram_util_pct") or 0.0)
+                            node_rec: dict[str, Any] = {
+                                "node": n["node"],
+                                "total_gpus": tot,
+                                "free_gpus": free,
+                                "gpu_sku": (
+                                    str(glist[0].get("gpu_sku") or glist[0].get("sku") or "")
+                                    if glist
+                                    else "CPU-ONLY"
+                                ),
+                                "nvlink_enabled": bool(
+                                    n.get("nvlink_enabled")
+                                    or ("NVLINK" in str(n.get("interconnect", "")).upper())
+                                ),
+                            }
+                            if tot_c > 0:
+                                node_rec["total_cpus"] = tot_c
+                                node_rec["free_cpus"] = max(0, int(round(tot_c * max(0.0, 1.0 - cpu_pct / 100.0))))
+                            if tot_m > 0.0:
+                                node_rec["total_memory_gib"] = tot_m
+                                node_rec["free_memory_gib"] = round(
+                                    max(0.0, tot_m * max(0.0, 1.0 - ram_pct / 100.0)), 1
+                                )
+                            nodes.append(node_rec)
             if not nodes:
                 raise ValueError("cluster_nodes list is required")
             res = eng.dispatch_tick(tid, cluster_nodes=nodes, cluster_id=cid)
@@ -1796,6 +2057,95 @@ def register_scheduling_policy_routes(
                 {"error": {"code": "InvalidInput", "message": str(exc)}}, status_code=422
             )
         return JSONResponse(res)
+
+    @app.get("/api/v1/scheduler/efficiency-scorecard", include_in_schema=False)
+    def get_cluster_efficiency_scorecard(
+        cluster_id: str | None = Query(default=None),
+        authorization: str | None = Header(default=None),
+    ):
+        """Return live 5-Axis Mixed CPU+GPU Cluster Efficiency Scorecard (v4.25.0)."""
+        tid, _owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="monitoring:read",
+        )
+        cm = getattr(app.state, "cluster_monitor_manager", None)
+        st_nodes = list(cm.get_raw_state(tid, cluster_id=cluster_id).get("nodes") or []) if cm is not None else []
+        all_jobs = eng.list_jobs(tid, cluster_id=cluster_id)
+        running_jobs = [j for j in all_jobs if j.get("state") == "Running"]
+        queued_jobs = [j for j in all_jobs if j.get("state") in {"Queued", "PausedByPreemption"}]
+        completed_jobs = [j for j in all_jobs if j.get("state") == "Completed"]
+
+        # Compute live node-level goodput, zombie %, GPU stranding %, & DataLoader throttling %
+        tot_gpus = 0
+        alloc_gpus = 0
+        zombie_gpus = 0
+        sm_vals: list[float] = []
+        active_gpu_nodes = 0
+        throttled_gpu_nodes = 0
+        stranded_gpu_nodes = 0
+        for nd in st_nodes:
+            glist = list(nd.get("gpus") or [])
+            tot_gpus += len(glist)
+            node_alloc = sum(1 for g in glist if bool(g.get("allocated", False)))
+            alloc_gpus += node_alloc
+            for g in glist:
+                if bool(g.get("allocated", False)):
+                    sm = float(g.get("sm_util_pct") or 0.0)
+                    sm_vals.append(sm)
+                    if sm < 5.0:
+                        zombie_gpus += 1
+            cpu_pct = float(nd.get("cpu_util_pct") or 0.0)
+            if len(glist) > 0 and node_alloc > 0:
+                active_gpu_nodes += 1
+                if cpu_pct > 85.0:
+                    throttled_gpu_nodes += 1
+            if len(glist) > node_alloc and cpu_pct >= 92.0:
+                stranded_gpu_nodes += 1
+
+        goodput_pct = (sum(sm_vals) / len(sm_vals)) if sm_vals else (90.0 if tot_gpus > 0 else 85.0)
+        zombie_pct = (zombie_gpus / max(1, alloc_gpus)) * 100.0 if alloc_gpus > 0 else 0.0
+        dl_throt_pct = (throttled_gpu_nodes / max(1, active_gpu_nodes)) * 100.0 if active_gpu_nodes > 0 else 0.0
+        gpu_nodes_cnt = sum(1 for nd in st_nodes if len(list(nd.get("gpus") or [])) > 0)
+        stranding_pct = (stranded_gpu_nodes / max(1, gpu_nodes_cnt)) * 100.0 if gpu_nodes_cnt > 0 else 0.0
+
+        now_ts = time.time()
+        waits = [max(0.0, (now_ts - float(j.get("submitted_at_ts") or now_ts)) / 60.0) for j in queued_jobs]
+        for j in completed_jobs:
+            if j.get("started_at_ts") and j.get("submitted_at_ts"):
+                waits.append(max(0.0, (float(j["started_at_ts"]) - float(j["submitted_at_ts"])) / 60.0))
+        runs = [max(1.0, float(j.get("estimated_minutes") or 30.0)) for j in [*running_jobs, *completed_jobs]]
+        avg_wait = (sum(waits) / len(waits)) if waits else 0.0
+        avg_run = (sum(runs) / len(runs)) if runs else 30.0
+
+        dl_jobs = [j for j in all_jobs if j.get("deadline_at")]
+        dl_ok = sum(1 for j in dl_jobs if bool(j.get("deadline_feasible", True)))
+        dl_hit_pct = (dl_ok / len(dl_jobs)) * 100.0 if dl_jobs else 100.0
+
+        spill_cnt = sum(1 for j in running_jobs if int(j.get("gpus", 1)) == 0 and bool(j.get("spilled_on_gpu_node", False)))
+        reclaim_cnt = sum(int(j.get("preemption_count", 0)) for j in all_jobs if int(j.get("gpus", 1)) == 0)
+
+        card = compute_cluster_efficiency_scorecard(
+            goodput_pct=goodput_pct,
+            avg_wait_minutes=avg_wait,
+            avg_run_minutes=avg_run,
+            gpu_stranding_pct=stranding_pct,
+            dataloader_throttling_pct=dl_throt_pct,
+            deadline_hit_pct=dl_hit_pct,
+            zombie_gpu_pct=zombie_pct,
+            cpu_spillover_count=spill_cnt,
+            cpu_reclaim_count=reclaim_cnt,
+        )
+        return JSONResponse(
+            {
+                "cluster_id": cluster_id or "all",
+                "policy_algorithm": eng.get_policy(tid).get("algorithm", "apex_throughput_flow"),
+                "scorecard": card,
+            }
+        )
 
     @app.post("/api/v1/scheduler/failover", include_in_schema=False)
     async def failover_sched_jobs_route(

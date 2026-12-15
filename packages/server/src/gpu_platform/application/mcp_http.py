@@ -23,7 +23,7 @@ from fastapi.responses import JSONResponse, Response
 from gpu_platform.application.org_teams import authenticate_actor_or_api_key
 
 MCP_PROTOCOL_VERSION = "2025-03-26"
-MCP_SERVER_VERSION = "4.24.0"
+MCP_SERVER_VERSION = "4.25.0"
 
 MCP_AGENT_INSTRUCTIONS = (
     "You are connected to Kube GPU Cloud, an enterprise Kubernetes GPU platform. "
@@ -208,19 +208,22 @@ MCP_TOOLS: list[dict[str, Any]] = [
     {
         "name": "gpu_submit_scheduler_job",
         "description": (
-            "[Step 3 — Enqueue Job] Submit a prioritized GPU job to the intelligent scheduler queue "
-            "(supports normal, urgent, and preemptible priority tiers, partition routing, and 4-eyes approval gates)."
+            "[Step 3 — Enqueue Job] Submit a prioritized GPU (`gpus >= 1`) or CPU-only (`gpus = 0`, ETL/data-prep/eval) "
+            "job to the APEX v4 Mixed CPU+GPU scheduler queue (supports CPU-only node routing, reclaimable GPU-node "
+            "spillover with DataLoader anti-throttling, priority tiers, partition routing, and 4-eyes approval gates)."
         ),
         "inputSchema": {
             "type": "object",
             "properties": {
                 "name": {"type": "string", "description": "Job name"},
                 "cluster_id": {"type": "string", "description": "Optional target cluster ID (defaults to tenant default cluster). Subject to per-cluster RBAC."},
-                "gpus": {"type": "integer", "default": 1},
-                "gpu_sku": {"type": "string", "default": "NVIDIA-GB10"},
+                "gpus": {"type": "integer", "default": 1, "description": "Number of GPUs (>= 1 for GPU job, 0 for CPU-only job with anti-stranding co-scheduling)"},
+                "cpus": {"type": "integer", "default": 4, "description": "Requested host CPU cores"},
+                "memory_gib": {"type": "number", "default": 32.0, "description": "Requested host RAM in GiB"},
+                "gpu_sku": {"type": "string", "default": "NVIDIA-GB10", "description": "Preferred GPU SKU (auto-set to CPU-ONLY when gpus=0)"},
                 "priority_tier": {"type": "string", "default": "normal", "description": "emergency | high | normal | spot (aliases: urgent -> high, preemptible -> spot)"},
                 "estimated_minutes": {"type": "number", "default": 60},
-                "expected_sm_util_pct": {"type": "number", "description": "Optional expected GPU SM utilization % for APEX v3 scheduling & MPS co-location"},
+                "expected_sm_util_pct": {"type": "number", "description": "Optional expected GPU SM utilization % for APEX v4 scheduling & MPS co-location"},
                 "max_acceptable_slowdown_pct": {"type": "number", "default": 25.0, "description": "Max acceptable slowdown % on lower-tier GPU"},
                 "team_id": {"type": "string", "default": "default"},
             },
