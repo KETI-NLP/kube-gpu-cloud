@@ -1680,6 +1680,78 @@ class PluggableSchedulerEngine:
             "comparisons": comparisons,
         }
 
+    def detect_cluster_gpu_mode(
+        self,
+        *,
+        tenant_id: str,
+        cluster_id: str,
+        dra_device_class: str = "gpu.nvidia.com",
+        cluster_registry: Any | None = None,
+        k8s_executor: Any | None = None,
+    ) -> str:
+        """Auto-detect Kubernetes DRA v1 (`resource.k8s.io/v1`) vs legacy `nvidia.com/gpu` device-plugin (v4.31.0)."""
+        dc = (dra_device_class or "gpu.nvidia.com").strip()
+        path = f"/apis/resource.k8s.io/v1/deviceclasses/{dc}"
+        try:
+            if k8s_executor is not None:
+                sc, _ = k8s_executor(cluster_id, "GET", path, None)
+            elif cluster_registry is not None and hasattr(cluster_registry, "k8s_request"):
+                sc, _ = cluster_registry.k8s_request(tenant_id, cluster_id, "GET", path, None)
+            else:
+                return "device_plugin"
+            return "dra" if sc == 200 else "device_plugin"
+        except Exception:
+            return "device_plugin"
+
+    def build_dra_claim_template(
+        self,
+        job_id: str,
+        *,
+        tenant_id: str,
+        namespace: str = "default",
+        dra_device_class: str = "gpu.nvidia.com",
+    ) -> dict[str, Any] | None:
+        """Build a Kubernetes `resource.k8s.io/v1` ResourceClaimTemplate for DRA GPU allocation (v4.31.0)."""
+        job = self.get_job(job_id, tenant_id=tenant_id)
+        if job is None:
+            raise KeyError("JobNotFound")
+        gpus = int(job.get("gpus", 0))
+        if gpus <= 0:
+            return None
+        clean_ns = (namespace or "default").strip().lower()
+        k8s_name = f"gp-job-{job['id'].replace('_', '-').lower()}"[:58]
+        tpl_name = f"{k8s_name}-gpu"[:63]
+        dc = (dra_device_class or "gpu.nvidia.com").strip()
+        return {
+            "apiVersion": "resource.k8s.io/v1",
+            "kind": "ResourceClaimTemplate",
+            "metadata": {
+                "name": tpl_name,
+                "namespace": clean_ns,
+                "labels": {
+                    "gpu-platform.io/job-id": str(job["id"]),
+                    "gpu-platform.io/team": str(job.get("team_id", "default")),
+                    "gpu-platform.io/managed-by": "kube-gpu-cloud",
+                },
+            },
+            "spec": {
+                "spec": {
+                    "devices": {
+                        "requests": [
+                            {
+                                "name": "gpu",
+                                "exactly": {
+                                    "deviceClassName": dc,
+                                    "allocationMode": "ExactCount",
+                                    "count": gpus,
+                                },
+                            }
+                        ]
+                    }
+                }
+            },
+        }
+
     def build_k8s_job_manifest(
         self,
         job_id: str,
@@ -1688,23 +1760,29 @@ class PluggableSchedulerEngine:
         namespace: str = "default",
         command: list[str] | None = None,
         default_image: str = "nvcr.io/nvidia/pytorch:24.10-py3",
+        gpu_allocation_mode: str = "device_plugin",
+        dra_device_class: str = "gpu.nvidia.com",
+        dra_claim_template_name: str | None = None,
     ) -> dict[str, Any]:
-        """P1-6: Synthesize a runnable Kubernetes `batch/v1 Job` combining GPU/CPU/RAM,
-        Tier-1 ephemeral-storage, Tier-2/3 PVC/NFS/S3 volume mounts + initContainers, and imagePullSecrets!
+        """P1-6 + v4.31.0: Synthesize a runnable Kubernetes `batch/v1 Job` combining GPU (DRA v1 ResourceClaimTemplate
+        or legacy `nvidia.com/gpu`), CPU/RAM, Tier-1 ephemeral-storage, Tier-2/3 PVC/NFS/S3 mounts + initContainers,
+        and imagePullSecrets.
         """
         job = self.get_job(job_id, tenant_id=tenant_id)
         if job is None:
             raise KeyError("JobNotFound")
         clean_ns = (namespace or "default").strip().lower()
-        k8s_name = f"gp-job-{job['id'].replace('_', '-').lower()}"[:63]
+        k8s_name = f"gp-job-{job['id'].replace('_', '-').lower()}"[:58]
         gpus = int(job.get("gpus", 0))
         cpus = max(1, int(job.get("cpus", 4)))
         mem_gi = max(1, int(round(float(job.get("memory_gib", 32.0)))))
         st_gi = float(job.get("storage_gib") or 0.0)
+        mode = (gpu_allocation_mode or "device_plugin").strip().lower()
+        use_dra = gpus > 0 and mode == "dra"
 
         requests: dict[str, str] = {"cpu": str(cpus), "memory": f"{mem_gi}Gi"}
         limits: dict[str, str] = {"cpu": str(cpus), "memory": f"{mem_gi}Gi"}
-        if gpus > 0:
+        if gpus > 0 and not use_dra:
             requests["nvidia.com/gpu"] = str(gpus)
             limits["nvidia.com/gpu"] = str(gpus)
         if st_gi > 0.0:
@@ -1718,10 +1796,14 @@ class PluggableSchedulerEngine:
         init_containers = list(pod_st.get("k8s_init_containers") or [])
         pull_secrets = list(job.get("image_pull_secrets") or [])
 
+        res_block: dict[str, Any] = {"requests": requests, "limits": limits}
+        if use_dra:
+            res_block["claims"] = [{"name": "gpu"}]
+
         container: dict[str, Any] = {
             "name": "workload",
             "image": str(job.get("image") or default_image),
-            "resources": {"requests": requests, "limits": limits},
+            "resources": res_block,
         }
         if command:
             container["command"] = [str(c) for c in command]
@@ -1732,6 +1814,9 @@ class PluggableSchedulerEngine:
             "restartPolicy": "Never",
             "containers": [container],
         }
+        if use_dra:
+            tpl_name = (dra_claim_template_name or f"{k8s_name}-gpu")[:63]
+            pod_spec["resourceClaims"] = [{"name": "gpu", "resourceClaimTemplateName": tpl_name}]
         if init_containers:
             pod_spec["initContainers"] = init_containers
         if volumes:
@@ -1751,6 +1836,7 @@ class PluggableSchedulerEngine:
                 "labels": {
                     "gpu-platform.io/job-id": str(job["id"]),
                     "gpu-platform.io/team": str(job.get("team_id", "default")),
+                    "gpu-platform.io/gpu-mode": "dra" if use_dra else ("device_plugin" if gpus > 0 else "cpu_only"),
                     "gpu-platform.io/managed-by": "kube-gpu-cloud",
                 },
             },
@@ -1771,6 +1857,8 @@ class PluggableSchedulerEngine:
         cluster_id: str,
         namespace: str,
         k8s_job_name: str,
+        gpu_allocation_mode: str = "device_plugin",
+        dra_claim_template_name: str | None = None,
     ) -> dict[str, Any]:
         """Persist live K8s batch/v1 Job reference on a scheduler job for automatic status back-sync (v4.30.0)."""
         with self._lock:
@@ -1781,6 +1869,8 @@ class PluggableSchedulerEngine:
                 "cluster_id": cluster_id,
                 "namespace": namespace,
                 "k8s_job_name": k8s_job_name,
+                "gpu_allocation_mode": gpu_allocation_mode,
+                "dra_claim_template_name": dra_claim_template_name,
                 "k8s_state": "Active",
                 "launched_at": datetime.now(UTC).isoformat(),
             }
@@ -2623,6 +2713,8 @@ def register_scheduling_policy_routes(
     def get_sched_job_k8s_manifest(
         job_id: str,
         namespace: str = Query(default="default"),
+        gpu_allocation_mode: str = Query(default="auto"),
+        dra_device_class: str = Query(default="gpu.nvidia.com"),
         authorization: str | None = Header(default=None),
     ):
         tid, _owner = authenticate_actor_or_api_key(
@@ -2634,10 +2726,49 @@ def register_scheduling_policy_routes(
             required_scope="monitoring:read",
         )
         try:
-            mf = eng.build_k8s_job_manifest(job_id, tenant_id=tid, namespace=namespace)
+            job = eng.get_job(job_id, tenant_id=tid)
+            if job is None:
+                raise KeyError("JobNotFound")
+            cid = str(job.get("cluster_id") or "in-cluster-local")
+            req_mode = (gpu_allocation_mode or "auto").strip().lower()
+            if req_mode == "auto":
+                eff_mode = (
+                    eng.detect_cluster_gpu_mode(
+                        tenant_id=tid,
+                        cluster_id=cid,
+                        dra_device_class=dra_device_class,
+                        cluster_registry=getattr(app.state, "cluster_registry", None),
+                    )
+                    if int(job.get("gpus", 0)) > 0
+                    else "cpu_only"
+                )
+            else:
+                eff_mode = req_mode
+            dra_tpl = (
+                eng.build_dra_claim_template(
+                    job_id, tenant_id=tid, namespace=namespace, dra_device_class=dra_device_class
+                )
+                if eff_mode == "dra"
+                else None
+            )
+            mf = eng.build_k8s_job_manifest(
+                job_id,
+                tenant_id=tid,
+                namespace=namespace,
+                gpu_allocation_mode=eff_mode,
+                dra_device_class=dra_device_class,
+                dra_claim_template_name=str(dra_tpl["metadata"]["name"]) if dra_tpl else None,
+            )
         except KeyError:
             return JSONResponse({"error": {"code": "NotFound", "message": "Job not found"}}, status_code=404)
-        return JSONResponse({"job_id": job_id, "manifest": mf})
+        return JSONResponse(
+            {
+                "job_id": job_id,
+                "gpu_allocation_mode": eff_mode,
+                "manifest": mf,
+                "dra_claim_template": dra_tpl,
+            }
+        )
 
     @app.post("/api/v1/scheduler/jobs/{job_id}/launch-k8s", include_in_schema=False)
     async def launch_sched_job_k8s(
@@ -2656,19 +2787,65 @@ def register_scheduling_policy_routes(
             ns = str(body.get("namespace") or "default").strip().lower()
             dry_run = bool(body.get("dry_run", True))
             cmd = body.get("command")
+            req_mode = str(body.get("gpu_allocation_mode") or "auto").strip().lower()
+            dra_dc = str(body.get("dra_device_class") or "gpu.nvidia.com").strip()
+            job = eng.get_job(job_id, tenant_id=tid)
+            if job is None:
+                raise KeyError("JobNotFound")
+            cid = str(job.get("cluster_id") or "in-cluster-local")
+            reg = getattr(app.state, "cluster_registry", None)
+            if req_mode == "auto":
+                eff_mode = (
+                    eng.detect_cluster_gpu_mode(
+                        tenant_id=tid,
+                        cluster_id=cid,
+                        dra_device_class=dra_dc,
+                        cluster_registry=reg,
+                    )
+                    if int(job.get("gpus", 0)) > 0
+                    else "cpu_only"
+                )
+            else:
+                eff_mode = req_mode
+            dra_tpl = (
+                eng.build_dra_claim_template(job_id, tenant_id=tid, namespace=ns, dra_device_class=dra_dc)
+                if eff_mode == "dra"
+                else None
+            )
             mf = eng.build_k8s_job_manifest(
                 job_id,
                 tenant_id=tid,
                 namespace=ns,
                 command=list(cmd) if isinstance(cmd, list) else None,
+                gpu_allocation_mode=eff_mode,
+                dra_device_class=dra_dc,
+                dra_claim_template_name=str(dra_tpl["metadata"]["name"]) if dra_tpl else None,
             )
-            job = eng.get_job(job_id, tenant_id=tid)
-            cid = str((job or {}).get("cluster_id") or "in-cluster-local")
             if dry_run:
-                return JSONResponse({"launched": False, "dry_run": True, "cluster_id": cid, "manifest": mf})
-            reg = getattr(app.state, "cluster_registry", None)
+                return JSONResponse(
+                    {
+                        "launched": False,
+                        "dry_run": True,
+                        "cluster_id": cid,
+                        "gpu_allocation_mode": eff_mode,
+                        "dra_claim_template": dra_tpl,
+                        "manifest": mf,
+                    }
+                )
             if reg is None or not hasattr(reg, "k8s_request"):
                 raise ValueError("Cluster registry connector unavailable for live K8s launch")
+            dra_tpl_name: str | None = None
+            if dra_tpl is not None:
+                dra_tpl_name = str(dra_tpl["metadata"]["name"])
+                sc_d, resp_d = reg.k8s_request(
+                    tid,
+                    cid,
+                    "POST",
+                    f"/apis/resource.k8s.io/v1/namespaces/{ns}/resourceclaimtemplates",
+                    dra_tpl,
+                )
+                if sc_d not in (200, 201, 409):
+                    raise ValueError(f"K8s DRA ResourceClaimTemplate creation failed ({sc_d}): {resp_d.get('message', '')}")
             sc, resp = reg.k8s_request(tid, cid, "POST", f"/apis/batch/v1/namespaces/{ns}/jobs", mf)
             if sc not in (200, 201):
                 raise ValueError(f"K8s Job launch failed ({sc}): {resp.get('message', '')}")
@@ -2678,8 +2855,21 @@ def register_scheduling_policy_routes(
                 cluster_id=cid,
                 namespace=ns,
                 k8s_job_name=str(mf["metadata"]["name"]),
+                gpu_allocation_mode=eff_mode,
+                dra_claim_template_name=dra_tpl_name,
             )
-            return JSONResponse({"launched": True, "dry_run": False, "cluster_id": cid, "http_status": sc, "manifest": mf}, status_code=201)
+            return JSONResponse(
+                {
+                    "launched": True,
+                    "dry_run": False,
+                    "cluster_id": cid,
+                    "gpu_allocation_mode": eff_mode,
+                    "dra_claim_template": dra_tpl,
+                    "http_status": sc,
+                    "manifest": mf,
+                },
+                status_code=201,
+            )
         except KeyError:
             return JSONResponse({"error": {"code": "NotFound", "message": "Job not found"}}, status_code=404)
         except (ValueError, RuntimeError) as exc:

@@ -218,5 +218,5 @@ def test_v426_end_to_end_dispatch_evacuation_drainback_and_version(h) -> None:
     init_platform_extensions(h.dsn)
     app = create_app(h.service, h.db.run, "test-secret-v426-apex-v5-32chars!", profile="local")
     client = TestClient(app)
-    assert client.get("/version").json()["version"] == "4.30.0"
+    assert client.get("/version").json()["version"] == "4.31.0"
     assert "Apex Throughput Flow v5" in client.get("/ui").text

@@ -23,7 +23,7 @@ from fastapi.responses import JSONResponse, Response
 from gpu_platform.application.org_teams import authenticate_actor_or_api_key
 
 MCP_PROTOCOL_VERSION = "2025-03-26"
-MCP_SERVER_VERSION = "4.30.0"
+MCP_SERVER_VERSION = "4.31.0"
 
 MCP_AGENT_INSTRUCTIONS = (
     "You are connected to Kube GPU Cloud, an enterprise Kubernetes GPU platform. "
@@ -631,6 +631,8 @@ MCP_TOOLS: list[dict[str, Any]] = [
                 "namespace": {"type": "string", "default": "default"},
                 "launch": {"type": "boolean", "default": False, "description": "If true, invoke POST /launch-k8s instead of GET /k8s-manifest"},
                 "dry_run": {"type": "boolean", "default": True, "description": "When launch=true, defaults to dry_run=true (safe preview)"},
+                "gpu_allocation_mode": {"type": "string", "default": "auto", "description": "auto (auto-detects DRA v1 vs legacy nvidia.com/gpu) | dra | device_plugin"},
+                "dra_device_class": {"type": "string", "default": "gpu.nvidia.com", "description": "Kubernetes DRA v1 DeviceClass name (e.g. gpu.nvidia.com or mig.nvidia.com)"},
                 "command": {"type": "array", "items": {"type": "string"}, "description": "Optional container entrypoint command override"},
             },
             "required": ["job_id"],
@@ -978,16 +980,26 @@ async def _dispatch_tool_in_process(
             )
         if name == "gpu_job_k8s_manifest":
             jid = urllib.parse.quote(str(args["job_id"]), safe="")
+            mode_arg = str(args.get("gpu_allocation_mode") or "auto")
+            dc_arg = str(args.get("dra_device_class") or "gpu.nvidia.com")
             if bool(args.get("launch", False)):
                 body: dict[str, Any] = {
                     "namespace": str(args.get("namespace") or "default"),
                     "dry_run": bool(args.get("dry_run", True)),
+                    "gpu_allocation_mode": mode_arg,
+                    "dra_device_class": dc_arg,
                 }
                 if args.get("command"):
                     body["command"] = list(args["command"])
                 return await _req("POST", f"/api/v1/scheduler/jobs/{jid}/launch-k8s", body)
-            ns = urllib.parse.quote(str(args.get("namespace") or "default"), safe="")
-            return await _req("GET", f"/api/v1/scheduler/jobs/{jid}/k8s-manifest?namespace={ns}")
+            qs = urllib.parse.urlencode(
+                {
+                    "namespace": str(args.get("namespace") or "default"),
+                    "gpu_allocation_mode": mode_arg,
+                    "dra_device_class": dc_arg,
+                }
+            )
+            return await _req("GET", f"/api/v1/scheduler/jobs/{jid}/k8s-manifest?{qs}")
         if name == "gpu_snapshot_volume":
             vid = urllib.parse.quote(str(args["volume_id"]), safe="")
             return await _req(
