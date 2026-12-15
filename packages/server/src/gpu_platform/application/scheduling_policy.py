@@ -363,6 +363,8 @@ class PluggableSchedulerEngine:
         storage_gib: float = 0.0,
         volume_mounts: list[dict[str, Any]] | None = None,
         pod_storage_spec: dict[str, Any] | None = None,
+        image: str | None = None,
+        image_pull_secrets: list[dict[str, str]] | None = None,
         priority_tier: str = "normal",
         estimated_minutes: float = 60.0,
         estimated_microcredits: int = 0,
@@ -449,6 +451,10 @@ class PluggableSchedulerEngine:
             manifest.setdefault("volume_mounts", list(volume_mounts))
         if pod_storage_spec:
             manifest.setdefault("pod_storage_spec", dict(pod_storage_spec))
+        if image:
+            manifest.setdefault("image", str(image).strip())
+        if image_pull_secrets:
+            manifest.setdefault("image_pull_secrets", list(image_pull_secrets))
         manifest.setdefault("captured_at", datetime.now(UTC).isoformat())
 
         norm_cid = (
@@ -471,6 +477,8 @@ class PluggableSchedulerEngine:
             "storage_gib": max(0.0, float(storage_gib)),
             "volume_mounts": list(volume_mounts or []),
             "pod_storage_spec": dict(pod_storage_spec) if pod_storage_spec else None,
+            "image": str(image).strip() if image else None,
+            "image_pull_secrets": list(image_pull_secrets or []),
             "gpu_sku": gpu_sku,
             "workload_profile": workload_profile.strip().lower(),
             "priority_tier": tier,
@@ -1949,6 +1957,29 @@ def register_scheduling_policy_routes(
                         gpus=req_gpus,
                     )
                     resolved_mounts = list(pod_storage_spec.get("resolved_mounts") or [])
+            req_image = str(body.get("image") or "").strip() or None
+            resolved_pull_secrets: list[dict[str, str]] = []
+            if req_image:
+                crm = getattr(app.state, "container_registry_manager", None)
+                if crm is not None and hasattr(crm, "resolve_image_and_pull_secrets"):
+                    img_check = crm.resolve_image_and_pull_secrets(
+                        tenant_id=tid,
+                        image=req_image,
+                        cluster_id=req_cid,
+                    )
+                    if not img_check.get("allowed", False):
+                        return JSONResponse(
+                            {
+                                "error": {
+                                    "code": "ImagePolicyViolation",
+                                    "message": f"Image '{req_image}' violates registry policy: {img_check.get('violations')}",
+                                    "violations": img_check.get("violations"),
+                                    "allowed_registries": img_check.get("allowed_registries"),
+                                }
+                            },
+                            status_code=422,
+                        )
+                    resolved_pull_secrets = list(img_check.get("image_pull_secrets") or [])
             doc = eng.submit_job(
                 tenant_id=tid,
                 owner_id=owner,
@@ -1961,6 +1992,8 @@ def register_scheduling_policy_routes(
                 storage_gib=req_storage,
                 volume_mounts=resolved_mounts,
                 pod_storage_spec=pod_storage_spec,
+                image=req_image,
+                image_pull_secrets=resolved_pull_secrets,
                 priority_tier=req_priority,
                 estimated_minutes=req_minutes,
                 estimated_microcredits=est_uc,

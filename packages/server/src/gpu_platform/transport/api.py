@@ -30,6 +30,7 @@ from gpu_platform.application.cluster_optimizer import register_cluster_optimize
 from gpu_platform.application.cluster_registry import register_cluster_registry_routes
 from gpu_platform.application.cluster_sessions import validate_cluster_signers
 from gpu_platform.application.compliance_netpol import register_compliance_netpol_routes
+from gpu_platform.application.container_registries import register_container_registry_routes
 from gpu_platform.application.credits import CreditService
 from gpu_platform.application.dx_volumes_secrets import register_dx_volumes_secrets_routes
 from gpu_platform.application.fair_share import register_fair_share_routes
@@ -874,7 +875,7 @@ def create_app(
         state_store=active_state_store,
         signing_secret=cursor_secret,
         metrics_registry=metrics_registry,
-        platform_version="4.27.0",
+        platform_version="4.28.0",
     )
     register_multimodal_and_reconciler_routes(
         app,
@@ -970,6 +971,14 @@ def create_app(
         state_store=active_state_store,
         master_secret=cursor_secret,
     )
+    register_container_registry_routes(
+        app,
+        service.uow,
+        run,
+        token,
+        state_store=active_state_store,
+        master_secret=cursor_secret,
+    )
     register_mcp_http_routes(
         app,
         service.uow,
@@ -982,6 +991,6 @@ def create_app(
         run,
         token,
         state_store=active_state_store,
-        platform_version="4.27.0",
+        platform_version="4.28.0",
     )
     return app

@@ -23,7 +23,7 @@ from fastapi.responses import JSONResponse, Response
 from gpu_platform.application.org_teams import authenticate_actor_or_api_key
 
 MCP_PROTOCOL_VERSION = "2025-03-26"
-MCP_SERVER_VERSION = "4.27.0"
+MCP_SERVER_VERSION = "4.28.0"
 
 MCP_AGENT_INSTRUCTIONS = (
     "You are connected to Kube GPU Cloud, an enterprise Kubernetes GPU platform. "
@@ -225,6 +225,10 @@ MCP_TOOLS: list[dict[str, Any]] = [
                     "type": "array",
                     "items": {"type": "string"},
                     "description": "Optional Tier-2/3 persistent volumes to mount (e.g. ['team-datasets:/data:ro', 'my-ckpt:/ckpt:rw'])",
+                },
+                "image": {
+                    "type": "string",
+                    "description": "Optional container image URI (validated against dynamic tenant registered registries; auto-attaches imagePullSecrets)",
                 },
                 "gpu_sku": {"type": "string", "default": "NVIDIA-GB10", "description": "Preferred GPU SKU (auto-set to CPU-ONLY when gpus=0)"},
                 "priority_tier": {"type": "string", "default": "normal", "description": "emergency | high | normal | spot (aliases: urgent -> high, preemptible -> spot)"},
@@ -592,6 +596,79 @@ MCP_TOOLS: list[dict[str, Any]] = [
         },
     },
     {
+        "name": "gpu_list_registries",
+        "description": "List registered container registries (AWS ECR, GCP Artifact Registry, Docker Hub, GHCR, NVIDIA NGC, Harbor, In-Cluster OCI) and dynamic allowed image prefixes.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "cluster_id": {"type": "string", "description": "Optional cluster filter"},
+            },
+        },
+    },
+    {
+        "name": "gpu_register_registry",
+        "description": (
+            "Register an existing external/cloud container image registry (aws_ecr | gcp_gar | dockerhub | ghcr | ngc | harbor | custom_oci) "
+            "with encrypted credentials at rest and automatic dynamic image policy integration (requires ops:admin)."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "name": {"type": "string", "description": "Registry name (e.g. prod-ecr, gcp-ml-gar, corp-harbor)"},
+                "provider": {"type": "string", "description": "aws_ecr | gcp_gar | dockerhub | ghcr | ngc | harbor | custom_oci"},
+                "endpoint": {"type": "string", "description": "Registry host (optional for dockerhub/ghcr/ngc/aws_ecr with account+region/gcp_gar with location)"},
+                "repository_prefix": {"type": "string", "description": "Optional repository namespace prefix"},
+                "username": {"type": "string"},
+                "password": {"type": "string"},
+                "token": {"type": "string"},
+                "aws_account_id": {"type": "string"},
+                "aws_region": {"type": "string", "default": "ap-northeast-2"},
+                "aws_access_key_id": {"type": "string"},
+                "aws_secret_access_key": {"type": "string"},
+                "gcp_location": {"type": "string", "default": "asia-northeast3"},
+                "service_account_json": {"type": "string"},
+                "test_connection": {"type": "boolean", "default": False},
+            },
+            "required": ["name", "provider"],
+        },
+    },
+    {
+        "name": "gpu_provision_in_cluster_registry",
+        "description": (
+            "One-click provision (or generate K8s manifests for) an In-Cluster OCI Registry (registry2 or zot) "
+            "with PVC storage, Service (NodePort/ClusterIP), and optional Pull-Through Cache upstream mirror (requires ops:admin)."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "name": {"type": "string", "default": "local-oci"},
+                "cluster_id": {"type": "string", "description": "Target registered cluster ID"},
+                "namespace": {"type": "string", "default": "gpu-platform-registry"},
+                "engine": {"type": "string", "default": "registry2", "description": "registry2 | zot"},
+                "storage_class": {"type": "string", "default": "longhorn"},
+                "size_gib": {"type": "integer", "default": 200},
+                "service_type": {"type": "string", "default": "NodePort", "description": "NodePort | ClusterIP"},
+                "node_port": {"type": "integer", "default": 31550},
+                "pull_through_upstream": {"type": "string", "description": "Optional upstream URL (e.g. https://registry-1.docker.io) for Pull-Through Cache"},
+                "provision_k8s": {"type": "boolean", "default": False},
+            },
+            "required": ["name"],
+        },
+    },
+    {
+        "name": "gpu_sync_registry_pull_secret",
+        "description": "Generate and upsert a Kubernetes `kubernetes.io/dockerconfigjson` imagePullSecret onto a registered cluster & namespace (auto-refreshes AWS ECR tokens; requires ops:admin).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "registry_id": {"type": "string"},
+                "cluster_id": {"type": "string"},
+                "namespace": {"type": "string", "default": "default"},
+            },
+            "required": ["registry_id", "cluster_id"],
+        },
+    },
+    {
         "name": "gpu_diagnose_bottleneck",
         "description": "Diagnose GPU training bottlenecks (DataLoader I/O vs NCCL vs VRAM saturation) from utilization telemetry.",
         "inputSchema": {
@@ -780,6 +857,16 @@ async def _dispatch_tool_in_process(
             vid = urllib.parse.quote(str(args["volume_id"]), safe="")
             qs = "?delete_k8s_pvc=true" if bool(args.get("delete_k8s_pvc", False)) else ""
             return await _req("DELETE", f"/api/v1/volumes/{vid}{qs}")
+        if name == "gpu_list_registries":
+            qs = f"?cluster_id={urllib.parse.quote(str(args['cluster_id']))}" if args.get("cluster_id") else ""
+            return await _req("GET", f"/api/v1/registries{qs}")
+        if name == "gpu_register_registry":
+            return await _req("POST", "/api/v1/registries", args)
+        if name == "gpu_provision_in_cluster_registry":
+            return await _req("POST", "/api/v1/registries/provision-in-cluster", args)
+        if name == "gpu_sync_registry_pull_secret":
+            rid = urllib.parse.quote(str(args["registry_id"]), safe="")
+            return await _req("POST", f"/api/v1/registries/{rid}/sync-secret", args)
         if name == "gpu_diagnose_bottleneck":
             return await _req("POST", "/api/v1/telemetry/diagnose-bottleneck", args)
         if name == "gpu_defrag_plan":

@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import hashlib
 import os
 import re
 from typing import Any
@@ -112,26 +111,39 @@ def apply_openai_guardrail(
 
 
 def register_security_guardrail_routes(app, uow_factory, run, token_parser) -> None:
-    def _auth(authorization: str | None) -> None:
-        credential = token_parser(authorization)
+    def _auth_tenant(authorization: str | None) -> str:
+        from gpu_platform.application.org_teams import authenticate_actor_or_api_key
 
-        def _check() -> None:
-            with uow_factory() as u:
-                u.identity.authenticate(hashlib.sha256(credential.encode()).hexdigest())
-
-        run(_check)
+        tid, _owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="blueprints:read",
+        )
+        return tid
 
     @app.post("/api/v1/security/image-policy/evaluate", include_in_schema=False)
     async def check_image_policy(
         request: Request, authorization: str | None = Header(default=None)
     ):
-        _auth(authorization)
+        tid = _auth_tenant(authorization)
         try:
             body = await request.json()
-            result = evaluate_image_policy(
-                str(body["image"]),
-                require_digest=bool(body.get("require_digest", False)),
-            )
+            crm = getattr(app.state, "container_registry_manager", None)
+            if crm is not None and hasattr(crm, "resolve_image_and_pull_secrets"):
+                result = crm.resolve_image_and_pull_secrets(
+                    tenant_id=tid,
+                    image=str(body["image"]),
+                    cluster_id=body.get("cluster_id"),
+                    require_digest=bool(body.get("require_digest", False)),
+                )
+            else:
+                result = evaluate_image_policy(
+                    str(body["image"]),
+                    require_digest=bool(body.get("require_digest", False)),
+                )
         except (KeyError, ValueError, TypeError) as exc:
             return JSONResponse(
                 {"error": {"code": "InvalidInput", "message": str(exc)}}, status_code=422

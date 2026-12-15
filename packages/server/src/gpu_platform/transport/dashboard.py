@@ -1613,6 +1613,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
               <button type="button" class="topo-view-btn active" data-sview="nodes">🗺️ Node Placement Map</button>
               <button type="button" class="topo-view-btn" data-sview="list">📋 Service Directory</button>
               <button type="button" class="topo-view-btn" data-sview="storage">💾 Storage, Disks &amp; PVCs</button>
+              <button type="button" class="topo-view-btn" data-sview="registries">📦 Container Registries</button>
             </div>
             <button id="refreshServicesBtn" class="secondary">↻ Refresh Live</button>
           </div>
@@ -1764,6 +1765,105 @@ DASHBOARD_HTML = """<!DOCTYPE html>
               </table>
             </section>
           </div>
+        </div>
+
+        <!-- View 4: Universal Container Registry Hub (External Cloud/Private + In-Cluster OCI Provisioning) -->
+        <div id="svcView-registries" style="display:none;">
+          <section class="panel" style="margin-bottom:14px;">
+            <div class="panel-head">
+              <div>
+                <h3>📦 Universal Container Registry Hub (AWS ECR · GCP GAR · Docker Hub · GHCR · NGC · Harbor · In-Cluster OCI)</h3>
+                <div class="panel-desc">Register existing cloud/private registries with encrypted credentials, sync Kubernetes imagePullSecrets across clusters, or provision an In-Cluster OCI Registry with Pull-Through Cache</div>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <span class="badge" id="regCountBadge">0 registries</span>
+                <button type="button" class="btn primary" id="btnToggleRegExt">+ Register External / Cloud</button>
+                <button type="button" class="btn" id="btnToggleRegInCluster">⚡ Provision In-Cluster Registry</button>
+              </div>
+            </div>
+
+            <!-- External / Cloud Registry Form -->
+            <div id="regExtBox" style="display:none;margin-bottom:12px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);">
+              <div style="font-weight:600;margin-bottom:8px;">Register Existing / Cloud Container Registry</div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;">
+                <div><label>Registry Name</label><input id="regExtName" type="text" placeholder="e.g. prod-ecr, gcp-ml" /></div>
+                <div>
+                  <label>Provider</label>
+                  <select id="regExtProvider">
+                    <option value="aws_ecr">☁️ AWS ECR (SigV4 Auto-Token)</option>
+                    <option value="gcp_gar">☁️ GCP Artifact Registry</option>
+                    <option value="dockerhub">🐳 Docker Hub</option>
+                    <option value="ghcr">🐙 GitHub Container Registry (GHCR)</option>
+                    <option value="ngc">🟢 NVIDIA NGC (nvcr.io)</option>
+                    <option value="harbor">⚓ Harbor / Private OCI</option>
+                    <option value="custom_oci">🔧 Custom OCI v2 Registry</option>
+                  </select>
+                </div>
+                <div><label>Endpoint Host (optional for Cloud)</label><input id="regExtEndpoint" type="text" placeholder="harbor.corp.internal" /></div>
+                <div><label>Repo Prefix (optional)</label><input id="regExtPrefix" type="text" placeholder="my-org/ml" /></div>
+                <div class="reg-f-aws"><label>AWS Account ID</label><input id="regAwsAcct" type="text" placeholder="123456789012" /></div>
+                <div class="reg-f-aws"><label>AWS Region</label><input id="regAwsRegion" type="text" value="ap-northeast-2" /></div>
+                <div class="reg-f-aws"><label>AWS Access Key ID</label><input id="regAwsKey" type="text" placeholder="AKIA..." /></div>
+                <div class="reg-f-aws"><label>AWS Secret Access Key</label><input id="regAwsSecret" type="password" placeholder="••••••••" /></div>
+                <div class="reg-f-gcp" style="display:none;"><label>GCP Location</label><input id="regGcpLoc" type="text" value="asia-northeast3" /></div>
+                <div class="reg-f-gcp" style="display:none;grid-column:span 2;"><label>GCP Service Account JSON</label><input id="regGcpSaJson" type="password" placeholder='{"type":"service_account","client_email":"..."}' /></div>
+                <div class="reg-f-basic" style="display:none;"><label>Username</label><input id="regBasicUser" type="text" placeholder="username or $oauthtoken" /></div>
+                <div class="reg-f-basic" style="display:none;"><label>Password / Token / API Key</label><input id="regBasicPass" type="password" placeholder="••••••••" /></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px;flex-wrap:wrap;">
+                <label style="display:inline-flex;align-items:center;gap:6px;margin:0;cursor:pointer;">
+                  <input id="regExtTestChk" type="checkbox" checked />
+                  <span>Test live /v2/ connectivity &amp; auth on save</span>
+                </label>
+                <div style="display:flex;gap:8px;">
+                  <button type="button" class="btn" id="btnCancelRegExt">Cancel</button>
+                  <button type="button" class="btn primary" id="btnSubmitRegExt">Save Registry</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- In-Cluster Registry Provisioning Form -->
+            <div id="regInClusterBox" style="display:none;margin-bottom:12px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);">
+              <div style="font-weight:600;margin-bottom:8px;">⚡ Provision In-Cluster OCI Registry (PVC + Deployment + Service)</div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;">
+                <div><label>Registry Name</label><input id="regIcName" type="text" value="local-oci" /></div>
+                <div>
+                  <label>OCI Engine</label>
+                  <select id="regIcEngine">
+                    <option value="registry2">OCI Distribution (registry:2.8.3)</option>
+                    <option value="zot">Zot OCI Native (zot v2.1)</option>
+                  </select>
+                </div>
+                <div><label>K8s Namespace</label><input id="regIcNs" type="text" value="gpu-platform-registry" /></div>
+                <div><label>StorageClass</label><input id="regIcSc" type="text" list="volScDatalist" value="longhorn" /></div>
+                <div><label>PVC Storage (GiB)</label><input id="regIcSize" type="number" min="10" max="51200" value="200" /></div>
+                <div>
+                  <label>Service Type</label>
+                  <select id="regIcSvcType">
+                    <option value="NodePort">NodePort (Node-Local Pull)</option>
+                    <option value="ClusterIP">ClusterIP (Internal)</option>
+                  </select>
+                </div>
+                <div><label>NodePort (30000-32767)</label><input id="regIcPort" type="number" min="30000" max="32767" value="31550" /></div>
+                <div><label>Pull-Through Cache Upstream (optional)</label><input id="regIcProxy" type="text" placeholder="https://registry-1.docker.io" /></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px;flex-wrap:wrap;">
+                <label style="display:inline-flex;align-items:center;gap:6px;margin:0;cursor:pointer;">
+                  <input id="regIcLiveChk" type="checkbox" />
+                  <span>Deploy PVC + Deployment + Service live to selected cluster now</span>
+                </label>
+                <div style="display:flex;gap:8px;">
+                  <button type="button" class="btn" id="btnCancelRegIc">Cancel</button>
+                  <button type="button" class="btn primary" id="btnSubmitRegIc">Provision Registry</button>
+                </div>
+              </div>
+            </div>
+
+            <table>
+              <thead><tr><th>Name</th><th>Provider</th><th>Endpoint / Image Prefix</th><th>PullSecret</th><th>Synced Clusters</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="registriesTableBody"><tr><td colspan="7" style="color:var(--muted);">Loading container registries…</td></tr></tbody>
+            </table>
+          </section>
         </div>
       </div>
 
@@ -6326,10 +6426,11 @@ let svcCatFilter = "all";
 
 function switchSvcView(view) {
   document.querySelectorAll("#svcViewTabs .topo-view-btn").forEach((b) => b.classList.toggle("active", b.getAttribute("data-sview") === view));
-  ["nodes", "list", "storage"].forEach((v) => {
+  ["nodes", "list", "storage", "registries"].forEach((v) => {
     const el = $("svcView-" + v);
     if (el) el.style.display = v === view ? "" : "none";
   });
+  if (view === "registries") loadContainerRegistries(true);
 }
 
 function showServiceInspector(svcId, targetElId = "svcInspector") {
@@ -6634,6 +6735,173 @@ if ($("btnCancelCreateVol")) {
 if ($("volTierSelect")) $("volTierSelect").addEventListener("change", updateVolTierFields);
 if ($("btnSubmitCreateVol")) $("btnSubmitCreateVol").addEventListener("click", submitCreateManagedVolume);
 
+async function loadContainerRegistries(silent = false) {
+  const tok = getToken();
+  if (!tok) return;
+  try {
+    const cq = getSelectedClusterParam("?");
+    const res = await apiReq("GET", `/api/v1/registries${cq}`, tok);
+    const items = res.items || [];
+    if ($("regCountBadge")) $("regCountBadge").textContent = `${items.length} registries · ${(res.allowed_prefixes || []).length} allowed prefixes`;
+    const tb = $("registriesTableBody");
+    if (!tb) return;
+    if (!items.length) {
+      tb.innerHTML = '<tr><td colspan="7" style="color:var(--muted);">No custom registries registered yet. Click <strong>+ Register External / Cloud</strong> (AWS ECR, GCP GAR, Harbor, NGC) or <strong>⚡ Provision In-Cluster Registry</strong>.</td></tr>';
+      return;
+    }
+    tb.innerHTML = items.map((r) => {
+      const st = r.status || "Registered";
+      const stCls = (st === "Connected" || st === "Running") ? "ok" : (st === "AuthFailed" || st === "Unreachable" ? "bad" : "warn");
+      const synced = (r.synced_clusters || []).map((s) => `${s.cluster_id}/${s.namespace}`).join(", ") || "-";
+      const isIc = r.provider === "in_cluster";
+      const icLive = Boolean(r.in_cluster_spec && r.in_cluster_spec.provisioned_live);
+      return `<tr>
+        <td><strong>${esc(r.name)}</strong><div class="mono" style="font-size:10.5px;color:var(--muted);">${esc(r.id)}</div></td>
+        <td><span class="pill ${isIc ? "ok" : ""}">${esc(r.provider)}</span></td>
+        <td class="mono" style="font-size:11.5px;"><strong>${esc(r.endpoint)}</strong><div style="color:var(--muted);font-size:10.5px;">Allow: ${esc(r.image_prefix)}</div></td>
+        <td class="mono">${esc(r.pull_secret_name || "-")}</td>
+        <td class="mono" style="font-size:11px;">${esc(synced)}</td>
+        <td><span class="pill ${stCls}">${esc(st)}</span></td>
+        <td style="white-space:nowrap;">
+          <button type="button" class="btn" style="padding:3px 7px;font-size:11px;" onclick="testSavedRegistry('${esc(r.id)}')">Test</button>
+          ${!isIc ? `<button type="button" class="btn" style="padding:3px 7px;font-size:11px;" onclick="syncRegistryPullSecret('${esc(r.id)}')">Sync Secret</button>` : ""}
+          <button type="button" class="btn" style="padding:3px 7px;font-size:11px;color:var(--bad);" onclick="deleteContainerRegistry('${esc(r.id)}',${icLive ? "true" : "false"})">Delete</button>
+        </td>
+      </tr>`;
+    }).join("");
+  } catch (err) {
+    if (!silent) showToast(`Registry load error: ${err.message}`, "bad");
+  }
+}
+
+function updateRegProviderFields() {
+  const p = $("regExtProvider") ? $("regExtProvider").value : "aws_ecr";
+  document.querySelectorAll(".reg-f-aws").forEach((el) => { el.style.display = (p === "aws_ecr") ? "" : "none"; });
+  document.querySelectorAll(".reg-f-gcp").forEach((el) => { el.style.display = (p === "gcp_gar") ? "" : "none"; });
+  document.querySelectorAll(".reg-f-basic").forEach((el) => { el.style.display = (p !== "aws_ecr" && p !== "gcp_gar") ? "" : "none"; });
+}
+
+async function submitRegisterExternalRegistry() {
+  const tok = getToken();
+  if (!tok) { openLoginModal(); return; }
+  const provider = $("regExtProvider").value;
+  const payload = {
+    name: ($("regExtName").value || "").trim(),
+    provider,
+    endpoint: ($("regExtEndpoint").value || "").trim(),
+    repository_prefix: ($("regExtPrefix").value || "").trim(),
+    test_connection: Boolean($("regExtTestChk") && $("regExtTestChk").checked),
+  };
+  if (provider === "aws_ecr") {
+    payload.aws_account_id = ($("regAwsAcct").value || "").trim();
+    payload.aws_region = ($("regAwsRegion").value || "ap-northeast-2").trim();
+    payload.aws_access_key_id = ($("regAwsKey").value || "").trim();
+    payload.aws_secret_access_key = ($("regAwsSecret").value || "").trim();
+  } else if (provider === "gcp_gar") {
+    payload.gcp_location = ($("regGcpLoc").value || "asia-northeast3").trim();
+    payload.service_account_json = ($("regGcpSaJson").value || "").trim();
+  } else {
+    payload.username = ($("regBasicUser").value || "").trim();
+    payload.password = ($("regBasicPass").value || "").trim();
+  }
+  try {
+    const rec = await apiReq("POST", "/api/v1/registries", tok, payload);
+    showToast(`Registry '${rec.name}' saved (${rec.status})`, "ok");
+    if ($("regExtBox")) $("regExtBox").style.display = "none";
+    await loadContainerRegistries(true);
+  } catch (err) {
+    showToast(`Register registry failed: ${err.message}`, "bad");
+  }
+}
+
+async function submitProvisionInClusterRegistry() {
+  const tok = getToken();
+  if (!tok) { openLoginModal(); return; }
+  const activeCid = ($("globalClusterSelect")?.value || "").trim();
+  const payload = {
+    name: ($("regIcName").value || "local-oci").trim(),
+    cluster_id: activeCid || "auto",
+    engine: $("regIcEngine").value,
+    namespace: ($("regIcNs").value || "gpu-platform-registry").trim(),
+    storage_class: ($("regIcSc").value || "longhorn").trim(),
+    size_gib: parseInt($("regIcSize").value || "200", 10),
+    service_type: $("regIcSvcType").value,
+    node_port: parseInt($("regIcPort").value || "31550", 10),
+    pull_through_upstream: ($("regIcProxy").value || "").trim() || undefined,
+    provision_k8s: Boolean($("regIcLiveChk") && $("regIcLiveChk").checked),
+  };
+  try {
+    const rec = await apiReq("POST", "/api/v1/registries/provision-in-cluster", tok, payload);
+    showToast(`In-cluster registry '${rec.name}' ready (${rec.status} · ${rec.endpoint})`, "ok");
+    if ($("regInClusterBox")) $("regInClusterBox").style.display = "none";
+    await loadContainerRegistries(true);
+  } catch (err) {
+    showToast(`Provision failed: ${err.message}`, "bad");
+  }
+}
+
+async function testSavedRegistry(rid) {
+  const tok = getToken();
+  if (!tok) return;
+  try {
+    const res = await apiReq("POST", `/api/v1/registries/${encodeURIComponent(rid)}/test`, tok, {});
+    const p = res.probe || {};
+    showToast(`Probe ${p.status || "Done"}${p.latency_ms ? ` (${p.latency_ms}ms)` : ""}${p.error ? `: ${p.error}` : ""}`, p.ok ? "ok" : "warn");
+    await loadContainerRegistries(true);
+  } catch (err) {
+    showToast(`Probe error: ${err.message}`, "bad");
+  }
+}
+
+async function syncRegistryPullSecret(rid) {
+  const tok = getToken();
+  if (!tok) return;
+  const activeCid = ($("globalClusterSelect")?.value || "").trim() || "auto";
+  const ns = prompt("Target Kubernetes namespace for imagePullSecret:", "default");
+  if (!ns) return;
+  try {
+    const res = await apiReq("POST", `/api/v1/registries/${encodeURIComponent(rid)}/sync-secret`, tok, { cluster_id: activeCid, namespace: ns.trim() });
+    showToast(`Secret '${res.secret_name}' ${res.action} in ${res.cluster_id}/${res.namespace}`, "ok");
+    await loadContainerRegistries(true);
+  } catch (err) {
+    showToast(`Sync secret failed: ${err.message}`, "bad");
+  }
+}
+
+async function deleteContainerRegistry(rid, isLiveIc) {
+  const tok = getToken();
+  if (!tok) return;
+  const delK8s = isLiveIc ? confirm("Also delete the in-cluster Registry Deployment & Service from Kubernetes?") : false;
+  try {
+    await apiReq("DELETE", `/api/v1/registries/${encodeURIComponent(rid)}${delK8s ? "?delete_k8s_resources=true" : ""}`, tok);
+    showToast("Registry deleted", "ok");
+    await loadContainerRegistries(true);
+  } catch (err) {
+    showToast(`Delete failed: ${err.message}`, "bad");
+  }
+}
+
+if ($("btnToggleRegExt")) {
+  $("btnToggleRegExt").addEventListener("click", () => {
+    if ($("regInClusterBox")) $("regInClusterBox").style.display = "none";
+    const b = $("regExtBox");
+    if (b) b.style.display = (b.style.display === "none" ? "block" : "none");
+    updateRegProviderFields();
+  });
+}
+if ($("btnCancelRegExt")) $("btnCancelRegExt").addEventListener("click", () => { if ($("regExtBox")) $("regExtBox").style.display = "none"; });
+if ($("regExtProvider")) $("regExtProvider").addEventListener("change", updateRegProviderFields);
+if ($("btnSubmitRegExt")) $("btnSubmitRegExt").addEventListener("click", submitRegisterExternalRegistry);
+if ($("btnToggleRegInCluster")) {
+  $("btnToggleRegInCluster").addEventListener("click", () => {
+    if ($("regExtBox")) $("regExtBox").style.display = "none";
+    const b = $("regInClusterBox");
+    if (b) b.style.display = (b.style.display === "none" ? "block" : "none");
+  });
+}
+if ($("btnCancelRegIc")) $("btnCancelRegIc").addEventListener("click", () => { if ($("regInClusterBox")) $("regInClusterBox").style.display = "none"; });
+if ($("btnSubmitRegIc")) $("btnSubmitRegIc").addEventListener("click", submitProvisionInClusterRegistry);
+
 async function loadClusterServicesAndStorage(silent = false) {
   const tok = getToken();
   if (!tok) { if (!silent) openLoginModal(); return; }
@@ -6644,6 +6912,7 @@ async function loadClusterServicesAndStorage(silent = false) {
       apiReq("GET", `/api/v1/cluster-monitor/storage${cq}`, tok),
     ]);
     loadManagedVolumes(true);
+    loadContainerRegistries(true);
     lastServicesData = svc;
     lastStorageData = stor;
     const ss = svc.summary || {};
