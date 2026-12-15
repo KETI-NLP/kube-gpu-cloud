@@ -148,6 +148,8 @@ class GuardrailProfileManager:
         allowed_clusters: list[str] | None = None,
         blocked_mcp_tools: list[str] | None = None,
         allow_urgent_expedite: bool = False,
+        max_persistent_storage_gib: int = 0,
+        max_ephemeral_storage_gib: int = 0,
     ) -> dict[str, Any]:
         clean_name = str(name or "").strip()
         if not clean_name:
@@ -178,6 +180,8 @@ class GuardrailProfileManager:
                 "allowed_clusters": clusters,
                 "blocked_mcp_tools": blocked,
                 "allow_urgent_expedite": bool(allow_urgent_expedite),
+                "max_persistent_storage_gib": max(0, int(max_persistent_storage_gib)),
+                "max_ephemeral_storage_gib": max(0, int(max_ephemeral_storage_gib)),
                 "is_preset": bool(prev.get("is_preset", False)) if prev else False,
                 "created_at": str(prev.get("created_at", now)) if prev else now,
                 "updated_at": now,
@@ -621,6 +625,7 @@ class GuardrailProfileManager:
         cluster_id: str | None = None,
         cluster_action: str = "submit",
         estimated_microcredits: int = 0,
+        storage_gib: float | None = None,
     ) -> tuple[bool, dict[str, Any] | None]:
         """Enforce effective Guardrail (including multi-cluster RBAC, max_concurrent_gpus & personal/team budget)."""
         if cluster_id is not None:
@@ -721,6 +726,21 @@ class GuardrailProfileManager:
                     "guardrail_name": gr["name"],
                     "rule": "allow_urgent_expedite",
                     "message": f"Urgent priority is not enabled under Guardrail '{gr['name']}'.",
+                }
+            max_ephem_gib = float(gr.get("max_ephemeral_storage_gib") or 0)
+            if storage_gib is not None and max_ephem_gib > 0.0 and float(storage_gib) > max_ephem_gib:
+                return False, {
+                    "code": "StorageQuotaExceeded",
+                    "status_code": 403,
+                    "guardrail_id": gr["id"],
+                    "guardrail_name": gr["name"],
+                    "rule": "max_ephemeral_storage_gib",
+                    "requested_gib": float(storage_gib),
+                    "limit_gib": max_ephem_gib,
+                    "message": (
+                        f"Requested ephemeral scratch storage {storage_gib} GiB exceeds Guardrail "
+                        f"'{gr['name']}' limit of {max_ephem_gib} GiB."
+                    ),
                 }
         # Personal monthly budget cap enforcement (explicit user override, or guardrail monthly budget)
         personal_lim = int(eff.get("personal_budget_microcredits") or 0)
@@ -847,6 +867,8 @@ def register_guardrail_profile_routes(
                     if "allow_urgent_expedite" in body
                     else body.get("allow_expedite", False)
                 ),
+                max_persistent_storage_gib=int(body.get("max_persistent_storage_gib") or 0),
+                max_ephemeral_storage_gib=int(body.get("max_ephemeral_storage_gib") or 0),
             )
         except (ValueError, TypeError) as exc:
             return JSONResponse(
@@ -888,6 +910,8 @@ def register_guardrail_profile_routes(
                     if "allow_urgent_expedite" in body
                     else body.get("allow_expedite", False)
                 ),
+                max_persistent_storage_gib=int(body.get("max_persistent_storage_gib") or 0),
+                max_ephemeral_storage_gib=int(body.get("max_ephemeral_storage_gib") or 0),
             )
         except (ValueError, TypeError) as exc:
             return JSONResponse(

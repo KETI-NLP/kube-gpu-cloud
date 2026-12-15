@@ -23,7 +23,7 @@ from fastapi.responses import JSONResponse, Response
 from gpu_platform.application.org_teams import authenticate_actor_or_api_key
 
 MCP_PROTOCOL_VERSION = "2025-03-26"
-MCP_SERVER_VERSION = "4.26.0"
+MCP_SERVER_VERSION = "4.27.0"
 
 MCP_AGENT_INSTRUCTIONS = (
     "You are connected to Kube GPU Cloud, an enterprise Kubernetes GPU platform. "
@@ -220,6 +220,12 @@ MCP_TOOLS: list[dict[str, Any]] = [
                 "gpus": {"type": "integer", "default": 1, "description": "Number of GPUs (>= 1 for GPU job, 0 for CPU-only job with anti-stranding co-scheduling)"},
                 "cpus": {"type": "integer", "default": 4, "description": "Requested host CPU cores"},
                 "memory_gib": {"type": "number", "default": 32.0, "description": "Requested host RAM in GiB"},
+                "storage_gib": {"type": "number", "default": 0.0, "description": "Optional Tier-1 ephemeral scratch NVMe storage (GiB) reserved on the host node"},
+                "volume_mounts": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Optional Tier-2/3 persistent volumes to mount (e.g. ['team-datasets:/data:ro', 'my-ckpt:/ckpt:rw'])",
+                },
                 "gpu_sku": {"type": "string", "default": "NVIDIA-GB10", "description": "Preferred GPU SKU (auto-set to CPU-ONLY when gpus=0)"},
                 "priority_tier": {"type": "string", "default": "normal", "description": "emergency | high | normal | spot (aliases: urgent -> high, preemptible -> spot)"},
                 "estimated_minutes": {"type": "number", "default": 60},
@@ -535,6 +541,57 @@ MCP_TOOLS: list[dict[str, Any]] = [
         },
     },
     {
+        "name": "gpu_list_volumes",
+        "description": "List 3-tier managed persistent volumes (K8s PVCs, adopted PVCs, S3/MinIO buckets, NFS exports) and tenant storage quota usage.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "cluster_id": {"type": "string", "description": "Optional cluster filter (returns cluster volumes + multi-cluster S3/NFS volumes)"},
+            },
+        },
+    },
+    {
+        "name": "gpu_create_volume",
+        "description": (
+            "Create a managed Kubernetes PVC (`tier=pvc_managed`), adopt an existing cluster PVC (`tier=pvc_existing`), "
+            "or register a multi-cluster S3/MinIO/GCS (`tier=object_s3`) or NFS (`tier=nfs`) datasource. "
+            "Set `provision_k8s=true` to provision/verify live on the target cluster."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "name": {"type": "string", "description": "Volume name (2-63 chars [a-z0-9_-])"},
+                "tier": {"type": "string", "default": "pvc_managed", "description": "pvc_managed | pvc_existing | object_s3 | nfs"},
+                "cluster_id": {"type": "string", "description": "Target registered cluster ID (defaults to default cluster, or 'all' for object_s3/nfs)"},
+                "namespace": {"type": "string", "default": "default"},
+                "size_gib": {"type": "integer", "default": 100},
+                "access_mode": {"type": "string", "default": "RWX", "description": "RWX | RWO | ROX"},
+                "storage_class": {"type": "string", "default": "longhorn"},
+                "mount_path": {"type": "string", "default": "/mnt/shared"},
+                "existing_pvc_name": {"type": "string", "description": "Required when tier=pvc_existing"},
+                "bucket_uri": {"type": "string", "description": "Required when tier=object_s3 (e.g. s3://my-bucket/datasets)"},
+                "endpoint_url": {"type": "string", "description": "Optional S3/MinIO endpoint URL"},
+                "secret_name": {"type": "string", "description": "Optional Secrets Vault credential name for S3/GCS"},
+                "nfs_server": {"type": "string", "description": "Required when tier=nfs"},
+                "nfs_path": {"type": "string", "description": "Required when tier=nfs (absolute path)"},
+                "provision_k8s": {"type": "boolean", "default": False, "description": "If true, immediately create/verify live K8s PVC on target cluster"},
+            },
+            "required": ["name"],
+        },
+    },
+    {
+        "name": "gpu_delete_volume",
+        "description": "Delete a registered volume from catalog (and optionally delete its managed K8s PVC when delete_k8s_pvc=true; adopted existing PVCs are never deleted).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "volume_id": {"type": "string", "description": "Volume ID to delete"},
+                "delete_k8s_pvc": {"type": "boolean", "default": False},
+            },
+            "required": ["volume_id"],
+        },
+    },
+    {
         "name": "gpu_diagnose_bottleneck",
         "description": "Diagnose GPU training bottlenecks (DataLoader I/O vs NCCL vs VRAM saturation) from utilization telemetry.",
         "inputSchema": {
@@ -714,6 +771,15 @@ async def _dispatch_tool_in_process(
             if args.get("dry_run", True):
                 return await _req("GET", "/api/v1/ops/storage/stats")
             return await _req("POST", "/api/v1/ops/storage/gc", args)
+        if name == "gpu_list_volumes":
+            qs = f"?cluster_id={urllib.parse.quote(str(args['cluster_id']))}" if args.get("cluster_id") else ""
+            return await _req("GET", f"/api/v1/volumes{qs}")
+        if name == "gpu_create_volume":
+            return await _req("POST", "/api/v1/volumes", args)
+        if name == "gpu_delete_volume":
+            vid = urllib.parse.quote(str(args["volume_id"]), safe="")
+            qs = "?delete_k8s_pvc=true" if bool(args.get("delete_k8s_pvc", False)) else ""
+            return await _req("DELETE", f"/api/v1/volumes/{vid}{qs}")
         if name == "gpu_diagnose_bottleneck":
             return await _req("POST", "/api/v1/telemetry/diagnose-bottleneck", args)
         if name == "gpu_defrag_plan":

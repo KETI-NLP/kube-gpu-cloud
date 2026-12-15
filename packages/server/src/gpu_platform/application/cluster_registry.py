@@ -413,6 +413,84 @@ def kubeconfig_http_get(
         return json.loads(body) if expect_json else body
 
 
+def kubeconfig_http_request(
+    conn: dict[str, Any],
+    method: str,
+    path: str,
+    payload: dict[str, Any] | None = None,
+    *,
+    timeout: float = 8.0,
+) -> tuple[int, dict[str, Any]]:
+    """Perform a Zero-SSH K8s API request (GET/POST/PUT/PATCH/DELETE) against any registered cluster.
+
+    Returns `(http_status_code, parsed_json_dict)` safely without leaking credentials.
+    """
+    server = str(conn["server"]).rstrip("/")
+    url = f"{server}/{path.lstrip('/')}"
+    m = method.strip().upper()
+    headers: dict[str, str] = {"Accept": "application/json"}
+    if conn.get("token"):
+        headers["Authorization"] = f"Bearer {conn['token']}"
+    elif conn.get("username") and conn.get("password"):
+        raw = f"{conn['username']}:{conn['password']}".encode()
+        headers["Authorization"] = f"Basic {base64.b64encode(raw).decode('ascii')}"
+
+    data_bytes: bytes | None = None
+    if payload is not None:
+        data_bytes = json.dumps(payload).encode("utf-8")
+        headers["Content-Type"] = (
+            "application/merge-patch+json" if m == "PATCH" else "application/json"
+        )
+
+    ctx: ssl.SSLContext | None = None
+    if url.startswith("https://"):
+        if conn.get("insecure_skip_tls_verify"):
+            ctx = ssl._create_unverified_context()
+        elif conn.get("ca_data"):
+            ca_pem = _b64_decode_pem(str(conn["ca_data"])).decode("utf-8", errors="replace")
+            ctx = ssl.create_default_context(cadata=ca_pem)
+        else:
+            ctx = ssl.create_default_context()
+
+    def _exec(ssl_ctx: ssl.SSLContext | None) -> tuple[int, dict[str, Any]]:
+        req = urllib.request.Request(url, data=data_bytes, headers=headers, method=m)
+        try:
+            with urllib.request.urlopen(req, timeout=timeout, context=ssl_ctx) as resp:
+                raw_text = resp.read().decode("utf-8", errors="replace")
+                try:
+                    parsed = json.loads(raw_text) if raw_text.strip() else {}
+                except Exception:
+                    parsed = {"raw": raw_text[:400]}
+                return int(resp.status), parsed
+        except urllib.error.HTTPError as exc:
+            err_text = exc.read().decode("utf-8", errors="replace")
+            try:
+                parsed_err = json.loads(err_text) if err_text.strip() else {}
+            except Exception:
+                parsed_err = {"message": err_text[:400]}
+            return int(exc.code), parsed_err
+
+    has_client_cert = bool(conn.get("client_cert_data") and conn.get("client_key_data"))
+    if ctx is not None and has_client_cert:
+        tmp_base = None
+        for cand in (os.environ.get("TMPDIR"), "/tmp", "/dev/shm"):
+            if cand and os.path.isdir(cand) and os.access(cand, os.W_OK):
+                tmp_base = cand
+                break
+        with tempfile.TemporaryDirectory(prefix="gp-kc-", dir=tmp_base) as td:
+            os.chmod(td, 0o700)
+            cert_path = Path(td) / "client.crt"
+            key_path = Path(td) / "client.key"
+            cert_path.write_bytes(_b64_decode_pem(str(conn["client_cert_data"])))
+            key_path.write_bytes(_b64_decode_pem(str(conn["client_key_data"])))
+            os.chmod(cert_path, 0o600)
+            os.chmod(key_path, 0o600)
+            ctx.load_cert_chain(certfile=str(cert_path), keyfile=str(key_path))
+            return _exec(ctx)
+
+    return _exec(ctx)
+
+
 def test_kubeconfig_connection(conn: dict[str, Any], *, timeout: float = 6.0) -> dict[str, Any]:
     """Verify live reachability of a Kubernetes cluster (/version + /api/v1/nodes + DRA GPU count)."""
     t0 = time.monotonic()
@@ -1406,6 +1484,22 @@ class ClusterRegistryManager:
             "available_contexts": rec.get("available_contexts", []),
             "auth_mode": rec.get("auth_mode", "none"),
         }
+
+    def k8s_request(
+        self,
+        tenant_id: str,
+        cluster_id: str,
+        method: str,
+        path: str,
+        payload: dict[str, Any] | None = None,
+        *,
+        timeout: float = 8.0,
+    ) -> tuple[int, dict[str, Any]]:
+        """Execute a live Kubernetes API request against a registered cluster via its encrypted kubeconfig."""
+        conn = self.get_decrypted_connection(tenant_id, cluster_id)
+        if conn is None:
+            raise KeyError(f"Cluster '{cluster_id}' not found")
+        return kubeconfig_http_request(conn, method, path, payload, timeout=timeout)
 
     def test_saved_cluster(self, tenant_id: str, cluster_id: str) -> dict[str, Any]:
         conn = self.get_decrypted_connection(tenant_id, cluster_id)

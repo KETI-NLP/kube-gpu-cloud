@@ -1290,6 +1290,11 @@ def match_apex_bipartite_batch(
                 if n.get("free_memory_gib") is not None
                 else (float(n["total_memory_gib"]) if n.get("total_memory_gib") is not None else None)
             ),
+            "free_storage_gib": (
+                float(n["free_storage_gib"])
+                if n.get("free_storage_gib") is not None
+                else (float(n["total_storage_gib"]) if n.get("total_storage_gib") is not None else None)
+            ),
             "temp_c": (
                 float(n["temp_c"]) if n.get("temp_c") is not None else None
             ),
@@ -1307,6 +1312,8 @@ def match_apex_bipartite_batch(
             return False
         if nd["free_memory_gib"] is not None and float(nd["free_memory_gib"]) < float(job.get("memory_gib", 0.0)):
             return False
+        if nd["free_storage_gib"] is not None and float(nd["free_storage_gib"]) < float(job.get("storage_gib", 0.0)):
+            return False
         return True
 
     def _deduct_host(nd: dict[str, Any], job: dict[str, Any]) -> None:
@@ -1314,6 +1321,8 @@ def match_apex_bipartite_batch(
             nd["free_cpus"] = max(0, int(nd["free_cpus"]) - int(job.get("cpus", 0)))
         if nd["free_memory_gib"] is not None:
             nd["free_memory_gib"] = max(0.0, float(nd["free_memory_gib"]) - float(job.get("memory_gib", 0.0)))
+        if nd["free_storage_gib"] is not None:
+            nd["free_storage_gib"] = max(0.0, float(nd["free_storage_gib"]) - float(job.get("storage_gib", 0.0)))
 
     team_running_gpus: dict[str, int] = {}
     for r in running:
@@ -1568,6 +1577,9 @@ def select_mixed_cpu_node(
         if n.get("free_cpus") is not None and int(n["free_cpus"]) < need_c:
             return False
         if n.get("free_memory_gib") is not None and float(n["free_memory_gib"]) < need_m:
+            return False
+        need_st = max(0.0, float(job.get("storage_gib", 0.0)))
+        if need_st > 0.0 and n.get("free_storage_gib") is not None and float(n["free_storage_gib"]) < need_st:
             return False
         return True
 

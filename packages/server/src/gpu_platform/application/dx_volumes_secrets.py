@@ -28,6 +28,8 @@ _NS_QUICK_RUNS = "v3_1_quick_runs"
 _NS_HF_DEPLOYS = "v3_1_hf_deployments"
 
 _VALID_ACCESS_MODES = frozenset({"RWX", "ROX", "RWO"})
+_VALID_VOLUME_TIERS = frozenset({"pvc_managed", "pvc_existing", "object_s3", "nfs"})
+_K8S_NS_RE = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$")
 
 _SKU_VRAM_GIB: dict[str, float] = {
     "NVIDIA-H200-141GB": 141.0,
@@ -349,13 +351,65 @@ def diagnose_job_failure(
 
 
 class VolumeManager:
-    """First-class shared persistent volumes (RWX/ROX/RWO) with snapshots & K8s PVC specs."""
+    """v4.27.0 3-Tier Storage & Volume Orchestrator:
+    - Tier 2 (`pvc_managed`): Provision real Kubernetes PVCs on registered clusters (`cluster_id`, `namespace`, `storage_class`).
+    - Tier 2 (`pvc_existing`): Safely adopt existing Kubernetes PVCs (live verification, never deleted on unbind).
+    - Tier 3 (`object_s3` / `nfs`): Multi-cluster Object Storage (S3/MinIO/GCS/R2) & NFS DataSources with Pod mount specs.
+    - Provides `resolve_volume_mounts(...)` and `get_storage_usage(...)` for Scheduler & Guardrail quota enforcement.
+    """
 
-    def __init__(self, *, state_store: PlatformStateStore | None = None) -> None:
+    def __init__(
+        self,
+        *,
+        state_store: PlatformStateStore | None = None,
+        k8s_executor: Any | None = None,
+    ) -> None:
         self._lock = threading.Lock()
         self._store: PlatformStateStore = (
             state_store if state_store is not None else MemoryStateStore()
         )
+        self._k8s_executor = k8s_executor
+
+    def _call_cluster_k8s(
+        self,
+        *,
+        tenant_id: str,
+        cluster_id: str,
+        method: str,
+        path: str,
+        payload: dict[str, Any] | None = None,
+        cluster_registry: Any | None = None,
+    ) -> tuple[int, dict[str, Any]]:
+        if self._k8s_executor is not None:
+            return self._k8s_executor(cluster_id, method, path, payload)
+        if cluster_registry is not None and hasattr(cluster_registry, "k8s_request"):
+            return cluster_registry.k8s_request(tenant_id, cluster_id, method, path, payload)
+        raise RuntimeError(
+            f"Live Kubernetes provisioning unavailable for cluster '{cluster_id}' (no cluster_registry configured)"
+        )
+
+    @staticmethod
+    def _parse_capacity_gib(raw: Any, default_gib: int) -> int:
+        s = str(raw or "").strip()
+        if not s:
+            return default_gib
+        m = re.fullmatch(r"(\d+(?:\.\d+)?)\s*(Ki|Mi|Gi|Ti|K|M|G|T)?", s)
+        if not m:
+            return default_gib
+        val = float(m.group(1))
+        unit = m.group(2) or ""
+        mult = {
+            "Ti": 1024.0,
+            "T": 931.32,
+            "Gi": 1.0,
+            "G": 0.93132,
+            "Mi": 1.0 / 1024.0,
+            "M": 1.0 / 1073.74,
+            "Ki": 1.0 / (1024.0 * 1024.0),
+            "K": 1.0 / (1024.0 * 1024.0),
+            "": 1.0 / (1024.0**3),
+        }.get(unit, 1.0)
+        return max(1, int(round(val * mult)))
 
     def create_volume(
         self,
@@ -368,15 +422,48 @@ class VolumeManager:
         mount_path: str = "/mnt/shared",
         storage_class: str = "fast-nvme-rwx",
         ttl_days: int | None = None,
+        tier: str = "pvc_managed",
+        cluster_id: str = "in-cluster-local",
+        namespace: str = "default",
+        team_id: str = "default",
+        existing_pvc_name: str | None = None,
+        bucket_uri: str | None = None,
+        endpoint_url: str | None = None,
+        secret_name: str | None = None,
+        nfs_server: str | None = None,
+        nfs_path: str | None = None,
+        provision_k8s: bool = False,
+        cluster_registry: Any | None = None,
     ) -> dict[str, Any]:
         clean_name = name.strip().lower()
         if not clean_name or not re.match(r"^[a-z0-9][a-z0-9_-]{1,62}$", clean_name):
             raise ValueError("Volume name must be 2-63 chars of [a-z0-9_-]")
+        clean_tier = tier.strip().lower() or "pvc_managed"
+        if clean_tier not in _VALID_VOLUME_TIERS:
+            raise ValueError(f"tier must be one of {sorted(_VALID_VOLUME_TIERS)}")
         mode = access_mode.upper().strip()
         if mode not in _VALID_ACCESS_MODES:
             raise ValueError(f"access_mode must be one of {sorted(_VALID_ACCESS_MODES)}")
         if size_gib < 1 or size_gib > 102400:
             raise ValueError("size_gib must be between 1 and 102400")
+        clean_ns = (namespace or "default").strip().lower()
+        if not _K8S_NS_RE.match(clean_ns):
+            raise ValueError("namespace must be a valid DNS-1123 label (e.g. 'default')")
+        clean_cid = (cluster_id or "").strip() or ("all" if clean_tier in {"object_s3", "nfs"} else "in-cluster-local")
+        clean_mount = mount_path.strip() or "/mnt/shared"
+        if not clean_mount.startswith("/"):
+            raise ValueError("mount_path must be an absolute path starting with '/'")
+
+        if clean_tier == "pvc_existing":
+            if not (existing_pvc_name or "").strip():
+                raise ValueError("existing_pvc_name is required when tier='pvc_existing'")
+        elif clean_tier == "object_s3":
+            uri = (bucket_uri or "").strip()
+            if not uri or not uri.startswith(("s3://", "gs://", "r2://")):
+                raise ValueError("bucket_uri must start with 's3://', 'gs://', or 'r2://' for tier='object_s3'")
+        elif clean_tier == "nfs":
+            if not (nfs_server or "").strip() or not (nfs_path or "").strip().startswith("/"):
+                raise ValueError("nfs_server and absolute nfs_path are required for tier='nfs'")
 
         vol_id = f"vol_{uuid4().hex[:12]}"
         k8s_mode = {
@@ -384,42 +471,304 @@ class VolumeManager:
             "ROX": "ReadOnlyMany",
             "RWO": "ReadWriteOnce",
         }[mode]
+        pvc_name = (
+            (existing_pvc_name or "").strip()
+            if clean_tier == "pvc_existing"
+            else f"gp-vol-{clean_name.replace('_', '-')}"
+        )
+        clean_sc = (storage_class or "").strip() or "fast-nvme-rwx"
+        pvc_manifest: dict[str, Any] | None = None
+        if clean_tier in {"pvc_managed", "pvc_existing"}:
+            pvc_manifest = {
+                "apiVersion": "v1",
+                "kind": "PersistentVolumeClaim",
+                "metadata": {
+                    "name": pvc_name,
+                    "namespace": clean_ns,
+                    "labels": {
+                        "gpu-platform.io/volume-id": vol_id,
+                        "gpu-platform.io/managed-by": "kube-gpu-cloud",
+                        "gpu-platform.io/team": (team_id or "default").strip(),
+                    },
+                },
+                "spec": {
+                    "accessModes": [k8s_mode],
+                    "storageClassName": clean_sc,
+                    "resources": {"requests": {"storage": f"{int(size_gib)}Gi"}},
+                },
+            }
+
+        k8s_phase = "Ready" if clean_tier in {"object_s3", "nfs"} else "ManifestOnly"
+        provisioned_live = False
+        k8s_message = ""
+        resolved_size = int(size_gib)
+
+        if provision_k8s and clean_tier == "pvc_managed" and pvc_manifest is not None:
+            status_code, body = self._call_cluster_k8s(
+                tenant_id=tenant_id,
+                cluster_id=clean_cid,
+                method="POST",
+                path=f"/api/v1/namespaces/{clean_ns}/persistentvolumeclaims",
+                payload=pvc_manifest,
+                cluster_registry=cluster_registry,
+            )
+            if status_code in (200, 201):
+                provisioned_live = True
+                k8s_phase = str((body.get("status") or {}).get("phase") or "Pending")
+                k8s_message = f"Provisioned PVC '{pvc_name}' in namespace '{clean_ns}'"
+            elif status_code == 409:
+                raise ValueError(f"PVC '{pvc_name}' already exists in namespace '{clean_ns}' on cluster '{clean_cid}'")
+            else:
+                msg = str(body.get("message") or f"HTTP {status_code}")
+                raise ValueError(f"K8s PVC provisioning failed ({status_code}): {msg}")
+        elif provision_k8s and clean_tier == "pvc_existing":
+            status_code, body = self._call_cluster_k8s(
+                tenant_id=tenant_id,
+                cluster_id=clean_cid,
+                method="GET",
+                path=f"/api/v1/namespaces/{clean_ns}/persistentvolumeclaims/{pvc_name}",
+                cluster_registry=cluster_registry,
+            )
+            if status_code == 200:
+                provisioned_live = True
+                st = body.get("status") or {}
+                sp = body.get("spec") or {}
+                k8s_phase = str(st.get("phase") or "Bound")
+                cap_raw = (st.get("capacity") or {}).get("storage") or ((sp.get("resources") or {}).get("requests") or {}).get("storage")
+                resolved_size = self._parse_capacity_gib(cap_raw, int(size_gib))
+                if sp.get("storageClassName"):
+                    clean_sc = str(sp["storageClassName"])
+                k8s_message = f"Verified existing PVC '{pvc_name}' ({k8s_phase}, {resolved_size} GiB)"
+            else:
+                msg = str(body.get("message") or f"HTTP {status_code}")
+                raise ValueError(f"Existing PVC '{pvc_name}' not found in '{clean_ns}' ({status_code}): {msg}")
+
         now = datetime.now(UTC)
         rec: dict[str, Any] = {
             "id": vol_id,
             "tenant_id": tenant_id,
+            "team_id": (team_id or "default").strip(),
             "owner": owner,
             "name": clean_name,
-            "size_gib": int(size_gib),
+            "tier": clean_tier,
+            "cluster_id": clean_cid,
+            "namespace": clean_ns,
+            "size_gib": resolved_size,
             "access_mode": mode,
-            "mount_path": mount_path.strip() or "/mnt/shared",
-            "storage_class": storage_class.strip() or "fast-nvme-rwx",
-            "state": "Ready",
+            "mount_path": clean_mount,
+            "storage_class": clean_sc if clean_tier in {"pvc_managed", "pvc_existing"} else clean_tier,
+            "k8s_pvc_name": pvc_name if clean_tier in {"pvc_managed", "pvc_existing"} else None,
+            "k8s_phase": k8s_phase,
+            "provisioned_live": provisioned_live,
+            "k8s_message": k8s_message,
+            "bucket_uri": (bucket_uri or "").strip() or None,
+            "endpoint_url": (endpoint_url or "").strip() or None,
+            "secret_name": (secret_name or "").strip() or None,
+            "nfs_server": (nfs_server or "").strip() or None,
+            "nfs_path": (nfs_path or "").strip() or None,
+            "state": "Ready" if k8s_phase in {"Ready", "Bound", "ManifestOnly", "Pending"} else k8s_phase,
             "snapshots": [],
             "created_at": now.isoformat(),
             "expires_at": (now + timedelta(days=ttl_days)).isoformat() if ttl_days else None,
-            "k8s_pvc_manifest": {
-                "apiVersion": "v1",
-                "kind": "PersistentVolumeClaim",
-                "metadata": {
-                    "name": f"gp-vol-{clean_name}",
-                    "labels": {"gpu-platform.io/volume-id": vol_id},
-                },
-                "spec": {
-                    "accessModes": [k8s_mode],
-                    "storageClassName": storage_class.strip() or "fast-nvme-rwx",
-                    "resources": {"requests": {"storage": f"{int(size_gib)}Gi"}},
-                },
-            },
+            "k8s_pvc_manifest": pvc_manifest,
         }
         with self._lock:
             self._store.put(_NS_VOLUMES, vol_id, rec, tenant_id=tenant_id)
         return rec
 
-    def list_volumes(self, tenant_id: str) -> list[dict[str, Any]]:
+    def get_volume(self, tenant_id: str, volume_id_or_name: str) -> dict[str, Any] | None:
+        direct = self._store.get(_NS_VOLUMES, volume_id_or_name)
+        if direct is not None and direct.get("tenant_id") == tenant_id:
+            return direct
+        key_l = volume_id_or_name.strip().lower()
+        for row in self._store.list(_NS_VOLUMES, tenant_id=tenant_id):
+            if str(row.get("name", "")).lower() == key_l:
+                return row
+        return None
+
+    def list_volumes(self, tenant_id: str, *, cluster_id: str | None = None) -> list[dict[str, Any]]:
         rows = self._store.list(_NS_VOLUMES, tenant_id=tenant_id)
+        if cluster_id and cluster_id.strip() not in {"", "all", "*"}:
+            cid = cluster_id.strip()
+            rows = [r for r in rows if str(r.get("cluster_id") or "in-cluster-local") in {cid, "all"}]
         rows.sort(key=lambda r: str(r.get("created_at", "")), reverse=True)
         return rows
+
+    def get_storage_usage(
+        self,
+        tenant_id: str,
+        *,
+        team_id: str | None = None,
+        owner: str | None = None,
+    ) -> dict[str, Any]:
+        rows = self._store.list(_NS_VOLUMES, tenant_id=tenant_id)
+        if team_id:
+            rows = [r for r in rows if str(r.get("team_id") or "default") == team_id]
+        if owner:
+            rows = [r for r in rows if str(r.get("owner") or "") == owner]
+        by_tier: dict[str, int] = {}
+        by_cluster: dict[str, int] = {}
+        persistent_gib = 0
+        for r in rows:
+            t = str(r.get("tier") or "pvc_managed")
+            sz = int(r.get("size_gib") or 0)
+            by_tier[t] = by_tier.get(t, 0) + sz
+            cid = str(r.get("cluster_id") or "in-cluster-local")
+            by_cluster[cid] = by_cluster.get(cid, 0) + sz
+            if t in {"pvc_managed", "pvc_existing"}:
+                persistent_gib += sz
+        return {
+            "volume_count": len(rows),
+            "persistent_gib": persistent_gib,
+            "total_catalog_gib": sum(by_tier.values()),
+            "by_tier_gib": by_tier,
+            "by_cluster_gib": by_cluster,
+        }
+
+    def sync_volume_status(
+        self,
+        *,
+        tenant_id: str,
+        volume_id: str,
+        cluster_registry: Any | None = None,
+    ) -> dict[str, Any]:
+        rec = self._store.get(_NS_VOLUMES, volume_id)
+        if rec is None or rec.get("tenant_id") != tenant_id:
+            raise KeyError(f"Volume '{volume_id}' not found")
+        tier = str(rec.get("tier") or "pvc_managed")
+        if tier not in {"pvc_managed", "pvc_existing"}:
+            return rec
+        pvc_name = str(rec.get("k8s_pvc_name") or f"gp-vol-{rec['name']}")
+        ns = str(rec.get("namespace") or "default")
+        cid = str(rec.get("cluster_id") or "in-cluster-local")
+        status_code, body = self._call_cluster_k8s(
+            tenant_id=tenant_id,
+            cluster_id=cid,
+            method="GET",
+            path=f"/api/v1/namespaces/{ns}/persistentvolumeclaims/{pvc_name}",
+            cluster_registry=cluster_registry,
+        )
+        with self._lock:
+            if status_code == 200:
+                st = body.get("status") or {}
+                rec["k8s_phase"] = str(st.get("phase") or "Bound")
+                rec["provisioned_live"] = True
+                cap_raw = (st.get("capacity") or {}).get("storage")
+                if cap_raw:
+                    rec["size_gib"] = self._parse_capacity_gib(cap_raw, int(rec["size_gib"]))
+                rec["k8s_message"] = f"Live synced: PVC '{pvc_name}' is {rec['k8s_phase']}"
+            elif status_code == 404:
+                rec["k8s_phase"] = "NotFoundInCluster"
+                rec["provisioned_live"] = False
+                rec["k8s_message"] = f"PVC '{pvc_name}' not found in namespace '{ns}'"
+            else:
+                rec["k8s_message"] = f"Sync warning (HTTP {status_code}): {body.get('message', '')}"
+            rec["last_synced_at"] = datetime.now(UTC).isoformat()
+            self._store.put(_NS_VOLUMES, volume_id, rec, tenant_id=tenant_id)
+        return rec
+
+    def resolve_volume_mounts(
+        self,
+        *,
+        tenant_id: str,
+        mounts: list[Any],
+        cluster_id: str | None = None,
+        gpus: int = 1,
+    ) -> dict[str, Any]:
+        """Validate job volume mounts and render ready-to-inject K8s Pod volumes, volumeMounts & initContainers."""
+        resolved: list[dict[str, Any]] = []
+        k8s_volumes: list[dict[str, Any]] = []
+        k8s_mounts: list[dict[str, Any]] = []
+        k8s_inits: list[dict[str, Any]] = []
+        seen_paths: set[str] = set()
+
+        for idx, raw in enumerate(mounts):
+            if isinstance(raw, str):
+                parts = raw.split(":")
+                vol_ref = parts[0].strip()
+                mpath = parts[1].strip() if len(parts) >= 2 and parts[1].strip() else ""
+                ro = (len(parts) >= 3 and parts[2].strip().lower() in {"ro", "readonly", "true"})
+            elif isinstance(raw, dict):
+                vol_ref = str(raw.get("volume_id") or raw.get("volume") or raw.get("name") or "").strip()
+                mpath = str(raw.get("mount_path") or "").strip()
+                ro = bool(raw.get("read_only", False))
+            else:
+                raise ValueError(f"Invalid volume mount spec at index {idx}")
+
+            vol = self.get_volume(tenant_id, vol_ref)
+            if vol is None:
+                raise ValueError(f"Unknown volume '{vol_ref}'")
+
+            v_cid = str(vol.get("cluster_id") or "in-cluster-local")
+            if cluster_id and cluster_id not in {"", "all"} and v_cid not in {cluster_id, "all"}:
+                raise ValueError(
+                    f"Volume '{vol['name']}' belongs to cluster '{v_cid}', cannot mount on cluster '{cluster_id}'"
+                )
+
+            access = str(vol.get("access_mode") or "RWX").upper()
+            if access == "ROX":
+                ro = True
+            target_path = mpath or str(vol.get("mount_path") or "/mnt/shared")
+            if not target_path.startswith("/"):
+                raise ValueError(f"mount_path '{target_path}' must start with '/'")
+            if target_path in seen_paths:
+                raise ValueError(f"Duplicate mount_path '{target_path}'")
+            seen_paths.add(target_path)
+
+            k8s_vol_name = f"gp-v-{idx}-{re.sub(r'[^a-z0-9-]', '-', str(vol['name']).lower())}"[:56].strip("-")
+            tier = str(vol.get("tier") or "pvc_managed")
+            if tier in {"pvc_managed", "pvc_existing"}:
+                pvc_name = str(vol.get("k8s_pvc_name") or f"gp-vol-{vol['name']}")
+                k8s_volumes.append(
+                    {"name": k8s_vol_name, "persistentVolumeClaim": {"claimName": pvc_name, "readOnly": ro}}
+                )
+            elif tier == "nfs":
+                k8s_volumes.append(
+                    {
+                        "name": k8s_vol_name,
+                        "nfs": {
+                            "server": str(vol.get("nfs_server") or ""),
+                            "path": str(vol.get("nfs_path") or "/"),
+                            "readOnly": ro,
+                        },
+                    }
+                )
+            elif tier == "object_s3":
+                k8s_volumes.append({"name": k8s_vol_name, "emptyDir": {"sizeLimit": f"{int(vol['size_gib'])}Gi"}})
+                env_list: list[dict[str, Any]] = []
+                if vol.get("endpoint_url"):
+                    env_list.append({"name": "S3_ENDPOINT_URL", "value": str(vol["endpoint_url"])})
+                if vol.get("secret_name"):
+                    env_list.append({"name": "S3_SECRET_REF", "value": str(vol["secret_name"])})
+                k8s_inits.append(
+                    {
+                        "name": f"sync-{k8s_vol_name}"[:56],
+                        "image": "rclone/rclone:1.68",
+                        "args": ["copy", str(vol.get("bucket_uri") or ""), target_path],
+                        "env": env_list,
+                        "volumeMounts": [{"name": k8s_vol_name, "mountPath": target_path}],
+                    }
+                )
+            k8s_mounts.append({"name": k8s_vol_name, "mountPath": target_path, "readOnly": ro})
+            resolved.append(
+                {
+                    "volume_id": vol["id"],
+                    "name": vol["name"],
+                    "tier": tier,
+                    "cluster_id": v_cid,
+                    "mount_path": target_path,
+                    "read_only": ro,
+                    "access_mode": access,
+                    "size_gib": int(vol["size_gib"]),
+                }
+            )
+
+        return {
+            "resolved_mounts": resolved,
+            "k8s_pod_volumes": k8s_volumes,
+            "k8s_volume_mounts": k8s_mounts,
+            "k8s_init_containers": k8s_inits,
+        }
 
     def snapshot_volume(self, *, tenant_id: str, volume_id: str, label: str = "") -> dict[str, Any]:
         with self._lock:
@@ -438,13 +787,42 @@ class VolumeManager:
             self._store.put(_NS_VOLUMES, volume_id, rec, tenant_id=tenant_id)
             return snap
 
-    def delete_volume(self, *, tenant_id: str, volume_id: str) -> bool:
+    def delete_volume(
+        self,
+        *,
+        tenant_id: str,
+        volume_id: str,
+        delete_k8s_pvc: bool = False,
+        cluster_registry: Any | None = None,
+    ) -> dict[str, Any] | None:
+        rec = self._store.get(_NS_VOLUMES, volume_id)
+        if rec is None or rec.get("tenant_id") != tenant_id:
+            return None
+        k8s_deleted = False
+        k8s_note = "Catalog entry deleted"
+        tier = str(rec.get("tier") or "pvc_managed")
+        if delete_k8s_pvc:
+            if tier == "pvc_existing":
+                k8s_note = "Adopted existing PVC preserved in cluster (safety guard); catalog unbound"
+            elif tier == "pvc_managed" and bool(rec.get("provisioned_live")):
+                pvc_name = str(rec.get("k8s_pvc_name") or "")
+                ns = str(rec.get("namespace") or "default")
+                cid = str(rec.get("cluster_id") or "in-cluster-local")
+                sc, body = self._call_cluster_k8s(
+                    tenant_id=tenant_id,
+                    cluster_id=cid,
+                    method="DELETE",
+                    path=f"/api/v1/namespaces/{ns}/persistentvolumeclaims/{pvc_name}",
+                    cluster_registry=cluster_registry,
+                )
+                if sc in (200, 202, 204, 404):
+                    k8s_deleted = True
+                    k8s_note = f"Deleted managed PVC '{pvc_name}' in '{ns}' (HTTP {sc})"
+                else:
+                    raise ValueError(f"Failed to delete K8s PVC '{pvc_name}' ({sc}): {body.get('message', '')}")
         with self._lock:
-            rec = self._store.get(_NS_VOLUMES, volume_id)
-            if rec is None or rec.get("tenant_id") != tenant_id:
-                return False
             self._store.delete(_NS_VOLUMES, volume_id)
-            return True
+        return {"deleted": True, "id": volume_id, "k8s_pvc_deleted": k8s_deleted, "note": k8s_note}
 
 
 class SecretsVaultManager:
@@ -773,24 +1151,96 @@ def register_dx_volumes_secrets_routes(
         )
         try:
             body = await request.json()
+            tier = str(body.get("tier") or "pvc_managed").strip().lower()
+            req_cid = str(body.get("cluster_id") or "").strip()
+            reg = getattr(app.state, "cluster_registry", None)
+            if not req_cid or req_cid.lower() == "auto":
+                if tier in {"object_s3", "nfs"}:
+                    req_cid = "all"
+                else:
+                    d_cls = reg.get_default_cluster(tid) if (reg is not None and hasattr(reg, "get_default_cluster")) else None
+                    req_cid = str(d_cls["id"]) if (d_cls and d_cls.get("id")) else "in-cluster-local"
+            req_size = int(body.get("size_gib", 100))
+            req_team = str(body.get("team_id") or "default").strip()
+
+            gr_mgr = getattr(app.state, "guardrail_profile_manager", None)
+            if gr_mgr is not None:
+                eff = gr_mgr.resolve_effective(
+                    tenant_id=tid,
+                    owner_id=owner,
+                    user_account_manager=getattr(app.state, "user_account_manager", None),
+                    team_budget_cap_manager=getattr(app.state, "team_budget_cap_manager", None),
+                )
+                if req_team == "default" and eff.get("team_id"):
+                    req_team = str(eff["team_id"])
+                if req_cid != "all":
+                    ok_c, viol_c = gr_mgr.check_cluster_access(
+                        tenant_id=tid,
+                        owner_id=owner,
+                        cluster_id=req_cid,
+                        action="submit",
+                        user_account_manager=getattr(app.state, "user_account_manager", None),
+                        team_budget_cap_manager=getattr(app.state, "team_budget_cap_manager", None),
+                    )
+                    if not ok_c and viol_c is not None:
+                        return JSONResponse({"error": viol_c}, status_code=int(viol_c.get("status_code", 403)))
+                if not eff.get("is_admin") and tier in {"pvc_managed", "pvc_existing"}:
+                    gr = eff.get("guardrail") or {}
+                    max_pvc_gib = int(gr.get("max_persistent_storage_gib") or 0)
+                    if max_pvc_gib > 0:
+                        used_gib = vol_mgr.get_storage_usage(tid, owner=owner)["persistent_gib"]
+                        if used_gib + req_size > max_pvc_gib:
+                            return JSONResponse(
+                                {
+                                    "error": {
+                                        "code": "StorageQuotaExceeded",
+                                        "status_code": 403,
+                                        "rule": "max_persistent_storage_gib",
+                                        "used_gib": used_gib,
+                                        "requested_gib": req_size,
+                                        "limit_gib": max_pvc_gib,
+                                        "message": (
+                                            f"Persistent storage quota exceeded: used {used_gib} GiB + requested "
+                                            f"{req_size} GiB > limit {max_pvc_gib} GiB."
+                                        ),
+                                    }
+                                },
+                                status_code=403,
+                            )
+
             rec = vol_mgr.create_volume(
                 tenant_id=tid,
                 owner=owner,
                 name=str(body.get("name", "")),
-                size_gib=int(body.get("size_gib", 100)),
+                size_gib=req_size,
                 access_mode=str(body.get("access_mode", "RWX")),
                 mount_path=str(body.get("mount_path", "/mnt/shared")),
                 storage_class=str(body.get("storage_class", "fast-nvme-rwx")),
                 ttl_days=int(body["ttl_days"]) if body.get("ttl_days") is not None else None,
+                tier=tier,
+                cluster_id=req_cid,
+                namespace=str(body.get("namespace", "default")),
+                team_id=req_team,
+                existing_pvc_name=body.get("existing_pvc_name"),
+                bucket_uri=body.get("bucket_uri"),
+                endpoint_url=body.get("endpoint_url"),
+                secret_name=body.get("secret_name"),
+                nfs_server=body.get("nfs_server"),
+                nfs_path=body.get("nfs_path"),
+                provision_k8s=bool(body.get("provision_k8s", False)),
+                cluster_registry=reg,
             )
             return JSONResponse(rec, status_code=201)
-        except ValueError as exc:
+        except (ValueError, KeyError, RuntimeError) as exc:
             return JSONResponse(
                 {"error": {"code": "ValidationError", "message": str(exc)}}, status_code=422
             )
 
     @app.get("/api/v1/volumes", include_in_schema=False)
-    def list_volumes_route(authorization: str | None = Header(default=None)):
+    def list_volumes_route(
+        cluster_id: str | None = None,
+        authorization: str | None = Header(default=None),
+    ):
         tid, _owner = authenticate_actor_or_api_key(
             uow_factory,
             run,
@@ -799,7 +1249,62 @@ def register_dx_volumes_secrets_routes(
             api_key_store=getattr(app.state, "api_key_store", None),
             required_scope="blueprints:read",
         )
-        return {"items": vol_mgr.list_volumes(tid)}
+        return {
+            "items": vol_mgr.list_volumes(tid, cluster_id=cluster_id),
+            "usage": vol_mgr.get_storage_usage(tid),
+        }
+
+    @app.post("/api/v1/volumes/resolve-mounts", include_in_schema=False)
+    async def resolve_volume_mounts_route(
+        request: Request, authorization: str | None = Header(default=None)
+    ):
+        tid, _owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="blueprints:read",
+        )
+        try:
+            body = await request.json()
+            res = vol_mgr.resolve_volume_mounts(
+                tenant_id=tid,
+                mounts=list(body.get("mounts") or []),
+                cluster_id=body.get("cluster_id"),
+                gpus=int(body.get("gpus", 1)),
+            )
+            return JSONResponse(res)
+        except ValueError as exc:
+            return JSONResponse(
+                {"error": {"code": "ValidationError", "message": str(exc)}}, status_code=422
+            )
+
+    @app.post("/api/v1/volumes/{volume_id}/sync", include_in_schema=False)
+    def sync_volume_route(volume_id: str, authorization: str | None = Header(default=None)):
+        tid, _owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="workloads:submit",
+        )
+        try:
+            rec = vol_mgr.sync_volume_status(
+                tenant_id=tid,
+                volume_id=volume_id,
+                cluster_registry=getattr(app.state, "cluster_registry", None),
+            )
+            return JSONResponse(rec)
+        except KeyError as exc:
+            return JSONResponse(
+                {"error": {"code": "NotFound", "message": str(exc)}}, status_code=404
+            )
+        except (ValueError, RuntimeError) as exc:
+            return JSONResponse(
+                {"error": {"code": "SyncError", "message": str(exc)}}, status_code=422
+            )
 
     @app.post("/api/v1/volumes/{volume_id}/snapshot", include_in_schema=False)
     async def snapshot_volume_route(
@@ -825,7 +1330,11 @@ def register_dx_volumes_secrets_routes(
             )
 
     @app.delete("/api/v1/volumes/{volume_id}", include_in_schema=False)
-    def delete_volume_route(volume_id: str, authorization: str | None = Header(default=None)):
+    def delete_volume_route(
+        volume_id: str,
+        delete_k8s_pvc: bool = False,
+        authorization: str | None = Header(default=None),
+    ):
         tid, _owner = authenticate_actor_or_api_key(
             uow_factory,
             run,
@@ -834,11 +1343,22 @@ def register_dx_volumes_secrets_routes(
             api_key_store=getattr(app.state, "api_key_store", None),
             required_scope="workloads:submit",
         )
-        if not vol_mgr.delete_volume(tenant_id=tid, volume_id=volume_id):
+        try:
+            res = vol_mgr.delete_volume(
+                tenant_id=tid,
+                volume_id=volume_id,
+                delete_k8s_pvc=delete_k8s_pvc,
+                cluster_registry=getattr(app.state, "cluster_registry", None),
+            )
+        except (ValueError, RuntimeError) as exc:
+            return JSONResponse(
+                {"error": {"code": "DeleteError", "message": str(exc)}}, status_code=422
+            )
+        if res is None:
             return JSONResponse(
                 {"error": {"code": "NotFound", "message": "Volume not found"}}, status_code=404
             )
-        return {"deleted": True, "id": volume_id}
+        return res
 
     @app.post("/api/v1/secrets", include_in_schema=False)
     async def set_secret_route(request: Request, authorization: str | None = Header(default=None)):

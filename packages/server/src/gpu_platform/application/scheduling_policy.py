@@ -360,6 +360,9 @@ class PluggableSchedulerEngine:
         gpus: int = 1,
         cpus: int = 4,
         memory_gib: float = 32.0,
+        storage_gib: float = 0.0,
+        volume_mounts: list[dict[str, Any]] | None = None,
+        pod_storage_spec: dict[str, Any] | None = None,
         priority_tier: str = "normal",
         estimated_minutes: float = 60.0,
         estimated_microcredits: int = 0,
@@ -441,6 +444,11 @@ class PluggableSchedulerEngine:
         manifest.setdefault("gpus", int(gpus))
         manifest.setdefault("cpus", int(cpus))
         manifest.setdefault("memory_gib", float(memory_gib))
+        manifest.setdefault("storage_gib", max(0.0, float(storage_gib)))
+        if volume_mounts:
+            manifest.setdefault("volume_mounts", list(volume_mounts))
+        if pod_storage_spec:
+            manifest.setdefault("pod_storage_spec", dict(pod_storage_spec))
         manifest.setdefault("captured_at", datetime.now(UTC).isoformat())
 
         norm_cid = (
@@ -460,6 +468,9 @@ class PluggableSchedulerEngine:
             "gpus": int(gpus),
             "cpus": int(cpus),
             "memory_gib": float(memory_gib),
+            "storage_gib": max(0.0, float(storage_gib)),
+            "volume_mounts": list(volume_mounts or []),
+            "pod_storage_spec": dict(pod_storage_spec) if pod_storage_spec else None,
             "gpu_sku": gpu_sku,
             "workload_profile": workload_profile.strip().lower(),
             "priority_tier": tier,
@@ -893,10 +904,18 @@ class PluggableSchedulerEngine:
 
     # --- Dispatch + Preempt-and-Auto-Resume ---
     @staticmethod
-    def _node_host_fits(node: dict[str, Any], *, cpus_needed: int = 0, mem_needed: float = 0.0) -> bool:
+    def _node_host_fits(
+        node: dict[str, Any],
+        *,
+        cpus_needed: int = 0,
+        mem_needed: float = 0.0,
+        storage_needed: float = 0.0,
+    ) -> bool:
         if node.get("free_cpus") is not None and int(node["free_cpus"]) < cpus_needed:
             return False
         if node.get("free_memory_gib") is not None and float(node["free_memory_gib"]) < mem_needed:
+            return False
+        if storage_needed > 0.0 and node.get("free_storage_gib") is not None and float(node["free_storage_gib"]) < storage_needed:
             return False
         return True
 
@@ -909,16 +928,19 @@ class PluggableSchedulerEngine:
         strategy: str,
         cpus_needed: int = 0,
         mem_needed: float = 0.0,
+        storage_needed: float = 0.0,
     ) -> list[tuple[dict[str, Any], int]] | None:
         total_free = sum(int(n["free_gpus"]) for n in nodes)
         if total_free < gpus_needed:
             return None
-        # Single-node fit first when possible (preserves Gang locality & host CPU/RAM fit)
+        # Single-node fit first when possible (preserves Gang locality & host CPU/RAM/Storage fit)
         single_fits = [
             n
             for n in nodes
             if int(n["free_gpus"]) >= gpus_needed
-            and cls._node_host_fits(n, cpus_needed=cpus_needed, mem_needed=mem_needed)
+            and cls._node_host_fits(
+                n, cpus_needed=cpus_needed, mem_needed=mem_needed, storage_needed=storage_needed
+            )
         ]
         if single_fits:
             if strategy == "bin_pack":
@@ -989,6 +1011,20 @@ class PluggableSchedulerEngine:
                     else (
                         {"free_memory_gib": float(n["total_memory_gib"])}
                         if n.get("total_memory_gib") is not None
+                        else {}
+                    )
+                ),
+                **(
+                    {"total_storage_gib": float(n["total_storage_gib"])}
+                    if n.get("total_storage_gib") is not None
+                    else {}
+                ),
+                **(
+                    {"free_storage_gib": float(n["free_storage_gib"])}
+                    if n.get("free_storage_gib") is not None
+                    else (
+                        {"free_storage_gib": float(n["total_storage_gib"])}
+                        if n.get("total_storage_gib") is not None
                         else {}
                     )
                 ),
@@ -1272,7 +1308,10 @@ class PluggableSchedulerEngine:
                 if int(target_nd["free_gpus"]) < needed:
                     continue
                 if not self._node_host_fits(
-                    target_nd, cpus_needed=int(m_job.get("cpus", 0)), mem_needed=float(m_job.get("memory_gib", 0.0))
+                    target_nd,
+                    cpus_needed=int(m_job.get("cpus", 0)),
+                    mem_needed=float(m_job.get("memory_gib", 0.0)),
+                    storage_needed=float(m_job.get("storage_gib", 0.0)),
                 ):
                     continue
                 was_resumed = m_job["state"] == "PausedByPreemption"
@@ -1282,6 +1321,11 @@ class PluggableSchedulerEngine:
                 if target_nd.get("free_memory_gib") is not None:
                     target_nd["free_memory_gib"] = max(
                         0.0, float(target_nd["free_memory_gib"]) - float(m_job.get("memory_gib", 0.0))
+                    )
+                if target_nd.get("free_storage_gib") is not None and float(m_job.get("storage_gib", 0.0)) > 0.0:
+                    target_nd["free_storage_gib"] = round(
+                        max(0.0, float(target_nd["free_storage_gib"]) - float(m_job.get("storage_gib", 0.0))),
+                        2,
                     )
                 bipartite_assigned = [{"node": target_nd["node"], "gpus": needed}]
                 m_job["state"] = "Running"
@@ -1331,6 +1375,7 @@ class PluggableSchedulerEngine:
                 strategy=str(policy["placement_strategy"]),
                 cpus_needed=int(job.get("cpus", 0)),
                 mem_needed=float(job.get("memory_gib", 0.0)),
+                storage_needed=float(job.get("storage_gib", 0.0)),
             )
 
             # Attempt checkpoint-safe SCOPED preemption when higher-priority job cannot fit
@@ -1368,12 +1413,13 @@ class PluggableSchedulerEngine:
                 deficit = needed - sum(n["free_gpus"] for n in nodes)
                 chosen_victims: list[tuple[int, dict[str, Any]]] = []
                 freed = 0
-                for bucket, _tr, _st, v in scored_victims:
-                    chosen_victims.append((bucket, v))
-                    freed += int(v["gpus"])
-                    if freed >= deficit:
-                        break
-                if freed >= deficit:
+                if deficit > 0:
+                    for bucket, _tr, _st, v in scored_victims:
+                        chosen_victims.append((bucket, v))
+                        freed += int(v["gpus"])
+                        if freed >= deficit:
+                            break
+                if deficit > 0 and freed >= deficit:
                     bucket_names = {0: "spot", 1: "borrowed", 2: "own_team", 3: "cross_team"}
                     node_by_name = {n["node"]: n for n in nodes}
                     for bucket, v in chosen_victims:
@@ -1414,7 +1460,12 @@ class PluggableSchedulerEngine:
                             }
                         )
                     alloc = self._select_nodes(
-                        nodes, gpus_needed=needed, strategy=str(policy["placement_strategy"])
+                        nodes,
+                        gpus_needed=needed,
+                        strategy=str(policy["placement_strategy"]),
+                        cpus_needed=int(job.get("cpus", 0)),
+                        mem_needed=float(job.get("memory_gib", 0.0)),
+                        storage_needed=float(job.get("storage_gib", 0.0)),
                     )
 
             if alloc is None:
@@ -1431,6 +1482,11 @@ class PluggableSchedulerEngine:
                     if node_obj.get("free_memory_gib") is not None:
                         node_obj["free_memory_gib"] = max(
                             0.0, float(node_obj["free_memory_gib"]) - float(job.get("memory_gib", 0.0))
+                        )
+                    if node_obj.get("free_storage_gib") is not None and float(job.get("storage_gib", 0.0)) > 0.0:
+                        node_obj["free_storage_gib"] = round(
+                            max(0.0, float(node_obj["free_storage_gib"]) - float(job.get("storage_gib", 0.0))),
+                            2,
                         )
                 assigned.append({"node": node_obj["node"], "gpus": count})
             job["state"] = "Running"
@@ -1465,6 +1521,9 @@ class PluggableSchedulerEngine:
                 chosen_nd["free_cpus"] = max(0, int(chosen_nd["free_cpus"]) - req_c)
             if chosen_nd.get("free_memory_gib") is not None:
                 chosen_nd["free_memory_gib"] = max(0.0, float(chosen_nd["free_memory_gib"]) - req_m)
+            req_st = max(0.0, float(job.get("storage_gib", 0.0)))
+            if chosen_nd.get("free_storage_gib") is not None and req_st > 0.0:
+                chosen_nd["free_storage_gib"] = round(max(0.0, float(chosen_nd["free_storage_gib"]) - req_st), 2)
             was_resumed = job["state"] == "PausedByPreemption"
             cpu_assigned = [{"node": chosen_nd["node"], "gpus": 0, "cpus": req_c, "memory_gib": req_m}]
             job["state"] = "Running"
@@ -1795,6 +1854,8 @@ def register_scheduling_policy_routes(
             body = await request.json()
             req_gpus = int(body.get("gpus", 1))
             req_cpus = int(body.get("cpus", 4))
+            req_storage = max(0.0, float(body.get("storage_gib") if body.get("storage_gib") is not None else (body.get("ephemeral_storage_gib") or 0.0)))
+            raw_mounts = list(body.get("volume_mounts") or body.get("volumes") or [])
             req_minutes = float(
                 body.get("estimated_minutes")
                 if body.get("estimated_minutes") is not None
@@ -1869,12 +1930,25 @@ def register_scheduling_policy_routes(
                     cluster_id=req_cid,
                     cluster_action="submit",
                     estimated_microcredits=est_uc,
+                    storage_gib=req_storage if req_storage > 0.0 else None,
                 )
                 if not ok_gr and viol is not None:
                     return JSONResponse(
                         {"error": viol},
                         status_code=int(viol.get("status_code", 403)),
                     )
+            resolved_mounts: list[dict[str, Any]] = []
+            pod_storage_spec: dict[str, Any] | None = None
+            if raw_mounts:
+                vol_mgr = getattr(app.state, "volume_manager", None)
+                if vol_mgr is not None and hasattr(vol_mgr, "resolve_volume_mounts"):
+                    pod_storage_spec = vol_mgr.resolve_volume_mounts(
+                        tenant_id=tid,
+                        mounts=raw_mounts,
+                        cluster_id=req_cid,
+                        gpus=req_gpus,
+                    )
+                    resolved_mounts = list(pod_storage_spec.get("resolved_mounts") or [])
             doc = eng.submit_job(
                 tenant_id=tid,
                 owner_id=owner,
@@ -1882,8 +1956,11 @@ def register_scheduling_policy_routes(
                 project_id=str(body.get("project_id", "default")),
                 team_id=resolved_team_id or "default",
                 gpus=req_gpus,
-                cpus=int(body.get("cpus", 4)),
+                cpus=req_cpus,
                 memory_gib=float(body.get("memory_gib", 32.0)),
+                storage_gib=req_storage,
+                volume_mounts=resolved_mounts,
+                pod_storage_spec=pod_storage_spec,
                 priority_tier=req_priority,
                 estimated_minutes=req_minutes,
                 estimated_microcredits=est_uc,
@@ -2134,6 +2211,18 @@ def register_scheduling_policy_routes(
                                 node_rec["free_memory_gib"] = round(
                                     max(0.0, tot_m * max(0.0, 1.0 - ram_pct / 100.0)), 1
                                 )
+                            tot_st = round(float(n.get("storage_total_gib") or 0.0), 1)
+                            free_st = round(
+                                float(
+                                    n.get("storage_schedulable_gib")
+                                    if n.get("storage_schedulable_gib") is not None
+                                    else (n.get("storage_available_gib") or 0.0)
+                                ),
+                                1,
+                            )
+                            if tot_st > 0.0 or free_st > 0.0:
+                                node_rec["total_storage_gib"] = max(tot_st, free_st)
+                                node_rec["free_storage_gib"] = max(0.0, free_st)
                             if glist:
                                 max_temp = max((float(g.get("temperature_c") or g.get("temp_c") or 0.0) for g in glist), default=0.0)
                                 ecc_sum = sum(int(g.get("ecc_sbe_count") or g.get("ecc_errors") or 0) for g in glist)

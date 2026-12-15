@@ -1669,6 +1669,65 @@ DASHBOARD_HTML = """<!DOCTYPE html>
 
         <!-- View 3: Real Storage Disks, StorageClasses, PVC Usage & Released Orphan PVs -->
         <div id="svcView-storage" style="display:none;">
+          <section class="panel" style="margin-bottom:14px;">
+            <div class="panel-head">
+              <div>
+                <h3>📦 3-Tier Managed Volumes &amp; DataSources (K8s PVC · S3/MinIO · NFS)</h3>
+                <div class="panel-desc">Provision real cluster PVCs, adopt existing PVCs, or register multi-cluster S3/NFS datasources for automatic Pod mounting &amp; quota tracking</div>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <span class="badge" id="volQuotaSummaryBadge">0 volumes · 0 GiB persistent</span>
+                <button type="button" class="btn primary" id="btnToggleCreateVol">+ Create / Adopt Volume</button>
+              </div>
+            </div>
+            <div id="volCreateBox" style="display:none;margin-bottom:12px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);">
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;">
+                <div><label>Volume Name</label><input id="volNameInput" type="text" placeholder="e.g. team-datasets" /></div>
+                <div>
+                  <label>Storage Tier</label>
+                  <select id="volTierSelect">
+                    <option value="pvc_managed">Tier 2 · Managed K8s PVC (Provision)</option>
+                    <option value="pvc_existing">Tier 2 · Adopt Existing K8s PVC</option>
+                    <option value="object_s3">Tier 3 · Object Storage (S3 / MinIO / GCS)</option>
+                    <option value="nfs">Tier 3 · Shared NFS Export</option>
+                  </select>
+                </div>
+                <div><label>Size (GiB)</label><input id="volSizeInput" type="number" min="1" max="102400" value="100" /></div>
+                <div>
+                  <label>Access Mode</label>
+                  <select id="volAccessSelect">
+                    <option value="RWX">RWX (ReadWriteMany)</option>
+                    <option value="RWO">RWO (ReadWriteOnce)</option>
+                    <option value="ROX">ROX (ReadOnlyMany)</option>
+                  </select>
+                </div>
+                <div><label>Default Mount Path</label><input id="volMountInput" type="text" value="/mnt/shared" /></div>
+                <div class="vol-field-pvc"><label>K8s Namespace</label><input id="volNsInput" type="text" value="default" /></div>
+                <div class="vol-field-pvc"><label>StorageClass</label><input id="volScInput" type="text" list="volScDatalist" placeholder="longhorn" /><datalist id="volScDatalist"></datalist></div>
+                <div class="vol-field-existing" style="display:none;"><label>Existing PVC Name</label><input id="volExistingPvcInput" type="text" placeholder="existing-pvc-name" /></div>
+                <div class="vol-field-s3" style="display:none;"><label>Bucket URI</label><input id="volBucketInput" type="text" placeholder="s3://my-bucket/datasets" /></div>
+                <div class="vol-field-s3" style="display:none;"><label>Endpoint URL (MinIO/R2)</label><input id="volEndpointInput" type="text" placeholder="https://minio.local:9000" /></div>
+                <div class="vol-field-s3" style="display:none;"><label>Vault Secret Name</label><input id="volSecretInput" type="text" placeholder="S3_CREDENTIALS" /></div>
+                <div class="vol-field-nfs" style="display:none;"><label>NFS Server</label><input id="volNfsServerInput" type="text" placeholder="10.0.0.50" /></div>
+                <div class="vol-field-nfs" style="display:none;"><label>NFS Export Path</label><input id="volNfsPathInput" type="text" placeholder="/exports/ml-data" /></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px;flex-wrap:wrap;">
+                <label class="vol-field-pvc" style="display:inline-flex;align-items:center;gap:6px;margin:0;cursor:pointer;">
+                  <input id="volProvisionLiveChk" type="checkbox" />
+                  <span>Provision / Verify live Kubernetes PVC on selected cluster immediately</span>
+                </label>
+                <div style="display:flex;gap:8px;">
+                  <button type="button" class="btn" id="btnCancelCreateVol">Cancel</button>
+                  <button type="button" class="btn primary" id="btnSubmitCreateVol">Save Volume</button>
+                </div>
+              </div>
+            </div>
+            <table>
+              <thead><tr><th>Name</th><th>Tier</th><th>Cluster</th><th>StorageClass / Source</th><th>Size</th><th>Access</th><th>Mount Path</th><th>K8s Status</th><th>Actions</th></tr></thead>
+              <tbody id="managedVolumesBody"><tr><td colspan="9" style="color:var(--muted);">No managed volumes registered yet.</td></tr></tbody>
+            </table>
+          </section>
+
           <section class="panel">
             <div class="panel-head">
               <div>
@@ -6397,6 +6456,12 @@ function renderStoragePanels(storData) {
       `<span class="badge ${sc.is_default ? "ok" : ""}">${esc(sc.name)}${sc.is_default ? " (default)" : ""} · ${esc(sc.reclaim_policy)}</span>`
     ).join("");
   }
+  const scDl = $("volScDatalist");
+  if (scDl) {
+    scDl.innerHTML = (storData.storage_classes || []).map((sc) => `<option value="${esc(sc.name)}"></option>`).join("");
+    const defSc = (storData.storage_classes || []).find((sc) => sc.is_default) || (storData.storage_classes || [])[0];
+    if (defSc && $("volScInput") && !$("volScInput").value) $("volScInput").value = defSc.name;
+  }
   const grid = $("storageDisksGrid");
   if (grid) {
     const cards = [];
@@ -6435,6 +6500,140 @@ function renderStoragePanels(storData) {
   }
 }
 
+async function loadManagedVolumes(silent = false) {
+  const tok = getToken();
+  if (!tok) return;
+  try {
+    const cq = getSelectedClusterParam("?");
+    const res = await apiReq("GET", `/api/v1/volumes${cq}`, tok);
+    const items = res.items || [];
+    const usage = res.usage || {};
+    if ($("volQuotaSummaryBadge")) {
+      $("volQuotaSummaryBadge").textContent = `${usage.volume_count ?? items.length} volumes · ${usage.persistent_gib ?? 0} GiB persistent`;
+    }
+    const tb = $("managedVolumesBody");
+    if (!tb) return;
+    if (!items.length) {
+      tb.innerHTML = '<tr><td colspan="9" style="color:var(--muted);">No managed volumes registered yet. Click <strong>+ Create / Adopt Volume</strong> to provision a K8s PVC or attach S3/NFS storage.</td></tr>';
+      return;
+    }
+    const tierBadge = {
+      pvc_managed: '<span class="pill ok">K8s PVC</span>',
+      pvc_existing: '<span class="pill">Adopted PVC</span>',
+      object_s3: '<span class="pill warn">Object S3</span>',
+      nfs: '<span class="pill">NFS</span>',
+    };
+    tb.innerHTML = items.map((v) => {
+      const src = v.tier === "object_s3"
+        ? (v.bucket_uri || "-")
+        : (v.tier === "nfs" ? `${v.nfs_server || ""}:${v.nfs_path || ""}` : `${v.storage_class || "-"} (${v.namespace || "default"}/${v.k8s_pvc_name || "-"})`);
+      const ph = v.k8s_phase || v.state || "Ready";
+      const phCls = (ph === "Bound" || ph === "Ready") ? "ok" : (ph === "NotFoundInCluster" ? "bad" : "warn");
+      const canSync = (v.tier === "pvc_managed" || v.tier === "pvc_existing");
+      return `<tr>
+        <td><strong>${esc(v.name)}</strong><div class="mono" style="font-size:10.5px;color:var(--muted);">${esc(v.id)}</div></td>
+        <td>${tierBadge[v.tier] || esc(v.tier || "pvc_managed")}</td>
+        <td class="mono">${esc(v.cluster_id || "all")}</td>
+        <td class="mono" style="font-size:11.5px;">${esc(src)}</td>
+        <td class="mono"><strong>${esc(v.size_gib)} GiB</strong></td>
+        <td class="mono">${esc(v.access_mode || "RWX")}</td>
+        <td class="mono">${esc(v.mount_path || "/mnt/shared")}</td>
+        <td><span class="pill ${phCls}">${esc(ph)}</span></td>
+        <td style="white-space:nowrap;">
+          ${canSync ? `<button type="button" class="btn" style="padding:3px 7px;font-size:11px;" onclick="syncManagedVolume('${esc(v.id)}')">Sync</button>` : ""}
+          <button type="button" class="btn" style="padding:3px 7px;font-size:11px;color:var(--bad);" onclick="deleteManagedVolume('${esc(v.id)}','${esc(v.tier || "pvc_managed")}',${v.provisioned_live ? "true" : "false"})">Delete</button>
+        </td>
+      </tr>`;
+    }).join("");
+  } catch (err) {
+    if (!silent) showToast(`Volume load error: ${err.message}`, "bad");
+  }
+}
+
+function updateVolTierFields() {
+  const t = $("volTierSelect") ? $("volTierSelect").value : "pvc_managed";
+  const isPvc = (t === "pvc_managed" || t === "pvc_existing");
+  document.querySelectorAll(".vol-field-pvc").forEach((el) => { el.style.display = isPvc ? "" : "none"; });
+  document.querySelectorAll(".vol-field-existing").forEach((el) => { el.style.display = (t === "pvc_existing") ? "" : "none"; });
+  document.querySelectorAll(".vol-field-s3").forEach((el) => { el.style.display = (t === "object_s3") ? "" : "none"; });
+  document.querySelectorAll(".vol-field-nfs").forEach((el) => { el.style.display = (t === "nfs") ? "" : "none"; });
+}
+
+async function submitCreateManagedVolume() {
+  const tok = getToken();
+  if (!tok) { openLoginModal(); return; }
+  const tier = $("volTierSelect").value;
+  const payload = {
+    name: ($("volNameInput").value || "").trim(),
+    tier,
+    size_gib: parseInt($("volSizeInput").value || "100", 10),
+    access_mode: $("volAccessSelect").value,
+    mount_path: ($("volMountInput").value || "/mnt/shared").trim(),
+    namespace: ($("volNsInput").value || "default").trim(),
+    storage_class: ($("volScInput").value || "longhorn").trim(),
+    existing_pvc_name: ($("volExistingPvcInput").value || "").trim() || undefined,
+    bucket_uri: ($("volBucketInput").value || "").trim() || undefined,
+    endpoint_url: ($("volEndpointInput").value || "").trim() || undefined,
+    secret_name: ($("volSecretInput").value || "").trim() || undefined,
+    nfs_server: ($("volNfsServerInput").value || "").trim() || undefined,
+    nfs_path: ($("volNfsPathInput").value || "").trim() || undefined,
+    provision_k8s: Boolean($("volProvisionLiveChk") && $("volProvisionLiveChk").checked),
+  };
+  const activeCid = ($("globalClusterSelect")?.value || "").trim();
+  if (activeCid && (tier === "pvc_managed" || tier === "pvc_existing")) {
+    payload.cluster_id = activeCid;
+  }
+  try {
+    const rec = await apiReq("POST", "/api/v1/volumes", tok, payload);
+    showToast(`Volume '${rec.name}' saved (${rec.k8s_phase || rec.state})`, "ok");
+    if ($("volCreateBox")) $("volCreateBox").style.display = "none";
+    if ($("volNameInput")) $("volNameInput").value = "";
+    await loadManagedVolumes(true);
+  } catch (err) {
+    showToast(`Create volume failed: ${err.message}`, "bad");
+  }
+}
+
+async function syncManagedVolume(vid) {
+  const tok = getToken();
+  if (!tok) return;
+  try {
+    const rec = await apiReq("POST", `/api/v1/volumes/${encodeURIComponent(vid)}/sync`, tok, {});
+    showToast(`Synced '${rec.name}': ${rec.k8s_phase}`, "ok");
+    await loadManagedVolumes(true);
+  } catch (err) {
+    showToast(`Sync failed: ${err.message}`, "bad");
+  }
+}
+
+async function deleteManagedVolume(vid, tier, isLive) {
+  const tok = getToken();
+  if (!tok) return;
+  const delPvc = (tier === "pvc_managed" && isLive) ? confirm("Also delete the live Kubernetes PVC from the cluster?") : false;
+  try {
+    const res = await apiReq("DELETE", `/api/v1/volumes/${encodeURIComponent(vid)}${delPvc ? "?delete_k8s_pvc=true" : ""}`, tok);
+    showToast(res.note || "Volume deleted", "ok");
+    await loadManagedVolumes(true);
+  } catch (err) {
+    showToast(`Delete failed: ${err.message}`, "bad");
+  }
+}
+
+if ($("btnToggleCreateVol")) {
+  $("btnToggleCreateVol").addEventListener("click", () => {
+    const box = $("volCreateBox");
+    if (box) box.style.display = (box.style.display === "none" ? "block" : "none");
+    updateVolTierFields();
+  });
+}
+if ($("btnCancelCreateVol")) {
+  $("btnCancelCreateVol").addEventListener("click", () => {
+    if ($("volCreateBox")) $("volCreateBox").style.display = "none";
+  });
+}
+if ($("volTierSelect")) $("volTierSelect").addEventListener("change", updateVolTierFields);
+if ($("btnSubmitCreateVol")) $("btnSubmitCreateVol").addEventListener("click", submitCreateManagedVolume);
+
 async function loadClusterServicesAndStorage(silent = false) {
   const tok = getToken();
   if (!tok) { if (!silent) openLoginModal(); return; }
@@ -6444,6 +6643,7 @@ async function loadClusterServicesAndStorage(silent = false) {
       apiReq("GET", `/api/v1/cluster-monitor/services${cq}`, tok),
       apiReq("GET", `/api/v1/cluster-monitor/storage${cq}`, tok),
     ]);
+    loadManagedVolumes(true);
     lastServicesData = svc;
     lastStorageData = stor;
     const ss = svc.summary || {};
