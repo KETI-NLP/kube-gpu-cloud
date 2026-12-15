@@ -187,10 +187,10 @@ def test_v422_hungarian_dispatch_tick_and_version(h) -> None:
     )
     assert len(matches) == 2
     assert all(d["matching_solver"] == "hungarian_exact" for _, _, d in matches)
-    assert all(d["apex_version"] in {"v3", "v4"} for _, _, d in matches)
+    assert all(d["apex_version"] in {"v3", "v4", "v5"} for _, _, d in matches)
 
     init_platform_extensions(h.dsn)
     app = create_app(h.service, h.db.run, "test-secret-v422-apex-v3-32chars!", profile="local")
     client = TestClient(app)
-    assert client.get("/version").json()["version"] == "4.25.0"
-    assert "Apex Throughput Flow v4" in client.get("/ui").text
+    assert client.get("/version").json()["version"] == "4.26.0"
+    assert "Apex Throughput Flow v5" in client.get("/ui").text

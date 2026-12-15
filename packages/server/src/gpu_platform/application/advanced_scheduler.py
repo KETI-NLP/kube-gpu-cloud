@@ -559,6 +559,9 @@ def compute_apex_throughput_flow_score(
     has_non_gang_alternative: bool = False,
     fleet_best_wait_min: float | None = None,
     queue_depth: int = 1,
+    node_cpu_util_after_pct: float | None = None,
+    node_temp_c: float | None = None,
+    node_ecc_sbe_count: int = 0,
 ) -> dict[str, Any]:
     """Next-Gen Pareto-Optimal Heterogeneous Scheduler (`apex_throughput_flow` v2, v4.21.0).
 
@@ -691,6 +694,20 @@ def compute_apex_throughput_flow_score(
         fair_boost = 220.0 / (1.0 + max(0.0, float(team_effective_usage)) / 160.0)
     nvlink_bonus = 100.0 if (gpus >= 2 and nvlink_enabled) else 0.0
 
+    # 7) APEX v5 Gentle DataLoader Host-CPU Tie-Breaker (zero GPU speedup sacrifice!)
+    dl_tiebreak_adj = 0.0
+    if node_cpu_util_after_pct is not None and float(node_cpu_util_after_pct) > 85.0:
+        dl_tiebreak_adj = -140.0 * min(1.5, (float(node_cpu_util_after_pct) - 85.0) / 15.0)
+
+    # 8) APEX v5 Thermal / ECC Health-Aware Risk Penalty (protects long / multi-GPU jobs!)
+    health_risk_adj = 0.0
+    t_c = float(node_temp_c) if node_temp_c is not None else 0.0
+    ecc_n = max(0, int(node_ecc_sbe_count))
+    if t_c >= 79.0 or ecc_n > 0:
+        haz = (0.16 if t_c >= 82.0 else (0.08 if t_c >= 79.0 else 0.0)) + min(0.20, 0.05 * ecc_n)
+        expected_crash_min = haz * (est_min / 60.0) * max(1, int(gpus)) * 22.0
+        health_risk_adj = -min(900.0, expected_crash_min * 16.0)
+
     # Queue-bounded Speculative Anti-Mismatch Deferral advisory (ONLY on real multi-SKU fleets with a busy faster GPU!)
     speculative_defer = False
     if (
@@ -716,7 +733,9 @@ def compute_apex_throughput_flow_score(
         + dl_boost
         + aging
         + fair_boost
-        + nvlink_bonus,
+        + nvlink_bonus
+        + dl_tiebreak_adj
+        + health_risk_adj,
         3,
     )
     # Normalized 0..100 score for SmartGpuAllocator candidate comparison
@@ -729,13 +748,15 @@ def compute_apex_throughput_flow_score(
                 + (hw_affinity - 0.5) * 44.0
                 + max(-16.0, min(22.0, comp_adv / 22.0))
                 + (rightsize_adj / 10.0)
-                + (6.0 if nvlink_bonus > 0 else 0.0),
+                + (6.0 if nvlink_bonus > 0 else 0.0)
+                + (dl_tiebreak_adj / 25.0)
+                + (health_risk_adj / 45.0),
             ),
         ),
         2,
     )
     return {
-        "apex_version": "v4",
+        "apex_version": "v5",
         "target_gpu_sku": canon_target,
         "effective_speed": round(spd, 3),
         "effective_runtime_min": round(eff_rem_min, 1),
@@ -751,6 +772,8 @@ def compute_apex_throughput_flow_score(
         "slack_minutes": slack_min,
         "nonlinear_aging": round(aging, 2),
         "fair_share_boost": round(fair_boost, 2),
+        "dataloader_tiebreak_adjustment": round(dl_tiebreak_adj, 2),
+        "health_risk_adjustment": round(health_risk_adj, 2),
         "lossless_downshift": lossless_downshift,
         "speculative_defer_recommended": speculative_defer,
         "bipartite_utility": bipartite_utility,
@@ -988,7 +1011,16 @@ def plan_apex_v4_surgical_spot_preemptions(
                     fast_cands.append(v)
             cands = fast_cands
 
-        cands.sort(key=lambda v: (float(v.get("attained_gpu_minutes", 0.0)), -int(v.get("gpus", 1))))
+        # APEX v5 Zero-Blocking Soft Victim Ordering:
+        # Rank almost-done (>=85% progress) and previously-preempted spot jobs LAST without blocking SLAs/gangs!
+        def _victim_sort_key(v: dict[str, Any]) -> tuple[int, int, float, int]:
+            att = float(v.get("attained_gpu_minutes", 0.0))
+            v_gpus = max(1, int(v.get("gpus", 1)))
+            est_tot = max(1.0, float(v.get("estimated_minutes", 60.0)) * v_gpus)
+            almost_done = 1 if (att / est_tot) >= 0.85 else 0
+            return (almost_done, int(v.get("preemption_count", 0)), att, -v_gpus)
+
+        cands.sort(key=_victim_sort_key)
         reason_map = {
             0: "emergency_unblock",
             1: "fast_slot_deadline_save" if need_fast else "deadline_unblock",
@@ -1245,6 +1277,9 @@ def match_apex_bipartite_batch(
                 if n.get("eta_free_minutes") is not None
                 else None
             ),
+            "total_cpus": (
+                int(n["total_cpus"]) if n.get("total_cpus") is not None else None
+            ),
             "free_cpus": (
                 int(n["free_cpus"])
                 if n.get("free_cpus") is not None
@@ -1255,6 +1290,10 @@ def match_apex_bipartite_batch(
                 if n.get("free_memory_gib") is not None
                 else (float(n["total_memory_gib"]) if n.get("total_memory_gib") is not None else None)
             ),
+            "temp_c": (
+                float(n["temp_c"]) if n.get("temp_c") is not None else None
+            ),
+            "ecc_sbe_count": int(n.get("ecc_sbe_count") or 0),
         }
         for n in cluster_nodes
         if int(n.get("total_gpus", 0)) > 0
@@ -1351,6 +1390,10 @@ def match_apex_bipartite_batch(
                         row_w.append(neg_inf)
                         row_d.append(None)
                         continue
+                    cpu_after_pct: float | None = None
+                    if nd["total_cpus"] and nd["free_cpus"] is not None:
+                        used_after = (int(nd["total_cpus"]) - int(nd["free_cpus"])) + int(job.get("cpus", 0))
+                        cpu_after_pct = (used_after / max(1, int(nd["total_cpus"]))) * 100.0
                     detail = compute_apex_throughput_flow_score(
                         workload_profile=wf_prof,
                         target_gpu_sku=nd["gpu_sku"],
@@ -1371,6 +1414,9 @@ def match_apex_bipartite_batch(
                         has_non_gang_alternative=has_non_gang_alt,
                         fleet_best_wait_min=fleet_best_wait if enable_speculative_defer else None,
                         queue_depth=len(remaining),
+                        node_cpu_util_after_pct=cpu_after_pct,
+                        node_temp_c=nd["temp_c"],
+                        node_ecc_sbe_count=int(nd["ecc_sbe_count"]),
                     )
                     if enable_speculative_defer and detail["speculative_defer_recommended"]:
                         row_w.append(neg_inf)
@@ -1430,6 +1476,10 @@ def match_apex_bipartite_batch(
             fleet_best_wait = min(fast_etas) if fast_etas else None
 
             for nd in fit_nodes:
+                cpu_after_pct_m: float | None = None
+                if nd["total_cpus"] and nd["free_cpus"] is not None:
+                    used_after_m = (int(nd["total_cpus"]) - int(nd["free_cpus"])) + int(job.get("cpus", 0))
+                    cpu_after_pct_m = (used_after_m / max(1, int(nd["total_cpus"]))) * 100.0
                 detail = compute_apex_throughput_flow_score(
                     workload_profile=wf_prof,
                     target_gpu_sku=nd["gpu_sku"],
@@ -1450,6 +1500,9 @@ def match_apex_bipartite_batch(
                     has_non_gang_alternative=has_non_gang_alt,
                     fleet_best_wait_min=fleet_best_wait if enable_speculative_defer else None,
                     queue_depth=len(remaining),
+                    node_cpu_util_after_pct=cpu_after_pct_m,
+                    node_temp_c=nd["temp_c"],
+                    node_ecc_sbe_count=int(nd["ecc_sbe_count"]),
                 )
                 if enable_speculative_defer and detail["speculative_defer_recommended"]:
                     continue
@@ -1815,3 +1868,200 @@ def compute_cluster_efficiency_scorecard(
         },
         "recommendations": recs,
     }
+
+
+def plan_proactive_cpu_drain_back(
+    *,
+    running_jobs: list[dict[str, Any]],
+    cluster_nodes: list[dict[str, Any]],
+    gpu_host_cpu_trigger_pct: float = 72.0,
+) -> list[dict[str, Any]]:
+    """APEX v5 Proactive CPU Drain-Back Planner (v4.26.0).
+
+    When a dedicated CPU-only node (`total_gpus == 0`) has free CPU/RAM capacity and an active
+    GPU node (`free_gpus < total_gpus`, host CPU > 72%) is carrying preemptible spilled CPU jobs
+    (`spilled_on_gpu_node=True`), seamlessly relocate those CPU jobs back to the CPU-only node
+    to restore DataLoader headroom on the GPU host without queue starvation.
+    """
+    nodes: list[dict[str, Any]] = [
+        {
+            "node": str(n.get("node", "node")),
+            "total_gpus": int(n.get("total_gpus", 0)),
+            "free_gpus": int(n.get("free_gpus", n.get("total_gpus", 0))),
+            "total_cpus": int(n.get("total_cpus") or 0),
+            "free_cpus": (
+                int(n["free_cpus"])
+                if n.get("free_cpus") is not None
+                else int(n.get("total_cpus") or 0)
+            ),
+            "total_memory_gib": float(n.get("total_memory_gib") or 0.0),
+            "free_memory_gib": (
+                float(n["free_memory_gib"])
+                if n.get("free_memory_gib") is not None
+                else float(n.get("total_memory_gib") or 0.0)
+            ),
+        }
+        for n in cluster_nodes
+    ]
+    node_by_name = {n["node"]: n for n in nodes}
+    cpu_only_nodes = [n for n in nodes if n["total_gpus"] == 0]
+    if not cpu_only_nodes:
+        return []
+
+    spilled_running = [
+        r for r in running_jobs
+        if int(r.get("gpus", 0)) == 0
+        and bool(r.get("spilled_on_gpu_node", False))
+        and bool(r.get("preemptible", True))
+        and bool(r.get("assigned_nodes"))
+    ]
+    if not spilled_running:
+        return []
+
+    actions: list[dict[str, Any]] = []
+    for r in spilled_running:
+        src_name = str(r["assigned_nodes"][0].get("node", ""))
+        src = node_by_name.get(src_name)
+        if src is None or src["total_gpus"] <= 0 or src["free_gpus"] >= src["total_gpus"]:
+            continue
+        if src["total_cpus"] > 0:
+            used_pct = ((src["total_cpus"] - src["free_cpus"]) / max(1, src["total_cpus"])) * 100.0
+            if used_pct <= gpu_host_cpu_trigger_pct:
+                continue
+        req_c = max(1, int(r.get("cpus", 4)))
+        req_m = max(1.0, float(r.get("memory_gib", 16.0)))
+        fits = [
+            d for d in cpu_only_nodes
+            if (d["total_cpus"] == 0 or d["free_cpus"] >= req_c)
+            and (d["total_memory_gib"] == 0.0 or d["free_memory_gib"] >= req_m)
+        ]
+        if not fits:
+            continue
+        dest = min(fits, key=lambda d: (d["free_cpus"] - req_c, d["free_memory_gib"], d["node"]))
+        if dest["total_cpus"] > 0:
+            dest["free_cpus"] = max(0, dest["free_cpus"] - req_c)
+        if dest["total_memory_gib"] > 0.0:
+            dest["free_memory_gib"] = max(0.0, dest["free_memory_gib"] - req_m)
+        if src["total_cpus"] > 0:
+            src["free_cpus"] = min(src["total_cpus"], src["free_cpus"] + req_c)
+        if src["total_memory_gib"] > 0.0:
+            src["free_memory_gib"] = min(src["total_memory_gib"], src["free_memory_gib"] + req_m)
+        actions.append(
+            {
+                "job_id": r["id"],
+                "from_node": src["node"],
+                "to_node": dest["node"],
+                "cpus": req_c,
+                "memory_gib": round(req_m, 1),
+                "reason": "proactive_cpu_drain_back",
+            }
+        )
+    return actions
+
+
+def plan_thermal_ecc_evacuations(
+    *,
+    running_jobs: list[dict[str, Any]],
+    cluster_nodes: list[dict[str, Any]],
+    temp_threshold_c: float = 80.0,
+    min_speed_retention_ratio: float = 0.75,
+) -> list[dict[str, Any]]:
+    """APEX v5 Speed-Safe Thermal/ECC Live Checkpoint Evacuation Planner (v4.26.0).
+
+    When a running long or multi-GPU checkpoint-ready job sits on an actively overheating
+    (`temp_c >= 80C`) or ECC-degraded (`ecc_sbe_count > 0`) node, relocate it to a free healthy
+    GPU node (`temp_c < 78C`, `ecc_sbe_count == 0`) ONLY when the destination delivers at least
+    `min_speed_retention_ratio` (75%) of current effective speed so evacuation never degrades JCT.
+    """
+    nodes: list[dict[str, Any]] = [
+        {
+            "node": str(n.get("node", "node")),
+            "total_gpus": int(n.get("total_gpus", 0)),
+            "free_gpus": int(n.get("free_gpus", n.get("total_gpus", 0))),
+            "gpu_sku": str(n.get("gpu_sku") or "NVIDIA-H100-80GB"),
+            "is_mig": bool(n.get("is_mig", False)),
+            "total_cpus": int(n.get("total_cpus") or 0),
+            "free_cpus": (
+                int(n["free_cpus"])
+                if n.get("free_cpus") is not None
+                else int(n.get("total_cpus") or 0)
+            ),
+            "total_memory_gib": float(n.get("total_memory_gib") or 0.0),
+            "free_memory_gib": (
+                float(n["free_memory_gib"])
+                if n.get("free_memory_gib") is not None
+                else float(n.get("total_memory_gib") or 0.0)
+            ),
+            "temp_c": float(n["temp_c"]) if n.get("temp_c") is not None else 55.0,
+            "ecc_sbe_count": int(n.get("ecc_sbe_count") or 0),
+        }
+        for n in cluster_nodes
+        if int(n.get("total_gpus", 0)) > 0
+    ]
+    node_by_name = {n["node"]: n for n in nodes}
+
+    def _eff_speed(job: dict[str, Any], nd: dict[str, Any]) -> float:
+        wf = str(job.get("workload_profile", "llm_bf16"))
+        u = max(0.08, min(0.98, float(job.get("expected_sm_util_pct") or 65.0) / 100.0))
+        g = resolve_sku_gain_and_tier(wf, str(nd["gpu_sku"]))[0] * (0.55 if nd["is_mig"] else 1.0)
+        return 1.0 / ((1.0 - u) + u / max(0.2, g))
+
+    actions: list[dict[str, Any]] = []
+    for r in running_jobs:
+        r_gpus = int(r.get("gpus", 0))
+        if r_gpus < 1 or not bool(r.get("checkpoint_ready", True)) or not (r.get("assigned_nodes") or []):
+            continue
+        est_rem = max(0.0, float(r.get("estimated_minutes", 60.0)) - float(r.get("attained_gpu_minutes", 0.0)) / max(1, r_gpus))
+        if est_rem < 45.0 or (r_gpus < 2 and est_rem < 90.0):
+            continue
+        src_name = str(r["assigned_nodes"][0].get("node", ""))
+        src = node_by_name.get(src_name)
+        if src is None:
+            continue
+        if float(src["temp_c"]) < temp_threshold_c and int(src["ecc_sbe_count"]) <= 0:
+            continue
+
+        cur_spd = max(0.25, _eff_speed(r, src))
+        req_c = int(r.get("cpus", 0))
+        req_m = float(r.get("memory_gib", 0.0))
+        healthy_cands: list[tuple[float, dict[str, Any]]] = []
+        for nd in nodes:
+            if nd["node"] == src["node"]:
+                continue
+            if float(nd["temp_c"]) >= 78.0 or int(nd["ecc_sbe_count"]) > 0:
+                continue
+            if int(nd["free_gpus"]) < r_gpus:
+                continue
+            if nd["total_cpus"] > 0 and nd["free_cpus"] < req_c:
+                continue
+            if nd["total_memory_gib"] > 0.0 and nd["free_memory_gib"] < req_m:
+                continue
+            cand_spd = _eff_speed(r, nd)
+            if cand_spd >= cur_spd * min_speed_retention_ratio:
+                healthy_cands.append((cand_spd, nd))
+        if not healthy_cands:
+            continue
+        best_spd, dest = max(healthy_cands, key=lambda pair: pair[0])
+        dest["free_gpus"] -= r_gpus
+        if dest["total_cpus"] > 0:
+            dest["free_cpus"] = max(0, dest["free_cpus"] - req_c)
+        if dest["total_memory_gib"] > 0.0:
+            dest["free_memory_gib"] = max(0.0, dest["free_memory_gib"] - req_m)
+        src["free_gpus"] = min(src["total_gpus"], src["free_gpus"] + r_gpus)
+        if src["total_cpus"] > 0:
+            src["free_cpus"] = min(src["total_cpus"], src["free_cpus"] + req_c)
+        if src["total_memory_gib"] > 0.0:
+            src["free_memory_gib"] = min(src["total_memory_gib"], src["free_memory_gib"] + req_m)
+        actions.append(
+            {
+                "job_id": r["id"],
+                "from_node": src["node"],
+                "to_node": dest["node"],
+                "gpus": r_gpus,
+                "from_temp_c": round(float(src["temp_c"]), 1),
+                "from_ecc_sbe_count": int(src["ecc_sbe_count"]),
+                "speed_retention_ratio": round(best_spd / cur_spd, 3),
+                "reason": "thermal_ecc_speed_safe_evacuation",
+            }
+        )
+    return actions

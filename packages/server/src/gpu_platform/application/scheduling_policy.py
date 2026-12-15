@@ -23,6 +23,8 @@ from gpu_platform.application.advanced_scheduler import (
     plan_apex_v3_turbo_actions,
     plan_apex_v4_surgical_spot_preemptions,
     plan_gpu_priority_cpu_reclaims,
+    plan_proactive_cpu_drain_back,
+    plan_thermal_ecc_evacuations,
     preemption_victim_bucket,
     select_mixed_cpu_node,
 )
@@ -990,6 +992,8 @@ class PluggableSchedulerEngine:
                         else {}
                     )
                 ),
+                **({"temp_c": float(n["temp_c"])} if n.get("temp_c") is not None else {}),
+                **({"ecc_sbe_count": int(n["ecc_sbe_count"])} if n.get("ecc_sbe_count") is not None else {}),
             }
             for n in cluster_nodes
         ]
@@ -1004,14 +1008,94 @@ class PluggableSchedulerEngine:
         dispatched: list[dict[str, Any]] = []
         mixed_cpu_dispatched: list[dict[str, Any]] = []
         reclaimed_spilled_cpu_jobs: list[dict[str, Any]] = []
+        drained_back_cpu_jobs: list[dict[str, Any]] = []
+        health_evacuated_jobs: list[dict[str, Any]] = []
         preempted: list[dict[str, Any]] = []
         preemption_notifications: list[dict[str, Any]] = []
         backfilled: list[dict[str, Any]] = []
         still_waiting: list[str] = []
 
-        # APEX v4 Mixed CPU+GPU: Instant GPU-Priority CPU Reclaim & DataLoader Anti-Throttling Guard
+        # APEX v5 Stability:
+        #   (A) Speed-Safe Thermal/ECC Live Checkpoint Evacuation off overheating/ECC-warning GPU nodes
+        #   (B) Proactive CPU Drain-Back from busy GPU nodes back to freed CPU-only nodes
+        #   (C) Instant GPU-Priority CPU Reclaim & DataLoader Anti-Throttling Guard
         node_by_name_all = {n["node"]: n for n in nodes}
         all_running_pre = self.list_jobs(tenant_id, state="Running", cluster_id=cluster_id)
+        run_by_id_all = {str(r["id"]): r for r in all_running_pre}
+
+        if all_running_pre and any(
+            (n.get("temp_c") is not None and float(n["temp_c"]) >= 80.0) or int(n.get("ecc_sbe_count") or 0) > 0
+            for n in nodes
+        ):
+            evac_actions = plan_thermal_ecc_evacuations(
+                running_jobs=all_running_pre,
+                cluster_nodes=nodes,
+            )
+            for ev in evac_actions:
+                ej = run_by_id_all.get(str(ev["job_id"]))
+                src_nd = node_by_name_all.get(str(ev["from_node"]))
+                dst_nd = node_by_name_all.get(str(ev["to_node"]))
+                if ej is None or src_nd is None or dst_nd is None or ej["state"] != "Running":
+                    continue
+                ev_g = int(ev["gpus"])
+                if int(dst_nd["free_gpus"]) < ev_g:
+                    continue
+                src_nd["free_gpus"] = min(int(src_nd["total_gpus"]), int(src_nd["free_gpus"]) + ev_g)
+                dst_nd["free_gpus"] = max(0, int(dst_nd["free_gpus"]) - ev_g)
+                req_c = int(ej.get("cpus", 0))
+                req_m = float(ej.get("memory_gib", 0.0))
+                if src_nd.get("free_cpus") is not None:
+                    cap_sc = int(src_nd.get("total_cpus") or (int(src_nd["free_cpus"]) + req_c))
+                    src_nd["free_cpus"] = min(cap_sc, int(src_nd["free_cpus"]) + req_c)
+                if dst_nd.get("free_cpus") is not None:
+                    dst_nd["free_cpus"] = max(0, int(dst_nd["free_cpus"]) - req_c)
+                if src_nd.get("free_memory_gib") is not None:
+                    cap_sm = float(src_nd.get("total_memory_gib") or (float(src_nd["free_memory_gib"]) + req_m))
+                    src_nd["free_memory_gib"] = min(cap_sm, float(src_nd["free_memory_gib"]) + req_m)
+                if dst_nd.get("free_memory_gib") is not None:
+                    dst_nd["free_memory_gib"] = max(0.0, float(dst_nd["free_memory_gib"]) - req_m)
+                ej["assigned_nodes"] = [{"node": dst_nd["node"], "gpus": ev_g}]
+                ej["last_checkpoint_id"] = f"ckpt-{ej['id']}-health-evac"
+                ej["placement_reason"] = "thermal_ecc_speed_safe_evacuation"
+                with self._lock:
+                    self._store.put(_NS_JOBS, ej["id"], ej, tenant_id=tenant_id)
+                health_evacuated_jobs.append(ev)
+
+        if all_running_pre and any(
+            int(r.get("gpus", 0)) == 0 and bool(r.get("spilled_on_gpu_node", False))
+            for r in all_running_pre
+        ):
+            drain_actions = plan_proactive_cpu_drain_back(
+                running_jobs=all_running_pre,
+                cluster_nodes=nodes,
+            )
+            for da in drain_actions:
+                dj = run_by_id_all.get(str(da["job_id"]))
+                src_nd = node_by_name_all.get(str(da["from_node"]))
+                dst_nd = node_by_name_all.get(str(da["to_node"]))
+                if dj is None or src_nd is None or dst_nd is None or dj["state"] != "Running":
+                    continue
+                req_c = int(da["cpus"])
+                req_m = float(da["memory_gib"])
+                if src_nd.get("free_cpus") is not None:
+                    cap_sc = int(src_nd.get("total_cpus") or (int(src_nd["free_cpus"]) + req_c))
+                    src_nd["free_cpus"] = min(cap_sc, int(src_nd["free_cpus"]) + req_c)
+                if dst_nd.get("free_cpus") is not None:
+                    dst_nd["free_cpus"] = max(0, int(dst_nd["free_cpus"]) - req_c)
+                if src_nd.get("free_memory_gib") is not None:
+                    cap_sm = float(src_nd.get("total_memory_gib") or (float(src_nd["free_memory_gib"]) + req_m))
+                    src_nd["free_memory_gib"] = min(cap_sm, float(src_nd["free_memory_gib"]) + req_m)
+                if dst_nd.get("free_memory_gib") is not None:
+                    dst_nd["free_memory_gib"] = max(0.0, float(dst_nd["free_memory_gib"]) - req_m)
+                dj["assigned_nodes"] = [{"node": dst_nd["node"], "gpus": 0, "cpus": req_c, "memory_gib": req_m}]
+                dj["spilled_on_gpu_node"] = False
+                dj["placement_reason"] = "proactive_cpu_drain_back"
+                with self._lock:
+                    self._store.put(_NS_JOBS, dj["id"], dj, tenant_id=tenant_id)
+                drained_back_cpu_jobs.append(da)
+            if drain_actions:
+                all_running_pre = self.list_jobs(tenant_id, state="Running", cluster_id=cluster_id)
+
         if bool(policy["preemption_enabled"]) and any(
             int(r.get("gpus", 0)) == 0 and bool(r.get("spilled_on_gpu_node", False))
             for r in all_running_pre
@@ -1215,7 +1299,7 @@ class PluggableSchedulerEngine:
                         "priority_tier": m_job["priority_tier"],
                         "backfilled": False,
                         "bipartite_matched": True,
-                        "apex_version": "v4",
+                        "apex_version": "v5",
                         "matching_solver": m_detail.get("matching_solver", "hungarian_exact"),
                         "bipartite_utility": m_detail["bipartite_utility"],
                         "resumed_from_checkpoint": m_job["last_checkpoint_id"] if was_resumed else None,
@@ -1412,6 +1496,8 @@ class PluggableSchedulerEngine:
             "dispatched": dispatched,
             "mixed_cpu_dispatched": mixed_cpu_dispatched,
             "reclaimed_spilled_cpu_jobs": reclaimed_spilled_cpu_jobs,
+            "drained_back_cpu_jobs": drained_back_cpu_jobs,
+            "health_evacuated_jobs": health_evacuated_jobs,
             "backfilled": backfilled,
             "preempted": preempted,
             "preemption_notifications": preemption_notifications,
@@ -2048,6 +2134,13 @@ def register_scheduling_policy_routes(
                                 node_rec["free_memory_gib"] = round(
                                     max(0.0, tot_m * max(0.0, 1.0 - ram_pct / 100.0)), 1
                                 )
+                            if glist:
+                                max_temp = max((float(g.get("temperature_c") or g.get("temp_c") or 0.0) for g in glist), default=0.0)
+                                ecc_sum = sum(int(g.get("ecc_sbe_count") or g.get("ecc_errors") or 0) for g in glist)
+                                if max_temp > 0.0:
+                                    node_rec["temp_c"] = round(max_temp, 1)
+                                if ecc_sum > 0:
+                                    node_rec["ecc_sbe_count"] = ecc_sum
                             nodes.append(node_rec)
             if not nodes:
                 raise ValueError("cluster_nodes list is required")

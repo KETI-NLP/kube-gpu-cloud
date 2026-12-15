@@ -171,10 +171,10 @@ def test_v424_dispatch_tick_gang_unlock_and_version(h) -> None:
     assert len(d2["preempted"]) == 1
     assert d2["preempted"][0]["victim_job_id"] == j_spot["id"]
     assert d2["preempted"][0]["preemption_reason"] == "starving_gang_unlock"
-    assert any(x["job_id"] == j_gang["id"] and x["apex_version"] == "v4" for x in d2["dispatched"])
+    assert any(x["job_id"] == j_gang["id"] and x["apex_version"] in {"v4", "v5"} for x in d2["dispatched"])
 
     init_platform_extensions(h.dsn)
     app = create_app(h.service, h.db.run, "test-secret-v424-apex-v4-32chars!", profile="local")
     client = TestClient(app)
-    assert client.get("/version").json()["version"] == "4.25.0"
-    assert "Apex Throughput Flow v4" in client.get("/ui").text
+    assert client.get("/version").json()["version"] == "4.26.0"
+    assert "Apex Throughput Flow v5" in client.get("/ui").text
