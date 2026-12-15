@@ -6,6 +6,7 @@ import base64
 import fnmatch
 import hashlib
 import hmac
+import json
 import math
 import os
 import re
@@ -477,6 +478,16 @@ class VolumeManager:
             else f"gp-vol-{clean_name.replace('_', '-')}"
         )
         clean_sc = (storage_class or "").strip() or "fast-nvme-rwx"
+        if clean_tier == "pvc_managed":
+            self.validate_storage_class_capabilities(
+                tenant_id=tenant_id,
+                cluster_id=clean_cid,
+                storage_class=clean_sc,
+                access_mode=mode,
+                require_expansion=False,
+                check_live=provision_k8s,
+                cluster_registry=cluster_registry,
+            )
         pvc_manifest: dict[str, Any] | None = None
         if clean_tier in {"pvc_managed", "pvc_existing"}:
             pvc_manifest = {
@@ -835,6 +846,17 @@ class VolumeManager:
         k8s_patched = False
         tier = str(rec.get("tier") or "pvc_managed")
         if apply_k8s and tier in {"pvc_managed", "pvc_existing"} and bool(rec.get("provisioned_live")):
+            sc_name = str(rec.get("storage_class") or "")
+            if sc_name:
+                self.validate_storage_class_capabilities(
+                    tenant_id=tenant_id,
+                    cluster_id=str(rec.get("cluster_id") or "in-cluster-local"),
+                    storage_class=sc_name,
+                    access_mode=None,
+                    require_expansion=True,
+                    check_live=True,
+                    cluster_registry=cluster_registry,
+                )
             pvc_name = str(rec.get("k8s_pvc_name") or f"gp-vol-{rec['name']}")
             ns = str(rec.get("namespace") or "default")
             cid = str(rec.get("cluster_id") or "in-cluster-local")
@@ -927,15 +949,281 @@ class VolumeManager:
             "skipped_in_use": skipped_in_use,
         }
 
-    def snapshot_volume(self, *, tenant_id: str, volume_id: str, label: str = "") -> dict[str, Any]:
+    _RWO_ONLY_SC_OR_PROVISIONERS = frozenset(
+        {
+            "local-path",
+            "hostpath",
+            "standard-rwo",
+            "gp2",
+            "gp3",
+            "ebs-sc",
+            "rancher.io/local-path",
+            "kubernetes.io/no-provisioner",
+            "ebs.csi.aws.com",
+            "pd.csi.storage.gke.io",
+            "disk.csi.azure.com",
+        }
+    )
+
+    def validate_storage_class_capabilities(
+        self,
+        *,
+        tenant_id: str,
+        cluster_id: str,
+        storage_class: str,
+        access_mode: str | None = None,
+        require_expansion: bool = False,
+        check_live: bool = False,
+        cluster_registry: Any | None = None,
+    ) -> dict[str, Any]:
+        """Pre-flight validate StorageClass RWX compatibility and allowVolumeExpansion (v4.30.0)."""
+        sc = (storage_class or "").strip()
+        sc_low = sc.lower()
+        mode = (access_mode or "").upper().strip()
+        if mode == "RWX" and sc_low in self._RWO_ONLY_SC_OR_PROVISIONERS:
+            raise ValueError(
+                f"StorageClass '{sc}' only supports ReadWriteOnce (RWO), not RWX; "
+                f"choose an RWX-capable StorageClass (e.g. 'longhorn', NFS, EFS) or set access_mode='RWO'."
+            )
+        info: dict[str, Any] = {"storage_class": sc, "live_checked": False}
+        if check_live and sc and (self._k8s_executor is not None or cluster_registry is not None):
+            try:
+                status_code, body = self._call_cluster_k8s(
+                    tenant_id=tenant_id,
+                    cluster_id=cluster_id,
+                    method="GET",
+                    path=f"/apis/storage.k8s.io/v1/storageclasses/{sc}",
+                    cluster_registry=cluster_registry,
+                )
+            except Exception:
+                return info
+            if status_code == 200 and isinstance(body, dict) and body.get("kind") == "StorageClass":
+                info["live_checked"] = True
+                prov = str(body.get("provisioner") or "").strip().lower()
+                allow_exp = body.get("allowVolumeExpansion")
+                info["provisioner"] = prov
+                info["allow_volume_expansion"] = allow_exp
+                if mode == "RWX" and prov in self._RWO_ONLY_SC_OR_PROVISIONERS:
+                    raise ValueError(
+                        f"StorageClass '{sc}' (provisioner '{prov}') only supports RWO, not RWX; "
+                        f"switch to an RWX-capable StorageClass or set access_mode='RWO'."
+                    )
+                if require_expansion and allow_exp is False:
+                    raise ValueError(
+                        f"StorageClass '{sc}' has allowVolumeExpansion=false; online PVC resize is not supported."
+                    )
+        return info
+
+    def sync_s3_secret_to_k8s(
+        self,
+        *,
+        tenant_id: str,
+        volume_id: str,
+        cluster_id: str,
+        namespace: str = "default",
+        secrets_vault: SecretsVaultManager | None = None,
+        cluster_registry: Any | None = None,
+        dry_run: bool = False,
+    ) -> dict[str, Any]:
+        """Push an object_s3 volume's vault credentials to a cluster K8s Opaque Secret for envFrom.secretRef (v4.30.0)."""
+        rec = self._store.get(_NS_VOLUMES, volume_id)
+        if rec is None or rec.get("tenant_id") != tenant_id:
+            raise KeyError(f"Volume '{volume_id}' not found")
+        if str(rec.get("tier") or "") != "object_s3":
+            raise ValueError("sync_s3_secret_to_k8s is only supported for tier='object_s3' volumes")
+        raw_sec_name = str(rec.get("secret_name") or "").strip()
+        if not raw_sec_name:
+            raise ValueError(f"Volume '{rec['name']}' has no secret_name configured")
+        clean_ns = (namespace or "default").strip().lower()
+        if not _K8S_NS_RE.match(clean_ns):
+            raise ValueError("namespace must be a valid DNS-1123 label")
+        k8s_sec_name = re.sub(r"[^a-z0-9-]", "-", raw_sec_name.lower()).strip("-")[:63] or "s3-creds"
+
+        string_data: dict[str, str] = {"RCLONE_CONFIG_S3_TYPE": "s3", "RCLONE_CONFIG_S3_PROVIDER": "Other"}
+        if rec.get("endpoint_url"):
+            string_data["RCLONE_CONFIG_S3_ENDPOINT"] = str(rec["endpoint_url"])
+            string_data["AWS_ENDPOINT_URL"] = str(rec["endpoint_url"])
+
+        if secrets_vault is not None:
+            plain = secrets_vault.get_decrypted_secret(tenant_id, raw_sec_name)
+            if plain is None:
+                raise ValueError(
+                    f"Vault secret '{raw_sec_name.upper()}' not found; store credentials in Secrets Vault first."
+                )
+            parsed_dict: dict[str, str] | None = None
+            try:
+                loaded = json.loads(plain)
+                if isinstance(loaded, dict):
+                    parsed_dict = {str(k).strip(): str(v) for k, v in loaded.items() if str(k).strip()}
+            except Exception:
+                parsed_dict = None
+            if parsed_dict is not None:
+                string_data.update(parsed_dict)
+            elif "=" in plain:
+                for line in plain.splitlines():
+                    ln = line.strip()
+                    if not ln or ln.startswith("#") or "=" not in ln:
+                        continue
+                    k, v = ln.split("=", 1)
+                    if k.strip():
+                        string_data[k.strip()] = v.strip()
+            else:
+                string_data[raw_sec_name.upper()] = plain
+
+            # Mirror standard AWS keys to RCLONE_CONFIG_S3_* for zero-config rclone initContainer sync
+            if string_data.get("AWS_ACCESS_KEY_ID") and not string_data.get("RCLONE_CONFIG_S3_ACCESS_KEY_ID"):
+                string_data["RCLONE_CONFIG_S3_ACCESS_KEY_ID"] = string_data["AWS_ACCESS_KEY_ID"]
+            if string_data.get("AWS_SECRET_ACCESS_KEY") and not string_data.get("RCLONE_CONFIG_S3_SECRET_ACCESS_KEY"):
+                string_data["RCLONE_CONFIG_S3_SECRET_ACCESS_KEY"] = string_data["AWS_SECRET_ACCESS_KEY"]
+
+        secret_manifest = {
+            "apiVersion": "v1",
+            "kind": "Secret",
+            "type": "Opaque",
+            "metadata": {
+                "name": k8s_sec_name,
+                "namespace": clean_ns,
+                "labels": {
+                    "gpu-platform.io/managed-by": "kube-gpu-cloud",
+                    "gpu-platform.io/volume-id": str(rec["id"]),
+                },
+            },
+            "stringData": string_data,
+        }
+        redacted_manifest = {
+            **secret_manifest,
+            "stringData": {k: "[REDACTED]" for k in sorted(string_data.keys())},
+        }
+        if dry_run:
+            return {
+                "synced": False,
+                "dry_run": True,
+                "cluster_id": cluster_id,
+                "namespace": clean_ns,
+                "k8s_secret_name": k8s_sec_name,
+                "keys": sorted(string_data.keys()),
+                "manifest_preview": redacted_manifest,
+            }
+
+        sc, body = self._call_cluster_k8s(
+            tenant_id=tenant_id,
+            cluster_id=cluster_id,
+            method="POST",
+            path=f"/api/v1/namespaces/{clean_ns}/secrets",
+            payload=secret_manifest,
+            cluster_registry=cluster_registry,
+        )
+        action = "created"
+        if sc == 409:
+            sc, body = self._call_cluster_k8s(
+                tenant_id=tenant_id,
+                cluster_id=cluster_id,
+                method="PUT",
+                path=f"/api/v1/namespaces/{clean_ns}/secrets/{k8s_sec_name}",
+                payload=secret_manifest,
+                cluster_registry=cluster_registry,
+            )
+            action = "updated"
+        if sc not in (200, 201):
+            raise ValueError(f"K8s Secret sync failed ({sc}): {body.get('message', '')}")
+
+        synced_at = datetime.now(UTC).isoformat()
         with self._lock:
-            rec = self._store.get(_NS_VOLUMES, volume_id)
-            if rec is None or rec.get("tenant_id") != tenant_id:
-                raise KeyError(f"Volume '{volume_id}' not found")
+            entries: list[dict[str, Any]] = [
+                e
+                for e in list(rec.get("synced_k8s_secrets") or [])
+                if not (e.get("cluster_id") == cluster_id and e.get("namespace") == clean_ns)
+            ]
+            entries.append(
+                {
+                    "cluster_id": cluster_id,
+                    "namespace": clean_ns,
+                    "k8s_secret_name": k8s_sec_name,
+                    "keys": sorted(string_data.keys()),
+                    "synced_at": synced_at,
+                }
+            )
+            rec["synced_k8s_secrets"] = entries
+            self._store.put(_NS_VOLUMES, volume_id, rec, tenant_id=tenant_id)
+        return {
+            "synced": True,
+            "action": action,
+            "cluster_id": cluster_id,
+            "namespace": clean_ns,
+            "k8s_secret_name": k8s_sec_name,
+            "keys": sorted(string_data.keys()),
+            "synced_at": synced_at,
+        }
+
+    def snapshot_volume(
+        self,
+        *,
+        tenant_id: str,
+        volume_id: str,
+        label: str = "",
+        create_k8s_snapshot: bool = False,
+        snapshot_class: str = "",
+        cluster_registry: Any | None = None,
+    ) -> dict[str, Any]:
+        """Create a volume snapshot record + CSI VolumeSnapshot manifest (and optionally live K8s VolumeSnapshot)."""
+        rec = self._store.get(_NS_VOLUMES, volume_id)
+        if rec is None or rec.get("tenant_id") != tenant_id:
+            raise KeyError(f"Volume '{volume_id}' not found")
+        snap_id = f"snap_{uuid4().hex[:10]}"
+        clean_label = label.strip() or f"snap-{len(rec.get('snapshots', [])) + 1}"
+        k8s_snap_name = re.sub(r"[^a-z0-9-]", "-", f"gp-{snap_id}".lower())[:63]
+        tier = str(rec.get("tier") or "pvc_managed")
+        ns = str(rec.get("namespace") or "default")
+        pvc_name = str(rec.get("k8s_pvc_name") or f"gp-vol-{rec['name']}")
+        cid = str(rec.get("cluster_id") or "in-cluster-local")
+
+        csi_manifest: dict[str, Any] | None = None
+        if tier in {"pvc_managed", "pvc_existing"}:
+            spec_obj: dict[str, Any] = {"source": {"persistentVolumeClaimName": pvc_name}}
+            if snapshot_class.strip():
+                spec_obj["volumeSnapshotClassName"] = snapshot_class.strip()
+            csi_manifest = {
+                "apiVersion": "snapshot.storage.k8s.io/v1",
+                "kind": "VolumeSnapshot",
+                "metadata": {
+                    "name": k8s_snap_name,
+                    "namespace": ns,
+                    "labels": {
+                        "gpu-platform.io/volume-id": str(rec["id"]),
+                        "gpu-platform.io/snapshot-id": snap_id,
+                        "gpu-platform.io/managed-by": "kube-gpu-cloud",
+                    },
+                },
+                "spec": spec_obj,
+            }
+
+        k8s_created = False
+        k8s_status = "ManifestOnly" if csi_manifest is not None else "CatalogOnly"
+        if create_k8s_snapshot and csi_manifest is not None:
+            sc, body = self._call_cluster_k8s(
+                tenant_id=tenant_id,
+                cluster_id=cid,
+                method="POST",
+                path=f"/apis/snapshot.storage.k8s.io/v1/namespaces/{ns}/volumesnapshots",
+                payload=csi_manifest,
+                cluster_registry=cluster_registry,
+            )
+            if sc not in (200, 201):
+                raise ValueError(f"K8s CSI VolumeSnapshot creation failed ({sc}): {body.get('message', '')}")
+            k8s_created = True
+            st_obj = body.get("status") if isinstance(body, dict) else {}
+            k8s_status = "ReadyToUse" if (isinstance(st_obj, dict) and st_obj.get("readyToUse")) else "Creating"
+
+        with self._lock:
             snap = {
-                "snapshot_id": f"snap_{uuid4().hex[:10]}",
-                "label": label.strip() or f"snap-{len(rec.get('snapshots', [])) + 1}",
-                "size_gib": rec["size_gib"],
+                "snapshot_id": snap_id,
+                "label": clean_label,
+                "size_gib": int(rec["size_gib"]),
+                "k8s_snapshot_name": k8s_snap_name if csi_manifest is not None else None,
+                "snapshot_class": snapshot_class.strip() or None,
+                "k8s_created": k8s_created,
+                "k8s_status": k8s_status,
+                "k8s_manifest": csi_manifest,
                 "created_at": datetime.now(UTC).isoformat(),
             }
             snaps: list[dict[str, Any]] = list(rec.get("snapshots") or [])
@@ -943,6 +1231,86 @@ class VolumeManager:
             rec["snapshots"] = snaps
             self._store.put(_NS_VOLUMES, volume_id, rec, tenant_id=tenant_id)
             return snap
+
+    def restore_from_snapshot(
+        self,
+        *,
+        tenant_id: str,
+        owner: str,
+        source_volume_id: str,
+        snapshot_id: str,
+        new_name: str,
+        size_gib: int | None = None,
+        access_mode: str | None = None,
+        mount_path: str | None = None,
+        provision_k8s: bool = False,
+        cluster_registry: Any | None = None,
+    ) -> dict[str, Any]:
+        """Restore a CSI VolumeSnapshot into a new managed PVC volume with spec.dataSource (v4.30.0)."""
+        src = self._store.get(_NS_VOLUMES, source_volume_id)
+        if src is None or src.get("tenant_id") != tenant_id:
+            raise KeyError(f"Source volume '{source_volume_id}' not found")
+        snap = next(
+            (s for s in list(src.get("snapshots") or []) if str(s.get("snapshot_id") or "") == snapshot_id),
+            None,
+        )
+        if snap is None:
+            raise KeyError(f"Snapshot '{snapshot_id}' not found on volume '{source_volume_id}'")
+        min_size = int(snap.get("size_gib") or src.get("size_gib") or 1)
+        req_size = int(size_gib) if size_gib is not None else min_size
+        if req_size < min_size:
+            raise ValueError(f"Restored volume size ({req_size} GiB) must be >= snapshot size ({min_size} GiB)")
+
+        k8s_snap_name = str(snap.get("k8s_snapshot_name") or re.sub(r"[^a-z0-9-]", "-", f"gp-{snapshot_id}".lower()))
+        new_rec = self.create_volume(
+            tenant_id=tenant_id,
+            owner=owner,
+            name=new_name,
+            size_gib=req_size,
+            access_mode=access_mode or str(src.get("access_mode") or "RWX"),
+            mount_path=mount_path or str(src.get("mount_path") or "/mnt/shared"),
+            storage_class=str(src.get("storage_class") or "longhorn"),
+            tier="pvc_managed",
+            cluster_id=str(src.get("cluster_id") or "in-cluster-local"),
+            namespace=str(src.get("namespace") or "default"),
+            team_id=str(src.get("team_id") or "default"),
+            provision_k8s=False,
+            cluster_registry=cluster_registry,
+        )
+        data_source = {
+            "apiGroup": "snapshot.storage.k8s.io",
+            "kind": "VolumeSnapshot",
+            "name": k8s_snap_name,
+        }
+        mf = new_rec.get("k8s_pvc_manifest")
+        if isinstance(mf, dict):
+            mf.setdefault("spec", {})["dataSource"] = data_source
+        new_rec["restored_from"] = {
+            "source_volume_id": source_volume_id,
+            "snapshot_id": snapshot_id,
+            "k8s_snapshot_name": k8s_snap_name,
+        }
+        if provision_k8s and isinstance(mf, dict):
+            ns = str(new_rec["namespace"])
+            cid = str(new_rec["cluster_id"])
+            sc, body = self._call_cluster_k8s(
+                tenant_id=tenant_id,
+                cluster_id=cid,
+                method="POST",
+                path=f"/api/v1/namespaces/{ns}/persistentvolumeclaims",
+                payload=mf,
+                cluster_registry=cluster_registry,
+            )
+            if sc not in (200, 201):
+                with self._lock:
+                    self._store.delete(_NS_VOLUMES, str(new_rec["id"]))
+                raise ValueError(f"K8s snapshot restore PVC creation failed ({sc}): {body.get('message', '')}")
+            new_rec["provisioned_live"] = True
+            new_rec["k8s_phase"] = str((body.get("status") or {}).get("phase") or "Pending")
+            new_rec["k8s_message"] = f"Restoring PVC '{new_rec['k8s_pvc_name']}' from VolumeSnapshot '{k8s_snap_name}'"
+        with self._lock:
+            self._store.put(_NS_VOLUMES, str(new_rec["id"]), new_rec, tenant_id=tenant_id)
+        return new_rec
 
     def delete_volume(
         self,
@@ -1054,6 +1422,17 @@ class SecretsVaultManager:
         out = [self._public_view(r) for r in rows]
         out.sort(key=lambda r: str(r["name"]))
         return out
+
+    def get_decrypted_secret(self, tenant_id: str, name: str) -> str | None:
+        """Internal server-side decryption for syncing credentials to K8s Secrets (never exposed via GET API)."""
+        clean = name.strip().upper()
+        rec = self._store.get(_NS_SECRETS, self._storage_key(tenant_id, clean))
+        if rec is None or rec.get("tenant_id") != tenant_id:
+            return None
+        env = rec.get("envelope")
+        if not isinstance(env, dict):
+            return None
+        return decrypt_secret_value(env, self._master_key)
 
     def delete_secret(self, tenant_id: str, name: str) -> bool:
         clean = name.strip().upper()
@@ -1487,10 +1866,11 @@ def register_dx_volumes_secrets_routes(
             )
 
     @app.post("/api/v1/volumes/{volume_id}/snapshot", include_in_schema=False)
+    @app.post("/api/v1/volumes/{volume_id}/snapshots", include_in_schema=False)
     async def snapshot_volume_route(
         volume_id: str, request: Request, authorization: str | None = Header(default=None)
     ):
-        tid, _owner = authenticate_actor_or_api_key(
+        tid, owner = authenticate_actor_or_api_key(
             uow_factory,
             run,
             token_parser,
@@ -1498,15 +1878,203 @@ def register_dx_volumes_secrets_routes(
             api_key_store=getattr(app.state, "api_key_store", None),
             required_scope="workloads:submit",
         )
+        existing = vol_mgr.get_volume(tid, volume_id)
+        if existing is None:
+            return JSONResponse(
+                {"error": {"code": "NotFound", "message": "Volume not found"}}, status_code=404
+            )
+        gr_mgr = getattr(app.state, "guardrail_profile_manager", None)
+        eff = (
+            gr_mgr.resolve_effective(
+                tenant_id=tid,
+                owner_id=owner,
+                user_account_manager=getattr(app.state, "user_account_manager", None),
+                team_budget_cap_manager=getattr(app.state, "team_budget_cap_manager", None),
+            )
+            if gr_mgr is not None
+            else {"is_admin": True}
+        )
+        if not eff.get("is_admin") and str(existing.get("owner") or "") != str(owner):
+            return JSONResponse(
+                {
+                    "error": {
+                        "code": "VolumeAccessDenied",
+                        "message": f"Only volume owner '{existing.get('owner')}' or an admin can snapshot '{existing['name']}'.",
+                    }
+                },
+                status_code=403,
+            )
         try:
             body = await request.json() if (await request.body()) else {}
             snap = vol_mgr.snapshot_volume(
-                tenant_id=tid, volume_id=volume_id, label=str(body.get("label", ""))
+                tenant_id=tid,
+                volume_id=volume_id,
+                label=str(body.get("label", "")),
+                create_k8s_snapshot=bool(body.get("create_k8s_snapshot", False)),
+                snapshot_class=str(body.get("snapshot_class", "")),
+                cluster_registry=getattr(app.state, "cluster_registry", None),
             )
             return JSONResponse(snap, status_code=201)
         except KeyError as exc:
             return JSONResponse(
                 {"error": {"code": "NotFound", "message": str(exc)}}, status_code=404
+            )
+        except (ValueError, RuntimeError) as exc:
+            return JSONResponse(
+                {"error": {"code": "SnapshotError", "message": str(exc)}}, status_code=422
+            )
+
+    @app.post("/api/v1/volumes/{volume_id}/snapshots/{snapshot_id}/restore", include_in_schema=False)
+    async def restore_volume_snapshot_route(
+        volume_id: str,
+        snapshot_id: str,
+        request: Request,
+        authorization: str | None = Header(default=None),
+    ):
+        tid, owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="workloads:submit",
+        )
+        src = vol_mgr.get_volume(tid, volume_id)
+        if src is None:
+            return JSONResponse(
+                {"error": {"code": "NotFound", "message": "Source volume not found"}}, status_code=404
+            )
+        gr_mgr = getattr(app.state, "guardrail_profile_manager", None)
+        eff = (
+            gr_mgr.resolve_effective(
+                tenant_id=tid,
+                owner_id=owner,
+                user_account_manager=getattr(app.state, "user_account_manager", None),
+                team_budget_cap_manager=getattr(app.state, "team_budget_cap_manager", None),
+            )
+            if gr_mgr is not None
+            else {"is_admin": True}
+        )
+        try:
+            body = await request.json() if (await request.body()) else {}
+            new_name = str(body.get("new_name") or body.get("name") or f"{src['name']}-restored").strip()
+            req_size = int(body["size_gib"]) if body.get("size_gib") is not None else int(src.get("size_gib") or 100)
+            if not eff.get("is_admin"):
+                raw_gr = eff.get("guardrail")
+                gr = raw_gr if isinstance(raw_gr, dict) else {}
+                max_pvc = int(gr.get("max_persistent_storage_gib") or 0)
+                if max_pvc > 0:
+                    used = vol_mgr.get_storage_usage(tid, owner=owner)["persistent_gib"]
+                    if used + req_size > max_pvc:
+                        return JSONResponse(
+                            {
+                                "error": {
+                                    "code": "StorageQuotaExceeded",
+                                    "rule": "max_persistent_storage_gib",
+                                    "message": f"Restore exceeds user persistent quota ({used + req_size} > {max_pvc} GiB).",
+                                }
+                            },
+                            status_code=403,
+                        )
+                max_team = int(gr.get("max_team_persistent_storage_gib") or 0)
+                if max_team > 0:
+                    tname = str(src.get("team_id") or "default")
+                    t_used = vol_mgr.get_storage_usage(tid, team_id=tname)["persistent_gib"]
+                    if t_used + req_size > max_team:
+                        return JSONResponse(
+                            {
+                                "error": {
+                                    "code": "StorageQuotaExceeded",
+                                    "rule": "max_team_persistent_storage_gib",
+                                    "message": f"Restore exceeds team '{tname}' persistent quota ({t_used + req_size} > {max_team} GiB).",
+                                }
+                            },
+                            status_code=403,
+                        )
+            rec = vol_mgr.restore_from_snapshot(
+                tenant_id=tid,
+                owner=owner,
+                source_volume_id=volume_id,
+                snapshot_id=snapshot_id,
+                new_name=new_name,
+                size_gib=req_size,
+                access_mode=body.get("access_mode"),
+                mount_path=body.get("mount_path"),
+                provision_k8s=bool(body.get("provision_k8s", False)),
+                cluster_registry=getattr(app.state, "cluster_registry", None),
+            )
+            return JSONResponse(rec, status_code=201)
+        except KeyError as exc:
+            return JSONResponse(
+                {"error": {"code": "NotFound", "message": str(exc)}}, status_code=404
+            )
+        except (ValueError, RuntimeError) as exc:
+            return JSONResponse(
+                {"error": {"code": "RestoreError", "message": str(exc)}}, status_code=422
+            )
+
+    @app.post("/api/v1/volumes/{volume_id}/sync-secret", include_in_schema=False)
+    async def sync_volume_s3_secret_route(
+        volume_id: str, request: Request, authorization: str | None = Header(default=None)
+    ):
+        tid, owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="workloads:submit",
+        )
+        existing = vol_mgr.get_volume(tid, volume_id)
+        if existing is None:
+            return JSONResponse(
+                {"error": {"code": "NotFound", "message": "Volume not found"}}, status_code=404
+            )
+        gr_mgr = getattr(app.state, "guardrail_profile_manager", None)
+        eff = (
+            gr_mgr.resolve_effective(
+                tenant_id=tid,
+                owner_id=owner,
+                user_account_manager=getattr(app.state, "user_account_manager", None),
+                team_budget_cap_manager=getattr(app.state, "team_budget_cap_manager", None),
+            )
+            if gr_mgr is not None
+            else {"is_admin": True}
+        )
+        if not eff.get("is_admin") and str(existing.get("owner") or "") != str(owner):
+            return JSONResponse(
+                {
+                    "error": {
+                        "code": "VolumeAccessDenied",
+                        "message": f"Only volume owner '{existing.get('owner')}' or an admin can sync S3 secrets for '{existing['name']}'.",
+                    }
+                },
+                status_code=403,
+            )
+        try:
+            body = await request.json() if (await request.body()) else {}
+            cid = str(body.get("cluster_id") or "").strip()
+            if not cid:
+                reg = getattr(app.state, "cluster_registry", None)
+                d_cls = reg.get_default_cluster(tid) if (reg is not None and hasattr(reg, "get_default_cluster")) else None
+                cid = str(d_cls["id"]) if (d_cls and d_cls.get("id")) else "in-cluster-local"
+            res = vol_mgr.sync_s3_secret_to_k8s(
+                tenant_id=tid,
+                volume_id=volume_id,
+                cluster_id=cid,
+                namespace=str(body.get("namespace") or "default"),
+                secrets_vault=vault_mgr,
+                cluster_registry=getattr(app.state, "cluster_registry", None),
+                dry_run=bool(body.get("dry_run", False)),
+            )
+            return JSONResponse(res)
+        except KeyError as exc:
+            return JSONResponse(
+                {"error": {"code": "NotFound", "message": str(exc)}}, status_code=404
+            )
+        except (ValueError, RuntimeError) as exc:
+            return JSONResponse(
+                {"error": {"code": "SecretSyncError", "message": str(exc)}}, status_code=422
             )
 
     @app.post("/api/v1/volumes/gc", include_in_schema=False)

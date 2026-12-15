@@ -23,7 +23,7 @@ from fastapi.responses import JSONResponse, Response
 from gpu_platform.application.org_teams import authenticate_actor_or_api_key
 
 MCP_PROTOCOL_VERSION = "2025-03-26"
-MCP_SERVER_VERSION = "4.29.0"
+MCP_SERVER_VERSION = "4.30.0"
 
 MCP_AGENT_INSTRUCTIONS = (
     "You are connected to Kube GPU Cloud, an enterprise Kubernetes GPU platform. "
@@ -578,6 +578,7 @@ MCP_TOOLS: list[dict[str, Any]] = [
                 "secret_name": {"type": "string", "description": "Optional Secrets Vault credential name for S3/GCS"},
                 "nfs_server": {"type": "string", "description": "Required when tier=nfs"},
                 "nfs_path": {"type": "string", "description": "Required when tier=nfs (absolute path)"},
+                "ttl_days": {"type": "integer", "description": "Optional auto-expiration TTL in days (auto-cleaned by background GC when not mounted by active jobs)"},
                 "provision_k8s": {"type": "boolean", "default": False, "description": "If true, immediately create/verify live K8s PVC on target cluster"},
             },
             "required": ["name"],
@@ -631,6 +632,60 @@ MCP_TOOLS: list[dict[str, Any]] = [
                 "launch": {"type": "boolean", "default": False, "description": "If true, invoke POST /launch-k8s instead of GET /k8s-manifest"},
                 "dry_run": {"type": "boolean", "default": True, "description": "When launch=true, defaults to dry_run=true (safe preview)"},
                 "command": {"type": "array", "items": {"type": "string"}, "description": "Optional container entrypoint command override"},
+            },
+            "required": ["job_id"],
+        },
+    },
+    {
+        "name": "gpu_snapshot_volume",
+        "description": "Create a CSI VolumeSnapshot (snapshot.storage.k8s.io/v1) for a managed/adopted PVC volume (owner/admin RBAC).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "volume_id": {"type": "string"},
+                "label": {"type": "string"},
+                "snapshot_class": {"type": "string", "description": "Optional VolumeSnapshotClass name (e.g. longhorn-snapclass)"},
+                "create_k8s_snapshot": {"type": "boolean", "default": False, "description": "If true, submit live CSI VolumeSnapshot to the cluster"},
+            },
+            "required": ["volume_id"],
+        },
+    },
+    {
+        "name": "gpu_restore_volume_snapshot",
+        "description": "Restore a CSI VolumeSnapshot into a new managed PVC volume with spec.dataSource (enforces user & team persistent storage quotas).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "volume_id": {"type": "string", "description": "Source volume ID"},
+                "snapshot_id": {"type": "string", "description": "Snapshot ID to restore from"},
+                "new_name": {"type": "string", "description": "Name for the newly restored volume"},
+                "size_gib": {"type": "integer", "description": "Optional target size (>= snapshot size)"},
+                "provision_k8s": {"type": "boolean", "default": False},
+            },
+            "required": ["volume_id", "snapshot_id", "new_name"],
+        },
+    },
+    {
+        "name": "gpu_sync_volume_s3_secret",
+        "description": "Push an object_s3 volume's encrypted Secrets Vault credentials into a target cluster Kubernetes Opaque Secret matching envFrom.secretRef.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "volume_id": {"type": "string"},
+                "cluster_id": {"type": "string", "description": "Target registered cluster ID"},
+                "namespace": {"type": "string", "default": "default"},
+                "dry_run": {"type": "boolean", "default": False},
+            },
+            "required": ["volume_id"],
+        },
+    },
+    {
+        "name": "gpu_sync_k8s_job_status",
+        "description": "Poll a launched Kubernetes batch/v1 Job status and auto-complete/fail the scheduler job to release RWO volume locks and ephemeral storage.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "job_id": {"type": "string"},
             },
             "required": ["job_id"],
         },
@@ -933,6 +988,41 @@ async def _dispatch_tool_in_process(
                 return await _req("POST", f"/api/v1/scheduler/jobs/{jid}/launch-k8s", body)
             ns = urllib.parse.quote(str(args.get("namespace") or "default"), safe="")
             return await _req("GET", f"/api/v1/scheduler/jobs/{jid}/k8s-manifest?namespace={ns}")
+        if name == "gpu_snapshot_volume":
+            vid = urllib.parse.quote(str(args["volume_id"]), safe="")
+            return await _req(
+                "POST",
+                f"/api/v1/volumes/{vid}/snapshots",
+                {
+                    "label": str(args.get("label") or ""),
+                    "snapshot_class": str(args.get("snapshot_class") or ""),
+                    "create_k8s_snapshot": bool(args.get("create_k8s_snapshot", False)),
+                },
+            )
+        if name == "gpu_restore_volume_snapshot":
+            vid = urllib.parse.quote(str(args["volume_id"]), safe="")
+            sid = urllib.parse.quote(str(args["snapshot_id"]), safe="")
+            body_r: dict[str, Any] = {
+                "new_name": str(args["new_name"]),
+                "provision_k8s": bool(args.get("provision_k8s", False)),
+            }
+            if args.get("size_gib") is not None:
+                body_r["size_gib"] = int(args["size_gib"])
+            return await _req("POST", f"/api/v1/volumes/{vid}/snapshots/{sid}/restore", body_r)
+        if name == "gpu_sync_volume_s3_secret":
+            vid = urllib.parse.quote(str(args["volume_id"]), safe="")
+            return await _req(
+                "POST",
+                f"/api/v1/volumes/{vid}/sync-secret",
+                {
+                    "cluster_id": str(args.get("cluster_id") or ""),
+                    "namespace": str(args.get("namespace") or "default"),
+                    "dry_run": bool(args.get("dry_run", False)),
+                },
+            )
+        if name == "gpu_sync_k8s_job_status":
+            jid = urllib.parse.quote(str(args["job_id"]), safe="")
+            return await _req("POST", f"/api/v1/scheduler/jobs/{jid}/sync-k8s", {})
         if name == "gpu_list_registries":
             qs = f"?cluster_id={urllib.parse.quote(str(args['cluster_id']))}" if args.get("cluster_id") else ""
             return await _req("GET", f"/api/v1/registries{qs}")

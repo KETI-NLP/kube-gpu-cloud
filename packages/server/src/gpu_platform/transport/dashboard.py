@@ -1707,6 +1707,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
                   </select>
                 </div>
                 <div><label>Default Mount Path</label><input id="volMountInput" type="text" value="/mnt/shared" /></div>
+                <div><label>TTL (Days, 0=Never)</label><input id="volTtlInput" type="number" min="0" max="3650" value="0" placeholder="0 (no expiry)" /></div>
                 <div class="vol-field-pvc"><label>K8s Namespace</label><input id="volNsInput" type="text" value="default" /></div>
                 <div class="vol-field-pvc"><label>StorageClass</label><input id="volScInput" type="text" list="volScDatalist" placeholder="longhorn" /><datalist id="volScDatalist"></datalist></div>
                 <div class="vol-field-existing" style="display:none;"><label>Existing PVC Name</label><input id="volExistingPvcInput" type="text" placeholder="existing-pvc-name" /></div>
@@ -6647,8 +6648,11 @@ async function loadManagedVolumes(silent = false) {
       const ph = v.k8s_phase || v.state || "Ready";
       const phCls = (ph === "Bound" || ph === "Ready") ? "ok" : (ph === "NotFoundInCluster" ? "bad" : "warn");
       const canSync = (v.tier === "pvc_managed" || v.tier === "pvc_existing");
+      const canSyncS3Sec = (v.tier === "object_s3" && Boolean(v.secret_name));
+      const snapCount = Array.isArray(v.snapshots) ? v.snapshots.length : 0;
+      const ttlNote = v.expires_at ? `<div class="mono" style="font-size:10px;color:var(--warn);">TTL: ${esc(String(v.expires_at).slice(0, 10))}</div>` : "";
       return `<tr>
-        <td><strong>${esc(v.name)}</strong><div class="mono" style="font-size:10.5px;color:var(--muted);">${esc(v.id)}</div></td>
+        <td><strong>${esc(v.name)}</strong><div class="mono" style="font-size:10.5px;color:var(--muted);">${esc(v.id)}${snapCount ? ` · ${snapCount} snap(s)` : ""}</div>${ttlNote}</td>
         <td>${tierBadge[v.tier] || esc(v.tier || "pvc_managed")}</td>
         <td class="mono">${esc(v.cluster_id || "all")}</td>
         <td class="mono" style="font-size:11.5px;">${esc(src)}</td>
@@ -6658,6 +6662,8 @@ async function loadManagedVolumes(silent = false) {
         <td><span class="pill ${phCls}">${esc(ph)}</span></td>
         <td style="white-space:nowrap;">
           ${canSync ? `<button type="button" class="btn" style="padding:3px 7px;font-size:11px;" onclick="syncManagedVolume('${esc(v.id)}')">Sync</button>` : ""}
+          ${canSync ? `<button type="button" class="btn" style="padding:3px 7px;font-size:11px;" onclick="snapshotManagedVolume('${esc(v.id)}')">Snap</button>` : ""}
+          ${canSyncS3Sec ? `<button type="button" class="btn" style="padding:3px 7px;font-size:11px;" onclick="syncVolumeS3Secret('${esc(v.id)}')">Sync Secret</button>` : ""}
           <button type="button" class="btn" style="padding:3px 7px;font-size:11px;" onclick="resizeManagedVolume('${esc(v.id)}',${Number(v.size_gib || 0)})">Resize</button>
           <button type="button" class="btn" style="padding:3px 7px;font-size:11px;color:var(--bad);" onclick="deleteManagedVolume('${esc(v.id)}','${esc(v.tier || "pvc_managed")}',${v.provisioned_live ? "true" : "false"})">Delete</button>
         </td>
@@ -6695,6 +6701,7 @@ async function submitCreateManagedVolume() {
     secret_name: ($("volSecretInput").value || "").trim() || undefined,
     nfs_server: ($("volNfsServerInput").value || "").trim() || undefined,
     nfs_path: ($("volNfsPathInput").value || "").trim() || undefined,
+    ttl_days: (() => { const n = parseInt($("volTtlInput")?.value || "0", 10); return n > 0 ? n : undefined; })(),
     provision_k8s: Boolean($("volProvisionLiveChk") && $("volProvisionLiveChk").checked),
   };
   const activeCid = ($("globalClusterSelect")?.value || "").trim();
@@ -6721,6 +6728,36 @@ async function syncManagedVolume(vid) {
     await loadManagedVolumes(true);
   } catch (err) {
     showToast(`Sync failed: ${err.message}`, "bad");
+  }
+}
+
+async function snapshotManagedVolume(vid) {
+  const tok = getToken();
+  if (!tok) return;
+  const label = prompt("Snapshot label (optional):", `snap-${new Date().toISOString().slice(0, 10)}`);
+  if (label === null) return;
+  const live = confirm("Submit live Kubernetes CSI VolumeSnapshot to the cluster? (Cancel = manifest/catalog only)");
+  try {
+    const snap = await apiReq("POST", `/api/v1/volumes/${encodeURIComponent(vid)}/snapshots`, tok, { label: label.trim(), create_k8s_snapshot: live });
+    showToast(`Snapshot '${snap.label}' created (${snap.k8s_status || "OK"})`, "ok");
+    await loadManagedVolumes(true);
+  } catch (err) {
+    showToast(`Snapshot failed: ${err.message}`, "bad");
+  }
+}
+
+async function syncVolumeS3Secret(vid) {
+  const tok = getToken();
+  if (!tok) return;
+  const cid = ($("globalClusterSelect")?.value || "").trim();
+  const ns = prompt("Target Kubernetes namespace for S3 Secret sync:", "default");
+  if (!ns) return;
+  try {
+    const res = await apiReq("POST", `/api/v1/volumes/${encodeURIComponent(vid)}/sync-secret`, tok, { cluster_id: cid, namespace: ns.trim(), dry_run: false });
+    showToast(`Synced K8s Secret '${res.k8s_secret_name}' (${res.action || "ok"}) to ${res.namespace}`, "ok");
+    await loadManagedVolumes(true);
+  } catch (err) {
+    showToast(`S3 Secret sync failed: ${err.message}`, "bad");
   }
 }
 

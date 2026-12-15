@@ -202,6 +202,43 @@ class BackgroundReconcilerDaemon:
                         )
                         dispatched_total += len(d_res.get("dispatched") or [])
                 actions["scheduler_dispatched"] = dispatched_total
+
+            # 7) Automatic K8s batch/v1 Job Status Back-Sync (v4.30.0 — auto-releases RWO/storage on Job completion)
+            k8s_synced = 0
+            k8s_completed = 0
+            if sched_eng is not None and tenant_id and hasattr(sched_eng, "sync_k8s_job_status"):
+                reg = getattr(self._app.state, "cluster_registry", None)
+                if reg is not None:
+                    for j in sched_eng.list_jobs(tenant_id):
+                        if j.get("state") in {"Running", "Queued", "PausedByPreemption"} and isinstance(j.get("k8s_job_ref"), dict):
+                            try:
+                                sres = sched_eng.sync_k8s_job_status(
+                                    str(j["id"]),
+                                    tenant_id=tenant_id,
+                                    cluster_registry=reg,
+                                )
+                                k8s_synced += 1
+                                if sres.get("transitioned"):
+                                    k8s_completed += 1
+                            except Exception:
+                                pass
+            actions["k8s_jobs_synced"] = k8s_synced
+            actions["k8s_jobs_completed"] = k8s_completed
+
+            # 8) Automatic TTL-Expired Volume GC (v4.30.0 — safely skips any volume mounted by active jobs)
+            vol_mgr = getattr(self._app.state, "volume_manager", None)
+            if vol_mgr is not None and tenant_id and hasattr(vol_mgr, "gc_expired_volumes"):
+                all_jobs = sched_eng.list_jobs(tenant_id) if (sched_eng is not None and hasattr(sched_eng, "list_jobs")) else []
+                gc_res = vol_mgr.gc_expired_volumes(
+                    tenant_id=tenant_id,
+                    dry_run=False,
+                    delete_k8s_pvc=False,
+                    active_jobs=all_jobs,
+                    cluster_registry=getattr(self._app.state, "cluster_registry", None),
+                    now_dt=ref,
+                )
+                actions["expired_volumes_cleaned"] = len(gc_res.get("deleted_ids") or [])
+                actions["expired_volumes_skipped_in_use"] = len(gc_res.get("skipped_in_use") or [])
         except Exception as exc:
             err = str(exc)
 

@@ -1763,6 +1763,112 @@ class PluggableSchedulerEngine:
             },
         }
 
+    def record_k8s_job_launch(
+        self,
+        job_id: str,
+        *,
+        tenant_id: str,
+        cluster_id: str,
+        namespace: str,
+        k8s_job_name: str,
+    ) -> dict[str, Any]:
+        """Persist live K8s batch/v1 Job reference on a scheduler job for automatic status back-sync (v4.30.0)."""
+        with self._lock:
+            job = self._store.get(_NS_JOBS, job_id)
+            if job is None or job.get("tenant_id") != tenant_id:
+                raise KeyError(f"Job '{job_id}' not found")
+            ref = {
+                "cluster_id": cluster_id,
+                "namespace": namespace,
+                "k8s_job_name": k8s_job_name,
+                "k8s_state": "Active",
+                "launched_at": datetime.now(UTC).isoformat(),
+            }
+            job["k8s_job_ref"] = ref
+            if job.get("state") == "Queued":
+                job["state"] = "Running"
+            self._store.put(_NS_JOBS, job_id, job, tenant_id=tenant_id)
+            return dict(job)
+
+    def sync_k8s_job_status(
+        self,
+        job_id: str,
+        *,
+        tenant_id: str,
+        cluster_registry: Any | None = None,
+        k8s_executor: Any | None = None,
+    ) -> dict[str, Any]:
+        """Poll K8s batch/v1 Job status and auto-transition scheduler job on Succeeded/Failed to release RWO/storage (v4.30.0)."""
+        job = self.get_job(job_id, tenant_id=tenant_id)
+        if job is None:
+            raise KeyError(f"Job '{job_id}' not found")
+        ref = job.get("k8s_job_ref")
+        if not isinstance(ref, dict) or not ref.get("k8s_job_name"):
+            raise ValueError(f"Job '{job_id}' has not been launched to Kubernetes yet (no k8s_job_ref)")
+        cid = str(ref.get("cluster_id") or job.get("cluster_id") or "in-cluster-local")
+        ns = str(ref.get("namespace") or "default")
+        kname = str(ref["k8s_job_name"])
+        path = f"/apis/batch/v1/namespaces/{ns}/jobs/{kname}"
+
+        if k8s_executor is not None:
+            sc, body = k8s_executor(cid, "GET", path, None)
+        elif cluster_registry is not None and hasattr(cluster_registry, "k8s_request"):
+            sc, body = cluster_registry.k8s_request(tenant_id, cid, "GET", path, None)
+        else:
+            raise ValueError("No Kubernetes cluster connector available for Job status sync")
+
+        transitioned = False
+        final_state = str(job.get("state") or "Running")
+        k8s_state = str(ref.get("k8s_state") or "Active")
+        if sc == 404:
+            k8s_state = "NotFound"
+            if final_state in {"Running", "Queued", "PausedByPreemption"}:
+                self.complete_job(job_id, tenant_id=tenant_id)
+                final_state = "Completed"
+                transitioned = True
+        elif sc == 200 and isinstance(body, dict):
+            raw_st = body.get("status")
+            st: dict[str, Any] = raw_st if isinstance(raw_st, dict) else {}
+            succeeded = int(st.get("succeeded") or 0)
+            failed = int(st.get("failed") or 0)
+            active = int(st.get("active") or 0)
+            if succeeded >= 1:
+                k8s_state = "Succeeded"
+                if final_state in {"Running", "Queued", "PausedByPreemption"}:
+                    self.complete_job(job_id, tenant_id=tenant_id)
+                    final_state = "Completed"
+                    transitioned = True
+            elif failed >= 1 and active == 0:
+                k8s_state = "Failed"
+                if final_state in {"Running", "Queued", "PausedByPreemption"}:
+                    self.complete_job(job_id, tenant_id=tenant_id)
+                    final_state = "Failed"
+                    transitioned = True
+            else:
+                k8s_state = "Active" if active > 0 else "Pending"
+        else:
+            raise ValueError(f"K8s Job status fetch failed ({sc}): {body.get('message', '')}")
+
+        with self._lock:
+            cur = self._store.get(_NS_JOBS, job_id)
+            if cur is not None:
+                cur_ref = dict(cur.get("k8s_job_ref") or ref)
+                cur_ref["k8s_state"] = k8s_state
+                cur_ref["last_synced_at"] = datetime.now(UTC).isoformat()
+                cur["k8s_job_ref"] = cur_ref
+                if transitioned and final_state == "Failed":
+                    cur["state"] = "Failed"
+                self._store.put(_NS_JOBS, job_id, cur, tenant_id=tenant_id)
+        return {
+            "job_id": job_id,
+            "cluster_id": cid,
+            "namespace": ns,
+            "k8s_job_name": kname,
+            "k8s_state": k8s_state,
+            "scheduler_state": final_state,
+            "transitioned": transitioned,
+        }
+
     def complete_job(
         self,
         job_id: str,
@@ -2566,11 +2672,40 @@ def register_scheduling_policy_routes(
             sc, resp = reg.k8s_request(tid, cid, "POST", f"/apis/batch/v1/namespaces/{ns}/jobs", mf)
             if sc not in (200, 201):
                 raise ValueError(f"K8s Job launch failed ({sc}): {resp.get('message', '')}")
+            eng.record_k8s_job_launch(
+                job_id,
+                tenant_id=tid,
+                cluster_id=cid,
+                namespace=ns,
+                k8s_job_name=str(mf["metadata"]["name"]),
+            )
             return JSONResponse({"launched": True, "dry_run": False, "cluster_id": cid, "http_status": sc, "manifest": mf}, status_code=201)
         except KeyError:
             return JSONResponse({"error": {"code": "NotFound", "message": "Job not found"}}, status_code=404)
         except (ValueError, RuntimeError) as exc:
             return JSONResponse({"error": {"code": "LaunchError", "message": str(exc)}}, status_code=422)
+
+    @app.post("/api/v1/scheduler/jobs/{job_id}/sync-k8s", include_in_schema=False)
+    def sync_sched_job_k8s(job_id: str, authorization: str | None = Header(default=None)):
+        tid, _owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="workloads:submit",
+        )
+        try:
+            res = eng.sync_k8s_job_status(
+                job_id,
+                tenant_id=tid,
+                cluster_registry=getattr(app.state, "cluster_registry", None),
+            )
+            return JSONResponse(res)
+        except KeyError:
+            return JSONResponse({"error": {"code": "NotFound", "message": "Job not found"}}, status_code=404)
+        except (ValueError, RuntimeError) as exc:
+            return JSONResponse({"error": {"code": "SyncError", "message": str(exc)}}, status_code=422)
 
     @app.post("/api/v1/scheduler/jobs/{job_id}/complete", include_in_schema=False)
     async def complete_sched_job(

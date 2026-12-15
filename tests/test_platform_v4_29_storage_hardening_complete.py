@@ -326,7 +326,7 @@ def test_v429_end_to_end_rbac_in_use_team_quota_k8s_manifest_mcp_and_ui(h) -> No
     app = create_app(h.service, h.db.run, "test-secret-v429-storage-hardening-32!", profile="local")
     client = TestClient(app)
 
-    assert client.get("/version").json()["version"] == "4.29.0"
+    assert client.get("/version").json()["version"] == "4.30.0"
     ui_html = client.get("/ui").text
     assert "btnGcExpiredVols" in ui_html
     assert "grMaxTeamPersistStorage" in ui_html
