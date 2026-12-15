@@ -14,7 +14,7 @@ def test_v432_user_usage_analytics_activity_log_pod_logs_mcp_and_ui(h) -> None:
     app = create_app(h.service, h.db.run, "test-secret-v432-openrouter-ui-32chars!", profile="local")
     client = TestClient(app)
 
-    assert client.get("/version").json()["version"] == "4.32.0"
+    assert client.get("/version").json()["version"] == "4.33.0"
     ui_html = client.get("/ui").text
     for marker in ("page-activity", "actMainChartSvg", "actDonutSvg", "actTermBody", "notifBellBtn", "--grad-accent"):
         assert marker in ui_html, f"Missing v4.32.0 UI marker: {marker}"

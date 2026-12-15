@@ -76,6 +76,7 @@ from gpu_platform.application.user_activity_analytics import register_user_activ
 from gpu_platform.application.ux_and_developer_suite import register_ux_developer_suite_routes
 from gpu_platform.application.workflows_dag import register_workflow_dag_routes
 from gpu_platform.application.workspaces import WorkspaceManager, register_workspace_routes
+from gpu_platform.application.workspaces_and_metrics import register_workspaces_and_metrics_routes
 from gpu_platform.domain.models import Problem
 from gpu_platform.domain.profiles import PROFILES
 from gpu_platform.transport.access_credentials import register_access_credentials
@@ -876,7 +877,7 @@ def create_app(
         state_store=active_state_store,
         signing_secret=cursor_secret,
         metrics_registry=metrics_registry,
-        platform_version="4.32.0",
+        platform_version="4.33.0",
     )
     register_multimodal_and_reconciler_routes(
         app,
@@ -992,12 +993,19 @@ def create_app(
         run,
         token,
     )
+    register_workspaces_and_metrics_routes(
+        app,
+        service.uow,
+        run,
+        token,
+        state_store=active_state_store,
+    )
     register_self_service_and_docs_routes(
         app,
         service.uow,
         run,
         token,
         state_store=active_state_store,
-        platform_version="4.32.0",
+        platform_version="4.33.0",
     )
     return app

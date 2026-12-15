@@ -23,7 +23,7 @@ from fastapi.responses import JSONResponse, Response
 from gpu_platform.application.org_teams import authenticate_actor_or_api_key
 
 MCP_PROTOCOL_VERSION = "2025-03-26"
-MCP_SERVER_VERSION = "4.32.0"
+MCP_SERVER_VERSION = "4.33.0"
 
 MCP_AGENT_INSTRUCTIONS = (
     "You are connected to Kube GPU Cloud, an enterprise Kubernetes GPU platform. "
@@ -833,6 +833,57 @@ MCP_TOOLS: list[dict[str, Any]] = [
             "required": ["team_name"],
         },
     },
+    {
+        "name": "gpu_launch_workspace",
+        "description": (
+            "One-click launch (or preview manifest for) a live interactive GPU workspace "
+            "(jupyterlab | vscode | tensorboard) with auto DRA v1 / legacy GPU allocation and optional Longhorn PVC mount."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "name": {"type": "string", "description": "Optional workspace name"},
+                "preset": {"type": "string", "default": "jupyterlab", "description": "jupyterlab | vscode | tensorboard"},
+                "gpus": {"type": "integer", "default": 1, "minimum": 0, "maximum": 8},
+                "cpus": {"type": "integer", "default": 4},
+                "ram_gib": {"type": "integer", "default": 16},
+                "idle_timeout_minutes": {"type": "integer", "default": 30},
+                "cluster_id": {"type": "string"},
+                "volume_name": {"type": "string", "description": "Optional managed PVC volume name to mount"},
+                "dry_run": {"type": "boolean", "default": True},
+            },
+        },
+    },
+    {
+        "name": "gpu_job_training_metrics",
+        "description": (
+            "Fetch or ingest training metrics (step, loss, eval_loss, lr, accuracy) for a job with automatic log parsing "
+            "and NaN / >3x loss spike divergence detection."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "job_id": {"type": "string"},
+                "points": {"type": "array", "items": {"type": "object"}, "description": "Optional structured points to ingest"},
+                "log_text": {"type": "string", "description": "Optional raw training stdout/stderr to auto-parse loss metrics"},
+            },
+            "required": ["job_id"],
+        },
+    },
+    {
+        "name": "gpu_estimate_job_cost",
+        "description": "Pre-submit cost, monthly budget impact %, and estimated queue wait-time calculator for a GPU/CPU job.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "gpus": {"type": "integer", "default": 1},
+                "gpu_sku": {"type": "string", "default": "NVIDIA-H100-80GB"},
+                "estimated_minutes": {"type": "integer", "default": 60},
+                "priority_tier": {"type": "string", "default": "normal", "description": "normal | urgent | preemptible | emergency"},
+                "cluster_id": {"type": "string"},
+            },
+        },
+    },
 ]
 
 
@@ -1075,6 +1126,30 @@ async def _dispatch_tool_in_process(
             return await _req("POST", "/api/v1/evals/runs", args)
         if name == "gpu_bootstrap_team":
             return await _req("POST", "/api/v1/onboarding/bootstrap-team", args)
+        if name == "gpu_launch_workspace":
+            return await _req("POST", "/api/v1/workspaces/live", args)
+        if name == "gpu_job_training_metrics":
+            jid = urllib.parse.quote(str(args["job_id"]), safe="")
+            if args.get("points") or args.get("log_text"):
+                return await _req(
+                    "POST",
+                    f"/api/v1/scheduler/jobs/{jid}/metrics",
+                    {
+                        "points": args.get("points") or [],
+                        "log_text": str(args.get("log_text") or ""),
+                    },
+                )
+            return await _req("GET", f"/api/v1/scheduler/jobs/{jid}/metrics")
+        if name == "gpu_estimate_job_cost":
+            qmap_c: dict[str, Any] = {
+                "gpus": int(args.get("gpus", 1)),
+                "gpu_sku": str(args.get("gpu_sku") or "NVIDIA-H100-80GB"),
+                "estimated_minutes": int(args.get("estimated_minutes", 60)),
+                "priority_tier": str(args.get("priority_tier") or "normal"),
+            }
+            if args.get("cluster_id"):
+                qmap_c["cluster_id"] = str(args["cluster_id"])
+            return await _req("GET", f"/api/v1/scheduler/estimate-cost?{urllib.parse.urlencode(qmap_c)}")
 
     return {"error": f"Unknown MCP tool: {name}"}, True
 

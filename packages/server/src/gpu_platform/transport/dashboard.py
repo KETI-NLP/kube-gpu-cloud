@@ -35,68 +35,74 @@ DASHBOARD_HTML = """<!DOCTYPE html>
   :root, [data-theme="light"] {
     --bg: #fafafa;
     --surface: #ffffff;
-    --surface-2: #f4f4f6;
-    --surface2: #f4f4f6;
-    --sidebar: #f5f5f7;
-    --surface-hover: #f1f2f7;
-    --border: rgba(15, 23, 42, 0.08);
-    --border-strong: rgba(15, 23, 42, 0.16);
+    --surface-2: #f4f4f5;
+    --surface2: #f4f4f5;
+    --sidebar: #fafafa;
+    --surface-hover: #f4f4f5;
+    --border: #e4e4e7;
+    --border-strong: #d4d4d8;
     --text: #09090b;
-    --muted: #64748b;
+    --muted: #71717a;
     --accent: #6366f1;
     --accent2: #8b5cf6;
     --primary: #6366f1;
     --accent-hover: #4f46e5;
-    --accent-soft: rgba(99, 102, 241, 0.10);
+    --accent-soft: rgba(99, 102, 241, 0.09);
+    --btn-primary-bg: #18181b;
+    --btn-primary-fg: #fafafa;
+    --btn-primary-hover: #27272a;
     --grad-accent: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
     --grad-ok: linear-gradient(90deg, #10b981 0%, #34d399 100%);
     --grad-warn: linear-gradient(90deg, #f59e0b 0%, #fbbf24 100%);
     --grad-bad: linear-gradient(90deg, #ef4444 0%, #f43f5e 100%);
     --ok: #10b981;
-    --ok-soft: rgba(16, 185, 129, 0.11);
-    --warn: #f59e0b;
-    --warn-soft: rgba(245, 158, 11, 0.12);
-    --bad: #ef4444;
-    --bad-soft: rgba(239, 68, 68, 0.11);
-    --code-bg: #0e1017;
-    --code-text: #e2e8f0;
-    --topbar-bg: rgba(255, 255, 255, 0.82);
-    --ambient: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(99, 102, 241, 0.08), transparent 70%);
-    --shadow: 0 1px 2px rgba(15,23,42,0.04), 0 4px 14px rgba(15,23,42,0.03);
-    --shadow-lg: 0 24px 60px rgba(15,23,42,0.14);
+    --ok-soft: rgba(16, 185, 129, 0.10);
+    --warn: #d97706;
+    --warn-soft: rgba(245, 158, 11, 0.11);
+    --bad: #e11d48;
+    --bad-soft: rgba(225, 29, 72, 0.10);
+    --code-bg: #0c0d10;
+    --code-text: #e4e4e7;
+    --topbar-bg: rgba(255, 255, 255, 0.86);
+    --ambient: radial-gradient(ellipse 70% 32% at 50% -18%, rgba(99, 102, 241, 0.045), transparent 68%);
+    --shadow: 0 1px 2px rgba(9,9,11,0.04);
+    --shadow-lg: 0 20px 50px rgba(9,9,11,0.12);
   }
   [data-theme="dark"] {
     --bg: #09090b;
-    --surface: #111218;
-    --surface-2: #171923;
-    --surface2: #171923;
-    --sidebar: #0c0d12;
-    --surface-hover: rgba(255, 255, 255, 0.045);
+    --surface: #111114;
+    --surface-2: #18181b;
+    --surface2: #18181b;
+    --sidebar: #09090b;
+    --surface-hover: rgba(255, 255, 255, 0.05);
     --border: rgba(255, 255, 255, 0.08);
-    --border-strong: rgba(255, 255, 255, 0.16);
-    --text: #f4f4f5;
-    --muted: #94a3b8;
+    --border-strong: rgba(255, 255, 255, 0.14);
+    --text: #fafafa;
+    --muted: #a1a1aa;
     --accent: #818cf8;
     --accent2: #a78bfa;
     --primary: #818cf8;
     --accent-hover: #6366f1;
-    --accent-soft: rgba(129, 140, 248, 0.15);
+    --accent-soft: rgba(129, 140, 248, 0.12);
+    --btn-primary-bg: #fafafa;
+    --btn-primary-fg: #09090b;
+    --btn-primary-hover: #e4e4e7;
     --grad-accent: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
     --grad-ok: linear-gradient(90deg, #10b981 0%, #34d399 100%);
     --grad-warn: linear-gradient(90deg, #f59e0b 0%, #fbbf24 100%);
     --grad-bad: linear-gradient(90deg, #f43f5e 0%, #fb7185 100%);
     --ok: #34d399;
-    --ok-soft: rgba(52, 211, 153, 0.13);
+    --ok-soft: rgba(52, 211, 153, 0.12);
     --warn: #fbbf24;
-    --warn-soft: rgba(251, 191, 36, 0.14);
+    --warn-soft: rgba(251, 191, 36, 0.12);
     --bad: #fb7185;
-    --bad-soft: rgba(251, 113, 133, 0.14);
-    --code-bg: #07080d;
-    --code-text: #e2e8f0;
-    --topbar-bg: rgba(12, 13, 18, 0.78);
-    --ambient: radial-gradient(ellipse 75% 40% at 50% -12%, rgba(99, 102, 241, 0.18), transparent 72%);
-    --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 8px 24px rgba(0,0,0,0.28);
-    --shadow-lg: 0 28px 70px rgba(0,0,0,0.72);
+    --bad-soft: rgba(251, 113, 133, 0.12);
+    --code-bg: #09090c;
+    --code-text: #e4e4e7;
+    --topbar-bg: rgba(9, 9, 11, 0.84);
+    --ambient: radial-gradient(ellipse 68% 30% at 50% -18%, rgba(99, 102, 241, 0.10), transparent 70%);
+    --shadow: 0 1px 2px rgba(0,0,0,0.35);
+    --shadow-lg: 0 24px 64px rgba(0,0,0,0.72);
   }
 
   * { box-sizing: border-box; }
@@ -105,19 +111,21 @@ DASHBOARD_HTML = """<!DOCTYPE html>
     font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
     background: var(--bg);
     color: var(--text);
-    font-size: 14px;
+    font-size: 13.5px;
     line-height: 1.5;
     overflow: hidden;
     -webkit-font-smoothing: antialiased;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
+  .ico { width: 15px; height: 15px; flex-shrink: 0; display: inline-block; vertical-align: -2px; stroke-width: 1.75; }
+  .ico-sm { width: 13px; height: 13px; flex-shrink: 0; display: inline-block; vertical-align: -2px; stroke-width: 1.8; }
 
-  /* --- Top Bar (OpenRouter Glass Bar) --- */
+  /* --- Top Bar (Commercial Linear / Vercel / OpenRouter Chrome) --- */
   .topbar {
-    height: 56px;
+    height: 52px;
     background: var(--topbar-bg);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
     display: flex;
     align-items: center;
@@ -128,104 +136,126 @@ DASHBOARD_HTML = """<!DOCTYPE html>
     z-index: 40;
   }
   .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-  .brand { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 15px; letter-spacing: -0.025em; white-space: nowrap; }
+  .brand { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; letter-spacing: -0.025em; white-space: nowrap; }
   .brand-mark {
-    width: 30px; height: 30px; border-radius: 9px;
-    background: var(--grad-accent); color: #fff;
-    display: grid; place-items: center; font-weight: 800; font-size: 14px;
-    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
-    flex-shrink: 0;
+    width: 24px; height: 24px; border-radius: 7px;
+    background: var(--btn-primary-bg); color: var(--btn-primary-fg);
+    display: grid; place-items: center; flex-shrink: 0;
   }
-  .breadcrumb { color: var(--muted); font-size: 13px; border-left: 1px solid var(--border); padding-left: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .breadcrumb { color: var(--muted); font-size: 13px; border-left: 1px solid var(--border); padding-left: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
   .search-trigger {
-    flex: 1; max-width: 380px; min-width: 150px; height: 34px;
+    flex: 1; max-width: 340px; min-width: 150px; height: 32px;
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    background: var(--bg); color: var(--muted);
+    background: var(--surface-2); color: var(--muted);
     border: 1px solid var(--border); border-radius: 8px;
-    padding: 0 11px; font-size: 12.5px; cursor: pointer;
-    transition: border-color 0.15s; white-space: nowrap; overflow: hidden;
+    padding: 0 10px; font-size: 12.5px; font-weight: 400; cursor: pointer;
+    box-shadow: none;
+    transition: border-color 0.14s, background 0.14s, color 0.14s; white-space: nowrap; overflow: hidden;
   }
-  .search-trigger > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
-  .search-trigger:hover { border-color: var(--accent); color: var(--text); }
-  .kbd { flex-shrink: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; padding: 1px 6px; border-radius: 5px; background: var(--surface); border: 1px solid var(--border); color: var(--muted); }
-  .topbar-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .search-trigger > span:first-child { display: inline-flex; align-items: center; gap: 7px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  .search-trigger:hover { border-color: var(--border-strong); color: var(--text); background: var(--surface); box-shadow: none; }
+  .kbd { flex-shrink: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; padding: 1px 5px; border-radius: 4px; background: var(--surface); border: 1px solid var(--border); color: var(--muted); }
+  .topbar-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+  .icon-btn {
+    height: 30px; min-width: 30px; padding: 0 8px; border-radius: 7px;
+    background: transparent; color: var(--muted); border: 1px solid transparent;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    font-size: 12px; font-weight: 500; box-shadow: none; cursor: pointer;
+  }
+  .icon-btn:hover { background: var(--surface-hover); color: var(--text); border-color: var(--border); box-shadow: none; opacity: 1; }
+  .status-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11.5px; font-weight: 500; padding: 4px 9px; border-radius: 999px;
+    background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .status-pill.ok { color: var(--text); }
+  .status-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--muted); flex-shrink: 0; }
+  .status-pill.ok::before { background: var(--ok); box-shadow: 0 0 0 2px var(--ok-soft); }
+  .status-pill.warn::before { background: var(--warn); }
+  .status-pill.bad::before { background: var(--bad); }
 
   /* --- 3-Pane Shell --- */
-  .shell { display: flex; height: calc(100vh - 56px); width: 100%; overflow: hidden; position: relative; }
+  .shell { display: flex; height: calc(100vh - 52px); width: 100%; overflow: hidden; position: relative; }
 
   /* Left Navigation Sidebar */
   .left-sidebar {
-    width: 244px; flex-shrink: 0;
+    width: 232px; flex-shrink: 0;
     background: var(--sidebar);
     border-right: 1px solid var(--border);
     display: flex; flex-direction: column;
     overflow-y: auto;
     transition: transform 0.2s ease;
   }
-  .nav-group { padding: 8px 10px 2px; }
+  .nav-group { padding: 10px 10px 2px; }
   .nav-group-toggle {
     width: 100%; background: transparent; border: none; color: var(--muted);
-    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
-    padding: 6px 10px; border-radius: 7px; cursor: pointer;
+    font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;
+    padding: 5px 8px; border-radius: 6px; cursor: pointer; box-shadow: none;
     display: flex; align-items: center; justify-content: space-between;
   }
-  .nav-group-toggle:hover { background: var(--surface-hover); color: var(--text); }
-  .nav-chevron { transition: transform 0.16s ease; font-size: 11px; opacity: 0.8; }
+  .nav-group-toggle:hover { background: transparent; color: var(--text); box-shadow: none; }
+  .nav-chevron { transition: transform 0.16s ease; font-size: 10px; opacity: 0.65; }
   .nav-group.collapsed .nav-chevron { transform: rotate(-90deg); }
-  .nav-group-items { display: flex; flex-direction: column; gap: 2px; padding-top: 2px; }
+  .nav-group-items { display: flex; flex-direction: column; gap: 1px; padding-top: 2px; }
   .nav-group.collapsed .nav-group-items { display: none; }
-  .nav-item.sub { padding-left: 16px; font-size: 13px; }
+  .nav-item.sub { padding-left: 10px; font-size: 13px; }
   .cluster-select {
-    background: var(--bg); color: var(--text); border: 1px solid var(--border-strong);
-    border-radius: 8px; padding: 5px 10px; font-size: 12px; font-weight: 600;
-    max-width: 230px; cursor: pointer;
+    background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 7px; padding: 4px 9px; font-size: 12px; font-weight: 500;
+    max-width: 210px; cursor: pointer; height: 30px;
   }
-  .cluster-select:focus { outline: none; border-color: var(--accent); }
+  .cluster-select:focus { outline: none; border-color: var(--border-strong); box-shadow: none; }
   .nav-item {
-    width: 100%; text-align: left; background: transparent; color: var(--text);
-    border: none; border-radius: 8px; padding: 8px 10px; margin-bottom: 2px;
+    width: 100%; text-align: left; justify-content: flex-start; background: transparent; color: var(--muted);
+    border: none; border-radius: 7px; padding: 6.5px 9px; margin-bottom: 1px;
     display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 500;
-    cursor: pointer; transition: background 0.12s, color 0.12s;
+    cursor: pointer; box-shadow: none; transition: background 0.12s, color 0.12s;
   }
-  .nav-item:hover { background: var(--surface-hover); }
-  .nav-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-  .nav-ico { width: 18px; text-align: center; font-size: 14px; opacity: 0.85; flex-shrink: 0; }
-  .nav-pill { margin-left: auto; font-size: 11px; padding: 1px 6px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--muted); }
+  .nav-item:hover { background: var(--surface-hover); color: var(--text); box-shadow: none; opacity: 1; }
+  .nav-item.active {
+    background: var(--surface-2); color: var(--text); font-weight: 600;
+    box-shadow: inset 2px 0 0 var(--accent);
+  }
+  .nav-item.active .nav-ico { color: var(--accent); opacity: 1; }
+  .nav-ico { width: 16px; height: 16px; display: inline-flex; align-items: center; justify-content: center; opacity: 0.72; flex-shrink: 0; }
+  .nav-pill { margin-left: auto; font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
 
   .sidebar-footer {
-    margin-top: auto; padding: 12px;
+    margin-top: auto; padding: 10px;
     border-top: 1px solid var(--border);
     background: var(--sidebar);
   }
   .user-box {
-    display: flex; align-items: center; gap: 10px;
-    padding: 8px; border-radius: 9px;
-    background: var(--surface); border: 1px solid var(--border);
+    display: flex; align-items: center; gap: 9px;
+    padding: 6px 8px; border-radius: 8px;
+    background: transparent; border: 1px solid transparent;
   }
+  .user-box:hover { background: var(--surface-hover); border-color: var(--border); }
   .avatar {
-    width: 32px; height: 32px; border-radius: 50%;
-    background: var(--accent-soft); color: var(--accent);
-    display: grid; place-items: center; font-weight: 700; font-size: 13px; flex-shrink: 0;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--surface-2); color: var(--text); border: 1px solid var(--border-strong);
+    display: grid; place-items: center; font-weight: 600; font-size: 12px; flex-shrink: 0;
   }
   .user-meta { min-width: 0; flex: 1; }
-  .user-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .user-name { font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .user-role { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   /* Center Workspace */
   .workspace {
     flex: 1; min-width: 0;
     overflow-y: auto;
-    padding: 24px 28px 72px;
+    padding: 26px 32px 76px;
     background: var(--ambient), var(--bg);
   }
-  .workspace-inner { max-width: 1240px; margin: 0 auto; }
+  .workspace-inner { max-width: 1200px; margin: 0 auto; }
   .page-view { display: none; }
   .page-view.active { display: block; animation: fadeIn 0.14s ease; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
 
-  .page-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
-  .page-header h2 { margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.02em; }
-  .page-sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .page-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
+  .page-header h2 { margin: 0; font-size: 20px; font-weight: 650; letter-spacing: -0.025em; }
+  .page-sub { color: var(--muted); font-size: 13px; margin-top: 3px; }
 
   /* Right Utility Sidebar */
   .right-sidebar {
@@ -239,164 +269,199 @@ DASHBOARD_HTML = """<!DOCTYPE html>
   .right-sidebar.collapsed { width: 0; border-left: none; }
   .right-tabs { display: flex; border-bottom: 1px solid var(--border); padding: 8px 10px 0; gap: 4px; background: var(--sidebar); }
   .rtab {
-    flex: 1; background: transparent; color: var(--muted);
+    flex: 1; background: transparent; color: var(--muted); box-shadow: none;
     border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0;
     padding: 7px 6px; font-size: 12px; font-weight: 600; cursor: pointer;
   }
-  .rtab.active { color: var(--accent); border-bottom-color: var(--accent); background: var(--surface); }
+  .rtab.active { color: var(--text); border-bottom-color: var(--accent); background: var(--surface); }
   .right-pane { display: none; flex: 1; overflow-y: auto; padding: 14px; flex-direction: column; gap: 10px; }
   .right-pane.active { display: flex; }
 
   /* Copilot Chat */
   .chat-feed { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-right: 2px; }
   .chat-msg { padding: 10px 12px; border-radius: 10px; font-size: 13px; line-height: 1.45; }
-  .chat-msg.user { background: var(--accent); color: #fff; align-self: flex-end; max-width: 90%; }
+  .chat-msg.user { background: var(--btn-primary-bg); color: var(--btn-primary-fg); align-self: flex-end; max-width: 90%; }
   .chat-msg.bot { background: var(--bg); border: 1px solid var(--border); color: var(--text); align-self: flex-start; width: 100%; }
   .chat-cli { margin-top: 6px; padding: 6px 8px; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--accent); word-break: break-all; }
   .chat-input-bar { display: flex; gap: 6px; border-top: 1px solid var(--border); padding-top: 10px; }
 
   /* Cards, Grids, Forms, Tables */
-  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; margin-bottom: 18px; }
   .alloc-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-bottom: 12px; }
   .alloc-form-grid .field { margin-bottom: 0; }
   /* Multi-Cluster Fleet Overview Grid (v4.14.0) */
   .fleet-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 12px; }
-  .fleet-card { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; background: var(--surface); transition: border-color .15s, box-shadow .15s; display: flex; flex-direction: column; gap: 8px; }
-  .fleet-card:hover { border-color: var(--primary); box-shadow: 0 2px 8px rgba(26,115,232,.08); }
-  .fleet-card.active-cls { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
-  .fleet-card.unreachable { border-color: rgba(217,48,37,.45); background: rgba(217,48,37,.03); }
+  .fleet-card { border: 1px solid var(--border); border-radius: 10px; padding: 13px 15px; background: var(--surface); transition: border-color .15s; display: flex; flex-direction: column; gap: 9px; }
+  .fleet-card:hover { border-color: var(--border-strong); }
+  .fleet-card.active-cls { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent-soft); }
+  .fleet-card.unreachable { border-color: rgba(225,29,72,.4); background: rgba(225,29,72,.03); }
   .fleet-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .fleet-card-title { font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fleet-card-title { font-weight: 600; font-size: 13px; display: flex; align-items: center; gap: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .fleet-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; font-size: 11.5px; }
-  .fleet-metric-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 7px; padding: 6px 8px; }
+  .fleet-metric-box { background: var(--surface-2); border-radius: 7px; padding: 6px 8px; }
   .fleet-metric-lbl { font-size: 10px; color: var(--muted); }
-  .fleet-metric-val { font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; margin-top: 2px; }
-  .fleet-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: auto; padding-top: 4px; border-top: 1px dashed var(--border); font-size: 11px; color: var(--muted); }
+  .fleet-metric-val { font-weight: 600; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; margin-top: 2px; }
+  .fleet-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: auto; padding-top: 6px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted); }
   .kpi-card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-    padding: 16px 18px; box-shadow: var(--shadow); min-width: 0;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px 18px; min-width: 0;
     position: relative; overflow: hidden;
-    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    transition: border-color 0.14s ease;
   }
-  .kpi-card:hover { transform: translateY(-2px); border-color: rgba(99, 102, 241, 0.35); box-shadow: 0 10px 28px rgba(99, 102, 241, 0.10); }
-  .kpi-label { font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px; letter-spacing: -0.01em; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-  .kpi-value { font-size: 25px; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-  .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 5px; font-variant-numeric: tabular-nums; }
+  .kpi-card:hover { border-color: var(--border-strong); }
+  .kpi-label { font-size: 12px; font-weight: 500; color: var(--muted); margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .kpi-label > span:first-child { display: inline-flex; align-items: center; gap: 6px; }
+  .kpi-value { font-size: 24px; font-weight: 650; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1.15; }
+  .kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 6px; font-variant-numeric: tabular-nums; }
 
   .panel {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-    padding: 18px 20px; margin-bottom: 16px; box-shadow: var(--shadow); overflow-x: auto;
-    transition: border-color 0.16s ease;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 20px 22px; margin-bottom: 18px; overflow-x: auto;
   }
-  .panel:hover { border-color: var(--border-strong); }
-  .panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
-  .panel-head h3 { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: -0.015em; }
-  .panel-desc { font-size: 12px; color: var(--muted); }
+  .panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .panel-head h3 { margin: 0; font-size: 14.5px; font-weight: 600; letter-spacing: -0.015em; display: inline-flex; align-items: center; gap: 7px; }
+  .panel-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
   .split-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; }
-  .split-2-1 { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(290px, 1fr); gap: 16px; margin-bottom: 16px; }
+  .split-2-1 { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(290px, 1fr); gap: 16px; margin-bottom: 18px; }
   @media (max-width: 980px) { .split-2-1 { grid-template-columns: 1fr; } }
 
-  /* OpenRouter-Style Fancy Activity Components (v4.32.0) */
-  .or-pill-group { display: inline-flex; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 3px; gap: 2px; }
-  .or-pill-btn { background: transparent; color: var(--muted); border: none; border-radius: 7px; padding: 5px 11px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.14s ease; }
-  .or-pill-btn:hover { color: var(--text); }
-  .or-pill-btn.active { background: var(--surface); color: var(--accent); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
-  .or-gauge-track { height: 7px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); overflow: hidden; margin-top: 8px; }
-  .or-gauge-fill { height: 100%; border-radius: 999px; background: var(--grad-accent); transition: width 0.35s cubic-bezier(.22,1,.36,1); }
-  .or-gauge-fill.ok { background: var(--grad-ok); }
-  .or-gauge-fill.warn { background: var(--grad-warn); }
-  .or-gauge-fill.bad { background: var(--grad-bad); }
-  .or-spark { width: 64px; height: 22px; display: block; flex-shrink: 0; }
+  /* Commercial Linear / OpenRouter Segmented Controls, Gauges & Terminal (v4.33.0) */
+  .or-pill-group { display: inline-flex; background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 2px; gap: 2px; }
+  .or-pill-btn { background: transparent; color: var(--muted); border: none; border-radius: 6px; padding: 4px 10px; font-size: 12px; font-weight: 500; cursor: pointer; box-shadow: none; transition: all 0.12s ease; }
+  .or-pill-btn:hover { color: var(--text); background: transparent; box-shadow: none; }
+  .or-pill-btn.active { background: var(--surface); color: var(--text); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+  .or-gauge-track { height: 5px; border-radius: 999px; background: var(--surface-2); overflow: hidden; margin-top: 10px; }
+  .or-gauge-fill { height: 100%; border-radius: 999px; background: var(--accent); transition: width 0.35s cubic-bezier(.22,1,.36,1); }
+  .or-gauge-fill.ok { background: var(--ok); }
+  .or-gauge-fill.warn { background: var(--warn); }
+  .or-gauge-fill.bad { background: var(--bad); }
+  .or-spark { width: 58px; height: 20px; display: block; flex-shrink: 0; }
   .or-chart-wrap { position: relative; width: 100%; min-height: 220px; }
-  .or-donut-layout { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-  .or-donut-legend { flex: 1; min-width: 145px; display: flex; flex-direction: column; gap: 8px; }
-  .or-legend-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; padding: 4px 8px; border-radius: 8px; background: var(--surface-2); }
-  .or-legend-dot { width: 9px; height: 9px; border-radius: 3px; flex-shrink: 0; }
-  .or-limit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 10px; }
-  .or-limit-chip { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
-  .or-limit-lbl { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
-  .or-limit-val { font-size: 14px; font-weight: 700; margin-top: 3px; font-variant-numeric: tabular-nums; }
+  .or-donut-layout { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+  .or-donut-legend { flex: 1; min-width: 145px; display: flex; flex-direction: column; gap: 2px; }
+  .or-legend-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; padding: 6px 4px; border-bottom: 1px solid var(--border); }
+  .or-legend-row:last-child { border-bottom: none; }
+  .or-legend-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .or-limit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .or-limit-chip { background: transparent; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 12px 14px; }
+  .or-limit-lbl { font-size: 11px; color: var(--muted); font-weight: 500; }
+  .or-limit-val { font-size: 13.5px; font-weight: 600; margin-top: 3px; font-variant-numeric: tabular-nums; }
   .or-terminal {
-    background: #090b10; color: #e2e8f0; border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 12px; overflow: hidden; box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+    background: #0a0b0f; color: #e4e4e7; border: 1px solid var(--border);
+    border-radius: 10px; overflow: hidden;
   }
   .or-term-head {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
-    padding: 9px 14px; background: #0f121a; border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding: 8px 13px; background: #111217; border-bottom: 1px solid rgba(255,255,255,0.07);
     font-size: 12px;
   }
-  .or-term-dots { display: inline-flex; gap: 6px; margin-right: 8px; }
-  .or-term-dots span { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .or-term-head button.secondary { background: #18181b; color: #e4e4e7; border-color: rgba(255,255,255,0.14); }
+  .or-term-head button.secondary:hover { background: #27272a; }
+  .or-term-head .or-pill-btn { color: #a1a1aa; }
+  .or-term-head .or-pill-btn.active { background: #27272a; color: #fafafa; }
+  .or-term-dots { display: inline-flex; gap: 5px; margin-right: 6px; }
+  .or-term-dots span { width: 9px; height: 9px; border-radius: 50%; display: inline-block; opacity: 0.78; }
   .or-term-body {
-    max-height: 310px; overflow: auto; padding: 10px 14px;
+    max-height: 290px; overflow: auto; padding: 10px 14px;
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 12px; line-height: 1.6;
+    font-size: 11.5px; line-height: 1.6;
   }
   .or-log-line { display: flex; gap: 12px; padding: 1px 4px; border-radius: 4px; }
-  .or-log-line:hover { background: rgba(255,255,255,0.05); }
-  .or-log-ln { color: #475569; user-select: none; min-width: 28px; text-align: right; flex-shrink: 0; }
+  .or-log-line:hover { background: rgba(255,255,255,0.04); }
+  .or-log-ln { color: #52525b; user-select: none; min-width: 26px; text-align: right; flex-shrink: 0; }
   .or-log-txt { white-space: pre-wrap; word-break: break-word; flex: 1; }
-  .or-log-err { color: #fda4af; background: rgba(244,63,94,0.12); }
-  .or-log-warn { color: #fcd34d; background: rgba(245,158,11,0.10); }
+  .or-log-err { color: #fda4af; background: rgba(244,63,94,0.10); }
+  .or-log-warn { color: #fcd34d; background: rgba(245,158,11,0.09); }
   .or-log-ok { color: #6ee7b7; }
+  .cost-preview-strip {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 9px 13px; border-radius: 8px; margin-bottom: 12px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    font-size: 12px; color: var(--muted);
+  }
+  .cost-preview-strip strong { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .cost-preview-strip.warn { border-color: rgba(245,158,11,0.45); background: var(--warn-soft); color: var(--warn); }
+  .cost-preview-strip.bad { border-color: rgba(225,29,72,0.45); background: var(--bad-soft); color: var(--bad); }
+  .loss-card {
+    margin-top: 14px; padding: 16px 18px; border-radius: 10px;
+    background: var(--bg); border: 1px solid var(--border);
+  }
+  .ws-preset-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .ws-preset-card {
+    text-align: left; align-items: flex-start; justify-content: flex-start; padding: 12px 14px; border-radius: 10px;
+    background: var(--bg); color: var(--text); border: 1px solid var(--border);
+    cursor: pointer; box-shadow: none; display: flex; flex-direction: column; gap: 3px;
+  }
+  .ws-preset-card:hover { border-color: var(--border-strong); background: var(--surface-2); box-shadow: none; }
+  .ws-preset-card.active { border-color: var(--accent); background: var(--accent-soft); }
+  .ws-preset-card strong { font-size: 13px; font-weight: 600; }
+  .ws-preset-card span { font-size: 11.5px; color: var(--muted); font-weight: 400; }
   .notif-wrap { position: relative; }
   .notif-badge {
-    position: absolute; top: -4px; right: -4px; min-width: 17px; height: 17px; padding: 0 4px;
-    border-radius: 999px; background: var(--bad); color: #fff; font-size: 10px; font-weight: 800;
+    position: absolute; top: 1px; right: 1px; min-width: 14px; height: 14px; padding: 0 3px;
+    border-radius: 999px; background: var(--bad); color: #fff; font-size: 9.5px; font-weight: 700;
     display: none; align-items: center; justify-content: center;
   }
   .notif-popover {
-    position: absolute; top: 42px; right: 0; width: 340px; max-width: 92vw;
-    background: var(--surface); border: 1px solid var(--border-strong); border-radius: 14px;
+    position: absolute; top: 38px; right: 0; width: 330px; max-width: 92vw;
+    background: var(--surface); border: 1px solid var(--border-strong); border-radius: 12px;
     box-shadow: var(--shadow-lg); padding: 12px; z-index: 95; display: none;
   }
   .notif-popover.open { display: block; animation: fadeIn 0.14s ease; }
-  .notif-item { padding: 9px 10px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-2); margin-bottom: 6px; font-size: 12px; cursor: pointer; transition: border-color 0.14s; }
-  .notif-item:hover { border-color: var(--accent); }
+  .notif-item { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); margin-bottom: 6px; font-size: 12px; cursor: pointer; transition: border-color 0.14s; }
+  .notif-item:hover { border-color: var(--border-strong); }
 
   .row-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
   input, select, textarea {
     font: inherit; font-size: 13px; border-radius: 8px;
-    border: 1px solid var(--border-strong); padding: 7px 11px;
+    border: 1px solid var(--border-strong); padding: 6px 10px;
     background: var(--surface); color: var(--text); max-width: 100%;
-    transition: border-color 0.15s;
+    transition: border-color 0.14s;
   }
-  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
 
   button {
-    font: inherit; font-size: 13px; font-weight: 600; border-radius: 9px;
-    padding: 7px 14px; cursor: pointer; border: 1px solid transparent;
-    background: var(--grad-accent); color: #fff;
-    box-shadow: 0 2px 10px rgba(99, 102, 241, 0.22);
-    transition: transform 0.12s, box-shadow 0.15s, opacity 0.12s, border-color 0.12s, background 0.12s;
+    font: inherit; font-size: 12.5px; font-weight: 500; border-radius: 8px;
+    padding: 6.5px 13px; cursor: pointer; border: 1px solid transparent;
+    background: var(--btn-primary-bg); color: var(--btn-primary-fg);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    transition: background 0.12s, border-color 0.12s, color 0.12s, opacity 0.12s;
   }
-  button:hover { opacity: 0.94; box-shadow: 0 4px 14px rgba(99, 102, 241, 0.32); }
+  button:hover { background: var(--btn-primary-hover); }
   button.secondary { background: var(--surface); color: var(--text); border-color: var(--border-strong); box-shadow: none; }
-  button.secondary:hover { background: var(--surface-hover); box-shadow: none; }
-  button.ghost { background: transparent; color: var(--muted); border-color: transparent; padding: 6px 8px; box-shadow: none; }
+  button.secondary:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+  button.ghost { background: transparent; color: var(--muted); border-color: transparent; padding: 5px 8px; box-shadow: none; }
   button.ghost:hover { background: var(--surface-hover); color: var(--text); box-shadow: none; }
-  button.danger { background: var(--bad-soft); color: var(--bad); border-color: rgba(239,68,68,0.3); padding: 4px 9px; font-size: 12px; box-shadow: none; }
-  button.okbtn { background: var(--ok-soft); color: var(--ok); border-color: rgba(16,185,129,0.35); padding: 4px 9px; font-size: 12px; box-shadow: none; }
-  .row-form button.okbtn { padding: 7px 13px; font-size: 13px; }
+  button.danger { background: transparent; color: var(--bad); border-color: rgba(225,29,72,0.28); padding: 4px 9px; font-size: 12px; box-shadow: none; }
+  button.danger:hover { background: var(--bad-soft); }
+  button.okbtn { background: var(--ok-soft); color: var(--ok); border-color: rgba(16,185,129,0.3); padding: 4px 10px; font-size: 12px; box-shadow: none; }
+  button.okbtn:hover { background: rgba(16,185,129,0.18); }
+  .row-form button.okbtn { padding: 6.5px 13px; font-size: 12.5px; }
 
   .badge {
     display: inline-flex; align-items: center; gap: 5px;
-    font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px;
-    background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border);
+    font-size: 11.5px; font-weight: 500; padding: 2px 8px; border-radius: 999px;
+    background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
     white-space: nowrap;
   }
-  .badge.ok { background: var(--ok-soft); color: var(--ok); }
-  .badge.warn { background: var(--warn-soft); color: var(--warn); }
-  .badge.bad { background: var(--bad-soft); color: var(--bad); }
+  .badge.ok { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
+  .badge.warn { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+  .badge.bad { background: var(--bad-soft); color: var(--bad); border-color: transparent; }
 
-  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
-  .pill.ok { background: var(--ok-soft); color: var(--ok); }
-  .pill.warn { background: var(--warn-soft); color: var(--warn); }
-  .pill.bad { background: var(--bad-soft); color: var(--bad); }
+  .pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 500;
+    background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
+  }
+  .pill::before { content: ""; width: 5.5px; height: 5.5px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+  .pill.ok { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
+  .pill.warn { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+  .pill.bad { background: var(--bad-soft); color: var(--bad); border-color: transparent; }
 
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
-  th { color: var(--muted); font-weight: 600; font-size: 12px; background: var(--bg); }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 500; font-size: 11.5px; background: transparent; letter-spacing: 0.01em; }
   tr:hover td { background: var(--surface-hover); }
 
   .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
@@ -582,7 +647,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
   .pw-eye:hover { color: var(--text); }
   .checklist-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 8px; }
   .check-item {
-    display: flex; align-items: center; gap: 8px; padding: 9px 11px;
+    display: flex; align-items: center; justify-content: flex-start; gap: 8px; padding: 9px 11px;
     border-radius: 9px; border: 1px solid var(--border); background: var(--bg);
     font-size: 12px; font-weight: 600; cursor: pointer; text-align: left; color: var(--text);
   }
@@ -633,7 +698,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
   .server-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
   .server-gpu-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
   .server-gpu-btn {
-    width: 100%; text-align: left; background: var(--surface); color: var(--text);
+    width: 100%; text-align: left; align-items: stretch; justify-content: flex-start; background: var(--surface); color: var(--text);
     border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;
     cursor: pointer; font-size: 12px; display: flex; flex-direction: column; gap: 4px;
     transition: border-color .15s, background .15s;
@@ -868,57 +933,57 @@ DASHBOARD_HTML = """<!DOCTYPE html>
 </head>
 <body>
 
-<!-- Top Navigation Bar -->
+<!-- Top Navigation Bar (Linear / Vercel / OpenRouter Chrome) -->
 <header class="topbar">
   <div class="topbar-left">
-    <button id="mobileMenuBtn" class="ghost mobile-only" title="Menu">☰</button>
+    <button id="mobileMenuBtn" class="icon-btn mobile-only" title="Menu" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg></button>
     <div class="brand">
-      <div class="brand-mark">G</div>
-      <span id="consoleTitle">Kube GPU Cloud Console</span>
+      <div class="brand-mark"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
+      <span id="consoleTitle">Kube GPU Cloud</span>
     </div>
     <select id="globalClusterSelect" class="cluster-select" title="Active GPU Cluster">
-      <option value="">☸ No Cluster Registered</option>
+      <option value="">No Cluster Registered</option>
     </select>
     <span class="breadcrumb" id="pageBreadcrumb">Overview</span>
   </div>
 
   <button id="openPaletteBtn" class="search-trigger" type="button">
-    <span id="searchPlaceholder">Search pages, resources, or ask Copilot…</span>
+    <span><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span id="searchPlaceholder">Search or jump to…</span></span>
     <span class="kbd">⌘K</span>
   </button>
 
   <div class="topbar-right">
     <span class="badge" id="sloBadge" style="display:none;">SLO: -</span>
     <span class="badge" id="sseBadge" style="display:none;">SSE: idle</span>
-    <span class="badge ok" id="healthBadge">Checking…</span>
+    <span class="status-pill ok" id="healthBadge">Checking…</span>
     <div class="notif-wrap">
-      <button id="notifBellBtn" class="secondary" style="padding:5px 9px;font-size:12px;" title="Notifications &amp; Budget/Job Alerts">🔔</button>
+      <button id="notifBellBtn" class="icon-btn" title="Notifications &amp; Alerts" aria-label="Notifications"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></button>
       <span id="notifBadge" class="notif-badge">0</span>
       <div id="notifPopover" class="notif-popover">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <strong style="font-size:13px;">🔔 Notifications &amp; Alerts</strong>
+          <strong style="font-size:12.5px;">Notifications &amp; Alerts</strong>
           <button type="button" id="notifRefreshBtn" class="ghost" style="padding:2px 6px;font-size:11px;">↻</button>
         </div>
         <div id="notifList"><div style="color:var(--muted);font-size:12px;">All clear — no active warnings.</div></div>
       </div>
     </div>
-    <button id="themeToggleBtn" class="secondary" style="padding:5px 9px;font-size:12px;" title="Toggle Light / Dark Theme">🌙 Dark</button>
-    <button id="langToggleBtn" class="secondary" style="padding:5px 9px;font-size:12px;">한국어</button>
-    <button id="rightDrawerBtn" class="secondary" style="padding:5px 9px;font-size:12px;">Copilot ▸</button>
-    <button id="authOpenBtn" style="padding:5px 12px;font-size:12px;">Sign In</button>
+    <button id="themeToggleBtn" class="icon-btn" title="Toggle Light / Dark Theme" aria-label="Toggle Theme"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+    <button id="langToggleBtn" class="icon-btn" style="font-size:11.5px;font-weight:600;">KO</button>
+    <button id="rightDrawerBtn" class="icon-btn" title="AI Copilot &amp; Inspector"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Copilot</span></button>
+    <button id="authOpenBtn" style="height:30px;padding:0 12px;font-size:12px;">Sign In</button>
   </div>
 </header>
 
 <!-- 3-Pane Application Shell -->
 <div class="shell">
 
-  <!-- Left Collapsible Grouped Navigation Sidebar -->
+  <!-- Left Collapsible Grouped Navigation Sidebar (Monochrome Lucide SVGs) -->
   <aside class="left-sidebar" id="leftSidebar">
     <nav id="leftNav">
-      <div class="nav-group" style="padding-bottom:6px;">
-        <button class="nav-item active" data-page="overview"><span class="nav-ico">📊</span><span data-i18n="nav_overview">Overview</span></button>
-        <button class="nav-item" data-page="activity"><span class="nav-ico">✨</span><span data-i18n="nav_activity">My Usage &amp; Logs</span><span class="nav-pill" id="navActivityBadge">New</span></button>
-        <button class="nav-item" data-page="connect"><span class="nav-ico">🔌</span><span data-i18n="nav_connect">Connect AI Agent (MCP)</span></button>
+      <div class="nav-group" style="padding-bottom:4px;">
+        <button class="nav-item active" data-page="overview"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span><span data-i18n="nav_overview">Overview</span></button>
+        <button class="nav-item" data-page="activity"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span><span data-i18n="nav_activity">My Usage &amp; Logs</span><span class="nav-pill" id="navActivityBadge">Live</span></button>
+        <button class="nav-item" data-page="connect"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></span><span data-i18n="nav_connect">Connect AI Agent (MCP)</span></button>
       </div>
 
       <div class="nav-group" data-group="observability">
@@ -926,10 +991,10 @@ DASHBOARD_HTML = """<!DOCTYPE html>
           <span data-i18n="grp_obs">Observability</span><span class="nav-chevron">▾</span>
         </button>
         <div class="nav-group-items">
-          <button class="nav-item sub" data-page="telemetry"><span class="nav-ico">📈</span><span data-i18n="nav_telemetry">Live Telemetry</span></button>
-          <button class="nav-item sub" data-page="topology"><span class="nav-ico">🕸️</span><span data-i18n="nav_topology">Fabric Topology</span></button>
-          <button class="nav-item sub" data-page="services"><span class="nav-ico">🧩</span><span data-i18n="nav_services">Services &amp; Storage</span></button>
-          <button class="nav-item sub" data-page="noc"><span class="nav-ico">🚨</span><span data-i18n="nav_noc">Alerts &amp; Ops</span></button>
+          <button class="nav-item sub" data-page="telemetry"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span><span data-i18n="nav_telemetry">Live Telemetry</span></button>
+          <button class="nav-item sub" data-page="topology"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><line x1="12" y1="7.5" x2="6.3" y2="16.8"/><line x1="12" y1="7.5" x2="17.7" y2="16.8"/><line x1="7.5" y1="19" x2="16.5" y2="19"/></svg></span><span data-i18n="nav_topology">Fabric Topology</span></button>
+          <button class="nav-item sub" data-page="services"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></span><span data-i18n="nav_services">Services &amp; Storage</span></button>
+          <button class="nav-item sub" data-page="noc"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><span data-i18n="nav_noc">Alerts &amp; Ops</span></button>
         </div>
       </div>
 
@@ -938,10 +1003,10 @@ DASHBOARD_HTML = """<!DOCTYPE html>
           <span data-i18n="grp_compute">Compute &amp; AI</span><span class="nav-chevron">▾</span>
         </button>
         <div class="nav-group-items">
-          <button class="nav-item sub" data-page="compute"><span class="nav-ico">⚡</span><span data-i18n="nav_compute">Smart GPU Allocator</span></button>
-          <button class="nav-item sub" data-page="jobs"><span class="nav-ico">🚀</span><span data-i18n="nav_jobs">Workloads &amp; Jobs</span></button>
-          <button class="nav-item sub" data-page="workspaces"><span class="nav-ico">💻</span><span data-i18n="nav_workspaces">Workspaces &amp; Apps</span></button>
-          <button class="nav-item sub" data-page="llm"><span class="nav-ico">🤖</span><span data-i18n="nav_llm">LLM &amp; Eval Lab</span></button>
+          <button class="nav-item sub" data-page="compute"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg></span><span data-i18n="nav_compute">Smart GPU Allocator</span></button>
+          <button class="nav-item sub" data-page="jobs"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg></span><span data-i18n="nav_jobs">Workloads &amp; Jobs</span></button>
+          <button class="nav-item sub" data-page="workspaces"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span><span data-i18n="nav_workspaces">Workspaces &amp; Apps</span></button>
+          <button class="nav-item sub" data-page="llm"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"/><path d="M6 10v1a6 6 0 0 0 12 0v-1"/><line x1="12" y1="17" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg></span><span data-i18n="nav_llm">LLM &amp; Eval Lab</span></button>
         </div>
       </div>
 
@@ -950,8 +1015,8 @@ DASHBOARD_HTML = """<!DOCTYPE html>
           <span data-i18n="grp_sched">Scheduling &amp; FinOps</span><span class="nav-chevron">▾</span>
         </button>
         <div class="nav-group-items">
-          <button class="nav-item sub" data-page="scheduler"><span class="nav-ico">🗓️</span><span data-i18n="nav_scheduler">Scheduler &amp; Calendar</span></button>
-          <button class="nav-item sub" data-page="finops"><span class="nav-ico">💳</span><span data-i18n="nav_finops">FinOps &amp; Billing</span></button>
+          <button class="nav-item sub" data-page="scheduler"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><span data-i18n="nav_scheduler">Scheduler &amp; Calendar</span></button>
+          <button class="nav-item sub" data-page="finops"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></span><span data-i18n="nav_finops">FinOps &amp; Billing</span></button>
         </div>
       </div>
 
@@ -960,23 +1025,23 @@ DASHBOARD_HTML = """<!DOCTYPE html>
           <span data-i18n="grp_admin">Administration</span><span class="nav-chevron">▾</span>
         </button>
         <div class="nav-group-items">
-          <button class="nav-item sub" data-page="clusters"><span class="nav-ico">☸️</span><span data-i18n="nav_clusters">Clusters (Kubeconfig)</span></button>
-          <button class="nav-item sub" data-page="users"><span class="nav-ico">👥</span><span data-i18n="nav_users">Users &amp; Directory</span></button>
-          <button class="nav-item sub" data-page="iam"><span class="nav-ico">🛡️</span><span data-i18n="nav_iam">IAM, Keys &amp; Audit</span></button>
+          <button class="nav-item sub" data-page="clusters"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg></span><span data-i18n="nav_clusters">Clusters (Kubeconfig)</span></button>
+          <button class="nav-item sub" data-page="users"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span data-i18n="nav_users">Users &amp; Directory</span></button>
+          <button class="nav-item sub" data-page="iam"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span data-i18n="nav_iam">IAM, Keys &amp; Audit</span></button>
         </div>
       </div>
     </nav>
 
     <div class="sidebar-footer">
-      <div class="user-box" id="openAccountModalBtn" style="cursor:pointer;padding:6px;border-radius:8px;transition:background .15s;" title="My Account &amp; Change Password">
+      <div class="user-box" id="openAccountModalBtn" style="cursor:pointer;" title="My Account &amp; Change Password">
         <div class="avatar" id="userAvatar">?</div>
         <div class="user-meta">
           <div class="user-name" id="sidebarUserName">Not Signed In</div>
           <div class="user-role" id="sidebarUserRole">Guest (Read-Only)</div>
         </div>
-        <span style="font-size:13px;color:var(--muted);" title="Account Settings">⚙</span>
+        <svg class="ico-sm" style="color:var(--muted);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       </div>
-      <div style="display:flex;gap:6px;margin-top:8px;">
+      <div style="display:flex;gap:6px;margin-top:6px;">
         <button id="sidebarLoginBtn" class="secondary" style="flex:1;padding:5px 8px;font-size:12px;">Sign In</button>
         <button id="sidebarLogoutBtn" class="danger" style="display:none;flex:1;padding:5px 8px;font-size:12px;">Sign Out</button>
       </div>
@@ -989,12 +1054,12 @@ DASHBOARD_HTML = """<!DOCTYPE html>
       <!-- v4.15.0 Persistent Multi-Cluster Switcher Bar (All Admin-Registered Clusters) -->
       <div id="multiClusterBar" class="mc-bar" style="display:none;"></div>
 
-      <!-- ==================== PAGE 1B: OPENROUTER-STYLE MY USAGE, ACTIVITY & UNIFIED LOG CENTER (v4.32.0) ==================== -->
+      <!-- ==================== PAGE 1B: OPENROUTER-STYLE MY USAGE, ACTIVITY & UNIFIED LOG CENTER (v4.33.0) ==================== -->
       <div class="page-view" id="page-activity">
         <div class="page-header">
           <div>
             <h2 data-i18n="hdr_activity">My Usage, Quotas &amp; Activity Logs</h2>
-            <div class="page-sub" id="activitySubtitle">Personal &amp; team GPU/CPU/RAM/Storage consumption, budget gauges, guardrail limits, and live Zero-SSH job logs.</div>
+            <div class="page-sub" id="activitySubtitle">Personal &amp; team GPU/CPU/RAM/Storage consumption, budget gauges, loss curves, and live Zero-SSH job logs.</div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <div class="or-pill-group" id="actScopeGroup">
@@ -1007,48 +1072,48 @@ DASHBOARD_HTML = """<!DOCTYPE html>
               <button type="button" class="or-pill-btn active" data-act-days="14">14D</button>
               <button type="button" class="or-pill-btn" data-act-days="30">30D</button>
             </div>
-            <button type="button" class="secondary" id="actExportCsvBtn">↓ Export CSV</button>
-            <button type="button" class="secondary" id="actRefreshBtn">↻ Refresh</button>
+            <button type="button" class="secondary" id="actExportCsvBtn">Export CSV</button>
+            <button type="button" class="secondary" id="actRefreshBtn">Refresh</button>
           </div>
         </div>
 
-        <!-- Row 1: 5 Fancy OpenRouter KPI Cards with Inline Sparklines & Gradient Gauges -->
+        <!-- Row 1: 5 Commercial KPI Cards with Inline Sparklines & Gauges -->
         <div class="kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(205px,1fr));">
           <div class="kpi-card">
-            <div class="kpi-label"><span>⚡ GPU Compute</span><svg class="or-spark" id="actSparkGpu" viewBox="0 0 64 22"></svg></div>
+            <div class="kpi-label"><span><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>GPU Compute</span><svg class="or-spark" id="actSparkGpu" viewBox="0 0 64 22"></svg></div>
             <div class="kpi-value" id="actKpiGpuHrs">0.0 h</div>
             <div class="kpi-sub" id="actKpiGpuSub">0 active GPUs · 0 allocs</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label"><span>🧠 CPU &amp; RAM Compute</span><svg class="or-spark" id="actSparkCpu" viewBox="0 0 64 22"></svg></div>
+            <div class="kpi-label"><span><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg>CPU &amp; RAM Compute</span><svg class="or-spark" id="actSparkCpu" viewBox="0 0 64 22"></svg></div>
             <div class="kpi-value" id="actKpiCpuHrs">0.0 ch</div>
             <div class="kpi-sub" id="actKpiRamSub">0.0 GiB-h RAM · 0 CPU-only jobs</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label"><span>💾 Storage Usage</span><span class="pill" id="actStoragePctPill">0%</span></div>
+            <div class="kpi-label"><span><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>Storage Usage</span><span class="pill" id="actStoragePctPill">0%</span></div>
             <div class="kpi-value" id="actKpiStorageGib">0 GiB</div>
             <div class="or-gauge-track"><div class="or-gauge-fill" id="actStorageGauge" style="width:0%;"></div></div>
             <div class="kpi-sub" id="actKpiStorageSub">0 volumes · 0 GiB NVMe scratch</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label"><span>💳 Monthly Budget</span><span class="pill ok" id="actBudgetPctPill">0%</span></div>
+            <div class="kpi-label"><span><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>Monthly Budget</span><span class="pill ok" id="actBudgetPctPill">0%</span></div>
             <div class="kpi-value" id="actKpiSpend">0 µC</div>
             <div class="or-gauge-track"><div class="or-gauge-fill ok" id="actBudgetGauge" style="width:0%;"></div></div>
             <div class="kpi-sub" id="actKpiBudgetSub">Limit: Unlimited</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label"><span>🚀 Workloads &amp; Success</span><svg class="or-spark" id="actSparkJobs" viewBox="0 0 64 22"></svg></div>
+            <div class="kpi-label"><span><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Workloads &amp; Success</span><svg class="or-spark" id="actSparkJobs" viewBox="0 0 64 22"></svg></div>
             <div class="kpi-value" id="actKpiJobs">0</div>
             <div class="kpi-sub" id="actKpiJobsSub">0 running · 100% success</div>
           </div>
         </div>
 
-        <!-- Row 2: Interactive Daily Trend (Stacked Bar / Smooth Area) + Multi-Segment Donut Breakdown -->
+        <!-- Row 2: Interactive Daily Trend (Bar / Smooth Area) + Multi-Segment Donut Breakdown -->
         <div class="split-2-1">
           <section class="panel" style="margin-bottom:0;">
             <div class="panel-head">
               <div>
-                <h3>📈 Daily Compute &amp; Consumption Trend</h3>
+                <h3>Daily Compute &amp; Consumption Trend</h3>
                 <div class="panel-desc" id="actTrendDesc">Hover bars or curves for exact daily GPU, CPU, RAM &amp; credit metrics</div>
               </div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
@@ -1059,8 +1124,8 @@ DASHBOARD_HTML = """<!DOCTYPE html>
                   <button type="button" class="or-pill-btn" data-act-metric="spend_microcredits">Spend</button>
                 </div>
                 <div class="or-pill-group" id="actChartTypeGroup">
-                  <button type="button" class="or-pill-btn active" data-act-ctype="bar" title="Gradient Bar Chart">▮ Bar</button>
-                  <button type="button" class="or-pill-btn" data-act-ctype="area" title="Smooth Bezier Area Chart">∿ Area</button>
+                  <button type="button" class="or-pill-btn active" data-act-ctype="bar" title="Bar Chart">Bar</button>
+                  <button type="button" class="or-pill-btn" data-act-ctype="area" title="Smooth Area Chart">Area</button>
                 </div>
               </div>
             </div>
@@ -1072,7 +1137,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
           <section class="panel" style="margin-bottom:0;">
             <div class="panel-head">
               <div>
-                <h3>🍩 Resource Breakdown</h3>
+                <h3>Resource Breakdown</h3>
                 <div class="panel-desc">Distribution across hardware &amp; states</div>
               </div>
               <div class="or-pill-group" id="actDonutModeGroup">
@@ -1090,11 +1155,11 @@ DASHBOARD_HTML = """<!DOCTYPE html>
           </section>
         </div>
 
-        <!-- Row 3: My Active Guardrail & Quota Limits (OpenRouter Self-Service Limits Card) -->
+        <!-- Row 3: My Active Guardrail & Quota Limits -->
         <section class="panel">
           <div class="panel-head">
             <div>
-              <h3>🛡️ My Guardrail &amp; Quota Limits <span class="badge" id="actGuardrailBadge" style="margin-left:6px;">Standard</span></h3>
+              <h3>My Guardrail &amp; Quota Limits <span class="badge" id="actGuardrailBadge" style="margin-left:6px;">Standard</span></h3>
               <div class="panel-desc">Live effective limits enforced across Web UI, REST API &amp; AI Agent MCP calls</div>
             </div>
             <button type="button" class="secondary" id="actRequestQuotaBtn" style="font-size:12px;">+ Request Limit Increase</button>
@@ -1104,12 +1169,12 @@ DASHBOARD_HTML = """<!DOCTYPE html>
           </div>
         </section>
 
-        <!-- Row 4: Unified Jobs & Live Terminal Pod Logs + Activity Timeline -->
+        <!-- Row 4: Unified Jobs, Built-In Loss Curve Tracker & Live Terminal Pod Logs + Activity Timeline -->
         <section class="panel">
           <div class="panel-head">
             <div class="or-pill-group" id="actFeedTabs">
-              <button type="button" class="or-pill-btn active" data-act-tab="jobs">🚀 My Jobs &amp; Live Pod Logs</button>
-              <button type="button" class="or-pill-btn" data-act-tab="timeline">📜 Full Activity Timeline</button>
+              <button type="button" class="or-pill-btn active" data-act-tab="jobs">Jobs, Logs &amp; Loss Curves</button>
+              <button type="button" class="or-pill-btn" data-act-tab="timeline">Full Activity Timeline</button>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
               <input id="actSearchInput" type="text" placeholder="Search job, cluster, SKU, volume…" style="width:220px;" />
@@ -1128,26 +1193,42 @@ DASHBOARD_HTML = """<!DOCTYPE html>
               <tbody id="actJobsBody"><tr><td colspan="5" style="color:var(--muted);">Loading your jobs…</td></tr></tbody>
             </table>
 
-            <!-- Embedded VS Code-Style Terminal Pod Log Viewer -->
+            <!-- Built-In Air-Gapped Training Metrics & Loss Curve Tracker (v4.33.0) -->
+            <div class="loss-card" id="actLossPanel">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+                <div>
+                  <strong style="font-size:13px;" id="actLossTitle">Training Loss Curve Tracker</strong>
+                  <span class="badge" id="actLossSummaryBadge" style="margin-left:6px;">Select a job</span>
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                  <button type="button" class="secondary" id="actLossParseLogsBtn" style="padding:3px 9px;font-size:11.5px;">Parse From Terminal Logs</button>
+                  <button type="button" class="secondary" id="actLossSampleBtn" style="padding:3px 9px;font-size:11.5px;">Plot Sample Curve</button>
+                </div>
+              </div>
+              <div id="actLossAlertBanner" style="display:none;margin-bottom:8px;"></div>
+              <svg id="actLossChartSvg" viewBox="0 0 680 175" style="width:100%;height:175px;display:block;"></svg>
+            </div>
+
+            <!-- Embedded Terminal Pod Log Viewer -->
             <div class="or-terminal" style="margin-top:14px;">
               <div class="or-term-head">
                 <div style="display:flex;align-items:center;gap:6px;min-width:0;">
                   <span class="or-term-dots"><span style="background:#ef4444;"></span><span style="background:#f59e0b;"></span><span style="background:#10b981;"></span></span>
-                  <strong id="actTermTitle" style="color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Terminal Log Viewer — Select any job's "📜 Logs" button above</strong>
+                  <strong id="actTermTitle" style="color:#f4f4f5;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Terminal Log Viewer — Click "Logs" on any job row above</strong>
                 </div>
                 <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-                  <input id="actLogSearch" type="text" placeholder="Filter logs…" style="background:#161b26;border-color:rgba(255,255,255,0.12);color:#e2e8f0;padding:4px 8px;font-size:11.5px;width:140px;" />
-                  <div class="or-pill-group" id="actLogLevelGroup" style="background:#161b26;border-color:rgba(255,255,255,0.1);">
+                  <input id="actLogSearch" type="text" placeholder="Filter logs…" style="background:#18181b;border-color:rgba(255,255,255,0.12);color:#e4e4e7;padding:4px 8px;font-size:11.5px;width:140px;" />
+                  <div class="or-pill-group" id="actLogLevelGroup" style="background:#18181b;border-color:rgba(255,255,255,0.1);">
                     <button type="button" class="or-pill-btn active" data-log-lvl="all" style="padding:3px 7px;font-size:11px;">ALL</button>
                     <button type="button" class="or-pill-btn" data-log-lvl="error" style="padding:3px 7px;font-size:11px;">ERROR</button>
                     <button type="button" class="or-pill-btn" data-log-lvl="warn" style="padding:3px 7px;font-size:11px;">WARN</button>
                   </div>
-                  <button type="button" class="secondary" id="actLogDiagnoseBtn" style="padding:3px 9px;font-size:11px;display:none;">🩺 Auto-Diagnose</button>
-                  <button type="button" class="secondary" id="actLogDownloadBtn" style="padding:3px 9px;font-size:11px;display:none;">↓ .log</button>
+                  <button type="button" class="secondary" id="actLogDiagnoseBtn" style="padding:3px 9px;font-size:11px;display:none;">Auto-Diagnose</button>
+                  <button type="button" class="secondary" id="actLogDownloadBtn" style="padding:3px 9px;font-size:11px;display:none;">Download .log</button>
                 </div>
               </div>
               <div class="or-term-body" id="actTermBody">
-                <div class="or-log-line"><span class="or-log-ln">1</span><span class="or-log-txt" style="color:#64748b;">Ready. Click "📜 Logs" on any job row above to inspect live Kubernetes Pod stdout/stderr or scheduler journal.</span></div>
+                <div class="or-log-line"><span class="or-log-ln">1</span><span class="or-log-txt" style="color:#71717a;">Ready. Click "Logs" on any job row above to inspect live Kubernetes Pod stdout/stderr or scheduler journal.</span></div>
               </div>
             </div>
           </div>
@@ -1169,9 +1250,9 @@ DASHBOARD_HTML = """<!DOCTYPE html>
             <div class="page-sub" id="statusLine">Real-time GPU capacity, ledger accounting, smart allocation &amp; multi-tenant governance.</div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button id="refreshMetricsBtn" class="secondary">↻ Refresh KPIs</button>
-            <button id="sseToggleBtn" class="secondary">● Live SSE</button>
-            <button data-jump="compute">⚡ Auto-Allocate GPU</button>
+            <button id="refreshMetricsBtn" class="secondary">Refresh</button>
+            <button id="sseToggleBtn" class="secondary">Live SSE</button>
+            <button data-jump="compute">Auto-Allocate GPU</button>
           </div>
         </div>
 
@@ -1188,11 +1269,11 @@ DASHBOARD_HTML = """<!DOCTYPE html>
         <!-- v4.7.0 Live Infrastructure Status Strip -->
         <div class="infra-strip" id="ovInfraStrip">
           <div class="infra-pills">
-            <button type="button" class="infra-pill" data-jump="topology">🖥️ Nodes &amp; GPUs: <strong id="ovInfGpus">-</strong></button>
-            <button type="button" class="infra-pill" data-jump="services">💾 Storage Free: <strong id="ovInfStorage">-</strong></button>
-            <button type="button" class="infra-pill" id="ovInfPressurePill" data-jump="services">⚠️ DiskPressure: <strong id="ovInfPressure">-</strong></button>
-            <button type="button" class="infra-pill" data-jump="services">🧩 Active Services: <strong id="ovInfServices">-</strong></button>
-            <button type="button" class="infra-pill" data-jump="topology">🌐 Fabric: <strong id="ovInfNet">-</strong></button>
+            <button type="button" class="infra-pill" data-jump="topology">Nodes &amp; GPUs: <strong id="ovInfGpus">-</strong></button>
+            <button type="button" class="infra-pill" data-jump="services">Storage Free: <strong id="ovInfStorage">-</strong></button>
+            <button type="button" class="infra-pill" id="ovInfPressurePill" data-jump="services">DiskPressure: <strong id="ovInfPressure">-</strong></button>
+            <button type="button" class="infra-pill" data-jump="services">Active Services: <strong id="ovInfServices">-</strong></button>
+            <button type="button" class="infra-pill" data-jump="topology">Fabric: <strong id="ovInfNet">-</strong></button>
           </div>
           <span class="mono" style="font-size:11px;color:var(--muted);" id="ovInfSource">Live K8s Telemetry</span>
         </div>
@@ -1256,13 +1337,13 @@ DASHBOARD_HTML = """<!DOCTYPE html>
               <span class="panel-desc">Jump to daily workflows</span>
             </div>
             <div class="row-form" style="margin-bottom:0;">
-              <button data-jump="clusters">☸️ Register Cluster (Kubeconfig)</button>
-              <button data-jump="connect" class="secondary">🔌 Connect AI Agent (MCP)</button>
-              <button data-jump="telemetry" class="secondary">📈 Live Telemetry Stream</button>
-              <button data-jump="topology" class="secondary">🕸️ Fabric Topology Graph</button>
-              <button data-jump="services" class="secondary">🧩 Services &amp; Storage</button>
-              <button data-jump="compute" class="secondary">⚡ Smart GPU Allocator</button>
-              <button data-jump="users" class="secondary">👥 Manage Users</button>
+              <button data-jump="clusters">Register Cluster</button>
+              <button data-jump="connect" class="secondary">Connect AI Agent (MCP)</button>
+              <button data-jump="workspaces" class="secondary">Launch GPU Workspace</button>
+              <button data-jump="activity" class="secondary">My Usage &amp; Logs</button>
+              <button data-jump="telemetry" class="secondary">Live Telemetry</button>
+              <button data-jump="topology" class="secondary">Fabric Topology</button>
+              <button data-jump="services" class="secondary">Services &amp; Storage</button>
               <a href="/status" target="_blank" style="text-decoration:none;"><button type="button" class="secondary">Public /status ↗</button></a>
             </div>
           </div>
@@ -1287,10 +1368,10 @@ DASHBOARD_HTML = """<!DOCTYPE html>
               <div class="panel-desc" id="ovTopoMeta">Real-time node fabric, GPU slot occupancy, VRAM &amp; thermal health</div>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button id="ovSyncK8sBtn" class="secondary" style="padding:5px 10px;font-size:12px;">☸ Live Cluster</button>
-              <button id="ovLoadDemoBtn" class="secondary" style="padding:5px 10px;font-size:12px;">✦ Demo Sandbox</button>
-              <button data-jump="topology" class="secondary" style="padding:5px 10px;font-size:12px;">🕸️ Fabric Graph</button>
-              <button data-jump="telemetry" style="padding:5px 10px;font-size:12px;">📈 Live Telemetry →</button>
+              <button id="ovSyncK8sBtn" class="secondary" style="padding:5px 10px;font-size:12px;">Sync Live Cluster</button>
+              <button id="ovLoadDemoBtn" class="secondary" style="padding:5px 10px;font-size:12px;">Demo Sandbox</button>
+              <button data-jump="topology" class="secondary" style="padding:5px 10px;font-size:12px;">Fabric Graph</button>
+              <button data-jump="telemetry" style="padding:5px 10px;font-size:12px;">Live Telemetry →</button>
             </div>
           </div>
           <div class="kpi-grid" style="margin-bottom:10px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));">
@@ -1451,24 +1532,52 @@ DASHBOARD_HTML = """<!DOCTYPE html>
           </div>
         </div>
 
-        <section class="panel">
+        <section class="panel" id="liveWorkspacesPanel">
           <div class="panel-head">
-            <h3>Interactive GPU Workspaces</h3>
-            <span class="mono" id="wsCount">0 active</span>
+            <div>
+              <h3>One-Click Live Interactive GPU Workspaces</h3>
+              <div class="panel-desc">Real Kubernetes Pods with auto DRA v1 / legacy GPU allocation, optional Longhorn PVC mount &amp; idle auto-reclaim</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="mono" id="wsCount">0 active</span>
+              <button type="button" id="refreshLiveWsBtn" class="secondary" style="padding:4px 9px;font-size:12px;">Refresh</button>
+            </div>
+          </div>
+          <div class="ws-preset-row" id="wsPresetCards">
+            <button type="button" class="ws-preset-card active" data-ws-preset="jupyterlab">
+              <strong>JupyterLab GPU</strong>
+              <span>PyTorch + CUDA notebook on port 8888</span>
+            </button>
+            <button type="button" class="ws-preset-card" data-ws-preset="vscode">
+              <strong>VS Code Web</strong>
+              <span>Browser IDE + integrated GPU terminal on 8080</span>
+            </button>
+            <button type="button" class="ws-preset-card" data-ws-preset="tensorboard">
+              <strong>TensorBoard</strong>
+              <span>Live training curves from mounted PVC on 6006</span>
+            </button>
           </div>
           <div class="row-form">
             <select id="wsTargetCluster" title="Target Cluster" style="min-width:168px;"><option value="">Active Cluster</option></select>
-            <select id="wsIde"><option value="jupyter">JupyterLab</option><option value="vscode">VS Code Server</option></select>
-            <input id="wsGpus" type="number" value="1" min="1" max="8" style="width:76px;" />
-            <input id="wsIdle" type="number" value="30" min="5" max="1440" style="width:92px;" title="Idle timeout (min)" />
-            <button id="launchWsBtn">Launch Workspace</button>
-            <button id="genIdeConnectBtn" class="secondary">Generate Zero-SSH IDE Profile</button>
-            <span class="mono" style="color:var(--muted);" id="wsActionMsg">Auto-snapshot on idle reclaim</span>
+            <select id="wsIde"><option value="jupyterlab">JupyterLab</option><option value="vscode">VS Code Web</option><option value="tensorboard">TensorBoard</option></select>
+            <input id="wsNameInput" type="text" placeholder="Workspace name (optional)" style="width:170px;" />
+            <input id="wsGpus" type="number" value="1" min="0" max="8" style="width:72px;" title="GPUs (0 = CPU-only)" />
+            <select id="wsVolumeSelect" title="Attach Managed PVC Volume (optional)" style="min-width:160px;"><option value="">No PVC Mount</option></select>
+            <input id="wsIdle" type="number" value="30" min="5" max="1440" style="width:86px;" title="Idle timeout (min)" />
+            <button id="launchLiveWsBtn">Launch Live Pod</button>
+            <button id="previewLiveWsBtn" class="secondary">Preview Manifest</button>
+            <button id="launchWsBtn" class="secondary" style="display:none;">Launch Workspace</button>
+            <button id="genIdeConnectBtn" class="secondary">Zero-SSH IDE Profile</button>
           </div>
+          <div class="mono" style="color:var(--muted);font-size:11.5px;margin-bottom:10px;" id="wsActionMsg">DRA v1 auto-detected per cluster · Guardrail &amp; RBAC enforced</div>
           <table>
-            <thead><tr><th>Workspace ID</th><th>IDE</th><th>GPUs</th><th>State</th><th>Proxy / Snapshot</th><th>Action</th></tr></thead>
-            <tbody id="wsBody"><tr><td colspan="6" style="color:var(--muted);">No workspaces launched yet.</td></tr></tbody>
+            <thead><tr><th>Workspace / Cluster</th><th>Preset</th><th>GPUs / PVC</th><th>Status</th><th>Connect / Port-Forward</th><th>Action</th></tr></thead>
+            <tbody id="wsBody"><tr><td colspan="6" style="color:var(--muted);">No live workspaces launched yet. Select a preset above and click "Launch Live Pod" or "Preview Manifest".</td></tr></tbody>
           </table>
+          <details class="raw-json" id="liveWsManifestBox" style="display:none;">
+            <summary>Generated Kubernetes Deployment + Service + DRA ResourceClaimTemplate Manifest</summary>
+            <div class="logbox" id="liveWsManifestLog"></div>
+          </details>
         </section>
 
         <section class="panel" id="v37FreedomSuite">
@@ -1668,6 +1777,11 @@ DASHBOARD_HTML = """<!DOCTYPE html>
               <option value="preemptible">Preemptible (Spot)</option>
             </select>
             <button id="submitSchedJobBtn">+ Enqueue Scheduler Job</button>
+          </div>
+          <!-- Pre-Submit Cost & Wait-Time Preview Strip (v4.33.0) -->
+          <div class="cost-preview-strip" id="schedCostPreview">
+            <span>Pre-Submit Estimate: <strong id="schedEstCostVal">Calculating…</strong></span>
+            <span id="schedEstMeta">Budget impact &amp; queue wait-time preview</span>
           </div>
           <table>
             <thead><tr><th>Pos / Job</th><th>Priority</th><th>GPUs / Est</th><th>Score / State</th><th>1-Click Actions</th></tr></thead>
@@ -3009,7 +3123,15 @@ let curLang = "en";
 function applyTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
   localStorage.setItem("gp_ui_theme", theme);
-  $("themeToggleBtn").textContent = theme === "dark" ? "☀️ Light" : "🌙 Dark";
+  const btn = $("themeToggleBtn");
+  if (!btn) return;
+  if (theme === "dark") {
+    btn.innerHTML = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+    btn.title = "Switch to Light Mode";
+  } else {
+    btn.innerHTML = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+    btn.title = "Switch to Dark Mode";
+  }
 }
 applyTheme(localStorage.getItem("gp_ui_theme") || "light");
 
@@ -3185,7 +3307,8 @@ function navigateTo(pageId) {
     if (pageId === "services") { loadClusterServicesAndStorage(true); }
     if (pageId === "noc") { loadAlertsTable(true); loadIdleRadarTable(true); }
     if (pageId === "compute") { loadSmartAllocations(true); }
-    if (pageId === "scheduler") { loadCalendarTable(true); loadSchedulerQueue(true); }
+    if (pageId === "workspaces") { loadLiveWorkspaces(true); }
+    if (pageId === "scheduler") { loadCalendarTable(true); loadSchedulerQueue(true); refreshSchedulerCostPreview(); }
     if (pageId === "clusters") { loadRegisteredClusters(true); }
     if (pageId === "users") { loadUsersDirectory(true); loadTeamsAndGuardrails(true); }
     if (pageId === "connect") { loadMcpConnectHub(true); }
@@ -8551,14 +8674,15 @@ function renderActivityTables() {
       ? jobs.map((j) => {
           const stCls = (j.status === "Completed" || j.status === "Running") ? "ok" : (j.status === "Failed" ? "bad" : "warn");
           return `<tr>
-            <td><strong>${esc(j.title)}</strong><div class="mono" style="font-size:10.5px;color:var(--muted);">${esc(j.id)} · ${esc(j.cluster_id)}</div></td>
+            <td><strong>${esc(j.title)}</strong><div class="mono" style="font-size:10.5px;color:var(--muted);max-width:290px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(j.id)} · ${esc(j.cluster_id)}</div></td>
             <td class="mono" style="font-size:11.5px;">${esc(j.detail)}</td>
             <td><span class="pill ${stCls}">${esc(j.status)}</span></td>
             <td class="mono">${esc(j.duration_min)} min</td>
             <td style="white-space:nowrap;">
-              <button type="button" class="secondary" style="padding:3px 8px;font-size:11px;" onclick="inspectActivityJobLogs('${esc(j.id)}','${esc(j.title)}')">📜 Logs</button>
-              <button type="button" class="secondary" style="padding:3px 8px;font-size:11px;" onclick="showActivityJobManifest('${esc(j.id)}')">📋 Manifest</button>
-              <button type="button" class="secondary" style="padding:3px 8px;font-size:11px;" onclick="replayActivityJob('${esc(j.id)}')">↻ Replay</button>
+              <button type="button" class="secondary" style="padding:3px 8px;font-size:11px;" onclick="inspectActivityJobLogs('${esc(j.id)}','${esc(j.title)}')">Logs</button>
+              <button type="button" class="secondary" style="padding:3px 8px;font-size:11px;" onclick="inspectActivityJobLoss('${esc(j.id)}','${esc(j.title)}')">Loss</button>
+              <button type="button" class="secondary" style="padding:3px 8px;font-size:11px;" onclick="showActivityJobManifest('${esc(j.id)}')">Manifest</button>
+              <button type="button" class="secondary" style="padding:3px 8px;font-size:11px;" onclick="replayActivityJob('${esc(j.id)}')">Replay</button>
             </td>
           </tr>`;
         }).join("")
@@ -8568,7 +8692,7 @@ function renderActivityTables() {
   if (tb) {
     tb.innerHTML = items.length
       ? items.map((it) => {
-          const kBadge = it.kind === "job" ? "🚀 Job" : (it.kind === "allocation" ? "⚡ GPU Alloc" : "📦 Volume");
+          const kBadge = it.kind === "job" ? "Job" : (it.kind === "allocation" ? "GPU Alloc" : "Volume");
           const stCls = (it.status === "Completed" || it.status === "Running" || it.status === "Bound" || it.status === "Active" || it.status === "Ready") ? "ok" : (it.status === "Failed" ? "bad" : "warn");
           return `<tr>
             <td class="mono" style="font-size:11px;color:var(--muted);">${esc(String(it.timestamp || "").replace("T", " ").slice(0, 19))}</td>
@@ -8647,7 +8771,7 @@ async function loadMyActivityDashboard(silent = false) {
     renderMiniSparkline("actSparkCpu", ds.map((d) => d.cpu_core_hours), "#0ea5e9");
     renderMiniSparkline("actSparkJobs", ds.map((d) => d.jobs_count), "#10b981");
 
-    if ($("actGuardrailBadge")) $("actGuardrailBadge").textContent = `${gr.badge || "🛡️"} ${gr.name || "Standard"}`;
+    if ($("actGuardrailBadge")) $("actGuardrailBadge").textContent = `${gr.name || "Standard"}`;
     if ($("actGuardrailGrid")) {
       const skus = (gr.allowed_skus || []).length ? gr.allowed_skus.join(", ") : "All GPU SKUs";
       const clss = (gr.allowed_clusters || []).length ? gr.allowed_clusters.join(", ") : "All Clusters";
@@ -8778,6 +8902,260 @@ $("notifBellBtn")?.addEventListener("click", (ev) => {
 $("notifRefreshBtn")?.addEventListener("click", () => loadMyActivityNotifications(false));
 document.addEventListener("click", (ev) => {
   if (!ev.target.closest(".notif-wrap")) $("notifPopover")?.classList.remove("open");
+});
+
+// ==================== v4.33.0 LIVE WORKSPACES, TRAINING LOSS TRACKER & PRE-SUBMIT COST PREVIEW ====================
+let activeLossJobId = null;
+
+function renderLossCurveSvg(data) {
+  const svg = $("actLossChartSvg");
+  if (!svg) return;
+  const pts = (data && data.points) || [];
+  const sum = (data && data.summary) || {};
+  const alerts = (sum && sum.alerts) || (data && data.alerts) || [];
+  const badge = $("actLossSummaryBadge");
+  if (badge) {
+    badge.textContent = pts.length
+      ? `${pts.length} steps · min ${sum.min_loss ?? "-"} · latest ${sum.latest_loss ?? "-"} (${sum.loss_delta_pct != null ? `${sum.loss_delta_pct}%` : "-"})`
+      : "No loss points recorded";
+  }
+  const ab = $("actLossAlertBanner");
+  if (ab) {
+    if (alerts.length) {
+      ab.style.display = "";
+      ab.innerHTML = alerts.map((a) => `<div class="verdict-banner ${a.severity === "critical" ? "deny" : "warn"}" style="margin-bottom:4px;padding:7px 11px;font-size:12px;"><span><strong>${esc(a.code || a.kind || "Alert")}</strong> — ${esc(a.message)}</span></div>`).join("");
+    } else {
+      ab.style.display = "none";
+      ab.innerHTML = "";
+    }
+  }
+  const W = 680, H = 175, padL = 44, padR = 16, padT = 14, padB = 26;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const validTrain = pts.filter((p) => p.loss != null && isFinite(Number(p.loss)));
+  const validEval = pts.filter((p) => p.eval_loss != null && isFinite(Number(p.eval_loss)));
+  if (!validTrain.length && !validEval.length) {
+    svg.innerHTML = `<rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" rx="6" fill="var(--surface)" stroke="var(--border)" />`
+      + `<text x="${W / 2}" y="${H / 2 + 4}" text-anchor="middle" fill="var(--muted)" font-size="12">Click "Loss" on any job row or "Plot Sample Curve" to visualize training &amp; eval loss</text>`;
+    return;
+  }
+  const allSteps = pts.map((p) => Number(p.step || 0));
+  const allVals = validTrain.map((p) => Number(p.loss)).concat(validEval.map((p) => Number(p.eval_loss)));
+  const minS = Math.min(...allSteps), maxS = Math.max(minS + 1, ...allSteps);
+  const minY = Math.max(0, Math.min(...allVals) * 0.9);
+  const maxY = Math.max(minY + 0.1, Math.max(...allVals) * 1.08);
+  const sx = (s) => padL + ((s - minS) / (maxS - minS)) * plotW;
+  const sy = (v) => padT + plotH - ((v - minY) / (maxY - minY)) * plotH;
+
+  const grid = [0, 0.33, 0.66, 1].map((f) => {
+    const y = (padT + plotH * (1 - f)).toFixed(1);
+    const val = (minY + (maxY - minY) * f).toFixed(2);
+    return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--border)" stroke-dasharray="${f === 0 ? "0" : "3 4"}" />`
+      + `<text x="${padL - 7}" y="${Number(y) + 3}" text-anchor="end" fill="var(--muted)" font-size="9.5">${val}</text>`;
+  }).join("");
+  const xLabels = [0, 0.5, 1].map((f) => {
+    const step = Math.round(minS + (maxS - minS) * f);
+    const x = (padL + plotW * f).toFixed(1);
+    return `<text x="${x}" y="${H - 6}" text-anchor="middle" fill="var(--muted)" font-size="9.5">step ${step}</text>`;
+  }).join("");
+
+  let paths = `<defs><linearGradient id="lossGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6366f1" stop-opacity="0.24"/><stop offset="100%" stop-color="#6366f1" stop-opacity="0"/></linearGradient></defs>`;
+  if (validTrain.length) {
+    const tCoords = validTrain.map((p) => `${sx(Number(p.step)).toFixed(1)},${sy(Number(p.loss)).toFixed(1)}`);
+    const areaPts = `${sx(Number(validTrain[0].step)).toFixed(1)},${(padT + plotH).toFixed(1)} ${tCoords.join(" ")} ${sx(Number(validTrain[validTrain.length - 1].step)).toFixed(1)},${(padT + plotH).toFixed(1)}`;
+    paths += `<polygon fill="url(#lossGrad)" points="${areaPts}" />`;
+    paths += `<polyline fill="none" stroke="#6366f1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${tCoords.join(" ")}" />`;
+    paths += validTrain.map((p) => `<circle cx="${sx(Number(p.step)).toFixed(1)}" cy="${sy(Number(p.loss)).toFixed(1)}" r="2.8" fill="#6366f1" />`).join("");
+  }
+  if (validEval.length) {
+    const eCoords = validEval.map((p) => `${sx(Number(p.step)).toFixed(1)},${sy(Number(p.eval_loss)).toFixed(1)}`);
+    paths += `<polyline fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="5 3" stroke-linecap="round" points="${eCoords.join(" ")}" />`;
+  }
+  const legend = `<text x="${W - padR}" y="${padT + 10}" text-anchor="end" fill="var(--muted)" font-size="10">`
+    + `<tspan fill="#6366f1">● train loss</tspan>   <tspan fill="#10b981">● eval loss</tspan></text>`;
+  svg.innerHTML = grid + paths + xLabels + legend;
+}
+
+async function inspectActivityJobLoss(jobId, jobTitle) {
+  const tok = getToken();
+  if (!tok) return;
+  activeLossJobId = jobId;
+  if ($("actLossTitle")) $("actLossTitle").textContent = `Training Loss Curve — ${jobTitle || jobId}`;
+  try {
+    const res = await apiReq("GET", `/api/v1/scheduler/jobs/${encodeURIComponent(jobId)}/metrics`, tok);
+    renderLossCurveSvg(res);
+  } catch (err) {
+    showToast(`Metrics load failed: ${err.message}`, "bad");
+  }
+}
+
+$("actLossParseLogsBtn")?.addEventListener("click", async () => {
+  const tok = getToken();
+  const jid = activeLossJobId || actState.activeLogJobId || (actState.items.find((x) => x.kind === "job") || {}).id;
+  if (!tok || !jid) { showToast("Select a job first to parse training logs.", "warn"); return; }
+  const raw = actState.activeLogRaw || "";
+  if (!raw) { showToast("Load job logs first, then click Parse From Terminal Logs.", "warn"); return; }
+  try {
+    const res = await apiReq("POST", `/api/v1/scheduler/jobs/${encodeURIComponent(jid)}/metrics`, tok, { log_text: raw });
+    showToast(`Parsed ${res.ingested || 0} loss points from logs`, "ok");
+    await inspectActivityJobLoss(jid, jid);
+  } catch (err) {
+    showToast(`Log parse failed: ${err.message}`, "bad");
+  }
+});
+
+$("actLossSampleBtn")?.addEventListener("click", async () => {
+  const tok = getToken();
+  const jid = activeLossJobId || actState.activeLogJobId || (actState.items.find((x) => x.kind === "job") || {}).id || "demo-loss-preview";
+  if (!tok) return;
+  try {
+    await apiReq("POST", `/api/v1/scheduler/jobs/${encodeURIComponent(jid)}/metrics`, tok, {
+      points: [
+        { step: 100, loss: 2.84, eval_loss: 2.91, lr: 0.0002 },
+        { step: 200, loss: 2.21, eval_loss: 2.34, lr: 0.00018 },
+        { step: 300, loss: 1.78, eval_loss: 1.92, lr: 0.00015 },
+        { step: 400, loss: 1.49, eval_loss: 1.66, lr: 0.00012 },
+        { step: 500, loss: 1.24, eval_loss: 1.44, lr: 0.00009 },
+        { step: 600, loss: 1.09, eval_loss: 1.31, lr: 0.00006 },
+      ],
+    });
+    await inspectActivityJobLoss(jid, jid);
+  } catch (err) {
+    showToast(`Sample curve failed: ${err.message}`, "bad");
+  }
+});
+
+// --- One-Click Live Interactive GPU Workspaces (v4.33.0) ---
+function syncWsPresetCards(preset) {
+  if ($("wsIde")) $("wsIde").value = preset;
+  document.querySelectorAll("#wsPresetCards .ws-preset-card").forEach((c) => {
+    c.classList.toggle("active", c.getAttribute("data-ws-preset") === preset);
+  });
+}
+document.querySelectorAll("#wsPresetCards .ws-preset-card").forEach((c) => {
+  c.addEventListener("click", () => syncWsPresetCards(c.getAttribute("data-ws-preset") || "jupyterlab"));
+});
+$("wsIde")?.addEventListener("change", () => syncWsPresetCards($("wsIde").value));
+
+async function loadLiveWorkspaces(silent = true) {
+  const tok = getToken();
+  if (!tok) return;
+  try {
+    const [wsRes, volRes] = await Promise.all([
+      apiReq("GET", "/api/v1/workspaces/live", tok),
+      apiReq("GET", "/api/v1/volumes", tok).catch(() => ({ items: [] })),
+    ]);
+    const volSel = $("wsVolumeSelect");
+    if (volSel) {
+      const cur = volSel.value;
+      const vols = volRes.items || [];
+      volSel.innerHTML = '<option value="">No PVC Mount</option>'
+        + vols.map((v) => `<option value="${esc(v.name || v.id)}">${esc(v.name || v.id)} (${esc(v.size_gib || 0)} GiB)</option>`).join("");
+      if (cur) volSel.value = cur;
+    }
+    const items = wsRes.items || [];
+    const active = items.filter((w) => w.status === "Running" || w.status === "ManifestReady").length;
+    if ($("wsCount")) $("wsCount").textContent = `${active} active / ${items.length} total`;
+    if ($("wsBody")) {
+      $("wsBody").innerHTML = items.length
+        ? items.map((w) => {
+            const stCls = (w.status === "Running" || w.status === "ManifestReady") ? "ok" : (w.status === "Failed" ? "bad" : "warn");
+            const pf = w.kubectl_port_forward || w.proxy_path || "-";
+            return `<tr>
+              <td><strong>${esc(w.name)}</strong><div class="mono" style="font-size:10.5px;color:var(--muted);">${esc(w.id)} · ${esc(w.cluster_id)}</div></td>
+              <td><span class="badge">${esc(w.ide || w.preset)}</span></td>
+              <td class="mono" style="font-size:11.5px;">${esc(w.gpus)} GPU (${esc(w.gpu_allocation_mode)}) ${w.pvc_name ? `· PVC ${esc(w.pvc_name)}` : ""}</td>
+              <td><span class="pill ${stCls}">${esc(w.status)}</span></td>
+              <td class="mono" style="font-size:11px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(pf)}">${esc(pf)}</td>
+              <td style="white-space:nowrap;">
+                <button type="button" class="secondary" style="padding:3px 8px;font-size:11px;" onclick="navigator.clipboard?.writeText('${esc(pf)}');showToast('Copied connect command','ok')">Copy Cmd</button>
+                ${w.status !== "Terminated" ? `<button type="button" class="danger" style="padding:3px 8px;font-size:11px;" onclick="terminateLiveWorkspace('${esc(w.id)}')">Terminate</button>` : ""}
+              </td>
+            </tr>`;
+          }).join("")
+        : '<tr><td colspan="6" style="color:var(--muted);">No live workspaces launched yet. Choose JupyterLab, VS Code Web, or TensorBoard above.</td></tr>';
+    }
+  } catch (err) {
+    if (!silent) showToast(`Workspaces load failed: ${err.message}`, "bad");
+  }
+}
+
+async function launchLiveWorkspace(dryRun) {
+  const tok = getToken();
+  if (!tok) { openLoginModal(); return; }
+  const btn = dryRun ? $("previewLiveWsBtn") : $("launchLiveWsBtn");
+  await withBusyButton(btn, dryRun ? "Generating…" : "Launching…", async () => {
+    const payload = {
+      name: ($("wsNameInput")?.value || "").trim() || undefined,
+      ide: $("wsIde")?.value || "jupyterlab",
+      gpus: Math.max(0, Number($("wsGpus")?.value ?? 1)),
+      idle_timeout_min: Math.max(5, Number($("wsIdle")?.value || 30)),
+      cluster_id: ($("wsTargetCluster")?.value || $("globalClusterSelect")?.value || "").trim() || undefined,
+      volume_name: ($("wsVolumeSelect")?.value || "").trim() || undefined,
+      dry_run: Boolean(dryRun),
+    };
+    try {
+      const res = await apiReq("POST", "/api/v1/workspaces/live", tok, payload);
+      if ($("wsActionMsg")) $("wsActionMsg").textContent = `${res.name} (${res.status}) · Mode: ${res.gpu_allocation_mode} · ${res.kubectl_port_forward || res.proxy_path}`;
+      if ($("liveWsManifestBox") && $("liveWsManifestLog") && res.manifests) {
+        $("liveWsManifestBox").style.display = "";
+        $("liveWsManifestBox").open = Boolean(dryRun);
+        $("liveWsManifestLog").textContent = JSON.stringify(res.manifests, null, 2);
+      }
+      showToast(dryRun ? `Manifest ready for ${res.name} (${res.gpu_allocation_mode})` : `Launched ${res.name} (${res.status})`, "ok");
+      await loadLiveWorkspaces(true);
+    } catch (err) {
+      showToast(`Workspace launch failed: ${err.message}`, "bad");
+    }
+  });
+}
+
+async function terminateLiveWorkspace(wsId) {
+  const tok = getToken();
+  if (!tok) return;
+  try {
+    await apiReq("DELETE", `/api/v1/workspaces/live/${encodeURIComponent(wsId)}?delete_k8s=true`, tok);
+    showToast(`Terminated workspace ${wsId}`, "ok");
+    await loadLiveWorkspaces(true);
+  } catch (err) {
+    showToast(`Terminate failed: ${err.message}`, "bad");
+  }
+}
+
+$("launchLiveWsBtn")?.addEventListener("click", () => launchLiveWorkspace(false));
+$("previewLiveWsBtn")?.addEventListener("click", () => launchLiveWorkspace(true));
+$("refreshLiveWsBtn")?.addEventListener("click", () => loadLiveWorkspaces(false));
+
+// --- Pre-Submit Cost & Wait-Time Preview (v4.33.0) ---
+let costPreviewTimer = null;
+function refreshSchedulerCostPreview() {
+  clearTimeout(costPreviewTimer);
+  costPreviewTimer = setTimeout(async () => {
+    const tok = getToken();
+    const box = $("schedCostPreview");
+    if (!tok || !box) return;
+    const gpus = Math.max(0, Number($("schedJobGpus")?.value ?? 1));
+    const prio = $("schedJobPriority")?.value || "normal";
+    const sku = gpus === 0 ? "CPU-ONLY" : ($("calSku")?.value || $("v3Sku")?.value || "NVIDIA-H100-80GB");
+    const cid = ($("schedJobCluster")?.value || $("globalClusterSelect")?.value || "").trim();
+    try {
+      const qs = new URLSearchParams({ gpus: String(gpus), gpu_sku: sku, estimated_minutes: "60", priority_tier: prio });
+      if (cid) qs.set("cluster_id", cid);
+      const est = await apiReq("GET", `/api/v1/scheduler/estimate-cost?${qs.toString()}`, tok);
+      if ($("schedEstCostVal")) {
+        $("schedEstCostVal").textContent = `${Number(est.estimated_microcredits || 0).toLocaleString()} µC / 1h (${est.gpus} × ${est.gpu_sku})`;
+      }
+      if ($("schedEstMeta")) {
+        const bTxt = est.monthly_budget_microcredits > 0 ? `${est.budget_impact_pct}% of budget` : "Unrestricted budget";
+        const wTxt = `Est. wait: ${est.estimated_wait || "Immediate"}`;
+        $("schedEstMeta").textContent = `${bTxt} · ${wTxt}${est.would_exceed_budget ? " · EXCEEDS MONTHLY BUDGET" : ""}`;
+      }
+      box.className = `cost-preview-strip ${est.would_exceed_budget ? "bad" : (est.budget_impact_pct >= 50 ? "warn" : "")}`;
+    } catch (_e) { /* silent */ }
+  }, 180);
+}
+["schedJobGpus", "schedJobPriority", "schedJobCluster", "calSku"].forEach((id) => {
+  $(id)?.addEventListener("change", refreshSchedulerCostPreview);
+  $(id)?.addEventListener("input", refreshSchedulerCostPreview);
 });
 
 // Boot sequence: load public status, initialize OIDC, and run Auto-Onboarding / Login Gate
