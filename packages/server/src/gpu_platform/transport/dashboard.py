@@ -29,71 +29,95 @@ DASHBOARD_HTML = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' font-weight='700' fill='white'%3EG%3C/text%3E%3C/svg%3E" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' font-weight='800' fill='white'%3EG%3C/text%3E%3C/svg%3E" />
 <title>Kube GPU Cloud Console</title>
 <style>
   :root, [data-theme="light"] {
-    --bg: #f8fafc;
+    --bg: #fafafa;
     --surface: #ffffff;
-    --sidebar: #f1f5f9;
-    --surface-hover: #f1f5f9;
-    --border: #e2e8f0;
-    --border-strong: #cbd5e1;
-    --text: #0f172a;
+    --surface-2: #f4f4f6;
+    --surface2: #f4f4f6;
+    --sidebar: #f5f5f7;
+    --surface-hover: #f1f2f7;
+    --border: rgba(15, 23, 42, 0.08);
+    --border-strong: rgba(15, 23, 42, 0.16);
+    --text: #09090b;
     --muted: #64748b;
-    --accent: #2563eb;
-    --accent-hover: #1d4ed8;
-    --accent-soft: #eff6ff;
-    --ok: #16a34a;
-    --ok-soft: #f0fdf4;
-    --warn: #d97706;
-    --warn-soft: #fffbeb;
-    --bad: #dc2626;
-    --bad-soft: #fef2f2;
-    --code-bg: #f8fafc;
-    --code-text: #1e293b;
-    --shadow: 0 1px 3px rgba(15,23,42,0.06), 0 1px 2px rgba(15,23,42,0.04);
-    --shadow-lg: 0 20px 50px rgba(15,23,42,0.16);
+    --accent: #6366f1;
+    --accent2: #8b5cf6;
+    --primary: #6366f1;
+    --accent-hover: #4f46e5;
+    --accent-soft: rgba(99, 102, 241, 0.10);
+    --grad-accent: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    --grad-ok: linear-gradient(90deg, #10b981 0%, #34d399 100%);
+    --grad-warn: linear-gradient(90deg, #f59e0b 0%, #fbbf24 100%);
+    --grad-bad: linear-gradient(90deg, #ef4444 0%, #f43f5e 100%);
+    --ok: #10b981;
+    --ok-soft: rgba(16, 185, 129, 0.11);
+    --warn: #f59e0b;
+    --warn-soft: rgba(245, 158, 11, 0.12);
+    --bad: #ef4444;
+    --bad-soft: rgba(239, 68, 68, 0.11);
+    --code-bg: #0e1017;
+    --code-text: #e2e8f0;
+    --topbar-bg: rgba(255, 255, 255, 0.82);
+    --ambient: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(99, 102, 241, 0.08), transparent 70%);
+    --shadow: 0 1px 2px rgba(15,23,42,0.04), 0 4px 14px rgba(15,23,42,0.03);
+    --shadow-lg: 0 24px 60px rgba(15,23,42,0.14);
   }
   [data-theme="dark"] {
-    --bg: #0b1120;
-    --surface: #111827;
-    --sidebar: #0f172a;
-    --surface-hover: #1e293b;
-    --border: #1e293b;
-    --border-strong: #334155;
-    --text: #f1f5f9;
+    --bg: #09090b;
+    --surface: #111218;
+    --surface-2: #171923;
+    --surface2: #171923;
+    --sidebar: #0c0d12;
+    --surface-hover: rgba(255, 255, 255, 0.045);
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --text: #f4f4f5;
     --muted: #94a3b8;
-    --accent: #3b82f6;
-    --accent-hover: #2563eb;
-    --accent-soft: rgba(59,130,246,0.16);
-    --ok: #22c55e;
-    --ok-soft: rgba(34,197,94,0.14);
-    --warn: #f59e0b;
-    --warn-soft: rgba(245,158,11,0.15);
-    --bad: #f43f5e;
-    --bad-soft: rgba(244,63,94,0.15);
-    --code-bg: #090e1a;
-    --code-text: #cbd5e1;
-    --shadow: 0 1px 3px rgba(0,0,0,0.35);
-    --shadow-lg: 0 24px 60px rgba(0,0,0,0.65);
+    --accent: #818cf8;
+    --accent2: #a78bfa;
+    --primary: #818cf8;
+    --accent-hover: #6366f1;
+    --accent-soft: rgba(129, 140, 248, 0.15);
+    --grad-accent: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    --grad-ok: linear-gradient(90deg, #10b981 0%, #34d399 100%);
+    --grad-warn: linear-gradient(90deg, #f59e0b 0%, #fbbf24 100%);
+    --grad-bad: linear-gradient(90deg, #f43f5e 0%, #fb7185 100%);
+    --ok: #34d399;
+    --ok-soft: rgba(52, 211, 153, 0.13);
+    --warn: #fbbf24;
+    --warn-soft: rgba(251, 191, 36, 0.14);
+    --bad: #fb7185;
+    --bad-soft: rgba(251, 113, 133, 0.14);
+    --code-bg: #07080d;
+    --code-text: #e2e8f0;
+    --topbar-bg: rgba(12, 13, 18, 0.78);
+    --ambient: radial-gradient(ellipse 75% 40% at 50% -12%, rgba(99, 102, 241, 0.18), transparent 72%);
+    --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 8px 24px rgba(0,0,0,0.28);
+    --shadow-lg: 0 28px 70px rgba(0,0,0,0.72);
   }
 
   * { box-sizing: border-box; }
   html, body { height: 100%; margin: 0; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
     background: var(--bg);
     color: var(--text);
     font-size: 14px;
     line-height: 1.5;
     overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
-  /* --- Top Bar (GCP/Notion slim bar) --- */
+  /* --- Top Bar (OpenRouter Glass Bar) --- */
   .topbar {
     height: 56px;
-    background: var(--surface);
+    background: var(--topbar-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--border);
     display: flex;
     align-items: center;
@@ -104,11 +128,12 @@ DASHBOARD_HTML = """<!DOCTYPE html>
     z-index: 40;
   }
   .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-  .brand { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 15px; letter-spacing: -0.02em; white-space: nowrap; }
+  .brand { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 15px; letter-spacing: -0.025em; white-space: nowrap; }
   .brand-mark {
-    width: 28px; height: 28px; border-radius: 7px;
-    background: var(--accent); color: #fff;
+    width: 30px; height: 30px; border-radius: 9px;
+    background: var(--grad-accent); color: #fff;
     display: grid; place-items: center; font-weight: 800; font-size: 14px;
+    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
     flex-shrink: 0;
   }
   .breadcrumb { color: var(--muted); font-size: 13px; border-left: 1px solid var(--border); padding-left: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -190,10 +215,10 @@ DASHBOARD_HTML = """<!DOCTYPE html>
   .workspace {
     flex: 1; min-width: 0;
     overflow-y: auto;
-    padding: 22px 26px 72px;
-    background: var(--bg);
+    padding: 24px 28px 72px;
+    background: var(--ambient), var(--bg);
   }
-  .workspace-inner { max-width: 1180px; margin: 0 auto; }
+  .workspace-inner { max-width: 1240px; margin: 0 auto; }
   .page-view { display: none; }
   .page-view.active { display: block; animation: fadeIn 0.14s ease; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
@@ -248,21 +273,86 @@ DASHBOARD_HTML = """<!DOCTYPE html>
   .fleet-metric-val { font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; margin-top: 2px; }
   .fleet-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: auto; padding-top: 4px; border-top: 1px dashed var(--border); font-size: 11px; color: var(--muted); }
   .kpi-card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 11px;
-    padding: 14px 16px; box-shadow: var(--shadow); min-width: 0;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 16px 18px; box-shadow: var(--shadow); min-width: 0;
+    position: relative; overflow: hidden;
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
   }
-  .kpi-label { font-size: 12px; font-weight: 500; color: var(--muted); margin-bottom: 4px; }
-  .kpi-value { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
-  .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .kpi-card:hover { transform: translateY(-2px); border-color: rgba(99, 102, 241, 0.35); box-shadow: 0 10px 28px rgba(99, 102, 241, 0.10); }
+  .kpi-label { font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px; letter-spacing: -0.01em; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .kpi-value { font-size: 25px; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 5px; font-variant-numeric: tabular-nums; }
 
   .panel {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-    padding: 18px; margin-bottom: 16px; box-shadow: var(--shadow); overflow-x: auto;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px 20px; margin-bottom: 16px; box-shadow: var(--shadow); overflow-x: auto;
+    transition: border-color 0.16s ease;
   }
-  .panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px; }
-  .panel-head h3 { margin: 0; font-size: 15px; font-weight: 600; }
+  .panel:hover { border-color: var(--border-strong); }
+  .panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .panel-head h3 { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: -0.015em; }
   .panel-desc { font-size: 12px; color: var(--muted); }
   .split-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; }
+  .split-2-1 { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(290px, 1fr); gap: 16px; margin-bottom: 16px; }
+  @media (max-width: 980px) { .split-2-1 { grid-template-columns: 1fr; } }
+
+  /* OpenRouter-Style Fancy Activity Components (v4.32.0) */
+  .or-pill-group { display: inline-flex; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 3px; gap: 2px; }
+  .or-pill-btn { background: transparent; color: var(--muted); border: none; border-radius: 7px; padding: 5px 11px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.14s ease; }
+  .or-pill-btn:hover { color: var(--text); }
+  .or-pill-btn.active { background: var(--surface); color: var(--accent); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .or-gauge-track { height: 7px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); overflow: hidden; margin-top: 8px; }
+  .or-gauge-fill { height: 100%; border-radius: 999px; background: var(--grad-accent); transition: width 0.35s cubic-bezier(.22,1,.36,1); }
+  .or-gauge-fill.ok { background: var(--grad-ok); }
+  .or-gauge-fill.warn { background: var(--grad-warn); }
+  .or-gauge-fill.bad { background: var(--grad-bad); }
+  .or-spark { width: 64px; height: 22px; display: block; flex-shrink: 0; }
+  .or-chart-wrap { position: relative; width: 100%; min-height: 220px; }
+  .or-donut-layout { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .or-donut-legend { flex: 1; min-width: 145px; display: flex; flex-direction: column; gap: 8px; }
+  .or-legend-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; padding: 4px 8px; border-radius: 8px; background: var(--surface-2); }
+  .or-legend-dot { width: 9px; height: 9px; border-radius: 3px; flex-shrink: 0; }
+  .or-limit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 10px; }
+  .or-limit-chip { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+  .or-limit-lbl { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+  .or-limit-val { font-size: 14px; font-weight: 700; margin-top: 3px; font-variant-numeric: tabular-nums; }
+  .or-terminal {
+    background: #090b10; color: #e2e8f0; border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px; overflow: hidden; box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+  }
+  .or-term-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 9px 14px; background: #0f121a; border-bottom: 1px solid rgba(255,255,255,0.08);
+    font-size: 12px;
+  }
+  .or-term-dots { display: inline-flex; gap: 6px; margin-right: 8px; }
+  .or-term-dots span { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .or-term-body {
+    max-height: 310px; overflow: auto; padding: 10px 14px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px; line-height: 1.6;
+  }
+  .or-log-line { display: flex; gap: 12px; padding: 1px 4px; border-radius: 4px; }
+  .or-log-line:hover { background: rgba(255,255,255,0.05); }
+  .or-log-ln { color: #475569; user-select: none; min-width: 28px; text-align: right; flex-shrink: 0; }
+  .or-log-txt { white-space: pre-wrap; word-break: break-word; flex: 1; }
+  .or-log-err { color: #fda4af; background: rgba(244,63,94,0.12); }
+  .or-log-warn { color: #fcd34d; background: rgba(245,158,11,0.10); }
+  .or-log-ok { color: #6ee7b7; }
+  .notif-wrap { position: relative; }
+  .notif-badge {
+    position: absolute; top: -4px; right: -4px; min-width: 17px; height: 17px; padding: 0 4px;
+    border-radius: 999px; background: var(--bad); color: #fff; font-size: 10px; font-weight: 800;
+    display: none; align-items: center; justify-content: center;
+  }
+  .notif-popover {
+    position: absolute; top: 42px; right: 0; width: 340px; max-width: 92vw;
+    background: var(--surface); border: 1px solid var(--border-strong); border-radius: 14px;
+    box-shadow: var(--shadow-lg); padding: 12px; z-index: 95; display: none;
+  }
+  .notif-popover.open { display: block; animation: fadeIn 0.14s ease; }
+  .notif-item { padding: 9px 10px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-2); margin-bottom: 6px; font-size: 12px; cursor: pointer; transition: border-color 0.14s; }
+  .notif-item:hover { border-color: var(--accent); }
 
   .row-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
   input, select, textarea {
@@ -274,18 +364,19 @@ DASHBOARD_HTML = """<!DOCTYPE html>
   input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 
   button {
-    font: inherit; font-size: 13px; font-weight: 600; border-radius: 8px;
-    padding: 7px 13px; cursor: pointer; border: 1px solid transparent;
-    background: var(--accent); color: #fff;
-    transition: background 0.12s, opacity 0.12s, border-color 0.12s;
+    font: inherit; font-size: 13px; font-weight: 600; border-radius: 9px;
+    padding: 7px 14px; cursor: pointer; border: 1px solid transparent;
+    background: var(--grad-accent); color: #fff;
+    box-shadow: 0 2px 10px rgba(99, 102, 241, 0.22);
+    transition: transform 0.12s, box-shadow 0.15s, opacity 0.12s, border-color 0.12s, background 0.12s;
   }
-  button:hover { opacity: 0.92; }
-  button.secondary { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
-  button.secondary:hover { background: var(--surface-hover); }
-  button.ghost { background: transparent; color: var(--muted); border-color: transparent; padding: 6px 8px; }
-  button.ghost:hover { background: var(--surface-hover); color: var(--text); }
-  button.danger { background: var(--bad-soft); color: var(--bad); border-color: rgba(220,38,38,0.3); padding: 4px 9px; font-size: 12px; }
-  button.okbtn { background: var(--ok-soft); color: var(--ok); border-color: rgba(22,163,74,0.35); padding: 4px 9px; font-size: 12px; }
+  button:hover { opacity: 0.94; box-shadow: 0 4px 14px rgba(99, 102, 241, 0.32); }
+  button.secondary { background: var(--surface); color: var(--text); border-color: var(--border-strong); box-shadow: none; }
+  button.secondary:hover { background: var(--surface-hover); box-shadow: none; }
+  button.ghost { background: transparent; color: var(--muted); border-color: transparent; padding: 6px 8px; box-shadow: none; }
+  button.ghost:hover { background: var(--surface-hover); color: var(--text); box-shadow: none; }
+  button.danger { background: var(--bad-soft); color: var(--bad); border-color: rgba(239,68,68,0.3); padding: 4px 9px; font-size: 12px; box-shadow: none; }
+  button.okbtn { background: var(--ok-soft); color: var(--ok); border-color: rgba(16,185,129,0.35); padding: 4px 9px; font-size: 12px; box-shadow: none; }
   .row-form button.okbtn { padding: 7px 13px; font-size: 13px; }
 
   .badge {
@@ -800,6 +891,17 @@ DASHBOARD_HTML = """<!DOCTYPE html>
     <span class="badge" id="sloBadge" style="display:none;">SLO: -</span>
     <span class="badge" id="sseBadge" style="display:none;">SSE: idle</span>
     <span class="badge ok" id="healthBadge">Checking…</span>
+    <div class="notif-wrap">
+      <button id="notifBellBtn" class="secondary" style="padding:5px 9px;font-size:12px;" title="Notifications &amp; Budget/Job Alerts">🔔</button>
+      <span id="notifBadge" class="notif-badge">0</span>
+      <div id="notifPopover" class="notif-popover">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="font-size:13px;">🔔 Notifications &amp; Alerts</strong>
+          <button type="button" id="notifRefreshBtn" class="ghost" style="padding:2px 6px;font-size:11px;">↻</button>
+        </div>
+        <div id="notifList"><div style="color:var(--muted);font-size:12px;">All clear — no active warnings.</div></div>
+      </div>
+    </div>
     <button id="themeToggleBtn" class="secondary" style="padding:5px 9px;font-size:12px;" title="Toggle Light / Dark Theme">🌙 Dark</button>
     <button id="langToggleBtn" class="secondary" style="padding:5px 9px;font-size:12px;">한국어</button>
     <button id="rightDrawerBtn" class="secondary" style="padding:5px 9px;font-size:12px;">Copilot ▸</button>
@@ -815,6 +917,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
     <nav id="leftNav">
       <div class="nav-group" style="padding-bottom:6px;">
         <button class="nav-item active" data-page="overview"><span class="nav-ico">📊</span><span data-i18n="nav_overview">Overview</span></button>
+        <button class="nav-item" data-page="activity"><span class="nav-ico">✨</span><span data-i18n="nav_activity">My Usage &amp; Logs</span><span class="nav-pill" id="navActivityBadge">New</span></button>
         <button class="nav-item" data-page="connect"><span class="nav-ico">🔌</span><span data-i18n="nav_connect">Connect AI Agent (MCP)</span></button>
       </div>
 
@@ -885,6 +988,178 @@ DASHBOARD_HTML = """<!DOCTYPE html>
     <div class="workspace-inner">
       <!-- v4.15.0 Persistent Multi-Cluster Switcher Bar (All Admin-Registered Clusters) -->
       <div id="multiClusterBar" class="mc-bar" style="display:none;"></div>
+
+      <!-- ==================== PAGE 1B: OPENROUTER-STYLE MY USAGE, ACTIVITY & UNIFIED LOG CENTER (v4.32.0) ==================== -->
+      <div class="page-view" id="page-activity">
+        <div class="page-header">
+          <div>
+            <h2 data-i18n="hdr_activity">My Usage, Quotas &amp; Activity Logs</h2>
+            <div class="page-sub" id="activitySubtitle">Personal &amp; team GPU/CPU/RAM/Storage consumption, budget gauges, guardrail limits, and live Zero-SSH job logs.</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <div class="or-pill-group" id="actScopeGroup">
+              <button type="button" class="or-pill-btn active" data-act-scope="me">My Usage</button>
+              <button type="button" class="or-pill-btn" data-act-scope="team">My Team</button>
+              <button type="button" class="or-pill-btn" data-act-scope="all" id="actScopeAllBtn" style="display:none;">All Platform</button>
+            </div>
+            <div class="or-pill-group" id="actDaysGroup">
+              <button type="button" class="or-pill-btn" data-act-days="7">7D</button>
+              <button type="button" class="or-pill-btn active" data-act-days="14">14D</button>
+              <button type="button" class="or-pill-btn" data-act-days="30">30D</button>
+            </div>
+            <button type="button" class="secondary" id="actExportCsvBtn">↓ Export CSV</button>
+            <button type="button" class="secondary" id="actRefreshBtn">↻ Refresh</button>
+          </div>
+        </div>
+
+        <!-- Row 1: 5 Fancy OpenRouter KPI Cards with Inline Sparklines & Gradient Gauges -->
+        <div class="kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(205px,1fr));">
+          <div class="kpi-card">
+            <div class="kpi-label"><span>⚡ GPU Compute</span><svg class="or-spark" id="actSparkGpu" viewBox="0 0 64 22"></svg></div>
+            <div class="kpi-value" id="actKpiGpuHrs">0.0 h</div>
+            <div class="kpi-sub" id="actKpiGpuSub">0 active GPUs · 0 allocs</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><span>🧠 CPU &amp; RAM Compute</span><svg class="or-spark" id="actSparkCpu" viewBox="0 0 64 22"></svg></div>
+            <div class="kpi-value" id="actKpiCpuHrs">0.0 ch</div>
+            <div class="kpi-sub" id="actKpiRamSub">0.0 GiB-h RAM · 0 CPU-only jobs</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><span>💾 Storage Usage</span><span class="pill" id="actStoragePctPill">0%</span></div>
+            <div class="kpi-value" id="actKpiStorageGib">0 GiB</div>
+            <div class="or-gauge-track"><div class="or-gauge-fill" id="actStorageGauge" style="width:0%;"></div></div>
+            <div class="kpi-sub" id="actKpiStorageSub">0 volumes · 0 GiB NVMe scratch</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><span>💳 Monthly Budget</span><span class="pill ok" id="actBudgetPctPill">0%</span></div>
+            <div class="kpi-value" id="actKpiSpend">0 µC</div>
+            <div class="or-gauge-track"><div class="or-gauge-fill ok" id="actBudgetGauge" style="width:0%;"></div></div>
+            <div class="kpi-sub" id="actKpiBudgetSub">Limit: Unlimited</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><span>🚀 Workloads &amp; Success</span><svg class="or-spark" id="actSparkJobs" viewBox="0 0 64 22"></svg></div>
+            <div class="kpi-value" id="actKpiJobs">0</div>
+            <div class="kpi-sub" id="actKpiJobsSub">0 running · 100% success</div>
+          </div>
+        </div>
+
+        <!-- Row 2: Interactive Daily Trend (Stacked Bar / Smooth Area) + Multi-Segment Donut Breakdown -->
+        <div class="split-2-1">
+          <section class="panel" style="margin-bottom:0;">
+            <div class="panel-head">
+              <div>
+                <h3>📈 Daily Compute &amp; Consumption Trend</h3>
+                <div class="panel-desc" id="actTrendDesc">Hover bars or curves for exact daily GPU, CPU, RAM &amp; credit metrics</div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                <div class="or-pill-group" id="actMetricGroup">
+                  <button type="button" class="or-pill-btn active" data-act-metric="gpu_hours">GPU hrs</button>
+                  <button type="button" class="or-pill-btn" data-act-metric="cpu_core_hours">CPU ch</button>
+                  <button type="button" class="or-pill-btn" data-act-metric="jobs_count">Jobs</button>
+                  <button type="button" class="or-pill-btn" data-act-metric="spend_microcredits">Spend</button>
+                </div>
+                <div class="or-pill-group" id="actChartTypeGroup">
+                  <button type="button" class="or-pill-btn active" data-act-ctype="bar" title="Gradient Bar Chart">▮ Bar</button>
+                  <button type="button" class="or-pill-btn" data-act-ctype="area" title="Smooth Bezier Area Chart">∿ Area</button>
+                </div>
+              </div>
+            </div>
+            <div class="or-chart-wrap">
+              <svg id="actMainChartSvg" viewBox="0 0 680 225" style="width:100%;height:225px;display:block;"></svg>
+            </div>
+          </section>
+
+          <section class="panel" style="margin-bottom:0;">
+            <div class="panel-head">
+              <div>
+                <h3>🍩 Resource Breakdown</h3>
+                <div class="panel-desc">Distribution across hardware &amp; states</div>
+              </div>
+              <div class="or-pill-group" id="actDonutModeGroup">
+                <button type="button" class="or-pill-btn active" data-act-donut="sku">SKU</button>
+                <button type="button" class="or-pill-btn" data-act-donut="cluster">Cluster</button>
+                <button type="button" class="or-pill-btn" data-act-donut="state">State</button>
+              </div>
+            </div>
+            <div class="or-donut-layout">
+              <svg id="actDonutSvg" viewBox="0 0 160 160" style="width:152px;height:152px;flex-shrink:0;"></svg>
+              <div class="or-donut-legend" id="actDonutLegend">
+                <div style="color:var(--muted);font-size:12px;">No usage data yet.</div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Row 3: My Active Guardrail & Quota Limits (OpenRouter Self-Service Limits Card) -->
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>🛡️ My Guardrail &amp; Quota Limits <span class="badge" id="actGuardrailBadge" style="margin-left:6px;">Standard</span></h3>
+              <div class="panel-desc">Live effective limits enforced across Web UI, REST API &amp; AI Agent MCP calls</div>
+            </div>
+            <button type="button" class="secondary" id="actRequestQuotaBtn" style="font-size:12px;">+ Request Limit Increase</button>
+          </div>
+          <div class="or-limit-grid" id="actGuardrailGrid">
+            <div class="or-limit-chip"><div class="or-limit-lbl">Max GPUs / Job</div><div class="or-limit-val">-</div></div>
+          </div>
+        </section>
+
+        <!-- Row 4: Unified Jobs & Live Terminal Pod Logs + Activity Timeline -->
+        <section class="panel">
+          <div class="panel-head">
+            <div class="or-pill-group" id="actFeedTabs">
+              <button type="button" class="or-pill-btn active" data-act-tab="jobs">🚀 My Jobs &amp; Live Pod Logs</button>
+              <button type="button" class="or-pill-btn" data-act-tab="timeline">📜 Full Activity Timeline</button>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <input id="actSearchInput" type="text" placeholder="Search job, cluster, SKU, volume…" style="width:220px;" />
+              <select id="actKindFilter" style="width:135px;display:none;">
+                <option value="all">All Events</option>
+                <option value="jobs">Jobs Only</option>
+                <option value="allocations">GPU Allocs</option>
+                <option value="volumes">Volumes</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="actTab-jobs">
+            <table>
+              <thead><tr><th>Job / Cluster</th><th>Compute &amp; Storage</th><th>Status</th><th>Duration</th><th>Actions</th></tr></thead>
+              <tbody id="actJobsBody"><tr><td colspan="5" style="color:var(--muted);">Loading your jobs…</td></tr></tbody>
+            </table>
+
+            <!-- Embedded VS Code-Style Terminal Pod Log Viewer -->
+            <div class="or-terminal" style="margin-top:14px;">
+              <div class="or-term-head">
+                <div style="display:flex;align-items:center;gap:6px;min-width:0;">
+                  <span class="or-term-dots"><span style="background:#ef4444;"></span><span style="background:#f59e0b;"></span><span style="background:#10b981;"></span></span>
+                  <strong id="actTermTitle" style="color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Terminal Log Viewer — Select any job's "📜 Logs" button above</strong>
+                </div>
+                <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                  <input id="actLogSearch" type="text" placeholder="Filter logs…" style="background:#161b26;border-color:rgba(255,255,255,0.12);color:#e2e8f0;padding:4px 8px;font-size:11.5px;width:140px;" />
+                  <div class="or-pill-group" id="actLogLevelGroup" style="background:#161b26;border-color:rgba(255,255,255,0.1);">
+                    <button type="button" class="or-pill-btn active" data-log-lvl="all" style="padding:3px 7px;font-size:11px;">ALL</button>
+                    <button type="button" class="or-pill-btn" data-log-lvl="error" style="padding:3px 7px;font-size:11px;">ERROR</button>
+                    <button type="button" class="or-pill-btn" data-log-lvl="warn" style="padding:3px 7px;font-size:11px;">WARN</button>
+                  </div>
+                  <button type="button" class="secondary" id="actLogDiagnoseBtn" style="padding:3px 9px;font-size:11px;display:none;">🩺 Auto-Diagnose</button>
+                  <button type="button" class="secondary" id="actLogDownloadBtn" style="padding:3px 9px;font-size:11px;display:none;">↓ .log</button>
+                </div>
+              </div>
+              <div class="or-term-body" id="actTermBody">
+                <div class="or-log-line"><span class="or-log-ln">1</span><span class="or-log-txt" style="color:#64748b;">Ready. Click "📜 Logs" on any job row above to inspect live Kubernetes Pod stdout/stderr or scheduler journal.</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="actTab-timeline" style="display:none;">
+            <table>
+              <thead><tr><th>Time (UTC)</th><th>Type</th><th>Resource / Owner</th><th>Cluster</th><th>Detail</th><th>Status</th></tr></thead>
+              <tbody id="actTimelineBody"><tr><td colspan="6" style="color:var(--muted);">Loading activity timeline…</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
 
       <!-- ==================== PAGE 1: OVERVIEW ==================== -->
       <div class="page-view active" id="page-overview">
@@ -2868,6 +3143,7 @@ function setToken(tok) {
 // --- Navigation (Left Sidebar & Breadcrumbs) ---
 const PAGE_TITLES = {
   overview: { en: "Overview", ko: "개요 대시보드" },
+  activity: { en: "My Usage & Logs", ko: "내 사용량 · 쿼터 · 로그" },
   telemetry: { en: "Live Telemetry", ko: "실시간 텔레메트리" },
   topology: { en: "Fabric Topology", ko: "패브릭 토폴로지 구성도" },
   services: { en: "Services & Storage", ko: "클러스터 서비스 · 스토리지" },
@@ -2904,7 +3180,8 @@ function navigateTo(pageId) {
   }
   if (pageId === "topology") markChecklistStep("topo");
   if (getToken()) {
-    if (pageId === "overview") { if (!lastServicesData || !lastStorageData) loadClusterServicesAndStorage(true); }
+    if (pageId === "overview") { if (!lastServicesData || !lastStorageData) loadClusterServicesAndStorage(true); loadMyActivityNotifications(true); }
+    if (pageId === "activity") { loadMyActivityDashboard(false); }
     if (pageId === "services") { loadClusterServicesAndStorage(true); }
     if (pageId === "noc") { loadAlertsTable(true); loadIdleRadarTable(true); }
     if (pageId === "compute") { loadSmartAllocations(true); }
@@ -4490,30 +4767,52 @@ function renderSvgTimeSeries(svgId, points, seriesList, opts = {}) {
   const gridLines = [0, 0.25, 0.5, 0.75, 1.0].map((frac) => {
     const y = (padT + plotH * (1 - frac)).toFixed(1);
     const val = Math.round(maxY * frac);
-    return `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="var(--border)" stroke-width="1" />`
-      + `<text x="${padL - 5}" y="${Number(y) + 3}" text-anchor="end" fill="var(--muted)" font-size="9">${val}${unit}</text>`;
+    return `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="var(--border)" stroke-width="1" stroke-dasharray="${frac === 0 ? "0" : "3 4"}" />`
+      + `<text x="${padL - 6}" y="${Number(y) + 3}" text-anchor="end" fill="var(--muted)" font-size="9">${val}${unit}</text>`;
   }).join("");
 
   const threshLines = (opts.thresholds || []).map((th) => {
     const y = (padT + plotH * (1 - Math.min(1, Math.max(0, th.value / maxY)))).toFixed(1);
-    return `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="${th.color}" stroke-width="1.2" stroke-dasharray="4 3" />`;
+    return `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="${th.color}" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.8" />`;
   }).join("");
 
   const n = points.length;
-  const paths = seriesList.map((s) => {
+  const defsParts = [];
+  const paths = seriesList.map((s, sIdx) => {
     const coords = points.map((pt, i) => {
       const x = n === 1 ? padL + plotW / 2 : padL + (i / (n - 1)) * plotW;
       const rawVal = Number(s.scale ? (pt[s.key] || 0) * s.scale : (pt[s.key] || 0));
       const y = padT + plotH * (1 - Math.min(1, Math.max(0, rawVal / maxY)));
-      return [x.toFixed(1), y.toFixed(1)];
+      return [x, y];
     });
-    const polyPts = coords.map(([x, y]) => `${x},${y}`).join(" ");
-    const areaPts = s.area && coords.length > 1
-      ? `<polygon fill="${s.color}" fill-opacity="0.14" points="${coords[0][0]},${padT+plotH} ${polyPts} ${coords[coords.length-1][0]},${padT+plotH}" />`
-      : "";
+    const smoothPath = (pts) => {
+      if (pts.length === 1) return `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+      let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p0 = pts[Math.max(0, i - 1)];
+        const p1 = pts[i];
+        const p2 = pts[i + 1];
+        const p3 = pts[Math.min(pts.length - 1, i + 2)];
+        const cp1x = p1[0] + (p2[0] - p0[0]) / 6;
+        const cp1y = Math.max(padT, Math.min(padT + plotH, p1[1] + (p2[1] - p0[1]) / 6));
+        const cp2x = p2[0] - (p3[0] - p1[0]) / 6;
+        const cp2y = Math.max(padT, Math.min(padT + plotH, p2[1] - (p3[1] - p1[1]) / 6));
+        d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+      }
+      return d;
+    };
+    const lineD = smoothPath(coords);
+    const gradId = `orGrad_${svgId}_${sIdx}`;
+    let areaPath = "";
+    if (s.area && coords.length > 1) {
+      defsParts.push(`<linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${s.color}" stop-opacity="0.32"/><stop offset="100%" stop-color="${s.color}" stop-opacity="0.01"/></linearGradient>`);
+      areaPath = `<path fill="url(#${gradId})" d="${lineD} L ${coords[coords.length - 1][0].toFixed(1)} ${(padT + plotH).toFixed(1)} L ${coords[0][0].toFixed(1)} ${(padT + plotH).toFixed(1)} Z" />`;
+    }
     const lastPt = coords[coords.length - 1];
-    const endDot = lastPt ? `<circle cx="${lastPt[0]}" cy="${lastPt[1]}" r="3.2" fill="${s.color}" />` : "";
-    return `${areaPts}<polyline fill="none" stroke="${s.color}" stroke-width="2.2" stroke-linejoin="round" points="${polyPts}" />${endDot}`;
+    const endDot = lastPt
+      ? `<circle cx="${lastPt[0].toFixed(1)}" cy="${lastPt[1].toFixed(1)}" r="6" fill="${s.color}" opacity="0.22" /><circle cx="${lastPt[0].toFixed(1)}" cy="${lastPt[1].toFixed(1)}" r="3.2" fill="${s.color}" stroke="var(--surface)" stroke-width="1.3" />`
+      : "";
+    return `${areaPath}<path fill="none" stroke="${s.color}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" d="${lineD}" />${endDot}`;
   }).join("");
 
   const firstTs = String(points[0].ts || "").slice(11, 19);
@@ -4523,7 +4822,8 @@ function renderSvgTimeSeries(svgId, points, seriesList, opts = {}) {
     + `<text x="${(padL + plotW/2).toFixed(1)}" y="${H - 5}" text-anchor="middle" fill="var(--muted)" font-size="9">${esc(midTs)}</text>`
     + `<text x="${W - padR}" y="${H - 5}" text-anchor="end" fill="var(--muted)" font-size="9">${esc(lastTs)}</text>`;
   const crosshair = `<line class="hover-crosshair" x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="3 3" opacity="0" />`;
-  svg.innerHTML = gridLines + threshLines + paths + crosshair + xLabels;
+  const defsXml = defsParts.length ? `<defs>${defsParts.join("")}</defs>` : "";
+  svg.innerHTML = defsXml + gridLines + threshLines + paths + crosshair + xLabels;
 }
 
 function renderMonitoringCharts(points, cluster) {
@@ -7980,6 +8280,504 @@ document.body.addEventListener("click", async (e) => {
   } catch (err) {
     showToast(err.message, "bad");
   }
+});
+
+// =========================================================================
+// v4.32.0 OpenRouter-Style My Usage, Fancy SVG Charts, Terminal Log Viewer & Notifications
+// =========================================================================
+let actState = {
+  scope: "me",
+  days: 14,
+  metric: "gpu_hours",
+  chartType: "bar",
+  donutMode: "sku",
+  tab: "jobs",
+  summary: null,
+  items: [],
+  activeLogJobId: null,
+  activeLogRaw: "",
+  logLevel: "all",
+};
+
+const OR_PALETTE = ["#6366f1", "#8b5cf6", "#10b981", "#0ea5e9", "#f59e0b", "#ec4899", "#14b8a6", "#f43f5e"];
+
+function renderMiniSparkline(svgId, values, color) {
+  const svg = $(svgId);
+  if (!svg) return;
+  const arr = (values || []).map((v) => Number(v || 0));
+  if (!arr.length) { svg.innerHTML = ""; return; }
+  const mx = Math.max(1e-6, ...arr);
+  const W = 64, H = 22, pad = 2;
+  const pts = arr.map((v, i) => {
+    const x = arr.length === 1 ? W / 2 : pad + (i / (arr.length - 1)) * (W - pad * 2);
+    const y = H - pad - (v / mx) * (H - pad * 2);
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  }).join(" ");
+  const gradId = `sp_${svgId}`;
+  svg.innerHTML = `<defs><linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${color}" stop-opacity="0.35"/><stop offset="100%" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>`
+    + `<polygon fill="url(#${gradId})" points="${pad},${H - pad} ${pts} ${W - pad},${H - pad}" />`
+    + `<polyline fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="${pts}" />`;
+}
+
+function renderActivityMainChart() {
+  const svg = $("actMainChartSvg");
+  if (!svg || !actState.summary) return;
+  const series = actState.summary.daily_series || [];
+  const metric = actState.metric;
+  const ctype = actState.chartType;
+  const W = 680, H = 225, padL = 48, padR = 16, padT = 18, padB = 30;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const vals = series.map((d) => Number(d[metric] || 0));
+  const rawMax = Math.max(0, ...vals);
+  const maxY = rawMax > 0 ? rawMax * 1.18 : 1;
+  const unitMap = { gpu_hours: "h", cpu_core_hours: "ch", jobs_count: "", spend_microcredits: "µC" };
+  const colorMap = { gpu_hours: "#6366f1", cpu_core_hours: "#0ea5e9", jobs_count: "#10b981", spend_microcredits: "#8b5cf6" };
+  const unit = unitMap[metric] || "";
+  const col = colorMap[metric] || "#6366f1";
+
+  const grid = [0, 0.25, 0.5, 0.75, 1.0].map((f) => {
+    const y = (padT + plotH * (1 - f)).toFixed(1);
+    const lbl = rawMax > 10 ? Math.round(maxY * f) : (maxY * f).toFixed(1);
+    return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--border)" stroke-width="1" stroke-dasharray="${f === 0 ? "0" : "3 4"}" />`
+      + `<text x="${padL - 8}" y="${Number(y) + 3}" text-anchor="end" fill="var(--muted)" font-size="10">${lbl}${unit}</text>`;
+  }).join("");
+
+  const n = Math.max(1, series.length);
+  const stepX = plotW / n;
+  const xTicks = series.map((d, i) => {
+    const stride = n > 20 ? 5 : (n > 10 ? 2 : 1);
+    if (i % stride !== 0 && i !== n - 1) return "";
+    const cx = padL + stepX * i + stepX / 2;
+    return `<text x="${cx.toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="var(--muted)" font-size="9.5">${esc(String(d.date || "").slice(5))}</text>`;
+  }).join("");
+
+  let bodySvg = "";
+  const defs = `<defs><linearGradient id="actBarGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${col}" stop-opacity="0.95"/><stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.45"/></linearGradient>`
+    + `<linearGradient id="actAreaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${col}" stop-opacity="0.38"/><stop offset="100%" stop-color="${col}" stop-opacity="0.01"/></linearGradient></defs>`;
+
+  if (ctype === "bar") {
+    const barW = Math.max(6, Math.min(30, stepX * 0.62));
+    bodySvg = series.map((d, i) => {
+      const v = Number(d[metric] || 0);
+      const bh = rawMax > 0 ? Math.max(v > 0 ? 4 : 0, (v / maxY) * plotH) : 0;
+      const x = padL + stepX * i + (stepX - barW) / 2;
+      const y = padT + plotH - bh;
+      return `<rect class="act-bar-hit" data-idx="${i}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="5" fill="url(#actBarGrad)" style="cursor:pointer;transition:opacity 0.14s;" />`
+        + `<rect class="act-bar-hit" data-idx="${i}" x="${(padL + stepX * i).toFixed(1)}" y="${padT}" width="${stepX.toFixed(1)}" height="${plotH}" fill="transparent" style="cursor:pointer;" />`;
+    }).join("");
+  } else {
+    const coords = series.map((d, i) => {
+      const x = padL + stepX * i + stepX / 2;
+      const y = padT + plotH - (rawMax > 0 ? (Number(d[metric] || 0) / maxY) * plotH : 0);
+      return [x, y];
+    });
+    let dStr = `M ${coords[0][0].toFixed(1)} ${coords[0][1].toFixed(1)}`;
+    for (let i = 0; i < coords.length - 1; i++) {
+      const p0 = coords[Math.max(0, i - 1)], p1 = coords[i], p2 = coords[i + 1], p3 = coords[Math.min(coords.length - 1, i + 2)];
+      const c1x = p1[0] + (p2[0] - p0[0]) / 6;
+      const c1y = Math.max(padT, Math.min(padT + plotH, p1[1] + (p2[1] - p0[1]) / 6));
+      const c2x = p2[0] - (p3[0] - p1[0]) / 6;
+      const c2y = Math.max(padT, Math.min(padT + plotH, p2[1] - (p3[1] - p1[1]) / 6));
+      dStr += ` C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+    }
+    const areaD = `${dStr} L ${coords[coords.length - 1][0].toFixed(1)} ${(padT + plotH).toFixed(1)} L ${coords[0][0].toFixed(1)} ${(padT + plotH).toFixed(1)} Z`;
+    const dots = coords.map(([x, y], i) => `<circle class="act-bar-hit" data-idx="${i}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="${col}" stroke="var(--surface)" stroke-width="1.5" style="cursor:pointer;" />`).join("");
+    const hitCols = series.map((_, i) => `<rect class="act-bar-hit" data-idx="${i}" x="${(padL + stepX * i).toFixed(1)}" y="${padT}" width="${stepX.toFixed(1)}" height="${plotH}" fill="transparent" style="cursor:pointer;" />`).join("");
+    bodySvg = `<path fill="url(#actAreaGrad)" d="${areaD}" /><path fill="none" stroke="${col}" stroke-width="2.6" stroke-linecap="round" d="${dStr}" />${dots}${hitCols}`;
+  }
+  svg.innerHTML = defs + grid + bodySvg + xTicks;
+  svg.querySelectorAll(".act-bar-hit").forEach((el) => {
+    el.addEventListener("mousemove", (ev) => {
+      const d = series[Number(el.getAttribute("data-idx") || 0)];
+      const tip = $("chartTooltip");
+      if (!d || !tip) return;
+      tip.innerHTML = `<div class="mono" style="color:var(--muted);margin-bottom:4px;font-weight:700;">${esc(d.date)}</div>`
+        + `<div style="display:flex;justify-content:space-between;gap:14px;"><span>⚡ GPU Hours</span><strong>${esc(d.gpu_hours)} h</strong></div>`
+        + `<div style="display:flex;justify-content:space-between;gap:14px;"><span>🧠 CPU Core-Hrs</span><strong>${esc(d.cpu_core_hours)} ch</strong></div>`
+        + `<div style="display:flex;justify-content:space-between;gap:14px;"><span>📦 RAM GiB-Hrs</span><strong>${esc(d.ram_gib_hours)} GiB-h</strong></div>`
+        + `<div style="display:flex;justify-content:space-between;gap:14px;"><span>🚀 Jobs / Allocs</span><strong>${esc(d.jobs_count)} / ${esc(d.allocations_count)}</strong></div>`
+        + `<div style="display:flex;justify-content:space-between;gap:14px;"><span>💳 Est. Spend</span><strong>${Number(d.spend_microcredits || 0).toLocaleString()} µC</strong></div>`;
+      tip.style.display = "block";
+      tip.style.left = Math.min(window.innerWidth - 220, ev.clientX + 14) + "px";
+      tip.style.top = Math.max(12, ev.clientY - 24) + "px";
+    });
+    el.addEventListener("mouseleave", () => { if ($("chartTooltip")) $("chartTooltip").style.display = "none"; });
+  });
+}
+
+function renderActivityDonut() {
+  const svg = $("actDonutSvg");
+  const leg = $("actDonutLegend");
+  if (!svg || !leg || !actState.summary) return;
+  const bd = actState.summary.breakdowns || {};
+  let segs = [];
+  let centerLbl = "GPU hrs";
+  if (actState.donutMode === "sku") {
+    segs = (bd.by_gpu_sku || []).map((x) => ({ label: x.label, value: Number(x.value || 0) }));
+    centerLbl = "GPU hrs";
+  } else if (actState.donutMode === "cluster") {
+    segs = (bd.by_cluster || []).map((x) => ({ label: x.label, value: Number(x.gpu_hours || x.jobs || 0) }));
+    centerLbl = "By Cluster";
+  } else {
+    segs = (bd.by_job_state || []).map((x) => ({ label: x.label, value: Number(x.value || 0) }));
+    centerLbl = "Jobs";
+  }
+  const total = segs.reduce((a, b) => a + b.value, 0);
+  const cx = 80, cy = 80, r = 58, circ = 2 * Math.PI * r;
+  if (!segs.length || total <= 0) {
+    svg.innerHTML = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--border)" stroke-width="16" />`
+      + `<text x="${cx}" y="${cy - 2}" text-anchor="middle" fill="var(--text)" font-size="18" font-weight="800">0</text>`
+      + `<text x="${cx}" y="${cy + 15}" text-anchor="middle" fill="var(--muted)" font-size="10">${esc(centerLbl)}</text>`;
+    leg.innerHTML = '<div style="color:var(--muted);font-size:12px;">No recorded compute activity in this scope yet.</div>';
+    return;
+  }
+  let offset = 0;
+  const arcs = segs.slice(0, 6).map((s, idx) => {
+    const frac = s.value / total;
+    const dash = Math.max(2, frac * circ - 2);
+    const col = OR_PALETTE[idx % OR_PALETTE.length];
+    const arc = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${col}" stroke-width="16" stroke-dasharray="${dash.toFixed(2)} ${(circ - dash).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 ${cx} ${cy})" stroke-linecap="butt" />`;
+    offset += frac * circ;
+    return arc;
+  }).join("");
+  const centerVal = total >= 100 ? Math.round(total) : Number(total.toFixed(1));
+  svg.innerHTML = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--surface-2)" stroke-width="16" />${arcs}`
+    + `<text x="${cx}" y="${cy - 2}" text-anchor="middle" fill="var(--text)" font-size="19" font-weight="800">${centerVal}</text>`
+    + `<text x="${cx}" y="${cy + 15}" text-anchor="middle" fill="var(--muted)" font-size="10">${esc(centerLbl)}</text>`;
+
+  leg.innerHTML = segs.slice(0, 6).map((s, idx) => {
+    const pct = Math.round((s.value / total) * 100);
+    const col = OR_PALETTE[idx % OR_PALETTE.length];
+    return `<div class="or-legend-row"><span style="display:flex;align-items:center;gap:6px;min-width:0;"><span class="or-legend-dot" style="background:${col};"></span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(s.label)}">${esc(s.label)}</span></span><strong class="mono">${pct}%</strong></div>`;
+  }).join("");
+}
+
+function renderActivityNotifications(notifs) {
+  const list = notifs || [];
+  const badge = $("notifBadge");
+  if (badge) {
+    badge.textContent = String(list.length);
+    badge.style.display = list.length > 0 ? "inline-flex" : "none";
+  }
+  const box = $("notifList");
+  if (!box) return;
+  if (!list.length) {
+    box.innerHTML = '<div style="color:var(--ok);font-size:12px;padding:6px 4px;">✓ All clear — no failed jobs or quota warnings.</div>';
+    return;
+  }
+  box.innerHTML = list.map((n) => {
+    const icon = n.severity === "critical" ? "🔴" : "🟡";
+    return `<div class="notif-item" onclick="$('notifPopover')?.classList.remove('open');navigateTo('${esc(n.target_page || "activity")}')">${icon} <strong>${esc(n.title)}</strong></div>`;
+  }).join("");
+}
+
+function renderTerminalLogs() {
+  const body = $("actTermBody");
+  if (!body) return;
+  const raw = actState.activeLogRaw || "";
+  if (!raw) return;
+  const q = ($("actLogSearch")?.value || "").trim().toLowerCase();
+  const lvl = actState.logLevel || "all";
+  const lines = raw.replace(/\\r/g, "").split("\\n");
+  const filtered = [];
+  lines.forEach((ln, idx) => {
+    const low = ln.toLowerCase();
+    const isErr = /error|exception|traceback|oom|cuda|failed|fatal|killed/.test(low);
+    const isWarn = !isErr && /warn|preempt|retry|timeout|pending/.test(low);
+    if (lvl === "error" && !isErr) return;
+    if (lvl === "warn" && !isWarn && !isErr) return;
+    if (q && !low.includes(q)) return;
+    const cls = isErr ? "or-log-err" : (isWarn ? "or-log-warn" : (/succeeded|completed|ready|pass|ok/.test(low) ? "or-log-ok" : ""));
+    filtered.push(`<div class="or-log-line ${cls}"><span class="or-log-ln">${idx + 1}</span><span class="or-log-txt">${esc(ln)}</span></div>`);
+  });
+  body.innerHTML = filtered.length
+    ? filtered.join("")
+    : '<div class="or-log-line"><span class="or-log-ln">-</span><span class="or-log-txt" style="color:#64748b;">No log lines match current filter.</span></div>';
+}
+
+async function inspectActivityJobLogs(jobId, jobTitle) {
+  const tok = getToken();
+  if (!tok) return;
+  actState.activeLogJobId = jobId;
+  if ($("actTermTitle")) $("actTermTitle").textContent = `Loading logs for ${jobTitle || jobId}…`;
+  try {
+    const res = await apiReq("GET", `/api/v1/my/jobs/${encodeURIComponent(jobId)}/pod-logs?tail_lines=300`, tok);
+    actState.activeLogRaw = res.logs || "[empty]";
+    if ($("actTermTitle")) {
+      $("actTermTitle").textContent = `${jobTitle || jobId} · ${res.pod_name ? `${res.namespace}/${res.pod_name}` : res.source} (${res.cluster_id || "-"})`;
+    }
+    if ($("actLogDownloadBtn")) $("actLogDownloadBtn").style.display = "";
+    if ($("actLogDiagnoseBtn")) $("actLogDiagnoseBtn").style.display = "";
+    renderTerminalLogs();
+  } catch (err) {
+    actState.activeLogRaw = `[error] ${err.message}`;
+    renderTerminalLogs();
+  }
+}
+
+async function showActivityJobManifest(jobId) {
+  const tok = getToken();
+  if (!tok) return;
+  try {
+    const res = await apiReq("GET", `/api/v1/scheduler/jobs/${encodeURIComponent(jobId)}/k8s-manifest`, tok);
+    actState.activeLogJobId = jobId;
+    actState.activeLogRaw = JSON.stringify(res, null, 2);
+    if ($("actTermTitle")) $("actTermTitle").textContent = `K8s Manifest (${res.gpu_allocation_mode || "auto"}) — ${jobId}`;
+    if ($("actLogDownloadBtn")) $("actLogDownloadBtn").style.display = "";
+    renderTerminalLogs();
+  } catch (err) {
+    showToast(`Manifest load failed: ${err.message}`, "bad");
+  }
+}
+
+async function replayActivityJob(jobId) {
+  const tok = getToken();
+  if (!tok) return;
+  try {
+    const res = await apiReq("POST", `/api/v1/scheduler/jobs/${encodeURIComponent(jobId)}/replay`, tok, {});
+    showToast(`Replayed job as ${res.id || res.name || "new job"}`, "ok");
+    await loadMyActivityDashboard(true);
+  } catch (err) {
+    showToast(`Replay failed: ${err.message}`, "bad");
+  }
+}
+
+function renderActivityTables() {
+  const items = actState.items || [];
+  const jobs = items.filter((x) => x.kind === "job");
+  const jb = $("actJobsBody");
+  if (jb) {
+    jb.innerHTML = jobs.length
+      ? jobs.map((j) => {
+          const stCls = (j.status === "Completed" || j.status === "Running") ? "ok" : (j.status === "Failed" ? "bad" : "warn");
+          return `<tr>
+            <td><strong>${esc(j.title)}</strong><div class="mono" style="font-size:10.5px;color:var(--muted);">${esc(j.id)} · ${esc(j.cluster_id)}</div></td>
+            <td class="mono" style="font-size:11.5px;">${esc(j.detail)}</td>
+            <td><span class="pill ${stCls}">${esc(j.status)}</span></td>
+            <td class="mono">${esc(j.duration_min)} min</td>
+            <td style="white-space:nowrap;">
+              <button type="button" class="secondary" style="padding:3px 8px;font-size:11px;" onclick="inspectActivityJobLogs('${esc(j.id)}','${esc(j.title)}')">📜 Logs</button>
+              <button type="button" class="secondary" style="padding:3px 8px;font-size:11px;" onclick="showActivityJobManifest('${esc(j.id)}')">📋 Manifest</button>
+              <button type="button" class="secondary" style="padding:3px 8px;font-size:11px;" onclick="replayActivityJob('${esc(j.id)}')">↻ Replay</button>
+            </td>
+          </tr>`;
+        }).join("")
+      : '<tr><td colspan="5" style="color:var(--muted);">No jobs in this scope yet. Submit a job in Scheduler or Smart GPU Allocator to see live metrics &amp; logs here.</td></tr>';
+  }
+  const tb = $("actTimelineBody");
+  if (tb) {
+    tb.innerHTML = items.length
+      ? items.map((it) => {
+          const kBadge = it.kind === "job" ? "🚀 Job" : (it.kind === "allocation" ? "⚡ GPU Alloc" : "📦 Volume");
+          const stCls = (it.status === "Completed" || it.status === "Running" || it.status === "Bound" || it.status === "Active" || it.status === "Ready") ? "ok" : (it.status === "Failed" ? "bad" : "warn");
+          return `<tr>
+            <td class="mono" style="font-size:11px;color:var(--muted);">${esc(String(it.timestamp || "").replace("T", " ").slice(0, 19))}</td>
+            <td><span class="badge">${kBadge}</span></td>
+            <td><strong>${esc(it.title)}</strong><div class="mono" style="font-size:10.5px;color:var(--muted);">${esc(it.owner)} · ${esc(it.team_id)}</div></td>
+            <td class="mono">${esc(it.cluster_id)}</td>
+            <td class="mono" style="font-size:11.5px;">${esc(it.detail)}</td>
+            <td><span class="pill ${stCls}">${esc(it.status)}</span></td>
+          </tr>`;
+        }).join("")
+      : '<tr><td colspan="6" style="color:var(--muted);">No activity events recorded yet.</td></tr>';
+  }
+}
+
+async function loadMyActivityNotifications(silent = true) {
+  const tok = getToken();
+  if (!tok) return;
+  try {
+    const res = await apiReq("GET", "/api/v1/my/usage-summary?days=7&scope=me", tok);
+    renderActivityNotifications(res.notifications || []);
+  } catch (_e) { /* silent */ }
+}
+
+async function loadMyActivityDashboard(silent = false) {
+  const tok = getToken();
+  if (!tok) return;
+  try {
+    const cq = getSelectedClusterParam("&");
+    const qStr = ($("actSearchInput")?.value || "").trim();
+    const kVal = $("actKindFilter")?.value || "all";
+    const [sum, feed] = await Promise.all([
+      apiReq("GET", `/api/v1/my/usage-summary?days=${actState.days}&scope=${encodeURIComponent(actState.scope)}${cq}`, tok),
+      apiReq("GET", `/api/v1/my/activity-log?limit=120&scope=${encodeURIComponent(actState.scope)}&kind=${encodeURIComponent(kVal)}${qStr ? `&q=${encodeURIComponent(qStr)}` : ""}`, tok),
+    ]);
+    actState.summary = sum;
+    actState.items = feed.items || [];
+    if ($("actScopeAllBtn")) $("actScopeAllBtn").style.display = sum.is_admin ? "" : "none";
+
+    const k = sum.kpis || {};
+    const gr = sum.guardrail || {};
+    if ($("actKpiGpuHrs")) $("actKpiGpuHrs").textContent = `${Number(k.gpu_hours || 0).toFixed(1)} h`;
+    if ($("actKpiGpuSub")) $("actKpiGpuSub").textContent = `${k.active_gpus || 0} active GPUs · ${k.total_allocations || 0} smart allocs`;
+    if ($("actKpiCpuHrs")) $("actKpiCpuHrs").textContent = `${Number(k.cpu_core_hours || 0).toFixed(1)} ch`;
+    if ($("actKpiRamSub")) $("actKpiRamSub").textContent = `${Number(k.ram_gib_hours || 0).toFixed(1)} GiB-h RAM · ${k.cpu_only_jobs || 0} CPU-only jobs`;
+
+    const stUsed = Number(k.persistent_storage_gib || 0);
+    const stCap = Number(gr.max_persistent_storage_gib || 0);
+    const stPct = stCap > 0 ? Math.min(100, Math.round((stUsed / stCap) * 100)) : 0;
+    if ($("actKpiStorageGib")) $("actKpiStorageGib").textContent = `${stUsed} GiB`;
+    if ($("actStoragePctPill")) $("actStoragePctPill").textContent = stCap > 0 ? `${stPct}% of ${stCap}G` : "Unlimited";
+    if ($("actStorageGauge")) {
+      $("actStorageGauge").style.width = `${stCap > 0 ? stPct : Math.min(100, stUsed > 0 ? 25 : 0)}%`;
+      $("actStorageGauge").className = `or-gauge-fill ${stPct >= 90 ? "bad" : (stPct >= 75 ? "warn" : "")}`;
+    }
+    if ($("actKpiStorageSub")) $("actKpiStorageSub").textContent = `${k.volume_count || 0} volumes (${k.snapshot_count || 0} snaps) · ${k.ephemeral_storage_gib_requested || 0} GiB NVMe`;
+
+    const sp = Number(k.monthly_spend_microcredits || 0);
+    const cap = Number(k.monthly_budget_microcredits || 0);
+    const bp = Number(k.budget_used_pct || 0);
+    if ($("actKpiSpend")) $("actKpiSpend").textContent = `${sp.toLocaleString()} µC`;
+    if ($("actBudgetPctPill")) {
+      $("actBudgetPctPill").textContent = cap > 0 ? `${bp}%` : "No Cap";
+      $("actBudgetPctPill").className = `pill ${bp >= 95 ? "bad" : (bp >= 80 ? "warn" : "ok")}`;
+    }
+    if ($("actBudgetGauge")) {
+      $("actBudgetGauge").style.width = `${cap > 0 ? bp : (sp > 0 ? 18 : 0)}%`;
+      $("actBudgetGauge").className = `or-gauge-fill ${bp >= 95 ? "bad" : (bp >= 80 ? "warn" : "ok")}`;
+    }
+    if ($("actKpiBudgetSub")) $("actKpiBudgetSub").textContent = cap > 0 ? `Limit: ${cap.toLocaleString()} µC (${Math.max(0, cap - sp).toLocaleString()} left)` : "Limit: Unrestricted";
+
+    if ($("actKpiJobs")) $("actKpiJobs").textContent = String(k.total_jobs || 0);
+    if ($("actKpiJobsSub")) $("actKpiJobsSub").textContent = `${k.running_jobs || 0} running · ${k.completed_jobs || 0} ok · ${k.success_rate_pct ?? 100}% success`;
+
+    const ds = sum.daily_series || [];
+    renderMiniSparkline("actSparkGpu", ds.map((d) => d.gpu_hours), "#6366f1");
+    renderMiniSparkline("actSparkCpu", ds.map((d) => d.cpu_core_hours), "#0ea5e9");
+    renderMiniSparkline("actSparkJobs", ds.map((d) => d.jobs_count), "#10b981");
+
+    if ($("actGuardrailBadge")) $("actGuardrailBadge").textContent = `${gr.badge || "🛡️"} ${gr.name || "Standard"}`;
+    if ($("actGuardrailGrid")) {
+      const skus = (gr.allowed_skus || []).length ? gr.allowed_skus.join(", ") : "All GPU SKUs";
+      const clss = (gr.allowed_clusters || []).length ? gr.allowed_clusters.join(", ") : "All Clusters";
+      const blkd = (gr.blocked_mcp_tools || []).length ? `${gr.blocked_mcp_tools.length} restricted` : "None";
+      $("actGuardrailGrid").innerHTML = [
+        ["Max GPUs / Job", gr.max_gpus_per_job ? `${gr.max_gpus_per_job} GPUs` : "Unlimited"],
+        ["Max Concurrent GPUs", gr.max_concurrent_gpus ? `${gr.max_concurrent_gpus} GPUs` : "Unlimited"],
+        ["User / Team PVC Cap", `${gr.max_persistent_storage_gib || "∞"} / ${gr.max_team_persistent_storage_gib || "∞"} GiB`],
+        ["Ephemeral NVMe / Job", gr.max_ephemeral_storage_gib ? `${gr.max_ephemeral_storage_gib} GiB` : "Unlimited"],
+        ["Allowed GPU SKUs", skus],
+        ["Allowed Clusters", clss],
+        ["Blocked MCP Tools", blkd],
+      ].map(([l, v]) => `<div class="or-limit-chip"><div class="or-limit-lbl">${esc(l)}</div><div class="or-limit-val" title="${esc(v)}" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(v)}</div></div>`).join("");
+    }
+
+    renderActivityMainChart();
+    renderActivityDonut();
+    renderActivityTables();
+    renderActivityNotifications(sum.notifications || []);
+  } catch (err) {
+    if (!silent) showToast(`Usage load error: ${err.message}`, "bad");
+  }
+}
+
+document.querySelectorAll("#actScopeGroup .or-pill-btn").forEach((b) => b.addEventListener("click", () => {
+  actState.scope = b.getAttribute("data-act-scope") || "me";
+  document.querySelectorAll("#actScopeGroup .or-pill-btn").forEach((x) => x.classList.toggle("active", x === b));
+  loadMyActivityDashboard(false);
+}));
+document.querySelectorAll("#actDaysGroup .or-pill-btn").forEach((b) => b.addEventListener("click", () => {
+  actState.days = Number(b.getAttribute("data-act-days") || 14);
+  document.querySelectorAll("#actDaysGroup .or-pill-btn").forEach((x) => x.classList.toggle("active", x === b));
+  loadMyActivityDashboard(false);
+}));
+document.querySelectorAll("#actMetricGroup .or-pill-btn").forEach((b) => b.addEventListener("click", () => {
+  actState.metric = b.getAttribute("data-act-metric") || "gpu_hours";
+  document.querySelectorAll("#actMetricGroup .or-pill-btn").forEach((x) => x.classList.toggle("active", x === b));
+  renderActivityMainChart();
+}));
+document.querySelectorAll("#actChartTypeGroup .or-pill-btn").forEach((b) => b.addEventListener("click", () => {
+  actState.chartType = b.getAttribute("data-act-ctype") || "bar";
+  document.querySelectorAll("#actChartTypeGroup .or-pill-btn").forEach((x) => x.classList.toggle("active", x === b));
+  renderActivityMainChart();
+}));
+document.querySelectorAll("#actDonutModeGroup .or-pill-btn").forEach((b) => b.addEventListener("click", () => {
+  actState.donutMode = b.getAttribute("data-act-donut") || "sku";
+  document.querySelectorAll("#actDonutModeGroup .or-pill-btn").forEach((x) => x.classList.toggle("active", x === b));
+  renderActivityDonut();
+}));
+document.querySelectorAll("#actFeedTabs .or-pill-btn").forEach((b) => b.addEventListener("click", () => {
+  const tab = b.getAttribute("data-act-tab") || "jobs";
+  actState.tab = tab;
+  document.querySelectorAll("#actFeedTabs .or-pill-btn").forEach((x) => x.classList.toggle("active", x === b));
+  if ($("actTab-jobs")) $("actTab-jobs").style.display = tab === "jobs" ? "" : "none";
+  if ($("actTab-timeline")) $("actTab-timeline").style.display = tab === "timeline" ? "" : "none";
+  if ($("actKindFilter")) $("actKindFilter").style.display = tab === "timeline" ? "" : "none";
+}));
+document.querySelectorAll("#actLogLevelGroup .or-pill-btn").forEach((b) => b.addEventListener("click", () => {
+  actState.logLevel = b.getAttribute("data-log-lvl") || "all";
+  document.querySelectorAll("#actLogLevelGroup .or-pill-btn").forEach((x) => x.classList.toggle("active", x === b));
+  renderTerminalLogs();
+}));
+$("actLogSearch")?.addEventListener("input", renderTerminalLogs);
+$("actSearchInput")?.addEventListener("input", () => loadMyActivityDashboard(true));
+$("actKindFilter")?.addEventListener("change", () => loadMyActivityDashboard(true));
+$("actRefreshBtn")?.addEventListener("click", () => loadMyActivityDashboard(false));
+$("actExportCsvBtn")?.addEventListener("click", async () => {
+  const tok = getToken();
+  if (!tok) return;
+  try {
+    const res = await fetch(`/api/v1/my/activity-log?fmt=csv&limit=500&scope=${encodeURIComponent(actState.scope)}`, { headers: { Authorization: "Bearer " + tok } });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const blob = await res.blob();
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `kube-gpu-cloud-activity-${actState.scope}.csv`;
+    a.click();
+    showToast("Exported activity CSV!", "ok");
+  } catch (err) {
+    showToast(`CSV export failed: ${err.message}`, "bad");
+  }
+});
+$("actLogDownloadBtn")?.addEventListener("click", () => {
+  if (!actState.activeLogRaw) return;
+  const blob = new Blob([actState.activeLogRaw], { type: "text/plain;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${actState.activeLogJobId || "job"}.log`;
+  a.click();
+});
+$("actLogDiagnoseBtn")?.addEventListener("click", async () => {
+  const tok = getToken();
+  if (!tok || !actState.activeLogJobId) return;
+  try {
+    const res = await apiReq("POST", "/api/v1/diagnostics/analyze-failure", tok, {
+      job_id: actState.activeLogJobId,
+      exit_code: 1,
+      log_lines: (actState.activeLogRaw || "").split("\\n").slice(-80),
+    });
+    const diag = res.root_cause || res.category || JSON.stringify(res);
+    showToast(`Diagnoser: ${diag}`, "ok");
+    actState.activeLogRaw += `\\n\\n--- AUTO-DIAGNOSIS ---\\n${JSON.stringify(res, null, 2)}`;
+    renderTerminalLogs();
+  } catch (err) {
+    showToast(`Diagnose failed: ${err.message}`, "bad");
+  }
+});
+$("actRequestQuotaBtn")?.addEventListener("click", async () => {
+  const tok = getToken();
+  if (!tok) { openLoginModal(); return; }
+  const reason = prompt("Describe the GPU / Storage / Budget quota increase you need:", "Need +4 GPUs and +500 GiB persistent storage for model training");
+  if (!reason) return;
+  try {
+    await apiReq("POST", "/api/v1/quota-requests", tok, { resource: "gpu_and_storage", requested_delta: 4, reason });
+    showToast("Quota increase request submitted to platform admins!", "ok");
+  } catch (err) {
+    showToast(`Quota request failed: ${err.message}`, "bad");
+  }
+});
+$("notifBellBtn")?.addEventListener("click", (ev) => {
+  ev.stopPropagation();
+  const pop = $("notifPopover");
+  if (!pop) return;
+  const open = !pop.classList.contains("open");
+  pop.classList.toggle("open", open);
+  if (open) loadMyActivityNotifications(true);
+});
+$("notifRefreshBtn")?.addEventListener("click", () => loadMyActivityNotifications(false));
+document.addEventListener("click", (ev) => {
+  if (!ev.target.closest(".notif-wrap")) $("notifPopover")?.classList.remove("open");
 });
 
 // Boot sequence: load public status, initialize OIDC, and run Auto-Onboarding / Login Gate

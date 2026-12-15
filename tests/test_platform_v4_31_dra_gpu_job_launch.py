@@ -65,7 +65,7 @@ def test_v431_rest_mcp_dra_manifest_and_version(h) -> None:
     init_platform_extensions(h.dsn)
     app = create_app(h.service, h.db.run, "test-secret-v431-dra-gpu-launch-32ch!", profile="local")
     client = TestClient(app)
-    assert client.get("/version").json()["version"] == "4.31.0"
+    assert client.get("/version").json()["version"] == "4.32.0"
 
     r_boot = client.post(
         "/api/v1/auth/bootstrap-admin",

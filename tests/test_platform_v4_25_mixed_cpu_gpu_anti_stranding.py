@@ -288,7 +288,7 @@ def test_v425_end_to_end_mixed_dispatch_reclaim_scorecard_and_mcp_gpus_zero(h) -
     init_platform_extensions(h.dsn)
     app = create_app(h.service, h.db.run, "test-secret-v425-mixed-cpu-gpu-32chars!", profile="local")
     client = TestClient(app)
-    assert client.get("/version").json()["version"] == "4.31.0"
+    assert client.get("/version").json()["version"] == "4.32.0"
     assert "Mixed CPU+GPU" in client.get("/ui").text
 
     r_boot = client.post(

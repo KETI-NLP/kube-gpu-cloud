@@ -23,7 +23,7 @@ from fastapi.responses import JSONResponse, Response
 from gpu_platform.application.org_teams import authenticate_actor_or_api_key
 
 MCP_PROTOCOL_VERSION = "2025-03-26"
-MCP_SERVER_VERSION = "4.31.0"
+MCP_SERVER_VERSION = "4.32.0"
 
 MCP_AGENT_INSTRUCTIONS = (
     "You are connected to Kube GPU Cloud, an enterprise Kubernetes GPU platform. "
@@ -693,6 +693,18 @@ MCP_TOOLS: list[dict[str, Any]] = [
         },
     },
     {
+        "name": "gpu_my_usage_summary",
+        "description": "Inspect your personal (or team/all for admins) GPU-hours, CPU core-hours, RAM GiB-hours, storage usage, monthly budget remaining, guardrail limits, daily usage series, and active notifications.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "days": {"type": "integer", "default": 14, "description": "Lookback window in days (1-90)"},
+                "scope": {"type": "string", "default": "me", "description": "me | team | all (admin only)"},
+                "cluster_id": {"type": "string", "description": "Optional cluster filter"},
+            },
+        },
+    },
+    {
         "name": "gpu_list_registries",
         "description": "List registered container registries (AWS ECR, GCP Artifact Registry, Docker Hub, GHCR, NVIDIA NGC, Harbor, In-Cluster OCI) and dynamic allowed image prefixes.",
         "inputSchema": {
@@ -1035,6 +1047,14 @@ async def _dispatch_tool_in_process(
         if name == "gpu_sync_k8s_job_status":
             jid = urllib.parse.quote(str(args["job_id"]), safe="")
             return await _req("POST", f"/api/v1/scheduler/jobs/{jid}/sync-k8s", {})
+        if name == "gpu_my_usage_summary":
+            qmap: dict[str, Any] = {
+                "days": int(args.get("days", 14)),
+                "scope": str(args.get("scope") or "me"),
+            }
+            if args.get("cluster_id"):
+                qmap["cluster_id"] = str(args["cluster_id"])
+            return await _req("GET", f"/api/v1/my/usage-summary?{urllib.parse.urlencode(qmap)}")
         if name == "gpu_list_registries":
             qs = f"?cluster_id={urllib.parse.quote(str(args['cluster_id']))}" if args.get("cluster_id") else ""
             return await _req("GET", f"/api/v1/registries{qs}")

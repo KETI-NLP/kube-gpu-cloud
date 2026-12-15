@@ -180,7 +180,7 @@ def test_v427_rest_mcp_storage_quotas_volume_mounts_and_ui(h) -> None:
     init_platform_extensions(h.dsn)
     app = create_app(h.service, h.db.run, "test-secret-v427-3tier-storage-32chars!", profile="local")
     client = TestClient(app)
-    assert client.get("/version").json()["version"] == "4.31.0"
+    assert client.get("/version").json()["version"] == "4.32.0"
     assert "3-Tier Managed Volumes" in client.get("/ui").text
 
     r_boot = client.post(

@@ -72,6 +72,7 @@ from gpu_platform.application.telemetry_ops import register_telemetry_ops_routes
 from gpu_platform.application.topology_cache import register_topology_cache_routes
 from gpu_platform.application.training_algorithms import register_training_algorithm_routes
 from gpu_platform.application.user_accounts import register_user_account_routes
+from gpu_platform.application.user_activity_analytics import register_user_activity_analytics_routes
 from gpu_platform.application.ux_and_developer_suite import register_ux_developer_suite_routes
 from gpu_platform.application.workflows_dag import register_workflow_dag_routes
 from gpu_platform.application.workspaces import WorkspaceManager, register_workspace_routes
@@ -875,7 +876,7 @@ def create_app(
         state_store=active_state_store,
         signing_secret=cursor_secret,
         metrics_registry=metrics_registry,
-        platform_version="4.31.0",
+        platform_version="4.32.0",
     )
     register_multimodal_and_reconciler_routes(
         app,
@@ -985,12 +986,18 @@ def create_app(
         run,
         token,
     )
+    register_user_activity_analytics_routes(
+        app,
+        service.uow,
+        run,
+        token,
+    )
     register_self_service_and_docs_routes(
         app,
         service.uow,
         run,
         token,
         state_store=active_state_store,
-        platform_version="4.31.0",
+        platform_version="4.32.0",
     )
     return app
