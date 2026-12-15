@@ -773,18 +773,68 @@ class ContainerRegistryManager:
             return None
         return self._public_record(rec)
 
-    def test_saved_registry(self, tenant_id: str, registry_id: str) -> dict[str, Any]:
+    def test_saved_registry(
+        self,
+        tenant_id: str,
+        registry_id: str,
+        *,
+        cluster_registry: Any | None = None,
+    ) -> dict[str, Any]:
         rec = self._store.get(_NS_REGISTRIES, registry_id)
         if rec is None or rec.get("tenant_id") != tenant_id:
             raise KeyError(f"Registry '{registry_id}' not found")
-        creds = json.loads(decrypt_blob(self._master_key, str(rec["encrypted_credentials"])))
-        probe = self.test_credentials(
-            provider=str(rec["provider"]),
-            endpoint=str(rec["endpoint"]),
-            credentials=creds,
-            use_http=bool(rec.get("use_http", False)),
-            insecure_skip_tls_verify=bool(rec.get("insecure_skip_tls_verify", False)),
-        )
+        probe: dict[str, Any] | None = None
+        if str(rec.get("provider") or "") == "in_cluster":
+            spec = rec.get("in_cluster_spec") if isinstance(rec.get("in_cluster_spec"), dict) else {}
+            if spec and bool(spec.get("provisioned_live")) and (self._k8s_executor is not None or cluster_registry is not None):
+                cid = str(spec.get("cluster_id") or "in-cluster-local")
+                ns = str(spec.get("namespace") or "gpu-platform-registry")
+                svc_mf = (spec.get("manifests") or {}).get("service") if isinstance(spec.get("manifests"), dict) else {}
+                svc_name = str(((svc_mf or {}).get("metadata") or {}).get("name") or f"gp-reg-{rec['name']}")
+                t0 = time.perf_counter()
+                try:
+                    sc, _body = self._call_cluster_k8s(
+                        tenant_id=tenant_id,
+                        cluster_id=cid,
+                        method="GET",
+                        path=f"/api/v1/namespaces/{ns}/services/http:{svc_name}:5000/proxy/v2/",
+                        cluster_registry=cluster_registry,
+                    )
+                    lat = round((time.perf_counter() - t0) * 1000.0, 1)
+                    ok = sc in (200, 401)
+                    probe = {
+                        "ok": ok,
+                        "status": "Connected" if ok else "Error",
+                        "http_status": sc,
+                        "error": None if ok else f"K8s Service Proxy /v2/ returned HTTP {sc}",
+                        "latency_ms": lat,
+                        "checked_at": _now_iso(),
+                        "endpoint": str(rec["endpoint"]),
+                        "provider": "in_cluster",
+                        "probe_transport": "k8s_service_proxy",
+                    }
+                except Exception as exc:
+                    lat = round((time.perf_counter() - t0) * 1000.0, 1)
+                    probe = {
+                        "ok": False,
+                        "status": "Unreachable",
+                        "http_status": 0,
+                        "error": f"K8s Service Proxy probe failed: {exc}",
+                        "latency_ms": lat,
+                        "checked_at": _now_iso(),
+                        "endpoint": str(rec["endpoint"]),
+                        "provider": "in_cluster",
+                        "probe_transport": "k8s_service_proxy",
+                    }
+        if probe is None:
+            creds = json.loads(decrypt_blob(self._master_key, str(rec["encrypted_credentials"])))
+            probe = self.test_credentials(
+                provider=str(rec["provider"]),
+                endpoint=str(rec["endpoint"]),
+                credentials=creds,
+                use_http=bool(rec.get("use_http", False)),
+                insecure_skip_tls_verify=bool(rec.get("insecure_skip_tls_verify", False)),
+            )
         with self._lock:
             rec["status"] = probe["status"]
             rec["last_probe"] = probe
@@ -1138,7 +1188,13 @@ def register_container_registry_routes(
             required_scope="ops:admin",
         )
         try:
-            return JSONResponse(mgr.test_saved_registry(tid, registry_id))
+            return JSONResponse(
+                mgr.test_saved_registry(
+                    tid,
+                    registry_id,
+                    cluster_registry=getattr(app.state, "cluster_registry", None),
+                )
+            )
         except KeyError as exc:
             return JSONResponse({"error": {"code": "NotFound", "message": str(exc)}}, status_code=404)
         except (ValueError, RuntimeError) as exc:
