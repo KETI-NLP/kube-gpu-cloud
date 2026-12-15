@@ -23,7 +23,7 @@ from fastapi.responses import JSONResponse, Response
 from gpu_platform.application.org_teams import authenticate_actor_or_api_key
 
 MCP_PROTOCOL_VERSION = "2025-03-26"
-MCP_SERVER_VERSION = "4.28.0"
+MCP_SERVER_VERSION = "4.29.0"
 
 MCP_AGENT_INSTRUCTIONS = (
     "You are connected to Kube GPU Cloud, an enterprise Kubernetes GPU platform. "
@@ -585,14 +585,54 @@ MCP_TOOLS: list[dict[str, Any]] = [
     },
     {
         "name": "gpu_delete_volume",
-        "description": "Delete a registered volume from catalog (and optionally delete its managed K8s PVC when delete_k8s_pvc=true; adopted existing PVCs are never deleted).",
+        "description": "Delete a registered volume from catalog (owner/admin RBAC + in-use active-job delete guard; optionally delete its managed K8s PVC when delete_k8s_pvc=true; adopted existing PVCs are never deleted).",
         "inputSchema": {
             "type": "object",
             "properties": {
                 "volume_id": {"type": "string", "description": "Volume ID to delete"},
                 "delete_k8s_pvc": {"type": "boolean", "default": False},
+                "force": {"type": "boolean", "default": False, "description": "Admin-only bypass for in-use active job guard"},
             },
             "required": ["volume_id"],
+        },
+    },
+    {
+        "name": "gpu_resize_volume",
+        "description": "Online-expand a persistent volume's size in GiB (validates owner/admin RBAC + user/team persistent storage quotas; patches live K8s PVC when patch_k8s=true).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "volume_id": {"type": "string", "description": "Volume ID to expand"},
+                "new_size_gib": {"type": "integer", "description": "Target expanded size in GiB (must be > current size)"},
+                "patch_k8s": {"type": "boolean", "default": True, "description": "If true, PATCH the live Kubernetes PVC spec.resources.requests.storage"},
+            },
+            "required": ["volume_id", "new_size_gib"],
+        },
+    },
+    {
+        "name": "gpu_gc_expired_volumes",
+        "description": "Garbage-collect TTL-expired persistent volumes safely (defaults to dry_run=true; always skips volumes currently mounted by active jobs; requires ops:admin).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "dry_run": {"type": "boolean", "default": True},
+                "delete_k8s_pvc": {"type": "boolean", "default": False},
+            },
+        },
+    },
+    {
+        "name": "gpu_job_k8s_manifest",
+        "description": "Synthesize (or dry-run/launch via Kubernetes batch/v1 Job API) the full executable Kubernetes Job manifest for a scheduled job — combining GPU/CPU/RAM, Tier-1 ephemeral-storage, Tier-2/3 PVC/NFS/S3 volume mounts & initContainers, container image, and imagePullSecrets.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "job_id": {"type": "string", "description": "Scheduler job ID"},
+                "namespace": {"type": "string", "default": "default"},
+                "launch": {"type": "boolean", "default": False, "description": "If true, invoke POST /launch-k8s instead of GET /k8s-manifest"},
+                "dry_run": {"type": "boolean", "default": True, "description": "When launch=true, defaults to dry_run=true (safe preview)"},
+                "command": {"type": "array", "items": {"type": "string"}, "description": "Optional container entrypoint command override"},
+            },
+            "required": ["job_id"],
         },
     },
     {
@@ -855,8 +895,44 @@ async def _dispatch_tool_in_process(
             return await _req("POST", "/api/v1/volumes", args)
         if name == "gpu_delete_volume":
             vid = urllib.parse.quote(str(args["volume_id"]), safe="")
-            qs = "?delete_k8s_pvc=true" if bool(args.get("delete_k8s_pvc", False)) else ""
+            qparams: dict[str, str] = {}
+            if bool(args.get("delete_k8s_pvc", False)):
+                qparams["delete_k8s_pvc"] = "true"
+            if bool(args.get("force", False)):
+                qparams["force"] = "true"
+            qs = f"?{urllib.parse.urlencode(qparams)}" if qparams else ""
             return await _req("DELETE", f"/api/v1/volumes/{vid}{qs}")
+        if name == "gpu_resize_volume":
+            vid = urllib.parse.quote(str(args["volume_id"]), safe="")
+            return await _req(
+                "POST",
+                f"/api/v1/volumes/{vid}/resize",
+                {
+                    "new_size_gib": int(args["new_size_gib"]),
+                    "patch_k8s": bool(args.get("patch_k8s", True)),
+                },
+            )
+        if name == "gpu_gc_expired_volumes":
+            return await _req(
+                "POST",
+                "/api/v1/volumes/gc",
+                {
+                    "dry_run": bool(args.get("dry_run", True)),
+                    "delete_k8s_pvc": bool(args.get("delete_k8s_pvc", False)),
+                },
+            )
+        if name == "gpu_job_k8s_manifest":
+            jid = urllib.parse.quote(str(args["job_id"]), safe="")
+            if bool(args.get("launch", False)):
+                body: dict[str, Any] = {
+                    "namespace": str(args.get("namespace") or "default"),
+                    "dry_run": bool(args.get("dry_run", True)),
+                }
+                if args.get("command"):
+                    body["command"] = list(args["command"])
+                return await _req("POST", f"/api/v1/scheduler/jobs/{jid}/launch-k8s", body)
+            ns = urllib.parse.quote(str(args.get("namespace") or "default"), safe="")
+            return await _req("GET", f"/api/v1/scheduler/jobs/{jid}/k8s-manifest?namespace={ns}")
         if name == "gpu_list_registries":
             qs = f"?cluster_id={urllib.parse.quote(str(args['cluster_id']))}" if args.get("cluster_id") else ""
             return await _req("GET", f"/api/v1/registries{qs}")

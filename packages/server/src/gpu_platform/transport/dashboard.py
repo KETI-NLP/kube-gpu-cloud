@@ -1380,10 +1380,13 @@ DASHBOARD_HTML = """<!DOCTYPE html>
               <button id="refreshQueueBtn" class="secondary" style="padding:4px 9px;font-size:12px;">↻ Refresh Queue</button>
             </div>
           </div>
-          <div class="row-form">
+          <div class="row-form" style="flex-wrap:wrap;">
             <select id="schedJobCluster" title="Target Cluster" style="min-width:168px;"><option value="">Active Cluster</option></select>
-            <input id="schedJobName" type="text" value="qwen-lora-run" placeholder="Job name" style="width:180px;" />
-            <input id="schedJobGpus" type="number" value="1" min="1" max="64" style="width:72px;" title="GPUs" />
+            <input id="schedJobName" type="text" value="qwen-lora-run" placeholder="Job name" style="width:165px;" />
+            <input id="schedJobGpus" type="number" value="1" min="0" max="64" style="width:72px;" title="GPUs (0 = CPU-only)" />
+            <input id="schedJobStorageGib" type="number" value="0" min="0" max="10240" style="width:92px;" title="Tier-1 Ephemeral NVMe (GiB)" placeholder="NVMe GiB" />
+            <input id="schedJobVolumes" type="text" placeholder="Volumes (e.g. team-data:/data:ro)" style="width:210px;" title="Optional comma-separated Tier-2/3 volume mounts (vol:/path:ro|rw)" />
+            <input id="schedJobImage" type="text" placeholder="Container image (optional)" style="width:200px;" title="Optional container image URI (checked against registered registries)" />
             <select id="schedJobPriority" style="width:130px;">
               <option value="normal">Normal</option>
               <option value="urgent">Urgent (High)</option>
@@ -1676,8 +1679,9 @@ DASHBOARD_HTML = """<!DOCTYPE html>
                 <h3>📦 3-Tier Managed Volumes &amp; DataSources (K8s PVC · S3/MinIO · NFS)</h3>
                 <div class="panel-desc">Provision real cluster PVCs, adopt existing PVCs, or register multi-cluster S3/NFS datasources for automatic Pod mounting &amp; quota tracking</div>
               </div>
-              <div style="display:flex;gap:8px;align-items:center;">
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
                 <span class="badge" id="volQuotaSummaryBadge">0 volumes · 0 GiB persistent</span>
+                <button type="button" class="btn" id="btnGcExpiredVols" title="Dry-run and clean up TTL-expired unused volumes">🧹 GC Expired</button>
                 <button type="button" class="btn primary" id="btnToggleCreateVol">+ Create / Adopt Volume</button>
               </div>
             </div>
@@ -2584,6 +2588,11 @@ DASHBOARD_HTML = """<!DOCTYPE html>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
       <div class="field"><label>Monthly Budget (µC)</label><input id="grMonthlyBudget" type="number" value="100000" min="0" step="10000" /></div>
       <div class="field"><label>Allowed SKUs (comma, blank=Any)</label><input id="grAllowedSkus" type="text" placeholder="NVIDIA-GB10, NVIDIA-TITAN-RTX" /></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+      <div class="field"><label>User Persistent GiB (0=∞)</label><input id="grMaxPersistStorage" type="number" value="0" min="0" step="50" /></div>
+      <div class="field"><label>Team Persistent GiB (0=∞)</label><input id="grMaxTeamPersistStorage" type="number" value="0" min="0" step="100" /></div>
+      <div class="field"><label>Ephemeral GiB / Job (0=∞)</label><input id="grMaxEphemeralStorage" type="number" value="0" min="0" step="10" /></div>
     </div>
     <div class="field">
       <label>Allowed Clusters (leave all unchecked = Any Cluster)</label>
@@ -6005,13 +6014,20 @@ $("refreshCalBtn")?.addEventListener("click", () => loadCalendarTable(false));
 $("refreshQueueBtn")?.addEventListener("click", () => loadSchedulerQueue(false));
 $("submitSchedJobBtn")?.addEventListener("click", async () => {
   const targetCid = ($("schedJobCluster")?.value || $("globalClusterSelect")?.value || "").trim();
+  const gpusVal = Math.max(0, Number($("schedJobGpus")?.value ?? 1));
+  const storageVal = Math.max(0, Number($("schedJobStorageGib")?.value || 0));
+  const volsRaw = ($("schedJobVolumes")?.value || "").split(",").map((s) => s.trim()).filter(Boolean);
+  const imgVal = ($("schedJobImage")?.value || "").trim();
   const payload = {
     name: $("schedJobName")?.value.trim() || "gpu-job-" + Date.now().toString().slice(-4),
-    gpus: Number($("schedJobGpus")?.value || 1),
-    gpu_sku: $("calSku")?.value || $("v3Sku")?.value || "NVIDIA-H100-80GB",
+    gpus: gpusVal,
+    gpu_sku: gpusVal === 0 ? "CPU-ONLY" : ($("calSku")?.value || $("v3Sku")?.value || "NVIDIA-H100-80GB"),
     priority_tier: $("schedJobPriority")?.value || "normal",
     estimated_minutes: 60,
   };
+  if (storageVal > 0) payload.storage_gib = storageVal;
+  if (volsRaw.length) payload.volume_mounts = volsRaw;
+  if (imgVal) payload.image = imgVal;
   if (targetCid) payload.cluster_id = targetCid;
   const res = await callAndLog("/api/v1/scheduler/jobs", "POST", payload, "v3ControlLog");
   if (res) {
@@ -6642,6 +6658,7 @@ async function loadManagedVolumes(silent = false) {
         <td><span class="pill ${phCls}">${esc(ph)}</span></td>
         <td style="white-space:nowrap;">
           ${canSync ? `<button type="button" class="btn" style="padding:3px 7px;font-size:11px;" onclick="syncManagedVolume('${esc(v.id)}')">Sync</button>` : ""}
+          <button type="button" class="btn" style="padding:3px 7px;font-size:11px;" onclick="resizeManagedVolume('${esc(v.id)}',${Number(v.size_gib || 0)})">Resize</button>
           <button type="button" class="btn" style="padding:3px 7px;font-size:11px;color:var(--bad);" onclick="deleteManagedVolume('${esc(v.id)}','${esc(v.tier || "pvc_managed")}',${v.provisioned_live ? "true" : "false"})">Delete</button>
         </td>
       </tr>`;
@@ -6707,6 +6724,46 @@ async function syncManagedVolume(vid) {
   }
 }
 
+async function resizeManagedVolume(vid, currentGib) {
+  const tok = getToken();
+  if (!tok) return;
+  const raw = prompt(`Expand volume ${vid} (current: ${currentGib} GiB). Enter new size in GiB:`, String(Math.max(currentGib + 50, 100)));
+  if (!raw) return;
+  const newSize = parseInt(raw, 10);
+  if (!Number.isFinite(newSize) || newSize <= currentGib) {
+    showToast(`New size must be > ${currentGib} GiB (PVC shrink not supported).`, "bad");
+    return;
+  }
+  try {
+    const rec = await apiReq("POST", `/api/v1/volumes/${encodeURIComponent(vid)}/resize`, tok, { new_size_gib: newSize, patch_k8s: true });
+    showToast(`Resized '${rec.name}' to ${rec.size_gib} GiB`, "ok");
+    await loadManagedVolumes(true);
+  } catch (err) {
+    showToast(`Resize failed: ${err.message}`, "bad");
+  }
+}
+
+async function gcExpiredManagedVolumes() {
+  const tok = getToken();
+  if (!tok) return;
+  try {
+    const preview = await apiReq("POST", "/api/v1/volumes/gc", tok, { dry_run: true, delete_k8s_pvc: false });
+    const count = preview.expired_count || 0;
+    const skipped = (preview.skipped_in_use || []).length;
+    if (count === 0) {
+      showToast(skipped ? `0 reclaimable expired volumes (${skipped} expired still mounted by active jobs)` : "No TTL-expired volumes found.", "ok");
+      return;
+    }
+    const ok = confirm(`Found ${count} TTL-expired unused volume(s) (${skipped} skipped in-use). Delete expired catalog entries now?`);
+    if (!ok) return;
+    const res = await apiReq("POST", "/api/v1/volumes/gc", tok, { dry_run: false, delete_k8s_pvc: false });
+    showToast(`GC cleaned ${(res.deleted_ids || []).length} expired volume(s) (${res.reclaimable_or_reclaimed_gib || 0} GiB).`, "ok");
+    await loadManagedVolumes(true);
+  } catch (err) {
+    showToast(`Volume GC failed: ${err.message}`, "bad");
+  }
+}
+
 async function deleteManagedVolume(vid, tier, isLive) {
   const tok = getToken();
   if (!tok) return;
@@ -6718,6 +6775,10 @@ async function deleteManagedVolume(vid, tier, isLive) {
   } catch (err) {
     showToast(`Delete failed: ${err.message}`, "bad");
   }
+}
+
+if ($("btnGcExpiredVols")) {
+  $("btnGcExpiredVols").addEventListener("click", gcExpiredManagedVolumes);
 }
 
 if ($("btnToggleCreateVol")) {
@@ -7779,6 +7840,9 @@ $("openGuardrailModalBtn")?.addEventListener("click", async () => {
   if ($("grMaxHours")) $("grMaxHours").value = "12";
   if ($("grMonthlyBudget")) $("grMonthlyBudget").value = "100000";
   if ($("grAllowedSkus")) $("grAllowedSkus").value = "";
+  if ($("grMaxPersistStorage")) $("grMaxPersistStorage").value = "0";
+  if ($("grMaxTeamPersistStorage")) $("grMaxTeamPersistStorage").value = "0";
+  if ($("grMaxEphemeralStorage")) $("grMaxEphemeralStorage").value = "0";
   if ($("grBlockedTools")) $("grBlockedTools").value = "gpu_k8s_apply_manifest, gpu_reap_idle_gpus, gpu_bootstrap_team";
   if ($("grAllowUrgent")) $("grAllowUrgent").checked = false;
   $("guardrailModal")?.classList.add("open");
@@ -7796,6 +7860,9 @@ $("saveGuardrailBtn")?.addEventListener("click", async () => {
     max_concurrent_gpus: Number($("grMaxConcurrent")?.value || 2),
     max_duration_hours: Number($("grMaxHours")?.value || 12),
     monthly_budget_microcredits: Number($("grMonthlyBudget")?.value || 0),
+    max_persistent_storage_gib: Number($("grMaxPersistStorage")?.value || 0),
+    max_team_persistent_storage_gib: Number($("grMaxTeamPersistStorage")?.value || 0),
+    max_ephemeral_storage_gib: Number($("grMaxEphemeralStorage")?.value || 0),
     allowed_skus: ($("grAllowedSkus")?.value || "").split(",").map((s) => s.trim()).filter(Boolean),
     allowed_clusters: grCls.allowed_clusters,
     blocked_mcp_tools: ($("grBlockedTools")?.value || "").split(",").map((s) => s.trim()).filter(Boolean),
@@ -7861,6 +7928,9 @@ document.body.addEventListener("click", async (e) => {
       if ($("grMaxConcurrent")) $("grMaxConcurrent").value = String(g.max_concurrent_gpus || 2);
       if ($("grMaxHours")) $("grMaxHours").value = String(g.max_duration_hours || 12);
       if ($("grMonthlyBudget")) $("grMonthlyBudget").value = String(g.monthly_budget_microcredits || 0);
+      if ($("grMaxPersistStorage")) $("grMaxPersistStorage").value = String(g.max_persistent_storage_gib || 0);
+      if ($("grMaxTeamPersistStorage")) $("grMaxTeamPersistStorage").value = String(g.max_team_persistent_storage_gib || 0);
+      if ($("grMaxEphemeralStorage")) $("grMaxEphemeralStorage").value = String(g.max_ephemeral_storage_gib || 0);
       if ($("grAllowedSkus")) $("grAllowedSkus").value = (g.allowed_skus || []).join(", ");
       if ($("grBlockedTools")) $("grBlockedTools").value = (g.blocked_mcp_tools || []).join(", ");
       if ($("grAllowUrgent")) $("grAllowUrgent").checked = !!g.allow_urgent_expedite;

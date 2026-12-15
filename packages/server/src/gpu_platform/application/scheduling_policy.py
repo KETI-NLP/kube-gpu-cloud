@@ -1088,6 +1088,7 @@ class PluggableSchedulerEngine:
                 dst_nd["free_gpus"] = max(0, int(dst_nd["free_gpus"]) - ev_g)
                 req_c = int(ej.get("cpus", 0))
                 req_m = float(ej.get("memory_gib", 0.0))
+                req_st = max(0.0, float(ej.get("storage_gib", 0.0)))
                 if src_nd.get("free_cpus") is not None:
                     cap_sc = int(src_nd.get("total_cpus") or (int(src_nd["free_cpus"]) + req_c))
                     src_nd["free_cpus"] = min(cap_sc, int(src_nd["free_cpus"]) + req_c)
@@ -1098,6 +1099,12 @@ class PluggableSchedulerEngine:
                     src_nd["free_memory_gib"] = min(cap_sm, float(src_nd["free_memory_gib"]) + req_m)
                 if dst_nd.get("free_memory_gib") is not None:
                     dst_nd["free_memory_gib"] = max(0.0, float(dst_nd["free_memory_gib"]) - req_m)
+                if req_st > 0.0:
+                    if src_nd.get("free_storage_gib") is not None:
+                        cap_sst = float(src_nd.get("total_storage_gib") or (float(src_nd["free_storage_gib"]) + req_st))
+                        src_nd["free_storage_gib"] = round(min(cap_sst, float(src_nd["free_storage_gib"]) + req_st), 2)
+                    if dst_nd.get("free_storage_gib") is not None:
+                        dst_nd["free_storage_gib"] = round(max(0.0, float(dst_nd["free_storage_gib"]) - req_st), 2)
                 ej["assigned_nodes"] = [{"node": dst_nd["node"], "gpus": ev_g}]
                 ej["last_checkpoint_id"] = f"ckpt-{ej['id']}-health-evac"
                 ej["placement_reason"] = "thermal_ecc_speed_safe_evacuation"
@@ -1121,6 +1128,7 @@ class PluggableSchedulerEngine:
                     continue
                 req_c = int(da["cpus"])
                 req_m = float(da["memory_gib"])
+                req_st_d = max(0.0, float(dj.get("storage_gib", 0.0)))
                 if src_nd.get("free_cpus") is not None:
                     cap_sc = int(src_nd.get("total_cpus") or (int(src_nd["free_cpus"]) + req_c))
                     src_nd["free_cpus"] = min(cap_sc, int(src_nd["free_cpus"]) + req_c)
@@ -1131,6 +1139,12 @@ class PluggableSchedulerEngine:
                     src_nd["free_memory_gib"] = min(cap_sm, float(src_nd["free_memory_gib"]) + req_m)
                 if dst_nd.get("free_memory_gib") is not None:
                     dst_nd["free_memory_gib"] = max(0.0, float(dst_nd["free_memory_gib"]) - req_m)
+                if req_st_d > 0.0:
+                    if src_nd.get("free_storage_gib") is not None:
+                        cap_sd = float(src_nd.get("total_storage_gib") or (float(src_nd["free_storage_gib"]) + req_st_d))
+                        src_nd["free_storage_gib"] = round(min(cap_sd, float(src_nd["free_storage_gib"]) + req_st_d), 2)
+                    if dst_nd.get("free_storage_gib") is not None:
+                        dst_nd["free_storage_gib"] = round(max(0.0, float(dst_nd["free_storage_gib"]) - req_st_d), 2)
                 dj["assigned_nodes"] = [{"node": dst_nd["node"], "gpus": 0, "cpus": req_c, "memory_gib": req_m}]
                 dj["spilled_on_gpu_node"] = False
                 dj["placement_reason"] = "proactive_cpu_drain_back"
@@ -1176,6 +1190,10 @@ class PluggableSchedulerEngine:
                             target["free_memory_gib"] = min(
                                 cap_m, float(target["free_memory_gib"]) + float(v.get("memory_gib", 16.0))
                             )
+                        v_st = max(0.0, float(v.get("storage_gib", 0.0)))
+                        if target.get("free_storage_gib") is not None and v_st > 0.0:
+                            cap_st = float(target.get("total_storage_gib") or (float(target["free_storage_gib"]) + v_st))
+                            target["free_storage_gib"] = round(min(cap_st, float(target["free_storage_gib"]) + v_st), 2)
                 v["state"] = "PausedByPreemption"
                 v["spilled_on_gpu_node"] = False
                 v["preemption_count"] = int(v.get("preemption_count", 0)) + 1
@@ -1258,6 +1276,16 @@ class PluggableSchedulerEngine:
                             target["free_gpus"] = min(
                                 target["total_gpus"], target["free_gpus"] + int(an["gpus"])
                             )
+                            if target.get("free_cpus") is not None:
+                                cap_vc = int(target.get("total_cpus") or (int(target["free_cpus"]) + int(v.get("cpus", 0))))
+                                target["free_cpus"] = min(cap_vc, int(target["free_cpus"]) + int(v.get("cpus", 0)))
+                            if target.get("free_memory_gib") is not None:
+                                cap_vm = float(target.get("total_memory_gib") or (float(target["free_memory_gib"]) + float(v.get("memory_gib", 0.0))))
+                                target["free_memory_gib"] = min(cap_vm, float(target["free_memory_gib"]) + float(v.get("memory_gib", 0.0)))
+                            v_st = max(0.0, float(v.get("storage_gib", 0.0)))
+                            if target.get("free_storage_gib") is not None and v_st > 0.0:
+                                cap_vst = float(target.get("total_storage_gib") or (float(target["free_storage_gib"]) + v_st))
+                                target["free_storage_gib"] = round(min(cap_vst, float(target["free_storage_gib"]) + v_st), 2)
                     v["state"] = "PausedByPreemption"
                     v["preemption_count"] = int(v.get("preemption_count", 0)) + 1
                     v["last_checkpoint_id"] = f"ckpt-{v['id']}-preempt-{v['preemption_count']}"
@@ -1652,6 +1680,89 @@ class PluggableSchedulerEngine:
             "comparisons": comparisons,
         }
 
+    def build_k8s_job_manifest(
+        self,
+        job_id: str,
+        *,
+        tenant_id: str,
+        namespace: str = "default",
+        command: list[str] | None = None,
+        default_image: str = "nvcr.io/nvidia/pytorch:24.10-py3",
+    ) -> dict[str, Any]:
+        """P1-6: Synthesize a runnable Kubernetes `batch/v1 Job` combining GPU/CPU/RAM,
+        Tier-1 ephemeral-storage, Tier-2/3 PVC/NFS/S3 volume mounts + initContainers, and imagePullSecrets!
+        """
+        job = self.get_job(job_id, tenant_id=tenant_id)
+        if job is None:
+            raise KeyError("JobNotFound")
+        clean_ns = (namespace or "default").strip().lower()
+        k8s_name = f"gp-job-{job['id'].replace('_', '-').lower()}"[:63]
+        gpus = int(job.get("gpus", 0))
+        cpus = max(1, int(job.get("cpus", 4)))
+        mem_gi = max(1, int(round(float(job.get("memory_gib", 32.0)))))
+        st_gi = float(job.get("storage_gib") or 0.0)
+
+        requests: dict[str, str] = {"cpu": str(cpus), "memory": f"{mem_gi}Gi"}
+        limits: dict[str, str] = {"cpu": str(cpus), "memory": f"{mem_gi}Gi"}
+        if gpus > 0:
+            requests["nvidia.com/gpu"] = str(gpus)
+            limits["nvidia.com/gpu"] = str(gpus)
+        if st_gi > 0.0:
+            st_str = f"{int(math.ceil(st_gi))}Gi"
+            requests["ephemeral-storage"] = st_str
+            limits["ephemeral-storage"] = st_str
+
+        pod_st = job.get("pod_storage_spec") or {}
+        volumes = list(pod_st.get("k8s_pod_volumes") or [])
+        vol_mounts = list(pod_st.get("k8s_volume_mounts") or [])
+        init_containers = list(pod_st.get("k8s_init_containers") or [])
+        pull_secrets = list(job.get("image_pull_secrets") or [])
+
+        container: dict[str, Any] = {
+            "name": "workload",
+            "image": str(job.get("image") or default_image),
+            "resources": {"requests": requests, "limits": limits},
+        }
+        if command:
+            container["command"] = [str(c) for c in command]
+        if vol_mounts:
+            container["volumeMounts"] = vol_mounts
+
+        pod_spec: dict[str, Any] = {
+            "restartPolicy": "Never",
+            "containers": [container],
+        }
+        if init_containers:
+            pod_spec["initContainers"] = init_containers
+        if volumes:
+            pod_spec["volumes"] = volumes
+        if pull_secrets:
+            pod_spec["imagePullSecrets"] = pull_secrets
+        assigned = list(job.get("assigned_nodes") or [])
+        if assigned and assigned[0].get("node"):
+            pod_spec["nodeName"] = str(assigned[0]["node"])
+
+        return {
+            "apiVersion": "batch/v1",
+            "kind": "Job",
+            "metadata": {
+                "name": k8s_name,
+                "namespace": clean_ns,
+                "labels": {
+                    "gpu-platform.io/job-id": str(job["id"]),
+                    "gpu-platform.io/team": str(job.get("team_id", "default")),
+                    "gpu-platform.io/managed-by": "kube-gpu-cloud",
+                },
+            },
+            "spec": {
+                "backoffLimit": 1,
+                "template": {
+                    "metadata": {"labels": {"gpu-platform.io/job-id": str(job["id"])}},
+                    "spec": pod_spec,
+                },
+            },
+        }
+
     def complete_job(
         self,
         job_id: str,
@@ -1950,11 +2061,18 @@ def register_scheduling_policy_routes(
             if raw_mounts:
                 vol_mgr = getattr(app.state, "volume_manager", None)
                 if vol_mgr is not None and hasattr(vol_mgr, "resolve_volume_mounts"):
+                    active_jobs = [
+                        j
+                        for j in eng.list_jobs(tid, cluster_id=req_cid)
+                        if j.get("state") in {"Running", "Queued", "PausedByPreemption"}
+                    ]
                     pod_storage_spec = vol_mgr.resolve_volume_mounts(
                         tenant_id=tid,
                         mounts=raw_mounts,
                         cluster_id=req_cid,
                         gpus=req_gpus,
+                        active_jobs=active_jobs,
+                        multi_node=bool(body.get("multi_node", False)) or req_gpus > 8,
                     )
                     resolved_mounts = list(pod_storage_spec.get("resolved_mounts") or [])
             req_image = str(body.get("image") or "").strip() or None
@@ -2394,6 +2512,65 @@ def register_scheduling_policy_routes(
                 {"error": {"code": "InvalidInput", "message": str(exc)}}, status_code=422
             )
         return JSONResponse(res)
+
+    @app.get("/api/v1/scheduler/jobs/{job_id}/k8s-manifest", include_in_schema=False)
+    def get_sched_job_k8s_manifest(
+        job_id: str,
+        namespace: str = Query(default="default"),
+        authorization: str | None = Header(default=None),
+    ):
+        tid, _owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="monitoring:read",
+        )
+        try:
+            mf = eng.build_k8s_job_manifest(job_id, tenant_id=tid, namespace=namespace)
+        except KeyError:
+            return JSONResponse({"error": {"code": "NotFound", "message": "Job not found"}}, status_code=404)
+        return JSONResponse({"job_id": job_id, "manifest": mf})
+
+    @app.post("/api/v1/scheduler/jobs/{job_id}/launch-k8s", include_in_schema=False)
+    async def launch_sched_job_k8s(
+        job_id: str, request: Request, authorization: str | None = Header(default=None)
+    ):
+        tid, _owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="ops:admin",
+        )
+        try:
+            body = await request.json() if (await request.body()) else {}
+            ns = str(body.get("namespace") or "default").strip().lower()
+            dry_run = bool(body.get("dry_run", True))
+            cmd = body.get("command")
+            mf = eng.build_k8s_job_manifest(
+                job_id,
+                tenant_id=tid,
+                namespace=ns,
+                command=list(cmd) if isinstance(cmd, list) else None,
+            )
+            job = eng.get_job(job_id, tenant_id=tid)
+            cid = str((job or {}).get("cluster_id") or "in-cluster-local")
+            if dry_run:
+                return JSONResponse({"launched": False, "dry_run": True, "cluster_id": cid, "manifest": mf})
+            reg = getattr(app.state, "cluster_registry", None)
+            if reg is None or not hasattr(reg, "k8s_request"):
+                raise ValueError("Cluster registry connector unavailable for live K8s launch")
+            sc, resp = reg.k8s_request(tid, cid, "POST", f"/apis/batch/v1/namespaces/{ns}/jobs", mf)
+            if sc not in (200, 201):
+                raise ValueError(f"K8s Job launch failed ({sc}): {resp.get('message', '')}")
+            return JSONResponse({"launched": True, "dry_run": False, "cluster_id": cid, "http_status": sc, "manifest": mf}, status_code=201)
+        except KeyError:
+            return JSONResponse({"error": {"code": "NotFound", "message": "Job not found"}}, status_code=404)
+        except (ValueError, RuntimeError) as exc:
+            return JSONResponse({"error": {"code": "LaunchError", "message": str(exc)}}, status_code=422)
 
     @app.post("/api/v1/scheduler/jobs/{job_id}/complete", include_in_schema=False)
     async def complete_sched_job(

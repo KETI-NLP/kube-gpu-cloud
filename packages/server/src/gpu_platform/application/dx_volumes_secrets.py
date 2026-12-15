@@ -674,13 +674,16 @@ class VolumeManager:
         mounts: list[Any],
         cluster_id: str | None = None,
         gpus: int = 1,
+        active_jobs: list[dict[str, Any]] | None = None,
+        multi_node: bool = False,
     ) -> dict[str, Any]:
-        """Validate job volume mounts and render ready-to-inject K8s Pod volumes, volumeMounts & initContainers."""
+        """Validate job volume mounts (incl. RWO Multi-Attach & cross-cluster safety) and render K8s Pod specs."""
         resolved: list[dict[str, Any]] = []
         k8s_volumes: list[dict[str, Any]] = []
         k8s_mounts: list[dict[str, Any]] = []
         k8s_inits: list[dict[str, Any]] = []
         seen_paths: set[str] = set()
+        act_jobs = list(active_jobs or [])
 
         for idx, raw in enumerate(mounts):
             if isinstance(raw, str):
@@ -708,6 +711,24 @@ class VolumeManager:
             access = str(vol.get("access_mode") or "RWX").upper()
             if access == "ROX":
                 ro = True
+            # P1-4: RWO Multi-Node & Concurrent Write Multi-Attach Guard
+            if access == "RWO" and not ro:
+                if multi_node or int(gpus) > 8:
+                    raise ValueError(
+                        f"RWO volume '{vol['name']}' cannot be mounted read-write across multi-node workloads; "
+                        f"use an RWX volume or mount read-only (':ro')."
+                    )
+                for aj in act_jobs:
+                    if aj.get("state") not in {"Running", "Queued", "PausedByPreemption"}:
+                        continue
+                    for am in list(aj.get("volume_mounts") or []):
+                        same_v = str(am.get("volume_id") or "") == str(vol["id"]) or str(am.get("name") or "") == str(vol["name"])
+                        if same_v and not bool(am.get("read_only", False)):
+                            raise ValueError(
+                                f"RWO volume '{vol['name']}' is already mounted read-write by active job "
+                                f"'{aj.get('id')}' (Multi-Attach conflict); mount read-only or wait for completion."
+                            )
+
             target_path = mpath or str(vol.get("mount_path") or "/mnt/shared")
             if not target_path.startswith("/"):
                 raise ValueError(f"mount_path '{target_path}' must start with '/'")
@@ -736,19 +757,22 @@ class VolumeManager:
             elif tier == "object_s3":
                 k8s_volumes.append({"name": k8s_vol_name, "emptyDir": {"sizeLimit": f"{int(vol['size_gib'])}Gi"}})
                 env_list: list[dict[str, Any]] = []
+                env_from: list[dict[str, Any]] = []
                 if vol.get("endpoint_url"):
-                    env_list.append({"name": "S3_ENDPOINT_URL", "value": str(vol["endpoint_url"])})
+                    env_list.append({"name": "RCLONE_CONFIG_S3_ENDPOINT", "value": str(vol["endpoint_url"])})
                 if vol.get("secret_name"):
-                    env_list.append({"name": "S3_SECRET_REF", "value": str(vol["secret_name"])})
-                k8s_inits.append(
-                    {
-                        "name": f"sync-{k8s_vol_name}"[:56],
-                        "image": "rclone/rclone:1.68",
-                        "args": ["copy", str(vol.get("bucket_uri") or ""), target_path],
-                        "env": env_list,
-                        "volumeMounts": [{"name": k8s_vol_name, "mountPath": target_path}],
-                    }
-                )
+                    sec_ref = re.sub(r"[^a-z0-9-]", "-", str(vol["secret_name"]).strip().lower()).strip("-")[:63] or "s3-creds"
+                    env_from.append({"secretRef": {"name": sec_ref}})
+                init_c: dict[str, Any] = {
+                    "name": f"sync-{k8s_vol_name}"[:56],
+                    "image": "rclone/rclone:1.68",
+                    "args": ["copy", str(vol.get("bucket_uri") or ""), target_path],
+                    "env": env_list,
+                    "volumeMounts": [{"name": k8s_vol_name, "mountPath": target_path}],
+                }
+                if env_from:
+                    init_c["envFrom"] = env_from
+                k8s_inits.append(init_c)
             k8s_mounts.append({"name": k8s_vol_name, "mountPath": target_path, "readOnly": ro})
             resolved.append(
                 {
@@ -768,6 +792,139 @@ class VolumeManager:
             "k8s_pod_volumes": k8s_volumes,
             "k8s_volume_mounts": k8s_mounts,
             "k8s_init_containers": k8s_inits,
+        }
+
+    def find_active_jobs_using_volume(
+        self,
+        *,
+        volume: dict[str, Any],
+        active_jobs: list[dict[str, Any]] | None = None,
+    ) -> list[str]:
+        vid = str(volume.get("id") or "")
+        vname = str(volume.get("name") or "")
+        in_use: list[str] = []
+        for j in list(active_jobs or []):
+            if j.get("state") not in {"Running", "Queued", "PausedByPreemption"}:
+                continue
+            for m in list(j.get("volume_mounts") or []):
+                if str(m.get("volume_id") or "") == vid or str(m.get("name") or "") == vname:
+                    in_use.append(str(j.get("id") or ""))
+                    break
+        return in_use
+
+    def resize_volume(
+        self,
+        *,
+        tenant_id: str,
+        volume_id: str,
+        new_size_gib: int,
+        apply_k8s: bool = False,
+        cluster_registry: Any | None = None,
+    ) -> dict[str, Any]:
+        """Online PVC expansion (Kubernetes PVCs expand only; updates K8s PVC spec when apply_k8s=True)."""
+        rec = self._store.get(_NS_VOLUMES, volume_id)
+        if rec is None or rec.get("tenant_id") != tenant_id:
+            raise KeyError(f"Volume '{volume_id}' not found")
+        cur_size = int(rec.get("size_gib") or 0)
+        target = int(new_size_gib)
+        if target <= cur_size:
+            raise ValueError(f"new_size_gib ({target}) must be strictly greater than current size ({cur_size} GiB)")
+        if target > 102400:
+            raise ValueError("new_size_gib must be <= 102400")
+
+        k8s_patched = False
+        tier = str(rec.get("tier") or "pvc_managed")
+        if apply_k8s and tier in {"pvc_managed", "pvc_existing"} and bool(rec.get("provisioned_live")):
+            pvc_name = str(rec.get("k8s_pvc_name") or f"gp-vol-{rec['name']}")
+            ns = str(rec.get("namespace") or "default")
+            cid = str(rec.get("cluster_id") or "in-cluster-local")
+            sc, body = self._call_cluster_k8s(
+                tenant_id=tenant_id,
+                cluster_id=cid,
+                method="PATCH",
+                path=f"/api/v1/namespaces/{ns}/persistentvolumeclaims/{pvc_name}",
+                payload={"spec": {"resources": {"requests": {"storage": f"{target}Gi"}}}},
+                cluster_registry=cluster_registry,
+            )
+            if sc not in (200, 201):
+                raise ValueError(f"K8s PVC resize failed ({sc}): {body.get('message', '')}")
+            k8s_patched = True
+
+        with self._lock:
+            rec["size_gib"] = target
+            rec["resized_at"] = datetime.now(UTC).isoformat()
+            mf = rec.get("k8s_pvc_manifest")
+            if isinstance(mf, dict):
+                spec = mf.setdefault("spec", {})
+                res_obj = spec.setdefault("resources", {})
+                req_obj = res_obj.setdefault("requests", {})
+                req_obj["storage"] = f"{target}Gi"
+            rec["k8s_message"] = (
+                f"Expanded live PVC to {target} GiB" if k8s_patched else f"Updated volume size to {target} GiB"
+            )
+            self._store.put(_NS_VOLUMES, volume_id, rec, tenant_id=tenant_id)
+        return {**rec, "previous_size_gib": cur_size, "k8s_patched": k8s_patched}
+
+    def gc_expired_volumes(
+        self,
+        *,
+        tenant_id: str,
+        dry_run: bool = True,
+        delete_k8s_pvc: bool = False,
+        active_jobs: list[dict[str, Any]] | None = None,
+        cluster_registry: Any | None = None,
+        now_dt: datetime | None = None,
+    ) -> dict[str, Any]:
+        """Find and optionally prune TTL-expired volumes while protecting any volume still mounted by active jobs."""
+        now = now_dt if now_dt is not None else datetime.now(UTC)
+        expired: list[dict[str, Any]] = []
+        skipped_in_use: list[dict[str, Any]] = []
+        deleted_ids: list[str] = []
+        reclaimed_gib = 0
+
+        for v in self.list_volumes(tenant_id):
+            exp_raw = v.get("expires_at")
+            if not exp_raw:
+                continue
+            try:
+                exp_dt = datetime.fromisoformat(str(exp_raw).replace("Z", "+00:00"))
+            except ValueError:
+                continue
+            if exp_dt > now:
+                continue
+            using_jobs = self.find_active_jobs_using_volume(volume=v, active_jobs=active_jobs)
+            if using_jobs:
+                skipped_in_use.append({"volume_id": v["id"], "name": v["name"], "active_job_ids": using_jobs})
+                continue
+            expired.append(
+                {
+                    "volume_id": v["id"],
+                    "name": v["name"],
+                    "tier": v.get("tier"),
+                    "size_gib": int(v.get("size_gib") or 0),
+                    "expires_at": exp_raw,
+                }
+            )
+            if not dry_run:
+                res = self.delete_volume(
+                    tenant_id=tenant_id,
+                    volume_id=str(v["id"]),
+                    delete_k8s_pvc=delete_k8s_pvc,
+                    cluster_registry=cluster_registry,
+                )
+                if res is not None:
+                    deleted_ids.append(str(v["id"]))
+                    reclaimed_gib += int(v.get("size_gib") or 0)
+            else:
+                reclaimed_gib += int(v.get("size_gib") or 0)
+
+        return {
+            "dry_run": bool(dry_run),
+            "expired_count": len(expired),
+            "expired_volumes": expired,
+            "deleted_ids": deleted_ids,
+            "reclaimable_or_reclaimed_gib": reclaimed_gib,
+            "skipped_in_use": skipped_in_use,
         }
 
     def snapshot_volume(self, *, tenant_id: str, volume_id: str, label: str = "") -> dict[str, Any]:
@@ -1185,7 +1342,8 @@ def register_dx_volumes_secrets_routes(
                     if not ok_c and viol_c is not None:
                         return JSONResponse({"error": viol_c}, status_code=int(viol_c.get("status_code", 403)))
                 if not eff.get("is_admin") and tier in {"pvc_managed", "pvc_existing"}:
-                    gr = eff.get("guardrail") or {}
+                    raw_gr = eff.get("guardrail")
+                    gr = raw_gr if isinstance(raw_gr, dict) else {}
                     max_pvc_gib = int(gr.get("max_persistent_storage_gib") or 0)
                     if max_pvc_gib > 0:
                         used_gib = vol_mgr.get_storage_usage(tid, owner=owner)["persistent_gib"]
@@ -1202,6 +1360,28 @@ def register_dx_volumes_secrets_routes(
                                         "message": (
                                             f"Persistent storage quota exceeded: used {used_gib} GiB + requested "
                                             f"{req_size} GiB > limit {max_pvc_gib} GiB."
+                                        ),
+                                    }
+                                },
+                                status_code=403,
+                            )
+                    max_team_pvc_gib = int(gr.get("max_team_persistent_storage_gib") or 0)
+                    if max_team_pvc_gib > 0:
+                        team_used = vol_mgr.get_storage_usage(tid, team_id=req_team)["persistent_gib"]
+                        if team_used + req_size > max_team_pvc_gib:
+                            return JSONResponse(
+                                {
+                                    "error": {
+                                        "code": "StorageQuotaExceeded",
+                                        "status_code": 403,
+                                        "rule": "max_team_persistent_storage_gib",
+                                        "team_id": req_team,
+                                        "used_gib": team_used,
+                                        "requested_gib": req_size,
+                                        "limit_gib": max_team_pvc_gib,
+                                        "message": (
+                                            f"Team '{req_team}' persistent storage quota exceeded: used {team_used} GiB + "
+                                            f"requested {req_size} GiB > limit {max_team_pvc_gib} GiB."
                                         ),
                                     }
                                 },
@@ -1329,11 +1509,9 @@ def register_dx_volumes_secrets_routes(
                 {"error": {"code": "NotFound", "message": str(exc)}}, status_code=404
             )
 
-    @app.delete("/api/v1/volumes/{volume_id}", include_in_schema=False)
-    def delete_volume_route(
-        volume_id: str,
-        delete_k8s_pvc: bool = False,
-        authorization: str | None = Header(default=None),
+    @app.post("/api/v1/volumes/gc", include_in_schema=False)
+    async def gc_expired_volumes_route(
+        request: Request, authorization: str | None = Header(default=None)
     ):
         tid, _owner = authenticate_actor_or_api_key(
             uow_factory,
@@ -1341,12 +1519,175 @@ def register_dx_volumes_secrets_routes(
             token_parser,
             authorization,
             api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="ops:admin",
+        )
+        body = await request.json() if (await request.body()) else {}
+        sched_eng = getattr(app.state, "scheduler_engine", None) or getattr(
+            app.state, "scheduling_policy_engine", None
+        )
+        active_jobs = sched_eng.list_jobs(tid) if (sched_eng is not None and hasattr(sched_eng, "list_jobs")) else []
+        res = vol_mgr.gc_expired_volumes(
+            tenant_id=tid,
+            dry_run=bool(body.get("dry_run", True)),
+            delete_k8s_pvc=bool(body.get("delete_k8s_pvc", False)),
+            active_jobs=active_jobs,
+            cluster_registry=getattr(app.state, "cluster_registry", None),
+        )
+        return JSONResponse(res)
+
+    @app.post("/api/v1/volumes/{volume_id}/resize", include_in_schema=False)
+    async def resize_volume_route(
+        volume_id: str, request: Request, authorization: str | None = Header(default=None)
+    ):
+        tid, owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
             required_scope="workloads:submit",
         )
+        existing = vol_mgr.get_volume(tid, volume_id)
+        if existing is None:
+            return JSONResponse({"error": {"code": "NotFound", "message": "Volume not found"}}, status_code=404)
+        gr_mgr = getattr(app.state, "guardrail_profile_manager", None)
+        eff = (
+            gr_mgr.resolve_effective(
+                tenant_id=tid,
+                owner_id=owner,
+                user_account_manager=getattr(app.state, "user_account_manager", None),
+                team_budget_cap_manager=getattr(app.state, "team_budget_cap_manager", None),
+            )
+            if gr_mgr is not None
+            else {"is_admin": True}
+        )
+        if not eff.get("is_admin") and str(existing.get("owner") or "") != str(owner):
+            return JSONResponse(
+                {
+                    "error": {
+                        "code": "VolumeAccessDenied",
+                        "message": f"Only volume owner '{existing.get('owner')}' or an admin can resize '{existing['name']}'.",
+                    }
+                },
+                status_code=403,
+            )
+        try:
+            body = await request.json()
+            new_size = int(body.get("new_size_gib") or body.get("size_gib") or 0)
+            delta = new_size - int(existing.get("size_gib") or 0)
+            if not eff.get("is_admin") and delta > 0 and existing.get("tier") in {"pvc_managed", "pvc_existing"}:
+                raw_gr = eff.get("guardrail")
+                gr = raw_gr if isinstance(raw_gr, dict) else {}
+                max_pvc = int(gr.get("max_persistent_storage_gib") or 0)
+                if max_pvc > 0:
+                    used = vol_mgr.get_storage_usage(tid, owner=owner)["persistent_gib"]
+                    if used + delta > max_pvc:
+                        return JSONResponse(
+                            {
+                                "error": {
+                                    "code": "StorageQuotaExceeded",
+                                    "rule": "max_persistent_storage_gib",
+                                    "message": f"Resize exceeds persistent storage quota ({used + delta} > {max_pvc} GiB).",
+                                }
+                            },
+                            status_code=403,
+                        )
+                max_team_pvc = int(gr.get("max_team_persistent_storage_gib") or 0)
+                if max_team_pvc > 0:
+                    team_name = str(existing.get("team_id") or "default")
+                    t_used = vol_mgr.get_storage_usage(tid, team_id=team_name)["persistent_gib"]
+                    if t_used + delta > max_team_pvc:
+                        return JSONResponse(
+                            {
+                                "error": {
+                                    "code": "StorageQuotaExceeded",
+                                    "rule": "max_team_persistent_storage_gib",
+                                    "team_id": team_name,
+                                    "message": f"Resize exceeds team '{team_name}' persistent storage quota ({t_used + delta} > {max_team_pvc} GiB).",
+                                }
+                            },
+                            status_code=403,
+                        )
+            res = vol_mgr.resize_volume(
+                tenant_id=tid,
+                volume_id=existing["id"],
+                new_size_gib=new_size,
+                apply_k8s=bool(body.get("apply_k8s", body.get("patch_k8s", False))),
+                cluster_registry=getattr(app.state, "cluster_registry", None),
+            )
+            return JSONResponse(res)
+        except (ValueError, RuntimeError) as exc:
+            return JSONResponse(
+                {"error": {"code": "ResizeError", "message": str(exc)}}, status_code=422
+            )
+
+    @app.delete("/api/v1/volumes/{volume_id}", include_in_schema=False)
+    def delete_volume_route(
+        volume_id: str,
+        delete_k8s_pvc: bool = False,
+        force: bool = False,
+        authorization: str | None = Header(default=None),
+    ):
+        tid, owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="workloads:submit",
+        )
+        existing = vol_mgr.get_volume(tid, volume_id)
+        if existing is None:
+            return JSONResponse(
+                {"error": {"code": "NotFound", "message": "Volume not found"}}, status_code=404
+            )
+        gr_mgr = getattr(app.state, "guardrail_profile_manager", None)
+        eff = (
+            gr_mgr.resolve_effective(
+                tenant_id=tid,
+                owner_id=owner,
+                user_account_manager=getattr(app.state, "user_account_manager", None),
+                team_budget_cap_manager=getattr(app.state, "team_budget_cap_manager", None),
+            )
+            if gr_mgr is not None
+            else {"is_admin": True}
+        )
+        is_admin = bool(eff.get("is_admin"))
+        # P0-1A: Volume Ownership RBAC
+        if not is_admin and str(existing.get("owner") or "") != str(owner):
+            return JSONResponse(
+                {
+                    "error": {
+                        "code": "VolumeAccessDenied",
+                        "message": f"Only volume owner '{existing.get('owner')}' or an admin can delete '{existing['name']}'.",
+                    }
+                },
+                status_code=403,
+            )
+        # P0-1B: In-Use Delete Guard (blocks deleting a volume mounted by Running/Queued jobs!)
+        sched_eng = getattr(app.state, "scheduler_engine", None) or getattr(
+            app.state, "scheduling_policy_engine", None
+        )
+        active_jobs = sched_eng.list_jobs(tid) if (sched_eng is not None and hasattr(sched_eng, "list_jobs")) else []
+        in_use_jobs = vol_mgr.find_active_jobs_using_volume(volume=existing, active_jobs=active_jobs)
+        if in_use_jobs and not (force and is_admin):
+            return JSONResponse(
+                {
+                    "error": {
+                        "code": "VolumeInUse",
+                        "active_job_ids": in_use_jobs,
+                        "message": (
+                            f"Volume '{existing['name']}' is currently mounted by active job(s): "
+                            f"{', '.join(in_use_jobs)}. Cancel/complete jobs first or pass force=true as admin."
+                        ),
+                    }
+                },
+                status_code=409,
+            )
         try:
             res = vol_mgr.delete_volume(
                 tenant_id=tid,
-                volume_id=volume_id,
+                volume_id=existing["id"],
                 delete_k8s_pvc=delete_k8s_pvc,
                 cluster_registry=getattr(app.state, "cluster_registry", None),
             )

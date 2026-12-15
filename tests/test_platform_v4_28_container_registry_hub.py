@@ -139,7 +139,7 @@ def test_v428_dynamic_image_policy_scheduler_injection_mcp_and_ui(h) -> None:
     init_platform_extensions(h.dsn)
     app = create_app(h.service, h.db.run, "test-secret-v428-registry-hub-32chars!", profile="local")
     client = TestClient(app)
-    assert client.get("/version").json()["version"] == "4.28.0"
+    assert client.get("/version").json()["version"] == "4.29.0"
     assert "Universal Container Registry Hub" in client.get("/ui").text
 
     r_boot = client.post(

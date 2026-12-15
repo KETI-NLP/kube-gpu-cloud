@@ -723,6 +723,29 @@ class SmartGpuAllocatorManager:
                     claimed[(n_name, int(p.get("gpu_index", 0)))] = rec
         return claimed
 
+    def _active_reserved_storage_by_node(
+        self, tenant_id: str, cluster_id: str | None
+    ) -> dict[str, float]:
+        """Authoritative map of node -> sum(required_storage_gib) across Active allocations (v4.29.0)."""
+        norm_cid = self._norm_cid(cluster_id)
+        reserved: dict[str, float] = {}
+        for rec in self._store.list(_NS_SMART_ALLOCATIONS, tenant_id=tenant_id):
+            if str(rec.get("status", "")).lower() != "active":
+                continue
+            if self._norm_cid(rec.get("cluster_id")) != norm_cid:
+                continue
+            raw_st = rec.get("required_storage_gib")
+            if raw_st is None:
+                wp = rec.get("workload_profile")
+                raw_st = wp.get("required_storage_gib") if isinstance(wp, dict) else 0.0
+            st = float(raw_st or 0.0)
+            if st <= 0.0:
+                continue
+            n_name = str(rec.get("node") or "")
+            if n_name:
+                reserved[n_name] = round(reserved.get(n_name, 0.0) + st, 2)
+        return reserved
+
     def match(
         self,
         *,
@@ -812,13 +835,24 @@ class SmartGpuAllocatorManager:
             raw_nodes = []
             inventory_source = "empty"
 
-        # Overlay authoritative persisted Active allocations so live K8s syncs can NEVER cause double-booking!
+        # Overlay authoritative persisted Active allocations (GPUs + ephemeral storage!) so concurrent calls NEVER double-book!
         claimed_slots = {} if override_nodes is not None else self._active_claimed_slots(tenant_id, norm_cid)
-        if claimed_slots:
+        reserved_storage = {} if override_nodes is not None else self._active_reserved_storage_by_node(tenant_id, norm_cid)
+        if claimed_slots or reserved_storage:
             merged_nodes: list[dict[str, Any]] = []
             for raw_n in raw_nodes:
                 n_copy = dict(raw_n)
                 n_name = str(n_copy.get("node", ""))
+                res_st = float(reserved_storage.get(n_name, 0.0))
+                if res_st > 0.0:
+                    if n_copy.get("storage_schedulable_gib") is not None:
+                        n_copy["storage_schedulable_gib"] = round(
+                            max(0.0, float(n_copy["storage_schedulable_gib"]) - res_st), 2
+                        )
+                    if n_copy.get("storage_available_gib") is not None:
+                        n_copy["storage_available_gib"] = round(
+                            max(0.0, float(n_copy["storage_available_gib"]) - res_st), 2
+                        )
                 g_copies: list[dict[str, Any]] = []
                 for idx, raw_g in enumerate(list(n_copy.get("gpus") or [])):
                     g_copy = dict(raw_g)
@@ -1499,6 +1533,7 @@ class SmartGpuAllocatorManager:
             "allocation_mode": best["allocation_mode"],
             "mig_profile": best["mig_profile"],
             "total_vram_gib": best["total_vram_gib"],
+            "required_storage_gib": round(float((result.get("workload_profile") or {}).get("required_storage_gib") or 0.0), 2),
             "score": best["score"],
             "score_breakdown": best["score_breakdown"],
             "estimated_hourly_microcredits": best["estimated_hourly_microcredits"],

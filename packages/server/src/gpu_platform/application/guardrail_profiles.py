@@ -149,6 +149,7 @@ class GuardrailProfileManager:
         blocked_mcp_tools: list[str] | None = None,
         allow_urgent_expedite: bool = False,
         max_persistent_storage_gib: int = 0,
+        max_team_persistent_storage_gib: int = 0,
         max_ephemeral_storage_gib: int = 0,
     ) -> dict[str, Any]:
         clean_name = str(name or "").strip()
@@ -181,6 +182,7 @@ class GuardrailProfileManager:
                 "blocked_mcp_tools": blocked,
                 "allow_urgent_expedite": bool(allow_urgent_expedite),
                 "max_persistent_storage_gib": max(0, int(max_persistent_storage_gib)),
+                "max_team_persistent_storage_gib": max(0, int(max_team_persistent_storage_gib)),
                 "max_ephemeral_storage_gib": max(0, int(max_ephemeral_storage_gib)),
                 "is_preset": bool(prev.get("is_preset", False)) if prev else False,
                 "created_at": str(prev.get("created_at", now)) if prev else now,
@@ -868,6 +870,7 @@ def register_guardrail_profile_routes(
                     else body.get("allow_expedite", False)
                 ),
                 max_persistent_storage_gib=int(body.get("max_persistent_storage_gib") or 0),
+                max_team_persistent_storage_gib=int(body.get("max_team_persistent_storage_gib") or 0),
                 max_ephemeral_storage_gib=int(body.get("max_ephemeral_storage_gib") or 0),
             )
         except (ValueError, TypeError) as exc:
@@ -911,6 +914,7 @@ def register_guardrail_profile_routes(
                     else body.get("allow_expedite", False)
                 ),
                 max_persistent_storage_gib=int(body.get("max_persistent_storage_gib") or 0),
+                max_team_persistent_storage_gib=int(body.get("max_team_persistent_storage_gib") or 0),
                 max_ephemeral_storage_gib=int(body.get("max_ephemeral_storage_gib") or 0),
             )
         except (ValueError, TypeError) as exc:

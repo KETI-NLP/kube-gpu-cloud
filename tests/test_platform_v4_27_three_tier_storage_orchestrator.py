@@ -180,7 +180,7 @@ def test_v427_rest_mcp_storage_quotas_volume_mounts_and_ui(h) -> None:
     init_platform_extensions(h.dsn)
     app = create_app(h.service, h.db.run, "test-secret-v427-3tier-storage-32chars!", profile="local")
     client = TestClient(app)
-    assert client.get("/version").json()["version"] == "4.28.0"
+    assert client.get("/version").json()["version"] == "4.29.0"
     assert "3-Tier Managed Volumes" in client.get("/ui").text
 
     r_boot = client.post(
@@ -278,5 +278,5 @@ def test_v427_rest_mcp_storage_quotas_volume_mounts_and_ui(h) -> None:
     assert len(job["volume_mounts"]) == 1
     assert job["pod_storage_spec"]["k8s_init_containers"][0]["args"][1] == "s3://lab/corpus"
 
-    del_res = _mcp("gpu_delete_volume", {"volume_id": s3_vol["id"]})
+    del_res = _mcp("gpu_delete_volume", {"volume_id": s3_vol["id"], "force": True})
     assert del_res["deleted"] is True
