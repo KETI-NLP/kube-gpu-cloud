@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import re
 import threading
 import time
 from datetime import UTC, datetime, timedelta
@@ -1829,6 +1830,33 @@ class PluggableSchedulerEngine:
         req_tags = [str(t).strip().lower() for t in (job.get("required_node_tags") or []) if str(t).strip()]
         if req_tags:
             pod_spec["nodeSelector"] = {f"gpu-platform.io/tag-{t}": "true" for t in req_tags}
+        git_repo = str(job.get("git_repo") or "").strip()
+        if git_repo:
+            volumes.append({"name": "git-repo", "emptyDir": {}})
+            vol_mounts.append({"name": "git-repo", "mountPath": "/workspace/repo"})
+            safe_br = re.sub(r"[^a-zA-Z0-9._/-]", "", str(job.get("git_branch") or "main")) or "main"
+            init_containers.append(
+                {
+                    "name": "git-clone",
+                    "image": "alpine/git:2.47.2",
+                    "args": ["clone", "--depth", "1", "--branch", safe_br, git_repo, "/workspace/repo"],
+                    "volumeMounts": [{"name": "git-repo", "mountPath": "/workspace/repo"}],
+                }
+            )
+            container["volumeMounts"] = vol_mounts
+            pod_spec["initContainers"] = init_containers
+            pod_spec["volumes"] = volumes
+        if bool(job.get("mount_shared_cache", False)):
+            volumes.append({"name": "shared-ml-cache", "emptyDir": {}})
+            vol_mounts.append({"name": "shared-ml-cache", "mountPath": "/root/.cache"})
+            container["volumeMounts"] = vol_mounts
+            pod_spec["volumes"] = volumes
+            container.setdefault("env", []).extend(
+                [
+                    {"name": "HF_HOME", "value": "/root/.cache/huggingface"},
+                    {"name": "PIP_CACHE_DIR", "value": "/root/.cache/pip"},
+                ]
+            )
 
         return {
             "apiVersion": "batch/v1",
@@ -2302,8 +2330,22 @@ def register_scheduling_policy_routes(
 
             req_node_tags = normalize_node_tags(body.get("required_node_tags"))
             target_node_hint = str(body.get("target_node") or "").strip() or None
+            req_git_repo = str(body.get("git_repo") or "").strip() or None
+            req_git_branch = str(body.get("git_branch") or "main").strip() or "main"
+            req_mount_cache = bool(body.get("mount_shared_cache", False))
+            req_grant_code = str(body.get("grant_code") or "").strip() or None
             ngm = getattr(app.state, "node_governance_manager", None)
-            eq_log_in = body.get("equipment_log") if isinstance(body.get("equipment_log"), dict) else None
+            raw_eq_in = body.get("equipment_log") if isinstance(body.get("equipment_log"), dict) else None
+            eq_log_in = (
+                ngm.merge_with_user_defaults(
+                    tenant_id=tid,
+                    owner=owner,
+                    incoming=raw_eq_in,
+                    fallback_summary=str(body.get("name") or ""),
+                )
+                if ngm is not None
+                else raw_eq_in
+            )
             enforced_pol: dict[str, Any] | None = None
             enforced_tpl: dict[str, Any] | None = None
             if ngm is not None:
@@ -2377,10 +2419,18 @@ def register_scheduling_policy_routes(
                 cluster_id=req_cid,
                 replay_manifest=body.get("replay_manifest"),
             )
-            if req_node_tags or target_node_hint:
-                doc["required_node_tags"] = req_node_tags
+            if req_node_tags or target_node_hint or req_git_repo or req_mount_cache or req_grant_code:
+                if req_node_tags:
+                    doc["required_node_tags"] = req_node_tags
                 if target_node_hint and not doc.get("assigned_nodes"):
                     doc["target_node"] = target_node_hint
+                if req_git_repo:
+                    doc["git_repo"] = req_git_repo
+                    doc["git_branch"] = req_git_branch
+                if req_mount_cache:
+                    doc["mount_shared_cache"] = True
+                if req_grant_code:
+                    doc["grant_code"] = req_grant_code
                 eng._store.put(_NS_JOBS, doc["id"], doc, tenant_id=tid)
             if ngm is not None and (enforced_pol is not None or eq_log_in is not None):
                 elog = ngm.create_log(
@@ -2391,6 +2441,7 @@ def register_scheduling_policy_routes(
                     cluster_id=req_cid,
                     node_name=str((enforced_pol or {}).get("node_name") or target_node_hint or ""),
                     job_id=str(doc["id"]),
+                    grant_code=req_grant_code,
                     status="InProgress",
                     strict=enforced_pol is not None,
                 )

@@ -45,6 +45,7 @@ from gpu_platform.application.gateway_and_experiments import register_gateway_an
 from gpu_platform.application.gitops_operator import register_gitops_operator_routes
 from gpu_platform.application.governance_and_capacity import register_governance_and_capacity_routes
 from gpu_platform.application.gpu_health import register_gpu_health_routes
+from gpu_platform.application.grants_and_admin_ops import register_grants_and_admin_ops_routes
 from gpu_platform.application.guardrail_profiles import register_guardrail_profile_routes
 from gpu_platform.application.iam_policy import register_iam_policy_routes
 from gpu_platform.application.k8s_actuation import register_k8s_actuation_routes
@@ -880,7 +881,7 @@ def create_app(
         state_store=active_state_store,
         signing_secret=cursor_secret,
         metrics_registry=metrics_registry,
-        platform_version="4.34.0",
+        platform_version="4.35.0",
     )
     register_multimodal_and_reconciler_routes(
         app,
@@ -1010,12 +1011,19 @@ def create_app(
         token,
         state_store=active_state_store,
     )
+    register_grants_and_admin_ops_routes(
+        app,
+        service.uow,
+        run,
+        token,
+        state_store=active_state_store,
+    )
     register_self_service_and_docs_routes(
         app,
         service.uow,
         run,
         token,
         state_store=active_state_store,
-        platform_version="4.34.0",
+        platform_version="4.35.0",
     )
     return app

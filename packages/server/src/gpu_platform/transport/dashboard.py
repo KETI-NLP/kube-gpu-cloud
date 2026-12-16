@@ -1231,10 +1231,34 @@ DASHBOARD_HTML = """<!DOCTYPE html>
           </div>
 
           <div id="actTab-jobs">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+              <span style="font-size:12px;color:var(--muted);">Select 2+ runs to overlay their training loss curves side-by-side.</span>
+              <div style="display:flex;gap:6px;align-items:center;">
+                <select id="actCompareMetric" style="width:120px;font-size:12px;">
+                  <option value="loss">Loss</option>
+                  <option value="eval_loss">Eval Loss</option>
+                  <option value="accuracy">Accuracy</option>
+                  <option value="lr">Learning Rate</option>
+                </select>
+                <button type="button" class="secondary" id="actCompareSelectedBtn" style="padding:4px 10px;font-size:11.5px;">Compare Selected Runs</button>
+              </div>
+            </div>
             <table>
-              <thead><tr><th>Job / Cluster</th><th>Compute &amp; Storage</th><th>Status</th><th>Duration</th><th>Actions</th></tr></thead>
-              <tbody id="actJobsBody"><tr><td colspan="5" style="color:var(--muted);">Loading your jobs…</td></tr></tbody>
+              <thead><tr><th style="width:28px;"></th><th>Job / Cluster</th><th>Compute &amp; Storage</th><th>Status</th><th>Duration</th><th>Actions</th></tr></thead>
+              <tbody id="actJobsBody"><tr><td colspan="6" style="color:var(--muted);">Loading your jobs…</td></tr></tbody>
             </table>
+
+            <!-- Multi-Run Experiment Loss Comparison Panel (v4.35.0) -->
+            <div class="loss-card" id="actComparePanel" style="display:none;margin-bottom:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+                <div>
+                  <strong style="font-size:13px;">Multi-Run Experiment Comparison</strong>
+                  <span class="badge" id="actCompareBadge" style="margin-left:6px;">0 runs</span>
+                </div>
+                <div id="actCompareLegend" style="display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;"></div>
+              </div>
+              <svg id="actCompareChartSvg" viewBox="0 0 680 185" style="width:100%;height:185px;display:block;"></svg>
+            </div>
 
             <!-- Built-In Air-Gapped Training Metrics & Loss Curve Tracker (v4.33.0) -->
             <div class="loss-card" id="actLossPanel">
@@ -1635,6 +1659,9 @@ DASHBOARD_HTML = """<!DOCTYPE html>
             <input id="wsGpus" type="number" value="1" min="0" max="8" style="width:72px;" title="GPUs (0 = CPU-only)" />
             <select id="wsVolumeSelect" title="Attach Managed PVC Volume (optional)" style="min-width:160px;"><option value="">No PVC Mount</option></select>
             <input id="wsIdle" type="number" value="30" min="5" max="1440" style="width:86px;" title="Idle timeout (min)" />
+            <input id="wsGitRepo" type="text" placeholder="Git repo URL (auto-clone into /workspace)" style="width:230px;" title="Optional Git repo URL cloned via initContainer" />
+            <input id="wsGrantCode" type="text" placeholder="Grant code (과제번호)" style="width:140px;" title="Optional Research Grant code" />
+            <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;white-space:nowrap;" title="Mount shared pip/HuggingFace cache at /root/.cache"><input id="wsSharedCache" type="checkbox" checked /> Shared HF/Pip Cache</label>
             <button id="launchLiveWsBtn">Launch Live Pod</button>
             <button id="previewLiveWsBtn" class="secondary">Preview Manifest</button>
             <button id="launchWsBtn" class="secondary" style="display:none;">Launch Workspace</button>
@@ -1700,7 +1727,58 @@ DASHBOARD_HTML = """<!DOCTYPE html>
           </div>
         </div>
 
-        <!-- Section 1: Cluster Node Tags & Per-Equipment Log Policy -->
+        <!-- Section 1: My Equipment Log Default Profile (v4.35.0) -->
+        <section class="panel" id="equipDefaultsPanel">
+          <div class="panel-head">
+            <div>
+              <h3>My Equipment Log Default Profile (자동입력 기본값)</h3>
+              <div class="panel-desc">Save your affiliation, researcher name, default usage purpose, and grant code once — all future jobs &amp; workspaces auto-fill i-Tube logs automatically.</div>
+            </div>
+            <button type="button" id="saveEquipDefaultsBtn">Save Defaults</button>
+          </div>
+          <div class="row-form" style="flex-wrap:wrap;">
+            <input id="eqDefUserName" type="text" placeholder="Researcher Name (사용자명)" style="width:155px;" />
+            <select id="eqDefUsagePurpose" style="width:140px;" title="사용목적 (i-Tube)">
+              <option value="시험">시험 (Test)</option>
+              <option value="분석">분석 (Analysis)</option>
+              <option value="계측">계측 (Measure)</option>
+              <option value="생산">생산 (Prod)</option>
+              <option value="교육">교육 (Edu)</option>
+              <option value="기타">기타 (Other)</option>
+            </select>
+            <select id="eqDefUsageType" style="width:145px;" title="활용유형 (i-Tube)">
+              <option value="내부">내부 (Internal)</option>
+              <option value="내부 타부서">내부 타부서</option>
+              <option value="외부">외부 (External)</option>
+              <option value="간접지원">간접지원</option>
+            </select>
+            <select id="eqDefDisclosure" style="width:130px;" title="세부지원공개여부">
+              <option value="Y">공개 (Y)</option>
+              <option value="N">비공개 (N)</option>
+            </select>
+            <input id="eqDefGrantCode" type="text" placeholder="Default Grant Code (기본 과제번호)" style="width:190px;" />
+          </div>
+        </section>
+
+        <!-- Section 1B: Research Grants / Projects (과제) Registry & Compliance Reports (v4.35.0) -->
+        <section class="panel" id="grantsPanel">
+          <div class="panel-head">
+            <div>
+              <h3>Research Grants &amp; Projects (과제 관리 · 정산 리포트)</h3>
+              <div class="panel-desc">Tag GPU jobs, workspaces, and equipment logs with a Grant Code (과제번호) to aggregate GPU-hrs, spend, and export compliance reports (.xlsx / .csv).</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="mono" id="grantsCount">0 grants</span>
+              <button type="button" class="secondary" id="openNewGrantModalBtn">+ Register Grant</button>
+            </div>
+          </div>
+          <table>
+            <thead><tr><th>Grant Code / Title</th><th>Agency / PI</th><th>Budget &amp; GPU Quota</th><th>Period</th><th>Compliance Report</th></tr></thead>
+            <tbody id="grantsBody"><tr><td colspan="5" style="color:var(--muted);">No research grants registered yet. Click "+ Register Grant" to track GPU-hrs and compliance logs per project.</td></tr></tbody>
+          </table>
+        </section>
+
+        <!-- Section 2: Cluster Node Tags & Per-Equipment Log Policy -->
         <section class="panel" id="nodeGovPanel">
           <div class="panel-head">
             <div>
@@ -1912,6 +1990,8 @@ DASHBOARD_HTML = """<!DOCTYPE html>
             <input id="schedJobStorageGib" type="number" value="0" min="0" max="10240" style="width:92px;" title="Tier-1 Ephemeral NVMe (GiB)" placeholder="NVMe GiB" />
             <input id="schedJobVolumes" type="text" placeholder="Volumes (e.g. team-data:/data:ro)" style="width:210px;" title="Optional comma-separated Tier-2/3 volume mounts (vol:/path:ro|rw)" />
             <input id="schedJobNodeTags" type="text" placeholder="Node tags (e.g. benchmark)" style="width:170px;" title="Optional comma-separated required node tags" />
+            <input id="schedJobGitRepo" type="text" placeholder="Git repo URL (optional)" style="width:200px;" title="Optional Git repo URL auto-cloned via initContainer" />
+            <input id="schedJobGrantCode" type="text" placeholder="Grant code (과제번호)" style="width:140px;" title="Optional Research Grant code" />
             <input id="schedJobImage" type="text" placeholder="Container image (optional)" style="width:200px;" title="Optional container image URI (checked against registered registries)" />
             <select id="schedJobPriority" style="width:130px;">
               <option value="normal">Normal</option>
@@ -2418,6 +2498,69 @@ DASHBOARD_HTML = """<!DOCTYPE html>
           </div>
         </div>
 
+        <!-- Unified Admin Approval Inbox (v4.35.0) -->
+        <section class="panel" id="adminInboxPanel" data-admin-only="1">
+          <div class="panel-head">
+            <div>
+              <h3>Unified Admin Approval Inbox</h3>
+              <div class="panel-desc">Single queue for 4-Eyes PendingApproval jobs, GPU quota boosts, and team credit top-up requests</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="badge" id="adminInboxBadge">0 pending</span>
+              <button type="button" class="secondary" id="refreshAdminInboxBtn" style="padding:4px 9px;font-size:12px;">Refresh Inbox</button>
+            </div>
+          </div>
+          <table>
+            <thead><tr><th>Type</th><th>Request / Title</th><th>Requester</th><th>Summary</th><th>Created</th><th>Decision</th></tr></thead>
+            <tbody id="adminInboxBody"><tr><td colspan="6" style="color:var(--muted);">No pending approvals — inbox clear.</td></tr></tbody>
+          </table>
+        </section>
+
+        <!-- Node Maintenance Workflow: Cordon / Safe Drain / Uncordon (v4.35.0) -->
+        <section class="panel" id="nodeMaintPanel" data-admin-only="1">
+          <div class="panel-head">
+            <div>
+              <h3>Node Maintenance Workflow (Cordon · Safe Drain · Uncordon)</h3>
+              <div class="panel-desc">Safely isolate a GPU server for hardware maintenance — Safe Drain checkpoints running jobs and finalizes open equipment logs automatically.</div>
+            </div>
+            <span class="mono" id="nodeMaintStatusMsg">Ready</span>
+          </div>
+          <div class="row-form" style="flex-wrap:wrap;">
+            <input id="maintClusterInput" type="text" placeholder="Cluster ID (blank = active)" style="width:170px;" />
+            <input id="maintNodeInput" type="text" placeholder="Node Name (e.g. workstation2)" style="width:190px;" />
+            <input id="maintReasonInput" type="text" placeholder="Maintenance reason (e.g. Driver upgrade)" style="flex:1;min-width:190px;" />
+            <button type="button" class="secondary" id="maintCordonBtn">Cordon</button>
+            <button type="button" class="danger" id="maintDrainBtn">Safe Drain</button>
+            <button type="button" class="okbtn" id="maintUncordonBtn">Uncordon</button>
+          </div>
+          <table>
+            <thead><tr><th>Node / Cluster</th><th>Status</th><th>K8s Sync</th><th>Evacuated Jobs</th><th>Reason / Updated</th></tr></thead>
+            <tbody id="nodeMaintBody"><tr><td colspan="5" style="color:var(--muted);">All cluster nodes are currently schedulable.</td></tr></tbody>
+          </table>
+        </section>
+
+        <!-- 2-Stage Zombie GPU Auto-Reaper Policy & Controls (v4.35.0) -->
+        <section class="panel" id="zombieReaperPolicyPanel" data-admin-only="1">
+          <div class="panel-head">
+            <div>
+              <h3>2-Stage Zombie GPU Auto-Reaper Policy</h3>
+              <div class="panel-desc">Stage 1 warns idle GPU owners -> Stage 2 auto-checkpoints, reclaims GPUs &amp; closes equipment logs (exempts tagged keep-alive runs).</div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="secondary" id="saveZombiePolicyBtn">Save Policy</button>
+              <button type="button" class="secondary" id="runZombieDryBtn">Run Dry-Run</button>
+              <button type="button" id="runZombieApplyBtn">Execute Reclaim</button>
+            </div>
+          </div>
+          <div class="row-form" style="flex-wrap:wrap;">
+            <label style="font-size:12px;color:var(--muted);">Stage 1 Warn (min): <input id="zreapWarnMin" type="number" value="30" min="1" style="width:68px;margin-left:4px;" /></label>
+            <label style="font-size:12px;color:var(--muted);">Stage 2 Reclaim (min): <input id="zreapReclaimMin" type="number" value="60" min="2" style="width:68px;margin-left:4px;" /></label>
+            <label style="font-size:12px;color:var(--muted);">Idle SM &lt;= (%): <input id="zreapSmPct" type="number" value="5" min="0" max="100" style="width:64px;margin-left:4px;" /></label>
+            <input id="zreapExemptTags" type="text" value="keep-alive, interactive-debug" placeholder="Exempt tags (comma-separated)" style="width:230px;" />
+          </div>
+          <div class="mono" id="zreapRunSummary" style="font-size:11.5px;color:var(--muted);">Policy loaded — idle GPUs tagged keep-alive are never reclaimed.</div>
+        </section>
+
         <section class="panel" id="v34ClusterMonitor">
           <div class="panel-head">
             <h3>Active Cluster Alerts</h3>
@@ -2772,6 +2915,18 @@ DASHBOARD_HTML = """<!DOCTYPE html>
             <button id="registerClusterBtn">+ Register Cluster</button>
           </div>
           <div id="clusterTestResult" class="visual-area"></div>
+        </section>
+
+        <!-- Kubeconfig X.509 Client Certificate Expiry Monitor (v4.35.0) -->
+        <section class="panel" id="certExpiryPanel">
+          <div class="panel-head">
+            <div>
+              <h3>Kubeconfig Client Certificate Expiry Monitor</h3>
+              <div class="panel-desc">Inspects X.509 client-certificate-data inside stored cluster kubeconfigs and alerts on D-30 (Warning) / D-7 (Critical).</div>
+            </div>
+            <button type="button" class="secondary" id="refreshCertExpiryBtn" style="padding:4px 9px;font-size:12px;">Check Certificates</button>
+          </div>
+          <div id="certExpiryStrip" style="display:flex;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--muted);">Checking registered cluster certificates…</div>
         </section>
 
         <section class="panel">
@@ -3165,6 +3320,57 @@ DASHBOARD_HTML = """<!DOCTYPE html>
   </div>
 </div>
 
+<!-- Zero-SSH Managed Volume File Browser Modal (v4.35.0) -->
+<div class="modal-overlay" id="volFilesModal">
+  <div class="modal-card" style="width:min(680px,96vw);max-height:88vh;overflow-y:auto;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <strong style="font-size:15px;" id="volFilesModalTitle">Volume File Browser</strong>
+      <button id="closeVolFilesModalBtn" class="ghost" title="Close">✕</button>
+    </div>
+    <input type="hidden" id="volFilesCurrentId" />
+    <div class="row-form" style="margin-bottom:10px;">
+      <input id="volFilePathInput" type="text" placeholder="Relative path (e.g. configs/train.yaml or train.py)" style="flex:1;" />
+      <button type="button" id="uploadVolFileBtn">Upload / Save File</button>
+    </div>
+    <div class="field" style="margin-bottom:10px;">
+      <label>File Content (UTF-8 Script / YAML / JSON)</label>
+      <textarea id="volFileContentInput" rows="5" placeholder="# Paste training script, config YAML, or dataset list..." style="width:100%;font-family:ui-monospace,monospace;font-size:12px;"></textarea>
+    </div>
+    <table>
+      <thead><tr><th>Path</th><th>Size</th><th>Updated</th><th>Actions</th></tr></thead>
+      <tbody id="volFilesTableBody"><tr><td colspan="4" style="color:var(--muted);">No files uploaded to this volume yet.</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Register Research Grant Modal (v4.35.0) -->
+<div class="modal-overlay" id="grantModal">
+  <div class="modal-card" style="width:min(540px,95vw);">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <strong style="font-size:15px;">Register Research Grant / Project (과제 등록)</strong>
+      <button id="closeGrantModalBtn" class="ghost" title="Close">✕</button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div class="field"><label>Grant Code (과제번호) *</label><input id="grCodeInput" type="text" placeholder="e.g. IITP-2026-001" /></div>
+      <div class="field"><label>Funding Agency (지원기관)</label><input id="grAgencyInput" type="text" value="IITP" placeholder="IITP / NRF / MSIT" /></div>
+    </div>
+    <div class="field"><label>Project Title (과제명) *</label><input id="grTitleInput" type="text" placeholder="e.g. Sovereign Multimodal LLM Training" /></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div class="field"><label>PI Name (과제책임자)</label><input id="grPiInput" type="text" placeholder="e.g. Dr. Kim" /></div>
+      <div class="field"><label>GPU-Hours Quota</label><input id="grGpuQuotaInput" type="number" value="500" min="0" /></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+      <div class="field"><label>Budget (uC)</label><input id="grBudgetInput" type="number" value="5000000" min="0" /></div>
+      <div class="field"><label>Start Date</label><input id="grStartInput" type="date" /></div>
+      <div class="field"><label>End Date</label><input id="grEndInput" type="date" /></div>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;">
+      <button type="button" id="cancelGrantModalBtn" class="secondary">Cancel</button>
+      <button type="button" id="saveGrantModalBtn">Register Grant</button>
+    </div>
+  </div>
+</div>
+
 <!-- OpenRouter-Style Guardrail Modal (v4.10.0) -->
 <div class="modal-overlay" id="guardrailModal">
   <div class="modal-card" style="width:min(540px,95vw);">
@@ -3518,12 +3724,12 @@ function navigateTo(pageId) {
     if (pageId === "overview") { if (!lastServicesData || !lastStorageData) loadClusterServicesAndStorage(true); loadMyActivityNotifications(true); }
     if (pageId === "activity") { loadMyActivityDashboard(false); }
     if (pageId === "services") { loadClusterServicesAndStorage(true); }
-    if (pageId === "noc") { loadAlertsTable(true); loadIdleRadarTable(true); }
+    if (pageId === "noc") { loadAlertsTable(true); loadIdleRadarTable(true); if (currentUserIsAdmin) loadAdminOpsPanels(true); }
     if (pageId === "compute") { loadSmartAllocations(true); }
     if (pageId === "workspaces") { loadLiveWorkspaces(true); }
     if (pageId === "scheduler") { loadCalendarTable(true); loadSchedulerQueue(true); refreshSchedulerCostPreview(); }
     if (pageId === "equipment") { loadEquipmentLogsPage(true); }
-    if (pageId === "clusters") { loadRegisteredClusters(true); }
+    if (pageId === "clusters") { loadRegisteredClusters(true); if (currentUserIsAdmin) loadClusterCertExpiry(true); }
     if (pageId === "users") { loadUsersDirectory(true); loadTeamsAndGuardrails(true); }
     if (pageId === "connect") { loadMcpConnectHub(true); }
   } else if (pageId === "connect") {
@@ -6706,6 +6912,10 @@ $("submitSchedJobBtn")?.addEventListener("click", async () => {
   if (volsRaw.length) payload.volume_mounts = volsRaw;
   const tagsRawS = ($("schedJobNodeTags")?.value || "").split(",").map((s) => s.trim()).filter(Boolean);
   if (tagsRawS.length) payload.required_node_tags = tagsRawS;
+  const gitRepoS = ($("schedJobGitRepo")?.value || "").trim();
+  if (gitRepoS) payload.git_repo = gitRepoS;
+  const grantCodeS = ($("schedJobGrantCode")?.value || "").trim();
+  if (grantCodeS) payload.grant_code = grantCodeS;
   if (imgVal) payload.image = imgVal;
   if (targetCid) payload.cluster_id = targetCid;
   const res = await callAndLog("/api/v1/scheduler/jobs", "POST", payload, "v3ControlLog");
@@ -7343,6 +7553,7 @@ async function loadManagedVolumes(silent = false) {
         <td class="mono">${esc(v.mount_path || "/mnt/shared")}</td>
         <td><span class="pill ${phCls}">${esc(ph)}</span></td>
         <td style="white-space:nowrap;">
+          <button type="button" class="btn" style="padding:3px 7px;font-size:11px;" onclick="openVolumeFilesModal('${esc(v.id)}','${esc(v.name)}')">Files</button>
           ${canSync ? `<button type="button" class="btn" style="padding:3px 7px;font-size:11px;" onclick="syncManagedVolume('${esc(v.id)}')">Sync</button>` : ""}
           ${canSync ? `<button type="button" class="btn" style="padding:3px 7px;font-size:11px;" onclick="snapshotManagedVolume('${esc(v.id)}')">Snap</button>` : ""}
           ${canSyncS3Sec ? `<button type="button" class="btn" style="padding:3px 7px;font-size:11px;" onclick="syncVolumeS3Secret('${esc(v.id)}')">Sync Secret</button>` : ""}
@@ -8950,6 +9161,7 @@ function renderActivityTables() {
       ? jobs.map((j) => {
           const stCls = (j.status === "Completed" || j.status === "Running") ? "ok" : (j.status === "Failed" ? "bad" : "warn");
           return `<tr>
+            <td><input type="checkbox" class="act-cmp-chk" data-cmp-job="${esc(j.id)}" title="Select for multi-run loss comparison" /></td>
             <td><strong>${esc(j.title)}</strong><div class="mono" style="font-size:10.5px;color:var(--muted);max-width:290px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(j.id)} · ${esc(j.cluster_id)}</div></td>
             <td class="mono" style="font-size:11.5px;">${esc(j.detail)}</td>
             <td><span class="pill ${stCls}">${esc(j.status)}</span></td>
@@ -8962,7 +9174,7 @@ function renderActivityTables() {
             </td>
           </tr>`;
         }).join("")
-      : '<tr><td colspan="5" style="color:var(--muted);">No jobs in this scope yet. Submit a job in Scheduler or Smart GPU Allocator to see live metrics &amp; logs here.</td></tr>';
+      : '<tr><td colspan="6" style="color:var(--muted);">No jobs in this scope yet. Submit a job in Scheduler or Smart GPU Allocator to see live metrics &amp; logs here.</td></tr>';
   }
   const tb = $("actTimelineBody");
   if (tb) {
@@ -9360,6 +9572,7 @@ async function loadLiveWorkspaces(silent = true) {
               <td><span class="pill ${stCls}">${esc(w.status)}</span></td>
               <td class="mono" style="font-size:11px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(pf)}">${esc(pf)}</td>
               <td style="white-space:nowrap;">
+                ${w.status !== "Terminated" ? `<button type="button" style="padding:3px 8px;font-size:11px;" onclick="openLiveWorkspaceIde('${esc(w.id)}')">Open IDE ↗</button>` : ""}
                 <button type="button" class="secondary" style="padding:3px 8px;font-size:11px;" onclick="navigator.clipboard?.writeText('${esc(pf)}');showToast('Copied connect command','ok')">Copy Cmd</button>
                 ${w.status !== "Terminated" ? `<button type="button" class="danger" style="padding:3px 8px;font-size:11px;" onclick="terminateLiveWorkspace('${esc(w.id)}')">Terminate</button>` : ""}
               </td>
@@ -9384,6 +9597,9 @@ async function launchLiveWorkspace(dryRun) {
       idle_timeout_min: Math.max(5, Number($("wsIdle")?.value || 30)),
       cluster_id: ($("wsTargetCluster")?.value || $("globalClusterSelect")?.value || "").trim() || undefined,
       volume_name: ($("wsVolumeSelect")?.value || "").trim() || undefined,
+      git_repo: ($("wsGitRepo")?.value || "").trim() || undefined,
+      grant_code: ($("wsGrantCode")?.value || "").trim() || undefined,
+      mount_shared_cache: Boolean($("wsSharedCache")?.checked ?? true),
       dry_run: Boolean(dryRun),
     };
     try {
@@ -9513,6 +9729,9 @@ async function loadEquipmentLogsPage(silent = true) {
   const tok = getToken();
   if (!tok) return;
   try {
+    if (!lastTopologyData) {
+      await refreshClusterTopology(true).catch(() => {});
+    }
     const cid = ($("globalClusterSelect")?.value || "").trim();
     const tplFilter = ($("equipLogTemplateFilter")?.value || "").trim();
     const [tplRes, nodeRes, logRes] = await Promise.all([
@@ -9520,6 +9739,8 @@ async function loadEquipmentLogsPage(silent = true) {
       apiReq("GET", `/api/v1/nodes/tags${cid ? `?cluster_id=${encodeURIComponent(cid)}` : ""}`, tok),
       apiReq("GET", `/api/v1/equipment-logs?scope=${encodeURIComponent(equipState.scope)}${tplFilter ? `&template_id=${encodeURIComponent(tplFilter)}` : ""}`, tok),
     ]);
+    loadEquipmentDefaults(true);
+    loadResearchGrants(true);
     equipState.templates = tplRes.items || [];
     equipState.nodeGov = nodeRes.items || [];
     equipState.logs = logRes.items || [];
@@ -9731,6 +9952,437 @@ async function downloadEquipmentLogsExport(fmt) {
 }
 $("exportItubeXlsxBtn")?.addEventListener("click", () => downloadEquipmentLogsExport("xlsx"));
 $("exportItubeCsvBtn")?.addEventListener("click", () => downloadEquipmentLogsExport("csv"));
+
+// ==================== v4.35.0 ADOPTION & ADMIN OPS STABILITY SUITE ====================
+
+// 1) 1-Click Browser Open for Live Workspaces (Zero-kubectl)
+async function openLiveWorkspaceIde(wsId) {
+  const tok = getToken();
+  if (!tok) { openLoginModal(); return; }
+  try {
+    const res = await fetch(`/api/v1/workspaces/live/${encodeURIComponent(wsId)}/open`, {
+      headers: { Authorization: "Bearer " + tok },
+    });
+    const html = await res.text();
+    const win = window.open("", "_blank");
+    if (win) {
+      win.document.open();
+      win.document.write(html);
+      win.document.close();
+    } else {
+      showToast("Popup blocked — allow popups for 1-click IDE open", "warn");
+    }
+  } catch (err) {
+    showToast(`Open IDE failed: ${err.message}`, "bad");
+  }
+}
+
+// 2) Multi-Run Experiment Loss Curve Comparison
+async function compareSelectedActivityRuns() {
+  const tok = getToken();
+  if (!tok) return;
+  const checked = [...document.querySelectorAll(".act-cmp-chk:checked")].map((el) => el.getAttribute("data-cmp-job")).filter(Boolean);
+  if (checked.length < 2) {
+    showToast("Select at least 2 jobs using the checkboxes to compare runs.", "warn");
+    return;
+  }
+  const metric = $("actCompareMetric")?.value || "loss";
+  try {
+    const res = await apiReq("POST", "/api/v1/scheduler/metrics/compare", tok, { job_ids: checked.slice(0, 8), metric });
+    const panel = $("actComparePanel");
+    if (panel) panel.style.display = "";
+    const series = res.series || [];
+    if ($("actCompareBadge")) $("actCompareBadge").textContent = `${series.length} runs · ${metric}`;
+    const palette = ["#6366f1", "#10b981", "#f59e0b", "#ec4899", "#06b6d4", "#a855f7", "#ef4444", "#84cc16"];
+    if ($("actCompareLegend")) {
+      $("actCompareLegend").innerHTML = series.map((s, idx) => {
+        const col = palette[idx % palette.length];
+        const latest = s.latest != null ? Number(s.latest).toFixed(4) : "no pts";
+        return `<span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:9px;height:9px;border-radius:50%;background:${col};display:inline-block;"></span><span class="mono">${esc(s.job_id.slice(0, 14))}</span><strong>${esc(latest)}</strong></span>`;
+      }).join("");
+    }
+    const svg = $("actCompareChartSvg");
+    if (!svg) return;
+    const allPts = series.flatMap((s) => (s.points || []).filter((p) => p.value != null));
+    if (!allPts.length) {
+      svg.innerHTML = '<text x="340" y="95" text-anchor="middle" fill="#71717a" font-size="12">No metric points logged for selected runs yet. Click "Plot Sample Curve" or ingest training logs first.</text>';
+      return;
+    }
+    const minStep = Math.min(...allPts.map((p) => Number(p.step || 0)));
+    const maxStep = Math.max(minStep + 1, ...allPts.map((p) => Number(p.step || 0)));
+    const minVal = Math.min(...allPts.map((p) => Number(p.value)));
+    const maxVal = Math.max(minVal + 0.001, ...allPts.map((p) => Number(p.value)));
+    const padL = 44, padR = 16, padT = 14, padB = 26, W = 680, H = 185;
+    const sx = (st) => padL + ((Number(st) - minStep) / (maxStep - minStep)) * (W - padL - padR);
+    const sy = (v) => H - padB - ((Number(v) - minVal) / (maxVal - minVal)) * (H - padT - padB);
+    let out = "";
+    for (let g = 0; g <= 3; g++) {
+      const y = padT + (g / 3) * (H - padT - padB);
+      const val = maxVal - (g / 3) * (maxVal - minVal);
+      out += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="rgba(148,163,184,0.18)" stroke-dasharray="3,3" />`;
+      out += `<text x="${padL - 6}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#71717a" font-size="10">${val.toFixed(2)}</text>`;
+    }
+    series.forEach((s, idx) => {
+      const col = palette[idx % palette.length];
+      const pts = (s.points || []).filter((p) => p.value != null);
+      if (!pts.length) return;
+      const d = pts.map((p, i) => `${i === 0 ? "M" : "L"}${sx(p.step).toFixed(1)},${sy(p.value).toFixed(1)}`).join(" ");
+      out += `<path d="${d}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />`;
+      const last = pts[pts.length - 1];
+      out += `<circle cx="${sx(last.step).toFixed(1)}" cy="${sy(last.value).toFixed(1)}" r="3.5" fill="${col}" />`;
+    });
+    out += `<text x="${padL}" y="${H - 6}" fill="#71717a" font-size="10">Step ${minStep}</text>`;
+    out += `<text x="${W - padR}" y="${H - 6}" text-anchor="end" fill="#71717a" font-size="10">Step ${maxStep}</text>`;
+    svg.innerHTML = out;
+  } catch (err) {
+    showToast(`Comparison failed: ${err.message}`, "bad");
+  }
+}
+$("actCompareSelectedBtn")?.addEventListener("click", compareSelectedActivityRuns);
+
+// 3) Zero-SSH Managed Volume File Browser
+async function loadVolumeFiles(volId) {
+  const tok = getToken();
+  if (!tok || !volId) return;
+  try {
+    const res = await apiReq("GET", `/api/v1/volumes/${encodeURIComponent(volId)}/files`, tok);
+    const files = res.files || [];
+    const tb = $("volFilesTableBody");
+    if (!tb) return;
+    tb.innerHTML = files.length
+      ? files.map((f) => `<tr>
+          <td class="mono" style="font-size:12px;"><strong>${esc(f.path)}</strong></td>
+          <td class="mono" style="font-size:11.5px;">${esc(f.size_bytes)} B</td>
+          <td class="mono" style="font-size:11px;color:var(--muted);">${esc(String(f.updated_at || "").slice(0, 19).replace("T", " "))}</td>
+          <td style="white-space:nowrap;">
+            <button type="button" class="secondary" style="padding:3px 8px;font-size:11px;" onclick="viewVolumeFile('${esc(volId)}','${esc(f.path)}')">Open</button>
+            <button type="button" class="danger" style="padding:3px 8px;font-size:11px;" onclick="deleteVolumeFile('${esc(volId)}','${esc(f.path)}')">Delete</button>
+          </td>
+        </tr>`).join("")
+      : '<tr><td colspan="4" style="color:var(--muted);">No files uploaded to this volume yet.</td></tr>';
+  } catch (err) {
+    showToast(`Load volume files failed: ${err.message}`, "bad");
+  }
+}
+
+function openVolumeFilesModal(volId, volName) {
+  if ($("volFilesCurrentId")) $("volFilesCurrentId").value = volId;
+  if ($("volFilesModalTitle")) $("volFilesModalTitle").textContent = `Volume Files — ${volName || volId}`;
+  if ($("volFilePathInput")) $("volFilePathInput").value = "";
+  if ($("volFileContentInput")) $("volFileContentInput").value = "";
+  $("volFilesModal")?.classList.add("open");
+  loadVolumeFiles(volId);
+}
+
+async function viewVolumeFile(volId, relPath) {
+  const tok = getToken();
+  if (!tok) return;
+  try {
+    const res = await apiReq("GET", `/api/v1/volumes/${encodeURIComponent(volId)}/files?path=${encodeURIComponent(relPath)}`, tok);
+    if ($("volFilePathInput")) $("volFilePathInput").value = res.path || relPath;
+    if ($("volFileContentInput")) $("volFileContentInput").value = res.content_text ?? "";
+    showToast(`Loaded ${relPath} (${res.size_bytes} B)`, "ok");
+  } catch (err) {
+    showToast(`Read file failed: ${err.message}`, "bad");
+  }
+}
+
+async function deleteVolumeFile(volId, relPath) {
+  const tok = getToken();
+  if (!tok) return;
+  try {
+    await apiReq("DELETE", `/api/v1/volumes/${encodeURIComponent(volId)}/files?path=${encodeURIComponent(relPath)}`, tok);
+    showToast(`Deleted ${relPath}`, "ok");
+    await loadVolumeFiles(volId);
+  } catch (err) {
+    showToast(`Delete failed: ${err.message}`, "bad");
+  }
+}
+
+$("closeVolFilesModalBtn")?.addEventListener("click", () => $("volFilesModal")?.classList.remove("open"));
+$("uploadVolFileBtn")?.addEventListener("click", async () => {
+  const volId = ($("volFilesCurrentId")?.value || "").trim();
+  const relPath = ($("volFilePathInput")?.value || "").trim();
+  const content = $("volFileContentInput")?.value || "";
+  if (!volId || !relPath) { showToast("Enter a relative file path (e.g. train.py)", "warn"); return; }
+  await withBusyButton($("uploadVolFileBtn"), "Saving…", async () => {
+    try {
+      await apiReq("POST", `/api/v1/volumes/${encodeURIComponent(volId)}/files`, getToken(), { path: relPath, content });
+      showToast(`Saved ${relPath} to volume`, "ok");
+      await loadVolumeFiles(volId);
+    } catch (err) {
+      showToast(`Upload failed: ${err.message}`, "bad");
+    }
+  });
+});
+
+// 4) Equipment Log Default Profile & Research Grants (과제)
+async function loadEquipmentDefaults(silent = true) {
+  const tok = getToken();
+  if (!tok) return;
+  try {
+    const res = await apiReq("GET", "/api/v1/equipment-logs/defaults", tok);
+    const vals = res.values || {};
+    if ($("eqDefUserName") && vals.user_name) $("eqDefUserName").value = vals.user_name;
+    if ($("eqDefUsagePurpose") && vals.usage_purpose) $("eqDefUsagePurpose").value = vals.usage_purpose;
+    if ($("eqDefUsageType") && vals.usage_type) $("eqDefUsageType").value = vals.usage_type;
+    if ($("eqDefDisclosure") && vals.disclosure) $("eqDefDisclosure").value = vals.disclosure;
+    if ($("eqDefGrantCode") && (res.grant_code || res.default_grant_code)) $("eqDefGrantCode").value = res.grant_code || res.default_grant_code;
+  } catch (err) {
+    if (!silent) showToast(`Defaults load failed: ${err.message}`, "bad");
+  }
+}
+
+$("saveEquipDefaultsBtn")?.addEventListener("click", async () => {
+  const tok = getToken();
+  if (!tok) return;
+  await withBusyButton($("saveEquipDefaultsBtn"), "Saving…", async () => {
+    try {
+      await apiReq("PUT", "/api/v1/equipment-logs/defaults", tok, {
+        grant_code: ($("eqDefGrantCode")?.value || "").trim(),
+        values: {
+          user_name: ($("eqDefUserName")?.value || "").trim(),
+          usage_purpose: $("eqDefUsagePurpose")?.value || "시험",
+          usage_type: $("eqDefUsageType")?.value || "내부",
+          disclosure: $("eqDefDisclosure")?.value || "Y",
+        },
+      });
+      showToast("Saved Equipment Log Default Profile — future jobs will auto-fill!", "ok");
+    } catch (err) {
+      showToast(`Save defaults failed: ${err.message}`, "bad");
+    }
+  });
+});
+
+async function loadResearchGrants(silent = true) {
+  const tok = getToken();
+  if (!tok) return;
+  try {
+    const res = await apiReq("GET", "/api/v1/grants", tok);
+    const grants = res.grants || [];
+    if ($("grantsCount")) $("grantsCount").textContent = `${grants.length} grant(s)`;
+    const tb = $("grantsBody");
+    if (!tb) return;
+    tb.innerHTML = grants.length
+      ? grants.map((g) => `<tr>
+          <td><strong>${esc(g.grant_code)}</strong><div style="font-size:11.5px;color:var(--muted);">${esc(g.title)}</div></td>
+          <td class="mono" style="font-size:11.5px;">${esc(g.funding_agency || "IITP")} · ${esc(g.pi_name || "-")}</td>
+          <td class="mono" style="font-size:11.5px;">${Number(g.budget_microcredits || 0).toLocaleString()} uC · ${esc(g.gpu_hours_quota || 0)} GPU-h</td>
+          <td class="mono" style="font-size:11px;color:var(--muted);">${esc(g.start_date || "-")} ~ ${esc(g.end_date || "-")}</td>
+          <td style="white-space:nowrap;">
+            <button type="button" class="secondary" style="padding:3px 8px;font-size:11px;" onclick="downloadGrantReport('${esc(g.grant_code)}','xlsx')">Report .xlsx</button>
+            <button type="button" class="secondary" style="padding:3px 8px;font-size:11px;" onclick="downloadGrantReport('${esc(g.grant_code)}','csv')">CSV</button>
+          </td>
+        </tr>`).join("")
+      : '<tr><td colspan="5" style="color:var(--muted);">No research grants registered yet. Click "+ Register Grant" to track GPU-hrs and compliance logs per project.</td></tr>';
+  } catch (err) {
+    if (!silent) showToast(`Load grants failed: ${err.message}`, "bad");
+  }
+}
+
+async function downloadGrantReport(grantCode, fmt) {
+  const tok = getToken();
+  if (!tok) return;
+  try {
+    const res = await fetch(`/api/v1/grants/${encodeURIComponent(grantCode)}/report?fmt=${encodeURIComponent(fmt)}`, {
+      headers: { Authorization: "Bearer " + tok },
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const blob = await res.blob();
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `grant_${grantCode}_report.${fmt}`;
+    a.click();
+    showToast(`Downloaded ${grantCode} ${fmt.toUpperCase()} report!`, "ok");
+  } catch (err) {
+    showToast(`Grant report failed: ${err.message}`, "bad");
+  }
+}
+
+$("openNewGrantModalBtn")?.addEventListener("click", () => $("grantModal")?.classList.add("open"));
+["closeGrantModalBtn", "cancelGrantModalBtn"].forEach((id) => $(id)?.addEventListener("click", () => $("grantModal")?.classList.remove("open")));
+$("saveGrantModalBtn")?.addEventListener("click", async () => {
+  const code = ($("grCodeInput")?.value || "").trim();
+  const title = ($("grTitleInput")?.value || "").trim();
+  if (!code || !title) { showToast("Grant Code and Title are required", "warn"); return; }
+  await withBusyButton($("saveGrantModalBtn"), "Saving…", async () => {
+    try {
+      await apiReq("POST", "/api/v1/grants", getToken(), {
+        grant_code: code,
+        title,
+        funding_agency: ($("grAgencyInput")?.value || "IITP").trim(),
+        pi_name: ($("grPiInput")?.value || "").trim(),
+        gpu_hours_quota: Number($("grGpuQuotaInput")?.value || 0),
+        budget_microcredits: Number($("grBudgetInput")?.value || 0),
+        start_date: ($("grStartInput")?.value || "").trim(),
+        end_date: ($("grEndInput")?.value || "").trim(),
+      });
+      $("grantModal")?.classList.remove("open");
+      showToast(`Registered grant ${code}`, "ok");
+      await loadResearchGrants(true);
+    } catch (err) {
+      showToast(`Save grant failed: ${err.message}`, "bad");
+    }
+  });
+});
+
+// 5) Admin Operational Stability Suite (Inbox, Node Maintenance, Cert Expiry, 2-Stage Zombie Reaper)
+async function loadAdminInbox(silent = true) {
+  const tok = getToken();
+  if (!tok || !currentUserIsAdmin) return;
+  try {
+    const res = await apiReq("GET", "/api/v1/admin/inbox", tok);
+    const items = res.items || [];
+    const total = (res.counts && res.counts.total) ?? items.length;
+    if ($("adminInboxBadge")) $("adminInboxBadge").textContent = `${total} pending`;
+    const tb = $("adminInboxBody");
+    if (!tb) return;
+    tb.innerHTML = items.length
+      ? items.map((it) => `<tr>
+          <td><span class="badge">${esc(String(it.kind || "").toUpperCase())}</span></td>
+          <td><strong>${esc(it.title)}</strong><div class="mono" style="font-size:10.5px;color:var(--muted);">${esc(it.item_id)}</div></td>
+          <td class="mono" style="font-size:11.5px;">${esc(it.requester)}</td>
+          <td style="font-size:12px;color:var(--muted);">${esc(it.summary)}</td>
+          <td class="mono" style="font-size:11px;color:var(--muted);">${esc(String(it.created_at || "").slice(0, 19).replace("T", " "))}</td>
+          <td style="white-space:nowrap;">
+            <button type="button" class="okbtn" style="padding:3px 8px;font-size:11px;" onclick="decideAdminInboxItem('${esc(it.kind)}','${esc(it.item_id)}','approve')">Approve</button>
+            <button type="button" class="danger" style="padding:3px 8px;font-size:11px;" onclick="decideAdminInboxItem('${esc(it.kind)}','${esc(it.item_id)}','reject')">Reject</button>
+          </td>
+        </tr>`).join("")
+      : '<tr><td colspan="6" style="color:var(--muted);">No pending approvals — inbox clear.</td></tr>';
+  } catch (err) {
+    if (!silent) showToast(`Inbox load failed: ${err.message}`, "bad");
+  }
+}
+
+async function decideAdminInboxItem(kind, itemId, decision) {
+  const tok = getToken();
+  if (!tok) return;
+  try {
+    await apiReq("POST", `/api/v1/admin/inbox/${encodeURIComponent(kind)}/${encodeURIComponent(itemId)}/decide`, tok, { decision, force_admin: true });
+    showToast(`${decision === "approve" ? "Approved" : "Rejected"} ${kind} ${itemId}`, "ok");
+    await loadAdminInbox(true);
+  } catch (err) {
+    showToast(`Decision failed: ${err.message}`, "bad");
+  }
+}
+
+async function loadNodeMaintenance(silent = true) {
+  const tok = getToken();
+  if (!tok || !currentUserIsAdmin) return;
+  try {
+    const cid = ($("maintClusterInput")?.value || $("globalClusterSelect")?.value || "in-cluster-local").trim();
+    const res = await apiReq("GET", `/api/v1/clusters/${encodeURIComponent(cid)}/nodes/maintenance`, tok);
+    const nodes = res.nodes || [];
+    const tb = $("nodeMaintBody");
+    if (!tb) return;
+    tb.innerHTML = nodes.length
+      ? nodes.map((n) => {
+          const cls = n.cordoned ? "warn" : "ok";
+          return `<tr>
+            <td><strong>${esc(n.node_name)}</strong><div class="mono" style="font-size:10.5px;color:var(--muted);">${esc(n.cluster_id)}</div></td>
+            <td><span class="pill ${cls}">${esc(n.status)}</span></td>
+            <td class="mono" style="font-size:11px;">${esc(n.k8s_sync || "-")}</td>
+            <td class="mono" style="font-size:11px;">${(n.evacuated_job_ids || []).length} job(s)</td>
+            <td style="font-size:11.5px;color:var(--muted);">${esc(n.reason || "-")} · ${esc(String(n.updated_at || "").slice(0, 19).replace("T", " "))}</td>
+          </tr>`;
+        }).join("")
+      : '<tr><td colspan="5" style="color:var(--muted);">All cluster nodes are currently schedulable.</td></tr>';
+  } catch (err) {
+    if (!silent) showToast(`Node maintenance load failed: ${err.message}`, "bad");
+  }
+}
+
+async function runNodeMaintenance(action) {
+  const tok = getToken();
+  if (!tok) return;
+  const cid = ($("maintClusterInput")?.value || $("globalClusterSelect")?.value || "in-cluster-local").trim();
+  const nodeName = ($("maintNodeInput")?.value || "").trim();
+  if (!nodeName) { showToast("Enter a target Node Name first", "warn"); return; }
+  const reason = ($("maintReasonInput")?.value || "").trim();
+  try {
+    const res = await apiReq("POST", `/api/v1/clusters/${encodeURIComponent(cid)}/nodes/${encodeURIComponent(nodeName)}/maintenance`, tok, { action, reason });
+    if ($("nodeMaintStatusMsg")) $("nodeMaintStatusMsg").textContent = `${res.node_name}: ${res.status} (${res.k8s_sync})`;
+    showToast(`Node ${nodeName} -> ${res.status} (evacuated ${(res.evacuated_job_ids || []).length} job(s))`, "ok");
+    await loadNodeMaintenance(true);
+  } catch (err) {
+    showToast(`Maintenance failed: ${err.message}`, "bad");
+  }
+}
+
+async function loadZombieReaperPolicy(silent = true) {
+  const tok = getToken();
+  if (!tok || !currentUserIsAdmin) return;
+  try {
+    const p = await apiReq("GET", "/api/v1/ops/zombie-reaper/policy", tok);
+    if ($("zreapWarnMin")) $("zreapWarnMin").value = p.warn_idle_minutes ?? 30;
+    if ($("zreapReclaimMin")) $("zreapReclaimMin").value = p.reclaim_idle_minutes ?? 60;
+    if ($("zreapSmPct")) $("zreapSmPct").value = p.sm_threshold_pct ?? 5;
+    if ($("zreapExemptTags")) $("zreapExemptTags").value = (p.exempt_tags || []).join(", ");
+  } catch (err) {
+    if (!silent) showToast(`Zombie policy load failed: ${err.message}`, "bad");
+  }
+}
+
+async function runZombieReaper(dryRun) {
+  const tok = getToken();
+  if (!tok) return;
+  try {
+    const res = await apiReq("POST", "/api/v1/ops/zombie-reaper/run", tok, { dry_run: Boolean(dryRun) });
+    const msg = `${dryRun ? "[Dry-Run]" : "[Executed]"} Scanned ${res.scanned_count} · Stage-1 Warned ${res.warned_count} · Stage-2 Reclaimed ${res.reclaimed_count} (${res.reclaimed_gpus} GPU) · Exempt ${res.exempted_count}`;
+    if ($("zreapRunSummary")) $("zreapRunSummary").textContent = msg;
+    showToast(msg, "ok");
+  } catch (err) {
+    showToast(`Zombie reaper failed: ${err.message}`, "bad");
+  }
+}
+
+async function loadClusterCertExpiry(silent = true) {
+  const tok = getToken();
+  if (!tok || !currentUserIsAdmin) return;
+  try {
+    const res = await apiReq("GET", "/api/v1/clusters/cert-expiry", tok);
+    const strip = $("certExpiryStrip");
+    if (!strip) return;
+    const items = res.items || [];
+    strip.innerHTML = items.length
+      ? items.map((c) => {
+          const cls = c.severity === "ok" || c.severity === "token_auth" ? "ok" : (c.severity === "warn" ? "warn" : "bad");
+          const daysTxt = c.days_remaining != null ? `D-${c.days_remaining}` : c.severity;
+          return `<span class="pill ${cls}" title="${esc(c.message || "")}"><strong>${esc(c.cluster_name)}</strong> · ${esc(daysTxt)}</span>`;
+        }).join("")
+      : '<span style="color:var(--muted);">No external clusters registered yet.</span>';
+  } catch (err) {
+    if (!silent) showToast(`Cert expiry check failed: ${err.message}`, "bad");
+  }
+}
+
+function loadAdminOpsPanels(silent = true) {
+  loadAdminInbox(silent);
+  loadNodeMaintenance(silent);
+  loadZombieReaperPolicy(silent);
+}
+
+$("refreshAdminInboxBtn")?.addEventListener("click", () => loadAdminInbox(false));
+$("maintCordonBtn")?.addEventListener("click", () => runNodeMaintenance("cordon"));
+$("maintDrainBtn")?.addEventListener("click", () => runNodeMaintenance("safe_drain"));
+$("maintUncordonBtn")?.addEventListener("click", () => runNodeMaintenance("uncordon"));
+$("saveZombiePolicyBtn")?.addEventListener("click", async () => {
+  try {
+    await apiReq("PUT", "/api/v1/ops/zombie-reaper/policy", getToken(), {
+      warn_idle_minutes: Number($("zreapWarnMin")?.value || 30),
+      reclaim_idle_minutes: Number($("zreapReclaimMin")?.value || 60),
+      sm_threshold_pct: Number($("zreapSmPct")?.value || 5),
+      exempt_tags: ($("zreapExemptTags")?.value || "").split(",").map((s) => s.trim()).filter(Boolean),
+    });
+    showToast("Saved 2-Stage Zombie GPU Auto-Reaper policy!", "ok");
+  } catch (err) {
+    showToast(`Save policy failed: ${err.message}`, "bad");
+  }
+});
+$("runZombieDryBtn")?.addEventListener("click", () => runZombieReaper(true));
+$("runZombieApplyBtn")?.addEventListener("click", () => runZombieReaper(false));
+$("refreshCertExpiryBtn")?.addEventListener("click", () => loadClusterCertExpiry(false));
 
 // Boot sequence: load public status, initialize OIDC, and run Auto-Onboarding / Login Gate
 initCalendarDefaults();

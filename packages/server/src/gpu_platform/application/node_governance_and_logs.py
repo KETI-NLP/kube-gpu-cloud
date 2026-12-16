@@ -35,6 +35,7 @@ from gpu_platform.application.state_store import MemoryStateStore, PlatformState
 _NS_NODE_GOV = "v4_34_node_governance"
 _NS_LOG_TEMPLATES = "v4_34_equipment_log_templates"
 _NS_EQUIP_LOGS = "v4_34_equipment_logs"
+_NS_LOG_DEFAULTS = "v4_35_equipment_log_defaults"
 
 _TAG_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{0,48}$")
 _DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -608,6 +609,64 @@ class NodeGovernanceAndLogManager:
             ),
         }
 
+    # --- User Default Equipment Log Profile (Zero-Friction Auto-Merge) ---
+
+    def get_user_log_defaults(self, tenant_id: str, owner: str) -> dict[str, Any]:
+        uname = str(owner or "").removeprefix("user:").strip()
+        rec = self._store.get(_NS_LOG_DEFAULTS, f"{tenant_id}::{uname}")
+        if rec is None:
+            return {"owner": uname, "template_id": "tpl-itube-v1", "auto_fill_summary": False, "grant_code": "", "default_grant_code": "", "values": {}}
+        out = dict(rec)
+        out.setdefault("default_grant_code", out.get("grant_code", ""))
+        return out
+
+    def set_user_log_defaults(
+        self,
+        *,
+        tenant_id: str,
+        owner: str,
+        template_id: str = "tpl-itube-v1",
+        values: dict[str, Any] | None = None,
+        grant_code: str = "",
+        auto_fill_summary: bool = False,
+    ) -> dict[str, Any]:
+        uname = str(owner or "").removeprefix("user:").strip()
+        gc = (grant_code or "").strip()
+        rec = {
+            "tenant_id": tenant_id,
+            "owner": uname,
+            "template_id": (template_id or "tpl-itube-v1").strip(),
+            "grant_code": gc,
+            "default_grant_code": gc,
+            "auto_fill_summary": bool(auto_fill_summary),
+            "values": dict(values or {}),
+            "updated_at": _now_iso(),
+        }
+        with self._lock:
+            self._store.put(_NS_LOG_DEFAULTS, f"{tenant_id}::{uname}", rec, tenant_id=tenant_id)
+        return rec
+
+    def merge_with_user_defaults(
+        self,
+        *,
+        tenant_id: str,
+        owner: str,
+        incoming: dict[str, Any] | None,
+        fallback_summary: str = "",
+    ) -> dict[str, Any] | None:
+        """Merge caller's saved default equipment log profile with per-job overrides."""
+        defaults = self.get_user_log_defaults(tenant_id, owner)
+        base_vals = dict(defaults.get("values") or {})
+        inc_vals = dict(incoming or {})
+        if not base_vals and not inc_vals:
+            return None
+        merged = {**base_vals, **{k: v for k, v in inc_vals.items() if v is not None and v != ""}}
+        if not merged.get("detail_content") and defaults.get("auto_fill_summary") and fallback_summary:
+            merged["detail_content"] = f"· 지원개요: {fallback_summary}\n· 지원내용: Kube GPU Cloud 자동 실행 작업"
+        if defaults.get("grant_code") and not merged.get("grant_code"):
+            merged["grant_code"] = defaults["grant_code"]
+        return merged
+
     def create_log(
         self,
         *,
@@ -620,6 +679,7 @@ class NodeGovernanceAndLogManager:
         job_id: str | None = None,
         allocation_id: str | None = None,
         workspace_id: str | None = None,
+        grant_code: str | None = None,
         status: str = "InProgress",
         strict: bool = True,
     ) -> dict[str, Any]:
@@ -672,6 +732,7 @@ class NodeGovernanceAndLogManager:
             "job_id": job_id,
             "allocation_id": allocation_id,
             "workspace_id": workspace_id,
+            "grant_code": (grant_code or str(merged.get("grant_code") or "")).strip() or None,
             "status": status,
             "started_at": now,
             "ended_at": now if status == "Completed" else None,
@@ -763,6 +824,7 @@ class NodeGovernanceAndLogManager:
         cluster_id: str | None = None,
         node_name: str | None = None,
         template_id: str | None = None,
+        grant_code: str | None = None,
         status: str | None = None,
     ) -> list[dict[str, Any]]:
         rows = self._store.list(_NS_EQUIP_LOGS, tenant_id=tenant_id)
@@ -776,6 +838,8 @@ class NodeGovernanceAndLogManager:
             rows = [r for r in rows if str(r.get("node_name") or "") == node_name]
         if template_id:
             rows = [r for r in rows if str(r.get("template_id") or "") == template_id]
+        if grant_code:
+            rows = [r for r in rows if str(r.get("grant_code") or "") == grant_code]
         if status:
             rows = [r for r in rows if str(r.get("status") or "") == status]
         rows.sort(key=lambda r: str(r.get("created_at") or ""), reverse=True)
@@ -893,6 +957,41 @@ def register_node_governance_and_logs_routes(
             return JSONResponse(rec, status_code=201)
         except (ValueError, TypeError) as exc:
             return JSONResponse({"error": {"code": "InvalidInput", "message": str(exc)}}, status_code=422)
+
+    @app.get("/api/v1/equipment-logs/defaults", include_in_schema=False)
+    def get_equipment_log_defaults_route(authorization: str | None = Header(default=None)):
+        tid, owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="monitoring:read",
+        )
+        return JSONResponse(mgr.get_user_log_defaults(tid, owner))
+
+    @app.put("/api/v1/equipment-logs/defaults", include_in_schema=False)
+    async def set_equipment_log_defaults_route(
+        request: Request, authorization: str | None = Header(default=None)
+    ):
+        tid, owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="workloads:submit",
+        )
+        body = await request.json()
+        rec = mgr.set_user_log_defaults(
+            tenant_id=tid,
+            owner=owner,
+            template_id=str(body.get("template_id") or body.get("default_template_id") or "tpl-itube-v1"),
+            values=dict(body.get("values") or {}),
+            grant_code=str(body.get("grant_code") or body.get("default_grant_code") or ""),
+            auto_fill_summary=bool(body.get("auto_fill_summary", False)),
+        )
+        return JSONResponse(rec)
 
     @app.get("/api/v1/equipment-logs", include_in_schema=False)
     def list_equipment_logs_route(

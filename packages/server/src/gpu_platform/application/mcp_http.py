@@ -23,7 +23,7 @@ from fastapi.responses import JSONResponse, Response
 from gpu_platform.application.org_teams import authenticate_actor_or_api_key
 
 MCP_PROTOCOL_VERSION = "2025-03-26"
-MCP_SERVER_VERSION = "4.34.0"
+MCP_SERVER_VERSION = "4.35.0"
 
 MCP_AGENT_INSTRUCTIONS = (
     "You are connected to Kube GPU Cloud, an enterprise Kubernetes GPU platform. "
@@ -234,6 +234,10 @@ MCP_TOOLS: list[dict[str, Any]] = [
                 },
                 "gpu_sku": {"type": "string", "default": "NVIDIA-GB10", "description": "Preferred GPU SKU (auto-set to CPU-ONLY when gpus=0)"},
                 "priority_tier": {"type": "string", "default": "normal", "description": "emergency | high | normal | spot (aliases: urgent -> high, preemptible -> spot)"},
+                "git_repo": {"type": "string", "description": "Optional Git repository URL to auto-clone via initContainer into /workspace"},
+                "git_branch": {"type": "string", "default": "main", "description": "Git branch to checkout when git_repo is set"},
+                "mount_shared_cache": {"type": "boolean", "default": True, "description": "Mount shared pip/HuggingFace cache volume at /root/.cache"},
+                "grant_code": {"type": "string", "description": "Optional Research Grant / Project code (과제번호, e.g. IITP-2026-001) for grant reporting"},
                 "estimated_minutes": {"type": "number", "default": 60},
                 "expected_sm_util_pct": {"type": "number", "description": "Optional expected GPU SM utilization % for APEX v4 scheduling & MPS co-location"},
                 "max_acceptable_slowdown_pct": {"type": "number", "default": 25.0, "description": "Max acceptable slowdown % on lower-tier GPU"},
@@ -855,6 +859,10 @@ MCP_TOOLS: list[dict[str, Any]] = [
                 "idle_timeout_minutes": {"type": "integer", "default": 30},
                 "cluster_id": {"type": "string"},
                 "volume_name": {"type": "string", "description": "Optional managed PVC volume name to mount"},
+                "git_repo": {"type": "string", "description": "Optional Git repo URL auto-cloned via initContainer into /workspace"},
+                "git_branch": {"type": "string", "default": "main"},
+                "mount_shared_cache": {"type": "boolean", "default": True},
+                "grant_code": {"type": "string", "description": "Optional Research Grant / Project code (과제번호)"},
                 "dry_run": {"type": "boolean", "default": True},
             },
         },
@@ -963,6 +971,103 @@ MCP_TOOLS: list[dict[str, Any]] = [
                 "values": {"type": "object", "description": "Optional field updates (e.g. remarks, usage_hours, end_date, detail_content)"},
             },
             "required": ["log_id"],
+        },
+    },
+    {
+        "name": "gpu_equipment_log_defaults",
+        "description": "Get or save your personal Equipment Log Default Profile (affiliation, user_name, default usage_purpose, default grant_code) so future job/workspace submissions auto-fill required i-Tube equipment logs without repetitive typing.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "action": {"type": "string", "default": "get", "description": "get | save"},
+                "default_template_id": {"type": "string"},
+                "default_grant_code": {"type": "string"},
+                "values": {"type": "object", "description": "Default equipment log field values to persist"},
+            },
+        },
+    },
+    {
+        "name": "gpu_compare_training_runs",
+        "description": "Overlay and compare training loss / eval_loss / accuracy curves across 2 to 8 jobs simultaneously.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "job_ids": {"type": "array", "items": {"type": "string"}, "description": "List of job IDs to compare"},
+                "metric": {"type": "string", "default": "loss", "description": "loss | eval_loss | lr | accuracy"},
+            },
+            "required": ["job_ids"],
+        },
+    },
+    {
+        "name": "gpu_volume_files",
+        "description": "Zero-SSH file browser for managed PVC volumes: list, read, upload, or delete scripts/configs directly.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "volume_id": {"type": "string"},
+                "action": {"type": "string", "default": "list", "description": "list | read | upload | delete"},
+                "path": {"type": "string", "description": "Relative path inside volume (e.g. configs/train.yaml)"},
+                "content": {"type": "string", "description": "UTF-8 file content for upload action"},
+            },
+            "required": ["volume_id"],
+        },
+    },
+    {
+        "name": "gpu_list_grants",
+        "description": "List registered Research Grants / Projects (과제) with budget, GPU-hour quota, and funding agency.",
+        "inputSchema": {"type": "object", "properties": {}},
+    },
+    {
+        "name": "gpu_grant_report",
+        "description": "Generate an aggregated Research Grant compliance report (GPU-hrs, CPU-hrs, spend, jobs, workspaces, and linked i-Tube equipment logs) for a grant_code.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"grant_code": {"type": "string"}},
+            "required": ["grant_code"],
+        },
+    },
+    {
+        "name": "gpu_admin_inbox",
+        "description": "View or decide items in the Unified Admin Approval Inbox (4-Eyes PendingApproval jobs, quota boost requests, and credit top-up requests). Requires admin role.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "action": {"type": "string", "default": "list", "description": "list | decide"},
+                "kind": {"type": "string", "description": "job | quota | topup (for decide)"},
+                "item_id": {"type": "string", "description": "Item ID (for decide)"},
+                "decision": {"type": "string", "description": "approve | reject (for decide)"},
+                "note": {"type": "string"},
+            },
+        },
+    },
+    {
+        "name": "gpu_node_maintenance",
+        "description": "Put a cluster node into maintenance: cordon (block new scheduling), safe_drain (cordon + checkpoint-evacuate running jobs + finalize equipment logs), or uncordon. Requires admin role.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "cluster_id": {"type": "string"},
+                "node_name": {"type": "string"},
+                "action": {"type": "string", "description": "cordon | safe_drain | uncordon"},
+                "reason": {"type": "string"},
+            },
+            "required": ["cluster_id", "node_name", "action"],
+        },
+    },
+    {
+        "name": "gpu_cluster_cert_expiry",
+        "description": "Inspect X.509 client certificate expiry dates across all registered Kubernetes cluster kubeconfigs (alerts on D-30 warn / D-7 critical / expired). Requires admin role.",
+        "inputSchema": {"type": "object", "properties": {}},
+    },
+    {
+        "name": "gpu_zombie_reaper_run",
+        "description": "Run the 2-Stage Zombie GPU Auto-Reaper (Stage 1 idle warn -> Stage 2 auto-checkpoint + reclaim GPU + finalize equipment log; honors keep-alive exempt tag). Requires admin role.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "dry_run": {"type": "boolean", "default": True},
+                "idle_observations": {"type": "array", "items": {"type": "object"}},
+            },
         },
     },
 ]
@@ -1253,6 +1358,61 @@ async def _dispatch_tool_in_process(
         if name == "gpu_finalize_equipment_log":
             lid = urllib.parse.quote(str(args["log_id"]), safe="")
             return await _req("POST", f"/api/v1/equipment-logs/{lid}/finalize", {"values": args.get("values") or {}})
+        if name == "gpu_equipment_log_defaults":
+            if str(args.get("action") or "get").lower() == "save":
+                return await _req("PUT", "/api/v1/equipment-logs/defaults", args)
+            return await _req("GET", "/api/v1/equipment-logs/defaults")
+        if name == "gpu_compare_training_runs":
+            return await _req(
+                "POST",
+                "/api/v1/scheduler/metrics/compare",
+                {"job_ids": args.get("job_ids") or [], "metric": args.get("metric") or "loss"},
+            )
+        if name == "gpu_volume_files":
+            vid = urllib.parse.quote(str(args["volume_id"]), safe="")
+            act = str(args.get("action") or "list").lower()
+            fpath = str(args.get("path") or "")
+            if act == "upload":
+                return await _req("POST", f"/api/v1/volumes/{vid}/files", {"path": fpath, "content": args.get("content") or ""})
+            if act == "delete":
+                return await _req("DELETE", f"/api/v1/volumes/{vid}/files?path={urllib.parse.quote(fpath)}")
+            if act == "read" and fpath:
+                return await _req("GET", f"/api/v1/volumes/{vid}/files?path={urllib.parse.quote(fpath)}")
+            return await _req("GET", f"/api/v1/volumes/{vid}/files")
+        if name == "gpu_list_grants":
+            return await _req("GET", "/api/v1/grants")
+        if name == "gpu_grant_report":
+            gc = urllib.parse.quote(str(args["grant_code"]), safe="")
+            return await _req("GET", f"/api/v1/grants/{gc}/report?fmt=json")
+        if name == "gpu_admin_inbox":
+            if str(args.get("action") or "list").lower() == "decide":
+                k_in = urllib.parse.quote(str(args.get("kind") or ""), safe="")
+                iid = urllib.parse.quote(str(args.get("item_id") or ""), safe="")
+                return await _req(
+                    "POST",
+                    f"/api/v1/admin/inbox/{k_in}/{iid}/decide",
+                    {"decision": args.get("decision") or "approve", "note": args.get("note") or ""},
+                )
+            return await _req("GET", "/api/v1/admin/inbox")
+        if name == "gpu_node_maintenance":
+            cid_m = urllib.parse.quote(str(args["cluster_id"]), safe="")
+            nn_m = urllib.parse.quote(str(args["node_name"]), safe="")
+            return await _req(
+                "POST",
+                f"/api/v1/clusters/{cid_m}/nodes/{nn_m}/maintenance",
+                {"action": args.get("action") or "cordon", "reason": args.get("reason") or ""},
+            )
+        if name == "gpu_cluster_cert_expiry":
+            return await _req("GET", "/api/v1/clusters/cert-expiry")
+        if name == "gpu_zombie_reaper_run":
+            return await _req(
+                "POST",
+                "/api/v1/ops/zombie-reaper/run",
+                {
+                    "dry_run": bool(args.get("dry_run", True)),
+                    "idle_observations": args.get("idle_observations"),
+                },
+            )
 
     return {"error": f"Unknown MCP tool: {name}"}, True
 

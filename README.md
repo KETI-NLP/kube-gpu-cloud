@@ -2,7 +2,7 @@
 
 > **[English README](README_EN.md)** · **[Documentation Portal (GitHub Pages)](https://keti-nlp.github.io/kube-gpu-cloud/)**
 
-[![Release](https://img.shields.io/badge/release-v4.14.0-blue)](docs/releases/v4.14.0.md)
+[![Release](https://img.shields.io/badge/release-v4.35.0-blue)](https://github.com/KETI-NLP/kube-gpu-cloud/releases/tag/v4.35.0)
 [![CI Quality](https://github.com/KETI-NLP/kube-gpu-cloud/actions/workflows/ci-quality.yml/badge.svg)](https://github.com/KETI-NLP/kube-gpu-cloud/actions/workflows/ci-quality.yml)
 [![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-009688)](https://keti-nlp.github.io/kube-gpu-cloud/)
 [![Kubernetes](https://img.shields.io/badge/kubernetes-%3E%3D1.34%20(DRA)-326CE5)](docs/architecture/overview.md)
@@ -13,11 +13,24 @@
 한정된 고가 GPU를 여러 조직·팀·연구자가 충돌 없이 나눠 쓰고(Fair-Share·사전 예약·MIG 분할), **OpenAI 호환 추론 API**와 **원클릭 GPU 워크스페이스**를 제공하며, **Append-Only 정산 원장·보안 가드레일·자가 치유**까지 SSH 없이 Kubernetes API와 Helm만으로 완결합니다.
 
 > [!TIP]
-> **GPU 없이 3분 만에 로컬 체험해 보세요! (`v2.2.0` Zero-GPU Demo)**  
-> `docker compose -f docker-compose.demo.yml up --build` 한 줄로 PostgreSQL 16 + Redis 7 + Fake-GPU Control Plane + Mock vLLM + `/ui` 콘솔 전체를 노트북에서 바로 띄울 수 있습니다.
+> **1분 만에 프로덕션 Control Plane 설치 (`v4.35.0` One-Command Install)**  
+> `./install.sh` (또는 `docker compose up -d --build`) 한 줄로 **PostgreSQL 16 + Redis 7 + Control Plane UI/API/MCP**를 즉시 구동하고, 웹 콘솔(`/ui`)에서 외부 Kubernetes GPU 클러스터의 `kubeconfig`를 등록하여 멀티 클러스터 운영을 시작할 수 있습니다. Helm 설치는 `./install.sh --mode helm`을 사용하세요.
+>
+> **GPU 없이 3분 만에 로컬 체험해 보세요! (Zero-GPU Demo)**  
+> `docker compose -f docker-compose.demo.yml up --build` 한 줄로 Fake-GPU Control Plane + Mock vLLM + `/ui` 콘솔 전체를 노트북에서 바로 띄울 수 있습니다.
 >
 > **웹 UI가 필요 없으신가요?**  
-> 브라우저 콘솔(`/ui`)은 **완전 선택형**입니다. `GPU_PLATFORM_UI_ENABLED=false` (Helm `controlPlane.api.ui.enabled=false`)로 배포하면 HTML 표면이 전혀 없는 **순수 헤드리스 API/CLI 전용 플랫폼**으로 동작하며, `gpuctl` CLI·REST API·MCP 서버(`gpuctl mcp-serve`)로 모든 기능을 100% 사용할 수 있습니다.
+> 브라우저 콘솔(`/ui`)은 **완전 선택형**입니다. `GPU_PLATFORM_UI_ENABLED=false` (Helm `controlPlane.api.ui.enabled=false`)로 배포하면 HTML 표면이 전혀 없는 **순수 헤드리스 API/CLI 전용 플랫폼**으로 동작하며, `gpuctl` CLI·REST API·Streamable HTTP MCP(`/mcp`)로 모든 기능을 100% 사용할 수 있습니다.
+
+### `v4.35.0` 최신 핵심 기능 하이라이트
+
+| 영역 | 주요 기능 |
+|---|---|
+| **Researcher Zero-Friction** | 원클릭 브라우저 Live Workspace(`JupyterLab / VS Code / TensorBoard` + `Open IDE ↗` 리버스 프록시), Git Repo 자동 클론(`initContainer`) & 공용 Pip/HF 캐시 마운트, Zero-SSH Managed PVC 파일 브라우저(업로드/조회/삭제), Multi-Run Loss Curve 오버레이 비교 |
+| **연구 과제 & 장비일지 (i-Tube)** | 노드별 커스텀 태그(`benchmark`, `itube-tracked`) & 태그 타겟 스케줄링, 국가연구시설장비 **i-Tube 22컬럼 표준 엑셀(`.xlsx`) 자동 출력**, 2단계 자동 초안/완료 기록 + 사용자 기본값 프로필 자동입력, **과제(`Grant`) 등록 및 과제별 GPU-hr/비용/장비일지 통합 정산 리포트** |
+| **스케줄링 & 스토리지** | **APEX v5** 혼합 CPU+GPU 최적화 스케줄러(CPU-Only 라우팅, Anti-Stranding, Fair-Share, 4-Eyes 승인), NVIDIA **DRA v1** 자동 감지, **3-Tier 스토리지**(Managed PVC · Adopted PVC · S3/NFS · CSI 스냅샷 · TTL GC) & 멀티 클러스터 컨테이너 레지스트리 관리 |
+| **Admin 운영 안정성** | **통합 Admin 승인 인박스**(4-Eyes Job · Quota 증설 · Credit Top-Up 원클릭 승인), **노드 유지보수 워크플로우**(`Cordon / Safe Drain / Uncordon` + 체크포인트 대피), **Kubeconfig X.509 인증서 만료 모니터**(`D-30 / D-7` 경고), **2단계 좀비 GPU 자동 회수기**(30분 경고 → 60분 체크포인트+회수, `keep-alive` 예외 태그) |
+| **AI Agent Native (MCP)** | 서버 내장 **Streamable HTTP MCP (`/mcp`)** 65개+ 도구 지원 — `Bearer gp_sk_...` 키만으로 Claude, Cursor, Antigravity 등 AI 에이전트가 클러스터 탐색·할당·실행·로그 분석·장비일지 작성까지 자율 수행 |
 
 ---
 

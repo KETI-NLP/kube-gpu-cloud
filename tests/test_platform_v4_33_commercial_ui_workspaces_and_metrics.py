@@ -14,7 +14,7 @@ def test_v433_live_workspaces_training_metrics_cost_preview_mcp_and_ui(h) -> Non
     app = create_app(h.service, h.db.run, "test-secret-v433-commercial-ui-32chars!", profile="local")
     client = TestClient(app)
 
-    assert client.get("/version").json()["version"] == "4.34.0"
+    assert client.get("/version").json()["version"] == "4.35.0"
     ui_html = client.get("/ui").text
     for marker in (
         "--btn-primary-bg",

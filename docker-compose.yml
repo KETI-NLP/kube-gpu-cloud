@@ -1,0 +1,68 @@
+# Kube GPU Cloud v4.35.0 — 1-Minute Production Control Plane Stack
+#
+# Quickstart:
+#   ./install.sh
+#   (or: docker compose up -d --build)
+#
+# Then open http://localhost:8000/ui to:
+#   1) Sign in & register your external Kubernetes GPU cluster kubeconfigs
+#   2) Create teams, guardrail profiles, research grants (과제), and user accounts
+#   3) Issue personal Scoped API Keys for AI Agents (MCP URL: http://localhost:8000/mcp)
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-gpu_platform}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-in-env}
+      POSTGRES_DB: ${POSTGRES_DB:-gpu_platform}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-gpu_platform} -d ${POSTGRES_DB:-gpu_platform}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  kube-gpu-cloud:
+    build:
+      context: .
+      dockerfile: deploy/demo/Dockerfile.demo
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "${GPU_PLATFORM_PORT:-8000}:8000"
+    environment:
+      GPU_PLATFORM_DATABASE_URL: postgresql://${POSTGRES_USER:-gpu_platform}:${POSTGRES_PASSWORD:-change-me-in-env}@postgres:5432/${POSTGRES_DB:-gpu_platform}
+      GPU_PLATFORM_PORT: "8000"
+      GPU_PLATFORM_UI_ENABLED: "${GPU_PLATFORM_UI_ENABLED:-true}"
+      GPU_PLATFORM_OPENAI_REDIS_URL: redis://redis:6379/0
+      GPU_PLATFORM_RATE_LIMIT_REDIS_URL: redis://redis:6379/0
+      GPU_PLATFORM_VAULT_MASTER_KEY: "${GPU_PLATFORM_VAULT_MASTER_KEY:-}"
+      GPU_PLATFORM_RELEASE_VERSION: "v4.35.0"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/livez', timeout=3)\""]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  pg_data:
+  redis_data:

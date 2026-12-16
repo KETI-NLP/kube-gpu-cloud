@@ -2163,7 +2163,17 @@ def register_smart_gpu_allocator_routes(
             )
 
         ngm = getattr(app.state, "node_governance_manager", None)
-        eq_log_payload = body.get("equipment_log") if isinstance(body.get("equipment_log"), dict) else None
+        raw_eq_alloc = body.get("equipment_log") if isinstance(body.get("equipment_log"), dict) else None
+        eq_log_payload = (
+            ngm.merge_with_user_defaults(
+                tenant_id=tid,
+                owner=owner,
+                incoming=raw_eq_alloc,
+                fallback_summary=str(body.get("workload_name") or "smart-gpu-job"),
+            )
+            if ngm is not None
+            else raw_eq_alloc
+        )
         matched_log_policy: dict[str, Any] = {}
 
         def _pre_claim_guardrail_check(best_cand: dict[str, Any], win_cid: str) -> dict[str, Any] | None:

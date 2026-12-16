@@ -16,7 +16,7 @@ from typing import Any
 from uuid import uuid4
 
 from fastapi import Header, Query, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse, Response
 
 from gpu_platform.application.org_teams import authenticate_actor_or_api_key
 from gpu_platform.application.state_store import MemoryStateStore, PlatformStateStore
@@ -180,6 +180,9 @@ class LiveWorkspaceAndMetricsManager:
         mount_path: str = "/workspace",
         pull_secrets: list[dict[str, str]] | None = None,
         required_node_tags: list[str] | None = None,
+        git_repo: str | None = None,
+        git_branch: str = "main",
+        mount_shared_cache: bool = False,
     ) -> dict[str, Any]:
         preset = WORKSPACE_PRESETS.get(ide, WORKSPACE_PRESETS["jupyterlab"])
         port = int(preset["port"])
@@ -206,11 +209,38 @@ class LiveWorkspaceAndMetricsManager:
             "resources": res_block,
         }
         volumes: list[dict[str, Any]] = []
+        vol_mounts: list[dict[str, Any]] = []
+        init_containers: list[dict[str, Any]] = []
         if pvc_name:
             volumes.append({"name": "workspace-data", "persistentVolumeClaim": {"claimName": pvc_name}})
-            container["volumeMounts"] = [{"name": "workspace-data", "mountPath": mount_path}]
+            vol_mounts.append({"name": "workspace-data", "mountPath": mount_path})
+        if git_repo:
+            volumes.append({"name": "git-repo", "emptyDir": {}})
+            vol_mounts.append({"name": "git-repo", "mountPath": "/workspace/repo"})
+            safe_branch = re.sub(r"[^a-zA-Z0-9._/-]", "", git_branch or "main") or "main"
+            init_containers.append(
+                {
+                    "name": "git-clone",
+                    "image": "alpine/git:2.47.2",
+                    "args": ["clone", "--depth", "1", "--branch", safe_branch, git_repo, "/workspace/repo"],
+                    "volumeMounts": [{"name": "git-repo", "mountPath": "/workspace/repo"}],
+                }
+            )
+        if mount_shared_cache:
+            volumes.append({"name": "shared-ml-cache", "emptyDir": {}})
+            vol_mounts.append({"name": "shared-ml-cache", "mountPath": "/root/.cache"})
+            container.setdefault("env", []).extend(
+                [
+                    {"name": "HF_HOME", "value": "/root/.cache/huggingface"},
+                    {"name": "PIP_CACHE_DIR", "value": "/root/.cache/pip"},
+                ]
+            )
+        if vol_mounts:
+            container["volumeMounts"] = vol_mounts
 
         pod_spec: dict[str, Any] = {"containers": [container]}
+        if init_containers:
+            pod_spec["initContainers"] = init_containers
         if volumes:
             pod_spec["volumes"] = volumes
         if use_dra:
@@ -432,8 +462,17 @@ def register_workspaces_and_metrics_routes(
             from gpu_platform.application.node_governance_and_logs import normalize_node_tags
 
             req_tags = normalize_node_tags(body.get("required_node_tags"))
+            git_repo = str(body.get("git_repo") or "").strip() or None
+            git_branch = str(body.get("git_branch") or "main").strip() or "main"
+            mount_cache = bool(body.get("mount_shared_cache", False))
+            grant_code = str(body.get("grant_code") or "").strip() or None
             ngm = getattr(app.state, "node_governance_manager", None)
-            eq_log_in = body.get("equipment_log") if isinstance(body.get("equipment_log"), dict) else None
+            raw_eq = body.get("equipment_log") if isinstance(body.get("equipment_log"), dict) else None
+            eq_log_in = (
+                ngm.merge_with_user_defaults(tenant_id=tid, owner=owner, incoming=raw_eq, fallback_summary=name)
+                if ngm is not None
+                else raw_eq
+            )
             enforced_pol: dict[str, Any] | None = None
             enforced_tpl: dict[str, Any] | None = None
             if ngm is not None:
@@ -474,6 +513,9 @@ def register_workspaces_and_metrics_routes(
                 dra_device_class=dra_dc,
                 pvc_name=pvc_name,
                 required_node_tags=req_tags,
+                git_repo=git_repo,
+                git_branch=git_branch,
+                mount_shared_cache=mount_cache,
             )
 
             launched = False
@@ -512,8 +554,13 @@ def register_workspaces_and_metrics_routes(
                 "status": "Running" if launched else "ManifestReady",
                 "launched_live": launched,
                 "proxy_path": f"/api/v1/namespaces/{ns}/services/http:{mf['k8s_name']}:{mf['port']}/proxy/",
+                "browser_open_url": f"/api/v1/workspaces/live/{ws_id}/open/",
                 "kubectl_port_forward": f"kubectl -n {ns} port-forward svc/{mf['k8s_name']} {mf['port']}:{mf['port']}",
                 "required_node_tags": req_tags,
+                "git_repo": git_repo,
+                "git_branch": git_branch if git_repo else None,
+                "mount_shared_cache": mount_cache,
+                "grant_code": grant_code,
                 "manifests": mf,
                 "created_at": datetime.now(UTC).isoformat(),
             }
@@ -577,6 +624,117 @@ def register_workspaces_and_metrics_routes(
             else 0
         )
         return JSONResponse({"deleted": True, "id": ws_id, "k8s_cleaned": k8s_cleaned, "equipment_logs_finalized": closed_logs})
+
+    @app.get("/api/v1/workspaces/live/{ws_id}/open", include_in_schema=False)
+    @app.get("/api/v1/workspaces/live/{ws_id}/open/{rest:path}", include_in_schema=False)
+    def open_live_workspace_browser_proxy(
+        ws_id: str,
+        rest: str = "",
+        token: str | None = Query(default=None),
+        authorization: str | None = Header(default=None),
+    ):
+        """1-Click Browser Reverse Proxy to a running JupyterLab / VS Code / TensorBoard workspace (Zero-kubectl)."""
+        eff_auth = authorization or (f"Bearer {token}" if token else None)
+        tid, owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            eff_auth,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="monitoring:read",
+        )
+        ws = mgr.get_workspace(tid, ws_id)
+        if ws is None:
+            return JSONResponse({"error": {"code": "NotFound", "message": "Workspace not found"}}, status_code=404)
+        gr_mgr = getattr(app.state, "guardrail_profile_manager", None)
+        eff = gr_mgr.resolve_effective(tenant_id=tid, owner_id=owner, user_account_manager=getattr(app.state, "user_account_manager", None)) if gr_mgr else {"is_admin": True}
+        if not eff.get("is_admin") and str(ws.get("owner") or "").removeprefix("user:") != owner.removeprefix("user:"):
+            return JSONResponse({"error": {"code": "Forbidden", "message": "Only owner or admin may access this workspace"}}, status_code=403)
+        if not ws.get("launched_live"):
+            return HTMLResponse(
+                f"<html><body style='font-family:Inter,sans-serif;background:#09090b;color:#fafafa;padding:36px;'>"
+                f"<h2>Workspace {ws['name']} ({ws['ide']}) — ManifestReady (Dry-Run)</h2>"
+                f"<p style='color:#a1a1aa;'>Launch live on cluster <code>{ws['cluster_id']}</code> to proxy HTTP traffic directly here, "
+                f"or run: <code>{ws['kubectl_port_forward']}</code></p></body></html>",
+                status_code=200,
+            )
+        reg = getattr(app.state, "cluster_registry", None)
+        if reg is not None and hasattr(reg, "k8s_request"):
+            proxy_sub = f"{str(ws['proxy_path']).rstrip('/')}/{rest.lstrip('/')}"
+            sc, body_p = reg.k8s_request(tid, str(ws["cluster_id"]), "GET", proxy_sub, None)
+            if isinstance(body_p, dict) and body_p.get("raw"):
+                return Response(content=str(body_p["raw"]).encode("utf-8"), media_type="text/html; charset=utf-8", status_code=sc if 200 <= sc < 600 else 502)
+            return JSONResponse({"workspace_id": ws_id, "proxy_status": sc, "upstream": body_p}, status_code=200 if sc < 400 else 502)
+        return JSONResponse({"workspace_id": ws_id, "proxy_path": ws["proxy_path"], "kubectl_port_forward": ws["kubectl_port_forward"]})
+
+    @app.post("/api/v1/scheduler/metrics/compare", include_in_schema=False)
+    async def compare_training_runs_route(
+        request: Request, authorization: str | None = Header(default=None)
+    ):
+        """Compare 2..6 training runs side-by-side (overlay loss curves + min/latest loss + best run winner)."""
+        tid, _owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="monitoring:read",
+        )
+        body = await request.json()
+        job_ids = [str(j).strip() for j in (body.get("job_ids") or []) if str(j).strip()][:8]
+        metric_key = str(body.get("metric") or "loss").strip()
+        if metric_key not in {"loss", "eval_loss", "lr", "accuracy"}:
+            metric_key = "loss"
+        sched_eng = getattr(app.state, "scheduler_engine", None)
+        runs: list[dict[str, Any]] = []
+        series: list[dict[str, Any]] = []
+        best_job_id: str | None = None
+        best_min_loss: float | None = None
+        for jid in job_ids:
+            m = mgr.get_training_metrics(tenant_id=tid, job_id=jid)
+            j_obj = sched_eng.get_job(jid, tenant_id=tid) if (sched_eng and hasattr(sched_eng, "get_job")) else None
+            ml = m["summary"].get("min_loss")
+            if ml is not None and (best_min_loss is None or float(ml) < best_min_loss):
+                best_min_loss = float(ml)
+                best_job_id = jid
+            raw_pts = m["points"]
+            proj_pts = [
+                {"step": p.get("step", idx), "value": float(p[metric_key])}
+                for idx, p in enumerate(raw_pts)
+                if p.get(metric_key) is not None
+            ]
+            vals = [pt["value"] for pt in proj_pts]
+            series.append(
+                {
+                    "job_id": jid,
+                    "name": str((j_obj or {}).get("name") or jid),
+                    "metric": metric_key,
+                    "points": proj_pts,
+                    "latest": vals[-1] if vals else None,
+                    "min": min(vals) if vals else None,
+                    "max": max(vals) if vals else None,
+                }
+            )
+            runs.append(
+                {
+                    "job_id": jid,
+                    "name": str((j_obj or {}).get("name") or jid),
+                    "gpu_sku": str((j_obj or {}).get("gpu_sku") or "-"),
+                    "gpus": int((j_obj or {}).get("gpus") or 0),
+                    "grant_code": (j_obj or {}).get("grant_code"),
+                    "summary": m["summary"],
+                    "points": raw_pts,
+                }
+            )
+        return JSONResponse(
+            {
+                "metric": metric_key,
+                "series": series,
+                "runs": runs,
+                "best_job_id": best_job_id,
+                "best_min_loss": best_min_loss,
+            }
+        )
 
     @app.post("/api/v1/scheduler/jobs/{job_id}/metrics", include_in_schema=False)
     async def ingest_job_training_metrics_route(

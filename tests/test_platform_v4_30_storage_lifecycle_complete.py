@@ -278,7 +278,7 @@ def test_v430_e2e_reconciler_auto_gc_rest_mcp_and_ui(h) -> None:
     app = create_app(h.service, h.db.run, "test-secret-v430-storage-lifecycle-32!", profile="local")
     client = TestClient(app)
 
-    assert client.get("/version").json()["version"] == "4.34.0"
+    assert client.get("/version").json()["version"] == "4.35.0"
     ui_html = client.get("/ui").text
     assert "volTtlInput" in ui_html
     assert "snapshotManagedVolume" in ui_html
