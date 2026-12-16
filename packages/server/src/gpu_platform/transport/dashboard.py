@@ -33,52 +33,54 @@ DASHBOARD_HTML = """<!DOCTYPE html>
 <title>Kube GPU Cloud Console</title>
 <style>
   :root, [data-theme="light"] {
-    --bg: #fafafa;
+    --bg: #f8f9fb;
     --surface: #ffffff;
-    --surface-2: #f4f4f5;
-    --surface2: #f4f4f5;
-    --sidebar: #fafafa;
-    --surface-hover: #f4f4f5;
-    --border: #e4e4e7;
-    --border-strong: #d4d4d8;
+    --surface-2: #f3f4f6;
+    --surface2: #f3f4f6;
+    --sidebar: #fbfbfc;
+    --surface-hover: #f1f3f7;
+    --border: rgba(15, 23, 42, 0.08);
+    --border-strong: rgba(15, 23, 42, 0.14);
     --text: #09090b;
-    --muted: #71717a;
+    --muted: #6b7280;
     --accent: #6366f1;
     --accent2: #8b5cf6;
     --primary: #6366f1;
     --accent-hover: #4f46e5;
     --accent-soft: rgba(99, 102, 241, 0.09);
-    --btn-primary-bg: #18181b;
+    --btn-primary-bg: #09090b;
     --btn-primary-fg: #fafafa;
     --btn-primary-hover: #27272a;
     --grad-accent: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
     --grad-ok: linear-gradient(90deg, #10b981 0%, #34d399 100%);
     --grad-warn: linear-gradient(90deg, #f59e0b 0%, #fbbf24 100%);
     --grad-bad: linear-gradient(90deg, #ef4444 0%, #f43f5e 100%);
-    --ok: #10b981;
+    --ok: #059669;
     --ok-soft: rgba(16, 185, 129, 0.10);
     --warn: #d97706;
     --warn-soft: rgba(245, 158, 11, 0.11);
     --bad: #e11d48;
     --bad-soft: rgba(225, 29, 72, 0.10);
-    --code-bg: #0c0d10;
+    --code-bg: #0b0c10;
     --code-text: #e4e4e7;
-    --topbar-bg: rgba(255, 255, 255, 0.86);
-    --ambient: radial-gradient(ellipse 70% 32% at 50% -18%, rgba(99, 102, 241, 0.045), transparent 68%);
-    --shadow: 0 1px 2px rgba(9,9,11,0.04);
-    --shadow-lg: 0 20px 50px rgba(9,9,11,0.12);
+    --topbar-bg: rgba(255, 255, 255, 0.84);
+    --card-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    --dot-grid: radial-gradient(rgba(15, 23, 42, 0.055) 1px, transparent 1px);
+    --ambient: radial-gradient(ellipse 68% 36% at 50% -14%, rgba(99, 102, 241, 0.08), transparent 68%), radial-gradient(ellipse 40% 28% at 85% 0%, rgba(139, 92, 246, 0.05), transparent 65%);
+    --shadow: 0 1px 2px rgba(9,9,11,0.04), 0 6px 20px rgba(9,9,11,0.03);
+    --shadow-lg: 0 24px 60px rgba(9,9,11,0.14);
   }
   [data-theme="dark"] {
-    --bg: #09090b;
-    --surface: #111114;
-    --surface-2: #18181b;
-    --surface2: #18181b;
-    --sidebar: #09090b;
-    --surface-hover: rgba(255, 255, 255, 0.05);
-    --border: rgba(255, 255, 255, 0.08);
+    --bg: #070709;
+    --surface: #0e0f13;
+    --surface-2: #16171d;
+    --surface2: #16171d;
+    --sidebar: #09090c;
+    --surface-hover: rgba(255, 255, 255, 0.048);
+    --border: rgba(255, 255, 255, 0.075);
     --border-strong: rgba(255, 255, 255, 0.14);
     --text: #fafafa;
-    --muted: #a1a1aa;
+    --muted: #9ca3af;
     --accent: #818cf8;
     --accent2: #a78bfa;
     --primary: #818cf8;
@@ -97,15 +99,21 @@ DASHBOARD_HTML = """<!DOCTYPE html>
     --warn-soft: rgba(251, 191, 36, 0.12);
     --bad: #fb7185;
     --bad-soft: rgba(251, 113, 133, 0.12);
-    --code-bg: #09090c;
+    --code-bg: #08090c;
     --code-text: #e4e4e7;
-    --topbar-bg: rgba(9, 9, 11, 0.84);
-    --ambient: radial-gradient(ellipse 68% 30% at 50% -18%, rgba(99, 102, 241, 0.10), transparent 70%);
-    --shadow: 0 1px 2px rgba(0,0,0,0.35);
-    --shadow-lg: 0 24px 64px rgba(0,0,0,0.72);
+    --topbar-bg: rgba(9, 9, 12, 0.80);
+    --card-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.055);
+    --dot-grid: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    --ambient: radial-gradient(ellipse 68% 36% at 50% -14%, rgba(99, 102, 241, 0.16), transparent 68%), radial-gradient(ellipse 42% 28% at 86% -4%, rgba(139, 92, 246, 0.10), transparent 64%);
+    --shadow: 0 1px 2px rgba(0,0,0,0.45), 0 10px 30px rgba(0,0,0,0.28);
+    --shadow-lg: 0 28px 72px rgba(0,0,0,0.78);
   }
 
   * { box-sizing: border-box; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
   html, body { height: 100%; margin: 0; }
   body {
     font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
@@ -245,17 +253,20 @@ DASHBOARD_HTML = """<!DOCTYPE html>
   .workspace {
     flex: 1; min-width: 0;
     overflow-y: auto;
-    padding: 26px 32px 76px;
-    background: var(--ambient), var(--bg);
+    padding: 26px 34px 80px;
+    background-color: var(--bg);
+    background-image: var(--ambient), var(--dot-grid);
+    background-size: 100% 100%, 24px 24px;
+    background-attachment: local;
   }
-  .workspace-inner { max-width: 1200px; margin: 0 auto; }
+  .workspace-inner { max-width: 1220px; margin: 0 auto; }
   .page-view { display: none; }
-  .page-view.active { display: block; animation: fadeIn 0.14s ease; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+  .page-view.active { display: block; animation: fadeIn 0.16s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
-  .page-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
-  .page-header h2 { margin: 0; font-size: 20px; font-weight: 650; letter-spacing: -0.025em; }
-  .page-sub { color: var(--muted); font-size: 13px; margin-top: 3px; }
+  .page-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; margin-bottom: 20px; }
+  .page-header h2 { margin: 0; font-size: 23px; font-weight: 680; letter-spacing: -0.03em; line-height: 1.2; }
+  .page-sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
 
   /* Right Utility Sidebar */
   .right-sidebar {
@@ -289,37 +300,58 @@ DASHBOARD_HTML = """<!DOCTYPE html>
   .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; margin-bottom: 18px; }
   .alloc-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-bottom: 12px; }
   .alloc-form-grid .field { margin-bottom: 0; }
-  /* Multi-Cluster Fleet Overview Grid (v4.14.0) */
-  .fleet-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 12px; }
-  .fleet-card { border: 1px solid var(--border); border-radius: 10px; padding: 13px 15px; background: var(--surface); transition: border-color .15s; display: flex; flex-direction: column; gap: 9px; }
-  .fleet-card:hover { border-color: var(--border-strong); }
-  .fleet-card.active-cls { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent-soft); }
-  .fleet-card.unreachable { border-color: rgba(225,29,72,.4); background: rgba(225,29,72,.03); }
-  .fleet-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .fleet-card-title { font-weight: 600; font-size: 13px; display: flex; align-items: center; gap: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .fleet-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; font-size: 11.5px; }
-  .fleet-metric-box { background: var(--surface-2); border-radius: 7px; padding: 6px 8px; }
-  .fleet-metric-lbl { font-size: 10px; color: var(--muted); }
-  .fleet-metric-val { font-weight: 600; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; margin-top: 2px; }
-  .fleet-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: auto; padding-top: 6px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted); }
-  .kpi-card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-    padding: 16px 18px; min-width: 0;
-    position: relative; overflow: hidden;
-    transition: border-color 0.14s ease;
+  /* Multi-Cluster Fleet Overview Grid (Commercial Luminous Hardware Cards) */
+  .fleet-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .fleet-card {
+    border: 1px solid var(--border); border-radius: 13px; padding: 16px 18px;
+    background: var(--surface); box-shadow: var(--card-sheen), var(--shadow);
+    transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+    display: flex; flex-direction: column; gap: 11px; position: relative; overflow: hidden;
   }
-  .kpi-card:hover { border-color: var(--border-strong); }
-  .kpi-label { font-size: 12px; font-weight: 500; color: var(--muted); margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .fleet-card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+  .fleet-card.active-cls {
+    border-color: rgba(129, 140, 248, 0.42);
+    box-shadow: var(--card-sheen), 0 0 0 1px var(--accent-soft), var(--shadow);
+  }
+  .fleet-card.active-cls::before {
+    content: ""; position: absolute; top: 0; left: 16px; right: 16px; height: 1.5px;
+    background: linear-gradient(90deg, transparent, var(--accent), var(--accent2), transparent);
+  }
+  .fleet-card.unreachable { border-color: rgba(225,29,72,.38); background: rgba(225,29,72,.03); }
+  .fleet-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .fleet-card-title { font-weight: 620; font-size: 14px; letter-spacing: -0.015em; display: flex; align-items: center; gap: 7px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fleet-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font-size: 11.5px; }
+  .fleet-metric-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
+  .fleet-metric-lbl { font-size: 10.5px; color: var(--muted); }
+  .fleet-metric-val { font-weight: 650; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .fleet-sku-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .sku-chip { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; padding: 2px 7px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); }
+  .fleet-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: auto; padding-top: 9px; border-top: 1px solid var(--border); font-size: 11.5px; color: var(--muted); }
+  .kpi-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 13px;
+    padding: 18px 20px; min-width: 0; box-shadow: var(--card-sheen), var(--shadow);
+    position: relative; overflow: hidden;
+    transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+  }
+  .kpi-card::before {
+    content: ""; position: absolute; top: 0; left: 20px; right: 20px; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(129, 140, 248, 0.28), transparent);
+    opacity: 0; transition: opacity 0.18s ease;
+  }
+  .kpi-card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+  .kpi-card:hover::before { opacity: 1; }
+  .kpi-label { font-size: 12px; font-weight: 500; color: var(--muted); margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
   .kpi-label > span:first-child { display: inline-flex; align-items: center; gap: 6px; }
-  .kpi-value { font-size: 24px; font-weight: 650; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1.15; }
-  .kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .kpi-value { font-size: 27px; font-weight: 680; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 7px; font-variant-numeric: tabular-nums; }
 
   .panel {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-    padding: 20px 22px; margin-bottom: 18px; overflow-x: auto;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 13px;
+    padding: 20px 22px; margin-bottom: 16px; overflow-x: auto;
+    box-shadow: var(--card-sheen), var(--shadow);
   }
   .panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; }
-  .panel-head h3 { margin: 0; font-size: 14.5px; font-weight: 600; letter-spacing: -0.015em; display: inline-flex; align-items: center; gap: 7px; }
+  .panel-head h3 { margin: 0; font-size: 14.5px; font-weight: 620; letter-spacing: -0.018em; display: inline-flex; align-items: center; gap: 7px; }
   .panel-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
   .split-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; }
   .split-2-1 { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(290px, 1fr); gap: 16px; margin-bottom: 18px; }
@@ -742,21 +774,30 @@ DASHBOARD_HTML = """<!DOCTYPE html>
   }
   .disk-card.pressure { border-color: rgba(220,38,38,0.55); background: var(--bad-soft); }
 
-  /* v4.7.0 Overview Infra Strip, Visual GPU Calendar & Pod Log Viewer */
+  /* v4.7.0 Live Infrastructure Telemetry Ticker */
   .infra-strip {
-    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
-    padding: 10px 14px; border-radius: 11px;
-    background: var(--surface); border: 1px solid var(--border);
+    display: flex; flex-wrap: nowrap; gap: 10px; margin-bottom: 16px;
+    padding: 8px 14px; border-radius: 11px; overflow-x: auto;
+    background: var(--surface); border: 1px solid var(--border); box-shadow: var(--card-sheen);
     align-items: center; justify-content: space-between;
   }
-  .infra-pills { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .infra-pills { display: flex; flex-wrap: nowrap; gap: 6px; align-items: center; }
   .infra-pill {
-    display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
-    border-radius: 8px; background: var(--bg); border: 1px solid var(--border);
-    font-size: 12px; color: var(--text); cursor: pointer; transition: border-color .15s;
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; white-space: nowrap;
+    border-radius: 7px; background: var(--surface-2); border: 1px solid var(--border);
+    font-size: 12px; font-weight: 500; color: var(--muted); cursor: pointer; box-shadow: none;
+    transition: border-color .14s, color .14s, background .14s;
   }
-  .infra-pill:hover { border-color: var(--accent); background: var(--accent-soft); }
-  .infra-pill.warn { border-color: rgba(220,38,38,0.45); background: var(--bad-soft); color: var(--bad); }
+  .infra-pill strong { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .infra-pill:hover { border-color: var(--border-strong); color: var(--text); background: var(--surface-hover); box-shadow: none; }
+  .infra-pill.warn { border-color: rgba(225,29,72,0.35); background: var(--bad-soft); color: var(--bad); }
+  .infra-pill.warn strong { color: var(--bad); }
+  .persona-ribbon {
+    display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    padding: 10px 16px; border-radius: 11px; margin-bottom: 16px;
+    background: var(--surface); border: 1px solid var(--border); border-left: 2.5px solid var(--accent);
+    box-shadow: var(--card-sheen);
+  }
   .cal-toolbar {
     display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
     justify-content: space-between; margin-bottom: 12px;
@@ -825,29 +866,30 @@ DASHBOARD_HTML = """<!DOCTYPE html>
   .tabbtn { background: var(--surface); color: var(--muted); border: 1px solid var(--border); padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; }
   .tabbtn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-  /* Modals (Login & Command Palette) */
+  /* Modals (Login & Command Palette — Glassmorphism) */
   .modal-overlay {
     display: none; position: fixed; inset: 0;
-    background: rgba(15,23,42,0.58); backdrop-filter: blur(3px);
+    background: rgba(5, 6, 10, 0.62); backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     z-index: 100; align-items: center; justify-content: center; padding: 16px;
   }
   .modal-overlay.open { display: flex; }
   .modal-card {
     width: min(460px, 95vw); background: var(--surface);
-    border: 1px solid var(--border); border-radius: 14px;
-    padding: 22px; box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border-strong); border-radius: 16px;
+    padding: 24px; box-shadow: var(--card-sheen), var(--shadow-lg);
   }
-  .modal-tabs { display: flex; gap: 6px; margin: 12px 0 16px; background: var(--bg); padding: 4px; border-radius: 9px; }
-  .modal-tab { flex: 1; background: transparent; color: var(--muted); border: none; padding: 7px; border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer; }
-  .modal-tab.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+  .modal-tabs { display: flex; gap: 4px; margin: 12px 0 16px; background: var(--surface-2); padding: 3px; border-radius: 9px; border: 1px solid var(--border); }
+  .modal-tab { flex: 1; background: transparent; color: var(--muted); border: none; box-shadow: none; padding: 6.5px; border-radius: 7px; font-size: 12px; font-weight: 500; cursor: pointer; }
+  .modal-tab.active { background: var(--surface); color: var(--text); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
   .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
-  .field label { font-size: 12px; font-weight: 600; color: var(--muted); }
+  .field label { font-size: 12px; font-weight: 500; color: var(--muted); }
 
-  #cmdPaletteOverlay { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.58); backdrop-filter: blur(2px); z-index: 120; align-items: flex-start; justify-content: center; padding-top: 84px; }
-  #cmdPaletteBox { width: min(600px, 94vw); background: var(--surface); border: 1px solid var(--accent); border-radius: 13px; padding: 14px; box-shadow: var(--shadow-lg); }
-  #cmdPaletteList { margin-top: 10px; max-height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
-  .pal-item { padding: 9px 12px; border-radius: 8px; background: var(--bg); border: 1px solid var(--border); cursor: pointer; font-size: 13px; display: flex; justify-content: space-between; align-items: center; }
-  .pal-item:hover { border-color: var(--accent); background: var(--accent-soft); }
+  #cmdPaletteOverlay { display: none; position: fixed; inset: 0; background: rgba(5, 6, 10, 0.62); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); z-index: 120; align-items: flex-start; justify-content: center; padding-top: 84px; }
+  #cmdPaletteBox { width: min(580px, 94vw); background: var(--surface); border: 1px solid var(--border-strong); border-radius: 14px; padding: 14px; box-shadow: var(--card-sheen), var(--shadow-lg); }
+  #cmdPaletteList { margin-top: 10px; max-height: 320px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
+  .pal-item { padding: 9px 12px; border-radius: 8px; background: transparent; border: 1px solid transparent; cursor: pointer; font-size: 13px; display: flex; justify-content: space-between; align-items: center; }
+  .pal-item:hover { border-color: var(--border); background: var(--surface-hover); }
 
   /* Toast Stack & Busy Spinners (v4.12.0) */
   #toastContainer { position: fixed; top: 66px; right: 18px; z-index: 999; display: flex; flex-direction: column; gap: 8px; pointer-events: none; max-width: 390px; }
@@ -881,30 +923,30 @@ DASHBOARD_HTML = """<!DOCTYPE html>
   }
   .cluster-perm-row select { padding: 3px 6px; font-size: 11.5px; width: auto; min-width: 126px; }
 
-  /* v4.15.0 Persistent Multi-Cluster Switcher Strip */
+  /* Multi-Cluster Switcher Strip (Refined Glass Pill Bar) */
   .mc-bar {
     display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     background: var(--surface); border: 1px solid var(--border); border-radius: 11px;
-    padding: 8px 12px; margin-bottom: 14px; box-shadow: var(--shadow-sm);
+    padding: 7px 12px; margin-bottom: 16px; box-shadow: var(--card-sheen);
   }
-  .mc-bar-pills { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; flex: 1; min-width: 0; }
-  .mc-bar-label { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-right: 4px; }
+  .mc-bar-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; flex: 1; min-width: 0; }
+  .mc-bar-label { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-right: 4px; }
   .mc-pill {
-    display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px;
-    border: 1px solid var(--border-strong); background: var(--bg); color: var(--text);
-    font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.14s ease;
+    display: inline-flex; align-items: center; gap: 6px; padding: 4.5px 10px; border-radius: 8px;
+    border: 1px solid var(--border); background: transparent; color: var(--muted); box-shadow: none;
+    font-size: 12px; font-weight: 500; cursor: pointer; transition: all 0.14s ease;
   }
-  .mc-pill:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .mc-pill:hover { border-color: var(--border-strong); background: var(--surface-hover); color: var(--text); box-shadow: none; }
   .mc-pill.active {
-    border-color: var(--accent); background: var(--accent); color: #fff;
-    box-shadow: 0 1px 4px rgba(37, 99, 235, 0.25);
+    border-color: rgba(129, 140, 248, 0.48); background: var(--accent-soft); color: var(--text); font-weight: 600;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
   }
-  .mc-pill.active .mc-pill-meta { color: rgba(255, 255, 255, 0.86); }
-  .mc-pill.unreach { border-color: rgba(220, 38, 38, 0.45); }
-  .mc-pill-meta { font-size: 11px; font-weight: 500; color: var(--muted); }
-  .mc-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex-shrink: 0; background: var(--ok); }
-  .mc-dot.warn { background: var(--warn); }
-  .mc-dot.err { background: var(--bad); }
+  .mc-pill.active .mc-pill-meta { color: var(--accent); }
+  .mc-pill.unreach { border-color: rgba(225, 29, 72, 0.38); }
+  .mc-pill-meta { font-size: 11px; font-weight: 500; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .mc-dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex-shrink: 0; background: var(--ok); box-shadow: 0 0 0 2px var(--ok-soft); }
+  .mc-dot.warn { background: var(--warn); box-shadow: none; }
+  .mc-dot.err { background: var(--bad); box-shadow: none; }
   .mc-bar-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
   .mc-empty-card {
     grid-column: 1 / -1; width: 100%;
@@ -1266,54 +1308,56 @@ DASHBOARD_HTML = """<!DOCTYPE html>
           <button class="tabbtn" data-tab="admin" data-jump="iam">Users &amp; IAM Admin</button>
         </nav>
 
-        <!-- v4.7.0 Live Infrastructure Status Strip -->
+        <!-- Live Infrastructure Telemetry Ticker (Single-Line) -->
         <div class="infra-strip" id="ovInfraStrip">
           <div class="infra-pills">
-            <button type="button" class="infra-pill" data-jump="topology">Nodes &amp; GPUs: <strong id="ovInfGpus">-</strong></button>
-            <button type="button" class="infra-pill" data-jump="services">Storage Free: <strong id="ovInfStorage">-</strong></button>
-            <button type="button" class="infra-pill" id="ovInfPressurePill" data-jump="services">DiskPressure: <strong id="ovInfPressure">-</strong></button>
-            <button type="button" class="infra-pill" data-jump="services">Active Services: <strong id="ovInfServices">-</strong></button>
-            <button type="button" class="infra-pill" data-jump="topology">Fabric: <strong id="ovInfNet">-</strong></button>
+            <button type="button" class="infra-pill" data-jump="topology">Nodes &amp; GPUs <strong id="ovInfGpus">-</strong></button>
+            <button type="button" class="infra-pill" data-jump="services">Storage Free <strong id="ovInfStorage">-</strong></button>
+            <button type="button" class="infra-pill" id="ovInfPressurePill" data-jump="services">DiskPressure <strong id="ovInfPressure">-</strong></button>
+            <button type="button" class="infra-pill" data-jump="services">Services <strong id="ovInfServices">-</strong></button>
+            <button type="button" class="infra-pill" data-jump="topology">Fabric <strong id="ovInfNet">-</strong></button>
           </div>
-          <span class="mono" style="font-size:11px;color:var(--muted);" id="ovInfSource">Live K8s Telemetry</span>
+          <span class="mono" style="font-size:11px;color:var(--muted);white-space:nowrap;flex-shrink:0;" id="ovInfSource">Live K8s</span>
         </div>
 
-        <!-- v4.9.0 Role-Aware Welcome Persona Banner (Admin Day-0 vs Researcher Day-1) -->
-        <div id="personaBanner" class="verdict-banner allow" style="display:none;margin-bottom:14px;">
-          <div>
-            <strong id="personaBannerTitle">Welcome to Kube GPU Cloud</strong>
-            <div id="personaBannerSub" style="font-size:12px;margin-top:2px;">Role-tailored workspace ready.</div>
+        <!-- Executive Hero KPI Row (Immediately Above the Fold) -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label"><span><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg>Active GPU Reservations</span></div>
+            <div class="kpi-value" id="mActive">-</div>
+            <div class="kpi-sub">Held / Bound GPUs</div>
           </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;" id="personaBannerActions"></div>
+          <div class="kpi-card">
+            <div class="kpi-label"><span><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Settled Serving Groups</span></div>
+            <div class="kpi-value" id="mSettled">-</div>
+            <div class="kpi-sub">Verified DRA return</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><span><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>Total Charged Credits</span></div>
+            <div class="kpi-value" id="mCharged">-</div>
+            <div class="kpi-sub">microcredits (append-only)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><span><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>Unknown Incident Holds</span></div>
+            <div class="kpi-value" id="mUnknown">-</div>
+            <div class="kpi-sub" id="mUnknownSub">-</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><span><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Borrowable Cluster GPUs</span></div>
+            <div class="kpi-value" id="mBorrowable">-</div>
+            <div class="kpi-sub" id="mAutopilotSub">Fair-Share &amp; Autopilot</div>
+          </div>
         </div>
 
-        <!-- v4.4.0 Interactive Quickstart Onboarding Checklist -->
-        <section class="panel" id="onboardingChecklist" style="padding:14px 16px;">
-          <div class="panel-head" style="margin-bottom:10px;">
-            <div>
-              <h3 data-i18n="onboard_title">Quickstart Guide</h3>
-              <div class="panel-desc" id="onboardProgress">Complete these steps to get the most out of your GPU cluster</div>
-            </div>
-            <button id="dismissChecklistBtn" class="ghost" style="font-size:12px;">Dismiss ✕</button>
-          </div>
-          <div class="checklist-grid">
-            <button type="button" class="check-item" id="chkAuth" data-jump="users"><span>○</span><span data-i18n="chk_auth">1. Sign in / Admin Setup</span></button>
-            <button type="button" class="check-item" id="chkStream" data-jump="clusters"><span>○</span><span data-i18n="chk_stream">2. Register Cluster (Kubeconfig)</span></button>
-            <button type="button" class="check-item" id="chkTopo" data-jump="users"><span>○</span><span data-i18n="chk_topo">3. Create Users &amp; Roles</span></button>
-            <button type="button" class="check-item" id="chkTeam" data-jump="connect"><span>○</span><span data-i18n="chk_team">4. Connect AI Agent (Key &amp; MCP)</span></button>
-            <button type="button" class="check-item" id="chkAlloc" data-jump="compute"><span>○</span><span data-i18n="chk_alloc">5. Match or Allocate a GPU</span></button>
-          </div>
-        </section>
-
-        <!-- v4.14.0 Multi-Cluster Fleet Overview Board -->
-        <section class="panel" id="fleetOverviewPanel" style="padding:14px 16px;">
-          <div class="panel-head" style="margin-bottom:10px;">
+        <!-- Multi-Cluster Fleet Overview Board -->
+        <section class="panel" id="fleetOverviewPanel">
+          <div class="panel-head" style="margin-bottom:14px;">
             <div>
               <h3 data-i18n="hdr_fleet_overview">Multi-Cluster Fleet Overview</h3>
-              <div class="panel-desc" id="fleetOverviewSummary">Compare live GPU availability, DiskPressure, queues &amp; your effective role across every permitted cluster</div>
+              <div class="panel-desc" id="fleetOverviewSummary">Compare live GPU availability, VRAM capacity, queues &amp; your effective role across every cluster</div>
             </div>
             <div style="display:flex;gap:8px;align-items:center;">
-              <button type="button" id="refreshFleetBtn" class="secondary" style="padding:4px 10px;font-size:12px;">↻ Refresh Fleet</button>
+              <button type="button" id="refreshFleetBtn" class="secondary" style="padding:4px 10px;font-size:12px;">Refresh Fleet</button>
               <button type="button" data-jump="clusters" class="secondary" style="padding:4px 10px;font-size:12px;">+ Manage Clusters</button>
             </div>
           </div>
@@ -1322,13 +1366,35 @@ DASHBOARD_HTML = """<!DOCTYPE html>
           </div>
         </section>
 
-        <div class="kpi-grid">
-          <div class="kpi-card"><div class="kpi-label">Active GPU Reservations</div><div class="kpi-value" id="mActive">-</div><div class="kpi-sub">Held / Bound GPUs</div></div>
-          <div class="kpi-card"><div class="kpi-label">Settled Serving Groups</div><div class="kpi-value" id="mSettled">-</div><div class="kpi-sub">Verified DRA return</div></div>
-          <div class="kpi-card"><div class="kpi-label">Total Charged Credits</div><div class="kpi-value" id="mCharged">-</div><div class="kpi-sub">microcredits (append-only)</div></div>
-          <div class="kpi-card"><div class="kpi-label">Unknown Incident Holds</div><div class="kpi-value" id="mUnknown">-</div><div class="kpi-sub" id="mUnknownSub">-</div></div>
-          <div class="kpi-card"><div class="kpi-label">Borrowable Cluster GPUs</div><div class="kpi-value" id="mBorrowable">-</div><div class="kpi-sub" id="mAutopilotSub">Fair-Share &amp; Autopilot</div></div>
+        <!-- Sleek Role-Aware Control Ribbon -->
+        <div id="personaBanner" class="persona-ribbon">
+          <div style="min-width:0;">
+            <strong id="personaBannerTitle" style="font-size:13px;font-weight:600;">Welcome to Kube GPU Cloud</strong>
+            <div id="personaBannerSub" style="font-size:12px;color:var(--muted);margin-top:2px;">Role-tailored workspace ready.</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;" id="personaBannerActions"></div>
         </div>
+
+        <!-- Collapsible Quickstart Onboarding Checklist -->
+        <section class="panel" id="onboardingChecklist" style="padding:12px 18px;">
+          <div class="panel-head" style="margin-bottom:0;" id="onboardingHeadRow">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <h3 data-i18n="onboard_title" style="font-size:13.5px;">Quickstart Guide</h3>
+              <span class="panel-desc" id="onboardProgress" style="margin:0;">Complete these steps to get the most out of your GPU cluster</span>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <button type="button" id="toggleChecklistBtn" class="ghost" style="font-size:11.5px;">Expand</button>
+              <button id="dismissChecklistBtn" class="ghost" style="font-size:11.5px;">Dismiss</button>
+            </div>
+          </div>
+          <div class="checklist-grid" id="onboardingChecklistBody" style="margin-top:12px;">
+            <button type="button" class="check-item" id="chkAuth" data-jump="users"><span>○</span><span data-i18n="chk_auth">1. Sign in / Admin Setup</span></button>
+            <button type="button" class="check-item" id="chkStream" data-jump="clusters"><span>○</span><span data-i18n="chk_stream">2. Register Cluster (Kubeconfig)</span></button>
+            <button type="button" class="check-item" id="chkTopo" data-jump="users"><span>○</span><span data-i18n="chk_topo">3. Create Users &amp; Roles</span></button>
+            <button type="button" class="check-item" id="chkTeam" data-jump="connect"><span>○</span><span data-i18n="chk_team">4. Connect AI Agent (Key &amp; MCP)</span></button>
+            <button type="button" class="check-item" id="chkAlloc" data-jump="compute"><span>○</span><span data-i18n="chk_alloc">5. Match or Allocate a GPU</span></button>
+          </div>
+        </section>
 
         <div class="split-2">
           <div class="panel">
@@ -4428,10 +4494,26 @@ function updateOnboardingChecklist() {
   }
   if ($("onboardProgress")) {
     $("onboardProgress").textContent = curLang === "ko"
-      ? `${doneCount}/5 단계 완료 — 각 항목을 클릭하면 바로 이동합니다`
-      : `${doneCount}/5 steps completed — click any step to jump straight there`;
+      ? `${doneCount}/5 단계 완료`
+      : `${doneCount}/5 steps completed`;
+  }
+  const body = $("onboardingChecklistBody");
+  const tog = $("toggleChecklistBtn");
+  if (body && tog && !body.dataset.userToggled) {
+    const autoCollapse = doneCount >= 2;
+    body.style.display = autoCollapse ? "none" : "grid";
+    tog.textContent = autoCollapse ? "Expand" : "Collapse";
   }
 }
+$("toggleChecklistBtn")?.addEventListener("click", () => {
+  const body = $("onboardingChecklistBody");
+  const tog = $("toggleChecklistBtn");
+  if (!body || !tog) return;
+  body.dataset.userToggled = "1";
+  const hidden = body.style.display === "none";
+  body.style.display = hidden ? "grid" : "none";
+  tog.textContent = hidden ? "Collapse" : "Expand";
+});
 
 // --- v4.5.0 Calm Prometheus/Grafana Telemetry Polling + Per-Server/GPU Drill-Down ---
 let lastTopologyData = null;
@@ -4602,10 +4684,10 @@ function renderMultiClusterBar(clusters, activeCid) {
     bar.innerHTML = `
       <div class="mc-bar-pills">
         <span class="mc-bar-label">Clusters</span>
-        <span style="font-size:12.5px;color:var(--muted);">No Kubernetes clusters registered yet — register your first cluster via kubeconfig to monitor &amp; schedule GPUs.</span>
+        <span style="font-size:12.5px;color:var(--muted);">No Kubernetes clusters registered yet — register your first cluster via kubeconfig.</span>
       </div>
       <div class="mc-bar-actions">
-        <button type="button" data-jump="clusters" style="padding:5px 11px;font-size:12px;">☸️ Register Cluster</button>
+        <button type="button" data-jump="clusters" style="padding:5px 11px;font-size:12px;">+ Register Cluster</button>
       </div>`;
     return;
   }
@@ -4622,7 +4704,6 @@ function renderMultiClusterBar(clusters, activeCid) {
     return `<button type="button" class="mc-pill ${isAct ? "active" : ""} ${isUnreach ? "unreach" : ""}" data-switch-fleet-cluster="${esc(cid)}" title="${esc(c.server || c.id)} (${esc(c.status || "Registered")})">
       <span class="mc-dot ${dotCls}"></span>
       <span>${esc(c.name || cid)}</span>
-      ${c.is_default ? '<span class="mc-pill-meta">★</span>' : ""}
       <span class="mc-pill-meta">${esc(gpuMeta)}</span>
     </button>`;
   }).join("");
@@ -4632,8 +4713,8 @@ function renderMultiClusterBar(clusters, activeCid) {
       ${pillsHtml}
     </div>
     <div class="mc-bar-actions">
-      <button type="button" class="secondary" data-jump="overview" style="padding:4px 9px;font-size:11.5px;">📊 Fleet</button>
-      <button type="button" class="secondary" data-jump="clusters" style="padding:4px 9px;font-size:11.5px;">+ Add Cluster</button>
+      <button type="button" class="secondary" data-jump="overview" style="padding:4px 10px;font-size:11.5px;">Fleet</button>
+      <button type="button" class="secondary" data-jump="clusters" style="padding:4px 10px;font-size:11.5px;">+ Add Cluster</button>
     </div>`;
 }
 
@@ -4650,20 +4731,20 @@ function syncClusterSelectControls(clusters, preferredCid = "") {
     }
     if (globalSel) {
       globalSel.innerHTML = clusters.map((c) => {
-        const stTag = String(c.status || "").toLowerCase().includes("unreach") ? "⚠ Unreachable" : `${c.free_gpus ?? 0}/${c.total_gpus ?? 0} free`;
-        return `<option value="${esc(c.id)}">☸ ${esc(c.name)} (${esc(stTag)})</option>`;
+        const stTag = String(c.status || "").toLowerCase().includes("unreach") ? "Unreachable" : `${c.free_gpus ?? 0}/${c.total_gpus ?? 0} free`;
+        return `<option value="${esc(c.id)}">${esc(c.name)} (${esc(stTag)})</option>`;
       }).join("");
       globalSel.value = chosenCid;
     }
   } else if (globalSel) {
-    globalSel.innerHTML = '<option value="">☸ No Cluster Registered</option>';
+    globalSel.innerHTML = '<option value="">No Cluster Registered</option>';
     globalSel.value = "";
   }
 
   if ($("v40TargetCluster")) {
     const prev = $("v40TargetCluster").value || "auto";
-    const opts = ['<option value="auto">✨ Auto — Best Eligible Cluster (Failover)</option>'].concat(
-      clusters.map((c) => `<option value="${esc(c.id)}">☸ ${esc(c.name)} (${esc(c.free_gpus ?? 0)}/${esc(c.total_gpus ?? 0)} free · ${esc(c.effective_role || "User")})</option>`)
+    const opts = ['<option value="auto">Auto — Best Eligible Cluster (Failover)</option>'].concat(
+      clusters.map((c) => `<option value="${esc(c.id)}">${esc(c.name)} (${esc(c.free_gpus ?? 0)}/${esc(c.total_gpus ?? 0)} free · ${esc(c.effective_role || "User")})</option>`)
     );
     $("v40TargetCluster").innerHTML = opts.join("");
     if ([...$("v40TargetCluster").options].some((o) => o.value === prev)) $("v40TargetCluster").value = prev;
@@ -4674,7 +4755,7 @@ function syncClusterSelectControls(clusters, preferredCid = "") {
     if (!el) return;
     const prev = el.value || "";
     const opts = ['<option value="">Active Cluster</option>'].concat(
-      clusters.map((c) => `<option value="${esc(c.id)}">☸ ${esc(c.name)} (${esc(c.free_gpus ?? 0)}/${esc(c.total_gpus ?? 0)} free)</option>`)
+      clusters.map((c) => `<option value="${esc(c.id)}">${esc(c.name)} (${esc(c.free_gpus ?? 0)}/${esc(c.total_gpus ?? 0)} free)</option>`)
     );
     el.innerHTML = opts.join("");
     if (prev && [...el.options].some((o) => o.value === prev)) el.value = prev;
@@ -4695,15 +4776,15 @@ async function loadFleetOverview(silent = true) {
     const sum = res.summary || {};
     if ($("fleetOverviewSummary")) {
       $("fleetOverviewSummary").textContent = clusters.length
-        ? `${sum.total_clusters || clusters.length} registered cluster(s) · ${sum.healthy_clusters ?? 0} reachable · ${sum.free_gpus ?? 0}/${sum.total_gpus ?? 0} GPUs free · ${sum.queued_jobs ?? 0} queued · ${sum.paused_jobs ?? 0} paused`
+        ? `${sum.total_clusters || clusters.length} registered cluster(s) · ${sum.healthy_clusters ?? 0} reachable · ${sum.free_gpus ?? 0}/${sum.total_gpus ?? 0} GPUs free · ${sum.queued_jobs ?? 0} queued`
         : "No Kubernetes clusters registered yet. Register your first cluster via kubeconfig.";
     }
     const activeCid = syncClusterSelectControls(clusters);
     if (!clusters.length) {
       grid.innerHTML = `<div class="mc-empty-card" style="grid-column:1/-1;">
-        <h4>☸️ No Clusters Registered Yet</h4>
-        <div style="font-size:12.5px;margin-bottom:10px;">Register one or more Kubernetes clusters using kubeconfig (upload or paste) to enable live telemetry, fabric topology, smart GPU allocation &amp; multi-cluster scheduling.</div>
-        <button type="button" data-jump="clusters">☸️ Register First Cluster (Kubeconfig)</button>
+        <h4>No Clusters Registered Yet</h4>
+        <div style="font-size:12.5px;margin-bottom:10px;">Register one or more Kubernetes clusters using kubeconfig to enable live telemetry, fabric topology, smart GPU allocation &amp; multi-cluster scheduling.</div>
+        <button type="button" data-jump="clusters">+ Register First Cluster</button>
       </div>`;
       return;
     }
@@ -4712,28 +4793,36 @@ async function loadFleetOverview(silent = true) {
       const isUnreach = stLow.includes("unreach") || stLow.includes("fail") || stLow.includes("error");
       const isActive = c.id === activeCid;
       const statusPill = isUnreach
-        ? '<span class="pill err">Unreachable</span>'
+        ? '<span class="pill bad">Unreachable</span>'
         : '<span class="pill ok">Connected</span>';
-      const skuText = (c.gpu_skus && c.gpu_skus.length) ? c.gpu_skus.join(", ") : (isUnreach ? (c.last_error || "Network timeout") : (c.server || "Auto-probed"));
+      const totalG = Number(c.total_gpus || 0);
+      const freeG = Number(c.free_gpus || 0);
+      const freePct = totalG > 0 ? Math.round((freeG / totalG) * 100) : 0;
+      const skus = (c.gpu_skus && c.gpu_skus.length) ? c.gpu_skus : [isUnreach ? (c.last_error || "Network timeout") : (c.server || "Auto-probed")];
+      const skuChips = skus.slice(0, 3).map((s) => `<span class="sku-chip" title="${esc(s)}">${esc(s)}</span>`).join("");
       return `<div class="fleet-card ${isActive ? "active-cls" : ""} ${isUnreach ? "unreachable" : ""}">
         <div class="fleet-card-head">
-          <div class="fleet-card-title" title="${esc(c.server || c.id)}">☸ ${esc(c.name)} ${c.is_default ? '<span class="badge ok" style="font-size:10px;">Default</span>' : ""}</div>
+          <div class="fleet-card-title" title="${esc(c.server || c.id)}"><span class="mc-dot ${isUnreach ? "err" : ""}"></span><span>${esc(c.name)}</span> ${c.is_default ? '<span class="badge" style="font-size:10px;">Default</span>' : ""}</div>
           ${statusPill}
         </div>
         <div class="fleet-metrics">
-          <div class="fleet-metric-box"><div class="fleet-metric-lbl">GPUs Free</div><div class="fleet-metric-val">${esc(c.free_gpus)} / ${esc(c.total_gpus)}</div></div>
-          <div class="fleet-metric-box"><div class="fleet-metric-lbl">VRAM</div><div class="fleet-metric-val">${esc(c.total_vram_gib || 0)} GiB</div></div>
+          <div class="fleet-metric-box"><div class="fleet-metric-lbl">GPUs Free</div><div class="fleet-metric-val">${esc(freeG)} / ${esc(totalG)}</div></div>
+          <div class="fleet-metric-box"><div class="fleet-metric-lbl">Total VRAM</div><div class="fleet-metric-val">${esc(c.total_vram_gib || 0)} GiB</div></div>
           <div class="fleet-metric-box"><div class="fleet-metric-lbl">Queue / Paused</div><div class="fleet-metric-val">${esc(c.queued_jobs || 0)} / ${esc(c.paused_jobs || 0)}</div></div>
         </div>
-        <div style="font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:6px;">
-          <span class="mono" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(skuText)}">${esc(skuText)}</span>
-          ${c.disk_pressure_nodes ? `<span style="color:var(--bad);font-weight:700;">⚠ DP:${esc(c.disk_pressure_nodes)}</span>` : ""}
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:4px;"><span>GPU Availability</span><span class="mono">${freePct}% ready</span></div>
+          <div class="or-gauge-track" style="margin-top:0;"><div class="or-gauge-fill ${isUnreach ? "bad" : (freePct >= 50 ? "ok" : "warn")}" style="width:${isUnreach ? 100 : freePct}%;"></div></div>
+        </div>
+        <div class="fleet-sku-row">
+          ${skuChips}
+          ${c.disk_pressure_nodes ? `<span class="badge bad" style="font-size:10px;">DiskPressure: ${esc(c.disk_pressure_nodes)}</span>` : ""}
         </div>
         <div class="fleet-card-foot">
-          <span>Role: <strong style="color:var(--primary);">${esc(c.effective_role)}</strong></span>
-          <div style="display:flex;gap:5px;">
-            <button type="button" class="secondary" style="padding:3px 9px;font-size:11px;" data-monitor-cluster="${esc(c.id)}">📈 Monitor</button>
-            <button type="button" class="secondary" style="padding:3px 9px;font-size:11px;" data-switch-fleet-cluster="${esc(c.id)}">${isActive ? "✓ Active" : "Select"}</button>
+          <span>Access: <strong style="color:var(--text);">${esc(c.effective_role)}</strong></span>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="secondary" style="padding:3.5px 10px;font-size:11.5px;" data-monitor-cluster="${esc(c.id)}">Telemetry</button>
+            <button type="button" class="${isActive ? "secondary" : ""}" style="padding:3.5px 10px;font-size:11.5px;" data-switch-fleet-cluster="${esc(c.id)}">${isActive ? "Active" : "Select"}</button>
           </div>
         </div>
       </div>`;
@@ -7742,26 +7831,26 @@ function applyRoleAwareUi(prof) {
     const uname = prof.display_name || prof.username || prof.id;
     if (isAdmin) {
       $("personaBannerTitle").textContent = curLang === "ko"
-        ? `🛡️ 관리자 모드 — ${uname} (${prof.role || "Admin"})`
-        : `🛡️ Admin Control Mode — ${uname} (${prof.role || "Admin"})`;
+        ? `관리자 워크스페이스 — ${uname} (${prof.role || "Admin"})`
+        : `Admin Control Workspace — ${uname} (${prof.role || "Admin"})`;
       $("personaBannerSub").textContent = curLang === "ko"
-        ? "클러스터 Kubeconfig 등록 → 팀원 계정 생성 & 초대장 전달 → 권한/예산 관제까지 한 번에 설정할 수 있습니다."
-        : "Register Kubernetes clusters via Kubeconfig, create team users with 1-click welcome invites, and govern GPU budgets.";
+        ? "클러스터 등록, 팀·권한 관리, AI 에이전트 MCP 연동 및 예산 거버넌스"
+        : "Register Kubernetes clusters, manage teams & guardrails, and configure AI agent MCP access.";
       $("personaBannerActions").innerHTML = `
-        <button type="button" class="secondary" data-jump="clusters">☸️ Register Cluster</button>
-        <button type="button" class="secondary" data-jump="users">👥 Create User</button>
-        <button type="button" class="secondary" data-jump="connect">🔌 MCP Setup</button>`;
+        <button type="button" class="secondary" data-jump="clusters" style="padding:4.5px 10px;font-size:12px;">Register Cluster</button>
+        <button type="button" class="secondary" data-jump="users" style="padding:4.5px 10px;font-size:12px;">Create User</button>
+        <button type="button" class="secondary" data-jump="connect" style="padding:4.5px 10px;font-size:12px;">MCP Setup</button>`;
     } else {
       $("personaBannerTitle").textContent = curLang === "ko"
-        ? `🚀 연구자 / 개발자 워크스페이스 — ${uname} (${prof.role || "User"})`
-        : `🚀 Researcher / Developer Workspace — ${uname} (${prof.role || "User"})`;
+        ? `연구자 워크스페이스 — ${uname} (${prof.role || "User"})`
+        : `Researcher Workspace — ${uname} (${prof.role || "User"})`;
       $("personaBannerSub").textContent = curLang === "ko"
-        ? "개인 AI 에이전트용 MCP 키를 발급받아 Cursor/Claude/Antigravity에 연결하거나, 바로 최적 GPU를 할당·예약해 보세요."
-        : "Generate your personal role-scoped MCP key for Cursor/Claude/Antigravity, or match, reserve & launch GPU workloads immediately.";
+        ? "개인 MCP 키 발급, 인터랙티브 GPU 워크스페이스 실행 및 사용량/로그 확인"
+        : "Generate personal MCP keys, launch interactive GPU workspaces, and track live usage & loss curves.";
       $("personaBannerActions").innerHTML = `
-        <button type="button" data-jump="connect">🔌 Get My MCP Key</button>
-        <button type="button" class="secondary" data-jump="compute">⚡ Smart GPU Match</button>
-        <button type="button" class="secondary" data-open-account="1">🔐 Change Password</button>`;
+        <button type="button" data-jump="connect" style="padding:4.5px 10px;font-size:12px;">Get MCP Key</button>
+        <button type="button" class="secondary" data-jump="workspaces" style="padding:4.5px 10px;font-size:12px;">GPU Workspace</button>
+        <button type="button" class="secondary" data-open-account="1" style="padding:4.5px 10px;font-size:12px;">Account</button>`;
       // Retarget checklist steps 2 & 3 for non-admin users so they never point to admin-only screens
       if ($("chkStream")) {
         $("chkStream").setAttribute("data-jump", "connect");
@@ -8514,12 +8603,12 @@ function renderActivityMainChart() {
       const d = series[Number(el.getAttribute("data-idx") || 0)];
       const tip = $("chartTooltip");
       if (!d || !tip) return;
-      tip.innerHTML = `<div class="mono" style="color:var(--muted);margin-bottom:4px;font-weight:700;">${esc(d.date)}</div>`
-        + `<div style="display:flex;justify-content:space-between;gap:14px;"><span>⚡ GPU Hours</span><strong>${esc(d.gpu_hours)} h</strong></div>`
-        + `<div style="display:flex;justify-content:space-between;gap:14px;"><span>🧠 CPU Core-Hrs</span><strong>${esc(d.cpu_core_hours)} ch</strong></div>`
-        + `<div style="display:flex;justify-content:space-between;gap:14px;"><span>📦 RAM GiB-Hrs</span><strong>${esc(d.ram_gib_hours)} GiB-h</strong></div>`
-        + `<div style="display:flex;justify-content:space-between;gap:14px;"><span>🚀 Jobs / Allocs</span><strong>${esc(d.jobs_count)} / ${esc(d.allocations_count)}</strong></div>`
-        + `<div style="display:flex;justify-content:space-between;gap:14px;"><span>💳 Est. Spend</span><strong>${Number(d.spend_microcredits || 0).toLocaleString()} µC</strong></div>`;
+      tip.innerHTML = `<div class="mono" style="color:var(--muted);margin-bottom:5px;font-weight:600;">${esc(d.date)}</div>`
+        + `<div style="display:flex;justify-content:space-between;gap:14px;"><span style="color:var(--muted);">GPU Hours</span><strong>${esc(d.gpu_hours)} h</strong></div>`
+        + `<div style="display:flex;justify-content:space-between;gap:14px;"><span style="color:var(--muted);">CPU Core-Hrs</span><strong>${esc(d.cpu_core_hours)} ch</strong></div>`
+        + `<div style="display:flex;justify-content:space-between;gap:14px;"><span style="color:var(--muted);">RAM GiB-Hrs</span><strong>${esc(d.ram_gib_hours)} GiB-h</strong></div>`
+        + `<div style="display:flex;justify-content:space-between;gap:14px;"><span style="color:var(--muted);">Jobs / Allocs</span><strong>${esc(d.jobs_count)} / ${esc(d.allocations_count)}</strong></div>`
+        + `<div style="display:flex;justify-content:space-between;gap:14px;"><span style="color:var(--muted);">Est. Spend</span><strong>${Number(d.spend_microcredits || 0).toLocaleString()} µC</strong></div>`;
       tip.style.display = "block";
       tip.style.left = Math.min(window.innerWidth - 220, ev.clientX + 14) + "px";
       tip.style.top = Math.max(12, ev.clientY - 24) + "px";
@@ -8571,7 +8660,13 @@ function renderActivityDonut() {
   leg.innerHTML = segs.slice(0, 6).map((s, idx) => {
     const pct = Math.round((s.value / total) * 100);
     const col = OR_PALETTE[idx % OR_PALETTE.length];
-    return `<div class="or-legend-row"><span style="display:flex;align-items:center;gap:6px;min-width:0;"><span class="or-legend-dot" style="background:${col};"></span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(s.label)}">${esc(s.label)}</span></span><strong class="mono">${pct}%</strong></div>`;
+    return `<div class="or-legend-row" style="flex-direction:column;align-items:stretch;gap:4px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <span style="display:flex;align-items:center;gap:6px;min-width:0;"><span class="or-legend-dot" style="background:${col};"></span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(s.label)}">${esc(s.label)}</span></span>
+        <strong class="mono">${pct}%</strong>
+      </div>
+      <div style="height:3px;border-radius:999px;background:var(--surface-2);overflow:hidden;"><div style="height:100%;width:${pct}%;background:${col};border-radius:999px;"></div></div>
+    </div>`;
   }).join("");
 }
 
@@ -8589,8 +8684,8 @@ function renderActivityNotifications(notifs) {
     return;
   }
   box.innerHTML = list.map((n) => {
-    const icon = n.severity === "critical" ? "🔴" : "🟡";
-    return `<div class="notif-item" onclick="$('notifPopover')?.classList.remove('open');navigateTo('${esc(n.target_page || "activity")}')">${icon} <strong>${esc(n.title)}</strong></div>`;
+    const dotCol = n.severity === "critical" ? "var(--bad)" : "var(--warn)";
+    return `<div class="notif-item" onclick="$('notifPopover')?.classList.remove('open');navigateTo('${esc(n.target_page || "activity")}')"><span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:${dotCol};margin-right:7px;vertical-align:1px;"></span><strong>${esc(n.title)}</strong></div>`;
   }).join("");
 }
 
@@ -8958,17 +9053,31 @@ function renderLossCurveSvg(data) {
     return `<text x="${x}" y="${H - 6}" text-anchor="middle" fill="var(--muted)" font-size="9.5">step ${step}</text>`;
   }).join("");
 
-  let paths = `<defs><linearGradient id="lossGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6366f1" stop-opacity="0.24"/><stop offset="100%" stop-color="#6366f1" stop-opacity="0"/></linearGradient></defs>`;
+  const smoothPath = (arr, getVal) => {
+    const cs = arr.map((p) => [sx(Number(p.step)), sy(Number(getVal(p)))]);
+    if (!cs.length) return { d: "", coords: [] };
+    let d = `M ${cs[0][0].toFixed(1)} ${cs[0][1].toFixed(1)}`;
+    for (let i = 0; i < cs.length - 1; i++) {
+      const p0 = cs[Math.max(0, i - 1)], p1 = cs[i], p2 = cs[i + 1], p3 = cs[Math.min(cs.length - 1, i + 2)];
+      const c1x = p1[0] + (p2[0] - p0[0]) / 6;
+      const c1y = Math.max(padT, Math.min(padT + plotH, p1[1] + (p2[1] - p0[1]) / 6));
+      const c2x = p2[0] - (p3[0] - p1[0]) / 6;
+      const c2y = Math.max(padT, Math.min(padT + plotH, p2[1] - (p3[1] - p1[1]) / 6));
+      d += ` C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+    }
+    return { d, coords: cs };
+  };
+  let paths = `<defs><linearGradient id="lossGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6366f1" stop-opacity="0.30"/><stop offset="100%" stop-color="#6366f1" stop-opacity="0"/></linearGradient></defs>`;
   if (validTrain.length) {
-    const tCoords = validTrain.map((p) => `${sx(Number(p.step)).toFixed(1)},${sy(Number(p.loss)).toFixed(1)}`);
-    const areaPts = `${sx(Number(validTrain[0].step)).toFixed(1)},${(padT + plotH).toFixed(1)} ${tCoords.join(" ")} ${sx(Number(validTrain[validTrain.length - 1].step)).toFixed(1)},${(padT + plotH).toFixed(1)}`;
-    paths += `<polygon fill="url(#lossGrad)" points="${areaPts}" />`;
-    paths += `<polyline fill="none" stroke="#6366f1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${tCoords.join(" ")}" />`;
-    paths += validTrain.map((p) => `<circle cx="${sx(Number(p.step)).toFixed(1)}" cy="${sy(Number(p.loss)).toFixed(1)}" r="2.8" fill="#6366f1" />`).join("");
+    const tr = smoothPath(validTrain, (p) => p.loss);
+    const first = tr.coords[0], last = tr.coords[tr.coords.length - 1];
+    paths += `<path fill="url(#lossGrad)" d="${tr.d} L ${last[0].toFixed(1)} ${(padT + plotH).toFixed(1)} L ${first[0].toFixed(1)} ${(padT + plotH).toFixed(1)} Z" />`;
+    paths += `<path fill="none" stroke="#818cf8" stroke-width="2.4" stroke-linecap="round" d="${tr.d}" />`;
+    paths += tr.coords.map(([cx, cy]) => `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="3.2" fill="#818cf8" stroke="var(--surface)" stroke-width="1.5" />`).join("");
   }
   if (validEval.length) {
-    const eCoords = validEval.map((p) => `${sx(Number(p.step)).toFixed(1)},${sy(Number(p.eval_loss)).toFixed(1)}`);
-    paths += `<polyline fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="5 3" stroke-linecap="round" points="${eCoords.join(" ")}" />`;
+    const ev = smoothPath(validEval, (p) => p.eval_loss);
+    paths += `<path fill="none" stroke="#34d399" stroke-width="2" stroke-dasharray="5 3" stroke-linecap="round" d="${ev.d}" />`;
   }
   const legend = `<text x="${W - padR}" y="${padT + 10}" text-anchor="end" fill="var(--muted)" font-size="10">`
     + `<tspan fill="#6366f1">● train loss</tspan>   <tspan fill="#10b981">● eval loss</tspan></text>`;
