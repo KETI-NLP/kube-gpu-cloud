@@ -23,7 +23,7 @@ from fastapi.responses import JSONResponse, Response
 from gpu_platform.application.org_teams import authenticate_actor_or_api_key
 
 MCP_PROTOCOL_VERSION = "2025-03-26"
-MCP_SERVER_VERSION = "4.35.0"
+MCP_SERVER_VERSION = "4.36.0"
 
 MCP_AGENT_INSTRUCTIONS = (
     "You are connected to Kube GPU Cloud, an enterprise Kubernetes GPU platform. "
@@ -1070,6 +1070,101 @@ MCP_TOOLS: list[dict[str, Any]] = [
             },
         },
     },
+    {
+        "name": "gpu_reconciler_status",
+        "description": "Inspect the Autonomous Background Reconciler daemon status, interval config, and recent hands-free control-loop ticks.",
+        "inputSchema": {"type": "object", "properties": {}},
+    },
+    {
+        "name": "gpu_reconciler_tick",
+        "description": "Trigger an immediate Autonomous Reconciler tick (zombie reaper + volume TTL GC + cert expiry check + K8s job sync + outbound alerts). Requires admin role.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"dry_run": {"type": "boolean", "default": True}},
+        },
+    },
+    {
+        "name": "gpu_alert_channels",
+        "description": "List or register outbound Slack / Discord / Webhook alert channels with HMAC-SHA256 signing. Requires admin role.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "action": {"type": "string", "default": "list", "description": "list | create"},
+                "name": {"type": "string"},
+                "channel_type": {"type": "string", "default": "slack", "description": "slack | discord | webhook"},
+                "webhook_url": {"type": "string"},
+                "events": {"type": "array", "items": {"type": "string"}},
+            },
+        },
+    },
+    {
+        "name": "gpu_launch_distributed_job",
+        "description": "Generate or launch a Multi-Node Distributed Training job (Kubeflow PyTorchJob, VolcanoJob, or native K8s IndexedJob) with torchrun/DeepSpeed, NCCL IB/Ethernet tuning, and Elastic Fault Tolerance.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "name": {"type": "string"},
+                "backend": {"type": "string", "default": "pytorchjob", "description": "pytorchjob | volcano | indexed_job"},
+                "framework": {"type": "string", "default": "torchrun_fsdp", "description": "torchrun_fsdp | deepspeed_zero3 | megatron_3d | grpo_rlhf"},
+                "nnodes": {"type": "integer", "default": 2},
+                "gpus_per_node": {"type": "integer", "default": 4},
+                "interconnect": {"type": "string", "default": "ethernet", "description": "ethernet | infiniband | roce"},
+                "entrypoint": {"type": "string", "default": "train.py"},
+                "checkpoint_pvc": {"type": "string"},
+                "dry_run": {"type": "boolean", "default": True},
+            },
+            "required": ["name"],
+        },
+    },
+    {
+        "name": "gpu_report_xid_event",
+        "description": "Report a DCGM GPU XID hardware fault (e.g. XID 48 DBE, XID 74 NVLink, XID 79 Off-Bus); fatal XIDs automatically cordon & safe-drain the node, re-queue affected jobs onto healthy nodes, and send critical alerts. Requires admin role.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "cluster_id": {"type": "string", "default": "in-cluster-local"},
+                "node_name": {"type": "string"},
+                "gpu_index": {"type": "integer", "default": 0},
+                "xid_code": {"type": "integer"},
+                "auto_heal": {"type": "boolean", "default": True},
+            },
+            "required": ["node_name", "xid_code"],
+        },
+    },
+    {
+        "name": "gpu_volume_presigned_url",
+        "description": "Generate an AWS SigV4 presigned PUT/GET URL for large dataset/checkpoint uploads on S3/MinIO volumes plus a Zero-SSH K8s PVC Transfer Gateway Pod manifest.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "volume_id": {"type": "string"},
+                "path": {"type": "string"},
+                "method": {"type": "string", "default": "PUT"},
+            },
+            "required": ["volume_id", "path"],
+        },
+    },
+    {
+        "name": "gpu_provision_team_isolation",
+        "description": "Generate (or live-apply) a 4-object Hard Multi-Tenancy K8s Bundle for a team: Namespace (Pod Security Standards) + cross-tenant deny NetworkPolicy + ResourceQuota + LimitRange. Requires admin role.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "team_id": {"type": "string"},
+                "max_gpus": {"type": "integer", "default": 8},
+                "max_cpu_cores": {"type": "integer", "default": 64},
+                "max_storage_gib": {"type": "integer", "default": 2000},
+                "pod_security_level": {"type": "string", "default": "baseline"},
+                "apply_live": {"type": "boolean", "default": False},
+            },
+            "required": ["team_id"],
+        },
+    },
+    {
+        "name": "gpu_backup_export",
+        "description": "Export a SHA-256 signed logical DR backup snapshot of tenant governance, teams, grants, node tags, and equipment log state (secrets redacted). Requires admin role.",
+        "inputSchema": {"type": "object", "properties": {}},
+    },
 ]
 
 
@@ -1413,6 +1508,30 @@ async def _dispatch_tool_in_process(
                     "idle_observations": args.get("idle_observations"),
                 },
             )
+        if name == "gpu_reconciler_status":
+            return await _req("GET", "/api/v1/ops/reconciler/status")
+        if name == "gpu_reconciler_tick":
+            return await _req("POST", "/api/v1/ops/reconciler/tick", {"dry_run": bool(args.get("dry_run", True))})
+        if name == "gpu_alert_channels":
+            if str(args.get("action") or "list").lower() == "create":
+                return await _req("POST", "/api/v1/ops/alert-channels", args)
+            return await _req("GET", "/api/v1/ops/alert-channels")
+        if name == "gpu_launch_distributed_job":
+            return await _req("POST", "/api/v1/distributed/jobs", args)
+        if name == "gpu_report_xid_event":
+            return await _req("POST", "/api/v1/ops/xid-events", args)
+        if name == "gpu_volume_presigned_url":
+            vid = urllib.parse.quote(str(args["volume_id"]), safe="")
+            return await _req(
+                "POST",
+                f"/api/v1/volumes/{vid}/presigned-url",
+                {"path": args.get("path") or "", "method": args.get("method") or "PUT"},
+            )
+        if name == "gpu_provision_team_isolation":
+            t_id = urllib.parse.quote(str(args["team_id"]), safe="")
+            return await _req("POST", f"/api/v1/teams/{t_id}/k8s-isolation", args)
+        if name == "gpu_backup_export":
+            return await _req("GET", "/api/v1/ops/backup/snapshot")
 
     return {"error": f"Unknown MCP tool: {name}"}, True
 

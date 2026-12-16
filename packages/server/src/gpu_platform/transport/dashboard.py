@@ -21,8 +21,9 @@ from __future__ import annotations
 
 import os
 import urllib.parse
+from pathlib import Path
 
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse, Response
 
 DASHBOARD_HTML = """<!DOCTYPE html>
 <html lang="ko" data-theme="light">
@@ -2010,6 +2011,47 @@ DASHBOARD_HTML = """<!DOCTYPE html>
             <tbody id="schedQueueBody"><tr><td colspan="5" style="color:var(--muted);">No queued or pending-approval scheduler jobs.</td></tr></tbody>
           </table>
         </section>
+
+        <!-- Multi-Node Distributed Training Launcher (v4.36.0 — PyTorchJob / Volcano / Native IndexedJob) -->
+        <section class="panel" id="distTrainingPanel">
+          <div class="panel-head">
+            <div>
+              <h3>Multi-Node Distributed Training Orchestrator (PyTorchJob · Volcano · Elastic)</h3>
+              <div class="panel-desc">Generate or launch Gang-Scheduled multi-node torchrun / DeepSpeed ZeRO-3 jobs with NCCL IB/Ethernet auto-tuning &amp; Elastic checkpoint recovery.</div>
+            </div>
+            <button type="button" id="launchDistJobBtn">Generate / Launch Distributed Job</button>
+          </div>
+          <div class="row-form" style="flex-wrap:wrap;">
+            <input id="distJobNameInput" type="text" value="llama3-70b-fsdp" placeholder="Distributed job name" style="width:170px;" />
+            <select id="distBackendSelect" style="width:155px;">
+              <option value="pytorchjob">Kubeflow PyTorchJob</option>
+              <option value="volcano">Volcano Gang Job</option>
+              <option value="indexed_job">K8s Native IndexedJob</option>
+            </select>
+            <select id="distFrameworkSelect" style="width:155px;">
+              <option value="torchrun_fsdp">PyTorch FSDP / DDP</option>
+              <option value="deepspeed_zero3">DeepSpeed ZeRO-3</option>
+              <option value="megatron_3d">Megatron-LM 3D</option>
+              <option value="grpo_rlhf">GRPO / RLHF</option>
+            </select>
+            <input id="distNodesInput" type="number" value="2" min="1" max="256" style="width:72px;" title="Number of Nodes" />
+            <input id="distGpusPerNodeInput" type="number" value="4" min="1" max="16" style="width:72px;" title="GPUs per Node" />
+            <select id="distInterconnectSelect" style="width:130px;">
+              <option value="ethernet">Ethernet</option>
+              <option value="infiniband">InfiniBand / RDMA</option>
+              <option value="roce">RoCE v2</option>
+            </select>
+            <input id="distEntrypointInput" type="text" value="train.py --epochs 3" placeholder="Entrypoint command" style="flex:1;min-width:170px;" />
+          </div>
+          <table>
+            <thead><tr><th>Distributed Job / Backend</th><th>Scale</th><th>Fabric / Elastic Restarts</th><th>Status</th><th>K8s Apply</th></tr></thead>
+            <tbody id="distJobsBody"><tr><td colspan="5" style="color:var(--muted);">No multi-node distributed jobs launched yet.</td></tr></tbody>
+          </table>
+          <details class="raw-json" id="distManifestBox" style="display:none;">
+            <summary>Generated Multi-Node PyTorchJob / Volcano / Headless Service Manifests</summary>
+            <div class="logbox" id="distManifestPre"></div>
+          </details>
+        </section>
       </div>
 
       <!-- ==================== PAGE 6A: LIVE TELEMETRY STREAMING (GRAFANA STYLE) ==================== -->
@@ -2498,6 +2540,64 @@ DASHBOARD_HTML = """<!DOCTYPE html>
           </div>
         </div>
 
+        <!-- Autonomous Background Reconciler & Backup Snapshot (v4.36.0) -->
+        <section class="panel" id="reconcilerPanel" data-admin-only="1">
+          <div class="panel-head">
+            <div>
+              <h3>Autonomous Background Reconciler Loop &amp; DR Backup</h3>
+              <div class="panel-desc">Hands-free daemon running Zombie GPU Auto-Reaper, Volume TTL GC, Cert Expiry alerts &amp; K8s Job / Equipment Log sync automatically.</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok" id="reconcilerStateBadge">Daemon Running</span>
+              <button type="button" class="secondary" id="reconcilerRunTickBtn" style="padding:4px 9px;font-size:12px;">Run Tick Now</button>
+              <button type="button" class="secondary" id="downloadBackupSnapBtn" style="padding:4px 9px;font-size:12px;">Export Backup Snapshot</button>
+            </div>
+          </div>
+          <div class="mono" id="reconcilerMetaSummary" style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">Loading reconciler daemon telemetry…</div>
+          <table>
+            <thead><tr><th>Executed (UTC)</th><th>Trigger</th><th>Autonomous Actions</th><th>Latency</th></tr></thead>
+            <tbody id="reconcilerTicksBody"><tr><td colspan="4" style="color:var(--muted);">No reconciler ticks recorded yet.</td></tr></tbody>
+          </table>
+        </section>
+
+        <!-- Outbound Alert Channels: Slack / Discord / Webhook (v4.36.0) -->
+        <section class="panel" id="alertChannelsPanel" data-admin-only="1">
+          <div class="panel-head">
+            <div>
+              <h3>Outbound Alert Channels (Slack · Discord · Signed Webhooks)</h3>
+              <div class="panel-desc">Deliver real-time alerts for fatal XID faults, D-30/D-7 cert expiries, and zombie GPU reclaims with HMAC-SHA256 signatures.</div>
+            </div>
+          </div>
+          <div class="row-form" style="flex-wrap:wrap;">
+            <input id="achNameInput" type="text" placeholder="Channel name (e.g. #gpu-ops-alerts)" style="width:190px;" />
+            <select id="achTypeSelect" style="width:130px;">
+              <option value="slack">Slack</option>
+              <option value="discord">Discord</option>
+              <option value="webhook">Generic Webhook</option>
+            </select>
+            <input id="achUrlInput" type="text" placeholder="https://hooks.slack.com/services/..." style="flex:1;min-width:220px;" />
+            <button type="button" id="addAlertChannelBtn">+ Add Channel</button>
+          </div>
+          <table>
+            <thead><tr><th>Channel</th><th>Type</th><th>Webhook Endpoint</th><th>Events</th><th>Actions</th></tr></thead>
+            <tbody id="alertChannelsBody"><tr><td colspan="5" style="color:var(--muted);">No outbound alert channels configured yet.</td></tr></tbody>
+          </table>
+        </section>
+
+        <!-- DCGM XID Hardware Self-Healing Feed (v4.36.0) -->
+        <section class="panel" id="xidSelfHealPanel" data-admin-only="1">
+          <div class="panel-head">
+            <div>
+              <h3>DCGM XID Hardware Self-Healing Pipeline</h3>
+              <div class="panel-desc">Fatal GPU XID faults (48 DBE, 64 Row Remap, 74 NVLink, 79 Off-Bus) automatically cordon &amp; drain the node and re-queue jobs onto healthy servers.</div>
+            </div>
+          </div>
+          <table>
+            <thead><tr><th>Time (UTC)</th><th>Node / GPU</th><th>XID Code / Severity</th><th>Hardware Diagnosis</th><th>Autonomous Remediation</th></tr></thead>
+            <tbody id="xidEventsBody"><tr><td colspan="5" style="color:var(--muted);">No DCGM XID hardware faults detected — all GPUs healthy.</td></tr></tbody>
+          </table>
+        </section>
+
         <!-- Unified Admin Approval Inbox (v4.35.0) -->
         <section class="panel" id="adminInboxPanel" data-admin-only="1">
           <div class="panel-head">
@@ -2739,6 +2839,28 @@ DASHBOARD_HTML = """<!DOCTYPE html>
               <thead><tr><th>Team</th><th>Members</th><th>Default Guardrail</th><th>Monthly Budget / Spend</th><th>Exceed Policy</th><th>Actions</th></tr></thead>
               <tbody id="teamsGovBody"><tr><td colspan="6" style="color:var(--muted);">No teams configured yet. Click "+ Create / Edit Team" to set team budgets.</td></tr></tbody>
             </table>
+          </section>
+
+          <!-- Hard Multi-Tenancy K8s Isolation Provisioner (v4.36.0) -->
+          <section class="panel" id="teamIsoPanel" data-admin-only="1">
+            <div class="panel-head">
+              <div>
+                <h3>Hard Multi-Tenancy K8s Isolation (Namespace · NetworkPolicy · ResourceQuota)</h3>
+                <div class="panel-desc">Generate a 4-object Kubernetes isolation bundle blocking cross-team Pod traffic while preserving intra-team NCCL and enforcing hard GPU/CPU/storage quotas.</div>
+              </div>
+              <button type="button" id="provisionTeamIsoBtn">Generate Isolation Bundle</button>
+            </div>
+            <div class="row-form" style="flex-wrap:wrap;">
+              <input id="isoTeamIdInput" type="text" placeholder="Team ID (e.g. keti-nlp)" style="width:170px;" />
+              <input id="isoMaxGpusInput" type="number" value="8" min="0" style="width:82px;" title="Max GPUs" />
+              <input id="isoMaxCpuInput" type="number" value="64" min="1" style="width:82px;" title="Max CPU Cores" />
+              <input id="isoMaxStorageInput" type="number" value="2000" min="1" style="width:96px;" title="Max Storage GiB" />
+              <select id="isoPssSelect" style="width:140px;">
+                <option value="baseline">PSS: baseline</option>
+                <option value="restricted">PSS: restricted</option>
+              </select>
+            </div>
+            <div class="logbox" id="isoManifestOut" style="display:none;max-height:220px;overflow:auto;"></div>
           </section>
         </div>
 
@@ -3331,7 +3453,9 @@ DASHBOARD_HTML = """<!DOCTYPE html>
     <div class="row-form" style="margin-bottom:10px;">
       <input id="volFilePathInput" type="text" placeholder="Relative path (e.g. configs/train.yaml or train.py)" style="flex:1;" />
       <button type="button" id="uploadVolFileBtn">Upload / Save File</button>
+      <button type="button" class="secondary" id="genVolPresignedBtn">Presigned S3 / Gateway</button>
     </div>
+    <div class="mono" id="volPresignedOut" style="display:none;font-size:11px;color:var(--ok);margin-bottom:8px;word-break:break-all;"></div>
     <div class="field" style="margin-bottom:10px;">
       <label>File Content (UTF-8 Script / YAML / JSON)</label>
       <textarea id="volFileContentInput" rows="5" placeholder="# Paste training script, config YAML, or dataset list..." style="width:100%;font-family:ui-monospace,monospace;font-size:12px;"></textarea>
@@ -3724,10 +3848,10 @@ function navigateTo(pageId) {
     if (pageId === "overview") { if (!lastServicesData || !lastStorageData) loadClusterServicesAndStorage(true); loadMyActivityNotifications(true); }
     if (pageId === "activity") { loadMyActivityDashboard(false); }
     if (pageId === "services") { loadClusterServicesAndStorage(true); }
-    if (pageId === "noc") { loadAlertsTable(true); loadIdleRadarTable(true); if (currentUserIsAdmin) loadAdminOpsPanels(true); }
+    if (pageId === "noc") { loadAlertsTable(true); loadIdleRadarTable(true); if (currentUserIsAdmin) { loadAdminOpsPanels(true); window.v436OpsModule?.loadNocV436Panels(true); } }
     if (pageId === "compute") { loadSmartAllocations(true); }
     if (pageId === "workspaces") { loadLiveWorkspaces(true); }
-    if (pageId === "scheduler") { loadCalendarTable(true); loadSchedulerQueue(true); refreshSchedulerCostPreview(); }
+    if (pageId === "scheduler") { loadCalendarTable(true); loadSchedulerQueue(true); refreshSchedulerCostPreview(); window.v436OpsModule?.loadDistributedJobsPanel(true); }
     if (pageId === "equipment") { loadEquipmentLogsPage(true); }
     if (pageId === "clusters") { loadRegisteredClusters(true); if (currentUserIsAdmin) loadClusterCertExpiry(true); }
     if (pageId === "users") { loadUsersDirectory(true); loadTeamsAndGuardrails(true); }
@@ -9955,21 +10079,18 @@ $("exportItubeCsvBtn")?.addEventListener("click", () => downloadEquipmentLogsExp
 
 // ==================== v4.35.0 ADOPTION & ADMIN OPS STABILITY SUITE ====================
 
-// 1) 1-Click Browser Open for Live Workspaces (Zero-kubectl)
+// 1) 1-Click Browser Open for Live Workspaces (Zero-kubectl + HttpOnly Cookie + WebSocket Tunnel Ready)
 async function openLiveWorkspaceIde(wsId) {
   const tok = getToken();
   if (!tok) { openLoginModal(); return; }
   try {
-    const res = await fetch(`/api/v1/workspaces/live/${encodeURIComponent(wsId)}/open`, {
+    await fetch(`/api/v1/workspaces/live/${encodeURIComponent(wsId)}/session-cookie`, {
+      method: "POST",
       headers: { Authorization: "Bearer " + tok },
+      credentials: "same-origin",
     });
-    const html = await res.text();
-    const win = window.open("", "_blank");
-    if (win) {
-      win.document.open();
-      win.document.write(html);
-      win.document.close();
-    } else {
+    const win = window.open(`/api/v1/workspaces/live/${encodeURIComponent(wsId)}/open/`, "_blank");
+    if (!win) {
       showToast("Popup blocked — allow popups for 1-click IDE open", "warn");
     }
   } catch (err) {
@@ -10390,6 +10511,7 @@ loadPublicStatus();
 initOidcSso();
 bootAuthGate();
 </script>
+<script src="/ui/assets/v436-ops-module.js" defer></script>
 </body>
 </html>
 """
@@ -10414,7 +10536,7 @@ def _dashboard_csp() -> str:
     return (
         "default-src 'self'; "
         "img-src 'self' data:; "
-        "script-src 'unsafe-inline'; "
+        "script-src 'self' 'unsafe-inline'; "
         "style-src 'unsafe-inline'; "
         f"connect-src {connect}; "
         "frame-ancestors 'none'"
@@ -10438,6 +10560,16 @@ def register_dashboard_route(app, *, enabled: bool | None = None) -> bool:
     @app.get("/ui/auth/config", include_in_schema=False)
     async def dashboard_auth_config():
         return JSONResponse(_ui_oidc_config(), headers={"Cache-Control": "no-store"})
+
+    @app.get("/ui/assets/v436-ops-module.js", include_in_schema=False)
+    async def dashboard_v436_ops_module_js():
+        js_path = Path(__file__).resolve().with_name("v436_ops_module.js")
+        content = js_path.read_text(encoding="utf-8") if js_path.is_file() else ""
+        return Response(
+            content=content,
+            media_type="application/javascript; charset=utf-8",
+            headers={"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"},
+        )
 
     @app.get("/ui", include_in_schema=False)
     async def dashboard_ui():

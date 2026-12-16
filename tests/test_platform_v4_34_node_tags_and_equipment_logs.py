@@ -16,7 +16,7 @@ def test_v434_node_tags_equipment_logs_itube_validation_lifecycle_mcp_and_xlsx(h
     app = create_app(h.service, h.db.run, "test-secret-v434-node-tags-itube-32chars!", profile="local")
     client = TestClient(app)
 
-    assert client.get("/version").json()["version"] == "4.35.0"
+    assert client.get("/version").json()["version"] == "4.36.0"
     ui_html = client.get("/ui").text
     for marker in ("page-equipment", "nodeGovModal", "equipLogModal", "v40RequiredTags", "schedJobNodeTags", "exportItubeXlsxBtn"):
         assert marker in ui_html, f"Missing v4.34.0 UI marker: {marker}"

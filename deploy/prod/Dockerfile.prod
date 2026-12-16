@@ -1,0 +1,28 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+
+RUN groupadd -r gpuplatform && useradd -r -g gpuplatform -m gpuplatform
+
+COPY packages/ /app/packages/
+COPY deploy/prod/start_prod.py /app/start_prod.py
+
+RUN pip install --no-cache-dir \
+    /app/packages/contracts \
+    /app/packages/evidence \
+    /app/packages/training-sdk \
+    /app/packages/client \
+    /app/packages/cli \
+    /app/packages/server \
+    && chown -R gpuplatform:gpuplatform /app
+
+USER gpuplatform
+
+EXPOSE 8000
+
+ENV GPU_PLATFORM_UI_ENABLED=true
+ENV GPU_PLATFORM_RECONCILER_ENABLED=true
+ENV GPU_PLATFORM_RECONCILER_INTERVAL_SEC=60
+ENV GPU_PLATFORM_RELEASE_VERSION=v4.36.0
+
+CMD ["python", "/app/start_prod.py"]

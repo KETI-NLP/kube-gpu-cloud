@@ -176,5 +176,5 @@ def test_v424_dispatch_tick_gang_unlock_and_version(h) -> None:
     init_platform_extensions(h.dsn)
     app = create_app(h.service, h.db.run, "test-secret-v424-apex-v4-32chars!", profile="local")
     client = TestClient(app)
-    assert client.get("/version").json()["version"] == "4.35.0"
+    assert client.get("/version").json()["version"] == "4.36.0"
     assert "Apex Throughput Flow v5" in client.get("/ui").text

@@ -211,4 +211,4 @@ def test_v421_heterogeneous_bipartite_dispatch_and_version(h) -> None:
     init_platform_extensions(h.dsn)
     app = create_app(h.service, h.db.run, "test-secret-v421-apex-v2-32chars!", profile="local")
     client = TestClient(app)
-    assert client.get("/version").json()["version"] == "4.35.0"
+    assert client.get("/version").json()["version"] == "4.36.0"

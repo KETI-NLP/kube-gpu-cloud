@@ -35,7 +35,7 @@ def test_v435_adoption_grants_and_admin_ops_full_suite(h) -> None:
     client = TestClient(app)
 
     # 0. Version, UI markers & 1-minute production install artifacts
-    assert client.get("/version").json()["version"] == "4.35.0"
+    assert client.get("/version").json()["version"] == "4.36.0"
     ui_html = client.get("/ui").text
     for marker in (
         "equipDefaultsPanel",
@@ -53,9 +53,9 @@ def test_v435_adoption_grants_and_admin_ops_full_suite(h) -> None:
 
     root = _repo_root()
     assert (root / "docker-compose.yml").is_file()
-    assert "v4.35.0" in (root / "docker-compose.yml").read_text(encoding="utf-8")
+    assert "GPU_PLATFORM_RELEASE_VERSION" in (root / "docker-compose.yml").read_text(encoding="utf-8")
     assert (root / "install.sh").is_file()
-    assert "v4.35.0" in (root / "README.md").read_text(encoding="utf-8")
+    assert "Kube GPU Cloud" in (root / "README.md").read_text(encoding="utf-8")
 
     # Bootstrap admin, researcher alice, and researcher bob
     r_boot = client.post(

@@ -2,7 +2,7 @@
 
 > **[English README](README_EN.md)** · **[Documentation Portal (GitHub Pages)](https://keti-nlp.github.io/kube-gpu-cloud/)**
 
-[![Release](https://img.shields.io/badge/release-v4.35.0-blue)](https://github.com/KETI-NLP/kube-gpu-cloud/releases/tag/v4.35.0)
+[![Release](https://img.shields.io/badge/release-v4.36.0-blue)](https://github.com/KETI-NLP/kube-gpu-cloud/releases/tag/v4.36.0)
 [![CI Quality](https://github.com/KETI-NLP/kube-gpu-cloud/actions/workflows/ci-quality.yml/badge.svg)](https://github.com/KETI-NLP/kube-gpu-cloud/actions/workflows/ci-quality.yml)
 [![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-009688)](https://keti-nlp.github.io/kube-gpu-cloud/)
 [![Kubernetes](https://img.shields.io/badge/kubernetes-%3E%3D1.34%20(DRA)-326CE5)](docs/architecture/overview.md)
@@ -13,8 +13,8 @@
 한정된 고가 GPU를 여러 조직·팀·연구자가 충돌 없이 나눠 쓰고(Fair-Share·사전 예약·MIG 분할), **OpenAI 호환 추론 API**와 **원클릭 GPU 워크스페이스**를 제공하며, **Append-Only 정산 원장·보안 가드레일·자가 치유**까지 SSH 없이 Kubernetes API와 Helm만으로 완결합니다.
 
 > [!TIP]
-> **1분 만에 프로덕션 Control Plane 설치 (`v4.35.0` One-Command Install)**  
-> `./install.sh` (또는 `docker compose up -d --build`) 한 줄로 **PostgreSQL 16 + Redis 7 + Control Plane UI/API/MCP**를 즉시 구동하고, 웹 콘솔(`/ui`)에서 외부 Kubernetes GPU 클러스터의 `kubeconfig`를 등록하여 멀티 클러스터 운영을 시작할 수 있습니다. Helm 설치는 `./install.sh --mode helm`을 사용하세요.
+> **1분 만에 프로덕션 Control Plane 설치 (`v4.36.0` One-Command Install — Zero Mock)**  
+> `./install.sh` (또는 `docker compose up -d --build`) 한 줄로 **PostgreSQL 16 + Redis 7 + 프로덕션 전용 Control Plane(`deploy/prod/Dockerfile.prod`)** 을 즉시 구동하고, 웹 콘솔(`/ui`)에서 외부 Kubernetes GPU 클러스터의 `kubeconfig`를 등록하여 멀티 클러스터 운영을 시작할 수 있습니다. Helm 설치는 `./install.sh --mode helm`을 사용하세요.
 >
 > **GPU 없이 3분 만에 로컬 체험해 보세요! (Zero-GPU Demo)**  
 > `docker compose -f docker-compose.demo.yml up --build` 한 줄로 Fake-GPU Control Plane + Mock vLLM + `/ui` 콘솔 전체를 노트북에서 바로 띄울 수 있습니다.

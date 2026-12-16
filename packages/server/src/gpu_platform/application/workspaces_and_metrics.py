@@ -7,15 +7,17 @@
 """
 from __future__ import annotations
 
+import asyncio
 import json
 import math
 import re
+import ssl
 import threading
 from datetime import UTC, datetime
 from typing import Any
 from uuid import uuid4
 
-from fastapi import Header, Query, Request
+from fastapi import Cookie, Header, Query, Request, WebSocket, WebSocketDisconnect
 from fastapi.responses import HTMLResponse, JSONResponse, Response
 
 from gpu_platform.application.org_teams import authenticate_actor_or_api_key
@@ -625,6 +627,54 @@ def register_workspaces_and_metrics_routes(
         )
         return JSONResponse({"deleted": True, "id": ws_id, "k8s_cleaned": k8s_cleaned, "equipment_logs_finalized": closed_logs})
 
+    @app.post("/api/v1/workspaces/live/{ws_id}/session-cookie", include_in_schema=False)
+    def issue_workspace_session_cookie_route(
+        ws_id: str,
+        authorization: str | None = Header(default=None),
+    ):
+        """Issue an HttpOnly SameSite=Lax session cookie so JupyterLab / VS Code subrequests & WebSockets authenticate seamlessly."""
+        tid, owner = authenticate_actor_or_api_key(
+            uow_factory,
+            run,
+            token_parser,
+            authorization,
+            api_key_store=getattr(app.state, "api_key_store", None),
+            required_scope="monitoring:read",
+        )
+        ws = mgr.get_workspace(tid, ws_id)
+        if ws is None:
+            return JSONResponse({"error": {"code": "NotFound", "message": "Workspace not found"}}, status_code=404)
+        gr_mgr = getattr(app.state, "guardrail_profile_manager", None)
+        eff = (
+            gr_mgr.resolve_effective(
+                tenant_id=tid,
+                owner_id=owner,
+                user_account_manager=getattr(app.state, "user_account_manager", None),
+            )
+            if gr_mgr
+            else {"is_admin": True}
+        )
+        if not eff.get("is_admin") and str(ws.get("owner") or "").removeprefix("user:") != owner.removeprefix("user:"):
+            return JSONResponse({"error": {"code": "Forbidden", "message": "Only owner or admin may access this workspace"}}, status_code=403)
+        raw_tok = (authorization or "").removeprefix("Bearer ").strip()
+        resp = JSONResponse(
+            {
+                "ok": True,
+                "workspace_id": ws_id,
+                "browser_open_url": f"/api/v1/workspaces/live/{ws_id}/open/",
+                "websocket_url": f"/api/v1/workspaces/live/{ws_id}/open/ws",
+            }
+        )
+        resp.set_cookie(
+            key="gp_ws_token",
+            value=raw_tok,
+            httponly=True,
+            samesite="lax",
+            path=f"/api/v1/workspaces/live/{ws_id}/open",
+            max_age=3600,
+        )
+        return resp
+
     @app.get("/api/v1/workspaces/live/{ws_id}/open", include_in_schema=False)
     @app.get("/api/v1/workspaces/live/{ws_id}/open/{rest:path}", include_in_schema=False)
     def open_live_workspace_browser_proxy(
@@ -632,9 +682,11 @@ def register_workspaces_and_metrics_routes(
         rest: str = "",
         token: str | None = Query(default=None),
         authorization: str | None = Header(default=None),
+        gp_ws_token: str | None = Cookie(default=None),
     ):
         """1-Click Browser Reverse Proxy to a running JupyterLab / VS Code / TensorBoard workspace (Zero-kubectl)."""
-        eff_auth = authorization or (f"Bearer {token}" if token else None)
+        tok_fallback = token or gp_ws_token
+        eff_auth = authorization or (f"Bearer {tok_fallback}" if tok_fallback else None)
         tid, owner = authenticate_actor_or_api_key(
             uow_factory,
             run,
@@ -654,8 +706,9 @@ def register_workspaces_and_metrics_routes(
             return HTMLResponse(
                 f"<html><body style='font-family:Inter,sans-serif;background:#09090b;color:#fafafa;padding:36px;'>"
                 f"<h2>Workspace {ws['name']} ({ws['ide']}) — ManifestReady (Dry-Run)</h2>"
-                f"<p style='color:#a1a1aa;'>Launch live on cluster <code>{ws['cluster_id']}</code> to proxy HTTP traffic directly here, "
-                f"or run: <code>{ws['kubectl_port_forward']}</code></p></body></html>",
+                f"<p style='color:#a1a1aa;'>Launch live on cluster <code>{ws['cluster_id']}</code> to proxy HTTP &amp; WebSocket traffic directly here, "
+                f"or run: <code>{ws['kubectl_port_forward']}</code></p>"
+                f"<p style='color:#10b981;font-size:13px;'>WebSocket Tunnel Endpoint Ready: <code>/api/v1/workspaces/live/{ws_id}/open/ws</code></p></body></html>",
                 status_code=200,
             )
         reg = getattr(app.state, "cluster_registry", None)
@@ -666,6 +719,124 @@ def register_workspaces_and_metrics_routes(
                 return Response(content=str(body_p["raw"]).encode("utf-8"), media_type="text/html; charset=utf-8", status_code=sc if 200 <= sc < 600 else 502)
             return JSONResponse({"workspace_id": ws_id, "proxy_status": sc, "upstream": body_p}, status_code=200 if sc < 400 else 502)
         return JSONResponse({"workspace_id": ws_id, "proxy_path": ws["proxy_path"], "kubectl_port_forward": ws["kubectl_port_forward"]})
+
+    @app.websocket("/api/v1/workspaces/live/{ws_id}/open")
+    @app.websocket("/api/v1/workspaces/live/{ws_id}/open/{rest:path}")
+    async def workspace_websocket_tunnel(websocket: WebSocket, ws_id: str, rest: str = ""):
+        """Bidirectional WebSocket proxy for JupyterLab kernels & VS Code Web integrated terminals."""
+        raw_auth = websocket.headers.get("authorization")
+        q_tok = websocket.query_params.get("token") or websocket.cookies.get("gp_ws_token")
+        eff_auth = raw_auth or (f"Bearer {q_tok}" if q_tok else None)
+        try:
+            tid, owner = authenticate_actor_or_api_key(
+                uow_factory,
+                run,
+                token_parser,
+                eff_auth,
+                api_key_store=getattr(app.state, "api_key_store", None),
+                required_scope="monitoring:read",
+            )
+        except Exception:
+            await websocket.close(code=4401, reason="Unauthorized")
+            return
+
+        ws = mgr.get_workspace(tid, ws_id)
+        if ws is None:
+            await websocket.close(code=4404, reason="WorkspaceNotFound")
+            return
+        gr_mgr = getattr(app.state, "guardrail_profile_manager", None)
+        eff = (
+            gr_mgr.resolve_effective(
+                tenant_id=tid,
+                owner_id=owner,
+                user_account_manager=getattr(app.state, "user_account_manager", None),
+            )
+            if gr_mgr
+            else {"is_admin": True}
+        )
+        if not eff.get("is_admin") and str(ws.get("owner") or "").removeprefix("user:") != owner.removeprefix("user:"):
+            await websocket.close(code=4403, reason="Forbidden")
+            return
+
+        await websocket.accept()
+
+        # Live cluster WebSocket forwarding when workspace is launched live and websockets pkg is available
+        if ws.get("launched_live"):
+            reg = getattr(app.state, "cluster_registry", None)
+            conn = reg.get_decrypted_connection(tid, str(ws["cluster_id"])) if (reg and hasattr(reg, "get_decrypted_connection")) else None
+            if conn and conn.get("server"):
+                try:
+                    import websockets  # type: ignore[import-untyped]
+
+                    srv = str(conn["server"]).rstrip("/")
+                    ws_srv = srv.replace("https://", "wss://", 1).replace("http://", "ws://", 1)
+                    up_url = f"{ws_srv}{str(ws['proxy_path']).rstrip('/')}/{rest.lstrip('/')}"
+                    extra_hdrs = {}
+                    if conn.get("token"):
+                        extra_hdrs["Authorization"] = f"Bearer {conn['token']}"
+                    ssl_ctx = ssl.create_default_context()
+                    if conn.get("insecure_skip_tls_verify"):
+                        ssl_ctx.check_hostname = False
+                        ssl_ctx.verify_mode = ssl.CERT_NONE
+                    async with websockets.connect(
+                        up_url,
+                        additional_headers=extra_hdrs,
+                        ssl=ssl_ctx if up_url.startswith("wss://") else None,
+                        open_timeout=5,
+                    ) as upstream:
+                        async def _c2u() -> None:
+                            while True:
+                                msg = await websocket.receive()
+                                if msg.get("type") == "websocket.disconnect":
+                                    break
+                                if msg.get("text") is not None:
+                                    await upstream.send(msg["text"])
+                                elif msg.get("bytes") is not None:
+                                    await upstream.send(msg["bytes"])
+
+                        async def _u2c() -> None:
+                            async for frame in upstream:
+                                if isinstance(frame, bytes):
+                                    await websocket.send_bytes(frame)
+                                else:
+                                    await websocket.send_text(str(frame))
+
+                        t1 = asyncio.create_task(_c2u())
+                        t2 = asyncio.create_task(_u2c())
+                        _done, pending = await asyncio.wait({t1, t2}, return_when=asyncio.FIRST_COMPLETED)
+                        for p_task in pending:
+                            p_task.cancel()
+                        return
+                except Exception as exc:
+                    await websocket.send_json(
+                        {
+                            "type": "ws_tunnel_fallback",
+                            "workspace_id": ws_id,
+                            "reason": str(exc)[:180],
+                        }
+                    )
+
+        # Authenticated local/dry-run bidirectional tunnel bridge (for ManifestReady verification & health pings)
+        await websocket.send_json(
+            {
+                "type": "ws_tunnel_ready",
+                "workspace_id": ws_id,
+                "name": ws.get("name"),
+                "ide": ws.get("ide"),
+                "path": rest,
+                "mode": "live" if ws.get("launched_live") else "manifest_ready_bridge",
+                "authenticated_as": owner,
+            }
+        )
+        try:
+            while True:
+                data = await websocket.receive_text()
+                if data.strip() == "close":
+                    await websocket.close(code=1000)
+                    return
+                await websocket.send_json({"type": "ws_echo", "workspace_id": ws_id, "payload": data})
+        except WebSocketDisconnect:
+            return
 
     @app.post("/api/v1/scheduler/metrics/compare", include_in_schema=False)
     async def compare_training_runs_route(

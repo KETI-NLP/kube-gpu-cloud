@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Kube GPU Cloud v4.35.0 — 1-Minute Production Installer
+# Kube GPU Cloud v4.36.0 — 1-Minute Production Installer
 # Usage:
 #   ./install.sh                  # Docker Compose production stack (default)
 #   ./install.sh --mode helm      # Helm install into active kubectl cluster

@@ -1,4 +1,4 @@
-# Kube GPU Cloud v4.35.0 — 1-Minute Production Control Plane Stack
+# Kube GPU Cloud v4.36.0 — 1-Minute Production Control Plane Stack (Zero Mock Services)
 #
 # Quickstart:
 #   ./install.sh
@@ -40,7 +40,7 @@ services:
   kube-gpu-cloud:
     build:
       context: .
-      dockerfile: deploy/demo/Dockerfile.demo
+      dockerfile: deploy/prod/Dockerfile.prod
     restart: unless-stopped
     depends_on:
       postgres:
@@ -53,10 +53,12 @@ services:
       GPU_PLATFORM_DATABASE_URL: postgresql://${POSTGRES_USER:-gpu_platform}:${POSTGRES_PASSWORD:-change-me-in-env}@postgres:5432/${POSTGRES_DB:-gpu_platform}
       GPU_PLATFORM_PORT: "8000"
       GPU_PLATFORM_UI_ENABLED: "${GPU_PLATFORM_UI_ENABLED:-true}"
+      GPU_PLATFORM_RECONCILER_ENABLED: "${GPU_PLATFORM_RECONCILER_ENABLED:-true}"
+      GPU_PLATFORM_RECONCILER_INTERVAL_SEC: "${GPU_PLATFORM_RECONCILER_INTERVAL_SEC:-60}"
       GPU_PLATFORM_OPENAI_REDIS_URL: redis://redis:6379/0
       GPU_PLATFORM_RATE_LIMIT_REDIS_URL: redis://redis:6379/0
       GPU_PLATFORM_VAULT_MASTER_KEY: "${GPU_PLATFORM_VAULT_MASTER_KEY:-}"
-      GPU_PLATFORM_RELEASE_VERSION: "v4.35.0"
+      GPU_PLATFORM_RELEASE_VERSION: "v4.36.0"
     healthcheck:
       test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/livez', timeout=3)\""]
       interval: 10s

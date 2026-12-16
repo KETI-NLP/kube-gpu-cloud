@@ -18,6 +18,7 @@ from psycopg_pool import PoolTimeout
 
 from gpu_platform.application.api_keys import ScopedApiKeyStore, register_api_key_routes
 from gpu_platform.application.artifact_registry import register_artifact_registry_routes
+from gpu_platform.application.autonomous_reconciler import register_autonomous_reconciler_routes
 from gpu_platform.application.autopilot import AutopilotController, register_autopilot_routes
 from gpu_platform.application.billing_reports import register_billing_report_routes
 from gpu_platform.application.blueprints import register_blueprint_routes
@@ -32,6 +33,9 @@ from gpu_platform.application.cluster_sessions import validate_cluster_signers
 from gpu_platform.application.compliance_netpol import register_compliance_netpol_routes
 from gpu_platform.application.container_registries import register_container_registry_routes
 from gpu_platform.application.credits import CreditService
+from gpu_platform.application.distributed_and_storage_engine import (
+    register_distributed_and_storage_routes,
+)
 from gpu_platform.application.dx_volumes_secrets import register_dx_volumes_secrets_routes
 from gpu_platform.application.fair_share import register_fair_share_routes
 from gpu_platform.application.finops_and_drift import register_finops_drift_routes
@@ -881,7 +885,7 @@ def create_app(
         state_store=active_state_store,
         signing_secret=cursor_secret,
         metrics_registry=metrics_registry,
-        platform_version="4.35.0",
+        platform_version="4.36.0",
     )
     register_multimodal_and_reconciler_routes(
         app,
@@ -1018,12 +1022,26 @@ def create_app(
         token,
         state_store=active_state_store,
     )
+    register_autonomous_reconciler_routes(
+        app,
+        service.uow,
+        run,
+        token,
+        state_store=active_state_store,
+    )
+    register_distributed_and_storage_routes(
+        app,
+        service.uow,
+        run,
+        token,
+        state_store=active_state_store,
+    )
     register_self_service_and_docs_routes(
         app,
         service.uow,
         run,
         token,
         state_store=active_state_store,
-        platform_version="4.35.0",
+        platform_version="4.36.0",
     )
     return app
