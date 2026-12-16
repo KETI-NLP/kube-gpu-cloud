@@ -51,9 +51,16 @@ def _start_stub_k8s(node_name: str) -> tuple[ThreadingHTTPServer, str]:
                     {
                         "items": [
                             {
-                                "metadata": {"name": node_name, "labels": {"nvidia.com/gpu.product": "NVIDIA-H100-80GB"}},
+                                "metadata": {
+                                    "name": node_name,
+                                    "labels": {"nvidia.com/gpu.product": "NVIDIA-H100-80GB"},
+                                },
                                 "status": {
-                                    "capacity": {"cpu": "32", "memory": "128000000Ki", "nvidia.com/gpu": "1"},
+                                    "capacity": {
+                                        "cpu": "32",
+                                        "memory": "128000000Ki",
+                                        "nvidia.com/gpu": "1",
+                                    },
                                     "conditions": [{"type": "Ready", "status": "True"}],
                                 },
                             }
@@ -131,7 +138,11 @@ def test_v412_multicluster_rbac_failfast_and_ux(h):
         c_dev = client.post(
             "/api/v1/clusters",
             headers=admin_hdr,
-            json={"name": "Dev Cluster", "kubeconfig": _make_kc("dev", url_dev), "verify_connection": True},
+            json={
+                "name": "Dev Cluster",
+                "kubeconfig": _make_kc("dev", url_dev),
+                "verify_connection": True,
+            },
         )
         assert c_dev.status_code == 201, c_dev.text
         dev_id = c_dev.json()["cluster"]["id"]
@@ -139,7 +150,11 @@ def test_v412_multicluster_rbac_failfast_and_ux(h):
         c_prod = client.post(
             "/api/v1/clusters",
             headers=admin_hdr,
-            json={"name": "Prod Cluster", "kubeconfig": _make_kc("prod", url_prod), "verify_connection": True},
+            json={
+                "name": "Prod Cluster",
+                "kubeconfig": _make_kc("prod", url_prod),
+                "verify_connection": True,
+            },
         )
         assert c_prod.status_code == 201, c_prod.text
         prod_id = c_prod.json()["cluster"]["id"]
@@ -158,9 +173,15 @@ def test_v412_multicluster_rbac_failfast_and_ux(h):
 
         # 2a) Fail-Fast verification on unreachable cluster
         t0 = time.monotonic()
-        rt_dead = client.get(f"/api/v1/cluster-monitor/topology?cluster_id={dead_id}", headers=admin_hdr)
-        rs_dead = client.get(f"/api/v1/cluster-monitor/services?cluster_id={dead_id}", headers=admin_hdr)
-        rst_dead = client.get(f"/api/v1/cluster-monitor/storage?cluster_id={dead_id}", headers=admin_hdr)
+        rt_dead = client.get(
+            f"/api/v1/cluster-monitor/topology?cluster_id={dead_id}", headers=admin_hdr
+        )
+        rs_dead = client.get(
+            f"/api/v1/cluster-monitor/services?cluster_id={dead_id}", headers=admin_hdr
+        )
+        rst_dead = client.get(
+            f"/api/v1/cluster-monitor/storage?cluster_id={dead_id}", headers=admin_hdr
+        )
         elapsed = time.monotonic() - t0
         assert rt_dead.status_code == 200 and rt_dead.json()["unreachable"] is True
         assert rs_dead.status_code == 200 and rs_dead.json()["unreachable"] is True
@@ -202,14 +223,22 @@ def test_v412_multicluster_rbac_failfast_and_ux(h):
         assert cl_map[prod_id]["effective_role"] == "Viewer"
 
         # 3b) Unauthorized cluster (in-cluster-local) & Denied cluster (dead_id) -> 403 ClusterAccessDenied!
-        r_local = client.get("/api/v1/cluster-monitor/topology?cluster_id=in-cluster-local", headers=alice_hdr)
-        assert r_local.status_code == 403 and r_local.json()["error"]["code"] == "ClusterAccessDenied"
+        r_local = client.get(
+            "/api/v1/cluster-monitor/topology?cluster_id=in-cluster-local", headers=alice_hdr
+        )
+        assert (
+            r_local.status_code == 403 and r_local.json()["error"]["code"] == "ClusterAccessDenied"
+        )
 
-        r_deny = client.get(f"/api/v1/cluster-monitor/topology?cluster_id={dead_id}", headers=alice_hdr)
+        r_deny = client.get(
+            f"/api/v1/cluster-monitor/topology?cluster_id={dead_id}", headers=alice_hdr
+        )
         assert r_deny.status_code == 403 and r_deny.json()["error"]["rule"] == "cluster_role_denied"
 
         # 3c) Prod cluster (Viewer override): CAN read topology (200), CANNOT submit job or allocate (403)!
-        r_prod_topo = client.get(f"/api/v1/cluster-monitor/topology?cluster_id={prod_id}", headers=alice_hdr)
+        r_prod_topo = client.get(
+            f"/api/v1/cluster-monitor/topology?cluster_id={prod_id}", headers=alice_hdr
+        )
         assert r_prod_topo.status_code == 200
         assert r_prod_topo.json()["zones"][0]["nodes"][0]["node"] == "prod-h100-01"
 
@@ -300,10 +329,14 @@ def test_v412_multicluster_rbac_failfast_and_ux(h):
                 json={"username": "charlie-gr", "password": "CharliePassword123!"},
             ).json()["access_token"]
         }
-        ch_clusters = [c["id"] for c in client.get("/api/v1/clusters", headers=ch_hdr).json()["items"]]
+        ch_clusters = [
+            c["id"] for c in client.get("/api/v1/clusters", headers=ch_hdr).json()["items"]
+        ]
         assert ch_clusters == [dev_id]
         assert (
-            client.get(f"/api/v1/cluster-monitor/topology?cluster_id={prod_id}", headers=ch_hdr).status_code
+            client.get(
+                f"/api/v1/cluster-monitor/topology?cluster_id={prod_id}", headers=ch_hdr
+            ).status_code
             == 403
         )
     finally:

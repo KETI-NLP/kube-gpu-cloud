@@ -1146,9 +1146,7 @@ class GpuCloud:
     def list_registered_clusters(self) -> list[dict[str, Any]]:
         return list(self._client.request("GET", "/api/v1/clusters").get("items") or [])
 
-    def test_kubeconfig(
-        self, kubeconfig: str, *, context: str | None = None
-    ) -> dict[str, Any]:
+    def test_kubeconfig(self, kubeconfig: str, *, context: str | None = None) -> dict[str, Any]:
         payload: dict[str, Any] = {"kubeconfig": kubeconfig}
         if context:
             payload["context"] = context

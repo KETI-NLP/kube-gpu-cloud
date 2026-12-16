@@ -1,4 +1,5 @@
 """v4.34.0 Tests: Per-Node Custom Tags, Tag-Targeted Scheduling & Configurable Equipment Usage Logs (i-Tube 22-Col + Custom Templates)."""
+
 from __future__ import annotations
 
 import io
@@ -13,12 +14,21 @@ from gpu_platform.transport.api import create_app
 def test_v434_node_tags_equipment_logs_itube_validation_lifecycle_mcp_and_xlsx(h) -> None:
     """E2E test of node tagging, tag-pinned allocator/scheduler, i-Tube validation rules, 2-phase auto-finalize, MCP & .xlsx export."""
     init_platform_extensions(h.dsn)
-    app = create_app(h.service, h.db.run, "test-secret-v434-node-tags-itube-32chars!", profile="local")
+    app = create_app(
+        h.service, h.db.run, "test-secret-v434-node-tags-itube-32chars!", profile="local"
+    )
     client = TestClient(app)
 
     assert client.get("/version").json()["version"] == "4.36.0"
     ui_html = client.get("/ui").text
-    for marker in ("page-equipment", "nodeGovModal", "equipLogModal", "v40RequiredTags", "schedJobNodeTags", "exportItubeXlsxBtn"):
+    for marker in (
+        "page-equipment",
+        "nodeGovModal",
+        "equipLogModal",
+        "v40RequiredTags",
+        "schedJobNodeTags",
+        "exportItubeXlsxBtn",
+    ):
         assert marker in ui_html, f"Missing v4.34.0 UI marker: {marker}"
 
     # Bootstrap admin & create researcher alice
@@ -32,10 +42,18 @@ def test_v434_node_tags_equipment_logs_itube_validation_lifecycle_mcp_and_xlsx(h
     ru = client.post(
         "/api/v1/users",
         headers=admin_hdr,
-        json={"username": "alice", "password": "UserPassword123!", "display_name": "Alice", "role": "Researcher", "team_id": "keti-nlp"},
+        json={
+            "username": "alice",
+            "password": "UserPassword123!",
+            "display_name": "Alice",
+            "role": "Researcher",
+            "team_id": "keti-nlp",
+        },
     )
     assert ru.status_code in (200, 201), ru.text
-    alice_tok = client.post("/api/v1/auth/login", json={"username": "alice", "password": "UserPassword123!"}).json()["access_token"]
+    alice_tok = client.post(
+        "/api/v1/auth/login", json={"username": "alice", "password": "UserPassword123!"}
+    ).json()["access_token"]
     alice_hdr = {"Authorization": f"Bearer {alice_tok}"}
 
     # 1. Admin configures 2 nodes with custom tags & binds i-Tube required policy to `dgx-v1`
@@ -77,13 +95,35 @@ def test_v434_node_tags_equipment_logs_itube_validation_lifecycle_mcp_and_xlsx(h
 
     # 2. Tag-Targeted Smart GPU Allocator match (filters strictly to tagged node)
     override_nodes = [
-        {"node": "dgx-v1", "ready": True, "gpus": [{"gpu_index": 0, "gpu_sku": "Tesla-V100-SXM2-32GB", "vram_gib": 32, "allocated": False}]},
-        {"node": "dev-node-02", "ready": True, "gpus": [{"gpu_index": 0, "gpu_sku": "NVIDIA-H100-80GB", "vram_gib": 80, "allocated": False}]},
+        {
+            "node": "dgx-v1",
+            "ready": True,
+            "gpus": [
+                {
+                    "gpu_index": 0,
+                    "gpu_sku": "Tesla-V100-SXM2-32GB",
+                    "vram_gib": 32,
+                    "allocated": False,
+                }
+            ],
+        },
+        {
+            "node": "dev-node-02",
+            "ready": True,
+            "gpus": [
+                {"gpu_index": 0, "gpu_sku": "NVIDIA-H100-80GB", "vram_gib": 80, "allocated": False}
+            ],
+        },
     ]
     r_match = client.post(
         "/api/v1/allocator/match",
         headers=alice_hdr,
-        json={"workload_type": "inference", "model_params_b": 7, "required_node_tags": ["benchmark", "v100-sxm2"], "override_nodes": override_nodes},
+        json={
+            "workload_type": "inference",
+            "model_params_b": 7,
+            "required_node_tags": ["benchmark", "v100-sxm2"],
+            "override_nodes": override_nodes,
+        },
     )
     assert r_match.status_code == 200, r_match.text
     assert r_match.json()["matched"] is True
@@ -93,7 +133,12 @@ def test_v434_node_tags_equipment_logs_itube_validation_lifecycle_mcp_and_xlsx(h
     r_match_none = client.post(
         "/api/v1/allocator/match",
         headers=alice_hdr,
-        json={"workload_type": "inference", "model_params_b": 7, "required_node_tags": ["nonexistent-tag"], "override_nodes": override_nodes},
+        json={
+            "workload_type": "inference",
+            "model_params_b": 7,
+            "required_node_tags": ["nonexistent-tag"],
+            "override_nodes": override_nodes,
+        },
     )
     assert r_match_none.status_code == 200 and r_match_none.json()["matched"] is False
 
@@ -101,7 +146,12 @@ def test_v434_node_tags_equipment_logs_itube_validation_lifecycle_mcp_and_xlsx(h
     r_job_miss = client.post(
         "/api/v1/scheduler/jobs",
         headers=alice_hdr,
-        json={"name": "v100-bench-run", "gpus": 1, "gpu_sku": "Tesla-V100-SXM2-32GB", "required_node_tags": ["benchmark"]},
+        json={
+            "name": "v100-bench-run",
+            "gpus": 1,
+            "gpu_sku": "Tesla-V100-SXM2-32GB",
+            "required_node_tags": ["benchmark"],
+        },
     )
     assert r_job_miss.status_code == 422, r_job_miss.text
     err = r_job_miss.json()["error"]
@@ -159,7 +209,10 @@ def test_v434_node_tags_equipment_logs_itube_validation_lifecycle_mcp_and_xlsx(h
     r_mf = client.get(f"/api/v1/scheduler/jobs/{job_id}/k8s-manifest", headers=alice_hdr)
     assert r_mf.status_code == 200
     ns_sel = r_mf.json()["manifest"]["spec"]["template"]["spec"]["nodeSelector"]
-    assert ns_sel == {"gpu-platform.io/tag-benchmark": "true", "gpu-platform.io/tag-v100-sxm2": "true"}
+    assert ns_sel == {
+        "gpu-platform.io/tag-benchmark": "true",
+        "gpu-platform.io/tag-v100-sxm2": "true",
+    }
 
     # 4. Phase 2: Completing the job auto-finalizes the Equipment Log with end_date & usage_hours!
     r_comp = client.post(f"/api/v1/scheduler/jobs/{job_id}/complete", headers=admin_hdr, json={})
@@ -201,8 +254,20 @@ def test_v434_node_tags_equipment_logs_itube_validation_lifecycle_mcp_and_xlsx(h
             "name": "KETI 맞춤형 GPU 실험일지",
             "description": "과제번호 필수",
             "fields": [
-                {"key": "project_code", "label": "과제번호", "type": "text", "required": True, "stage": "pre_start"},
-                {"key": "detail_content", "label": "실험내용", "type": "textarea", "required": True, "stage": "pre_start"},
+                {
+                    "key": "project_code",
+                    "label": "과제번호",
+                    "type": "text",
+                    "required": True,
+                    "stage": "pre_start",
+                },
+                {
+                    "key": "detail_content",
+                    "label": "실험내용",
+                    "type": "textarea",
+                    "required": True,
+                    "stage": "pre_start",
+                },
             ],
         },
     )
@@ -216,7 +281,10 @@ def test_v434_node_tags_equipment_logs_itube_validation_lifecycle_mcp_and_xlsx(h
     assert r_bind.status_code == 200 and r_bind.json()["log_template_id"] == custom_tpl_id
 
     # 6. Export valid 22-column i-Tube .xlsx workbook & CSV
-    r_xlsx = client.get("/api/v1/equipment-logs/export?template_id=tpl-itube-v1&fmt=xlsx&scope=all", headers=admin_hdr)
+    r_xlsx = client.get(
+        "/api/v1/equipment-logs/export?template_id=tpl-itube-v1&fmt=xlsx&scope=all",
+        headers=admin_hdr,
+    )
     assert r_xlsx.status_code == 200
     assert "spreadsheetml" in r_xlsx.headers["content-type"]
     with zipfile.ZipFile(io.BytesIO(r_xlsx.content)) as zf:
@@ -225,23 +293,41 @@ def test_v434_node_tags_equipment_logs_itube_validation_lifecycle_mcp_and_xlsx(h
         assert "NFEC-2026-V100-01" in sheet_xml
         assert "사용기관 사업자등록번호" in sheet_xml
 
-    r_csv = client.get("/api/v1/equipment-logs/export?template_id=tpl-itube-v1&fmt=csv&scope=all", headers=admin_hdr)
+    r_csv = client.get(
+        "/api/v1/equipment-logs/export?template_id=tpl-itube-v1&fmt=csv&scope=all",
+        headers=admin_hdr,
+    )
     assert r_csv.status_code == 200 and "NFEC-2026-V100-01" in r_csv.text
 
     # 7. MCP Tools: gpu_list_node_tags, gpu_list_equipment_log_templates, gpu_list_equipment_logs
     r_mcp_tags = client.post(
         "/mcp",
         headers=alice_hdr,
-        json={"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "gpu_list_node_tags", "arguments": {}}},
+        json={
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "tools/call",
+            "params": {"name": "gpu_list_node_tags", "arguments": {}},
+        },
     )
     assert r_mcp_tags.status_code == 200
-    assert "benchmark" in json.loads(r_mcp_tags.json()["result"]["content"][0]["text"])["distinct_tags"]
+    assert (
+        "benchmark"
+        in json.loads(r_mcp_tags.json()["result"]["content"][0]["text"])["distinct_tags"]
+    )
 
     r_mcp_tpl = client.post(
         "/mcp",
         headers=alice_hdr,
-        json={"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "gpu_list_equipment_log_templates", "arguments": {}}},
+        json={
+            "jsonrpc": "2.0",
+            "id": 2,
+            "method": "tools/call",
+            "params": {"name": "gpu_list_equipment_log_templates", "arguments": {}},
+        },
     )
     assert r_mcp_tpl.status_code == 200
-    tpl_ids = [t["id"] for t in json.loads(r_mcp_tpl.json()["result"]["content"][0]["text"])["items"]]
+    tpl_ids = [
+        t["id"] for t in json.loads(r_mcp_tpl.json()["result"]["content"][0]["text"])["items"]
+    ]
     assert "tpl-itube-v1" in tpl_ids and "tpl-basic-lab" in tpl_ids and custom_tpl_id in tpl_ids

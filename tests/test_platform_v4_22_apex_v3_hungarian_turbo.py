@@ -87,9 +87,27 @@ def test_v422_apex_v3_turbo_defrag_mps_elastic_and_upgrade() -> None:
 
     # 1) Defrag + MPS + Elastic in one cluster state
     nodes = [
-        {"node": "dgx-v1", "total_gpus": 8, "free_gpus": 3, "gpu_sku": "Tesla-V100-SXM2-32GB", "vram_gib": 32.0},
-        {"node": "blackwell", "total_gpus": 2, "free_gpus": 2, "gpu_sku": "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition", "vram_gib": 95.6},
-        {"node": "workstation1", "total_gpus": 1, "free_gpus": 0, "gpu_sku": "NVIDIA-TITAN-RTX", "vram_gib": 24.0},
+        {
+            "node": "dgx-v1",
+            "total_gpus": 8,
+            "free_gpus": 3,
+            "gpu_sku": "Tesla-V100-SXM2-32GB",
+            "vram_gib": 32.0,
+        },
+        {
+            "node": "blackwell",
+            "total_gpus": 2,
+            "free_gpus": 2,
+            "gpu_sku": "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition",
+            "vram_gib": 95.6,
+        },
+        {
+            "node": "workstation1",
+            "total_gpus": 1,
+            "free_gpus": 0,
+            "gpu_sku": "NVIDIA-TITAN-RTX",
+            "vram_gib": 24.0,
+        },
     ]
     running = [
         {
@@ -161,8 +179,20 @@ def test_v422_apex_v3_turbo_defrag_mps_elastic_and_upgrade() -> None:
             }
         ],
         cluster_nodes=[
-            {"node": "workstation1", "total_gpus": 1, "free_gpus": 0, "gpu_sku": "NVIDIA-TITAN-RTX", "vram_gib": 24.0},
-            {"node": "blackwell", "total_gpus": 1, "free_gpus": 1, "gpu_sku": "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition", "vram_gib": 95.6},
+            {
+                "node": "workstation1",
+                "total_gpus": 1,
+                "free_gpus": 0,
+                "gpu_sku": "NVIDIA-TITAN-RTX",
+                "vram_gib": 24.0,
+            },
+            {
+                "node": "blackwell",
+                "total_gpus": 1,
+                "free_gpus": 1,
+                "gpu_sku": "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition",
+                "vram_gib": 95.6,
+            },
         ],
         now_ts=now_ts,
     )
@@ -176,12 +206,38 @@ def test_v422_hungarian_dispatch_tick_and_version(h) -> None:
     now_ts = datetime.now(UTC).timestamp()
     matches = match_apex_bipartite_batch(
         [
-            {"id": "j1", "team_id": "t1", "gpus": 1, "workload_profile": "llm_fp8", "estimated_minutes": 200.0, "expected_sm_util_pct": 90.0, "submitted_at_ts": now_ts},
-            {"id": "j2", "team_id": "t2", "gpus": 1, "workload_profile": "embedding_eval", "estimated_minutes": 12.0, "expected_sm_util_pct": 25.0, "submitted_at_ts": now_ts},
+            {
+                "id": "j1",
+                "team_id": "t1",
+                "gpus": 1,
+                "workload_profile": "llm_fp8",
+                "estimated_minutes": 200.0,
+                "expected_sm_util_pct": 90.0,
+                "submitted_at_ts": now_ts,
+            },
+            {
+                "id": "j2",
+                "team_id": "t2",
+                "gpus": 1,
+                "workload_profile": "embedding_eval",
+                "estimated_minutes": 12.0,
+                "expected_sm_util_pct": 25.0,
+                "submitted_at_ts": now_ts,
+            },
         ],
         [
-            {"node": "blackwell", "total_gpus": 1, "free_gpus": 1, "gpu_sku": "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition"},
-            {"node": "workstation1", "total_gpus": 1, "free_gpus": 1, "gpu_sku": "NVIDIA-TITAN-RTX"},
+            {
+                "node": "blackwell",
+                "total_gpus": 1,
+                "free_gpus": 1,
+                "gpu_sku": "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition",
+            },
+            {
+                "node": "workstation1",
+                "total_gpus": 1,
+                "free_gpus": 1,
+                "gpu_sku": "NVIDIA-TITAN-RTX",
+            },
         ],
         now_ts=now_ts,
     )

@@ -9,6 +9,7 @@ Endpoints:
   - `GET /api/v1/my/jobs/{job_id}/pod-logs`: 1-click Zero-SSH Pod log fetcher for a user's
     launched Kubernetes `batch/v1 Job` (owner or admin RBAC enforced).
 """
+
 from __future__ import annotations
 
 import csv
@@ -69,7 +70,11 @@ def _alloc_duration_hours(alloc: dict[str, Any], now_dt: datetime) -> float:
         return 0.0
     end = _parse_dt(alloc.get("released_at"))
     if end is None:
-        end = now_dt if str(alloc.get("status", "")).lower() == "active" else st + timedelta(minutes=15)
+        end = (
+            now_dt
+            if str(alloc.get("status", "")).lower() == "active"
+            else st + timedelta(minutes=15)
+        )
     return max(0.01, (end - st).total_seconds() / 3600.0)
 
 
@@ -145,12 +150,18 @@ def register_user_activity_analytics_routes(app, uow_factory, run, token_parser)
             if req_scope == "all":
                 return True
             if req_scope == "team":
-                return str(rec_team or "").strip() == team_id or _owner_matches(rec_owner, owner, uname)
+                return str(rec_team or "").strip() == team_id or _owner_matches(
+                    rec_owner, owner, uname
+                )
             return _owner_matches(rec_owner, owner, uname)
 
         # 1) Scheduler Jobs aggregation (GPU / CPU / RAM / Ephemeral Storage)
         sched_eng = getattr(app.state, "scheduler_engine", None)
-        all_jobs = sched_eng.list_jobs(tid, cluster_id=cid_filter) if (sched_eng is not None and hasattr(sched_eng, "list_jobs")) else []
+        all_jobs = (
+            sched_eng.list_jobs(tid, cluster_id=cid_filter)
+            if (sched_eng is not None and hasattr(sched_eng, "list_jobs"))
+            else []
+        )
         scoped_jobs = [j for j in all_jobs if _in_scope(j.get("owner_id"), j.get("team_id"))]
 
         gpu_hours = 0.0
@@ -159,7 +170,14 @@ def register_user_activity_analytics_routes(app, uow_factory, run, token_parser)
         ephemeral_storage_gib_total = 0.0
         active_job_gpus = 0
         cpu_only_jobs = 0
-        state_counts: dict[str, int] = {"Running": 0, "Queued": 0, "Completed": 0, "Failed": 0, "PausedByPreemption": 0, "Other": 0}
+        state_counts: dict[str, int] = {
+            "Running": 0,
+            "Queued": 0,
+            "Completed": 0,
+            "Failed": 0,
+            "PausedByPreemption": 0,
+            "Other": 0,
+        }
         sku_gpu_hours: dict[str, float] = {}
         cluster_gpu_hours: dict[str, float] = {}
         cluster_jobs: dict[str, int] = {}
@@ -209,7 +227,9 @@ def register_user_activity_analytics_routes(app, uow_factory, run, token_parser)
                     b["spend_microcredits"] += int(round(j_gh * 1200 + j_ch * 15))
 
         # 2) Smart GPU Allocator aggregation
-        alloc_mgr = getattr(app.state, "smart_gpu_allocator_manager", None) or getattr(app.state, "smart_gpu_allocator", None)
+        alloc_mgr = getattr(app.state, "smart_gpu_allocator_manager", None) or getattr(
+            app.state, "smart_gpu_allocator", None
+        )
         all_allocs = (
             alloc_mgr.list_allocations(tenant_id=tid, cluster_id=cid_filter)
             if (alloc_mgr is not None and hasattr(alloc_mgr, "list_allocations"))
@@ -239,10 +259,22 @@ def register_user_activity_analytics_routes(app, uow_factory, run, token_parser)
 
         # 3) Managed Volumes / Storage aggregation
         vol_mgr = getattr(app.state, "volume_manager", None)
-        all_vols = vol_mgr.list_volumes(tid, cluster_id=cid_filter) if (vol_mgr is not None and hasattr(vol_mgr, "list_volumes")) else []
+        all_vols = (
+            vol_mgr.list_volumes(tid, cluster_id=cid_filter)
+            if (vol_mgr is not None and hasattr(vol_mgr, "list_volumes"))
+            else []
+        )
         scoped_vols = [v for v in all_vols if _in_scope(v.get("owner"), v.get("team_id"))]
-        persistent_gib = sum(int(v.get("size_gib") or 0) for v in scoped_vols if v.get("tier") in {"pvc_managed", "pvc_existing"})
-        object_nfs_gib = sum(int(v.get("size_gib") or 0) for v in scoped_vols if v.get("tier") in {"object_s3", "nfs"})
+        persistent_gib = sum(
+            int(v.get("size_gib") or 0)
+            for v in scoped_vols
+            if v.get("tier") in {"pvc_managed", "pvc_existing"}
+        )
+        object_nfs_gib = sum(
+            int(v.get("size_gib") or 0)
+            for v in scoped_vols
+            if v.get("tier") in {"object_s3", "nfs"}
+        )
         snapshot_count = sum(len(v.get("snapshots") or []) for v in scoped_vols)
         tier_gib: dict[str, int] = {}
         for v in scoped_vols:
@@ -253,9 +285,19 @@ def register_user_activity_analytics_routes(app, uow_factory, run, token_parser)
         raw_gr = eff.get("guardrail")
         gr = raw_gr if isinstance(raw_gr, dict) else {}
         gr_mgr = getattr(app.state, "guardrail_profile_manager", None)
-        spent_uc = int(gr_mgr.get_user_monthly_spend(tid, uname)) if (gr_mgr is not None and hasattr(gr_mgr, "get_user_monthly_spend")) else 0
-        budget_cap_uc = int(eff.get("effective_monthly_budget_microcredits") or gr.get("monthly_budget_microcredits") or 0)
-        budget_pct = round(min(100.0, (spent_uc / budget_cap_uc) * 100.0), 1) if budget_cap_uc > 0 else 0.0
+        spent_uc = (
+            int(gr_mgr.get_user_monthly_spend(tid, uname))
+            if (gr_mgr is not None and hasattr(gr_mgr, "get_user_monthly_spend"))
+            else 0
+        )
+        budget_cap_uc = int(
+            eff.get("effective_monthly_budget_microcredits")
+            or gr.get("monthly_budget_microcredits")
+            or 0
+        )
+        budget_pct = (
+            round(min(100.0, (spent_uc / budget_cap_uc) * 100.0), 1) if budget_cap_uc > 0 else 0.0
+        )
 
         max_persist_gib = int(gr.get("max_persistent_storage_gib") or 0)
         max_team_persist_gib = int(gr.get("max_team_persistent_storage_gib") or 0)
@@ -332,13 +374,19 @@ def register_user_activity_analytics_routes(app, uow_factory, run, token_parser)
         total_jobs = len(scoped_jobs)
         terminal_ok = state_counts["Completed"]
         terminal_all = state_counts["Completed"] + state_counts["Failed"]
-        success_rate_pct = round((terminal_ok / terminal_all) * 100.0, 1) if terminal_all > 0 else 100.0
+        success_rate_pct = (
+            round((terminal_ok / terminal_all) * 100.0, 1) if terminal_all > 0 else 100.0
+        )
 
         return JSONResponse(
             {
                 "scope": req_scope,
                 "is_admin": is_admin,
-                "user": {"username": uname, "team_id": team_id, "role": eff.get("role") or ("PlatformSuperAdmin" if is_admin else "Researcher")},
+                "user": {
+                    "username": uname,
+                    "team_id": team_id,
+                    "role": eff.get("role") or ("PlatformSuperAdmin" if is_admin else "Researcher"),
+                },
                 "window_days": days,
                 "kpis": {
                     "gpu_hours": round(gpu_hours, 2),
@@ -364,7 +412,8 @@ def register_user_activity_analytics_routes(app, uow_factory, run, token_parser)
                 },
                 "guardrail": {
                     "id": gr.get("id") or ("admin-unrestricted" if is_admin else "default"),
-                    "name": gr.get("name") or ("PlatformSuperAdmin (Unrestricted)" if is_admin else "Standard"),
+                    "name": gr.get("name")
+                    or ("PlatformSuperAdmin (Unrestricted)" if is_admin else "Standard"),
                     "badge": gr.get("badge") or ("👑 Admin" if is_admin else "🛡️ Standard"),
                     "max_gpus_per_job": max_gpus_job,
                     "max_concurrent_gpus": max_concurrent_gpus,
@@ -372,7 +421,9 @@ def register_user_activity_analytics_routes(app, uow_factory, run, token_parser)
                     "max_team_persistent_storage_gib": max_team_persist_gib,
                     "max_ephemeral_storage_gib": max_ephemeral_gib,
                     "allowed_skus": list(eff.get("allowed_skus") or gr.get("allowed_skus") or []),
-                    "allowed_clusters": list(eff.get("allowed_clusters") or gr.get("allowed_clusters") or []),
+                    "allowed_clusters": list(
+                        eff.get("allowed_clusters") or gr.get("allowed_clusters") or []
+                    ),
                     "blocked_mcp_tools": list(gr.get("blocked_mcp_tools") or []),
                 },
                 "team_quota": {
@@ -385,10 +436,25 @@ def register_user_activity_analytics_routes(app, uow_factory, run, token_parser)
                 },
                 "daily_series": daily_series,
                 "breakdowns": {
-                    "by_gpu_sku": [{"label": k, "value": round(v, 2)} for k, v in sorted(sku_gpu_hours.items(), key=lambda kv: -kv[1])],
-                    "by_cluster": [{"label": k, "gpu_hours": round(cluster_gpu_hours.get(k, 0.0), 2), "jobs": cluster_jobs.get(k, 0)} for k in sorted(set(cluster_gpu_hours) | set(cluster_jobs))],
-                    "by_storage_tier": [{"label": k, "value": v} for k, v in sorted(tier_gib.items(), key=lambda kv: -kv[1])],
-                    "by_job_state": [{"label": k, "value": v} for k, v in state_counts.items() if v > 0],
+                    "by_gpu_sku": [
+                        {"label": k, "value": round(v, 2)}
+                        for k, v in sorted(sku_gpu_hours.items(), key=lambda kv: -kv[1])
+                    ],
+                    "by_cluster": [
+                        {
+                            "label": k,
+                            "gpu_hours": round(cluster_gpu_hours.get(k, 0.0), 2),
+                            "jobs": cluster_jobs.get(k, 0),
+                        }
+                        for k in sorted(set(cluster_gpu_hours) | set(cluster_jobs))
+                    ],
+                    "by_storage_tier": [
+                        {"label": k, "value": v}
+                        for k, v in sorted(tier_gib.items(), key=lambda kv: -kv[1])
+                    ],
+                    "by_job_state": [
+                        {"label": k, "value": v} for k, v in state_counts.items() if v > 0
+                    ],
                 },
                 "notifications": notifications[:12],
                 "generated_at": now_dt.isoformat(),
@@ -425,7 +491,9 @@ def register_user_activity_analytics_routes(app, uow_factory, run, token_parser)
             if req_scope == "all":
                 return True
             if req_scope == "team":
-                return str(rec_team or "").strip() == team_id or _owner_matches(rec_owner, owner, uname)
+                return str(rec_team or "").strip() == team_id or _owner_matches(
+                    rec_owner, owner, uname
+                )
             return _owner_matches(rec_owner, owner, uname)
 
         k_filter = (kind or "all").strip().lower()
@@ -435,7 +503,11 @@ def register_user_activity_analytics_routes(app, uow_factory, run, token_parser)
 
         if k_filter in {"all", "jobs"}:
             sched_eng = getattr(app.state, "scheduler_engine", None)
-            for j in (sched_eng.list_jobs(tid) if (sched_eng is not None and hasattr(sched_eng, "list_jobs")) else []):
+            for j in (
+                sched_eng.list_jobs(tid)
+                if (sched_eng is not None and hasattr(sched_eng, "list_jobs"))
+                else []
+            ):
                 if not _in_scope(j.get("owner_id"), j.get("team_id")):
                     continue
                 sub_dt = _parse_dt(j.get("submitted_at_ts") or j.get("created_at"))
@@ -466,7 +538,11 @@ def register_user_activity_analytics_routes(app, uow_factory, run, token_parser)
 
         if k_filter in {"all", "allocations"}:
             alloc_mgr = getattr(app.state, "smart_gpu_allocator", None)
-            for a in (alloc_mgr.list_allocations(tenant_id=tid) if (alloc_mgr is not None and hasattr(alloc_mgr, "list_allocations")) else []):
+            for a in (
+                alloc_mgr.list_allocations(tenant_id=tid)
+                if (alloc_mgr is not None and hasattr(alloc_mgr, "list_allocations"))
+                else []
+            ):
                 if not _in_scope(a.get("owner"), a.get("team")):
                     continue
                 items.append(
@@ -484,7 +560,9 @@ def register_user_activity_analytics_routes(app, uow_factory, run, token_parser)
                         "memory_gib": 0.0,
                         "storage_gib": float(a.get("required_storage_gib") or 0.0),
                         "gpu_sku": str(a.get("gpu_sku") or ""),
-                        "duration_min": round(_alloc_duration_hours(a, datetime.now(UTC)) * 60.0, 1),
+                        "duration_min": round(
+                            _alloc_duration_hours(a, datetime.now(UTC)) * 60.0, 1
+                        ),
                         "image": None,
                         "has_k8s_job": False,
                         "k8s_job_ref": None,
@@ -494,7 +572,11 @@ def register_user_activity_analytics_routes(app, uow_factory, run, token_parser)
 
         if k_filter in {"all", "volumes"}:
             vol_mgr = getattr(app.state, "volume_manager", None)
-            for v in (vol_mgr.list_volumes(tid) if (vol_mgr is not None and hasattr(vol_mgr, "list_volumes")) else []):
+            for v in (
+                vol_mgr.list_volumes(tid)
+                if (vol_mgr is not None and hasattr(vol_mgr, "list_volumes"))
+                else []
+            ):
                 if not _in_scope(v.get("owner"), v.get("team_id")):
                     continue
                 items.append(
@@ -524,7 +606,8 @@ def register_user_activity_analytics_routes(app, uow_factory, run, token_parser)
             items = [
                 it
                 for it in items
-                if q_low in f"{it['id']} {it['kind']} {it['title']} {it['owner']} {it['cluster_id']} {it['status']} {it['gpu_sku']} {it['detail']}".lower()
+                if q_low
+                in f"{it['id']} {it['kind']} {it['title']} {it['owner']} {it['cluster_id']} {it['status']} {it['gpu_sku']} {it['detail']}".lower()
             ]
         items.sort(key=lambda x: str(x.get("timestamp") or ""), reverse=True)
         items = items[:limit]
@@ -532,13 +615,49 @@ def register_user_activity_analytics_routes(app, uow_factory, run, token_parser)
         if fmt.strip().lower() == "csv":
             buf = io.StringIO()
             w = csv.writer(buf)
-            w.writerow(["timestamp", "kind", "id", "title", "owner", "team_id", "cluster_id", "status", "gpus", "cpus", "memory_gib", "storage_gib", "duration_min", "detail"])
+            w.writerow(
+                [
+                    "timestamp",
+                    "kind",
+                    "id",
+                    "title",
+                    "owner",
+                    "team_id",
+                    "cluster_id",
+                    "status",
+                    "gpus",
+                    "cpus",
+                    "memory_gib",
+                    "storage_gib",
+                    "duration_min",
+                    "detail",
+                ]
+            )
             for it in items:
-                w.writerow([it["timestamp"], it["kind"], it["id"], it["title"], it["owner"], it["team_id"], it["cluster_id"], it["status"], it["gpus"], it["cpus"], it["memory_gib"], it["storage_gib"], it["duration_min"], it["detail"]])
+                w.writerow(
+                    [
+                        it["timestamp"],
+                        it["kind"],
+                        it["id"],
+                        it["title"],
+                        it["owner"],
+                        it["team_id"],
+                        it["cluster_id"],
+                        it["status"],
+                        it["gpus"],
+                        it["cpus"],
+                        it["memory_gib"],
+                        it["storage_gib"],
+                        it["duration_min"],
+                        it["detail"],
+                    ]
+                )
             return PlainTextResponse(
                 buf.getvalue(),
                 media_type="text/csv; charset=utf-8",
-                headers={"Content-Disposition": 'attachment; filename="kube-gpu-cloud-activity.csv"'},
+                headers={
+                    "Content-Disposition": 'attachment; filename="kube-gpu-cloud-activity.csv"'
+                },
             )
 
         return JSONResponse({"scope": req_scope, "count": len(items), "items": items})
@@ -559,12 +678,23 @@ def register_user_activity_analytics_routes(app, uow_factory, run, token_parser)
         )
         ctx = _resolve_actor_context(tid, owner)
         sched_eng = getattr(app.state, "scheduler_engine", None)
-        job = sched_eng.get_job(job_id, tenant_id=tid) if (sched_eng is not None and hasattr(sched_eng, "get_job")) else None
+        job = (
+            sched_eng.get_job(job_id, tenant_id=tid)
+            if (sched_eng is not None and hasattr(sched_eng, "get_job"))
+            else None
+        )
         if job is None:
-            return JSONResponse({"error": {"code": "NotFound", "message": "Job not found"}}, status_code=404)
+            return JSONResponse(
+                {"error": {"code": "NotFound", "message": "Job not found"}}, status_code=404
+            )
         if not ctx["is_admin"] and not _owner_matches(job.get("owner_id"), owner, ctx["username"]):
             return JSONResponse(
-                {"error": {"code": "Forbidden", "message": "You can only inspect logs for your own jobs."}},
+                {
+                    "error": {
+                        "code": "Forbidden",
+                        "message": "You can only inspect logs for your own jobs.",
+                    }
+                },
                 status_code=403,
             )
 
@@ -594,11 +724,20 @@ def register_user_activity_analytics_routes(app, uow_factory, run, token_parser)
         reg = getattr(app.state, "cluster_registry", None)
         if reg is None or not hasattr(reg, "k8s_request"):
             return JSONResponse(
-                {"job_id": job_id, "source": "unavailable", "pod_name": None, "namespace": ns, "cluster_id": cid, "logs": "[warn] Cluster connector unavailable."},
+                {
+                    "job_id": job_id,
+                    "source": "unavailable",
+                    "pod_name": None,
+                    "namespace": ns,
+                    "cluster_id": cid,
+                    "logs": "[warn] Cluster connector unavailable.",
+                },
             )
         try:
             lsel = urllib.parse.quote(f"job-name={kname}", safe="")
-            sc_p, pods_body = reg.k8s_request(tid, cid, "GET", f"/api/v1/namespaces/{ns}/pods?labelSelector={lsel}", None)
+            sc_p, pods_body = reg.k8s_request(
+                tid, cid, "GET", f"/api/v1/namespaces/{ns}/pods?labelSelector={lsel}", None
+            )
             pod_items = (pods_body.get("items") or []) if sc_p == 200 else []
             if not pod_items:
                 return JSONResponse(
@@ -619,7 +758,11 @@ def register_user_activity_analytics_routes(app, uow_factory, run, token_parser)
                 f"/api/v1/namespaces/{ns}/pods/{urllib.parse.quote(pod_name, safe='')}/log?tailLines={tail_lines}&timestamps=true",
                 None,
             )
-            log_text = str(log_body.get("raw") or log_body.get("message") or "") if isinstance(log_body, dict) else str(log_body)
+            log_text = (
+                str(log_body.get("raw") or log_body.get("message") or "")
+                if isinstance(log_body, dict)
+                else str(log_body)
+            )
             return JSONResponse(
                 {
                     "job_id": job_id,

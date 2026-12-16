@@ -1,4 +1,5 @@
 """v4.32.0 Tests: OpenRouter-Style Fancy UI, Interactive SVG Charts & Self-Service User Usage / Unified Log Center."""
+
 from __future__ import annotations
 
 import json
@@ -11,12 +12,21 @@ from gpu_platform.transport.api import create_app
 def test_v432_user_usage_analytics_activity_log_pod_logs_mcp_and_ui(h) -> None:
     """E2E verification of /api/v1/my/usage-summary, /api/v1/my/activity-log (JSON+CSV), /pod-logs RBAC, MCP & UI."""
     init_platform_extensions(h.dsn)
-    app = create_app(h.service, h.db.run, "test-secret-v432-openrouter-ui-32chars!", profile="local")
+    app = create_app(
+        h.service, h.db.run, "test-secret-v432-openrouter-ui-32chars!", profile="local"
+    )
     client = TestClient(app)
 
     assert client.get("/version").json()["version"] == "4.36.0"
     ui_html = client.get("/ui").text
-    for marker in ("page-activity", "actMainChartSvg", "actDonutSvg", "actTermBody", "notifBellBtn", "--grad-accent"):
+    for marker in (
+        "page-activity",
+        "actMainChartSvg",
+        "actDonutSvg",
+        "actTermBody",
+        "notifBellBtn",
+        "--grad-accent",
+    ):
         assert marker in ui_html, f"Missing v4.32.0 UI marker: {marker}"
 
     # Bootstrap admin & create 2 researchers (alice & bob)
@@ -57,7 +67,9 @@ def test_v432_user_usage_analytics_activity_log_pod_logs_mcp_and_ui(h) -> None:
             },
         )
         assert ru.status_code in (200, 201), ru.text
-        rl = client.post("/api/v1/auth/login", json={"username": uname, "password": "UserPassword123!"})
+        rl = client.post(
+            "/api/v1/auth/login", json={"username": uname, "password": "UserPassword123!"}
+        )
         assert rl.status_code == 200, rl.text
         return {"Authorization": f"Bearer {rl.json()['access_token']}"}
 
@@ -75,18 +87,37 @@ def test_v432_user_usage_analytics_activity_log_pod_logs_mcp_and_ui(h) -> None:
     r_j1 = client.post(
         "/api/v1/scheduler/jobs",
         headers=alice_hdr,
-        json={"name": "alice-llm-train", "team_id": "nlp-core", "gpus": 2, "cpus": 8, "memory_gib": 32, "storage_gib": 40, "estimated_minutes": 120},
+        json={
+            "name": "alice-llm-train",
+            "team_id": "nlp-core",
+            "gpus": 2,
+            "cpus": 8,
+            "memory_gib": 32,
+            "storage_gib": 40,
+            "estimated_minutes": 120,
+        },
     )
     assert r_j1.status_code in (200, 201), r_j1.text
     alice_job_id = r_j1.json()["id"]
     # Complete job so GPU/CPU/RAM hours accumulate cleanly
-    r_c = client.post(f"/api/v1/scheduler/jobs/{alice_job_id}/complete", headers=admin_hdr, json={"actual_minutes": 60})
+    r_c = client.post(
+        f"/api/v1/scheduler/jobs/{alice_job_id}/complete",
+        headers=admin_hdr,
+        json={"actual_minutes": 60},
+    )
     assert r_c.status_code == 200, r_c.text
 
     r_j2 = client.post(
         "/api/v1/scheduler/jobs",
         headers=alice_hdr,
-        json={"name": "alice-cpu-etl", "team_id": "nlp-core", "gpus": 0, "cpus": 4, "memory_gib": 16, "estimated_minutes": 30},
+        json={
+            "name": "alice-cpu-etl",
+            "team_id": "nlp-core",
+            "gpus": 0,
+            "cpus": 4,
+            "memory_gib": 16,
+            "estimated_minutes": 30,
+        },
     )
     assert r_j2.status_code in (200, 201), r_j2.text
 

@@ -192,7 +192,10 @@ def test_ui_browser_oidc_sso_config_and_dynamic_csp(h, monkeypatch):
     }
     r_ui = h.client.get("/ui")
     assert r_ui.status_code == 200
-    assert "connect-src 'self' https://idp.example.com;" in r_ui.headers["content-security-policy"]
+    assert (
+        "connect-src 'self' ws: wss: https://idp.example.com;"
+        in r_ui.headers["content-security-policy"]
+    )
     assert "oidcLoginBtn" in r_ui.text
     assert "loadAuditBtn" in r_ui.text
 

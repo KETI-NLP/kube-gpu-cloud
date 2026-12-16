@@ -38058,6 +38058,74 @@
         },
         "summary": "Settlement Receipt"
       }
+    },
+    "/mcp": {
+      "post": {
+        "description": "MCP Streamable HTTP JSON-RPC 2.0 endpoint authenticated by user Bearer token or Scoped API Key.",
+        "operationId": "mcp_streamable_http_endpoint_mcp_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Mcp Streamable Http Endpoint",
+        "tags": [
+          "mcp"
+        ]
+      }
+    },
+    "/mcp/info": {
+      "get": {
+        "description": "Public discovery metadata for AI Agents & MCP clients (zero secrets).",
+        "operationId": "mcp_discovery_info_mcp_info_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Mcp Discovery Info",
+        "tags": [
+          "mcp"
+        ]
+      }
     }
   }
 }

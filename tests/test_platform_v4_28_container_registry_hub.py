@@ -3,6 +3,7 @@
 multi-cluster K8s imagePullSecrets upsert, one-click In-Cluster OCI Registry + Pull-Through Cache,
 dynamic image policy integration, scheduler imagePullSecrets injection, MCP tools & UI).
 """
+
 from __future__ import annotations
 
 import base64
@@ -77,7 +78,9 @@ def test_v428_cloud_registries_ecr_gar_pull_secret_sync_and_in_cluster_provision
     )
     assert s1["action"] == "created"
     assert s1["token_expires_at"] == "2026-12-15T23:00:00+00:00"
-    sec_obj = k8s_objects[("cls-bw", f"/api/v1/namespaces/ml-train/secrets/{ecr['pull_secret_name']}")]
+    sec_obj = k8s_objects[
+        ("cls-bw", f"/api/v1/namespaces/ml-train/secrets/{ecr['pull_secret_name']}")
+    ]
     assert sec_obj["type"] == "kubernetes.io/dockerconfigjson"
     dcfg = json.loads(base64.b64decode(sec_obj["data"][".dockerconfigjson"]).decode())
     assert dcfg["auths"][ecr["endpoint"]]["password"] == "ecr-ephemeral-token-12h"
@@ -88,7 +91,13 @@ def test_v428_cloud_registries_ecr_gar_pull_secret_sync_and_in_cluster_provision
     assert s2["action"] == "updated"
 
     # 2) Register GCP Artifact Registry with Service Account JSON
-    sa_json = json.dumps({"type": "service_account", "client_email": "ml-bot@my-proj.iam.gserviceaccount.com", "private_key": "FAKE"})
+    sa_json = json.dumps(
+        {
+            "type": "service_account",
+            "client_email": "ml-bot@my-proj.iam.gserviceaccount.com",
+            "private_key": "FAKE",
+        }
+    )
     gar = crm.register_registry(
         tenant_id="t1",
         owner="admin",
@@ -101,7 +110,9 @@ def test_v428_cloud_registries_ecr_gar_pull_secret_sync_and_in_cluster_provision
     s_gar = crm.sync_pull_secret_to_cluster(
         tenant_id="t1", registry_id=gar["id"], cluster_id="cls-local", namespace="default"
     )
-    gar_sec = k8s_objects[("cls-local", f"/api/v1/namespaces/default/secrets/{gar['pull_secret_name']}")]
+    gar_sec = k8s_objects[
+        ("cls-local", f"/api/v1/namespaces/default/secrets/{gar['pull_secret_name']}")
+    ]
     gar_cfg = json.loads(base64.b64decode(gar_sec["data"][".dockerconfigjson"]).decode())
     assert gar_cfg["auths"]["asia-northeast3-docker.pkg.dev"]["username"] == "_json_key"
     assert s_gar["action"] == "created"
@@ -165,7 +176,12 @@ def test_v428_dynamic_image_policy_scheduler_injection_mcp_and_ui(h) -> None:
         r = client.post(
             "/mcp",
             headers=hdr,
-            json={"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": tool, "arguments": args}},
+            json={
+                "jsonrpc": "2.0",
+                "id": 1,
+                "method": "tools/call",
+                "params": {"name": tool, "arguments": args},
+            },
         )
         assert r.status_code == 200, r.text
         res = r.json()["result"]
@@ -187,13 +203,21 @@ def test_v428_dynamic_image_policy_scheduler_injection_mcp_and_ui(h) -> None:
 
     reg_ic = _mcp(
         "gpu_provision_in_cluster_registry",
-        {"name": "edge-zot", "engine": "zot", "size_gib": 100, "node_port": 31560, "provision_k8s": False},
+        {
+            "name": "edge-zot",
+            "engine": "zot",
+            "size_gib": 100,
+            "node_port": 31560,
+            "provision_k8s": False,
+        },
     )
     assert reg_ic["provider"] == "in_cluster"
     assert reg_ic["endpoint"] == "127.0.0.1:31560"
 
     # Dynamic image policy now ALLOWS the AWS ECR image AND returns its pull secret!
-    r_pol = client.post("/api/v1/security/image-policy/evaluate", headers=hdr, json={"image": ecr_img})
+    r_pol = client.post(
+        "/api/v1/security/image-policy/evaluate", headers=hdr, json={"image": ecr_img}
+    )
     assert r_pol.status_code == 200, r_pol.text
     pol = r_pol.json()
     assert pol["allowed"] is True
@@ -203,7 +227,11 @@ def test_v428_dynamic_image_policy_scheduler_injection_mcp_and_ui(h) -> None:
     r_lat = client.post(
         "/api/v1/scheduler/jobs",
         headers=hdr,
-        json={"name": "latest-bad", "gpus": 1, "image": "123456789012.dkr.ecr.ap-northeast-2.amazonaws.com/ml/trainer:latest"},
+        json={
+            "name": "latest-bad",
+            "gpus": 1,
+            "image": "123456789012.dkr.ecr.ap-northeast-2.amazonaws.com/ml/trainer:latest",
+        },
     )
     assert r_lat.status_code == 422
     assert "MutableLatestTagForbidden" in r_lat.json()["error"]["violations"]

@@ -117,13 +117,18 @@ class GuardrailProfileManager:
                         "updated_at": now,
                     }
                     self._store.put(
-                        _NS_GUARDRAILS, self._gkey(tenant_id, preset["id"]), rec, tenant_id=tenant_id
+                        _NS_GUARDRAILS,
+                        self._gkey(tenant_id, preset["id"]),
+                        rec,
+                        tenant_id=tenant_id,
                     )
 
     def list_profiles(self, tenant_id: str) -> list[dict[str, Any]]:
         self.ensure_presets(tenant_id)
         rows = self._store.list(_NS_GUARDRAILS, tenant_id=tenant_id)
-        return sorted(rows, key=lambda r: (not bool(r.get("is_preset")), str(r.get("name", "")).lower()))
+        return sorted(
+            rows, key=lambda r: (not bool(r.get("is_preset")), str(r.get("name", "")).lower())
+        )
 
     def get_profile(self, tenant_id: str, profile_id: str) -> dict[str, Any] | None:
         self.ensure_presets(tenant_id)
@@ -229,7 +234,9 @@ class GuardrailProfileManager:
                         "display_name": tid_name,
                         "description": "",
                         "default_guardrail_id": "gr-standard-researcher",
-                        "monthly_budget_microcredits": int(cap.get("monthly_limit_microcredits", 0)),
+                        "monthly_budget_microcredits": int(
+                            cap.get("monthly_limit_microcredits", 0)
+                        ),
                         "spent_microcredits": int(cap.get("spent_microcredits", 0)),
                         "exceed_action": str(cap.get("exceed_action", "block")),
                         "created_at": cap.get("updated_at") or _now_iso(),
@@ -319,7 +326,8 @@ class GuardrailProfileManager:
                 "tenant_id": tenant_id,
                 "display_name": (display_name or "").strip() or clean_tid,
                 "description": (description or "").strip(),
-                "default_guardrail_id": (default_guardrail_id or "").strip() or "gr-standard-researcher",
+                "default_guardrail_id": (default_guardrail_id or "").strip()
+                or "gr-standard-researcher",
                 "monthly_budget_microcredits": lim,
                 "max_concurrent_gpus": max_conc,
                 "spent_microcredits": int(prev.get("spent_microcredits", 0)) if prev else 0,
@@ -327,8 +335,14 @@ class GuardrailProfileManager:
                 "created_at": str(prev.get("created_at", now)) if prev else now,
                 "updated_at": now,
             }
-            self._store.put(_NS_TEAMS_GOV, self._tkey(tenant_id, clean_tid), rec, tenant_id=tenant_id)
-        if team_budget_cap_manager is not None and lim > 0 and hasattr(team_budget_cap_manager, "set_cap"):
+            self._store.put(
+                _NS_TEAMS_GOV, self._tkey(tenant_id, clean_tid), rec, tenant_id=tenant_id
+            )
+        if (
+            team_budget_cap_manager is not None
+            and lim > 0
+            and hasattr(team_budget_cap_manager, "set_cap")
+        ):
             try:
                 team_budget_cap_manager.set_cap(
                     tenant_id=tenant_id,
@@ -375,11 +389,7 @@ class GuardrailProfileManager:
         guardrail_id = (
             str(user_rec.get("guardrail_id") or "").strip()
             if user_rec and user_rec.get("guardrail_id")
-            else (
-                str(team_rec.get("default_guardrail_id") or "").strip()
-                if team_rec
-                else ""
-            )
+            else (str(team_rec.get("default_guardrail_id") or "").strip() if team_rec else "")
         )
         profile = self.get_profile(tenant_id, guardrail_id) if guardrail_id else None
         personal_budget = int(user_rec.get("monthly_budget_microcredits", 0)) if user_rec else 0
@@ -390,8 +400,12 @@ class GuardrailProfileManager:
         if team_budget_cap_manager is not None and hasattr(team_budget_cap_manager, "list_caps"):
             for cap in team_budget_cap_manager.list_caps(tenant_id):
                 if cap.get("team_id") == team_id:
-                    team_budget_limit = max(team_budget_limit, int(cap.get("monthly_limit_microcredits", 0)))
-                    team_budget_spent = max(team_budget_spent, int(cap.get("spent_microcredits", 0)))
+                    team_budget_limit = max(
+                        team_budget_limit, int(cap.get("monthly_limit_microcredits", 0))
+                    )
+                    team_budget_spent = max(
+                        team_budget_spent, int(cap.get("spent_microcredits", 0))
+                    )
 
         user_clusters = list(user_rec.get("allowed_clusters") or []) if user_rec else []
         user_cluster_roles = dict(user_rec.get("cluster_roles") or {}) if user_rec else {}
@@ -412,8 +426,12 @@ class GuardrailProfileManager:
             "personal_spent_microcredits": personal_spent,
             "team_budget_microcredits": team_budget_limit,
             "team_spent_microcredits": team_budget_spent,
-            "team_max_concurrent_gpus": int(team_rec.get("max_concurrent_gpus", 0)) if team_rec else 0,
-            "team_exceed_action": str(team_rec.get("exceed_action", "block")) if team_rec else "block",
+            "team_max_concurrent_gpus": int(team_rec.get("max_concurrent_gpus", 0))
+            if team_rec
+            else 0,
+            "team_exceed_action": str(team_rec.get("exceed_action", "block"))
+            if team_rec
+            else "block",
         }
 
     def check_cluster_access(
@@ -606,12 +624,15 @@ class GuardrailProfileManager:
         username = owner_id[5:] if owner_id.startswith("user:") else owner_id
         owner_aliases = {owner_id, username, f"user:{username}"}
         total = 0
-        if smart_allocator_manager is not None and hasattr(smart_allocator_manager, "list_allocations"):
+        if smart_allocator_manager is not None and hasattr(
+            smart_allocator_manager, "list_allocations"
+        ):
             try:
                 for alloc in smart_allocator_manager.list_allocations(tenant_id):
-                    if str(alloc.get("status") or "") in {"Active", "Allocated"} and str(
-                        alloc.get("owner") or ""
-                    ) in owner_aliases:
+                    if (
+                        str(alloc.get("status") or "") in {"Active", "Allocated"}
+                        and str(alloc.get("owner") or "") in owner_aliases
+                    ):
                         total += max(1, int(alloc.get("gpu_count", 1)))
             except Exception:
                 pass
@@ -652,7 +673,9 @@ class GuardrailProfileManager:
             except Exception:
                 pass
         total = 0
-        if smart_allocator_manager is not None and hasattr(smart_allocator_manager, "list_allocations"):
+        if smart_allocator_manager is not None and hasattr(
+            smart_allocator_manager, "list_allocations"
+        ):
             try:
                 for alloc in smart_allocator_manager.list_allocations(tenant_id):
                     if str(alloc.get("status") or "") not in {"Active", "Allocated"}:
@@ -666,7 +689,12 @@ class GuardrailProfileManager:
         if scheduling_policy_engine is not None and hasattr(scheduling_policy_engine, "list_jobs"):
             try:
                 for job in scheduling_policy_engine.list_jobs(tenant_id):
-                    if str(job.get("state") or "") not in {"Queued", "Running", "PendingApproval", "PausedByPreemption"}:
+                    if str(job.get("state") or "") not in {
+                        "Queued",
+                        "Running",
+                        "PendingApproval",
+                        "PausedByPreemption",
+                    }:
                         continue
                     j_gpus = int(job.get("gpus", 0) or 0)
                     if j_gpus <= 0:
@@ -777,7 +805,9 @@ class GuardrailProfileManager:
                         f"(allowed: {', '.join(allowed_skus)})."
                     ),
                 }
-            if duration_hours is not None and float(duration_hours) > float(gr.get("max_duration_hours", 9999)):
+            if duration_hours is not None and float(duration_hours) > float(
+                gr.get("max_duration_hours", 9999)
+            ):
                 return False, {
                     "code": "GuardrailViolation",
                     "status_code": 403,
@@ -789,7 +819,9 @@ class GuardrailProfileManager:
                         f"of {gr['max_duration_hours']}h."
                     ),
                 }
-            if priority_tier == "urgent" and not bool(gr.get("allow_urgent_expedite", False)):
+            if priority_tier in {"urgent", "emergency"} and not bool(
+                gr.get("allow_urgent_expedite", False)
+            ):
                 return False, {
                     "code": "GuardrailViolation",
                     "status_code": 403,
@@ -799,7 +831,11 @@ class GuardrailProfileManager:
                     "message": f"Urgent priority is not enabled under Guardrail '{gr['name']}'.",
                 }
             max_ephem_gib = float(gr.get("max_ephemeral_storage_gib") or 0)
-            if storage_gib is not None and max_ephem_gib > 0.0 and float(storage_gib) > max_ephem_gib:
+            if (
+                storage_gib is not None
+                and max_ephem_gib > 0.0
+                and float(storage_gib) > max_ephem_gib
+            ):
                 return False, {
                     "code": "StorageQuotaExceeded",
                     "status_code": 403,
@@ -819,7 +855,10 @@ class GuardrailProfileManager:
             personal_lim = int(gr.get("monthly_budget_microcredits") or 0)
         personal_spent = int(eff.get("personal_spent_microcredits") or 0)
         if personal_lim > 0 and (
-            (estimated_microcredits > 0 and (personal_spent + int(estimated_microcredits)) > personal_lim)
+            (
+                estimated_microcredits > 0
+                and (personal_spent + int(estimated_microcredits)) > personal_lim
+            )
             or (gpus is not None and personal_spent >= personal_lim)
         ):
             return False, {
@@ -963,7 +1002,9 @@ def register_guardrail_profile_routes(
                     else body.get("allow_expedite", False)
                 ),
                 max_persistent_storage_gib=int(body.get("max_persistent_storage_gib") or 0),
-                max_team_persistent_storage_gib=int(body.get("max_team_persistent_storage_gib") or 0),
+                max_team_persistent_storage_gib=int(
+                    body.get("max_team_persistent_storage_gib") or 0
+                ),
                 max_ephemeral_storage_gib=int(body.get("max_ephemeral_storage_gib") or 0),
             )
         except (ValueError, TypeError) as exc:
@@ -1007,7 +1048,9 @@ def register_guardrail_profile_routes(
                     else body.get("allow_expedite", False)
                 ),
                 max_persistent_storage_gib=int(body.get("max_persistent_storage_gib") or 0),
-                max_team_persistent_storage_gib=int(body.get("max_team_persistent_storage_gib") or 0),
+                max_team_persistent_storage_gib=int(
+                    body.get("max_team_persistent_storage_gib") or 0
+                ),
                 max_ephemeral_storage_gib=int(body.get("max_ephemeral_storage_gib") or 0),
             )
         except (ValueError, TypeError) as exc:
@@ -1074,11 +1117,15 @@ def register_guardrail_profile_routes(
         )
         try:
             body = await request.json()
-            raw_action = str(
-                body.get("exceed_action")
-                if body.get("exceed_action") is not None
-                else body.get("overage_policy", "block")
-            ).strip().lower()
+            raw_action = (
+                str(
+                    body.get("exceed_action")
+                    if body.get("exceed_action") is not None
+                    else body.get("overage_policy", "block")
+                )
+                .strip()
+                .lower()
+            )
             if raw_action == "downgrade_spot":
                 raw_action = "downgrade_to_spot"
             rec = mgr.upsert_team(
@@ -1086,7 +1133,9 @@ def register_guardrail_profile_routes(
                 team_id=str(body.get("team_id", "")),
                 display_name=str(body.get("display_name", "")),
                 description=str(body.get("description", "")),
-                default_guardrail_id=str(body.get("default_guardrail_id", "gr-standard-researcher")),
+                default_guardrail_id=str(
+                    body.get("default_guardrail_id", "gr-standard-researcher")
+                ),
                 monthly_budget_microcredits=int(body.get("monthly_budget_microcredits", 250000)),
                 max_concurrent_gpus=int(body.get("max_concurrent_gpus", 0)),
                 exceed_action=raw_action,

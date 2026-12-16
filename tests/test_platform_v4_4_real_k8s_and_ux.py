@@ -66,9 +66,7 @@ def test_v44_k8s_cpu_and_dcgm_parsers():
 
 def test_v44_real_heterogeneous_cluster_and_ux_markers(h):
     init_platform_extensions(h.dsn)
-    app = create_app(
-        h.service, h.db.run, "v44-real-k8s-ux-cursor-secret-32bytes", profile="local"
-    )
+    app = create_app(h.service, h.db.run, "v44-real-k8s-ux-cursor-secret-32bytes", profile="local")
     client = TestClient(app)
 
     assert client.get("/version").json()["version"].startswith("4.")

@@ -323,9 +323,7 @@ def register_calendar_reservation_routes(
                 if cluster_id.strip() in {"in-cluster", "in-cluster-local", "kube-gpu-cloud"}
                 else cluster_id.strip()
             )
-            items = [
-                r for r in items if str(r.get("cluster_id") or "in-cluster-local") == norm
-            ]
+            items = [r for r in items if str(r.get("cluster_id") or "in-cluster-local") == norm]
         return JSONResponse(
             {
                 "items": items,

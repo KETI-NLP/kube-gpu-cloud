@@ -114,7 +114,13 @@ def test_v421_gang_antifrag_speculative_defer_and_las_noise_resilience() -> None
         },
     ]
     nodes_gang = [
-        {"node": "dgx-v1", "total_gpus": 8, "free_gpus": 2, "gpu_sku": "Tesla-V100-SXM2-32GB", "nvlink_enabled": True},
+        {
+            "node": "dgx-v1",
+            "total_gpus": 8,
+            "free_gpus": 2,
+            "gpu_sku": "Tesla-V100-SXM2-32GB",
+            "nvlink_enabled": True,
+        },
         {"node": "workstation1", "total_gpus": 1, "free_gpus": 1, "gpu_sku": "NVIDIA-TITAN-RTX"},
     ]
     matches = match_apex_bipartite_batch(gang_jobs, nodes_gang, now_ts=now_ts)
@@ -146,8 +152,12 @@ def test_v421_gang_antifrag_speculative_defer_and_las_noise_resilience() -> None
         },
         {"node": "workstation1", "total_gpus": 1, "free_gpus": 1, "gpu_sku": "NVIDIA-TITAN-RTX"},
     ]
-    deferred_matches = match_apex_bipartite_batch(defer_jobs, nodes_defer, now_ts=now_ts, enable_speculative_defer=True)
-    assert deferred_matches == []  # Deferred so it grabs Blackwell in 10m instead of running 200m+ on TITAN-RTX!
+    deferred_matches = match_apex_bipartite_batch(
+        defer_jobs, nodes_defer, now_ts=now_ts, enable_speculative_defer=True
+    )
+    assert (
+        deferred_matches == []
+    )  # Deferred so it grabs Blackwell in 10m instead of running 200m+ on TITAN-RTX!
 
     # 3) Blended SRPT-LAS Noise Resilience: a misestimated "15m" job that already burned 60m GPU time
     #    must rank LOWER than a fresh 15m job!
@@ -197,8 +207,18 @@ def test_v421_heterogeneous_bipartite_dispatch_and_version(h) -> None:
     res = eng.dispatch_tick(
         "t1",
         cluster_nodes=[
-            {"node": "blackwell", "total_gpus": 1, "free_gpus": 1, "gpu_sku": "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition"},
-            {"node": "workstation1", "total_gpus": 1, "free_gpus": 1, "gpu_sku": "NVIDIA-TITAN-RTX"},
+            {
+                "node": "blackwell",
+                "total_gpus": 1,
+                "free_gpus": 1,
+                "gpu_sku": "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition",
+            },
+            {
+                "node": "workstation1",
+                "total_gpus": 1,
+                "free_gpus": 1,
+                "gpu_sku": "NVIDIA-TITAN-RTX",
+            },
         ],
         now_ts=now_ts,
     )

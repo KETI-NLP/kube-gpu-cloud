@@ -5,6 +5,7 @@
    automatic regex/JSONL log parsing + NaN/loss-spike divergence detection).
 3) Pre-Submit Job Cost, Budget Impact & Queue Wait-Time Estimator.
 """
+
 from __future__ import annotations
 
 import asyncio
@@ -31,7 +32,14 @@ WORKSPACE_PRESETS: dict[str, dict[str, Any]] = {
         "label": "JupyterLab (PyTorch / CUDA)",
         "default_image": "nvcr.io/nvidia/pytorch:24.10-py3",
         "port": 8888,
-        "command": ["jupyter", "lab", "--ip=0.0.0.0", "--port=8888", "--no-browser", "--allow-root"],
+        "command": [
+            "jupyter",
+            "lab",
+            "--ip=0.0.0.0",
+            "--port=8888",
+            "--no-browser",
+            "--allow-root",
+        ],
     },
     "vscode": {
         "label": "VS Code Web (code-server)",
@@ -82,7 +90,20 @@ def parse_training_metrics_from_logs(log_text: str) -> list[dict[str, Any]]:
                 if isinstance(obj, dict):
                     for k, v in obj.items():
                         kl = str(k).lower()
-                        if kl in {"step", "epoch", "loss", "train_loss", "eval_loss", "val_loss", "lr", "learning_rate", "acc", "accuracy", "throughput", "tok_s"}:
+                        if kl in {
+                            "step",
+                            "epoch",
+                            "loss",
+                            "train_loss",
+                            "eval_loss",
+                            "val_loss",
+                            "lr",
+                            "learning_rate",
+                            "acc",
+                            "accuracy",
+                            "throughput",
+                            "tok_s",
+                        }:
                             rec[kl] = v
             except Exception:
                 rec = {}
@@ -128,15 +149,36 @@ def analyze_training_metrics(points: list[dict[str, Any]]) -> dict[str, Any]:
     for pt in points:
         raw_l = pt.get("loss")
         if isinstance(raw_l, str) and raw_l.lower() in {"nan", "inf"}:
-            alerts.append({"severity": "critical", "code": "LossNaNOrInf", "step": pt.get("step"), "message": f"Training loss became {raw_l} at step {pt.get('step')}"})
+            alerts.append(
+                {
+                    "severity": "critical",
+                    "code": "LossNaNOrInf",
+                    "step": pt.get("step"),
+                    "message": f"Training loss became {raw_l} at step {pt.get('step')}",
+                }
+            )
             continue
         if isinstance(raw_l, (int, float)):
             fl = float(raw_l)
             if math.isnan(fl) or math.isinf(fl):
-                alerts.append({"severity": "critical", "code": "LossNaNOrInf", "step": pt.get("step"), "message": f"Non-finite loss detected at step {pt.get('step')}"})
+                alerts.append(
+                    {
+                        "severity": "critical",
+                        "code": "LossNaNOrInf",
+                        "step": pt.get("step"),
+                        "message": f"Non-finite loss detected at step {pt.get('step')}",
+                    }
+                )
                 continue
             if prev_loss is not None and prev_loss > 0.05 and fl > prev_loss * 3.0:
-                alerts.append({"severity": "warn", "code": "LossSpike", "step": pt.get("step"), "message": f"Loss spiked >3x ({prev_loss:.3f} -> {fl:.3f}) at step {pt.get('step')}"})
+                alerts.append(
+                    {
+                        "severity": "warn",
+                        "code": "LossSpike",
+                        "step": pt.get("step"),
+                        "message": f"Loss spiked >3x ({prev_loss:.3f} -> {fl:.3f}) at step {pt.get('step')}",
+                    }
+                )
             valid_losses.append(fl)
             prev_loss = fl
 
@@ -162,7 +204,9 @@ class LiveWorkspaceAndMetricsManager:
 
     def __init__(self, *, state_store: PlatformStateStore | None = None) -> None:
         self._lock = threading.Lock()
-        self._store: PlatformStateStore = state_store if state_store is not None else MemoryStateStore()
+        self._store: PlatformStateStore = (
+            state_store if state_store is not None else MemoryStateStore()
+        )
 
     def build_workspace_manifests(
         self,
@@ -189,7 +233,9 @@ class LiveWorkspaceAndMetricsManager:
         preset = WORKSPACE_PRESETS.get(ide, WORKSPACE_PRESETS["jupyterlab"])
         port = int(preset["port"])
         clean_ns = (namespace or "default").strip().lower()
-        k8s_name = f"gp-ws-{re.sub(r'[^a-z0-9-]', '-', name.lower()).strip('-')[:36]}-{ws_id[-6:]}"[:58]
+        k8s_name = f"gp-ws-{re.sub(r'[^a-z0-9-]', '-', name.lower()).strip('-')[:36]}-{ws_id[-6:]}"[
+            :58
+        ]
         use_dra = gpus > 0 and gpu_allocation_mode == "dra"
         tpl_name = f"{k8s_name}-gpu"[:63]
 
@@ -214,7 +260,9 @@ class LiveWorkspaceAndMetricsManager:
         vol_mounts: list[dict[str, Any]] = []
         init_containers: list[dict[str, Any]] = []
         if pvc_name:
-            volumes.append({"name": "workspace-data", "persistentVolumeClaim": {"claimName": pvc_name}})
+            volumes.append(
+                {"name": "workspace-data", "persistentVolumeClaim": {"claimName": pvc_name}}
+            )
             vol_mounts.append({"name": "workspace-data", "mountPath": mount_path})
         if git_repo:
             volumes.append({"name": "git-repo", "emptyDir": {}})
@@ -224,7 +272,15 @@ class LiveWorkspaceAndMetricsManager:
                 {
                     "name": "git-clone",
                     "image": "alpine/git:2.47.2",
-                    "args": ["clone", "--depth", "1", "--branch", safe_branch, git_repo, "/workspace/repo"],
+                    "args": [
+                        "clone",
+                        "--depth",
+                        "1",
+                        "--branch",
+                        safe_branch,
+                        git_repo,
+                        "/workspace/repo",
+                    ],
                     "volumeMounts": [{"name": "git-repo", "mountPath": "/workspace/repo"}],
                 }
             )
@@ -250,7 +306,9 @@ class LiveWorkspaceAndMetricsManager:
         if pull_secrets:
             pod_spec["imagePullSecrets"] = pull_secrets
         if required_node_tags:
-            pod_spec["nodeSelector"] = {f"gpu-platform.io/tag-{t}": "true" for t in required_node_tags}
+            pod_spec["nodeSelector"] = {
+                f"gpu-platform.io/tag-{t}": "true" for t in required_node_tags
+            }
 
         labels = {
             "app.kubernetes.io/name": k8s_name,
@@ -339,7 +397,11 @@ class LiveWorkspaceAndMetricsManager:
     ) -> dict[str, Any]:
         key = f"{tenant_id}:{job_id}"
         with self._lock:
-            doc = self._store.get(_NS_TRAIN_METRICS, key) or {"job_id": job_id, "tenant_id": tenant_id, "points": []}
+            doc = self._store.get(_NS_TRAIN_METRICS, key) or {
+                "job_id": job_id,
+                "tenant_id": tenant_id,
+                "points": [],
+            }
             existing: list[dict[str, Any]] = list(doc.get("points") or [])
             for pt in points:
                 if not isinstance(pt, dict):
@@ -407,7 +469,9 @@ def register_workspaces_and_metrics_routes(
             gpus = max(0, int(body.get("gpus", 1)))
             cpus = max(1, int(body.get("cpus", 4)))
             mem = max(1, int(body.get("memory_gib", body.get("ram_gib", 16))))
-            idle_min = max(5, int(body.get("idle_timeout_min", body.get("idle_timeout_minutes", 60))))
+            idle_min = max(
+                5, int(body.get("idle_timeout_min", body.get("idle_timeout_minutes", 60)))
+            )
             ns = str(body.get("namespace") or "default").strip().lower()
             dry_run = bool(body.get("dry_run", True))
             dra_dc = str(body.get("dra_device_class") or "gpu.nvidia.com").strip()
@@ -415,7 +479,11 @@ def register_workspaces_and_metrics_routes(
             reg = getattr(app.state, "cluster_registry", None)
             cid = str(body.get("cluster_id") or "").strip()
             if not cid:
-                d_cls = reg.get_default_cluster(tid) if (reg is not None and hasattr(reg, "get_default_cluster")) else None
+                d_cls = (
+                    reg.get_default_cluster(tid)
+                    if (reg is not None and hasattr(reg, "get_default_cluster"))
+                    else None
+                )
                 cid = str(d_cls["id"]) if (d_cls and d_cls.get("id")) else "in-cluster-local"
 
             # Guardrail check
@@ -433,7 +501,9 @@ def register_workspaces_and_metrics_routes(
                     scheduling_policy_engine=getattr(app.state, "scheduler_engine", None),
                 )
                 if not ok_g and viol is not None:
-                    return JSONResponse({"error": viol}, status_code=int(viol.get("status_code", 403)))
+                    return JSONResponse(
+                        {"error": viol}, status_code=int(viol.get("status_code", 403))
+                    )
 
             # Optional managed PVC resolution
             pvc_name: str | None = None
@@ -454,7 +524,11 @@ def register_workspaces_and_metrics_routes(
                     sched_eng.detect_cluster_gpu_mode(
                         tenant_id=tid, cluster_id=cid, dra_device_class=dra_dc, cluster_registry=reg
                     )
-                    if (gpus > 0 and sched_eng is not None and hasattr(sched_eng, "detect_cluster_gpu_mode"))
+                    if (
+                        gpus > 0
+                        and sched_eng is not None
+                        and hasattr(sched_eng, "detect_cluster_gpu_mode")
+                    )
                     else ("cpu_only" if gpus == 0 else "device_plugin")
                 )
             else:
@@ -469,9 +543,13 @@ def register_workspaces_and_metrics_routes(
             mount_cache = bool(body.get("mount_shared_cache", False))
             grant_code = str(body.get("grant_code") or "").strip() or None
             ngm = getattr(app.state, "node_governance_manager", None)
-            raw_eq = body.get("equipment_log") if isinstance(body.get("equipment_log"), dict) else None
+            raw_eq = (
+                body.get("equipment_log") if isinstance(body.get("equipment_log"), dict) else None
+            )
             eq_log_in = (
-                ngm.merge_with_user_defaults(tenant_id=tid, owner=owner, incoming=raw_eq, fallback_summary=name)
+                ngm.merge_with_user_defaults(
+                    tenant_id=tid, owner=owner, incoming=raw_eq, fallback_summary=name
+                )
                 if ngm is not None
                 else raw_eq
             )
@@ -485,17 +563,33 @@ def register_workspaces_and_metrics_routes(
                     required_node_tags=req_tags,
                 )
                 if enforced_pol is not None:
-                    enforced_tpl = ngm.get_template(tid, str(enforced_pol.get("log_template_id") or "tpl-itube-v1"))
+                    enforced_tpl = ngm.get_template(
+                        tid, str(enforced_pol.get("log_template_id") or "tpl-itube-v1")
+                    )
                     if enforced_tpl is not None:
                         if not eq_log_in:
                             return JSONResponse(
-                                {"error": ngm.build_missing_log_error(enforced_pol, enforced_tpl, ["equipment_log is required before launching workspace on this equipment"])},
+                                {
+                                    "error": ngm.build_missing_log_error(
+                                        enforced_pol,
+                                        enforced_tpl,
+                                        [
+                                            "equipment_log is required before launching workspace on this equipment"
+                                        ],
+                                    )
+                                },
                                 status_code=422,
                             )
-                        errs_l = ngm.validate_log_values(template=enforced_tpl, values=eq_log_in, stage="pre_start")
+                        errs_l = ngm.validate_log_values(
+                            template=enforced_tpl, values=eq_log_in, stage="pre_start"
+                        )
                         if errs_l:
                             return JSONResponse(
-                                {"error": ngm.build_missing_log_error(enforced_pol, enforced_tpl, errs_l)},
+                                {
+                                    "error": ngm.build_missing_log_error(
+                                        enforced_pol, enforced_tpl, errs_l
+                                    )
+                                },
                                 status_code=422,
                             )
 
@@ -523,17 +617,33 @@ def register_workspaces_and_metrics_routes(
             launched = False
             if not dry_run:
                 if reg is None or not hasattr(reg, "k8s_request"):
-                    raise ValueError("Cluster registry connector unavailable for live workspace launch")
+                    raise ValueError(
+                        "Cluster registry connector unavailable for live workspace launch"
+                    )
                 if mf["dra_claim_template"] is not None:
-                    sc_d, rd = reg.k8s_request(tid, cid, "POST", f"/apis/resource.k8s.io/v1/namespaces/{ns}/resourceclaimtemplates", mf["dra_claim_template"])
+                    sc_d, rd = reg.k8s_request(
+                        tid,
+                        cid,
+                        "POST",
+                        f"/apis/resource.k8s.io/v1/namespaces/{ns}/resourceclaimtemplates",
+                        mf["dra_claim_template"],
+                    )
                     if sc_d not in (200, 201, 409):
                         raise ValueError(f"DRA template failed ({sc_d}): {rd.get('message', '')}")
-                sc_dep, rdep = reg.k8s_request(tid, cid, "POST", f"/apis/apps/v1/namespaces/{ns}/deployments", mf["deployment"])
+                sc_dep, rdep = reg.k8s_request(
+                    tid, cid, "POST", f"/apis/apps/v1/namespaces/{ns}/deployments", mf["deployment"]
+                )
                 if sc_dep not in (200, 201):
-                    raise ValueError(f"Workspace Deployment failed ({sc_dep}): {rdep.get('message', '')}")
-                sc_svc, rsvc = reg.k8s_request(tid, cid, "POST", f"/api/v1/namespaces/{ns}/services", mf["service"])
+                    raise ValueError(
+                        f"Workspace Deployment failed ({sc_dep}): {rdep.get('message', '')}"
+                    )
+                sc_svc, rsvc = reg.k8s_request(
+                    tid, cid, "POST", f"/api/v1/namespaces/{ns}/services", mf["service"]
+                )
                 if sc_svc not in (200, 201, 409):
-                    raise ValueError(f"Workspace Service failed ({sc_svc}): {rsvc.get('message', '')}")
+                    raise ValueError(
+                        f"Workspace Service failed ({sc_svc}): {rsvc.get('message', '')}"
+                    )
                 launched = True
 
             rec = {
@@ -570,10 +680,16 @@ def register_workspaces_and_metrics_routes(
                 elog = ngm.create_log(
                     tenant_id=tid,
                     owner=owner,
-                    template_id=str((enforced_tpl or {}).get("id") or (eq_log_in or {}).get("template_id") or "tpl-itube-v1"),
+                    template_id=str(
+                        (enforced_tpl or {}).get("id")
+                        or (eq_log_in or {}).get("template_id")
+                        or "tpl-itube-v1"
+                    ),
                     values=eq_log_in or {},
                     cluster_id=cid,
-                    node_name=str((enforced_pol or {}).get("node_name") or body.get("target_node") or ""),
+                    node_name=str(
+                        (enforced_pol or {}).get("node_name") or body.get("target_node") or ""
+                    ),
                     workspace_id=ws_id,
                     status="InProgress",
                     strict=enforced_pol is not None,
@@ -583,7 +699,9 @@ def register_workspaces_and_metrics_routes(
             mgr.save_workspace(tid, rec)
             return JSONResponse(rec, status_code=201)
         except (ValueError, KeyError, RuntimeError) as exc:
-            return JSONResponse({"error": {"code": "WorkspaceError", "message": str(exc)}}, status_code=422)
+            return JSONResponse(
+                {"error": {"code": "WorkspaceError", "message": str(exc)}}, status_code=422
+            )
 
     @app.delete("/api/v1/workspaces/live/{ws_id}", include_in_schema=False)
     def delete_live_workspace_route(
@@ -601,11 +719,29 @@ def register_workspaces_and_metrics_routes(
         )
         ws = mgr.get_workspace(tid, ws_id)
         if ws is None:
-            return JSONResponse({"error": {"code": "NotFound", "message": "Workspace not found"}}, status_code=404)
+            return JSONResponse(
+                {"error": {"code": "NotFound", "message": "Workspace not found"}}, status_code=404
+            )
         gr_mgr = getattr(app.state, "guardrail_profile_manager", None)
-        eff = gr_mgr.resolve_effective(tenant_id=tid, owner_id=owner, user_account_manager=getattr(app.state, "user_account_manager", None)) if gr_mgr else {"is_admin": True}
+        eff = (
+            gr_mgr.resolve_effective(
+                tenant_id=tid,
+                owner_id=owner,
+                user_account_manager=getattr(app.state, "user_account_manager", None),
+            )
+            if gr_mgr
+            else {"is_admin": True}
+        )
         if not eff.get("is_admin") and str(ws.get("owner") or "") != str(owner):
-            return JSONResponse({"error": {"code": "Forbidden", "message": "Only owner or admin can delete workspace"}}, status_code=403)
+            return JSONResponse(
+                {
+                    "error": {
+                        "code": "Forbidden",
+                        "message": "Only owner or admin can delete workspace",
+                    }
+                },
+                status_code=403,
+            )
         k8s_cleaned = False
         if delete_k8s and ws.get("launched_live"):
             reg = getattr(app.state, "cluster_registry", None)
@@ -613,10 +749,18 @@ def register_workspaces_and_metrics_routes(
                 cid = str(ws["cluster_id"])
                 ns = str(ws["namespace"])
                 kn = str(ws["k8s_name"])
-                reg.k8s_request(tid, cid, "DELETE", f"/apis/apps/v1/namespaces/{ns}/deployments/{kn}", None)
+                reg.k8s_request(
+                    tid, cid, "DELETE", f"/apis/apps/v1/namespaces/{ns}/deployments/{kn}", None
+                )
                 reg.k8s_request(tid, cid, "DELETE", f"/api/v1/namespaces/{ns}/services/{kn}", None)
                 if ws.get("gpu_allocation_mode") == "dra":
-                    reg.k8s_request(tid, cid, "DELETE", f"/apis/resource.k8s.io/v1/namespaces/{ns}/resourceclaimtemplates/{kn}-gpu", None)
+                    reg.k8s_request(
+                        tid,
+                        cid,
+                        "DELETE",
+                        f"/apis/resource.k8s.io/v1/namespaces/{ns}/resourceclaimtemplates/{kn}-gpu",
+                        None,
+                    )
                 k8s_cleaned = True
         mgr.delete_workspace(tid, ws_id)
         ngm = getattr(app.state, "node_governance_manager", None)
@@ -625,7 +769,14 @@ def register_workspaces_and_metrics_routes(
             if (ngm is not None and hasattr(ngm, "auto_finalize_by_ref"))
             else 0
         )
-        return JSONResponse({"deleted": True, "id": ws_id, "k8s_cleaned": k8s_cleaned, "equipment_logs_finalized": closed_logs})
+        return JSONResponse(
+            {
+                "deleted": True,
+                "id": ws_id,
+                "k8s_cleaned": k8s_cleaned,
+                "equipment_logs_finalized": closed_logs,
+            }
+        )
 
     @app.post("/api/v1/workspaces/live/{ws_id}/session-cookie", include_in_schema=False)
     def issue_workspace_session_cookie_route(
@@ -643,7 +794,9 @@ def register_workspaces_and_metrics_routes(
         )
         ws = mgr.get_workspace(tid, ws_id)
         if ws is None:
-            return JSONResponse({"error": {"code": "NotFound", "message": "Workspace not found"}}, status_code=404)
+            return JSONResponse(
+                {"error": {"code": "NotFound", "message": "Workspace not found"}}, status_code=404
+            )
         gr_mgr = getattr(app.state, "guardrail_profile_manager", None)
         eff = (
             gr_mgr.resolve_effective(
@@ -654,8 +807,18 @@ def register_workspaces_and_metrics_routes(
             if gr_mgr
             else {"is_admin": True}
         )
-        if not eff.get("is_admin") and str(ws.get("owner") or "").removeprefix("user:") != owner.removeprefix("user:"):
-            return JSONResponse({"error": {"code": "Forbidden", "message": "Only owner or admin may access this workspace"}}, status_code=403)
+        if not eff.get("is_admin") and str(ws.get("owner") or "").removeprefix(
+            "user:"
+        ) != owner.removeprefix("user:"):
+            return JSONResponse(
+                {
+                    "error": {
+                        "code": "Forbidden",
+                        "message": "Only owner or admin may access this workspace",
+                    }
+                },
+                status_code=403,
+            )
         raw_tok = (authorization or "").removeprefix("Bearer ").strip()
         resp = JSONResponse(
             {
@@ -697,11 +860,31 @@ def register_workspaces_and_metrics_routes(
         )
         ws = mgr.get_workspace(tid, ws_id)
         if ws is None:
-            return JSONResponse({"error": {"code": "NotFound", "message": "Workspace not found"}}, status_code=404)
+            return JSONResponse(
+                {"error": {"code": "NotFound", "message": "Workspace not found"}}, status_code=404
+            )
         gr_mgr = getattr(app.state, "guardrail_profile_manager", None)
-        eff = gr_mgr.resolve_effective(tenant_id=tid, owner_id=owner, user_account_manager=getattr(app.state, "user_account_manager", None)) if gr_mgr else {"is_admin": True}
-        if not eff.get("is_admin") and str(ws.get("owner") or "").removeprefix("user:") != owner.removeprefix("user:"):
-            return JSONResponse({"error": {"code": "Forbidden", "message": "Only owner or admin may access this workspace"}}, status_code=403)
+        eff = (
+            gr_mgr.resolve_effective(
+                tenant_id=tid,
+                owner_id=owner,
+                user_account_manager=getattr(app.state, "user_account_manager", None),
+            )
+            if gr_mgr
+            else {"is_admin": True}
+        )
+        if not eff.get("is_admin") and str(ws.get("owner") or "").removeprefix(
+            "user:"
+        ) != owner.removeprefix("user:"):
+            return JSONResponse(
+                {
+                    "error": {
+                        "code": "Forbidden",
+                        "message": "Only owner or admin may access this workspace",
+                    }
+                },
+                status_code=403,
+            )
         if not ws.get("launched_live"):
             return HTMLResponse(
                 f"<html><body style='font-family:Inter,sans-serif;background:#09090b;color:#fafafa;padding:36px;'>"
@@ -716,9 +899,22 @@ def register_workspaces_and_metrics_routes(
             proxy_sub = f"{str(ws['proxy_path']).rstrip('/')}/{rest.lstrip('/')}"
             sc, body_p = reg.k8s_request(tid, str(ws["cluster_id"]), "GET", proxy_sub, None)
             if isinstance(body_p, dict) and body_p.get("raw"):
-                return Response(content=str(body_p["raw"]).encode("utf-8"), media_type="text/html; charset=utf-8", status_code=sc if 200 <= sc < 600 else 502)
-            return JSONResponse({"workspace_id": ws_id, "proxy_status": sc, "upstream": body_p}, status_code=200 if sc < 400 else 502)
-        return JSONResponse({"workspace_id": ws_id, "proxy_path": ws["proxy_path"], "kubectl_port_forward": ws["kubectl_port_forward"]})
+                return Response(
+                    content=str(body_p["raw"]).encode("utf-8"),
+                    media_type="text/html; charset=utf-8",
+                    status_code=sc if 200 <= sc < 600 else 502,
+                )
+            return JSONResponse(
+                {"workspace_id": ws_id, "proxy_status": sc, "upstream": body_p},
+                status_code=200 if sc < 400 else 502,
+            )
+        return JSONResponse(
+            {
+                "workspace_id": ws_id,
+                "proxy_path": ws["proxy_path"],
+                "kubectl_port_forward": ws["kubectl_port_forward"],
+            }
+        )
 
     @app.websocket("/api/v1/workspaces/live/{ws_id}/open")
     @app.websocket("/api/v1/workspaces/live/{ws_id}/open/{rest:path}")
@@ -754,7 +950,9 @@ def register_workspaces_and_metrics_routes(
             if gr_mgr
             else {"is_admin": True}
         )
-        if not eff.get("is_admin") and str(ws.get("owner") or "").removeprefix("user:") != owner.removeprefix("user:"):
+        if not eff.get("is_admin") and str(ws.get("owner") or "").removeprefix(
+            "user:"
+        ) != owner.removeprefix("user:"):
             await websocket.close(code=4403, reason="Forbidden")
             return
 
@@ -763,7 +961,11 @@ def register_workspaces_and_metrics_routes(
         # Live cluster WebSocket forwarding when workspace is launched live and websockets pkg is available
         if ws.get("launched_live"):
             reg = getattr(app.state, "cluster_registry", None)
-            conn = reg.get_decrypted_connection(tid, str(ws["cluster_id"])) if (reg and hasattr(reg, "get_decrypted_connection")) else None
+            conn = (
+                reg.get_decrypted_connection(tid, str(ws["cluster_id"]))
+                if (reg and hasattr(reg, "get_decrypted_connection"))
+                else None
+            )
             if conn and conn.get("server"):
                 try:
                     import websockets  # type: ignore[import-untyped]
@@ -784,6 +986,7 @@ def register_workspaces_and_metrics_routes(
                         ssl=ssl_ctx if up_url.startswith("wss://") else None,
                         open_timeout=5,
                     ) as upstream:
+
                         async def _c2u() -> None:
                             while True:
                                 msg = await websocket.receive()
@@ -803,7 +1006,9 @@ def register_workspaces_and_metrics_routes(
 
                         t1 = asyncio.create_task(_c2u())
                         t2 = asyncio.create_task(_u2c())
-                        _done, pending = await asyncio.wait({t1, t2}, return_when=asyncio.FIRST_COMPLETED)
+                        _done, pending = await asyncio.wait(
+                            {t1, t2}, return_when=asyncio.FIRST_COMPLETED
+                        )
                         for p_task in pending:
                             p_task.cancel()
                         return
@@ -834,7 +1039,9 @@ def register_workspaces_and_metrics_routes(
                 if data.strip() == "close":
                     await websocket.close(code=1000)
                     return
-                await websocket.send_json({"type": "ws_echo", "workspace_id": ws_id, "payload": data})
+                await websocket.send_json(
+                    {"type": "ws_echo", "workspace_id": ws_id, "payload": data}
+                )
         except WebSocketDisconnect:
             return
 
@@ -863,7 +1070,11 @@ def register_workspaces_and_metrics_routes(
         best_min_loss: float | None = None
         for jid in job_ids:
             m = mgr.get_training_metrics(tenant_id=tid, job_id=jid)
-            j_obj = sched_eng.get_job(jid, tenant_id=tid) if (sched_eng and hasattr(sched_eng, "get_job")) else None
+            j_obj = (
+                sched_eng.get_job(jid, tenant_id=tid)
+                if (sched_eng and hasattr(sched_eng, "get_job"))
+                else None
+            )
             ml = m["summary"].get("min_loss")
             if ml is not None and (best_min_loss is None or float(ml) < best_min_loss):
                 best_min_loss = float(ml)
@@ -964,9 +1175,14 @@ def register_workspaces_and_metrics_routes(
         )
         hrs = estimated_minutes / 60.0
         sku_rate = _SKU_RATE_UC_PER_GPU_HOUR.get(gpu_sku, 1500 if gpus > 0 else 0)
-        prio_mult = {"emergency": 1.5, "urgent": 1.25, "high": 1.25, "normal": 1.0, "spot": 0.6, "preemptible": 0.6}.get(
-            priority_tier.strip().lower(), 1.0
-        )
+        prio_mult = {
+            "emergency": 1.5,
+            "urgent": 1.25,
+            "high": 1.25,
+            "normal": 1.0,
+            "spot": 0.6,
+            "preemptible": 0.6,
+        }.get(priority_tier.strip().lower(), 1.0)
         gpu_cost = int(round(gpus * sku_rate * hrs * prio_mult))
         cpu_cost = int(round(cpus * 15 * hrs))
         total_uc = gpu_cost + cpu_cost
@@ -983,13 +1199,23 @@ def register_workspaces_and_metrics_routes(
             else {"is_admin": True, "username": owner, "guardrail": {}}
         )
         uname = str(eff.get("username") or owner.removeprefix("user:"))
-        spent_uc = int(gr_mgr.get_user_monthly_spend(tid, uname)) if (gr_mgr and hasattr(gr_mgr, "get_user_monthly_spend")) else 0
+        spent_uc = (
+            int(gr_mgr.get_user_monthly_spend(tid, uname))
+            if (gr_mgr and hasattr(gr_mgr, "get_user_monthly_spend"))
+            else 0
+        )
         raw_gr = eff.get("guardrail")
         gr = raw_gr if isinstance(raw_gr, dict) else {}
-        cap_raw = eff.get("effective_monthly_budget_microcredits") or gr.get("monthly_budget_microcredits") or 0
+        cap_raw = (
+            eff.get("effective_monthly_budget_microcredits")
+            or gr.get("monthly_budget_microcredits")
+            or 0
+        )
         cap_uc = int(cap_raw) if isinstance(cap_raw, (int, float, str)) else 0
         pct_of_budget = round((total_uc / cap_uc) * 100.0, 1) if cap_uc > 0 else 0.0
-        would_exceed = bool(cap_uc > 0 and (spent_uc + total_uc) > cap_uc and not eff.get("is_admin"))
+        would_exceed = bool(
+            cap_uc > 0 and (spent_uc + total_uc) > cap_uc and not eff.get("is_admin")
+        )
 
         sched_eng = getattr(app.state, "scheduler_engine", None)
         q_depth = (

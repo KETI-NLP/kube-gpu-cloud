@@ -25,11 +25,31 @@ from gpu_platform.application.cluster_monitor import (
 )
 
 SERVICE_CATEGORIES: dict[str, dict[str, str]] = {
-    "monitoring": {"label": "Monitoring & Telemetry", "label_ko": "모니터링 · 텔레메트리", "icon": "📊"},
-    "registry": {"label": "Container Registries", "label_ko": "컨테이너 이미지 레지스트리", "icon": "📦"},
-    "storage_db": {"label": "Storage & Databases", "label_ko": "스토리지 · 데이터베이스", "icon": "💾"},
-    "gpu_scheduler": {"label": "GPU Runtime & Schedulers", "label_ko": "GPU 런타임 · 스케줄러", "icon": "⚡"},
-    "network_control": {"label": "Networking, Ingress & Control", "label_ko": "네트워크 · 인그레스 · 제어", "icon": "🌐"},
+    "monitoring": {
+        "label": "Monitoring & Telemetry",
+        "label_ko": "모니터링 · 텔레메트리",
+        "icon": "📊",
+    },
+    "registry": {
+        "label": "Container Registries",
+        "label_ko": "컨테이너 이미지 레지스트리",
+        "icon": "📦",
+    },
+    "storage_db": {
+        "label": "Storage & Databases",
+        "label_ko": "스토리지 · 데이터베이스",
+        "icon": "💾",
+    },
+    "gpu_scheduler": {
+        "label": "GPU Runtime & Schedulers",
+        "label_ko": "GPU 런타임 · 스케줄러",
+        "icon": "⚡",
+    },
+    "network_control": {
+        "label": "Networking, Ingress & Control",
+        "label_ko": "네트워크 · 인그레스 · 제어",
+        "icon": "🌐",
+    },
     "workloads": {"label": "AI Workloads & Apps", "label_ko": "AI 워크로드 · 앱", "icon": "🚀"},
 }
 
@@ -170,7 +190,9 @@ def build_services_inventory(
         c_statuses = list(status.get("containerStatuses") or [])
         restarts = sum(int(cs.get("restartCount", 0) or 0) for cs in c_statuses)
         ready_flag = bool(c_statuses) and all(bool(cs.get("ready")) for cs in c_statuses)
-        images = [str(c.get("image") or "") for c in list(spec.get("containers") or []) if c.get("image")]
+        images = [
+            str(c.get("image") or "") for c in list(spec.get("containers") or []) if c.get("image")
+        ]
         pods_by_ns.setdefault(ns, []).append(
             {
                 "name": str(meta.get("name") or ""),
@@ -212,13 +234,15 @@ def build_services_inventory(
         ns = str(meta.get("namespace") or "default")
         name = str(meta.get("name") or "")
         sel = dict(((spec.get("selector") or {}).get("matchLabels")) or {})
-        tpl_labels = dict((((spec.get("template") or {}).get("metadata") or {}).get("labels")) or {})
-        tpl_containers = list((((spec.get("template") or {}).get("spec") or {}).get("containers")) or [])
+        tpl_labels = dict(
+            (((spec.get("template") or {}).get("metadata") or {}).get("labels")) or {}
+        )
+        tpl_containers = list(
+            (((spec.get("template") or {}).get("spec") or {}).get("containers")) or []
+        )
         tpl_images = [str(c.get("image") or "") for c in tpl_containers if c.get("image")]
 
-        matched_pods = [
-            p for p in pods_by_ns.get(ns, []) if _labels_match(sel, p["labels"])
-        ]
+        matched_pods = [p for p in pods_by_ns.get(ns, []) if _labels_match(sel, p["labels"])]
         # Attach matching K8s Services (matching pod template labels)
         attached_svcs: list[dict[str, Any]] = []
         for sv in svcs_by_ns.get(ns, []):
@@ -306,7 +330,9 @@ def build_services_inventory(
         for sv in sv_list:
             if (ns, sv["name"]) in matched_svc_keys:
                 continue
-            matched_pods = [p for p in pods_by_ns.get(ns, []) if _labels_match(sv["selector"], p["labels"])]
+            matched_pods = [
+                p for p in pods_by_ns.get(ns, []) if _labels_match(sv["selector"], p["labels"])
+            ]
             nodes = sorted({p["node"] for p in matched_pods if p["node"]})
             imgs = sorted({img for p in matched_pods for img in p["images"]})
             cat = classify_cluster_service(sv["name"], ns, imgs)
@@ -319,8 +345,12 @@ def build_services_inventory(
                     "category": cat,
                     "category_label": SERVICE_CATEGORIES[cat]["label"],
                     "desired_replicas": len(matched_pods) if matched_pods else 1,
-                    "ready_replicas": sum(1 for p in matched_pods if p["ready"]) if matched_pods else 1,
-                    "status": "Healthy" if (not matched_pods or any(p["ready"] for p in matched_pods)) else "Degraded",
+                    "ready_replicas": sum(1 for p in matched_pods if p["ready"])
+                    if matched_pods
+                    else 1,
+                    "status": "Healthy"
+                    if (not matched_pods or any(p["ready"] for p in matched_pods))
+                    else "Degraded",
                     "nodes": nodes,
                     "service_type": sv["type"],
                     "cluster_ip": sv["cluster_ip"],
@@ -381,7 +411,9 @@ def build_services_inventory(
             "total_workloads": len(items),
             "active_workloads": len(active_items),
             "healthy_workloads": healthy_cnt,
-            "degraded_workloads": sum(1 for i in active_items if i["status"] in {"Degraded", "Unavailable"}),
+            "degraded_workloads": sum(
+                1 for i in active_items if i["status"] in {"Degraded", "Unavailable"}
+            ),
             "scaled_zero_workloads": len(items) - len(active_items),
             "nodes_with_services": len(by_node),
             "by_category": cat_counts,
@@ -418,12 +450,16 @@ def build_storage_inventory(
             used_gib = round(max(0.0, max_gib - avail_gib), 1)
             sched_gib = round(sched_b / (1024**3), 1)
             used_pct = round((used_gib / max_gib) * 100.0, 1) if max_gib > 0 else 0.0
-            conds = {c.get("type"): c for c in list(ds.get("conditions") or []) if isinstance(c, dict)}
+            conds = {
+                c.get("type"): c for c in list(ds.get("conditions") or []) if isinstance(c, dict)
+            }
             sched_cond = conds.get("Schedulable") or {}
             is_sched = str(sched_cond.get("status", "True")) == "True"
             reason = str(sched_cond.get("reason") or "")
             msg = str(sched_cond.get("message") or "")
-            is_pressure = (not is_sched) and ("pressure" in reason.lower() or "pressure" in msg.lower())
+            is_pressure = (not is_sched) and (
+                "pressure" in reason.lower() or "pressure" in msg.lower()
+            )
             disks.append(
                 {
                     "name": str(ds.get("diskName") or d_name),
@@ -447,7 +483,11 @@ def build_storage_inventory(
     node_storage: list[dict[str, Any]] = []
     node_names = sorted(
         set(lh_by_node.keys())
-        | {str((n.get("metadata") or {}).get("name") or "") for n in k8s_nodes if (n.get("metadata") or {}).get("name")}
+        | {
+            str((n.get("metadata") or {}).get("name") or "")
+            for n in k8s_nodes
+            if (n.get("metadata") or {}).get("name")
+        }
     )
     k8s_node_map = {str((n.get("metadata") or {}).get("name") or ""): n for n in k8s_nodes}
 
@@ -550,7 +590,9 @@ def build_storage_inventory(
             bound_pvcs += 1
         elif phase == "Pending":
             pending_pvcs += 1
-        ns_agg = pvc_by_ns.setdefault(ns, {"namespace": ns, "pvc_count": 0, "total_gib": 0.0, "storage_classes": set()})
+        ns_agg = pvc_by_ns.setdefault(
+            ns, {"namespace": ns, "pvc_count": 0, "total_gib": 0.0, "storage_classes": set()}
+        )
         ns_agg["pvc_count"] += 1
         ns_agg["total_gib"] = round(ns_agg["total_gib"] + gib, 2)
         ns_agg["storage_classes"].add(sc_name)
@@ -594,7 +636,9 @@ def build_storage_inventory(
                     "capacity_gib": gib,
                     "storage_class": str(spec.get("storageClassName") or ""),
                     "reclaim_policy": str(spec.get("persistentVolumeReclaimPolicy") or ""),
-                    "former_claim": f"{claim.get('namespace', '')}/{claim.get('name', '')}".strip("/"),
+                    "former_claim": f"{claim.get('namespace', '')}/{claim.get('name', '')}".strip(
+                        "/"
+                    ),
                 }
             )
 
@@ -629,13 +673,23 @@ def poll_in_cluster_services(*, timeout_s: float = 3.5) -> dict[str, Any]:
     creds = _resolve_k8s_credentials()
     if creds is None:
         return build_services_inventory(
-            pods=[], services=[], deployments=[], daemonsets=[], statefulsets=[], source="local_empty"
+            pods=[],
+            services=[],
+            deployments=[],
+            daemonsets=[],
+            statefulsets=[],
+            source="local_empty",
         )
     host, port, token, ctx = creds
 
     def _get_items(path: str) -> list[dict[str, Any]]:
         try:
-            return list(json.loads(_k8s_get_text(host, port, token, ctx, path, timeout_s=timeout_s)).get("items") or [])
+            return list(
+                json.loads(_k8s_get_text(host, port, token, ctx, path, timeout_s=timeout_s)).get(
+                    "items"
+                )
+                or []
+            )
         except Exception:
             return []
 
@@ -654,13 +708,23 @@ def poll_in_cluster_storage(*, timeout_s: float = 3.5) -> dict[str, Any]:
     creds = _resolve_k8s_credentials()
     if creds is None:
         return build_storage_inventory(
-            k8s_nodes=[], longhorn_nodes=[], storage_classes=[], pvs=[], pvcs=[], source="local_empty"
+            k8s_nodes=[],
+            longhorn_nodes=[],
+            storage_classes=[],
+            pvs=[],
+            pvcs=[],
+            source="local_empty",
         )
     host, port, token, ctx = creds
 
     def _get_items(path: str) -> list[dict[str, Any]]:
         try:
-            return list(json.loads(_k8s_get_text(host, port, token, ctx, path, timeout_s=timeout_s)).get("items") or [])
+            return list(
+                json.loads(_k8s_get_text(host, port, token, ctx, path, timeout_s=timeout_s)).get(
+                    "items"
+                )
+                or []
+            )
         except Exception:
             return []
 
@@ -700,7 +764,11 @@ def poll_in_cluster_pod_logs(
     ns = validate_k8s_resource_name(namespace, "namespace")
     pod = validate_k8s_resource_name(pod_name, "pod_name")
     tail = max(1, min(500, int(tail_lines)))
-    cont = validate_k8s_resource_name(container, "container") if (container and container.strip()) else ""
+    cont = (
+        validate_k8s_resource_name(container, "container")
+        if (container and container.strip())
+        else ""
+    )
 
     creds = _resolve_k8s_credentials()
     if creds is None:
@@ -720,7 +788,14 @@ def poll_in_cluster_pod_logs(
     if not cont:
         try:
             pod_obj = json.loads(
-                _k8s_get_text(host, port, token, ctx, f"/api/v1/namespaces/{ns}/pods/{pod}", timeout_s=timeout_s)
+                _k8s_get_text(
+                    host,
+                    port,
+                    token,
+                    ctx,
+                    f"/api/v1/namespaces/{ns}/pods/{pod}",
+                    timeout_s=timeout_s,
+                )
             )
             c_list = list(((pod_obj.get("spec") or {}).get("containers")) or [])
             if c_list and c_list[0].get("name"):

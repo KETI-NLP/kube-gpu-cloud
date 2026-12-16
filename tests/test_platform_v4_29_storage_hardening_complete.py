@@ -7,6 +7,7 @@
 - P1-6: End-to-End Job-to-K8s batch/v1 Job Synthesizer (GET /k8s-manifest + POST /launch-k8s dry_run & live)
 - P1-7: New MCP Tools (gpu_resize_volume, gpu_gc_expired_volumes, gpu_job_k8s_manifest) + Dashboard UI + /version == 4.29.0
 """
+
 from __future__ import annotations
 
 import json
@@ -119,7 +120,9 @@ def test_v429_online_resize_and_ttl_gc_in_use_safety() -> None:
         vm.resize_volume(tenant_id="t1", volume_id=v_live["id"], new_size_gib=80)
 
     # Expand online 100 -> 250 GiB -> K8s PATCH fired
-    resized = vm.resize_volume(tenant_id="t1", volume_id=v_live["id"], new_size_gib=250, apply_k8s=True)
+    resized = vm.resize_volume(
+        tenant_id="t1", volume_id=v_live["id"], new_size_gib=250, apply_k8s=True
+    )
     assert resized["size_gib"] == 250
     assert resized["previous_size_gib"] == 100
     assert resized["k8s_patched"] is True
@@ -127,19 +130,27 @@ def test_v429_online_resize_and_ttl_gc_in_use_safety() -> None:
     assert patch_calls[0][2]["spec"]["resources"]["requests"]["storage"] == "250Gi"
 
     # TTL GC: create 2 expired volumes — one mounted by active job, one unused
-    v_exp_used = vm.create_volume(tenant_id="t1", owner="alice", name="exp-inuse", size_gib=40, ttl_days=1)
-    v_exp_free = vm.create_volume(tenant_id="t1", owner="alice", name="exp-free", size_gib=60, ttl_days=1)
+    v_exp_used = vm.create_volume(
+        tenant_id="t1", owner="alice", name="exp-inuse", size_gib=40, ttl_days=1
+    )
+    v_exp_free = vm.create_volume(
+        tenant_id="t1", owner="alice", name="exp-free", size_gib=60, ttl_days=1
+    )
     future_now = datetime.now(UTC) + timedelta(days=3)
     active_jobs = [
         {
             "id": "job-live-1",
             "state": "Running",
-            "volume_mounts": [{"volume_id": v_exp_used["id"], "name": "exp-inuse", "read_only": False}],
+            "volume_mounts": [
+                {"volume_id": v_exp_used["id"], "name": "exp-inuse", "read_only": False}
+            ],
         }
     ]
 
     # Dry-run preview
-    dry = vm.gc_expired_volumes(tenant_id="t1", dry_run=True, active_jobs=active_jobs, now_dt=future_now)
+    dry = vm.gc_expired_volumes(
+        tenant_id="t1", dry_run=True, active_jobs=active_jobs, now_dt=future_now
+    )
     assert dry["expired_count"] == 1
     assert dry["deleted_ids"] == []
     assert dry["reclaimable_or_reclaimed_gib"] == 60
@@ -147,7 +158,9 @@ def test_v429_online_resize_and_ttl_gc_in_use_safety() -> None:
     assert dry["skipped_in_use"][0]["volume_id"] == v_exp_used["id"]
 
     # Execute GC -> deletes exp-free ONLY, protects exp-inuse
-    exec_res = vm.gc_expired_volumes(tenant_id="t1", dry_run=False, active_jobs=active_jobs, now_dt=future_now)
+    exec_res = vm.gc_expired_volumes(
+        tenant_id="t1", dry_run=False, active_jobs=active_jobs, now_dt=future_now
+    )
     assert exec_res["deleted_ids"] == [v_exp_free["id"]]
     assert vm.get_volume("t1", v_exp_free["id"]) is None
     assert vm.get_volume("t1", v_exp_used["id"]) is not None
@@ -371,7 +384,9 @@ def test_v429_end_to_end_rbac_in_use_team_quota_k8s_manifest_mcp_and_ui(h) -> No
             },
         )
         assert ru.status_code in (200, 201), ru.text
-        rl = client.post("/api/v1/auth/login", json={"username": uname, "password": "UserPassword123!"})
+        rl = client.post(
+            "/api/v1/auth/login", json={"username": uname, "password": "UserPassword123!"}
+        )
         assert rl.status_code == 200, rl.text
         return {"Authorization": f"Bearer {rl.json()['access_token']}"}
 
@@ -382,7 +397,13 @@ def test_v429_end_to_end_rbac_in_use_team_quota_k8s_manifest_mcp_and_ui(h) -> No
     r_v1 = client.post(
         "/api/v1/volumes",
         headers=alice_hdr,
-        json={"name": "alice-rwo", "tier": "pvc_managed", "team_id": "nlp-team", "size_gib": 100, "access_mode": "RWO"},
+        json={
+            "name": "alice-rwo",
+            "tier": "pvc_managed",
+            "team_id": "nlp-team",
+            "size_gib": 100,
+            "access_mode": "RWO",
+        },
     )
     assert r_v1.status_code == 201, r_v1.text
     vid1 = r_v1.json()["id"]
@@ -391,7 +412,12 @@ def test_v429_end_to_end_rbac_in_use_team_quota_k8s_manifest_mcp_and_ui(h) -> No
     r_v2_deny = client.post(
         "/api/v1/volumes",
         headers=bob_hdr,
-        json={"name": "bob-over-team", "tier": "pvc_managed", "team_id": "nlp-team", "size_gib": 80},
+        json={
+            "name": "bob-over-team",
+            "tier": "pvc_managed",
+            "team_id": "nlp-team",
+            "size_gib": 80,
+        },
     )
     assert r_v2_deny.status_code == 403
     assert r_v2_deny.json()["error"]["rule"] == "max_team_persistent_storage_gib"
@@ -401,17 +427,29 @@ def test_v429_end_to_end_rbac_in_use_team_quota_k8s_manifest_mcp_and_ui(h) -> No
     assert r_bob_del.status_code == 403
     assert r_bob_del.json()["error"]["code"] == "VolumeAccessDenied"
 
-    r_bob_rsz = client.post(f"/api/v1/volumes/{vid1}/resize", headers=bob_hdr, json={"new_size_gib": 120, "patch_k8s": False})
+    r_bob_rsz = client.post(
+        f"/api/v1/volumes/{vid1}/resize",
+        headers=bob_hdr,
+        json={"new_size_gib": 120, "patch_k8s": False},
+    )
     assert r_bob_rsz.status_code == 403
     assert r_bob_rsz.json()["error"]["code"] == "VolumeAccessDenied"
 
     # P1-5 Online Resize quota delta check: Alice tries 100 -> 180 (+80 > 150 team cap) -> 403!
-    r_rsz_over = client.post(f"/api/v1/volumes/{vid1}/resize", headers=alice_hdr, json={"new_size_gib": 180, "patch_k8s": False})
+    r_rsz_over = client.post(
+        f"/api/v1/volumes/{vid1}/resize",
+        headers=alice_hdr,
+        json={"new_size_gib": 180, "patch_k8s": False},
+    )
     assert r_rsz_over.status_code == 403
     assert r_rsz_over.json()["error"]["code"] == "StorageQuotaExceeded"
 
     # Alice resizes 100 -> 130 (+30 <= 150 team cap) -> 200 OK!
-    r_rsz_ok = client.post(f"/api/v1/volumes/{vid1}/resize", headers=alice_hdr, json={"new_size_gib": 130, "patch_k8s": False})
+    r_rsz_ok = client.post(
+        f"/api/v1/volumes/{vid1}/resize",
+        headers=alice_hdr,
+        json={"new_size_gib": 130, "patch_k8s": False},
+    )
     assert r_rsz_ok.status_code == 200, r_rsz_ok.text
     assert r_rsz_ok.json()["size_gib"] == 130
 
@@ -419,7 +457,13 @@ def test_v429_end_to_end_rbac_in_use_team_quota_k8s_manifest_mcp_and_ui(h) -> No
     r_reg = client.post(
         "/api/v1/registries",
         headers=admin_hdr,
-        json={"name": "team-harbor", "provider": "harbor", "endpoint": "harbor.internal.local", "username": "bot", "password": "secret"},
+        json={
+            "name": "team-harbor",
+            "provider": "harbor",
+            "endpoint": "harbor.internal.local",
+            "username": "bot",
+            "password": "secret",
+        },
     )
     assert r_reg.status_code == 201, r_reg.text
 
@@ -472,7 +516,9 @@ def test_v429_end_to_end_rbac_in_use_team_quota_k8s_manifest_mcp_and_ui(h) -> No
     assert job_id in r_inuse.json()["error"]["active_job_ids"]
 
     # P1-6 End-to-End K8s batch/v1 Job Synthesizer (GET /k8s-manifest + POST /launch-k8s dry_run=true)
-    r_mf = client.get(f"/api/v1/scheduler/jobs/{job_id}/k8s-manifest?namespace=ml-prod", headers=alice_hdr)
+    r_mf = client.get(
+        f"/api/v1/scheduler/jobs/{job_id}/k8s-manifest?namespace=ml-prod", headers=alice_hdr
+    )
     assert r_mf.status_code == 200, r_mf.text
     mf = r_mf.json()["manifest"]
     assert mf["apiVersion"] == "batch/v1"
@@ -495,12 +541,19 @@ def test_v429_end_to_end_rbac_in_use_team_quota_k8s_manifest_mcp_and_ui(h) -> No
     )
     assert r_launch.status_code == 200, r_launch.text
     assert r_launch.json()["dry_run"] is True
-    assert r_launch.json()["manifest"]["spec"]["template"]["spec"]["containers"][0]["command"] == ["torchrun", "train.py"]
+    assert r_launch.json()["manifest"]["spec"]["template"]["spec"]["containers"][0]["command"] == [
+        "torchrun",
+        "train.py",
+    ]
 
     # P1-7 MCP tools verification (gpu_resize_volume, gpu_gc_expired_volumes, gpu_job_k8s_manifest)
-    r_tools = client.post("/mcp", headers=admin_hdr, json={"jsonrpc": "2.0", "id": 1, "method": "tools/list"})
+    r_tools = client.post(
+        "/mcp", headers=admin_hdr, json={"jsonrpc": "2.0", "id": 1, "method": "tools/list"}
+    )
     tool_names = {t["name"] for t in r_tools.json()["result"]["tools"]}
-    assert {"gpu_resize_volume", "gpu_gc_expired_volumes", "gpu_job_k8s_manifest"}.issubset(tool_names)
+    assert {"gpu_resize_volume", "gpu_gc_expired_volumes", "gpu_job_k8s_manifest"}.issubset(
+        tool_names
+    )
 
     r_mcp_mf = client.post(
         "/mcp",
@@ -509,7 +562,10 @@ def test_v429_end_to_end_rbac_in_use_team_quota_k8s_manifest_mcp_and_ui(h) -> No
             "jsonrpc": "2.0",
             "id": 2,
             "method": "tools/call",
-            "params": {"name": "gpu_job_k8s_manifest", "arguments": {"job_id": job_id, "namespace": "ml-prod"}},
+            "params": {
+                "name": "gpu_job_k8s_manifest",
+                "arguments": {"job_id": job_id, "namespace": "ml-prod"},
+            },
         },
     )
     assert r_mcp_mf.status_code == 200

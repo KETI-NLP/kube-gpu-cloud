@@ -135,9 +135,7 @@ DEFAULT_ESTIMATED_MINUTES: dict[str, float] = {
 }
 
 
-def resolve_sku_gain_and_tier(
-    workload_profile: str, gpu_sku: str
-) -> tuple[float, float, str]:
+def resolve_sku_gain_and_tier(workload_profile: str, gpu_sku: str) -> tuple[float, float, str]:
     """Resolve (throughput_gain, opportunity_tier, canonical_sku) for any GPU SKU string."""
     prof_key = workload_profile.strip().lower()
     if prof_key not in HETEROGENEITY_GAIN_MATRIX:
@@ -232,7 +230,9 @@ def compute_rightsize_efficiency(
     u = max(0.08, min(0.98, u_pct / 100.0))
     max_slow = max(5.0, float(max_acceptable_slowdown_pct or 25.0))
 
-    target_gain, raw_tier, canon_target = resolve_sku_gain_and_tier(workload_profile, target_gpu_sku)
+    target_gain, raw_tier, canon_target = resolve_sku_gain_and_tier(
+        workload_profile, target_gpu_sku
+    )
     # MIG slices consume only a fraction of flagship opportunity cost
     opp_tier = round(raw_tier * 0.45, 3) if target_is_mig else round(raw_tier, 3)
 
@@ -317,12 +317,8 @@ def compute_rightsize_efficiency(
         else:
             score = 76.0
             downshift_recommended = True
-            reason_ko = (
-                f"중급 GPU({canon_target})에서 상위 대비 +{time_diff_vs_fastest_min}분({slowdown_vs_fastest_pct}%) 차이로 균형 배치되었습니다."
-            )
-            reason_en = (
-                f"Mid-tier {canon_target} adds only +{time_diff_vs_fastest_min}m ({slowdown_vs_fastest_pct}%) vs {fastest_sku}."
-            )
+            reason_ko = f"중급 GPU({canon_target})에서 상위 대비 +{time_diff_vs_fastest_min}분({slowdown_vs_fastest_pct}%) 차이로 균형 배치되었습니다."
+            reason_en = f"Mid-tier {canon_target} adds only +{time_diff_vs_fastest_min}m ({slowdown_vs_fastest_pct}%) vs {fastest_sku}."
     else:
         # Heavy / long / high-utilization job where flagship hardware saves substantial real time!
         if is_flagship and time_saved_over_cheapest_min >= 15.0:
@@ -337,35 +333,39 @@ def compute_rightsize_efficiency(
                 f"({speedup_over_cheapest_pct}% Amdahl speedup) on flagship {canon_target}."
             )
         elif not target_acceptable_vs_fastest:
-            slow_pen = min(45.0, (slowdown_vs_fastest_pct - max_slow) * 0.45 + min(20.0, time_diff_vs_fastest_min / 6.0))
+            slow_pen = min(
+                45.0,
+                (slowdown_vs_fastest_pct - max_slow) * 0.45
+                + min(20.0, time_diff_vs_fastest_min / 6.0),
+            )
             score = max(15.0, base - slow_pen)
-            reason_ko = (
-                f"하위 GPU({canon_target}) 배치 시 상위 대비 +{time_diff_vs_fastest_min}분({slowdown_vs_fastest_pct}% 지연) 손실이 발생하여 감점되었습니다."
-            )
-            reason_en = (
-                f"Placing heavy job on {canon_target} incurs +{time_diff_vs_fastest_min}m ({slowdown_vs_fastest_pct}% slowdown) vs {fastest_sku}."
-            )
+            reason_ko = f"하위 GPU({canon_target}) 배치 시 상위 대비 +{time_diff_vs_fastest_min}분({slowdown_vs_fastest_pct}% 지연) 손실이 발생하여 감점되었습니다."
+            reason_en = f"Placing heavy job on {canon_target} incurs +{time_diff_vs_fastest_min}m ({slowdown_vs_fastest_pct}% slowdown) vs {fastest_sku}."
         else:
             score = min(92.0, base + 12.0 - opp_tier * 8.0)
-            reason_ko = (
-                f"허용 지연 범위 내(+{time_diff_vs_fastest_min}분, {slowdown_vs_fastest_pct}%)로 효율 배치되었습니다."
-            )
-            reason_en = (
-                f"Within acceptable slowdown (+{time_diff_vs_fastest_min}m, {slowdown_vs_fastest_pct}%) on {canon_target}."
-            )
+            reason_ko = f"허용 지연 범위 내(+{time_diff_vs_fastest_min}분, {slowdown_vs_fastest_pct}%)로 효율 배치되었습니다."
+            reason_en = f"Within acceptable slowdown (+{time_diff_vs_fastest_min}m, {slowdown_vs_fastest_pct}%) on {canon_target}."
 
     # Queue scheduler priority score (0..1000 scale) for PluggableSchedulerEngine ("efficiency_rightsize"):
     # - For a flagship target SKU: jobs with highest absolute time saved * utilization win the flagship slot!
     # - For a value/lower target SKU: jobs with lowest slowdown (downshift-friendly) drain rapidly!
     if is_flagship:
         sched_priority = round(
-            min(950.0, 120.0 + time_saved_over_cheapest_min * 4.2 * u + speedup_over_cheapest_pct * 1.4)
+            min(
+                950.0,
+                120.0 + time_saved_over_cheapest_min * 4.2 * u + speedup_over_cheapest_pct * 1.4,
+            )
             - (260.0 if negligible_gain_from_flagship else 0.0),
             3,
         )
     else:
         sched_priority = round(
-            min(920.0, 680.0 - min(420.0, slowdown_vs_fastest_pct * 3.5) + (180.0 if downshift_recommended else 0.0)),
+            min(
+                920.0,
+                680.0
+                - min(420.0, slowdown_vs_fastest_pct * 3.5)
+                + (180.0 if downshift_recommended else 0.0),
+            ),
             3,
         )
 
@@ -391,6 +391,7 @@ def compute_rightsize_efficiency(
         "reason_ko": reason_ko,
         "reason_en": reason_en,
     }
+
 
 DEFAULT_MULTIFACTOR_WEIGHTS: dict[str, float] = {
     "w_age": 1.5,
@@ -593,7 +594,9 @@ def compute_apex_throughput_flow_score(
     )
     u = max(0.08, min(0.98, u_pct / 100.0))
 
-    target_gain, opp_tier, canon_target = resolve_sku_gain_and_tier(workload_profile, target_gpu_sku)
+    target_gain, opp_tier, canon_target = resolve_sku_gain_and_tier(
+        workload_profile, target_gpu_sku
+    )
     eff_target_gain = target_gain * (0.55 if target_is_mig else 1.0)
 
     pool_skus = list(available_skus or [])
@@ -648,7 +651,9 @@ def compute_apex_throughput_flow_score(
             lossless_downshift = True
 
     # 3) Work-Conserving Soft Gang Anti-Fragmentation
-    gang_adj = -160.0 if (int(gpus) < 4 and node_is_gang_reserved and has_non_gang_alternative) else 0.0
+    gang_adj = (
+        -160.0 if (int(gpus) < 4 and node_is_gang_reserved and has_non_gang_alternative) else 0.0
+    )
 
     # 4) Weighted Per-GPU SRPT (Smith's Rule)
     tier_mult = {"emergency": 2.3, "high": 1.38, "normal": 1.0, "spot": 0.68}.get(
@@ -922,7 +927,8 @@ def plan_apex_v4_surgical_spot_preemptions(
 
     # Eligible GPU spot victims (respecting checkpoint readiness & immunity window)
     eligible_spots = [
-        r for r in running_jobs
+        r
+        for r in running_jobs
         if int(r.get("gpus", 1)) >= 1
         and str(r.get("priority_tier", "normal")) == "spot"
         and bool(r.get("preemptible", True))
@@ -941,7 +947,11 @@ def plan_apex_v4_surgical_spot_preemptions(
         q_est = float(q.get("estimated_minutes", 60.0))
         q_wf = str(q.get("workload_profile", "llm_bf16"))
         q_sm = float(q.get("expected_sm_util_pct") or 55.0)
-        q_wait = max(0.0, (now_ts - float(q.get("submitted_at_ts", now_ts))) / 60.0) if now_ts > 0 else 0.0
+        q_wait = (
+            max(0.0, (now_ts - float(q.get("submitted_at_ts", now_ts))) / 60.0)
+            if now_ts > 0
+            else 0.0
+        )
         q_tier = str(q.get("priority_tier", "normal"))
         q_dl = q.get("deadline_at")
         fits_now = _can_fit(q_gpus)
@@ -974,11 +984,25 @@ def plan_apex_v4_surgical_spot_preemptions(
                 urgent.append((3, -q_wait, q, False, None))
         elif q_dl:
             # Fast-slot deadline upgrade: even if a slow GPU is free, preempt spot on a faster GPU if needed!
-            free_spds = [_sku_speed(q_wf, str(n["gpu_sku"]), q_sm) for n in nodes if int(n["free_gpus"]) >= q_gpus]
+            free_spds = [
+                _sku_speed(q_wf, str(n["gpu_sku"]), q_sm)
+                for n in nodes
+                if int(n["free_gpus"]) >= q_gpus
+            ]
             best_free_spd = max(free_spds, default=0.5)
-            _u1, free_sl, _f1 = compute_deadline_urgency(q_dl, estimated_minutes=q_est / best_free_spd, now_ts=now_ts)
-            _u2, fast_sl, _f2 = compute_deadline_urgency(q_dl, estimated_minutes=q_est / best_fleet_spd, now_ts=now_ts)
-            if free_sl is not None and fast_sl is not None and free_sl < 20.0 and fast_sl > free_sl + 10.0 and fast_sl >= -5.0:
+            _u1, free_sl, _f1 = compute_deadline_urgency(
+                q_dl, estimated_minutes=q_est / best_free_spd, now_ts=now_ts
+            )
+            _u2, fast_sl, _f2 = compute_deadline_urgency(
+                q_dl, estimated_minutes=q_est / best_fleet_spd, now_ts=now_ts
+            )
+            if (
+                free_sl is not None
+                and fast_sl is not None
+                and free_sl < 20.0
+                and fast_sl > free_sl + 10.0
+                and fast_sl >= -5.0
+            ):
                 urgent.append((1, free_sl, q, True, None))
 
     urgent.sort(key=lambda x: (x[0], x[1]))
@@ -992,12 +1016,22 @@ def plan_apex_v4_surgical_spot_preemptions(
         u_wf = str(ujob.get("workload_profile", "llm_bf16"))
         u_sm = float(ujob.get("expected_sm_util_pct") or 55.0)
         cur_free_spd = max(
-            (_sku_speed(u_wf, str(n["gpu_sku"]), u_sm) for n in nodes if int(n["free_gpus"]) >= u_gpus),
+            (
+                _sku_speed(u_wf, str(n["gpu_sku"]), u_sm)
+                for n in nodes
+                if int(n["free_gpus"]) >= u_gpus
+            ),
             default=0.0,
         )
         cands = [v for v in eligible_spots if str(v["id"]) not in chosen_victim_ids]
         if prio_code == 2 and target_node_name is not None:
-            cands = [v for v in cands if any(str(a.get("node")) == target_node_name for a in (v.get("assigned_nodes") or []))]
+            cands = [
+                v
+                for v in cands
+                if any(
+                    str(a.get("node")) == target_node_name for a in (v.get("assigned_nodes") or [])
+                )
+            ]
         elif prio_code == 3:
             cands = [v for v in cands if float(v.get("attained_gpu_minutes", 0.0)) <= 35.0]
         elif need_fast:
@@ -1007,7 +1041,10 @@ def plan_apex_v4_surgical_spot_preemptions(
                 if not v_nodes:
                     continue
                 nd_obj = node_by_name.get(v_nodes[0])
-                if nd_obj is not None and _sku_speed(u_wf, str(nd_obj["gpu_sku"]), u_sm) > cur_free_spd * 1.25:
+                if (
+                    nd_obj is not None
+                    and _sku_speed(u_wf, str(nd_obj["gpu_sku"]), u_sm) > cur_free_spd * 1.25
+                ):
                     fast_cands.append(v)
             cands = fast_cands
 
@@ -1032,7 +1069,9 @@ def plan_apex_v4_surgical_spot_preemptions(
             for an in v.get("assigned_nodes") or []:
                 t_nd = node_by_name.get(str(an.get("node")))
                 if t_nd is not None:
-                    t_nd["free_gpus"] = min(int(t_nd["total_gpus"]), int(t_nd["free_gpus"]) + int(an.get("gpus", 1)))
+                    t_nd["free_gpus"] = min(
+                        int(t_nd["total_gpus"]), int(t_nd["free_gpus"]) + int(an.get("gpus", 1))
+                    )
             actions.append(
                 {
                     "victim_job_id": v["id"],
@@ -1073,7 +1112,10 @@ def plan_apex_v3_turbo_actions(
             "total_gpus": int(n.get("total_gpus", 0)),
             "free_gpus": int(n.get("free_gpus", n.get("total_gpus", 0))),
             "gpu_sku": str(n.get("gpu_sku") or "NVIDIA-H100-80GB"),
-            "vram_gib": float(n.get("vram_gib") or (95.6 if "BLACKWELL" in str(n.get("gpu_sku", "")).upper() else 32.0)),
+            "vram_gib": float(
+                n.get("vram_gib")
+                or (95.6 if "BLACKWELL" in str(n.get("gpu_sku", "")).upper() else 32.0)
+            ),
             "is_mig": bool(n.get("is_mig", False)),
         }
         for n in cluster_nodes
@@ -1082,24 +1124,33 @@ def plan_apex_v3_turbo_actions(
 
     # 1) Active Defrag Migration for waiting >=4-GPU gang jobs
     waiting_gangs = [
-        q for q in queued_jobs
+        q
+        for q in queued_jobs
         if int(q.get("gpus", 1)) >= 4
         and not any(n["free_gpus"] >= int(q.get("gpus", 1)) for n in nodes)
     ]
     if waiting_gangs:
         for gj in sorted(waiting_gangs, key=lambda j: float(j.get("submitted_at_ts", now_ts))):
             g_need = int(gj.get("gpus", 4))
-            target_nodes = [n for n in nodes if n["total_gpus"] >= g_need and n["free_gpus"] < g_need]
+            target_nodes = [
+                n for n in nodes if n["total_gpus"] >= g_need and n["free_gpus"] < g_need
+            ]
             for tn in target_nodes:
                 need_more = g_need - tn["free_gpus"]
                 other_free = [n for n in nodes if n["node"] != tn["node"] and n["free_gpus"] > 0]
                 movable = [
-                    r for r in running_jobs
+                    r
+                    for r in running_jobs
                     if int(r.get("gpus", 1)) == 1
                     and bool(r.get("checkpoint_ready", True))
-                    and any(str(a.get("node")) == tn["node"] for a in (r.get("assigned_nodes") or []))
+                    and any(
+                        str(a.get("node")) == tn["node"] for a in (r.get("assigned_nodes") or [])
+                    )
                 ]
-                if 0 < need_more <= len(movable) and sum(n["free_gpus"] for n in other_free) >= need_more:
+                if (
+                    0 < need_more <= len(movable)
+                    and sum(n["free_gpus"] for n in other_free) >= need_more
+                ):
                     plan_moves: list[dict[str, Any]] = []
                     rem_free = {n["node"]: n["free_gpus"] for n in other_free}
                     for mj in movable[:need_more]:
@@ -1128,7 +1179,9 @@ def plan_apex_v3_turbo_actions(
         q_sm_raw = q.get("expected_sm_util_pct")
         q_sm = float(q_sm_raw) if q_sm_raw is not None else 55.0
         q_vram = float(q.get("req_vram_gib") or min(16.0, float(q.get("memory_gib", 16.0)) * 0.4))
-        mps_allowed = bool(q.get("allow_mps_colocation", False)) or (q_sm <= 35.0 and q_vram <= 18.0)
+        mps_allowed = bool(q.get("allow_mps_colocation", False)) or (
+            q_sm <= 35.0 and q_vram <= 18.0
+        )
         if not mps_allowed or q_sm > 35.0:
             continue
         for r in running_jobs:
@@ -1136,7 +1189,9 @@ def plan_apex_v3_turbo_actions(
                 continue
             r_sm_raw = r.get("expected_sm_util_pct")
             r_sm = float(r_sm_raw) if r_sm_raw is not None else 55.0
-            r_vram = float(r.get("req_vram_gib") or min(16.0, float(r.get("memory_gib", 16.0)) * 0.4))
+            r_vram = float(
+                r.get("req_vram_gib") or min(16.0, float(r.get("memory_gib", 16.0)) * 0.4)
+            )
             r_node_name = str(r["assigned_nodes"][0].get("node", ""))
             nd = node_by_name.get(r_node_name)
             if nd is None or r_sm > 35.0:
@@ -1162,8 +1217,11 @@ def plan_apex_v3_turbo_actions(
     fp8_waiting = any("fp8" in str(q.get("workload_profile", "")).lower() for q in queued_jobs)
     if not fp8_waiting:
         flagship_nodes = [
-            n for n in nodes
-            if (not n["is_mig"]) and resolve_sku_gain_and_tier("llm_bf16", n["gpu_sku"])[1] >= 0.70 and n["free_gpus"] > 0
+            n
+            for n in nodes
+            if (not n["is_mig"])
+            and resolve_sku_gain_and_tier("llm_bf16", n["gpu_sku"])[1] >= 0.70
+            and n["free_gpus"] > 0
         ]
         for q in queued_jobs:
             q_gpus = int(q.get("gpus", 1))
@@ -1171,7 +1229,11 @@ def plan_apex_v3_turbo_actions(
                 continue
             if any(n["free_gpus"] >= q_gpus for n in nodes):
                 continue
-            wait_min = max(0.0, (now_ts - float(q.get("submitted_at_ts", now_ts))) / 60.0) if now_ts > 0 else 45.0
+            wait_min = (
+                max(0.0, (now_ts - float(q.get("submitted_at_ts", now_ts))) / 60.0)
+                if now_ts > 0
+                else 45.0
+            )
             for fn in flagship_nodes:
                 if fn["free_gpus"] >= 2:
                     elastic_equivalences.append(
@@ -1201,8 +1263,11 @@ def plan_apex_v3_turbo_actions(
     # 4) Opportunistic Upgrade Migration to Idle Flagship GPU (when queue is empty!)
     if not queued_jobs:
         idle_flagships = [
-            n for n in nodes
-            if (not n["is_mig"]) and n["free_gpus"] > 0 and resolve_sku_gain_and_tier("llm_fp8", n["gpu_sku"])[1] >= 0.70
+            n
+            for n in nodes
+            if (not n["is_mig"])
+            and n["free_gpus"] > 0
+            and resolve_sku_gain_and_tier("llm_fp8", n["gpu_sku"])[1] >= 0.70
         ]
         for fn in idle_flagships:
             for r in running_jobs:
@@ -1220,7 +1285,11 @@ def plan_apex_v3_turbo_actions(
                 new_g = resolve_sku_gain_and_tier(wf, fn["gpu_sku"])[0]
                 cur_spd = 1.0 / ((1.0 - u) + u / max(0.2, cur_g))
                 new_spd = 1.0 / ((1.0 - u) + u / max(0.2, new_g))
-                est_rem = max(10.0, float(r.get("estimated_minutes", 60.0)) - float(r.get("attained_gpu_minutes", 0.0)))
+                est_rem = max(
+                    10.0,
+                    float(r.get("estimated_minutes", 60.0))
+                    - float(r.get("attained_gpu_minutes", 0.0)),
+                )
                 saved_min = (est_rem / max(0.25, cur_spd)) - ((est_rem + 2.0) / max(0.25, new_spd))
                 if saved_min >= 25.0:
                     upgrade_migrations.append(
@@ -1273,13 +1342,9 @@ def match_apex_bipartite_batch(
             "nvlink_enabled": bool(n.get("nvlink_enabled", False)),
             "is_mig": bool(n.get("is_mig", False)),
             "eta_free_minutes": (
-                float(n["eta_free_minutes"])
-                if n.get("eta_free_minutes") is not None
-                else None
+                float(n["eta_free_minutes"]) if n.get("eta_free_minutes") is not None else None
             ),
-            "total_cpus": (
-                int(n["total_cpus"]) if n.get("total_cpus") is not None else None
-            ),
+            "total_cpus": (int(n["total_cpus"]) if n.get("total_cpus") is not None else None),
             "free_cpus": (
                 int(n["free_cpus"])
                 if n.get("free_cpus") is not None
@@ -1288,16 +1353,20 @@ def match_apex_bipartite_batch(
             "free_memory_gib": (
                 float(n["free_memory_gib"])
                 if n.get("free_memory_gib") is not None
-                else (float(n["total_memory_gib"]) if n.get("total_memory_gib") is not None else None)
+                else (
+                    float(n["total_memory_gib"]) if n.get("total_memory_gib") is not None else None
+                )
             ),
             "free_storage_gib": (
                 float(n["free_storage_gib"])
                 if n.get("free_storage_gib") is not None
-                else (float(n["total_storage_gib"]) if n.get("total_storage_gib") is not None else None)
+                else (
+                    float(n["total_storage_gib"])
+                    if n.get("total_storage_gib") is not None
+                    else None
+                )
             ),
-            "temp_c": (
-                float(n["temp_c"]) if n.get("temp_c") is not None else None
-            ),
+            "temp_c": (float(n["temp_c"]) if n.get("temp_c") is not None else None),
             "ecc_sbe_count": int(n.get("ecc_sbe_count") or 0),
         }
         for n in cluster_nodes
@@ -1310,9 +1379,13 @@ def match_apex_bipartite_batch(
     def _host_fits(nd: dict[str, Any], job: dict[str, Any]) -> bool:
         if nd["free_cpus"] is not None and int(nd["free_cpus"]) < int(job.get("cpus", 0)):
             return False
-        if nd["free_memory_gib"] is not None and float(nd["free_memory_gib"]) < float(job.get("memory_gib", 0.0)):
+        if nd["free_memory_gib"] is not None and float(nd["free_memory_gib"]) < float(
+            job.get("memory_gib", 0.0)
+        ):
             return False
-        if nd["free_storage_gib"] is not None and float(nd["free_storage_gib"]) < float(job.get("storage_gib", 0.0)):
+        if nd["free_storage_gib"] is not None and float(nd["free_storage_gib"]) < float(
+            job.get("storage_gib", 0.0)
+        ):
             return False
         return True
 
@@ -1320,9 +1393,13 @@ def match_apex_bipartite_batch(
         if nd["free_cpus"] is not None:
             nd["free_cpus"] = max(0, int(nd["free_cpus"]) - int(job.get("cpus", 0)))
         if nd["free_memory_gib"] is not None:
-            nd["free_memory_gib"] = max(0.0, float(nd["free_memory_gib"]) - float(job.get("memory_gib", 0.0)))
+            nd["free_memory_gib"] = max(
+                0.0, float(nd["free_memory_gib"]) - float(job.get("memory_gib", 0.0))
+            )
         if nd["free_storage_gib"] is not None:
-            nd["free_storage_gib"] = max(0.0, float(nd["free_storage_gib"]) - float(job.get("storage_gib", 0.0)))
+            nd["free_storage_gib"] = max(
+                0.0, float(nd["free_storage_gib"]) - float(job.get("storage_gib", 0.0))
+            )
 
     team_running_gpus: dict[str, int] = {}
     for r in running:
@@ -1341,7 +1418,9 @@ def match_apex_bipartite_batch(
         tot_run = sum(team_running_gpus.values())
         run_share = (team_running_gpus.get(team_id, 0) / tot_run) if tot_run > 0 else fair_share
         tot_hist = sum(max(0.0, float(v)) for v in usage.values())
-        hist_share = (max(0.0, float(usage.get(team_id, 0.0))) / tot_hist) if tot_hist > 1e-6 else fair_share
+        hist_share = (
+            (max(0.0, float(usage.get(team_id, 0.0))) / tot_hist) if tot_hist > 1e-6 else fair_share
+        )
         actual_share = 0.45 * run_share + 0.55 * hist_share
         return max(-1.0, min(1.0, (fair_share - actual_share) / max(0.05, fair_share)))
 
@@ -1349,7 +1428,11 @@ def match_apex_bipartite_batch(
         gang_reserved_nodes: set[str] = set()
         for q in remaining:
             q_gpus = int(q.get("gpus", 1))
-            q_wait = max(0.0, (now_ts - float(q.get("submitted_at_ts", now_ts))) / 60.0) if now_ts > 0 else 0.0
+            q_wait = (
+                max(0.0, (now_ts - float(q.get("submitted_at_ts", now_ts))) / 60.0)
+                if now_ts > 0
+                else 0.0
+            )
             if q_gpus >= 4 and q_wait >= 20.0:
                 for nd in all_nodes_state:
                     if nd["total_gpus"] >= q_gpus and nd["free_gpus"] < q_gpus:
@@ -1362,17 +1445,27 @@ def match_apex_bipartite_batch(
                 free_slot_refs.append(nd)
         ready_1gpu = [j for j in remaining if int(j.get("gpus", 1)) == 1]
         ready_multi = [
-            j for j in remaining
+            j
+            for j in remaining
             if int(j.get("gpus", 1)) >= 2
             and any(nd["free_gpus"] >= int(j.get("gpus", 1)) for nd in all_nodes_state)
         ]
 
-        if use_hungarian_exact and len(ready_1gpu) >= 2 and len(free_slot_refs) >= 2 and not ready_multi:
+        if (
+            use_hungarian_exact
+            and len(ready_1gpu) >= 2
+            and len(free_slot_refs) >= 2
+            and not ready_multi
+        ):
             neg_inf = -1e12
             wmat: list[list[float]] = []
             details_grid: list[list[dict[str, Any] | None]] = []
             for job in ready_1gpu:
-                wait_min = max(0.0, (now_ts - float(job.get("submitted_at_ts", now_ts))) / 60.0) if now_ts > 0 else 0.0
+                wait_min = (
+                    max(0.0, (now_ts - float(job.get("submitted_at_ts", now_ts))) / 60.0)
+                    if now_ts > 0
+                    else 0.0
+                )
                 team_id = str(job.get("team_id", "default"))
                 deficit = _compute_deficit(team_id)
                 wf_prof = str(job.get("workload_profile", "llm_bf16"))
@@ -1401,7 +1494,9 @@ def match_apex_bipartite_batch(
                         continue
                     cpu_after_pct: float | None = None
                     if nd["total_cpus"] and nd["free_cpus"] is not None:
-                        used_after = (int(nd["total_cpus"]) - int(nd["free_cpus"])) + int(job.get("cpus", 0))
+                        used_after = (int(nd["total_cpus"]) - int(nd["free_cpus"])) + int(
+                            job.get("cpus", 0)
+                        )
                         cpu_after_pct = (used_after / max(1, int(nd["total_cpus"]))) * 100.0
                     detail = compute_apex_throughput_flow_score(
                         workload_profile=wf_prof,
@@ -1459,12 +1554,18 @@ def match_apex_bipartite_batch(
         best: tuple[float, dict[str, Any], dict[str, Any], dict[str, Any]] | None = None
         for job in remaining:
             needed = int(job.get("gpus", 1))
-            wait_min = max(0.0, (now_ts - float(job.get("submitted_at_ts", now_ts))) / 60.0) if now_ts > 0 else 0.0
+            wait_min = (
+                max(0.0, (now_ts - float(job.get("submitted_at_ts", now_ts))) / 60.0)
+                if now_ts > 0
+                else 0.0
+            )
             team_id = str(job.get("team_id", "default"))
             deficit = _compute_deficit(team_id)
             wf_prof = str(job.get("workload_profile", "llm_bf16"))
 
-            fit_nodes = [nd for nd in all_nodes_state if nd["free_gpus"] >= needed and _host_fits(nd, job)]
+            fit_nodes = [
+                nd for nd in all_nodes_state if nd["free_gpus"] >= needed and _host_fits(nd, job)
+            ]
             if not fit_nodes:
                 continue
             has_non_gang_alt = any(nd["node"] not in gang_reserved_nodes for nd in fit_nodes)
@@ -1487,7 +1588,9 @@ def match_apex_bipartite_batch(
             for nd in fit_nodes:
                 cpu_after_pct_m: float | None = None
                 if nd["total_cpus"] and nd["free_cpus"] is not None:
-                    used_after_m = (int(nd["total_cpus"]) - int(nd["free_cpus"])) + int(job.get("cpus", 0))
+                    used_after_m = (int(nd["total_cpus"]) - int(nd["free_cpus"])) + int(
+                        job.get("cpus", 0)
+                    )
                     cpu_after_pct_m = (used_after_m / max(1, int(nd["total_cpus"]))) * 100.0
                 detail = compute_apex_throughput_flow_score(
                     workload_profile=wf_prof,
@@ -1579,14 +1682,16 @@ def select_mixed_cpu_node(
         if n.get("free_memory_gib") is not None and float(n["free_memory_gib"]) < need_m:
             return False
         need_st = max(0.0, float(job.get("storage_gib", 0.0)))
-        if need_st > 0.0 and n.get("free_storage_gib") is not None and float(n["free_storage_gib"]) < need_st:
+        if (
+            need_st > 0.0
+            and n.get("free_storage_gib") is not None
+            and float(n["free_storage_gib"]) < need_st
+        ):
             return False
         return True
 
     # Tier 1: Dedicated CPU-only nodes (`total_gpus == 0`) first — bin-pack to keep headroom consolidated
-    cpu_only_fits = [
-        n for n in cluster_nodes if int(n.get("total_gpus", 0)) == 0 and _raw_fits(n)
-    ]
+    cpu_only_fits = [n for n in cluster_nodes if int(n.get("total_gpus", 0)) == 0 and _raw_fits(n)]
     if cpu_only_fits:
         chosen = min(
             cpu_only_fits,
@@ -1676,7 +1781,8 @@ def plan_gpu_priority_cpu_reclaims(
     ]
 
     spilled_victims = [
-        r for r in running_jobs
+        r
+        for r in running_jobs
         if int(r.get("gpus", 0)) == 0
         and bool(r.get("preemptible", True))
         and bool(r.get("spilled_on_gpu_node", False))
@@ -1704,13 +1810,16 @@ def plan_gpu_priority_cpu_reclaims(
             return False
         if nd["total_cpus"] > 0 and nd["free_cpus"] < int(q.get("cpus", 4)):
             return False
-        if nd["total_memory_gib"] > 0.0 and nd["free_memory_gib"] < float(q.get("memory_gib", 16.0)):
+        if nd["total_memory_gib"] > 0.0 and nd["free_memory_gib"] < float(
+            q.get("memory_gib", 16.0)
+        ):
             return False
         return True
 
     def _victims_on_node(node_name: str) -> list[dict[str, Any]]:
         cands = [
-            v for v in spilled_victims
+            v
+            for v in spilled_victims
             if str(v["id"]) not in chosen_ids
             and any(str(a.get("node")) == node_name for a in (v.get("assigned_nodes") or []))
         ]
@@ -1747,7 +1856,11 @@ def plan_gpu_priority_cpu_reclaims(
                 v_c = int(v.get("cpus", 4))
                 v_m = float(v.get("memory_gib", 16.0))
                 chosen_ids.add(str(v["id"]))
-                nd["free_cpus"] = min(nd["total_cpus"], nd["free_cpus"] + v_c) if nd["total_cpus"] > 0 else nd["free_cpus"] + v_c
+                nd["free_cpus"] = (
+                    min(nd["total_cpus"], nd["free_cpus"] + v_c)
+                    if nd["total_cpus"] > 0
+                    else nd["free_cpus"] + v_c
+                )
                 nd["free_memory_gib"] = (
                     min(nd["total_memory_gib"], nd["free_memory_gib"] + v_m)
                     if nd["total_memory_gib"] > 0.0
@@ -1770,7 +1883,9 @@ def plan_gpu_priority_cpu_reclaims(
     for nd in nodes:
         if nd["total_gpus"] <= 0 or nd["free_gpus"] >= nd["total_gpus"] or nd["total_cpus"] <= 0:
             continue
-        while ((nd["total_cpus"] - nd["free_cpus"]) / max(1, nd["total_cpus"])) > dataloader_throttle_threshold:
+        while (
+            (nd["total_cpus"] - nd["free_cpus"]) / max(1, nd["total_cpus"])
+        ) > dataloader_throttle_threshold:
             v_list = _victims_on_node(nd["node"])
             if not v_list:
                 break
@@ -1819,10 +1934,15 @@ def compute_cluster_efficiency_scorecard(
       4) DataLoader Health Score (15%): Active GPU nodes kept below 85% host CPU pressure.
       5) Deadline SLA Score (15%): Share of deadline jobs meeting their SLA.
     """
-    eff_goodput = max(0.0, min(100.0, float(goodput_pct) * max(0.0, 1.0 - float(zombie_gpu_pct) / 100.0)))
+    eff_goodput = max(
+        0.0, min(100.0, float(goodput_pct) * max(0.0, 1.0 - float(zombie_gpu_pct) / 100.0))
+    )
     flow_score = max(
         0.0,
-        min(100.0, 100.0 / (1.0 + max(0.0, float(avg_wait_minutes)) / max(10.0, float(avg_run_minutes)))),
+        min(
+            100.0,
+            100.0 / (1.0 + max(0.0, float(avg_wait_minutes)) / max(10.0, float(avg_run_minutes))),
+        ),
     )
     anti_stranding = max(0.0, min(100.0, 100.0 - max(0.0, float(gpu_stranding_pct)) * 2.5))
     dl_health = max(0.0, min(100.0, 100.0 - max(0.0, float(dataloader_throttling_pct)) * 0.6))
@@ -1837,17 +1957,19 @@ def compute_cluster_efficiency_scorecard(
         1,
     )
     grade = (
-        "S" if composite >= 90.0 else (
-            "A" if composite >= 82.0 else (
-                "B" if composite >= 72.0 else (
-                    "C" if composite >= 60.0 else "D"
-                )
-            )
+        "S"
+        if composite >= 90.0
+        else (
+            "A"
+            if composite >= 82.0
+            else ("B" if composite >= 72.0 else ("C" if composite >= 60.0 else "D"))
         )
     )
     recs: list[str] = []
     if float(gpu_stranding_pct) > 1.0:
-        recs.append("Enable APEX v4 Mixed CPU+GPU anti-stranding reclaim to unblock CPU/RAM-starved GPUs.")
+        recs.append(
+            "Enable APEX v4 Mixed CPU+GPU anti-stranding reclaim to unblock CPU/RAM-starved GPUs."
+        )
     if float(dataloader_throttling_pct) > 12.0:
         recs.append("Keep GPU-node host CPU utilization <=84% via DataLoader headroom guard.")
     if float(zombie_gpu_pct) > 8.0:
@@ -1855,7 +1977,9 @@ def compute_cluster_efficiency_scorecard(
     if float(deadline_hit_pct) < 92.0:
         recs.append("Ensure surgical spot preemption is enabled to protect tight-deadline jobs.")
     if not recs:
-        recs.append("Cluster operating in optimal Pareto frontier across GPU goodput, flow, and CPU co-scheduling.")
+        recs.append(
+            "Cluster operating in optimal Pareto frontier across GPU goodput, flow, and CPU co-scheduling."
+        )
 
     return {
         "efficiency_index": composite,
@@ -1921,7 +2045,8 @@ def plan_proactive_cpu_drain_back(
         return []
 
     spilled_running = [
-        r for r in running_jobs
+        r
+        for r in running_jobs
         if int(r.get("gpus", 0)) == 0
         and bool(r.get("spilled_on_gpu_node", False))
         and bool(r.get("preemptible", True))
@@ -1943,7 +2068,8 @@ def plan_proactive_cpu_drain_back(
         req_c = max(1, int(r.get("cpus", 4)))
         req_m = max(1.0, float(r.get("memory_gib", 16.0)))
         fits = [
-            d for d in cpu_only_nodes
+            d
+            for d in cpu_only_nodes
             if (d["total_cpus"] == 0 or d["free_cpus"] >= req_c)
             and (d["total_memory_gib"] == 0.0 or d["free_memory_gib"] >= req_m)
         ]
@@ -2021,9 +2147,17 @@ def plan_thermal_ecc_evacuations(
     actions: list[dict[str, Any]] = []
     for r in running_jobs:
         r_gpus = int(r.get("gpus", 0))
-        if r_gpus < 1 or not bool(r.get("checkpoint_ready", True)) or not (r.get("assigned_nodes") or []):
+        if (
+            r_gpus < 1
+            or not bool(r.get("checkpoint_ready", True))
+            or not (r.get("assigned_nodes") or [])
+        ):
             continue
-        est_rem = max(0.0, float(r.get("estimated_minutes", 60.0)) - float(r.get("attained_gpu_minutes", 0.0)) / max(1, r_gpus))
+        est_rem = max(
+            0.0,
+            float(r.get("estimated_minutes", 60.0))
+            - float(r.get("attained_gpu_minutes", 0.0)) / max(1, r_gpus),
+        )
         if est_rem < 45.0 or (r_gpus < 2 and est_rem < 90.0):
             continue
         src_name = str(r["assigned_nodes"][0].get("node", ""))

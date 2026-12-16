@@ -90,7 +90,12 @@ def test_v4_13_1_rbac_guardrail_ownership_and_iam_hardening(h) -> None:
         r = client.post(
             "/api/v1/users",
             headers=admin_hdr,
-            json={"username": uname, "password": "UserPassword123!", "role": role, "team_id": "nlp"},
+            json={
+                "username": uname,
+                "password": "UserPassword123!",
+                "role": role,
+                "team_id": "nlp",
+            },
         )
         assert r.status_code == 201, r.text
 
@@ -158,7 +163,9 @@ def test_v4_13_1_rbac_guardrail_ownership_and_iam_hardening(h) -> None:
 
     # 2) Defense-in-depth auth BEFORE body validation + OpenAI 403 Forbidden (not 401)
     assert (
-        client.post("/api/v1/workspaces", headers=hdr_viewer, json={"ide": "jupyterlab"}).status_code
+        client.post(
+            "/api/v1/workspaces", headers=hdr_viewer, json={"ide": "jupyterlab"}
+        ).status_code
         == 403
     )
     assert (
@@ -178,16 +185,28 @@ def test_v4_13_1_rbac_guardrail_ownership_and_iam_hardening(h) -> None:
     )
     assert a1.status_code == 201
     alloc_id = a1.json()["allocation"]["id"]
-    assert client.delete(f"/api/v1/allocator/allocations/{alloc_id}", headers=hdr_res_b).status_code == 403
-    assert client.post(f"/api/v1/allocator/release/{alloc_id}", headers=hdr_res_b).status_code == 403
-    assert client.delete(f"/api/v1/allocator/allocations/{alloc_id}", headers=hdr_res_a).status_code == 200
-
     assert (
-        client.post(f"/api/v1/scheduler/jobs/{j_res.json()['id']}/cancel", headers=hdr_res_b).status_code
+        client.delete(f"/api/v1/allocator/allocations/{alloc_id}", headers=hdr_res_b).status_code
         == 403
     )
     assert (
-        client.post(f"/api/v1/scheduler/jobs/{j_res.json()['id']}/cancel", headers=hdr_res_a).status_code
+        client.post(f"/api/v1/allocator/release/{alloc_id}", headers=hdr_res_b).status_code == 403
+    )
+    assert (
+        client.delete(f"/api/v1/allocator/allocations/{alloc_id}", headers=hdr_res_a).status_code
+        == 200
+    )
+
+    assert (
+        client.post(
+            f"/api/v1/scheduler/jobs/{j_res.json()['id']}/cancel", headers=hdr_res_b
+        ).status_code
+        == 403
+    )
+    assert (
+        client.post(
+            f"/api/v1/scheduler/jobs/{j_res.json()['id']}/cancel", headers=hdr_res_a
+        ).status_code
         == 200
     )
 

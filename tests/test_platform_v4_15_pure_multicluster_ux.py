@@ -233,7 +233,10 @@ def test_pure_multicluster_lifecycle_monitoring_and_rbac(h, monkeypatch):
     r_b = client.post(
         "/api/v1/clusters",
         headers=admin_hdr,
-        json={"name": "storage-edge", "kubeconfig": _make_kc("storage-edge", "https://10.0.0.185:6443")},
+        json={
+            "name": "storage-edge",
+            "kubeconfig": _make_kc("storage-edge", "https://10.0.0.185:6443"),
+        },
     )
     assert r_b.status_code == 201
     cid_b = r_b.json()["cluster"]["id"]
@@ -242,7 +245,10 @@ def test_pure_multicluster_lifecycle_monitoring_and_rbac(h, monkeypatch):
 
     # 3) Unified IDs across /clusters, /fleet-summary, and /cluster-monitor/clusters (NO builtin!)
     reg_ids = [c["id"] for c in client.get("/api/v1/clusters", headers=admin_hdr).json()["items"]]
-    fleet_ids = [c["id"] for c in client.get("/api/v1/clusters/fleet-summary", headers=admin_hdr).json()["clusters"]]
+    fleet_ids = [
+        c["id"]
+        for c in client.get("/api/v1/clusters/fleet-summary", headers=admin_hdr).json()["clusters"]
+    ]
     mon_resp = client.get("/api/v1/cluster-monitor/clusters", headers=admin_hdr).json()
     mon_ids = [c["id"] for c in mon_resp["items"]]
     assert set(reg_ids) == {cid_a, cid_b}
@@ -258,12 +264,18 @@ def test_pure_multicluster_lifecycle_monitoring_and_rbac(h, monkeypatch):
     assert len(t_def["history"]) >= 1
 
     # Cached overview/nodes/gpus/history are also isolated per cluster_id!
-    ov_a = client.get(f"/api/v1/cluster-monitor/overview?cluster_id={cid_a}", headers=admin_hdr).json()
+    ov_a = client.get(
+        f"/api/v1/cluster-monitor/overview?cluster_id={cid_a}", headers=admin_hdr
+    ).json()
     assert ov_a["total_gpus"] == 2
-    ov_b = client.get(f"/api/v1/cluster-monitor/overview?cluster_id={cid_b}", headers=admin_hdr).json()
+    ov_b = client.get(
+        f"/api/v1/cluster-monitor/overview?cluster_id={cid_b}", headers=admin_hdr
+    ).json()
     assert ov_b["total_gpus"] == 0
 
-    t_b = client.get(f"/api/v1/cluster-monitor/topology?cluster_id={cid_b}", headers=admin_hdr).json()
+    t_b = client.get(
+        f"/api/v1/cluster-monitor/topology?cluster_id={cid_b}", headers=admin_hdr
+    ).json()
     assert t_b["unreachable"] is True
     assert t_b["zones"] == []
 
@@ -293,11 +305,31 @@ def test_pure_multicluster_lifecycle_monitoring_and_rbac(h, monkeypatch):
     ).json()["access_token"]
     bob_hdr = {"Authorization": f"Bearer {bob_tok}"}
 
-    assert [c["id"] for c in client.get("/api/v1/clusters", headers=bob_hdr).json()["items"]] == [cid_a]
-    assert [c["id"] for c in client.get("/api/v1/cluster-monitor/clusters", headers=bob_hdr).json()["items"]] == [cid_a]
-    assert client.get(f"/api/v1/cluster-monitor/topology?cluster_id={cid_a}", headers=bob_hdr).status_code == 200
-    assert client.get(f"/api/v1/cluster-monitor/topology?cluster_id={cid_b}", headers=bob_hdr).status_code == 403
-    assert client.get(f"/api/v1/cluster-monitor/overview?cluster_id={cid_b}", headers=bob_hdr).status_code == 403
+    assert [c["id"] for c in client.get("/api/v1/clusters", headers=bob_hdr).json()["items"]] == [
+        cid_a
+    ]
+    assert [
+        c["id"]
+        for c in client.get("/api/v1/cluster-monitor/clusters", headers=bob_hdr).json()["items"]
+    ] == [cid_a]
+    assert (
+        client.get(
+            f"/api/v1/cluster-monitor/topology?cluster_id={cid_a}", headers=bob_hdr
+        ).status_code
+        == 200
+    )
+    assert (
+        client.get(
+            f"/api/v1/cluster-monitor/topology?cluster_id={cid_b}", headers=bob_hdr
+        ).status_code
+        == 403
+    )
+    assert (
+        client.get(
+            f"/api/v1/cluster-monitor/overview?cluster_id={cid_b}", headers=bob_hdr
+        ).status_code
+        == 403
+    )
 
     # 7) Delete Cluster B (current default) -> auto-promotes Cluster A back to default; delete Cluster A -> 0 clusters
     assert client.delete(f"/api/v1/clusters/{cid_b}", headers=admin_hdr).status_code == 200

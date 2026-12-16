@@ -44,12 +44,41 @@ def test_v45_nvidia_smi_topo_parser_and_topology_aware_gang_selection():
             "node": "multi-gpu-01",
             "ready": True,
             "observed_topo_matrix": parsed["topo_matrix"],
-            "interconnect": {"protocol": "InfiniBand NDR", "link_speed_gbps": 400, "rdma_enabled": True},
+            "interconnect": {
+                "protocol": "InfiniBand NDR",
+                "link_speed_gbps": 400,
+                "rdma_enabled": True,
+            },
             "gpus": [
-                {"gpu_index": 0, "gpu_sku": "NVIDIA-A100-80GB", "vram_total_gib": 80, "temp_c": 32, "allocated": False},
-                {"gpu_index": 1, "gpu_sku": "NVIDIA-A100-80GB", "vram_total_gib": 80, "temp_c": 60, "allocated": True, "pod_name": "busy-0"},
-                {"gpu_index": 2, "gpu_sku": "NVIDIA-A100-80GB", "vram_total_gib": 80, "temp_c": 40, "allocated": False},
-                {"gpu_index": 3, "gpu_sku": "NVIDIA-A100-80GB", "vram_total_gib": 80, "temp_c": 41, "allocated": False},
+                {
+                    "gpu_index": 0,
+                    "gpu_sku": "NVIDIA-A100-80GB",
+                    "vram_total_gib": 80,
+                    "temp_c": 32,
+                    "allocated": False,
+                },
+                {
+                    "gpu_index": 1,
+                    "gpu_sku": "NVIDIA-A100-80GB",
+                    "vram_total_gib": 80,
+                    "temp_c": 60,
+                    "allocated": True,
+                    "pod_name": "busy-0",
+                },
+                {
+                    "gpu_index": 2,
+                    "gpu_sku": "NVIDIA-A100-80GB",
+                    "vram_total_gib": 80,
+                    "temp_c": 40,
+                    "allocated": False,
+                },
+                {
+                    "gpu_index": 3,
+                    "gpu_sku": "NVIDIA-A100-80GB",
+                    "vram_total_gib": 80,
+                    "temp_c": 41,
+                    "allocated": False,
+                },
             ],
         }
     ]
@@ -87,7 +116,10 @@ def test_v45_per_gpu_history_gb10_titan_scheduling_and_drilldown_ui(h):
     hdr = {"Authorization": f"Bearer {tok}"}
 
     # Ingest 2 real snapshots for spark-6bd6 (GB10 121.7GiB) & workstation1 (TITAN RTX 24GiB) & workstation2 (0 GPU)
-    for sm_gb10, vram_gb10, sm_titan, vram_titan in [(12.0, 20.0, 45.0, 8.0), (28.0, 48.0, 62.0, 14.0)]:
+    for sm_gb10, vram_gb10, sm_titan, vram_titan in [
+        (12.0, 20.0, 45.0, 8.0),
+        (28.0, 48.0, 62.0, 14.0),
+    ]:
         ing = client.post(
             "/api/v1/cluster-monitor/ingest",
             headers=hdr,
@@ -104,7 +136,11 @@ def test_v45_per_gpu_history_gb10_titan_scheduling_and_drilldown_ui(h):
                         "cpu_util_pct": 4.2,
                         "ram_util_pct": 18.0,
                         "internal_ip": "10.1.92.13",
-                        "interconnect": {"protocol": "RDMA / RoCEv2", "link_speed_gbps": 200, "rdma_enabled": True},
+                        "interconnect": {
+                            "protocol": "RDMA / RoCEv2",
+                            "link_speed_gbps": 200,
+                            "rdma_enabled": True,
+                        },
                         "gpus": [
                             {
                                 "gpu_index": 0,
@@ -132,7 +168,11 @@ def test_v45_per_gpu_history_gb10_titan_scheduling_and_drilldown_ui(h):
                         "cpu_util_pct": 8.0,
                         "ram_util_pct": 22.0,
                         "internal_ip": "10.1.92.11",
-                        "interconnect": {"protocol": "Ethernet LAN", "link_speed_gbps": 10, "rdma_enabled": False},
+                        "interconnect": {
+                            "protocol": "Ethernet LAN",
+                            "link_speed_gbps": 10,
+                            "rdma_enabled": False,
+                        },
                         "gpus": [
                             {
                                 "gpu_index": 0,
@@ -195,7 +235,12 @@ def test_v45_per_gpu_history_gb10_titan_scheduling_and_drilldown_ui(h):
     m_small = client.post(
         "/api/v1/allocator/match",
         headers=hdr,
-        json={"workload_type": "inference", "model_params_b": 7, "precision": "int4", "objective": "min_cost"},
+        json={
+            "workload_type": "inference",
+            "model_params_b": 7,
+            "precision": "int4",
+            "objective": "min_cost",
+        },
     )
     assert m_small.status_code == 200
     best_small = m_small.json()["best_match"]

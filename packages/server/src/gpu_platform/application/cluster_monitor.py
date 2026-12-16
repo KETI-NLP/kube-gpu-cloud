@@ -44,19 +44,99 @@ _SKU_HOURLY_MICROCREDITS: dict[str, int] = {
 
 # Canonical GPU compute & memory performance metadata (shared by Topology UI & SmartGpuAllocator)
 GPU_PERF_CATALOG: dict[str, dict[str, Any]] = {
-    "NVIDIA-B200-192GB": {"fp16_tflops": 2250.0, "fp8_tflops": 4500.0, "mem_bw_gbps": 8000.0, "nvlink_gbps": 1800.0, "tier": "flagship"},
-    "NVIDIA-H200-141GB": {"fp16_tflops": 989.0, "fp8_tflops": 1979.0, "mem_bw_gbps": 4800.0, "nvlink_gbps": 900.0, "tier": "flagship"},
-    "NVIDIA-H100-80GB": {"fp16_tflops": 989.0, "fp8_tflops": 1979.0, "mem_bw_gbps": 3350.0, "nvlink_gbps": 900.0, "tier": "flagship"},
-    "NVIDIA-A100-80GB": {"fp16_tflops": 312.0, "fp8_tflops": 312.0, "mem_bw_gbps": 2039.0, "nvlink_gbps": 600.0, "tier": "datacenter"},
-    "NVIDIA-A100-40GB": {"fp16_tflops": 312.0, "fp8_tflops": 312.0, "mem_bw_gbps": 1555.0, "nvlink_gbps": 600.0, "tier": "datacenter"},
-    "NVIDIA-L40S-48GB": {"fp16_tflops": 362.0, "fp8_tflops": 733.0, "mem_bw_gbps": 864.0, "nvlink_gbps": 0.0, "tier": "midrange"},
-    "NVIDIA-L4-24GB": {"fp16_tflops": 121.0, "fp8_tflops": 242.0, "mem_bw_gbps": 300.0, "nvlink_gbps": 0.0, "tier": "edge"},
-    "NVIDIA-GB10": {"fp16_tflops": 250.0, "fp8_tflops": 500.0, "mem_bw_gbps": 273.0, "nvlink_gbps": 0.0, "tier": "blackwell_unified"},
-    "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition": {"fp16_tflops": 504.0, "fp8_tflops": 1008.0, "mem_bw_gbps": 1792.0, "nvlink_gbps": 0.0, "tdp_w": 600.0, "tier": "datacenter_blackwell"},
-    "Tesla-V100-SXM2-32GB": {"fp16_tflops": 125.0, "fp8_tflops": 0.0, "mem_bw_gbps": 900.0, "nvlink_gbps": 300.0, "tdp_w": 300.0, "tier": "datacenter_sxm"},
-    "NVIDIA-RTX-5090-32GB": {"fp16_tflops": 419.0, "fp8_tflops": 838.0, "mem_bw_gbps": 1792.0, "nvlink_gbps": 0.0, "tier": "workstation"},
-    "NVIDIA-RTX-4090-24GB": {"fp16_tflops": 165.0, "fp8_tflops": 330.0, "mem_bw_gbps": 1008.0, "nvlink_gbps": 0.0, "tier": "workstation"},
-    "NVIDIA-TITAN-RTX": {"fp16_tflops": 130.0, "fp8_tflops": 130.0, "mem_bw_gbps": 672.0, "nvlink_gbps": 100.0, "tier": "workstation"},
+    "NVIDIA-B200-192GB": {
+        "fp16_tflops": 2250.0,
+        "fp8_tflops": 4500.0,
+        "mem_bw_gbps": 8000.0,
+        "nvlink_gbps": 1800.0,
+        "tier": "flagship",
+    },
+    "NVIDIA-H200-141GB": {
+        "fp16_tflops": 989.0,
+        "fp8_tflops": 1979.0,
+        "mem_bw_gbps": 4800.0,
+        "nvlink_gbps": 900.0,
+        "tier": "flagship",
+    },
+    "NVIDIA-H100-80GB": {
+        "fp16_tflops": 989.0,
+        "fp8_tflops": 1979.0,
+        "mem_bw_gbps": 3350.0,
+        "nvlink_gbps": 900.0,
+        "tier": "flagship",
+    },
+    "NVIDIA-A100-80GB": {
+        "fp16_tflops": 312.0,
+        "fp8_tflops": 312.0,
+        "mem_bw_gbps": 2039.0,
+        "nvlink_gbps": 600.0,
+        "tier": "datacenter",
+    },
+    "NVIDIA-A100-40GB": {
+        "fp16_tflops": 312.0,
+        "fp8_tflops": 312.0,
+        "mem_bw_gbps": 1555.0,
+        "nvlink_gbps": 600.0,
+        "tier": "datacenter",
+    },
+    "NVIDIA-L40S-48GB": {
+        "fp16_tflops": 362.0,
+        "fp8_tflops": 733.0,
+        "mem_bw_gbps": 864.0,
+        "nvlink_gbps": 0.0,
+        "tier": "midrange",
+    },
+    "NVIDIA-L4-24GB": {
+        "fp16_tflops": 121.0,
+        "fp8_tflops": 242.0,
+        "mem_bw_gbps": 300.0,
+        "nvlink_gbps": 0.0,
+        "tier": "edge",
+    },
+    "NVIDIA-GB10": {
+        "fp16_tflops": 250.0,
+        "fp8_tflops": 500.0,
+        "mem_bw_gbps": 273.0,
+        "nvlink_gbps": 0.0,
+        "tier": "blackwell_unified",
+    },
+    "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition": {
+        "fp16_tflops": 504.0,
+        "fp8_tflops": 1008.0,
+        "mem_bw_gbps": 1792.0,
+        "nvlink_gbps": 0.0,
+        "tdp_w": 600.0,
+        "tier": "datacenter_blackwell",
+    },
+    "Tesla-V100-SXM2-32GB": {
+        "fp16_tflops": 125.0,
+        "fp8_tflops": 0.0,
+        "mem_bw_gbps": 900.0,
+        "nvlink_gbps": 300.0,
+        "tdp_w": 300.0,
+        "tier": "datacenter_sxm",
+    },
+    "NVIDIA-RTX-5090-32GB": {
+        "fp16_tflops": 419.0,
+        "fp8_tflops": 838.0,
+        "mem_bw_gbps": 1792.0,
+        "nvlink_gbps": 0.0,
+        "tier": "workstation",
+    },
+    "NVIDIA-RTX-4090-24GB": {
+        "fp16_tflops": 165.0,
+        "fp8_tflops": 330.0,
+        "mem_bw_gbps": 1008.0,
+        "nvlink_gbps": 0.0,
+        "tier": "workstation",
+    },
+    "NVIDIA-TITAN-RTX": {
+        "fp16_tflops": 130.0,
+        "fp8_tflops": 130.0,
+        "mem_bw_gbps": 672.0,
+        "nvlink_gbps": 100.0,
+        "tier": "workstation",
+    },
 }
 
 
@@ -92,7 +172,13 @@ def lookup_gpu_perf(sku: str) -> dict[str, Any]:
         return dict(GPU_PERF_CATALOG["NVIDIA-RTX-4090-24GB"])
     if "L4" in u:
         return dict(GPU_PERF_CATALOG["NVIDIA-L4-24GB"])
-    return {"fp16_tflops": 120.0, "fp8_tflops": 120.0, "mem_bw_gbps": 500.0, "nvlink_gbps": 0.0, "tier": "generic"}
+    return {
+        "fp16_tflops": 120.0,
+        "fp8_tflops": 120.0,
+        "mem_bw_gbps": 500.0,
+        "nvlink_gbps": 0.0,
+        "tier": "generic",
+    }
 
 
 def parse_nvidia_smi_topo_matrix(text: str) -> dict[str, Any]:
@@ -115,9 +201,13 @@ def parse_nvidia_smi_topo_matrix(text: str) -> dict[str, Any]:
     if n_gpus == 0:
         return {"observed": False, "topo_matrix": [], "nic_affinity": {}}
 
-    gpu_col_indices = [i for i, col in enumerate(header_cols) if col.startswith("GPU") and col[3:].isdigit()]
+    gpu_col_indices = [
+        i for i, col in enumerate(header_cols) if col.startswith("GPU") and col[3:].isdigit()
+    ]
     nic_col_indices = [
-        (i, col) for i, col in enumerate(header_cols) if col.startswith("NIC") or col.startswith("mlx")
+        (i, col)
+        for i, col in enumerate(header_cols)
+        if col.startswith("NIC") or col.startswith("mlx")
     ]
     matrix: list[list[str]] = []
     nic_affinity: dict[str, dict[str, str]] = {}
@@ -383,7 +473,9 @@ def _infer_vram_gib(gpu_sku: str) -> float:
     return 80.0
 
 
-def poll_in_cluster_k8s_pods(*, namespace: str | None = None, timeout_s: float = 3.0) -> dict[str, Any]:
+def poll_in_cluster_k8s_pods(
+    *, namespace: str | None = None, timeout_s: float = 3.0
+) -> dict[str, Any]:
     """Read live Kubernetes Pods grouped by node via in-cluster ServiceAccount (Zero-SSH, read-only)."""
     creds = _resolve_k8s_credentials()
     if creds is None:
@@ -452,12 +544,21 @@ def _load_in_cluster_node_probes(
     ns = _extract_sa_namespace(token)
     if not ns:
         return {}
-    cm_name = os.environ.get("GPU_PLATFORM_NODE_PROBES_CONFIGMAP", "gpu-platform-node-probes").strip()
+    cm_name = os.environ.get(
+        "GPU_PLATFORM_NODE_PROBES_CONFIGMAP", "gpu-platform-node-probes"
+    ).strip()
     if not cm_name:
         return {}
     try:
         cm = json.loads(
-            _k8s_get_text(host, port, token, ctx, f"/api/v1/namespaces/{ns}/configmaps/{cm_name}", timeout_s=timeout_s)
+            _k8s_get_text(
+                host,
+                port,
+                token,
+                ctx,
+                f"/api/v1/namespaces/{ns}/configmaps/{cm_name}",
+                timeout_s=timeout_s,
+            )
         )
     except Exception:
         return {}
@@ -489,7 +590,9 @@ def _subnet_from_ip(ip_cidr: str) -> str:
         return ""
 
 
-def _infer_inter_node_fabric(gpu_sku: str, gpu_count: int, raw_interconnect: dict[str, Any] | None = None) -> dict[str, Any]:
+def _infer_inter_node_fabric(
+    gpu_sku: str, gpu_count: int, raw_interconnect: dict[str, Any] | None = None
+) -> dict[str, Any]:
     """Normalize Inter-Node fabric strictly from observed probe/input data — NEVER fabricate fake IB or 10G/100G."""
     if isinstance(raw_interconnect, dict) and raw_interconnect.get("protocol"):
         bw = float(raw_interconnect.get("link_speed_gbps", 0.0) or 0.0)
@@ -521,7 +624,9 @@ def _infer_inter_node_fabric(gpu_sku: str, gpu_count: int, raw_interconnect: dic
             "observed": bool(raw_interconnect.get("observed", bw > 0)),
             "tx_gbps": tx,
             "rx_gbps": rx,
-            "util_pct": round(min(100.0, (max(tx, rx) / max(1.0, bw)) * 100.0), 1) if bw > 0 else 0.0,
+            "util_pct": round(min(100.0, (max(tx, rx) / max(1.0, bw)) * 100.0), 1)
+            if bw > 0
+            else 0.0,
         }
     return {
         "protocol": "Ethernet (Unprobed)",
@@ -580,7 +685,11 @@ def _build_intra_node_topology(
     }
 
     # 1) Ground-truth matrix from `nvidia-smi topo -m`
-    if observed_topo_matrix and len(observed_topo_matrix) == n and all(len(r) == n for r in observed_topo_matrix):
+    if (
+        observed_topo_matrix
+        and len(observed_topo_matrix) == n
+        and all(len(r) == n for r in observed_topo_matrix)
+    ):
         links_obs: list[dict[str, Any]] = []
         has_nv = False
         all_nv = n > 1
@@ -601,14 +710,20 @@ def _build_intra_node_topology(
                         "link_type": code,
                         "protocol": proto,
                         "bandwidth_gbps": bw,
-                        "active_gbps": round(min(bw, float(gi.get("nvlink_gbps", 0.0))), 1) if same_job else 0.0,
+                        "active_gbps": round(min(bw, float(gi.get("nvlink_gbps", 0.0))), 1)
+                        if same_job
+                        else 0.0,
                         "active_workload": str(gi.get("pod_name", "")) if same_job else "",
                     }
                 )
         obs_mode = (
             "single_gpu_pcie"
             if n == 1
-            else ("nvswitch_full_mesh" if all_nv else ("nvlink_pairwise" if has_nv else "pcie_dual_socket"))
+            else (
+                "nvswitch_full_mesh"
+                if all_nv
+                else ("nvlink_pairwise" if has_nv else "pcie_dual_socket")
+            )
         )
         return {
             "mode": obs_mode,
@@ -640,8 +755,12 @@ def _build_intra_node_topology(
         )
         return {
             "mode": "single_gpu_unified" if is_unified else "single_gpu_pcie",
-            "discovery_source": "k8s_dra_pcie_numa" if (g0.get("pcie_root") or g0.get("pci_bus_id")) else "k8s_node_status",
-            "switches": [{"id": "Host-Root-0", "label": sw_label, "kind": "nvlink" if is_unified else "pcie"}],
+            "discovery_source": "k8s_dra_pcie_numa"
+            if (g0.get("pcie_root") or g0.get("pci_bus_id"))
+            else "k8s_node_status",
+            "switches": [
+                {"id": "Host-Root-0", "label": sw_label, "kind": "nvlink" if is_unified else "pcie"}
+            ],
             "links": [],
             "topo_matrix": [["X"]],
             "nic_affinity": dict(nic_affinity or {}),
@@ -652,7 +771,9 @@ def _build_intra_node_topology(
     fab_u = nvlink_fabric.upper()
     has_dra_pcie = any(g.get("pcie_root") or g.get("numa_node") is not None for g in gpus)
     if has_dra_pcie and not intra_mode and "NVSWITCH" not in fab_u and "NVLINK" not in fab_u:
-        matrix_dra: list[list[str]] = [["X" if i == j else "SYS" for j in range(n)] for i in range(n)]
+        matrix_dra: list[list[str]] = [
+            ["X" if i == j else "SYS" for j in range(n)] for i in range(n)
+        ]
         links_dra: list[dict[str, Any]] = []
         roots = sorted({str(g.get("pcie_root") or f"numa-{g.get('numa_node', 0)}") for g in gpus})
         switches_dra = [
@@ -663,7 +784,9 @@ def _build_intra_node_topology(
             for j in range(i + 1, n):
                 gi, gj = gpus[i], gpus[j]
                 same_root = bool(gi.get("pcie_root")) and gi.get("pcie_root") == gj.get("pcie_root")
-                same_numa = gi.get("numa_node") is not None and gi.get("numa_node") == gj.get("numa_node")
+                same_numa = gi.get("numa_node") is not None and gi.get("numa_node") == gj.get(
+                    "numa_node"
+                )
                 code = "PIX" if same_root else ("PHB" if same_numa else "SYS")
                 proto, bw = _link_code_meta(code)
                 matrix_dra[i][j] = code
@@ -706,7 +829,9 @@ def _build_intra_node_topology(
     switches: list[dict[str, Any]] = []
 
     if mode == "nvswitch_full_mesh":
-        switches = [{"id": "NVSwitch-0", "label": "NVSwitch 4.0 Fabric (900 GB/s)", "kind": "nvswitch"}]
+        switches = [
+            {"id": "NVSwitch-0", "label": "NVSwitch 4.0 Fabric (900 GB/s)", "kind": "nvswitch"}
+        ]
         for i in range(n):
             for j in range(i + 1, n):
                 matrix[i][j] = "NV18"
@@ -733,14 +858,31 @@ def _build_intra_node_topology(
     elif mode == "nvlink_cube_mesh":
         # NVIDIA DGX-1 Hybrid Cube-Mesh (8x V100-SXM2 NVLink 2.0, 300 GB/s per GPU)
         switches = [
-            {"id": "NVCube-Q0", "label": "NVLink 2.0 Quad 0 (GPU 0–3 · 300 GB/s)", "kind": "nvlink"},
-            {"id": "NVCube-Q1", "label": "NVLink 2.0 Quad 1 (GPU 4–7 · 300 GB/s)", "kind": "nvlink"},
+            {
+                "id": "NVCube-Q0",
+                "label": "NVLink 2.0 Quad 0 (GPU 0–3 · 300 GB/s)",
+                "kind": "nvlink",
+            },
+            {
+                "id": "NVCube-Q1",
+                "label": "NVLink 2.0 Quad 1 (GPU 4–7 · 300 GB/s)",
+                "kind": "nvlink",
+            },
         ]
         nv2_pairs = {(0, 3), (1, 2), (4, 7), (5, 6)}
         nv1_pairs = {
-            (0, 1), (0, 2), (1, 3), (2, 3),
-            (4, 5), (4, 6), (5, 7), (6, 7),
-            (0, 4), (1, 5), (2, 6), (3, 7),
+            (0, 1),
+            (0, 2),
+            (1, 3),
+            (2, 3),
+            (4, 5),
+            (4, 6),
+            (5, 7),
+            (6, 7),
+            (0, 4),
+            (1, 5),
+            (2, 6),
+            (3, 7),
         }
         for i in range(n):
             for j in range(i + 1, n):
@@ -780,7 +922,8 @@ def _build_intra_node_topology(
                     matrix[j][i] = "NV4"
                     same_job = bool(gi.get("pod_name")) and gi.get("pod_name") == gj.get("pod_name")
                     active_bw = round(
-                        max(float(gi.get("nvlink_gbps", 0.0)), float(gj.get("nvlink_gbps", 0.0))) * 0.65
+                        max(float(gi.get("nvlink_gbps", 0.0)), float(gj.get("nvlink_gbps", 0.0)))
+                        * 0.65
                         if same_job
                         else 0.0,
                         1,
@@ -828,7 +971,9 @@ def _build_intra_node_topology(
                         "src_gpu": int(gi.get("gpu_index", i)),
                         "dst_gpu": int(gj.get("gpu_index", j)),
                         "link_type": ltype,
-                        "protocol": "PCIe Gen5 Same-Root (PIX)" if same_numa else "Cross-NUMA UPI/QPI (SYS)",
+                        "protocol": "PCIe Gen5 Same-Root (PIX)"
+                        if same_numa
+                        else "Cross-NUMA UPI/QPI (SYS)",
                         "bandwidth_gbps": 64.0 if same_numa else 32.0,
                         "active_gbps": 0.0,
                         "active_workload": "",
@@ -875,8 +1020,18 @@ def build_sample_topology_nodes(*, tick: int = 0) -> list[dict[str, Any]]:
             "cpu_util_pct": round(min(98.0, max(12.0, 46.0 + delta)), 1),
             "ram_util_pct": round(min(96.0, max(20.0, 58.0 + delta * 0.5)), 1),
             "pods": [
-                {"name": "llama3-70b-fsdp-0", "namespace": "ml-training", "phase": "Running", "gpus_requested": 2},
-                {"name": "qwen2-5-vllm-mig", "namespace": "ml-serving", "phase": "Running", "gpus_requested": 1},
+                {
+                    "name": "llama3-70b-fsdp-0",
+                    "namespace": "ml-training",
+                    "phase": "Running",
+                    "gpus_requested": 2,
+                },
+                {
+                    "name": "qwen2-5-vllm-mig",
+                    "namespace": "ml-serving",
+                    "phase": "Running",
+                    "gpus_requested": 1,
+                },
             ],
             "gpus": [
                 {
@@ -963,9 +1118,24 @@ def build_sample_topology_nodes(*, tick: int = 0) -> list[dict[str, Any]]:
             "cpu_util_pct": round(min(95.0, max(10.0, 39.0 + delta)), 1),
             "ram_util_pct": round(min(95.0, max(15.0, 49.5 + delta * 0.5)), 1),
             "pods": [
-                {"name": "vllm-deepseek-r1-0", "namespace": "ml-serving", "phase": "Running", "gpus_requested": 1},
-                {"name": "jupyter-forgot-idle", "namespace": "notebooks", "phase": "Running", "gpus_requested": 1},
-                {"name": "grpo-rlhf-worker-0", "namespace": "ml-training", "phase": "Running", "gpus_requested": 1},
+                {
+                    "name": "vllm-deepseek-r1-0",
+                    "namespace": "ml-serving",
+                    "phase": "Running",
+                    "gpus_requested": 1,
+                },
+                {
+                    "name": "jupyter-forgot-idle",
+                    "namespace": "notebooks",
+                    "phase": "Running",
+                    "gpus_requested": 1,
+                },
+                {
+                    "name": "grpo-rlhf-worker-0",
+                    "namespace": "ml-training",
+                    "phase": "Running",
+                    "gpus_requested": 1,
+                },
             ],
             "gpus": [
                 {
@@ -1052,8 +1222,18 @@ def build_sample_topology_nodes(*, tick: int = 0) -> list[dict[str, Any]]:
             "cpu_util_pct": round(min(95.0, max(10.0, 31.0 + delta)), 1),
             "ram_util_pct": round(min(95.0, max(15.0, 41.0 + delta * 0.5)), 1),
             "pods": [
-                {"name": "reranker-bge-m3", "namespace": "ml-serving", "phase": "Running", "gpus_requested": 1},
-                {"name": "lora-finetune-8b", "namespace": "ml-training", "phase": "Running", "gpus_requested": 1},
+                {
+                    "name": "reranker-bge-m3",
+                    "namespace": "ml-serving",
+                    "phase": "Running",
+                    "gpus_requested": 1,
+                },
+                {
+                    "name": "lora-finetune-8b",
+                    "namespace": "ml-training",
+                    "phase": "Running",
+                    "gpus_requested": 1,
+                },
             ],
             "gpus": [
                 {
@@ -1124,7 +1304,9 @@ def poll_in_cluster_k8s_nodes(*, timeout_s: float = 3.5) -> dict[str, Any]:
 
     host, port, token, ctx = creds
     try:
-        data = json.loads(_k8s_get_text(host, port, token, ctx, "/api/v1/nodes", timeout_s=timeout_s))
+        data = json.loads(
+            _k8s_get_text(host, port, token, ctx, "/api/v1/nodes", timeout_s=timeout_s)
+        )
     except urllib.error.HTTPError as exc:
         return {
             "in_cluster": True,
@@ -1149,7 +1331,14 @@ def poll_in_cluster_k8s_nodes(*, timeout_s: float = 3.5) -> dict[str, Any]:
     dra_by_node: dict[str, list[dict[str, Any]]] = {}
     try:
         slices_data = json.loads(
-            _k8s_get_text(host, port, token, ctx, "/apis/resource.k8s.io/v1/resourceslices", timeout_s=timeout_s)
+            _k8s_get_text(
+                host,
+                port,
+                token,
+                ctx,
+                "/apis/resource.k8s.io/v1/resourceslices",
+                timeout_s=timeout_s,
+            )
         )
         for sl in list(slices_data.get("items") or []):
             sp = sl.get("spec") or {}
@@ -1168,12 +1357,24 @@ def poll_in_cluster_k8s_nodes(*, timeout_s: float = 3.5) -> dict[str, Any]:
                         "name": str(dev.get("name", "")),
                         "product_name": str((attrs.get("productName") or {}).get("string") or ""),
                         "architecture": str((attrs.get("architecture") or {}).get("string") or ""),
-                        "addressing_mode": str((attrs.get("addressingMode") or {}).get("string") or ""),
-                        "driver_version": str((attrs.get("driverVersion") or {}).get("version") or ""),
-                        "cuda_driver_version": str((attrs.get("cudaDriverVersion") or {}).get("version") or ""),
-                        "cuda_cc": str((attrs.get("cudaComputeCapability") or {}).get("version") or ""),
-                        "pci_bus_id": str((attrs.get("resource.kubernetes.io/pciBusID") or {}).get("string") or ""),
-                        "pcie_root": str((attrs.get("resource.kubernetes.io/pcieRoot") or {}).get("string") or ""),
+                        "addressing_mode": str(
+                            (attrs.get("addressingMode") or {}).get("string") or ""
+                        ),
+                        "driver_version": str(
+                            (attrs.get("driverVersion") or {}).get("version") or ""
+                        ),
+                        "cuda_driver_version": str(
+                            (attrs.get("cudaDriverVersion") or {}).get("version") or ""
+                        ),
+                        "cuda_cc": str(
+                            (attrs.get("cudaComputeCapability") or {}).get("version") or ""
+                        ),
+                        "pci_bus_id": str(
+                            (attrs.get("resource.kubernetes.io/pciBusID") or {}).get("string") or ""
+                        ),
+                        "pcie_root": str(
+                            (attrs.get("resource.kubernetes.io/pcieRoot") or {}).get("string") or ""
+                        ),
                         "numa_node": int(numa_val) if numa_val is not None else None,
                         "uuid": str((attrs.get("uuid") or {}).get("string") or ""),
                         "memory_gib": _parse_k8s_memory_gib(mem_raw) if mem_raw else 0.0,
@@ -1186,20 +1387,32 @@ def poll_in_cluster_k8s_nodes(*, timeout_s: float = 3.5) -> dict[str, Any]:
     dra_claims_by_device: dict[tuple[str, str], dict[str, str]] = {}
     try:
         claims_data = json.loads(
-            _k8s_get_text(host, port, token, ctx, "/apis/resource.k8s.io/v1/resourceclaims", timeout_s=timeout_s)
+            _k8s_get_text(
+                host,
+                port,
+                token,
+                ctx,
+                "/apis/resource.k8s.io/v1/resourceclaims",
+                timeout_s=timeout_s,
+            )
         )
         for cl in list(claims_data.get("items") or []):
             cmeta = cl.get("metadata") or {}
             cstat = cl.get("status") or {}
             alloc_res = ((cstat.get("allocation") or {}).get("devices") or {}).get("results") or []
             reserved_for = list(cstat.get("reservedFor") or [])
-            pod_owner = str(reserved_for[0].get("name", "")) if reserved_for else str(cmeta.get("name", ""))
+            pod_owner = (
+                str(reserved_for[0].get("name", "")) if reserved_for else str(cmeta.get("name", ""))
+            )
             ns_owner = str(cmeta.get("namespace", ""))
             for r in alloc_res:
                 pool = str(r.get("pool") or "")
                 dev_name = str(r.get("device") or "")
                 if pool and dev_name:
-                    dra_claims_by_device[(pool, dev_name)] = {"pod": pod_owner, "namespace": ns_owner}
+                    dra_claims_by_device[(pool, dev_name)] = {
+                        "pod": pod_owner,
+                        "namespace": ns_owner,
+                    }
     except Exception:
         pass
 
@@ -1207,7 +1420,9 @@ def poll_in_cluster_k8s_nodes(*, timeout_s: float = 3.5) -> dict[str, Any]:
     metrics_by_node: dict[str, dict[str, float]] = {}
     try:
         nm_data = json.loads(
-            _k8s_get_text(host, port, token, ctx, "/apis/metrics.k8s.io/v1beta1/nodes", timeout_s=timeout_s)
+            _k8s_get_text(
+                host, port, token, ctx, "/apis/metrics.k8s.io/v1beta1/nodes", timeout_s=timeout_s
+            )
         )
         for nm in list(nm_data.get("items") or []):
             n_name = str((nm.get("metadata") or {}).get("name", ""))
@@ -1247,7 +1462,11 @@ def poll_in_cluster_k8s_nodes(*, timeout_s: float = 3.5) -> dict[str, Any]:
                     mx = round(float(dv.get("storageMaximum", 0) or 0) / (1024**3), 1)
                     av = round(float(dv.get("storageAvailable", 0) or 0) / (1024**3), 1)
                     sc_b = round(float(dv.get("storageScheduled", 0) or 0) / (1024**3), 1)
-                    cond_map = {c.get("type"): c for c in list(dv.get("conditions") or []) if isinstance(c, dict)}
+                    cond_map = {
+                        c.get("type"): c
+                        for c in list(dv.get("conditions") or [])
+                        if isinstance(c, dict)
+                    }
                     sc_c = cond_map.get("Schedulable") or {}
                     is_sc = str(sc_c.get("status", "True")) == "True"
                     rsn = str(sc_c.get("reason") or "")
@@ -1259,13 +1478,19 @@ def poll_in_cluster_k8s_nodes(*, timeout_s: float = 3.5) -> dict[str, Any]:
                             "available_gib": av,
                             "scheduled_gib": sc_b,
                             "schedulable": is_sc,
-                            "disk_pressure": (not is_sc) and ("pressure" in rsn.lower() or "pressure" in str(sc_c.get("message", "")).lower()),
+                            "disk_pressure": (not is_sc)
+                            and (
+                                "pressure" in rsn.lower()
+                                or "pressure" in str(sc_c.get("message", "")).lower()
+                            ),
                         }
                     )
                 lh_disks_by_node[ln_name] = {
                     "storage_total_gib": round(sum(d["max_gib"] for d in d_list), 1),
                     "storage_available_gib": round(sum(d["available_gib"] for d in d_list), 1),
-                    "storage_schedulable_gib": round(sum(d["available_gib"] for d in d_list if d["schedulable"]), 1),
+                    "storage_schedulable_gib": round(
+                        sum(d["available_gib"] for d in d_list if d["schedulable"]), 1
+                    ),
                     "disk_pressure": any(d["disk_pressure"] for d in d_list),
                     "disks": d_list,
                 }
@@ -1288,13 +1513,25 @@ def poll_in_cluster_k8s_nodes(*, timeout_s: float = 3.5) -> dict[str, Any]:
         cpu_cores = _parse_k8s_cpu_cores(alloc.get("cpu"))
         memory_gib = _parse_k8s_memory_gib(alloc.get("memory"))
         nm = metrics_by_node.get(node_name) or {}
-        cpu_pct = round(min(100.0, (nm.get("cpu_used", 0.0) / max(0.1, cpu_cores)) * 100.0), 1) if nm else 0.0
-        ram_pct = round(min(100.0, (nm.get("mem_used_gib", 0.0) / max(0.1, memory_gib)) * 100.0), 1) if nm else 0.0
+        cpu_pct = (
+            round(min(100.0, (nm.get("cpu_used", 0.0) / max(0.1, cpu_cores)) * 100.0), 1)
+            if nm
+            else 0.0
+        )
+        ram_pct = (
+            round(min(100.0, (nm.get("mem_used_gib", 0.0) / max(0.1, memory_gib)) * 100.0), 1)
+            if nm
+            else 0.0
+        )
 
         zone = str(
             labels.get("topology.kubernetes.io/zone")
             or labels.get("failure-domain.beta.kubernetes.io/zone")
-            or ("gpu-compute" if (dra_by_node.get(node_name) or int(alloc.get("nvidia.com/gpu", 0) or 0) > 0) else "control-plane")
+            or (
+                "gpu-compute"
+                if (dra_by_node.get(node_name) or int(alloc.get("nvidia.com/gpu", 0) or 0) > 0)
+                else "control-plane"
+            )
         )
         machine = str(labels.get("nvidia.com/gpu.machine") or "").strip()
         is_cp = labels.get("node-role.kubernetes.io/control-plane") == "true"
@@ -1321,7 +1558,9 @@ def poll_in_cluster_k8s_nodes(*, timeout_s: float = 3.5) -> dict[str, Any]:
         if dra_devs:
             for idx, dev in enumerate(dra_devs):
                 dcgm = dcgm_by_slot.get((node_name, idx)) or {}
-                sku = str(dev.get("product_name") or labels.get("nvidia.com/gpu.product") or "NVIDIA-GPU").replace(" ", "-")
+                sku = str(
+                    dev.get("product_name") or labels.get("nvidia.com/gpu.product") or "NVIDIA-GPU"
+                ).replace(" ", "-")
                 # VRAM: DCGM FB_USED+FB_FREE > DRA capacity.memory > NFD gpu.memory label > Unified ATS system memory
                 dcgm_used_gib = round(float(dcgm.get("vram_used_mib", 0.0)) / 1024.0, 2)
                 dcgm_free_gib = round(float(dcgm.get("vram_free_mib", 0.0)) / 1024.0, 2)
@@ -1347,7 +1586,8 @@ def poll_in_cluster_k8s_nodes(*, timeout_s: float = 3.5) -> dict[str, Any]:
                         "architecture": dev.get("architecture", ""),
                         "addressing_mode": dev.get("addressing_mode", ""),
                         "cuda_cc": dev.get("cuda_cc", ""),
-                        "driver_version": dcgm.get("driver_version") or dev.get("driver_version", ""),
+                        "driver_version": dcgm.get("driver_version")
+                        or dev.get("driver_version", ""),
                         "uuid": dcgm.get("uuid") or dev.get("uuid", ""),
                         "pci_bus_id": dcgm.get("pci_bus_id") or dev.get("pci_bus_id", ""),
                         "pcie_root": dev.get("pcie_root", ""),
@@ -1357,7 +1597,9 @@ def poll_in_cluster_k8s_nodes(*, timeout_s: float = 3.5) -> dict[str, Any]:
                         "mem_bw_gbps": perf["mem_bw_gbps"],
                         "temp_c": float(dcgm.get("temp_c", 0.0)),
                         "power_w": float(dcgm.get("power_w", 0.0)),
-                        "tdp_w": 280.0 if "TITAN" in sku.upper() else (140.0 if "GB10" in sku.upper() else 350.0),
+                        "tdp_w": 280.0
+                        if "TITAN" in sku.upper()
+                        else (140.0 if "GB10" in sku.upper() else 350.0),
                         "sm_util_pct": float(dcgm.get("sm_util_pct", 0.0)),
                         "vram_used_gib": dcgm_used_gib,
                         "vram_total_gib": vram_tot,
@@ -1398,7 +1640,11 @@ def poll_in_cluster_k8s_nodes(*, timeout_s: float = 3.5) -> dict[str, Any]:
 
         # Build Inter-Node fabric strictly from REAL host-network probe (ZERO guessing from NFD labels!)
         node_probe = probes_by_node.get(node_name) or {}
-        probe_ic = node_probe.get("interconnect") if isinstance(node_probe.get("interconnect"), dict) else None
+        probe_ic = (
+            node_probe.get("interconnect")
+            if isinstance(node_probe.get("interconnect"), dict)
+            else None
+        )
         subnet_guess = _subnet_from_ip(internal_ip)
         if probe_ic and probe_ic.get("protocol"):
             sub = str(probe_ic.get("subnet_cidr") or subnet_guess)
@@ -1411,7 +1657,11 @@ def poll_in_cluster_k8s_nodes(*, timeout_s: float = 3.5) -> dict[str, Any]:
                 "subnet_cidr": sub,
                 "switch_id": str(
                     probe_ic.get("switch_id")
-                    or ("sw-rdma-active-01" if is_rdma else f"sw-eth-{sub.replace('/', '_') or 'lan'}")
+                    or (
+                        "sw-rdma-active-01"
+                        if is_rdma
+                        else f"sw-eth-{sub.replace('/', '_') or 'lan'}"
+                    )
                 ),
                 "switch_name": str(
                     probe_ic.get("switch_name")
@@ -1433,8 +1683,12 @@ def poll_in_cluster_k8s_nodes(*, timeout_s: float = 3.5) -> dict[str, Any]:
                 "protocol": "Ethernet (Unprobed)",
                 "interface": "",
                 "subnet_cidr": subnet_guess,
-                "switch_id": f"sw-eth-{subnet_guess.replace('/', '_')}" if subnet_guess else "sw-eth-unprobed",
-                "switch_name": f"Ethernet LAN ({subnet_guess} · Unprobed)" if subnet_guess else "Cluster LAN (Unprobed)",
+                "switch_id": f"sw-eth-{subnet_guess.replace('/', '_')}"
+                if subnet_guess
+                else "sw-eth-unprobed",
+                "switch_name": f"Ethernet LAN ({subnet_guess} · Unprobed)"
+                if subnet_guess
+                else "Cluster LAN (Unprobed)",
                 "link_speed_gbps": 0.0,
                 "rails": 1,
                 "rdma_enabled": False,
@@ -1461,7 +1715,11 @@ def poll_in_cluster_k8s_nodes(*, timeout_s: float = 3.5) -> dict[str, Any]:
         lh_st = lh_disks_by_node.get(node_name)
         st_tot = float(lh_st["storage_total_gib"]) if lh_st else ephem_gib
         st_avail = float(lh_st["storage_available_gib"]) if lh_st else ephem_gib
-        st_sched = float(lh_st["storage_schedulable_gib"]) if lh_st else (0.0 if conds.get("DiskPressure") == "True" else ephem_gib)
+        st_sched = (
+            float(lh_st["storage_schedulable_gib"])
+            if lh_st
+            else (0.0 if conds.get("DiskPressure") == "True" else ephem_gib)
+        )
         st_press = bool(lh_st["disk_pressure"]) if lh_st else (conds.get("DiskPressure") == "True")
         st_disks = list(lh_st["disks"]) if lh_st else []
 
@@ -1483,7 +1741,9 @@ def poll_in_cluster_k8s_nodes(*, timeout_s: float = 3.5) -> dict[str, Any]:
                 "internal_ip": internal_ip,
                 "nvlink_fabric": nv_label,
                 "intra_mode": intra_mode,
-                "observed_topo_matrix": node_probe.get("topo_matrix") if node_probe.get("observed") else None,
+                "observed_topo_matrix": node_probe.get("topo_matrix")
+                if node_probe.get("observed")
+                else None,
                 "nic_affinity": node_probe.get("nic_affinity") or {},
                 "interconnect": interconnect,
                 "cpu_util_pct": cpu_pct,
@@ -1583,8 +1843,16 @@ class ClusterMonitorManager:
                     "pci_bus_id": str(g.get("pci_bus_id", "")),
                     "pcie_root": str(g.get("pcie_root", "")),
                     "numa_node": g.get("numa_node"),
-                    "fp16_tflops": float(g.get("fp16_tflops") if g.get("fp16_tflops") is not None else perf["fp16_tflops"]),
-                    "fp8_tflops": float(g.get("fp8_tflops") if g.get("fp8_tflops") is not None else perf["fp8_tflops"]),
+                    "fp16_tflops": float(
+                        g.get("fp16_tflops")
+                        if g.get("fp16_tflops") is not None
+                        else perf["fp16_tflops"]
+                    ),
+                    "fp8_tflops": float(
+                        g.get("fp8_tflops")
+                        if g.get("fp8_tflops") is not None
+                        else perf["fp8_tflops"]
+                    ),
                     "mem_bw_gbps": float(g.get("mem_bw_gbps") or perf["mem_bw_gbps"]),
                     "temp_c": round(float(g.get("temp_c", 0.0)), 1),
                     "power_w": round(float(g.get("power_w", 0.0)), 1),
@@ -1592,7 +1860,9 @@ class ClusterMonitorManager:
                     "sm_util_pct": round(float(g.get("sm_util_pct", 0.0)), 1),
                     "vram_used_gib": round(float(g.get("vram_used_gib", 0.0)), 2),
                     "vram_total_gib": round(float(g.get("vram_total_gib", 80.0)), 2),
-                    "nvlink_gbps": round(float(g.get("nvlink_gbps") or perf.get("nvlink_gbps") or 0.0), 1),
+                    "nvlink_gbps": round(
+                        float(g.get("nvlink_gbps") or perf.get("nvlink_gbps") or 0.0), 1
+                    ),
                     "mig_profile": str(g.get("mig_profile", "")),
                     "allocated": bool(g.get("allocated", bool(g.get("pod_name")))),
                     "pod_name": str(g.get("pod_name", "")),
@@ -1616,7 +1886,9 @@ class ClusterMonitorManager:
                 "cpu_cores": round(float(raw_n.get("cpu_cores", 0.0)), 1),
                 "memory_gib": round(float(raw_n.get("memory_gib", 0.0)), 1),
                 "storage_total_gib": round(float(raw_n.get("storage_total_gib", 0.0) or 0.0), 1),
-                "storage_available_gib": round(float(raw_n.get("storage_available_gib", 0.0) or 0.0), 1),
+                "storage_available_gib": round(
+                    float(raw_n.get("storage_available_gib", 0.0) or 0.0), 1
+                ),
                 "storage_schedulable_gib": round(
                     float(
                         raw_n.get(
@@ -1664,7 +1936,9 @@ class ClusterMonitorManager:
                         s_rec = active_slots.get((n_name, int(g_obj.get("gpu_index", 0))))
                         if s_rec is not None:
                             g_obj["allocated"] = True
-                            g_obj["pod_name"] = g_obj.get("pod_name") or str(s_rec.get("pod_name") or s_rec.get("workload_name") or "")
+                            g_obj["pod_name"] = g_obj.get("pod_name") or str(
+                                s_rec.get("pod_name") or s_rec.get("workload_name") or ""
+                            )
                             g_obj["owner"] = g_obj.get("owner") or str(s_rec.get("owner") or "")
                             g_obj["team"] = g_obj.get("team") or str(s_rec.get("team") or "default")
                             if s_rec.get("mig_profile") and not g_obj.get("mig_profile"):
@@ -1946,7 +2220,11 @@ class ClusterMonitorManager:
         rdma_nodes = 0
         for n in nodes:
             ic = n.get("interconnect") or {}
-            if ic.get("rdma_enabled") or "IB" in str(ic.get("protocol", "")).upper() or "INFINIBAND" in str(ic.get("protocol", "")).upper():
+            if (
+                ic.get("rdma_enabled")
+                or "IB" in str(ic.get("protocol", "")).upper()
+                or "INFINIBAND" in str(ic.get("protocol", "")).upper()
+            ):
                 rdma_nodes += 1
                 ib_tx += float(ic.get("tx_gbps", 0.0))
                 ib_rx += float(ic.get("rx_gbps", 0.0))
@@ -2012,7 +2290,9 @@ class ClusterMonitorManager:
                     s_rec = active_slots.get((n_name, int(g_copy.get("gpu_index", 0))))
                     if s_rec is not None:
                         g_copy["allocated"] = True
-                        g_copy["pod_name"] = g_copy.get("pod_name") or str(s_rec.get("pod_name") or "")
+                        g_copy["pod_name"] = g_copy.get("pod_name") or str(
+                            s_rec.get("pod_name") or ""
+                        )
                         g_copy["owner"] = g_copy.get("owner") or str(s_rec.get("owner") or "")
                         g_copy["health_state"] = _classify_gpu_health(g_copy)
                     g_out.append(g_copy)
@@ -2111,7 +2391,10 @@ class ClusterMonitorManager:
                             "vram_used_gib": float(g.get("vram_used_gib", 0.0)),
                             "vram_total_gib": float(g.get("vram_total_gib", 0.0)),
                             "vram_util_pct": round(
-                                (float(g.get("vram_used_gib", 0.0)) / max(0.1, float(g.get("vram_total_gib", 1.0))))
+                                (
+                                    float(g.get("vram_used_gib", 0.0))
+                                    / max(0.1, float(g.get("vram_total_gib", 1.0)))
+                                )
                                 * 100.0,
                                 1,
                             )
@@ -2165,7 +2448,9 @@ class ClusterMonitorManager:
             "current_node": cur_node,
         }
 
-    def save_node_probe(self, *, tenant_id: str, node: str, probe: dict[str, Any]) -> dict[str, Any]:
+    def save_node_probe(
+        self, *, tenant_id: str, node: str, probe: dict[str, Any]
+    ) -> dict[str, Any]:
         """Persist observed sysfs NIC / active IB port / nvidia-smi topo -m probe for a node."""
         n_name = str(node or probe.get("node") or "").strip()
         if not n_name:
@@ -2227,7 +2512,9 @@ class ClusterMonitorManager:
         state = self.get_raw_state(tenant_id, cluster_id=cluster_id)
         stored_nodes = [dict(n) for n in list(state.get("nodes") or [])]
         k8s_info: dict[str, Any] = {"in_cluster": False, "ok": False, "nodes_discovered": 0}
-        stored_src = str(state.get("data_source") or ("telemetry_live" if stored_nodes else "empty"))
+        stored_src = str(
+            state.get("data_source") or ("telemetry_live" if stored_nodes else "empty")
+        )
         source = stored_src
 
         node_by_name: dict[str, dict[str, Any]] = {str(n["node"]): dict(n) for n in stored_nodes}
@@ -2258,7 +2545,9 @@ class ClusterMonitorManager:
                 cur_ic = node_by_name[n_name].get("interconnect") or {}
                 if not cur_ic.get("observed") and isinstance(p_rec.get("interconnect"), dict):
                     node_by_name[n_name]["interconnect"] = dict(p_rec["interconnect"])
-                if not node_by_name[n_name].get("observed_topo_matrix") and p_rec.get("topo_matrix"):
+                if not node_by_name[n_name].get("observed_topo_matrix") and p_rec.get(
+                    "topo_matrix"
+                ):
                     node_by_name[n_name]["observed_topo_matrix"] = p_rec["topo_matrix"]
                 if not node_by_name[n_name].get("nic_affinity") and p_rec.get("nic_affinity"):
                     node_by_name[n_name]["nic_affinity"] = p_rec["nic_affinity"]
@@ -2266,12 +2555,12 @@ class ClusterMonitorManager:
         # Merge active Smart GPU Allocator reservations onto exact (node, gpu_index) slots for this cluster
         active_allocs: list[dict[str, Any]] = []
         alloc_by_slot: dict[tuple[str, int], dict[str, Any]] = {}
-        if smart_allocator_manager is not None and hasattr(smart_allocator_manager, "list_allocations"):
+        if smart_allocator_manager is not None and hasattr(
+            smart_allocator_manager, "list_allocations"
+        ):
             all_active = smart_allocator_manager.list_allocations(tenant_id, status="Active")
             active_allocs = [
-                a
-                for a in all_active
-                if self._normalize_cluster_id(a.get("cluster_id")) == norm_cid
+                a for a in all_active if self._normalize_cluster_id(a.get("cluster_id")) == norm_cid
             ]
             for a in active_allocs:
                 for p in list(a.get("placements") or []):
@@ -2291,7 +2580,11 @@ class ClusterMonitorManager:
                 if slot_alloc is not None:
                     g["allocated"] = True
                     g["smart_allocation_id"] = slot_alloc.get("id", "")
-                    g["pod_name"] = g.get("pod_name") or slot_alloc.get("pod_name") or slot_alloc.get("workload_name", "")
+                    g["pod_name"] = (
+                        g.get("pod_name")
+                        or slot_alloc.get("pod_name")
+                        or slot_alloc.get("workload_name", "")
+                    )
                     g["owner"] = g.get("owner") or slot_alloc.get("owner", "")
                     g["team"] = g.get("team") or slot_alloc.get("team", "")
                     if slot_alloc.get("mig_profile") and not g.get("mig_profile"):
@@ -2327,7 +2620,11 @@ class ClusterMonitorManager:
                 "status": (
                     "Quarantined"
                     if n.get("quarantined")
-                    else ("Cordoned" if n.get("cordoned") else ("Ready" if n.get("ready", True) else "NotReady"))
+                    else (
+                        "Cordoned"
+                        if n.get("cordoned")
+                        else ("Ready" if n.get("ready", True) else "NotReady")
+                    )
                 ),
                 "ready": bool(n.get("ready", True)),
                 "cordoned": bool(n.get("cordoned", False)),
@@ -2383,7 +2680,9 @@ class ClusterMonitorManager:
         for n_out in all_nodes_out:
             ic = n_out["interconnect"]
             sw_id = str(ic.get("switch_id") or "sw-eth-lan-01")
-            is_ib = bool(ic.get("rdma_enabled")) or "INFINIBAND" in str(ic.get("protocol", "")).upper()
+            is_ib = (
+                bool(ic.get("rdma_enabled")) or "INFINIBAND" in str(ic.get("protocol", "")).upper()
+            )
             if sw_id not in switches_map:
                 subnet = str(ic.get("subnet_cidr") or "")
                 sw_name = str(ic.get("switch_name") or "").strip()
@@ -2447,7 +2746,9 @@ class ClusterMonitorManager:
         )
         cls_id = (cluster_meta or {}).get("id") or (cluster_id or "")
         cls_name = (cluster_meta or {}).get("name") or (
-            str(cluster_id) if cluster_id else os.environ.get("GPU_PLATFORM_CLUSTER_NAME", "kube-gpu-cloud")
+            str(cluster_id)
+            if cluster_id
+            else os.environ.get("GPU_PLATFORM_CLUSTER_NAME", "kube-gpu-cloud")
         )
         return {
             "cluster": {
@@ -2488,7 +2789,9 @@ class ClusterMonitorManager:
             if polled.get("ok") and polled.get("nodes"):
                 live_src = "k8s_dra_dcgm_live" if polled.get("dcgm_live") else "k8s_live"
                 # If switching from old stale demo nodes to real K8s nodes, reset stale demo history
-                if nodes and any(str(n.get("node", "")).startswith("gpu-node-h100-") for n in nodes):
+                if nodes and any(
+                    str(n.get("node", "")).startswith("gpu-node-h100-") for n in nodes
+                ):
                     with self._lock:
                         self._store.put(
                             _NS_CLUSTER_HISTORY,
@@ -2515,7 +2818,12 @@ class ClusterMonitorManager:
                 last_nodes = sample_nodes
                 ov = self._compute_overview(
                     tenant_id,
-                    {"nodes": sample_nodes, "events": [], "pending_queue_depth": max(0, 3 - (step % 3)), "updated_at": ts},
+                    {
+                        "nodes": sample_nodes,
+                        "events": [],
+                        "pending_queue_depth": max(0, 3 - (step % 3)),
+                        "updated_at": ts,
+                    },
                 )
                 pts.append(
                     {
@@ -2570,9 +2878,13 @@ class ClusterMonitorManager:
             if ic:
                 bw = float(ic.get("link_speed_gbps", 100.0))
                 if float(ic.get("tx_gbps", 0.0)) > 0:
-                    ic["tx_gbps"] = round(max(4.0, min(bw * 0.94, float(ic["tx_gbps"]) + wave * 3.5)), 1)
+                    ic["tx_gbps"] = round(
+                        max(4.0, min(bw * 0.94, float(ic["tx_gbps"]) + wave * 3.5)), 1
+                    )
                 if float(ic.get("rx_gbps", 0.0)) > 0:
-                    ic["rx_gbps"] = round(max(4.0, min(bw * 0.94, float(ic["rx_gbps"]) - wave * 2.8)), 1)
+                    ic["rx_gbps"] = round(
+                        max(4.0, min(bw * 0.94, float(ic["rx_gbps"]) - wave * 2.8)), 1
+                    )
                 nc["interconnect"] = ic
             new_gpus = []
             for g in list(nc.get("gpus") or []):
@@ -2684,7 +2996,11 @@ def register_cluster_monitor_routes(
     ) -> tuple[str | None, dict[str, Any] | None, dict[str, Any] | None, bool]:
         """Resolve (effective_cluster_id, decrypted_kubeconfig_conn, public_meta, is_empty_registry)."""
         reg = getattr(app.state, "cluster_registry", None)
-        all_reg = list(reg.list_clusters(tid)) if (reg is not None and hasattr(reg, "list_clusters")) else []
+        all_reg = (
+            list(reg.list_clusters(tid))
+            if (reg is not None and hasattr(reg, "list_clusters"))
+            else []
+        )
         req = (cluster_id or "").strip()
         if req:
             meta = next((c for c in all_reg if str(c.get("id")) == req), None)
@@ -3055,10 +3371,16 @@ def register_cluster_monitor_routes(
 
         meta = dict(
             reg_meta
-            or {"id": cid, "name": remote_conn.get("name") or cid, "server": remote_conn.get("server") or ""}
+            or {
+                "id": cid,
+                "name": remote_conn.get("name") or cid,
+                "server": remote_conn.get("server") or "",
+            }
         )
         if polled.get("_local_enriched_nodes"):
-            live_src = "kubeconfig_dcgm_live" if polled.get("_local_dcgm_live") else "kubeconfig_k8s_live"
+            live_src = (
+                "kubeconfig_dcgm_live" if polled.get("_local_dcgm_live") else "kubeconfig_k8s_live"
+            )
             mgr.ingest_snapshot(
                 tenant_id=tid,
                 cluster_id=cid,
@@ -3085,7 +3407,9 @@ def register_cluster_monitor_routes(
                             "ram_util_pct": float(n.get("ram_util_pct") or 0.0),
                             "storage_total_gib": float(n.get("storage_total_gib") or 0.0),
                             "storage_available_gib": float(n.get("storage_available_gib") or 0.0),
-                            "storage_schedulable_gib": float(n.get("storage_schedulable_gib") or 0.0),
+                            "storage_schedulable_gib": float(
+                                n.get("storage_schedulable_gib") or 0.0
+                            ),
                             "disk_pressure": bool(n.get("disk_pressure", False)),
                             "pods": list(n.get("running_pods") or []),
                             "gpus": list(n.get("gpus") or []),
@@ -3098,7 +3422,9 @@ def register_cluster_monitor_routes(
                     nodes=flat_nodes,
                     data_source="kubeconfig_remote_live",
                     metrics_registry=metrics_registry,
-                    notification_manager=getattr(app.state, "notification_preference_manager", None),
+                    notification_manager=getattr(
+                        app.state, "notification_preference_manager", None
+                    ),
                 )
         topo = mgr.build_topology(
             tid,
@@ -3141,7 +3467,9 @@ def register_cluster_monitor_routes(
                     topo = _poll_and_cache_registered_topology(
                         tid, eff_cid, remote_conn, reg_meta, window="15m"
                     )
-                elif empty_reg and not mgr.list_nodes(tid, cluster_id=eff_cid) and not auto_bootstrap:
+                elif (
+                    empty_reg and not mgr.list_nodes(tid, cluster_id=eff_cid) and not auto_bootstrap
+                ):
                     topo = _empty_topology_payload("15m")
                 else:
                     if live_tick:
@@ -3155,7 +3483,9 @@ def register_cluster_monitor_routes(
                         tid,
                         cluster_id=eff_cid,
                         cluster_meta=reg_meta,
-                        smart_allocator_manager=getattr(app.state, "smart_gpu_allocator_manager", None),
+                        smart_allocator_manager=getattr(
+                            app.state, "smart_gpu_allocator_manager", None
+                        ),
                         include_k8s_live=False,
                     )
                 hist = topo.get("history") or []
@@ -3339,7 +3669,9 @@ def register_cluster_monitor_routes(
         try:
             rec = mgr.save_node_probe(tenant_id=tid, node=node_name, probe=body)
         except ValueError as exc:
-            return JSONResponse(status_code=400, content={"error": {"code": "BadRequest", "message": str(exc)}})
+            return JSONResponse(
+                status_code=400, content={"error": {"code": "BadRequest", "message": str(exc)}}
+            )
         return JSONResponse(status_code=201, content=rec)
 
     @app.get("/api/v1/cluster-monitor/nodes/probes", include_in_schema=False)
@@ -3385,7 +3717,12 @@ def register_cluster_monitor_routes(
             from gpu_platform.application.cluster_services_storage import build_services_inventory
 
             inv = build_services_inventory(
-                pods=[], services=[], deployments=[], statefulsets=[], daemonsets=[], source="no_cluster_registered"
+                pods=[],
+                services=[],
+                deployments=[],
+                statefulsets=[],
+                daemonsets=[],
+                source="no_cluster_registered",
             )
             inv["empty_cluster_registry"] = True
         else:
@@ -3437,7 +3774,12 @@ def register_cluster_monitor_routes(
             from gpu_platform.application.cluster_services_storage import build_storage_inventory
 
             inv = build_storage_inventory(
-                longhorn_nodes=[], pvcs=[], pvs=[], storage_classes=[], k8s_nodes=[], source="no_cluster_registered"
+                longhorn_nodes=[],
+                pvcs=[],
+                pvs=[],
+                storage_classes=[],
+                k8s_nodes=[],
+                source="no_cluster_registered",
             )
             inv["empty_cluster_registry"] = True
             return inv
@@ -3497,6 +3839,8 @@ def register_cluster_monitor_routes(
                 tail_lines=tail_lines,
             )
         except ValueError as exc:
-            return JSONResponse(status_code=400, content={"error": {"code": "BadRequest", "message": str(exc)}})
+            return JSONResponse(
+                status_code=400, content={"error": {"code": "BadRequest", "message": str(exc)}}
+            )
 
     return mgr

@@ -110,7 +110,9 @@ class PluggableSchedulerEngine:
             merged.update(stored)
         raw_alg = str(merged.get("algorithm") or "apex_throughput_flow").strip().lower()
         if raw_alg not in SUPPORTED_ALGORITHMS:
-            merged["algorithm"] = LEGACY_ALGORITHM_MIGRATION_MAP.get(raw_alg, "apex_throughput_flow")
+            merged["algorithm"] = LEGACY_ALGORITHM_MIGRATION_MAP.get(
+                raw_alg, "apex_throughput_flow"
+            )
         merged["tenant_id"] = tenant_id
         return merged
 
@@ -185,7 +187,9 @@ class PluggableSchedulerEngine:
             migrated = dict(row)
             raw_alg = str(migrated.get("algorithm") or "apex_throughput_flow").strip().lower()
             if raw_alg not in SUPPORTED_ALGORITHMS:
-                migrated["algorithm"] = LEGACY_ALGORITHM_MIGRATION_MAP.get(raw_alg, "apex_throughput_flow")
+                migrated["algorithm"] = LEGACY_ALGORITHM_MIGRATION_MAP.get(
+                    raw_alg, "apex_throughput_flow"
+                )
             merged[str(migrated["name"])] = migrated
         return [merged[k] for k in sorted(merged)]
 
@@ -195,7 +199,9 @@ class PluggableSchedulerEngine:
             migrated = dict(stored)
             raw_alg = str(migrated.get("algorithm") or "apex_throughput_flow").strip().lower()
             if raw_alg not in SUPPORTED_ALGORITHMS:
-                migrated["algorithm"] = LEGACY_ALGORITHM_MIGRATION_MAP.get(raw_alg, "apex_throughput_flow")
+                migrated["algorithm"] = LEGACY_ALGORITHM_MIGRATION_MAP.get(
+                    raw_alg, "apex_throughput_flow"
+                )
             return migrated
         default = DEFAULT_PARTITIONS.get(name.strip())
         return dict(default) if default is not None else None
@@ -324,26 +330,44 @@ class PluggableSchedulerEngine:
             prof_sm: float | None = None
             if observed_sm_util_pct is not None:
                 pkey = self._predictor_profile_key(tenant_id, workload_profile)
-                pdoc = self._store.get(_NS_PREDICTOR, pkey) or {"workload_profile": workload_profile, "ewma_sm_pct": float(observed_sm_util_pct)}
+                pdoc = self._store.get(_NS_PREDICTOR, pkey) or {
+                    "workload_profile": workload_profile,
+                    "ewma_sm_pct": float(observed_sm_util_pct),
+                }
                 prev_sm = float(pdoc.get("ewma_sm_pct", float(observed_sm_util_pct)))
-                prof_sm = round(0.65 * prev_sm + 0.35 * max(5.0, min(99.0, float(observed_sm_util_pct))), 2)
+                prof_sm = round(
+                    0.65 * prev_sm + 0.35 * max(5.0, min(99.0, float(observed_sm_util_pct))), 2
+                )
                 pdoc["ewma_sm_pct"] = prof_sm
                 pdoc["samples"] = int(pdoc.get("samples", 0)) + 1
                 self._store.put(_NS_PREDICTOR, pkey, pdoc, tenant_id=tenant_id)
-        return {"owner_id": owner_id, "bias_factor": bias, "samples": len(hist), "learned_sm_pct": prof_sm}
+        return {
+            "owner_id": owner_id,
+            "bias_factor": bias,
+            "samples": len(hist),
+            "learned_sm_pct": prof_sm,
+        }
 
-    def calibrate_job_estimates(self, tenant_id: str, job: dict[str, Any]) -> tuple[float, float | None, float]:
+    def calibrate_job_estimates(
+        self, tenant_id: str, job: dict[str, Any]
+    ) -> tuple[float, float | None, float]:
         """Return (calibrated_minutes, calibrated_sm_util_pct, bias_factor) via Empirical-Bayes predictor."""
         owner_id = str(job.get("owner_id", "unknown"))
         udoc = self._store.get(_NS_PREDICTOR, self._predictor_user_key(tenant_id, owner_id))
-        bias = compute_empirical_bayes_bias([float(x) for x in (udoc.get("log_ratios") or [])]) if udoc else 1.0
+        bias = (
+            compute_empirical_bayes_bias([float(x) for x in (udoc.get("log_ratios") or [])])
+            if udoc
+            else 1.0
+        )
         cal_min = round(max(3.0, float(job.get("estimated_minutes", 60.0)) * bias), 2)
         raw_sm = job.get("expected_sm_util_pct")
         cal_sm = float(raw_sm) if raw_sm is not None else None
         if cal_sm is None or abs(cal_sm - 55.0) < 1e-3:
             pdoc = self._store.get(
                 _NS_PREDICTOR,
-                self._predictor_profile_key(tenant_id, str(job.get("workload_profile", "llm_bf16"))),
+                self._predictor_profile_key(
+                    tenant_id, str(job.get("workload_profile", "llm_bf16"))
+                ),
             )
             if pdoc is not None and pdoc.get("ewma_sm_pct") is not None:
                 cal_sm = float(pdoc["ewma_sm_pct"])
@@ -460,7 +484,8 @@ class PluggableSchedulerEngine:
 
         norm_cid = (
             "in-cluster-local"
-            if str(cluster_id or "").strip() in {"", "in-cluster", "in-cluster-local", "kube-gpu-cloud"}
+            if str(cluster_id or "").strip()
+            in {"", "in-cluster", "in-cluster-local", "kube-gpu-cloud"}
             else str(cluster_id).strip()
         )
         doc: dict[str, Any] = {
@@ -486,7 +511,9 @@ class PluggableSchedulerEngine:
             "expedited": False,
             "expedite_reason": "",
             "estimated_minutes": float(estimated_minutes),
-            "expected_sm_util_pct": float(expected_sm_util_pct) if expected_sm_util_pct is not None else None,
+            "expected_sm_util_pct": float(expected_sm_util_pct)
+            if expected_sm_util_pct is not None
+            else None,
             "max_acceptable_slowdown_pct": float(max_acceptable_slowdown_pct),
             "estimated_microcredits": int(estimated_microcredits),
             "deadline_at": deadline_at,
@@ -724,13 +751,19 @@ class PluggableSchedulerEngine:
         fair_share = 1.0 / len(active_teams)
         tot_run = sum(int(r.get("gpus", 1)) for r in running_jobs)
         run_share = (
-            sum(int(r.get("gpus", 1)) for r in running_jobs if str(r.get("team_id", "default")) == team_id)
+            sum(
+                int(r.get("gpus", 1))
+                for r in running_jobs
+                if str(r.get("team_id", "default")) == team_id
+            )
             / tot_run
             if tot_run > 0
             else fair_share
         )
         usages = {
-            t: self.effective_team_usage(tenant_id, t, half_life_hours=half_life_hours, now_ts=now_ts)
+            t: self.effective_team_usage(
+                tenant_id, t, half_life_hours=half_life_hours, now_ts=now_ts
+            )
             for t in active_teams
         }
         tot_hist = sum(usages.values())
@@ -807,8 +840,17 @@ class PluggableSchedulerEngine:
                 estimated_minutes=float(job["estimated_minutes"]),
                 now_ts=now_ts,
             )
-            srpt_bonus = round(140.0 / math.sqrt(max(3.0, float(job["estimated_minutes"])) / 15.0), 3)
-            total = urg * 0.8 + tier_score * 0.6 + srpt_bonus + aging_bonus + resumed_bonus + expedite_bonus
+            srpt_bonus = round(
+                140.0 / math.sqrt(max(3.0, float(job["estimated_minutes"])) / 15.0), 3
+            )
+            total = (
+                urg * 0.8
+                + tier_score * 0.6
+                + srpt_bonus
+                + aging_bonus
+                + resumed_bonus
+                + expedite_bonus
+            )
             detail = {
                 "algorithm": "apex_throughput_flow",
                 "workload_class": "cpu_only",
@@ -924,7 +966,11 @@ class PluggableSchedulerEngine:
             return False
         if node.get("free_memory_gib") is not None and float(node["free_memory_gib"]) < mem_needed:
             return False
-        if storage_needed > 0.0 and node.get("free_storage_gib") is not None and float(node["free_storage_gib"]) < storage_needed:
+        if (
+            storage_needed > 0.0
+            and node.get("free_storage_gib") is not None
+            and float(node["free_storage_gib"]) < storage_needed
+        ):
             return False
         return True
 
@@ -999,15 +1045,15 @@ class PluggableSchedulerEngine:
                     if n.get("eta_free_minutes") is not None
                     else {}
                 ),
-                **(
-                    {"total_cpus": int(n["total_cpus"])}
-                    if n.get("total_cpus") is not None
-                    else {}
-                ),
+                **({"total_cpus": int(n["total_cpus"])} if n.get("total_cpus") is not None else {}),
                 **(
                     {"free_cpus": int(n["free_cpus"])}
                     if n.get("free_cpus") is not None
-                    else ({"free_cpus": int(n["total_cpus"])} if n.get("total_cpus") is not None else {})
+                    else (
+                        {"free_cpus": int(n["total_cpus"])}
+                        if n.get("total_cpus") is not None
+                        else {}
+                    )
                 ),
                 **(
                     {"total_memory_gib": float(n["total_memory_gib"])}
@@ -1038,7 +1084,11 @@ class PluggableSchedulerEngine:
                     )
                 ),
                 **({"temp_c": float(n["temp_c"])} if n.get("temp_c") is not None else {}),
-                **({"ecc_sbe_count": int(n["ecc_sbe_count"])} if n.get("ecc_sbe_count") is not None else {}),
+                **(
+                    {"ecc_sbe_count": int(n["ecc_sbe_count"])}
+                    if n.get("ecc_sbe_count") is not None
+                    else {}
+                ),
             }
             for n in cluster_nodes
         ]
@@ -1069,7 +1119,8 @@ class PluggableSchedulerEngine:
         run_by_id_all = {str(r["id"]): r for r in all_running_pre}
 
         if all_running_pre and any(
-            (n.get("temp_c") is not None and float(n["temp_c"]) >= 80.0) or int(n.get("ecc_sbe_count") or 0) > 0
+            (n.get("temp_c") is not None and float(n["temp_c"]) >= 80.0)
+            or int(n.get("ecc_sbe_count") or 0) > 0
             for n in nodes
         ):
             evac_actions = plan_thermal_ecc_evacuations(
@@ -1085,7 +1136,9 @@ class PluggableSchedulerEngine:
                 ev_g = int(ev["gpus"])
                 if int(dst_nd["free_gpus"]) < ev_g:
                     continue
-                src_nd["free_gpus"] = min(int(src_nd["total_gpus"]), int(src_nd["free_gpus"]) + ev_g)
+                src_nd["free_gpus"] = min(
+                    int(src_nd["total_gpus"]), int(src_nd["free_gpus"]) + ev_g
+                )
                 dst_nd["free_gpus"] = max(0, int(dst_nd["free_gpus"]) - ev_g)
                 req_c = int(ej.get("cpus", 0))
                 req_m = float(ej.get("memory_gib", 0.0))
@@ -1096,16 +1149,27 @@ class PluggableSchedulerEngine:
                 if dst_nd.get("free_cpus") is not None:
                     dst_nd["free_cpus"] = max(0, int(dst_nd["free_cpus"]) - req_c)
                 if src_nd.get("free_memory_gib") is not None:
-                    cap_sm = float(src_nd.get("total_memory_gib") or (float(src_nd["free_memory_gib"]) + req_m))
-                    src_nd["free_memory_gib"] = min(cap_sm, float(src_nd["free_memory_gib"]) + req_m)
+                    cap_sm = float(
+                        src_nd.get("total_memory_gib") or (float(src_nd["free_memory_gib"]) + req_m)
+                    )
+                    src_nd["free_memory_gib"] = min(
+                        cap_sm, float(src_nd["free_memory_gib"]) + req_m
+                    )
                 if dst_nd.get("free_memory_gib") is not None:
                     dst_nd["free_memory_gib"] = max(0.0, float(dst_nd["free_memory_gib"]) - req_m)
                 if req_st > 0.0:
                     if src_nd.get("free_storage_gib") is not None:
-                        cap_sst = float(src_nd.get("total_storage_gib") or (float(src_nd["free_storage_gib"]) + req_st))
-                        src_nd["free_storage_gib"] = round(min(cap_sst, float(src_nd["free_storage_gib"]) + req_st), 2)
+                        cap_sst = float(
+                            src_nd.get("total_storage_gib")
+                            or (float(src_nd["free_storage_gib"]) + req_st)
+                        )
+                        src_nd["free_storage_gib"] = round(
+                            min(cap_sst, float(src_nd["free_storage_gib"]) + req_st), 2
+                        )
                     if dst_nd.get("free_storage_gib") is not None:
-                        dst_nd["free_storage_gib"] = round(max(0.0, float(dst_nd["free_storage_gib"]) - req_st), 2)
+                        dst_nd["free_storage_gib"] = round(
+                            max(0.0, float(dst_nd["free_storage_gib"]) - req_st), 2
+                        )
                 ej["assigned_nodes"] = [{"node": dst_nd["node"], "gpus": ev_g}]
                 ej["last_checkpoint_id"] = f"ckpt-{ej['id']}-health-evac"
                 ej["placement_reason"] = "thermal_ecc_speed_safe_evacuation"
@@ -1136,17 +1200,30 @@ class PluggableSchedulerEngine:
                 if dst_nd.get("free_cpus") is not None:
                     dst_nd["free_cpus"] = max(0, int(dst_nd["free_cpus"]) - req_c)
                 if src_nd.get("free_memory_gib") is not None:
-                    cap_sm = float(src_nd.get("total_memory_gib") or (float(src_nd["free_memory_gib"]) + req_m))
-                    src_nd["free_memory_gib"] = min(cap_sm, float(src_nd["free_memory_gib"]) + req_m)
+                    cap_sm = float(
+                        src_nd.get("total_memory_gib") or (float(src_nd["free_memory_gib"]) + req_m)
+                    )
+                    src_nd["free_memory_gib"] = min(
+                        cap_sm, float(src_nd["free_memory_gib"]) + req_m
+                    )
                 if dst_nd.get("free_memory_gib") is not None:
                     dst_nd["free_memory_gib"] = max(0.0, float(dst_nd["free_memory_gib"]) - req_m)
                 if req_st_d > 0.0:
                     if src_nd.get("free_storage_gib") is not None:
-                        cap_sd = float(src_nd.get("total_storage_gib") or (float(src_nd["free_storage_gib"]) + req_st_d))
-                        src_nd["free_storage_gib"] = round(min(cap_sd, float(src_nd["free_storage_gib"]) + req_st_d), 2)
+                        cap_sd = float(
+                            src_nd.get("total_storage_gib")
+                            or (float(src_nd["free_storage_gib"]) + req_st_d)
+                        )
+                        src_nd["free_storage_gib"] = round(
+                            min(cap_sd, float(src_nd["free_storage_gib"]) + req_st_d), 2
+                        )
                     if dst_nd.get("free_storage_gib") is not None:
-                        dst_nd["free_storage_gib"] = round(max(0.0, float(dst_nd["free_storage_gib"]) - req_st_d), 2)
-                dj["assigned_nodes"] = [{"node": dst_nd["node"], "gpus": 0, "cpus": req_c, "memory_gib": req_m}]
+                        dst_nd["free_storage_gib"] = round(
+                            max(0.0, float(dst_nd["free_storage_gib"]) - req_st_d), 2
+                        )
+                dj["assigned_nodes"] = [
+                    {"node": dst_nd["node"], "gpus": 0, "cpus": req_c, "memory_gib": req_m}
+                ]
                 dj["spilled_on_gpu_node"] = False
                 dj["placement_reason"] = "proactive_cpu_drain_back"
                 with self._lock:
@@ -1181,20 +1258,34 @@ class PluggableSchedulerEngine:
                     target = node_by_name_all.get(str(an["node"]))
                     if target is not None:
                         if target.get("free_cpus") is not None:
-                            cap_c = int(target.get("total_cpus") or (int(target["free_cpus"]) + int(v.get("cpus", 4))))
-                            target["free_cpus"] = min(cap_c, int(target["free_cpus"]) + int(v.get("cpus", 4)))
+                            cap_c = int(
+                                target.get("total_cpus")
+                                or (int(target["free_cpus"]) + int(v.get("cpus", 4)))
+                            )
+                            target["free_cpus"] = min(
+                                cap_c, int(target["free_cpus"]) + int(v.get("cpus", 4))
+                            )
                         if target.get("free_memory_gib") is not None:
                             cap_m = float(
                                 target.get("total_memory_gib")
-                                or (float(target["free_memory_gib"]) + float(v.get("memory_gib", 16.0)))
+                                or (
+                                    float(target["free_memory_gib"])
+                                    + float(v.get("memory_gib", 16.0))
+                                )
                             )
                             target["free_memory_gib"] = min(
-                                cap_m, float(target["free_memory_gib"]) + float(v.get("memory_gib", 16.0))
+                                cap_m,
+                                float(target["free_memory_gib"]) + float(v.get("memory_gib", 16.0)),
                             )
                         v_st = max(0.0, float(v.get("storage_gib", 0.0)))
                         if target.get("free_storage_gib") is not None and v_st > 0.0:
-                            cap_st = float(target.get("total_storage_gib") or (float(target["free_storage_gib"]) + v_st))
-                            target["free_storage_gib"] = round(min(cap_st, float(target["free_storage_gib"]) + v_st), 2)
+                            cap_st = float(
+                                target.get("total_storage_gib")
+                                or (float(target["free_storage_gib"]) + v_st)
+                            )
+                            target["free_storage_gib"] = round(
+                                min(cap_st, float(target["free_storage_gib"]) + v_st), 2
+                            )
                 v["state"] = "PausedByPreemption"
                 v["spilled_on_gpu_node"] = False
                 v["preemption_count"] = int(v.get("preemption_count", 0)) + 1
@@ -1278,15 +1369,35 @@ class PluggableSchedulerEngine:
                                 target["total_gpus"], target["free_gpus"] + int(an["gpus"])
                             )
                             if target.get("free_cpus") is not None:
-                                cap_vc = int(target.get("total_cpus") or (int(target["free_cpus"]) + int(v.get("cpus", 0))))
-                                target["free_cpus"] = min(cap_vc, int(target["free_cpus"]) + int(v.get("cpus", 0)))
+                                cap_vc = int(
+                                    target.get("total_cpus")
+                                    or (int(target["free_cpus"]) + int(v.get("cpus", 0)))
+                                )
+                                target["free_cpus"] = min(
+                                    cap_vc, int(target["free_cpus"]) + int(v.get("cpus", 0))
+                                )
                             if target.get("free_memory_gib") is not None:
-                                cap_vm = float(target.get("total_memory_gib") or (float(target["free_memory_gib"]) + float(v.get("memory_gib", 0.0))))
-                                target["free_memory_gib"] = min(cap_vm, float(target["free_memory_gib"]) + float(v.get("memory_gib", 0.0)))
+                                cap_vm = float(
+                                    target.get("total_memory_gib")
+                                    or (
+                                        float(target["free_memory_gib"])
+                                        + float(v.get("memory_gib", 0.0))
+                                    )
+                                )
+                                target["free_memory_gib"] = min(
+                                    cap_vm,
+                                    float(target["free_memory_gib"])
+                                    + float(v.get("memory_gib", 0.0)),
+                                )
                             v_st = max(0.0, float(v.get("storage_gib", 0.0)))
                             if target.get("free_storage_gib") is not None and v_st > 0.0:
-                                cap_vst = float(target.get("total_storage_gib") or (float(target["free_storage_gib"]) + v_st))
-                                target["free_storage_gib"] = round(min(cap_vst, float(target["free_storage_gib"]) + v_st), 2)
+                                cap_vst = float(
+                                    target.get("total_storage_gib")
+                                    or (float(target["free_storage_gib"]) + v_st)
+                                )
+                                target["free_storage_gib"] = round(
+                                    min(cap_vst, float(target["free_storage_gib"]) + v_st), 2
+                                )
                     v["state"] = "PausedByPreemption"
                     v["preemption_count"] = int(v.get("preemption_count", 0)) + 1
                     v["last_checkpoint_id"] = f"ckpt-{v['id']}-preempt-{v['preemption_count']}"
@@ -1322,7 +1433,9 @@ class PluggableSchedulerEngine:
                 if spot_actions:
                     running_docs = self.list_jobs(tenant_id, state="Running", cluster_id=cluster_id)
 
-            active_teams = {str(j.get("team_id", "default")) for j in [*waiting_docs, *running_docs]}
+            active_teams = {
+                str(j.get("team_id", "default")) for j in [*waiting_docs, *running_docs]
+            }
             hl_h = float(policy["fair_share_half_life_hours"])
             team_usage_map = {
                 t: self.effective_team_usage(tenant_id, t, half_life_hours=hl_h, now_ts=ts)
@@ -1354,14 +1467,24 @@ class PluggableSchedulerEngine:
                 was_resumed = m_job["state"] == "PausedByPreemption"
                 target_nd["free_gpus"] -= needed
                 if target_nd.get("free_cpus") is not None:
-                    target_nd["free_cpus"] = max(0, int(target_nd["free_cpus"]) - int(m_job.get("cpus", 0)))
+                    target_nd["free_cpus"] = max(
+                        0, int(target_nd["free_cpus"]) - int(m_job.get("cpus", 0))
+                    )
                 if target_nd.get("free_memory_gib") is not None:
                     target_nd["free_memory_gib"] = max(
-                        0.0, float(target_nd["free_memory_gib"]) - float(m_job.get("memory_gib", 0.0))
+                        0.0,
+                        float(target_nd["free_memory_gib"]) - float(m_job.get("memory_gib", 0.0)),
                     )
-                if target_nd.get("free_storage_gib") is not None and float(m_job.get("storage_gib", 0.0)) > 0.0:
+                if (
+                    target_nd.get("free_storage_gib") is not None
+                    and float(m_job.get("storage_gib", 0.0)) > 0.0
+                ):
                     target_nd["free_storage_gib"] = round(
-                        max(0.0, float(target_nd["free_storage_gib"]) - float(m_job.get("storage_gib", 0.0))),
+                        max(
+                            0.0,
+                            float(target_nd["free_storage_gib"])
+                            - float(m_job.get("storage_gib", 0.0)),
+                        ),
                         2,
                     )
                 bipartite_assigned = [{"node": target_nd["node"], "gpus": needed}]
@@ -1383,7 +1506,9 @@ class PluggableSchedulerEngine:
                         "apex_version": "v5",
                         "matching_solver": m_detail.get("matching_solver", "hungarian_exact"),
                         "bipartite_utility": m_detail["bipartite_utility"],
-                        "resumed_from_checkpoint": m_job["last_checkpoint_id"] if was_resumed else None,
+                        "resumed_from_checkpoint": m_job["last_checkpoint_id"]
+                        if was_resumed
+                        else None,
                         "assigned_nodes": bipartite_assigned,
                     }
                 )
@@ -1515,14 +1640,24 @@ class PluggableSchedulerEngine:
                 node_obj["free_gpus"] -= count
                 if len(alloc) == 1:
                     if node_obj.get("free_cpus") is not None:
-                        node_obj["free_cpus"] = max(0, int(node_obj["free_cpus"]) - int(job.get("cpus", 0)))
+                        node_obj["free_cpus"] = max(
+                            0, int(node_obj["free_cpus"]) - int(job.get("cpus", 0))
+                        )
                     if node_obj.get("free_memory_gib") is not None:
                         node_obj["free_memory_gib"] = max(
-                            0.0, float(node_obj["free_memory_gib"]) - float(job.get("memory_gib", 0.0))
+                            0.0,
+                            float(node_obj["free_memory_gib"]) - float(job.get("memory_gib", 0.0)),
                         )
-                    if node_obj.get("free_storage_gib") is not None and float(job.get("storage_gib", 0.0)) > 0.0:
+                    if (
+                        node_obj.get("free_storage_gib") is not None
+                        and float(job.get("storage_gib", 0.0)) > 0.0
+                    ):
                         node_obj["free_storage_gib"] = round(
-                            max(0.0, float(node_obj["free_storage_gib"]) - float(job.get("storage_gib", 0.0))),
+                            max(
+                                0.0,
+                                float(node_obj["free_storage_gib"])
+                                - float(job.get("storage_gib", 0.0)),
+                            ),
                             2,
                         )
                 assigned.append({"node": node_obj["node"], "gpus": count})
@@ -1546,7 +1681,11 @@ class PluggableSchedulerEngine:
         # Phase 2: Mixed CPU-Only Dispatch (`gpus == 0`) — CPU-only nodes first, then Two-Tier GPU-node spillover
         for entry in ranked:
             job = self.get_job(entry["job_id"], tenant_id=tenant_id)
-            if job is None or job["state"] not in {"Queued", "PausedByPreemption"} or int(job.get("gpus", 1)) != 0:
+            if (
+                job is None
+                or job["state"] not in {"Queued", "PausedByPreemption"}
+                or int(job.get("gpus", 1)) != 0
+            ):
                 continue
             chosen_nd, is_spilled, place_reason = select_mixed_cpu_node(job, nodes)
             if chosen_nd is None:
@@ -1560,9 +1699,13 @@ class PluggableSchedulerEngine:
                 chosen_nd["free_memory_gib"] = max(0.0, float(chosen_nd["free_memory_gib"]) - req_m)
             req_st = max(0.0, float(job.get("storage_gib", 0.0)))
             if chosen_nd.get("free_storage_gib") is not None and req_st > 0.0:
-                chosen_nd["free_storage_gib"] = round(max(0.0, float(chosen_nd["free_storage_gib"]) - req_st), 2)
+                chosen_nd["free_storage_gib"] = round(
+                    max(0.0, float(chosen_nd["free_storage_gib"]) - req_st), 2
+                )
             was_resumed = job["state"] == "PausedByPreemption"
-            cpu_assigned = [{"node": chosen_nd["node"], "gpus": 0, "cpus": req_c, "memory_gib": req_m}]
+            cpu_assigned = [
+                {"node": chosen_nd["node"], "gpus": 0, "cpus": req_c, "memory_gib": req_m}
+            ]
             job["state"] = "Running"
             job["assigned_nodes"] = cpu_assigned
             job["spilled_on_gpu_node"] = bool(is_spilled)
@@ -1599,7 +1742,9 @@ class PluggableSchedulerEngine:
             "preemption_notifications": preemption_notifications,
             "still_waiting": still_waiting,
             "remaining_nodes": nodes,
-            **({"apex_v3_turbo_plan": apex_v3_turbo_plan} if apex_v3_turbo_plan is not None else {}),
+            **(
+                {"apex_v3_turbo_plan": apex_v3_turbo_plan} if apex_v3_turbo_plan is not None else {}
+            ),
         }
 
     # --- What-If Policy Simulator (Non-Destructive Dry-Run Comparison) ---
@@ -1827,19 +1972,31 @@ class PluggableSchedulerEngine:
         assigned = list(job.get("assigned_nodes") or [])
         if assigned and assigned[0].get("node"):
             pod_spec["nodeName"] = str(assigned[0]["node"])
-        req_tags = [str(t).strip().lower() for t in (job.get("required_node_tags") or []) if str(t).strip()]
+        req_tags = [
+            str(t).strip().lower() for t in (job.get("required_node_tags") or []) if str(t).strip()
+        ]
         if req_tags:
             pod_spec["nodeSelector"] = {f"gpu-platform.io/tag-{t}": "true" for t in req_tags}
         git_repo = str(job.get("git_repo") or "").strip()
         if git_repo:
             volumes.append({"name": "git-repo", "emptyDir": {}})
             vol_mounts.append({"name": "git-repo", "mountPath": "/workspace/repo"})
-            safe_br = re.sub(r"[^a-zA-Z0-9._/-]", "", str(job.get("git_branch") or "main")) or "main"
+            safe_br = (
+                re.sub(r"[^a-zA-Z0-9._/-]", "", str(job.get("git_branch") or "main")) or "main"
+            )
             init_containers.append(
                 {
                     "name": "git-clone",
                     "image": "alpine/git:2.47.2",
-                    "args": ["clone", "--depth", "1", "--branch", safe_br, git_repo, "/workspace/repo"],
+                    "args": [
+                        "clone",
+                        "--depth",
+                        "1",
+                        "--branch",
+                        safe_br,
+                        git_repo,
+                        "/workspace/repo",
+                    ],
                     "volumeMounts": [{"name": "git-repo", "mountPath": "/workspace/repo"}],
                 }
             )
@@ -1867,7 +2024,9 @@ class PluggableSchedulerEngine:
                 "labels": {
                     "gpu-platform.io/job-id": str(job["id"]),
                     "gpu-platform.io/team": str(job.get("team_id", "default")),
-                    "gpu-platform.io/gpu-mode": "dra" if use_dra else ("device_plugin" if gpus > 0 else "cpu_only"),
+                    "gpu-platform.io/gpu-mode": "dra"
+                    if use_dra
+                    else ("device_plugin" if gpus > 0 else "cpu_only"),
                     "gpu-platform.io/managed-by": "kube-gpu-cloud",
                 },
             },
@@ -1925,7 +2084,9 @@ class PluggableSchedulerEngine:
             raise KeyError(f"Job '{job_id}' not found")
         ref = job.get("k8s_job_ref")
         if not isinstance(ref, dict) or not ref.get("k8s_job_name"):
-            raise ValueError(f"Job '{job_id}' has not been launched to Kubernetes yet (no k8s_job_ref)")
+            raise ValueError(
+                f"Job '{job_id}' has not been launched to Kubernetes yet (no k8s_job_ref)"
+            )
         cid = str(ref.get("cluster_id") or job.get("cluster_id") or "in-cluster-local")
         ns = str(ref.get("namespace") or "default")
         kname = str(ref["k8s_job_name"])
@@ -2200,7 +2361,14 @@ def register_scheduling_policy_routes(
             body = await request.json()
             req_gpus = int(body.get("gpus", 1))
             req_cpus = int(body.get("cpus", 4))
-            req_storage = max(0.0, float(body.get("storage_gib") if body.get("storage_gib") is not None else (body.get("ephemeral_storage_gib") or 0.0)))
+            req_storage = max(
+                0.0,
+                float(
+                    body.get("storage_gib")
+                    if body.get("storage_gib") is not None
+                    else (body.get("ephemeral_storage_gib") or 0.0)
+                ),
+            )
             raw_mounts = list(body.get("volume_mounts") or body.get("volumes") or [])
             req_minutes = float(
                 body.get("estimated_minutes")
@@ -2219,7 +2387,9 @@ def register_scheduling_policy_routes(
             )
             if raw_est_uc <= 0:
                 if req_gpus == 0:
-                    est_uc = max(1, int(round(max(1, req_cpus) * (max(1.0, req_minutes) / 60.0) * 15)))
+                    est_uc = max(
+                        1, int(round(max(1, req_cpus) * (max(1.0, req_minutes) / 60.0) * 15))
+                    )
                 else:
                     sku_up = req_sku.upper()
                     hr_rate = (
@@ -2231,7 +2401,9 @@ def register_scheduling_policy_routes(
                             else (350 if "TITAN" in sku_up else 500)
                         )
                     )
-                    est_uc = max(1, int(round(max(1, req_gpus) * (max(1.0, req_minutes) / 60.0) * hr_rate)))
+                    est_uc = max(
+                        1, int(round(max(1, req_gpus) * (max(1.0, req_minutes) / 60.0) * hr_rate))
+                    )
             else:
                 est_uc = raw_est_uc
             raw_priority = (
@@ -2249,7 +2421,11 @@ def register_scheduling_policy_routes(
             req_cid = str(body.get("cluster_id") or "").strip()
             if not req_cid or req_cid.lower() == "auto":
                 reg = getattr(app.state, "cluster_registry", None)
-                d_cls = reg.get_default_cluster(tid) if (reg is not None and hasattr(reg, "get_default_cluster")) else None
+                d_cls = (
+                    reg.get_default_cluster(tid)
+                    if (reg is not None and hasattr(reg, "get_default_cluster"))
+                    else None
+                )
                 req_cid = str(d_cls["id"]) if (d_cls and d_cls.get("id")) else "in-cluster-local"
             resolved_team_id = str(body.get("team_id") or "").strip()
             gr_mgr = getattr(app.state, "guardrail_profile_manager", None)
@@ -2272,7 +2448,14 @@ def register_scheduling_policy_routes(
                     gpus=req_gpus,
                     gpu_sku=None if req_gpus == 0 else (str(body.get("gpu_sku") or "") or None),
                     duration_hours=req_minutes / 60.0,
-                    priority_tier=req_priority,
+                    priority_tier=(
+                        "urgent"
+                        if (
+                            raw_priority in {"urgent", "emergency", "critical"}
+                            or bool(body.get("expedite", False))
+                        )
+                        else req_priority
+                    ),
                     cluster_id=req_cid,
                     cluster_action="submit",
                     estimated_microcredits=est_uc,
@@ -2335,7 +2518,9 @@ def register_scheduling_policy_routes(
             req_mount_cache = bool(body.get("mount_shared_cache", False))
             req_grant_code = str(body.get("grant_code") or "").strip() or None
             ngm = getattr(app.state, "node_governance_manager", None)
-            raw_eq_in = body.get("equipment_log") if isinstance(body.get("equipment_log"), dict) else None
+            raw_eq_in = (
+                body.get("equipment_log") if isinstance(body.get("equipment_log"), dict) else None
+            )
             eq_log_in = (
                 ngm.merge_with_user_defaults(
                     tenant_id=tid,
@@ -2350,7 +2535,9 @@ def register_scheduling_policy_routes(
             enforced_tpl: dict[str, Any] | None = None
             if ngm is not None:
                 if req_node_tags:
-                    matched_tag_nodes = ngm.matching_nodes_for_tags(tid, req_node_tags, cluster_id=req_cid)
+                    matched_tag_nodes = ngm.matching_nodes_for_tags(
+                        tid, req_node_tags, cluster_id=req_cid
+                    )
                     if not matched_tag_nodes:
                         return JSONResponse(
                             {
@@ -2371,17 +2558,33 @@ def register_scheduling_policy_routes(
                     required_node_tags=req_node_tags,
                 )
                 if enforced_pol is not None:
-                    enforced_tpl = ngm.get_template(tid, str(enforced_pol.get("log_template_id") or "tpl-itube-v1"))
+                    enforced_tpl = ngm.get_template(
+                        tid, str(enforced_pol.get("log_template_id") or "tpl-itube-v1")
+                    )
                     if enforced_tpl is not None:
                         if not eq_log_in:
                             return JSONResponse(
-                                {"error": ngm.build_missing_log_error(enforced_pol, enforced_tpl, ["equipment_log is required before submitting to this equipment"])},
+                                {
+                                    "error": ngm.build_missing_log_error(
+                                        enforced_pol,
+                                        enforced_tpl,
+                                        [
+                                            "equipment_log is required before submitting to this equipment"
+                                        ],
+                                    )
+                                },
                                 status_code=422,
                             )
-                        log_errs = ngm.validate_log_values(template=enforced_tpl, values=eq_log_in, stage="pre_start")
+                        log_errs = ngm.validate_log_values(
+                            template=enforced_tpl, values=eq_log_in, stage="pre_start"
+                        )
                         if log_errs:
                             return JSONResponse(
-                                {"error": ngm.build_missing_log_error(enforced_pol, enforced_tpl, log_errs)},
+                                {
+                                    "error": ngm.build_missing_log_error(
+                                        enforced_pol, enforced_tpl, log_errs
+                                    )
+                                },
                                 status_code=422,
                             )
 
@@ -2410,16 +2613,28 @@ def register_scheduling_policy_routes(
                 deadline_at=body.get("deadline_at"),
                 workload_profile=str(
                     body.get("workload_profile")
-                    or ("cpu_batch" if req_gpus == 0 else ("llm_fp16" if "V100" in req_sku.upper() else "llm_bf16"))
+                    or (
+                        "cpu_batch"
+                        if req_gpus == 0
+                        else ("llm_fp16" if "V100" in req_sku.upper() else "llm_bf16")
+                    )
                 ),
-                expected_sm_util_pct=float(body["expected_sm_util_pct"]) if body.get("expected_sm_util_pct") is not None else None,
+                expected_sm_util_pct=float(body["expected_sm_util_pct"])
+                if body.get("expected_sm_util_pct") is not None
+                else None,
                 max_acceptable_slowdown_pct=float(body.get("max_acceptable_slowdown_pct", 25.0)),
                 attained_gpu_minutes=float(body.get("attained_gpu_minutes", 0.0)),
                 is_borrowed_quota=bool(body.get("is_borrowed_quota", False)),
                 cluster_id=req_cid,
                 replay_manifest=body.get("replay_manifest"),
             )
-            if req_node_tags or target_node_hint or req_git_repo or req_mount_cache or req_grant_code:
+            if (
+                req_node_tags
+                or target_node_hint
+                or req_git_repo
+                or req_mount_cache
+                or req_grant_code
+            ):
                 if req_node_tags:
                     doc["required_node_tags"] = req_node_tags
                 if target_node_hint and not doc.get("assigned_nodes"):
@@ -2436,7 +2651,11 @@ def register_scheduling_policy_routes(
                 elog = ngm.create_log(
                     tenant_id=tid,
                     owner=owner,
-                    template_id=str((enforced_tpl or {}).get("id") or (eq_log_in or {}).get("template_id") or "tpl-itube-v1"),
+                    template_id=str(
+                        (enforced_tpl or {}).get("id")
+                        or (eq_log_in or {}).get("template_id")
+                        or "tpl-itube-v1"
+                    ),
                     values=eq_log_in or {},
                     cluster_id=req_cid,
                     node_name=str((enforced_pol or {}).get("node_name") or target_node_hint or ""),
@@ -2672,7 +2891,9 @@ def register_scheduling_policy_routes(
                             }
                             if tot_c > 0:
                                 node_rec["total_cpus"] = tot_c
-                                node_rec["free_cpus"] = max(0, int(round(tot_c * max(0.0, 1.0 - cpu_pct / 100.0))))
+                                node_rec["free_cpus"] = max(
+                                    0, int(round(tot_c * max(0.0, 1.0 - cpu_pct / 100.0)))
+                                )
                             if tot_m > 0.0:
                                 node_rec["total_memory_gib"] = tot_m
                                 node_rec["free_memory_gib"] = round(
@@ -2691,8 +2912,17 @@ def register_scheduling_policy_routes(
                                 node_rec["total_storage_gib"] = max(tot_st, free_st)
                                 node_rec["free_storage_gib"] = max(0.0, free_st)
                             if glist:
-                                max_temp = max((float(g.get("temperature_c") or g.get("temp_c") or 0.0) for g in glist), default=0.0)
-                                ecc_sum = sum(int(g.get("ecc_sbe_count") or g.get("ecc_errors") or 0) for g in glist)
+                                max_temp = max(
+                                    (
+                                        float(g.get("temperature_c") or g.get("temp_c") or 0.0)
+                                        for g in glist
+                                    ),
+                                    default=0.0,
+                                )
+                                ecc_sum = sum(
+                                    int(g.get("ecc_sbe_count") or g.get("ecc_errors") or 0)
+                                    for g in glist
+                                )
                                 if max_temp > 0.0:
                                     node_rec["temp_c"] = round(max_temp, 1)
                                 if ecc_sum > 0:
@@ -2722,7 +2952,11 @@ def register_scheduling_policy_routes(
             required_scope="monitoring:read",
         )
         cm = getattr(app.state, "cluster_monitor_manager", None)
-        st_nodes = list(cm.get_raw_state(tid, cluster_id=cluster_id).get("nodes") or []) if cm is not None else []
+        st_nodes = (
+            list(cm.get_raw_state(tid, cluster_id=cluster_id).get("nodes") or [])
+            if cm is not None
+            else []
+        )
         all_jobs = eng.list_jobs(tid, cluster_id=cluster_id)
         running_jobs = [j for j in all_jobs if j.get("state") == "Running"]
         queued_jobs = [j for j in all_jobs if j.get("state") in {"Queued", "PausedByPreemption"}]
@@ -2757,16 +2991,30 @@ def register_scheduling_policy_routes(
 
         goodput_pct = (sum(sm_vals) / len(sm_vals)) if sm_vals else (90.0 if tot_gpus > 0 else 85.0)
         zombie_pct = (zombie_gpus / max(1, alloc_gpus)) * 100.0 if alloc_gpus > 0 else 0.0
-        dl_throt_pct = (throttled_gpu_nodes / max(1, active_gpu_nodes)) * 100.0 if active_gpu_nodes > 0 else 0.0
+        dl_throt_pct = (
+            (throttled_gpu_nodes / max(1, active_gpu_nodes)) * 100.0
+            if active_gpu_nodes > 0
+            else 0.0
+        )
         gpu_nodes_cnt = sum(1 for nd in st_nodes if len(list(nd.get("gpus") or [])) > 0)
-        stranding_pct = (stranded_gpu_nodes / max(1, gpu_nodes_cnt)) * 100.0 if gpu_nodes_cnt > 0 else 0.0
+        stranding_pct = (
+            (stranded_gpu_nodes / max(1, gpu_nodes_cnt)) * 100.0 if gpu_nodes_cnt > 0 else 0.0
+        )
 
         now_ts = time.time()
-        waits = [max(0.0, (now_ts - float(j.get("submitted_at_ts") or now_ts)) / 60.0) for j in queued_jobs]
+        waits = [
+            max(0.0, (now_ts - float(j.get("submitted_at_ts") or now_ts)) / 60.0)
+            for j in queued_jobs
+        ]
         for j in completed_jobs:
             if j.get("started_at_ts") and j.get("submitted_at_ts"):
-                waits.append(max(0.0, (float(j["started_at_ts"]) - float(j["submitted_at_ts"])) / 60.0))
-        runs = [max(1.0, float(j.get("estimated_minutes") or 30.0)) for j in [*running_jobs, *completed_jobs]]
+                waits.append(
+                    max(0.0, (float(j["started_at_ts"]) - float(j["submitted_at_ts"])) / 60.0)
+                )
+        runs = [
+            max(1.0, float(j.get("estimated_minutes") or 30.0))
+            for j in [*running_jobs, *completed_jobs]
+        ]
         avg_wait = (sum(waits) / len(waits)) if waits else 0.0
         avg_run = (sum(runs) / len(runs)) if runs else 30.0
 
@@ -2774,8 +3022,14 @@ def register_scheduling_policy_routes(
         dl_ok = sum(1 for j in dl_jobs if bool(j.get("deadline_feasible", True)))
         dl_hit_pct = (dl_ok / len(dl_jobs)) * 100.0 if dl_jobs else 100.0
 
-        spill_cnt = sum(1 for j in running_jobs if int(j.get("gpus", 1)) == 0 and bool(j.get("spilled_on_gpu_node", False)))
-        reclaim_cnt = sum(int(j.get("preemption_count", 0)) for j in all_jobs if int(j.get("gpus", 1)) == 0)
+        spill_cnt = sum(
+            1
+            for j in running_jobs
+            if int(j.get("gpus", 1)) == 0 and bool(j.get("spilled_on_gpu_node", False))
+        )
+        reclaim_cnt = sum(
+            int(j.get("preemption_count", 0)) for j in all_jobs if int(j.get("gpus", 1)) == 0
+        )
 
         card = compute_cluster_efficiency_scorecard(
             goodput_pct=goodput_pct,
@@ -2880,7 +3134,9 @@ def register_scheduling_policy_routes(
                 dra_claim_template_name=str(dra_tpl["metadata"]["name"]) if dra_tpl else None,
             )
         except KeyError:
-            return JSONResponse({"error": {"code": "NotFound", "message": "Job not found"}}, status_code=404)
+            return JSONResponse(
+                {"error": {"code": "NotFound", "message": "Job not found"}}, status_code=404
+            )
         return JSONResponse(
             {
                 "job_id": job_id,
@@ -2928,7 +3184,9 @@ def register_scheduling_policy_routes(
             else:
                 eff_mode = req_mode
             dra_tpl = (
-                eng.build_dra_claim_template(job_id, tenant_id=tid, namespace=ns, dra_device_class=dra_dc)
+                eng.build_dra_claim_template(
+                    job_id, tenant_id=tid, namespace=ns, dra_device_class=dra_dc
+                )
                 if eff_mode == "dra"
                 else None
             )
@@ -2965,7 +3223,9 @@ def register_scheduling_policy_routes(
                     dra_tpl,
                 )
                 if sc_d not in (200, 201, 409):
-                    raise ValueError(f"K8s DRA ResourceClaimTemplate creation failed ({sc_d}): {resp_d.get('message', '')}")
+                    raise ValueError(
+                        f"K8s DRA ResourceClaimTemplate creation failed ({sc_d}): {resp_d.get('message', '')}"
+                    )
             sc, resp = reg.k8s_request(tid, cid, "POST", f"/apis/batch/v1/namespaces/{ns}/jobs", mf)
             if sc not in (200, 201):
                 raise ValueError(f"K8s Job launch failed ({sc}): {resp.get('message', '')}")
@@ -2991,9 +3251,13 @@ def register_scheduling_policy_routes(
                 status_code=201,
             )
         except KeyError:
-            return JSONResponse({"error": {"code": "NotFound", "message": "Job not found"}}, status_code=404)
+            return JSONResponse(
+                {"error": {"code": "NotFound", "message": "Job not found"}}, status_code=404
+            )
         except (ValueError, RuntimeError) as exc:
-            return JSONResponse({"error": {"code": "LaunchError", "message": str(exc)}}, status_code=422)
+            return JSONResponse(
+                {"error": {"code": "LaunchError", "message": str(exc)}}, status_code=422
+            )
 
     @app.post("/api/v1/scheduler/jobs/{job_id}/sync-k8s", include_in_schema=False)
     def sync_sched_job_k8s(job_id: str, authorization: str | None = Header(default=None)):
@@ -3014,12 +3278,18 @@ def register_scheduling_policy_routes(
             if res.get("transitioned") and res.get("job_state") in {"Completed", "Failed"}:
                 ngm = getattr(app.state, "node_governance_manager", None)
                 if ngm is not None and hasattr(ngm, "auto_finalize_by_ref"):
-                    res["equipment_logs_finalized"] = ngm.auto_finalize_by_ref(tenant_id=tid, job_id=job_id)
+                    res["equipment_logs_finalized"] = ngm.auto_finalize_by_ref(
+                        tenant_id=tid, job_id=job_id
+                    )
             return JSONResponse(res)
         except KeyError:
-            return JSONResponse({"error": {"code": "NotFound", "message": "Job not found"}}, status_code=404)
+            return JSONResponse(
+                {"error": {"code": "NotFound", "message": "Job not found"}}, status_code=404
+            )
         except (ValueError, RuntimeError) as exc:
-            return JSONResponse({"error": {"code": "SyncError", "message": str(exc)}}, status_code=422)
+            return JSONResponse(
+                {"error": {"code": "SyncError", "message": str(exc)}}, status_code=422
+            )
 
     @app.post("/api/v1/scheduler/jobs/{job_id}/complete", include_in_schema=False)
     async def complete_sched_job(
@@ -3043,7 +3313,9 @@ def register_scheduling_policy_routes(
             )
             ngm = getattr(app.state, "node_governance_manager", None)
             if ngm is not None and hasattr(ngm, "auto_finalize_by_ref"):
-                res["equipment_logs_finalized"] = ngm.auto_finalize_by_ref(tenant_id=tid, job_id=job_id)
+                res["equipment_logs_finalized"] = ngm.auto_finalize_by_ref(
+                    tenant_id=tid, job_id=job_id
+                )
         except KeyError:
             return JSONResponse(
                 {"error": {"code": "NotFound", "message": "Job not found"}}, status_code=404
@@ -3205,10 +3477,14 @@ def register_scheduling_policy_routes(
             if not nodes:
                 cm = getattr(app.state, "cluster_monitor_manager", None)
                 reg = getattr(app.state, "cluster_registry", None)
-                cids = [str(body["cluster_id"])] if body.get("cluster_id") else (
-                    [str(c["id"]) for c in reg.list_clusters(tid)]
-                    if (reg is not None and hasattr(reg, "list_clusters"))
-                    else []
+                cids = (
+                    [str(body["cluster_id"])]
+                    if body.get("cluster_id")
+                    else (
+                        [str(c["id"]) for c in reg.list_clusters(tid)]
+                        if (reg is not None and hasattr(reg, "list_clusters"))
+                        else []
+                    )
                 )
                 if not cids and cm is not None and hasattr(cm, "list_ingested_cluster_ids"):
                     cids = list(cm.list_ingested_cluster_ids(tid))
@@ -3216,14 +3492,18 @@ def register_scheduling_policy_routes(
                     cids = ["in-cluster-local"]
                 if cm is not None:
                     for cid_item in cids:
-                        for n in list(cm.get_raw_state(tid, cluster_id=cid_item).get("nodes") or []):
+                        for n in list(
+                            cm.get_raw_state(tid, cluster_id=cid_item).get("nodes") or []
+                        ):
                             glist = list(n.get("gpus") or [])
                             if glist:
                                 nodes.append(
                                     {
                                         "node": f"{cid_item}:{n['node']}",
                                         "total_gpus": len(glist),
-                                        "free_gpus": sum(1 for g in glist if not bool(g.get("allocated", False))),
+                                        "free_gpus": sum(
+                                            1 for g in glist if not bool(g.get("allocated", False))
+                                        ),
                                     }
                                 )
             if not nodes:

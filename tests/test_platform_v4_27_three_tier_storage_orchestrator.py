@@ -2,6 +2,7 @@
 (Managed K8s PVC Provision/Sync/Delete, Adopted Existing PVC Safety Guard, Multi-Cluster S3/NFS DataSources,
 Tier-1 Ephemeral Scratch Storage Reservation in APEX v5 Scheduler, Storage Guardrail Quotas & MCP Tools).
 """
+
 from __future__ import annotations
 
 import json
@@ -32,7 +33,10 @@ def test_v427_three_tier_volume_lifecycle_and_mount_resolution() -> None:
             assert payload is not None
             pname = payload["metadata"]["name"]
             live_pvcs[(cid, ns, pname)] = {
-                "status": {"phase": "Pending", "capacity": {"storage": payload["spec"]["resources"]["requests"]["storage"]}},
+                "status": {
+                    "phase": "Pending",
+                    "capacity": {"storage": payload["spec"]["resources"]["requests"]["storage"]},
+                },
                 "spec": payload["spec"],
             }
             return 201, live_pvcs[(cid, ns, pname)]
@@ -115,7 +119,9 @@ def test_v427_three_tier_volume_lifecycle_and_mount_resolution() -> None:
 
     # Cross-cluster mount safety: cls-bw PVC MUST NOT mount onto cls-local!
     with pytest.raises(ValueError, match="belongs to cluster"):
-        vm.resolve_volume_mounts(tenant_id="t1", mounts=["ckpt-store:/ckpt"], cluster_id="cls-local")
+        vm.resolve_volume_mounts(
+            tenant_id="t1", mounts=["ckpt-store:/ckpt"], cluster_id="cls-local"
+        )
 
     # Delete adopted PVC with delete_k8s_pvc=True -> K8s PVC MUST remain intact!
     del_ext = vm.delete_volume(tenant_id="t1", volume_id=v_ext["id"], delete_k8s_pvc=True)
@@ -178,7 +184,9 @@ def test_v427_scheduler_ephemeral_storage_reservation_prevents_disk_oversubscrip
 def test_v427_rest_mcp_storage_quotas_volume_mounts_and_ui(h) -> None:
     """End-to-end REST + MCP + Guardrail storage quota enforcement + UI + /version == 4.27.0."""
     init_platform_extensions(h.dsn)
-    app = create_app(h.service, h.db.run, "test-secret-v427-3tier-storage-32chars!", profile="local")
+    app = create_app(
+        h.service, h.db.run, "test-secret-v427-3tier-storage-32chars!", profile="local"
+    )
     client = TestClient(app)
     assert client.get("/version").json()["version"] == "4.36.0"
     assert "3-Tier Managed Volumes" in client.get("/ui").text
@@ -217,9 +225,14 @@ def test_v427_rest_mcp_storage_quotas_volume_mounts_and_ui(h) -> None:
         },
     )
     assert r_u.status_code in (200, 201), r_u.text
-    r_login = client.post("/api/v1/auth/login", json={"username": "intern", "password": "InternPassword123!"})
+    r_login = client.post(
+        "/api/v1/auth/login", json={"username": "intern", "password": "InternPassword123!"}
+    )
     assert r_login.status_code == 200, r_login.text
-    hdr_u = {"Authorization": f"Bearer {r_login.json()['access_token']}", "Accept": "application/json"}
+    hdr_u = {
+        "Authorization": f"Bearer {r_login.json()['access_token']}",
+        "Accept": "application/json",
+    }
 
     # 1) Create 100 GiB PVC -> OK; second 100 GiB PVC -> 403 StorageQuotaExceeded!
     r_v1 = client.post(
@@ -250,7 +263,12 @@ def test_v427_rest_mcp_storage_quotas_volume_mounts_and_ui(h) -> None:
         r = client.post(
             "/mcp",
             headers=hdr_a,
-            json={"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": tool, "arguments": args}},
+            json={
+                "jsonrpc": "2.0",
+                "id": 1,
+                "method": "tools/call",
+                "params": {"name": tool, "arguments": args},
+            },
         )
         assert r.status_code == 200, r.text
         res = r.json()["result"]
@@ -259,7 +277,12 @@ def test_v427_rest_mcp_storage_quotas_volume_mounts_and_ui(h) -> None:
 
     s3_vol = _mcp(
         "gpu_create_volume",
-        {"name": "shared-s3-data", "tier": "object_s3", "bucket_uri": "s3://lab/corpus", "size_gib": 50},
+        {
+            "name": "shared-s3-data",
+            "tier": "object_s3",
+            "bucket_uri": "s3://lab/corpus",
+            "size_gib": 50,
+        },
     )
     assert s3_vol["tier"] == "object_s3"
     vlist = _mcp("gpu_list_volumes", {})

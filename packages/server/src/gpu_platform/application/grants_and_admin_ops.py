@@ -154,7 +154,9 @@ class VolumeFileBrowserManager:
             "updated_at": _now_iso(),
         }
         with self._lock:
-            self._store.put(_NS_VOLUME_FILES, self._fkey(tenant_id, volume_id, norm), rec, tenant_id=tenant_id)
+            self._store.put(
+                _NS_VOLUME_FILES, self._fkey(tenant_id, volume_id, norm), rec, tenant_id=tenant_id
+            )
         return self._public_meta(rec)
 
     @staticmethod
@@ -187,7 +189,11 @@ class VolumeFileBrowserManager:
         key = self._fkey(tenant_id, volume_id, norm)
         with self._lock:
             rec = self._store.get(_NS_VOLUME_FILES, key)
-            if rec is None or rec.get("tenant_id") != tenant_id or rec.get("volume_id") != volume_id:
+            if (
+                rec is None
+                or rec.get("tenant_id") != tenant_id
+                or rec.get("volume_id") != volume_id
+            ):
                 return False
             self._store.delete(_NS_VOLUME_FILES, key)
             return True
@@ -222,7 +228,9 @@ class ResearchGrantManager:
     ) -> dict[str, Any]:
         code = str(grant_code or "").strip()
         if not _GRANT_CODE_RE.match(code):
-            raise ValueError("grant_code must be 2-64 alphanumeric/._- characters (e.g., IITP-2026-001)")
+            raise ValueError(
+                "grant_code must be 2-64 alphanumeric/._- characters (e.g., IITP-2026-001)"
+            )
         ttl = str(title or "").strip()
         if not ttl:
             raise ValueError("Grant title is required")
@@ -306,7 +314,9 @@ class ResearchGrantManager:
             total_gpu_hours += gpus * dur_h
             total_cpu_hours += cpus * dur_h
             # Standard cost estimate: 2500 uC per GPU-hr, 150 uC per CPU-hr if explicit cost absent
-            cost = int(j.get("actual_cost_microcredits") or j.get("estimated_cost_microcredits") or 0)
+            cost = int(
+                j.get("actual_cost_microcredits") or j.get("estimated_cost_microcredits") or 0
+            )
             if cost <= 0:
                 cost = int(round(gpus * dur_h * 2500 + cpus * dur_h * 150))
             total_spend_uc += cost
@@ -416,7 +426,11 @@ class AdminOpsStabilityManager:
                     {"spec": {"unschedulable": unschedulable}},
                     timeout=5.0,
                 )
-                k8s_sync = f"patched_http_{status_code}" if 200 <= status_code < 300 else f"k8s_http_{status_code}"
+                k8s_sync = (
+                    f"patched_http_{status_code}"
+                    if 200 <= status_code < 300
+                    else f"k8s_http_{status_code}"
+                )
             except KeyError:
                 k8s_sync = "cluster_not_registered_local_state_updated"
             except Exception as exc:
@@ -425,14 +439,20 @@ class AdminOpsStabilityManager:
         # 2) On safe_drain, gracefully checkpoint & evacuate running jobs assigned to this node
         evacuated_jobs: list[str] = []
         finalized_logs_count = 0
-        if act == "safe_drain" and scheduler_engine is not None and hasattr(scheduler_engine, "list_jobs"):
+        if (
+            act == "safe_drain"
+            and scheduler_engine is not None
+            and hasattr(scheduler_engine, "list_jobs")
+        ):
             for job in scheduler_engine.list_jobs(tenant_id=tenant_id):
                 if job.get("state") != "Running":
                     continue
                 assigned = list(job.get("assigned_nodes") or [])
                 j_cluster = str(job.get("cluster_id") or "")
                 matches_node = (node_name in assigned) or (
-                    not assigned and j_cluster == cluster_id and str(job.get("assigned_node") or "") == node_name
+                    not assigned
+                    and j_cluster == cluster_id
+                    and str(job.get("assigned_node") or "") == node_name
                 )
                 if not matches_node:
                     continue
@@ -447,9 +467,13 @@ class AdminOpsStabilityManager:
                         doc["maintenance_evicted_from"] = node_name
                         doc["maintenance_reason"] = reason or "node safe_drain"
                         doc["evicted_at"] = _now_iso()
-                        scheduler_engine._store.put("v2_3_priority_queue", jid, doc, tenant_id=tenant_id)
+                        scheduler_engine._store.put(
+                            "v2_3_priority_queue", jid, doc, tenant_id=tenant_id
+                        )
                         evacuated_jobs.append(jid)
-                if node_governance_manager is not None and hasattr(node_governance_manager, "auto_finalize_by_ref"):
+                if node_governance_manager is not None and hasattr(
+                    node_governance_manager, "auto_finalize_by_ref"
+                ):
                     closed_n = node_governance_manager.auto_finalize_by_ref(
                         tenant_id=tenant_id,
                         job_id=jid,
@@ -462,7 +486,9 @@ class AdminOpsStabilityManager:
             "node_name": node_name,
             "action": act,
             "cordoned": unschedulable,
-            "status": "Drained" if act == "safe_drain" else ("Cordoned" if act == "cordon" else "Schedulable"),
+            "status": "Drained"
+            if act == "safe_drain"
+            else ("Cordoned" if act == "cordon" else "Schedulable"),
             "reason": str(reason or "").strip()[:300],
             "k8s_sync": k8s_sync,
             "evacuated_job_ids": evacuated_jobs,
@@ -471,7 +497,12 @@ class AdminOpsStabilityManager:
             "updated_at": _now_iso(),
         }
         with self._lock:
-            self._store.put(_NS_NODE_MAINT, self._mkey(tenant_id, cluster_id, node_name), rec, tenant_id=tenant_id)
+            self._store.put(
+                _NS_NODE_MAINT,
+                self._mkey(tenant_id, cluster_id, node_name),
+                rec,
+                tenant_id=tenant_id,
+            )
         return rec
 
     def get_zombie_policy(self, tenant_id: str) -> dict[str, Any]:
@@ -507,11 +538,15 @@ class AdminOpsStabilityManager:
         if warn_idle_minutes is not None:
             cur["warn_idle_minutes"] = max(1, int(warn_idle_minutes))
         if reclaim_idle_minutes is not None:
-            cur["reclaim_idle_minutes"] = max(cur["warn_idle_minutes"] + 1, int(reclaim_idle_minutes))
+            cur["reclaim_idle_minutes"] = max(
+                cur["warn_idle_minutes"] + 1, int(reclaim_idle_minutes)
+            )
         if sm_threshold_pct is not None:
             cur["sm_threshold_pct"] = round(max(0.0, min(100.0, float(sm_threshold_pct))), 2)
         if exempt_tags is not None:
-            cur["exempt_tags"] = sorted({str(t).strip().lower() for t in exempt_tags if str(t).strip()})
+            cur["exempt_tags"] = sorted(
+                {str(t).strip().lower() for t in exempt_tags if str(t).strip()}
+            )
         if auto_checkpoint is not None:
             cur["auto_checkpoint"] = bool(auto_checkpoint)
         cur["updated_by"] = actor
@@ -558,7 +593,8 @@ class AdminOpsStabilityManager:
                             "gpus": int(j.get("gpus") or 0),
                             "idle_minutes": idle_m,
                             "sm_util_pct": sm_u,
-                            "tags": list(j.get("tags") or []) + list(j.get("required_node_tags") or []),
+                            "tags": list(j.get("tags") or [])
+                            + list(j.get("required_node_tags") or []),
                             "cluster_id": str(j.get("cluster_id") or ""),
                         }
                     )
@@ -569,7 +605,9 @@ class AdminOpsStabilityManager:
                     created = str(w.get("created_at") or "")
                     age_m = 0.0
                     try:
-                        age_m = max(0.0, (now - datetime.fromisoformat(created)).total_seconds() / 60.0)
+                        age_m = max(
+                            0.0, (now - datetime.fromisoformat(created)).total_seconds() / 60.0
+                        )
                     except Exception:
                         age_m = 0.0
                     candidates.append(
@@ -578,7 +616,9 @@ class AdminOpsStabilityManager:
                             "ref_id": str(w.get("id")),
                             "owner": str(w.get("owner") or ""),
                             "gpus": int(w.get("gpus") or 0),
-                            "idle_minutes": float(w.get("idle_minutes") or 0.0) if "idle_minutes" in w else 0.0,
+                            "idle_minutes": float(w.get("idle_minutes") or 0.0)
+                            if "idle_minutes" in w
+                            else 0.0,
                             "age_minutes": round(age_m, 1),
                             "sm_util_pct": float(w.get("observed_sm_util_pct") or 100.0),
                             "tags": list(w.get("required_node_tags") or []),
@@ -631,25 +671,37 @@ class AdminOpsStabilityManager:
                             doc = scheduler_engine._store.get("v2_3_priority_queue", ref_id)
                             if doc is not None and doc.get("tenant_id") == tenant_id:
                                 doc["state"] = "ReclaimedIdle"
-                                doc["checkpoint_triggered"] = bool(policy.get("auto_checkpoint", True))
+                                doc["checkpoint_triggered"] = bool(
+                                    policy.get("auto_checkpoint", True)
+                                )
                                 doc["reclaimed_reason"] = (
                                     f"Zombie GPU Reaper Stage 2: idle {idle_m:.0f}m (SM {sm_util:.1f}%)"
                                 )
                                 doc["reclaimed_at"] = _now_iso()
-                                scheduler_engine._store.put("v2_3_priority_queue", ref_id, doc, tenant_id=tenant_id)
-                    elif kind == "workspace" and workspace_manager is not None and hasattr(workspace_manager, "delete_workspace"):
+                                scheduler_engine._store.put(
+                                    "v2_3_priority_queue", ref_id, doc, tenant_id=tenant_id
+                                )
+                    elif (
+                        kind == "workspace"
+                        and workspace_manager is not None
+                        and hasattr(workspace_manager, "delete_workspace")
+                    ):
                         try:
                             workspace_manager.delete_workspace(tenant_id, ref_id)
                         except Exception:
                             pass
-                    if node_governance_manager is not None and hasattr(node_governance_manager, "auto_finalize_by_ref"):
+                    if node_governance_manager is not None and hasattr(
+                        node_governance_manager, "auto_finalize_by_ref"
+                    ):
                         closed_n = node_governance_manager.auto_finalize_by_ref(
                             tenant_id=tenant_id,
                             job_id=ref_id if kind == "job" else None,
                             workspace_id=ref_id if kind == "workspace" else None,
                         )
                         action_item["equipment_logs_finalized_count"] = int(closed_n or 0)
-                    if notification_manager is not None and hasattr(notification_manager, "dispatch_event"):
+                    if notification_manager is not None and hasattr(
+                        notification_manager, "dispatch_event"
+                    ):
                         try:
                             notification_manager.dispatch_event(
                                 tenant_id=tenant_id,
@@ -672,7 +724,11 @@ class AdminOpsStabilityManager:
                     "reclaim_in_minutes": round(max(0.0, reclaim_min - idle_m), 1),
                     "dry_run": dry_run,
                 }
-                if not dry_run and notification_manager is not None and hasattr(notification_manager, "dispatch_event"):
+                if (
+                    not dry_run
+                    and notification_manager is not None
+                    and hasattr(notification_manager, "dispatch_event")
+                ):
                     try:
                         notification_manager.dispatch_event(
                             tenant_id=tenant_id,
@@ -729,9 +785,13 @@ def inspect_cluster_cert_expiry(cluster_registry: Any, tenant_id: str) -> dict[s
             "severity": "unknown",
             "message": "",
         }
-        conn = cluster_registry.get_decrypted_connection(tenant_id, cid) if cluster_registry else None
+        conn = (
+            cluster_registry.get_decrypted_connection(tenant_id, cid) if cluster_registry else None
+        )
         cert_b64 = str(
-            (conn or {}).get("client_cert_data") or (conn or {}).get("client_certificate_data") or ""
+            (conn or {}).get("client_cert_data")
+            or (conn or {}).get("client_certificate_data")
+            or ""
         ).strip()
         if not cert_b64:
             if auth_mode in {"token", "bearer"} or (conn or {}).get("token"):
@@ -756,7 +816,9 @@ def inspect_cluster_cert_expiry(cluster_registry: Any, tenant_id: str) -> dict[s
                 entry["subject"] = parsed.get("subject", "")
                 if days_rem <= 0:
                     entry["severity"] = "expired"
-                    entry["message"] = f"Certificate EXPIRED ({abs(days_rem)}d ago) — renew kubeconfig immediately"
+                    entry["message"] = (
+                        f"Certificate EXPIRED ({abs(days_rem)}d ago) — renew kubeconfig immediately"
+                    )
                 elif days_rem <= 7:
                     entry["severity"] = "critical"
                     entry["message"] = f"CRITICAL: Expires in D-{days_rem} days"
@@ -820,10 +882,14 @@ def register_grants_and_admin_ops_routes(
     ) -> tuple[dict[str, Any] | None, JSONResponse | None]:
         vmgr = getattr(app.state, "volume_manager", None)
         if vmgr is None:
-            return None, JSONResponse(status_code=503, content={"error": "VolumeManagerUnavailable"})
+            return None, JSONResponse(
+                status_code=503, content={"error": "VolumeManagerUnavailable"}
+            )
         vol = vmgr.get_volume(tid, vol_id)
         if vol is None:
-            return None, JSONResponse(status_code=404, content={"error": f"Volume '{vol_id}' not found"})
+            return None, JSONResponse(
+                status_code=404, content={"error": f"Volume '{vol_id}' not found"}
+            )
         owner = str(vol.get("owner") or vol.get("created_by") or "")
         if not _is_actor_admin(tid, actor) and owner and owner != actor:
             return None, JSONResponse(status_code=403, content={"error": "VolumeAccessDenied"})
@@ -850,7 +916,9 @@ def register_grants_and_admin_ops_routes(
             except ValueError as exc:
                 return JSONResponse(status_code=400, content={"error": str(exc)})
             if rec is None:
-                return JSONResponse(status_code=404, content={"error": f"File '{path}' not found in volume"})
+                return JSONResponse(
+                    status_code=404, content={"error": f"File '{path}' not found in volume"}
+                )
             raw = base64.b64decode(rec["content_base64"])
             if download:
                 fname = str(rec["path"]).rsplit("/", 1)[-1]
@@ -901,7 +969,9 @@ def register_grants_and_admin_ops_routes(
             try:
                 raw_bytes = base64.b64decode(str(body["content_base64"]))
             except Exception as exc:
-                return JSONResponse(status_code=400, content={"error": f"Invalid base64 content: {exc}"})
+                return JSONResponse(
+                    status_code=400, content={"error": f"Invalid base64 content: {exc}"}
+                )
         else:
             raw_bytes = str(body.get("content") or "").encode("utf-8")
         try:
@@ -980,7 +1050,9 @@ def register_grants_and_admin_ops_routes(
         tid, _actor = _auth(authorization, scope="ops:admin")
         ok = grant_mgr.delete_grant(tid, grant_code)
         if not ok:
-            return JSONResponse(status_code=404, content={"error": f"Grant '{grant_code}' not found"})
+            return JSONResponse(
+                status_code=404, content={"error": f"Grant '{grant_code}' not found"}
+            )
         return {"deleted": True, "grant_code": grant_code}
 
     @app.get("/api/v1/grants/{grant_code}/report", include_in_schema=False)
@@ -1027,7 +1099,9 @@ def register_grants_and_admin_ops_routes(
             return Response(
                 content=xlsx_bytes,
                 media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                headers={"Content-Disposition": f'attachment; filename="grant_{grant_code}_report.xlsx"'},
+                headers={
+                    "Content-Disposition": f'attachment; filename="grant_{grant_code}_report.xlsx"'
+                },
             )
         if out_fmt == "csv":
             buf = io.StringIO()
@@ -1069,7 +1143,9 @@ def register_grants_and_admin_ops_routes(
             return Response(
                 content=buf.getvalue().encode("utf-8-sig"),
                 media_type="text/csv; charset=utf-8",
-                headers={"Content-Disposition": f'attachment; filename="grant_{grant_code}_report.csv"'},
+                headers={
+                    "Content-Disposition": f'attachment; filename="grant_{grant_code}_report.csv"'
+                },
             )
         return report
 
@@ -1109,7 +1185,11 @@ def register_grants_and_admin_ops_routes(
                         "item_id": str(q.get("id") or q.get("request_id")),
                         "title": f"Quota Boost: +{q.get('extra_gpus', q.get('requested_extra_gpus', 0))} GPUs ({q.get('duration_hours', 24)}h)",
                         "requester": str(q.get("requester") or ""),
-                        "summary": str(q.get("justification") or q.get("reason") or "Temporary GPU quota increase"),
+                        "summary": str(
+                            q.get("justification")
+                            or q.get("reason")
+                            or "Temporary GPU quota increase"
+                        ),
                         "created_at": str(q.get("created_at") or ""),
                         "details": q,
                     }
@@ -1151,7 +1231,9 @@ def register_grants_and_admin_ops_routes(
         body = await request.json()
         decision = str(body.get("decision") or "").strip().lower()
         if decision not in {"approve", "reject"}:
-            return JSONResponse(status_code=400, content={"error": "decision must be 'approve' or 'reject'"})
+            return JSONResponse(
+                status_code=400, content={"error": "decision must be 'approve' or 'reject'"}
+            )
         note = str(body.get("note") or "").strip()
         force_admin = bool(body.get("force_admin", True))
         k = kind.strip().lower()
@@ -1160,7 +1242,9 @@ def register_grants_and_admin_ops_routes(
             if k == "job":
                 sched = getattr(app.state, "scheduler_engine", None)
                 if sched is None:
-                    return JSONResponse(status_code=503, content={"error": "SchedulerEngineUnavailable"})
+                    return JSONResponse(
+                        status_code=503, content={"error": "SchedulerEngineUnavailable"}
+                    )
                 res = sched.decide_approval(
                     item_id,
                     tenant_id=tid,
@@ -1173,7 +1257,9 @@ def register_grants_and_admin_ops_routes(
             if k == "quota":
                 qmgr = getattr(app.state, "quota_request_manager", None)
                 if qmgr is None:
-                    return JSONResponse(status_code=503, content={"error": "QuotaRequestManagerUnavailable"})
+                    return JSONResponse(
+                        status_code=503, content={"error": "QuotaRequestManagerUnavailable"}
+                    )
                 res = qmgr.decide_request(
                     tenant_id=tid,
                     request_id=item_id,
@@ -1186,7 +1272,9 @@ def register_grants_and_admin_ops_routes(
             if k == "topup":
                 inv_mgr = getattr(app.state, "invoice_topup_manager", None)
                 if inv_mgr is None:
-                    return JSONResponse(status_code=503, content={"error": "InvoiceTopupManagerUnavailable"})
+                    return JSONResponse(
+                        status_code=503, content={"error": "InvoiceTopupManagerUnavailable"}
+                    )
                 res = inv_mgr.decide_topup(
                     tenant_id=tid,
                     req_id=item_id,
@@ -1195,7 +1283,9 @@ def register_grants_and_admin_ops_routes(
                     budget_cap_manager=getattr(app.state, "team_budget_cap_manager", None),
                 )
                 return {"kind": "topup", "decision": decision, "result": res}
-            return JSONResponse(status_code=400, content={"error": f"Unsupported inbox kind '{kind}'"})
+            return JSONResponse(
+                status_code=400, content={"error": f"Unsupported inbox kind '{kind}'"}
+            )
         except KeyError as exc:
             return JSONResponse(status_code=404, content={"error": str(exc)})
         except PermissionError as exc:
@@ -1214,7 +1304,9 @@ def register_grants_and_admin_ops_routes(
         rows = ops_mgr.list_maintenance_states(tid, cluster_id=cluster_id)
         return {"cluster_id": cluster_id, "count": len(rows), "nodes": rows}
 
-    @app.post("/api/v1/clusters/{cluster_id}/nodes/{node_name}/maintenance", include_in_schema=False)
+    @app.post(
+        "/api/v1/clusters/{cluster_id}/nodes/{node_name}/maintenance", include_in_schema=False
+    )
     async def node_maintenance_route(
         cluster_id: str,
         node_name: str,

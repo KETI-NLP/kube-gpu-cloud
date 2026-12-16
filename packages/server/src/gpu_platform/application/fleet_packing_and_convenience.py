@@ -696,7 +696,9 @@ def register_fleet_packing_and_convenience_routes(
             calendar_manager=cal,
             tenant_id=tid,
             gpu_sku=str(body.get("gpu_sku", "NVIDIA-H100-80GB")),
-            gpu_count=int(body.get("gpu_count") if body.get("gpu_count") is not None else body.get("gpus", 4)),
+            gpu_count=int(
+                body.get("gpu_count") if body.get("gpu_count") is not None else body.get("gpus", 4)
+            ),
             duration_hours=int(body.get("duration_hours", 4)),
             lookahead_days=int(body.get("lookahead_days", 3)),
             top_k=int(body.get("top_k", 3)),

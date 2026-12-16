@@ -295,7 +295,9 @@ def extract_kubeconfig_connection(
 
     ctx_def = contexts_by_name.get(chosen_ctx, {})
     cluster_ref = str(ctx_def.get("cluster") or next(iter(clusters_by_name.keys())))
-    user_ref = str(ctx_def.get("user") or (next(iter(users_by_name.keys())) if users_by_name else ""))
+    user_ref = str(
+        ctx_def.get("user") or (next(iter(users_by_name.keys())) if users_by_name else "")
+    )
     default_ns = str(ctx_def.get("namespace") or "default")
 
     cluster_cfg = clusters_by_name.get(cluster_ref)
@@ -516,7 +518,10 @@ def test_kubeconfig_connection(conn: dict[str, Any], *, timeout: float = 6.0) ->
         if gpu_count == 0:
             try:
                 slices_doc = kubeconfig_http_get(
-                    conn, "/apis/resource.k8s.io/v1/resourceslices", timeout=timeout, expect_json=True
+                    conn,
+                    "/apis/resource.k8s.io/v1/resourceslices",
+                    timeout=timeout,
+                    expect_json=True,
                 )
                 for sl in (slices_doc or {}).get("items") or []:
                     spec = sl.get("spec") or {}
@@ -589,9 +594,7 @@ def _remote_get_or_error(
         return {}, str(exc)
 
 
-_UNREACHABLE_HINT = (
-    "Verify remote Kubernetes API reachability (firewall/subnet) and API pod Egress NetworkPolicy (TCP 443/6443)."
-)
+_UNREACHABLE_HINT = "Verify remote Kubernetes API reachability (firewall/subnet) and API pod Egress NetworkPolicy (TCP 443/6443)."
 _LOOPBACK_HINT = (
     "Detected loopback address (127.0.0.1/localhost) in kubeconfig server URL. "
     "Inside a Kubernetes Pod, 127.0.0.1 points to the Pod itself — replace it with the cluster's routable node/VIP IP "
@@ -622,7 +625,11 @@ def _get_in_cluster_node_uids() -> set[str]:
         if not host or not tok_path.exists():
             return set()
         token = tok_path.read_text(encoding="utf-8").strip()
-        ctx = ssl.create_default_context(cafile=str(ca_path)) if ca_path.exists() else ssl._create_unverified_context()
+        ctx = (
+            ssl.create_default_context(cafile=str(ca_path))
+            if ca_path.exists()
+            else ssl._create_unverified_context()
+        )
         req = urllib.request.Request(
             f"https://{host}:{port}/api/v1/nodes",
             headers={"Authorization": f"Bearer {token}", "Accept": "application/json"},
@@ -749,7 +756,11 @@ def poll_remote_cluster_topology(conn: dict[str, Any], *, timeout: float = 3.5) 
             "error": err,
             "hint": hint,
             "zones": [],
-            "fabric": {"inter_node": "Unreachable Registered Cluster", "rdma_nodes": 0, "switches": []},
+            "fabric": {
+                "inter_node": "Unreachable Registered Cluster",
+                "rdma_nodes": 0,
+                "switches": [],
+            },
             "history": [],
             "fetched_at": _now_iso(),
         }
@@ -777,7 +788,9 @@ def poll_remote_cluster_topology(conn: dict[str, Any], *, timeout: float = 3.5) 
                             "id": conn.get("id"),
                             "name": conn.get("name") or conn.get("context") or "registered-cluster",
                             "server": srv,
-                            "source": "kubeconfig_dcgm_live" if live_res.get("dcgm_live") else "kubeconfig_k8s_live",
+                            "source": "kubeconfig_dcgm_live"
+                            if live_res.get("dcgm_live")
+                            else "kubeconfig_k8s_live",
                             "is_simulated": False,
                         },
                         "fetched_at": _now_iso(),
@@ -836,8 +849,12 @@ def poll_remote_cluster_topology(conn: dict[str, Any], *, timeout: float = 3.5) 
                     "driver_version": str((attrs.get("driverVersion") or {}).get("version") or ""),
                     "cuda_cc": str((attrs.get("cudaComputeCapability") or {}).get("version") or ""),
                     "uuid": str((attrs.get("uuid") or {}).get("string") or ""),
-                    "pci_bus_id": str((attrs.get("resource.kubernetes.io/pciBusID") or {}).get("string") or ""),
-                    "pcie_root": str((attrs.get("resource.kubernetes.io/pcieRoot") or {}).get("string") or ""),
+                    "pci_bus_id": str(
+                        (attrs.get("resource.kubernetes.io/pciBusID") or {}).get("string") or ""
+                    ),
+                    "pcie_root": str(
+                        (attrs.get("resource.kubernetes.io/pcieRoot") or {}).get("string") or ""
+                    ),
                     "numa_node": int(numa_val) if numa_val is not None else None,
                     "mig_profile": mig_prof,
                     "total_vram_gib": vram_val,
@@ -870,7 +887,10 @@ def poll_remote_cluster_topology(conn: dict[str, Any], *, timeout: float = 3.5) 
                     res = c_spec.get("resources") or {}
                     lim = res.get("limits") or {}
                     req = res.get("requests") or {}
-                    if int(str(lim.get("nvidia.com/gpu") or req.get("nvidia.com/gpu") or "0") or 0) > 0:
+                    if (
+                        int(str(lim.get("nvidia.com/gpu") or req.get("nvidia.com/gpu") or "0") or 0)
+                        > 0
+                    ):
                         has_gpu_req = True
                         break
             if has_gpu_req:
@@ -1064,9 +1084,15 @@ def poll_remote_cluster_services(conn: dict[str, Any], *, timeout: float = 3.5) 
         return inv
     pods = pods_doc.get("items") or []
     services = _safe_remote_get(conn, "/api/v1/services", timeout=timeout).get("items") or []
-    deployments = _safe_remote_get(conn, "/apis/apps/v1/deployments", timeout=timeout).get("items") or []
-    statefulsets = _safe_remote_get(conn, "/apis/apps/v1/statefulsets", timeout=timeout).get("items") or []
-    daemonsets = _safe_remote_get(conn, "/apis/apps/v1/daemonsets", timeout=timeout).get("items") or []
+    deployments = (
+        _safe_remote_get(conn, "/apis/apps/v1/deployments", timeout=timeout).get("items") or []
+    )
+    statefulsets = (
+        _safe_remote_get(conn, "/apis/apps/v1/statefulsets", timeout=timeout).get("items") or []
+    )
+    daemonsets = (
+        _safe_remote_get(conn, "/apis/apps/v1/daemonsets", timeout=timeout).get("items") or []
+    )
     inv = build_services_inventory(
         pods=pods,
         services=services,
@@ -1102,10 +1128,20 @@ def poll_remote_cluster_storage(conn: dict[str, Any], *, timeout: float = 3.5) -
         inv["hint"] = _UNREACHABLE_HINT
         return inv
     k8s_nodes = nodes_doc.get("items") or []
-    lh_nodes = _safe_remote_get(conn, "/apis/longhorn.io/v1beta2/nodes", timeout=timeout).get("items") or []
-    pvcs = _safe_remote_get(conn, "/api/v1/persistentvolumeclaims", timeout=timeout).get("items") or []
+    lh_nodes = (
+        _safe_remote_get(conn, "/apis/longhorn.io/v1beta2/nodes", timeout=timeout).get("items")
+        or []
+    )
+    pvcs = (
+        _safe_remote_get(conn, "/api/v1/persistentvolumeclaims", timeout=timeout).get("items") or []
+    )
     pvs = _safe_remote_get(conn, "/api/v1/persistentvolumes", timeout=timeout).get("items") or []
-    scs = _safe_remote_get(conn, "/apis/storage.k8s.io/v1/storageclasses", timeout=timeout).get("items") or []
+    scs = (
+        _safe_remote_get(conn, "/apis/storage.k8s.io/v1/storageclasses", timeout=timeout).get(
+            "items"
+        )
+        or []
+    )
     inv = build_storage_inventory(
         longhorn_nodes=lh_nodes,
         pvcs=pvcs,
@@ -1140,7 +1176,10 @@ def poll_remote_cluster_pod_logs(
     if not cont:
         try:
             pod_obj = kubeconfig_http_get(
-                conn, f"/api/v1/namespaces/{ns}/pods/{pod}", timeout=min(timeout, 4.0), expect_json=True
+                conn,
+                f"/api/v1/namespaces/{ns}/pods/{pod}",
+                timeout=min(timeout, 4.0),
+                expect_json=True,
             )
             c_list = list(((pod_obj.get("spec") or {}).get("containers")) or [])
             if c_list and c_list[0].get("name"):
@@ -1316,7 +1355,9 @@ class ClusterRegistryManager:
         probe_res: dict[str, Any] | None = None
         if verify_connection:
             probe_res = test_kubeconfig_connection(conn)
-            if not probe_res.get("ok") and ("127.0.0.1" in conn["server"] or "localhost" in conn["server"]):
+            if not probe_res.get("ok") and (
+                "127.0.0.1" in conn["server"] or "localhost" in conn["server"]
+            ):
                 probe_res["hint"] = _LOOPBACK_HINT
 
         secret_payload = json.dumps(
@@ -1393,7 +1434,9 @@ class ClusterRegistryManager:
             if rec is None or rec.get("tenant_id") != tenant_id:
                 raise KeyError(f"Cluster '{cluster_id}' not found")
             rec = dict(rec)
-            secret_data = json.loads(decrypt_blob(self._master_key, str(rec["encrypted_credentials"])))
+            secret_data = json.loads(
+                decrypt_blob(self._master_key, str(rec["encrypted_credentials"]))
+            )
 
         if kubeconfig is not None and str(kubeconfig).strip():
             new_conn = extract_kubeconfig_connection(kubeconfig, context_name=context_name)
@@ -1426,7 +1469,9 @@ class ClusterRegistryManager:
             secret_data["insecure_skip_tls_verify"] = bool(insecure_skip_tls_verify)
             rec["insecure_skip_tls_verify"] = bool(insecure_skip_tls_verify)
         else:
-            rec["insecure_skip_tls_verify"] = bool(secret_data.get("insecure_skip_tls_verify", False))
+            rec["insecure_skip_tls_verify"] = bool(
+                secret_data.get("insecure_skip_tls_verify", False)
+            )
 
         if name is not None and str(name).strip():
             rec["name"] = str(name).strip()
@@ -1506,7 +1551,10 @@ class ClusterRegistryManager:
         if conn is None:
             raise KeyError(f"Cluster '{cluster_id}' not found")
         probe = test_kubeconfig_connection(conn)
-        if not probe.get("ok") and ("127.0.0.1" in str(conn.get("server") or "") or "localhost" in str(conn.get("server") or "")):
+        if not probe.get("ok") and (
+            "127.0.0.1" in str(conn.get("server") or "")
+            or "localhost" in str(conn.get("server") or "")
+        ):
             probe["hint"] = _LOOPBACK_HINT
         with self._lock:
             rec = self._store.get(_NS_CLUSTERS, cluster_id)
@@ -1537,7 +1585,9 @@ class ClusterRegistryManager:
                 remaining.sort(key=lambda x: str(x.get("name", "")).lower())
                 if remaining:
                     remaining[0]["is_default"] = True
-                    self._store.put(_NS_CLUSTERS, remaining[0]["id"], remaining[0], tenant_id=tenant_id)
+                    self._store.put(
+                        _NS_CLUSTERS, remaining[0]["id"], remaining[0], tenant_id=tenant_id
+                    )
             return True
 
 
@@ -1625,7 +1675,9 @@ def register_cluster_registry_routes(
         sched_eng = getattr(app.state, "scheduler_engine", None)
         alloc_mgr = getattr(app.state, "smart_gpu_allocator_manager", None)
         all_jobs = sched_eng.list_jobs(tid) if sched_eng is not None else []
-        all_allocs = alloc_mgr.list_allocations(tid, status="Active") if alloc_mgr is not None else []
+        all_allocs = (
+            alloc_mgr.list_allocations(tid, status="Active") if alloc_mgr is not None else []
+        )
 
         fleet: list[dict[str, Any]] = []
         tot_gpus_all = 0
@@ -1830,9 +1882,7 @@ def register_cluster_registry_routes(
         return JSONResponse({"cluster": rec, "probe": probe}, status_code=200)
 
     @app.post("/api/v1/clusters/{cluster_id}/test", include_in_schema=False)
-    def test_saved_cluster_route(
-        cluster_id: str, authorization: str | None = Header(default=None)
-    ):
+    def test_saved_cluster_route(cluster_id: str, authorization: str | None = Header(default=None)):
         tid, _owner = authenticate_actor_or_api_key(
             uow_factory,
             run,
@@ -1870,9 +1920,7 @@ def register_cluster_registry_routes(
         return JSONResponse({"cluster": rec})
 
     @app.delete("/api/v1/clusters/{cluster_id}", include_in_schema=False)
-    def delete_cluster_route(
-        cluster_id: str, authorization: str | None = Header(default=None)
-    ):
+    def delete_cluster_route(cluster_id: str, authorization: str | None = Header(default=None)):
         tid, _owner = authenticate_actor_or_api_key(
             uow_factory,
             run,
@@ -1889,7 +1937,12 @@ def register_cluster_registry_routes(
             )
         if not deleted:
             return JSONResponse(
-                {"error": {"code": "ClusterNotFound", "message": f"Cluster '{cluster_id}' not found"}},
+                {
+                    "error": {
+                        "code": "ClusterNotFound",
+                        "message": f"Cluster '{cluster_id}' not found",
+                    }
+                },
                 status_code=404,
             )
         return JSONResponse({"deleted": True, "cluster_id": cluster_id})

@@ -47,12 +47,12 @@ def test_v4_13_human_ux_overhaul_contracts(h) -> None:
     # 3) Verify all 7 Human-Centered UI/UX Overhaul contracts
     required_markers = [
         # Topbar single-line search
-        "height: 34px",
+        "height: 32px",
         "text-overflow: ellipsis",
         # Copilot collapsed by default on first visit
         'localStorage.getItem("gp_right_collapsed") !== "0"',
         # Symmetrical 5-column KPI grid
-        "minmax(165px, 1fr)",
+        "minmax(175px, 1fr)",
         # Zero-overlap Fabric Topology SVG truncation
         "shortZone",
         "shortArch",

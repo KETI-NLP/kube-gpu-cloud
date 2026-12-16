@@ -571,7 +571,12 @@ MCP_TOOLS: list[dict[str, Any]] = [
                 "gpus": {"type": "integer"},
                 "objective": {
                     "type": "string",
-                    "enum": ["apex_throughput_flow", "max_performance", "min_cost", "min_fragmentation"],
+                    "enum": [
+                        "apex_throughput_flow",
+                        "max_performance",
+                        "min_cost",
+                        "min_fragmentation",
+                    ],
                     "default": "apex_throughput_flow",
                 },
                 "claim": {"type": "boolean", "default": False},

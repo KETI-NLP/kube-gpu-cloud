@@ -60,20 +60,26 @@ def format_webhook_payload(
     sev = severity.strip().lower()
     meta = metadata or {}
     if ctype == "slack":
-        icon = ":rotating_light:" if sev in {"critical", "error"} else (":warning:" if sev == "warn" else ":white_check_mark:")
-        fields = [
-            {"type": "mrkdwn", "text": f"*{k}:*\n`{v}`"}
-            for k, v in list(meta.items())[:8]
-        ]
+        icon = (
+            ":rotating_light:"
+            if sev in {"critical", "error"}
+            else (":warning:" if sev == "warn" else ":white_check_mark:")
+        )
+        fields = [{"type": "mrkdwn", "text": f"*{k}:*\n`{v}`"} for k, v in list(meta.items())[:8]]
         blocks: list[dict[str, Any]] = [
             {"type": "header", "text": {"type": "plain_text", "text": f"{title}"[:150]}},
-            {"type": "section", "text": {"type": "mrkdwn", "text": f"{icon} *{event_type}* (`{sev}`)\n{message}"}},
+            {
+                "type": "section",
+                "text": {"type": "mrkdwn", "text": f"{icon} *{event_type}* (`{sev}`)\n{message}"},
+            },
         ]
         if fields:
             blocks.append({"type": "section", "fields": fields})
         return {"text": f"[{sev.upper()}] {title}: {message}", "blocks": blocks}
     if ctype == "discord":
-        color = 0xEF4444 if sev in {"critical", "error"} else (0xF59E0B if sev == "warn" else 0x10B981)
+        color = (
+            0xEF4444 if sev in {"critical", "error"} else (0xF59E0B if sev == "warn" else 0x10B981)
+        )
         return {
             "content": f"**[{sev.upper()}] {title}**",
             "embeds": [
@@ -81,7 +87,10 @@ def format_webhook_payload(
                     "title": title[:250],
                     "description": message[:2000],
                     "color": color,
-                    "fields": [{"name": str(k), "value": str(v)[:200], "inline": True} for k, v in list(meta.items())[:8]],
+                    "fields": [
+                        {"name": str(k), "value": str(v)[:200], "inline": True}
+                        for k, v in list(meta.items())[:8]
+                    ],
                     "timestamp": _now_iso(),
                 }
             ],
@@ -289,13 +298,17 @@ class AutonomousReconcilerLoop:
     def get_config(self, tenant_id: str) -> dict[str, Any]:
         rec = self._store.get(_NS_RECONCILER_CFG, tenant_id)
         if rec is None:
-            env_enabled = os.environ.get("GPU_PLATFORM_RECONCILER_ENABLED", "true").strip().lower() not in {
+            env_enabled = os.environ.get(
+                "GPU_PLATFORM_RECONCILER_ENABLED", "true"
+            ).strip().lower() not in {
                 "0",
                 "false",
                 "no",
                 "off",
             }
-            env_interval = max(10, int(os.environ.get("GPU_PLATFORM_RECONCILER_INTERVAL_SEC", "60") or "60"))
+            env_interval = max(
+                10, int(os.environ.get("GPU_PLATFORM_RECONCILER_INTERVAL_SEC", "60") or "60")
+            )
             return {
                 "tenant_id": tenant_id,
                 "enabled": env_enabled,
@@ -310,7 +323,9 @@ class AutonomousReconcilerLoop:
             }
         return dict(rec)
 
-    def set_config(self, tenant_id: str, updates: dict[str, Any], *, actor: str = "admin") -> dict[str, Any]:
+    def set_config(
+        self, tenant_id: str, updates: dict[str, Any], *, actor: str = "admin"
+    ) -> dict[str, Any]:
         cur = self.get_config(tenant_id)
         for bk in (
             "enabled",
@@ -333,7 +348,12 @@ class AutonomousReconcilerLoop:
 
     def _discover_tenants(self) -> list[str]:
         tenants: set[str] = set()
-        for ns in ("v4_4_registered_clusters", "v2_3_priority_queue", _NS_RECONCILER_CFG, _NS_ALERT_CHANNELS):
+        for ns in (
+            "v4_4_registered_clusters",
+            "v2_3_priority_queue",
+            _NS_RECONCILER_CFG,
+            _NS_ALERT_CHANNELS,
+        ):
             try:
                 for row in self._store.list(ns):
                     tid = str(row.get("tenant_id") or "").strip()
@@ -352,7 +372,9 @@ class AutonomousReconcilerLoop:
     ) -> dict[str, Any]:
         cfg = self.get_config(tenant_id)
         started = time.perf_counter()
-        dispatcher: OutboundAlertDispatcher | None = getattr(self._app.state, "outbound_alert_dispatcher", None)
+        dispatcher: OutboundAlertDispatcher | None = getattr(
+            self._app.state, "outbound_alert_dispatcher", None
+        )
         actions: dict[str, Any] = {
             "zombie_reaper": None,
             "volume_gc": None,
@@ -371,7 +393,9 @@ class AutonomousReconcilerLoop:
                 scheduler_engine=getattr(self._app.state, "scheduler_engine", None),
                 workspace_manager=getattr(self._app.state, "live_workspace_manager", None),
                 node_governance_manager=getattr(self._app.state, "node_governance_manager", None),
-                notification_manager=getattr(self._app.state, "notification_preference_manager", None),
+                notification_manager=getattr(
+                    self._app.state, "notification_preference_manager", None
+                ),
             )
             actions["zombie_reaper"] = {
                 "scanned": zres["scanned_count"],
@@ -393,7 +417,11 @@ class AutonomousReconcilerLoop:
 
         # 2) Expired Volume TTL GC
         vmgr = getattr(self._app.state, "volume_manager", None)
-        if cfg.get("gc_expired_volumes", True) and vmgr is not None and hasattr(vmgr, "gc_expired_volumes"):
+        if (
+            cfg.get("gc_expired_volumes", True)
+            and vmgr is not None
+            and hasattr(vmgr, "gc_expired_volumes")
+        ):
             try:
                 gc_res = vmgr.gc_expired_volumes(
                     tenant_id=tenant_id,
@@ -422,7 +450,9 @@ class AutonomousReconcilerLoop:
                 dlvs = dispatcher.dispatch(
                     tenant_id=tenant_id,
                     event_type="cluster_cert_expiry",
-                    severity="critical" if (ce["counts"]["expired"] + ce["counts"]["critical"]) > 0 else "warn",
+                    severity="critical"
+                    if (ce["counts"]["expired"] + ce["counts"]["critical"]) > 0
+                    else "warn",
                     title="Cluster Kubeconfig Certificate Expiry Alert",
                     message="Renew kubeconfig certificates soon: " + ", ".join(expiring),
                     metadata=ce["counts"],
@@ -447,7 +477,10 @@ class AutonomousReconcilerLoop:
                         )
                         if sync_res.get("state") in {"Completed", "Failed"} and ngm is not None:
                             finalized += int(
-                                ngm.auto_finalize_by_ref(tenant_id=tenant_id, job_id=str(j.get("id"))) or 0
+                                ngm.auto_finalize_by_ref(
+                                    tenant_id=tenant_id, job_id=str(j.get("id"))
+                                )
+                                or 0
                             )
                     except Exception:
                         pass
@@ -475,13 +508,17 @@ class AutonomousReconcilerLoop:
         self._running = True
         assert self._stop_event is not None
         while not self._stop_event.is_set():
-            interval = max(10, int(os.environ.get("GPU_PLATFORM_RECONCILER_INTERVAL_SEC", "60") or "60"))
+            interval = max(
+                10, int(os.environ.get("GPU_PLATFORM_RECONCILER_INTERVAL_SEC", "60") or "60")
+            )
             try:
                 for tid in self._discover_tenants():
                     cfg = self.get_config(tid)
                     if cfg.get("enabled", True):
                         interval = min(interval, int(cfg.get("interval_seconds") or 60))
-                        await asyncio.to_thread(self.run_tick_for_tenant, tid, actor="reconciler-daemon", dry_run=False)
+                        await asyncio.to_thread(
+                            self.run_tick_for_tenant, tid, actor="reconciler-daemon", dry_run=False
+                        )
             except Exception:
                 pass
             try:
@@ -493,7 +530,9 @@ class AutonomousReconcilerLoop:
     def start(self) -> None:
         if self._task is not None and not self._task.done():
             return
-        env_enabled = os.environ.get("GPU_PLATFORM_RECONCILER_ENABLED", "true").strip().lower() not in {
+        env_enabled = os.environ.get(
+            "GPU_PLATFORM_RECONCILER_ENABLED", "true"
+        ).strip().lower() not in {
             "0",
             "false",
             "no",
@@ -549,7 +588,12 @@ def build_backup_snapshot(state_store: PlatformStateStore | None, tenant_id: str
             cleaned: list[dict[str, Any]] = []
             for r in rows:
                 c = dict(r)
-                for secret_k in ("signing_secret", "encrypted_credentials", "password_hash", "secret_value"):
+                for secret_k in (
+                    "signing_secret",
+                    "encrypted_credentials",
+                    "password_hash",
+                    "secret_value",
+                ):
                     if secret_k in c:
                         c[secret_k] = "[REDACTED]"
                 cleaned.append(c)
@@ -656,7 +700,9 @@ def register_autonomous_reconciler_routes(
     ):
         tid, _actor = _auth(authorization, scope="ops:admin")
         if not dispatcher.delete_channel(tid, channel_id):
-            return JSONResponse(status_code=404, content={"error": f"Alert channel '{channel_id}' not found"})
+            return JSONResponse(
+                status_code=404, content={"error": f"Alert channel '{channel_id}' not found"}
+            )
         return {"deleted": True, "id": channel_id}
 
     @app.post("/api/v1/ops/alert-channels/{channel_id}/test", include_in_schema=False)
@@ -681,7 +727,9 @@ def register_autonomous_reconciler_routes(
             dry_run=bool((body or {}).get("dry_run", False)),
         )
         if not dlvs:
-            return JSONResponse(status_code=404, content={"error": f"Active channel '{channel_id}' not found"})
+            return JSONResponse(
+                status_code=404, content={"error": f"Active channel '{channel_id}' not found"}
+            )
         return dlvs[0]
 
     @app.get("/api/v1/ops/alert-channels/deliveries", include_in_schema=False)

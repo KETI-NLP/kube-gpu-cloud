@@ -86,14 +86,38 @@ def test_v451_zero_guesswork_unprobed_and_1gbe_scheduler_penalty(h):
             {
                 "node": "n1",
                 "ready": True,
-                "interconnect": {"protocol": "Ethernet", "link_speed_gbps": 1.0, "rdma_enabled": False, "observed": True},
-                "gpus": [{"gpu_index": 0, "gpu_sku": "NVIDIA-GB10", "vram_total_gib": 121.7, "allocated": False}],
+                "interconnect": {
+                    "protocol": "Ethernet",
+                    "link_speed_gbps": 1.0,
+                    "rdma_enabled": False,
+                    "observed": True,
+                },
+                "gpus": [
+                    {
+                        "gpu_index": 0,
+                        "gpu_sku": "NVIDIA-GB10",
+                        "vram_total_gib": 121.7,
+                        "allocated": False,
+                    }
+                ],
             },
             {
                 "node": "n2",
                 "ready": True,
-                "interconnect": {"protocol": "Ethernet", "link_speed_gbps": 1.0, "rdma_enabled": False, "observed": True},
-                "gpus": [{"gpu_index": 0, "gpu_sku": "NVIDIA-GB10", "vram_total_gib": 121.7, "allocated": False}],
+                "interconnect": {
+                    "protocol": "Ethernet",
+                    "link_speed_gbps": 1.0,
+                    "rdma_enabled": False,
+                    "observed": True,
+                },
+                "gpus": [
+                    {
+                        "gpu_index": 0,
+                        "gpu_sku": "NVIDIA-GB10",
+                        "vram_total_gib": 121.7,
+                        "allocated": False,
+                    }
+                ],
             },
         ],
     )
@@ -119,8 +143,20 @@ def test_v451_zero_guesswork_unprobed_and_1gbe_scheduler_penalty(h):
         json={
             "source": "k8s_dra_dcgm_live",
             "nodes": [
-                {"node": "spark-6bd6", "internal_ip": "10.1.92.13", "ready": True, "gpus": [{"gpu_index": 0, "gpu_sku": "NVIDIA-GB10", "vram_total_gib": 121.7}]},
-                {"node": "workstation1", "internal_ip": "10.1.92.11", "ready": True, "gpus": [{"gpu_index": 0, "gpu_sku": "NVIDIA-TITAN-RTX", "vram_total_gib": 24.0}]},
+                {
+                    "node": "spark-6bd6",
+                    "internal_ip": "10.1.92.13",
+                    "ready": True,
+                    "gpus": [{"gpu_index": 0, "gpu_sku": "NVIDIA-GB10", "vram_total_gib": 121.7}],
+                },
+                {
+                    "node": "workstation1",
+                    "internal_ip": "10.1.92.11",
+                    "ready": True,
+                    "gpus": [
+                        {"gpu_index": 0, "gpu_sku": "NVIDIA-TITAN-RTX", "vram_total_gib": 24.0}
+                    ],
+                },
             ],
         },
     )

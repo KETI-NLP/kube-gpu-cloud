@@ -2,6 +2,7 @@
 (Proactive CPU Drain-Back, Gentle DataLoader GPU Tie-Break, Zero-Blocking Almost-Done Soft Victim Order,
 and Speed-Safe Thermal/ECC Health-Aware Placement & Live Checkpoint Evacuation).
 """
+
 from __future__ import annotations
 
 from fastapi.testclient import TestClient
@@ -110,8 +111,24 @@ def test_v426_proactive_cpu_drain_back_and_speed_safe_thermal_evacuation() -> No
     2) Thermal/ECC live evacuation moves long job to equal/fast healthy node, NEVER downgrades Blackwell to slow V100.
     """
     nodes_drain = [
-        {"node": "storage", "total_gpus": 0, "free_gpus": 0, "total_cpus": 48, "free_cpus": 32, "total_memory_gib": 256.0, "free_memory_gib": 192.0},
-        {"node": "blackwell", "total_gpus": 6, "free_gpus": 4, "total_cpus": 128, "free_cpus": 24, "total_memory_gib": 512.0, "free_memory_gib": 160.0},
+        {
+            "node": "storage",
+            "total_gpus": 0,
+            "free_gpus": 0,
+            "total_cpus": 48,
+            "free_cpus": 32,
+            "total_memory_gib": 256.0,
+            "free_memory_gib": 192.0,
+        },
+        {
+            "node": "blackwell",
+            "total_gpus": 6,
+            "free_gpus": 4,
+            "total_cpus": 128,
+            "free_cpus": 24,
+            "total_memory_gib": 512.0,
+            "free_memory_gib": 160.0,
+        },
     ]
     running_spill = [
         {
@@ -131,8 +148,22 @@ def test_v426_proactive_cpu_drain_back_and_speed_safe_thermal_evacuation() -> No
 
     # Speed-safe evacuation: Blackwell (hot 83C) -> V100 (3x slower for llm_fp8) MUST NOT evacuate!
     nodes_slow = [
-        {"node": "blackwell", "total_gpus": 2, "free_gpus": 0, "gpu_sku": "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition", "temp_c": 83.0, "ecc_sbe_count": 2},
-        {"node": "dgx-v1", "total_gpus": 4, "free_gpus": 4, "gpu_sku": "Tesla-V100-SXM2-32GB", "temp_c": 52.0, "ecc_sbe_count": 0},
+        {
+            "node": "blackwell",
+            "total_gpus": 2,
+            "free_gpus": 0,
+            "gpu_sku": "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition",
+            "temp_c": 83.0,
+            "ecc_sbe_count": 2,
+        },
+        {
+            "node": "dgx-v1",
+            "total_gpus": 4,
+            "free_gpus": 4,
+            "gpu_sku": "Tesla-V100-SXM2-32GB",
+            "temp_c": 52.0,
+            "ecc_sbe_count": 0,
+        },
     ]
     long_fp8 = [
         {
@@ -151,8 +182,22 @@ def test_v426_proactive_cpu_drain_back_and_speed_safe_thermal_evacuation() -> No
 
     # Speed-safe evacuation: dgx-v1 (hot 83C, V100) -> blackwell (healthy, faster!) MUST evacuate!
     nodes_fast = [
-        {"node": "dgx-v1", "total_gpus": 4, "free_gpus": 2, "gpu_sku": "Tesla-V100-SXM2-32GB", "temp_c": 83.0, "ecc_sbe_count": 1},
-        {"node": "blackwell", "total_gpus": 4, "free_gpus": 4, "gpu_sku": "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition", "temp_c": 54.0, "ecc_sbe_count": 0},
+        {
+            "node": "dgx-v1",
+            "total_gpus": 4,
+            "free_gpus": 2,
+            "gpu_sku": "Tesla-V100-SXM2-32GB",
+            "temp_c": 83.0,
+            "ecc_sbe_count": 1,
+        },
+        {
+            "node": "blackwell",
+            "total_gpus": 4,
+            "free_gpus": 4,
+            "gpu_sku": "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition",
+            "temp_c": 54.0,
+            "ecc_sbe_count": 0,
+        },
     ]
     long_v100 = [
         {
@@ -193,7 +238,15 @@ def test_v426_end_to_end_dispatch_evacuation_drainback_and_version(h) -> None:
     d1 = eng.dispatch_tick(
         "t1",
         cluster_nodes=[
-            {"node": "dgx-v1", "total_gpus": 4, "free_gpus": 4, "gpu_sku": "Tesla-V100-SXM2-32GB", "total_cpus": 80, "free_cpus": 80, "temp_c": 55.0},
+            {
+                "node": "dgx-v1",
+                "total_gpus": 4,
+                "free_gpus": 4,
+                "gpu_sku": "Tesla-V100-SXM2-32GB",
+                "total_cpus": 80,
+                "free_cpus": 80,
+                "temp_c": 55.0,
+            },
         ],
         now_ts=now_ts - 600.0,
     )
@@ -204,8 +257,26 @@ def test_v426_end_to_end_dispatch_evacuation_drainback_and_version(h) -> None:
     d2 = eng.dispatch_tick(
         "t1",
         cluster_nodes=[
-            {"node": "dgx-v1", "total_gpus": 4, "free_gpus": 2, "gpu_sku": "Tesla-V100-SXM2-32GB", "total_cpus": 80, "free_cpus": 64, "temp_c": 83.0, "ecc_sbe_count": 2},
-            {"node": "blackwell", "total_gpus": 4, "free_gpus": 4, "gpu_sku": "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition", "total_cpus": 128, "free_cpus": 128, "temp_c": 54.0, "ecc_sbe_count": 0},
+            {
+                "node": "dgx-v1",
+                "total_gpus": 4,
+                "free_gpus": 2,
+                "gpu_sku": "Tesla-V100-SXM2-32GB",
+                "total_cpus": 80,
+                "free_cpus": 64,
+                "temp_c": 83.0,
+                "ecc_sbe_count": 2,
+            },
+            {
+                "node": "blackwell",
+                "total_gpus": 4,
+                "free_gpus": 4,
+                "gpu_sku": "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition",
+                "total_cpus": 128,
+                "free_cpus": 128,
+                "temp_c": 54.0,
+                "ecc_sbe_count": 0,
+            },
         ],
         now_ts=now_ts,
     )

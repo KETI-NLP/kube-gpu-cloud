@@ -141,7 +141,10 @@ def test_v436_autonomous_reconciler_ws_distributed_xid_uploads_and_multitenancy(
         assert r_test.json()["delivered"] is True
         assert r_test.json()["status_code"] == 200
         assert len(received_webhooks) == 1
-        expected_sig = "sha256=" + hmac.new(secret_key.encode(), received_webhooks[0]["raw"], hashlib.sha256).hexdigest()
+        expected_sig = (
+            "sha256="
+            + hmac.new(secret_key.encode(), received_webhooks[0]["raw"], hashlib.sha256).hexdigest()
+        )
         assert received_webhooks[0]["sig"] == expected_sig
         assert "blocks" in received_webhooks[0]["json"]  # Slack Block Kit format!
 
@@ -154,7 +157,9 @@ def test_v436_autonomous_reconciler_ws_distributed_xid_uploads_and_multitenancy(
         )
         assert r_cfg.status_code == 200 and r_cfg.json()["interval_seconds"] == 30
 
-        r_tick = client.post("/api/v1/ops/reconciler/tick", headers=admin_hdr, json={"dry_run": True})
+        r_tick = client.post(
+            "/api/v1/ops/reconciler/tick", headers=admin_hdr, json={"dry_run": True}
+        )
         assert r_tick.status_code == 200, r_tick.text
         assert "zombie_reaper" in r_tick.json()["actions"]
 
@@ -183,11 +188,15 @@ def test_v436_autonomous_reconciler_ws_distributed_xid_uploads_and_multitenancy(
         r_ck = client.post(f"/api/v1/workspaces/live/{ws_id}/session-cookie", headers=alice_hdr)
         assert r_ck.status_code == 200
         assert "gp_ws_token" in r_ck.cookies
-        r_open_ck = client.get(f"/api/v1/workspaces/live/{ws_id}/open", cookies={"gp_ws_token": alice_tok})
+        r_open_ck = client.get(
+            f"/api/v1/workspaces/live/{ws_id}/open", cookies={"gp_ws_token": alice_tok}
+        )
         assert r_open_ck.status_code == 200 and "WebSocket Tunnel Endpoint Ready" in r_open_ck.text
 
         # Owner WebSocket bidirectional tunnel succeeds
-        with client.websocket_connect(f"/api/v1/workspaces/live/{ws_id}/open/ws?token={alice_tok}") as ws:
+        with client.websocket_connect(
+            f"/api/v1/workspaces/live/{ws_id}/open/ws?token={alice_tok}"
+        ) as ws:
             ready_msg = ws.receive_json()
             assert ready_msg["type"] == "ws_tunnel_ready"
             assert ready_msg["workspace_id"] == ws_id
@@ -198,7 +207,9 @@ def test_v436_autonomous_reconciler_ws_distributed_xid_uploads_and_multitenancy(
 
         # Non-owner Bob WebSocket connection is strictly forbidden (4403)
         with pytest.raises(WebSocketDisconnect) as exc_ws:
-            with client.websocket_connect(f"/api/v1/workspaces/live/{ws_id}/open/ws?token={bob_tok}") as ws_bob:
+            with client.websocket_connect(
+                f"/api/v1/workspaces/live/{ws_id}/open/ws?token={bob_tok}"
+            ) as ws_bob:
                 ws_bob.receive_json()
         assert exc_ws.value.code == 4403
 
@@ -223,7 +234,9 @@ def test_v436_autonomous_reconciler_ws_distributed_xid_uploads_and_multitenancy(
         dj1 = r_dj1.json()
         assert dj1["total_gpus"] == 8
         assert dj1["manifests"]["workload"]["kind"] == "PyTorchJob"
-        envs = dj1["manifests"]["workload"]["spec"]["pytorchReplicaSpecs"]["Master"]["template"]["spec"]["containers"][0]["env"]
+        envs = dj1["manifests"]["workload"]["spec"]["pytorchReplicaSpecs"]["Master"]["template"][
+            "spec"
+        ]["containers"][0]["env"]
         assert {"name": "NCCL_IB_DISABLE", "value": "0"} in envs
         assert "--resume_from_checkpoint=/checkpoints/latest" in dj1["launch_command"]
 
@@ -242,16 +255,34 @@ def test_v436_autonomous_reconciler_ws_distributed_xid_uploads_and_multitenancy(
         r_volc = client.post(
             "/api/v1/distributed/jobs",
             headers=alice_hdr,
-            json={"name": "volcano-gang", "backend": "volcano", "nnodes": 4, "gpus_per_node": 2, "dry_run": True},
+            json={
+                "name": "volcano-gang",
+                "backend": "volcano",
+                "nnodes": 4,
+                "gpus_per_node": 2,
+                "dry_run": True,
+            },
         )
-        assert r_volc.status_code == 201 and r_volc.json()["manifests"]["workload"]["spec"]["minAvailable"] == 4
+        assert (
+            r_volc.status_code == 201
+            and r_volc.json()["manifests"]["workload"]["spec"]["minAvailable"] == 4
+        )
 
         r_idx = client.post(
             "/api/v1/distributed/jobs",
             headers=alice_hdr,
-            json={"name": "native-idx", "backend": "indexed_job", "nnodes": 2, "gpus_per_node": 1, "dry_run": True},
+            json={
+                "name": "native-idx",
+                "backend": "indexed_job",
+                "nnodes": 2,
+                "gpus_per_node": 1,
+                "dry_run": True,
+            },
         )
-        assert r_idx.status_code == 201 and r_idx.json()["manifests"]["workload"]["spec"]["completionMode"] == "Indexed"
+        assert (
+            r_idx.status_code == 201
+            and r_idx.json()["manifests"]["workload"]["spec"]["completionMode"] == "Indexed"
+        )
 
         # ── TRACK B2: DCGM XID Hardware Self-Healing (Auto-Drain + Re-Queue + Live Alert) ─
 
@@ -298,7 +329,12 @@ def test_v436_autonomous_reconciler_ws_distributed_xid_uploads_and_multitenancy(
         r_vol = client.post(
             "/api/v1/volumes",
             headers=alice_hdr,
-            json={"name": "alice-large-data", "tier": "pvc_managed", "size_gib": 50, "access_mode": "RWX"},
+            json={
+                "name": "alice-large-data",
+                "tier": "pvc_managed",
+                "size_gib": 50,
+                "access_mode": "RWX",
+            },
         )
         assert r_vol.status_code in (200, 201), r_vol.text
         vol_id = r_vol.json()["id"]
@@ -307,7 +343,11 @@ def test_v436_autonomous_reconciler_ws_distributed_xid_uploads_and_multitenancy(
         r_init = client.post(
             f"/api/v1/volumes/{vol_id}/uploads/init",
             headers=alice_hdr,
-            json={"path": "datasets/shards/shard-001.bin", "total_size_bytes": len(payload_bytes), "chunk_size_bytes": 1024},
+            json={
+                "path": "datasets/shards/shard-001.bin",
+                "total_size_bytes": len(payload_bytes),
+                "chunk_size_bytes": 1024,
+            },
         )
         assert r_init.status_code == 201, r_init.text
         upl_id = r_init.json()["upload_id"]
@@ -324,7 +364,9 @@ def test_v436_autonomous_reconciler_ws_distributed_xid_uploads_and_multitenancy(
         )
 
         # Upload all 3 chunks cleanly
-        for idx, chunk in enumerate((payload_bytes[:1024], payload_bytes[1024:2048], payload_bytes[2048:])):
+        for idx, chunk in enumerate(
+            (payload_bytes[:1024], payload_bytes[1024:2048], payload_bytes[2048:])
+        ):
             csha = hashlib.sha256(chunk).hexdigest()
             rc = client.put(
                 f"/api/v1/volumes/{vol_id}/uploads/{upl_id}/chunk?index={idx}&sha256={csha}",
@@ -333,7 +375,9 @@ def test_v436_autonomous_reconciler_ws_distributed_xid_uploads_and_multitenancy(
             )
             assert rc.status_code == 200, rc.text
 
-        r_done = client.post(f"/api/v1/volumes/{vol_id}/uploads/{upl_id}/complete", headers=alice_hdr)
+        r_done = client.post(
+            f"/api/v1/volumes/{vol_id}/uploads/{upl_id}/complete", headers=alice_hdr
+        )
         assert r_done.status_code == 200, r_done.text
         assert r_done.json()["sha256"] == hashlib.sha256(payload_bytes).hexdigest()
         assert r_done.json()["size_bytes"] == len(payload_bytes)
@@ -346,7 +390,11 @@ def test_v436_autonomous_reconciler_ws_distributed_xid_uploads_and_multitenancy(
         r_pre = client.post(
             f"/api/v1/volumes/{vol_id}/presigned-url",
             headers=alice_hdr,
-            json={"path": "checkpoints/step-5000.tar.zst", "method": "PUT", "expires_seconds": 1800},
+            json={
+                "path": "checkpoints/step-5000.tar.zst",
+                "method": "PUT",
+                "expires_seconds": 1800,
+            },
         )
         assert r_pre.status_code == 200, r_pre.text
         assert "X-Amz-Algorithm=AWS4-HMAC-SHA256" in r_pre.json()["presigned"]["url"]
@@ -355,16 +403,31 @@ def test_v436_autonomous_reconciler_ws_distributed_xid_uploads_and_multitenancy(
 
         # ── TRACK C: Hard Multi-Tenancy K8s Isolation Bundle ────────────────
 
-        assert client.post("/api/v1/teams/keti-nlp/k8s-isolation", headers=alice_hdr, json={}).status_code == 403
+        assert (
+            client.post(
+                "/api/v1/teams/keti-nlp/k8s-isolation", headers=alice_hdr, json={}
+            ).status_code
+            == 403
+        )
         r_iso = client.post(
             "/api/v1/teams/keti-nlp/k8s-isolation",
             headers=admin_hdr,
-            json={"max_gpus": 16, "max_cpu_cores": 128, "max_storage_gib": 4000, "pod_security_level": "restricted"},
+            json={
+                "max_gpus": 16,
+                "max_cpu_cores": 128,
+                "max_storage_gib": 4000,
+                "pod_security_level": "restricted",
+            },
         )
         assert r_iso.status_code == 201, r_iso.text
         iso = r_iso.json()
         assert iso["namespace"] == "gp-team-keti-nlp"
-        assert iso["manifests"]["namespace"]["metadata"]["labels"]["pod-security.kubernetes.io/enforce"] == "restricted"
+        assert (
+            iso["manifests"]["namespace"]["metadata"]["labels"][
+                "pod-security.kubernetes.io/enforce"
+            ]
+            == "restricted"
+        )
         assert iso["manifests"]["network_policy"]["metadata"]["name"] == "deny-cross-tenant-ingress"
         assert iso["manifests"]["resource_quota"]["spec"]["hard"]["requests.nvidia.com/gpu"] == "16"
         assert iso["manifests"]["limit_range"]["kind"] == "LimitRange"

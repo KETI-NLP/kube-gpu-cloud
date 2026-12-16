@@ -26,18 +26,31 @@ from gpu_platform.transport.api import create_app
 
 def test_v423_core4_queue_algorithms_and_safe_db_migration() -> None:
     """Strictly Core 4 queue algorithms remain; legacy DB records auto-migrate safely on read."""
-    assert SUPPORTED_ALGORITHMS == frozenset({"apex_throughput_flow", "drf", "deadline_edf", "fifo"})
+    assert SUPPORTED_ALGORITHMS == frozenset(
+        {"apex_throughput_flow", "drf", "deadline_edf", "fifo"}
+    )
     assert DEFAULT_POLICY["algorithm"] == "apex_throughput_flow"
 
     # All built-in partitions use strictly Core 4 algorithms
     for pname, pdoc in DEFAULT_PARTITIONS.items():
-        assert pdoc["algorithm"] in SUPPORTED_ALGORITHMS, f"Partition {pname} uses retired {pdoc['algorithm']}"
+        assert pdoc["algorithm"] in SUPPORTED_ALGORITHMS, (
+            f"Partition {pname} uses retired {pdoc['algorithm']}"
+        )
 
     # Legacy DB rows persisted before v4.23.0 auto-upgrade cleanly without crashing
     store = MemoryStateStore()
-    store.put(_NS_POLICY, "tenant-legacy-prio", {"algorithm": "priority"}, tenant_id="tenant-legacy-prio")
-    store.put(_NS_POLICY, "tenant-legacy-fs", {"algorithm": "fair_share_decay"}, tenant_id="tenant-legacy-fs")
-    store.put(_NS_POLICY, "tenant-legacy-mf", {"algorithm": "multifactor"}, tenant_id="tenant-legacy-mf")
+    store.put(
+        _NS_POLICY, "tenant-legacy-prio", {"algorithm": "priority"}, tenant_id="tenant-legacy-prio"
+    )
+    store.put(
+        _NS_POLICY,
+        "tenant-legacy-fs",
+        {"algorithm": "fair_share_decay"},
+        tenant_id="tenant-legacy-fs",
+    )
+    store.put(
+        _NS_POLICY, "tenant-legacy-mf", {"algorithm": "multifactor"}, tenant_id="tenant-legacy-mf"
+    )
 
     eng = PluggableSchedulerEngine(state_store=store)
     assert eng.get_policy("tenant-legacy-prio")["algorithm"] == "apex_throughput_flow"
@@ -45,7 +58,14 @@ def test_v423_core4_queue_algorithms_and_safe_db_migration() -> None:
     assert eng.get_policy("tenant-legacy-mf")["algorithm"] == "apex_throughput_flow"
 
     # Explicit set_policy rejects retired redundant algorithms cleanly
-    for retired in ("priority", "sjf_fast_lane", "tiresias_las", "easy_backfill", "multifactor", "efficiency_rightsize"):
+    for retired in (
+        "priority",
+        "sjf_fast_lane",
+        "tiresias_las",
+        "easy_backfill",
+        "multifactor",
+        "efficiency_rightsize",
+    ):
         with pytest.raises(ValueError, match="Unsupported algorithm"):
             eng.set_policy("t1", {"algorithm": retired})
 
@@ -56,7 +76,12 @@ def test_v423_core4_queue_algorithms_and_safe_db_migration() -> None:
         algorithms=["apex_throughput_flow", "drf", "deadline_edf", "fifo"],
         cluster_nodes=[{"node": "n0", "total_gpus": 4, "free_gpus": 4}],
     )
-    assert [c["algorithm"] for c in sim["comparisons"]] == ["apex_throughput_flow", "drf", "deadline_edf", "fifo"]
+    assert [c["algorithm"] for c in sim["comparisons"]] == [
+        "apex_throughput_flow",
+        "drf",
+        "deadline_edf",
+        "fifo",
+    ]
 
 
 def test_v423_core4_allocator_objectives_and_ui_mcp_surface(h) -> None:
@@ -81,7 +106,13 @@ def test_v423_core4_allocator_objectives_and_ui_mcp_surface(h) -> None:
             {
                 "node": "blackwell",
                 "ready": True,
-                "gpus": [{"gpu_index": 0, "gpu_sku": "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition", "vram_total_gib": 95.6}],
+                "gpus": [
+                    {
+                        "gpu_index": 0,
+                        "gpu_sku": "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition",
+                        "vram_total_gib": 95.6,
+                    }
+                ],
             }
         ],
         data_source="kubeconfig_remote_live",
@@ -138,5 +169,8 @@ def test_v423_core4_allocator_objectives_and_ui_mcp_surface(h) -> None:
     )
     assert mcp_res.status_code == 200
     tools = {t["name"]: t for t in mcp_res.json()["result"]["tools"]}
-    assert tools["gpu_smart_allocate_gpu"]["inputSchema"]["properties"]["objective"]["default"] == "apex_throughput_flow"
+    assert (
+        tools["gpu_smart_allocate_gpu"]["inputSchema"]["properties"]["objective"]["default"]
+        == "apex_throughput_flow"
+    )
     assert "sjf_fast_lane" not in json.dumps(tools["gpu_scheduler_simulate"])

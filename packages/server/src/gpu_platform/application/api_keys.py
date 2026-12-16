@@ -360,7 +360,8 @@ def register_api_key_routes(
             items = [
                 it
                 for it in items
-                if it.get("owner_id") == owner and not str(it.get("name", "")).startswith("session:")
+                if it.get("owner_id") == owner
+                and not str(it.get("name", "")).startswith("session:")
             ]
         return JSONResponse({"items": items, "backend": mgr.backend_name})
 
@@ -371,7 +372,12 @@ def register_api_key_routes(
             existing = next((it for it in mgr.list_for_tenant(tid) if it.get("id") == key_id), None)
             if existing is not None and existing.get("owner_id") != owner:
                 return JSONResponse(
-                    {"error": {"code": "Forbidden", "message": "Cannot rotate another user's API key"}},
+                    {
+                        "error": {
+                            "code": "Forbidden",
+                            "message": "Cannot rotate another user's API key",
+                        }
+                    },
                     status_code=403,
                 )
         rotated = mgr.rotate(key_id, tenant_id=tid)
@@ -390,7 +396,12 @@ def register_api_key_routes(
             existing = next((it for it in mgr.list_for_tenant(tid) if it.get("id") == key_id), None)
             if existing is not None and existing.get("owner_id") != owner:
                 return JSONResponse(
-                    {"error": {"code": "Forbidden", "message": "Cannot revoke another user's API key"}},
+                    {
+                        "error": {
+                            "code": "Forbidden",
+                            "message": "Cannot revoke another user's API key",
+                        }
+                    },
                     status_code=403,
                 )
         rec = mgr.revoke(key_id, tenant_id=tid)

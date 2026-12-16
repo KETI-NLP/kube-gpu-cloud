@@ -65,8 +65,8 @@ helm lint deploy/gpu-platform
 
 # 6) Core v4.35–v4.36 commercial regression tests
 PYTHONPATH=. .venv/bin/python -m pytest -q \
-  tests/test_platform_v4_35_researcher_and_admin_ops.py \
-  tests/test_platform_v4_36_commercial_production.py
+  tests/test_platform_v4_35_full_adoption_and_ops_suite.py \
+  tests/test_platform_v4_36_autonomous_distributed_and_hardening.py
 ```
 
 ---

@@ -210,7 +210,11 @@ class BackgroundReconcilerDaemon:
                 reg = getattr(self._app.state, "cluster_registry", None)
                 if reg is not None:
                     for j in sched_eng.list_jobs(tenant_id):
-                        if j.get("state") in {"Running", "Queued", "PausedByPreemption"} and isinstance(j.get("k8s_job_ref"), dict):
+                        if j.get("state") in {
+                            "Running",
+                            "Queued",
+                            "PausedByPreemption",
+                        } and isinstance(j.get("k8s_job_ref"), dict):
                             try:
                                 sres = sched_eng.sync_k8s_job_status(
                                     str(j["id"]),
@@ -228,7 +232,11 @@ class BackgroundReconcilerDaemon:
             # 8) Automatic TTL-Expired Volume GC (v4.30.0 — safely skips any volume mounted by active jobs)
             vol_mgr = getattr(self._app.state, "volume_manager", None)
             if vol_mgr is not None and tenant_id and hasattr(vol_mgr, "gc_expired_volumes"):
-                all_jobs = sched_eng.list_jobs(tenant_id) if (sched_eng is not None and hasattr(sched_eng, "list_jobs")) else []
+                all_jobs = (
+                    sched_eng.list_jobs(tenant_id)
+                    if (sched_eng is not None and hasattr(sched_eng, "list_jobs"))
+                    else []
+                )
                 gc_res = vol_mgr.gc_expired_volumes(
                     tenant_id=tenant_id,
                     dry_run=False,

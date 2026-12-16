@@ -852,7 +852,8 @@ def register_user_account_routes(
                 guardrail_id=body.get("guardrail_id"),
                 monthly_budget_microcredits=(
                     int(body["monthly_budget_microcredits"])
-                    if "monthly_budget_microcredits" in body and body["monthly_budget_microcredits"] is not None
+                    if "monthly_budget_microcredits" in body
+                    and body["monthly_budget_microcredits"] is not None
                     else (
                         int(body["personal_budget_microcredits"])
                         if "personal_budget_microcredits" in body
@@ -860,7 +861,9 @@ def register_user_account_routes(
                         else None
                     )
                 ),
-                allowed_clusters=body.get("allowed_clusters") if "allowed_clusters" in body else None,
+                allowed_clusters=body.get("allowed_clusters")
+                if "allowed_clusters" in body
+                else None,
                 cluster_roles=body.get("cluster_roles") if "cluster_roles" in body else None,
                 status=body.get("status"),
                 api_key_store=getattr(app.state, "api_key_store", None),

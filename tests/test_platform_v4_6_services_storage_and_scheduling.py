@@ -23,7 +23,10 @@ from gpu_platform.transport.api import create_app
 
 
 def test_v46_services_classification_placement_and_longhorn_storage_inventory():
-    assert classify_cluster_service("gp-controller-registry", "gpu-platform-pilot-system") == "registry"
+    assert (
+        classify_cluster_service("gp-controller-registry", "gpu-platform-pilot-system")
+        == "registry"
+    )
     assert classify_cluster_service("nvidia-dcgm-exporter", "gpu-operator") == "monitoring"
     assert classify_cluster_service("prometheus-k8s", "monitoring") == "monitoring"
     assert classify_cluster_service("longhorn-manager", "longhorn-system") == "storage_db"
@@ -35,20 +38,44 @@ def test_v46_services_classification_placement_and_longhorn_storage_inventory():
     svc_inv = build_services_inventory(
         pods=[
             {
-                "metadata": {"name": "reg-0", "namespace": "sys", "labels": {"app": "gp-controller-registry"}},
+                "metadata": {
+                    "name": "reg-0",
+                    "namespace": "sys",
+                    "labels": {"app": "gp-controller-registry"},
+                },
                 "spec": {"nodeName": "workstation2", "containers": [{"image": "registry:2"}]},
-                "status": {"phase": "Running", "podIP": "10.42.0.10", "containerStatuses": [{"ready": True, "restartCount": 0}]},
+                "status": {
+                    "phase": "Running",
+                    "podIP": "10.42.0.10",
+                    "containerStatuses": [{"ready": True, "restartCount": 0}],
+                },
             },
             {
-                "metadata": {"name": "dcgm-spark", "namespace": "gpu-operator", "labels": {"app": "nvidia-dcgm-exporter"}},
-                "spec": {"nodeName": "spark-6bd6", "containers": [{"image": "nvcr.io/nvidia/k8s/dcgm-exporter:4.5"}]},
-                "status": {"phase": "Running", "podIP": "10.42.1.5", "containerStatuses": [{"ready": True, "restartCount": 0}]},
+                "metadata": {
+                    "name": "dcgm-spark",
+                    "namespace": "gpu-operator",
+                    "labels": {"app": "nvidia-dcgm-exporter"},
+                },
+                "spec": {
+                    "nodeName": "spark-6bd6",
+                    "containers": [{"image": "nvcr.io/nvidia/k8s/dcgm-exporter:4.5"}],
+                },
+                "status": {
+                    "phase": "Running",
+                    "podIP": "10.42.1.5",
+                    "containerStatuses": [{"ready": True, "restartCount": 0}],
+                },
             },
         ],
         services=[
             {
                 "metadata": {"name": "gp-controller-registry", "namespace": "sys"},
-                "spec": {"type": "NodePort", "clusterIP": "10.43.0.50", "selector": {"app": "gp-controller-registry"}, "ports": [{"port": 5001, "nodePort": 31547, "protocol": "TCP"}]},
+                "spec": {
+                    "type": "NodePort",
+                    "clusterIP": "10.43.0.50",
+                    "selector": {"app": "gp-controller-registry"},
+                    "ports": [{"port": 5001, "nodePort": 31547, "protocol": "TCP"}],
+                },
             }
         ],
         deployments=[
@@ -57,7 +84,10 @@ def test_v46_services_classification_placement_and_longhorn_storage_inventory():
                 "spec": {
                     "replicas": 1,
                     "selector": {"matchLabels": {"app": "gp-controller-registry"}},
-                    "template": {"metadata": {"labels": {"app": "gp-controller-registry"}}, "spec": {"containers": [{"image": "registry:2"}]}},
+                    "template": {
+                        "metadata": {"labels": {"app": "gp-controller-registry"}},
+                        "spec": {"containers": [{"image": "registry:2"}]},
+                    },
                 },
                 "status": {"readyReplicas": 1},
             }
@@ -67,7 +97,10 @@ def test_v46_services_classification_placement_and_longhorn_storage_inventory():
                 "metadata": {"name": "nvidia-dcgm-exporter", "namespace": "gpu-operator"},
                 "spec": {
                     "selector": {"matchLabels": {"app": "nvidia-dcgm-exporter"}},
-                    "template": {"metadata": {"labels": {"app": "nvidia-dcgm-exporter"}}, "spec": {"containers": [{"image": "nvcr.io/nvidia/k8s/dcgm-exporter:4.5"}]}},
+                    "template": {
+                        "metadata": {"labels": {"app": "nvidia-dcgm-exporter"}},
+                        "spec": {"containers": [{"image": "nvcr.io/nvidia/k8s/dcgm-exporter:4.5"}]},
+                    },
                 },
                 "status": {"desiredNumberScheduled": 1, "numberReady": 1},
             }
@@ -83,8 +116,14 @@ def test_v46_services_classification_placement_and_longhorn_storage_inventory():
 
     stor_inv = build_storage_inventory(
         k8s_nodes=[
-            {"metadata": {"name": "spark-6bd6"}, "status": {"allocatable": {"ephemeral-storage": "3700Gi"}}},
-            {"metadata": {"name": "workstation1"}, "status": {"allocatable": {"ephemeral-storage": "140Gi"}}},
+            {
+                "metadata": {"name": "spark-6bd6"},
+                "status": {"allocatable": {"ephemeral-storage": "3700Gi"}},
+            },
+            {
+                "metadata": {"name": "workstation1"},
+                "status": {"allocatable": {"ephemeral-storage": "140Gi"}},
+            },
         ],
         longhorn_nodes=[
             {
@@ -113,7 +152,9 @@ def test_v46_services_classification_placement_and_longhorn_storage_inventory():
                             "storageMaximum": int(149 * 1024**3),
                             "storageAvailable": int(35 * 1024**3),
                             "storageScheduled": int(20 * 1024**3),
-                            "conditions": [{"type": "Schedulable", "status": "False", "reason": "DiskPressure"}],
+                            "conditions": [
+                                {"type": "Schedulable", "status": "False", "reason": "DiskPressure"}
+                            ],
                             "scheduledReplica": {},
                         },
                         "hdd-256g": {
@@ -131,7 +172,10 @@ def test_v46_services_classification_placement_and_longhorn_storage_inventory():
         ],
         storage_classes=[
             {
-                "metadata": {"name": "longhorn", "annotations": {"storageclass.kubernetes.io/is-default-class": "true"}},
+                "metadata": {
+                    "name": "longhorn",
+                    "annotations": {"storageclass.kubernetes.io/is-default-class": "true"},
+                },
                 "provisioner": "driver.longhorn.io",
                 "reclaimPolicy": "Delete",
                 "volumeBindingMode": "Immediate",
@@ -141,14 +185,23 @@ def test_v46_services_classification_placement_and_longhorn_storage_inventory():
         pvs=[
             {
                 "metadata": {"name": "pvc-orphan-01"},
-                "spec": {"capacity": {"storage": "10Gi"}, "storageClassName": "gpu-platform-ws1-hdd-dev", "persistentVolumeReclaimPolicy": "Retain", "claimRef": {"namespace": "sys", "name": "old-archive"}},
+                "spec": {
+                    "capacity": {"storage": "10Gi"},
+                    "storageClassName": "gpu-platform-ws1-hdd-dev",
+                    "persistentVolumeReclaimPolicy": "Retain",
+                    "claimRef": {"namespace": "sys", "name": "old-archive"},
+                },
                 "status": {"phase": "Released"},
             }
         ],
         pvcs=[
             {
                 "metadata": {"name": "postgres-data", "namespace": "gpu-platform"},
-                "spec": {"storageClassName": "longhorn", "accessModes": ["ReadWriteOnce"], "volumeName": "pv-pg"},
+                "spec": {
+                    "storageClassName": "longhorn",
+                    "accessModes": ["ReadWriteOnce"],
+                    "volumeName": "pv-pg",
+                },
                 "status": {"phase": "Bound", "capacity": {"storage": "5Gi"}},
             }
         ],
@@ -175,7 +228,14 @@ def test_v46_storage_aware_scheduling_disk_pressure_alert_and_ui(h):
             "storage_available_gib": 134.8,
             "storage_schedulable_gib": 99.4,
             "disk_pressure": True,
-            "gpus": [{"gpu_index": 0, "gpu_sku": "NVIDIA-TITAN-RTX", "vram_total_gib": 24.0, "allocated": False}],
+            "gpus": [
+                {
+                    "gpu_index": 0,
+                    "gpu_sku": "NVIDIA-TITAN-RTX",
+                    "vram_total_gib": 24.0,
+                    "allocated": False,
+                }
+            ],
         },
         {
             "node": "spark-6bd6",
@@ -186,7 +246,14 @@ def test_v46_storage_aware_scheduling_disk_pressure_alert_and_ui(h):
             "storage_available_gib": 3453.4,
             "storage_schedulable_gib": 3453.4,
             "disk_pressure": False,
-            "gpus": [{"gpu_index": 0, "gpu_sku": "NVIDIA-GB10", "vram_total_gib": 121.7, "allocated": False}],
+            "gpus": [
+                {
+                    "gpu_index": 0,
+                    "gpu_sku": "NVIDIA-GB10",
+                    "vram_total_gib": 121.7,
+                    "allocated": False,
+                }
+            ],
         },
     ]
     res = alloc.match(

@@ -2032,16 +2032,24 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
             )
 
     # --- v4.8.0 Multi-Cluster Kubeconfig Registry & Remote HTTP MCP Config CLI ---
-    @clusters_app.command("list", help="List all registered Kubernetes clusters (in-cluster + kubeconfig).")
+    @clusters_app.command(
+        "list", help="List all registered Kubernetes clusters (in-cluster + kubeconfig)."
+    )
     def clusters_list(ctx: typer.Context):
         with connection(ctx) as client:
             emit(client.request("GET", "/api/v1/clusters"))
 
-    @clusters_app.command("test", help="Test a kubeconfig file against its Kubernetes API without saving.")
+    @clusters_app.command(
+        "test", help="Test a kubeconfig file against its Kubernetes API without saving."
+    )
     def clusters_test(
         ctx: typer.Context,
-        kubeconfig: Annotated[str, typer.Option("--kubeconfig", help="Path to kubeconfig YAML/JSON file")],
-        context: Annotated[str | None, typer.Option("--context", help="Optional kubeconfig context name")] = None,
+        kubeconfig: Annotated[
+            str, typer.Option("--kubeconfig", help="Path to kubeconfig YAML/JSON file")
+        ],
+        context: Annotated[
+            str | None, typer.Option("--context", help="Optional kubeconfig context name")
+        ] = None,
     ):
         raw = Path(kubeconfig).expanduser().read_text(encoding="utf-8")
         payload: dict[str, Any] = {"kubeconfig": raw}
@@ -2050,15 +2058,31 @@ def register_extension_cli(app: typer.Typer, connection, emit) -> None:
         with connection(ctx) as client:
             emit(client.request("POST", "/api/v1/clusters/test", json=payload))
 
-    @clusters_app.command("add", help="Register a Kubernetes cluster by uploading a kubeconfig file (encrypted at rest).")
+    @clusters_app.command(
+        "add",
+        help="Register a Kubernetes cluster by uploading a kubeconfig file (encrypted at rest).",
+    )
     def clusters_add(
         ctx: typer.Context,
-        kubeconfig: Annotated[str, typer.Option("--kubeconfig", help="Path to kubeconfig YAML/JSON file")],
-        name: Annotated[str | None, typer.Option("--name", help="Display name for this cluster")] = None,
-        context: Annotated[str | None, typer.Option("--context", help="Optional kubeconfig context name")] = None,
-        description: Annotated[str, typer.Option("--description", help="Cluster notes/location")] = "",
-        set_default: Annotated[bool, typer.Option("--default/--no-default", help="Set as default cluster")] = False,
-        verify: Annotated[bool, typer.Option("--verify/--no-verify", help="Test live K8s connectivity before saving")] = True,
+        kubeconfig: Annotated[
+            str, typer.Option("--kubeconfig", help="Path to kubeconfig YAML/JSON file")
+        ],
+        name: Annotated[
+            str | None, typer.Option("--name", help="Display name for this cluster")
+        ] = None,
+        context: Annotated[
+            str | None, typer.Option("--context", help="Optional kubeconfig context name")
+        ] = None,
+        description: Annotated[
+            str, typer.Option("--description", help="Cluster notes/location")
+        ] = "",
+        set_default: Annotated[
+            bool, typer.Option("--default/--no-default", help="Set as default cluster")
+        ] = False,
+        verify: Annotated[
+            bool,
+            typer.Option("--verify/--no-verify", help="Test live K8s connectivity before saving"),
+        ] = True,
     ):
         raw = Path(kubeconfig).expanduser().read_text(encoding="utf-8")
         payload: dict[str, Any] = {

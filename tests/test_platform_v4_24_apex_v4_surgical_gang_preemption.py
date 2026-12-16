@@ -65,7 +65,12 @@ def test_v424_surgical_spot_preemption_for_gang_deadline_and_interactive() -> No
     # 2) Fast-slot deadline upgrade: TITAN-RTX is free (slow -> misses deadline!), spot sits on Blackwell (meets!)
     nodes_dl = [
         {"node": "workstation1", "total_gpus": 1, "free_gpus": 1, "gpu_sku": "NVIDIA-TITAN-RTX"},
-        {"node": "blackwell", "total_gpus": 1, "free_gpus": 0, "gpu_sku": "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition"},
+        {
+            "node": "blackwell",
+            "total_gpus": 1,
+            "free_gpus": 0,
+            "gpu_sku": "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition",
+        },
     ]
     running_dl = [
         {
@@ -122,7 +127,9 @@ def test_v424_surgical_spot_preemption_for_gang_deadline_and_interactive() -> No
                 "assigned_nodes": [{"node": "workstation1", "gpus": 1}],
             }
         ],
-        cluster_nodes=[{"node": "workstation1", "total_gpus": 1, "free_gpus": 0, "gpu_sku": "NVIDIA-TITAN-RTX"}],
+        cluster_nodes=[
+            {"node": "workstation1", "total_gpus": 1, "free_gpus": 0, "gpu_sku": "NVIDIA-TITAN-RTX"}
+        ],
         now_ts=now_ts,
     )
     assert len(acts_hi) == 1
@@ -148,7 +155,9 @@ def test_v424_dispatch_tick_gang_unlock_and_version(h) -> None:
     )
     d1 = eng.dispatch_tick(
         "t1",
-        cluster_nodes=[{"node": "dgx-v1", "total_gpus": 4, "free_gpus": 4, "gpu_sku": "Tesla-V100-SXM2-32GB"}],
+        cluster_nodes=[
+            {"node": "dgx-v1", "total_gpus": 4, "free_gpus": 4, "gpu_sku": "Tesla-V100-SXM2-32GB"}
+        ],
         now_ts=now_ts - 2400.0,
     )
     assert len(d1["dispatched"]) == 1
@@ -165,13 +174,17 @@ def test_v424_dispatch_tick_gang_unlock_and_version(h) -> None:
     )
     d2 = eng.dispatch_tick(
         "t1",
-        cluster_nodes=[{"node": "dgx-v1", "total_gpus": 4, "free_gpus": 2, "gpu_sku": "Tesla-V100-SXM2-32GB"}],
+        cluster_nodes=[
+            {"node": "dgx-v1", "total_gpus": 4, "free_gpus": 2, "gpu_sku": "Tesla-V100-SXM2-32GB"}
+        ],
         now_ts=now_ts,
     )
     assert len(d2["preempted"]) == 1
     assert d2["preempted"][0]["victim_job_id"] == j_spot["id"]
     assert d2["preempted"][0]["preemption_reason"] == "starving_gang_unlock"
-    assert any(x["job_id"] == j_gang["id"] and x["apex_version"] in {"v4", "v5"} for x in d2["dispatched"])
+    assert any(
+        x["job_id"] == j_gang["id"] and x["apex_version"] in {"v4", "v5"} for x in d2["dispatched"]
+    )
 
     init_platform_extensions(h.dsn)
     app = create_app(h.service, h.db.run, "test-secret-v424-apex-v4-32chars!", profile="local")

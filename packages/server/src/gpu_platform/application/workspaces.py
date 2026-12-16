@@ -172,7 +172,8 @@ class WorkspaceManager:
         ts = time.monotonic() if now is None else now
         norm_cid = (
             "in-cluster-local"
-            if str(cluster_id or "").strip() in {"", "in-cluster", "in-cluster-local", "kube-gpu-cloud"}
+            if str(cluster_id or "").strip()
+            in {"", "in-cluster", "in-cluster-local", "kube-gpu-cloud"}
             else str(cluster_id).strip()
         )
         rec = WorkspaceRecord(
@@ -473,7 +474,9 @@ def register_workspace_routes(
             is_priv = True
         elif ks is not None:
             krec = ks.verify(raw)
-            if krec is not None and ("*" in (krec.scopes or []) or "ops:admin" in (krec.scopes or [])):
+            if krec is not None and (
+                "*" in (krec.scopes or []) or "ops:admin" in (krec.scopes or [])
+            ):
                 is_priv = True
         if ws.owner_id and ws.owner_id not in owner_aliases and not is_priv:
             return JSONResponse(

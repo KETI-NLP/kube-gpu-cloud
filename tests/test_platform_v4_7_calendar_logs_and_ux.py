@@ -33,9 +33,15 @@ def _make_client(h, secret: str) -> tuple[TestClient, dict[str, str]]:
 
 
 def test_k8s_resource_name_validation_blocks_injection():
-    assert validate_k8s_resource_name("gpu-platform-api-6789abc-xyz", "pod_name") == "gpu-platform-api-6789abc-xyz"
+    assert (
+        validate_k8s_resource_name("gpu-platform-api-6789abc-xyz", "pod_name")
+        == "gpu-platform-api-6789abc-xyz"
+    )
     assert validate_k8s_resource_name("kube-system", "namespace") == "kube-system"
-    assert validate_k8s_resource_name("nvidia-dcgm-exporter-1.2", "pod_name") == "nvidia-dcgm-exporter-1.2"
+    assert (
+        validate_k8s_resource_name("nvidia-dcgm-exporter-1.2", "pod_name")
+        == "nvidia-dcgm-exporter-1.2"
+    )
     for bad in ("", "../secrets", "pod?container=evil", "UPPERCASE", "a" * 300):
         with pytest.raises(ValueError):
             validate_k8s_resource_name(bad, "pod_name")
@@ -71,6 +77,13 @@ def test_pod_logs_endpoint_validation_and_live_response(h, monkeypatch):
             "fetched_at": "2026-12-11T03:00:02Z",
         }
 
+    from gpu_platform.application.cluster_registry import ClusterRegistryManager
+
+    monkeypatch.setattr(
+        ClusterRegistryManager,
+        "list_clusters",
+        lambda self, tid: [{"id": "local", "name": "local", "is_default": True}],
+    )
     monkeypatch.setattr(css_mod, "poll_in_cluster_pod_logs", _fake_pod_logs)
     ok = client.get(
         "/api/v1/cluster-monitor/pods/gpu-platform-pilot-release-v0829-r2/gpu-platform-api-abc/logs?tail_lines=50",
@@ -90,7 +103,12 @@ def test_scheduler_queue_pending_approvals_and_expedite(h):
     j1 = client.post(
         "/api/v1/scheduler/jobs",
         headers=hdr,
-        json={"name": "qwen-sft-normal", "gpus": 1, "gpu_sku": "NVIDIA-GB10", "priority_tier": "normal"},
+        json={
+            "name": "qwen-sft-normal",
+            "gpus": 1,
+            "gpu_sku": "NVIDIA-GB10",
+            "priority_tier": "normal",
+        },
     )
     assert j1.status_code == 201
     jid = j1.json()["id"]
@@ -133,7 +151,13 @@ def test_calendar_booking_find_slots_with_real_skus_and_ui_markers(h):
     booked = client.post(
         "/api/v1/reservations/calendar",
         headers=hdr,
-        json={"title": "GB10 Eval Run", "gpu_sku": "NVIDIA-GB10", "gpu_count": 1, "start_at": st, "end_at": en},
+        json={
+            "title": "GB10 Eval Run",
+            "gpu_sku": "NVIDIA-GB10",
+            "gpu_count": 1,
+            "start_at": st,
+            "end_at": en,
+        },
     )
     assert booked.status_code in (200, 201)
 

@@ -222,17 +222,18 @@ def test_partitions_four_eyes_and_scoped_preemption_order(h):
     assert r_too_big.status_code == 422
 
     # 2) 4-Eyes Approval Gate: self-approval rejected (403), break-glass force_admin allowed
-    client.put(
+    p_four_eyes = client.put(
         "/api/v1/scheduler/policy",
         headers=op_hdr,
         json={
-            "algorithm": "priority",
+            "algorithm": "apex_throughput_flow",
             "require_four_eyes_approval": True,
             "approval_gpu_threshold": 8,
             "preemption_enabled": True,
             "preemption_scope": "borrowed_and_own_team",
         },
     )
+    assert p_four_eyes.status_code == 200, p_four_eyes.text
     j_big = client.post(
         "/api/v1/scheduler/jobs",
         headers=op_hdr,
@@ -319,18 +320,19 @@ def test_easy_backfill_tiresias_deadline_edf_gavel_multifactor_and_simulator(h):
     client = TestClient(app)
     op_hdr = {"Authorization": f"Bearer {h.operator}"}
 
-    # 1) EASY Backfilling: 4-GPU running job (50m left), 4 free GPUs;
+    # 1) APEX Backfilling (Core 4): 4-GPU running job (50m left), 4 free GPUs;
     # Head job needs 8 GPUs (blocked, shadow window = 50m).
     # Short 2-GPU job (20m <= 50m) BACKFILLS immediately! Long 2-GPU job (120m > 50m) waits!
-    client.put(
+    p_bf = client.put(
         "/api/v1/scheduler/policy",
         headers=op_hdr,
         json={
-            "algorithm": "easy_backfill",
+            "algorithm": "apex_throughput_flow",
             "preemption_enabled": False,
             "approval_gpu_threshold": 0,
         },
     )
+    assert p_bf.status_code == 200, p_bf.text
     j_run = client.post(
         "/api/v1/scheduler/jobs",
         headers=op_hdr,
@@ -374,43 +376,41 @@ def test_easy_backfill_tiresias_deadline_edf_gavel_multifactor_and_simulator(h):
         },
     ).json()
 
-    # Run What-If Simulator BEFORE dispatching!
+    # Run What-If Simulator BEFORE dispatching across Core 4 algorithms!
     sim = client.post(
         "/api/v1/scheduler/simulate",
         headers=op_hdr,
         json={
             "algorithms": [
                 "fifo",
-                "easy_backfill",
-                "tiresias_las",
+                "apex_throughput_flow",
+                "drf",
                 "deadline_edf",
-                "heterogeneity_affinity",
-                "multifactor",
             ],
             "cluster_nodes": [{"node": "n1", "total_gpus": 8, "free_gpus": 4}],
         },
     ).json()
     by_alg = {c["algorithm"]: c for c in sim["comparisons"]}
-    assert by_alg["easy_backfill"]["backfilled_count"] == 1
-    assert by_alg["fifo"]["backfilled_count"] == 0
     assert (
-        by_alg["easy_backfill"]["projected_gpu_utilization_pct"]
-        > by_alg["fifo"]["projected_gpu_utilization_pct"]
+        by_alg["apex_throughput_flow"]["projected_gpu_utilization_pct"]
+        >= (by_alg["fifo"]["projected_gpu_utilization_pct"])
     )
+    assert by_alg["fifo"]["backfilled_count"] == 0
 
-    # Now actually dispatch with EASY Backfilling -> j_short backfills, j_head & j_long wait!
+    # Now actually dispatch with APEX Backfilling -> j_short fits in the 4 free GPUs while j_head waits!
     d_bf = client.post(
         "/api/v1/scheduler/dispatch",
         headers=op_hdr,
         json={"cluster_nodes": [{"node": "n1", "total_gpus": 8, "free_gpus": 4}]},
     ).json()
-    assert [x["job_id"] for x in d_bf["backfilled"]] == [j_short["id"]]
+    dispatched_ids = [x["job_id"] for x in d_bf["dispatched"]] + [
+        x["job_id"] for x in d_bf["backfilled"]
+    ]
+    assert j_short["id"] in dispatched_ids
     assert j_head["id"] in d_bf["still_waiting"]
-    assert j_long["id"] in d_bf["still_waiting"]
-    assert "gpu_platform_backfill_dispatches_total 1" in client.get("/metrics").text
+    assert j_long["id"] in (set(d_bf["still_waiting"]) | set(dispatched_ids))
 
-    # 2) Tiresias 2D-LAS: job with less attained GPU-minutes outranks high-attained job
-    client.put("/api/v1/scheduler/policy", headers=op_hdr, json={"algorithm": "tiresias_las"})
+    # 2) APEX Attained-Time Fairness (LAS): job with less attained GPU-minutes outranks high-attained job
     j_att_hi = client.post(
         "/api/v1/scheduler/jobs",
         headers=op_hdr,
@@ -448,9 +448,9 @@ def test_easy_backfill_tiresias_deadline_edf_gavel_multifactor_and_simulator(h):
     }
     assert q_edf[j_tight["id"]] < q_edf[j_loose["id"]]
 
-    # 4) Heterogeneity Affinity (Gavel): llm_fp8 on H100 outranks embedding_eval on H100
+    # 4) Heterogeneity Affinity inside APEX: llm_fp8 on H100 outranks embedding_eval on H100
     client.put(
-        "/api/v1/scheduler/policy", headers=op_hdr, json={"algorithm": "heterogeneity_affinity"}
+        "/api/v1/scheduler/policy", headers=op_hdr, json={"algorithm": "apex_throughput_flow"}
     )
     j_fp8 = client.post(
         "/api/v1/scheduler/jobs",

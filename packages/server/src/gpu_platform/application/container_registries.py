@@ -60,7 +60,14 @@ def _now_iso() -> str:
     return datetime.now(UTC).isoformat()
 
 
-def _normalize_endpoint(provider: str, endpoint: str, *, aws_account_id: str = "", aws_region: str = "", gcp_location: str = "") -> str:
+def _normalize_endpoint(
+    provider: str,
+    endpoint: str,
+    *,
+    aws_account_id: str = "",
+    aws_region: str = "",
+    gcp_location: str = "",
+) -> str:
     p = provider.strip().lower()
     raw = endpoint.strip()
     if raw:
@@ -76,7 +83,9 @@ def _normalize_endpoint(provider: str, endpoint: str, *, aws_account_id: str = "
         acct = aws_account_id.strip()
         reg = (aws_region or "ap-northeast-2").strip()
         if not acct:
-            raise ValueError("aws_account_id or endpoint (e.g. 123456789012.dkr.ecr.ap-northeast-2.amazonaws.com) is required for aws_ecr")
+            raise ValueError(
+                "aws_account_id or endpoint (e.g. 123456789012.dkr.ecr.ap-northeast-2.amazonaws.com) is required for aws_ecr"
+            )
         return f"{acct}.dkr.ecr.{reg}.amazonaws.com"
     if p == "gcp_gar":
         loc = (gcp_location or "asia-northeast3").strip()
@@ -273,10 +282,15 @@ def probe_oci_registry_v2(
                         if bearer:
                             v2req = urllib.request.Request(
                                 url,
-                                headers={"Authorization": f"Bearer {bearer}", "Accept": "application/json"},
+                                headers={
+                                    "Authorization": f"Bearer {bearer}",
+                                    "Accept": "application/json",
+                                },
                                 method="GET",
                             )
-                            with urllib.request.urlopen(v2req, timeout=timeout, context=ctx) as v2resp:
+                            with urllib.request.urlopen(
+                                v2req, timeout=timeout, context=ctx
+                            ) as v2resp:
                                 ms = round((time.monotonic() - t0) * 1000.0, 1)
                                 return {
                                     "ok": True,
@@ -383,18 +397,36 @@ def build_in_cluster_registry_manifests(
                             "ports": [{"containerPort": cport, "name": "http"}],
                             "env": env,
                             "volumeMounts": [{"name": "registry-storage", "mountPath": mount_path}],
-                            "readinessProbe": {"httpGet": {"path": "/v2/", "port": cport}, "initialDelaySeconds": 5, "periodSeconds": 10},
-                            "livenessProbe": {"httpGet": {"path": "/v2/", "port": cport}, "initialDelaySeconds": 10, "periodSeconds": 20},
+                            "readinessProbe": {
+                                "httpGet": {"path": "/v2/", "port": cport},
+                                "initialDelaySeconds": 5,
+                                "periodSeconds": 10,
+                            },
+                            "livenessProbe": {
+                                "httpGet": {"path": "/v2/", "port": cport},
+                                "initialDelaySeconds": 10,
+                                "periodSeconds": 20,
+                            },
                         }
                     ],
-                    "volumes": [{"name": "registry-storage", "persistentVolumeClaim": {"claimName": pvc_name}}],
+                    "volumes": [
+                        {
+                            "name": "registry-storage",
+                            "persistentVolumeClaim": {"claimName": pvc_name},
+                        }
+                    ],
                 },
             },
         },
     }
 
     svc_type = "NodePort" if str(service_type).strip().lower() == "nodeport" else "ClusterIP"
-    port_spec: dict[str, Any] = {"name": "http", "port": 5000, "targetPort": cport, "protocol": "TCP"}
+    port_spec: dict[str, Any] = {
+        "name": "http",
+        "port": 5000,
+        "targetPort": cport,
+        "protocol": "TCP",
+    }
     if svc_type == "NodePort" and node_port is not None:
         port_spec["nodePort"] = int(node_port)
     service = {
@@ -454,7 +486,9 @@ class ContainerRegistryManager:
             f"Live Kubernetes API unavailable for cluster '{cluster_id}' (no cluster_registry configured)"
         )
 
-    def _resolve_docker_creds(self, provider: str, creds: dict[str, Any]) -> tuple[str, str, str | None]:
+    def _resolve_docker_creds(
+        self, provider: str, creds: dict[str, Any]
+    ) -> tuple[str, str, str | None]:
         """Return `(username, password, token_expires_at_or_None)` for any supported registry provider."""
         p = provider.strip().lower()
         if p == "aws_ecr":
@@ -463,7 +497,9 @@ class ContainerRegistryManager:
             reg = str(creds.get("aws_region") or "ap-northeast-2").strip()
             st = str(creds.get("aws_session_token") or "").strip()
             if not ak or not sk:
-                raise ValueError("aws_access_key_id and aws_secret_access_key are required for aws_ecr")
+                raise ValueError(
+                    "aws_access_key_id and aws_secret_access_key are required for aws_ecr"
+                )
             fetcher = self._ecr_token_fetcher or fetch_aws_ecr_docker_credentials
             user, pwd, exp_iso = fetcher(
                 aws_access_key_id=ak,
@@ -479,10 +515,14 @@ class ContainerRegistryManager:
             # Validate JSON structure
             parsed = json.loads(sa_json)
             if not isinstance(parsed, dict) or not parsed.get("client_email"):
-                raise ValueError("service_account_json must be a valid GCP Service Account JSON with client_email")
+                raise ValueError(
+                    "service_account_json must be a valid GCP Service Account JSON with client_email"
+                )
             return "_json_key", sa_json, None
         if p == "ngc":
-            api_key = str(creds.get("password") or creds.get("token") or creds.get("api_key") or "").strip()
+            api_key = str(
+                creds.get("password") or creds.get("token") or creds.get("api_key") or ""
+            ).strip()
             return "$oauthtoken", api_key, None
         if p == "ghcr":
             user = str(creds.get("username") or "x-access-token").strip()
@@ -507,7 +547,9 @@ class ContainerRegistryManager:
     ) -> dict[str, Any]:
         p = provider.strip().lower()
         if p not in SUPPORTED_REGISTRY_PROVIDERS:
-            raise ValueError(f"Unsupported provider '{p}'; choose from {sorted(SUPPORTED_REGISTRY_PROVIDERS)}")
+            raise ValueError(
+                f"Unsupported provider '{p}'; choose from {sorted(SUPPORTED_REGISTRY_PROVIDERS)}"
+            )
         creds = dict(credentials or {})
         norm_ep = _normalize_endpoint(
             p,
@@ -553,7 +595,9 @@ class ContainerRegistryManager:
             raise ValueError("Registry name must be 2-63 chars of [a-z0-9-_.]")
         p = provider.strip().lower()
         if p not in SUPPORTED_REGISTRY_PROVIDERS:
-            raise ValueError(f"Unsupported provider '{p}'; choose from {sorted(SUPPORTED_REGISTRY_PROVIDERS)}")
+            raise ValueError(
+                f"Unsupported provider '{p}'; choose from {sorted(SUPPORTED_REGISTRY_PROVIDERS)}"
+            )
         creds = dict(credentials or {})
         norm_ep = _normalize_endpoint(
             p,
@@ -567,7 +611,9 @@ class ContainerRegistryManager:
             parsed = json.loads(str(creds["service_account_json"]))
             if not isinstance(parsed, dict) or not parsed.get("client_email"):
                 raise ValueError("service_account_json must contain client_email")
-        if p == "aws_ecr" and (not creds.get("aws_access_key_id") or not creds.get("aws_secret_access_key")):
+        if p == "aws_ecr" and (
+            not creds.get("aws_access_key_id") or not creds.get("aws_secret_access_key")
+        ):
             raise ValueError("aws_access_key_id and aws_secret_access_key are required for aws_ecr")
 
         probe_res: dict[str, Any] | None = None
@@ -612,7 +658,9 @@ class ContainerRegistryManager:
             "pull_secret_name": sec_name,
             "has_credentials": has_auth,
             "encrypted_credentials": enc_blob,
-            "allowed_clusters": [str(c).strip() for c in (allowed_clusters or []) if str(c).strip()],
+            "allowed_clusters": [
+                str(c).strip() for c in (allowed_clusters or []) if str(c).strip()
+            ],
             "use_http": bool(use_http),
             "insecure_skip_tls_verify": bool(insecure_skip_tls_verify),
             "description": description.strip(),
@@ -694,8 +742,16 @@ class ContainerRegistryManager:
             )
             apply_results.append({"kind": "Namespace", "name": clean_ns, "http_status": ns_sc})
             steps = [
-                ("PersistentVolumeClaim", f"/api/v1/namespaces/{clean_ns}/persistentvolumeclaims", manifests["pvc"]),
-                ("Deployment", f"/apis/apps/v1/namespaces/{clean_ns}/deployments", manifests["deployment"]),
+                (
+                    "PersistentVolumeClaim",
+                    f"/api/v1/namespaces/{clean_ns}/persistentvolumeclaims",
+                    manifests["pvc"],
+                ),
+                (
+                    "Deployment",
+                    f"/apis/apps/v1/namespaces/{clean_ns}/deployments",
+                    manifests["deployment"],
+                ),
                 ("Service", f"/api/v1/namespaces/{clean_ns}/services", manifests["service"]),
             ]
             for kind, path, mf in steps:
@@ -709,7 +765,9 @@ class ContainerRegistryManager:
                 )
                 if sc not in (200, 201, 409):
                     raise ValueError(f"Failed to deploy {kind} ({sc}): {body.get('message', '')}")
-                apply_results.append({"kind": kind, "name": mf["metadata"]["name"], "http_status": sc})
+                apply_results.append(
+                    {"kind": kind, "name": mf["metadata"]["name"], "http_status": sc}
+                )
             provisioned_live = True
 
         now = _now_iso()
@@ -730,7 +788,11 @@ class ContainerRegistryManager:
             "insecure_skip_tls_verify": True,
             "description": (
                 f"In-cluster {eng} OCI registry on '{cluster_id}'"
-                + (f" (pull-through cache: {pull_through_upstream})" if pull_through_upstream else "")
+                + (
+                    f" (pull-through cache: {pull_through_upstream})"
+                    if pull_through_upstream
+                    else ""
+                )
             ),
             "status": "Running" if provisioned_live else "ManifestReady",
             "last_probe": None,
@@ -755,7 +817,9 @@ class ContainerRegistryManager:
             self._store.put(_NS_REGISTRIES, reg_id, rec, tenant_id=tenant_id)
         return self._public_record(rec)
 
-    def list_registries(self, tenant_id: str, *, cluster_id: str | None = None) -> list[dict[str, Any]]:
+    def list_registries(
+        self, tenant_id: str, *, cluster_id: str | None = None
+    ) -> list[dict[str, Any]]:
         rows = self._store.list(_NS_REGISTRIES, tenant_id=tenant_id)
         out: list[dict[str, Any]] = []
         for r in rows:
@@ -785,12 +849,24 @@ class ContainerRegistryManager:
             raise KeyError(f"Registry '{registry_id}' not found")
         probe: dict[str, Any] | None = None
         if str(rec.get("provider") or "") == "in_cluster":
-            spec = rec.get("in_cluster_spec") if isinstance(rec.get("in_cluster_spec"), dict) else {}
-            if spec and bool(spec.get("provisioned_live")) and (self._k8s_executor is not None or cluster_registry is not None):
+            spec = (
+                rec.get("in_cluster_spec") if isinstance(rec.get("in_cluster_spec"), dict) else {}
+            )
+            if (
+                spec
+                and bool(spec.get("provisioned_live"))
+                and (self._k8s_executor is not None or cluster_registry is not None)
+            ):
                 cid = str(spec.get("cluster_id") or "in-cluster-local")
                 ns = str(spec.get("namespace") or "gpu-platform-registry")
-                svc_mf = (spec.get("manifests") or {}).get("service") if isinstance(spec.get("manifests"), dict) else {}
-                svc_name = str(((svc_mf or {}).get("metadata") or {}).get("name") or f"gp-reg-{rec['name']}")
+                svc_mf = (
+                    (spec.get("manifests") or {}).get("service")
+                    if isinstance(spec.get("manifests"), dict)
+                    else {}
+                )
+                svc_name = str(
+                    ((svc_mf or {}).get("metadata") or {}).get("name") or f"gp-reg-{rec['name']}"
+                )
                 t0 = time.perf_counter()
                 try:
                     sc, _body = self._call_cluster_k8s(
@@ -912,7 +988,9 @@ class ContainerRegistryManager:
             self._store.put(_NS_REGISTRIES, registry_id, rec, tenant_id=tenant_id)
         return entry
 
-    def allowed_image_prefixes(self, tenant_id: str, *, cluster_id: str | None = None) -> tuple[str, ...]:
+    def allowed_image_prefixes(
+        self, tenant_id: str, *, cluster_id: str | None = None
+    ) -> tuple[str, ...]:
         """Return dynamic image allowlist merging default system registries + tenant registered registries."""
         env_reg = os.environ.get("GPU_PLATFORM_ALLOWED_REGISTRIES", "").strip()
         base = (
@@ -941,7 +1019,9 @@ class ContainerRegistryManager:
     ) -> dict[str, Any]:
         """Evaluate image policy against dynamic tenant registries and return matching K8s `imagePullSecrets`."""
         allowed = self.allowed_image_prefixes(tenant_id, cluster_id=cluster_id)
-        policy = evaluate_image_policy(image, allowed_registries=allowed, require_digest=require_digest)
+        policy = evaluate_image_policy(
+            image, allowed_registries=allowed, require_digest=require_digest
+        )
         pull_secrets: list[dict[str, str]] = []
         matched_reg_ids: list[str] = []
         ref = image.strip()
@@ -1054,7 +1134,9 @@ def register_container_registry_routes(
             )
             return JSONResponse(res)
         except (ValueError, RuntimeError) as exc:
-            return JSONResponse({"ok": False, "status": "InvalidInput", "error": str(exc)}, status_code=422)
+            return JSONResponse(
+                {"ok": False, "status": "InvalidInput", "error": str(exc)}, status_code=422
+            )
 
     @app.post("/api/v1/registries", include_in_schema=False)
     async def register_registry_route(
@@ -1125,7 +1207,11 @@ def register_container_registry_routes(
             reg = getattr(app.state, "cluster_registry", None)
             cid = str(body.get("cluster_id") or "").strip()
             if not cid or cid.lower() == "auto":
-                d_cls = reg.get_default_cluster(tid) if (reg is not None and hasattr(reg, "get_default_cluster")) else None
+                d_cls = (
+                    reg.get_default_cluster(tid)
+                    if (reg is not None and hasattr(reg, "get_default_cluster"))
+                    else None
+                )
                 cid = str(d_cls["id"]) if (d_cls and d_cls.get("id")) else "in-cluster-local"
             rec = mgr.provision_in_cluster_registry(
                 tenant_id=tid,
@@ -1196,9 +1282,13 @@ def register_container_registry_routes(
                 )
             )
         except KeyError as exc:
-            return JSONResponse({"error": {"code": "NotFound", "message": str(exc)}}, status_code=404)
+            return JSONResponse(
+                {"error": {"code": "NotFound", "message": str(exc)}}, status_code=404
+            )
         except (ValueError, RuntimeError) as exc:
-            return JSONResponse({"error": {"code": "ProbeError", "message": str(exc)}}, status_code=422)
+            return JSONResponse(
+                {"error": {"code": "ProbeError", "message": str(exc)}}, status_code=422
+            )
 
     @app.post("/api/v1/registries/{registry_id}/sync-secret", include_in_schema=False)
     async def sync_registry_secret_route(
@@ -1217,7 +1307,11 @@ def register_container_registry_routes(
             reg = getattr(app.state, "cluster_registry", None)
             cid = str(body.get("cluster_id") or "").strip()
             if not cid or cid.lower() == "auto":
-                d_cls = reg.get_default_cluster(tid) if (reg is not None and hasattr(reg, "get_default_cluster")) else None
+                d_cls = (
+                    reg.get_default_cluster(tid)
+                    if (reg is not None and hasattr(reg, "get_default_cluster"))
+                    else None
+                )
                 cid = str(d_cls["id"]) if (d_cls and d_cls.get("id")) else "in-cluster-local"
             res = mgr.sync_pull_secret_to_cluster(
                 tenant_id=tid,
@@ -1228,9 +1322,13 @@ def register_container_registry_routes(
             )
             return JSONResponse(res)
         except KeyError as exc:
-            return JSONResponse({"error": {"code": "NotFound", "message": str(exc)}}, status_code=404)
+            return JSONResponse(
+                {"error": {"code": "NotFound", "message": str(exc)}}, status_code=404
+            )
         except (ValueError, RuntimeError) as exc:
-            return JSONResponse({"error": {"code": "SyncError", "message": str(exc)}}, status_code=422)
+            return JSONResponse(
+                {"error": {"code": "SyncError", "message": str(exc)}}, status_code=422
+            )
 
     @app.delete("/api/v1/registries/{registry_id}", include_in_schema=False)
     def delete_registry_route(

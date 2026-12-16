@@ -53,7 +53,9 @@ def test_v435_adoption_grants_and_admin_ops_full_suite(h) -> None:
 
     root = _repo_root()
     assert (root / "docker-compose.yml").is_file()
-    assert "GPU_PLATFORM_RELEASE_VERSION" in (root / "docker-compose.yml").read_text(encoding="utf-8")
+    assert "GPU_PLATFORM_RELEASE_VERSION" in (root / "docker-compose.yml").read_text(
+        encoding="utf-8"
+    )
     assert (root / "install.sh").is_file()
     assert "Kube GPU Cloud" in (root / "README.md").read_text(encoding="utf-8")
 
@@ -118,7 +120,12 @@ def test_v435_adoption_grants_and_admin_ops_full_suite(h) -> None:
         },
     )
     assert r_def.status_code == 200, r_def.text
-    assert client.get("/api/v1/equipment-logs/defaults", headers=alice_hdr).json()["default_grant_code"] == "IITP-2026-LLM"
+    assert (
+        client.get("/api/v1/equipment-logs/defaults", headers=alice_hdr).json()[
+            "default_grant_code"
+        ]
+        == "IITP-2026-LLM"
+    )
 
     # Register Research Grant (Package 2) so our job & workspace link cleanly
     r_grant = client.post(
@@ -221,11 +228,14 @@ def test_v435_adoption_grants_and_admin_ops_full_suite(h) -> None:
     assert r_up.json()["path"] == "configs/train.yaml"
 
     # Path traversal blocked (400), non-owner blocked (403)
-    assert client.post(
-        f"/api/v1/volumes/{vol_id}/files",
-        headers=alice_hdr,
-        json={"path": "../../etc/passwd", "content": "nope"},
-    ).status_code == 400
+    assert (
+        client.post(
+            f"/api/v1/volumes/{vol_id}/files",
+            headers=alice_hdr,
+            json={"path": "../../etc/passwd", "content": "nope"},
+        ).status_code
+        == 400
+    )
     assert client.get(f"/api/v1/volumes/{vol_id}/files", headers=bob_hdr).status_code == 403
 
     r_ls = client.get(f"/api/v1/volumes/{vol_id}/files", headers=alice_hdr)
@@ -234,9 +244,12 @@ def test_v435_adoption_grants_and_admin_ops_full_suite(h) -> None:
         f"/api/v1/volumes/{vol_id}/files?path=configs/train.yaml&download=true", headers=alice_hdr
     )
     assert r_dl.status_code == 200 and b"lr: 2e-5" in r_dl.content
-    assert client.delete(
-        f"/api/v1/volumes/{vol_id}/files?path=configs/train.yaml", headers=alice_hdr
-    ).status_code == 200
+    assert (
+        client.delete(
+            f"/api/v1/volumes/{vol_id}/files?path=configs/train.yaml", headers=alice_hdr
+        ).status_code
+        == 200
+    )
 
     # 1D. Multi-Run Experiment Loss Curve Comparison
     for jid, losses in ((j1_id, [2.4, 1.5, 0.9]), (j2_id, [2.6, 1.8, 1.1])):
@@ -387,7 +400,12 @@ def test_v435_adoption_grants_and_admin_ops_full_suite(h) -> None:
     r_zp = client.put(
         "/api/v1/ops/zombie-reaper/policy",
         headers=admin_hdr,
-        json={"warn_idle_minutes": 30, "reclaim_idle_minutes": 60, "sm_threshold_pct": 5.0, "exempt_tags": ["keep-alive"]},
+        json={
+            "warn_idle_minutes": 30,
+            "reclaim_idle_minutes": 60,
+            "sm_threshold_pct": 5.0,
+            "exempt_tags": ["keep-alive"],
+        },
     )
     assert r_zp.status_code == 200
 
@@ -397,9 +415,33 @@ def test_v435_adoption_grants_and_admin_ops_full_suite(h) -> None:
         json={
             "dry_run": False,
             "idle_observations": [
-                {"kind": "job", "ref_id": "job-warn-1", "owner": "alice", "gpus": 1, "idle_minutes": 40, "sm_util_pct": 1.0, "tags": []},
-                {"kind": "job", "ref_id": j2_id, "owner": "alice", "gpus": 2, "idle_minutes": 75, "sm_util_pct": 0.5, "tags": []},
-                {"kind": "job", "ref_id": "job-exempt-1", "owner": "bob", "gpus": 1, "idle_minutes": 95, "sm_util_pct": 0.0, "tags": ["keep-alive"]},
+                {
+                    "kind": "job",
+                    "ref_id": "job-warn-1",
+                    "owner": "alice",
+                    "gpus": 1,
+                    "idle_minutes": 40,
+                    "sm_util_pct": 1.0,
+                    "tags": [],
+                },
+                {
+                    "kind": "job",
+                    "ref_id": j2_id,
+                    "owner": "alice",
+                    "gpus": 2,
+                    "idle_minutes": 75,
+                    "sm_util_pct": 0.5,
+                    "tags": [],
+                },
+                {
+                    "kind": "job",
+                    "ref_id": "job-exempt-1",
+                    "owner": "bob",
+                    "gpus": 1,
+                    "idle_minutes": 95,
+                    "sm_util_pct": 0.0,
+                    "tags": ["keep-alive"],
+                },
             ],
         },
     )
@@ -413,7 +455,11 @@ def test_v435_adoption_grants_and_admin_ops_full_suite(h) -> None:
 
     # ── MCP Streamable HTTP Tools Coverage ──────────────────────────────
     def _mcp(method: str, params: dict, hdr: dict) -> dict:
-        resp = client.post("/mcp", headers=hdr, json={"jsonrpc": "2.0", "id": 1, "method": method, "params": params})
+        resp = client.post(
+            "/mcp",
+            headers=hdr,
+            json={"jsonrpc": "2.0", "id": 1, "method": method, "params": params},
+        )
         assert resp.status_code == 200, resp.text
         return resp.json()["result"]
 

@@ -1,4 +1,5 @@
 """v4.25.0 Tests: APEX v4 Mixed CPU+GPU Anti-Stranding Co-Scheduler & 5-Axis Cluster Efficiency Scorecard."""
+
 from __future__ import annotations
 
 import json
@@ -101,17 +102,23 @@ def test_v425_two_tier_gpu_node_spillover_respects_dataloader_cap_and_reserve() 
         },
     ]
     # 16-core non-preemptible CPU would leave 34c < 40c reserve -> blocked!
-    nd_nonp, _, _ = select_mixed_cpu_node({"cpus": 16, "memory_gib": 32.0, "preemptible": False}, nodes)
+    nd_nonp, _, _ = select_mixed_cpu_node(
+        {"cpus": 16, "memory_gib": 32.0, "preemptible": False}, nodes
+    )
     assert nd_nonp is None
 
     # 16-core preemptible CPU: used_after = 78+16 = 94/128 = 73.4% <= 84% -> ALLOWED as reclaimable spillover!
-    nd_p, spilled, reason = select_mixed_cpu_node({"cpus": 16, "memory_gib": 32.0, "preemptible": True}, nodes)
+    nd_p, spilled, reason = select_mixed_cpu_node(
+        {"cpus": 16, "memory_gib": 32.0, "preemptible": True}, nodes
+    )
     assert nd_p is not None and nd_p["node"] == "blackwell"
     assert spilled is True
     assert reason == "reclaimable_gpu_spillover"
 
     # 36-core preemptible CPU: used_after = 78+36 = 114/128 = 89.1% > 84% DataLoader cap -> BLOCKED!
-    nd_over, _, _ = select_mixed_cpu_node({"cpus": 36, "memory_gib": 32.0, "preemptible": True}, nodes)
+    nd_over, _, _ = select_mixed_cpu_node(
+        {"cpus": 36, "memory_gib": 32.0, "preemptible": True}, nodes
+    )
     assert nd_over is None
 
 
@@ -286,7 +293,9 @@ def test_v425_end_to_end_mixed_dispatch_reclaim_scorecard_and_mcp_gpus_zero(h) -
 
     # 4) FastAPI + MCP live endpoint checks: version 4.25.0, gpus=0 via MCP, efficiency scorecard REST
     init_platform_extensions(h.dsn)
-    app = create_app(h.service, h.db.run, "test-secret-v425-mixed-cpu-gpu-32chars!", profile="local")
+    app = create_app(
+        h.service, h.db.run, "test-secret-v425-mixed-cpu-gpu-32chars!", profile="local"
+    )
     client = TestClient(app)
     assert client.get("/version").json()["version"] == "4.36.0"
     assert "Mixed CPU+GPU" in client.get("/ui").text

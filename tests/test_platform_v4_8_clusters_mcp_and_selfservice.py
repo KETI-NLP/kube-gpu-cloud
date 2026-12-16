@@ -143,7 +143,10 @@ def test_cluster_registry_kubeconfig_test_register_list_delete_no_secret_leak(h,
     assert any(c["id"] == cid and c["role"] == "Kubeconfig" for c in mon_cls)
 
     # 4) Every registered cluster can be deleted cleanly (no synthetic undeletable built-in)
-    assert client.delete(f"/api/v1/clusters/{BUILTIN_CLUSTER_ID}", headers=admin_hdr).status_code == 404
+    assert (
+        client.delete(f"/api/v1/clusters/{BUILTIN_CLUSTER_ID}", headers=admin_hdr).status_code
+        == 404
+    )
     assert client.delete(f"/api/v1/clusters/{cid}", headers=admin_hdr).status_code == 200
 
 
@@ -209,7 +212,9 @@ def test_self_service_user_api_keys_with_anti_privilege_escalation(h):
     # Researcher sees and can revoke their own key
     my_keys = client.get("/api/v1/api-keys", headers=alice_hdr).json()["items"]
     assert any(k["id"] == alice_key_id for k in my_keys)
-    assert client.post(f"/api/v1/api-keys/{alice_key_id}/revoke", headers=alice_hdr).status_code == 200
+    assert (
+        client.post(f"/api/v1/api-keys/{alice_key_id}/revoke", headers=alice_hdr).status_code == 200
+    )
 
 
 def test_remote_streamable_http_mcp_endpoint_and_ui_markers(h):

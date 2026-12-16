@@ -65,7 +65,10 @@ MCP_TOOLS: list[dict[str, Any]] = [
         "inputSchema": {
             "type": "object",
             "properties": {
-                "cluster_id": {"type": "string", "description": "Optional registered cluster_id (blank = primary local cluster)"},
+                "cluster_id": {
+                    "type": "string",
+                    "description": "Optional registered cluster_id (blank = primary local cluster)",
+                },
             },
         },
     },
@@ -108,11 +111,25 @@ MCP_TOOLS: list[dict[str, Any]] = [
         "inputSchema": {
             "type": "object",
             "properties": {
-                "namespace": {"type": "string", "description": "Kubernetes namespace (e.g., 'default', 'gpu-operator')"},
+                "namespace": {
+                    "type": "string",
+                    "description": "Kubernetes namespace (e.g., 'default', 'gpu-operator')",
+                },
                 "pod_name": {"type": "string", "description": "Exact pod name"},
-                "tail_lines": {"type": "integer", "default": 120, "description": "Number of trailing log lines (1-1000)"},
-                "container": {"type": "string", "description": "Optional container name for multi-container pods"},
-                "previous": {"type": "boolean", "default": False, "description": "If true, fetch logs from previous terminated container"},
+                "tail_lines": {
+                    "type": "integer",
+                    "default": 120,
+                    "description": "Number of trailing log lines (1-1000)",
+                },
+                "container": {
+                    "type": "string",
+                    "description": "Optional container name for multi-container pods",
+                },
+                "previous": {
+                    "type": "boolean",
+                    "default": False,
+                    "description": "If true, fetch logs from previous terminated container",
+                },
                 "cluster_id": {"type": "string", "description": "Optional registered cluster_id"},
             },
             "required": ["namespace", "pod_name"],
@@ -139,14 +156,40 @@ MCP_TOOLS: list[dict[str, Any]] = [
                     "default": "inference",
                     "description": "training | finetuning_lora | inference | embedding | batch_vision",
                 },
-                "model_params_b": {"type": "number", "description": "Model size in billions of parameters (e.g., 7, 14, 32, 70)"},
-                "precision": {"type": "string", "default": "bf16", "description": "bf16 | fp16 | fp8 | int4 | fp32"},
-                "required_vram_gib": {"type": "number", "description": "Optional explicit VRAM requirement in GiB"},
-                "required_storage_gib": {"type": "number", "description": "Optional explicit disk/dataset/checkpoint storage in GiB"},
-                "required_gpus": {"type": "integer", "description": "Optional explicit minimum GPU count (hard floor)"},
-                "estimated_minutes": {"type": "number", "description": "Optional expected runtime in minutes (used by apex_throughput_flow to weigh time saved vs flagship opportunity cost)"},
-                "expected_sm_util_pct": {"type": "number", "description": "Optional expected GPU SM utilization % (e.g. 25 for embedding/IO-bound, 88 for LLM training; used by APEX v3 Amdahl right-sizing & MPS co-location)"},
-                "max_acceptable_slowdown_pct": {"type": "number", "default": 25.0, "description": "Max slowdown % tolerated when downshifting low-util IO jobs under apex_throughput_flow"},
+                "model_params_b": {
+                    "type": "number",
+                    "description": "Model size in billions of parameters (e.g., 7, 14, 32, 70)",
+                },
+                "precision": {
+                    "type": "string",
+                    "default": "bf16",
+                    "description": "bf16 | fp16 | fp8 | int4 | fp32",
+                },
+                "required_vram_gib": {
+                    "type": "number",
+                    "description": "Optional explicit VRAM requirement in GiB",
+                },
+                "required_storage_gib": {
+                    "type": "number",
+                    "description": "Optional explicit disk/dataset/checkpoint storage in GiB",
+                },
+                "required_gpus": {
+                    "type": "integer",
+                    "description": "Optional explicit minimum GPU count (hard floor)",
+                },
+                "estimated_minutes": {
+                    "type": "number",
+                    "description": "Optional expected runtime in minutes (used by apex_throughput_flow to weigh time saved vs flagship opportunity cost)",
+                },
+                "expected_sm_util_pct": {
+                    "type": "number",
+                    "description": "Optional expected GPU SM utilization % (e.g. 25 for embedding/IO-bound, 88 for LLM training; used by APEX v3 Amdahl right-sizing & MPS co-location)",
+                },
+                "max_acceptable_slowdown_pct": {
+                    "type": "number",
+                    "default": 25.0,
+                    "description": "Max slowdown % tolerated when downshifting low-util IO jobs under apex_throughput_flow",
+                },
                 "objective": {
                     "type": "string",
                     "default": "apex_throughput_flow",
@@ -167,29 +210,64 @@ MCP_TOOLS: list[dict[str, Any]] = [
         "inputSchema": {
             "type": "object",
             "properties": {
-                "workload_name": {"type": "string", "default": "agent-job", "description": "Human-readable workload label"},
-                "cluster_id": {"type": "string", "default": "auto", "description": "Target cluster ID or 'auto' to pick the optimal permitted healthy cluster (subject to per-cluster RBAC)."},
+                "workload_name": {
+                    "type": "string",
+                    "default": "agent-job",
+                    "description": "Human-readable workload label",
+                },
+                "cluster_id": {
+                    "type": "string",
+                    "default": "auto",
+                    "description": "Target cluster ID or 'auto' to pick the optimal permitted healthy cluster (subject to per-cluster RBAC).",
+                },
                 "workload_type": {
                     "type": "string",
                     "default": "inference",
                     "description": "training | finetuning_lora | inference | embedding | batch_vision",
                 },
-                "model_params_b": {"type": "number", "description": "Model size in billions of parameters"},
+                "model_params_b": {
+                    "type": "number",
+                    "description": "Model size in billions of parameters",
+                },
                 "precision": {"type": "string", "default": "bf16"},
                 "required_vram_gib": {"type": "number"},
                 "required_storage_gib": {"type": "number"},
-                "required_gpus": {"type": "integer", "description": "Optional explicit minimum GPU count (hard floor)"},
-                "estimated_minutes": {"type": "number", "description": "Optional expected runtime in minutes (used by apex_throughput_flow to weigh time saved vs flagship opportunity cost)"},
-                "expected_sm_util_pct": {"type": "number", "description": "Optional expected GPU SM utilization % (e.g. 25 for embedding/IO-bound, 88 for LLM training; used by APEX v3 Amdahl right-sizing & MPS co-location)"},
-                "max_acceptable_slowdown_pct": {"type": "number", "default": 25.0, "description": "Max slowdown % tolerated when downshifting low-util IO jobs under apex_throughput_flow"},
+                "required_gpus": {
+                    "type": "integer",
+                    "description": "Optional explicit minimum GPU count (hard floor)",
+                },
+                "estimated_minutes": {
+                    "type": "number",
+                    "description": "Optional expected runtime in minutes (used by apex_throughput_flow to weigh time saved vs flagship opportunity cost)",
+                },
+                "expected_sm_util_pct": {
+                    "type": "number",
+                    "description": "Optional expected GPU SM utilization % (e.g. 25 for embedding/IO-bound, 88 for LLM training; used by APEX v3 Amdahl right-sizing & MPS co-location)",
+                },
+                "max_acceptable_slowdown_pct": {
+                    "type": "number",
+                    "default": 25.0,
+                    "description": "Max slowdown % tolerated when downshifting low-util IO jobs under apex_throughput_flow",
+                },
                 "objective": {
                     "type": "string",
                     "default": "apex_throughput_flow",
                     "description": "apex_throughput_flow (default, SOTA optimal) | max_performance | min_cost | min_fragmentation (aliases: apex, sota, max_perf, green, pack_mig)",
                 },
-                "auto_submit": {"type": "boolean", "default": False, "description": "If true, also submit a quick-run job on the claimed GPU"},
-                "required_node_tags": {"type": "array", "items": {"type": "string"}, "description": "Optional custom node tags required on the target server (e.g. ['dgx-bench', 'itube-tracked'])"},
-                "equipment_log": {"type": "object", "description": "Equipment usage log fields required if target node has require_equipment_log=true (call gpu_list_equipment_log_templates to inspect schema & dropdown options)"},
+                "auto_submit": {
+                    "type": "boolean",
+                    "default": False,
+                    "description": "If true, also submit a quick-run job on the claimed GPU",
+                },
+                "required_node_tags": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Optional custom node tags required on the target server (e.g. ['dgx-bench', 'itube-tracked'])",
+                },
+                "equipment_log": {
+                    "type": "object",
+                    "description": "Equipment usage log fields required if target node has require_equipment_log=true (call gpu_list_equipment_log_templates to inspect schema & dropdown options)",
+                },
             },
         },
     },
@@ -202,7 +280,10 @@ MCP_TOOLS: list[dict[str, Any]] = [
         "inputSchema": {
             "type": "object",
             "properties": {
-                "allocation_id": {"type": "string", "description": "The allocation.id returned by gpu_smart_allocate_gpu"},
+                "allocation_id": {
+                    "type": "string",
+                    "description": "The allocation.id returned by gpu_smart_allocate_gpu",
+                },
             },
             "required": ["allocation_id"],
         },
@@ -218,11 +299,30 @@ MCP_TOOLS: list[dict[str, Any]] = [
             "type": "object",
             "properties": {
                 "name": {"type": "string", "description": "Job name"},
-                "cluster_id": {"type": "string", "description": "Optional target cluster ID (defaults to tenant default cluster). Subject to per-cluster RBAC."},
-                "gpus": {"type": "integer", "default": 1, "description": "Number of GPUs (>= 1 for GPU job, 0 for CPU-only job with anti-stranding co-scheduling)"},
-                "cpus": {"type": "integer", "default": 4, "description": "Requested host CPU cores"},
-                "memory_gib": {"type": "number", "default": 32.0, "description": "Requested host RAM in GiB"},
-                "storage_gib": {"type": "number", "default": 0.0, "description": "Optional Tier-1 ephemeral scratch NVMe storage (GiB) reserved on the host node"},
+                "cluster_id": {
+                    "type": "string",
+                    "description": "Optional target cluster ID (defaults to tenant default cluster). Subject to per-cluster RBAC.",
+                },
+                "gpus": {
+                    "type": "integer",
+                    "default": 1,
+                    "description": "Number of GPUs (>= 1 for GPU job, 0 for CPU-only job with anti-stranding co-scheduling)",
+                },
+                "cpus": {
+                    "type": "integer",
+                    "default": 4,
+                    "description": "Requested host CPU cores",
+                },
+                "memory_gib": {
+                    "type": "number",
+                    "default": 32.0,
+                    "description": "Requested host RAM in GiB",
+                },
+                "storage_gib": {
+                    "type": "number",
+                    "default": 0.0,
+                    "description": "Optional Tier-1 ephemeral scratch NVMe storage (GiB) reserved on the host node",
+                },
                 "volume_mounts": {
                     "type": "array",
                     "items": {"type": "string"},
@@ -232,19 +332,58 @@ MCP_TOOLS: list[dict[str, Any]] = [
                     "type": "string",
                     "description": "Optional container image URI (validated against dynamic tenant registered registries; auto-attaches imagePullSecrets)",
                 },
-                "gpu_sku": {"type": "string", "default": "NVIDIA-GB10", "description": "Preferred GPU SKU (auto-set to CPU-ONLY when gpus=0)"},
-                "priority_tier": {"type": "string", "default": "normal", "description": "emergency | high | normal | spot (aliases: urgent -> high, preemptible -> spot)"},
-                "git_repo": {"type": "string", "description": "Optional Git repository URL to auto-clone via initContainer into /workspace"},
-                "git_branch": {"type": "string", "default": "main", "description": "Git branch to checkout when git_repo is set"},
-                "mount_shared_cache": {"type": "boolean", "default": True, "description": "Mount shared pip/HuggingFace cache volume at /root/.cache"},
-                "grant_code": {"type": "string", "description": "Optional Research Grant / Project code (과제번호, e.g. IITP-2026-001) for grant reporting"},
+                "gpu_sku": {
+                    "type": "string",
+                    "default": "NVIDIA-GB10",
+                    "description": "Preferred GPU SKU (auto-set to CPU-ONLY when gpus=0)",
+                },
+                "priority_tier": {
+                    "type": "string",
+                    "default": "normal",
+                    "description": "emergency | high | normal | spot (aliases: urgent -> high, preemptible -> spot)",
+                },
+                "git_repo": {
+                    "type": "string",
+                    "description": "Optional Git repository URL to auto-clone via initContainer into /workspace",
+                },
+                "git_branch": {
+                    "type": "string",
+                    "default": "main",
+                    "description": "Git branch to checkout when git_repo is set",
+                },
+                "mount_shared_cache": {
+                    "type": "boolean",
+                    "default": True,
+                    "description": "Mount shared pip/HuggingFace cache volume at /root/.cache",
+                },
+                "grant_code": {
+                    "type": "string",
+                    "description": "Optional Research Grant / Project code (과제번호, e.g. IITP-2026-001) for grant reporting",
+                },
                 "estimated_minutes": {"type": "number", "default": 60},
-                "expected_sm_util_pct": {"type": "number", "description": "Optional expected GPU SM utilization % for APEX v4 scheduling & MPS co-location"},
-                "max_acceptable_slowdown_pct": {"type": "number", "default": 25.0, "description": "Max acceptable slowdown % on lower-tier GPU"},
+                "expected_sm_util_pct": {
+                    "type": "number",
+                    "description": "Optional expected GPU SM utilization % for APEX v4 scheduling & MPS co-location",
+                },
+                "max_acceptable_slowdown_pct": {
+                    "type": "number",
+                    "default": 25.0,
+                    "description": "Max acceptable slowdown % on lower-tier GPU",
+                },
                 "team_id": {"type": "string", "default": "default"},
-                "required_node_tags": {"type": "array", "items": {"type": "string"}, "description": "Optional custom node tags to pin execution to tagged servers (e.g. ['benchmark', 'v100-lab'])"},
-                "target_node": {"type": "string", "description": "Optional explicit node name hint"},
-                "equipment_log": {"type": "object", "description": "Required when target node/equipment requires an equipment usage log (장비일지); auto-finalizes end_date & usage_hours on job completion"},
+                "required_node_tags": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Optional custom node tags to pin execution to tagged servers (e.g. ['benchmark', 'v100-lab'])",
+                },
+                "target_node": {
+                    "type": "string",
+                    "description": "Optional explicit node name hint",
+                },
+                "equipment_log": {
+                    "type": "object",
+                    "description": "Required when target node/equipment requires an equipment usage log (장비일지); auto-finalizes end_date & usage_hours on job completion",
+                },
             },
             "required": ["name"],
         },
@@ -276,7 +415,9 @@ MCP_TOOLS: list[dict[str, Any]] = [
         "description": "List active or resolved cluster alerts (NodeNotReady, DiskPressure, XID, ECC, ThermalWarning, IdleGpuWaste).",
         "inputSchema": {
             "type": "object",
-            "properties": {"status": {"type": "string", "description": "Active | Acknowledged | Resolved"}},
+            "properties": {
+                "status": {"type": "string", "description": "Active | Acknowledged | Resolved"}
+            },
         },
     },
     {
@@ -284,7 +425,9 @@ MCP_TOOLS: list[dict[str, Any]] = [
         "description": "Ask the air-gapped natural-language GPU Copilot in Korean or English to inspect zombies, estimate cost, plan parallelism, or allocate GPUs.",
         "inputSchema": {
             "type": "object",
-            "properties": {"query": {"type": "string", "description": "Natural-language question in KO or EN"}},
+            "properties": {
+                "query": {"type": "string", "description": "Natural-language question in KO or EN"}
+            },
             "required": ["query"],
         },
     },
@@ -336,7 +479,10 @@ MCP_TOOLS: list[dict[str, Any]] = [
         "inputSchema": {
             "type": "object",
             "properties": {
-                "model_ref": {"type": "string", "description": "e.g. hf://Qwen/Qwen2.5-14B-Instruct"},
+                "model_ref": {
+                    "type": "string",
+                    "description": "e.g. hf://Qwen/Qwen2.5-14B-Instruct",
+                },
                 "gpu_sku": {"type": "string", "default": "NVIDIA-GB10"},
                 "max_context_len": {"type": "integer", "default": 8192},
             },
@@ -389,13 +535,19 @@ MCP_TOOLS: list[dict[str, Any]] = [
         "inputSchema": {
             "type": "object",
             "properties": {
-                "cluster_id": {"type": "string", "description": "Optional cluster ID to auto-populate live nodes"},
+                "cluster_id": {
+                    "type": "string",
+                    "description": "Optional cluster ID to auto-populate live nodes",
+                },
                 "cluster_nodes": {
                     "type": "array",
                     "items": {"type": "object"},
                     "description": "Optional list of {node, total_gpus} (defaults to live cluster fleet)",
                 },
-                "cluster_gpus": {"type": "integer", "description": "Optional shorthand total GPUs for synthetic simulation"},
+                "cluster_gpus": {
+                    "type": "integer",
+                    "description": "Optional shorthand total GPUs for synthetic simulation",
+                },
                 "algorithms": {"type": "array", "items": {"type": "string"}},
             },
         },
@@ -559,7 +711,10 @@ MCP_TOOLS: list[dict[str, Any]] = [
         "inputSchema": {
             "type": "object",
             "properties": {
-                "cluster_id": {"type": "string", "description": "Optional cluster filter (returns cluster volumes + multi-cluster S3/NFS volumes)"},
+                "cluster_id": {
+                    "type": "string",
+                    "description": "Optional cluster filter (returns cluster volumes + multi-cluster S3/NFS volumes)",
+                },
             },
         },
     },
@@ -574,21 +729,51 @@ MCP_TOOLS: list[dict[str, Any]] = [
             "type": "object",
             "properties": {
                 "name": {"type": "string", "description": "Volume name (2-63 chars [a-z0-9_-])"},
-                "tier": {"type": "string", "default": "pvc_managed", "description": "pvc_managed | pvc_existing | object_s3 | nfs"},
-                "cluster_id": {"type": "string", "description": "Target registered cluster ID (defaults to default cluster, or 'all' for object_s3/nfs)"},
+                "tier": {
+                    "type": "string",
+                    "default": "pvc_managed",
+                    "description": "pvc_managed | pvc_existing | object_s3 | nfs",
+                },
+                "cluster_id": {
+                    "type": "string",
+                    "description": "Target registered cluster ID (defaults to default cluster, or 'all' for object_s3/nfs)",
+                },
                 "namespace": {"type": "string", "default": "default"},
                 "size_gib": {"type": "integer", "default": 100},
-                "access_mode": {"type": "string", "default": "RWX", "description": "RWX | RWO | ROX"},
+                "access_mode": {
+                    "type": "string",
+                    "default": "RWX",
+                    "description": "RWX | RWO | ROX",
+                },
                 "storage_class": {"type": "string", "default": "longhorn"},
                 "mount_path": {"type": "string", "default": "/mnt/shared"},
-                "existing_pvc_name": {"type": "string", "description": "Required when tier=pvc_existing"},
-                "bucket_uri": {"type": "string", "description": "Required when tier=object_s3 (e.g. s3://my-bucket/datasets)"},
+                "existing_pvc_name": {
+                    "type": "string",
+                    "description": "Required when tier=pvc_existing",
+                },
+                "bucket_uri": {
+                    "type": "string",
+                    "description": "Required when tier=object_s3 (e.g. s3://my-bucket/datasets)",
+                },
                 "endpoint_url": {"type": "string", "description": "Optional S3/MinIO endpoint URL"},
-                "secret_name": {"type": "string", "description": "Optional Secrets Vault credential name for S3/GCS"},
+                "secret_name": {
+                    "type": "string",
+                    "description": "Optional Secrets Vault credential name for S3/GCS",
+                },
                 "nfs_server": {"type": "string", "description": "Required when tier=nfs"},
-                "nfs_path": {"type": "string", "description": "Required when tier=nfs (absolute path)"},
-                "ttl_days": {"type": "integer", "description": "Optional auto-expiration TTL in days (auto-cleaned by background GC when not mounted by active jobs)"},
-                "provision_k8s": {"type": "boolean", "default": False, "description": "If true, immediately create/verify live K8s PVC on target cluster"},
+                "nfs_path": {
+                    "type": "string",
+                    "description": "Required when tier=nfs (absolute path)",
+                },
+                "ttl_days": {
+                    "type": "integer",
+                    "description": "Optional auto-expiration TTL in days (auto-cleaned by background GC when not mounted by active jobs)",
+                },
+                "provision_k8s": {
+                    "type": "boolean",
+                    "default": False,
+                    "description": "If true, immediately create/verify live K8s PVC on target cluster",
+                },
             },
             "required": ["name"],
         },
@@ -601,7 +786,11 @@ MCP_TOOLS: list[dict[str, Any]] = [
             "properties": {
                 "volume_id": {"type": "string", "description": "Volume ID to delete"},
                 "delete_k8s_pvc": {"type": "boolean", "default": False},
-                "force": {"type": "boolean", "default": False, "description": "Admin-only bypass for in-use active job guard"},
+                "force": {
+                    "type": "boolean",
+                    "default": False,
+                    "description": "Admin-only bypass for in-use active job guard",
+                },
             },
             "required": ["volume_id"],
         },
@@ -613,8 +802,15 @@ MCP_TOOLS: list[dict[str, Any]] = [
             "type": "object",
             "properties": {
                 "volume_id": {"type": "string", "description": "Volume ID to expand"},
-                "new_size_gib": {"type": "integer", "description": "Target expanded size in GiB (must be > current size)"},
-                "patch_k8s": {"type": "boolean", "default": True, "description": "If true, PATCH the live Kubernetes PVC spec.resources.requests.storage"},
+                "new_size_gib": {
+                    "type": "integer",
+                    "description": "Target expanded size in GiB (must be > current size)",
+                },
+                "patch_k8s": {
+                    "type": "boolean",
+                    "default": True,
+                    "description": "If true, PATCH the live Kubernetes PVC spec.resources.requests.storage",
+                },
             },
             "required": ["volume_id", "new_size_gib"],
         },
@@ -638,11 +834,31 @@ MCP_TOOLS: list[dict[str, Any]] = [
             "properties": {
                 "job_id": {"type": "string", "description": "Scheduler job ID"},
                 "namespace": {"type": "string", "default": "default"},
-                "launch": {"type": "boolean", "default": False, "description": "If true, invoke POST /launch-k8s instead of GET /k8s-manifest"},
-                "dry_run": {"type": "boolean", "default": True, "description": "When launch=true, defaults to dry_run=true (safe preview)"},
-                "gpu_allocation_mode": {"type": "string", "default": "auto", "description": "auto (auto-detects DRA v1 vs legacy nvidia.com/gpu) | dra | device_plugin"},
-                "dra_device_class": {"type": "string", "default": "gpu.nvidia.com", "description": "Kubernetes DRA v1 DeviceClass name (e.g. gpu.nvidia.com or mig.nvidia.com)"},
-                "command": {"type": "array", "items": {"type": "string"}, "description": "Optional container entrypoint command override"},
+                "launch": {
+                    "type": "boolean",
+                    "default": False,
+                    "description": "If true, invoke POST /launch-k8s instead of GET /k8s-manifest",
+                },
+                "dry_run": {
+                    "type": "boolean",
+                    "default": True,
+                    "description": "When launch=true, defaults to dry_run=true (safe preview)",
+                },
+                "gpu_allocation_mode": {
+                    "type": "string",
+                    "default": "auto",
+                    "description": "auto (auto-detects DRA v1 vs legacy nvidia.com/gpu) | dra | device_plugin",
+                },
+                "dra_device_class": {
+                    "type": "string",
+                    "default": "gpu.nvidia.com",
+                    "description": "Kubernetes DRA v1 DeviceClass name (e.g. gpu.nvidia.com or mig.nvidia.com)",
+                },
+                "command": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Optional container entrypoint command override",
+                },
             },
             "required": ["job_id"],
         },
@@ -655,8 +871,15 @@ MCP_TOOLS: list[dict[str, Any]] = [
             "properties": {
                 "volume_id": {"type": "string"},
                 "label": {"type": "string"},
-                "snapshot_class": {"type": "string", "description": "Optional VolumeSnapshotClass name (e.g. longhorn-snapclass)"},
-                "create_k8s_snapshot": {"type": "boolean", "default": False, "description": "If true, submit live CSI VolumeSnapshot to the cluster"},
+                "snapshot_class": {
+                    "type": "string",
+                    "description": "Optional VolumeSnapshotClass name (e.g. longhorn-snapclass)",
+                },
+                "create_k8s_snapshot": {
+                    "type": "boolean",
+                    "default": False,
+                    "description": "If true, submit live CSI VolumeSnapshot to the cluster",
+                },
             },
             "required": ["volume_id"],
         },
@@ -670,7 +893,10 @@ MCP_TOOLS: list[dict[str, Any]] = [
                 "volume_id": {"type": "string", "description": "Source volume ID"},
                 "snapshot_id": {"type": "string", "description": "Snapshot ID to restore from"},
                 "new_name": {"type": "string", "description": "Name for the newly restored volume"},
-                "size_gib": {"type": "integer", "description": "Optional target size (>= snapshot size)"},
+                "size_gib": {
+                    "type": "integer",
+                    "description": "Optional target size (>= snapshot size)",
+                },
                 "provision_k8s": {"type": "boolean", "default": False},
             },
             "required": ["volume_id", "snapshot_id", "new_name"],
@@ -707,8 +933,16 @@ MCP_TOOLS: list[dict[str, Any]] = [
         "inputSchema": {
             "type": "object",
             "properties": {
-                "days": {"type": "integer", "default": 14, "description": "Lookback window in days (1-90)"},
-                "scope": {"type": "string", "default": "me", "description": "me | team | all (admin only)"},
+                "days": {
+                    "type": "integer",
+                    "default": 14,
+                    "description": "Lookback window in days (1-90)",
+                },
+                "scope": {
+                    "type": "string",
+                    "default": "me",
+                    "description": "me | team | all (admin only)",
+                },
                 "cluster_id": {"type": "string", "description": "Optional cluster filter"},
             },
         },
@@ -732,10 +966,22 @@ MCP_TOOLS: list[dict[str, Any]] = [
         "inputSchema": {
             "type": "object",
             "properties": {
-                "name": {"type": "string", "description": "Registry name (e.g. prod-ecr, gcp-ml-gar, corp-harbor)"},
-                "provider": {"type": "string", "description": "aws_ecr | gcp_gar | dockerhub | ghcr | ngc | harbor | custom_oci"},
-                "endpoint": {"type": "string", "description": "Registry host (optional for dockerhub/ghcr/ngc/aws_ecr with account+region/gcp_gar with location)"},
-                "repository_prefix": {"type": "string", "description": "Optional repository namespace prefix"},
+                "name": {
+                    "type": "string",
+                    "description": "Registry name (e.g. prod-ecr, gcp-ml-gar, corp-harbor)",
+                },
+                "provider": {
+                    "type": "string",
+                    "description": "aws_ecr | gcp_gar | dockerhub | ghcr | ngc | harbor | custom_oci",
+                },
+                "endpoint": {
+                    "type": "string",
+                    "description": "Registry host (optional for dockerhub/ghcr/ngc/aws_ecr with account+region/gcp_gar with location)",
+                },
+                "repository_prefix": {
+                    "type": "string",
+                    "description": "Optional repository namespace prefix",
+                },
                 "username": {"type": "string"},
                 "password": {"type": "string"},
                 "token": {"type": "string"},
@@ -762,12 +1008,23 @@ MCP_TOOLS: list[dict[str, Any]] = [
                 "name": {"type": "string", "default": "local-oci"},
                 "cluster_id": {"type": "string", "description": "Target registered cluster ID"},
                 "namespace": {"type": "string", "default": "gpu-platform-registry"},
-                "engine": {"type": "string", "default": "registry2", "description": "registry2 | zot"},
+                "engine": {
+                    "type": "string",
+                    "default": "registry2",
+                    "description": "registry2 | zot",
+                },
                 "storage_class": {"type": "string", "default": "longhorn"},
                 "size_gib": {"type": "integer", "default": 200},
-                "service_type": {"type": "string", "default": "NodePort", "description": "NodePort | ClusterIP"},
+                "service_type": {
+                    "type": "string",
+                    "default": "NodePort",
+                    "description": "NodePort | ClusterIP",
+                },
                 "node_port": {"type": "integer", "default": 31550},
-                "pull_through_upstream": {"type": "string", "description": "Optional upstream URL (e.g. https://registry-1.docker.io) for Pull-Through Cache"},
+                "pull_through_upstream": {
+                    "type": "string",
+                    "description": "Optional upstream URL (e.g. https://registry-1.docker.io) for Pull-Through Cache",
+                },
                 "provision_k8s": {"type": "boolean", "default": False},
             },
             "required": ["name"],
@@ -852,17 +1109,30 @@ MCP_TOOLS: list[dict[str, Any]] = [
             "type": "object",
             "properties": {
                 "name": {"type": "string", "description": "Optional workspace name"},
-                "preset": {"type": "string", "default": "jupyterlab", "description": "jupyterlab | vscode | tensorboard"},
+                "preset": {
+                    "type": "string",
+                    "default": "jupyterlab",
+                    "description": "jupyterlab | vscode | tensorboard",
+                },
                 "gpus": {"type": "integer", "default": 1, "minimum": 0, "maximum": 8},
                 "cpus": {"type": "integer", "default": 4},
                 "ram_gib": {"type": "integer", "default": 16},
                 "idle_timeout_minutes": {"type": "integer", "default": 30},
                 "cluster_id": {"type": "string"},
-                "volume_name": {"type": "string", "description": "Optional managed PVC volume name to mount"},
-                "git_repo": {"type": "string", "description": "Optional Git repo URL auto-cloned via initContainer into /workspace"},
+                "volume_name": {
+                    "type": "string",
+                    "description": "Optional managed PVC volume name to mount",
+                },
+                "git_repo": {
+                    "type": "string",
+                    "description": "Optional Git repo URL auto-cloned via initContainer into /workspace",
+                },
                 "git_branch": {"type": "string", "default": "main"},
                 "mount_shared_cache": {"type": "boolean", "default": True},
-                "grant_code": {"type": "string", "description": "Optional Research Grant / Project code (과제번호)"},
+                "grant_code": {
+                    "type": "string",
+                    "description": "Optional Research Grant / Project code (과제번호)",
+                },
                 "dry_run": {"type": "boolean", "default": True},
             },
         },
@@ -877,8 +1147,15 @@ MCP_TOOLS: list[dict[str, Any]] = [
             "type": "object",
             "properties": {
                 "job_id": {"type": "string"},
-                "points": {"type": "array", "items": {"type": "object"}, "description": "Optional structured points to ingest"},
-                "log_text": {"type": "string", "description": "Optional raw training stdout/stderr to auto-parse loss metrics"},
+                "points": {
+                    "type": "array",
+                    "items": {"type": "object"},
+                    "description": "Optional structured points to ingest",
+                },
+                "log_text": {
+                    "type": "string",
+                    "description": "Optional raw training stdout/stderr to auto-parse loss metrics",
+                },
             },
             "required": ["job_id"],
         },
@@ -892,7 +1169,11 @@ MCP_TOOLS: list[dict[str, Any]] = [
                 "gpus": {"type": "integer", "default": 1},
                 "gpu_sku": {"type": "string", "default": "NVIDIA-H100-80GB"},
                 "estimated_minutes": {"type": "integer", "default": 60},
-                "priority_tier": {"type": "string", "default": "normal", "description": "normal | urgent | preemptible | emergency"},
+                "priority_tier": {
+                    "type": "string",
+                    "default": "normal",
+                    "description": "normal | urgent | preemptible | emergency",
+                },
                 "cluster_id": {"type": "string"},
             },
         },
@@ -920,7 +1201,10 @@ MCP_TOOLS: list[dict[str, Any]] = [
                 "equipment_number": {"type": "string"},
                 "equipment_type": {"type": "string", "description": "주장비 | 부장비"},
                 "require_equipment_log": {"type": "boolean"},
-                "log_template_id": {"type": "string", "description": "tpl-itube-v1 | tpl-basic-lab | custom template ID"},
+                "log_template_id": {
+                    "type": "string",
+                    "description": "tpl-itube-v1 | tpl-basic-lab | custom template ID",
+                },
                 "sync_k8s_labels": {"type": "boolean", "default": False},
             },
             "required": ["cluster_id", "node_name"],
@@ -955,8 +1239,15 @@ MCP_TOOLS: list[dict[str, Any]] = [
                 "cluster_id": {"type": "string"},
                 "node_name": {"type": "string"},
                 "job_id": {"type": "string"},
-                "status": {"type": "string", "default": "Completed", "description": "InProgress | Completed"},
-                "values": {"type": "object", "description": "Template field values (e.g. usage_purpose, usage_type, disclosure, detail_content, start_date, end_date, usage_hours)"},
+                "status": {
+                    "type": "string",
+                    "default": "Completed",
+                    "description": "InProgress | Completed",
+                },
+                "values": {
+                    "type": "object",
+                    "description": "Template field values (e.g. usage_purpose, usage_type, disclosure, detail_content, start_date, end_date, usage_hours)",
+                },
             },
             "required": ["values"],
         },
@@ -968,7 +1259,10 @@ MCP_TOOLS: list[dict[str, Any]] = [
             "type": "object",
             "properties": {
                 "log_id": {"type": "string"},
-                "values": {"type": "object", "description": "Optional field updates (e.g. remarks, usage_hours, end_date, detail_content)"},
+                "values": {
+                    "type": "object",
+                    "description": "Optional field updates (e.g. remarks, usage_hours, end_date, detail_content)",
+                },
             },
             "required": ["log_id"],
         },
@@ -982,7 +1276,10 @@ MCP_TOOLS: list[dict[str, Any]] = [
                 "action": {"type": "string", "default": "get", "description": "get | save"},
                 "default_template_id": {"type": "string"},
                 "default_grant_code": {"type": "string"},
-                "values": {"type": "object", "description": "Default equipment log field values to persist"},
+                "values": {
+                    "type": "object",
+                    "description": "Default equipment log field values to persist",
+                },
             },
         },
     },
@@ -992,8 +1289,16 @@ MCP_TOOLS: list[dict[str, Any]] = [
         "inputSchema": {
             "type": "object",
             "properties": {
-                "job_ids": {"type": "array", "items": {"type": "string"}, "description": "List of job IDs to compare"},
-                "metric": {"type": "string", "default": "loss", "description": "loss | eval_loss | lr | accuracy"},
+                "job_ids": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "List of job IDs to compare",
+                },
+                "metric": {
+                    "type": "string",
+                    "default": "loss",
+                    "description": "loss | eval_loss | lr | accuracy",
+                },
             },
             "required": ["job_ids"],
         },
@@ -1005,9 +1310,19 @@ MCP_TOOLS: list[dict[str, Any]] = [
             "type": "object",
             "properties": {
                 "volume_id": {"type": "string"},
-                "action": {"type": "string", "default": "list", "description": "list | read | upload | delete"},
-                "path": {"type": "string", "description": "Relative path inside volume (e.g. configs/train.yaml)"},
-                "content": {"type": "string", "description": "UTF-8 file content for upload action"},
+                "action": {
+                    "type": "string",
+                    "default": "list",
+                    "description": "list | read | upload | delete",
+                },
+                "path": {
+                    "type": "string",
+                    "description": "Relative path inside volume (e.g. configs/train.yaml)",
+                },
+                "content": {
+                    "type": "string",
+                    "description": "UTF-8 file content for upload action",
+                },
             },
             "required": ["volume_id"],
         },
@@ -1091,7 +1406,11 @@ MCP_TOOLS: list[dict[str, Any]] = [
             "properties": {
                 "action": {"type": "string", "default": "list", "description": "list | create"},
                 "name": {"type": "string"},
-                "channel_type": {"type": "string", "default": "slack", "description": "slack | discord | webhook"},
+                "channel_type": {
+                    "type": "string",
+                    "default": "slack",
+                    "description": "slack | discord | webhook",
+                },
                 "webhook_url": {"type": "string"},
                 "events": {"type": "array", "items": {"type": "string"}},
             },
@@ -1104,11 +1423,23 @@ MCP_TOOLS: list[dict[str, Any]] = [
             "type": "object",
             "properties": {
                 "name": {"type": "string"},
-                "backend": {"type": "string", "default": "pytorchjob", "description": "pytorchjob | volcano | indexed_job"},
-                "framework": {"type": "string", "default": "torchrun_fsdp", "description": "torchrun_fsdp | deepspeed_zero3 | megatron_3d | grpo_rlhf"},
+                "backend": {
+                    "type": "string",
+                    "default": "pytorchjob",
+                    "description": "pytorchjob | volcano | indexed_job",
+                },
+                "framework": {
+                    "type": "string",
+                    "default": "torchrun_fsdp",
+                    "description": "torchrun_fsdp | deepspeed_zero3 | megatron_3d | grpo_rlhf",
+                },
                 "nnodes": {"type": "integer", "default": 2},
                 "gpus_per_node": {"type": "integer", "default": 4},
-                "interconnect": {"type": "string", "default": "ethernet", "description": "ethernet | infiniband | roce"},
+                "interconnect": {
+                    "type": "string",
+                    "default": "ethernet",
+                    "description": "ethernet | infiniband | roce",
+                },
                 "entrypoint": {"type": "string", "default": "train.py"},
                 "checkpoint_pvc": {"type": "string"},
                 "dry_run": {"type": "boolean", "default": True},
@@ -1178,7 +1509,10 @@ async def _dispatch_tool_in_process(
     headers = {"Authorization": authorization, "Accept": "application/json"}
     transport = httpx.ASGITransport(app=app)
     async with httpx.AsyncClient(transport=transport, base_url="http://in-process") as client:
-        async def _req(method: str, path: str, json_body: dict[str, Any] | None = None) -> tuple[Any, bool]:
+
+        async def _req(
+            method: str, path: str, json_body: dict[str, Any] | None = None
+        ) -> tuple[Any, bool]:
             r = await client.request(method, path, headers=headers, json=json_body)
             try:
                 data = r.json()
@@ -1189,13 +1523,25 @@ async def _dispatch_tool_in_process(
         if name == "gpu_list_clusters":
             return await _req("GET", "/api/v1/clusters")
         if name == "gpu_cluster_topology":
-            qs = f"?cluster_id={urllib.parse.quote(str(args['cluster_id']))}" if args.get("cluster_id") else ""
+            qs = (
+                f"?cluster_id={urllib.parse.quote(str(args['cluster_id']))}"
+                if args.get("cluster_id")
+                else ""
+            )
             return await _req("GET", f"/api/v1/cluster-monitor/topology{qs}")
         if name == "gpu_cluster_services":
-            qs = f"?cluster_id={urllib.parse.quote(str(args['cluster_id']))}" if args.get("cluster_id") else ""
+            qs = (
+                f"?cluster_id={urllib.parse.quote(str(args['cluster_id']))}"
+                if args.get("cluster_id")
+                else ""
+            )
             return await _req("GET", f"/api/v1/cluster-monitor/services{qs}")
         if name == "gpu_cluster_storage":
-            qs = f"?cluster_id={urllib.parse.quote(str(args['cluster_id']))}" if args.get("cluster_id") else ""
+            qs = (
+                f"?cluster_id={urllib.parse.quote(str(args['cluster_id']))}"
+                if args.get("cluster_id")
+                else ""
+            )
             return await _req("GET", f"/api/v1/cluster-monitor/storage{qs}")
         if name == "gpu_get_pod_logs":
             ns = urllib.parse.quote(str(args["namespace"]), safe="")
@@ -1290,7 +1636,11 @@ async def _dispatch_tool_in_process(
                 return await _req("GET", "/api/v1/ops/storage/stats")
             return await _req("POST", "/api/v1/ops/storage/gc", args)
         if name == "gpu_list_volumes":
-            qs = f"?cluster_id={urllib.parse.quote(str(args['cluster_id']))}" if args.get("cluster_id") else ""
+            qs = (
+                f"?cluster_id={urllib.parse.quote(str(args['cluster_id']))}"
+                if args.get("cluster_id")
+                else ""
+            )
             return await _req("GET", f"/api/v1/volumes{qs}")
         if name == "gpu_create_volume":
             return await _req("POST", "/api/v1/volumes", args)
@@ -1388,7 +1738,11 @@ async def _dispatch_tool_in_process(
                 qmap["cluster_id"] = str(args["cluster_id"])
             return await _req("GET", f"/api/v1/my/usage-summary?{urllib.parse.urlencode(qmap)}")
         if name == "gpu_list_registries":
-            qs = f"?cluster_id={urllib.parse.quote(str(args['cluster_id']))}" if args.get("cluster_id") else ""
+            qs = (
+                f"?cluster_id={urllib.parse.quote(str(args['cluster_id']))}"
+                if args.get("cluster_id")
+                else ""
+            )
             return await _req("GET", f"/api/v1/registries{qs}")
         if name == "gpu_register_registry":
             return await _req("POST", "/api/v1/registries", args)
@@ -1430,9 +1784,15 @@ async def _dispatch_tool_in_process(
             }
             if args.get("cluster_id"):
                 qmap_c["cluster_id"] = str(args["cluster_id"])
-            return await _req("GET", f"/api/v1/scheduler/estimate-cost?{urllib.parse.urlencode(qmap_c)}")
+            return await _req(
+                "GET", f"/api/v1/scheduler/estimate-cost?{urllib.parse.urlencode(qmap_c)}"
+            )
         if name == "gpu_list_node_tags":
-            qs_nt = f"?cluster_id={urllib.parse.quote(str(args['cluster_id']))}" if args.get("cluster_id") else ""
+            qs_nt = (
+                f"?cluster_id={urllib.parse.quote(str(args['cluster_id']))}"
+                if args.get("cluster_id")
+                else ""
+            )
             return await _req("GET", f"/api/v1/nodes/tags{qs_nt}")
         if name == "gpu_set_node_tags":
             cid_nt = urllib.parse.quote(str(args["cluster_id"]), safe="")
@@ -1452,7 +1812,11 @@ async def _dispatch_tool_in_process(
             return await _req("POST", "/api/v1/equipment-logs", args)
         if name == "gpu_finalize_equipment_log":
             lid = urllib.parse.quote(str(args["log_id"]), safe="")
-            return await _req("POST", f"/api/v1/equipment-logs/{lid}/finalize", {"values": args.get("values") or {}})
+            return await _req(
+                "POST",
+                f"/api/v1/equipment-logs/{lid}/finalize",
+                {"values": args.get("values") or {}},
+            )
         if name == "gpu_equipment_log_defaults":
             if str(args.get("action") or "get").lower() == "save":
                 return await _req("PUT", "/api/v1/equipment-logs/defaults", args)
@@ -1468,11 +1832,19 @@ async def _dispatch_tool_in_process(
             act = str(args.get("action") or "list").lower()
             fpath = str(args.get("path") or "")
             if act == "upload":
-                return await _req("POST", f"/api/v1/volumes/{vid}/files", {"path": fpath, "content": args.get("content") or ""})
+                return await _req(
+                    "POST",
+                    f"/api/v1/volumes/{vid}/files",
+                    {"path": fpath, "content": args.get("content") or ""},
+                )
             if act == "delete":
-                return await _req("DELETE", f"/api/v1/volumes/{vid}/files?path={urllib.parse.quote(fpath)}")
+                return await _req(
+                    "DELETE", f"/api/v1/volumes/{vid}/files?path={urllib.parse.quote(fpath)}"
+                )
             if act == "read" and fpath:
-                return await _req("GET", f"/api/v1/volumes/{vid}/files?path={urllib.parse.quote(fpath)}")
+                return await _req(
+                    "GET", f"/api/v1/volumes/{vid}/files?path={urllib.parse.quote(fpath)}"
+                )
             return await _req("GET", f"/api/v1/volumes/{vid}/files")
         if name == "gpu_list_grants":
             return await _req("GET", "/api/v1/grants")
@@ -1511,7 +1883,9 @@ async def _dispatch_tool_in_process(
         if name == "gpu_reconciler_status":
             return await _req("GET", "/api/v1/ops/reconciler/status")
         if name == "gpu_reconciler_tick":
-            return await _req("POST", "/api/v1/ops/reconciler/tick", {"dry_run": bool(args.get("dry_run", True))})
+            return await _req(
+                "POST", "/api/v1/ops/reconciler/tick", {"dry_run": bool(args.get("dry_run", True))}
+            )
         if name == "gpu_alert_channels":
             if str(args.get("action") or "list").lower() == "create":
                 return await _req("POST", "/api/v1/ops/alert-channels", args)
@@ -1650,7 +2024,11 @@ def register_mcp_http_routes(app, uow_factory, run, token_parser) -> None:
 
         if not isinstance(msg, dict):
             return JSONResponse(
-                {"jsonrpc": "2.0", "id": None, "error": {"code": -32600, "message": "Invalid Request"}},
+                {
+                    "jsonrpc": "2.0",
+                    "id": None,
+                    "error": {"code": -32600, "message": "Invalid Request"},
+                },
                 status_code=400,
             )
 
@@ -1689,7 +2067,11 @@ def register_mcp_http_routes(app, uow_factory, run, token_parser) -> None:
             if gr_mgr is not None:
                 mcp_cid = str(targs.get("cluster_id") or "").strip() or None
                 mcp_is_auto = (mcp_cid or "").lower() == "auto"
-                mcp_submit_tools = {"gpu_smart_allocate_gpu", "gpu_submit_scheduler_job", "gpu_k8s_apply_manifest"}
+                mcp_submit_tools = {
+                    "gpu_smart_allocate_gpu",
+                    "gpu_submit_scheduler_job",
+                    "gpu_k8s_apply_manifest",
+                }
                 mcp_c_action = "submit" if tname in mcp_submit_tools else "read"
                 # For cluster_id="auto" or smart allocator auto-routing, defer per-cluster RBAC to the allocator's eligible cluster filter
                 if mcp_is_auto:
@@ -1698,8 +2080,14 @@ def register_mcp_http_routes(app, uow_factory, run, token_parser) -> None:
                     eff_check_cid = mcp_cid
                 elif tname in mcp_submit_tools:
                     reg = getattr(app.state, "cluster_registry", None)
-                    d_cls = reg.get_default_cluster(tid) if (reg is not None and hasattr(reg, "get_default_cluster")) else None
-                    eff_check_cid = str(d_cls["id"]) if (d_cls and d_cls.get("id")) else "in-cluster-local"
+                    d_cls = (
+                        reg.get_default_cluster(tid)
+                        if (reg is not None and hasattr(reg, "get_default_cluster"))
+                        else None
+                    )
+                    eff_check_cid = (
+                        str(d_cls["id"]) if (d_cls and d_cls.get("id")) else "in-cluster-local"
+                    )
                 else:
                     eff_check_cid = None
                 ok_gr, viol = gr_mgr.check_action(
@@ -1718,7 +2106,12 @@ def register_mcp_http_routes(app, uow_factory, run, token_parser) -> None:
                             "id": req_id,
                             "result": {
                                 "content": [
-                                    {"type": "text", "text": json.dumps({"error": viol}, ensure_ascii=False, indent=2)}
+                                    {
+                                        "type": "text",
+                                        "text": json.dumps(
+                                            {"error": viol}, ensure_ascii=False, indent=2
+                                        ),
+                                    }
                                 ],
                                 "isError": True,
                             },
@@ -1732,7 +2125,10 @@ def register_mcp_http_routes(app, uow_factory, run, token_parser) -> None:
                         "id": req_id,
                         "result": {
                             "content": [
-                                {"type": "text", "text": json.dumps(data, ensure_ascii=False, indent=2)}
+                                {
+                                    "type": "text",
+                                    "text": json.dumps(data, ensure_ascii=False, indent=2),
+                                }
                             ],
                             "isError": is_err,
                         },
@@ -1762,7 +2158,11 @@ def register_mcp_http_routes(app, uow_factory, run, token_parser) -> None:
                         "id": req_id,
                         "result": {
                             "contents": [
-                                {"uri": uri, "mimeType": "text/plain", "text": MCP_AGENT_INSTRUCTIONS}
+                                {
+                                    "uri": uri,
+                                    "mimeType": "text/plain",
+                                    "text": MCP_AGENT_INSTRUCTIONS,
+                                }
                             ]
                         },
                     }

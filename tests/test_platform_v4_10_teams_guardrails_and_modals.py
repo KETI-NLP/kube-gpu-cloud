@@ -129,7 +129,12 @@ def test_v410_teams_guardrails_live_enforcement_and_modal_ui(h):
     bad_urg = client.post(
         "/api/v1/scheduler/jobs",
         headers=kim_mcp_hdr,
-        json={"name": "urg-job", "gpus": 1, "gpu_sku": "NVIDIA-TITAN-RTX", "priority_tier": "urgent"},
+        json={
+            "name": "urg-job",
+            "gpus": 1,
+            "gpu_sku": "NVIDIA-TITAN-RTX",
+            "priority_tier": "urgent",
+        },
     )
     assert bad_urg.status_code == 403
     assert bad_urg.json()["error"]["rule"] == "allow_urgent_expedite"
@@ -151,7 +156,10 @@ def test_v410_teams_guardrails_live_enforcement_and_modal_ui(h):
             "jsonrpc": "2.0",
             "id": 10,
             "method": "tools/call",
-            "params": {"name": "gpu_k8s_apply_manifest", "arguments": {"manifest": {"kind": "Pod"}}},
+            "params": {
+                "name": "gpu_k8s_apply_manifest",
+                "arguments": {"manifest": {"kind": "Pod"}},
+            },
         },
     )
     assert bad_mcp.status_code == 200
@@ -162,7 +170,12 @@ def test_v410_teams_guardrails_live_enforcement_and_modal_ui(h):
     ok_job = client.post(
         "/api/v1/scheduler/jobs",
         headers=kim_mcp_hdr,
-        json={"name": "good-job", "gpus": 1, "gpu_sku": "NVIDIA-TITAN-RTX", "priority_tier": "normal"},
+        json={
+            "name": "good-job",
+            "gpus": 1,
+            "gpu_sku": "NVIDIA-TITAN-RTX",
+            "priority_tier": "normal",
+        },
     )
     assert ok_job.status_code == 201
 

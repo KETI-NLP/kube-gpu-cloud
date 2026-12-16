@@ -388,7 +388,9 @@ def estimate_workload_requirements(
                 else max(10.0, req_vram * (2.5 if wtype == "training" else 1.2)),
                 1,
             ),
-            "required_cpu_cores": float(required_cpu_cores) if required_cpu_cores is not None else None,
+            "required_cpu_cores": float(required_cpu_cores)
+            if required_cpu_cores is not None
+            else None,
             "required_ram_gib": float(required_ram_gib) if required_ram_gib is not None else None,
             "bandwidth_intensity": "compute_bound" if wtype == "training" else "memory_bound",
             "recommended_gpus": req_gpus,
@@ -683,7 +685,11 @@ def _score_candidate(
     elif "rightsize_efficiency" in weights:
         breakdown["rightsize_efficiency"] = 70.0
     total = sum(breakdown[k] * weights[k] for k in weights)
-    if gpu_count == 1 and not is_mig and objective in {"apex_throughput_flow", "min_fragmentation", "min_cost"}:
+    if (
+        gpu_count == 1
+        and not is_mig
+        and objective in {"apex_throughput_flow", "min_fragmentation", "min_cost"}
+    ):
         total = min(100.0, total + 5.0)
     if fp8_emulated:
         total = max(5.0, total - 28.0)
@@ -815,7 +821,9 @@ class SmartGpuAllocatorManager:
             raw_state = cluster_monitor_manager.get_raw_state(tenant_id, cluster_id=norm_cid)
             raw_nodes = list(raw_state.get("nodes") or [])
             inventory_source = (
-                "live_cluster_monitor" if norm_cid == "in-cluster-local" else f"cluster_snapshot:{norm_cid}"
+                "live_cluster_monitor"
+                if norm_cid == "in-cluster-local"
+                else f"cluster_snapshot:{norm_cid}"
             )
             if (
                 not raw_nodes
@@ -837,8 +845,14 @@ class SmartGpuAllocatorManager:
             inventory_source = "empty"
 
         # Overlay authoritative persisted Active allocations (GPUs + ephemeral storage!) so concurrent calls NEVER double-book!
-        claimed_slots = {} if override_nodes is not None else self._active_claimed_slots(tenant_id, norm_cid)
-        reserved_storage = {} if override_nodes is not None else self._active_reserved_storage_by_node(tenant_id, norm_cid)
+        claimed_slots = (
+            {} if override_nodes is not None else self._active_claimed_slots(tenant_id, norm_cid)
+        )
+        reserved_storage = (
+            {}
+            if override_nodes is not None
+            else self._active_reserved_storage_by_node(tenant_id, norm_cid)
+        )
         if claimed_slots or reserved_storage:
             merged_nodes: list[dict[str, Any]] = []
             for raw_n in raw_nodes:
@@ -861,7 +875,9 @@ class SmartGpuAllocatorManager:
                     slot_rec = claimed_slots.get((n_name, g_idx))
                     if slot_rec is not None:
                         g_copy["allocated"] = True
-                        g_copy["pod_name"] = g_copy.get("pod_name") or str(slot_rec.get("pod_name") or "")
+                        g_copy["pod_name"] = g_copy.get("pod_name") or str(
+                            slot_rec.get("pod_name") or ""
+                        )
                         g_copy["owner"] = g_copy.get("owner") or str(slot_rec.get("owner") or "")
                     g_copies.append(g_copy)
                 n_copy["gpus"] = g_copies
@@ -1045,16 +1061,23 @@ class SmartGpuAllocatorManager:
                 continue
 
             # Resolve this node's canonical intra-node topology matrix (observed nvidia-smi topo -m or DRA PCIe/NUMA)
-            node_topo_matrix = (
-                node.get("observed_topo_matrix")
-                or (node.get("intra_topology") or {}).get("topo_matrix")
-            )
+            node_topo_matrix = node.get("observed_topo_matrix") or (
+                node.get("intra_topology") or {}
+            ).get("topo_matrix")
             node_topo_src = (
                 "nvidia_smi_topo"
                 if node.get("observed_topo_matrix")
-                else str((node.get("intra_topology") or {}).get("discovery_source") or (
-                    "k8s_dra_pcie_numa" if any(x.get("pcie_root") or x.get("numa_node") is not None for x in healthy_free_on_node) else "sku_heuristic"
-                ))
+                else str(
+                    (node.get("intra_topology") or {}).get("discovery_source")
+                    or (
+                        "k8s_dra_pcie_numa"
+                        if any(
+                            x.get("pcie_root") or x.get("numa_node") is not None
+                            for x in healthy_free_on_node
+                        )
+                        else "sku_heuristic"
+                    )
+                )
             )
             node_ic_meta = node.get("interconnect") or {}
 
@@ -1065,7 +1088,9 @@ class SmartGpuAllocatorManager:
 
             for sku_name, sku_gpus in by_sku.items():
                 # Sort by descending VRAM (handling heterogeneous full+MIG nodes like blackwell!), then coolest first
-                sku_gpus.sort(key=lambda x: (-float(x["vram_gib"]), float(x["temp_c"]), int(x["gpu_index"])))
+                sku_gpus.sort(
+                    key=lambda x: (-float(x["vram_gib"]), float(x["temp_c"]), int(x["gpu_index"]))
+                )
                 spec = sku_gpus[0]["spec"]
                 per_gpu_vram = float(sku_gpus[0]["vram_gib"])
                 wants_fp8 = profile["precision"] in {"fp8", "int8", "int4", "awq", "gptq"}
@@ -1165,7 +1190,9 @@ class SmartGpuAllocatorManager:
                         needed_on_sku = idx_s
                         break
                 if needed_on_sku == 0:
-                    est_need = max(min_cnt, int(math.ceil(req_vram / max(1.0, per_gpu_vram * 0.94))))
+                    est_need = max(
+                        min_cnt, int(math.ceil(req_vram / max(1.0, per_gpu_vram * 0.94)))
+                    )
                     rejected.append(
                         {
                             "node": node_name,
@@ -1192,21 +1219,28 @@ class SmartGpuAllocatorManager:
                         if needed_on_sku == 1:
                             fit_singles = [x for x in sku_gpus if float(x["vram_gib"]) >= req_vram]
                             if fit_singles:
-                                fit_singles.sort(key=lambda x: (float(x["vram_gib"]), float(x["temp_c"]), int(x["gpu_index"])))
+                                fit_singles.sort(
+                                    key=lambda x: (
+                                        float(x["vram_gib"]),
+                                        float(x["temp_c"]),
+                                        int(x["gpu_index"]),
+                                    )
+                                )
                                 eligible_pool = [fit_singles[0]]
                         else:
                             eligible_pool = sku_gpus[:needed_on_sku]
                     chosen_list, gang_topo_score, gang_min_link = _select_topology_optimal_gang(
                         eligible_pool, needed_on_sku, node_topo_matrix
                     )
-                    gang_has_nvlink = (
-                        gang_min_link.startswith("NV") if needed_on_sku > 1 else True
-                    )
+                    gang_has_nvlink = gang_min_link.startswith("NV") if needed_on_sku > 1 else True
                     tot_vram = sum(float(x["vram_gib"]) for x in chosen_list)
                     if tot_vram >= req_vram:
                         avg_t = sum(float(x["temp_c"]) for x in chosen_list) / needed_on_sku
                         tot_cost = hourly_uc * needed_on_sku
-                        chosen_is_mig = needed_on_sku == 1 and float(chosen_list[0]["vram_gib"]) < float(spec["vram_gib"]) * 0.65
+                        chosen_is_mig = (
+                            needed_on_sku == 1
+                            and float(chosen_list[0]["vram_gib"]) < float(spec["vram_gib"]) * 0.65
+                        )
                         rs_full = compute_rightsize_efficiency(
                             workload_profile=wf_profile_key,
                             target_gpu_sku=sku_name,
@@ -1268,15 +1302,33 @@ class SmartGpuAllocatorManager:
                                 topology_evidence={
                                     "intra_link_code": gang_min_link,
                                     "discovery_source": node_topo_src,
-                                    "interconnect_protocol": str(node_ic_meta.get("protocol") or "Ethernet (Unprobed)"),
-                                    "link_speed_gbps": float(node_ic_meta.get("link_speed_gbps", 0.0) or 0.0),
+                                    "interconnect_protocol": str(
+                                        node_ic_meta.get("protocol") or "Ethernet (Unprobed)"
+                                    ),
+                                    "link_speed_gbps": float(
+                                        node_ic_meta.get("link_speed_gbps", 0.0) or 0.0
+                                    ),
                                     "rdma_enabled": bool(node_ic_meta.get("rdma_enabled", False)),
                                     "network_observed": bool(node_ic_meta.get("observed", False)),
                                     "required_storage_gib": req_storage,
-                                    "node_schedulable_storage_gib": round(node_sched_storage, 1) if has_storage_telemetry else None,
+                                    "node_schedulable_storage_gib": round(node_sched_storage, 1)
+                                    if has_storage_telemetry
+                                    else None,
                                     "disk_pressure": bool(node.get("disk_pressure", False)),
-                                    "pcie_roots": sorted({str(x.get("pcie_root")) for x in chosen_list if x.get("pcie_root")}),
-                                    "numa_nodes": sorted({int(x["numa_node"]) for x in chosen_list if x.get("numa_node") is not None}),
+                                    "pcie_roots": sorted(
+                                        {
+                                            str(x.get("pcie_root"))
+                                            for x in chosen_list
+                                            if x.get("pcie_root")
+                                        }
+                                    ),
+                                    "numa_nodes": sorted(
+                                        {
+                                            int(x["numa_node"])
+                                            for x in chosen_list
+                                            if x.get("numa_node") is not None
+                                        }
+                                    ),
                                     "fp8_emulated": fp8_emulated,
                                 },
                                 rightsize_analysis=rs_full,
@@ -1291,7 +1343,10 @@ class SmartGpuAllocatorManager:
             for sku_name, items in by_sku_all.items():
                 spec = items[0]["spec"]
                 per_gpu_vram = float(spec["vram_gib"])
-                needed = max(int(gpus or 1) if explicit_gpus else req_gpus, int(math.ceil(req_vram / max(1.0, per_gpu_vram * 0.94))))
+                needed = max(
+                    int(gpus or 1) if explicit_gpus else req_gpus,
+                    int(math.ceil(req_vram / max(1.0, per_gpu_vram * 0.94))),
+                )
                 if max_gpus_per_job is not None and needed > int(max_gpus_per_job):
                     continue
                 if needed <= len(items):
@@ -1345,7 +1400,9 @@ class SmartGpuAllocatorManager:
                             topology_evidence={
                                 "intra_link_code": "RDMA_FABRIC" if all_rdma else "ETH_FABRIC",
                                 "discovery_source": "inter_node_fabric",
-                                "interconnect_protocol": str(chosen_list[0].get("interconnect_protocol") or "Ethernet"),
+                                "interconnect_protocol": str(
+                                    chosen_list[0].get("interconnect_protocol") or "Ethernet"
+                                ),
                                 "link_speed_gbps": min_link_gbps,
                                 "rdma_enabled": all_rdma,
                                 "nodes_spanned": nodes_used,
@@ -1362,7 +1419,9 @@ class SmartGpuAllocatorManager:
         )
         best = candidates[0] if candidates else None
         if best is not None:
-            profile["recommended_gpus"] = max(int(profile.get("recommended_gpus", 1)), int(best["gpu_count"]))
+            profile["recommended_gpus"] = max(
+                int(profile.get("recommended_gpus", 1)), int(best["gpu_count"])
+            )
 
         if best is not None:
             mode_label = (
@@ -1370,16 +1429,16 @@ class SmartGpuAllocatorManager:
                 if best["mig_profile"]
                 else f"{best['gpu_count']}x {best['gpu_sku']}"
             )
+            raw_rs = best.get("rightsize_analysis")
+            rs_info: dict[str, Any] = raw_rs if isinstance(raw_rs, dict) else {}
             rs_note_ko = (
-                f" ({best['rightsize_analysis']['reason_ko']})"
-                if obj == "apex_throughput_flow"
-                and isinstance(best.get("rightsize_analysis"), dict)
+                f" ({rs_info['reason_ko']})"
+                if obj == "apex_throughput_flow" and rs_info.get("reason_ko")
                 else ""
             )
             rs_note_en = (
-                f" ({best['rightsize_analysis']['reason_en']})"
-                if obj == "apex_throughput_flow"
-                and isinstance(best.get("rightsize_analysis"), dict)
+                f" ({rs_info['reason_en']})"
+                if obj == "apex_throughput_flow" and rs_info.get("reason_en")
                 else ""
             )
             exp_ko = (
@@ -1537,7 +1596,9 @@ class SmartGpuAllocatorManager:
             "allocation_mode": best["allocation_mode"],
             "mig_profile": best["mig_profile"],
             "total_vram_gib": best["total_vram_gib"],
-            "required_storage_gib": round(float((result.get("workload_profile") or {}).get("required_storage_gib") or 0.0), 2),
+            "required_storage_gib": round(
+                float((result.get("workload_profile") or {}).get("required_storage_gib") or 0.0), 2
+            ),
             "score": best["score"],
             "score_breakdown": best["score_breakdown"],
             "estimated_hourly_microcredits": best["estimated_hourly_microcredits"],
@@ -1643,17 +1704,27 @@ class SmartGpuAllocatorManager:
                         nn_pre = str(n_pre.get("node", ""))
                         for idx_p, g_pre in enumerate(list(n_pre.get("gpus") or [])):
                             gi_pre = int(g_pre.get("gpu_index", idx_p))
-                            if not bool(g_pre.get("allocated", False)) and (nn_pre, gi_pre) not in claimed_pre:
+                            if (
+                                not bool(g_pre.get("allocated", False))
+                                and (nn_pre, gi_pre) not in claimed_pre
+                            ):
                                 if g_pre.get("gpu_sku"):
                                     fleet_skus_union.add(str(g_pre["gpu_sku"]))
-            match_kwargs_with_fleet = {**match_kwargs, "fleet_available_skus": sorted(fleet_skus_union)}
+            match_kwargs_with_fleet = {
+                **match_kwargs,
+                "fleet_available_skus": sorted(fleet_skus_union),
+            }
 
             for c_info in candidate_clusters:
                 cid = str(c_info.get("id") or "in-cluster-local")
                 c_status = str(c_info.get("status") or "Connected")
                 if c_status == "Unreachable":
                     rejected_clusters.append(
-                        {"cluster_id": cid, "name": c_info.get("name", cid), "reason": "cluster_unreachable"}
+                        {
+                            "cluster_id": cid,
+                            "name": c_info.get("name", cid),
+                            "reason": "cluster_unreachable",
+                        }
                     )
                     continue
                 res = self.match(
@@ -1665,7 +1736,11 @@ class SmartGpuAllocatorManager:
                 )
                 if res.get("cluster_unreachable"):
                     rejected_clusters.append(
-                        {"cluster_id": cid, "name": c_info.get("name", cid), "reason": "cluster_unreachable"}
+                        {
+                            "cluster_id": cid,
+                            "name": c_info.get("name", cid),
+                            "reason": "cluster_unreachable",
+                        }
                     )
                     continue
                 for r in res.get("rejected_candidates") or []:
@@ -1756,10 +1831,7 @@ class SmartGpuAllocatorManager:
             if cluster_monitor_manager is not None:
                 state = cluster_monitor_manager.get_raw_state(tenant_id, cluster_id=alloc_cid)
                 nodes = list(state.get("nodes") or [])
-                target_pairs = {
-                    (str(item["node"]), int(item["gpu_index"]))
-                    for item in placements
-                }
+                target_pairs = {(str(item["node"]), int(item["gpu_index"])) for item in placements}
                 pod_name = str(rec.get("pod_name", ""))
                 for n in nodes:
                     n_name = str(n.get("node", ""))
@@ -1807,11 +1879,7 @@ class SmartGpuAllocatorManager:
                 if cluster_id.strip() in {"in-cluster", "in-cluster-local", "kube-gpu-cloud"}
                 else cluster_id.strip()
             )
-            rows = [
-                r
-                for r in rows
-                if str(r.get("cluster_id") or "in-cluster-local") == norm
-            ]
+            rows = [r for r in rows if str(r.get("cluster_id") or "in-cluster-local") == norm]
         rows.sort(key=lambda r: str(r.get("created_at", "")), reverse=True)
         return rows
 
@@ -1933,7 +2001,9 @@ def register_smart_gpu_allocator_routes(
             "override_nodes": body.get("override_nodes"),
         }
 
-    def _resolve_allowed_nodes_by_tags(tid: str, cid: str | None, raw_tags: Any) -> tuple[list[str], set[str] | None]:
+    def _resolve_allowed_nodes_by_tags(
+        tid: str, cid: str | None, raw_tags: Any
+    ) -> tuple[list[str], set[str] | None]:
         if not raw_tags:
             return [], None
         ngm = getattr(app.state, "node_governance_manager", None)
@@ -1944,7 +2014,9 @@ def register_smart_gpu_allocator_routes(
         req_tags = normalize_node_tags(raw_tags)
         if not req_tags:
             return [], None
-        matched = ngm.matching_nodes_for_tags(tid, req_tags, cluster_id=cid if (cid and cid.lower() != "auto") else None)
+        matched = ngm.matching_nodes_for_tags(
+            tid, req_tags, cluster_id=cid if (cid and cid.lower() != "auto") else None
+        )
         return req_tags, matched
 
     def _default_cluster_id(tid: str) -> str:
@@ -2111,8 +2183,12 @@ def register_smart_gpu_allocator_routes(
         eff_max_gpus_per_job: int | None = None
         resolved_team = str(body.get("team") or body.get("team_id") or "").strip()
         if gr_mgr is not None:
-            req_gpus = body.get("gpus") if body.get("gpus") is not None else body.get("required_gpus")
-            pref_sku_val = str(body.get("preferred_sku") or body.get("preferred_gpu_sku") or "") or None
+            req_gpus = (
+                body.get("gpus") if body.get("gpus") is not None else body.get("required_gpus")
+            )
+            pref_sku_val = (
+                str(body.get("preferred_sku") or body.get("preferred_gpu_sku") or "") or None
+            )
             ok_gr, viol = gr_mgr.check_action(
                 tenant_id=tid,
                 owner_id=owner,
@@ -2148,7 +2224,9 @@ def register_smart_gpu_allocator_routes(
                     eff_max_gpus_per_job = int(eff_gr["guardrail"]["max_gpus_per_job"])
 
         req_tags, tag_allowed_nodes = _resolve_allowed_nodes_by_tags(
-            tid, None if is_auto else (raw_cid or _default_cluster_id(tid)), body.get("required_node_tags")
+            tid,
+            None if is_auto else (raw_cid or _default_cluster_id(tid)),
+            body.get("required_node_tags"),
         )
         if req_tags and tag_allowed_nodes is not None and not tag_allowed_nodes:
             return JSONResponse(
@@ -2163,7 +2241,9 @@ def register_smart_gpu_allocator_routes(
             )
 
         ngm = getattr(app.state, "node_governance_manager", None)
-        raw_eq_alloc = body.get("equipment_log") if isinstance(body.get("equipment_log"), dict) else None
+        raw_eq_alloc = (
+            body.get("equipment_log") if isinstance(body.get("equipment_log"), dict) else None
+        )
         eq_log_payload = (
             ngm.merge_with_user_defaults(
                 tenant_id=tid,
@@ -2176,7 +2256,9 @@ def register_smart_gpu_allocator_routes(
         )
         matched_log_policy: dict[str, Any] = {}
 
-        def _pre_claim_guardrail_check(best_cand: dict[str, Any], win_cid: str) -> dict[str, Any] | None:
+        def _pre_claim_guardrail_check(
+            best_cand: dict[str, Any], win_cid: str
+        ) -> dict[str, Any] | None:
             if ngm is not None:
                 cand_node = str(best_cand.get("node") or "")
                 pol = ngm.resolve_required_log_policy(
@@ -2189,8 +2271,12 @@ def register_smart_gpu_allocator_routes(
                     tpl = ngm.get_template(tid, str(pol.get("log_template_id") or "tpl-itube-v1"))
                     if tpl is not None:
                         if not eq_log_payload:
-                            return ngm.build_missing_log_error(pol, tpl, ["equipment_log is required before using this equipment"])
-                        errs = ngm.validate_log_values(template=tpl, values=eq_log_payload, stage="pre_start")
+                            return ngm.build_missing_log_error(
+                                pol, tpl, ["equipment_log is required before using this equipment"]
+                            )
+                        errs = ngm.validate_log_values(
+                            template=tpl, values=eq_log_payload, stage="pre_start"
+                        )
                         if errs:
                             return ngm.build_missing_log_error(pol, tpl, errs)
                         matched_log_policy["policy"] = pol
@@ -2314,17 +2400,23 @@ def register_smart_gpu_allocator_routes(
                     )
             if out.get("allocated") and ngm is not None and (matched_log_policy or eq_log_payload):
                 alloc_doc = out.get("allocation") or {}
-                tpl_id = (
-                    str((matched_log_policy.get("template") or {}).get("id") or "")
-                    or str((eq_log_payload or {}).get("template_id") or "tpl-itube-v1")
+                tpl_id = str((matched_log_policy.get("template") or {}).get("id") or "") or str(
+                    (eq_log_payload or {}).get("template_id") or "tpl-itube-v1"
                 )
                 elog = ngm.create_log(
                     tenant_id=tid,
                     owner=owner,
                     template_id=tpl_id,
                     values=eq_log_payload or {},
-                    cluster_id=str(matched_log_policy.get("cluster_id") or alloc_doc.get("cluster_id") or raw_cid or "in-cluster-local"),
-                    node_name=str(matched_log_policy.get("node_name") or alloc_doc.get("node") or ""),
+                    cluster_id=str(
+                        matched_log_policy.get("cluster_id")
+                        or alloc_doc.get("cluster_id")
+                        or raw_cid
+                        or "in-cluster-local"
+                    ),
+                    node_name=str(
+                        matched_log_policy.get("node_name") or alloc_doc.get("node") or ""
+                    ),
                     allocation_id=str(alloc_doc.get("id") or ""),
                     status="InProgress",
                     strict=bool(matched_log_policy),
@@ -2351,7 +2443,12 @@ def register_smart_gpu_allocator_routes(
         existing = mgr._store.get(_NS_SMART_ALLOCATIONS, allocation_id)
         if existing is None or str(existing.get("tenant_id")) != tid:
             return JSONResponse(
-                {"error": {"code": "NotFound", "message": f"Allocation '{allocation_id}' not found"}},
+                {
+                    "error": {
+                        "code": "NotFound",
+                        "message": f"Allocation '{allocation_id}' not found",
+                    }
+                },
                 status_code=404,
             )
         alloc_owner = str(existing.get("owner") or "")

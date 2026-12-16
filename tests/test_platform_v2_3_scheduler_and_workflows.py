@@ -29,12 +29,12 @@ def test_pluggable_algorithms_expedite_approval_gate_and_replay(h):
     client = TestClient(app)
     op_hdr = {"Authorization": f"Bearer {h.operator}"}
 
-    # Configure policy: sjf_fast_lane, monthly_expedite_quota=1, approval >= 8 GPUs
+    # Configure policy: apex_throughput_flow (Core 4 default), monthly_expedite_quota=1, approval >= 8 GPUs
     p = client.put(
         "/api/v1/scheduler/policy",
         headers=op_hdr,
         json={
-            "algorithm": "sjf_fast_lane",
+            "algorithm": "apex_throughput_flow",
             "placement_strategy": "bin_pack",
             "monthly_expedite_quota": 1,
             "approval_gpu_threshold": 8,
@@ -43,9 +43,9 @@ def test_pluggable_algorithms_expedite_approval_gate_and_replay(h):
         },
     )
     assert p.status_code == 200, p.text
-    assert p.json()["algorithm"] == "sjf_fast_lane"
+    assert p.json()["algorithm"] == "apex_throughput_flow"
 
-    # Submit a long 4-GPU training job and a 15-minute 1-GPU debug job -> debug job jumps ahead via Fast-Lane!
+    # Submit a long 4-GPU training job and a 15-minute 1-GPU debug job -> debug job jumps ahead via APEX SRPT!
     j_long = client.post(
         "/api/v1/scheduler/jobs",
         headers=op_hdr,
@@ -72,7 +72,7 @@ def test_pluggable_algorithms_expedite_approval_gate_and_replay(h):
 
     q = client.get("/api/v1/scheduler/queue", headers=op_hdr).json()["queue"]
     assert q[0]["job_id"] == j_debug["id"]
-    assert q[0]["score_breakdown"]["fast_lane_qualified"] is True
+    assert q[0]["score"] > q[1]["score"]
 
     # Expedite j_long -> jumps to #1! Second expedite for same team hits 429 ExpediteQuotaExceeded
     exp = client.post(

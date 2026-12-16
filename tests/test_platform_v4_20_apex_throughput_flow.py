@@ -46,7 +46,12 @@ def test_v420_apex_bipartite_comparative_advantage_matching() -> None:
         },
     ]
     cluster_nodes = [
-        {"node": "blackwell", "total_gpus": 1, "free_gpus": 1, "gpu_sku": "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition"},
+        {
+            "node": "blackwell",
+            "total_gpus": 1,
+            "free_gpus": 1,
+            "gpu_sku": "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition",
+        },
         {"node": "workstation1", "total_gpus": 1, "free_gpus": 1, "gpu_sku": "NVIDIA-TITAN-RTX"},
     ]
 
@@ -104,7 +109,11 @@ def test_v420_apex_deadline_shield_and_lossless_downshift() -> None:
                 "node": "blackwell",
                 "ready": True,
                 "gpus": [
-                    {"gpu_index": 0, "gpu_sku": "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition", "vram_total_gib": 95.6}
+                    {
+                        "gpu_index": 0,
+                        "gpu_sku": "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition",
+                        "vram_total_gib": 95.6,
+                    }
                 ],
             }
         ],

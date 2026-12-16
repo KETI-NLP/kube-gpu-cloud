@@ -95,14 +95,24 @@ def test_v419_cross_cluster_allocator_rightsizing_local_vs_blackwell() -> None:
                 "node": "blackwell",
                 "ready": True,
                 "gpus": [
-                    {"gpu_index": 0, "gpu_sku": "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition", "vram_total_gib": 95.6},
-                    {"gpu_index": 1, "gpu_sku": "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition", "vram_total_gib": 95.6},
+                    {
+                        "gpu_index": 0,
+                        "gpu_sku": "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition",
+                        "vram_total_gib": 95.6,
+                    },
+                    {
+                        "gpu_index": 1,
+                        "gpu_sku": "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition",
+                        "vram_total_gib": 95.6,
+                    },
                 ],
             },
             {
                 "node": "dgx-v1",
                 "ready": True,
-                "gpus": [{"gpu_index": 0, "gpu_sku": "Tesla-V100-SXM2-32GB", "vram_total_gib": 32.0}],
+                "gpus": [
+                    {"gpu_index": 0, "gpu_sku": "Tesla-V100-SXM2-32GB", "vram_total_gib": 32.0}
+                ],
             },
         ],
         data_source="kubeconfig_remote_live",

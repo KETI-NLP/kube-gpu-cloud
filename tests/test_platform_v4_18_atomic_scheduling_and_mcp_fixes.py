@@ -1,4 +1,5 @@
 """v4.18.0 Regression Suite: Atomic Zero-Double-Booking Allocation, Auto-RBAC, Hard required_gpus, Storage/Budget/FP8/MIG & MCP Contract Alignment."""
+
 from __future__ import annotations
 
 import json
@@ -53,7 +54,14 @@ def test_v418_zero_double_booking_across_k8s_sync_and_concurrent_threads() -> No
                 "storage_total_gib": 500.0,
                 "storage_available_gib": 450.0,
                 "storage_schedulable_gib": 450.0,
-                "gpus": [{"gpu_index": 0, "gpu_sku": "NVIDIA-GB10", "vram_total_gib": 24.0, "allocated": False}],
+                "gpus": [
+                    {
+                        "gpu_index": 0,
+                        "gpu_sku": "NVIDIA-GB10",
+                        "vram_total_gib": 24.0,
+                        "allocated": False,
+                    }
+                ],
             },
             {
                 "node": "workstation1",
@@ -61,11 +69,23 @@ def test_v418_zero_double_booking_across_k8s_sync_and_concurrent_threads() -> No
                 "storage_total_gib": 500.0,
                 "storage_available_gib": 450.0,
                 "storage_schedulable_gib": 450.0,
-                "gpus": [{"gpu_index": 0, "gpu_sku": "NVIDIA-TITAN-RTX", "vram_total_gib": 24.0, "allocated": False}],
+                "gpus": [
+                    {
+                        "gpu_index": 0,
+                        "gpu_sku": "NVIDIA-TITAN-RTX",
+                        "vram_total_gib": 24.0,
+                        "allocated": False,
+                    }
+                ],
             },
         ]
 
-    cm.ingest_snapshot(tenant_id="t1", cluster_id="cls-local", nodes=_raw_2gpu_nodes(), data_source="kubeconfig_remote_live")
+    cm.ingest_snapshot(
+        tenant_id="t1",
+        cluster_id="cls-local",
+        nodes=_raw_2gpu_nodes(),
+        data_source="kubeconfig_remote_live",
+    )
 
     # 1) Claim GPU #1
     r1 = alloc.allocate(
@@ -81,7 +101,12 @@ def test_v418_zero_double_booking_across_k8s_sync_and_concurrent_threads() -> No
     slot1 = (r1["allocation"]["node"], r1["allocation"]["gpu_indices"][0])
 
     # 2) Simulate periodic remote K8s sync returning allocated=False (no physical pod yet)
-    cm.ingest_snapshot(tenant_id="t1", cluster_id="cls-local", nodes=_raw_2gpu_nodes(), data_source="kubeconfig_remote_live")
+    cm.ingest_snapshot(
+        tenant_id="t1",
+        cluster_id="cls-local",
+        nodes=_raw_2gpu_nodes(),
+        data_source="kubeconfig_remote_live",
+    )
 
     # Overview MUST still report allocated_gpus == 1, free_gpus == 1!
     ov = cm.overview("t1", cluster_id="cls-local")
@@ -112,12 +137,16 @@ def test_v418_zero_double_booking_across_k8s_sync_and_concurrent_threads() -> No
         t.join()
 
     winners = [r for r in results if r.get("allocated")]
-    assert len(winners) == 1, f"Expected exactly 1 winner for 1 remaining GPU, got {len(winners)}: {results}"
+    assert len(winners) == 1, (
+        f"Expected exactly 1 winner for 1 remaining GPU, got {len(winners)}: {results}"
+    )
     slot2 = (winners[0]["allocation"]["node"], winners[0]["allocation"]["gpu_indices"][0])
     assert slot2 != slot1, f"Double-booked same GPU {slot1}!"
 
     # 4) Release slot1 -> freed_live_gpus MUST be >= 1 AND overview MUST immediately reflect 1 freed GPU!
-    rel = alloc.release(tenant_id="t1", allocation_id=r1["allocation"]["id"], cluster_monitor_manager=cm)
+    rel = alloc.release(
+        tenant_id="t1", allocation_id=r1["allocation"]["id"], cluster_monitor_manager=cm
+    )
     assert rel["status"] == "Released"
     assert rel["freed_live_gpus"] >= 1
     ov_after = cm.overview("t1", cluster_id="cls-local")
@@ -143,12 +172,39 @@ def test_v418_hard_required_gpus_fp8_blackwell_and_storage_filter() -> None:
             "storage_available_gib": 6333.9,
             "storage_schedulable_gib": 6333.9,
             "gpus": [
-                {"gpu_index": 0, "gpu_sku": "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition", "vram_total_gib": 95.6},
-                {"gpu_index": 1, "gpu_sku": "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition", "vram_total_gib": 95.6},
-                {"gpu_index": 2, "gpu_sku": "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition", "vram_total_gib": 95.6},
-                {"gpu_index": 3, "gpu_sku": "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition", "vram_total_gib": 47.4, "mig_profile": "2g.48gb"},
-                {"gpu_index": 4, "gpu_sku": "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition", "vram_total_gib": 23.6, "mig_profile": "1g.24gb"},
-                {"gpu_index": 5, "gpu_sku": "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition", "vram_total_gib": 23.6, "mig_profile": "1g.24gb"},
+                {
+                    "gpu_index": 0,
+                    "gpu_sku": "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition",
+                    "vram_total_gib": 95.6,
+                },
+                {
+                    "gpu_index": 1,
+                    "gpu_sku": "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition",
+                    "vram_total_gib": 95.6,
+                },
+                {
+                    "gpu_index": 2,
+                    "gpu_sku": "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition",
+                    "vram_total_gib": 95.6,
+                },
+                {
+                    "gpu_index": 3,
+                    "gpu_sku": "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition",
+                    "vram_total_gib": 47.4,
+                    "mig_profile": "2g.48gb",
+                },
+                {
+                    "gpu_index": 4,
+                    "gpu_sku": "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition",
+                    "vram_total_gib": 23.6,
+                    "mig_profile": "1g.24gb",
+                },
+                {
+                    "gpu_index": 5,
+                    "gpu_sku": "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition",
+                    "vram_total_gib": 23.6,
+                    "mig_profile": "1g.24gb",
+                },
             ],
         },
         {
@@ -163,7 +219,9 @@ def test_v418_hard_required_gpus_fp8_blackwell_and_storage_filter() -> None:
             ],
         },
     ]
-    cm.ingest_snapshot(tenant_id="t1", cluster_id="cls-bw", nodes=nodes, data_source="kubeconfig_remote_live")
+    cm.ingest_snapshot(
+        tenant_id="t1", cluster_id="cls-bw", nodes=nodes, data_source="kubeconfig_remote_live"
+    )
 
     # 1) FP8 14B inference with alias objective="pack_mig" -> MUST pick 1x Blackwell (native FP8) over 2x V100!
     m_fp8 = alloc.match(
@@ -213,7 +271,9 @@ def test_v418_hard_required_gpus_fp8_blackwell_and_storage_filter() -> None:
         required_storage_gib=999999,
     )
     assert m_st["matched"] is False
-    assert all("insufficient_storage" in str(r.get("reason", "")) for r in m_st["rejected_candidates"])
+    assert all(
+        "insufficient_storage" in str(r.get("reason", "")) for r in m_st["rejected_candidates"]
+    )
 
 
 def test_v418_mcp_auto_rbac_budget_cap_defrag_simulate_and_calendar_read(h) -> None:
@@ -258,8 +318,16 @@ def test_v418_mcp_auto_rbac_budget_cap_defrag_simulate_and_calendar_read(h) -> N
                 "storage_available_gib": 5500.0,
                 "storage_schedulable_gib": 5500.0,
                 "gpus": [
-                    {"gpu_index": 0, "gpu_sku": "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition", "vram_total_gib": 95.6},
-                    {"gpu_index": 1, "gpu_sku": "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition", "vram_total_gib": 95.6},
+                    {
+                        "gpu_index": 0,
+                        "gpu_sku": "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition",
+                        "vram_total_gib": 95.6,
+                    },
+                    {
+                        "gpu_index": 1,
+                        "gpu_sku": "NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition",
+                        "vram_total_gib": 95.6,
+                    },
                 ],
             }
         ],
@@ -271,12 +339,22 @@ def test_v418_mcp_auto_rbac_budget_cap_defrag_simulate_and_calendar_read(h) -> N
     client.post(
         "/api/v1/teams/governance",
         headers=hdr_a,
-        json={"team_id": "edge-team", "display_name": "Edge", "monthly_budget_microcredits": 500000, "overage_policy": "warn_only"},
+        json={
+            "team_id": "edge-team",
+            "display_name": "Edge",
+            "monthly_budget_microcredits": 500000,
+            "overage_policy": "warn_only",
+        },
     )
     client.post(
         "/api/v1/teams/governance",
         headers=hdr_a,
-        json={"team_id": "tiny-cap", "display_name": "Tiny Cap", "monthly_budget_microcredits": 100, "overage_policy": "block"},
+        json={
+            "team_id": "tiny-cap",
+            "display_name": "Tiny Cap",
+            "monthly_budget_microcredits": 100,
+            "overage_policy": "block",
+        },
     )
     u_local = client.post(
         "/api/v1/users",
@@ -291,7 +369,9 @@ def test_v418_mcp_auto_rbac_budget_cap_defrag_simulate_and_calendar_read(h) -> N
         },
     )
     assert u_local.status_code == 201, u_local.text
-    c_jwt = client.post("/api/v1/auth/login", json={"username": "charlie", "password": "UserPass123!"}).json()["access_token"]
+    c_jwt = client.post(
+        "/api/v1/auth/login", json={"username": "charlie", "password": "UserPass123!"}
+    ).json()["access_token"]
     c_key = client.post(
         "/api/v1/api-keys",
         headers={"Authorization": f"Bearer {c_jwt}"},
@@ -303,7 +383,13 @@ def test_v418_mcp_auto_rbac_budget_cap_defrag_simulate_and_calendar_read(h) -> N
         client,
         c_key,
         "gpu_smart_allocate_gpu",
-        {"workload_name": "charlie-auto", "cluster_id": "auto", "workload_type": "embedding", "model_params_b": 1, "objective": "min_cost"},
+        {
+            "workload_name": "charlie-auto",
+            "cluster_id": "auto",
+            "workload_type": "embedding",
+            "model_params_b": 1,
+            "objective": "min_cost",
+        },
     )
     assert not is_err, d_auto
     assert d_auto["allocated"] is True
@@ -311,7 +397,9 @@ def test_v418_mcp_auto_rbac_budget_cap_defrag_simulate_and_calendar_read(h) -> N
     assert d_auto["allocation"]["team"] == "edge-team"
 
     # 2) P2-9: Read-only gpu_find_calendar_slots MUST work with monitoring:read (without calendar:book)!
-    is_err_cal, d_cal = _mcp(client, c_key, "gpu_find_calendar_slots", {"gpus": 2, "duration_hours": 2})
+    is_err_cal, d_cal = _mcp(
+        client, c_key, "gpu_find_calendar_slots", {"gpus": 2, "duration_hours": 2}
+    )
     assert not is_err_cal, d_cal
     assert "recommended_slots" in d_cal
 
@@ -338,7 +426,9 @@ def test_v418_mcp_auto_rbac_budget_cap_defrag_simulate_and_calendar_read(h) -> N
         },
     )
     assert u_cap.status_code == 201
-    g_jwt = client.post("/api/v1/auth/login", json={"username": "grace", "password": "UserPass123!"}).json()["access_token"]
+    g_jwt = client.post(
+        "/api/v1/auth/login", json={"username": "grace", "password": "UserPass123!"}
+    ).json()["access_token"]
     g_key = client.post(
         "/api/v1/api-keys",
         headers={"Authorization": f"Bearer {g_jwt}"},
@@ -348,7 +438,12 @@ def test_v418_mcp_auto_rbac_budget_cap_defrag_simulate_and_calendar_read(h) -> N
         client,
         g_key,
         "gpu_smart_allocate_gpu",
-        {"workload_name": "grace-over", "cluster_id": "cls-bw", "workload_type": "inference", "model_params_b": 3},
+        {
+            "workload_name": "grace-over",
+            "cluster_id": "cls-bw",
+            "workload_type": "inference",
+            "model_params_b": 3,
+        },
     )
     assert is_err_cap is True
     assert (d_cap.get("error") or {}).get("status_code") == 402
@@ -358,7 +453,12 @@ def test_v418_mcp_auto_rbac_budget_cap_defrag_simulate_and_calendar_read(h) -> N
         client,
         c_key,
         "gpu_submit_scheduler_job",
-        {"name": "charlie-spot", "cluster_id": "cls-local", "gpus": 1, "priority_tier": "preemptible"},
+        {
+            "name": "charlie-spot",
+            "cluster_id": "cls-local",
+            "gpus": 1,
+            "priority_tier": "preemptible",
+        },
     )
     assert not is_err_j, d_j
     assert d_j["priority_tier"] == "spot"

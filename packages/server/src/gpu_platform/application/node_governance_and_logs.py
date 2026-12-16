@@ -14,6 +14,7 @@ Features:
      to `Completed` (or allows manual finalization/amendment).
 4. Pure-Python Zero-Dependency `.xlsx` (OOXML) & `.csv` Export matching the 22-column i-Tube upload layout.
 """
+
 from __future__ import annotations
 
 import csv
@@ -46,12 +47,31 @@ ITUBE_OPTIONS: dict[str, list[str]] = {
     "usage_type": ["외부", "내부", "내부 타부서", "간접지원"],
     "industry": ["소재", "기계로봇", "바이오", "자동차운송", "전기전자", "조선해양", "디자인"],
     "item_by_industry": [
-        "세라믹", "금속", "화학", "섬유",
-        "공작기계", "일반산업기계", "건설기계", "금형", "로봇",
-        "바이오_의약", "의료기기",
-        "자동차_내연기관", "항공", "미래운송_드론_미래차", "전기차", "수소차", "자율차",
-        "전자소자부품_제품", "광_레이저", "반도체디스플레이", "이차전지_에너지", "디지털제조",
-        "조선", "해양", "디자인_",
+        "세라믹",
+        "금속",
+        "화학",
+        "섬유",
+        "공작기계",
+        "일반산업기계",
+        "건설기계",
+        "금형",
+        "로봇",
+        "바이오_의약",
+        "의료기기",
+        "자동차_내연기관",
+        "항공",
+        "미래운송_드론_미래차",
+        "전기차",
+        "수소차",
+        "자율차",
+        "전자소자부품_제품",
+        "광_레이저",
+        "반도체디스플레이",
+        "이차전지_에너지",
+        "디지털제조",
+        "조선",
+        "해양",
+        "디자인_",
     ],
     "disclosure": ["Y", "N"],
     "equipment_type": ["주장비", "부장비"],
@@ -95,28 +115,175 @@ BUILTIN_TEMPLATES: list[dict[str, Any]] = [
         "builtin": True,
         "format": "itube_22",
         "fields": [
-            {"key": "usage_purpose", "label": "사용목적", "type": "select", "required": True, "stage": "pre_start", "options": ITUBE_OPTIONS["usage_purpose"]},
-            {"key": "usage_type", "label": "활용유형", "type": "select", "required": True, "stage": "pre_start", "options": ITUBE_OPTIONS["usage_type"]},
-            {"key": "org_name", "label": "사용기관 기업명", "type": "text", "required": False, "stage": "pre_start", "hint": "외부/간접지원 시 필수, 내부 시 미입력"},
-            {"key": "biz_reg_no", "label": "사용기관 사업자등록번호", "type": "digits", "required": False, "stage": "pre_start", "hint": "숫자만 입력 (외부/간접지원 시 필수)"},
-            {"key": "internal_dept", "label": "내부부서명", "type": "text", "required": False, "stage": "pre_start", "hint": "내부 타부서 시 필수"},
-            {"key": "industry", "label": "업종", "type": "select", "required": False, "stage": "pre_start", "options": ITUBE_OPTIONS["industry"]},
-            {"key": "item", "label": "품목", "type": "text", "required": False, "stage": "pre_start"},
-            {"key": "sub_item", "label": "세부품목", "type": "text", "required": False, "stage": "pre_start"},
-            {"key": "product_name", "label": "제품명", "type": "text", "required": False, "stage": "pre_start"},
-            {"key": "sample_count", "label": "시료수/시험수", "type": "number", "required": False, "stage": "pre_start", "default": 1},
-            {"key": "disclosure", "label": "세부지원공개여부", "type": "select", "required": True, "stage": "pre_start", "options": ITUBE_OPTIONS["disclosure"], "default": "Y"},
-            {"key": "detail_content", "label": "세부지원내용", "type": "textarea", "required": True, "stage": "pre_start", "placeholder": "· 지원개요:\n· 인증/인정/시험법:\n· 지원내용:"},
-            {"key": "equipment_name", "label": "장비명", "type": "text", "required": False, "stage": "auto_node"},
-            {"key": "equipment_number", "label": "장비번호", "type": "text", "required": False, "stage": "auto_node"},
-            {"key": "equipment_type", "label": "장비구분", "type": "select", "required": False, "stage": "auto_node", "options": ITUBE_OPTIONS["equipment_type"], "default": "주장비"},
-            {"key": "start_date", "label": "사용시작일", "type": "date", "required": False, "stage": "auto_start"},
-            {"key": "end_date", "label": "사용종료일", "type": "date", "required": False, "stage": "auto_end"},
-            {"key": "include_holidays", "label": "휴무일자포함", "type": "select", "required": False, "stage": "pre_start", "options": ITUBE_OPTIONS["include_holidays"], "default": "N"},
-            {"key": "usage_hours", "label": "사용시간", "type": "number", "required": False, "stage": "auto_end"},
-            {"key": "usage_fee", "label": "사용료", "type": "number", "required": False, "stage": "auto_end", "default": 0},
-            {"key": "purpose_detail", "label": "사용목적(상세)", "type": "text", "required": False, "stage": "pre_start"},
-            {"key": "remarks", "label": "기타", "type": "text", "required": False, "stage": "post_end"},
+            {
+                "key": "usage_purpose",
+                "label": "사용목적",
+                "type": "select",
+                "required": True,
+                "stage": "pre_start",
+                "options": ITUBE_OPTIONS["usage_purpose"],
+            },
+            {
+                "key": "usage_type",
+                "label": "활용유형",
+                "type": "select",
+                "required": True,
+                "stage": "pre_start",
+                "options": ITUBE_OPTIONS["usage_type"],
+            },
+            {
+                "key": "org_name",
+                "label": "사용기관 기업명",
+                "type": "text",
+                "required": False,
+                "stage": "pre_start",
+                "hint": "외부/간접지원 시 필수, 내부 시 미입력",
+            },
+            {
+                "key": "biz_reg_no",
+                "label": "사용기관 사업자등록번호",
+                "type": "digits",
+                "required": False,
+                "stage": "pre_start",
+                "hint": "숫자만 입력 (외부/간접지원 시 필수)",
+            },
+            {
+                "key": "internal_dept",
+                "label": "내부부서명",
+                "type": "text",
+                "required": False,
+                "stage": "pre_start",
+                "hint": "내부 타부서 시 필수",
+            },
+            {
+                "key": "industry",
+                "label": "업종",
+                "type": "select",
+                "required": False,
+                "stage": "pre_start",
+                "options": ITUBE_OPTIONS["industry"],
+            },
+            {
+                "key": "item",
+                "label": "품목",
+                "type": "text",
+                "required": False,
+                "stage": "pre_start",
+            },
+            {
+                "key": "sub_item",
+                "label": "세부품목",
+                "type": "text",
+                "required": False,
+                "stage": "pre_start",
+            },
+            {
+                "key": "product_name",
+                "label": "제품명",
+                "type": "text",
+                "required": False,
+                "stage": "pre_start",
+            },
+            {
+                "key": "sample_count",
+                "label": "시료수/시험수",
+                "type": "number",
+                "required": False,
+                "stage": "pre_start",
+                "default": 1,
+            },
+            {
+                "key": "disclosure",
+                "label": "세부지원공개여부",
+                "type": "select",
+                "required": True,
+                "stage": "pre_start",
+                "options": ITUBE_OPTIONS["disclosure"],
+                "default": "Y",
+            },
+            {
+                "key": "detail_content",
+                "label": "세부지원내용",
+                "type": "textarea",
+                "required": True,
+                "stage": "pre_start",
+                "placeholder": "· 지원개요:\n· 인증/인정/시험법:\n· 지원내용:",
+            },
+            {
+                "key": "equipment_name",
+                "label": "장비명",
+                "type": "text",
+                "required": False,
+                "stage": "auto_node",
+            },
+            {
+                "key": "equipment_number",
+                "label": "장비번호",
+                "type": "text",
+                "required": False,
+                "stage": "auto_node",
+            },
+            {
+                "key": "equipment_type",
+                "label": "장비구분",
+                "type": "select",
+                "required": False,
+                "stage": "auto_node",
+                "options": ITUBE_OPTIONS["equipment_type"],
+                "default": "주장비",
+            },
+            {
+                "key": "start_date",
+                "label": "사용시작일",
+                "type": "date",
+                "required": False,
+                "stage": "auto_start",
+            },
+            {
+                "key": "end_date",
+                "label": "사용종료일",
+                "type": "date",
+                "required": False,
+                "stage": "auto_end",
+            },
+            {
+                "key": "include_holidays",
+                "label": "휴무일자포함",
+                "type": "select",
+                "required": False,
+                "stage": "pre_start",
+                "options": ITUBE_OPTIONS["include_holidays"],
+                "default": "N",
+            },
+            {
+                "key": "usage_hours",
+                "label": "사용시간",
+                "type": "number",
+                "required": False,
+                "stage": "auto_end",
+            },
+            {
+                "key": "usage_fee",
+                "label": "사용료",
+                "type": "number",
+                "required": False,
+                "stage": "auto_end",
+                "default": 0,
+            },
+            {
+                "key": "purpose_detail",
+                "label": "사용목적(상세)",
+                "type": "text",
+                "required": False,
+                "stage": "pre_start",
+            },
+            {
+                "key": "remarks",
+                "label": "기타",
+                "type": "text",
+                "required": False,
+                "stage": "post_end",
+            },
         ],
     },
     {
@@ -126,14 +293,63 @@ BUILTIN_TEMPLATES: list[dict[str, Any]] = [
         "builtin": True,
         "format": "generic",
         "fields": [
-            {"key": "usage_purpose", "label": "사용목적", "type": "select", "required": True, "stage": "pre_start", "options": ["학습", "추론", "벤치마크", "디버깅", "교육", "기타"]},
-            {"key": "experiment_name", "label": "실험 / 과제명", "type": "text", "required": True, "stage": "pre_start"},
-            {"key": "detail_content", "label": "세부 작업 내용", "type": "textarea", "required": True, "stage": "pre_start"},
-            {"key": "equipment_name", "label": "장비명", "type": "text", "required": False, "stage": "auto_node"},
-            {"key": "start_date", "label": "사용시작일", "type": "date", "required": False, "stage": "auto_start"},
-            {"key": "end_date", "label": "사용종료일", "type": "date", "required": False, "stage": "auto_end"},
-            {"key": "usage_hours", "label": "사용시간", "type": "number", "required": False, "stage": "auto_end"},
-            {"key": "remarks", "label": "비고", "type": "text", "required": False, "stage": "post_end"},
+            {
+                "key": "usage_purpose",
+                "label": "사용목적",
+                "type": "select",
+                "required": True,
+                "stage": "pre_start",
+                "options": ["학습", "추론", "벤치마크", "디버깅", "교육", "기타"],
+            },
+            {
+                "key": "experiment_name",
+                "label": "실험 / 과제명",
+                "type": "text",
+                "required": True,
+                "stage": "pre_start",
+            },
+            {
+                "key": "detail_content",
+                "label": "세부 작업 내용",
+                "type": "textarea",
+                "required": True,
+                "stage": "pre_start",
+            },
+            {
+                "key": "equipment_name",
+                "label": "장비명",
+                "type": "text",
+                "required": False,
+                "stage": "auto_node",
+            },
+            {
+                "key": "start_date",
+                "label": "사용시작일",
+                "type": "date",
+                "required": False,
+                "stage": "auto_start",
+            },
+            {
+                "key": "end_date",
+                "label": "사용종료일",
+                "type": "date",
+                "required": False,
+                "stage": "auto_end",
+            },
+            {
+                "key": "usage_hours",
+                "label": "사용시간",
+                "type": "number",
+                "required": False,
+                "stage": "auto_end",
+            },
+            {
+                "key": "remarks",
+                "label": "비고",
+                "type": "text",
+                "required": False,
+                "stage": "post_end",
+            },
         ],
     },
 ]
@@ -159,9 +375,7 @@ def normalize_node_tags(raw_tags: list[str] | str | None) -> list[str]:
         if not s:
             continue
         if not _TAG_RE.match(s):
-            raise ValueError(
-                f"Invalid node tag '{t}': must match ^[a-z0-9][a-z0-9._-]{{0,48}}$"
-            )
+            raise ValueError(f"Invalid node tag '{t}': must match ^[a-z0-9][a-z0-9._-]{{0,48}}$")
         if s not in seen:
             seen.add(s)
             out.append(s)
@@ -177,10 +391,14 @@ def _col_letter(idx_zero: int) -> str:
     return out
 
 
-def build_itube_xlsx_bytes(rows: list[dict[str, Any]], *, template: dict[str, Any] | None = None) -> bytes:
+def build_itube_xlsx_bytes(
+    rows: list[dict[str, Any]], *, template: dict[str, Any] | None = None
+) -> bytes:
     """Build a valid OOXML .xlsx workbook matching the official 22-column i-Tube upload layout (zero external deps)."""
     if template and template.get("format") != "itube_22":
-        cols = [(str(f["key"]), str(f.get("label") or f["key"])) for f in (template.get("fields") or [])]
+        cols = [
+            (str(f["key"]), str(f.get("label") or f["key"])) for f in (template.get("fields") or [])
+        ]
     else:
         cols = list(ITUBE_COLUMNS_22)
 
@@ -235,7 +453,7 @@ def build_itube_xlsx_bytes(rows: list[dict[str, Any]], *, template: dict[str, An
     sheet1_xml = (
         '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
         '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
-        f'<sheetData>{"".join(xml_rows)}</sheetData>'
+        f"<sheetData>{''.join(xml_rows)}</sheetData>"
         f'<mergeCells count="1"><mergeCell ref="A1:{last_col}1"/></mergeCells>'
         "</worksheet>"
     )
@@ -301,7 +519,9 @@ class NodeGovernanceAndLogManager:
 
     def __init__(self, *, state_store: PlatformStateStore | None = None) -> None:
         self._lock = threading.Lock()
-        self._store: PlatformStateStore = state_store if state_store is not None else MemoryStateStore()
+        self._store: PlatformStateStore = (
+            state_store if state_store is not None else MemoryStateStore()
+        )
 
     @staticmethod
     def _nkey(tenant_id: str, cluster_id: str, node_name: str) -> str:
@@ -347,14 +567,21 @@ class NodeGovernanceAndLogManager:
                 "node_name": nname,
                 "tags": clean_tags if clean_tags is not None else list(prev.get("tags") or []),
                 "equipment_name": (
-                    equipment_name.strip() if equipment_name is not None else str(prev.get("equipment_name") or nname)
+                    equipment_name.strip()
+                    if equipment_name is not None
+                    else str(prev.get("equipment_name") or nname)
                 ),
                 "equipment_number": (
-                    equipment_number.strip() if equipment_number is not None else str(prev.get("equipment_number") or "")
+                    equipment_number.strip()
+                    if equipment_number is not None
+                    else str(prev.get("equipment_number") or "")
                 ),
                 "equipment_type": (
-                    equipment_type if equipment_type is not None else str(prev.get("equipment_type") or "주장비")
-                ) or "주장비",
+                    equipment_type
+                    if equipment_type is not None
+                    else str(prev.get("equipment_type") or "주장비")
+                )
+                or "주장비",
                 "require_equipment_log": (
                     bool(require_equipment_log)
                     if require_equipment_log is not None
@@ -373,10 +600,18 @@ class NodeGovernanceAndLogManager:
             self._store.put(_NS_NODE_GOV, key, rec, tenant_id=tenant_id)
 
         k8s_synced = False
-        if sync_k8s_labels and cluster_registry is not None and hasattr(cluster_registry, "k8s_request"):
-            lbl_patch: dict[str, str | None] = {f"gpu-platform.io/tag-{t}": "true" for t in rec["tags"]}
+        if (
+            sync_k8s_labels
+            and cluster_registry is not None
+            and hasattr(cluster_registry, "k8s_request")
+        ):
+            lbl_patch: dict[str, str | None] = {
+                f"gpu-platform.io/tag-{t}": "true" for t in rec["tags"]
+            }
             if rec["equipment_number"]:
-                lbl_patch["gpu-platform.io/equipment-no"] = re.sub(r"[^A-Za-z0-9._-]", "-", rec["equipment_number"])[:63]
+                lbl_patch["gpu-platform.io/equipment-no"] = re.sub(
+                    r"[^A-Za-z0-9._-]", "-", rec["equipment_number"]
+                )[:63]
             if lbl_patch:
                 sc, _ = cluster_registry.k8s_request(
                     tenant_id,
@@ -388,7 +623,9 @@ class NodeGovernanceAndLogManager:
                 k8s_synced = sc in (200, 201)
         return {**rec, "k8s_labels_synced": k8s_synced}
 
-    def get_node_governance(self, tenant_id: str, cluster_id: str, node_name: str) -> dict[str, Any] | None:
+    def get_node_governance(
+        self, tenant_id: str, cluster_id: str, node_name: str
+    ) -> dict[str, Any] | None:
         cid = (cluster_id or "in-cluster-local").strip() or "in-cluster-local"
         rec = self._store.get(_NS_NODE_GOV, self._nkey(tenant_id, cid, node_name))
         if rec is None:
@@ -559,15 +796,23 @@ class NodeGovernanceAndLogManager:
             dept = str(vals.get("internal_dept") or "").strip()
             if utype == "내부":
                 if org_name or biz_no or dept:
-                    errors.append("활용유형 '내부' 선택 시 기업명/사업자등록번호/내부부서명은 비워두어야 합니다 (i-Tube 규칙 #3)")
+                    errors.append(
+                        "활용유형 '내부' 선택 시 기업명/사업자등록번호/내부부서명은 비워두어야 합니다 (i-Tube 규칙 #3)"
+                    )
             elif utype == "내부 타부서":
                 if not dept:
-                    errors.append("활용유형 '내부 타부서' 선택 시 '내부부서명' (internal_dept)은 필수입니다 (i-Tube 규칙 #3)")
+                    errors.append(
+                        "활용유형 '내부 타부서' 선택 시 '내부부서명' (internal_dept)은 필수입니다 (i-Tube 규칙 #3)"
+                    )
             elif utype in {"외부", "간접지원"}:
                 if not org_name:
-                    errors.append(f"활용유형 '{utype}' 선택 시 '사용기관 기업명' (org_name)은 필수입니다 (i-Tube 규칙 #3)")
+                    errors.append(
+                        f"활용유형 '{utype}' 선택 시 '사용기관 기업명' (org_name)은 필수입니다 (i-Tube 규칙 #3)"
+                    )
                 if not biz_no or not re.fullmatch(r"\d+", biz_no):
-                    errors.append(f"활용유형 '{utype}' 선택 시 '사용기관 사업자등록번호' (biz_reg_no)는 숫자만 필수 입력입니다 (i-Tube 규칙 #2, #3)")
+                    errors.append(
+                        f"활용유형 '{utype}' 선택 시 '사용기관 사업자등록번호' (biz_reg_no)는 숫자만 필수 입력입니다 (i-Tube 규칙 #2, #3)"
+                    )
 
             sd = str(vals.get("start_date") or "").strip()
             ed = str(vals.get("end_date") or "").strip()
@@ -577,12 +822,18 @@ class NodeGovernanceAndLogManager:
                 if d2 < d1:
                     errors.append("사용종료일(end_date)은 사용시작일(start_date) 이후여야 합니다")
                 if d1.year != d2.year:
-                    errors.append("사용시작일과 사용종료일은 동일 연도(동년)여야 합니다 (i-Tube 규칙 #7)")
+                    errors.append(
+                        "사용시작일과 사용종료일은 동일 연도(동년)여야 합니다 (i-Tube 규칙 #7)"
+                    )
                 if (d2 - d1).days > 62:
-                    errors.append("사용시작일과 사용종료일 기간은 최대 2개월(62일) 이내여야 합니다 (i-Tube 규칙 #8)")
+                    errors.append(
+                        "사용시작일과 사용종료일 기간은 최대 2개월(62일) 이내여야 합니다 (i-Tube 규칙 #8)"
+                    )
         return errors
 
-    def build_missing_log_error(self, policy_node: dict[str, Any], template: dict[str, Any], errors: list[str]) -> dict[str, Any]:
+    def build_missing_log_error(
+        self, policy_node: dict[str, Any], template: dict[str, Any], errors: list[str]
+    ) -> dict[str, Any]:
         return {
             "code": "EquipmentLogRequired",
             "status_code": 422,
@@ -605,7 +856,11 @@ class NodeGovernanceAndLogManager:
             "message": (
                 f"Equipment '{policy_node.get('equipment_name') or policy_node.get('node_name')}' requires "
                 f"an equipment usage log using template '{template['id']}' ({template['name']}). "
-                + ("; ".join(errors) if errors else "Provide `equipment_log` object with required fields.")
+                + (
+                    "; ".join(errors)
+                    if errors
+                    else "Provide `equipment_log` object with required fields."
+                )
             ),
         }
 
@@ -615,7 +870,14 @@ class NodeGovernanceAndLogManager:
         uname = str(owner or "").removeprefix("user:").strip()
         rec = self._store.get(_NS_LOG_DEFAULTS, f"{tenant_id}::{uname}")
         if rec is None:
-            return {"owner": uname, "template_id": "tpl-itube-v1", "auto_fill_summary": False, "grant_code": "", "default_grant_code": "", "values": {}}
+            return {
+                "owner": uname,
+                "template_id": "tpl-itube-v1",
+                "auto_fill_summary": False,
+                "grant_code": "",
+                "default_grant_code": "",
+                "values": {},
+            }
         out = dict(rec)
         out.setdefault("default_grant_code", out.get("grant_code", ""))
         return out
@@ -661,8 +923,14 @@ class NodeGovernanceAndLogManager:
         if not base_vals and not inc_vals:
             return None
         merged = {**base_vals, **{k: v for k, v in inc_vals.items() if v is not None and v != ""}}
-        if not merged.get("detail_content") and defaults.get("auto_fill_summary") and fallback_summary:
-            merged["detail_content"] = f"· 지원개요: {fallback_summary}\n· 지원내용: Kube GPU Cloud 자동 실행 작업"
+        if (
+            not merged.get("detail_content")
+            and defaults.get("auto_fill_summary")
+            and fallback_summary
+        ):
+            merged["detail_content"] = (
+                f"· 지원개요: {fallback_summary}\n· 지원내용: Kube GPU Cloud 자동 실행 작업"
+            )
         if defaults.get("grant_code") and not merged.get("grant_code"):
             merged["grant_code"] = defaults["grant_code"]
         return merged
@@ -774,7 +1042,11 @@ class NodeGovernanceAndLogManager:
 
             elapsed_h = max(0.1, round((end_dt - start_dt).total_seconds() / 3600.0, 2))
             vals["end_date"] = str(vals.get("end_date") or end_dt.date().isoformat())
-            if updates is None or "usage_hours" not in updates or updates.get("usage_hours") is None:
+            if (
+                updates is None
+                or "usage_hours" not in updates
+                or updates.get("usage_hours") is None
+            ):
                 vals["usage_hours"] = elapsed_h
 
             tpl = self.get_template(tenant_id, str(rec.get("template_id") or "tpl-itube-v1"))
@@ -908,9 +1180,13 @@ def register_node_governance_and_logs_routes(
                 node_name=node_name,
                 tags=body.get("tags") if "tags" in body else None,
                 equipment_name=body.get("equipment_name") if "equipment_name" in body else None,
-                equipment_number=body.get("equipment_number") if "equipment_number" in body else None,
+                equipment_number=body.get("equipment_number")
+                if "equipment_number" in body
+                else None,
                 equipment_type=body.get("equipment_type") if "equipment_type" in body else None,
-                require_equipment_log=body.get("require_equipment_log") if "require_equipment_log" in body else None,
+                require_equipment_log=body.get("require_equipment_log")
+                if "require_equipment_log" in body
+                else None,
                 log_template_id=body.get("log_template_id") if "log_template_id" in body else None,
                 notes=body.get("notes") if "notes" in body else None,
                 sync_k8s_labels=bool(body.get("sync_k8s_labels", False)),
@@ -918,7 +1194,9 @@ def register_node_governance_and_logs_routes(
             )
             return JSONResponse(rec)
         except (ValueError, TypeError) as exc:
-            return JSONResponse({"error": {"code": "InvalidInput", "message": str(exc)}}, status_code=422)
+            return JSONResponse(
+                {"error": {"code": "InvalidInput", "message": str(exc)}}, status_code=422
+            )
 
     @app.get("/api/v1/equipment-logs/templates", include_in_schema=False)
     def list_equipment_log_templates_route(authorization: str | None = Header(default=None)):
@@ -956,7 +1234,9 @@ def register_node_governance_and_logs_routes(
             )
             return JSONResponse(rec, status_code=201)
         except (ValueError, TypeError) as exc:
-            return JSONResponse({"error": {"code": "InvalidInput", "message": str(exc)}}, status_code=422)
+            return JSONResponse(
+                {"error": {"code": "InvalidInput", "message": str(exc)}}, status_code=422
+            )
 
     @app.get("/api/v1/equipment-logs/defaults", include_in_schema=False)
     def get_equipment_log_defaults_route(authorization: str | None = Header(default=None)):
@@ -986,7 +1266,9 @@ def register_node_governance_and_logs_routes(
         rec = mgr.set_user_log_defaults(
             tenant_id=tid,
             owner=owner,
-            template_id=str(body.get("template_id") or body.get("default_template_id") or "tpl-itube-v1"),
+            template_id=str(
+                body.get("template_id") or body.get("default_template_id") or "tpl-itube-v1"
+            ),
             values=dict(body.get("values") or {}),
             grant_code=str(body.get("grant_code") or body.get("default_grant_code") or ""),
             auto_fill_summary=bool(body.get("auto_fill_summary", False)),
@@ -1061,7 +1343,10 @@ def register_node_governance_and_logs_routes(
             )
             return JSONResponse(rec, status_code=201)
         except (ValueError, TypeError) as exc:
-            return JSONResponse({"error": {"code": "EquipmentLogValidationError", "message": str(exc)}}, status_code=422)
+            return JSONResponse(
+                {"error": {"code": "EquipmentLogValidationError", "message": str(exc)}},
+                status_code=422,
+            )
 
     @app.post("/api/v1/equipment-logs/{log_id}/finalize", include_in_schema=False)
     async def finalize_equipment_log_route(
@@ -1077,7 +1362,10 @@ def register_node_governance_and_logs_routes(
         )
         existing = mgr.get_log(tid, log_id)
         if existing is None:
-            return JSONResponse({"error": {"code": "NotFound", "message": "Equipment log not found"}}, status_code=404)
+            return JSONResponse(
+                {"error": {"code": "NotFound", "message": "Equipment log not found"}},
+                status_code=404,
+            )
         gr_mgr = getattr(app.state, "guardrail_profile_manager", None)
         eff = (
             gr_mgr.resolve_effective(
@@ -1088,8 +1376,18 @@ def register_node_governance_and_logs_routes(
             if gr_mgr is not None
             else {"is_admin": True}
         )
-        if not eff.get("is_admin") and str(existing.get("owner") or "").removeprefix("user:") != owner.removeprefix("user:"):
-            return JSONResponse({"error": {"code": "Forbidden", "message": "Only owner or admin can finalize this log"}}, status_code=403)
+        if not eff.get("is_admin") and str(existing.get("owner") or "").removeprefix(
+            "user:"
+        ) != owner.removeprefix("user:"):
+            return JSONResponse(
+                {
+                    "error": {
+                        "code": "Forbidden",
+                        "message": "Only owner or admin can finalize this log",
+                    }
+                },
+                status_code=403,
+            )
         try:
             body = await request.json() if (await request.body()) else {}
             rec = mgr.finalize_log(
@@ -1100,7 +1398,10 @@ def register_node_governance_and_logs_routes(
             )
             return JSONResponse(rec)
         except (ValueError, TypeError) as exc:
-            return JSONResponse({"error": {"code": "EquipmentLogValidationError", "message": str(exc)}}, status_code=422)
+            return JSONResponse(
+                {"error": {"code": "EquipmentLogValidationError", "message": str(exc)}},
+                status_code=422,
+            )
 
     @app.get("/api/v1/equipment-logs/export", include_in_schema=False)
     def export_equipment_logs_route(
@@ -1129,11 +1430,16 @@ def register_node_governance_and_logs_routes(
             else {"is_admin": True}
         )
         owner_filter = None if (bool(eff.get("is_admin")) and scope == "all") else owner
-        rows = mgr.list_logs(tid, owner=owner_filter, cluster_id=cluster_id, template_id=template_id)
+        rows = mgr.list_logs(
+            tid, owner=owner_filter, cluster_id=cluster_id, template_id=template_id
+        )
         tpl = mgr.get_template(tid, template_id)
         if fmt.strip().lower() == "csv":
             cols = (
-                [(str(f["key"]), str(f.get("label") or f["key"])) for f in (tpl.get("fields") or [])]
+                [
+                    (str(f["key"]), str(f.get("label") or f["key"]))
+                    for f in (tpl.get("fields") or [])
+                ]
                 if (tpl and tpl.get("format") != "itube_22")
                 else list(ITUBE_COLUMNS_22)
             )
@@ -1146,13 +1452,17 @@ def register_node_governance_and_logs_routes(
             return Response(
                 content=buf.getvalue().encode("utf-8-sig"),
                 media_type="text/csv; charset=utf-8",
-                headers={"Content-Disposition": f'attachment; filename="equipment-logs-{template_id}.csv"'},
+                headers={
+                    "Content-Disposition": f'attachment; filename="equipment-logs-{template_id}.csv"'
+                },
             )
         xlsx_bytes = build_itube_xlsx_bytes(rows, template=tpl)
         return Response(
             content=xlsx_bytes,
             media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-            headers={"Content-Disposition": f'attachment; filename="itube-equipment-logs-{template_id}.xlsx"'},
+            headers={
+                "Content-Disposition": f'attachment; filename="itube-equipment-logs-{template_id}.xlsx"'
+            },
         )
 
     return mgr

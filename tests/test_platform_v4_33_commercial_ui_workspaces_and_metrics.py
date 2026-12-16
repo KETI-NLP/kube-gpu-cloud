@@ -1,4 +1,5 @@
 """v4.33.0 Tests: Commercial Linear/Vercel/OpenRouter UI Overhaul, Live GPU Workspaces, Loss Curve Tracker & Cost Preview."""
+
 from __future__ import annotations
 
 import json
@@ -11,7 +12,9 @@ from gpu_platform.transport.api import create_app
 def test_v433_live_workspaces_training_metrics_cost_preview_mcp_and_ui(h) -> None:
     """E2E verification of v4.33.0 Live Workspaces (DRA v1 + PVC + RBAC), Training Loss Tracker, Cost Preview & UI."""
     init_platform_extensions(h.dsn)
-    app = create_app(h.service, h.db.run, "test-secret-v433-commercial-ui-32chars!", profile="local")
+    app = create_app(
+        h.service, h.db.run, "test-secret-v433-commercial-ui-32chars!", profile="local"
+    )
     client = TestClient(app)
 
     assert client.get("/version").json()["version"] == "4.36.0"
@@ -31,7 +34,24 @@ def test_v433_live_workspaces_training_metrics_cost_preview_mcp_and_ui(h) -> Non
     nav_start = ui_html.index('<nav id="leftNav">')
     nav_end = ui_html.index("</nav>", nav_start)
     nav_block = ui_html[nav_start:nav_end]
-    for emoji in ("📊", "✨", "🔌", "📈", "🕸️", "🧩", "🚨", "⚡", "🚀", "💻", "🤖", "🗓️", "💳", "☸️", "👥", "🛡️"):
+    for emoji in (
+        "📊",
+        "✨",
+        "🔌",
+        "📈",
+        "🕸️",
+        "🧩",
+        "🚨",
+        "⚡",
+        "🚀",
+        "💻",
+        "🤖",
+        "🗓️",
+        "💳",
+        "☸️",
+        "👥",
+        "🛡️",
+    ):
         assert emoji not in nav_block, f"Legacy emoji {emoji} still in #leftNav"
 
     # Bootstrap admin & create 2 researchers (alice & bob) with a tight guardrail
@@ -69,7 +89,9 @@ def test_v433_live_workspaces_training_metrics_cost_preview_mcp_and_ui(h) -> Non
             },
         )
         assert ru.status_code in (200, 201), ru.text
-        rl = client.post("/api/v1/auth/login", json={"username": uname, "password": "UserPassword123!"})
+        rl = client.post(
+            "/api/v1/auth/login", json={"username": uname, "password": "UserPassword123!"}
+        )
         assert rl.status_code == 200, rl.text
         return {"Authorization": f"Bearer {rl.json()['access_token']}"}
 
@@ -80,7 +102,12 @@ def test_v433_live_workspaces_training_metrics_cost_preview_mcp_and_ui(h) -> Non
     r_vol = client.post(
         "/api/v1/volumes",
         headers=alice_hdr,
-        json={"name": "alice-nb-data", "size_gib": 50, "tier": "pvc_managed", "storage_class": "longhorn"},
+        json={
+            "name": "alice-nb-data",
+            "size_gib": 50,
+            "tier": "pvc_managed",
+            "storage_class": "longhorn",
+        },
     )
     assert r_vol.status_code in (200, 201), r_vol.text
 
@@ -113,8 +140,16 @@ def test_v433_live_workspaces_training_metrics_cost_preview_mcp_and_ui(h) -> Non
     assert ws["gpu_allocation_mode"] == "dra"
     assert ws["pvc_name"] == "gp-vol-alice-nb-data"
     assert ws["manifests"]["dra_claim_template"]["kind"] == "ResourceClaimTemplate"
-    assert ws["manifests"]["deployment"]["spec"]["template"]["spec"]["resourceClaims"][0]["name"] == "gpu"
-    assert ws["manifests"]["deployment"]["spec"]["template"]["spec"]["volumes"][0]["persistentVolumeClaim"]["claimName"] == "gp-vol-alice-nb-data"
+    assert (
+        ws["manifests"]["deployment"]["spec"]["template"]["spec"]["resourceClaims"][0]["name"]
+        == "gpu"
+    )
+    assert (
+        ws["manifests"]["deployment"]["spec"]["template"]["spec"]["volumes"][0][
+            "persistentVolumeClaim"
+        ]["claimName"]
+        == "gp-vol-alice-nb-data"
+    )
     assert "kubectl -n default port-forward" in ws["kubectl_port_forward"]
 
     # List workspaces
@@ -132,7 +167,12 @@ def test_v433_live_workspaces_training_metrics_cost_preview_mcp_and_ui(h) -> Non
     r_job = client.post(
         "/api/v1/scheduler/jobs",
         headers=alice_hdr,
-        json={"name": "qwen-sft-loss", "gpus": 1, "gpu_sku": "NVIDIA-H100-80GB", "estimated_minutes": 30},
+        json={
+            "name": "qwen-sft-loss",
+            "gpus": 1,
+            "gpu_sku": "NVIDIA-H100-80GB",
+            "estimated_minutes": 30,
+        },
     )
     assert r_job.status_code in (200, 201), r_job.text
     job_id = r_job.json()["id"]
@@ -143,7 +183,7 @@ def test_v433_live_workspaces_training_metrics_cost_preview_mcp_and_ui(h) -> Non
             '{"step": 20, "train_loss": 1.80, "val_loss": 1.95, "learning_rate": 0.00018}',
             "step=30 loss=1.10 eval_loss=1.25",
             "step=40 loss=4.90",  # >3x spike!
-            "step=50 loss=nan",   # NaN divergence!
+            "step=50 loss=nan",  # NaN divergence!
         ]
     )
     r_m_post = client.post(
@@ -196,7 +236,12 @@ def test_v433_live_workspaces_training_metrics_cost_preview_mcp_and_ui(h) -> Non
             "method": "tools/call",
             "params": {
                 "name": "gpu_estimate_job_cost",
-                "arguments": {"gpus": 1, "gpu_sku": "NVIDIA-H100-80GB", "estimated_minutes": 60, "priority_tier": "normal"},
+                "arguments": {
+                    "gpus": 1,
+                    "gpu_sku": "NVIDIA-H100-80GB",
+                    "estimated_minutes": 60,
+                    "priority_tier": "normal",
+                },
             },
         },
     )
@@ -240,8 +285,11 @@ def test_v433_live_workspaces_training_metrics_cost_preview_mcp_and_ui(h) -> Non
 
     # 5. Team Concurrent GPU Quota enforcement across multiple team members (alice + bob in ml-lab)
     # Also verify Admin-only UI markers & current-language indicator (EN -> EN, KO -> 한국어)
-    assert 'ADMIN_ONLY_PAGES = new Set(["clusters", "users", "iam", "noc", "services", "finops"])' in ui_html
-    assert 'teamMaxConcurrentGpusInput' in ui_html
+    assert (
+        'ADMIN_ONLY_PAGES = new Set(["clusters", "users", "iam", "noc", "services", "finops"])'
+        in ui_html
+    )
+    assert "teamMaxConcurrentGpusInput" in ui_html
     assert 'langBtn: "EN"' in ui_html and 'langBtn: "한국어"' in ui_html
 
     r_team = client.post(
@@ -264,7 +312,12 @@ def test_v433_live_workspaces_training_metrics_cost_preview_mcp_and_ui(h) -> Non
     r_bob_deny = client.post(
         "/api/v1/scheduler/jobs",
         headers=bob_hdr,
-        json={"name": "bob-2gpu-over-team-cap", "gpus": 2, "gpu_sku": "NVIDIA-H100-80GB", "estimated_minutes": 30},
+        json={
+            "name": "bob-2gpu-over-team-cap",
+            "gpus": 2,
+            "gpu_sku": "NVIDIA-H100-80GB",
+            "estimated_minutes": 30,
+        },
     )
     assert r_bob_deny.status_code == 403, r_bob_deny.text
     err_body = r_bob_deny.json()["error"]
@@ -276,7 +329,12 @@ def test_v433_live_workspaces_training_metrics_cost_preview_mcp_and_ui(h) -> Non
     r_bob_ok = client.post(
         "/api/v1/scheduler/jobs",
         headers=bob_hdr,
-        json={"name": "bob-1gpu-within-cap", "gpus": 1, "gpu_sku": "NVIDIA-H100-80GB", "estimated_minutes": 30},
+        json={
+            "name": "bob-1gpu-within-cap",
+            "gpus": 1,
+            "gpu_sku": "NVIDIA-H100-80GB",
+            "estimated_minutes": 30,
+        },
     )
     assert r_bob_ok.status_code in (200, 201), r_bob_ok.text
 

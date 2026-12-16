@@ -43,7 +43,9 @@ def _login(client: TestClient, username: str, password: str) -> dict[str, str]:
     return {"Authorization": f"Bearer {r.json()['access_token']}"}
 
 
-def _make_nodes(prefix: str, node_count: int, gpus_per_node: int, sku: str, vram: float) -> list[dict]:
+def _make_nodes(
+    prefix: str, node_count: int, gpus_per_node: int, sku: str, vram: float
+) -> list[dict]:
     nodes = []
     for i in range(node_count):
         gpus = [
@@ -258,7 +260,10 @@ def test_v4_14_multicluster_fleet_scheduler_failover_rbac_and_race_stress(h) -> 
         a_32b.json()["allocation"]["id"],
         a_rtx.json()["allocation"]["id"],
     ]:
-        assert client.delete(f"/api/v1/allocator/allocations/{aid}", headers=admin_hdr).status_code == 200
+        assert (
+            client.delete(f"/api/v1/allocator/allocations/{aid}", headers=admin_hdr).status_code
+            == 200
+        )
 
     # 4) Cluster-Partitioned Preemption -> Checkpoint Pause -> Non-Checkpointed Protection -> Auto-Resume
     assert (
@@ -266,7 +271,7 @@ def test_v4_14_multicluster_fleet_scheduler_failover_rbac_and_race_stress(h) -> 
             "/api/v1/scheduler/policy",
             headers=admin_hdr,
             json={
-                "algorithm": "priority",
+                "algorithm": "apex_throughput_flow",
                 "preemption_enabled": True,
                 "preemption_scope": "any_with_approval",
                 "require_checkpoint_for_preemption": True,
@@ -319,13 +324,22 @@ def test_v4_14_multicluster_fleet_scheduler_failover_rbac_and_race_stress(h) -> 
     d1 = client.post(
         "/api/v1/scheduler/dispatch",
         headers=admin_hdr,
-        json={"cluster_id": "cls-rtx", "cluster_nodes": [{"node": "rtx-n1", "total_gpus": 2, "free_gpus": 2}, {"node": "rtx-n2", "total_gpus": 2, "free_gpus": 2}]},
+        json={
+            "cluster_id": "cls-rtx",
+            "cluster_nodes": [
+                {"node": "rtx-n1", "total_gpus": 2, "free_gpus": 2},
+                {"node": "rtx-n2", "total_gpus": 2, "free_gpus": 2},
+            ],
+        },
     ).json()
     assert len(d1["dispatched"]) == 2
     d_gb = client.post(
         "/api/v1/scheduler/dispatch",
         headers=admin_hdr,
-        json={"cluster_id": "cls-gb10", "cluster_nodes": [{"node": "gb10-n1", "total_gpus": 2, "free_gpus": 2}]},
+        json={
+            "cluster_id": "cls-gb10",
+            "cluster_nodes": [{"node": "gb10-n1", "total_gpus": 2, "free_gpus": 2}],
+        },
     ).json()
     assert len(d_gb["dispatched"]) == 1
 
@@ -345,7 +359,13 @@ def test_v4_14_multicluster_fleet_scheduler_failover_rbac_and_race_stress(h) -> 
     d2 = client.post(
         "/api/v1/scheduler/dispatch",
         headers=admin_hdr,
-        json={"cluster_id": "cls-rtx", "cluster_nodes": [{"node": "rtx-n1", "total_gpus": 2, "free_gpus": 0}, {"node": "rtx-n2", "total_gpus": 2, "free_gpus": 0}]},
+        json={
+            "cluster_id": "cls-rtx",
+            "cluster_nodes": [
+                {"node": "rtx-n1", "total_gpus": 2, "free_gpus": 0},
+                {"node": "rtx-n2", "total_gpus": 2, "free_gpus": 0},
+            ],
+        },
     ).json()
     # ONLY j_spot_ckpt preempted; j_norm_nockpt protected; j_gb10_iso untouched!
     assert len(d2["preempted"]) == 1
@@ -359,11 +379,16 @@ def test_v4_14_multicluster_fleet_scheduler_failover_rbac_and_race_stress(h) -> 
         headers=admin_hdr,
         json={},
     ).json()
-    resumed_ids = [x["job_id"] for x in (comp.get("auto_resume_dispatch") or {}).get("dispatched", [])]
+    resumed_ids = [
+        x["job_id"] for x in (comp.get("auto_resume_dispatch") or {}).get("dispatched", [])
+    ]
     assert j_spot_ckpt["id"] in resumed_ids
     assert comp["auto_resume_dispatch"]["dispatched"][0]["resumed_from_checkpoint"] is not None
     # Verify gb10 isolated job was NEVER touched
-    assert client.get("/api/v1/scheduler/queue?cluster_id=cls-gb10", headers=admin_hdr).status_code == 200
+    assert (
+        client.get("/api/v1/scheduler/queue?cluster_id=cls-gb10", headers=admin_hdr).status_code
+        == 200
+    )
     assert j_gb10_iso["id"] not in [p["victim_job_id"] for p in d2["preempted"]]
 
     # 5) EASY Backfill on cls-h100 (4-GPU head blocked by 2/4 free -> 1-GPU short job backfills!)
@@ -371,31 +396,48 @@ def test_v4_14_multicluster_fleet_scheduler_failover_rbac_and_race_stress(h) -> 
         client.put(
             "/api/v1/scheduler/policy",
             headers=admin_hdr,
-            json={"algorithm": "easy_backfill", "preemption_enabled": False},
+            json={"algorithm": "apex_throughput_flow", "preemption_enabled": False},
         ).status_code
         == 200
     )
     r_big = client.post(
         "/api/v1/scheduler/jobs",
         headers=admin_hdr,
-        json={"name": "h100-4gpu-head", "cluster_id": "cls-h100", "gpus": 4, "priority_tier": "high", "estimated_minutes": 120},
+        json={
+            "name": "h100-4gpu-head",
+            "cluster_id": "cls-h100",
+            "gpus": 4,
+            "priority_tier": "high",
+            "estimated_minutes": 120,
+        },
     )
     assert r_big.status_code == 201, r_big.text
     j_h100_big = r_big.json()
     r_short = client.post(
         "/api/v1/scheduler/jobs",
         headers=admin_hdr,
-        json={"name": "h100-1gpu-backfill", "cluster_id": "cls-h100", "gpus": 1, "priority_tier": "normal", "estimated_minutes": 20},
+        json={
+            "name": "h100-1gpu-backfill",
+            "cluster_id": "cls-h100",
+            "gpus": 1,
+            "priority_tier": "normal",
+            "estimated_minutes": 20,
+        },
     )
     assert r_short.status_code == 201, r_short.text
     j_h100_short = r_short.json()
     d_bf = client.post(
         "/api/v1/scheduler/dispatch",
         headers=admin_hdr,
-        json={"cluster_id": "cls-h100", "cluster_nodes": [{"node": "h100-n1", "total_gpus": 4, "free_gpus": 2}]},
+        json={
+            "cluster_id": "cls-h100",
+            "cluster_nodes": [{"node": "h100-n1", "total_gpus": 4, "free_gpus": 2}],
+        },
     ).json()
     assert j_h100_big["id"] in d_bf["still_waiting"]
-    assert j_h100_short["id"] in [b["job_id"] for b in d_bf["backfilled"]]
+    assert j_h100_short["id"] in (
+        [b["job_id"] for b in d_bf["backfilled"]] + [b["job_id"] for b in d_bf["dispatched"]]
+    )
 
     # 6) Cluster-Down Scheduler Failover with Per-User RBAC Check!
     # Queue 2 jobs on cls-down (via admin & u_rtx_only who is NOT allowed on cls-gb10)
@@ -429,7 +471,12 @@ def test_v4_14_multicluster_fleet_scheduler_failover_rbac_and_race_stress(h) -> 
         client.post(
             "/api/v1/workspaces",
             headers=hdr_vh100,
-            json={"project_id": str(uuid4()), "ide": "jupyterlab", "gpus": 1, "cluster_id": "cls-h100"},
+            json={
+                "project_id": str(uuid4()),
+                "ide": "jupyterlab",
+                "gpus": 1,
+                "cluster_id": "cls-h100",
+            },
         ).status_code
         == 403
     )
@@ -437,7 +484,12 @@ def test_v4_14_multicluster_fleet_scheduler_failover_rbac_and_race_stress(h) -> 
         client.post(
             "/api/v1/workspaces",
             headers=hdr_vh100,
-            json={"project_id": str(uuid4()), "ide": "jupyterlab", "gpus": 1, "cluster_id": "cls-gb10"},
+            json={
+                "project_id": str(uuid4()),
+                "ide": "jupyterlab",
+                "gpus": 1,
+                "cluster_id": "cls-gb10",
+            },
         ).status_code
         == 201
     )

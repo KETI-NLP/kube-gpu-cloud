@@ -5,6 +5,7 @@
 - BackgroundReconcilerDaemon Automatic TTL-Expired Volume GC (in-use safe) & K8s batch/v1 Job Status Back-Sync
 - 4 New MCP Tools + Dashboard UI Controls (volTtlInput, Snap, Sync Secret) + /version == 4.30.0
 """
+
 from __future__ import annotations
 
 import json
@@ -121,7 +122,9 @@ def test_v430_s3_secret_sync_csi_snapshot_restore_and_storageclass_preflight() -
         tenant_id="t1",
         owner="alice",
         name="MINIO_PROD_CREDS",
-        value=json.dumps({"AWS_ACCESS_KEY_ID": "AKIA_TEST", "AWS_SECRET_ACCESS_KEY": "SECRET_TEST"}),
+        value=json.dumps(
+            {"AWS_ACCESS_KEY_ID": "AKIA_TEST", "AWS_SECRET_ACCESS_KEY": "SECRET_TEST"}
+        ),
     )
     v_s3 = vm.create_volume(
         tenant_id="t1",
@@ -229,13 +232,22 @@ def test_v430_k8s_job_status_backsync_releases_rwo_lock() -> None:
     eng = PluggableSchedulerEngine(state_store=store)
     vm = VolumeManager(state_store=store)
 
-    v_rwo = vm.create_volume(tenant_id="t1", owner="alice", name="rwo-lock-vol", access_mode="RWO", size_gib=50)
+    v_rwo = vm.create_volume(
+        tenant_id="t1", owner="alice", name="rwo-lock-vol", access_mode="RWO", size_gib=50
+    )
     j1 = eng.submit_job(
         tenant_id="t1",
         owner_id="alice",
         name="k8s-train-1",
         gpus=1,
-        volume_mounts=[{"volume_id": v_rwo["id"], "name": v_rwo["name"], "mount_path": "/ckpt", "read_only": False}],
+        volume_mounts=[
+            {
+                "volume_id": v_rwo["id"],
+                "name": v_rwo["name"],
+                "mount_path": "/ckpt",
+                "read_only": False,
+            }
+        ],
     )
     eng.record_k8s_job_launch(
         j1["id"],
@@ -295,7 +307,12 @@ def test_v430_e2e_reconciler_auto_gc_rest_mcp_and_ui(h) -> None:
     r_v = client.post(
         "/api/v1/volumes",
         headers=admin_hdr,
-        json={"name": "prod-ckpt", "tier": "pvc_managed", "storage_class": "longhorn", "size_gib": 80},
+        json={
+            "name": "prod-ckpt",
+            "tier": "pvc_managed",
+            "storage_class": "longhorn",
+            "size_gib": 80,
+        },
     )
     assert r_v.status_code == 201, r_v.text
     vid = r_v.json()["id"]
@@ -304,7 +321,13 @@ def test_v430_e2e_reconciler_auto_gc_rest_mcp_and_ui(h) -> None:
     r_bad_sc = client.post(
         "/api/v1/volumes",
         headers=admin_hdr,
-        json={"name": "bad-sc-vol", "tier": "pvc_managed", "storage_class": "local-path", "access_mode": "RWX", "size_gib": 20},
+        json={
+            "name": "bad-sc-vol",
+            "tier": "pvc_managed",
+            "storage_class": "local-path",
+            "access_mode": "RWX",
+            "size_gib": 20,
+        },
     )
     assert r_bad_sc.status_code == 422
     assert "ReadWriteOnce" in r_bad_sc.text
@@ -313,7 +336,12 @@ def test_v430_e2e_reconciler_auto_gc_rest_mcp_and_ui(h) -> None:
         r = client.post(
             "/mcp",
             headers=admin_hdr,
-            json={"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": tool, "arguments": args}},
+            json={
+                "jsonrpc": "2.0",
+                "id": 1,
+                "method": "tools/call",
+                "params": {"name": tool, "arguments": args},
+            },
         )
         assert r.status_code == 200, r.text
         res = r.json()["result"]
@@ -321,7 +349,9 @@ def test_v430_e2e_reconciler_auto_gc_rest_mcp_and_ui(h) -> None:
         return json.loads(res["content"][0]["text"])
 
     # Verify all 4 new MCP tools are registered
-    r_tools = client.post("/mcp", headers=admin_hdr, json={"jsonrpc": "2.0", "id": 1, "method": "tools/list"})
+    r_tools = client.post(
+        "/mcp", headers=admin_hdr, json={"jsonrpc": "2.0", "id": 1, "method": "tools/list"}
+    )
     tnames = {t["name"] for t in r_tools.json()["result"]["tools"]}
     assert {
         "gpu_snapshot_volume",
@@ -343,18 +373,31 @@ def test_v430_e2e_reconciler_auto_gc_rest_mcp_and_ui(h) -> None:
     r_sec = client.post(
         "/api/v1/secrets",
         headers=admin_hdr,
-        json={"name": "TEAM_S3_KEY", "value": "AWS_ACCESS_KEY_ID=AKIA1\nAWS_SECRET_ACCESS_KEY=SEC1"},
+        json={
+            "name": "TEAM_S3_KEY",
+            "value": "AWS_ACCESS_KEY_ID=AKIA1\nAWS_SECRET_ACCESS_KEY=SEC1",
+        },
     )
     assert r_sec.status_code in (200, 201), r_sec.text
     r_s3 = client.post(
         "/api/v1/volumes",
         headers=admin_hdr,
-        json={"name": "s3-corpus", "tier": "object_s3", "bucket_uri": "s3://corp/data", "secret_name": "TEAM_S3_KEY"},
+        json={
+            "name": "s3-corpus",
+            "tier": "object_s3",
+            "bucket_uri": "s3://corp/data",
+            "secret_name": "TEAM_S3_KEY",
+        },
     )
     assert r_s3.status_code == 201, r_s3.text
     sync_dry = _mcp(
         "gpu_sync_volume_s3_secret",
-        {"volume_id": r_s3.json()["id"], "cluster_id": "in-cluster-local", "namespace": "default", "dry_run": True},
+        {
+            "volume_id": r_s3.json()["id"],
+            "cluster_id": "in-cluster-local",
+            "namespace": "default",
+            "dry_run": True,
+        },
     )
     assert sync_dry["k8s_secret_name"] == "team-s3-key"
     assert "RCLONE_CONFIG_S3_ACCESS_KEY_ID" in sync_dry["keys"]

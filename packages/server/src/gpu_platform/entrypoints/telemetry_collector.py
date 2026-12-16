@@ -59,8 +59,18 @@ def probe_local_gpu_topology(
     if ib_root.exists():
         for port_dir in sorted(ib_root.glob("*/ports/*")):
             try:
-                state_txt = (port_dir / "state").read_text(encoding="utf-8", errors="ignore").strip().upper()
-                phys_txt = (port_dir / "phys_state").read_text(encoding="utf-8", errors="ignore").strip().upper()
+                state_txt = (
+                    (port_dir / "state")
+                    .read_text(encoding="utf-8", errors="ignore")
+                    .strip()
+                    .upper()
+                )
+                phys_txt = (
+                    (port_dir / "phys_state")
+                    .read_text(encoding="utf-8", errors="ignore")
+                    .strip()
+                    .upper()
+                )
                 if "ACTIVE" not in state_txt or "LINKUP" not in phys_txt:
                     continue
                 rate_raw = (port_dir / "rate").read_text(encoding="utf-8", errors="ignore").strip()
@@ -88,11 +98,16 @@ def probe_local_gpu_topology(
             ):
                 continue
             try:
-                oper = (dev / "operstate").read_text(encoding="utf-8", errors="ignore").strip().lower()
+                oper = (
+                    (dev / "operstate").read_text(encoding="utf-8", errors="ignore").strip().lower()
+                )
                 if oper != "up":
                     continue
                 carrier_f = dev / "carrier"
-                if carrier_f.exists() and carrier_f.read_text(encoding="utf-8", errors="ignore").strip() != "1":
+                if (
+                    carrier_f.exists()
+                    and carrier_f.read_text(encoding="utf-8", errors="ignore").strip() != "1"
+                ):
                     continue
                 spd_mbps = int((dev / "speed").read_text(encoding="utf-8", errors="ignore").strip())
                 if spd_mbps > 0:

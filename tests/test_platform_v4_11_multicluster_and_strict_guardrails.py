@@ -114,7 +114,10 @@ def _start_stub_remote_k8s_server() -> tuple[ThreadingHTTPServer, str]:
                     {
                         "items": [
                             {
-                                "metadata": {"name": "prometheus-remote", "namespace": "monitoring"},
+                                "metadata": {
+                                    "name": "prometheus-remote",
+                                    "namespace": "monitoring",
+                                },
                                 "spec": {
                                     "type": "ClusterIP",
                                     "clusterIP": "10.96.0.55",
@@ -143,7 +146,10 @@ def _start_stub_remote_k8s_server() -> tuple[ThreadingHTTPServer, str]:
                     {
                         "items": [
                             {
-                                "metadata": {"name": "checkpoints-pvc", "namespace": "ml-workloads"},
+                                "metadata": {
+                                    "name": "checkpoints-pvc",
+                                    "namespace": "ml-workloads",
+                                },
                                 "spec": {
                                     "storageClassName": "longhorn-fast",
                                     "resources": {"requests": {"storage": "500Gi"}},
@@ -163,7 +169,10 @@ def _start_stub_remote_k8s_server() -> tuple[ThreadingHTTPServer, str]:
                                 "spec": {
                                     "storageClassName": "longhorn-fast",
                                     "capacity": {"storage": "500Gi"},
-                                    "claimRef": {"namespace": "ml-workloads", "name": "checkpoints-pvc"},
+                                    "claimRef": {
+                                        "namespace": "ml-workloads",
+                                        "name": "checkpoints-pvc",
+                                    },
                                 },
                                 "status": {"phase": "Bound"},
                             }
@@ -392,8 +401,14 @@ users:
     assert alloc_blocked.json()["error"]["rule"] == "max_concurrent_gpus"
 
     # Complete jobs 1 & 2 to free concurrent GPU slots
-    assert client.post(f"/api/v1/scheduler/jobs/{j1_id}/complete", headers=admin_hdr).status_code == 200
-    assert client.post(f"/api/v1/scheduler/jobs/{j2_id}/complete", headers=admin_hdr).status_code == 200
+    assert (
+        client.post(f"/api/v1/scheduler/jobs/{j1_id}/complete", headers=admin_hdr).status_code
+        == 200
+    )
+    assert (
+        client.post(f"/api/v1/scheduler/jobs/{j2_id}/complete", headers=admin_hdr).status_code
+        == 200
+    )
 
     # Personal budget check: spent=2000, limit=5000 -> 3500 uC blocked with 402!
     over_budget = client.post(
@@ -413,7 +428,10 @@ users:
     )
     assert j4.status_code == 201, j4.text
     j4_id = j4.json()["id"]
-    assert client.post(f"/api/v1/scheduler/jobs/{j4_id}/complete", headers=admin_hdr).status_code == 200
+    assert (
+        client.post(f"/api/v1/scheduler/jobs/{j4_id}/complete", headers=admin_hdr).status_code
+        == 200
+    )
 
     # Now personal_spent == 5000 == limit -> even estimated_microcredits=0 MUST be blocked (no bypass)!
     bypass_attempt = client.post(

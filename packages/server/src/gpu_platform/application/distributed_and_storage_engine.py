@@ -130,10 +130,14 @@ def build_distributed_training_manifests(
         )
 
     vol_mounts: list[dict[str, Any]] = [{"name": "dshm", "mountPath": "/dev/shm"}]
-    volumes: list[dict[str, Any]] = [{"name": "dshm", "emptyDir": {"medium": "Memory", "sizeLimit": "16Gi"}}]
+    volumes: list[dict[str, Any]] = [
+        {"name": "dshm", "emptyDir": {"medium": "Memory", "sizeLimit": "16Gi"}}
+    ]
     if checkpoint_pvc:
         vol_mounts.append({"name": "checkpoints", "mountPath": "/checkpoints"})
-        volumes.append({"name": "checkpoints", "persistentVolumeClaim": {"claimName": checkpoint_pvc}})
+        volumes.append(
+            {"name": "checkpoints", "persistentVolumeClaim": {"claimName": checkpoint_pvc}}
+        )
 
     resources: dict[str, Any] = {
         "requests": {"cpu": str(cpus_per_node), "memory": f"{memory_gib}Gi"},
@@ -296,7 +300,9 @@ def generate_sigv4_presigned_url(
     parsed = urllib.parse.urlparse(ep)
     host = parsed.netloc or "s3.amazonaws.com"
     clean_key = object_key.lstrip("/")
-    canonical_uri = f"/{urllib.parse.quote(bucket.strip('/'))}/{urllib.parse.quote(clean_key, safe='/')}"
+    canonical_uri = (
+        f"/{urllib.parse.quote(bucket.strip('/'))}/{urllib.parse.quote(clean_key, safe='/')}"
+    )
     scope = f"{date_stamp}/{region}/s3/aws4_request"
 
     query_params = {
@@ -355,7 +361,11 @@ def build_hard_multi_tenancy_bundle(
 ) -> dict[str, Any]:
     """Generate a 4-object Hard Multi-Tenancy K8s Bundle: Namespace + NetworkPolicy + ResourceQuota + LimitRange."""
     ns_name = _k8s_slug(team_id, prefix="gp-team", max_len=52)
-    pss = pod_security_level if pod_security_level in {"restricted", "baseline", "privileged"} else "baseline"
+    pss = (
+        pod_security_level
+        if pod_security_level in {"restricted", "baseline", "privileged"}
+        else "baseline"
+    )
     common_labels = {
         "app.kubernetes.io/managed-by": "kube-gpu-cloud",
         "gpu-platform.keti.re.kr/team": _k8s_slug(team_id, prefix="", max_len=48),
@@ -372,7 +382,11 @@ def build_hard_multi_tenancy_bundle(
     network_policy = {
         "apiVersion": "networking.k8s.io/v1",
         "kind": "NetworkPolicy",
-        "metadata": {"name": "deny-cross-tenant-ingress", "namespace": ns_name, "labels": common_labels},
+        "metadata": {
+            "name": "deny-cross-tenant-ingress",
+            "namespace": ns_name,
+            "labels": common_labels,
+        },
         "spec": {
             "podSelector": {},
             "policyTypes": ["Ingress", "Egress"],
@@ -384,7 +398,9 @@ def build_hard_multi_tenancy_bundle(
                     "from": [
                         {
                             "namespaceSelector": {
-                                "matchLabels": {"kubernetes.io/metadata.name": control_plane_namespace}
+                                "matchLabels": {
+                                    "kubernetes.io/metadata.name": control_plane_namespace
+                                }
                             }
                         }
                     ]
@@ -503,10 +519,18 @@ class DistributedAndStorageEngine:
 
         k8s_apply_status = "dry_run_manifest_ready"
         launched_live = False
-        if not dry_run and cluster_registry is not None and hasattr(cluster_registry, "k8s_request"):
+        if (
+            not dry_run
+            and cluster_registry is not None
+            and hasattr(cluster_registry, "k8s_request")
+        ):
             try:
                 sc_svc, _ = cluster_registry.k8s_request(
-                    tenant_id, cluster_id, "POST", f"/api/v1/namespaces/{namespace}/services", mf["headless_service"]
+                    tenant_id,
+                    cluster_id,
+                    "POST",
+                    f"/api/v1/namespaces/{namespace}/services",
+                    mf["headless_service"],
                 )
                 b = backend.strip().lower()
                 if b == "pytorchjob":
@@ -515,7 +539,9 @@ class DistributedAndStorageEngine:
                     path = f"/apis/batch.volcano.sh/v1alpha1/namespaces/{namespace}/jobs"
                 else:
                     path = f"/apis/batch/v1/namespaces/{namespace}/jobs"
-                sc_wl, _ = cluster_registry.k8s_request(tenant_id, cluster_id, "POST", path, mf["workload"])
+                sc_wl, _ = cluster_registry.k8s_request(
+                    tenant_id, cluster_id, "POST", path, mf["workload"]
+                )
                 if 200 <= sc_wl < 300:
                     launched_live = True
                     k8s_apply_status = f"applied_live_http_{sc_wl}"
@@ -539,7 +565,11 @@ class DistributedAndStorageEngine:
                         grant_code=grant_code,
                     )
                     sc_fb, _ = cluster_registry.k8s_request(
-                        tenant_id, cluster_id, "POST", f"/apis/batch/v1/namespaces/{namespace}/jobs", fb_mf["workload"]
+                        tenant_id,
+                        cluster_id,
+                        "POST",
+                        f"/apis/batch/v1/namespaces/{namespace}/jobs",
+                        fb_mf["workload"],
                     )
                     mf = fb_mf
                     launched_live = 200 <= sc_fb < 300
@@ -682,7 +712,9 @@ class DistributedAndStorageEngine:
                                 excl.append(node_name)
                             doc["exclude_nodes"] = excl
                             doc["xid_auto_requeued_from"] = node_name
-                            scheduler_engine._store.put("v2_3_priority_queue", jid, doc, tenant_id=tenant_id)
+                            scheduler_engine._store.put(
+                                "v2_3_priority_queue", jid, doc, tenant_id=tenant_id
+                            )
                             requeued_jobs.append(jid)
 
             if alert_dispatcher is not None:
@@ -692,7 +724,12 @@ class DistributedAndStorageEngine:
                     severity="critical",
                     title=f"DCGM XID {xid_code} Self-Heal on {node_name} (GPU {gpu_index})",
                     message=f"{cls_info['description']} — Node cordoned & drained; {len(requeued_jobs)} job(s) re-queued.",
-                    metadata={"cluster_id": cluster_id, "node": node_name, "gpu_index": gpu_index, "xid": xid_code},
+                    metadata={
+                        "cluster_id": cluster_id,
+                        "node": node_name,
+                        "gpu_index": gpu_index,
+                        "xid": xid_code,
+                    },
                     dry_run=False,
                 )
                 alerts_sent = len(dlvs)
@@ -771,10 +808,16 @@ class DistributedAndStorageEngine:
             raise ValueError("Chunk SHA-256 checksum mismatch")
         with self._lock:
             rec = self._store.get(_NS_CHUNK_UPLOADS, upload_id)
-            if rec is None or rec.get("tenant_id") != tenant_id or rec.get("volume_id") != volume_id:
+            if (
+                rec is None
+                or rec.get("tenant_id") != tenant_id
+                or rec.get("volume_id") != volume_id
+            ):
                 raise KeyError(f"Upload session '{upload_id}' not found")
             if index < 0 or index >= int(rec["total_chunks"]):
-                raise ValueError(f"Chunk index {index} out of range (0..{int(rec['total_chunks']) - 1})")
+                raise ValueError(
+                    f"Chunk index {index} out of range (0..{int(rec['total_chunks']) - 1})"
+                )
             chunks = dict(rec.get("received_chunks") or {})
             chunks[str(index)] = {
                 "size_bytes": len(chunk_bytes),
@@ -803,7 +846,11 @@ class DistributedAndStorageEngine:
     ) -> dict[str, Any]:
         with self._lock:
             rec = self._store.get(_NS_CHUNK_UPLOADS, upload_id)
-            if rec is None or rec.get("tenant_id") != tenant_id or rec.get("volume_id") != volume_id:
+            if (
+                rec is None
+                or rec.get("tenant_id") != tenant_id
+                or rec.get("volume_id") != volume_id
+            ):
                 raise KeyError(f"Upload session '{upload_id}' not found")
             total = int(rec["total_chunks"])
             chunks = dict(rec.get("received_chunks") or {})
@@ -873,9 +920,21 @@ class DistributedAndStorageEngine:
         if apply_live and cluster_registry is not None and hasattr(cluster_registry, "k8s_request"):
             steps = [
                 ("namespace", "/api/v1/namespaces", bundle["manifests"]["namespace"]),
-                ("network_policy", f"/apis/networking.k8s.io/v1/namespaces/{ns}/networkpolicies", bundle["manifests"]["network_policy"]),
-                ("resource_quota", f"/api/v1/namespaces/{ns}/resourcequotas", bundle["manifests"]["resource_quota"]),
-                ("limit_range", f"/api/v1/namespaces/{ns}/limitranges", bundle["manifests"]["limit_range"]),
+                (
+                    "network_policy",
+                    f"/apis/networking.k8s.io/v1/namespaces/{ns}/networkpolicies",
+                    bundle["manifests"]["network_policy"],
+                ),
+                (
+                    "resource_quota",
+                    f"/api/v1/namespaces/{ns}/resourcequotas",
+                    bundle["manifests"]["resource_quota"],
+                ),
+                (
+                    "limit_range",
+                    f"/api/v1/namespaces/{ns}/limitranges",
+                    bundle["manifests"]["limit_range"],
+                ),
             ]
             for label, path, obj in steps:
                 try:
@@ -884,7 +943,10 @@ class DistributedAndStorageEngine:
                 except Exception as exc:
                     applied[label] = f"error:{str(exc)[:80]}"
         else:
-            applied = {k: "manifest_ready" for k in ("namespace", "network_policy", "resource_quota", "limit_range")}
+            applied = {
+                k: "manifest_ready"
+                for k in ("namespace", "network_policy", "resource_quota", "limit_range")
+            }
 
         rec = {
             "tenant_id": tenant_id,
@@ -936,13 +998,19 @@ def register_distributed_and_storage_routes(
             required_scope=scope,
         )
 
-    def _check_vol(tid: str, vol_id: str, actor: str) -> tuple[dict[str, Any] | None, JSONResponse | None]:
+    def _check_vol(
+        tid: str, vol_id: str, actor: str
+    ) -> tuple[dict[str, Any] | None, JSONResponse | None]:
         vmgr = getattr(app.state, "volume_manager", None)
         if vmgr is None:
-            return None, JSONResponse(status_code=503, content={"error": "VolumeManagerUnavailable"})
+            return None, JSONResponse(
+                status_code=503, content={"error": "VolumeManagerUnavailable"}
+            )
         vol = vmgr.get_volume(tid, vol_id)
         if vol is None:
-            return None, JSONResponse(status_code=404, content={"error": f"Volume '{vol_id}' not found"})
+            return None, JSONResponse(
+                status_code=404, content={"error": f"Volume '{vol_id}' not found"}
+            )
         gr_mgr = getattr(app.state, "guardrail_profile_manager", None)
         eff = (
             gr_mgr.resolve_effective(
@@ -984,7 +1052,9 @@ def register_distributed_and_storage_routes(
                 framework=str(body.get("framework") or "torchrun_fsdp"),
                 image=str(body.get("image") or "nvcr.io/nvidia/pytorch:24.10-py3"),
                 nnodes=int(body.get("nnodes") or 2),
-                gpus_per_node=int(body.get("gpus_per_node") if body.get("gpus_per_node") is not None else 4),
+                gpus_per_node=int(
+                    body.get("gpus_per_node") if body.get("gpus_per_node") is not None else 4
+                ),
                 cpus_per_node=int(body.get("cpus_per_node") or 16),
                 memory_gib=int(body.get("memory_gib") or 128),
                 entrypoint=str(body.get("entrypoint") or "train.py"),
@@ -1167,7 +1237,10 @@ def register_distributed_and_storage_routes(
         pvc_gateway_pod = {
             "apiVersion": "v1",
             "kind": "Pod",
-            "metadata": {"name": _k8s_slug(f"vol-gw-{vol.get('name', vol_id)}", prefix="gp"), "namespace": str(vol.get("namespace") or "default")},
+            "metadata": {
+                "name": _k8s_slug(f"vol-gw-{vol.get('name', vol_id)}", prefix="gp"),
+                "namespace": str(vol.get("namespace") or "default"),
+            },
             "spec": {
                 "restartPolicy": "Never",
                 "containers": [
@@ -1181,7 +1254,9 @@ def register_distributed_and_storage_routes(
                 "volumes": [
                     {
                         "name": "target-pvc",
-                        "persistentVolumeClaim": {"claimName": str(vol.get("k8s_pvc_name") or vol.get("name") or vol_id)},
+                        "persistentVolumeClaim": {
+                            "claimName": str(vol.get("k8s_pvc_name") or vol.get("name") or vol_id)
+                        },
                     }
                 ],
             },
@@ -1203,7 +1278,10 @@ def register_distributed_and_storage_routes(
         tid, _actor = _auth(authorization, scope="monitoring:read")
         rec = eng.get_team_isolation(tid, team_id)
         if rec is None:
-            return JSONResponse(status_code=404, content={"error": f"No K8s isolation policy found for team '{team_id}'"})
+            return JSONResponse(
+                status_code=404,
+                content={"error": f"No K8s isolation policy found for team '{team_id}'"},
+            )
         return rec
 
     @app.post("/api/v1/teams/{team_id}/k8s-isolation", include_in_schema=False)
