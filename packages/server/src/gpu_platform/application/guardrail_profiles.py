@@ -210,6 +210,8 @@ class GuardrailProfileManager:
         *,
         user_account_manager=None,
         team_budget_cap_manager=None,
+        smart_allocator_manager=None,
+        scheduling_policy_engine=None,
     ) -> list[dict[str, Any]]:
         rows = self._store.list(_NS_TEAMS_GOV, tenant_id=tenant_id)
         by_id: dict[str, dict[str, Any]] = {str(r["team_id"]): dict(r) for r in rows}
@@ -261,9 +263,19 @@ class GuardrailProfileManager:
             lim = int(rec.get("monthly_budget_microcredits", 0))
             spent = int(rec.get("spent_microcredits", 0))
             pct = round((spent / lim) * 100.0, 1) if lim > 0 else 0.0
+            max_conc = int(rec.get("max_concurrent_gpus", 0))
+            active_team_gpus = self.compute_team_active_gpus(
+                tenant_id=tenant_id,
+                team_id=tid_name,
+                user_account_manager=user_account_manager,
+                smart_allocator_manager=smart_allocator_manager,
+                scheduling_policy_engine=scheduling_policy_engine,
+            )
             out.append(
                 {
                     **rec,
+                    "max_concurrent_gpus": max_conc,
+                    "active_gpus": active_team_gpus,
                     "member_count": member_counts.get(tid_name, 0),
                     "utilization_pct": pct,
                 }
@@ -285,6 +297,7 @@ class GuardrailProfileManager:
         description: str = "",
         default_guardrail_id: str = "gr-standard-researcher",
         monthly_budget_microcredits: int = 250000,
+        max_concurrent_gpus: int = 0,
         exceed_action: str = "block",
         team_budget_cap_manager=None,
     ) -> dict[str, Any]:
@@ -297,6 +310,7 @@ class GuardrailProfileManager:
         if action not in {"block", "downgrade_to_spot", "warn_only"}:
             raise ValueError("exceed_action must be 'block', 'downgrade_to_spot', or 'warn_only'")
         lim = max(0, int(monthly_budget_microcredits))
+        max_conc = max(0, int(max_concurrent_gpus))
         now = _now_iso()
         with self._lock:
             prev = self._store.get(_NS_TEAMS_GOV, self._tkey(tenant_id, clean_tid))
@@ -307,6 +321,7 @@ class GuardrailProfileManager:
                 "description": (description or "").strip(),
                 "default_guardrail_id": (default_guardrail_id or "").strip() or "gr-standard-researcher",
                 "monthly_budget_microcredits": lim,
+                "max_concurrent_gpus": max_conc,
                 "spent_microcredits": int(prev.get("spent_microcredits", 0)) if prev else 0,
                 "exceed_action": action,
                 "created_at": str(prev.get("created_at", now)) if prev else now,
@@ -397,6 +412,7 @@ class GuardrailProfileManager:
             "personal_spent_microcredits": personal_spent,
             "team_budget_microcredits": team_budget_limit,
             "team_spent_microcredits": team_budget_spent,
+            "team_max_concurrent_gpus": int(team_rec.get("max_concurrent_gpus", 0)) if team_rec else 0,
             "team_exceed_action": str(team_rec.get("exceed_action", "block")) if team_rec else "block",
         }
 
@@ -610,6 +626,59 @@ class GuardrailProfileManager:
                 pass
         return total
 
+    def compute_team_active_gpus(
+        self,
+        *,
+        tenant_id: str,
+        team_id: str,
+        user_account_manager=None,
+        smart_allocator_manager=None,
+        scheduling_policy_engine=None,
+    ) -> int:
+        """Count currently claimed/queued/running GPUs across all members of a team."""
+        clean_team = str(team_id or "default").strip()
+        member_aliases: set[str] = set()
+        if user_account_manager is not None and hasattr(user_account_manager, "list_users"):
+            try:
+                for u in user_account_manager.list_users(tenant_id):
+                    if str(u.get("team_id") or "default").strip() == clean_team:
+                        uname = str(u.get("username") or "").strip()
+                        uid = str(u.get("id") or "").strip()
+                        if uname:
+                            member_aliases.add(uname)
+                            member_aliases.add(f"user:{uname}")
+                        if uid:
+                            member_aliases.add(uid)
+            except Exception:
+                pass
+        total = 0
+        if smart_allocator_manager is not None and hasattr(smart_allocator_manager, "list_allocations"):
+            try:
+                for alloc in smart_allocator_manager.list_allocations(tenant_id):
+                    if str(alloc.get("status") or "") not in {"Active", "Allocated"}:
+                        continue
+                    a_team = str(alloc.get("team") or alloc.get("team_id") or "").strip()
+                    a_owner = str(alloc.get("owner") or "").strip()
+                    if (a_team and a_team == clean_team) or (a_owner and a_owner in member_aliases):
+                        total += max(1, int(alloc.get("gpu_count", 1)))
+            except Exception:
+                pass
+        if scheduling_policy_engine is not None and hasattr(scheduling_policy_engine, "list_jobs"):
+            try:
+                for job in scheduling_policy_engine.list_jobs(tenant_id):
+                    if str(job.get("state") or "") not in {"Queued", "Running", "PendingApproval", "PausedByPreemption"}:
+                        continue
+                    j_gpus = int(job.get("gpus", 0) or 0)
+                    if j_gpus <= 0:
+                        continue
+                    j_team = str(job.get("team_id") or "").strip()
+                    j_owner = str(job.get("owner_id") or "").strip()
+                    if (j_team and j_team == clean_team) or (j_owner and j_owner in member_aliases):
+                        total += j_gpus
+            except Exception:
+                pass
+        return total
+
     def check_action(
         self,
         *,
@@ -766,6 +835,30 @@ class GuardrailProfileManager:
                     f"({personal_spent} + {estimated_microcredits} > {personal_lim} µC)."
                 ),
             }
+        # Team concurrent GPU quota enforcement
+        team_max_gpus = int(eff.get("team_max_concurrent_gpus") or 0)
+        if team_max_gpus > 0 and gpus is not None and int(gpus) > 0:
+            team_active = self.compute_team_active_gpus(
+                tenant_id=tenant_id,
+                team_id=str(eff.get("team_id") or "default"),
+                user_account_manager=user_account_manager,
+                smart_allocator_manager=smart_allocator_manager,
+                scheduling_policy_engine=scheduling_policy_engine,
+            )
+            if (team_active + int(gpus)) > team_max_gpus:
+                return False, {
+                    "code": "TeamQuotaExceeded",
+                    "status_code": 403,
+                    "team_id": eff["team_id"],
+                    "rule": "team_max_concurrent_gpus",
+                    "active_gpus": team_active,
+                    "requested_gpus": int(gpus),
+                    "limit_gpus": team_max_gpus,
+                    "message": (
+                        f"Team '{eff['team_id']}' concurrent GPU quota exceeded "
+                        f"({team_active} active + {gpus} requested > {team_max_gpus} GPUs)."
+                    ),
+                }
         # Team hard budget cap enforcement
         team_lim = int(eff.get("team_budget_microcredits") or 0)
         team_spent = int(eff.get("team_spent_microcredits") or 0)
@@ -962,6 +1055,8 @@ def register_guardrail_profile_routes(
             tid,
             user_account_manager=getattr(app.state, "user_account_manager", None),
             team_budget_cap_manager=getattr(app.state, "team_budget_cap_manager", None),
+            smart_allocator_manager=getattr(app.state, "smart_gpu_allocator_manager", None),
+            scheduling_policy_engine=getattr(app.state, "scheduler_engine", None),
         )
         return JSONResponse({"items": items, "count": len(items)})
 
@@ -993,6 +1088,7 @@ def register_guardrail_profile_routes(
                 description=str(body.get("description", "")),
                 default_guardrail_id=str(body.get("default_guardrail_id", "gr-standard-researcher")),
                 monthly_budget_microcredits=int(body.get("monthly_budget_microcredits", 250000)),
+                max_concurrent_gpus=int(body.get("max_concurrent_gpus", 0)),
                 exceed_action=raw_action,
                 team_budget_cap_manager=getattr(app.state, "team_budget_cap_manager", None),
             )

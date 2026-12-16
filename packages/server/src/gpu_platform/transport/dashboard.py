@@ -1010,7 +1010,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
       </div>
     </div>
     <button id="themeToggleBtn" class="icon-btn" title="Toggle Light / Dark Theme" aria-label="Toggle Theme"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
-    <button id="langToggleBtn" class="icon-btn" style="font-size:11.5px;font-weight:600;">KO</button>
+    <button id="langToggleBtn" class="icon-btn" style="font-size:11.5px;font-weight:600;" title="Current: English · Click to switch to 한국어"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>EN</span></button>
     <button id="rightDrawerBtn" class="icon-btn" title="AI Copilot &amp; Inspector"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Copilot</span></button>
     <button id="authOpenBtn" style="height:30px;padding:0 12px;font-size:12px;">Sign In</button>
   </div>
@@ -1035,8 +1035,8 @@ DASHBOARD_HTML = """<!DOCTYPE html>
         <div class="nav-group-items">
           <button class="nav-item sub" data-page="telemetry"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span><span data-i18n="nav_telemetry">Live Telemetry</span></button>
           <button class="nav-item sub" data-page="topology"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><line x1="12" y1="7.5" x2="6.3" y2="16.8"/><line x1="12" y1="7.5" x2="17.7" y2="16.8"/><line x1="7.5" y1="19" x2="16.5" y2="19"/></svg></span><span data-i18n="nav_topology">Fabric Topology</span></button>
-          <button class="nav-item sub" data-page="services"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></span><span data-i18n="nav_services">Services &amp; Storage</span></button>
-          <button class="nav-item sub" data-page="noc"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><span data-i18n="nav_noc">Alerts &amp; Ops</span></button>
+          <button class="nav-item sub" data-page="services" data-admin-only="1"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></span><span data-i18n="nav_services">Services &amp; Storage</span></button>
+          <button class="nav-item sub" data-page="noc" data-admin-only="1"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><span data-i18n="nav_noc">Alerts &amp; Ops</span></button>
         </div>
       </div>
 
@@ -1054,15 +1054,15 @@ DASHBOARD_HTML = """<!DOCTYPE html>
 
       <div class="nav-group" data-group="scheduling">
         <button type="button" class="nav-group-toggle" data-toggle-group="scheduling">
-          <span data-i18n="grp_sched">Scheduling &amp; FinOps</span><span class="nav-chevron">▾</span>
+          <span id="navSchedGrpLbl" data-i18n="grp_sched">Scheduling &amp; FinOps</span><span class="nav-chevron">▾</span>
         </button>
         <div class="nav-group-items">
           <button class="nav-item sub" data-page="scheduler"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><span data-i18n="nav_scheduler">Scheduler &amp; Calendar</span></button>
-          <button class="nav-item sub" data-page="finops"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></span><span data-i18n="nav_finops">FinOps &amp; Billing</span></button>
+          <button class="nav-item sub" data-page="finops" data-admin-only="1"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></span><span data-i18n="nav_finops">FinOps &amp; Billing</span></button>
         </div>
       </div>
 
-      <div class="nav-group" data-group="admin">
+      <div class="nav-group" data-group="admin" data-admin-only="1">
         <button type="button" class="nav-group-toggle" data-toggle-group="admin">
           <span data-i18n="grp_admin">Administration</span><span class="nav-chevron">▾</span>
         </button>
@@ -1358,7 +1358,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
             </div>
             <div style="display:flex;gap:8px;align-items:center;">
               <button type="button" id="refreshFleetBtn" class="secondary" style="padding:4px 10px;font-size:12px;">Refresh Fleet</button>
-              <button type="button" data-jump="clusters" class="secondary" style="padding:4px 10px;font-size:12px;">+ Manage Clusters</button>
+              <button type="button" data-jump="clusters" data-admin-only="1" class="secondary" style="padding:4px 10px;font-size:12px;">+ Manage Clusters</button>
             </div>
           </div>
           <div id="fleetOverviewGrid" class="fleet-grid">
@@ -1403,13 +1403,13 @@ DASHBOARD_HTML = """<!DOCTYPE html>
               <span class="panel-desc">Jump to daily workflows</span>
             </div>
             <div class="row-form" style="margin-bottom:0;">
-              <button data-jump="clusters">Register Cluster</button>
+              <button data-jump="clusters" data-admin-only="1">Register Cluster</button>
               <button data-jump="connect" class="secondary">Connect AI Agent (MCP)</button>
               <button data-jump="workspaces" class="secondary">Launch GPU Workspace</button>
               <button data-jump="activity" class="secondary">My Usage &amp; Logs</button>
               <button data-jump="telemetry" class="secondary">Live Telemetry</button>
               <button data-jump="topology" class="secondary">Fabric Topology</button>
-              <button data-jump="services" class="secondary">Services &amp; Storage</button>
+              <button data-jump="services" data-admin-only="1" class="secondary">Services &amp; Storage</button>
               <a href="/status" target="_blank" style="text-decoration:none;"><button type="button" class="secondary">Public /status ↗</button></a>
             </div>
           </div>
@@ -1742,7 +1742,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
             <button id="simSchedBtn" class="secondary">What-If Simulator</button>
             <button id="loadPartitionsBtn" class="secondary">Load Partitions</button>
           </div>
-          <div class="row-form">
+          <div class="row-form" data-admin-only="1">
             <input id="approveJobId" type="text" placeholder="PendingApproval job_id" style="width:200px;" />
             <button id="approveJobBtn" class="okbtn">4-Eyes Approve Job</button>
           </div>
@@ -3006,6 +3006,9 @@ DASHBOARD_HTML = """<!DOCTYPE html>
     <div class="field"><label>Description</label><input id="teamDescInput" type="text" placeholder="LLM pretraining &amp; fine-tuning team" /></div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
       <div class="field"><label>Monthly Budget Cap (µC, 0=Unlimited)</label><input id="teamBudgetInput" type="number" value="250000" min="0" step="10000" /></div>
+      <div class="field"><label>Team Max Concurrent GPUs (0=Unlimited)</label><input id="teamMaxConcurrentGpusInput" type="number" value="0" min="0" max="512" step="1" /></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
       <div class="field">
         <label>When Budget Exceeded</label>
         <select id="teamExceedInput">
@@ -3014,8 +3017,8 @@ DASHBOARD_HTML = """<!DOCTYPE html>
           <option value="warn_only">Warn Only</option>
         </select>
       </div>
+      <div class="field"><label>Default Team Guardrail</label><select id="teamDefaultGuardrail"></select></div>
     </div>
-    <div class="field"><label>Default Team Guardrail</label><select id="teamDefaultGuardrail"></select></div>
     <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px;">
       <button type="button" id="cancelTeamModalBtn" class="secondary">Cancel</button>
       <button type="button" id="saveTeamBtn">Save Team</button>
@@ -3348,8 +3351,12 @@ const PAGE_TITLES = {
   connect: { en: "Connect AI Agent (MCP)", ko: "AI 에이전트 연결 (MCP & 키)" },
 };
 
+const ADMIN_ONLY_PAGES = new Set(["clusters", "users", "iam", "noc", "services", "finops"]);
+let currentUserIsAdmin = true;
+
 function navigateTo(pageId) {
   if (!PAGE_TITLES[pageId]) pageId = "overview";
+  if (!currentUserIsAdmin && ADMIN_ONLY_PAGES.has(pageId)) pageId = "overview";
   activePage = pageId;
   document.querySelectorAll(".page-view").forEach((el) => el.classList.toggle("active", el.id === "page-" + pageId));
   document.querySelectorAll("#leftNav .nav-item").forEach((btn) => {
@@ -3909,17 +3916,20 @@ function renderTeamsGovTable() {
         const sp = Number(t.spent_microcredits || 0);
         const pct = Math.min(100, Number(t.utilization_pct || 0));
         const gr = grMap[t.default_guardrail_id];
+        const maxConc = Number(t.max_concurrent_gpus || 0);
+        const actG = Number(t.active_gpus || 0);
+        const gpuQuotaTxt = maxConc > 0 ? `${actG} / ${maxConc} GPUs` : `${actG} active (Unlimited)`;
         return `<tr>
           <td><strong>${esc(t.display_name || t.team_id)}</strong><div class="mono" style="color:var(--muted);font-size:11px;">${esc(t.team_id)}${t.description ? ` · ${esc(t.description)}` : ""}</div></td>
-          <td class="mono">${esc(t.member_count ?? 0)} users</td>
-          <td><span class="badge">${esc(gr ? `${gr.badge || "🛡️"} ${gr.name}` : (t.default_guardrail_id || "-"))}</span></td>
+          <td class="mono">${esc(t.member_count ?? 0)} users<div style="font-size:10.5px;color:var(--muted);">GPU Quota: ${esc(gpuQuotaTxt)}</div></td>
+          <td><span class="badge">${esc(gr ? gr.name : (t.default_guardrail_id || "-"))}</span></td>
           <td>
             <div class="mono" style="font-size:11.5px;">${sp.toLocaleString()} / ${lim > 0 ? lim.toLocaleString() + " µC" : "Unlimited"} ${lim > 0 ? `(${pct}%)` : ""}</div>
             ${lim > 0 ? `<div class="mini-bar" style="margin-top:4px;"><div class="mini-bar-fill ${pct >= 90 ? "bad" : ""}" style="width:${pct}%"></div></div>` : ""}
           </td>
           <td><span class="pill ${t.exceed_action === "block" ? "warn" : "ok"}">${esc(t.exceed_action || "block")}</span></td>
           <td style="display:flex;gap:5px;">
-            <button type="button" class="secondary" style="padding:3px 8px;font-size:11px;" data-edit-team="${esc(t.team_id)}">✎ Edit</button>
+            <button type="button" class="secondary" style="padding:3px 8px;font-size:11px;" data-edit-team="${esc(t.team_id)}">Edit</button>
             <button type="button" class="danger" style="padding:3px 8px;font-size:11px;" data-delete-team="${esc(t.team_id)}">Delete</button>
           </td>
         </tr>`;
@@ -4714,7 +4724,7 @@ function renderMultiClusterBar(clusters, activeCid) {
     </div>
     <div class="mc-bar-actions">
       <button type="button" class="secondary" data-jump="overview" style="padding:4px 10px;font-size:11.5px;">Fleet</button>
-      <button type="button" class="secondary" data-jump="clusters" style="padding:4px 10px;font-size:11.5px;">+ Add Cluster</button>
+      ${currentUserIsAdmin ? '<button type="button" class="secondary" data-jump="clusters" data-admin-only="1" style="padding:4px 10px;font-size:11.5px;">+ Add Cluster</button>' : ""}
     </div>`;
 }
 
@@ -6098,15 +6108,16 @@ async function toggleSse() {
 // --- Command Palette (Arrow Keys + Quick Actions) & Persisted i18n (v4.4.0) ---
 const I18N = {
   en: {
-    title: "Kube GPU Cloud Console",
-    langBtn: "한국어",
-    search: "Search pages, actions, or ask Copilot…",
-    grp_obs: "Observability", grp_compute: "Compute & AI", grp_sched: "Scheduling & FinOps", grp_admin: "Administration",
-    nav_overview: "Overview", nav_connect: "Connect AI Agent (MCP)", nav_telemetry: "Live Telemetry", nav_topology: "Fabric Topology", nav_services: "Services & Storage", nav_noc: "Alerts & Ops",
+    title: "Kube GPU Cloud",
+    langBtn: "EN",
+    langTitle: "Current: English · Click to switch to 한국어",
+    search: "Search or jump to…",
+    grp_obs: "Observability", grp_compute: "Compute & AI", grp_sched: "Scheduling & FinOps", grp_sched_user: "Scheduling", grp_admin: "Administration",
+    nav_overview: "Overview", nav_activity: "My Usage & Logs", nav_connect: "Connect AI Agent (MCP)", nav_telemetry: "Live Telemetry", nav_topology: "Fabric Topology", nav_services: "Services & Storage", nav_noc: "Alerts & Ops",
     nav_compute: "Smart GPU Allocator", nav_jobs: "Workloads & Jobs", nav_workspaces: "Workspaces & Apps",
     nav_llm: "LLM & Eval Lab", nav_scheduler: "Scheduler & Calendar", nav_finops: "FinOps & Billing",
     nav_clusters: "Clusters (Kubeconfig)", nav_users: "Users & Directory", nav_iam: "IAM, Keys & Audit",
-    hdr_overview: "Cluster Overview", hdr_smart_alloc: "Smart GPU Allocator & Workload Fit",
+    hdr_overview: "Cluster Overview", hdr_activity: "My Usage, Quotas & Activity Logs", hdr_smart_alloc: "Smart GPU Allocator & Workload Fit",
     hdr_compute_title: "Smart GPU Allocator", sub_compute: "Workload physics VRAM/TFLOPS/HBM matching, 5-dimension scoring & atomic GPU/MIG/NVLink claiming.",
     btn_view_jobs: "🚀 View Workloads & Jobs →", hdr_fleet_overview: "Multi-Cluster Fleet Overview", lbl_target_cluster: "Target Cluster", lbl_workload_type: "Workload Type", lbl_model_size: "Model Size (Billion Params)", lbl_req_storage: "Required Storage (GiB, optional)", lbl_objective: "Optimization Objective",
     btn_match_gpu: "Auto-Match Best GPU", btn_alloc_gpu: "Allocate Live GPU", btn_refresh_allocs: "↻ Refresh Allocations",
@@ -6126,15 +6137,16 @@ const I18N = {
     chk_topo: "3. Create Users & Roles", chk_team: "4. Connect AI Agent (Key & MCP)", chk_alloc: "5. Match or Allocate GPU",
   },
   ko: {
-    title: "Kube GPU Cloud 통합 콘솔",
-    langBtn: "EN",
+    title: "Kube GPU Cloud",
+    langBtn: "한국어",
+    langTitle: "현재: 한국어 · 클릭하여 English로 전환",
     search: "검색 · 빠른 실행 · 코파일럿…",
-    grp_obs: "모니터링 · 관제", grp_compute: "컴퓨트 · AI", grp_sched: "스케줄링 · 비용", grp_admin: "관리 · 보안",
-    nav_overview: "개요 대시보드", nav_connect: "AI 에이전트 연결 (MCP)", nav_telemetry: "실시간 텔레메트리", nav_topology: "패브릭 토폴로지", nav_services: "서비스 · 스토리지", nav_noc: "경보 · 운영",
+    grp_obs: "모니터링", grp_compute: "컴퓨트 · AI", grp_sched: "스케줄링 · 비용", grp_sched_user: "스케줄링", grp_admin: "관리 · 보안",
+    nav_overview: "개요 대시보드", nav_activity: "내 사용량 · 로그", nav_connect: "AI 에이전트 연결 (MCP)", nav_telemetry: "실시간 텔레메트리", nav_topology: "패브릭 토폴로지", nav_services: "서비스 · 스토리지", nav_noc: "경보 · 운영",
     nav_compute: "스마트 GPU 할당", nav_jobs: "워크로드 & 작업", nav_workspaces: "워크스페이스 & 앱",
     nav_llm: "LLM & Eval 랩", nav_scheduler: "스케줄러 & 예약", nav_finops: "FinOps & 정산",
     nav_clusters: "클러스터 등록 (Kubeconfig)", nav_users: "사용자 디렉터리", nav_iam: "권한(IAM) · 키 · 감사",
-    hdr_overview: "클러스터 개요 대시보드", hdr_smart_alloc: "스마트 GPU 자동 추천 & 할당",
+    hdr_overview: "클러스터 개요", hdr_activity: "내 사용량 · 쿼터 · 로그", hdr_smart_alloc: "스마트 GPU 자동 추천 & 할당",
     hdr_compute_title: "스마트 GPU 자동 할당기", sub_compute: "모델 크기·워크로드 기반 VRAM/TFLOPS/스토리지 물리 계산 및 최적 GPU 자동 매칭·할당.",
     btn_view_jobs: "🚀 워크로드 & 작업 보기 →", hdr_fleet_overview: "멀티클러스터 통합 플릿 현황", lbl_target_cluster: "대상 클러스터", lbl_workload_type: "워크로드 유형", lbl_model_size: "모델 크기 (B 파라미터)", lbl_req_storage: "필요 스토리지 (GiB, 선택)", lbl_objective: "최적화 기준",
     btn_match_gpu: "최적 GPU 자동 매칭", btn_alloc_gpu: "실시간 GPU 할당", btn_refresh_allocs: "↻ 할당 목록 새로고침",
@@ -6160,12 +6172,19 @@ function applyLanguage(lang) {
   localStorage.setItem("gp_lang", curLang);
   const t = I18N[curLang];
   $("consoleTitle").textContent = t.title;
-  $("langToggleBtn").textContent = t.langBtn;
+  const lb = $("langToggleBtn");
+  if (lb) {
+    lb.innerHTML = `<svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>${esc(t.langBtn)}</span>`;
+    lb.title = t.langTitle || t.langBtn;
+  }
   $("searchPlaceholder").textContent = t.search;
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const k = el.getAttribute("data-i18n");
     if (k && t[k]) el.textContent = t[k];
   });
+  if ($("navSchedGrpLbl") && !currentUserIsAdmin) {
+    $("navSchedGrpLbl").textContent = t.grp_sched_user || "Scheduling";
+  }
   $("pageBreadcrumb").textContent = PAGE_TITLES[activePage][curLang];
   updateOnboardingChecklist();
 }
@@ -6178,48 +6197,51 @@ let palEntries = [];
 let palActiveIdx = 0;
 
 function getPaletteQuickActions() {
-  return [
+  const actions = [
     {
-      label: curLang === "ko" ? "🔌 빠른 실행: AI 에이전트 연결 (MCP URL & 개인 키 발급)" : "🔌 Action: Connect AI Agent (MCP URL & Personal Key)",
+      label: curLang === "ko" ? "빠른 실행: AI 에이전트 연결 (MCP URL & 개인 키 발급)" : "Action: Connect AI Agent (MCP URL & Personal Key)",
       hint: "MCP",
       run: () => navigateTo("connect"),
     },
     {
-      label: curLang === "ko" ? "☸️ 빠른 실행: Kubeconfig 클러스터 등록" : "☸️ Action: Register Kubernetes Cluster (Kubeconfig)",
+      label: curLang === "ko" ? "빠른 실행: Kubeconfig 클러스터 등록" : "Action: Register Kubernetes Cluster (Kubeconfig)",
       hint: "Admin",
+      adminOnly: true,
       run: () => navigateTo("clusters"),
     },
     {
-      label: curLang === "ko" ? "🔐 빠른 실행: 내 계정 · 비밀번호 변경" : "🔐 Action: My Account & Change Password",
+      label: curLang === "ko" ? "빠른 실행: 내 계정 · 비밀번호 변경" : "Action: My Account & Change Password",
       hint: "Security",
       run: () => openAccountModal(),
     },
     {
-      label: curLang === "ko" ? "⚡ 빠른 실행: 실제 K8s 클러스터 동기화" : "⚡ Action: Sync Live Kubernetes Cluster",
-      hint: "K8s + DCGM",
-      run: () => { navigateTo("topology"); syncClusterTopology("k8s"); },
+      label: curLang === "ko" ? "빠른 실행: 실시간 GPU 워크스페이스 실행" : "Action: Launch Live GPU Workspace",
+      hint: "IDE",
+      run: () => navigateTo("workspaces"),
     },
     {
-      label: curLang === "ko" ? "⚡ 빠른 실행: 다크 / 라이트 테마 전환" : "⚡ Action: Toggle Dark / Light Theme",
+      label: curLang === "ko" ? "빠른 실행: 다크 / 라이트 테마 전환" : "Action: Toggle Dark / Light Theme",
       hint: "Theme",
       run: () => applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"),
     },
     {
-      label: curLang === "ko" ? "⚡ 빠른 실행: 언어 전환 (한국어 / EN)" : "⚡ Action: Switch Language (EN / 한국어)",
+      label: curLang === "ko" ? "빠른 실행: 언어 전환 (현재: 한국어 → EN)" : "Action: Switch Language (Current: EN → 한국어)",
       hint: "i18n",
       run: () => toggleLanguage(),
     },
     {
-      label: curLang === "ko" ? "⚡ 빠른 실행: 좀비 GPU 탐지 스캔" : "⚡ Action: Scan Idle Zombie GPUs",
+      label: curLang === "ko" ? "빠른 실행: 좀비 GPU 탐지 스캔" : "Action: Scan Idle Zombie GPUs",
       hint: "Ops",
+      adminOnly: true,
       run: () => { navigateTo("noc"); loadIdleRadarTable(false); },
     },
     {
-      label: curLang === "ko" ? "⚡ 빠른 실행: 스마트 GPU 최적 매칭" : "⚡ Action: Auto-Match Best GPU",
+      label: curLang === "ko" ? "빠른 실행: 스마트 GPU 최적 매칭" : "Action: Auto-Match Best GPU",
       hint: "Allocator",
       run: () => { navigateTo("compute"); $("v40MatchGpuBtn")?.click(); },
     },
   ];
+  return currentUserIsAdmin ? actions : actions.filter((a) => !a.adminOnly);
 }
 
 function updatePaletteHighlight() {
@@ -6243,6 +6265,7 @@ function renderPaletteItems(filterText) {
     }
   }
   for (const [pageId, labels] of Object.entries(PAGE_TITLES)) {
+    if (!currentUserIsAdmin && ADMIN_ONLY_PAGES.has(pageId)) continue;
     const label = `${labels.en} · ${labels.ko}`;
     if (!q || label.toLowerCase().includes(q) || pageId.includes(q)) {
       palEntries.push({
@@ -6254,7 +6277,7 @@ function renderPaletteItems(filterText) {
   }
   if (q) {
     palEntries.push({
-      label: `🤖 Ask Air-Gapped Copilot: "${filterText}"`,
+      label: `Ask Air-Gapped Copilot: "${filterText}"`,
       hint: "Copilot",
       run: () => {
         $("rightSidebar").classList.remove("collapsed");
@@ -7812,17 +7835,25 @@ async function loadMyMcpKeys(silent = false) {
 
 // --- v4.9.0 Role-Aware Console UX, My Account & Password Change, Admin Welcome Kit ---
 function applyRoleAwareUi(prof) {
-  const adminGrp = document.querySelector('#leftNav .nav-group[data-group="admin"]');
   const banner = $("personaBanner");
   if (!prof || !prof.authenticated) {
-    if (adminGrp) adminGrp.style.display = "";
+    currentUserIsAdmin = true;
+    document.querySelectorAll('[data-admin-only="1"]').forEach((el) => { el.style.display = ""; });
+    if ($("navSchedGrpLbl")) $("navSchedGrpLbl").textContent = (I18N[curLang] || I18N.en).grp_sched;
     if (banner) banner.style.display = "none";
     return;
   }
   const isAdmin = !!prof.is_admin || (prof.scopes || []).includes("*") || (prof.scopes || []).includes("ops:admin");
-  // Hide Administration group for non-admin users so Researchers never hit 403 dead-ends
-  if (adminGrp) adminGrp.style.display = isAdmin ? "" : "none";
-  if (!isAdmin && ["clusters", "users", "iam"].includes(activePage)) {
+  currentUserIsAdmin = isAdmin;
+  // Cleanly separate Admin-only operational pages & controls from Researcher/User views
+  document.querySelectorAll('[data-admin-only="1"]').forEach((el) => {
+    el.style.display = isAdmin ? "" : "none";
+  });
+  if ($("navSchedGrpLbl")) {
+    const t = I18N[curLang] || I18N.en;
+    $("navSchedGrpLbl").textContent = isAdmin ? t.grp_sched : (t.grp_sched_user || "Scheduling");
+  }
+  if (!isAdmin && ADMIN_ONLY_PAGES.has(activePage)) {
     navigateTo("overview");
   }
   // Tailor Overview persona welcome banner & checklist steps to Admin Day-0 vs User Day-1
@@ -8351,6 +8382,7 @@ $("openTeamModalBtn")?.addEventListener("click", () => {
   if ($("teamNameInput")) $("teamNameInput").value = "";
   if ($("teamDescInput")) $("teamDescInput").value = "";
   if ($("teamBudgetInput")) $("teamBudgetInput").value = "250000";
+  if ($("teamMaxConcurrentGpusInput")) $("teamMaxConcurrentGpusInput").value = "0";
   $("teamModal")?.classList.add("open");
 });
 ["closeTeamModalBtn", "cancelTeamModalBtn"].forEach((id) => $(id)?.addEventListener("click", () => $("teamModal")?.classList.remove("open")));
@@ -8363,11 +8395,12 @@ $("saveTeamBtn")?.addEventListener("click", async () => {
         display_name: $("teamNameInput")?.value.trim(),
         description: $("teamDescInput")?.value.trim(),
         monthly_budget_microcredits: Number($("teamBudgetInput")?.value || 0),
+        max_concurrent_gpus: Number($("teamMaxConcurrentGpusInput")?.value || 0),
         exceed_action: $("teamExceedInput")?.value || "block",
         default_guardrail_id: $("teamDefaultGuardrail")?.value || "gr-standard-researcher",
       });
       $("teamModal")?.classList.remove("open");
-      showToast("Team budget & default guardrail saved!", "ok");
+      showToast("Team budget, GPU quota & default guardrail saved!", "ok");
       await loadTeamsAndGuardrails(true);
     } catch (err) {
       showToast(err.message, "bad");
@@ -8456,6 +8489,7 @@ document.body.addEventListener("click", async (e) => {
       if ($("teamNameInput")) $("teamNameInput").value = t.display_name || t.team_id;
       if ($("teamDescInput")) $("teamDescInput").value = t.description || "";
       if ($("teamBudgetInput")) $("teamBudgetInput").value = String(t.monthly_budget_microcredits || 0);
+      if ($("teamMaxConcurrentGpusInput")) $("teamMaxConcurrentGpusInput").value = String(t.max_concurrent_gpus || 0);
       if ($("teamExceedInput")) $("teamExceedInput").value = t.exceed_action || "block";
       if ($("teamDefaultGuardrail")) $("teamDefaultGuardrail").value = t.default_guardrail_id || "gr-standard-researcher";
       $("teamModal")?.classList.add("open");
@@ -8871,9 +8905,12 @@ async function loadMyActivityDashboard(silent = false) {
       const skus = (gr.allowed_skus || []).length ? gr.allowed_skus.join(", ") : "All GPU SKUs";
       const clss = (gr.allowed_clusters || []).length ? gr.allowed_clusters.join(", ") : "All Clusters";
       const blkd = (gr.blocked_mcp_tools || []).length ? `${gr.blocked_mcp_tools.length} restricted` : "None";
+      const tq = sum.team_quota || {};
+      const teamGpuTxt = tq.team_max_concurrent_gpus > 0 ? `${tq.team_active_gpus || 0} / ${tq.team_max_concurrent_gpus} GPUs` : "Unlimited";
       $("actGuardrailGrid").innerHTML = [
         ["Max GPUs / Job", gr.max_gpus_per_job ? `${gr.max_gpus_per_job} GPUs` : "Unlimited"],
-        ["Max Concurrent GPUs", gr.max_concurrent_gpus ? `${gr.max_concurrent_gpus} GPUs` : "Unlimited"],
+        ["My Concurrent GPUs", gr.max_concurrent_gpus ? `${gr.max_concurrent_gpus} GPUs` : "Unlimited"],
+        ["Team GPU Quota", teamGpuTxt],
         ["User / Team PVC Cap", `${gr.max_persistent_storage_gib || "∞"} / ${gr.max_team_persistent_storage_gib || "∞"} GiB`],
         ["Ephemeral NVMe / Job", gr.max_ephemeral_storage_gib ? `${gr.max_ephemeral_storage_gib} GiB` : "Unlimited"],
         ["Allowed GPU SKUs", skus],

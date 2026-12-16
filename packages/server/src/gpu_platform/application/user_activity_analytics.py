@@ -209,7 +209,7 @@ def register_user_activity_analytics_routes(app, uow_factory, run, token_parser)
                     b["spend_microcredits"] += int(round(j_gh * 1200 + j_ch * 15))
 
         # 2) Smart GPU Allocator aggregation
-        alloc_mgr = getattr(app.state, "smart_gpu_allocator", None)
+        alloc_mgr = getattr(app.state, "smart_gpu_allocator_manager", None) or getattr(app.state, "smart_gpu_allocator", None)
         all_allocs = (
             alloc_mgr.list_allocations(tenant_id=tid, cluster_id=cid_filter)
             if (alloc_mgr is not None and hasattr(alloc_mgr, "list_allocations"))
@@ -262,6 +262,18 @@ def register_user_activity_analytics_routes(app, uow_factory, run, token_parser)
         max_ephemeral_gib = int(gr.get("max_ephemeral_storage_gib") or 0)
         max_gpus_job = int(gr.get("max_gpus_per_job") or 0)
         max_concurrent_gpus = int(gr.get("max_concurrent_gpus") or 0)
+        team_max_concurrent_gpus = int(eff.get("team_max_concurrent_gpus") or 0)
+        team_active_gpus = (
+            gr_mgr.compute_team_active_gpus(
+                tenant_id=tid,
+                team_id=team_id,
+                user_account_manager=getattr(app.state, "user_account_manager", None),
+                smart_allocator_manager=alloc_mgr,
+                scheduling_policy_engine=sched_eng,
+            )
+            if (gr_mgr is not None and hasattr(gr_mgr, "compute_team_active_gpus"))
+            else 0
+        )
 
         # 5) Notifications (Failed/Preempted Jobs + Budget >= 80% + Storage >= 85%)
         notifications: list[dict[str, Any]] = []
@@ -362,6 +374,14 @@ def register_user_activity_analytics_routes(app, uow_factory, run, token_parser)
                     "allowed_skus": list(eff.get("allowed_skus") or gr.get("allowed_skus") or []),
                     "allowed_clusters": list(eff.get("allowed_clusters") or gr.get("allowed_clusters") or []),
                     "blocked_mcp_tools": list(gr.get("blocked_mcp_tools") or []),
+                },
+                "team_quota": {
+                    "team_id": team_id,
+                    "team_max_concurrent_gpus": team_max_concurrent_gpus,
+                    "team_active_gpus": team_active_gpus,
+                    "team_budget_microcredits": int(eff.get("team_budget_microcredits") or 0),
+                    "team_spent_microcredits": int(eff.get("team_spent_microcredits") or 0),
+                    "team_exceed_action": str(eff.get("team_exceed_action") or "block"),
                 },
                 "daily_series": daily_series,
                 "breakdowns": {

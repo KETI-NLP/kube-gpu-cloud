@@ -394,6 +394,8 @@ def register_workspaces_and_metrics_routes(
                     cluster_action="submit",
                     user_account_manager=getattr(app.state, "user_account_manager", None),
                     team_budget_cap_manager=getattr(app.state, "team_budget_cap_manager", None),
+                    smart_allocator_manager=getattr(app.state, "smart_gpu_allocator_manager", None),
+                    scheduling_policy_engine=getattr(app.state, "scheduler_engine", None),
                 )
                 if not ok_g and viol is not None:
                     return JSONResponse({"error": viol}, status_code=int(viol.get("status_code", 403)))

@@ -237,3 +237,58 @@ def test_v433_live_workspaces_training_metrics_cost_preview_mcp_and_ui(h) -> Non
     assert r_mcp_m.status_code == 200
     mcp_m = json.loads(r_mcp_m.json()["result"]["content"][0]["text"])
     assert mcp_m["summary"]["diverged"] is True
+
+    # 5. Team Concurrent GPU Quota enforcement across multiple team members (alice + bob in ml-lab)
+    # Also verify Admin-only UI markers & current-language indicator (EN -> EN, KO -> 한국어)
+    assert 'ADMIN_ONLY_PAGES = new Set(["clusters", "users", "iam", "noc", "services", "finops"])' in ui_html
+    assert 'teamMaxConcurrentGpusInput' in ui_html
+    assert 'langBtn: "EN"' in ui_html and 'langBtn: "한국어"' in ui_html
+
+    r_team = client.post(
+        "/api/v1/teams/governance",
+        headers=admin_hdr,
+        json={
+            "team_id": "ml-lab",
+            "display_name": "ML Research Lab",
+            "monthly_budget_microcredits": 500000,
+            "max_concurrent_gpus": 2,
+            "exceed_action": "block",
+            "default_guardrail_id": gr_id,
+        },
+    )
+    assert r_team.status_code == 201, r_team.text
+    assert r_team.json()["max_concurrent_gpus"] == 2
+
+    # Alice already has 1 active queued/running job (`qwen-sft-loss`, 1 GPU) -> team has 1/2 active GPUs.
+    # Bob requesting 2 GPUs must be blocked with 403 TeamQuotaExceeded (1 + 2 > 2)!
+    r_bob_deny = client.post(
+        "/api/v1/scheduler/jobs",
+        headers=bob_hdr,
+        json={"name": "bob-2gpu-over-team-cap", "gpus": 2, "gpu_sku": "NVIDIA-H100-80GB", "estimated_minutes": 30},
+    )
+    assert r_bob_deny.status_code == 403, r_bob_deny.text
+    err_body = r_bob_deny.json()["error"]
+    assert err_body["code"] == "TeamQuotaExceeded"
+    assert err_body["rule"] == "team_max_concurrent_gpus"
+    assert err_body["active_gpus"] == 1 and err_body["limit_gpus"] == 2
+
+    # Bob requesting 1 GPU fits within the team quota (1 + 1 <= 2) -> allowed!
+    r_bob_ok = client.post(
+        "/api/v1/scheduler/jobs",
+        headers=bob_hdr,
+        json={"name": "bob-1gpu-within-cap", "gpus": 1, "gpu_sku": "NVIDIA-H100-80GB", "estimated_minutes": 30},
+    )
+    assert r_bob_ok.status_code in (200, 201), r_bob_ok.text
+
+    # Verify team governance list and /api/v1/my/usage-summary both reflect live team_active_gpus == 2 / 2
+    r_teams = client.get("/api/v1/teams/governance", headers=admin_hdr)
+    assert r_teams.status_code == 200
+    ml_team = next(t for t in r_teams.json()["items"] if t["team_id"] == "ml-lab")
+    assert ml_team["max_concurrent_gpus"] == 2 and ml_team["active_gpus"] == 2
+
+    r_sum = client.get("/api/v1/my/usage-summary?days=7&scope=me", headers=alice_hdr)
+    assert r_sum.status_code == 200
+    tq = r_sum.json()["team_quota"]
+    assert tq["team_id"] == "ml-lab"
+    assert tq["team_max_concurrent_gpus"] == 2
+    assert tq["team_active_gpus"] == 2
