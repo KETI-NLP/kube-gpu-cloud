@@ -8,6 +8,7 @@ COPY packages/ /app/packages/
 COPY deploy/prod/start_prod.py /app/start_prod.py
 
 RUN pip install --no-cache-dir \
+    "websockets>=13,<16" \
     /app/packages/contracts \
     /app/packages/evidence \
     /app/packages/training-sdk \

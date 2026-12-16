@@ -10528,11 +10528,11 @@ def _ui_oidc_config() -> dict[str, object]:
 
 def _dashboard_csp() -> str:
     cfg = _ui_oidc_config()
-    connect = "'self'"
+    connect = "'self' ws: wss:"
     if cfg.get("enabled"):
         parsed = urllib.parse.urlparse(str(cfg["issuer"]))
         if parsed.scheme in {"http", "https"} and parsed.netloc:
-            connect = f"'self' {parsed.scheme}://{parsed.netloc}"
+            connect = f"'self' ws: wss: {parsed.scheme}://{parsed.netloc}"
     return (
         "default-src 'self'; "
         "img-src 'self' data:; "
