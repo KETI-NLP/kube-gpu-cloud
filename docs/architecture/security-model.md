@@ -1,62 +1,67 @@
-# 보안 모델 & 위협 대응 상세서 (Security Model)
+# Security Model & Threat Controls
 
-이 문서는 보안 심사팀·컴플라이언스 감사자·플랫폼 운영자를 위해 **Kube GPU Cloud**의 신뢰 경계(Trust Boundaries), 최소 권한 DB/Kubernetes 역할 분리, 암호화·감사 무결성 모델을 상세히 설명합니다.
+> **English** · [한국어](../ko/security-model.md)
 
----
-
-## 1. 신뢰 경계 및 Zero-SSH 원칙
-
-Kube GPU Cloud는 **호스트 SSH 접근, `sudo`, 노드 재부팅을 정상 운영 경로에서 완전히 배제**합니다.
-- 모든 제어면·워커·스케줄링·노드 격리·워크스페이스 접속·정산·복구는 **TLS로 보호된 Kubernetes API 및 HTTPS Control Plane API**로만 수행됩니다.
-- 컨테이너 워크로드·워크스페이스 Pod는 기본적으로 비루트(`runAsNonRoot: true`), 권한 상승 차단(`allowPrivilegeEscalation: false`), Linux Capabilities 전체 제거(`drop: ["ALL"]`), ServiceAccount 토큰 자동 마운트 비활성화(`automountServiceAccountToken: false`)로 생성됩니다.
+This document details the trust boundaries, Hard Multi-Tenancy isolation, least-privilege database and Kubernetes RBAC roles, encryption architecture, and tamper-evident audit integrity of **Kube GPU Cloud `v4.36.0`**.
 
 ---
 
-## 2. 인증 & 인가 아키텍처 (Defense-in-Depth)
+## 1. Trust Boundaries & Zero-SSH Principle
 
-| 계층 | 메커니즘 | 위협 완화 |
+Kube GPU Cloud **completely eliminates host SSH access, `sudo`, and node reboots from normal operational paths**:
+- All control-plane orchestration, scheduling, node cordon/drain, browser workspace WebSocket tunneling, settlement, and recovery run exclusively over **TLS-protected Kubernetes APIs and HTTPS Control Plane APIs**.
+- Workload and workspace pods enforce hardened pod security defaults: `runAsNonRoot: true`, `allowPrivilegeEscalation: false`, Linux capabilities `drop: ["ALL"]`, and `automountServiceAccountToken: false`.
+
+---
+
+## 2. Defense-in-Depth Authentication & Authorization
+
+| Layer | Mechanism | Threat Mitigated |
 |---|---|---|
-| **사용자 대화형 인증** | OIDC RFC 8628 Device Flow (`gpuctl login`) 및 브라우저 WebCrypto S256 PKCE (`/ui`) | 패스워드 평문 저장 차단, `0600` 토큰 파일 권한 강제 |
-| **서비스/자동화 인증** | Scoped API Keys (`gp_sk_...`) — 원문 1회 반환, 서버에는 **SHA-256 해시만 저장**, 최소 권한 스코프 + 프로젝트 고정 + 만료 TTL + 1-Step 회전/즉시 폐기 | 키 유출 시 피해 범위 최소화 및 즉시 무효화 |
-| **조직/팀 RBAC** | Org → Team → Project 계층 + OIDC `groups` 클레임 자동 해석 (`org_admin > team_lead > researcher > viewer`) | 퇴사·부서 이동 시 IdP 그룹 변경만으로 즉시 권한 회수 |
-| **단기 클러스터 세션 (`AccessLease`)** | 60초–3,600초 TTL, `workload-observer` / `project-observer` 최소 프로필, 취소 시 `revocation_generation` 증가로 즉시 차단 | 장기 kubeconfig 공유·유출 위험 제거 |
-| **운영자 네트워크 경계** | `PolicyEnforcementMiddleware`의 IPv4/IPv6 CIDR Allowlist (`GPU_PLATFORM_ADMIN_ALLOWED_CIDRS`) | 외부 인터넷에서의 운영/감사/정산 API 접근 원천 차단 (`403 IpNotAllowed`) |
+| **Interactive User Auth** | OIDC RFC 8628 Device Flow (`gpuctl login`), browser WebCrypto S256 PKCE (`/ui`), workspace `HttpOnly` session cookies | Eliminates plaintext password exposure; enforces `0600` local token permissions |
+| **Service / CI / MCP Auth** | Scoped API Keys (`gp_sk_...`) — plaintext displayed once, **only SHA-256 hash stored**, narrow scopes + project pinning + TTL + 1-step rotation/revocation | Minimizes blast radius and enables instant credential revocation |
+| **Hard Multi-Tenancy (`v4.36.0`)** | 4-object Kubernetes tenant bundle per team: dedicated `Namespace` + default-deny cross-tenant `NetworkPolicy` + `ResourceQuota` + `LimitRange` | Prevents cross-tenant lateral movement and noisy-neighbor resource exhaustion |
+| **Encrypted Secrets Vault** | Fernet (AES-128-CBC + HMAC-SHA256) encryption for stored multi-cluster kubeconfigs and user secrets (`GPU_PLATFORM_SECRETS_KEY`) | Protects cluster credentials even if database backups are exfiltrated |
+| **Short-Lived Cluster Sessions (`AccessLease`)** | 60s–3,600s TTL, minimal `workload-observer` / `project-observer` profiles, instant invalidation via `revocation_generation` bump | Eliminates shared long-lived kubeconfig files |
+| **Operator Network Boundary** | Global IPv4/IPv6 CIDR allowlist (`PolicyEnforcementMiddleware` via `GPU_PLATFORM_ADMIN_ALLOWED_CIDRS`) | Blocks internet access to admin/audit/billing endpoints (`403 IpNotAllowed`) |
 
 ---
 
-## 3. PostgreSQL 최소 권한 5역할 분리
+## 3. PostgreSQL Least-Privilege 5-Role Separation
 
-프로덕션 파일럿 및 Helm 배포는 단일 DB 계정을 공유하지 않고 **5개의 비슈퍼유저 로그인 역할**을 엄격히 분리합니다(`verify_pilot_role()`로 기동·검증 시 자동 검사).
+Production Helm deployments never share a single superuser credential. Five dedicated non-superuser PostgreSQL login roles are strictly enforced and verified at startup via `verify_pilot_role()`:
 
-| DB 역할 | 소유/DDL 권한 | `control.*` 권한 | `platform_ext.kv_records` 권한 | `public.schema_migrations` |
+| DB Role | DDL / Ownership | `control.*` Privileges | `platform_ext.kv_records` | `public.schema_migrations` |
 |---|---|---|---|---|
-| `gp_migration` | DB/스키마 소유자 (마이그레이션 전용) | 소유자 | 소유자 | 쓰기 가능 |
-| `gp_api` | 없음 (`CREATE`/`TRUNCATE` 금지) | `SELECT, INSERT, UPDATE, DELETE` | `USAGE`, `SELECT, INSERT, UPDATE, DELETE` | `SELECT` 전용 |
-| `gp_worker` | 없음 | `SELECT, INSERT, UPDATE, DELETE` | `USAGE`, `SELECT, INSERT, UPDATE, DELETE` | `SELECT` 전용 |
-| `gp_serving_scope_worker` | 없음 | `SELECT, INSERT, UPDATE, DELETE` | `USAGE`, `SELECT, INSERT, UPDATE, DELETE` | `SELECT` 전용 |
-| `gp_user_serving_worker` | 없음 | `SELECT, INSERT, UPDATE, DELETE` | `USAGE`, `SELECT, INSERT, UPDATE, DELETE` | `SELECT` 전용 |
+| `gp_migration` | DB/schema owner (migrations only) | Owner | Owner | Write |
+| `gp_api` | None (`CREATE`/`TRUNCATE` denied) | `SELECT, INSERT, UPDATE, DELETE` | `USAGE`, `SELECT, INSERT, UPDATE, DELETE` | `SELECT` only |
+| `gp_worker` | None | `SELECT, INSERT, UPDATE, DELETE` | `USAGE`, `SELECT, INSERT, UPDATE, DELETE` | `SELECT` only |
+| `gp_serving_scope_worker` | None | `SELECT, INSERT, UPDATE, DELETE` | `USAGE`, `SELECT, INSERT, UPDATE, DELETE` | `SELECT` only |
+| `gp_user_serving_worker` | None | `SELECT, INSERT, UPDATE, DELETE` | `USAGE`, `SELECT, INSERT, UPDATE, DELETE` | `SELECT` only |
 
-- `PUBLIC` 스키마·테이블·함수 권한은 전면 `REVOKE`됩니다.
-- 런타임 역할 간 `MEMBER` 상속(`SET ROLE` 권한 상승)은 `pg_has_role` 검사로 원천 금지됩니다.
-
----
-
-## 4. 컨테이너 공급망 & AI 추론 보안
-
-1. **컨테이너 이미지 공급망 정책 게이트 (`GPU_PLATFORM_ENFORCE_IMAGE_POLICY=true`)**
-   - 허용된 레지스트리 접두사(`GPU_PLATFORM_ALLOWED_REGISTRIES`) 외 이미지 차단.
-   - 변경 가능한 `:latest` 태그 차단 및 불변 `@sha256:<64hex>` 다이제스트 고정 검증.
-   - CI/CD(`.github/workflows/release-images.yml`)에서 **Sigstore Cosign 무키 서명**, **CycloneDX SBOM**, **Build Provenance**를 자동 첨부합니다.
-2. **OpenAI 게이트웨이 PII / 시크릿 가드레일 (`GPU_PLATFORM_PII_GUARDRAIL_MODE`)**
-   - AWS Access Key(`AKIA...`), API 시크릿(`sk-...`), PEM Private Key, JWT, 이메일, 주민등록번호, 전화번호 패턴을 업스트림 LLM 전송 전 탐지해 `redact`(마스킹) 또는 `block`(400 차단)합니다.
-3. **Kubernetes Admission 경계**
-   - `ValidatingAdmissionPolicy` (`failurePolicy: Fail`, `parameterNotFoundAction: Deny`)와 최소 범위 `NetworkPolicy`로 비인가 Pod/Job 생성과 제어면 통신을 커널·API 서버 레벨에서 차단합니다.
+- All `PUBLIC` schema, table, and function grants are explicitly `REVOKE`d.
+- Cross-role membership inheritance (`SET ROLE` privilege escalation) is forbidden and verified via `pg_has_role`.
 
 ---
 
-## 5. 변조 방지 감사 해시체인 & 원장 무결성
+## 4. Container Supply-Chain & AI Inference Security
 
-- **Append-Only 원장 (`control.credit_postings`)**: 과금 차감(`Charge`), 부여(`Grant`), 조정(`DebitAdjustment`/`CreditAdjustment`), 사고 처분(`IncidentDisposition`)은 SQL 트리거와 CHECK 제약으로 보호되어 임의 수정·중복 차감이 불가능합니다.
-- **SHA-256 감사 해시체인 (`GET /api/v1/audit/export`)**:
-  - 각 감사 레코드는 `SHA-256(prev_sha256 || canonical_json(record))`로 체인 연결되며, 응답 헤더 `X-Audit-Chain-Head`로 최종 헤드 해시를 반환합니다.
-  - `audit_sink.py`는 HMAC-SHA256 서명(`X-GPU-Platform-Audit-Signature`)으로 외부 SIEM/WORM 스토리지에 안전하게 전달합니다.
+1. **Container Image Supply-Chain Gate (`GPU_PLATFORM_ENFORCE_IMAGE_POLICY=true`)**:
+   - Blocks images outside `GPU_PLATFORM_ALLOWED_REGISTRIES`.
+   - Rejects mutable `:latest` tags and requires immutable `@sha256:<64hex>` digests.
+   - Release CI (`.github/workflows/release-images.yml`) attaches **Sigstore Cosign keyless signatures**, **CycloneDX SBOMs**, and **SLSA Build Provenance**.
+2. **OpenAI Gateway PII & Secret Guardrails (`GPU_PLATFORM_PII_GUARDRAIL_MODE`)**:
+   - Detects AWS Access Keys (`AKIA...`), API secrets (`sk-...`), PEM private keys, JWTs, emails, national IDs, and phone numbers before upstream inference — applying `redact` or `block`.
+3. **Kubernetes Admission Enforcement**:
+   - `ValidatingAdmissionPolicy` (`failurePolicy: Fail`, `parameterNotFoundAction: Deny`) and minimal `NetworkPolicy` block unauthorized pods/jobs at the Kubernetes API server and kernel layers.
+
+---
+
+## 5. Tamper-Evident Audit Hash Chain, Ledger Integrity & Signed DR Backups
+
+- **Append-Only Credit Ledger (`control.credit_postings`)**: SQL triggers and `CHECK` constraints guarantee charges, grants, adjustments, and incident dispositions cannot be altered or double-charged.
+- **SHA-256 Audit Hash Chain (`GET /api/v1/audit/export`)**:
+  - Every audit event chains `SHA-256(prev_sha256 || canonical_json(record))` and returns the terminal head in `X-Audit-Chain-Head`.
+  - `audit_sink.py` delivers signed batches (`X-GPU-Platform-Audit-Signature`) to external SIEM or WORM storage.
+- **Signed Disaster Recovery Snapshots (`v4.36.0`)**:
+  - `POST /api/v1/ops/backup/snapshot` exports signed full-state backups authenticated with `GPU_PLATFORM_DR_SIGNING_SECRET` (HMAC-SHA256).

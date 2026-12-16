@@ -1,57 +1,72 @@
-# 환경 변수 & Helm 설정 레퍼런스
+# Environment Variables & Helm Configuration Reference (`v4.36.0`)
 
-Control Plane API(`gpu-platform-server api`)와 통합 Helm 차트(`deploy/gpu-platform/values.yaml`)의 전체 설정 키 목록입니다.
+> **English** · [한국어](../ko/configuration.md)
 
----
-
-## 1. UI 및 영속 저장소 설정
-
-| 환경 변수 | Helm `values.yaml` 경로 | 기본값 | 설명 |
-|---|---|---|---|
-| `GPU_PLATFORM_UI_ENABLED` | `controlPlane.api.ui.enabled` | `true` | `false` 설정 시 `/ui` 및 `/ui/auth/config` 완전 비활성화 (헤드리스 API/CLI 전용 모드) |
-| `GPU_PLATFORM_UI_OIDC_ISSUER` | `controlPlane.api.uiOidc.issuer` | `""` | 브라우저 `/ui` PKCE SSO용 OIDC Issuer URL |
-| `GPU_PLATFORM_UI_OIDC_CLIENT_ID` | `controlPlane.api.uiOidc.clientId` | `""` | 브라우저 `/ui` PKCE SSO용 Public Client ID |
-| `GPU_PLATFORM_UI_OIDC_SCOPE` | `controlPlane.api.uiOidc.scope` | `openid profile email` | 브라우저 OIDC 요청 스코프 |
-| `GPU_PLATFORM_STATE_STORE_URL` | `controlPlane.api.stateStore.url` | `""` | 비어 있으면 PostgreSQL `platform_ext.kv_records` 자동 감지; `sqlite:///path/state.db` 지정 시 SQLite WAL 사용 |
-| `GPU_PLATFORM_AUTO_INIT_EXTENSIONS` | `controlPlane.api.stateStore.autoInitPostgres` | `false` | `true` 시 기동 중 `platform_ext` 자동 생성 시도 (DB 소유자 권한일 때만 권장) |
+Complete configuration reference for the Control Plane API (`gpu-platform-server api` / `deploy/prod/start_prod.py`) and the universal Helm chart (`deploy/gpu-platform/values.yaml`).
 
 ---
 
-## 2. 보안 & 정책 강제 설정
+## 1. UI, Authentication & Persistent Storage
 
-| 환경 변수 | Helm `values.yaml` 경로 | 기본값 | 설명 |
+| Environment Variable | Helm `values.yaml` Path | Default | Description |
 |---|---|---|---|
-| `GPU_PLATFORM_ADMIN_ALLOWED_CIDRS` | `controlPlane.api.security.adminAllowedCidrs` | `""` | 운영자 API 경로 허용 CIDR 쉼표 구분 목록 (예: `10.0.0.0/8,192.168.1.0/24`). 비어 있으면 모든 IP 허용 |
-| `GPU_PLATFORM_TRUST_PROXY_HEADERS` | `controlPlane.api.security.trustProxyHeaders` | `false` | 신뢰할 수 있는 Ingress/리버스 프록시 뒤에서 `X-Forwarded-For` 헤더 해석 여부 |
-| `GPU_PLATFORM_ALLOWED_REGISTRIES` | `controlPlane.api.security.allowedRegistries` | `ghcr.io/gpu-platform/,nvcr.io/nvidia/,127.0.0.1:31547/` | 허용 컨테이너 이미지 레지스트리 접두사 목록 |
-| `GPU_PLATFORM_ENFORCE_IMAGE_POLICY` | `controlPlane.api.security.enforceImagePolicy` | `false` | `true` 시 워크로드·워크스페이스 제출 단계에서 공급망 위반 이미지 자동 차단 (`403 ImagePolicyViolation`) |
-| `GPU_PLATFORM_PII_GUARDRAIL_MODE` | `controlPlane.api.security.piiGuardrailMode` | `redact` | OpenAI 게이트웨이 PII/시크릿 보호 모드 (`redact` / `block` / `off`) |
+| `GPU_PLATFORM_UI_ENABLED` | `controlPlane.api.ui.enabled` | `true` | Set `false` to disable `/ui` and `/ui/auth/config` (headless API/CLI/MCP-only mode) |
+| `GPU_PLATFORM_UI_OIDC_ISSUER` | `controlPlane.api.uiOidc.issuer` | `""` | OIDC Issuer URL for browser `/ui` WebCrypto S256 PKCE SSO |
+| `GPU_PLATFORM_UI_OIDC_CLIENT_ID` | `controlPlane.api.uiOidc.clientId` | `""` | Public Client ID for browser `/ui` PKCE SSO |
+| `GPU_PLATFORM_UI_OIDC_SCOPE` | `controlPlane.api.uiOidc.scope` | `openid profile email` | OIDC scopes requested during browser sign-in |
+| `GPU_PLATFORM_DATABASE_URL` | `database.externalDsnSecret` | `""` | PostgreSQL 16 core DSN (`control.*` 68-migration schema) |
+| `GPU_PLATFORM_STATE_STORE_URL` | `controlPlane.api.stateStore.url` | `""` | Auto-detects PostgreSQL `platform_ext.kv_records` when empty; set `sqlite:///data/state.db` for SQLite WAL |
+| `GPU_PLATFORM_AUTO_INIT_EXTENSIONS` | `controlPlane.api.stateStore.autoInitPostgres` | `false` | Attempts `platform_ext` schema creation at startup (only when running as DB owner) |
+| `GPU_PLATFORM_STORAGE_GC_RETENTION_DAYS` | `maintenance.storageGcRetentionDays` | `30` | Retention window (days) for extension state archive garbage collection |
 
 ---
 
-## 3. 속도 제한 · 관측성 · 분산 추적
+## 2. Security, TLS, Encrypted Vault & Policy Enforcement
 
-| 환경 변수 | Helm `values.yaml` 경로 | 기본값 | 설명 |
+| Environment Variable | Helm `values.yaml` Path | Default | Description |
 |---|---|---|---|
-| `GPU_PLATFORM_RATE_LIMIT_RPM` | `controlPlane.api.rateLimit.rpm` | `600` | 클라이언트당 분당 요청 한도 |
-| `GPU_PLATFORM_RATE_LIMIT_BURST` | `controlPlane.api.rateLimit.burst` | `120` | 순간 버스트 허용치 |
-| `GPU_PLATFORM_RATE_LIMIT_REDIS_URL` | `controlPlane.api.rateLimit.redisUrl` | `""` | 지정 시 무의존 RESP2 Redis로 다중 레플리카 공유 제한 (장애 시 로컬 자동 폴백) |
-| `GPU_PLATFORM_METRICS_CACHE_TTL_S` | `controlPlane.api.metrics.cacheTtlSeconds` | `5` | `/metrics` Primary DB 집계 쿼리 캐시 TTL(초) |
-| `GPU_PLATFORM_METRICS_TOKEN` | `controlPlane.api.metrics.bearerTokenSecret` | `""` | 설정 시 `/metrics` 엔드포인트에 Bearer 토큰 인증 강제 |
-| `GPU_PLATFORM_STRUCTURED_LOGS` | `controlPlane.api.tracing.structuredLogs` | `true` | JSON 구조화 로그 출력 여부 |
-| `OTEL_EXPORTER_OTLP_ENDPOINT` | `controlPlane.api.tracing.otlpEndpoint` | `""` | 비동기 OTLP/HTTP JSON 분산 추적 스팬 전송 엔드포인트 |
+| `GPU_PLATFORM_SECRETS_KEY` | `controlPlane.api.security.secretsKey` | *(strongly recommended)* | Master key for Fernet/AES encryption of user secrets and stored multi-cluster kubeconfigs |
+| `GPU_PLATFORM_DR_SIGNING_SECRET` | `controlPlane.api.security.drSigningSecret` | *(auto-generated)* | HMAC-SHA256 signing secret for DR backup snapshots (`/api/v1/ops/backup/snapshot`) |
+| `GPU_PLATFORM_TLS_CERTFILE` | `tls.certFile` | `""` | TLS certificate file path for `deploy/prod/start_prod.py` HTTPS listener |
+| `GPU_PLATFORM_TLS_KEYFILE` | `tls.keyFile` | `""` | TLS private key file path for `deploy/prod/start_prod.py` HTTPS listener |
+| `GPU_PLATFORM_ADMIN_ALLOWED_CIDRS` | `controlPlane.api.security.adminAllowedCidrs` | `""` | Comma-separated IPv4/IPv6 CIDR allowlist for operator paths (e.g., `10.0.0.0/8,192.168.1.0/24`). Empty allows all |
+| `GPU_PLATFORM_TRUST_PROXY_HEADERS` | `controlPlane.api.security.trustProxyHeaders` | `false` | Trust `X-Forwarded-For` behind a verified Ingress or reverse proxy |
+| `GPU_PLATFORM_ALLOWED_REGISTRIES` | `controlPlane.api.security.allowedRegistries` | `ghcr.io/gpu-platform/,nvcr.io/nvidia/,127.0.0.1:31547/` | Permitted container image registry prefixes |
+| `GPU_PLATFORM_ENFORCE_IMAGE_POLICY` | `controlPlane.api.security.enforceImagePolicy` | `false` | When `true`, blocks `:latest` and non-allowlisted images at submission (`403 ImagePolicyViolation`) |
+| `GPU_PLATFORM_PII_GUARDRAIL_MODE` | `controlPlane.api.security.piiGuardrailMode` | `redact` | OpenAI gateway PII/secret guardrail mode (`redact`, `block`, or `off`) |
 
 ---
 
-## 4. AI 게이트웨이 · FinOps · 자율 운영 (Autopilot)
+## 3. Autonomous Reconciler, K8s Actuation & Outbound Alerts (`v4.36.0`)
 
-| 환경 변수 | Helm `values.yaml` 경로 | 기본값 | 설명 |
+| Environment Variable | Helm `values.yaml` Path | Default | Description |
 |---|---|---|---|
-| `GPU_PLATFORM_OPENAI_BACKENDS_JSON` | `controlPlane.api.openaiGateway.backendsJson` | `""` | OpenAI 게이트웨이 업스트림 모델 배열 JSON (`model_id`, `upstream_urls`, `lora_adapters`, 단가 등) |
-| `GPU_PLATFORM_SCALE_TO_ZERO_IDLE_S` | `controlPlane.api.openaiGateway.scaleToZeroIdleSeconds` | `900` | 추론 모델 Scale-to-Zero 유휴 판정 시간(초) |
-| `GPU_PLATFORM_BUDGET_WEBHOOK_URL` | `controlPlane.api.budgetAlerts.webhookUrl` | `""` | 프로젝트 예산 80%/95% 도달 시 알림 발송 URL |
-| `GPU_PLATFORM_RATE_CARD_JSON` | `controlPlane.api.billing.rateCardJson` | `""` | GPU SKU별 시간당 마이크로크레딧 요금표 JSON 오버라이드 |
-| `GPU_PLATFORM_CLUSTER_CAPACITY_JSON` | - | *(기본 SKU 맵)* | GPU 캘린더 예약용 SKU별 클러스터 총 GPU 수 JSON (예: `{"NVIDIA-H100-80GB": 32}`) |
-| `GPU_PLATFORM_AUTOPILOT_ENABLED` | `controlPlane.api.autopilot.enabled` | `false` | 백그라운드 자율 운영 루프(Scale-to-Zero, 유휴 워크스페이스 회수, 예산 알림, DCGM 자가 치유) 활성 여부 |
-| `GPU_PLATFORM_AUTOPILOT_INTERVAL_S` | `controlPlane.api.autopilot.intervalSeconds` | `60` | Autopilot 제어 주기(초) |
-| `GPU_PLATFORM_DCGM_URL` | `controlPlane.api.autopilot.dcgmUrl` | `""` | NVIDIA DCGM Exporter `/metrics` 스크래프 주소 |
+| `GPU_PLATFORM_RECONCILER_ENABLED` | `controlPlane.api.reconciler.enabled` | `true` | Enables the FastAPI `lifespan`-wired Autonomous Reconciler (2-stage zombie GPU reaping, pod drift healing, X.509 cert expiry alerts) |
+| `GPU_PLATFORM_RECONCILER_INTERVAL_SEC` | `controlPlane.api.reconciler.intervalSeconds` | `60` | Autonomous Reconciler loop cadence in seconds |
+| `GPU_PLATFORM_K8S_ACTUATION_LIVE` | `controlPlane.api.actuation.live` | `false` | When `true`, applies real Kubernetes resources (`Pod`, `Job`, `PyTorchJob`, `NetworkPolicy`, `ResourceQuota`) to target clusters |
+| `GPU_PLATFORM_AUTOPILOT_ENABLED` | `controlPlane.api.autopilot.enabled` | `false` | Enables secondary Autopilot sweeps (Scale-to-Zero, budget webhooks, DCGM scrape) |
+| `GPU_PLATFORM_AUTOPILOT_INTERVAL_S` | `controlPlane.api.autopilot.intervalSeconds` | `60` | Autopilot sweep cadence in seconds |
+| `GPU_PLATFORM_DCGM_URL` | `controlPlane.api.autopilot.dcgmUrl` | `""` | NVIDIA DCGM Exporter `/metrics` scrape endpoint for live telemetry and XID fault detection |
+| `GPU_PLATFORM_BUDGET_WEBHOOK_URL` | `controlPlane.api.budgetAlerts.webhookUrl` | `""` | Webhook URL notified when project/grant spend crosses 80% or 95% thresholds |
+| `GPU_PLATFORM_BUDGET_WEBHOOK_SECRET` | `controlPlane.api.budgetAlerts.webhookSecret` | `""` | HMAC-SHA256 signing secret for budget alert webhooks |
+| `GPU_PLATFORM_AUDIT_SINK_URL` | `controlPlane.api.auditSink.url` | `""` | External SIEM endpoint receiving signed audit batches |
+| `GPU_PLATFORM_AUDIT_SINK_HMAC_SECRET` | `controlPlane.api.auditSink.hmacSecret` | `""` | HMAC-SHA256 signing secret for SIEM audit payloads |
+
+---
+
+## 4. Rate Limiting, Observability & OpenAI Gateway
+
+| Environment Variable | Helm `values.yaml` Path | Default | Description |
+|---|---|---|---|
+| `GPU_PLATFORM_RATE_LIMIT_RPM` | `controlPlane.api.rateLimit.rpm` | `600` | Global per-client requests-per-minute quota |
+| `GPU_PLATFORM_RATE_LIMIT_BURST` | `controlPlane.api.rateLimit.burst` | `120` | Instantaneous burst allowance |
+| `GPU_PLATFORM_RATE_LIMIT_REDIS_URL` | `controlPlane.api.rateLimit.redisUrl` | `""` | Zero-dependency RESP2 Redis URL for multi-replica shared rate limits (auto-fallback to local memory on fault) |
+| `GPU_PLATFORM_METRICS_CACHE_TTL_S` | `controlPlane.api.metrics.cacheTtlSeconds` | `5` | Primary DB aggregation cache TTL (seconds) for `/metrics` |
+| `GPU_PLATFORM_METRICS_TOKEN` | `controlPlane.api.metrics.bearerTokenSecret` | `""` | Enforces Bearer authentication on `/metrics` when non-empty |
+| `GPU_PLATFORM_STRUCTURED_LOGS` | `controlPlane.api.tracing.structuredLogs` | `true` | Emit structured JSON logs with W3C trace correlation |
+| `OTEL_EXPORTER_OTLP_ENDPOINT` | `controlPlane.api.tracing.otlpEndpoint` | `""` | Async OTLP/HTTP JSON distributed tracing collector URL |
+| `GPU_PLATFORM_OPENAI_BACKENDS_JSON` | `controlPlane.api.openaiGateway.backendsJson` | `""` | JSON array of upstream vLLM/SGLang model backends (`model_id`, `upstream_urls`, `lora_adapters`, `fallback_models`, rates) |
+| `GPU_PLATFORM_OPENAI_CACHE_TTL_S` | `controlPlane.api.openaiGateway.cacheTtlSeconds` | `300` | TTL (seconds) for zero-cost low-temperature (`<= 0.2`) prompt response caching |
+| `GPU_PLATFORM_SCALE_TO_ZERO_IDLE_S` | `controlPlane.api.openaiGateway.scaleToZeroIdleSeconds` | `900` | Idle threshold (seconds) before scaling served inference models down to zero |
+| `GPU_PLATFORM_RATE_CARD_JSON` | `controlPlane.api.billing.rateCardJson` | `""` | JSON override for per-SKU hourly microcredit rate cards |
+| `GPU_PLATFORM_CLUSTER_CAPACITY_JSON` | - | *(default SKU map)* | Cluster GPU capacity per SKU for calendar reservations (e.g., `{"NVIDIA-H100-80GB": 32}`) |

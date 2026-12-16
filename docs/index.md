@@ -16,6 +16,16 @@ It provides a unified, zero-SSH Control Plane across heterogeneous GPU & CPU clu
 
 ---
 
+## Live Console Showcase
+
+![Kube GPU Cloud Overview (Dark Theme)](assets/images/ui-overview-dark.png)
+
+| Clean Light Theme | Multi-Cluster Fabric Topology | Autonomous Reconciler & XID Self-Healing |
+|---|---|---|
+| ![Overview Light](assets/images/ui-overview-light.png) | ![Fabric Topology](assets/images/ui-fabric-topology.png) | ![Autonomous Ops](assets/images/ui-autonomous-ops.png) |
+
+---
+
 ## Choose Your Path
 
 | Role | Start Here | What You Will Accomplish |

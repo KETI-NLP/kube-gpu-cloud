@@ -87,6 +87,7 @@ nav:
       - Environment & Helm Config: reference/configuration.md
   - Releases:
       - v4.36.0 (Latest): releases/v4.36.0.md
+      - v4.15.0 – v4.35.0 Milestones: releases/v4.15-to-v4.35-milestones.md
       - v4.14.0: releases/v4.14.0.md
       - v4.13.1: releases/v4.13.1.md
       - v4.13.0: releases/v4.13.0.md
@@ -127,11 +128,20 @@ nav:
   - 한국어:
       - 한국어 문서 홈: ko/index.md
       - 1분 빠른 시작: ko/quickstart.md
+      - 트러블슈팅 & FAQ: ko/troubleshooting.md
       - ML 연구자 가이드: ko/researcher-guide.md
       - AI 에이전트 · MCP (82개 도구): ko/mcp-ai-agent-guide.md
+      - AI 앱 개발자 가이드: ko/ai-developer-guide.md
+      - 실전 쿡북: ko/cookbook.md
       - 멀티노드 분산 학습 & XID: ko/distributed-training.md
       - 연구 과제 & i-Tube 장비일지: ko/grants-and-equipment-logs.md
       - 무인 자율 운영 · 알림: ko/autonomous-ops.md
+      - 스케줄러(APEX v5) & 하이브리드 IAM: ko/iam-and-scheduler.md
+      - FinOps · 멀티테넌시 · 보안: ko/finops-and-security.md
+      - 고급 워크플로우 & GitOps: ko/advanced-workflows.md
       - 프로덕션 배포 · 멀티테넌시: ko/operator-deployment.md
-      - 아키텍처 & 보안 모델: ko/architecture.md
-      - API · CLI · 설정 레퍼런스: ko/api-cli-reference.md
+      - 로컬 개발 & 기여 가이드: ko/contributing.md
+      - 아키텍처 개요: ko/architecture.md
+      - 보안 모델 & 위협 대응: ko/security-model.md
+      - API · CLI 레퍼런스: ko/api-cli-reference.md
+      - 환경 변수 & Helm 설정: ko/configuration.md

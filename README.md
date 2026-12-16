@@ -13,6 +13,16 @@
 **Kube GPU Cloud** is an open-source, enterprise-grade **multi-cluster Kubernetes AI/GPU Cloud Platform**.  
 It turns heterogeneous on-premise and hybrid Kubernetes GPU clusters (Blackwell, H200/H100, A100, V100, TITAN RTX, GB10, and CPU-only servers) into a unified, self-service AI compute cloud — combining **APEX v5 mixed CPU+GPU scheduling**, **NVIDIA DRA v1**, **1-click interactive GPU workspaces**, **multi-node distributed training**, **autonomous self-healing operations**, **research grant & i-Tube equipment compliance logging**, and **82 server-native MCP tools** for AI agents.
 
+### Live Web Console Preview (`v4.36.0`)
+
+![Kube GPU Cloud Overview Dashboard (Dark Mode)](docs/assets/images/ui-overview-dark.png)
+
+| Multi-Cluster Fabric Topology & Live Telemetry | Autonomous Ops, Alerts & DCGM XID Self-Healing |
+|---|---|
+| ![Fabric Topology](docs/assets/images/ui-fabric-topology.png) | ![Autonomous Operations](docs/assets/images/ui-autonomous-ops.png) |
+
+*Full Light & Dark themes and instant English / Korean UI switching included out of the box.*
+
 ---
 
 ## 1-Minute Production Install

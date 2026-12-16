@@ -16,6 +16,16 @@ Blackwell, H200/H100, A100, V100, TITAN RTX, GB10 및 CPU 전용 노드를 단�
 
 ---
 
+## 라이브 웹 콘솔 미리보기
+
+![Kube GPU Cloud 한국어 대시보드 (다크 모드)](../assets/images/ui-overview-ko-dark.png)
+
+| 라이트 테마 | 멀티 클러스터 패브릭 토폴로지 | 무인 자율 운영 & XID 자가 치유 |
+|---|---|---|
+| ![라이트 오버뷰](../assets/images/ui-overview-light.png) | ![패브릭 토폴로지](../assets/images/ui-fabric-topology.png) | ![자율 운영](../assets/images/ui-autonomous-ops.png) |
+
+---
+
 ## 역할별 시작 가이드
 
 | 역할 | 추천 문서 | 주요 내용 |

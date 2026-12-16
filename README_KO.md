@@ -11,6 +11,16 @@
 **Kube GPU Cloud**는 온프레미스·하이브리드 Kubernetes GPU 클러스터를 **엔터프라이즈 멀티 클러스터 AI/GPU 클라우드**로 통합 운영하는 오픈소스 플랫폼입니다.  
 Blackwell, H200/H100, A100, V100, TITAN RTX, GB10 및 CPU 전용 서버까지 이기종 자원을 하나로 묶어 **APEX v5 혼합 CPU+GPU 스케줄링**, **NVIDIA DRA v1**, **원클릭 GPU 워크스페이스(WebSocket IDE)**, **멀티노드 분산 학습**, **무인 자율 운영·DCGM XID 자가 치유**, **연구 과제·i-Tube 22컬럼 장비일지**, 그리고 **82개 Streamable HTTP MCP 도구**를 SSH 없이 제공합니다.
 
+### 실제 웹 콘솔 미리보기 (`v4.36.0`)
+
+![Kube GPU Cloud 한국어 대시보드 (다크 모드)](docs/assets/images/ui-overview-ko-dark.png)
+
+| 멀티 클러스터 패브릭 토폴로지 & 라이브 텔레메트리 | 무인 자율 운영 · 알림 · DCGM XID 자가 치유 |
+|---|---|
+| ![패브릭 토폴로지](docs/assets/images/ui-fabric-topology.png) | ![자율 운영 콘솔](docs/assets/images/ui-autonomous-ops.png) |
+
+*다크/라이트 테마와 영문/한국어 실시간 언어 전환을 기본 지원합니다.*
+
 ---
 
 ## 1분 프로덕션 설치

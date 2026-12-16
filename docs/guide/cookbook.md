@@ -1,12 +1,14 @@
-# 실전 쿡북 (End-to-End Cookbook)
+# End-to-End Practical Cookbook
 
-복사해서 바로 사내 파이프라인·연구 코드에 적용할 수 있는 **5가지 실전 엔드투엔드 레시피**입니다.
+> **English** · [한국어](../ko/cookbook.md)
+
+Five copy-pasteable, production-tested recipes you can drop directly into your training loops, RAG services, CI/CD pipelines, and FinOps automation.
 
 ---
 
-## 레시피 1. PyTorch 분산 학습 + 실시간 텔레메트리/로그 보고
+## Recipe 1. PyTorch Distributed Training + Live Telemetry & Loss Reporting
 
-학습 루프에서 주기적으로 GPU 사용률·Loss·Step과 로그를 Control Plane에 보고하면 `gpuctl telemetry show/logs`와 선택형 `/ui`에서 실시간 모니터링 및 좀비 GPU 감지가 동작합니다.
+Report live GPU utilization, VRAM, loss, step, and log lines from your training loop so researchers can compare multi-run loss curves in the UI and the Autonomous Reconciler can distinguish active training from zombie GPUs:
 
 ```python
 import os
@@ -49,7 +51,7 @@ for step in range(1, 501):
 
 ---
 
-## 레시피 2. 멀티테넌트 RAG 백엔드 (OpenAI SDK + LoRA + PII 가드레일 확인)
+## Recipe 2. Multi-Tenant RAG Backend (OpenAI SDK + LoRA + PII Guardrail Headers)
 
 ```python
 import os
@@ -85,9 +87,9 @@ def ask_tenant_model(tenant_adapter: str, system_prompt: str, user_query: str) -
 
 ---
 
-## 레시피 3. CI/CD 자동 모델 배포 (아티팩트 등록 → 노드 캐시 워밍 → 비용 검증)
+## Recipe 3. Headless CI/CD Model Release (Register Artifact → Pre-Warm GPU Nodes → Preview Cost)
 
-GitHub Actions / GitLab CI에서 새 파인튜닝 모델이 릴리스될 때 **브라우저 없이 100% 헤드리스 CLI**로 모델 등록과 GPU 노드 프리워밍을 자동화합니다.
+Automate model registration and node cache pre-warming from GitHub Actions or GitLab CI with zero browser interaction:
 
 ```bash
 #!/usr/bin/env bash
@@ -99,29 +101,29 @@ export GPU_PLATFORM_API_KEY="${CI_GPU_API_KEY}"
 
 MODEL_SHA="$(sha256sum model.safetensors | awk '{print $1}')"
 
-# 1) SHA-256 검증 등록 (동일 해시는 자동 중복 제거)
+# 1) Register with SHA-256 verification (identical hashes are automatically deduplicated)
 ART_ID="$(gpuctl artifacts register \
   --kind model \
-  --name ko-llm-8b \
+  --name llm-8b-ft \
   --version "${GITHUB_REF_NAME}" \
-  --source-uri "s3://ml-artifacts/ko-llm-8b/${GITHUB_REF_NAME}" \
+  --source-uri "s3://ml-artifacts/llm-8b-ft/${GITHUB_REF_NAME}" \
   --sha256 "${MODEL_SHA}" \
   --size-gib 15.8 | jq -r '.id')"
 
-# 2) 추론 GPU 노드들에 즉시 캐시 프리워밍 (콜드 스타트 제거)
+# 2) Pre-warm inference GPU node caches to eliminate cold-start latency
 gpuctl artifacts sync-nodes "${ART_ID}" \
   --node gpu-infer-01 \
   --node gpu-infer-02
 
-# 3) 블루프린트 기반 예상 비용 로깅
+# 3) Log estimated daily cost from blueprint catalog
 gpuctl blueprints preview vllm-llama3-8b --gpus 1 --hours 24
 ```
 
 ---
 
-## 레시피 4. HMAC-SHA256 Webhook 수신 & 서명 검증 서버 (Python)
+## Recipe 4. HMAC-SHA256 Webhook Receiver & Signature Verifier (Python)
 
-Kube GPU Cloud가 발송하는 `budget.warning`, `gpu.xid_evacuation`, `cost.anomaly`, `gpu.zombie_detected` 웹훅의 무결성을 검증하는 수신 서버 예시입니다.
+Verify authenticity of `budget.warning`, `gpu.xid_evacuation`, `cost.anomaly`, and `gpu.zombie_detected` outbound events:
 
 ```python
 import hashlib
@@ -150,7 +152,7 @@ async def receive_event(
 
 ---
 
-## 레시피 5. 매월 1일 부서별 Chargeback CSV 자동 정산 리포트
+## Recipe 5. Monthly Automated Department Chargeback CSV & SLO Snapshot
 
 ```bash
 #!/usr/bin/env bash
@@ -165,6 +167,6 @@ OUT_FILE="chargeback-${LAST_MONTH}.csv"
 gpuctl billing report --month "${LAST_MONTH}" --csv > "${OUT_FILE}"
 echo "Saved ${OUT_FILE} ($(wc -l < "${OUT_FILE}") lines)"
 
-# 실시간 API SLO 상태도 함께 기록
+# Archive monthly API SLO compliance alongside chargeback
 gpuctl slo > "slo-${LAST_MONTH}.json"
 ```
