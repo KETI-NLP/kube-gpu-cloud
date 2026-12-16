@@ -730,7 +730,9 @@ def inspect_cluster_cert_expiry(cluster_registry: Any, tenant_id: str) -> dict[s
             "message": "",
         }
         conn = cluster_registry.get_decrypted_connection(tenant_id, cid) if cluster_registry else None
-        cert_b64 = str((conn or {}).get("client_certificate_data") or "").strip()
+        cert_b64 = str(
+            (conn or {}).get("client_cert_data") or (conn or {}).get("client_certificate_data") or ""
+        ).strip()
         if not cert_b64:
             if auth_mode in {"token", "bearer"} or (conn or {}).get("token"):
                 entry["severity"] = "token_auth"
