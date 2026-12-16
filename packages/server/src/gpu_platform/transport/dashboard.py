@@ -1024,9 +1024,9 @@ DASHBOARD_HTML = """<!DOCTYPE html>
   <aside class="left-sidebar" id="leftSidebar">
     <nav id="leftNav">
       <div class="nav-group" style="padding-bottom:4px;">
-        <button class="nav-item active" data-page="overview"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span><span data-i18n="nav_overview">Overview</span></button>
-        <button class="nav-item" data-page="activity"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span><span data-i18n="nav_activity">My Usage &amp; Logs</span><span class="nav-pill" id="navActivityBadge">Live</span></button>
-        <button class="nav-item" data-page="connect"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></span><span data-i18n="nav_connect">Connect AI Agent (MCP)</span></button>
+        <button class="nav-item active" data-page="overview" title="Fleet-wide GPU availability, cluster health &amp; quickstart overview"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span><span data-i18n="nav_overview">Overview</span></button>
+        <button class="nav-item" data-page="activity" title="Personal &amp; team GPU/CPU/RAM usage, loss curves, and Zero-SSH job logs"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span><span data-i18n="nav_activity">My Usage &amp; Logs</span><span class="nav-pill" id="navActivityBadge">Live</span></button>
+        <button class="nav-item" data-page="connect" title="Generate personal API keys &amp; copy ready-to-paste MCP config for AI agents"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></span><span data-i18n="nav_connect">Connect AI Agent (MCP)</span></button>
       </div>
 
       <div class="nav-group" data-group="observability">
@@ -1034,10 +1034,10 @@ DASHBOARD_HTML = """<!DOCTYPE html>
           <span data-i18n="grp_obs">Observability</span><span class="nav-chevron">▾</span>
         </button>
         <div class="nav-group-items">
-          <button class="nav-item sub" data-page="telemetry"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span><span data-i18n="nav_telemetry">Live Telemetry</span></button>
-          <button class="nav-item sub" data-page="topology"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><line x1="12" y1="7.5" x2="6.3" y2="16.8"/><line x1="12" y1="7.5" x2="17.7" y2="16.8"/><line x1="7.5" y1="19" x2="16.5" y2="19"/></svg></span><span data-i18n="nav_topology">Fabric Topology</span></button>
-          <button class="nav-item sub" data-page="services" data-admin-only="1"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></span><span data-i18n="nav_services">Services &amp; Storage</span></button>
-          <button class="nav-item sub" data-page="noc" data-admin-only="1"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><span data-i18n="nav_noc">Alerts &amp; Ops</span></button>
+          <button class="nav-item sub" data-page="telemetry" title="Real-time SM%, VRAM, temperature &amp; power charts per server and GPU"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span><span data-i18n="nav_telemetry">Live Telemetry</span></button>
+          <button class="nav-item sub" data-page="topology" title="Visual cluster network fabric, NVLink/PCIe GPU interconnect &amp; node map"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><line x1="12" y1="7.5" x2="6.3" y2="16.8"/><line x1="12" y1="7.5" x2="17.7" y2="16.8"/><line x1="7.5" y1="19" x2="16.5" y2="19"/></svg></span><span data-i18n="nav_topology">Fabric Topology</span></button>
+          <button class="nav-item sub" data-page="services" data-admin-only="1" title="Where Registry, Monitoring, Longhorn PVCs &amp; Managed Volumes run across nodes"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></span><span data-i18n="nav_services">Services &amp; Storage</span></button>
+          <button class="nav-item sub" data-page="noc" data-admin-only="1" title="Autonomous Reconciler, Approval Inbox, Node Maintenance, XID Self-Heal &amp; Zombie Reaper"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><span data-i18n="nav_noc">Alerts &amp; Ops</span></button>
         </div>
       </div>
 
@@ -1046,10 +1046,10 @@ DASHBOARD_HTML = """<!DOCTYPE html>
           <span data-i18n="grp_compute">Compute &amp; AI</span><span class="nav-chevron">▾</span>
         </button>
         <div class="nav-group-items">
-          <button class="nav-item sub" data-page="compute"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg></span><span data-i18n="nav_compute">Smart GPU Allocator</span></button>
-          <button class="nav-item sub" data-page="jobs"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg></span><span data-i18n="nav_jobs">Workloads &amp; Jobs</span></button>
-          <button class="nav-item sub" data-page="workspaces"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span><span data-i18n="nav_workspaces">Workspaces &amp; Apps</span></button>
-          <button class="nav-item sub" data-page="llm"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"/><path d="M6 10v1a6 6 0 0 0 12 0v-1"/><line x1="12" y1="17" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg></span><span data-i18n="nav_llm">LLM &amp; Eval Lab</span></button>
+          <button class="nav-item sub" data-page="compute" title="Auto-match &amp; claim the optimal GPU node for your model size and workload"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg></span><span data-i18n="nav_compute">Smart GPU Allocator</span></button>
+          <button class="nav-item sub" data-page="jobs" title="Quick runs, blueprints, checkpoints, workflows &amp; Slurm script converter"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg></span><span data-i18n="nav_jobs">Workloads &amp; Jobs</span></button>
+          <button class="nav-item sub" data-page="workspaces" title="1-click JupyterLab / VS Code / TensorBoard GPU pods with Git auto-clone"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span><span data-i18n="nav_workspaces">Workspaces &amp; Apps</span></button>
+          <button class="nav-item sub" data-page="llm" title="OpenAI-compatible LLM playground, Hugging Face 1-click deploy &amp; evals"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"/><path d="M6 10v1a6 6 0 0 0 12 0v-1"/><line x1="12" y1="17" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg></span><span data-i18n="nav_llm">LLM &amp; Eval Lab</span></button>
         </div>
       </div>
 
@@ -1058,9 +1058,9 @@ DASHBOARD_HTML = """<!DOCTYPE html>
           <span id="navSchedGrpLbl" data-i18n="grp_sched">Scheduling &amp; FinOps</span><span class="nav-chevron">▾</span>
         </button>
         <div class="nav-group-items">
-          <button class="nav-item sub" data-page="scheduler"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><span data-i18n="nav_scheduler">Scheduler &amp; Calendar</span></button>
-          <button class="nav-item sub" data-page="equipment"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg></span><span data-i18n="nav_equipment">Equipment Logs &amp; Tags</span></button>
-          <button class="nav-item sub" data-page="finops" data-admin-only="1"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></span><span data-i18n="nav_finops">FinOps &amp; Billing</span></button>
+          <button class="nav-item sub" data-page="scheduler" title="APEX v5 priority queue, GPU calendar reservations &amp; multi-node distributed jobs"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><span data-i18n="nav_scheduler">Scheduler &amp; Calendar</span></button>
+          <button class="nav-item sub" data-page="equipment" title="Node custom tags, Research Grants (과제) &amp; i-Tube 22-column equipment logs (.xlsx)"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg></span><span data-i18n="nav_equipment">Equipment Logs &amp; Tags</span></button>
+          <button class="nav-item sub" data-page="finops" data-admin-only="1" title="Chargeback billing ledger, team budgets, cost anomalies &amp; invoices"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></span><span data-i18n="nav_finops">FinOps &amp; Billing</span></button>
         </div>
       </div>
 
@@ -1069,9 +1069,9 @@ DASHBOARD_HTML = """<!DOCTYPE html>
           <span data-i18n="grp_admin">Administration</span><span class="nav-chevron">▾</span>
         </button>
         <div class="nav-group-items">
-          <button class="nav-item sub" data-page="clusters"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg></span><span data-i18n="nav_clusters">Clusters (Kubeconfig)</span></button>
-          <button class="nav-item sub" data-page="users"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span data-i18n="nav_users">Users &amp; Directory</span></button>
-          <button class="nav-item sub" data-page="iam"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span data-i18n="nav_iam">IAM, Keys &amp; Audit</span></button>
+          <button class="nav-item sub" data-page="clusters" title="Register &amp; manage Kubernetes GPU cluster kubeconfigs + cert expiry monitor"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg></span><span data-i18n="nav_clusters">Clusters (Kubeconfig)</span></button>
+          <button class="nav-item sub" data-page="users" title="Manage users, teams, monthly GPU quotas, guardrails &amp; K8s namespace isolation"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span data-i18n="nav_users">Users &amp; Directory</span></button>
+          <button class="nav-item sub" data-page="iam" title="Hybrid IAM policies, scoped API keys, secrets vault &amp; security audit trail"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span data-i18n="nav_iam">IAM, Keys &amp; Audit</span></button>
         </div>
       </div>
     </nav>
@@ -1348,28 +1348,28 @@ DASHBOARD_HTML = """<!DOCTYPE html>
 
         <!-- Executive Hero KPI Row (Immediately Above the Fold) -->
         <div class="kpi-grid">
-          <div class="kpi-card">
-            <div class="kpi-label"><span><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg>Active GPU Reservations</span></div>
+          <div class="kpi-card" title="GPUs currently allocated or reserved by active workloads across the platform">
+            <div class="kpi-label"><span><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg><span data-i18n="kpi_active_gpus">Active GPU Reservations</span></span></div>
             <div class="kpi-value" id="mActive">-</div>
             <div class="kpi-sub">Held / Bound GPUs</div>
           </div>
-          <div class="kpi-card">
-            <div class="kpi-label"><span><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Settled Serving Groups</span></div>
+          <div class="kpi-card" title="Completed GPU sessions whose hardware claims were cleanly returned and settled">
+            <div class="kpi-label"><span><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="kpi_completed_sessions">Completed GPU Sessions</span></span></div>
             <div class="kpi-value" id="mSettled">-</div>
-            <div class="kpi-sub">Verified DRA return</div>
+            <div class="kpi-sub">Verified GPU releases</div>
           </div>
-          <div class="kpi-card">
-            <div class="kpi-label"><span><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>Total Charged Credits</span></div>
+          <div class="kpi-card" title="Cumulative compute spend recorded in the append-only credit ledger">
+            <div class="kpi-label"><span><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg><span data-i18n="kpi_charged_credits">Total Charged Credits</span></span></div>
             <div class="kpi-value" id="mCharged">-</div>
             <div class="kpi-sub">microcredits (append-only)</div>
           </div>
-          <div class="kpi-card">
-            <div class="kpi-label"><span><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>Unknown Incident Holds</span></div>
+          <div class="kpi-card" title="Temporary credit holds awaiting final workload completion or settlement reconciliation">
+            <div class="kpi-label"><span><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span data-i18n="kpi_pending_holds">Pending Credit Holds</span></span></div>
             <div class="kpi-value" id="mUnknown">-</div>
             <div class="kpi-sub" id="mUnknownSub">-</div>
           </div>
-          <div class="kpi-card">
-            <div class="kpi-label"><span><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Borrowable Cluster GPUs</span></div>
+          <div class="kpi-card" title="Idle GPUs currently borrowable across teams via Fair-Share &amp; Autopilot">
+            <div class="kpi-label"><span><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span data-i18n="kpi_borrowable_gpus">Borrowable Cluster GPUs</span></span></div>
             <div class="kpi-value" id="mBorrowable">-</div>
             <div class="kpi-sub" id="mAutopilotSub">Fair-Share &amp; Autopilot</div>
           </div>
@@ -1486,7 +1486,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
             <h2 data-i18n="hdr_compute_title">Smart GPU Allocator</h2>
             <div class="page-sub" data-i18n="sub_compute">Workload physics VRAM/TFLOPS/HBM matching, 5-dimension scoring &amp; atomic GPU/MIG/NVLink claiming.</div>
           </div>
-          <button data-jump="jobs" class="secondary" data-i18n="btn_view_jobs">🚀 View Workloads &amp; Jobs →</button>
+          <button data-jump="jobs" class="secondary" data-i18n="btn_view_jobs">View Workloads &amp; Jobs →</button>
         </div>
 
         <section class="panel" id="v40SmartAllocator">
@@ -1495,11 +1495,11 @@ DASHBOARD_HTML = """<!DOCTYPE html>
             <span class="badge">Live Cluster Best-Fit</span>
           </div>
           <div class="preset-chips" id="v40PresetChips">
-            <button type="button" class="preset-chip" data-preset="training:70:max_performance">⚡ Llama-3 70B Full Train</button>
-            <button type="button" class="preset-chip" data-preset="finetuning_lora:14:balanced">🎯 Qwen 14B LoRA</button>
-            <button type="button" class="preset-chip" data-preset="inference:32:balanced">💬 DeepSeek-R1 32B Serving</button>
-            <button type="button" class="preset-chip" data-preset="embedding:1:min_cost">🔎 BGE-M3 Embedding</button>
-            <button type="button" class="preset-chip" data-preset="batch_vision:7:min_cost">🖼️ Vision Batch</button>
+            <button type="button" class="preset-chip" data-preset="training:70:max_performance">Llama-3 70B Full Train</button>
+            <button type="button" class="preset-chip" data-preset="finetuning_lora:14:balanced">Qwen 14B LoRA</button>
+            <button type="button" class="preset-chip" data-preset="inference:32:balanced">DeepSeek-R1 32B Serving</button>
+            <button type="button" class="preset-chip" data-preset="embedding:1:min_cost">BGE-M3 Embedding</button>
+            <button type="button" class="preset-chip" data-preset="batch_vision:7:min_cost">Vision Batch</button>
           </div>
           <div class="alloc-form-grid">
             <div class="field">
@@ -1523,16 +1523,16 @@ DASHBOARD_HTML = """<!DOCTYPE html>
             <div class="field">
               <label data-i18n="lbl_target_cluster">Target Cluster</label>
               <select id="v40TargetCluster">
-                <option value="auto">✨ Auto — Best Eligible Cluster</option>
+                <option value="auto">Auto — Best Eligible Cluster</option>
               </select>
             </div>
             <div class="field">
               <label data-i18n="lbl_objective">Optimization Objective</label>
               <select id="v40Objective">
-                <option value="apex_throughput_flow" selected>🚀 Apex Throughput Flow v5 · Mixed CPU+GPU + Stability (Default)</option>
-                <option value="max_performance">⚡ Max Performance</option>
-                <option value="min_cost">💰 Min Cost</option>
-                <option value="min_fragmentation">🧩 Min Fragmentation (MIG Pack)</option>
+                <option value="apex_throughput_flow" selected>Apex Throughput Flow v5 · Mixed CPU+GPU + Stability (Default)</option>
+                <option value="max_performance">Max Performance</option>
+                <option value="min_cost">Min Cost</option>
+                <option value="min_fragmentation">Min Fragmentation (MIG Pack)</option>
               </select>
             </div>
             <div class="field">
@@ -1916,9 +1916,9 @@ DASHBOARD_HTML = """<!DOCTYPE html>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
               <span class="mono" id="calMsg">Sweep-line conflict validation</span>
               <div class="topo-view-tabs" id="calViewTabs">
-                <button type="button" class="topo-view-btn active" data-cview="week">📅 Week Timeline</button>
-                <button type="button" class="topo-view-btn" data-cview="month">🗓️ Month Grid</button>
-                <button type="button" class="topo-view-btn" data-cview="list">📋 List View</button>
+                <button type="button" class="topo-view-btn active" data-cview="week">Week Timeline</button>
+                <button type="button" class="topo-view-btn" data-cview="month">Month Grid</button>
+                <button type="button" class="topo-view-btn" data-cview="list">List View</button>
               </div>
               <button id="refreshCalBtn" class="secondary" style="padding:4px 9px;font-size:12px;">↻ Refresh</button>
             </div>
@@ -1942,7 +1942,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
               <option value="NVIDIA-A100-80GB">NVIDIA-A100-80GB</option>
             </select>
             <button id="bookCalBtn">Reserve Slot</button>
-            <button id="calFindSlotsBtn" class="secondary">✨ Find Smart Free Slots</button>
+            <button id="calFindSlotsBtn" class="secondary">Find Smart Free Slots</button>
           </div>
 
           <div id="calSmartSlotsArea"></div>
@@ -2179,17 +2179,17 @@ DASHBOARD_HTML = """<!DOCTYPE html>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <div class="topo-view-tabs" id="topoViewTabs">
-              <button type="button" class="topo-view-btn active" data-tview="graph">🗺️ Visual Fabric Graph</button>
-              <button type="button" class="topo-view-btn" data-tview="cards">📋 Node &amp; GPU Cards</button>
+              <button type="button" class="topo-view-btn active" data-tview="graph">Visual Fabric Graph</button>
+              <button type="button" class="topo-view-btn" data-tview="cards">Node &amp; GPU Cards</button>
               <button type="button" class="topo-view-btn" data-tview="matrix">▦ topo -m Matrix</button>
             </div>
-            <button id="syncK8sTopoBtn" class="okbtn" style="padding:7px 12px;font-size:12px;">☸ Live Cluster</button>
+            <button id="syncK8sTopoBtn" class="okbtn" style="padding:7px 12px;font-size:12px;">Live Cluster</button>
             <button id="syncDemoTopoBtn" class="secondary" style="padding:7px 11px;font-size:12px;">✦ Demo Sandbox</button>
           </div>
         </div>
 
         <div class="sim-banner" id="simModeBanner">
-          <span>⚠ Simulated Multi-Rack Sandbox Mode — Showing synthetic H100/L40S demo nodes (not real cluster hardware).</span>
+          <span>Simulated Multi-Rack Sandbox Mode — Showing synthetic H100/L40S demo nodes (not real cluster hardware).</span>
           <button type="button" id="switchRealClusterBtn" class="okbtn" style="padding:4px 10px;font-size:12px;">Switch to Real K8s Cluster</button>
         </div>
 
@@ -2266,10 +2266,10 @@ DASHBOARD_HTML = """<!DOCTYPE html>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <div class="topo-view-tabs" id="svcViewTabs">
-              <button type="button" class="topo-view-btn active" data-sview="nodes">🗺️ Node Placement Map</button>
-              <button type="button" class="topo-view-btn" data-sview="list">📋 Service Directory</button>
-              <button type="button" class="topo-view-btn" data-sview="storage">💾 Storage, Disks &amp; PVCs</button>
-              <button type="button" class="topo-view-btn" data-sview="registries">📦 Container Registries</button>
+              <button type="button" class="topo-view-btn active" data-sview="nodes">Node Placement Map</button>
+              <button type="button" class="topo-view-btn" data-sview="list">Service Directory</button>
+              <button type="button" class="topo-view-btn" data-sview="storage">Storage, Disks &amp; PVCs</button>
+              <button type="button" class="topo-view-btn" data-sview="registries">Container Registries</button>
             </div>
             <button id="refreshServicesBtn" class="secondary">↻ Refresh Live</button>
           </div>
@@ -2306,12 +2306,12 @@ DASHBOARD_HTML = """<!DOCTYPE html>
           </div>
           <div class="preset-chips" id="svcCategoryChips">
             <button type="button" class="preset-chip active" data-svccat="all">All</button>
-            <button type="button" class="preset-chip" data-svccat="monitoring">📊 Monitoring</button>
-            <button type="button" class="preset-chip" data-svccat="registry">📦 Registry</button>
-            <button type="button" class="preset-chip" data-svccat="storage_db">💾 Storage &amp; DB</button>
-            <button type="button" class="preset-chip" data-svccat="gpu_scheduler">⚡ GPU &amp; Scheduler</button>
-            <button type="button" class="preset-chip" data-svccat="network_control">🌐 Network &amp; Control</button>
-            <button type="button" class="preset-chip" data-svccat="workloads">🚀 Workloads</button>
+            <button type="button" class="preset-chip" data-svccat="monitoring">Monitoring</button>
+            <button type="button" class="preset-chip" data-svccat="registry">Registry</button>
+            <button type="button" class="preset-chip" data-svccat="storage_db">Storage &amp; DB</button>
+            <button type="button" class="preset-chip" data-svccat="gpu_scheduler">GPU &amp; Scheduler</button>
+            <button type="button" class="preset-chip" data-svccat="network_control">Network &amp; Control</button>
+            <button type="button" class="preset-chip" data-svccat="workloads">Workloads</button>
           </div>
           <div class="row-form">
             <select id="svcNodeFilter"><option value="all">All Nodes</option></select>
@@ -2329,12 +2329,12 @@ DASHBOARD_HTML = """<!DOCTYPE html>
           <section class="panel" style="margin-bottom:14px;">
             <div class="panel-head">
               <div>
-                <h3>📦 3-Tier Managed Volumes &amp; DataSources (K8s PVC · S3/MinIO · NFS)</h3>
+                <h3>3-Tier Managed Volumes &amp; DataSources (K8s PVC · S3/MinIO · NFS)</h3>
                 <div class="panel-desc">Provision real cluster PVCs, adopt existing PVCs, or register multi-cluster S3/NFS datasources for automatic Pod mounting &amp; quota tracking</div>
               </div>
               <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
                 <span class="badge" id="volQuotaSummaryBadge">0 volumes · 0 GiB persistent</span>
-                <button type="button" class="btn" id="btnGcExpiredVols" title="Dry-run and clean up TTL-expired unused volumes">🧹 GC Expired</button>
+                <button type="button" class="btn" id="btnGcExpiredVols" title="Dry-run and clean up TTL-expired unused volumes">GC Expired</button>
                 <button type="button" class="btn primary" id="btnToggleCreateVol">+ Create / Adopt Volume</button>
               </div>
             </div>
@@ -2430,13 +2430,13 @@ DASHBOARD_HTML = """<!DOCTYPE html>
           <section class="panel" style="margin-bottom:14px;">
             <div class="panel-head">
               <div>
-                <h3>📦 Universal Container Registry Hub (AWS ECR · GCP GAR · Docker Hub · GHCR · NGC · Harbor · In-Cluster OCI)</h3>
+                <h3>Universal Container Registry Hub (AWS ECR · GCP GAR · Docker Hub · GHCR · NGC · Harbor · In-Cluster OCI)</h3>
                 <div class="panel-desc">Register existing cloud/private registries with encrypted credentials, sync Kubernetes imagePullSecrets across clusters, or provision an In-Cluster OCI Registry with Pull-Through Cache</div>
               </div>
               <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
                 <span class="badge" id="regCountBadge">0 registries</span>
                 <button type="button" class="btn primary" id="btnToggleRegExt">+ Register External / Cloud</button>
-                <button type="button" class="btn" id="btnToggleRegInCluster">⚡ Provision In-Cluster Registry</button>
+                <button type="button" class="btn" id="btnToggleRegInCluster">Provision In-Cluster Registry</button>
               </div>
             </div>
 
@@ -2448,13 +2448,13 @@ DASHBOARD_HTML = """<!DOCTYPE html>
                 <div>
                   <label>Provider</label>
                   <select id="regExtProvider">
-                    <option value="aws_ecr">☁️ AWS ECR (SigV4 Auto-Token)</option>
-                    <option value="gcp_gar">☁️ GCP Artifact Registry</option>
-                    <option value="dockerhub">🐳 Docker Hub</option>
-                    <option value="ghcr">🐙 GitHub Container Registry (GHCR)</option>
-                    <option value="ngc">🟢 NVIDIA NGC (nvcr.io)</option>
-                    <option value="harbor">⚓ Harbor / Private OCI</option>
-                    <option value="custom_oci">🔧 Custom OCI v2 Registry</option>
+                    <option value="aws_ecr">AWS ECR (SigV4 Auto-Token)</option>
+                    <option value="gcp_gar">GCP Artifact Registry</option>
+                    <option value="dockerhub">Docker Hub</option>
+                    <option value="ghcr">GitHub Container Registry (GHCR)</option>
+                    <option value="ngc">NVIDIA NGC (nvcr.io)</option>
+                    <option value="harbor">Harbor / Private OCI</option>
+                    <option value="custom_oci">Custom OCI v2 Registry</option>
                   </select>
                 </div>
                 <div><label>Endpoint Host (optional for Cloud)</label><input id="regExtEndpoint" type="text" placeholder="harbor.corp.internal" /></div>
@@ -2482,7 +2482,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
 
             <!-- In-Cluster Registry Provisioning Form -->
             <div id="regInClusterBox" style="display:none;margin-bottom:12px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);">
-              <div style="font-weight:600;margin-bottom:8px;">⚡ Provision In-Cluster OCI Registry (PVC + Deployment + Service)</div>
+              <div style="font-weight:600;margin-bottom:8px;">Provision In-Cluster OCI Registry (PVC + Deployment + Service)</div>
               <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;">
                 <div><label>Registry Name</label><input id="regIcName" type="text" value="local-oci" /></div>
                 <div>
@@ -2534,7 +2534,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button id="loadAlertsBtn" class="secondary">↻ Refresh Alerts</button>
-            <button id="loadIdleRadarBtn" class="secondary">🧟 Zombie GPU Radar</button>
+            <button id="loadIdleRadarBtn" class="secondary">Zombie GPU Radar</button>
             <button id="scanAnomaliesBtn" class="secondary">Scan Anomalies</button>
             <button id="sampleClusterMonBtn" class="secondary">Ingest Sample Telemetry</button>
           </div>
@@ -2789,15 +2789,15 @@ DASHBOARD_HTML = """<!DOCTYPE html>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button id="refreshUsersBtn" class="secondary">↻ Refresh</button>
-            <button id="bootstrapTeamBtn" class="secondary">⚡ 1-Click Team Bootstrap</button>
+            <button id="bootstrapTeamBtn" class="secondary">1-Click Team Bootstrap</button>
             <button id="openCreateUserModalBtn" data-i18n="btn_create_user">+ Create User</button>
           </div>
         </div>
 
         <div class="topo-view-tabs" id="utgTabs" style="margin-bottom:14px;">
-          <button type="button" class="topo-view-btn active" data-utg="users">👤 Users &amp; Roles</button>
-          <button type="button" class="topo-view-btn" data-utg="teams">🏢 Teams &amp; Budgets</button>
-          <button type="button" class="topo-view-btn" data-utg="guardrails">🚧 Guardrails (OpenRouter Style)</button>
+          <button type="button" class="topo-view-btn active" data-utg="users">Users &amp; Roles</button>
+          <button type="button" class="topo-view-btn" data-utg="teams">Teams &amp; Budgets</button>
+          <button type="button" class="topo-view-btn" data-utg="guardrails">Guardrails (OpenRouter Style)</button>
         </div>
 
         <div id="userWelcomeInviteCard" class="visual-area" style="margin-bottom:12px;"></div>
@@ -2889,7 +2889,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
             <h2>Hybrid IAM Policies, API Keys &amp; Security Audit</h2>
             <div class="page-sub">Simulate AWS-style IAM policies, issue scoped API keys (gp_sk_…), manage access leases &amp; verify SIEM audit hash chains.</div>
           </div>
-          <button data-jump="users" class="secondary">👥 Users &amp; Directory →</button>
+          <button data-jump="users" class="secondary">Users &amp; Directory →</button>
         </div>
 
         <!-- Hybrid IAM Policy Simulator & Preset Roles -->
@@ -2939,7 +2939,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
             </select>
             <button id="createKeyBtn">Create Scoped Key</button>
             <span class="mono" style="color:var(--ok);" id="newKeyOut"></span>
-            <button type="button" id="copyKeyBtn" class="secondary" style="display:none;padding:4px 9px;font-size:12px;">📋 Copy Key</button>
+            <button type="button" id="copyKeyBtn" class="secondary" style="display:none;padding:4px 9px;font-size:12px;">Copy Key</button>
           </div>
           <table>
             <thead><tr><th>Name</th><th>Prefix</th><th>Scopes</th><th>Expires</th><th>Status</th><th>Action</th></tr></thead>
@@ -3033,7 +3033,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
             <textarea id="kubeconfigInput" rows="7" placeholder="apiVersion: v1&#10;kind: Config&#10;clusters:&#10;- name: my-gpu-cluster&#10;  cluster:&#10;    server: https://10.0.0.10:6443&#10;    certificate-authority-data: ...&#10;contexts: ...&#10;users: ..." style="width:100%;font-family:ui-monospace,monospace;font-size:11.5px;padding:10px;border-radius:9px;border:1px solid var(--border);background:var(--bg);color:var(--text);"></textarea>
           </div>
           <div class="row-form" style="margin-bottom:8px;">
-            <button id="testKubeconfigBtn" class="secondary">🔌 Test Connection First</button>
+            <button id="testKubeconfigBtn" class="secondary">Test Connection First</button>
             <button id="registerClusterBtn">+ Register Cluster</button>
           </div>
           <div id="clusterTestResult" class="visual-area"></div>
@@ -3072,7 +3072,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button id="testLiveMcpBtn" class="secondary">▶ Test Live POST /mcp</button>
-            <button data-jump="compute">⚡ Smart GPU Allocator →</button>
+            <button data-jump="compute">Smart GPU Allocator →</button>
           </div>
         </div>
 
@@ -3092,7 +3092,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
               <option value="monitoring:read">Read-Only Cluster Monitoring</option>
             </select>
             <input id="mcpKeyTtlDays" type="number" value="90" min="1" max="365" style="width:88px;" title="TTL (days)" />
-            <button id="createMcpKeyBtn" data-i18n="btn_gen_mcp_key">🔑 Generate Agent API Key</button>
+            <button id="createMcpKeyBtn" data-i18n="btn_gen_mcp_key">Generate Agent API Key</button>
           </div>
           <div id="mcpIssuedKeyBanner" class="visual-area"></div>
         </section>
@@ -3105,21 +3105,21 @@ DASHBOARD_HTML = """<!DOCTYPE html>
             </div>
             <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
               <span class="mono" style="font-size:12px;color:var(--accent);" id="mcpRemoteUrlText">/mcp</span>
-              <button type="button" id="copyMcpUrlBtn" class="secondary" style="padding:4px 9px;font-size:11.5px;">📋 Copy MCP URL</button>
+              <button type="button" id="copyMcpUrlBtn" class="secondary" style="padding:4px 9px;font-size:11.5px;">Copy MCP URL</button>
             </div>
           </div>
 
           <div class="topo-view-tabs" id="mcpClientTabs" style="margin-bottom:10px;">
-            <button type="button" class="topo-view-btn active" data-mcpclient="cursor">⚡ Antigravity / Cursor / Windsurf</button>
-            <button type="button" class="topo-view-btn" data-mcpclient="claude">🤖 Claude Desktop (Remote)</button>
-            <button type="button" class="topo-view-btn" data-mcpclient="gemini">✨ Gemini CLI / Claude Code</button>
-            <button type="button" class="topo-view-btn" data-mcpclient="stdio">💻 Local gpuctl (stdio)</button>
-            <button type="button" class="topo-view-btn" data-mcpclient="curl">🔧 cURL / Python SDK</button>
+            <button type="button" class="topo-view-btn active" data-mcpclient="cursor">Antigravity / Cursor / Windsurf</button>
+            <button type="button" class="topo-view-btn" data-mcpclient="claude">Claude Desktop (Remote)</button>
+            <button type="button" class="topo-view-btn" data-mcpclient="gemini">Gemini CLI / Claude Code</button>
+            <button type="button" class="topo-view-btn" data-mcpclient="stdio">Local gpuctl (stdio)</button>
+            <button type="button" class="topo-view-btn" data-mcpclient="curl">cURL / Python SDK</button>
           </div>
 
           <pre id="mcpConfigCode" class="log-viewer-pre" style="min-height:175px;max-height:290px;"></pre>
           <div class="row-form" style="margin-top:10px;margin-bottom:0;">
-            <button type="button" id="copyMcpConfigBtn">📋 Copy Config</button>
+            <button type="button" id="copyMcpConfigBtn">Copy Config</button>
             <button type="button" id="downloadMcpConfigBtn" class="secondary">⬇ Download mcp_config.json</button>
             <span class="mono" style="font-size:11.5px;color:var(--muted);" id="mcpLiveTestMsg">Click "Test Live POST /mcp" above to verify JSON-RPC 2.0 handshake</span>
           </div>
@@ -3168,9 +3168,9 @@ DASHBOARD_HTML = """<!DOCTYPE html>
   <!-- Right Collapsible Utility Sidebar (Copilot Chat + Live Feed + JSON Inspector) -->
   <aside class="right-sidebar" id="rightSidebar">
     <div class="right-tabs">
-      <button class="rtab active" data-rtab="copilot">🤖 Copilot</button>
-      <button class="rtab" data-rtab="feed">📡 Live Feed</button>
-      <button class="rtab" data-rtab="inspector">🔍 Inspector</button>
+      <button class="rtab active" data-rtab="copilot">Copilot</button>
+      <button class="rtab" data-rtab="feed">Live Feed</button>
+      <button class="rtab" data-rtab="inspector">Inspector</button>
     </div>
 
     <div class="right-pane active" id="rtab-copilot">
@@ -3220,8 +3220,8 @@ DASHBOARD_HTML = """<!DOCTYPE html>
     <div class="field">
       <label>Temporary Password (>= 8 chars) *</label>
       <div style="display:flex;gap:6px;">
-        <div class="pw-wrap" style="flex:1;"><input id="newUserPassword" type="password" placeholder="Temporary password" /><button type="button" class="pw-eye" data-toggle-pw="newUserPassword" title="Show/Hide">👁</button></div>
-        <button type="button" id="genUserPwBtn" class="secondary">🎲 Gen PW</button>
+        <div class="pw-wrap" style="flex:1;"><input id="newUserPassword" type="password" placeholder="Temporary password" /><button type="button" class="pw-eye" data-toggle-pw="newUserPassword" title="Show/Hide"></button></div>
+        <button type="button" id="genUserPwBtn" class="secondary">Gen PW</button>
       </div>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
@@ -3249,9 +3249,9 @@ DASHBOARD_HTML = """<!DOCTYPE html>
         <label>Guardrail Profile</label>
         <select id="newUserGuardrail">
           <option value="">Inherit from Team Default</option>
-          <option value="gr-standard-researcher">🟢 Standard Researcher</option>
-          <option value="gr-intern-sandbox">🟡 Intern / Sandbox (Strict)</option>
-          <option value="gr-heavy-training">🔵 Heavy Training / Team Lead</option>
+          <option value="gr-standard-researcher">Standard Researcher</option>
+          <option value="gr-intern-sandbox">Intern / Sandbox (Strict)</option>
+          <option value="gr-heavy-training">Heavy Training / Team Lead</option>
         </select>
       </div>
       <div class="field">
@@ -3274,7 +3274,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
 <div class="modal-overlay" id="editClusterModal">
   <div class="modal-card" style="width:min(540px,95vw);">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-      <div class="brand"><div class="brand-mark">☸</div><span id="editClusterModalTitle">Edit Cluster Connection</span></div>
+      <div class="brand"><div class="brand-mark"></div><span id="editClusterModalTitle">Edit Cluster Connection</span></div>
       <button id="closeEditClusterModalBtn" class="ghost" title="Close">✕</button>
     </div>
     <input type="hidden" id="editClusterId" />
@@ -3298,7 +3298,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
     <div id="editClusterProbeBox" class="visual-area" style="margin-bottom:8px;"></div>
     <div style="display:flex;gap:8px;justify-content:flex-end;">
       <button type="button" id="cancelEditClusterBtn" class="secondary">Cancel</button>
-      <button type="button" id="saveEditClusterBtn">🔌 Test &amp; Save Cluster</button>
+      <button type="button" id="saveEditClusterBtn">Test &amp; Save Cluster</button>
     </div>
   </div>
 </div>
@@ -3349,7 +3349,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
 <div class="modal-overlay" id="teamModal">
   <div class="modal-card" style="width:min(480px,95vw);">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-      <div class="brand"><div class="brand-mark">🏢</div><span>Create / Configure Team &amp; Budget</span></div>
+      <div class="brand"><div class="brand-mark"></div><span>Create / Configure Team &amp; Budget</span></div>
       <button id="closeTeamModalBtn" class="ghost" title="Close">✕</button>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
@@ -3499,13 +3499,13 @@ DASHBOARD_HTML = """<!DOCTYPE html>
 <div class="modal-overlay" id="guardrailModal">
   <div class="modal-card" style="width:min(540px,95vw);">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-      <div class="brand"><div class="brand-mark">🚧</div><span id="guardrailModalTitle">Create Guardrail Profile</span></div>
+      <div class="brand"><div class="brand-mark"></div><span id="guardrailModalTitle">Create Guardrail Profile</span></div>
       <button id="closeGuardrailModalBtn" class="ghost" title="Close">✕</button>
     </div>
     <input type="hidden" id="grEditId" />
     <div style="display:grid;grid-template-columns:2fr 1fr;gap:10px;">
       <div class="field"><label>Guardrail Name *</label><input id="grNameInput" type="text" placeholder="e.g. Intern TITAN-RTX Only" /></div>
-      <div class="field"><label>Badge</label><input id="grBadgeInput" type="text" value="🛡️ Custom" /></div>
+      <div class="field"><label>Badge</label><input id="grBadgeInput" type="text" value="Custom" /></div>
     </div>
     <div class="field"><label>Description</label><input id="grDescInput" type="text" placeholder="Limits interns to 1 GPU, 4h max, blocks k8s ops" /></div>
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
@@ -3544,20 +3544,20 @@ DASHBOARD_HTML = """<!DOCTYPE html>
 <div class="modal-overlay" id="accountModal">
   <div class="modal-card">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-      <div class="brand"><div class="brand-mark">👤</div><span>My Account &amp; Security</span></div>
+      <div class="brand"><div class="brand-mark"></div><span>My Account &amp; Security</span></div>
       <button id="closeAccountModalBtn" class="ghost" title="Close">✕</button>
     </div>
     <div id="accountProfileSummary" style="padding:10px 12px;border-radius:9px;background:var(--bg);border:1px solid var(--border);margin-bottom:12px;font-size:12.5px;">
       Sign in to inspect your account, role, and permitted scopes.
     </div>
     <div id="accountChangePwForm">
-      <strong style="font-size:13px;display:block;margin-bottom:8px;">🔐 Change My Password</strong>
-      <div class="field"><label>Current Password</label><div class="pw-wrap"><input id="chgCurPw" type="password" placeholder="Current password" autocomplete="current-password" /><button type="button" class="pw-eye" data-toggle-pw="chgCurPw" title="Show/Hide">👁</button></div></div>
-      <div class="field"><label>New Password (min 8 chars)</label><div class="pw-wrap"><input id="chgNewPw" type="password" placeholder="New password" autocomplete="new-password" /><button type="button" class="pw-eye" data-toggle-pw="chgNewPw" title="Show/Hide">👁</button></div></div>
-      <div class="field"><label>Confirm New Password</label><div class="pw-wrap"><input id="chgConfirmPw" type="password" placeholder="Re-enter new password" autocomplete="new-password" /><button type="button" class="pw-eye" data-toggle-pw="chgConfirmPw" title="Show/Hide">👁</button></div></div>
+      <strong style="font-size:13px;display:block;margin-bottom:8px;">Change My Password</strong>
+      <div class="field"><label>Current Password</label><div class="pw-wrap"><input id="chgCurPw" type="password" placeholder="Current password" autocomplete="current-password" /><button type="button" class="pw-eye" data-toggle-pw="chgCurPw" title="Show/Hide"></button></div></div>
+      <div class="field"><label>New Password (min 8 chars)</label><div class="pw-wrap"><input id="chgNewPw" type="password" placeholder="New password" autocomplete="new-password" /><button type="button" class="pw-eye" data-toggle-pw="chgNewPw" title="Show/Hide"></button></div></div>
+      <div class="field"><label>Confirm New Password</label><div class="pw-wrap"><input id="chgConfirmPw" type="password" placeholder="Re-enter new password" autocomplete="new-password" /><button type="button" class="pw-eye" data-toggle-pw="chgConfirmPw" title="Show/Hide"></button></div></div>
       <div style="display:flex;gap:8px;align-items:center;">
         <button type="button" id="changePwSubmitBtn" style="flex:1;">Update Password</button>
-        <button type="button" id="accountJumpMcpBtn" class="secondary">🔌 My MCP Keys</button>
+        <button type="button" id="accountJumpMcpBtn" class="secondary">My MCP Keys</button>
       </div>
       <div id="changePwMsg" class="mono" style="font-size:11.5px;margin-top:8px;"></div>
     </div>
@@ -3569,7 +3569,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
   <div class="modal-card wide">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
       <div>
-        <strong id="podLogTitle" style="font-size:15px;">📜 Pod Logs</strong>
+        <strong id="podLogTitle" style="font-size:15px;">Pod Logs</strong>
         <div class="mono" id="podLogMeta" style="font-size:11.5px;color:var(--muted);">Read-only Kubernetes pod log stream</div>
       </div>
       <button id="closePodLogBtn" class="ghost" title="Close">✕</button>
@@ -3583,7 +3583,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
       </select>
       <input id="podLogSearch" type="text" placeholder="Filter log lines (error, warn, timeout…)" style="flex:1;min-width:180px;" />
       <button id="refreshPodLogBtn" class="secondary">↻ Refresh</button>
-      <button id="copyPodLogBtn" class="secondary">📋 Copy</button>
+      <button id="copyPodLogBtn" class="secondary">Copy</button>
     </div>
     <pre id="podLogPre" class="log-viewer-pre">Select a pod in Services &amp; Storage to stream logs…</pre>
   </div>
@@ -3609,8 +3609,8 @@ DASHBOARD_HTML = """<!DOCTYPE html>
         No administrator account exists yet. Create your initial <strong>PlatformSuperAdmin</strong> ID &amp; password below to unlock the console.
       </div>
       <div class="field"><label>Username</label><input id="loginUsername" type="text" placeholder="admin" autocomplete="username" /></div>
-      <div class="field"><label>Password <span id="pwHintText" style="font-weight:400;color:var(--muted);"></span></label><div class="pw-wrap"><input id="loginPassword" type="password" placeholder="••••••••" autocomplete="current-password" /><button type="button" class="pw-eye" data-toggle-pw="loginPassword" title="Show/Hide Password">👁</button></div></div>
-      <div class="field" id="loginPasswordConfirmField" style="display:none;"><label>Confirm Password</label><div class="pw-wrap"><input id="loginPasswordConfirm" type="password" placeholder="Re-enter password (min 8 chars)" autocomplete="new-password" /><button type="button" class="pw-eye" data-toggle-pw="loginPasswordConfirm" title="Show/Hide Password">👁</button></div></div>
+      <div class="field"><label>Password <span id="pwHintText" style="font-weight:400;color:var(--muted);"></span></label><div class="pw-wrap"><input id="loginPassword" type="password" placeholder="••••••••" autocomplete="current-password" /><button type="button" class="pw-eye" data-toggle-pw="loginPassword" title="Show/Hide Password"></button></div></div>
+      <div class="field" id="loginPasswordConfirmField" style="display:none;"><label>Confirm Password</label><div class="pw-wrap"><input id="loginPasswordConfirm" type="password" placeholder="Re-enter password (min 8 chars)" autocomplete="new-password" /><button type="button" class="pw-eye" data-toggle-pw="loginPasswordConfirm" title="Show/Hide Password"></button></div></div>
       <div class="field" id="loginEmailField" style="display:none;"><label>Email (Optional)</label><input id="loginEmail" type="email" placeholder="admin@org.internal" /></div>
       <div style="display:flex;gap:8px;margin-top:6px;">
         <button id="localLoginSubmitBtn" style="flex:1;">Sign In</button>
@@ -3680,7 +3680,7 @@ function showToast(msg, kind = "info", durationMs = 4500) {
   if (!host) return null;
   const el = document.createElement("div");
   el.className = "toast " + kind;
-  const icon = kind === "ok" ? "✅" : kind === "bad" ? "❌" : kind === "warn" ? "⚠️" : kind === "loading" ? '<span class="gp-spinner"></span>' : "ℹ️";
+  const icon = kind === "ok" ? "" : kind === "bad" ? "" : kind === "warn" ? "" : kind === "loading" ? '<span class="gp-spinner"></span>' : "ℹ";
   el.innerHTML = `<div class="toast-body"><span>${icon}</span><span>${esc(msg)}</span></div><button type="button" class="toast-close" title="Dismiss">✕</button>`;
   const closeBtn = el.querySelector(".toast-close");
   if (closeBtn) closeBtn.addEventListener("click", () => el.remove());
@@ -3735,7 +3735,7 @@ function renderClusterAccessPicker(containerId, selectedClusters = [], clusterRo
     const checked = selSet.has(cid) || (cid in roleMap);
     const curRole = roleMap[cid] || "";
     const roleHtml = showRoleSelect
-      ? `<select data-cluster-role="${esc(cid)}">${roleOpts.map((r) => `<option value="${esc(r)}" ${r === curRole ? "selected" : ""}>${r ? (r === "Deny" ? "🚫 Deny" : r) : "Default Role"}</option>`).join("")}</select>`
+      ? `<select data-cluster-role="${esc(cid)}">${roleOpts.map((r) => `<option value="${esc(r)}" ${r === curRole ? "selected" : ""}>${r ? (r === "Deny" ? "Deny" : r) : "Default Role"}</option>`).join("")}</select>`
       : "";
     return `<div class="cluster-perm-row">
       <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;margin:0;font-weight:500;">
@@ -4316,7 +4316,7 @@ function renderUsersTable() {
   tb.innerHTML = items.length
     ? items.map((u) => {
         const gr = u.guardrail_id ? grMap[u.guardrail_id] : null;
-        const grLabel = gr ? `${gr.badge || "🛡️"} ${gr.name}` : (u.guardrail_id || "Team Default");
+        const grLabel = gr ? `${gr.badge || ""} ${gr.name}` : (u.guardrail_id || "Team Default");
         const bud = Number(u.monthly_budget_microcredits || 0) > 0 ? `${Number(u.monthly_budget_microcredits).toLocaleString()} µC` : "Team Cap";
         const clsList = Array.isArray(u.allowed_clusters) && u.allowed_clusters.length ? u.allowed_clusters : ["*"];
         const cRoles = u.cluster_roles || {};
@@ -4356,7 +4356,7 @@ async function loadUsersDirectory(silent = false) {
 }
 
 function syncGuardrailSelects() {
-  const opts = lastGuardrailsList.map((g) => `<option value="${esc(g.id)}">${esc(g.badge || "🛡️")} ${esc(g.name)} (≤${esc(g.max_gpus_per_job)} GPU)</option>`).join("");
+  const opts = lastGuardrailsList.map((g) => `<option value="${esc(g.id)}">${esc(g.badge || "")} ${esc(g.name)} (≤${esc(g.max_gpus_per_job)} GPU)</option>`).join("");
   ["newUserGuardrail", "editUserGuardrail"].forEach((id) => {
     const sel = $(id);
     if (!sel) return;
@@ -4367,7 +4367,7 @@ function syncGuardrailSelects() {
   const tsel = $("teamDefaultGuardrail");
   if (tsel) {
     const prev = tsel.value;
-    tsel.innerHTML = opts || '<option value="gr-standard-researcher">🟢 Standard Researcher</option>';
+    tsel.innerHTML = opts || '<option value="gr-standard-researcher">Standard Researcher</option>';
     if (prev) tsel.value = prev;
   }
   const dl = $("knownTeamsDatalist");
@@ -4415,7 +4415,7 @@ function renderGuardrailsCards() {
   grid.innerHTML = lastGuardrailsList.length
     ? lastGuardrailsList.map((g) => `<div class="disk-card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
-          <strong>${esc(g.badge || "🛡️")} ${esc(g.name)}</strong>
+          <strong>${esc(g.badge || "")} ${esc(g.name)}</strong>
           ${g.is_preset ? '<span class="badge ok">Preset</span>' : '<span class="badge">Custom</span>'}
         </div>
         <div style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">${esc(g.description || "Reusable GPU & MCP safety guardrail")}</div>
@@ -4513,10 +4513,10 @@ async function createUserAccount() {
       if ($("userWelcomeInviteCard")) {
         $("userWelcomeInviteCard").innerHTML = `<div class="verdict-banner allow">
           <div style="overflow:hidden;">
-            <strong>✉️ User Welcome Kit Ready for @${esc(res.username)} (${esc(res.role)})</strong>
+            <strong>✉ User Welcome Kit Ready for @${esc(res.username)} (${esc(res.role)})</strong>
             <div class="mono" style="font-size:11px;margin-top:4px;white-space:pre-wrap;word-break:break-all;">${esc(inviteText)}</div>
           </div>
-          <button type="button" class="secondary" data-copy-text="${esc(inviteText)}">📋 Copy Invite</button>
+          <button type="button" class="secondary" data-copy-text="${esc(inviteText)}">Copy Invite</button>
         </div>`;
       }
       await Promise.all([loadUsersDirectory(true), loadTeamsAndGuardrails(true)]);
@@ -4550,10 +4550,10 @@ function renderAllocatorCard(data) {
   const te = match.topology_evidence || {};
   const rs = match.rightsize_analysis || {};
   const rsChip = rs && rs.time_on_target_min
-    ? `<span class="badge ${rs.downshift_recommended ? "ok" : ""}" style="margin-left:6px;">🎯 ${rs.downshift_recommended ? "Right-Sized" : "Flagship Justified"} · ~${esc(rs.time_on_target_min)}m (SM ${esc(rs.expected_sm_util_pct)}% · ${rs.time_saved_over_cheapest_min > 0 ? `saves ${esc(rs.time_saved_over_cheapest_min)}m` : `+${esc(rs.time_diff_vs_fastest_min)}m vs top`})</span>`
+    ? `<span class="badge ${rs.downshift_recommended ? "ok" : ""}" style="margin-left:6px;">${rs.downshift_recommended ? "Right-Sized" : "Flagship Justified"} · ~${esc(rs.time_on_target_min)}m (SM ${esc(rs.expected_sm_util_pct)}% · ${rs.time_saved_over_cheapest_min > 0 ? `saves ${esc(rs.time_saved_over_cheapest_min)}m` : `+${esc(rs.time_diff_vs_fastest_min)}m vs top`})</span>`
     : "";
   const topoChip = te.intra_link_code
-    ? `<span class="badge" style="margin-left:6px;">🕸️ ${esc(te.intra_link_code)} · ${esc(te.interconnect_protocol || "PCIe")} ${esc(te.link_speed_gbps || "")}${te.link_speed_gbps ? "G" : ""} (${esc(te.discovery_source || "topology")})</span>`
+    ? `<span class="badge" style="margin-left:6px;">${esc(te.intra_link_code)} · ${esc(te.interconnect_protocol || "PCIe")} ${esc(te.link_speed_gbps || "")}${te.link_speed_gbps ? "G" : ""} (${esc(te.discovery_source || "topology")})</span>`
     : "";
   card.style.display = "block";
   card.innerHTML = `
@@ -4796,7 +4796,7 @@ function renderSmartSlotCards(res) {
     const stLocal = toLocalDatetimeValue(new Date(s.start_at));
     return `<div class="cal-smart-card ${isOff ? "offpeak" : ""}">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong>${isOff ? "🌙 Off-Peak (-30%)" : "⚡ Earliest Slot"}</strong>
+        <strong>${isOff ? "Off-Peak (-30%)" : "Earliest Slot"}</strong>
         <span class="badge ${isOff ? "ok" : ""}">${esc(s.estimated_microcredits)} µC</span>
       </div>
       <div class="mono" style="font-size:11px;">${esc(String(s.start_at).slice(0, 16).replace("T", " "))} → ${esc(String(s.end_at).slice(11, 16))} UTC</div>
@@ -4860,10 +4860,10 @@ async function loadSchedulerQueue(silent = false) {
     </tr>`);
     const queuedRows = queued.map((j) => `<tr>
       <td><span class="badge">#${esc(j.position)}</span> <strong>${esc(j.name)}</strong> <span class="badge">${esc(j.cluster_id || "in-cluster-local")}</span><div class="mono" style="color:var(--muted);">${esc(j.job_id)}</div></td>
-      <td><span class="badge ${j.expedited || j.priority_tier === "urgent" ? "ok" : ""}">${esc(j.priority_tier)}${j.expedited ? " ⚡" : ""}</span></td>
+      <td><span class="badge ${j.expedited || j.priority_tier === "urgent" ? "ok" : ""}">${esc(j.priority_tier)}${j.expedited ? " " : ""}</span></td>
       <td class="mono">${esc(j.gpus)} GPU · ${esc(j.estimated_minutes)}m</td>
-      <td class="mono"><strong>${esc(Number(j.score || 0).toFixed(2))}</strong> · ${j.state === "PausedByPreemption" ? '<span class="pill warn">⏸ Paused (Auto-Resume)</span>' : esc(j.state)}</td>
-      <td>${!j.expedited ? `<button type="button" class="secondary" data-expedite-qjob="${esc(j.job_id)}">⚡ Expedite</button>` : '<span class="mono" style="color:var(--ok);">Expedited</span>'}</td>
+      <td class="mono"><strong>${esc(Number(j.score || 0).toFixed(2))}</strong> · ${j.state === "PausedByPreemption" ? '<span class="pill warn">Paused (Auto-Resume)</span>' : esc(j.state)}</td>
+      <td>${!j.expedited ? `<button type="button" class="secondary" data-expedite-qjob="${esc(j.job_id)}">Expedite</button>` : '<span class="mono" style="color:var(--ok);">Expedited</span>'}</td>
     </tr>`);
     tb.innerHTML = [...pendingRows, ...queuedRows].join("");
   } catch (err) {
@@ -5600,7 +5600,7 @@ function renderVisualFabricSvg(topo) {
   const switches = topo?.fabric_switches || [];
   const links = topo?.inter_node_links || [];
   if (!allNodes.length) {
-    wrap.innerHTML = '<div style="padding:24px;text-align:center;color:var(--muted);">No cluster nodes discovered yet. Streaming auto-bootstrap will populate nodes automatically, or click <strong>☸ Sync K8s</strong>.</div>';
+    wrap.innerHTML = '<div style="padding:24px;text-align:center;color:var(--muted);">No cluster nodes discovered yet. Streaming auto-bootstrap will populate nodes automatically, or click <strong>Sync K8s</strong>.</div>';
     return;
   }
 
@@ -5647,7 +5647,7 @@ function renderVisualFabricSvg(topo) {
     const fill = isIb ? "rgba(124,58,237,0.10)" : "rgba(13,148,136,0.10)";
     return `<g class="fabric-clickable" data-svg-switch="${esc(sw.id)}">
       <rect x="${p.x}" y="${p.y}" width="${swW}" height="${swH}" rx="11" fill="${fill}" stroke="${stroke}" stroke-width="2" />
-      <text x="${p.cx}" y="${p.y + 22}" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">${isIb ? "⚡" : "🌐"} ${esc(sw.name)}</text>
+      <text x="${p.cx}" y="${p.y + 22}" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">${isIb ? "" : ""} ${esc(sw.name)}</text>
       <text x="${p.cx}" y="${p.y + 40}" text-anchor="middle" fill="${stroke}" font-size="11" font-weight="600">${esc(sw.protocol)}${Number(sw.max_port_gbps || 0) > 0 ? ` · ${esc(sw.max_port_gbps)} Gbps` : " · Unprobed"} · ${esc(sw.connected_nodes)} Nodes</text>
       <text x="${p.cx}" y="${p.y + 53}" text-anchor="middle" fill="var(--muted)" font-size="10">Aggregate: ↑${esc(sw.total_tx_gbps)} Gbps · ↓${esc(sw.total_rx_gbps)} Gbps</text>
     </g>`;
@@ -5707,7 +5707,7 @@ function renderVisualFabricSvg(topo) {
     const busY = p.y + 76;
     if (gpus.length === 0) {
       wiringSvg += `<rect x="${p.x + 14}" y="${busY + 4}" width="${nodeW - 28}" height="${nodeH - 118}" rx="10" fill="var(--bg)" stroke="var(--border-strong)" stroke-dasharray="5 4" stroke-width="1.3" />`
-        + `<text x="${p.cx}" y="${busY + 48}" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">☸ ${esc(n.nvlink_fabric || "Control Plane / CPU Node")}</text>`
+        + `<text x="${p.cx}" y="${busY + 48}" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">${esc(n.nvlink_fabric || "Control Plane / CPU Node")}</text>`
         + `<text x="${p.cx}" y="${busY + 70}" text-anchor="middle" fill="var(--muted)" font-size="10.5">CPU ${esc(n.cpu_cores || "-")} cores (${esc(n.cpu_util_pct)}%) · RAM ${esc(n.memory_gib || "-")} GiB (${esc(n.ram_util_pct)}%)</text>`
         + `<text x="${p.cx}" y="${busY + 94}" text-anchor="middle" fill="var(--ok)" font-size="10.5" font-weight="600">${esc((n.pods || []).length)} Running Pods (${esc(n.k8s_version || "K8s")})</text>`;
     } else if (gpus.length === 1) {
@@ -5715,12 +5715,12 @@ function renderVisualFabricSvg(topo) {
         .replace(/Unified Memory Coherent Fabric \\(ATS[^)]*\\)/i, "Unified Memory Fabric (ATS)");
       const swLbl = rawSwLbl.length > 35 ? `${rawSwLbl.slice(0, 34)}…` : rawSwLbl;
       wiringSvg += `<rect x="${p.x + 14}" y="${busY}" width="${nodeW - 28}" height="24" rx="7" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.3" />`
-        + `<text x="${p.cx}" y="${busY + 15}" text-anchor="middle" fill="var(--ok)" font-size="10" font-weight="700">⚡ ${esc(swLbl)}</text>`
+        + `<text x="${p.cx}" y="${busY + 15}" text-anchor="middle" fill="var(--ok)" font-size="10" font-weight="700">${esc(swLbl)}</text>`
         + `<line x1="${gpuCenters[0].cx}" y1="${busY + 24}" x2="${gpuCenters[0].cx}" y2="${gpuCenters[0].topY}" stroke="var(--ok)" stroke-width="2.2" />`;
     } else if (mode === "nvlink_cube_mesh") {
       // NVIDIA DGX-1 Hybrid Cube-Mesh (8x V100-SXM2 NVLink 2.0 300 GB/s)
       wiringSvg += `<rect x="${p.x + 14}" y="${busY}" width="${nodeW - 28}" height="24" rx="7" fill="rgba(37,99,235,0.13)" stroke="#2563eb" stroke-width="1.5" />`
-        + `<text x="${p.cx}" y="${busY + 15}" text-anchor="middle" fill="#2563eb" font-size="10.5" font-weight="700">⚡ NVLink 2.0 Hybrid Cube-Mesh · 300 GB/s</text>`;
+        + `<text x="${p.cx}" y="${busY + 15}" text-anchor="middle" fill="#2563eb" font-size="10.5" font-weight="700">NVLink 2.0 Hybrid Cube-Mesh · 300 GB/s</text>`;
       // Drop lines from crossbar to top row
       gpuCenters.filter((gc) => gc.row === 0).forEach((gc) => {
         wiringSvg += `<line x1="${gc.cx}" y1="${busY + 24}" x2="${gc.cx}" y2="${gc.topY}" stroke="#2563eb" stroke-width="2" />`;
@@ -5746,7 +5746,7 @@ function renderVisualFabricSvg(topo) {
       }
     } else if (mode === "nvswitch_full_mesh") {
       wiringSvg += `<rect x="${p.x + 14}" y="${busY}" width="${nodeW - 28}" height="24" rx="7" fill="rgba(37,99,235,0.14)" stroke="#2563eb" stroke-width="1.6" />`
-        + `<text x="${p.cx}" y="${busY + 15}" text-anchor="middle" fill="#2563eb" font-size="10.5" font-weight="700">⚡ ${esc(n.nvlink_fabric || "NVSwitch Full-Mesh · 900 GB/s")}</text>`;
+        + `<text x="${p.cx}" y="${busY + 15}" text-anchor="middle" fill="#2563eb" font-size="10.5" font-weight="700">${esc(n.nvlink_fabric || "NVSwitch Full-Mesh · 900 GB/s")}</text>`;
       const row0 = gpuCenters.filter((gc) => gc.row === 0);
       const row1 = gpuCenters.filter((gc) => gc.row === 1);
       row0.forEach((gc) => {
@@ -5789,7 +5789,7 @@ function renderVisualFabricSvg(topo) {
       if (singleRoot) {
         const rootLbl = draSwitches[0] ? `${draSwitches[0]} · NUMA ${numaSet[0]} (PIX 64G)` : `DRA PCIe5 Root · NUMA ${numaSet[0]} (PIX 64G)`;
         wiringSvg += `<rect x="${p.x + 14}" y="${busY}" width="${nodeW - 28}" height="24" rx="7" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.3" />`
-          + `<text x="${p.cx}" y="${busY + 15}" text-anchor="middle" fill="var(--ok)" font-size="10" font-weight="700">⚡ ${esc(rootLbl)}</text>`;
+          + `<text x="${p.cx}" y="${busY + 15}" text-anchor="middle" fill="var(--ok)" font-size="10" font-weight="700">${esc(rootLbl)}</text>`;
       } else {
         const leftLbl = singleNuma
           ? `${draSwitches[0] || "DRA Root 0"} · N${numaSet[0]} (PIX)`
@@ -5992,7 +5992,7 @@ function showTopologyInspector(kind, objA, objB) {
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
         <div><strong>GPU Inspector: ${esc(nodeObj.node)} / gpu-${esc(gpuObj.gpu_index)}</strong> <span class="badge">${esc(gpuObj.gpu_sku)}</span></div>
         <div style="display:flex;gap:6px;align-items:center;">
-          <button type="button" class="secondary" style="padding:4px 9px;font-size:11px;" data-jump-drill="${esc(nodeObj.node)}" data-drill-gpu="${esc(gpuObj.gpu_index)}">📈 View GPU History</button>
+          <button type="button" class="secondary" style="padding:4px 9px;font-size:11px;" data-jump-drill="${esc(nodeObj.node)}" data-drill-gpu="${esc(gpuObj.gpu_index)}">View GPU History</button>
           <span class="pill ${gpuObj.health_state === "Healthy" ? "ok" : (gpuObj.health_state === "CriticalFault" ? "bad" : "warn")}">${esc(gpuObj.health_state)}</span>
         </div>
       </div>
@@ -6130,7 +6130,7 @@ function renderClusterTopology(topo) {
   $("topoClusterName").textContent = c.name || "kube-gpu-cloud";
   const srcLabel = c.source === "k8s_dra_dcgm_live"
     ? "● LIVE K8S + DRA + DCGM"
-    : (c.source === "k8s_live" ? "● LIVE K8S CLUSTER" : (isSim ? "⚠ SIMULATED DEMO" : (c.source || "streaming")));
+    : (c.source === "k8s_live" ? "● LIVE K8S CLUSTER" : (isSim ? "SIMULATED DEMO" : (c.source || "streaming")));
   $("topoSourceBadge").textContent = srcLabel;
   $("topoSourceBadge").className = "badge " + (isSim ? "warn" : "ok");
   $("simModeBanner")?.classList.toggle("open", isSim);
@@ -6156,9 +6156,9 @@ function renderClusterTopology(topo) {
   const diagram = $("topoDiagram");
   if (topo.empty_cluster_registry) {
     const emptyHtml = `<div class="mc-empty-card">
-      <h4>☸️ No Kubernetes Cluster Registered Yet</h4>
+      <h4>No Kubernetes Cluster Registered Yet</h4>
       <div style="font-size:12.5px;margin-bottom:10px;">Upload or paste a cluster kubeconfig in <strong>Clusters (Kubeconfig)</strong> to start live telemetry &amp; topology monitoring.</div>
-      <button type="button" data-jump="clusters">☸️ Register First Cluster</button>
+      <button type="button" data-jump="clusters">Register First Cluster</button>
     </div>`;
     diagram.innerHTML = emptyHtml;
     if ($("fabricSvgWrap")) $("fabricSvgWrap").innerHTML = emptyHtml;
@@ -6169,10 +6169,10 @@ function renderClusterTopology(topo) {
   }
   if (topo.unreachable) {
     const unreachHtml = `<div class="mc-empty-card" style="border-color:rgba(220,38,38,0.45);">
-      <h4 style="color:var(--bad);">⚠ Cluster Unreachable: ${esc(c.name || c.id || "Cluster")}</h4>
+      <h4 style="color:var(--bad);">Cluster Unreachable: ${esc(c.name || c.id || "Cluster")}</h4>
       <div class="mono" style="font-size:11.5px;margin-bottom:6px;">${esc(c.server || "")} — ${esc(topo.error || "Connection timed out")}</div>
       <div style="font-size:12px;margin-bottom:10px;">${esc(topo.hint || "Verify network routing, firewall, or kubeconfig credentials.")}</div>
-      <button type="button" class="secondary" data-jump="clusters">☸️ Manage Clusters</button>
+      <button type="button" class="secondary" data-jump="clusters">Manage Clusters</button>
     </div>`;
     diagram.innerHTML = unreachHtml;
     if ($("fabricSvgWrap")) $("fabricSvgWrap").innerHTML = unreachHtml;
@@ -6218,7 +6218,7 @@ function renderClusterTopology(topo) {
             <span>${esc(fmtNicBadge(ic))}</span>
           </div>
           <div class="fabric-bar">
-            <span>⚡ ${esc(n.nvlink_fabric || "PCIe")}</span>
+            <span>${esc(n.nvlink_fabric || "PCIe")}</span>
             <span>${esc(n.allocated_gpus)}/${esc(n.gpu_count)} GPUs · ${esc(n.avg_temp_c)}°C · ${(Number(n.total_power_watts || 0)/1000).toFixed(2)}kW</span>
           </div>
           <div class="topo-gpu-grid"></div>
@@ -6590,12 +6590,13 @@ const I18N = {
     nav_clusters: "Clusters (Kubeconfig)", nav_users: "Users & Directory", nav_iam: "IAM, Keys & Audit",
     hdr_overview: "Cluster Overview", hdr_activity: "My Usage, Quotas & Activity Logs", hdr_equipment: "Node Tags & Equipment Usage Logs", hdr_smart_alloc: "Smart GPU Allocator & Workload Fit",
     hdr_compute_title: "Smart GPU Allocator", sub_compute: "Workload physics VRAM/TFLOPS/HBM matching, 5-dimension scoring & atomic GPU/MIG/NVLink claiming.",
-    btn_view_jobs: "🚀 View Workloads & Jobs →", hdr_fleet_overview: "Multi-Cluster Fleet Overview", lbl_target_cluster: "Target Cluster", lbl_workload_type: "Workload Type", lbl_model_size: "Model Size (Billion Params)", lbl_req_storage: "Required Storage (GiB, optional)", lbl_objective: "Optimization Objective",
+    btn_view_jobs: "View Workloads & Jobs →", hdr_fleet_overview: "Multi-Cluster Fleet Overview", lbl_target_cluster: "Target Cluster", lbl_workload_type: "Workload Type", lbl_model_size: "Model Size (Billion Params)", lbl_req_storage: "Required Storage (GiB, optional)", lbl_objective: "Optimization Objective",
+    kpi_active_gpus: "Active GPU Reservations", kpi_completed_sessions: "Completed GPU Sessions", kpi_charged_credits: "Total Charged Credits", kpi_pending_holds: "Pending Credit Holds", kpi_borrowable_gpus: "Borrowable Cluster GPUs",
     btn_match_gpu: "Auto-Match Best GPU", btn_alloc_gpu: "Allocate Live GPU", btn_refresh_allocs: "↻ Refresh Allocations",
     hdr_connect_title: "Connect AI Agent — Remote MCP URL, Personal API Key & CLI",
     sub_connect: "Generate a personal role-scoped API key (self-service for every user) and copy/download ready-to-paste MCP config for Antigravity, Cursor, Claude Desktop, Gemini CLI, or gpuctl.",
     hdr_mcp_step1: "Step 1 — Generate Your Personal AI Agent API Key", hdr_mcp_step2: "Step 2 — Copy or Download AI Agent MCP Configuration", hdr_my_keys: "My Active Personal API Keys",
-    btn_gen_mcp_key: "🔑 Generate Agent API Key",
+    btn_gen_mcp_key: "Generate Agent API Key",
     hdr_users_title: "Users, Teams & Guardrails", sub_users: "Simple 3-layer governance: assign each user a Role, Team (monthly budget), Cluster Access & reusable OpenRouter-style Guardrail.", btn_create_user: "+ Create User",
     hdr_jobs_title: "Workloads, Blueprints, Checkpoints & Slurm Migration",
     hdr_telemetry_title: "Live Cluster Telemetry & Metrics Stream",
@@ -6619,12 +6620,13 @@ const I18N = {
     nav_clusters: "클러스터 등록 (Kubeconfig)", nav_users: "사용자 디렉터리", nav_iam: "권한(IAM) · 키 · 감사",
     hdr_overview: "클러스터 개요", hdr_activity: "내 사용량 · 쿼터 · 로그", hdr_equipment: "노드 태그 · 장비일지 관리", hdr_smart_alloc: "스마트 GPU 자동 추천 & 할당",
     hdr_compute_title: "스마트 GPU 자동 할당기", sub_compute: "모델 크기·워크로드 기반 VRAM/TFLOPS/스토리지 물리 계산 및 최적 GPU 자동 매칭·할당.",
-    btn_view_jobs: "🚀 워크로드 & 작업 보기 →", hdr_fleet_overview: "멀티클러스터 통합 플릿 현황", lbl_target_cluster: "대상 클러스터", lbl_workload_type: "워크로드 유형", lbl_model_size: "모델 크기 (B 파라미터)", lbl_req_storage: "필요 스토리지 (GiB, 선택)", lbl_objective: "최적화 기준",
+    btn_view_jobs: "워크로드 & 작업 보기 →", hdr_fleet_overview: "멀티클러스터 통합 플릿 현황", lbl_target_cluster: "대상 클러스터", lbl_workload_type: "워크로드 유형", lbl_model_size: "모델 크기 (B 파라미터)", lbl_req_storage: "필요 스토리지 (GiB, 선택)", lbl_objective: "최적화 기준",
+    kpi_active_gpus: "활성 GPU 점유", kpi_completed_sessions: "완료된 GPU 세션", kpi_charged_credits: "누적 과금 크레딧", kpi_pending_holds: "정산 대기 보류액", kpi_borrowable_gpus: "공유 가능 유휴 GPU",
     btn_match_gpu: "최적 GPU 자동 매칭", btn_alloc_gpu: "실시간 GPU 할당", btn_refresh_allocs: "↻ 할당 목록 새로고침",
     hdr_connect_title: "AI 에이전트 연결 — 원격 MCP URL · 개인 API 키 · CLI",
     sub_connect: "본인 권한 범위 내 개인 API 키를 발급받고 Antigravity · Cursor · Claude · Gemini CLI용 MCP 설정을 원클릭으로 복사하세요.",
     hdr_mcp_step1: "1단계 — 개인 AI 에이전트 API 키 발급", hdr_mcp_step2: "2단계 — AI 에이전트 MCP 설정 복사 / 다운로드", hdr_my_keys: "내 활성 개인 API 키 목록",
-    btn_gen_mcp_key: "🔑 에이전트 API 키 발급",
+    btn_gen_mcp_key: "에이전트 API 키 발급",
     hdr_users_title: "사용자 · 팀 예산 · 가드레일 통합 관리", sub_users: "역할(Role) · 팀(월간 예산) · 멀티클러스터 접근 권한 · OpenRouter 스타일 가드레일을 한 곳에서 관리합니다.", btn_create_user: "+ 사용자 생성",
     hdr_jobs_title: "워크로드 · 블루프린트 · 체크포인트 · Slurm 변환",
     hdr_telemetry_title: "실시간 클러스터 텔레메트리 & 메트릭 스트림",
@@ -7337,7 +7339,7 @@ document.body.addEventListener("click", async (e) => {
       if (![...sel.options].some((o) => o.value === cid)) {
         const opt = document.createElement("option");
         opt.value = cid;
-        opt.textContent = `☸ ${cid}`;
+        opt.textContent = `${cid}`;
         sel.appendChild(opt);
       }
       sel.value = cid;
@@ -7353,7 +7355,7 @@ document.body.addEventListener("click", async (e) => {
       if (![...sel.options].some((o) => o.value === cid)) {
         const opt = document.createElement("option");
         opt.value = cid;
-        opt.textContent = `☸ ${cid}`;
+        opt.textContent = `${cid}`;
         sel.appendChild(opt);
       }
       sel.value = cid;
@@ -7366,7 +7368,7 @@ document.body.addEventListener("click", async (e) => {
     if (inp) {
       const show = inp.type === "password";
       inp.type = show ? "text" : "password";
-      btn.textContent = show ? "🙈" : "👁";
+      btn.textContent = show ? "" : "";
     }
     return;
   }
@@ -7477,7 +7479,7 @@ function showServiceInspector(svcId, targetElId = "svcInspector") {
         <td class="mono">${esc(p.name)}</td><td class="mono"><strong>${esc(p.node || "-")}</strong></td>
         <td class="mono">${esc(p.pod_ip || "-")}</td><td><span class="pill ${p.ready ? "ok" : "warn"}">${esc(p.phase)}</span></td>
         <td class="mono">${esc(p.restarts)}</td>
-        <td><button type="button" class="secondary" style="padding:3px 8px;font-size:11px;" data-view-pod-log="${esc(it.namespace)}/${esc(p.name)}">📜 Logs</button></td></tr>`).join("")}</tbody></table>`
+        <td><button type="button" class="secondary" style="padding:3px 8px;font-size:11px;" data-view-pod-log="${esc(it.namespace)}/${esc(p.name)}">Logs</button></td></tr>`).join("")}</tbody></table>`
     : '<div class="page-sub">No running pods matched this resource.</div>';
   box.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
@@ -7505,15 +7507,15 @@ function renderServicesPlacementBoard(svcData, storData) {
   const nodeNames = [...new Set([...Object.keys(byNode), ...Object.keys(storByNode)])].sort();
   if (svcData?.empty_cluster_registry || storData?.empty_cluster_registry) {
     board.innerHTML = `<div class="mc-empty-card" style="grid-column:1/-1;">
-      <h4>☸️ No Kubernetes Cluster Registered Yet</h4>
+      <h4>No Kubernetes Cluster Registered Yet</h4>
       <div style="font-size:12.5px;margin-bottom:10px;">Register a cluster via kubeconfig in <strong>Clusters (Kubeconfig)</strong> to inspect services placement &amp; Longhorn/PVC storage.</div>
-      <button type="button" data-jump="clusters">☸️ Register First Cluster</button>
+      <button type="button" data-jump="clusters">Register First Cluster</button>
     </div>`;
     return;
   }
   if (svcData?.unreachable || storData?.unreachable) {
     board.innerHTML = `<div class="mc-empty-card" style="grid-column:1/-1;border-color:rgba(220,38,38,0.45);">
-      <h4 style="color:var(--bad);">⚠ Cluster Unreachable: ${esc(svcData?.cluster_name || storData?.cluster_name || "Cluster")}</h4>
+      <h4 style="color:var(--bad);">Cluster Unreachable: ${esc(svcData?.cluster_name || storData?.cluster_name || "Cluster")}</h4>
       <div class="mono" style="font-size:11.5px;margin-bottom:6px;">${esc(svcData?.error || storData?.error || "Connection timed out")}</div>
       <div style="font-size:12px;">${esc(svcData?.hint || storData?.hint || "")}</div>
     </div>`;
@@ -7531,14 +7533,14 @@ function renderServicesPlacementBoard(svcData, storData) {
     const diskBarHtml = st ? `
       <div style="padding:6px 8px;border-radius:7px;background:var(--surface);border:1px solid ${st.disk_pressure ? "rgba(220,38,38,0.45)" : "var(--border)"};font-size:11px;">
         <div style="display:flex;justify-content:space-between;">
-          <span>💾 Storage Free: <strong>${esc(st.schedulable_available_gib)} GiB</strong> / ${esc(st.total_gib)} GiB</span>
+          <span>Storage Free: <strong>${esc(st.schedulable_available_gib)} GiB</strong> / ${esc(st.total_gib)} GiB</span>
           ${st.disk_pressure ? '<span class="pill bad">DiskPressure</span>' : '<span class="pill ok">Disk OK</span>'}
         </div>
         <div class="mini-bar" style="margin-top:4px;"><div class="mini-bar-fill ${st.disk_pressure ? "bad" : ""}" style="width:${Math.min(100, Number(st.used_pct || 0))}%"></div></div>
       </div>` : "";
     const chipsHtml = svcs.length
       ? svcs.map((s) => {
-          const ico = catsMeta[s.category]?.icon || "🧩";
+          const ico = catsMeta[s.category]?.icon || "";
           const portTxt = (s.node_ports && s.node_ports.length) ? s.node_ports[0] : (s.ports && s.ports[0] ? s.ports[0] : s.kind);
           return `<button type="button" class="svc-chip cat-${esc(s.category)}" data-inspect-svc="${esc(s.id)}">
             <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${ico} <strong>${esc(s.name)}</strong> <span class="mono" style="color:var(--muted);">${esc(s.namespace)}</span></span>
@@ -7548,7 +7550,7 @@ function renderServicesPlacementBoard(svcData, storData) {
       : '<div style="color:var(--muted);font-size:11px;">No active services scheduled on this node.</div>';
     return `<div class="svc-node-col">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong style="font-size:14px;">🖥️ ${esc(nName)}</strong>
+        <strong style="font-size:14px;">${esc(nName)}</strong>
         <span class="badge">${svcs.length} services</span>
       </div>
       ${diskBarHtml}
@@ -7603,7 +7605,7 @@ function renderStoragePanels(storData) {
       for (const d of n.disks || []) {
         cards.push(`<div class="disk-card ${d.disk_pressure ? "pressure" : ""}">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
-            <strong>🖥️ ${esc(n.node)} · ${esc(d.name)}</strong>
+            <strong>${esc(n.node)} · ${esc(d.name)}</strong>
             <span class="pill ${d.disk_pressure ? "bad" : (d.schedulable ? "ok" : "warn")}">${d.disk_pressure ? "DiskPressure" : (d.schedulable ? "Schedulable" : "Unschedulable")}</span>
           </div>
           <div class="mono" style="color:var(--muted);font-size:11px;margin-bottom:6px;">${esc(d.path || "/")} (${esc(d.provider)}) · ${esc(d.replica_count || 0)} replicas</div>
@@ -7861,7 +7863,7 @@ async function loadContainerRegistries(silent = false) {
     const tb = $("registriesTableBody");
     if (!tb) return;
     if (!items.length) {
-      tb.innerHTML = '<tr><td colspan="7" style="color:var(--muted);">No custom registries registered yet. Click <strong>+ Register External / Cloud</strong> (AWS ECR, GCP GAR, Harbor, NGC) or <strong>⚡ Provision In-Cluster Registry</strong>.</td></tr>';
+      tb.innerHTML = '<tr><td colspan="7" style="color:var(--muted);">No custom registries registered yet. Click <strong>+ Register External / Cloud</strong> (AWS ECR, GCP GAR, Harbor, NGC) or <strong>Provision In-Cluster Registry</strong>.</td></tr>';
       return;
     }
     tb.innerHTML = items.map((r) => {
@@ -8032,7 +8034,11 @@ async function loadClusterServicesAndStorage(silent = false) {
     lastStorageData = stor;
     const ss = svc.summary || {};
     const ts = stor.summary || {};
-    if ($("svcSourceBadge")) $("svcSourceBadge").textContent = `${svc.source || "k8s"} · ${stor.source || "storage"}`;
+    if ($("svcSourceBadge")) {
+      const s1 = String(svc.source || "Live K8s");
+      const s2 = String(stor.source || "");
+      $("svcSourceBadge").textContent = (s2 && s2 !== s1) ? `${s1} · ${s2}` : s1;
+    }
     if ($("svcKpiTotal")) $("svcKpiTotal").textContent = String(ss.active_workloads ?? 0);
     if ($("svcKpiHealth")) $("svcKpiHealth").textContent = `${ss.healthy_workloads ?? 0} healthy · ${ss.degraded_workloads ?? 0} degraded`;
     if ($("svcKpiStorFree")) $("svcKpiStorFree").textContent = `${ts.schedulable_available_gib ?? 0} GiB`;
@@ -8096,7 +8102,7 @@ async function fetchPodLogs() {
 
 function openPodLogModal(ns, pod) {
   curPodLogTarget = { ns, pod };
-  if ($("podLogTitle")) $("podLogTitle").textContent = `📜 ${pod}`;
+  if ($("podLogTitle")) $("podLogTitle").textContent = `${pod}`;
   if ($("podLogMeta")) $("podLogMeta").textContent = `Namespace: ${ns} · Loading…`;
   if ($("podLogSearch")) $("podLogSearch").value = "";
   $("podLogModal")?.classList.add("open");
@@ -8475,9 +8481,9 @@ async function loadRegisteredClusters(silent = false) {
             <td><span class="pill ${okSt ? "ok" : "warn"}">${esc(c.status || "Registered")}</span>${c.last_error ? `<div style="font-size:10.5px;color:var(--bad);max-width:220px;overflow:hidden;text-overflow:ellipsis;" title="${esc(c.last_error)}">${esc(c.last_error)}</div>` : ""}</td>
             <td style="display:flex;gap:5px;flex-wrap:wrap;">
               <button type="button" class="secondary" style="padding:3px 8px;font-size:11px;" data-test-cluster="${esc(c.id)}">▶ Test</button>
-              <button type="button" class="secondary" style="padding:3px 8px;font-size:11px;" data-edit-cluster="${esc(c.id)}">✏️ Edit</button>
-              <button type="button" class="secondary" style="padding:3px 8px;font-size:11px;" data-monitor-cluster="${esc(c.id)}">📈 Monitor</button>
-              ${!c.is_default ? `<button type="button" class="secondary" style="padding:3px 8px;font-size:11px;" data-default-cluster="${esc(c.id)}">★ Default</button>` : ""}
+              <button type="button" class="secondary" style="padding:3px 8px;font-size:11px;" data-edit-cluster="${esc(c.id)}">✏ Edit</button>
+              <button type="button" class="secondary" style="padding:3px 8px;font-size:11px;" data-monitor-cluster="${esc(c.id)}">Monitor</button>
+              ${!c.is_default ? `<button type="button" class="secondary" style="padding:3px 8px;font-size:11px;" data-default-cluster="${esc(c.id)}">Default</button>` : ""}
               <button type="button" class="danger" style="padding:3px 8px;font-size:11px;" data-delete-cluster="${esc(c.id)}">Remove</button>
             </td>
           </tr>`;
@@ -8583,7 +8589,7 @@ $("registerClusterBtn")?.addEventListener("click", async () => {
         showToast(
           isConn
             ? `Cluster '${res.cluster.name}' registered & connected (${res.cluster.node_count} nodes, ${res.cluster.gpu_count} GPUs)!`
-            : `Cluster '${res.cluster.name}' saved (${st}${res.cluster.last_error ? ": " + res.cluster.last_error : ""}). Use ✏️ Edit to update API Server URL or TLS.`,
+            : `Cluster '${res.cluster.name}' saved (${st}${res.cluster.last_error ? ": " + res.cluster.last_error : ""}). Use ✏ Edit to update API Server URL or TLS.`,
           isConn ? "ok" : "warn",
           6500
         );
@@ -8648,7 +8654,7 @@ $("saveEditClusterBtn")?.addEventListener("click", async () => {
         const ok = !!res.probe?.ok;
         if ($("editClusterProbeBox")) {
           $("editClusterProbeBox").innerHTML = `<div class="verdict-banner ${ok ? "allow" : "deny"}">
-            <div><strong>${ok ? "✓ Saved & Connected" : "⚠ Saved, but Connection Failed (" + esc(res.cluster.status) + ")"}</strong>
+            <div><strong>${ok ? "✓ Saved & Connected" : "Saved, but Connection Failed (" + esc(res.cluster.status) + ")"}</strong>
               <div class="mono" style="font-size:11px;">${esc(res.cluster.server)}${ok ? ` · K8s ${esc(res.cluster.k8s_version)} · ${esc(res.cluster.node_count)} nodes · ${esc(res.cluster.gpu_count)} GPUs (${esc(res.cluster.latency_ms)}ms)` : ` · ${esc(res.cluster.last_error || "")}`}</div>
             </div>
           </div>`;
@@ -8691,11 +8697,11 @@ $("createMcpKeyBtn")?.addEventListener("click", async () => {
       renderMcpConfigSnippet();
       if ($("mcpIssuedKeyBanner")) {
         $("mcpIssuedKeyBanner").innerHTML = `<div class="verdict-banner allow">
-          <div style="overflow:hidden;"><strong>🔑 Personal Agent API Key Created (shown once &amp; injected into config below)</strong>
+          <div style="overflow:hidden;"><strong>Personal Agent API Key Created (shown once &amp; injected into config below)</strong>
             <div class="mono" style="font-size:11.5px;word-break:break-all;margin-top:3px;">${esc(res.api_key)}</div>
             <div style="font-size:11px;color:var(--muted);margin-top:2px;">Scopes: ${esc((res.scopes || []).join(", "))}</div>
           </div>
-          <button type="button" class="secondary" data-copy-text="${esc(res.api_key)}">📋 Copy Key</button>
+          <button type="button" class="secondary" data-copy-text="${esc(res.api_key)}">Copy Key</button>
         </div>`;
       }
       showToast("Personal AI Agent API Key generated and applied to MCP config!", "ok");
@@ -8897,7 +8903,7 @@ $("openGuardrailModalBtn")?.addEventListener("click", async () => {
   if ($("grEditId")) $("grEditId").value = "";
   if ($("guardrailModalTitle")) $("guardrailModalTitle").textContent = "Create Guardrail Profile";
   if ($("grNameInput")) $("grNameInput").value = "";
-  if ($("grBadgeInput")) $("grBadgeInput").value = "🛡️ Custom";
+  if ($("grBadgeInput")) $("grBadgeInput").value = "Custom";
   if ($("grDescInput")) $("grDescInput").value = "";
   if ($("grMaxGpusJob")) $("grMaxGpusJob").value = "1";
   if ($("grMaxConcurrent")) $("grMaxConcurrent").value = "2";
@@ -8918,7 +8924,7 @@ $("saveGuardrailBtn")?.addEventListener("click", async () => {
   const grCls = readClusterAccessPicker("grAllowedClustersBox");
   const payload = {
     name: $("grNameInput")?.value.trim(),
-    badge: $("grBadgeInput")?.value.trim() || "🛡️ Custom",
+    badge: $("grBadgeInput")?.value.trim() || "Custom",
     description: $("grDescInput")?.value.trim() || "",
     max_gpus_per_job: Number($("grMaxGpusJob")?.value || 1),
     max_concurrent_gpus: Number($("grMaxConcurrent")?.value || 2),
@@ -8987,7 +8993,7 @@ document.body.addEventListener("click", async (e) => {
       if ($("grEditId")) $("grEditId").value = g.id;
       if ($("guardrailModalTitle")) $("guardrailModalTitle").textContent = `Edit Guardrail: ${g.name}`;
       if ($("grNameInput")) $("grNameInput").value = g.name || "";
-      if ($("grBadgeInput")) $("grBadgeInput").value = g.badge || "🛡️ Custom";
+      if ($("grBadgeInput")) $("grBadgeInput").value = g.badge || "Custom";
       if ($("grDescInput")) $("grDescInput").value = g.description || "";
       if ($("grMaxGpusJob")) $("grMaxGpusJob").value = String(g.max_gpus_per_job || 1);
       if ($("grMaxConcurrent")) $("grMaxConcurrent").value = String(g.max_concurrent_gpus || 2);
