@@ -308,9 +308,13 @@ def create_app(
         auto_enabled = os.environ.get("GPU_PLATFORM_AUTOPILOT_ENABLED", "false").lower() == "true"
         if auto_enabled and hasattr(app.state, "autopilot"):
             app.state.autopilot.start()
+        if hasattr(app.state, "autonomous_reconciler"):
+            app.state.autonomous_reconciler.start()
         try:
             yield
         finally:
+            if hasattr(app.state, "autonomous_reconciler"):
+                await app.state.autonomous_reconciler.stop()
             if hasattr(app.state, "autopilot"):
                 app.state.autopilot.stop()
             app.state.follow_calls.close()

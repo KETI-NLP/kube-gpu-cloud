@@ -27,7 +27,7 @@ def main() -> None:
     dsn = _require_env("GPU_PLATFORM_DATABASE_URL")
     host = os.environ.get("GPU_PLATFORM_HOST", "0.0.0.0").strip() or "0.0.0.0"
     port = int(os.environ.get("GPU_PLATFORM_PORT", "8000"))
-    profile = os.environ.get("GPU_PLATFORM_PROFILE", "prod").strip() or "prod"
+    profile = os.environ.get("GPU_PLATFORM_PROFILE", "pilot").strip() or "pilot"
     cursor_secret = os.environ.get("GPU_PLATFORM_CURSOR_SECRET", "").strip() or secrets.token_hex(32)
     tls_cert = os.environ.get("GPU_PLATFORM_TLS_CERTFILE", "").strip() or None
     tls_key = os.environ.get("GPU_PLATFORM_TLS_KEYFILE", "").strip() or None

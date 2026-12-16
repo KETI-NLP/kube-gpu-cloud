@@ -579,14 +579,6 @@ def register_autonomous_reconciler_routes(
     app.state.outbound_alert_dispatcher = dispatcher
     app.state.autonomous_reconciler = reconciler
 
-    @app.on_event("startup")
-    async def _start_reconciler_on_startup() -> None:
-        reconciler.start()
-
-    @app.on_event("shutdown")
-    async def _stop_reconciler_on_shutdown() -> None:
-        await reconciler.stop()
-
     def _auth(authorization: str | None, *, scope: str = "ops:admin") -> tuple[str, str]:
         return authenticate_actor_or_api_key(
             uow,
