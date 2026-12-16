@@ -777,6 +777,7 @@ class SmartGpuAllocatorManager:
         cluster_id: str | None = None,
         cluster_registry_manager=None,
         override_nodes: list[dict[str, Any]] | None = None,
+        allowed_nodes: set[str] | None = None,
     ) -> dict[str, Any]:
         raw_obj = str(objective or "apex_throughput_flow").strip().lower()
         obj = _OBJECTIVE_ALIASES.get(raw_obj, raw_obj)
@@ -866,6 +867,9 @@ class SmartGpuAllocatorManager:
                 n_copy["gpus"] = g_copies
                 merged_nodes.append(n_copy)
             raw_nodes = merged_nodes
+
+        if allowed_nodes is not None:
+            raw_nodes = [n for n in raw_nodes if str(n.get("node", "")) in allowed_nodes]
 
         req_vram = float(profile["required_vram_gib"])
         req_gpus = int(profile["recommended_gpus"])
@@ -1929,6 +1933,20 @@ def register_smart_gpu_allocator_routes(
             "override_nodes": body.get("override_nodes"),
         }
 
+    def _resolve_allowed_nodes_by_tags(tid: str, cid: str | None, raw_tags: Any) -> tuple[list[str], set[str] | None]:
+        if not raw_tags:
+            return [], None
+        ngm = getattr(app.state, "node_governance_manager", None)
+        if ngm is None:
+            return [], None
+        from gpu_platform.application.node_governance_and_logs import normalize_node_tags
+
+        req_tags = normalize_node_tags(raw_tags)
+        if not req_tags:
+            return [], None
+        matched = ngm.matching_nodes_for_tags(tid, req_tags, cluster_id=cid if (cid and cid.lower() != "auto") else None)
+        return req_tags, matched
+
     def _default_cluster_id(tid: str) -> str:
         reg = getattr(app.state, "cluster_registry", None)
         if reg is not None and hasattr(reg, "get_default_cluster"):
@@ -2045,6 +2063,18 @@ def register_smart_gpu_allocator_routes(
                 )
                 if not ok_c and viol_c is not None:
                     return JSONResponse({"matched": False, "error": viol_c}, status_code=403)
+            req_tags, tag_allowed_nodes = _resolve_allowed_nodes_by_tags(
+                tid, raw_cid or _default_cluster_id(tid), body.get("required_node_tags")
+            )
+            if req_tags and tag_allowed_nodes is not None and not tag_allowed_nodes:
+                return JSONResponse(
+                    {
+                        "matched": False,
+                        "required_node_tags": req_tags,
+                        "reason": f"No nodes match required_node_tags={req_tags}",
+                        "candidates": [],
+                    }
+                )
             return mgr.match(
                 tenant_id=tid,
                 cluster_monitor_manager=getattr(app.state, "cluster_monitor_manager", None),
@@ -2052,6 +2082,7 @@ def register_smart_gpu_allocator_routes(
                 cluster_id=raw_cid or _default_cluster_id(tid),
                 allowed_skus=eff_allowed_skus,
                 max_gpus_per_job=eff_max_gpus_per_job,
+                allowed_nodes=tag_allowed_nodes,
                 **_parse_match_kwargs(body),
             )
         except ValueError as exc:
@@ -2116,7 +2147,46 @@ def register_smart_gpu_allocator_routes(
                 if eff_gr["guardrail"].get("max_gpus_per_job") is not None:
                     eff_max_gpus_per_job = int(eff_gr["guardrail"]["max_gpus_per_job"])
 
+        req_tags, tag_allowed_nodes = _resolve_allowed_nodes_by_tags(
+            tid, None if is_auto else (raw_cid or _default_cluster_id(tid)), body.get("required_node_tags")
+        )
+        if req_tags and tag_allowed_nodes is not None and not tag_allowed_nodes:
+            return JSONResponse(
+                {
+                    "allocated": False,
+                    "error": {
+                        "code": "NoNodesMatchTags",
+                        "message": f"No nodes match required_node_tags={req_tags}",
+                    },
+                },
+                status_code=409,
+            )
+
+        ngm = getattr(app.state, "node_governance_manager", None)
+        eq_log_payload = body.get("equipment_log") if isinstance(body.get("equipment_log"), dict) else None
+        matched_log_policy: dict[str, Any] = {}
+
         def _pre_claim_guardrail_check(best_cand: dict[str, Any], win_cid: str) -> dict[str, Any] | None:
+            if ngm is not None:
+                cand_node = str(best_cand.get("node") or "")
+                pol = ngm.resolve_required_log_policy(
+                    tenant_id=tid,
+                    cluster_id=win_cid,
+                    node_name=cand_node,
+                    required_node_tags=req_tags,
+                )
+                if pol is not None:
+                    tpl = ngm.get_template(tid, str(pol.get("log_template_id") or "tpl-itube-v1"))
+                    if tpl is not None:
+                        if not eq_log_payload:
+                            return ngm.build_missing_log_error(pol, tpl, ["equipment_log is required before using this equipment"])
+                        errs = ngm.validate_log_values(template=tpl, values=eq_log_payload, stage="pre_start")
+                        if errs:
+                            return ngm.build_missing_log_error(pol, tpl, errs)
+                        matched_log_policy["policy"] = pol
+                        matched_log_policy["template"] = tpl
+                        matched_log_policy["node_name"] = cand_node
+                        matched_log_policy["cluster_id"] = win_cid
             if gr_mgr is None:
                 return None
             dur_h = max(0.25, float(body.get("duration_hours", 1.0)))
@@ -2168,6 +2238,7 @@ def register_smart_gpu_allocator_routes(
                     command=body.get("command"),
                     allowed_skus=eff_allowed_skus,
                     max_gpus_per_job=eff_max_gpus_per_job,
+                    allowed_nodes=tag_allowed_nodes,
                     pre_claim_validator=_pre_claim_guardrail_check,
                     **_parse_match_kwargs(body),
                 )
@@ -2186,6 +2257,7 @@ def register_smart_gpu_allocator_routes(
                     cluster_id=raw_cid or _default_cluster_id(tid),
                     allowed_skus=eff_allowed_skus,
                     max_gpus_per_job=eff_max_gpus_per_job,
+                    allowed_nodes=tag_allowed_nodes,
                     pre_claim_validator=_pre_claim_guardrail_check,
                     **_parse_match_kwargs(body),
                 )
@@ -2230,6 +2302,25 @@ def register_smart_gpu_allocator_routes(
                         user_account_manager=getattr(app.state, "user_account_manager", None),
                         team_budget_cap_manager=getattr(app.state, "team_budget_cap_manager", None),
                     )
+            if out.get("allocated") and ngm is not None and (matched_log_policy or eq_log_payload):
+                alloc_doc = out.get("allocation") or {}
+                tpl_id = (
+                    str((matched_log_policy.get("template") or {}).get("id") or "")
+                    or str((eq_log_payload or {}).get("template_id") or "tpl-itube-v1")
+                )
+                elog = ngm.create_log(
+                    tenant_id=tid,
+                    owner=owner,
+                    template_id=tpl_id,
+                    values=eq_log_payload or {},
+                    cluster_id=str(matched_log_policy.get("cluster_id") or alloc_doc.get("cluster_id") or raw_cid or "in-cluster-local"),
+                    node_name=str(matched_log_policy.get("node_name") or alloc_doc.get("node") or ""),
+                    allocation_id=str(alloc_doc.get("id") or ""),
+                    status="InProgress",
+                    strict=bool(matched_log_policy),
+                )
+                out["equipment_log_id"] = elog["id"]
+                out["equipment_log"] = elog
             status_code = 201 if out.get("allocated") else 409
             return JSONResponse(out, status_code=status_code)
         except ValueError as exc:
@@ -2282,12 +2373,18 @@ def register_smart_gpu_allocator_routes(
                 status_code=403,
             )
         try:
-            return mgr.release(
+            rel = mgr.release(
                 tenant_id=tid,
                 allocation_id=allocation_id,
                 cluster_monitor_manager=getattr(app.state, "cluster_monitor_manager", None),
                 metrics_registry=metrics_registry,
             )
+            ngm = getattr(app.state, "node_governance_manager", None)
+            if ngm is not None and hasattr(ngm, "auto_finalize_by_ref"):
+                rel["equipment_logs_finalized"] = ngm.auto_finalize_by_ref(
+                    tenant_id=tid, allocation_id=allocation_id
+                )
+            return rel
         except KeyError as exc:
             return JSONResponse(
                 {"error": {"code": "NotFound", "message": str(exc)}}, status_code=404

@@ -1058,6 +1058,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
         </button>
         <div class="nav-group-items">
           <button class="nav-item sub" data-page="scheduler"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><span data-i18n="nav_scheduler">Scheduler &amp; Calendar</span></button>
+          <button class="nav-item sub" data-page="equipment"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg></span><span data-i18n="nav_equipment">Equipment Logs &amp; Tags</span></button>
           <button class="nav-item sub" data-page="finops" data-admin-only="1"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></span><span data-i18n="nav_finops">FinOps &amp; Billing</span></button>
         </div>
       </div>
@@ -1517,6 +1518,10 @@ DASHBOARD_HTML = """<!DOCTYPE html>
               <label>Expected SM Util % (optional)</label>
               <input id="v40ExpectedUtil" type="number" min="5" max="100" step="5" title="Expected GPU compute utilization % (Amdahl Right-Sizing)" placeholder="Auto (e.g. 25 or 88)" />
             </div>
+            <div class="field">
+              <label>Required Node Tags (optional)</label>
+              <input id="v40RequiredTags" type="text" placeholder="e.g. benchmark, v100-lab" title="Pin GPU match/allocation to nodes carrying ALL listed tags" />
+            </div>
           </div>
           <div class="row-form" style="margin-bottom:8px;">
             <button id="v40MatchGpuBtn" data-i18n="btn_match_gpu">Auto-Match Best GPU</button>
@@ -1680,6 +1685,76 @@ DASHBOARD_HTML = """<!DOCTYPE html>
         </section>
       </div>
 
+      <!-- ==================== PAGE 3B: NODE TAGS & EQUIPMENT USAGE LOGS (v4.34.0) ==================== -->
+      <div class="page-view" id="page-equipment">
+        <div class="page-header">
+          <div>
+            <h2 data-i18n="hdr_equipment">Node Tags &amp; Equipment Usage Logs (장비일지)</h2>
+            <div class="page-sub">Assign custom server tags for targeted experiments, enforce per-equipment usage log templates (i-Tube 22-column standard / Basic R&amp;D), and auto-record usage hours.</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="secondary" id="refreshEquipPageBtn">Refresh</button>
+            <button type="button" class="secondary" id="exportItubeXlsxBtn">Export i-Tube .xlsx</button>
+            <button type="button" class="secondary" id="exportItubeCsvBtn">Export CSV</button>
+            <button type="button" id="openNewEquipLogBtn">+ Write Equipment Log</button>
+          </div>
+        </div>
+
+        <!-- Section 1: Cluster Node Tags & Per-Equipment Log Policy -->
+        <section class="panel" id="nodeGovPanel">
+          <div class="panel-head">
+            <div>
+              <h3>Cluster Nodes — Custom Tags &amp; Equipment Log Policy</h3>
+              <div class="panel-desc">Pin experiments to tagged nodes (e.g. <code>benchmark</code>, <code>itube-tracked</code>) and bind required equipment log templates per server.</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="mono" id="nodeGovCount">0 nodes</span>
+              <button type="button" class="secondary" id="openAddNodeGovBtn" data-admin-only="1" style="padding:4px 10px;font-size:12px;">+ Configure Node Tag / Policy</button>
+            </div>
+          </div>
+          <div id="distinctTagsBar" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;"></div>
+          <table>
+            <thead><tr><th>Node / Cluster</th><th>Custom Tags</th><th>Equipment Profile (장비명 · 번호)</th><th>Log Policy &amp; Template</th><th data-admin-only="1">Action</th></tr></thead>
+            <tbody id="nodeGovBody"><tr><td colspan="5" style="color:var(--muted);">Loading cluster nodes &amp; tag policies…</td></tr></tbody>
+          </table>
+        </section>
+
+        <!-- Section 2: Equipment Usage Logs Table -->
+        <section class="panel" id="equipLogsPanel">
+          <div class="panel-head">
+            <div>
+              <h3>Equipment Usage Logs (장비일지 내역)</h3>
+              <div class="panel-desc">Auto-drafted on job/GPU start and auto-finalized with exact end date &amp; usage hours upon completion.</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <div class="or-pill-group" id="equipLogScopeGroup">
+                <button type="button" class="or-pill-btn active" data-elog-scope="me">My Logs</button>
+                <button type="button" class="or-pill-btn" data-elog-scope="all" id="elogScopeAllBtn" style="display:none;">All Users</button>
+              </div>
+              <select id="equipLogTemplateFilter" style="width:190px;">
+                <option value="">All Templates</option>
+              </select>
+            </div>
+          </div>
+          <table>
+            <thead><tr><th>Period / Hours</th><th>Equipment / Node</th><th>Purpose &amp; Type</th><th>Detail Summary</th><th>Linked Ref</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="equipLogsBody"><tr><td colspan="7" style="color:var(--muted);">No equipment usage logs recorded yet.</td></tr></tbody>
+          </table>
+        </section>
+
+        <!-- Section 3: Available Equipment Log Templates -->
+        <section class="panel" id="equipTemplatesPanel">
+          <div class="panel-head">
+            <div>
+              <h3>Equipment Log Templates</h3>
+              <div class="panel-desc">Select which template each server requires (official 22-column i-Tube standard, Basic R&amp;D, or custom admin templates).</div>
+            </div>
+            <span class="mono" id="equipTemplatesCount">2 templates</span>
+          </div>
+          <div id="equipTemplatesGrid" class="fleet-grid"></div>
+        </section>
+      </div>
+
       <!-- ==================== PAGE 4: LLM & EVAL LAB ==================== -->
       <div class="page-view" id="page-llm">
         <div class="page-header">
@@ -1836,6 +1911,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
             <input id="schedJobGpus" type="number" value="1" min="0" max="64" style="width:72px;" title="GPUs (0 = CPU-only)" />
             <input id="schedJobStorageGib" type="number" value="0" min="0" max="10240" style="width:92px;" title="Tier-1 Ephemeral NVMe (GiB)" placeholder="NVMe GiB" />
             <input id="schedJobVolumes" type="text" placeholder="Volumes (e.g. team-data:/data:ro)" style="width:210px;" title="Optional comma-separated Tier-2/3 volume mounts (vol:/path:ro|rw)" />
+            <input id="schedJobNodeTags" type="text" placeholder="Node tags (e.g. benchmark)" style="width:170px;" title="Optional comma-separated required node tags" />
             <input id="schedJobImage" type="text" placeholder="Container image (optional)" style="width:200px;" title="Optional container image URI (checked against registered registries)" />
             <select id="schedJobPriority" style="width:130px;">
               <option value="normal">Normal</option>
@@ -3026,6 +3102,69 @@ DASHBOARD_HTML = """<!DOCTYPE html>
   </div>
 </div>
 
+<!-- Node Tags & Equipment Policy Modal (v4.34.0) -->
+<div class="modal-overlay" id="nodeGovModal">
+  <div class="modal-card" style="width:min(520px,95vw);">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <strong style="font-size:15px;">Configure Node Tags &amp; Equipment Log Policy</strong>
+      <button id="closeNodeGovModalBtn" class="ghost" title="Close">✕</button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div class="field"><label>Cluster ID *</label><input id="ngClusterId" type="text" placeholder="e.g. cls-blackwell6000-e696e3" /></div>
+      <div class="field"><label>Node Name *</label><input id="ngNodeName" type="text" placeholder="e.g. workstation2 or dgx-v1" /></div>
+    </div>
+    <div class="field"><label>Custom Node Tags (comma-separated, lowercase)</label><input id="ngTagsInput" type="text" placeholder="e.g. benchmark, blackwell-lab, itube-tracked" /></div>
+    <div style="display:grid;grid-template-columns:1.3fr 1fr 0.8fr;gap:10px;">
+      <div class="field"><label>Equipment Name (장비명)</label><input id="ngEquipName" type="text" placeholder="AI 초거대 GPU 서버" /></div>
+      <div class="field"><label>Equipment No. (장비번호)</label><input id="ngEquipNumber" type="text" placeholder="NFEC-2026-001" /></div>
+      <div class="field">
+        <label>Type (장비구분)</label>
+        <select id="ngEquipType"><option value="주장비">주장비</option><option value="부장비">부장비</option></select>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end;">
+      <div class="field"><label>Equipment Log Template</label><select id="ngTemplateSelect"></select></div>
+      <div class="field">
+        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;color:var(--text);">
+          <input id="ngRequireLogChk" type="checkbox" style="width:auto;" />
+          <span>Require Equipment Log on Use</span>
+        </label>
+        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;color:var(--muted);margin-top:4px;">
+          <input id="ngSyncK8sChk" type="checkbox" style="width:auto;" />
+          <span>Sync Tags to K8s Node Labels</span>
+        </label>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;">
+      <button type="button" id="cancelNodeGovModalBtn" class="secondary">Cancel</button>
+      <button type="button" id="saveNodeGovBtn">Save Node Policy</button>
+    </div>
+  </div>
+</div>
+
+<!-- Equipment Usage Log Submission Modal (v4.34.0 — i-Tube 22-Column & Custom Templates) -->
+<div class="modal-overlay" id="equipLogModal">
+  <div class="modal-card" style="width:min(660px,96vw);max-height:88vh;overflow-y:auto;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <strong style="font-size:15px;">Submit Equipment Usage Log (장비일지 작성)</strong>
+      <button id="closeEquipLogModalBtn" class="ghost" title="Close">✕</button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+      <div class="field"><label>Template *</label><select id="elTemplateSelect"></select></div>
+      <div class="field"><label>Node / Equipment</label><input id="elNodeInput" type="text" placeholder="e.g. dgx-v1" /></div>
+      <div class="field">
+        <label>Status</label>
+        <select id="elStatusSelect"><option value="Completed">Completed (완료)</option><option value="InProgress">InProgress (사용 중)</option></select>
+      </div>
+    </div>
+    <div id="elDynamicFields" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px;"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;">
+      <button type="button" id="cancelEquipLogModalBtn" class="secondary">Cancel</button>
+      <button type="button" id="submitEquipLogBtn">Submit Equipment Log</button>
+    </div>
+  </div>
+</div>
+
 <!-- OpenRouter-Style Guardrail Modal (v4.10.0) -->
 <div class="modal-overlay" id="guardrailModal">
   <div class="modal-card" style="width:min(540px,95vw);">
@@ -3344,6 +3483,7 @@ const PAGE_TITLES = {
   workspaces: { en: "Workspaces & Apps", ko: "워크스페이스 & 앱" },
   llm: { en: "LLM & Eval Lab", ko: "LLM & Eval 랩" },
   scheduler: { en: "Scheduler & Calendar", ko: "스케줄러 & 예약" },
+  equipment: { en: "Equipment Logs & Tags", ko: "장비일지 · 노드 태그" },
   finops: { en: "FinOps & Billing", ko: "FinOps & 정산" },
   clusters: { en: "Clusters (Kubeconfig)", ko: "클러스터 등록 (Kubeconfig)" },
   users: { en: "Users & Directory", ko: "사용자 디렉터리" },
@@ -3382,6 +3522,7 @@ function navigateTo(pageId) {
     if (pageId === "compute") { loadSmartAllocations(true); }
     if (pageId === "workspaces") { loadLiveWorkspaces(true); }
     if (pageId === "scheduler") { loadCalendarTable(true); loadSchedulerQueue(true); refreshSchedulerCostPreview(); }
+    if (pageId === "equipment") { loadEquipmentLogsPage(true); }
     if (pageId === "clusters") { loadRegisteredClusters(true); }
     if (pageId === "users") { loadUsersDirectory(true); loadTeamsAndGuardrails(true); }
     if (pageId === "connect") { loadMcpConnectHub(true); }
@@ -6115,9 +6256,9 @@ const I18N = {
     grp_obs: "Observability", grp_compute: "Compute & AI", grp_sched: "Scheduling & FinOps", grp_sched_user: "Scheduling", grp_admin: "Administration",
     nav_overview: "Overview", nav_activity: "My Usage & Logs", nav_connect: "Connect AI Agent (MCP)", nav_telemetry: "Live Telemetry", nav_topology: "Fabric Topology", nav_services: "Services & Storage", nav_noc: "Alerts & Ops",
     nav_compute: "Smart GPU Allocator", nav_jobs: "Workloads & Jobs", nav_workspaces: "Workspaces & Apps",
-    nav_llm: "LLM & Eval Lab", nav_scheduler: "Scheduler & Calendar", nav_finops: "FinOps & Billing",
+    nav_llm: "LLM & Eval Lab", nav_scheduler: "Scheduler & Calendar", nav_equipment: "Equipment Logs & Tags", nav_finops: "FinOps & Billing",
     nav_clusters: "Clusters (Kubeconfig)", nav_users: "Users & Directory", nav_iam: "IAM, Keys & Audit",
-    hdr_overview: "Cluster Overview", hdr_activity: "My Usage, Quotas & Activity Logs", hdr_smart_alloc: "Smart GPU Allocator & Workload Fit",
+    hdr_overview: "Cluster Overview", hdr_activity: "My Usage, Quotas & Activity Logs", hdr_equipment: "Node Tags & Equipment Usage Logs", hdr_smart_alloc: "Smart GPU Allocator & Workload Fit",
     hdr_compute_title: "Smart GPU Allocator", sub_compute: "Workload physics VRAM/TFLOPS/HBM matching, 5-dimension scoring & atomic GPU/MIG/NVLink claiming.",
     btn_view_jobs: "🚀 View Workloads & Jobs →", hdr_fleet_overview: "Multi-Cluster Fleet Overview", lbl_target_cluster: "Target Cluster", lbl_workload_type: "Workload Type", lbl_model_size: "Model Size (Billion Params)", lbl_req_storage: "Required Storage (GiB, optional)", lbl_objective: "Optimization Objective",
     btn_match_gpu: "Auto-Match Best GPU", btn_alloc_gpu: "Allocate Live GPU", btn_refresh_allocs: "↻ Refresh Allocations",
@@ -6144,9 +6285,9 @@ const I18N = {
     grp_obs: "모니터링", grp_compute: "컴퓨트 · AI", grp_sched: "스케줄링 · 비용", grp_sched_user: "스케줄링", grp_admin: "관리 · 보안",
     nav_overview: "개요 대시보드", nav_activity: "내 사용량 · 로그", nav_connect: "AI 에이전트 연결 (MCP)", nav_telemetry: "실시간 텔레메트리", nav_topology: "패브릭 토폴로지", nav_services: "서비스 · 스토리지", nav_noc: "경보 · 운영",
     nav_compute: "스마트 GPU 할당", nav_jobs: "워크로드 & 작업", nav_workspaces: "워크스페이스 & 앱",
-    nav_llm: "LLM & Eval 랩", nav_scheduler: "스케줄러 & 예약", nav_finops: "FinOps & 정산",
+    nav_llm: "LLM & Eval 랩", nav_scheduler: "스케줄러 & 예약", nav_equipment: "장비일지 · 노드 태그", nav_finops: "FinOps & 정산",
     nav_clusters: "클러스터 등록 (Kubeconfig)", nav_users: "사용자 디렉터리", nav_iam: "권한(IAM) · 키 · 감사",
-    hdr_overview: "클러스터 개요", hdr_activity: "내 사용량 · 쿼터 · 로그", hdr_smart_alloc: "스마트 GPU 자동 추천 & 할당",
+    hdr_overview: "클러스터 개요", hdr_activity: "내 사용량 · 쿼터 · 로그", hdr_equipment: "노드 태그 · 장비일지 관리", hdr_smart_alloc: "스마트 GPU 자동 추천 & 할당",
     hdr_compute_title: "스마트 GPU 자동 할당기", sub_compute: "모델 크기·워크로드 기반 VRAM/TFLOPS/스토리지 물리 계산 및 최적 GPU 자동 매칭·할당.",
     btn_view_jobs: "🚀 워크로드 & 작업 보기 →", hdr_fleet_overview: "멀티클러스터 통합 플릿 현황", lbl_target_cluster: "대상 클러스터", lbl_workload_type: "워크로드 유형", lbl_model_size: "모델 크기 (B 파라미터)", lbl_req_storage: "필요 스토리지 (GiB, 선택)", lbl_objective: "최적화 기준",
     btn_match_gpu: "최적 GPU 자동 매칭", btn_alloc_gpu: "실시간 GPU 할당", btn_refresh_allocs: "↻ 할당 목록 새로고침",
@@ -6563,6 +6704,8 @@ $("submitSchedJobBtn")?.addEventListener("click", async () => {
   };
   if (storageVal > 0) payload.storage_gib = storageVal;
   if (volsRaw.length) payload.volume_mounts = volsRaw;
+  const tagsRawS = ($("schedJobNodeTags")?.value || "").split(",").map((s) => s.trim()).filter(Boolean);
+  if (tagsRawS.length) payload.required_node_tags = tagsRawS;
   if (imgVal) payload.image = imgVal;
   if (targetCid) payload.cluster_id = targetCid;
   const res = await callAndLog("/api/v1/scheduler/jobs", "POST", payload, "v3ControlLog");
@@ -6801,6 +6944,8 @@ $("v40MatchGpuBtn").addEventListener("click", async () => {
   if (emRaw) payload.estimated_minutes = parseFloat(emRaw);
   const utRaw = $("v40ExpectedUtil")?.value?.trim();
   if (utRaw) payload.expected_sm_util_pct = parseFloat(utRaw);
+  const tgRaw = ($("v40RequiredTags")?.value || "").split(",").map((s) => s.trim()).filter(Boolean);
+  if (tgRaw.length) payload.required_node_tags = tgRaw;
   const data = await callAndLog("/api/v1/allocator/match", "POST", payload, "v40Log");
   renderAllocatorCard(data);
 });
@@ -6818,6 +6963,8 @@ $("v40AllocGpuBtn").addEventListener("click", async () => {
   if (emRaw2) payload.estimated_minutes = parseFloat(emRaw2);
   const utRaw2 = $("v40ExpectedUtil")?.value?.trim();
   if (utRaw2) payload.expected_sm_util_pct = parseFloat(utRaw2);
+  const tgRaw2 = ($("v40RequiredTags")?.value || "").split(",").map((s) => s.trim()).filter(Boolean);
+  if (tgRaw2.length) payload.required_node_tags = tgRaw2;
   const data = await callAndLog("/api/v1/allocator/allocate", "POST", payload, "v40Log");
   renderAllocatorCard(data);
   if (data && data.allocated) {
@@ -9303,6 +9450,287 @@ function refreshSchedulerCostPreview() {
   $(id)?.addEventListener("change", refreshSchedulerCostPreview);
   $(id)?.addEventListener("input", refreshSchedulerCostPreview);
 });
+
+// ==================== v4.34.0 NODE TAGS & EQUIPMENT USAGE LOGS (i-Tube & Custom Templates) ====================
+let equipState = { templates: [], nodeGov: [], logs: [], scope: "me" };
+
+function renderEquipLogDynamicForm(tplId) {
+  const box = $("elDynamicFields");
+  if (!box) return;
+  const tpl = equipState.templates.find((t) => t.id === tplId) || equipState.templates[0];
+  if (!tpl) { box.innerHTML = ""; return; }
+  const fields = (tpl.fields || []).filter((f) => f.stage !== "auto_node");
+  box.innerHTML = fields.map((f) => {
+    const reqMark = f.required ? " *" : "";
+    const fullRow = f.type === "textarea" ? "grid-column:1 / -1;" : "";
+    let ctrl = "";
+    if (f.type === "select" && (f.options || []).length) {
+      ctrl = `<select data-elfield="${esc(f.key)}"><option value="">-- Select --</option>`
+        + f.options.map((o) => `<option value="${esc(o)}" ${o === f.default ? "selected" : ""}>${esc(o)}</option>`).join("")
+        + "</select>";
+    } else if (f.type === "textarea") {
+      ctrl = `<textarea data-elfield="${esc(f.key)}" rows="3" placeholder="${esc(f.placeholder || "")}">${esc(f.placeholder || "")}</textarea>`;
+    } else {
+      const itype = f.type === "date" ? "date" : (f.type === "number" ? "number" : "text");
+      const defVal = f.default !== undefined ? String(f.default) : (f.key === "start_date" || f.key === "end_date" ? new Date().toISOString().slice(0, 10) : "");
+      ctrl = `<input data-elfield="${esc(f.key)}" type="${itype}" value="${esc(defVal)}" placeholder="${esc(f.hint || "")}" />`;
+    }
+    return `<div class="field" style="${fullRow}margin-bottom:0;"><label>${esc(f.label || f.key)}${reqMark}</label>${ctrl}</div>`;
+  }).join("");
+}
+
+function openNodeGovModal(cid, nodeName, existingRec) {
+  const sel = $("ngTemplateSelect");
+  if (sel) {
+    sel.innerHTML = equipState.templates.map((t) => `<option value="${esc(t.id)}">${esc(t.name)}</option>`).join("");
+  }
+  const activeCid = cid || ($("globalClusterSelect")?.value || "in-cluster-local");
+  if ($("ngClusterId")) $("ngClusterId").value = activeCid;
+  if ($("ngNodeName")) $("ngNodeName").value = nodeName || "";
+  if ($("ngTagsInput")) $("ngTagsInput").value = ((existingRec && existingRec.tags) || []).join(", ");
+  if ($("ngEquipName")) $("ngEquipName").value = (existingRec && existingRec.equipment_name) || nodeName || "";
+  if ($("ngEquipNumber")) $("ngEquipNumber").value = (existingRec && existingRec.equipment_number) || "";
+  if ($("ngEquipType")) $("ngEquipType").value = (existingRec && existingRec.equipment_type) || "주장비";
+  if ($("ngRequireLogChk")) $("ngRequireLogChk").checked = Boolean(existingRec && existingRec.require_equipment_log);
+  if ($("ngSyncK8sChk")) $("ngSyncK8sChk").checked = false;
+  if (sel && existingRec && existingRec.log_template_id) sel.value = existingRec.log_template_id;
+  $("nodeGovModal")?.classList.add("open");
+}
+
+async function finalizeEquipmentLog(logId) {
+  const tok = getToken();
+  if (!tok) return;
+  try {
+    await apiReq("POST", `/api/v1/equipment-logs/${encodeURIComponent(logId)}/finalize`, tok, {});
+    showToast(`Equipment log ${logId} finalized with end date & usage hours!`, "ok");
+    await loadEquipmentLogsPage(true);
+  } catch (err) {
+    showToast(`Finalize failed: ${err.message}`, "bad");
+  }
+}
+
+async function loadEquipmentLogsPage(silent = true) {
+  const tok = getToken();
+  if (!tok) return;
+  try {
+    const cid = ($("globalClusterSelect")?.value || "").trim();
+    const tplFilter = ($("equipLogTemplateFilter")?.value || "").trim();
+    const [tplRes, nodeRes, logRes] = await Promise.all([
+      apiReq("GET", "/api/v1/equipment-logs/templates", tok),
+      apiReq("GET", `/api/v1/nodes/tags${cid ? `?cluster_id=${encodeURIComponent(cid)}` : ""}`, tok),
+      apiReq("GET", `/api/v1/equipment-logs?scope=${encodeURIComponent(equipState.scope)}${tplFilter ? `&template_id=${encodeURIComponent(tplFilter)}` : ""}`, tok),
+    ]);
+    equipState.templates = tplRes.items || [];
+    equipState.nodeGov = nodeRes.items || [];
+    equipState.logs = logRes.items || [];
+
+    if ($("elogScopeAllBtn")) $("elogScopeAllBtn").style.display = logRes.is_admin ? "" : "none";
+    const tfSel = $("equipLogTemplateFilter");
+    if (tfSel) {
+      const prev = tfSel.value;
+      tfSel.innerHTML = '<option value="">All Templates</option>'
+        + equipState.templates.map((t) => `<option value="${esc(t.id)}">${esc(t.name)}</option>`).join("");
+      if (prev) tfSel.value = prev;
+    }
+
+    // Merge live discovered topology nodes with persisted node governance records
+    const mergedNodesMap = new Map();
+    for (const r of equipState.nodeGov) {
+      mergedNodesMap.set(`${r.cluster_id}::${r.node_name}`, r);
+    }
+    const topoNodes = (lastTopologyData && lastTopologyData.nodes) || [];
+    const activeCid = cid || "in-cluster-local";
+    for (const tn of topoNodes) {
+      const nn = String(tn.node || tn.name || "");
+      if (nn && !mergedNodesMap.has(`${activeCid}::${nn}`)) {
+        mergedNodesMap.set(`${activeCid}::${nn}`, {
+          cluster_id: activeCid,
+          node_name: nn,
+          tags: [],
+          equipment_name: nn,
+          equipment_number: "",
+          equipment_type: "주장비",
+          require_equipment_log: false,
+          log_template_id: null,
+        });
+      }
+    }
+    const mergedNodes = [...mergedNodesMap.values()];
+    if ($("nodeGovCount")) $("nodeGovCount").textContent = `${mergedNodes.length} node(s)`;
+    const dTags = nodeRes.distinct_tags || [];
+    if ($("distinctTagsBar")) {
+      $("distinctTagsBar").innerHTML = dTags.length
+        ? `<span style="font-size:11.5px;color:var(--muted);margin-right:4px;">Active Tags:</span>`
+          + dTags.map((tg) => `<span class="sku-chip">#${esc(tg)}</span>`).join("")
+        : '<span style="font-size:11.5px;color:var(--muted);">No custom node tags assigned yet — admins can tag nodes (e.g. benchmark, itube-tracked) to pin experiments.</span>';
+    }
+    const ngBody = $("nodeGovBody");
+    if (ngBody) {
+      ngBody.innerHTML = mergedNodes.length
+        ? mergedNodes.map((n) => {
+            const tagsHtml = (n.tags || []).length
+              ? n.tags.map((t) => `<span class="sku-chip">#${esc(t)}</span>`).join(" ")
+              : '<span style="color:var(--muted);font-size:11.5px;">No tags</span>';
+            const polHtml = n.require_equipment_log
+              ? `<span class="pill warn">Required · ${esc(n.log_template_id || "tpl-itube-v1")}</span>`
+              : '<span class="pill">Optional</span>';
+            const cfgBtn = currentUserIsAdmin
+              ? `<button type="button" class="secondary" style="padding:3px 9px;font-size:11px;" data-cfg-node="${esc(n.cluster_id)}::${esc(n.node_name)}">Configure</button>`
+              : "-";
+            return `<tr>
+              <td><strong>${esc(n.node_name)}</strong><div class="mono" style="font-size:10.5px;color:var(--muted);">${esc(n.cluster_id)}</div></td>
+              <td>${tagsHtml}</td>
+              <td class="mono" style="font-size:11.5px;">${esc(n.equipment_name || n.node_name)}${n.equipment_number ? ` · ${esc(n.equipment_number)}` : ""} <span class="badge" style="font-size:10px;">${esc(n.equipment_type || "주장비")}</span></td>
+              <td>${polHtml}</td>
+              <td data-admin-only="1" style="${currentUserIsAdmin ? "" : "display:none;"}">${cfgBtn}</td>
+            </tr>`;
+          }).join("")
+        : '<tr><td colspan="5" style="color:var(--muted);">No nodes registered yet. Click "+ Configure Node Tag / Policy" to tag a node.</td></tr>';
+      ngBody.querySelectorAll("button[data-cfg-node]").forEach((b) => {
+        b.addEventListener("click", () => {
+          const [c, nn] = (b.getAttribute("data-cfg-node") || "").split("::");
+          const rec = mergedNodesMap.get(`${c}::${nn}`);
+          openNodeGovModal(c, nn, rec);
+        });
+      });
+    }
+
+    // Render Equipment Logs Table
+    const elBody = $("equipLogsBody");
+    if (elBody) {
+      elBody.innerHTML = equipState.logs.length
+        ? equipState.logs.map((r) => {
+            const v = r.values || {};
+            const stCls = r.status === "Completed" ? "ok" : "warn";
+            const refTxt = r.job_id || r.allocation_id || r.workspace_id || "manual";
+            return `<tr>
+              <td class="mono" style="font-size:11.5px;">${esc(v.start_date || "-")} → ${esc(v.end_date || "InProgress")}<div style="color:var(--muted);">${v.usage_hours != null ? `${esc(v.usage_hours)} h` : "running…"}</div></td>
+              <td><strong>${esc(v.equipment_name || r.node_name || "-")}</strong><div class="mono" style="font-size:10.5px;color:var(--muted);">${esc(r.node_name || r.cluster_id)} · ${esc(r.owner)}</div></td>
+              <td><span class="badge">${esc(v.usage_purpose || "-")}</span> <span class="mono" style="font-size:11px;color:var(--muted);">${esc(v.usage_type || "")}</span></td>
+              <td style="max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(v.detail_content || "")}">${esc(v.detail_content || "-")}</td>
+              <td class="mono" style="font-size:11px;color:var(--muted);">${esc(refTxt)}</td>
+              <td><span class="pill ${stCls}">${esc(r.status)}</span></td>
+              <td>${r.status === "InProgress" ? `<button type="button" class="okbtn" style="padding:3px 9px;font-size:11px;" onclick="finalizeEquipmentLog('${esc(r.id)}')">Finalize</button>` : `<span class="mono" style="font-size:11px;color:var(--muted);">${esc(r.template_id)}</span>`}</td>
+            </tr>`;
+          }).join("")
+        : '<tr><td colspan="7" style="color:var(--muted);">No equipment usage logs recorded yet. Click "+ Write Equipment Log" or submit a job on a tracked node.</td></tr>';
+    }
+
+    // Render Templates Gallery
+    if ($("equipTemplatesCount")) $("equipTemplatesCount").textContent = `${equipState.templates.length} templates`;
+    if ($("equipTemplatesGrid")) {
+      $("equipTemplatesGrid").innerHTML = equipState.templates.map((t) => `
+        <div class="fleet-card">
+          <div class="fleet-card-head">
+            <div class="fleet-card-title">${esc(t.name)}</div>
+            <span class="badge">${t.builtin ? "Built-in" : "Custom"}</span>
+          </div>
+          <div style="font-size:12px;color:var(--muted);">${esc(t.description || "")}</div>
+          <div class="fleet-card-foot">
+            <span class="mono">${esc(t.id)} · ${(t.fields || []).length} fields</span>
+            <button type="button" class="secondary" style="padding:3px 9px;font-size:11px;" onclick="openEquipLogModal('${esc(t.id)}')">Use Template</button>
+          </div>
+        </div>
+      `).join("");
+    }
+  } catch (err) {
+    if (!silent) showToast(`Equipment logs load error: ${err.message}`, "bad");
+  }
+}
+
+function openEquipLogModal(presetTplId) {
+  const sel = $("elTemplateSelect");
+  if (sel) {
+    sel.innerHTML = equipState.templates.map((t) => `<option value="${esc(t.id)}">${esc(t.name)}</option>`).join("");
+    if (presetTplId) sel.value = presetTplId;
+  }
+  renderEquipLogDynamicForm(sel ? sel.value : "tpl-itube-v1");
+  $("equipLogModal")?.classList.add("open");
+}
+
+$("refreshEquipPageBtn")?.addEventListener("click", () => loadEquipmentLogsPage(false));
+$("openAddNodeGovBtn")?.addEventListener("click", () => openNodeGovModal("", "", null));
+$("openNewEquipLogBtn")?.addEventListener("click", () => openEquipLogModal("tpl-itube-v1"));
+$("elTemplateSelect")?.addEventListener("change", () => renderEquipLogDynamicForm($("elTemplateSelect").value));
+$("equipLogTemplateFilter")?.addEventListener("change", () => loadEquipmentLogsPage(true));
+document.querySelectorAll("#equipLogScopeGroup .or-pill-btn").forEach((b) => b.addEventListener("click", () => {
+  equipState.scope = b.getAttribute("data-elog-scope") || "me";
+  document.querySelectorAll("#equipLogScopeGroup .or-pill-btn").forEach((x) => x.classList.toggle("active", x === b));
+  loadEquipmentLogsPage(false);
+}));
+["closeNodeGovModalBtn", "cancelNodeGovModalBtn"].forEach((id) => $(id)?.addEventListener("click", () => $("nodeGovModal")?.classList.remove("open")));
+["closeEquipLogModalBtn", "cancelEquipLogModalBtn"].forEach((id) => $(id)?.addEventListener("click", () => $("equipLogModal")?.classList.remove("open")));
+
+$("saveNodeGovBtn")?.addEventListener("click", async () => {
+  const cid = ($("ngClusterId")?.value || "").trim() || "in-cluster-local";
+  const nn = ($("ngNodeName")?.value || "").trim();
+  if (!nn) { showToast("Node Name is required", "warn"); return; }
+  await withBusyButton($("saveNodeGovBtn"), "Saving…", async () => {
+    try {
+      await apiReq("PUT", `/api/v1/clusters/${encodeURIComponent(cid)}/nodes/${encodeURIComponent(nn)}/governance`, getToken(), {
+        tags: ($("ngTagsInput")?.value || "").split(",").map((s) => s.trim()).filter(Boolean),
+        equipment_name: ($("ngEquipName")?.value || "").trim(),
+        equipment_number: ($("ngEquipNumber")?.value || "").trim(),
+        equipment_type: $("ngEquipType")?.value || "주장비",
+        require_equipment_log: Boolean($("ngRequireLogChk")?.checked),
+        log_template_id: $("ngTemplateSelect")?.value || "tpl-itube-v1",
+        sync_k8s_labels: Boolean($("ngSyncK8sChk")?.checked),
+      });
+      $("nodeGovModal")?.classList.remove("open");
+      showToast(`Saved node tags & equipment log policy for ${nn}`, "ok");
+      await loadEquipmentLogsPage(true);
+    } catch (err) {
+      showToast(`Save failed: ${err.message}`, "bad");
+    }
+  });
+});
+
+$("submitEquipLogBtn")?.addEventListener("click", async () => {
+  const tplId = $("elTemplateSelect")?.value || "tpl-itube-v1";
+  const vals = {};
+  document.querySelectorAll("#elDynamicFields [data-elfield]").forEach((el) => {
+    const k = el.getAttribute("data-elfield");
+    if (k && el.value !== "") vals[k] = el.value;
+  });
+  await withBusyButton($("submitEquipLogBtn"), "Submitting…", async () => {
+    try {
+      await apiReq("POST", "/api/v1/equipment-logs", getToken(), {
+        template_id: tplId,
+        cluster_id: ($("globalClusterSelect")?.value || "in-cluster-local"),
+        node_name: ($("elNodeInput")?.value || "").trim(),
+        status: $("elStatusSelect")?.value || "Completed",
+        values: vals,
+      });
+      $("equipLogModal")?.classList.remove("open");
+      showToast("Equipment usage log submitted!", "ok");
+      await loadEquipmentLogsPage(true);
+    } catch (err) {
+      showToast(`Validation error: ${err.message}`, "bad");
+    }
+  });
+});
+
+async function downloadEquipmentLogsExport(fmt) {
+  const tok = getToken();
+  if (!tok) return;
+  const tplId = ($("equipLogTemplateFilter")?.value || "tpl-itube-v1").trim() || "tpl-itube-v1";
+  try {
+    const res = await fetch(`/api/v1/equipment-logs/export?template_id=${encodeURIComponent(tplId)}&fmt=${encodeURIComponent(fmt)}&scope=${encodeURIComponent(equipState.scope)}`, {
+      headers: { Authorization: "Bearer " + tok },
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const blob = await res.blob();
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `itube-equipment-logs-${tplId}.${fmt}`;
+    a.click();
+    showToast(`Downloaded ${fmt.toUpperCase()} equipment logs!`, "ok");
+  } catch (err) {
+    showToast(`Export failed: ${err.message}`, "bad");
+  }
+}
+$("exportItubeXlsxBtn")?.addEventListener("click", () => downloadEquipmentLogsExport("xlsx"));
+$("exportItubeCsvBtn")?.addEventListener("click", () => downloadEquipmentLogsExport("csv"));
 
 // Boot sequence: load public status, initialize OIDC, and run Auto-Onboarding / Login Gate
 initCalendarDefaults();

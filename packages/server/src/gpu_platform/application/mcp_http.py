@@ -23,7 +23,7 @@ from fastapi.responses import JSONResponse, Response
 from gpu_platform.application.org_teams import authenticate_actor_or_api_key
 
 MCP_PROTOCOL_VERSION = "2025-03-26"
-MCP_SERVER_VERSION = "4.33.0"
+MCP_SERVER_VERSION = "4.34.0"
 
 MCP_AGENT_INSTRUCTIONS = (
     "You are connected to Kube GPU Cloud, an enterprise Kubernetes GPU platform. "
@@ -188,6 +188,8 @@ MCP_TOOLS: list[dict[str, Any]] = [
                     "description": "apex_throughput_flow (default, SOTA optimal) | max_performance | min_cost | min_fragmentation (aliases: apex, sota, max_perf, green, pack_mig)",
                 },
                 "auto_submit": {"type": "boolean", "default": False, "description": "If true, also submit a quick-run job on the claimed GPU"},
+                "required_node_tags": {"type": "array", "items": {"type": "string"}, "description": "Optional custom node tags required on the target server (e.g. ['dgx-bench', 'itube-tracked'])"},
+                "equipment_log": {"type": "object", "description": "Equipment usage log fields required if target node has require_equipment_log=true (call gpu_list_equipment_log_templates to inspect schema & dropdown options)"},
             },
         },
     },
@@ -236,6 +238,9 @@ MCP_TOOLS: list[dict[str, Any]] = [
                 "expected_sm_util_pct": {"type": "number", "description": "Optional expected GPU SM utilization % for APEX v4 scheduling & MPS co-location"},
                 "max_acceptable_slowdown_pct": {"type": "number", "default": 25.0, "description": "Max acceptable slowdown % on lower-tier GPU"},
                 "team_id": {"type": "string", "default": "default"},
+                "required_node_tags": {"type": "array", "items": {"type": "string"}, "description": "Optional custom node tags to pin execution to tagged servers (e.g. ['benchmark', 'v100-lab'])"},
+                "target_node": {"type": "string", "description": "Optional explicit node name hint"},
+                "equipment_log": {"type": "object", "description": "Required when target node/equipment requires an equipment usage log (장비일지); auto-finalizes end_date & usage_hours on job completion"},
             },
             "required": ["name"],
         },
@@ -884,6 +889,82 @@ MCP_TOOLS: list[dict[str, Any]] = [
             },
         },
     },
+    {
+        "name": "gpu_list_node_tags",
+        "description": "List per-node custom tags, equipment metadata (장비명/장비번호/장비구분), and whether each server requires an equipment usage log (장비일지) and which template.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "cluster_id": {"type": "string", "description": "Optional cluster ID filter"},
+            },
+        },
+    },
+    {
+        "name": "gpu_set_node_tags",
+        "description": "Configure custom tags (e.g. ['benchmark', 'blackwell-lab']), equipment metadata, and equipment log policy (require_equipment_log + log_template_id) for a cluster node (requires ops:admin).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "cluster_id": {"type": "string"},
+                "node_name": {"type": "string"},
+                "tags": {"type": "array", "items": {"type": "string"}},
+                "equipment_name": {"type": "string"},
+                "equipment_number": {"type": "string"},
+                "equipment_type": {"type": "string", "description": "주장비 | 부장비"},
+                "require_equipment_log": {"type": "boolean"},
+                "log_template_id": {"type": "string", "description": "tpl-itube-v1 | tpl-basic-lab | custom template ID"},
+                "sync_k8s_labels": {"type": "boolean", "default": False},
+            },
+            "required": ["cluster_id", "node_name"],
+        },
+    },
+    {
+        "name": "gpu_list_equipment_log_templates",
+        "description": "List available equipment usage log templates (including official 22-column i-Tube `tpl-itube-v1` and `tpl-basic-lab`) with exact field keys, required flags, and combo-box dropdown options.",
+        "inputSchema": {"type": "object", "properties": {}},
+    },
+    {
+        "name": "gpu_list_equipment_logs",
+        "description": "List submitted or in-progress equipment usage logs (장비일지) filtered by cluster, node, template, or status.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "cluster_id": {"type": "string"},
+                "node_name": {"type": "string"},
+                "template_id": {"type": "string"},
+                "status": {"type": "string", "description": "InProgress | Completed"},
+                "scope": {"type": "string", "default": "me", "description": "me | all (admin)"},
+            },
+        },
+    },
+    {
+        "name": "gpu_submit_equipment_log",
+        "description": "Submit a validated equipment usage log entry (장비일지) using the selected template (e.g. `tpl-itube-v1`).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "template_id": {"type": "string", "default": "tpl-itube-v1"},
+                "cluster_id": {"type": "string"},
+                "node_name": {"type": "string"},
+                "job_id": {"type": "string"},
+                "status": {"type": "string", "default": "Completed", "description": "InProgress | Completed"},
+                "values": {"type": "object", "description": "Template field values (e.g. usage_purpose, usage_type, disclosure, detail_content, start_date, end_date, usage_hours)"},
+            },
+            "required": ["values"],
+        },
+    },
+    {
+        "name": "gpu_finalize_equipment_log",
+        "description": "Finalize an InProgress equipment usage log after job/experiment completion, auto-calculating end_date & usage_hours and optionally adding remarks/results.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "log_id": {"type": "string"},
+                "values": {"type": "object", "description": "Optional field updates (e.g. remarks, usage_hours, end_date, detail_content)"},
+            },
+            "required": ["log_id"],
+        },
+    },
 ]
 
 
@@ -1150,6 +1231,28 @@ async def _dispatch_tool_in_process(
             if args.get("cluster_id"):
                 qmap_c["cluster_id"] = str(args["cluster_id"])
             return await _req("GET", f"/api/v1/scheduler/estimate-cost?{urllib.parse.urlencode(qmap_c)}")
+        if name == "gpu_list_node_tags":
+            qs_nt = f"?cluster_id={urllib.parse.quote(str(args['cluster_id']))}" if args.get("cluster_id") else ""
+            return await _req("GET", f"/api/v1/nodes/tags{qs_nt}")
+        if name == "gpu_set_node_tags":
+            cid_nt = urllib.parse.quote(str(args["cluster_id"]), safe="")
+            nn_nt = urllib.parse.quote(str(args["node_name"]), safe="")
+            return await _req("PUT", f"/api/v1/clusters/{cid_nt}/nodes/{nn_nt}/governance", args)
+        if name == "gpu_list_equipment_log_templates":
+            return await _req("GET", "/api/v1/equipment-logs/templates")
+        if name == "gpu_list_equipment_logs":
+            qmap_el = {
+                k: str(args[k])
+                for k in ("cluster_id", "node_name", "template_id", "status", "scope")
+                if args.get(k)
+            }
+            qs_el = f"?{urllib.parse.urlencode(qmap_el)}" if qmap_el else ""
+            return await _req("GET", f"/api/v1/equipment-logs{qs_el}")
+        if name == "gpu_submit_equipment_log":
+            return await _req("POST", "/api/v1/equipment-logs", args)
+        if name == "gpu_finalize_equipment_log":
+            lid = urllib.parse.quote(str(args["log_id"]), safe="")
+            return await _req("POST", f"/api/v1/equipment-logs/{lid}/finalize", {"values": args.get("values") or {}})
 
     return {"error": f"Unknown MCP tool: {name}"}, True
 

@@ -179,6 +179,7 @@ class LiveWorkspaceAndMetricsManager:
         pvc_name: str | None = None,
         mount_path: str = "/workspace",
         pull_secrets: list[dict[str, str]] | None = None,
+        required_node_tags: list[str] | None = None,
     ) -> dict[str, Any]:
         preset = WORKSPACE_PRESETS.get(ide, WORKSPACE_PRESETS["jupyterlab"])
         port = int(preset["port"])
@@ -216,6 +217,8 @@ class LiveWorkspaceAndMetricsManager:
             pod_spec["resourceClaims"] = [{"name": "gpu", "resourceClaimTemplateName": tpl_name}]
         if pull_secrets:
             pod_spec["imagePullSecrets"] = pull_secrets
+        if required_node_tags:
+            pod_spec["nodeSelector"] = {f"gpu-platform.io/tag-{t}": "true" for t in required_node_tags}
 
         labels = {
             "app.kubernetes.io/name": k8s_name,
@@ -425,6 +428,36 @@ def register_workspaces_and_metrics_routes(
             else:
                 eff_mode = req_mode
 
+            # Optional node tags & equipment log enforcement
+            from gpu_platform.application.node_governance_and_logs import normalize_node_tags
+
+            req_tags = normalize_node_tags(body.get("required_node_tags"))
+            ngm = getattr(app.state, "node_governance_manager", None)
+            eq_log_in = body.get("equipment_log") if isinstance(body.get("equipment_log"), dict) else None
+            enforced_pol: dict[str, Any] | None = None
+            enforced_tpl: dict[str, Any] | None = None
+            if ngm is not None:
+                enforced_pol = ngm.resolve_required_log_policy(
+                    tenant_id=tid,
+                    cluster_id=cid,
+                    node_name=str(body.get("target_node") or "").strip() or None,
+                    required_node_tags=req_tags,
+                )
+                if enforced_pol is not None:
+                    enforced_tpl = ngm.get_template(tid, str(enforced_pol.get("log_template_id") or "tpl-itube-v1"))
+                    if enforced_tpl is not None:
+                        if not eq_log_in:
+                            return JSONResponse(
+                                {"error": ngm.build_missing_log_error(enforced_pol, enforced_tpl, ["equipment_log is required before launching workspace on this equipment"])},
+                                status_code=422,
+                            )
+                        errs_l = ngm.validate_log_values(template=enforced_tpl, values=eq_log_in, stage="pre_start")
+                        if errs_l:
+                            return JSONResponse(
+                                {"error": ngm.build_missing_log_error(enforced_pol, enforced_tpl, errs_l)},
+                                status_code=422,
+                            )
+
             ws_id = f"ws_{uuid4().hex[:10]}"
             img = str(body.get("image") or WORKSPACE_PRESETS[ide]["default_image"]).strip()
             mf = mgr.build_workspace_manifests(
@@ -440,6 +473,7 @@ def register_workspaces_and_metrics_routes(
                 gpu_allocation_mode=eff_mode,
                 dra_device_class=dra_dc,
                 pvc_name=pvc_name,
+                required_node_tags=req_tags,
             )
 
             launched = False
@@ -479,9 +513,24 @@ def register_workspaces_and_metrics_routes(
                 "launched_live": launched,
                 "proxy_path": f"/api/v1/namespaces/{ns}/services/http:{mf['k8s_name']}:{mf['port']}/proxy/",
                 "kubectl_port_forward": f"kubectl -n {ns} port-forward svc/{mf['k8s_name']} {mf['port']}:{mf['port']}",
+                "required_node_tags": req_tags,
                 "manifests": mf,
                 "created_at": datetime.now(UTC).isoformat(),
             }
+            if ngm is not None and (enforced_pol is not None or eq_log_in is not None):
+                elog = ngm.create_log(
+                    tenant_id=tid,
+                    owner=owner,
+                    template_id=str((enforced_tpl or {}).get("id") or (eq_log_in or {}).get("template_id") or "tpl-itube-v1"),
+                    values=eq_log_in or {},
+                    cluster_id=cid,
+                    node_name=str((enforced_pol or {}).get("node_name") or body.get("target_node") or ""),
+                    workspace_id=ws_id,
+                    status="InProgress",
+                    strict=enforced_pol is not None,
+                )
+                rec["equipment_log_id"] = elog["id"]
+                rec["equipment_log"] = elog
             mgr.save_workspace(tid, rec)
             return JSONResponse(rec, status_code=201)
         except (ValueError, KeyError, RuntimeError) as exc:
@@ -521,7 +570,13 @@ def register_workspaces_and_metrics_routes(
                     reg.k8s_request(tid, cid, "DELETE", f"/apis/resource.k8s.io/v1/namespaces/{ns}/resourceclaimtemplates/{kn}-gpu", None)
                 k8s_cleaned = True
         mgr.delete_workspace(tid, ws_id)
-        return JSONResponse({"deleted": True, "id": ws_id, "k8s_cleaned": k8s_cleaned})
+        ngm = getattr(app.state, "node_governance_manager", None)
+        closed_logs = (
+            ngm.auto_finalize_by_ref(tenant_id=tid, workspace_id=ws_id)
+            if (ngm is not None and hasattr(ngm, "auto_finalize_by_ref"))
+            else 0
+        )
+        return JSONResponse({"deleted": True, "id": ws_id, "k8s_cleaned": k8s_cleaned, "equipment_logs_finalized": closed_logs})
 
     @app.post("/api/v1/scheduler/jobs/{job_id}/metrics", include_in_schema=False)
     async def ingest_job_training_metrics_route(

@@ -56,6 +56,9 @@ from gpu_platform.application.multimodal_and_reconciler import (
     register_multimodal_and_reconciler_routes,
 )
 from gpu_platform.application.nextgen_workloads import register_nextgen_workload_routes
+from gpu_platform.application.node_governance_and_logs import (
+    register_node_governance_and_logs_routes,
+)
 from gpu_platform.application.ops_hub import register_ops_hub_routes
 from gpu_platform.application.org_teams import register_org_team_routes
 from gpu_platform.application.real_execution_engine import register_real_execution_engine_routes
@@ -877,7 +880,7 @@ def create_app(
         state_store=active_state_store,
         signing_secret=cursor_secret,
         metrics_registry=metrics_registry,
-        platform_version="4.33.0",
+        platform_version="4.34.0",
     )
     register_multimodal_and_reconciler_routes(
         app,
@@ -1000,12 +1003,19 @@ def create_app(
         token,
         state_store=active_state_store,
     )
+    register_node_governance_and_logs_routes(
+        app,
+        service.uow,
+        run,
+        token,
+        state_store=active_state_store,
+    )
     register_self_service_and_docs_routes(
         app,
         service.uow,
         run,
         token,
         state_store=active_state_store,
-        platform_version="4.33.0",
+        platform_version="4.34.0",
     )
     return app

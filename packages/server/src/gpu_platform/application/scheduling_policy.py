@@ -1826,6 +1826,9 @@ class PluggableSchedulerEngine:
         assigned = list(job.get("assigned_nodes") or [])
         if assigned and assigned[0].get("node"):
             pod_spec["nodeName"] = str(assigned[0]["node"])
+        req_tags = [str(t).strip().lower() for t in (job.get("required_node_tags") or []) if str(t).strip()]
+        if req_tags:
+            pod_spec["nodeSelector"] = {f"gpu-platform.io/tag-{t}": "true" for t in req_tags}
 
         return {
             "apiVersion": "batch/v1",
@@ -2294,6 +2297,52 @@ def register_scheduling_policy_routes(
                             status_code=422,
                         )
                     resolved_pull_secrets = list(img_check.get("image_pull_secrets") or [])
+            # Node Tag validation & Equipment Log pre-start enforcement (v4.34.0)
+            from gpu_platform.application.node_governance_and_logs import normalize_node_tags
+
+            req_node_tags = normalize_node_tags(body.get("required_node_tags"))
+            target_node_hint = str(body.get("target_node") or "").strip() or None
+            ngm = getattr(app.state, "node_governance_manager", None)
+            eq_log_in = body.get("equipment_log") if isinstance(body.get("equipment_log"), dict) else None
+            enforced_pol: dict[str, Any] | None = None
+            enforced_tpl: dict[str, Any] | None = None
+            if ngm is not None:
+                if req_node_tags:
+                    matched_tag_nodes = ngm.matching_nodes_for_tags(tid, req_node_tags, cluster_id=req_cid)
+                    if not matched_tag_nodes:
+                        return JSONResponse(
+                            {
+                                "error": {
+                                    "code": "NoNodesMatchTags",
+                                    "message": f"No nodes in cluster '{req_cid}' match required_node_tags={req_node_tags}",
+                                    "required_node_tags": req_node_tags,
+                                }
+                            },
+                            status_code=422,
+                        )
+                    if not target_node_hint:
+                        target_node_hint = sorted(matched_tag_nodes)[0]
+                enforced_pol = ngm.resolve_required_log_policy(
+                    tenant_id=tid,
+                    cluster_id=req_cid,
+                    node_name=target_node_hint,
+                    required_node_tags=req_node_tags,
+                )
+                if enforced_pol is not None:
+                    enforced_tpl = ngm.get_template(tid, str(enforced_pol.get("log_template_id") or "tpl-itube-v1"))
+                    if enforced_tpl is not None:
+                        if not eq_log_in:
+                            return JSONResponse(
+                                {"error": ngm.build_missing_log_error(enforced_pol, enforced_tpl, ["equipment_log is required before submitting to this equipment"])},
+                                status_code=422,
+                            )
+                        log_errs = ngm.validate_log_values(template=enforced_tpl, values=eq_log_in, stage="pre_start")
+                        if log_errs:
+                            return JSONResponse(
+                                {"error": ngm.build_missing_log_error(enforced_pol, enforced_tpl, log_errs)},
+                                status_code=422,
+                            )
+
             doc = eng.submit_job(
                 tenant_id=tid,
                 owner_id=owner,
@@ -2328,6 +2377,26 @@ def register_scheduling_policy_routes(
                 cluster_id=req_cid,
                 replay_manifest=body.get("replay_manifest"),
             )
+            if req_node_tags or target_node_hint:
+                doc["required_node_tags"] = req_node_tags
+                if target_node_hint and not doc.get("assigned_nodes"):
+                    doc["target_node"] = target_node_hint
+                eng._store.put(_NS_JOBS, doc["id"], doc, tenant_id=tid)
+            if ngm is not None and (enforced_pol is not None or eq_log_in is not None):
+                elog = ngm.create_log(
+                    tenant_id=tid,
+                    owner=owner,
+                    template_id=str((enforced_tpl or {}).get("id") or (eq_log_in or {}).get("template_id") or "tpl-itube-v1"),
+                    values=eq_log_in or {},
+                    cluster_id=req_cid,
+                    node_name=str((enforced_pol or {}).get("node_name") or target_node_hint or ""),
+                    job_id=str(doc["id"]),
+                    status="InProgress",
+                    strict=enforced_pol is not None,
+                )
+                doc["equipment_log_id"] = elog["id"]
+                doc["equipment_log"] = elog
+                eng._store.put(_NS_JOBS, doc["id"], doc, tenant_id=tid)
             if gr_mgr is not None and est_uc > 0:
                 gr_mgr.record_spend(
                     tenant_id=tid,
@@ -2891,6 +2960,10 @@ def register_scheduling_policy_routes(
                 tenant_id=tid,
                 cluster_registry=getattr(app.state, "cluster_registry", None),
             )
+            if res.get("transitioned") and res.get("job_state") in {"Completed", "Failed"}:
+                ngm = getattr(app.state, "node_governance_manager", None)
+                if ngm is not None and hasattr(ngm, "auto_finalize_by_ref"):
+                    res["equipment_logs_finalized"] = ngm.auto_finalize_by_ref(tenant_id=tid, job_id=job_id)
             return JSONResponse(res)
         except KeyError:
             return JSONResponse({"error": {"code": "NotFound", "message": "Job not found"}}, status_code=404)
@@ -2917,6 +2990,9 @@ def register_scheduling_policy_routes(
                 tenant_id=tid,
                 cluster_nodes=body.get("cluster_nodes"),
             )
+            ngm = getattr(app.state, "node_governance_manager", None)
+            if ngm is not None and hasattr(ngm, "auto_finalize_by_ref"):
+                res["equipment_logs_finalized"] = ngm.auto_finalize_by_ref(tenant_id=tid, job_id=job_id)
         except KeyError:
             return JSONResponse(
                 {"error": {"code": "NotFound", "message": "Job not found"}}, status_code=404
@@ -2973,6 +3049,9 @@ def register_scheduling_policy_routes(
         rec["state"] = "Cancelled"
         rec["completed_at_ts"] = time.time()
         eng._store.put(_NS_JOBS, job_id, rec, tenant_id=tid)
+        ngm = getattr(app.state, "node_governance_manager", None)
+        if ngm is not None and hasattr(ngm, "auto_finalize_by_ref"):
+            rec["equipment_logs_finalized"] = ngm.auto_finalize_by_ref(tenant_id=tid, job_id=job_id)
         return JSONResponse(rec)
 
     @app.post("/api/v1/scheduler/jobs/{job_id}/replay", include_in_schema=False)
