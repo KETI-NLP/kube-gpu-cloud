@@ -1,151 +1,75 @@
-# 5분 퀵스타트 (Quickstart)
+# 1-Minute Quickstart Guide
 
-이 가이드는 처음 **Kube GPU Cloud**를 접하는 사용자가 **5분 안에** CLI 설치, 인증, 비용 미리보기, GPU 작업 실행, 실시간 로그·SLO 확인까지 끝내는 단계별 튜토리얼입니다.
+> **Language**: **English** · [한국어 (Korean)](../ko/quickstart.md)
 
----
-
-## 사전 준비
-
-- **Python 3.12+** (CLI 사용 시)
-- 운영자에게 전달받은 **Control Plane URL** (예: `https://gpu.example.internal`)
-- 인증 수단 1가지:
-  - **OIDC 계정** (`gpuctl login` 또는 브라우저 `/ui` SSO), **또는**
-  - **Scoped API Key (`gp_sk_...`)** *(브라우저·OIDC 없이 CLI/API만으로 바로 사용 가능)*
+Get **Kube GPU Cloud `v4.36.0`** running in under 60 seconds using Docker Compose (recommended for connecting external Kubernetes GPU clusters), Helm (in-cluster deployment), or the Zero-GPU Sandbox.
 
 ---
 
-## Step 1. `gpuctl` CLI 설치
+## Option 1: 1-Minute Production Docker Compose (Recommended)
+
+This launches **PostgreSQL 16 + Redis 7 + the dedicated zero-mock Production Control Plane** (`deploy/prod/Dockerfile.prod`) with the Autonomous Reconciler daemon enabled by default.
 
 ```bash
 git clone https://github.com/KETI-NLP/kube-gpu-cloud.git
 cd kube-gpu-cloud
-pip install -e packages/contracts -e packages/client -e packages/cli
+./install.sh
 ```
 
-설치 확인:
+What `./install.sh` does automatically:
+1. Generates a `0600`-permission `.env` file with random PostgreSQL credentials and a 256-bit `GPU_PLATFORM_VAULT_MASTER_KEY`.
+2. Builds and starts the stack via `docker compose up -d --build`.
+3. Waits until `http://127.0.0.1:8000/livez` responds healthy.
+
+Custom port example:
 ```bash
-gpuctl --help
+./install.sh --port 8080
 ```
 
 ---
 
-## Step 2. 인증 설정 (3가지 방법 중 택 1)
+## Option 2: Kubernetes Helm Chart
 
-### 방법 A. 헤드리스 Scoped API Key *(CLI/API 전용 환경 추천)*
-```bash
-export GPU_PLATFORM_URL="https://gpu.example.internal"
-export GPU_PLATFORM_API_KEY="gp_sk_여기에_발급받은_키"
-```
-
-### 방법 B. OIDC 인터랙티브 로그인 (`gpuctl login`)
-```bash
-export GPU_PLATFORM_URL="https://gpu.example.internal"
-gpuctl login \
-  --issuer https://idp.example.internal/realms/gpu \
-  --client-id gpu-platform-cli \
-  --flow device   # 브라우저 환경이면 --flow pkce
-```
-발급된 토큰은 자동으로 `0600` 권한 파일에 안전 저장됩니다.
-
-### 방법 C. 선택형 웹 콘솔 (`/ui`)
-운영자가 UI를 활성화(`GPU_PLATFORM_UI_ENABLED=true`)한 경우, 브라우저에서 `https://gpu.example.internal/ui`에 접속해 **Sign in with OIDC SSO** 또는 Bearer 토큰으로 연결할 수 있습니다.
-
----
-
-## Step 3. 서버 연결 및 동작 모드 확인
+Install directly into your active `kubectl` cluster:
 
 ```bash
-gpuctl version
+./install.sh --mode helm --namespace gpu-platform
 ```
 
-예상 출력:
-```json
-{
-  "version": "2.0.0",
-  "mode": "full",
-  "ui_enabled": true,
-  "state_store_backend": "postgres",
-  "features": [
-    "prometheus_metrics",
-    "openai_inference_gateway",
-    "gpu_calendar_reservations",
-    "shared_artifact_registry",
-    "telemetry_logs_anomaly_breaker"
-  ]
-}
-```
-> [!NOTE]
-> `mode`가 `"headless"`이면 운영자가 보안상 브라우저 UI(`/ui`)를 끈 상태입니다. 모든 CLI 및 API 기능은 동일하게 동작합니다.
-
----
-
-## Step 4. 검증된 블루프린트로 비용 미리보기
-
-블루프린트 앱스토어에는 다이제스트가 고정된 검증 워크로드 템플릿(vLLM, PyTorch DDP LoRA, Jupyter 등)이 준비되어 있습니다.
-
+Or customize values with Helm directly:
 ```bash
-# 사용 가능한 블루프린트 목록 (테이블 형식으로 보기)
-gpuctl --output table blueprints list
-
-# 2 GPU × 4시간 실행 시 평일 피크 vs 야간/주말 스팟 절감액 미리보기
-gpuctl blueprints preview pytorch-ddp-lora --gpus 2 --hours 4
-```
-
-예상 출력 (요약):
-```json
-{
-  "selected": { "gpu_sku": "NVIDIA-H100-80GB", "gpus": 2, "duration_hours": 4.0 },
-  "cost_comparison": {
-    "weekday_peak_microcredits": 960000,
-    "off_peak_spot_microcredits": 403200,
-    "savings_microcredits": 556800,
-    "savings_pct": 58.0
-  }
-}
+helm upgrade --install kube-gpu-cloud ./deploy/gpu-platform \
+  --namespace gpu-platform --create-namespace \
+  --set controlPlane.api.ui.enabled=true
 ```
 
 ---
 
-## Step 5. GPU 워크스페이스 실행 또는 캘린더 예약
+## Option 3: Zero-GPU 3-Minute Local Sandbox
 
-### 원클릭 JupyterLab GPU 워크스페이스 시작
-```bash
-gpuctl workspaces create \
-  --project-id <PROJECT_UUID> \
-  --ide jupyterlab \
-  --gpus 1 \
-  --idle-timeout-minutes 30
-```
-GPU 사용률이 30분 이상 유휴 상태가 되면 자동으로 스냅샷을 저장하고 GPU를 반환합니다.
+Test the full UI, scheduler, FinOps ledger, and OpenAI Gateway on a laptop without GPUs:
 
-### 대규모 실험용 GPU 사전 예약
 ```bash
-gpuctl calendar book \
-  --title "Llama3-FineTune" \
-  --gpu-sku NVIDIA-H100-80GB \
-  --gpus 4 \
-  --start-at 2026-12-10T09:00:00Z \
-  --end-at 2026-12-10T17:00:00Z
+docker compose -f docker-compose.demo.yml up --build
 ```
 
 ---
 
-## Step 6. 실시간 SLO, 로그 및 월간 비용 리포트 확인
+## First-Time Setup Walkthrough (3 Minutes)
 
-```bash
-# API 실시간 가용성 SLO & 에러 버짓 확인
-gpuctl slo
-
-# 워크로드 실시간 로그 확인
-gpuctl telemetry logs <WORKLOAD_ID> --tail 50
-
-# 이번 달 프로젝트별 GPU 비용 Chargeback CSV 내려받기
-gpuctl billing report --csv > chargeback.csv
-```
+1. **Open `/ui`**: Navigate to `http://localhost:8000/ui`. On first boot (`has_users: false`), the **PlatformSuperAdmin** setup wizard appears automatically.
+2. **Register Kubernetes GPU Cluster(s)**: Go to **Administration → Clusters (Kubeconfig)**, upload or paste your kubeconfig YAML/JSON, click **Test Connection First**, and click **+ Register Cluster**.
+   - *Behind NAT or router port-forwarding?* Fill in **API Server URL Override** (e.g. `https://<public-ip>:26443`) and check **Skip TLS Verify (NAT / Port-Forward)**.
+   - Credentials are encrypted at rest with `HKDF-SHA256 + HMAC-SHA256` and never re-exposed.
+3. **Create Teams, Guardrails & Users**: Go to **Administration → Users & Directory** to create teams with monthly budgets and concurrent GPU quotas, attach reusable OpenRouter-style Guardrail profiles, and invite researchers.
+4. **Connect Your AI Agent (Optional)**: Go to **Connect AI Agent (MCP)**, generate a personal `gp_sk_...` API key, and copy the one-click MCP JSON snippet.
 
 ---
 
-## 다음 단계
-- **분산 학습·아티팩트 캐싱·MIG 분할**이 궁금하다면 → [ML 연구자 가이드](researcher-guide.md)
-- **OpenAI SDK로 사내 LLM 호출**이 필요하다면 → [AI 앱 개발자 가이드](ai-developer-guide.md)
-- **내 클러스터에 직접 설치**하고 싶다면 → [운영자 설치·운영 가이드](operator-deployment.md)
+## Headless Mode (API / CLI / MCP Only)
+
+To disable the browser Web Console completely (`GET /ui` returns `404`), set:
+```bash
+GPU_PLATFORM_UI_ENABLED=false
+```
+All REST APIs, `gpuctl` CLI commands, Python SDK calls, and the 82-tool `/mcp` endpoint continue operating at 100% capability.

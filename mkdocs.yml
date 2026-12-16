@@ -1,5 +1,5 @@
 site_name: Kube GPU Cloud
-site_description: Enterprise Shared GPU Cloud Platform on Kubernetes (DRA, Volcano, LWS, OpenAI Gateway, MIG/Fractional, FinOps, Multi-Cluster)
+site_description: Enterprise Multi-Cluster Kubernetes AI/GPU Cloud Platform (APEX v5, DRA v1, Workspaces, Distributed Training, XID Self-Healing, Grants & i-Tube Logs, 82 MCP Tools)
 site_url: https://keti-nlp.github.io/kube-gpu-cloud/
 repo_url: https://github.com/KETI-NLP/kube-gpu-cloud
 repo_name: KETI-NLP/kube-gpu-cloud
@@ -14,14 +14,39 @@ exclude_docs: |
 
 theme:
   name: material
-  language: ko
+  language: en
+  palette:
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
   features:
     - navigation.tabs
     - navigation.sections
     - navigation.top
+    - navigation.indexes
     - content.code.copy
     - search.suggest
     - search.highlight
+
+extra:
+  alternate:
+    - name: English
+      link: /kube-gpu-cloud/
+      lang: en
+    - name: 한국어
+      link: /kube-gpu-cloud/ko/
+      lang: ko
 
 markdown_extensions:
   - admonition
@@ -34,27 +59,34 @@ markdown_extensions:
           class: mermaid
 
 nav:
-  - 홈: index.md
-  - 시작하기 & 가이드:
-      - 5분 퀵스타트: guide/quickstart.md
-      - ML 연구자 가이드: guide/researcher-guide.md
-      - AI 앱 개발자 가이드: guide/ai-developer-guide.md
-      - 실전 쿡북 (Cookbook): guide/cookbook.md
-      - 지능형 스케줄러 & 하이브리드 IAM: guide/iam-and-scheduler.md
-      - v2.1 고급 기능 (캐시·스윕·컴플라이언스·GitOps): guide/v2-1-advanced.md
-      - 운영자 설치·운영 가이드: guide/operator-deployment.md
-      - FinOps · 멀티테넌시 · 보안: guide/finops-and-security.md
-      - 트러블슈팅 & FAQ: guide/troubleshooting.md
-      - 로컬 개발 & 기여 가이드: guide/contributing.md
-  - 아키텍처 & 보안:
-      - 시스템 아키텍처 개요: architecture/overview.md
-      - 보안 모델 & 위협 대응: architecture/security-model.md
-      - 첫 팀 배포판 운영 매트릭스: design/first-team-release-operations.md
-  - 레퍼런스:
-      - gpuctl CLI 레퍼런스: reference/cli-reference.md
-      - REST & OpenAI API 레퍼런스: reference/api-reference.md
-      - 환경 변수 & Helm 설정: reference/configuration.md
-  - 릴리스 노트:
+  - Home: index.md
+  - Getting Started:
+      - 1-Minute Quickstart: guide/quickstart.md
+      - Operator Production Deploy: guide/operator-deployment.md
+      - Troubleshooting & FAQ: guide/troubleshooting.md
+  - User & AI Agent Guides:
+      - ML Researcher Guide: guide/researcher-guide.md
+      - AI Agent & MCP (82 Tools): guide/mcp-ai-agent-guide.md
+      - Multi-Node Distributed & XID: guide/distributed-training.md
+      - Research Grants & i-Tube Logs: guide/grants-and-equipment-logs.md
+      - AI App Developer Guide: guide/ai-developer-guide.md
+      - Practical Cookbook: guide/cookbook.md
+  - Scheduling, Ops & Security:
+      - Autonomous Ops & Alerts: guide/autonomous-ops.md
+      - Scheduler & Hybrid IAM: guide/iam-and-scheduler.md
+      - FinOps, Multi-Tenancy & Security: guide/finops-and-security.md
+      - Advanced Workflows & GitOps: guide/v2-1-advanced.md
+      - Contributing Guide: guide/contributing.md
+  - Architecture:
+      - System Architecture Overview: architecture/overview.md
+      - Security Model & Threat Controls: architecture/security-model.md
+      - First-Team Operations Matrix: design/first-team-release-operations.md
+  - Reference:
+      - REST, WS & MCP API Reference: reference/api-reference.md
+      - gpuctl CLI Reference: reference/cli-reference.md
+      - Environment & Helm Config: reference/configuration.md
+  - Releases:
+      - v4.36.0 (Latest): releases/v4.36.0.md
       - v4.14.0: releases/v4.14.0.md
       - v4.13.1: releases/v4.13.1.md
       - v4.13.0: releases/v4.13.0.md
@@ -92,3 +124,14 @@ nav:
       - v1.2.0: releases/v1.2.0.md
       - v1.1.0: releases/v1.1.0.md
       - v1.0.0: releases/v1.0.0.md
+  - 한국어:
+      - 한국어 문서 홈: ko/index.md
+      - 1분 빠른 시작: ko/quickstart.md
+      - ML 연구자 가이드: ko/researcher-guide.md
+      - AI 에이전트 · MCP (82개 도구): ko/mcp-ai-agent-guide.md
+      - 멀티노드 분산 학습 & XID: ko/distributed-training.md
+      - 연구 과제 & i-Tube 장비일지: ko/grants-and-equipment-logs.md
+      - 무인 자율 운영 · 알림: ko/autonomous-ops.md
+      - 프로덕션 배포 · 멀티테넌시: ko/operator-deployment.md
+      - 아키텍처 & 보안 모델: ko/architecture.md
+      - API · CLI · 설정 레퍼런스: ko/api-cli-reference.md
